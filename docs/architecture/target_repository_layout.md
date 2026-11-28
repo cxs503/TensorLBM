@@ -38,6 +38,8 @@ The [standalone evidence ledger](migrations/standalone-benchmark-evidence-index-
 
 The [thermal loose-evidence ledger](migrations/thermal-evidence-loose-file-retirement-2026-11-29.json) places all eight loose verified-directory JSON records into two case-owned evidence groups, preserving their individual original source revisions and byte-identical results. Current scientific acceptance is not evaluated.
 
+The [thermal root-evidence extension](migrations/thermal-root-evidence-extension-2026-11-29.json) places all 19 additional loose thermal result files and their single plate runner with case owners. Original result bytes and separate historical revisions are retained; the added format regression is repaired with equal ASTs. The registry does not promote historical results to current acceptance.
+
 ## Existing first-level directory disposition
 
 | Existing directory | Target | Constraint or decision |

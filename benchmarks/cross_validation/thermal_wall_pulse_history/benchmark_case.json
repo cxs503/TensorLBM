@@ -1,0 +1,33 @@
+{
+  "scope": "Historical D3Q7 wall-pulse and interval-budget test-suite records. Preserve every distinct measured result and recorded regression command; no fresh numerical replay, no scientific acceptance.",
+  "criteria": {
+    "source": "Original recorded commands and reference values at original source commits; no new threshold or acceptance claim."
+  },
+  "source": [
+    "src/tensorlbm/thermal3d.py",
+    "src/tensorlbm/thermal_common.py",
+    "tests/test_thermal3d_budget.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/cross_validation/thermal_wall_pulse_history/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_pulse_window_heat_errors.json",
+    "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_above_threshold.json",
+    "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_cooldown.json",
+    "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_endpoint_flux.json",
+    "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_excess_heat.json",
+    "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_fixed_links.json",
+    "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_interior_peak.json",
+    "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_link_heat.json",
+    "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_peak_heat.json",
+    "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_peak_width.json",
+    "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_rise_times.json",
+    "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_threshold_times.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/thermal-root-evidence-extension-2026-11-29.json"
+  ]
+}

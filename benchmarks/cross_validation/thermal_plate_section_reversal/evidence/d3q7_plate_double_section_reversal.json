@@ -1,0 +1,93 @@
+{
+  "source_commit": "87325c30fe8d881f9b0448fae1c32aae7d711044",
+  "benchmark_command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmarks/plate_section_reversal.py --double-reversal",
+  "regression_command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q tests/test_thermal_common.py",
+  "regression": {
+    "tests": 306,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "single_reversal_matches_archive": true,
+  "reference": "At x=3/8 the width-integrated power is 1-A exp(-9 pi^2 t)+B exp(-25 pi^2 t). Choose A and B from the two prescribed zeros 0.003 s and 0.015 s. Its analytic primitive gives the signed heat in three successive intervals ending at 0.025 s. Native D3Q7 stream transfers are grouped by sign; the zero times are interpolated from adjacent step-mean powers.",
+  "runs": [
+    {
+      "n": 16,
+      "steps": 52,
+      "tau": 0.9923076923076923,
+      "reversal_times_s": [
+        0.003029079368100435,
+        0.014948663979128089
+      ],
+      "analytic_reversal_times_s": [
+        0.003,
+        0.015
+      ],
+      "reversal_error_s": 5.133602087191089e-05,
+      "signed_lobe_heat_J": [
+        0.0017468727828179422,
+        -0.0031661130832957157,
+        0.003030649920864723
+      ],
+      "analytic_signed_lobe_heat_J": [
+        0.0018155587766965197,
+        -0.0033055716680089452,
+        0.0030348454560481623
+      ],
+      "directional_error_J": 0.00013945858471322951,
+      "subdomain_balance_J": 6.938893903907228e-17
+    },
+    {
+      "n": 32,
+      "steps": 205,
+      "tau": 0.9995121951219512,
+      "reversal_times_s": [
+        0.0030055927214476187,
+        0.014986654738186517
+      ],
+      "analytic_reversal_times_s": [
+        0.003,
+        0.015
+      ],
+      "reversal_error_s": 1.3345261813482029e-05,
+      "signed_lobe_heat_J": [
+        0.0017984927807800067,
+        -0.0032672265447195917,
+        0.0030330410495155473
+      ],
+      "analytic_signed_lobe_heat_J": [
+        0.0018155587766965197,
+        -0.0033055716680089452,
+        0.0030348454560481623
+      ],
+      "directional_error_J": 3.834512328935351e-05,
+      "subdomain_balance_J": 1.249000902703301e-16
+    },
+    {
+      "n": 64,
+      "steps": 820,
+      "tau": 0.9995121951219512,
+      "reversal_times_s": [
+        0.003001297402244386,
+        0.014996795523582154
+      ],
+      "analytic_reversal_times_s": [
+        0.003,
+        0.015
+      ],
+      "reversal_error_s": 3.204476417845853e-06,
+      "signed_lobe_heat_J": [
+        0.001811487761264733,
+        -0.003296183009447348,
+        0.0030343596855754995
+      ],
+      "analytic_signed_lobe_heat_J": [
+        0.0018155587766965197,
+        -0.0033055716680089452,
+        0.0030348454560481623
+      ],
+      "directional_error_J": 9.388658561597114e-06,
+      "subdomain_balance_J": 9.71445146547012e-17
+    }
+  ]
+}

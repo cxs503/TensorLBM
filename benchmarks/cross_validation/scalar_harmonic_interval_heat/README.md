@@ -17,3 +17,20 @@ Each record preserves its original reference, command and output unchanged. The 
 - [tests/test_scalar_harmonic.py](../../../tests/test_scalar_harmonic.py)
 
 [Migration and original blob fingerprints](../../../docs/architecture/migrations/thermal-evidence-loose-file-retirement-2026-11-29.json).
+
+## Additional recorded rounds
+
+| Historical file | Recorded revision | Recorded test count |
+| --- | --- | ---: |
+| [d2q5_anisotropic_traveling_wall_flux.json](evidence/d2q5_anisotropic_traveling_wall_flux.json) | `4d46e4608ac7d1beff4604908a008ee86e2475a9` | 30 |
+| [d2q5_insulated_low_frequency.json](evidence/d2q5_insulated_low_frequency.json) | `34b057f4a47e47b8fa7d5679a805c395989a090f` | 23 |
+| [d2q5_insulated_steady_mean.json](evidence/d2q5_insulated_steady_mean.json) | `a47b507d7bb1bcae7f31cb9744382c7bc08d5bf9` | 19 |
+| [d2q5_prescribed_wall_transfer.json](evidence/d2q5_prescribed_wall_transfer.json) | `28406f7efc5623096ba9f0a486822dab1061749f` | 29 |
+| [d2q5_rotated_traveling_wall_flux.json](evidence/d2q5_rotated_traveling_wall_flux.json) | `a3eb097b7bac5cb3e04fc3c3be66d5ef70c0122d` | 32 |
+
+Current source/test navigation (not a current replay):
+
+- [tests/test_scalar_slab.py](../../../tests/test_scalar_slab.py)
+- [src/tensorlbm/scalar_transport.py](../../../src/tensorlbm/scalar_transport.py)
+
+[Extension migration ledger](../../../docs/architecture/migrations/thermal-root-evidence-extension-2026-11-29.json).

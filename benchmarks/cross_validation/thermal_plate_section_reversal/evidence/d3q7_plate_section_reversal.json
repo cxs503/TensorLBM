@@ -1,0 +1,68 @@
+{
+  "source_commit": "3705d80daa4f047988d5868ce960b70477d2a02c",
+  "benchmark_command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmarks/plate_section_reversal.py",
+  "regression_command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q tests/test_thermal_common.py",
+  "regression": {
+    "tests": 306,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "reference": "Unit-depth plate periodic in y with fixed half-way x walls. Integrate analytic section power 1-0.75*pi*cos(15*pi/8)*exp(-25*pi^2*t) to t=0.012 s on either side of its zero. Sum native link heat over the section before splitting by direction; interpolate the reversal between midpoint powers.",
+  "runs": [
+    {
+      "n": 16,
+      "steps": 25,
+      "tau": 0.99152,
+      "left_right_heat_J": [
+        0.0015521398396633906,
+        0.005211679465467349
+      ],
+      "analytic_left_right_heat_J": [
+        0.0016169468457037867,
+        0.005251311644735942
+      ],
+      "reversal_s": 0.003140827407415006,
+      "analytic_reversal_s": 0.0031526054738387427,
+      "reversal_error_s": 1.1778066423736785e-05,
+      "directional_error_J": 6.480700604039611e-05,
+      "subdomain_balance_J": 4.0223900599212215e-17
+    },
+    {
+      "n": 32,
+      "steps": 99,
+      "tau": 0.9964848484848485,
+      "left_right_heat_J": [
+        0.0016019619945498082,
+        0.005242773762706977
+      ],
+      "analytic_left_right_heat_J": [
+        0.0016169468457037867,
+        0.005251311644735942
+      ],
+      "reversal_s": 0.00314892957046302,
+      "analytic_reversal_s": 0.0031526054738387427,
+      "reversal_error_s": 3.6759033757226105e-06,
+      "directional_error_J": 1.4984851153978466e-05,
+      "subdomain_balance_J": 3.3285006695304986e-17
+    },
+    {
+      "n": 64,
+      "steps": 394,
+      "tau": 0.999005076142132,
+      "left_right_heat_J": [
+        0.0016130292217235668,
+        0.0052490656519024684
+      ],
+      "analytic_left_right_heat_J": [
+        0.0016169468457037867,
+        0.005251311644735942
+      ],
+      "reversal_s": 0.0031515036090998022,
+      "analytic_reversal_s": 0.0031526054738387427,
+      "reversal_error_s": 1.1018647389404897e-06,
+      "directional_error_J": 3.917623980219907e-06,
+      "subdomain_balance_J": 3.664603343001005e-17
+    }
+  ]
+}

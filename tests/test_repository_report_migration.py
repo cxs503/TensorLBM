@@ -424,13 +424,60 @@ class RepositoryReportMigrationTests(unittest.TestCase):
             record = records[group["case_id"]]
             self.assertEqual(record["current_acceptance"], "not_evaluated")
             (variant,) = record["variants"]
-            self.assertEqual(variant["results"], group["results"])
-            self.assertEqual(variant["source"], group["current_source"])
+            self.assertEqual(variant["results"][:len(group["results"])], group["results"])
+            self.assertEqual(variant["source"][:len(group["current_source"])], group["current_source"])
             readme = (REPO / group["case_path"]) / "README.md"
             for link in re.findall(r"\]\(([^)]+)\)", readme.read_text()):
                 self.assertTrue((readme.parent / link).is_file(), link)
         self.assertEqual(ledger["scientific_replay"], "not_run")
         self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+
+    def test_root_thermal_evidence_extension_preserves_every_original_record(self):
+        path = LEDGER_PATH.parent / "thermal-root-evidence-extension-2026-11-29.json"
+        ledger = json.loads(path.read_text())
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            rows = {row["old_path"]: row["new_path"] for row in csv.DictReader(stream)
+                    if row["verification"] == path.relative_to(REPO).as_posix()}
+        self.assertEqual(rows, {r["old_path"]: r["new_path"] for r in ledger["entries"]})
+        self.assertEqual(len(rows), 20)
+        loose = subprocess.check_output(
+            ["git", "ls-files", "--", "benchmarks"], cwd=REPO, text=True).splitlines()
+        self.assertEqual([p for p in loose if p.count("/") == 1 and p.endswith(".json")],
+                         [ledger["exempt_root_status_ledger"]])
+        for entry in ledger["entries"]:
+            target = REPO / entry["new_path"]
+            self.assertFalse((REPO / entry["old_path"]).exists())
+            self.assert_fingerprint(target, entry["current_sha256"], entry["current_size_bytes"])
+            if target.suffix == ".py":
+                self.assertTrue(entry["ast_identical"])
+                ast.parse(target.read_bytes())
+                continue
+            self.assertEqual(entry["original_sha256"], entry["current_sha256"])
+            mode, blob = subprocess.check_output(
+                ["git", "ls-files", "-s", "--", entry["new_path"]], cwd=REPO, text=True).split()[:2]
+            self.assertEqual((mode, blob), (entry["git_mode"], entry["original_git_blob"]))
+            data = json.loads(target.read_text())
+            self.assertEqual(data["source_commit"], entry["source_commit"])
+            self.assertEqual({k: data[k] for k in entry["recorded_commands"]},
+                             entry["recorded_commands"])
+            self.assertEqual(data.get("passed", data.get("tests", data.get("regression"))),
+                             entry["recorded_tests"])
+            self.assertTrue(entry["source_commit_in_base_main"])
+        raw = subprocess.check_output(
+            [sys.executable, "tools/benchmark_registry.py", "--json"], cwd=REPO, text=True)
+        records = {c["id"]: c for c in json.loads(raw)["cases"]}
+        for group in ledger["case_groups"]:
+            record = records[group["case_id"]]
+            self.assertEqual(record["current_acceptance"], "not_evaluated")
+            (variant,) = record["variants"]
+            self.assertEqual(variant["results"], group["prior_results"] + group["additional_results"])
+            self.assertEqual(variant["source"], group["current_source"])
+            readme = REPO / group["case_path"] / "README.md"
+            for link in re.findall(r"\]\(([^)]+)\)", readme.read_text()):
+                self.assertTrue((readme.parent / link).is_file(), link)
+        self.assertEqual(ledger["scientific_replay"], "not_run")
+        self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+        self.assertTrue(ledger["runner_cli_help"]["byte_identical"])
 
     def test_loose_xval_duplicate_and_cupy_audit_archive(self):
         ledger_path = LEDGER_PATH.parent / "loose-xval-and-cupy-audit-2026-11-27.json"

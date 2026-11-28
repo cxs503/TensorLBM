@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "base_main": "64c7bf7b4981ebb57ffc7643420009c922e2ca70",
+  "base_main_tree": "46b23cc5fd7bfafd3701921271f449303af2a41e",
+  "previous_candidate_head": "a5aa851576e6018e39a986daf053011fac79115a",
+  "previous_ledger": "docs/architecture/migrations/thermal-evidence-loose-file-retirement-2026-11-29.json",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "loose_benchmark_json_before": 19,
+  "loose_benchmark_json_after": 0,
+  "exempt_root_status_ledger": "benchmarks/STATUS_LEDGER.json",
+  "entries": [
+    {
+      "old_path": "benchmarks/d2q5_anisotropic_traveling_wall_flux.json",
+      "new_path": "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/d2q5_anisotropic_traveling_wall_flux.json",
+      "git_mode": "100644",
+      "original_git_blob": "91f681cbcac4becfaab343cc32d44da13e0c0b88",
+      "original_sha256": "3da5b8abad77a90f60d67ae5b1a654db62b951d4405c57673e4a7ff6f1e2be07",
+      "original_size_bytes": 1844,
+      "current_sha256": "3da5b8abad77a90f60d67ae5b1a654db62b951d4405c57673e4a7ff6f1e2be07",
+      "current_size_bytes": 1844,
+      "byte_identical": true,
+      "source_commit": "4d46e4608ac7d1beff4604908a008ee86e2475a9",
+      "source_commit_in_base_main": true,
+      "recorded_commands": {
+        "command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q tests/test_scalar_harmonic.py tests/test_scalar_slab.py -o junit_family=legacy --junitxml=/tmp/lbm_traveling_flux.xml"
+      },
+      "recorded_tests": 30,
+      "reference_scan": "No tracked filename consumer in actual main or the other governance drafts. Old raw path mapped in migration ledger; historical original revision preserved."
+    },
+    {
+      "old_path": "benchmarks/d2q5_insulated_low_frequency.json",
+      "new_path": "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/d2q5_insulated_low_frequency.json",
+      "git_mode": "100644",
+      "original_git_blob": "7374e52f69fe7a69eafb51369d19ce5f12950695",
+      "original_sha256": "779241bf4602431737445aa201e471f5e8e10e7c89ecb2144cb1208768938b94",
+      "original_size_bytes": 1715,
+      "current_sha256": "779241bf4602431737445aa201e471f5e8e10e7c89ecb2144cb1208768938b94",
+      "current_size_bytes": 1715,
+      "byte_identical": true,
+      "source_commit": "34b057f4a47e47b8fa7d5679a805c395989a090f",
+      "source_commit_in_base_main": true,
+      "recorded_commands": {
+        "command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q tests/test_scalar_harmonic.py tests/test_scalar_slab.py -o junit_family=legacy --junitxml=/tmp/lbm_slow_after.xml"
+      },
+      "recorded_tests": 23,
+      "reference_scan": "No tracked filename consumer in actual main or the other governance drafts. Old raw path mapped in migration ledger; historical original revision preserved."
+    },
+    {
+      "old_path": "benchmarks/d2q5_insulated_steady_mean.json",
+      "new_path": "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/d2q5_insulated_steady_mean.json",
+      "git_mode": "100644",
+      "original_git_blob": "43a928406bc249b485e8d354c9b208a0431aee16",
+      "original_sha256": "77b3fa88c0b7ddf19f3f3280434e53ca9c3c2e819935e3725de1bd116b818a1c",
+      "original_size_bytes": 1244,
+      "current_sha256": "77b3fa88c0b7ddf19f3f3280434e53ca9c3c2e819935e3725de1bd116b818a1c",
+      "current_size_bytes": 1244,
+      "byte_identical": true,
+      "source_commit": "a47b507d7bb1bcae7f31cb9744382c7bc08d5bf9",
+      "source_commit_in_base_main": true,
+      "recorded_commands": {
+        "command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q tests/test_scalar_harmonic.py tests/test_scalar_slab.py -o junit_family=legacy --junitxml=/tmp/lbm_dc_mean.xml"
+      },
+      "recorded_tests": 19,
+      "reference_scan": "No tracked filename consumer in actual main or the other governance drafts. Old raw path mapped in migration ledger; historical original revision preserved."
+    },
+    {
+      "old_path": "benchmarks/d2q5_prescribed_wall_transfer.json",
+      "new_path": "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/d2q5_prescribed_wall_transfer.json",
+      "git_mode": "100644",
+      "original_git_blob": "cdbcd9a18356e530cb9b060e7898b02538e7ea56",
+      "original_sha256": "6d900904439e40939ae5e18780f538422010d8a64a1c998f12f44dea39e45d51",
+      "original_size_bytes": 1496,
+      "current_sha256": "6d900904439e40939ae5e18780f538422010d8a64a1c998f12f44dea39e45d51",
+      "current_size_bytes": 1496,
+      "byte_identical": true,
+      "source_commit": "28406f7efc5623096ba9f0a486822dab1061749f",
+      "source_commit_in_base_main": true,
+      "recorded_commands": {
+        "command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q tests/test_scalar_harmonic.py tests/test_scalar_slab.py -o junit_family=legacy --junitxml=/tmp/lbm_wall_transfer.xml"
+      },
+      "recorded_tests": 29,
+      "reference_scan": "No tracked filename consumer in actual main or the other governance drafts. Old raw path mapped in migration ledger; historical original revision preserved."
+    },
+    {
+      "old_path": "benchmarks/d2q5_rotated_traveling_wall_flux.json",
+      "new_path": "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/d2q5_rotated_traveling_wall_flux.json",
+      "git_mode": "100644",
+      "original_git_blob": "c98640e2fc1d0038d8db25c1e8fc490564cac07d",
+      "original_sha256": "8cb364a276872d45c9c0e5565363e75304bc11f30ae4d04528e1eed3debecc50",
+      "original_size_bytes": 2925,
+      "current_sha256": "8cb364a276872d45c9c0e5565363e75304bc11f30ae4d04528e1eed3debecc50",
+      "current_size_bytes": 2925,
+      "byte_identical": true,
+      "source_commit": "a3eb097b7bac5cb3e04fc3c3be66d5ef70c0122d",
+      "source_commit_in_base_main": true,
+      "recorded_commands": {
+        "command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q tests/test_scalar_harmonic.py tests/test_scalar_slab.py -o junit_family=legacy --junitxml=/tmp/lbm_rotated_flux.xml"
+      },
+      "recorded_tests": 32,
+      "reference_scan": "No tracked filename consumer in actual main or the other governance drafts. Old raw path mapped in migration ledger; historical original revision preserved."
+    },
+    {
+      "old_path": "benchmarks/d3q7_pulse_window_heat_errors.json",
+      "new_path": "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_pulse_window_heat_errors.json",
+      "git_mode": "100644",
+      "original_git_blob": "94e6c781304a17912acdeda76b1eec1ba3644f23",
+      "original_sha256": "56b659bc0e7d669669aa1ddb9e6a40f5b8089485677a98148c9a0191d267f2ce",
+      "original_size_bytes": 1853,
+      "current_sha256": "56b659bc0e7d669669aa1ddb9e6a40f5b8089485677a98148c9a0191d267f2ce",
+      "current_size_bytes": 1853,
+      "byte_identical": true,
+      "source_commit": "682fad116b65f5ebd43ab5fe8b17f56d1a4d9af9",
+      "source_commit_in_base_main": true,
+      "recorded_commands": {
+        "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src:. python -m pytest -q tests/test_thermal3d_budget.py -o junit_family=legacy --junitxml=/tmp/lbm_peak_window_split.xml"
+      },
+      "recorded_tests": 9,
+      "reference_scan": "No tracked filename consumer in actual main or the other governance drafts. Old raw path mapped in migration ledger; historical original revision preserved."
+    },
+    {
+      "old_path": "benchmarks/d3q7_wall_pulse_above_threshold.json",
+      "new_path": "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_above_threshold.json",
+      "git_mode": "100644",
+      "original_git_blob": "99c0138a825a2481b90c6707abe27d091eb004bb",
+      "original_sha256": "421115424d898b97607e84715837094cf5fdce12b6ab372b36f3649aa1cfb6fc",
+      "original_size_bytes": 2074,
+      "current_sha256": "421115424d898b97607e84715837094cf5fdce12b6ab372b36f3649aa1cfb6fc",
+      "current_size_bytes": 2074,
+      "byte_identical": true,
+      "source_commit": "0a900d407415f88e23b10f7f72640e40a72e4db9",
+      "source_commit_in_base_main": true,
+      "recorded_commands": {
+        "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src:. python -m pytest -q tests/test_thermal3d_budget.py -o junit_family=legacy --junitxml=/tmp/lbm_above_threshold.xml"
+      },
+      "recorded_tests": 8,
+      "reference_scan": "No tracked filename consumer in actual main or the other governance drafts. Old raw path mapped in migration ledger; historical original revision preserved."
+    },
+    {
+      "old_path": "benchmarks/d3q7_wall_pulse_cooldown.json",
+      "new_path": "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_cooldown.json",
+      "git_mode": "100644",
+      "original_git_blob": "31f2102ba0b9cf990f16f2aaaf07d61751a94e89",
+      "original_sha256": "79d5297583669b94dde905e98cfb00308fb9d498cf69302c951d95264d4f52e5",
+      "original_size_bytes": 770,
+      "current_sha256": "79d5297583669b94dde905e98cfb00308fb9d498cf69302c951d95264d4f52e5",
+      "current_size_bytes": 770,
+      "byte_identical": true,
+      "source_commit": "896c77815b2b63e2dea69f8d419faf584a7aa356",
+      "source_commit_in_base_main": true,
+      "recorded_commands": {
+        "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src:. python -m pytest -q tests/test_thermal3d_budget.py -o junit_family=legacy --junitxml=/tmp/lbm_wall_pulse.xml"
+      },
+      "recorded_tests": 8,
+      "reference_scan": "No tracked filename consumer in actual main or the other governance drafts. Old raw path mapped in migration ledger; historical original revision preserved."
+    },
+    {
+      "old_path": "benchmarks/d3q7_wall_pulse_endpoint_flux.json",
+      "new_path": "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_endpoint_flux.json",
+      "git_mode": "100644",
+      "original_git_blob": "29fb036a604e6210e454abc8f3eeb2f45b69b3b8",
+      "original_sha256": "de2383f7951f6404188180c7fca9db6206483e7a448d23929dd927171d57fd0b",
+      "original_size_bytes": 2313,
+      "current_sha256": "de2383f7951f6404188180c7fca9db6206483e7a448d23929dd927171d57fd0b",
+      "current_size_bytes": 2313,
+      "byte_identical": true,
+      "source_commit": "a1fe7d808900d9ff8cd690ff4f612a09aecc6325",
+      "source_commit_in_base_main": true,
+      "recorded_commands": {
+        "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src:. python -m pytest -q tests/test_thermal3d_budget.py -o junit_family=legacy --junitxml=/tmp/lbm_endpoint_flux.xml"
+      },
+      "recorded_tests": 8,
+      "reference_scan": "No tracked filename consumer in actual main or the other governance drafts. Old raw path mapped in migration ledger; historical original revision preserved."
+    },
+    {
+      "old_path": "benchmarks/d3q7_wall_pulse_excess_heat.json",
+      "new_path": "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_excess_heat.json",
+      "git_mode": "100644",
+      "original_git_blob": "536515158c129b98def45faf176c7c4b64dcf33b",
+      "original_sha256": "8f63b5607a7e213ff73773079a726f4a26eb87c5b0f5181d23736b39a435e618",
+      "original_size_bytes": 3155,
+      "current_sha256": "8f63b5607a7e213ff73773079a726f4a26eb87c5b0f5181d23736b39a435e618",
+      "current_size_bytes": 3155,
+      "byte_identical": true,
+      "source_commit": "19b93daef2e8d98323bc6e386b70479d4a689b3e",
+      "source_commit_in_base_main": true,
+      "recorded_commands": {
+        "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src:. python -m pytest -q tests/test_thermal3d_budget.py -o junit_family=legacy --junitxml=/tmp/lbm_pulse_excess.xml"
+      },
+      "recorded_tests": 8,
+      "reference_scan": "No tracked filename consumer in actual main or the other governance drafts. Old raw path mapped in migration ledger; historical original revision preserved."
+    },
+    {
+      "old_path": "benchmarks/d3q7_wall_pulse_fixed_links.json",
+      "new_path": "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_fixed_links.json",
+      "git_mode": "100644",
+      "original_git_blob": "2c3344643c5f75f275d5f0ef9f5afe38df6298f0",
+      "original_sha256": "28f18770badfc60025f6a631e6c6f4169ec8960318d4de85001beb0694c629e1",
+      "original_size_bytes": 1429,
+      "current_sha256": "28f18770badfc60025f6a631e6c6f4169ec8960318d4de85001beb0694c629e1",
+      "current_size_bytes": 1429,
+      "byte_identical": true,
+      "source_commit": "58b17a64a45f60aed987c1acd70593153f61f429",
+      "source_commit_in_base_main": true,
+      "recorded_commands": {
+        "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src:. python -m pytest -q tests/test_thermal3d_budget.py -o junit_family=legacy --junitxml=/tmp/lbm_fixed_link.xml"
+      },
+      "recorded_tests": 8,
+      "reference_scan": "No tracked filename consumer in actual main or the other governance drafts. Old raw path mapped in migration ledger; historical original revision preserved."
+    },
+    {
+      "old_path": "benchmarks/d3q7_wall_pulse_interior_peak.json",
+      "new_path": "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_interior_peak.json",
+      "git_mode": "100644",
+      "original_git_blob": "556ada142dd160511de664b44f2a082fa2906bab",
+      "original_sha256": "9e86c4e03c6b9d4947663e2f9e1d0600103386accdfaff4a865deed63bd6d845",
+      "original_size_bytes": 1274,
+      "current_sha256": "9e86c4e03c6b9d4947663e2f9e1d0600103386accdfaff4a865deed63bd6d845",
+      "current_size_bytes": 1274,
+      "byte_identical": true,
+      "source_commit": "72e74b6dd5d76d1fc5b2b333f6e3852d73e3f1b0",
+      "source_commit_in_base_main": true,
+      "recorded_commands": {
+        "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src:. python -m pytest -q tests/test_thermal3d_budget.py -o junit_family=legacy --junitxml=/tmp/lbm_peak.xml"
+      },
+      "recorded_tests": 9,
+      "reference_scan": "No tracked filename consumer in actual main or the other governance drafts. Old raw path mapped in migration ledger; historical original revision preserved."
+    },
+    {
+      "old_path": "benchmarks/d3q7_wall_pulse_link_heat.json",
+      "new_path": "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_link_heat.json",
+      "git_mode": "100644",
+      "original_git_blob": "a3b1af616ed9629e1241459d8ebd0d31ebff7386",
+      "original_sha256": "f33f793bd81d095b6219fca161b9a216bcb0631b130e2aec60e10e7ce3a3dd55",
+      "original_size_bytes": 1469,
+      "current_sha256": "f33f793bd81d095b6219fca161b9a216bcb0631b130e2aec60e10e7ce3a3dd55",
+      "current_size_bytes": 1469,
+      "byte_identical": true,
+      "source_commit": "500b4cc2818dd83412d7c1981aa4e2cfd9bae18d",
+      "source_commit_in_base_main": true,
+      "recorded_commands": {
+        "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src:. python -m pytest -q tests/test_thermal3d_budget.py -o junit_family=legacy --junitxml=/tmp/lbm_pulse_link_heat.xml"
+      },
+      "recorded_tests": 8,
+      "reference_scan": "No tracked filename consumer in actual main or the other governance drafts. Old raw path mapped in migration ledger; historical original revision preserved."
+    },
+    {
+      "old_path": "benchmarks/d3q7_wall_pulse_peak_heat.json",
+      "new_path": "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_peak_heat.json",
+      "git_mode": "100644",
+      "original_git_blob": "83650a7ebf64a46ce706f3497b9a5c1e3e74c940",
+      "original_sha256": "4a991dff876bd1a19bed2da56b28553bb63013c03cb6e734f3993455ca7b40e6",
+      "original_size_bytes": 1418,
+      "current_sha256": "4a991dff876bd1a19bed2da56b28553bb63013c03cb6e734f3993455ca7b40e6",
+      "current_size_bytes": 1418,
+      "byte_identical": true,
+      "source_commit": "044cb7c16ba592f4faeb953db917630baea4d0f1",
+      "source_commit_in_base_main": true,
+      "recorded_commands": {
+        "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src:. python -m pytest -q tests/test_thermal3d_budget.py -o junit_family=legacy --junitxml=/tmp/lbm_peak_heat.xml"
+      },
+      "recorded_tests": 9,
+      "reference_scan": "No tracked filename consumer in actual main or the other governance drafts. Old raw path mapped in migration ledger; historical original revision preserved."
+    },
+    {
+      "old_path": "benchmarks/d3q7_wall_pulse_peak_width.json",
+      "new_path": "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_peak_width.json",
+      "git_mode": "100644",
+      "original_git_blob": "9a67d02a6d18584d2ae10b1c1e064fd00fd2b910",
+      "original_sha256": "07336cfbd74e66ab83a9f16ee8232b01d6162803b4738f25dad9836c7871a80a",
+      "original_size_bytes": 1550,
+      "current_sha256": "07336cfbd74e66ab83a9f16ee8232b01d6162803b4738f25dad9836c7871a80a",
+      "current_size_bytes": 1550,
+      "byte_identical": true,
+      "source_commit": "04ec3480bdafa21022c99dd8003b48f775cb85b3",
+      "source_commit_in_base_main": true,
+      "recorded_commands": {
+        "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src:. python -m pytest -q tests/test_thermal3d_budget.py -o junit_family=legacy --junitxml=/tmp/lbm_peak_width.xml"
+      },
+      "recorded_tests": 9,
+      "reference_scan": "No tracked filename consumer in actual main or the other governance drafts. Old raw path mapped in migration ledger; historical original revision preserved."
+    },
+    {
+      "old_path": "benchmarks/d3q7_wall_pulse_rise_times.json",
+      "new_path": "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_rise_times.json",
+      "git_mode": "100644",
+      "original_git_blob": "cdb0903e21b976d9f37231a51a55aded13b507a1",
+      "original_sha256": "472e5b460bd2616935e1ce6cbea6a5c33afe377859eba35d1c9599a78cedd4a2",
+      "original_size_bytes": 2070,
+      "current_sha256": "472e5b460bd2616935e1ce6cbea6a5c33afe377859eba35d1c9599a78cedd4a2",
+      "current_size_bytes": 2070,
+      "byte_identical": true,
+      "source_commit": "c6fbe7d84265a66aa87254e5a630ca76aea626d1",
+      "source_commit_in_base_main": true,
+      "recorded_commands": {
+        "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src:. python -m pytest -q tests/test_thermal3d_budget.py -o junit_family=legacy --junitxml=/tmp/lbm_pulse_rise.xml"
+      },
+      "recorded_tests": 8,
+      "reference_scan": "No tracked filename consumer in actual main or the other governance drafts. Old raw path mapped in migration ledger; historical original revision preserved."
+    },
+    {
+      "old_path": "benchmarks/d3q7_wall_pulse_threshold_times.json",
+      "new_path": "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_threshold_times.json",
+      "git_mode": "100644",
+      "original_git_blob": "65432c377036b6a86416af5b96ddc85e35ce73fc",
+      "original_sha256": "78db9580e4375617a27631eccba015544591e0bf32da62982ed65a7989674055",
+      "original_size_bytes": 1402,
+      "current_sha256": "78db9580e4375617a27631eccba015544591e0bf32da62982ed65a7989674055",
+      "current_size_bytes": 1402,
+      "byte_identical": true,
+      "source_commit": "95944f91088b48ac5b9f8c158d7e8e6a86229c6b",
+      "source_commit_in_base_main": true,
+      "recorded_commands": {
+        "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src:. python -m pytest -q tests/test_thermal3d_budget.py -o junit_family=legacy --junitxml=/tmp/lbm_arrival.xml"
+      },
+      "recorded_tests": 8,
+      "reference_scan": "No tracked filename consumer in actual main or the other governance drafts. Old raw path mapped in migration ledger; historical original revision preserved."
+    },
+    {
+      "old_path": "benchmarks/d3q7_plate_double_section_reversal.json",
+      "new_path": "benchmarks/cross_validation/thermal_plate_section_reversal/evidence/d3q7_plate_double_section_reversal.json",
+      "git_mode": "100644",
+      "original_git_blob": "84d8621f127279f7ee7418a78364d14c6e2969f5",
+      "original_sha256": "d3a0da4d0f3e4f8f1bcee7eab318aa2d5723f3ea7ef031c75af0bf1cd3f645d6",
+      "original_size_bytes": 2893,
+      "current_sha256": "d3a0da4d0f3e4f8f1bcee7eab318aa2d5723f3ea7ef031c75af0bf1cd3f645d6",
+      "current_size_bytes": 2893,
+      "byte_identical": true,
+      "source_commit": "87325c30fe8d881f9b0448fae1c32aae7d711044",
+      "source_commit_in_base_main": true,
+      "recorded_commands": {
+        "benchmark_command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmarks/plate_section_reversal.py --double-reversal",
+        "regression_command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q tests/test_thermal_common.py"
+      },
+      "recorded_tests": {
+        "tests": 306,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "reference_scan": "No tracked filename consumer in actual main or the other governance drafts. Old raw path mapped in migration ledger; historical original revision preserved."
+    },
+    {
+      "old_path": "benchmarks/d3q7_plate_section_reversal.json",
+      "new_path": "benchmarks/cross_validation/thermal_plate_section_reversal/evidence/d3q7_plate_section_reversal.json",
+      "git_mode": "100644",
+      "original_git_blob": "de8614ef75ba9377eeef065044f1abacbe2bb17d",
+      "original_sha256": "948062abfbaa782b6050d8b4655320d154073bff442412d86b69b9761b1cbfc2",
+      "original_size_bytes": 2333,
+      "current_sha256": "948062abfbaa782b6050d8b4655320d154073bff442412d86b69b9761b1cbfc2",
+      "current_size_bytes": 2333,
+      "byte_identical": true,
+      "source_commit": "3705d80daa4f047988d5868ce960b70477d2a02c",
+      "source_commit_in_base_main": true,
+      "recorded_commands": {
+        "benchmark_command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmarks/plate_section_reversal.py",
+        "regression_command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q tests/test_thermal_common.py"
+      },
+      "recorded_tests": {
+        "tests": 306,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "reference_scan": "No tracked filename consumer in actual main or the other governance drafts. Old raw path mapped in migration ledger; historical original revision preserved."
+    },
+    {
+      "old_path": "benchmarks/plate_section_reversal.py",
+      "new_path": "benchmarks/cross_validation/thermal_plate_section_reversal/plate_section_reversal.py",
+      "git_mode": "100644",
+      "original_git_blob": "ab8d7b56303d49953d69a98324ea0512006f07be",
+      "original_sha256": "5668961624fa16ed4e5ddebf313e4d0c35a5348b84a7b0307945ac69bf50c10d",
+      "original_size_bytes": 5444,
+      "current_sha256": "44059bbb91d95d8d376ee2bf1d784bf9dd317bb76b4ca431ff2c69919b8fd69b",
+      "current_size_bytes": 5972,
+      "byte_identical": false,
+      "ast_identical": true,
+      "ast_sha256": "2babb728144d250e27355edc93b1d38a30438ff1f01dc2f3ab440f518eba6103",
+      "path_change": "No source-path dependency in script; imports canonical tensorlbm package. Original recorded commands remain byte-identical in two JSONs. Ruff formatting only; AST equality verified.",
+      "reference_scan": [
+        "origin/main:benchmarks/d3q7_plate_double_section_reversal.json",
+        "origin/main:benchmarks/d3q7_plate_section_reversal.json"
+      ]
+    }
+  ],
+  "case_groups": [
+    {
+      "case_id": "xval:scalar_harmonic_interval_heat",
+      "case_path": "benchmarks/cross_validation/scalar_harmonic_interval_heat",
+      "manifest": "benchmarks/cross_validation/scalar_harmonic_interval_heat/benchmark_case.json",
+      "prior_results": [
+        "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/harmonic_interval_heat_continuum.json",
+        "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/harmonic_interval_transfer.json",
+        "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/traveling_temperature_interval_heat.json"
+      ],
+      "additional_results": [
+        "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/d2q5_anisotropic_traveling_wall_flux.json",
+        "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/d2q5_insulated_low_frequency.json",
+        "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/d2q5_insulated_steady_mean.json",
+        "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/d2q5_prescribed_wall_transfer.json",
+        "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/d2q5_rotated_traveling_wall_flux.json"
+      ],
+      "current_source": [
+        "src/tensorlbm/scalar_harmonic.py",
+        "src/tensorlbm/scalar.py",
+        "tests/test_scalar_harmonic.py",
+        "tests/test_scalar_slab.py",
+        "src/tensorlbm/scalar_transport.py"
+      ]
+    },
+    {
+      "case_id": "xval:thermal_wall_pulse_history",
+      "case_path": "benchmarks/cross_validation/thermal_wall_pulse_history",
+      "manifest": "benchmarks/cross_validation/thermal_wall_pulse_history/benchmark_case.json",
+      "prior_results": [],
+      "additional_results": [
+        "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_pulse_window_heat_errors.json",
+        "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_above_threshold.json",
+        "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_cooldown.json",
+        "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_endpoint_flux.json",
+        "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_excess_heat.json",
+        "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_fixed_links.json",
+        "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_interior_peak.json",
+        "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_link_heat.json",
+        "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_peak_heat.json",
+        "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_peak_width.json",
+        "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_rise_times.json",
+        "benchmarks/cross_validation/thermal_wall_pulse_history/evidence/d3q7_wall_pulse_threshold_times.json"
+      ],
+      "current_source": [
+        "src/tensorlbm/thermal3d.py",
+        "src/tensorlbm/thermal_common.py",
+        "tests/test_thermal3d_budget.py"
+      ]
+    },
+    {
+      "case_id": "xval:thermal_plate_section_reversal",
+      "case_path": "benchmarks/cross_validation/thermal_plate_section_reversal",
+      "manifest": "benchmarks/cross_validation/thermal_plate_section_reversal/benchmark_case.json",
+      "prior_results": [],
+      "additional_results": [
+        "benchmarks/cross_validation/thermal_plate_section_reversal/evidence/d3q7_plate_double_section_reversal.json",
+        "benchmarks/cross_validation/thermal_plate_section_reversal/evidence/d3q7_plate_section_reversal.json"
+      ],
+      "current_source": [
+        "benchmarks/cross_validation/thermal_plate_section_reversal/plate_section_reversal.py",
+        "src/tensorlbm/thermal_common.py",
+        "tests/test_thermal_common.py"
+      ]
+    }
+  ],
+  "registry_main_before": 266,
+  "registry_candidate_before": 268,
+  "registry_candidate_after_expected": 270,
+  "scientific_replay": "not_run",
+  "scientific_acceptance": "not_evaluated",
+  "concurrent_format_regression": {
+    "main_unformatted": 2198,
+    "baseline": 2195,
+    "previous_repair": "docs/architecture/migrations/thermal-evidence-loose-file-retirement-2026-11-29.json",
+    "new_repair": "benchmarks/cross_validation/thermal_plate_section_reversal/plate_section_reversal.py",
+    "ast_identical": true
+  },
+  "compatibility": "Original raw result data byte-identical, source revisions all ancestors of actual base main; new path is recorded by manifest and stable case README. No tracked consumers beyond preserved historical command strings. External raw bookmarks not verified. No published documentation URL changed.",
+  "runner_cli_help": {
+    "before_command": "PYTHONPATH=src:<installed CPU torch> python benchmarks/plate_section_reversal.py --help",
+    "after_command": "PYTHONPATH=src:<installed CPU torch> python benchmarks/cross_validation/thermal_plate_section_reversal/plate_section_reversal.py --help",
+    "before_sha256": "b087adfc67d1c614efa94e903695e3807449fdfbafb784e90854e89851004729",
+    "after_sha256": "b087adfc67d1c614efa94e903695e3807449fdfbafb784e90854e89851004729",
+    "byte_identical": true,
+    "scope": "Actual CPU torch import and argparse help; no numerical solver execution."
+  }
+}
