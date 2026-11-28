@@ -1280,3 +1280,47 @@ def test_two_material_contact_decay(record_property):
             assert temperature_error < previous[0]/3 and max_heat_error < previous[1]/3
         previous = temperature_error, max_heat_error
     assert temperature_error < .001 and max_heat_error < .0001
+
+
+@pytest.mark.parametrize("n", [16, 32, 64])
+@pytest.mark.parametrize("resistance", [0., .35, math.inf])
+@pytest.mark.parametrize("walls", [(2., -1.), (-1., 2.)])
+def test_stationary_offcenter_material_contact(n, resistance, walls, record_property):
+    from tensorlbm.thermal_common import (
+        thermal_contact_plane_3d, thermal_gradient_initialization_3d, thermal_temperature_wall_pair_3d,
+    )
+
+    dx, capacity = 1/n, 2.
+    cut = 3*n//8
+    interface = cut*dx
+    k_left, k_right = .5, 4.
+    dt = dx**2/16
+    x = (torch.arange(n, dtype=torch.float64)+.5)*dx
+    k = torch.where(x < interface, torch.full_like(x, k_left), k_right)
+    q = (walls[0]-walls[1])/(interface/k_left + resistance + (1-interface)/k_right)
+    field = torch.where(x < interface, walls[0]-q*x/k_left, walls[1]+q*(1-x)/k_right)[None, None, :]
+    zero = torch.zeros_like(field)
+    grad = torch.stack(((-q/k).reshape_as(field), zero, zero))
+    tau = .5+4*k*dt/(capacity*dx**2)
+    g = thermal_gradient_initialization_3d(field, zero, zero, zero, grad, tau_T=tau, spacing=dx)
+    units = dict(dt=dt, spacing=dx, volumetric_heat_capacity=capacity)
+    max_temperature = max_flux = 0.
+    for _ in range(32):
+        post = thermal_collide_bgk_3d(g, thermal_macroscopic_3d(g), zero, zero, zero, tau)
+        g, flux = thermal_contact_plane_3d(thermal_stream_3d(post), "x", cut, resistance, **units)
+        g, (west, east) = thermal_temperature_wall_pair_3d(g, "x", walls, **units)
+        max_temperature = max(max_temperature, float((thermal_macroscopic_3d(g)-field).abs().max()))
+        max_flux = max(max_flux, *(abs(float(value)-q) for value in (west, flux, -east)))
+    record_property("max_temperature_error_K", max_temperature)
+    record_property("max_flux_error_W_m2", max_flux)
+    assert max_temperature < 1e-12 and max_flux < 1e-11
+
+
+@pytest.mark.parametrize("tau", [torch.ones(2, 3), torch.tensor([1., .5]),
+                                  torch.tensor([1., math.nan]), torch.tensor(1j)])
+def test_material_gradient_initialization_invalid_tau(tau):
+    from tensorlbm.thermal_common import thermal_gradient_initialization_3d
+
+    zero = torch.zeros(1, 1, 2)
+    with pytest.raises(ValueError):
+        thermal_gradient_initialization_3d(zero, zero, zero, zero, tau_T=tau)

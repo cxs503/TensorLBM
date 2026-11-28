@@ -188,7 +188,7 @@ def thermal_gradient_initialization_3d(
     uz: torch.Tensor,
     gradient_xyz: torch.Tensor | None = None,
     *,
-    tau_T: float,
+    tau_T: float | torch.Tensor,
     spacing: float = 1.0,
     periodic: bool | str = True,
 ) -> torch.Tensor:
@@ -200,15 +200,29 @@ def thermal_gradient_initialization_3d(
     axes (True for all, False for none, or a string such as "yz"). On other axes
     use one-sided second-order differences at the end cells, or the common
     secant for a two-cell axis. A single nonperiodic cell requires a supplied
-    gradient. The estimate uses cell temperatures only. Under diffusive
+    gradient. For a material contact supply each material's one-sided
+    gradient and its local relaxation time, broadcastable to T.shape.
+    The estimate uses cell temperatures only. Under diffusive
     scaling the leading correction is -tau*w_i*spacing*c_i.grad(T).
     Opposite directions cancel in temperature and supply the diffusive
     first moment at startup. Use the same tau and cubic spacing in the solve.
     """
     if T.ndim != 3 or not T.is_floating_point():
         raise ValueError("expected a real temperature field shaped (nz,ny,nx)")
-    if not math.isfinite(tau_T) or tau_T <= 0.5 or not math.isfinite(spacing) or spacing <= 0:
-        raise ValueError("require finite tau_T > 0.5 and positive finite spacing")
+    if not math.isfinite(spacing) or spacing <= 0:
+        raise ValueError("require positive finite spacing")
+    if isinstance(tau_T, torch.Tensor):
+        if tau_T.is_complex():
+            raise ValueError("require real relaxation times")
+        try:
+            tau_T = torch.broadcast_to(tau_T.to(T), T.shape)
+        except RuntimeError as exc:
+            raise ValueError("tau_T must broadcast to the temperature field") from exc
+        valid_tau = (torch.isfinite(tau_T) & (tau_T > .5)).all().item()
+    else:
+        valid_tau = math.isfinite(tau_T) and tau_T > .5
+    if not valid_tau:
+        raise ValueError("require finite tau_T > 0.5")
     if gradient_xyz is None:
         axes = _periodic_axes(periodic)
         components = []
