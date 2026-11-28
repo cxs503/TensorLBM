@@ -50,6 +50,7 @@ __all__ = [
     "thermal_collide_bgk_3d",
     "thermal_collide_trt_3d",
     "thermal_stream_3d",
+    "thermal_contact_plane_3d",
     "thermal_macroscopic_3d",
     "thermal_link_fluxes_3d",
     "apply_buoyancy_3d",
@@ -242,7 +243,7 @@ def thermal_collide_bgk_3d(
     ux: torch.Tensor,
     uy: torch.Tensor,
     uz: torch.Tensor,
-    tau_T: float,
+    tau_T: float | torch.Tensor,
 ) -> torch.Tensor:
     """BGK collision for the D3Q7 temperature distribution.
 
@@ -252,7 +253,7 @@ def thermal_collide_bgk_3d(
         ux:    x-velocity, shape ``(nz, ny, nx)``.
         uy:    y-velocity, shape ``(nz, ny, nx)``.
         uz:    z-velocity, shape ``(nz, ny, nx)``.
-        tau_T: Thermal relaxation time (τ_T > 0.5).
+        tau_T: Thermal relaxation time (τ_T > 0.5), scalar or broadcastable spatial field.
 
     Returns:
         Post-collision distribution, shape ``(7, nz, ny, nx)``.
@@ -320,6 +321,49 @@ def thermal_stream_3d(g: torch.Tensor) -> torch.Tensor:
 
     q_idx, z_idx, y_idx, x_idx = _stream_thermal_cache[cache_key]
     return g[q_idx, z_idx, y_idx, x_idx]
+
+
+def thermal_contact_plane_3d(
+    streamed: torch.Tensor, axis: str, face: int, resistance: float, *,
+    dt: float = 1.0, spacing: float = 1.0, volumetric_heat_capacity: float = 1.0,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Apply a half-way contact resistance after D3Q7 streaming at zero velocity.
+
+    The two materials share cell spacing and volumetric heat capacity. Their BGK
+    relaxation times may differ. Face j separates cells j-1 and j. Supply areal
+    resistance in m² K/W (infinity insulates), dt in seconds and spacing in m.
+    Return the updated populations and signed flux density towards increasing
+    coordinates in W/m², averaged over this streaming step.
+    """
+    if axis not in ("x", "y", "z"):
+        raise ValueError("axis must be x, y or z")
+    if streamed.ndim != 4 or streamed.shape[0] != 7 or not streamed.is_floating_point():
+        raise ValueError("expected real D3Q7 populations shaped (7,nz,ny,nx)")
+    direction = "xyz".index(axis)
+    dim = 2 - direction
+    if isinstance(face, bool) or not isinstance(face, int) or not 0 < face < streamed.shape[dim+1]:
+        raise ValueError("face must index an interior cell boundary")
+    if math.isnan(resistance) or resistance < 0 or not all(math.isfinite(v) and v > 0 for v in
+                                       (dt, spacing, volumetric_heat_capacity)):
+        raise ValueError("require nonnegative resistance and positive finite dt, spacing and capacity")
+    positive = 1 + 2*direction
+    forward = streamed[positive].select(dim, face)
+    backward = streamed[positive+1].select(dim, face-1)
+    scale = volumetric_heat_capacity * spacing / dt
+    # Reflection adds (1/p - 1)/(w*scale) to the bulk half-cell resistances.
+    # All six moving D3Q7 populations have weight w=1/8.
+    ratio = resistance * (scale / 8)
+    transmission = 1 / (1 + ratio)
+    transfer = transmission * (forward-backward)
+    updated = streamed.clone()
+    if 0 < ratio < 1:
+        reflected = (ratio * transmission) * (forward-backward)
+        updated[positive].select(dim, face).copy_(forward - reflected)
+        updated[positive+1].select(dim, face-1).copy_(backward + reflected)
+    elif ratio >= 1:
+        updated[positive].select(dim, face).copy_(backward + transfer)
+        updated[positive+1].select(dim, face-1).copy_(forward - transfer)
+    return updated, transfer * scale
 
 
 def thermal_link_fluxes_3d(

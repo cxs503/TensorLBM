@@ -1204,3 +1204,79 @@ def test_trt_collision_conserves_temperature_and_relaxes_each_parity():
     for bad in (0.5, float("nan"), float("inf")):
         with pytest.raises(ValueError):
             thermal_collide_trt_3d(*args, tau, tau_even=bad)
+
+
+@pytest.mark.parametrize("axis", ["x", "y", "z"])
+@pytest.mark.parametrize("resistance", [0., .25, 1., math.inf])
+def test_plane_contact_transmission(axis, resistance):
+    from tensorlbm.thermal_common import thermal_contact_plane_3d
+
+    g = torch.arange(7*3*4*5, dtype=torch.float64).reshape(7, 3, 4, 5)
+    updated, flux = thermal_contact_plane_3d(g, axis, 1, resistance, dt=.25, spacing=.5,
+                                             volumetric_heat_capacity=4.)
+    dim = 2-"xyz".index(axis)
+    pos = 1+2*"xyz".index(axis)
+    forward, backward = g[pos].select(dim, 1), g[pos+1].select(dim, 0)
+    expected = (forward-backward)/(1+resistance)
+    torch.testing.assert_close(flux, 8*expected)
+    target = g.clone()
+    target[pos].select(dim, 1).copy_(backward+expected)
+    target[pos+1].select(dim, 0).copy_(forward-expected)
+    torch.testing.assert_close(updated, target)
+
+
+@pytest.mark.parametrize("axis,face,resistance", [
+    ("bad", 1, 0.), ("x", 0, 0.), ("x", 2, 0.), ("x", 1, -1.), ("x", 1, math.nan),
+])
+def test_plane_contact_invalid_parameters(axis, face, resistance):
+    from tensorlbm.thermal_common import thermal_contact_plane_3d
+
+    with pytest.raises(ValueError):
+        thermal_contact_plane_3d(torch.ones(7, 2, 2, 2), axis, face, resistance)
+
+
+def test_two_material_contact_decay(record_property):
+    from tensorlbm.thermal_common import thermal_contact_plane_3d, thermal_temperature_wall_pair_3d
+
+    a, b = 1.5*math.pi, 4*math.pi/3
+    k = (a/b)**2
+    amplitude = a*math.cos(a/2)/(k*b*math.cos(b/2))
+    flux0 = -a*math.cos(a/2)
+    resistance = (math.sin(a/2)+amplitude*math.sin(b/2))/flux0
+    previous = None
+    for n in (16, 32, 64):
+        dx = 1/n
+        dt = dx**2/8
+        x = (torch.arange(n, dtype=torch.float64)+.5)*dx
+        mode = torch.where(x < .5, torch.sin(a*x)*math.sin(a*dx/2)/(a*dx/2),
+                           -amplitude*torch.sin(b*(1-x))*math.sin(b*dx/2)/(b*dx/2))[None, None, :]
+        zero = torch.zeros_like(mode)
+        tau = torch.where(x < .5, torch.ones_like(x), .5+.5*k)
+        g = thermal_equilibrium_3d(mode, zero, zero, zero)
+        field = mode
+        heat = 0.
+        max_heat_error = max_residual = 0.
+        for step in range(n*n//8):
+            post = thermal_collide_bgk_3d(g, field, zero, zero, zero, tau)
+            g, flux = thermal_contact_plane_3d(thermal_stream_3d(post), "x", n//2, resistance,
+                                                dt=dt, spacing=dx)
+            g, (west, east) = thermal_temperature_wall_pair_3d(g, "x", (0., 0.), dt=dt, spacing=dx)
+            updated = thermal_macroscopic_3d(g)
+            storage = dx*(updated-field)
+            residual = (storage[..., :n//2].sum()-dt*(west-flux),
+                        storage[..., n//2:].sum()-dt*(east+flux))
+            max_residual = max(max_residual, *(float(r.abs()) for r in residual))
+            field = updated
+            heat += dt*float(flux)
+            time = (step+1)*dt
+            exact_heat = -flux0*math.expm1(-a*a*time)/(a*a)
+            max_heat_error = max(max_heat_error, abs(heat-exact_heat))
+        temperature_error = float((field-math.exp(-a*a*time)*mode).abs().max())
+        for name, value in (("temperature_K", temperature_error), ("contact_heat_J_m2", max_heat_error),
+                            ("layer_balance_J_m2", max_residual)):
+            record_property(f"n{n}_{name}", value)
+        assert max_residual < 1e-13
+        if previous:
+            assert temperature_error < previous[0]/3 and max_heat_error < previous[1]/3
+        previous = temperature_error, max_heat_error
+    assert temperature_error < .001 and max_heat_error < .0001
