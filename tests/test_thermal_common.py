@@ -1261,11 +1261,12 @@ def test_two_material_contact_decay(capacity_ratio, record_property):
             post = thermal_collide_bgk_3d(g, field, zero, zero, zero, tau)
             g, flux = thermal_contact_plane_3d(thermal_stream_3d(post), "x", n//2, resistance,
                                                 dt=dt, spacing=dx, volumetric_heat_capacity=(1., capacity_ratio))
-            g, (west, east) = thermal_temperature_wall_pair_3d(g, "x", (0., 0.), dt=dt, spacing=dx)
+            g, (west, east) = thermal_temperature_wall_pair_3d(
+                g, "x", (0., 0.), dt=dt, spacing=dx, volumetric_heat_capacity=(1., capacity_ratio))
             updated = thermal_macroscopic_3d(g)
             storage = dx*(updated-field)
             residual = (storage[..., :n//2].sum()-dt*(west-flux),
-                        capacity_ratio*storage[..., n//2:].sum()-dt*(capacity_ratio*east+flux))
+                        capacity_ratio*storage[..., n//2:].sum()-dt*(east+flux))
             max_residual = max(max_residual, *(float(r.abs()) for r in residual))
             field = updated
             heat += dt*float(flux)
@@ -1287,9 +1288,11 @@ def test_two_material_contact_decay(capacity_ratio, record_property):
 @pytest.mark.parametrize("resistance", [0., .35, math.inf])
 @pytest.mark.parametrize("walls", [(2., -1.), (-1., 2.)])
 @pytest.mark.parametrize("capacity", [(2., 2.), (1., 4.), (4., 1.)])
-def test_stationary_offcenter_material_contact(n, resistance, walls, capacity, record_property):
+@pytest.mark.parametrize("wall_type", ["temperature", "mixed", "flux"])
+def test_stationary_offcenter_material_contact(n, resistance, walls, capacity, wall_type, record_property):
     from tensorlbm.thermal_common import (
         thermal_contact_plane_3d, thermal_gradient_initialization_3d, thermal_temperature_wall_pair_3d,
+        thermal_mixed_wall_pair_3d, thermal_flux_wall_pair_3d,
     )
 
     dx = 1/n
@@ -1311,8 +1314,17 @@ def test_stationary_offcenter_material_contact(n, resistance, walls, capacity, r
     for _ in range(32):
         post = thermal_collide_bgk_3d(g, thermal_macroscopic_3d(g), zero, zero, zero, tau)
         g, flux = thermal_contact_plane_3d(thermal_stream_3d(post), "x", cut, resistance, **units)
-        g, (west, east) = thermal_temperature_wall_pair_3d(g, "x", walls, dt=dt, spacing=dx)
-        west, east = capacity[0]*west, capacity[1]*east
+        if wall_type == "temperature":
+            g, (west, east) = thermal_temperature_wall_pair_3d(g, "x", walls, **units)
+        elif wall_type == "mixed":
+            # At the right wall, h*(ambient - wall temperature) = -q.
+            g, (west, east) = thermal_mixed_wall_pair_3d(
+                g, "x", ("flux", "film"), (q, walls[1]-q/3), film_coefficients=(0., 3.), **units)
+        else:
+            streamed = g
+            g = thermal_flux_wall_pair_3d(streamed, "x", (q, -q), **units)
+            west = (g[1, ..., 0]-streamed[2, ..., -1])*capacity[0]*dx/dt
+            east = (g[2, ..., -1]-streamed[1, ..., 0])*capacity[1]*dx/dt
         max_temperature = max(max_temperature, float((thermal_macroscopic_3d(g)-field).abs().max()))
         max_flux = max(max_flux, *(abs(float(value)-q) for value in (west, flux, -east)))
     record_property("max_temperature_error_K", max_temperature)

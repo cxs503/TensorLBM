@@ -337,6 +337,13 @@ def thermal_stream_3d(g: torch.Tensor) -> torch.Tensor:
     return g[q_idx, z_idx, y_idx, x_idx]
 
 
+def _capacity_pair(capacity):
+    pair = capacity if isinstance(capacity, tuple) else (capacity, capacity)
+    if len(pair) != 2 or not all(math.isfinite(c) and c > 0 for c in pair):
+        raise ValueError("provide positive finite lower and upper heat capacities")
+    return pair
+
+
 def thermal_contact_plane_3d(
     streamed: torch.Tensor, axis: str, face: int, resistance: float, *,
     dt: float = 1.0, spacing: float = 1.0, volumetric_heat_capacity: float | tuple[float, float] = 1.0,
@@ -357,16 +364,9 @@ def thermal_contact_plane_3d(
     dim = 2 - direction
     if isinstance(face, bool) or not isinstance(face, int) or not 0 < face < streamed.shape[dim+1]:
         raise ValueError("face must index an interior cell boundary")
-    capacities = volumetric_heat_capacity
-    if isinstance(capacities, tuple):
-        if len(capacities) != 2:
-            raise ValueError("provide lower and upper heat capacities")
-        lower, upper = capacities
-    else:
-        lower = upper = capacities
-    if math.isnan(resistance) or resistance < 0 or not all(math.isfinite(v) and v > 0 for v in
-                                       (dt, spacing, lower, upper)):
-        raise ValueError("require nonnegative resistance and positive finite dt, spacing and capacity")
+    lower, upper = _capacity_pair(volumetric_heat_capacity)
+    if math.isnan(resistance) or resistance < 0 or not all(math.isfinite(v) and v > 0 for v in (dt, spacing)):
+        raise ValueError("require nonnegative resistance and positive finite dt and spacing")
     positive = 1 + 2*direction
     forward = streamed[positive].select(dim, face)
     backward = streamed[positive+1].select(dim, face-1)
@@ -775,7 +775,7 @@ def thermal_flux_wall_pair_3d(
     *,
     dt: float = 1.0,
     spacing: float = 1.0,
-    volumetric_heat_capacity: float = 1.0,
+    volumetric_heat_capacity: float | tuple[float, float] = 1.0,
 ) -> torch.Tensor:
     """Impose inward heat fluxes on two opposite half-way walls.
 
@@ -785,7 +785,7 @@ def thermal_flux_wall_pair_3d(
     face shape in the remaining (z, y, x) dimension order. For time-varying
     loads, supply the average inward flux over the streaming step. Supply dt
     in seconds, normal cell spacing in meters and volumetric heat capacity
-    in J/(m³ K), or use consistent lattice units. Each incoming population reflects the outgoing one from its own
+    in J/(m³ K) as a scalar or (lower, upper) pair, or use consistent lattice units. Each incoming population reflects the outgoing one from its own
     face and adds flux*dt/(spacing*capacity) to the boundary cell.
     """
     if axis not in ("x", "y", "z"):
@@ -794,7 +794,8 @@ def thermal_flux_wall_pair_3d(
         raise ValueError("provide real floating D3Q7 populations shaped (7,nz,ny,nx)")
     if len(inward_flux) != 2:
         raise ValueError("provide two inward fluxes")
-    if not all(math.isfinite(v) and v > 0 for v in (dt, spacing, volumetric_heat_capacity)):
+    capacities = _capacity_pair(volumetric_heat_capacity)
+    if not all(math.isfinite(v) and v > 0 for v in (dt, spacing)):
         raise ValueError("dt, spacing and volumetric heat capacity must be positive and finite")
     direction = "xyz".index(axis)
     positive = 1 + 2 * direction
@@ -815,11 +816,10 @@ def thermal_flux_wall_pair_3d(
         if not finite:
             raise ValueError("inward flux must be finite")
         fluxes.append(flux)
-    scale = dt / (spacing * volumetric_heat_capacity)
     updated = g.clone()
     # Periodic streaming put each outgoing population on the opposite face.
-    updated[positive].select(dim, 0).copy_(g[negative].select(dim, -1) + fluxes[0] * scale)
-    updated[negative].select(dim, -1).copy_(g[positive].select(dim, 0) + fluxes[1] * scale)
+    updated[positive].select(dim, 0).copy_(g[negative].select(dim, -1) + fluxes[0] * (dt / (spacing * capacities[0])))
+    updated[negative].select(dim, -1).copy_(g[positive].select(dim, 0) + fluxes[1] * (dt / (spacing * capacities[1])))
     return updated
 
 
@@ -856,7 +856,7 @@ def thermal_temperature_wall_pair_3d(
     *,
     dt: float = 1.0,
     spacing: float = 1.0,
-    volumetric_heat_capacity: float = 1.0,
+    volumetric_heat_capacity: float | tuple[float, float] = 1.0,
 ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor]]:
     """Apply two half-way Dirichlet walls in cell-centered D3Q7 diffusion.
 
@@ -864,7 +864,8 @@ def thermal_temperature_wall_pair_3d(
     by 2*w*T_wall minus the population leaving that same face. Supply lower and
     upper wall temperatures as scalars or face arrays in remaining (z,y,x)
     order. Returns the updated populations and the lower and upper net fluxes
-    into the material during this step (W/m²). Wall-normal velocity is zero.
+    into the material during this step (W/m²). Supply a common capacity or a
+    (lower, upper) pair in J/(m³ K). Wall-normal velocity is zero.
     """
     return thermal_mixed_wall_pair_3d(
         g,
@@ -886,7 +887,7 @@ def thermal_mixed_wall_pair_3d(
     film_coefficients: tuple[float | torch.Tensor, float | torch.Tensor] = (0.0, 0.0),
     dt: float = 1.0,
     spacing: float = 1.0,
-    volumetric_heat_capacity: float = 1.0,
+    volumetric_heat_capacity: float | tuple[float, float] = 1.0,
 ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor]]:
     """Apply independent half-way conditions on the lower and upper faces after periodic streaming.
 
@@ -895,13 +896,15 @@ def thermal_mixed_wall_pair_3d(
     a nonnegative film coefficient in W/(m² K) for that side. The half-way
     temperature and inward heat flux satisfy q=h*(ambient-T_wall). Face arrays follow the remaining (z,y,x) axes.
     Returns updated populations and the actual lower and upper inward link fluxes
-    over this step. The cell-centered diffusion model assumes zero normal velocity.
+    over this step. Capacities can be a scalar or a (lower, upper) pair in J/(m³ K).
+    The cell-centered diffusion model assumes zero normal velocity.
     """
     if axis not in ("x", "y", "z") or len(wall_values) != 2 or len(wall_types) != 2:
         raise ValueError("provide a coordinate axis, two wall types and two wall values")
     if g.ndim != 4 or g.shape[0] != 7 or min(g.shape[1:]) < 1 or not g.is_floating_point():
         raise ValueError("provide real floating D3Q7 populations shaped (7,nz,ny,nx)")
-    if not all(math.isfinite(v) and v > 0 for v in (dt, spacing, volumetric_heat_capacity)):
+    capacities = _capacity_pair(volumetric_heat_capacity)
+    if not all(math.isfinite(v) and v > 0 for v in (dt, spacing)):
         raise ValueError("dt, spacing and volumetric heat capacity must be positive and finite")
     if any(kind not in ("temperature", "flux", "film") for kind in wall_types):
         raise ValueError("each wall type must be temperature, flux or film")
@@ -916,6 +919,7 @@ def thermal_mixed_wall_pair_3d(
     for side, (incoming, outgoing, index) in enumerate(
         ((positive, negative, 0), (negative, positive, -1))
     ):
+        capacity = capacities[side]
         wall = wall_values[side]
         escaped = g[outgoing].select(dim, -1 if index == 0 else 0)
         if torch.is_complex(torch.as_tensor(wall)):
@@ -936,12 +940,12 @@ def thermal_mixed_wall_pair_3d(
                 )
             # Enforce the film law with T_wall=(incoming+escaped)/(2*w).
             weight = _w_thermal(g.device)[incoming].to(g.dtype)
-            conductance = 2 * weight * (volumetric_heat_capacity * spacing / dt)
+            conductance = 2 * weight * (capacity * spacing / dt)
             reflected = escaped + (h / (h + conductance)) * (2 * weight * value - 2 * escaped)
         else:
-            reflected = escaped + value * (dt / (volumetric_heat_capacity * spacing))
+            reflected = escaped + value * (dt / (capacity * spacing))
         updated[incoming].select(dim, index).copy_(reflected)
-        fluxes.append((reflected - escaped) * (volumetric_heat_capacity * spacing / dt))
+        fluxes.append((reflected - escaped) * (capacity * spacing / dt))
     return updated, (fluxes[0], fluxes[1])
 
 
