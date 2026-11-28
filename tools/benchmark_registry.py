@@ -242,26 +242,47 @@ def build_registry(root: Path = ROOT) -> tuple[list[dict], list[str]]:
     return records, errors
 
 
-def benchmark_asset_index(records: list[dict], root: Path) -> dict:
-    """Index every tracked benchmark path, retaining the basis of case attribution."""
+CASE_ASSET_FIELDS = ("source", "config", "reference_files", "results", "documentation", "evidence")
+
+
+def case_link_index(records: list[dict]) -> tuple[dict, dict]:
+    """Keep exact declarations and directory membership separate.
+
+    A shared reference can legitimately have multiple owners. Roles describe
+    the registry association, not the validity of its scientific claims.
+    """
     variants = defaultdict(set)
-    declared = defaultdict(set)
+    links = defaultdict(lambda: defaultdict(set))
+
+    def declare(path, case_id, role):
+        if isinstance(path, str) and path:
+            links[PurePosixPath(path)][case_id].add(role)
+
     for row in records:
         case_id = row["id"]
         for variant in row["variants"]:
             variants[PurePosixPath(variant["path"])].add(case_id)
-            for field in ("source", "config", "reference_files", "results", "documentation"):
-                for path in variant[field]:
-                    declared[path].add(case_id)
+            for field in CASE_ASSET_FIELDS:
+                for path in variant.get(field, []):
+                    declare(path, case_id, field)
+        for kind, manual in row["tutorial"].items():
+            declare(manual["path"], case_id, f"tutorial.{kind}")
+        for kind in ("cross_validation", "standalone_campaign"):
+            if kind in row:
+                declare(row[kind].get("manifest"), case_id, "case_manifest")
         for entry in row["validation_matrix"]:
-            artifact = entry["definition"].get("measure", {}).get("artifact")
-            if artifact:
-                declared[artifact].add(case_id)
+            declare(entry["definition"].get("measure", {}).get("artifact"), case_id, "matrix.measure_artifact")
+            comparison = entry.get("archived_comparison")
+            if comparison:
+                declare(comparison.get("artifact"), case_id, "matrix.archived_artifact")
+                declare(comparison.get("path"), case_id, "matrix.comparison_report")
+    return variants, links
 
-    indexed = subprocess.check_output(["git", "ls-files", "--stage", "-z", "--", "benchmarks"], cwd=root)
-    assets = []
-    unassigned = defaultdict(int)
-    for entry in indexed.split(b"\0"):
+
+def staged_assets(root: Path, *areas: str):
+    """Read Git index object identities, not filesystem guesses."""
+    raw = subprocess.check_output(["git", "ls-files", "--stage", "-z", "--", *areas], cwd=root)
+    for entry in raw.split(b"\0"):
         if not entry:
             continue
         metadata, raw_path = entry.split(b"\t", 1)
@@ -269,16 +290,75 @@ def benchmark_asset_index(records: list[dict], root: Path) -> dict:
         path = PurePosixPath(raw_path.decode("utf-8"))
         if stage != "0":
             raise ValueError(f"Unresolved merge for {path}")
-        nearest = next((parent for parent in path.parents if parent in variants), None)
-        directory_ids = sorted(variants[nearest]) if nearest else []
-        declared_ids = sorted(declared.get(str(path), ()))
-        if not directory_ids and not declared_ids:
-            group = str(PurePosixPath(*path.parts[:2])) if len(path.parts) > 2 else "benchmarks"
+        yield path, mode, oid
+
+
+def explicit_links(links: dict, path: PurePosixPath) -> list[dict]:
+    return [{"case_id": case_id, "roles": sorted(roles)} for case_id, roles in sorted(links.get(path, {}).items())]
+
+
+def asset_record(path: PurePosixPath, mode: str, oid: str, variants: dict, links: dict) -> dict:
+    nearest = next((parent for parent in path.parents if parent in variants), None)
+    return {
+        "path": str(path), "git_oid": oid, "git_mode": mode,
+        "declared_case_ids": sorted(links.get(path, ())),
+        "directory_case_ids": sorted(variants[nearest]) if nearest else [],
+    }
+
+
+def unassigned_summary(assets: list[dict]) -> dict:
+    unassigned = defaultdict(int)
+    for asset in assets:
+        if not asset["directory_case_ids"] and not asset["declared_case_ids"]:
+            path = PurePosixPath(asset["path"])
+            group = str(PurePosixPath(*path.parts[:2])) if len(path.parts) > 2 else path.parts[0]
             unassigned[group] += 1
-        assets.append({"path": str(path), "git_oid": oid, "git_mode": mode,
-                       "declared_case_ids": declared_ids, "directory_case_ids": directory_ids})
-    return {"assets": assets, "tracked_count": len(assets),
-            "unassigned_count": sum(unassigned.values()), "unassigned_by_directory": dict(sorted(unassigned.items()))}
+    return {"tracked_count": len(assets), "unassigned_count": sum(unassigned.values()),
+            "unassigned_by_directory": dict(sorted(unassigned.items()))}
+
+
+def benchmark_asset_index(records: list[dict], root: Path) -> dict:
+    """Keep the existing benchmark-only index shape, with complete case links."""
+    variants, links = case_link_index(records)
+    assets = [asset_record(path, mode, oid, variants, links)
+              for path, mode, oid in staged_assets(root, "benchmarks")]
+    return {"assets": assets, **unassigned_summary(assets)}
+
+
+def evidence_asset_index(records: list[dict], root: Path) -> dict:
+    """Index search roots plus every explicitly associated tracked file.
+
+    Out-of-scope paths are included only through an exact registry association.
+    Unassigned files and untracked declarations are separate observations; they
+    are not automatically missing benchmark evidence or acceptance failures.
+    """
+    variants, links = case_link_index(records)
+    scoped = tuple(PurePosixPath(area) for area in ASSET_ROOTS)
+    assets = []
+    tracked = set()
+    for path, mode, oid in staged_assets(root):
+        tracked.add(path)
+        if path in links or any(path == area or area in path.parents for area in scoped):
+            asset = asset_record(path, mode, oid, variants, links)
+            asset["case_links"] = explicit_links(links, path)
+            assets.append(asset)
+    missing = [{"path": str(path), "case_links": explicit_links(links, path)}
+               for path in sorted(links.keys() - tracked)]
+    return {"schema_version": 1, "scope_roots": list(ASSET_ROOTS), "assets": assets,
+            **unassigned_summary(assets), "untracked_declarations": missing}
+
+
+def exact_asset(records: list[dict], root: Path, value: str) -> dict | None:
+    """Resolve one exact repository-relative tracked path; never guess by name."""
+    path = PurePosixPath(value)
+    if path.is_absolute() or not path.parts or ".." in path.parts:
+        return None
+    variants, links = case_link_index(records)
+    for indexed_path, mode, oid in staged_assets(root, f":(literal){path}"):
+        if indexed_path == path:
+            return {**asset_record(path, mode, oid, variants, links),
+                    "case_links": explicit_links(links, path)}
+    return None
 
 
 def main() -> int:
@@ -287,7 +367,11 @@ def main() -> int:
     group.add_argument("--json", action="store_true", help="export the complete registry")
     group.add_argument("--asset-index", action="store_true",
                        help="index every tracked benchmark file, with explicit and directory-based case links")
-    group.add_argument("--case", help="look up a case ID or registered case path")
+    group.add_argument("--evidence-index", action="store_true",
+                       help="index tracked evidence/search roots and all exact registry associations")
+    group.add_argument("--owner-of", metavar="PATH",
+                       help="look up case associations for an exact tracked repository-relative file")
+    group.add_argument("--case", help="look up a case ID, registered case path or associated tracked file")
     group.add_argument("--find-asset", metavar="TEXT",
                        help="search tracked paths across benchmarks, docs, development and xval")
     args = parser.parse_args()
@@ -306,25 +390,41 @@ def main() -> int:
         parser.exit(1, f"Cannot read benchmark registry inputs: {exc}\n")
     if errors:
         parser.exit(1, "\n".join(errors) + "\n")
-    if args.asset_index:
+    if args.asset_index or args.evidence_index or args.owner_of is not None:
         try:
-            inventory = benchmark_asset_index(records, ROOT)
-        except ValueError as exc:
-            parser.exit(1, f"Cannot index benchmark files: {exc}\n")
+            if args.owner_of is not None:
+                inventory = exact_asset(records, ROOT, args.owner_of)
+                if inventory is None:
+                    parser.exit(1, f"Unknown tracked file: {args.owner_of}\n")
+            elif args.evidence_index:
+                inventory = evidence_asset_index(records, ROOT)
+            else:
+                inventory = benchmark_asset_index(records, ROOT)
+        except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+            parser.exit(1, f"Cannot index evidence files: {exc}\n")
         print(json.dumps(inventory, ensure_ascii=False, indent=2))
         return 0
     if args.case:
         case_keys = {args.case}
         if args.case.startswith("xval/"):
             case_keys.add(args.case.replace("xval/", "xval:", 1))
-        records = [
+        selected = [
             row for row in records
             if row["id"] in case_keys
             or any(v["path"] == args.case for v in row["variants"])
             or any(f"matrix:{entry['id']}" == args.case for entry in row["validation_matrix"])
         ]
-        if not records:
+        if not selected:
+            try:
+                asset = exact_asset(records, ROOT, args.case)
+            except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+                parser.exit(1, f"Cannot look up evidence file: {exc}\n")
+            if asset:
+                owners = set(asset["declared_case_ids"]) | set(asset["directory_case_ids"])
+                selected = [row for row in records if row["id"] in owners]
+        if not selected:
             parser.exit(1, f"Unknown case: {args.case}\n")
+        records = selected
     if args.json or args.case:
         print(json.dumps({"schema_version": 1, "cases": records}, ensure_ascii=False, indent=2))
     else:

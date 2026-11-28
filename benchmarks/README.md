@@ -2,8 +2,11 @@
 
 Find the [published case manuals and downloads](../docs/benchmarks/tutorials/README.md).
 Use `python tools/benchmark_registry.py --find-asset couette` to search tracked
-paths in benchmarks, docs, experiments, xval, audit and audits, including files
-outside the case registry.
+paths in benchmarks, docs, development, xval and packaged verification refdata,
+including files outside the case registry. Use `--owner-of <exact-tracked-path>`
+to see explicit case IDs and association roles, Git blob identity, and separately
+the nearest case-directory membership. `--case <exact-tracked-path>` retrieves
+all associated case records; shared evidence can refer to more than one case.
 
 Start with [STATUS.md](STATUS.md) and the individual case's report. Lifecycle folders
 already exist; their names alone are not independent proof of physical validity.
@@ -37,9 +40,16 @@ A missing comparison is returned as null.
 Use `--case xval:ludwig_fe_stress` to find the analytic criteria, both CLI paths, the archived result and the dated CPU replay.
 Register cross-validations under `benchmarks/cross_validation/<case>/benchmark_case.json`; case IDs retain the `xval:` prefix.
 Use `--asset-index` to export all Git-tracked benchmark files with their object IDs.
-Each entry distinguishes explicit case links from membership in the nearest
-registered case directory. Files with neither association remain listed and
-counted by directory. Standalone campaigns use `benchmarks/<name>/benchmark_case.json`
+Each entry distinguishes explicit case links (including `evidence` and
+manifest files) from membership in the nearest registered case directory.
+Use `--evidence-index` for the full search-root inventory plus explicitly linked
+tracked files elsewhere, including manuals, reference arrays and audit data.
+Its `case_links` list records the exact roles of each association and
+`untracked_declarations` reports legacy declarations with no Git index entry.
+Files with neither association remain listed and counted by directory; this is
+an unattributed inventory, not a claim that all such files need a case.
+Neither index is a scientific verdict or proof of external data availability. See the
+[evidence-index governance ledger](../docs/architecture/migrations/evidence-owner-lookup-2026-11-28.json). Standalone campaigns use `benchmarks/<name>/benchmark_case.json`
 and can be queried as `--case campaign:<name>`, for example `campaign:dam_break_ritter`.
 Use `--json` to export all records from the published tutorial catalogue, the validation matrix and
 the immediate lifecycle/case-pool directories, and explicitly registered campaigns and cross-validations. The registry

@@ -160,6 +160,119 @@ class BenchmarkRegistryTests(unittest.TestCase):
         key = "benchmarks/p161w2_n05_oscillating_foil/artifacts/results.json"
         self.assertEqual(assets[key]["declared_case_ids"], ["campaign:p161w2_n05_oscillating_foil"])
 
+    def test_exact_evidence_lookup_preserves_shared_and_unassigned_paths(self):
+        def owner(path):
+            data = subprocess.check_output(
+                [sys.executable, "tools/benchmark_registry.py", "--owner-of", path], cwd=ROOT,
+            )
+            return json.loads(data)
+
+        evidence = "development/audit/m15893/repro/artifacts/jurin_closed_box.json"
+        item = owner(evidence)
+        self.assertEqual(item["declared_case_ids"], ["benchmarks/case_pool/capillary_rise"])
+        self.assertEqual(item["directory_case_ids"], [])
+        self.assertEqual(item["case_links"], [
+            {"case_id": "benchmarks/case_pool/capillary_rise", "roles": ["evidence"]},
+        ])
+        self.assertEqual(self.registry("--case", evidence),
+                         self.registry("--case", "benchmarks/case_pool/capillary_rise"))
+        original_blob = subprocess.check_output(["git", "ls-files", "-s", "--", evidence], cwd=ROOT,
+                                                text=True).split()[1]
+        self.assertEqual(item["git_oid"], original_blob)
+
+        shared = "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
+        row = owner(shared)
+        self.assertEqual(row["declared_case_ids"], [
+            "benchmarks/verified/mcmp_stratified_poiseuille", "xval:mcmp_two_lattice_shan_chen",
+            "xval:mcmp_velocity_mixing",
+        ])
+        self.assertEqual(row["directory_case_ids"], ["benchmarks/verified/mcmp_stratified_poiseuille"])
+        self.assertEqual({case["id"] for case in self.registry("--case", shared)}, set(row["declared_case_ids"]))
+        self.assertEqual({link["case_id"]: link["roles"] for link in row["case_links"]}, {
+            "benchmarks/verified/mcmp_stratified_poiseuille": ["source"],
+            "xval:mcmp_two_lattice_shan_chen": ["reference_files"],
+            "xval:mcmp_velocity_mixing": ["reference_files"],
+        })
+
+        manual = self.registry("--case", "couette_2d")[0]["tutorial"]["manual"]["path"]
+        self.assertEqual(owner(manual)["case_links"], [{"case_id": "couette_2d", "roles": ["tutorial.manual"]}])
+        readme = owner("benchmarks/README.md")
+        self.assertEqual(readme["declared_case_ids"], [])
+        self.assertEqual(readme["directory_case_ids"], [])
+        self.assertEqual(readme["case_links"], [])
+        for flag, path in (("--owner-of", "benchmarks/no_such_governance_file"),
+                           ("--owner-of", "benchmarks"),
+                           ("--owner-of", "../outside_checkout"),
+                           ("--case", "benchmarks/README.md")):
+            result = subprocess.run([sys.executable, "tools/benchmark_registry.py", flag, path],
+                                    cwd=ROOT, capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertFalse(result.stdout)
+
+    def test_evidence_inventory_matches_tracked_roots_and_exact_registry_links(self):
+        records = self.registry("--json")
+        data = subprocess.check_output(
+            [sys.executable, "tools/benchmark_registry.py", "--evidence-index"], cwd=ROOT,
+        )
+        index = json.loads(data)
+        assets = {row["path"]: row for row in index["assets"]}
+        tracked = {}
+        for item in subprocess.check_output(["git", "ls-files", "-s", "-z"], cwd=ROOT).split(b"\0"):
+            if item:
+                metadata, path = item.decode().split("\t", 1)
+                tracked[path] = metadata.split()[:2]
+        scope = ("benchmarks", "docs", "development", "xval", "src/tensorlbm/verification/refdata")
+        self.assertEqual(index["scope_roots"], list(scope))
+        explicit = {}
+        def declare(path, case_id, role):
+            if path:
+                explicit.setdefault(path, {}).setdefault(case_id, set()).add(role)
+        variants = {}
+        fields = ("source", "config", "reference_files", "results", "documentation", "evidence")
+        for record in records:
+            case_id = record["id"]
+            for variant in record["variants"]:
+                variants.setdefault(variant["path"], set()).add(case_id)
+                for field in fields:
+                    for path in variant.get(field, []):
+                        declare(path, case_id, field)
+            for field, manual in record["tutorial"].items():
+                declare(manual["path"], case_id, f"tutorial.{field}")
+            for kind in ("cross_validation", "standalone_campaign"):
+                if kind in record:
+                    declare(record[kind].get("manifest"), case_id, "case_manifest")
+            for entry in record["validation_matrix"]:
+                declare(entry["definition"].get("measure", {}).get("artifact"), case_id, "matrix.measure_artifact")
+                if comparison := entry.get("archived_comparison"):
+                    declare(comparison.get("artifact"), case_id, "matrix.archived_artifact")
+                    declare(comparison.get("path"), case_id, "matrix.comparison_report")
+        expected = {p for p in tracked if p in explicit or any(p.startswith(r + "/") or p == r for r in scope)}
+        self.assertEqual(index["tracked_count"], len(expected))
+        self.assertEqual(set(assets), expected)
+        for path, asset in assets.items():
+            self.assertEqual([asset["git_mode"], asset["git_oid"]], tracked[path])
+            associations = {item["case_id"]: set(item["roles"]) for item in asset["case_links"]}
+            self.assertEqual(associations, explicit.get(path, {}))
+            self.assertEqual(asset["declared_case_ids"], sorted(associations))
+            parents = path.split("/")[:-1]
+            nearest = next(("/".join(parents[:n]) for n in range(len(parents), 0, -1)
+                            if "/".join(parents[:n]) in variants), None)
+            self.assertEqual(asset["directory_case_ids"], sorted(variants.get(nearest, ())))
+        self.assertEqual({row["path"] for row in index["untracked_declarations"]}, set(explicit) - set(tracked))
+        self.assertEqual(index["unassigned_count"],
+                         sum(not row["declared_case_ids"] and not row["directory_case_ids"] for row in assets.values()))
+        self.assertEqual(sum(index["unassigned_by_directory"].values()), index["unassigned_count"])
+
+        old = json.loads(subprocess.check_output(
+            [sys.executable, "tools/benchmark_registry.py", "--asset-index"], cwd=ROOT,
+        ))
+        for row in old["assets"]:
+            self.assertEqual(row, {k: v for k, v in assets[row["path"]].items() if k != "case_links"})
+        evidence_only = "benchmarks/case_pool/backward_step_armaly/evidence/cli_re100_m16/field.npz"
+        self.assertEqual(assets[evidence_only]["case_links"], [
+            {"case_id": "benchmarks/case_pool/backward_step_armaly", "roles": ["evidence"]},
+        ])
+
     def test_trt_and_beam_archive_cases_preserve_reference_assets(self):
         for name, ref, result in (
             ("trt_lambda_magic", "fields.npz", "results_wall_lambda.json"),
