@@ -1235,11 +1235,12 @@ def test_plane_contact_invalid_parameters(axis, face, resistance):
         thermal_contact_plane_3d(torch.ones(7, 2, 2, 2), axis, face, resistance)
 
 
-def test_two_material_contact_decay(record_property):
+@pytest.mark.parametrize("capacity_ratio", [1., 256/81])
+def test_two_material_contact_decay(capacity_ratio, record_property):
     from tensorlbm.thermal_common import thermal_contact_plane_3d, thermal_temperature_wall_pair_3d
 
     a, b = 1.5*math.pi, 4*math.pi/3
-    k = (a/b)**2
+    k = capacity_ratio*(a/b)**2
     amplitude = a*math.cos(a/2)/(k*b*math.cos(b/2))
     flux0 = -a*math.cos(a/2)
     resistance = (math.sin(a/2)+amplitude*math.sin(b/2))/flux0
@@ -1251,7 +1252,7 @@ def test_two_material_contact_decay(record_property):
         mode = torch.where(x < .5, torch.sin(a*x)*math.sin(a*dx/2)/(a*dx/2),
                            -amplitude*torch.sin(b*(1-x))*math.sin(b*dx/2)/(b*dx/2))[None, None, :]
         zero = torch.zeros_like(mode)
-        tau = torch.where(x < .5, torch.ones_like(x), .5+.5*k)
+        tau = torch.where(x < .5, torch.ones_like(x), .5+.5*k/capacity_ratio)
         g = thermal_equilibrium_3d(mode, zero, zero, zero)
         field = mode
         heat = 0.
@@ -1259,12 +1260,12 @@ def test_two_material_contact_decay(record_property):
         for step in range(n*n//8):
             post = thermal_collide_bgk_3d(g, field, zero, zero, zero, tau)
             g, flux = thermal_contact_plane_3d(thermal_stream_3d(post), "x", n//2, resistance,
-                                                dt=dt, spacing=dx)
+                                                dt=dt, spacing=dx, volumetric_heat_capacity=(1., capacity_ratio))
             g, (west, east) = thermal_temperature_wall_pair_3d(g, "x", (0., 0.), dt=dt, spacing=dx)
             updated = thermal_macroscopic_3d(g)
             storage = dx*(updated-field)
             residual = (storage[..., :n//2].sum()-dt*(west-flux),
-                        storage[..., n//2:].sum()-dt*(east+flux))
+                        capacity_ratio*storage[..., n//2:].sum()-dt*(capacity_ratio*east+flux))
             max_residual = max(max_residual, *(float(r.abs()) for r in residual))
             field = updated
             heat += dt*float(flux)
@@ -1285,12 +1286,13 @@ def test_two_material_contact_decay(record_property):
 @pytest.mark.parametrize("n", [16, 32, 64])
 @pytest.mark.parametrize("resistance", [0., .35, math.inf])
 @pytest.mark.parametrize("walls", [(2., -1.), (-1., 2.)])
-def test_stationary_offcenter_material_contact(n, resistance, walls, record_property):
+@pytest.mark.parametrize("capacity", [(2., 2.), (1., 4.), (4., 1.)])
+def test_stationary_offcenter_material_contact(n, resistance, walls, capacity, record_property):
     from tensorlbm.thermal_common import (
         thermal_contact_plane_3d, thermal_gradient_initialization_3d, thermal_temperature_wall_pair_3d,
     )
 
-    dx, capacity = 1/n, 2.
+    dx = 1/n
     cut = 3*n//8
     interface = cut*dx
     k_left, k_right = .5, 4.
@@ -1301,14 +1303,16 @@ def test_stationary_offcenter_material_contact(n, resistance, walls, record_prop
     field = torch.where(x < interface, walls[0]-q*x/k_left, walls[1]+q*(1-x)/k_right)[None, None, :]
     zero = torch.zeros_like(field)
     grad = torch.stack(((-q/k).reshape_as(field), zero, zero))
-    tau = .5+4*k*dt/(capacity*dx**2)
+    local_capacity = torch.where(x < interface, torch.full_like(x, capacity[0]), capacity[1])
+    tau = .5+4*k*dt/(local_capacity*dx**2)
     g = thermal_gradient_initialization_3d(field, zero, zero, zero, grad, tau_T=tau, spacing=dx)
     units = dict(dt=dt, spacing=dx, volumetric_heat_capacity=capacity)
     max_temperature = max_flux = 0.
     for _ in range(32):
         post = thermal_collide_bgk_3d(g, thermal_macroscopic_3d(g), zero, zero, zero, tau)
         g, flux = thermal_contact_plane_3d(thermal_stream_3d(post), "x", cut, resistance, **units)
-        g, (west, east) = thermal_temperature_wall_pair_3d(g, "x", walls, **units)
+        g, (west, east) = thermal_temperature_wall_pair_3d(g, "x", walls, dt=dt, spacing=dx)
+        west, east = capacity[0]*west, capacity[1]*east
         max_temperature = max(max_temperature, float((thermal_macroscopic_3d(g)-field).abs().max()))
         max_flux = max(max_flux, *(abs(float(value)-q) for value in (west, flux, -east)))
     record_property("max_temperature_error_K", max_temperature)
@@ -1324,3 +1328,12 @@ def test_material_gradient_initialization_invalid_tau(tau):
     zero = torch.zeros(1, 1, 2)
     with pytest.raises(ValueError):
         thermal_gradient_initialization_3d(zero, zero, zero, zero, tau_T=tau)
+
+
+@pytest.mark.parametrize("capacities", [(1.,), (1., 0.), (-1., 1.), (math.inf, 1.), (1., math.nan)])
+def test_contact_plane_invalid_material_capacity(capacities):
+    from tensorlbm.thermal_common import thermal_contact_plane_3d
+
+    with pytest.raises(ValueError):
+        thermal_contact_plane_3d(torch.zeros(7, 2, 2, 2), "x", 1, .25,
+                                 volumetric_heat_capacity=capacities)

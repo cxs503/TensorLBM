@@ -339,12 +339,12 @@ def thermal_stream_3d(g: torch.Tensor) -> torch.Tensor:
 
 def thermal_contact_plane_3d(
     streamed: torch.Tensor, axis: str, face: int, resistance: float, *,
-    dt: float = 1.0, spacing: float = 1.0, volumetric_heat_capacity: float = 1.0,
+    dt: float = 1.0, spacing: float = 1.0, volumetric_heat_capacity: float | tuple[float, float] = 1.0,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """Apply a half-way contact resistance after D3Q7 streaming at zero velocity.
 
-    The two materials share cell spacing and volumetric heat capacity. Their BGK
-    relaxation times may differ. Face j separates cells j-1 and j. Supply areal
+    The materials share cell spacing. Supply a common volumetric heat capacity
+    or a (lower, upper) pair in J/(m³ K). BGK relaxation times may differ. Face j separates cells j-1 and j. Supply areal
     resistance in m² K/W (infinity insulates), dt in seconds and spacing in m.
     Return the updated populations and signed flux density towards increasing
     coordinates in W/m², averaged over this streaming step.
@@ -357,20 +357,34 @@ def thermal_contact_plane_3d(
     dim = 2 - direction
     if isinstance(face, bool) or not isinstance(face, int) or not 0 < face < streamed.shape[dim+1]:
         raise ValueError("face must index an interior cell boundary")
+    capacities = volumetric_heat_capacity
+    if isinstance(capacities, tuple):
+        if len(capacities) != 2:
+            raise ValueError("provide lower and upper heat capacities")
+        lower, upper = capacities
+    else:
+        lower = upper = capacities
     if math.isnan(resistance) or resistance < 0 or not all(math.isfinite(v) and v > 0 for v in
-                                       (dt, spacing, volumetric_heat_capacity)):
+                                       (dt, spacing, lower, upper)):
         raise ValueError("require nonnegative resistance and positive finite dt, spacing and capacity")
     positive = 1 + 2*direction
     forward = streamed[positive].select(dim, face)
     backward = streamed[positive+1].select(dim, face-1)
-    scale = volumetric_heat_capacity * spacing / dt
+    # Each side gains or loses the same energy. The resulting changes in
+    # temperature populations scale inversely with that material's capacity.
+    smaller, larger = min(lower, upper), max(lower, upper)
+    effective = smaller / (.5 + .5*(smaller/larger))
+    scale = effective * spacing / dt
     # Reflection adds (1/p - 1)/(w*scale) to the bulk half-cell resistances.
     # All six moving D3Q7 populations have weight w=1/8.
     ratio = resistance * (scale / 8)
     transmission = 1 / (1 + ratio)
     transfer = transmission * (forward-backward)
     updated = streamed.clone()
-    if 0 < ratio < 1:
+    if lower != upper:
+        updated[positive].select(dim, face).copy_(backward + (effective/upper)*transfer)
+        updated[positive+1].select(dim, face-1).copy_(forward - (effective/lower)*transfer)
+    elif 0 < ratio < 1:
         reflected = (ratio * transmission) * (forward-backward)
         updated[positive].select(dim, face).copy_(forward - reflected)
         updated[positive+1].select(dim, face-1).copy_(backward + reflected)
