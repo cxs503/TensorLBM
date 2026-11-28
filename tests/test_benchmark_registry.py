@@ -309,6 +309,48 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertIn(f"{archive}/cmb5_verdict.json", variant["evidence"])
         self.assertIn(f"{archive}/arms/cmb5_parity/result.json.gz", variant["evidence"])
 
+    def test_remaining_xval_rounds_preserve_protocols_and_shared_bundle(self):
+        records = {row["id"]: row for row in self.registry("--json")}
+        ledger = json.loads((ROOT / "docs/architecture/migrations/"
+                             "remaining-xval-rounds-index-2026-11-28.json").read_text())
+        fields = ("source", "config", "documentation", "reference_files", "results", "evidence")
+        shared = ledger["intentionally_shared_asset"]["path"]
+        for group in ledger["groups"]:
+            directory = group["case_directory"]
+            owner = directory if "/case_pool/" in directory else f"xval:{Path(directory).name}"
+            case = records[owner]
+            self.assertEqual(case["current_acceptance"], "not_evaluated")
+            variant = case["variants"][0]
+            self.assertEqual(variant["path"], directory)
+            registered = {p for field in fields for p in variant.get(field, [])}
+            self.assertEqual(len(group["legacy_files"]), group["legacy_count"])
+            self.assertTrue(set(group["legacy_files"]) <= registered)
+            for path in group["legacy_files"]:
+                owners = {case_id for case_id, record in records.items()
+                          if any(path in v.get(field, []) for v in record["variants"] for field in fields)}
+                expected = {owner}
+                if path == shared:
+                    expected.add(ledger["intentionally_shared_asset"]["previous_owner"])
+                self.assertEqual(owners, expected, path)
+
+        nebb = records["xval:nebb_steady_followup_rounds"]["variants"][0]
+        self.assertIn(shared, nebb["evidence"])
+        self.assertNotIn(shared, nebb["results"])
+        early = records["xval:nebb_steady_early_rounds"]["variants"][0]
+        self.assertEqual(early["results"], ["docs/board_audit/m17963/rerun/xval_nebb_bodyforce_driver.json"])
+        method = records["benchmarks/case_pool/xval_method_selection"]
+        self.assertIn("benchmarks/case_pool/xval_method_selection/run_case.py", method["variants"][0]["source"])
+        self.assertFalse(method["standalone_campaign"]["criteria"]["historical_round1_all_oss_arms_within_15pct"])
+        self.assertNotIn("xval:pressure_tensor_equilibrium_transplant", records)
+        self.assertNotIn("xval:scmp_two_component_planar_interface", records)
+        self.assertEqual(ledger["top_level_directories_before"], ledger["top_level_directories_after"])
+        self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+        for original in ledger["entries"]:
+            self.assertEqual(original["old_path"], original["new_path"])
+            self.assertTrue(original["byte_identical"])
+            self.assertEqual(hashlib.sha256((ROOT / original["new_path"]).read_bytes()).hexdigest(),
+                             original["original_sha256"])
+
     def test_contact_angle_case_retains_all_archived_round_dependencies(self):
         (record,) = self.registry("--case", "xval:contact_angle_geodesic")
         variant = record["variants"][0]
