@@ -1237,7 +1237,7 @@ def test_plane_contact_invalid_parameters(axis, face, resistance):
 
 @pytest.mark.parametrize("capacity_ratio", [1., 256/81])
 def test_two_material_contact_decay(capacity_ratio, record_property):
-    from tensorlbm.thermal_common import thermal_contact_plane_3d, thermal_temperature_wall_pair_3d
+    from tensorlbm.thermal_common import thermal_contact_plane_3d, thermal_temperature_wall_pair_3d, thermal_link_fluxes_3d
 
     a, b = 1.5*math.pi, 4*math.pi/3
     k = capacity_ratio*(a/b)**2
@@ -1255,6 +1255,12 @@ def test_two_material_contact_decay(capacity_ratio, record_property):
         tau = torch.where(x < .5, torch.ones_like(x), .5+.5*k/capacity_ratio)
         g = thermal_equilibrium_3d(mode, zero, zero, zero)
         field = mode
+        capacity = torch.where(x < .5, torch.ones_like(x), capacity_ratio)
+        face_x = torch.arange(1, n, dtype=x.dtype)*dx
+        flux_profile = torch.where(face_x <= .5, -a*torch.cos(a*face_x),
+                                   -k*amplitude*b*torch.cos(b*(1-face_x)))
+        all_face_heat = torch.zeros_like(face_x)
+        max_face_heat_error = max_cell_residual = max_contact_difference = 0.
         heat = 0.
         max_heat_error = max_residual = 0.
         for step in range(n*n//8):
@@ -1265,6 +1271,13 @@ def test_two_material_contact_decay(capacity_ratio, record_property):
                 g, "x", (0., 0.), dt=dt, spacing=dx, volumetric_heat_capacity=(1., capacity_ratio))
             updated = thermal_macroscopic_3d(g)
             storage = dx*(updated-field)
+            fx, _, _ = thermal_link_fluxes_3d(post, streamed=g, spacing=dx, dt=dt,
+                                              volumetric_heat_capacity=capacity)
+            faces = torch.cat((west.unsqueeze(-1), fx, -east.unsqueeze(-1)), dim=-1)
+            cell_residual = capacity*storage + dt*faces.diff(dim=-1)
+            max_cell_residual = max(max_cell_residual, float(cell_residual.abs().max()))
+            max_contact_difference = max(max_contact_difference, abs(float(fx[..., n//2-1]-flux)))
+            all_face_heat += dt*fx.flatten()
             residual = (storage[..., :n//2].sum()-dt*(west-flux),
                         capacity_ratio*storage[..., n//2:].sum()-dt*(east+flux))
             max_residual = max(max_residual, *(float(r.abs()) for r in residual))
@@ -1272,15 +1285,19 @@ def test_two_material_contact_decay(capacity_ratio, record_property):
             heat += dt*float(flux)
             time = (step+1)*dt
             exact_heat = -flux0*math.expm1(-a*a*time)/(a*a)
+            exact_faces = -flux_profile*math.expm1(-a*a*time)/(a*a)
+            max_face_heat_error = max(max_face_heat_error, float((all_face_heat-exact_faces).abs().max()))
             max_heat_error = max(max_heat_error, abs(heat-exact_heat))
         temperature_error = float((field-math.exp(-a*a*time)*mode).abs().max())
         for name, value in (("temperature_K", temperature_error), ("contact_heat_J_m2", max_heat_error),
-                            ("layer_balance_J_m2", max_residual)):
+                            ("cell_balance_J_m2", max_cell_residual), ("all_face_heat_J_m2", max_face_heat_error),
+                            ("contact_flux_difference_W_m2", max_contact_difference), ("layer_balance_J_m2", max_residual)):
             record_property(f"n{n}_{name}", value)
-        assert max_residual < 1e-13
+        assert max(max_cell_residual, max_residual) < 1e-13 and max_contact_difference < 1e-12
         if previous:
             assert temperature_error < previous[0]/3 and max_heat_error < previous[1]/3
-        previous = temperature_error, max_heat_error
+            assert max_face_heat_error < previous[2]/3
+        previous = temperature_error, max_heat_error, max_face_heat_error
     assert temperature_error < .001 and max_heat_error < .0001
 
 
@@ -1349,3 +1366,14 @@ def test_contact_plane_invalid_material_capacity(capacities):
     with pytest.raises(ValueError):
         thermal_contact_plane_3d(torch.zeros(7, 2, 2, 2), "x", 1, .25,
                                  volumetric_heat_capacity=capacities)
+
+@pytest.mark.parametrize("periodic", [False, True, "xz"])
+def test_streamed_flux_matches_free_streaming(periodic):
+    from tensorlbm.thermal_common import thermal_link_fluxes_3d
+
+    post = torch.arange(7*2*3*4, dtype=torch.float64).reshape(7, 2, 3, 4)
+    expected = thermal_link_fluxes_3d(post, periodic=periodic, volumetric_heat_capacity=3.)
+    actual = thermal_link_fluxes_3d(post, streamed=thermal_stream_3d(post),
+                                    periodic=periodic, volumetric_heat_capacity=3.)
+    for a, b in zip(actual, expected):
+        torch.testing.assert_close(a, b)

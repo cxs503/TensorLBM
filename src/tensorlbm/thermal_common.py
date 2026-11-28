@@ -399,8 +399,9 @@ def thermal_link_fluxes_3d(
     *,
     dt: float = 1.0,
     spacing: float = 1.0,
-    volumetric_heat_capacity: float = 1.0,
+    volumetric_heat_capacity: float | torch.Tensor = 1.0,
     periodic: bool | str = False,
+    streamed: torch.Tensor | None = None,
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     """Return net x, y, z energy flux density across internal D3Q7 faces.
 
@@ -412,6 +413,13 @@ def thermal_link_fluxes_3d(
     Positive flux points along the positive coordinate axis. For cubic cells
     the population difference transports C*spacing/dt times its value in
     W/m² during one step. Includes advective transport when velocity is nonzero.
+
+    For material contacts, also supply the populations after streaming and
+    all contact/wall updates, before the next collision or source increment.
+    The receiving cell's incoming positive population minus its outgoing
+    negative population gives its net gain through the face. Supply the
+    local volumetric capacity broadcastable to (nz,ny,nx) in this case.
+    Include wraparound faces only on physically periodic axes.
     """
     if (
         post_collision.ndim != 4
@@ -421,14 +429,39 @@ def thermal_link_fluxes_3d(
         raise ValueError("expected D3Q7 populations shaped (7,nz,ny,nx)")
     if not post_collision.is_floating_point():
         raise ValueError("populations must be real floating point")
-    if not all(math.isfinite(v) and v > 0 for v in (dt, spacing, volumetric_heat_capacity)):
-        raise ValueError("dt, spacing and volumetric heat capacity must be positive and finite")
-    scale = volumetric_heat_capacity * spacing / dt
+    if not all(math.isfinite(v) and v > 0 for v in (dt, spacing)):
+        raise ValueError("require positive finite dt and spacing")
+    capacity = volumetric_heat_capacity
+    if isinstance(capacity, torch.Tensor):
+        if capacity.is_complex() or (capacity.ndim and streamed is None):
+            raise ValueError("spatial capacities require streamed populations and must be real")
+        try:
+            capacity = capacity.to(post_collision)
+            if capacity.ndim:
+                capacity = torch.broadcast_to(capacity, post_collision.shape[1:])
+        except RuntimeError as exc:
+            raise ValueError("capacity must broadcast to the cell grid") from exc
+        valid = (torch.isfinite(capacity) & (capacity > 0)).all().item()
+    else:
+        valid = math.isfinite(capacity) and capacity > 0
+    if not valid:
+        raise ValueError("require positive finite volumetric heat capacity")
+    if streamed is not None and (streamed.shape != post_collision.shape or
+                                 streamed.dtype != post_collision.dtype or streamed.device != post_collision.device):
+        raise ValueError("streamed populations must match post_collision shape, dtype and device")
+    scale = capacity * spacing / dt
     axes = _periodic_axes(periodic)
     fluxes = []
     for axis, name in enumerate("xyz"):
         dim = 2 - axis
         positive, negative = post_collision[1 + 2 * axis : 3 + 2 * axis]
+        if streamed is not None:
+            received = scale * (streamed[1+2*axis] - negative)
+            if name in axes:
+                fluxes.append(received.roll(-1, dims=dim))
+            else:
+                fluxes.append(received.narrow(dim, 1, received.shape[dim]-1))
+            continue
         if name in axes:
             difference = positive - negative.roll(-1, dims=dim)
         else:
