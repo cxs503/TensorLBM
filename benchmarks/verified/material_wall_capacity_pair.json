@@ -1,0 +1,818 @@
+{
+  "source_commit": "35d23156365fcdffa13975668e720fdb3061752e",
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python -m pytest -q tests/test_thermal_common.py -o junit_family=legacy --junitxml=/tmp/lbm-paired-walls.xml",
+  "reference": "Off-center stationary two-layer series resistance with Dirichlet/Dirichlet, inward flux/film and flux/flux walls. Compare cell-center temperatures and signed west, east and contact fluxes over 32 steps.",
+  "passed": 303,
+  "runs": [
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity0-walls0-0.0-16]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 1.2745360322696797e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity0-walls0-0.0-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.8429702208777599e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity0-walls0-0.0-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 5.546674231027282e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity0-walls0-0.35-16]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 1.2789769243681803e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity0-walls0-0.35-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.8474111129762605e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity0-walls0-0.35-64]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 3.836930773104541e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity0-walls0-inf-16]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity0-walls0-inf-32]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity0-walls0-inf-64]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity0-walls1-0.0-16]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 5.728750807065808e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity0-walls1-0.0-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.283417816466681e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity0-walls1-0.0-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 2.1360690993788012e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity0-walls1-0.35-16]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 5.684341886080802e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity0-walls1-0.35-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.2789769243681803e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity0-walls1-0.35-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 2.4158453015843406e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity0-walls1-inf-16]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity0-walls1-inf-32]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity0-walls1-inf-64]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity1-walls0-0.0-16]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 5.728750807065808e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity1-walls0-0.0-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 9.903189379656396e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity1-walls0-0.0-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 2.1360690993788012e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity1-walls0-0.35-16]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 5.684341886080802e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity1-walls0-0.35-32]",
+      "max_temperature_error_K": 3.3306690738754696e-16,
+      "max_flux_error_W_m2": 9.947598300641403e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity1-walls0-0.35-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 2.1316282072803006e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity1-walls0-inf-16]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity1-walls0-inf-32]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity1-walls0-inf-64]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity1-walls1-0.0-16]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 9.903189379656396e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity1-walls1-0.0-32]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 2.1360690993788012e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity1-walls1-0.0-64]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 2.7045032879868813e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity1-walls1-0.35-16]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 9.947598300641403e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity1-walls1-0.35-32]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 2.1316282072803006e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity1-walls1-0.35-64]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 4.121147867408581e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity1-walls1-inf-16]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity1-walls1-inf-32]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity1-walls1-inf-64]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity2-walls0-0.0-16]",
+      "max_temperature_error_K": 1.3322676295501878e-15,
+      "max_flux_error_W_m2": 3.26405569239796e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity2-walls0-0.0-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 3.5482727867020003e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity2-walls0-0.0-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 6.115108419635362e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity2-walls0-0.35-16]",
+      "max_temperature_error_K": 8.881784197001252e-16,
+      "max_flux_error_W_m2": 2.7000623958883807e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity2-walls0-0.35-32]",
+      "max_temperature_error_K": 3.3306690738754696e-16,
+      "max_flux_error_W_m2": 3.552713678800501e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity2-walls0-0.35-64]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 7.247535904753022e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity2-walls0-inf-16]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity2-walls0-inf-32]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity2-walls0-inf-64]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity2-walls1-0.0-16]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 5.639932965095795e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity2-walls1-0.0-32]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 2.97983859809392e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity2-walls1-0.0-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 3.5482727867020003e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity2-walls1-0.35-16]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 7.105427357601002e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity2-walls1-0.35-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 2.7000623958883807e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity2-walls1-0.35-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 3.552713678800501e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity2-walls1-inf-16]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity2-walls1-inf-32]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[temperature-capacity2-walls1-inf-64]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity0-walls0-0.0-16]",
+      "max_temperature_error_K": 8.881784197001252e-16,
+      "max_flux_error_W_m2": 1.3766765505351941e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity0-walls0-0.0-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.4654943925052066e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity0-walls0-0.0-64]",
+      "max_temperature_error_K": 8.881784197001252e-16,
+      "max_flux_error_W_m2": 5.639932965095795e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity0-walls0-0.35-16]",
+      "max_temperature_error_K": 8.881784197001252e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity0-walls0-0.35-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity0-walls0-0.35-64]",
+      "max_temperature_error_K": 8.881784197001252e-16,
+      "max_flux_error_W_m2": 4.263256414560601e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity0-walls0-inf-16]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity0-walls0-inf-32]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity0-walls0-inf-64]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity0-walls1-0.0-16]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 5.728750807065808e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity0-walls1-0.0-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 4.3076653355456074e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity0-walls1-0.0-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 2.1360690993788012e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity0-walls1-0.35-16]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 7.105427357601002e-15
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity0-walls1-0.35-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity0-walls1-0.35-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 4.263256414560601e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity0-walls1-inf-16]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity0-walls1-inf-32]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity0-walls1-inf-64]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity1-walls0-0.0-16]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 6.661338147750939e-15
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity1-walls0-0.0-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.9984014443252818e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity1-walls0-0.0-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 5.950795411990839e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity1-walls0-0.35-16]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 7.105427357601002e-15
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity1-walls0-0.35-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity1-walls0-0.35-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity1-walls0-inf-16]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity1-walls0-inf-32]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity1-walls0-inf-64]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity1-walls1-0.0-16]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 3.1530333899354446e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity1-walls1-0.0-32]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 4.3076653355456074e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity1-walls1-0.0-64]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 1.567634910770721e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity1-walls1-0.35-16]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity1-walls1-0.35-32]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity1-walls1-0.35-64]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 7.105427357601002e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity1-walls1-inf-16]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity1-walls1-inf-32]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity1-walls1-inf-64]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity2-walls0-0.0-16]",
+      "max_temperature_error_K": 8.881784197001252e-16,
+      "max_flux_error_W_m2": 1.4654943925052066e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity2-walls0-0.0-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 4.3076653355456074e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity2-walls0-0.0-64]",
+      "max_temperature_error_K": 8.881784197001252e-16,
+      "max_flux_error_W_m2": 7.061018436615996e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity2-walls0-0.35-16]",
+      "max_temperature_error_K": 8.881784197001252e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity2-walls0-0.35-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 4.263256414560601e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity2-walls0-0.35-64]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 7.105427357601002e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity2-walls0-inf-16]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity2-walls0-inf-32]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity2-walls0-inf-64]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity2-walls1-0.0-16]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 4.3076653355456074e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity2-walls1-0.0-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.9984014443252818e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity2-walls1-0.0-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.567634910770721e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity2-walls1-0.35-16]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity2-walls1-0.35-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity2-walls1-0.35-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 4.263256414560601e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity2-walls1-inf-16]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity2-walls1-inf-32]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[mixed-capacity2-walls1-inf-64]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity0-walls0-0.0-16]",
+      "max_temperature_error_K": 8.881784197001252e-16,
+      "max_flux_error_W_m2": 1.3766765505351941e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity0-walls0-0.0-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.4654943925052066e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity0-walls0-0.0-64]",
+      "max_temperature_error_K": 8.881784197001252e-16,
+      "max_flux_error_W_m2": 5.639932965095795e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity0-walls0-0.35-16]",
+      "max_temperature_error_K": 8.881784197001252e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity0-walls0-0.35-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity0-walls0-0.35-64]",
+      "max_temperature_error_K": 8.881784197001252e-16,
+      "max_flux_error_W_m2": 4.263256414560601e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity0-walls0-inf-16]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity0-walls0-inf-32]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity0-walls0-inf-64]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity0-walls1-0.0-16]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 5.728750807065808e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity0-walls1-0.0-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 4.3076653355456074e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity0-walls1-0.0-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 2.1360690993788012e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity0-walls1-0.35-16]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 7.105427357601002e-15
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity0-walls1-0.35-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity0-walls1-0.35-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 4.263256414560601e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity0-walls1-inf-16]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity0-walls1-inf-32]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity0-walls1-inf-64]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity1-walls0-0.0-16]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 6.661338147750939e-15
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity1-walls0-0.0-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.9984014443252818e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity1-walls0-0.0-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 5.950795411990839e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity1-walls0-0.35-16]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 7.105427357601002e-15
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity1-walls0-0.35-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity1-walls0-0.35-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity1-walls0-inf-16]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity1-walls0-inf-32]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity1-walls0-inf-64]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity1-walls1-0.0-16]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 3.1530333899354446e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity1-walls1-0.0-32]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 4.3076653355456074e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity1-walls1-0.0-64]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 1.567634910770721e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity1-walls1-0.35-16]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity1-walls1-0.35-32]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity1-walls1-0.35-64]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 7.105427357601002e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity1-walls1-inf-16]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity1-walls1-inf-32]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity1-walls1-inf-64]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity2-walls0-0.0-16]",
+      "max_temperature_error_K": 8.881784197001252e-16,
+      "max_flux_error_W_m2": 1.4654943925052066e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity2-walls0-0.0-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 4.3076653355456074e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity2-walls0-0.0-64]",
+      "max_temperature_error_K": 8.881784197001252e-16,
+      "max_flux_error_W_m2": 7.061018436615996e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity2-walls0-0.35-16]",
+      "max_temperature_error_K": 8.881784197001252e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity2-walls0-0.35-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 4.263256414560601e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity2-walls0-0.35-64]",
+      "max_temperature_error_K": 6.661338147750939e-16,
+      "max_flux_error_W_m2": 7.105427357601002e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity2-walls0-inf-16]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity2-walls0-inf-32]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity2-walls0-inf-64]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity2-walls1-0.0-16]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 4.3076653355456074e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity2-walls1-0.0-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.9984014443252818e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity2-walls1-0.0-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.567634910770721e-13
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity2-walls1-0.35-16]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity2-walls1-0.35-32]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 1.4210854715202004e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity2-walls1-0.35-64]",
+      "max_temperature_error_K": 4.440892098500626e-16,
+      "max_flux_error_W_m2": 4.263256414560601e-14
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity2-walls1-inf-16]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity2-walls1-inf-32]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    },
+    {
+      "case": "test_stationary_offcenter_material_contact[flux-capacity2-walls1-inf-64]",
+      "max_temperature_error_K": 0.0,
+      "max_flux_error_W_m2": 0.0
+    }
+  ]
+}
