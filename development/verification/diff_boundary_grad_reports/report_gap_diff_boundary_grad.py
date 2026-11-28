@@ -132,8 +132,8 @@ Reproduce (three short chunks, each < 2 min; merged into one JSON)::
         --grad-ny 30 --grad-nx 96 --grad-dcells 8 --grad-steps 200
     PYTHONPATH=src python3 scripts/run_gap_diff_boundary_grad.py --mode full --part grad_coarse \
         --grad-ny 26 --grad-nx 88 --grad-dcells 7 --grad-tau 0.6 --grad-steps 200
-    python3 scripts/plot_gap_diff_boundary_grad.py full
-    python3 scripts/report_gap_diff_boundary_grad.py full
+    python3 development/verification/diff_boundary_grad_reports/plot_gap_diff_boundary_grad.py full
+    python3 development/verification/diff_boundary_grad_reports/report_gap_diff_boundary_grad.py full
 
 ``--part all`` runs everything in one process (the intended cluster form, job
 ``cj2489``); artifact:

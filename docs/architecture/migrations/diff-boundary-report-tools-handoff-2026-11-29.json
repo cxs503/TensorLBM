@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "base_main": "ca2a9e5092a4e60368723ac5f38b9ce92f2548c0",
+  "base_tree": "acdb63dc4483cfdbc6a9e321336fb9b22dbc8834",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "scripts_tracked_before": 557,
+  "scripts_tracked_after": 555,
+  "entries": [
+    {
+      "old_path": "scripts/plot_gap_diff_boundary_grad.py",
+      "new_path": "development/verification/diff_boundary_grad_reports/plot_gap_diff_boundary_grad.py",
+      "git_mode": "100644",
+      "original_git_blob": "1129b1dc0d6225964c40ba472cd19f2820b35102",
+      "original_sha256": "454606d8f8ccea6bad774930b9cd950a6d263c9042f9e0607a4e5aab2cb401fc",
+      "original_size_bytes": 5691,
+      "current_sha256": "454606d8f8ccea6bad774930b9cd950a6d263c9042f9e0607a4e5aab2cb401fc",
+      "current_size_bytes": 5691,
+      "byte_identical": true,
+      "path_only_replacements": []
+    },
+    {
+      "old_path": "scripts/report_gap_diff_boundary_grad.py",
+      "new_path": "development/verification/diff_boundary_grad_reports/report_gap_diff_boundary_grad.py",
+      "git_mode": "100644",
+      "original_git_blob": "d187c76f58d7ed967709b6443e8276ffc4d279c3",
+      "original_sha256": "3bc773a8742787be01e99d10985331b4edc2f3f3eec403170e11fdb0343267c6",
+      "original_size_bytes": 16475,
+      "current_sha256": "2a3894d38adc64c8712f8393cb72dd2b1bbf6a999049fc633d6d100caf475787",
+      "current_size_bytes": 16563,
+      "byte_identical": false,
+      "path_only_replacements": [
+        {
+          "old": "scripts/plot_gap_diff_boundary_grad.py",
+          "new": "development/verification/diff_boundary_grad_reports/plot_gap_diff_boundary_grad.py",
+          "count": 1
+        },
+        {
+          "old": "scripts/report_gap_diff_boundary_grad.py",
+          "new": "development/verification/diff_boundary_grad_reports/report_gap_diff_boundary_grad.py",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "consumer_edits": [
+    {
+      "old_path": "docs/GAP-DIFFLBM-BOUNDARY-GRAD.md",
+      "new_path": "docs/GAP-DIFFLBM-BOUNDARY-GRAD.md",
+      "git_mode": "100644",
+      "original_git_blob": "f11631c5e42678a3c9d9dceff83e5bbb3774e03a",
+      "original_sha256": "13209d3f6e7ad60317f9ed31fd3daffeaa425afd5c310296435c09419c87791f",
+      "original_size_bytes": 13143,
+      "current_sha256": "3d1f044371021b042aa51c389cd5738781e9224133bd7bb7ea0ba01ebb8d3f47",
+      "current_size_bytes": 13231,
+      "byte_identical": false,
+      "path_only_replacements": [
+        {
+          "old": "scripts/plot_gap_diff_boundary_grad.py",
+          "new": "development/verification/diff_boundary_grad_reports/plot_gap_diff_boundary_grad.py",
+          "count": 1
+        },
+        {
+          "old": "scripts/report_gap_diff_boundary_grad.py",
+          "new": "development/verification/diff_boundary_grad_reports/report_gap_diff_boundary_grad.py",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "unchanged_prior_archive": [
+    {
+      "path": "docs/board_audit/m20151/.gitignore",
+      "git_mode": "100644",
+      "original_git_blob": "c18dd8d83ceed1806b50b0aaa46beb7e335fff13",
+      "sha256": "32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b",
+      "size_bytes": 13
+    },
+    {
+      "path": "docs/board_audit/m20151/AUDIT.md",
+      "git_mode": "100644",
+      "original_git_blob": "cc0b164e5a3827cb866f5101c46ff96758ec1eff",
+      "sha256": "9a2de5aef85b245c81b1c616cad53e2139fba56d5b682dc0576f074a9b860224",
+      "size_bytes": 14598
+    },
+    {
+      "path": "docs/board_audit/m20151/REPORT.md",
+      "git_mode": "100644",
+      "original_git_blob": "a9915f63207e0208578e333f5bb9185abb557a20",
+      "sha256": "8a7699b39c0dfdbe78c44a6fcb80ff9aeb27acdc67baf060f83ed7f407100d4f",
+      "size_bytes": 11784
+    },
+    {
+      "path": "docs/board_audit/m20151/delivered_snapshot/GAP-DIFFLBM-BOUNDARY-GRAD.md",
+      "git_mode": "100644",
+      "original_git_blob": "f11631c5e42678a3c9d9dceff83e5bbb3774e03a",
+      "sha256": "13209d3f6e7ad60317f9ed31fd3daffeaa425afd5c310296435c09419c87791f",
+      "size_bytes": 13143
+    },
+    {
+      "path": "docs/board_audit/m20151/delivered_snapshot/README.md",
+      "git_mode": "100644",
+      "original_git_blob": "f2d2d75549eb017e7b65ca856e178f95dcfb0d80",
+      "sha256": "70cfcf6c9cfbfc63cc75bfd69d761bb37b76df28497416b1054674a84a11dc0a",
+      "size_bytes": 1524
+    },
+    {
+      "path": "docs/board_audit/m20151/delivered_snapshot/artifacts/diff_boundary_grad_full.json",
+      "git_mode": "100644",
+      "original_git_blob": "52890416b365c45ad3fe10d120ce42339a0aa916",
+      "sha256": "8ca7cf819bcf6028fe25acabfb11b2216ac7258722b00b7a64af3f8e3af63788",
+      "size_bytes": 157015
+    },
+    {
+      "path": "docs/board_audit/m20151/delivered_snapshot/artifacts/diff_boundary_grad_quick.json",
+      "git_mode": "100644",
+      "original_git_blob": "8cbb6f3b8060e91cda545523420db3acd79ce19c",
+      "sha256": "a335d5c2fd02828e27f5230727a6e4d8c6ae61f28a4ffcec2a8753e1ce1f9b2b",
+      "size_bytes": 10687
+    },
+    {
+      "path": "docs/board_audit/m20151/delivered_snapshot/artifacts/fig1_wall_anchors.png",
+      "git_mode": "100644",
+      "original_git_blob": "195574370a7732925ae6b9f0de1485052ff72a36",
+      "sha256": "d9e5a5aa449e9b9336105cc68f0d3ead6e5160f3001a074b6fe560f88aac0c0b",
+      "size_bytes": 79889
+    },
+    {
+      "path": "docs/board_audit/m20151/delivered_snapshot/artifacts/fig2_dfg_forces.png",
+      "git_mode": "100644",
+      "original_git_blob": "9efece816065d5b4fe6b0d4adeaebbffe88d5fcd",
+      "sha256": "8be319d165069ef877e8ab7d1606c0967ea19bf2ad7167269ea10d9a70e50ce8",
+      "size_bytes": 49941
+    },
+    {
+      "path": "docs/board_audit/m20151/delivered_snapshot/artifacts/fig3_dfg_field.png",
+      "git_mode": "100644",
+      "original_git_blob": "644a3e9bbb714d2d3a288229fb78525fd11a3e57",
+      "sha256": "9bfc89adf5c898bd1514220c750258ce5378d065033e412a7364e3c39ca476db",
+      "size_bytes": 43186
+    },
+    {
+      "path": "docs/board_audit/m20151/delivered_snapshot/artifacts/fig4_gradient_matrix.png",
+      "git_mode": "100644",
+      "original_git_blob": "7962f53483c7e8f75e5657d996959584fcc405db",
+      "sha256": "2f66cff3e58d8456243279eb4dc839a0f6eb9dd0a973365ceececd758cf2a304",
+      "size_bytes": 46198
+    },
+    {
+      "path": "docs/board_audit/m20151/delivered_snapshot/scripts/plot_gap_diff_boundary_grad.py",
+      "git_mode": "100644",
+      "original_git_blob": "1129b1dc0d6225964c40ba472cd19f2820b35102",
+      "sha256": "454606d8f8ccea6bad774930b9cd950a6d263c9042f9e0607a4e5aab2cb401fc",
+      "size_bytes": 5691
+    },
+    {
+      "path": "docs/board_audit/m20151/delivered_snapshot/scripts/report_gap_diff_boundary_grad.py",
+      "git_mode": "100644",
+      "original_git_blob": "d187c76f58d7ed967709b6443e8276ffc4d279c3",
+      "sha256": "3bc773a8742787be01e99d10985331b4edc2f3f3eec403170e11fdb0343267c6",
+      "size_bytes": 16475
+    },
+    {
+      "path": "docs/board_audit/m20151/delivered_snapshot/scripts/run_gap_diff_boundary_grad.py",
+      "git_mode": "100644",
+      "original_git_blob": "de38902211c99a1df7a806ff33dc1ae4aa6b1b2e",
+      "sha256": "953d4575ca78c81c1193761c3badbfbcd307c11553f84d7e220b91c178be8f63",
+      "size_bytes": 25141
+    },
+    {
+      "path": "docs/board_audit/m20151/delivered_snapshot/src/tensorlbm/diff_boundary_grad.py",
+      "git_mode": "100644",
+      "original_git_blob": "a662a488832499ed4cc37db18adae1ad9731f265",
+      "sha256": "6a0b61aeb2907f211bf5cc1e1cce2e3e68423ef0790a630da7babbfdb5dfe4e6",
+      "size_bytes": 16727
+    },
+    {
+      "path": "docs/board_audit/m20151/delivered_snapshot/tests/test_diff_boundary_grad.py",
+      "git_mode": "100644",
+      "original_git_blob": "1262e23c4682aa3f1512e5e5fba8cd995a82e5b3",
+      "sha256": "df180d6d707b5220fb88b21bcf7053ca2de4965c9119a33bb6949d93a7909398",
+      "size_bytes": 6835
+    },
+    {
+      "path": "docs/board_audit/m20151/evidence/report_post.json",
+      "git_mode": "100644",
+      "original_git_blob": "21e006a97581c161431ebc8616ae348f6599cebe",
+      "sha256": "78b89c9a04dab7e4beaad2fddaec799d7269ddff2d3fc60c49ad7cae511efc9a",
+      "size_bytes": 20908
+    },
+    {
+      "path": "docs/board_audit/m20151/evidence/repro_anchors.txt",
+      "git_mode": "100644",
+      "original_git_blob": "fbc2e6cd87be4e6666350c8a289b7d2588751685",
+      "sha256": "aa8647d650cfeb99211c6fbf4f46ae5cc8f89f266aeeb977b502f8c3ff9bea4d",
+      "size_bytes": 2472
+    },
+    {
+      "path": "docs/board_audit/m20151/evidence/repro_compare.txt",
+      "git_mode": "100644",
+      "original_git_blob": "773a3c559f08186584c7465e56b5fac890d2e329",
+      "sha256": "3f0837bfc95a0a9a78f6631178120a4e574a13c853a069525810ef4642bc039d",
+      "size_bytes": 2829
+    },
+    {
+      "path": "docs/board_audit/m20151/evidence/sha256_source.txt",
+      "git_mode": "100644",
+      "original_git_blob": "e41e92f13f5aa7e2898fa4941876e62dd4e3a657",
+      "sha256": "763f5a2b79d92e4c67136646ca06b5e1d47ab549c64307d08d56068f229896ff",
+      "size_bytes": 1374
+    },
+    {
+      "path": "docs/board_audit/m20151/evidence/verdict_evidence.json",
+      "git_mode": "100644",
+      "original_git_blob": "1e6a4421cb1339e9c65789c58a121360c3fabef9",
+      "sha256": "936c0e8ad691e1441f134d3906a22ccebaa95ba47228327c627bbd340f33c8a1",
+      "size_bytes": 5903
+    },
+    {
+      "path": "docs/board_audit/m20151/evidence/verdict_insert.sql",
+      "git_mode": "100644",
+      "original_git_blob": "7abb232c881f0d36aba9f3ced3f6045f0dc912a2",
+      "sha256": "a10e11317723f656267eafd59942d1ea3a7e3ad9a9d46d8717f7afe49c8079c2",
+      "size_bytes": 6024
+    },
+    {
+      "path": "docs/board_audit/m20151/evidence/verification.json",
+      "git_mode": "100644",
+      "original_git_blob": "374d07d06180d93b11d9b13d4aaeb2674dd47005",
+      "sha256": "c94b15de3ed591fd52ec56893daf4932ca0e8dadacdcd12efdc273628ba3b731",
+      "size_bytes": 9503
+    },
+    {
+      "path": "docs/board_audit/m20151/figures/fig1_ad_vs_fd_matrix.png",
+      "git_mode": "100644",
+      "original_git_blob": "6b267bb45606028466d36fb2130164e0e1935c66",
+      "sha256": "69782e66475f95f2da4f555da85edf3165ae549b25df1953a9889b53096b4606",
+      "size_bytes": 97104
+    },
+    {
+      "path": "docs/board_audit/m20151/figures/fig2_dfg_cd_fail.png",
+      "git_mode": "100644",
+      "original_git_blob": "247b283d23be2d1053022855bb4fd8780dcbd536",
+      "sha256": "4f4d3fb3caa409766cc6dac27deed368e6ad185a56b1c87c78c0844bb320e49c",
+      "size_bytes": 105807
+    },
+    {
+      "path": "docs/board_audit/m20151/figures/fig3_exact_anchors.png",
+      "git_mode": "100644",
+      "original_git_blob": "a6c969136f98955139b2786a7fc6d80ce0e2cf5c",
+      "sha256": "90c3f80dcad6fc378599c0ec93d0d076c02ef2a06c2092edf473fb40ccf72849",
+      "size_bytes": 124587
+    },
+    {
+      "path": "docs/board_audit/m20151/land_verdict.py",
+      "git_mode": "100644",
+      "original_git_blob": "2bbb8ae079b4ee54d48e127854f4003d70319a53",
+      "sha256": "8a61c4292d707adb0036a039bb49520564b1cfa22adfe537233f225e9e47a36a",
+      "size_bytes": 8286
+    },
+    {
+      "path": "docs/board_audit/m20151/make_figures.py",
+      "git_mode": "100644",
+      "original_git_blob": "ba62f7964f5436468dc3346e090370c6f276441a",
+      "sha256": "11d3247b68d1ce15f2f2d4077e98ee69d6765b4f72574979d50a4b06276e2edc",
+      "size_bytes": 5010
+    },
+    {
+      "path": "docs/board_audit/m20151/publish_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "241ae789b0397e26aeecb1a3207764bced70d343",
+      "sha256": "4c097748753db35c11f483a3cc0f1275ff6953253ed2188c2644a9236f654f18",
+      "size_bytes": 13561
+    },
+    {
+      "path": "docs/board_audit/m20151/verify_audit.py",
+      "git_mode": "100644",
+      "original_git_blob": "a1b9b3c7c30cb706b624d578df5aa054f790e906",
+      "sha256": "c8235897ffa98a9ae3a6e9eedb056568c6e601200adc25beb74cfc3dbe9800ca",
+      "size_bytes": 8497
+    }
+  ],
+  "unchanged_active_source": [
+    {
+      "path": "scripts/run_gap_diff_boundary_grad.py",
+      "git_mode": "100644",
+      "original_git_blob": "de38902211c99a1df7a806ff33dc1ae4aa6b1b2e",
+      "sha256": "953d4575ca78c81c1193761c3badbfbcd307c11553f84d7e220b91c178be8f63",
+      "size_bytes": 25141
+    },
+    {
+      "path": "src/tensorlbm/diff_boundary_grad.py",
+      "git_mode": "100644",
+      "original_git_blob": "a662a488832499ed4cc37db18adae1ad9731f265",
+      "sha256": "6a0b61aeb2907f211bf5cc1e1cce2e3e68423ef0790a630da7babbfdb5dfe4e6",
+      "size_bytes": 16727
+    }
+  ],
+  "reference_scan": {
+    "active_consumers": [
+      "docs/GAP-DIFFLBM-BOUNDARY-GRAD.md",
+      "development/verification/diff_boundary_grad_reports/report_gap_diff_boundary_grad.py"
+    ],
+    "frozen_references_preserved": [
+      "docs/board_audit/m20151/delivered_snapshot/GAP-DIFFLBM-BOUNDARY-GRAD.md",
+      "docs/board_audit/m20151/delivered_snapshot/README.md",
+      "docs/board_audit/m20151/delivered_snapshot/scripts/report_gap_diff_boundary_grad.py",
+      "docs/board_audit/m20151/evidence/sha256_source.txt"
+    ],
+    "compatibility": "Updated offline commands in stable public report. Input/output paths and CLI unchanged. Frozen delivery references remain snapshot-relative/historical. No forwarding executable at old root paths; both are internal postprocessors. Numerical entry remains unchanged."
+  },
+  "case_ownership": "benchmarks/cross_validation/diff_boundary_grad",
+  "replay": {
+    "input": {
+      "path": "docs/board_audit/m20151/delivered_snapshot/artifacts/diff_boundary_grad_full.json",
+      "git_mode": "100644",
+      "original_git_blob": "52890416b365c45ad3fe10d120ce42339a0aa916",
+      "sha256": "8ca7cf819bcf6028fe25acabfb11b2216ac7258722b00b7a64af3f8e3af63788",
+      "size_bytes": 157015
+    },
+    "method": "Copied the original tracked full JSON into isolated working directories; ran old and new offline entry points with full argument. No solver invocation or external publish.",
+    "outputs": [
+      {
+        "path": "artifacts/GAP-DIFFLBM-BOUNDARY-GRAD/fig1_wall_anchors.png",
+        "sha256": "d9e5a5aa449e9b9336105cc68f0d3ead6e5160f3001a074b6fe560f88aac0c0b",
+        "size_bytes": 79889
+      },
+      {
+        "path": "artifacts/GAP-DIFFLBM-BOUNDARY-GRAD/fig2_dfg_forces.png",
+        "sha256": "8be319d165069ef877e8ab7d1606c0967ea19bf2ad7167269ea10d9a70e50ce8",
+        "size_bytes": 49941
+      },
+      {
+        "path": "artifacts/GAP-DIFFLBM-BOUNDARY-GRAD/fig3_dfg_field.png",
+        "sha256": "9bfc89adf5c898bd1514220c750258ce5378d065033e412a7364e3c39ca476db",
+        "size_bytes": 43186
+      },
+      {
+        "path": "artifacts/GAP-DIFFLBM-BOUNDARY-GRAD/fig4_gradient_matrix.png",
+        "sha256": "2f66cff3e58d8456243279eb4dc839a0f6eb9dd0a973365ceececd758cf2a304",
+        "size_bytes": 46198
+      }
+    ],
+    "report_markdown": {
+      "before_sha256": "13209d3f6e7ad60317f9ed31fd3daffeaa425afd5c310296435c09419c87791f",
+      "after_sha256": "3d1f044371021b042aa51c389cd5738781e9224133bd7bb7ea0ba01ebb8d3f47",
+      "comparison": "exact after two path substitutions; candidate equals published document"
+    },
+    "local_report_payload": {
+      "before_sha256": "49c4dbcf18d6d4775a27a2189dc256bf423e52ae6b7549c2a06e1add4019be7b",
+      "after_sha256": "12561b69c135f76d638f2621b9a4e8b8d8b39eb7705ee4ecdf44689d2e51343a",
+      "comparison": "exact after two path substitutions; four figure attachments"
+    },
+    "runtime": "local Python with matplotlib; both commands exit 0; four PNG files compared byte for byte."
+  },
+  "science": {
+    "full_scientific_replay_performed": false,
+    "current_acceptance": "not_evaluated",
+    "historical_scope": "Original audit distinguishes functional gradient self-consistency from failed external reference validation. No historical claim promoted.",
+    "missing_tracked_artifacts": [
+      "docs/board_audit/m20151/evidence/pytest_m20151.log"
+    ]
+  }
+}

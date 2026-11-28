@@ -818,6 +818,42 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                     {"migrated_pending_review", "deduplicated_pending_review", "accepted"},
                 )
 
+    def test_boundary_gradient_report_archive_preserves_frozen_inputs(self):
+        path = LEDGER_PATH.parent / "diff-boundary-report-tools-handoff-2026-11-29.json"
+        ledger = json.loads(path.read_text())
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            rows = {row["old_path"]: row["new_path"] for row in csv.DictReader(stream)
+                    if row["verification"] == path.relative_to(REPO).as_posix()}
+        self.assertEqual(rows, {r["old_path"]: r["new_path"] for r in ledger["entries"]})
+        self.assertEqual(len(rows), 2)
+        for row in ledger["entries"] + ledger["consumer_edits"]:
+            if row["old_path"] != row["new_path"]:
+                self.assertFalse(subprocess.check_output(
+                    ["git", "ls-files", "--", row["old_path"]], cwd=REPO))
+            destination = REPO / row["new_path"]
+            self.assert_fingerprint(destination, row["current_sha256"], row["current_size_bytes"])
+            original = destination.read_bytes()
+            for edit in reversed(row["path_only_replacements"]):
+                original = original.replace(edit["new"].encode(), edit["old"].encode())
+            self.assertEqual(hashlib.sha256(original).hexdigest(), row["original_sha256"])
+        for row in ledger["unchanged_prior_archive"] + ledger["unchanged_active_source"]:
+            self.assert_fingerprint(REPO / row["path"], row["sha256"], row["size_bytes"])
+        self.assertEqual(len(ledger["unchanged_prior_archive"]), 30)
+        self.assertEqual(len(ledger["replay"]["outputs"]), 4)
+        self.assertFalse(ledger["science"]["full_scientific_replay_performed"])
+        raw = subprocess.check_output(
+            [sys.executable, "tools/benchmark_registry.py", "--case", "xval:diff_boundary_grad"],
+            cwd=REPO, text=True,
+        )
+        (record,) = json.loads(raw)["cases"]
+        self.assertEqual(record["current_acceptance"], "not_evaluated")
+        (variant,) = record["variants"]
+        registered = set(variant["source"] + variant["documentation"] + variant["results"] +
+                         variant["reference_files"] + variant["config"] + variant["evidence"])
+        self.assertTrue({r["path"] for r in ledger["unchanged_prior_archive"]} <= registered)
+        self.assertIn(ledger["replay"]["input"]["path"], variant["results"])
+        self.assertEqual(len(variant["results"]), 3)
+
     def test_legacy_audits_are_preserved_under_missions(self):
         ledger = json.loads(
             (LEDGER_PATH.parent / "legacy-audit-root-2026-11-21.json").read_text()

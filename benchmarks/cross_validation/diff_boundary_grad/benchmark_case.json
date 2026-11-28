@@ -1,0 +1,54 @@
+{
+  "scope": "History-only index of the m20070 delivery and m20151 board audit. Historical functional gradient checks are not current validation; the original audit explicitly rejects external benchmark validation and records a reporting discrepancy. Original raw and independent audit records remain separate. No fresh solver run.",
+  "criteria": {
+    "source": "Original AUDIT.md and delivered report; archived thresholds and limitations only."
+  },
+  "source": [
+    "development/verification/diff_boundary_grad_reports/plot_gap_diff_boundary_grad.py",
+    "development/verification/diff_boundary_grad_reports/report_gap_diff_boundary_grad.py",
+    "scripts/run_gap_diff_boundary_grad.py",
+    "src/tensorlbm/diff_boundary_grad.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/GAP-DIFFLBM-BOUNDARY-GRAD.md",
+    "docs/board_audit/m20151/AUDIT.md",
+    "docs/board_audit/m20151/REPORT.md",
+    "docs/board_audit/m20151/delivered_snapshot/README.md",
+    "development/verification/diff_boundary_grad_reports/README.md",
+    "benchmarks/cross_validation/diff_boundary_grad/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/board_audit/m20151/delivered_snapshot/artifacts/diff_boundary_grad_full.json",
+    "docs/board_audit/m20151/delivered_snapshot/artifacts/diff_boundary_grad_quick.json",
+    "docs/board_audit/m20151/evidence/verification.json"
+  ],
+  "evidence": [
+    "docs/board_audit/m20151/.gitignore",
+    "docs/board_audit/m20151/delivered_snapshot/GAP-DIFFLBM-BOUNDARY-GRAD.md",
+    "docs/board_audit/m20151/delivered_snapshot/artifacts/fig1_wall_anchors.png",
+    "docs/board_audit/m20151/delivered_snapshot/artifacts/fig2_dfg_forces.png",
+    "docs/board_audit/m20151/delivered_snapshot/artifacts/fig3_dfg_field.png",
+    "docs/board_audit/m20151/delivered_snapshot/artifacts/fig4_gradient_matrix.png",
+    "docs/board_audit/m20151/delivered_snapshot/scripts/plot_gap_diff_boundary_grad.py",
+    "docs/board_audit/m20151/delivered_snapshot/scripts/report_gap_diff_boundary_grad.py",
+    "docs/board_audit/m20151/delivered_snapshot/scripts/run_gap_diff_boundary_grad.py",
+    "docs/board_audit/m20151/delivered_snapshot/src/tensorlbm/diff_boundary_grad.py",
+    "docs/board_audit/m20151/delivered_snapshot/tests/test_diff_boundary_grad.py",
+    "docs/board_audit/m20151/evidence/report_post.json",
+    "docs/board_audit/m20151/evidence/repro_anchors.txt",
+    "docs/board_audit/m20151/evidence/repro_compare.txt",
+    "docs/board_audit/m20151/evidence/sha256_source.txt",
+    "docs/board_audit/m20151/evidence/verdict_evidence.json",
+    "docs/board_audit/m20151/evidence/verdict_insert.sql",
+    "docs/board_audit/m20151/figures/fig1_ad_vs_fd_matrix.png",
+    "docs/board_audit/m20151/figures/fig2_dfg_cd_fail.png",
+    "docs/board_audit/m20151/figures/fig3_exact_anchors.png",
+    "docs/board_audit/m20151/land_verdict.py",
+    "docs/board_audit/m20151/make_figures.py",
+    "docs/board_audit/m20151/publish_report.py",
+    "docs/board_audit/m20151/verify_audit.py",
+    "docs/architecture/migrations/diff-boundary-report-tools-handoff-2026-11-29.json"
+  ]
+}
