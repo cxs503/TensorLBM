@@ -1,0 +1,186 @@
+{
+  "scope": "Historical single-step, stepwise D2Q9 and D3Q19 frozen-array reference comparisons and separately scoped tolerance audit. D3Q27 round-4 report explicitly records pending measurement: it has a preregistration and harness but no tracked measured result. Current tolerance-policy recomputation has a recorded regression; no new scientific claim.",
+  "criteria": {
+    "historical_round1_thresholds": {
+      "gate_fp64": 1e-10,
+      "gate_d3q19_float32_lattice": 1e-06,
+      "gate_from_definition_rlbm": 1e-10,
+      "mrt_basis_identity": 1e-12,
+      "control_detection_min": 1e-06,
+      "physical_decay_pct": 15.0,
+      "physical_decay_target_pct": 3.0,
+      "interpretation": "PASS iff every active arm is below its gate AND every positive control produces an error above control_detection_min AND the MRT basis identity holds AND the physics-level decay error is < 15%. The owner 15% band is the acceptance caliber for the physics arm; for the code-equivalence arms the appropriate caliber is round-off (a 15% band there would be vacuous, so the tighter predeclared gate is used and reported as such)."
+    },
+    "historical_stepwise_gates": {
+      "G_code_equivalence": {
+        "metric": "eps_scaled_inf = max|got-ref| / max|ref| (fp64)",
+        "value": 1e-10,
+        "rationale": "same-operator comparison; owner 15% physics standard is a null criterion here (round 1 calibration, unchanged)"
+      },
+      "G_stream_crosscheck": {
+        "metric": "eps_scaled_inf of each in-repo streaming kernel vs the np.roll definition",
+        "value": 1e-12,
+        "rationale": "definition-level identity; anything above fp64 noise is a defect"
+      },
+      "G_conservation": {
+        "metric": "relative drift of total mass and total momentum over 30 periodic steps",
+        "value": 1e-12,
+        "rationale": "periodic streaming is exactly conservative; drift above fp64 noise means a kernel leaks"
+      },
+      "G_physics_shear_decay": {
+        "metric": "max over time of |A_measured(t)/A_analytic(t) - 1|, A_analytic = A0 exp(-nu k^2 t)",
+        "value": 0.03,
+        "rationale": "owner target 3%; >15% unacceptable. Lattice correction is O(k^2) ~ 1% at k=2*pi/64"
+      },
+      "G_refdata_reproduction": {
+        "metric": "eps_scaled_inf between regenerated and frozen reference arrays",
+        "value": 1e-12,
+        "rationale": "frozen reference data must be reproducible from source, not hand-written"
+      }
+    },
+    "historical_d3q19_criteria": {
+      "C1_code_equivalence": {
+        "metric": "eps_inf = max|f_arm - f_ref| / max|f_ref| at t=30 (worst over seeds), for A1..A4 against the SRT reference",
+        "threshold": 1e-10,
+        "rationale": "fp64 round-off accumulation over 30 steps; round 2 measured 3.3e-14 for the D2Q9 analogue, so 1e-10 leaves >3 orders of margin while still catching any algebraic difference"
+      },
+      "C2_mrt_native_vs_symbolic": {
+        "metric": "eps_inf of A5 against MomentBasedLbMethod built from the repo's own _M_D3Q19_DATA",
+        "threshold": 1e-10
+      },
+      "C3_mrt_basis_reconstruction": {
+        "metric": "max|M_lbmpy - M_repo|",
+        "threshold": 1e-12
+      },
+      "C4_conservation": {
+        "metric": "per-step relative mass drift |sum f^{n+1} - sum f^n| / sum f^n and max momentum drift / total mass",
+        "threshold": 1e-12
+      },
+      "C5_convention_classification": {
+        "prediction": "a reference built with continuous_equilibrium=True must NOT match the repo (repo uses the discrete moment-conserving equilibrium); the mismatch is a convention artefact, classified WITHHELD-from-equivalence, not a defect",
+        "metric": "eps_inf(A1 vs continuous-equilibrium reference) at t=1 and t=30, plus sum_i f_i^eq,cont / rho at rest",
+        "expected_rest_mass_ratio": 1.219,
+        "threshold": "report only -- this arm is not an acceptance gate; it must not be silently omitted"
+      },
+      "C6_physics_shear_wave": {
+        "anchor": "u_x = u0 sin(k z) on a periodic box, amplitude decays as u0 exp(-nu k_eff^2 t), k_eff = 2 sin(k/2)",
+        "metric": "relative error of the least-squares decay rate vs nu k^2 (continuum) and vs nu k_eff^2 (lattice dispersion)",
+        "threshold": 0.03,
+        "resolution_study": [
+          16,
+          32
+        ]
+      },
+      "C7_physics_abc": {
+        "anchor": "Arnold-Beltrami-Childress flow, curl u = u => exact decay exp(-nu t)",
+        "metric": "relative error of the fitted decay rate vs nu",
+        "threshold": 0.03,
+        "resolution_study": [
+          12,
+          16,
+          24
+        ],
+        "note": "if the coarsest grid exceeds 3% the resolution study must show the error vanishing, otherwise C7 is FAIL (honest)"
+      },
+      "C8_sensitivity_controls": {
+        "tau_perturbation": {
+          "reference_tau_scaled_by": 1.001,
+          "must_detect_above": 1e-11
+        },
+        "permutation_control": {
+          "operation": "apply the reference collision with the direction permutation set to identity",
+          "must_detect_above": 0.001
+        },
+        "purpose": "prove the metric is sensitive; a green gate on an insensitive metric is worthless"
+      },
+      "C9_frozen_refdata": {
+        "metric": "re-running the frozen gate reproduces the frozen reference and the frozen repo outputs",
+        "reference_tolerance": 1e-12,
+        "repo_output_tolerance": 1e-13,
+        "note": "the frozen bundle also carries per-array sha256 so tampering is caught"
+      }
+    },
+    "historical_d3q27_predeclared_thresholds": {
+      "gate_fp64_code_equivalence": 1e-10,
+      "mrt_basis_identity": 1e-12,
+      "streaming_pin_abs": 0.0,
+      "control_detection_min": 1e-06,
+      "physics_decay_pct_acceptance": 15.0,
+      "physics_decay_pct_target": 3.0,
+      "interpretation": "PASS iff every gated arm is below gate_fp64_code_equivalence at every (grid, tau, seed) AND every positive control exceeds control_detection_min AND the MRT basis identity holds AND the streaming pin is exact AND the shear-wave decay error is < 15% (owner caliber) with the 3% target reported separately. The convention probe A5 has no gate: its measured gap and amplitude scaling exponent are reported as the finding."
+    },
+    "historical_round1_all_arms_pass": false,
+    "historical_d3q27_measurement": "PENDING as recorded in round-4 report; no measured result registered."
+  },
+  "source": [
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/arms3d.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/finalize_fast.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/finish_sections.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/make_figures.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/ref3d.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/refcore3d.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/run_xval.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/arms27.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/probe_feasibility.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/ref27.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/refcore27.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/run_xval.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/lbmpy_pointwise_ref.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/make_figures.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/run_xval.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/make_figures.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/make_refdata.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/refcore.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/run_xval.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/stepwise_ref.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/tolerance/precision_emulation.py",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/tolerance/run_tolerance_audit.py"
+  ],
+  "config": [
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/predeclared.json",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/predeclared.json",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/predeclared.json",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/predeclared.json",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/tolerance/tolerance_policy.json"
+  ],
+  "documentation": [
+    "docs/REPORT_XVAL_LBM_POINTWISE_REFERENCE_REGRESSION.md",
+    "docs/REPORT_XVAL_LBM_POINTWISE_ROUND2_STEPWISE_REFDATA.md",
+    "docs/REPORT_XVAL_LBM_POINTWISE_ROUND4_D3Q27.md",
+    "docs/REPORT_XVAL_LBM_POINTWISE_TOLERANCE_POLICY.md"
+  ],
+  "reference_files": [
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/refdata/pointwise_d3q19_v1.manifest.json",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/refdata/pointwise_d3q19_v1.npz",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/refdata/pointwise_stepwise_d2q9_v1.manifest.json",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/refdata/pointwise_stepwise_d2q9_v1.npz"
+  ],
+  "references": [
+    {
+      "title": "lbmpy reference provenance and frozen arrays",
+      "source": "docs/REPORT_XVAL_LBM_POINTWISE_REFERENCE_REGRESSION.md"
+    },
+    {
+      "title": "Frozen stepwise D2Q9 bundle",
+      "source": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/refdata/pointwise_stepwise_d2q9_v1.manifest.json"
+    },
+    {
+      "title": "Frozen D3Q19 bundle",
+      "source": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/refdata/pointwise_d3q19_v1.manifest.json"
+    }
+  ],
+  "results": [
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/summary.json",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/summary.json",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/table.csv",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/summary.json",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/table.csv",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/tolerance/sensitivity.csv",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/tolerance/summary.json",
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/tolerance/table.csv"
+  ],
+  "evidence": [
+    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/publish_report.py",
+    "docs/architecture/migrations/legacy-xval-evidence-index-2026-11-28.json"
+  ]
+}

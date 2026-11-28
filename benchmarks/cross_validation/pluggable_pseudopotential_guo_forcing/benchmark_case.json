@@ -1,0 +1,38 @@
+{
+  "scope": "Historical pluggable pseudopotential forcing comparison, separate from the later Laplace-only and EDM studies. The report records partial algebra/thermodynamic findings, liquid branch successes and negative vapour and scheme-independence evidence. Original per-case runs not tracked; existing canonical momentum identity failures prevent migration.",
+  "criteria": {
+    "historical_protocol_report": "xval/XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING/REPORT.md",
+    "owner_error_percent_strictly_below": 15.0,
+    "historical_vapour_branch": "FAIL",
+    "historical_scheme_independence": "FAIL",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "xval/XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING/run_xval.py",
+    "xval/XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING/ref_sc_numpy.py",
+    "xval/XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING/make_figure.py"
+  ],
+  "config": [],
+  "documentation": [
+    "xval/XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING/REPORT.md",
+    "xval/XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING/summary.md",
+    "docs/verdict_m18350.md"
+  ],
+  "reference_files": [
+    "xval/XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING/REPORT.md"
+  ],
+  "references": [
+    {
+      "title": "Analytic Maxwell, Young-Laplace and forcing reference provenance",
+      "source": "xval/XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING/REPORT.md",
+      "section": "Problem setting + reference provenance"
+    }
+  ],
+  "results": [
+    "xval/XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING/results.json"
+  ],
+  "evidence": [
+    "development/audit/m18350/verdict_m18350.sql",
+    "docs/architecture/migrations/legacy-xval-evidence-index-2026-11-28.json"
+  ]
+}

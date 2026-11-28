@@ -90,6 +90,8 @@ The [kernel and preprocessing ledger](migrations/kernel-preprocess-xval-2026-11-
 records the archived [warp-shift streaming](../../development/verification/warp_shift_streaming/README.md)
 and [voxel porosity](../../development/verification/voxel_porosity/README.md) studies.
 
+The [legacy XVAL evidence index ledger](migrations/legacy-xval-evidence-index-2026-11-28.json) records four newly discoverable historical cross-validation anchors and attaches the alpha-family follow-ups to the existing interpolated-bounce-back case. All original paths remain intact; missing original runs, pending measurements and existing regression failures remain blockers for directory retirement.
+
 The [EOS and FSI report ledger](migrations/eos-fsi-xval-reports-2026-11-23.json)
 places the archived Maxwell stability and vivsim fixed-point evidence in their
 benchmark directories.

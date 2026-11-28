@@ -341,6 +341,55 @@ class BenchmarkRegistryTests(unittest.TestCase):
                      "fig3_cd.png", "fig4_convergence.png"):
             self.assertIn(f"{archive}/derived_figures/{name}", variant["evidence"])
 
+    def test_legacy_xval_evidence_has_one_owner_without_current_acceptance(self):
+        by_id = {record["id"]: record for record in self.registry("--json")}
+        mapping = {
+            "xval/LBM_WALL_ORDER_PARAMETER_WETTING": "xval:wall_order_parameter_wetting",
+            "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR":
+                "xval:single_component_poiseuille_force_anchor",
+            "xval/XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING":
+                "xval:pluggable_pseudopotential_guo_forcing",
+            "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION": "xval:pointwise_reference_regression",
+            "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME": "xval:linear_interpolated_bounce_back",
+        }
+        fields = ("source", "config", "documentation", "reference_files", "results", "evidence")
+        for path, owner in mapping.items():
+            record = by_id[owner]
+            self.assertEqual(record["current_acceptance"], "not_evaluated")
+            registered = {asset for variant in record["variants"] for field in fields
+                          for asset in variant.get(field, [])}
+            original_paths = subprocess.check_output(
+                ["git", "ls-files", "--", path], cwd=ROOT, text=True,
+            ).splitlines()
+            self.assertTrue(original_paths)
+            self.assertTrue(set(original_paths) <= registered)
+            for candidate in by_id.values():
+                if candidate["id"] == owner:
+                    continue
+                self.assertFalse(any(asset.startswith(path + "/") for variant in candidate["variants"]
+                                     for field in fields for asset in variant.get(field, [])))
+        pointwise = by_id["xval:pointwise_reference_regression"]
+        self.assertFalse(pointwise["cross_validation"]["criteria"]["historical_round1_all_arms_pass"])
+        self.assertFalse(any("/d3q27/" in p for p in pointwise["variants"][0]["results"]))
+        self.assertTrue(any("/d3q27/predeclared.json" in p for p in pointwise["variants"][0]["config"]))
+        wall = by_id["xval:wall_order_parameter_wetting"]
+        self.assertFalse(wall["cross_validation"]["criteria"]["recorded_summary_gates"]["all_converged"])
+        forcing = by_id["xval:single_component_poiseuille_force_anchor"]["cross_validation"]["criteria"]
+        self.assertFalse(forcing["historical_recorded_gates"]["H4_stored_velocity_bias_lt_0.1pct"])
+        alpha = by_id["xval:linear_interpolated_bounce_back"]["cross_validation"]["criteria"]
+        self.assertEqual(alpha["primary_error_strictly_below"], 0.15)
+        self.assertEqual(alpha["historical_alpha_followup"]["v1_reported_status"], "FAIL")
+
+        ledger = json.loads((ROOT / "docs/architecture/migrations/"
+                             "legacy-xval-evidence-index-2026-11-28.json").read_text())
+        self.assertEqual(ledger["top_level_directories_before"], ledger["top_level_directories_after"])
+        self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+        for asset in ledger["entries"]:
+            self.assertEqual(asset["old_path"], asset["new_path"])
+            self.assertTrue(asset["byte_identical"])
+            self.assertEqual(hashlib.sha256((ROOT / asset["new_path"]).read_bytes()).hexdigest(),
+                             asset["original_sha256"])
+
     def test_matrix_lookup_uses_exact_artifacts_and_preserves_verdict_scope(self):
         (ship,) = self.registry("--case", "matrix:ship_resistance_suboff")
         self.assertEqual(ship["id"], "suboff_re1000")
