@@ -193,6 +193,8 @@ The [AMR, buffer, survey and LES audit archive ledger](migrations/amr-survey-les
 
 The [Peskin and convolution audit archive ledger](migrations/peskin-and-conv-audit-2026-11-27.json) retires one XVAL campaign directory and one historical audit directory, with preserved original vendor provenance, recorded evidence and compatible entry paths.
 
+The [four historical board-audit case ledger](migrations/board-audit-four-case-discovery-2026-11-29.json) registers preserved phase and geometry evidence from distinct historical rounds, consolidates one byte-identical invalid historical report renderer into its frozen audit copy, and leaves unavailable runtime inputs and scientific acceptance explicit.
+
 The [early NEBB and sparse audit archive ledger](migrations/nebb-early-rounds-and-sparse-audits-2026-11-27.json) consolidates exact original audit copies, restores a discoverable archived figure, and archives two internal audit directories without altering formal solver algorithms.
 
 ## Root files and rollout
