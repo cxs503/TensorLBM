@@ -1,0 +1,50 @@
+{
+  "source_commit": "2d5cf6af770e5324413e4c754296972603707d36",
+  "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python -m pytest -q tests/test_thermal_common.py -o junit_family=legacy --junitxml=/tmp/lbm-internal-flux.xml",
+  "reference": "Transient two-material sine mode. Compare cumulative Fourier heat at every interior face and step, the discrete local storage balance in each cell, and the reported interface flux against contact-plane transfer.",
+  "passed": 306,
+  "runs": [
+    {
+      "case": "test_two_material_contact_decay[1.0]",
+      "n16_temperature_K": 0.004104317331956486,
+      "n16_contact_heat_J_m2": 0.0004154616525649593,
+      "n16_cell_balance_J_m2": 1.734723475976807e-17,
+      "n16_all_face_heat_J_m2": 0.0009932472137915982,
+      "n16_contact_flux_difference_W_m2": 8.881784197001252e-16,
+      "n16_layer_balance_J_m2": 4.597017211338539e-17,
+      "n32_temperature_K": 0.0010457932519519764,
+      "n32_contact_heat_J_m2": 0.00010503361928856231,
+      "n32_cell_balance_J_m2": 1.3010426069826053e-17,
+      "n32_all_face_heat_J_m2": 0.00025680168027694683,
+      "n32_contact_flux_difference_W_m2": 3.1086244689504383e-15,
+      "n32_layer_balance_J_m2": 3.3393426912553537e-17,
+      "n64_temperature_K": 0.00026280555107316417,
+      "n64_contact_heat_J_m2": 2.6331375274218916e-05,
+      "n64_cell_balance_J_m2": 6.5052130349130266e-18,
+      "n64_all_face_heat_J_m2": 6.473346886036457e-05,
+      "n64_contact_flux_difference_W_m2": 7.105427357601002e-15,
+      "n64_layer_balance_J_m2": 2.6617163334519134e-17
+    },
+    {
+      "case": "test_two_material_contact_decay[3.1604938271604937]",
+      "n16_temperature_K": 0.002211968625470462,
+      "n16_contact_heat_J_m2": 0.0003502094399669767,
+      "n16_cell_balance_J_m2": 1.9949319973733282e-17,
+      "n16_all_face_heat_J_m2": 0.0009941314146252878,
+      "n16_contact_flux_difference_W_m2": 1.3322676295501878e-15,
+      "n16_layer_balance_J_m2": 4.380176776841438e-17,
+      "n32_temperature_K": 0.000593316291635726,
+      "n32_contact_heat_J_m2": 8.824622363649837e-05,
+      "n32_cell_balance_J_m2": 1.0963994469259664e-17,
+      "n32_all_face_heat_J_m2": 0.0002569625143273857,
+      "n32_contact_flux_difference_W_m2": 3.1086244689504383e-15,
+      "n32_layer_balance_J_m2": 3.382710778154774e-17,
+      "n64_temperature_K": 0.00015323368914665902,
+      "n64_contact_heat_J_m2": 2.2104891644447733e-05,
+      "n64_cell_balance_J_m2": 6.168093921905815e-18,
+      "n64_all_face_heat_J_m2": 6.476972335120457e-05,
+      "n64_contact_flux_difference_W_m2": 5.773159728050814e-15,
+      "n64_layer_balance_J_m2": 3.3176586478056436e-17
+    }
+  ]
+}
