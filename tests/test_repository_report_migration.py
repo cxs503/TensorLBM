@@ -393,6 +393,45 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                     self.assertTrue(resolved.is_relative_to(REPO))
                     self.assertTrue(resolved.exists(), f"Missing link: {name} -> {target}")
 
+    def test_loose_thermal_records_have_case_owners_and_original_provenance(self):
+        path = LEDGER_PATH.parent / "thermal-evidence-loose-file-retirement-2026-11-29.json"
+        ledger = json.loads(path.read_text())
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            rows = {row["old_path"]: row["new_path"] for row in csv.DictReader(stream)
+                    if row["verification"] == path.relative_to(REPO).as_posix()}
+        self.assertEqual(rows, {r["old_path"]: r["new_path"] for r in ledger["entries"]})
+        self.assertEqual(len(rows), 8)
+        loose = subprocess.check_output(
+            ["git", "ls-files", "--", "benchmarks/verified"], cwd=REPO, text=True).splitlines()
+        self.assertFalse([p for p in loose if p.count("/") == 2],
+                         "New verified records need an owning case directory.")
+        for entry in ledger["entries"]:
+            target = REPO / entry["new_path"]
+            self.assert_fingerprint(target, entry["original_sha256"], entry["original_size_bytes"])
+            mode, blob = subprocess.check_output(
+                ["git", "ls-files", "-s", "--", entry["new_path"]], cwd=REPO, text=True).split()[:2]
+            self.assertEqual((mode, blob), (entry["git_mode"], entry["original_git_blob"]))
+            self.assertFalse((REPO / entry["old_path"]).exists())
+            self.assertTrue(entry["source_commit_in_base_main"])
+            data = json.loads(target.read_text())
+            self.assertEqual(data["source_commit"], entry["source_commit"])
+            self.assertEqual(data["command"], entry["recorded_test_command"])
+            self.assertEqual(data.get("passed", data.get("tests_passed")), entry["recorded_test_count"])
+        raw = subprocess.check_output(
+            [sys.executable, "tools/benchmark_registry.py", "--json"], cwd=REPO, text=True)
+        records = {c["id"]: c for c in json.loads(raw)["cases"]}
+        for group in ledger["case_groups"]:
+            record = records[group["case_id"]]
+            self.assertEqual(record["current_acceptance"], "not_evaluated")
+            (variant,) = record["variants"]
+            self.assertEqual(variant["results"], group["results"])
+            self.assertEqual(variant["source"], group["current_source"])
+            readme = (REPO / group["case_path"]) / "README.md"
+            for link in re.findall(r"\]\(([^)]+)\)", readme.read_text()):
+                self.assertTrue((readme.parent / link).is_file(), link)
+        self.assertEqual(ledger["scientific_replay"], "not_run")
+        self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+
     def test_loose_xval_duplicate_and_cupy_audit_archive(self):
         ledger_path = LEDGER_PATH.parent / "loose-xval-and-cupy-audit-2026-11-27.json"
         ledger = json.loads(ledger_path.read_text())

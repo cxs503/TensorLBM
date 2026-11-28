@@ -1,0 +1,25 @@
+{
+  "scope": "Recorded thermal analytical/regression experiments on distinct original source commits. This registry groups the repository-owned files by their original test entry; the separate JSONs keep their original commands, references and recorded results. No scientific rerun, current acceptance not evaluated. Historical location under verified/ is not a current validation claim.",
+  "criteria": {
+    "source": "Unchanged original JSON reference and test command on the recorded source revision. No new threshold or acceptance claim."
+  },
+  "source": [
+    "src/tensorlbm/thermal_common.py",
+    "tests/test_thermal_common.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/cross_validation/thermal_material_interfaces/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/cross_validation/thermal_material_interfaces/evidence/material_wall_capacity_pair.json",
+    "benchmarks/cross_validation/thermal_material_interfaces/evidence/offcenter_steady_contact_plane.json",
+    "benchmarks/cross_validation/thermal_material_interfaces/evidence/resistive_thermal_plane.json",
+    "benchmarks/cross_validation/thermal_material_interfaces/evidence/thermal_internal_face_heat.json",
+    "benchmarks/cross_validation/thermal_material_interfaces/evidence/unequal_capacity_contact_plane.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/thermal-evidence-loose-file-retirement-2026-11-29.json"
+  ]
+}

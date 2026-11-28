@@ -218,9 +218,9 @@ def thermal_gradient_initialization_3d(
             tau_T = torch.broadcast_to(tau_T.to(T), T.shape)
         except RuntimeError as exc:
             raise ValueError("tau_T must broadcast to the temperature field") from exc
-        valid_tau = (torch.isfinite(tau_T) & (tau_T > .5)).all().item()
+        valid_tau = (torch.isfinite(tau_T) & (tau_T > 0.5)).all().item()
     else:
-        valid_tau = math.isfinite(tau_T) and tau_T > .5
+        valid_tau = math.isfinite(tau_T) and tau_T > 0.5
     if not valid_tau:
         raise ValueError("require finite tau_T > 0.5")
     if gradient_xyz is None:
@@ -345,8 +345,14 @@ def _capacity_pair(capacity):
 
 
 def thermal_contact_plane_3d(
-    streamed: torch.Tensor, axis: str, face: int, resistance: float, *,
-    dt: float = 1.0, spacing: float = 1.0, volumetric_heat_capacity: float | tuple[float, float] = 1.0,
+    streamed: torch.Tensor,
+    axis: str,
+    face: int,
+    resistance: float,
+    *,
+    dt: float = 1.0,
+    spacing: float = 1.0,
+    volumetric_heat_capacity: float | tuple[float, float] = 1.0,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """Apply a half-way contact resistance after D3Q7 streaming at zero velocity.
 
@@ -362,35 +368,43 @@ def thermal_contact_plane_3d(
         raise ValueError("expected real D3Q7 populations shaped (7,nz,ny,nx)")
     direction = "xyz".index(axis)
     dim = 2 - direction
-    if isinstance(face, bool) or not isinstance(face, int) or not 0 < face < streamed.shape[dim+1]:
+    if (
+        isinstance(face, bool)
+        or not isinstance(face, int)
+        or not 0 < face < streamed.shape[dim + 1]
+    ):
         raise ValueError("face must index an interior cell boundary")
     lower, upper = _capacity_pair(volumetric_heat_capacity)
-    if math.isnan(resistance) or resistance < 0 or not all(math.isfinite(v) and v > 0 for v in (dt, spacing)):
+    if (
+        math.isnan(resistance)
+        or resistance < 0
+        or not all(math.isfinite(v) and v > 0 for v in (dt, spacing))
+    ):
         raise ValueError("require nonnegative resistance and positive finite dt and spacing")
-    positive = 1 + 2*direction
+    positive = 1 + 2 * direction
     forward = streamed[positive].select(dim, face)
-    backward = streamed[positive+1].select(dim, face-1)
+    backward = streamed[positive + 1].select(dim, face - 1)
     # Each side gains or loses the same energy. The resulting changes in
     # temperature populations scale inversely with that material's capacity.
     smaller, larger = min(lower, upper), max(lower, upper)
-    effective = smaller / (.5 + .5*(smaller/larger))
+    effective = smaller / (0.5 + 0.5 * (smaller / larger))
     scale = effective * spacing / dt
     # Reflection adds (1/p - 1)/(w*scale) to the bulk half-cell resistances.
     # All six moving D3Q7 populations have weight w=1/8.
     ratio = resistance * (scale / 8)
     transmission = 1 / (1 + ratio)
-    transfer = transmission * (forward-backward)
+    transfer = transmission * (forward - backward)
     updated = streamed.clone()
     if lower != upper:
-        updated[positive].select(dim, face).copy_(backward + (effective/upper)*transfer)
-        updated[positive+1].select(dim, face-1).copy_(forward - (effective/lower)*transfer)
+        updated[positive].select(dim, face).copy_(backward + (effective / upper) * transfer)
+        updated[positive + 1].select(dim, face - 1).copy_(forward - (effective / lower) * transfer)
     elif 0 < ratio < 1:
-        reflected = (ratio * transmission) * (forward-backward)
+        reflected = (ratio * transmission) * (forward - backward)
         updated[positive].select(dim, face).copy_(forward - reflected)
-        updated[positive+1].select(dim, face-1).copy_(backward + reflected)
+        updated[positive + 1].select(dim, face - 1).copy_(backward + reflected)
     elif ratio >= 1:
         updated[positive].select(dim, face).copy_(backward + transfer)
-        updated[positive+1].select(dim, face-1).copy_(forward - transfer)
+        updated[positive + 1].select(dim, face - 1).copy_(forward - transfer)
     return updated, transfer * scale
 
 
@@ -446,8 +460,11 @@ def thermal_link_fluxes_3d(
         valid = math.isfinite(capacity) and capacity > 0
     if not valid:
         raise ValueError("require positive finite volumetric heat capacity")
-    if streamed is not None and (streamed.shape != post_collision.shape or
-                                 streamed.dtype != post_collision.dtype or streamed.device != post_collision.device):
+    if streamed is not None and (
+        streamed.shape != post_collision.shape
+        or streamed.dtype != post_collision.dtype
+        or streamed.device != post_collision.device
+    ):
         raise ValueError("streamed populations must match post_collision shape, dtype and device")
     scale = capacity * spacing / dt
     axes = _periodic_axes(periodic)
@@ -456,11 +473,11 @@ def thermal_link_fluxes_3d(
         dim = 2 - axis
         positive, negative = post_collision[1 + 2 * axis : 3 + 2 * axis]
         if streamed is not None:
-            received = scale * (streamed[1+2*axis] - negative)
+            received = scale * (streamed[1 + 2 * axis] - negative)
             if name in axes:
                 fluxes.append(received.roll(-1, dims=dim))
             else:
-                fluxes.append(received.narrow(dim, 1, received.shape[dim]-1))
+                fluxes.append(received.narrow(dim, 1, received.shape[dim] - 1))
             continue
         if name in axes:
             difference = positive - negative.roll(-1, dims=dim)
@@ -851,8 +868,12 @@ def thermal_flux_wall_pair_3d(
         fluxes.append(flux)
     updated = g.clone()
     # Periodic streaming put each outgoing population on the opposite face.
-    updated[positive].select(dim, 0).copy_(g[negative].select(dim, -1) + fluxes[0] * (dt / (spacing * capacities[0])))
-    updated[negative].select(dim, -1).copy_(g[positive].select(dim, 0) + fluxes[1] * (dt / (spacing * capacities[1])))
+    updated[positive].select(dim, 0).copy_(
+        g[negative].select(dim, -1) + fluxes[0] * (dt / (spacing * capacities[0]))
+    )
+    updated[negative].select(dim, -1).copy_(
+        g[positive].select(dim, 0) + fluxes[1] * (dt / (spacing * capacities[1]))
+    )
     return updated
 
 

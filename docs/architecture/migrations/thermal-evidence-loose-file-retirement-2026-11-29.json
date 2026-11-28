@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "base_main": "7838511b8b3a54ee08dfa5824fd39a035606c9e1",
+  "base_main_tree": "5e4ec043c1e37cba02b59a53c060fc9136282fcc",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "loose_verified_files_before": 8,
+  "loose_verified_files_after": 0,
+  "entries": [
+    {
+      "old_path": "benchmarks/verified/harmonic_interval_heat_continuum.json",
+      "new_path": "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/harmonic_interval_heat_continuum.json",
+      "git_mode": "100644",
+      "original_git_blob": "e1fb96c727c7c1469172cfbcace6e8050750ab78",
+      "original_sha256": "4fd3812f82c495e40e199e409ada05ecd33f7c0c986dc786781da035c6284d4e",
+      "original_size_bytes": 1226,
+      "current_sha256": "4fd3812f82c495e40e199e409ada05ecd33f7c0c986dc786781da035c6284d4e",
+      "current_size_bytes": 1226,
+      "byte_identical": true,
+      "source_commit": "d7b04734c71002869d1874043df6003aaf138f99",
+      "source_commit_in_base_main": true,
+      "recorded_test_command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q tests/test_scalar_harmonic.py -o junit_family=legacy --junitxml=/tmp/lbm-physical-interval.xml",
+      "recorded_test_count": 29,
+      "reference_scan": "No tracked filename consumer in base or changed files of #3094\u2013#3104. Old raw URL is mapped by manifest and source revision; no public narrative URL changes."
+    },
+    {
+      "old_path": "benchmarks/verified/harmonic_interval_transfer.json",
+      "new_path": "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/harmonic_interval_transfer.json",
+      "git_mode": "100644",
+      "original_git_blob": "b5072b000cc833f3f8fd94e8ba4a5fadc1534b4b",
+      "original_sha256": "52f061610f586743468f1796232d74d27581f306a31a94d9f30053adc74dc66f",
+      "original_size_bytes": 1164,
+      "current_sha256": "52f061610f586743468f1796232d74d27581f306a31a94d9f30053adc74dc66f",
+      "current_size_bytes": 1164,
+      "byte_identical": true,
+      "source_commit": "1bd3941b2fc9f463a198c434a2e197a773aff4f0",
+      "source_commit_in_base_main": true,
+      "recorded_test_command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q tests/test_scalar_harmonic.py -o junit_family=legacy --junitxml=/tmp/lbm-interval-transfer.xml",
+      "recorded_test_count": 28,
+      "reference_scan": "No tracked filename consumer in base or changed files of #3094\u2013#3104. Old raw URL is mapped by manifest and source revision; no public narrative URL changes."
+    },
+    {
+      "old_path": "benchmarks/verified/traveling_temperature_interval_heat.json",
+      "new_path": "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/traveling_temperature_interval_heat.json",
+      "git_mode": "100644",
+      "original_git_blob": "ac3c950d86e8f8d33b8c20494bd48aff4c5ac180",
+      "original_sha256": "059f81faca0b323c39eafb5f8b8f99f9a326dbb3dd1c94a7380c0debe2c66874",
+      "original_size_bytes": 2109,
+      "current_sha256": "059f81faca0b323c39eafb5f8b8f99f9a326dbb3dd1c94a7380c0debe2c66874",
+      "current_size_bytes": 2109,
+      "byte_identical": true,
+      "source_commit": "b13998fcabb4d0c943f255def313bba23b49038f",
+      "source_commit_in_base_main": true,
+      "recorded_test_command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q tests/test_scalar_harmonic.py -o junit_family=legacy --junitxml=/tmp/lbm-wave-heat.xml",
+      "recorded_test_count": 31,
+      "reference_scan": "No tracked filename consumer in base or changed files of #3094\u2013#3104. Old raw URL is mapped by manifest and source revision; no public narrative URL changes."
+    },
+    {
+      "old_path": "benchmarks/verified/material_wall_capacity_pair.json",
+      "new_path": "benchmarks/cross_validation/thermal_material_interfaces/evidence/material_wall_capacity_pair.json",
+      "git_mode": "100644",
+      "original_git_blob": "f8b56b8c3c5f4d5c4239e416cd48f1e04004ea0f",
+      "original_sha256": "24dc0c2c15d1367f8f1480c6d2d13649587fe8bf60af6af9f55f1fe354aef41f",
+      "original_size_bytes": 33122,
+      "current_sha256": "24dc0c2c15d1367f8f1480c6d2d13649587fe8bf60af6af9f55f1fe354aef41f",
+      "current_size_bytes": 33122,
+      "byte_identical": true,
+      "source_commit": "35d23156365fcdffa13975668e720fdb3061752e",
+      "source_commit_in_base_main": true,
+      "recorded_test_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python -m pytest -q tests/test_thermal_common.py -o junit_family=legacy --junitxml=/tmp/lbm-paired-walls.xml",
+      "recorded_test_count": 303,
+      "reference_scan": "No tracked filename consumer in base or changed files of #3094\u2013#3104. Old raw URL is mapped by manifest and source revision; no public narrative URL changes."
+    },
+    {
+      "old_path": "benchmarks/verified/offcenter_steady_contact_plane.json",
+      "new_path": "benchmarks/cross_validation/thermal_material_interfaces/evidence/offcenter_steady_contact_plane.json",
+      "git_mode": "100644",
+      "original_git_blob": "278efd76d8cf4e4fddbd74602d1afda697b63a51",
+      "original_sha256": "bc7e131d24a679378ca3624e4d0377c528514a253a0aa37d4f2e11bc8ee4aa0a",
+      "original_size_bytes": 4006,
+      "current_sha256": "bc7e131d24a679378ca3624e4d0377c528514a253a0aa37d4f2e11bc8ee4aa0a",
+      "current_size_bytes": 4006,
+      "byte_identical": true,
+      "source_commit": "783de97904ee9d2d69791ea916fc0b3f6f086f9a",
+      "source_commit_in_base_main": true,
+      "recorded_test_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python -m pytest -q tests/test_thermal_common.py -o junit_family=legacy --junitxml=/tmp/lbm-offcenter-final.xml",
+      "recorded_test_count": 153,
+      "reference_scan": "No tracked filename consumer in base or changed files of #3094\u2013#3104. Old raw URL is mapped by manifest and source revision; no public narrative URL changes."
+    },
+    {
+      "old_path": "benchmarks/verified/resistive_thermal_plane.json",
+      "new_path": "benchmarks/cross_validation/thermal_material_interfaces/evidence/resistive_thermal_plane.json",
+      "git_mode": "100644",
+      "original_git_blob": "0988abd280bf199cee1049ffad108ca052cdb7bd",
+      "original_sha256": "33276686e08d5cad1a87d9f5b5f242bc781296ba496825e731862608e424a930",
+      "original_size_bytes": 1006,
+      "current_sha256": "33276686e08d5cad1a87d9f5b5f242bc781296ba496825e731862608e424a930",
+      "current_size_bytes": 1006,
+      "byte_identical": true,
+      "source_commit": "9b90c4b932de51906d2886b90dfe73e9ac9097c6",
+      "source_commit_in_base_main": true,
+      "recorded_test_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python -m pytest -q tests/test_thermal_common.py -o junit_family=legacy --junitxml=/tmp/lbm-contact-final.xml",
+      "recorded_test_count": 131,
+      "reference_scan": "No tracked filename consumer in base or changed files of #3094\u2013#3104. Old raw URL is mapped by manifest and source revision; no public narrative URL changes."
+    },
+    {
+      "old_path": "benchmarks/verified/thermal_internal_face_heat.json",
+      "new_path": "benchmarks/cross_validation/thermal_material_interfaces/evidence/thermal_internal_face_heat.json",
+      "git_mode": "100644",
+      "original_git_blob": "2651a85135f9e7c521b3b7fd05637bb62651388c",
+      "original_sha256": "9bdd26b40c034314acc31e2ccbce93cfcabc44707546e6c10fb6ef2e6b3942f2",
+      "original_size_bytes": 2669,
+      "current_sha256": "9bdd26b40c034314acc31e2ccbce93cfcabc44707546e6c10fb6ef2e6b3942f2",
+      "current_size_bytes": 2669,
+      "byte_identical": true,
+      "source_commit": "2d5cf6af770e5324413e4c754296972603707d36",
+      "source_commit_in_base_main": true,
+      "recorded_test_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python -m pytest -q tests/test_thermal_common.py -o junit_family=legacy --junitxml=/tmp/lbm-internal-flux.xml",
+      "recorded_test_count": 306,
+      "reference_scan": "No tracked filename consumer in base or changed files of #3094\u2013#3104. Old raw URL is mapped by manifest and source revision; no public narrative URL changes."
+    },
+    {
+      "old_path": "benchmarks/verified/unequal_capacity_contact_plane.json",
+      "new_path": "benchmarks/cross_validation/thermal_material_interfaces/evidence/unequal_capacity_contact_plane.json",
+      "git_mode": "100644",
+      "original_git_blob": "bd0226f968b7c37baf99d8dccf095593788b0222",
+      "original_sha256": "b411fed2f63cba91d2ac627b143cbbaa36bc9da2883bd696ceee256cd8f60c4b",
+      "original_size_bytes": 12104,
+      "current_sha256": "b411fed2f63cba91d2ac627b143cbbaa36bc9da2883bd696ceee256cd8f60c4b",
+      "current_size_bytes": 12104,
+      "byte_identical": true,
+      "source_commit": "b8b84fc1e54b5de41d91cd0c076a7f07591906da",
+      "source_commit_in_base_main": true,
+      "recorded_test_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python -m pytest -q tests/test_thermal_common.py -o junit_family=legacy --junitxml=/tmp/lbm-unequal-contact.xml",
+      "recorded_test_count": 195,
+      "reference_scan": "No tracked filename consumer in base or changed files of #3094\u2013#3104. Old raw URL is mapped by manifest and source revision; no public narrative URL changes."
+    }
+  ],
+  "case_groups": [
+    {
+      "case_id": "xval:scalar_harmonic_interval_heat",
+      "case_path": "benchmarks/cross_validation/scalar_harmonic_interval_heat",
+      "manifest": "benchmarks/cross_validation/scalar_harmonic_interval_heat/benchmark_case.json",
+      "current_source": [
+        "src/tensorlbm/scalar_harmonic.py",
+        "src/tensorlbm/scalar.py",
+        "tests/test_scalar_harmonic.py"
+      ],
+      "results": [
+        "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/harmonic_interval_heat_continuum.json",
+        "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/harmonic_interval_transfer.json",
+        "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/traveling_temperature_interval_heat.json"
+      ]
+    },
+    {
+      "case_id": "xval:thermal_material_interfaces",
+      "case_path": "benchmarks/cross_validation/thermal_material_interfaces",
+      "manifest": "benchmarks/cross_validation/thermal_material_interfaces/benchmark_case.json",
+      "current_source": [
+        "src/tensorlbm/thermal_common.py",
+        "tests/test_thermal_common.py"
+      ],
+      "results": [
+        "benchmarks/cross_validation/thermal_material_interfaces/evidence/material_wall_capacity_pair.json",
+        "benchmarks/cross_validation/thermal_material_interfaces/evidence/offcenter_steady_contact_plane.json",
+        "benchmarks/cross_validation/thermal_material_interfaces/evidence/resistive_thermal_plane.json",
+        "benchmarks/cross_validation/thermal_material_interfaces/evidence/thermal_internal_face_heat.json",
+        "benchmarks/cross_validation/thermal_material_interfaces/evidence/unequal_capacity_contact_plane.json"
+      ]
+    }
+  ],
+  "registry_before": 266,
+  "registry_after_expected": 268,
+  "scientific_replay": "not_run",
+  "scientific_acceptance": "not_evaluated",
+  "compatibility": "The base has no tracked filename consumers and none of the unmerged drafts changes or names these files; no source/test/CI algorithm change. Historical Git paths remain retrievable at base_main and mapped to new paths. External bookmarks to raw paths not observed or verified; stable documentation paths remain unchanged.",
+  "concurrent_format_regression_repair": {
+    "baseline": "Latest exact main increases unformatted count by 2 relative to ratchet baseline (2197 vs 2195); reproduced before case changes on combined candidate.",
+    "command": "ruff 0.15.0 format src/tensorlbm/thermal_common.py tests/test_thermal_common.py",
+    "files": [
+      {
+        "path": "src/tensorlbm/thermal_common.py",
+        "original_sha256": "2d1a274ed89c3563eabe98704af811da695601fd540ab4d1de1d41c5710b9e85",
+        "current_sha256": "c74e0674954a6f2054ace9f1dc93b1ac2c8876e4b1f6adea3be54acf924bd891",
+        "ast_sha256": "2edac207abd92f96917544ebdab1cdf985453d8c68f059420f90edca4fe13d73",
+        "ast_identical": true,
+        "original_git_blob": "84b10e2fb323830e16beb5d0937bba2d4a2ed20a",
+        "change": "ruff format only, no numerical expression or test changes"
+      },
+      {
+        "path": "tests/test_thermal_common.py",
+        "original_sha256": "6f5b83413e7904b0959c7e9c4dd187f510368c933c4702113935bb1d5f02f031",
+        "current_sha256": "2e85f8b8fd270354ae74934aa5b2845e33f9602146bef678b41c5441d267079d",
+        "ast_sha256": "1f90e57850c9816d4df536d96c305676df7fe49bdc35bd33d4e5e0e9980da6f6",
+        "ast_identical": true,
+        "original_git_blob": "2d157498df2c3e80f64d254536d5a0ad4baca444",
+        "change": "ruff format only, no numerical expression or test changes"
+      }
+    ],
+    "scientific_replay": "not_run; AST equality verified for both Python files. No test threshold or numerical algorithm changes."
+  }
+}

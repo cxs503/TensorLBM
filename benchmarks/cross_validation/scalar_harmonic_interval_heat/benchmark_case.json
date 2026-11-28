@@ -1,0 +1,24 @@
+{
+  "scope": "Recorded thermal analytical/regression experiments on distinct original source commits. This registry groups the repository-owned files by their original test entry; the separate JSONs keep their original commands, references and recorded results. No scientific rerun, current acceptance not evaluated. Historical location under verified/ is not a current validation claim.",
+  "criteria": {
+    "source": "Unchanged original JSON reference and test command on the recorded source revision. No new threshold or acceptance claim."
+  },
+  "source": [
+    "src/tensorlbm/scalar_harmonic.py",
+    "src/tensorlbm/scalar.py",
+    "tests/test_scalar_harmonic.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/cross_validation/scalar_harmonic_interval_heat/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/harmonic_interval_heat_continuum.json",
+    "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/harmonic_interval_transfer.json",
+    "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/traveling_temperature_interval_heat.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/thermal-evidence-loose-file-retirement-2026-11-29.json"
+  ]
+}
