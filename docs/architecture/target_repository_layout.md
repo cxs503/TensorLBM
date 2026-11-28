@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [packaged reference and user-demo ledger](migrations/packaged-reference-and-user-demo-2026-11-28.json) removes the package fallback dependency on a root script and places the documented GIF demonstration in examples. No reference values or solver algorithms changed.
+
+The [P482 report-helper ledger](migrations/p482-report-helper-handoff-2026-11-28.json) archives two historical report generators that referenced the frozen checkout. The stable report and original input checksums are preserved; report regeneration uses an ignored output path and no new scientific verdict is assigned.
+
 The [T4 migration ledger](migrations/t4-physics-ai-drivers-2026-11-24.json)
 places the two physics-AI campaign drivers beside their benchmark entry.
 
@@ -30,13 +34,15 @@ the revision, reference, metric, threshold and result for each new acceptance
 claim. Use a versioned external location for heavy output, with retrieval and
 integrity verified before retiring a tracked copy.
 
+The [standalone evidence ledger](migrations/standalone-benchmark-evidence-index-2026-11-28.json) indexes three previously unregistered historical campaigns and the earlier rounds of the existing Taylor–Green case-pool entry. It retains the original result paths and fingerprints, including failed gates and rejected audits; no directory is retired or new scientific acceptance asserted.
+
 ## Existing first-level directory disposition
 
 | Existing directory | Target | Constraint or decision |
 | --- | --- | --- |
 | `.audit/` | `development/audit/` | The [archive ledger](migrations/hidden-audit-root-2026-11-21.json) maps historical replay data, drivers and the standalone audit client. |
 | `.github/` | Keep | Preserve workflow and branch-check names. |
-| `BB/` | `development/audit/drop_entry/BB/` | The [m26963 ledger](migrations/m26963-bb-root-retirement-2026-11-22.json) preserves the published URL. The [m26954](migrations/m26954-bb-root-retirement-2026-11-22.json), [m26952](migrations/m26952-bb-root-retirement-2026-11-22.json) and [m26998](migrations/m26998-bb-root-retirement-2026-11-22.json) ledgers record the internal work-card relocations. |
+| `BB/` | `development/audit/drop_entry/BB/` | The [m26963 ledger](migrations/m26963-bb-root-retirement-2026-11-22.json) preserves the published URL. The [m26954](migrations/m26954-bb-root-retirement-2026-11-22.json), [m26952](migrations/m26952-bb-root-retirement-2026-11-22.json) and [m26998](migrations/m26998-bb-root-retirement-2026-11-22.json) and [m27315](migrations/m27315-bb-root-retirement-2026-11-26.json) ledgers record the internal work-card relocations. |
 | `TensorLBM/` | `development/legacy/TensorLBM/` | The full checkout is frozen and historical replay uses the archived solver. The [migration ledger](migrations/legacy-checkout-relocation-2026-11-21.json) records the exact tree and verified consumers. |
 | `_scratch/` | `development/archived/scratch/` | The [archive ledger](migrations/scratch-root-retirement-2026-11-21.json) records the prior paths and the output paths for current runs. |
 | `app/` | Keep if supported | Review product ownership, launch commands and deployment. |
@@ -78,6 +84,10 @@ The [geometry verification ledger](migrations/geometry-xval-2026-11-26.json)
 records the archived [fill-gradient normal](../../development/verification/fill_gradient_normal/README.md)
 and [EDT geometry tagging](../../development/verification/edt_two_segment_geometry_tag_compression/README.md) studies.
 
+The [portable benchmark source-entrypoint ledger](migrations/portable-benchmark-source-entrypoints-2026-11-28.json) replaces eight fixed workstation source paths with the canonical checkout source for existing case runners. The actual CLI contract is checked separately from scientific acceptance.
+
+The [historical collision-matrix ledger](migrations/historical-collision-matrix-2026-11-28.json) retires two internal mission folders and the old collision-operator replay folder. The two frozen-source runners are archived, not active benchmark entries; their original results and legacy source tree remain unchanged.
+
 The [kernel and preprocessing ledger](migrations/kernel-preprocess-xval-2026-11-26.json)
 records the archived [warp-shift streaming](../../development/verification/warp_shift_streaming/README.md)
 and [voxel porosity](../../development/verification/voxel_porosity/README.md) studies.
@@ -92,6 +102,13 @@ kernel comparison under development with its independent audits.
 
 ## Second-level placement
 
+The [Shan–Chen Laplace evidence index ledger](migrations/shan-chen-laplace-evidence-index-2026-11-28.json)
+indexes four distinct historical rounds and audits and documents unrecovered
+original figure hashes. Its legacy XVAL directory remains pending artifact
+recovery; no scientific verdict is promoted.
+
+The [Stokes, Blockforest and Chapman–Enskog historical audit ledger](migrations/stokes-blockforest-ce-audits-2026-11-27.json) maps the retired mission folders to their archived evidence and stable case navigation. It is not a new scientific acceptance.
+
 | Area | Placement |
 | --- | --- |
 | Published documentation | Keep stable report and manual paths. Put static report assets in `docs/assets/<topic>/`, using topic names such as `maneuvering-m1984`. |
@@ -103,6 +120,10 @@ kernel comparison under development with its independent audits.
 The [second-level migration ledger](migrations/second-level-docs-benchmarks-2026-11-22.json)
 records the original objects and compatibility checks for the CH6 card,
 maneuvering report figures and W31 transcription evidence.
+
+The [m15884 board and intelligence design ledger](migrations/dfg-board-and-drop-design-records-2026-11-27.json) preserves two internal historical work folders and links their evidence from existing cases. It also records the baseline reanalysis failure and incomplete NEBB evidence which prevent XVAL root retirements.
+
+The [historical campaign report script handoff ledger](migrations/historical-campaign-report-script-handoff-2026-11-28.json) archives seven one-off report helpers and registers original paths, compatible CLI help and missing historical inputs while keeping published reports stable.
 
 The [Ghia W26 tool ledger](migrations/ghia-w26-tool-retirement-2026-11-23.json)
 places anchor extraction, analytic checks and report utilities beside the Ghia
@@ -116,14 +137,28 @@ groups the m27100 drop-entry histories, preregistration and tooling under the
 drop-entry campaign. Its verdict and histories are discoverable from the
 existing 3D drop-entry registry entry alongside the formal comparison inputs.
 
+The [added-mass KC campaign ledger](migrations/addedmass-kc-xval-2026-11-27.json) archives one complete historical XVAL directory under development and links it from its distinct registered case and retains the original negative verdict.
+
+The [pointer-shift and board audit ledger](migrations/pointer-shift-and-board-audits-2026-11-27.json) archives four historical audit folders and preserves the original reference excerpt checksums and evidence navigation without scientific promotion.
+
 The [plotting and maintenance ledger](migrations/legacy-plotting-maintenance-2026-11-24.json)
 records the final two script subdirectories and the maintained channel plotting
 entry point. The legacy cleanup and synthetic fixture sources are archived.
+
+The [verification report-helper handoff ledger](migrations/verification-report-helper-handoff-2026-11-28.json) archives six historical report scripts, preserves public report paths and records verified CLI compatibility and missing original input bundles.
 
 The [documentation process-directory ledger](migrations/docs-process-directories-2026-11-22.json)
 retires `docs/council/`, `docs/history/` and `docs/smoke/`. It records the
 unchanged archive objects and proves that the three removed history files are
 byte-identical to their retained `docs/mission_summaries/` copies.
+
+The [oracle and Norberg audit ledger](migrations/oracle-and-square-cylinder-audit-docs-2026-11-27.json) archives historical audit records and connects them to the existing cases without changing their criteria or results.
+
+The [m28104 concurrent DFG correction ledger](migrations/m28104-dfg-concurrent-path-corrections-2026-11-28.json) archives the new internal mission directory, extends the existing pending case evidence, and records the exact reversible path-only changes introduced by #3086 without replacing the prior provenance.
+
+The [DFG and Cartesian MPI audit ledger](migrations/dfg-and-cartesian-mpi-audits-2026-11-27.json) preserves two mission archives, the original DFG evidence and figures, and records historical-input reanalysis parity without scientific promotion.
+
+The [historical publication script handoff ledger](migrations/historical-publication-script-handoff-2026-11-28.json) archives one-off report helpers, preserves stable report URLs, and records local build compatibility and original input gaps without publishing externally.
 
 The [hotpatch records ledger](migrations/hotpatch-mission-records-2026-11-22.json)
 maps `docs/m23777/` and `docs/m24569/` into
@@ -132,6 +167,8 @@ maps `docs/m23777/` and `docs/m24569/` into
 The [IBM force campaign ledger](migrations/ibm-force-campaign-tools-2026-11-24.json)
 locates the archived sphere and curved-boundary force runners beside their
 verification index and keeps the published report paths stable.
+
+The [KPI, AA pattern and sparse permeability audit ledger](migrations/kpi-aa-sparse-audit-docs-2026-11-27.json) archives three historical audit folders, links the two identifiable cases and records missing original artifacts without changing numerical acceptance.
 
 The [Blasius development-runner ledger](migrations/blasius-dev-runner-retirement-2026-11-22.json)
 retires `benchmarks/blasius_flat_plate_dev/` in favour of the canonical
@@ -149,14 +186,30 @@ comparison and versioned replay are discoverable from its
 [benchmark entry](../../benchmarks/xval_yml_xml_pipeline/README.md). The
 historical report keeps its published path.
 
+The [board-audit and design script handoff ledger](migrations/board-audit-and-design-script-handoff-2026-11-28.json) reduces the loose script root, preserves public report URLs, and records byte-identical before/after post-processing and non-replayable historical inputs.
+
 The [legacy script ledger](migrations/legacy-channel-checks-2026-11-23.json)
 archives the standalone channel verification probes under development.
 
+The [AMR, buffer, survey and LES audit archive ledger](migrations/amr-survey-les-audit-docs-2026-11-27.json) preserves four historical audit directories and links their original records to existing cases without evaluating scientific acceptance.
+
+The [Peskin and convolution audit archive ledger](migrations/peskin-and-conv-audit-2026-11-27.json) retires one XVAL campaign directory and one historical audit directory, with preserved original vendor provenance, recorded evidence and compatible entry paths.
+
+The [early NEBB and sparse audit archive ledger](migrations/nebb-early-rounds-and-sparse-audits-2026-11-27.json) consolidates exact original audit copies, restores a discoverable archived figure, and archives two internal audit directories without altering formal solver algorithms.
+
 ## Root files and rollout
+
+The [round-1 two-phase package authority ledger](migrations/round1-two-phase-package-authority-2026-11-28.json)
+records byte-identical relocation into the canonical verification package and
+a compatibility alias for the legacy study. The legacy xval directory remains
+pending recovery of the incomplete historical result and full compatibility checks.
+
 
 The [SDAA script ledger](migrations/sdaa-script-directory-retirement-2026-11-24.json)
 preserves the hardware scripts alongside their verification records and
 identifies the maintained baseline launcher.
+
+The [zero-solver audit handoff ledger](migrations/zero-solver-audit-handoff-2026-11-28.json) records two historical offline audit scripts, their preserved report URLs, actual input provenance and pre/post generated-output parity. No solver was rerun or scientific acceptance assigned.
 
 The [six-root migration ledger](migrations/bulk-root-retirement-2026-11-21.json)
 records the paths, original Git objects, checksums and compatibility checks for
@@ -180,3 +233,8 @@ separately from this migration.
 4. Remove a retired root from the policy when its tracked contents are accounted
    for and its consumers are updated. Run directory, manual and registry checks
    on every batch. This pilot performs structural checks only.
+
+The [bitwise and capillary audit navigation ledger](migrations/bitwise-capillary-audit-navigation-2026-11-28.json)
+archives two internal reports, registers the existing bitwise reference-data benchmark,
+and attaches the independent capillary-rise audit to its existing case without
+changing archived verdicts or published manual URLs.

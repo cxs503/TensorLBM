@@ -17,14 +17,6 @@
       "matches": 1,
       "matching_lines_sha256": "29cc1692e04f1b91cf0a98a37fa304a1ac2bd85bcb0f7319787c4a730c40edca"
     },
-    "benchmarks/collision_operator_matrix/run_all.py": {
-      "matches": 6,
-      "matching_lines_sha256": "dc74a3bb613234e4d708d013c2787e09ec8118845c8146207d6064f4d7f4d0ba"
-    },
-    "benchmarks/collision_operator_matrix/run_cluster.py": {
-      "matches": 1,
-      "matching_lines_sha256": "b51178954de2ea3c22d9b8ddc81d02daad97658fa3b95aeef5e0b31abbd633ac"
-    },
     "benchmarks/compile_route.py": {
       "matches": 2,
       "matching_lines_sha256": "2846416e0f762303a0840b35adfff3f3722d5c7dceb7e3a3ece6acc41e64e376"
@@ -37,22 +29,6 @@
       "matches": 1,
       "matching_lines_sha256": "eedc2c916c591d001a3cc1025da5d8f68ce8b3321bb66c94d21eaa2dde7fc5f4"
     },
-    "benchmarks/pending/bstep_3d/run.py": {
-      "matches": 1,
-      "matching_lines_sha256": "eedc2c916c591d001a3cc1025da5d8f68ce8b3321bb66c94d21eaa2dde7fc5f4"
-    },
-    "benchmarks/pending/bstep_3d/run_highre.py": {
-      "matches": 1,
-      "matching_lines_sha256": "eedc2c916c591d001a3cc1025da5d8f68ce8b3321bb66c94d21eaa2dde7fc5f4"
-    },
-    "benchmarks/pending/channel_turb_3d/run.py": {
-      "matches": 1,
-      "matching_lines_sha256": "eedc2c916c591d001a3cc1025da5d8f68ce8b3321bb66c94d21eaa2dde7fc5f4"
-    },
-    "benchmarks/pending/cylinder_re40_st/run.py": {
-      "matches": 1,
-      "matching_lines_sha256": "eedc2c916c591d001a3cc1025da5d8f68ce8b3321bb66c94d21eaa2dde7fc5f4"
-    },
     "benchmarks/pending/dit_turbulence/run.py": {
       "matches": 1,
       "matching_lines_sha256": "ec35f6c559eab4550f1cdfc526c73fbf26f1da81a675b52f5d3024619092239d"
@@ -60,22 +36,6 @@
     "benchmarks/pending/dit_turbulence/run_formal_dsmag.py": {
       "matches": 1,
       "matching_lines_sha256": "e188b3eca1309dc637322b0d02900b1cd4305383e31287e314de9e73f739473d"
-    },
-    "benchmarks/verified/cavity_3d_full/run.py": {
-      "matches": 1,
-      "matching_lines_sha256": "eedc2c916c591d001a3cc1025da5d8f68ce8b3321bb66c94d21eaa2dde7fc5f4"
-    },
-    "benchmarks/verified/cylinder/re200/run.py": {
-      "matches": 1,
-      "matching_lines_sha256": "eedc2c916c591d001a3cc1025da5d8f68ce8b3321bb66c94d21eaa2dde7fc5f4"
-    },
-    "benchmarks/verified/cylinder/re20_st/run.py": {
-      "matches": 1,
-      "matching_lines_sha256": "eedc2c916c591d001a3cc1025da5d8f68ce8b3321bb66c94d21eaa2dde7fc5f4"
-    },
-    "benchmarks/verified/cylinder_3d/run_compare_d20.py": {
-      "matches": 1,
-      "matching_lines_sha256": "eedc2c916c591d001a3cc1025da5d8f68ce8b3321bb66c94d21eaa2dde7fc5f4"
     },
     "benchmarks/verified/permeability3d/run.py": {
       "matches": 1,
@@ -109,14 +69,6 @@
       "matches": 2,
       "matching_lines_sha256": "1e779bbd7a3daeffd8fd1accb7ac9b883fcc81db47c3b62f9f54f554fbc7b0c0"
     },
-    "scripts/p482_n05_publish_report.py": {
-      "matches": 1,
-      "matching_lines_sha256": "3c88d44311a521e9e48af8ff7543c28ba25e0b89c563495994b03640cf864dd8"
-    },
-    "scripts/p482_n05_write_docs.py": {
-      "matches": 3,
-      "matching_lines_sha256": "13ebd088279820d00a5f467b7caf55ad235b05404fecf88e0eb804799170d873"
-    },
     "scripts/publish_audit_report_m17855.py": {
       "matches": 2,
       "matching_lines_sha256": "42effb676ffd68213b1ac4e69484b5c308368da4bfbfbc2003018bde65afdae4"
@@ -136,10 +88,6 @@
     "benchmarks/cross_validation/compressed_fluid_node_table/run_xval.py": {
       "matches": 1,
       "matching_lines_sha256": "2da357fcbf4c667d8a8dcf2e04fea48af0d7320d15a516c9e39368f4f0dc2fce"
-    },
-    "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/run_xval.py": {
-      "matches": 1,
-      "matching_lines_sha256": "6e0b49a29b0887c4e648c4370647a59b171ab83fa30eec603dceaf17a5243c82"
     },
     "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/tl_arm.py": {
       "matches": 1,
