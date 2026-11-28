@@ -15,12 +15,6 @@
       "max_temperature_error_K": 1.3322676295501878e-15,
       "max_flux_error_W_m2": 6.115108419635362e-13
     },
-    "18": {
-      "cases": 54,
-      "max_jump_error_K": 2.1454859580473807e-31,
-      "max_temperature_error_K": 1.3322676295501878e-15,
-      "max_flux_error_W_m2": 6.115108419635362e-13
-    },
     "0.35": {
       "cases": 54,
       "max_jump_error_K": 8.881784197001252e-16,
@@ -32,6 +26,12 @@
       "max_jump_error_K": 0,
       "max_temperature_error_K": 0,
       "max_flux_error_W_m2": 0
+    },
+    "1e-18": {
+      "cases": 54,
+      "max_jump_error_K": 2.1454859580473807e-31,
+      "max_temperature_error_K": 1.3322676295501878e-15,
+      "max_flux_error_W_m2": 6.115108419635362e-13
     }
   }
 }
