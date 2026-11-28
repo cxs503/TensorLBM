@@ -347,14 +347,18 @@ def _capacity_pair(capacity):
 def thermal_contact_plane_3d(
     streamed: torch.Tensor, axis: str, face: int, resistance: float, *,
     dt: float = 1.0, spacing: float = 1.0, volumetric_heat_capacity: float | tuple[float, float] = 1.0,
-) -> tuple[torch.Tensor, torch.Tensor]:
+    return_temperature_jump: bool = False,
+) -> tuple[torch.Tensor, torch.Tensor] | tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     """Apply a half-way contact resistance after D3Q7 streaming at zero velocity.
 
     The materials share cell spacing. Supply a common volumetric heat capacity
     or a (lower, upper) pair in J/(m³ K). BGK relaxation times may differ. Face j separates cells j-1 and j. Supply areal
     resistance in m² K/W (infinity insulates), dt in seconds and spacing in m.
     Return the updated populations and signed flux density towards increasing
-    coordinates in W/m², averaged over this streaming step.
+    coordinates in W/m², averaged over this streaming step. With
+    return_temperature_jump=True, also return the equivalent lower-minus-upper
+    contact temperature drop in K. This equals resistance times flux for
+    finite resistance and its reflection limit for an insulating contact.
     """
     if axis not in ("x", "y", "z"):
         raise ValueError("axis must be x, y or z")
@@ -391,7 +395,13 @@ def thermal_contact_plane_3d(
     elif ratio >= 1:
         updated[positive].select(dim, face).copy_(backward + transfer)
         updated[positive+1].select(dim, face-1).copy_(forward - transfer)
-    return updated, transfer * scale
+    flux = transfer * scale
+    if return_temperature_jump:
+        # Avoid subtracting nearly equal temperatures at weak contacts and
+        # multiplying vanishing flux by infinite resistance at insulation.
+        jump = flux * resistance if ratio < 1 else (forward-backward) * (8 * (1-transmission))
+        return updated, flux, jump
+    return updated, flux
 
 
 def thermal_link_fluxes_3d(
