@@ -210,6 +210,8 @@ records the complete 21-arm current-main run separately from the preserved
 2-arm historical snapshot; its original criteria still fail.
 
 
+The [paired verification-workflow ledger](migrations/paired-verification-workflow-handoff-2026-11-28.json) archives the unit-bootstrap and operator-ladder report helpers together with their checked dependencies and actual compatibility inputs. The public report URLs and declared scientific thresholds remain unchanged.
+
 The [SDAA script ledger](migrations/sdaa-script-directory-retirement-2026-11-24.json)
 preserves the hardware scripts alongside their verification records and
 identifies the maintained baseline launcher.
