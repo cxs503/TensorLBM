@@ -102,6 +102,8 @@ The [EOS and FSI report ledger](migrations/eos-fsi-xval-reports-2026-11-23.json)
 places the archived Maxwell stability and vivsim fixed-point evidence in their
 benchmark directories.
 
+The [remaining XVAL rounds index](migrations/remaining-xval-rounds-index-2026-11-28.json) links retained historical campaign protocols, measured records and audits to their case identities, including the existing method-selection wrapper. Prior compatibility regressions, missing raw data and the shared evidence bundle remain explicit; no original path is retired.
+
 The [wetting and kernel report ledger](migrations/wetting-r6-fused-kernel-reports-2026-11-23.json)
 places the Round 6 wetting report with its benchmark and preserves the fused
 kernel comparison under development with its independent audits.

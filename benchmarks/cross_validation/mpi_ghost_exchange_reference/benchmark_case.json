@@ -1,0 +1,65 @@
+{
+  "scope": "Historical MPI ghost-exchange comparison and separate selective-ghost/TGV reference-correction follow-up. Original archived results and independent audits retain their own scopes; local artifacts do not show a fresh full matrix or native MPI acceptance. Exact main analytic-reference regressions fail.",
+  "criteria": {
+    "historical_original_protocol": "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/predeclared.json",
+    "historical_correction_protocol": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/predeclared.json",
+    "historical_gate_reference": "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/REFERENCE_AUDIT.md",
+    "current_regression": "Four existing reference test failures on current CPU; native execution not performed"
+  },
+  "source": [
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/__main__.py",
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/make_report.py",
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/run_xval.py",
+    "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/make_artifacts.py",
+    "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py"
+  ],
+  "config": [
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/predeclared.json",
+    "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/predeclared.json"
+  ],
+  "documentation": [
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/REFERENCE_AUDIT.md",
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/REPORT.md",
+    "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/DIFF_OSS_VS_TENSORLBM_R2.md",
+    "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/REPORT.md",
+    "docs/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED.md",
+    "docs/AUDIT_m18155_XVAL_LBM_MPI_GHOST_FUSED.md",
+    "docs/AUDIT_m18817_m18798_xval_r2_selective_fused.md",
+    "docs/reports/m18817_audit_m18798.md",
+    "development/audit/m18155/README.md"
+  ],
+  "reference_files": [
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/REFERENCE_AUDIT.md",
+    "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/DIFF_OSS_VS_TENSORLBM_R2.md"
+  ],
+  "references": [
+    {
+      "title": "Original and corrected reference audit",
+      "source": "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/REFERENCE_AUDIT.md"
+    }
+  ],
+  "results": [
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/artifacts/summary.json",
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/artifacts/table_equivalence.csv",
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/artifacts/table_kernel.csv",
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/audit/reference_audit_n16_n32.json",
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/audit/serial_n64_400.json",
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/results.json",
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/results_n32_r2.json",
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/table.csv",
+    "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/artifacts/local_arms.json",
+    "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/artifacts/local_ladder.json"
+  ],
+  "evidence": [
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/figures.json",
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/report_payload.json",
+    "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/figures.json",
+    "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/report_payload.json",
+    "development/audit/m18155/README.md",
+    "development/audit/m18155/publish_report.py",
+    "development/audit/m18155/verdict_m18155.sql",
+    "development/audit/m18155/verify_tgv_reference.json",
+    "development/audit/m18155/verify_tgv_reference.py",
+    "docs/architecture/migrations/remaining-xval-rounds-index-2026-11-28.json"
+  ]
+}
