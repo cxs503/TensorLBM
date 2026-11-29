@@ -1,0 +1,99 @@
+{
+  "scope": "Historical diffuse-interface wetting via wall order parameter, distinct from Akai and OpenLBMPM geometric-wetting anchors. The committed summary and independent audit snapshots/rerun figures are discoverable; missing original per-run fields and the withheld external reference prevent full replay or scientific promotion. Vendored unlicensed reference is recorded in place for provenance only, not an approved dependency or runnable source.",
+  "criteria": {
+    "historical_preregistered_thresholds": {
+      "accept_pct": 15.0,
+      "convergence_rule": "a KPI is xi-converged when |theta(xi2)-theta(xi3)|/theta(xi3) < 10 %; the xi = 3 value is the reported one",
+      "port_tolerance": 1e-08,
+      "port_iteration_cap": 30000,
+      "stationarity_rule": "the port arm reports max|psi(t)-psi(t-check_every)| at the end of the run; the angle is accepted as a *static* value only together with the degeneracy flag below",
+      "measurement_validity_rule": "the area/height cap inversion is valid only when layer_area_per_column * nx / area < 0.5 (the equilibrium wall adsorption layer must not absorb the drop). Runs violating it are reported, flagged cap_measurable=false, and excluded from the acceptance gate with the mechanism recorded (never silently dropped, never tuned)",
+      "stability_rule": "a run producing non-finite fields is reported as failed, not restarted with different parameters"
+    },
+    "historical_validated_window": {
+      "abs_psi_max": 0.5,
+      "justification": "the wall adsorption-layer capacity (layer_area_per_column) stays below 20 % of the drop area for |psi_w| <= 0.5 and exceeds 99 % at psi_w = +0.70, where no cap exists any more (measured, see summary.json layer_capacity)"
+    },
+    "recorded_summary_gates": {
+      "n_in_window": 9,
+      "n_out_of_window": 1,
+      "max_abs_err_pct_in_window": 3.6713107213949554,
+      "median_abs_err_pct_in_window": 1.3566276473975565,
+      "all_in_window_within_accept": true,
+      "out_of_window_max_abs_err_pct": 29.51579147524093,
+      "cac_arm_present": true,
+      "cac_all_within_accept": true,
+      "cac_max_abs_mass_drift": 0.0009713327616889504,
+      "cac_all_mass_conserving": true,
+      "cac_all_stable": true,
+      "all_converged": false
+    },
+    "historical_audit_limits": "m17853 reports failed external arm and local carrier dissociation; m18085 records L3, not L4. Original runs and field payloads are not tracked."
+  },
+  "source": [
+    "xval/LBM_WALL_ORDER_PARAMETER_WETTING/run_xval.py",
+    "xval/LBM_WALL_ORDER_PARAMETER_WETTING/make_figures.py",
+    "xval/LBM_WALL_ORDER_PARAMETER_WETTING/oss_runner.py"
+  ],
+  "config": [
+    "xval/LBM_WALL_ORDER_PARAMETER_WETTING/predeclared.json",
+    "docs/board_audit/m17853/refs/xval/predeclared.json",
+    "docs/board_audit/m17853/refs/rerun/predeclared.json"
+  ],
+  "documentation": [
+    "docs/XVAL-LBM-DIFFUSE-INTERFACE-WETTING-VIA-WALL-ORDER-PARAMETER.md",
+    "docs/board_audit/m17853/AUDIT.md",
+    "docs/board_audit/m18085/AUDIT_m17896.md",
+    "docs/board_audit/m17853/refs/XVAL-LBM-DIFFUSE-INTERFACE-WETTING-VIA-WALL-ORDER-PARAMETER.md"
+  ],
+  "reference_files": [
+    "xval/LBM_WALL_ORDER_PARAMETER_WETTING/oss_src/validation_ebinan92.py"
+  ],
+  "references": [
+    {
+      "title": "ebinan92/Fingering_dynamics (reference provenance only; no LICENSE reported)",
+      "source": "docs/XVAL-LBM-DIFFUSE-INTERFACE-WETTING-VIA-WALL-ORDER-PARAMETER.md",
+      "section": "(1) Problem and reference provenance"
+    }
+  ],
+  "results": [
+    "xval/LBM_WALL_ORDER_PARAMETER_WETTING/summary.json",
+    "xval/LBM_WALL_ORDER_PARAMETER_WETTING/closure_compare.json",
+    "docs/board_audit/m17853/refs/xval/summary.json",
+    "docs/board_audit/m17853/refs/rerun/summary.json",
+    "docs/board_audit/m17853/artifacts/rerun_compare.json"
+  ],
+  "evidence": [
+    "docs/board_audit/m17853/artifacts/fig_m17853_audit.png",
+    "docs/board_audit/m17853/artifacts/snapshot_manifest.json",
+    "docs/board_audit/m17853/compare_rerun.py",
+    "docs/board_audit/m17853/refs/rerun/figures/fig1_contact_angle_law.png",
+    "docs/board_audit/m17853/refs/rerun/figures/fig2_cap_fields.png",
+    "docs/board_audit/m17853/refs/rerun/figures/fig3_lbm_dissociation.png",
+    "docs/board_audit/m17853/refs/rerun/finish_runs.sh",
+    "docs/board_audit/m17853/refs/rerun/make_figures.py",
+    "docs/board_audit/m17853/refs/rerun/oss_runner.py",
+    "docs/board_audit/m17853/refs/rerun/oss_src/validation_ebinan92.py",
+    "docs/board_audit/m17853/refs/rerun/run_xval.py",
+    "docs/board_audit/m17853/refs/rerun/sweep_port.sh",
+    "docs/board_audit/m17853/refs/src/tensorlbm/__init__.py",
+    "docs/board_audit/m17853/refs/src/tensorlbm/wetting/__init__.py",
+    "docs/board_audit/m17853/refs/src/tensorlbm/wetting/wall_order_parameter_2d.py",
+    "docs/board_audit/m17853/refs/tests/test_wall_order_parameter_wetting.py",
+    "docs/board_audit/m17853/refs/xval/figures/fig1_contact_angle_law.png",
+    "docs/board_audit/m17853/refs/xval/figures/fig2_cap_fields.png",
+    "docs/board_audit/m17853/refs/xval/figures/fig3_lbm_dissociation.png",
+    "docs/board_audit/m17853/refs/xval/finish_runs.sh",
+    "docs/board_audit/m17853/refs/xval/make_figures.py",
+    "docs/board_audit/m17853/refs/xval/oss_runner.py",
+    "docs/board_audit/m17853/refs/xval/oss_src/validation_ebinan92.py",
+    "docs/board_audit/m17853/refs/xval/run_xval.py",
+    "docs/board_audit/m17853/refs/xval/sweep_port.sh",
+    "docs/board_audit/m17853/register_and_verdict.py",
+    "docs/board_audit/m17853/rerun_all.sh",
+    "docs/board_audit/m17853/verify_snapshot.py",
+    "xval/LBM_WALL_ORDER_PARAMETER_WETTING/finish_runs.sh",
+    "xval/LBM_WALL_ORDER_PARAMETER_WETTING/sweep_port.sh",
+    "docs/architecture/migrations/legacy-xval-evidence-index-2026-11-28.json"
+  ]
+}

@@ -1,19 +1,42 @@
 {
-  "scope": "Two-dimensional straight-wall Poiseuille flow. The historical campaign reports that its primary linear-interpolation velocity-profile gate failed. The migration reproduces only the reduced CPU sweep. Full scientific acceptance remains unevaluated.",
+  "scope": "Two-dimensional straight-wall Poiseuille flow. The historical campaign reports that its primary linear-interpolation velocity-profile gate failed. The migration reproduces only the reduced CPU sweep. Full scientific acceptance remains unevaluated. The independently scoped alpha-family V1–V5 follow-ups and m18430 audit are linked here, not counted as a new case; earlier failure and later separate reports stay distinct.",
   "source": [
     "benchmarks/cross_validation/linear_interpolated_bounce_back/run_xval.py",
-    "src/tensorlbm/boundary/interpolated_bounce_back.py"
+    "src/tensorlbm/boundary/interpolated_bounce_back.py",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/make_figures.py",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/make_figures_v3.py",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/make_figures_v4.py",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/make_report_v3.py",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/make_report_v5.py",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/run_xval.py",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/summarize.py",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v2.py",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v3_moving_wall.py",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v4.py",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py"
   ],
   "config": [
     "benchmarks/cross_validation/linear_interpolated_bounce_back/evidence/historical/results.json",
-    "benchmarks/cross_validation/linear_interpolated_bounce_back/run_xval.py"
+    "benchmarks/cross_validation/linear_interpolated_bounce_back/run_xval.py",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/PREREG.md"
   ],
   "documentation": [
     "benchmarks/cross_validation/linear_interpolated_bounce_back/README.md",
-    "benchmarks/cross_validation/linear_interpolated_bounce_back/evidence/historical/REPORT.md"
+    "benchmarks/cross_validation/linear_interpolated_bounce_back/evidence/historical/REPORT.md",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/OSS_DIFF.md",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/PREREG.md",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT.md",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V2.md",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V3.md",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V4.md",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V5.md",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v3/REPORT_V3.md",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v4/summary_v4.md",
+    "docs/AUDIT_m18430_m18339.md"
   ],
   "reference_files": [
-    "benchmarks/cross_validation/linear_interpolated_bounce_back/evidence/historical/REPORT.md"
+    "benchmarks/cross_validation/linear_interpolated_bounce_back/evidence/historical/REPORT.md",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/OSS_DIFF.md"
   ],
   "references": [
     {
@@ -32,14 +55,51 @@
   "criteria": {
     "primary_metric": "relative L2 velocity-profile error",
     "primary_error_strictly_below": 0.15,
-    "stretch_error_strictly_below": 0.03
+    "stretch_error_strictly_below": 0.03,
+    "historical_alpha_followup": {
+      "preregistration": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/PREREG.md",
+      "primary_l2_relative_strictly_below": 0.15,
+      "oss_exactness_h1_strictly_below": 1e-10,
+      "v1_reported_status": "FAIL",
+      "later_rounds": "Retain V2–V5 reports and recorded results separately; V1 full artifacts/main/results.json is absent. Historical new rounds do not establish current gate acceptance."
+    }
   },
   "results": [
     "benchmarks/cross_validation/linear_interpolated_bounce_back/evidence/historical/results.json",
     "benchmarks/cross_validation/linear_interpolated_bounce_back/evidence/historical/table.csv",
-    "benchmarks/cross_validation/linear_interpolated_bounce_back/evidence/2026-11-25-cpu-quick.json"
+    "benchmarks/cross_validation/linear_interpolated_bounce_back/evidence/2026-11-25-cpu-quick.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts/fast/results.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts/fast/table.csv",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts/lambda_scan/results.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts/lambda_scan/table.csv",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts/resolution/results.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts/resolution/table.csv",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v2_rc/results.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v3/results.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v3/results_couette_00.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v3/results_couette_12.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v3/results_couette_24.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v3/results_couette_poiseuille_00.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v3/results_forced_00.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v3/results_forced_12.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v4/results_init.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v4/results_sweep.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v4/results_wrap.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_order_a.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_stability.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_wall.json"
   ],
   "evidence": [
-    "docs/architecture/migrations/linear-interpolated-bounce-back-xval-2026-11-25.json"
+    "docs/architecture/migrations/linear-interpolated-bounce-back-xval-2026-11-25.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts/fast/partial.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts/lambda_scan/partial.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts/report_payload.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts/resolution/partial.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts/run_log_N16_partial.txt",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v2/partial.json",
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v2_rc/partial.json",
+    "development/audit/m18430/verdict_m18430.sql",
+    "docs/IBB_SUBCELL_WALL_POSITION_PROBE_M22892.md",
+    "docs/architecture/migrations/legacy-xval-evidence-index-2026-11-28.json"
   ]
 }

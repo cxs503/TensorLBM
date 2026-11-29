@@ -1,0 +1,70 @@
+{
+  "scope": "Historical FluidX3D single-component forcing-convention comparison, not the general Poiseuille tutorial or the layered two-phase campaign. Recorded all-arms error band and failed stored-velocity-bias gate are distinct; the existing canonical-source profile regression blocks directory retirement.",
+  "criteria": {
+    "historical_preregistered_thresholds": {
+      "owner_acceptance_pct": 15.0,
+      "H1_u_max_base_pct": 3.0,
+      "H1_u_max_finest_pct": 1.0,
+      "H1_convergence_ratio_band": [
+        2.0,
+        8.0
+      ],
+      "H2_repo_u_max_pct": 15.0,
+      "H3_ma2_ratio_band": [
+        10.0,
+        60.0
+      ],
+      "H4_bias_pct": 0.1,
+      "decision_rule": "If AR_RS stays inside 15 % at every tau AND |AR_OS-AR_RS|/u_max < 1 % at every tau AND H3 holds, the repo convention is certified equivalent inside the owner band -> no port required, document only. Otherwise port the OSS convention and report the measured gain."
+    },
+    "historical_recorded_gates": {
+      "H1_base_lt_3pct": true,
+      "H1_finest_lt_1pct": true,
+      "H1_convergence_ratio_in_band": true,
+      "H2_repo_lt_15pct": true,
+      "H2_repo_all_tau_lt_15pct": true,
+      "forcing_effect_lt_1pct_all_paths": true,
+      "H4_stored_velocity_bias_lt_0.1pct": false,
+      "all_arms_within_owner_15pct": true
+    },
+    "historical_decision": "PORT_OSS_CONVENTION",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/run_xval.py",
+    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/run_reduced.py",
+    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/poiseuille_kernels.py",
+    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/make_figures.py"
+  ],
+  "config": [
+    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/predeclared.json"
+  ],
+  "documentation": [
+    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/REPORT.md",
+    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/CITATIONS.md"
+  ],
+  "reference_files": [
+    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/CITATIONS.md"
+  ],
+  "references": [
+    {
+      "title": "FluidX3D reference provenance",
+      "source": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/CITATIONS.md"
+    },
+    {
+      "title": "Analytic plane Poiseuille reference",
+      "source": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/REPORT.md",
+      "section": "1"
+    }
+  ],
+  "results": [
+    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/results.json",
+    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/results_shard_0.json",
+    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/results_shard_1.json",
+    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/results_shard_2.json"
+  ],
+  "evidence": [
+    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/figures_b64.json",
+    "docs/architecture/migrations/legacy-xval-evidence-index-2026-11-28.json"
+  ]
+}
