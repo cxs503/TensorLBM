@@ -1,0 +1,1066 @@
+{
+  "schema_version": 1,
+  "base_main": "ca2a9e5092a4e60368723ac5f38b9ce92f2548c0",
+  "base_main_tree": "acdb63dc4483cfdbc6a9e321336fb9b22dbc8834",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_before": 557,
+  "scripts_tracked_after": 556,
+  "entries": [
+    {
+      "old_path": "scripts/render_xval_m17762_report.py",
+      "new_path": "docs/board_audit/m17880/refs/scripts/render_xval_m17762_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "1d45741cdccf13b1b5dca186f50abfa95458a879",
+      "original_sha256": "74ba8fc6a9df39d37ba33714802df62f883776d7db6e84c9cfb473491ea5a9f5",
+      "original_size_bytes": 20653,
+      "current_sha256": "74ba8fc6a9df39d37ba33714802df62f883776d7db6e84c9cfb473491ea5a9f5",
+      "current_size_bytes": 20653,
+      "byte_identical": true,
+      "disposition": "verified_identical_duplicate_consolidation",
+      "compatibility": "Neither copy parsed before migration; preserve exact invalid historical source in its existing frozen audit path. No maintained consumer found; use the ledger for old path discovery, not as a runnable replacement."
+    }
+  ],
+  "preexisting_renderer_syntax_failures": [
+    {
+      "path": "scripts/render_xval_m17762_report.py",
+      "line": 48,
+      "message": "invalid syntax"
+    },
+    {
+      "path": "docs/board_audit/m17880/refs/scripts/render_xval_m17762_report.py",
+      "line": 48,
+      "message": "invalid syntax"
+    }
+  ],
+  "unchanged_historical_reference_paths": [
+    "docs/board_audit/m17880/AUDIT.md",
+    "docs/board_audit/m17880/artifacts/landing_checks.json",
+    "docs/board_audit/m17880/artifacts/manifest.json",
+    "docs/board_audit/m17880/artifacts/render_script_syntax_check.json",
+    "docs/board_audit/m17880/build_evidence.py",
+    "docs/board_audit/m17880/refs/scripts/render_xval_m17762_report.py",
+    "docs/board_audit/m17880/verdict_m17880.sql"
+  ],
+  "case_groups": [
+    {
+      "case_id": "xval:fill_gradient_normal",
+      "manifest": "benchmarks/cross_validation/fill_gradient_normal/benchmark_case.json",
+      "historical_results": [
+        "development/verification/fill_gradient_normal/results.json",
+        "docs/board_audit/m17878/refs/xval/results.json"
+      ],
+      "audit_evidence": [
+        "development/verification/fill_gradient_normal/figures_b64.json",
+        "development/verification/fill_gradient_normal/publish_report.py",
+        "docs/architecture/migrations/geometry-xval-2026-11-26.json",
+        "docs/board_audit/m17878/artifacts/verify_m17757.json",
+        "docs/board_audit/m17878/figures/fig1_kpi_informative_vs_degenerate.png",
+        "docs/board_audit/m17878/figures/fig2_sign_flip_and_degeneracy.png",
+        "docs/board_audit/m17878/figures_b64.json",
+        "docs/board_audit/m17878/insert_verdict.py",
+        "docs/board_audit/m17878/make_figures.py",
+        "docs/board_audit/m17878/publish_report.py",
+        "docs/board_audit/m17878/refs/SOURCE_COMMIT.txt",
+        "docs/board_audit/m17878/refs/src/free_surface_lbm_642_652.txt",
+        "docs/board_audit/m17878/refs/xval/REPORT.md",
+        "docs/board_audit/m17878/refs/xval/figures/fig1_circle_normals.png",
+        "docs/board_audit/m17878/refs/xval/figures/fig2_convergence.png",
+        "docs/board_audit/m17878/refs/xval/figures/fig3_sphere_normals.png",
+        "docs/board_audit/m17878/refs/xval/make_figures.py",
+        "docs/board_audit/m17878/refs/xval/make_report.py",
+        "docs/board_audit/m17878/refs/xval/run_xval.py",
+        "docs/board_audit/m17878/refs/xval/run_xval_arms_excerpt.txt",
+        "docs/board_audit/m17878/verify_m17757.py"
+      ],
+      "scope": "Archived delivery and independent audit m17878 only. The audit identified a degenerate comparison metric, no active caller and withheld higher acceptance. Separate copies of recorded results retain their provenance; no current scientific replay or verdict.",
+      "assets": [
+        {
+          "path": "development/verification/fill_gradient_normal/README.md",
+          "git_mode": "100644",
+          "original_git_blob": "71a3788dba51c1026589c6d272dfdb1122746828",
+          "sha256": "217fd0254b9063a47efb36fbd1d47e03134c00e41850b767d086a42e3c24c659",
+          "size_bytes": 718
+        },
+        {
+          "path": "development/verification/fill_gradient_normal/REPORT.md",
+          "git_mode": "100644",
+          "original_git_blob": "2b95f56562a1ba2f1dc74b01df8d4ebd441704c3",
+          "sha256": "4bacdeda2ee87d778caf4d0d5efc386cf39d3b121a1455e6a840004164935ffc",
+          "size_bytes": 9022
+        },
+        {
+          "path": "development/verification/fill_gradient_normal/figures_b64.json",
+          "git_mode": "100644",
+          "original_git_blob": "31af7bbe104c39761072804470ecc53e7278e7af",
+          "sha256": "3af363165f898b8aec84c4a05333c668bf5123efec7f599f83e431731c1c40f7",
+          "size_bytes": 760738
+        },
+        {
+          "path": "development/verification/fill_gradient_normal/make_figures.py",
+          "git_mode": "100644",
+          "original_git_blob": "30dfb369c34ed2c5d0046f9d3eddf276bd3788f7",
+          "sha256": "ae2ca0ddec9a1106fe277b07679a0eb8a41a499cb1abfc0d7e2f73eb778c38cc",
+          "size_bytes": 4879
+        },
+        {
+          "path": "development/verification/fill_gradient_normal/make_report.py",
+          "git_mode": "100644",
+          "original_git_blob": "b3463856a3e167bcd4e53a5ca587ee3e0591e22e",
+          "sha256": "602c2a643a9fa9f3494a458547f11a966792d733e12dd8003fc456d0e52d82ad",
+          "size_bytes": 11680
+        },
+        {
+          "path": "development/verification/fill_gradient_normal/predeclared.json",
+          "git_mode": "100644",
+          "original_git_blob": "80aabc563bebb002aaa43ce656b5a57670290ed3",
+          "sha256": "384dfa87367642d0e01c8b61138a15fe42a70fa6ef976179c2057333b9af395d",
+          "size_bytes": 4893
+        },
+        {
+          "path": "development/verification/fill_gradient_normal/publish_report.py",
+          "git_mode": "100644",
+          "original_git_blob": "7374e94370abee70b4c26b29aeb71ccf69dc898d",
+          "sha256": "fc5ba1b091ef0a210417bbda9129fc1d0d2a9e11898834aa95aa564c4bab27c6",
+          "size_bytes": 2683
+        },
+        {
+          "path": "development/verification/fill_gradient_normal/results.json",
+          "git_mode": "100644",
+          "original_git_blob": "ebcdc0c4e037b623f828814a7f966a6389729274",
+          "sha256": "dca8149fe1862258795f44d747c20a00d42efccfc2c5accc9c270e38516b4434",
+          "size_bytes": 4757
+        },
+        {
+          "path": "development/verification/fill_gradient_normal/run_xval.py",
+          "git_mode": "100644",
+          "original_git_blob": "1f69f9c6158f9303a5d6132b4b5ad0afbb2f97bc",
+          "sha256": "8e4e8389503ac96c0a14ee869477a73f4ecb85663f7dc65241d1746957d8906f",
+          "size_bytes": 10669
+        },
+        {
+          "path": "docs/architecture/migrations/geometry-xval-2026-11-26.json",
+          "git_mode": "100644",
+          "original_git_blob": "ebb267094f1dc5667b147e7456104bb3a37272d9",
+          "sha256": "c03b77e6a74f85b79a000efb39d9e10eb6348fb91841ceed6d68d8debe9bf429",
+          "size_bytes": 9936
+        },
+        {
+          "path": "docs/board_audit/m17878/AUDIT_REPORT.md",
+          "git_mode": "100644",
+          "original_git_blob": "8ea6a034b4459a965b38304a8637426c31f97189",
+          "sha256": "7bb049a9a56b3b1bc71cd506e9d16afa17ff4ae8a09ae7c3467eeb92c378c2da",
+          "size_bytes": 9625
+        },
+        {
+          "path": "docs/board_audit/m17878/artifacts/verify_m17757.json",
+          "git_mode": "100644",
+          "original_git_blob": "eca8c923ff7389767014c09d6be31aca745e3984",
+          "sha256": "6c08a9dffab7edd1a1899fe5b8aab36b8fc32182e61efa99e1e9c76fea63d9a9",
+          "size_bytes": 5833
+        },
+        {
+          "path": "docs/board_audit/m17878/figures/fig1_kpi_informative_vs_degenerate.png",
+          "git_mode": "100644",
+          "original_git_blob": "bbbce18f9f53646c30ac5f8de243bda7cc268287",
+          "sha256": "c739f7ff28ec9511dfdfceb084a2a7253b98119d68f1ed4125c67d534ea2a283",
+          "size_bytes": 114847
+        },
+        {
+          "path": "docs/board_audit/m17878/figures/fig2_sign_flip_and_degeneracy.png",
+          "git_mode": "100644",
+          "original_git_blob": "03b6283f7379c021fa53e44ca558303f9e18b39b",
+          "sha256": "4767efa58383d9435b538a73e70bc4c732ff3adce6b019b7e554a45bb0d4ced0",
+          "size_bytes": 113201
+        },
+        {
+          "path": "docs/board_audit/m17878/figures_b64.json",
+          "git_mode": "100644",
+          "original_git_blob": "d31cd14ffa64e7c3634f993533221cba690ba07d",
+          "sha256": "4062d8e937cadd24e6b5fa31bc60bbbde50e6cb07d2b3ee269c885709586b039",
+          "size_bytes": 304155
+        },
+        {
+          "path": "docs/board_audit/m17878/insert_verdict.py",
+          "git_mode": "100644",
+          "original_git_blob": "c273aa6c7d5f577469be7c9da32251afbbda89a6",
+          "sha256": "5bd331b26b7f55e4d0a2159790daa0a8c534f561db00c517aa6d02ce4b8ccd69",
+          "size_bytes": 13103
+        },
+        {
+          "path": "docs/board_audit/m17878/make_figures.py",
+          "git_mode": "100644",
+          "original_git_blob": "302a5d9efd55b482a8c831ff314c7f11fe37a86f",
+          "sha256": "1d03f1425300639ee7ae4c55804f0c7c1ae8082e70748325d61733923533f394",
+          "size_bytes": 4119
+        },
+        {
+          "path": "docs/board_audit/m17878/publish_report.py",
+          "git_mode": "100644",
+          "original_git_blob": "7c605464a5ee191d9cd85f1a02682e2a206882e2",
+          "sha256": "4d3c56572aece54d789814865515d1ea20174a14d52f0babd472e8b28b04db3e",
+          "size_bytes": 9360
+        },
+        {
+          "path": "docs/board_audit/m17878/refs/SOURCE_COMMIT.txt",
+          "git_mode": "100644",
+          "original_git_blob": "d39a8e8777342fc484bc1528be863b0ffee65d31",
+          "sha256": "ac111e1f0b6437586b02b4f4b7fe6659938d9465056b878425adee9b10d0ac00",
+          "size_bytes": 41
+        },
+        {
+          "path": "docs/board_audit/m17878/refs/src/free_surface_lbm_642_652.txt",
+          "git_mode": "100644",
+          "original_git_blob": "a2108476f79b8cc85081d6501d16ee4883628a78",
+          "sha256": "6911b38ddf9c6479f02dad48cdc6337dbad1de0773364b929171f239c2c2144c",
+          "size_bytes": 981
+        },
+        {
+          "path": "docs/board_audit/m17878/refs/xval/REPORT.md",
+          "git_mode": "100644",
+          "original_git_blob": "2b95f56562a1ba2f1dc74b01df8d4ebd441704c3",
+          "sha256": "4bacdeda2ee87d778caf4d0d5efc386cf39d3b121a1455e6a840004164935ffc",
+          "size_bytes": 9022
+        },
+        {
+          "path": "docs/board_audit/m17878/refs/xval/figures/fig1_circle_normals.png",
+          "git_mode": "100644",
+          "original_git_blob": "5461845f7b934b5cdc8378b0f45e80491e2adaad",
+          "sha256": "2b24044d5bb9fd7c43e9f0ff0bc4f3cbc35ecc0d87036c6886f5201cfdabc463",
+          "size_bytes": 184574
+        },
+        {
+          "path": "docs/board_audit/m17878/refs/xval/figures/fig2_convergence.png",
+          "git_mode": "100644",
+          "original_git_blob": "e7be65248220a6db66c3f1204372d14db1e11adb",
+          "sha256": "4d894f3de6037f2ebb9490cafed06c8b16eca769adb963ffc68def47ab001daa",
+          "size_bytes": 62168
+        },
+        {
+          "path": "docs/board_audit/m17878/refs/xval/figures/fig3_sphere_normals.png",
+          "git_mode": "100644",
+          "original_git_blob": "466e4114368274624cdd2ac46c7f49fdb2ca9a9a",
+          "sha256": "e9868c3ca917216a93d0e477d968fabadd89b38e78f5593cb70ed0e0d074a11f",
+          "size_bytes": 323741
+        },
+        {
+          "path": "docs/board_audit/m17878/refs/xval/make_figures.py",
+          "git_mode": "100644",
+          "original_git_blob": "30dfb369c34ed2c5d0046f9d3eddf276bd3788f7",
+          "sha256": "ae2ca0ddec9a1106fe277b07679a0eb8a41a499cb1abfc0d7e2f73eb778c38cc",
+          "size_bytes": 4879
+        },
+        {
+          "path": "docs/board_audit/m17878/refs/xval/make_report.py",
+          "git_mode": "100644",
+          "original_git_blob": "b3463856a3e167bcd4e53a5ca587ee3e0591e22e",
+          "sha256": "602c2a643a9fa9f3494a458547f11a966792d733e12dd8003fc456d0e52d82ad",
+          "size_bytes": 11680
+        },
+        {
+          "path": "docs/board_audit/m17878/refs/xval/predeclared.json",
+          "git_mode": "100644",
+          "original_git_blob": "80aabc563bebb002aaa43ce656b5a57670290ed3",
+          "sha256": "384dfa87367642d0e01c8b61138a15fe42a70fa6ef976179c2057333b9af395d",
+          "size_bytes": 4893
+        },
+        {
+          "path": "docs/board_audit/m17878/refs/xval/results.json",
+          "git_mode": "100644",
+          "original_git_blob": "ebcdc0c4e037b623f828814a7f966a6389729274",
+          "sha256": "dca8149fe1862258795f44d747c20a00d42efccfc2c5accc9c270e38516b4434",
+          "size_bytes": 4757
+        },
+        {
+          "path": "docs/board_audit/m17878/refs/xval/run_xval.py",
+          "git_mode": "100644",
+          "original_git_blob": "1f69f9c6158f9303a5d6132b4b5ad0afbb2f97bc",
+          "sha256": "8e4e8389503ac96c0a14ee869477a73f4ecb85663f7dc65241d1746957d8906f",
+          "size_bytes": 10669
+        },
+        {
+          "path": "docs/board_audit/m17878/refs/xval/run_xval_arms_excerpt.txt",
+          "git_mode": "100644",
+          "original_git_blob": "64af23dc00b3d20c7e3f48181aa5c8f9ea63031f",
+          "sha256": "a8fb79e32af042bc2a4f16922b4b14bd61b8b6c2f4f92131f1548836b5aaf9a2",
+          "size_bytes": 2649
+        },
+        {
+          "path": "docs/board_audit/m17878/verify_m17757.py",
+          "git_mode": "100644",
+          "original_git_blob": "f5f6c7ddbc652958feccf3dedd5aaa7519b2a1cb",
+          "sha256": "48012c5399742fb6f9becd14b3f7210ed455faab2d0a1941333858764da0cf6e",
+          "size_bytes": 13190
+        }
+      ]
+    },
+    {
+      "case_id": "xval:edt_two_segment_geometry_history",
+      "manifest": "benchmarks/cross_validation/edt_two_segment_geometry_history/benchmark_case.json",
+      "historical_results": [
+        "development/verification/edt_two_segment_geometry_tag_compression/summary.json",
+        "development/verification/edt_two_segment_geometry_tag_compression/table.csv",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/summary.json",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/table.csv"
+      ],
+      "audit_evidence": [
+        "development/verification/edt_two_segment_geometry_tag_compression/figures.json",
+        "docs/architecture/migrations/geometry-xval-2026-11-26.json",
+        "docs/audit_m17829/fig_m17829_evidence.png",
+        "docs/audit_m17829/verdict_m17829.json",
+        "docs/audit_m17829/verdict_m17829.sql",
+        "docs/board_audit/m17962/evidence_m17962.json",
+        "docs/board_audit/m17962/fig_audit_m17894_overview.png",
+        "docs/board_audit/m17962/preserved_m17894/MANIFEST.sha256",
+        "docs/board_audit/m17962/preserved_m17894/edt_geometry_tags.py",
+        "docs/board_audit/m17962/preserved_m17894/multiphase3d.py",
+        "docs/board_audit/m17962/preserved_m17894/preprocess_geo.py",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/figures/fig1_class_map.png",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/figures/fig2_distance_field.png",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/figures/fig3_convergence.png",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/figures/fig4_sensitivity.png",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/capsule_r12_L20_30_30_50.dat",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/capsule_r12_L20_30_30_50.json",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/capsule_r12_L20_30_30_50_oss.dat",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/slab_t4_gap24_20_32_40.dat",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/slab_t4_gap24_20_32_40.json",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/slab_t4_gap24_20_32_40_oss.dat",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/sphere_pack_r8_24_56_24.dat",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/sphere_pack_r8_24_56_24.json",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/sphere_pack_r8_24_56_24_oss.dat",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_L_20_48_80.dat",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_L_20_48_80.json",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_L_20_48_80_oss.dat",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_L_nw_padded_24_48_80.dat",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_L_nw_padded_24_48_80.json",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_L_nw_padded_24_48_80_oss.dat",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_V_20_48_80.dat",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_V_20_48_80.json",
+        "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_V_20_48_80_oss.dat",
+        "docs/board_audit/m17962/preserved_m17894/tests/test_edt_geometry_tags.py",
+        "docs/board_audit/m17962/preserved_m17894/tests/test_xval_edt_two_segment_runner.py",
+        "docs/board_audit/m17962/publish_report.py",
+        "tests/test_geom_edt_tag.py"
+      ],
+      "scope": "Historical comparison rounds m17728 and m17894, with their separate audit records m17829 and m17962. The earlier report records missing original per-run outputs; the later preserved bundle is a different recorded round, not replacement evidence. Higher scientific acceptance was withheld; no current replay.",
+      "assets": [
+        {
+          "path": "development/verification/edt_two_segment_geometry_tag_compression/README.md",
+          "git_mode": "100644",
+          "original_git_blob": "ee0eb3c6e91a08df5dbe6235ca726356c4ce535d",
+          "sha256": "bc5a80ab0be6d9e3f015418406fbcad86a412bff369bf3392103492ba493eae6",
+          "size_bytes": 792
+        },
+        {
+          "path": "development/verification/edt_two_segment_geometry_tag_compression/figures.json",
+          "git_mode": "100644",
+          "original_git_blob": "3f9dbb9a527e9a729f9502ef328e31eccb433f91",
+          "sha256": "467fd3809c122d9495b3e25c75ed281d775060aa42858ddebbf7f51cf22d250b",
+          "size_bytes": 1629
+        },
+        {
+          "path": "development/verification/edt_two_segment_geometry_tag_compression/make_report.py",
+          "git_mode": "100644",
+          "original_git_blob": "4249c8a7930cdb60c04710ab48424282712d5418",
+          "sha256": "d9857e46e9a3b7fba5f6632d09bcc4199dc0947e885dd477e5c70d4094122dfc",
+          "size_bytes": 19928
+        },
+        {
+          "path": "development/verification/edt_two_segment_geometry_tag_compression/oss_reference.py",
+          "git_mode": "100644",
+          "original_git_blob": "630f8efb257ff11dd5eb0ede138fdec6726b1544",
+          "sha256": "c23306a1cf78aa956cbae8ccff0485e66d39993e37479a1f0d604a48af9aceef",
+          "size_bytes": 4067
+        },
+        {
+          "path": "development/verification/edt_two_segment_geometry_tag_compression/run_xval.py",
+          "git_mode": "100644",
+          "original_git_blob": "e9b49ab6cb5439aafe89920cf16616c5174b2ff1",
+          "sha256": "b7cffaaf096d132849bb919b17d02c8725ab88bfab5c1507a4086176220709db",
+          "size_bytes": 20957
+        },
+        {
+          "path": "development/verification/edt_two_segment_geometry_tag_compression/summary.json",
+          "git_mode": "100644",
+          "original_git_blob": "a02f6a16ec128e09345cdbf04c158210f873fa80",
+          "sha256": "9c130b65734f11531b2745ea138e96fb32774680ce1ea80b0ac46f5f271bdb6c",
+          "size_bytes": 38853
+        },
+        {
+          "path": "development/verification/edt_two_segment_geometry_tag_compression/table.csv",
+          "git_mode": "100644",
+          "original_git_blob": "7d69a7aa805e85c4409d60a25ac832470c7c72c1",
+          "sha256": "0f6225349df60610e9f4af8bcabc2e41edb0b579454fb0cd9e2e3c1ed4d6dc6a",
+          "size_bytes": 2914
+        },
+        {
+          "path": "docs/XVAL-LBM-EDT-TWO-SEGMENT-GEOMETRY-TAG-COMPRESSION.md",
+          "git_mode": "100644",
+          "original_git_blob": "cd69cb9b3c379d51d5a1157a5e2e05d3eb202165",
+          "sha256": "c7a419c2e19162c3cdc7e9bcf374003978ddb3a0fad0b9d01870460c87810cb1",
+          "size_bytes": 11280
+        },
+        {
+          "path": "docs/architecture/migrations/geometry-xval-2026-11-26.json",
+          "git_mode": "100644",
+          "original_git_blob": "ebb267094f1dc5667b147e7456104bb3a37272d9",
+          "sha256": "c03b77e6a74f85b79a000efb39d9e10eb6348fb91841ceed6d68d8debe9bf429",
+          "size_bytes": 9936
+        },
+        {
+          "path": "docs/audit_m17829/AUDIT_m17829.md",
+          "git_mode": "100644",
+          "original_git_blob": "420f1ca87c122f91d199d65ea9c42792cfa7d267",
+          "sha256": "32e7c08b816c47ce9e2ca8ddc0c775877fb0d8ef11acc721f2551f2b1e48bb84",
+          "size_bytes": 12025
+        },
+        {
+          "path": "docs/audit_m17829/fig_m17829_evidence.png",
+          "git_mode": "100644",
+          "original_git_blob": "af808c7cc7b73e34b180e2d3cb7162991aa9ed99",
+          "sha256": "ac0f5d1f35ccca856d3d1724e472e4bac9e802cecbdc2daaa9fda35954b645b4",
+          "size_bytes": 186597
+        },
+        {
+          "path": "docs/audit_m17829/verdict_m17829.json",
+          "git_mode": "100644",
+          "original_git_blob": "7e4c0824b6ccbdf8633729585d4d8e68e236cbb5",
+          "sha256": "8ddeb06bce472641ffaee21095553c2278c1d0db1a529b0a91873ab0d3d75911",
+          "size_bytes": 7645
+        },
+        {
+          "path": "docs/audit_m17829/verdict_m17829.sql",
+          "git_mode": "100644",
+          "original_git_blob": "510aa381323cd7e935db68b61ca07d453f8fd9f3",
+          "sha256": "d218fb7f1d5d9ac9bde655979e04b17cd8373b0a0f3fcbe7a0b36b213cf2a73f",
+          "size_bytes": 7311
+        },
+        {
+          "path": "docs/board_audit/m17962/AUDIT_m17894_XVAL_EDT_TWO_SEGMENT.md",
+          "git_mode": "100644",
+          "original_git_blob": "3d6d5a7e111c8e1a7fe3a340a42d76beb0109bf7",
+          "sha256": "f8c2b3c0be706740e6459388b9afb890dfb0d3b1f7677a10790365f138841f6d",
+          "size_bytes": 11640
+        },
+        {
+          "path": "docs/board_audit/m17962/evidence_m17962.json",
+          "git_mode": "100644",
+          "original_git_blob": "2774656de9ff942d710a416e9c3f6209160e1e5d",
+          "sha256": "ab9a5b3b6c50ebc5eeea6a60c7e111cfdbc331b19f53a597f2768863e8b2ecb7",
+          "size_bytes": 8904
+        },
+        {
+          "path": "docs/board_audit/m17962/fig_audit_m17894_overview.png",
+          "git_mode": "100644",
+          "original_git_blob": "872f5983f3dc2f6f6aa737ca566f34fae9d37e46",
+          "sha256": "350d70058be90bce95960f4e0a01defae7f9dd2a858f3fafbb25f2b738bea1cb",
+          "size_bytes": 242223
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/MANIFEST.sha256",
+          "git_mode": "100644",
+          "original_git_blob": "8ade5c91b99121fed0e28a5ac95bcba60eb62e87",
+          "sha256": "bec3ee7db74c3dd8db9526455d1e518438dc17f5aa483eaa2cd74f9c6787b9aa",
+          "size_bytes": 3906
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/edt_geometry_tags.py",
+          "git_mode": "100644",
+          "original_git_blob": "d34ef2277e99ba3040b336f216b44378f62b0fce",
+          "sha256": "6c8af9ccb666a88389a55de659c62c335f0b8dd8a0f61d69898a99bccd9fcaca",
+          "size_bytes": 27694
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/multiphase3d.py",
+          "git_mode": "100644",
+          "original_git_blob": "5467552a5f82122f0121d6c29c7e2158f9a6761c",
+          "sha256": "710c178a8ad070c219a5c9d44a0ecb99923b1d95e08de1f79833c00ed864f255",
+          "size_bytes": 49238
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/preprocess_geo.py",
+          "git_mode": "100644",
+          "original_git_blob": "037c473da52602bf6f5971b60249fe937d159bae",
+          "sha256": "e57e7cc6233b96767134f0fa3d7c99a18aab2d5322f548e46ba66204bc0ef7a9",
+          "size_bytes": 37073
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/figures/fig1_class_map.png",
+          "git_mode": "100644",
+          "original_git_blob": "71476420e36e1dc879755f318946c61c8b977aad",
+          "sha256": "dca39544fab59034806c08de29a424087bd074fb03892ad4baf77fac1f492172",
+          "size_bytes": 52742
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/figures/fig2_distance_field.png",
+          "git_mode": "100644",
+          "original_git_blob": "a10f6182d9e777cfc36f32a2e87c6e98ec39ecb7",
+          "sha256": "a9e595582dd4128b694d051f7c5c5c94cc6194a6104733ddd01d0cf508a66cb7",
+          "size_bytes": 60251
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/figures/fig3_convergence.png",
+          "git_mode": "100644",
+          "original_git_blob": "f5cb208607d2d0f4580ea801fc4e55588ef8f3c6",
+          "sha256": "c89f9232b3bd4f507b5f999a598bb56cb1ab136fa153b1d12a1ab60fae81bf66",
+          "size_bytes": 32962
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/figures/fig4_sensitivity.png",
+          "git_mode": "100644",
+          "original_git_blob": "909160c1adda74e679fd03118034bb805ac92c0b",
+          "sha256": "bfa445b248558b4fe70b4b2d306b5fa437b1f3c6404507eae5273835dfd178b2",
+          "size_bytes": 75479
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/capsule_r12_L20_30_30_50.dat",
+          "git_mode": "100644",
+          "original_git_blob": "9049e668d04f67843ee87ea5fe5a25178fc5f573",
+          "sha256": "50c309821374654b791ffc853abbf107347378c4f20967d4c8fe0d01e13a25f0",
+          "size_bytes": 90000
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/capsule_r12_L20_30_30_50.json",
+          "git_mode": "100644",
+          "original_git_blob": "b32aae84baaca466ac854c0465f4ec26fb6e9ecb",
+          "sha256": "d57a234327654b0de416fe4ad8f52ae3479e7376c4f2227f28ffb2bc1555a546",
+          "size_bytes": 24113
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/capsule_r12_L20_30_30_50_oss.dat",
+          "git_mode": "100644",
+          "original_git_blob": "9049e668d04f67843ee87ea5fe5a25178fc5f573",
+          "sha256": "50c309821374654b791ffc853abbf107347378c4f20967d4c8fe0d01e13a25f0",
+          "size_bytes": 90000
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/slab_t4_gap24_20_32_40.dat",
+          "git_mode": "100644",
+          "original_git_blob": "9b9142f48f2ff090bd9081e525fbfc2dfcc7e68f",
+          "sha256": "bc60e90d89c916138668dad83a42490979381790058be91ae2611459492b0ae9",
+          "size_bytes": 51200
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/slab_t4_gap24_20_32_40.json",
+          "git_mode": "100644",
+          "original_git_blob": "06f6565cb47d8e5b3238f8325f9a637c432526da",
+          "sha256": "03e198f40acdddaa4b5ae98012f7cb08810eda808838c3ddc33a5700dd2c51ec",
+          "size_bytes": 14368
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/slab_t4_gap24_20_32_40_oss.dat",
+          "git_mode": "100644",
+          "original_git_blob": "9b9142f48f2ff090bd9081e525fbfc2dfcc7e68f",
+          "sha256": "bc60e90d89c916138668dad83a42490979381790058be91ae2611459492b0ae9",
+          "size_bytes": 51200
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/sphere_pack_r8_24_56_24.dat",
+          "git_mode": "100644",
+          "original_git_blob": "66d4f2ccafa0a4b97afbf19c8b987cee4ca9983a",
+          "sha256": "ad54d3797442138a2d1314f3cd926c3b09b93ef1ae82b49d155692aba093ed76",
+          "size_bytes": 64512
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/sphere_pack_r8_24_56_24.json",
+          "git_mode": "100644",
+          "original_git_blob": "57c0a43eaf0799c21a914492206976e3e0437fae",
+          "sha256": "3411deb87d9ee596cdaf3329035045a02c4b74766ea9c27d6c48e2c4dd21c6b3",
+          "size_bytes": 17735
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/sphere_pack_r8_24_56_24_oss.dat",
+          "git_mode": "100644",
+          "original_git_blob": "66d4f2ccafa0a4b97afbf19c8b987cee4ca9983a",
+          "sha256": "ad54d3797442138a2d1314f3cd926c3b09b93ef1ae82b49d155692aba093ed76",
+          "size_bytes": 64512
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_L_20_48_80.dat",
+          "git_mode": "100644",
+          "original_git_blob": "4814369ee6440102dab6eb55ece7bde0020716c2",
+          "sha256": "58afedafd623d8f44e769949f35344f27befe1c353906ce618b0c6db1526e033",
+          "size_bytes": 153600
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_L_20_48_80.json",
+          "git_mode": "100644",
+          "original_git_blob": "1a43d8362374c2151d18bbe525c261a85a731ad8",
+          "sha256": "508bb94a84413f215f9308c11c0a83d1cf005612831156ec3dce01ff6be1db93",
+          "size_bytes": 40002
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_L_20_48_80_oss.dat",
+          "git_mode": "100644",
+          "original_git_blob": "4814369ee6440102dab6eb55ece7bde0020716c2",
+          "sha256": "58afedafd623d8f44e769949f35344f27befe1c353906ce618b0c6db1526e033",
+          "size_bytes": 153600
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_L_nw_padded_24_48_80.dat",
+          "git_mode": "100644",
+          "original_git_blob": "2c50eb8edeb411ec082a61cbf86d938f6e31317b",
+          "sha256": "5dfd097f143d39b761e638e390629865373137a82395b5baa51f9b6d3faf8e42",
+          "size_bytes": 184320
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_L_nw_padded_24_48_80.json",
+          "git_mode": "100644",
+          "original_git_blob": "6060903532ee77960c955f073d0a6879371a08af",
+          "sha256": "2214140cde9f3bec85c3b156c41b3ea466cbb68f74564bfb6d3281daa96e8dc0",
+          "size_bytes": 47748
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_L_nw_padded_24_48_80_oss.dat",
+          "git_mode": "100644",
+          "original_git_blob": "2c50eb8edeb411ec082a61cbf86d938f6e31317b",
+          "sha256": "5dfd097f143d39b761e638e390629865373137a82395b5baa51f9b6d3faf8e42",
+          "size_bytes": 184320
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_V_20_48_80.dat",
+          "git_mode": "100644",
+          "original_git_blob": "0936182d2e807e2e0c0d02722418496e6f80c414",
+          "sha256": "ff23054de39c9a3d0977bc68bd9136cf4a53b75c7c8e7b123c640fb984f893d6",
+          "size_bytes": 153600
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_V_20_48_80.json",
+          "git_mode": "100644",
+          "original_git_blob": "ee32792c6f981c6f8cde83c942f64a5cd0582fb4",
+          "sha256": "4e662323395d5d463fb025bc56ac528972a7141eb01e554c9e639f53d8146861",
+          "size_bytes": 40001
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_V_20_48_80_oss.dat",
+          "git_mode": "100644",
+          "original_git_blob": "0936182d2e807e2e0c0d02722418496e6f80c414",
+          "sha256": "ff23054de39c9a3d0977bc68bd9136cf4a53b75c7c8e7b123c640fb984f893d6",
+          "size_bytes": 153600
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/report.md",
+          "git_mode": "100644",
+          "original_git_blob": "685b90be7e3c6d8ab5501dcab53b324072ea4b06",
+          "sha256": "b7fea10ee0cd7935d43d76efb860d8c1c00d1e7e64bc5c7b750f084f776ad2a7",
+          "size_bytes": 8379
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/summary.json",
+          "git_mode": "100644",
+          "original_git_blob": "e2c5ed19fabd6daece08e1a2db18969074c5ec47",
+          "sha256": "37baaa29fcbf55e1bb96077c626d4ab0f9b5349c89e490ea5e56699675596c45",
+          "size_bytes": 21663
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/table.csv",
+          "git_mode": "100644",
+          "original_git_blob": "c9419ca52ff37f203878c089539d7ec89548bf89",
+          "sha256": "5bc9ed52529fdcedb0a68f5ec0ab58645b04ac2197e4b103d7cd3a19024cfbec",
+          "size_bytes": 3101
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/tests/test_edt_geometry_tags.py",
+          "git_mode": "100644",
+          "original_git_blob": "9cf648ab09d5265dec546debf8696dd09c242529",
+          "sha256": "0efa127deba5456baf7701ff7db5d60c21c1f7eadbe6a50010c4f5a32b880571",
+          "size_bytes": 14140
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/tests/test_xval_edt_two_segment_runner.py",
+          "git_mode": "100644",
+          "original_git_blob": "12d29be18d9f4da658dd7b709fe914828c295c06",
+          "sha256": "b96bded15f60959854d74927d7c6c7f95faddbc290b1ac2d5154d99daf5706f6",
+          "size_bytes": 2272
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/tools/xval_edt_two_segment.py",
+          "git_mode": "100644",
+          "original_git_blob": "7b707b15019e96674de6f508b84c33ee183b1d29",
+          "sha256": "b0e09f7bf5550a65bb2885bd1c464e42c83171bdfa28dcaace144823a53da418",
+          "size_bytes": 37938
+        },
+        {
+          "path": "docs/board_audit/m17962/preserved_m17894/xval_docs/EDT_TWO_SEGMENT_GEOMETRY_TAG_COMPRESSION.md",
+          "git_mode": "100644",
+          "original_git_blob": "7d7d61ad323765ce4c729e3d8de64f8ffc605357",
+          "sha256": "7d12bb5516b96193f0a4a5e8ce8eec930049c139010005c64986b78582d89c2a",
+          "size_bytes": 15696
+        },
+        {
+          "path": "docs/board_audit/m17962/publish_report.py",
+          "git_mode": "100644",
+          "original_git_blob": "b2e8454b55c8f6e8b4b6d267a793380571b94716",
+          "sha256": "d174689ef84c15282b0388c54604d12c6a9a16c7ad6627b6a6b3c03381ac8d63",
+          "size_bytes": 8673
+        },
+        {
+          "path": "tests/test_geom_edt_tag.py",
+          "git_mode": "100644",
+          "original_git_blob": "c906b7e61608479b274c80e77cc3623db2c9984d",
+          "sha256": "4991ca97487020b15f55ee485b2ba8dbf6dfa7eee1fcf5b84a055d47ee904eb7",
+          "size_bytes": 10827
+        }
+      ]
+    },
+    {
+      "case_id": "xval:free_energy_ch_core_history",
+      "manifest": "benchmarks/cross_validation/free_energy_ch_core_history/benchmark_case.json",
+      "historical_results": [
+        "docs/board_audit/m17880/refs/artifacts/xval_free_energy_ch_core.json"
+      ],
+      "audit_evidence": [
+        "docs/board_audit/m17880/artifacts/fig_audit_dispersion.png",
+        "docs/board_audit/m17880/artifacts/landing_checks.json",
+        "docs/board_audit/m17880/artifacts/manifest.json",
+        "docs/board_audit/m17880/artifacts/pytest_rerun.json",
+        "docs/board_audit/m17880/artifacts/ref_vs_got.json",
+        "docs/board_audit/m17880/artifacts/regression_rerun.json",
+        "docs/board_audit/m17880/artifacts/render_script_syntax_check.json",
+        "docs/board_audit/m17880/artifacts/repro_compare.json",
+        "docs/board_audit/m17880/build_evidence.py",
+        "docs/board_audit/m17880/make_figures.py",
+        "docs/board_audit/m17880/publish_report.py",
+        "docs/board_audit/m17880/refs/artifacts/fig1_ch_dispersion.png",
+        "docs/board_audit/m17880/refs/artifacts/fig2_mode_history.png",
+        "docs/board_audit/m17880/refs/artifacts/fig3_operator_convergence.png",
+        "docs/board_audit/m17880/refs/scripts/render_xval_m17762_report.py",
+        "docs/board_audit/m17880/refs/scripts/xval_m17762_free_energy_ch_core.py",
+        "docs/board_audit/m17880/refs/src/tensorlbm/multiphase3d.patch",
+        "docs/board_audit/m17880/refs/src/tensorlbm/multiphase3d.py",
+        "docs/board_audit/m17880/refs/tests/test_xval_m17762_free_energy_ch.py",
+        "docs/board_audit/m17880/verdict_m17880.sql",
+        "tests/test_xval_m17762_free_energy_ch.py"
+      ],
+      "scope": "Historical delivery m17762 and audit m17880. Audit withheld L4/L5 and records incomplete analytical agreement, absent report and invalid renderer. The old renderer has a byte-identical audit copy; it is preserved as non-executable historical evidence, not a maintained entry point. The current numerical runner and test are retained unchanged; the historical external input is not available in this checkout. No current replay or verdict.",
+      "assets": [
+        {
+          "path": "docs/board_audit/m17880/AUDIT.md",
+          "git_mode": "100644",
+          "original_git_blob": "c3c845d17b99ce4e77bc0fafa3af652be5d5a1a9",
+          "sha256": "c8b5b63220795e06575f1a5e0d5dcb3353a39392482ae52053e81f018935fe5b",
+          "size_bytes": 12409
+        },
+        {
+          "path": "docs/board_audit/m17880/artifacts/fig_audit_dispersion.png",
+          "git_mode": "100644",
+          "original_git_blob": "7f6c6344b487c284623f42995ba2471d866c12ee",
+          "sha256": "ff7acc6bee5a78cb1a684f29bb3c89adb742b2711bc11594b08e8108a67d6a60",
+          "size_bytes": 107413
+        },
+        {
+          "path": "docs/board_audit/m17880/artifacts/landing_checks.json",
+          "git_mode": "100644",
+          "original_git_blob": "4de5600e8e0997fc728a3bbb2b0f3a26364ccd01",
+          "sha256": "f1008010550a554cafc3846d15d3f121f03097e9ba0f6a15c50966a484fa27fe",
+          "size_bytes": 855
+        },
+        {
+          "path": "docs/board_audit/m17880/artifacts/manifest.json",
+          "git_mode": "100644",
+          "original_git_blob": "cf2faad9070c0fbf9f5075ae88b1dfee15d8218f",
+          "sha256": "b8d29c0fd0b6067097188aebd601c4289e848e37724cb3d4f2f752ffe29db455",
+          "size_bytes": 3281
+        },
+        {
+          "path": "docs/board_audit/m17880/artifacts/pytest_rerun.json",
+          "git_mode": "100644",
+          "original_git_blob": "618c5a182c63040bb71be78c5058d314b77360e9",
+          "sha256": "09e26f5f6266b79041bb0dfd7e529b5c38347355b5dcbe5e5117c15d8b97776a",
+          "size_bytes": 233
+        },
+        {
+          "path": "docs/board_audit/m17880/artifacts/ref_vs_got.json",
+          "git_mode": "100644",
+          "original_git_blob": "118581fabd1d66389cd30a34d5dd9964489b8791",
+          "sha256": "206dfc52cc5b49ceb42dd0437cb4f1d1782cbb17aeb5cd314cfc2f4318db00f3",
+          "size_bytes": 7057
+        },
+        {
+          "path": "docs/board_audit/m17880/artifacts/regression_rerun.json",
+          "git_mode": "100644",
+          "original_git_blob": "9392f7dd473ac37e65d5cc510c82a6c75107d9c9",
+          "sha256": "34233838472a0c0075dfd229ee20fdacd408c23085ac999fcd8c1fbdea3ecfd1",
+          "size_bytes": 286
+        },
+        {
+          "path": "docs/board_audit/m17880/artifacts/render_script_syntax_check.json",
+          "git_mode": "100644",
+          "original_git_blob": "141a34c1523db300e8ccc0b36a578e8d8c4c7b07",
+          "sha256": "063020fb23667cf2075e3569d54277766573f109a3a6f52d77520e32c81ec547",
+          "size_bytes": 649
+        },
+        {
+          "path": "docs/board_audit/m17880/artifacts/repro_compare.json",
+          "git_mode": "100644",
+          "original_git_blob": "171959d563a95742fc05419157dc6893dbb298b4",
+          "sha256": "5ba0f2060decf25f09bbc23b58ef2a956dad11d1be3abcb60a64b55999267207",
+          "size_bytes": 1880
+        },
+        {
+          "path": "docs/board_audit/m17880/build_evidence.py",
+          "git_mode": "100644",
+          "original_git_blob": "c004c5f6e9794ffb00e06e8de6f33c3290d7e72f",
+          "sha256": "2dfeb0c83b8845b525264bcb6e573c17008be171bafed82224d60dbaba057f40",
+          "size_bytes": 9990
+        },
+        {
+          "path": "docs/board_audit/m17880/make_figures.py",
+          "git_mode": "100644",
+          "original_git_blob": "598fd8d32bf0002e9237dfb0e72bbb6ac2676566",
+          "sha256": "9807e30a2d4b56ee0ccc33d62d3c9e5ee0d8f9086cf440444ac498146b3ede23",
+          "size_bytes": 2871
+        },
+        {
+          "path": "docs/board_audit/m17880/publish_report.py",
+          "git_mode": "100644",
+          "original_git_blob": "76c5f16d805984469d47d949db6adc285f8b81fe",
+          "sha256": "689ca2a136b381b9cc2e140e56f33a1ec8f7d82b4b4c020254cc384b9fda425a",
+          "size_bytes": 8229
+        },
+        {
+          "path": "docs/board_audit/m17880/refs/artifacts/fig1_ch_dispersion.png",
+          "git_mode": "100644",
+          "original_git_blob": "b185b63546dc83af09c4921150ca104ca2b51796",
+          "sha256": "a494ff2d427f6b242fd7e7c98e7e0aee0082e6be52c0ffb2c83e498f4b9175d7",
+          "size_bytes": 42828
+        },
+        {
+          "path": "docs/board_audit/m17880/refs/artifacts/fig2_mode_history.png",
+          "git_mode": "100644",
+          "original_git_blob": "c4a63a8054583f9d7fe1e307cc9eaf048747678b",
+          "sha256": "ae733aeeac51b6122212fb0346518b88c055852ba62f3e9199c8ed754d42800d",
+          "size_bytes": 53441
+        },
+        {
+          "path": "docs/board_audit/m17880/refs/artifacts/fig3_operator_convergence.png",
+          "git_mode": "100644",
+          "original_git_blob": "47b7c36c17aaf8dc38c517209fc470e90944b68a",
+          "sha256": "9a2c9396cff3bb38fba3ff3d6b2ef8d26aa439a17e0a0722a93c8559c345c7dc",
+          "size_bytes": 53990
+        },
+        {
+          "path": "docs/board_audit/m17880/refs/artifacts/xval_free_energy_ch_core.json",
+          "git_mode": "100644",
+          "original_git_blob": "490f308f9e41e69b6452f7f295d8bdc58497a486",
+          "sha256": "79eee1011ec0d44fff20d7cd60ed8acdec86d0558b59c14e3068360b19f80107",
+          "size_bytes": 21455
+        },
+        {
+          "path": "docs/board_audit/m17880/refs/scripts/render_xval_m17762_report.py",
+          "git_mode": "100644",
+          "original_git_blob": "1d45741cdccf13b1b5dca186f50abfa95458a879",
+          "sha256": "74ba8fc6a9df39d37ba33714802df62f883776d7db6e84c9cfb473491ea5a9f5",
+          "size_bytes": 20653
+        },
+        {
+          "path": "docs/board_audit/m17880/refs/scripts/xval_m17762_free_energy_ch_core.py",
+          "git_mode": "100644",
+          "original_git_blob": "43ae24415a3155d6df7da2129ec7e21cf1d95fcf",
+          "sha256": "6a3e11b5b5f9265e5de2b9ab67b079cfd489330237482f4b88a801b796577b19",
+          "size_bytes": 32220
+        },
+        {
+          "path": "docs/board_audit/m17880/refs/src/tensorlbm/multiphase3d.patch",
+          "git_mode": "100644",
+          "original_git_blob": "da0402e56cab083bb6ece0eb0cbd443abf5e49eb",
+          "sha256": "a979df5d73394ec50df912f21649f453f2cd3612b86730d173b7ceaad4aeb70f",
+          "size_bytes": 4220
+        },
+        {
+          "path": "docs/board_audit/m17880/refs/src/tensorlbm/multiphase3d.py",
+          "git_mode": "100644",
+          "original_git_blob": "2fc1e078dcb9202a54ee79bc13d09a63f5c3fbec",
+          "sha256": "b138a59f58c61065e45f2f4b876826defaf7a54526574a0c3bfec2860ea8fc3a",
+          "size_bytes": 47290
+        },
+        {
+          "path": "docs/board_audit/m17880/refs/tests/test_xval_m17762_free_energy_ch.py",
+          "git_mode": "100644",
+          "original_git_blob": "10824ee2b3e5bf1313be10e4bf084b45dfab93aa",
+          "sha256": "2deda2e350ba16a951b935f58909be765452c66fd84a9505517e0fa19f3b585f",
+          "size_bytes": 4828
+        },
+        {
+          "path": "docs/board_audit/m17880/verdict_m17880.sql",
+          "git_mode": "100644",
+          "original_git_blob": "8887a82701306599fe1edaf6593d34738ba0a495",
+          "sha256": "d1a9200c45c4b111419371ef67531331f233fed78d81af26f12c2a34f1d0e5b0",
+          "size_bytes": 10119
+        },
+        {
+          "path": "scripts/xval_m17762_free_energy_ch_core.py",
+          "git_mode": "100644",
+          "original_git_blob": "43ae24415a3155d6df7da2129ec7e21cf1d95fcf",
+          "sha256": "6a3e11b5b5f9265e5de2b9ab67b079cfd489330237482f4b88a801b796577b19",
+          "size_bytes": 32220
+        },
+        {
+          "path": "tests/test_xval_m17762_free_energy_ch.py",
+          "git_mode": "100644",
+          "original_git_blob": "10824ee2b3e5bf1313be10e4bf084b45dfab93aa",
+          "sha256": "2deda2e350ba16a951b935f58909be765452c66fd84a9505517e0fa19f3b585f",
+          "size_bytes": 4828
+        }
+      ]
+    },
+    {
+      "case_id": "xval:allen_cahn_csf_force_chain_history",
+      "manifest": "benchmarks/cross_validation/allen_cahn_csf_force_chain_history/benchmark_case.json",
+      "historical_results": [
+        "docs/board_audit/m17582/subject/result.json",
+        "docs/board_audit/m17582/repro/xval_allen_cahn_force_chain.json",
+        "docs/board_audit/m17582/repro/xval_allen_cahn_force_chain.csv"
+      ],
+      "audit_evidence": [
+        "docs/board_audit/m17582/audit.json",
+        "docs/board_audit/m17582/figures/audit_force_rel_l2_vs_criterion.png",
+        "docs/board_audit/m17582/figures/audit_sigma_recovery_anchor.png",
+        "docs/board_audit/m17582/insert_verdict.py",
+        "docs/board_audit/m17582/post_report.py",
+        "docs/board_audit/m17582/render.py",
+        "docs/board_audit/m17582/report_payload.json",
+        "docs/board_audit/m17582/subject/subject_fig_force_chain_droplet.png",
+        "docs/board_audit/m17582/verdict_m17582.sql"
+      ],
+      "scope": "Historical m17515 subject result and separate m17582 audit rerun. The original reported production-default variant exceeded the audit criterion, despite the comparison variant passing. Original subject runner and modules named by the audit are absent at their recorded paths; no current runner or reproduction is claimed. No fresh scientific acceptance. The source field points only to the independent historical audit script, not the missing subject solver.",
+      "assets": [
+        {
+          "path": "docs/board_audit/m17582/AUDIT_m17582.md",
+          "git_mode": "100644",
+          "original_git_blob": "feace6959750f0aac70e0f4c7aad8fbed3a36d1a",
+          "sha256": "10ec45956f9fa24a13bf207e996a1f23c50fa3d01ae7e3e07610340dddc9e73d",
+          "size_bytes": 9646
+        },
+        {
+          "path": "docs/board_audit/m17582/audit.json",
+          "git_mode": "100644",
+          "original_git_blob": "7385ff9d3fa1b9f61640b1209990686d4550754a",
+          "sha256": "17f4c70ead9bc046483f58a7e16b29076702efb9f481870cd40c01ea6aee5df2",
+          "size_bytes": 20651
+        },
+        {
+          "path": "docs/board_audit/m17582/audit.py",
+          "git_mode": "100644",
+          "original_git_blob": "40b0ecf7601f23ae2ad91ec0c6fbd17e0f6b0b42",
+          "sha256": "3d6a4d5f76208e65773cb6f4bb93f753b8f5cdfbd66cdde55d082e559c182a40",
+          "size_bytes": 18349
+        },
+        {
+          "path": "docs/board_audit/m17582/figures/audit_force_rel_l2_vs_criterion.png",
+          "git_mode": "100644",
+          "original_git_blob": "c1c4707c81f29ada92b3aeabd48143b58ddda84f",
+          "sha256": "47ba2721eeec4092e6b845156e42872f6e7c5ccff9b7420c200bb6f1512fb3e6",
+          "size_bytes": 74221
+        },
+        {
+          "path": "docs/board_audit/m17582/figures/audit_sigma_recovery_anchor.png",
+          "git_mode": "100644",
+          "original_git_blob": "1e7a32f940b2c3d0ea3fce1df6a7ba060caea164",
+          "sha256": "9bda728c530db9eff1dccc018d29bd09b5f6f4ff41191429f363e0a88b3e2c7f",
+          "size_bytes": 102980
+        },
+        {
+          "path": "docs/board_audit/m17582/insert_verdict.py",
+          "git_mode": "100644",
+          "original_git_blob": "6a48cf3691f1a3c948202611ee90a8ab6e18509f",
+          "sha256": "475dff98d711240d2392d1f78e2c2e7967abb491ab29213cc2fd6e7e027824a2",
+          "size_bytes": 11186
+        },
+        {
+          "path": "docs/board_audit/m17582/post_report.py",
+          "git_mode": "100644",
+          "original_git_blob": "651abb3b05bbf017ca6739b8e3993573e581fa33",
+          "sha256": "6c0d1156ce44ea49a325c0fbc368752d6688fae92e3e310b3c6a7f6f043fa6d8",
+          "size_bytes": 9711
+        },
+        {
+          "path": "docs/board_audit/m17582/render.py",
+          "git_mode": "100644",
+          "original_git_blob": "e344e3fdf56709c3e951c59d9e1273da44b03434",
+          "sha256": "e31023f8e2ae63d23f8fbc27e6eb56e7d5f02b1d1dd0a61f8a0679342a6fb591",
+          "size_bytes": 9841
+        },
+        {
+          "path": "docs/board_audit/m17582/report_payload.json",
+          "git_mode": "100644",
+          "original_git_blob": "c73f3cc4a6d6585c7c2b506e2203d460aa9c151c",
+          "sha256": "c50c8dfdbbc19ee98233fa69edfd08a6de179b46b61197b70ebadd5a95c1b6ff",
+          "size_bytes": 391877
+        },
+        {
+          "path": "docs/board_audit/m17582/repro/xval_allen_cahn_force_chain.csv",
+          "git_mode": "100644",
+          "original_git_blob": "f6c01f1b9fc243704adcafe5b741967aa03b86d9",
+          "sha256": "66bfb5fd412a003ae1fb61d7ace296aaf303b930a6cc2ac7af679a66080ad377",
+          "size_bytes": 1857
+        },
+        {
+          "path": "docs/board_audit/m17582/repro/xval_allen_cahn_force_chain.json",
+          "git_mode": "100644",
+          "original_git_blob": "dbba530e83c57fb321d7823f8993a7f8e6e5b35d",
+          "sha256": "4bb1eb2ea58ce1aeab4d5954abebfc3253f10f041a40a3f6b753ea2bd9ef62c3",
+          "size_bytes": 76241
+        },
+        {
+          "path": "docs/board_audit/m17582/subject/result.json",
+          "git_mode": "100644",
+          "original_git_blob": "f77dfdf19966f483ff8cda2509b718e5d601546b",
+          "sha256": "6bfb0a626b02a1b016c01351a0bd2fea36c8574376f762bfb267a3487bbfe35b",
+          "size_bytes": 20979
+        },
+        {
+          "path": "docs/board_audit/m17582/subject/subject_fig_force_chain_droplet.png",
+          "git_mode": "100644",
+          "original_git_blob": "3e2840a6a12f774c2ba34fd2b1cd1e1684b47ba0",
+          "sha256": "2a3d4ae3207fe581c82006a185cd4e0cc5e7212c2451994ad486ddf2ed1ce8c6",
+          "size_bytes": 111374
+        },
+        {
+          "path": "docs/board_audit/m17582/verdict_m17582.sql",
+          "git_mode": "100644",
+          "original_git_blob": "456d46216cb7ce47724c931d21e83cb22b7038ab",
+          "sha256": "11a8c5dd726530a86f91531479c0754c4456a91225f8600306c581ced03d5181",
+          "size_bytes": 426
+        }
+      ]
+    }
+  ],
+  "registry_before": 263,
+  "registry_after_expected": 267,
+  "retained_active_or_missing_paths": {
+    "scripts/xval_m17762_free_energy_ch_core.py": "Active historical numerical runner; external OSS snapshot not present, retain until runtime compatibility verified. Test docstring still names this path.",
+    "docs/XVAL_M17762_LBM_FREE_ENERGY_CAHN_HILLIARD_CORE.md": "Historical report is absent, explicitly documented by independent audit; do not invent it.",
+    "benchmarks/xval_allen_cahn_csf_force_chain/run.py": "Historical subject runner missing at recorded path; archived subject result and audit replay preserved separately.",
+    "src/tensorlbm/xval/allen_cahn_csf.py": "Historical subject module missing at recorded path; no equivalence claimed."
+  },
+  "scientific_replay": "not_run",
+  "scientific_acceptance": "not_evaluated"
+}

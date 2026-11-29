@@ -895,6 +895,47 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         self.assertTrue((REPO / "development/audit/m26816/report.json").is_file())
         self.assertFalse((REPO / entry["old_path"]).exists())
 
+    def test_four_board_audit_cases_keep_distinct_history_and_invalid_renderer(self):
+        path = LEDGER_PATH.parent / "board-audit-four-case-discovery-2026-11-29.json"
+        ledger = json.loads(path.read_text())
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            rows = {row["old_path"]: row["new_path"] for row in csv.DictReader(stream)
+                    if row["verification"] == path.relative_to(REPO).as_posix()}
+        self.assertEqual(rows, {r["old_path"]: r["new_path"] for r in ledger["entries"]})
+        self.assertEqual(len(rows), 1)
+        (entry,) = ledger["entries"]
+        self.assertFalse(subprocess.check_output(
+            ["git", "ls-files", "--", entry["old_path"]], cwd=REPO))
+        frozen = REPO / entry["new_path"]
+        self.assert_fingerprint(frozen, entry["original_sha256"], entry["original_size_bytes"])
+        self.assertEqual(entry["original_sha256"], entry["current_sha256"])
+        with self.assertRaises(SyntaxError) as err:
+            ast.parse(frozen.read_bytes())
+        self.assertEqual(err.exception.lineno, 48)
+        self.assertEqual([x["line"] for x in ledger["preexisting_renderer_syntax_failures"]], [48, 48])
+        self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+        self.assertEqual(ledger["scientific_replay"], "not_run")
+        raw = subprocess.check_output(
+            [sys.executable, "tools/benchmark_registry.py", "--json"], cwd=REPO, text=True)
+        cases = {c["id"]: c for c in json.loads(raw)["cases"]}
+        self.assertEqual(len(ledger["case_groups"]), 4)
+        for group in ledger["case_groups"]:
+            record = cases[group["case_id"]]
+            self.assertEqual(record["current_acceptance"], "not_evaluated")
+            (variant,) = record["variants"]
+            self.assertEqual(variant["results"], group["historical_results"])
+            declared = set(variant["source"] + variant["config"] + variant["documentation"] +
+                           variant["reference_files"] + variant["results"] + variant["evidence"])
+            self.assertTrue({f["path"] for f in group["assets"]} <= declared)
+            for fp in group["assets"]:
+                self.assert_fingerprint(REPO / fp["path"], fp["sha256"], fp["size_bytes"])
+                mode, blob = subprocess.check_output(
+                    ["git", "ls-files", "-s", "--", fp["path"]], cwd=REPO, text=True).split()[:2]
+                self.assertEqual((mode, blob), (fp["git_mode"], fp["original_git_blob"]))
+            readme = (REPO / group["manifest"]).with_name("README.md")
+            for link in re.findall(r"\]\(([^)]+)\)", readme.read_text()):
+                self.assertTrue((readme.parent / link).is_file(), link)
+
     def test_migrations_registered_without_reintroducing_root_exceptions(self):
         with (REPO / "docs/architecture/migration_manifest.csv").open(encoding="utf-8") as stream:
             rows = list(csv.DictReader(stream))

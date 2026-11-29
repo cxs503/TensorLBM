@@ -1,0 +1,69 @@
+{
+  "scope": "Historical comparison rounds m17728 and m17894, with their separate audit records m17829 and m17962. The earlier report records missing original per-run outputs; the later preserved bundle is a different recorded round, not replacement evidence. Higher scientific acceptance was withheld; no current replay.",
+  "criteria": {
+    "source": "Original report criteria and separate board audits. Preserve the existing findings without editing numerical thresholds."
+  },
+  "source": [
+    "development/verification/edt_two_segment_geometry_tag_compression/run_xval.py",
+    "development/verification/edt_two_segment_geometry_tag_compression/oss_reference.py",
+    "development/verification/edt_two_segment_geometry_tag_compression/make_report.py",
+    "docs/board_audit/m17962/preserved_m17894/tools/xval_edt_two_segment.py"
+  ],
+  "config": [],
+  "documentation": [
+    "development/verification/edt_two_segment_geometry_tag_compression/README.md",
+    "docs/XVAL-LBM-EDT-TWO-SEGMENT-GEOMETRY-TAG-COMPRESSION.md",
+    "docs/audit_m17829/AUDIT_m17829.md",
+    "docs/board_audit/m17962/AUDIT_m17894_XVAL_EDT_TWO_SEGMENT.md",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/report.md",
+    "docs/board_audit/m17962/preserved_m17894/xval_docs/EDT_TWO_SEGMENT_GEOMETRY_TAG_COMPRESSION.md",
+    "benchmarks/cross_validation/edt_two_segment_geometry_history/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "development/verification/edt_two_segment_geometry_tag_compression/summary.json",
+    "development/verification/edt_two_segment_geometry_tag_compression/table.csv",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/summary.json",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/table.csv"
+  ],
+  "evidence": [
+    "development/verification/edt_two_segment_geometry_tag_compression/figures.json",
+    "docs/architecture/migrations/geometry-xval-2026-11-26.json",
+    "docs/audit_m17829/fig_m17829_evidence.png",
+    "docs/audit_m17829/verdict_m17829.json",
+    "docs/audit_m17829/verdict_m17829.sql",
+    "docs/board_audit/m17962/evidence_m17962.json",
+    "docs/board_audit/m17962/fig_audit_m17894_overview.png",
+    "docs/board_audit/m17962/preserved_m17894/MANIFEST.sha256",
+    "docs/board_audit/m17962/preserved_m17894/edt_geometry_tags.py",
+    "docs/board_audit/m17962/preserved_m17894/multiphase3d.py",
+    "docs/board_audit/m17962/preserved_m17894/preprocess_geo.py",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/figures/fig1_class_map.png",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/figures/fig2_distance_field.png",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/figures/fig3_convergence.png",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/figures/fig4_sensitivity.png",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/capsule_r12_L20_30_30_50.dat",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/capsule_r12_L20_30_30_50.json",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/capsule_r12_L20_30_30_50_oss.dat",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/slab_t4_gap24_20_32_40.dat",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/slab_t4_gap24_20_32_40.json",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/slab_t4_gap24_20_32_40_oss.dat",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/sphere_pack_r8_24_56_24.dat",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/sphere_pack_r8_24_56_24.json",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/sphere_pack_r8_24_56_24_oss.dat",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_L_20_48_80.dat",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_L_20_48_80.json",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_L_20_48_80_oss.dat",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_L_nw_padded_24_48_80.dat",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_L_nw_padded_24_48_80.json",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_L_nw_padded_24_48_80_oss.dat",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_V_20_48_80.dat",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_V_20_48_80.json",
+    "docs/board_audit/m17962/preserved_m17894/runs_xval_edt_two_segment/geometry/two_segment_V_20_48_80_oss.dat",
+    "docs/board_audit/m17962/preserved_m17894/tests/test_edt_geometry_tags.py",
+    "docs/board_audit/m17962/preserved_m17894/tests/test_xval_edt_two_segment_runner.py",
+    "docs/board_audit/m17962/publish_report.py",
+    "tests/test_geom_edt_tag.py",
+    "docs/architecture/migrations/board-audit-four-case-discovery-2026-11-29.json"
+  ]
+}
