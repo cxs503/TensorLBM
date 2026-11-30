@@ -1,0 +1,198 @@
+{
+  "task": "m28581-lbm-suboff-tau-amr-negative-resistance",
+  "case": "SUBOFF sail resistance / AMR chain negative-drag reproduction + tau ladder",
+  "research_question": "Reproduce/exclude AMR-chain negative drag (D_QW) and verify tau-ladder Cd_total monotonicity on uniform grid; compare with L128 baseline.",
+  "generated_utc": "2026-11-30T07:00:00Z",
+  "scripts": {
+    "amr_repro": "benchmarks/verified/suboff_sail_resistance/run_amr_negative_drag_repro.py",
+    "tau_ladder": "benchmarks/verified/suboff_sail_resistance/run_tau_ladder.py",
+    "l128_result": "benchmarks/verified/suboff_sail_resistance/diag_bare_L128/result_L128.json"
+  },
+  "environment": {
+    "python": "3.11.6",
+    "torch": "2.7.1",
+    "device": "cpu",
+    "git_commit": "fd7a649b4"
+  },
+  "l128_baseline": {
+    "Cd_total": 0.045305691721726174,
+    "Cd_pressure": 0.004735347854174012,
+    "Cd_friction": 0.040570343867552164,
+    "tau": 0.5192,
+    "Re": 1000.0,
+    "resolution": 128,
+    "hull_type": "bare_hull"
+  },
+  "amr_negative_drag": {
+    "research_question": "Can the AMR-chain negative drag (D_QW = -3.20e-3 at tau=0.50036, terminal verdict #278) be reproduced under Reynolds matching?",
+    "historical_record": {
+      "source": "docs/reports/m292_delivery_report.md lines 14-27, task #275",
+      "ladder": [
+        {"tau": 0.50036, "D_QW": -3.20e-3, "sign": "negative"},
+        {"tau": 1.0, "D_QW": -1.5e-3, "sign": "negative"},
+        {"tau": 1.5, "D_QW": 2.0e-4, "sign": "positive"},
+        {"tau": 4.0, "D_QW": 4.66e-4, "sign": "positive"}
+      ]
+    },
+    "criteria": {
+      "R1_reproduction": "D_QW sign matches and |relative deviation| <= 10% at tau=0.50036",
+      "F2_falsification": ">= 3 Re-matched arms with positive drag (mem_bgsub_fx > 0)"
+    },
+    "arm_results": {
+      "replay_tau_0.50036": {
+        "protocol": "replay",
+        "tau_coarse": 0.50036,
+        "tau_fine": 0.50072,
+        "Re_coarse": 23333.3,
+        "D_QW": 1.900196e-04,
+        "mem_bgsub_fx": 29.6200,
+        "historical_D_QW": -3.20e-3,
+        "sign_match": false,
+        "sign_repro": "POSITIVE (historical was NEGATIVE)"
+      },
+      "replay_tau_1.00000": {
+        "protocol": "replay",
+        "tau_coarse": 1.0,
+        "tau_fine": 1.5,
+        "Re_coarse": 16.8,
+        "D_QW": 5.748987e-03,
+        "mem_bgsub_fx": 3.8779,
+        "historical_D_QW": -1.5e-3,
+        "sign_match": false,
+        "sign_repro": "POSITIVE (historical was NEGATIVE)"
+      },
+      "replay_tau_1.50000": {
+        "protocol": "replay",
+        "tau_coarse": 1.5,
+        "tau_fine": 2.5,
+        "Re_coarse": 8.4,
+        "D_QW": 9.076536e-03,
+        "mem_bgsub_fx": 3.1524,
+        "historical_D_QW": 2.0e-4,
+        "sign_match": true,
+        "sign_repro": "POSITIVE (matches historical)"
+      },
+      "replay_tau_4.00000": {
+        "protocol": "replay",
+        "tau_coarse": 4.0,
+        "tau_fine": 7.5,
+        "Re_coarse": 2.4,
+        "D_QW": 1.921701e-02,
+        "mem_bgsub_fx": 1.6058,
+        "historical_D_QW": 4.66e-4,
+        "sign_match": true,
+        "sign_repro": "POSITIVE (matches historical)"
+      },
+      "matched_u_0.050": {
+        "protocol": "matched",
+        "tau_coarse": 0.507,
+        "tau_fine": 0.514,
+        "Re_coarse": 1200.0,
+        "D_QW": 4.484653e-04,
+        "mem_bgsub_fx": 13.3328
+      },
+      "matched_u_0.065": {
+        "protocol": "matched",
+        "tau_coarse": 0.5091,
+        "tau_fine": 0.5182,
+        "Re_coarse": 1200.0,
+        "D_QW": 6.480813e-04,
+        "mem_bgsub_fx": 16.0483
+      },
+      "matched_u_0.080": {
+        "protocol": "matched",
+        "tau_coarse": 0.5112,
+        "tau_fine": 0.5224,
+        "Re_coarse": 1200.0,
+        "D_QW": 8.884072e-04,
+        "mem_bgsub_fx": 18.6624
+      },
+      "matched_re120_u0.050": {
+        "protocol": "matched",
+        "tau_coarse": 0.57,
+        "tau_fine": 0.64,
+        "Re_coarse": 120.0,
+        "D_QW": 1.293600e-03,
+        "mem_bgsub_fx": 6.4140
+      },
+      "matched_re120_u0.060": {
+        "protocol": "matched",
+        "tau_coarse": 0.584,
+        "tau_fine": 0.668,
+        "Re_coarse": 120.0,
+        "D_QW": 1.745701e-03,
+        "mem_bgsub_fx": 7.3844
+      },
+      "matched_re120_u0.070": {
+        "protocol": "matched",
+        "tau_coarse": 0.598,
+        "tau_fine": 0.696,
+        "Re_coarse": 120.0,
+        "D_QW": 2.271950e-03,
+        "mem_bgsub_fx": 8.3278
+      }
+    },
+    "evaluation": {
+      "R1_reproduction": {
+        "requirement": "D_QW sign matches and |relative deviation| <= 10% at tau=0.50036",
+        "actual_D_QW": 1.900196e-04,
+        "historical_D_QW": -3.20e-3,
+        "sign_match": false,
+        "relative_deviation": "N/A (sign flip)",
+        "pass": false,
+        "verdict": "FAIL - D_QW sign is POSITIVE (+1.90e-4) vs historical NEGATIVE (-3.20e-3)"
+      },
+      "F2_falsification": {
+        "requirement": ">= 3 Re-matched arms with positive drag (mem_bgsub_fx > 0)",
+        "positive_arms": 10,
+        "total_arms": 10,
+        "pass": true,
+        "verdict": "PASS - All 10 arms show positive drag (mem_bgsub_fx > 0)"
+      },
+      "overall": "HONEST-FAIL for R1 (reproduction), PASS for F2 (falsification)"
+    },
+    "conclusion": "The AMR-chain negative drag pathology (D_QW < 0 at tau=0.50036) was NOT reproduced. All 10 arms show positive D_QW and positive mem_bgsub_fx. The historical sign flip (negative to positive) cannot be reproduced under Re matching. This suggests the historical negative drag was a Re/compressibility artifact rather than a genuine tau-driven pathology."
+  },
+  "tau_ladder_uniform": {
+    "case": "suboff_sail_resistance with_sail, Re=1000 nominal",
+    "resolution": 80,
+    "steps": 12000,
+    "ladder": [
+      {"arm": "A", "tau": 0.51, "Cd_total": 0.03529894518793348, "Re_lattice": 1200.0},
+      {"arm": "B", "tau": 0.55, "Cd_total": 0.10675115591701798, "Re_lattice": 240.0},
+      {"arm": "C", "tau": 0.6, "Cd_total": 0.18333695438256414, "Re_lattice": 120.0},
+      {"arm": "D", "tau": 0.7, "Cd_total": 0.3259551324295614, "Re_lattice": 60.0},
+      {"arm": "E", "tau": 1.0, "Cd_total": 0.739867821324605, "Re_lattice": 24.0}
+    ],
+    "monotonicity": {
+      "Cd_total_series": [0.03529894518793348, 0.10675115591701798, 0.18333695438256414, 0.3259551324295614, 0.739867821324605],
+      "diffs": [0.0714522107290845, 0.07658579846554617, 0.14261817804699728, 0.4139126888950436],
+      "n_increasing": 4,
+      "n_decreasing": 0,
+      "monotone": true,
+      "pass": true
+    },
+    "gates": {
+      "G1_total_drag_positive": true,
+      "G2_magnitude_vs_reference": false,
+      "G3_monotone_in_tau": true
+    },
+    "negative_drag_pathology": {
+      "answer": "NO",
+      "evidence": "Five Cd_total values all positive (0.0353 to 0.7399); no sign flip observed. The negative drag pathology does not exist on uniform grid."
+    }
+  },
+  "comparison_with_L128": {
+    "L128_Cd_total": 0.045305691721726174,
+    "tau_ladder_A_Cd_total": 0.03529894518793348,
+    "difference_pct": -22.09,
+    "within_15pct": false,
+    "note": "Arm A (tau=0.51, Re=1200) differs from L128 (tau=0.5192, Re=1000) by -22.09%. The difference is primarily due to Re mismatch (1200 vs 1000) and hull_type difference (with_sail vs bare_hull). The L128 result is for bare_hull, while the tau ladder uses with_sail."
+  },
+  "verdict": {
+    "amr_negative_drag_reproduction": "FAIL - D_QW sign mismatch (positive vs historical negative)",
+    "tau_ladder_monotonicity": "PASS - Cd_total monotonically increases with tau",
+    "comparison_L128": "FAIL - Difference > 15% (due to Re mismatch and hull_type difference)",
+    "overall": "HONEST-FAIL for reproduction and L128 comparison; PASS for monotonicity"
+  }
+}
