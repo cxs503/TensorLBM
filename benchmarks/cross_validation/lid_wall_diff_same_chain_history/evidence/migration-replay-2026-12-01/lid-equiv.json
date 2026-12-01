@@ -1,0 +1,11 @@
+{
+  "n": 33,
+  "steps": 20,
+  "tau": 0.596,
+  "u_lid": 0.1,
+  "max_abs_diff": 0.0,
+  "bit_identical": true,
+  "rel_diff": 0.0,
+  "wall_time_s": 0.01514291763305664,
+  "reference": "tensorlbm.lid_driven_cavity step order (collide_bgk -> stream -> bounce_back_cells -> zou_he_moving_lid)"
+}

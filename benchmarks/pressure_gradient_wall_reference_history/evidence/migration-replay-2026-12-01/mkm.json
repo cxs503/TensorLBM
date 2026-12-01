@@ -1,0 +1,85 @@
+{
+  "schema": "tensorlbm-pressure-gradient-wall-mkm-dns-assessment-v1",
+  "status": "diagnostic_only",
+  "physical_validation": false,
+  "source": {
+    "path": "src/tensorlbm/data/mkm1999/chan180.means",
+    "sha256": "f54c86e30a869798f140aa004c1e167cd13a6280e988d2794d72ca2be8b5fc82",
+    "citation": "Moser, Kim & Mansour, Physics of Fluids 11, 943-945 (1999)"
+  },
+  "normalization": {
+    "re_tau": 178.12,
+    "u_tau": 1.0,
+    "channel_half_height": 1.0,
+    "nu": 0.005614192679092746,
+    "pressure_gradient_acceleration": -1.0,
+    "pressure_gradient_definition": "exact fully developed balance: dp_dx/rho=-u_tau^2/h"
+  },
+  "assessment": {
+    "minimum_y_plus": 30.0,
+    "maximum_y_plus": 150.0,
+    "sample_y_plus": [
+      30.019,
+      32.492,
+      35.053,
+      37.701,
+      40.432,
+      43.247,
+      46.143,
+      49.118,
+      52.171,
+      55.3,
+      58.503,
+      61.778,
+      65.123,
+      68.536,
+      72.016,
+      75.559,
+      79.164,
+      82.828,
+      86.55,
+      90.327,
+      94.157,
+      98.037,
+      101.97,
+      105.94,
+      109.96,
+      114.02,
+      118.12,
+      122.25,
+      126.42,
+      130.62,
+      134.84,
+      139.1,
+      143.37,
+      147.67
+    ],
+    "maximum_mean_error_pct": 5.0,
+    "maximum_rms_error_pct": 7.5
+  },
+  "models": {
+    "van_driest": {
+      "attached_samples": 34,
+      "sample_count": 34,
+      "minimum_predicted_u_tau": 1.0481552018668634,
+      "mean_predicted_u_tau": 1.0780246573548518,
+      "maximum_predicted_u_tau": 1.1112100169024528,
+      "mean_error_pct": 7.802465735485184,
+      "rms_error_pct": 8.058305331882922,
+      "maximum_absolute_error_pct": 11.12100169024528,
+      "accepted": false
+    },
+    "duprat": {
+      "attached_samples": 34,
+      "sample_count": 34,
+      "minimum_predicted_u_tau": 1.0722180850323972,
+      "mean_predicted_u_tau": 1.1119876776239446,
+      "maximum_predicted_u_tau": 1.1509245327761353,
+      "mean_error_pct": 11.198767762394445,
+      "rms_error_pct": 11.463967236074977,
+      "maximum_absolute_error_pct": 15.092453277613526,
+      "accepted": false
+    }
+  },
+  "production_force_changed": false
+}

@@ -1,6 +1,6 @@
 """Contract tests for the Ghia external-anchor inversion study (GAP-PP-2).
 
-The study (``scripts/verify_gap_pp2_ghia_anchor_inversion.py``) answers a
+The study (``development/verification/lid_wall_diff_anchor_history/verify_gap_pp2_ghia_anchor_inversion.py``) answers a
 question the same-chain acceptance test cannot: what ``tau`` does the model
 prefer when the data are the *external* Ghia (1982) tables?  These tests pin
 the pieces whose silent breakage would invalidate that answer:
@@ -29,7 +29,9 @@ import numpy as np
 import pytest
 import torch
 
-import scripts.verify_gap_pp2_ghia_anchor_inversion as study
+from development.verification.lid_wall_diff_anchor_history import (
+    verify_gap_pp2_ghia_anchor_inversion as study,
+)
 from tensorlbm.lid_driven_cavity import GHIA_RE100
 
 
@@ -123,20 +125,30 @@ def test_vertex_is_not_invented_on_a_boundary_minimum() -> None:
 def _fake_shard(path: Path, n: int, u_lid: float, re: float, J: float) -> None:
     """Minimal shard JSON in the exact shape ``collect`` consumes."""
     conv = {
-        tag: {"rmse_u": math.sqrt(J), "rmse_v": 1e-3, "J": J + 1e-6,
-              "mapping": tag, "interior_only": True, "n_rows_u": 15, "n_rows_v": 15}
+        tag: {
+            "rmse_u": math.sqrt(J),
+            "rmse_v": 1e-3,
+            "J": J + 1e-6,
+            "mapping": tag,
+            "interior_only": True,
+            "n_rows_u": 15,
+            "n_rows_v": 15,
+        }
         for tag in study.CONV_TAGS
     }
     payload = {
-        "id": f"n{n}_u{u_lid:g}_Re{re:g}", "n": n, "u_lid": u_lid, "re": re,
+        "id": f"n{n}_u{u_lid:g}_Re{re:g}",
+        "n": n,
+        "u_lid": u_lid,
+        "re": re,
         "tau": 0.5 + 3.0 * u_lid * (n - 1) / re,
-        "run": {"status": "converged", "steps": 1000, "residual": 1e-9,
-                "wall_seconds": 1.0},
-        "loss": {"conventions": conv,
-                 "legacy": {"w0_allrows": {"rmse_u": 1.0, "rmse_v": 1.0}},
-                 "vortex": {"x": 0.5, "y": 0.5, "psi_min": -0.1},
-                 "profiles": {"grid": [0.0, 1.0], "u_vertical": [0.0, 0.0],
-                              "v_horizontal": [0.0, 0.0]}},
+        "run": {"status": "converged", "steps": 1000, "residual": 1e-9, "wall_seconds": 1.0},
+        "loss": {
+            "conventions": conv,
+            "legacy": {"w0_allrows": {"rmse_u": 1.0, "rmse_v": 1.0}},
+            "vortex": {"x": 0.5, "y": 0.5, "psi_min": -0.1},
+            "profiles": {"grid": [0.0, 1.0], "u_vertical": [0.0, 0.0], "v_horizontal": [0.0, 0.0]},
+        },
         "case_status": "ok",
         "elapsed_seconds": 1.0,
     }
@@ -146,8 +158,9 @@ def _fake_shard(path: Path, n: int, u_lid: float, re: float, J: float) -> None:
 def test_collect_produces_the_anchor_verdict(tmp_path: Path) -> None:
     # synthetic parabola in Re with its minimum at Re = 70 (biased away from 100)
     for re in (60.0, 80.0, 100.0, 120.0, 150.0):
-        _fake_shard(tmp_path / f"n65_u0.1_Re{re:g}.json", 65, 0.1, re,
-                    3.0e-5 + 1e-6 * (re - 70.0) ** 2)
+        _fake_shard(
+            tmp_path / f"n65_u0.1_Re{re:g}.json", 65, 0.1, re, 3.0e-5 + 1e-6 * (re - 70.0) ** 2
+        )
     summary = study.collect(tmp_path)
     group = summary["groups"]["n65_u0.1"]
     verdict = group["verdict"]["halfbb"]
@@ -164,9 +177,18 @@ def test_collect_produces_the_anchor_verdict(tmp_path: Path) -> None:
 
 def test_case_manifest_covers_the_designed_groups() -> None:
     cases = study.case_manifest()
-    assert len(cases) == sum(len(v) for v in study.RE_LADDER.values()) == 13
+    assert len(cases) == sum(len(v) for v in study.RE_LADDER.values()) == 17
     groups = {(c["n"], c["u_lid"]) for c in cases}
-    assert groups == {(65, 0.1), (65, 0.05), (129, 0.1)}
+    assert groups == {(65, 0.1), (65, 0.05), (129, 0.1), (33, 0.1)}
+    # The original production shard indices precede the four coarse pilot cases.
+    assert [(c["n"], c["u_lid"], c["re"]) for c in cases[:13]] == [
+        *((65, 0.1, re) for re in (40, 60, 80, 100, 120, 150)),
+        *((65, 0.05, re) for re in (60, 80, 100, 120)),
+        *((129, 0.1, re) for re in (60, 80, 100)),
+    ]
+    assert [(c["n"], c["u_lid"], c["re"]) for c in cases[13:]] == [
+        (33, 0.1, re) for re in (60, 80, 100, 130)
+    ]
     assert any(c["re"] == study.RE_REF for c in cases)  # the truth Resolution is exercised
     for c in cases:  # BGK stability floor: tau must stay clear of 0.5
         assert 0.55 < c["tau"] < 1.2, c
@@ -178,8 +200,16 @@ def test_steady_rollout_and_loss_bundle_are_finite() -> None:
     # NB: on a 17-node cavity Re=100 would need tau = 0.548, inside the BGK
     # stability floor (see docs/GAP_PP_2_LID_WALL_DIFF.md §8.4); use Re=50 so
     # that tau = 0.596.  This is why the production ladders start at n=65.
-    state = study.run_steady(17, 0.1, 50.0, steps_max=800, check_every=200,
-                             tol=1e-12, use_compile=False, log=lambda *_: None)
+    state = study.run_steady(
+        17,
+        0.1,
+        50.0,
+        steps_max=800,
+        check_every=200,
+        tol=1e-12,
+        use_compile=False,
+        log=lambda *_: None,
+    )
     assert state["status"] in {"converged", "steps_max"}
     bundle = study.loss_bundle(state["ux"], state["uy"], 0.1)
     for tag in study.CONV_TAGS:

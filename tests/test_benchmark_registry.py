@@ -25,6 +25,35 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertEqual(sum("pdf" in row["tutorial"] for row in records), 33)
         self.assertTrue(all(row["current_acceptance"] == "not_evaluated" for row in records))
 
+    def test_reference_assessors_and_distinct_lid_wall_histories_are_discoverable(self):
+        (record,) = self.registry("--case", "campaign:pressure_gradient_wall_reference_history")
+        self.assertEqual(record["current_acceptance"], "not_evaluated")
+        variant = record["variants"][0]
+        self.assertIn(
+            "benchmarks/pressure_gradient_wall_reference_history/assess_pressure_gradient_wall_mkm_dns.py",
+            variant["source"],
+        )
+        self.assertIn("src/tensorlbm/data/mkm1999/chan180.means", variant["reference_files"])
+        self.assertEqual(len(variant["results"]), 3)
+        for case, manual in (
+            (
+                "xval:ghia_external_anchor_inversion_history",
+                "docs/GAP_PP_2_LID_WALL_DIFF_ANCHOR_INVERSION.md",
+            ),
+            ("xval:lid_wall_diff_same_chain_history", "docs/GAP_PP_2_LID_WALL_DIFF.md"),
+        ):
+            (record,) = self.registry("--case", manual)
+            self.assertEqual(record["id"], case)
+            self.assertEqual(record["current_acceptance"], "not_evaluated")
+            self.assertEqual(record["cross_validation"]["evidence_state"], "historical_incomplete")
+            self.assertEqual(record["variants"][0]["results"], [])
+            self.assertEqual(
+                sum(
+                    "/migration-replay-2026-12-01/" in p for p in record["variants"][0]["evidence"]
+                ),
+                2,
+            )
+
     def test_historical_wall_moment_and_converter_figures_are_discoverable(self):
         for case, manual in (
             (

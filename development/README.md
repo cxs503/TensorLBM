@@ -22,3 +22,5 @@ inputs and links to any maintained benchmark they support.
 - [Historical SCMP spinodal coexistence probe](verification/scmp-spinodal-coexistence-history/README.md)
 - [Spalding wall-moment audit history](verification/spalding-wall-moment-history/README.md)
 - [Historical unit-converter figures](verification/lbt-converter-history/README.md)
+- [Pressure-gradient wall assessor original source](verification/pressure-gradient-wall-reference-history/README.md)
+- [Historical lid-wall and external anchor studies](verification/lid_wall_diff_anchor_history/README.md)

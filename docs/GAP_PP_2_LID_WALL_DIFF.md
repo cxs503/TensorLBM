@@ -73,11 +73,11 @@ T=3000/4000/12000、n=33/48/49/65。局限：Ma=0.17 未做低马赫修正；U=0
 equiv_prod_vs_diff_n65_t4000.json、invert_probe_n48_t4000.json、invert_same_n65_t4000.json、figures/。
 repro_cmd：
 ```
-PYTHONPATH=src python scripts/run_gap_pp2_lid_wall_diff.py steady --n 65 --steps 40000 --out artifacts/gap_pp2_lid_wall_diff/steady_n65.json
-PYTHONPATH=src python scripts/run_gap_pp2_lid_wall_diff.py sweep --n 65 --steps 25000 --out artifacts/gap_pp2_lid_wall_diff/sweep_n65.json
-PYTHONPATH=src python scripts/run_gap_pp2_lid_wall_diff.py fdcheck --n 32 --steps 600 --hs 1e-3 1e-4 --out artifacts/gap_pp2_lid_wall_diff/fdcheck_n32_t600.json
-PYTHONPATH=src python scripts/run_gap_pp2_lid_wall_diff.py equiv --n 65 --steps 4000 --out artifacts/gap_pp2_lid_wall_diff/equiv_prod_vs_diff_n65_t4000.json
-PYTHONPATH=src python scripts/run_gap_pp2_lid_wall_diff.py invert --n 65 --steps 4000 --iters 15 --lr 0.08 --tau-init 0.6366 --truth same --out artifacts/gap_pp2_lid_wall_diff/invert_same_n65_t4000.json
+PYTHONPATH=src python development/verification/lid_wall_diff_anchor_history/run_gap_pp2_lid_wall_diff.py steady --n 65 --steps 40000 --out artifacts/gap_pp2_lid_wall_diff/steady_n65.json
+PYTHONPATH=src python development/verification/lid_wall_diff_anchor_history/run_gap_pp2_lid_wall_diff.py sweep --n 65 --steps 25000 --out artifacts/gap_pp2_lid_wall_diff/sweep_n65.json
+PYTHONPATH=src python development/verification/lid_wall_diff_anchor_history/run_gap_pp2_lid_wall_diff.py fdcheck --n 32 --steps 600 --hs 1e-3 1e-4 --out artifacts/gap_pp2_lid_wall_diff/fdcheck_n32_t600.json
+PYTHONPATH=src python development/verification/lid_wall_diff_anchor_history/run_gap_pp2_lid_wall_diff.py equiv --n 65 --steps 4000 --out artifacts/gap_pp2_lid_wall_diff/equiv_prod_vs_diff_n65_t4000.json
+PYTHONPATH=src python development/verification/lid_wall_diff_anchor_history/run_gap_pp2_lid_wall_diff.py invert --n 65 --steps 4000 --iters 15 --lr 0.08 --tau-init 0.6366 --truth same --out artifacts/gap_pp2_lid_wall_diff/invert_same_n65_t4000.json
 python -m pytest tests/test_diff_lid_cavity.py tests/test_autograd.py -q -m "not slow"
 ```
 
@@ -103,7 +103,7 @@ fail_stage=inversion_optimizer（前向/AD/FD/等价性全绿）；failure_reaso
   `invalid_policy="shrink"`（非有限点=稳定性边界时把该端点向 x0 收回重试，而非整单崩掉）。
 - `invert_relaxation_time_rootfind(...)`——求解器在环的 τ 反演（与第一轮同损失/同参数化，
   返回 `tau_history/loss_history/grad_history/n_evals/status` 等）。
-- 驱动 `scripts/run_gap_pp2_lid_wall_diff.py invert-rf`，图 `figures-rf`、场 `field`。
+- 驱动 `development/verification/lid_wall_diff_anchor_history/run_gap_pp2_lid_wall_diff.py invert-rf`，图 `figures-rf`、场 `field`。
 
 ### 8.3 结果（n=65，与第1轮 Adam-FAIL 配置逐项同参）
 `artifacts/gap_pp2_lid_wall_diff/invert_rf_n65_t4000.json`（程序化写出，零手抄）：
@@ -146,14 +146,18 @@ fail_stage=inversion_optimizer（前向/AD/FD/等价性全绿）；failure_reaso
 
 ### 8.6 第2轮复现命令与测试
 ```
-PYTHONPATH=src python scripts/run_gap_pp2_lid_wall_diff.py invert-rf --n 65 --steps 4000 \
+PYTHONPATH=src python development/verification/lid_wall_diff_anchor_history/run_gap_pp2_lid_wall_diff.py invert-rf --n 65 --steps 4000 \
   --tau-true 0.692 --tau-init 0.6366 --truth same --bracket 0.60 0.80 \
   --max-iter 12 --step-tol 1e-5 --out artifacts/gap_pp2_lid_wall_diff/invert_rf_n65_t4000.json
-PYTHONPATH=src python scripts/run_gap_pp2_lid_wall_diff.py field --n 33 --steps 15000 \
+PYTHONPATH=src python development/verification/lid_wall_diff_anchor_history/run_gap_pp2_lid_wall_diff.py field --n 33 --steps 15000 \
   --out artifacts/gap_pp2_lid_wall_diff/field_n33.json
-PYTHONPATH=src python scripts/run_gap_pp2_lid_wall_diff.py figures-rf \
+PYTHONPATH=src python development/verification/lid_wall_diff_anchor_history/run_gap_pp2_lid_wall_diff.py figures-rf \
   --artifacts artifacts/gap_pp2_lid_wall_diff
 python -m pytest tests/test_diff_lid_rootfind.py tests/test_diff_lid_cavity.py -q -m "not slow"
 ```
 测试：`tests/test_diff_lid_rootfind.py` 19 项（求根器在精确/平坦/自动包围/不可包围/
 缓存/非法参数/非有限收缩 上逐条钉住 + 两条 LBM smoke 反演），全绿；第1轮 21 项仍全绿。
+
+Repository layout follow-up (2026-12-01):
+[historical discovery, original data gaps and migration replay](../benchmarks/cross_validation/lid_wall_diff_same_chain_history/README.md).
+The original full-run evidence is not replaced by the short replay.

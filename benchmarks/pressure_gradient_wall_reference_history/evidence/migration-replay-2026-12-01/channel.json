@@ -1,0 +1,77 @@
+{
+  "schema": "tensorlbm-pressure-gradient-wall-channel-assessment-v1",
+  "status": "canonical_diagnostic_only",
+  "physical_validation": false,
+  "source": {
+    "run_directory": "benchmarks/pending/channel_turb_3d/runs/256x64",
+    "metadata_sha256": "149f0deeb36ac5ff0b4fc64be432c5a6d98bcc4dea7f6f2fa43ca983447105a3",
+    "profile_sha256": "b3337e63773206c7ba80c1520e8ee834310378cf1d710b1cafbdfa6302c5d22e"
+  },
+  "configuration": {
+    "re_tau": 180.0,
+    "expected_u_tau": 0.005,
+    "nu": 0.0008611111111111111,
+    "body_force_acceleration": 8.064516129032258e-07,
+    "channel_height_cells": 62,
+    "y_plus_interval": [
+      30.0,
+      80.0
+    ],
+    "sample_y_plus": [
+      31.935483870967744,
+      37.74193548387097,
+      43.54838709677419,
+      49.35483870967742,
+      55.16129032258065,
+      60.96774193548387,
+      66.7741935483871,
+      72.58064516129032,
+      78.38709677419355,
+      78.38709677419355,
+      72.58064516129032,
+      66.7741935483871,
+      60.96774193548387,
+      55.16129032258065,
+      49.35483870967742,
+      43.54838709677419,
+      37.74193548387097,
+      31.935483870967744
+    ],
+    "maximum_mean_u_tau_error_pct": 5.0,
+    "maximum_recent_speed_range_fraction": 0.01
+  },
+  "wall_resolved_reference": {
+    "averaging_samples": 40001,
+    "log_law_rms_error": 4.793848991394043,
+    "recent_max_speed_range_fraction": 0.10228035690388375,
+    "stationarity_target_met": false,
+    "target_wall_shear_definition": "exact fully-developed channel momentum balance: u_tau^2 = body_force * H / 2"
+  },
+  "models": {
+    "van_driest": {
+      "attached_samples": 18,
+      "sample_count": 18,
+      "minimum_predicted_u_tau": 0.0034024048799153545,
+      "mean_predicted_u_tau": 0.0038553662406789163,
+      "maximum_predicted_u_tau": 0.004183329738048651,
+      "mean_u_tau_error_pct": -22.89267518642167,
+      "rms_u_tau_error_pct": 23.450251834592663,
+      "maximum_absolute_u_tau_error_pct": 31.951902401692912,
+      "mean_error_target_met": false,
+      "admitted": false
+    },
+    "duprat": {
+      "attached_samples": 18,
+      "sample_count": 18,
+      "minimum_predicted_u_tau": 0.0035787520624570458,
+      "mean_predicted_u_tau": 0.004056578733546161,
+      "maximum_predicted_u_tau": 0.004395300853405124,
+      "mean_u_tau_error_pct": -18.868425329076782,
+      "rms_u_tau_error_pct": 19.598273706900503,
+      "maximum_absolute_u_tau_error_pct": 28.424958750859087,
+      "mean_error_target_met": false,
+      "admitted": false
+    }
+  },
+  "production_force_changed": false
+}

@@ -11,14 +11,20 @@
   },
   "source": [
     "src/tensorlbm/pressure_gradient_wall_model.py",
-    "scripts/assess_pressure_gradient_wall_channel.py",
-    "scripts/assess_pressure_gradient_wall_mkm_dns.py"
+    "benchmarks/pressure_gradient_wall_reference_history/assess_pressure_gradient_wall_channel.py",
+    "benchmarks/pressure_gradient_wall_reference_history/assess_pressure_gradient_wall_mkm_dns.py",
+    "tests/test_assess_pressure_gradient_wall_channel.py",
+    "tests/test_assess_pressure_gradient_wall_mkm_dns.py"
   ],
   "config": [],
   "documentation": [
     "benchmarks/pressure_gradient_wall_reference_history/README.md"
   ],
-  "reference_files": [],
+  "reference_files": [
+    "src/tensorlbm/data/mkm1999/chan180.means",
+    "benchmarks/pending/channel_turb_3d/runs/256x64/run_metadata.json",
+    "benchmarks/pending/channel_turb_3d/runs/256x64/velocity_profile.csv"
+  ],
   "references": [
     {
       "title": "Original historical record (its own method/reference/acceptance scope)",
@@ -39,6 +45,12 @@
     "docs/evidence/pressure-gradient-wall-mkm-dns-rejected-r1.json"
   ],
   "evidence": [
-    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json"
+    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json",
+    "benchmarks/pressure_gradient_wall_reference_history/evidence/migration-replay-2026-12-01/mkm.json",
+    "benchmarks/pressure_gradient_wall_reference_history/evidence/migration-replay-2026-12-01/channel.json",
+    "docs/architecture/migrations/reference-assessors-and-ghia-anchor-handoff-2026-12-01.json",
+    "development/verification/pressure-gradient-wall-reference-history/migration-path-replay.json.gz",
+    "development/verification/pressure-gradient-wall-reference-history/assess_pressure_gradient_wall_channel.py.txt",
+    "development/verification/pressure-gradient-wall-reference-history/assess_pressure_gradient_wall_mkm_dns.py.txt"
   ]
 }
