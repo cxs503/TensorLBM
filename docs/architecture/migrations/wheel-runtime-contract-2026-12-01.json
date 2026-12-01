@@ -1,0 +1,627 @@
+{
+  "schema_version": 1,
+  "base_main": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+  "base_main_tree": "9ae9baa9fdbf11dc7c2254934adb1306ab1bf1a4",
+  "dependent_draft_head": "e1b371c7ad46d5a334858728a447d850b673a330",
+  "base_candidate_tree": "1d32ffb354c5df4627d2cf94f12d22db8bd66704",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "moved_paths": [],
+  "scripts_count": {
+    "actual_main": 541,
+    "candidate": 526
+  },
+  "scope": "Installed packaging/runtime and legacy import verification only; no solver formula, C source, data value or scientific threshold modified. No native CI substitution.",
+  "package_manifest_changes": [
+    "pyproject.toml",
+    ".github/workflows/ci.yml",
+    "tools/check_wheel_package_data.py",
+    "tests/test_legacy_import_paths.py"
+  ],
+  "unchanged_runtime_assets": [
+    {
+      "path": "src/tensorlbm/data/mkm1999/chan180.means",
+      "wheel_path": "tensorlbm/data/mkm1999/chan180.means",
+      "git_mode": "100644",
+      "original_git_blob": "ba1920fb3e8585283249e777114603a1ca75b12a",
+      "sha256": "f54c86e30a869798f140aa004c1e167cd13a6280e988d2794d72ca2be8b5fc82",
+      "size_bytes": 7044,
+      "missing_before": true
+    },
+    {
+      "path": "src/tensorlbm/data/mkm1999/chan180.reystress",
+      "wheel_path": "tensorlbm/data/mkm1999/chan180.reystress",
+      "git_mode": "100644",
+      "original_git_blob": "a724f7a3d78449f58aee2771cab0a5e0bcaa2dd7",
+      "sha256": "61f282379b80192ac8eba087aabdc41e891e854926161db866ca23fbf9111608",
+      "size_bytes": 7891,
+      "missing_before": true
+    },
+    {
+      "path": "src/tensorlbm/data/mkm1999/chan395.means",
+      "wheel_path": "tensorlbm/data/mkm1999/chan395.means",
+      "git_mode": "100644",
+      "original_git_blob": "fae179be5116dc19f1b6ede8a67ca36579072c2a",
+      "sha256": "211c6b8149cc7ef5cd20323716b47a45dd98cca55486a9554acfd4a7975d737a",
+      "size_bytes": 12932,
+      "missing_before": true
+    },
+    {
+      "path": "src/tensorlbm/data/mkm1999/chan395.reystress",
+      "wheel_path": "tensorlbm/data/mkm1999/chan395.reystress",
+      "git_mode": "100644",
+      "original_git_blob": "0c70fbfb8a8702f7ec2f406dbd60c660c9eebbd0",
+      "sha256": "2344d3862b269a35450d2efe7139f3c7ed0a94362c19395dd79937718c0e2c15",
+      "size_bytes": 14611,
+      "missing_before": true
+    },
+    {
+      "path": "src/tensorlbm/data/mkm1999/chan590.means",
+      "wheel_path": "tensorlbm/data/mkm1999/chan590.means",
+      "git_mode": "100644",
+      "original_git_blob": "717f927fd70302557c0c67d4daec4669f4219d35",
+      "sha256": "878bc951794516b6136912f8f098cd6f2f96c4bbe7f21a8cea657ffb270d419d",
+      "size_bytes": 12932,
+      "missing_before": true
+    },
+    {
+      "path": "src/tensorlbm/data/mkm1999/chan590.reystress",
+      "wheel_path": "tensorlbm/data/mkm1999/chan590.reystress",
+      "git_mode": "100644",
+      "original_git_blob": "3a96657a1015bdfbb14cec28a67f9f4c682779b5",
+      "sha256": "ce7d21d2003137d43bb1530a7eb766180b1e4ef517d4d09bf4372c57f2d96229",
+      "size_bytes": 14611,
+      "missing_before": true
+    },
+    {
+      "path": "src/tensorlbm/data/mkm1999/provenance.json",
+      "wheel_path": "tensorlbm/data/mkm1999/provenance.json",
+      "git_mode": "100644",
+      "original_git_blob": "f69274ed6c030205c575c77f1fdb18b56ae01a54",
+      "sha256": "ec9757a05d3a1a23d0ef90c91a97c4a4414e97987ab397e425955e9b1f366b9d",
+      "size_bytes": 1777,
+      "missing_before": true
+    },
+    {
+      "path": "src/tensorlbm/elbm_channel_kernel.c",
+      "wheel_path": "tensorlbm/elbm_channel_kernel.c",
+      "git_mode": "100644",
+      "original_git_blob": "51a4646812ec33703e6ae5e68b6794aaacf24f69",
+      "sha256": "0f0dae5e749bece9c6f5142680247f25415eb8748e244a10de386d1f621d5a54",
+      "size_bytes": 26428,
+      "missing_before": true
+    },
+    {
+      "path": "src/tensorlbm/external_survey/data/lit_anchor_records.json",
+      "wheel_path": "tensorlbm/external_survey/data/lit_anchor_records.json",
+      "git_mode": "100644",
+      "original_git_blob": "5f574e6849f27cf0b1c90914ab0127ac01084c87",
+      "sha256": "0499b90dfb2f68b94d926c855d47271d4832d31d4de2cd92a215b557b84acb3a",
+      "size_bytes": 24160,
+      "missing_before": true
+    },
+    {
+      "path": "src/tensorlbm/ice_properties.json",
+      "wheel_path": "tensorlbm/ice_properties.json",
+      "git_mode": "100644",
+      "original_git_blob": "d1d789f0bfbe294dff1a56cd445902b34c7fda99",
+      "sha256": "1f690f22c9e3546b49cd23c4350fb0757e33edc420be6d86b9eb5c2009fbb210",
+      "size_bytes": 1103,
+      "missing_before": true
+    },
+    {
+      "path": "src/tensorlbm/kbc_channel_kernel.c",
+      "wheel_path": "tensorlbm/kbc_channel_kernel.c",
+      "git_mode": "100644",
+      "original_git_blob": "00d67a1e182a24de8ad7fef55b166a8f7b78822a",
+      "sha256": "d2c743e1a470afa1c520754b828986cfa2c141433ab889b5b04ea71875ff1385",
+      "size_bytes": 30818,
+      "missing_before": true
+    },
+    {
+      "path": "src/tensorlbm/native/rough_channel3d.c",
+      "wheel_path": "tensorlbm/native/rough_channel3d.c",
+      "git_mode": "100644",
+      "original_git_blob": "863e144d1cdbf375f25d21a15a56a57becc6d4a1",
+      "sha256": "f856eebf99921b34e96ddd89c961ac545a7df7352c5083d7a7ec2342f6a140ff",
+      "size_bytes": 15596,
+      "missing_before": true
+    },
+    {
+      "path": "src/tensorlbm/native/underice_channel.c",
+      "wheel_path": "tensorlbm/native/underice_channel.c",
+      "git_mode": "100644",
+      "original_git_blob": "c3ebdff962c69dc3a8af2c21abeb412706ccb87b",
+      "sha256": "d22521db97c7e3e8b42f2c89da87becf8d4cc251b5ccb7d516032df24ce1f5cc",
+      "size_bytes": 22104,
+      "missing_before": true
+    },
+    {
+      "path": "src/tensorlbm/turbulence/data/cbc1971_dit_spectra.json",
+      "wheel_path": "tensorlbm/turbulence/data/cbc1971_dit_spectra.json",
+      "git_mode": "100644",
+      "original_git_blob": "d2f87e356cd776ff02d8a54a706fac0c5f9831d6",
+      "sha256": "d8d9f50a411f60cb8fb79b735c825cf2cdd7e775176d6dd5315814203b9abd3b",
+      "size_bytes": 2244,
+      "missing_before": true
+    },
+    {
+      "path": "src/tensorlbm/turbulence/les_chan.c",
+      "wheel_path": "tensorlbm/turbulence/les_chan.c",
+      "git_mode": "100644",
+      "original_git_blob": "da9b70152f0a56cdcfa7e345f2da32ee39cbc896",
+      "sha256": "84d8432265fbc214e6e7d6f4d9ac671dcf2a71eb4e110f10638a401a06764d65",
+      "size_bytes": 30972,
+      "missing_before": true
+    },
+    {
+      "path": "src/tensorlbm/turbulence/sgs_lbm.c",
+      "wheel_path": "tensorlbm/turbulence/sgs_lbm.c",
+      "git_mode": "100644",
+      "original_git_blob": "cac606157dacbe0ee07dbf1438a6c0d31c495ff4",
+      "sha256": "780d4f93b663164669a62b5661d5087a97fb48b0c0b573a059ef4471dadecd03",
+      "size_bytes": 30831,
+      "missing_before": true
+    },
+    {
+      "path": "src/tensorlbm/turbulence_closure/mrt_channel3d.c",
+      "wheel_path": "tensorlbm/turbulence_closure/mrt_channel3d.c",
+      "git_mode": "100644",
+      "original_git_blob": "8f1edba1e3e9b31f4330c6c04bc33983bfcfbab8",
+      "sha256": "f8448b616ee791fef3634586ee8c70f8fd8ee31f9d8e379af05f8d221fd7fa99",
+      "size_bytes": 16718,
+      "missing_before": true
+    },
+    {
+      "path": "src/tensorlbm/turbulence_closure/mrt_d2q9.c",
+      "wheel_path": "tensorlbm/turbulence_closure/mrt_d2q9.c",
+      "git_mode": "100644",
+      "original_git_blob": "33c6937ef5b2170526a2192e33cb07cc7e2041a1",
+      "sha256": "6094a64ad0906b62e1d6536f8f9423860b6b9e68ecf332cc2e45b7d40f370fa6",
+      "size_bytes": 16443,
+      "missing_before": true
+    },
+    {
+      "path": "src/tensorlbm/verification/cavity_re3200/ghia_re3200_reference.json",
+      "wheel_path": "tensorlbm/verification/cavity_re3200/ghia_re3200_reference.json",
+      "git_mode": "100644",
+      "original_git_blob": "668f41d4bdcc1401e8de787ed783798ed977c65b",
+      "sha256": "a8190cab1214eeee1d5ac4de7cd21f4144ee9c9f7da90de4f74794765affdfbc",
+      "size_bytes": 14217,
+      "missing_before": false
+    },
+    {
+      "path": "src/tensorlbm/verification/refdata/martin_moyce_1952_dam_break.json",
+      "wheel_path": "tensorlbm/verification/refdata/martin_moyce_1952_dam_break.json",
+      "git_mode": "100644",
+      "original_git_blob": "f3bfca2f54371f521d1f2a43b97115b9964e609b",
+      "sha256": "6f766bfa461dc0d723eb5478f48444908ae740d5eddf6aefd4630dedcb22a66a",
+      "size_bytes": 1418,
+      "missing_before": false
+    },
+    {
+      "path": "src/tensorlbm/verification/xval/refdata/manifest.json",
+      "wheel_path": "tensorlbm/verification/xval/refdata/manifest.json",
+      "git_mode": "100644",
+      "original_git_blob": "98fde16ccb86f537e9fb8d45dde2e81d4afb3c5b",
+      "sha256": "bd2515085416a0b8fee17fd398c2e8aa2726f77ba4c8d7f1d0bd84c422ceffa4",
+      "size_bytes": 479,
+      "missing_before": false
+    },
+    {
+      "path": "src/tensorlbm/verification/xval/refdata/poiseuille_2d_H16_v1.npz",
+      "wheel_path": "tensorlbm/verification/xval/refdata/poiseuille_2d_H16_v1.npz",
+      "git_mode": "100644",
+      "original_git_blob": "6c9a6ac5ea528100bf16b017ac624f3f08d0a93d",
+      "sha256": "9a324a209c03daa5340be556bef250d193852f0ec97be0c443f2a988e70a7393",
+      "size_bytes": 1810,
+      "missing_before": false
+    }
+  ],
+  "baseline_wheel": {
+    "filename": "tensorlbm-0.3.0-py3-none-any.whl",
+    "sha256": "21a9b1bb360ad7896a87d51ae863340ca2694db04321dd314a099ff46e6fe111",
+    "size_bytes": 7743943
+  },
+  "fixed_direct_wheel": {
+    "filename": "tensorlbm-0.3.0-py3-none-any.whl",
+    "sha256": "27793caa83c2b28bda4b6519a4814efaa4884264e02dc92bd78cc4ed6ad7221e",
+    "size_bytes": 7830406
+  },
+  "fixed_sdist_wheel": {
+    "filename": "tensorlbm-0.3.0-py3-none-any.whl",
+    "sha256": "1175b5b7049b4bc3daadccfef8724367cebd6830e3f8841a3eb1a003785a5d1d",
+    "size_bytes": 7830406
+  },
+  "fixed_wheel_tested_local_code_tree": "04f4f1b7d06e36bf458c79858e979c804b5386e3",
+  "fixed_wheel_package_payload_entry_count": 1514,
+  "fixed_wheel_package_payloads_match_sdist": true,
+  "baseline_probe": {
+    "alias_checks_passed": 64,
+    "alias_checks_total": 138,
+    "extra_checks_passed": 2,
+    "extra_checks_total": 3,
+    "missing_tracked_runtime_assets": 18,
+    "classification": "70 nonexistent flat module checks; 2 distinct d2q9 identity checks; 2 genuine missing CBC data checks; star-export data-load failure. The broad alias probe intentionally exposed its stale test assumptions; not every nested module ever had a flat alias."
+  },
+  "historical_contract": {
+    "original_repair_commit": "9533c566",
+    "explicit_flat_alias_pairs": [
+      [
+        "boundaries",
+        "boundary.boundaries"
+      ],
+      [
+        "boundaries3d",
+        "boundary.boundaries3d"
+      ],
+      [
+        "boundaries_d3q27",
+        "boundary.boundaries_d3q27"
+      ],
+      [
+        "boundary_capability_contract",
+        "boundary.boundary_capability_contract"
+      ],
+      [
+        "boundary_registry",
+        "boundary.boundary_registry"
+      ],
+      [
+        "des_turbulence",
+        "turbulence.des_turbulence"
+      ],
+      [
+        "inlet_profiles",
+        "turbulence.inlet_profiles"
+      ],
+      [
+        "navier_slip_bc",
+        "boundary.navier_slip_bc"
+      ],
+      [
+        "rans_common",
+        "turbulence.rans_common"
+      ],
+      [
+        "rans_ke",
+        "turbulence.rans_ke"
+      ],
+      [
+        "rans_wall_bc",
+        "turbulence.rans_wall_bc"
+      ],
+      [
+        "sponge_bc",
+        "boundary.sponge_bc"
+      ],
+      [
+        "sponge_layer",
+        "boundary.sponge_layer"
+      ],
+      [
+        "synthetic_inflow",
+        "turbulence.synthetic_inflow"
+      ],
+      [
+        "turbulence_capability_contract",
+        "turbulence.turbulence_capability_contract"
+      ],
+      [
+        "turbulence_stats",
+        "turbulence.turbulence_stats"
+      ],
+      [
+        "wall_chain",
+        "boundary.wall_chain"
+      ],
+      [
+        "wall_checkpoint_diagnostics",
+        "boundary.wall_checkpoint_diagnostics"
+      ],
+      [
+        "wall_exchange_yplus",
+        "boundary.wall_exchange_yplus"
+      ],
+      [
+        "wall_function_admission",
+        "boundary.wall_function_admission"
+      ],
+      [
+        "wall_function_common",
+        "boundary.wall_function_common"
+      ],
+      [
+        "wall_function_contract",
+        "boundary.wall_function_contract"
+      ],
+      [
+        "wall_model",
+        "boundary.wall_model"
+      ],
+      [
+        "wall_pressure_gradient",
+        "boundary.wall_pressure_gradient"
+      ],
+      [
+        "wall_pressure_gradient_filter",
+        "boundary.wall_pressure_gradient_filter"
+      ],
+      [
+        "wall_refinement_combination_gate",
+        "boundary.wall_refinement_combination_gate"
+      ],
+      [
+        "wall_resolved_channel3d",
+        "boundary.wall_resolved_channel3d"
+      ],
+      [
+        "wall_shear",
+        "boundary.wall_shear"
+      ],
+      [
+        "wall_shear_profile",
+        "boundary.wall_shear_profile"
+      ],
+      [
+        "wall_surface_bfl",
+        "boundary.wall_surface_bfl"
+      ]
+    ],
+    "new_nested_only_no_flat_path_in_main_history": [
+      "src/tensorlbm/antibb_channel_benchmark.py",
+      "src/tensorlbm/antibb_wetnode.py",
+      "src/tensorlbm/equilibrium_extrapolation.py",
+      "src/tensorlbm/inamuro_wetnode.py",
+      "src/tensorlbm/interpolated_bounce_back.py",
+      "src/tensorlbm/mask_indexed_bounceback.py",
+      "src/tensorlbm/nebb.py",
+      "src/tensorlbm/nonperiodic_links.py",
+      "src/tensorlbm/partial_slip_second_order.py",
+      "src/tensorlbm/partial_slip_wall.py",
+      "src/tensorlbm/partial_slip_wall3d.py",
+      "src/tensorlbm/slip_wall_calibration.py",
+      "src/tensorlbm/solver2d.py",
+      "src/tensorlbm/suction.py",
+      "src/tensorlbm/tank.py",
+      "src/tensorlbm/wall_normal_iso8.py",
+      "src/tensorlbm/wall_normal_preprocess.py",
+      "src/tensorlbm/zou_he_27.py",
+      "src/tensorlbm/zou_he_3d.py",
+      "src/tensorlbm/channel_dns.py",
+      "src/tensorlbm/channel_spectra.py",
+      "src/tensorlbm/dfsem_inflow.py",
+      "src/tensorlbm/free_decay_isotropic.py",
+      "src/tensorlbm/inlet_development.py",
+      "src/tensorlbm/inlet_downstream.py",
+      "src/tensorlbm/inlet_spectral_synthesis.py",
+      "src/tensorlbm/les_channel.py",
+      "src/tensorlbm/les_channel3d.py",
+      "src/tensorlbm/les_channel_verification.py",
+      "src/tensorlbm/sgs_lbm_kernel.py",
+      "src/tensorlbm/sgs_verification.py",
+      "src/tensorlbm/spectral_channel.py",
+      "src/tensorlbm/spectral_dit.py",
+      "src/tensorlbm/turbulent_channel3d.py",
+      "src/tensorlbm/wall_model_usability.py",
+      "src/tensorlbm/womersley_exact.py"
+    ],
+    "distinct_both_modules": "tensorlbm.d2q9 vs tensorlbm.boundary.d2q9",
+    "intentional_sgs_exports_commit": "87f741f5",
+    "additional_public_exports": [
+      "sgs_verification",
+      "sgs_lbm_kernel"
+    ]
+  },
+  "actual_fixed_wheel_runtime": {
+    "alias_orders_passed": 64,
+    "alias_orders_total": 64,
+    "other_canonical_imports_passed": 37,
+    "other_canonical_imports_total": 37,
+    "extra_checks_passed": 4,
+    "extra_checks_total": 4,
+    "python_package_files_byte_identical": 1492,
+    "lbm_shim_count": 5,
+    "data_loads": [
+      "CBC spectra stations 42/98/172",
+      "MKM profiles 180/395/590",
+      "literature record store",
+      "ice properties"
+    ],
+    "native_C_compilation": "not_run"
+  },
+  "actual_source_legacy_tests": {
+    "first_run_passed": 70,
+    "first_run_failed": 1,
+    "initial_failure": "turbulence package intentionally exports two new submodules; old exact-equality assertion stale",
+    "final_partitions": [
+      {
+        "log": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/source-legacy-final-0.log.gz",
+        "passed": 24,
+        "exit_code": 0
+      },
+      {
+        "log": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/source-legacy-final-1.log.gz",
+        "passed": 24,
+        "exit_code": 0
+      },
+      {
+        "log": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/source-legacy-final-2.log.gz",
+        "passed": 23,
+        "exit_code": 0
+      }
+    ],
+    "final_passed": 71,
+    "final_failed": 0,
+    "tested_local_code_tree": "b52efa4ca0c08c587e63a5973d393119cd4d9cb0"
+  },
+  "other_actual_baseline_checks": {
+    "thermal_cpu_tests_passed": 360,
+    "thermal_warnings": 2,
+    "xval_shim_orders_passed": 2,
+    "frozen_tree_oid": "f482f80c56e861d7a5c038d1b6647394edaa1ba2"
+  },
+  "fresh_receipts": [
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/README.md",
+      "sha256": "7043eeb5d13e0316d8c43ec9de1d909f2343dca016d7d1a077ad382e3d5fd91c",
+      "size_bytes": 3528
+    },
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/after-data-contract.log",
+      "sha256": "b75e2345e2e60deac461d05bb1223f7c8b0d8e44fc433d90df5fb4324398aecf",
+      "size_bytes": 64
+    },
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/after-wheel-build.log.gz",
+      "sha256": "db228b7e3402680505acc04e5aed6ba32bc97b074eb064cd11ce584902c2ad5e",
+      "size_bytes": 355,
+      "uncompressed_sha256": "2d394f56c85615b649363c444de096b85aff59a57d186254d44e2566a5a8b89c",
+      "uncompressed_size_bytes": 626
+    },
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/after-wheel-compat.json.gz",
+      "sha256": "c2df67a236f4f5d5a2f83ae9a021fae294d772dea34eff3bd6e811ba217d84e3",
+      "size_bytes": 2036,
+      "uncompressed_sha256": "3a69cdca54c93499f5bbed4af62b9aab4cd205930ee92ae17777ffbf4305d6f7",
+      "uncompressed_size_bytes": 28481
+    },
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/after-wheel-install.log.gz",
+      "sha256": "b1a4d97081914631237d624faf6b08217e55c1f9f2610227c49bcd3191fa9fd8",
+      "size_bytes": 140,
+      "uncompressed_sha256": "78f161441ca8858c293a195d736e6b2a34ab9e29326e3f7e5d3f107d4bd3741a",
+      "uncompressed_size_bytes": 158
+    },
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/after-wheel-probe.py.txt",
+      "sha256": "87f12d655a77e501969d2e92355554d3c86b6973217557d36567e031445ce42c",
+      "size_bytes": 5874
+    },
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/before-wheel-build.log.gz",
+      "sha256": "48e6a26dd8a6757061ed9c1a3b6df4f95a21ef8de50e140632f796cab7cdf877",
+      "size_bytes": 358,
+      "uncompressed_sha256": "22f1fc01425441c94c248458a6d3376c3dc9626c7ca1932fb1a70608fb9ce336",
+      "uncompressed_size_bytes": 626
+    },
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/before-wheel-compat.json.gz",
+      "sha256": "0fba558a51244aa9785486b473b47707e7f2871621df2e9ec150444d8436de05",
+      "size_bytes": 3553,
+      "uncompressed_sha256": "5c93dec3cf0c37e8dc9e8801e5f876b65221a56122a5fe1ec591299ef12fea5b",
+      "uncompressed_size_bytes": 84947
+    },
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/before-wheel-install.log.gz",
+      "sha256": "30c13d2209f027596fd5cfdd577efb607044e173b0c10822bc3c781b5b76385b",
+      "size_bytes": 139,
+      "uncompressed_sha256": "289f8e92c5b0ee6f0d4dacb7217dd30c81bc7d2afa1d1835e0c147cab4986ec7",
+      "uncompressed_size_bytes": 157
+    },
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/before-wheel-probe.py.txt",
+      "sha256": "75158974ea9365a8d186b32341ff79e36cc5918d022917a0862af1ed4ce3d66e",
+      "size_bytes": 4536
+    },
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/governance.log.gz",
+      "sha256": "84a8020665261e5be52e4b24b00c419e257da8e3c409fc0bd27f8c624085a1f5",
+      "size_bytes": 4628,
+      "uncompressed_sha256": "b158844c777477a840b681ec59d75cc7fb93ac12bf09d8fd9a014e55b5cd6420",
+      "uncompressed_size_bytes": 27428
+    },
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/sdist-build.log.gz",
+      "sha256": "64e7a6dbde9156f42c4c57acf8c5920c672821860262955f712128b547c4098a",
+      "size_bytes": 23493,
+      "uncompressed_sha256": "1ef7bdb7b3f3cbdadb56d5968cc0dda918dd95dc225a036c56b9d401e992bfc7",
+      "uncompressed_size_bytes": 226496
+    },
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/sdist-wheel-build.log.gz",
+      "sha256": "020344f4f2482f64159431fb7c609eac7af7a0472d21ad25310929094a75e0fe",
+      "size_bytes": 373,
+      "uncompressed_sha256": "adcd56f6fafa355eb33c25761fc4ffd0235894b8c392c96fc11ca171bd946f1f",
+      "uncompressed_size_bytes": 665
+    },
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/sdist-wheel-data-contract.log.gz",
+      "sha256": "ad54ddfce7d426a60b0e5cc653de5a75286b76f115dd3e0dd8b0a56d4a58c014",
+      "size_bytes": 82,
+      "uncompressed_sha256": "b75e2345e2e60deac461d05bb1223f7c8b0d8e44fc433d90df5fb4324398aecf",
+      "uncompressed_size_bytes": 64
+    },
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/source-legacy-final-0.log.gz",
+      "sha256": "611b5bb808ef6eaee6f86ee8e024c83d1dbe0f6d7ddd4e6c2f3e9ba5c7f905a3",
+      "size_bytes": 759,
+      "uncompressed_sha256": "974466dc7df9eaaddce868550c903d78aa701d12127a3fa908e9d6f491d37f2f",
+      "uncompressed_size_bytes": 1794
+    },
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/source-legacy-final-1.log.gz",
+      "sha256": "49febabd3466fc4e7b3b6ba1b33303545784d26ebbf4c3e5fd88a2f163acb165",
+      "size_bytes": 758,
+      "uncompressed_sha256": "1e25ed209c69e6e78ed7da532eed20b946159fd0365f638bd96b7d81c97fed95",
+      "uncompressed_size_bytes": 1794
+    },
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/source-legacy-final-2.log.gz",
+      "sha256": "211420d0826a13683a3a6aeec7cdef6254b5d6309e135d2bfdf791e8986cfd6a",
+      "size_bytes": 758,
+      "uncompressed_sha256": "19048e107cd3c506e6ab93617d9902a2375ab153c27c6a8b03f98ee33c766691",
+      "uncompressed_size_bytes": 1794
+    },
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/source-legacy-tests.log.gz",
+      "sha256": "e8e4fcfd5e39489a67a0484a874e0d99788c57e04bf611a63098bf4481bb75bc",
+      "size_bytes": 1189,
+      "uncompressed_sha256": "0f0bcd95c0e01ebf98e977ab086083cf25cb0541f418950a0a3bbb1a44f25e4a",
+      "uncompressed_size_bytes": 2987
+    },
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/thermal-tests.log.gz",
+      "sha256": "388dae240bfdbf83db059f2649fcb606e9e7448baf6a6d0d46f6d08d5662dd07",
+      "size_bytes": 774,
+      "uncompressed_sha256": "9746ab65956c3c52afc75dad126001ccb2985277a32c712505830f2879f25ef3",
+      "uncompressed_size_bytes": 2127
+    },
+    {
+      "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/xval-shim.json.gz",
+      "sha256": "8704c5cffd31235a0ed35661df90422a82fd854f18084188bf5ee9fa19a53f11",
+      "size_bytes": 184,
+      "uncompressed_sha256": "05a3d2ad2e30adc1f9db909fc19d8d7163857566b4c17b84dacccd709d3a8a3f",
+      "uncompressed_size_bytes": 473
+    }
+  ],
+  "scientific_acceptance": "not_evaluated",
+  "native_ci": "not_evaluated_by_cpu_replay"
+}
