@@ -1,0 +1,62 @@
+{
+  "scope": "Re_tau 180 channel transition, population-health and DNS-profile comparisons, with small-box and full-box rejection retained separately. Momentum-balance recovery or numerical stability is not DNS physical acceptance.",
+  "criteria": {
+    "scope": "Archived original records only. Use each original record for its own criterion and status. No current acceptance or threshold changes.",
+    "historical_result_records": [
+      "docs/evidence/channel3d-fullbox-crosses-smallbox-transition-failure-r1.json",
+      "docs/evidence/channel3d-fullbox-transition-momentum-balance-r1.json",
+      "docs/evidence/channel3d-retau180-cumulant-coherent-smallbox-rejected-r2.json",
+      "docs/evidence/channel3d-retau180-cumulant-spectral-smallbox-rejected-r3.json",
+      "docs/evidence/channel3d-retau180-fullbox-dns-rejected-r1.json",
+      "docs/evidence/channel3d-retau180-natural-kbc-weak-perturbation-rejected-r1.json"
+    ],
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "examples/wall_resolved_channel3d_validate.py",
+    "scripts/assess_wall_resolved_channel3d_dns.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/channel3d_transition_history/README.md",
+    "docs/turbulent_channel3d_verification_r1.md"
+  ],
+  "reference_files": [],
+  "references": [
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/channel3d-fullbox-crosses-smallbox-transition-failure-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/channel3d-fullbox-transition-momentum-balance-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/channel3d-retau180-cumulant-coherent-smallbox-rejected-r2.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/channel3d-retau180-cumulant-spectral-smallbox-rejected-r3.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/channel3d-retau180-fullbox-dns-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/channel3d-retau180-natural-kbc-weak-perturbation-rejected-r1.json"
+    }
+  ],
+  "results": [
+    "docs/evidence/channel3d-fullbox-crosses-smallbox-transition-failure-r1.json",
+    "docs/evidence/channel3d-fullbox-transition-momentum-balance-r1.json",
+    "docs/evidence/channel3d-retau180-cumulant-coherent-smallbox-rejected-r2.json",
+    "docs/evidence/channel3d-retau180-cumulant-spectral-smallbox-rejected-r3.json",
+    "docs/evidence/channel3d-retau180-fullbox-dns-rejected-r1.json",
+    "docs/evidence/channel3d-retau180-natural-kbc-weak-perturbation-rejected-r1.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json"
+  ]
+}

@@ -1,0 +1,62 @@
+"""Real CPU checkpoint/restart and status-file compatibility probe; no injected clock."""
+import hashlib
+import json
+import tempfile
+import platform
+import sys
+from pathlib import Path
+import torch
+from tensorlbm.job_checkpoint import JobCheckpointManager, JobStatusFile, STATUS_DONE
+from tensorlbm.verification.job_status_checkpoint_measured import (
+    measure_transition_matrix, measure_status_persistence,
+    _make_solver, _initial_populations, _macroscopic,
+)
+
+def file_hash(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+with tempfile.TemporaryDirectory(prefix='tlbm-checkpoint-real-') as work:
+    root=Path(work)
+    transitions=measure_transition_matrix(root)
+    persistence=measure_status_persistence(root)
+    assert transitions['total_pairs']==25 and transitions['agreement_pct']==100.0
+    assert transitions['mismatches']==[]
+    assert persistence['roundtrip_equal'] and persistence['first_token_is_status']
+    f0=_initial_populations(8,6,4)
+    solver=_make_solver()
+    f=f0.clone()
+    for _ in range(200):f,_=solver.step(f)
+    assert torch.isfinite(f).all()
+    segmented=root/'segmented'
+    mgr=JobCheckpointManager(segmented,interval_hours=1.0,max_steps=200)
+    assert not mgr.begin().resumed
+    part=f0.clone()
+    solver=_make_solver()
+    for _ in range(100):part,_=solver.step(part)
+    receipt=mgr.checkpoint_now(100,{'f':part})
+    files={p.name:{'bytes':p.stat().st_size,'sha256':file_hash(p)} for p in sorted(segmented.iterdir()) if p.is_file()}
+    mgr2=JobCheckpointManager(segmented,interval_hours=1.0,max_steps=200)
+    resumed=mgr2.begin()
+    assert resumed.resumed and resumed.step==100
+    restored=resumed.fields['f'].clone()
+    assert torch.equal(restored,part)
+    solver=_make_solver()
+    for i in range(100,200):
+        assert not mgr2.should_stop(i)
+        restored,_=solver.step(restored)
+    mgr2.finish(200,status=STATUS_DONE,reason='real checkpoint parity probe',fields={'f':restored})
+    status=JobStatusFile(segmented/'job_status.txt').read()
+    assert status.status==STATUS_DONE and status.step==200
+    assert torch.equal(f,restored) and torch.isfinite(restored).all()
+    c=_macroscopic(f);r=_macroscopic(restored)
+    out={'environment':{'architecture':platform.machine(),'python':sys.version,'torch':torch.__version__},
+         'scope':'Software runtime compatibility only, actual CPU D3Q19 8x6x4 checkpoints; no physical validation, no mock or clock injection.',
+         'transitions':transitions,'status_persistence':persistence,
+         'resume_parity':{'total_steps':200,'checkpoint_step':100,'resumed_step':resumed.step,
+                          'resumed_source':resumed.source,'saved_field_bit_identical':torch.equal(part,resumed.fields['f']),
+                          'final_population_bit_identical':torch.equal(f,restored),'finite':bool(torch.isfinite(restored).all()),
+                          'max_abs_population_diff':float((f-restored).abs().max()),
+                          'max_abs_macroscopic_diff':[float((a-b).abs().max()) for a,b in zip(c,r)],'final_status':status.status,'final_step':status.step,
+                          'checkpoint_files':files},
+         'not_executed':['injected-clock trigger cases from historical harness','external MF-LBM executable','physical scientific benchmark']}
+    print(json.dumps(out,indent=2))

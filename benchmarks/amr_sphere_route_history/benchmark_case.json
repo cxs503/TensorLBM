@@ -1,0 +1,43 @@
+{
+  "scope": "Re=100 sphere AMR route / placement comparison against uniform-grid controls, separate from the octree shell P3 and uniform-grid formal cases. Both original summaries say measured_candidate and physical_validation=false. The original source JSONs in referenced run paths are not independently recovered.",
+  "criteria": {
+    "scope": "Archived original records only. Use each original record for its own criterion and status. No current acceptance or threshold changes.",
+    "historical_result_records": [
+      "docs/evidence/amr-sphere-all-routes-r1.json",
+      "docs/evidence/amr-sphere-drag-validation-r1.json"
+    ],
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "examples/amr_sphere_drag_validate.py",
+    "examples/amr_sphere_shell_validate.py",
+    "examples/amr_sphere_nested_shell_validate.py",
+    "examples/amr_sphere_cellwise_validate.py",
+    "scripts/consolidate_amr_sphere_evidence.py",
+    "scripts/consolidate_amr_sphere_all_routes.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/amr_sphere_route_history/README.md",
+    "docs/amr-validation-2026-08.md",
+    "docs/static-block-amr.md"
+  ],
+  "reference_files": [],
+  "references": [
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/amr-sphere-all-routes-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/amr-sphere-drag-validation-r1.json"
+    }
+  ],
+  "results": [
+    "docs/evidence/amr-sphere-all-routes-r1.json",
+    "docs/evidence/amr-sphere-drag-validation-r1.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json"
+  ]
+}

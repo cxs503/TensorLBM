@@ -1,0 +1,271 @@
+{
+  "environment": {
+    "architecture": "x86_64",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "torch": "2.15.0+cpu"
+  },
+  "scope": "Software runtime compatibility only, actual CPU D3Q19 8x6x4 checkpoints; no physical validation, no mock or clock injection.",
+  "transitions": {
+    "total_pairs": 25,
+    "legal_pairs": 12,
+    "illegal_pairs": 13,
+    "legal_accepted": 12,
+    "illegal_rejected": 13,
+    "legal_coverage_pct": 100.0,
+    "illegal_rejection_pct": 100.0,
+    "agreement_pct": 100.0,
+    "mismatches": [],
+    "implementation_table_equals_reference": {
+      "new": true,
+      "continue": true,
+      "done": true,
+      "failed": true,
+      "reached_max_step": true
+    },
+    "pairs": [
+      {
+        "from": "new",
+        "to": "new",
+        "legal_in_reference": true,
+        "accepted": true,
+        "agrees_with_reference": true,
+        "error": null
+      },
+      {
+        "from": "new",
+        "to": "continue",
+        "legal_in_reference": true,
+        "accepted": true,
+        "agrees_with_reference": true,
+        "error": null
+      },
+      {
+        "from": "new",
+        "to": "done",
+        "legal_in_reference": true,
+        "accepted": true,
+        "agrees_with_reference": true,
+        "error": null
+      },
+      {
+        "from": "new",
+        "to": "failed",
+        "legal_in_reference": true,
+        "accepted": true,
+        "agrees_with_reference": true,
+        "error": null
+      },
+      {
+        "from": "new",
+        "to": "reached_max_step",
+        "legal_in_reference": true,
+        "accepted": true,
+        "agrees_with_reference": true,
+        "error": null
+      },
+      {
+        "from": "continue",
+        "to": "new",
+        "legal_in_reference": false,
+        "accepted": false,
+        "agrees_with_reference": true,
+        "error": "illegal job status transition 'continue' -> 'new' (legal: ['continue', 'done', 'failed', 'reached_max_step'])"
+      },
+      {
+        "from": "continue",
+        "to": "continue",
+        "legal_in_reference": true,
+        "accepted": true,
+        "agrees_with_reference": true,
+        "error": null
+      },
+      {
+        "from": "continue",
+        "to": "done",
+        "legal_in_reference": true,
+        "accepted": true,
+        "agrees_with_reference": true,
+        "error": null
+      },
+      {
+        "from": "continue",
+        "to": "failed",
+        "legal_in_reference": true,
+        "accepted": true,
+        "agrees_with_reference": true,
+        "error": null
+      },
+      {
+        "from": "continue",
+        "to": "reached_max_step",
+        "legal_in_reference": true,
+        "accepted": true,
+        "agrees_with_reference": true,
+        "error": null
+      },
+      {
+        "from": "done",
+        "to": "new",
+        "legal_in_reference": false,
+        "accepted": false,
+        "agrees_with_reference": true,
+        "error": "illegal job status transition 'done' -> 'new' (legal: ['done'])"
+      },
+      {
+        "from": "done",
+        "to": "continue",
+        "legal_in_reference": false,
+        "accepted": false,
+        "agrees_with_reference": true,
+        "error": "illegal job status transition 'done' -> 'continue' (legal: ['done'])"
+      },
+      {
+        "from": "done",
+        "to": "done",
+        "legal_in_reference": true,
+        "accepted": true,
+        "agrees_with_reference": true,
+        "error": null
+      },
+      {
+        "from": "done",
+        "to": "failed",
+        "legal_in_reference": false,
+        "accepted": false,
+        "agrees_with_reference": true,
+        "error": "illegal job status transition 'done' -> 'failed' (legal: ['done'])"
+      },
+      {
+        "from": "done",
+        "to": "reached_max_step",
+        "legal_in_reference": false,
+        "accepted": false,
+        "agrees_with_reference": true,
+        "error": "illegal job status transition 'done' -> 'reached_max_step' (legal: ['done'])"
+      },
+      {
+        "from": "failed",
+        "to": "new",
+        "legal_in_reference": false,
+        "accepted": false,
+        "agrees_with_reference": true,
+        "error": "illegal job status transition 'failed' -> 'new' (legal: ['failed'])"
+      },
+      {
+        "from": "failed",
+        "to": "continue",
+        "legal_in_reference": false,
+        "accepted": false,
+        "agrees_with_reference": true,
+        "error": "illegal job status transition 'failed' -> 'continue' (legal: ['failed'])"
+      },
+      {
+        "from": "failed",
+        "to": "done",
+        "legal_in_reference": false,
+        "accepted": false,
+        "agrees_with_reference": true,
+        "error": "illegal job status transition 'failed' -> 'done' (legal: ['failed'])"
+      },
+      {
+        "from": "failed",
+        "to": "failed",
+        "legal_in_reference": true,
+        "accepted": true,
+        "agrees_with_reference": true,
+        "error": null
+      },
+      {
+        "from": "failed",
+        "to": "reached_max_step",
+        "legal_in_reference": false,
+        "accepted": false,
+        "agrees_with_reference": true,
+        "error": "illegal job status transition 'failed' -> 'reached_max_step' (legal: ['failed'])"
+      },
+      {
+        "from": "reached_max_step",
+        "to": "new",
+        "legal_in_reference": false,
+        "accepted": false,
+        "agrees_with_reference": true,
+        "error": "illegal job status transition 'reached_max_step' -> 'new' (legal: ['reached_max_step'])"
+      },
+      {
+        "from": "reached_max_step",
+        "to": "continue",
+        "legal_in_reference": false,
+        "accepted": false,
+        "agrees_with_reference": true,
+        "error": "illegal job status transition 'reached_max_step' -> 'continue' (legal: ['reached_max_step'])"
+      },
+      {
+        "from": "reached_max_step",
+        "to": "done",
+        "legal_in_reference": false,
+        "accepted": false,
+        "agrees_with_reference": true,
+        "error": "illegal job status transition 'reached_max_step' -> 'done' (legal: ['reached_max_step'])"
+      },
+      {
+        "from": "reached_max_step",
+        "to": "failed",
+        "legal_in_reference": false,
+        "accepted": false,
+        "agrees_with_reference": true,
+        "error": "illegal job status transition 'reached_max_step' -> 'failed' (legal: ['reached_max_step'])"
+      },
+      {
+        "from": "reached_max_step",
+        "to": "reached_max_step",
+        "legal_in_reference": true,
+        "accepted": true,
+        "agrees_with_reference": true,
+        "error": null
+      }
+    ]
+  },
+  "status_persistence": {
+    "missing_file_returns_none": true,
+    "first_token_is_status": true,
+    "roundtrip_equal": true,
+    "reloaded": "continue\nstep=123\nreason=periodic checkpoint\nupdated_at=t0\ncheckpoints=4\n",
+    "empty_file_returns_none": true
+  },
+  "resume_parity": {
+    "total_steps": 200,
+    "checkpoint_step": 100,
+    "resumed_step": 100,
+    "resumed_source": "primary",
+    "saved_field_bit_identical": true,
+    "final_population_bit_identical": true,
+    "finite": true,
+    "max_abs_population_diff": 0.0,
+    "max_abs_macroscopic_diff": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "final_status": "done",
+    "final_step": 200,
+    "checkpoint_files": {
+      "checkpoint.pt": {
+        "bytes": 31194,
+        "sha256": "95751e7c2d512200a20a6929a23f66b04f7443d71bdf976ac416ef555b218113"
+      },
+      "checkpoint_bak.pt": {
+        "bytes": 31194,
+        "sha256": "95751e7c2d512200a20a6929a23f66b04f7443d71bdf976ac416ef555b218113"
+      },
+      "job_status.txt": {
+        "bytes": 94,
+        "sha256": "2d833a23802d0b2109dbed22732b0690207d9e720b045b00dbf47d465b9a350c"
+      }
+    }
+  },
+  "not_executed": [
+    "injected-clock trigger cases from historical harness",
+    "external MF-LBM executable",
+    "physical scientific benchmark"
+  ]
+}

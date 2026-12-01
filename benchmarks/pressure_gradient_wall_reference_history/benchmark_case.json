@@ -1,0 +1,44 @@
+{
+  "scope": "Historical pressure-gradient ODE wall candidate A/B and channel/MKM reference rejection. Diagnostic comparisons and reference-flow qualification are distinct from current physical validation.",
+  "criteria": {
+    "scope": "Archived original records only. Use each original record for its own criterion and status. No current acceptance or threshold changes.",
+    "historical_result_records": [
+      "docs/evidence/pressure-gradient-ode-wall-candidate-ab-r1.json",
+      "docs/evidence/pressure-gradient-wall-channel-2d-reference-rejected-r1.json",
+      "docs/evidence/pressure-gradient-wall-mkm-dns-rejected-r1.json"
+    ],
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/pressure_gradient_wall_model.py",
+    "scripts/assess_pressure_gradient_wall_channel.py",
+    "scripts/assess_pressure_gradient_wall_mkm_dns.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/pressure_gradient_wall_reference_history/README.md"
+  ],
+  "reference_files": [],
+  "references": [
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/pressure-gradient-ode-wall-candidate-ab-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/pressure-gradient-wall-channel-2d-reference-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/pressure-gradient-wall-mkm-dns-rejected-r1.json"
+    }
+  ],
+  "results": [
+    "docs/evidence/pressure-gradient-ode-wall-candidate-ab-r1.json",
+    "docs/evidence/pressure-gradient-wall-channel-2d-reference-rejected-r1.json",
+    "docs/evidence/pressure-gradient-wall-mkm-dns-rejected-r1.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json"
+  ]
+}

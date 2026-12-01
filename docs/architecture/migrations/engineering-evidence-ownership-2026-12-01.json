@@ -1,0 +1,1908 @@
+{
+  "schema_version": 1,
+  "base_main": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+  "base_main_tree": "9ae9baa9fdbf11dc7c2254934adb1306ab1bf1a4",
+  "dependent_draft_head": "cfb85b3e9302097f9c2b232ece1f7286e302dd07",
+  "base_candidate_tree": "a826c853cc461c8fac7292b762e50bbdd79cb23c",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "moved_paths": [],
+  "scripts_count": {
+    "actual_main": 541,
+    "candidate": 510
+  },
+  "registry_before": 287,
+  "registry_after_expected": 298,
+  "new_case_ids": [
+    "campaign:amr_sphere_route_history",
+    "campaign:sphere_drag_geometry_history",
+    "campaign:cylinder_drag_geometry_history",
+    "campaign:flat_plate_wall_model_history",
+    "campaign:channel3d_transition_history",
+    "campaign:pressure_gradient_wall_reference_history",
+    "campaign:collision_viscosity_precision_history",
+    "campaign:suboff_nested_amr_history",
+    "campaign:suboff_single_level_resistance_history",
+    "campaign:suboff_highre_precision_history",
+    "xval:job_status_checkpoint_measured_history"
+  ],
+  "scope": "No relocation of original published evidence or raw data; exact ownership registration of previously unassigned historical records only. Source association means related current source, not proven original-run revision.",
+  "before_unassigned_docs_evidence_count": 141,
+  "assigned_original_assets_count": 140,
+  "non_benchmark_original_assets_count": 1,
+  "entries": [
+    {
+      "path": "docs/evidence/amr-crossing-link-reflux-pulse-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "2e00c7110bdd42fa2746e57e2b47a293a1e6baf4",
+      "original_sha256": "ffd91876b0f5fc6620a7f6c1d02725b2143b4f6f88571c8f27b2008d09f7c274",
+      "size_bytes": 1895,
+      "recorded_status": "pulse_admitted_suboff_pending",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-amr-method-ab-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/amr-sphere-all-routes-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "2c468d55bc90e5bb73bdd9d7190b56c5a225a9c1",
+      "original_sha256": "bad08e1ee40338b1aa46665ff2f3ffa4d7a27257097eae4b54e34aea7c307868",
+      "size_bytes": 18086,
+      "recorded_status": "measured_candidate",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-amr-sphere-all-routes-validation-v1",
+      "case_roles": {
+        "campaign:amr_sphere_route_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/amr-sphere-drag-validation-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "08d94bee1934fa42261c48a1b2469dcbe52fc4ab",
+      "original_sha256": "e8c73b87c65fb54ad6e4009975b6bea6d66237718fd97d5b10baa8e520d69e0e",
+      "size_bytes": 15880,
+      "recorded_status": "measured_candidate",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-amr-sphere-drag-validation-v1",
+      "case_roles": {
+        "campaign:amr_sphere_route_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/bfl-link-fraction-and-reconstruction-correction-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "18f3e8d4dc3841af1e25814740376ab1c329436c",
+      "original_sha256": "80155dc356e3323c1f3a1047d5c6c728ad2265532243ce7b126f44a126aededa",
+      "size_bytes": 3203,
+      "recorded_status": "common_geometry_and_population_reconstruction_corrected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-bfl-common-geometry-correction-v1",
+      "case_roles": {
+        "campaign:sphere_drag_geometry_history": "evidence",
+        "campaign:cylinder_drag_geometry_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/channel3d-fullbox-crosses-smallbox-transition-failure-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "b476cff1d26da5604eb3cf1f85acba7ac7450108",
+      "original_sha256": "fa3cb0be6398cfeaf5a61a46516d7ce09bcf83e8ffeb21777863a27335cf52b5",
+      "size_bytes": 3346,
+      "recorded_status": "full_dns_box_crosses_small_box_failure_window",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-wall-resolved-channel3d-domain-causality-evidence-v1",
+      "case_roles": {
+        "campaign:channel3d_transition_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/channel3d-fullbox-transition-momentum-balance-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "bf2aaa5844494f22ebed17f9956818732e0ad99f",
+      "original_sha256": "6de277ad9a7d7e3ece3ca1a2ce1169776a1652774e91fba1ed83e6716cfc4051",
+      "size_bytes": 2313,
+      "recorded_status": "transition_stable_momentum_balance_recovered",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-wall-resolved-channel3d-transition-evidence-v1",
+      "case_roles": {
+        "campaign:channel3d_transition_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/channel3d-retau180-cumulant-coherent-smallbox-rejected-r2.json",
+      "git_mode": "100644",
+      "original_git_blob": "32deba67dfe4c79e2f477bb4c95db272359e7994",
+      "original_sha256": "d53571f69b97a03a063cea308e7ee976716ea40c785ef39055c5bdbf94183392",
+      "size_bytes": 3646,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-wall-resolved-channel3d-negative-evidence-v1",
+      "case_roles": {
+        "campaign:channel3d_transition_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/channel3d-retau180-cumulant-spectral-smallbox-rejected-r3.json",
+      "git_mode": "100644",
+      "original_git_blob": "2425450ce96894ef1e78558e303ea6d941c87e94",
+      "original_sha256": "4d182131151bc7cea10912212b82fc772d7132c72693427865262af2250b021d",
+      "size_bytes": 2697,
+      "recorded_status": "rejected_population_health_after_transition",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-wall-resolved-channel3d-negative-evidence-v1",
+      "case_roles": {
+        "campaign:channel3d_transition_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/channel3d-retau180-fullbox-dns-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "9f11074938656b06687b728d730084f3e84fd9e9",
+      "original_sha256": "8c1d4da1fe153e3b727e283b777996997867a2878a89f459ee4a04d7807bc16f",
+      "size_bytes": 3100,
+      "recorded_status": "numerically_admitted_dns_rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-wall-resolved-channel3d-dns-evidence-v1",
+      "case_roles": {
+        "campaign:channel3d_transition_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/channel3d-retau180-natural-kbc-weak-perturbation-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "2131a9ccb3492008cb21537f38fabc5cb1a8597d",
+      "original_sha256": "5c794bde2d89c3ad0ddc16ca6ea71525b76ab40c7e3f86b9ad65a1fdad1c6227",
+      "size_bytes": 1830,
+      "recorded_status": "relaminarized_reference_rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-wall-resolved-channel3d-negative-evidence-v1",
+      "case_roles": {
+        "campaign:channel3d_transition_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/ci-quarantine-burndown-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "fe6490447cfc78ba62f6c778c4d07f5dc86a7aaa",
+      "original_sha256": "7f7b555b1ac20adef1fa4ababb7916f069455181bf80c9628c89306518beb818",
+      "size_bytes": 8633,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-ci-quarantine-burndown-v1",
+      "case_roles": {},
+      "non_benchmark_reason": "CI quarantine governance audit, not a physical benchmark or benchmark result; indexed in development only."
+    },
+    {
+      "path": "docs/evidence/collision-matrix-cross-validation-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "722299f4cbdc25eb0a493a53f3e5d98847ae0a7f",
+      "original_sha256": "469bb8fa7d95f35849d0b94ee4246146c2a6489547ba139d8fb2817f7d95b95d",
+      "size_bytes": 5032,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm.collision-matrix-cross-validation/v1",
+      "case_roles": {
+        "campaign:collision_viscosity_precision_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/collision-viscosity-audit-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "5b9570a5bbf58e344a0acba5a3b532a8827ddd34",
+      "original_sha256": "0bda41cfb91f899c0e4780f9b17b2ae8874ae6cd284a128af8b5039516961ff8",
+      "size_bytes": 1763,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-collision-viscosity-comparison-v1",
+      "case_roles": {
+        "campaign:collision_viscosity_precision_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/collision-viscosity-gradient-sgs-audit-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "87031103014f71093de8a0a07ea400830ff19c78",
+      "original_sha256": "29080ebd0e5360e1d2105f136c6bcc089fc43790d64a5f104d0d7d9ecb5f08b9",
+      "size_bytes": 2477,
+      "recorded_status": "molecular_viscosity_recovery_admitted",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-gradient-sgs-collision-viscosity-evidence-v1",
+      "case_roles": {
+        "campaign:collision_viscosity_precision_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/collision-viscosity-high-re-limit-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "44061d3112aba891a3d853a1483f64f5a9ded967",
+      "original_sha256": "622f5659ac00e38aaa9020dd6696010500524ff95b7b06052bc8f4d034e32a30",
+      "size_bytes": 1159,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-collision-viscosity-comparison-v1",
+      "case_roles": {
+        "campaign:collision_viscosity_precision_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/cylinder-planar-collision-reduction-audit-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "8bb0ac1b02aaa44d14a210d2f869e9e976cbc419",
+      "original_sha256": "b705d58168db7411432f58d5a5fd1a3b338aca6e49b9f2f47c5e0417e87a0410",
+      "size_bytes": 1973,
+      "recorded_status": "dimensional_reduction_mismatch_isolated_and_exact_mode_added",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-planar-d3q19-collision-audit-v1",
+      "case_roles": {
+        "campaign:cylinder_drag_geometry_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/cylinder-planar-curved-wall-equivalence-r2.json",
+      "git_mode": "100644",
+      "original_git_blob": "9fc173c1afd0300cc39cc52afa7d339c51bf0eac",
+      "original_sha256": "aad2bba24ec6507ffafaadb4999b6ff26b48cf1cd9db0907e0b343b2776115a2",
+      "size_bytes": 1353,
+      "recorded_status": "end_to_end_operator_equivalence_admitted",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-cylinder-planar-reduction-audit-v2",
+      "case_roles": {
+        "campaign:cylinder_drag_geometry_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/cylinder-planar-viscosity-audit-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "b6fe6c64c4068b726e82aa6f69a643e858d631e2",
+      "original_sha256": "958ad71fbd6acfa877edc3f3470138f57ebe94720fc9b94d820d951301509481",
+      "size_bytes": 1274,
+      "recorded_status": "registered_float32_viscosity_admitted",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-cylinder-planar-viscosity-evidence-v1",
+      "case_roles": {
+        "campaign:cylinder_drag_geometry_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/cylinder-re100-henderson-reference-admitted-r2.json",
+      "git_mode": "100644",
+      "original_git_blob": "af962beac8d66be60b3ef0ef101d52156ae0cbde",
+      "original_sha256": "3bfee22d817d7e27c1554b135593e999e054d01ba1f1e04c093c2160fbb657c5",
+      "size_bytes": 2095,
+      "recorded_status": "primary_numeric_reference_admitted",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-cylinder-reference-provenance-audit-v2",
+      "case_roles": {
+        "campaign:cylinder_drag_geometry_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/cylinder-re100-reference-provenance-conflict-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "bf8d3104154cb03a3c982670c0de60f761cc596d",
+      "original_sha256": "d5886ceb0dbe972c58691a253372376ff53969fd784061f2c7e99b611491f773",
+      "size_bytes": 2397,
+      "recorded_status": "numeric_reference_conflict_unresolved_fail_closed",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-cylinder-reference-provenance-audit-v1",
+      "case_roles": {
+        "campaign:cylinder_drag_geometry_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/cylinder-v4-domain-w20-w30-interim-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "2cd5a4ed86c152d1682278b32c21f0a4ea83b79c",
+      "original_sha256": "55c81e221628f1ac45fac8388b60b3c4a87112c8cc8a3207d5be15a659ad9b5d",
+      "size_bytes": 3810,
+      "recorded_status": "superseded_by_completed_three_domain_assessment",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-cylinder-domain-convergence-interim-v1",
+      "case_roles": {
+        "campaign:cylinder_drag_geometry_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/cylinder-v4-domain-w20-w30-w40-r9-63k-assessment-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "782c4ee28bd1056b4791749d22ecfd724cab4fb8",
+      "original_sha256": "d51c11f7fb02cce191ed93c83400387127403fcb5f11f144acc0943b4dd3394a",
+      "size_bytes": 2214,
+      "recorded_status": null,
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-cylinder-domain-convergence-v1",
+      "case_roles": {
+        "campaign:cylinder_drag_geometry_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/cylinder-v4-r9-r12-r15-grid-convergence-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "0fe366fc2f2c7948fdcf042e84eab7ea69cb429c",
+      "original_sha256": "89155874c304f1e050c496300e570b354719c8943bfa01c8df2bf01d9c942a0a",
+      "size_bytes": 3167,
+      "recorded_status": null,
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-cylinder-grid-convergence-v1",
+      "case_roles": {
+        "campaign:cylinder_drag_geometry_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/cylinder-v4-r9-r12-r15-r18-convergence-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "72813a19c212a6c92ee5aa2b9671f14fd3b60cc2",
+      "original_sha256": "194173be2b53db82fc959395b8d80c9a0548fd7f43ca3d5de94f1c5002438b01",
+      "size_bytes": 4304,
+      "recorded_status": "numerically_healthy_physical_validation_rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-cylinder-grid-convergence-evidence-v1",
+      "case_roles": {
+        "campaign:cylinder_drag_geometry_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/cylinder-v5-natural-kbc-r9-collision-hypothesis-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "d65488c6a60659b53a5816975cb8faf20c2ea278",
+      "original_sha256": "2fe741e28b2cd656ed2098014549016be3c6de923dd8578e8a7b3fd81897fb68",
+      "size_bytes": 2356,
+      "recorded_status": "numerically_healthy_physical_validation_rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-cylinder-collision-sensitivity-evidence-v1",
+      "case_roles": {
+        "campaign:cylinder_drag_geometry_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/cylinder-v6-low-mach-hypothesis-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "3396010d186c905084164fa1ecc2d2f6bbcb3240",
+      "original_sha256": "1843e8c9c1a48d4c9ce3e93fbd47e62b02071c25c655e5e937a5ca7dc4d019ba",
+      "size_bytes": 3520,
+      "recorded_status": "causal_pair_admitted_compressibility_hypothesis_rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-cylinder-low-mach-causal-evidence-v1",
+      "case_roles": {
+        "campaign:cylinder_drag_geometry_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/cylinder-v7-planar-collision-hypothesis-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "14d922b324c4be68e4875990a449af2c6954f4a8",
+      "original_sha256": "d45ab93f58673a2645144992fdcacdf84afa0320282ef07433164bd2b7038584",
+      "size_bytes": 3138,
+      "recorded_status": "causal_pair_admitted_planar_collision_hypothesis_rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-cylinder-planar-collision-causal-evidence-v1",
+      "case_roles": {
+        "campaign:cylinder_drag_geometry_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/farfield-vs-channel-cd-comparison.json",
+      "git_mode": "100644",
+      "original_git_blob": "97518577ca8ef173e77e65457becc51d1cdc8e5a",
+      "original_sha256": "688cff75da4badf1a99acf30aeaf5be58085c0e6768df1e16cf42d147f1f0731",
+      "size_bytes": 6414,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm.farfield-vs-channel-cd/v1",
+      "case_roles": {
+        "campaign:sphere_drag_geometry_history": "evidence",
+        "campaign:cylinder_drag_geometry_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/flat-plate-v4-v5-wall-source-comparison-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "af4bac2cbb4cf2b6193130e2ed9c1dde9fb4534b",
+      "original_sha256": "9e8395f429b3590ef7582199234a1319627e21f40a8ce2c5def76ccebcf2900f",
+      "size_bytes": 1721,
+      "recorded_status": null,
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-flat-plate-wall-source-comparison-v1",
+      "case_roles": {
+        "campaign:flat_plate_wall_model_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/flat-plate-v5-equivalent-l256-32000-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "8503bafabc6ce6dd2c63a201d3bd508231c82920",
+      "original_sha256": "2b435ac3073a80192369c365fe435d226e6c3623c4623e4c1347b95d2a3eb867",
+      "size_bytes": 3155,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-flat-plate-wall-model-v4",
+      "case_roles": {
+        "campaign:flat_plate_wall_model_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/flat-plate-v5-equivalent-l256-final-wall-audit-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "fa819d1c3e0b19fe8c13ddd0a0e5e5f6813e4ae3",
+      "original_sha256": "1755212d914d8abc32e0475236f7328e4e9ec66eb7cbbd26821803535cc74617",
+      "size_bytes": 11396,
+      "recorded_status": "diagnostic_only",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-flat-plate-wall-checkpoint-audit-v1",
+      "case_roles": {
+        "campaign:flat_plate_wall_model_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/flat-plate-v5-equivalent-l256-step12288-wall-audit-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "49e08b6a9b17cc58dd5b4289b41b9a007e612189",
+      "original_sha256": "347f638160a093449bc820babc60f1673457009f9deb2c5a3d8b17bc37cee183",
+      "size_bytes": 11309,
+      "recorded_status": "diagnostic_only",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-flat-plate-wall-checkpoint-audit-v1",
+      "case_roles": {
+        "campaign:flat_plate_wall_model_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/flat-plate-v5-equivalent-l384-48000-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "ae06748e17761c501de0817a12a3142ff0f38c38",
+      "original_sha256": "9db677af30ebb7267a6b511a9eaad59b591b8cf2c7b3c897cb925d5f301fde77",
+      "size_bytes": 3980,
+      "recorded_status": "single_grid_admitted",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-flat-plate-grid-member-evidence-v1",
+      "case_roles": {
+        "campaign:flat_plate_wall_model_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/flat-plate-v5-l256-l384-interim-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "cad687545b20f46bfc60c5cff8ffe5aec81c01ff",
+      "original_sha256": "66c82055074cd735a06aa69739281537b4949ae749f369a6fcecc1ac8ec13345",
+      "size_bytes": 2241,
+      "recorded_status": "superseded_by_admitted_three_grid_assessment",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-flat-plate-grid-convergence-interim-v1",
+      "case_roles": {
+        "campaign:flat_plate_wall_model_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/flat-plate-v5-l256-l384-l512-convergence-admitted-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "7ab0ac7723a55c764d013e7e6796c35c14c87247",
+      "original_sha256": "c1662f3844c71578431fc98cbe7b137fa65dac04cdb2e6f854933b6a96d0b552",
+      "size_bytes": 3050,
+      "recorded_status": "admitted",
+      "recorded_physical_validation": true,
+      "recorded_schema": "tensorlbm-flat-plate-convergence-evidence-v1",
+      "case_roles": {
+        "campaign:flat_plate_wall_model_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/flat-plate-v5-l256-l384-l512-convergence-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "4f2a48effff4ed522d60404b2c690cefd6e90cb3",
+      "original_sha256": "3bda0ddde5c2064836ee73dfd3ce8027b66948e3f44257387990b2ff9fa81672",
+      "size_bytes": 2283,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-flat-plate-convergence-v1",
+      "case_roles": {
+        "campaign:flat_plate_wall_model_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/grid-quality-lattice-unit-correction-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "2b801bd428cecb1496c0ba6be39356498e1b71e3",
+      "original_sha256": "670298c2cc691a51cd7d2ad0e3b96bf7431e6eee4d57770036d72f12e293bff0",
+      "size_bytes": 1840,
+      "recorded_status": "corrected_and_regression_tested",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-grid-quality-lattice-unit-correction-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/natural-kbc-sphere-r9-cross-collision-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "6b792f839df25c04be4722bd0ffd5325c68dac2e",
+      "original_sha256": "df074b32699fd36c8ca5b83e03106573bb6e512c161ac24223ff64b8123399b4",
+      "size_bytes": 2690,
+      "recorded_status": "nonlinear_collision_fidelity_admitted",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-cross-collision-validation-evidence-v1",
+      "case_roles": {
+        "campaign:sphere_drag_geometry_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/natural-kbc-tensor-tau-compile-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "c165d4ab3e1761dde2ecae0c0441c92fe3153034",
+      "original_sha256": "84af444b2b91af8ff8e4b2fe49f0ab74b98f77f138d2869647d26805916c4675",
+      "size_bytes": 4050,
+      "recorded_status": "kernel_and_full_step_gates_passed_longtime_pending",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-natural-kbc-compile-assessment-v1",
+      "case_roles": {
+        "campaign:suboff_highre_precision_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/pressure-gradient-ode-wall-candidate-ab-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "15db0012ded41f6443bda8caa91a54ddb2ad3747",
+      "original_sha256": "bad9980edef7cd74b1354c18d711a849b56470d0f7d60a51397d2393f5ca0ac4",
+      "size_bytes": 3749,
+      "recorded_status": "diagnostic_only_rejected_for_production_force",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-pressure-gradient-ode-wall-candidate-ab-v1",
+      "case_roles": {
+        "campaign:pressure_gradient_wall_reference_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/pressure-gradient-wall-channel-2d-reference-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "061b4f1087e838c0fa50c8db219a1eb77980d999",
+      "original_sha256": "1a4b318c5c35756eb7575d648c47b1c7bb09defeb77c1367ba1965e0483af1eb",
+      "size_bytes": 2038,
+      "recorded_status": "reference_flow_rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-pressure-gradient-wall-channel-reference-assessment-v1",
+      "case_roles": {
+        "campaign:pressure_gradient_wall_reference_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/pressure-gradient-wall-mkm-dns-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "26c08e49f1a3e2323fb59c6f7dc82f590795f670",
+      "original_sha256": "752786d50931aae86ff85f4e70483a89e910ee8d1218b1ca6a0a59ce5a15b8f0",
+      "size_bytes": 2309,
+      "recorded_status": "candidate_models_rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-pressure-gradient-wall-mkm-dns-evidence-v1",
+      "case_roles": {
+        "campaign:pressure_gradient_wall_reference_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/sphere-cross-validation-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "340ccbebdfb8ea0c170c390ccc88d835e84d635c",
+      "original_sha256": "e7a766cbd6583679d47efa156a8d6f476e8cece1be42a94137d581f481b611a8",
+      "size_bytes": 13201,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm.sphere-cross-validation/v1",
+      "case_roles": {
+        "campaign:sphere_drag_geometry_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/sphere-domain-and-inlet-sensitivity-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "7306bd1fbb8ba83710279ae895621241adda0276",
+      "original_sha256": "e3ea8cd48cfa79cf143b9e0f493d11ed4a4be450fb53fa48dc7befed50d85271",
+      "size_bytes": 5416,
+      "recorded_status": "domain_convergence_and_boundary_factorial_pass_no_inlet_r15_queued",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-sphere-domain-and-boundary-sensitivity-evidence-v1",
+      "case_roles": {
+        "campaign:sphere_drag_geometry_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/sphere-v10-projected-linear-r9-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "43d279b4712b41bb4ea5b80801caef04d5f3edec",
+      "original_sha256": "f6e30d9a66d15af8c920b1cdf5f6d563e9180c4da8de19bf51a2925a20364f63",
+      "size_bytes": 3317,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-sphere-projected-pressure-evidence-v1",
+      "case_roles": {
+        "campaign:sphere_drag_geometry_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/sphere-v4-bounded-natural-kbc-convergence-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "3bd7466b804e0b9630b7a1a2906a0c16f4078986",
+      "original_sha256": "54b6da55b07b338bf68bd3e47d29b6a3ce0c36c372420a708f095e170eccd64c",
+      "size_bytes": 3875,
+      "recorded_status": "spatial_convergence_pass_physical_reference_rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-sphere-v4-grid-family-assessment-v1",
+      "case_roles": {
+        "campaign:sphere_drag_geometry_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/sphere-v4-bounded-natural-kbc-interim-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "98d1149c96116675cfa55e53c311e0784f188b8b",
+      "original_sha256": "9791eef108f61c3834689385227e6c156a2eca9e761801a481b8a434fce1a2ac",
+      "size_bytes": 4188,
+      "recorded_status": "r9_r12_complete_r15_active",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-sphere-v4-grid-family-interim-v1",
+      "case_roles": {
+        "campaign:sphere_drag_geometry_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/sphere-v7-no-inlet-r9-r12-r15-convergence-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "c818ffc23e276fa7b4ff3f4c3ad4a9e5ae9d363e",
+      "original_sha256": "9065847181f8562700d33bc62e9a32c2a575fad38ddec4dc095947b5eb12e884",
+      "size_bytes": 3895,
+      "recorded_status": "grid_and_reference_validation_admitted",
+      "recorded_physical_validation": true,
+      "recorded_schema": "tensorlbm-sphere-grid-convergence-evidence-v1",
+      "case_roles": {
+        "campaign:sphere_drag_geometry_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/sphere-v9-corrected-bfl-r15-interim-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "2c59c6bdd4da9eec18d2923a6721246743b029b7",
+      "original_sha256": "10adb40b734e80334930caf69373bbb77195626a21a7e4e11e64f714cae9020d",
+      "size_bytes": 2527,
+      "recorded_status": "fine_member_admitted_convergence_pending",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-sphere-corrected-bfl-interim-evidence-v1",
+      "case_roles": {
+        "campaign:sphere_drag_geometry_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/sphere-v9-corrected-bfl-r9-interim-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "7fc5f239597695abb24b1008eb8447ca56aaeb3b",
+      "original_sha256": "fd2bdead78ec1687d3358e6fd025d653389599888788de531be0e4d5fb6c9bb5",
+      "size_bytes": 2215,
+      "recorded_status": "coarse_member_admitted_convergence_pending",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-sphere-corrected-bfl-interim-evidence-v1",
+      "case_roles": {
+        "campaign:sphere_drag_geometry_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/sphere-v9-corrected-bfl-r9-r12-r15-convergence-admitted-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "ab8e593ab33368b9ad6bd7982a460c16a2f70c85",
+      "original_sha256": "011fc3b1f4824e7dc006b8a4ea4cc8f9cdb72547ea89393be9fd615ba7f72917",
+      "size_bytes": 3817,
+      "recorded_status": "admitted",
+      "recorded_physical_validation": true,
+      "recorded_schema": "tensorlbm-sphere-corrected-bfl-convergence-evidence-v1",
+      "case_roles": {
+        "campaign:sphere_drag_geometry_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-cd-blockage-normalized-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "9f2679b8b3775991599ca5a9950d2fe9cc83c417",
+      "original_sha256": "145c6e9296706170febf149458f4df5b8eaac901a4b9d3f4339654e64232e7a9",
+      "size_bytes": 2526,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": null,
+      "case_roles": {
+        "campaign:suboff_single_level_resistance_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-d3q19-mrt-bounceback-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "627c735f8d826f53456057f08163ce9b907333ed",
+      "original_sha256": "0682c76b272d3eefeb4253dfa6925061513dbfa610d579ed78ed0eb782447362",
+      "size_bytes": 6475,
+      "recorded_status": "measured_candidate",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm.suboff-d3q19-mrt-validation/v1",
+      "case_roles": {
+        "campaign:suboff_single_level_resistance_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-d3q19-mrt-wallfunction-admitted-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "01487309b28062e625d97499b6ee52d3ba3b69b0",
+      "original_sha256": "d49a2255290e775c7bfcf826f646f65b3a8f8d55eb808e6c110a9a42f57697f1",
+      "size_bytes": 6885,
+      "recorded_status": "measured_candidate",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm.suboff-d3q19-mrt-validation/v1",
+      "case_roles": {
+        "campaign:suboff_single_level_resistance_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-l120-aff8-low-memory-allocation-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "02e5f2de6d7c7ba73d32141256d6819d40192826",
+      "original_sha256": "ae1d06ef78648375a5b90f64143bd45620caa634a4702ff4775713ea626290be",
+      "size_bytes": 4887,
+      "recorded_status": "allocation_admitted_physics_not_assessed",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-low-memory-allocation-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-gradient-sgs-defaults-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "c149519d631a08ad7529bb9af1f9608555b8feb4",
+      "original_sha256": "be0de9528801363aa1d33dd8dab7af93cf8da4ca0f0e931021032b12d096f288",
+      "size_bytes": 3180,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-rejected-candidate-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-gradient-sgs-periodic-boundary-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "484edc63e905d3e5070bfee1f4057a04dd76c468",
+      "original_sha256": "c0a66693f48211235446fd4e51dbf4376eb193e8b4756b8322860b54e6e03d7d",
+      "size_bytes": 1958,
+      "recorded_status": "rejected_before_physical_assessment",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-rejected-candidate-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-gradient-sgs-unmasked-solid-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "681840c68d4aa7abfb024ad67834020afc1d409f",
+      "original_sha256": "450cd93c390e7648a5199cb15bf9e23e3aa266b6b82c3ce7d9e57003af9e03f4",
+      "size_bytes": 2061,
+      "recorded_status": "rejected_before_physical_assessment",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-rejected-candidate-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-l120-interface-instability-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "57dd4b78f296d6207dbe850e66d3f81ec4810a10",
+      "original_sha256": "079e062a484ab814e073bcc4c724d45b44b2eba7cef2510307f06af9de0202b7",
+      "size_bytes": 1266,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-suboff-nested-instability-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-l150-interface-instability-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "8841e21b317220314f3ac9a14f7f0576156fbc82",
+      "original_sha256": "5a9462a88dc59a6efbd23d2e2ed7453aeae0c27a150430a82957f280dcf17a87",
+      "size_bytes": 1187,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-suboff-nested-instability-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-l150-re2k-startup-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "8a2a42730bb863581c7b96b4c88e77eabe37a2fc",
+      "original_sha256": "904cb845c1a1ee0f4b1617a6b8b5fea8dc68ed2446a3aa8f8771972a472c5a11",
+      "size_bytes": 528,
+      "recorded_status": "startup_stability_pass",
+      "recorded_physical_validation": null,
+      "recorded_schema": null,
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-l90-bidirectional-transfer-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "9db9b99d00985f0b44247bb81d4c49f64ef031e0",
+      "original_sha256": "a02026e68aab1d1d5bb2147e26c0642f308d784c0ce9d68f5ce762ce37c6d31a",
+      "size_bytes": 1162,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-rejected-candidate-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-l90-continuation-startup-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "aa25765982b35d1f1cbe2bc68d9bfee41b678fc3",
+      "original_sha256": "369f65b998332b9a73bcd407dbfd9acd92a1a6d7866b9f776e3949691768961d",
+      "size_bytes": 531,
+      "recorded_status": "startup_stability_pass",
+      "recorded_physical_validation": null,
+      "recorded_schema": null,
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-l90-crossing-link-reflux-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "d976afbfbb55c9403dc33ef71c8eb5d1d0717e6a",
+      "original_sha256": "8ecd98446eff8b803798bf39efbe2b867fda725b8880366a7b45109a698efa4c",
+      "size_bytes": 1901,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-rejected-candidate-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-l90-expanded-wall24-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "77d54f1022d803d5822f772b60d81ef0a73ae71f",
+      "original_sha256": "6203c7659deb3966da7841ddf050a7536195c0ada0448c154e4eeb53e43ec7bc",
+      "size_bytes": 1714,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-rejected-candidate-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-l90-expanded-wall32-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "a04c9e32cb988c164579ad08d64104893cf16734",
+      "original_sha256": "86ea1a7dbf71df52e776227670a4443febf44679e48b44bb10fc6c8c633d7a61",
+      "size_bytes": 1465,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-rejected-candidate-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-l90-injection-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "7b8cd41057e933850cb173ca8572d95ce2b5d9c0",
+      "original_sha256": "2725ddf16a1e6e5cae0eefe6698e16904e38b1a2300d435023a4dd6b7ccc9e88",
+      "size_bytes": 978,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-rejected-candidate-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-l90-kinetic-filter-w2s10-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "ba90a60ef16cf13aa44622ef6ac321c7dcb7e265",
+      "original_sha256": "b09c854f1d576daff2ad9da2ab6a3dbf860a2dda3da5f7505e3cfb36b93b8b1e",
+      "size_bytes": 1152,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-suboff-nested-filter-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-l90-kinetic-filter-w4s02-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "218f3ccfa6559e7e73fb2d8e7e2fdee709bb6d5b",
+      "original_sha256": "8a597938d43db83d86980c7b6fb125a3a527b2de5bb34cd0c82cfb29de7ff1aa",
+      "size_bytes": 1351,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-suboff-nested-filter-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-l90-no-wall-stress-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "bb28e3e96f2891a50672f914a89e802bdef9330c",
+      "original_sha256": "d257007522e03bc509d9c2be2f353bd6b46078197c6b7f89b4b12620f5fb9feb",
+      "size_bytes": 1868,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-rejected-candidate-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-l90-regularized-prolongation-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "ac3d3c2da75f831521c5703a91accfabb9dfd376",
+      "original_sha256": "9d4c659804a03b4e2d82eeb4f008d59c77457b21f9551086b9a5da36bb01eb08",
+      "size_bytes": 1176,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-suboff-nested-prolongation-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-l90-slow-re-ramp-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "bcf5c15a3627f2a9df0b030c822183364ddda425",
+      "original_sha256": "86ae94fe7a75eec37b9d1ad85d9ad2af6fc4dbc7ba60ff846c1d713d517b37a5",
+      "size_bytes": 1740,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-rejected-candidate-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-l90-smagorinsky-sensitivity-step2400-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "b6572a0558bb24f9f366ac8c53bada57cdb1910d",
+      "original_sha256": "1282f72b8f238ea22065fe6b7e2ef4e10f8ba936487272d66857b4e9654888af",
+      "size_bytes": 2386,
+      "recorded_status": "numerically_healthy_not_physically_admitted",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-nested-sgs-sensitivity-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-l90-split-wall-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "b7408114bbb049cb45978bc8710f4362ae6e599b",
+      "original_sha256": "ff9fb5d24d7a42f7ebf286fd94b57d4c3f3d3753a04bdb8e3bb36d7c9a861e9e",
+      "size_bytes": 1222,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-rejected-candidate-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-l90-v3-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "d7e28fe3fd5657a8358d5bb2cb69899aa57477ca",
+      "original_sha256": "fe8377c24ba452d19a12ef7f73f4a41722195de0d87ec7c44c82c7c2ee35cbb7",
+      "size_bytes": 1241,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-suboff-nested-result-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v10-l90-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "a1491c2cb693485abd4e0d747c3c03b337bd4f0a",
+      "original_sha256": "149013d69955553ab40076663e60daa08a956868792395c6468c86eeffeae77c",
+      "size_bytes": 1476,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-suboff-nested-candidate-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v13-no-inlet-sponge-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "80324192043e7c649517653b74bdd00b5980c54e",
+      "original_sha256": "fb147068c962c90ab4c00db8cec89a6bc944c74e13a983485f6cff317f7bb9f0",
+      "size_bytes": 3379,
+      "recorded_status": "rejected_population_health_floor",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-open-boundary-ab-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v14-crosses-v32-failure-window-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "2fce1ce6694ec89531f97c4ca614ea895a3db725",
+      "original_sha256": "989dfa648e773d46ec76dd0d6f58f4a551c5c46e353405d1af5840cbe50f5024",
+      "size_bytes": 3980,
+      "recorded_status": "completed_stable_stationary_but_inaccurate",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-nested-stability-comparison-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v19-sgs-audit-step900-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "4b3b0a462d377feb838e2a03c624eb5bd335c314",
+      "original_sha256": "eae9ea0f37f0426601de449d14aaf9ab9bc2ff99796414b138f6557612452f62",
+      "size_bytes": 1922,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-nested-smagorinsky-checkpoint-audit-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v20-equivalent-l90-12k-wall-audit-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "7d3652aa80d9d1e282956f7458b855ecbc22bad5",
+      "original_sha256": "c217b4ff8572bf8e8a218cc4e3aa90fe51623957e460dabe8e84907f100a4b99",
+      "size_bytes": 2744,
+      "recorded_status": "diagnostic_only",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-nested-suboff-wall-checkpoint-audit-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v20-l90-integration-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "f2c8fa5296a3188e5b56a0235771276a55e9ce54",
+      "original_sha256": "c8396f8f736964f0e2574d1cd844e04cedfcf626bf8f0079ca16f12dedd6b863",
+      "size_bytes": 2832,
+      "recorded_status": "continued_not_physically_admitted",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-nested-integration-candidate-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v20-l90-longtime-sensitivity-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "275da119b07a19dcefaa4417b81fb17539d3cac5",
+      "original_sha256": "4f5980c98850420da10f9ad52e830e489eb4f3559981b710a4a822d80264a91d",
+      "size_bytes": 3525,
+      "recorded_status": "integration_stability_pass_physical_validation_rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-nested-longtime-sensitivity-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v20-sgs-audit-step1500-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "33628eb3a416b4187bb02c7bc32c31d9b74ce55c",
+      "original_sha256": "55568700cd2f2e691d932dbe31009bbf4ff98a0f74e3bbb816a9b7fb6462beed",
+      "size_bytes": 1868,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-nested-smagorinsky-checkpoint-audit-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v20-sgs-audit-step2400-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "b4c9cc94b4a17e20a0c4abad3aa3f074468dabbc",
+      "original_sha256": "1d7afc0ae3227a30c6af83197f267f20ae26a79e5c64a1fd5410b2f4b891afd6",
+      "size_bytes": 2280,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-nested-smagorinsky-checkpoint-audit-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v20-sgs-audit-step5250-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "b02a110514c089be67394c0b725843879ea99409",
+      "original_sha256": "246380e3d9d4f048339415a0025c203a5e3b0db967351eb318f44c5582ad2686",
+      "size_bytes": 2252,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-nested-smagorinsky-checkpoint-audit-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v20-sgs-audit-step600-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "d2ca1613f2eb7b5e05d76ac2dd3b51b432a004b8",
+      "original_sha256": "56baf724194e3bd480e4c67da45ff10ef63675b018df4906ff929c73b2b4bc00",
+      "size_bytes": 1869,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-nested-smagorinsky-checkpoint-audit-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v21-sgs-audit-step2400-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "d08dcc2afb97a7855db3c10d9a14173d84d37907",
+      "original_sha256": "1197b50d6c6adb9c86378ec250806d59db6036e05895496bfaff4bf19e1dd16b",
+      "size_bytes": 1870,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-nested-smagorinsky-checkpoint-audit-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v21-sgs-audit-step600-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "74e7780547859742fb22d215f326cc462aae9ffe",
+      "original_sha256": "3b277e7f636bcf5247ab5664f506bf0541b74adf456c8851c4e3c2b83f0646cd",
+      "size_bytes": 1866,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-nested-smagorinsky-checkpoint-audit-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v22-sgs-audit-step2400-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "bd10bb9dd7cce3edb80613c9c636a90fefc09721",
+      "original_sha256": "9a470f65f7f00b3538e1eb5e407409e1539c7ee9e78ee9da102458635d1d2b3b",
+      "size_bytes": 1864,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-nested-smagorinsky-checkpoint-audit-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v23-equivalent-l90-3k-wall-audit-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "4d5b61de1b1523cf98895e4ed60d7080865c5340",
+      "original_sha256": "d4a66eabd569976d3a4d17f8c31c7609a4703b523a77facf1240f3b96898902d",
+      "size_bytes": 2757,
+      "recorded_status": "diagnostic_only",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-nested-suboff-wall-checkpoint-audit-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v23-equivalent-l90-3k-wall-audit-r2.json",
+      "git_mode": "100644",
+      "original_git_blob": "d1d4725b8399d1b3e5d6b166ac298e4d30b1b478",
+      "original_sha256": "b484a9e7218711bba51755823de9a365210e408d01415d50d690fef5d1b31e19",
+      "size_bytes": 3304,
+      "recorded_status": "diagnostic_only",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-nested-suboff-wall-checkpoint-audit-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v23-equivalent-l90-3k-wall-audit-r3.json",
+      "git_mode": "100644",
+      "original_git_blob": "b248d65480624b60569b7aba869a0579a526e01d",
+      "original_sha256": "39931c82e1d3c0825746611c31cd3f982b9fdd559af47266785e978c002fdcdd",
+      "size_bytes": 12030,
+      "recorded_status": "diagnostic_only",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-nested-suboff-wall-checkpoint-audit-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v23-natural-kbc-integration-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "c2f68ee90528dd29d4f2878bb7f3b4a021ae9767",
+      "original_sha256": "ef413ef2ad349a5a3ae037766a46dd90a5f9ed2f9be353e492ea55cc6012bb66",
+      "size_bytes": 2628,
+      "recorded_status": "continued_as_diagnostic_not_physically_admitted",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-nested-integration-candidate-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v23-natural-kbc-longtime-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "6a03361e6a901e7795e56a8621011b2c077c28f6",
+      "original_sha256": "6547ee1071e01414a446eea9593fbbbaae91b3fa41503a95afc4515daac21f71",
+      "size_bytes": 2630,
+      "recorded_status": "rejected_at_population_health_floor",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-nested-longtime-candidate-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v23-surface-pressure-observer-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "8337acd3ab8ca6e8c169bc2223b2bc844a902c6b",
+      "original_sha256": "cff54185a1f17d339ceb0f1a75f10a05a425b4a4c0ee1169e2a220dcdf184438",
+      "size_bytes": 3192,
+      "recorded_status": "surface_pressure_reconstruction_rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-surface-pressure-observer-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v25-re500k-short-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "2edee2635d4addd87646e592318cc8b0b0357fbc",
+      "original_sha256": "14e30d548e115e6744aeab1ae39b442f8160bca5ef4729d57db198cb8e3b54b4",
+      "size_bytes": 3056,
+      "recorded_status": "integration_stable_short_force_result_rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-resolved-reynolds-sensitivity-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v28-gradient-sgs-audit-step300-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "84821b003b048b6432b40569a2ce078a01730ec5",
+      "original_sha256": "f66079b15adefb2511515d038fcd8f60b9e5f2ea49f4ead169a87bd406429b9b",
+      "size_bytes": 2148,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-nested-gradient-sgs-checkpoint-audit-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v28-gradient-sgs-audit-step600-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "bdf84c8264c63ac277b72ba86937046314a69acf",
+      "original_sha256": "6b0b411da76a9987fcfd8aaff9714c8bbde56529388440c57baff2cf74c0997e",
+      "size_bytes": 2138,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-nested-gradient-sgs-checkpoint-audit-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v29-gradient-sgs-audit-step300-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "fca3447dc4a31f022261042e6463564d694b8a58",
+      "original_sha256": "208e0b5350f5a7e7d69bac89aa6b4559e1837e4ba46d0cd1b534ecec91d82fde",
+      "size_bytes": 2166,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-nested-gradient-sgs-checkpoint-audit-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v29-gradient-sgs-audit-step600-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "6a4f96e9e0e2efd1dafa4f843bfc3054c2534d39",
+      "original_sha256": "f8df4c63ed19d2ab2562c2d30505a96dd81b59e08b7a96048f10a6d6f0b6f7f5",
+      "size_bytes": 2150,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-nested-gradient-sgs-checkpoint-audit-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v30-gradient-sgs-audit-step600-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "d431abf18a543a0ae36e87b7c445468e081f465f",
+      "original_sha256": "c2e1322625c45e43b7c6c92683dac4ddf1d1652fcad4c3bfad4e38caae215bca",
+      "size_bytes": 2517,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-nested-gradient-sgs-checkpoint-audit-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v30-re200k-12k-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "40e2db0021d3b614a011eb32a872ab7489f2a428",
+      "original_sha256": "4ab4db2f51e697d77eba6debdfafbd497f8f213ec7ec79384c0cd3e547916493",
+      "size_bytes": 4486,
+      "recorded_status": "physical_candidate_rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-long-run-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v30-step6000-wall-persistence-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "53181e0df0ec11a362a82d2639e7f765f11f1959",
+      "original_sha256": "488be545fb12f500c7f6f7aa3cac859abc934023b5a4fd2b7e78bbf829d2ae0a",
+      "size_bytes": 3573,
+      "recorded_status": "diagnostic_only",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-wall-persistence-assessment-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v30-wale100-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "1012077e14d54776c8920c5af1584d08eb03cf12",
+      "original_sha256": "8c71f072735399896c92585142324dc03bdafb94ecbe983959be606ca09fe86d",
+      "size_bytes": 1926,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-rejected-candidate-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v31-vreman100-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "5ee8f83d356caea779fd62a5de5e74043a542529",
+      "original_sha256": "b2506cdc5e083940f972c10cc3c16de2d8c854ac47b02ab72d0e9ffe96e022d5",
+      "size_bytes": 2422,
+      "recorded_status": "rejected_at_population_health_floor",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-gradient-sgs-candidate-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v32-natural-kbc-root-failure-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "81fdde085304473f1c2c3f2dd28692cb691f9fd1",
+      "original_sha256": "4c76af850e57bf2356065922b16d91036ecf1e5cb397d5dd3fff476f286a4020",
+      "size_bytes": 1800,
+      "recorded_status": "rejected_root_level_population_failure",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-suboff-nested-failure-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v33-cs010-longtime-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "0bc229e3e4a6bf4451916037cdec3d5d468fb0f5",
+      "original_sha256": "5fd45e9ba87f36905ff2f56fc75bad51deffccc94c86b6325b25f411f1ac87a4",
+      "size_bytes": 5086,
+      "recorded_status": "rejected_physical_validation",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-nested-longtime-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-v34-v36-link-force-decomposition-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "c3e859d61819b87964fec147efb0a2cee447a310",
+      "original_sha256": "e8b29f4de2c04f027313bb721ad3d09be2983b8a27be6aa32e1754d1eac44f0e",
+      "size_bytes": 8080,
+      "recorded_status": "conservative_force_pass_physical_component_labels_rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-conservative-link-force-decomposition-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-nested-wall-exchange-scaling-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "f971dc8aeacc2afee6bee898ddb07d4cde5715c8",
+      "original_sha256": "d3376ebc570626a8fe2c76cda59d53c421399bb76ae516bbae7f25b960fc6f40",
+      "size_bytes": 2318,
+      "recorded_status": "future_nested_campaign_corrected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-wall-exchange-scaling-audit-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-physical-re-collision-viscosity-exact-weights-admitted-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "7eec14e4458dfd02b76bf16fb1dba4fc911298e2",
+      "original_sha256": "1e734ca891f309963af36e68e5d8a10fb24cec734ad8aa220cc5fc9b841dc712",
+      "size_bytes": 2687,
+      "recorded_status": "mixed_precision_physical_re_exact_weights_admitted",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-collision-viscosity-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_highre_precision_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-re1m-collision-viscosity-precision-gate-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "ea699fec59a1dd68e550e7d3cf4fb5e734c3eabc",
+      "original_sha256": "1b9f78bfbf0956f6361750de51450d7b5912957130b60f200d8fe736c18ecc2c",
+      "size_bytes": 2742,
+      "recorded_status": "float32_storage_compute_rejected_mixed_fp64_compute_admitted",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-collision-viscosity-precision-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_highre_precision_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "aca0971d8b1cffdee129f0ac2480ae4e3f6b1d45",
+      "original_sha256": "8119c61dfe33b10573b6574f464c8184b69c0469987ec920a5debf000b1567d4",
+      "size_bytes": 2337,
+      "recorded_status": "runtime_path_admitted",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-mixed-precision-runtime-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_highre_precision_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-re2m-collision-viscosity-mixed-admitted-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "f785a51f612307c0663779f468f6f78a80292be9",
+      "original_sha256": "b035dde83c5094cd4efd7c95a7cba70960f07422bb9c61c3501b487b7912f038",
+      "size_bytes": 2329,
+      "recorded_status": "mixed_precision_re2m_schedule_admitted",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-collision-viscosity-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_highre_precision_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-re4m-collision-viscosity-exact-weights-admitted-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "8d1bd7a6b22cf640b82cc58b39077b15c1c2f774",
+      "original_sha256": "b400a5a319748afafa16aee3669998d125e3eaf6ca845fee4d366264afe93f03",
+      "size_bytes": 2968,
+      "recorded_status": "mixed_precision_re4m_exact_weights_admitted",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-collision-viscosity-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_highre_precision_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-re4m-collision-viscosity-mixed-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "4547c5ed15784b0437f276d53712926e656b7fe9",
+      "original_sha256": "c74d382bee59edafdc3d065a6e7f56b888ae1fce87071ced353953bdb309f2de",
+      "size_bytes": 3017,
+      "recorded_status": "superseded_legacy_float32_weight_precision_rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-collision-viscosity-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_highre_precision_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-re8m-collision-viscosity-exact-weights-admitted-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "e6730fbafb08e571f8c2b1c102e4dc48dbe5542f",
+      "original_sha256": "b176fa6ced941a20b7d684165bb456b6e5c8201e84fcf8bed3959e51bf5fdff6",
+      "size_bytes": 1969,
+      "recorded_status": "mixed_precision_re8m_exact_weights_admitted",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-collision-viscosity-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_highre_precision_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-surface-pressure-observer-candidates-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "1243782c8f7ea9387ab8534e38dfd973fcc17ddc",
+      "original_sha256": "ac21c9d8423a3760432261b30a3c7ac81927bfde56e4d2f43dccf5b6ae5790b9",
+      "size_bytes": 3064,
+      "recorded_status": "candidate_observers_rejected_for_suboff_admission",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-surface-pressure-observer-candidate-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-v12-aff8-four-level-l90-preflight-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "20b23e2c254ee7733bc4bf93ae3a7d3feda97e0f",
+      "original_sha256": "f987576223ff043873a790c4eaff6292b6d694330f8ff555a10cc0cb877b35ae",
+      "size_bytes": 3787,
+      "recorded_status": "geometry_admitted_conservative_probe_rejected_bounded_probe_queued",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-aff8-four-level-preflight-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-v12-four-level-force-aggregation-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "1174fdc44d1ad36bfa04936cbf870cdaf9b496f3",
+      "original_sha256": "aeb4747e8293e6a5f03b504a155edfeae1b4f482b1bc32387807b0ab825ef0b3",
+      "size_bytes": 1072,
+      "recorded_status": "rejected_and_restarted",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-recursive-force-aggregation-audit-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-v12-four-level-l120-memory-preflight-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "90db58fdfb0b3a95693dbbc166fb3f68a3070edc",
+      "original_sha256": "3a4e1e73a4aedf31fb689c4610d2a44051e3c37f53df0f0929a97a70cd17044e",
+      "size_bytes": 4999,
+      "recorded_status": "single_gpu_rejected_multigpu_candidate",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-memory-preflight-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-v12-four-level-l90-3k-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "9d19d88c82fedfccbb29df34b9e5c2c127a14bea",
+      "original_sha256": "964db7277e51c36f4270fce81c88d7f9e550346228ed76ecec74a80899cb5b28",
+      "size_bytes": 4482,
+      "recorded_status": "integration_pass_physical_accuracy_rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-four-level-physical-assessment-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-v12-four-level-l90-allocation-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "774a1ef5b026652ba8b800da009dc22e83f32fc8",
+      "original_sha256": "e579ca673a8d9d0d97aee91a27cb0a660503fb36d86ba1a8b22411f79e9f0d5b",
+      "size_bytes": 1418,
+      "recorded_status": "rejected_before_timestep_one",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-four-level-allocation-probe-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-v12-four-level-l90-step750-integration-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "3f99b7a3086957abc61cefcf502b363a97034899",
+      "original_sha256": "ebc0379559739ca36ff688586bc599593ead1168977de025463da16f9fd2cb8c",
+      "size_bytes": 2504,
+      "recorded_status": "target_reynolds_crossed_partial_wall_activation",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-four-level-integration-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-v17-chunked-memory-calibration-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "8c8e46a3ab9a658c58c968ed274f481dd6e5c43c",
+      "original_sha256": "d77418e2293c9d469498e60afc03e2f6217a57dea63252d7bba7800c62767c04",
+      "size_bytes": 3906,
+      "recorded_status": "allocation_and_numerical_path_pass",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-chunked-collision-memory-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-v23-compiled-step750-throughput-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "cabc05e3f9ef303a9fc688cff5e8b1381055c75d",
+      "original_sha256": "fb4a0d13842f3416159f0756a1e3d0e09792e75a6c6c29bf96d202422f78ace4",
+      "size_bytes": 2984,
+      "recorded_status": "step750_partial_gate_passed",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-compiled-throughput-gate-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-v23-re200k-l90-3k-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "4965630e0cf621a741e8e095c1350932e2b4cce5",
+      "original_sha256": "8bfd0e17084073e44a95cd7bbce4221cef80dc8b71c11cb845c8656d4edd1f20",
+      "size_bytes": 4378,
+      "recorded_status": "integration_pass_physical_and_time_convergence_rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-reynolds-pilot-assessment-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-v23-re200k-step1500-components-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "1147503442f212852571989bd189f01fa735fd15",
+      "original_sha256": "06958f1bc5beab1b3e88dc2fc691a047520c0fb32edd83a84e74f8a8901590f0",
+      "size_bytes": 3218,
+      "recorded_status": "target_reynolds_reached_statistics_not_converged",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-target-reynolds-component-checkpoint-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-v23-v29-wall-exchange-ab-final-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "fee4cab8deb5cb0eb08d6486ca79cbd3e59f9fa8",
+      "original_sha256": "f98ab69198bb8db8437280bd35f470d6c519d18093b8b26f7cd33e1594f9d14f",
+      "size_bytes": 2801,
+      "recorded_status": "rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-wall-exchange-ab-final-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-v23-v29-wall-exchange-ab-step1500-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "d28de104fb6fabd80359eda163f8d02558fbd9fb",
+      "original_sha256": "eaafeb98f194eaa1f44f622b0008832c100cd363a57d8567c2e586452b06bffa",
+      "size_bytes": 4345,
+      "recorded_status": "target_reynolds_checkpoint_scaled_exchange_rejected_by_yplus",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-wall-exchange-ab-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-v28-scaled-wall-allocation-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "8e4bf2e4a92832932eb34450dcf92c9ab6bf2e1f",
+      "original_sha256": "3c3f260a6a97ced049e2813291fe27fdf92919250e716adb64537118da944ba1",
+      "size_bytes": 2652,
+      "recorded_status": "allocation_clearance_and_one_step_gate_passed",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-scaled-wall-allocation-gate-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-v37-native-float32-re1m-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "08e745b4b68c3d5577ef92ce6edb2f0b9368cfc8",
+      "original_sha256": "20916f046559e90597b7c5d27af531dc15f02f1637d7c284654a3f9e7458a2f4",
+      "size_bytes": 2822,
+      "recorded_status": "numerically_healthy_physical_reynolds_rejected",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-high-re-trajectory-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_highre_precision_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-v8-equivalent-l150-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "4297a4fa2ae687fe3b34dd5f55d7f579ca265f27",
+      "original_sha256": "88fce5a6bc9f506ab08a32584593da41f914192932e8c660038ef3eb33aab473",
+      "size_bytes": 1422,
+      "recorded_status": "single_grid_rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-single-grid-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-v9-l120-32k-longtime-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "804378d87d99c1fab0befcfcb1bccc79030aeb24",
+      "original_sha256": "fc5412e27b125246e4fd54a78bc1edd7457db1ef8fdf3c01ed2148fab65221a4",
+      "size_bytes": 2869,
+      "recorded_status": "rejected_nonstationary_legacy_wall_source",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-suboff-static-amr-longtime-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-v9-l120-single-grid-rejected-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "c8642ed8282b386146d86afe0795d316cb6d8818",
+      "original_sha256": "d4a9e46a03e16e63c5d20ede6657d199a955d7f59218f82beecbdf94767efa39",
+      "size_bytes": 2705,
+      "recorded_status": "single_grid_rejected",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-single-grid-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/suboff-wall-exchange-yplus-policy-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "f029538d7b17215f6d813a86743167ca1e01dacb",
+      "original_sha256": "c5efdad27f324df72102104daebf056fb3be5b8fdb59ab039b942e943a9ed900",
+      "size_bytes": 3040,
+      "recorded_status": "measured_yplus_gate_replaces_universal_flat_plate_ratio",
+      "recorded_physical_validation": false,
+      "recorded_schema": "tensorlbm-wall-exchange-yplus-policy-evidence-v1",
+      "case_roles": {
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/wall-traction-source-moment-audit-r1.json",
+      "git_mode": "100644",
+      "original_git_blob": "04f5f4fa2dfd61a6dcf6141ae931499b30f12488",
+      "original_sha256": "3ed2bc4f137621835840d45dfa0fe0a7f881ed367e1cdf45b2f1fa89f5f9c8b0",
+      "size_bytes": 2124,
+      "recorded_status": "corrected_and_regression_tested",
+      "recorded_physical_validation": null,
+      "recorded_schema": "tensorlbm-wall-traction-source-moment-audit-v1",
+      "case_roles": {
+        "campaign:flat_plate_wall_model_history": "evidence",
+        "campaign:suboff_nested_amr_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/xval_job_status_checkpoint_measured/evidence.json",
+      "git_mode": "100644",
+      "original_git_blob": "78971ce18574152957d7d246c63eb353b2173494",
+      "original_sha256": "5e9d59eb18d87d46352b67ee89552fc74631852775d10ae8c4e67f8e518fb166",
+      "size_bytes": 11359,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": null,
+      "case_roles": {
+        "xval:job_status_checkpoint_measured_history": "results"
+      }
+    },
+    {
+      "path": "docs/evidence/xval_job_status_checkpoint_measured/fig_integrity_checks.png",
+      "git_mode": "100644",
+      "original_git_blob": "5a5d06409daa15621a5b10c86db1ab13fba2b68f",
+      "original_sha256": "606c97c550e23aa0762fbf1af51b98cabb7b0c2fe693b93dfbf635fa79f2466b",
+      "size_bytes": 62178,
+      "case_roles": {
+        "xval:job_status_checkpoint_measured_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/xval_job_status_checkpoint_measured/fig_resume_parity.png",
+      "git_mode": "100644",
+      "original_git_blob": "5a6e70680fe9a66a21735d9219a77d296826de8f",
+      "original_sha256": "3ace30e2a30961c5a776ea0b6ef9a913cda770e63e834602340f615aedda9e08",
+      "size_bytes": 41856,
+      "case_roles": {
+        "xval:job_status_checkpoint_measured_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/xval_job_status_checkpoint_measured/fig_transition_matrix.png",
+      "git_mode": "100644",
+      "original_git_blob": "6db870f2e87aeab0b11b97b936fc221e0a79d25f",
+      "original_sha256": "58718f04c14f7d604b999af9400b4b4d2d398c6474814b767d0c0f02fb10bea1",
+      "size_bytes": 49143,
+      "case_roles": {
+        "xval:job_status_checkpoint_measured_history": "evidence"
+      }
+    },
+    {
+      "path": "docs/evidence/xval_job_status_checkpoint_measured/parity_curve.json",
+      "git_mode": "100644",
+      "original_git_blob": "c5cf35cc5f95f3b4b22c4f52010ebe960395ace9",
+      "original_sha256": "8e63e25e1ac5e84faa8372f8daced2dac8f9d67a83a1279b80eb2051f3aff2b3",
+      "size_bytes": 1865,
+      "recorded_status": null,
+      "recorded_physical_validation": null,
+      "recorded_schema": null,
+      "case_roles": {
+        "xval:job_status_checkpoint_measured_history": "results"
+      }
+    }
+  ],
+  "scientific_replay": "not_run",
+  "scientific_acceptance": "not_evaluated",
+  "root_disposition": "models retains missing original data/published URL; xval retains prior source/runtime/asset blockers; scripts retains active consumers. No top-level root retirement forced.",
+  "checkpoint_runtime_replay": {
+    "source_revision": "cfb85b3e9302097f9c2b232ece1f7286e302dd07",
+    "environment": "real CPU Torch 2.15.0+cpu x86_64",
+    "scope": "real clock and actual D3Q19 200 vs 100+100 solver checkpoint/restart, 25 status pairs, real files; no mock, not physical acceptance",
+    "assets": [
+      {
+        "path": "development/verification/engineering_evidence_history/replay-checkpoint-2026-12-01/current-checkpoint.json",
+        "sha256": "81c27e1ad577d8b44d2d4d7617f2809417cfe28f359fa75cb41ba37504065328",
+        "size_bytes": 7881
+      },
+      {
+        "path": "development/verification/engineering_evidence_history/replay-checkpoint-2026-12-01/executed-probe.py.txt",
+        "sha256": "4ffb40afd1dcc3d6afc14649de7e5e9af899d205d72800e8b088cd5e0d380394",
+        "size_bytes": 3342
+      }
+    ]
+  }
+}

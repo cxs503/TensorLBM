@@ -1,0 +1,46 @@
+{
+  "scope": "Earlier SUBOFF blockage normalization and single-level D3Q19 MRT bounce-back / wall-function measurements. Original records are historical candidates; they are neither nested AMR nor current high-Re anchor verification.",
+  "criteria": {
+    "scope": "Archived original records only. Use each original record for its own criterion and status. No current acceptance or threshold changes.",
+    "historical_result_records": [
+      "docs/evidence/suboff-cd-blockage-normalized-r1.json",
+      "docs/evidence/suboff-d3q19-mrt-bounceback-r1.json",
+      "docs/evidence/suboff-d3q19-mrt-wallfunction-admitted-r1.json"
+    ],
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "examples/dg_suboff_mrt_d3q19.py",
+    "examples/dg_suboff_wallfn.py",
+    "examples/dg_suboff_wallfn_fullgrid.py",
+    "examples/suboff_engineering_resistance.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/suboff_single_level_resistance_history/README.md",
+    "docs/SUBOFF_VALIDATION.md"
+  ],
+  "reference_files": [],
+  "references": [
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-cd-blockage-normalized-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-d3q19-mrt-bounceback-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-d3q19-mrt-wallfunction-admitted-r1.json"
+    }
+  ],
+  "results": [
+    "docs/evidence/suboff-cd-blockage-normalized-r1.json",
+    "docs/evidence/suboff-d3q19-mrt-bounceback-r1.json",
+    "docs/evidence/suboff-d3q19-mrt-wallfunction-admitted-r1.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json"
+  ]
+}

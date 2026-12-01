@@ -1,0 +1,83 @@
+{
+  "scope": "High-Re collision viscosity weight precision and mixed FP32/FP64 runtime gates at registered Reynolds numbers. Keep native float32 rejection and corrected/mixed precision admission distinct. A viscosity, allocation or throughput gate is not a resistance accuracy result.",
+  "criteria": {
+    "scope": "Archived original records only. Use each original record for its own criterion and status. No current acceptance or threshold changes.",
+    "historical_result_records": [
+      "docs/evidence/natural-kbc-tensor-tau-compile-r1.json",
+      "docs/evidence/suboff-physical-re-collision-viscosity-exact-weights-admitted-r1.json",
+      "docs/evidence/suboff-re1m-collision-viscosity-precision-gate-r1.json",
+      "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json",
+      "docs/evidence/suboff-re2m-collision-viscosity-mixed-admitted-r1.json",
+      "docs/evidence/suboff-re4m-collision-viscosity-exact-weights-admitted-r1.json",
+      "docs/evidence/suboff-re4m-collision-viscosity-mixed-rejected-r1.json",
+      "docs/evidence/suboff-re8m-collision-viscosity-exact-weights-admitted-r1.json",
+      "docs/evidence/suboff-v37-native-float32-re1m-rejected-r1.json"
+    ],
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "scripts/assess_collision_viscosity_schedule.py",
+    "scripts/assess_suboff_mixed_precision_pilot.py",
+    "scripts/assess_suboff_resolved_reynolds_sensitivity.py",
+    "scripts/benchmark_natural_kbc_compile.py",
+    "src/tensorlbm/collision_viscosity_audit.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/suboff_highre_precision_history/README.md",
+    "docs/SUBOFF_VALIDATION.md"
+  ],
+  "reference_files": [],
+  "references": [
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/natural-kbc-tensor-tau-compile-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-physical-re-collision-viscosity-exact-weights-admitted-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-re1m-collision-viscosity-precision-gate-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-re2m-collision-viscosity-mixed-admitted-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-re4m-collision-viscosity-exact-weights-admitted-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-re4m-collision-viscosity-mixed-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-re8m-collision-viscosity-exact-weights-admitted-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-v37-native-float32-re1m-rejected-r1.json"
+    }
+  ],
+  "results": [
+    "docs/evidence/natural-kbc-tensor-tau-compile-r1.json",
+    "docs/evidence/suboff-physical-re-collision-viscosity-exact-weights-admitted-r1.json",
+    "docs/evidence/suboff-re1m-collision-viscosity-precision-gate-r1.json",
+    "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json",
+    "docs/evidence/suboff-re2m-collision-viscosity-mixed-admitted-r1.json",
+    "docs/evidence/suboff-re4m-collision-viscosity-exact-weights-admitted-r1.json",
+    "docs/evidence/suboff-re4m-collision-viscosity-mixed-rejected-r1.json",
+    "docs/evidence/suboff-re8m-collision-viscosity-exact-weights-admitted-r1.json",
+    "docs/evidence/suboff-v37-native-float32-re1m-rejected-r1.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json"
+  ]
+}

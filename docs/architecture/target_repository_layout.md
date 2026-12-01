@@ -277,3 +277,5 @@ and attaches the independent capillary-rise audit to its existing case without
 changing archived verdicts or published manual URLs.
 
 The [octree sphere diagnostic archive](migrations/octree-sphere-diagnostics-2026-12-01.json) moves 16 historical diagnostic scripts after actual CLI/geometry compatibility probes, retains four scripts with baseline failures or deferred time stepping, and indexes five original historical evidence records without promoting scientific acceptance. The published report URL is unchanged.
+
+The [historical engineering evidence ownership ledger](migrations/engineering-evidence-ownership-2026-12-01.json) associates 140 previously unassigned original evidence assets with eleven distinct archive-only case scopes, and explicitly classifies one CI process record as non-benchmark. Original published paths, raw verdicts and bytes remain unchanged; a separate real CPU checkpoint/restart software replay is recorded without scientific promotion.

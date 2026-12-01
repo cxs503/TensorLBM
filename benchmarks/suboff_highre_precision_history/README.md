@@ -1,0 +1,23 @@
+# SUBOFF high-Re viscosity/precision and runtime path historical gates
+
+High-Re collision viscosity weight precision and mixed FP32/FP64 runtime gates at registered Reynolds numbers. Keep native float32 rejection and corrected/mixed precision admission distinct. A viscosity, allocation or throughput gate is not a resistance accuracy result.
+
+**Current acceptance: not evaluated.** This is historical discovery, not a new validation.
+
+Current related source paths are present in this checkout; they are **not** asserted to be the exact source of every historical run. External/raw run or checkpoint retrieval is not verified. The original record is the authority for its own conditions, thresholds, units, observations and status. Missing status fields are left undeclared.
+
+Related registry IDs (not aliases): `benchmarks/pending/suboff_highre_resistance`, `campaign:collision_viscosity_precision_history`.
+
+| Original record | Registry role | Recorded status | Recorded physical validation |
+| --- | --- | --- | --- |
+| [natural-kbc-tensor-tau-compile-r1.json](../../docs/evidence/natural-kbc-tensor-tau-compile-r1.json) | results | kernel_and_full_step_gates_passed_longtime_pending | false |
+| [suboff-physical-re-collision-viscosity-exact-weights-admitted-r1.json](../../docs/evidence/suboff-physical-re-collision-viscosity-exact-weights-admitted-r1.json) | results | mixed_precision_physical_re_exact_weights_admitted | false |
+| [suboff-re1m-collision-viscosity-precision-gate-r1.json](../../docs/evidence/suboff-re1m-collision-viscosity-precision-gate-r1.json) | results | float32_storage_compute_rejected_mixed_fp64_compute_admitted | false |
+| [suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json](../../docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json) | results | runtime_path_admitted | false |
+| [suboff-re2m-collision-viscosity-mixed-admitted-r1.json](../../docs/evidence/suboff-re2m-collision-viscosity-mixed-admitted-r1.json) | results | mixed_precision_re2m_schedule_admitted | false |
+| [suboff-re4m-collision-viscosity-exact-weights-admitted-r1.json](../../docs/evidence/suboff-re4m-collision-viscosity-exact-weights-admitted-r1.json) | results | mixed_precision_re4m_exact_weights_admitted | false |
+| [suboff-re4m-collision-viscosity-mixed-rejected-r1.json](../../docs/evidence/suboff-re4m-collision-viscosity-mixed-rejected-r1.json) | results | superseded_legacy_float32_weight_precision_rejected | false |
+| [suboff-re8m-collision-viscosity-exact-weights-admitted-r1.json](../../docs/evidence/suboff-re8m-collision-viscosity-exact-weights-admitted-r1.json) | results | mixed_precision_re8m_exact_weights_admitted | false |
+| [suboff-v37-native-float32-re1m-rejected-r1.json](../../docs/evidence/suboff-v37-native-float32-re1m-rejected-r1.json) | results | numerically_healthy_physical_reynolds_rejected | false |
+
+Original blob and SHA-256: [migration/ownership ledger](../../docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json).

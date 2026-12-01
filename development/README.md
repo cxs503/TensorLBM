@@ -11,3 +11,4 @@ inputs and links to any maintained benchmark they support.
 - [Target repository layout](../docs/architecture/target_repository_layout.md)
 - [Old-to-new path manifest](../docs/architecture/migration_manifest.csv)
 - [Octree sphere diagnostic archive](verification/octree-sphere-diagnostics/README.md)
+- [Historical engineering evidence discovery](verification/engineering_evidence_history/README.md)

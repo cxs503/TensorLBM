@@ -58,3 +58,5 @@ See the
 [test/benchmark map](../docs/architecture/test_and_benchmark_map.md),
 [layout policy](../docs/architecture/repository_layout.md) and
 [migration candidates](../docs/architecture/migration_manifest.csv).
+
+The [historical engineering evidence index](../development/verification/engineering_evidence_history/README.md) organizes the original published cylinder, sphere, flat-plate, channel, collision, SUBOFF and checkpoint receipts into distinct historical campaign scopes. Their current acceptance remains unevaluated.
