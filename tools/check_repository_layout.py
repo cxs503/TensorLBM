@@ -46,6 +46,8 @@ RETIRED_ROOT_DIRECTORIES = {
     "tmp",
 }
 RETIRED_FILES = {
+    "scripts/run_lbm_von_neumann_stability_campaign.py",
+    "scripts/summarize_lbm_von_neumann_campaign.py",
     "scripts/run_gap_diff_boundary_grad.py",
     "scripts/plot_ci_gate_evidence.py",
     "scripts/verify_lbm_analytic_convergence.py",

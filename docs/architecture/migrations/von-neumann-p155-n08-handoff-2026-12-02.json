@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "base_main": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+  "base_main_tree": "9ae9baa9fdbf11dc7c2254934adb1306ab1bf1a4",
+  "dependent_draft_head": "6c54a74527f2aca25ba45d4e9b23dcbeaada4fb5",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts": {
+    "main": 541,
+    "parent": 485,
+    "candidate": 483
+  },
+  "entries": [
+    {
+      "old_path": "scripts/run_lbm_von_neumann_stability_campaign.py",
+      "new_path": "development/verification/von_neumann_p155_n08/run_lbm_von_neumann_stability_campaign.py",
+      "mode": "100644",
+      "original_git_blob": "579eb90ead3b1f0b1a1c6653165b4261aa725245",
+      "original_sha256": "763dba088bfa3126a9037e8e2858db2942475af548565ce288b96cef9a359823",
+      "candidate_sha256": "4a4bac03ae3a5656bb85997ce29298ecf1aee21aa42bd6da5f298a3dbcf0c9b8",
+      "original_size_bytes": 16114,
+      "candidate_size_bytes": 16152,
+      "change": "Invocation path in module documentation only"
+    },
+    {
+      "old_path": "scripts/summarize_lbm_von_neumann_campaign.py",
+      "new_path": "development/verification/von_neumann_p155_n08/summarize_lbm_von_neumann_campaign.py",
+      "mode": "100644",
+      "original_git_blob": "e8fe6b27814bc65fb742bd8a746c400bfb416f9d",
+      "original_sha256": "778992c9b49fd186366ad614147d00badba30e58b64463e2afce66922a275794",
+      "candidate_sha256": "c8b73dfcee9375b764c46f276a2240a78fa4f98d8ea83a4b6df53f7912577190",
+      "original_size_bytes": 1613,
+      "candidate_size_bytes": 1651,
+      "change": "Invocation path in module documentation only"
+    }
+  ],
+  "active_consumers": [
+    "docs/lbm_von_neumann_stability_r1.md",
+    "tests/test_lbm_von_neumann_stability.py",
+    "benchmarks/case_pool/von_neumann_p155_n08/benchmark_case.json"
+  ],
+  "historical_input_gap": {
+    "paths": [
+      "artifacts/lbm_von_neumann_p155_n08/results.json",
+      "artifacts/lbm_von_neumann_p155_n08/results_supplement.json",
+      "artifacts/lbm_von_neumann_p155_n08/summary.json",
+      "artifacts/lbm_von_neumann_p155_n08/fig1_dispersion.png",
+      "artifacts/lbm_von_neumann_p155_n08/fig2_stability_map.png",
+      "artifacts/lbm_von_neumann_p155_n08/fig3_c1_parity.png",
+      "artifacts/lbm_von_neumann_p155_n08/fig4_viscosity.png",
+      "artifacts/lbm_von_neumann_p155_n08/fig5_bgk_vs_mrt.png"
+    ],
+    "scope": "Absent from the baseline Git tree and reachable local history. The report retains historical numbers. The quick run is a new compatibility receipt."
+  },
+  "replay": {
+    "runtime": "x86_64 / Python 3.12.14 / Torch 2.15.0+cpu / 1 thread",
+    "commands": [
+      "PYTHONPATH=src python development/verification/von_neumann_p155_n08/run_lbm_von_neumann_stability_campaign.py --quick --out <scratch>",
+      "PYTHONPATH=src python development/verification/von_neumann_p155_n08/run_lbm_von_neumann_stability_campaign.py --supplement-only --out <scratch>",
+      "PYTHONPATH=src python development/verification/von_neumann_p155_n08/summarize_lbm_von_neumann_campaign.py --results <scratch>/results.json"
+    ],
+    "old_and_new_command_exit_codes": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "receipt": {
+      "path": "development/verification/von_neumann_p155_n08/quick-path-replay.json.gz",
+      "sha256": "0ff8d04f308fcd76d75291440d2611a62fa489420274e16c55eb88fdb3c64a7d",
+      "size_bytes": 82498
+    },
+    "diagnostic_json": {
+      "results.json": {
+        "original_sha256": "52b36dc869971077f0b0dc422f4c648879d62b641d01834ec62043f592a54220",
+        "candidate_sha256": "a5084bf3cfa9e3afc92d7c32dc2ac6beb974468dfb2620080bc3d1de156d7d48"
+      },
+      "results_supplement.json": {
+        "original_sha256": "74d6146279151ca2c6d0f3536047b5849b14f65dda45b513dcc38ab354a21692",
+        "candidate_sha256": "74d6146279151ca2c6d0f3536047b5849b14f65dda45b513dcc38ab354a21692"
+      },
+      "summary.json": {
+        "original_sha256": "555ebcb60f7620ce6288fa879e79b48a8292f4f7691bfacb6de6d6c0a387796f",
+        "candidate_sha256": "4c7c56d832c6342b87803522edfd03e396722f0345b09bfa4fc01315e7e0c52d"
+      }
+    },
+    "identical_rendered_figures": {
+      "fig1_dispersion.png": {
+        "sha256": "83b93e9e75f0c45a06d8933fd65f74edda5de0b8e3c3a916b225aae8b6418ec9",
+        "size_bytes": 128470
+      },
+      "fig2_stability_map.png": {
+        "sha256": "4f42b0575221aed0ab3e418a760601bfc60ed44747ac8476ae95b1df419a5ee7",
+        "size_bytes": 123820
+      },
+      "fig3_c1_parity.png": {
+        "sha256": "53a82b419ad13b870d85baaafaf6dd12a6a4f2f11e687f968f9734e3455a5c78",
+        "size_bytes": 97305
+      },
+      "fig4_viscosity.png": {
+        "sha256": "efa296971a10a171a1e83a9ae2462840170c221a3a99f7fd78d3e384ecd2e4dc",
+        "size_bytes": 159801
+      },
+      "fig5_bgk_vs_mrt.png": {
+        "sha256": "cf270101f1b6f1cd5f98e7bfec6e3bc4a4b15b223b34ce3a53d5d00a5d7a0f05",
+        "size_bytes": 82242
+      }
+    },
+    "difference": "results.json and summary.json differ only in their root wall_seconds field. Supplement and five PNGs are byte-identical. PNGs can be regenerated by the documented CLI.",
+    "criteria_pass": {
+      "C1": false,
+      "C2": true,
+      "C3": true,
+      "C4": true,
+      "C5": true
+    },
+    "c1_quick": {
+      "passed_points": 10,
+      "counted_points": 10,
+      "required_points": 24
+    },
+    "supplement": {
+      "criterion": "C1-supplement",
+      "n_points": 6,
+      "n_passed_5pct": 4,
+      "max_rel_err": 9.744248809104371e-11
+    },
+    "scientific_acceptance": "unevaluated for full scope. Quick C1 falls short of the minimum sample count. Full campaign and historical raw reproduction were not run."
+  },
+  "retained_roots": {
+    "xval": "Retain campaigns with missing raw inputs, unresolved runtime parity or established baseline test failures.",
+    "scripts": "Other runtime and published compatibility paths remain.",
+    "models": "Retain published checkpoint retrieval and original-data runtime paths until verified."
+  }
+}

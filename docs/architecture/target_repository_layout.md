@@ -319,3 +319,8 @@ The [boundary-gradient driver ledger](migrations/diff-boundary-driver-handoff-20
 places the historical runner with its report tools. Two CPU quick runs confirm
 CLI and numerical output parity. The cylinder benchmark deviations are preserved
 in the compatibility receipt, and the original board snapshot stays intact.
+
+The [P155-N08 stability handoff](migrations/von-neumann-p155-n08-handoff-2026-12-02.json)
+archives the historical runner and aggregator together. The published report
+keeps its URL and historical tables. The registered CPU compatibility replay
+retains the reduced-sample C1 verdict independently of the full campaign.

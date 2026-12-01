@@ -3,7 +3,7 @@
 campaign ``results.json`` - no physics is recomputed, so the summary is a pure
 function of the recorded results (audit chain: results -> summary).
 
-    python scripts/summarize_lbm_von_neumann_campaign.py \
+    python development/verification/von_neumann_p155_n08/summarize_lbm_von_neumann_campaign.py \
         --results artifacts/lbm_von_neumann_p155_n08/results.json
 """
 
