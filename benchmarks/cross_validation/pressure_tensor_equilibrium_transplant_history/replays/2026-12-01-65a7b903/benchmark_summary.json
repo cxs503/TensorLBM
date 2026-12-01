@@ -1,0 +1,7 @@
+{
+  "rows": 5,
+  "passed": 2,
+  "verdict": "FAIL",
+  "worst_laplace_pct": 2.044,
+  "worst_sigma_pct": 6.529
+}

@@ -1039,6 +1039,79 @@ class BenchmarkRegistryTests(unittest.TestCase):
             )
         )
 
+    def test_retained_root_replay_distinguishes_measured_scopes_and_original_gap(self):
+        import gzip
+
+        ledger_path = "docs/architecture/migrations/retained-roots-real-replay-2026-12-01.json"
+        ledger = json.loads((ROOT / ledger_path).read_text())
+        pte, model = ledger["pressure_tensor"], ledger["suboff_checkpoint"]
+        self.assertEqual(
+            ledger["top_level_directories_before"], ledger["top_level_directories_after"]
+        )
+        self.assertEqual(ledger["retired_top_level_directories"], [])
+        # Freeze the actual receipt artifacts, not the live numerical source.
+        # The original source fingerprints refer to the immutable replay commit.
+        for row in pte["fresh_assets"] + model["fresh_assets"]:
+            data = (ROOT / row["path"]).read_bytes()
+            self.assertEqual(len(data), row["size_bytes"], row["path"])
+            self.assertEqual(hashlib.sha256(data).hexdigest(), row["sha256"], row["path"])
+        for row in pte["raw_output_preservation"]:
+            data = gzip.decompress((ROOT / row["raw_gzip_path"]).read_bytes())
+            self.assertEqual(hashlib.sha256(data).hexdigest(), row["uncompressed_original_sha256"])
+            self.assertEqual(len(data), row["uncompressed_size_bytes"])
+        records = self.registry("--case", pte["case_id"])
+        self.assertEqual(len(records), 1)
+        rec = records[0]
+        variant = rec["variants"][0]
+        self.assertEqual(rec["current_acceptance"], "not_evaluated")
+        self.assertEqual(variant["results"], [])
+        self.assertEqual(rec["cross_validation"]["evidence_state"], "historical_incomplete")
+        self.assertFalse(
+            subprocess.check_output(
+                ["git", "ls-files", "--", pte["historical_original_result_missing"]], cwd=ROOT
+            )
+        )
+        self.assertTrue({a["path"] for a in pte["fresh_assets"]} <= set(variant["evidence"]))
+        frozen = json.loads(
+            (
+                ROOT
+                / next(
+                    a["path"]
+                    for a in pte["fresh_assets"]
+                    if a["path"].endswith("frozen-result.json")
+                )
+            ).read_text()
+        )
+        self.assertEqual(frozen["declared_frozen_scope"], pte["frozen_scope"])
+        self.assertTrue(pte["frozen_scope"]["original_preregistered_G1_G2_G3_pass"])
+        self.assertFalse(pte["frozen_scope"]["G2b_resolved_sigma_lt3pct_target"])
+        self.assertNotIn("laplace_rel_error_max", frozen["predeclared"]["predeclared_thresholds"])
+        self.assertEqual(pte["full_driver_exit_code"], 1)
+        self.assertFalse(pte["full_driver_result_written"])
+        self.assertEqual(pte["coupled_runner_exit_code"], 0)
+        self.assertEqual(pte["coupled_scientific_verdict"], "FAIL")
+        self.assertEqual(pte["coupled_nonfinite_radii"], [10.0, 12.0, 24.0])
+        self.assertEqual(pte["coupled_completed_radii"], 1)
+        self.assertEqual(pte["coupled_table_rows_passing"], 2)
+        self.assertEqual(pte["archived_audit_comparison"]["matched_rows"], 13)
+        self.assertFalse(pte["archived_audit_comparison"]["is_original_full_raw_result"])
+        checkpoint = json.loads((ROOT / model["strict_load_receipt"]).read_text())
+        original_checkpoint = next(
+            row
+            for row in model["unchanged_source_and_checkpoint_assets"]
+            if row["path"] == "models/suboff_v0.3.pt"
+        )
+        self.assertEqual(checkpoint["sha256"], original_checkpoint["sha256"])
+        self.assertEqual(checkpoint["size_bytes"], original_checkpoint["size_bytes"])
+        self.assertEqual(checkpoint["base_commit"], ledger["base_main"])
+        for side in ("encoder", "decoder"):
+            self.assertTrue(checkpoint[side]["all_finite"])
+            self.assertEqual(checkpoint[side]["missing_keys"], [])
+            self.assertEqual(checkpoint[side]["unexpected_keys"], [])
+        self.assertEqual(checkpoint["inference"], "not_run_no_original_input")
+        self.assertEqual(model["external_versioned_download"], "not_verified")
+        self.assertEqual(model["actual_inference"], "not_run_no_original_input")
+
 
 if __name__ == "__main__":
     unittest.main()

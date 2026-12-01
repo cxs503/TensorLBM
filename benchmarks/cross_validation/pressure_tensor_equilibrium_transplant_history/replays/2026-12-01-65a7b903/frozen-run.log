@@ -1,0 +1,12 @@
+{
+  "G1_closure_identity": true,
+  "G2_resolved_sigma_lt15pct": true,
+  "G2b_resolved_sigma_lt3pct_target": false,
+  "G3_order_parameter": true,
+  "G4_droplet_lt15pct_diagnostic": true,
+  "force_control_error_pct": -99.99997341703855,
+  "original_preregistered_G1_G2_G3_pass": true,
+  "underresolved_xi1_error_pct": -19.555970510752747,
+  "worst_droplet_sigma_error_pct": 6.76735913028531,
+  "worst_resolved_flat_sigma_error_pct": 6.089506891217726
+}

@@ -1,0 +1,6 @@
+case,quantity,ref,got,err_pct,tolerance_pct,verdict,note
+coupled droplet R=10,dp/(sigma/R),1.0,,,15.0,FAIL,non-finite run (honest FAIL)
+coupled droplet R=12,dp/(sigma/R),1.0,,,15.0,FAIL,non-finite run (honest FAIL)
+coupled droplet R=16 xi=2,dp_mean/(sigma/R),1.0,0.979557,-2.044,15.0,PASS,
+coupled droplet R=16 xi=2,sigma(int(P_rr-P_tt)dr),0.133333,0.124629,-6.529,15.0,PASS,
+coupled droplet R=24,dp/(sigma/R),1.0,,,15.0,FAIL,non-finite run (honest FAIL)

@@ -1,0 +1,26 @@
+"""Load the exact published checkpoint and match the supported architecture, no input inference."""
+import hashlib
+import json
+import platform
+import subprocess
+import sys
+from pathlib import Path
+import torch
+from tensorlbm.ai.suboff_utils import build_suboff_model
+
+p = Path("models/suboff_v0.3.pt")
+data = p.read_bytes()
+ckpt = torch.load(p, map_location="cpu", weights_only=True)
+encoder, decoder = build_suboff_model("cpu")
+res = {"base_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+       "path": str(p), "sha256": hashlib.sha256(data).hexdigest(), "size_bytes": len(data),
+       "keys": sorted(ckpt), "n_iter": int(ckpt["n_iter"]), "torch": torch.__version__,
+       "python": sys.version.split()[0], "architecture": platform.machine(), "device": "cpu",
+       "weights_only": True, "inference": "not_run_no_original_input"}
+for name, model in (("encoder", encoder), ("decoder", decoder)):
+    state = ckpt[name]
+    loaded = model.load_state_dict(state, strict=True)
+    res[name] = {"tensor_keys": len(state), "tensor_elements": sum(v.numel() for v in state.values()),
+                 "all_finite": all(torch.isfinite(v).all().item() for v in state.values()),
+                 "missing_keys": list(loaded.missing_keys), "unexpected_keys": list(loaded.unexpected_keys)}
+print(json.dumps(res, indent=2, sort_keys=True))

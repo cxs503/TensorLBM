@@ -1,0 +1,52 @@
+"""Replay the historical frozen-interface stages of the unmodified runner.
+The full evolved driver fails because the earlier preregistration omits a coupled criterion.
+Never substitute this scoped replay for that full driver or for the missing historical raw output.
+"""
+from pathlib import Path
+import hashlib
+import importlib.util
+import json
+import sys
+import time
+
+runner = Path(sys.argv[1]).resolve()
+out = Path(sys.argv[2])
+spec = importlib.util.spec_from_file_location("historical_pte_runner", runner)
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+th = m.PREDECL["predeclared_thresholds"]
+t0 = time.monotonic()
+run = {
+    "scope": "Frozen-field original preregistered stages only; excludes coupled follow-up.",
+    "runner_sha256": hashlib.sha256(runner.read_bytes()).hexdigest(),
+    "predeclared": m.PREDECL,
+    "provenance": m.stage_provenance(),
+    "oss_flat": m.stage_oss_flat([1.0, 1.5, 2.0, 3.0, 4.0]),
+    "oss_droplet": m.stage_oss_droplet([2.0, 3.0], [10.0, 12.0, 16.0, 24.0]),
+    "order_param_closure": m.stage_order_param_closure(),
+    "step_series": m.stage_step_series(),
+    "tau_sweep": m.stage_tau_sweep([0.6, 0.8, 1.0, 1.5]),
+    "A_sweep": m.stage_A_sweep([0.05, 0.1, 0.2]),
+    "tl_force_arm": m.stage_tl_force_arm(),
+}
+flat = run["oss_flat"]
+resolved = [r for r in flat if r["xi_target"] >= 2.0]
+c = run["order_param_closure"]
+g1 = all(r["closure_residual"] < th["closure_residual_max"] for r in flat)
+g2 = all(abs(r["rel_error"]) < th["sigma_rel_error_max"] for r in resolved)
+g3 = all(c[k] < th["order_param_closure_max"] for k in ("sum_g_minus_phi", "sum_g_cx_minus_phi_ux", "sum_g_cy_minus_phi_uy"))
+g2b = all(abs(r["rel_error"]) < th["sigma_rel_error_target"] for r in resolved)
+g4 = all(abs(r["rel_error"]) < th["sigma_rel_error_max"] for r in run["oss_droplet"])
+run["declared_frozen_scope"] = {
+    "G1_closure_identity": g1, "G2_resolved_sigma_lt15pct": g2,
+    "G2b_resolved_sigma_lt3pct_target": g2b, "G3_order_parameter": g3,
+    "G4_droplet_lt15pct_diagnostic": g4,
+    "original_preregistered_G1_G2_G3_pass": g1 and g2 and g3,
+    "worst_resolved_flat_sigma_error_pct": max(abs(r["rel_error"]) for r in resolved) * 100,
+    "worst_droplet_sigma_error_pct": max(abs(r["rel_error"]) for r in run["oss_droplet"]) * 100,
+    "underresolved_xi1_error_pct": 100 * next(r["rel_error"] for r in flat if r["xi_target"] == 1),
+    "force_control_error_pct": run["tl_force_arm"]["rel_error_from_populations"] * 100,
+}
+run["wall_seconds"] = time.monotonic() - t0
+out.write_text(json.dumps(run, sort_keys=True, indent=2, allow_nan=False) + "\n")
+print(json.dumps(run["declared_frozen_scope"], indent=2, sort_keys=True))

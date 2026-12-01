@@ -1,5 +1,5 @@
 {
-  "scope": "Historical m18195 pressure-tensor equilibrium transplant (frozen-field equilibrium closure and distinct follow-up), not the case-pool evolving droplet runner. The independent m18313 audit extracted numbers and withheld L3/L4. Original measured JSON and vendor provenance manifest absent from current main and the surviving mission branch. Audits and published figures are not original raw results. No new validation.",
+  "scope": "Historical m18195 pressure-tensor equilibrium transplant (frozen-field equilibrium closure and distinct follow-up), not the case-pool evolving droplet runner. The independent m18313 audit extracted numbers and withheld L3/L4. Original measured JSON and vendor provenance manifest absent from current main and the surviving mission branch. Audits and published figures are not original raw results. New scoped CPU replay is linked separately in evidence; the original raw results remain missing and the overall case is not accepted.",
   "criteria": {
     "protocol": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/predeclared.json",
     "historical_thresholds": {
@@ -11,7 +11,15 @@
       "verdict_rule": "G1 closure + G2 sigma(<15%) + G3 order-parameter closure must pass for the transplant to be accepted as OSS-consistent; G2 is evaluated on the resolved-interface subset xi >= 2 (xi = 1 is recorded as an under-resolution failure mode, not as a pass)",
       "note": "Thresholds follow the owner precision standard (15% unacceptable above) and machine-precision algebra (1e-12); they were fixed before the sweep. No threshold was relaxed after seeing results."
     },
-    "historical_audit": "m18313: L2 confirmed, L3/L4 withheld; not current acceptance"
+    "historical_audit": "m18313: L2 confirmed, L3/L4 withheld; not current acceptance",
+    "fresh_replay": {
+      "receipt": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/README.md",
+      "source_commit": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+      "original_frozen_G1_G2_G3": "pass",
+      "coupled_standalone_15pct": "fail",
+      "full_evolved_driver": "blocked_missing_preregistered_laplace_rel_error_max",
+      "overall_acceptance": "not_evaluated"
+    }
   },
   "source": [
     "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/derive_oss_pressure_tensor.py",
@@ -59,7 +67,21 @@
     "docs/figures/xval_pte_convergence.png",
     "docs/figures/xval_pte_fields.png",
     "docs/figures/xval_pte_coupled_laplace.png",
-    "docs/architecture/migrations/xval-incomplete-archive-discovery-2026-12-01.json"
+    "docs/architecture/migrations/xval-incomplete-archive-discovery-2026-12-01.json",
+    "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/README.md",
+    "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/benchmark_summary.json",
+    "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/benchmark_table.csv",
+    "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/coupled-run.log",
+    "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/coupled_laplace.json",
+    "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/environment.json",
+    "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/frozen-collector.py.txt",
+    "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/frozen-result.json",
+    "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/frozen-run.log",
+    "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/full-driver-failure.log",
+    "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/pressure-tensor-tests.log",
+    "docs/architecture/migrations/retained-roots-real-replay-2026-12-01.json",
+    "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/benchmark_table.csv.gz",
+    "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/pressure-tensor-tests.log.gz"
   ],
   "historical_evidence_gap": {
     "reason": "Raw measured JSON is unavailable; published report, audit number extract, figures and cited upstream sources are preserved but cannot replace it. Historical source ref caa9059520b37caf4532d652148400a40161c02f returned GitHub 404.",
