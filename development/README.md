@@ -12,3 +12,6 @@ inputs and links to any maintained benchmark they support.
 - [Old-to-new path manifest](../docs/architecture/migration_manifest.csv)
 - [Octree sphere diagnostic archive](verification/octree-sphere-diagnostics/README.md)
 - [Historical engineering evidence discovery](verification/engineering_evidence_history/README.md)
+- [Thermal D12 repair and diagnostics](verification/thermal-d12-repair/README.md)
+- [Historical propeller geometry diagnostic](verification/propeller-geometry-diagnostic/README.md)
+- [Original vortex identification verification driver](verification/vortex-identification-history/README.md)

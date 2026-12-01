@@ -315,7 +315,7 @@ frozen = torch.where(self.l1_solid_q, before, streamed)   # ← 第二次 freeze
 
 ### 诊断脚本族（`scripts/diag_*.py`，本轮使用/关联）
 
-> **目录治理补注（2026-12-01）**：下列为历史脚本名。16 个已核验兼容性的诊断脚本原始字节保留于 [诊断归档](../development/verification/octree-sphere-diagnostics/README.md)，4 个未充分验证的脚本保留原路径。原始观测与失败记录可在 [历史基准索引](../benchmarks/octree_sphere_drag_history/README.md) 检索；本次未复跑阻力科学验收。
+> **目录治理补注（2026-12-01）**：下列为历史脚本名。先前 16 个与本轮另 1 个已核验兼容性的诊断脚本原始字节保留于 [诊断归档](../development/verification/octree-sphere-diagnostics/README.md)，3 个未充分验证的脚本保留原路径。原始观测与失败记录可在 [历史基准索引](../benchmarks/octree_sphere_drag_history/README.md) 检索；本次未复跑阻力科学验收。
 
 `diag_bfl_tau_chain.py`、`diag_momentum_audit.py`、`diag_octree_freeze.py`、`diag_octree_step.py`、
 `diag_shell_rings.py`、`diag_rn_d2_area.py`（面积）、`diag_r6_r8_geometry*.py`（几何）、

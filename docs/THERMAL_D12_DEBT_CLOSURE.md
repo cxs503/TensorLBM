@@ -1,8 +1,8 @@
 # 热对流验证欠账结清：AUDIT-RUNTEST-6 发现 D12 的根因、修复与复验
 
 `锚点=NEW: 审计 D12 热对流（RB/DHC）真测试失败无总账锚点` · 仓库 TensorLBM · 任务 m16100 · 2026-11-12
-证据分级：本节所有数字来自 `artifacts/thermal_rb_debt/*.json`（脚本 `scripts/diag_rb_spinup.py`、
-`scripts/diag_dhc_spinup.py`、`scripts/diag_thermal_invariance.py` 生成），零手抄。
+证据分级：本节所有数字来自 `artifacts/thermal_rb_debt/*.json`（脚本 `development/verification/thermal-d12-repair/diag_rb_spinup.py`、
+`development/verification/thermal-d12-repair/diag_dhc_spinup.py`、`scripts/diag_thermal_invariance.py` 生成），零手抄。
 
 ---
 
@@ -49,8 +49,8 @@ DHC Ra=1e4 (nx=48) → **Nu = 2.086**（de Vahl Davis 2.243，−7.0%，门 10%�
 2. **分裂问题**：把「Nu 对参考值偏差」与「同一 Ra 下 Nu 随 ΔT 变」分开看——前者可能是瞬态取样、
    后者是真缺陷。对后者做量纲分析：`Ra = g·β·ΔT·L³/(ν·α)`，代码却用 `g_beta = Ra·ν·α/H³`，
    于是 `Ra_eff = g_beta·ΔT·H³/(ν·α) = Ra·ΔT`。**可直接用一次 1 步跑动机器判定**（新增 `ra_effective` 字段）。
-3. **自启动（spin-up）标定**：`scripts/diag_rb_spinup.py` 40000 步、每 4000 步记 Nu/u_max/能量失衡；
-   `scripts/diag_dhc_spinup.py` 40000 步、每 4000 步记 Nu/resid。用它们定判据的采样点（见 §3）。
+3. **自启动（spin-up）标定**：`development/verification/thermal-d12-repair/diag_rb_spinup.py` 40000 步、每 4000 步记 Nu/u_max/能量失衡；
+   `development/verification/thermal-d12-repair/diag_dhc_spinup.py` 40000 步、每 4000 步记 Nu/resid。用它们定判据的采样点（见 §3）。
 4. **修复**（最小改动，两处）：
    - `src/tensorlbm/thermal.py::thermal_params` 增加 `dT` 形参（缺省 1.0，向后兼容），
      `g_beta = ra*nu*alpha/(dT*H**3)`；`dT ≤ 0 → ValueError`。`simulate_natural_convection` 把
@@ -154,3 +154,4 @@ PYTHONPATH=src pytest tests/test_thermal_verification_p96w2n04.py -m "not slow" 
 # 收敛层：RB/DHC 稳态 Nu + 维度一致性
 PYTHONPATH=src pytest tests/test_thermal_verification_p96w2n04.py -m slow -q
 ```
+> **目录治理补注（2026-12-01）**：两份历史修补脚本与两个 spin-up 诊断已归档，见 [D12 修补与诊断归档](../development/verification/thermal-d12-repair/README.md)。本次仅验证实际短程运行的路径兼容性；原始长程 JSON 和图片未在 Git 树中找到，未重造。完整诊断/绘图脚本保留原路径，历史报告不作为本次科学验收。

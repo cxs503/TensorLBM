@@ -59,7 +59,7 @@ u_θ(r) = (Γ / 2π r) · (1 − exp(−r²/r_c²)) ,   u_r = u_z = 0
    与解析半径比。
 5. **收敛阶**：相邻两套网格误差比 `p = log₂(e(h)/e(h/2))`，与 `O(h²)` 参考线（中心差分）比对。
 6. **工具链**：`torch 2.7.1`（CPU）、`numpy`、`matplotlib`（Agg）、`pytest`（`tests/test_vortex_identification_analytic.py`，10 项）；
-   一键复算脚本 `scripts/verify_vortex_identification.py` → `artifacts/vortex_identification_verification/{table.json,fig1_q_field_profiles.png,fig2_convergence.png}`。
+   一键复算脚本 `benchmarks/vortex_identification_analytic/verify_vortex_identification.py` → `artifacts/vortex_identification_verification/{table.json,fig1_q_field_profiles.png,fig2_convergence.png}`。
    全部为轻量算例（最大 512²）——本机 load15 ≈ 124（>100），故只做轻量验证活，未起重算力作业。
 
 ## ③ 计算结果（程序化注入，零手抄）
@@ -147,7 +147,7 @@ u_θ(r) = (Γ / 2π r) · (1 − exp(−r²/r_c²)) ,   u_r = u_z = 0
 ## 复算方式
 
 ```bash
-PYTHONPATH=src python3 scripts/verify_vortex_identification.py   # 表格 + 两张图
+PYTHONPATH=src python3 benchmarks/vortex_identification_analytic/verify_vortex_identification.py   # 表格 + 两张图
 PYTHONPATH=src python3 -m pytest tests/test_vortex_identification_analytic.py -q  # 10 项验收
 ```
 
@@ -160,3 +160,4 @@ PYTHONPATH=src python3 -m pytest tests/test_vortex_identification_analytic.py -q
 - Jeong, J., & Hussain, F. (1995). On the identification of a vortex. *J. Fluid Mech.* 285, 69–94.
 - Liu, C., Wang, Y., Yang, Y., & Duan, Z. (2016). New omega vortex identification method.
   *Sci. China Phys. Mech. Astron.* 59, 684711.
+> **Repository migration (2026-12-01):** [canonical analytic case, actual path-parity data and figures](../benchmarks/vortex_identification_analytic/README.md). Original numerical narrative unchanged; fresh migration data and original script fingerprints are separately recorded.
