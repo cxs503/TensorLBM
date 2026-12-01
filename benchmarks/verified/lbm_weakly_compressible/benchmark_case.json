@@ -13,15 +13,17 @@
       "c7_applicability_boundary": "NOT_SUPPORTED",
       "c8_honest_gate": "PASS"
     },
-    "current_scope": "Offline figure generation only; not a new solver replay."
+    "current_scope": "Offline figure generation and reassembly of the original raw campaign records. No new time-marching run."
   },
   "source": [
+    "benchmarks/verified/lbm_weakly_compressible/run.py",
     "src/tensorlbm/verification/weakly_compressible.py",
     "benchmarks/verified/lbm_weakly_compressible/plot_lbm_weakly_compressible.py"
   ],
   "config": [],
   "documentation": [
-    "docs/verification/lbm_weakly_compressible.md"
+    "docs/verification/lbm_weakly_compressible.md",
+    "benchmarks/verified/lbm_weakly_compressible/README.md"
   ],
   "reference_files": [
     "benchmarks/verified/lbm_weakly_compressible/gates.json"
@@ -51,7 +53,8 @@
     "benchmarks/verified/lbm_weakly_compressible/figures/fig2_cylinder_mach.png",
     "benchmarks/verified/lbm_weakly_compressible/figures/fig3_pressure_poisson.png",
     "benchmarks/verified/lbm_weakly_compressible/figures/fig4_profiles.png",
-    "docs/architecture/migrations/case-reporting-tools-handoff-2026-11-28.json"
+    "docs/architecture/migrations/case-reporting-tools-handoff-2026-11-28.json",
+    "docs/architecture/migrations/weakly-compressible-runner-handoff-2026-12-02.json"
   ],
   "references": [
     {

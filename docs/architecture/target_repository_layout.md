@@ -329,3 +329,8 @@ The [IN70-N01 DG case handoff](migrations/dg-in70-n01-case-handoff-2026-12-02.js
 places all three verification drivers with their registered benchmark. CPU
 replays preserve numerical output across paths and record the three tests that
 also failed on main. The published report keeps its URL and historical scope.
+
+The [weak-compressibility runner handoff](migrations/weakly-compressible-runner-handoff-2026-12-02.json)
+places the historical launcher beside its 15 original raw records. Offline
+reassembly preserves the numerical outputs and gate verdicts. The ledger also
+records the Gloo socket restriction that blocks the distributed XVAL replay.

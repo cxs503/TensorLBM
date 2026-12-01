@@ -2,23 +2,22 @@
 """Thin CLI for the weak-compressibility verification campaign (P102W3-N05).
 
 All the work lives in :mod:`tensorlbm.verification.weakly_compressible`; this
-wrapper only exists so the campaign can be launched the same way as the other
-verification campaigns in ``scripts/``.
+wrapper provides the case-local command used to reproduce the campaign.
 
 Examples
 --------
 Full campaign, one process per case (default 5 workers)::
 
-    python scripts/run_lbm_weakly_compressible_campaign.py --workers 8
+    python benchmarks/verified/lbm_weakly_compressible/run.py --workers 8
 
 Re-run only the channel sweeps (the cylinder raw records are reused)::
 
-    python scripts/run_lbm_weakly_compressible_campaign.py \
+    python benchmarks/verified/lbm_weakly_compressible/run.py \
         --only poiseuille,pressure_channel
 
 Serial (small) run for a quick end-to-end check::
 
-    python scripts/run_lbm_weakly_compressible_campaign.py serial --machs 0.05,0.1,0.2
+    python benchmarks/verified/lbm_weakly_compressible/run.py serial --machs 0.05,0.1,0.2
 """
 
 from __future__ import annotations
@@ -33,7 +32,7 @@ from pathlib import Path
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
