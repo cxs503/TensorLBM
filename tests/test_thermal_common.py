@@ -1207,27 +1207,35 @@ def test_trt_collision_conserves_temperature_and_relaxes_each_parity():
 
 
 @pytest.mark.parametrize("axis", ["x", "y", "z"])
-@pytest.mark.parametrize("resistance", [0., .25, 1., math.inf])
+@pytest.mark.parametrize("resistance", [0.0, 0.25, 1.0, math.inf])
 def test_plane_contact_transmission(axis, resistance):
     from tensorlbm.thermal_common import thermal_contact_plane_3d
 
-    g = torch.arange(7*3*4*5, dtype=torch.float64).reshape(7, 3, 4, 5)
-    updated, flux = thermal_contact_plane_3d(g, axis, 1, resistance, dt=.25, spacing=.5,
-                                             volumetric_heat_capacity=4.)
-    dim = 2-"xyz".index(axis)
-    pos = 1+2*"xyz".index(axis)
-    forward, backward = g[pos].select(dim, 1), g[pos+1].select(dim, 0)
-    expected = (forward-backward)/(1+resistance)
-    torch.testing.assert_close(flux, 8*expected)
+    g = torch.arange(7 * 3 * 4 * 5, dtype=torch.float64).reshape(7, 3, 4, 5)
+    updated, flux = thermal_contact_plane_3d(
+        g, axis, 1, resistance, dt=0.25, spacing=0.5, volumetric_heat_capacity=4.0
+    )
+    dim = 2 - "xyz".index(axis)
+    pos = 1 + 2 * "xyz".index(axis)
+    forward, backward = g[pos].select(dim, 1), g[pos + 1].select(dim, 0)
+    expected = (forward - backward) / (1 + resistance)
+    torch.testing.assert_close(flux, 8 * expected)
     target = g.clone()
-    target[pos].select(dim, 1).copy_(backward+expected)
-    target[pos+1].select(dim, 0).copy_(forward-expected)
+    target[pos].select(dim, 1).copy_(backward + expected)
+    target[pos + 1].select(dim, 0).copy_(forward - expected)
     torch.testing.assert_close(updated, target)
 
 
-@pytest.mark.parametrize("axis,face,resistance", [
-    ("bad", 1, 0.), ("x", 0, 0.), ("x", 2, 0.), ("x", 1, -1.), ("x", 1, math.nan),
-])
+@pytest.mark.parametrize(
+    "axis,face,resistance",
+    [
+        ("bad", 1, 0.0),
+        ("x", 0, 0.0),
+        ("x", 2, 0.0),
+        ("x", 1, -1.0),
+        ("x", 1, math.nan),
+    ],
+)
 def test_plane_contact_invalid_parameters(axis, face, resistance):
     from tensorlbm.thermal_common import thermal_contact_plane_3d
 
@@ -1235,127 +1243,180 @@ def test_plane_contact_invalid_parameters(axis, face, resistance):
         thermal_contact_plane_3d(torch.ones(7, 2, 2, 2), axis, face, resistance)
 
 
-@pytest.mark.parametrize("capacity_ratio", [1., 256/81])
+@pytest.mark.parametrize("capacity_ratio", [1.0, 256 / 81])
 def test_two_material_contact_decay(capacity_ratio, record_property):
-    from tensorlbm.thermal_common import thermal_contact_plane_3d, thermal_temperature_wall_pair_3d, thermal_link_fluxes_3d
+    from tensorlbm.thermal_common import (
+        thermal_contact_plane_3d,
+        thermal_link_fluxes_3d,
+        thermal_temperature_wall_pair_3d,
+    )
 
-    a, b = 1.5*math.pi, 4*math.pi/3
-    k = capacity_ratio*(a/b)**2
-    amplitude = a*math.cos(a/2)/(k*b*math.cos(b/2))
-    flux0 = -a*math.cos(a/2)
-    resistance = (math.sin(a/2)+amplitude*math.sin(b/2))/flux0
+    a, b = 1.5 * math.pi, 4 * math.pi / 3
+    k = capacity_ratio * (a / b) ** 2
+    amplitude = a * math.cos(a / 2) / (k * b * math.cos(b / 2))
+    flux0 = -a * math.cos(a / 2)
+    resistance = (math.sin(a / 2) + amplitude * math.sin(b / 2)) / flux0
     previous = None
     for n in (16, 32, 64):
-        dx = 1/n
-        dt = dx**2/8
-        x = (torch.arange(n, dtype=torch.float64)+.5)*dx
-        mode = torch.where(x < .5, torch.sin(a*x)*math.sin(a*dx/2)/(a*dx/2),
-                           -amplitude*torch.sin(b*(1-x))*math.sin(b*dx/2)/(b*dx/2))[None, None, :]
+        dx = 1 / n
+        dt = dx**2 / 8
+        x = (torch.arange(n, dtype=torch.float64) + 0.5) * dx
+        mode = torch.where(
+            x < 0.5,
+            torch.sin(a * x) * math.sin(a * dx / 2) / (a * dx / 2),
+            -amplitude * torch.sin(b * (1 - x)) * math.sin(b * dx / 2) / (b * dx / 2),
+        )[None, None, :]
         zero = torch.zeros_like(mode)
-        tau = torch.where(x < .5, torch.ones_like(x), .5+.5*k/capacity_ratio)
+        tau = torch.where(x < 0.5, torch.ones_like(x), 0.5 + 0.5 * k / capacity_ratio)
         g = thermal_equilibrium_3d(mode, zero, zero, zero)
         field = mode
-        capacity = torch.where(x < .5, torch.ones_like(x), capacity_ratio)
-        face_x = torch.arange(1, n, dtype=x.dtype)*dx
-        flux_profile = torch.where(face_x <= .5, -a*torch.cos(a*face_x),
-                                   -k*amplitude*b*torch.cos(b*(1-face_x)))
+        capacity = torch.where(x < 0.5, torch.ones_like(x), capacity_ratio)
+        face_x = torch.arange(1, n, dtype=x.dtype) * dx
+        flux_profile = torch.where(
+            face_x <= 0.5,
+            -a * torch.cos(a * face_x),
+            -k * amplitude * b * torch.cos(b * (1 - face_x)),
+        )
         all_face_heat = torch.zeros_like(face_x)
-        max_face_heat_error = max_cell_residual = max_contact_difference = 0.
-        heat = 0.
-        max_heat_error = max_residual = 0.
-        for step in range(n*n//8):
+        max_face_heat_error = max_cell_residual = max_contact_difference = 0.0
+        heat = 0.0
+        max_heat_error = max_residual = 0.0
+        for step in range(n * n // 8):
             post = thermal_collide_bgk_3d(g, field, zero, zero, zero, tau)
-            g, flux = thermal_contact_plane_3d(thermal_stream_3d(post), "x", n//2, resistance,
-                                                dt=dt, spacing=dx, volumetric_heat_capacity=(1., capacity_ratio))
+            g, flux = thermal_contact_plane_3d(
+                thermal_stream_3d(post),
+                "x",
+                n // 2,
+                resistance,
+                dt=dt,
+                spacing=dx,
+                volumetric_heat_capacity=(1.0, capacity_ratio),
+            )
             g, (west, east) = thermal_temperature_wall_pair_3d(
-                g, "x", (0., 0.), dt=dt, spacing=dx, volumetric_heat_capacity=(1., capacity_ratio))
+                g,
+                "x",
+                (0.0, 0.0),
+                dt=dt,
+                spacing=dx,
+                volumetric_heat_capacity=(1.0, capacity_ratio),
+            )
             updated = thermal_macroscopic_3d(g)
-            storage = dx*(updated-field)
-            fx, _, _ = thermal_link_fluxes_3d(post, streamed=g, spacing=dx, dt=dt,
-                                              volumetric_heat_capacity=capacity)
+            storage = dx * (updated - field)
+            fx, _, _ = thermal_link_fluxes_3d(
+                post, streamed=g, spacing=dx, dt=dt, volumetric_heat_capacity=capacity
+            )
             faces = torch.cat((west.unsqueeze(-1), fx, -east.unsqueeze(-1)), dim=-1)
-            cell_residual = capacity*storage + dt*faces.diff(dim=-1)
+            cell_residual = capacity * storage + dt * faces.diff(dim=-1)
             max_cell_residual = max(max_cell_residual, float(cell_residual.abs().max()))
-            max_contact_difference = max(max_contact_difference, abs(float(fx[..., n//2-1]-flux)))
-            all_face_heat += dt*fx.flatten()
-            residual = (storage[..., :n//2].sum()-dt*(west-flux),
-                        capacity_ratio*storage[..., n//2:].sum()-dt*(east+flux))
+            max_contact_difference = max(
+                max_contact_difference, abs(float(fx[..., n // 2 - 1] - flux))
+            )
+            all_face_heat += dt * fx.flatten()
+            residual = (
+                storage[..., : n // 2].sum() - dt * (west - flux),
+                capacity_ratio * storage[..., n // 2 :].sum() - dt * (east + flux),
+            )
             max_residual = max(max_residual, *(float(r.abs()) for r in residual))
             field = updated
-            heat += dt*float(flux)
-            time = (step+1)*dt
-            exact_heat = -flux0*math.expm1(-a*a*time)/(a*a)
-            exact_faces = -flux_profile*math.expm1(-a*a*time)/(a*a)
-            max_face_heat_error = max(max_face_heat_error, float((all_face_heat-exact_faces).abs().max()))
-            max_heat_error = max(max_heat_error, abs(heat-exact_heat))
-        temperature_error = float((field-math.exp(-a*a*time)*mode).abs().max())
-        for name, value in (("temperature_K", temperature_error), ("contact_heat_J_m2", max_heat_error),
-                            ("cell_balance_J_m2", max_cell_residual), ("all_face_heat_J_m2", max_face_heat_error),
-                            ("contact_flux_difference_W_m2", max_contact_difference), ("layer_balance_J_m2", max_residual)):
+            heat += dt * float(flux)
+            time = (step + 1) * dt
+            exact_heat = -flux0 * math.expm1(-a * a * time) / (a * a)
+            exact_faces = -flux_profile * math.expm1(-a * a * time) / (a * a)
+            max_face_heat_error = max(
+                max_face_heat_error, float((all_face_heat - exact_faces).abs().max())
+            )
+            max_heat_error = max(max_heat_error, abs(heat - exact_heat))
+        temperature_error = float((field - math.exp(-a * a * time) * mode).abs().max())
+        for name, value in (
+            ("temperature_K", temperature_error),
+            ("contact_heat_J_m2", max_heat_error),
+            ("cell_balance_J_m2", max_cell_residual),
+            ("all_face_heat_J_m2", max_face_heat_error),
+            ("contact_flux_difference_W_m2", max_contact_difference),
+            ("layer_balance_J_m2", max_residual),
+        ):
             record_property(f"n{n}_{name}", value)
         assert max(max_cell_residual, max_residual) < 1e-13 and max_contact_difference < 1e-12
         if previous:
-            assert temperature_error < previous[0]/3 and max_heat_error < previous[1]/3
-            assert max_face_heat_error < previous[2]/3
+            assert temperature_error < previous[0] / 3 and max_heat_error < previous[1] / 3
+            assert max_face_heat_error < previous[2] / 3
         previous = temperature_error, max_heat_error, max_face_heat_error
-    assert temperature_error < .001 and max_heat_error < .0001
+    assert temperature_error < 0.001 and max_heat_error < 0.0001
 
 
 @pytest.mark.parametrize("n", [16, 32, 64])
-@pytest.mark.parametrize("resistance", [0., 1e-18, .35, math.inf])
-@pytest.mark.parametrize("walls", [(2., -1.), (-1., 2.)])
-@pytest.mark.parametrize("capacity", [(2., 2.), (1., 4.), (4., 1.)])
+@pytest.mark.parametrize("resistance", [0.0, 1e-18, 0.35, math.inf])
+@pytest.mark.parametrize("walls", [(2.0, -1.0), (-1.0, 2.0)])
+@pytest.mark.parametrize("capacity", [(2.0, 2.0), (1.0, 4.0), (4.0, 1.0)])
 @pytest.mark.parametrize("wall_type", ["temperature", "mixed", "flux"])
-def test_stationary_offcenter_material_contact(n, resistance, walls, capacity, wall_type, record_property):
+def test_stationary_offcenter_material_contact(
+    n, resistance, walls, capacity, wall_type, record_property
+):
     from tensorlbm.thermal_common import (
-        thermal_contact_plane_3d, thermal_gradient_initialization_3d, thermal_temperature_wall_pair_3d,
-        thermal_mixed_wall_pair_3d, thermal_flux_wall_pair_3d,
+        thermal_contact_plane_3d,
+        thermal_flux_wall_pair_3d,
+        thermal_gradient_initialization_3d,
+        thermal_mixed_wall_pair_3d,
+        thermal_temperature_wall_pair_3d,
     )
 
-    dx = 1/n
-    cut = 3*n//8
-    interface = cut*dx
-    k_left, k_right = .5, 4.
-    dt = dx**2/16
-    x = (torch.arange(n, dtype=torch.float64)+.5)*dx
+    dx = 1 / n
+    cut = 3 * n // 8
+    interface = cut * dx
+    k_left, k_right = 0.5, 4.0
+    dt = dx**2 / 16
+    x = (torch.arange(n, dtype=torch.float64) + 0.5) * dx
     k = torch.where(x < interface, torch.full_like(x, k_left), k_right)
-    q = (walls[0]-walls[1])/(interface/k_left + resistance + (1-interface)/k_right)
-    field = torch.where(x < interface, walls[0]-q*x/k_left, walls[1]+q*(1-x)/k_right)[None, None, :]
+    q = (walls[0] - walls[1]) / (interface / k_left + resistance + (1 - interface) / k_right)
+    field = torch.where(x < interface, walls[0] - q * x / k_left, walls[1] + q * (1 - x) / k_right)[
+        None, None, :
+    ]
     zero = torch.zeros_like(field)
-    grad = torch.stack(((-q/k).reshape_as(field), zero, zero))
+    grad = torch.stack(((-q / k).reshape_as(field), zero, zero))
     local_capacity = torch.where(x < interface, torch.full_like(x, capacity[0]), capacity[1])
-    tau = .5+4*k*dt/(local_capacity*dx**2)
+    tau = 0.5 + 4 * k * dt / (local_capacity * dx**2)
     g = thermal_gradient_initialization_3d(field, zero, zero, zero, grad, tau_T=tau, spacing=dx)
     units = dict(dt=dt, spacing=dx, volumetric_heat_capacity=capacity)
-    expected_jump = walls[0]-walls[1] if math.isinf(resistance) else q*resistance
-    max_temperature = max_flux = max_jump = 0.
+    expected_jump = walls[0] - walls[1] if math.isinf(resistance) else q * resistance
+    max_temperature = max_flux = max_jump = 0.0
     for _ in range(32):
         post = thermal_collide_bgk_3d(g, thermal_macroscopic_3d(g), zero, zero, zero, tau)
         g, flux, jump = thermal_contact_plane_3d(
-            thermal_stream_3d(post), "x", cut, resistance, return_temperature_jump=True, **units)
-        max_jump = max(max_jump, abs(float(jump)-expected_jump))
-        assert float(jump) == pytest.approx(expected_jump, rel=1e-11, abs=0.)
+            thermal_stream_3d(post), "x", cut, resistance, return_temperature_jump=True, **units
+        )
+        max_jump = max(max_jump, abs(float(jump) - expected_jump))
+        assert float(jump) == pytest.approx(expected_jump, rel=1e-11, abs=0.0)
         if wall_type == "temperature":
             g, (west, east) = thermal_temperature_wall_pair_3d(g, "x", walls, **units)
         elif wall_type == "mixed":
             # At the right wall, h*(ambient - wall temperature) = -q.
             g, (west, east) = thermal_mixed_wall_pair_3d(
-                g, "x", ("flux", "film"), (q, walls[1]-q/3), film_coefficients=(0., 3.), **units)
+                g,
+                "x",
+                ("flux", "film"),
+                (q, walls[1] - q / 3),
+                film_coefficients=(0.0, 3.0),
+                **units,
+            )
         else:
             streamed = g
             g = thermal_flux_wall_pair_3d(streamed, "x", (q, -q), **units)
-            west = (g[1, ..., 0]-streamed[2, ..., -1])*capacity[0]*dx/dt
-            east = (g[2, ..., -1]-streamed[1, ..., 0])*capacity[1]*dx/dt
-        max_temperature = max(max_temperature, float((thermal_macroscopic_3d(g)-field).abs().max()))
-        max_flux = max(max_flux, *(abs(float(value)-q) for value in (west, flux, -east)))
+            west = (g[1, ..., 0] - streamed[2, ..., -1]) * capacity[0] * dx / dt
+            east = (g[2, ..., -1] - streamed[1, ..., 0]) * capacity[1] * dx / dt
+        max_temperature = max(
+            max_temperature, float((thermal_macroscopic_3d(g) - field).abs().max())
+        )
+        max_flux = max(max_flux, *(abs(float(value) - q) for value in (west, flux, -east)))
     record_property("max_jump_error_K", max_jump)
     record_property("max_temperature_error_K", max_temperature)
     record_property("max_flux_error_W_m2", max_flux)
     assert max_temperature < 1e-12 and max_flux < 1e-11
 
 
-@pytest.mark.parametrize("tau", [torch.ones(2, 3), torch.tensor([1., .5]),
-                                  torch.tensor([1., math.nan]), torch.tensor(1j)])
+@pytest.mark.parametrize(
+    "tau",
+    [torch.ones(2, 3), torch.tensor([1.0, 0.5]), torch.tensor([1.0, math.nan]), torch.tensor(1j)],
+)
 def test_material_gradient_initialization_invalid_tau(tau):
     from tensorlbm.thermal_common import thermal_gradient_initialization_3d
 
@@ -1364,21 +1425,26 @@ def test_material_gradient_initialization_invalid_tau(tau):
         thermal_gradient_initialization_3d(zero, zero, zero, zero, tau_T=tau)
 
 
-@pytest.mark.parametrize("capacities", [(1.,), (1., 0.), (-1., 1.), (math.inf, 1.), (1., math.nan)])
+@pytest.mark.parametrize(
+    "capacities", [(1.0,), (1.0, 0.0), (-1.0, 1.0), (math.inf, 1.0), (1.0, math.nan)]
+)
 def test_contact_plane_invalid_material_capacity(capacities):
     from tensorlbm.thermal_common import thermal_contact_plane_3d
 
     with pytest.raises(ValueError):
-        thermal_contact_plane_3d(torch.zeros(7, 2, 2, 2), "x", 1, .25,
-                                 volumetric_heat_capacity=capacities)
+        thermal_contact_plane_3d(
+            torch.zeros(7, 2, 2, 2), "x", 1, 0.25, volumetric_heat_capacity=capacities
+        )
+
 
 @pytest.mark.parametrize("periodic", [False, True, "xz"])
 def test_streamed_flux_matches_free_streaming(periodic):
     from tensorlbm.thermal_common import thermal_link_fluxes_3d
 
-    post = torch.arange(7*2*3*4, dtype=torch.float64).reshape(7, 2, 3, 4)
-    expected = thermal_link_fluxes_3d(post, periodic=periodic, volumetric_heat_capacity=3.)
-    actual = thermal_link_fluxes_3d(post, streamed=thermal_stream_3d(post),
-                                    periodic=periodic, volumetric_heat_capacity=3.)
+    post = torch.arange(7 * 2 * 3 * 4, dtype=torch.float64).reshape(7, 2, 3, 4)
+    expected = thermal_link_fluxes_3d(post, periodic=periodic, volumetric_heat_capacity=3.0)
+    actual = thermal_link_fluxes_3d(
+        post, streamed=thermal_stream_3d(post), periodic=periodic, volumetric_heat_capacity=3.0
+    )
     for a, b in zip(actual, expected):
         torch.testing.assert_close(a, b)

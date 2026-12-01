@@ -164,9 +164,9 @@ class RepositoryLayoutTests(unittest.TestCase):
         ]:
             with self.subTest(name=name):
                 self.write(name)
-                self.assertTrue(any(
-                    failure.startswith("source-backup:") for failure in self.check([name])
-                ))
+                self.assertTrue(
+                    any(failure.startswith("source-backup:") for failure in self.check([name]))
+                )
         archived = "development/audit/m1/source_snapshot/solver.py.bak"
         self.write(archived)
         self.assertEqual(self.check([archived]), [])

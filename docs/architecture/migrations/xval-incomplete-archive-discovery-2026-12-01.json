@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "base_main": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+  "base_main_tree": "9ae9baa9fdbf11dc7c2254934adb1306ab1bf1a4",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "new_archive_only_case_ids": [
+    "xval:pressure_tensor_equilibrium_transplant_history",
+    "xval:scmp_two_component_planar_interface_history"
+  ],
+  "retained_existing_case_id": "xval:no_mcmp_layered_poiseuille",
+  "new_associated_xval_paths": [
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/derive_oss_pressure_tensor.py",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/fetch_ref.py",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/predeclared.json",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/NOTICE.md",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/oss_discrete_pressure_tensor.json",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/lb_binary.py",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/sym.py",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/sym_equilibrium.py",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/templates/finite_difference_optimized.mako",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/render_report.py",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_coupled_arm.py",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_xval.py",
+    "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/analyze.py",
+    "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/oss_arm.py",
+    "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/predeclared.json",
+    "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/ref/shanchen.cpp",
+    "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/run_all.py",
+    "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/tl_arm.py",
+    "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/two_phase_only.py"
+  ],
+  "historical_mission_refs": {
+    "agent/m18195": "7582c10e637ff010b38f66ef44e2db1822dad7d0",
+    "agent/m18322": "a99e173d12c04ab70daaff75dad0807ed7de7146",
+    "audit_original_head": "caa9059520b37caf4532d652148400a40161c02f",
+    "audit_original_head_lookup": "GitHub 404: no commit found"
+  },
+  "missing_required_original_paths": {
+    "pressure_tensor_equilibrium_transplant_history": [
+      "artifacts/xval_pressure_tensor_equilibrium/results.json"
+    ],
+    "scmp_two_component_planar_interface_history": [
+      "artifacts/xval_scmp_two_component_planar_interface/kpi.json",
+      "artifacts/xval_scmp_two_component_planar_interface/KPI_TABLE.md",
+      "artifacts/xval_scmp_two_component_planar_interface/oss_oss_primary.json",
+      "artifacts/xval_scmp_two_component_planar_interface/oss_oss_n32.json",
+      "artifacts/xval_scmp_two_component_planar_interface/oss_oss_t8000.json",
+      "artifacts/xval_scmp_two_component_planar_interface/tl_tl_n32.json",
+      "artifacts/xval_scmp_two_component_planar_interface/tl_tl_primary.json"
+    ]
+  },
+  "source_branch_tree_checks": {
+    "agent/m18195": "No tracked artifacts/xval_pressure_tensor_equilibrium/ paths; mission commit title notes 1 file filtered.",
+    "agent/m18322": "No tracked artifacts/xval_scmp_two_component_planar_interface/ paths; mission commit title notes 6 files filtered."
+  },
+  "unchanged_assets": [
+    {
+      "path": "development/audit/m18313/audit_m18313.md",
+      "git_mode": "100644",
+      "original_git_blob": "c2ad49ec244fed232302e7dad81657fc4377276e",
+      "original_sha256": "52997abbc47c2c488dbd251aa01451fb4ddf2256471ab24f7ccdfb0715d03efd",
+      "size_bytes": 5387
+    },
+    {
+      "path": "development/audit/m18313/numbers_from_artifact.json",
+      "git_mode": "100644",
+      "original_git_blob": "4648a6fd691a79824f7b989fe28a676dde3b3ea5",
+      "original_sha256": "6efda17992645e2bfaeb049654812fef64308049ec6514cb012e18474a446693",
+      "size_bytes": 1701
+    },
+    {
+      "path": "development/audit/m18313/report_payload.json",
+      "git_mode": "100644",
+      "original_git_blob": "ef9db62576dff5450b8b6a0d61bdfa63617030f6",
+      "original_sha256": "eb8cd3a0f55193fd05338ff2183e9da4d77a1a2c1e2ea9e1a7063a6ed4e427fb",
+      "size_bytes": 615547
+    },
+    {
+      "path": "development/audit/m18313/verdict_m18313.sql",
+      "git_mode": "100644",
+      "original_git_blob": "73defab0c6449c3d825d318579ea5f8f607cc42d",
+      "original_sha256": "265fee237aa763c190a8f65012e13e2fd86a857053fb59b3e2ddeaf7d82d2180",
+      "size_bytes": 6221
+    },
+    {
+      "path": "development/audit/m18322/verdict_m18322.sql",
+      "git_mode": "100644",
+      "original_git_blob": "62e1c58e16cafbd702effe6582471bdcb33f2110",
+      "original_sha256": "8273fc72e71e080363ed6028d5c466a4c5ed49ea24a097029e3afb5fa7f8f20e",
+      "size_bytes": 6960
+    },
+    {
+      "path": "docs/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT.md",
+      "git_mode": "100644",
+      "original_git_blob": "27588923118ab56ac3b9f783a3e823850d232aa1",
+      "original_sha256": "1c38f787d03dd6a0fe1df5df504d936bab20536909e98d773010b5665b0d2a38",
+      "size_bytes": 12804
+    },
+    {
+      "path": "docs/figures/xval_pte_convergence.png",
+      "git_mode": "100644",
+      "original_git_blob": "76368de92bf610ee8b34f886f0de5aa61010c1a7",
+      "original_sha256": "592cbcfa476278b667660a23dcb6a6b4cd1d6195a4df0ac3403e89ef1fc4cf39",
+      "size_bytes": 86050
+    },
+    {
+      "path": "docs/figures/xval_pte_coupled_laplace.png",
+      "git_mode": "100644",
+      "original_git_blob": "c52c7713a24c8346cae204a6e6c8e703e004148b",
+      "original_sha256": "8296d1ce7cbf11c029383f4c47a0e0edc0897053f9286b8810ffdfb2516ec4d8",
+      "size_bytes": 108258
+    },
+    {
+      "path": "docs/figures/xval_pte_fields.png",
+      "git_mode": "100644",
+      "original_git_blob": "78d77c5a2114449963e940a4bc221648d69d08fe",
+      "original_sha256": "e682494b96c4c695e5c4d5216a9fd9aea6bf10bdf28727bb9a9b4243e4014d32",
+      "size_bytes": 90786
+    },
+    {
+      "path": "src/tensorlbm/multiphase.py",
+      "git_mode": "100644",
+      "original_git_blob": "ccb304f1f8f96cd4211d44b794128ba9e37eceb6",
+      "original_sha256": "9f6002909568fab679ddbb633eb6664b21c3c74e378a9902777bd0efc4feb280",
+      "size_bytes": 63598
+    },
+    {
+      "path": "src/tensorlbm/phasefield/pressure_tensor_equilibrium.py",
+      "git_mode": "100644",
+      "original_git_blob": "e44462c3a9341321c4f668affe7a1eb3f8bf741c",
+      "original_sha256": "9d1bcb425db29c70595faaf02a970073d286eed6803575f5854f27e183523f8d",
+      "size_bytes": 29991
+    },
+    {
+      "path": "tests/test_multiphase_psi_self_coupling.py",
+      "git_mode": "100644",
+      "original_git_blob": "fb5302ea5e2bb7487008b55775626ddd5f997e95",
+      "original_sha256": "e55a7620746f42addbc6fba5b95eb4040cb47c7a83f37d133fb8ded5bdbfd490",
+      "size_bytes": 4905
+    },
+    {
+      "path": "tests/test_pressure_tensor_equilibrium_xval.py",
+      "git_mode": "100644",
+      "original_git_blob": "fe01a1f9dfa06f0dd73374aebfa8f9603124e163",
+      "original_sha256": "60f873398472782f1fb3645827c0081f494bf3f55df9ad384455df280df112a6",
+      "size_bytes": 8509
+    },
+    {
+      "path": "tools/m18195_precheck.py",
+      "git_mode": "100644",
+      "original_git_blob": "cc896a48d55a94d68c2326cb2df50ea44203f953",
+      "original_sha256": "b855bc6df896afc02dbc5a031d3ed134f65b90d783a33c042c5a653707de19fe",
+      "size_bytes": 2163
+    },
+    {
+      "path": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/two_phase_only.py",
+      "git_mode": "100644",
+      "original_git_blob": "be33402f369b688e0d109375269d68bbb975901b",
+      "original_sha256": "bb9c984c21e20b9951e96017745f7b3568f6cea9270fca71df10c0d64c7314ee",
+      "size_bytes": 570
+    },
+    {
+      "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/derive_oss_pressure_tensor.py",
+      "git_mode": "100644",
+      "original_git_blob": "f3229707890c990410dbb9bb634938c51a0d0133",
+      "original_sha256": "4187a0edf7f0a30c500e12c8284a138606bd57a43dfc075ebce6a3cf720f8c95",
+      "size_bytes": 7510
+    },
+    {
+      "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/fetch_ref.py",
+      "git_mode": "100644",
+      "original_git_blob": "ecc85b0fff16415a446faffaa3607874a75e211b",
+      "original_sha256": "31794fc1379d6d683d6d73878f466d6f909dfe10fda7f102ee2cfd1012777f78",
+      "size_bytes": 2043
+    },
+    {
+      "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/predeclared.json",
+      "git_mode": "100644",
+      "original_git_blob": "b6dee526aec61f22b76d59d60181aa84ed4fddc7",
+      "original_sha256": "ab53baf726bca6cb9e4def1a1f36e213e78841331793e6b9a818fcfd91a8cb28",
+      "size_bytes": 5791
+    },
+    {
+      "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/NOTICE.md",
+      "git_mode": "100644",
+      "original_git_blob": "59fdd432b2499820b0cd67bb70d678a354acd1d0",
+      "original_sha256": "17b970f348d21d636d6df4919155557f1b0341cd69fe70aa9353437a23bf11ec",
+      "size_bytes": 1031
+    },
+    {
+      "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/oss_discrete_pressure_tensor.json",
+      "git_mode": "100644",
+      "original_git_blob": "6568fd020dac0abd7bc4a9ae813450695b0d2298",
+      "original_sha256": "5c8fd3d483eb02c80a5b2d87501f2de08e4713defe35bcc0977b252eef0ed7ab",
+      "size_bytes": 731
+    },
+    {
+      "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/lb_binary.py",
+      "git_mode": "100644",
+      "original_git_blob": "ab43db628e3fcc88001bb4915c4ef42ed7d3ee21",
+      "original_sha256": "925270922d6ce5c80fa8447cfae4a5208e395f8da2084b158226fc385a7dc9fd",
+      "size_bytes": 21468
+    },
+    {
+      "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/sym.py",
+      "git_mode": "100644",
+      "original_git_blob": "8d8919ced9c4aa578b12942f389ac14a43bee11e",
+      "original_sha256": "77dfe766e72c4ca72acd89a3370064d0c095221629d3a46af93bfdcd87082dcf",
+      "size_bytes": 38449
+    },
+    {
+      "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/sym_equilibrium.py",
+      "git_mode": "100644",
+      "original_git_blob": "aefdfdabe9887f041066b0617452ee3a59c0aa6c",
+      "original_sha256": "6ef58388944bf0ab6087aa09092a6241b6e6994c65a6102ffc5cf9c828464cb1",
+      "size_bytes": 10909
+    },
+    {
+      "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/templates/finite_difference_optimized.mako",
+      "git_mode": "100644",
+      "original_git_blob": "16848efa908168005711b1c252e3b59cd0dac303",
+      "original_sha256": "f5479378c803921ad0caaff8703adeaa46071be12cf8e00b5750c97c2c8445e9",
+      "size_bytes": 2300
+    },
+    {
+      "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/render_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "21fb40476d557514a6a393aaa9d6304f8d733ac4",
+      "original_sha256": "d55d88d7bbb0a16d4808a2b973529812f9166d6c229ab70563aa3429e3b10cca",
+      "size_bytes": 20216
+    },
+    {
+      "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_coupled_arm.py",
+      "git_mode": "100644",
+      "original_git_blob": "9afdf60f9aba4c4ddb662323d07f1bf2b2151a89",
+      "original_sha256": "1c0616dc77a9d2c6ab5f455c527330da048e07df7cb6ba3ba29313816db58d4c",
+      "size_bytes": 5163
+    },
+    {
+      "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_xval.py",
+      "git_mode": "100644",
+      "original_git_blob": "6c5b2f5be3e5bfef8de2adec7b0392824c3de50f",
+      "original_sha256": "b05c7405e7356129920ea6a25fd0daeb616fe3753ce4edde07cb9f3f80ab3fa9",
+      "size_bytes": 20574
+    },
+    {
+      "path": "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/analyze.py",
+      "git_mode": "100644",
+      "original_git_blob": "b744fed8ccd6dce515b4b36d1c1a967a4ce558c6",
+      "original_sha256": "26aa00f8a8d331d2c86fc67c38555ec20e314097d9dddfbc4c461a796b4354d0",
+      "size_bytes": 10758
+    },
+    {
+      "path": "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/oss_arm.py",
+      "git_mode": "100644",
+      "original_git_blob": "80a2f36fba7cae0f14966a83c5ba7fcdcc6a6609",
+      "original_sha256": "14ecae4b07936a47e53c7a9c9acc443b8b9b30395c2561d4490f72ae0ae775dc",
+      "size_bytes": 7343
+    },
+    {
+      "path": "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/predeclared.json",
+      "git_mode": "100644",
+      "original_git_blob": "b107f38b308eecdeaeacaee99e0378279b943f39",
+      "original_sha256": "b10e8ee567df2cdb1f1075c867955a09f91c7540f515966be29fbb86bd457c11",
+      "size_bytes": 7214
+    },
+    {
+      "path": "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/ref/shanchen.cpp",
+      "git_mode": "100644",
+      "original_git_blob": "14e7808141bda65319cbaf854f99851dcc9703a3",
+      "original_sha256": "216029bb79d532d15587dca34f20eb33bc3b95690f971e3c31adb4e798537bfd",
+      "size_bytes": 12837
+    },
+    {
+      "path": "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/run_all.py",
+      "git_mode": "100644",
+      "original_git_blob": "fdf2891aec797ec3ab11c47ee1a859362937df97",
+      "original_sha256": "ba0393b76e100bae40d894b01743a014488941992231236a5ffc9c4176ca2584",
+      "size_bytes": 3868
+    },
+    {
+      "path": "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/tl_arm.py",
+      "git_mode": "100644",
+      "original_git_blob": "b870f154beb62d40c8b57af7477ec3d6bc61bdf4",
+      "original_sha256": "2b60ea869ccaf7dbf6e28358e53ad44ab0977cb7d155061b0a4e3b70ede8b8fc",
+      "size_bytes": 8369
+    }
+  ],
+  "scientific_replay": "not_run",
+  "scientific_acceptance": "not_evaluated",
+  "root_retirement": "Retain original xval paths; no raw evidence recovered. Explicit archive-only case metadata exposes gaps without treating audit extracts as results. Native CI still required.",
+  "missing_supporting_assets": [
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/provenance.json"
+  ],
+  "local_registry_before_current_batch": 284,
+  "local_registry_after_current_batch": 286,
+  "xval_tracked_before_and_after": 342,
+  "xval_unassociated_before": 19,
+  "xval_unassociated_after": 0,
+  "previous_disposition_ledger": "docs/architecture/migrations/remaining-xval-rounds-index-2026-11-28.json"
+}

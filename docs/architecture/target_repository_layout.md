@@ -38,6 +38,12 @@ integrity verified before retiring a tracked copy.
 
 The [standalone evidence ledger](migrations/standalone-benchmark-evidence-index-2026-11-28.json) indexes three previously unregistered historical campaigns and the earlier rounds of the existing Taylor–Green case-pool entry. It retains the original result paths and fingerprints, including failed gates and rejected audits; no directory is retired or new scientific acceptance asserted.
 
+The [thermal loose-evidence ledger](migrations/thermal-evidence-loose-file-retirement-2026-11-29.json) places all eight loose verified-directory JSON records into two case-owned evidence groups, preserving their individual original source revisions and byte-identical results. Current scientific acceptance is not evaluated.
+
+The [thermal root-evidence extension](migrations/thermal-root-evidence-extension-2026-11-29.json) places all 19 additional loose thermal result files and their single plate runner with case owners. Original result bytes and separate historical revisions are retained; the added format regression is repaired with equal ASTs. The registry does not promote historical results to current acceptance.
+
+The [thermal concurrent-main repair ledger](migrations/thermal-concurrent-main-repair-2026-12-01.json) preserves the additional contact-temperature-jump record and verifies format/import-only conflict resolution against the latest canonical source.
+
 ## Existing first-level directory disposition
 
 | Existing directory | Target | Constraint or decision |
@@ -233,6 +239,8 @@ The [zero-solver audit handoff ledger](migrations/zero-solver-audit-handoff-2026
 The [boundary-gradient report-tools ledger](migrations/diff-boundary-report-tools-handoff-2026-11-29.json) archives two offline report tools, preserves the stable published report and frozen original data, and records exact before/after rendering parity without a new scientific evaluation.
 
 The [historical report/audit helper ledger](migrations/historical-report-audit-tools-handoff-2026-12-01.json) moves five historical report tools, preserves published paths and checks the local offline audit separately from unavailable historical inputs and untested external publication.
+
+The [incomplete XVAL archive discovery ledger](migrations/xval-incomplete-archive-discovery-2026-12-01.json) links the last unassociated XVAL files to explicitly incomplete historical case records or the existing layered-Poiseuille case. Missing raw evidence and compatibility blockers remain; none of the historical audit extracts are registered as measured results.
 
 The [six-root migration ledger](migrations/bulk-root-retirement-2026-11-21.json)
 records the paths, original Git objects, checksums and compatibility checks for

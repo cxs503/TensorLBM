@@ -53,7 +53,7 @@ Neither index is a scientific verdict or proof of external data availability. Se
 and can be queried as `--case campaign:<name>`, for example `campaign:dam_break_ritter`.
 Use `--json` to export all records from the published tutorial catalogue, the validation matrix and
 the immediate lifecycle/case-pool directories, and explicitly registered campaigns and cross-validations. The registry
-lists available evidence and leaves current acceptance unevaluated.
+lists available evidence and leaves current acceptance unevaluated. Canonical cross-validation archives may explicitly declare a `historical_evidence_gap` with missing original result paths, an empty results list and retained audit evidence. Their `cross_validation.evidence_state` is `historical_incomplete`; ordinary declared cases still require an actual result. A recovered tracked result requires reviewing the gap declaration.
 See the
 [test/benchmark map](../docs/architecture/test_and_benchmark_map.md),
 [layout policy](../docs/architecture/repository_layout.md) and

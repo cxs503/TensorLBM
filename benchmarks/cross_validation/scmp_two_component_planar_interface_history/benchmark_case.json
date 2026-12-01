@@ -1,0 +1,54 @@
+{
+  "scope": "Historical m18322 two-component Shan-Chen planar-interface cross-validation, distinct from the two-layer driven channel MCMP case. Independent m18431 verdict record retained at development/audit/m18322. N=32 historical comparison alone was completed; primary N=64 TL arm incomplete; analysis failed and no original result payload is tracked. No new validation.",
+  "criteria": {
+    "protocol": "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/predeclared.json",
+    "historical_thresholds": {
+      "owner_acceptance_pct": 15.0,
+      "target_pct": 3.0,
+      "pass_rule": "PASS iff max(eps_bulk) < 15% AND eps_profile < 15% on the primary arm (N=64, g_AB=6, 20000 steps) AND the same holds at N=32 (convergence arm); the 3% target is reported, never used to gate",
+      "convergence_rule": "KPI must not grow by more than a factor 1.5 between N=32 -> 64 and between 8000 -> 20000 steps",
+      "stopping_rule": "every arm runs its predeclared step budget; no arm is extended or truncated after looking at a KPI. Wall-clock cap 1800 s per arm -> reported as incomplete",
+      "instability_arm": "an arm that produces non-finite fields is reported as a failure mode (honest FAIL), never replaced silently"
+    },
+    "historical_audit": "L2 only, primary pass rule not met; budget exhausted, analysis failed"
+  },
+  "source": [
+    "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/analyze.py",
+    "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/oss_arm.py",
+    "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/run_all.py",
+    "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/tl_arm.py",
+    "src/tensorlbm/multiphase.py",
+    "tests/test_multiphase_psi_self_coupling.py"
+  ],
+  "config": [
+    "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/predeclared.json"
+  ],
+  "documentation": [],
+  "reference_files": [
+    "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/ref/shanchen.cpp"
+  ],
+  "references": [
+    {
+      "source": "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/predeclared.json",
+      "upstream": "lbm-principles-practice/code chapter9/shanchen.cpp",
+      "sha256": "216029bb79d532d15587dca34f20eb33bc3b95690f971e3c31adb4e798537bfd"
+    }
+  ],
+  "results": [],
+  "evidence": [
+    "development/audit/m18322/verdict_m18322.sql",
+    "docs/architecture/migrations/xval-incomplete-archive-discovery-2026-12-01.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "Original measured JSONs and KPI table excluded/unavailable; retained audit is historical only, primary TL arm was missing when audited. No replacement or simulated results.",
+    "missing_original_results": [
+      "artifacts/xval_scmp_two_component_planar_interface/kpi.json",
+      "artifacts/xval_scmp_two_component_planar_interface/KPI_TABLE.md",
+      "artifacts/xval_scmp_two_component_planar_interface/oss_oss_primary.json",
+      "artifacts/xval_scmp_two_component_planar_interface/oss_oss_n32.json",
+      "artifacts/xval_scmp_two_component_planar_interface/oss_oss_t8000.json",
+      "artifacts/xval_scmp_two_component_planar_interface/tl_tl_n32.json",
+      "artifacts/xval_scmp_two_component_planar_interface/tl_tl_primary.json"
+    ]
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "base_main": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+  "base_main_tree": "9ae9baa9fdbf11dc7c2254934adb1306ab1bf1a4",
+  "prior_head": "bed7af156d5851d204ffa4fb08c40def19f8eafc",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "benchmarks/d3q7_contact_temperature_jump.json",
+      "new_path": "benchmarks/cross_validation/thermal_material_interfaces/evidence/d3q7_contact_temperature_jump.json",
+      "git_mode": "100644",
+      "original_git_blob": "63d5e0416b91da945630265890bf7d20b1c493a4",
+      "original_sha256": "9cfefa7c82fb54d38016637a696043fb27a7eaf3ea8e718e9aee38c158966bfa",
+      "original_size_bytes": 1393,
+      "current_sha256": "9cfefa7c82fb54d38016637a696043fb27a7eaf3ea8e718e9aee38c158966bfa",
+      "current_size_bytes": 1393,
+      "byte_identical": true,
+      "source_commit": "042dca78249d83305bd4a370a1c40f7493f85e47",
+      "source_commit_in_base_main": true,
+      "recorded_regression_command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q tests/test_thermal_common.py -o junit_family=legacy --junitxml=/tmp/lbm_contact_jumps.xml",
+      "recorded_regression": {
+        "tests": 360,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "reference_scan": "No tracked references to raw filename at exact main; historical raw URL mapped in ledger."
+    }
+  ],
+  "case_id": "xval:thermal_material_interfaces",
+  "conflict_resolution": "Use exact current main for both conflicting thermal Python files; earlier candidate formatting receipts remain historical; independently reformat current main without changing non-import AST.",
+  "format_repairs": [
+    {
+      "path": "benchmarks/mcmp_verification_surface/make_figures.py",
+      "original_git_blob": "1997b28a11f15c655c5b976fb90bed80747fb281",
+      "original_sha256": "a0a67f811715d192bc63f0d9d718abcf3f06987fccb656e2153ea92d6f491154",
+      "current_sha256": "9da7c10e90fcd5a43f7f2de19e345af93cf1a916a9ada9b405d1fad84ad09a48",
+      "ast_identical": true,
+      "non_import_ast_identical": true,
+      "scope": "format only"
+    },
+    {
+      "path": "benchmarks/mcmp_verification_surface/run_surface.py",
+      "original_git_blob": "cc4f0635db08e409cd8dd9124f6a4828cb96edb6",
+      "original_sha256": "93d47db2162f84f461150ab649a3915057c7a48012ce1262358922dc0334ded6",
+      "current_sha256": "830c22ca69fcccc43e08372820d4df4bf095c8f08eb42c30ad0707cd35708ec9",
+      "ast_identical": false,
+      "non_import_ast_identical": true,
+      "scope": "safe unused/import ordering repairs and formatting only; non-import AST identical"
+    },
+    {
+      "path": "benchmarks/taylor_green_3d/build_comparison.py",
+      "original_git_blob": "42d407089b8d86e024b59eb29554f0f681b7b9fb",
+      "original_sha256": "010a0ad2af089269e04f127fe874612dd8fe1f11cdc2d957e9d5f917027be19c",
+      "current_sha256": "39af6684dea4277f971bcab8828da77f61b95fc1ef66601ceafe039a814d1c0b",
+      "ast_identical": false,
+      "non_import_ast_identical": true,
+      "scope": "safe unused/import ordering repairs and formatting only; non-import AST identical"
+    },
+    {
+      "path": "src/tensorlbm/mcmp_verification_surface.py",
+      "original_git_blob": "97fdf1a6f6ee9044b215a82b365c089354852f75",
+      "original_sha256": "42db7d99883f132de04a2cfa0d14aaed535c04c3f250ff4f8972096bdd5f3499",
+      "current_sha256": "950abe95143148db2b1c91e2b2f26fd9b88d94c4ddb7e58fb692de96f4443422",
+      "ast_identical": true,
+      "non_import_ast_identical": true,
+      "scope": "format only"
+    },
+    {
+      "path": "src/tensorlbm/thermal_common.py",
+      "original_git_blob": "c40428b8fc71ceecfb9d6dc542a0f901a8252145",
+      "original_sha256": "eb977128be2f05fbb17c0de2fd3eae920c51fe5831fdd8fb4e36b8360fd11415",
+      "current_sha256": "cc0a10484ac05d2963009b66e3cd4f6f924786f471aa09353b272e4d46320764",
+      "ast_identical": true,
+      "non_import_ast_identical": true,
+      "scope": "format only"
+    },
+    {
+      "path": "tests/test_benchmark_registry.py",
+      "original_git_blob": "a58eaf91d54ca29c4eec66097d8e4389ccb29a9a",
+      "original_sha256": "aaa705da71ccdd5542d4eac54d41ce05823becaa2776ca8d4e19cced7c435a74",
+      "current_sha256": "8ed158f5794920772c8075103a4a13e84d2e8b9c80e00aa1f7db3b0bafcb3d7d",
+      "ast_identical": true,
+      "non_import_ast_identical": true,
+      "scope": "format only"
+    },
+    {
+      "path": "tests/test_mcmp_verification_surface.py",
+      "original_git_blob": "174153f47e9684269b220cc1ea9b5d2ef375a653",
+      "original_sha256": "a9db53d9f4544be4ccb63f82e922b52d2e0014b48397f62e636d96a14b2eb800",
+      "current_sha256": "259cbb34b048f0ce85140e39e5ecc3e0f59e6c667594ec1811bd740c4f085b30",
+      "ast_identical": false,
+      "non_import_ast_identical": true,
+      "scope": "safe unused/import ordering repairs and formatting only; non-import AST identical"
+    },
+    {
+      "path": "tests/test_thermal_common.py",
+      "original_git_blob": "7646c0a442e49d2f9b354915d106b624628619cc",
+      "original_sha256": "3ed43fcb1c0f7bd5ada9610647723a6a328c802bec79254bf97b4d567b671c38",
+      "current_sha256": "bab89f2b7596368e6caef793a778f32008f001c9c40cc53918d5afaa28fa3afe",
+      "ast_identical": false,
+      "non_import_ast_identical": true,
+      "scope": "safe unused/import ordering repairs and formatting only; non-import AST identical"
+    },
+    {
+      "path": "tests/test_xval_no_mcmp_two_phase_only.py",
+      "original_git_blob": "16777b67309a58e632bcc06ac1f2bf18f2d38f6f",
+      "original_sha256": "f3b4ca188eab1bfc00933c647d244c8169966935c4c641a88c7e9610ad2394d5",
+      "current_sha256": "17fb54253c5e57aec0c5b6ccb10bdf13bc9fa3fa8ade6313f83b5a153fed1ff3",
+      "ast_identical": true,
+      "non_import_ast_identical": true,
+      "scope": "format only"
+    },
+    {
+      "path": "tests/test_repository_layout.py",
+      "original_git_blob": "097f9486f1a7a304e0dbd01776ac99bd6f66ebf0",
+      "original_sha256": "46253837968b5ccc3aaac9b2a8642e59b01077aac39bffb95cecda8ae47c65c2",
+      "current_sha256": "908342640530e8f6041bdacbfeb3161d1b4a07ba4660a8c02df3017b9080fdce",
+      "ast_identical": true,
+      "non_import_ast_identical": true,
+      "scope": "format only; governance test"
+    },
+    {
+      "path": "tests/test_benchmarks_status_ledger.py",
+      "original_git_blob": "a3e3e15671540be3f3bb0330fba12a4b603e4528",
+      "original_sha256": "59bff859a94ca8ee9c0fb85a919568d4d6302fe65aa3314f4a5067e5af3ecfa8",
+      "current_sha256": "8e60c810aa1681ee4c6b82e8f8ab9d952654625bde6b3baf5a750704424b95eb",
+      "ast_identical": true,
+      "non_import_ast_identical": true,
+      "scope": "format only; governance test"
+    }
+  ],
+  "scientific_replay": "not_run",
+  "scientific_acceptance": "not_evaluated",
+  "existing_archive_contract": "Initial test exposed a fingerprint mismatch in two previously migrated tests; restored both exact main objects and instead formatted two unpinned governance tests, with unchanged ASTs. No historical ledger was rewritten."
+}

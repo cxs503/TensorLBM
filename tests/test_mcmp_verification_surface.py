@@ -19,25 +19,21 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
+from tensorlbm.d2q9 import macroscopic  # noqa: E402
+from tensorlbm.mcmp_verification import (  # noqa: E402
+    init_static_droplet,
+    simulate_static_droplet,
+)
 from tensorlbm.mcmp_verification_surface import (  # noqa: E402
-    J1_TOL,
-    J2_TOL,
     J3_TOL,
     J4_TOL,
     bubble_radius,
-    droplet_mass,
-    measure_bubble,
     predict_bubble_radius,
     verify_bubble_equilibrium,
     verify_laplace_law,
     verify_rayleigh_taylor,
     verify_volume_conservation,
 )
-from tensorlbm.mcmp_verification import (  # noqa: E402
-    init_static_droplet,
-    simulate_static_droplet,
-)
-from tensorlbm.d2q9 import macroscopic  # noqa: E402
 
 torch.set_num_threads(1)
 
@@ -171,8 +167,12 @@ def test_full_surface_writes_verdict(tmp_path):
 
     verdict = run_verification_surface(
         out_dir=str(tmp_path),
-        G_12=-2.5, n=64, radii=[10.0, 14.0], steps=1500,
-        rt_lam=64, rt_steps=1500,
+        G_12=-2.5,
+        n=64,
+        radii=[10.0, 14.0],
+        steps=1500,
+        rt_lam=64,
+        rt_steps=1500,
     )
     assert (tmp_path / "verdict.json").exists()
     assert set(verdict["gates"]) == {"J1_laplace", "J2_bubble", "J3_rt", "J4_volume"}
