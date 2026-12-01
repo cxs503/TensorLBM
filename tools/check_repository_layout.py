@@ -46,6 +46,10 @@ RETIRED_ROOT_DIRECTORIES = {
     "tmp",
 }
 RETIRED_FILES = {
+    "scripts/recompute_mm_errors.py",
+    "scripts/generate_acoustic_wave_figures.py",
+    "scripts/generate_pore_scale_figures.py",
+    "scripts/generate_cavity_artifacts.py",
     "scripts/assess_pressure_gradient_wall_channel.py",
     "scripts/assess_pressure_gradient_wall_mkm_dns.py",
     "scripts/verify_gap_pp2_ghia_anchor_inversion.py",

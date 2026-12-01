@@ -98,7 +98,7 @@ rho_gas 物理化远未就绪（rg=0.5 时 mass -92~-98%）。
 
 ```
 本目录:  run.py + outputs_remeasure/{a16,a32}_g1e-04_rg1.0_result.json
-重算:    ../dam_break_recompute_mm.json（scripts/recompute_mm_errors.py 产物）
+重算:    ../dam_break_recompute_mm.json（benchmarks/dam_break_mm_reference_recomputation/recompute_mm_errors.py 产物）
 M3 阶梯: /srv/tensor/shared/runs/bm_mp_20261001/m3_freesurface/
          root_cause_chain.json + result_a{40,80}_legacy.json + judgment_ladder_legacy.txt
 ```
@@ -172,3 +172,7 @@ M3 阶梯: /srv/tensor/shared/runs/bm_mp_20261001/m3_freesurface/
  {"v": -32.15, "f": "/srv/tensor/shared/runs/bm_mp_20261001/m3_freesurface/root_cause_chain.json", "k": "aprime_3d_probe.arms.aprime_on_g2e-4_s2400.mass_pct_at_2400"},
  {"v": -23.12, "f": "/srv/tensor/shared/runs/bm_mp_20261001/m3_freesurface/root_cause_chain.json", "k": "aprime_3d_probe.arms.aprime_on_g2e-4_s2400.inv_pct_at_2400"}]
 -->
+
+Shared [offline Martin–Moyce reference recomputation](../../dam_break_mm_reference_recomputation/README.md):
+the original result matches actual regeneration byte-for-byte. The original
+result path and historical verdict remain unchanged.

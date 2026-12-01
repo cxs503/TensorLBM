@@ -194,3 +194,9 @@ poiseuille_2d / couette_2d / womersley 同款 repo 已验证壁模式）。
 [扫描结果](evidence/sdaa/sdaa_acoustics.json) ·
 [运行报告](../../../docs/sdaa_sweep/acoustics.md)。
 新扫描将结果写入仓库根目录下的 `outputs/sdaa/acoustics/`。
+
+Historical figure generation and path-only replay (2026-12-02):
+[archived generator](../../../development/verification/acoustic-wave-figure-history/README.md).
+The three [fresh replay figures](evidence/migration-replay-2026-12-02/) match
+before/after relocation byte-for-byte. They do not replace the existing
+archived result or constitute a new verified-case acceptance.

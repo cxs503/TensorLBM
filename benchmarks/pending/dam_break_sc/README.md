@@ -87,7 +87,7 @@ Guo 力扫参（a=80，g=2e-4，质量守恒源项；err% @ T=1/2/2.96）：
 cd benchmarks/pending/dam_break_sc
 PYTHONPATH=../../../src python run.py --a {40,80} --forcing {velocity_shift,guo}
 # 产物: case_a{40,80}.json, hist_a{40,80}.csv, guo_sweep.json
-# 重算（无重模拟）: scripts/recompute_mm_errors.py -> ../dam_break_recompute_mm.json
+# 重算（无重模拟）: benchmarks/dam_break_mm_reference_recomputation/recompute_mm_errors.py -> ../dam_break_recompute_mm.json
 ```
 
 <!-- PROVENANCE
@@ -157,3 +157,7 @@ Historical spinodal density measurement driver and migration notes:
 [SCMP spinodal coexistence probe](../../../development/verification/scmp-spinodal-coexistence-history/README.md).
 The separate case-local static-droplet EOS driver remains in place. The original
 force-form evidence and all pending/terminal verdicts are unchanged.
+
+Shared [offline Martin–Moyce reference recomputation](../../dam_break_mm_reference_recomputation/README.md):
+the original result matches actual regeneration byte-for-byte. The original
+result path and the historical recorded verdict are preserved.

@@ -301,3 +301,10 @@ replays and exact historical DNS input identity, and indexes the previously
 unregistered same-chain and external-anchor studies separately. The known
 17-case manifest test regression is repaired without changing runner or solver
 algorithms or the original acceptance thresholds.
+
+The [offline dam-break and figure handoff ledger](migrations/offline-dam-break-and-figure-handoff-2026-12-02.json)
+places four legacy helpers, records byte-exact regeneration of the original
+shared Martin–Moyce reference recomputation from six tracked inputs without
+running a solver, and preserves actual path-replay evidence for three historical
+figure generators. The new case discovery records do not promote historical or
+abbreviated outputs to scientific acceptance.

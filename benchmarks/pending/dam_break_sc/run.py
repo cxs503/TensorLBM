@@ -56,7 +56,7 @@ dam_break_3d.py:500).  The three benchmark scripts
 (bench_fs_2d.py / dam_break_sc/run.py / dam_break_3d_mm/run.py) instead used
 T = t*sqrt(g/a) — a factor sqrt(2) too small.  THIS FILE WAS ONE OF THEM and
 is fixed here.  All historical error numbers for this benchmark are therefore
-on the wrong axis and have been recomputed (scripts/recompute_mm_errors.py,
+on the wrong axis and have been recomputed (benchmarks/dam_break_mm_reference_recomputation/recompute_mm_errors.py,
 benchmarks/pending/dam_break_recompute_mm.json).
 
 Reference table (Lethe digitisation, x_exp/y_exp in dam-break-2d.py; identical
