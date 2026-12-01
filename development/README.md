@@ -10,3 +10,4 @@ inputs and links to any maintained benchmark they support.
 - [Experiments and retained workspace snapshots](experiments/)
 - [Target repository layout](../docs/architecture/target_repository_layout.md)
 - [Old-to-new path manifest](../docs/architecture/migration_manifest.csv)
+- [Octree sphere diagnostic archive](verification/octree-sphere-diagnostics/README.md)

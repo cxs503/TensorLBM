@@ -1,0 +1,87 @@
+{
+  "scope": "Historical block+octree hybrid sphere drag / AMR geometry and force investigation; distinct from the uniform grid sphere benchmark cases. Original receipts span different implementations, domains and Reynolds numbers; no current science acceptance.",
+  "criteria": {
+    "historical_r10_cv_drag_error_max_pct": 2.0,
+    "historical_mem_cv_deviation_max_pct": 5.0,
+    "historical_highre_mass_drift_max": 0.0001,
+    "historical_highre_requires_grid_time_convergence": true,
+    "historical_status_by_receipt": {
+      "docs/evidence/octree-dmax2-highre-development-r1.json": "development_stable_not_physically_accepted",
+      "docs/evidence/octree-p3-acceptance-r1.json": "measured_candidate",
+      "docs/evidence/octree-p3-control-r1.json": "measured_candidate",
+      "docs/evidence/octree-p3-final-r2.json": "admitted",
+      "docs/evidence/octree-r10-current-geometry-4k-rejected-r1.json": "rejected"
+    },
+    "scope_warning": "Do not generalize the thresholds to candidate records that did not predeclare them. Earlier admitted R10 is superseded as evidence for the current implementation by explicit rejected record; no current acceptance."
+  },
+  "source": [
+    "examples/octree_distributed_validate.py",
+    "examples/octree_integrated_validate.py",
+    "examples/octree_multigpu_validate.py",
+    "examples/octree_sphere_validate.py",
+    "development/verification/octree-sphere-diagnostics/diag_bfl_tau_chain.py",
+    "development/verification/octree-sphere-diagnostics/diag_costheta_steady.py",
+    "development/verification/octree-sphere-diagnostics/diag_cv_components.py",
+    "development/verification/octree-sphere-diagnostics/diag_geo_r6_r8.py",
+    "scripts/diag_ghost_hosts.py",
+    "development/verification/octree-sphere-diagnostics/diag_ghost_outer_feed.py",
+    "development/verification/octree-sphere-diagnostics/diag_ghost_sign.py",
+    "scripts/diag_l1_outer_bc.py",
+    "development/verification/octree-sphere-diagnostics/diag_mem_links.py",
+    "development/verification/octree-sphere-diagnostics/diag_momentum_audit.py",
+    "scripts/diag_nearwall_iface.py",
+    "development/verification/octree-sphere-diagnostics/diag_octree_freeze.py",
+    "development/verification/octree-sphere-diagnostics/diag_octree_step.py",
+    "development/verification/octree-sphere-diagnostics/diag_qfield_r6_r8.py",
+    "development/verification/octree-sphere-diagnostics/diag_r6_r8_geometry.py",
+    "development/verification/octree-sphere-diagnostics/diag_r6_r8_geometry2.py",
+    "development/verification/octree-sphere-diagnostics/diag_r8_r6_deep.py",
+    "development/verification/octree-sphere-diagnostics/diag_reflux_probe.py",
+    "development/verification/octree-sphere-diagnostics/diag_shell_rings.py",
+    "scripts/diag_stale_tensor.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/octree_sphere_drag_history/README.md",
+    "docs/octree_integrated_cd_investigation_20260922.md",
+    "docs/octree-boundary-design.md",
+    "docs/L1_MIDDLE_BLOCK_INTEGRATION_DESIGN.md",
+    "development/verification/octree-sphere-diagnostics/README.md"
+  ],
+  "references": [
+    {
+      "title": "Original historical acceptance/reference values and scopes",
+      "source": "docs/evidence/octree-dmax2-highre-development-r1.json"
+    },
+    {
+      "title": "Original historical acceptance/reference values and scopes",
+      "source": "docs/evidence/octree-p3-acceptance-r1.json"
+    },
+    {
+      "title": "Original historical acceptance/reference values and scopes",
+      "source": "docs/evidence/octree-p3-control-r1.json"
+    },
+    {
+      "title": "Original historical acceptance/reference values and scopes",
+      "source": "docs/evidence/octree-p3-final-r2.json"
+    },
+    {
+      "title": "Original historical acceptance/reference values and scopes",
+      "source": "docs/evidence/octree-r10-current-geometry-4k-rejected-r1.json"
+    }
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/octree-dmax2-highre-development-r1.json",
+    "docs/evidence/octree-p3-acceptance-r1.json",
+    "docs/evidence/octree-p3-control-r1.json",
+    "docs/evidence/octree-p3-final-r2.json",
+    "docs/evidence/octree-r10-current-geometry-4k-rejected-r1.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/octree-sphere-diagnostics-2026-12-01.json",
+    "development/verification/octree-sphere-diagnostics/compatibility-summary.json",
+    "development/verification/octree-sphere-diagnostics/compatibility-receipt.json.gz",
+    "development/verification/octree-sphere-diagnostics/compatibility-probe.py.txt"
+  ]
+}

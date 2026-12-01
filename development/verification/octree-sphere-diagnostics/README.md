@@ -1,0 +1,54 @@
+# Historical octree sphere diagnostic cohort
+
+The following 16 diagnostics were moved with exactly the original
+bytes and mode. They are investigation tools, not maintained public solver
+entrypoints. They refer to the stable [published investigation](../../../docs/octree_integrated_cd_investigation_20260922.md)
+and are searchable from the [historical benchmark case](../../../benchmarks/octree_sphere_drag_history/README.md).
+The original source paths remain retrievable at [immutable main 65a7b903](https://github.com/cxs503/TensorLBM/tree/65a7b903325c2f4b84f94f59ea2acb66a3b354aa/scripts).
+
+From a checkout root with the package installed, use the script names below
+at their new location. To inspect a CLI without running a simulation, e.g.:
+
+```bash
+python development/verification/octree-sphere-diagnostics/diag_bfl_tau_chain.py --help
+```
+
+| Moved original | Actual compatibility scope |
+| --- | --- |
+| [`diag_bfl_tau_chain.py`](diag_bfl_tau_chain.py) | cli_help |
+| [`diag_costheta_steady.py`](diag_costheta_steady.py) | cli_help |
+| [`diag_cv_components.py`](diag_cv_components.py) | cli_help |
+| [`diag_geo_r6_r8.py`](diag_geo_r6_r8.py) | static_geometry |
+| [`diag_ghost_outer_feed.py`](diag_ghost_outer_feed.py) | cli_help |
+| [`diag_ghost_sign.py`](diag_ghost_sign.py) | static_geometry |
+| [`diag_mem_links.py`](diag_mem_links.py) | cli_help |
+| [`diag_momentum_audit.py`](diag_momentum_audit.py) | cli_help |
+| [`diag_octree_freeze.py`](diag_octree_freeze.py) | cli_help |
+| [`diag_octree_step.py`](diag_octree_step.py) | cli_help |
+| [`diag_qfield_r6_r8.py`](diag_qfield_r6_r8.py) | static_geometry |
+| [`diag_r6_r8_geometry.py`](diag_r6_r8_geometry.py) | static_geometry |
+| [`diag_r6_r8_geometry2.py`](diag_r6_r8_geometry2.py) | static_geometry |
+| [`diag_r8_r6_deep.py`](diag_r8_r6_deep.py) | static_geometry |
+| [`diag_reflux_probe.py`](diag_reflux_probe.py) | cli_help |
+| [`diag_shell_rings.py`](diag_shell_rings.py) | static_geometry |
+
+Four scripts remain at their original paths:
+
+| Retained original | Reason |
+| --- | --- |
+| [diag_ghost_hosts.py](../../../scripts/diag_ghost_hosts.py) | Baseline actual geometry probe fails on empty tensor reduction. |
+| [diag_nearwall_iface.py](../../../scripts/diag_nearwall_iface.py) | Baseline actual geometry probe fails on tensor shape mismatch. |
+| [diag_l1_outer_bc.py](../../../scripts/diag_l1_outer_bc.py) | Actual imports passed; no CLI-only probe, time stepping deferred. |
+| [diag_stale_tensor.py](../../../scripts/diag_stale_tensor.py) | Actual imports passed; no CLI-only probe, time stepping deferred. |
+
+The published report mentions `diag_rn_d2_area.py` but that name is absent
+from the exact main and candidate trees. No replacement was invented.
+Historical code comments in the solver and example still cite the original
+paths as provenance; neither implementation was changed.
+
+See the [exact migration ledger](../../../docs/architecture/migrations/octree-sphere-diagnostics-2026-12-01.json).
+Compatibility probes authenticate imports, command-line help or static geometry
+output only. They are not a scientific replay, and do not establish drag
+accuracy.
+
+[Actual before/after compatibility summary](compatibility-summary.json), [compressed raw stdout/stderr](compatibility-receipt.json.gz) and [executed probe](compatibility-probe.py.txt) are preserved. All 16 moved scripts had identical source, import checks and actual CLI or geometry output hashes before and after.

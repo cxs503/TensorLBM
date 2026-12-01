@@ -1,0 +1,57 @@
+"""Actual compatibility probe. No simulation acceptance or mocks."""
+import ast
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+NAMES = """
+diag_bfl_tau_chain diag_costheta_steady diag_cv_components diag_geo_r6_r8
+diag_ghost_hosts diag_ghost_outer_feed diag_ghost_sign diag_l1_outer_bc
+diag_mem_links diag_momentum_audit diag_nearwall_iface diag_octree_freeze
+diag_octree_step diag_qfield_r6_r8 diag_r6_r8_geometry diag_r6_r8_geometry2
+diag_r8_r6_deep diag_reflux_probe diag_shell_rings diag_stale_tensor
+""".split()
+STATIC = set("""
+diag_geo_r6_r8 diag_ghost_hosts diag_ghost_sign diag_nearwall_iface
+diag_qfield_r6_r8 diag_r6_r8_geometry diag_r6_r8_geometry2 diag_r8_r6_deep
+diag_shell_rings
+""".split())
+base=Path(sys.argv[1]).resolve()
+out=Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
+only=set(sys.argv[3:]) or set(NAMES)
+def sha(b): return hashlib.sha256(b).hexdigest()
+def run(name,kind,args):
+    try:
+        proc=subprocess.run(args,capture_output=True,timeout=60)
+        stdout,stderr=proc.stdout,proc.stderr
+        code=proc.returncode
+    except subprocess.TimeoutExpired as e:
+        stdout,stderr=e.stdout or b'',e.stderr or b''
+        code='timeout'
+    (out/f'{name}.{kind}.stdout').write_bytes(stdout)
+    (out/f'{name}.{kind}.stderr').write_bytes(stderr)
+    return {'exit': code,'stdout_sha256':sha(stdout),'stderr_sha256':sha(stderr)}
+result={}
+for stem in NAMES:
+    if stem not in only:continue
+    path=base/(stem+'.py')
+    raw=path.read_bytes()
+    tree=ast.parse(raw,filename=path.name)
+    compile(tree,path.name,'exec')
+    imports=[ast.unparse(n) for n in ast.walk(tree) if isinstance(n,(ast.Import,ast.ImportFrom))]
+    r={'sha256':sha(raw),'imports':imports}
+    r['import_check']=run(stem,'imports',[sys.executable,'-c','\n'.join(imports)])
+    if 'argparse.ArgumentParser' in raw.decode():
+        r['compatibility_kind']='cli_help'
+        r['compatibility']=run(stem,'help',[sys.executable,str(path),'--help'])
+    elif stem in STATIC:
+        r['compatibility_kind']='static_geometry'
+        r['compatibility']=run(stem,'geometry',[sys.executable,str(path)])
+    else:
+        r['compatibility_kind']='imports_only_no_time_stepping'
+    result[stem]=r
+    print(stem, r['import_check']['exit'],r.get('compatibility',{}).get('exit'),flush=True)
+    (out/'summary.json').write_text(json.dumps(result,indent=2)+'\n')
