@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "base_main": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+  "base_main_tree": "9ae9baa9fdbf11dc7c2254934adb1306ab1bf1a4",
+  "dependent_draft_head": "076beb5902bed43caf5ef34182afd5078b2c26c0",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_count": {
+    "actual_main": 541,
+    "dependent_candidate": 536,
+    "after_expected": 526
+  },
+  "entries": [
+    {
+      "old_path": "scripts/_suboff_collide_bench.py",
+      "new_path": "development/verification/sdaa-hardware/suboff-feat2-profile/_suboff_collide_bench.py",
+      "git_mode": "100644",
+      "original_git_blob": "fa1869f674ea093796961bda8eda6da02eae93cf",
+      "original_sha256": "a0ab8f0cbcd2e547a2e4f5ca15f73e27f9b38351b8101f8ec0f99030a1ec2404",
+      "size_bytes": 3043,
+      "byte_identical": true,
+      "sibling_imports": [],
+      "old_checkout_path": "/root/TensorLBM_feat2"
+    },
+    {
+      "old_path": "scripts/_suboff_component_bench.py",
+      "new_path": "development/verification/sdaa-hardware/suboff-feat2-profile/_suboff_component_bench.py",
+      "git_mode": "100644",
+      "original_git_blob": "be98bf8749f7c0c02b230913957f898947c75818",
+      "original_sha256": "deaf8b4b357d4b8080b53a8a68fe09527eaeb90d31ddf5c9edd0d4c3f7e69563",
+      "size_bytes": 3063,
+      "byte_identical": true,
+      "sibling_imports": [
+        "_suboff_fast_step"
+      ],
+      "old_checkout_path": "/root/TensorLBM_feat2"
+    },
+    {
+      "old_path": "scripts/_suboff_e2e_opt.py",
+      "new_path": "development/verification/sdaa-hardware/suboff-feat2-profile/_suboff_e2e_opt.py",
+      "git_mode": "100644",
+      "original_git_blob": "9dc9a94273e2d3379d11a25ad131d4c807ddb5de",
+      "original_sha256": "4047f3540878571c3aed2554c3f066fc41f94045f81c6e82a37a619f52d48329",
+      "size_bytes": 5592,
+      "byte_identical": true,
+      "sibling_imports": [],
+      "old_checkout_path": "/root/TensorLBM_feat2"
+    },
+    {
+      "old_path": "scripts/_suboff_fast_step.py",
+      "new_path": "development/verification/sdaa-hardware/suboff-feat2-profile/_suboff_fast_step.py",
+      "git_mode": "100644",
+      "original_git_blob": "8100f28583e6a542acfb36ccb9bbd42c64617515",
+      "original_sha256": "4505a8e5fe3ac38ca9b0423b0278e8a9e021e36d93e28d58e53d93fc69bd49d2",
+      "size_bytes": 10846,
+      "byte_identical": true,
+      "sibling_imports": [],
+      "old_checkout_path": "/root/TensorLBM_feat2"
+    },
+    {
+      "old_path": "scripts/_suboff_gemm_bench.py",
+      "new_path": "development/verification/sdaa-hardware/suboff-feat2-profile/_suboff_gemm_bench.py",
+      "git_mode": "100644",
+      "original_git_blob": "a2a8b65a06c1f177faca8e4d7ebc998f14b126e4",
+      "original_sha256": "8b50af57373d32c33b0cdfc9a1c9011d8cdc75aa14b893c9d47188849450a0b3",
+      "size_bytes": 3130,
+      "byte_identical": true,
+      "sibling_imports": [],
+      "old_checkout_path": "/root/TensorLBM_feat2"
+    },
+    {
+      "old_path": "scripts/_suboff_microbench.py",
+      "new_path": "development/verification/sdaa-hardware/suboff-feat2-profile/_suboff_microbench.py",
+      "git_mode": "100644",
+      "original_git_blob": "3f0a0b69b36cf3dc4a457f947492b07a3ac13451",
+      "original_sha256": "500be58225019e546de07ea2cc7814fe5d7332d767e924e4359c717f4e56295e",
+      "size_bytes": 6366,
+      "byte_identical": true,
+      "sibling_imports": [],
+      "old_checkout_path": "/root/TensorLBM_feat2"
+    },
+    {
+      "old_path": "scripts/_suboff_ops_profile.py",
+      "new_path": "development/verification/sdaa-hardware/suboff-feat2-profile/_suboff_ops_profile.py",
+      "git_mode": "100644",
+      "original_git_blob": "155e1e594464f102d0a6ea4991def58f64ad6560",
+      "original_sha256": "e77d553845fd19b3d630127c1fec230702d63aa21c4011e9f8d4449366b42495",
+      "size_bytes": 4131,
+      "byte_identical": true,
+      "sibling_imports": [],
+      "old_checkout_path": "/root/TensorLBM_feat2"
+    },
+    {
+      "old_path": "scripts/_suboff_profile.py",
+      "new_path": "development/verification/sdaa-hardware/suboff-feat2-profile/_suboff_profile.py",
+      "git_mode": "100644",
+      "original_git_blob": "ad990db2b53a90ca0bf50733d1876c7c8a658da8",
+      "original_sha256": "1231d1db12ee5e54a44e4e960708571cd5203c31baba27c611f9b4f6d411098e",
+      "size_bytes": 2249,
+      "byte_identical": true,
+      "sibling_imports": [],
+      "old_checkout_path": "/root/TensorLBM_feat2"
+    },
+    {
+      "old_path": "scripts/_suboff_stepbreak.py",
+      "new_path": "development/verification/sdaa-hardware/suboff-feat2-profile/_suboff_stepbreak.py",
+      "git_mode": "100644",
+      "original_git_blob": "406bfbead2dfea85b754ecc525c6af50a6fbd938",
+      "original_sha256": "9d7d52630a245f17c89b8151433c434fdbd1b050c705ec16aa4265b16f31e91d",
+      "size_bytes": 3501,
+      "byte_identical": true,
+      "sibling_imports": [
+        "_suboff_fast_step"
+      ],
+      "old_checkout_path": "/root/TensorLBM_feat2"
+    },
+    {
+      "old_path": "scripts/_suboff_stream_bench.py",
+      "new_path": "development/verification/sdaa-hardware/suboff-feat2-profile/_suboff_stream_bench.py",
+      "git_mode": "100644",
+      "original_git_blob": "a992fd6e1884728a890423d755cc0e5c2692807d",
+      "original_sha256": "674accd8afae6248e731da921b4ac835f72174bde10ebe93115c66eb9a9cab70",
+      "size_bytes": 4948,
+      "byte_identical": true,
+      "sibling_imports": [],
+      "old_checkout_path": "/root/TensorLBM_feat2"
+    }
+  ],
+  "tracked_reference_scan": {
+    "_suboff_collide_bench": {
+      "65a7b903325c2f4b84f94f59ea2acb66a3b354aa": [],
+      "076beb5902bed43caf5ef34182afd5078b2c26c0": []
+    },
+    "_suboff_component_bench": {
+      "65a7b903325c2f4b84f94f59ea2acb66a3b354aa": [],
+      "076beb5902bed43caf5ef34182afd5078b2c26c0": []
+    },
+    "_suboff_e2e_opt": {
+      "65a7b903325c2f4b84f94f59ea2acb66a3b354aa": [
+        "scripts/_suboff_e2e_opt.py"
+      ],
+      "076beb5902bed43caf5ef34182afd5078b2c26c0": [
+        "scripts/_suboff_e2e_opt.py"
+      ]
+    },
+    "_suboff_fast_step": {
+      "65a7b903325c2f4b84f94f59ea2acb66a3b354aa": [
+        "scripts/_suboff_component_bench.py",
+        "scripts/_suboff_stepbreak.py"
+      ],
+      "076beb5902bed43caf5ef34182afd5078b2c26c0": [
+        "scripts/_suboff_component_bench.py",
+        "scripts/_suboff_stepbreak.py"
+      ]
+    },
+    "_suboff_gemm_bench": {
+      "65a7b903325c2f4b84f94f59ea2acb66a3b354aa": [],
+      "076beb5902bed43caf5ef34182afd5078b2c26c0": []
+    },
+    "_suboff_microbench": {
+      "65a7b903325c2f4b84f94f59ea2acb66a3b354aa": [],
+      "076beb5902bed43caf5ef34182afd5078b2c26c0": []
+    },
+    "_suboff_ops_profile": {
+      "65a7b903325c2f4b84f94f59ea2acb66a3b354aa": [],
+      "076beb5902bed43caf5ef34182afd5078b2c26c0": []
+    },
+    "_suboff_profile": {
+      "65a7b903325c2f4b84f94f59ea2acb66a3b354aa": [],
+      "076beb5902bed43caf5ef34182afd5078b2c26c0": []
+    },
+    "_suboff_stepbreak": {
+      "65a7b903325c2f4b84f94f59ea2acb66a3b354aa": [],
+      "076beb5902bed43caf5ef34182afd5078b2c26c0": []
+    },
+    "_suboff_stream_bench": {
+      "65a7b903325c2f4b84f94f59ea2acb66a3b354aa": [],
+      "076beb5902bed43caf5ef34182afd5078b2c26c0": []
+    }
+  },
+  "scan_excluded_metadata": [
+    "docs/architecture/migrations",
+    "docs/architecture/migration_manifest.csv"
+  ],
+  "runtime_compatibility": "not_executed: original /root/TensorLBM_feat2 checkout, its pending benchmark runner and SDAA hardware/runtime unavailable; no current workflow consumes the cohort. Old file paths are retrievable at immutable source revision; external consumers not verified. Archive source bytes and intra-cohort module dependencies preserved.",
+  "static_compatibility": {
+    "compiled_without_execution": true,
+    "no_file_relative_root_calculations": true,
+    "same_parent_for_all_sibling_imports": true,
+    "active_reference_scan_exact_main_and_parent": true
+  },
+  "retained_active_entrypoints": {
+    "scripts/_suboff_e2e_launch.sh": {
+      "sha256": "294ea51f0bb02328311a00473c1ade5381e23ce36535409d19d2b8055d1b3e21",
+      "git_blob": "d8599e9336a456bb87e059d4e51290a450e18f79"
+    },
+    "scripts/_suboff_e2e_monitor.py": {
+      "sha256": "426277f3ae5ee52412d9a479ef0b797bf80ff6022847c2ed5c21d3bd4b1db4d8",
+      "git_blob": "16e444ac498d6cf7b966a0f98927883b00432a1a"
+    },
+    "scripts/_suboff_progress_run.py": {
+      "sha256": "252e9a7f643e84a915219cc4e159524487cf3957ac1743712ae2119aee85aba1",
+      "git_blob": "b6a3f1db2e66a6af3f70cd3696b7a912ff492fef"
+    },
+    "scripts/launch_suboff_detached.sh": {
+      "sha256": "0b76b4981f7950e630ea9658841fdaac6a7b6c1e5b64828f7b0657e1fc15d36b",
+      "git_blob": "ce5398c666766938d0ba0b1692bb21502e360e85"
+    }
+  },
+  "scientific_replay": "not_run",
+  "scientific_acceptance": "not_evaluated",
+  "root_disposition": "scripts root remains because active and unverified consumers remain; models and xval retain prior compatibility blockers."
+}
