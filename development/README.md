@@ -15,3 +15,6 @@ inputs and links to any maintained benchmark they support.
 - [Thermal D12 repair and diagnostics](verification/thermal-d12-repair/README.md)
 - [Historical propeller geometry diagnostic](verification/propeller-geometry-diagnostic/README.md)
 - [Original vortex identification verification driver](verification/vortex-identification-history/README.md)
+- [Inverse-path baseline generator](verification/autograd-inverse-baseline/README.md)
+- [Historical acoustic-pulse diagnostic](verification/acoustic-pulse-history/README.md)
+- [Original two-layer entry check](verification/layered-poiseuille/entry-check-history/README.md)

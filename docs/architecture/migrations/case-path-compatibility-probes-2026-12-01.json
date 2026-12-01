@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "base_main": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+  "base_main_tree": "9ae9baa9fdbf11dc7c2254934adb1306ab1bf1a4",
+  "dependent_draft_head": "4b52e8a965d9766665af1f7a4b232f105f932c7e",
+  "base_candidate_tree": "eddaa5d11e02f460566230fd8e10b91772c16eb0",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_count": {
+    "actual_main": 541,
+    "dependent_candidate": 503,
+    "after_expected": 500
+  },
+  "entries": [
+    {
+      "old_path": "scripts/run_two_layer_poiseuille_check.py",
+      "new_path": "benchmarks/verified/mcmp_stratified_poiseuille/run_two_layer_poiseuille_check.py",
+      "reason": "case-local solver API smoke check",
+      "original_retained_path": "development/verification/layered-poiseuille/entry-check-history/run_two_layer_poiseuille_check.py.txt",
+      "original_git_blob": "83b27b219704af935aa8d4f8c04df4dc2658ab25",
+      "git_mode": "100644",
+      "original_sha256": "59baccf509d003fbe529e591ec4ff24f5727e89da69b8f16bc689a5db70d7c05",
+      "size_bytes": 1736,
+      "current_sha256": "2fe232fa6078fcf78e0cb006fefc2fe05c438cbad44f90bbe826d9de159f9728",
+      "current_size_bytes": 1845,
+      "byte_identical": false,
+      "references_main": [
+        "docs/MCMP_STRATIFIED_POISEUILLE_R3.md",
+        "docs/architecture/migrations/case-root-retirement-2026-11-21.json",
+        "src/tensorlbm/cases/two_layer_poiseuille.py"
+      ],
+      "references_parent": [
+        "docs/MCMP_STRATIFIED_POISEUILLE_R3.md",
+        "docs/architecture/migrations/case-root-retirement-2026-11-21.json",
+        "src/tensorlbm/cases/two_layer_poiseuille.py"
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import json",
+        "import sys",
+        "from tensorlbm.cases.two_layer_poiseuille import run_two_layer_poiseuille",
+        "from benchmarks.verified.mcmp_stratified_poiseuille.analytic import layer_viscosities, layered_poiseuille"
+      ]
+    },
+    {
+      "old_path": "scripts/gen_autograd_inverse_baseline.py",
+      "new_path": "development/verification/autograd-inverse-baseline/gen_autograd_inverse_baseline.py",
+      "reason": "historical env-gated baseline generator",
+      "original_retained_path": "development/verification/autograd-inverse-baseline/gen_autograd_inverse_baseline.py",
+      "original_git_blob": "1137655091f72acf0fc379449fcd22daf63e26b2",
+      "git_mode": "100644",
+      "original_sha256": "b5095777fdcdb0a3b142491b47a09fb3d6108473f242f98b99ab8fb64839ad28",
+      "size_bytes": 9306,
+      "current_sha256": "b5095777fdcdb0a3b142491b47a09fb3d6108473f242f98b99ab8fb64839ad28",
+      "current_size_bytes": 9306,
+      "byte_identical": true,
+      "references_main": [
+        "docs/differentiable_path.md",
+        "tests/test_autograd_inverse.py"
+      ],
+      "references_parent": [
+        "docs/differentiable_path.md",
+        "tests/test_autograd_inverse.py"
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import hashlib",
+        "import math",
+        "import pathlib",
+        "import subprocess",
+        "import torch",
+        "from tensorlbm.autograd_path import InletSpec, OutletSpec, WallSpec, obstacle_force, rollout",
+        "from tensorlbm.boundaries3d import sphere_mask",
+        "from tensorlbm.d3q19 import equilibrium3d"
+      ]
+    },
+    {
+      "old_path": "scripts/pulse_metrics_probe.py",
+      "new_path": "development/verification/acoustic-pulse-history/pulse_metrics_probe.py",
+      "reason": "historical acoustic metrics diagnostic",
+      "original_retained_path": "development/verification/acoustic-pulse-history/pulse_metrics_probe.py",
+      "original_git_blob": "03f1e485f934d8af323ff742bf95e50a399a0f21",
+      "git_mode": "100644",
+      "original_sha256": "2afa8ab2c2a992b636b8a671f0edc1acec928940c45bd967e68060840b970f65",
+      "size_bytes": 3554,
+      "current_sha256": "2afa8ab2c2a992b636b8a671f0edc1acec928940c45bd967e68060840b970f65",
+      "current_size_bytes": 3554,
+      "byte_identical": true,
+      "references_main": [],
+      "references_parent": [],
+      "imports": [
+        "import json",
+        "import time",
+        "import numpy as np",
+        "from tensorlbm.acoustic_pulse_2d import CS, anisotropy_residual, envelope_exponent, exact_pulse_radial, fd_wave_pulse, radial_profile, simulate_pulse_2d, travel_time_speed, waveform_error"
+      ]
+    }
+  ],
+  "actual_runtime": {
+    "platform": "CPU; torch 2.15.0+cpu, numpy 2.5.5, scipy 1.17.0; OMP/MKL/OpenBLAS threads=1, CUDA_VISIBLE_DEVICES empty; PYTHONPATH=checkout/src:checkout plus actual runtime dependencies",
+    "receipt": {
+      "path": "development/verification/acoustic-pulse-history/path-replay-receipt.json.gz",
+      "sha256": "daf6428e4e6c65b94acf128274276537a98eebc50b4eb3cfd6ff7239de81011a",
+      "size_bytes": 3228
+    },
+    "poiseuille": {
+      "args": "--ny 25 --steps 200",
+      "stdout_byte_identical": true,
+      "steady": false,
+      "qualification": "path smoke only"
+    },
+    "inverse": {
+      "before_args": "--out <scratch>/baseline",
+      "after_args": "--check <scratch>/baseline",
+      "baseline": {
+        "sha256": "23cfe2bb6c128bc97f9881da85d6cd2b29401cfb288e53ceb7746a68f4c28c8e",
+        "size_bytes": 1171413
+      },
+      "baseline_commit": "4b52e8a965d9766665af1f7a4b232f105f932c7e",
+      "tensor_configs_equal": 5,
+      "historical_02275f55_baseline": "not available; fresh same-parent baseline is not a historical qualification"
+    },
+    "pulse": {
+      "command": "python <script> from scratch cwd with runs/ present",
+      "tiers": [
+        16,
+        12,
+        8
+      ],
+      "all_metrics_equal_except": "wall_s",
+      "formal_case_status_unchanged": "pending"
+    },
+    "pytest": {
+      "command": "TENSORLBM_INVERSE_BASELINE_DIR=<fresh scratch baseline> python -m pytest -q tests/test_autograd_inverse.py::test_default_path_bitwise_vs_baseline_artifacts tests/test_two_layer_poiseuille_entry.py tests/test_acoustic_pulse_2d.py",
+      "passed": 12,
+      "warnings": 2,
+      "triton": "absent; unrelated accelerator tests were ignored during collection"
+    }
+  },
+  "scientific_acceptance": "not_evaluated",
+  "retained_roots": {
+    "scripts": "500 remaining legacy files including unresolved launcher/data dependencies",
+    "xval": "incomplete compatibility/evidence audit",
+    "models": "checkpoint input/published URL unresolved"
+  }
+}

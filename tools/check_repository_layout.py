@@ -46,6 +46,9 @@ RETIRED_ROOT_DIRECTORIES = {
     "tmp",
 }
 RETIRED_FILES = {
+    "scripts/run_two_layer_poiseuille_check.py",
+    "scripts/gen_autograd_inverse_baseline.py",
+    "scripts/pulse_metrics_probe.py",
     "scripts/diag_rb_spinup.py",
     "scripts/diag_dhc_spinup.py",
     "scripts/patch_thermal_dT.py",

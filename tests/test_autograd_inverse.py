@@ -14,7 +14,7 @@ variables:
    stream -> boundary conditions -> soft bounce-back), and the default
    ``soft=None`` chain is bit-for-bit unchanged — both in-test and against
    the frozen baseline artefacts of the pre-feature commit
-   (``scripts/gen_autograd_inverse_baseline.py``, env-gated);
+   (``development/verification/autograd-inverse-baseline/gen_autograd_inverse_baseline.py``, env-gated);
 3. the hard limit: at a saturating temperature the whole soft chain (states,
    probes, drag) degenerates ``torch.equal``-exactly to the hard-mask chain,
    and the soft force satisfies the per-step action-reaction balance
@@ -367,14 +367,20 @@ def test_soft_none_default_path_bitwise_unchanged() -> None:
 
 @pytest.mark.skipif(
     os.environ.get(BASELINE_ENV) is None,
-    reason=f"{BASELINE_ENV} not set (baseline.pt from scripts/gen_autograd_inverse_baseline.py)",
+    reason=f"{BASELINE_ENV} not set (baseline.pt from development/verification/autograd-inverse-baseline/gen_autograd_inverse_baseline.py)",
 )
 def test_default_path_bitwise_vs_baseline_artifacts() -> None:
     """Default-path rollouts vs the frozen baseline.pt of the pre-feature
     commit 02275f55 (configs regenerated through the generator script, so
     the two sides cannot drift apart)."""
     repo_root = pathlib.Path(__file__).resolve().parents[1]
-    script = repo_root / "scripts" / "gen_autograd_inverse_baseline.py"
+    script = (
+        repo_root
+        / "development"
+        / "verification"
+        / "autograd-inverse-baseline"
+        / "gen_autograd_inverse_baseline.py"
+    )
     spec = importlib.util.spec_from_file_location("gen_inv_baseline", script)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)

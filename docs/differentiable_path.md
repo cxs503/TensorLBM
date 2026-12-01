@@ -389,7 +389,7 @@ path is untouched: `test_soft_none_default_path_bitwise_unchanged` replays
 the original chain by hand, and the env-gated
 `test_default_path_bitwise_vs_baseline_artifacts` compares against the
 frozen `baseline.pt` artefacts generated at the pre-feature commit 02275f55
-(`scripts/gen_autograd_inverse_baseline.py --check /srv/tensor/shared/tmp/inv_base`,
+(`development/verification/autograd-inverse-baseline/gen_autograd_inverse_baseline.py --check /srv/tensor/shared/tmp/inv_base`,
 sha256 3e47242b71c64ae4...). The action-reaction identity itself is verified
 to machine precision in a periodic box (`F = -d(momentum)/dt`, rel 5.6e-15).
 
@@ -493,7 +493,7 @@ window-mean momentum-exchange drag over the probe window, fp64:
   hard limit (state/probes/drag), action-reaction balance, FD gradient
   cross-checks for all five parameters, checkpoint equality, CUDA parity,
   the C_D convergence table and the radius-recovery optimisation.
-* `scripts/gen_autograd_inverse_baseline.py` — baseline artefact
+* `development/verification/autograd-inverse-baseline/gen_autograd_inverse_baseline.py` — baseline artefact
   generator/checker (5 configs, CPU-deterministic, `torch.equal`).
 * `examples/inverse_design.py` — the demos above
   (`--param {radius,semi-axis}`, `--target {soft,hard}`, `--eps`, `--iters`).
