@@ -491,8 +491,8 @@
   "fresh_receipts": [
     {
       "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/README.md",
-      "sha256": "7043eeb5d13e0316d8c43ec9de1d909f2343dca016d7d1a077ad382e3d5fd91c",
-      "size_bytes": 3528
+      "sha256": "dd2b8a6f5872f1b9630add7e040cec43f02011be6079b42220f8732ffd2eda40",
+      "size_bytes": 3531
     },
     {
       "path": "development/verification/package_runtime_contract/replays/2026-12-01-e1b371c7/after-data-contract.log",
