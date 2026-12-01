@@ -324,3 +324,8 @@ The [P155-N08 stability handoff](migrations/von-neumann-p155-n08-handoff-2026-12
 archives the historical runner and aggregator together. The published report
 keeps its URL and historical tables. The registered CPU compatibility replay
 retains the reduced-sample C1 verdict independently of the full campaign.
+
+The [IN70-N01 DG case handoff](migrations/dg-in70-n01-case-handoff-2026-12-02.json)
+places all three verification drivers with their registered benchmark. CPU
+replays preserve numerical output across paths and record the three tests that
+also failed on main. The published report keeps its URL and historical scope.

@@ -4,15 +4,16 @@
 Every number is read from the per-benchmark JSON written by
 ``run_dg_verification.py`` -- nothing is typed by hand.
 
-    PYTHONPATH=src python scripts/verdict_dg_verification.py
+    PYTHONPATH=src python benchmarks/case_pool/dg_convection_diffusion_in70_n01/verdict_dg_verification.py
 """
 
 from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = Path(__file__).absolute().parents[3]
 ART = os.path.join(HERE, "artifacts", "IN70_N01")
 
 
@@ -51,9 +52,7 @@ def main() -> int:
             "pass": bool(p2 >= 2.7),
             "evidence": "artifacts/IN70_N01/rotating_cone.json",
         }
-        crit["cone_L2_table"] = {
-            f"P{r['degree']}_n{r['n_cells']}": r["L2"] for r in cone["rows"]
-        }
+        crit["cone_L2_table"] = {f"P{r['degree']}_n{r['n_cells']}": r["L2"] for r in cone["rows"]}
     if gauss:
         g1 = gauss["orders"]["P1"]["L2"]["order_last_pair"]
         g2 = gauss["orders"]["P2"]["L2"]["order_last_pair"]
@@ -98,9 +97,7 @@ def main() -> int:
                 for r in iso["rows"]
             ],
             "pass_up_to_t200": all(r["shock_pos_err_rel"] < 0.02 for r in rows),
-            "t400_degraded": [
-                r["shock_pos_err_rel"] for r in iso["rows"] if r["t"] > 200.0
-            ],
+            "t400_degraded": [r["shock_pos_err_rel"] for r in iso["rows"] if r["t"] > 200.0],
             "evidence": "artifacts/IN70_N01/sod_isothermal.json",
         }
     if sod:
@@ -142,9 +139,7 @@ def main() -> int:
         "module": "src/tensorlbm/dg_verification",
         "criteria": crit,
         "n_pass": sum(1 for v in crit.values() if isinstance(v, dict) and v.get("pass")),
-        "n_fail": sum(
-            1 for v in crit.values() if isinstance(v, dict) and v.get("pass") is False
-        ),
+        "n_fail": sum(1 for v in crit.values() if isinstance(v, dict) and v.get("pass") is False),
         "honest_failures": [
             "rotating-cone convergence order (kink-limited + P2 error floor)",
             "ideal-gas (gamma=1.4) Sod shock position (Rusanov contact diffusion)",

@@ -5,6 +5,14 @@
 **Evidence bundle:** `artifacts/IN70_N01/` (`*.json` per benchmark, `VERDICT.json`, `fields_*.npz`, `figures/`)
 **Machine gate:** `tests/test_dg_verification.py` (38 tests)
 
+
+> **2026-12-02 case placement.** The original IN70-N01 raw outputs are absent
+> from the migration baseline. The [CPU compatibility replay](../benchmarks/case_pool/dg_convection_diffusion_in70_n01/replay/comparison.json.gz)
+> used smaller grids for several arms and retained the 2000-cell isothermal Sod
+> domain. Its [migration ledger](architecture/migrations/dg-in70-n01-case-handoff-2026-12-02.json)
+> records the numerical parity and the three baseline test failures. The
+> historical tables below retain their original scope.
+
 ---
 
 ## 1. Case introduction — what is being verified, and why DG
@@ -60,9 +68,9 @@ src/tensorlbm/dg_verification/
   stability.py  measured spectral radii of the assembled 1-D operators →
                 the time step (c_adv = 6.0/11.84/19.16, κ = 36/148/439 for p=1/2/3)
   benchmarks.py the six benchmarks; every number below is produced by it
-scripts/run_dg_verification.py   → artifacts/IN70_N01/*.json + fields_*.npz
-scripts/plot_dg_verification.py  → artifacts/IN70_N01/figures/*.png
-scripts/verdict_dg_verification.py → artifacts/IN70_N01/VERDICT.json
+benchmarks/case_pool/dg_convection_diffusion_in70_n01/run_dg_verification.py   → artifacts/IN70_N01/*.json + fields_*.npz
+benchmarks/case_pool/dg_convection_diffusion_in70_n01/plot_dg_verification.py  → artifacts/IN70_N01/figures/*.png
+benchmarks/case_pool/dg_convection_diffusion_in70_n01/verdict_dg_verification.py → artifacts/IN70_N01/VERDICT.json
 tests/test_dg_verification.py    → 38 machine gates
 ```
 
@@ -291,9 +299,9 @@ counted as verified.
 
 ```bash
 CUDA_VISIBLE_DEVICES="" PYTHONPATH=src python -m pytest tests/test_dg_verification.py -q
-PYTHONPATH=src python scripts/run_dg_verification.py --bench all      # ~6 min, 128-core box
-PYTHONPATH=src python scripts/plot_dg_verification.py
-PYTHONPATH=src python scripts/verdict_dg_verification.py
+PYTHONPATH=src python benchmarks/case_pool/dg_convection_diffusion_in70_n01/run_dg_verification.py --bench all      # ~6 min, 128-core box
+PYTHONPATH=src python benchmarks/case_pool/dg_convection_diffusion_in70_n01/plot_dg_verification.py
+PYTHONPATH=src python benchmarks/case_pool/dg_convection_diffusion_in70_n01/verdict_dg_verification.py
 ```
 
 Artifacts: `artifacts/IN70_N01/{rotating_cone,rotating_gaussian,mms,sod,

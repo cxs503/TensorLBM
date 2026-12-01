@@ -1,7 +1,7 @@
 """The five IN70-N01 acceptance benchmarks for the DG verification ladder.
 
 Each benchmark returns a plain ``dict`` (JSON-serialisable) holding the raw
-numbers plus the machine-checkable verdicts; ``scripts/run_dg_verification.py``
+numbers plus the machine-checkable verdicts; ``benchmarks/case_pool/dg_convection_diffusion_in70_n01/run_dg_verification.py``
 writes the bundle to ``artifacts/IN70_N01/`` and renders the figures.
 
 B1 ``rotating_cone``   LeVeque rotating cone on [0,1]^2, velocity field

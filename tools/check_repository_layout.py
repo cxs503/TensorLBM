@@ -46,6 +46,9 @@ RETIRED_ROOT_DIRECTORIES = {
     "tmp",
 }
 RETIRED_FILES = {
+    "scripts/run_dg_verification.py",
+    "scripts/plot_dg_verification.py",
+    "scripts/verdict_dg_verification.py",
     "scripts/run_lbm_von_neumann_stability_campaign.py",
     "scripts/summarize_lbm_von_neumann_campaign.py",
     "scripts/run_gap_diff_boundary_grad.py",

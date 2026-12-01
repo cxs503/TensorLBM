@@ -3,9 +3,9 @@
 
 Examples
 --------
-    PYTHONPATH=src python scripts/run_dg_verification.py --bench all
-    PYTHONPATH=src python scripts/run_dg_verification.py --bench cone --cone-n 16 32 64
-    PYTHONPATH=src python scripts/run_dg_verification.py --bench figure-data   # fields only
+    PYTHONPATH=src python benchmarks/case_pool/dg_convection_diffusion_in70_n01/run_dg_verification.py --bench all
+    PYTHONPATH=src python benchmarks/case_pool/dg_convection_diffusion_in70_n01/run_dg_verification.py --bench cone --cone-n 16 32 64
+    PYTHONPATH=src python benchmarks/case_pool/dg_convection_diffusion_in70_n01/run_dg_verification.py --bench figure-data   # fields only
 
 Every benchmark writes ``artifacts/IN70_N01/<name>.json``; the stashed numpy
 fields of the last run are written to ``artifacts/IN70_N01/fields.npz`` for the
@@ -20,13 +20,13 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 
 from tensorlbm.dg_verification import benchmarks as B
 
-OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                       "artifacts", "IN70_N01")
+OUT_DIR = os.path.join(Path(__file__).absolute().parents[3], "artifacts", "IN70_N01")
 
 BENCHES = {
     "cone": B.bench_rotating_cone,
@@ -66,20 +66,29 @@ def main(argv=None) -> int:
     written = []
 
     if args.bench in ("all", "cone"):
-        written.append(_write("rotating_cone", B.bench_rotating_cone(
-            n_list=tuple(args.cone_n), degrees=tuple(args.cone_degrees))))
+        written.append(
+            _write(
+                "rotating_cone",
+                B.bench_rotating_cone(n_list=tuple(args.cone_n), degrees=tuple(args.cone_degrees)),
+            )
+        )
     if args.bench in ("all", "mms"):
-        written.append(_write("mms", B.bench_mms(
-            n_list=tuple(args.mms_n), degrees=tuple(args.mms_degrees))))
+        written.append(
+            _write("mms", B.bench_mms(n_list=tuple(args.mms_n), degrees=tuple(args.mms_degrees)))
+        )
     if args.bench in ("all", "sod"):
-        written.append(_write("sod", B.bench_sod(
-            n_list=tuple(args.sod_n), degrees=tuple(args.sod_degrees))))
+        written.append(
+            _write("sod", B.bench_sod(n_list=tuple(args.sod_n), degrees=tuple(args.sod_degrees)))
+        )
     if args.bench in ("all", "iso"):
-        written.append(_write("sod_isothermal", B.bench_sod_isothermal(
-            n_cells=args.iso_n, degrees=tuple(args.iso_degrees))))
+        written.append(
+            _write(
+                "sod_isothermal",
+                B.bench_sod_isothermal(n_cells=args.iso_n, degrees=tuple(args.iso_degrees)),
+            )
+        )
     if args.bench in ("all", "square"):
-        written.append(_write("square_wave", B.bench_square_wave(
-            n_list=tuple(args.square_n))))
+        written.append(_write("square_wave", B.bench_square_wave(n_list=tuple(args.square_n))))
     if args.bench in ("all", "mass"):
         written.append(_write("mass_ledger", B.bench_mass_ledger()))
 

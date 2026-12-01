@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the IN70-N01 figures from the JSON bundle + stashed numpy fields.
 
-    PYTHONPATH=src python scripts/plot_dg_verification.py
+    PYTHONPATH=src python benchmarks/case_pool/dg_convection_diffusion_in70_n01/plot_dg_verification.py
 
 Every figure is produced from ``artifacts/IN70_N01/*.json`` and
 ``artifacts/IN70_N01/fields.npz`` (written by ``run_dg_verification.py``) -- no
@@ -13,6 +13,7 @@ from __future__ import annotations
 import glob
 import json
 import os
+from pathlib import Path
 
 import matplotlib
 
@@ -20,7 +21,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = Path(__file__).absolute().parents[3]
 ART = os.path.join(HERE, "artifacts", "IN70_N01")
 FIG = os.path.join(ART, "figures")
 
@@ -55,13 +56,17 @@ def fig_convergence(cone, mms, gauss=None):
         if not data:
             continue
         for key, style in (("P1", "o-"), ("P2", "s-"), ("P3", "^-")):
-            rows = [r for r in data["rows"] if f"P{ r['degree']}" == key]
+            rows = [r for r in data["rows"] if f"P{r['degree']}" == key]
             if not rows:
                 continue
             h = [r["h"] for r in rows]
             e = [r["L2"] for r in rows]
-            ax.loglog(h, e, style, label=f"{key} measured (order "
-                                         f"{data['orders'][key]['L2']['order_last_pair']:.2f})")
+            ax.loglog(
+                h,
+                e,
+                style,
+                label=f"{key} measured (order {data['orders'][key]['L2']['order_last_pair']:.2f})",
+            )
             if "theory" in data["orders"][key] and rows:
                 th = data["orders"][key]["theory"]
                 ref = e[0] * (np.array(h) / h[0]) ** th
@@ -69,11 +74,15 @@ def fig_convergence(cone, mms, gauss=None):
         if gauss:
             g = gauss
             for key, style in (("P1", "o:"), ("P2", "s:")):
-                rows = [r for r in g["rows"] if f"P{ r['degree']}" == key]
+                rows = [r for r in g["rows"] if f"P{r['degree']}" == key]
                 if not rows:
                     continue
-                ax.loglog([r["h"] for r in rows], [r["L2"] for r in rows], style,
-                          label=f"{key} smooth Gaussian")
+                ax.loglog(
+                    [r["h"] for r in rows],
+                    [r["L2"] for r in rows],
+                    style,
+                    label=f"{key} smooth Gaussian",
+                )
         ax.set_xlabel("h = 1/N")
         ax.set_ylabel("L2 error")
         ax.set_title(title, fontsize=9)
@@ -98,8 +107,14 @@ def fig_cone_fields(fl):
         if key not in fl:
             continue
         a = fl[key]
-        im = ax.imshow(a.mean(axis=(-1, -2)), origin="lower", extent=(0, 1, 0, 1),
-                       vmin=0, vmax=1, cmap="viridis")
+        im = ax.imshow(
+            a.mean(axis=(-1, -2)),
+            origin="lower",
+            extent=(0, 1, 0, 1),
+            vmin=0,
+            vmax=1,
+            cmap="viridis",
+        )
         ax.set_title(title, fontsize=9)
         ax.set_xlabel("x")
         ax.set_ylabel("y")
@@ -117,8 +132,10 @@ def fig_sod(sod, iso, fl):
     if fl is not None and "sod_exact_x" in fl:
         x = fl["sod_exact_x"]
         axes[0].plot(x, fl["sod_exact_rho"], "k-", lw=1.0, label="exact Riemann")
-        for key, style, lab in (("sod_P1_n200_rho", "b--", "DG P1 N=200"),
-                                ("sod_P2_n200_rho", "r-.", "DG P2 N=200")):
+        for key, style, lab in (
+            ("sod_P1_n200_rho", "b--", "DG P1 N=200"),
+            ("sod_P2_n200_rho", "r-.", "DG P2 N=200"),
+        ):
             if key in fl:
                 xc = fl[key.replace("_rho", "_xc")]
                 axes[0].plot(xc, fl[key], style, lw=1.0, label=lab)
@@ -129,8 +146,10 @@ def fig_sod(sod, iso, fl):
     if fl is not None and "iso_P1_t100_xc" in fl:
         xc = fl["iso_P1_t100_xc"]
         axes[1].plot(xc, fl["iso_P1_t100_rho_exact"], "k-", lw=1.0, label="isothermal exact")
-        for key, style, lab in (("iso_P1_t100_rho", "b--", "DG P1"),
-                                ("iso_P2_t100_rho", "r-.", "DG P2")):
+        for key, style, lab in (
+            ("iso_P1_t100_rho", "b--", "DG P1"),
+            ("iso_P2_t100_rho", "r-.", "DG P2"),
+        ):
             if key in fl:
                 axes[1].plot(fl[key.replace("_rho", "_xc")], fl[key], style, lw=1.0, label=lab)
         axes[1].set_xlim(900, 1200)
@@ -143,8 +162,12 @@ def fig_sod(sod, iso, fl):
             r = [x for x in rows if x["degree"] == p]
             if not r:
                 continue
-            axes[2].plot([x["t"] for x in r], [100 * x["shock_pos_err_rel"] for x in r], style,
-                         label=f"DG P{p} vs exact")
+            axes[2].plot(
+                [x["t"] for x in r],
+                [100 * x["shock_pos_err_rel"] for x in r],
+                style,
+                label=f"DG P{p} vs exact",
+            )
         lbm_err = []
         lbm_t = []
         for x in rows:
@@ -173,12 +196,26 @@ def fig_square(square, fl):
     fig, axes = plt.subplots(1, 2, figsize=(11, 3.9))
     for n, style in ((100, "-"), (200, "--"), (400, ":")):
         if f"square_lim_n{n}_x" in fl:
-            axes[0].step(fl[f"square_lim_n{n}_x"], fl[f"square_lim_n{n}_mean"], style,
-                         where="mid", lw=1.2, label=f"TVB minmod N={n}")
-            axes[1].step(fl[f"square_unlim_n{n}_x"], fl[f"square_unlim_n{n}_mean"], style,
-                         where="mid", lw=1.2, label=f"unlimited N={n}")
-    for ax, title in ((axes[0], "limiter ON: no new extrema (TVD)"),
-                      (axes[1], "limiter OFF: Gibbs oscillations")):
+            axes[0].step(
+                fl[f"square_lim_n{n}_x"],
+                fl[f"square_lim_n{n}_mean"],
+                style,
+                where="mid",
+                lw=1.2,
+                label=f"TVB minmod N={n}",
+            )
+            axes[1].step(
+                fl[f"square_unlim_n{n}_x"],
+                fl[f"square_unlim_n{n}_mean"],
+                style,
+                where="mid",
+                lw=1.2,
+                label=f"unlimited N={n}",
+            )
+    for ax, title in (
+        (axes[0], "limiter ON: no new extrema (TVD)"),
+        (axes[1], "limiter OFF: Gibbs oscillations"),
+    ):
         ax.axhline(1.0, color="k", lw=0.6)
         ax.axhline(0.0, color="k", lw=0.6)
         ax.set_ylim(-0.15, 1.15)
