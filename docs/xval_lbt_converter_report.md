@@ -135,3 +135,8 @@ python -m tensorlbm.xval --out artifacts/xval_lbt_converter
 # Run the test suite
 python -m pytest tests/test_xval_lbt_converter.py -v
 ```
+
+The [historical unit-converter figure generator](../development/verification/lbt-converter-history/README.md)
+and [case discovery entry](../benchmarks/cross_validation/lbt_converter_history/README.md)
+record the original generator bytes and the later path replay. The latter is
+not recovery of the original archived report data and is not a new validation verdict.

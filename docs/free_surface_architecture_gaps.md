@@ -42,7 +42,7 @@
 
 ### A1. 对 `psi_exp`，库耦合 G 单调控制共存密度比（实测）
 
-`scripts/measure_coexistence.py`（已用 `psi_exp G=5 → 比 12.58` 对存档 12.3 复核）：
+`development/verification/scmp-spinodal-coexistence-history/measure_coexistence.py`（已用 `psi_exp G=5 → 比 12.58` 对存档 12.3 复核）：
 
 | G（库耦合） | ρ_v | ρ_l | 密度比 |
 |---|---|---|---|
@@ -371,7 +371,7 @@ Guo（守恒形式）稳定域：τ ≳ 0.70（τ=0.60/0.65 于 step 20–1020 �
 | 类别 | 位置 |
 |---|---|
 | 障碍 A 主档 | `benchmarks/pending/dam_break_sc/README.md`、`REPORT_SCMP_vs_FS2D.md`、`force_form_sweep.json`、`guo_sweep.json`、`result.json` |
-| 障碍 A 代码（opt-in） | `src/tensorlbm/multiphase.py`（`forcing`, `scheme`, `make_psi_carnahan_starling`）、`scripts/measure_coexistence.py` |
+| 障碍 A 代码（opt-in） | `src/tensorlbm/multiphase.py`（`forcing`, `scheme`, `make_psi_carnahan_starling`）、`development/verification/scmp-spinodal-coexistence-history/measure_coexistence.py` |
 | 障碍 B 主档 | `benchmarks/pending/dam_break_3d_mm/README.md`、`result.json` |
 | 障碍 B 数据 | `development/archived/historical_runs/fs_verify_wallslip_20260929/`（36 组 a=8 + v3 受控环境）、`development/archived/historical_runs/fs_pclosure_20260929/`（三件套） |
 | 障碍 B 代码（opt-in） | `src/tensorlbm/free_surface_lbm.py`（`TL_FS_WALL_SLIP/SHELL_MODE/ABB_MODE/GAS_CHANNEL/LIQ_TO_IFACE/APRIME/TOGAS_EPS`） |
