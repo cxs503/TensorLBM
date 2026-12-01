@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "base_main": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+  "base_main_tree": "9ae9baa9fdbf11dc7c2254934adb1306ab1bf1a4",
+  "dependent_draft_head": "c0013a54ae4e61f1b9f6884b98f34d26cd5fc3ab",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "legacy_scripts_counts": {
+    "actual_main": 541,
+    "previous_draft": 488,
+    "candidate": 486
+  },
+  "moves": [
+    {
+      "old_path": "scripts/verify_lbm_analytic_convergence.py",
+      "new_path": "benchmarks/case_pool/d3q19_bgk_analytic_verification/run.py",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "05dd5567d92db5b5b1cada5679ca39913503a193",
+        "sha256": "fbe065e5115b92f54e8f15cc243d078489091e267b07c687bc1801b97b501b4b",
+        "size_bytes": 15264
+      },
+      "destination": {
+        "path": "benchmarks/case_pool/d3q19_bgk_analytic_verification/run.py",
+        "sha256": "9054ab00bdc2495a7259e7a979807f2eb8155a840963b872ff6773ad377e7f8a",
+        "size_bytes": 15557
+      },
+      "compatibility": "Stable x86 replay path via --output-dir; default preserves the ignored report-output directory. Historical script remains available at the pinned revision."
+    },
+    {
+      "old_path": "scripts/plot_ci_gate_evidence.py",
+      "new_path": "development/verification/lbm_analytic_verification/plot_ci_gate_evidence.py",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "d61cddf21aeb98eb4201276130e6e781b3e4c0bd",
+        "sha256": "033e4d6c6952c65652ff4d4d2a74037e1461613c79a16fa362f926f20658cece",
+        "size_bytes": 4399
+      },
+      "destination": {
+        "path": "development/verification/lbm_analytic_verification/plot_ci_gate_evidence.py",
+        "sha256": "b0a45e857d1a8a67e2106d9e9cff842506d722caaf5301a21a18d144dbd9b4e5",
+        "size_bytes": 4744
+      },
+      "compatibility": "Documented renderer uses --ledger and --output; default writes to the ignored replay directory. Published report and figure URLs are stable."
+    }
+  ],
+  "active_consumers": [
+    "docs/README.md",
+    "docs/lbm_analytic_verification_r1.md",
+    "docs/m4644_ci_heal_r1.md",
+    "docs/m4645_ci_red_fix_evidence.md",
+    "tests/test_lbm_analytic_verification_assets.py",
+    "tests/test_lbm_verification_evidence.py"
+  ],
+  "unchanged_case_input": {
+    "path": "tests/test_lbm_verification.py",
+    "git_mode": "100644",
+    "git_blob": "24264387b48582cc810c4375c43bd77d52ed6292",
+    "sha256": "7717f6938467926935d11814abc8f8d4e56f820d7872955faa97dade6e3190b1",
+    "size_bytes": 47111
+  },
+  "historical_asset_gap": {
+    "paths": [
+      "artifacts/lbm_analytic_verification/convergence.json",
+      "artifacts/lbm_analytic_verification/convergence.png",
+      "artifacts/lbm_analytic_verification/tables.md",
+      "docs/assets/m4645/ci_gates.png"
+    ],
+    "verification": "Paths were absent in the main and dependent trees. Available Git history did not contain these files. No historical original is asserted. Published LoongArch R1 numerical tables are preserved."
+  },
+  "new_replay_assets": [
+    {
+      "path": "benchmarks/case_pool/d3q19_bgk_analytic_verification/evidence/convergence.json",
+      "sha256": "1c535232364170c32099f94670019a38f865763318dbfb56b4d39fee098bdeb0",
+      "size_bytes": 7239
+    },
+    {
+      "path": "benchmarks/case_pool/d3q19_bgk_analytic_verification/evidence/convergence.png",
+      "sha256": "2d7121790aa0305511796b106064c50afab3f9bd04e7a7328511c8b38c4454b2",
+      "size_bytes": 152195
+    },
+    {
+      "path": "benchmarks/case_pool/d3q19_bgk_analytic_verification/evidence/tables.md",
+      "sha256": "090e0a1d85af52f840eb78dafb998d50c4e0ec59a354ef67f76657aed765edfa",
+      "size_bytes": 1975
+    },
+    {
+      "path": "docs/assets/m4645/ci_gates.png",
+      "sha256": "42ebe67dbf9208563be80b5a3832cd6fe4c775b41e8073ebe51fa22416fbb1e1",
+      "size_bytes": 64516
+    }
+  ],
+  "replay": {
+    "environment": {
+      "machine": "x86_64",
+      "python": "3.12.14",
+      "torch": "2.15.0+cpu",
+      "matplotlib": "3.11.2",
+      "device": "cpu",
+      "threads": 1
+    },
+    "commands": [
+      "python benchmarks/case_pool/d3q19_bgk_analytic_verification/run.py --output-dir artifacts/lbm_analytic_verification",
+      "python development/verification/lbm_analytic_verification/plot_ci_gate_evidence.py --ledger artifacts/lbm_analytic_verification/convergence.json --output artifacts/lbm_analytic_verification/ci_gates.png"
+    ],
+    "before_after": "Both original and moved drivers exited 0. Both PNGs were byte-identical. JSON fields matched exactly except elapsed time. The Markdown changed in the script provenance line and elapsed time only.",
+    "duration_seconds": {
+      "original": 33.8,
+      "moved": 30.6
+    },
+    "scope": "Original A–D case gate and negative controls only. The archive figure's left panel retains historical gate counts. Its right panel is the fresh CPU result. No native runner parity or overall scientific acceptance is claimed."
+  },
+  "retained_roots": {
+    "xval": "Unverified campaign compatibility, missing original inputs and baseline failures such as graph_unroll_les_parameter collection remain explicit in the existing ledgers.",
+    "scripts": "Other unverified runtime and published references remain.",
+    "models": "The existing published checkpoint path remains pending input and retrieval compatibility."
+  },
+  "external_compatibility": "Untracked clients that invoke retired scripts by filename could require updating. The original script bytes are available at the recorded dependent revision."
+}

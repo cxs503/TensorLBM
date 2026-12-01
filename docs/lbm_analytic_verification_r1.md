@@ -1,7 +1,10 @@
 # D3Q19 BGK 解析解验证 — R1（validation-debt burn-down）
 
+> 2026-12-02 补记。正文表格保留 R1 的 LoongArch 历史实测值。下图与「本次 CPU 复跑产物」表来自独立的 x86_64 CPU 复跑。此前所述原始图和账本在本次迁移基线的 Git 树中缺失。
+> [复跑环境和校验和](architecture/migrations/d3q19-analytic-evidence-2026-12-02.json)。
+
 **范围.** `tests/test_lbm_verification.py`（4 个解析解案例 + 1 个负控）、
-`scripts/verify_lbm_analytic_convergence.py`（provenance 脚本）、
+[`run.py`](../benchmarks/case_pool/d3q19_bgk_analytic_verification/run.py)（provenance 脚本）、
 `tests/ci_quarantine.txt`（4 个节点 ID 退役）。
 **`src/` 未改动** —— 本变更只做验证，所以下面所有数字同时就是对
 `solver3d.collide_bgk3d` / `stream3d`、`boundaries3d.bounce_back_cells_3d`、
@@ -109,7 +112,7 @@ Device `cpu`, asserted dtype `float32`, machine `loongarch64`, test tolerance 1 
 
 Runtime 176.3 s on one CPU thread, observed order: A ['4.01', '4.00'], C ['2.03', '2.06'].
 
-![解析解验证收敛性](../artifacts/lbm_analytic_verification/convergence.png)
+![D3Q19 BGK 解析解验证收敛性，2026-12-02 x86_64 CPU 复跑](../benchmarks/case_pool/d3q19_bgk_analytic_verification/evidence/convergence.png)
 
 *图：左 = 剪切波粘度的 `kΔx` 收敛（float64，实测斜率 4.0）；中 = 三个槽道案例的
 高度细化（浮点断言 dtype）；右 = `n_y=12` 的 Poiseuille 剖面与解析抛物线叠加。*
@@ -190,17 +193,16 @@ C 的裕度刻意只有 ~3×：它是唯一由**离散误差主导**的案例，
 python -m pytest -q tests/test_lbm_verification.py        # 5 passed
 
 # provenance 层：重算本文所有数字 + 图 + 表，并自检（canonical < 1%、细化收敛、负控被检出）
-python scripts/verify_lbm_analytic_convergence.py         # 退出码 0 = 全部通过
+python benchmarks/case_pool/d3q19_bgk_analytic_verification/run.py
 ```
 
-产物（与本文件同一提交、由上面第二条命令重新生成，非手改）：
+本次 CPU 复跑产物
 
-| 路径 | 内容 |
+| 文件 | 内容 |
 |---|---|
-| `artifacts/lbm_analytic_verification/convergence.json` | §3/§4/§5 的每一个数字（含 canonical、细化、`steady_budget`、负控、实测阶数） |
-| `artifacts/lbm_analytic_verification/convergence.png` | 上图（3 联图） |
-| `artifacts/lbm_analytic_verification/tables.md` | §3 的 markdown 表（本文直接内联该文件） |
+| [convergence.json](../benchmarks/case_pool/d3q19_bgk_analytic_verification/evidence/convergence.json) | 误差、细化、稳态步数和负控账本 |
+| [convergence.png](../benchmarks/case_pool/d3q19_bgk_analytic_verification/evidence/convergence.png) | 收敛性与速度剖面图 |
+| [tables.md](../benchmarks/case_pool/d3q19_bgk_analytic_verification/evidence/tables.md) | 脚本生成的误差表和运行环境 |
 
-> **入库状态（2026-11-06 修复）**：上表三件产物在 main 上曾经只有命令、没有文件 —— `convergence.png` 从未提交，所以新克隆里 §6 的图是死链，而没有任何测试看着证据侧。本提交把三件产物按上面第二条命令**原样重算并入库**（runtime 170.1 s / float32 断言态 / cpu），并新增 `tests/test_lbm_verification_evidence.py` 把这条链钉住：文档图片链接必须解析到**已入库**文件、账本阈值必须等于 `REL_TOL`(=1 %)、两个负控必须仍被阈值检出。
-
-脚本在本机（loongarch64、CPU 单线程）整跑 **176 s**。
+复跑命令默认将输出写到本地 `artifacts/lbm_analytic_verification/`。
+R1 历史记录中的 LoongArch 单线程运行耗时约 176 秒。

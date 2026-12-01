@@ -308,3 +308,9 @@ shared Martin–Moyce reference recomputation from six tracked inputs without
 running a solver, and preserves actual path-replay evidence for three historical
 figure generators. The new case discovery records do not promote historical or
 abbreviated outputs to scientific acceptance.
+
+The [D3Q19 BGK analytic evidence ledger](migrations/d3q19-analytic-evidence-2026-12-02.json)
+places the four-case verification runner with its benchmark and the historical
+CI figure renderer under development. A fresh x86_64 CPU replay restores the
+links to the two missing figures, the error ledger and tables. The reports
+retain their historical LoongArch results and distinguish the new replay.

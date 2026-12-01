@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Archival figure for ``docs/m4645_ci_red_fix_evidence.md``.
 
-    python scripts/plot_ci_gate_evidence.py
+    python development/verification/lbm_analytic_verification/plot_ci_gate_evidence.py
 
-Writes ``docs/assets/m4645/ci_gates.png`` (2 panels).
+Writes ``artifacts/lbm_analytic_verification/ci_gates.png`` (2 panels) by default.
 
 **This script plots an archive, not a live measurement.**  The red-state counts
 in ``DATA["red"]`` are the numbers that were printed by the commands quoted in
@@ -14,13 +14,14 @@ re-measured on current ``main`` because main is already healed — re-running
 tautology.  The post-fix column is likewise the archived local re-run output.
 
 Panel (b) is *not* archived: the four analytic errors are read from the error
-ledger that ``scripts/verify_lbm_analytic_convergence.py`` regenerates
+ledger that ``benchmarks/case_pool/d3q19_bgk_analytic_verification/run.py`` regenerates
 (``artifacts/lbm_analytic_verification/convergence.json``), so that half of the
 figure is reproducible — run that script first if the ledger is missing.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -29,9 +30,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
-LEDGER = ROOT / "artifacts" / "lbm_analytic_verification" / "convergence.json"
-OUT = ROOT / "docs" / "assets" / "m4645" / "ci_gates.png"
+ROOT = Path(__file__).resolve().parents[3]
+DEFAULT_OUTPUT_DIR = ROOT / "artifacts" / "lbm_analytic_verification"
 
 # Archived gate counts: (label, red-state count, post-fix count).
 # Provenance per row quoted in the evidence document §1/§2 (§4 for the zeros).
@@ -51,8 +51,8 @@ CASES = (
 )
 
 
-def _canonical_errors() -> tuple[list[str], list[float], float]:
-    payload = json.loads(LEDGER.read_text(encoding="utf-8"))
+def _canonical_errors(ledger: Path) -> tuple[list[str], list[float], float]:
+    payload = json.loads(ledger.read_text(encoding="utf-8"))
     canon = payload["canonical"]
     labels, errs = [], []
     for case, label in CASES:
@@ -62,6 +62,11 @@ def _canonical_errors() -> tuple[list[str], list[float], float]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ledger", type=Path, default=DEFAULT_OUTPUT_DIR / "convergence.json")
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_DIR / "ci_gates.png")
+    args = parser.parse_args()
+
     fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.3))
 
     # (a) red -> green per CI gate
@@ -94,7 +99,7 @@ def main() -> int:
     axes[0].grid(alpha=0.3, axis="y")
 
     # (b) the four analytic errors the healed gate now actually executes
-    labels, errs, tol = _canonical_errors()
+    labels, errs, tol = _canonical_errors(args.ledger)
     colours = ["#2a9d8f" if e < tol else "#e76f51" for e in errs]
     bars = axes[1].bar(labels, errs, color=colours)
     axes[1].axhline(tol, color="k", ls="--", lw=1.0, label=f"{tol:g}% acceptance")
@@ -114,9 +119,9 @@ def main() -> int:
     axes[1].set_ylim(min(errs) / 20, tol * 20)
 
     fig.tight_layout()
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT, dpi=120)
-    print(f"wrote {OUT.relative_to(ROOT)}")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(args.output, dpi=120)
+    print(f"wrote {args.output}")
     return 0
 
 

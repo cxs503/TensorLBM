@@ -46,6 +46,8 @@ RETIRED_ROOT_DIRECTORIES = {
     "tmp",
 }
 RETIRED_FILES = {
+    "scripts/plot_ci_gate_evidence.py",
+    "scripts/verify_lbm_analytic_convergence.py",
     "scripts/recompute_mm_errors.py",
     "scripts/generate_acoustic_wave_figures.py",
     "scripts/generate_pore_scale_figures.py",
