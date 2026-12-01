@@ -4,7 +4,7 @@
 Credentials come from the environment (``TENSOR_AGENT_USER`` /
 ``TENSOR_AGENT_PASS``, endpoint ``TENSOR_API_BASE``); nothing is hard-coded and
 no secret is written to disk.  The payload is built by
-``scripts/p154w3_n11_publish.py``.
+``development/audit/historical_report_tools/p154w3_n11_publish.py``.
 """
 
 from __future__ import annotations

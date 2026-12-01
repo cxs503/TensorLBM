@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "base_main": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+  "base_main_tree": "9ae9baa9fdbf11dc7c2254934adb1306ab1bf1a4",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_before": 541,
+  "scripts_tracked_after": 536,
+  "entries": [
+    {
+      "old_path": "scripts/m23186_capability_registry_audit.py",
+      "new_path": "development/audit/historical_report_tools/m23186_capability_registry_audit.py",
+      "git_mode": "100644",
+      "original_git_blob": "e5e3132b9a37f85f54733a3601d4f564e39af457",
+      "original_sha256": "f7aecd350a607ca68a33d8bbe8ef1c6252c0ce3f12813dfbe54bc83f9a78373a",
+      "original_size_bytes": 10043,
+      "current_sha256": "246b4f1d2879200b4b1c1ef940bebbd70a0cfd1bc6ab5fee457248dfdbb3cdeb",
+      "current_size_bytes": 10077,
+      "byte_identical": false,
+      "path_only_replacements": [
+        {
+          "old": "Path(__file__).resolve().parents[1]",
+          "new": "Path(__file__).resolve().parents[3]",
+          "count": 1
+        },
+        {
+          "old": "scripts/m23186_capability_registry_audit.py",
+          "new": "development/audit/historical_report_tools/m23186_capability_registry_audit.py",
+          "count": 1
+        }
+      ],
+      "reference_scan": [
+        "docs/m23186/README.md",
+        "scripts/m23186_capability_registry_audit.py"
+      ],
+      "compatibility": "Static Python parse and exact reversible path-only edits. Repo root resolves at new depth; original raw report inputs retained when tracked. No remote publishing executed."
+    },
+    {
+      "old_path": "scripts/p154w3_n11_publish.py",
+      "new_path": "development/audit/historical_report_tools/p154w3_n11_publish.py",
+      "git_mode": "100644",
+      "original_git_blob": "cdeefebabd9c6926d40a85b32d9f011538c706f1",
+      "original_sha256": "8f3fc05d3f86b9bf9e8696766b6a5d43675880f6036aaab56abb5930753285de",
+      "original_size_bytes": 3782,
+      "current_sha256": "b0204b19d5449ef1f5e25029d44f491998b936a1b4b4cf592055669ec421a849",
+      "current_size_bytes": 3782,
+      "byte_identical": false,
+      "path_only_replacements": [
+        {
+          "old": "Path(__file__).resolve().parents[1]",
+          "new": "Path(__file__).resolve().parents[3]",
+          "count": 1
+        }
+      ],
+      "reference_scan": [
+        "scripts/p154w3_n11_post_report.py"
+      ],
+      "compatibility": "Static Python parse and exact reversible path-only edits. Repo root resolves at new depth; original raw report inputs retained when tracked. No remote publishing executed."
+    },
+    {
+      "old_path": "scripts/p154w3_n11_post_report.py",
+      "new_path": "development/audit/historical_report_tools/p154w3_n11_post_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "beb01b49ca229dd79bf952eb1f888b6fa82fbff2",
+      "original_sha256": "1069f326dfa4d1b397d371c3c0aa35594e8080c498a8d0eb115cc48ca5eb5222",
+      "original_size_bytes": 1446,
+      "current_sha256": "72adc8e5c661bc6393880766fedb3e096753a25d5955129dda222dbcedad6d5f",
+      "current_size_bytes": 1480,
+      "byte_identical": false,
+      "path_only_replacements": [
+        {
+          "old": "scripts/p154w3_n11_publish.py",
+          "new": "development/audit/historical_report_tools/p154w3_n11_publish.py",
+          "count": 1
+        }
+      ],
+      "reference_scan": [],
+      "compatibility": "Static Python parse and exact reversible path-only edits. Repo root resolves at new depth; original raw report inputs retained when tracked. No remote publishing executed."
+    },
+    {
+      "old_path": "scripts/publish_p92w3_n02_report.py",
+      "new_path": "development/audit/historical_report_tools/publish_p92w3_n02_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "4a03a32bc6a6ae8a0743319e13fc8a92d8df7687",
+      "original_sha256": "3e1b5b4084e181b7375fc063f55798caf212c6a5a9193f44e11b3e5a926a462a",
+      "original_size_bytes": 19391,
+      "current_sha256": "2c15e38e65f15aadd6155abe44852773fbb0d5c5744b89365e4841f5993b53fb",
+      "current_size_bytes": 19391,
+      "byte_identical": false,
+      "path_only_replacements": [
+        {
+          "old": "Path(__file__).resolve().parents[1]",
+          "new": "Path(__file__).resolve().parents[3]",
+          "count": 1
+        }
+      ],
+      "reference_scan": [],
+      "compatibility": "Static Python parse and exact reversible path-only edits. Repo root resolves at new depth; original raw report inputs retained when tracked. No remote publishing executed."
+    },
+    {
+      "old_path": "scripts/publish_p93w3_n02_report.py",
+      "new_path": "development/audit/historical_report_tools/publish_p93w3_n02_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "9735e70c56c1b1dee9981b4fa63bf51f498a6972",
+      "original_sha256": "21640d92bfdbf557765348c7ca261ad898ac321c10ccb9d7bb073652e99701ea",
+      "original_size_bytes": 3158,
+      "current_sha256": "e953619c5719a899a76ec651758d899a71fcd676659e3f130bfbaf7129608cef",
+      "current_size_bytes": 3158,
+      "byte_identical": false,
+      "path_only_replacements": [
+        {
+          "old": "Path(__file__).resolve().parents[1]",
+          "new": "Path(__file__).resolve().parents[3]",
+          "count": 1
+        }
+      ],
+      "reference_scan": [],
+      "compatibility": "Static Python parse and exact reversible path-only edits. Repo root resolves at new depth; original raw report inputs retained when tracked. No remote publishing executed."
+    }
+  ],
+  "consumer_edits": [
+    {
+      "old_path": "docs/m23186/README.md",
+      "new_path": "docs/m23186/README.md",
+      "git_mode": "100644",
+      "original_git_blob": "f3f337b3ec2297645f6255114baef19ba8c9e6e1",
+      "original_sha256": "2025ca758019d793358745e80ff1080754941779fef7816df9bcc47af85fd049",
+      "original_size_bytes": 7441,
+      "current_sha256": "eef67b5e10d719b2c3b8bf1f035fc40171b39b4e51eba6b289a593a96e940a12",
+      "current_size_bytes": 7509,
+      "byte_identical": false,
+      "path_only_replacements": [
+        {
+          "old": "scripts/m23186_capability_registry_audit.py",
+          "new": "development/audit/historical_report_tools/m23186_capability_registry_audit.py",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "unchanged_related_assets": [
+    {
+      "path": "docs/P154W3_N11_CONVECTIVE_MASS_TRANSFER.md",
+      "git_mode": "100644",
+      "original_git_blob": "b19c05daa8d056805e2456d11be3428a813925cf",
+      "original_sha256": "2d9f35d4554b70669808692e83db2c6be6b0ff45061a0fda38fc94805b3e8114",
+      "original_size_bytes": 14059
+    },
+    {
+      "path": "docs/P92W3_N02_THERMAL_RADIATION_VERIFICATION.md",
+      "git_mode": "100644",
+      "original_git_blob": "118e5da16bbf4308d44105cb9f9d10e8d8293789",
+      "original_sha256": "1700c1f2672e8d0cc519ca7d315dafb92b98b0e9b738d7695b6756ae2fd1a206",
+      "original_size_bytes": 16256
+    },
+    {
+      "path": "docs/P93W3_N02_radiation_deck_env.md",
+      "git_mode": "100644",
+      "original_git_blob": "310242b77df1ce1ed491fadf5c6fd53ed5d29396",
+      "original_sha256": "4bbbe05b5a829c58120f201b9b275b9678be5938241c1210596586bc7e44bd18",
+      "original_size_bytes": 20350
+    },
+    {
+      "path": "docs/m23186/collision_family_verification.json",
+      "git_mode": "100644",
+      "original_git_blob": "4f306f2e7a88f2a4c210d7052806c69034587b03",
+      "original_sha256": "4f30a05a53c65964fbbb3feca84689a265fe7eacf91c65a72aea7acf721f9a90",
+      "original_size_bytes": 3779
+    },
+    {
+      "path": "docs/m23186/registry_audit.json",
+      "git_mode": "100644",
+      "original_git_blob": "aa13ba4ee9b644f62521b9e2ef2445440027d44e",
+      "original_sha256": "0ca0f9bc86df26379885b51c28c1caac913817d8af27ab3cda7b49e92950ad01",
+      "original_size_bytes": 16724
+    },
+    {
+      "path": "docs/m23186/registry_audit.md",
+      "git_mode": "100644",
+      "original_git_blob": "628d22b4539ca998ecfac60c44dcc5017c6e30dd",
+      "original_sha256": "1eaa2895557046b6af3126a3046ddbab177d0fc54f496b3cfa0df9db1804afc7",
+      "original_size_bytes": 1526
+    },
+    {
+      "path": "docs/m23186/capability_sync_receipt.json",
+      "git_mode": "100644",
+      "original_git_blob": "4615d9ca3897512f608ea7b5a1d1a89279f1874d",
+      "original_sha256": "2700665a7d88886b10b5308289b9ac681d16bc57a5662809f35b9b8477e32e55",
+      "original_size_bytes": 648
+    },
+    {
+      "path": "docs/m23186/report_payload.md",
+      "git_mode": "100644",
+      "original_git_blob": "4b77a335998ab097b23f0a87e288afcdadc98a26",
+      "original_sha256": "052cd92335cf244ec5c13cbd4c491347586f40469d8850d6d7464429456558d2",
+      "original_size_bytes": 4143
+    }
+  ],
+  "unavailable_original_inputs": [
+    "artifacts/p154w3_n11/summary.json",
+    "artifacts/p154w3_n11/figs",
+    "artifacts/P92W3_N02_radiation_verification.json",
+    "artifacts/P93W3_N02_radiation_deck_env.json"
+  ],
+  "retained_paths": {
+    "scripts/m23186_apply_capability_decorators.py": "Source-mutating historical tool, not executed or relocated without separate compatibility verification.",
+    "scripts/m23186_capability_sync.py": "External platform sync requires separate compatibility verification; not executed.",
+    "scripts/m23186_collision_family_verification.py": "Numerical runner retained; not rerun."
+  },
+  "scientific_replay": "not_run",
+  "scientific_acceptance": "not_evaluated",
+  "publication": "not_run",
+  "offline_static_audit_replay": {
+    "commands": [
+      "PYTHONPATH=src python scripts/m23186_capability_registry_audit.py",
+      "PYTHONPATH=src python development/audit/historical_report_tools/m23186_capability_registry_audit.py"
+    ],
+    "working_tree": "Disposable checkout of exact base main; changed only the audit path and README path. Original tracked report files restored before candidate run; outputs not copied back to repository.",
+    "exit_codes": [
+      0,
+      0
+    ],
+    "outputs": {
+      "registry_audit.json": {
+        "before_sha256": "a2fbfe78064fbca175b28bd5636cbfe382bfc8536cade4eac134ebe5af00e667",
+        "after_sha256": "a2fbfe78064fbca175b28bd5636cbfe382bfc8536cade4eac134ebe5af00e667",
+        "size_bytes": 17431,
+        "byte_identical": true
+      },
+      "registry_audit.md": {
+        "before_sha256": "cc7f1aa8dd6402a1b7387f69ef5304f7ef750cc1e332beed7314c1f328e17b48",
+        "after_sha256": "cc7f1aa8dd6402a1b7387f69ef5304f7ef750cc1e332beed7314c1f328e17b48",
+        "size_bytes": 1969,
+        "byte_identical": true
+      },
+      "stdout": {
+        "before_sha256": "a75f27705e38e831faba1285c3ac3e02439f09f4d97b775a64c7efeb98956124",
+        "after_sha256": "a75f27705e38e831faba1285c3ac3e02439f09f4d97b775a64c7efeb98956124",
+        "size_bytes": 1206,
+        "byte_identical": true
+      },
+      "stderr": {
+        "before_sha256": "6fcaeca281c8d7301be2e94dc40e5fba7201cb384e506c46c1365affa9684111",
+        "after_sha256": "6fcaeca281c8d7301be2e94dc40e5fba7201cb384e506c46c1365affa9684111",
+        "size_bytes": 4909,
+        "byte_identical": true
+      }
+    },
+    "note": "Existing source SyntaxWarnings are identical; no numerical solver, external publishing or remote submission."
+  }
+}

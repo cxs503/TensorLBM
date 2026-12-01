@@ -10,7 +10,7 @@ Findings (each row carries a disposition):
 ``DOC_CLAIM_CONFLICT``    prose claims production/validated for a non-mature capability
 ``REGISTRY_PROBLEM``      any error/warning emitted by the static scan
 
-Usage: PYTHONPATH=src python scripts/m23186_capability_registry_audit.py
+Usage: PYTHONPATH=src python development/audit/historical_report_tools/m23186_capability_registry_audit.py
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src" / "tensorlbm"))
 sys.path.insert(0, str(ROOT / "src"))
 
