@@ -107,8 +107,16 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                                  if r["new_path"].startswith(root + "/")} <= registered)
                 if key == "compressed":
                     manifest = json.loads((REPO / owner / "benchmark_case.json").read_text())
-                    self.assertEqual({k: manifest[k] for k in ledger["prior_compressed_contract"]},
-                                     ledger["prior_compressed_contract"])
+                    prior = ledger["prior_compressed_contract"]
+                    # Later protocol evidence may extend the manifest, but must
+                    # preserve every original criterion and ordered asset.
+                    self.assertTrue(manifest["scope"].startswith(prior["scope"]))
+                    self.assertEqual(
+                        {k: manifest["criteria"][k] for k in prior["criteria"]},
+                        prior["criteria"],
+                    )
+                    for field in ("results", "source", "config"):
+                        self.assertEqual(manifest[field][:len(prior[field])], prior[field])
             for rel in (f"{root}/README.md", f"{owner}/README.md"):
                 doc = REPO / rel
                 for link in re.findall(r"\]\(([^)]+)\)", doc.read_text()):
@@ -213,6 +221,49 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                 self.assertEqual(record["id"], owner)
                 self.assertIn("development/audit/m17888/AUDIT_m17888.md", variant["documentation"])
 
+    def test_paired_verification_workflows_keep_real_compatibility_evidence(self):
+        path = LEDGER_PATH.parent / "paired-verification-workflow-handoff-2026-11-28.json"
+        ledger = json.loads(path.read_text())
+        self.assertEqual(len(ledger["entries"]), 4)
+        self.assertEqual(ledger["scripts_tracked_before"] - ledger["scripts_tracked_after"], 4)
+        self.assertEqual(ledger["top_level_directories_before"], ledger["top_level_directories_after"])
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            manifest = {row["old_path"]: row["new_path"] for row in csv.DictReader(stream)
+                        if row["verification"] == path.relative_to(REPO).as_posix()}
+        self.assertEqual(manifest, {row["old_path"]: row["new_path"] for row in ledger["entries"]})
+        for row in ledger["entries"] + ledger["consumer_edits"]:
+            data = (REPO / row["new_path"]).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), row["current_sha256"])
+            for edit in reversed(row["path_only_edits"]):
+                self.assertEqual(data.count(edit["new"].encode()), edit["count"])
+                data = data.replace(edit["new"].encode(), edit["old"].encode())
+            self.assertEqual(hashlib.sha256(data).hexdigest(), row["original_sha256"])
+            self.assertEqual(hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest(),
+                             row["original_git_blob"])
+        for row in ledger["entries"]:
+            self.assertFalse(subprocess.check_output(["git", "ls-files", "--", row["old_path"]], cwd=REPO))
+        comp = ledger["compatibility"]
+        for row in comp["actual_evidence"]:
+            self.assert_fingerprint(REPO / row["path"], row["sha256"], row["size_bytes"])
+        unit, before, after = [json.loads((REPO / row["path"]).read_text())
+                               for row in comp["actual_evidence"]]
+        self.assertEqual(unit["overall_passed"], comp["unit_bootstrap_gate"]["actual_gate_overall_passed"])
+        for records in (before, after):
+            self.assertEqual(len(records), 16)
+            for record in records.values():
+                self.assertTrue(record["quick"])
+                record.pop("wall_time_s")
+        self.assertEqual(before, after)
+        self.assertEqual(hashlib.sha256(json.dumps(before, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
+                         comp["operator_ladder_quick"]["normalized_metrics_sha256"])
+        figures = comp["unit_bootstrap_gate"]["figures"] + comp["operator_ladder_quick"]["figures"]
+        self.assertEqual(len(figures), 6)
+        self.assertTrue(all(row["sha256_before"] == row["sha256_after"] for row in figures))
+        for row in comp["renderer_receipts"]:
+            self.assertEqual(row["after_sha256"], row["expected_after_path_replacements_sha256"])
+        self.assertFalse(ledger["science"]["algorithm_changed"])
+        self.assertEqual(ledger["science"]["current_acceptance"], "not_evaluated")
+
     def test_model_unit_matrix_supports_legacy_roots_and_both_dialects(self):
         command = [sys.executable, "-m", "tensorlbm.model_units"]
         env = {**os.environ, "PYTHONPATH": str(REPO / "src")}
@@ -226,6 +277,51 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         cells = json.loads(canonical)["include"]
         self.assertEqual({row["kind"] for row in cells}, {"unit_toml", "unit_json"})
         self.assertTrue(all(row["dir"].startswith("benchmarks/model_units/") for row in cells))
+
+    def test_lid_wall_anchor_history_keeps_originals_and_real_smoke_receipts(self):
+        path = LEDGER_PATH.parent / "lid-wall-anchor-history-handoff-2026-11-28.json"
+        ledger = json.loads(path.read_text())
+        self.assertEqual(len(ledger["entries"]), 3)
+        self.assertEqual(ledger["scripts_tracked_before"] - ledger["scripts_tracked_after"], 3)
+        self.assertEqual(ledger["top_level_directories_before"], ledger["top_level_directories_after"])
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            manifest = {row["old_path"]: row["new_path"] for row in csv.DictReader(stream)
+                        if row["verification"] == path.relative_to(REPO).as_posix()}
+        self.assertEqual(manifest, {row["old_path"]: row["new_path"] for row in ledger["entries"]})
+        for row in ledger["entries"] + ledger["consumer_edits"]:
+            data = (REPO / row["new_path"]).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), row["current_sha256"])
+            for edit in reversed(row["path_only_edits"]):
+                self.assertEqual(data.count(edit["new"].encode()), edit["count"])
+                data = data.replace(edit["new"].encode(), edit["old"].encode())
+            self.assertEqual(hashlib.sha256(data).hexdigest(), row["original_sha256"])
+            self.assertEqual(hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest(),
+                             row["original_git_blob"])
+        for row in ledger["entries"]:
+            self.assertFalse(subprocess.check_output(["git", "ls-files", "--", row["old_path"]], cwd=REPO))
+        comp = ledger["compatibility"]
+        self.assertEqual(comp["actual_targeted_tests"]["before_passed"], 13)
+        self.assertEqual(comp["actual_targeted_tests"]["after_passed"], 13)
+        smoke = comp["actual_smoke"]
+        data = []
+        for row in smoke["actual_raw_results"]:
+            self.assert_fingerprint(REPO / row["path"], row["sha256"], row["size_bytes"])
+            result = json.loads((REPO / row["path"]).read_text())
+            self.assertEqual((result["n"], result["steps"]), (65, 200))
+            self.assertFalse(result["summary"]["criterion_re_lt_15pct"])
+            result["sweep"].pop("wall_time_s")
+            result.pop("inversion_wall_time_s")
+            result.pop("total_wall_time_s")
+            data.append(result)
+        self.assertEqual(data[0], data[1])
+        self.assertEqual(hashlib.sha256(json.dumps(data[0], sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
+                         smoke["normalized_sha256"])
+        self.assertFalse(smoke["historical_original_full_campaigns_recovered"])
+        self.assertEqual(len(comp["actual_report_render"]["files"]), 3)
+        self.assertTrue(all(row["sha256_before"] == row["sha256_after"]
+                            for row in comp["actual_report_render"]["files"]))
+        self.assertFalse(ledger["science"]["algorithm_changed"])
+        self.assertEqual(ledger["science"]["current_acceptance"], "not_evaluated")
 
     def test_retired_xval_design_directories_and_preserved_assets(self):
         path = LEDGER_PATH.parent / "xval-reference-designs-2026-11-23.json"
@@ -478,6 +574,36 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         self.assertEqual(ledger["scientific_replay"], "not_run")
         self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
         self.assertTrue(ledger["runner_cli_help"]["byte_identical"])
+
+    def test_concurrent_thermal_result_keeps_original_data_and_case_owner(self):
+        path = LEDGER_PATH.parent / "thermal-concurrent-main-repair-2026-12-01.json"
+        ledger = json.loads(path.read_text())
+        (entry,) = ledger["entries"]
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            rows = {r["old_path"]: r["new_path"] for r in csv.DictReader(stream)
+                    if r["verification"] == path.relative_to(REPO).as_posix()}
+        self.assertEqual(rows, {entry["old_path"]: entry["new_path"]})
+        self.assertFalse((REPO / entry["old_path"]).exists())
+        target = REPO / entry["new_path"]
+        self.assert_fingerprint(target, entry["original_sha256"], entry["original_size_bytes"])
+        mode, blob = subprocess.check_output(
+            ["git", "ls-files", "-s", "--", entry["new_path"]], cwd=REPO, text=True).split()[:2]
+        self.assertEqual((mode, blob), (entry["git_mode"], entry["original_git_blob"]))
+        result = json.loads(target.read_text())
+        self.assertEqual(result["source_commit"], entry["source_commit"])
+        self.assertEqual(result["regression_command"], entry["recorded_regression_command"])
+        self.assertEqual(result["regression"], entry["recorded_regression"])
+        self.assertTrue(entry["source_commit_in_base_main"])
+        raw = subprocess.check_output(
+            [sys.executable, "tools/benchmark_registry.py", "--case", ledger["case_id"]],
+            cwd=REPO, text=True)
+        (record,) = json.loads(raw)["cases"]
+        self.assertEqual(record["current_acceptance"], "not_evaluated")
+        (variant,) = record["variants"]
+        self.assertIn(entry["new_path"], variant["results"])
+        self.assertEqual(ledger["scientific_replay"], "not_run")
+        self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+        self.assertTrue(all(f["non_import_ast_identical"] for f in ledger["format_repairs"]))
 
     def test_loose_xval_duplicate_and_cupy_audit_archive(self):
         ledger_path = LEDGER_PATH.parent / "loose-xval-and-cupy-audit-2026-11-27.json"
@@ -885,6 +1011,47 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         self.assertTrue((REPO / "development/audit/m26816/report.json").is_file())
         self.assertFalse((REPO / entry["old_path"]).exists())
 
+    def test_four_board_audit_cases_keep_distinct_history_and_invalid_renderer(self):
+        path = LEDGER_PATH.parent / "board-audit-four-case-discovery-2026-11-29.json"
+        ledger = json.loads(path.read_text())
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            rows = {row["old_path"]: row["new_path"] for row in csv.DictReader(stream)
+                    if row["verification"] == path.relative_to(REPO).as_posix()}
+        self.assertEqual(rows, {r["old_path"]: r["new_path"] for r in ledger["entries"]})
+        self.assertEqual(len(rows), 1)
+        (entry,) = ledger["entries"]
+        self.assertFalse(subprocess.check_output(
+            ["git", "ls-files", "--", entry["old_path"]], cwd=REPO))
+        frozen = REPO / entry["new_path"]
+        self.assert_fingerprint(frozen, entry["original_sha256"], entry["original_size_bytes"])
+        self.assertEqual(entry["original_sha256"], entry["current_sha256"])
+        with self.assertRaises(SyntaxError) as err:
+            ast.parse(frozen.read_bytes())
+        self.assertEqual(err.exception.lineno, 48)
+        self.assertEqual([x["line"] for x in ledger["preexisting_renderer_syntax_failures"]], [48, 48])
+        self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+        self.assertEqual(ledger["scientific_replay"], "not_run")
+        raw = subprocess.check_output(
+            [sys.executable, "tools/benchmark_registry.py", "--json"], cwd=REPO, text=True)
+        cases = {c["id"]: c for c in json.loads(raw)["cases"]}
+        self.assertEqual(len(ledger["case_groups"]), 4)
+        for group in ledger["case_groups"]:
+            record = cases[group["case_id"]]
+            self.assertEqual(record["current_acceptance"], "not_evaluated")
+            (variant,) = record["variants"]
+            self.assertEqual(variant["results"], group["historical_results"])
+            declared = set(variant["source"] + variant["config"] + variant["documentation"] +
+                           variant["reference_files"] + variant["results"] + variant["evidence"])
+            self.assertTrue({f["path"] for f in group["assets"]} <= declared)
+            for fp in group["assets"]:
+                self.assert_fingerprint(REPO / fp["path"], fp["sha256"], fp["size_bytes"])
+                mode, blob = subprocess.check_output(
+                    ["git", "ls-files", "-s", "--", fp["path"]], cwd=REPO, text=True).split()[:2]
+                self.assertEqual((mode, blob), (fp["git_mode"], fp["original_git_blob"]))
+            readme = (REPO / group["manifest"]).with_name("README.md")
+            for link in re.findall(r"\]\(([^)]+)\)", readme.read_text()):
+                self.assertTrue((readme.parent / link).is_file(), link)
+
     def test_migrations_registered_without_reintroducing_root_exceptions(self):
         with (REPO / "docs/architecture/migration_manifest.csv").open(encoding="utf-8") as stream:
             rows = list(csv.DictReader(stream))
@@ -903,6 +1070,42 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                     manifest[old]["status"],
                     {"migrated_pending_review", "deduplicated_pending_review", "accepted"},
                 )
+
+    def test_boundary_gradient_report_archive_preserves_frozen_inputs(self):
+        path = LEDGER_PATH.parent / "diff-boundary-report-tools-handoff-2026-11-29.json"
+        ledger = json.loads(path.read_text())
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            rows = {row["old_path"]: row["new_path"] for row in csv.DictReader(stream)
+                    if row["verification"] == path.relative_to(REPO).as_posix()}
+        self.assertEqual(rows, {r["old_path"]: r["new_path"] for r in ledger["entries"]})
+        self.assertEqual(len(rows), 2)
+        for row in ledger["entries"] + ledger["consumer_edits"]:
+            if row["old_path"] != row["new_path"]:
+                self.assertFalse(subprocess.check_output(
+                    ["git", "ls-files", "--", row["old_path"]], cwd=REPO))
+            destination = REPO / row["new_path"]
+            self.assert_fingerprint(destination, row["current_sha256"], row["current_size_bytes"])
+            original = destination.read_bytes()
+            for edit in reversed(row["path_only_replacements"]):
+                original = original.replace(edit["new"].encode(), edit["old"].encode())
+            self.assertEqual(hashlib.sha256(original).hexdigest(), row["original_sha256"])
+        for row in ledger["unchanged_prior_archive"] + ledger["unchanged_active_source"]:
+            self.assert_fingerprint(REPO / row["path"], row["sha256"], row["size_bytes"])
+        self.assertEqual(len(ledger["unchanged_prior_archive"]), 30)
+        self.assertEqual(len(ledger["replay"]["outputs"]), 4)
+        self.assertFalse(ledger["science"]["full_scientific_replay_performed"])
+        raw = subprocess.check_output(
+            [sys.executable, "tools/benchmark_registry.py", "--case", "xval:diff_boundary_grad"],
+            cwd=REPO, text=True,
+        )
+        (record,) = json.loads(raw)["cases"]
+        self.assertEqual(record["current_acceptance"], "not_evaluated")
+        (variant,) = record["variants"]
+        registered = set(variant["source"] + variant["documentation"] + variant["results"] +
+                         variant["reference_files"] + variant["config"] + variant["evidence"])
+        self.assertTrue({r["path"] for r in ledger["unchanged_prior_archive"]} <= registered)
+        self.assertIn(ledger["replay"]["input"]["path"], variant["results"])
+        self.assertEqual(len(variant["results"]), 3)
 
     def test_legacy_audits_are_preserved_under_missions(self):
         ledger = json.loads(
@@ -2227,6 +2430,54 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         for link in re.findall(r"\]\(([^)]+)\)", index.read_text()):
             self.assertTrue((index.parent / link).is_file(), link)
 
+    def test_case_reporting_tools_keep_source_bytes_and_restore_report_links(self):
+        path = LEDGER_PATH.parent / "case-reporting-tools-handoff-2026-11-28.json"
+        ledger = json.loads(path.read_text())
+        self.assertEqual(ledger["top_level_directories_before"], ledger["top_level_directories_after"])
+        self.assertEqual(ledger["scripts_tracked_before"] - ledger["scripts_tracked_after"], 2)
+        self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            rows = {r["old_path"]: r["new_path"] for r in csv.DictReader(stream)
+                    if r["verification"] == path.relative_to(REPO).as_posix()}
+        self.assertEqual(rows, {r["old_path"]: r["new_path"] for r in ledger["entries"]})
+        for row in ledger["entries"]:
+            self.assertFalse(subprocess.check_output(["git", "ls-files", "--", row["old_path"]], cwd=REPO))
+        for row in ledger["entries"] + ledger["path_only_document_updates"]:
+            data = (REPO / row["new_path"]).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), row["current_sha256"])
+            if row.get("format_only_reverse_splices"):
+                formatted = data.decode()
+                lines = formatted.splitlines(keepends=True)
+                for op in reversed(row["format_only_reverse_splices"]):
+                    start = op["after_start"]
+                    end = start + len(op["after_lines"])
+                    self.assertEqual(lines[start:end], op["after_lines"])
+                    lines[start:end] = op["before_lines"]
+                unformatted = "".join(lines)
+                self.assertEqual(ast.dump(ast.parse(formatted)), ast.dump(ast.parse(unformatted)))
+                data = unformatted.encode()
+                self.assertEqual(hashlib.sha256(data).hexdigest(), row["pre_format_sha256"])
+            for edit in reversed(row["path_only_edits"]):
+                self.assertEqual(data.count(edit["new"].encode()), edit["count"])
+                data = data.replace(edit["new"].encode(), edit["old"].encode())
+            self.assertEqual(hashlib.sha256(data).hexdigest(), row["original_sha256"])
+        readme = ledger["append_only_document_update"]
+        raw = (REPO / readme["new_path"]).read_bytes()
+        self.assertEqual(hashlib.sha256(raw.removesuffix(readme["appended_text"].encode())).hexdigest(),
+                         readme["original_sha256"])
+        for row in ledger["unchanged_historical_assets"]:
+            self.assert_fingerprint(REPO / row["new_path"], row["original_sha256"], row["size_bytes"])
+        weak = ledger["compatibility"]["weakly"]
+        self.assertEqual(weak["exit_codes"], [0, 0])
+        self.assertTrue(weak["identical_original_generated_markdown"])
+        report = REPO / "docs/verification/lbm_weakly_compressible.md"
+        for fig in weak["regenerated_pngs"]:
+            self.assertFalse(fig["original_image_recovered"])
+            self.assertEqual(fig["sha256_before"], fig["sha256_after"])
+            self.assert_fingerprint(REPO / fig["path"], fig["sha256_after"], fig["size_bytes"])
+            self.assertIn(os.path.relpath(REPO / fig["path"], report.parent), report.read_text())
+        self.assertEqual(ledger["compatibility"]["dam"]["exit_codes"], [0, 0])
+
     def test_phasefield_case_relocation_preserves_original_figures_and_provenance(self):
         import base64
 
@@ -2778,6 +3029,45 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                 self.assertEqual(index[:2], [item["git_mode"], item["original_git_blob"]])
         self.assertFalse(ledger["science"]["m23012_archived_verdict"]["overall_pass"])
         self.assertFalse(ledger["science"]["rerun_performed"])
+        self.assertEqual(ledger["science"]["current_acceptance"], "not_evaluated")
+
+    def test_offline_figure_helpers_retain_originals_and_parity_receipts(self):
+        path = LEDGER_PATH.parent / "offline-figure-helper-handoff-2026-11-28.json"
+        ledger = json.loads(path.read_text())
+        self.assertEqual(len(ledger["entries"]), 4)
+        self.assertEqual(ledger["scripts_tracked_before"] - ledger["scripts_tracked_after"], 4)
+        self.assertEqual(ledger["top_level_directories_before"], ledger["top_level_directories_after"])
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            manifest = {row["old_path"]: row["new_path"] for row in csv.DictReader(stream)
+                        if row["verification"] == path.relative_to(REPO).as_posix()}
+        self.assertEqual(manifest, {row["old_path"]: row["new_path"] for row in ledger["entries"]})
+        for row in ledger["entries"] + ledger["consumer_edits"]:
+            data = (REPO / row["new_path"]).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), row["current_sha256"])
+            original = data
+            for edit in reversed(row["path_only_edits"]):
+                self.assertEqual(original.count(edit["new"].encode()), edit["count"])
+                original = original.replace(edit["new"].encode(), edit["old"].encode())
+            self.assertEqual(hashlib.sha256(original).hexdigest(), row["original_sha256"])
+            self.assertEqual(hashlib.sha1(f"blob {len(original)}\0".encode() + original).hexdigest(),
+                             row["original_git_blob"])
+        count = 0
+        for row in ledger["entries"]:
+            self.assertFalse(subprocess.check_output(["git", "ls-files", "--", row["old_path"]], cwd=REPO))
+            self.assertTrue((REPO / row["new_path"]).is_file())
+            parity = row["output_parity"]
+            self.assertEqual(parity["before_returncode"], 0)
+            self.assertEqual(parity["after_returncode"], 0)
+            self.assertEqual(parity["files_before"], parity["files_after"])
+            self.assertTrue(parity["stdout_identical"] and parity["stderr_identical"])
+            count += parity["file_count"]
+        self.assertEqual(count, 14)
+        for row in ledger["consumer_edits"]:
+            document = REPO / row["new_path"]
+            links = re.findall(r"\]\(([^)]+/historical_figure_helpers/[^)]+)\)", document.read_text())
+            self.assertEqual(len(links), 1)
+            self.assertTrue((document.parent / links[0]).is_file())
+        self.assertFalse(ledger["science"]["algorithm_changed"])
         self.assertEqual(ledger["science"]["current_acceptance"], "not_evaluated")
 
     def test_experiment_archive_tree_and_navigation_survive_root_retirement(self):

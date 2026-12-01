@@ -14,6 +14,8 @@ Three things are asserted here:
 
 from __future__ import annotations
 
+import gzip
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -99,7 +101,9 @@ def test_viscosity_mixing_rules_bracket_the_layer_values():
         nu = mix_viscosity(C, lo, hi, rule)
         assert abs(float(nu[0, 0]) - lo) < 1e-12
         assert abs(float(nu[2, 0]) - hi) < 1e-12
-    half_vals = {r: float(mix_viscosity(C, lo, hi, r)[1, 0]) for r in ("linear", "geometric", "harmonic")}
+    half_vals = {
+        r: float(mix_viscosity(C, lo, hi, r)[1, 0]) for r in ("linear", "geometric", "harmonic")
+    }
     assert half_vals["harmonic"] < half_vals["geometric"] < half_vals["linear"]
 
 
@@ -118,8 +122,16 @@ def test_phase_indicator_is_monotone_and_centred():
 def test_two_phase_only_reproduces_layered_poiseuille_in_band():
     """Owner band (15%) on a small arm executed inside the test."""
     rec = run_two_phase_only(
-        48, nx=4, G=4e-6, nu_lo=0.5, nu_hi=0.25, width=2.0, rule="harmonic",
-        max_steps=20000, stop_tol=1e-6, check_every=500,
+        48,
+        nx=4,
+        G=4e-6,
+        nu_lo=0.5,
+        nu_hi=0.25,
+        width=2.0,
+        rule="harmonic",
+        max_steps=20000,
+        stop_tol=1e-6,
+        check_every=500,
     )
     assert rec["converged"], "the small arm must reach its steady state inside 20000 steps"
     assert rec["l2_rel"] < 0.15, rec["l2_rel"]
@@ -152,9 +164,31 @@ def test_report_is_rendered_from_results_json():
     )
 
 
-@pytest.mark.skipif(not RESULTS.exists(), reason="results.json not generated yet")
-def test_results_json_shape_and_thresholds():
+def test_archived_quick_snapshot_remains_partial():
     results = json.loads(RESULTS.read_text())
+    assert results["quick"] is True
+    assert len(results["runs"]) == 2
+    assert not results["verdict"]["all_declared_thresholds_pass"]
+
+
+def test_results_json_shape_and_thresholds():
+    replay = REPO_ROOT / (
+        "benchmarks/cross_validation/no_mcmp_layered_poiseuille/evidence/replay-2026-11-28-ca2a9e50"
+    )
+    data = gzip.decompress((replay / "full-result.json.gz").read_bytes())
+    summary = json.loads((replay / "summary.json").read_text())
+    assert hashlib.sha256(data).hexdigest() == summary["result_sha256"]
+    results = json.loads(data)
+    assert not results["quick"]
+    expected = run_xval.build_arms(quick=False)
+    assert len(results["runs"]) == len(expected) == 21
+    for rec, arm in zip(results["runs"], expected, strict=True):
+        assert all(rec["arm"][key] == value for key, value in arm.items())
+    evaluated = run_xval.evaluate(results)
+    assert json.loads(json.dumps(evaluated)) == results["verdict"]
+    assert not results["verdict"]["all_declared_thresholds_pass"]
+    assert not results["verdict"]["checks"]["K6_mass_drift_rel"]["pass"]
+    assert not results["verdict"]["checks"]["K8_density_contrast"]["pass"]
     assert results["anchor"] == "XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY"
     assert len(results["runs"]) >= 15, "the predeclared matrix must be run in full"
     for rec in results["runs"]:
@@ -173,9 +207,9 @@ def test_results_json_shape_and_thresholds():
     # the predeclared threshold was never relaxed and the recorded verdict is the
     # plain comparison of the measured value against it (nothing hard-coded).
     assert ev["K6_mass_drift_rel"]["threshold"] == 1e-06, "K6 threshold must not be relaxed"
-    assert ev["K6_mass_drift_rel"]["pass"] == (
-        ev["K6_mass_drift_rel"]["value"] <= 1e-06
-    ), "K6 verdict must be the honest comparison of value vs threshold"
+    assert ev["K6_mass_drift_rel"]["pass"] == (ev["K6_mass_drift_rel"]["value"] <= 1e-06), (
+        "K6 verdict must be the honest comparison of value vs threshold"
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -184,8 +218,18 @@ def test_results_json_shape_and_thresholds():
 
 
 def _mass_arm(**kw):
-    args = dict(ny=32, nx=4, G=4e-6, nu_lo=0.5, nu_hi=0.25, width=2.0,
-                rule="harmonic", max_steps=2000, stop_tol=1e-9, check_every=200)
+    args = dict(
+        ny=32,
+        nx=4,
+        G=4e-6,
+        nu_lo=0.5,
+        nu_hi=0.25,
+        width=2.0,
+        rule="harmonic",
+        max_steps=2000,
+        stop_tol=1e-9,
+        check_every=200,
+    )
     args.update(kw)
     return run_two_phase_only(**args)
 
@@ -237,8 +281,14 @@ def test_mass_budget_identifies_round_off_not_a_leak():
     rec32 = _mass_arm(dtype=__import__("torch").float32)
     rec64 = _mass_arm(dtype=__import__("torch").float64)
     for rec in (rec32, rec64):
-        for key in ("mass_drift_rel", "mass_wall_drift_rel", "mass_total_drift_rel",
-                    "mass_redistribution_share", "mass_dtype", "mass_history"):
+        for key in (
+            "mass_drift_rel",
+            "mass_wall_drift_rel",
+            "mass_total_drift_rel",
+            "mass_redistribution_share",
+            "mass_dtype",
+            "mass_history",
+        ):
             assert key in rec, key
         assert rec["mass_total_drift_rel"] >= 0.0
         assert rec["mass_redistribution_share"] is not None

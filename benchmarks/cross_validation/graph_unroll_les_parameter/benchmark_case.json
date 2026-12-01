@@ -1,0 +1,54 @@
+{
+  "scope": "Historical graph-unroll calibration comparison (m18115). Record original report, result table and vendor provenance only; current canonical test module cannot collect because the referenced import is absent. No current calibration or scientific claim.",
+  "criteria": {
+    "historical_preregistered_protocol": "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/predeclared.json",
+    "historical_recorded_verdict": {
+      "all_pass": true,
+      "checks": {
+        "A1_tg": true,
+        "A1_disc": true,
+        "A2": true,
+        "A2b_adam": true,
+        "A3": true,
+        "A4": true,
+        "A5": true,
+        "A6": true
+      },
+      "owner_precision_standard_15pct": "applied to A2/A3/A4/A6; A1 uses a tighter 1e-4 parity gate"
+    },
+    "current_regression": "tests/test_les_bptt.py collection error; no rerun"
+  },
+  "source": [
+    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/make_figures.py",
+    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_arm.py",
+    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/run_xval.py"
+  ],
+  "config": [
+    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/predeclared.json"
+  ],
+  "documentation": [
+    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/README.md",
+    "development/audit/m18115/REPORT.md"
+  ],
+  "reference_files": [
+    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_src/D2Q9.py",
+    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_src/Domain.py",
+    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_src/PROVENANCE.md",
+    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_src/les_train.py",
+    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_src/utils.py"
+  ],
+  "references": [
+    {
+      "title": "Historical vendor provenance",
+      "source": "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_src/PROVENANCE.md"
+    }
+  ],
+  "results": [
+    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/artifacts/results.json",
+    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/artifacts/table.csv"
+  ],
+  "evidence": [
+    "development/audit/m18115/manifest.json",
+    "docs/architecture/migrations/remaining-xval-rounds-index-2026-11-28.json"
+  ]
+}

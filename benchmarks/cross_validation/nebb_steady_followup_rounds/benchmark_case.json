@@ -1,0 +1,80 @@
+{
+  "scope": "Historical later steady NEBB forcing/integration and invariant campaigns R2--R7; explicitly separate from the registered Round-1 audit and transient CPU replay. The bundle is shared with the transient case as evidence only. Some historical raw runs are missing and the current core-path mass regression fails; do not assign current acceptance.",
+  "criteria": {
+    "historical_round2_gate_source": "xval/REPORT_XVAL_NEBB_BODYFORCE_R2.md",
+    "historical_round3_gate_source": "xval/REPORT_XVAL_NEBB_BODYFORCE_R3.md",
+    "historical_preregistered_thresholds": {
+      "owner_threshold": 0.15,
+      "ecosystem_threshold": 0.03,
+      "no_slip_tol": 0.01,
+      "arm_to_arm_tol": 1e-09
+    },
+    "round4_reported_invariants": "3/4; rate finding retained",
+    "round6_reported_raw_gap": "Round 7 explicitly records uncommitted Round 6 raw results; do not reconstruct them",
+    "round7_protocol": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/predeclared_r7.json",
+    "current_regression": "test_core_path_nebb_wall_option_is_wired fails on exact main CPU"
+  },
+  "source": [
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/probe_height_vs_wallbc.py",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/run_corepath_l3.py",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/run_xval.py",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/run_xval_r4_invariants.py",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/run_xval_r6_driver_consistency.py",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/run_xval_r7_drive_width_ab.py",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/run_xval_r7b_order_refine.py",
+    "xval/make_xval_figure_r2.py",
+    "xval/probe_real_repo_channel.py",
+    "xval/xval_nebb_bodyforce_driver_r2.py"
+  ],
+  "config": [
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/predeclared.json",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/predeclared_r6.json",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/predeclared_r7.json",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/predeclared_r7b.json"
+  ],
+  "documentation": [
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/REPORT.md",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/REPORT_R4.md",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/REPORT_R5.md",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/REPORT_R6.md",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/REPORT_R7.md",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/README.md",
+    "xval/REPORT_XVAL_NEBB_BODYFORCE_R2.md",
+    "xval/REPORT_XVAL_NEBB_BODYFORCE_R3.md",
+    "docs/xval_nebb_bodyforce_anchor.md"
+  ],
+  "reference_files": [
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/oss_solutions.json",
+    "docs/xval_nebb_bodyforce_anchor.md"
+  ],
+  "references": [
+    {
+      "title": "Historical anchor definition and limitations",
+      "source": "docs/xval_nebb_bodyforce_anchor.md"
+    }
+  ],
+  "results": [
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/cli_guo_ny10.json",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/corepath/result.json",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/r4_invariants.json",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/r7/drive_width_ab.json",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/r7/evidence_r7.json",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/results.json",
+    "xval/probe_real_repo_channel.json",
+    "xval/xval_nebb_bodyforce_driver_r2.json"
+  ],
+  "evidence": [
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/corepath/nebb_bodyforce_xval.svg",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/evidence.json",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_convergence.svg",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_cross_arm.svg",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_field.svg",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_profile.svg",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/make_report.py",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/make_report_r6.py",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/make_report_r7.py",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/repro_all.sh",
+    "xval/insert_verdict_r2.sql",
+    "docs/architecture/migrations/remaining-xval-rounds-index-2026-11-28.json"
+  ]
+}

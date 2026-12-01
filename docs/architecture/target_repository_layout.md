@@ -25,6 +25,8 @@ places the two physics-AI campaign drivers beside their benchmark entry.
 | `app/` (conditional) | A supported application can retain one product root with its backend, frontend and integration tests. Confirm the released product and deployment contract before consolidating. |
 | `.github/` | GitHub CI and contributor automation. |
 
+The [case reporting tools ledger](migrations/case-reporting-tools-handoff-2026-11-28.json) places two offline post-processing tools with their owning benchmarks, records exact original-input parity and restores four missing report links with explicitly regenerated derivatives. Original failed and unsupported verdicts are preserved.
+
 The [source artifacts migration ledger](migrations/source-artifacts-2026-11-25.json) records the retirement of `src/artifacts/`, the packaged Martin–Moyce reference and the relocated Ritter and DG evidence.
 
 The benchmark registry is the discovery contract. A benchmark entry may link
@@ -39,6 +41,8 @@ The [standalone evidence ledger](migrations/standalone-benchmark-evidence-index-
 The [thermal loose-evidence ledger](migrations/thermal-evidence-loose-file-retirement-2026-11-29.json) places all eight loose verified-directory JSON records into two case-owned evidence groups, preserving their individual original source revisions and byte-identical results. Current scientific acceptance is not evaluated.
 
 The [thermal root-evidence extension](migrations/thermal-root-evidence-extension-2026-11-29.json) places all 19 additional loose thermal result files and their single plate runner with case owners. Original result bytes and separate historical revisions are retained; the added format regression is repaired with equal ASTs. The registry does not promote historical results to current acceptance.
+
+The [thermal concurrent-main repair ledger](migrations/thermal-concurrent-main-repair-2026-12-01.json) preserves the additional contact-temperature-jump record and verifies format/import-only conflict resolution against the latest canonical source.
 
 ## Existing first-level directory disposition
 
@@ -90,15 +94,21 @@ and [EDT geometry tagging](../../development/verification/edt_two_segment_geomet
 
 The [portable benchmark source-entrypoint ledger](migrations/portable-benchmark-source-entrypoints-2026-11-28.json) replaces eight fixed workstation source paths with the canonical checkout source for existing case runners. The actual CLI contract is checked separately from scientific acceptance.
 
+The [lid-wall anchor history ledger](migrations/lid-wall-anchor-history-handoff-2026-11-28.json) archives three historical verifier/report helpers as a tested dependency group, preserves their public report URLs and records real compatibility evidence without promoting the abbreviated run.
+
 The [historical collision-matrix ledger](migrations/historical-collision-matrix-2026-11-28.json) retires two internal mission folders and the old collision-operator replay folder. The two frozen-source runners are archived, not active benchmark entries; their original results and legacy source tree remain unchanged.
 
 The [kernel and preprocessing ledger](migrations/kernel-preprocess-xval-2026-11-26.json)
 records the archived [warp-shift streaming](../../development/verification/warp_shift_streaming/README.md)
 and [voxel porosity](../../development/verification/voxel_porosity/README.md) studies.
 
+The [legacy XVAL evidence index ledger](migrations/legacy-xval-evidence-index-2026-11-28.json) records four newly discoverable historical cross-validation anchors and attaches the alpha-family follow-ups to the existing interpolated-bounce-back case. All original paths remain intact; missing original runs, pending measurements and existing regression failures remain blockers for directory retirement.
+
 The [EOS and FSI report ledger](migrations/eos-fsi-xval-reports-2026-11-23.json)
 places the archived Maxwell stability and vivsim fixed-point evidence in their
 benchmark directories.
+
+The [remaining XVAL rounds index](migrations/remaining-xval-rounds-index-2026-11-28.json) links retained historical campaign protocols, measured records and audits to their case identities, including the existing method-selection wrapper. Prior compatibility regressions, missing raw data and the shared evidence bundle remain explicit; no original path is retired.
 
 The [wetting and kernel report ledger](migrations/wetting-r6-fused-kernel-reports-2026-11-23.json)
 places the Round 6 wetting report with its benchmark and preserves the fused
@@ -129,6 +139,8 @@ The [m15884 board and intelligence design ledger](migrations/dfg-board-and-drop-
 
 The [historical campaign report script handoff ledger](migrations/historical-campaign-report-script-handoff-2026-11-28.json) archives seven one-off report helpers and registers original paths, compatible CLI help and missing historical inputs while keeping published reports stable.
 
+The [offline figure-helper ledger](migrations/offline-figure-helper-handoff-2026-11-28.json) archives four independent historical figure generators under development, retains published report URLs and records byte-identical before/after output without assigning new scientific acceptance.
+
 The [Ghia W26 tool ledger](migrations/ghia-w26-tool-retirement-2026-11-23.json)
 places anchor extraction, analytic checks and report utilities beside the Ghia
 reference data. The archived register keeps its original provenance.
@@ -155,6 +167,8 @@ The [documentation process-directory ledger](migrations/docs-process-directories
 retires `docs/council/`, `docs/history/` and `docs/smoke/`. It records the
 unchanged archive objects and proves that the three removed history files are
 byte-identical to their retained `docs/mission_summaries/` copies.
+
+The [historical wetting and compressed-table production evidence ledger](migrations/wetting-and-production-evidence-index-2026-11-28.json) registers the original OpenLBMPM wetting campaign and connects earlier Akai rounds and the production follow-up to their existing cases. It preserves failed and incomplete historical evidence, original checksums and stable documentation paths without scientific promotion.
 
 The [oracle and Norberg audit ledger](migrations/oracle-and-square-cylinder-audit-docs-2026-11-27.json) archives historical audit records and connects them to the existing cases without changing their criteria or results.
 
@@ -199,6 +213,8 @@ The [AMR, buffer, survey and LES audit archive ledger](migrations/amr-survey-les
 
 The [Peskin and convolution audit archive ledger](migrations/peskin-and-conv-audit-2026-11-27.json) retires one XVAL campaign directory and one historical audit directory, with preserved original vendor provenance, recorded evidence and compatible entry paths.
 
+The [four historical board-audit case ledger](migrations/board-audit-four-case-discovery-2026-11-29.json) registers preserved phase and geometry evidence from distinct historical rounds, consolidates one byte-identical invalid historical report renderer into its frozen audit copy, and leaves unavailable runtime inputs and scientific acceptance explicit.
+
 The [early NEBB and sparse audit archive ledger](migrations/nebb-early-rounds-and-sparse-audits-2026-11-27.json) consolidates exact original audit copies, restores a discoverable archived figure, and archives two internal audit directories without altering formal solver algorithms.
 
 ## Root files and rollout
@@ -206,14 +222,21 @@ The [early NEBB and sparse audit archive ledger](migrations/nebb-early-rounds-an
 The [round-1 two-phase package authority ledger](migrations/round1-two-phase-package-authority-2026-11-28.json)
 records byte-identical relocation into the canonical verification package and
 a compatibility alias for the legacy study. The legacy xval directory remains
-pending recovery of the incomplete historical result and full compatibility checks.
+pending recovery of the original historical result and full compatibility checks.
+A [fresh replay ledger](migrations/layered-poiseuille-full-replay-2026-11-28.json)
+records the complete 21-arm current-main run separately from the preserved
+2-arm historical snapshot; its original criteria still fail.
 
+
+The [paired verification-workflow ledger](migrations/paired-verification-workflow-handoff-2026-11-28.json) archives the unit-bootstrap and operator-ladder report helpers together with their checked dependencies and actual compatibility inputs. The public report URLs and declared scientific thresholds remain unchanged.
 
 The [SDAA script ledger](migrations/sdaa-script-directory-retirement-2026-11-24.json)
 preserves the hardware scripts alongside their verification records and
 identifies the maintained baseline launcher.
 
 The [zero-solver audit handoff ledger](migrations/zero-solver-audit-handoff-2026-11-28.json) records two historical offline audit scripts, their preserved report URLs, actual input provenance and pre/post generated-output parity. No solver was rerun or scientific acceptance assigned.
+
+The [boundary-gradient report-tools ledger](migrations/diff-boundary-report-tools-handoff-2026-11-29.json) archives two offline report tools, preserves the stable published report and frozen original data, and records exact before/after rendering parity without a new scientific evaluation.
 
 The [six-root migration ledger](migrations/bulk-root-retirement-2026-11-21.json)
 records the paths, original Git objects, checksums and compatibility checks for

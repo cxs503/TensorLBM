@@ -1247,8 +1247,8 @@ def test_plane_contact_invalid_parameters(axis, face, resistance):
 def test_two_material_contact_decay(capacity_ratio, record_property):
     from tensorlbm.thermal_common import (
         thermal_contact_plane_3d,
-        thermal_temperature_wall_pair_3d,
         thermal_link_fluxes_3d,
+        thermal_temperature_wall_pair_3d,
     )
 
     a, b = 1.5 * math.pi, 4 * math.pi / 3
@@ -1345,7 +1345,7 @@ def test_two_material_contact_decay(capacity_ratio, record_property):
 
 
 @pytest.mark.parametrize("n", [16, 32, 64])
-@pytest.mark.parametrize("resistance", [0.0, 0.35, math.inf])
+@pytest.mark.parametrize("resistance", [0.0, 1e-18, 0.35, math.inf])
 @pytest.mark.parametrize("walls", [(2.0, -1.0), (-1.0, 2.0)])
 @pytest.mark.parametrize("capacity", [(2.0, 2.0), (1.0, 4.0), (4.0, 1.0)])
 @pytest.mark.parametrize("wall_type", ["temperature", "mixed", "flux"])
@@ -1354,10 +1354,10 @@ def test_stationary_offcenter_material_contact(
 ):
     from tensorlbm.thermal_common import (
         thermal_contact_plane_3d,
-        thermal_gradient_initialization_3d,
-        thermal_temperature_wall_pair_3d,
-        thermal_mixed_wall_pair_3d,
         thermal_flux_wall_pair_3d,
+        thermal_gradient_initialization_3d,
+        thermal_mixed_wall_pair_3d,
+        thermal_temperature_wall_pair_3d,
     )
 
     dx = 1 / n
@@ -1377,10 +1377,15 @@ def test_stationary_offcenter_material_contact(
     tau = 0.5 + 4 * k * dt / (local_capacity * dx**2)
     g = thermal_gradient_initialization_3d(field, zero, zero, zero, grad, tau_T=tau, spacing=dx)
     units = dict(dt=dt, spacing=dx, volumetric_heat_capacity=capacity)
-    max_temperature = max_flux = 0.0
+    expected_jump = walls[0] - walls[1] if math.isinf(resistance) else q * resistance
+    max_temperature = max_flux = max_jump = 0.0
     for _ in range(32):
         post = thermal_collide_bgk_3d(g, thermal_macroscopic_3d(g), zero, zero, zero, tau)
-        g, flux = thermal_contact_plane_3d(thermal_stream_3d(post), "x", cut, resistance, **units)
+        g, flux, jump = thermal_contact_plane_3d(
+            thermal_stream_3d(post), "x", cut, resistance, return_temperature_jump=True, **units
+        )
+        max_jump = max(max_jump, abs(float(jump) - expected_jump))
+        assert float(jump) == pytest.approx(expected_jump, rel=1e-11, abs=0.0)
         if wall_type == "temperature":
             g, (west, east) = thermal_temperature_wall_pair_3d(g, "x", walls, **units)
         elif wall_type == "mixed":
@@ -1402,6 +1407,7 @@ def test_stationary_offcenter_material_contact(
             max_temperature, float((thermal_macroscopic_3d(g) - field).abs().max())
         )
         max_flux = max(max_flux, *(abs(float(value) - q) for value in (west, flux, -east)))
+    record_property("max_jump_error_K", max_jump)
     record_property("max_temperature_error_K", max_temperature)
     record_property("max_flux_error_W_m2", max_flux)
     assert max_temperature < 1e-12 and max_flux < 1e-11

@@ -18,3 +18,5 @@ Each record preserves its original reference, command and output unchanged. The 
 - [tests/test_thermal_common.py](../../../tests/test_thermal_common.py)
 
 [Migration and original blob fingerprints](../../../docs/architecture/migrations/thermal-evidence-loose-file-retirement-2026-11-29.json).
+
+Additional recorded round: [d3q7_contact_temperature_jump.json](evidence/d3q7_contact_temperature_jump.json), original revision `042dca78249d83305bd4a370a1c40f7493f85e47`, recorded 360 tests. Original result retained, not rerun here. [Follow-up ledger](../../../docs/architecture/migrations/thermal-concurrent-main-repair-2026-12-01.json).

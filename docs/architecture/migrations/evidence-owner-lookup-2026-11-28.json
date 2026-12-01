@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "base_main": "ca2a9e5092a4e60368723ac5f38b9ce92f2548c0",
+  "base_main_tree": "acdb63dc4483cfdbc6a9e321336fb9b22dbc8834",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "changed_governance_files": [
+    {
+      "old_path": "tools/benchmark_registry.py",
+      "new_path": "tools/benchmark_registry.py",
+      "original_git_blob": "7dbde78bafc29c2a51e9cc1bd2a3b6f17e213377",
+      "original_sha256": "9154a5188da6ffa94beff81143dd472026efbd7ecb19046dced764b6bca7639e",
+      "size_bytes": 15777,
+      "candidate_sha256": "173099dce489ce0059c84243fb8a543181a54d8f2289400ead73b7c8bebda90f",
+      "candidate_size_bytes": 20520
+    },
+    {
+      "old_path": "tests/test_benchmark_registry.py",
+      "new_path": "tests/test_benchmark_registry.py",
+      "original_git_blob": "fe4c24d79dbfacd4ddaf57b6d332a14dc4a96d79",
+      "original_sha256": "d80e680622fe2ee1089ad52e07b3f3a522713f186715d0381341da536f675c75",
+      "size_bytes": 28149,
+      "candidate_sha256": "b1095f2cd5a8b9d849f7f0fc069140c7bb12f8b3ad1fc9d412cbb172da6c530f",
+      "candidate_size_bytes": 34984
+    },
+    {
+      "old_path": "benchmarks/README.md",
+      "new_path": "benchmarks/README.md",
+      "original_git_blob": "74566e7d1ee7e3582e7bd06eee035ed6e310162f",
+      "original_sha256": "26c3dcb5b13f04f80e948f289d01e13df25c9706e5f4a087b564092d1635564d",
+      "size_bytes": 3360,
+      "candidate_sha256": "e92ec1697e4ddef7095ac2916f10810e4d1408baffdd214a74dd1cd416b93c28",
+      "candidate_size_bytes": 4274
+    }
+  ],
+  "case_export": {
+    "count_before": 263,
+    "count_after": 263,
+    "identical_bytes": true,
+    "sha256": "122104193bcad23391d94c51077b7439a1b4ba0ea325843b9babe18d3d997d53"
+  },
+  "benchmark_asset_index": {
+    "tracked_before": 4273,
+    "tracked_after": 4273,
+    "declared_owner_rows_corrected": 307,
+    "unassigned_before": 714,
+    "unassigned_after": 713
+  },
+  "full_index_measured_before_adding_this_ledger": {
+    "scope_roots": [
+      "benchmarks",
+      "docs",
+      "development",
+      "xval",
+      "src/tensorlbm/verification/refdata"
+    ],
+    "tracked_count": 11591,
+    "explicitly_associated_count": 2844,
+    "unassigned_count": 6852,
+    "untracked_declarations": 0,
+    "legacy_xval_tracked": 342,
+    "legacy_xval_explicitly_associated": 51
+  },
+  "compatibility": {
+    "existing_case_json": "byte-identical; paths, IDs, gate criteria and verdicts unchanged",
+    "find_asset": "unchanged path-fragment search",
+    "asset_index": "unchanged benchmark-only schema; now includes evidence and other exact explicit associations",
+    "owner_of": "exact Git-tracked path; Git mode/blob and explicit association roles, nearest case-directory membership separate; shared paths retain all owners",
+    "case_lookup": "existing ID, directory and matrix aliases take precedence; fallback exact associated tracked file returns all linked case records",
+    "evidence_index": "all search roots plus exact associated files elsewhere; untracked declarations separately reported; unassigned does not mean a missing benchmark"
+  },
+  "scientific_acceptance": "not_evaluated",
+  "scientific_replay": "not_run: governance tools only; no solver or case content changes",
+  "remaining_blocker": "Native ci-loong64 test and platform-test remain queued on current prior PR heads. Neither missing raw input nor unassigned file is made scientifically accepted by indexing. All roots retained pending compatibility."
+}
