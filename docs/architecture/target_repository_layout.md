@@ -314,3 +314,8 @@ places the four-case verification runner with its benchmark and the historical
 CI figure renderer under development. A fresh x86_64 CPU replay restores the
 links to the two missing figures, the error ledger and tables. The reports
 retain their historical LoongArch results and distinguish the new replay.
+
+The [boundary-gradient driver ledger](migrations/diff-boundary-driver-handoff-2026-12-02.json)
+places the historical runner with its report tools. Two CPU quick runs confirm
+CLI and numerical output parity. The cylinder benchmark deviations are preserved
+in the compatibility receipt, and the original board snapshot stays intact.

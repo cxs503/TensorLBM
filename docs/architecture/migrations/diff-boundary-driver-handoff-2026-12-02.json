@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "base_main": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+  "base_main_tree": "9ae9baa9fdbf11dc7c2254934adb1306ab1bf1a4",
+  "dependent_draft_head": "e168cfc5e43ab34426b37832086b4d4ab7a45673",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked": {
+    "actual_main": 541,
+    "previous_draft": 486,
+    "candidate": 485
+  },
+  "entries": [
+    {
+      "old_path": "scripts/run_gap_diff_boundary_grad.py",
+      "new_path": "development/verification/diff_boundary_grad_reports/run_gap_diff_boundary_grad.py",
+      "git_mode": "100644",
+      "original_git_blob": "de38902211c99a1df7a806ff33dc1ae4aa6b1b2e",
+      "original_sha256": "953d4575ca78c81c1193761c3badbfbcd307c11553f84d7e220b91c178be8f63",
+      "original_size_bytes": 25141,
+      "current_sha256": "df740daebb327803e5db9d69502903d0f1753b46c056b03a33193552b8d64cf2",
+      "current_size_bytes": 25229,
+      "path_only_replacements": [
+        {
+          "old": "scripts/run_gap_diff_boundary_grad.py",
+          "new": "development/verification/diff_boundary_grad_reports/run_gap_diff_boundary_grad.py",
+          "count": 2
+        },
+        {
+          "old": ".resolve().parents[1] / \"src\"",
+          "new": ".resolve().parents[3] / \"src\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "old_path": "docs/GAP-DIFFLBM-BOUNDARY-GRAD.md",
+      "new_path": "docs/GAP-DIFFLBM-BOUNDARY-GRAD.md",
+      "git_mode": "100644",
+      "original_git_blob": "a0ea29b0456c369987bbad0f9f1325b298f31769",
+      "original_sha256": "3d1f044371021b042aa51c389cd5738781e9224133bd7bb7ea0ba01ebb8d3f47",
+      "original_size_bytes": 13231,
+      "current_sha256": "3c8cdd996c3b975b5c5ae3258d7ab30cfb7d2d619ec3e10a3417edc2ac24d262",
+      "current_size_bytes": 13451,
+      "path_only_replacements": [
+        {
+          "old": "scripts/run_gap_diff_boundary_grad.py",
+          "new": "development/verification/diff_boundary_grad_reports/run_gap_diff_boundary_grad.py",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "old_path": "development/verification/diff_boundary_grad_reports/report_gap_diff_boundary_grad.py",
+      "new_path": "development/verification/diff_boundary_grad_reports/report_gap_diff_boundary_grad.py",
+      "git_mode": "100644",
+      "original_git_blob": "907afea4367641b5e253f2de4e61dc79f6395430",
+      "original_sha256": "2a3894d38adc64c8712f8393cb72dd2b1bbf6a999049fc633d6d100caf475787",
+      "original_size_bytes": 16563,
+      "current_sha256": "dbfb0949709aab92341d0a47edb5b9f5177fa0638c0c744fb01f1aed7c4b72c2",
+      "current_size_bytes": 16783,
+      "path_only_replacements": [
+        {
+          "old": "scripts/run_gap_diff_boundary_grad.py",
+          "new": "development/verification/diff_boundary_grad_reports/run_gap_diff_boundary_grad.py",
+          "count": 5
+        }
+      ]
+    }
+  ],
+  "original_retained_path": "docs/board_audit/m20151/delivered_snapshot/scripts/run_gap_diff_boundary_grad.py",
+  "case_id": "xval:diff_boundary_grad",
+  "replay": {
+    "commands": [
+      "python <repo>/scripts/run_gap_diff_boundary_grad.py --mode quick --threads 1 --out <scratch-output>",
+      "python <repo>/development/verification/diff_boundary_grad_reports/run_gap_diff_boundary_grad.py --mode quick --threads 1 --out <scratch-output>"
+    ],
+    "old_and_new_exit_status": [
+      0,
+      0
+    ],
+    "cli_help_sha256": "21a66a7d5f0151b8c79b6b43c3cea658a07a8163cdbf0230b664eaa68e97b268",
+    "result_sha256": [
+      "a2f3f6efbc5e3aeccc783d14cc1429f445772626a718939d012f73d92ae9dd26",
+      "6185a0a274e2472a9dd7b4c7b74fc1fb215562b8cf06cb78d671aa0013710200"
+    ],
+    "evidence_path": "development/verification/diff_boundary_grad_reports/driver-path-replay.json.gz",
+    "evidence_sha256": "8bc0ff3f55a9a0c0748148d2c62c685ac3d1353128d6601ddf1a0320a95f5975",
+    "expected_timing_only_differences": [
+      [
+        "anchors",
+        "dfg",
+        "params",
+        "clock_s"
+      ],
+      [
+        "env",
+        "started"
+      ],
+      [
+        "env",
+        "block_clocks_s",
+        "anchors"
+      ],
+      [
+        "env",
+        "block_clocks_s",
+        "grad_main"
+      ],
+      [
+        "gradient_matrix",
+        0,
+        "ad_clock_s"
+      ],
+      [
+        "gradient_matrix",
+        2,
+        "ad_clock_s"
+      ]
+    ],
+    "gradient_summary": {
+      "n_pairs": 6,
+      "n_pass": 6,
+      "worst_rel_err": 0.0006622499417135214,
+      "all_pass": true,
+      "by_closure": {
+        "bb_static": {
+          "n": 2,
+          "n_pass": 2,
+          "worst_rel_err": 0.0006622499417135214
+        },
+        "bb_moving": {
+          "n": 2,
+          "n_pass": 2,
+          "worst_rel_err": 0.0005597765789455852
+        },
+        "penalization": {
+          "n": 2,
+          "n_pass": 2,
+          "worst_rel_err": 6.082872941374657e-05
+        }
+      }
+    },
+    "anchor_relative_errors": {
+      "couette_force": 0.0423047666990646,
+      "poiseuille_force": 0.017128240715165676,
+      "dfg_drag": 0.20734651760420195,
+      "dfg_lift": 0.9999999999998979
+    },
+    "scientific_acceptance": "unevaluated; quick runtime parity, external cylinder comparison fails the historical thresholds. Full mode was not rerun."
+  },
+  "retained_roots": {
+    "scripts": "Other unverified consumers remain in the root.",
+    "xval": "Missing original run data, existing reference failures and dependencies on the native environment remain in earlier case ledgers.",
+    "models": "Published checkpoint retrieval and compatible destination are deferred."
+  },
+  "public_compatibility": "Published report URL and case ID are unchanged. External instructions pinned to the legacy driver pathname may need updating. The historical copy remains byte-identical in the board audit."
+}

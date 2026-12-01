@@ -123,14 +123,14 @@ python {env['python']}, torch {env['torch']}, dtype {env['dtype']},
 {env['threads']} threads, started {env['started']}.
 Reproduce (three short chunks, each < 2 min; merged into one JSON)::
 
-    PYTHONPATH=src python3 scripts/run_gap_diff_boundary_grad.py --mode full --part anchors \
+    PYTHONPATH=src python3 development/verification/diff_boundary_grad_reports/run_gap_diff_boundary_grad.py --mode full --part anchors \
         --anchor-ny 22 --anchor-steps 10000 --dfg-dcells 8 --dfg-re 20 --dfg-steps 10000 \
         --dfg-sample-from 7000 --grad-steps 300
-    PYTHONPATH=src python3 scripts/run_gap_diff_boundary_grad.py --mode full --part grad_main \
+    PYTHONPATH=src python3 development/verification/diff_boundary_grad_reports/run_gap_diff_boundary_grad.py --mode full --part grad_main \
         --grad-ny 30 --grad-nx 96 --grad-dcells 8 --grad-steps 200
-    PYTHONPATH=src python3 scripts/run_gap_diff_boundary_grad.py --mode full --part grad_horizon \
+    PYTHONPATH=src python3 development/verification/diff_boundary_grad_reports/run_gap_diff_boundary_grad.py --mode full --part grad_horizon \
         --grad-ny 30 --grad-nx 96 --grad-dcells 8 --grad-steps 200
-    PYTHONPATH=src python3 scripts/run_gap_diff_boundary_grad.py --mode full --part grad_coarse \
+    PYTHONPATH=src python3 development/verification/diff_boundary_grad_reports/run_gap_diff_boundary_grad.py --mode full --part grad_coarse \
         --grad-ny 26 --grad-nx 88 --grad-dcells 7 --grad-tau 0.6 --grad-steps 200
     python3 development/verification/diff_boundary_grad_reports/plot_gap_diff_boundary_grad.py full
     python3 development/verification/diff_boundary_grad_reports/report_gap_diff_boundary_grad.py full
@@ -175,7 +175,7 @@ Key code pointers:
   Every boundary is expressed with ``torch.where``/multiplication/``cat`` only
   (no in-place overwrite), following the gradient-hostile pattern recorded in
   ``docs/differentiable_path.md``.
-* ``scripts/run_gap_diff_boundary_grad.py`` — anchors + gradient matrix driver.
+* ``development/verification/diff_boundary_grad_reports/run_gap_diff_boundary_grad.py`` — anchors + gradient matrix driver.
 * ``tests/test_diff_boundary_grad.py`` — exact-solution anchors and the AD-vs-FD
   assertions in CI form.
 
