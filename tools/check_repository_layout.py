@@ -46,6 +46,7 @@ RETIRED_ROOT_DIRECTORIES = {
     "tmp",
 }
 RETIRED_FILES = {
+    "scripts/run_sixdof_rotation_validation.py",
     "scripts/run_lbm_weakly_compressible_campaign.py",
     "scripts/run_dg_verification.py",
     "scripts/plot_dg_verification.py",

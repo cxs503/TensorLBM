@@ -334,3 +334,7 @@ The [weak-compressibility runner handoff](migrations/weakly-compressible-runner-
 places the historical launcher beside its 15 original raw records. Offline
 reassembly preserves the numerical outputs and gate verdicts. The ledger also
 records the Gloo socket restriction that blocks the distributed XVAL replay.
+
+The [torque-free Euler-top handoff](migrations/sixdof-euler-top-handoff-2026-12-02.json)
+places the runner with its registered case. The original report URL links
+to a byte-matched CPU replay of the isolated rotation benchmark.

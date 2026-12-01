@@ -1,0 +1,25 @@
+{
+  "scope": "Torque-free rigid-body rotation path replay on CPU. Includes the symmetric top, first-order refinement, intermediate-axis growth and shifted-reference control. Fluid coupling and FSI are outside the replay.",
+  "criteria": {
+    "trajectory_relative_l2_max": 0.03,
+    "intermediate_axis_rel_error_max": 0.2,
+    "reference": "Exact symmetric-top and linear intermediate-axis formulas; original thresholds in tests/test_sixdof_rotation_validation.py."
+  },
+  "source": [
+    "benchmarks/case_pool/sixdof_euler_top/run.py",
+    "src/tensorlbm/sixdof_rotation_validation.py",
+    "tests/test_sixdof_rotation_validation.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/CASE-SIXDOF-EULER-TOP.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/case_pool/sixdof_euler_top/evidence/summary.json",
+    "benchmarks/case_pool/sixdof_euler_top/evidence/figure.png"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/sixdof-euler-top-handoff-2026-12-02.json"
+  ]
+}
