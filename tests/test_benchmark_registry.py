@@ -863,13 +863,24 @@ class BenchmarkRegistryTests(unittest.TestCase):
             ledger["top_level_directories_before"], ledger["top_level_directories_after"]
         )
         self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+        transfer = json.loads(
+            (
+                ROOT / "docs/architecture/migrations/scmp-planar-interface-archive-2026-12-02.json"
+            ).read_text()
+        )
+        moved = {entry["old_path"]: entry for entry in transfer["entries"]}
         for original in ledger["entries"]:
             self.assertEqual(original["old_path"], original["new_path"])
             self.assertTrue(original["byte_identical"])
-            self.assertEqual(
-                hashlib.sha256((ROOT / original["new_path"]).read_bytes()).hexdigest(),
-                original["original_sha256"],
-            )
+            path = original["new_path"]
+            expected_sha = original["original_sha256"]
+            if path in moved:
+                entry = moved[path]
+                self.assertEqual(entry["original_sha256"], expected_sha)
+                self.assertEqual(entry["original_git_blob"], original["original_git_blob"])
+                path = entry["new_path"]
+                expected_sha = entry["candidate_sha256"]
+            self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), expected_sha)
 
     def test_contact_angle_case_retains_all_archived_round_dependencies(self):
         (record,) = self.registry("--case", "xval:contact_angle_geodesic")
