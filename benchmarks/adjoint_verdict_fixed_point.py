@@ -418,7 +418,7 @@ def summarise(payload: dict, tol_grad: float) -> dict:
         r["fp_rel_err_vs_fd"] <= tol_grad
         and r["fp_cos_vs_ad"] >= COS_GATE
         and r["frozen_cos_vs_fp"] < COS_GATE
-        and r["trajectory_fp_improved"]
+        and r["traj_fp_improved"]
         and r["trajectory_frozen_wrong_way"]
         for r in rows
     )
