@@ -143,7 +143,7 @@
     "path": "docs/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS.md",
     "original_blob": "8222025bf1792fa8347bf87d3201ff3593db1bd1",
     "original_sha256": "1c058f4e013832310b21f0098b16225fa8a748f2c0bfaf4b43be10ac1e81a77c",
-    "new_sha256": "7b0bc89c36b2e6b4f937da7455f0f1f39b42f47cd3201db1d5dcecb6c244f5c1"
+    "new_sha256": "1e34c53509048dfce4803a3752a49fdd6ea510dfb93b5d1b22d2197c5cc39943"
   },
   "compatibility": "The three runner bootstraps still resolve the canonical repository root and use NumPy and the same src/tensorlbm and benchmark modules. Run from the repository root. The report scripts keep their original sibling input paths. Old delivery links are recoverable at the pinned source revision; the published docs guide keeps its URL and links to this distinct round.",
   "historical_machine_verdict": "FAIL: G1 and G2 fail and all_accepted is false. Keep the complete original criteria and six result files.",

@@ -10,9 +10,11 @@
 
 > Repository migration note: archived campaign assets now live at [development/verification/contact-angle/round-2](../development/verification/contact-angle/round-2/). Historical mission paths and verdicts remain tied to the original revision.
 
-**入口**：`development/verification/contact-angle/m29468-round-6/`（`predeclared.json` 预注册判据、
-`run_xval.py` 矩阵 + 汇总、`make_report.py` 图与报告、`runs/*/result.json` 原始数据、
-`REPORT.md` 六段论文级报告；本文件只是指针，不复制任何测量数字）。
+**m29468 入口**：[预注册判据](../development/verification/contact-angle/m29468-round-6/predeclared.json)、
+[运行脚本](../development/verification/contact-angle/m29468-round-6/run_xval.py)、
+[原始结果](../development/verification/contact-angle/m29468-round-6/runs_r6/)、
+[机器判据](../development/verification/contact-angle/m29468-round-6/runs_r6/criteria.json)和
+[完整报告](../development/verification/contact-angle/m29468-round-6/REPORT.md)。
 
 **一句话结论**：同一自由能上的**两套互不共享代码的壁面润湿实现**——壁面通量
 (`kappa d_n psi = (3/4) sigma cos(theta)(1-psi^2)`) 与**纯几何 ghost**
@@ -47,14 +49,16 @@
 
 ## 复现
 
-返修轮 2 工件（`development/verification/contact-angle/m29468-round-6/runs_r6/`）的 repro_cmd：
+重跑 m29468 时将输出写入临时目录，避免覆盖已归档的 `runs_r6/`。
 
 ```bash
+output_dir="$(mktemp -d)"
 PYTHONPATH=src python3 benchmarks/case_pool/two_impl_contact_angle/run_case.py \
-    --out development/verification/contact-angle/m29468-round-6/runs_r6 \
+    --out "$output_dir" \
     --solver --solver-steps 2000 --threads 8
 # 或经入口（同一代码路径）：
-PYTHONPATH=src python3 development/verification/contact-angle/m29468-round-6/run_xval.py
+PYTHONPATH=src python3 development/verification/contact-angle/m29468-round-6/run_xval.py \
+    --out "$output_dir" --solver --solver-steps 2000 --threads 8
 PYTHONPATH=src python3 -m pytest tests/test_two_impl_contact_angle.py \
     tests/test_two_impl_contact_angle_r3.py tests/test_two_impl_contact_angle_xval.py -q
 ```
