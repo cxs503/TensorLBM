@@ -48,6 +48,8 @@ The [IN130-N03 report-tool ledger](migrations/in130-report-renderers-2026-12-02.
 
 The [historical import restoration ledger](migrations/restore-historical-import-contracts-2026-12-02.json) fingerprints the recovered mission sources, restores the original test contracts, and separates the m18324 Shan–Chen driver from later evidence.
 
+The [concurrent XVAL evidence ledger](migrations/concurrent-xval-evidence-2026-12-02.json) archives the exact earlier NEBB and wetting evidence, registers the later evidence at its existing paths, and records the fresh CPU cavity baseline failure.
+
 ## Existing first-level directory disposition
 
 | Existing directory | Target | Constraint or decision |
@@ -120,6 +122,8 @@ The [remaining XVAL rounds index](migrations/remaining-xval-rounds-index-2026-11
 The [wetting and kernel report ledger](migrations/wetting-r6-fused-kernel-reports-2026-11-23.json)
 places the Round 6 wetting report with its benchmark and preserves the fused
 kernel comparison under development with its independent audits.
+
+The [MPI ghost exchange R3 evidence ledger](migrations/mpi-ghost-r3-evidence-placement-2026-12-02.json) places the tracked n32_r2 output and test receipt with the registered comparison. It records the retained report URL, missing fields and figures, and the older R2 replay dependency.
 
 ## Second-level placement
 

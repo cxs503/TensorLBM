@@ -1,5 +1,5 @@
 {
-  "scope": "Existing D2Q9 bitwise reference-data regression and analytic Taylor–Green decay benchmark; the historical result is indexed, not a newly executed acceptance. The recorded TGV figure is not tracked in the source revision.",
+  "scope": "D2Q9 bitwise reference-data regression and analytic Taylor–Green decay. The original archival input, the later result at the stable path, and the failed x86_64 replay are independently indexed.",
   "criteria": {
     "archived_tgv_relative_error_tolerance_pct": 15.0,
     "archived_matching_environment_ulp_budget": 0.0,
@@ -23,9 +23,13 @@
   ],
   "results": [
     "benchmarks/xval_bitwise_refdata/result.json",
-    "benchmarks/xval_bitwise_refdata/probe_weight_bias.json"
+    "benchmarks/xval_bitwise_refdata/probe_weight_bias.json",
+    "development/audit/m17718/repro/result-2026-11-17.json"
   ],
-  "evidence": [],
+  "evidence": [
+    "development/audit/m17718/repro/result-2026-12-02-x86_64.json.gz",
+    "docs/architecture/migrations/bitwise-result-history-2026-12-02.json"
+  ],
   "references": [
     "Analytic two-dimensional Taylor–Green vortex decay and environment-bound frozen bitwise reference data (see archived mission report)."
   ]

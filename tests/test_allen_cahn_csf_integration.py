@@ -74,9 +74,7 @@ def test_wrapper_honours_frozen_phase_field() -> None:
     torch.manual_seed(0)
     phi = _droplet()
     f = _initial_f(phi)
-    _, phi_new, _ = allen_cahn_step_csf(
-        f, phi, rho_h=1.0, rho_l=0.1, advance_phase_field=False
-    )
+    _, phi_new, _ = allen_cahn_step_csf(f, phi, rho_h=1.0, rho_l=0.1, advance_phase_field=False)
     assert torch.equal(phi_new, phi)
 
 

@@ -49,7 +49,9 @@ def run_dir(tmp_path_factory) -> Path:
 
 def test_production_run_writes_reference_block(run_dir: Path) -> None:
     block_path = run_dir / "reference_block.npz"
-    assert block_path.exists(), "integration caller missing: solver did not write reference_block.npz"
+    assert block_path.exists(), (
+        "integration caller missing: solver did not write reference_block.npz"
+    )
     block = load_baseline_block(block_path)
     assert set(block) >= {"ux", "uy", "rho", "meta"}
     assert block["meta"]["case"].startswith("lid_driven_cavity_nx33_re100")
@@ -72,9 +74,7 @@ def test_run_matches_committed_baseline(run_dir: Path) -> None:
 
 def test_regression_json_is_machine_checkable(run_dir: Path, tmp_path: Path) -> None:
     out = tmp_path / "baseline_regression.json"
-    payload = run_baseline_regression(
-        run_dir, BASELINE, out, case="cavity_re100_nx33_u0.1_s300"
-    )
+    payload = run_baseline_regression(run_dir, BASELINE, out, case="cavity_re100_nx33_u0.1_s300")
     assert payload["verdict"] == "PASS"
     data = json.loads(out.read_text(encoding="utf-8"))
     assert data["compare"]["passed"] is True
@@ -84,7 +84,9 @@ def test_regression_json_is_machine_checkable(run_dir: Path, tmp_path: Path) -> 
     assert all("ref" in r and "got" in r for r in table)
     # the table must be consistent with the compare summary
     ux_rows = [r for r in table if r["field"] == "ux"]
-    assert max(r["abs_err"] for r in ux_rows) >= data["compare"]["fields"]["ux"]["max_abs_err"] - 1e-15
+    assert (
+        max(r["abs_err"] for r in ux_rows) >= data["compare"]["fields"]["ux"]["max_abs_err"] - 1e-15
+    )
 
 
 def test_ghia_headline_stays_under_owner_gate(run_dir: Path) -> None:

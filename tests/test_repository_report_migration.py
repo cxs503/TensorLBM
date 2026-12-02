@@ -3390,8 +3390,35 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                 self.assertEqual(len(original), row["size_bytes"])
                 blob = hashlib.sha1(f"blob {len(original)}\0".encode() + original).hexdigest()
                 self.assertEqual(blob, row["original_git_blob"])
+        followup = json.loads((path.parent / "bitwise-result-history-2026-12-02.json").read_text())
+        self.assertEqual(followup["previous_ledger"], path.relative_to(REPO).as_posix())
+        historical = followup["historical_result"]
+        live_path = "benchmarks/xval_bitwise_refdata/result.json"
+        self.assertEqual(historical["original_path"], live_path)
+        historical_path = REPO / historical["path"]
+        self.assertNotEqual(historical_path, REPO / live_path)
         for row in ledger["unchanged_related_assets_at_migration"]:
-            self.assert_fingerprint(REPO / row["new_path"], row["original_sha256"], row["size_bytes"])
+            destination = REPO / row["new_path"]
+            if row["new_path"] == live_path:
+                self.assertEqual(historical["git_blob"], row["original_git_blob"])
+                self.assertEqual(historical["sha256"], row["original_sha256"])
+                destination = historical_path
+            self.assert_fingerprint(destination, row["original_sha256"], row["size_bytes"])
+
+        import gzip
+
+        replay = followup["current_replay"]
+        replay_path = REPO / replay["path"]
+        self.assert_fingerprint(replay_path, replay["sha256"], replay["size_bytes"])
+        raw = gzip.decompress(replay_path.read_bytes())
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), replay["raw_json_sha256"])
+        result = json.loads(raw)
+        self.assertEqual(result["git_sha"], replay["tested_revision"])
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["regression"]["n_bitwise_ok"], 8)
+        failure = result["regression"]["cases"]["mrt_step_16"]
+        self.assertEqual(failure["verdict"], "REGRESSION")
+        self.assertGreater(failure["ulp"]["max_ulp"], result["regression"]["ulp_budget"])
         for row in ledger["entries"]:
             self.assertFalse((REPO / row["old_path"]).exists())
         for row in ledger["consumer_edits"]:
@@ -3413,7 +3440,8 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                              "refdata/d2q9_bitwise_v1.json"):
                 destination = root / directory / relative
                 destination.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(REPO / directory / relative, destination)
+                source = historical_path if relative == "result.json" else REPO / directory / relative
+                shutil.copyfile(source, destination)
             subprocess.check_output([sys.executable, str(root / directory / "make_report.py")],
                                     cwd=root)
             generated = root / ledger["compatibility"]["replay_output_directory"] / "REPORT.md"

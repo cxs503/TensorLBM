@@ -69,3 +69,12 @@ PYTHONPATH=src python scripts/xval_mpi_ghost_fused.py --only n32_r2 \
 - n=64 单体点 17.63%（>15%）的 honest FAIL 维持原判：残差为 O(U0²) 谐波 + 平衡态初值启动瞬态，
   非 ghost 交换缺陷（五臂逐位一致 = 0.0 已排除分解层）。
 - 适用边界同第 2 轮 §⑥：gloo/CPU、周期 x-ring、slab 分解；非周期面、in-place AA、通信/计算重叠、GPU 未覆盖。
+
+
+## 仓库中的 R3 工件
+
+- [n32_r2 数值结果](../../benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m29172-r3/r3_n32_r2/results.json)
+- [n32_r2 对照表](../../benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m29172-r3/r3_n32_r2/table.csv)
+- [R3 原始测试记录](../../benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m29172-r3/test_run_r3.txt)
+
+保留的图件清单是空数组。历史报告提及的场文件和图件未进入当前 Git 树。本目录下的历史运行命令保留其当时配置。重新执行时可把输出写入本地 `artifacts/`，以保留归档证据的原始校验和。
