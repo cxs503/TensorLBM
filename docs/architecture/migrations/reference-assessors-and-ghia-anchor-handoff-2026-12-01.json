@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "base_main": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+  "base_main_tree": "9ae9baa9fdbf11dc7c2254934adb1306ab1bf1a4",
+  "dependent_draft_head": "d98add982850675aebd2b1d6305be59d3da16b85",
+  "base_candidate_tree": "69aa55eaf484f68601b47958f10ae8f7d1e1081d",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_count": {
+    "actual_main": 541,
+    "dependent_candidate": 496,
+    "after_expected": 492
+  },
+  "entries": [
+    {
+      "old_path": "scripts/assess_pressure_gradient_wall_channel.py",
+      "new_path": "benchmarks/pressure_gradient_wall_reference_history/assess_pressure_gradient_wall_channel.py",
+      "original_retained_path": "development/verification/pressure-gradient-wall-reference-history/assess_pressure_gradient_wall_channel.py.txt",
+      "reason": "Move case-specific assessor to benchmark",
+      "original_git_blob": "cf594deb4ef0c0d87d0ef707b417f5149d40b63b",
+      "git_mode": "100644",
+      "original_sha256": "2ea9f3e953944543f8f59d491acabec509969127f6829a8e2c70818aa52c5e94",
+      "size_bytes": 7188,
+      "current_sha256": "1ccc336743c6c8713bea9f8eaf4478c10145e0decee3e93efcc686d93d5042a4",
+      "current_size_bytes": 7095,
+      "byte_identical": false,
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import csv",
+        "import hashlib",
+        "import json",
+        "import sys",
+        "from pathlib import Path",
+        "import torch",
+        "from tensorlbm.pressure_gradient_wall_model import solve_pressure_gradient_equilibrium_wall_shear"
+      ],
+      "references_main": [
+        "development/verification/gitlab_ci_staged_gates/data/corpus_markers.json",
+        "tests/conftest.py",
+        "tests/test_assess_pressure_gradient_wall_channel.py",
+        "tools/test_patrol/core_suite.txt"
+      ],
+      "references_parent": [
+        "benchmarks/pressure_gradient_wall_reference_history/benchmark_case.json",
+        "development/verification/gitlab_ci_staged_gates/data/corpus_markers.json",
+        "tests/conftest.py",
+        "tests/test_assess_pressure_gradient_wall_channel.py",
+        "tools/test_patrol/core_suite.txt"
+      ],
+      "executable_change": "checkout-relative parents[1] -> parents[2] only, Ruff format; reverse-path normalized AST equal"
+    },
+    {
+      "old_path": "scripts/assess_pressure_gradient_wall_mkm_dns.py",
+      "new_path": "benchmarks/pressure_gradient_wall_reference_history/assess_pressure_gradient_wall_mkm_dns.py",
+      "original_retained_path": "development/verification/pressure-gradient-wall-reference-history/assess_pressure_gradient_wall_mkm_dns.py.txt",
+      "reason": "Move case-specific reference assessor to benchmark",
+      "original_git_blob": "2a8dee627efc2988c1d00804564f94d3f8f25166",
+      "git_mode": "100644",
+      "original_sha256": "7c2e0ef7783210c3fe7ba05414d0eef14e7cf9e891c2163253c070c9393718f9",
+      "size_bytes": 6432,
+      "current_sha256": "2bca1237f8030bd8f3b3e2b50894a18fbd1c1c86521cef9a9e1d4df55a7056a5",
+      "current_size_bytes": 6183,
+      "byte_identical": false,
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import hashlib",
+        "import json",
+        "import sys",
+        "from pathlib import Path",
+        "import torch",
+        "from tensorlbm.pressure_gradient_wall_model import solve_pressure_gradient_equilibrium_wall_shear"
+      ],
+      "references_main": [
+        "development/verification/gitlab_ci_staged_gates/data/corpus_markers.json",
+        "tests/conftest.py",
+        "tests/test_assess_pressure_gradient_wall_mkm_dns.py"
+      ],
+      "references_parent": [
+        "benchmarks/pressure_gradient_wall_reference_history/benchmark_case.json",
+        "development/verification/gitlab_ci_staged_gates/data/corpus_markers.json",
+        "tests/conftest.py",
+        "tests/test_assess_pressure_gradient_wall_mkm_dns.py"
+      ],
+      "executable_change": "checkout-relative parents[1] -> parents[2] only, Ruff format; reverse-path normalized AST equal"
+    },
+    {
+      "old_path": "scripts/verify_gap_pp2_ghia_anchor_inversion.py",
+      "new_path": "development/verification/lid_wall_diff_anchor_history/verify_gap_pp2_ghia_anchor_inversion.py",
+      "original_retained_path": "development/verification/lid_wall_diff_anchor_history/verify_gap_pp2_ghia_anchor_inversion.py",
+      "reason": "Archive historical external-anchor inversion driver",
+      "original_git_blob": "541cc85854c26c7ce16813e0f43310a00dd2e3b2",
+      "git_mode": "100644",
+      "original_sha256": "c1be84a27db713ffdac908365df007f6cce7adc5a35e7081181fd5a5d73e2eb9",
+      "size_bytes": 25838,
+      "current_sha256": "c1be84a27db713ffdac908365df007f6cce7adc5a35e7081181fd5a5d73e2eb9",
+      "current_size_bytes": 25838,
+      "byte_identical": true,
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import json",
+        "import math",
+        "import time",
+        "from pathlib import Path",
+        "from typing import Any, Callable, Sequence",
+        "import torch",
+        "from tensorlbm.d2q9 import macroscopic",
+        "from tensorlbm.diff_lid_cavity import CavityGeometry, initial_field, step, tau_from_reynolds",
+        "from tensorlbm.lid_driven_cavity import GHIA_RE100, compare_ghia"
+      ],
+      "references_main": [
+        "docs/GAP_PP_2_LID_WALL_DIFF_ANCHOR_INVERSION.md",
+        "tests/test_ghia_anchor_inversion.py"
+      ],
+      "references_parent": [
+        "docs/GAP_PP_2_LID_WALL_DIFF_ANCHOR_INVERSION.md",
+        "tests/test_ghia_anchor_inversion.py"
+      ],
+      "executable_change": "none"
+    },
+    {
+      "old_path": "scripts/run_gap_pp2_lid_wall_diff.py",
+      "new_path": "development/verification/lid_wall_diff_anchor_history/run_gap_pp2_lid_wall_diff.py",
+      "original_retained_path": "development/verification/lid_wall_diff_anchor_history/run_gap_pp2_lid_wall_diff.py",
+      "reason": "Archive historical same-chain differentiation driver",
+      "original_git_blob": "4a8a7b58ae63db8165a48b47b844ad7786ef4e97",
+      "git_mode": "100644",
+      "original_sha256": "fde3067afa97f933d9a5eb0f0481c84d3392977bd463a80d2a9904b63685adad",
+      "size_bytes": 31867,
+      "current_sha256": "fde3067afa97f933d9a5eb0f0481c84d3392977bd463a80d2a9904b63685adad",
+      "current_size_bytes": 31867,
+      "byte_identical": true,
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import json",
+        "import math",
+        "import time",
+        "from pathlib import Path",
+        "import torch",
+        "from tensorlbm.d2q9 import macroscopic",
+        "from tensorlbm.lid_driven_cavity import zou_he_moving_lid",
+        "from tensorlbm.diff_lid_cavity import GHIA_STATIONS, CavityGeometry, centreline_probes, initial_field, invert_relaxation_time, invert_relaxation_time_rootfind, moving_lid_bc, rollout, step, tau_from_reynolds",
+        "from tensorlbm.lid_driven_cavity import GHIA_RE100, compare_ghia"
+      ],
+      "references_main": [
+        "development/audit/m15356/audit_m15356.md",
+        "development/audit/m15356/verdict_m15356.sql",
+        "development/verification/lid_wall_diff_anchor_history/verify_lid_wall_diff_m17147.py",
+        "docs/AUDIT_m17147_GAP_PP_2_LID_WALL_DIFF.md",
+        "docs/CAVITY_METRIC_GEOMETRY_AUDIT.md",
+        "docs/GAP_PP_2_LID_WALL_DIFF.md",
+        "docs/GHIA_METRIC_CONVENTION_AUDIT.md"
+      ],
+      "references_parent": [
+        "development/audit/m15356/audit_m15356.md",
+        "development/audit/m15356/verdict_m15356.sql",
+        "development/verification/lid_wall_diff_anchor_history/verify_lid_wall_diff_m17147.py",
+        "docs/AUDIT_m17147_GAP_PP_2_LID_WALL_DIFF.md",
+        "docs/CAVITY_METRIC_GEOMETRY_AUDIT.md",
+        "docs/GAP_PP_2_LID_WALL_DIFF.md",
+        "docs/GHIA_METRIC_CONVENTION_AUDIT.md"
+      ],
+      "executable_change": "none"
+    }
+  ],
+  "input_assets": [
+    {
+      "path": "src/tensorlbm/data/mkm1999/chan180.means",
+      "git_mode": "100644",
+      "original_git_blob": "ba1920fb3e8585283249e777114603a1ca75b12a",
+      "sha256": "f54c86e30a869798f140aa004c1e167cd13a6280e988d2794d72ca2be8b5fc82",
+      "size_bytes": 7044
+    },
+    {
+      "path": "benchmarks/pending/channel_turb_3d/dns_ref/mkm180.means",
+      "git_mode": "100644",
+      "original_git_blob": "ba1920fb3e8585283249e777114603a1ca75b12a",
+      "sha256": "f54c86e30a869798f140aa004c1e167cd13a6280e988d2794d72ca2be8b5fc82",
+      "size_bytes": 7044
+    },
+    {
+      "path": "benchmarks/pending/channel_turb_3d/runs/256x64/run_metadata.json",
+      "git_mode": "100644",
+      "original_git_blob": "bf2cfe081f64802760b53e03238155647d626748",
+      "sha256": "149f0deeb36ac5ff0b4fc64be432c5a6d98bcc4dea7f6f2fa43ca983447105a3",
+      "size_bytes": 4566
+    },
+    {
+      "path": "benchmarks/pending/channel_turb_3d/runs/256x64/velocity_profile.csv",
+      "git_mode": "100644",
+      "original_git_blob": "8fc5f45bd994f35e513fa6d741527bdb906068a8",
+      "sha256": "b3337e63773206c7ba80c1520e8ee834310378cf1d710b1cafbdfa6302c5d22e",
+      "size_bytes": 3794
+    },
+    {
+      "path": "benchmarks/anchors/data/ghia1982_re100_tableI.csv",
+      "git_mode": "100644",
+      "original_git_blob": "04400fd1395d7970cd508bb3b7c00b805f28c92a",
+      "sha256": "78c09ad741455860ee822f266b1f7b1a991671b91060473778bd384e82160a74",
+      "size_bytes": 957
+    },
+    {
+      "path": "benchmarks/anchors/data/ghia1982_re100_tableII.csv",
+      "git_mode": "100644",
+      "original_git_blob": "7705ecc33fcf697f196dac9459e556840ee9811d",
+      "sha256": "fca04e384c2a1fed45654ab617569bfe23052cd8e78ddb9bd8578021eb185e87",
+      "size_bytes": 956
+    }
+  ],
+  "actual_runtime": {
+    "platform": "CPU x86_64, Python 3.12, torch 2.15.0+cpu, NumPy 2.5.5, SciPy 1.17.0; canonical checkout src and checkout on PYTHONPATH; OMP/MKL/OpenBLAS 1; CUDA_VISIBLE_DEVICES empty",
+    "receipt": {
+      "path": "development/verification/pressure-gradient-wall-reference-history/migration-path-replay.json.gz",
+      "sha256": "1745d69041267132aab4b27d48263d4b93df308878a7af5cf06caec69b17a630",
+      "size_bytes": 6542
+    },
+    "commands": {
+      "mkm": "python <assessor> src/tensorlbm/data/mkm1999/chan180.means --output <scratch>/mkm.json",
+      "channel": "python <assessor> benchmarks/pending/channel_turb_3d/runs/256x64 --output <scratch>/channel.json",
+      "ghia-manifest": "python <driver> manifest --threads 1",
+      "ghia-shard": "python <driver> shard --index 1/17 --steps-max 400 --compile 0 --threads 1 --outdir <scratch>/shards",
+      "lid-equiv": "python <driver> equiv --n 33 --steps 20 --out <scratch>/lid-equiv.json",
+      "lid-fdcheck": "python <driver> fdcheck --n 33 --steps 20 --out <scratch>/lid-fdcheck.json"
+    },
+    "outputs": [
+      {
+        "path": "benchmarks/pressure_gradient_wall_reference_history/evidence/migration-replay-2026-12-01/mkm.json",
+        "command_output": "mkm.json",
+        "before_sha256": "8840de6f8a8d93b407fdeaed2373c98f966cbb0307ddafb4c9c8b6f0564d80f7",
+        "sha256": "8840de6f8a8d93b407fdeaed2373c98f966cbb0307ddafb4c9c8b6f0564d80f7",
+        "size_bytes": 2143,
+        "byte_identical": true,
+        "only_normalized_timing_fields": [],
+        "provenance": "fresh actual pre/post path replay, not recovered historical result"
+      },
+      {
+        "path": "benchmarks/pressure_gradient_wall_reference_history/evidence/migration-replay-2026-12-01/channel.json",
+        "command_output": "channel.json",
+        "before_sha256": "99edaae8420f5a546806704aa300f534ff33a95b09dc913f0cbe609396b0a424",
+        "sha256": "99edaae8420f5a546806704aa300f534ff33a95b09dc913f0cbe609396b0a424",
+        "size_bytes": 2550,
+        "byte_identical": true,
+        "only_normalized_timing_fields": [],
+        "provenance": "fresh actual pre/post path replay, not recovered historical result"
+      },
+      {
+        "path": "benchmarks/cross_validation/ghia_external_anchor_inversion_history/evidence/migration-replay-2026-12-01/ghia-manifest.json",
+        "command_output": "ghia-manifest.json",
+        "before_sha256": "2f39f65dffaa60ab5053e59cd3818c1dc0371c7c36c33dc7e19aedac2c6b7471",
+        "sha256": "2f39f65dffaa60ab5053e59cd3818c1dc0371c7c36c33dc7e19aedac2c6b7471",
+        "size_bytes": 1763,
+        "byte_identical": true,
+        "only_normalized_timing_fields": [],
+        "provenance": "fresh actual pre/post path replay, not recovered historical result"
+      },
+      {
+        "path": "benchmarks/cross_validation/ghia_external_anchor_inversion_history/evidence/migration-replay-2026-12-01/n65_u0.1_Re40.json",
+        "command_output": "shards/n65_u0.1_Re40.json",
+        "before_sha256": "0292d32f7a7938d1d1e235f2c4f6433cab63a098de20fa3c8228167894a93e29",
+        "sha256": "133ab2d4785cb484913a29c4ecceb5c011217190e0419a5561f4936b9cb7311a",
+        "size_bytes": 6476,
+        "byte_identical": false,
+        "only_normalized_timing_fields": [
+          "elapsed_seconds",
+          "run.wall_seconds"
+        ],
+        "provenance": "fresh actual pre/post path replay, not recovered historical result"
+      },
+      {
+        "path": "benchmarks/cross_validation/lid_wall_diff_same_chain_history/evidence/migration-replay-2026-12-01/lid-equiv.json",
+        "command_output": "lid-equiv.json",
+        "before_sha256": "f2e7f70933bfe636787399c3c3d637880a9d04841b124d4e0deae644fe0f2810",
+        "sha256": "0fd34382c4c2f1445fc376ff337642e0ad0d734825fd6fa59b8bba4251ce5073",
+        "size_bytes": 289,
+        "byte_identical": false,
+        "only_normalized_timing_fields": [
+          "wall_time_s"
+        ],
+        "provenance": "fresh actual pre/post path replay, not recovered historical result"
+      },
+      {
+        "path": "benchmarks/cross_validation/lid_wall_diff_same_chain_history/evidence/migration-replay-2026-12-01/lid-fdcheck.json",
+        "command_output": "lid-fdcheck.json",
+        "before_sha256": "e50b666aa29552ebf7c8a7905d71e80fca899f7d16886f88ac728ea84fb2d7ed",
+        "sha256": "e50b666aa29552ebf7c8a7905d71e80fca899f7d16886f88ac728ea84fb2d7ed",
+        "size_bytes": 1326,
+        "byte_identical": true,
+        "only_normalized_timing_fields": [],
+        "provenance": "fresh actual pre/post path replay, not recovered historical result"
+      }
+    ],
+    "mkm_reference_recovery": {
+      "historical_record": "docs/evidence/pressure-gradient-wall-mkm-dns-rejected-r1.json",
+      "reference_sha256": "f54c86e30a869798f140aa004c1e167cd13a6280e988d2794d72ca2be8b5fc82",
+      "exact_input_present_in_current_checkout": true,
+      "all_archived_model_fields_match": true,
+      "physical_validation": false,
+      "original_remote_assessment_artifact_recovered": false
+    },
+    "channel_scope": "tracked 3D channel archival input is a different run from the historical 2D rejected reference; no original 2D recovery or new science",
+    "ghia_scope": "17-case ordered manifest, one 400-step shard ended steps_max, not convergence; no full inversion replay",
+    "lid_scope": "20-step equivalence and FD software/path replays only; no full qualification",
+    "targeted_pytest": {
+      "command": "python -m pytest -q tests/test_assess_pressure_gradient_wall_channel.py tests/test_assess_pressure_gradient_wall_mkm_dns.py tests/test_ghia_anchor_inversion.py",
+      "passed": 12,
+      "warnings": 4,
+      "scope": "software regression suite including existing test fixtures; no mock of actual path replay"
+    }
+  },
+  "test_regression_repair": {
+    "baseline_exit": 1,
+    "baseline_test": "tests/test_ghia_anchor_inversion.py::test_case_manifest_covers_the_designed_groups",
+    "baseline_issue": "test asserted 13 cases and three groups after source appended four n=33 pilot cases; actual manifest before relocation contained 17 cases",
+    "fix": "assert all 17 cases, original 13 production ordering plus four appended pilot cases, preserve existing stability and tau assertions, no runner/solver or criteria changes",
+    "after_exit": 0
+  },
+  "new_case_ids": [
+    "xval:ghia_external_anchor_inversion_history",
+    "xval:lid_wall_diff_same_chain_history"
+  ],
+  "updated_case_id": "campaign:pressure_gradient_wall_reference_history",
+  "missing_original_artifacts": [
+    "results/canonical_wall/channel-retau100-wr-r1-pressure-gradient-wall-assessment.json",
+    "results/canonical_wall/mkm-chan180-pressure-gradient-wall-assessment-r1.json",
+    "artifacts/gap_pp2_ghia_anchor/summary.json",
+    "artifacts/gap_pp2_lid_wall_diff/steady_n65.json",
+    "artifacts/gap_pp2_lid_wall_diff/fdcheck_n32_t600.json",
+    "artifacts/gap_pp2_lid_wall_diff/equiv_prod_vs_diff_n65_t4000.json",
+    "artifacts/gap_pp2_lid_wall_diff/invert_rf_n65_t4000.json"
+  ],
+  "scientific_acceptance": "not_evaluated",
+  "retained_roots": {
+    "scripts": "492 files remain, including compatibility delegates, native launchers and input-dependent drivers",
+    "xval": "incomplete compatibility and original evidence audit",
+    "models": "checkpoint input/published URL unresolved"
+  },
+  "historical_path_references_retained": "original quoted paths in independent audit histories and driver docstrings remain provenance; active public reproduction commands updated"
+}

@@ -49,6 +49,90 @@ class RepositoryReportMigrationTests(unittest.TestCase):
     def setUpClass(cls):
         cls.ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8"))
 
+    def test_reference_assessor_and_ghia_path_replays_keep_provenance(self):
+        import gzip
+
+        path = LEDGER_PATH.parent / "reference-assessors-and-ghia-anchor-handoff-2026-12-01.json"
+        ledger = json.loads(path.read_text())
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            rows = {
+                row["old_path"]: row["new_path"]
+                for row in csv.DictReader(stream)
+                if row["verification"] == path.relative_to(REPO).as_posix()
+            }
+        self.assertEqual(rows, {row["old_path"]: row["new_path"] for row in ledger["entries"]})
+        self.assertEqual(len(rows), 4)
+        for row in ledger["entries"]:
+            self.assertFalse((REPO / row["old_path"]).exists())
+            original = REPO / row["original_retained_path"]
+            destination = REPO / row["new_path"]
+            self.assert_fingerprint(original, row["original_sha256"], row["size_bytes"])
+            self.assert_fingerprint(destination, row["current_sha256"], row["current_size_bytes"])
+            mode, blob = subprocess.check_output(
+                ["git", "ls-files", "-s", "--", original.relative_to(REPO).as_posix()],
+                cwd=REPO, text=True,
+            ).split()[:2]
+            self.assertEqual((mode, blob), (row["git_mode"], row["original_git_blob"]))
+            if row["byte_identical"]:
+                self.assertEqual(original.read_bytes(), destination.read_bytes())
+            else:
+                reconstructed = destination.read_text().replace(
+                    "Path(__file__).resolve().parents[2]", "Path(__file__).resolve().parents[1]"
+                )
+                self.assertEqual(ast.dump(ast.parse(original.read_bytes())), ast.dump(ast.parse(reconstructed)))
+        for row in ledger["input_assets"]:
+            p = REPO / row["path"]
+            self.assert_fingerprint(p, row["sha256"], row["size_bytes"])
+            mode, blob = subprocess.check_output(
+                ["git", "ls-files", "-s", "--", row["path"]], cwd=REPO, text=True
+            ).split()[:2]
+            self.assertEqual((mode, blob), (row["git_mode"], row["original_git_blob"]))
+        runtime = ledger["actual_runtime"]
+        rec = runtime["receipt"]
+        self.assert_fingerprint(REPO / rec["path"], rec["sha256"], rec["size_bytes"])
+        raw = json.loads(gzip.decompress((REPO / rec["path"]).read_bytes()))
+        for name in runtime["commands"]:
+            self.assertEqual(raw["before"][name + ".exit"], "0\n")
+            self.assertEqual(raw["after"][name + ".exit"], "0\n")
+            self.assertEqual(raw["before"][name + ".stderr"], raw["after"][name + ".stderr"])
+        self.assertEqual(raw["before"]["preexisting-manifest-test.exit"], "1\n")
+        self.assertIn("1 failed", raw["before"]["preexisting-manifest-test.stdout"])
+        self.assertEqual(raw["after"]["pytest.exit"], "0\n")
+        self.assertIn("12 passed", raw["after"]["pytest.stdout"])
+        self.assertEqual(len(runtime["outputs"]), 6)
+        for row in runtime["outputs"]:
+            self.assert_fingerprint(REPO / row["path"], row["sha256"], row["size_bytes"])
+            before, after = (
+                raw[stage][row["command_output"]].encode() for stage in ("before", "after")
+            )
+            self.assertEqual(hashlib.sha256(before).hexdigest(), row["before_sha256"])
+            self.assertEqual(after, (REPO / row["path"]).read_bytes())
+            if row["byte_identical"]:
+                self.assertEqual(before, after)
+            b, a = json.loads(before), json.loads(after)
+            for field in row["only_normalized_timing_fields"]:
+                for obj in (b, a):
+                    if field == "run.wall_seconds":
+                        obj["run"].pop("wall_seconds")
+                    else:
+                        obj.pop(field)
+            self.assertEqual(b, a)
+        mkm = json.loads(raw["after"]["mkm.json"])
+        old = json.loads((REPO / ledger["actual_runtime"]["mkm_reference_recovery"]["historical_record"]).read_text())
+        self.assertEqual(mkm["source"]["sha256"], old["reference"]["sha256"])
+        for model, recorded in old["models"].items():
+            self.assertEqual({k: mkm["models"][model][k] for k in recorded}, recorded)
+        self.assertFalse(mkm["physical_validation"])
+        self.assertFalse(json.loads(raw["after"]["channel.json"])["physical_validation"])
+        manifest = json.loads(raw["after"]["ghia-manifest.json"])
+        self.assertEqual(len(manifest), 17)
+        self.assertEqual([c["n"] for c in manifest[13:]], [33] * 4)
+        shard = json.loads(raw["after"]["shards/n65_u0.1_Re40.json"])
+        self.assertEqual((shard["run"]["status"], shard["run"]["steps"]), ("steps_max", 400))
+        for missing in ledger["missing_original_artifacts"]:
+            self.assertFalse(subprocess.check_output(["git", "ls-files", "--", missing], cwd=REPO))
+        self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+
     def test_free_surface_and_unit_probe_handoff(self):
         import gzip
 

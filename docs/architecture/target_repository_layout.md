@@ -294,3 +294,10 @@ objects and real CPU before/after replays. Two previously undiscoverable
 historical audit reports are registered, with original raw-data gaps stated
 and newly regenerated outputs explicitly labeled as migration evidence.
 No new scientific qualification or root retirement is claimed.
+
+The [reference-assessor and Ghia anchor handoff ledger](migrations/reference-assessors-and-ghia-anchor-handoff-2026-12-01.json)
+moves four historical/case-specific drivers, verifies actual pre/post CPU path
+replays and exact historical DNS input identity, and indexes the previously
+unregistered same-chain and external-anchor studies separately. The known
+17-case manifest test regression is repaired without changing runner or solver
+algorithms or the original acceptance thresholds.

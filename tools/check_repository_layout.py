@@ -46,6 +46,10 @@ RETIRED_ROOT_DIRECTORIES = {
     "tmp",
 }
 RETIRED_FILES = {
+    "scripts/assess_pressure_gradient_wall_channel.py",
+    "scripts/assess_pressure_gradient_wall_mkm_dns.py",
+    "scripts/verify_gap_pp2_ghia_anchor_inversion.py",
+    "scripts/run_gap_pp2_lid_wall_diff.py",
     "scripts/verify_koerner2d_cpu.py",
     "scripts/measure_coexistence.py",
     "scripts/verify_spalding_wall_moments.py",

@@ -20,13 +20,13 @@
 1. **稳态推进**：`run_steady()` 用被测的 `diff_lid_cavity.step`（collide→stream→bounce-back→moving lid）推进到 `max|Δu_x|/u_lid < tol`（tol=1e-7 试点／3e-7 生产），记录步数/残差；发散即如实返回 `diverged`。
 2. **外部损失**：`ghia_loss()` 把中心线在三种节点→坐标映射下插值到 Ghia 表 I 的站位，只取内部行（壁面行在映射变更后会被 `np.interp` 静默钳制，`docs/GHIA_METRIC_CONVENTION_AUDIT.md` F3）。同一实现与生产 `compare_ghia`（wall_offset=0，全行）在 `node` 全行模式下**逐位一致**（测试 `test_ghia_loss_matches_compare_ghia_on_the_legacy_convention`）。
 3. **锚点求解**：J(Re) 为光滑一维曲线，用最小二乘抛物线与三点插值抛物线给出顶点 Re_anchor；再由 τ(Re)=1/2+3u_lid H/Re 换算 τ_anchor 与相对偏差（对 2 % 判据）。
-4. **工具链**：`scripts/verify_gap_pp2_ghia_anchor_inversion.py`（shard/collect/figures 三段，程序化写 JSON，零手抄）；测试 `tests/test_ghia_anchor_inversion.py` 9 项；重算按容量纪律递交集群 `cj1762`（13 分片）。
+4. **工具链**：`development/verification/lid_wall_diff_anchor_history/verify_gap_pp2_ghia_anchor_inversion.py`（shard/collect/figures 三段，程序化写 JSON，零手抄）；测试 `tests/test_ghia_anchor_inversion.py` 9 项；重算按容量纪律递交集群 `cj1762`（13 分片）。
 5. **复现**：
 ```
-PYTHONPATH=src python scripts/verify_gap_pp2_ghia_anchor_inversion.py shard --index 4/17 \
+PYTHONPATH=src python development/verification/lid_wall_diff_anchor_history/verify_gap_pp2_ghia_anchor_inversion.py shard --index 4/17 \
     --outdir artifacts/gap_pp2_ghia_anchor --steps-max 20000 --tol 3e-7 --threads 4
-PYTHONPATH=src python scripts/verify_gap_pp2_ghia_anchor_inversion.py collect --outdir artifacts/gap_pp2_ghia_anchor
-PYTHONPATH=src python scripts/verify_gap_pp2_ghia_anchor_inversion.py figures --outdir artifacts/gap_pp2_ghia_anchor
+PYTHONPATH=src python development/verification/lid_wall_diff_anchor_history/verify_gap_pp2_ghia_anchor_inversion.py collect --outdir artifacts/gap_pp2_ghia_anchor
+PYTHONPATH=src python development/verification/lid_wall_diff_anchor_history/verify_gap_pp2_ghia_anchor_inversion.py figures --outdir artifacts/gap_pp2_ghia_anchor
 python -m pytest tests/test_ghia_anchor_inversion.py -q
 ```
 
@@ -101,3 +101,8 @@ python -m pytest tests/test_ghia_anchor_inversion.py -q
 1. 功能本身（graph-preserving lid BC）**建议维持 verified**：它与生产 BC 逐位等价、AD/FD 一致、可 vmap——这些是判据② 与等价性检查的内容，本单未推翻。
 2. 判据① 的**表述必须收窄**为「同链 τ 恢复」；把它当作真实数据反演能力是**被本单否证**的假设。
 3. 建议新条目（供总账收养，slug 供参考）：`GAP-PP-2-lid-wall-diff-anchor-lowma`——以 u_lid≤0.02（Ma≤0.035）+ n≥129 复算外部锚点反演，验收：τ_anchor 相对偏差 <2 % 且梯度的离散最小点位于阶梯内部（bracketed）；TensorLBM 域。先取回 `cj1762` 作为其基线。
+
+Repository layout follow-up (2026-12-01):
+[historical external-anchor discovery and migration replay](../benchmarks/cross_validation/ghia_external_anchor_inversion_history/README.md).
+The historical failure of the external-inversion criterion and incomplete
+original cluster data remain explicit.
