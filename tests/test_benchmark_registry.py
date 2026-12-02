@@ -25,6 +25,30 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertEqual(sum("pdf" in row["tutorial"] for row in records), 33)
         self.assertTrue(all(row["current_acceptance"] == "not_evaluated" for row in records))
 
+    def test_vortex_analytic_runner_and_actual_migration_outputs_are_searchable(self):
+        (record,) = self.registry("--case", "campaign:vortex_identification_analytic")
+        self.assertEqual(record["current_acceptance"], "not_evaluated")
+        variant = record["variants"][0]
+        prefix = "benchmarks/vortex_identification_analytic"
+        self.assertIn(prefix + "/verify_vortex_identification.py", variant["source"])
+        self.assertNotIn("scripts/verify_vortex_identification.py", variant["source"])
+        self.assertIn("docs/vortex_identification_verification.md", variant["documentation"])
+        (table,) = variant["results"]
+        payload = json.loads((ROOT / table).read_text())
+        self.assertTrue(payload["acceptance"]["pass"])
+        self.assertEqual(payload["acceptance"]["threshold"], 0.03)
+        self.assertLess(payload["acceptance"]["q_linf_rel_at_n128"], 0.03)
+        for filename in ("fig1_q_field_profiles.png", "fig2_convergence.png"):
+            self.assertIn(
+                prefix + "/evidence/migration-replay-2026-12-01/" + filename, variant["evidence"]
+            )
+        (record,) = self.registry("--case", "campaign:octree_sphere_drag_history")
+        self.assertIn(
+            "development/verification/octree-sphere-diagnostics/diag_stale_tensor.py",
+            record["variants"][0]["source"],
+        )
+        self.assertNotIn("scripts/diag_stale_tensor.py", record["variants"][0]["source"])
+
     def test_historical_engineering_receipts_have_exact_owners_without_promotion(self):
         ledger = json.loads(
             (

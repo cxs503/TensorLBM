@@ -49,6 +49,69 @@ class RepositoryReportMigrationTests(unittest.TestCase):
     def setUpClass(cls):
         cls.ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8"))
 
+    def test_thermal_d12_and_analytic_diagnostic_handoff_preserves_real_outputs(self):
+        import gzip
+
+        path = LEDGER_PATH.parent / "thermal-d12-and-analytic-diagnostics-2026-12-01.json"
+        ledger = json.loads(path.read_text())
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            rows = {row["old_path"]: row["new_path"] for row in csv.DictReader(stream)
+                    if row["verification"] == path.relative_to(REPO).as_posix()}
+        self.assertEqual(rows, {row["old_path"]: row["new_path"] for row in ledger["entries"]})
+        self.assertEqual(len(rows), 7)
+        self.assertEqual(sum(row["byte_identical"] for row in ledger["entries"]), 6)
+        for row in ledger["entries"]:
+            self.assertFalse((REPO / row["old_path"]).exists())
+            destination = REPO / row["new_path"]
+            self.assert_fingerprint(destination, row["current_sha256"], row["current_size_bytes"])
+            original = REPO / row.get("original_retained_path", row["new_path"])
+            self.assert_fingerprint(original, row["original_sha256"], row["size_bytes"])
+            mode, blob = subprocess.check_output(
+                ["git", "ls-files", "-s", "--", original.relative_to(REPO).as_posix()],
+                cwd=REPO, text=True,
+            ).split()[:2]
+            self.assertEqual((mode, blob), (row["git_mode"], row["original_git_blob"]))
+            if not row["byte_identical"]:
+                self.assertTrue(row["ast_identical"])
+                self.assertEqual(
+                    ast.dump(ast.parse(original.read_bytes()), include_attributes=False),
+                    ast.dump(ast.parse(destination.read_bytes()), include_attributes=False),
+                )
+        for retained in ledger["retained_paths"]:
+            self.assertTrue((REPO / retained).is_file())
+        for missing in ledger["missing_original_thermal_inputs"]:
+            self.assertFalse(subprocess.check_output(
+                ["git", "ls-files", "--", missing], cwd=REPO, text=True
+            ))
+        runtime = ledger["actual_runtime"]
+        rec = runtime["receipt"]
+        self.assert_fingerprint(REPO / rec["path"], rec["sha256"], rec["size_bytes"])
+        raw = json.loads(gzip.decompress((REPO / rec["path"]).read_bytes()))
+        for kind in ("rb", "dhc"):
+            before = json.loads(raw["before"][kind + ".json"])
+            after = json.loads(raw["after"][kind + ".json"])
+            before.pop("elapsed_s")
+            after.pop("elapsed_s")
+            self.assertEqual(before, after)
+            self.assertEqual(before["steps"], 20)
+        for kind in ("rb-help", "dhc-help", "propeller"):
+            self.assertEqual(raw["before"][kind + ".stdout"], raw["after"][kind + ".stdout"])
+        for stage in ("before", "after", "final-vortex"):
+            for name, value in raw[stage].items():
+                if name.endswith(".exit"):
+                    self.assertEqual(value.strip(), "0")
+        pattern = r"cached data_ptr: \d+  module data_ptr: \d+"
+        self.assertEqual(
+            re.sub(pattern, "[process addresses]", raw["before"]["stale.stdout"]),
+            re.sub(pattern, "[process addresses]", raw["after"]["stale.stdout"]),
+        )
+        self.assertEqual(raw["before"]["vortex.stdout"], raw["final-vortex"]["vortex.stdout"])
+        self.assertEqual(raw["before"]["vortex.stderr"], raw["final-vortex"]["vortex.stderr"])
+        for row in runtime["vortex_analytic"]["artifacts"]:
+            self.assertEqual(row["sha256"], row["before_sha256"])
+            self.assert_fingerprint(REPO / row["path"], row["sha256"], row["size_bytes"])
+        self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+
     def test_octree_diagnostic_cohort_preserves_originals_and_actual_receipts(self):
         import gzip
 
@@ -69,14 +132,25 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         self.assertEqual(rows, moved)
         self.assertEqual(len(moved), 16)
         self.assertEqual(len(ledger["entries"]), 20)
+        followup = json.loads(
+            (path.parent / "thermal-d12-and-analytic-diagnostics-2026-12-01.json").read_text()
+        )
+        stale_followup = next(
+            row for row in followup["entries"] if row["old_path"] == "scripts/diag_stale_tensor.py"
+        )
         for row in ledger["entries"]:
-            destination = REPO / row["new_path"]
+            current_path = row["new_path"]
+            if current_path == stale_followup["old_path"]:
+                self.assertEqual(stale_followup["original_git_blob"], row["original_git_blob"])
+                self.assertEqual(stale_followup["original_sha256"], row["original_sha256"])
+                current_path = stale_followup["new_path"]
+            destination = REPO / current_path
             self.assert_fingerprint(destination, row["original_sha256"], row["size_bytes"])
             mode, blob = subprocess.check_output(
-                ["git", "ls-files", "-s", "--", row["new_path"]], cwd=REPO, text=True
+                ["git", "ls-files", "-s", "--", current_path], cwd=REPO, text=True
             ).split()[:2]
             self.assertEqual((mode, blob), (row["git_mode"], row["original_git_blob"]))
-            if row["old_path"] in moved:
+            if row["old_path"] in moved or current_path != row["old_path"]:
                 self.assertFalse((REPO / row["old_path"]).exists())
             else:
                 self.assertEqual(row["old_path"], row["new_path"])

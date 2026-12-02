@@ -46,6 +46,13 @@ RETIRED_ROOT_DIRECTORIES = {
     "tmp",
 }
 RETIRED_FILES = {
+    "scripts/diag_rb_spinup.py",
+    "scripts/diag_dhc_spinup.py",
+    "scripts/patch_thermal_dT.py",
+    "scripts/patch_thermal_tests.py",
+    "scripts/diag_stale_tensor.py",
+    "scripts/diag_propeller_mask.py",
+    "scripts/verify_vortex_identification.py",
     "scripts/diag_bfl_tau_chain.py",
     "scripts/diag_costheta_steady.py",
     "scripts/diag_cv_components.py",

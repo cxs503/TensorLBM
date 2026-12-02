@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "base_main": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+  "base_main_tree": "9ae9baa9fdbf11dc7c2254934adb1306ab1bf1a4",
+  "dependent_draft_head": "6a36623a80bff8a614b6c2061007b24d8a1cb04b",
+  "base_candidate_tree": "42f4799032a8a1240373034eb81bce477af9e0f4",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_count": {
+    "actual_main": 541,
+    "dependent_candidate": 510,
+    "after_expected": 503
+  },
+  "entries": [
+    {
+      "old_path": "scripts/diag_rb_spinup.py",
+      "new_path": "development/verification/thermal-d12-repair/diag_rb_spinup.py",
+      "git_mode": "100644",
+      "original_git_blob": "37f7d84eca78644160c3442d4c5d0345fe2fb2ea",
+      "original_sha256": "adca0b237aad7f8d867dba87fb44e20de8a83f04d5750b59f0e93b87a2430bea",
+      "size_bytes": 2251,
+      "current_sha256": "adca0b237aad7f8d867dba87fb44e20de8a83f04d5750b59f0e93b87a2430bea",
+      "current_size_bytes": 2251,
+      "scope": "cpu_20_step_path_smoke_no_science",
+      "references_main": [
+        "docs/THERMAL_D12_DEBT_CLOSURE.md"
+      ],
+      "references_parent": [
+        "docs/THERMAL_D12_DEBT_CLOSURE.md"
+      ],
+      "byte_identical": true,
+      "imports": [
+        "from __future__ import annotations",
+        "from tensorlbm.thermal_verification import simulate_rayleigh_benard_2d",
+        "import argparse",
+        "import json",
+        "import time",
+        "import torch"
+      ],
+      "probe_command": {
+        "before": "PYTHONPATH=<checkout>/src python <checkout>/scripts/diag_rb_spinup.py --nx 16 --ny 8 --steps 20 --report-every 10 --seed-mode random --out rb.json",
+        "after": "PYTHONPATH=<checkout>/src python <checkout>/development/verification/thermal-d12-repair/diag_rb_spinup.py --nx 16 --ny 8 --steps 20 --report-every 10 --seed-mode random --out rb.json",
+        "cwd": "separate temporary output directory, same canonical source and dependency environment"
+      }
+    },
+    {
+      "old_path": "scripts/diag_dhc_spinup.py",
+      "new_path": "development/verification/thermal-d12-repair/diag_dhc_spinup.py",
+      "git_mode": "100644",
+      "original_git_blob": "bdd00d0b50f5a3f92d8cb7668a8105bc08c0f8be",
+      "original_sha256": "dc92509be0748c8ee1cb75ae668b23baebe75506c290dd231db15499dc06b51f",
+      "size_bytes": 2293,
+      "current_sha256": "dc92509be0748c8ee1cb75ae668b23baebe75506c290dd231db15499dc06b51f",
+      "current_size_bytes": 2293,
+      "scope": "cpu_20_step_path_smoke_no_science",
+      "references_main": [
+        "docs/THERMAL_D12_DEBT_CLOSURE.md"
+      ],
+      "references_parent": [
+        "docs/THERMAL_D12_DEBT_CLOSURE.md"
+      ],
+      "byte_identical": true,
+      "imports": [
+        "from __future__ import annotations",
+        "from tensorlbm.thermal_verification import DE_VAHL_DAVIS, simulate_dhc_2d",
+        "import argparse",
+        "import json",
+        "import time"
+      ],
+      "probe_command": {
+        "before": "PYTHONPATH=<checkout>/src python <checkout>/scripts/diag_dhc_spinup.py --nx 16 --steps 20 --report-every 10 --out dhc.json",
+        "after": "PYTHONPATH=<checkout>/src python <checkout>/development/verification/thermal-d12-repair/diag_dhc_spinup.py --nx 16 --steps 20 --report-every 10 --out dhc.json",
+        "cwd": "separate temporary output directory, same canonical source and dependency environment"
+      }
+    },
+    {
+      "old_path": "scripts/patch_thermal_dT.py",
+      "new_path": "development/verification/thermal-d12-repair/patch_thermal_dT.py",
+      "git_mode": "100644",
+      "original_git_blob": "434080942a7c240e1086fc3af3ed97b0cd8715ac",
+      "original_sha256": "59cc7a142f68fb4c99691ae676988e1813044cac4e9e8c85e643025230f9ed3c",
+      "size_bytes": 5556,
+      "current_sha256": "59cc7a142f68fb4c99691ae676988e1813044cac4e9e8c85e643025230f9ed3c",
+      "current_size_bytes": 5556,
+      "scope": "historical_mutator_static_only_not_executed",
+      "references_main": [],
+      "references_parent": [],
+      "byte_identical": true,
+      "imports": [
+        "import pathlib",
+        "import re"
+      ],
+      "historical_mutation_targets": [
+        "src/tensorlbm/thermal.py",
+        "src/tensorlbm/thermal_verification.py"
+      ]
+    },
+    {
+      "old_path": "scripts/patch_thermal_tests.py",
+      "new_path": "development/verification/thermal-d12-repair/patch_thermal_tests.py",
+      "git_mode": "100644",
+      "original_git_blob": "a715586259e4ad79b12fe86b44cbfa13d9f18d3e",
+      "original_sha256": "e9bf5f0445f68325072f23f60299f5e7a77ddfd67601d4a6abd319af0613a76b",
+      "size_bytes": 10982,
+      "current_sha256": "e9bf5f0445f68325072f23f60299f5e7a77ddfd67601d4a6abd319af0613a76b",
+      "current_size_bytes": 10982,
+      "scope": "historical_mutator_static_only_not_executed",
+      "references_main": [],
+      "references_parent": [],
+      "byte_identical": true,
+      "imports": [
+        "import pathlib"
+      ],
+      "historical_mutation_targets": [
+        "tests/test_thermal_verification_p96w2n04.py"
+      ]
+    },
+    {
+      "old_path": "scripts/diag_stale_tensor.py",
+      "new_path": "development/verification/octree-sphere-diagnostics/diag_stale_tensor.py",
+      "git_mode": "100644",
+      "original_git_blob": "4202282b968b2c47a2469453d33c290970924f4f",
+      "original_sha256": "bd9e19c8e07faf28eaccd7f44c2a7c2bfce4eb52c88c49c6afdaf38d257030c2",
+      "size_bytes": 1944,
+      "current_sha256": "bd9e19c8e07faf28eaccd7f44c2a7c2bfce4eb52c88c49c6afdaf38d257030c2",
+      "current_size_bytes": 1944,
+      "scope": "cpu_one_step_actual_cache_diagnostic",
+      "references_main": [],
+      "references_parent": [
+        "benchmarks/octree_sphere_drag_history/benchmark_case.json",
+        "development/verification/octree-sphere-diagnostics/README.md"
+      ],
+      "byte_identical": true,
+      "imports": [
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.cumulant import collide_cumulant_d3q19",
+        "from tensorlbm.d3q19 import equilibrium3d",
+        "from tensorlbm.solver3d import stream3d",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry",
+        "from tensorlbm.static_block_amr import AMRAdvanceResult, NestedStaticBlockAMR3D, StaticBlockAMRConfig",
+        "import torch"
+      ],
+      "probe_command": {
+        "before": "PYTHONPATH=<checkout>/src python <checkout>/scripts/diag_stale_tensor.py ",
+        "after": "PYTHONPATH=<checkout>/src python <checkout>/development/verification/octree-sphere-diagnostics/diag_stale_tensor.py ",
+        "cwd": "separate temporary output directory, same canonical source and dependency environment"
+      }
+    },
+    {
+      "old_path": "scripts/diag_propeller_mask.py",
+      "new_path": "development/verification/propeller-geometry-diagnostic/diag_propeller_mask.py",
+      "git_mode": "100644",
+      "original_git_blob": "ea232b5bc83ac560d7ea413ba0b3bfc3eb5d62a2",
+      "original_sha256": "4bcbde3d15d42714f95907b3636fe24ddbcdfaae2a2d701575bb06fb107a8786",
+      "size_bytes": 1730,
+      "current_sha256": "4bcbde3d15d42714f95907b3636fe24ddbcdfaae2a2d701575bb06fb107a8786",
+      "current_size_bytes": 1730,
+      "scope": "cpu_static_geometry_path_smoke",
+      "references_main": [],
+      "references_parent": [],
+      "byte_identical": true,
+      "imports": [
+        "from tensorlbm.propeller_cad import PropellerGeometryConfig, build_propeller_mask",
+        "import torch"
+      ],
+      "probe_command": {
+        "before": "PYTHONPATH=<checkout>/src python <checkout>/scripts/diag_propeller_mask.py ",
+        "after": "PYTHONPATH=<checkout>/src python <checkout>/development/verification/propeller-geometry-diagnostic/diag_propeller_mask.py ",
+        "cwd": "separate temporary output directory, same canonical source and dependency environment"
+      }
+    },
+    {
+      "old_path": "scripts/verify_vortex_identification.py",
+      "new_path": "benchmarks/vortex_identification_analytic/verify_vortex_identification.py",
+      "git_mode": "100644",
+      "original_git_blob": "43b3cd74b80d7a08c2c8a55d45477fa296f59680",
+      "original_sha256": "4f0cc349409155ae7bd70efc5b53f7e071067ba26782dc11364722cf3005786b",
+      "size_bytes": 12723,
+      "current_sha256": "02b7fe84389b212a4476bd2ad6d812526ec8f3afa548858ffdb18cb65c76530c",
+      "current_size_bytes": 12875,
+      "scope": "actual_analytic_output_parity_formatter_only",
+      "references_main": [
+        "docs/vortex_identification_verification.md"
+      ],
+      "references_parent": [
+        "docs/vortex_identification_verification.md"
+      ],
+      "byte_identical": false,
+      "original_retained_path": "development/verification/vortex-identification-history/original_verify_vortex_identification.py.txt",
+      "ast_identical": true,
+      "format_only": "ruff format 0.15.0, original preserved as non-executable text",
+      "imports": [
+        "from __future__ import annotations",
+        "from tensorlbm.vortex_identification import lambda2_criterion_2d, omega_criterion_2d, q_criterion_2d",
+        "from tensorlbm.vortex_identification import lambda2_criterion_3d, omega_criterion_3d, q_criterion_3d",
+        "import json",
+        "import math",
+        "import matplotlib",
+        "import matplotlib.pyplot as plt",
+        "import numpy as np",
+        "import os",
+        "import torch"
+      ],
+      "probe_command": {
+        "before": "PYTHONPATH=<checkout>/src python <checkout>/scripts/verify_vortex_identification.py ",
+        "after": "PYTHONPATH=<checkout>/src python <checkout>/benchmarks/vortex_identification_analytic/verify_vortex_identification.py ",
+        "cwd": "separate temporary output directory, same canonical source and dependency environment"
+      }
+    }
+  ],
+  "prior_octree_ledger": "docs/architecture/migrations/octree-sphere-diagnostics-2026-12-01.json",
+  "original_report_fingerprints": [
+    {
+      "path": "docs/THERMAL_D12_DEBT_CLOSURE.md",
+      "original_sha256": "93e82ecf29c83288d43214d04b2e17741e4c86b3416645ca453421e6bb7477c9"
+    },
+    {
+      "path": "docs/vortex_identification_verification.md",
+      "original_sha256": "368f38aa62e3a65d795595cdd819c8993f385f664940ff6d6d4130844f688ac1"
+    }
+  ],
+  "actual_runtime": {
+    "environment": "x86_64 Python 3.12.14 Torch 2.15.0+cpu OMP/MKL/OPENBLAS=1, no mocks",
+    "receipt": {
+      "path": "development/verification/thermal-d12-repair/migration-runtime-receipt.json.gz",
+      "sha256": "db981fdaca2cce8a16531762cda3f73c9215fec607f350f53999bbcd48da0056",
+      "size_bytes": 2555
+    },
+    "thermal": {
+      "short_steps": 20,
+      "numerical_json_identical_excluding_only_elapsed_s": true,
+      "help_byte_identical": true
+    },
+    "stale_tensor": {
+      "one_step": true,
+      "normalized_only_process_addresses": true,
+      "identical": true,
+      "baseline_observed_stale_cached_reference": true
+    },
+    "propeller_geometry": {
+      "stdout_byte_identical": true
+    },
+    "vortex_analytic": {
+      "ast_identical": true,
+      "before_final_stdout_stderr_identical": true,
+      "artifacts": [
+        {
+          "path": "benchmarks/vortex_identification_analytic/evidence/migration-replay-2026-12-01/table.json",
+          "sha256": "2a3de5862b432498ca0922a0887435bc79ca52b8e366100ff6a5e194ec0012e9",
+          "size_bytes": 3355,
+          "before_sha256": "2a3de5862b432498ca0922a0887435bc79ca52b8e366100ff6a5e194ec0012e9"
+        },
+        {
+          "path": "benchmarks/vortex_identification_analytic/evidence/migration-replay-2026-12-01/fig1_q_field_profiles.png",
+          "sha256": "d537732b01a05123de2bc1d1a30d694157b6829206b41c735b9d765ed614af39",
+          "size_bytes": 204994,
+          "before_sha256": "d537732b01a05123de2bc1d1a30d694157b6829206b41c735b9d765ed614af39"
+        },
+        {
+          "path": "benchmarks/vortex_identification_analytic/evidence/migration-replay-2026-12-01/fig2_convergence.png",
+          "sha256": "f0f7cabe74a943140eaedc651429962ef75ef7f62e29e9fc7d41b6f48b48f9b6",
+          "size_bytes": 131500,
+          "before_sha256": "f0f7cabe74a943140eaedc651429962ef75ef7f62e29e9fc7d41b6f48b48f9b6"
+        }
+      ],
+      "actual_unchanged_gate": {
+        "q_linf_rel_at_n128": 0.0038897667082174923,
+        "threshold": 0.03,
+        "pass": true
+      }
+    },
+    "dependency_versions": {
+      "thermal_and_geometry": {
+        "torch": "2.15.0+cpu",
+        "numpy": "2.3.5"
+      },
+      "vortex_analytic": {
+        "torch": "2.15.0+cpu",
+        "numpy": "2.5.5",
+        "matplotlib": "3.11.2",
+        "backend": "Agg"
+      }
+    }
+  },
+  "retained_paths": {
+    "scripts/diag_thermal_invariance.py": "Original full time stepping deferred",
+    "scripts/plot_thermal_d12.py": "Original plotting inputs absent",
+    "scripts/diag_ghost_hosts.py": "Prior baseline empty reduction",
+    "scripts/diag_nearwall_iface.py": "Prior baseline shape mismatch",
+    "scripts/diag_l1_outer_bc.py": "Original multi-arm time stepping deferred"
+  },
+  "missing_original_thermal_inputs": [
+    "artifacts/thermal_rb_debt/base_dT1.json",
+    "artifacts/thermal_rb_debt/dhc_nx48_dT1_before.json",
+    "artifacts/thermal_rb_debt/post_fix_invariance.json",
+    "figures/thermal_d12/thermal_d12_spinup.png"
+  ],
+  "registry_before": 298,
+  "registry_after_expected": 299,
+  "new_case_id": "campaign:vortex_identification_analytic",
+  "scientific_replay": "not_evaluated_overall: actual invocation/analytic migration output retained separately; no full physical scientific replay.",
+  "scientific_acceptance": "not_evaluated",
+  "root_disposition": "scripts active consumers remain; models and xval earlier blockers remain. No root retirement forced."
+}

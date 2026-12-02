@@ -32,14 +32,13 @@ python development/verification/octree-sphere-diagnostics/diag_bfl_tau_chain.py 
 | [`diag_reflux_probe.py`](diag_reflux_probe.py) | cli_help |
 | [`diag_shell_rings.py`](diag_shell_rings.py) | static_geometry |
 
-Four scripts remain at their original paths:
+The first migration retained four scripts. Three still remain at their original paths:
 
 | Retained original | Reason |
 | --- | --- |
 | [diag_ghost_hosts.py](../../../scripts/diag_ghost_hosts.py) | Baseline actual geometry probe fails on empty tensor reduction. |
 | [diag_nearwall_iface.py](../../../scripts/diag_nearwall_iface.py) | Baseline actual geometry probe fails on tensor shape mismatch. |
 | [diag_l1_outer_bc.py](../../../scripts/diag_l1_outer_bc.py) | Actual imports passed; no CLI-only probe, time stepping deferred. |
-| [diag_stale_tensor.py](../../../scripts/diag_stale_tensor.py) | Actual imports passed; no CLI-only probe, time stepping deferred. |
 
 The published report mentions `diag_rn_d2_area.py` but that name is absent
 from the exact main and candidate trees. No replacement was invented.
@@ -52,3 +51,5 @@ output only. They are not a scientific replay, and do not establish drag
 accuracy.
 
 [Actual before/after compatibility summary](compatibility-summary.json), [compressed raw stdout/stderr](compatibility-receipt.json.gz) and [executed probe](compatibility-probe.py.txt) are preserved. All 16 moved scripts had identical source, import checks and actual CLI or geometry output hashes before and after.
+
+**Follow-up (2026-12-01):** [diag_stale_tensor.py](diag_stale_tensor.py) now moves byte-identically after the actual one-step diagnostic passed path parity (only process-specific pointer addresses normalized). Its baseline observed a stale cached tensor, not a newly repaired numerical finding. The earlier receipt remains untouched; see the [follow-up ledger](../../../docs/architecture/migrations/thermal-d12-and-analytic-diagnostics-2026-12-01.json).
