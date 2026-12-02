@@ -47,7 +47,7 @@ import torch
 # thread fan-out on a 64x64 tensor (measured 13.8 ms/step vs 175 ms/step)
 torch.set_num_threads(1)
 
-ROOT = Path(__file__).resolve().parents[2] / "development/legacy/TensorLBM"
+ROOT = Path(__file__).resolve().parents[3] / "development/legacy/TensorLBM"
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 

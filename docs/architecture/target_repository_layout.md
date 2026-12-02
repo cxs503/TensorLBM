@@ -351,3 +351,8 @@ the published report, seven original gate evidence files and the case ID. The re
 round-one layered Poiseuille archive retains its existing paths.
 
 The [MCMP report evidence and T3 snapshot ledger](migrations/mcmp-report-evidence-and-t3-snapshot-2026-12-02.json) records the offline reconstruction of four report figures, the preserved Round 3 audit section, and the coverage snapshot version refresh.
+
+The [SCMP planar-interface archive ledger](migrations/scmp-planar-interface-archive-2026-12-02.json)
+moves the six-file historical campaign out of the legacy XVAL directory. The
+case index keeps its original identity and missing-result record. The migration
+replays only the N=32 path for compatibility with the frozen checkout.
