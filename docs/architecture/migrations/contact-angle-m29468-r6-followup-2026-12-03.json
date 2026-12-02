@@ -1,0 +1,151 @@
+{
+  "main_observed": "bf418378135ecfd3ccfbe28b5f3fc15f8d99f188",
+  "source_prs": [
+    3213,
+    3214
+  ],
+  "main_roots": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "work",
+    "xval"
+  ],
+  "candidate_roots": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "entries": [
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/REPORT.md",
+      "new_path": "development/verification/contact-angle/m29468-round-6/REPORT.md",
+      "original_blob": "302c678dde573e30c9641a48967b6a96f4fe28e8",
+      "original_sha256": "dd469ddfa7b13e85613e881e882d6ff4e6b40d54a6230f350c88fcc565101569",
+      "new_sha256": "dd469ddfa7b13e85613e881e882d6ff4e6b40d54a6230f350c88fcc565101569",
+      "original_size": 13966
+    },
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/make_tables.py",
+      "new_path": "development/verification/contact-angle/m29468-round-6/make_tables.py",
+      "original_blob": "0fa1d6d62dc1602d84ac5ac339a9b71c9f3ea64a",
+      "original_sha256": "49352dc7763f9ae617edd425f988f133562ad30037d03bda787901c8c28e3b97",
+      "new_sha256": "49352dc7763f9ae617edd425f988f133562ad30037d03bda787901c8c28e3b97",
+      "original_size": 2777
+    },
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/predeclared.json",
+      "new_path": "development/verification/contact-angle/m29468-round-6/predeclared.json",
+      "original_blob": "be557ba05787ada07f0e7f1d0143116044847a85",
+      "original_sha256": "cc62b9a92c094a49b22b856db294b7287672fc3b348daf1ac01b719949a667f8",
+      "new_sha256": "cc62b9a92c094a49b22b856db294b7287672fc3b348daf1ac01b719949a667f8",
+      "original_size": 3286
+    },
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/publish_report.py",
+      "new_path": "development/verification/contact-angle/m29468-round-6/publish_report.py",
+      "original_blob": "ee4896324dc037a3daf02b00e84a688c9d75132b",
+      "original_sha256": "002033bdf2d9de70d178a3aa81ced2e9fbc4a6e91a8a4ffbeb20efb12c595341",
+      "new_sha256": "002033bdf2d9de70d178a3aa81ced2e9fbc4a6e91a8a4ffbeb20efb12c595341",
+      "original_size": 10018
+    },
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/run_chunk.py",
+      "new_path": "development/verification/contact-angle/m29468-round-6/run_chunk.py",
+      "original_blob": "5ba10e21a8aee86f73073abd3439fb85c7ea1114",
+      "original_sha256": "d30f7e3c83745dfc1fb0bf097c3ed8535c1f02b9411ed0f510b49e3c60f69078",
+      "new_sha256": "51e0e153ff7dabc3de1bae5bb57422b3261f23e08080ba824388428ba09c2e65",
+      "original_size": 4607
+    },
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/run_solver_arm.py",
+      "new_path": "development/verification/contact-angle/m29468-round-6/run_solver_arm.py",
+      "original_blob": "8485a3bc8b3e8d3da6563fc08bd9b7b068e944fc",
+      "original_sha256": "af5796c49939596a0a2f2217d059b086958fc86ac3bcf1d408103bdbf2180d00",
+      "new_sha256": "6ce2e8b2f6bfee1654b68aee1cf9104669048d8ffbf3031b737eec96a3d8fa5f",
+      "original_size": 1439
+    },
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/run_xval.py",
+      "new_path": "development/verification/contact-angle/m29468-round-6/run_xval.py",
+      "original_blob": "637f42e3e25c88716281d82d0ba5ec4b897a3fd7",
+      "original_sha256": "2fcca5317c79c4d913de8c67782169bdd9be5b92e4780f726703e913f34018ea",
+      "new_sha256": "e35008fe500ae6b57a7941cc2df32cc89a6e5d63c2f3e3aec5bf03898e8a36be",
+      "original_size": 2565
+    },
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/runs_r6/angles.csv",
+      "new_path": "development/verification/contact-angle/m29468-round-6/runs_r6/angles.csv",
+      "original_blob": "2f656c59bcfc3be76379ed474d44f0435ae37a08",
+      "original_sha256": "7d075c1abb3939fc2745c9d671c039403b00e6f443dc65684315e2ee3b4d2ca6",
+      "new_sha256": "7d075c1abb3939fc2745c9d671c039403b00e6f443dc65684315e2ee3b4d2ca6",
+      "original_size": 1960
+    },
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/runs_r6/chunk_times.jsonl",
+      "new_path": "development/verification/contact-angle/m29468-round-6/runs_r6/chunk_times.jsonl",
+      "original_blob": "1c99ea268e8b987217573357446762c7bcd2bab5",
+      "original_sha256": "e87690b5f7205991da530519c6212251fb21ef9635546bf94abda0b935b92484",
+      "new_sha256": "e87690b5f7205991da530519c6212251fb21ef9635546bf94abda0b935b92484",
+      "original_size": 205
+    },
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/runs_r6/criteria.json",
+      "new_path": "development/verification/contact-angle/m29468-round-6/runs_r6/criteria.json",
+      "original_blob": "b55b17d39520d714ac279fca3abd8c8b711e1cad",
+      "original_sha256": "9e5c1146825f03c6c5e29558c9cd02a7e6c80f9b963dadbd75b588869e09c4eb",
+      "new_sha256": "9e5c1146825f03c6c5e29558c9cd02a7e6c80f9b963dadbd75b588869e09c4eb",
+      "original_size": 4335
+    },
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/runs_r6/rows.jsonl",
+      "new_path": "development/verification/contact-angle/m29468-round-6/runs_r6/rows.jsonl",
+      "original_blob": "fbca27550c66eebd30adee0ef2674acb1c0d35b3",
+      "original_sha256": "1796c84f100ef8a01f6d0f3b11005736137bad8d5fae07bd41cb1582e6f88f70",
+      "new_sha256": "1796c84f100ef8a01f6d0f3b11005736137bad8d5fae07bd41cb1582e6f88f70",
+      "original_size": 20048
+    },
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/runs_r6/solver_rows.json",
+      "new_path": "development/verification/contact-angle/m29468-round-6/runs_r6/solver_rows.json",
+      "original_blob": "a5656b7712944d85fb96a1794f62fb668e43b630",
+      "original_sha256": "1e546c4f1f5efec80abd7cddde9f031d52e476c2af06ae2926fa656814b34604",
+      "new_sha256": "1e546c4f1f5efec80abd7cddde9f031d52e476c2af06ae2926fa656814b34604",
+      "original_size": 5699
+    },
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/runs_r6/summary.json",
+      "new_path": "development/verification/contact-angle/m29468-round-6/runs_r6/summary.json",
+      "original_blob": "24d3c74344b081318facffa97917665668033835",
+      "original_sha256": "7c2a59b0d8303452efdd49db534aa2ccc3fa8f282370474e4447533e0afa0044",
+      "new_sha256": "7c2a59b0d8303452efdd49db534aa2ccc3fa8f282370474e4447533e0afa0044",
+      "original_size": 42675
+    }
+  ],
+  "published_guide": {
+    "path": "docs/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS.md",
+    "original_blob": "8222025bf1792fa8347bf87d3201ff3593db1bd1",
+    "original_sha256": "1c058f4e013832310b21f0098b16225fa8a748f2c0bfaf4b43be10ac1e81a77c",
+    "new_sha256": "7b0bc89c36b2e6b4f937da7455f0f1f39b42f47cd3201db1d5dcecb6c244f5c1"
+  },
+  "compatibility": "The three runner bootstraps still resolve the canonical repository root and use NumPy and the same src/tensorlbm and benchmark modules. Run from the repository root. The report scripts keep their original sibling input paths. Old delivery links are recoverable at the pinned source revision; the published docs guide keeps its URL and links to this distinct round.",
+  "historical_machine_verdict": "FAIL: G1 and G2 fail and all_accepted is false. Keep the complete original criteria and six result files.",
+  "current_acceptance": "not_evaluated"
+}

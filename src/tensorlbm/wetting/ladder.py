@@ -328,8 +328,18 @@ def contact_two_impl(
     if steps > 0:
         diags = cac.run(sim, steps, sample_every=max(1, steps // 4))
         phi = _numpy(sim)["phi"].numpy()
-        fit = M.contact_angle_circle_fit(phi, y_wall)
-        cap = M.spherical_cap_inversion(phi, y_wall)
+        # A strongly wetting drop can spread into a film with < 8 contour
+        # points: the estimators then raise instead of returning a number.
+        # That is a *measurement* outcome (unmeasurable row), not a crash:
+        # record nan and let the gate report it.
+        try:
+            fit = M.contact_angle_circle_fit(phi, y_wall)
+        except ValueError as exc:
+            fit = {"theta_deg": float("nan"), "error": str(exc)}
+        try:
+            cap = M.spherical_cap_inversion(phi, y_wall)
+        except ValueError as exc:
+            cap = {"theta_deg": float("nan"), "error": str(exc)}
         vals = [float(v["theta_deg"]) for v in (fit, cap) if isinstance(v, dict) and "theta_deg" in v
                 and math.isfinite(float(v["theta_deg"]))]
         theta_meas = float(np.median(vals)) if vals else float("nan")
