@@ -351,3 +351,9 @@ the published report, seven original gate evidence files and the case ID. The re
 round-one layered Poiseuille archive retains its existing paths.
 
 The [MCMP report evidence and T3 snapshot ledger](migrations/mcmp-report-evidence-and-t3-snapshot-2026-12-02.json) records the offline reconstruction of four report figures, the preserved Round 3 audit section, and the coverage snapshot version refresh.
+
+The [IN65-N04 DG case handoff](migrations/dg-in65-n04-case-handoff-2026-12-02.json)
+places the runner, renderer, verdict generator and report builder with their
+benchmark. The stable report retains its historical results and links to the case.
+The ledger records a reduced CPU path-compatibility replay and the unavailable
+original cluster artifacts.

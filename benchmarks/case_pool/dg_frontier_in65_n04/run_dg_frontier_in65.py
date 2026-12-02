@@ -7,8 +7,8 @@ exact same artefacts when the node filesystem is not available.
 
 Usage
 -----
-    PYTHONPATH=src python scripts/run_dg_frontier_in65.py --case all
-    PYTHONPATH=src python scripts/run_dg_frontier_in65.py --case cone --out-dir artifacts/IN65_N04
+    PYTHONPATH=src python benchmarks/case_pool/dg_frontier_in65_n04/run_dg_frontier_in65.py --case all
+    PYTHONPATH=src python benchmarks/case_pool/dg_frontier_in65_n04/run_dg_frontier_in65.py --case cone --out-dir artifacts/IN65_N04
 
 Cases: ``cone`` ``hump`` ``gaussian`` ``kink`` ``mms`` ``sod`` ``sod_lbm``
 ``square`` ``ledger``.
@@ -20,13 +20,12 @@ import argparse
 import json
 import os
 import sys
+from pathlib import Path
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.dg_verification import frontier as F  # noqa: E402
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
 
 
 def _dump(case: str, payload: dict, out_dir: str) -> None:
@@ -39,8 +38,7 @@ def _dump(case: str, payload: dict, out_dir: str) -> None:
     print(f"[{case}] written {path}", flush=True)
 
 
-CASES = ("cone", "hump", "gaussian", "smooth", "kink", "mms", "sod", "sod_lbm",
-         "square", "ledger")
+CASES = ("cone", "hump", "gaussian", "smooth", "kink", "mms", "sod", "sod_lbm", "square", "ledger")
 
 
 def main() -> None:
@@ -48,8 +46,11 @@ def main() -> None:
     ap.add_argument("--case", default="all")
     ap.add_argument("--out-dir", default=os.path.join(ROOT, "artifacts", "IN65_N04"))
     ap.add_argument("--fast", action="store_true", help="reduced sweep for smoke tests")
-    ap.add_argument("--medium", action="store_true",
-                    help="workstation-sized sweep: one refinement less than the full one")
+    ap.add_argument(
+        "--medium",
+        action="store_true",
+        help="workstation-sized sweep: one refinement less than the full one",
+    )
     args = ap.parse_args()
 
     cases = CASES if args.case == "all" else (args.case,)
@@ -83,12 +84,20 @@ def main() -> None:
             if args.medium:
                 n_list, degs = (100, 200, 400), (1, 2)
             payload = F.bench_sod_hllc(
-                n_list=n_list, degrees=degs, fluxes=("hllc", "rusanov"),
-                tvb_M=0.0, t_end=0.2, cfl=0.3,
+                n_list=n_list,
+                degrees=degs,
+                fluxes=("hllc", "rusanov"),
+                tvb_M=0.0,
+                t_end=0.2,
+                cfl=0.3,
             )
             payload["sod_highM"] = F.bench_sod_hllc(
-                n_list=n_list, degrees=degs, fluxes=("hllc", "rusanov"),
-                tvb_M=50.0, t_end=0.2, cfl=0.3,
+                n_list=n_list,
+                degrees=degs,
+                fluxes=("hllc", "rusanov"),
+                tvb_M=50.0,
+                t_end=0.2,
+                cfl=0.3,
             )
         elif case == "sod_lbm":
             times = (100, 200) if args.fast else (100, 200, 300, 400)

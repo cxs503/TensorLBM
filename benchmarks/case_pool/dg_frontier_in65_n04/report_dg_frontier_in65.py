@@ -9,7 +9,7 @@ are embedded as base64 PNGs.  The result is POSTed by the caller:
         -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
         -d @/tmp/report.json
 
-    PYTHONPATH=src python scripts/report_dg_frontier_in65.py --out /tmp/report.json
+    PYTHONPATH=src python benchmarks/case_pool/dg_frontier_in65_n04/report_dg_frontier_in65.py --out /tmp/report.json
 """
 
 from __future__ import annotations
@@ -18,8 +18,9 @@ import argparse
 import base64
 import json
 import os
+from pathlib import Path
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = Path(__file__).resolve().parents[3]
 DATA = os.path.join(ROOT, "artifacts", "IN65_N04")
 
 
@@ -58,8 +59,11 @@ def fig(name: str, caption: str) -> dict:
     if not os.path.exists(path):
         return {"name": name, "caption": caption + " (figure missing)", "png_base64": ""}
     with open(path, "rb") as fh:
-        return {"name": name, "caption": caption,
-                "png_base64": base64.b64encode(fh.read()).decode()}
+        return {
+            "name": name,
+            "caption": caption,
+            "png_base64": base64.b64encode(fh.read()).decode(),
+        }
 
 
 def build_markdown() -> tuple[str, list[dict]]:
@@ -125,11 +129,11 @@ def build_markdown() -> tuple[str, list[dict]]:
         "$p(\\theta)$ 对 $\\theta$ 是凹二次型 ⇒ 二分法找最大可行 $\\theta$；单元均值精确不变 ⇒ 严格守恒）。\n"
         "* `frontier.py`：`EulerDG1D_HLLC`（**纯空间算子**，限制器只在阶段末施加；"
         "通量 hllc/rusanov 可切；边界 periodic/outflow）、`ScalarDG1D`、七个基准与量化指标。\n\n"
-        "**流程**：① 参数化基准 → ② `scripts/run_dg_frontier_in65.py --case all` 产出 JSON（"
+        "**流程**：① 参数化基准 → ② `benchmarks/case_pool/dg_frontier_in65_n04/run_dg_frontier_in65.py --case all` 产出 JSON（"
         "集群 n315/n330 loong64 9 分片，日志与 JSON 均落工件） → ③ "
-        "`scripts/plot_dg_frontier_in65.py` 出图（场量重算，不抄数） → ④ "
-        "`scripts/verdict_dg_frontier_in65.py` 依判据自动裁 PASS/FAIL → ⑤ "
-        "`scripts/report_dg_frontier_in65.py` 程序化注入本报告。\n"
+        "`benchmarks/case_pool/dg_frontier_in65_n04/plot_dg_frontier_in65.py` 出图（场量重算，不抄数） → ④ "
+        "`benchmarks/case_pool/dg_frontier_in65_n04/verdict_dg_frontier_in65.py` 依判据自动裁 PASS/FAIL → ⑤ "
+        "`benchmarks/case_pool/dg_frontier_in65_n04/report_dg_frontier_in65.py` 程序化注入本报告。\n"
     )
 
     # ---- 3. results --------------------------------------------------------
@@ -137,19 +141,51 @@ def build_markdown() -> tuple[str, list[dict]]:
 
     md.append("### 3.1 旋转锥 / 光滑伴随：阶数与 kink 带误差占比（F1）\n")
     rows = []
-    for case, tag in ((cone, "锥 C0"), (hump, "丘 C1"), (gauss, "宽高斯 σ=0.1"), (smooth, "窄高斯 σ=0.05")):
+    for case, tag in (
+        (cone, "锥 C0"),
+        (hump, "丘 C1"),
+        (gauss, "宽高斯 σ=0.1"),
+        (smooth, "窄高斯 σ=0.05"),
+    ):
         for r in case["rows"]:
-            rows.append([tag, f"P{r['degree']}", r["n_cells"], r["L2"], r["L2_band"],
-                         r["L2_smooth"], r["frac_err_band"], r["mass_drift"]])
-    md.append(table(["初场", "阶", "N", "L2", "L2(kink带)", "L2(光滑区)",
-                     "误差占比(kink带)", "质量漂移"], rows))
+            rows.append(
+                [
+                    tag,
+                    f"P{r['degree']}",
+                    r["n_cells"],
+                    r["L2"],
+                    r["L2_band"],
+                    r["L2_smooth"],
+                    r["frac_err_band"],
+                    r["mass_drift"],
+                ]
+            )
+    md.append(
+        table(
+            ["初场", "阶", "N", "L2", "L2(kink带)", "L2(光滑区)", "误差占比(kink带)", "质量漂移"],
+            rows,
+        )
+    )
     rows = []
-    for case, tag in ((cone, "锥 C0"), (hump, "丘 C1"), (gauss, "宽高斯 σ=0.1"), (smooth, "窄高斯 σ=0.05")):
+    for case, tag in (
+        (cone, "锥 C0"),
+        (hump, "丘 C1"),
+        (gauss, "宽高斯 σ=0.1"),
+        (smooth, "窄高斯 σ=0.05"),
+    ):
         for p in (1, 2, 3):
             if f"P{p}" not in case["orders"]:
                 continue
-            rows.append([tag, f"P{p}", order(case, p), order(case, p, "L2_band"),
-                         order(case, p, "L2_smooth"), p + 1])
+            rows.append(
+                [
+                    tag,
+                    f"P{p}",
+                    order(case, p),
+                    order(case, p, "L2_band"),
+                    order(case, p, "L2_smooth"),
+                    p + 1,
+                ]
+            )
     md.append("\n收敛阶（最小二乘，全网格）：\n\n")
     md.append(table(["初场", "阶", "L2 order", "kink 带 order", "光滑区 order", "理论 p+1"], rows))
 
@@ -159,49 +195,112 @@ def build_markdown() -> tuple[str, list[dict]]:
         for p in (1, 2, 3):
             if f"P{p}" not in kink[tag]["orders"]:
                 continue
-            rows.append([tag, f"P{p}", order(kink[tag], p), order(kink[tag], p, "L1"),
-                         p + 1, 1.5])
+            rows.append([tag, f"P{p}", order(kink[tag], p), order(kink[tag], p, "L1"), p + 1, 1.5])
     md.append(table(["初场", "阶", "L2 order", "L1 order", "光滑理论 p+1", "H^{3/2} 上界"], rows))
 
     md.append("\n### 3.3 变系数制造解（F3）：$u$ 与 LDG 梯度 $q$ 的阶\n")
-    rows = [[f"P{r['degree']}", r["n_cells"], r["L2_u"], r["L2_q"], r["n_steps"]]
-            for r in mms["rows"]]
+    rows = [
+        [f"P{r['degree']}", r["n_cells"], r["L2_u"], r["L2_q"], r["n_steps"]] for r in mms["rows"]
+    ]
     md.append(table(["阶", "N", "L2(u)", "L2(q)", "步数"], rows))
-    rows = [[f"P{p}", order(mms, p, "L2_u"), order(mms, p, "L2_q"), p + 1,
-             abs(order(mms, p, "L2_u") - (p + 1))] for p in (1, 2, 3)
-            if f"P{p}" in mms["orders"]]
+    rows = [
+        [
+            f"P{p}",
+            order(mms, p, "L2_u"),
+            order(mms, p, "L2_q"),
+            p + 1,
+            abs(order(mms, p, "L2_u") - (p + 1)),
+        ]
+        for p in (1, 2, 3)
+        if f"P{p}" in mms["orders"]
+    ]
     md.append("\n")
     md.append(table(["阶", "L2(u) order", "L2(q) order", "理论", "偏差"], rows))
 
     md.append("\n### 3.4 理想气体 Sod（F4）：HLLC vs Rusanov，出流端\n")
     rows = []
     for r in sod["rows"]:
-        rows.append([r["flux"], f"P{r['degree']}", r["n_cells"], r["shock_pos_err_pct"],
-                     r["shock_pos_err_pct_density"], r["shock_strength_err_pct"],
-                     r["contact_width_cells"], r["contact_pos_err_cells"], r["L1_rho"]])
-    md.append(table(["通量", "阶", "N", "激波位置误差%", "密度定位器误差%", "激波强度误差%",
-                     "接触宽度(格)", "接触位置误差(格)", "L1(ρ)"], rows))
+        rows.append(
+            [
+                r["flux"],
+                f"P{r['degree']}",
+                r["n_cells"],
+                r["shock_pos_err_pct"],
+                r["shock_pos_err_pct_density"],
+                r["shock_strength_err_pct"],
+                r["contact_width_cells"],
+                r["contact_pos_err_cells"],
+                r["L1_rho"],
+            ]
+        )
+    md.append(
+        table(
+            [
+                "通量",
+                "阶",
+                "N",
+                "激波位置误差%",
+                "密度定位器误差%",
+                "激波强度误差%",
+                "接触宽度(格)",
+                "接触位置误差(格)",
+                "L1(ρ)",
+            ],
+            rows,
+        )
+    )
     rows = []
     for r in sod["sod_highM"]["rows"]:
-        rows.append([r["flux"], f"P{r['degree']}", r["n_cells"], r["shock_pos_err_pct"],
-                     r["shock_strength_err_pct"], r["contact_width_cells"], r["L1_rho"]])
+        rows.append(
+            [
+                r["flux"],
+                f"P{r['degree']}",
+                r["n_cells"],
+                r["shock_pos_err_pct"],
+                r["shock_strength_err_pct"],
+                r["contact_width_cells"],
+                r["L1_rho"],
+            ]
+        )
     md.append("\nTVB 阈值放宽（$M=50$，光滑区不再被限成一层）对照：\n\n")
-    md.append(table(["通量", "阶", "N", "激波位置误差%", "激波强度误差%", "接触宽度(格)", "L1(ρ)"], rows))
+    md.append(
+        table(["通量", "阶", "N", "激波位置误差%", "激波强度误差%", "接触宽度(格)", "L1(ρ)"], rows)
+    )
 
     md.append("\n### 3.5 等温 Sod：DG ⇄ 已验证 LBM ⇄ 解析（F5）\n")
-    rows = [["LBM nx=2000", r["t"], r["shock_x"], r["shock_pos_err_pct"],
-             r["shock_thickness_cells"], r["rho_star_measured"], r["L2_vs_analytic_normalised"]]
-            for r in sod_lbm["lbm_rows"]]
+    rows = [
+        [
+            "LBM nx=2000",
+            r["t"],
+            r["shock_x"],
+            r["shock_pos_err_pct"],
+            r["shock_thickness_cells"],
+            r["rho_star_measured"],
+            r["L2_vs_analytic_normalised"],
+        ]
+        for r in sod_lbm["lbm_rows"]
+    ]
     for r in sod_lbm["dg_rows"]:
-        rows.append([f"DG P{r['degree']}", r["t"], r["shock_x"], r["shock_pos_err_pct"],
-                     r["shock_thickness_cells"], r["rho_star_measured"],
-                     r["L2_vs_analytic_normalised"]])
-    md.append(table(["求解器", "t", "激波位置", "位置误差%", "激波厚度(格)", "平台密度 ρ*",
-                     "L2/跳跃"], rows))
+        rows.append(
+            [
+                f"DG P{r['degree']}",
+                r["t"],
+                r["shock_x"],
+                r["shock_pos_err_pct"],
+                r["shock_thickness_cells"],
+                r["rho_star_measured"],
+                r["L2_vs_analytic_normalised"],
+            ]
+        )
     md.append(
-        f"\n解析参考（等温）：$\\rho^*$={fmt(sod_lbm['analytic']['rho_star'],4)}，"
-        f"$u^*$={fmt(sod_lbm['analytic']['u_star'],4)}，"
-        f"激波速度 $W$={fmt(sod_lbm['analytic']['shock_speed'],4)}。"
+        table(
+            ["求解器", "t", "激波位置", "位置误差%", "激波厚度(格)", "平台密度 ρ*", "L2/跳跃"], rows
+        )
+    )
+    md.append(
+        f"\n解析参考（等温）：$\\rho^*$={fmt(sod_lbm['analytic']['rho_star'], 4)}，"
+        f"$u^*$={fmt(sod_lbm['analytic']['u_star'], 4)}，"
+        f"激波速度 $W$={fmt(sod_lbm['analytic']['shock_speed'], 4)}。"
         "等温 Euler 只有三条特征线，**没有接触间断**，故互裁只针对激波位置/强度/厚度与稀疏波。\n"
     )
 
@@ -209,20 +308,47 @@ def build_markdown() -> tuple[str, list[dict]]:
     rows = []
     for r in square["square_rows"]:
         if r["period"] in (1, 4) and r["degree"] in (1, 2):
-            rows.append(["limited" if r["limiter"] else "unlimited", f"P{r['degree']}",
-                         r["n_cells"], r["period"], r["TV_ratio"], r["overshoot_pct"],
-                         r["undershoot_pct"], r["L1"]])
+            rows.append(
+                [
+                    "limited" if r["limiter"] else "unlimited",
+                    f"P{r['degree']}",
+                    r["n_cells"],
+                    r["period"],
+                    r["TV_ratio"],
+                    r["overshoot_pct"],
+                    r["undershoot_pct"],
+                    r["L1"],
+                ]
+            )
     md.append(table(["限制器", "阶", "N", "周期", "TV 比", "过冲%", "欠冲%", "L1"], rows))
     rows = []
     for r in square["mode_rows"]:
-        rows.append(["limited" if r["limiter"] else "unlimited", f"P{r['degree']}", r["n_cells"],
-                     r["amplitude_ratio"], r["phase_err_rad"], r["L2"]])
+        rows.append(
+            [
+                "limited" if r["limiter"] else "unlimited",
+                f"P{r['degree']}",
+                r["n_cells"],
+                r["amplitude_ratio"],
+                r["phase_err_rad"],
+                r["L2"],
+            ]
+        )
     md.append("\n单模态 $\\sin 2\\pi x$（一个周期）：幅值比=耗散，相位误差=色散。\n\n")
     md.append(table(["限制器", "阶", "N", "幅值比", "相位误差(rad)", "L2"], rows))
 
     md.append("\n### 3.7 守恒性（F7）\n")
-    rows = [[r["flux"], f"P{r['degree']}", r["n_cells"], r["mass_drift"], r["momentum_drift"],
-             r["energy_drift"], r["theta_min"]] for r in ledger["rows"]]
+    rows = [
+        [
+            r["flux"],
+            f"P{r['degree']}",
+            r["n_cells"],
+            r["mass_drift"],
+            r["momentum_drift"],
+            r["energy_drift"],
+            r["theta_min"],
+        ]
+        for r in ledger["rows"]
+    ]
     md.append(table(["通量", "阶", "N", "质量漂移", "动量漂移(÷∫ρ)", "能量漂移", "θ_min"], rows))
     worst_rot = max(r["mass_drift"] for r in cone["rows"])
     md.append(f"\n旋转锥（二维、一周期）质量漂移最大值：{fmt(worst_rot)}。\n")
@@ -230,24 +356,36 @@ def build_markdown() -> tuple[str, list[dict]]:
     # ---- 4. figures --------------------------------------------------------
     md.append("\n## 4. 结果图\n")
     figs = [
-        fig("fig1_convergence.png",
+        fig(
+            "fig1_convergence.png",
             "图 1　收敛阶：左=旋转场（锥 C0 / 丘 C1 / 高斯 C∞，P1–P3）；中=一维 kink vs 光滑；"
-            "右=变系数 MMS 的 u 与 LDG 梯度 q。虚线为参考斜率。"),
-        fig("fig2_cone_fields.png",
+            "右=变系数 MMS 的 u 与 LDG 梯度 q。虚线为参考斜率。",
+        ),
+        fig(
+            "fig2_cone_fields.png",
             "图 2　LeVeque 锥初场（左）与旋转一周期后的 P1（中）、P2（右）解（N=48）；"
-            "锥面折线是 kink，L2 阶被 H^{3/2} 正则性卡住。"),
-        fig("fig3_sod.png",
+            "锥面折线是 kink，L2 阶被 H^{3/2} 正则性卡住。",
+        ),
+        fig(
+            "fig3_sod.png",
             "图 3　理想气体 Sod（t=0.2，n=400）：(a) ρ/p 的 DG vs 精确解，点线标出激波/接触位置；"
-            "(b) 接触抹平宽度 vs 网格：HLLC 明显优于 Rusanov；(c) 压力梯度定位的激波位置误差 vs 2% 门。"),
-        fig("fig4_lbm_crosscheck.png",
+            "(b) 接触抹平宽度 vs 网格：HLLC 明显优于 Rusanov；(c) 压力梯度定位的激波位置误差 vs 2% 门。",
+        ),
+        fig(
+            "fig4_lbm_crosscheck.png",
             "图 4　等温 Sod 三方互裁：(a) t=200 的密度剖面（已验证 D2Q9 LBM / 解析 / DG P1-HLLC）；"
-            "(b) 激波位置误差与激波厚度随时间。"),
-        fig("fig5_square_wave.png",
+            "(b) 激波位置误差与激波厚度随时间。",
+        ),
+        fig(
+            "fig5_square_wave.png",
             "图 5　方波对流：(a) 四周期后限制/不限幅值剖面；(b) TV(u(T))/TV(u(0)) 账本；"
-            "(c) 单模态耗散（幅值损失%）与色散（相位误差 rad）。"),
-        fig("fig6_ledgers.png",
+            "(c) 单模态耗散（幅值损失%）与色散（相位误差 rad）。",
+        ),
+        fig(
+            "fig6_ledgers.png",
             "图 6　(a) 周期 Euler 的质量/动量/能量漂移（对数轴，红线=1e−10 门）；"
-            "(b) 旋转锥中落在 kink 带内的平方误差占比。"),
+            "(b) 旋转锥中落在 kink 带内的平方误差占比。",
+        ),
     ]
 
     # ---- 5. pitfalls -------------------------------------------------------
@@ -274,11 +412,13 @@ def build_markdown() -> tuple[str, list[dict]]:
         "（$a_y$ 跨 $x=0/1$ 同理）。因此“$t=2\\pi$ 的精确解 = 初场”只在**数据始终留在半径 0.5 的"
         "内切圆内**时成立。IN70 的高斯伴随用 $\\sigma=0.1$、中心 (0.5,0.75)，支撑到 $r=0.55>0.5$，"
         "其 $L2$ 误差因此出现与阶数/网格无关的平台（实测 P2 阶 "
-        + fmt(C["rotating_wide_gaussian_order_P2"]["measured"], 2) + "、P1 阶 "
+        + fmt(C["rotating_wide_gaussian_order_P2"]["measured"], 2)
+        + "、P1 阶 "
         + fmt(C["rotating_wide_gaussian_order_P1"]["measured"], 2)
         + "，P2 在 N=16/32/64 上 L2 恒为 1.8e-3…2.3e-3）——这正是上一节点记为“P2 地板”的开放问题。"
         "本轮改用 $\\sigma=0.05$（支撑 $r\\le0.40$）后同一算子给出 P1 阶 "
-        + fmt(C["rotating_smooth_order_P1"]["measured"], 2) + "、P2 阶 "
+        + fmt(C["rotating_smooth_order_P1"]["measured"], 2)
+        + "、P2 阶 "
         + fmt(C["rotating_smooth_order_P2"]["measured"], 2)
         + "，说明地板是**基准构造**问题，不是离散缺陷。\n"
         "7. **适用范围**：结论限于周期/出流边界的一维 Euler 与二维标量对流–扩散；"
@@ -299,28 +439,60 @@ def build_markdown() -> tuple[str, list[dict]]:
             ok = measured >= thr if higher_better else measured < thr
         rows.append([name, fmt(measured), fmt(ref), thr, "PASS" if ok else "FAIL"])
 
-    add("旋转锥 P1 L2 阶（战役门 1.8）", C["rotating_cone_order_P1"]["measured"],
-        C["rotating_cone_order_P1"]["threshold"], C["rotating_cone_order_P1"]["threshold"], higher_better=True)
-    add("旋转锥 P2 L2 阶（战役门 2.7）", C["rotating_cone_order_P2"]["measured"],
-        C["rotating_cone_order_P2"]["threshold"], C["rotating_cone_order_P2"]["threshold"], higher_better=True)
-    add("光滑高斯伴随 P1 L2 阶（门 1.8）",
+    add(
+        "旋转锥 P1 L2 阶（战役门 1.8）",
+        C["rotating_cone_order_P1"]["measured"],
+        C["rotating_cone_order_P1"]["threshold"],
+        C["rotating_cone_order_P1"]["threshold"],
+        higher_better=True,
+    )
+    add(
+        "旋转锥 P2 L2 阶（战役门 2.7）",
+        C["rotating_cone_order_P2"]["measured"],
+        C["rotating_cone_order_P2"]["threshold"],
+        C["rotating_cone_order_P2"]["threshold"],
+        higher_better=True,
+    )
+    add(
+        "光滑高斯伴随 P1 L2 阶（门 1.8）",
         C["rotating_smooth_order_P1"]["measured"],
         C["rotating_smooth_order_P1"]["threshold"],
-        C["rotating_smooth_order_P1"]["threshold"], higher_better=True)
-    add("光滑高斯伴随 P2 L2 阶（门 2.7）",
+        C["rotating_smooth_order_P1"]["threshold"],
+        higher_better=True,
+    )
+    add(
+        "光滑高斯伴随 P2 L2 阶（门 2.7）",
         C["rotating_smooth_order_P2"]["measured"],
         C["rotating_smooth_order_P2"]["threshold"],
-        C["rotating_smooth_order_P2"]["threshold"], higher_better=True)
+        C["rotating_smooth_order_P2"]["threshold"],
+        higher_better=True,
+    )
     add("MMS P1 阶偏差（门 <0.3）", C["mms_order_vs_theory"]["dev_u"]["P1"], "p+1", 0.3)
     add("MMS P2 阶偏差（门 <0.3）", C["mms_order_vs_theory"]["dev_u"]["P2"], "p+1", 0.3)
-    add("理想气体 Sod 最差激波位置误差（生产配置：P1 全网格 + P2 n≥200，门 2%）",
-        C["sod_shock_position_2pct"]["measured_worst_hllc_pct"], "exact Riemann", 2.0)
-    add("理想气体 Sod 严格读法（任一算例 <2%，门 2%）",
-        C["sod_shock_position_2pct_all_runs"]["measured_worst_pct"], "exact Riemann", 2.0)
-    add("等温 Sod DG-P1 最差激波位置误差（门 2%）",
-        C["sod_lbm_crosscheck"]["dg_P1_worst_shock_err_pct"], "exact isothermal", 2.0)
-    add("等温 Sod LBM 最差激波位置误差（门 2%）",
-        C["sod_lbm_crosscheck"]["lbm_worst_shock_err_pct"], "exact isothermal", 2.0)
+    add(
+        "理想气体 Sod 最差激波位置误差（生产配置：P1 全网格 + P2 n≥200，门 2%）",
+        C["sod_shock_position_2pct"]["measured_worst_hllc_pct"],
+        "exact Riemann",
+        2.0,
+    )
+    add(
+        "理想气体 Sod 严格读法（任一算例 <2%，门 2%）",
+        C["sod_shock_position_2pct_all_runs"]["measured_worst_pct"],
+        "exact Riemann",
+        2.0,
+    )
+    add(
+        "等温 Sod DG-P1 最差激波位置误差（门 2%）",
+        C["sod_lbm_crosscheck"]["dg_P1_worst_shock_err_pct"],
+        "exact isothermal",
+        2.0,
+    )
+    add(
+        "等温 Sod LBM 最差激波位置误差（门 2%）",
+        C["sod_lbm_crosscheck"]["lbm_worst_shock_err_pct"],
+        "exact isothermal",
+        2.0,
+    )
     add("方波限制器过冲（门 =0）", C["square_wave_tvd"]["limited_max_overshoot_pct"], 0.0, 1e-12)
     add("方波 TV 比（门 ≤1）", C["square_wave_tvd"]["limited_max_TV_ratio"], 1.0, 1.0 + 1e-9)
     md.append(table(["量", "实测", "基准", "阈值", "判定"], rows))
@@ -336,17 +508,17 @@ def build_markdown() -> tuple[str, list[dict]]:
         "\n**“关键量是否 <3%？”逐项回答**：\n"
         "* 光滑数据（高斯伴随、MMS 收敛阶、等温/理想气体激波位置）：**是**——"
         f"阶偏差 {fmt(C['mms_order_vs_theory']['dev_u']['P2'])}（<0.3），"
-        f"激波位置 {fmt(C['sod_shock_position_2pct']['measured_worst_hllc_pct'],2)}% 与 "
-        f"{fmt(C['sod_lbm_crosscheck']['dg_P1_worst_shock_err_pct'],2)}%（均 <2%），"
-        f"激波强度误差 {fmt(C['sod_flux_comparison']['hllc_mean_shock_strength_err_pct'],2)}%。\n"
+        f"激波位置 {fmt(C['sod_shock_position_2pct']['measured_worst_hllc_pct'], 2)}% 与 "
+        f"{fmt(C['sod_lbm_crosscheck']['dg_P1_worst_shock_err_pct'], 2)}%（均 <2%），"
+        f"激波强度误差 {fmt(C['sod_flux_comparison']['hllc_mean_shock_strength_err_pct'], 2)}%。\n"
         "* 带 kink 的旋转锥 L2 **阶数**：**否，且不可能**——C0 初场属 $H^{3/2-\\epsilon}$，"
         "任何阶的 DG 在 L2 下都被 $O(h^{1.5})$ 卡住；实测 "
-        f"P1 {fmt(C['rotating_cone_order_P1']['measured'],2)}、"
-        f"P2 {fmt(C['rotating_cone_order_P2']['measured'],2)}，与理论上界一致（偏差<0.35），"
+        f"P1 {fmt(C['rotating_cone_order_P1']['measured'], 2)}、"
+        f"P2 {fmt(C['rotating_cone_order_P2']['measured'], 2)}，与理论上界一致（偏差<0.35），"
         "故战役门的 1.8/2.7 对**这个**基准不成立，本报告如实标 FAIL，并在光滑伴随上"
         "给出该门真正想验证的阶数（P1 "
-        f"{fmt(C['rotating_smooth_order_P1']['measured'],2)}、"
-        f"P2 {fmt(C['rotating_smooth_order_P2']['measured'],2)}）。\n"
+        f"{fmt(C['rotating_smooth_order_P1']['measured'], 2)}、"
+        f"P2 {fmt(C['rotating_smooth_order_P2']['measured'], 2)}）。\n"
         "* 余弦丘（C1，$H^{5/2-\\epsilon}$）P2 阶 "
         + fmt(C["rotating_hump_order_P2"]["measured"], 2)
         + "：介于 2.5 上界附近，同样受正则性限制，如实记 FAIL。\n"
@@ -360,10 +532,10 @@ def build_markdown() -> tuple[str, list[dict]]:
     md.append(
         "\n## 复现\n```bash\n"
         "PYTHONPATH=src python -m pytest tests/test_dg_frontier_in65.py -q     # 19 项，~25 s\n"
-        "PYTHONPATH=src python scripts/run_dg_frontier_in65.py --case all      # 全套基准 -> artifacts/\n"
-        "PYTHONPATH=src python scripts/plot_dg_frontier_in65.py                # 图 -> artifacts/IN65_N04/figures\n"
-        "PYTHONPATH=src python scripts/verdict_dg_frontier_in65.py             # -> VERDICT.json\n"
-        "PYTHONPATH=src python scripts/report_dg_frontier_in65.py --out /tmp/report.json\n```\n"
+        "PYTHONPATH=src python benchmarks/case_pool/dg_frontier_in65_n04/run_dg_frontier_in65.py --case all      # 全套基准 -> artifacts/\n"
+        "PYTHONPATH=src python benchmarks/case_pool/dg_frontier_in65_n04/plot_dg_frontier_in65.py                # 图 -> artifacts/IN65_N04/figures\n"
+        "PYTHONPATH=src python benchmarks/case_pool/dg_frontier_in65_n04/verdict_dg_frontier_in65.py             # -> VERDICT.json\n"
+        "PYTHONPATH=src python benchmarks/case_pool/dg_frontier_in65_n04/report_dg_frontier_in65.py --out /tmp/report.json\n```\n"
     )
     return "\n".join(md), figs
 
@@ -371,8 +543,9 @@ def build_markdown() -> tuple[str, list[dict]]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="/tmp/report.json")
-    ap.add_argument("--md-out", default=None,
-                    help="optional path for a plain-markdown copy (repo docs)")
+    ap.add_argument(
+        "--md-out", default=None, help="optional path for a plain-markdown copy (repo docs)"
+    )
     args = ap.parse_args()
     markdown, figs = build_markdown()
     payload = {
@@ -386,8 +559,17 @@ def main() -> None:
         ),
         "scenario_key": "dg_convection_diffusion_verification",
         "mission_id": 8422,
-        "tags": ["DG", "TensorLBM", "verification", "HLLC", "Sod", "MMS", "rotating_cone",
-                 "limiter", "IN65-N04"],
+        "tags": [
+            "DG",
+            "TensorLBM",
+            "verification",
+            "HLLC",
+            "Sod",
+            "MMS",
+            "rotating_cone",
+            "limiter",
+            "IN65-N04",
+        ],
         "markdown": markdown,
         "figures": figs,
     }
