@@ -138,3 +138,7 @@ shear_decay 格拟合 ν 对解析 ν（τ=0.6，ref=0.033333）：
 | 测试门 | 指令式 DSL（run/fail/exists/sha1/csvdiff） | pytest 不变量断言 + 退出码门 | 不搬 DSL（生态已有 pytest 面）；保留"逐条 OK/FAIL+阈值比较"语义 |
 | 参考值 | 外部 .test 子模块 + base 快照 diff | 解析解（从不拟合仿真值）+ 负对照 | 取"参考先于运行"；快照 diff 不搬（本仓基准=解析式，可机器复核） |
 | 边界条件轴 | 模型内建 BC 类型（definitions 头声明） | R3 新增 wall_poiseuille 算例（半程反弹壁） | 补齐：矩阵对壁算子不再盲 |
+
+## 历史工作目录
+
+本次任务的[暂存工作树和报告工具](../../development/archived/mission_workspaces/m29173/work/)已归档。旧路径、原始 Git 对象、SHA-256 和运行依赖见[迁移台账](../architecture/migrations/m29173-work-root-retirement-2026-12-03.json)。
