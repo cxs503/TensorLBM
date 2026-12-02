@@ -5,7 +5,7 @@
 切片范围：**模型边界 / 算子归约**（与同条目的前序切片 `REPORT.md`「分层 Poiseuille 降级代价」互补，不重复）
 
 产物：`src/tensorlbm/xval/no_mcmp_two_phase.py`（6 道闸门，纯函数）·
-`xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/run_kernel_boundary.py`（分阶段驱动）·
+`benchmarks/cross_validation/no_mcmp_kernel_boundary/run_kernel_boundary.py`（分阶段驱动）·
 `artifacts/kernel_boundary/gates_G*.json` + `results.json`（9/9 通过）·
 `figures/kernel_boundary/fig1..fig4` · `tests/test_xval_no_mcmp_two_phase.py`（19 项全绿）
 
@@ -154,9 +154,11 @@ G4「惰性伙伴下不自发分相」是结构性判据（对比度比 0.193、
 
 ## 复现
 
+请在独立的检出目录执行。分阶段计算会写入案例下的 `evidence/` 和 `figures/`，其中 `evidence/` 含版本化原始记录。
+
 ```bash
-PYTHONPATH=src python xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/run_kernel_boundary.py --stages G1,G2,G5
-PYTHONPATH=src python xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/run_kernel_boundary.py --stages G3,G4
-PYTHONPATH=src python xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/run_kernel_boundary.py --stages G6 --merge --figures
+PYTHONPATH=src python benchmarks/cross_validation/no_mcmp_kernel_boundary/run_kernel_boundary.py --stages G1,G2,G5
+PYTHONPATH=src python benchmarks/cross_validation/no_mcmp_kernel_boundary/run_kernel_boundary.py --stages G3,G4
+PYTHONPATH=src python benchmarks/cross_validation/no_mcmp_kernel_boundary/run_kernel_boundary.py --stages G6 --merge --figures
 PYTHONPATH=src python -m pytest tests/test_xval_no_mcmp_two_phase.py -q   # 19 passed
 ```

@@ -1,5 +1,5 @@
 {
-  "scope": "Separate archived kernel identity, model boundary and coexistence gates, not the layered Poiseuille matrix, dam-break study or round-three evolving-interface study. Six tracked gate chunks aggregate to nine recorded subgates. Offline aggregation reproduced the existing JSON bytes; no fresh solver replay or current scientific acceptance.",
+  "scope": "Separate archived kernel identity, model boundary and coexistence gates, not the layered Poiseuille matrix, dam-break study or round-three evolving-interface study. Six tracked gate chunks aggregate to nine recorded subgates. Offline aggregation reproduced the existing JSON bytes; no fresh solver replay or current scientific acceptance. The driver and seven archived JSONs now live with this case.",
   "criteria": {
     "G1_relative_force_identity_max": 1e-12,
     "G3_dynamics_relative_difference_max": 1e-10,
@@ -18,7 +18,7 @@
   },
   "source": [
     "src/tensorlbm/xval/no_mcmp_two_phase.py",
-    "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/run_kernel_boundary.py"
+    "benchmarks/cross_validation/no_mcmp_kernel_boundary/run_kernel_boundary.py"
   ],
   "config": [],
   "documentation": [
@@ -27,16 +27,17 @@
   ],
   "reference_files": [],
   "results": [
-    "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/results.json"
+    "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/results.json"
   ],
   "evidence": [
-    "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G1.json",
-    "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G2.json",
-    "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G3.json",
-    "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G4.json",
-    "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G5.json",
-    "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G6.json",
-    "docs/architecture/migrations/round1-two-phase-package-authority-2026-11-28.json"
+    "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/gates_G1.json",
+    "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/gates_G2.json",
+    "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/gates_G3.json",
+    "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/gates_G4.json",
+    "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/gates_G5.json",
+    "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/gates_G6.json",
+    "docs/architecture/migrations/round1-two-phase-package-authority-2026-11-28.json",
+    "docs/architecture/migrations/no-mcmp-kernel-boundary-handoff-2026-12-02.json"
   ],
   "references": [
     "Analytic discrete operator identities and the same-lattice Maxwell construction. Historical report gives the original gate settings."

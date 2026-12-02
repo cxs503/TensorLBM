@@ -1126,12 +1126,18 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertTrue(
             all(row["actual_run_count"] == 2 and row["quick"] for row in ledger["source_snapshots"])
         )
+        kernel_handoff_path = (
+            ROOT / "docs/architecture/migrations/no-mcmp-kernel-boundary-handoff-2026-12-02.json"
+        )
+        handoff = json.loads(kernel_handoff_path.read_text())
+        moved = {row["old_path"]: row["new_path"] for row in handoff["entries"]}
         aggregate = json.loads((ROOT / kernel_variant["results"][0]).read_text())
         chunks = {}
         for row in ledger["unchanged_gate_chunk_objects"]:
-            data = (ROOT / row["path"]).read_bytes()
+            path = moved[row["path"]]
+            data = (ROOT / path).read_bytes()
             self.assertEqual(hashlib.sha256(data).hexdigest(), row["sha256"])
-            self.assertIn(row["path"], kernel_variant["evidence"])
+            self.assertIn(path, kernel_variant["evidence"])
             chunks.update(json.loads(data))
         self.assertEqual(set(chunks), {f"G{i}" for i in range(1, 7)})
         self.assertEqual(chunks, aggregate["gates"])
@@ -1142,8 +1148,10 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertFalse(offline["solver_invoked"])
         self.assertEqual(offline["scientific_acceptance"], "not_evaluated")
         result = offline["result"]
+        result_path = moved[result["path"]]
+        self.assertIn(result_path, kernel_variant["results"])
         self.assertEqual(
-            hashlib.sha256((ROOT / result["path"]).read_bytes()).hexdigest(), result["sha256"]
+            hashlib.sha256((ROOT / result_path).read_bytes()).hexdigest(), result["sha256"]
         )
         all_ids = {row["id"] for row in self.registry("--json")}
         self.assertTrue(

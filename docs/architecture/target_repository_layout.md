@@ -338,3 +338,8 @@ records the Gloo socket restriction that blocks the distributed XVAL replay.
 The [torque-free Euler-top handoff](migrations/sixdof-euler-top-handoff-2026-12-02.json)
 places the runner with its registered case. The original report URL links
 to a byte-matched CPU replay of the isolated rotation benchmark.
+
+The [No-MCMP kernel-boundary handoff ledger](migrations/no-mcmp-kernel-boundary-handoff-2026-12-02.json)
+records a complete eight-file case handoff out of the legacy XVAL directory. It preserves
+the published report, seven original gate evidence files and the case ID. The related
+round-one layered Poiseuille archive retains its existing paths.
