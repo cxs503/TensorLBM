@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Render CASE-MCMP-LAPLACE report + figures from ``artifacts/summary.json``.
 
-Zero hand-copy: every number in the markdown comes from the json, every figure
-from the same json / npz.  Writes ``README.md`` (case directory),
+The original report tables and figures are rendered from the archived JSON and
+NPZ inputs. The later Round 3 audit summary is included verbatim.
+Writes ``README.md`` (case directory),
 ``docs/CASE-MCMP-LAPLACE.md`` (canonical doc) and a ready-to-post
 ``/tmp/report.json`` for the platform report API.
 """
@@ -234,6 +235,8 @@ def render(res: dict, figs: list[Path]) -> str:
         f"`{tol_pass}`；护栏族未满足项**不粉饰**，逐条在 ⑤⑥ 给数值与归因。阈值在运行前写入 "
         "`run_case.py::THRESHOLDS`，结果出来后未做任何调整。"
     )
+    A("")
+    A((HERE / "round3_summary.md").read_text(encoding="utf-8").rstrip())
     A("")
     A("## ① 问题与 ref 出处")
     A("")
