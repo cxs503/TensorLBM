@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "base_main": "160befa32da9328b1d7c91e4b6ac906a0f2ab8a6",
+  "base_main_tree": "439cce8c0b60d0a29137eb6af9cac350e92fcc3e",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts": {
+    "before": 473,
+    "after": 471
+  },
+  "entries": [
+    {
+      "old_path": "scripts/plot_p315w1_n04_mhd.py",
+      "new_path": "benchmarks/case_pool/mhd_p315w1_n04/plot_p315w1_n04_mhd.py",
+      "mode": "100644",
+      "original_git_blob": "bd70ea63c54b2e958feffc5d553540f2b0ca9e54",
+      "original_size_bytes": 6942,
+      "original_sha256": "10ff969edc308f74da78e01ae28885a0140036169b513c0d0d91b7fd09e55a20",
+      "candidate_size_bytes": 7209,
+      "candidate_sha256": "202a0961c4ad7c791f8e6c146bf6210b08edd91d77ae4f22e02dc99edf5ba245"
+    },
+    {
+      "old_path": "scripts/run_p315w1_n04_mhd.py",
+      "new_path": "benchmarks/case_pool/mhd_p315w1_n04/run_p315w1_n04_mhd.py",
+      "mode": "100644",
+      "original_git_blob": "c94d597b4a64ab9c404b880ec027604072d156df",
+      "original_size_bytes": 31454,
+      "original_sha256": "1233d41db2bcdc038e359c9cc317e9d692c5b38e6b115a5ff91c37b19bba1329",
+      "candidate_size_bytes": 31663,
+      "candidate_sha256": "bedd744a0a98b57febb2b645ef891d50eabb8661b9d97384cde206283ccdd435"
+    }
+  ],
+  "case_directory": "benchmarks/case_pool/mhd_p315w1_n04",
+  "stable_report": "docs/P315W1_N04_MHD_LBM.md",
+  "dependencies": {
+    "active_consumers": [
+      "docs/P315W1_N04_MHD_LBM.md",
+      "development/audit/m10860/build_p315w1_n04_report.py",
+      "tests/test_mhd_node_acceptance.py"
+    ],
+    "canonical_solver": "src/tensorlbm/mhd/",
+    "output_path": "artifacts/mhd_p315w1_n04",
+    "old_script_retrieval": "Original paths and bytes are retrievable at base_main."
+  },
+  "compatibility": {
+    "arguments": "--quick (without --with-tests)",
+    "same_run_exit": 1,
+    "normalization": "Compare JSON after removing wall-clock fields and generated timestamps, and replacing artifact digests with canonical digests after verifying the raw hashes.",
+    "outputs": [
+      {
+        "file": "damping.json",
+        "before_sha256": "67e04f9d2a3001dcca592e7b9f59f8c8c8dd2fc57376668ebafbd057ff4edc5d",
+        "after_sha256": "67e04f9d2a3001dcca592e7b9f59f8c8c8dd2fc57376668ebafbd057ff4edc5d",
+        "normalized_sha256": "2ef2bb60dab0951879c63f5d90aca62388bd26ca4ead36d44fb1a05721e4a6fb",
+        "byte_identical": true
+      },
+      {
+        "file": "degeneration.json",
+        "before_sha256": "143f9af676d6a7119b1c96b0e2aa5317f80a4a1091ea586dcf6981227d1d1bf5",
+        "after_sha256": "143f9af676d6a7119b1c96b0e2aa5317f80a4a1091ea586dcf6981227d1d1bf5",
+        "normalized_sha256": "2e1b3534e12986849806e030ecde0457befe26cd537cf8c7f794d4a6d669ffc5",
+        "byte_identical": true
+      },
+      {
+        "file": "environment.json",
+        "before_sha256": "b6b49da95ea7a41e98daffe33a26e28afa2cb2784ec92f0171c1c246aa7500a8",
+        "after_sha256": "b6b49da95ea7a41e98daffe33a26e28afa2cb2784ec92f0171c1c246aa7500a8",
+        "normalized_sha256": "753828cd1762b73c9d33092be065980b0357e0dc993b5b499d3028bc21b5dd6d",
+        "byte_identical": true
+      },
+      {
+        "file": "fig1_hartmann_profiles.png",
+        "before_sha256": "54a006aabee6855f090e50f27d44bdf5e3353f9e9855a1296245e667410f1b3c",
+        "after_sha256": "54a006aabee6855f090e50f27d44bdf5e3353f9e9855a1296245e667410f1b3c",
+        "normalized_sha256": "54a006aabee6855f090e50f27d44bdf5e3353f9e9855a1296245e667410f1b3c",
+        "byte_identical": true
+      },
+      {
+        "file": "fig2_shercliff_profiles.png",
+        "before_sha256": "1156c096ba9db137853799890c5e2143e836db88054691f31c3fd36f2d5c5e43",
+        "after_sha256": "1156c096ba9db137853799890c5e2143e836db88054691f31c3fd36f2d5c5e43",
+        "normalized_sha256": "1156c096ba9db137853799890c5e2143e836db88054691f31c3fd36f2d5c5e43",
+        "byte_identical": true
+      },
+      {
+        "file": "fig3_damping_decay.png",
+        "before_sha256": "45cfeaea8447bd2a1fdb6c73044ef60d1b997c99773cebfb6863f422d8f5eef8",
+        "after_sha256": "45cfeaea8447bd2a1fdb6c73044ef60d1b997c99773cebfb6863f422d8f5eef8",
+        "normalized_sha256": "45cfeaea8447bd2a1fdb6c73044ef60d1b997c99773cebfb6863f422d8f5eef8",
+        "byte_identical": true
+      },
+      {
+        "file": "fig4_convergence.png",
+        "before_sha256": "96c4689c01cc4f1a37c69e246e0d99d93e176851af70d398e103af8bc8817dd9",
+        "after_sha256": "96c4689c01cc4f1a37c69e246e0d99d93e176851af70d398e103af8bc8817dd9",
+        "normalized_sha256": "96c4689c01cc4f1a37c69e246e0d99d93e176851af70d398e103af8bc8817dd9",
+        "byte_identical": true
+      },
+      {
+        "file": "hartmann_ladder.json",
+        "before_sha256": "3f55ad114a36bd4d980ed26550d04185415c2993da34ff11e51a92b766facf4e",
+        "after_sha256": "883931e39680d104b29f202b3369b9fb36cacf10643d08905e28cca57d886b31",
+        "normalized_sha256": "ad42c1993c08a50d722db6a127bccc68632c02722c4f5f0274ddfe6ff38a5273",
+        "byte_identical": false
+      },
+      {
+        "file": "shercliff_centreline.json",
+        "before_sha256": "01c9a88ddc08a872e589ef0f1c4abd8cfd8f6b2837b0f44f7651ed67c6e5aa3e",
+        "after_sha256": "231bb1797716880279db546876e55603b330eef6c4d1b6bc18fabd43b0ff43e8",
+        "normalized_sha256": "62e2cfd79f0fe288accf9a7dcea319957d133f87eb0bd7e5cb7de7b09791f6ac",
+        "byte_identical": false
+      },
+      {
+        "file": "acceptance.json",
+        "before_sha256": "3e3e5a707ffc6d526567c47b9d0a300637baef038d5f23ac68bf7adb5375ab04",
+        "after_sha256": "256c68354f7731e32570064add1b59c574432590df365f6e55e230bf0b4331b6",
+        "normalized_sha256": "4eeb82a363c3df2920c42191b4e60f2b803f44344c3a8731481f84c6f5502439",
+        "byte_identical": false
+      }
+    ],
+    "isolated_report_comparison": {
+      "before_sha256": "f7ff6e0eaa602214aaa8b74e9cbba48c1ee05b700e368a3296912dbc2ae8e533",
+      "after_sha256": "785258a161b87e30523889663adae2c48fe80cc94a7543d86412228671c783c8",
+      "normalized_sha256": "9f96a2f9726c0acf7e61aeadd7d027f246b6110ec53ad78fc700d366d87c9f04"
+    },
+    "report_comparison_normalization": "Normalize moved commands, new index link, runtime metadata, and raw-digest differences only.",
+    "quick_overall_passed": false,
+    "reason": "The runner requires its optional g_tests entry for overall pass; that collection gate was not invoked in this quick replay.",
+    "actual_cpu_tests_passed": 80,
+    "receipt": "benchmarks/case_pool/mhd_p315w1_n04/replay/comparison.json.gz",
+    "receipt_sha256": "31e6e9a694e90df94646dafd8e53f20bd4241be4d92a5d782f61910ac18290cb"
+  },
+  "original_evidence_gap": "Historical JSON and figures named by the published report are absent from the base Git tree.",
+  "scientific_acceptance": "not_evaluated"
+}

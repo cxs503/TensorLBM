@@ -1,7 +1,7 @@
 """Node p315w1-n04 acceptance gates: Hartmann / Shercliff / degeneration / convergence.
 
 Small grids only (the full campaign grid ladder lives in
-``scripts/run_p315w1_n04_mhd.py``); every gate here is the *same* threshold as
+``benchmarks/case_pool/mhd_p315w1_n04/run_p315w1_n04_mhd.py``); every gate here is the *same* threshold as
 the node specification, so the tests fail if a code change breaks the physics
 surface even before the campaign is re-run.
 

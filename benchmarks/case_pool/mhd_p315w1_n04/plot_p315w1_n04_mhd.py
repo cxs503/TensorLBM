@@ -3,7 +3,7 @@
 
 Usage::
 
-    python scripts/plot_p315w1_n04_mhd.py [--indir artifacts/mhd_p315w1_n04]
+    python benchmarks/case_pool/mhd_p315w1_n04/plot_p315w1_n04_mhd.py [--indir artifacts/mhd_p315w1_n04]
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 
 
 def _save(fig, path: Path, retries: int = 30, wait: float = 10.0) -> None:
@@ -47,13 +47,32 @@ def fig_hartmann(indir: Path, out: Path) -> Path:
     for colour, ha in zip(colours, data["ha_list"]):
         run = data["runs"][f"{float(ha):g}_{ny}"]
         y = np.asarray(run["y_hat"])
-        axes[0].plot(np.asarray(run["u_lbm"]) / run["u_mean_lbm"], y, "o", ms=3.5,
-                     mfc="none", color=colour, label=f"Ha={ha:g} LBM")
-        axes[0].plot(np.asarray(run["u_analytic"]) / run["u_mean_lbm"], y, "-",
-                     lw=1.2, color=colour, label=f"Ha={ha:g} exact")
-        axes[1].semilogx(np.abs(np.asarray(run["u_lbm"]) - np.asarray(run["u_analytic"]))
-                         / run["u_mean_lbm"] + 1e-16, y, "-", lw=1.2, color=colour,
-                         label=f"Ha={ha:g}  (L∞={run['rel_linf']:.1e})")
+        axes[0].plot(
+            np.asarray(run["u_lbm"]) / run["u_mean_lbm"],
+            y,
+            "o",
+            ms=3.5,
+            mfc="none",
+            color=colour,
+            label=f"Ha={ha:g} LBM",
+        )
+        axes[0].plot(
+            np.asarray(run["u_analytic"]) / run["u_mean_lbm"],
+            y,
+            "-",
+            lw=1.2,
+            color=colour,
+            label=f"Ha={ha:g} exact",
+        )
+        axes[1].semilogx(
+            np.abs(np.asarray(run["u_lbm"]) - np.asarray(run["u_analytic"])) / run["u_mean_lbm"]
+            + 1e-16,
+            y,
+            "-",
+            lw=1.2,
+            color=colour,
+            label=f"Ha={ha:g}  (L∞={run['rel_linf']:.1e})",
+        )
     axes[0].set_xlabel(r"$u_x / u_{\rm mean}$")
     axes[0].set_ylabel(r"$y/h$")
     axes[0].set_title(f"Hartmann (conducting walls), ny={ny}")
@@ -79,8 +98,15 @@ def fig_shercliff(indir: Path, out: Path) -> Path:
     for colour, ha in zip(colours, data["ha_list"]):
         run = data["runs"][f"{float(ha):g}_{ny}"]
         y = np.asarray(run["y_hat"])
-        ax.plot(np.asarray(run["u_lbm"]) * 1e3, y, "o", ms=3.5, mfc="none",
-                color=colour, label=f"Ha={ha:g} LBM (centre err {run['rel_centre']:.1e})")
+        ax.plot(
+            np.asarray(run["u_lbm"]) * 1e3,
+            y,
+            "o",
+            ms=3.5,
+            mfc="none",
+            color=colour,
+            label=f"Ha={ha:g} LBM (centre err {run['rel_centre']:.1e})",
+        )
         ax.plot(np.asarray(run["u_analytic"]) * 1e3, y, "-", lw=1.2, color=colour)
     ax.set_xlabel(r"$u_x$ [$10^{-3}$ lattice units]")
     ax.set_ylabel(r"$y/h$")
@@ -103,8 +129,7 @@ def fig_damping(indir: Path, out: Path) -> Path:
         t = np.asarray([h["t"] for h in run["history"]])
         a = np.asarray([h["amplitude"] for h in run["history"]])
         ax = np.asarray([h["exact"] for h in run["history"]])
-        axes[0].semilogy(t, a, "o", ms=3, mfc="none", color=colour,
-                         label=f"Ha={ha:g} measured")
+        axes[0].semilogy(t, a, "o", ms=3, mfc="none", color=colour, label=f"Ha={ha:g} measured")
         axes[0].semilogy(t, ax, "-", lw=1.1, color=colour)
     axes[0].set_xlabel("lattice time $t$")
     axes[0].set_ylabel(r"shear-wave amplitude $A(t)$")
@@ -115,10 +140,16 @@ def fig_damping(indir: Path, out: Path) -> Path:
     ha = np.asarray(data["ha_values"], dtype=float)
     rates = np.asarray(data["magnetic_rates_fit"], dtype=float)
     nu, h = data["nu"], 0.5 * data["ny"]
-    axes[1].loglog(ha, nu * ha**2 / h**2, "-", lw=1.2, color="k",
-                   label=r"theory $\nu Ha^2/h^2$")
-    axes[1].loglog(ha, rates, "s", ms=7, mfc="none", color="tab:red",
-                   label=f"LBM (slope {data['scaling_exponent']:.3f})")
+    axes[1].loglog(ha, nu * ha**2 / h**2, "-", lw=1.2, color="k", label=r"theory $\nu Ha^2/h^2$")
+    axes[1].loglog(
+        ha,
+        rates,
+        "s",
+        ms=7,
+        mfc="none",
+        color="tab:red",
+        label=f"LBM (slope {data['scaling_exponent']:.3f})",
+    )
     axes[1].set_xlabel("Hartmann number $Ha$")
     axes[1].set_ylabel("magnetic damping rate")
     axes[1].set_title(r"$\gamma_{\rm mag}\propto Ha^2$ scaling")
@@ -137,9 +168,7 @@ def fig_convergence(indir: Path, out: Path) -> Path:
     fig, ax = plt.subplots(figsize=(6.6, 4.6))
     ny = np.asarray(data["ny_list"], dtype=float)
     for ha in data["ha_list"]:
-        errs = np.asarray(
-            [data["runs"][f"{float(ha):g}_{int(n)}"]["rel_l2"] for n in ny]
-        )
+        errs = np.asarray([data["runs"][f"{float(ha):g}_{int(n)}"]["rel_l2"] for n in ny])
         p = np.log(errs[0] / errs[-1]) / np.log(ny[-1] / ny[0])
         ax.loglog(ny, errs, "o-", label=f"Ha={ha:g} (fit slope {p:.2f})")
     errs = np.asarray([pois["runs"][k]["rel_linf"] for k in pois["runs"]])
