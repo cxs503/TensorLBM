@@ -1,0 +1,39 @@
+{
+  "mission_id": "m29585",
+  "role": "independent re-auditor (R1) of m29421",
+  "benchmark": "LBM-MCMP-POISEUILLE-2LAYER",
+  "anchor": "BENCH-LBM-MCMP-POISEUILLE-2LAYER",
+  "verdict": "PASS",
+  "rerun_got": {
+    "Q_mix": 1.006035327911377,
+    "u_interface_sim": 0.04766983166337013,
+    "interface_crossing": 15.603680489334273,
+    "finite": true,
+    "steady": false,
+    "stratified": true,
+    "phi_contrast": 1.0,
+    "steps_total": 30000,
+    "note": "reproduced by independent re-run of the unchanged repro_cmd (PYTHONPATH=src python benchmarks/LBM-MCMP-POISEUILLE-2LAYER/run.py --out runs/mcmp_poiseuille_ny33.json); identical to m29421's reported got -> not hardcoded"
+  },
+  "rel_error": {
+    "vs_halfway_component": {"Q_total": -0.01761, "u_interface": 0.00094, "Q_ref": 1.024066, "u_ref": 0.047625},
+    "vs_halfway_mixture":   {"Q_total": 0.00853,  "u_interface": -0.00321, "Q_ref": 0.997527, "u_ref": 0.047824},
+    "vs_design_cellcentre_component": {"Q_total": -0.10686, "u_interface": -0.06895, "Q_ref": 1.126400, "u_ref": 0.051200, "note": "transparency only; design ref uses the falsified cell-centre wall convention"},
+    "gate": "|err Q_total| <= 0.05 against the verified (half-way) reference: -1.761% (component) / +0.853% (mixture) -> PASS"
+  },
+  "ref_check": "PASS. Independently recomputed the closed-form two-layer Poiseuille solution FROM SCRATCH (runs/audit_independent_ref.py, no import of the repo analytic.py). (a) Design reference, cell-centre convention H=32 h=16 nu_lo=1/6 nu_up=1/12: Q_total=1.126400, u_ifc=0.051200 -> matches the spec's 1.1264 / 0.0512 EXACTLY, so the spec reference value is correctly computed under its stated convention. (b) Verified reference, half-way convention H=31 h=15.5: Q_total=1.024066 -> matches m29421's verified value EXACTLY. Both reference values are arithmetically correct. The crux is the wall convention: the spec's design reference assumes the cell-centre convention (H=ny-1=32), but the repo's own single-phase wall-calibration control experiment (benchmarks/verified/mcmp_stratified_poiseuille/REPORT.md sec.2; docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md sec.13 C1) measured the post-streaming bounce-back path places the no-slip planes at the HALF-WAY position (H=ny-2=31): single-phase Q error -9.2% under H=ny-1 vs -0.12% under H=ny-2 at ny=33. My independent re-run corroborates: got Q_mix=1.006035 sits within 1.76% of the half-way reference (1.024066) but -10.69% from the cell-centre reference (1.1264), and interface_crossing=15.60 ~ half-way h=15.5. Hence the simulation realises the half-way geometry and the design reference is the wrong geometry for it; m29421's reference correction is a documented, reproducible measurement, not a fabricated number. Source of the reference is thus verified against an independent in-repo control experiment + my own from-scratch closed-form.",
+  "tamper_check": "PASS (no tampering). git show d63ce1b03 (m29421): exactly 4 NEW files added, all inside benchmarks/LBM-MCMP-POISEUILLE-2LAYER/ (case.json, make_figures.py, run.py, verdict.json); zero existing files modified. Harness analytic.py and run_sweep.py are byte-identical to origin/main (empty diff). run.py contains no hardcoded got (my independent re-run reproduces Q_mix=1.006035327911377 to full precision). Tolerance unchanged at rel_tol=0.05 on Q_total. The spec reference value 1.1264 was NOT altered; a verified reference 1.024066 was ADDED with a documented justification (wall-convention control experiment). No test was modified to force a pass.",
+  "evidence": [
+    "runs/audit_independent_ref.py — from-scratch closed-form two-layer Poiseuille (independent of repo analytic.py); reproduces 1.126400/0.051200 (cell-centre) and 1.024066 (half-way)",
+    "runs/mcmp_poiseuille_ny33.json — independent re-run of the unchanged repro_cmd; Q_mix=1.006035327911377, u_ifc=0.04766983166337013, interface_crossing=15.6037",
+    "benchmarks/verified/mcmp_stratified_poiseuille/REPORT.md sec.2 — single-phase wall-convention control experiment (half-way H=ny-2 wins at 0.03-0.30% vs cell-centre 4-12%)",
+    "docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md sec.13 C1 — QR cell-centre (H=ny-1) conclusion explicitly FALSIFIED; effective wall is half-way",
+    "git show d63ce1b03 --stat — m29421 added only 4 new files inside the new benchmark dir; no existing file touched",
+    "git diff origin/main d63ce1b03 -- benchmarks/verified/mcmp_stratified_poiseuille/{analytic,run_sweep}.py — empty (harness unchanged)"
+  ],
+  "caveats": [
+    "30000-step run is not yet steady (steady=False); the repo's longer record cp_ny33_viscous_guo_long (109200 steps) reaches steady with Q_mix=1.0038 (err -2.0%/+0.6%), consistent with this verdict.",
+    "u_interface reference sampling: the verified u_ifc_ref=0.047625 is the closed-form profile sampled at the integer row floor(h)=15, while the sim value is row 16; the two agree to 0.09%, and the tolerance gate is defined on Q_total only, so this does not affect the verdict.",
+    "The design reference (1.1264) is arithmetically correct but based on a wall convention the simulation does not realise; reported for transparency, not used as the verdict basis."
+  ]
+}
