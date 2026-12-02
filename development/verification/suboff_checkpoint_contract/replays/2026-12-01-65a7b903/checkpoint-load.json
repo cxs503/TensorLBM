@@ -1,0 +1,34 @@
+{
+  "architecture": "x86_64",
+  "base_commit": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+  "decoder": {
+    "all_finite": true,
+    "missing_keys": [],
+    "tensor_elements": 1041112,
+    "tensor_keys": 35,
+    "unexpected_keys": []
+  },
+  "device": "cpu",
+  "encoder": {
+    "all_finite": true,
+    "missing_keys": [],
+    "tensor_elements": 567168,
+    "tensor_keys": 62,
+    "unexpected_keys": []
+  },
+  "inference": "not_run_no_original_input",
+  "keys": [
+    "decoder",
+    "enc_optim",
+    "enc_sched",
+    "encoder",
+    "n_iter"
+  ],
+  "n_iter": 1,
+  "path": "models/suboff_v0.3.pt",
+  "python": "3.12.14",
+  "sha256": "61292065f3878fcd6a98c4f7a73256c3e4542717646ae3f4027a6bda0f4c06d5",
+  "size_bytes": 15901363,
+  "torch": "2.15.0+cpu",
+  "weights_only": true
+}

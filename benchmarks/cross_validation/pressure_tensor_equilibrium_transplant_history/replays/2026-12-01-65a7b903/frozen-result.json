@@ -1,0 +1,432 @@
+{
+  "A_sweep": [
+    {
+      "A": 0.05,
+      "kappa": 0.1,
+      "rel_error": -0.060895068912178926,
+      "sigma_analytic": 0.06666666666666667,
+      "sigma_measured": 0.06260699540585474
+    },
+    {
+      "A": 0.1,
+      "kappa": 0.2,
+      "rel_error": -0.06089506891217726,
+      "sigma_analytic": 0.13333333333333333,
+      "sigma_measured": 0.1252139908117097
+    },
+    {
+      "A": 0.2,
+      "kappa": 0.4,
+      "rel_error": -0.06089506891217705,
+      "sigma_analytic": 0.26666666666666666,
+      "sigma_measured": 0.25042798162341945
+    }
+  ],
+  "declared_frozen_scope": {
+    "G1_closure_identity": true,
+    "G2_resolved_sigma_lt15pct": true,
+    "G2b_resolved_sigma_lt3pct_target": false,
+    "G3_order_parameter": true,
+    "G4_droplet_lt15pct_diagnostic": true,
+    "force_control_error_pct": -99.99997341703855,
+    "original_preregistered_G1_G2_G3_pass": true,
+    "underresolved_xi1_error_pct": -19.555970510752747,
+    "worst_droplet_sigma_error_pct": 6.76735913028531,
+    "worst_resolved_flat_sigma_error_pct": 6.089506891217726
+  },
+  "order_param_closure": {
+    "sum_g_cx_minus_phi_ux": 1.734723475976807e-18,
+    "sum_g_cy_minus_phi_uy": 1.734723475976807e-18,
+    "sum_g_minus_phi": 4.440892098500626e-16
+  },
+  "oss_droplet": [
+    {
+      "dp_bulk": 0.0001715129309725616,
+      "dp_curvature_bound": -0.013333333333333332,
+      "kappa": 0.2,
+      "max_speed": 3.469446951953615e-18,
+      "radius": 10.0,
+      "rel_error": -0.06386472433485471,
+      "sigma_analytic": 0.13333333333333333,
+      "sigma_measured": 0.1248180367553527,
+      "xi": 2.0
+    },
+    {
+      "dp_bulk": 8.009603824787881e-05,
+      "dp_curvature_bound": -0.011111111111111112,
+      "kappa": 0.2,
+      "max_speed": 6.93889390390723e-18,
+      "radius": 12.0,
+      "rel_error": -0.06767359130285311,
+      "sigma_analytic": 0.13333333333333333,
+      "sigma_measured": 0.12431018782628625,
+      "xi": 2.0
+    },
+    {
+      "dp_bulk": 3.4036610769172526e-05,
+      "dp_curvature_bound": -0.008333333333333333,
+      "kappa": 0.2,
+      "max_speed": 6.93889390390723e-18,
+      "radius": 16.0,
+      "rel_error": -0.06356504091653309,
+      "sigma_analytic": 0.13333333333333333,
+      "sigma_measured": 0.12485799454446225,
+      "xi": 2.0
+    },
+    {
+      "dp_bulk": 1.0474632029466857e-05,
+      "dp_curvature_bound": -0.005555555555555556,
+      "kappa": 0.2,
+      "max_speed": 3.469446951953616e-18,
+      "radius": 24.0,
+      "rel_error": -0.06668321539249356,
+      "sigma_analytic": 0.13333333333333333,
+      "sigma_measured": 0.12444223794766752,
+      "xi": 2.0
+    },
+    {
+      "dp_bulk": 0.0020670303392967826,
+      "dp_curvature_bound": -0.02,
+      "kappa": 0.45,
+      "max_speed": 3.469446951953615e-18,
+      "radius": 10.0,
+      "rel_error": -0.02614242281742174,
+      "sigma_analytic": 0.2,
+      "sigma_measured": 0.19477151543651566,
+      "xi": 3.0
+    },
+    {
+      "dp_bulk": 0.000483486360424612,
+      "dp_curvature_bound": -0.016666666666666666,
+      "kappa": 0.45,
+      "max_speed": 6.938893903907228e-18,
+      "radius": 12.0,
+      "rel_error": -0.028539377315197345,
+      "sigma_analytic": 0.2,
+      "sigma_measured": 0.19429212453696054,
+      "xi": 3.0
+    },
+    {
+      "dp_bulk": 0.00011154951463593354,
+      "dp_curvature_bound": -0.0125,
+      "kappa": 0.45,
+      "max_speed": 6.93889390390723e-18,
+      "radius": 16.0,
+      "rel_error": -0.02836032666417465,
+      "sigma_analytic": 0.2,
+      "sigma_measured": 0.19432793466716508,
+      "xi": 3.0
+    },
+    {
+      "dp_bulk": 2.9319417833517658e-05,
+      "dp_curvature_bound": -0.008333333333333333,
+      "kappa": 0.45,
+      "max_speed": 6.93889390390723e-18,
+      "radius": 24.0,
+      "rel_error": -0.03125982712743322,
+      "sigma_analytic": 0.2,
+      "sigma_measured": 0.19374803457451337,
+      "xi": 3.0
+    }
+  ],
+  "oss_flat": [
+    {
+      "A": 0.1,
+      "closure_residual": 1.1102230246251565e-16,
+      "dpnn_residual": 0.006205654097603541,
+      "kappa": 0.05,
+      "max_speed": 0.0,
+      "rel_error": -0.19555970510752746,
+      "sigma_analytic": 0.06666666666666667,
+      "sigma_measured": 0.0536293529928315,
+      "xi_target": 1.0
+    },
+    {
+      "A": 0.1,
+      "closure_residual": 1.1102230246251565e-16,
+      "dpnn_residual": 0.00349519785843333,
+      "kappa": 0.1125,
+      "max_speed": 0.0,
+      "rel_error": -0.10151379739232996,
+      "sigma_analytic": 0.1,
+      "sigma_measured": 0.08984862026076701,
+      "xi_target": 1.5
+    },
+    {
+      "A": 0.1,
+      "closure_residual": 1.1102230246251565e-16,
+      "dpnn_residual": 0.0017663152763083834,
+      "kappa": 0.2,
+      "max_speed": 0.0,
+      "rel_error": -0.06089506891217726,
+      "sigma_analytic": 0.13333333333333333,
+      "sigma_measured": 0.1252139908117097,
+      "xi_target": 2.0
+    },
+    {
+      "A": 0.1,
+      "closure_residual": 1.1102230246251565e-16,
+      "dpnn_residual": 0.0007639379576966088,
+      "kappa": 0.45,
+      "max_speed": 0.0,
+      "rel_error": -0.02842918417330753,
+      "sigma_analytic": 0.2,
+      "sigma_measured": 0.1943141631653385,
+      "xi_target": 3.0
+    },
+    {
+      "A": 0.1,
+      "closure_residual": 1.1102230246251565e-16,
+      "dpnn_residual": 0.0003484593546917991,
+      "kappa": 0.8,
+      "max_speed": 3.469446951953615e-18,
+      "rel_error": -0.016279947443020096,
+      "sigma_analytic": 0.26666666666666666,
+      "sigma_measured": 0.26232534734852797,
+      "xi_target": 4.0
+    }
+  ],
+  "predeclared": {
+    "alternatives": [
+      "A_oss_transplant: equilibrium carries the free-energy pressure tensor (sailfish recipe); pressure read as sum_i f_i c_ia c_ib - rho u_a u_b",
+      "B_tl_force: standard BGK equilibrium + explicit Korteweg force mu grad(phi) (TensorLBM phasefield route); pressure read as cs^2 rho"
+    ],
+    "analysis_plan": "Report every point (no outlier removal). sigma error sign convention negative = measured below analytic. Aggregation: per-run values; the sweep summary quotes the resolved-interface subset. Uncertainty: the xi -sweep gives the discretisation trend; no statistical error bars are claimed for a deterministic scheme.",
+    "anchor": "XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT",
+    "baseline_control": {
+      "A_oss_transplant": "analytic closed forms of the same free-energy functional: sigma = (2/3) sqrt(2 kappa A), xi = sqrt(2 kappa / A), P_NN = const, and the symbolic identity from derive_oss_pressure_tensor.py (independent of the torch implementation)",
+      "B_tl_force": "same fields, same operators, same measurement functions -- the only changed variable is where the Korteweg stress lives (equilibrium vs force term)"
+    },
+    "decision": "Adopt the OSS pressure-tensor-equilibrium recipe as the TensorLBM route for measuring mechanical pressure / surface tension directly from the populations, or keep the existing explicit-Korteweg-force route and measure pressure post hoc.",
+    "environment": "python 3, torch CPU float64, numpy, sympy, matplotlib; reproducible with `python xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_xval.py`",
+    "hypothesis": "The OSS equilibrium reproduces the continuum free-energy pressure tensor exactly (machine-precision second-moment closure), and the pressure read off the populations then reproduces surface tension and the normal-stress flatness condition while the force-based route cannot expose a mechanical pressure at all.",
+    "interpretation_limits": [
+      "only the D2Q9 branch of the OSS model is transplanted (D3Q19 branch differs only in the wxx/wyy/wzz/wxy/wxz/wyz tables; not exercised here)",
+      "quench (frozen phi) tests the *equilibrium* semantics only; phi transport (g-population collision rate Gamma) is out of scope and recorded as such",
+      "dp_bulk is identically zero for the symmetric double well: the Laplace law is *not* testable as a bulk pressure jump in this model variant, so no Laplace percentage is claimed"
+    ],
+    "metrics": {
+      "closure_residual": "max_ab |sum_i f_i^eq c_ia c_ib - (P_ab + rho u_a u_b)| (absolute, lattice units)",
+      "dpnn_residual": "max |d P_NN / dn| over the bulk region (mechanical equilibrium => 0)",
+      "order_param_closure": "|sum_i g_i - phi| and |sum_i g_i c_ix - phi u_x|",
+      "sigma_rel_error": "(sigma_measured - (2/3) sqrt(2 kappa A)) / (2/3) sqrt(2 kappa A)",
+      "spurious_speed": "max |u| after N BGK steps with frozen phi"
+    },
+    "mission": 18195,
+    "oss_reference": {
+      "commit": "b7140c580e1f4cb406dde947c8d8d5a8a6b2d79e",
+      "files": [
+        "sailfish/sym_equilibrium.py:16-49 (free_energy_equilibrium_fluid)",
+        "sailfish/sym_equilibrium.py:51-83 (free_energy_equilibrium_order_param)",
+        "sailfish/lb_binary.py:224-259 (D2Q9 wi/wxx/wyy/wxy)",
+        "sailfish/templates/finite_difference_optimized.mako:46-48 (9-point grad/lap)"
+      ],
+      "repo": "sailfish-team/sailfish",
+      "retrieval": "ref/sailfish_src (sha256 pinned in ref/provenance.json); formulas re-derived symbolically by derive_oss_pressure_tensor.py, never transcribed by hand"
+    },
+    "predeclared_thresholds": {
+      "closure_residual_max": 1e-12,
+      "dpnn_residual_bulk_max_ratio_to_A": 0.05,
+      "note": "Thresholds follow the owner precision standard (15% unacceptable above) and machine-precision algebra (1e-12); they were fixed before the sweep. No threshold was relaxed after seeing results.",
+      "order_param_closure_max": 1e-12,
+      "sigma_rel_error_max": 0.15,
+      "sigma_rel_error_target": 0.03,
+      "verdict_rule": "G1 closure + G2 sigma(<15%) + G3 order-parameter closure must pass for the transplant to be accepted as OSS-consistent; G2 is evaluated on the resolved-interface subset xi >= 2 (xi = 1 is recorded as an under-resolution failure mode, not as a pass)"
+    },
+    "repetition_rationale": "The experiment is deterministic (fixed fields, no randomness, float64 CPU): repetition is unnecessary, and instead the parameter axes above are swept so that the reported error is a function of resolution/curvature rather than a single number.",
+    "repo": "TensorLBM",
+    "safety_resource_limits": "no cluster job needed: the whole sweep is <10 s of CPU; no file outside the worktree is written except /tmp report payloads",
+    "sensitivity_plan": [
+      "xi sweep at fixed A: xi in {1, 1.5, 2, 3, 4} -> sigma error vs resolution (convergence)",
+      "R sweep at fixed xi: R in {10, 12, 16, 24} -> curvature effect on sigma error",
+      "tau sweep at fixed xi, R: tau in {0.6, 0.8, 1.0, 1.5} -> spurious current / stability of the transplanted equilibrium",
+      "A sweep at fixed xi: A in {0.05, 0.1, 0.2} -> sigma scaling vs sqrt(A)"
+    ],
+    "variables": {
+      "changed": [
+        "xi = sqrt(2 kappa/A) interface width",
+        "R droplet radius",
+        "tau",
+        "equilibrium recipe (A vs B arm)"
+      ],
+      "confounders": [
+        "interface under-resolution (xi < 2) biases sigma low -- separated by the xi sweep instead of being averaged away",
+        "radial binning of the droplet profile adds O(1/R) noise to sigma -- separated by the R sweep",
+        "frozen phi (quench) removes Cahn-Hilliard transport, so none of the above measures the phi-transport accuracy"
+      ],
+      "controlled": [
+        "A (double-well amplitude)",
+        "kappa (gradient penalty)",
+        "rho0 (uniform density, quench)",
+        "tau (fluid relaxation)",
+        "grid / periodic wrap",
+        "dtype float64",
+        "torch CPU"
+      ]
+    }
+  },
+  "provenance": {
+    "derivation_stdout_tail": [
+      "Mxx - Pxx - rho ux^2 = 0",
+      "Mxy - Pxy - rho ux uy = 0",
+      "",
+      "sum_i g_i = phi  sum_i g_i c_ix = phi*ux",
+      "",
+      "wrote /tmp/tlbm-1201-main/xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/oss_discrete_pressure_tensor.json"
+    ],
+    "oss_commit": "b7140c580e1f4cb406dde947c8d8d5a8a6b2d79e",
+    "oss_repo": "sailfish-team/sailfish",
+    "symbolic_residuals": {
+      "continuum_pxx": {
+        "gx**2": "0",
+        "gx*gy": "0",
+        "gy**2": "0",
+        "lap*phi": "-kappa",
+        "rho": "1/3"
+      },
+      "continuum_pxy": {
+        "gx**2": "0",
+        "gx*gy": "kappa",
+        "gy**2": "0",
+        "lap*phi": "0",
+        "rho": "0"
+      },
+      "momentum_xx_residual": "0",
+      "momentum_xy_residual": "0",
+      "order_param_closure": {
+        "sum_g": "phi",
+        "sum_g_cx": "phi*ux"
+      },
+      "pxx": {
+        "gx**2": "kappa/2",
+        "gx*gy": "0",
+        "gy**2": "-kappa/2",
+        "lap*phi": "-kappa",
+        "rho": "1/3"
+      },
+      "pxy": {
+        "gx**2": "0",
+        "gx*gy": "kappa",
+        "gy**2": "0",
+        "lap*phi": "0",
+        "rho": "0"
+      },
+      "residual_pxx": "0",
+      "residual_pxy": "0",
+      "residual_pyy": "0",
+      "trace_isotropic": "kappa*(gx**2 - gy**2)"
+    },
+    "vendored_files": {
+      "ref/sailfish_src/sailfish/lb_binary.py": {
+        "bytes": 21468,
+        "sha256": "925270922d6ce5c80fa8447cfae4a5208e395f8da2084b158226fc385a7dc9fd"
+      },
+      "ref/sailfish_src/sailfish/sym.py": {
+        "bytes": 38449,
+        "sha256": "77dfe766e72c4ca72acd89a3370064d0c095221629d3a46af93bfdcd87082dcf"
+      },
+      "ref/sailfish_src/sailfish/sym_equilibrium.py": {
+        "bytes": 10909,
+        "sha256": "6ef58388944bf0ab6087aa09092a6241b6e6994c65a6102ffc5cf9c828464cb1"
+      },
+      "ref/sailfish_src/sailfish/templates/finite_difference_optimized.mako": {
+        "bytes": 2300,
+        "sha256": "f5479378c803921ad0caaff8703adeaa46071be12cf8e00b5750c97c2c8445e9"
+      }
+    }
+  },
+  "runner_sha256": "b05c7405e7356129920ea6a25fd0daeb616fe3753ce4edde07cb9f3f80ab3fa9",
+  "scope": "Frozen-field original preregistered stages only; excludes coupled follow-up.",
+  "step_series": [
+    {
+      "dp_bulk": 3.4036610769172526e-05,
+      "dp_over_sigma_R": 0.004084393292300703,
+      "max_speed": 6.93889390390723e-18,
+      "rho_drift_max": 3.3306690738754696e-16,
+      "steps": 0.0,
+      "tau": 0.8
+    },
+    {
+      "dp_bulk": 4.6480764428646903e-05,
+      "dp_over_sigma_R": 0.005577691731437628,
+      "max_speed": 0.0037900590467980617,
+      "rho_drift_max": 0.0019775596556141917,
+      "steps": 1.0,
+      "tau": 0.8
+    },
+    {
+      "dp_bulk": 3.899901563025887e-05,
+      "dp_over_sigma_R": 0.0046798818756310645,
+      "max_speed": 0.003063638093140586,
+      "rho_drift_max": 0.0012358616620111729,
+      "steps": 50.0,
+      "tau": 0.8
+    },
+    {
+      "dp_bulk": 3.899901563025887e-05,
+      "dp_over_sigma_R": 0.0046798818756310645,
+      "max_speed": 0.003063638093140586,
+      "rho_drift_max": 0.0012358616620111729,
+      "steps": 200.0,
+      "tau": 0.8
+    },
+    {
+      "dp_bulk": 3.899901563025887e-05,
+      "dp_over_sigma_R": 0.0046798818756310645,
+      "max_speed": 0.003063638093140586,
+      "rho_drift_max": 0.0012358616620111729,
+      "steps": 800.0,
+      "tau": 0.8
+    }
+  ],
+  "tau_sweep": [
+    {
+      "dp_bulk": 3.485992910434721e-05,
+      "dp_over_sigma_R": 0.004183191492521665,
+      "max_speed": 0.0027720321002642,
+      "nan": false,
+      "rho_drift_max": 0.0007855843587825095,
+      "steps": 300.0,
+      "tau": 0.6
+    },
+    {
+      "dp_bulk": 3.899901563025887e-05,
+      "dp_over_sigma_R": 0.0046798818756310645,
+      "max_speed": 0.003063638093140586,
+      "nan": false,
+      "rho_drift_max": 0.0012358616620111729,
+      "steps": 300.0,
+      "tau": 0.8
+    },
+    {
+      "dp_bulk": 4.6480764428646903e-05,
+      "dp_over_sigma_R": 0.005577691731437628,
+      "max_speed": 0.0037900590467980617,
+      "nan": false,
+      "rho_drift_max": 0.0019775596556141917,
+      "steps": 300.0,
+      "tau": 1.0
+    },
+    {
+      "dp_bulk": 0.00010057142774094752,
+      "dp_over_sigma_R": 0.012068571328913702,
+      "max_speed": 0.00513384418127196,
+      "nan": false,
+      "rho_drift_max": 0.005475379144595838,
+      "steps": 300.0,
+      "tau": 1.5
+    }
+  ],
+  "tl_force_arm": {
+    "dp_bulk_from_populations": -1.7208456881689926e-15,
+    "kappa": 0.2,
+    "population_pressure_deviation_from_ideal_gas": 6.810656080213917e-07,
+    "radius": 16.0,
+    "rel_error_from_populations": -0.9999997341703855,
+    "sigma_analytic": 0.13333333333333333,
+    "sigma_analytic_same_formula": 0.13333333333333333,
+    "sigma_measured_from_populations": 3.5443948613707226e-08,
+    "tau": 0.9
+  },
+  "wall_seconds": 1.002058093999949
+}

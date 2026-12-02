@@ -1,0 +1,37 @@
+{
+ "verdict": "FAIL",
+ "laplace": [
+  [
+   16.0,
+   -2.04
+  ]
+ ],
+ "sigma_pct": [
+  [
+   16.0,
+   -6.53
+  ]
+ ],
+ "sens": [
+  [
+   "tau_phi=1.5",
+   false,
+   24.43
+  ],
+  [
+   "Gamma=0.1",
+   false,
+   11.05
+  ],
+  [
+   "xi=3",
+   true,
+   null
+  ],
+  [
+   "tau_phi=0.8",
+   true,
+   null
+  ]
+ ]
+}

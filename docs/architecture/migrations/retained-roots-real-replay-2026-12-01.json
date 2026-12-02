@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "base_main": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+  "base_main_tree": "9ae9baa9fdbf11dc7c2254934adb1306ab1bf1a4",
+  "dependent_draft_head": "1d77d5b05dba5886fbcfbd540079470c5a3642dc",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "moved_paths": [],
+  "pressure_tensor": {
+    "case_id": "xval:pressure_tensor_equilibrium_transplant_history",
+    "unchanged_source_and_reference_assets": [
+      {
+        "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_xval.py",
+        "git_mode": "100644",
+        "git_blob": "6c5b2f5be3e5bfef8de2adec7b0392824c3de50f",
+        "sha256": "b05c7405e7356129920ea6a25fd0daeb616fe3753ce4edde07cb9f3f80ab3fa9",
+        "size_bytes": 20574
+      },
+      {
+        "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_coupled_arm.py",
+        "git_mode": "100644",
+        "git_blob": "9afdf60f9aba4c4ddb662323d07f1bf2b2151a89",
+        "sha256": "1c0616dc77a9d2c6ab5f455c527330da048e07df7cb6ba3ba29313816db58d4c",
+        "size_bytes": 5163
+      },
+      {
+        "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/predeclared.json",
+        "git_mode": "100644",
+        "git_blob": "b6dee526aec61f22b76d59d60181aa84ed4fddc7",
+        "sha256": "ab53baf726bca6cb9e4def1a1f36e213e78841331793e6b9a818fcfd91a8cb28",
+        "size_bytes": 5791
+      },
+      {
+        "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/derive_oss_pressure_tensor.py",
+        "git_mode": "100644",
+        "git_blob": "f3229707890c990410dbb9bb634938c51a0d0133",
+        "sha256": "4187a0edf7f0a30c500e12c8284a138606bd57a43dfc075ebce6a3cf720f8c95",
+        "size_bytes": 7510
+      },
+      {
+        "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/oss_discrete_pressure_tensor.json",
+        "git_mode": "100644",
+        "git_blob": "6568fd020dac0abd7bc4a9ae813450695b0d2298",
+        "sha256": "5c8fd3d483eb02c80a5b2d87501f2de08e4713defe35bcc0977b252eef0ed7ab",
+        "size_bytes": 731
+      },
+      {
+        "path": "src/tensorlbm/phasefield/pressure_tensor_equilibrium.py",
+        "git_mode": "100644",
+        "git_blob": "e44462c3a9341321c4f668affe7a1eb3f8bf741c",
+        "sha256": "9d1bcb425db29c70595faaf02a970073d286eed6803575f5854f27e183523f8d",
+        "size_bytes": 29991
+      },
+      {
+        "path": "tests/test_pressure_tensor_equilibrium_xval.py",
+        "git_mode": "100644",
+        "git_blob": "fe01a1f9dfa06f0dd73374aebfa8f9603124e163",
+        "sha256": "60f873398472782f1fb3645827c0081f494bf3f55df9ad384455df280df112a6",
+        "size_bytes": 8509
+      },
+      {
+        "path": "development/audit/m18313/numbers_from_artifact.json",
+        "git_mode": "100644",
+        "git_blob": "4648a6fd691a79824f7b989fe28a676dde3b3ea5",
+        "sha256": "6efda17992645e2bfaeb049654812fef64308049ec6514cb012e18474a446693",
+        "size_bytes": 1701
+      },
+      {
+        "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/lb_binary.py",
+        "git_mode": "100644",
+        "git_blob": "ab43db628e3fcc88001bb4915c4ef42ed7d3ee21",
+        "sha256": "925270922d6ce5c80fa8447cfae4a5208e395f8da2084b158226fc385a7dc9fd",
+        "size_bytes": 21468
+      },
+      {
+        "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/sym.py",
+        "git_mode": "100644",
+        "git_blob": "8d8919ced9c4aa578b12942f389ac14a43bee11e",
+        "sha256": "77dfe766e72c4ca72acd89a3370064d0c095221629d3a46af93bfdcd87082dcf",
+        "size_bytes": 38449
+      },
+      {
+        "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/sym_equilibrium.py",
+        "git_mode": "100644",
+        "git_blob": "aefdfdabe9887f041066b0617452ee3a59c0aa6c",
+        "sha256": "6ef58388944bf0ab6087aa09092a6241b6e6994c65a6102ffc5cf9c828464cb1",
+        "size_bytes": 10909
+      },
+      {
+        "path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/templates/finite_difference_optimized.mako",
+        "git_mode": "100644",
+        "git_blob": "16848efa908168005711b1c252e3b59cd0dac303",
+        "sha256": "f5479378c803921ad0caaff8703adeaa46071be12cf8e00b5750c97c2c8445e9",
+        "size_bytes": 2300
+      }
+    ],
+    "fresh_assets": [
+      {
+        "path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/README.md",
+        "sha256": "bbf60a447dda7baca80b92f5c7c06fe77ec83d913cda4ca2b62c1af1008e8d1b",
+        "size_bytes": 2698
+      },
+      {
+        "path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/benchmark_summary.json",
+        "sha256": "3bdde76fc17b5edce52153301b0a60718c75ecb32f2096fbf2c70c327ad2b59f",
+        "size_bytes": 109
+      },
+      {
+        "path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/benchmark_table.csv",
+        "sha256": "91d3083838768e11ec045cdbdcef65041c2f9897371f5b8c03710ef989bfe250",
+        "size_bytes": 455
+      },
+      {
+        "path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/benchmark_table.csv.gz",
+        "sha256": "bc90c210a7c836d97530e80e7e0858c794d40f0f15a8c7920e7e6f6cf184c854",
+        "size_bytes": 221
+      },
+      {
+        "path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/coupled-run.log",
+        "sha256": "b719f3a4ca80a4623a72d1f399a3dcf4e8bf1853c321c5b0202411fa76d43225",
+        "size_bytes": 298
+      },
+      {
+        "path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/coupled_laplace.json",
+        "sha256": "af808b474e277ffe95000cba263f3c895d98d3a238ebb033022b93b7e394b08d",
+        "size_bytes": 26137
+      },
+      {
+        "path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/environment.json",
+        "sha256": "49f8bf5c665184fbe3e30319dd35e7e5b3b32869e55fde85d2276506aa5cd028",
+        "size_bytes": 390
+      },
+      {
+        "path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/frozen-collector.py.txt",
+        "sha256": "61841afbb2abe3a94ce434ea3197230fedbeae82c4ebb227b7fabc33958f2ec6",
+        "size_bytes": 2677
+      },
+      {
+        "path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/frozen-result.json",
+        "sha256": "aef1e24e13b08860dbf3b90dbd90315c941f68eb9d2c05dcc8fa1dafb9a2dc0a",
+        "size_bytes": 16396
+      },
+      {
+        "path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/frozen-run.log",
+        "sha256": "fc053231000c16c2994fd5d14c71d04967c41350bd2b2743997c5a93a415e3c7",
+        "size_bytes": 451
+      },
+      {
+        "path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/full-driver-failure.log",
+        "sha256": "6c4c16b12051fd8a7a48459eb53ddc0982710448dc921a081059dd260e747cc4",
+        "size_bytes": 719
+      },
+      {
+        "path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/pressure-tensor-tests.log",
+        "sha256": "eae118133cf1a09e6739c80ccb8e4f2644038b8b66f001028cbf5e6e64b29105",
+        "size_bytes": 1803
+      },
+      {
+        "path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/pressure-tensor-tests.log.gz",
+        "sha256": "e3d2f81076524cea9b0f5bceaa04a413baa0af47f40bcfcb924a9e4c1cf096dc",
+        "size_bytes": 756
+      }
+    ],
+    "execution_commands": [
+      "python xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_xval.py",
+      "python <temporary frozen-collector.py> xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_xval.py <fresh-frozen-result.json>",
+      "python xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_coupled_arm.py",
+      "python -m pytest -q tests/test_pressure_tensor_equilibrium_xval.py"
+    ],
+    "full_driver_exit_code": 1,
+    "full_driver_result_written": false,
+    "reporting_error": "KeyError: 'laplace_rel_error_max'; no such threshold in the unchanged original preregistration. Expanded coupled scope not accepted or redefined.",
+    "frozen_collector_exit_code": 0,
+    "frozen_scope": {
+      "G1_closure_identity": true,
+      "G2_resolved_sigma_lt15pct": true,
+      "G2b_resolved_sigma_lt3pct_target": false,
+      "G3_order_parameter": true,
+      "G4_droplet_lt15pct_diagnostic": true,
+      "force_control_error_pct": -99.99997341703855,
+      "original_preregistered_G1_G2_G3_pass": true,
+      "underresolved_xi1_error_pct": -19.555970510752747,
+      "worst_droplet_sigma_error_pct": 6.76735913028531,
+      "worst_resolved_flat_sigma_error_pct": 6.089506891217726
+    },
+    "coupled_runner_exit_code": 0,
+    "coupled_scientific_verdict": "FAIL",
+    "coupled_primary_radii": 4,
+    "coupled_completed_radii": 1,
+    "coupled_nonfinite_radii": [
+      10.0,
+      12.0,
+      24.0
+    ],
+    "coupled_table_rows": 5,
+    "coupled_table_rows_passing": 2,
+    "coupled_worst_finite_laplace_pct": 2.044,
+    "coupled_worst_finite_sigma_pct": 6.529,
+    "targeted_solver_tests_passed": 12,
+    "archived_audit_comparison": {
+      "path": "development/audit/m18313/numbers_from_artifact.json",
+      "matched_rows": 13,
+      "max_absolute_sigma_difference": 5.551115123125783e-17,
+      "is_original_full_raw_result": false
+    },
+    "historical_original_result_missing": "artifacts/xval_pressure_tensor_equilibrium/results.json",
+    "scientific_acceptance": "not_evaluated: original frozen scope passed, coupled failed, expanded driver blocked; no overall pass",
+    "root_disposition": "retain xval until original raw evidence and compatibility are verified",
+    "raw_output_preservation": [
+      {
+        "readable_path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/benchmark_table.csv",
+        "raw_gzip_path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/benchmark_table.csv.gz",
+        "uncompressed_original_sha256": "ca92ca0e95452ac067afae9516044d3403a0a2c5cd0643d1ad241a597a601f90",
+        "uncompressed_size_bytes": 461,
+        "normalization": "CRLF to LF only"
+      },
+      {
+        "readable_path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/pressure-tensor-tests.log",
+        "raw_gzip_path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/pressure-tensor-tests.log.gz",
+        "uncompressed_original_sha256": "ee1fba97e80e0b43e7ab72793cb069a4f1fceb0fb30cdc1d275e4b8fd042ccdd",
+        "uncompressed_size_bytes": 1805,
+        "normalization": "strip trailing spaces/tabs per line only"
+      }
+    ]
+  },
+  "suboff_checkpoint": {
+    "unchanged_source_and_checkpoint_assets": [
+      {
+        "path": "models/suboff_v0.3.pt",
+        "git_mode": "100644",
+        "git_blob": "63a422f55f4b3de519b3be8ac72409a1bf01db63",
+        "sha256": "61292065f3878fcd6a98c4f7a73256c3e4542717646ae3f4027a6bda0f4c06d5",
+        "size_bytes": 15901363
+      },
+      {
+        "path": "src/tensorlbm/ai/suboff_utils.py",
+        "git_mode": "100644",
+        "git_blob": "18f9332e0a7b9e492896623df0655040568666d0",
+        "sha256": "0ceab9b56501450969c56c4bae58155d0beae1dfaae4618a46b87665570a2c30",
+        "size_bytes": 7746
+      },
+      {
+        "path": "src/tensorlbm/ai/suboff_inference.py",
+        "git_mode": "100644",
+        "git_blob": "b87e03d530fba5143fcfd863c7ac0d84ce8477ad",
+        "sha256": "d26016555585baf4e5555c9e423bb45b6fdfa998c48d29fe3275466af6848a39",
+        "size_bytes": 18926
+      },
+      {
+        "path": "src/tensorlbm/ai/suboff_platform_pipeline.py",
+        "git_mode": "100644",
+        "git_blob": "dead187ae28880c7a0af595816d3adec297470c7",
+        "sha256": "96d7878759292c9a5c6f76804d323600ff55fe94faf3fdb1594063bfc8904708",
+        "size_bytes": 14325
+      },
+      {
+        "path": "examples/suboff_v03_demo.py",
+        "git_mode": "100644",
+        "git_blob": "998da694a5d68650ad00e7d3abeda99a9bada5dd",
+        "sha256": "944f4db79bd160f96fb690f4aeb1af04855ec7da9133d17423dd6f0b33fc89cf",
+        "size_bytes": 2153
+      },
+      {
+        "path": "docs/PRETRAINED_MODELS.md",
+        "git_mode": "100644",
+        "git_blob": "3bfb1199abfe74863580b605c2fa9ec2e5df68c5",
+        "sha256": "d890f78daef8dc9cca7957d8bef7a85c5a3cdd43b5ea444261d9a3e36f793522",
+        "size_bytes": 2609
+      },
+      {
+        "path": "src/tensorlbm/ai/nn/__init__.py",
+        "git_mode": "100644",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0
+      },
+      {
+        "path": "src/tensorlbm/ai/nn/attention_module.py",
+        "git_mode": "100644",
+        "git_blob": "aa5d753d1290723eb18fd908b5b2c3d17a4b5f24",
+        "sha256": "a3446e53bf76a6f5c6c46a9f50f8ac81ebfc38b26077c643e47b2e16d637c03b",
+        "size_bytes": 26760
+      },
+      {
+        "path": "src/tensorlbm/ai/nn/decoder_module.py",
+        "git_mode": "100644",
+        "git_blob": "c42c1adf0c7316cc2b5eddf1733d80f3d2e0a2ff",
+        "sha256": "aa26b8d8639151953af25900c4e3eaa9d99a0645c3ef59ad1484a8c512e14bf8",
+        "size_bytes": 8745
+      },
+      {
+        "path": "src/tensorlbm/ai/nn/encoder_module.py",
+        "git_mode": "100644",
+        "git_blob": "a25d5971f2d9583a36f6f3deeef21cc8d11eac04",
+        "sha256": "6c723b0f48d8f63b0f1347a44d6f3c5caffadcad683887d02745434989454c73",
+        "size_bytes": 7561
+      }
+    ],
+    "fresh_assets": [
+      {
+        "path": "development/verification/suboff_checkpoint_contract/replays/2026-12-01-65a7b903/README.md",
+        "sha256": "ac404b65bf9f3ffa4a3cc9f9c14cff6d387b18383aae35622b59b626ad23c37a",
+        "size_bytes": 967
+      },
+      {
+        "path": "development/verification/suboff_checkpoint_contract/replays/2026-12-01-65a7b903/checkpoint-load.json",
+        "sha256": "a6e13cb7e26fa5d219bb96c0fa8e6ddd8671ee982ecd1c234fb94f289b7feaf1",
+        "size_bytes": 774
+      },
+      {
+        "path": "development/verification/suboff_checkpoint_contract/replays/2026-12-01-65a7b903/checkpoint-verify.py.txt",
+        "sha256": "1f5c6bbac78997a9504198159bd7c65ece88952f959756397b8a6aa5fdc56276",
+        "size_bytes": 1366
+      }
+    ],
+    "strict_load_receipt": "development/verification/suboff_checkpoint_contract/replays/2026-12-01-65a7b903/checkpoint-load.json",
+    "runtime_checkpoint_load": "pass",
+    "original_input_npy_channel_files_tracked": 0,
+    "actual_inference": "not_run_no_original_input",
+    "external_versioned_download": "not_verified",
+    "remaining_root_disposition": "Retain models/ and stable default/public URL; original-data inference and external retrieval not verified. The existing model-unit-input ledger remains unchanged."
+  },
+  "scientific_acceptance": "not_evaluated_overall",
+  "native_ci": "not_evaluated_by_x86_cpu_replay"
+}
