@@ -74,9 +74,12 @@ def main() -> int:
     for case in cases:
         print(f"[run] {case['case_id']}", flush=True)
         rec = R.run_case(case)
-        print(f"      err_u_max={rec['metrics']['rel_err_u_max_pct']:.4f}%  "
-              f"nu_eff/nu={rec['metrics']['nu_eff_over_nu']:.5f}  steps={rec['metrics']['steps']}"
-              f"  {rec['wall_clock_s']}s", flush=True)
+        print(
+            f"      err_u_max={rec['metrics']['rel_err_u_max_pct']:.4f}%  "
+            f"nu_eff/nu={rec['metrics']['nu_eff_over_nu']:.5f}  steps={rec['metrics']['steps']}"
+            f"  {rec['wall_clock_s']}s",
+            flush=True,
+        )
         rows.append(rec)
         (HERE / "results_shard_0.json").write_text(
             json.dumps({"shard": 0, "nshards": 1, "cases": rows}, indent=1)

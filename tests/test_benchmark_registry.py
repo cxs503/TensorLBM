@@ -983,13 +983,28 @@ class BenchmarkRegistryTests(unittest.TestCase):
             ledger["top_level_directories_before"], ledger["top_level_directories_after"]
         )
         self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+        placement = json.loads(
+            (
+                ROOT
+                / "docs/architecture/migrations/poiseuille-force-anchor-placement-2026-12-02.json"
+            ).read_text()
+        )
+        relocated = {entry["old_path"]: entry for entry in placement["entries"]}
+        (forcing_variant,) = by_id["xval:single_component_poiseuille_force_anchor"]["variants"]
+        registered_forcing = {path for field in fields for path in forcing_variant.get(field, [])}
         for asset in ledger["entries"]:
             self.assertEqual(asset["old_path"], asset["new_path"])
             self.assertTrue(asset["byte_identical"])
-            self.assertEqual(
-                hashlib.sha256((ROOT / asset["new_path"]).read_bytes()).hexdigest(),
-                asset["original_sha256"],
-            )
+            path = asset["new_path"]
+            expected = asset["original_sha256"]
+            if entry := relocated.pop(path, None):
+                self.assertEqual(entry["original_sha256"], expected)
+                self.assertEqual(entry["original_git_blob"], asset["original_git_blob"])
+                path = entry["new_path"]
+                expected = entry["sha256"]
+                self.assertIn(path, registered_forcing)
+            self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), expected)
+        self.assertFalse(relocated)
 
     def test_matrix_lookup_uses_exact_artifacts_and_preserves_verdict_scope(self):
         (ship,) = self.registry("--case", "matrix:ship_resistance_suboff")

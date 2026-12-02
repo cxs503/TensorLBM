@@ -23,7 +23,6 @@ import argparse
 import glob
 import json
 import math
-import os
 import sys
 import time
 from pathlib import Path
@@ -32,7 +31,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parents[1] / "src"))
+sys.path.insert(0, str(HERE.parents[2] / "src"))
 
 import poiseuille_kernels as K  # noqa: E402
 
@@ -53,7 +52,7 @@ def force_for(ny: int, tau: float, u_target: float) -> float:
 
 # arm -> (path, forcing, collision)
 ARMS = {
-    "AO_OS": ("oss", "oss", "bgk"),   # OSS anchor: OSS path + OSS forcing
+    "AO_OS": ("oss", "oss", "bgk"),  # OSS anchor: OSS path + OSS forcing
     "AO_RS": ("oss", "repo", "bgk"),  # crossed cell: OSS path + repo forcing
     "AR_RS": ("repo", "repo", "bgk"),  # repo baseline (its own convention)
     "AR_OS": ("repo", "oss", "bgk"),  # ported cell: repo path + OSS forcing
@@ -106,20 +105,37 @@ def run_case(case: dict) -> dict:
     t0 = time.time()
     if case["path"] == "oss":
         rec = K.simulate_oss(
-            case["ny"], case["tau"], case["force"], nx=NX_OSS,
-            steps=MAX_STEPS, tol=TOL, check_every=CHECK, forcing=case["forcing"],
+            case["ny"],
+            case["tau"],
+            case["force"],
+            nx=NX_OSS,
+            steps=MAX_STEPS,
+            tol=TOL,
+            check_every=CHECK,
+            forcing=case["forcing"],
         )
     else:
         rec = K.simulate_repo(
-            case["ny"], case["tau"], case["force"], nx=NX, nz=NZ,
-            collision=case["collision"], forcing=case["forcing"],
-            steps=MAX_STEPS, tol=TOL, check_every=CHECK,
+            case["ny"],
+            case["tau"],
+            case["force"],
+            nx=NX,
+            nz=NZ,
+            collision=case["collision"],
+            forcing=case["forcing"],
+            steps=MAX_STEPS,
+            tol=TOL,
+            check_every=CHECK,
         )
     met = K.evaluate(rec)
     out = dict(case)
     out.update({"metrics": met, "wall_clock_s": round(time.time() - t0, 2)})
-    out["profile"] = {"y": rec["y"], "u": rec["u_stored"], "u_phys": rec["u_phys"],
-                      "rho": rec["rho_profile"]}
+    out["profile"] = {
+        "y": rec["y"],
+        "u": rec["u_stored"],
+        "u_phys": rec["u_phys"],
+        "rho": rec["rho_profile"],
+    }
     return out
 
 
@@ -140,18 +156,31 @@ def analyse(results: list[dict]) -> dict:
         hits = [
             r["case_id"]
             for r in results
-            if r["arm"] == arm and r["ny"] == ny and abs(r["tau"] - tau) < 1e-12
+            if r["arm"] == arm
+            and r["ny"] == ny
+            and abs(r["tau"] - tau) < 1e-12
             and abs(r["u_target"] - ut) < 1e-15
         ]
         return hits[0] if hits else None
 
-    out: dict = {"arms": {}, "factorial": {}, "convergence": {}, "ma_scaling": {},
-                 "tau_sensitivity": {}, "pass_fail": {}}
+    out: dict = {
+        "arms": {},
+        "factorial": {},
+        "convergence": {},
+        "ma_scaling": {},
+        "tau_sensitivity": {},
+        "pass_fail": {},
+    }
 
     for r in results:
         out["arms"].setdefault(r["arm"], []).append(
-            {"case_id": r["case_id"], "ny": r["ny"], "tau": r["tau"],
-             "u_target": r["u_target"], **r["metrics"]}
+            {
+                "case_id": r["case_id"],
+                "ny": r["ny"],
+                "tau": r["tau"],
+                "u_target": r["u_target"],
+                **r["metrics"],
+            }
         )
 
     # --- factorial base case -------------------------------------------------
@@ -171,9 +200,7 @@ def analyse(results: list[dict]) -> dict:
         out["factorial"]["path_effect_oss_forcing_pct"] = diff_pct(ids["AO_OS"], ids["AR_OS"])
         out["factorial"]["path_effect_repo_forcing_pct"] = diff_pct(ids["AR_RS"], ids["AO_RS"])
         e = {a: err(ids[a]) for a in ("AO_OS", "AO_RS", "AR_RS", "AR_OS")}
-        out["factorial"]["interaction_pct"] = (
-            (e["AO_OS"] - e["AO_RS"]) - (e["AR_OS"] - e["AR_RS"])
-        )
+        out["factorial"]["interaction_pct"] = (e["AO_OS"] - e["AO_RS"]) - (e["AR_OS"] - e["AR_RS"])
 
     # --- grid convergence ----------------------------------------------------
     for arm in ("AO_OS", "AR_RS", "AR_OS"):
@@ -203,7 +230,8 @@ def analyse(results: list[dict]) -> dict:
     # --- Ma / force scaling of the forcing-convention difference -------------
     ma = {}
     for ut, arm_a, arm_b in (
-        (0.01, "AO_OS", "AO_RS"), (0.05, "AO_OS", "AO_RS"),
+        (0.01, "AO_OS", "AO_RS"),
+        (0.05, "AO_OS", "AO_RS"),
     ):
         a, b = cid(arm_a, ut=ut), cid(arm_b, ut=ut)
         if a and b:
@@ -243,8 +271,9 @@ def analyse(results: list[dict]) -> dict:
     if "AO_OS" in out["arms"]:
         bias = [r["stored_velocity_bias_pct"] for r in out["arms"]["AO_OS"]]
         pf["H4_stored_velocity_bias_lt_0.1pct"] = max(bias) < 0.1
-    cores = [out["factorial"].get(a, {}).get("rel_err_u_max_pct") for a in ARMS
-             if a in out["factorial"]]
+    cores = [
+        out["factorial"].get(a, {}).get("rel_err_u_max_pct") for a in ARMS if a in out["factorial"]
+    ]
     if cores:
         pf["all_arms_within_owner_15pct"] = max(cores) < 15.0
     out["decision"] = decide(pf)
@@ -260,14 +289,18 @@ def decide(pf: dict) -> dict:
     )
     if keep:
         verdict = "NO_PORT_REQUIRED"
-        reason = ("repo full-impulse convention stays inside the owner 15% band at every tau and "
-                  "the forcing-convention difference is < 1% of u_max and scales like Ma^2 "
-                  "(second order) -> document the OSS difference, keep the repo operator.")
+        reason = (
+            "repo full-impulse convention stays inside the owner 15% band at every tau and "
+            "the forcing-convention difference is < 1% of u_max and scales like Ma^2 "
+            "(second order) -> document the OSS difference, keep the repo operator."
+        )
     else:
         verdict = "PORT_OSS_CONVENTION"
-        reason = ("at least one predeclared keep-condition failed (see pass_fail); the OSS "
-                  "half-force convention is then recommended and the measured gain is in "
-                  "factorial/tau_sensitivity.")
+        reason = (
+            "at least one predeclared keep-condition failed (see pass_fail); the OSS "
+            "half-force convention is then recommended and the measured gain is in "
+            "factorial/tau_sensitivity."
+        )
     return {"verdict": verdict, "reason": reason, "pass_fail": pf}
 
 
@@ -292,13 +325,23 @@ def main() -> int:
             "schema": "xval-lbm-single-component-poiseuille-force-anchor-v1",
             "mission": 18372,
             "oss": "ProjectPhysX/FluidX3D master: kernel.cpp:1124-1135,1589-1648,1640-1648,"
-                   "1036-1059,1360-1373; lbm.cpp:207-210 (update_force_field); defines.hpp:19,80",
+            "1036-1059,1360-1373; lbm.cpp:207-210 (update_force_field); defines.hpp:19,80",
             "reference": "closed-form plane Poiseuille at lattice nodes (analytic_profile)",
             "cases": rows,
         }
         payload["analysis"] = analyse(rows)
-        (HERE / "results.json").write_text(json.dumps(payload, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
-        print(json.dumps(payload["analysis"], indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))[:4000])
+        (HERE / "results.json").write_text(
+            json.dumps(
+                payload, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)
+            )
+        )
+        print(
+            json.dumps(
+                payload["analysis"],
+                indent=1,
+                default=lambda o: o.item() if hasattr(o, "item") else str(o),
+            )[:4000]
+        )
         return 0
 
     if args.figures:
@@ -317,8 +360,11 @@ def main() -> int:
     for case in cases:
         print(f"[run] {case['case_id']}", flush=True)
         rec = run_case(case)
-        print(f"      err_u_max={rec['metrics']['rel_err_u_max_pct']:.4f}%  "
-              f"steps={rec['metrics']['steps']}  {rec['wall_clock_s']}s", flush=True)
+        print(
+            f"      err_u_max={rec['metrics']['rel_err_u_max_pct']:.4f}%  "
+            f"steps={rec['metrics']['steps']}  {rec['wall_clock_s']}s",
+            flush=True,
+        )
         out.append(rec)
         (HERE / f"results_shard_{args.shard}.json").write_text(
             json.dumps({"shard": args.shard, "nshards": args.nshards, "cases": out}, indent=1)

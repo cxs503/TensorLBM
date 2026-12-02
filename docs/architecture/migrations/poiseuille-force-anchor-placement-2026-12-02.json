@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "base_main": "6ffe3fd561bcc516c6b0d4655cbb09ac715748bd",
+  "base_main_tree": "8cedc0f6bb066ebbef98b3939315db9145d0c574",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_xval_paths": {
+    "original": 333,
+    "candidate": 323
+  },
+  "case_id": "xval:single_component_poiseuille_force_anchor",
+  "entries": [
+    {
+      "old_path": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/figures_b64.json",
+      "original_git_blob": "f2e16618466adf6d3ce8c897713c4e82cfedd307",
+      "original_sha256": "1aa9d8b8aba617100191a4b204e04a0af46d0ffb683ca08050dafe98ec71d73c",
+      "original_size_bytes": 319018,
+      "new_path": "benchmarks/cross_validation/single_component_poiseuille_force_anchor/figures_b64.json",
+      "sha256": "1aa9d8b8aba617100191a4b204e04a0af46d0ffb683ca08050dafe98ec71d73c",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/make_figures.py",
+      "original_git_blob": "bd5527246e95d93169b41e3c8e2e02fb508bd83a",
+      "original_sha256": "c0199b8171756c2bb9246150c6a490ec5e5cade9a14b0d74e4a7a40ae812b0b3",
+      "original_size_bytes": 6207,
+      "new_path": "benchmarks/cross_validation/single_component_poiseuille_force_anchor/make_figures.py",
+      "sha256": "8f6358c34eed4bbe3adc1b46e2d4d839ff6b27fab211d9d5189de606e15631a8",
+      "byte_identical": false,
+      "normalized_ast_equal": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/poiseuille_kernels.py",
+      "original_git_blob": "0da510be86734ec20519e30959ecbce5f1822e78",
+      "original_sha256": "28972899e61d47afdc5c27328c662c83e3403838060fc19f62bd772ef083374e",
+      "original_size_bytes": 12738,
+      "new_path": "benchmarks/cross_validation/single_component_poiseuille_force_anchor/poiseuille_kernels.py",
+      "sha256": "6d64f2ce23f75c163d4fdfe32ef31ade9eee992f5a40b97456180422a9895c2d",
+      "byte_identical": false,
+      "normalized_ast_equal": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/predeclared.json",
+      "original_git_blob": "7a7139df74fce1a976ecf77b91d4a6153744b8b1",
+      "original_sha256": "a6f8eec12eebe1f7c5f41b75059f1589640761eafc4b2c6d0108b25b826732b9",
+      "original_size_bytes": 10999,
+      "new_path": "benchmarks/cross_validation/single_component_poiseuille_force_anchor/predeclared.json",
+      "sha256": "a6f8eec12eebe1f7c5f41b75059f1589640761eafc4b2c6d0108b25b826732b9",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/results.json",
+      "original_git_blob": "9f730a1f153a4e6fa4cf1fc2bd5e9316516dce77",
+      "original_sha256": "0e852959c82444f4b04d21db071f1f97f9f83220e4a2fe2211932293b7b48c7d",
+      "original_size_bytes": 41994,
+      "new_path": "benchmarks/cross_validation/single_component_poiseuille_force_anchor/results.json",
+      "sha256": "0e852959c82444f4b04d21db071f1f97f9f83220e4a2fe2211932293b7b48c7d",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/results_shard_0.json",
+      "original_git_blob": "7317ad39c20f585db5f4234d1dab8d8a61d0cc4b",
+      "original_sha256": "0f4dd1a2b7fea7c299662d7287cb6d2dd0924f26bd56be0f5605387b00e8bdfb",
+      "original_size_bytes": 89783,
+      "new_path": "benchmarks/cross_validation/single_component_poiseuille_force_anchor/results_shard_0.json",
+      "sha256": "0f4dd1a2b7fea7c299662d7287cb6d2dd0924f26bd56be0f5605387b00e8bdfb",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/results_shard_1.json",
+      "original_git_blob": "228c27f9e388beac601aed2fc893a7ba3470e7ac",
+      "original_sha256": "10a4b8202c481c86bedfd57e72718a767b9470157df95cabb4c595f70c65321e",
+      "original_size_bytes": 6768,
+      "new_path": "benchmarks/cross_validation/single_component_poiseuille_force_anchor/results_shard_1.json",
+      "sha256": "10a4b8202c481c86bedfd57e72718a767b9470157df95cabb4c595f70c65321e",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/results_shard_2.json",
+      "original_git_blob": "583c288777ab3bb698b498659cc5fdf47a569b6f",
+      "original_sha256": "ccf0c1f5b22b584f1a22e7cf455702bf8b489456b7e7cb00bb5d0b5c3b478ac7",
+      "original_size_bytes": 7399,
+      "new_path": "benchmarks/cross_validation/single_component_poiseuille_force_anchor/results_shard_2.json",
+      "sha256": "ccf0c1f5b22b584f1a22e7cf455702bf8b489456b7e7cb00bb5d0b5c3b478ac7",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/run_reduced.py",
+      "original_git_blob": "fcd9ee3eecd29a0a5e10bb529a5d0fa8630f6560",
+      "original_sha256": "f0305a5fdceb7925d60e6b22d0289dddb672d3aa14a66cc2654f05a446f8af12",
+      "original_size_bytes": 3132,
+      "new_path": "benchmarks/cross_validation/single_component_poiseuille_force_anchor/run_reduced.py",
+      "sha256": "73df4a5e6af5771175f4ae2d219c86efbfe36f9abf651abd82e56837bb6573a6",
+      "byte_identical": false,
+      "normalized_ast_equal": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/run_xval.py",
+      "original_git_blob": "8f215f446ae49cd41abe067d58af999b96fde2f9",
+      "original_sha256": "13e38e1a7c09dc9d2390de6b420f216970b381500a63ba882fa167aa6fb35705",
+      "original_size_bytes": 13540,
+      "new_path": "benchmarks/cross_validation/single_component_poiseuille_force_anchor/run_xval.py",
+      "sha256": "b96e3deb81d1fbfffe5a8d153525ac67c323b1a0a3701b2beed61abaeed113db",
+      "byte_identical": false,
+      "normalized_ast_equal": true
+    }
+  ],
+  "published_paths_retained": [
+    {
+      "old_path": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/CITATIONS.md",
+      "original_git_blob": "c11f461d7985d87009d6550c23e6c234e4a52314",
+      "original_sha256": "52a405160e7512ccb13a7aa22417c3a32262f01fea57718e2d249f7bce4c9f03",
+      "original_size_bytes": 2064,
+      "new_path": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/CITATIONS.md",
+      "reason": "Published URL",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/REPORT.md",
+      "original_git_blob": "8e5608f888ee21e9f01fb801db01895051837ef9",
+      "original_sha256": "5637661b7e841bc64450ff5902908bdf96322566b4e5adc81eb7d4dd7cc02915",
+      "original_size_bytes": 10893,
+      "new_path": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/REPORT.md",
+      "reason": "Published URL",
+      "byte_identical": true
+    }
+  ],
+  "dependencies": {
+    "runtime": [
+      "Python 3.12",
+      "NumPy",
+      "Matplotlib for offline figures",
+      "canonical src/tensorlbm/channel_kernel_numpy.py"
+    ],
+    "source_path_change": "Driver finds the same src directory one level higher from the benchmark location. Python files are formatted for the benchmark lint gate. The driver also drops an unused standard-library import."
+  },
+  "compatibility": {
+    "recorded_before_after": {
+      "help": "8ff4dc62a9458a402463dc7e2bf63b93672d68e55df48e37d5a41f8b881b704f",
+      "reduced_count": 24,
+      "reduced": "904fcc0799204b4bf8e1aef6835182dd9a7a74031e7f4ac93c0f779db7eacab2",
+      "offline_merge_sha256": "3be74c6e76685cae1023c357ec55b9142e996c8686f14ce48b70a46962b018b1",
+      "offline_figures": {
+        "fig4_shape_invariant.png": "98120691fb6014de9430c33528491d8077564e24a1e4d4e6a3958a53d93942c1",
+        "fig3_sensitivity.png": "6d02de8655fe760f2c80f2eb095d806c14a6d960bb56f46a043c0eb8325e15e5",
+        "fig2_convergence.png": "d2c1929b057a9b40cf11db7daf0e3aef780cce15128fa9073a5d1773f106624a",
+        "fig1_profile_base.png": "8e6eb1ff7e075413710d5fa2867d8d70c5ac54055a635d8bbc3c93af0a071094",
+        "figures_b64.json": "1aa9d8b8aba617100191a4b204e04a0af46d0ffb683ca08050dafe98ec71d73c"
+      }
+    },
+    "identical": true,
+    "archive_outputs_untouched": true,
+    "active_test": "tests/test_xval_poiseuille_force_anchor.py",
+    "published_report_and_citations_unchanged": true,
+    "original_cli_paths_available_at_base_commit": true
+  },
+  "scientific_acceptance": "not_evaluated"
+}

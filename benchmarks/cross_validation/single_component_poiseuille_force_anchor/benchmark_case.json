@@ -1,5 +1,5 @@
 {
-  "scope": "Historical FluidX3D single-component forcing-convention comparison, not the general Poiseuille tutorial or the layered two-phase campaign. Recorded all-arms error band and failed stored-velocity-bias gate are distinct; the existing canonical-source profile regression blocks directory retirement.",
+  "scope": "Historical FluidX3D single-component forcing-convention comparison. Its all-arms error band and failed stored-velocity-bias gate are distinct. The historical report and citations remain at their published paths.",
   "criteria": {
     "historical_preregistered_thresholds": {
       "owner_acceptance_pct": 15.0,
@@ -31,15 +31,16 @@
     "current_acceptance": "not_evaluated"
   },
   "source": [
-    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/run_xval.py",
-    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/run_reduced.py",
-    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/poiseuille_kernels.py",
-    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/make_figures.py"
+    "benchmarks/cross_validation/single_component_poiseuille_force_anchor/run_xval.py",
+    "benchmarks/cross_validation/single_component_poiseuille_force_anchor/run_reduced.py",
+    "benchmarks/cross_validation/single_component_poiseuille_force_anchor/poiseuille_kernels.py",
+    "benchmarks/cross_validation/single_component_poiseuille_force_anchor/make_figures.py"
   ],
   "config": [
-    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/predeclared.json"
+    "benchmarks/cross_validation/single_component_poiseuille_force_anchor/predeclared.json"
   ],
   "documentation": [
+    "benchmarks/cross_validation/single_component_poiseuille_force_anchor/README.md",
     "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/REPORT.md",
     "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/CITATIONS.md"
   ],
@@ -58,13 +59,14 @@
     }
   ],
   "results": [
-    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/results.json",
-    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/results_shard_0.json",
-    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/results_shard_1.json",
-    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/results_shard_2.json"
+    "benchmarks/cross_validation/single_component_poiseuille_force_anchor/results.json",
+    "benchmarks/cross_validation/single_component_poiseuille_force_anchor/results_shard_0.json",
+    "benchmarks/cross_validation/single_component_poiseuille_force_anchor/results_shard_1.json",
+    "benchmarks/cross_validation/single_component_poiseuille_force_anchor/results_shard_2.json"
   ],
   "evidence": [
-    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/figures_b64.json",
-    "docs/architecture/migrations/legacy-xval-evidence-index-2026-11-28.json"
+    "benchmarks/cross_validation/single_component_poiseuille_force_anchor/figures_b64.json",
+    "docs/architecture/migrations/legacy-xval-evidence-index-2026-11-28.json",
+    "docs/architecture/migrations/poiseuille-force-anchor-placement-2026-12-02.json"
   ]
 }
