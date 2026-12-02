@@ -25,7 +25,7 @@ reported relative L2 error from ~17 % to 24.9 %.  On the lattice the same
 derivation is kept, only with the *discrete* eigenvalue
 ``sum_d 2 (1 - cos k_d)`` (``= 6 (1 - cos k)`` here), which differs from
 ``3 k^2`` by ``k^2/12`` (0.08 % at n=64, 0.32 % at n=32) -- see
-:meth:`TGV.laplacian_eigenvalue`.
+:attr:`TGV.laplacian_eigenvalue`.
 
 Regime of validity
 ------------------
@@ -119,29 +119,47 @@ class TGV:
         """U0 / (nu k): how far the run is into the nonlinear (reference-invalid) regime."""
         return self.u0 / (self.nu * self.k)
 
-    def laplacian_eigenvalue(self, discrete: bool = True) -> float:
-        """|lap| eigenvalue of the single mode, in lattice units (positive).
+    @property
+    def laplacian_eigenvalue(self) -> float:
+        """Signed continuum eigenvalue of the mode: ``lap(u) = -3 k^2 u``.
 
-        ``discrete`` gives ``sum_d 2 (1 - cos k_d) = 6 (1 - cos k)``, the exact
-        eigenvalue of the second-order lattice Laplacian on a mode with wave
-        number ``k`` in each of the three axes; its continuum limit is ``3 k^2``.
+        Three axes each carry a ``-k^2`` factor (the round-1 bug was using the
+        z-invariant 2D value ``-2 k^2``); the discrete lattice symbol is
+        :attr:`discrete_laplacian_eigenvalue`.
         """
-        if discrete:
-            return 6.0 * (1.0 - math.cos(self.k))
-        return 3.0 * self.k**2
+        return -3.0 * self.k**2
+
+    @property
+    def discrete_laplacian_eigenvalue(self) -> float:
+        """Exact positive eigenvalue of the second-order lattice Laplacian.
+
+        ``sum_d 4 sin^2(k_d/2) = 6 (1 - cos k)`` for a mode with wave number
+        ``k`` on each of the three axes; continuum limit ``3 k^2``.
+        """
+        return 6.0 * (1.0 - math.cos(self.k))
 
     @property
     def viscous_rate(self) -> float:
-        """Exponent of the velocity-amplitude decay, ``nu * |lap eigenvalue|``."""
-        return self.nu * self.laplacian_eigenvalue()
+        """Discrete-symbol decay rate ``nu * 6 (1 - cos k)`` (audit quantity)."""
+        return self.nu * self.discrete_laplacian_eigenvalue
+
+    @property
+    def decay_rate(self) -> float:
+        """Reference-solution rate ``3 nu k^2`` (continuum, three axes)."""
+        return 3.0 * self.nu * self.k**2
+
+    @property
+    def decay_rate_2d(self) -> float:
+        """Z-invariant 2D rate ``2 nu k^2``; kept named for audit only, never the default."""
+        return 2.0 * self.nu * self.k**2
 
     def decay(self, t: float) -> float:
         """Velocity-amplitude factor of the Stokes solution (``e^{-3 nu k^2 t}``)."""
-        return math.exp(-self.viscous_rate * t)
+        return math.exp(-self.decay_rate * t)
 
     def energy_decay(self, t: float) -> float:
         """Kinetic-energy factor of the Stokes solution (square of :meth:`decay`)."""
-        return math.exp(-2.0 * self.viscous_rate * t)
+        return math.exp(-2.0 * self.decay_rate * t)
 
     def _axes(self) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         base = torch.arange(self.n, dtype=self.dtype) * (2.0 * math.pi / self.n)
@@ -197,10 +215,10 @@ def tgv_error(
         "u_norm": u_norm,
         "u_norm_initial": u0_norm,
         "fitted_decay_rate": fitted_rate,
-        "analytic_decay_rate": case.viscous_rate,
+        "analytic_decay_rate": case.decay_rate,
         "decay_rate_rel_error": (
-            (fitted_rate - case.viscous_rate) / case.viscous_rate
-            if case.viscous_rate > 0
+            (fitted_rate - case.decay_rate) / case.decay_rate
+            if case.decay_rate > 0
             else float("nan")
         ),
         "rho_min": float(rho.min()),
