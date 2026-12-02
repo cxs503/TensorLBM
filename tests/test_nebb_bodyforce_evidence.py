@@ -10,9 +10,12 @@ the repo's ``*.py`` files.  A list of dicts therefore resolves to nothing and
 silently downgrades an otherwise complete deliverable to L1.  These tests pin
 the *schema* and the *numbers*, so the bundle cannot rot silently:
 
-* every judge-facing key contains plain path strings. Current files resolve in
-  the checkout and the two missing historical transient paths retain their
-  recorded hashes beside the dated replay;
+* every judge-facing key contains plain path strings, and **every declared
+  path resolves inside the checkout** -- m29164: the transient (start-up)
+  campaign used to be written to the git-ignored ``artifacts/...`` tree, so
+  the judge resolved it to "missing" and downgraded the whole bundle to L1;
+  the campaign now writes into the tracked ``xval/<NODE>/artifacts/startup``
+  tree and the dated replay keeps the record of the pre-move location;
 * implementation files are non-placeholder (>=40 code lines, no TODO /
   NotImplementedError / bare ``pass`` bodies);
 * every integration caller's symbol really occurs in its declared file;
@@ -67,24 +70,35 @@ def replay():
 
 
 def test_judge_keys_are_plain_paths_that_exist(ev, replay):
-    """Resolve current files and verify the dated replay of missing historical assets."""
+    """Every judge-facing path must resolve inside the checkout.
+
+    The judge (``files_exist``) requires *all* declared paths to exist, so a
+    single path that only ever lived in a git-ignored working directory drags
+    the whole bundle down to L1 (m29164: the transient campaign artifacts).
+    """
     original = replay["historical_raw_artifacts_absent_from_main"]
     assert original.keys() == {
         "artifacts/xval_nebb_startup/results.json",
         "artifacts/xval_nebb_startup/figures.json",
     }
-    assert original.keys() <= set(ev["run_artifacts"])
+    # the transient campaign now lives in the tracked tree
+    startup = f"xval/{NODE}/artifacts/startup"
+    assert f"{startup}/results.json" in ev["run_artifacts"]
+    assert f"{startup}/figures.json" in ev["run_artifacts"]
     recorded = {item["path"]: item for item in ev["run_artifacts_detail"]}
     for key in ("impl_files", "entry", "run_artifacts", "external_anchor"):
         for entry in as_paths(ev[key]):
             assert isinstance(entry, str), f"{key} entry is {type(entry).__name__}, not str"
             assert "\n" not in entry
-            if key == "run_artifacts" and entry in original:
-                assert original[entry]["sha256"] == recorded[entry]["sha256"]
-                assert original[entry]["bytes"] == recorded[entry]["bytes"]
-            else:
-                assert (REPO / entry).is_file(), f"{key} path missing: {entry}"
+            assert (REPO / entry).is_file(), f"{key} path missing: {entry}"
+    # the detail block must carry the size/sha256 of every declared artifact
+    for entry in as_paths(ev["run_artifacts"]):
+        row = recorded[entry]
+        assert row["exists"] is True, entry
+        assert row["bytes"] > 0, entry
+        assert row["sha256"], entry
 
+    # the dated replay of the pre-move (git-ignored) artifacts stays intact
     assert replay["replay_sha256"].keys() == {"results.json", "figures.json"}
     for name, digest in replay["replay_sha256"].items():
         assert hashlib.sha256((REPLAY_DIR / name).read_bytes()).hexdigest() == digest
@@ -187,13 +201,15 @@ def test_transient_rows_recompute_from_series(ev):
     ``ref`` is rebuilt here from ``plane_poiseuille_startup`` at the stored
     sample times, and ``decay_rate_theory`` from ``pi^2 nu / H^2``; the LBM arm
     itself is not re-integrated (that is the ``--no-rerun``-off path of the
-    builder) so the test stays fast.
+    builder) so the test stays fast.  The campaign rows come from the tracked
+    ``xval/<NODE>/artifacts/startup/results.json`` (m29164), i.e. from the
+    same artifact the judge resolves.
     """
     sys.path.insert(0, str(REPO / "src"))
     sys.path.insert(0, str(REPO / "benchmarks" / "xval"))
     import nebb_bodyforce_evidence as evd  # noqa: E402
 
-    startup = json.loads((REPLAY_DIR / "results.json").read_text())
+    startup = json.loads((ARTIFACTS / "startup" / "results.json").read_text())
 
     rows, ok = evd.recompute_transient(startup, rerun=False)
     assert ok, "stored transient numbers do not match the recomputed series"
