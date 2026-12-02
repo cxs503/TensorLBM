@@ -117,6 +117,12 @@ clean:
 	rm -rf .pytest_cache .mypy_cache .ruff_cache build dist *.egg-info
 	rm -rf artifacts/architecture artifacts/ci coverage.xml htmlcov
 
+# anchor XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS: machine-asserted cross-validation
+# gate (real solver runs vs analytic/experimental anchors, fail-closed on NaN,
+# writes results.json/kpi.csv/provenance.json + figures; exit 0 iff all pass)
+xval-gate:
+	PYTHONPATH=src $(PYTHON) xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py --cases fast
+
 # anchor XVAL-LBM-ORACLE-MINIMAL-D2Q9-FS: Körner free-surface dam break vs Martin & Moyce 1952
 xval-oracle-d2q9:
 	PYTHONPATH=src $(PYTHON) benchmarks/xval_oracle_minimal_d2q9_fs/run.py
