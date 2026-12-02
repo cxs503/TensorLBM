@@ -1,10 +1,14 @@
 {
-  "scope": "Historical standalone linear-growth-rate scan, distinct from the later case-pool linear/nonlinear campaign and pending SCMP/VOF variants. The recorded verdict is FAIL; this index does not establish current acceptance.",
+  "scope": "Two standalone Rayleigh-Taylor linear-growth records, distinct from the case-pool linear/nonlinear campaign and pending SCMP/VOF variants. The pre-m29470 record and the later m29470 refresh both retain their machine FAIL outcome. Current acceptance is not evaluated.",
   "criteria": {
-    "source": "benchmarks/rayleigh_taylor/result.json",
+    "source": "benchmarks/rayleigh_taylor/evidence/pre_m29470/result.json",
     "growth_rate_rel_error_le_pct": 3.0,
     "observed_order_ge": 1.5,
-    "historical_outcome": "FAIL; both gates false. Non-finite convergence values retained as archived."
+    "historical_outcome": "FAIL; both gates false. Non-finite convergence values retained as archived.",
+    "m29470_refresh": {
+      "source": "benchmarks/rayleigh_taylor/result.json",
+      "historical_outcome": "FAIL in the machine result; report's separate 15% check has two of three wavelengths within that threshold."
+    }
   },
   "source": [
     "benchmarks/rayleigh_taylor/growth_rate.py",
@@ -12,12 +16,19 @@
   ],
   "config": [],
   "documentation": [
-    "benchmarks/rayleigh_taylor/README.md"
+    "benchmarks/rayleigh_taylor/README.md",
+    "benchmarks/rayleigh_taylor/evidence/pre_m29470/README.md",
+    "docs/m29470/report.md"
   ],
   "reference_files": [
     "benchmarks/rayleigh_taylor/README.md"
   ],
   "results": [
+    "benchmarks/rayleigh_taylor/evidence/pre_m29470/result.json",
     "benchmarks/rayleigh_taylor/result.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/concurrent-rayleigh-taylor-poiseuille-evidence-2026-12-03.json",
+    "development/archived/mission_workspaces/m29470/source_snapshot/rayleigh_taylor.py.bak"
   ]
 }

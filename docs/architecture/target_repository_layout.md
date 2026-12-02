@@ -38,6 +38,8 @@ integrity verified before retiring a tracked copy.
 
 The [standalone evidence ledger](migrations/standalone-benchmark-evidence-index-2026-11-28.json) indexes three previously unregistered historical campaigns and the earlier rounds of the existing Taylor–Green case-pool entry. It retains the original result paths and fingerprints, including failed gates and rejected audits; no directory is retired or new scientific acceptance asserted.
 
+The [concurrent Rayleigh–Taylor and Poiseuille migration ledger](migrations/concurrent-rayleigh-taylor-poiseuille-evidence-2026-12-03.json) records the archived source backup and audit verdict, plus both standalone Rayleigh–Taylor result generations and their published paths.
+
 The [thermal loose-evidence ledger](migrations/thermal-evidence-loose-file-retirement-2026-11-29.json) places all eight loose verified-directory JSON records into two case-owned evidence groups, preserving their individual original source revisions and byte-identical results. Current scientific acceptance is not evaluated.
 
 The [thermal root-evidence extension](migrations/thermal-root-evidence-extension-2026-11-29.json) places all 19 additional loose thermal result files and their single plate runner with case owners. Original result bytes and separate historical revisions are retained; the added format regression is repaired with equal ASTs. The registry does not promote historical results to current acceptance.
