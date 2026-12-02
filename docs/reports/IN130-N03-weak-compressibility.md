@@ -137,6 +137,6 @@ LBM 用 `p = ρ c_s²`（`c_s = 1/√3`）代替压力泊松方程，因此它�
 | 圆柱 Ma=0.01 @Re=100（固定分辨率） | n/a | 可解 | — | 否 —— 需 D∝1/Ma 的分辨率或预条件（未实现） | NOT_SUPPORTED（诚实登记） |
 | 总 δρ/ρ₀（滤波器后，逐字口径） | 1.68e-04 | ≤1e-5 | — | 否 —— 承载物理压力场，见 3.4 | FAIL（条件性缺口，诚实登记） |
 
-**审计链**：全部数字来自 `artifacts/IN130-N03/verification.json`，其 `provenance.raw_files` 给出每个分片 JSON 的 sha256；生成命令 `scripts/run_weak_compressibility_campaign.py --task all` → `scripts/plot_weak_compressibility.py` → 本报告。
+**审计链**：全部数字来自 `artifacts/IN130-N03/verification.json`，其 `provenance.raw_files` 给出每个分片 JSON 的 sha256；生成命令 `scripts/run_weak_compressibility_campaign.py --task all` → `development/verification/in130-n03-weak-compressibility/plot_weak_compressibility.py` → 本报告。
 
 *生成时间：2026-11-10T01:19:59*

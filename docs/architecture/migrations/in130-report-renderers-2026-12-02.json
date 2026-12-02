@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "base_main": "c7b009cae5450b8b20cf79227d8ff0d4e6310a10",
+  "base_main_tree": "8005bfe47b11c0b4c8099128b84b7fd01a50f442",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked": {
+    "before": 475,
+    "candidate": 473
+  },
+  "entries": [
+    {
+      "old_path": "scripts/plot_weak_compressibility.py",
+      "new_path": "development/verification/in130-n03-weak-compressibility/plot_weak_compressibility.py",
+      "original_git_blob": "8aa255edd257c64388e6c420fd49882ce8521f93",
+      "original_sha256": "7cbbe13ef88253c779f7d23edc050f3ac2878ce0ecc518c5f61cd4b3009f2e30",
+      "candidate_sha256": "7cbbe13ef88253c779f7d23edc050f3ac2878ce0ecc518c5f61cd4b3009f2e30",
+      "size_bytes": 12297,
+      "byte_identical": true,
+      "normalized_ast_equal": true,
+      "matching_help_sha256": "aef8c8dfe5faf545893b971f53cbd4737bec10adf7e05506ac92b5c2487cb5dd"
+    },
+    {
+      "old_path": "scripts/build_weak_compressibility_report.py",
+      "new_path": "development/verification/in130-n03-weak-compressibility/build_weak_compressibility_report.py",
+      "original_git_blob": "97ec94f1003ed2d06f7edae484016d1848ab1b9f",
+      "original_sha256": "4acd2ffa3dff54ec48d38069afb86a27bdace2b3a3d8fd7eb323d9a771de6ed6",
+      "candidate_sha256": "8211cfdc736e1ae9373086a5636703a36c2627984d5728f9a0e37783b3c0b239",
+      "size_bytes": 28830,
+      "byte_identical": false,
+      "normalized_ast_equal": true,
+      "matching_help_sha256": "0e18ccb8e59dbed08d57cedcc844723437a1a8d069f1f4a11447e11486f6b71d"
+    }
+  ],
+  "published_report": {
+    "old_path": "docs/reports/IN130-N03-weak-compressibility.md",
+    "new_path": "docs/reports/IN130-N03-weak-compressibility.md",
+    "original_git_blob": "112a2a3ac8318c1e6acc5f7b957c33c2653a83aa",
+    "original_sha256": "2da6b318e4a37dae2a62d318ae9707299aa6a3c5e25eddf8fa33a7ec156b352a",
+    "candidate_sha256": "0d7bf963b5cbc7ffe9b52a73cec5d1bbb02c5703fee0675670b535a4fc16edff",
+    "size_bytes": 14219,
+    "byte_identical": false,
+    "changes": "Renderer command path only."
+  },
+  "historical_local_launcher": {
+    "old_path": "scripts/run_weak_compressibility_local.sh",
+    "new_path": "scripts/run_weak_compressibility_local.sh",
+    "original_git_blob": "8bd38ba1aae42d0d8bf5c266f3ef21ff37173cab",
+    "original_sha256": "77a40143d3521973ad590d57da4fe6197ac993006933769f4aa9c08ab7af02e2",
+    "candidate_sha256": "96d835b3260830ec7889f3133c07f23def5542491ff40e202bffc24331c1a5e3",
+    "size_bytes": 1984,
+    "byte_identical": false,
+    "changes": "Two renderer command paths only. bash -n passed."
+  },
+  "dependencies": {
+    "runtime": [
+      "Python",
+      "NumPy (figure renderer)",
+      "Matplotlib (figure renderer)"
+    ],
+    "original_inputs": [
+      "artifacts/IN130-N03/verification.json",
+      "artifacts/IN130-N03/raw/"
+    ],
+    "original_inputs_found_in_tracked_tree": false,
+    "producer": "scripts/run_weak_compressibility_campaign.py",
+    "compatibility": "Preserved CLI options and artifact defaults. The old renderer paths remain available in the recorded base Git commit. The tracked local launcher, published report and generated audit-chain text point to the new paths.",
+    "retained_for_full_replay": [
+      "scripts/run_weak_compressibility_local.sh",
+      "scripts/run_weak_compressibility_fixed_re.sh",
+      "scripts/run_weak_compressibility_campaign.py"
+    ]
+  },
+  "checks": {
+    "matching_help": 2,
+    "matching_missing_verification_json_error": true,
+    "preserved_report_except_renderer_path": true,
+    "preserved_launcher_except_renderer_paths": true
+  },
+  "historical_replay": "blocked_original_raw_artifacts_absent",
+  "scientific_acceptance": "not_evaluated"
+}

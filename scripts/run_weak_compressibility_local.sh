@@ -33,9 +33,9 @@ echo "cyl_high done" >> "$LOG/status.log"
 
 $C --task aggregate --out "$OUT" > "$LOG/aggregate.log" 2>&1
 echo "aggregate rc=$?" >> "$LOG/status.log"
-python scripts/plot_weak_compressibility.py --artifacts "$OUT" > "$LOG/plots.log" 2>&1
+python development/verification/in130-n03-weak-compressibility/plot_weak_compressibility.py --artifacts "$OUT" > "$LOG/plots.log" 2>&1
 echo "plots done" >> "$LOG/status.log"
-python scripts/build_weak_compressibility_report.py --artifacts "$OUT" \
+python development/verification/in130-n03-weak-compressibility/build_weak_compressibility_report.py --artifacts "$OUT" \
     --docs-out docs/reports/IN130-N03-weak-compressibility.md \
     --payload-out artifacts/IN130-N03/report_payload.json > "$LOG/report.log" 2>&1
 echo "report done" >> "$LOG/status.log"
