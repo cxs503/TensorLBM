@@ -308,15 +308,13 @@ def poiseuille_exact(
 ) -> tuple[np.ndarray, np.ndarray]:
     """Analytic plane-Poiseuille profile of the discrete channel.
 
-    Returns ``(y_centre, u(y))`` on the fluid cell centres, with the effective
-    wall at ``y_w = wall_origin`` and the free surface condition
-    ``u = 0`` at both walls.
+    Returns ``(y_centre, u(y))`` on the fluid cell centres. The no-slip
+    planes are at ``wall_origin`` and ``(ny - 1) - wall_origin``.
     """
-    height = ny - 2
     y = np.arange(1, ny - 1, dtype=float)
-    s = y - wall_origin
-    upper = (height + 1.0) - wall_origin
-    u = body_force / (2.0 * nu) * s * (upper - s)
+    lower = wall_origin
+    upper = (ny - 1) - wall_origin
+    u = body_force / (2.0 * nu) * (y - lower) * (upper - y)
     return y, u
 
 

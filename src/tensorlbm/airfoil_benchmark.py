@@ -59,6 +59,8 @@ from typing import Optional
 import torch
 import numpy as np
 
+from ._airfoil_benchmark_legacy import AirfoilConfig, reference_cl_cd, run_airfoil_benchmark
+
 # ---------------------------------------------------------------------------
 # Reference data
 # ---------------------------------------------------------------------------
@@ -614,6 +616,9 @@ def generate_results_json(results: list[dict], analysis: dict, path: Path) -> No
 
 
 __all__ = [
+    "AirfoilConfig",
+    "reference_cl_cd",
+    "run_airfoil_benchmark",
     "AirfoilCaseConfig",
     "AirfoilSweepConfig",
     "AirfoilResult",

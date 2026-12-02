@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "base_main": "7c521940b3e67e202c740d28feab26ed5e523b68",
+  "base_main_tree": "b4ca4bddd5df2efad1ace94ca46709631e7010b4",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_paths": {
+    "xval_before": 334,
+    "xval_candidate": 333,
+    "scripts_before": 473,
+    "scripts_candidate": 473
+  },
+  "entries": [
+    {
+      "original": {
+        "commit": "63af308d51a65c0cf5b231b8c65cc71c90499569",
+        "path": "src/tensorlbm/airfoil_benchmark.py",
+        "git_blob": "f4689c3728c2b434c13598160625c5d9592ba6c6",
+        "sha256": "706309a3ca1abdbc16d9e22de85ae83108e8a22cc4080f93cbf2fff1950990ea"
+      },
+      "destination": "src/tensorlbm/_airfoil_benchmark_legacy.py",
+      "destination_sha256": "fc2dcf1735877289a742cd7133a2c9b1d33e23de0f750c9d8081205ba83cde97",
+      "compatibility": "Restores AirfoilConfig, run_airfoil_benchmark and reference_cl_cd via the existing public module. The original runner uses its original geometry. Existing sweep methods retain their prior implementations. Formatting and names of unused meshgrid outputs are the only historical implementation edits."
+    },
+    {
+      "original": {
+        "commit": "02aa0717cc72ce7d8f7651804ea82ceb2cd1d56b",
+        "path": "src/tensorlbm/subvoxel_measure.py",
+        "git_blob": "b410e3081679d80853a9b782424ae67aacc7e3cd",
+        "sha256": "1b44e0ac5c26309842ee7e6755593f8fa5eca6b12489c4c2eacdc84ad9ca8a5d"
+      },
+      "destination": "src/tensorlbm/_subvoxel_cutcell.py",
+      "destination_sha256": "c33c9cdd33c8daa0223468784c63f2983f52e347bfc48f56fd9b81c9120ce281",
+      "compatibility": "P248-N02 nodal and cut-cell APIs re-exported from the existing module. Historical AST exact after formatting. Existing voxel-mask APIs are preserved."
+    },
+    {
+      "original": {
+        "commit": "fcec1b802e32f2bbb08b8a2bcbe68c9a91173fdd",
+        "path": "src/tensorlbm/solver.py",
+        "git_blob": "ac41a126d1d9c02b83ea890161af6a8258a7bbfb",
+        "sha256": "286aefa358d0b0b5eb8753a469cf5fa87a0fdeb095ef315a5744f73f2ff5c408"
+      },
+      "destination": "src/tensorlbm/solver.py",
+      "destination_sha256": "5c87b798052a41922c90a8a682930d5946c2f8d5293aed3e6afd7ef2598cb2d0",
+      "compatibility": "Restores only collide_bgk_les and calibrate_les_sc. Historical callable ASTs match and route into the existing byte-identical LES kernel. Type annotations describe the existing callable inputs and result."
+    },
+    {
+      "original": {
+        "commit": "a752bdea12af8b95471e1ab4854fd409de00a1d1",
+        "path": "src/tensorlbm/solver.py",
+        "git_blob": "838e7649ca626a0c124f48579c6c63f57bf9e843",
+        "sha256": "09fccaed5a46dc9fa4677f7aac4db04429869dc132db8ff34c90205cc9f83fca"
+      },
+      "destination": "src/tensorlbm/solver.py",
+      "destination_sha256": "5c87b798052a41922c90a8a682930d5946c2f8d5293aed3e6afd7ef2598cb2d0",
+      "compatibility": "Restores STEP_KERNELS and step_stream_collide. Historical dispatcher body matches and routes into the existing byte-identical fused kernel. Docstring distinguishes the one-collision state offset. Type annotations describe the existing callable inputs and result."
+    },
+    {
+      "original": {
+        "commit": "8246c1962da08742c70a54af6f73151ce13296f7",
+        "path": "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/run_xval.py",
+        "git_blob": "6e50ea5cc8d9cc745db22d564229685b78e0b44a",
+        "sha256": "f1e9101f3902512d3094ea09b46529787fe671cda1e5fb8fc844fc82818651a2"
+      },
+      "destination": "benchmarks/cross_validation/shan_chen_laplace_calibration/m18324/run_xval.py",
+      "destination_sha256": "da40390bbc010a1183f04dcf647ffd160b16f20d203b3a9eac1de0aed22fc43d",
+      "compatibility": "Restores the m18324 driver beside the owner case. Package-qualified imports isolate it from the different m20921 run_xval.py and fused-streaming oss_port. All numeric callable ASTs match after excluding CLI setup."
+    },
+    {
+      "original": {
+        "commit": "c7b009cae5450b8b20cf79227d8ff0d4e6310a10",
+        "path": "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/oss_port.py",
+        "git_blob": "a13730cb0ecd3a373d31b9c6fce3fa7d243f8b6a",
+        "sha256": "8dad49c269a2e04b2f0277e4eb9d6c7b595257d78ab4a5a49b876463d738d330"
+      },
+      "destination": "benchmarks/cross_validation/shan_chen_laplace_calibration/m18324/oss_port.py",
+      "destination_sha256": "8dad49c269a2e04b2f0277e4eb9d6c7b595257d78ab4a5a49b876463d738d330",
+      "compatibility": "Byte-identical to both main and original m18324 revision. No numerical or fixture substitution."
+    }
+  ],
+  "published_reports": [
+    {
+      "original": {
+        "commit": "c7b009cae5450b8b20cf79227d8ff0d4e6310a10",
+        "path": "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/REPORT_XVAL_SHAN_CHEN_LAPLACE_PRESSURE.md",
+        "git_blob": "fa34eb3c73f072025a6a762899f19922210b2d1c",
+        "sha256": "3f13fc44252241b778fcf9683298f0621e69293ea2d699b73aabc969302ff5ca"
+      },
+      "current_sha256": "3f13fc44252241b778fcf9683298f0621e69293ea2d699b73aabc969302ff5ca",
+      "byte_identical": true
+    },
+    {
+      "original": {
+        "commit": "c7b009cae5450b8b20cf79227d8ff0d4e6310a10",
+        "path": "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/DIFF_OSS_VS_TENSORLBM.md",
+        "git_blob": "43bb78b37b872e5644685a55dc3ded4121653a12",
+        "sha256": "16d06446deca7e9e35fe2d14ec5f03325c83ef209f40008a7e28e551ea3c4f1d"
+      },
+      "current_sha256": "16d06446deca7e9e35fe2d14ec5f03325c83ef209f40008a7e28e551ea3c4f1d",
+      "byte_identical": true
+    }
+  ],
+  "dependencies": [
+    "Python 3.12",
+    "CPU PyTorch 2.10.0",
+    "NumPy",
+    "SciPy (existing voxel-mask APIs)",
+    "Matplotlib (m18324 report generation)",
+    "existing canonical tensorlbm solver kernels"
+  ],
+  "checks": {
+    "matching_historical_callable_asts": true,
+    "existing_main_functions_preserved": true,
+    "targeted_regression_tests_passed": 59,
+    "ruff_ratchet_passed": true,
+    "annotation_only_mypy_followup": [
+      "src/tensorlbm/solver.py",
+      "src/tensorlbm/fused_push_pull.py"
+    ]
+  },
+  "historical_replay": {
+    "m18324_original_full_machine_result_tracked": false,
+    "m20921_original_figures_recovered": false
+  },
+  "scientific_acceptance": "not_evaluated",
+  "concurrent_main": {
+    "landed_pr": 3127,
+    "conflict_resolution": "Preserved both migration links in the layout document. IN130-N03 renderers and files are byte-identical to the new main."
+  }
+}

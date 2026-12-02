@@ -741,8 +741,25 @@ class BenchmarkRegistryTests(unittest.TestCase):
             for target in re.findall(r"\]\(([^)]+)\)", readme.read_text()):
                 self.assertTrue((readme.parent / target).is_file(), target)
         self.assertEqual(len(result_paths), len(set(result_paths)))
+        relocation_path = (
+            ROOT
+            / "docs/architecture/migrations/restore-historical-import-contracts-2026-12-02.json"
+        )
+        relocation = json.loads(relocation_path.read_text())
+        (port_move,) = (
+            entry
+            for entry in relocation["entries"]
+            if entry["original"]["path"].endswith("/oss_port.py")
+        )
+        original_port = port_move["original"]["path"]
         for row in ledger["tracked_original_assets"]:
-            data = (ROOT / row["path"]).read_bytes()
+            asset_path = row["path"]
+            if asset_path == original_port:
+                self.assertEqual(port_move["original"]["sha256"], row["sha256"])
+                self.assertEqual(port_move["destination_sha256"], row["sha256"])
+                asset_path = port_move["destination"]
+                self.assertIn(asset_path, registered[0]["variants"][0]["source"])
+            data = (ROOT / asset_path).read_bytes()
             self.assertEqual(len(data), row["size_bytes"])
             self.assertEqual(hashlib.sha256(data).hexdigest(), row["sha256"])
             self.assertEqual(
