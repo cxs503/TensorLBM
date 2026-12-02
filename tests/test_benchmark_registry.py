@@ -1143,8 +1143,11 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertIn(report, variant["documentation"])
         report_path = ROOT / report
         declared = set(
-            variant["documentation"] + variant["evidence"] + variant["results"]
-            + variant["config"] + variant["source"]
+            variant["documentation"]
+            + variant["evidence"]
+            + variant["results"]
+            + variant["config"]
+            + variant["source"]
         )
         for path, original in ledger["original_tracked_evidence"].items():
             self.assertIn(path, declared)
