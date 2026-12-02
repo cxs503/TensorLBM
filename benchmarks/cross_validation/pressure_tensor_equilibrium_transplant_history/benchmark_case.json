@@ -1,0 +1,70 @@
+{
+  "scope": "Historical m18195 pressure-tensor equilibrium transplant (frozen-field equilibrium closure and distinct follow-up), not the case-pool evolving droplet runner. The independent m18313 audit extracted numbers and withheld L3/L4. Original measured JSON and vendor provenance manifest absent from current main and the surviving mission branch. Audits and published figures are not original raw results. No new validation.",
+  "criteria": {
+    "protocol": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/predeclared.json",
+    "historical_thresholds": {
+      "closure_residual_max": 1e-12,
+      "sigma_rel_error_max": 0.15,
+      "sigma_rel_error_target": 0.03,
+      "dpnn_residual_bulk_max_ratio_to_A": 0.05,
+      "order_param_closure_max": 1e-12,
+      "verdict_rule": "G1 closure + G2 sigma(<15%) + G3 order-parameter closure must pass for the transplant to be accepted as OSS-consistent; G2 is evaluated on the resolved-interface subset xi >= 2 (xi = 1 is recorded as an under-resolution failure mode, not as a pass)",
+      "note": "Thresholds follow the owner precision standard (15% unacceptable above) and machine-precision algebra (1e-12); they were fixed before the sweep. No threshold was relaxed after seeing results."
+    },
+    "historical_audit": "m18313: L2 confirmed, L3/L4 withheld; not current acceptance"
+  },
+  "source": [
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/derive_oss_pressure_tensor.py",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/fetch_ref.py",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/render_report.py",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_coupled_arm.py",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_xval.py",
+    "src/tensorlbm/phasefield/pressure_tensor_equilibrium.py",
+    "tests/test_pressure_tensor_equilibrium_xval.py",
+    "tools/m18195_precheck.py"
+  ],
+  "config": [
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/predeclared.json"
+  ],
+  "documentation": [
+    "docs/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT.md"
+  ],
+  "reference_files": [
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/NOTICE.md",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/oss_discrete_pressure_tensor.json",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/lb_binary.py",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/sym.py",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/sym_equilibrium.py",
+    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/templates/finite_difference_optimized.mako"
+  ],
+  "references": [
+    {
+      "repo": "sailfish-team/sailfish",
+      "commit": "b7140c580e1f4cb406dde947c8d8d5a8a6b2d79e",
+      "files": [
+        "sailfish/sym_equilibrium.py:16-49 (free_energy_equilibrium_fluid)",
+        "sailfish/sym_equilibrium.py:51-83 (free_energy_equilibrium_order_param)",
+        "sailfish/lb_binary.py:224-259 (D2Q9 wi/wxx/wyy/wxy)",
+        "sailfish/templates/finite_difference_optimized.mako:46-48 (9-point grad/lap)"
+      ],
+      "retrieval": "ref/sailfish_src (sha256 pinned in ref/provenance.json); formulas re-derived symbolically by derive_oss_pressure_tensor.py, never transcribed by hand"
+    }
+  ],
+  "results": [],
+  "evidence": [
+    "development/audit/m18313/audit_m18313.md",
+    "development/audit/m18313/numbers_from_artifact.json",
+    "development/audit/m18313/report_payload.json",
+    "development/audit/m18313/verdict_m18313.sql",
+    "docs/figures/xval_pte_convergence.png",
+    "docs/figures/xval_pte_fields.png",
+    "docs/figures/xval_pte_coupled_laplace.png",
+    "docs/architecture/migrations/xval-incomplete-archive-discovery-2026-12-01.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "Raw measured JSON is unavailable; published report, audit number extract, figures and cited upstream sources are preserved but cannot replace it. Historical source ref caa9059520b37caf4532d652148400a40161c02f returned GitHub 404.",
+    "missing_original_results": [
+      "artifacts/xval_pressure_tensor_equilibrium/results.json"
+    ]
+  }
+}

@@ -75,6 +75,31 @@ def attach_validation_matrix(records: list[dict], root: Path) -> list[str]:
     return errors
 
 
+def historical_evidence_gap_errors(definition: dict, tracked: set[PurePosixPath],
+                                   *, is_canonical_xval: bool) -> list[str]:
+    """An explicit archive-only exception; never substitute an audit for a result."""
+    gap = definition.get("historical_evidence_gap")
+    if not isinstance(gap, dict) or not is_canonical_xval:
+        return ["historical_evidence_gap is only allowed for canonical cross-validation archives"]
+    errors = []
+    if definition.get("results") != []:
+        errors.append("historical evidence gap requires an empty results list")
+    if not definition.get("evidence"):
+        errors.append("historical evidence gap requires tracked audit evidence")
+    if not isinstance(gap.get("reason"), str) or not gap["reason"].strip():
+        errors.append("historical evidence gap requires a reason")
+    missing = gap.get("missing_original_results")
+    if not isinstance(missing, list) or not missing:
+        return errors + ["historical evidence gap requires missing original result paths"]
+    for path in missing:
+        if (not isinstance(path, str) or path in {"", "."} or PurePosixPath(path).is_absolute()
+                or ".." in PurePosixPath(path).parts or str(PurePosixPath(path)) != path):
+            errors.append(f"invalid missing original result path: {path!r}")
+        elif PurePosixPath(path) in tracked:
+            errors.append(f"original result is now tracked; review evidence gap: {path}")
+    return errors
+
+
 def attach_declared_cases(records: list[dict], root: Path) -> list[str]:
     """Register standalone benchmark and cross-validation manifests from the Git index."""
     manifests = sorted(tracked_files(root, ":(glob)xval/*/benchmark_case.json",
@@ -122,13 +147,24 @@ def attach_declared_cases(records: list[dict], root: Path) -> list[str]:
             for path in paths:
                 if not isinstance(path, str) or PurePosixPath(path) not in tracked or not (root / path).is_file():
                     errors.append(f"{manifest}: missing tracked {field} asset {path!r}")
-        if not definition.get("source") or not definition.get("results"):
+        if "historical_evidence_gap" in definition:
+            gap_errors = historical_evidence_gap_errors(
+                definition, tracked,
+                is_canonical_xval=manifest.parent.parent == XVAL_CASE_ROOT and inferred is None,
+            )
+            errors.extend(f"{manifest}: {error}" for error in gap_errors)
+            if not definition.get("source"):
+                errors.append(f"{manifest}: historical archive requires a source")
+        elif not definition.get("source") or not definition.get("results"):
             errors.append(f"{manifest}: a case requires a source and a result")
         if len(errors) == previous_errors:
             declared = {field: definition[field] for field in fields}
             declared["references"] = definition.get("references", [])
             metadata = {"manifest": str(manifest), "scope": definition["scope"],
                         "criteria": definition["criteria"]}
+            if "historical_evidence_gap" in definition:
+                metadata["evidence_state"] = "historical_incomplete"
+                metadata["historical_evidence_gap"] = definition["historical_evidence_gap"]
             if inferred is not None:
                 inferred["variants"][0].update(declared)
                 inferred[category] = metadata

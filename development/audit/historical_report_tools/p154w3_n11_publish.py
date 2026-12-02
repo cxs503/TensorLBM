@@ -13,7 +13,7 @@ import base64
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "p154w3_n11"
 DOC = ROOT / "docs" / "P154W3_N11_CONVECTIVE_MASS_TRANSFER.md"
 

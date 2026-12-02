@@ -947,6 +947,98 @@ class BenchmarkRegistryTests(unittest.TestCase):
             set(ledger["new_case_ids"] + ledger["retained_distinct_case_ids"]) <= all_ids
         )
 
+    def test_incomplete_xval_archives_are_discoverable_without_measured_results(self):
+        ledger_path = (
+            ROOT / "docs/architecture/migrations/xval-incomplete-archive-discovery-2026-12-01.json"
+        )
+        ledger = json.loads(ledger_path.read_text())
+        records = {row["id"]: row for row in self.registry("--json")}
+        for case_id in ledger["new_archive_only_case_ids"]:
+            case = records[case_id]
+            self.assertEqual(case["current_acceptance"], "not_evaluated")
+            self.assertEqual(case["variants"][0]["results"], [])
+            metadata = case["cross_validation"]
+            self.assertEqual(metadata["evidence_state"], "historical_incomplete")
+            self.assertTrue(metadata["historical_evidence_gap"]["missing_original_results"])
+            self.assertIn(str(ledger_path.relative_to(ROOT)), case["variants"][0]["evidence"])
+        inventory = json.loads(
+            subprocess.check_output(
+                [sys.executable, "tools/benchmark_registry.py", "--evidence-index"],
+                cwd=ROOT,
+            )
+        )
+        assets = {row["path"]: row for row in inventory["assets"]}
+        self.assertEqual(inventory["untracked_declarations"], [])
+        self.assertFalse(
+            [
+                row
+                for row in assets.values()
+                if row["path"].startswith("xval/") and not row["case_links"]
+            ]
+        )
+        for path in ledger["new_associated_xval_paths"]:
+            self.assertTrue(assets[path]["case_links"], path)
+        for row in ledger["unchanged_assets"]:
+            data = (ROOT / row["path"]).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), row["original_sha256"], row["path"])
+            self.assertEqual(len(data), row["size_bytes"], row["path"])
+        shim = "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/two_phase_only.py"
+        self.assertEqual(
+            assets[shim]["case_links"],
+            [{"case_id": ledger["retained_existing_case_id"], "roles": ["evidence"]}],
+        )
+
+    def test_explicit_gap_cannot_replace_results_or_hide_recovered_assets(self):
+        import copy
+        from pathlib import PurePosixPath
+
+        sys.path.insert(0, str(ROOT / "tools"))
+        try:
+            from benchmark_registry import historical_evidence_gap_errors, tracked_files
+        finally:
+            sys.path.pop(0)
+        path = (
+            ROOT
+            / "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/benchmark_case.json"
+        )
+        definition = json.loads(path.read_text())
+        tracked = tracked_files(ROOT)
+        self.assertEqual(
+            historical_evidence_gap_errors(definition, tracked, is_canonical_xval=True), []
+        )
+        self.assertTrue(
+            historical_evidence_gap_errors(definition, tracked, is_canonical_xval=False)
+        )
+        for update in (
+            {"evidence": []},
+            {"results": [definition["evidence"][0]]},
+            {"historical_evidence_gap": {"reason": "", "missing_original_results": []}},
+            {
+                "historical_evidence_gap": {
+                    "reason": "invalid path",
+                    "missing_original_results": ["../outside"],
+                }
+            },
+        ):
+            invalid = copy.deepcopy(definition)
+            invalid.update(update)
+            self.assertTrue(
+                historical_evidence_gap_errors(invalid, tracked, is_canonical_xval=True)
+            )
+        recovered = copy.deepcopy(definition)
+        recovered["historical_evidence_gap"]["missing_original_results"] = [
+            definition["evidence"][0]
+        ]
+        self.assertIn(PurePosixPath(definition["evidence"][0]), tracked)
+        self.assertTrue(
+            any(
+                "now tracked" in error
+                for error in historical_evidence_gap_errors(
+                    recovered, tracked, is_canonical_xval=True
+                )
+            )
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

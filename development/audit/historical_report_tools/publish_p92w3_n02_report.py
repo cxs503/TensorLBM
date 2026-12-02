@@ -18,7 +18,7 @@ from pathlib import Path
 
 import requests
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ARTIFACT = ROOT / "artifacts" / "P92W3_N02_radiation_verification.json"
 DOC = ROOT / "docs" / "P92W3_N02_THERMAL_RADIATION_VERIFICATION.md"
 

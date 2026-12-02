@@ -40,7 +40,8 @@
     "benchmarks/cross_validation/no_mcmp_layered_poiseuille/evidence/replay-2026-11-28-ca2a9e50/environment.json",
     "benchmarks/cross_validation/no_mcmp_layered_poiseuille/evidence/replay-2026-11-28-ca2a9e50/run.log",
     "docs/architecture/migrations/layered-poiseuille-full-replay-2026-11-28.json",
-    "benchmarks/cross_validation/no_mcmp_layered_poiseuille/evidence/replay-2026-11-28-ca2a9e50/collector.py.txt"
+    "benchmarks/cross_validation/no_mcmp_layered_poiseuille/evidence/replay-2026-11-28-ca2a9e50/collector.py.txt",
+    "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/two_phase_only.py"
   ],
   "references": [
     "Two-layer Stokes/Poiseuille analytic reference defined in the original preregistration. No externally run waLBerla solver is claimed."

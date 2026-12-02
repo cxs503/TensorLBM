@@ -238,6 +238,10 @@ The [zero-solver audit handoff ledger](migrations/zero-solver-audit-handoff-2026
 
 The [boundary-gradient report-tools ledger](migrations/diff-boundary-report-tools-handoff-2026-11-29.json) archives two offline report tools, preserves the stable published report and frozen original data, and records exact before/after rendering parity without a new scientific evaluation.
 
+The [historical report/audit helper ledger](migrations/historical-report-audit-tools-handoff-2026-12-01.json) moves five historical report tools, preserves published paths and checks the local offline audit separately from unavailable historical inputs and untested external publication.
+
+The [incomplete XVAL archive discovery ledger](migrations/xval-incomplete-archive-discovery-2026-12-01.json) links the last unassociated XVAL files to explicitly incomplete historical case records or the existing layered-Poiseuille case. Missing raw evidence and compatibility blockers remain; none of the historical audit extracts are registered as measured results.
+
 The [six-root migration ledger](migrations/bulk-root-retirement-2026-11-21.json)
 records the paths, original Git objects, checksums and compatibility checks for
 `configs/`, `demos/`, `notebooks/`, `references/`, `regression_rules/`

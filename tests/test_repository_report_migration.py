@@ -2865,6 +2865,43 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         self.assertEqual(ledger["science"]["current_acceptance"], "not_evaluated")
         self.assertFalse(ledger["science"]["algorithm_changed"])
 
+    def test_historical_report_tools_keep_originals_and_static_replay_scope(self):
+        path = LEDGER_PATH.parent / "historical-report-audit-tools-handoff-2026-12-01.json"
+        ledger = json.loads(path.read_text())
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            rows = {r["old_path"]: r["new_path"] for r in csv.DictReader(stream)
+                    if r["verification"] == path.relative_to(REPO).as_posix()}
+        self.assertEqual(rows, {r["old_path"]: r["new_path"] for r in ledger["entries"]})
+        self.assertEqual(len(rows), 5)
+        for row in ledger["entries"] + ledger["consumer_edits"]:
+            target = REPO / row["new_path"]
+            self.assert_fingerprint(target, row["current_sha256"], row["current_size_bytes"])
+            original = target.read_bytes()
+            for edit in reversed(row["path_only_replacements"]):
+                original = original.replace(edit["new"].encode(), edit["old"].encode())
+            self.assertEqual(hashlib.sha256(original).hexdigest(), row["original_sha256"])
+            self.assertEqual(len(original), row["original_size_bytes"])
+            if row["old_path"] != row["new_path"]:
+                self.assertFalse(subprocess.check_output(
+                    ["git", "ls-files", "--", row["old_path"]], cwd=REPO))
+                ast.parse(target.read_bytes())
+        for asset in ledger["unchanged_related_assets"]:
+            self.assert_fingerprint(REPO / asset["path"], asset["original_sha256"],
+                                    asset["original_size_bytes"])
+        replay = ledger["offline_static_audit_replay"]
+        self.assertEqual(replay["exit_codes"], [0, 0])
+        self.assertEqual(set(replay["outputs"]), {"registry_audit.json", "registry_audit.md",
+                                                 "stdout", "stderr"})
+        for output in replay["outputs"].values():
+            self.assertTrue(output["byte_identical"])
+            self.assertEqual(output["before_sha256"], output["after_sha256"])
+        self.assertEqual(ledger["publication"], "not_run")
+        self.assertEqual(ledger["scientific_replay"], "not_run")
+        self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+        readme = REPO / "development/audit/historical_report_tools/README.md"
+        for link in re.findall(r"\]\(([^)]+)\)", readme.read_text()):
+            self.assertTrue((readme.parent / link).exists(), link)
+
     def test_hidden_audit_root_preserves_replay_files(self):
         ledger_path = LEDGER_PATH.parent / "hidden-audit-root-2026-11-21.json"
         ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
