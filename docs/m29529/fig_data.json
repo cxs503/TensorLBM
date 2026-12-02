@@ -1,0 +1,66 @@
+{
+  "commit_audited": "f6091fe4c (Merge #2597 m23013)",
+  "rows": [
+    {
+      "metric": "mass_drift @120 (dens5)",
+      "reported": 0.36607082495348076,
+      "reproduced": 0.36607082495348076,
+      "rel_dev_pct": 0.0
+    },
+    {
+      "metric": "max_speed @120 (dens5)",
+      "reported": 0.008688526228070259,
+      "reproduced": 0.008688526228070259,
+      "rel_dev_pct": 0.0
+    },
+    {
+      "metric": "phi_min @120 (dens5)",
+      "reported": -1.0238258838653564,
+      "reproduced": -1.0238258838653564,
+      "rel_dev_pct": 0.0
+    },
+    {
+      "metric": "phi_max @120 (dens5)",
+      "reported": 1.0032618045806885,
+      "reproduced": 1.0032618045806885,
+      "rel_dev_pct": 0.0
+    },
+    {
+      "metric": "centroid_y @120 (dens5)",
+      "reported": 68.75269760620907,
+      "reproduced": 68.75269760620907,
+      "rel_dev_pct": 0.0
+    },
+    {
+      "metric": "mass_drift @300 (std)",
+      "reported": 0.36451319381255687,
+      "reproduced": 0.36451319381255687,
+      "rel_dev_pct": 0.0
+    },
+    {
+      "metric": "max_speed @300 (std)",
+      "reported": 0.0093368049710989,
+      "reproduced": 0.0093368049710989,
+      "rel_dev_pct": 0.0
+    },
+    {
+      "metric": "phi_min @300 (std)",
+      "reported": -1.040460228919983,
+      "reproduced": -1.040460228919983,
+      "rel_dev_pct": 0.0
+    },
+    {
+      "metric": "phi_max @300 (std)",
+      "reported": 1.0029133558273315,
+      "reproduced": 1.0029133558273315,
+      "rel_dev_pct": 0.0
+    },
+    {
+      "metric": "centroid_y @300 (std)",
+      "reported": 123.15688205341588,
+      "reproduced": 123.15688205341588,
+      "rel_dev_pct": 0.0
+    }
+  ],
+  "max_rel_dev_pct": 0.0
+}
