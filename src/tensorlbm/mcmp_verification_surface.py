@@ -75,10 +75,10 @@ __all__ = [
 ]
 
 # Pre-registered acceptance thresholds (fixed before any run; not tuned after).
-J1_TOL = 0.03   # Laplace law: |dp - sigma/R| / (sigma/R) < 3%
-J2_TOL = 0.03   # bubble equilibrium radius: |R_eq - R_pred| / R_pred < 3%
-J3_TOL = 0.15   # RT growth rate vs viscous linear theory < 15%
-J4_TOL = 0.01   # droplet volume conservation < 1%
+J1_TOL = 0.03  # Laplace law: |dp - sigma/R| / (sigma/R) < 3%
+J2_TOL = 0.03  # bubble equilibrium radius: |R_eq - R_pred| / R_pred < 3%
+J3_TOL = 0.15  # RT growth rate vs viscous linear theory < 15%
+J4_TOL = 0.01  # droplet volume conservation < 1%
 
 
 # ---------------------------------------------------------------------------
@@ -108,10 +108,10 @@ def bubble_radius(
     n = ny
     c = n // 2
     scans = [
-        [float(v) for v in rho1[c, c:]],                          # +x
-        [float(v) for v in torch.flip(rho1[c, :c + 1], dims=(0,))],  # -x
-        [float(v) for v in rho1[c:, c]],                          # +y
-        [float(v) for v in torch.flip(rho1[:c + 1, c], dims=(0,))],  # -y
+        [float(v) for v in rho1[c, c:]],  # +x
+        [float(v) for v in torch.flip(rho1[c, : c + 1], dims=(0,))],  # -x
+        [float(v) for v in rho1[c:, c]],  # +y
+        [float(v) for v in torch.flip(rho1[: c + 1, c], dims=(0,))],  # -y
     ]
     crossings = 0
     radii: list[float] = []
@@ -150,7 +150,12 @@ def bubble_radius(
                 )
             )
     if not radii:
-        return {"radius": None, "radius_spread": None, "crossings": crossings, "guardrails": guardrails}
+        return {
+            "radius": None,
+            "radius_spread": None,
+            "crossings": crossings,
+            "guardrails": guardrails,
+        }
     radius = sum(radii) / len(radii)
     spread = max(radii) - min(radii)
     if radius > 0.35 * n:
@@ -169,7 +174,12 @@ def bubble_radius(
                 "the interface is not circular",
             )
         )
-    return {"radius": radius, "radius_spread": spread, "crossings": crossings, "guardrails": guardrails}
+    return {
+        "radius": radius,
+        "radius_spread": spread,
+        "crossings": crossings,
+        "guardrails": guardrails,
+    }
 
 
 def _box_mean(field: torch.Tensor, y0: int, x0: int, size: int) -> float:
@@ -194,12 +204,24 @@ def measure_bubble(run: dict[str, Any], *, box: int = 4) -> dict[str, Any]:
             "steps_run": run["steps_run"],
             "converged": False,
             "u_max": run["u_max"],
-            "p_centre": None, "p_corner": None, "dp": None,
-            "radius": None, "radius_spread": None, "sigma": None,
-            "rho1_light": None, "rho1_heavy": None,
-            "rho2_light": None, "rho2_heavy": None,
-            "guardrails": [dict(Guardrail("non_finite_field",
-                f"density field is not finite after {run['steps_run']} steps: the run diverged"))],
+            "p_centre": None,
+            "p_corner": None,
+            "dp": None,
+            "radius": None,
+            "radius_spread": None,
+            "sigma": None,
+            "rho1_light": None,
+            "rho1_heavy": None,
+            "rho2_light": None,
+            "rho2_heavy": None,
+            "guardrails": [
+                dict(
+                    Guardrail(
+                        "non_finite_field",
+                        f"density field is not finite after {run['steps_run']} steps: the run diverged",
+                    )
+                )
+            ],
         }
     p = sc_mcmp_pressure(rho1, rho2, run["G_12"])
     c = ny // 2
@@ -259,7 +281,9 @@ def predict_bubble_radius(
     if mass1 is None:
         if radius_init is None:
             raise ValueError("need either mass1 or radius_init")
-        mass1 = rho1_light * math.pi * radius_init**2 + rho1_heavy * (n**2 - math.pi * radius_init**2)
+        mass1 = rho1_light * math.pi * radius_init**2 + rho1_heavy * (
+            n**2 - math.pi * radius_init**2
+        )
     denom = math.pi * (rho1_light - rho1_heavy)
     if abs(denom) < 1e-12:
         raise ValueError("rho1_light == rho1_heavy: no phase separation")
@@ -328,8 +352,13 @@ def verify_laplace_law(
     cases: list[dict[str, Any]] = []
     for r_init in radii:
         run = simulate_static_droplet(
-            G_12=G_12, n=n, radius_init=r_init, steps=steps,
-            tau1=tau1, tau2=tau2, device=dev,
+            G_12=G_12,
+            n=n,
+            radius_init=r_init,
+            steps=steps,
+            tau1=tau1,
+            tau2=tau2,
+            device=dev,
         )
         case = measure_laplace(run)
         case["radius_init"] = r_init
@@ -338,25 +367,39 @@ def verify_laplace_law(
     xs = [1.0 / c["radius"] for c in cases if c["radius"] is not None and c["dp"] is not None]
     ys = [c["dp"] for c in cases if c["radius"] is not None and c["dp"] is not None]
     if len(xs) < 2:
-        return {"G_12": G_12, "n": n, "pass": False, "cases": cases,
-                "guardrails": [dict(Guardrail("insufficient_cases", "need >= 2 measurable radii"))]}
+        return {
+            "G_12": G_12,
+            "n": n,
+            "pass": False,
+            "cases": cases,
+            "guardrails": [dict(Guardrail("insufficient_cases", "need >= 2 measurable radii"))],
+        }
     sigma = sum(x * y for x, y in zip(xs, ys)) / sum(x * x for x in xs)
     per_case: list[dict[str, Any]] = []
     for c in cases:
         if c["radius"] is None or c["dp"] is None:
-            per_case.append({"radius_init": c["radius_init"], "radius": None, "dp": None,
-                             "rel_err": None, "pass": False})
+            per_case.append(
+                {
+                    "radius_init": c["radius_init"],
+                    "radius": None,
+                    "dp": None,
+                    "rel_err": None,
+                    "pass": False,
+                }
+            )
             continue
         ref = sigma / c["radius"]
         rel_err = abs(c["dp"] - ref) / ref if ref > 0 else float("nan")
-        per_case.append({
-            "radius_init": c["radius_init"],
-            "radius": c["radius"],
-            "dp": c["dp"],
-            "sigma_i": c["dp"] * c["radius"],
-            "rel_err": rel_err,
-            "pass": bool(rel_err < tol),
-        })
+        per_case.append(
+            {
+                "radius_init": c["radius_init"],
+                "radius": c["radius"],
+                "dp": c["dp"],
+                "sigma_i": c["dp"] * c["radius"],
+                "rel_err": rel_err,
+                "pass": bool(rel_err < tol),
+            }
+        )
     max_rel_err = max(pc["rel_err"] for pc in per_case if pc["rel_err"] is not None)
     return {
         "G_12": G_12,
@@ -408,16 +451,30 @@ def verify_bubble_equilibrium(
     cases: list[dict[str, Any]] = []
     for r_init in radii:
         f1_init, _ = init_static_droplet(
-            n, r_init, r1g, r2g, r1l, r2l,
-            interface_width=interface_width, device=dev,
+            n,
+            r_init,
+            r1g,
+            r2g,
+            r1l,
+            r2l,
+            interface_width=interface_width,
+            device=dev,
         )
         rho1_init, _, _ = macroscopic(f1_init)
         m1_init = droplet_mass(rho1_init)
         run = simulate_static_droplet(
-            G_12=G_12, n=n, radius_init=r_init,
-            rho1_in=r1g, rho2_in=r2g, rho1_out=r1l, rho2_out=r2l,
-            steps=steps, tau1=tau1, tau2=tau2,
-            interface_width=interface_width, device=dev,
+            G_12=G_12,
+            n=n,
+            radius_init=r_init,
+            rho1_in=r1g,
+            rho2_in=r2g,
+            rho1_out=r1l,
+            rho2_out=r2l,
+            steps=steps,
+            tau1=tau1,
+            tau2=tau2,
+            interface_width=interface_width,
+            device=dev,
         )
         case = measure_bubble(run)
         case["radius_init"] = r_init
@@ -476,9 +533,19 @@ def verify_rayleigh_taylor(
     the acceptance metric is ``|sigma_sim - sigma_visc| / sigma_visc``.
     """
     cfg = RTConfig(
-        lam=lam, layers=layers, g=g, atwood=atwood, tau=tau, tau_phi=tau_phi,
-        n_steps=n_steps, sample_every=5, a_lo_frac=0.01, a_hi_frac=0.05,
-        stop_a_frac=10.0, seed_eigenmode=True, phase_scheme="bgk",
+        lam=lam,
+        layers=layers,
+        g=g,
+        atwood=atwood,
+        tau=tau,
+        tau_phi=tau_phi,
+        n_steps=n_steps,
+        sample_every=5,
+        a_lo_frac=0.01,
+        a_hi_frac=0.05,
+        stop_a_frac=10.0,
+        seed_eigenmode=True,
+        phase_scheme="bgk",
         device=device,
     )
     res = run_rayleigh_taylor(cfg)
@@ -541,17 +608,31 @@ def run_verification_surface(
     laplace = verify_laplace_law(G_12=G_12, n=n, radii=radii, steps=steps, device=dev)
     r_init = radii[0]
     f1_init, _ = init_static_droplet(
-        n, r_init, 0.92, 0.08, 0.14, 0.86, device=dev,
+        n,
+        r_init,
+        0.92,
+        0.08,
+        0.14,
+        0.86,
+        device=dev,
     )
     rho1_init, _, _ = macroscopic(f1_init)
     run0 = simulate_static_droplet(
-        G_12=G_12, n=n, radius_init=r_init, steps=steps, device=dev,
+        G_12=G_12,
+        n=n,
+        radius_init=r_init,
+        steps=steps,
+        device=dev,
     )
     volume = verify_volume_conservation(run0, rho1_init)
 
     # J2: bubble equilibrium
     bubble = verify_bubble_equilibrium(
-        G_12=G_12, n=n, radii=bubble_radii, steps=bubble_steps, device=dev,
+        G_12=G_12,
+        n=n,
+        radii=bubble_radii,
+        steps=bubble_steps,
+        device=dev,
     )
 
     # J3: Rayleigh-Taylor growth rate
@@ -562,21 +643,31 @@ def run_verification_surface(
         "anchor": "p9148",
         "model": "two-component Shan-Chen (MCMP), linear psi, BGK, velocity-shift forcing",
         "gates": {
-            "J1_laplace": {"value": laplace["max_rel_err"], "tol": J1_TOL,
-                           "pass": laplace["pass"], "detail": laplace},
-            "J2_bubble": {"value": bubble["max_rel_err"], "tol": J2_TOL,
-                          "pass": bubble["pass"], "detail": bubble},
-            "J3_rt": {"value": rt["rel_err"], "tol": J3_TOL,
-                      "pass": rt["pass"], "detail": rt},
-            "J4_volume": {"value": volume["rel_err"], "tol": J4_TOL,
-                          "pass": volume["pass"], "detail": volume},
+            "J1_laplace": {
+                "value": laplace["max_rel_err"],
+                "tol": J1_TOL,
+                "pass": laplace["pass"],
+                "detail": laplace,
+            },
+            "J2_bubble": {
+                "value": bubble["max_rel_err"],
+                "tol": J2_TOL,
+                "pass": bubble["pass"],
+                "detail": bubble,
+            },
+            "J3_rt": {"value": rt["rel_err"], "tol": J3_TOL, "pass": rt["pass"], "detail": rt},
+            "J4_volume": {
+                "value": volume["rel_err"],
+                "tol": J4_TOL,
+                "pass": volume["pass"],
+                "detail": volume,
+            },
         },
         "n_gates": 4,
         "env": {"torch": torch.__version__, "device": str(dev)},
     }
     verdict["n_all_pass"] = sum(
-        1 for g in ("J1_laplace", "J2_bubble", "J3_rt", "J4_volume")
-        if verdict["gates"][g]["pass"]
+        1 for g in ("J1_laplace", "J2_bubble", "J3_rt", "J4_volume") if verdict["gates"][g]["pass"]
     )
     with (out / "verdict.json").open("w", encoding="utf-8") as fh:
         json.dump(verdict, fh, indent=2, sort_keys=True)

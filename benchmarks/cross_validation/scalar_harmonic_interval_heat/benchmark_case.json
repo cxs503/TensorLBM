@@ -1,0 +1,32 @@
+{
+  "scope": "Recorded thermal analytical/regression experiments on distinct original source commits. This registry groups the repository-owned files by their original test entry; the separate JSONs keep their original commands, references and recorded results. No scientific rerun, current acceptance not evaluated. Historical location under verified/ is not a current validation claim. Additional D2Q5 scalar slab and harmonic-wall-flux records retain their distinct historical revisions.",
+  "criteria": {
+    "source": "Unchanged original JSON reference and test command on the recorded source revision. No new threshold or acceptance claim."
+  },
+  "source": [
+    "src/tensorlbm/scalar_harmonic.py",
+    "src/tensorlbm/scalar.py",
+    "tests/test_scalar_harmonic.py",
+    "tests/test_scalar_slab.py",
+    "src/tensorlbm/scalar_transport.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/cross_validation/scalar_harmonic_interval_heat/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/harmonic_interval_heat_continuum.json",
+    "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/harmonic_interval_transfer.json",
+    "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/traveling_temperature_interval_heat.json",
+    "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/d2q5_anisotropic_traveling_wall_flux.json",
+    "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/d2q5_insulated_low_frequency.json",
+    "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/d2q5_insulated_steady_mean.json",
+    "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/d2q5_prescribed_wall_transfer.json",
+    "benchmarks/cross_validation/scalar_harmonic_interval_heat/evidence/d2q5_rotated_traveling_wall_flux.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/thermal-evidence-loose-file-retirement-2026-11-29.json",
+    "docs/architecture/migrations/thermal-root-evidence-extension-2026-11-29.json"
+  ]
+}

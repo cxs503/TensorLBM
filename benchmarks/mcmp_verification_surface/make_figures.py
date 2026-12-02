@@ -54,11 +54,15 @@ def fig2_bubble(verdict: dict) -> None:
     # -- the verdict JSON stores the scalar summary; the full field is in the
     #    per-case run artifact.  Here we plot the measured vs predicted radius.
     fig, ax = plt.subplots(figsize=(6, 4))
-    ax.bar(["R_measured", "R_predicted"], [c["radius"], c["r_pred"]],
-           color=["tab:blue", "tab:orange"], width=0.5)
+    ax.bar(
+        ["R_measured", "R_predicted"],
+        [c["radius"], c["r_pred"]],
+        color=["tab:blue", "tab:orange"],
+        width=0.5,
+    )
     ax.axhline(c["radius_init"], color="k", ls=":", lw=1, label="R_init")
     ax.set_ylabel("radius (lattice)")
-    ax.set_title(f"J2: bubble equilibrium  (rel err {c['rel_err']*100:.2f}%)")
+    ax.set_title(f"J2: bubble equilibrium  (rel err {c['rel_err'] * 100:.2f}%)")
     ax.legend()
     ax.grid(alpha=0.3)
     fig.tight_layout()

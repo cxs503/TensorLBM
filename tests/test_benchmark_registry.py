@@ -1,4 +1,5 @@
 """Exercise the public registry command against tracked repository assets."""
+
 import hashlib
 import json
 import subprocess
@@ -12,7 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class BenchmarkRegistryTests(unittest.TestCase):
     def registry(self, *args):
         result = subprocess.check_output(
-            [sys.executable, "tools/benchmark_registry.py", *args], cwd=ROOT,
+            [sys.executable, "tools/benchmark_registry.py", *args],
+            cwd=ROOT,
         )
         return json.loads(result)["cases"]
 
@@ -28,17 +30,22 @@ class BenchmarkRegistryTests(unittest.TestCase):
         variant = bitwise["variants"][0]
         self.assertIn("development/audit/m17718/REPORT.md", variant["documentation"])
         self.assertIn("docs/audit_m17718.md", variant["documentation"])
-        self.assertIn("benchmarks/xval_bitwise_refdata/refdata/d2q9_bitwise_v1.json",
-                      variant["reference_files"])
+        self.assertIn(
+            "benchmarks/xval_bitwise_refdata/refdata/d2q9_bitwise_v1.json",
+            variant["reference_files"],
+        )
         self.assertIn("benchmarks/xval_bitwise_refdata/result.json", variant["results"])
         self.assertEqual(bitwise["current_acceptance"], "not_evaluated")
         (capillary,) = self.registry("--case", "benchmarks/case_pool/capillary_rise")
         variant = capillary["variants"][0]
         self.assertIn("development/audit/m15893/M15893_BOARD_AUDIT.md", variant["documentation"])
-        self.assertIn("development/audit/m15893/repro/artifacts/jurin_closed_box.json",
-                      variant["evidence"])
-        self.assertIn("benchmarks/case_pool/capillary_rise/artifacts/jurin_closed_box.json",
-                      variant["results"])
+        self.assertIn(
+            "development/audit/m15893/repro/artifacts/jurin_closed_box.json", variant["evidence"]
+        )
+        self.assertIn(
+            "benchmarks/case_pool/capillary_rise/artifacts/jurin_closed_box.json",
+            variant["results"],
+        )
         self.assertEqual(capillary["current_acceptance"], "not_evaluated")
 
     def test_sparse_and_raster_archives_have_searchable_evidence(self):
@@ -81,21 +88,29 @@ class BenchmarkRegistryTests(unittest.TestCase):
         criteria = compressed["cross_validation"]["criteria"]
         self.assertEqual(criteria["primary_analytic_error_percent_strictly_below"], 15)
         self.assertEqual(
-            criteria["historical_production_followup"]["physics_absolute_error_percent_strictly_below"], 3,
+            criteria["historical_production_followup"][
+                "physics_absolute_error_percent_strictly_below"
+            ],
+            3,
         )
         for row in (akai, wetting, compressed):
             self.assertEqual(row["current_acceptance"], "not_evaluated")
         path = "benchmarks/xval_compressed_node_table_prod/results.json"
         self.assertIn(path, compressed["variants"][0]["results"])
         owners = [
-            row["id"] for row in records
+            row["id"]
+            for row in records
             if any(path in v.get("results", []) for v in row["variants"])
         ]
         self.assertEqual(owners, ["xval:compressed_fluid_node_table"])
 
-        ledger_path = "docs/architecture/migrations/wetting-and-production-evidence-index-2026-11-28.json"
+        ledger_path = (
+            "docs/architecture/migrations/wetting-and-production-evidence-index-2026-11-28.json"
+        )
         ledger = json.loads((ROOT / ledger_path).read_text())
-        self.assertEqual(ledger["top_level_directories_before"], ledger["top_level_directories_after"])
+        self.assertEqual(
+            ledger["top_level_directories_before"], ledger["top_level_directories_after"]
+        )
         self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
         for entry in ledger["entries"]:
             self.assertEqual(entry["old_path"], entry["new_path"])
@@ -143,8 +158,9 @@ class BenchmarkRegistryTests(unittest.TestCase):
     def test_fused_streaming_archive_retains_case_ownership(self):
         case_path = "benchmarks/verified/fused_push_pull_aa_pattern"
         (record,) = self.registry("--case", case_path)
-        evidence = next(variant["evidence"] for variant in record["variants"]
-                        if variant["path"] == case_path)
+        evidence = next(
+            variant["evidence"] for variant in record["variants"] if variant["path"] == case_path
+        )
         archive = f"{case_path}/evidence/m17839"
         for item in ("result.json", "ref/PROVENANCE.json", "run.py", "figures/index.json"):
             self.assertIn(f"{archive}/{item}", evidence)
@@ -153,7 +169,11 @@ class BenchmarkRegistryTests(unittest.TestCase):
     def test_zou_he_and_dam_slot_archives_have_searchable_evidence(self):
         for name, result, image in (
             ("zou_he_channel_2d", "artifacts/r3_steady_gate.json", "figures/fig5_drift_gate.png"),
-            ("dam_break_slot_muscl2", "artifacts/result.json", "artifacts/figures/xval_dam_break_slot_profiles.png"),
+            (
+                "dam_break_slot_muscl2",
+                "artifacts/result.json",
+                "artifacts/figures/xval_dam_break_slot_profiles.png",
+            ),
         ):
             with self.subTest(case=name):
                 (record,) = self.registry("--case", f"xval:{name}")
@@ -180,8 +200,12 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertEqual(record["current_acceptance"], "not_evaluated")
 
     def test_standalone_historical_evidence_is_indexed_without_promotion(self):
-        ledger = json.loads((ROOT / "docs/architecture/migrations/"
-                             "standalone-benchmark-evidence-index-2026-11-28.json").read_text())
+        ledger = json.loads(
+            (
+                ROOT / "docs/architecture/migrations/"
+                "standalone-benchmark-evidence-index-2026-11-28.json"
+            ).read_text()
+        )
         records = {row["id"]: row for row in self.registry("--json")}
         owners = {}
         for case in ledger["cases"]:
@@ -208,11 +232,15 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertIn(f"{directory}/run_xval_r4.py", variant["source"])
         self.assertIn(f"{directory}/out/xval_life_periodic_dpdx_r2.json", variant["results"])
         self.assertIn(f"{directory}/out/xval_life_periodic_dpdx_r4.json", variant["results"])
-        self.assertIn("docs/reports/figures/xval_periodic_dpdx_r4_profiles.png", variant["evidence"])
+        self.assertIn(
+            "docs/reports/figures/xval_periodic_dpdx_r4_profiles.png", variant["evidence"]
+        )
         self.assertEqual(record["current_acceptance"], "not_evaluated")
 
     def test_asset_index_covers_every_tracked_benchmark_path(self):
-        data = subprocess.check_output([sys.executable, "tools/benchmark_registry.py", "--asset-index"], cwd=ROOT)
+        data = subprocess.check_output(
+            [sys.executable, "tools/benchmark_registry.py", "--asset-index"], cwd=ROOT
+        )
         inventory = json.loads(data)
         expected = {}
         listings = subprocess.check_output(["git", "ls-files", "-s", "-z", "benchmarks"], cwd=ROOT)
@@ -223,8 +251,10 @@ class BenchmarkRegistryTests(unittest.TestCase):
         assets = {row["path"]: row for row in inventory["assets"]}
         self.assertEqual(inventory["tracked_count"], len(expected))
         self.assertEqual({p: [a["git_mode"], a["git_oid"]] for p, a in assets.items()}, expected)
-        unresolved = sum(not row["declared_case_ids"] and not row["directory_case_ids"]
-                         for row in assets.values())
+        unresolved = sum(
+            not row["declared_case_ids"] and not row["directory_case_ids"]
+            for row in assets.values()
+        )
         self.assertEqual(inventory["unassigned_count"], unresolved)
         self.assertEqual(sum(inventory["unassigned_by_directory"].values()), unresolved)
         readme = assets["benchmarks/README.md"]
@@ -235,7 +265,8 @@ class BenchmarkRegistryTests(unittest.TestCase):
     def test_exact_evidence_lookup_preserves_shared_and_unassigned_paths(self):
         def owner(path):
             data = subprocess.check_output(
-                [sys.executable, "tools/benchmark_registry.py", "--owner-of", path], cwd=ROOT,
+                [sys.executable, "tools/benchmark_registry.py", "--owner-of", path],
+                cwd=ROOT,
             )
             return json.loads(data)
 
@@ -243,48 +274,73 @@ class BenchmarkRegistryTests(unittest.TestCase):
         item = owner(evidence)
         self.assertEqual(item["declared_case_ids"], ["benchmarks/case_pool/capillary_rise"])
         self.assertEqual(item["directory_case_ids"], [])
-        self.assertEqual(item["case_links"], [
-            {"case_id": "benchmarks/case_pool/capillary_rise", "roles": ["evidence"]},
-        ])
-        self.assertEqual(self.registry("--case", evidence),
-                         self.registry("--case", "benchmarks/case_pool/capillary_rise"))
-        original_blob = subprocess.check_output(["git", "ls-files", "-s", "--", evidence], cwd=ROOT,
-                                                text=True).split()[1]
+        self.assertEqual(
+            item["case_links"],
+            [
+                {"case_id": "benchmarks/case_pool/capillary_rise", "roles": ["evidence"]},
+            ],
+        )
+        self.assertEqual(
+            self.registry("--case", evidence),
+            self.registry("--case", "benchmarks/case_pool/capillary_rise"),
+        )
+        original_blob = subprocess.check_output(
+            ["git", "ls-files", "-s", "--", evidence], cwd=ROOT, text=True
+        ).split()[1]
         self.assertEqual(item["git_oid"], original_blob)
 
         shared = "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
         row = owner(shared)
-        self.assertEqual(row["declared_case_ids"], [
-            "benchmarks/verified/mcmp_stratified_poiseuille", "xval:mcmp_two_lattice_shan_chen",
-            "xval:mcmp_velocity_mixing",
-        ])
-        self.assertEqual(row["directory_case_ids"], ["benchmarks/verified/mcmp_stratified_poiseuille"])
-        self.assertEqual({case["id"] for case in self.registry("--case", shared)}, set(row["declared_case_ids"]))
-        self.assertEqual({link["case_id"]: link["roles"] for link in row["case_links"]}, {
-            "benchmarks/verified/mcmp_stratified_poiseuille": ["source"],
-            "xval:mcmp_two_lattice_shan_chen": ["reference_files"],
-            "xval:mcmp_velocity_mixing": ["reference_files"],
-        })
+        self.assertEqual(
+            row["declared_case_ids"],
+            [
+                "benchmarks/verified/mcmp_stratified_poiseuille",
+                "xval:mcmp_two_lattice_shan_chen",
+                "xval:mcmp_velocity_mixing",
+            ],
+        )
+        self.assertEqual(
+            row["directory_case_ids"], ["benchmarks/verified/mcmp_stratified_poiseuille"]
+        )
+        self.assertEqual(
+            {case["id"] for case in self.registry("--case", shared)}, set(row["declared_case_ids"])
+        )
+        self.assertEqual(
+            {link["case_id"]: link["roles"] for link in row["case_links"]},
+            {
+                "benchmarks/verified/mcmp_stratified_poiseuille": ["source"],
+                "xval:mcmp_two_lattice_shan_chen": ["reference_files"],
+                "xval:mcmp_velocity_mixing": ["reference_files"],
+            },
+        )
 
         manual = self.registry("--case", "couette_2d")[0]["tutorial"]["manual"]["path"]
-        self.assertEqual(owner(manual)["case_links"], [{"case_id": "couette_2d", "roles": ["tutorial.manual"]}])
+        self.assertEqual(
+            owner(manual)["case_links"], [{"case_id": "couette_2d", "roles": ["tutorial.manual"]}]
+        )
         readme = owner("benchmarks/README.md")
         self.assertEqual(readme["declared_case_ids"], [])
         self.assertEqual(readme["directory_case_ids"], [])
         self.assertEqual(readme["case_links"], [])
-        for flag, path in (("--owner-of", "benchmarks/no_such_governance_file"),
-                           ("--owner-of", "benchmarks"),
-                           ("--owner-of", "../outside_checkout"),
-                           ("--case", "benchmarks/README.md")):
-            result = subprocess.run([sys.executable, "tools/benchmark_registry.py", flag, path],
-                                    cwd=ROOT, capture_output=True)
+        for flag, path in (
+            ("--owner-of", "benchmarks/no_such_governance_file"),
+            ("--owner-of", "benchmarks"),
+            ("--owner-of", "../outside_checkout"),
+            ("--case", "benchmarks/README.md"),
+        ):
+            result = subprocess.run(
+                [sys.executable, "tools/benchmark_registry.py", flag, path],
+                cwd=ROOT,
+                capture_output=True,
+            )
             self.assertNotEqual(result.returncode, 0)
             self.assertFalse(result.stdout)
 
     def test_evidence_inventory_matches_tracked_roots_and_exact_registry_links(self):
         records = self.registry("--json")
         data = subprocess.check_output(
-            [sys.executable, "tools/benchmark_registry.py", "--evidence-index"], cwd=ROOT,
+            [sys.executable, "tools/benchmark_registry.py", "--evidence-index"],
+            cwd=ROOT,
         )
         index = json.loads(data)
         assets = {row["path"]: row for row in index["assets"]}
@@ -296,9 +352,11 @@ class BenchmarkRegistryTests(unittest.TestCase):
         scope = ("benchmarks", "docs", "development", "xval", "src/tensorlbm/verification/refdata")
         self.assertEqual(index["scope_roots"], list(scope))
         explicit = {}
+
         def declare(path, case_id, role):
             if path:
                 explicit.setdefault(path, {}).setdefault(case_id, set()).add(role)
+
         variants = {}
         fields = ("source", "config", "reference_files", "results", "documentation", "evidence")
         for record in records:
@@ -314,11 +372,19 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 if kind in record:
                     declare(record[kind].get("manifest"), case_id, "case_manifest")
             for entry in record["validation_matrix"]:
-                declare(entry["definition"].get("measure", {}).get("artifact"), case_id, "matrix.measure_artifact")
+                declare(
+                    entry["definition"].get("measure", {}).get("artifact"),
+                    case_id,
+                    "matrix.measure_artifact",
+                )
                 if comparison := entry.get("archived_comparison"):
                     declare(comparison.get("artifact"), case_id, "matrix.archived_artifact")
                     declare(comparison.get("path"), case_id, "matrix.comparison_report")
-        expected = {p for p in tracked if p in explicit or any(p.startswith(r + "/") or p == r for r in scope)}
+        expected = {
+            p
+            for p in tracked
+            if p in explicit or any(p.startswith(r + "/") or p == r for r in scope)
+        }
         self.assertEqual(index["tracked_count"], len(expected))
         self.assertEqual(set(assets), expected)
         for path, asset in assets.items():
@@ -327,23 +393,44 @@ class BenchmarkRegistryTests(unittest.TestCase):
             self.assertEqual(associations, explicit.get(path, {}))
             self.assertEqual(asset["declared_case_ids"], sorted(associations))
             parents = path.split("/")[:-1]
-            nearest = next(("/".join(parents[:n]) for n in range(len(parents), 0, -1)
-                            if "/".join(parents[:n]) in variants), None)
+            nearest = next(
+                (
+                    "/".join(parents[:n])
+                    for n in range(len(parents), 0, -1)
+                    if "/".join(parents[:n]) in variants
+                ),
+                None,
+            )
             self.assertEqual(asset["directory_case_ids"], sorted(variants.get(nearest, ())))
-        self.assertEqual({row["path"] for row in index["untracked_declarations"]}, set(explicit) - set(tracked))
-        self.assertEqual(index["unassigned_count"],
-                         sum(not row["declared_case_ids"] and not row["directory_case_ids"] for row in assets.values()))
+        self.assertEqual(
+            {row["path"] for row in index["untracked_declarations"]}, set(explicit) - set(tracked)
+        )
+        self.assertEqual(
+            index["unassigned_count"],
+            sum(
+                not row["declared_case_ids"] and not row["directory_case_ids"]
+                for row in assets.values()
+            ),
+        )
         self.assertEqual(sum(index["unassigned_by_directory"].values()), index["unassigned_count"])
 
-        old = json.loads(subprocess.check_output(
-            [sys.executable, "tools/benchmark_registry.py", "--asset-index"], cwd=ROOT,
-        ))
+        old = json.loads(
+            subprocess.check_output(
+                [sys.executable, "tools/benchmark_registry.py", "--asset-index"],
+                cwd=ROOT,
+            )
+        )
         for row in old["assets"]:
-            self.assertEqual(row, {k: v for k, v in assets[row["path"]].items() if k != "case_links"})
+            self.assertEqual(
+                row, {k: v for k, v in assets[row["path"]].items() if k != "case_links"}
+            )
         evidence_only = "benchmarks/case_pool/backward_step_armaly/evidence/cli_re100_m16/field.npz"
-        self.assertEqual(assets[evidence_only]["case_links"], [
-            {"case_id": "benchmarks/case_pool/backward_step_armaly", "roles": ["evidence"]},
-        ])
+        self.assertEqual(
+            assets[evidence_only]["case_links"],
+            [
+                {"case_id": "benchmarks/case_pool/backward_step_armaly", "roles": ["evidence"]},
+            ],
+        )
 
     def test_trt_and_beam_archive_cases_preserve_reference_assets(self):
         for name, ref, result in (
@@ -404,7 +491,9 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertIn(plot, variants[path]["evidence"])
         self.assertNotIn(evidence, variants[path]["results"])
         for directory, variant in variants.items():
-            self.assertTrue(all(asset.startswith(f"{directory}/evidence/") for asset in variant["evidence"]))
+            self.assertTrue(
+                all(asset.startswith(f"{directory}/evidence/") for asset in variant["evidence"])
+            )
             if directory != path:
                 self.assertNotIn(evidence, variant["evidence"])
         self.assertEqual(case["current_acceptance"], "not_evaluated")
@@ -425,12 +514,17 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertNotEqual(campaign["id"], matrix["id"])
         self.assertEqual(campaign["current_acceptance"], "not_evaluated")
         self.assertIn("src/tensorlbm/shallow_water.py", campaign["variants"][0]["source"])
-        self.assertIn("benchmarks/dam_break_ritter/replays/2026-11-21.json", campaign["variants"][0]["results"])
+        self.assertIn(
+            "benchmarks/dam_break_ritter/replays/2026-11-21.json",
+            campaign["variants"][0]["results"],
+        )
 
     def test_laplace_evidence_rounds_remain_distinct_and_unpromoted(self):
         import re
 
-        ledger_path = ROOT / "docs/architecture/migrations/shan-chen-laplace-evidence-index-2026-11-28.json"
+        ledger_path = (
+            ROOT / "docs/architecture/migrations/shan-chen-laplace-evidence-index-2026-11-28.json"
+        )
         ledger = json.loads(ledger_path.read_text())
         records = {row["id"]: row for row in self.registry("--json")}
         registered = [records[case_id] for case_id in ledger["case_registry"]["new_ids"]]
@@ -438,7 +532,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
         result_paths = []
         for case in registered:
             self.assertEqual(case["current_acceptance"], "not_evaluated")
-            variant, = case["variants"]
+            (variant,) = case["variants"]
             result_paths.extend(variant["results"])
             readme = ROOT / variant["path"] / "README.md"
             for target in re.findall(r"\]\(([^)]+)\)", readme.read_text()):
@@ -448,8 +542,9 @@ class BenchmarkRegistryTests(unittest.TestCase):
             data = (ROOT / row["path"]).read_bytes()
             self.assertEqual(len(data), row["size_bytes"])
             self.assertEqual(hashlib.sha256(data).hexdigest(), row["sha256"])
-            self.assertEqual(hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest(),
-                             row["git_blob"])
+            self.assertEqual(
+                hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest(), row["git_blob"]
+            )
         self.assertEqual(len(ledger["tracked_original_assets"]), 37)
         self.assertEqual(len(ledger["original_mission_branch_receipts"]), 5)
         self.assertEqual(ledger["exact_size_search"]["original_hash_matches"], 0)
@@ -473,8 +568,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertIn(f"{base}/round1/artifacts/results.json", variant["results"])
         self.assertIn(f"{base}/round2/artifacts/compact.json", variant["results"])
         self.assertEqual(sum(x.endswith(".png") for x in variant["evidence"]), 6)
-        self.assertIn("development/audit/m21400/AUDIT_M21378.md",
-                      variant["documentation"])
+        self.assertIn("development/audit/m21400/AUDIT_M21378.md", variant["documentation"])
 
     def test_single_drop_case_separates_formal_and_exploratory_histories(self):
         case_id = "benchmarks/pending/droplet_impact_3d_pool"
@@ -482,22 +576,29 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertEqual(case["id"], case_id)
         self.assertEqual(case["current_acceptance"], "not_evaluated")
         self.assertEqual(case["tutorial"], {})
-        variant, = case["variants"]
+        (variant,) = case["variants"]
         self.assertEqual(variant["archive_bucket"], "pending")
         directory = "benchmarks/water_entry/single_drop"
         self.assertIn(f"{directory}/protocol.json", variant["config"])
         self.assertIn(f"{directory}/fig5_experiment.csv", variant["reference_files"])
-        self.assertEqual(variant["results"], [
-            f"{case_id}/result.json", "docs/audits/spherical_entry_20261118/histories.zip",
-        ])
+        self.assertEqual(
+            variant["results"],
+            [
+                f"{case_id}/result.json",
+                "docs/audits/spherical_entry_20261118/histories.zip",
+            ],
+        )
         archive = "development/audit/drop_entry/cmb5_hydrorr_stability"
         self.assertIn(f"{archive}/cmb5_verdict.json", variant["evidence"])
         self.assertIn(f"{archive}/arms/cmb5_parity/result.json.gz", variant["evidence"])
 
     def test_remaining_xval_rounds_preserve_protocols_and_shared_bundle(self):
         records = {row["id"]: row for row in self.registry("--json")}
-        ledger = json.loads((ROOT / "docs/architecture/migrations/"
-                             "remaining-xval-rounds-index-2026-11-28.json").read_text())
+        ledger = json.loads(
+            (
+                ROOT / "docs/architecture/migrations/remaining-xval-rounds-index-2026-11-28.json"
+            ).read_text()
+        )
         fields = ("source", "config", "documentation", "reference_files", "results", "evidence")
         shared = ledger["intentionally_shared_asset"]["path"]
         for group in ledger["groups"]:
@@ -511,8 +612,11 @@ class BenchmarkRegistryTests(unittest.TestCase):
             self.assertEqual(len(group["legacy_files"]), group["legacy_count"])
             self.assertTrue(set(group["legacy_files"]) <= registered)
             for path in group["legacy_files"]:
-                owners = {case_id for case_id, record in records.items()
-                          if any(path in v.get(field, []) for v in record["variants"] for field in fields)}
+                owners = {
+                    case_id
+                    for case_id, record in records.items()
+                    if any(path in v.get(field, []) for v in record["variants"] for field in fields)
+                }
                 expected = {owner}
                 if path == shared:
                     expected.add(ledger["intentionally_shared_asset"]["previous_owner"])
@@ -522,19 +626,30 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertIn(shared, nebb["evidence"])
         self.assertNotIn(shared, nebb["results"])
         early = records["xval:nebb_steady_early_rounds"]["variants"][0]
-        self.assertEqual(early["results"], ["docs/board_audit/m17963/rerun/xval_nebb_bodyforce_driver.json"])
+        self.assertEqual(
+            early["results"], ["docs/board_audit/m17963/rerun/xval_nebb_bodyforce_driver.json"]
+        )
         method = records["benchmarks/case_pool/xval_method_selection"]
-        self.assertIn("benchmarks/case_pool/xval_method_selection/run_case.py", method["variants"][0]["source"])
-        self.assertFalse(method["standalone_campaign"]["criteria"]["historical_round1_all_oss_arms_within_15pct"])
+        self.assertIn(
+            "benchmarks/case_pool/xval_method_selection/run_case.py",
+            method["variants"][0]["source"],
+        )
+        self.assertFalse(
+            method["standalone_campaign"]["criteria"]["historical_round1_all_oss_arms_within_15pct"]
+        )
         self.assertNotIn("xval:pressure_tensor_equilibrium_transplant", records)
         self.assertNotIn("xval:scmp_two_component_planar_interface", records)
-        self.assertEqual(ledger["top_level_directories_before"], ledger["top_level_directories_after"])
+        self.assertEqual(
+            ledger["top_level_directories_before"], ledger["top_level_directories_after"]
+        )
         self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
         for original in ledger["entries"]:
             self.assertEqual(original["old_path"], original["new_path"])
             self.assertTrue(original["byte_identical"])
-            self.assertEqual(hashlib.sha256((ROOT / original["new_path"]).read_bytes()).hexdigest(),
-                             original["original_sha256"])
+            self.assertEqual(
+                hashlib.sha256((ROOT / original["new_path"]).read_bytes()).hexdigest(),
+                original["original_sha256"],
+            )
 
     def test_contact_angle_case_retains_all_archived_round_dependencies(self):
         (record,) = self.registry("--case", "xval:contact_angle_geodesic")
@@ -542,15 +657,25 @@ class BenchmarkRegistryTests(unittest.TestCase):
         root = "development/verification/contact-angle"
         self.assertIn(f"{root}/round-2/predeclared.json", variant["reference_files"])
         self.assertIn(f"{root}/round-3/summary_r3.json", variant["reference_files"])
-        self.assertIn(f"{root}/round-3/runs_r3/geometric_ghost__th070.0__baseline__xi3.npz", variant["evidence"])
+        self.assertIn(
+            f"{root}/round-3/runs_r3/geometric_ghost__th070.0__baseline__xi3.npz",
+            variant["evidence"],
+        )
         self.assertIn(f"{root}/wall-orientation/summary.json", variant["evidence"])
         self.assertIn(f"{root}/round-5/results_r5.json", variant["results"])
         self.assertEqual(record["current_acceptance"], "not_evaluated")
 
     def test_find_archived_assets_by_path(self):
         result = subprocess.run(
-            [sys.executable, "tools/benchmark_registry.py", "--find-asset", "M17444/AKAI2018_REPRO"],
-            cwd=ROOT, capture_output=True, check=True,
+            [
+                sys.executable,
+                "tools/benchmark_registry.py",
+                "--find-asset",
+                "M17444/AKAI2018_REPRO",
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            check=True,
         )
         paths = json.loads(result.stdout)["paths"]
         self.assertIn("development/audit/m17444/akai2018_repro/analytic_verification.json", paths)
@@ -564,18 +689,20 @@ class BenchmarkRegistryTests(unittest.TestCase):
         archive = "development/verification/ibm_epsilon_gram"
         self.assertIn(f"{archive}/results.json", variant["results"])
         self.assertIn(f"{archive}/manifest.json", variant["reference_files"])
-        for name in ("fig1_roundtrip.png", "fig2_epsilon_cost.png",
-                     "fig3_cd.png", "fig4_convergence.png"):
+        for name in (
+            "fig1_roundtrip.png",
+            "fig2_epsilon_cost.png",
+            "fig3_cd.png",
+            "fig4_convergence.png",
+        ):
             self.assertIn(f"{archive}/derived_figures/{name}", variant["evidence"])
 
     def test_legacy_xval_evidence_has_one_owner_without_current_acceptance(self):
         by_id = {record["id"]: record for record in self.registry("--json")}
         mapping = {
             "xval/LBM_WALL_ORDER_PARAMETER_WETTING": "xval:wall_order_parameter_wetting",
-            "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR":
-                "xval:single_component_poiseuille_force_anchor",
-            "xval/XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING":
-                "xval:pluggable_pseudopotential_guo_forcing",
+            "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR": "xval:single_component_poiseuille_force_anchor",
+            "xval/XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING": "xval:pluggable_pseudopotential_guo_forcing",
             "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION": "xval:pointwise_reference_regression",
             "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME": "xval:linear_interpolated_bounce_back",
         }
@@ -583,45 +710,74 @@ class BenchmarkRegistryTests(unittest.TestCase):
         for path, owner in mapping.items():
             record = by_id[owner]
             self.assertEqual(record["current_acceptance"], "not_evaluated")
-            registered = {asset for variant in record["variants"] for field in fields
-                          for asset in variant.get(field, [])}
+            registered = {
+                asset
+                for variant in record["variants"]
+                for field in fields
+                for asset in variant.get(field, [])
+            }
             original_paths = subprocess.check_output(
-                ["git", "ls-files", "--", path], cwd=ROOT, text=True,
+                ["git", "ls-files", "--", path],
+                cwd=ROOT,
+                text=True,
             ).splitlines()
             self.assertTrue(original_paths)
             self.assertTrue(set(original_paths) <= registered)
             for candidate in by_id.values():
                 if candidate["id"] == owner:
                     continue
-                self.assertFalse(any(asset.startswith(path + "/") for variant in candidate["variants"]
-                                     for field in fields for asset in variant.get(field, [])))
+                self.assertFalse(
+                    any(
+                        asset.startswith(path + "/")
+                        for variant in candidate["variants"]
+                        for field in fields
+                        for asset in variant.get(field, [])
+                    )
+                )
         pointwise = by_id["xval:pointwise_reference_regression"]
-        self.assertFalse(pointwise["cross_validation"]["criteria"]["historical_round1_all_arms_pass"])
+        self.assertFalse(
+            pointwise["cross_validation"]["criteria"]["historical_round1_all_arms_pass"]
+        )
         self.assertFalse(any("/d3q27/" in p for p in pointwise["variants"][0]["results"]))
-        self.assertTrue(any("/d3q27/predeclared.json" in p for p in pointwise["variants"][0]["config"]))
+        self.assertTrue(
+            any("/d3q27/predeclared.json" in p for p in pointwise["variants"][0]["config"])
+        )
         wall = by_id["xval:wall_order_parameter_wetting"]
-        self.assertFalse(wall["cross_validation"]["criteria"]["recorded_summary_gates"]["all_converged"])
-        forcing = by_id["xval:single_component_poiseuille_force_anchor"]["cross_validation"]["criteria"]
+        self.assertFalse(
+            wall["cross_validation"]["criteria"]["recorded_summary_gates"]["all_converged"]
+        )
+        forcing = by_id["xval:single_component_poiseuille_force_anchor"]["cross_validation"][
+            "criteria"
+        ]
         self.assertFalse(forcing["historical_recorded_gates"]["H4_stored_velocity_bias_lt_0.1pct"])
         alpha = by_id["xval:linear_interpolated_bounce_back"]["cross_validation"]["criteria"]
         self.assertEqual(alpha["primary_error_strictly_below"], 0.15)
         self.assertEqual(alpha["historical_alpha_followup"]["v1_reported_status"], "FAIL")
 
-        ledger = json.loads((ROOT / "docs/architecture/migrations/"
-                             "legacy-xval-evidence-index-2026-11-28.json").read_text())
-        self.assertEqual(ledger["top_level_directories_before"], ledger["top_level_directories_after"])
+        ledger = json.loads(
+            (
+                ROOT / "docs/architecture/migrations/legacy-xval-evidence-index-2026-11-28.json"
+            ).read_text()
+        )
+        self.assertEqual(
+            ledger["top_level_directories_before"], ledger["top_level_directories_after"]
+        )
         self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
         for asset in ledger["entries"]:
             self.assertEqual(asset["old_path"], asset["new_path"])
             self.assertTrue(asset["byte_identical"])
-            self.assertEqual(hashlib.sha256((ROOT / asset["new_path"]).read_bytes()).hexdigest(),
-                             asset["original_sha256"])
+            self.assertEqual(
+                hashlib.sha256((ROOT / asset["new_path"]).read_bytes()).hexdigest(),
+                asset["original_sha256"],
+            )
 
     def test_matrix_lookup_uses_exact_artifacts_and_preserves_verdict_scope(self):
         (ship,) = self.registry("--case", "matrix:ship_resistance_suboff")
         self.assertEqual(ship["id"], "suboff_re1000")
-        entry, = ship["validation_matrix"]
-        self.assertEqual(entry["definition"]["measure"]["artifact"], entry["archived_comparison"]["artifact"])
+        (entry,) = ship["validation_matrix"]
+        self.assertEqual(
+            entry["definition"]["measure"]["artifact"], entry["archived_comparison"]["artifact"]
+        )
         self.assertTrue(entry["references"])
         self.assertEqual(ship["current_acceptance"], "not_evaluated")
 
@@ -629,11 +785,15 @@ class BenchmarkRegistryTests(unittest.TestCase):
         entries = [e for row in records for e in row["validation_matrix"]]
         matrix = json.loads((ROOT / "benchmarks/validation_matrix/matrix.json").read_text())
         self.assertCountEqual([e["id"] for e in entries], [c["id"] for c in matrix["cases"]])
-        report = json.loads((ROOT / "benchmarks/validation_matrix/BENCHMARK_REF_VS_GOT.json").read_text())
+        report = json.loads(
+            (ROOT / "benchmarks/validation_matrix/BENCHMARK_REF_VS_GOT.json").read_text()
+        )
         reported = {row["case"]: row["status"] for row in report["cases"]}
         for entry in entries:
             comparison = entry["archived_comparison"]
-            self.assertEqual(None if comparison is None else comparison["status"], reported.get(entry["id"]))
+            self.assertEqual(
+                None if comparison is None else comparison["status"], reported.get(entry["id"])
+            )
 
     def test_phasefield_poiseuille_uses_existing_case_and_decoded_figures(self):
         (case,) = self.registry("--case", "campaign:phasefield_mcmp_poiseuille")
@@ -641,14 +801,13 @@ class BenchmarkRegistryTests(unittest.TestCase):
         base = "benchmarks/phasefield_mcmp_poiseuille"
         variant = case["variants"][0]
         self.assertIn(f"{base}/reference/round1.py", variant["source"])
-        self.assertIn(f"{base}/evidence/m18190/xval_poiseuille_results.json",
-                      variant["results"])
+        self.assertIn(f"{base}/evidence/m18190/xval_poiseuille_results.json", variant["results"])
         self.assertEqual(sum(p.endswith(".png") for p in variant["evidence"]), 4)
 
     def test_xval_registration_preserves_archived_and_replayed_results(self):
         (case,) = self.registry("--case", "xval:ludwig_fe_stress")
         self.assertEqual(case["current_acceptance"], "not_evaluated")
-        variant, = case["variants"]
+        (variant,) = case["variants"]
         canonical = "benchmarks/cross_validation/ludwig_fe_stress"
         self.assertEqual(variant["path"], canonical)
         self.assertEqual(self.registry("--case", canonical), [case])
@@ -656,10 +815,13 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertEqual(case["cross_validation"]["criteria"]["threshold"], 0.15)
         original, replay, ledger = (ROOT / path for path in variant["results"])
         evidence = json.loads(ledger.read_text())
-        self.assertEqual(hashlib.sha256(original.read_bytes()).hexdigest(),
-                         evidence["compatibility"]["archive_sha256"])
-        self.assertEqual(hashlib.sha256(replay.read_bytes()).hexdigest(),
-                         evidence["run"]["result_sha256"])
+        self.assertEqual(
+            hashlib.sha256(original.read_bytes()).hexdigest(),
+            evidence["compatibility"]["archive_sha256"],
+        )
+        self.assertEqual(
+            hashlib.sha256(replay.read_bytes()).hexdigest(), evidence["run"]["result_sha256"]
+        )
         summary = json.loads(replay.read_text())["summary"]
         self.assertTrue(summary["pass_15pct"])
         self.assertGreater(summary["worst_force_diff_rel"], 1.0)
@@ -701,27 +863,28 @@ class BenchmarkRegistryTests(unittest.TestCase):
         path = "benchmarks/verified/poiseuille_3d_duct/duct_ar05"
         (record,) = self.registry("--case", path)
         self.assertEqual(record["id"], "poiseuille_3d_duct")
-        self.assertEqual({variant["path"] for variant in record["variants"]},
-                         {path, path.rsplit("/", 1)[0]})
-
+        self.assertEqual(
+            {variant["path"] for variant in record["variants"]}, {path, path.rsplit("/", 1)[0]}
+        )
 
     def test_cavity_three_way_archive_keeps_formal_case_separate(self):
         (case,) = self.registry("--case", "xval:cavity_three_way")
         self.assertEqual(case["current_acceptance"], "not_evaluated")
         archive = "development/verification/cavity_three_way"
-        variant, = case["variants"]
+        (variant,) = case["variants"]
         self.assertEqual(variant["results"], [f"{archive}/artifacts/comparison.json"])
         self.assertIn(f"{archive}/REPORT.md", variant["documentation"])
         self.assertIn(f"{archive}/mpi4py_shim/mpi4py/MPI.py", variant["evidence"])
         self.assertNotIn(f"{archive}/mpi4py_shim/mpi4py/MPI.py", variant["source"])
         original = json.loads((ROOT / variant["results"][0]).read_text())
-        completed, = [spec for spec in original["specs"] if spec["W"] == 64 and spec["re"] == 100]
+        (completed,) = [spec for spec in original["specs"] if spec["W"] == 64 and spec["re"] == 100]
         self.assertFalse(completed["verdict"]["inter_tool_pass"])
-        self.assertEqual(sum(spec["verdict"]["inter_tool_pass"] is None for spec in original["specs"]), 3)
+        self.assertEqual(
+            sum(spec["verdict"]["inter_tool_pass"] is None for spec in original["specs"]), 3
+        )
         (formal,) = self.registry("--case", "benchmarks/verified/cavity/re100")
         self.assertNotEqual(formal["id"], case["id"])
         self.assertEqual(formal["current_acceptance"], "not_evaluated")
-
 
     def test_no_mcmp_partial_matrix_and_kernel_results_have_distinct_ownership(self):
         (layered,) = self.registry("--case", "xval:no_mcmp_layered_poiseuille")
@@ -731,18 +894,23 @@ class BenchmarkRegistryTests(unittest.TestCase):
         layer_variant = layered["variants"][0]
         kernel_variant = kernel["variants"][0]
         self.assertEqual(
-            layered["cross_validation"]["criteria"]["full_matrix_minimum_arms_existing_test"], 15,
+            layered["cross_validation"]["criteria"]["full_matrix_minimum_arms_existing_test"],
+            15,
         )
         self.assertNotEqual(layer_variant["results"], kernel_variant["results"])
         partial = json.loads((ROOT / layer_variant["results"][0]).read_text())
         self.assertTrue(partial["quick"])
         self.assertEqual(len(partial["runs"]), 2)
         self.assertFalse(partial["verdict"]["all_declared_thresholds_pass"])
-        ledger_path = ROOT / "docs/architecture/migrations/round1-two-phase-package-authority-2026-11-28.json"
+        ledger_path = (
+            ROOT / "docs/architecture/migrations/round1-two-phase-package-authority-2026-11-28.json"
+        )
         ledger = json.loads(ledger_path.read_text())["followup_evidence_registration"]
         self.assertFalse(ledger["full_matrix_recovered"])
         self.assertEqual(len(ledger["source_snapshots"]), 5)
-        fresh_ledger_path = ROOT / "docs/architecture/migrations/layered-poiseuille-full-replay-2026-11-28.json"
+        fresh_ledger_path = (
+            ROOT / "docs/architecture/migrations/layered-poiseuille-full-replay-2026-11-28.json"
+        )
         fresh = json.loads(fresh_ledger_path.read_text())
         self.assertFalse(fresh["historical_full_matrix_recovered"])
         self.assertEqual(fresh["fresh_run_count"], 21)
@@ -752,8 +920,9 @@ class BenchmarkRegistryTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(data).hexdigest(), row["sha256"])
             self.assertEqual(len(data), row["size_bytes"])
         self.assertIn(str(fresh_ledger_path.relative_to(ROOT)), layer_variant["evidence"])
-        self.assertTrue(all(row["actual_run_count"] == 2 and row["quick"]
-                            for row in ledger["source_snapshots"]))
+        self.assertTrue(
+            all(row["actual_run_count"] == 2 and row["quick"] for row in ledger["source_snapshots"])
+        )
         aggregate = json.loads((ROOT / kernel_variant["results"][0]).read_text())
         chunks = {}
         for row in ledger["unchanged_gate_chunk_objects"]:
@@ -770,10 +939,13 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertFalse(offline["solver_invoked"])
         self.assertEqual(offline["scientific_acceptance"], "not_evaluated")
         result = offline["result"]
-        self.assertEqual(hashlib.sha256((ROOT / result["path"]).read_bytes()).hexdigest(),
-                         result["sha256"])
+        self.assertEqual(
+            hashlib.sha256((ROOT / result["path"]).read_bytes()).hexdigest(), result["sha256"]
+        )
         all_ids = {row["id"] for row in self.registry("--json")}
-        self.assertTrue(set(ledger["new_case_ids"] + ledger["retained_distinct_case_ids"]) <= all_ids)
+        self.assertTrue(
+            set(ledger["new_case_ids"] + ledger["retained_distinct_case_ids"]) <= all_ids
+        )
 
 
 if __name__ == "__main__":

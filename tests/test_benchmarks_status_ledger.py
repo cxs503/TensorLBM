@@ -7,6 +7,7 @@ cross-checked. These tests pin the detection logic on synthetic fixtures (so a
 regression cannot hide behind the current state of the repo) and then assert
 the live invariants of this repository.
 """
+
 from __future__ import annotations
 
 import json
@@ -121,7 +122,9 @@ def test_write_is_idempotent_and_registration_converges(fixture: Path):
     assert state["benchmarks/STATUS.md"] == "unchanged"
     assert state["benchmarks/pending/README.md"] == "unchanged"
     assert (fixture / "benchmarks" / "STATUS.md").read_text(encoding="utf-8") == first
-    assert (fixture / "benchmarks" / "pending" / "README.md").read_text(encoding="utf-8") == pend_first
+    assert (fixture / "benchmarks" / "pending" / "README.md").read_text(
+        encoding="utf-8"
+    ) == pend_first
     # gamma is registered by the generated block, so the second pass is clean.
     led = L.build_ledger(fixture)
     assert not any(v["id"] == "unregistered_pending_case" for v in led["violations"]["hard"])
@@ -150,7 +153,9 @@ def test_generated_artifact_gate_rejects_edited_markdown_with_current_json(fixtu
     L.write_artifacts(L.build_ledger(fixture), fixture)
     pending = fixture / L.PENDING_INDEX
     text = pending.read_text(encoding="utf-8")
-    pending.write_text(text.replace("机器台账（自动生成", "改写台账（自动生成", 1), encoding="utf-8")
+    pending.write_text(
+        text.replace("机器台账（自动生成", "改写台账（自动生成", 1), encoding="utf-8"
+    )
     errors = L.generated_artifact_errors(L.build_ledger(fixture), fixture)
     assert errors == [f"{L.PENDING_INDEX}: stale generated Markdown block"]
 
@@ -183,6 +188,7 @@ def test_ledger_json_artifact_is_current():
     assert committed["counts"] == live["counts"]
     assert [c["case"] for c in committed["cases"]] == [c["case"] for c in live["cases"]]
     assert L.generated_artifact_errors(live, ROOT) == []
+
 
 def test_unverified_index_and_portable_evidence_path(fixture: Path):
     text = "| [alpha](alpha/) | ⚠️ | awaiting independent reference |"

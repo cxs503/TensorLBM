@@ -11,7 +11,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 import time
 from pathlib import Path
@@ -23,10 +22,6 @@ if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from tensorlbm.mcmp_verification_surface import (
-    J1_TOL,
-    J2_TOL,
-    J3_TOL,
-    J4_TOL,
     run_verification_surface,
 )
 
