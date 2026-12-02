@@ -20,6 +20,18 @@ J. Latt, "Choice of units in lattice Boltzmann simulations",
   Palabos Documentation (2008).
 """
 
+from .campaign import find_bug_suspects, run_campaign
+from .case_spec import DEFAULT_SPEC, TG2DSpec, boosted_spec
+from .metrics import (
+    exact_K,
+    exact_phase_rate,
+    exact_velocity,
+    field_l2_error_pct,
+    fit_exp_rate,
+    mode_phase_deg,
+    peak_position_fraction,
+)
+from .runners import run_tensorlbm
 from .converter import LbtStyleConverter
 from .case_schema import CaseSchema, bootstrap_from_schema
 from .xval_benchmark import run_xval
@@ -29,4 +41,17 @@ __all__ = [
     "CaseSchema",
     "bootstrap_from_schema",
     "run_xval",
+    "DEFAULT_SPEC",
+    "TG2DSpec",
+    "boosted_spec",
+    "exact_K",
+    "exact_phase_rate",
+    "exact_velocity",
+    "field_l2_error_pct",
+    "find_bug_suspects",
+    "fit_exp_rate",
+    "mode_phase_deg",
+    "peak_position_fraction",
+    "run_campaign",
+    "run_tensorlbm",
 ]

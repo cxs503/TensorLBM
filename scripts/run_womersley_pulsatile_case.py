@@ -46,7 +46,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from tensorlbm.verification.womersley_pulsatile import (  # noqa: E402
+from tensorlbm.verification.womersley_pulsatile.legacy_lbm import (  # noqa: E402
     CASE_KEY,
     GATE,
     ChannelPulsatileConfig,

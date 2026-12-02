@@ -26,7 +26,7 @@ import math
 import numpy as np
 import pytest
 
-from tensorlbm.verification.womersley_pulsatile import (
+from tensorlbm.verification.womersley_pulsatile.legacy_lbm import (
     GATE,
     ChannelPulsatileConfig,
     channel_centreline_phasor,
