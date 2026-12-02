@@ -1,5 +1,8 @@
 # m4644 CI heal note — analytic verification re-opened from current `main`
 
+> 2026-12-02 补记。[当前复跑入口与产物](lbm_analytic_verification_r1.md#7-复现)已迁至案例目录。以下保留历史路径及当次记录。
+
+
 **背景.** PR #673（m4644，验证债 burn-down）由 owner 于 2026-11-05 裁定关闭，
 本次从 **当前 `main`（`b3d9ba46`）重切分支**重开，只补原 PR 被提交门禁滤除、
 且尚未落在 `main` 上的产物。这份笔记记录**重开后的验证路径**与**哪些部分不需要

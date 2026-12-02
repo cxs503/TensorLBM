@@ -46,6 +46,16 @@ RETIRED_ROOT_DIRECTORIES = {
     "tmp",
 }
 RETIRED_FILES = {
+    "scripts/run_sixdof_rotation_validation.py",
+    "scripts/run_lbm_weakly_compressible_campaign.py",
+    "scripts/run_dg_verification.py",
+    "scripts/plot_dg_verification.py",
+    "scripts/verdict_dg_verification.py",
+    "scripts/run_lbm_von_neumann_stability_campaign.py",
+    "scripts/summarize_lbm_von_neumann_campaign.py",
+    "scripts/run_gap_diff_boundary_grad.py",
+    "scripts/plot_ci_gate_evidence.py",
+    "scripts/verify_lbm_analytic_convergence.py",
     "scripts/recompute_mm_errors.py",
     "scripts/generate_acoustic_wave_figures.py",
     "scripts/generate_pore_scale_figures.py",

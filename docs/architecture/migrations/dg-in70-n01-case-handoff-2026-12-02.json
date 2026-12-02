@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "base_main": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+  "base_main_tree": "9ae9baa9fdbf11dc7c2254934adb1306ab1bf1a4",
+  "dependent_draft_head": "6d7a689489feffe6fd9f0afdc0f5837845f6e35c",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts": {
+    "main": 541,
+    "parent": 483,
+    "candidate": 480
+  },
+  "entries": [
+    {
+      "old_path": "scripts/run_dg_verification.py",
+      "new_path": "benchmarks/case_pool/dg_convection_diffusion_in70_n01/run_dg_verification.py",
+      "original_git_blob": "a67a50b5ddcf619073aa2b46b583f940fcddd641",
+      "mode": "100644",
+      "original_sha256": "68ebafb971b0791177a195fc960c6eeef8e3772fd7d871f20f5bffaad0fb3cb7",
+      "candidate_sha256": "9310ad287bf6cb55dbde2a6f1e82d5e51bdb274476caf79537125ae196bbf8c3",
+      "original_size_bytes": 3993,
+      "candidate_size_bytes": 4228
+    },
+    {
+      "old_path": "scripts/plot_dg_verification.py",
+      "new_path": "benchmarks/case_pool/dg_convection_diffusion_in70_n01/plot_dg_verification.py",
+      "original_git_blob": "a7a865026a98df30e0d7b17be513c51e66beb951",
+      "mode": "100644",
+      "original_sha256": "5ba70fed8912c6f3853a575a60cf5fd2cb9574b79c1bc14a016614db1cf46a41",
+      "candidate_sha256": "17e0b17c024577847e2c84ab2ba5a7ebfc1b070b40cdceb4db972edd3c6b0692",
+      "original_size_bytes": 8880,
+      "candidate_size_bytes": 9327
+    },
+    {
+      "old_path": "scripts/verdict_dg_verification.py",
+      "new_path": "benchmarks/case_pool/dg_convection_diffusion_in70_n01/verdict_dg_verification.py",
+      "original_git_blob": "7613bac40aad6aaf35e6dd7ff77a6e89cf0136c8",
+      "mode": "100644",
+      "original_sha256": "d87d08f9eedc173030066051707d483bc2a180666b901f93ee8517fb720c2fd7",
+      "candidate_sha256": "a62d2e9bb329072c02e1cb3d8f8755b23b50721647a598dacea7a5f2b2bea9b3",
+      "original_size_bytes": 5984,
+      "candidate_size_bytes": 5959
+    }
+  ],
+  "dependencies": {
+    "solver_docstring_only": {
+      "path": "src/tensorlbm/dg_verification/benchmarks.py",
+      "before_sha256": "9eb825d439be3862ee01093e53ec4ddebb91a205a5e2d2771f1e00e35eca24ac",
+      "after_sha256": "1ff1a87231cc064a310e160b44da3f75051de8500ad3d4ccc4e28c8c3411a87c"
+    },
+    "cross_reference": "benchmarks/verified/sod_shock_tube",
+    "active_consumers": [
+      "docs/IN70_N01_dg_convection_diffusion.md",
+      "benchmarks/case_pool/dg_convection_diffusion_in70_n01/benchmark_case.json"
+    ]
+  },
+  "original_evidence_gap": "No IN70_N01 raw outputs or figure files under the original path in the baseline Git tree. IN68-N04 archived DG evidence is a separate case.",
+  "compatibility": {
+    "cli": "Run from the checkout root with PYTHONPATH=src. Same options and repository-relative artifacts/IN70_N01 outputs.",
+    "replay_commands": [
+      "python benchmarks/case_pool/dg_convection_diffusion_in70_n01/run_dg_verification.py --bench all --cone-n 4 8 12 --mms-n 4 8 12 --mms-degrees 1 2 --sod-n 40 80 --iso-n 2000 --square-n 30 60",
+      "python benchmarks/case_pool/dg_convection_diffusion_in70_n01/plot_dg_verification.py",
+      "python benchmarks/case_pool/dg_convection_diffusion_in70_n01/verdict_dg_verification.py"
+    ],
+    "environment": "x86_64 CPU, Python 3.12.14, numpy 2.3.5, matplotlib 3.11.2, one BLAS thread",
+    "outputs": [
+      {
+        "output": "VERDICT.json",
+        "before_sha256": "db3992ef6747680472f54b680b839be580e5be9d063047d0eaba84f5f7f74ab7",
+        "after_sha256": "db3992ef6747680472f54b680b839be580e5be9d063047d0eaba84f5f7f74ab7",
+        "byte_identical": true
+      },
+      {
+        "output": "fields_all.npz",
+        "before_sha256": "92027079cb4e0a74f19ff6b13b2479e6b322cc154a05e811b38089b9231e4a96",
+        "after_sha256": "92027079cb4e0a74f19ff6b13b2479e6b322cc154a05e811b38089b9231e4a96",
+        "byte_identical": true
+      },
+      {
+        "output": "figures/fig1_convergence.png",
+        "before_sha256": "8bde28a5fc972dad3e1db4d84ff2bd7f99e3f5209aa0cb7cfa787ce96b61545a",
+        "after_sha256": "8bde28a5fc972dad3e1db4d84ff2bd7f99e3f5209aa0cb7cfa787ce96b61545a",
+        "byte_identical": true
+      },
+      {
+        "output": "figures/fig3_sod.png",
+        "before_sha256": "86857e6559e25830bd642a23a0d4e61e83657bcf4735528ee2608ecee57b8fbb",
+        "after_sha256": "86857e6559e25830bd642a23a0d4e61e83657bcf4735528ee2608ecee57b8fbb",
+        "byte_identical": true
+      },
+      {
+        "output": "figures/fig4_square_wave.png",
+        "before_sha256": "01f34439653e07f0e45ccd800a691fee8a03bca5c90edc1fd5823247dfba6c29",
+        "after_sha256": "01f34439653e07f0e45ccd800a691fee8a03bca5c90edc1fd5823247dfba6c29",
+        "byte_identical": true
+      },
+      {
+        "output": "figures/fig5_mass_ledger.png",
+        "before_sha256": "d34599a65b1d2de043dc1f5a954154b1fb693b9a5fd220a305dabba116e35263",
+        "after_sha256": "d34599a65b1d2de043dc1f5a954154b1fb693b9a5fd220a305dabba116e35263",
+        "byte_identical": true
+      },
+      {
+        "output": "mass_ledger.json",
+        "before_sha256": "a54f4c620fc935d5174e71673eecfdb6ccc0a8b019844e523a284d0f03e474d6",
+        "after_sha256": "a54f4c620fc935d5174e71673eecfdb6ccc0a8b019844e523a284d0f03e474d6",
+        "byte_identical": true
+      },
+      {
+        "output": "mms.json",
+        "before_sha256": "386a74fea00b2bc0044066d9bd88feaaedb928c0a27145211fc17969e6b336ef",
+        "after_sha256": "17e7bd7bc172a00d4cfdf877a25969e583a418671b1042e1dd3a98d681d84b57",
+        "byte_identical": false
+      },
+      {
+        "output": "rotating_cone.json",
+        "before_sha256": "68b76641a4adfbb60f3949bce83c02f4144c640a51245c634c963ada12517737",
+        "after_sha256": "0789ac62cf7f6e66659e5863ea5597c8b2e01858996eb070259cf110370c2bea",
+        "byte_identical": false
+      },
+      {
+        "output": "sod.json",
+        "before_sha256": "b9e3f7de94a84ad6bc0b713322b29915d7e6444b7c054c0b01504c677271239c",
+        "after_sha256": "724560a355999592ce388263c8834b5a7b0bceee5800137ad26a590cfb94a9d9",
+        "byte_identical": false
+      },
+      {
+        "output": "sod_isothermal.json",
+        "before_sha256": "c0fda68d6bd211527d8d98163a584f33f6c348a23a2055a8b76a83b85ca8d82f",
+        "after_sha256": "9e8df45ee62aff8404e7cff64d53db41f5404d4b59eb049c34b8fc2adebcc885",
+        "byte_identical": false
+      },
+      {
+        "output": "square_wave.json",
+        "before_sha256": "a6c12d2c0d0bb8bad2c267c5f25a18d37326a7cbd62a59d2d92b40def01bc4fe",
+        "after_sha256": "a6c12d2c0d0bb8bad2c267c5f25a18d37326a7cbd62a59d2d92b40def01bc4fe",
+        "byte_identical": true
+      }
+    ],
+    "replay_archive": {
+      "path": "benchmarks/case_pool/dg_convection_diffusion_in70_n01/replay/comparison.json.gz",
+      "sha256": "33c3e4c6e06777a124d31c5d0a8e1e4c562dbb9c4317fed9b8e13d7b938d1b30"
+    },
+    "verdict_counted_pass": 3,
+    "verdict_counted_fail": 3,
+    "isothermal_sod_pass_up_to_t200": false,
+    "note": "JSON differs only in measured wall_s fields. Non-JSON outputs match byte-for-byte. Both phases used the original 2000-cell isothermal domain. Other grids are reduced. Archive stores raw JSON, with figure and array hashes for regeneration.",
+    "baseline_and_candidate_tests": {
+      "command": "python -m pytest -q tests/test_dg_verification.py",
+      "passed": 35,
+      "failed": [
+        "tests/test_dg_verification.py::TestBenchmarks::test_isothermal_sod_shock_position",
+        "tests/test_dg_verification.py::TestOperators::test_constant_field_is_steady[3]",
+        "tests/test_dg_verification.py::TestOperators::test_rhs_is_mass_conserving[3]"
+      ],
+      "classification": "Same failures on main and the candidate, zero introduced."
+    }
+  },
+  "scientific_acceptance": "Full protocol not rerun. Baseline DG degree-3 diffusion and isothermal shock test failures retained without altering algorithms or thresholds.",
+  "retained_roots": {
+    "scripts": "Remaining compatibility consumers require further verification.",
+    "xval": "Original data and campaign compatibility gaps remain in the existing ledgers.",
+    "models": "Published checkpoint retrieval and compatible relocation remain deferred."
+  }
+}

@@ -11,7 +11,7 @@ Covers :mod:`tensorlbm.stability.von_neumann` and
 
 The box experiments here use ``n = 16`` and short runs to keep the suite fast;
 the full campaign runs at ``n = 32`` with 4000-5000 steps
-(``scripts/run_lbm_von_neumann_stability_campaign.py``).
+(``development/verification/von_neumann_p155_n08/run_lbm_von_neumann_stability_campaign.py``).
 """
 
 from __future__ import annotations

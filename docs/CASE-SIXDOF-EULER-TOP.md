@@ -34,7 +34,8 @@ Same metric functions are applied to the analytic solution itself, so no number 
 Falsification: the reference frequency is deliberately shifted by 0.05 rad/s (10% of Ω)
 and the same gate must fail.
 
-Reproduce: `python scripts/run_sixdof_rotation_validation.py`
+Reproduce in a disposable checkout: `python benchmarks/case_pool/sixdof_euler_top/run.py`. The
+runner writes local artifacts and regenerates this report.
 (tests: `pytest tests/test_sixdof_rotation_validation.py`).
 
 ## 3. Results (programmatic, `artifacts/sixdof_rotation_validation/summary.json`)
@@ -70,13 +71,18 @@ rel inf = 1.799e-01 — the gate rejects a wrong reference by a factor
 20 over the accepted error.
 
 ## 4. Figures
+[CPU replay figure](../benchmarks/case_pool/sixdof_euler_top/evidence/figure.png) and
+[measured summary](../benchmarks/case_pool/sixdof_euler_top/evidence/summary.json)
+are available from the 2026-12-02 run.
+
 `artifacts/sixdof_rotation_validation/figure.png` — (a) ω1 from the library path vs the exact
 symmetric top, (b) log-log dt refinement with the fitted slope, (c) |ω1| growth for the
 intermediate-axis case against the linear rate.
 
 ## 5. Caveats
 - Explicit Euler on the gyroscopic term is **not** symplectic, so T and |Iω| drift secularly
-  at O(dt) (2.3e−3 over 12 s at dt = 0.02). This is reported, not hidden; refinement reduces it.
+  at O(dt). Over 12 s, the relative energy drift is 9.43e−3 at dt = 0.02 and
+  2.31e−3 at dt = 0.005.
 - The Dzhanibekov fit is **semi-quantitative**: the exact solution is cnoidal, so the
   exponential band fit depends on the chosen amplitude window (bands 1e−3..5e−3 and
   2e−3..1e−2 differ by ~10%). Band and tolerance are stated (20%).

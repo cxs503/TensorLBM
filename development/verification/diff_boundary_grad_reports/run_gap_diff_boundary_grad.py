@@ -35,11 +35,11 @@ Everything is written to ``artifacts/GAP-DIFFLBM-BOUNDARY-GRAD/``.
 
 Reproduce (full run, ~20 min on 8 cores)::
 
-    python scripts/run_gap_diff_boundary_grad.py --mode full
+    python development/verification/diff_boundary_grad_reports/run_gap_diff_boundary_grad.py --mode full
 
 Fast smoke run (~1 min)::
 
-    python scripts/run_gap_diff_boundary_grad.py --mode quick
+    python development/verification/diff_boundary_grad_reports/run_gap_diff_boundary_grad.py --mode quick
 """
 
 from __future__ import annotations
@@ -54,7 +54,7 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm.diff_boundary_grad import DiffChannel2D  # noqa: E402
 

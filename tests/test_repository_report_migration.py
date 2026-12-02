@@ -1485,18 +1485,48 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                     if row["verification"] == path.relative_to(REPO).as_posix()}
         self.assertEqual(rows, {r["old_path"]: r["new_path"] for r in ledger["entries"]})
         self.assertEqual(len(rows), 2)
+        followup_path = path.parent / "diff-boundary-driver-handoff-2026-12-02.json"
+        followup = json.loads(followup_path.read_text())
+        updates = {row["old_path"]: row for row in followup["entries"]}
+        replay = followup["replay"]
+        self.assertEqual(replay["old_and_new_exit_status"], [0, 0])
+        self.assertEqual(
+            hashlib.sha256((REPO / replay["evidence_path"]).read_bytes()).hexdigest(),
+            replay["evidence_sha256"],
+        )
+
+        def bytes_at_previous_revision(relative_path):
+            if relative_path not in updates:
+                return (REPO / relative_path).read_bytes()
+            row = updates[relative_path]
+            destination = REPO / row["new_path"]
+            self.assert_fingerprint(destination, row["current_sha256"], row["current_size_bytes"])
+            previous = destination.read_bytes()
+            for edit in reversed(row["path_only_replacements"]):
+                self.assertEqual(previous.count(edit["new"].encode()), edit["count"])
+                previous = previous.replace(edit["new"].encode(), edit["old"].encode())
+            self.assertEqual(hashlib.sha256(previous).hexdigest(), row["original_sha256"])
+            return previous
+
         for row in ledger["entries"] + ledger["consumer_edits"]:
             if row["old_path"] != row["new_path"]:
                 self.assertFalse(subprocess.check_output(
                     ["git", "ls-files", "--", row["old_path"]], cwd=REPO))
-            destination = REPO / row["new_path"]
-            self.assert_fingerprint(destination, row["current_sha256"], row["current_size_bytes"])
-            original = destination.read_bytes()
+            original = bytes_at_previous_revision(row["new_path"])
+            self.assertEqual(len(original), row["current_size_bytes"])
+            self.assertEqual(hashlib.sha256(original).hexdigest(), row["current_sha256"])
             for edit in reversed(row["path_only_replacements"]):
                 original = original.replace(edit["new"].encode(), edit["old"].encode())
             self.assertEqual(hashlib.sha256(original).hexdigest(), row["original_sha256"])
         for row in ledger["unchanged_prior_archive"] + ledger["unchanged_active_source"]:
-            self.assert_fingerprint(REPO / row["path"], row["sha256"], row["size_bytes"])
+            content = bytes_at_previous_revision(row["path"])
+            self.assertEqual(len(content), row["size_bytes"])
+            self.assertEqual(hashlib.sha256(content).hexdigest(), row["sha256"])
+        (moved,) = [row for row in updates.values() if row["old_path"] != row["new_path"]]
+        self.assertFalse(subprocess.check_output(
+            ["git", "ls-files", "--", moved["old_path"]], cwd=REPO))
+        self.assertTrue(subprocess.check_output(
+            ["git", "ls-files", "--", moved["new_path"]], cwd=REPO))
         self.assertEqual(len(ledger["unchanged_prior_archive"]), 30)
         self.assertEqual(len(ledger["replay"]["outputs"]), 4)
         self.assertFalse(ledger["science"]["full_scientific_replay_performed"])

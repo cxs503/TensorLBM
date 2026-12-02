@@ -13,7 +13,7 @@ Produces (under ``--out``, default ``artifacts/lbm_von_neumann_p155_n08``):
 
 Usage
 -----
-    python scripts/run_lbm_von_neumann_stability_campaign.py [--out DIR] [--quick]
+    python development/verification/von_neumann_p155_n08/run_lbm_von_neumann_stability_campaign.py [--out DIR] [--quick]
 """
 
 from __future__ import annotations

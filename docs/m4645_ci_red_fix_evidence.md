@@ -68,24 +68,25 @@ $ python tools/check_repository_layout.py           # -> root-file: AGENTS.md / 
 
 ## 6. 归档图
 
-`assets/m4645/ci_gates.png`，由 `scripts/plot_ci_gate_evidence.py` 生成：
+`assets/m4645/ci_gates.png` 由 [归档图脚本](../development/verification/lbm_analytic_verification/plot_ci_gate_evidence.py) 生成。
+
+2026-12-02 补记。此图的左面板沿用下文所列历史 CI 计数。右面板采用 [x86_64 CPU 复跑账本](../benchmarks/case_pool/d3q19_bgk_analytic_verification/evidence/convergence.json)。此前的原始图在迁移基线的 Git 树中缺失。
 
 ![CI 门禁红态归档 + 解析解误差账本](assets/m4645/ci_gates.png)
 
 *图：左 = 四个真红门禁的违规计数（红→绿，归档值）；右 = 四个解析解案例的实测相对误差 vs 1% 验收线（对数轴，取自 `convergence.json`）。*
 
 ```
-python scripts/verify_lbm_analytic_convergence.py      # 先产出 (b) 面板的数据源
-python scripts/plot_ci_gate_evidence.py
+python benchmarks/case_pool/d3q19_bgk_analytic_verification/run.py
+python development/verification/lbm_analytic_verification/plot_ci_gate_evidence.py
 ```
 
 - **(a) 归档部分（不可重测）**：真红门禁违规计数 `ruff check` 95 → 0、`ruff format` 36 → 0、
   layout 7 → 0、`test_bfl_suboff` 4 failed → 0。数据源 = §1/§2 命令输出（当次运行），
   脚本内以带注释的 `DATA` 表存档；今天重测只能得到 0，因此这一半是**档案重绘**，不是 live 测量。
 - **(b) 可复算部分**：`main` 上四个解析解案例的实测相对误差 vs 1% 验收线（对数轴），
-  数据源 = `artifacts/lbm_analytic_verification/convergence.json`（由
-  `scripts/verify_lbm_analytic_convergence.py` 每跑一次重写，测试
-  `tests/test_lbm_verification_evidence.py` 会核对其与 1% 阈值一致）。
+  上述复跑命令默认使用本地 `artifacts/lbm_analytic_verification/`。
+  `tests/test_lbm_verification_evidence.py` 会核对已入库账本与 1% 阈值一致。
 
 ## 7. 这条线在 `main` 上的落点（2026-11-06 复核）
 

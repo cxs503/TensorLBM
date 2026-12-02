@@ -14,7 +14,7 @@ Two layers:
 
 The physics campaign itself is produced by
 ``python -m tensorlbm.verification.weakly_compressible`` (or
-``scripts/run_lbm_weakly_compressible_campaign.py``); these tests never
+``benchmarks/verified/lbm_weakly_compressible/run.py``); these tests never
 time-march a cylinder.
 """
 

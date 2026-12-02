@@ -2,7 +2,7 @@
 
 ``docs/lbm_analytic_verification_r1.md`` publishes (a) a numeric error ledger,
 (b) a figure and (c) two negative controls.  All three are produced by
-``scripts/verify_lbm_analytic_convergence.py``.  Until now nothing checked that
+``benchmarks/case_pool/d3q19_bgk_analytic_verification/run.py``.  Until now nothing checked that
 the published copies still agree with each other or that they are even present
 in the tree, so three silent failure modes were possible:
 
@@ -31,7 +31,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "docs" / "lbm_analytic_verification_r1.md"
 INDEX = ROOT / "docs" / "README.md"
-ARTIFACTS = ROOT / "artifacts" / "lbm_analytic_verification"
+ARTIFACTS = ROOT / "benchmarks/case_pool/d3q19_bgk_analytic_verification/evidence"
 LEDGER = ARTIFACTS / "convergence.json"
 FIGURE = ARTIFACTS / "convergence.png"
 TABLES = ARTIFACTS / "tables.md"
@@ -150,7 +150,7 @@ def test_doc_links_point_at_committed_files() -> None:
         rel = os.path.relpath(path, ROOT)
         assert _tracked(rel), f"doc links uncommitted file: {rel}"
         resolved.add(rel.replace(os.sep, "/"))
-    assert "artifacts/lbm_analytic_verification/convergence.png" in resolved
+    assert FIGURE.relative_to(ROOT).as_posix() in resolved
 
 
 def test_figure_is_a_real_png() -> None:
@@ -229,7 +229,7 @@ def test_doc_shear_table_matches_ledger() -> None:
 
 def test_provenance_script_exists_and_writes_these_artifacts() -> None:
     """The ledger must be reproducible by a committed script, not hand-edited."""
-    script = ROOT / "scripts" / "verify_lbm_analytic_convergence.py"
+    script = ROOT / "benchmarks/case_pool/d3q19_bgk_analytic_verification/run.py"
     assert script.is_file()
     src = script.read_text(encoding="utf-8")
     for name in ("convergence.json", "convergence.png", "tables.md"):
@@ -247,7 +247,7 @@ def test_ledger_reproducible_by_published_script() -> None:
     if os.environ.get("TENSORLBM_HEAVY_TESTS") != "1":
         pytest.skip("set TENSORLBM_HEAVY_TESTS=1 to re-measure (~3 min, one core)")
     proc = subprocess.run(
-        [sys.executable, "scripts/verify_lbm_analytic_convergence.py"],
+        [sys.executable, "benchmarks/case_pool/d3q19_bgk_analytic_verification/run.py"],
         cwd=ROOT,
         capture_output=True,
         text=True,

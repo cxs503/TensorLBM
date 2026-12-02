@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "base_main": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+  "base_main_tree": "9ae9baa9fdbf11dc7c2254934adb1306ab1bf1a4",
+  "dependent_draft_head": "18f9433872d7a616b0894420fe3bf39d03d669cf",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked": {
+    "main": 541,
+    "parent": 479,
+    "candidate": 478
+  },
+  "entries": [
+    {
+      "old_path": "scripts/run_sixdof_rotation_validation.py",
+      "new_path": "benchmarks/case_pool/sixdof_euler_top/run.py",
+      "original_git_blob": "6c402322f29b6043b8fcbdb9c16c6f96a43c75b6",
+      "mode": "100644",
+      "original_sha256": "c32e2f338339f7e70fcd7799306e74af4d02a64963829221856cd3fe11563863",
+      "candidate_sha256": "49ea68967c49d8bfa4f640a2e8ccdad3573422841bac20aa8caa4e48626f0110",
+      "original_size_bytes": 9656,
+      "candidate_size_bytes": 9846
+    }
+  ],
+  "compatibility": {
+    "source_changes": "AST equal after adjusting root discovery, report text and grouping imports without the unused math import.",
+    "commands": [
+      "python scripts/run_sixdof_rotation_validation.py",
+      "python benchmarks/case_pool/sixdof_euler_top/run.py"
+    ],
+    "environment": "Python 3.12.14, NumPy 2.3.5, Matplotlib 3.11.2, x86_64 CPU, one BLAS thread",
+    "published_report": {
+      "path": "docs/CASE-SIXDOF-EULER-TOP.md",
+      "original_sha256": "0b1e3b9bbdd3ae3ffdb8d0e4e1a774edeb18d95e7a3447e9143a36f22f123694",
+      "candidate_sha256": "7e0014905c4e3c62e1e9703ec2499d44c06ca1239c505666ec2cd7e392ab6530"
+    },
+    "output": "Summary and PNG byte-identical. Generated Markdown changes only the entry path and the energy drift caveat. Both run paths write ignored artifacts and regenerate the report; run in a disposable checkout.",
+    "old_and_new_exit_codes": [
+      0,
+      0
+    ],
+    "replay_assets": [
+      {
+        "path": "benchmarks/case_pool/sixdof_euler_top/evidence/summary.json",
+        "sha256": "8990fdf66ff7efef86d7d93344f4f1880fb563944d3c0db489fa18c9cdebc5d5",
+        "size_bytes": 2946
+      },
+      {
+        "path": "benchmarks/case_pool/sixdof_euler_top/evidence/figure.png",
+        "sha256": "59b2ba84ec1adacc16d8bf430a1bd2a52fda10b53bf153dc62cb6272552a6aeb",
+        "size_bytes": 151105
+      }
+    ],
+    "generated_markdown_sha256": [
+      "0b1e3b9bbdd3ae3ffdb8d0e4e1a774edeb18d95e7a3447e9143a36f22f123694",
+      "14abef6e15f8da5fd247a13198e3362483d1d5765647b4002af76e4348a48caf"
+    ],
+    "historical_output_gap": "No original result JSON or figure in the main Git tree at the original artifacts path. Attached files are from the 2026-12-02 CPU replay.",
+    "report_correction": "Published table and fresh output give 9.43e-3 at dt 0.02 and 2.31e-3 at dt 0.005. Earlier caveat assigned the finest-step value to dt 0.02. The JSON retains the old falsification_5pct_reference_shift key for compatibility. Actual offset is 0.05 rad/s, or 10% of the 0.5 rad/s reference.",
+    "observed": {
+      "convergence_order": 1.009698751299261,
+      "trajectory_rel_l2": 0.005035476366513386,
+      "intermediate_axis_growth_rel_error": 0.07999781560460895
+    },
+    "specialized_tests": {
+      "command": "python -m pytest -q tests/test_sixdof_rotation_validation.py",
+      "passed": 12
+    },
+    "scientific_scope": "Torque-free rotation only. Full fluid coupling and FSI acceptance remain withheld."
+  },
+  "retained_roots": {
+    "scripts": "Other runtime and published dependencies remain under compatibility review.",
+    "xval": "Native distributed prerequisites or original raw results remain missing for the retained campaigns.",
+    "models": "Published checkpoint compatibility and original input data remain unverified for retirement."
+  }
+}

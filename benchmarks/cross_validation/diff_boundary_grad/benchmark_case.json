@@ -1,12 +1,12 @@
 {
-  "scope": "History-only index of the m20070 delivery and m20151 board audit. Historical functional gradient checks are not current validation; the original audit explicitly rejects external benchmark validation and records a reporting discrepancy. Original raw and independent audit records remain separate. No fresh solver run.",
+  "scope": "History-only index of the m20070 delivery and m20151 board audit. Historical functional gradient checks are not current validation; the original audit explicitly rejects external benchmark validation and records a reporting discrepancy. Original raw and independent audit records remain separate. A fresh CPU quick run verifies driver-path compatibility only.",
   "criteria": {
     "source": "Original AUDIT.md and delivered report; archived thresholds and limitations only."
   },
   "source": [
     "development/verification/diff_boundary_grad_reports/plot_gap_diff_boundary_grad.py",
     "development/verification/diff_boundary_grad_reports/report_gap_diff_boundary_grad.py",
-    "scripts/run_gap_diff_boundary_grad.py",
+    "development/verification/diff_boundary_grad_reports/run_gap_diff_boundary_grad.py",
     "src/tensorlbm/diff_boundary_grad.py"
   ],
   "config": [],
@@ -49,6 +49,8 @@
     "docs/board_audit/m20151/make_figures.py",
     "docs/board_audit/m20151/publish_report.py",
     "docs/board_audit/m20151/verify_audit.py",
-    "docs/architecture/migrations/diff-boundary-report-tools-handoff-2026-11-29.json"
+    "docs/architecture/migrations/diff-boundary-report-tools-handoff-2026-11-29.json",
+    "docs/architecture/migrations/diff-boundary-driver-handoff-2026-12-02.json",
+    "development/verification/diff_boundary_grad_reports/driver-path-replay.json.gz"
   ]
 }

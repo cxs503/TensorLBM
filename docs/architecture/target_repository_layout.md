@@ -308,3 +308,33 @@ shared Martin–Moyce reference recomputation from six tracked inputs without
 running a solver, and preserves actual path-replay evidence for three historical
 figure generators. The new case discovery records do not promote historical or
 abbreviated outputs to scientific acceptance.
+
+The [D3Q19 BGK analytic evidence ledger](migrations/d3q19-analytic-evidence-2026-12-02.json)
+places the four-case verification runner with its benchmark and the historical
+CI figure renderer under development. A fresh x86_64 CPU replay restores the
+links to the two missing figures, the error ledger and tables. The reports
+retain their historical LoongArch results and distinguish the new replay.
+
+The [boundary-gradient driver ledger](migrations/diff-boundary-driver-handoff-2026-12-02.json)
+places the historical runner with its report tools. Two CPU quick runs confirm
+CLI and numerical output parity. The cylinder benchmark deviations are preserved
+in the compatibility receipt, and the original board snapshot stays intact.
+
+The [P155-N08 stability handoff](migrations/von-neumann-p155-n08-handoff-2026-12-02.json)
+archives the historical runner and aggregator together. The published report
+keeps its URL and historical tables. The registered CPU compatibility replay
+retains the reduced-sample C1 verdict independently of the full campaign.
+
+The [IN70-N01 DG case handoff](migrations/dg-in70-n01-case-handoff-2026-12-02.json)
+places all three verification drivers with their registered benchmark. CPU
+replays preserve numerical output across paths and record the three tests that
+also failed on main. The published report keeps its URL and historical scope.
+
+The [weak-compressibility runner handoff](migrations/weakly-compressible-runner-handoff-2026-12-02.json)
+places the historical launcher beside its 15 original raw records. Offline
+reassembly preserves the numerical outputs and gate verdicts. The ledger also
+records the Gloo socket restriction that blocks the distributed XVAL replay.
+
+The [torque-free Euler-top handoff](migrations/sixdof-euler-top-handoff-2026-12-02.json)
+places the runner with its registered case. The original report URL links
+to a byte-matched CPU replay of the isolated rotation benchmark.

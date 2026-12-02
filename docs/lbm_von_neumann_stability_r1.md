@@ -1,5 +1,13 @@
 # LBM linear stability and equivalent-equation verification surface (P155-N08, r1)
 
+> **2026-12-02 path handoff.** The original full-run JSON and figures are absent
+> from the baseline Git tree. The tables below preserve the R1 report values.
+> The [tracked quick replay](../development/verification/von_neumann_p155_n08/quick-path-replay.json.gz) contains the reduced CPU outputs
+> before and after moving the two commands. C1 retained its 24-point minimum
+> and had only 10 samples in quick mode. See the
+> [migration ledger](architecture/migrations/von-neumann-p155-n08-handoff-2026-12-02.json)
+> for file hashes and replay scope.
+
 **Scope.** D2Q9 lattice Boltzmann, BGK (SRT) and MRT (Lallemand–Luo moment space)
 collision, isothermal, single phase, periodic box. This document reports the
 von Neumann (linear stability) surface, the dispersion–dissipation
@@ -12,8 +20,8 @@ against explicit nonlinear time integration.
 |---|---|
 | `src/tensorlbm/stability/von_neumann.py` | amplification matrix, spectra, mode identification, box experiment |
 | `src/tensorlbm/stability/campaign.py` | predeclared acceptance protocol (C1–C5), `build_summary` |
-| `scripts/run_lbm_von_neumann_stability_campaign.py` | campaign driver (JSON + figures) |
-| `scripts/summarize_lbm_von_neumann_campaign.py` | `results.json` → `summary.json` (no recomputation) |
+| `development/verification/von_neumann_p155_n08/run_lbm_von_neumann_stability_campaign.py` | campaign driver (JSON + figures) |
+| `development/verification/von_neumann_p155_n08/summarize_lbm_von_neumann_campaign.py` | `results.json` → `summary.json` (no recomputation) |
 | `tests/test_lbm_von_neumann_stability.py` | 27 unit/integration tests (`pytest -q`, ~10 s) |
 | `artifacts/lbm_von_neumann_p155_n08/results.json` | every point, every number (raw record) |
 | `artifacts/lbm_von_neumann_p155_n08/summary.json` | criterion verdicts (pure function of `results.json`) |
@@ -27,11 +35,11 @@ branch `agent/m6688` on top of `cb5a3671`; full campaign wall time **470 s**
 **Commands.**
 
 ```bash
-PYTHONPATH=src python3 scripts/run_lbm_von_neumann_stability_campaign.py \
+PYTHONPATH=src python3 development/verification/von_neumann_p155_n08/run_lbm_von_neumann_stability_campaign.py \
     --out artifacts/lbm_von_neumann_p155_n08            # 470 s
-PYTHONPATH=src python3 scripts/run_lbm_von_neumann_stability_campaign.py \
+PYTHONPATH=src python3 development/verification/von_neumann_p155_n08/run_lbm_von_neumann_stability_campaign.py \
     --supplement-only --out artifacts/lbm_von_neumann_p155_n08   # 0.4 s
-PYTHONPATH=src python3 scripts/summarize_lbm_von_neumann_campaign.py \
+PYTHONPATH=src python3 development/verification/von_neumann_p155_n08/summarize_lbm_von_neumann_campaign.py \
     --results artifacts/lbm_von_neumann_p155_n08/results.json
 PYTHONPATH=src python3 -m pytest tests/test_lbm_von_neumann_stability.py -q
 ```

@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "base_main": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+  "base_main_tree": "9ae9baa9fdbf11dc7c2254934adb1306ab1bf1a4",
+  "dependent_draft_head": "fd2e1c9f0be649cba96b9603c74fdcb6d34cc39b",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked": {
+    "main": 541,
+    "parent": 480,
+    "candidate": 479
+  },
+  "entries": [
+    {
+      "old_path": "scripts/run_lbm_weakly_compressible_campaign.py",
+      "new_path": "benchmarks/verified/lbm_weakly_compressible/run.py",
+      "original_git_blob": "f607fa90fcad454e842012418acb11713d4fd0d3",
+      "mode": "100644",
+      "original_sha256": "33d6c62be486c3bfdbee4141917546068b3684431aef7f8137522db51ad04a38",
+      "candidate_sha256": "5897c22d8bc07e0950c8e2befbb895c1769e105a73b1fbe31bd76ccb92744e19",
+      "original_size_bytes": 1409,
+      "candidate_size_bytes": 1373,
+      "changes": "Repository-root discovery and documentation. AST matches after normalizing those fields."
+    }
+  ],
+  "compatibility": {
+    "commands": [
+      "python scripts/run_lbm_weakly_compressible_campaign.py parallel --assemble-only --out <scratch-copy>",
+      "python benchmarks/verified/lbm_weakly_compressible/run.py parallel --assemble-only --out <scratch-copy>"
+    ],
+    "launcher_exit_codes": [
+      0,
+      0
+    ],
+    "help": "Same options and descriptions. Program name and usage wrapping follow the new filename.",
+    "unchanged_inputs": [
+      {
+        "path": "benchmarks/verified/lbm_weakly_compressible/raw/acoustic_0.01.json",
+        "sha256": "cc88b4b80edb22134530c8e3acaf4bc48ee3f55c453d91b05c6e796a90ff1d2b",
+        "size_bytes": 1139125
+      },
+      {
+        "path": "benchmarks/verified/lbm_weakly_compressible/raw/cylinder_0.01.json",
+        "sha256": "0e4b4e731c272235abbb9244af275e71f27c84e98c0a18bbd22bbcba6b0455b2",
+        "size_bytes": 865482
+      },
+      {
+        "path": "benchmarks/verified/lbm_weakly_compressible/raw/cylinder_0.1.json",
+        "sha256": "b272f573caafbed09012005775d6cfa0d98f32d9f69a16aee610f66e7ef5e569",
+        "size_bytes": 842081
+      },
+      {
+        "path": "benchmarks/verified/lbm_weakly_compressible/raw/cylinder_0.2.json",
+        "sha256": "6ce2b816f2c07c2b66bae432356a6d13bf836d6c7dbe4dcc0043a20f51e52400",
+        "size_bytes": 802972
+      },
+      {
+        "path": "benchmarks/verified/lbm_weakly_compressible/raw/cylinder_0.3.json",
+        "sha256": "59a86376dceedff64cf46e45d699b1dc51f8e0994d23218b4f99830e366c92a2",
+        "size_bytes": 785844
+      },
+      {
+        "path": "benchmarks/verified/lbm_weakly_compressible/raw/poiseuille_0.01.json",
+        "sha256": "3fa3e1d530c53a628caa2e021df2837417ccb7d9861e84b7fdb1d1aee75910a1",
+        "size_bytes": 47719
+      },
+      {
+        "path": "benchmarks/verified/lbm_weakly_compressible/raw/poiseuille_0.05.json",
+        "sha256": "9080c4fa459b5d5787826c5bff52041cdbab15dc3d364b0ffb8589bf2627cfaa",
+        "size_bytes": 46992
+      },
+      {
+        "path": "benchmarks/verified/lbm_weakly_compressible/raw/poiseuille_0.1.json",
+        "sha256": "db3163e90db639043ab4de0dc22ebb237d522a23788f4d98d501e3ddd434f4e0",
+        "size_bytes": 46546
+      },
+      {
+        "path": "benchmarks/verified/lbm_weakly_compressible/raw/poiseuille_0.2.json",
+        "sha256": "ca9c1b9e12508acb36a8c4e024d2135a23a1ee4b33f38f9b761f9bd5eba0f11b",
+        "size_bytes": 46274
+      },
+      {
+        "path": "benchmarks/verified/lbm_weakly_compressible/raw/poiseuille_0.3.json",
+        "sha256": "094e8e2b5d1206eb0b26fe403b9d9d5065fcade83230d99b422ddf8fb103ab3a",
+        "size_bytes": 46205
+      },
+      {
+        "path": "benchmarks/verified/lbm_weakly_compressible/raw/pressure_channel_0.01.json",
+        "sha256": "955bc8ee279fc1b1d9120836afe702f63d59e3d49858ee232fc8ec0446213a8e",
+        "size_bytes": 632976
+      },
+      {
+        "path": "benchmarks/verified/lbm_weakly_compressible/raw/pressure_channel_0.05.json",
+        "sha256": "9a0fe72e802e3c4209c81527428f21cbc37b58b54f54b314d665850803be86f7",
+        "size_bytes": 130015
+      },
+      {
+        "path": "benchmarks/verified/lbm_weakly_compressible/raw/pressure_channel_0.1.json",
+        "sha256": "6fefde6530a2e04fa9c887e227dc2addf2dd55fbbf37762f39e5ce80aa4dd0fa",
+        "size_bytes": 88199
+      },
+      {
+        "path": "benchmarks/verified/lbm_weakly_compressible/raw/pressure_channel_0.2.json",
+        "sha256": "7e0eab6618cd746104d719c51d0f09020a7f73dbe7cc1e99edb5391a90080956",
+        "size_bytes": 87324
+      },
+      {
+        "path": "benchmarks/verified/lbm_weakly_compressible/raw/pressure_channel_0.3.json",
+        "sha256": "d4e08b64f20330fdffca30972ee85c8b618db9ccc7fd62a21f7ac38158f01f9a",
+        "size_bytes": 87065
+      }
+    ],
+    "outputs": {
+      "result.json": {
+        "before_sha256": "f6c5a44403c2b3e185327fee441e2e627b0d59906d57eabcf4cb0da2f5f9da06",
+        "after_sha256": "9119a3824b466be523bd68b86bdac8b40e70e4242c5ff2b7665f226bedd70d6d",
+        "byte_identical": false
+      },
+      "gates.json": {
+        "before_sha256": "a1a4e09c91716422fde6a2258f2c310185a756e7f026e22e894fad71e85a36ca",
+        "after_sha256": "ef3284ebb4279a9ebe9347c8979eb62a800adccb6ca476b87ad95e67be0ec404",
+        "byte_identical": false
+      },
+      "ma_sweep.csv": {
+        "before_sha256": "a9fc6f5194c20d6623188ac6fc8923a3a0d362bcc1826d6650a0b4a053726bc6",
+        "after_sha256": "a9fc6f5194c20d6623188ac6fc8923a3a0d362bcc1826d6650a0b4a053726bc6",
+        "byte_identical": true
+      }
+    },
+    "comparison": "Only provenance.wall_seconds_total and provenance.raw_dir differ in JSON. CSV matches byte-for-byte, including the tracked historical CSV.",
+    "historical_gate_statuses_preserved": {
+      "c0_cylinder_instrument_validation": "NOT_SUPPORTED",
+      "c1_poiseuille_ma2_scaling": "FAIL",
+      "c2_strouhal_mach_independence": "NOT_SUPPORTED",
+      "c3_density_fluctuation_order": "FAIL",
+      "c4_acoustic_filter": "PASS",
+      "c5_hydrodynamic_coefficient_independence": "NOT_SUPPORTED",
+      "c6_pressure_poisson": "FAIL",
+      "c7_applicability_boundary": "NOT_SUPPORTED",
+      "c8_honest_gate": "PASS"
+    },
+    "missing_cylinder_machs": [
+      0.05
+    ],
+    "published_report": "docs/verification/lbm_weakly_compressible.md",
+    "package_entry": "python -m tensorlbm.verification.weakly_compressible",
+    "scientific_acceptance": "Unevaluated. Offline reassembly of tracked raw data, with no new time marching."
+  },
+  "retained_roots": {
+    "xval": {
+      "candidate": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV",
+      "probe": "OMP_NUM_THREADS=1 GLOO_SOCKET_IFNAME=lo python xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py --only R2-product-n32-r4 --out <scratch>",
+      "result": "Blocked before distributed time marching: ProcessGroupGloo socket initialization returned Operation not permitted. Retain all nine campaign paths.",
+      "log_sha256": "3a2aacce247f66aadaae17ff223dca4e44eee90b094a21f060fb2296b7fdae65"
+    },
+    "models": "Published checkpoint retrieval and compatible relocation remain deferred.",
+    "scripts": "Other compatibility consumers remain."
+  }
+}

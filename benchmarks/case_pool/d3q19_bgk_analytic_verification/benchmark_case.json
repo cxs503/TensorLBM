@@ -1,0 +1,34 @@
+{
+  "scope": "D3Q19 BGK closed-form shear-wave, Couette, Poiseuille and wall-friction verification. The tracked assets are the December 2 CPU evidence replay. The R1 report preserves its historical tables. This receipt is scoped to this case.",
+  "criteria": {
+    "canonical_relative_error_pct_max_exclusive": 1.0,
+    "expected_refinement": {
+      "shear_wave": "fourth order",
+      "poiseuille": "second order"
+    },
+    "negative_controls": [
+      "tau shift",
+      "Couette bounce-back disabled"
+    ]
+  },
+  "source": [
+    "benchmarks/case_pool/d3q19_bgk_analytic_verification/run.py",
+    "tests/test_lbm_verification.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/lbm_analytic_verification_r1.md",
+    "docs/m4645_ci_red_fix_evidence.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/case_pool/d3q19_bgk_analytic_verification/evidence/convergence.json",
+    "benchmarks/case_pool/d3q19_bgk_analytic_verification/evidence/convergence.png",
+    "benchmarks/case_pool/d3q19_bgk_analytic_verification/evidence/tables.md"
+  ],
+  "evidence": [
+    "development/verification/lbm_analytic_verification/plot_ci_gate_evidence.py",
+    "docs/assets/m4645/ci_gates.png",
+    "docs/architecture/migrations/d3q19-analytic-evidence-2026-12-02.json"
+  ]
+}

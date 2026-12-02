@@ -2,7 +2,7 @@
 """证据链回归：解析解验证文档 ↔ 已提交的图/账本必须彼此自洽。
 
 `docs/lbm_analytic_verification_r1.md` 公布测量误差，并指向一张由
-`scripts/verify_lbm_analytic_convergence.py` 生成的图。此前那张图只存在于工作树：
+`benchmarks/case_pool/d3q19_bgk_analytic_verification/run.py` 生成的图。此前那张图只存在于工作树：
 `![...](../artifacts/lbm_analytic_verification/convergence.png)` 指向一个**从未提交**
 的路径，新克隆里是死链，而 CI 侧没有任何测试看文档的「证据侧」——只测了求解器数字。
 本模块补上这一侧，全部检查都是静态/读文件（不跑 LBM，秒级）：
@@ -10,11 +10,11 @@
 * 两篇证据文档（`lbm_analytic_verification_r1.md`、`m4645_ci_red_fix_evidence.md`）
   里的每个图片链接都必须解析到仓库内**真实存在**的文件，且不能被 `.gitignore` 吃掉；
 * 每张被引用的 PNG 必须是真 PNG（magic bytes + IHDR 尺寸），且不是 1×1 占位符；
-* 已提交的错误账本 `artifacts/lbm_analytic_verification/convergence.json` 必须与测试模块
+* 已提交的错误账本 `benchmarks/case_pool/d3q19_bgk_analytic_verification/evidence/convergence.json` 必须与测试模块
   的验收阈值一致、四个 canonical 案例全部在阈值内，且两个负控都被检出
   （阈值若不具鉴别力，下面这些「通过」就是空话）。
 
-刻意不做的事：不在此重算 LBM（那是 `scripts/verify_lbm_analytic_convergence.py` 的活，
+刻意不做的事：不在此重算 LBM（那是 `benchmarks/case_pool/d3q19_bgk_analytic_verification/run.py` 的活，
 约 3 分钟），也不对全仓 `docs/` 做链接巡检（历史欠账不属于本测试的范围，见 §局限）。
 """
 
@@ -29,7 +29,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-ART = REPO / "artifacts" / "lbm_analytic_verification"
+ART = REPO / "benchmarks/case_pool/d3q19_bgk_analytic_verification/evidence"
 LEDGER = ART / "convergence.json"
 TEST_MODULE = REPO / "tests" / "test_lbm_verification.py"
 
@@ -131,9 +131,11 @@ def test_error_ledger_exists_with_expected_schema() -> None:
     for key in ("device", "dtype", "rel_tol_pct", "canonical", "controls", "runtime_s"):
         assert key in payload, f"错误账本缺少字段 {key}"
     assert payload["rel_tol_pct"] == pytest.approx(1.0)  # 1% 验收线，以百分数计
-    assert set(payload["canonical"]) == set(
-        _CASE_NAME.findall(TEST_MODULE.read_text(encoding="utf-8"))
-    )
+    # The R1 report declares A–D. Later test cases, including the square duct,
+    # have their own assertions and are outside the R1 receipt.
+    r1_cases = {"A_shear_wave", "B_couette", "C_poiseuille", "D_friction"}
+    assert r1_cases <= set(_CASE_NAME.findall(TEST_MODULE.read_text(encoding="utf-8")))
+    assert set(payload["canonical"]) == r1_cases
 
 
 def test_error_ledger_tolerance_matches_test_module() -> None:
