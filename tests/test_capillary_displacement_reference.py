@@ -35,8 +35,7 @@ def test_laplace_and_jurin_by_surface_force_balance(kind):
     wetted_perimeter = 2.0 if kind == "slit" else 2 * math.pi * geometry.size
     vertical_surface_force = wetted_perimeter * sigma * 0.5
     pressure = capillary_pressure(geometry, sigma, angle)
-    height = jurin_height(geometry, sigma, angle, rho_liquid=1000,
-                         rho_gas=2, gravity=10)
+    height = jurin_height(geometry, sigma, angle, rho_liquid=1000, rho_gas=2, gravity=10)
     assert pressure * area == pytest.approx(vertical_surface_force)
     assert (1000 - 2) * 10 * area * height == pytest.approx(vertical_surface_force)
 
@@ -61,17 +60,25 @@ def test_mobility_by_integrating_poiseuille_profile(kind):
 def test_washburn_absolute_coefficient_and_initial_length(kind, expected_slope):
     geometry = CapillaryGeometry(kind, 0.001, units="SI")
     times = np.array([0, 0.01, 0.02])
-    position = washburn_position(times, geometry, sigma=0.072, theta_deg=60,
-                                 mu_liquid=0.001, x0=0.002)
+    position = washburn_position(
+        times, geometry, sigma=0.072, theta_deg=60, mu_liquid=0.001, x0=0.002
+    )
     assert position**2 - 0.002**2 == pytest.approx(expected_slope * times)
 
 
 def test_explicit_unit_rescaling_preserves_the_physical_position():
     # L0=1e-4 m, T0=1e-3 s, M0=1e-9 kg; derived mu0=.01 Pa s, sigma0=.001 N/m.
-    si = washburn_position(0.01, CapillaryGeometry("slit", 0.001, "SI"),
-                           sigma=0.072, theta_deg=60, mu_liquid=0.001, x0=0.002)
-    lattice = washburn_position(10, CapillaryGeometry("slit", 10, "lattice"),
-                                sigma=72, theta_deg=60, mu_liquid=0.1, x0=20)
+    si = washburn_position(
+        0.01,
+        CapillaryGeometry("slit", 0.001, "SI"),
+        sigma=0.072,
+        theta_deg=60,
+        mu_liquid=0.001,
+        x0=0.002,
+    )
+    lattice = washburn_position(
+        10, CapillaryGeometry("slit", 10, "lattice"), sigma=72, theta_deg=60, mu_liquid=0.1, x0=20
+    )
     assert lattice * 1e-4 == pytest.approx(si)
 
 
@@ -79,26 +86,40 @@ def test_capillary_sign_and_forced_nonwetting_invasion():
     geometry = CapillaryGeometry("slit", 1, "lattice")
     assert capillary_pressure(geometry, 0.1, 90) == 0.0
     assert capillary_pressure(geometry, 0.1, 120) < 0
-    assert jurin_height(geometry, 0.1, 120, rho_liquid=1,
-                        rho_gas=0.1, gravity=0.01) < 0
+    assert jurin_height(geometry, 0.1, 120, rho_liquid=1, rho_gas=0.1, gravity=0.01) < 0
     with pytest.raises(ValueError, match="driving pressure"):
         washburn_position(1, geometry, sigma=0.1, theta_deg=120, mu_liquid=0.1)
-    forced = washburn_position(1, geometry, sigma=0.1, theta_deg=120,
-                               mu_liquid=0.1, pressure_drop=0.2, x0=1)
+    forced = washburn_position(
+        1, geometry, sigma=0.1, theta_deg=120, mu_liquid=0.1, pressure_drop=0.2, x0=1
+    )
     assert forced > 1
 
 
 def _open_parameters():
-    return dict(channel_length=10.0, x0=1.0, sigma=0.1, theta_deg=60,
-                mu_liquid=0.2, mu_gas=0.02, pressure_drop=0.01)
+    return dict(
+        channel_length=10.0,
+        x0=1.0,
+        sigma=0.1,
+        theta_deg=60,
+        mu_liquid=0.2,
+        mu_gas=0.02,
+        pressure_drop=0.01,
+    )
 
 
 def test_equal_viscosities_give_constant_speed_not_sqrt_time():
     geometry = CapillaryGeometry("slit", 1, "lattice")
     times = np.array([0, 10, 100])
     position = finite_channel_position(
-        times, geometry, channel_length=10, x0=1, sigma=0, theta_deg=90,
-        mu_liquid=0.2, mu_gas=0.2, pressure_drop=0.05,
+        times,
+        geometry,
+        channel_length=10,
+        x0=1,
+        sigma=0,
+        theta_deg=90,
+        mu_liquid=0.2,
+        mu_gas=0.2,
+        pressure_drop=0.05,
     )
     assert position == pytest.approx(1 + (0.05 / (12 * 0.2 * 10)) * times)
 
@@ -110,10 +131,14 @@ def test_zero_gas_resistance_reduces_to_washburn(kind):
     parameters["mu_gas"] = 0.0
     times = np.linspace(0, 100, 31)
     finite = finite_channel_position(times, geometry, **parameters)
-    washburn = washburn_position(times, geometry, **{
-        name: parameters[name] for name in
-        ("x0", "sigma", "theta_deg", "mu_liquid", "pressure_drop")
-    })
+    washburn = washburn_position(
+        times,
+        geometry,
+        **{
+            name: parameters[name]
+            for name in ("x0", "sigma", "theta_deg", "mu_liquid", "pressure_drop")
+        },
+    )
     assert finite == pytest.approx(washburn, rel=2e-15)
     parameters["mu_gas"] = 1e-10
     small_gas = finite_channel_position(times, geometry, **parameters)
@@ -134,8 +159,7 @@ def test_zero_drive_is_stationary():
     parameters = _open_parameters() | {"theta_deg": 90, "pressure_drop": 0}
     assert math.isinf(breakthrough_time(geometry, **parameters))
     assert finite_channel_position([0, 1e10], geometry, **parameters) == pytest.approx([1, 1])
-    result = integrate_displacement([0, 1], geometry, gas_pressure0=1,
-                                    max_step=0.3, **parameters)
+    result = integrate_displacement([0, 1], geometry, gas_pressure0=1, max_step=0.3, **parameters)
     assert result.position == pytest.approx([1, 1])
 
 
@@ -146,8 +170,9 @@ def test_vented_rk4_converges_to_exact_series_resistance_solution():
     exact = float(finite_channel_position(final_time, geometry, **parameters))
     errors = []
     for dt in (10.0, 5.0, 2.5):
-        result = integrate_displacement([0, final_time], geometry, gas_pressure0=1,
-                                        max_step=dt, **parameters)
+        result = integrate_displacement(
+            [0, final_time], geometry, gas_pressure0=1, max_step=dt, **parameters
+        )
         errors.append(abs(result.position[-1] - exact))
         assert result.gas_pressure[0] > 1  # viscous gas is not an everywhere-fixed pressure.
     assert errors[0] > errors[1] > errors[2] > 0
@@ -159,12 +184,18 @@ def test_sealed_gas_pv_invariant_and_static_force_balance():
     parameters = _open_parameters() | {"mu_gas": 0.0}
     # This case's equilibrium relaxation time is about 33 time units; run
     # beyond 18 relaxation times before asserting the static limit.
-    result = integrate_displacement(np.linspace(0, 600, 51), geometry,
-                                    gas_pressure0=1, max_step=0.5,
-                                    gas_boundary="sealed", **parameters)
+    result = integrate_displacement(
+        np.linspace(0, 600, 51),
+        geometry,
+        gas_pressure0=1,
+        max_step=0.5,
+        gas_boundary="sealed",
+        **parameters,
+    )
     equilibrium = sealed_equilibrium_position(
-        geometry, **{key: value for key, value in parameters.items()
-                     if key not in ("mu_liquid", "mu_gas")}, gas_pressure0=1,
+        geometry,
+        **{key: value for key, value in parameters.items() if key not in ("mu_liquid", "mu_gas")},
+        gas_pressure0=1,
     )
     assert result.gas_pressure * (10 - result.position) == pytest.approx(np.full(51, 9))
     assert (np.diff(result.position) >= 0).all()
@@ -182,16 +213,22 @@ def test_sealed_rk4_convergence_against_implicit_time_integral():
     length, initial, pressure0, total_pressure, liquid = 10.0, 1.0, 1.0, 1.11, 0.2
     equilibrium = length - pressure0 * (length - initial) / total_pressure
     target = 1.5
-    integral = (0.5 * (target**2 - initial**2) +
-                (equilibrium - length) * (target - initial) -
-                equilibrium * (length - equilibrium) *
-                math.log((equilibrium - target) / (equilibrium - initial)))
+    integral = (
+        0.5 * (target**2 - initial**2)
+        + (equilibrium - length) * (target - initial)
+        - equilibrium
+        * (length - equilibrium)
+        * math.log((equilibrium - target) / (equilibrium - initial))
+    )
     final_time = 12 * liquid * integral / total_pressure
     errors = []
     for subdivisions in (4, 8, 16):
         result = integrate_displacement(
-            [0, final_time], geometry, gas_pressure0=pressure0,
-            gas_boundary="sealed", max_step=final_time / subdivisions,
+            [0, final_time],
+            geometry,
+            gas_pressure0=pressure0,
+            gas_boundary="sealed",
+            max_step=final_time / subdivisions,
             **(_open_parameters() | {"mu_gas": 0.0}),
         )
         errors.append(abs(result.position[-1] - target))
@@ -204,8 +241,7 @@ def test_sealed_equilibrium_changes_with_absolute_pressure_and_applied_drive():
     common = dict(channel_length=10, x0=1, sigma=0.1, theta_deg=60)
     lower_pressure = sealed_equilibrium_position(geometry, gas_pressure0=1, **common)
     higher_pressure = sealed_equilibrium_position(geometry, gas_pressure0=10, **common)
-    forced = sealed_equilibrium_position(geometry, gas_pressure0=1,
-                                          pressure_drop=0.1, **common)
+    forced = sealed_equilibrium_position(geometry, gas_pressure0=1, pressure_drop=0.1, **common)
     assert 1 < higher_pressure < lower_pressure < forced < 10
 
 
@@ -213,8 +249,7 @@ def test_open_system_mass_change_is_not_a_conservation_error():
     time = np.array([0.0, 0.4, 1.1, 2.0])
     # M(t)=2+3t+t^2 from inflow=4+2t, outflow=2 and signed source=1.
     mass = 2 + 3 * time + time**2
-    result = phase_mass_balance(time, mass, 4 + 2 * time, 2,
-                                 source_rate=1, units="SI")
+    result = phase_mass_balance(time, mass, 4 + 2 * time, 2, source_rate=1, units="SI")
     assert mass[-1] / mass[0] == 6
     assert result.max_abs_residual < 2e-15
     assert result.cumulative_inflow[-1] == pytest.approx(12)
@@ -228,16 +263,22 @@ def test_open_system_mass_change_is_not_a_conservation_error():
 def test_two_phase_errors_must_not_cancel_into_a_false_pass():
     time = np.array([0.0, 0.5, 1.0])
     result = two_phase_mass_balance(
-        time, {"water": 1 - 0.1 * time, "air": 2 + 0.1 * time},
-        {"water": 0, "air": 0}, {"water": 0, "air": 0}, units="lattice",
+        time,
+        {"water": 1 - 0.1 * time, "air": 2 + 0.1 * time},
+        {"water": 0, "air": 0},
+        {"water": 0, "air": 0},
+        units="lattice",
     )
     assert result["total"].max_abs_residual == pytest.approx(0)
     assert result["water"].max_abs_residual == pytest.approx(0.1)
     assert result["air"].max_abs_residual == pytest.approx(0.1)
     conversion = two_phase_mass_balance(
-        time, {"water": 1 - 0.1 * time, "air": 2 + 0.1 * time},
-        {"water": 0, "air": 0}, {"water": 0, "air": 0},
-        source_rate={"water": -0.1, "air": 0.1}, units="lattice",
+        time,
+        {"water": 1 - 0.1 * time, "air": 2 + 0.1 * time},
+        {"water": 0, "air": 0},
+        {"water": 0, "air": 0},
+        source_rate={"water": -0.1, "air": 0.1},
+        units="lattice",
     )
     assert max(ledger.max_abs_residual for ledger in conversion.values()) < 1e-15
 
@@ -273,59 +314,81 @@ def test_invalid_geometry_size_is_rejected(size):
         CapillaryGeometry("slit", size, "SI")
 
 
-@pytest.mark.parametrize("kind,units", [("sphere", "SI"), ("slit", "m"),
-                                        ("slit", "consistent")])
+@pytest.mark.parametrize("kind,units", [("sphere", "SI"), ("slit", "m"), ("slit", "consistent")])
 def test_geometry_and_unit_conventions_must_be_explicit(kind, units):
     with pytest.raises(ValueError):
         CapillaryGeometry(kind, 1, units)
 
 
-@pytest.mark.parametrize("changes", [
-    {"mu_liquid": 0}, {"mu_gas": -1}, {"x0": -1}, {"x0": 10},
-    {"channel_length": 0}, {"sigma": -1}, {"theta_deg": -1},
-    {"theta_deg": 181}, {"pressure_drop": float("inf")},
-])
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"mu_liquid": 0},
+        {"mu_gas": -1},
+        {"x0": -1},
+        {"x0": 10},
+        {"channel_length": 0},
+        {"sigma": -1},
+        {"theta_deg": -1},
+        {"theta_deg": 181},
+        {"pressure_drop": float("inf")},
+    ],
+)
 def test_invalid_physics_parameters_fail_closed(changes):
     with pytest.raises(ValueError):
-        finite_channel_position([0, 1], CapillaryGeometry("slit", 1, "lattice"),
-                                 **(_open_parameters() | changes))
+        finite_channel_position(
+            [0, 1], CapillaryGeometry("slit", 1, "lattice"), **(_open_parameters() | changes)
+        )
 
 
 @pytest.mark.parametrize("time", [[], [-1, 1], [0, float("nan")], [[0, 1]], [True]])
 def test_invalid_analytic_times_are_rejected(time):
     with pytest.raises(ValueError):
-        finite_channel_position(time, CapillaryGeometry("slit", 1, "lattice"),
-                                 **_open_parameters())
+        finite_channel_position(time, CapillaryGeometry("slit", 1, "lattice"), **_open_parameters())
 
 
-@pytest.mark.parametrize("changes", [
-    {"gas_pressure0": 0}, {"max_step": 0}, {"x0": 0}, {"gas_boundary": "periodic"},
-    {"gas_boundary": "sealed", "mu_gas": 0.02}, {"max_steps": 0},
-    {"pressure_drop": -2},
-])
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"gas_pressure0": 0},
+        {"max_step": 0},
+        {"x0": 0},
+        {"gas_boundary": "periodic"},
+        {"gas_boundary": "sealed", "mu_gas": 0.02},
+        {"max_steps": 0},
+        {"pressure_drop": -2},
+    ],
+)
 def test_invalid_ode_parameters_are_rejected(changes):
     parameters = _open_parameters() | {"gas_pressure0": 1, "max_step": 0.1} | changes
     with pytest.raises(ValueError):
-        integrate_displacement([0, 1], CapillaryGeometry("slit", 1, "lattice"),
-                                **parameters)
+        integrate_displacement([0, 1], CapillaryGeometry("slit", 1, "lattice"), **parameters)
 
 
 def test_ode_budget_is_enforced():
     with pytest.raises(RuntimeError, match="maximum"):
-        integrate_displacement([0, 1], CapillaryGeometry("slit", 1, "lattice"),
-                                gas_pressure0=1, max_step=0.1, max_steps=1,
-                                **_open_parameters())
+        integrate_displacement(
+            [0, 1],
+            CapillaryGeometry("slit", 1, "lattice"),
+            gas_pressure0=1,
+            max_step=0.1,
+            max_steps=1,
+            **_open_parameters(),
+        )
 
 
-@pytest.mark.parametrize("time,mass,inflow,outflow,source,units", [
-    ([0, 0], [1, 1], 0, 0, 0, "SI"),
-    ([0, 1], [1], 0, 0, 0, "SI"),
-    ([0, 1], [1, -1], 0, 0, 0, "SI"),
-    ([0, 1], [1, 1], -1, 0, 0, "SI"),
-    ([0, 1], [1, 1], 0, -1, 0, "SI"),
-    ([0, 1], [1, 1], 0, 0, float("nan"), "SI"),
-    ([0, 1], [1, 1], 0, 0, 0, "mixed"),
-])
+@pytest.mark.parametrize(
+    "time,mass,inflow,outflow,source,units",
+    [
+        ([0, 0], [1, 1], 0, 0, 0, "SI"),
+        ([0, 1], [1], 0, 0, 0, "SI"),
+        ([0, 1], [1, -1], 0, 0, 0, "SI"),
+        ([0, 1], [1, 1], -1, 0, 0, "SI"),
+        ([0, 1], [1, 1], 0, -1, 0, "SI"),
+        ([0, 1], [1, 1], 0, 0, float("nan"), "SI"),
+        ([0, 1], [1, 1], 0, 0, 0, "mixed"),
+    ],
+)
 def test_invalid_mass_ledger_inputs_are_rejected(time, mass, inflow, outflow, source, units):
     with pytest.raises(ValueError):
         phase_mass_balance(time, mass, inflow, outflow, source_rate=source, units=units)
@@ -333,5 +396,6 @@ def test_invalid_mass_ledger_inputs_are_rejected(time, mass, inflow, outflow, so
 
 def test_two_phase_mapping_requires_both_phases():
     with pytest.raises(ValueError, match="exactly"):
-        two_phase_mass_balance([0, 1], {"water": [1, 1]},
-                                {"water": 0, "air": 0}, {"water": 0, "air": 0}, units="SI")
+        two_phase_mass_balance(
+            [0, 1], {"water": [1, 1]}, {"water": 0, "air": 0}, {"water": 0, "air": 0}, units="SI"
+        )

@@ -73,9 +73,13 @@ def snapshot(sim):
         "phi_min": float(phi.min()),
         "phi_max": float(phi.max()),
         "max_speed": float(speed.max()),
-        "finite": bool(torch.isfinite(sim.f).all() and torch.isfinite(sim.g).all()
-                       and torch.isfinite(phi).all() and torch.isfinite(speed).all()
-                       and torch.isfinite(fields["p"][sim.fluid_mask]).all()),
+        "finite": bool(
+            torch.isfinite(sim.f).all()
+            and torch.isfinite(sim.g).all()
+            and torch.isfinite(phi).all()
+            and torch.isfinite(speed).all()
+            and torch.isfinite(fields["p"][sim.fluid_mask]).all()
+        ),
     }
 
 
@@ -132,14 +136,26 @@ def contact_case(config, target_angle, scale, closure):
     mask = cac.solid_plate(shape, wall, "bottom") | cac.solid_plate(shape, wall, "top")
     y_wall = wall - 0.5
     sim = cac.CAC2D(
-        shape, **common, axes="wp", wall_mask=mask, wall_phi_policy="contact",
-        contact_angle_deg=target_angle, wall_contact_closure=closure, dtype=torch.float64,
+        shape,
+        **common,
+        axes="wp",
+        wall_mask=mask,
+        wall_phi_policy="contact",
+        contact_angle_deg=target_angle,
+        wall_contact_closure=closure,
+        dtype=torch.float64,
     )
     initial_angle = config["contact"]["initial_angle_deg"]
     center = (y_wall - radius * math.cos(math.radians(initial_angle)), shape[1] / 2.0)
-    sim.initialize(cac.init_phi_droplet(
-        shape, radius, common["width"], center=center, dtype=torch.float64,
-    ))
+    sim.initialize(
+        cac.init_phi_droplet(
+            shape,
+            radius,
+            common["width"],
+            center=center,
+            dtype=torch.float64,
+        )
+    )
 
     def measure(state):
         phi = cac.macro(state)["phi"].numpy()
@@ -166,13 +182,27 @@ def contact_case(config, target_angle, scale, closure):
         ),
     }
     return {
-        "case": "contact", "closure": closure, "scale": scale,
-        "inputs": {**common, "shape": list(shape), "steps": steps, "radius": radius,
-                   "initial_angle_deg": initial_angle, "target_angle_deg": target_angle},
-        "measurement": {"angle_deg": angle, "absolute_error_deg": error,
-                        "tail_range_deg": float(np.ptp(tail)),
-                        "circle_fit_relative_rms": fit_error, "tail_max_capillary_number": tail_ca},
-        "phase_balance": phase, "checks": checks, "passed": all(checks.values()),
+        "case": "contact",
+        "closure": closure,
+        "scale": scale,
+        "inputs": {
+            **common,
+            "shape": list(shape),
+            "steps": steps,
+            "radius": radius,
+            "initial_angle_deg": initial_angle,
+            "target_angle_deg": target_angle,
+        },
+        "measurement": {
+            "angle_deg": angle,
+            "absolute_error_deg": error,
+            "tail_range_deg": float(np.ptp(tail)),
+            "circle_fit_relative_rms": fit_error,
+            "tail_max_capillary_number": tail_ca,
+        },
+        "phase_balance": phase,
+        "checks": checks,
+        "passed": all(checks.values()),
         "history": history,
     }
 
@@ -192,11 +222,17 @@ def laplace_case(config, inclusion, scale):
         r_iso = math.sqrt(float((fraction > 0.5).sum()) / math.pi)
         inside, outside = pressure[fraction > 0.99], pressure[fraction < 0.01]
         if r_iso <= 0 or inside.numel() == 0 or outside.numel() == 0:
-            raise ValueError("both bulk-pressure bands and a positive inclusion radius are required")
+            raise ValueError(
+                "both bulk-pressure bands and a positive inclusion radius are required"
+            )
         dp = float(inside.mean() - outside.mean())
         reference = common["sigma"] / r_iso
-        return {"radius_isocontour": r_iso, "pressure_jump": dp,
-                "pressure_reference": reference, "relative_error": abs(dp / reference - 1.0)}
+        return {
+            "radius_isocontour": r_iso,
+            "pressure_jump": dp,
+            "pressure_reference": reference,
+            "relative_error": abs(dp / reference - 1.0),
+        }
 
     history = integrate(sim, steps, round(config["laplace"]["sample_every"] * scale**2), measure)
     phase, mass_pass = phase_gate(history, config["criteria"])
@@ -218,29 +254,54 @@ def laplace_case(config, inclusion, scale):
         ),
     }
     return {
-        "case": "laplace", "inclusion": inclusion, "scale": scale,
+        "case": "laplace",
+        "inclusion": inclusion,
+        "scale": scale,
         "inputs": {**common, "shape": list(shape), "steps": steps, "radius": radius},
-        "measurement": {**{key: final.get(key) for key in (
-            "radius_isocontour", "pressure_jump", "pressure_reference", "relative_error"
-        )}, "tail_max_capillary_number": tail_ca},
-        "phase_balance": phase, "checks": checks, "passed": all(checks.values()),
+        "measurement": {
+            **{
+                key: final.get(key)
+                for key in (
+                    "radius_isocontour",
+                    "pressure_jump",
+                    "pressure_reference",
+                    "relative_error",
+                )
+            },
+            "tail_max_capillary_number": tail_ca,
+        },
+        "phase_balance": phase,
+        "checks": checks,
+        "passed": all(checks.values()),
         "history": history,
     }
 
 
 def provenance(config_path):
     head = subprocess.run(
-        ["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True,
+        ["git", "rev-parse", "HEAD"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
     ).stdout.strip()
     return {
         "base_commit": head,
-        "source_sha256": {path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
-                          for path in SOURCE_PATHS if (ROOT / path).is_file()},
-        "config_path": str(config_path.relative_to(ROOT)) if config_path.is_relative_to(ROOT)
+        "source_sha256": {
+            path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+            for path in SOURCE_PATHS
+            if (ROOT / path).is_file()
+        },
+        "config_path": str(config_path.relative_to(ROOT))
+        if config_path.is_relative_to(ROOT)
         else str(config_path),
         "config_sha256": hashlib.sha256(config_path.read_bytes()).hexdigest(),
-        "python": platform.python_version(), "torch": torch.__version__,
-        "numpy": np.__version__, "device": "cpu", "dtype": "float64", "threads": 1,
+        "python": platform.python_version(),
+        "torch": torch.__version__,
+        "numpy": np.__version__,
+        "device": "cpu",
+        "dtype": "float64",
+        "threads": 1,
     }
 
 
@@ -248,10 +309,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=HERE / "config.json")
     parser.add_argument("--case", choices=("all", "contact", "laplace"), default="all")
-    parser.add_argument("--scales", type=float, nargs="+", help="Explicit subset of resolution scales")
-    parser.add_argument("--closure", choices=("no_flux", "population", "potential"), default="no_flux")
-    parser.add_argument("--output", type=Path, default=ROOT / "outputs/soil_water_air_capillary/results.json")
-    parser.add_argument("--require-pass", action="store_true", help="Exit nonzero on a physical gate failure")
+    parser.add_argument(
+        "--scales", type=float, nargs="+", help="Explicit subset of resolution scales"
+    )
+    parser.add_argument(
+        "--closure", choices=("no_flux", "population", "potential"), default="no_flux"
+    )
+    parser.add_argument(
+        "--output", type=Path, default=ROOT / "outputs/soil_water_air_capillary/results.json"
+    )
+    parser.add_argument(
+        "--require-pass", action="store_true", help="Exit nonzero on a physical gate failure"
+    )
     args = parser.parse_args()
     config_path = args.config.resolve()
     config = json.loads(config_path.read_text())
@@ -270,31 +339,59 @@ def main():
             raise ValueError(f"{case} must have at least one configured scale and variant")
         for scale in scales:
             for variant in variants:
-                result = (contact_case(config, variant, scale, args.closure) if case == "contact"
-                          else laplace_case(config, variant, scale))
+                result = (
+                    contact_case(config, variant, scale, args.closure)
+                    if case == "contact"
+                    else laplace_case(config, variant, scale)
+                )
                 cases.append(result)
-                print(json.dumps(finite_json({"case": case, "variant": variant, "scale": scale,
-                                              "passed": result["passed"],
-                                              "measurement": result["measurement"]})), flush=True)
+                print(
+                    json.dumps(
+                        finite_json(
+                            {
+                                "case": case,
+                                "variant": variant,
+                                "scale": scale,
+                                "passed": result["passed"],
+                                "measurement": result["measurement"],
+                            }
+                        )
+                    ),
+                    flush=True,
+                )
     if not cases:
         raise ValueError("no benchmark cases selected")
     sources_unchanged = source_state["source_sha256"] == provenance(config_path)["source_sha256"]
     passed = sources_unchanged and all(row["passed"] for row in cases)
-    full_suite = args.case == "all" and args.closure == "no_flux" and all(
-        sorted(args.scales or config[case]["resolution_scales"])
-        == sorted(config[case]["resolution_scales"]) for case in ("contact", "laplace")
+    full_suite = (
+        args.case == "all"
+        and args.closure == "no_flux"
+        and all(
+            sorted(args.scales or config[case]["resolution_scales"])
+            == sorted(config[case]["resolution_scales"])
+            for case in ("contact", "laplace")
+        )
     )
-    report = finite_json({
-        "schema_version": 1, "evidence_kind": "evolved_lattice_boltzmann_fields",
-        "scope": config["scope"], "criteria": config["criteria"],
-        "provenance": source_state, "cases": cases,
-        "acceptance": {"selected_cases_passed": passed, "selected_case_count": len(cases),
-                       "sources_unchanged_during_run": sources_unchanged,
-                       "full_configured_suite": full_suite,
-                       "soil_experiment_validated": False, "compressible_air_validated": False,
-                       "washburn_speed_validated": False},
-        "wall_time_seconds": time.monotonic() - start,
-    })
+    report = finite_json(
+        {
+            "schema_version": 1,
+            "evidence_kind": "evolved_lattice_boltzmann_fields",
+            "scope": config["scope"],
+            "criteria": config["criteria"],
+            "provenance": source_state,
+            "cases": cases,
+            "acceptance": {
+                "selected_cases_passed": passed,
+                "selected_case_count": len(cases),
+                "sources_unchanged_during_run": sources_unchanged,
+                "full_configured_suite": full_suite,
+                "soil_experiment_validated": False,
+                "compressible_air_validated": False,
+                "washburn_speed_validated": False,
+            },
+            "wall_time_seconds": time.monotonic() - start,
+        }
+    )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print(str(args.output), flush=True)

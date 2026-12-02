@@ -56,8 +56,7 @@ FloatArray = NDArray[np.float64]
 Units = Literal["SI", "lattice"]
 
 
-def _scalar(name: str, value: float, *, positive: bool = False,
-            nonnegative: bool = False) -> float:
+def _scalar(name: str, value: float, *, positive: bool = False, nonnegative: bool = False) -> float:
     if isinstance(value, (bool, np.bool_)) or not isinstance(value, Real):
         raise ValueError(f"{name} must be a real scalar")
     result = float(value)
@@ -84,8 +83,7 @@ def _times(time: ArrayLike, *, history: bool = False) -> FloatArray:
         raise ValueError("time must be a nonempty finite scalar or 1D array")
     if (values < 0).any():
         raise ValueError("time must be nonnegative")
-    if history and (values.ndim != 1 or values.size < 2 or
-                    not (np.diff(values) > 0).all()):
+    if history and (values.ndim != 1 or values.size < 2 or not (np.diff(values) > 0).all()):
         raise ValueError("time history must have at least two strictly increasing samples")
     return values
 
@@ -110,8 +108,7 @@ class CapillaryGeometry:
         return self.size**2 / (12.0 if self.kind == "slit" else 8.0)
 
 
-def capillary_pressure(geometry: CapillaryGeometry, sigma: float,
-                       theta_deg: float) -> float:
+def capillary_pressure(geometry: CapillaryGeometry, sigma: float, theta_deg: float) -> float:
     """Signed ``p_g - p_l``; positive for a liquid-wetting wall (<90 degrees)."""
     sigma = _scalar("sigma", sigma, nonnegative=True)
     theta_deg = _scalar("theta_deg", theta_deg)
@@ -122,8 +119,15 @@ def capillary_pressure(geometry: CapillaryGeometry, sigma: float,
     return 2.0 * sigma * cosine / geometry.size
 
 
-def jurin_height(geometry: CapillaryGeometry, sigma: float, theta_deg: float,
-                 *, rho_liquid: float, rho_gas: float, gravity: float) -> float:
+def jurin_height(
+    geometry: CapillaryGeometry,
+    sigma: float,
+    theta_deg: float,
+    *,
+    rho_liquid: float,
+    rho_gas: float,
+    gravity: float,
+) -> float:
     """Static rise (or negative depression) relative to an external reservoir.
 
     Uses ``p_c / ((rho_liquid-rho_gas)*gravity)``.  The gas communicates with
@@ -138,19 +142,29 @@ def jurin_height(geometry: CapillaryGeometry, sigma: float, theta_deg: float,
     return capillary_pressure(geometry, sigma, theta_deg) / ((liquid - gas) * gravity)
 
 
-def _drive(geometry: CapillaryGeometry, sigma: float, theta_deg: float,
-           pressure_drop: float) -> float:
+def _drive(
+    geometry: CapillaryGeometry, sigma: float, theta_deg: float, pressure_drop: float
+) -> float:
     pressure_drop = _scalar("pressure_drop", pressure_drop)
     drive = pressure_drop + capillary_pressure(geometry, sigma, theta_deg)
     if not math.isfinite(drive) or drive < 0:
-        raise ValueError("total driving pressure must be finite and nonnegative; "
-                         "these dynamic references describe advancing imbibition")
+        raise ValueError(
+            "total driving pressure must be finite and nonnegative; "
+            "these dynamic references describe advancing imbibition"
+        )
     return drive
 
 
-def washburn_position(time: ArrayLike, geometry: CapillaryGeometry, *, sigma: float,
-                       theta_deg: float, mu_liquid: float, x0: float = 0.0,
-                       pressure_drop: float = 0.0) -> FloatArray:
+def washburn_position(
+    time: ArrayLike,
+    geometry: CapillaryGeometry,
+    *,
+    sigma: float,
+    theta_deg: float,
+    mu_liquid: float,
+    x0: float = 0.0,
+    pressure_drop: float = 0.0,
+) -> FloatArray:
     """Zero-gravity, zero-inertia, **zero gas resistance** Washburn reference.
 
     ``x(t)^2 = x0^2 + 2*k*(pressure_drop+p_c)*t/mu_liquid``.  The liquid
@@ -165,8 +179,9 @@ def washburn_position(time: ArrayLike, geometry: CapillaryGeometry, *, sigma: fl
     return np.sqrt(x0**2 + 2.0 * geometry.hydraulic_mobility * drive * times / mu)
 
 
-def _channel(channel_length: float, x0: float, mu_liquid: float,
-              mu_gas: float) -> tuple[float, float, float, float]:
+def _channel(
+    channel_length: float, x0: float, mu_liquid: float, mu_gas: float
+) -> tuple[float, float, float, float]:
     length = _scalar("channel_length", channel_length, positive=True)
     x0 = _scalar("x0", x0, nonnegative=True)
     liquid = _scalar("mu_liquid", mu_liquid, positive=True)
@@ -176,9 +191,17 @@ def _channel(channel_length: float, x0: float, mu_liquid: float,
     return length, x0, liquid, gas
 
 
-def breakthrough_time(geometry: CapillaryGeometry, *, channel_length: float,
-                      x0: float, sigma: float, theta_deg: float, mu_liquid: float,
-                      mu_gas: float, pressure_drop: float = 0.0) -> float:
+def breakthrough_time(
+    geometry: CapillaryGeometry,
+    *,
+    channel_length: float,
+    x0: float,
+    sigma: float,
+    theta_deg: float,
+    mu_liquid: float,
+    mu_gas: float,
+    pressure_drop: float = 0.0,
+) -> float:
     """Time when an open, finite, two-viscosity channel reaches ``x=L``.
 
     Both phases are incompressible in this reference.  Integrating the series
@@ -195,10 +218,18 @@ def breakthrough_time(geometry: CapillaryGeometry, *, channel_length: float,
     return integral / (geometry.hydraulic_mobility * drive)
 
 
-def finite_channel_position(time: ArrayLike, geometry: CapillaryGeometry, *,
-                            channel_length: float, x0: float, sigma: float,
-                            theta_deg: float, mu_liquid: float, mu_gas: float,
-                            pressure_drop: float = 0.0) -> FloatArray:
+def finite_channel_position(
+    time: ArrayLike,
+    geometry: CapillaryGeometry,
+    *,
+    channel_length: float,
+    x0: float,
+    sigma: float,
+    theta_deg: float,
+    mu_liquid: float,
+    mu_gas: float,
+    pressure_drop: float = 0.0,
+) -> FloatArray:
     """Exact pre-breakthrough solution with finite viscous gas resistance.
 
     ``xdot = k*(pressure_drop+p_c)/(mu_liquid*x + mu_gas*(L-x))``.
@@ -212,8 +243,14 @@ def finite_channel_position(time: ArrayLike, geometry: CapillaryGeometry, *,
     if drive == 0.0:
         return np.full_like(times, x0)
     limit = breakthrough_time(
-        geometry, channel_length=length, x0=x0, sigma=sigma, theta_deg=theta_deg,
-        mu_liquid=liquid, mu_gas=gas, pressure_drop=pressure_drop,
+        geometry,
+        channel_length=length,
+        x0=x0,
+        sigma=sigma,
+        theta_deg=theta_deg,
+        mu_liquid=liquid,
+        mu_gas=gas,
+        pressure_drop=pressure_drop,
     )
     if (times > limit).any():
         raise ValueError(f"time exceeds breakthrough_time={limit!r}")
@@ -229,9 +266,16 @@ def finite_channel_position(time: ArrayLike, geometry: CapillaryGeometry, *,
     return x0 + 2.0 * forcing_time / (b + np.sqrt(discriminant))
 
 
-def sealed_equilibrium_position(geometry: CapillaryGeometry, *, channel_length: float,
-                                x0: float, sigma: float, theta_deg: float,
-                                gas_pressure0: float, pressure_drop: float = 0.0) -> float:
+def sealed_equilibrium_position(
+    geometry: CapillaryGeometry,
+    *,
+    channel_length: float,
+    x0: float,
+    sigma: float,
+    theta_deg: float,
+    gas_pressure0: float,
+    pressure_drop: float = 0.0,
+) -> float:
     """Equilibrium of a sealed, spatially uniform, isothermal ideal-gas pocket.
 
     ``gas_pressure0`` is **absolute**, not a gauge/LBM pressure perturbation.
@@ -276,23 +320,37 @@ class DisplacementReference:
             "internal_steps": self.internal_steps,
             "equilibrium_position": self.equilibrium_position,
             "assumptions": [
-                "rigid_straight_constant_section_channel", "constant_contact_angle",
-                "quasisteady_poiseuille_flow", "no_inertia", "no_gravity",
+                "rigid_straight_constant_section_channel",
+                "constant_contact_angle",
+                "quasisteady_poiseuille_flow",
+                "no_inertia",
+                "no_gravity",
                 "no_phase_change_or_dissolution",
-                ("incompressible_viscous_gas_fixed_outlet_pressure" if
-                 self.gas_boundary == "vented" else
-                 "uniform_isothermal_ideal_gas_no_gas_viscous_gradient"),
+                (
+                    "incompressible_viscous_gas_fixed_outlet_pressure"
+                    if self.gas_boundary == "vented"
+                    else "uniform_isothermal_ideal_gas_no_gas_viscous_gradient"
+                ),
             ],
         }
 
 
-def integrate_displacement(time: ArrayLike, geometry: CapillaryGeometry, *,
-                           channel_length: float, x0: float, sigma: float,
-                           theta_deg: float, mu_liquid: float, gas_pressure0: float,
-                           max_step: float, mu_gas: float = 0.0,
-                           pressure_drop: float = 0.0,
-                           gas_boundary: Literal["vented", "sealed"] = "vented",
-                           max_steps: int = 1_000_000) -> DisplacementReference:
+def integrate_displacement(
+    time: ArrayLike,
+    geometry: CapillaryGeometry,
+    *,
+    channel_length: float,
+    x0: float,
+    sigma: float,
+    theta_deg: float,
+    mu_liquid: float,
+    gas_pressure0: float,
+    max_step: float,
+    mu_gas: float = 0.0,
+    pressure_drop: float = 0.0,
+    gas_boundary: Literal["vented", "sealed"] = "vented",
+    max_steps: int = 1_000_000,
+) -> DisplacementReference:
     """Independent RK4 integration of the open- or sealed-channel reduced model.
 
     Vented: use both series viscous resistances, with incompressible gas.
@@ -325,14 +383,25 @@ def integrate_displacement(time: ArrayLike, geometry: CapillaryGeometry, *,
     equilibrium = None
     if gas_boundary == "sealed":
         equilibrium = sealed_equilibrium_position(
-            geometry, channel_length=length, x0=x0, sigma=sigma, theta_deg=theta_deg,
-            gas_pressure0=p0, pressure_drop=pressure_drop,
+            geometry,
+            channel_length=length,
+            x0=x0,
+            sigma=sigma,
+            theta_deg=theta_deg,
+            gas_pressure0=p0,
+            pressure_drop=pressure_drop,
         )
         upper = equilibrium
     else:
         limit = breakthrough_time(
-            geometry, channel_length=length, x0=x0, sigma=sigma, theta_deg=theta_deg,
-            mu_liquid=liquid, mu_gas=gas, pressure_drop=pressure_drop,
+            geometry,
+            channel_length=length,
+            x0=x0,
+            sigma=sigma,
+            theta_deg=theta_deg,
+            mu_liquid=liquid,
+            mu_gas=gas,
+            pressure_drop=pressure_drop,
         )
         if times[-1] >= limit:
             raise ValueError("ODE output must end strictly before breakthrough")
@@ -383,8 +452,9 @@ def integrate_displacement(time: ArrayLike, geometry: CapillaryGeometry, *,
     else:
         velocities = k * drive / (liquid * positions + gas * (length - positions))
         pressures = p0 + gas * (length - positions) * velocities / k
-    return DisplacementReference(times, positions, pressures, gas_boundary, geometry.units,
-                                 step_limit, steps, equilibrium)
+    return DisplacementReference(
+        times, positions, pressures, gas_boundary, geometry.units, step_limit, steps, equilibrium
+    )
 
 
 @dataclass(frozen=True)
@@ -421,8 +491,9 @@ class PhaseMassBalance:
         }
 
 
-def _samples(name: str, values: ArrayLike, time: FloatArray, *,
-              nonnegative: bool = False) -> FloatArray:
+def _samples(
+    name: str, values: ArrayLike, time: FloatArray, *, nonnegative: bool = False
+) -> FloatArray:
     array = np.asarray(values)
     if array.dtype.kind not in "fiu":
         raise ValueError(f"{name} must contain real numbers")
@@ -436,10 +507,16 @@ def _samples(name: str, values: ArrayLike, time: FloatArray, *,
     return array
 
 
-def phase_mass_balance(time: ArrayLike, mass: ArrayLike, inflow_rate: ArrayLike,
-                       outflow_rate: ArrayLike, *, units: Units,
-                       source_rate: ArrayLike = 0.0,
-                       normalization_mass: float | None = None) -> PhaseMassBalance:
+def phase_mass_balance(
+    time: ArrayLike,
+    mass: ArrayLike,
+    inflow_rate: ArrayLike,
+    outflow_rate: ArrayLike,
+    *,
+    units: Units,
+    source_rate: ArrayLike = 0.0,
+    normalization_mass: float | None = None,
+) -> PhaseMassBalance:
     """Audit ``M-M0-integral(inflow-outflow+source) dt``; no mass correction.
 
     All rates are **mass/time**, integrated over every boundary or over the
@@ -475,20 +552,36 @@ def phase_mass_balance(time: ArrayLike, mass: ArrayLike, inflow_rate: ArrayLike,
     residual = masses - expected
     max_residual = float(np.max(np.abs(residual)))
     if normalization_mass is None:
-        scale = max(float(masses[0]), float(mass_in[-1] + mass_out[-1] +
-                                          integral(np.abs(source))[-1]))
+        scale = max(
+            float(masses[0]), float(mass_in[-1] + mass_out[-1] + integral(np.abs(source))[-1])
+        )
     else:
         scale = _scalar("normalization_mass", normalization_mass, positive=True)
     relative = max_residual / scale if scale else (0.0 if max_residual == 0 else math.inf)
-    return PhaseMassBalance(times, masses, mass_in, mass_out, mass_source, expected,
-                            residual, scale, max_residual, relative, units)
+    return PhaseMassBalance(
+        times,
+        masses,
+        mass_in,
+        mass_out,
+        mass_source,
+        expected,
+        residual,
+        scale,
+        max_residual,
+        relative,
+        units,
+    )
 
 
-def two_phase_mass_balance(time: ArrayLike, mass: Mapping[str, ArrayLike],
-                           inflow_rate: Mapping[str, ArrayLike],
-                           outflow_rate: Mapping[str, ArrayLike], *, units: Units,
-                           source_rate: Mapping[str, ArrayLike] | None = None
-                           ) -> dict[str, PhaseMassBalance]:
+def two_phase_mass_balance(
+    time: ArrayLike,
+    mass: Mapping[str, ArrayLike],
+    inflow_rate: Mapping[str, ArrayLike],
+    outflow_rate: Mapping[str, ArrayLike],
+    *,
+    units: Units,
+    source_rate: Mapping[str, ArrayLike] | None = None,
+) -> dict[str, PhaseMassBalance]:
     """Return separate ``water``, ``air`` and ``total`` ledgers.
 
     Every mapping must have exactly the keys ``water`` and ``air``.  Opposing
@@ -496,27 +589,38 @@ def two_phase_mass_balance(time: ArrayLike, mass: Mapping[str, ArrayLike],
     ledgers.  Interphase mass transfer belongs in signed phase sources and
     should cancel in the total source when total fluid mass is conserved.
     """
-    for name, mapping in (("mass", mass), ("inflow_rate", inflow_rate),
-                          ("outflow_rate", outflow_rate)):
+    for name, mapping in (
+        ("mass", mass),
+        ("inflow_rate", inflow_rate),
+        ("outflow_rate", outflow_rate),
+    ):
         if set(mapping) != {"water", "air"}:
             raise ValueError(f"{name} must have exactly 'water' and 'air' keys")
     sources = {"water": 0.0, "air": 0.0} if source_rate is None else source_rate
     if set(sources) != {"water", "air"}:
         raise ValueError("source_rate must have exactly 'water' and 'air' keys")
     ledgers = {
-        phase: phase_mass_balance(time, mass[phase], inflow_rate[phase],
-                                  outflow_rate[phase], units=units,
-                                  source_rate=sources[phase])
+        phase: phase_mass_balance(
+            time,
+            mass[phase],
+            inflow_rate[phase],
+            outflow_rate[phase],
+            units=units,
+            source_rate=sources[phase],
+        )
         for phase in ("water", "air")
     }
     times = ledgers["water"].time
 
     def combined(mapping: Mapping[str, ArrayLike]) -> FloatArray:
-        return (_samples("water", mapping["water"], times) +
-                _samples("air", mapping["air"], times))
+        return _samples("water", mapping["water"], times) + _samples("air", mapping["air"], times)
 
     ledgers["total"] = phase_mass_balance(
-        times, combined(mass), combined(inflow_rate), combined(outflow_rate),
-        units=units, source_rate=combined(sources),
+        times,
+        combined(mass),
+        combined(inflow_rate),
+        combined(outflow_rate),
+        units=units,
+        source_rate=combined(sources),
     )
     return ledgers

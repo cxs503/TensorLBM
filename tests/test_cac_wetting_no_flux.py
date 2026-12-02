@@ -24,10 +24,20 @@ def single_thread_cpu():
 
 def make_sim(shape, mask=None, *, angle=60.0, axes="wp", closure="no_flux"):
     return cac.CAC2D(
-        shape, rho_l=1.0, rho_g=0.1, mu_l=0.1, mu_g=0.01,
-        sigma=0.02, width=4.0, mobility=0.05, axes=axes, wall_mask=mask,
-        wall_phi_policy="contact", contact_angle_deg=angle,
-        wall_contact_closure=closure, dtype=torch.float64,
+        shape,
+        rho_l=1.0,
+        rho_g=0.1,
+        mu_l=0.1,
+        mu_g=0.01,
+        sigma=0.02,
+        width=4.0,
+        mobility=0.05,
+        axes=axes,
+        wall_mask=mask,
+        wall_phi_policy="contact",
+        contact_angle_deg=angle,
+        wall_contact_closure=closure,
+        dtype=torch.float64,
     )
 
 
@@ -161,19 +171,28 @@ def _connected(mask, start, target):
 def test_jurin_gas_connects_over_baffle_and_closed_legacy_does_not():
     shape = (64, 48)
     for headspace, expected in ((8, True), (0, False)):
-        mask, left, right, top = ladder.jurin_geometry(shape, gap=12, baffle=2, pool=12,
-                                                      headspace=headspace)
-        assert mask[4:12, left:left + 2].all()  # plate foot is submerged
-        assert not mask[2:4, left:left + 2].any()  # pool connects below the plates
+        mask, left, right, top = ladder.jurin_geometry(
+            shape, gap=12, baffle=2, pool=12, headspace=headspace
+        )
+        assert mask[4:12, left : left + 2].all()  # plate foot is submerged
+        assert not mask[2:4, left : left + 2].any()  # pool connects below the plates
         mask[:16] = True  # exclude the liquid pool from the gas path
         assert _connected(mask, (18, (left + right) // 2), (18, 4)) is expected
         if headspace:
-            assert not mask[top:shape[0] - 2, left:right + 2].any()
+            assert not mask[top : shape[0] - 2, left : right + 2].any()
 
 
 def test_jurin_records_actual_inputs_exact_steps_and_phase_budget():
-    result = ladder.jurin(shape=(48, 48), gap=12, pool=12, gravity=4e-4,
-                          steps=3, sample_every=2, mu_l=0.07, mu_g=0.007)
+    result = ladder.jurin(
+        shape=(48, 48),
+        gap=12,
+        pool=12,
+        gravity=4e-4,
+        steps=3,
+        sample_every=2,
+        mu_l=0.07,
+        mu_g=0.007,
+    )
     assert [item["step"] for item in result["traj"]] == [2, 3]
     assert result["gas_headspace_connected"]
     assert not result["reference_geometry_applicable"]
