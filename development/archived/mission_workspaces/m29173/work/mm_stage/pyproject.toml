@@ -1,0 +1,157 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tensorlbm"
+dynamic = ["version"]
+description = "PyTorch-based Lattice Boltzmann Method solvers and utilities."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+    { name = "chuxuesen", email = "cxs503@163.com" },
+]
+maintainers = [
+    { name = "TensorLBM Contributors" },
+]
+keywords = [
+    "lattice boltzmann",
+    "computational fluid dynamics",
+    "CFD",
+    "LBM",
+    "pytorch",
+    "machine learning",
+    "neural operator",
+    "turbulence",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+# Runtime dependencies mirror requirements.txt plus einops.  torch is a hard
+# import-time dependency (the public API re-exports torch-based solvers), so it
+# must be declared here for PyPI metadata honesty.  torch>=2.0 is required by
+# the torch.compile-based fast paths.
+dependencies = [
+    "torch>=2.0",
+    "numpy",
+    "matplotlib",
+    "einops",
+    "tqdm",
+]
+
+[project.urls]
+Homepage = "https://github.com/cxs503/TensorLBM"
+Repository = "https://github.com/cxs503/TensorLBM"
+Documentation = "https://github.com/cxs503/TensorLBM/tree/main/docs"
+"Bug Tracker" = "https://github.com/cxs503/TensorLBM/issues"
+Changelog = "https://github.com/cxs503/TensorLBM/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+# Everything the library itself lazy-imports stays out of the hard dependency
+# list: h5py/pyyaml (dataset & config IO) and triton (fused GPU kernels) are
+# imported inside functions, so `import tensorlbm` works without them.
+io = [
+    "h5py",
+    "pyyaml",
+]
+fused = [
+    "triton",
+]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "mypy",
+    "hypothesis",
+    "scipy",
+    "h5py",
+    "pyyaml",
+    "build",
+    "ruff",
+    "pytest-timeout",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+# Keep the existing D3Q27 `lbm` imports working during the source migration.
+include = ["tensorlbm", "tensorlbm.*", "lbm", "lbm.*"]
+
+[tool.setuptools.package-data]
+# Reference tables and native kernel sources are runtime inputs, not generated output.
+"tensorlbm" = [
+    "ice_properties.json",
+    "elbm_channel_kernel.c",
+    "kbc_channel_kernel.c",
+    "native/*.c",
+    "data/mkm1999/*.means",
+    "data/mkm1999/*.reystress",
+    "data/mkm1999/provenance.json",
+]
+"tensorlbm.external_survey" = ["data/lit_anchor_records.json"]
+"tensorlbm.turbulence" = ["data/cbc1971_dit_spectra.json", "*.c"]
+"tensorlbm.turbulence_closure" = ["*.c"]
+"tensorlbm.verification" = ["refdata/*.json"]
+"tensorlbm.verification.cavity_re3200" = ["ghia_re3200_reference.json"]
+"tensorlbm.verification.xval" = ["refdata/*.json", "refdata/*.npz"]
+
+[tool.setuptools.dynamic]
+version = {attr = "tensorlbm._version.__version__"}
+
+[tool.pytest.ini_options]
+# This checkout is deliberately tested from source.  Without this declaration,
+# an editable install of the sibling /root/TensorLBM checkout wins import
+# resolution and pytest can validate different code from the working tree.
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = [
+    "slow: long-running simulation campaigns. Deselected on pull requests (CI runs -m 'not slow' there for fast feedback) and executed in full on pushes to main, the nightly cron and manual dispatch. Locally: 'pytest -m \"not slow\"' to skip, bare 'pytest' to include.",
+    "unit: local function/class contracts with no solver execution or I/O.",
+    "integration: module and backend interaction tests.",
+    "physics: conservation, analytical-solution, convergence and known physical-invariance checks.",
+    "regression: guards a previously observed defect from recurring.",
+    "benchmark: explicit reference quantities with tolerances (acceptance).",
+    "performance: throughput, memory, scaling and hardware-dependent budgets.",
+    "gpu: requires a CUDA/accelerator device; skipped on CPU-only runners.",
+    "platform: API, orchestration and end-to-end user-workflow tests under app/.",
+]
+# pytest-timeout is a dev extra; CI passes --timeout explicitly (600s on the
+# fast PR scope, 1800s for the slow campaigns) so a hung solver fails loudly
+# instead of running out the job limit.
+timeout_func_only = true
+
+[tool.ruff]
+# Upstream reference bytes (lbmpy .gitlab-ci.yml / noxfile.py) are kept verbatim and
+# content-addressed by the XVAL harness; formatting them would break the sha256 record.
+extend-exclude = ["development/verification/gitlab_ci_staged_gates/oss_refs"]
+line-length = 100
+target-version = "py311"
+# Byte-frozen legacy source snapshots (guarded against their pinned git
+# revisions by tests/test_collision_d3q19_advanced.py) must never be
+# reformatted or lint-fixed.
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ANN"]
+"app/tests/**" = ["ANN"]
+"benchmarks/**" = ["E402", "E701", "E702", "E731", "E741", "F841"]
+"examples/**" = ["E402", "E701", "E702", "E731", "E741", "F841"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true

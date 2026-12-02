@@ -5,7 +5,7 @@
     "n_steps": 300,
     "nx": 33,
     "output_interval": 300,
-    "output_root": "/root/tp-agent/work/m29177/xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/artifacts/run",
+    "output_root": "/root/tp-agent/work/m29402/xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/artifacts/run",
     "overwrite": true,
     "re": 100.0,
     "run_name": null,
@@ -239,7 +239,7 @@
   "ghia_metric_convention": "legacy_w0",
   "ghia_note": "rmse_u: RMSE of u/u_lid along vertical centreline vs Ghia (1982). rmse_v: RMSE of v/u_lid along horizontal centreline vs Ghia (1982). These headline numbers use ghia_metric_convention; ghia_metric carries the same score under every supported coordinate map plus the wall-plane geometry and analytic metric floors, so no RMSE is quoted without its convention (m16740).",
   "reproducibility": {
-    "git_commit": "160befa32da9328b1d7c91e4b6ac906a0f2ab8a6",
+    "git_commit": "5e8a87950cb831f82aa063342bbfb2693c6e2028",
     "package_versions": {
       "matplotlib": "3.10.8",
       "numpy": "1.26.4",

@@ -1,0 +1,9 @@
+{
+  "title": "Audit Report: m29177 XVAL-LBM-PYTEST-BASELINE-REFERENCE",
+  "summary": "Audit of m29177. Verified code, artifacts, and benchmark cases. Found missing report for m29177. Assigned L2.",
+  "scenario_key": "tensor-ecosystem/board-audit/lbm",
+  "mission_id": 29402,
+  "tags": ["audit", "m29177", "XVAL-LBM-PYTEST-BASELINE-REFERENCE"],
+  "markdown": "# Audit Report: m29177 XVAL-LBM-PYTEST-BASELINE-REFERENCE\n\n## 1. Case Introduction\n- **Mission**: m29177\n- **Anchor**: XVAL-LBM-PYTEST-BASELINE-REFERENCE\n- **Repository**: TensorLBM\n- **Objective**: Verify the implementation of pytest-baseline-reference for Lid Driven Cavity (Re=100).\n\n## 2. Methodology\n- **Code Review**: Analyzed `xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/run_xval.py`.\n- **Artifact Verification**: Checked existence and content of `tests/reference/cavity_re100_nx33_u0.1_s300.npz`.\n- **Reproduction**: Executed `python xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/run_xval.py`.\n- **Database Check**: Queried `tensor_benchmark_cases` and `tensor_reports`.\n\n## 3. Results\n- **Code**: `run_xval.py` implements a deterministic run and comparison against baseline.\n- **Test**: PASS (bitwise match, 0 violations).\n- **Benchmark Cases**: 4 rows registered. 3 passed, 1 pending (honest fail).\n- **Report**: MISSING (report_id is NULL for m29177).\n\n## 4. Verdict\n- **Level**: L2 (Unit/Integration verification with baseline).\n- **Defect**: Missing report for m29177.\n\n## 5. Notes\n- The code is solid and the test passes.\n- The missing report is a procedural defect.\n\n## 6. Error Analysis\n- No numerical errors found in the reproduction.\n- The missing report is a procedural error.",
+  "figures": []
+}

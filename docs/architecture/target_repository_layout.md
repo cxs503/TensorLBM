@@ -87,6 +87,7 @@ The [concurrent XVAL evidence ledger](migrations/concurrent-xval-evidence-2026-1
 | `tests/` | Keep | Preserve test collection and the semantics of fixtures and rules. |
 | `tmp/` | No tracked root | Reused paths are recorded by source revision. See the [m26816](migrations/m26816-root-retirement-2026-11-21.json) and [m26843](migrations/m26843-root-report-2026-11-21.json) ledgers for distinct versions of `tmp/report.json`. |
 | `tools/` | Keep | Maintain shared tooling and repository policy together. |
+| `work/` | `development/archived/mission_workspaces/m29173/work/` | The [work-root retirement ledger](migrations/m29173-work-root-retirement-2026-12-03.json) preserves the partial staging checkout and mission helpers. The packaging signature is checked for new nested copies, and the two loose m23011 reports are linked from their published review. |
 | `xval/` | `benchmarks/` and `development/verification/` | Move by campaign. Link formal evidence from the canonical benchmark entry and preserve method, references and historical verdicts. The [preregistration ledger](migrations/xval-preregistrations-2026-11-22.json) records the first two preregistration-only directory retirements. |
 
 The [Ludwig placement ledger](migrations/ludwig-benchmark-placement-2026-11-23.json)

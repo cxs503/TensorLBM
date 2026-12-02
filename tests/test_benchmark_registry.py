@@ -1143,7 +1143,8 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertIn(report, variant["documentation"])
         report_path = ROOT / report
         declared = set(
-            variant["documentation"] + variant["evidence"] + variant["results"] + variant["config"]
+            variant["documentation"] + variant["evidence"] + variant["results"]
+            + variant["config"] + variant["source"]
         )
         for path, original in ledger["original_tracked_evidence"].items():
             self.assertIn(path, declared)
@@ -1151,6 +1152,15 @@ class BenchmarkRegistryTests(unittest.TestCase):
             if path == report:
                 data = data[: original["size_bytes"]]
             self.assertEqual(hashlib.sha256(data).hexdigest(), original["sha256"], path)
+
+        followup = ledger["concurrent_followup"]
+        self.assertEqual(followup["acceptance"], "not_evaluated")
+        for asset in followup["reference_and_report_files"]:
+            self.assertIn(asset["path"], declared)
+            data = (ROOT / asset["path"]).read_bytes()
+            self.assertEqual(len(data), asset["size_bytes"])
+            self.assertEqual(hashlib.sha256(data).hexdigest(), asset["sha256"])
+        self.assertNotIn(followup["reported_result_path"], variant["results"])
 
         self.assertEqual(len(ledger["entries"]), 2)
         for entry in ledger["entries"]:

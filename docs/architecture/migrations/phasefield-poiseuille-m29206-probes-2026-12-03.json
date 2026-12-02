@@ -135,5 +135,44 @@
     "retained_external_gap": "Full original m23120 output was not tracked. The retained data are independent audit receipts cj6942, cj6944 and cj6948.",
     "verification": "Both root bootstraps resolve src from the repository root. Reversing the two parent-index edits restores original bytes and ASTs."
   },
-  "scientific_acceptance": "not_evaluated"
+  "scientific_acceptance": "not_evaluated",
+  "concurrent_followup": {
+    "main_commit": "8e49ba9cf5c3298292128839adb3be6829b84975",
+    "source_prs": [
+      3192,
+      3193
+    ],
+    "reported_job": "cj6995",
+    "reference_and_report_files": [
+      {
+        "path": "docs/m29466/REPORT_m29466_phasefield_mcmp_poiseuille_r2.md",
+        "git_blob": "cba9267346137d988680e380c86dd9f31302af23",
+        "size_bytes": 5110,
+        "sha256": "08b22619bb273cba824380dac8003c58bd86fde96da59914a983174dab007f27"
+      },
+      {
+        "path": "docs/m29466/oss_solutions_XVAL-LBM-PHASEFIELD-MCMP-POISEUILLE.md",
+        "git_blob": "6d65bb2596c87a3024d6170694e332128c3cfd54",
+        "size_bytes": 3886,
+        "sha256": "e214f72829ea0331d40a131d1d94b4fffe8a6e25f8ef1b3d66ec5fcc941fd457"
+      },
+      {
+        "path": "docs/m29466/benchmark_registration.sql",
+        "git_blob": "a15a69eee5fdec1f8260f8eca34fa75e44293b0f",
+        "size_bytes": 1275,
+        "sha256": "dafe5b4286a62a8f782e35d5974484a095fe075fb2edbd9f0732cf9c138afef0"
+      },
+      {
+        "path": "scripts/xval_phasefield_mcmp_poiseuille_r2.py",
+        "git_blob": "f9e267e971afbe081ff84a91b0258f3b966c6fbb",
+        "size_bytes": 15498,
+        "sha256": "d302263153670329f5df36bee1c6a0713ad66c694a7b41bc636cb52048014320"
+      }
+    ],
+    "reported_result_path": "benchmarks/phasefield_mcmp_poiseuille/evidence/m29466/results.json",
+    "reported_result_tracked": false,
+    "report_table_populated": false,
+    "acceptance": "not_evaluated",
+    "scope": "Retain the three original m29206 results. The follow-up report claims an exit code but provides no numerical results or figures at its stated evidence directory; its SQL proposes an open judge row."
+  }
 }

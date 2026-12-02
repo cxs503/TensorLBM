@@ -3,6 +3,8 @@
   "baseline_revision": "ad3d19ae6e5f55f02ac691f6719d4a5ae68f4cdc",
   "legacy_audit_files": [],
   "historical_checkouts": [
+    "development/archived/mission_workspaces/m29173/work/mm_stage",
+    "development/legacy/TensorLBM",
     "development/experiments/archived/workspaces/cj5697/repo",
     "development/experiments/archived/workspaces/m21672/cj3613/cj3613/repo"
   ],

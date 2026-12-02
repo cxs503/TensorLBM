@@ -1,0 +1,24 @@
+{
+  "repo": "TensorLBM",
+  "scope": "m29177 XVAL-LBM-PYTEST-BASELINE-REFERENCE",
+  "mission_id": 29402,
+  "level": 2,
+  "evidence": {
+    "impl_files": [
+      "xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/run_xval.py",
+      "tests/reference/cavity_re100_nx33_u0.1_s300.npz"
+    ],
+    "entry": "tensorlbm.verification.baseline_reference",
+    "run_artifacts": "xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/artifacts/baseline_regression.json",
+    "tests": "pytest",
+    "benchmark": "tensor_benchmark_cases (4 rows)",
+    "repro_cmd": "python xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/run_xval.py",
+    "external_anchor": "pylbm/pylbm"
+  },
+  "verdict_by": "board-audit",
+  "gate_state": "confirmed",
+  "gate_note": {
+    "level": 2,
+    "notes": "Code and artifacts verified. Missing report for m29177 noted."
+  }
+}

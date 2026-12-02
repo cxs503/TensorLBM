@@ -912,7 +912,13 @@ def _build_moment_matrix() -> tuple[list[list[float]], list[list[float]]]:
     for i, (a, b, d) in enumerate(_D3Q27_DEGREES):
         matrix[i, :] = c_np[:, 0] ** a * c_np[:, 1] ** b * c_np[:, 2] ** d
     assert np.linalg.matrix_rank(matrix) == Q, "D3Q27 moment matrix is rank-deficient"
-    matrix_inv = np.linalg.inv(matrix)
+    # Verified inverse (see ``tensorlbm.linalg_safe``): on the loong64 cluster
+    # nodes (numpy 2.0.1) raw ``np.linalg.inv`` returns NaN for this
+    # well-conditioned 27x27 matrix, which made every D3Q27 cumulant run go
+    # non-finite on the node while passing on workstations.
+    from .linalg_safe import inverse_f64  # noqa: PLC0415
+
+    matrix_inv = inverse_f64(matrix)
     return matrix.tolist(), matrix_inv.tolist()
 
 

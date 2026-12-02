@@ -95,6 +95,25 @@ class RepositoryLayoutTests(unittest.TestCase):
         self.write("new_debug.py")
         self.assertIn("root-file:", self.check(["new_debug.py"])[0])
 
+    def test_nested_solver_snapshot_without_ci_metadata_requires_review(self):
+        archive = "development/experiments/archived/workspace"
+        staging = "development/experiments/new_stage"
+        config = policy()
+        config["historical_checkouts"] = [archive]
+        names = ["pyproject.toml", "src/tensorlbm/__init__.py"]
+        names.extend(
+            f"{root}/{name}"
+            for root in (archive, staging)
+            for name in ("pyproject.toml", "src/tensorlbm/__init__.py")
+        )
+        for name in names:
+            self.write(name)
+        config["root_files"].append("pyproject.toml")
+        self.assertEqual(
+            self.check(names, config),
+            [f"nested-checkout: {staging}/ — review the source and archive mapping"],
+        )
+
     def test_unknown_top_level_directory_is_reported_once(self):
         names = ["scratch_m123/a.py", "scratch_m123/sub/b.json", "examples/topic/a.py"]
         for name in names:
