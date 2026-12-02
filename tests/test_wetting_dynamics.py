@@ -17,14 +17,15 @@ All tests are machine-verifiable with explicit numerical tolerances.
 from __future__ import annotations
 
 import math
+
 import pytest
 
 from tensorlbm.contact_line.wetting_dynamics import (
     DEG,
-    RAD,
-    GAMMA_WATER,
     G_SI,
+    GAMMA_WATER,
     MU_WATER,
+    RAD,
     RHO_WATER,
     MKTParams,
     MKTResult,
@@ -44,7 +45,6 @@ from tensorlbm.contact_line.wetting_dynamics import (
     wenzel_angle,
     wetting_state判据,
 )
-
 
 # ---------------------------------------------------------------------------
 # Helper
@@ -200,12 +200,31 @@ class TestCapillaryRise:
         assert h == pytest.approx(expected_h_m, rel=0.05)
 
     def test_jurin_planar(self):
-        """Planar Jurin's law: h = gamma*cos(theta)/(rho*g*d)."""
+        """Two contact lines balance the weight for a full plate separation d."""
         d = 1.0e-3
         h = jurin_height_planar(GAMMA_WATER, 0.0, RHO_WATER, G_SI, d)
-        # Planar should be half of cylindrical for same characteristic length
+        assert RHO_WATER * G_SI * d * h == pytest.approx(2 * GAMMA_WATER)
+        # Full slit gap d and circular radius R=d have the same static pressure.
         h_cyl = jurin_height(GAMMA_WATER, 0.0, RHO_WATER, G_SI, d)
-        assert h == pytest.approx(h_cyl / 2.0, rel=1e-10)
+        assert h == pytest.approx(h_cyl, rel=1e-10)
+
+    def test_jurin_planar_legacy_limits_and_canonical_reference(self):
+        from tensorlbm.verification.capillary_displacement import (
+            CapillaryGeometry,
+        )
+        from tensorlbm.verification.capillary_displacement import (
+            jurin_height as reference_jurin_height,
+        )
+
+        d = 1e-3
+        assert jurin_height_planar(GAMMA_WATER, rad(30), RHO_WATER, 0, d) == math.inf
+        assert jurin_height_planar(GAMMA_WATER, rad(120), RHO_WATER, G_SI, d) < 0
+        for angle in (0, 30, 60, 90, 120, 180):
+            expected = reference_jurin_height(
+                CapillaryGeometry("slit", d, "SI"), GAMMA_WATER, angle,
+                rho_liquid=RHO_WATER, rho_gas=0, gravity=G_SI,
+            )
+            assert jurin_height_planar(GAMMA_WATER, rad(angle), RHO_WATER, G_SI, d) == pytest.approx(expected)
 
     def test_jurin_contact_angle_dependence(self):
         """Capillary rise decreases with increasing contact angle."""
@@ -596,7 +615,7 @@ class TestLBMEngineIntegration:
 
     def test_engine_import(self):
         """Verify the engine module is importable."""
-        from tensorlbm.contact_line.engine import Channel, WallStepper
+        from tensorlbm.contact_line.engine import Channel
         ch = Channel(nx=64, ny=32, wall_rows=2)
         assert ch.shape == (32, 64)
 

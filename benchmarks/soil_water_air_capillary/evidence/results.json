@@ -1,0 +1,5308 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "evolved_lattice_boltzmann_fields",
+  "scope": "D2Q9 incompressible CAC/HCH method verification at density ratio 10; not compressible air, experimental soil validation, or a Washburn front-speed acceptance.",
+  "criteria": {
+    "phase_balance_relative": 1e-08,
+    "laplace_relative_error": 0.03,
+    "contact_absolute_error_deg": 3.0,
+    "contact_tail_range_deg": 0.5,
+    "circle_fit_relative_rms": 0.01,
+    "stationary_capillary_number": 0.001,
+    "laplace_tail_range_over_reference": 0.02
+  },
+  "provenance": {
+    "base_commit": "6ffe3fd561bcc516c6b0d4655cbb09ac715748bd",
+    "source_sha256": {
+      "src/tensorlbm/cac_lbm2d.py": "65a449dec0cfd41dd1ba9808341241735e2d8aceb949754a2a509c3fd1a5205d",
+      "src/tensorlbm/d2q9.py": "fec682581dfc3c0c205ff33622a579177b3b18b43f7729f3704b5d12f6cad746",
+      "src/tensorlbm/wetting/metrics.py": "94a3355bba15a64f62064740313684de76c86c8a8e8ff1f44e7c0b2a1297afe6",
+      "src/tensorlbm/verification/capillary_displacement.py": "3fba6043497bd6909254f0650debea0c69f0b871f8fbd4be555e71ad7d58174c",
+      "benchmarks/soil_water_air_capillary/run.py": "ad1574fdbbff491d82b0330cfe36fe7531cb3c6c1ff9e05f0dae449974e5d1c6",
+      "benchmarks/soil_water_air_capillary/config.json": "b6e2ec47892d9755bc677c8f7b5d06651b77dbac445b8000511d00628814bb95"
+    },
+    "config_path": "benchmarks/soil_water_air_capillary/config.json",
+    "config_sha256": "b6e2ec47892d9755bc677c8f7b5d06651b77dbac445b8000511d00628814bb95",
+    "python": "3.12.16",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5",
+    "device": "cpu",
+    "dtype": "float64",
+    "threads": 1
+  },
+  "run_wall_times_seconds": [
+    122.31067455899938,
+    486.52207788799933,
+    1519.6480436309994
+  ],
+  "cases": [
+    {
+      "case": "contact",
+      "closure": "no_flux",
+      "scale": 1.0,
+      "inputs": {
+        "rho_l": 1.0,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "sigma": 0.02,
+        "width": 4.0,
+        "mobility": 0.05,
+        "p0": 0.01,
+        "shape": [
+          64,
+          80
+        ],
+        "steps": 3000,
+        "radius": 14.0,
+        "initial_angle_deg": 90.0,
+        "target_angle_deg": 120.0
+      },
+      "measurement": {
+        "angle_deg": 120.41343171309703,
+        "absolute_error_deg": 0.413431713097026,
+        "tail_range_deg": 0.008015032841328207,
+        "circle_fit_relative_rms": 0.0002844636377597218,
+        "tail_max_capillary_number": 0.003458027384330757
+      },
+      "phase_balance": {
+        "liquid": {
+          "initial_volume": 313.04379020986954,
+          "final_volume": 313.04379020978865,
+          "max_relative_residual": 2.583925558296527e-13,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        },
+        "gas": {
+          "initial_volume": 4486.956209790131,
+          "final_volume": 4486.956209790211,
+          "max_relative_residual": 1.7837377949307244e-14,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        }
+      },
+      "checks": {
+        "finite": true,
+        "completed_steps": true,
+        "phase_balance": true,
+        "contact_angle": true,
+        "circle_fit": true,
+        "stationary_flow": false,
+        "stationary_tail": true
+      },
+      "passed": false,
+      "history": [
+        {
+          "step": 0,
+          "liquid_volume": 313.04379020986954,
+          "gas_volume": 4486.956209790131,
+          "phi_min": 0.0,
+          "phi_max": 0.9999986290427929,
+          "max_speed": 0.003859183613339968,
+          "finite": true,
+          "angle_deg": 90.03404110622678,
+          "circle_fit": {
+            "theta_deg": 90.03404110622678,
+            "x_center": 39.999999999999915,
+            "y_center": 1.5083136453495456,
+            "R_fit": 13.992988822039324,
+            "rms": 0.0036194430334690435,
+            "n_points": 23,
+            "contact_width": 26.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 250,
+          "liquid_volume": 313.0437902098628,
+          "gas_volume": 4486.956209790137,
+          "phi_min": -1.8759071894871385e-08,
+          "phi_max": 1.0006711739705452,
+          "max_speed": 0.008408407685213573,
+          "finite": true,
+          "angle_deg": 97.98469697417644,
+          "circle_fit": {
+            "theta_deg": 97.98469697417644,
+            "x_center": 39.9999968916641,
+            "y_center": 3.3235498068241185,
+            "R_fit": 13.127694855884418,
+            "rms": 0.020479597767625594,
+            "n_points": 21,
+            "contact_width": 24.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 500,
+          "liquid_volume": 313.0437902098561,
+          "gas_volume": 4486.956209790144,
+          "phi_min": -2.4360127655900686e-08,
+          "phi_max": 0.9998715802412994,
+          "max_speed": 0.005708885745792813,
+          "finite": true,
+          "angle_deg": 120.25219924566983,
+          "circle_fit": {
+            "theta_deg": 120.25219924566983,
+            "x_center": 40.000001472544575,
+            "y_center": 6.996143968016334,
+            "R_fit": 10.90922219015836,
+            "rms": 0.012825471770064444,
+            "n_points": 21,
+            "contact_width": 24.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 750,
+          "liquid_volume": 313.04379020984936,
+          "gas_volume": 4486.956209790151,
+          "phi_min": -2.033472100745114e-08,
+          "phi_max": 1.000026781977294,
+          "max_speed": 0.0015123739972056024,
+          "finite": true,
+          "angle_deg": 122.00659792705046,
+          "circle_fit": {
+            "theta_deg": 122.00659792705046,
+            "x_center": 40.00000773757461,
+            "y_center": 7.262335925621642,
+            "R_fit": 10.871984889786283,
+            "rms": 0.0061971658030801225,
+            "n_points": 21,
+            "contact_width": 24.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 1000,
+          "liquid_volume": 313.0437902098426,
+          "gas_volume": 4486.956209790157,
+          "phi_min": -1.684215819832273e-08,
+          "phi_max": 0.9999659274647197,
+          "max_speed": 0.0006884203845156193,
+          "finite": true,
+          "angle_deg": 119.89673712276986,
+          "circle_fit": {
+            "theta_deg": 119.89673712276986,
+            "x_center": 40.000003581614095,
+            "y_center": 7.005002629903913,
+            "R_fit": 11.044500084107938,
+            "rms": 0.0033052611787342404,
+            "n_points": 19,
+            "contact_width": 22.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 1250,
+          "liquid_volume": 313.0437902098358,
+          "gas_volume": 4486.9562097901635,
+          "phi_min": -1.6210394824943497e-08,
+          "phi_max": 1.0000087419570505,
+          "max_speed": 0.0006979398581057807,
+          "finite": true,
+          "angle_deg": 120.0867872199896,
+          "circle_fit": {
+            "theta_deg": 120.0867872199896,
+            "x_center": 39.99997125590696,
+            "y_center": 7.028754084262069,
+            "R_fit": 11.028586488503871,
+            "rms": 0.003196012062606402,
+            "n_points": 19,
+            "contact_width": 22.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 1500,
+          "liquid_volume": 313.0437902098291,
+          "gas_volume": 4486.956209790171,
+          "phi_min": -1.5543567673328196e-08,
+          "phi_max": 0.9999885825733508,
+          "max_speed": 0.0007072221343586258,
+          "finite": true,
+          "angle_deg": 120.56057343644495,
+          "circle_fit": {
+            "theta_deg": 120.56057343644495,
+            "x_center": 39.999931704846574,
+            "y_center": 7.089726731137709,
+            "R_fit": 10.99368225052622,
+            "rms": 0.0031166924374858127,
+            "n_points": 19,
+            "contact_width": 22.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 1750,
+          "liquid_volume": 313.04379020982236,
+          "gas_volume": 4486.956209790177,
+          "phi_min": -1.5084461591690765e-08,
+          "phi_max": 0.9999913053597816,
+          "max_speed": 0.0006959668943648111,
+          "finite": true,
+          "angle_deg": 120.5105710364867,
+          "circle_fit": {
+            "theta_deg": 120.5105710364867,
+            "x_center": 39.99989684829981,
+            "y_center": 7.08404231090843,
+            "R_fit": 10.99876253583236,
+            "rms": 0.0031174680061328425,
+            "n_points": 19,
+            "contact_width": 22.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 2000,
+          "liquid_volume": 313.04379020981565,
+          "gas_volume": 4486.956209790184,
+          "phi_min": -1.4930647308863546e-08,
+          "phi_max": 0.9999954570694817,
+          "max_speed": 0.0006884408118095827,
+          "finite": true,
+          "angle_deg": 120.41110868739837,
+          "circle_fit": {
+            "theta_deg": 120.41110868739837,
+            "x_center": 39.99988161343413,
+            "y_center": 7.0714225717353685,
+            "R_fit": 11.006344861861296,
+            "rms": 0.0031309856911636595,
+            "n_points": 19,
+            "contact_width": 22.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 2250,
+          "liquid_volume": 313.043790209809,
+          "gas_volume": 4486.956209790191,
+          "phi_min": -1.4851296979676213e-08,
+          "phi_max": 0.9999917218073899,
+          "max_speed": 0.0006909927043462052,
+          "finite": true,
+          "angle_deg": 120.41432525671544,
+          "circle_fit": {
+            "theta_deg": 120.41432525671544,
+            "x_center": 39.999875610713296,
+            "y_center": 7.071741305811713,
+            "R_fit": 11.00592187306713,
+            "rms": 0.0031303488412302394,
+            "n_points": 19,
+            "contact_width": 22.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 2500,
+          "liquid_volume": 313.0437902098022,
+          "gas_volume": 4486.956209790198,
+          "phi_min": -1.4792373831837773e-08,
+          "phi_max": 0.999992728788279,
+          "max_speed": 0.0006916054768661514,
+          "finite": true,
+          "angle_deg": 120.42144674593835,
+          "circle_fit": {
+            "theta_deg": 120.42144674593835,
+            "x_center": 39.99987328877079,
+            "y_center": 7.072640112890973,
+            "R_fit": 11.005367196224036,
+            "rms": 0.00312921645637474,
+            "n_points": 19,
+            "contact_width": 22.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 2750,
+          "liquid_volume": 313.0437902097955,
+          "gas_volume": 4486.9562097902035,
+          "phi_min": -1.4746091956260788e-08,
+          "phi_max": 0.999993507139692,
+          "max_speed": 0.0006904892432601647,
+          "finite": true,
+          "angle_deg": 120.41528873755705,
+          "circle_fit": {
+            "theta_deg": 120.41528873755705,
+            "x_center": 39.99987218976321,
+            "y_center": 7.071867956705091,
+            "R_fit": 11.005856779957337,
+            "rms": 0.00313043806731475,
+            "n_points": 19,
+            "contact_width": 22.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 3000,
+          "liquid_volume": 313.04379020978865,
+          "gas_volume": 4486.956209790211,
+          "phi_min": -1.4707238947636285e-08,
+          "phi_max": 0.9999930728527844,
+          "max_speed": 0.0006903100657422864,
+          "finite": true,
+          "angle_deg": 120.41343171309703,
+          "circle_fit": {
+            "theta_deg": 120.41343171309703,
+            "x_center": 39.99987142415349,
+            "y_center": 7.071635267199973,
+            "R_fit": 11.006004803858195,
+            "rms": 0.003130808163706476,
+            "n_points": 19,
+            "contact_width": 22.0,
+            "y_wall": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "case": "contact",
+      "closure": "no_flux",
+      "scale": 1.5,
+      "inputs": {
+        "rho_l": 1.0,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "sigma": 0.013333333333333334,
+        "width": 6.0,
+        "mobility": 0.05,
+        "p0": 0.01,
+        "shape": [
+          96,
+          120
+        ],
+        "steps": 6750,
+        "radius": 21.0,
+        "initial_angle_deg": 90.0,
+        "target_angle_deg": 120.0
+      },
+      "measurement": {
+        "angle_deg": 119.77438400001681,
+        "absolute_error_deg": 0.22561599998319082,
+        "tail_range_deg": 0.0016460575219099383,
+        "circle_fit_relative_rms": 0.00012263769659166587,
+        "tail_max_capillary_number": 0.002738101940672116
+      },
+      "phase_balance": {
+        "liquid": {
+          "initial_volume": 704.3485279872406,
+          "final_volume": 704.3485279868323,
+          "max_relative_residual": 5.796128167186554e-13,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        },
+        "gas": {
+          "initial_volume": 10095.65147201276,
+          "final_volume": 10095.651472013167,
+          "max_relative_residual": 4.035931980455326e-14,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        }
+      },
+      "checks": {
+        "finite": true,
+        "completed_steps": true,
+        "phase_balance": true,
+        "contact_angle": true,
+        "circle_fit": true,
+        "stationary_flow": false,
+        "stationary_tail": true
+      },
+      "passed": false,
+      "history": [
+        {
+          "step": 0,
+          "liquid_volume": 704.3485279872406,
+          "gas_volume": 10095.65147201276,
+          "phi_min": 0.0,
+          "phi_max": 0.9999988395095344,
+          "max_speed": 0.0017688472604142805,
+          "finite": true,
+          "angle_deg": 90.01626162836833,
+          "circle_fit": {
+            "theta_deg": 90.01626162836833,
+            "x_center": 60.0,
+            "y_center": 2.5059586192246,
+            "R_fit": 20.994437343288435,
+            "rms": 0.0016852751803126975,
+            "n_points": 35,
+            "contact_width": 40.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 562,
+          "liquid_volume": 704.3485279872066,
+          "gas_volume": 10095.651472012796,
+          "phi_min": 2.4569131158568777e-20,
+          "phi_max": 0.9998291048075323,
+          "max_speed": 0.0051639730633387575,
+          "finite": true,
+          "angle_deg": 98.3394381096759,
+          "circle_fit": {
+            "theta_deg": 98.3394381096759,
+            "x_center": 60.00000068812649,
+            "y_center": 5.32990153828851,
+            "R_fit": 19.511545584353172,
+            "rms": 0.04576506218140082,
+            "n_points": 35,
+            "contact_width": 38.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 1124,
+          "liquid_volume": 704.3485279871725,
+          "gas_volume": 10095.651472012827,
+          "phi_min": 3.8542946860066277e-17,
+          "phi_max": 1.0000380031481444,
+          "max_speed": 0.0033330994852426043,
+          "finite": true,
+          "angle_deg": 116.82342675829524,
+          "circle_fit": {
+            "theta_deg": 116.82342675829524,
+            "x_center": 60.000001591737245,
+            "y_center": 10.047125246658588,
+            "R_fit": 16.72521082578678,
+            "rms": 0.026032879140539162,
+            "n_points": 33,
+            "contact_width": 36.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 1686,
+          "liquid_volume": 704.3485279871386,
+          "gas_volume": 10095.651472012862,
+          "phi_min": 7.545205758790451e-16,
+          "phi_max": 1.0000041821628323,
+          "max_speed": 0.0009629912985729636,
+          "finite": true,
+          "angle_deg": 118.8373710220948,
+          "circle_fit": {
+            "theta_deg": 118.8373710220948,
+            "x_center": 59.99998785401687,
+            "y_center": 10.515351532772755,
+            "R_fit": 16.618150004409166,
+            "rms": 0.008221884987946005,
+            "n_points": 33,
+            "contact_width": 36.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 2248,
+          "liquid_volume": 704.3485279871046,
+          "gas_volume": 10095.651472012894,
+          "phi_min": 3.65687842150786e-15,
+          "phi_max": 0.9999846865018179,
+          "max_speed": 0.00043406927179023396,
+          "finite": true,
+          "angle_deg": 118.52437480412101,
+          "circle_fit": {
+            "theta_deg": 118.52437480412101,
+            "x_center": 60.000098390450226,
+            "y_center": 10.469541789590245,
+            "R_fit": 16.689001038388728,
+            "rms": 0.002309806995947353,
+            "n_points": 33,
+            "contact_width": 36.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 2810,
+          "liquid_volume": 704.3485279870708,
+          "gas_volume": 10095.651472012929,
+          "phi_min": 9.73056450882879e-15,
+          "phi_max": 0.9999868518089675,
+          "max_speed": 0.0004017737336790519,
+          "finite": true,
+          "angle_deg": 119.3058861725481,
+          "circle_fit": {
+            "theta_deg": 119.3058861725481,
+            "x_center": 60.00035118792154,
+            "y_center": 10.630801905376693,
+            "R_fit": 16.611371536247002,
+            "rms": 0.0021824938211134843,
+            "n_points": 33,
+            "contact_width": 36.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 3372,
+          "liquid_volume": 704.348527987037,
+          "gas_volume": 10095.651472012963,
+          "phi_min": 1.901234730611149e-14,
+          "phi_max": 0.9999857439210994,
+          "max_speed": 0.0003801839480306176,
+          "finite": true,
+          "angle_deg": 119.71621076563778,
+          "circle_fit": {
+            "theta_deg": 119.71621076563778,
+            "x_center": 60.000586119700046,
+            "y_center": 10.714788268871203,
+            "R_fit": 16.571949082722888,
+            "rms": 0.0020859193070534654,
+            "n_points": 31,
+            "contact_width": 34.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 3934,
+          "liquid_volume": 704.348527987003,
+          "gas_volume": 10095.651472012996,
+          "phi_min": 3.1084902329808305e-14,
+          "phi_max": 0.999986512603487,
+          "max_speed": 0.0003692892770548211,
+          "finite": true,
+          "angle_deg": 119.71284226283325,
+          "circle_fit": {
+            "theta_deg": 119.71284226283325,
+            "x_center": 60.0006906341358,
+            "y_center": 10.716206408505862,
+            "R_fit": 16.576517427688923,
+            "rms": 0.002037695886139338,
+            "n_points": 31,
+            "contact_width": 34.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 4496,
+          "liquid_volume": 704.348527986969,
+          "gas_volume": 10095.651472013033,
+          "phi_min": 4.542211748624269e-14,
+          "phi_max": 0.9999865695682867,
+          "max_speed": 0.0003666536962050519,
+          "finite": true,
+          "angle_deg": 119.73614896215987,
+          "circle_fit": {
+            "theta_deg": 119.73614896215987,
+            "x_center": 60.00073223202066,
+            "y_center": 10.72143315400789,
+            "R_fit": 16.5752493303508,
+            "rms": 0.0020356881768881204,
+            "n_points": 31,
+            "contact_width": 34.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 5058,
+          "liquid_volume": 704.3485279869349,
+          "gas_volume": 10095.651472013065,
+          "phi_min": 6.147337280690665e-14,
+          "phi_max": 0.9999866350237968,
+          "max_speed": 0.0003664564677686405,
+          "finite": true,
+          "angle_deg": 119.76816257541017,
+          "circle_fit": {
+            "theta_deg": 119.76816257541017,
+            "x_center": 60.0007398979117,
+            "y_center": 10.727993808055288,
+            "R_fit": 16.572268765031843,
+            "rms": 0.0020324903318515385,
+            "n_points": 31,
+            "contact_width": 34.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 5620,
+          "liquid_volume": 704.3485279869009,
+          "gas_volume": 10095.651472013098,
+          "phi_min": 7.872549198550432e-14,
+          "phi_max": 0.99998609703691,
+          "max_speed": 0.000365473524780701,
+          "finite": true,
+          "angle_deg": 119.7750082851452,
+          "circle_fit": {
+            "theta_deg": 119.7750082851452,
+            "x_center": 60.000738432714996,
+            "y_center": 10.729531278653845,
+            "R_fit": 16.571903794376905,
+            "rms": 0.0020318081308951814,
+            "n_points": 31,
+            "contact_width": 34.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 6182,
+          "liquid_volume": 704.3485279868668,
+          "gas_volume": 10095.651472013133,
+          "phi_min": 9.672716870691195e-14,
+          "phi_max": 0.9999867587123086,
+          "max_speed": 0.00036508025875628213,
+          "finite": true,
+          "angle_deg": 119.77275982012777,
+          "circle_fit": {
+            "theta_deg": 119.77275982012777,
+            "x_center": 60.00073713040881,
+            "y_center": 10.729169426078194,
+            "R_fit": 16.572311863479264,
+            "rms": 0.0020324625671382106,
+            "n_points": 31,
+            "contact_width": 34.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 6744,
+          "liquid_volume": 704.3485279868328,
+          "gas_volume": 10095.651472013167,
+          "phi_min": 1.1512430433579648e-13,
+          "phi_max": 0.999986439334264,
+          "max_speed": 0.0003649186699930369,
+          "finite": true,
+          "angle_deg": 119.77440587764968,
+          "circle_fit": {
+            "theta_deg": 119.77440587764968,
+            "x_center": 60.000738081328954,
+            "y_center": 10.72952576944543,
+            "R_fit": 16.572197249455233,
+            "rms": 0.0020323570094950573,
+            "n_points": 31,
+            "contact_width": 34.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 6750,
+          "liquid_volume": 704.3485279868323,
+          "gas_volume": 10095.651472013167,
+          "phi_min": 1.1532166049215112e-13,
+          "phi_max": 0.9999864842201085,
+          "max_speed": 0.0003648797078261463,
+          "finite": true,
+          "angle_deg": 119.77438400001681,
+          "circle_fit": {
+            "theta_deg": 119.77438400001681,
+            "x_center": 60.000738102596145,
+            "y_center": 10.729521563126951,
+            "R_fit": 16.572199839533372,
+            "rms": 0.0020323764157771473,
+            "n_points": 31,
+            "contact_width": 34.0,
+            "y_wall": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "case": "contact",
+      "closure": "no_flux",
+      "scale": 2.0,
+      "inputs": {
+        "rho_l": 1.0,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "sigma": 0.01,
+        "width": 8.0,
+        "mobility": 0.05,
+        "p0": 0.01,
+        "shape": [
+          128,
+          160
+        ],
+        "steps": 12000,
+        "radius": 28.0,
+        "initial_angle_deg": 90.0,
+        "target_angle_deg": 120.0
+      },
+      "measurement": {
+        "angle_deg": 119.40558578405945,
+        "absolute_error_deg": 0.5944142159405459,
+        "tail_range_deg": 0.02431897377365999,
+        "circle_fit_relative_rms": 4.4829334505369205e-05,
+        "tail_max_capillary_number": 0.0024376373730098937
+      },
+      "phase_balance": {
+        "liquid": {
+          "initial_volume": 1252.1751608728687,
+          "final_volume": 1252.175160871575,
+          "max_relative_residual": 1.0332070573657892e-12,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        },
+        "gas": {
+          "initial_volume": 17947.824839127134,
+          "final_volume": 17947.82483912842,
+          "max_relative_residual": 7.175490675075582e-14,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        }
+      },
+      "checks": {
+        "finite": true,
+        "completed_steps": true,
+        "phase_balance": true,
+        "contact_angle": true,
+        "circle_fit": true,
+        "stationary_flow": false,
+        "stationary_tail": true
+      },
+      "passed": false,
+      "history": [
+        {
+          "step": 0,
+          "liquid_volume": 1252.1751608728687,
+          "gas_volume": 17947.824839127134,
+          "phi_min": 0.0,
+          "phi_max": 0.9999989322971301,
+          "max_speed": 0.0009979279729976304,
+          "finite": true,
+          "angle_deg": 90.00907404356852,
+          "circle_fit": {
+            "theta_deg": 90.00907404356852,
+            "x_center": 79.99999999998943,
+            "y_center": 3.5044337415320967,
+            "R_fit": 27.99575254240973,
+            "rms": 0.0011387034045243142,
+            "n_points": 49,
+            "contact_width": 54.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 1000,
+          "liquid_volume": 1252.1751608727604,
+          "gas_volume": 17947.824839127243,
+          "phi_min": 3.0577753593817214e-20,
+          "phi_max": 0.999892051651887,
+          "max_speed": 0.0036394848249010937,
+          "finite": true,
+          "angle_deg": 97.76751618498372,
+          "circle_fit": {
+            "theta_deg": 97.76751618498372,
+            "x_center": 80.00000102446509,
+            "y_center": 7.0310181088057675,
+            "R_fit": 26.125916477635908,
+            "rms": 0.0557044432558869,
+            "n_points": 47,
+            "contact_width": 52.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 2000,
+          "liquid_volume": 1252.175160872653,
+          "gas_volume": 17947.824839127345,
+          "phi_min": 5.387867056084245e-17,
+          "phi_max": 0.9999451344640966,
+          "max_speed": 0.002338783748186138,
+          "finite": true,
+          "angle_deg": 114.77016348123637,
+          "circle_fit": {
+            "theta_deg": 114.77016348123637,
+            "x_center": 80.00000376152799,
+            "y_center": 12.96125851189619,
+            "R_fit": 22.58168460532521,
+            "rms": 0.024525421222783388,
+            "n_points": 43,
+            "contact_width": 48.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 3000,
+          "liquid_volume": 1252.1751608725451,
+          "gas_volume": 17947.824839127454,
+          "phi_min": 1.0544205017427099e-15,
+          "phi_max": 0.9999872735481101,
+          "max_speed": 0.0007024880370762976,
+          "finite": true,
+          "angle_deg": 116.90479704024342,
+          "circle_fit": {
+            "theta_deg": 116.90479704024342,
+            "x_center": 80.00001304636025,
+            "y_center": 13.640541637014806,
+            "R_fit": 22.40957259341593,
+            "rms": 0.005426316773218241,
+            "n_points": 43,
+            "contact_width": 48.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 4000,
+          "liquid_volume": 1252.1751608724371,
+          "gas_volume": 17947.824839127563,
+          "phi_min": 5.094376429123226e-15,
+          "phi_max": 0.9999914744970716,
+          "max_speed": 0.0004341564465319621,
+          "finite": true,
+          "angle_deg": 117.40853437566254,
+          "circle_fit": {
+            "theta_deg": 117.40853437566254,
+            "x_center": 80.00002373618797,
+            "y_center": 13.807061509887617,
+            "R_fit": 22.39049426993883,
+            "rms": 0.0015525810064060655,
+            "n_points": 43,
+            "contact_width": 48.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 5000,
+          "liquid_volume": 1252.1751608723293,
+          "gas_volume": 17947.824839127672,
+          "phi_min": 1.3579608243270374e-14,
+          "phi_max": 0.999985044823835,
+          "max_speed": 0.00036133307360759135,
+          "finite": true,
+          "angle_deg": 118.55936624607719,
+          "circle_fit": {
+            "theta_deg": 118.55936624607719,
+            "x_center": 80.00002612887893,
+            "y_center": 14.1302587422134,
+            "R_fit": 22.235821604450013,
+            "rms": 0.0016982464186173199,
+            "n_points": 43,
+            "contact_width": 48.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 6000,
+          "liquid_volume": 1252.1751608722218,
+          "gas_volume": 17947.824839127778,
+          "phi_min": 2.664658133413398e-14,
+          "phi_max": 0.9999856827812255,
+          "max_speed": 0.00029848624463761663,
+          "finite": true,
+          "angle_deg": 119.03705415898627,
+          "circle_fit": {
+            "theta_deg": 119.03705415898627,
+            "x_center": 80.0000145386134,
+            "y_center": 14.265420456335107,
+            "R_fit": 22.17958716919608,
+            "rms": 0.0015135084720409744,
+            "n_points": 43,
+            "contact_width": 48.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 7000,
+          "liquid_volume": 1252.1751608721133,
+          "gas_volume": 17947.824839127887,
+          "phi_min": 4.377481998645973e-14,
+          "phi_max": 0.9999864054708115,
+          "max_speed": 0.00026758537556593835,
+          "finite": true,
+          "angle_deg": 119.16624856992053,
+          "circle_fit": {
+            "theta_deg": 119.16624856992053,
+            "x_center": 79.99999738026273,
+            "y_center": 14.303893675417598,
+            "R_fit": 22.168865408751635,
+            "rms": 0.0010220784216535077,
+            "n_points": 43,
+            "contact_width": 48.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 8000,
+          "liquid_volume": 1252.175160872006,
+          "gas_volume": 17947.824839127996,
+          "phi_min": 6.423330204414162e-14,
+          "phi_max": 0.9999851636089838,
+          "max_speed": 0.00025595368208706094,
+          "finite": true,
+          "angle_deg": 119.28280750860519,
+          "circle_fit": {
+            "theta_deg": 119.28280750860519,
+            "x_center": 79.99998840094415,
+            "y_center": 14.336704995293672,
+            "R_fit": 22.155479923054056,
+            "rms": 0.0010284133850963753,
+            "n_points": 41,
+            "contact_width": 46.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 9000,
+          "liquid_volume": 1252.1751608718982,
+          "gas_volume": 17947.8248391281,
+          "phi_min": 8.723932721904169e-14,
+          "phi_max": 0.9999852530429825,
+          "max_speed": 0.00024827034986294155,
+          "finite": true,
+          "angle_deg": 119.3549670096467,
+          "circle_fit": {
+            "theta_deg": 119.3549670096467,
+            "x_center": 79.99998560589226,
+            "y_center": 14.356894383421874,
+            "R_fit": 22.147035692480188,
+            "rms": 0.001029455684986991,
+            "n_points": 41,
+            "contact_width": 46.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 10000,
+          "liquid_volume": 1252.1751608717905,
+          "gas_volume": 17947.82483912821,
+          "phi_min": 1.1205154606961973e-13,
+          "phi_max": 0.9999855882815578,
+          "max_speed": 0.00024376373730098934,
+          "finite": true,
+          "angle_deg": 119.3812668102858,
+          "circle_fit": {
+            "theta_deg": 119.3812668102858,
+            "x_center": 79.99998575490504,
+            "y_center": 14.36451074083881,
+            "R_fit": 22.14450198972326,
+            "rms": 0.0010046756927598645,
+            "n_points": 41,
+            "contact_width": 46.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 11000,
+          "liquid_volume": 1252.1751608716827,
+          "gas_volume": 17947.82483912832,
+          "phi_min": 1.380340203342525e-13,
+          "phi_max": 0.9999850590946584,
+          "max_speed": 0.00024171648184766976,
+          "finite": true,
+          "angle_deg": 119.39616080821952,
+          "circle_fit": {
+            "theta_deg": 119.39616080821952,
+            "x_center": 79.999986631741,
+            "y_center": 14.36879279821946,
+            "R_fit": 22.143007433479266,
+            "rms": 0.0009953040031198924,
+            "n_points": 41,
+            "contact_width": 46.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 12000,
+          "liquid_volume": 1252.175160871575,
+          "gas_volume": 17947.82483912842,
+          "phi_min": 1.6466645198456953e-13,
+          "phi_max": 0.9999852339581708,
+          "max_speed": 0.00024041861082829428,
+          "finite": true,
+          "angle_deg": 119.40558578405945,
+          "circle_fit": {
+            "theta_deg": 119.40558578405945,
+            "x_center": 79.9999873129846,
+            "y_center": 14.37146462009784,
+            "R_fit": 22.141986008433562,
+            "rms": 0.0009926104973852728,
+            "n_points": 41,
+            "contact_width": 46.0,
+            "y_wall": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "case": "contact",
+      "closure": "no_flux",
+      "scale": 1.0,
+      "inputs": {
+        "rho_l": 1.0,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "sigma": 0.02,
+        "width": 4.0,
+        "mobility": 0.05,
+        "p0": 0.01,
+        "shape": [
+          64,
+          80
+        ],
+        "steps": 3000,
+        "radius": 14.0,
+        "initial_angle_deg": 90.0,
+        "target_angle_deg": 60.0
+      },
+      "measurement": {
+        "angle_deg": 59.802961599121225,
+        "absolute_error_deg": 0.19703840087877467,
+        "tail_range_deg": 0.18860227206459257,
+        "circle_fit_relative_rms": 0.00016080881310386245,
+        "tail_max_capillary_number": 0.001350655251919383
+      },
+      "phase_balance": {
+        "liquid": {
+          "initial_volume": 313.04379020986954,
+          "final_volume": 313.0437902097884,
+          "max_relative_residual": 2.591188876801928e-13,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        },
+        "gas": {
+          "initial_volume": 4486.956209790131,
+          "final_volume": 4486.956209790212,
+          "max_relative_residual": 1.8040075426003917e-14,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        }
+      },
+      "checks": {
+        "finite": true,
+        "completed_steps": true,
+        "phase_balance": true,
+        "contact_angle": true,
+        "circle_fit": true,
+        "stationary_flow": false,
+        "stationary_tail": true
+      },
+      "passed": false,
+      "history": [
+        {
+          "step": 0,
+          "liquid_volume": 313.04379020986954,
+          "gas_volume": 4486.956209790131,
+          "phi_min": 0.0,
+          "phi_max": 0.9999986290427929,
+          "max_speed": 0.002612482395410749,
+          "finite": true,
+          "angle_deg": 90.03404110622678,
+          "circle_fit": {
+            "theta_deg": 90.03404110622678,
+            "x_center": 39.999999999999915,
+            "y_center": 1.5083136453495456,
+            "R_fit": 13.992988822039324,
+            "rms": 0.0036194430334690435,
+            "n_points": 23,
+            "contact_width": 26.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 250,
+          "liquid_volume": 313.0437902098628,
+          "gas_volume": 4486.956209790138,
+          "phi_min": -8.724864059203742e-08,
+          "phi_max": 1.0005712540271279,
+          "max_speed": 0.007035807048333567,
+          "finite": true,
+          "angle_deg": 82.53727785124316,
+          "circle_fit": {
+            "theta_deg": 82.53727785124316,
+            "x_center": 39.99999794073348,
+            "y_center": -0.47125663108590743,
+            "R_fit": 15.177392908699007,
+            "rms": 0.047985379557252364,
+            "n_points": 27,
+            "contact_width": 30.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 500,
+          "liquid_volume": 313.04379020985607,
+          "gas_volume": 4486.9562097901435,
+          "phi_min": -1.7407167438819923e-07,
+          "phi_max": 0.9997218259130322,
+          "max_speed": 0.0051196371839330145,
+          "finite": true,
+          "angle_deg": 69.8484701516117,
+          "circle_fit": {
+            "theta_deg": 69.8484701516117,
+            "x_center": 40.000003971509386,
+            "y_center": -4.892164834523797,
+            "R_fit": 18.55468195974505,
+            "rms": 0.01606892248419344,
+            "n_points": 31,
+            "contact_width": 34.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 750,
+          "liquid_volume": 313.0437902098493,
+          "gas_volume": 4486.956209790151,
+          "phi_min": -1.0958252017993512e-07,
+          "phi_max": 1.0001233228925033,
+          "max_speed": 0.002453490852233991,
+          "finite": true,
+          "angle_deg": 66.02003511976753,
+          "circle_fit": {
+            "theta_deg": 66.02003511976753,
+            "x_center": 40.000017050341576,
+            "y_center": -6.564616609983766,
+            "R_fit": 19.843198542736438,
+            "rms": 0.003355248198249243,
+            "n_points": 31,
+            "contact_width": 34.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 1000,
+          "liquid_volume": 313.0437902098426,
+          "gas_volume": 4486.956209790157,
+          "phi_min": -7.218300757853644e-08,
+          "phi_max": 0.9999273291706791,
+          "max_speed": 0.0015078095203803368,
+          "finite": true,
+          "angle_deg": 63.731672197647974,
+          "circle_fit": {
+            "theta_deg": 63.731672197647974,
+            "x_center": 40.00001043390612,
+            "y_center": -7.675559738657611,
+            "R_fit": 20.732188070281556,
+            "rms": 0.0031303456940596094,
+            "n_points": 33,
+            "contact_width": 36.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 1250,
+          "liquid_volume": 313.04379020983595,
+          "gas_volume": 4486.956209790164,
+          "phi_min": -7.397462495202682e-08,
+          "phi_max": 0.9999623688480352,
+          "max_speed": 0.0009762469198022286,
+          "finite": true,
+          "angle_deg": 62.27198209074594,
+          "circle_fit": {
+            "theta_deg": 62.27198209074594,
+            "x_center": 39.99996278482214,
+            "y_center": -8.431670996245103,
+            "R_fit": 21.345810594644536,
+            "rms": 0.0035356751698361853,
+            "n_points": 33,
+            "contact_width": 36.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 1500,
+          "liquid_volume": 313.0437902098292,
+          "gas_volume": 4486.956209790171,
+          "phi_min": -6.212871813734639e-08,
+          "phi_max": 0.9999829324010551,
+          "max_speed": 0.0006533759464076443,
+          "finite": true,
+          "angle_deg": 61.37846057885734,
+          "circle_fit": {
+            "theta_deg": 61.37846057885734,
+            "x_center": 39.99996605387722,
+            "y_center": -8.914128524429756,
+            "R_fit": 21.740402253075956,
+            "rms": 0.003695453898359727,
+            "n_points": 33,
+            "contact_width": 36.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 1750,
+          "liquid_volume": 313.04379020982225,
+          "gas_volume": 4486.956209790178,
+          "phi_min": -4.806414928202699e-08,
+          "phi_max": 0.9999640424191774,
+          "max_speed": 0.00041690790640524795,
+          "finite": true,
+          "angle_deg": 60.797966358958796,
+          "circle_fit": {
+            "theta_deg": 60.797966358958796,
+            "x_center": 39.99997902751825,
+            "y_center": -9.236412463220873,
+            "R_fit": 22.00577657556236,
+            "rms": 0.0037857669534983427,
+            "n_points": 33,
+            "contact_width": 36.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 2000,
+          "liquid_volume": 313.0437902098155,
+          "gas_volume": 4486.956209790184,
+          "phi_min": -3.4711971544752644e-08,
+          "phi_max": 0.999981059707742,
+          "max_speed": 0.0002801719934846506,
+          "finite": true,
+          "angle_deg": 60.41326675709797,
+          "circle_fit": {
+            "theta_deg": 60.41326675709797,
+            "x_center": 39.99998646093844,
+            "y_center": -9.45378346849256,
+            "R_fit": 22.185303733110594,
+            "rms": 0.0036903244368042118,
+            "n_points": 35,
+            "contact_width": 38.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 2250,
+          "liquid_volume": 313.0437902098088,
+          "gas_volume": 4486.956209790191,
+          "phi_min": -2.497326929496403e-08,
+          "phi_max": 0.9999882212292811,
+          "max_speed": 0.00021505528593426977,
+          "finite": true,
+          "angle_deg": 60.15680137952192,
+          "circle_fit": {
+            "theta_deg": 60.15680137952192,
+            "x_center": 39.99995762940071,
+            "y_center": -9.600367449934211,
+            "R_fit": 22.306553685897164,
+            "rms": 0.0036787015577518273,
+            "n_points": 35,
+            "contact_width": 38.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 2500,
+          "liquid_volume": 313.04379020980207,
+          "gas_volume": 4486.956209790198,
+          "phi_min": -2.8718069724375425e-08,
+          "phi_max": 0.9999878642260692,
+          "max_speed": 0.00022607593172788452,
+          "finite": true,
+          "angle_deg": 59.99156387118582,
+          "circle_fit": {
+            "theta_deg": 59.99156387118582,
+            "x_center": 39.99998736510501,
+            "y_center": -9.695574640893767,
+            "R_fit": 22.385440697932435,
+            "rms": 0.0036387102613710852,
+            "n_points": 35,
+            "contact_width": 38.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 2750,
+          "liquid_volume": 313.0437902097952,
+          "gas_volume": 4486.956209790204,
+          "phi_min": -2.7047084933897805e-08,
+          "phi_max": 0.999988338715223,
+          "max_speed": 0.00025541180011142436,
+          "finite": true,
+          "angle_deg": 59.87902936331366,
+          "circle_fit": {
+            "theta_deg": 59.87902936331366,
+            "x_center": 40.00000133990012,
+            "y_center": -9.760833832813844,
+            "R_fit": 22.439657237606188,
+            "rms": 0.00362481247313723,
+            "n_points": 35,
+            "contact_width": 38.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 3000,
+          "liquid_volume": 313.0437902097884,
+          "gas_volume": 4486.956209790212,
+          "phi_min": -2.6975630771970175e-08,
+          "phi_max": 0.9999894327711636,
+          "max_speed": 0.0002701310503838766,
+          "finite": true,
+          "angle_deg": 59.802961599121225,
+          "circle_fit": {
+            "theta_deg": 59.802961599121225,
+            "x_center": 40.000002641677796,
+            "y_center": -9.805098539938712,
+            "R_fit": 22.476449980195326,
+            "rms": 0.003614411244103543,
+            "n_points": 35,
+            "contact_width": 38.0,
+            "y_wall": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "case": "contact",
+      "closure": "no_flux",
+      "scale": 1.5,
+      "inputs": {
+        "rho_l": 1.0,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "sigma": 0.013333333333333334,
+        "width": 6.0,
+        "mobility": 0.05,
+        "p0": 0.01,
+        "shape": [
+          96,
+          120
+        ],
+        "steps": 6750,
+        "radius": 21.0,
+        "initial_angle_deg": 90.0,
+        "target_angle_deg": 60.0
+      },
+      "measurement": {
+        "angle_deg": 60.222987585899084,
+        "absolute_error_deg": 0.22298758589908374,
+        "tail_range_deg": 0.11992555787374926,
+        "circle_fit_relative_rms": 6.02260636730951e-05,
+        "tail_max_capillary_number": 0.0007015308484449078
+      },
+      "phase_balance": {
+        "liquid": {
+          "initial_volume": 704.3485279872406,
+          "final_volume": 704.3485279868318,
+          "max_relative_residual": 5.804198521081271e-13,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        },
+        "gas": {
+          "initial_volume": 10095.65147201276,
+          "final_volume": 10095.651472013167,
+          "max_relative_residual": 4.035931980455326e-14,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        }
+      },
+      "checks": {
+        "finite": true,
+        "completed_steps": true,
+        "phase_balance": true,
+        "contact_angle": true,
+        "circle_fit": true,
+        "stationary_flow": true,
+        "stationary_tail": true
+      },
+      "passed": true,
+      "history": [
+        {
+          "step": 0,
+          "liquid_volume": 704.3485279872406,
+          "gas_volume": 10095.65147201276,
+          "phi_min": 0.0,
+          "phi_max": 0.9999988395095344,
+          "max_speed": 0.0014566377808440697,
+          "finite": true,
+          "angle_deg": 90.01626162836833,
+          "circle_fit": {
+            "theta_deg": 90.01626162836833,
+            "x_center": 60.0,
+            "y_center": 2.5059586192246,
+            "R_fit": 20.994437343288435,
+            "rms": 0.0016852751803126975,
+            "n_points": 35,
+            "contact_width": 40.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 562,
+          "liquid_volume": 704.3485279872067,
+          "gas_volume": 10095.651472012794,
+          "phi_min": 2.4613875816922904e-20,
+          "phi_max": 0.9998437052746499,
+          "max_speed": 0.004510678300958528,
+          "finite": true,
+          "angle_deg": 82.83216912272256,
+          "circle_fit": {
+            "theta_deg": 82.83216912272256,
+            "x_center": 60.0000010849642,
+            "y_center": -0.3350119396245077,
+            "R_fit": 22.720777708039087,
+            "rms": 0.06958254647700042,
+            "n_points": 41,
+            "contact_width": 46.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 1124,
+          "liquid_volume": 704.3485279871727,
+          "gas_volume": 10095.651472012827,
+          "phi_min": 3.867209859403377e-17,
+          "phi_max": 1.00007989362317,
+          "max_speed": 0.0032035664051493344,
+          "finite": true,
+          "angle_deg": 71.0562768057261,
+          "circle_fit": {
+            "theta_deg": 71.0562768057261,
+            "x_center": 60.000002032705474,
+            "y_center": -6.351432513256867,
+            "R_fit": 27.26543786571432,
+            "rms": 0.01954353145390569,
+            "n_points": 45,
+            "contact_width": 50.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 1686,
+          "liquid_volume": 704.3485279871385,
+          "gas_volume": 10095.651472012862,
+          "phi_min": 7.590013634618908e-16,
+          "phi_max": 0.9999904488273655,
+          "max_speed": 0.0015934052102165085,
+          "finite": true,
+          "angle_deg": 67.35648056913585,
+          "circle_fit": {
+            "theta_deg": 67.35648056913585,
+            "x_center": 60.0000093497504,
+            "y_center": -8.679936471271574,
+            "R_fit": 29.03906433139267,
+            "rms": 0.0037294632128969476,
+            "n_points": 47,
+            "contact_width": 52.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 2248,
+          "liquid_volume": 704.3485279871045,
+          "gas_volume": 10095.651472012896,
+          "phi_min": 3.685437509257127e-15,
+          "phi_max": 0.9999632420778206,
+          "max_speed": 0.001063878509166704,
+          "finite": true,
+          "angle_deg": 64.91690355737728,
+          "circle_fit": {
+            "theta_deg": 64.91690355737728,
+            "x_center": 59.99999450105154,
+            "y_center": -10.38386894763012,
+            "R_fit": 30.391340182199475,
+            "rms": 0.002677173120027959,
+            "n_points": 49,
+            "contact_width": 54.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 2810,
+          "liquid_volume": 704.3485279870704,
+          "gas_volume": 10095.65147201293,
+          "phi_min": 9.808727368332e-15,
+          "phi_max": 0.9999801141168997,
+          "max_speed": 0.0006963518244578931,
+          "finite": true,
+          "angle_deg": 63.31764725492058,
+          "circle_fit": {
+            "theta_deg": 63.31764725492058,
+            "x_center": 59.99998898876773,
+            "y_center": -11.57951085173221,
+            "R_fit": 31.354425412834477,
+            "rms": 0.0018883605662222693,
+            "n_points": 49,
+            "contact_width": 54.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 3372,
+          "liquid_volume": 704.3485279870363,
+          "gas_volume": 10095.651472012963,
+          "phi_min": 1.9106588591393277e-14,
+          "phi_max": 0.9999773912671202,
+          "max_speed": 0.0004808986396938725,
+          "finite": true,
+          "angle_deg": 62.28065555916537,
+          "circle_fit": {
+            "theta_deg": 62.28065555916537,
+            "x_center": 59.999993524551435,
+            "y_center": -12.3913284435624,
+            "R_fit": 32.01465804877725,
+            "rms": 0.002098487516490979,
+            "n_points": 51,
+            "contact_width": 56.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 3934,
+          "liquid_volume": 704.3485279870021,
+          "gas_volume": 10095.651472012998,
+          "phi_min": 3.1007904467077e-14,
+          "phi_max": 0.9999791172381656,
+          "max_speed": 0.0003231834007335392,
+          "finite": true,
+          "angle_deg": 61.576946632063446,
+          "circle_fit": {
+            "theta_deg": 61.576946632063446,
+            "x_center": 59.999995663393925,
+            "y_center": -12.959528874343775,
+            "R_fit": 32.479495929488685,
+            "rms": 0.001982206919107131,
+            "n_points": 51,
+            "contact_width": 56.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 4496,
+          "liquid_volume": 704.3485279869683,
+          "gas_volume": 10095.65147201303,
+          "phi_min": 4.4811761788362565e-14,
+          "phi_max": 0.9999787344587721,
+          "max_speed": 0.00022628203315747792,
+          "finite": true,
+          "angle_deg": 61.08846608867512,
+          "circle_fit": {
+            "theta_deg": 61.08846608867512,
+            "x_center": 59.99999588778082,
+            "y_center": -13.362656546532932,
+            "R_fit": 32.810785171720504,
+            "rms": 0.002032852865024414,
+            "n_points": 51,
+            "contact_width": 56.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 5058,
+          "liquid_volume": 704.3485279869342,
+          "gas_volume": 10095.651472013065,
+          "phi_min": 5.990636542444151e-14,
+          "phi_max": 0.9999835865171169,
+          "max_speed": 0.00016514432022393937,
+          "finite": true,
+          "angle_deg": 60.74834900166447,
+          "circle_fit": {
+            "theta_deg": 60.74834900166447,
+            "x_center": 59.99998321117704,
+            "y_center": -13.647549277022279,
+            "R_fit": 33.04546979726589,
+            "rms": 0.002020548395330285,
+            "n_points": 51,
+            "contact_width": 56.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 5620,
+          "liquid_volume": 704.3485279869001,
+          "gas_volume": 10095.6514720131,
+          "phi_min": 7.579541341022772e-14,
+          "phi_max": 0.9999875143555254,
+          "max_speed": 0.00012142106664175257,
+          "finite": true,
+          "angle_deg": 60.5100091239439,
+          "circle_fit": {
+            "theta_deg": 60.5100091239439,
+            "x_center": 59.999992704305626,
+            "y_center": -13.849262155839412,
+            "R_fit": 33.211879788443554,
+            "rms": 0.0020585564612506826,
+            "n_points": 51,
+            "contact_width": 56.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 6182,
+          "liquid_volume": 704.3485279868662,
+          "gas_volume": 10095.651472013133,
+          "phi_min": 9.21098651572957e-14,
+          "phi_max": 0.9999866770355047,
+          "max_speed": 9.353744645932105e-05,
+          "finite": true,
+          "angle_deg": 60.34291314377283,
+          "circle_fit": {
+            "theta_deg": 60.34291314377283,
+            "x_center": 59.99999900860625,
+            "y_center": -13.99176579307408,
+            "R_fit": 33.3296300864517,
+            "rms": 0.0020336875642526404,
+            "n_points": 51,
+            "contact_width": 56.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 6744,
+          "liquid_volume": 704.348527986832,
+          "gas_volume": 10095.651472013167,
+          "phi_min": 1.0841995913513167e-13,
+          "phi_max": 0.9999860101064136,
+          "max_speed": 7.346649401384656e-05,
+          "finite": true,
+          "angle_deg": 60.22399493744047,
+          "circle_fit": {
+            "theta_deg": 60.22399493744047,
+            "x_center": 60.000000357950626,
+            "y_center": -14.093723400853918,
+            "R_fit": 33.41395967424855,
+            "rms": 0.0020125984535360134,
+            "n_points": 51,
+            "contact_width": 56.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 6750,
+          "liquid_volume": 704.3485279868318,
+          "gas_volume": 10095.651472013167,
+          "phi_min": 1.0859447935405013e-13,
+          "phi_max": 0.9999860129214966,
+          "max_speed": 7.334313249621077e-05,
+          "finite": true,
+          "angle_deg": 60.222987585899084,
+          "circle_fit": {
+            "theta_deg": 60.222987585899084,
+            "x_center": 60.000000356970645,
+            "y_center": -14.09458875476976,
+            "R_fit": 33.41467539888325,
+            "rms": 0.002012434368188947,
+            "n_points": 51,
+            "contact_width": 56.0,
+            "y_wall": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "case": "contact",
+      "closure": "no_flux",
+      "scale": 2.0,
+      "inputs": {
+        "rho_l": 1.0,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "sigma": 0.01,
+        "width": 8.0,
+        "mobility": 0.05,
+        "p0": 0.01,
+        "shape": [
+          128,
+          160
+        ],
+        "steps": 12000,
+        "radius": 28.0,
+        "initial_angle_deg": 90.0,
+        "target_angle_deg": 60.0
+      },
+      "measurement": {
+        "angle_deg": 60.42085895405275,
+        "absolute_error_deg": 0.420858954052747,
+        "tail_range_deg": 0.39150371869508405,
+        "circle_fit_relative_rms": 2.4081257562075036e-05,
+        "tail_max_capillary_number": 0.0011510112133587774
+      },
+      "phase_balance": {
+        "liquid": {
+          "initial_volume": 1252.1751608728687,
+          "final_volume": 1252.1751608715767,
+          "max_relative_residual": 1.0317543936647477e-12,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        },
+        "gas": {
+          "initial_volume": 17947.824839127134,
+          "final_volume": 17947.824839128425,
+          "max_relative_residual": 7.195760422745286e-14,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        }
+      },
+      "checks": {
+        "finite": true,
+        "completed_steps": true,
+        "phase_balance": true,
+        "contact_angle": true,
+        "circle_fit": true,
+        "stationary_flow": false,
+        "stationary_tail": true
+      },
+      "passed": false,
+      "history": [
+        {
+          "step": 0,
+          "liquid_volume": 1252.1751608728687,
+          "gas_volume": 17947.824839127134,
+          "phi_min": 0.0,
+          "phi_max": 0.9999989322971301,
+          "max_speed": 0.0008759835959701624,
+          "finite": true,
+          "angle_deg": 90.00907404356852,
+          "circle_fit": {
+            "theta_deg": 90.00907404356852,
+            "x_center": 79.99999999998943,
+            "y_center": 3.5044337415320967,
+            "R_fit": 27.99575254240973,
+            "rms": 0.0011387034045243142,
+            "n_points": 49,
+            "contact_width": 54.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 1000,
+          "liquid_volume": 1252.1751608727607,
+          "gas_volume": 17947.82483912724,
+          "phi_min": 3.064506583137178e-20,
+          "phi_max": 0.9998725741182075,
+          "max_speed": 0.003205728455106274,
+          "finite": true,
+          "angle_deg": 83.16272772112676,
+          "circle_fit": {
+            "theta_deg": 83.16272772112676,
+            "x_center": 80.00000070978497,
+            "y_center": -0.09420678616831424,
+            "R_fit": 30.190760808912227,
+            "rms": 0.08911820787878594,
+            "n_points": 55,
+            "contact_width": 62.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 2000,
+          "liquid_volume": 1252.175160872653,
+          "gas_volume": 17947.82483912735,
+          "phi_min": 5.4234995211018285e-17,
+          "phi_max": 0.99992505067636,
+          "max_speed": 0.002281141783423819,
+          "finite": true,
+          "angle_deg": 72.04803467213733,
+          "circle_fit": {
+            "theta_deg": 72.04803467213733,
+            "x_center": 79.99999933297853,
+            "y_center": -7.522190481751622,
+            "R_fit": 35.76084093069549,
+            "rms": 0.021800263239362218,
+            "n_points": 59,
+            "contact_width": 66.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 3000,
+          "liquid_volume": 1252.1751608725453,
+          "gas_volume": 17947.824839127454,
+          "phi_min": 1.064226236872669e-15,
+          "phi_max": 0.9999697623261153,
+          "max_speed": 0.001202842750763201,
+          "finite": true,
+          "angle_deg": 68.38667070145536,
+          "circle_fit": {
+            "theta_deg": 68.38667070145536,
+            "x_center": 79.99999923393658,
+            "y_center": -10.500066818246665,
+            "R_fit": 38.008455939759955,
+            "rms": 0.005937160263494514,
+            "n_points": 63,
+            "contact_width": 70.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 4000,
+          "liquid_volume": 1252.175160872438,
+          "gas_volume": 17947.824839127563,
+          "phi_min": 5.1450873182361195e-15,
+          "phi_max": 0.9999819304015637,
+          "max_speed": 0.0008300874836293141,
+          "finite": true,
+          "angle_deg": 65.82472749305717,
+          "circle_fit": {
+            "theta_deg": 65.82472749305717,
+            "x_center": 79.99999898316673,
+            "y_center": -12.811907910114115,
+            "R_fit": 39.83086451463398,
+            "rms": 0.0039555163500537786,
+            "n_points": 65,
+            "contact_width": 72.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 5000,
+          "liquid_volume": 1252.1751608723303,
+          "gas_volume": 17947.82483912767,
+          "phi_min": 1.3693838544492523e-14,
+          "phi_max": 0.9999829837773666,
+          "max_speed": 0.0005762888441543037,
+          "finite": true,
+          "angle_deg": 64.10111959087973,
+          "circle_fit": {
+            "theta_deg": 64.10111959087973,
+            "x_center": 79.99999654510924,
+            "y_center": -14.4812818605959,
+            "R_fit": 41.167426457024916,
+            "rms": 0.001979760290196518,
+            "n_points": 65,
+            "contact_width": 72.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 6000,
+          "liquid_volume": 1252.1751608722222,
+          "gas_volume": 17947.82483912778,
+          "phi_min": 2.6732353486340324e-14,
+          "phi_max": 0.9999891713203932,
+          "max_speed": 0.000404388609290279,
+          "finite": true,
+          "angle_deg": 62.942939695531784,
+          "circle_fit": {
+            "theta_deg": 62.942939695531784,
+            "x_center": 79.99998778899872,
+            "y_center": -15.65962421683949,
+            "R_fit": 42.12039329225186,
+            "rms": 0.002390494696012241,
+            "n_points": 67,
+            "contact_width": 74.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 7000,
+          "liquid_volume": 1252.1751608721147,
+          "gas_volume": 17947.824839127887,
+          "phi_min": 4.351455925432344e-14,
+          "phi_max": 0.9999869569188201,
+          "max_speed": 0.0002881692028289889,
+          "finite": true,
+          "angle_deg": 62.128273707018955,
+          "circle_fit": {
+            "theta_deg": 62.128273707018955,
+            "x_center": 79.99999593665191,
+            "y_center": -16.517712351236298,
+            "R_fit": 42.81921800974799,
+            "rms": 0.001999349491823358,
+            "n_points": 67,
+            "contact_width": 74.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 8000,
+          "liquid_volume": 1252.175160872007,
+          "gas_volume": 17947.824839127992,
+          "phi_min": 6.309003994366324e-14,
+          "phi_max": 0.999987734596911,
+          "max_speed": 0.0002129101587028679,
+          "finite": true,
+          "angle_deg": 61.54397105993061,
+          "circle_fit": {
+            "theta_deg": 61.54397105993061,
+            "x_center": 79.99999958078547,
+            "y_center": -17.14873770317567,
+            "R_fit": 43.335620663971376,
+            "rms": 0.0017004292268762292,
+            "n_points": 67,
+            "contact_width": 74.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 9000,
+          "liquid_volume": 1252.1751608718992,
+          "gas_volume": 17947.8248391281,
+          "phi_min": 8.459591989394009e-14,
+          "phi_max": 0.9999868884632777,
+          "max_speed": 0.00015101706738688913,
+          "finite": true,
+          "angle_deg": 61.11980151546007,
+          "circle_fit": {
+            "theta_deg": 61.11980151546007,
+            "x_center": 80.00000025001358,
+            "y_center": -17.615427916710075,
+            "R_fit": 43.71907116619285,
+            "rms": 0.0015400425351202794,
+            "n_points": 69,
+            "contact_width": 76.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 10000,
+          "liquid_volume": 1252.1751608717914,
+          "gas_volume": 17947.82483912821,
+          "phi_min": 1.0733629649208931e-13,
+          "phi_max": 0.9999868193824224,
+          "max_speed": 0.00011510112133587774,
+          "finite": true,
+          "angle_deg": 60.81236267274783,
+          "circle_fit": {
+            "theta_deg": 60.81236267274783,
+            "x_center": 79.99999985798999,
+            "y_center": -17.95801331982875,
+            "R_fit": 44.00097649706917,
+            "rms": 0.001307991875119668,
+            "n_points": 69,
+            "contact_width": 76.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 11000,
+          "liquid_volume": 1252.175160871684,
+          "gas_volume": 17947.824839128316,
+          "phi_min": 1.3061873214531727e-13,
+          "phi_max": 0.9999864620488126,
+          "max_speed": 8.273334824887346e-05,
+          "finite": true,
+          "angle_deg": 60.5865861320713,
+          "circle_fit": {
+            "theta_deg": 60.5865861320713,
+            "x_center": 79.99999947053509,
+            "y_center": -18.212057484459535,
+            "R_fit": 44.210378387568525,
+            "rms": 0.0011509139272110796,
+            "n_points": 69,
+            "contact_width": 76.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 12000,
+          "liquid_volume": 1252.1751608715767,
+          "gas_volume": 17947.824839128425,
+          "phi_min": 1.5418059314654884e-13,
+          "phi_max": 0.9999856439587753,
+          "max_speed": 6.341981485947994e-05,
+          "finite": true,
+          "angle_deg": 60.42085895405275,
+          "circle_fit": {
+            "theta_deg": 60.42085895405275,
+            "x_center": 79.99999931802076,
+            "y_center": -18.399875318766902,
+            "R_fit": 44.36538374609846,
+            "rms": 0.0010683742328300944,
+            "n_points": 69,
+            "contact_width": 76.0,
+            "y_wall": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "case": "contact",
+      "closure": "no_flux",
+      "scale": 1.0,
+      "inputs": {
+        "rho_l": 1.0,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "sigma": 0.02,
+        "width": 4.0,
+        "mobility": 0.05,
+        "p0": 0.01,
+        "shape": [
+          64,
+          80
+        ],
+        "steps": 3000,
+        "radius": 14.0,
+        "initial_angle_deg": 90.0,
+        "target_angle_deg": 90.0
+      },
+      "measurement": {
+        "angle_deg": 89.99210593956117,
+        "absolute_error_deg": 0.007894060438829342,
+        "tail_range_deg": 0.0020325789529067606,
+        "circle_fit_relative_rms": 0.0002089166083441561,
+        "tail_max_capillary_number": 0.000458418872083443
+      },
+      "phase_balance": {
+        "liquid": {
+          "initial_volume": 313.04379020986954,
+          "final_volume": 313.04379020978854,
+          "max_relative_residual": 2.5875572175492275e-13,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        },
+        "gas": {
+          "initial_volume": 4486.956209790131,
+          "final_volume": 4486.956209790212,
+          "max_relative_residual": 1.8040075426003917e-14,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        }
+      },
+      "checks": {
+        "finite": true,
+        "completed_steps": true,
+        "phase_balance": true,
+        "contact_angle": true,
+        "circle_fit": true,
+        "stationary_flow": true,
+        "stationary_tail": true
+      },
+      "passed": true,
+      "history": [
+        {
+          "step": 0,
+          "liquid_volume": 313.04379020986954,
+          "gas_volume": 4486.956209790131,
+          "phi_min": 0.0,
+          "phi_max": 0.9999986290427929,
+          "max_speed": 0.0007526141963754386,
+          "finite": true,
+          "angle_deg": 90.03404110622678,
+          "circle_fit": {
+            "theta_deg": 90.03404110622678,
+            "x_center": 39.999999999999915,
+            "y_center": 1.5083136453495456,
+            "R_fit": 13.992988822039324,
+            "rms": 0.0036194430334690435,
+            "n_points": 23,
+            "contact_width": 26.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 250,
+          "liquid_volume": 313.0437902098627,
+          "gas_volume": 4486.956209790137,
+          "phi_min": -1.0457827258113686e-08,
+          "phi_max": 1.0006003136732136,
+          "max_speed": 0.0004061733376902203,
+          "finite": true,
+          "angle_deg": 89.88084289680684,
+          "circle_fit": {
+            "theta_deg": 89.88084289680684,
+            "x_center": 39.99999698034265,
+            "y_center": 1.4708499591878592,
+            "R_fit": 14.01658373990447,
+            "rms": 0.0028767445439103674,
+            "n_points": 23,
+            "contact_width": 26.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 500,
+          "liquid_volume": 313.04379020985596,
+          "gas_volume": 4486.9562097901435,
+          "phi_min": -1.4421335932829449e-08,
+          "phi_max": 0.9998094442154415,
+          "max_speed": 0.00020332261204694012,
+          "finite": true,
+          "angle_deg": 89.971112999476,
+          "circle_fit": {
+            "theta_deg": 89.971112999476,
+            "x_center": 39.99999296727636,
+            "y_center": 1.4929401143717627,
+            "R_fit": 14.002896117369465,
+            "rms": 0.002932265337221686,
+            "n_points": 23,
+            "contact_width": 26.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 750,
+          "liquid_volume": 313.04379020984925,
+          "gas_volume": 4486.956209790151,
+          "phi_min": -1.502983156992811e-08,
+          "phi_max": 0.9999602724017969,
+          "max_speed": 0.00011707436875375817,
+          "finite": true,
+          "angle_deg": 89.99348560611156,
+          "circle_fit": {
+            "theta_deg": 89.99348560611156,
+            "x_center": 39.99999017109763,
+            "y_center": 1.4984083227513807,
+            "R_fit": 13.999213196373804,
+            "rms": 0.002929202995576348,
+            "n_points": 23,
+            "contact_width": 26.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 1000,
+          "liquid_volume": 313.0437902098424,
+          "gas_volume": 4486.956209790157,
+          "phi_min": -1.2576654424757077e-08,
+          "phi_max": 0.9999317621244761,
+          "max_speed": 9.457177637414875e-05,
+          "finite": true,
+          "angle_deg": 89.99017824143485,
+          "circle_fit": {
+            "theta_deg": 89.99017824143485,
+            "x_center": 40.000005129246595,
+            "y_center": 1.4976000996662222,
+            "R_fit": 13.999953281165189,
+            "rms": 0.00292501494035821,
+            "n_points": 23,
+            "contact_width": 26.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 1250,
+          "liquid_volume": 313.0437902098356,
+          "gas_volume": 4486.956209790164,
+          "phi_min": -1.140565963169417e-08,
+          "phi_max": 0.9998942053348862,
+          "max_speed": 8.465690515464234e-05,
+          "finite": true,
+          "angle_deg": 89.99071136232824,
+          "circle_fit": {
+            "theta_deg": 89.99071136232824,
+            "x_center": 40.000051886367096,
+            "y_center": 1.4977303439968566,
+            "R_fit": 14.000084306398136,
+            "rms": 0.0029256473608615563,
+            "n_points": 23,
+            "contact_width": 26.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 1500,
+          "liquid_volume": 313.04379020982896,
+          "gas_volume": 4486.956209790171,
+          "phi_min": -1.1390010966053571e-08,
+          "phi_max": 0.9999434073481898,
+          "max_speed": 9.600292128608223e-05,
+          "finite": true,
+          "angle_deg": 89.99387727893446,
+          "circle_fit": {
+            "theta_deg": 89.99387727893446,
+            "x_center": 40.00006486505483,
+            "y_center": 1.498504005075759,
+            "R_fit": 13.999363122650333,
+            "rms": 0.0029247042768887482,
+            "n_points": 23,
+            "contact_width": 26.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 1750,
+          "liquid_volume": 313.0437902098222,
+          "gas_volume": 4486.956209790178,
+          "phi_min": -1.146655841706383e-08,
+          "phi_max": 0.9999254588498186,
+          "max_speed": 9.284567745471201e-05,
+          "finite": true,
+          "angle_deg": 89.99267326104969,
+          "circle_fit": {
+            "theta_deg": 89.99267326104969,
+            "x_center": 40.00006241023785,
+            "y_center": 1.4982097847472104,
+            "R_fit": 13.999649691340299,
+            "rms": 0.002925569614996775,
+            "n_points": 23,
+            "contact_width": 26.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 2000,
+          "liquid_volume": 313.0437902098155,
+          "gas_volume": 4486.956209790184,
+          "phi_min": -1.1636924989290173e-08,
+          "phi_max": 0.9999309123958503,
+          "max_speed": 8.582470973230346e-05,
+          "finite": true,
+          "angle_deg": 89.99092229329656,
+          "circle_fit": {
+            "theta_deg": 89.99092229329656,
+            "x_center": 40.000056197551004,
+            "y_center": 1.4977819148929683,
+            "R_fit": 13.999892254417622,
+            "rms": 0.0029256937334468857,
+            "n_points": 23,
+            "contact_width": 26.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 2250,
+          "liquid_volume": 313.04379020980866,
+          "gas_volume": 4486.956209790191,
+          "phi_min": -1.1932877854942275e-08,
+          "phi_max": 0.999928177786349,
+          "max_speed": 9.348422305302188e-05,
+          "finite": true,
+          "angle_deg": 89.99255625632922,
+          "circle_fit": {
+            "theta_deg": 89.99255625632922,
+            "x_center": 40.000044259342715,
+            "y_center": 1.498181196767689,
+            "R_fit": 13.999642367916364,
+            "rms": 0.0029244032513886494,
+            "n_points": 23,
+            "contact_width": 26.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 2500,
+          "liquid_volume": 313.04379020980195,
+          "gas_volume": 4486.956209790198,
+          "phi_min": -1.2770859662747414e-08,
+          "phi_max": 0.999927059062492,
+          "max_speed": 8.655565781240324e-05,
+          "finite": true,
+          "angle_deg": 89.99306835902266,
+          "circle_fit": {
+            "theta_deg": 89.99306835902266,
+            "x_center": 40.0000301342122,
+            "y_center": 1.4983063331704685,
+            "R_fit": 13.99956544018795,
+            "rms": 0.002925479546808577,
+            "n_points": 23,
+            "contact_width": 26.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 2750,
+          "liquid_volume": 313.04379020979525,
+          "gas_volume": 4486.956209790205,
+          "phi_min": -1.4317880175495646e-08,
+          "phi_max": 0.9999291563156422,
+          "max_speed": 8.760568719371414e-05,
+          "finite": true,
+          "angle_deg": 89.99103578006975,
+          "circle_fit": {
+            "theta_deg": 89.99103578006975,
+            "x_center": 40.000015502908724,
+            "y_center": 1.4978096438181012,
+            "R_fit": 13.999898077206126,
+            "rms": 0.0029255480520250583,
+            "n_points": 23,
+            "contact_width": 26.0,
+            "y_wall": 1.5
+          }
+        },
+        {
+          "step": 3000,
+          "liquid_volume": 313.04379020978854,
+          "gas_volume": 4486.956209790212,
+          "phi_min": -1.4600293888416149e-08,
+          "phi_max": 0.9999297904604305,
+          "max_speed": 9.16837744166886e-05,
+          "finite": true,
+          "angle_deg": 89.99210593956117,
+          "circle_fit": {
+            "theta_deg": 89.99210593956117,
+            "x_center": 40.00000070838036,
+            "y_center": 1.4980711582177193,
+            "R_fit": 13.99970201382348,
+            "rms": 0.0029247702625568536,
+            "n_points": 23,
+            "contact_width": 26.0,
+            "y_wall": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "case": "contact",
+      "closure": "no_flux",
+      "scale": 1.5,
+      "inputs": {
+        "rho_l": 1.0,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "sigma": 0.013333333333333334,
+        "width": 6.0,
+        "mobility": 0.05,
+        "p0": 0.01,
+        "shape": [
+          96,
+          120
+        ],
+        "steps": 6750,
+        "radius": 21.0,
+        "initial_angle_deg": 90.0,
+        "target_angle_deg": 90.0
+      },
+      "measurement": {
+        "angle_deg": 90.00759336562446,
+        "absolute_error_deg": 0.00759336562445867,
+        "tail_range_deg": 0.0006708186681123607,
+        "circle_fit_relative_rms": 7.337702012618734e-05,
+        "tail_max_capillary_number": 6.760693534294539e-05
+      },
+      "phase_balance": {
+        "liquid": {
+          "initial_volume": 704.3485279872406,
+          "final_volume": 704.3485279868312,
+          "max_relative_residual": 5.81226887497599e-13,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        },
+        "gas": {
+          "initial_volume": 10095.65147201276,
+          "final_volume": 10095.651472013167,
+          "max_relative_residual": 4.0539495339395016e-14,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        }
+      },
+      "checks": {
+        "finite": true,
+        "completed_steps": true,
+        "phase_balance": true,
+        "contact_angle": true,
+        "circle_fit": true,
+        "stationary_flow": true,
+        "stationary_tail": true
+      },
+      "passed": true,
+      "history": [
+        {
+          "step": 0,
+          "liquid_volume": 704.3485279872406,
+          "gas_volume": 10095.65147201276,
+          "phi_min": 0.0,
+          "phi_max": 0.9999988395095344,
+          "max_speed": 0.00018407095741240602,
+          "finite": true,
+          "angle_deg": 90.01626162836833,
+          "circle_fit": {
+            "theta_deg": 90.01626162836833,
+            "x_center": 60.0,
+            "y_center": 2.5059586192246,
+            "R_fit": 20.994437343288435,
+            "rms": 0.0016852751803126975,
+            "n_points": 35,
+            "contact_width": 40.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 562,
+          "liquid_volume": 704.3485279872066,
+          "gas_volume": 10095.651472012793,
+          "phi_min": 2.4595215554264417e-20,
+          "phi_max": 0.9998131320397154,
+          "max_speed": 0.00016600016824739743,
+          "finite": true,
+          "angle_deg": 89.95545310920669,
+          "circle_fit": {
+            "theta_deg": 89.95545310920669,
+            "x_center": 59.9999996742311,
+            "y_center": 2.483664624473036,
+            "R_fit": 21.010403915597397,
+            "rms": 0.001527273471942751,
+            "n_points": 35,
+            "contact_width": 40.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 1124,
+          "liquid_volume": 704.3485279871726,
+          "gas_volume": 10095.651472012829,
+          "phi_min": 3.862055813408208e-17,
+          "phi_max": 0.999992733727024,
+          "max_speed": 8.489246880815804e-05,
+          "finite": true,
+          "angle_deg": 90.00022283399696,
+          "circle_fit": {
+            "theta_deg": 90.00022283399696,
+            "x_center": 59.999994854856574,
+            "y_center": 2.5000816615708317,
+            "R_fit": 20.997080432595105,
+            "rms": 0.001554012713155061,
+            "n_points": 35,
+            "contact_width": 40.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 1686,
+          "liquid_volume": 704.3485279871386,
+          "gas_volume": 10095.651472012862,
+          "phi_min": 7.570304929173987e-16,
+          "phi_max": 1.0000104311463822,
+          "max_speed": 3.062465942431008e-05,
+          "finite": true,
+          "angle_deg": 90.00414919243515,
+          "circle_fit": {
+            "theta_deg": 90.00414919243515,
+            "x_center": 59.99998077590346,
+            "y_center": 2.501520489340308,
+            "R_fit": 20.99628383882883,
+            "rms": 0.0015417097877635309,
+            "n_points": 35,
+            "contact_width": 40.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 2248,
+          "liquid_volume": 704.3485279871045,
+          "gas_volume": 10095.651472012894,
+          "phi_min": 3.671823192903402e-15,
+          "phi_max": 0.9999794819584891,
+          "max_speed": 2.5370802441411854e-05,
+          "finite": true,
+          "angle_deg": 90.00671184289104,
+          "circle_fit": {
+            "theta_deg": 90.00671184289104,
+            "x_center": 59.99995054409016,
+            "y_center": 2.5024595323747008,
+            "R_fit": 20.99584678252376,
+            "rms": 0.0015421377435752245,
+            "n_points": 35,
+            "contact_width": 40.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 2810,
+          "liquid_volume": 704.3485279870704,
+          "gas_volume": 10095.65147201293,
+          "phi_min": 9.767139770089931e-15,
+          "phi_max": 0.9999603264008758,
+          "max_speed": 2.40447894540854e-05,
+          "finite": true,
+          "angle_deg": 90.00701337153232,
+          "circle_fit": {
+            "theta_deg": 90.00701337153232,
+            "x_center": 59.99993796610947,
+            "y_center": 2.5025700277609815,
+            "R_fit": 20.995856789364204,
+            "rms": 0.0015405643547033896,
+            "n_points": 35,
+            "contact_width": 40.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 3372,
+          "liquid_volume": 704.3485279870364,
+          "gas_volume": 10095.651472012963,
+          "phi_min": 1.9034092127632148e-14,
+          "phi_max": 0.9999570104721452,
+          "max_speed": 1.862579154238966e-05,
+          "finite": true,
+          "angle_deg": 90.00795979094708,
+          "circle_fit": {
+            "theta_deg": 90.00795979094708,
+            "x_center": 59.99995867338175,
+            "y_center": 2.5029168119139342,
+            "R_fit": 20.995653522854763,
+            "rms": 0.0015404347046684857,
+            "n_points": 35,
+            "contact_width": 40.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 3934,
+          "liquid_volume": 704.3485279870022,
+          "gas_volume": 10095.651472012998,
+          "phi_min": 3.093670223270286e-14,
+          "phi_max": 0.9999600342335699,
+          "max_speed": 2.0021669427971837e-05,
+          "finite": true,
+          "angle_deg": 90.00789934664252,
+          "circle_fit": {
+            "theta_deg": 90.00789934664252,
+            "x_center": 59.99997117458501,
+            "y_center": 2.5028946592704386,
+            "R_fit": 20.99563006355298,
+            "rms": 0.0015405523850549009,
+            "n_points": 35,
+            "contact_width": 40.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 4496,
+          "liquid_volume": 704.3485279869681,
+          "gas_volume": 10095.651472013033,
+          "phi_min": 4.482180229909727e-14,
+          "phi_max": 0.9999621020410527,
+          "max_speed": 1.7474505108743554e-05,
+          "finite": true,
+          "angle_deg": 90.00809315343987,
+          "circle_fit": {
+            "theta_deg": 90.00809315343987,
+            "x_center": 59.999980156716504,
+            "y_center": 2.50296566811906,
+            "R_fit": 20.99555735428989,
+            "rms": 0.001540627962589583,
+            "n_points": 35,
+            "contact_width": 40.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 5058,
+          "liquid_volume": 704.348527986934,
+          "gas_volume": 10095.651472013067,
+          "phi_min": 6.010197206865563e-14,
+          "phi_max": 0.9999608193317285,
+          "max_speed": 1.3472829239359852e-05,
+          "finite": true,
+          "angle_deg": 90.00810648556316,
+          "circle_fit": {
+            "theta_deg": 90.00810648556316,
+            "x_center": 59.999999043695176,
+            "y_center": 2.5029705554545387,
+            "R_fit": 20.995570718835598,
+            "rms": 0.0015407202971730372,
+            "n_points": 35,
+            "contact_width": 40.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 5620,
+          "liquid_volume": 704.3485279869,
+          "gas_volume": 10095.6514720131,
+          "phi_min": 7.62994402165589e-14,
+          "phi_max": 0.9999636974817899,
+          "max_speed": 1.129198486958826e-05,
+          "finite": true,
+          "angle_deg": 90.00779498491666,
+          "circle_fit": {
+            "theta_deg": 90.00779498491666,
+            "x_center": 60.000020086828535,
+            "y_center": 2.5028564148611423,
+            "R_fit": 20.99561684039658,
+            "rms": 0.0015406627377100536,
+            "n_points": 35,
+            "contact_width": 40.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 6182,
+          "liquid_volume": 704.3485279868657,
+          "gas_volume": 10095.651472013134,
+          "phi_min": 9.304753936605518e-14,
+          "phi_max": 0.9999620737706054,
+          "max_speed": 9.014258045726052e-06,
+          "finite": true,
+          "angle_deg": 90.00826418429257,
+          "circle_fit": {
+            "theta_deg": 90.00826418429257,
+            "x_center": 60.00004278255352,
+            "y_center": 2.5030283343031954,
+            "R_fit": 20.995511351961262,
+            "rms": 0.0015410665568822903,
+            "n_points": 35,
+            "contact_width": 40.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 6744,
+          "liquid_volume": 704.3485279868316,
+          "gas_volume": 10095.651472013169,
+          "phi_min": 1.1006421704670735e-13,
+          "phi_max": 0.9999637913426873,
+          "max_speed": 6.578731979205191e-06,
+          "finite": true,
+          "angle_deg": 90.00763694078603,
+          "circle_fit": {
+            "theta_deg": 90.00763694078603,
+            "x_center": 60.00006634902016,
+            "y_center": 2.502798505389606,
+            "R_fit": 20.995651627560065,
+            "rms": 0.001540617361949096,
+            "n_points": 35,
+            "contact_width": 40.0,
+            "y_wall": 2.5
+          }
+        },
+        {
+          "step": 6750,
+          "liquid_volume": 704.3485279868312,
+          "gas_volume": 10095.651472013167,
+          "phi_min": 1.1024648824647693e-13,
+          "phi_max": 0.9999638431018159,
+          "max_speed": 6.3384571862317735e-06,
+          "finite": true,
+          "angle_deg": 90.00759336562446,
+          "circle_fit": {
+            "theta_deg": 90.00759336562446,
+            "x_center": 60.000066600873,
+            "y_center": 2.5027825389529426,
+            "R_fit": 20.995662093187505,
+            "rms": 0.001540599119974448,
+            "n_points": 35,
+            "contact_width": 40.0,
+            "y_wall": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "case": "contact",
+      "closure": "no_flux",
+      "scale": 2.0,
+      "inputs": {
+        "rho_l": 1.0,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "sigma": 0.01,
+        "width": 8.0,
+        "mobility": 0.05,
+        "p0": 0.01,
+        "shape": [
+          128,
+          160
+        ],
+        "steps": 12000,
+        "radius": 28.0,
+        "initial_angle_deg": 90.0,
+        "target_angle_deg": 90.0
+      },
+      "measurement": {
+        "angle_deg": 90.00598287477472,
+        "absolute_error_deg": 0.0059828747747161515,
+        "tail_range_deg": 0.00035577637703454457,
+        "circle_fit_relative_rms": 3.8821211108405035e-05,
+        "tail_max_capillary_number": 6.984139085043703e-05
+      },
+      "phase_balance": {
+        "liquid": {
+          "initial_volume": 1252.1751608728687,
+          "final_volume": 1252.1751608715772,
+          "max_relative_residual": 1.0313912277394873e-12,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        },
+        "gas": {
+          "initial_volume": 17947.824839127134,
+          "final_volume": 17947.82483912842,
+          "max_relative_residual": 7.175490675075582e-14,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        }
+      },
+      "checks": {
+        "finite": true,
+        "completed_steps": true,
+        "phase_balance": true,
+        "contact_angle": true,
+        "circle_fit": true,
+        "stationary_flow": true,
+        "stationary_tail": true
+      },
+      "passed": true,
+      "history": [
+        {
+          "step": 0,
+          "liquid_volume": 1252.1751608728687,
+          "gas_volume": 17947.824839127134,
+          "phi_min": 0.0,
+          "phi_max": 0.9999989322971301,
+          "max_speed": 7.170254748275843e-05,
+          "finite": true,
+          "angle_deg": 90.00907404356852,
+          "circle_fit": {
+            "theta_deg": 90.00907404356852,
+            "x_center": 79.99999999998943,
+            "y_center": 3.5044337415320967,
+            "R_fit": 27.99575254240973,
+            "rms": 0.0011387034045243142,
+            "n_points": 49,
+            "contact_width": 54.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 1000,
+          "liquid_volume": 1252.1751608727607,
+          "gas_volume": 17947.82483912724,
+          "phi_min": 3.0615091004008715e-20,
+          "phi_max": 0.9998873027921109,
+          "max_speed": 8.438929827773264e-05,
+          "finite": true,
+          "angle_deg": 89.97772623345277,
+          "circle_fit": {
+            "theta_deg": 89.97772623345277,
+            "x_center": 80.00000091074831,
+            "y_center": 3.4891126741291174,
+            "R_fit": 28.00594308890622,
+            "rms": 0.001093283135670772,
+            "n_points": 49,
+            "contact_width": 54.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 2000,
+          "liquid_volume": 1252.1751608726531,
+          "gas_volume": 17947.82483912735,
+          "phi_min": 5.407798424415597e-17,
+          "phi_max": 0.9999579975269454,
+          "max_speed": 4.5760584487234276e-05,
+          "finite": true,
+          "angle_deg": 89.99896212827466,
+          "circle_fit": {
+            "theta_deg": 89.99896212827466,
+            "x_center": 79.99999822634271,
+            "y_center": 3.4994928359025437,
+            "R_fit": 27.998028654726202,
+            "rms": 0.0010897257519705762,
+            "n_points": 49,
+            "contact_width": 54.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 3000,
+          "liquid_volume": 1252.1751608725456,
+          "gas_volume": 17947.824839127454,
+          "phi_min": 1.059735811116051e-15,
+          "phi_max": 1.0000014564421236,
+          "max_speed": 1.8308253114344132e-05,
+          "finite": true,
+          "angle_deg": 90.00412474689024,
+          "circle_fit": {
+            "theta_deg": 90.00412474689024,
+            "x_center": 80.00000645638825,
+            "y_center": 3.50201546349642,
+            "R_fit": 27.996275960760958,
+            "rms": 0.0010889308198229943,
+            "n_points": 49,
+            "contact_width": 54.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 4000,
+          "liquid_volume": 1252.175160872438,
+          "gas_volume": 17947.824839127563,
+          "phi_min": 5.120664839392745e-15,
+          "phi_max": 0.9999783372021024,
+          "max_speed": 8.046821815165164e-06,
+          "finite": true,
+          "angle_deg": 90.0041122404059,
+          "circle_fit": {
+            "theta_deg": 90.0041122404059,
+            "x_center": 80.00004228556628,
+            "y_center": 3.502009368674493,
+            "R_fit": 27.99650148561862,
+            "rms": 0.0010869734516762333,
+            "n_points": 49,
+            "contact_width": 54.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 5000,
+          "liquid_volume": 1252.1751608723303,
+          "gas_volume": 17947.82483912767,
+          "phi_min": 1.3631013833150081e-14,
+          "phi_max": 0.9999754552624519,
+          "max_speed": 8.260032256669421e-06,
+          "finite": true,
+          "angle_deg": 90.0059691207819,
+          "circle_fit": {
+            "theta_deg": 90.0059691207819,
+            "x_center": 80.00007041785074,
+            "y_center": 3.5029166384367016,
+            "R_fit": 27.995927574101334,
+            "rms": 0.00108751926004215,
+            "n_points": 49,
+            "contact_width": 54.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 6000,
+          "liquid_volume": 1252.1751608722227,
+          "gas_volume": 17947.824839127778,
+          "phi_min": 2.6643253413520633e-14,
+          "phi_max": 0.9999751261297617,
+          "max_speed": 1.2738618189552748e-05,
+          "finite": true,
+          "angle_deg": 90.00588711449579,
+          "circle_fit": {
+            "theta_deg": 90.00588711449579,
+            "x_center": 80.00008291287106,
+            "y_center": 3.5028765716720045,
+            "R_fit": 27.995959086715725,
+            "rms": 0.001087152091841034,
+            "n_points": 49,
+            "contact_width": 54.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 7000,
+          "liquid_volume": 1252.1751608721154,
+          "gas_volume": 17947.824839127883,
+          "phi_min": 4.347078474707966e-14,
+          "phi_max": 0.9999753154780489,
+          "max_speed": 8.144596439467365e-06,
+          "finite": true,
+          "angle_deg": 90.0059092326875,
+          "circle_fit": {
+            "theta_deg": 90.0059092326875,
+            "x_center": 80.00008838779198,
+            "y_center": 3.502887379501786,
+            "R_fit": 27.9959629865855,
+            "rms": 0.0010869402021048554,
+            "n_points": 49,
+            "contact_width": 54.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 8000,
+          "liquid_volume": 1252.1751608720076,
+          "gas_volume": 17947.824839127992,
+          "phi_min": 6.323075924937848e-14,
+          "phi_max": 0.9999765972611978,
+          "max_speed": 3.118044731009208e-06,
+          "finite": true,
+          "angle_deg": 90.00652180050373,
+          "circle_fit": {
+            "theta_deg": 90.00652180050373,
+            "x_center": 80.0000948564802,
+            "y_center": 3.5031866707347206,
+            "R_fit": 27.995763453244543,
+            "rms": 0.0010872871768650139,
+            "n_points": 49,
+            "contact_width": 54.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 9000,
+          "liquid_volume": 1252.1751608719,
+          "gas_volume": 17947.8248391281,
+          "phi_min": 8.50947017922502e-14,
+          "phi_max": 0.9999777089697248,
+          "max_speed": 3.9447238970352e-06,
+          "finite": true,
+          "angle_deg": 90.00595836561646,
+          "circle_fit": {
+            "theta_deg": 90.00595836561646,
+            "x_center": 80.0001051925152,
+            "y_center": 3.502911384010261,
+            "R_fit": 27.99593502111557,
+            "rms": 0.0010871017210348287,
+            "n_points": 49,
+            "contact_width": 54.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 10000,
+          "liquid_volume": 1252.1751608717927,
+          "gas_volume": 17947.824839128207,
+          "phi_min": 1.083807581299558e-13,
+          "phi_max": 0.9999768925090219,
+          "max_speed": 6.984139085043703e-06,
+          "finite": true,
+          "angle_deg": 90.00631742164296,
+          "circle_fit": {
+            "theta_deg": 90.00631742164296,
+            "x_center": 80.00011495482137,
+            "y_center": 3.503086813870027,
+            "R_fit": 27.99582127791014,
+            "rms": 0.0010870643924091531,
+            "n_points": 49,
+            "contact_width": 54.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 11000,
+          "liquid_volume": 1252.175160871685,
+          "gas_volume": 17947.824839128316,
+          "phi_min": 1.3254631381252343e-13,
+          "phi_max": 0.9999773763272792,
+          "max_speed": 6.327089461222869e-06,
+          "finite": true,
+          "angle_deg": 90.00633865115175,
+          "circle_fit": {
+            "theta_deg": 90.00633865115175,
+            "x_center": 80.00012077362354,
+            "y_center": 3.5030971853747133,
+            "R_fit": 27.995806434899656,
+            "rms": 0.0010870568429966726,
+            "n_points": 49,
+            "contact_width": 54.0,
+            "y_wall": 3.5
+          }
+        },
+        {
+          "step": 12000,
+          "liquid_volume": 1252.1751608715772,
+          "gas_volume": 17947.82483912842,
+          "phi_min": 1.5717931316224578e-13,
+          "phi_max": 0.9999775909126104,
+          "max_speed": 2.6865842273367946e-06,
+          "finite": true,
+          "angle_deg": 90.00598287477472,
+          "circle_fit": {
+            "theta_deg": 90.00598287477472,
+            "x_center": 80.00012280077533,
+            "y_center": 3.502923358137835,
+            "R_fit": 27.995920007466598,
+            "rms": 0.001086835520783881,
+            "n_points": 49,
+            "contact_width": 54.0,
+            "y_wall": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "case": "laplace",
+      "inclusion": "bubble",
+      "scale": 1.0,
+      "inputs": {
+        "rho_l": 1.0,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "sigma": 0.02,
+        "width": 4.0,
+        "mobility": 0.05,
+        "p0": 0.01,
+        "shape": [
+          64,
+          64
+        ],
+        "steps": 6000,
+        "radius": 14.0
+      },
+      "measurement": {
+        "radius_isocontour": 13.923028430838189,
+        "pressure_jump": 0.0013583404691379641,
+        "pressure_reference": 0.0014364690914299863,
+        "relative_error": 0.054389351471702096,
+        "tail_max_capillary_number": 0.00037824676642484416
+      },
+      "phase_balance": {
+        "liquid": {
+          "initial_volume": 3469.9124206510814,
+          "final_volume": 3469.912420649299,
+          "max_relative_residual": 5.137333163989359e-13,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        },
+        "gas": {
+          "initial_volume": 626.0875793489183,
+          "final_volume": 626.0875793507015,
+          "max_relative_residual": 2.848128773801761e-12,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        }
+      },
+      "checks": {
+        "finite": true,
+        "completed_steps": true,
+        "phase_balance": true,
+        "stationary_flow": true,
+        "laplace_pressure": false,
+        "stationary_tail": true
+      },
+      "passed": false,
+      "history": [
+        {
+          "step": 0,
+          "liquid_volume": 3469.9124206510814,
+          "gas_volume": 626.0875793489183,
+          "phi_min": 8.315280276560698e-07,
+          "phi_max": 0.9999999999999732,
+          "max_speed": 0.0004646097265490686,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": -5.4966480152185415e-09,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 1.0000038264993296
+        },
+        {
+          "step": 250,
+          "liquid_volume": 3469.912420651007,
+          "gas_volume": 626.0875793489926,
+          "phi_min": -2.3379265410218314e-07,
+          "phi_max": 1.0012771305984893,
+          "max_speed": 0.0010813304842214604,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0004857492215737825,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.6618449888885354
+        },
+        {
+          "step": 500,
+          "liquid_volume": 3469.9124206509337,
+          "gas_volume": 626.0875793490665,
+          "phi_min": -3.2831278757273785e-07,
+          "phi_max": 1.000593253138478,
+          "max_speed": 0.0017283989583122368,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0011507132348960569,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.19892934574002086
+        },
+        {
+          "step": 750,
+          "liquid_volume": 3469.9124206508595,
+          "gas_volume": 626.0875793491407,
+          "phi_min": -3.479542213231231e-07,
+          "phi_max": 1.000377193138383,
+          "max_speed": 0.0013180727260693017,
+          "finite": true,
+          "radius_isocontour": 13.877228871110882,
+          "pressure_jump": 0.0017075713075949042,
+          "pressure_reference": 0.0014412099264021858,
+          "relative_error": 0.184817892461828
+        },
+        {
+          "step": 1000,
+          "liquid_volume": 3469.912420650785,
+          "gas_volume": 626.087579349215,
+          "phi_min": -3.4051085522783154e-07,
+          "phi_max": 0.9997922285882566,
+          "max_speed": 0.0004908118294634727,
+          "finite": true,
+          "radius_isocontour": 13.831277655967225,
+          "pressure_jump": 0.0019621154702427392,
+          "pressure_reference": 0.0014459980124375137,
+          "relative_error": 0.35692819309980117
+        },
+        {
+          "step": 1250,
+          "liquid_volume": 3469.912420650711,
+          "gas_volume": 626.0875793492894,
+          "phi_min": -3.2002592851344304e-07,
+          "phi_max": 0.999633922786396,
+          "max_speed": 0.00034786657623527874,
+          "finite": true,
+          "radius_isocontour": 13.831277655967225,
+          "pressure_jump": 0.001890610251654174,
+          "pressure_reference": 0.0014459980124375137,
+          "relative_error": 0.3074777664923476
+        },
+        {
+          "step": 1500,
+          "liquid_volume": 3469.9124206506362,
+          "gas_volume": 626.0875793493636,
+          "phi_min": -2.987473765442449e-07,
+          "phi_max": 0.9996851397632639,
+          "max_speed": 0.0007912075449048848,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0016131262972375708,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.12298016494857156
+        },
+        {
+          "step": 1750,
+          "liquid_volume": 3469.9124206505617,
+          "gas_volume": 626.0875793494381,
+          "phi_min": -2.853828597270065e-07,
+          "phi_max": 0.9998531071345064,
+          "max_speed": 0.0007942825718950428,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0012980852775844546,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.09633608872695787
+        },
+        {
+          "step": 2000,
+          "liquid_volume": 3469.9124206504875,
+          "gas_volume": 626.0875793495123,
+          "phi_min": -2.8279227671417954e-07,
+          "phi_max": 1.0001020569414936,
+          "max_speed": 0.00047453349396072965,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0010878761326805677,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.24267348377290798
+        },
+        {
+          "step": 2250,
+          "liquid_volume": 3469.912420650413,
+          "gas_volume": 626.087579349587,
+          "phi_min": -2.8985016895331705e-07,
+          "phi_max": 1.000255090883397,
+          "max_speed": 6.585634788984303e-05,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.001041977545888629,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.27462585021488084
+        },
+        {
+          "step": 2500,
+          "liquid_volume": 3469.912420650339,
+          "gas_volume": 626.0875793496612,
+          "phi_min": -3.0134235522090666e-07,
+          "phi_max": 1.0002815671616148,
+          "max_speed": 0.000306075499124622,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0011344573504868758,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.2102459027798933
+        },
+        {
+          "step": 2750,
+          "liquid_volume": 3469.9124206502647,
+          "gas_volume": 626.0875793497356,
+          "phi_min": -3.110375704410293e-07,
+          "phi_max": 1.00017161142299,
+          "max_speed": 0.0004240716733458062,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.001288352469102718,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.10311159718711393
+        },
+        {
+          "step": 3000,
+          "liquid_volume": 3469.91242065019,
+          "gas_volume": 626.0875793498099,
+          "phi_min": -3.1515938656087866e-07,
+          "phi_max": 1.0000448564404234,
+          "max_speed": 0.00033659643845940213,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.001422649470661272,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.009620548643310634
+        },
+        {
+          "step": 3250,
+          "liquid_volume": 3469.9124206501156,
+          "gas_volume": 626.0875793498843,
+          "phi_min": -3.1355896190208654e-07,
+          "phi_max": 0.9999646215494397,
+          "max_speed": 0.0001469935159064265,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0014865849073219996,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.03488819647495767
+        },
+        {
+          "step": 3500,
+          "liquid_volume": 3469.912420650041,
+          "gas_volume": 626.0875793499586,
+          "phi_min": -3.085416647011933e-07,
+          "phi_max": 0.9999264363147194,
+          "max_speed": 0.00010004225078579877,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0014728041825628202,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.02529472534397703
+        },
+        {
+          "step": 3750,
+          "liquid_volume": 3469.912420649967,
+          "gas_volume": 626.0875793500329,
+          "phi_min": -3.0313172070726254e-07,
+          "phi_max": 0.9999290179193784,
+          "max_speed": 0.00020722816547219533,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0014078206091874476,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.019943681638161515
+        },
+        {
+          "step": 4000,
+          "liquid_volume": 3469.9124206498927,
+          "gas_volume": 626.0875793501071,
+          "phi_min": -2.9966834270953145e-07,
+          "phi_max": 0.9999599651712495,
+          "max_speed": 0.00021254274263485387,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.001332858509026695,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.07212865422683634
+        },
+        {
+          "step": 4250,
+          "liquid_volume": 3469.912420649818,
+          "gas_volume": 626.0875793501815,
+          "phi_min": -2.9907579975549554e-07,
+          "phi_max": 1.0000035056982104,
+          "max_speed": 0.00013824352853435276,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0012821817099949555,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.10740737991197546
+        },
+        {
+          "step": 4500,
+          "liquid_volume": 3469.9124206497445,
+          "gas_volume": 626.0875793502556,
+          "phi_min": -3.008628420476825e-07,
+          "phi_max": 1.0000423613296774,
+          "max_speed": 5.4979211173547226e-05,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.001270542384507252,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.1155101128960293
+        },
+        {
+          "step": 4750,
+          "liquid_volume": 3469.91242064967,
+          "gas_volume": 626.0875793503299,
+          "phi_min": -3.036664933242772e-07,
+          "phi_max": 1.0000520833465516,
+          "max_speed": 9.983334541793684e-05,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0012923093464986216,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.10035701136308861
+        },
+        {
+          "step": 5000,
+          "liquid_volume": 3469.9124206495962,
+          "gas_volume": 626.087579350404,
+          "phi_min": -3.0603464196541384e-07,
+          "phi_max": 1.0000338169532077,
+          "max_speed": 0.00012562717042447142,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0013292562868009537,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.07463634634999605
+        },
+        {
+          "step": 5250,
+          "liquid_volume": 3469.9124206495217,
+          "gas_volume": 626.0875793504783,
+          "phi_min": -3.070894241835628e-07,
+          "phi_max": 1.0000104035833224,
+          "max_speed": 0.00010886091817753418,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0013617132756478124,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.052041367425285534
+        },
+        {
+          "step": 5500,
+          "liquid_volume": 3469.9124206494466,
+          "gas_volume": 626.0875793505529,
+          "phi_min": -3.067523173099802e-07,
+          "phi_max": 0.9999931270933212,
+          "max_speed": 6.783557875492898e-05,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0013772798784350525,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.04120465476637003
+        },
+        {
+          "step": 5750,
+          "liquid_volume": 3469.9124206493725,
+          "gas_volume": 626.0875793506272,
+          "phi_min": -3.055681984748266e-07,
+          "phi_max": 0.9999836274499149,
+          "max_speed": 5.739712601930146e-05,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.001374006999298863,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.04348307422956321
+        },
+        {
+          "step": 6000,
+          "liquid_volume": 3469.912420649299,
+          "gas_volume": 626.0875793507015,
+          "phi_min": -3.042601459016302e-07,
+          "phi_max": 0.9999837378882227,
+          "max_speed": 7.564935328496883e-05,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0013583404691379641,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.054389351471702096
+        }
+      ]
+    },
+    {
+      "case": "laplace",
+      "inclusion": "bubble",
+      "scale": 1.5,
+      "inputs": {
+        "rho_l": 1.0,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "sigma": 0.013333333333333334,
+        "width": 6.0,
+        "mobility": 0.05,
+        "p0": 0.01,
+        "shape": [
+          96,
+          96
+        ],
+        "steps": 13500,
+        "radius": 21.0
+      },
+      "measurement": {
+        "radius_isocontour": 20.875014591266982,
+        "pressure_jump": 0.0006176961915847299,
+        "pressure_reference": 0.0006387221084344203,
+        "relative_error": 0.03291872407740404,
+        "tail_max_capillary_number": 0.0001763776110240794
+      },
+      "phase_balance": {
+        "liquid": {
+          "initial_volume": 7807.30294595345,
+          "final_volume": 7807.302945944419,
+          "max_relative_residual": 1.1567736580897145e-12,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        },
+        "gas": {
+          "initial_volume": 1408.6970540465502,
+          "final_volume": 1408.6970540555806,
+          "max_relative_residual": 6.410443514425776e-12,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        }
+      },
+      "checks": {
+        "finite": true,
+        "completed_steps": true,
+        "phase_balance": true,
+        "stationary_flow": true,
+        "laplace_pressure": false,
+        "stationary_tail": true
+      },
+      "passed": false,
+      "history": [
+        {
+          "step": 0,
+          "liquid_volume": 7807.30294595345,
+          "gas_volume": 1408.6970540465502,
+          "phi_min": 8.315280276560698e-07,
+          "phi_max": 0.9999999999999732,
+          "max_speed": 0.00013439600575092044,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": -6.721476951410121e-10,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 1.0000010523319707
+        },
+        {
+          "step": 562,
+          "liquid_volume": 7807.3029459530735,
+          "gas_volume": 1408.697054046926,
+          "phi_min": 7.379675319987341e-07,
+          "phi_max": 1.0003706049145769,
+          "max_speed": 0.0006025818702675905,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.00028089122538572237,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.5602293678635638
+        },
+        {
+          "step": 1124,
+          "liquid_volume": 7807.302945952698,
+          "gas_volume": 1408.697054047302,
+          "phi_min": 7.179457548366617e-07,
+          "phi_max": 1.000162466955805,
+          "max_speed": 0.000787772575223082,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0006821516090475353,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.06799435942426602
+        },
+        {
+          "step": 1686,
+          "liquid_volume": 7807.302945952322,
+          "gas_volume": 1408.6970540476782,
+          "phi_min": 7.169331102451526e-07,
+          "phi_max": 0.9998697337071464,
+          "max_speed": 0.00034710639253635576,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.000927201354685131,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.4516506356070964
+        },
+        {
+          "step": 2248,
+          "liquid_volume": 7807.302945951946,
+          "gas_volume": 1408.6970540480538,
+          "phi_min": 7.166151140616474e-07,
+          "phi_max": 0.9997640235342302,
+          "max_speed": 0.000172717149172244,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0009138682549569479,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.4307759867541485
+        },
+        {
+          "step": 2810,
+          "liquid_volume": 7807.302945951569,
+          "gas_volume": 1408.6970540484303,
+          "phi_min": 7.161254817849469e-07,
+          "phi_max": 0.999832801661087,
+          "max_speed": 0.00044698780520740524,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0007207724581106724,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.12846016850327402
+        },
+        {
+          "step": 3372,
+          "liquid_volume": 7807.3029459511945,
+          "gas_volume": 1408.6970540488064,
+          "phi_min": 7.158213039177349e-07,
+          "phi_max": 0.9999903899490679,
+          "max_speed": 0.00038247147880460827,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0005191514224475967,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.18720298609970587
+        },
+        {
+          "step": 3934,
+          "liquid_volume": 7807.302945950819,
+          "gas_volume": 1408.697054049182,
+          "phi_min": 7.159025403941085e-07,
+          "phi_max": 1.000145157074859,
+          "max_speed": 9.247477840060764e-05,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.00043565669258236774,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.31792451391699705
+        },
+        {
+          "step": 4496,
+          "liquid_volume": 7807.302945950442,
+          "gas_volume": 1408.6970540495577,
+          "phi_min": 7.162736012574389e-07,
+          "phi_max": 1.0001786558783123,
+          "max_speed": 0.00017495466793003542,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0004884404388149424,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.23528490345799224
+        },
+        {
+          "step": 5058,
+          "liquid_volume": 7807.302945950066,
+          "gas_volume": 1408.6970540499337,
+          "phi_min": 7.166724266854308e-07,
+          "phi_max": 1.0000815328953512,
+          "max_speed": 0.00025982318752956816,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0006070215706802488,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.04963118911270037
+        },
+        {
+          "step": 5620,
+          "liquid_volume": 7807.30294594969,
+          "gas_volume": 1408.6970540503098,
+          "phi_min": 7.168639245809748e-07,
+          "phi_max": 0.999971216588898,
+          "max_speed": 0.00016100114918003882,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0006995755174431465,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.0952736850739122
+        },
+        {
+          "step": 6182,
+          "liquid_volume": 7807.302945949314,
+          "gas_volume": 1408.697054050686,
+          "phi_min": 7.168067638576338e-07,
+          "phi_max": 0.9999285076773305,
+          "max_speed": 1.221400874538373e-05,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0007161275747559429,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.12118801791792078
+        },
+        {
+          "step": 6744,
+          "liquid_volume": 7807.302945948938,
+          "gas_volume": 1408.6970540510617,
+          "phi_min": 7.166170273755068e-07,
+          "phi_max": 0.9999363462931797,
+          "max_speed": 0.00013064254766500274,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0006676479575360335,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.045287064154572176
+        },
+        {
+          "step": 7306,
+          "liquid_volume": 7807.302945948562,
+          "gas_volume": 1408.6970540514374,
+          "phi_min": 7.164508044825919e-07,
+          "phi_max": 0.9999715401568376,
+          "max_speed": 0.0001359899646803481,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0006021811594213358,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.05720946328701615
+        },
+        {
+          "step": 7868,
+          "liquid_volume": 7807.302945948187,
+          "gas_volume": 1408.6970540518132,
+          "phi_min": 7.164020800865591e-07,
+          "phi_max": 1.0000207358822801,
+          "max_speed": 5.600458375170981e-05,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0005649652986004679,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.11547558611167952
+        },
+        {
+          "step": 8430,
+          "liquid_volume": 7807.302945947811,
+          "gas_volume": 1408.697054052189,
+          "phi_min": 7.164582458095323e-07,
+          "phi_max": 1.0000546145360456,
+          "max_speed": 3.753954286893548e-05,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0005712012468100831,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.10571242287172178
+        },
+        {
+          "step": 8992,
+          "liquid_volume": 7807.302945947435,
+          "gas_volume": 1408.6970540525658,
+          "phi_min": 7.165322842280184e-07,
+          "phi_max": 1.000035145747535,
+          "max_speed": 8.105399660966133e-05,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0006049784806152585,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.05282990423154643
+        },
+        {
+          "step": 9554,
+          "liquid_volume": 7807.302945947058,
+          "gas_volume": 1408.6970540529414,
+          "phi_min": 7.165803229439153e-07,
+          "phi_max": 0.9999971034683123,
+          "max_speed": 6.247844298483417e-05,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0006377442931559552,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.0015308931154141003
+        },
+        {
+          "step": 10116,
+          "liquid_volume": 7807.3029459466825,
+          "gas_volume": 1408.6970540533175,
+          "phi_min": 7.165676024121373e-07,
+          "phi_max": 0.9999764385790643,
+          "max_speed": 1.0843884651993138e-05,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0006494870558455147,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.01685388257106135
+        },
+        {
+          "step": 10678,
+          "liquid_volume": 7807.302945946307,
+          "gas_volume": 1408.6970540536936,
+          "phi_min": 7.165052145662345e-07,
+          "phi_max": 0.9999739445360926,
+          "max_speed": 3.489827638292833e-05,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.00063875287790713,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 4.817348938357391e-05
+        },
+        {
+          "step": 11240,
+          "liquid_volume": 7807.30294594593,
+          "gas_volume": 1408.69705405407,
+          "phi_min": 7.164379388765427e-07,
+          "phi_max": 0.9999842763918896,
+          "max_speed": 4.608768626725839e-05,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0006184105191287658,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.031800354234551964
+        },
+        {
+          "step": 11802,
+          "liquid_volume": 7807.302945945554,
+          "gas_volume": 1408.6970540544457,
+          "phi_min": 7.163993316830482e-07,
+          "phi_max": 0.9999977891426135,
+          "max_speed": 2.6192279400957156e-05,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0006037150669274093,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.05480793766919578
+        },
+        {
+          "step": 12364,
+          "liquid_volume": 7807.302945945178,
+          "gas_volume": 1408.6970540548218,
+          "phi_min": 7.163980718031951e-07,
+          "phi_max": 1.0000058361390045,
+          "max_speed": 6.545008168740084e-06,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.000602208836707311,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.057166131005872756
+        },
+        {
+          "step": 12926,
+          "liquid_volume": 7807.302945944803,
+          "gas_volume": 1408.6970540551974,
+          "phi_min": 7.164158275866972e-07,
+          "phi_max": 1.0000053417695751,
+          "max_speed": 2.3517014803210587e-05,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0006111804448712069,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.04311994715623835
+        },
+        {
+          "step": 13488,
+          "liquid_volume": 7807.302945944428,
+          "gas_volume": 1408.6970540555724,
+          "phi_min": 7.164268605207489e-07,
+          "phi_max": 0.9999961241426887,
+          "max_speed": 2.2483330610487752e-05,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0006221765956820422,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.025904086509441426
+        },
+        {
+          "step": 13500,
+          "liquid_volume": 7807.302945944419,
+          "gas_volume": 1408.6970540555806,
+          "phi_min": 7.16416306822299e-07,
+          "phi_max": 0.9999995333638033,
+          "max_speed": 2.3516427056151662e-05,
+          "finite": true,
+          "radius_isocontour": 20.875014591266982,
+          "pressure_jump": 0.0006176961915847299,
+          "pressure_reference": 0.0006387221084344203,
+          "relative_error": 0.03291872407740404
+        }
+      ]
+    },
+    {
+      "case": "laplace",
+      "inclusion": "bubble",
+      "scale": 2.0,
+      "inputs": {
+        "rho_l": 1.0,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "sigma": 0.01,
+        "width": 8.0,
+        "mobility": 0.05,
+        "p0": 0.01,
+        "shape": [
+          128,
+          128
+        ],
+        "steps": 24000,
+        "radius": 28.0
+      },
+      "measurement": {
+        "radius_isocontour": 27.920259870998752,
+        "pressure_jump": 0.00034677604463694174,
+        "pressure_reference": 0.00035816285543914907,
+        "relative_error": 0.031792271669952465,
+        "tail_max_capillary_number": 0.00014497338586849252
+      },
+      "phase_balance": {
+        "liquid": {
+          "initial_volume": 13879.649681768571,
+          "final_volume": 13879.649681740031,
+          "max_relative_residual": 2.0562438098940457e-12,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        },
+        "gas": {
+          "initial_volume": 2504.35031823143,
+          "final_volume": 2504.350318259967,
+          "max_relative_residual": 1.1395057252885502e-11,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        }
+      },
+      "checks": {
+        "finite": true,
+        "completed_steps": true,
+        "phase_balance": true,
+        "stationary_flow": true,
+        "laplace_pressure": false,
+        "stationary_tail": false
+      },
+      "passed": false,
+      "history": [
+        {
+          "step": 0,
+          "liquid_volume": 13879.649681768571,
+          "gas_volume": 2504.35031823143,
+          "phi_min": 8.315280276560698e-07,
+          "phi_max": 0.9999999999999732,
+          "max_speed": 5.9990093009146574e-05,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": -1.7795303251799677e-10,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 1.0000004968494913
+        },
+        {
+          "step": 1000,
+          "liquid_volume": 13879.649681767381,
+          "gas_volume": 2504.350318232619,
+          "phi_min": 8.445438489728983e-07,
+          "phi_max": 1.0001748273841287,
+          "max_speed": 0.0004757766353403995,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.000206942311440134,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.4222116886286301
+        },
+        {
+          "step": 2000,
+          "liquid_volume": 13879.64968176619,
+          "gas_volume": 2504.350318233808,
+          "phi_min": 8.328419951990579e-07,
+          "phi_max": 0.999991789110543,
+          "max_speed": 0.0004101815555355199,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00047287716690708366,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.3202853387107425
+        },
+        {
+          "step": 3000,
+          "liquid_volume": 13879.649681765002,
+          "gas_volume": 2504.3503182349978,
+          "phi_min": 8.321392581868936e-07,
+          "phi_max": 0.9998426076387718,
+          "max_speed": 4.200264967794147e-05,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0005583597826265517,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.5589550232447695
+        },
+        {
+          "step": 4000,
+          "liquid_volume": 13879.649681763813,
+          "gas_volume": 2504.3503182361874,
+          "phi_min": 8.316962840794987e-07,
+          "phi_max": 0.9998915654623226,
+          "max_speed": 0.00027025056890082845,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00044204812955043506,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.2342098652537068
+        },
+        {
+          "step": 5000,
+          "liquid_volume": 13879.649681762625,
+          "gas_volume": 2504.350318237375,
+          "phi_min": 8.31353857918168e-07,
+          "phi_max": 1.0000015618112565,
+          "max_speed": 0.00025690255147549145,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00028478316025051624,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.2048780158921305
+        },
+        {
+          "step": 6000,
+          "liquid_volume": 13879.649681761437,
+          "gas_volume": 2504.3503182385643,
+          "phi_min": 8.314209892030668e-07,
+          "phi_max": 1.0001198581699926,
+          "max_speed": 3.668376689024813e-05,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00023089791508492004,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.355327020715723
+        },
+        {
+          "step": 7000,
+          "liquid_volume": 13879.649681760246,
+          "gas_volume": 2504.3503182397535,
+          "phi_min": 8.317914002063166e-07,
+          "phi_max": 1.0001000667085005,
+          "max_speed": 0.00016410346740119378,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00029648340768777606,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.1722106209918024
+        },
+        {
+          "step": 8000,
+          "liquid_volume": 13879.649681759056,
+          "gas_volume": 2504.3503182409436,
+          "phi_min": 8.32103932075236e-07,
+          "phi_max": 0.9999919920263656,
+          "max_speed": 0.00016094897057553604,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00039080662968067094,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.0911422659993506
+        },
+        {
+          "step": 9000,
+          "liquid_volume": 13879.64968175787,
+          "gas_volume": 2504.3503182421314,
+          "phi_min": 8.321386800137405e-07,
+          "phi_max": 0.9999463727435092,
+          "max_speed": 2.3758877320223832e-05,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0004258256811528766,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.18891636775333698
+        },
+        {
+          "step": 10000,
+          "liquid_volume": 13879.649681756679,
+          "gas_volume": 2504.350318243321,
+          "phi_min": 8.319609264159701e-07,
+          "phi_max": 0.9999483313468633,
+          "max_speed": 0.00010032417004425168,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00038876367533304847,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.08543828437032985
+        },
+        {
+          "step": 11000,
+          "liquid_volume": 13879.649681755489,
+          "gas_volume": 2504.3503182445106,
+          "phi_min": 8.317861442435085e-07,
+          "phi_max": 0.9999770502281712,
+          "max_speed": 0.00010012082308574315,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0003316737816295833,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.07395818245051422
+        },
+        {
+          "step": 12000,
+          "liquid_volume": 13879.649681754301,
+          "gas_volume": 2504.3503182457,
+          "phi_min": 8.317570405506781e-07,
+          "phi_max": 1.0000422945091791,
+          "max_speed": 1.444444741450728e-05,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0003086771951422672,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.13816524953769072
+        },
+        {
+          "step": 13000,
+          "liquid_volume": 13879.649681753112,
+          "gas_volume": 2504.350318246889,
+          "phi_min": 8.318476396831156e-07,
+          "phi_max": 1.0000346698799036,
+          "max_speed": 6.004428412268398e-05,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00032970071048580955,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.07946704835832752
+        },
+        {
+          "step": 14000,
+          "liquid_volume": 13879.649681751922,
+          "gas_volume": 2504.350318248078,
+          "phi_min": 8.319349577039269e-07,
+          "phi_max": 0.9999988017044785,
+          "max_speed": 6.123145669951014e-05,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00036447390413914087,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.017620611976229883
+        },
+        {
+          "step": 15000,
+          "liquid_volume": 13879.649681750732,
+          "gas_volume": 2504.350318249268,
+          "phi_min": 8.319314228075572e-07,
+          "phi_max": 0.9999721445075623,
+          "max_speed": 9.455981283096948e-06,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0003795272208289933,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.05964986336634226
+        },
+        {
+          "step": 16000,
+          "liquid_volume": 13879.64968174954,
+          "gas_volume": 2504.350318250457,
+          "phi_min": 8.318501785674622e-07,
+          "phi_max": 0.9999685863369735,
+          "max_speed": 3.629169326343099e-05,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00036753149718410545,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.026157491215746953
+        },
+        {
+          "step": 17000,
+          "liquid_volume": 13879.649681748355,
+          "gas_volume": 2504.350318251646,
+          "phi_min": 8.31766053186158e-07,
+          "phi_max": 0.999988446629753,
+          "max_speed": 3.798396971226113e-05,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0003462786682621472,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.033180959433748325
+        },
+        {
+          "step": 18000,
+          "liquid_volume": 13879.649681747165,
+          "gas_volume": 2504.3503182528343,
+          "phi_min": 8.317345302924777e-07,
+          "phi_max": 1.0000090534822015,
+          "max_speed": 6.96899201017824e-06,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00033651080278978077,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.060453093671090974
+        },
+        {
+          "step": 19000,
+          "liquid_volume": 13879.649681745977,
+          "gas_volume": 2504.350318254023,
+          "phi_min": 8.317497880160656e-07,
+          "phi_max": 1.0000101948579978,
+          "max_speed": 2.1301562156512822e-05,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00034337918631571415,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.041276388377316287
+        },
+        {
+          "step": 20000,
+          "liquid_volume": 13879.649681744788,
+          "gas_volume": 2504.3503182552117,
+          "phi_min": 8.317675702194568e-07,
+          "phi_max": 0.9999984683968384,
+          "max_speed": 2.3050366143095235e-05,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0003563666225057469,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.00501512902894341
+        },
+        {
+          "step": 21000,
+          "liquid_volume": 13879.649681743598,
+          "gas_volume": 2504.3503182564014,
+          "phi_min": 8.317531372892755e-07,
+          "phi_max": 0.999986890903456,
+          "max_speed": 4.7054627523578465e-06,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0003626451947454593,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.012514807826217389
+        },
+        {
+          "step": 22000,
+          "liquid_volume": 13879.64968174241,
+          "gas_volume": 2504.3503182575896,
+          "phi_min": 8.317073293737714e-07,
+          "phi_max": 0.999985335959536,
+          "max_speed": 1.2927086304193306e-05,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0003587095879858358,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.0015264914783426065
+        },
+        {
+          "step": 23000,
+          "liquid_volume": 13879.64968174122,
+          "gas_volume": 2504.3503182587783,
+          "phi_min": 8.316570281275385e-07,
+          "phi_max": 0.9999921464761552,
+          "max_speed": 1.4497338586849252e-05,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0003507850024748408,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.02059915720535055
+        },
+        {
+          "step": 24000,
+          "liquid_volume": 13879.649681740031,
+          "gas_volume": 2504.350318259967,
+          "phi_min": 8.316261821671448e-07,
+          "phi_max": 0.9999993115056058,
+          "max_speed": 3.5617687766973272e-06,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00034677604463694174,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.031792271669952465
+        }
+      ]
+    },
+    {
+      "case": "laplace",
+      "inclusion": "droplet",
+      "scale": 1.0,
+      "inputs": {
+        "rho_l": 1.0,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "sigma": 0.02,
+        "width": 4.0,
+        "mobility": 0.05,
+        "p0": 0.01,
+        "shape": [
+          64,
+          64
+        ],
+        "steps": 6000,
+        "radius": 14.0
+      },
+      "measurement": {
+        "radius_isocontour": 13.945871807036522,
+        "pressure_jump": 0.0013357330929868252,
+        "pressure_reference": 0.0014341161511257268,
+        "relative_error": 0.06860187583946709,
+        "tail_max_capillary_number": 0.00042916326382807943
+      },
+      "phase_balance": {
+        "liquid": {
+          "initial_volume": 626.0875793489181,
+          "final_volume": 626.0875793485957,
+          "max_relative_residual": 5.149692829137262e-13,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        },
+        "gas": {
+          "initial_volume": 3469.9124206510814,
+          "final_volume": 3469.9124206514043,
+          "max_relative_residual": 9.304863638858277e-14,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        }
+      },
+      "checks": {
+        "finite": true,
+        "completed_steps": true,
+        "phase_balance": true,
+        "stationary_flow": true,
+        "laplace_pressure": false,
+        "stationary_tail": true
+      },
+      "passed": false,
+      "history": [
+        {
+          "step": 0,
+          "liquid_volume": 626.0875793489181,
+          "gas_volume": 3469.9124206510814,
+          "phi_min": 2.6700863742235012e-14,
+          "phi_max": 0.9999991684719723,
+          "max_speed": 0.0007495619280777044,
+          "finite": true,
+          "radius_isocontour": 13.968677826861914,
+          "pressure_jump": 6.660826109422535e-10,
+          "pressure_reference": 0.0014317747354398705,
+          "relative_error": 0.9999995347853301
+        },
+        {
+          "step": 250,
+          "liquid_volume": 626.0875793489047,
+          "gas_volume": 3469.912420651095,
+          "phi_min": -9.27804687001315e-09,
+          "phi_max": 1.0011027862722255,
+          "max_speed": 0.0007678617754386354,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0019359818354409784,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.3477365068215521
+        },
+        {
+          "step": 500,
+          "liquid_volume": 626.0875793488913,
+          "gas_volume": 3469.9124206511087,
+          "phi_min": -1.0436785848930791e-08,
+          "phi_max": 1.0001265828308885,
+          "max_speed": 0.0006479378630158852,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0016777532231202399,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.1679702912716754
+        },
+        {
+          "step": 750,
+          "liquid_volume": 626.0875793488779,
+          "gas_volume": 3469.9124206511224,
+          "phi_min": -6.947286181568078e-09,
+          "phi_max": 0.9991694143083832,
+          "max_speed": 0.00016439998732752683,
+          "finite": true,
+          "radius_isocontour": 13.968677826861914,
+          "pressure_jump": 0.0008170383780412276,
+          "pressure_reference": 0.0014317747354398705,
+          "relative_error": 0.42935270624801414
+        },
+        {
+          "step": 1000,
+          "liquid_volume": 626.0875793488644,
+          "gas_volume": 3469.912420651135,
+          "phi_min": -6.119137023622918e-09,
+          "phi_max": 1.000410446509964,
+          "max_speed": 0.0002982705101073752,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0015600381438063225,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.08602277147037296
+        },
+        {
+          "step": 1250,
+          "liquid_volume": 626.0875793488509,
+          "gas_volume": 3469.912420651149,
+          "phi_min": -5.096837583884436e-09,
+          "phi_max": 0.9998996150646289,
+          "max_speed": 0.0003066995782797457,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.001435319716603392,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.000800138919418103
+        },
+        {
+          "step": 1500,
+          "liquid_volume": 626.0875793488376,
+          "gas_volume": 3469.9124206511624,
+          "phi_min": -4.876552721173217e-09,
+          "phi_max": 0.9996295860616718,
+          "max_speed": 8.789493754984548e-05,
+          "finite": true,
+          "radius_isocontour": 13.968677826861914,
+          "pressure_jump": 0.0011328894193385324,
+          "pressure_reference": 0.0014317747354398705,
+          "relative_error": 0.2087516343899687
+        },
+        {
+          "step": 1750,
+          "liquid_volume": 626.087579348824,
+          "gas_volume": 3469.912420651176,
+          "phi_min": -4.9449739857475024e-09,
+          "phi_max": 1.0001723158969291,
+          "max_speed": 0.0001381441775828176,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.001445051475673212,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.0059746389911403686
+        },
+        {
+          "step": 2000,
+          "liquid_volume": 626.0875793488104,
+          "gas_volume": 3469.9124206511897,
+          "phi_min": -4.784292279966839e-09,
+          "phi_max": 0.9999113191314203,
+          "max_speed": 0.00012738163171006043,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0013695428530094145,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.04659079601493388
+        },
+        {
+          "step": 2250,
+          "liquid_volume": 626.087579348797,
+          "gas_volume": 3469.912420651203,
+          "phi_min": -4.766318761611233e-09,
+          "phi_max": 0.9998030876567242,
+          "max_speed": 8.888366199726253e-05,
+          "finite": true,
+          "radius_isocontour": 13.945871807036522,
+          "pressure_jump": 0.0012484366013570357,
+          "pressure_reference": 0.0014341161511257268,
+          "relative_error": 0.12947315991312114
+        },
+        {
+          "step": 2500,
+          "liquid_volume": 626.0875793487837,
+          "gas_volume": 3469.9124206512165,
+          "phi_min": -4.8456262432875145e-09,
+          "phi_max": 1.0000381115539425,
+          "max_speed": 8.754594702799071e-05,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0013860716078990774,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.03508427980217721
+        },
+        {
+          "step": 2750,
+          "liquid_volume": 626.0875793487701,
+          "gas_volume": 3469.9124206512297,
+          "phi_min": -4.803609236096962e-09,
+          "phi_max": 0.9999213532087691,
+          "max_speed": 8.679448775090025e-05,
+          "finite": true,
+          "radius_isocontour": 13.923028430838189,
+          "pressure_jump": 0.0013498241467189108,
+          "pressure_reference": 0.0014364690914299863,
+          "relative_error": 0.060318001430035406
+        },
+        {
+          "step": 3000,
+          "liquid_volume": 626.0875793487567,
+          "gas_volume": 3469.9124206512433,
+          "phi_min": -4.818468526118249e-09,
+          "phi_max": 0.9998756439688326,
+          "max_speed": 8.673788091862103e-05,
+          "finite": true,
+          "radius_isocontour": 13.945871807036522,
+          "pressure_jump": 0.001299181671007595,
+          "pressure_reference": 0.0014341161511257268,
+          "relative_error": 0.09408894810382928
+        },
+        {
+          "step": 3250,
+          "liquid_volume": 626.0875793487434,
+          "gas_volume": 3469.9124206512565,
+          "phi_min": -4.86141603334257e-09,
+          "phi_max": 0.9999759638104003,
+          "max_speed": 8.471123125420429e-05,
+          "finite": true,
+          "radius_isocontour": 13.945871807036522,
+          "pressure_jump": 0.0013580436708754105,
+          "pressure_reference": 0.0014341161511257268,
+          "relative_error": 0.05304485288071137
+        },
+        {
+          "step": 3500,
+          "liquid_volume": 626.0875793487298,
+          "gas_volume": 3469.9124206512697,
+          "phi_min": -4.84985737223676e-09,
+          "phi_max": 0.9999253774011532,
+          "max_speed": 8.53257601908707e-05,
+          "finite": true,
+          "radius_isocontour": 13.945871807036522,
+          "pressure_jump": 0.001341920869928936,
+          "pressure_reference": 0.0014341161511257268,
+          "relative_error": 0.06428717863920641
+        },
+        {
+          "step": 3750,
+          "liquid_volume": 626.0875793487163,
+          "gas_volume": 3469.9124206512834,
+          "phi_min": -4.862042031469545e-09,
+          "phi_max": 0.9999074855038923,
+          "max_speed": 8.569964422958028e-05,
+          "finite": true,
+          "radius_isocontour": 13.945871807036522,
+          "pressure_jump": 0.0013211862816036365,
+          "pressure_reference": 0.0014341161511257268,
+          "relative_error": 0.0787452741770216
+        },
+        {
+          "step": 4000,
+          "liquid_volume": 626.0875793487031,
+          "gas_volume": 3469.912420651297,
+          "phi_min": -4.8830343204840525e-09,
+          "phi_max": 0.9999495421736414,
+          "max_speed": 8.444631619088452e-05,
+          "finite": true,
+          "radius_isocontour": 13.945871807036522,
+          "pressure_jump": 0.0013458913979782737,
+          "pressure_reference": 0.0014341161511257268,
+          "relative_error": 0.06151855488009117
+        },
+        {
+          "step": 4250,
+          "liquid_volume": 626.0875793486896,
+          "gas_volume": 3469.9124206513106,
+          "phi_min": -4.8810281237535714e-09,
+          "phi_max": 0.9999274484554299,
+          "max_speed": 8.532041406729799e-05,
+          "finite": true,
+          "radius_isocontour": 13.945871807036522,
+          "pressure_jump": 0.0013387542724169529,
+          "pressure_reference": 0.0014341161511257268,
+          "relative_error": 0.06649522678753628
+        },
+        {
+          "step": 4500,
+          "liquid_volume": 626.0875793486762,
+          "gas_volume": 3469.912420651324,
+          "phi_min": -4.8891401734292175e-09,
+          "phi_max": 0.9999207044131417,
+          "max_speed": 8.545145394751148e-05,
+          "finite": true,
+          "radius_isocontour": 13.945871807036522,
+          "pressure_jump": 0.001330370591199389,
+          "pressure_reference": 0.0014341161511257268,
+          "relative_error": 0.0723411139640967
+        },
+        {
+          "step": 4750,
+          "liquid_volume": 626.0875793486626,
+          "gas_volume": 3469.9124206513375,
+          "phi_min": -4.899643583184973e-09,
+          "phi_max": 0.9999382704169427,
+          "max_speed": 8.490781895374016e-05,
+          "finite": true,
+          "radius_isocontour": 13.945871807036522,
+          "pressure_jump": 0.001340699412619776,
+          "pressure_reference": 0.0014341161511257268,
+          "relative_error": 0.06513889299177211
+        },
+        {
+          "step": 5000,
+          "liquid_volume": 626.0875793486492,
+          "gas_volume": 3469.9124206513507,
+          "phi_min": -4.900674612776547e-09,
+          "phi_max": 0.9999286493575648,
+          "max_speed": 8.558996748561053e-05,
+          "finite": true,
+          "radius_isocontour": 13.945871807036522,
+          "pressure_jump": 0.0013375747027813151,
+          "pressure_reference": 0.0014341161511257268,
+          "relative_error": 0.06731773313384015
+        },
+        {
+          "step": 5250,
+          "liquid_volume": 626.0875793486359,
+          "gas_volume": 3469.9124206513643,
+          "phi_min": -4.906027820794598e-09,
+          "phi_max": 0.9999261228240148,
+          "max_speed": 8.552736936768082e-05,
+          "finite": true,
+          "radius_isocontour": 13.945871807036522,
+          "pressure_jump": 0.001334164390966416,
+          "pressure_reference": 0.0014341161511257268,
+          "relative_error": 0.06969572170347038
+        },
+        {
+          "step": 5500,
+          "liquid_volume": 626.0875793486226,
+          "gas_volume": 3469.912420651377,
+          "phi_min": -4.91201392839877e-09,
+          "phi_max": 0.9999334246613456,
+          "max_speed": 8.53982802205715e-05,
+          "finite": true,
+          "radius_isocontour": 13.945871807036522,
+          "pressure_jump": 0.0013384783826372523,
+          "pressure_reference": 0.0014341161511257268,
+          "relative_error": 0.06668760296256504
+        },
+        {
+          "step": 5750,
+          "liquid_volume": 626.0875793486093,
+          "gas_volume": 3469.9124206513907,
+          "phi_min": -4.914231609010899e-09,
+          "phi_max": 0.9999292809198046,
+          "max_speed": 8.583265276561588e-05,
+          "finite": true,
+          "radius_isocontour": 13.945871807036522,
+          "pressure_jump": 0.0013371416496308457,
+          "pressure_reference": 0.0014341161511257268,
+          "relative_error": 0.06761969831994419
+        },
+        {
+          "step": 6000,
+          "liquid_volume": 626.0875793485957,
+          "gas_volume": 3469.9124206514043,
+          "phi_min": -4.918213260898658e-09,
+          "phi_max": 0.9999283231142937,
+          "max_speed": 8.575962970031479e-05,
+          "finite": true,
+          "radius_isocontour": 13.945871807036522,
+          "pressure_jump": 0.0013357330929868252,
+          "pressure_reference": 0.0014341161511257268,
+          "relative_error": 0.06860187583946709
+        }
+      ]
+    },
+    {
+      "case": "laplace",
+      "inclusion": "droplet",
+      "scale": 1.5,
+      "inputs": {
+        "rho_l": 1.0,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "sigma": 0.013333333333333334,
+        "width": 6.0,
+        "mobility": 0.05,
+        "p0": 0.01,
+        "shape": [
+          96,
+          96
+        ],
+        "steps": 13500,
+        "radius": 21.0
+      },
+      "measurement": {
+        "radius_isocontour": 20.890257393291662,
+        "pressure_jump": 0.0006179501416438624,
+        "pressure_reference": 0.0006382560579466566,
+        "relative_error": 0.031814686362900746,
+        "tail_max_capillary_number": 4.6836131001684764e-05
+      },
+      "phase_balance": {
+        "liquid": {
+          "initial_volume": 1408.6970540465497,
+          "final_volume": 1408.6970540449117,
+          "max_relative_residual": 1.1627765907423534e-12,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        },
+        "gas": {
+          "initial_volume": 7807.30294595345,
+          "final_volume": 7807.302945955088,
+          "max_relative_residual": 2.098035607471879e-13,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        }
+      },
+      "checks": {
+        "finite": true,
+        "completed_steps": true,
+        "phase_balance": true,
+        "stationary_flow": true,
+        "laplace_pressure": false,
+        "stationary_tail": true
+      },
+      "passed": false,
+      "history": [
+        {
+          "step": 0,
+          "liquid_volume": 1408.6970540465497,
+          "gas_volume": 7807.30294595345,
+          "phi_min": 2.6700863742235012e-14,
+          "phi_max": 0.9999991684719723,
+          "max_speed": 0.00018404388514514162,
+          "finite": true,
+          "radius_isocontour": 20.90548908134762,
+          "pressure_jump": 5.322700440124617e-11,
+          "pressure_reference": 0.0006377910261487091,
+          "relative_error": 0.9999999165447581
+        },
+        {
+          "step": 562,
+          "liquid_volume": 1408.6970540464818,
+          "gas_volume": 7807.302945953519,
+          "phi_min": 6.165500537800333e-13,
+          "phi_max": 0.9994143412837019,
+          "max_speed": 0.0001181881805719343,
+          "finite": true,
+          "radius_isocontour": 20.90548908134762,
+          "pressure_jump": 0.0002952967364238685,
+          "pressure_reference": 0.0006377910261487091,
+          "relative_error": 0.5370007975699923
+        },
+        {
+          "step": 1124,
+          "liquid_volume": 1408.6970540464135,
+          "gas_volume": 7807.3029459535865,
+          "phi_min": 7.528550732334083e-13,
+          "phi_max": 0.9994357819428475,
+          "max_speed": 0.00012915244704324178,
+          "finite": true,
+          "radius_isocontour": 20.90548908134762,
+          "pressure_jump": 0.0003043941144522354,
+          "pressure_reference": 0.0006377910261487091,
+          "relative_error": 0.5227369122919236
+        },
+        {
+          "step": 1686,
+          "liquid_volume": 1408.6970540463449,
+          "gas_volume": 7807.302945953656,
+          "phi_min": 7.732537625313606e-13,
+          "phi_max": 0.999500844103717,
+          "max_speed": 0.00012875943268514416,
+          "finite": true,
+          "radius_isocontour": 20.90548908134762,
+          "pressure_jump": 0.00040237311880043404,
+          "pressure_reference": 0.0006377910261487091,
+          "relative_error": 0.3691144868717303
+        },
+        {
+          "step": 2248,
+          "liquid_volume": 1408.6970540462767,
+          "gas_volume": 7807.302945953723,
+          "phi_min": 7.786197682892088e-13,
+          "phi_max": 0.9996548502895836,
+          "max_speed": 9.835214306417014e-05,
+          "finite": true,
+          "radius_isocontour": 20.90548908134762,
+          "pressure_jump": 0.0004899838410230718,
+          "pressure_reference": 0.0006377910261487091,
+          "relative_error": 0.23174861210915543
+        },
+        {
+          "step": 2810,
+          "liquid_volume": 1408.6970540462085,
+          "gas_volume": 7807.302945953792,
+          "phi_min": 7.791212475503254e-13,
+          "phi_max": 0.9996980436219836,
+          "max_speed": 9.39214665300493e-05,
+          "finite": true,
+          "radius_isocontour": 20.90548908134762,
+          "pressure_jump": 0.0005186038799312939,
+          "pressure_reference": 0.0006377910261487091,
+          "relative_error": 0.18687491879138673
+        },
+        {
+          "step": 3372,
+          "liquid_volume": 1408.6970540461402,
+          "gas_volume": 7807.30294595386,
+          "phi_min": 7.792789427818715e-13,
+          "phi_max": 0.9997845751701449,
+          "max_speed": 9.043674816650932e-05,
+          "finite": true,
+          "radius_isocontour": 20.90548908134762,
+          "pressure_jump": 0.0005660292172067535,
+          "pressure_reference": 0.0006377910261487091,
+          "relative_error": 0.11251617849703566
+        },
+        {
+          "step": 3934,
+          "liquid_volume": 1408.697054046072,
+          "gas_volume": 7807.3029459539275,
+          "phi_min": 7.793199173586437e-13,
+          "phi_max": 0.9998314563385595,
+          "max_speed": 6.661707597702906e-05,
+          "finite": true,
+          "radius_isocontour": 20.90548908134762,
+          "pressure_jump": 0.000586989341911457,
+          "pressure_reference": 0.0006377910261487091,
+          "relative_error": 0.07965255413519579
+        },
+        {
+          "step": 4496,
+          "liquid_volume": 1408.697054046004,
+          "gas_volume": 7807.302945953996,
+          "phi_min": 7.793016785920866e-13,
+          "phi_max": 0.9998598249488383,
+          "max_speed": 5.881031449287707e-05,
+          "finite": true,
+          "radius_isocontour": 20.90548908134762,
+          "pressure_jump": 0.0006040277101961276,
+          "pressure_reference": 0.0006377910261487091,
+          "relative_error": 0.052937897474758744
+        },
+        {
+          "step": 5058,
+          "liquid_volume": 1408.6970540459358,
+          "gas_volume": 7807.302945954064,
+          "phi_min": 7.79337514729006e-13,
+          "phi_max": 0.9998869529955554,
+          "max_speed": 4.3066162306959435e-05,
+          "finite": true,
+          "radius_isocontour": 20.890257393291662,
+          "pressure_jump": 0.0006147056314786906,
+          "pressure_reference": 0.0006382560579466566,
+          "relative_error": 0.036898085297819794
+        },
+        {
+          "step": 5620,
+          "liquid_volume": 1408.6970540458676,
+          "gas_volume": 7807.302945954132,
+          "phi_min": 7.793040226216463e-13,
+          "phi_max": 0.9999019936155347,
+          "max_speed": 3.3364420940347873e-05,
+          "finite": true,
+          "radius_isocontour": 20.890257393291662,
+          "pressure_jump": 0.0006212379369997939,
+          "pressure_reference": 0.0006382560579466566,
+          "relative_error": 0.02666346951975973
+        },
+        {
+          "step": 6182,
+          "liquid_volume": 1408.6970540457996,
+          "gas_volume": 7807.3029459542,
+          "phi_min": 7.793331133279549e-13,
+          "phi_max": 0.9999110770910709,
+          "max_speed": 2.4756672695822394e-05,
+          "finite": true,
+          "radius_isocontour": 20.890257393291662,
+          "pressure_jump": 0.0006234518977430263,
+          "pressure_reference": 0.0006382560579466566,
+          "relative_error": 0.02319470378590216
+        },
+        {
+          "step": 6744,
+          "liquid_volume": 1408.6970540457316,
+          "gas_volume": 7807.302945954269,
+          "phi_min": 7.793088871590719e-13,
+          "phi_max": 0.9999186538632405,
+          "max_speed": 1.7472651524679064e-05,
+          "finite": true,
+          "radius_isocontour": 20.890257393291662,
+          "pressure_jump": 0.000625912856014408,
+          "pressure_reference": 0.0006382560579466566,
+          "relative_error": 0.019338949906653635
+        },
+        {
+          "step": 7306,
+          "liquid_volume": 1408.6970540456632,
+          "gas_volume": 7807.302945954337,
+          "phi_min": 7.79326292728044e-13,
+          "phi_max": 0.9999168496993556,
+          "max_speed": 1.2681519103004776e-05,
+          "finite": true,
+          "radius_isocontour": 20.890257393291662,
+          "pressure_jump": 0.0006248179814070404,
+          "pressure_reference": 0.0006382560579466566,
+          "relative_error": 0.0210543658337502
+        },
+        {
+          "step": 7868,
+          "liquid_volume": 1408.697054045595,
+          "gas_volume": 7807.302945954405,
+          "phi_min": 7.793128070020417e-13,
+          "phi_max": 0.9999198109335143,
+          "max_speed": 8.365527925761968e-06,
+          "finite": true,
+          "radius_isocontour": 20.890257393291662,
+          "pressure_jump": 0.000625011323761155,
+          "pressure_reference": 0.0006382560579466566,
+          "relative_error": 0.020751442968064304
+        },
+        {
+          "step": 8430,
+          "liquid_volume": 1408.6970540455268,
+          "gas_volume": 7807.302945954474,
+          "phi_min": 7.793198024093091e-13,
+          "phi_max": 0.9999193595233836,
+          "max_speed": 6.414202168968694e-06,
+          "finite": true,
+          "radius_isocontour": 20.890257393291662,
+          "pressure_jump": 0.0006234799419079385,
+          "pressure_reference": 0.0006382560579466566,
+          "relative_error": 0.02315076504914748
+        },
+        {
+          "step": 8992,
+          "liquid_volume": 1408.6970540454586,
+          "gas_volume": 7807.302945954541,
+          "phi_min": 7.793143696633601e-13,
+          "phi_max": 0.9999198081258033,
+          "max_speed": 6.206602197044924e-06,
+          "finite": true,
+          "radius_isocontour": 20.890257393291662,
+          "pressure_jump": 0.0006226723759266001,
+          "pressure_reference": 0.0006382560579466566,
+          "relative_error": 0.024416034640064477
+        },
+        {
+          "step": 9554,
+          "liquid_volume": 1408.6970540453904,
+          "gas_volume": 7807.302945954609,
+          "phi_min": 7.793146382284974e-13,
+          "phi_max": 0.999918975266221,
+          "max_speed": 5.7317592066193195e-06,
+          "finite": true,
+          "radius_isocontour": 20.890257393291662,
+          "pressure_jump": 0.0006215183333342089,
+          "pressure_reference": 0.0006382560579466566,
+          "relative_error": 0.026224153149904894
+        },
+        {
+          "step": 10116,
+          "liquid_volume": 1408.6970540453224,
+          "gas_volume": 7807.302945954677,
+          "phi_min": 7.793137181598073e-13,
+          "phi_max": 0.9999185349270855,
+          "max_speed": 6.057578121700656e-06,
+          "finite": true,
+          "radius_isocontour": 20.890257393291662,
+          "pressure_jump": 0.0006205484521643982,
+          "pressure_reference": 0.0006382560579466566,
+          "relative_error": 0.027743733195773834
+        },
+        {
+          "step": 10678,
+          "liquid_volume": 1408.6970540452542,
+          "gas_volume": 7807.302945954746,
+          "phi_min": 7.793105499927829e-13,
+          "phi_max": 0.9999180226630389,
+          "max_speed": 5.874532205880611e-06,
+          "finite": true,
+          "radius_isocontour": 20.890257393291662,
+          "pressure_jump": 0.0006198342251583257,
+          "pressure_reference": 0.0006382560579466566,
+          "relative_error": 0.02886276214533101
+        },
+        {
+          "step": 11240,
+          "liquid_volume": 1408.6970540451862,
+          "gas_volume": 7807.302945954814,
+          "phi_min": 7.793111290713965e-13,
+          "phi_max": 0.9999177201512338,
+          "max_speed": 6.083079210400612e-06,
+          "finite": true,
+          "radius_isocontour": 20.890257393291662,
+          "pressure_jump": 0.0006190562438999139,
+          "pressure_reference": 0.0006382560579466566,
+          "relative_error": 0.030081679300484332
+        },
+        {
+          "step": 11802,
+          "liquid_volume": 1408.6970540451177,
+          "gas_volume": 7807.302945954882,
+          "phi_min": 7.793069558822899e-13,
+          "phi_max": 0.9999179483686331,
+          "max_speed": 6.013714843049534e-06,
+          "finite": true,
+          "radius_isocontour": 20.890257393291662,
+          "pressure_jump": 0.0006186699432986151,
+          "pressure_reference": 0.0006382560579466566,
+          "relative_error": 0.03068692322490807
+        },
+        {
+          "step": 12364,
+          "liquid_volume": 1408.6970540450495,
+          "gas_volume": 7807.302945954951,
+          "phi_min": 7.793072520618929e-13,
+          "phi_max": 0.9999204430315108,
+          "max_speed": 6.098206321316433e-06,
+          "finite": true,
+          "radius_isocontour": 20.890257393291662,
+          "pressure_jump": 0.0006181551357483453,
+          "pressure_reference": 0.0006382560579466566,
+          "relative_error": 0.031493507892394024
+        },
+        {
+          "step": 12926,
+          "liquid_volume": 1408.697054044981,
+          "gas_volume": 7807.302945955019,
+          "phi_min": 7.793033070945307e-13,
+          "phi_max": 0.9999209086739622,
+          "max_speed": 6.130925543312315e-06,
+          "finite": true,
+          "radius_isocontour": 20.890257393291662,
+          "pressure_jump": 0.0006179721654706316,
+          "pressure_reference": 0.0006382560579466566,
+          "relative_error": 0.03178018010715111
+        },
+        {
+          "step": 13488,
+          "liquid_volume": 1408.6970540449136,
+          "gas_volume": 7807.302945955085,
+          "phi_min": 7.79302857699421e-13,
+          "phi_max": 0.9999176373231412,
+          "max_speed": 6.243987324952579e-06,
+          "finite": true,
+          "radius_isocontour": 20.890257393291662,
+          "pressure_jump": 0.0006176782223769831,
+          "pressure_reference": 0.0006382560579466566,
+          "relative_error": 0.032240721123548366
+        },
+        {
+          "step": 13500,
+          "liquid_volume": 1408.6970540449117,
+          "gas_volume": 7807.302945955088,
+          "phi_min": 7.793027624168226e-13,
+          "phi_max": 0.999917844498094,
+          "max_speed": 6.244817466891302e-06,
+          "finite": true,
+          "radius_isocontour": 20.890257393291662,
+          "pressure_jump": 0.0006179501416438624,
+          "pressure_reference": 0.0006382560579466566,
+          "relative_error": 0.031814686362900746
+        }
+      ]
+    },
+    {
+      "case": "laplace",
+      "inclusion": "droplet",
+      "scale": 2.0,
+      "inputs": {
+        "rho_l": 1.0,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "sigma": 0.01,
+        "width": 8.0,
+        "mobility": 0.05,
+        "p0": 0.01,
+        "shape": [
+          128,
+          128
+        ],
+        "steps": 24000,
+        "radius": 28.0
+      },
+      "measurement": {
+        "radius_isocontour": 27.931658222104733,
+        "pressure_jump": 0.0003521457896691043,
+        "pressure_reference": 0.0003580166963408616,
+        "relative_error": 0.01639841586093993,
+        "tail_max_capillary_number": 1.4026525207386795e-05
+      },
+      "phase_balance": {
+        "liquid": {
+          "initial_volume": 2504.350318231429,
+          "final_volume": 2504.3503182262493,
+          "max_relative_residual": 2.068229947260189e-12,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        },
+        "gas": {
+          "initial_volume": 13879.649681768571,
+          "final_volume": 13879.64968177375,
+          "max_relative_residual": 3.7311192649893873e-13,
+          "boundary_flux": 0.0,
+          "source": 0.0,
+          "normalization": "initial volume of this phase"
+        }
+      },
+      "checks": {
+        "finite": true,
+        "completed_steps": true,
+        "phase_balance": true,
+        "stationary_flow": true,
+        "laplace_pressure": true,
+        "stationary_tail": true
+      },
+      "passed": true,
+      "history": [
+        {
+          "step": 0,
+          "liquid_volume": 2504.350318231429,
+          "gas_volume": 13879.649681768571,
+          "phi_min": 2.6700863742235012e-14,
+          "phi_max": 0.9999991684719723,
+          "max_speed": 7.171093798822107e-05,
+          "finite": true,
+          "radius_isocontour": 27.943051923668584,
+          "pressure_jump": 9.743459511435404e-12,
+          "pressure_reference": 0.0003578707160304744,
+          "relative_error": 0.9999999727738005
+        },
+        {
+          "step": 1000,
+          "liquid_volume": 2504.3503182312124,
+          "gas_volume": 13879.649681768788,
+          "phi_min": 9.718338097593189e-13,
+          "phi_max": 1.000229201647026,
+          "max_speed": 0.0001732892547607546,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0005538112259479734,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.5462553347943824
+        },
+        {
+          "step": 2000,
+          "liquid_volume": 2504.350318230997,
+          "gas_volume": 13879.649681769002,
+          "phi_min": 1.1508696224624497e-12,
+          "phi_max": 1.0000001813712378,
+          "max_speed": 0.00017583883656041214,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0003422872311830572,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.0443251554844416
+        },
+        {
+          "step": 3000,
+          "liquid_volume": 2504.3503182307813,
+          "gas_volume": 13879.649681769219,
+          "phi_min": 1.198640713696178e-12,
+          "phi_max": 0.9997571685667085,
+          "max_speed": 8.429342552077945e-05,
+          "finite": true,
+          "radius_isocontour": 27.943051923668584,
+          "pressure_jump": 0.00026798873546555503,
+          "pressure_reference": 0.0003578707160304744,
+          "relative_error": 0.25115768499277114
+        },
+        {
+          "step": 4000,
+          "liquid_volume": 2504.350318230566,
+          "gas_volume": 13879.649681769435,
+          "phi_min": 1.2058945327365086e-12,
+          "phi_max": 1.0000680625101532,
+          "max_speed": 1.8787648117239816e-05,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0004371355142594093,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.22049371569653875
+        },
+        {
+          "step": 5000,
+          "liquid_volume": 2504.3503182303493,
+          "gas_volume": 13879.64968176965,
+          "phi_min": 1.2066368675607798e-12,
+          "phi_max": 0.9999012425019858,
+          "max_speed": 6.427289512705505e-05,
+          "finite": true,
+          "radius_isocontour": 27.943051923668584,
+          "pressure_jump": 0.0003144930988683639,
+          "pressure_reference": 0.0003578707160304744,
+          "relative_error": 0.12121030086858697
+        },
+        {
+          "step": 6000,
+          "liquid_volume": 2504.350318230134,
+          "gas_volume": 13879.649681769866,
+          "phi_min": 1.2068977749776962e-12,
+          "phi_max": 0.9998904916819321,
+          "max_speed": 5.9588606954464525e-05,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0003429614315952085,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.04244277041320177
+        },
+        {
+          "step": 7000,
+          "liquid_volume": 2504.3503182299182,
+          "gas_volume": 13879.649681770083,
+          "phi_min": 1.2070402670028613e-12,
+          "phi_max": 1.0000017896052835,
+          "max_speed": 2.68597138613518e-05,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.000385788886821746,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.07713259754064739
+        },
+        {
+          "step": 8000,
+          "liquid_volume": 2504.3503182297027,
+          "gas_volume": 13879.649681770297,
+          "phi_min": 1.2070407099810554e-12,
+          "phi_max": 0.9998828441651114,
+          "max_speed": 9.143509654094779e-06,
+          "finite": true,
+          "radius_isocontour": 27.943051923668584,
+          "pressure_jump": 0.00032107098363404717,
+          "pressure_reference": 0.0003578707160304744,
+          "relative_error": 0.10282968331304743
+        },
+        {
+          "step": 9000,
+          "liquid_volume": 2504.3503182294867,
+          "gas_volume": 13879.649681770514,
+          "phi_min": 1.2070308706150379e-12,
+          "phi_max": 0.9999494164507895,
+          "max_speed": 1.9825359666043653e-05,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00036701968228125895,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.024728490706414474
+        },
+        {
+          "step": 10000,
+          "liquid_volume": 2504.3503182292707,
+          "gas_volume": 13879.64968177073,
+          "phi_min": 1.2070559250739704e-12,
+          "phi_max": 0.9999481280267414,
+          "max_speed": 1.8082924653375996e-05,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0003551367822526765,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.008448874975497511
+        },
+        {
+          "step": 11000,
+          "liquid_volume": 2504.350318229055,
+          "gas_volume": 13879.649681770945,
+          "phi_min": 1.2070625991313507e-12,
+          "phi_max": 0.9999149759118686,
+          "max_speed": 7.498759896749144e-06,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0003413414600908146,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.0469657729518308
+        },
+        {
+          "step": 12000,
+          "liquid_volume": 2504.350318228839,
+          "gas_volume": 13879.64968177116,
+          "phi_min": 1.2070451725998355e-12,
+          "phi_max": 0.9999521473441054,
+          "max_speed": 3.5638142706641907e-06,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00036223646885533145,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.011373634519380005
+        },
+        {
+          "step": 13000,
+          "liquid_volume": 2504.350318228623,
+          "gas_volume": 13879.649681771378,
+          "phi_min": 1.2070452214852412e-12,
+          "phi_max": 0.9999348206736155,
+          "max_speed": 6.8418632594492e-06,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0003486307561287646,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.02661386898621032
+        },
+        {
+          "step": 14000,
+          "liquid_volume": 2504.3503182284076,
+          "gas_volume": 13879.649681771594,
+          "phi_min": 1.2070529105450607e-12,
+          "phi_max": 0.9999335762424476,
+          "max_speed": 5.992708581724974e-06,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0003510265185245852,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.01992483811816248
+        },
+        {
+          "step": 15000,
+          "liquid_volume": 2504.350318228192,
+          "gas_volume": 13879.649681771807,
+          "phi_min": 1.2070488352106766e-12,
+          "phi_max": 0.999945867804302,
+          "max_speed": 2.6809300249002115e-06,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00035594643095871424,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.006188314747818335
+        },
+        {
+          "step": 16000,
+          "liquid_volume": 2504.3503182279765,
+          "gas_volume": 13879.649681772024,
+          "phi_min": 1.207042269246087e-12,
+          "phi_max": 0.9999352025676919,
+          "max_speed": 1.4060231032323441e-06,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0003495094096308809,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.024160645574645256
+        },
+        {
+          "step": 17000,
+          "liquid_volume": 2504.3503182277605,
+          "gas_volume": 13879.64968177224,
+          "phi_min": 1.2070440446092886e-12,
+          "phi_max": 0.9999407121554672,
+          "max_speed": 2.4810477625825637e-06,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00035365541000657863,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.012584904783171313
+        },
+        {
+          "step": 18000,
+          "liquid_volume": 2504.3503182275444,
+          "gas_volume": 13879.649681772456,
+          "phi_min": 1.2070453729341212e-12,
+          "phi_max": 0.9999416693355192,
+          "max_speed": 2.0801470342105452e-06,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00035281992186135536,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.014917609396548515
+        },
+        {
+          "step": 19000,
+          "liquid_volume": 2504.350318227329,
+          "gas_volume": 13879.649681772671,
+          "phi_min": 1.2070412581757237e-12,
+          "phi_max": 0.9999383180239442,
+          "max_speed": 1.4557256453356773e-06,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00035129298904860475,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.019180845490303744
+        },
+        {
+          "step": 20000,
+          "liquid_volume": 2504.350318227113,
+          "gas_volume": 13879.649681772888,
+          "phi_min": 1.2070391911130336e-12,
+          "phi_max": 0.9999420661241174,
+          "max_speed": 1.3086343903757462e-06,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.0003534585007227871,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.01313468062061851
+        },
+        {
+          "step": 21000,
+          "liquid_volume": 2504.350318226897,
+          "gas_volume": 13879.649681773102,
+          "phi_min": 1.207040038132559e-12,
+          "phi_max": 0.99994055755493,
+          "max_speed": 1.3014731922753487e-06,
+          "finite": true,
+          "radius_isocontour": 27.920259870998752,
+          "pressure_jump": 0.00035206029299223937,
+          "pressure_reference": 0.00035816285543914907,
+          "relative_error": 0.017038512939671735
+        },
+        {
+          "step": 22000,
+          "liquid_volume": 2504.350318226682,
+          "gas_volume": 13879.64968177332,
+          "phi_min": 1.2070386710354937e-12,
+          "phi_max": 0.9999404176540224,
+          "max_speed": 1.4026525207386795e-06,
+          "finite": true,
+          "radius_isocontour": 27.92595962810029,
+          "pressure_jump": 0.0003522459979736249,
+          "pressure_reference": 0.00035808975351871435,
+          "relative_error": 0.01631924814286545
+        },
+        {
+          "step": 23000,
+          "liquid_volume": 2504.3503182264653,
+          "gas_volume": 13879.649681773535,
+          "phi_min": 1.2070362145394783e-12,
+          "phi_max": 0.9999418407187333,
+          "max_speed": 1.296778794911074e-06,
+          "finite": true,
+          "radius_isocontour": 27.931658222104733,
+          "pressure_jump": 0.00035284879941091356,
+          "pressure_reference": 0.0003580166963408616,
+          "relative_error": 0.014434793077437336
+        },
+        {
+          "step": 24000,
+          "liquid_volume": 2504.3503182262493,
+          "gas_volume": 13879.64968177375,
+          "phi_min": 1.2070354008043472e-12,
+          "phi_max": 0.9999407966335517,
+          "max_speed": 1.2760359073739876e-06,
+          "finite": true,
+          "radius_isocontour": 27.931658222104733,
+          "pressure_jump": 0.0003521457896691043,
+          "pressure_reference": 0.0003580166963408616,
+          "relative_error": 0.01639841586093993
+        }
+      ]
+    }
+  ],
+  "acceptance": {
+    "selected_cases_passed": false,
+    "selected_case_count": 15,
+    "full_configured_suite": true,
+    "sources_unchanged_during_run": true,
+    "finest_resolution_passed": false,
+    "soil_experiment_validated": false,
+    "compressible_air_validated": false,
+    "washburn_speed_validated": false
+  }
+}

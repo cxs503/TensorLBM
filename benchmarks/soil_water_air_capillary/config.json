@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "units": "lattice",
+  "common": {
+    "rho_l": 1.0,
+    "rho_g": 0.1,
+    "mu_l": 0.1,
+    "mu_g": 0.01,
+    "sigma": 0.02,
+    "width": 4.0,
+    "mobility": 0.05,
+    "p0": 0.01
+  },
+  "contact": {
+    "shape": [64, 80],
+    "radius": 14.0,
+    "initial_angle_deg": 90.0,
+    "target_angles_deg": [60.0, 90.0, 120.0],
+    "steps": 3000,
+    "sample_every": 250,
+    "resolution_scales": [1.0, 1.5, 2.0]
+  },
+  "laplace": {
+    "shape": [64, 64],
+    "radius": 14.0,
+    "steps": 6000,
+    "sample_every": 250,
+    "resolution_scales": [1.0, 1.5, 2.0],
+    "inclusions": ["droplet", "bubble"]
+  },
+  "criteria": {
+    "phase_balance_relative": 1e-8,
+    "laplace_relative_error": 0.03,
+    "contact_absolute_error_deg": 3.0,
+    "contact_tail_range_deg": 0.5,
+    "circle_fit_relative_rms": 0.01,
+    "stationary_capillary_number": 0.001,
+    "laplace_tail_range_over_reference": 0.02
+  },
+  "scope": "D2Q9 incompressible CAC/HCH method verification at density ratio 10; not compressible air, experimental soil validation, or a Washburn front-speed acceptance."
+}

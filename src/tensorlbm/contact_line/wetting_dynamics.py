@@ -42,7 +42,7 @@ References
 from __future__ import annotations
 
 import math
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from typing import Any
 
 __all__ = [
@@ -436,25 +436,42 @@ def jurin_height_planar(
 ) -> float:
     """Capillary rise between two parallel plates (planar Jurin's law).
 
-    h = gamma * cos(theta) / (rho * g * d)
+    h = 2 * gamma * cos(theta) / (rho * g * d)
 
-    where d is the plate separation (half the cylindrical case).
+    ``d`` is the **full plate separation**, not a half-gap.  The two contact
+    lines supply 2*gamma*cos(theta) of vertical force per unit depth.  Earlier
+    versions omitted this factor of two despite documenting d as the full gap;
+    this correction preserves the public signature but doubles those results.
+    This legacy helper neglects gas density; the canonical reference also
+    accepts a finite gas density.  The existing zero-gravity infinity and
+    negative-rise conventions are retained.
 
     Args:
         gamma: surface tension (N/m).
         theta: contact angle (rad).
         rho: liquid density (kg/m³).
         g: gravitational acceleration (m/s²).
-        d: plate separation (m).
+        d: full plate separation (m).
 
     Returns:
         Capillary rise height (m).
     """
-    if d <= 0:
-        raise ValueError("Plate separation must be positive")
+    from ..verification.capillary_displacement import (
+        CapillaryGeometry,
+    )
+    from ..verification.capillary_displacement import (
+        jurin_height as reference_jurin_height,
+    )
+
+    geometry = CapillaryGeometry("slit", d, units="SI")
+    # Validate all other inputs even for the legacy no-gravity special case.
+    height = reference_jurin_height(
+        geometry, gamma, math.degrees(theta), rho_liquid=rho, rho_gas=0.0,
+        gravity=1.0 if g == 0 else g,
+    )
     if g == 0:
         return float("inf")
-    return gamma * math.cos(theta) / (rho * g * d)
+    return height
 
 
 @dataclass
@@ -624,9 +641,6 @@ def evaluate_spreading(
     Returns:
         SpreadingResult with fitted exponent and error.
     """
-    theta_0 = theta_0_deg * DEG
-    theta_e = theta_e_deg * DEG
-
     alpha_fitted = alpha
     alpha_err = None
     R_final = None

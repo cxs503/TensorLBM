@@ -11,10 +11,8 @@ from __future__ import annotations
 import math
 
 import numpy as np
-import torch
 
 from .. import cac_lbm2d as cac
-
 
 # ---------------------------------------------------------------------------
 # Interface tension / Young-Laplace
@@ -119,7 +117,7 @@ def interface_contour(phi: np.ndarray, y_wall: float, level: float = 0.5) -> np.
         if not above.any():
             continue
         idx = np.where(above)[0]
-        i0, i1 = idx[0], idx[-1]
+        i1 = idx[-1]
         if i1 + 1 >= ny:
             continue
         a, b = col[i1], col[i1 + 1]
@@ -225,7 +223,6 @@ def spherical_cap_inversion(phi: np.ndarray, y_wall: float, level: float = 0.5) 
     i0 = int(math.floor(y_wall)) + 1
     if i0 + 1 >= ny:
         raise ValueError(f"wall plane y={y_wall} leaves no fluid rows (ny={ny})")
-    x_center = (nx - 1) / 2.0
 
     def _chord(row: np.ndarray) -> tuple[float, float] | None:
         xs = [
@@ -390,7 +387,13 @@ def cox_voinov_fit(ca: np.ndarray, theta_deg: np.ndarray, theta_e_deg: float) ->
     th = np.radians(np.asarray(theta_deg, dtype=float))
     y = th**3
     A = np.column_stack([ca, np.ones_like(ca)])
-    coef, *_ = np.linalg.lstsq(A, y, rcond=None)
+    if np.ptp(y) == 0.0:
+        # A constant angle contains no dynamic response.  An uncentred least
+        # squares solve can invent a positive slope of a few ulps and thereby
+        # report a spurious positive logarithmic length ratio.
+        coef = np.array([0.0, y[0]])
+    else:
+        coef, *_ = np.linalg.lstsq(A, y, rcond=None)
     pred = A @ coef
     rss = float(((pred - y) ** 2).sum())
     ss_tot = float(((y - y.mean()) ** 2).sum())

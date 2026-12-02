@@ -1,0 +1,357 @@
+{
+  "status": "diagnostic_not_domain_validated",
+  "created_utc": "2026-12-02T09:24:00.582390+00:00",
+  "base_commit": "6ffe3fd561bcc516c6b0d4655cbb09ac715748bd",
+  "torch": "2.10.0+cpu",
+  "python": "3.12.16",
+  "cpu_threads": 1,
+  "source_sha256": {
+    "src/tensorlbm/cac_lbm2d.py": "65a449dec0cfd41dd1ba9808341241735e2d8aceb949754a2a509c3fd1a5205d",
+    "src/tensorlbm/wetting/ladder.py": "1b0e27c5566593d7c2f5d51eceeded30c8693f47f5d55f9c00a5f1b5d88b7bac"
+  },
+  "base_solver_sha256": "8984d3add80623959b57c8c14369d94649f2f1da7c6a44889e4919ac37f76ff0",
+  "wall_mass_diagnostic": [
+    {
+      "label": "base_population",
+      "shape": [
+        40,
+        48
+      ],
+      "radius": 10,
+      "center": [
+        -3.5,
+        24
+      ],
+      "steps": 200,
+      "parameters": {
+        "rho_l": 1,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "sigma": 0.02,
+        "width": 4,
+        "mobility": 0.05,
+        "angle_deg": 60,
+        "axes": "wp",
+        "dtype": "float64"
+      },
+      "mass_initial": 66.76018114540824,
+      "mass_final": 22.98213727710214,
+      "mass_drift_rel": -0.6557508250757218,
+      "diagnostics": {
+        "step": 200,
+        "phi_integral_fluid": 22.98213727710214,
+        "phi_min_fluid": -0.07714846787651171,
+        "phi_max_fluid": 0.9683235000176929,
+        "rho_min_fluid": 0.03056637891113946,
+        "rho_max_fluid": 0.9714911500159236,
+        "u_max_fluid": 0.006987797935772307,
+        "grad_phi_max": 0.22938867002905425,
+        "nan_f": 0,
+        "nan_g": 0
+      },
+      "wall_seconds": 0.8544753939986549
+    },
+    {
+      "label": "base_potential",
+      "shape": [
+        40,
+        48
+      ],
+      "radius": 10,
+      "center": [
+        -3.5,
+        24
+      ],
+      "steps": 200,
+      "parameters": {
+        "rho_l": 1,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "sigma": 0.02,
+        "width": 4,
+        "mobility": 0.05,
+        "angle_deg": 60,
+        "axes": "wp",
+        "dtype": "float64"
+      },
+      "mass_initial": 66.76018114540824,
+      "mass_final": 66.83332094154693,
+      "mass_drift_rel": 0.0010955601809915238,
+      "diagnostics": {
+        "step": 200,
+        "phi_integral_fluid": 66.83332094154693,
+        "phi_min_fluid": -2.6444461225845424e-08,
+        "phi_max_fluid": 0.9910407644518326,
+        "rho_min_fluid": 0.09999997619998491,
+        "rho_max_fluid": 0.9919366880066494,
+        "u_max_fluid": 0.0006051592419393115,
+        "grad_phi_max": 0.22413169480483824,
+        "nan_f": 0,
+        "nan_g": 0
+      },
+      "wall_seconds": 0.7658894649994181
+    },
+    {
+      "label": "new_no_flux",
+      "shape": [
+        40,
+        48
+      ],
+      "radius": 10,
+      "center": [
+        -3.5,
+        24
+      ],
+      "steps": 200,
+      "parameters": {
+        "rho_l": 1,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "sigma": 0.02,
+        "width": 4,
+        "mobility": 0.05,
+        "angle_deg": 60,
+        "axes": "wp",
+        "dtype": "float64"
+      },
+      "mass_initial": 66.76018064800614,
+      "mass_final": 66.76018064800502,
+      "mass_drift_rel": -1.6816274485837353e-14,
+      "diagnostics": {
+        "step": 200,
+        "phi_integral_fluid": 66.76018064800502,
+        "phi_min_fluid": -2.787162240597511e-08,
+        "phi_max_fluid": 0.9906394232303559,
+        "rho_min_fluid": 0.09999997491553984,
+        "rho_max_fluid": 0.9915754809073203,
+        "u_max_fluid": 0.00025444822575635204,
+        "grad_phi_max": 0.2241158019221292,
+        "nan_f": 0,
+        "nan_g": 0
+      },
+      "wall_seconds": 0.6524289619992487
+    }
+  ],
+  "jurin_diagnostic": [
+    {
+      "case": "jurin",
+      "theta_input_deg": 60.0,
+      "inputs": {
+        "rho_l": 1.0,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "width": 4.0,
+        "mobility": 0.05,
+        "mu_law": "harmonic",
+        "p0": 0.01,
+        "dtype": "float64",
+        "threads": 1,
+        "shape": [
+          80,
+          64
+        ],
+        "steps": 3000,
+        "gap": 16,
+        "baffle": 2,
+        "pool": 16,
+        "gravity": 0.0002,
+        "sigma_input": 0.02,
+        "x_channel": [
+          25,
+          39
+        ],
+        "x_reservoir": [
+          4,
+          20
+        ],
+        "headspace": 8,
+        "baffle_top_exclusive": 70,
+        "immersion": 8,
+        "baffle_bottom": 8,
+        "periodic_reservoir_gap": 44,
+        "wall_contact_closure": "no_flux"
+      },
+      "gas_headspace_connected": true,
+      "reference_geometry_applicable": false,
+      "infinite_reservoir_reference_applicable": false,
+      "reference_geometry_note": "The x-periodic exterior is a second finite slit, not a flat infinite reservoir; a height-difference reference must account for both meniscus curvatures.",
+      "mass_initial_fluid": 893.9992501162403,
+      "mass_final_fluid": 893.9992501160103,
+      "mass_drift_rel": -2.5725801523986233e-13,
+      "traj": [
+        {
+          "step": 500,
+          "y_channel": 16.459454241504,
+          "y_channel_std": 0.3576161871388882,
+          "y_reservoir": 15.782491813410047,
+          "h": 0.6769624280939546,
+          "u_max": 0.0025127224702961716,
+          "phi_integral_fluid": 893.9992501162021
+        },
+        {
+          "step": 1000,
+          "y_channel": 16.963371524511167,
+          "y_channel_std": 0.38950836033755154,
+          "y_reservoir": 15.567291189022754,
+          "h": 1.3960803354884135,
+          "u_max": 0.0017272091529665675,
+          "phi_integral_fluid": 893.9992501161638
+        },
+        {
+          "step": 1500,
+          "y_channel": 17.355392683970052,
+          "y_channel_std": 0.39979183601275187,
+          "y_reservoir": 15.424340378367544,
+          "h": 1.931052305602508,
+          "u_max": 0.0013315351953441224,
+          "phi_integral_fluid": 893.9992501161255
+        },
+        {
+          "step": 2000,
+          "y_channel": 17.663153430895264,
+          "y_channel_std": 0.4054117361735395,
+          "y_reservoir": 15.31402420700469,
+          "h": 2.349129223890573,
+          "u_max": 0.0010432818234777784,
+          "phi_integral_fluid": 893.9992501160871
+        },
+        {
+          "step": 2500,
+          "y_channel": 17.902274763530908,
+          "y_channel_std": 0.41270305855843364,
+          "y_reservoir": 15.226418062146195,
+          "h": 2.6758567013847134,
+          "u_max": 0.0008501058239322416,
+          "phi_integral_fluid": 893.9992501160486
+        },
+        {
+          "step": 3000,
+          "y_channel": 18.09279551221126,
+          "y_channel_std": 0.4184135358833604,
+          "y_reservoir": 15.156571008111754,
+          "h": 2.9362245040995063,
+          "u_max": 0.0008271103168304711,
+          "phi_integral_fluid": 893.9992501160103
+        }
+      ],
+      "u_max": 0.0008271103168304711,
+      "wall_time_s": 18.571182250976562
+    },
+    {
+      "case": "jurin",
+      "theta_input_deg": 90.0,
+      "inputs": {
+        "rho_l": 1.0,
+        "rho_g": 0.1,
+        "mu_l": 0.1,
+        "mu_g": 0.01,
+        "width": 4.0,
+        "mobility": 0.05,
+        "mu_law": "harmonic",
+        "p0": 0.01,
+        "dtype": "float64",
+        "threads": 1,
+        "shape": [
+          80,
+          64
+        ],
+        "steps": 3000,
+        "gap": 16,
+        "baffle": 2,
+        "pool": 16,
+        "gravity": 0.0002,
+        "sigma_input": 0.02,
+        "x_channel": [
+          25,
+          39
+        ],
+        "x_reservoir": [
+          4,
+          20
+        ],
+        "headspace": 8,
+        "baffle_top_exclusive": 70,
+        "immersion": 8,
+        "baffle_bottom": 8,
+        "periodic_reservoir_gap": 44,
+        "wall_contact_closure": "no_flux"
+      },
+      "gas_headspace_connected": true,
+      "reference_geometry_applicable": false,
+      "infinite_reservoir_reference_applicable": false,
+      "reference_geometry_note": "The x-periodic exterior is a second finite slit, not a flat infinite reservoir; a height-difference reference must account for both meniscus curvatures.",
+      "mass_initial_fluid": 893.9992501162403,
+      "mass_final_fluid": 893.9992501160082,
+      "mass_drift_rel": -2.596741804843296e-13,
+      "traj": [
+        {
+          "step": 500,
+          "y_channel": 16.01376223600455,
+          "y_channel_std": 0.002699547582837483,
+          "y_reservoir": 15.999707392650807,
+          "h": 0.014054843353742186,
+          "u_max": 0.0024950032514414453,
+          "phi_integral_fluid": 893.9992501162017
+        },
+        {
+          "step": 1000,
+          "y_channel": 16.005392780944774,
+          "y_channel_std": 0.0004308393110108332,
+          "y_reservoir": 15.99692275179,
+          "h": 0.008470029154773684,
+          "u_max": 0.0011320334990867805,
+          "phi_integral_fluid": 893.999250116163
+        },
+        {
+          "step": 1500,
+          "y_channel": 16.004154021849995,
+          "y_channel_std": 0.0003081083078813844,
+          "y_reservoir": 15.997493177032457,
+          "h": 0.0066608448175387025,
+          "u_max": 0.0002658714841196499,
+          "phi_integral_fluid": 893.9992501161245
+        },
+        {
+          "step": 2000,
+          "y_channel": 16.003588858309268,
+          "y_channel_std": 0.00021653370180733591,
+          "y_reservoir": 15.998413763738561,
+          "h": 0.005175094570706307,
+          "u_max": 8.41473267913919e-05,
+          "phi_integral_fluid": 893.9992501160855
+        },
+        {
+          "step": 2500,
+          "y_channel": 16.002986957546398,
+          "y_channel_std": 9.135620319198964e-05,
+          "y_reservoir": 15.998965614242033,
+          "h": 0.004021343304364322,
+          "u_max": 5.8503964217966266e-05,
+          "phi_integral_fluid": 893.9992501160469
+        },
+        {
+          "step": 3000,
+          "y_channel": 16.002357585491485,
+          "y_channel_std": 3.740369641204517e-05,
+          "y_reservoir": 15.999235939957845,
+          "h": 0.003121645533639139,
+          "u_max": 2.160734315166251e-05,
+          "phi_integral_fluid": 893.9992501160082
+        }
+      ],
+      "u_max": 2.160734315166251e-05,
+      "wall_time_s": 15.189095497131348
+    }
+  ],
+  "limitations": [
+    "The CAC hydrodynamic phases are incompressible; no trapped-air pressure/EOS validation is claimed.",
+    "Density ratio is 10, not a real ambient air-water density ratio.",
+    "The finite periodic reservoir has its own meniscus curvature, so the infinite-reservoir Jurin formula is not the acceptance reference.",
+    "Jurin is a diagnostic trajectory, not an accepted equilibrium or experimental benchmark.",
+    "Legacy closures were executed from the base source, not emulated by the new boundary condition."
+  ]
+}
