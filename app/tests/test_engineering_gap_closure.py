@@ -36,7 +36,7 @@ class TestThermalRadiation:
         cfg = RadiationEnclosureConfig(surfaces=[
             SurfaceRadiationProps(temperature=400.0, emissivity=0.9, area=1.0),
             SurfaceRadiationProps(temperature=300.0, emissivity=0.85, area=1.0),
-        ])
+        ], view_factors=[[0.0, 1.0], [1.0, 0.0]])
         result = compute_net_radiation_flux(cfg)
         # Hot surface loses heat (positive net flux outward)
         assert result.net_flux[0] > result.net_flux[1]
@@ -74,6 +74,7 @@ class TestThermalRadiation:
                 SurfaceRadiationProps(temperature=280.0, emissivity=0.9),
             ],
             solar=SolarSettings(enabled=True, irradiance=800.0),
+            view_factors=[[0.0, 1.0], [1.0, 0.0]],
         )
         out = run_radiation_step(cfg)
         assert "surfaces" in out
@@ -372,12 +373,23 @@ class TestThermalRadiationAPI:
             ],
             "solar_enabled": True,
             "solar_irradiance": 1000.0,
+            # Concentric enclosure, outer surface first. The inner
+            # surface sees only the outer surface; A_outer F_oi = A_inner.
+            "view_factors": [[0.25, 0.75], [1.0, 0.0]],
         }
         resp = client.post("/api/postprocess/thermal-radiation", json=payload)
         assert resp.status_code == 200
         data = resp.json()
         assert data["solar_enabled"] is True
         assert data["n_surfaces"] == 2
+
+    @pytest.mark.parametrize("view_factors", [None, [[1.0]], [[0.0, 1.1], [1.0, 0.0]]])
+    def test_thermal_radiation_rejects_invalid_view_factors(self, client, view_factors):
+        resp = client.post(
+            "/api/postprocess/thermal-radiation",
+            json={"surfaces": [{}, {}], "view_factors": view_factors},
+        )
+        assert resp.status_code == 422
 
     def test_thermal_radiation_solar_off(self, client):
         resp = client.post(

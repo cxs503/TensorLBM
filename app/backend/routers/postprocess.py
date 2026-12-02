@@ -11,7 +11,7 @@ import io
 import json
 import zipfile
 from pathlib import Path
-from typing import Any
+from typing import Annotated, Any
 
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import StreamingResponse
@@ -3257,6 +3257,7 @@ class _SurfaceRadiation(BaseModel):
 
 class ThermalRadiationRequest(BaseModel):
     surfaces: list[_SurfaceRadiation] = Field(default_factory=list)
+    view_factors: list[list[Annotated[float, Field(ge=0, le=1)]]] | None = None
     solar_enabled: bool = False
     solar_irradiance: float = Field(1000.0, ge=0)
     solar_direction: list[float] = Field(default=[0.0, -1.0, 0.0])
@@ -3271,7 +3272,8 @@ async def thermal_radiation(req: ThermalRadiationRequest) -> dict:
     emissivity, solar absorptance, and area.
 
     This is a **standalone post-processing** step; supply surface data
-    directly rather than referencing a job.
+    directly rather than referencing a job. Custom surfaces require a square
+    view-factor matrix in the same surface order.
     """
     from tensorlbm.thermal_radiation import (
         RadiationEnclosureConfig,
@@ -3294,12 +3296,23 @@ async def thermal_radiation(req: ThermalRadiationRequest) -> dict:
         for s in surf_list
     ]
 
+    view_factors = req.view_factors
     if not surf_props:
-        # Demo: simple two-surface hot/cold enclosure
+        if view_factors is not None:
+            raise HTTPException(status_code=422, detail="view_factors require explicit surfaces")
+        # Idealized equal-area facing plates that see only each other.
         surf_props = [
             SurfaceRadiationProps(temperature=400.0, emissivity=0.9, area=1.0),
             SurfaceRadiationProps(temperature=300.0, emissivity=0.85, area=1.0),
         ]
+
+        view_factors = [[0.0, 1.0], [1.0, 0.0]]
+    elif view_factors is None:
+        raise HTTPException(status_code=422, detail="Custom surfaces require view_factors")
+
+    n = len(surf_props)
+    if len(view_factors) != n or any(len(row) != n for row in view_factors):
+        raise HTTPException(status_code=422, detail=f"view_factors must have shape {n} x {n}")
 
     direction = (req.solar_direction or [0.0, -1.0, 0.0])[:3]
     solar = SolarSettings(
@@ -3309,11 +3322,10 @@ async def thermal_radiation(req: ThermalRadiationRequest) -> dict:
     )
 
     # Build surface normals for solar calculation
-    n = len(surf_props)
     normals = torch.zeros(n, 3, dtype=torch.float64)
     normals[:, 1] = 1.0   # default upward normals
 
-    cfg = RadiationEnclosureConfig(surfaces=surf_props, solar=solar)
+    cfg = RadiationEnclosureConfig(surfaces=surf_props, solar=solar, view_factors=view_factors)
     result = run_radiation_step(cfg, surface_normals=normals)
     return result
 
