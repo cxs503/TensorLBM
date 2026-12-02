@@ -18,4 +18,6 @@ The recovered m18324 protocol uses its own [driver](m18324/run_xval.py)
 and [OSS port](m18324/oss_port.py). Its invocation from an installed
 checkout is `python -m benchmarks.cross_validation.shan_chen_laplace_calibration.m18324.run_xval`.
 Its outputs go to the ignored `artifacts/xval_shan_chen_laplace/` directory.
-The m20921 driver and its recorded results use their existing paths.
+The m18324 reports retain their original bytes. Use the command above to
+resolve their historical driver and port references. The m20921 driver and
+its recorded results use their existing paths.

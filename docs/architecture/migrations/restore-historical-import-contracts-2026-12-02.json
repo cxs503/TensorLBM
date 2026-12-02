@@ -113,7 +113,8 @@
         "git_blob": "fa34eb3c73f072025a6a762899f19922210b2d1c",
         "sha256": "3f13fc44252241b778fcf9683298f0621e69293ea2d699b73aabc969302ff5ca"
       },
-      "current_sha256": "d02bb35a9cd723cef81c5d5b4d21b43c19ce02bef793f2ec9a31b7b6d65cc751"
+      "current_sha256": "3f13fc44252241b778fcf9683298f0621e69293ea2d699b73aabc969302ff5ca",
+      "byte_identical": true
     },
     {
       "original": {
@@ -122,7 +123,8 @@
         "git_blob": "43bb78b37b872e5644685a55dc3ded4121653a12",
         "sha256": "16d06446deca7e9e35fe2d14ec5f03325c83ef209f40008a7e28e551ea3c4f1d"
       },
-      "current_sha256": "2a203b9a29adc9006a231978b04f5b01b509070ea74344ae345dba05fb4c49b6"
+      "current_sha256": "16d06446deca7e9e35fe2d14ec5f03325c83ef209f40008a7e28e551ea3c4f1d",
+      "byte_identical": true
     }
   ],
   "dependencies": [
