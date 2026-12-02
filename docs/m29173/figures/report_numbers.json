@@ -1,0 +1,28 @@
+{
+  "coverage_fraction": 1.0,
+  "cells_covered": 61,
+  "cells_declared": 61,
+  "verdict": "PASS",
+  "gate_failures": [],
+  "n_models": 14,
+  "n_cases": 5,
+  "taus": [
+    0.6,
+    0.8
+  ],
+  "worst_nu_rel_error_pct": 1.6082291315446184,
+  "per_model_nu_rel_error_pct": {
+    "d3q19/bgk": 1.6082291315446184,
+    "d3q19/cascaded": 1.1898480792027144,
+    "d3q19/cumulant": 1.1898130640734392,
+    "d3q19/mrt": 1.1898179532679884,
+    "d3q19/rlbm": 1.1898195896916723,
+    "d3q19/trt": -0.27710097516558263,
+    "d3q27/cascaded": 1.1897947868461243,
+    "d3q27/cascaded-impl2": 1.1898206883301026,
+    "d3q27/cumulant-geier": 1.1898217222567136,
+    "d3q27/cumulant-legacy": 1.189821623589993,
+    "d3q27/kbc": 1.19672667653694
+  },
+  "n_results": 140
+}
