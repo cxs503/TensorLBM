@@ -6,7 +6,7 @@
   "run_dir": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts",
   "environment": {
     "python": "3.11.6",
-    "numpy": "2.4.6",
+    "numpy": "2.0.1",
     "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
     "dtype": "float64",
     "device": "cpu"
@@ -54,8 +54,8 @@
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/cli_guo_ny10.json",
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/corepath/result.json",
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/r4_invariants.json",
-    "artifacts/xval_nebb_startup/results.json",
-    "artifacts/xval_nebb_startup/figures.json"
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/results.json",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/figures.json"
   ],
   "integration_callers": [
     "apply_channel_walls_nebb",
@@ -83,8 +83,8 @@
         "umax_ref": 0.05,
         "umax_got": 0.04999999999999966,
         "rel_err": 7.077671781985373e-15,
-        "rel_err_offset_fit": 6.106226635438366e-15,
-        "wall_offset_fitted": -2.0816681711721685e-15,
+        "rel_err_offset_fit": 5.828670879282079e-15,
+        "wall_offset_fitted": -2.7755575615628914e-15,
         "tolerance": 0.15,
         "pass": true,
         "recomputed_matches_stored": true
@@ -101,8 +101,8 @@
         "umax_ref": 0.05,
         "umax_got": 0.05000000000000287,
         "rel_err": 5.731526364627371e-14,
-        "rel_err_offset_fit": 5.856426454897708e-14,
-        "wall_offset_fitted": -2.7755575615628914e-15,
+        "rel_err_offset_fit": 5.898059818321153e-14,
+        "wall_offset_fitted": -3.469446951953614e-15,
         "tolerance": 0.15,
         "pass": true,
         "recomputed_matches_stored": true
@@ -119,8 +119,8 @@
         "umax_ref": 0.05,
         "umax_got": 0.049999999999999385,
         "rel_err": 1.2351231148954867e-14,
-        "rel_err_offset_fit": 1.2767564783189294e-14,
-        "wall_offset_fitted": 6.938893903907228e-16,
+        "rel_err_offset_fit": 1.1934897514720438e-14,
+        "wall_offset_fitted": -6.938893903907228e-16,
         "tolerance": 0.15,
         "pass": true,
         "recomputed_matches_stored": true
@@ -173,8 +173,8 @@
         "umax_ref": 0.05,
         "umax_got": 0.052200000000001814,
         "rel_err": 0.04400000000003623,
-        "rel_err_offset_fit": 3.283346349166824e-14,
-        "wall_offset_fitted": 0.09673797382448585,
+        "rel_err_offset_fit": 3.309932149564937e-14,
+        "wall_offset_fitted": 0.09673797382448515,
         "tolerance": 0.15,
         "pass": true,
         "recomputed_matches_stored": true
@@ -269,7 +269,8 @@
         "rate_recomputed_dev": 0.0,
         "got_recomputed_dev": 0.0,
         "recomputed_matches_stored": true,
-        "recomputed": false
+        "recomputed": true,
+        "max_err_rel_to_scale_all": 0.0011641088590497086
       },
       {
         "case": "guo/force_corrected_nebb",
@@ -298,7 +299,8 @@
         "rate_recomputed_dev": 0.0,
         "got_recomputed_dev": 0.0,
         "recomputed_matches_stored": true,
-        "recomputed": false
+        "recomputed": true,
+        "max_err_rel_to_scale_all": 0.001164108859067316
       },
       {
         "case": "edm/force_corrected_nebb_recovered",
@@ -327,7 +329,8 @@
         "rate_recomputed_dev": 0.0,
         "got_recomputed_dev": 0.0,
         "recomputed_matches_stored": true,
-        "recomputed": false
+        "recomputed": true,
+        "max_err_rel_to_scale_all": 0.0011641088590497086
       },
       {
         "case": "edm/nonequilibrium_nebb",
@@ -356,7 +359,8 @@
         "rate_recomputed_dev": 0.0,
         "got_recomputed_dev": 0.0,
         "recomputed_matches_stored": true,
-        "recomputed": false
+        "recomputed": true,
+        "max_err_rel_to_scale_all": 0.00326311957388227
       },
       {
         "case": "edm/halfway_bounce_back",
@@ -385,7 +389,8 @@
         "rate_recomputed_dev": 0.0,
         "got_recomputed_dev": 0.0,
         "recomputed_matches_stored": true,
-        "recomputed": false
+        "recomputed": true,
+        "max_err_rel_to_scale_all": 0.10083538214056958
       },
       {
         "case": "edm/force_corrected_nebb ny=11 nu=0.1",
@@ -414,7 +419,8 @@
         "rate_recomputed_dev": 0.0,
         "got_recomputed_dev": 0.0,
         "recomputed_matches_stored": true,
-        "recomputed": false
+        "recomputed": true,
+        "max_err_rel_to_scale_all": 0.004688365895084718
       },
       {
         "case": "edm/force_corrected_nebb ny=21 nu=0.1",
@@ -443,7 +449,8 @@
         "rate_recomputed_dev": 0.0,
         "got_recomputed_dev": 0.0,
         "recomputed_matches_stored": true,
-        "recomputed": false
+        "recomputed": true,
+        "max_err_rel_to_scale_all": 0.0011641088590497086
       },
       {
         "case": "edm/force_corrected_nebb ny=41 nu=0.1",
@@ -472,7 +479,8 @@
         "rate_recomputed_dev": 0.0,
         "got_recomputed_dev": 0.0,
         "recomputed_matches_stored": true,
-        "recomputed": false
+        "recomputed": true,
+        "max_err_rel_to_scale_all": 0.0002905586115315665
       },
       {
         "case": "edm/force_corrected_nebb ny=21 nu=0.05",
@@ -501,7 +509,8 @@
         "rate_recomputed_dev": 0.0,
         "got_recomputed_dev": 0.0,
         "recomputed_matches_stored": true,
-        "recomputed": false
+        "recomputed": true,
+        "max_err_rel_to_scale_all": 0.0009813494227724727
       },
       {
         "case": "edm/force_corrected_nebb ny=21 nu=0.2",
@@ -530,12 +539,13 @@
         "rate_recomputed_dev": 0.0,
         "got_recomputed_dev": 0.0,
         "recomputed_matches_stored": true,
-        "recomputed": false
+        "recomputed": true,
+        "max_err_rel_to_scale_all": 0.0020000046330290403
       }
     ],
     "n_primary_rows": 8,
     "all_pass": true,
-    "recomputed_from": "artifacts/xval_nebb_startup/results.json",
+    "recomputed_from": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/results.json",
     "reproduces_stored_rows": true,
     "source": "benchmarks/xval/xval_nebb_startup_transient.py",
     "negative_controls": {
@@ -555,7 +565,7 @@
       }
     }
   },
-  "repro_cmd": "python benchmarks/xval/xval_vivsim_nebb_bodyforce.py --out xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts && python -m tensorlbm.nebb_bodyforce --ny 10 --scheme guo --out xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/cli_guo_ny10.json && python xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/run_corepath_l3.py --out xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/corepath && python xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/run_xval_r4_invariants.py && python benchmarks/xval/xval_nebb_startup_transient.py --out artifacts/xval_nebb_startup && python benchmarks/xval/nebb_bodyforce_evidence.py --strict && python -m pytest tests/test_nebb_bodyforce.py tests/test_nebb_bodyforce_startup.py tests/test_gpu_core_path.py -q   # or: bash xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/repro_all.sh",
+  "repro_cmd": "python benchmarks/xval/xval_vivsim_nebb_bodyforce.py --out xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts && python -m tensorlbm.nebb_bodyforce --ny 10 --scheme guo --out xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/cli_guo_ny10.json && python xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/run_corepath_l3.py --out xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/corepath && python xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/run_xval_r4_invariants.py && python benchmarks/xval/xval_nebb_startup_transient.py --out xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup && python benchmarks/xval/nebb_bodyforce_evidence.py --strict && python -m pytest tests/test_nebb_bodyforce.py tests/test_nebb_bodyforce_startup.py tests/test_gpu_core_path.py -q   # or: bash xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/repro_all.sh",
   "tests": [
     "tests/test_nebb_bodyforce.py::test_wall_spec_matches_oss_table[bottom]",
     "tests/test_nebb_bodyforce.py::test_wall_spec_matches_oss_table[left]",
@@ -602,6 +612,9 @@
     "tests/test_gpu_core_path.py::test_nebb_analytic_reference_uses_node_wall_height",
     "tests/test_gpu_core_path.py::test_nebb_wall_reconstructs_only_the_outside_borne_populations",
     "tests/test_gpu_core_path.py::test_core_path_nebb_channel_matches_its_own_analytic_reference",
+    "tests/test_gpu_core_path.py::test_wall_height_follows_the_wall_closure",
+    "tests/test_gpu_core_path.py::test_reported_velocity_includes_the_half_force_shift",
+    "tests/test_gpu_core_path.py::test_nebb_channel_reaches_the_declared_centre_line_velocity",
     "tests/test_nebb_bodyforce_startup.py::test_series_vanishes_at_t_zero",
     "tests/test_nebb_bodyforce_startup.py::test_series_tends_to_steady_parabola",
     "tests/test_nebb_bodyforce_startup.py::test_series_ballistic_limit",
@@ -681,8 +694,8 @@
       ],
       "placeholder_markers": [],
       "bare_pass_functions": 0,
-      "bytes": 32232,
-      "sha256": "9cb9a5e956218b3cda0c610edba235f5fcea8a40e508a0fe527f8aeabc5d2f4d"
+      "bytes": 32327,
+      "sha256": "3f9d5c8db751954625946d644fbc21783b83e4b4dec18b3be332f4df1611c9e9"
     },
     {
       "path": "src/tensorlbm/boundary/nebb.py",
@@ -711,14 +724,14 @@
       ],
       "placeholder_markers": [],
       "bare_pass_functions": 0,
-      "bytes": 18400,
-      "sha256": "97df6bd1941ed15b41992e4ca204fc73052a7e83b7d478f7f9a6cde7212d1458"
+      "bytes": 18425,
+      "sha256": "9134c9dfbdb82d4867ff542ad707d73802768a11ca5e1017c94c00271b57e781"
     },
     {
       "path": "src/tensorlbm/gpu_core_path.py",
       "exists": true,
       "ok": true,
-      "lines": 1076,
+      "lines": 1115,
       "public_functions": [
         "get_best_available_backend",
         "collide_guo_into",
@@ -733,6 +746,7 @@
         "run_taylor_green_case",
         "main",
         "height",
+        "wall_height",
         "half_height",
         "nu",
         "body_force",
@@ -764,8 +778,8 @@
       ],
       "placeholder_markers": [],
       "bare_pass_functions": 0,
-      "bytes": 44020,
-      "sha256": "b741130aaa340a62c9d644ec6d18ed31c584a3858e33f3dda144b7a3486f3636"
+      "bytes": 46077,
+      "sha256": "45f386ec1f42438ddd4d9d0516288d784e008e9981609ac581b8f37152441de0"
     },
     {
       "path": "src/tensorlbm/verification/nebb_bodyforce/run.py",
@@ -883,7 +897,7 @@
       "path": "benchmarks/xval/xval_nebb_startup_transient.py",
       "exists": true,
       "ok": true,
-      "lines": 348,
+      "lines": 353,
       "public_functions": [
         "negative_controls",
         "make_figures",
@@ -893,8 +907,8 @@
       "classes": [],
       "placeholder_markers": [],
       "bare_pass_functions": 0,
-      "bytes": 14856,
-      "sha256": "013b6376ee23bf0bb1e2c86ba434f4c11fd3a04c5f1354a8f669097f0751a216"
+      "bytes": 15137,
+      "sha256": "2a997c05a27df1c5da65e6508f7d0f948585cbbc94436dd8f039eaba7179243d"
     }
   ],
   "entry_detail": [
@@ -904,8 +918,8 @@
       "command": "python -m tensorlbm.nebb_bodyforce --ny 10 --scheme guo --out xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/cli_guo_ny10.json",
       "note": "package CLI (`python -m tensorlbm.nebb_bodyforce`); prints the error table and writes the JSON artifact",
       "exists": true,
-      "bytes": 32232,
-      "sha256": "9cb9a5e956218b3cda0c610edba235f5fcea8a40e508a0fe527f8aeabc5d2f4d",
+      "bytes": 32327,
+      "sha256": "3f9d5c8db751954625946d644fbc21783b83e4b4dec18b3be332f4df1611c9e9",
       "role": "cli"
     },
     {
@@ -941,11 +955,11 @@
     {
       "path": "benchmarks/xval/xval_nebb_startup_transient.py",
       "kind": "benchmark_transient",
-      "command": "python benchmarks/xval/xval_nebb_startup_transient.py --out artifacts/xval_nebb_startup",
+      "command": "python benchmarks/xval/xval_nebb_startup_transient.py --out xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup",
       "note": "impulsive-start transient campaign against the closed-form start-up series (Batchelor 1967 \u00a74.2); writes STARTUP_ART/results.json + figures.json + 3 PNGs",
       "exists": true,
-      "bytes": 14856,
-      "sha256": "013b6376ee23bf0bb1e2c86ba434f4c11fd3a04c5f1354a8f669097f0751a216",
+      "bytes": 15137,
+      "sha256": "2a997c05a27df1c5da65e6508f7d0f948585cbbc94436dd8f039eaba7179243d",
       "role": "benchmark_transient"
     }
   ],
@@ -953,8 +967,8 @@
     {
       "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/results.json",
       "exists": true,
-      "bytes": 33911,
-      "sha256": "4235f3245237ec97bc7806e574076d45fda267dd737437233c7b5d2474f3e5bf",
+      "bytes": 33913,
+      "sha256": "e83ccd369e8719940be9465d74fc5ddc49dbe83883383c178eb961a447d4c226",
       "role": "run artifact"
     },
     {
@@ -967,26 +981,26 @@
     {
       "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/corepath/result.json",
       "exists": true,
-      "bytes": 4295,
-      "sha256": "72e0fcd0d1ca3d0b41104e8786744ac0e1afd62804bdfc72a28e2324677e4d3c",
+      "bytes": 4504,
+      "sha256": "0cac6af97f90d217a011700a89275673870a787cabeeb9d55150360d7cfcb12e",
       "role": "run artifact"
     },
     {
       "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/r4_invariants.json",
       "exists": true,
-      "bytes": 2119,
-      "sha256": "5e3754c052de8eeb39d29af91a6974f1b87c31cdbec4c5fc34334b8311bfe2c4",
+      "bytes": 2121,
+      "sha256": "fb93f3cb1b2af6892f83fd53113ab2c5fe5c8d03d1c4c1d0305a9ef9d4152228",
       "role": "run artifact"
     },
     {
-      "path": "artifacts/xval_nebb_startup/results.json",
+      "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/results.json",
       "exists": true,
       "bytes": 140267,
       "sha256": "64d80a1dc0d1125ac721edd6c69a3d3d22a6b0a0ca80e4e6aadaf6a578f2b11a",
       "role": "run artifact"
     },
     {
-      "path": "artifacts/xval_nebb_startup/figures.json",
+      "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/figures.json",
       "exists": true,
       "bytes": 606,
       "sha256": "650043c5d3f03566d7cede92f4bb13e05277e669fea4f4b5fb28c14bad192680",
@@ -996,72 +1010,72 @@
       "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_profile.png",
       "exists": true,
       "present_as": "declared",
-      "bytes": 63471,
-      "sha256": "d2ef98cd74d84f77753ba1ce6020b47c3de35950bbe52cd21a0bee7af9e31ec1",
+      "bytes": 63589,
+      "sha256": "ae3dd15747369a14c4c6c3aca29612919b6b65e35b2cb6b5c46839e772874847",
       "role": "figure (PNG for the report, text SVG twin for the repo)"
     },
     {
       "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_profile.svg",
       "exists": true,
       "present_as": "declared",
-      "bytes": 44749,
-      "sha256": "b17d5cb49d33c3b031034827a77cd27d2320b4e55f1d95eabb90facb5dc5b4ec",
+      "bytes": 44689,
+      "sha256": "dcd7c5e3ee690dadcc8521cf8847779281b8224450824c571b06203ba565e3c1",
       "role": "figure (PNG for the report, text SVG twin for the repo)"
     },
     {
       "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_cross_arm.png",
       "exists": true,
       "present_as": "declared",
-      "bytes": 61108,
-      "sha256": "652b1c27546b3491aca847bbd263f0da821951c4df56b8bc3f1934a565ce9462",
+      "bytes": 62363,
+      "sha256": "c6b0e681ea05743c2caeea2ea65acce2fc852d38ecd1fb2649e8d4a404692b82",
       "role": "figure (PNG for the report, text SVG twin for the repo)"
     },
     {
       "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_cross_arm.svg",
       "exists": true,
       "present_as": "declared",
-      "bytes": 52675,
-      "sha256": "69a1b56cb8078e6d9624bfc6f8bb9ec182c04b7753e99b56979009ca3365163a",
+      "bytes": 52094,
+      "sha256": "d73ea9723ea03fd1fe19ca03641c15bbf8fb265bb34811eda7188320de3d45a6",
       "role": "figure (PNG for the report, text SVG twin for the repo)"
     },
     {
       "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_convergence.png",
       "exists": true,
       "present_as": "declared",
-      "bytes": 83938,
-      "sha256": "4de6be1704df809e70e535864839bb7f6edf1ee5b981b756ab2d568fffd8a259",
+      "bytes": 90824,
+      "sha256": "d536a6484c744c2b4546fe5b92fbb7ff453aca46f4e48b28e2d55b87c0695d15",
       "role": "figure (PNG for the report, text SVG twin for the repo)"
     },
     {
       "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_convergence.svg",
       "exists": true,
       "present_as": "declared",
-      "bytes": 60056,
-      "sha256": "8948b8d44f5aa5fea3116e4cb969c6866822aaeaec35e980f15d046a90791959",
+      "bytes": 61760,
+      "sha256": "d4d754e422a34d08b61666cfa564722560599af2a494eb92379e4232e074835d",
       "role": "figure (PNG for the report, text SVG twin for the repo)"
     },
     {
       "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_field.png",
       "exists": true,
       "present_as": "declared",
-      "bytes": 21604,
-      "sha256": "bee61e695d342a128005c2f3738a344f52b5eec354757e099ded2dadd80ca742",
+      "bytes": 22733,
+      "sha256": "780e1b28ea0ee47525148a80ef4e2e36928594f2640d515ea5a27e0e03865b59",
       "role": "figure (PNG for the report, text SVG twin for the repo)"
     },
     {
       "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_field.svg",
       "exists": true,
       "present_as": "declared",
-      "bytes": 30078,
-      "sha256": "14bd8ba03ed251ededf18f9b1588e83e8329db74952547f80c6d216705320535",
+      "bytes": 30120,
+      "sha256": "f1691cce32b8a5a4c59028d97d79baa1c7b9e8b4d365ed4d32c2691fd0088ebd",
       "role": "figure (PNG for the report, text SVG twin for the repo)"
     },
     {
       "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/corepath/nebb_bodyforce_xval.png",
       "exists": true,
       "present_as": "declared",
-      "bytes": 76676,
-      "sha256": "4a4e891521d7159504a526adf4e69f6db6d5d3d8e412cfc980fa2f8111dede80",
+      "bytes": 76090,
+      "sha256": "d08e949474b6b70ad1eb2a735df0444545c5621facbae709d3e5eb76e76fca02",
       "role": "figure (PNG for the report, text SVG twin for the repo)"
     },
     {
@@ -1073,7 +1087,7 @@
       "role": "figure (PNG for the report, text SVG twin for the repo)"
     },
     {
-      "path": "artifacts/xval_nebb_startup/fig_startup_profiles.png",
+      "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_profiles.png",
       "exists": true,
       "present_as": "declared",
       "bytes": 159448,
@@ -1081,15 +1095,15 @@
       "role": "figure (PNG for the report, text SVG twin for the repo)"
     },
     {
-      "path": "artifacts/xval_nebb_startup/fig_startup_profiles.svg",
+      "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_profiles.svg",
       "exists": true,
       "present_as": "declared",
       "bytes": 107043,
-      "sha256": "60be1b96a5b76ef8705f6bc657d9edf9d25eef575bcff63ce0a363b287865dcf",
+      "sha256": "c92c705652ab3f48fb723a29358155751253df8fb58392f9017ca3f451aab2b4",
       "role": "figure (PNG for the report, text SVG twin for the repo)"
     },
     {
-      "path": "artifacts/xval_nebb_startup/fig_startup_errors.png",
+      "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_errors.png",
       "exists": true,
       "present_as": "declared",
       "bytes": 127598,
@@ -1097,15 +1111,15 @@
       "role": "figure (PNG for the report, text SVG twin for the repo)"
     },
     {
-      "path": "artifacts/xval_nebb_startup/fig_startup_errors.svg",
+      "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_errors.svg",
       "exists": true,
       "present_as": "declared",
       "bytes": 119640,
-      "sha256": "1c1e70d71d81379f850a7a83db58d9ef1e8a8937fc333b22123e4315736f77cc",
+      "sha256": "ec9c6d0597166d37405f3efb9d95aeedd68aea8f579f89f587d799abfe57250f",
       "role": "figure (PNG for the report, text SVG twin for the repo)"
     },
     {
-      "path": "artifacts/xval_nebb_startup/fig_startup_decay.png",
+      "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_decay.png",
       "exists": true,
       "present_as": "declared",
       "bytes": 110041,
@@ -1113,11 +1127,11 @@
       "role": "figure (PNG for the report, text SVG twin for the repo)"
     },
     {
-      "path": "artifacts/xval_nebb_startup/fig_startup_decay.svg",
+      "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_decay.svg",
       "exists": true,
       "present_as": "declared",
       "bytes": 104387,
-      "sha256": "3427872e08a5aa788c61c3a1aba3ad52f9ad535f23cfb837fcc721061b1f52d1",
+      "sha256": "5b641e6224bdb5d8a81f722984e467c959c425b184ba27b52a52c2501a86f4df",
       "role": "figure (PNG for the report, text SVG twin for the repo)"
     }
   ],
@@ -1130,7 +1144,7 @@
       "exists": true,
       "symbol_found": true,
       "verified": true,
-      "sha256": "b741130aaa340a62c9d644ec6d18ed31c584a3858e33f3dda144b7a3486f3636"
+      "sha256": "45f386ec1f42438ddd4d9d0516288d784e008e9981609ac581b8f37152441de0"
     },
     {
       "symbol": "channel_analytic_velocity_nebb",
@@ -1187,7 +1201,7 @@
     {
       "path": "tests/test_gpu_core_path.py",
       "exists": true,
-      "n_collected": 27,
+      "n_collected": 30,
       "node_ids_sample": [
         "tests/test_gpu_core_path.py::test_config_derived_physics_is_self_consistent",
         "tests/test_gpu_core_path.py::test_config_rejects_bad_input",

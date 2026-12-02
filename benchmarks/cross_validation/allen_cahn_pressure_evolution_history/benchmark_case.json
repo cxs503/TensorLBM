@@ -1,0 +1,27 @@
+{
+  "scope": "Archived m29176 analytic comparisons and source-line extraction. The report records G1–G4 and separates TCLB source extraction from an executable external comparison. Original large local run artifacts are not tracked; current acceptance is unevaluated.",
+  "criteria": {
+    "archived_g1_g2_g4_relative_error_lt": 0.15,
+    "archived_g3_phase_mass_drift_max": 1e-10
+  },
+  "source": [
+    "scripts/xval_m18194_pf_pressure_evolution.py",
+    "src/tensorlbm/phasefield/pf_pressure_evolution.py"
+  ],
+  "config": [
+    "xval/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD/predeclared_m29176.json"
+  ],
+  "documentation": [
+    "docs/m29176/REPORT.md",
+    "xval/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD/REPRO.md"
+  ],
+  "reference_files": [
+    "xval/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD/oss_extract_m18194.json"
+  ],
+  "results": [
+    "docs/m29176/REPORT.md"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/concurrent-xval-evidence-2026-12-02.json"
+  ]
+}

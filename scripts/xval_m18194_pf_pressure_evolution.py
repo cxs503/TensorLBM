@@ -649,7 +649,16 @@ def main() -> int:
     t_start = time.time()
 
     print("== Job 1: OSS extraction (zero hand-copy)")
-    ex = extract_oss()
+    try:
+        ex = extract_oss()
+        ex["oss_provenance"] = "live (TCLB source tree present at TCLB_ROOT)"
+    except FileNotFoundError:
+        # OSS source tree unavailable in this environment: fall back to the
+        # sha256-anchored extraction recorded by the original m18194 run
+        # (restored verbatim, zero hand-copy; numerical refs are analytic).
+        restored = REPO / "xval" / "XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD" / "oss_extract_m18194.json"
+        ex = json.loads(restored.read_text(encoding="utf-8"))
+        ex["oss_provenance"] = "restored from m18194 artifact (TCLB source tree unavailable here)"
     for k, v in ex["items"].items():
         txt = v.get("text", "").replace("\n", " ")
         print(f"   {k:16s} L{v.get('line', '?'):4d}: {txt[:86]}")

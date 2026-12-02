@@ -1,0 +1,31 @@
+{
+  "anchor": "XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD",
+  "mission": 29176,
+  "round": "rework-2 (maturity_gate L1 -> target L2/L3/L4 evidence)",
+  "predeclared_at": "2026-12-02T13:15:00+08:00 (before full xval run completes)",
+  "reference": {
+    "oss_model": "CFD-GO/TCLB models/multiphase/d2q9_pf_pressureEvolution (Fakhari/Geier/Lee pressure evolution + conservative Allen-Cahn)",
+    "oss_provenance": "sha256-anchored source extraction (zero hand-copy); numeric refs are analytic closed forms",
+    "numeric_refs": {
+      "G1": "2D Young-Laplace dp = sigma/R for static periodic drop",
+      "G2": "Taylor-Green decay exp(-nu*k^2*t) -> viscosity recovery",
+      "G3": "phase mass conservation (exact, <=1e-10)",
+      "G4": "density-ratio consistency (multi-phase pressure coupling)"
+    }
+  },
+  "gates": {
+    "G1_laplace_max_err_pct": {"threshold": 15.0, "target": 3.0, "note": "owner precision standard: >15% unacceptable"},
+    "G2_viscosity_recovery_err_pct": {"threshold": 15.0, "target": 3.0},
+    "G3_mass_conservation_abs": {"threshold": 1e-10},
+    "G4_density_ratio_err_pct": {"threshold": 15.0}
+  },
+  "maturity_evidence_required": {
+    "L2": ["impl_files: src/tensorlbm/phasefield/pf_pressure_evolution.py (non-placeholder, 793+ lines)",
+           "entry: scripts/xval_m18194_pf_pressure_evolution.py main() (argparse CLI)",
+           "run_artifacts: artifacts/xval_m18194/{summary.json,run.log,oss_extract.json,fig*.png} from a fresh run"],
+    "L3": ["integration_callers: tensorlbm.phasefield package export (PFPressureEvolution) + platform-side driver call + tests"],
+    "L4": ["benchmark: ref vs got per case in summary.json (err_pct per gate)",
+           "repro_cmd: PYTHONPATH=src python3 scripts/xval_m18194_pf_pressure_evolution.py"]
+  },
+  "stopping_rule": "any gate FAIL >15% => honest FAIL, no threshold tuning after seeing results"
+}
