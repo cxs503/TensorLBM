@@ -28,15 +28,15 @@ import json
 import pytest
 import torch
 
-torch.set_default_dtype(torch.float64)
-
-from tensorlbm.porous_media import (  # noqa: E402
+from tensorlbm.porous_media import (
     SinglePhaseDarcyConfig,
     _guo_macroscopic,
     _single_phase_step_dense,
     _slab_channel_mask,
     run_single_phase_darcy,
 )
+
+pytestmark = pytest.mark.usefixtures("float64_default_dtype")
 
 NY, NX, H = 16, 16, 10
 G = 1.0e-4

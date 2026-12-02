@@ -50,7 +50,7 @@ from tensorlbm.ibm_curved_force import (
 )
 from tensorlbm.ibm_force_transfer import build_stencil, direct_forcing
 
-torch.set_default_dtype(torch.float64)
+pytestmark = pytest.mark.usefixtures("float64_default_dtype")
 
 
 # --------------------------------------------------------------------------- #

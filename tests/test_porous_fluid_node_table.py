@@ -38,7 +38,7 @@ from tensorlbm.porous import (  # noqa: E402
 )
 from tensorlbm.d2q9 import C, OPPOSITE  # noqa: E402
 
-torch.set_default_dtype(torch.float64)  # the module is a float64 reference implementation
+pytestmark = pytest.mark.usefixtures("float64_default_dtype")
 
 TAU = 0.8
 NU = (TAU - 0.5) / 3.0
