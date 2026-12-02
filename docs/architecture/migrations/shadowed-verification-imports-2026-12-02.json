@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "base_main": "af373b5689471b27aa7cdd276001d01614b96486",
+  "base_main_tree": "de3eff742424e05fde73f579b0904a5d0e109102",
+  "prior_ci_head": "53815067d0867c1ee14d01f409abb6cc52ed21e3",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "src/tensorlbm/compressible_shock.py",
+      "new_path": "src/tensorlbm/compressible_shock/lattice_bgk.py",
+      "original_git_blob": "a17f1be33dec2771de1624cda3dd8d4e23cfc833",
+      "original_sha256": "f7184282ae23e4799811b29c4c63f1a6dc6663963af0ac717d675a936230c335",
+      "size_bytes": 12512,
+      "byte_identical": true
+    },
+    {
+      "old_path": "src/tensorlbm/verification/womersley_pulsatile.py",
+      "new_path": "src/tensorlbm/verification/womersley_pulsatile/legacy_lbm.py",
+      "original_git_blob": "a67e0301f2c912ff7288ecde4ee5c0695dd3c4e2",
+      "original_sha256": "80240fde1df1d7680cb193f240a3ab01f1a1d7bc3f097f1cacf3902d2a9b59d6",
+      "size_bytes": 21148,
+      "byte_identical": true
+    }
+  ],
+  "compatibility": {
+    "compressible_shock": "The kinetic Euler package retains its published exports. The shadowed lattice BGK module stays byte-identical and its separate symbols are re-exported through the package.",
+    "womersley": "The old driver and tests import legacy_lbm explicitly. The later channel2d and pipe3d APIs retain their existing package exports and config types. The public report keeps its URL.",
+    "taylor_green_xval": "The package exports the existing case specification, metrics and execution functions for the Taylor-Green case. Existing LB-t exports and CLI remain in place."
+  },
+  "checks": {
+    "identical_raw_sources": true,
+    "womersley_reduced_real_cpu": {
+      "parameters": {
+        "ny": 16,
+        "nx": 1,
+        "skip_periods": 1,
+        "measure_periods": 1
+      },
+      "complete_output_identical": true,
+      "amplitude_relative_error_pct": 0.222163104675277,
+      "phase_difference_deg": 0.25448036320228307
+    },
+    "scientific_acceptance": "not_evaluated"
+  }
+}

@@ -10,7 +10,7 @@ and phase lag vs the analytic solution at `α = 5` (whole-period phase average),
 **Status**: gate **PASS** at every tested resolution; measured error is ~100×
 smaller than the tolerance (0.05 % amplitude, 0.06° phase at `H = 32`).
 
-* module: `src/tensorlbm/verification/womersley_pulsatile.py`
+* module: `src/tensorlbm/verification/womersley_pulsatile/legacy_lbm.py`
 * tests: `tests/test_womersley_pulsatile_lbm.py` (15 tests, ≈13 s)
 * study driver: `scripts/run_womersley_pulsatile_case.py`
 * artifacts: `artifacts/womersley_pulsatile_20261112/` (`results.json`,
