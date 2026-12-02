@@ -1,0 +1,36 @@
+{
+  "impl_files": [
+    "src/tensorlbm/contact_angle_inversion/closure.py",
+    "src/tensorlbm/contact_angle_inversion/calibration.py",
+    "src/tensorlbm/contact_angle_inversion/validate.py",
+    "src/tensorlbm/contact_angle_inversion/subcell.py",
+    "src/tensorlbm/contact_angle_inversion/synthetic.py"
+  ],
+  "entry": "benchmarks/xval_huang2007_contact_angle_inversion/run_closure.py",
+  "run_artifacts": [
+    "benchmarks/xval_huang2007_contact_angle_inversion/results.json",
+    "benchmarks/xval_huang2007_contact_angle_inversion/holdout/summary.json",
+    "benchmarks/xval_huang2007_contact_angle_inversion/holdout/evidence/*.json",
+    "benchmarks/xval_huang2007_contact_angle_inversion/estimator_budget/evidence/*.json",
+    "benchmarks/xval_huang2007_contact_angle_inversion/figures/*.png.b64"
+  ],
+  "run_artifacts_gap": "round-2 closure raw JSON (artifacts/xval_huang2007_contact_angle_inversion/) 与 fig1/2/3 PNG 在 m23004 工作树中为 untracked，工作树已回收，原始工件丢失；闭环数值仅存于 docs/AUDIT_xval_huang2007_round2_closure.md（程序化生成，但源 JSON 不可再取证）",
+  "tests": "tests/test_contact_angle_inversion_closure.py（审计方独立复跑：8 passed, 1 skipped, 5.5s；mission 自报 9 passed）",
+  "integration_callers": "无——独立验证模块，未接入主求解器/平台管线（故不判 L3）",
+  "benchmark": {
+    "db_rows": 0,
+    "db_query": "SELECT case_name,metric,tolerance FROM tensor_benchmark_cases WHERE anchor_slug='XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION' -> 0 rows（基准裁判表无本锚点行，got 无法对 DB 容差逐项核）",
+    "repo_case": "benchmarks/xval_huang2007_contact_angle_inversion/benchmark_case.json（历史 Shan-Chen 湿附基准；原 pass 声明已被 m17889 独立审计否决）",
+    "analytical": "results.json analytical_comparison：Huang f_w 回代 Young 律得 54.7-78.9 deg vs 目标 30-150 deg（远超 15%）；round-1 '8/9 <15%' 被 round-2 证伪为同表自插值恒等（误差 1.9e-14%）",
+    "closure_got": "round-2 真实求解器闭环（粗分辨率）：in-grid 2/2 PASS max 4.34%；transfer 2/2 PASS max 5.29%；recalibration 1/1 PASS max 4.66%（90deg 行 FAIL/n-a）；步数收敛 0.00%；生产分辨率闭环 WITHHELD（集群作业未出队）"
+  },
+  "repro_cmd": "python benchmarks/xval_huang2007_contact_angle_inversion/run_closure.py --light（mission 自报 54s smoke；全分辨率闭环未取证）",
+  "external_anchor": "Huang/Thorne/Schaap/Sukop, Phys. Rev. E 76, 066701 (2007); je-santos/MPLBM-UT huang2007-contact-angle-inversion",
+  "level_rationale": "L2=独立功能实现：closure.py 真代码 输入(标定表+实测f_w)→计算(闭环误差)→输出(PASS/FAIL)，8-9 单测绿，真实求解器 smoke+闭环跑通。不判 L4：(a) tensor_benchmark_cases 无本锚点行；(b) 生产分辨率闭环 WITHHELD；(c) round-2 原始工件 untracked 丢失；(d) m23004 平台报告未发布（tensor_reports 0 命中，mission 自认 curl REJECTED）。不判 L3：无 integration_callers。",
+  "audit_checks": {
+    "pytest_independent_rerun": "8 passed, 1 skipped (5.5s)",
+    "files_in_origin_main": "PR 2604+2723 已合并，closure.py/run_closure.py/tests/REPORT.md/AUDIT round2 均在 origin/main",
+    "tensor_reports_m23004": "0 hits（未发布）",
+    "feature_ledger_status": "open"
+  }
+}
