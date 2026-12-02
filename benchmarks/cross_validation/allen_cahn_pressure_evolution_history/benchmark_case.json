@@ -9,19 +9,20 @@
     "src/tensorlbm/phasefield/pf_pressure_evolution.py"
   ],
   "config": [
-    "xval/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD/predeclared_m29176.json"
+    "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/predeclared_m29176.json"
   ],
   "documentation": [
     "docs/m29176/REPORT.md",
-    "xval/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD/REPRO.md"
+    "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/REPRO.md"
   ],
   "reference_files": [
-    "xval/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD/oss_extract_m18194.json"
+    "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/oss_extract_m18194.json"
   ],
   "results": [
     "docs/m29176/REPORT.md"
   ],
   "evidence": [
-    "docs/architecture/migrations/concurrent-xval-evidence-2026-12-02.json"
+    "docs/architecture/migrations/concurrent-xval-evidence-2026-12-02.json",
+    "docs/architecture/migrations/allen-cahn-pressure-evolution-placement-2026-12-02.json"
   ]
 }
