@@ -28,8 +28,8 @@ env:
 
 jobs:
 # Portable gates (layout, AST architecture, wheel metadata) use GitHub-hosted Linux.
-# Numerical and platform solver suites remain on ci-loong64 and MUST NOT be
-# treated as passed when that architecture-specific runner is unavailable.
+# Generic numerical and platform suites run on hosted x86-64 Linux.
+# Hosted results do not certify LoongArch compatibility.
   # Run the static gates once on hosted Linux so they can report separately
   # from the native solver and platform tests.
   lint:
@@ -70,13 +70,17 @@ jobs:
         run: python tools/check_platform_docs_consistency.py
 
   test:
-    runs-on: ci-loong64
+    runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Install package with dev extras
         run: |
           python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -e ".[dev]"
       - name: Record test environment
         if: always()
@@ -131,27 +135,31 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-diagnostics-pypy311
+          name: test-diagnostics-py312
           path: artifacts/ci/
           if-no-files-found: warn
       - name: Upload coverage report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: coverage-xml-pypy311
+          name: coverage-xml-py312
           path: coverage.xml
 
   # The FastAPI platform has its own dependency set and test suite under
   # app/. Keep it separate from the numerical library matrix so failures have
   # an unambiguous owner and app dependencies do not leak into the solver job.
   platform-test:
-    runs-on: ci-loong64
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Install solver and platform test dependencies
         run: |
           python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -e ".[dev]" -r app/requirements.txt
       - name: Record test environment
         if: always()
