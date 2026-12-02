@@ -1,0 +1,40 @@
+{
+  "impl_files": [
+    "development/legacy/TensorLBM/xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTI/independent.py (origin/main; pure-NumPy second code path, zero tensorlbm imports)",
+    "development/legacy/TensorLBM/xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTI/make_envelope_report.py (origin/main; regenerates ENVELOPE.md + fig7-9 from JSON artifacts)",
+    "development/legacy/TensorLBM/xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTI/run_envelope.sh (origin/main; 11-cell drho/tau scan entry, bash -n OK)",
+    "development/legacy/TensorLBM/src/tensorlbm/boundary/zou_he_channel.py (origin/main; library-side Zou-He channel closure)"
+  ],
+  "entry": "development/legacy/TensorLBM/xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTI/run_envelope.sh",
+  "run_artifacts": [
+    "development/legacy/TensorLBM/artifacts/xval_zouhe/envelope/ma_drho_4.0e-4.json",
+    "development/legacy/TensorLBM/artifacts/xval_zouhe/envelope/ma_drho_1.0e-3.json",
+    "development/legacy/TensorLBM/artifacts/xval_zouhe/envelope/ma_drho_2.0e-3.json",
+    "development/legacy/TensorLBM/artifacts/xval_zouhe/envelope/ma_drho_4.0e-3.json",
+    "development/legacy/TensorLBM/artifacts/xval_zouhe/envelope/ma_drho_8.0e-3.json",
+    "development/legacy/TensorLBM/artifacts/xval_zouhe/envelope/ma_drho_1.6e-2.json",
+    "development/legacy/TensorLBM/artifacts/xval_zouhe/envelope/tau_0.55.json",
+    "development/legacy/TensorLBM/artifacts/xval_zouhe/envelope/tau_0.60.json",
+    "development/legacy/TensorLBM/artifacts/xval_zouhe/envelope/tau_0.80.json",
+    "development/legacy/TensorLBM/artifacts/xval_zouhe/envelope/tau_1.00.json",
+    "development/legacy/TensorLBM/artifacts/xval_zouhe/envelope/tau_1.50.json",
+    "development/legacy/TensorLBM/artifacts/xval_zouhe/indep_H16.json",
+    "development/legacy/TensorLBM/artifacts/xval_zouhe/indep_field_H16.npz",
+    "development/legacy/TensorLBM/artifacts/xval_zouhe/case_pp_H16.json",
+    "development/legacy/TensorLBM/artifacts/xval_zouhe/field_pp_H16.npz"
+  ],
+  "tests": [
+    "development/legacy/TensorLBM/tests/test_zou_he_channel_envelope.py (10 passed, audit rerun 2026-12-02)",
+    "development/legacy/TensorLBM/tests/test_zou_he_channel.py + tests/test_zou_he_channel_refinement.py (40 passed; 50/50 total, audit rerun 101.4s)"
+  ],
+  "integration_callers": [
+    "src/tensorlbm/boundary/boundaries.py (origin/main; 18 zou_he references - closure lives in the main library boundary package)",
+    "tests/test_zou_he_channel_reconstruction.py, tests/test_zou_he_independent_closure.py, tests/test_zou_he_poiseuille_verification.py (origin/main active test suite)",
+    "PR #2724 (m23049) merged into origin/main as commit 36dec965d; governance PR #3058 relocated the tree to development/legacy/TensorLBM/ preserving all artifacts"
+  ],
+  "benchmark": "tensor_benchmark_cases: 0 rows for anchor_slug XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTI (queried 2026-12-02); reference used by the delivery is the internal analytic Poiseuille profile u(y)=G/(2 nu)*y_t*(H-y_t), not an external experimental/literature anchor; repo file benchmarks/cross_validation/zou_he_channel_2d/benchmark_case.json is a governance relocation pointer stating 'current_acceptance: Not evaluated by relocation'",
+  "repro_cmd": "cd development/legacy/TensorLBM && PYTHONPATH=src python3 -m pytest tests/test_zou_he_channel_envelope.py -q  (audit rerun: 10 passed, 7.7s); full scan: bash xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTI/run_envelope.sh; report regen: python3 xval/.../make_envelope_report.py (audit rerun: ENVELOPE.md + fig7-9 regenerated, wall-offset law a=+0.01555 b=-0.08297 resid=1.14e-04)",
+  "external_anchor": "none - internal analytic reference only; feature_ledger id=484 anchor status=open, acceptance '<15% (owner precision standard)'; worst delivered cell rel_umax=1.703e-02 (tau=1.50) is within the 15% anchor band",
+  "audit_recomputation": "docs/m29228/recompute_check.py on shipped JSON/npz: 27/27 claims verified (u_max diff 6.9e-18, rel_umax diff 8.0e-15, shape L2 diff 2.9e-16, mass defect diff 5.1e-14, mid-column profile dev 1.95e-15, all 11 envelope rel_umax cells, all mass defects <=1.6e-5); log: docs/m29228/audit_artifacts/recompute.log",
+  "level_rationale": "L3. L2 solid (real second code path, round-off parity). L3 solid (closure in main library boundary package + active test suite + merged PR). L4 withheld: no tensor_benchmark_cases row for the anchor, so the benchmark ledger (sole arbiter) cannot adjudicate; reference is internal analytic, not external. Substance of a benchmark case (full case + error analysis + reproducibility) is present and audit-verified; the gap is ledger registration + external anchoring, not the computation."
+}
