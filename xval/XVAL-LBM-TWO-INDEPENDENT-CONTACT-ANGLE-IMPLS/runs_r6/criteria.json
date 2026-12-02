@@ -1,0 +1,178 @@
+{
+  "G1_measurable": {
+    "n_rows": 12,
+    "pass": false,
+    "value": 11
+  },
+  "G2_accuracy_vs_young": {
+    "max_abs_err_pct": 94.13096780678096,
+    "pass": false,
+    "rows": [
+      {
+        "arm": "dirichlet",
+        "err_pct": -94.13096780678096,
+        "theta_ref_deg": 60.0
+      },
+      {
+        "arm": "neumann_flux",
+        "err_pct": -34.87780031160858,
+        "theta_ref_deg": 60.0
+      },
+      {
+        "arm": "geometric_ghost",
+        "err_pct": 9.630221208772886,
+        "theta_ref_deg": 60.0
+      },
+      {
+        "arm": "dirichlet",
+        "err_pct": 5.945041274092375,
+        "theta_ref_deg": 90.0
+      },
+      {
+        "arm": "neumann_flux",
+        "err_pct": -0.09686868681484384,
+        "theta_ref_deg": 90.0
+      },
+      {
+        "arm": "geometric_ghost",
+        "err_pct": -0.09686868681484384,
+        "theta_ref_deg": 90.0
+      },
+      {
+        "arm": "dirichlet",
+        "err_pct": 6.3855287694555205,
+        "theta_ref_deg": 110.0
+      },
+      {
+        "arm": "neumann_flux",
+        "err_pct": -0.4364725364603637,
+        "theta_ref_deg": 110.0
+      },
+      {
+        "arm": "geometric_ghost",
+        "err_pct": 0.2857914883996025,
+        "theta_ref_deg": 110.0
+      },
+      {
+        "arm": "dirichlet",
+        "err_pct": 8.640950683127862,
+        "theta_ref_deg": 135.0
+      },
+      {
+        "arm": "neumann_flux",
+        "err_pct": -2.0336822156690246,
+        "theta_ref_deg": 135.0
+      },
+      {
+        "arm": "geometric_ghost",
+        "err_pct": 4.803549790955525,
+        "theta_ref_deg": 135.0
+      }
+    ],
+    "threshold_pct": 15.0
+  },
+  "G3_cross_arm_spread": {
+    "by_angle_pct": {
+      "60.0": 103.76118901555384,
+      "90.0": 6.041909960907219,
+      "110.0": 6.822001305915884,
+      "135.0": 10.674632898796887
+    },
+    "max_spread_pct": 103.76118901555384,
+    "pass": false,
+    "threshold_pct": 15.0
+  },
+  "G4_estimator_spread": {
+    "max_spread_deg": 78.14617108243566,
+    "pass": false,
+    "threshold_deg": 10.0,
+    "violations": [
+      {
+        "arm": "neumann_flux",
+        "estimators": [
+          78.14640535425268,
+          0.00023427181702723865,
+          NaN
+        ],
+        "spread_deg": 78.14617108243566,
+        "theta_ref_deg": 60.0
+      },
+      {
+        "arm": "geometric_ghost",
+        "estimators": [
+          NaN,
+          71.14250826698775,
+          60.41375718353973
+        ],
+        "spread_deg": 10.728751083448017,
+        "theta_ref_deg": 60.0
+      },
+      {
+        "arm": "dirichlet",
+        "estimators": [
+          85.31570381499779,
+          96.48812123239563,
+          95.35053714668314
+        ],
+        "spread_deg": 11.172417417397838,
+        "theta_ref_deg": 90.0
+      },
+      {
+        "arm": "dirichlet",
+        "estimators": [
+          113.9074235653685,
+          117.02408164640107,
+          165.2693982821379
+        ],
+        "spread_deg": 51.361974716769396,
+        "theta_ref_deg": 110.0
+      }
+    ]
+  },
+  "G5_conservation": {
+    "max_drift": 3.71723106939309e-06,
+    "max_mass_error": 1.6375111706991369e-15,
+    "pass": false
+  },
+  "G6_neutral_limit_degeneracy": {
+    "definition": "at theta=90 deg the neumann_flux and geometric_ghost arms reduce to the same Neumann ghost -> max|psi_a - psi_b| < 1e-9 (consistency check of the two implementations in their common limit)",
+    "pass": true,
+    "threshold": 1e-06,
+    "value": 0.0
+  },
+  "G7_solver_cross_check": {
+    "pass": true,
+    "rows": [
+      {
+        "err_pct": NaN,
+        "psi_wall": 0.3472963553338607,
+        "steps": 2000,
+        "theta_measured_deg": NaN,
+        "theta_ref_deg": 60.0
+      },
+      {
+        "err_pct": 1.6383566119205284,
+        "psi_wall": 4.082155997157843e-17,
+        "steps": 2000,
+        "theta_measured_deg": 91.47452095072848,
+        "theta_ref_deg": 90.0
+      },
+      {
+        "err_pct": 4.3069691758150634,
+        "psi_wall": -0.23218582825046047,
+        "steps": 2000,
+        "theta_measured_deg": 114.73766609339657,
+        "theta_ref_deg": 110.0
+      },
+      {
+        "err_pct": 3.4215410580073122,
+        "psi_wall": -0.5176380902050415,
+        "steps": 2000,
+        "theta_measured_deg": 139.61908042830987,
+        "theta_ref_deg": 135.0
+      }
+    ],
+    "threshold_pct": 15.0
+  },
+  "all_accepted": false
+}

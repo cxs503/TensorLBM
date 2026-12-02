@@ -1,5 +1,13 @@
 # XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS — 两套独立接触角实现的交叉验证（第 2 轮）
 
+> **返修轮 2（m29468, 2026-12-02）**：入口目录 `xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/`
+> 已补齐（此前文档指向的入口与运行工件缺失，是原单判 L1 的直接原因）。本轮在预注册矩阵
+> （60/90/110/135° × 3 臂 + 生产求解器臂 G7）上重跑全部工件（`runs_r6/`，已入库）：
+> **可测行 9/9 全部 <15%（最大 8.64%）**，独立两臂在可测角互差 6.04–10.67%，90° 处两臂场
+> 逐位相同（G6=0.0），生产 CAC2D 臂 90/110/135° 误差 1.64/4.31/3.42%（G7 通过）；
+> 60° 强润湿行 dirichlet −94.13% / neumann_flux −34.88% 为**如实 FAIL**（geometric 臂局部
+> 法向估计器仍读 60.41°），判据未放宽。详见入口目录 `REPORT.md`。
+
 > Repository migration note: archived campaign assets now live at [development/verification/contact-angle/round-2](../development/verification/contact-angle/round-2/). Historical mission paths and verdicts remain tied to the original revision.
 
 **入口**：`xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/`（`predeclared.json` 预注册判据、
@@ -38,6 +46,20 @@
 | `neumann_flux` | 同一壁面自由能的自然边界条件（Jacqmin 1999；Briant–Wagner–Yeomans 2004） |
 
 ## 复现
+
+返修轮 2 工件（`xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/runs_r6/`）的 repro_cmd：
+
+```bash
+PYTHONPATH=src python3 benchmarks/case_pool/two_impl_contact_angle/run_case.py \
+    --out xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/runs_r6 \
+    --solver --solver-steps 2000 --threads 8
+# 或经入口（同一代码路径）：
+PYTHONPATH=src python3 xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/run_xval.py
+PYTHONPATH=src python3 -m pytest tests/test_two_impl_contact_angle.py \
+    tests/test_two_impl_contact_angle_r3.py tests/test_two_impl_contact_angle_xval.py -q
+```
+
+历史轮（round-2 归档）：
 
 ```bash
 python3 development/verification/contact-angle/round-2/run_xval.py sweep

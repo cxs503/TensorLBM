@@ -1,0 +1,218 @@
+[
+  {
+    "arm": "dirichlet",
+    "case": "contact_two_impl",
+    "err_pct": NaN,
+    "inputs": {
+      "R_init": 12.0,
+      "dtype": "float32",
+      "mobility": 0.05,
+      "mu_g": 0.01,
+      "mu_l": 0.1,
+      "mu_law": "harmonic",
+      "p0": 0.01,
+      "rho_g": 0.1,
+      "rho_l": 1.0,
+      "shape": [
+        64,
+        64
+      ],
+      "sigma_input": 0.02,
+      "steps": 2000,
+      "threads": 1,
+      "wall_phi_policy": "wall_order",
+      "wall_thickness": 2,
+      "width": 4.0
+    },
+    "meas": {
+      "cap_inversion": {
+        "error": "no interface crossing in the first fluid row",
+        "theta_deg": NaN
+      },
+      "circle_fit": {
+        "error": "too few contour points",
+        "theta_deg": NaN
+      },
+      "n_estimators": 0
+    },
+    "psi_wall_from_angle": 0.3472963553338607,
+    "solver_wall_order_parameter": 0.3472963553338607,
+    "solver_wall_phi_policy": "wall_order",
+    "theta_measured_deg": NaN,
+    "theta_ref_deg": 60.0,
+    "theta_young_from_psi_wall_deg": 59.99999999999999,
+    "u_max": NaN,
+    "wall_time_s": 21.813601970672607
+  },
+  {
+    "arm": "dirichlet",
+    "case": "contact_two_impl",
+    "err_pct": 1.6383566119205284,
+    "inputs": {
+      "R_init": 12.0,
+      "dtype": "float32",
+      "mobility": 0.05,
+      "mu_g": 0.01,
+      "mu_l": 0.1,
+      "mu_law": "harmonic",
+      "p0": 0.01,
+      "rho_g": 0.1,
+      "rho_l": 1.0,
+      "shape": [
+        64,
+        64
+      ],
+      "sigma_input": 0.02,
+      "steps": 2000,
+      "threads": 1,
+      "wall_phi_policy": "wall_order",
+      "wall_thickness": 2,
+      "width": 4.0
+    },
+    "meas": {
+      "cap_inversion": {
+        "R_cap": 11.661154711441764,
+        "area": 219.87086016036818,
+        "contact_width": 23.316109511251348,
+        "extrapolation": "two_row",
+        "n_points": 23,
+        "theta_deg": 91.32115637562492,
+        "x_left": 20.34191823239116,
+        "x_right": 43.658027743642506
+      },
+      "circle_fit": {
+        "R_fit": 11.666931789503726,
+        "contact_width": 22.0,
+        "n_points": 19,
+        "rms": 0.0031381044176125423,
+        "theta_deg": 91.62788552583204,
+        "x_center": 31.999972577213214,
+        "y_center": 1.8314358302711469,
+        "y_wall": 1.5
+      },
+      "n_estimators": 2
+    },
+    "psi_wall_from_angle": 4.082155997157843e-17,
+    "solver_wall_order_parameter": 4.082155997157843e-17,
+    "solver_wall_phi_policy": "wall_order",
+    "theta_measured_deg": 91.47452095072848,
+    "theta_ref_deg": 90.0,
+    "theta_young_from_psi_wall_deg": 90.0,
+    "u_max": 0.0009704111363474143,
+    "wall_time_s": 22.835986852645874
+  },
+  {
+    "arm": "dirichlet",
+    "case": "contact_two_impl",
+    "err_pct": 4.3069691758150634,
+    "inputs": {
+      "R_init": 12.0,
+      "dtype": "float32",
+      "mobility": 0.05,
+      "mu_g": 0.01,
+      "mu_l": 0.1,
+      "mu_law": "harmonic",
+      "p0": 0.01,
+      "rho_g": 0.1,
+      "rho_l": 1.0,
+      "shape": [
+        64,
+        64
+      ],
+      "sigma_input": 0.02,
+      "steps": 2000,
+      "threads": 1,
+      "wall_phi_policy": "wall_order",
+      "wall_thickness": 2,
+      "width": 4.0
+    },
+    "meas": {
+      "cap_inversion": {
+        "R_cap": 11.855706279295966,
+        "area": 335.31296737250005,
+        "contact_width": 21.51755083536615,
+        "extrapolation": "two_row",
+        "n_points": 25,
+        "theta_deg": 114.84107415870918,
+        "x_left": 21.24122185664551,
+        "x_right": 42.75877269201166
+      },
+      "circle_fit": {
+        "R_fit": 12.02128864399113,
+        "contact_width": 24.0,
+        "n_points": 21,
+        "rms": 0.002805989521148097,
+        "theta_deg": 114.63425802808395,
+        "x_center": 31.999998226345355,
+        "y_center": 6.510765994402149,
+        "y_wall": 1.5
+      },
+      "n_estimators": 2
+    },
+    "psi_wall_from_angle": -0.23218582825046047,
+    "solver_wall_order_parameter": -0.23218582825046047,
+    "solver_wall_phi_policy": "wall_order",
+    "theta_measured_deg": 114.73766609339657,
+    "theta_ref_deg": 110.0,
+    "theta_young_from_psi_wall_deg": 110.0,
+    "u_max": 0.00355123373385693,
+    "wall_time_s": 22.783180475234985
+  },
+  {
+    "arm": "dirichlet",
+    "case": "contact_two_impl",
+    "err_pct": 3.4215410580073122,
+    "inputs": {
+      "R_init": 12.0,
+      "dtype": "float32",
+      "mobility": 0.05,
+      "mu_g": 0.01,
+      "mu_l": 0.1,
+      "mu_law": "harmonic",
+      "p0": 0.01,
+      "rho_g": 0.1,
+      "rho_l": 1.0,
+      "shape": [
+        64,
+        64
+      ],
+      "sigma_input": 0.02,
+      "steps": 2000,
+      "threads": 1,
+      "wall_phi_policy": "wall_order",
+      "wall_thickness": 2,
+      "width": 4.0
+    },
+    "meas": {
+      "cap_inversion": {
+        "R_cap": 11.681865579235275,
+        "area": 399.5372733609376,
+        "contact_width": 15.191105739150991,
+        "extrapolation": "two_row",
+        "n_points": 23,
+        "theta_deg": 139.44329230397648,
+        "x_left": 24.40444706071093,
+        "x_right": 39.59555279986192
+      },
+      "circle_fit": {
+        "R_fit": 11.929376079251702,
+        "contact_width": 22.0,
+        "n_points": 19,
+        "rms": 0.0029254989180731014,
+        "theta_deg": 139.79486855264327,
+        "x_center": 32.000000138900276,
+        "y_center": 10.61092042814559,
+        "y_wall": 1.5
+      },
+      "n_estimators": 2
+    },
+    "psi_wall_from_angle": -0.5176380902050415,
+    "solver_wall_order_parameter": -0.5176380902050415,
+    "solver_wall_phi_policy": "wall_order",
+    "theta_measured_deg": 139.61908042830987,
+    "theta_ref_deg": 135.0,
+    "theta_young_from_psi_wall_deg": 135.0,
+    "u_max": 0.006622259613484068,
+    "wall_time_s": 21.74711298942566
+  }
+]
