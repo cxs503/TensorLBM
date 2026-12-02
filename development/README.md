@@ -18,3 +18,7 @@ inputs and links to any maintained benchmark they support.
 - [Inverse-path baseline generator](verification/autograd-inverse-baseline/README.md)
 - [Historical acoustic-pulse diagnostic](verification/acoustic-pulse-history/README.md)
 - [Original two-layer entry check](verification/layered-poiseuille/entry-check-history/README.md)
+- [Historical Körner free-surface CPU probe](verification/free-surface-koerner-history/README.md)
+- [Historical SCMP spinodal coexistence probe](verification/scmp-spinodal-coexistence-history/README.md)
+- [Spalding wall-moment audit history](verification/spalding-wall-moment-history/README.md)
+- [Historical unit-converter figures](verification/lbt-converter-history/README.md)

@@ -49,6 +49,61 @@ class RepositoryReportMigrationTests(unittest.TestCase):
     def setUpClass(cls):
         cls.ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8"))
 
+    def test_free_surface_and_unit_probe_handoff(self):
+        import gzip
+
+        path = LEDGER_PATH.parent / "free-surface-and-unit-probe-handoff-2026-12-01.json"
+        ledger = json.loads(path.read_text())
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            rows = {
+                row["old_path"]: row["new_path"]
+                for row in csv.DictReader(stream)
+                if row["verification"] == path.relative_to(REPO).as_posix()
+            }
+        self.assertEqual(rows, {row["old_path"]: row["new_path"] for row in ledger["entries"]})
+        self.assertEqual(len(rows), 4)
+        for row in ledger["entries"]:
+            self.assertFalse((REPO / row["old_path"]).exists())
+            original = REPO / row["original_retained_path"]
+            destination = REPO / row["new_path"]
+            self.assert_fingerprint(original, row["original_sha256"], row["size_bytes"])
+            self.assert_fingerprint(destination, row["current_sha256"], row["current_size_bytes"])
+            mode, blob = subprocess.check_output(
+                ["git", "ls-files", "-s", "--", original.relative_to(REPO).as_posix()],
+                cwd=REPO, text=True,
+            ).split()[:2]
+            self.assertEqual((mode, blob), (row["git_mode"], row["original_git_blob"]))
+            # Reversing the relocation-only path and usage replacements recovers exact original bytes.
+            reconstructed = destination.read_bytes()
+            if not row["byte_identical"]:
+                reconstructed = reconstructed.replace(
+                    b"Path(__file__).resolve().parents[3]", b"Path(__file__).resolve().parents[1]"
+                ).replace(row["new_path"].encode(), row["old_path"].encode())
+            self.assertEqual(reconstructed, original.read_bytes())
+        runtime = ledger["actual_runtime"]
+        rec = runtime["receipt"]
+        self.assert_fingerprint(REPO / rec["path"], rec["sha256"], rec["size_bytes"])
+        raw = json.loads(gzip.decompress((REPO / rec["path"]).read_bytes()))
+        for name in runtime["replays"]:
+            self.assertEqual(raw["before"][name + ".exit"], "0\n")
+            self.assertEqual(raw["after"][name + ".exit"], "0\n")
+            self.assertEqual(raw["before"][name + ".stderr"], raw["after"][name + ".stderr"])
+            before, after = (raw[stage][name + ".stdout"] for stage in ("before", "after"))
+            if name == "verify_koerner2d_cpu":
+                before, after = (re.sub(r"\(\d+s\)", "(elapsed)", x) for x in (before, after))
+            self.assertEqual(before, after)
+        self.assertEqual(raw["targeted_pytest"]["exit"], "0\n")
+        self.assertIn("44 passed", raw["targeted_pytest"]["stdout"])
+        self.assertEqual(len(runtime["outputs"]), 5)
+        for row in runtime["outputs"]:
+            self.assertEqual(row["before_sha256"], row["sha256"])
+            self.assert_fingerprint(REPO / row["path"], row["sha256"], row["size_bytes"])
+        for missing in ledger["missing_original_artifacts"]:
+            self.assertFalse(subprocess.check_output(
+                ["git", "ls-files", "--", missing], cwd=REPO, text=True
+            ))
+        self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+
     def test_case_path_probe_migration_preserves_originals_and_real_replays(self):
         import gzip
 

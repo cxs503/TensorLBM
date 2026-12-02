@@ -2,7 +2,7 @@
 
 Date: 2026-11-03 · scope: `src/tensorlbm/spalding_wall_model.py` · gate:
 `tests/test_spalding_wall_moment_balance.py` · generator:
-`scripts/verify_spalding_wall_moments.py` · record + figure:
+`development/verification/spalding-wall-moment-history/verify_spalding_wall_moments.py` · record + figure:
 `artifacts/spalding_wall_moments_2026-11-03/`
 
 ## 1. Why this rung
@@ -161,7 +161,7 @@ sound, **not** that any SUBOFF force is validated (rungs 2-6 remain open).
   editable path, while `pytest` correctly used the local `src/` (verified by a
   plugin printing `spalding_wall_model.__file__`). Any audit script must pin
   `sys.path` to its own `src/` and assert the resolved module path — otherwise it
-  silently validates someone else's tree. `scripts/verify_spalding_wall_moments.py`
+  silently validates someone else's tree. `development/verification/spalding-wall-moment-history/verify_spalding_wall_moments.py`
   now fails closed on this.
 * **Trap.** The exchange sample sits `y2 − y1` cells outward from the *node
   centre*, not `exchange_distance` cells: with `y1 = 0.5`, `y2 = 2.0` the sample
@@ -192,7 +192,7 @@ document (5 files, single feature point).
 **Reproduction on the landed tree** (2026-11-05):
 
 ```
-python scripts/verify_spalding_wall_moments.py     # rewrites artifacts/spalding_wall_moments_2026-11-03/
+python development/verification/spalding-wall-moment-history/verify_spalding_wall_moments.py     # rewrites artifacts/spalding_wall_moments_2026-11-03/
 python -m pytest tests/test_spalding_wall_moment_balance.py -q   # 14 passed
 ```
 
@@ -313,3 +313,9 @@ itself never merged, so this branch re-lands the same content from the current
 the two attempts; only the provenance text below is updated. Two pieces of the
 original commit were deliberately **dropped**, and this section is the record:
 **Reproduction on the landed tree** (2026-11-06, this branch):
+
+**Repository layout follow-up (2026-12-01).** The historical driver moved with
+the original source bytes retained. The [audit discovery entry](../benchmarks/spalding_wall_moment_audit_history/README.md)
+links the fresh before/after path replay. The original dated raw record and
+figure referred to above were not tracked in the migration baseline; the new
+outputs are explicitly labeled as migration replays, not recovered originals.

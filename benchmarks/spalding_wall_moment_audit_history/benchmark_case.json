@@ -1,0 +1,31 @@
+{
+  "scope": "Historical manufactured-state Spalding wall source-moment audit, previously discoverable only through its published report. Raw 2026-12-01 path replay JSON and figure are freshly executed; original 2026-11-03 raw artifacts missing, no current scientific acceptance.",
+  "criteria": {
+    "original_reference": "docs/spalding_wall_moment_balance_2026-11-03.md",
+    "manufactured_friction_velocity_rel_error_threshold": 0.03,
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/spalding-wall-moment-history/verify_spalding_wall_moments.py",
+    "src/tensorlbm/spalding_wall_model.py",
+    "tests/test_spalding_wall_moment_balance.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/spalding_wall_moment_audit_history/README.md",
+    "docs/spalding_wall_moment_balance_2026-11-03.md"
+  ],
+  "reference_files": [],
+  "references": [
+    "Original manufactured-state analytic identities and inversion protocol in the published report."
+  ],
+  "results": [
+    "benchmarks/spalding_wall_moment_audit_history/evidence/migration-replay-2026-12-01/moments.json"
+  ],
+  "evidence": [
+    "benchmarks/spalding_wall_moment_audit_history/evidence/migration-replay-2026-12-01/spalding_wall_moments.png",
+    "docs/architecture/migrations/free-surface-and-unit-probe-handoff-2026-12-01.json",
+    "development/verification/free-surface-koerner-history/migration-path-replay.json.gz",
+    "development/verification/spalding-wall-moment-history/verify_spalding_wall_moments.py.txt"
+  ]
+}

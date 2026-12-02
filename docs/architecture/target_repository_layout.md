@@ -287,3 +287,10 @@ moves three remaining scripts, updates active consumers, preserves original blob
 and records actual CPU path replay and the env-gated baseline test. Neither the
 historical pre-feature baseline nor a new steady-state scientific qualification
 is established by these checks.
+
+The [free-surface and unit-probe handoff ledger](migrations/free-surface-and-unit-probe-handoff-2026-12-01.json)
+archives four historical diagnostic/figure drivers, with exact retained source
+objects and real CPU before/after replays. Two previously undiscoverable
+historical audit reports are registered, with original raw-data gaps stated
+and newly regenerated outputs explicitly labeled as migration evidence.
+No new scientific qualification or root retirement is claimed.

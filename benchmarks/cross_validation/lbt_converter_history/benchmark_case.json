@@ -1,0 +1,45 @@
+{
+  "scope": "Historical LatticeBridge versus LB-t converter case-schema and conversion report. The three figures are actual 2026-12-01 before/after migration path replays, not recovered original results.",
+  "criteria": {
+    "historical_relative_error_threshold": 0.15,
+    "original_reference": "docs/xval_lbt_converter_report.md",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/xval/__main__.py",
+    "src/tensorlbm/xval/xval_benchmark.py",
+    "src/tensorlbm/xval/converter.py",
+    "src/tensorlbm/xval/case_schema.py",
+    "tests/test_xval_lbt_converter.py",
+    "development/verification/lbt-converter-history/xval_figures.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/cross_validation/lbt_converter_history/README.md",
+    "docs/xval_lbt_converter_report.md"
+  ],
+  "reference_files": [],
+  "references": [
+    "2b-t/LB-t Converter and case JSON schema; J. Latt, Choice of units in lattice Boltzmann simulations (2008), as cited in the original report."
+  ],
+  "results": [],
+  "historical_evidence_gap": {
+    "reason": "Original raw full converter comparison report and case schemas were absent in the source Git tree. Only the archived published comparison is preserved; new path replay figures are not original results.",
+    "missing_original_results": [
+      "artifacts/xval_lbt_converter/xval_report.json"
+    ],
+    "missing_original_case_schemas": [
+      "artifacts/xval_lbt_converter/case_poiseuille_water.json",
+      "artifacts/xval_lbt_converter/case_cavity_air.json",
+      "artifacts/xval_lbt_converter/case_taylor_green_oil.json",
+      "artifacts/xval_lbt_converter/case_channel_low_re.json"
+    ]
+  },
+  "evidence": [
+    "benchmarks/cross_validation/lbt_converter_history/evidence/migration-replay-2026-12-01/fig_derived_comparison.png",
+    "benchmarks/cross_validation/lbt_converter_history/evidence/migration-replay-2026-12-01/fig_anchor_xval.png",
+    "benchmarks/cross_validation/lbt_converter_history/evidence/migration-replay-2026-12-01/fig_grid_convergence.png",
+    "docs/architecture/migrations/free-surface-and-unit-probe-handoff-2026-12-01.json",
+    "development/verification/free-surface-koerner-history/migration-path-replay.json.gz"
+  ]
+}

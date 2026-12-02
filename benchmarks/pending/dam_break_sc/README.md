@@ -152,3 +152,8 @@ PYTHONPATH=../../../src python run.py --a {40,80} --forcing {velocity_shift,guo}
  {"v": 0.7, "f": "/srv/tensor/shared/worktrees/bm_pd/benchmarks/pending/dam_break_sc/result.json", "k": "ruled_out[3]", "in_str": true},
  {"v": 0.8, "f": "/srv/tensor/shared/worktrees/bm_pd/benchmarks/pending/dam_break_sc/result.json", "k": "guo_forcing_investigation.stability.G", "in_str": true}]
 -->
+
+Historical spinodal density measurement driver and migration notes:
+[SCMP spinodal coexistence probe](../../../development/verification/scmp-spinodal-coexistence-history/README.md).
+The separate case-local static-droplet EOS driver remains in place. The original
+force-form evidence and all pending/terminal verdicts are unchanged.

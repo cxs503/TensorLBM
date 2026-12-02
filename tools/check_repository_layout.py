@@ -46,6 +46,10 @@ RETIRED_ROOT_DIRECTORIES = {
     "tmp",
 }
 RETIRED_FILES = {
+    "scripts/verify_koerner2d_cpu.py",
+    "scripts/measure_coexistence.py",
+    "scripts/verify_spalding_wall_moments.py",
+    "scripts/xval_figures.py",
     "scripts/run_two_layer_poiseuille_check.py",
     "scripts/gen_autograd_inverse_baseline.py",
     "scripts/pulse_metrics_probe.py",

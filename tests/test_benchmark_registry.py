@@ -25,6 +25,36 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertEqual(sum("pdf" in row["tutorial"] for row in records), 33)
         self.assertTrue(all(row["current_acceptance"] == "not_evaluated" for row in records))
 
+    def test_historical_wall_moment_and_converter_figures_are_discoverable(self):
+        for case, manual in (
+            (
+                "campaign:spalding_wall_moment_audit_history",
+                "docs/spalding_wall_moment_balance_2026-11-03.md",
+            ),
+            ("xval:lbt_converter_history", "docs/xval_lbt_converter_report.md"),
+        ):
+            (record,) = self.registry("--case", manual)
+            self.assertEqual(record["id"], case)
+            self.assertEqual(record["current_acceptance"], "not_evaluated")
+            variant = record["variants"][0]
+            self.assertIn(manual, variant["documentation"])
+            if case.startswith("xval:"):
+                self.assertEqual(variant["results"], [])
+                self.assertEqual(
+                    record["cross_validation"]["evidence_state"], "historical_incomplete"
+                )
+                self.assertEqual(
+                    record["cross_validation"]["historical_evidence_gap"][
+                        "missing_original_results"
+                    ],
+                    ["artifacts/xval_lbt_converter/xval_report.json"],
+                )
+                self.assertEqual(sum(x.endswith(".png") for x in variant["evidence"]), 3)
+            else:
+                (result,) = variant["results"]
+                self.assertIn("/migration-replay-2026-12-01/moments.json", result)
+                self.assertEqual(sum(x.endswith(".png") for x in variant["evidence"]), 1)
+
     def test_vortex_analytic_runner_and_actual_migration_outputs_are_searchable(self):
         (record,) = self.registry("--case", "campaign:vortex_identification_analytic")
         self.assertEqual(record["current_acceptance"], "not_evaluated")

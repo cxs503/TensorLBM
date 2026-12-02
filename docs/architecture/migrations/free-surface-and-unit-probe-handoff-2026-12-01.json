@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "base_main": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+  "base_main_tree": "9ae9baa9fdbf11dc7c2254934adb1306ab1bf1a4",
+  "dependent_draft_head": "8c3c7a2ee7c4cc9b8094d7f7b5226abe093c5866",
+  "base_candidate_tree": "4085a04676b116821f8b1a9a3d152db8f007cc21",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_count": {
+    "actual_main": 541,
+    "dependent_candidate": 500,
+    "after_expected": 496
+  },
+  "entries": [
+    {
+      "old_path": "scripts/verify_koerner2d_cpu.py",
+      "new_path": "development/verification/free-surface-koerner-history/verify_koerner2d_cpu.py",
+      "original_retained_path": "development/verification/free-surface-koerner-history/verify_koerner2d_cpu.py.txt",
+      "reason": "Historical free-surface CPU compatibility probe",
+      "original_git_blob": "48d5136186d8c7b5f37247a3d6316910d0b8e295",
+      "git_mode": "100644",
+      "original_sha256": "87851a85cdf4c0c02055738c73116005260ff4cdca74577d665d5cd44b0450b3",
+      "size_bytes": 5814,
+      "current_sha256": "d7fa74fcfa9940796d36c0b9089657f064ae94a1094fdbef45dda3aa02dd885a",
+      "current_size_bytes": 5814,
+      "byte_identical": false,
+      "executable_change": "checkout-relative root parent index 1 -> 3 only; Spalding usage docstring updated",
+      "probe_args": "--which dam --a 20 --steps 100",
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import math",
+        "import sys",
+        "import time",
+        "from pathlib import Path",
+        "import torch",
+        "from tensorlbm.d2q9 import equilibrium",
+        "from tensorlbm.free_surface_lbm_2d import GAS, INTERFACE, LIQUID, SOLID, free_surface_step_2d, init_fill_rectangular_2d, init_flags_from_fill_2d, init_mass_from_fill_2d, koerner_step_2d, total_liquid_inventory_2d, count_direct_liquid_gas_links_2d"
+      ],
+      "references_main": [],
+      "references_parent": []
+    },
+    {
+      "old_path": "scripts/measure_coexistence.py",
+      "new_path": "development/verification/scmp-spinodal-coexistence-history/measure_coexistence.py",
+      "original_retained_path": "development/verification/scmp-spinodal-coexistence-history/measure_coexistence.py.txt",
+      "reason": "Historical seeded spinodal density diagnostic distinct from case-local droplet driver",
+      "original_git_blob": "689351dd2a1f2f7ea58fa68fd57b27c6efa6e3b0",
+      "git_mode": "100644",
+      "original_sha256": "61cf955fa09718ffcc15202a5254505b36c05d80b8ab1bcf3077b607b8a6da38",
+      "size_bytes": 3217,
+      "current_sha256": "80c4a9e1b8caf7c23b75b1cd151de4430164e0b9f1f11532281df15cc79e009e",
+      "current_size_bytes": 3217,
+      "byte_identical": false,
+      "executable_change": "checkout-relative root parent index 1 -> 3 only; Spalding usage docstring updated",
+      "probe_args": "--psi exp --n 32 --steps 100 --seed 0",
+      "imports": [
+        "from __future__ import annotations",
+        "import argparse",
+        "import sys",
+        "from pathlib import Path",
+        "import numpy as np",
+        "import torch",
+        "from tensorlbm.d2q9 import equilibrium, macroscopic",
+        "from tensorlbm.multiphase import collide_sc_single_component, psi_carnahan_starling, psi_exp, psi_peng_robinson, psi_power",
+        "from tensorlbm.solver import stream"
+      ],
+      "references_main": [
+        "benchmarks/archived/x_campaign_20261004/xb_engine/src_patched/tensorlbm/multiphase.py",
+        "benchmarks/pending/dam_break_sc/force_form_sweep.json",
+        "docs/free_surface_architecture_gaps.md",
+        "src/tensorlbm/multiphase.py"
+      ],
+      "references_parent": [
+        "benchmarks/archived/x_campaign_20261004/xb_engine/src_patched/tensorlbm/multiphase.py",
+        "benchmarks/pending/dam_break_sc/force_form_sweep.json",
+        "docs/free_surface_architecture_gaps.md",
+        "src/tensorlbm/multiphase.py"
+      ]
+    },
+    {
+      "old_path": "scripts/verify_spalding_wall_moments.py",
+      "new_path": "development/verification/spalding-wall-moment-history/verify_spalding_wall_moments.py",
+      "original_retained_path": "development/verification/spalding-wall-moment-history/verify_spalding_wall_moments.py.txt",
+      "reason": "Historical manufactured wall-moment audit driver",
+      "original_git_blob": "7a4180e4858b5e53630697afe12be3ddcf2f1321",
+      "git_mode": "100644",
+      "original_sha256": "ce853e5f23ad0f8e44c8be7463a5b6e75f7e9db6158bfbe5d081b7c8a2ba8670",
+      "size_bytes": 11577,
+      "current_sha256": "b22a58d4e48755e3ecd6b58d10c33f2061bfcfe6cab10afb37e6145f99a4de59",
+      "current_size_bytes": 11623,
+      "byte_identical": false,
+      "executable_change": "checkout-relative root parent index 1 -> 3 only; Spalding usage docstring updated",
+      "probe_args": "",
+      "imports": [
+        "from __future__ import annotations",
+        "import json",
+        "import sys",
+        "from pathlib import Path",
+        "import torch",
+        "import tensorlbm.spalding_wall_model as swm",
+        "from tensorlbm.spalding_wall_model import apply_spalding_exchange_wall_model, sample_wall_exchange_velocity, solve_spalding_friction_velocity, spalding_u_plus_from_y_plus"
+      ],
+      "references_main": [
+        "docs/spalding_wall_moment_balance_2026-11-03.md"
+      ],
+      "references_parent": [
+        "docs/spalding_wall_moment_balance_2026-11-03.md"
+      ]
+    },
+    {
+      "old_path": "scripts/xval_figures.py",
+      "new_path": "development/verification/lbt-converter-history/xval_figures.py",
+      "original_retained_path": "development/verification/lbt-converter-history/xval_figures.py",
+      "reason": "Historical unit converter figures",
+      "original_git_blob": "636d93c396fb833b08efa69d0d6ee1f3a2aa5018",
+      "git_mode": "100644",
+      "original_sha256": "cc9faa272beeb8d5c2b4aa1031b71a7c72d98eb8fa334a3424f89b40cebc6dde",
+      "size_bytes": 4397,
+      "current_sha256": "cc9faa272beeb8d5c2b4aa1031b71a7c72d98eb8fa334a3424f89b40cebc6dde",
+      "current_size_bytes": 4397,
+      "byte_identical": true,
+      "executable_change": "none",
+      "probe_args": "",
+      "imports": [
+        "import json",
+        "import math",
+        "import numpy as np",
+        "import matplotlib",
+        "import matplotlib.pyplot as plt",
+        "from pathlib import Path",
+        "from tensorlbm.units.anchors import ANCHORS, TOLERANCES, build_case, evaluate",
+        "from tensorlbm.xval.xval_benchmark import XVAL_CASES, _make_bridge, _make_lbt_converter, _compare_derived_quantities, _anchor_xval, _grid_convergence_study"
+      ],
+      "references_main": [
+        "development/audit/m17719/AUDIT_SUMMARY.md",
+        "development/audit/m17719/verdict_m17719.sql",
+        "development/legacy/TensorLBM.sha256",
+        "docs/XVAL_LBM_REPORT.md",
+        "docs/board_audit_m17591.md"
+      ],
+      "references_parent": [
+        "development/audit/m17719/AUDIT_SUMMARY.md",
+        "development/audit/m17719/verdict_m17719.sql",
+        "development/legacy/TensorLBM.sha256",
+        "docs/XVAL_LBM_REPORT.md",
+        "docs/board_audit_m17591.md"
+      ]
+    }
+  ],
+  "actual_runtime": {
+    "platform": "CPU x86_64, Python 3.12, torch 2.15.0+cpu, NumPy 2.5.5, SciPy 1.17.0, matplotlib; canonical checkout src in PYTHONPATH; force CPU, OMP/MKL/OpenBLAS=1 (Koerner driver internally sets torch threads=8); MPLBACKEND=Agg",
+    "receipt": {
+      "path": "development/verification/free-surface-koerner-history/migration-path-replay.json.gz",
+      "sha256": "bfee540d5948f0ed2c4bc04c583d05c17973e4328d07e409658de5141329d480",
+      "size_bytes": 1448
+    },
+    "replays": {
+      "verify_koerner2d_cpu": "stdout equal excluding measured (Ns) wall time; 100 steps; legacy references and convention retained; not qualification",
+      "measure_coexistence": "same stdout; 100 steps, no convergence claim",
+      "verify_spalding_wall_moments": "same stdout and raw JSON/PNG byte for byte",
+      "xval_figures": "same stdout and three PNGs byte for byte"
+    },
+    "outputs": [
+      {
+        "path": "benchmarks/spalding_wall_moment_audit_history/evidence/migration-replay-2026-12-01/moments.json",
+        "before_sha256": "534f68f451d7cddf9cc71378679cafb72502dbb978b8ffd1aec66df2eeed1be8",
+        "sha256": "534f68f451d7cddf9cc71378679cafb72502dbb978b8ffd1aec66df2eeed1be8",
+        "size_bytes": 7875,
+        "provenance": "fresh actual path-replay, not recovered original"
+      },
+      {
+        "path": "benchmarks/spalding_wall_moment_audit_history/evidence/migration-replay-2026-12-01/spalding_wall_moments.png",
+        "before_sha256": "3edc60de948c97387db0de22caacd73ede437708bf60604eba6d7f1cc231e3bc",
+        "sha256": "3edc60de948c97387db0de22caacd73ede437708bf60604eba6d7f1cc231e3bc",
+        "size_bytes": 144529,
+        "provenance": "fresh actual path-replay, not recovered original"
+      },
+      {
+        "path": "benchmarks/cross_validation/lbt_converter_history/evidence/migration-replay-2026-12-01/fig_anchor_xval.png",
+        "before_sha256": "4664062160c2c0dde9c89762086d71ba8c15651632fd48ea97545e7fc16a343d",
+        "sha256": "4664062160c2c0dde9c89762086d71ba8c15651632fd48ea97545e7fc16a343d",
+        "size_bytes": 45783,
+        "provenance": "fresh actual path-replay, not recovered original"
+      },
+      {
+        "path": "benchmarks/cross_validation/lbt_converter_history/evidence/migration-replay-2026-12-01/fig_derived_comparison.png",
+        "before_sha256": "1db36aa830a8e6faa895a48f267079da061882a077b187df896cd0222cb9036b",
+        "sha256": "1db36aa830a8e6faa895a48f267079da061882a077b187df896cd0222cb9036b",
+        "size_bytes": 52313,
+        "provenance": "fresh actual path-replay, not recovered original"
+      },
+      {
+        "path": "benchmarks/cross_validation/lbt_converter_history/evidence/migration-replay-2026-12-01/fig_grid_convergence.png",
+        "before_sha256": "1939caf4aa189c2b34c339e72acb47d72caa669e841e7b4ed9eaf133ccbe7817",
+        "sha256": "1939caf4aa189c2b34c339e72acb47d72caa669e841e7b4ed9eaf133ccbe7817",
+        "size_bytes": 58365,
+        "provenance": "fresh actual path-replay, not recovered original"
+      }
+    ],
+    "embedded_date_note": "The original Spalding driver emits a constant date field 2026-11-03. The recorded run date is 2026-12-01; raw payload is unedited.",
+    "targeted_pytest": {
+      "command": "python -m pytest -q tests/test_spalding_wall_moment_balance.py tests/test_xval_lbt_converter.py",
+      "passed": 44,
+      "warnings": 2,
+      "qualification": "software checks, not full scientific requalification",
+      "triton": "absent; unrelated accelerator tests excluded from collection"
+    }
+  },
+  "new_case_ids": [
+    "campaign:spalding_wall_moment_audit_history",
+    "xval:lbt_converter_history"
+  ],
+  "missing_original_artifacts": [
+    "artifacts/spalding_wall_moments_2026-11-03/moments.json",
+    "artifacts/spalding_wall_moments_2026-11-03/spalding_wall_moments.png",
+    "artifacts/xval_lbt_converter/xval_report.json",
+    "artifacts/xval_lbt_converter/case_poiseuille_water.json",
+    "artifacts/xval_lbt_converter/case_cavity_air.json",
+    "artifacts/xval_lbt_converter/case_taylor_green_oil.json",
+    "artifacts/xval_lbt_converter/case_channel_low_re.json"
+  ],
+  "historical_references_retained": [
+    "benchmarks/pending/dam_break_sc/force_form_sweep.json",
+    "benchmarks/archived/x_campaign_20261004/xb_engine/src_patched/tensorlbm/multiphase.py",
+    "development/audit/m17719/AUDIT_SUMMARY.md",
+    "development/audit/m17719/verdict_m17719.sql",
+    "src/tensorlbm/multiphase.py"
+  ],
+  "scientific_acceptance": "not_evaluated",
+  "retained_roots": {
+    "scripts": "496 legacy files remain; hardware launchers, original artifact/CLI consumers and compatibility delegates are retained pending verification",
+    "xval": "incomplete compatibility and original evidence audit",
+    "models": "checkpoint input/published URL unresolved"
+  },
+  "historical_source_reference_note": "The canonical multiphase source docstring retains the historical script name because an earlier XVAL evidence ledger pins this source blob. This is provenance, not an executable import or launch dependency. Current command is given in docs/free_surface_architecture_gaps.md and the archive README."
+}
