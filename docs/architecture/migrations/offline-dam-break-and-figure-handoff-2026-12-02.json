@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "base_main": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+  "base_main_tree": "9ae9baa9fdbf11dc7c2254934adb1306ab1bf1a4",
+  "dependent_draft_head": "8c8b4d9603fba78c2216e116d253dbf8ddbcf611",
+  "base_candidate_tree": "71709e9f0f70b1156ead2b3dc6a7c12cb994dbd3",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_count": {
+    "actual_main": 541,
+    "dependent_candidate": 492,
+    "after_expected": 488
+  },
+  "entries": [
+    {
+      "old_path": "scripts/recompute_mm_errors.py",
+      "new_path": "benchmarks/dam_break_mm_reference_recomputation/recompute_mm_errors.py",
+      "original_retained_path": "development/verification/dam-break-mm-reference-history/recompute_mm_errors.py.txt",
+      "reason": "Case-local shared offline reference recomputation",
+      "original_git_blob": "cf8a748bbe4cb8b8d0c5fbd90a45a86c4aa8b3b6",
+      "git_mode": "100644",
+      "original_sha256": "d63ad8e7f31e642b698cef5777db228c68842b6ce061700952ae1d25078ee173",
+      "size_bytes": 8048,
+      "current_sha256": "2a6f55886295f58a13850da484bd146a808fd45f51d11b586d4f02e867010a44",
+      "current_size_bytes": 8111,
+      "byte_identical": false,
+      "reverse_path_edits": [
+        [
+          "Path(__file__).resolve().parents[2]",
+          "Path(__file__).resolve().parents[1]"
+        ],
+        [
+          "benchmarks/dam_break_mm_reference_recomputation/recompute_mm_errors.py",
+          "scripts/recompute_mm_errors.py"
+        ]
+      ],
+      "path_normalized_ast_equal": true,
+      "imports": [
+        "from __future__ import annotations",
+        "import csv",
+        "import json",
+        "import math",
+        "from pathlib import Path"
+      ],
+      "references_main": [
+        "benchmarks/pending/dam_break_3d_mm/README.md",
+        "benchmarks/pending/dam_break_sc/README.md",
+        "benchmarks/pending/dam_break_sc/result.json",
+        "benchmarks/pending/dam_break_sc/run.py"
+      ],
+      "references_parent": [
+        "benchmarks/pending/dam_break_3d_mm/README.md",
+        "benchmarks/pending/dam_break_sc/README.md",
+        "benchmarks/pending/dam_break_sc/result.json",
+        "benchmarks/pending/dam_break_sc/run.py"
+      ]
+    },
+    {
+      "old_path": "scripts/generate_acoustic_wave_figures.py",
+      "new_path": "development/verification/acoustic-wave-figure-history/generate_acoustic_wave_figures.py",
+      "original_retained_path": "development/verification/acoustic-wave-figure-history/generate_acoustic_wave_figures.py.txt",
+      "reason": "Historical acoustic figure helper",
+      "original_git_blob": "aa3fd6785a6e8a4b8de5452c386844e697ce38c1",
+      "git_mode": "100644",
+      "original_sha256": "8b65e53c3e275ad15c5db554748cabf13e40f551412d89468756070521222b89",
+      "size_bytes": 5556,
+      "current_sha256": "83284d5ede324323ec9f213559ba67325e8c550e7c0ca02d413a2d4285cc9868",
+      "current_size_bytes": 5568,
+      "byte_identical": false,
+      "reverse_path_edits": [
+        [
+          "os.path.dirname(__file__), \"..\", \"..\", \"..\", \"src\"",
+          "os.path.dirname(__file__), \"..\", \"src\""
+        ]
+      ],
+      "path_normalized_ast_equal": true,
+      "imports": [
+        "from __future__ import annotations",
+        "import base64",
+        "import io",
+        "import os",
+        "import sys",
+        "import matplotlib",
+        "import matplotlib.pyplot as plt",
+        "import numpy as np",
+        "from tensorlbm.acoustic_wave import CS_LATTICE, CS2_LATTICE, GaussianPulseConfig, SinusoidalWaveConfig, run_1d_sinusoidal_wave, run_2d_gaussian_pulse, run_dissipation_scan"
+      ],
+      "references_main": [],
+      "references_parent": []
+    },
+    {
+      "old_path": "scripts/generate_pore_scale_figures.py",
+      "new_path": "development/verification/pore-scale-flow-history/generate_pore_scale_figures.py",
+      "original_retained_path": "development/verification/pore-scale-flow-history/generate_pore_scale_figures.py.txt",
+      "reason": "Historical pore-scale figure helper",
+      "original_git_blob": "4fb0e565ecc95d739a774028c99672f4875148e3",
+      "git_mode": "100644",
+      "original_sha256": "f9fb80cb23aadc046cf2b9164f6b3af5650ee7c49251963a1206e082ae9a7812",
+      "size_bytes": 8617,
+      "current_sha256": "bec939106c7b093ca6ed64075b53d51c9837964ec2dae58166b3d71e8544e15c",
+      "current_size_bytes": 8643,
+      "byte_identical": false,
+      "reverse_path_edits": [
+        [
+          "os.path.dirname(__file__), \"..\", \"..\", \"..\", \"src\"",
+          "os.path.dirname(__file__), \"..\", \"src\""
+        ],
+        [
+          "Path(__file__).resolve().parents[3] / \"artifacts\" / \"pore_scale_flow\"",
+          "Path(__file__).parent / \"artifacts\" / \"pore_scale_flow\""
+        ]
+      ],
+      "path_normalized_ast_equal": true,
+      "imports": [
+        "from __future__ import annotations",
+        "import json",
+        "import math",
+        "import os",
+        "import sys",
+        "from pathlib import Path",
+        "import matplotlib",
+        "import matplotlib.pyplot as plt",
+        "import numpy as np",
+        "import torch",
+        "from tensorlbm.pore_scale_flow import PoreFlowConfig2D, PoreFlowConfig3D, analytical_parallel_plate_permeability, analytical_tube_permeability, compute_porosity, compute_specific_surface, kozeny_carman_permeability, make_parallel_plates_2d, make_cylindrical_tube_3d, make_sphere_pack_3d, make_gaussian_random_field_3d, make_ct_like_rock_3d, run_pore_flow_2d, run_pore_flow_3d"
+      ],
+      "references_main": [
+        "docs/pore_scale_flow/verification_report.md"
+      ],
+      "references_parent": [
+        "docs/pore_scale_flow/verification_report.md"
+      ]
+    },
+    {
+      "old_path": "scripts/generate_cavity_artifacts.py",
+      "new_path": "development/verification/cavity-lattice-comparison-history/generate_cavity_artifacts.py",
+      "original_retained_path": "development/verification/cavity-lattice-comparison-history/generate_cavity_artifacts.py",
+      "reason": "Historical coarse cavity comparison",
+      "original_git_blob": "76138902dd9a964c1c5cfaff53208c8019734f4d",
+      "git_mode": "100644",
+      "original_sha256": "ccd9d2e9f67e559ae2b53bddabab10c06ebb10981e094bd0b89f681d2c495b1c",
+      "size_bytes": 8747,
+      "current_sha256": "ccd9d2e9f67e559ae2b53bddabab10c06ebb10981e094bd0b89f681d2c495b1c",
+      "current_size_bytes": 8747,
+      "byte_identical": true,
+      "reverse_path_edits": [],
+      "path_normalized_ast_equal": true,
+      "imports": [
+        "from __future__ import annotations",
+        "import json",
+        "import time",
+        "from pathlib import Path",
+        "import matplotlib",
+        "import numpy as np",
+        "import torch",
+        "import matplotlib.pyplot as plt",
+        "from tensorlbm.boundary.boundaries3d import zou_he_moving_lid_3d",
+        "from tensorlbm.d3q19 import C as C19, OPPOSITE, equilibrium3d, macroscopic3d",
+        "from tensorlbm.d3q27 import OPPOSITE as OPPOSITE27, collide_mrt27, equilibrium27, macroscopic27, stream27",
+        "from tensorlbm.solver3d import collide_mrt3d"
+      ],
+      "references_main": [],
+      "references_parent": []
+    }
+  ],
+  "input_assets": [
+    {
+      "path": "benchmarks/pending/dam_break_3d_mm/outputs_remeasure/a16_g1e-04_rg1.0_result.json",
+      "git_mode": "100644",
+      "original_git_blob": "9b2f08f6292f56604cc6ade094f937c64d6c1682",
+      "sha256": "ac705dfa2d01f8449d5e8753a91a056f429102bb22c185c78193f070fa8c4d0e",
+      "size_bytes": 7433
+    },
+    {
+      "path": "benchmarks/pending/dam_break_3d_mm/outputs_remeasure/a32_g1e-04_rg1.0_result.json",
+      "git_mode": "100644",
+      "original_git_blob": "0c4823c3a9935dc08401623b30ecb825c8ddb3c5",
+      "sha256": "f67e2ad6a507de51f1d708dd736992cdef818a8e57b4bc68d23d42e7c0cd341f",
+      "size_bytes": 4734
+    },
+    {
+      "path": "benchmarks/pending/dam_break_sc/hist_a40.csv",
+      "git_mode": "100644",
+      "original_git_blob": "1f8b2a8752bc5a69df699435a3c8a02de6ac19a7",
+      "sha256": "8181f72ab653965942a6eae4a99260166c75e7866b984a86317b083b68571d94",
+      "size_bytes": 10502
+    },
+    {
+      "path": "benchmarks/pending/dam_break_sc/hist_a80.csv",
+      "git_mode": "100644",
+      "original_git_blob": "ca30d23c81ba51832fb4f34c5bc98286ad36bf5b",
+      "sha256": "a3d2cdfd77fde20ff7c148e6b49a436f744416051b497b222cf60cb7557a98af",
+      "size_bytes": 10502
+    },
+    {
+      "path": "benchmarks/pending/dam_break_sc/case_a40.json",
+      "git_mode": "100644",
+      "original_git_blob": "3d4821b4ff73b678cb01d47732aebd9a60972b04",
+      "sha256": "5a1162fe7bfd2e4c4bf00c833ce169df4646f51bec9386333b7abb81a576f5e1",
+      "size_bytes": 1077
+    },
+    {
+      "path": "benchmarks/pending/dam_break_sc/case_a80.json",
+      "git_mode": "100644",
+      "original_git_blob": "53ee0c148c0559abeeb02cba732f5c6ec80d4190",
+      "sha256": "d527107cff361c4858fe65580ac2999ce8188a6cf0a64d445af293cfe42c3bcc",
+      "size_bytes": 1075
+    }
+  ],
+  "actual_runtime": {
+    "platform": "CPU x86_64 Python 3.12; torch 2.15.0+cpu; NumPy 2.5.5; SciPy 1.17.0; actual source symlink to canonical checkout and real dependencies in two isolated scratch trees, copies of exact tracked scripts and real inputs; OMP/MKL/OpenBLAS 1; CUDA_VISIBLE_DEVICES empty; MPLBACKEND Agg",
+    "receipt": {
+      "path": "development/verification/dam-break-mm-reference-history/migration-path-replay.json.gz",
+      "sha256": "ceda4c5c2eb545f751613c9eaeb609a1d8ab512b2e8ffee63caa823e8c8272be",
+      "size_bytes": 10150
+    },
+    "commands": "python <script> from each isolated scratch root, no fake inputs, no writes to tracked historical output in checkout",
+    "outputs": [
+      {
+        "path": "benchmarks/verified/acoustics/evidence/migration-replay-2026-12-02/acoustic_wave_1d_comparison.png",
+        "before_relative_output": "artifacts/acoustic_wave_1d_comparison.png",
+        "after_relative_output": "artifacts/acoustic_wave_1d_comparison.png",
+        "before_sha256": "c31ea5a6a32db4a657c3644d3372d43ddb9d8c59ba99938accd85f91e1e9f95b",
+        "sha256": "c31ea5a6a32db4a657c3644d3372d43ddb9d8c59ba99938accd85f91e1e9f95b",
+        "size_bytes": 119318,
+        "byte_identical": true,
+        "only_normalized_timing_fields": [],
+        "provenance": "fresh actual path replay, not recovered original"
+      },
+      {
+        "path": "benchmarks/verified/acoustics/evidence/migration-replay-2026-12-02/acoustic_wave_2d_pulse.png",
+        "before_relative_output": "artifacts/acoustic_wave_2d_pulse.png",
+        "after_relative_output": "artifacts/acoustic_wave_2d_pulse.png",
+        "before_sha256": "87bddf260d5ced6c1fa22019ac327dff4e5a19ba303041d7f3fad0ad180d2bc4",
+        "sha256": "87bddf260d5ced6c1fa22019ac327dff4e5a19ba303041d7f3fad0ad180d2bc4",
+        "size_bytes": 88777,
+        "byte_identical": true,
+        "only_normalized_timing_fields": [],
+        "provenance": "fresh actual path replay, not recovered original"
+      },
+      {
+        "path": "benchmarks/verified/acoustics/evidence/migration-replay-2026-12-02/acoustic_wave_dispersion_dissipation.png",
+        "before_relative_output": "artifacts/acoustic_wave_dispersion_dissipation.png",
+        "after_relative_output": "artifacts/acoustic_wave_dispersion_dissipation.png",
+        "before_sha256": "9a302dfafb3f3538d0cb08253acf24a967fffe9875d134a37ebb81dd4dd4fb66",
+        "sha256": "9a302dfafb3f3538d0cb08253acf24a967fffe9875d134a37ebb81dd4dd4fb66",
+        "size_bytes": 95045,
+        "byte_identical": true,
+        "only_normalized_timing_fields": [],
+        "provenance": "fresh actual path replay, not recovered original"
+      },
+      {
+        "path": "benchmarks/cavity_lattice_comparison_history/evidence/migration-replay-2026-12-02/cavity_error_comparison.png",
+        "before_relative_output": "artifacts/cavity_3d_comparison/cavity_error_comparison.png",
+        "after_relative_output": "artifacts/cavity_3d_comparison/cavity_error_comparison.png",
+        "before_sha256": "48c4320971414da7ae2dc70ec899f63f9942d599a72e5edc07fd077600de4365",
+        "sha256": "48c4320971414da7ae2dc70ec899f63f9942d599a72e5edc07fd077600de4365",
+        "size_bytes": 27458,
+        "byte_identical": true,
+        "only_normalized_timing_fields": [],
+        "provenance": "fresh actual path replay, not recovered original"
+      },
+      {
+        "path": "benchmarks/cavity_lattice_comparison_history/evidence/migration-replay-2026-12-02/cavity_u_profile.png",
+        "before_relative_output": "artifacts/cavity_3d_comparison/cavity_u_profile.png",
+        "after_relative_output": "artifacts/cavity_3d_comparison/cavity_u_profile.png",
+        "before_sha256": "676a501ea436c43a1d34c87f7ad7cadf5e61bdbf7598224ceeb07f4e535b7479",
+        "sha256": "676a501ea436c43a1d34c87f7ad7cadf5e61bdbf7598224ceeb07f4e535b7479",
+        "size_bytes": 67920,
+        "byte_identical": true,
+        "only_normalized_timing_fields": [],
+        "provenance": "fresh actual path replay, not recovered original"
+      },
+      {
+        "path": "benchmarks/cavity_lattice_comparison_history/evidence/migration-replay-2026-12-02/cavity_v_profile.png",
+        "before_relative_output": "artifacts/cavity_3d_comparison/cavity_v_profile.png",
+        "after_relative_output": "artifacts/cavity_3d_comparison/cavity_v_profile.png",
+        "before_sha256": "7323b7edc8001ab048b8de2437daa991ffb9588af56f54ac08746be60c1dd204",
+        "sha256": "7323b7edc8001ab048b8de2437daa991ffb9588af56f54ac08746be60c1dd204",
+        "size_bytes": 74913,
+        "byte_identical": true,
+        "only_normalized_timing_fields": [],
+        "provenance": "fresh actual path replay, not recovered original"
+      },
+      {
+        "path": "benchmarks/pore_scale_flow_history/evidence/migration-replay-2026-12-02/fig01_parallel_plates.png",
+        "before_relative_output": "scripts/artifacts/pore_scale_flow/fig01_parallel_plates.png",
+        "after_relative_output": "artifacts/pore_scale_flow/fig01_parallel_plates.png",
+        "before_sha256": "454dac6c5442dbaabb796d3526c1a69f949681e141aa05d4606f699824e5dbc4",
+        "sha256": "454dac6c5442dbaabb796d3526c1a69f949681e141aa05d4606f699824e5dbc4",
+        "size_bytes": 74981,
+        "byte_identical": true,
+        "only_normalized_timing_fields": [],
+        "provenance": "fresh actual path replay, not recovered original"
+      },
+      {
+        "path": "benchmarks/pore_scale_flow_history/evidence/migration-replay-2026-12-02/fig02_tube_geometry.png",
+        "before_relative_output": "scripts/artifacts/pore_scale_flow/fig02_tube_geometry.png",
+        "after_relative_output": "artifacts/pore_scale_flow/fig02_tube_geometry.png",
+        "before_sha256": "c8af1ce158f60c8f86afe18a158a53b3aefd99ed8796ac317e20038f972aedbd",
+        "sha256": "c8af1ce158f60c8f86afe18a158a53b3aefd99ed8796ac317e20038f972aedbd",
+        "size_bytes": 36848,
+        "byte_identical": true,
+        "only_normalized_timing_fields": [],
+        "provenance": "fresh actual path replay, not recovered original"
+      },
+      {
+        "path": "benchmarks/pore_scale_flow_history/evidence/migration-replay-2026-12-02/fig03_sphere_pack.png",
+        "before_relative_output": "scripts/artifacts/pore_scale_flow/fig03_sphere_pack.png",
+        "after_relative_output": "artifacts/pore_scale_flow/fig03_sphere_pack.png",
+        "before_sha256": "a0c2cafc1924cfc63fb1e8935cb9594361c9351b3e6ece294925408ec8617d3c",
+        "sha256": "a0c2cafc1924cfc63fb1e8935cb9594361c9351b3e6ece294925408ec8617d3c",
+        "size_bytes": 34819,
+        "byte_identical": true,
+        "only_normalized_timing_fields": [],
+        "provenance": "fresh actual path replay, not recovered original"
+      },
+      {
+        "path": "benchmarks/pore_scale_flow_history/evidence/migration-replay-2026-12-02/fig04_grf.png",
+        "before_relative_output": "scripts/artifacts/pore_scale_flow/fig04_grf.png",
+        "after_relative_output": "artifacts/pore_scale_flow/fig04_grf.png",
+        "before_sha256": "098d5f0a8188626abf4002259d62348966d583263d64c8df5dde7d12b219f465",
+        "sha256": "098d5f0a8188626abf4002259d62348966d583263d64c8df5dde7d12b219f465",
+        "size_bytes": 33051,
+        "byte_identical": true,
+        "only_normalized_timing_fields": [],
+        "provenance": "fresh actual path replay, not recovered original"
+      },
+      {
+        "path": "benchmarks/pore_scale_flow_history/evidence/migration-replay-2026-12-02/fig05_ct_like.png",
+        "before_relative_output": "scripts/artifacts/pore_scale_flow/fig05_ct_like.png",
+        "after_relative_output": "artifacts/pore_scale_flow/fig05_ct_like.png",
+        "before_sha256": "ecab2ef0c310cb849d2fb6a90cd387e9e9498eed253154d66b7b6c4d94b3c6b8",
+        "sha256": "ecab2ef0c310cb849d2fb6a90cd387e9e9498eed253154d66b7b6c4d94b3c6b8",
+        "size_bytes": 31504,
+        "byte_identical": true,
+        "only_normalized_timing_fields": [],
+        "provenance": "fresh actual path replay, not recovered original"
+      },
+      {
+        "path": "benchmarks/pore_scale_flow_history/evidence/migration-replay-2026-12-02/fig06_kozeny_carman.png",
+        "before_relative_output": "scripts/artifacts/pore_scale_flow/fig06_kozeny_carman.png",
+        "after_relative_output": "artifacts/pore_scale_flow/fig06_kozeny_carman.png",
+        "before_sha256": "47e5fd20622fe720d38856c1d0a17eb6dd24025b5300e71a6df8cc61aa4ddf8f",
+        "sha256": "47e5fd20622fe720d38856c1d0a17eb6dd24025b5300e71a6df8cc61aa4ddf8f",
+        "size_bytes": 71412,
+        "byte_identical": true,
+        "only_normalized_timing_fields": [],
+        "provenance": "fresh actual path replay, not recovered original"
+      },
+      {
+        "path": "benchmarks/pending/dam_break_recompute_mm.json",
+        "before_relative_output": "benchmarks/pending/dam_break_recompute_mm.json",
+        "after_relative_output": "benchmarks/pending/dam_break_recompute_mm.json",
+        "before_sha256": "c12ecb94bb93935cc74aba04017f84bdb6f01b0c71f9cb1fc07e2038548e9c0c",
+        "sha256": "c12ecb94bb93935cc74aba04017f84bdb6f01b0c71f9cb1fc07e2038548e9c0c",
+        "size_bytes": 9402,
+        "byte_identical": true,
+        "only_normalized_timing_fields": [],
+        "provenance": "original shared result reproduced byte-identically"
+      },
+      {
+        "path": "benchmarks/pore_scale_flow_history/evidence/migration-replay-2026-12-02/report.json",
+        "before_relative_output": "scripts/artifacts/pore_scale_flow/report.json",
+        "after_relative_output": "artifacts/pore_scale_flow/report.json",
+        "before_sha256": "bf120090a66794bd3cbba12986631f081a1c62db24628d4b03bb37d0e2abfcca",
+        "sha256": "bf120090a66794bd3cbba12986631f081a1c62db24628d4b03bb37d0e2abfcca",
+        "size_bytes": 37740,
+        "byte_identical": true,
+        "only_normalized_timing_fields": [],
+        "provenance": "fresh actual path replay, not recovered original"
+      },
+      {
+        "path": "benchmarks/cavity_lattice_comparison_history/evidence/migration-replay-2026-12-02/results.json",
+        "before_relative_output": "artifacts/cavity_3d_comparison/results.json",
+        "after_relative_output": "artifacts/cavity_3d_comparison/results.json",
+        "before_sha256": "6092b8269078f553fdc837748297d4f0c067490b2978d706beeba5996939b31e",
+        "sha256": "0c0696e42bb60658fa90d7d45acdc40847c55a775767760a336ea7b8adac8a55",
+        "size_bytes": 1371,
+        "byte_identical": false,
+        "only_normalized_timing_fields": [
+          "d3q19.elapsed_s",
+          "d3q27.elapsed_s"
+        ],
+        "provenance": "fresh actual path replay, not recovered original"
+      }
+    ],
+    "original_shared_result": {
+      "path": "benchmarks/pending/dam_break_recompute_mm.json",
+      "sha256": "c12ecb94bb93935cc74aba04017f84bdb6f01b0c71f9cb1fc07e2038548e9c0c",
+      "size_bytes": 9402,
+      "rerender_both_byte_identical": true,
+      "solver_invoked": false
+    },
+    "stdout_normalization": "scratch-root prefix, pore-scale output placement and cavity printed measured elapsed seconds only",
+    "scientific_scope": "actual path parity; acoustic/pore/cavity figures not qualification; pore synthetic geometries are not measured CT, cavity Re mismatch retained"
+  },
+  "missing_original_artifacts": [
+    "artifacts/pore_scale_flow/report.json",
+    "artifacts/cavity_3d_comparison/results.json",
+    "artifacts/acoustic_wave_1d_comparison.png",
+    "artifacts/acoustic_wave_2d_pulse.png",
+    "artifacts/acoustic_wave_dispersion_dissipation.png",
+    "artifacts/cavity_3d_comparison/cavity_error_comparison.png",
+    "artifacts/cavity_3d_comparison/cavity_u_profile.png",
+    "artifacts/cavity_3d_comparison/cavity_v_profile.png",
+    "scripts/artifacts/pore_scale_flow/fig01_parallel_plates.png",
+    "scripts/artifacts/pore_scale_flow/fig02_tube_geometry.png",
+    "scripts/artifacts/pore_scale_flow/fig03_sphere_pack.png",
+    "scripts/artifacts/pore_scale_flow/fig04_grf.png",
+    "scripts/artifacts/pore_scale_flow/fig05_ct_like.png",
+    "scripts/artifacts/pore_scale_flow/fig06_kozeny_carman.png",
+    "scripts/artifacts/pore_scale_flow/report.json"
+  ],
+  "new_case_ids": [
+    "campaign:dam_break_mm_reference_recomputation",
+    "campaign:pore_scale_flow_history",
+    "campaign:cavity_lattice_comparison_history"
+  ],
+  "updated_existing_case": [
+    "acoustics"
+  ],
+  "scientific_acceptance": "not_evaluated",
+  "retained_roots": {
+    "scripts": "488 files remain, including active hardware launchers and original artifact dependencies",
+    "xval": "342 files with incomplete compatibility or original evidence; prior blocked canonical checks retained",
+    "models": "published checkpoint original-input/URL unresolved"
+  },
+  "historical_reference_retention": "Original shared result path and existing raw case JSON old script reference preserved as provenance; active instructions use new case-local driver."
+}

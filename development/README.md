@@ -24,3 +24,7 @@ inputs and links to any maintained benchmark they support.
 - [Historical unit-converter figures](verification/lbt-converter-history/README.md)
 - [Pressure-gradient wall assessor original source](verification/pressure-gradient-wall-reference-history/README.md)
 - [Historical lid-wall and external anchor studies](verification/lid_wall_diff_anchor_history/README.md)
+- [Historical Martin–Moyce recomputation](verification/dam-break-mm-reference-history/README.md)
+- [Historical acoustic-wave figure generator](verification/acoustic-wave-figure-history/README.md)
+- [Historical pore-scale flow verification](verification/pore-scale-flow-history/README.md)
+- [Coarse cavity lattice comparison](verification/cavity-lattice-comparison-history/README.md)

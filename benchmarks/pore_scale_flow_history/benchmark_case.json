@@ -1,0 +1,40 @@
+{
+  "scope": "Historical pore-scale report with low-resolution limitation and synthetic CT-like geometries. New figures and report are actual path replays only; not real CT or scientific qualification.",
+  "criteria": {
+    "historical_parallel_plates_threshold": 0.02,
+    "historical_low_resolution_limitation": "retained",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/pore-scale-flow-history/generate_pore_scale_figures.py",
+    "src/tensorlbm/pore_scale_flow.py",
+    "tests/test_pore_scale_flow.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/pore_scale_flow_history/README.md",
+    "docs/pore_scale_flow/verification_report.md"
+  ],
+  "reference_files": [],
+  "references": [
+    "docs/pore_scale_flow/verification_report.md"
+  ],
+  "results": [
+    "benchmarks/pore_scale_flow_history/evidence/migration-replay-2026-12-02/report.json"
+  ],
+  "evidence": [
+    "benchmarks/pore_scale_flow_history/evidence/migration-replay-2026-12-02/fig01_parallel_plates.png",
+    "benchmarks/pore_scale_flow_history/evidence/migration-replay-2026-12-02/fig02_tube_geometry.png",
+    "benchmarks/pore_scale_flow_history/evidence/migration-replay-2026-12-02/fig03_sphere_pack.png",
+    "benchmarks/pore_scale_flow_history/evidence/migration-replay-2026-12-02/fig04_grf.png",
+    "benchmarks/pore_scale_flow_history/evidence/migration-replay-2026-12-02/fig05_ct_like.png",
+    "benchmarks/pore_scale_flow_history/evidence/migration-replay-2026-12-02/fig06_kozeny_carman.png",
+    "docs/architecture/migrations/offline-dam-break-and-figure-handoff-2026-12-02.json",
+    "development/verification/dam-break-mm-reference-history/migration-path-replay.json.gz",
+    "development/verification/pore-scale-flow-history/generate_pore_scale_figures.py.txt"
+  ],
+  "missing_original_artifacts": [
+    "artifacts/pore_scale_flow/report.json"
+  ],
+  "fresh_output_provenance": "actual path replay, not historical artifact recovery"
+}

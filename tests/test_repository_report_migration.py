@@ -49,6 +49,81 @@ class RepositoryReportMigrationTests(unittest.TestCase):
     def setUpClass(cls):
         cls.ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8"))
 
+    def test_offline_dam_break_and_figure_handoff_preserves_original_result(self):
+        import gzip
+
+        path = LEDGER_PATH.parent / "offline-dam-break-and-figure-handoff-2026-12-02.json"
+        ledger = json.loads(path.read_text())
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            rows = {
+                row["old_path"]: row["new_path"]
+                for row in csv.DictReader(stream)
+                if row["verification"] == path.relative_to(REPO).as_posix()
+            }
+        self.assertEqual(rows, {row["old_path"]: row["new_path"] for row in ledger["entries"]})
+        self.assertEqual(len(rows), 4)
+        for row in ledger["entries"]:
+            self.assertFalse((REPO / row["old_path"]).exists())
+            original = REPO / row["original_retained_path"]
+            destination = REPO / row["new_path"]
+            self.assert_fingerprint(original, row["original_sha256"], row["size_bytes"])
+            self.assert_fingerprint(destination, row["current_sha256"], row["current_size_bytes"])
+            mode, blob = subprocess.check_output(
+                ["git", "ls-files", "-s", "--", row["original_retained_path"]],
+                cwd=REPO, text=True,
+            ).split()[:2]
+            self.assertEqual((mode, blob), (row["git_mode"], row["original_git_blob"]))
+            normalized = destination.read_text()
+            for old, new in row["reverse_path_edits"]:
+                normalized = normalized.replace(old, new)
+            self.assertEqual(ast.dump(ast.parse(normalized)), ast.dump(ast.parse(original.read_bytes())))
+            if row["byte_identical"]:
+                self.assertEqual(original.read_bytes(), destination.read_bytes())
+        self.assertEqual(len(ledger["input_assets"]), 6)
+        for row in ledger["input_assets"]:
+            self.assert_fingerprint(REPO / row["path"], row["sha256"], row["size_bytes"])
+            self.assertEqual(
+                subprocess.check_output(
+                    ["git", "ls-files", "-s", "--", row["path"]], cwd=REPO, text=True
+                ).split()[:2],
+                [row["git_mode"], row["original_git_blob"]],
+            )
+        runtime = ledger["actual_runtime"]
+        rec = runtime["receipt"]
+        self.assert_fingerprint(REPO / rec["path"], rec["sha256"], rec["size_bytes"])
+        raw = json.loads(gzip.decompress((REPO / rec["path"]).read_bytes()))
+        for row in ledger["entries"]:
+            name = Path(row["old_path"]).stem
+            self.assertEqual(raw["before"][name + ".exit"], "0\n")
+            self.assertEqual(raw["after"][name + ".exit"], "0\n")
+            self.assertEqual(raw["before"][name + ".stderr"], raw["after"][name + ".stderr"])
+        self.assertEqual(len(runtime["outputs"]), 15)
+        pngs = [row for row in runtime["outputs"] if row["path"].endswith(".png")]
+        self.assertEqual(len(pngs), 12)
+        for row in runtime["outputs"]:
+            self.assert_fingerprint(REPO / row["path"], row["sha256"], row["size_bytes"])
+            if row["byte_identical"]:
+                self.assertEqual(row["before_sha256"], row["sha256"])
+            if row["path"].endswith(".json"):
+                key = row["after_relative_output"]
+                before, after = [raw[stage][key].encode() for stage in ("before", "after")]
+                self.assertEqual(hashlib.sha256(before).hexdigest(), row["before_sha256"])
+                self.assertEqual(after, (REPO / row["path"]).read_bytes())
+                x, y = json.loads(before), json.loads(after)
+                for field in row["only_normalized_timing_fields"]:
+                    group, key = field.split(".")
+                    x[group].pop(key)
+                    y[group].pop(key)
+                self.assertEqual(x, y)
+        shared = runtime["original_shared_result"]
+        self.assertFalse(shared["solver_invoked"])
+        self.assertTrue(shared["rerender_both_byte_identical"])
+        self.assert_fingerprint(REPO / shared["path"], shared["sha256"], shared["size_bytes"])
+        self.assertEqual(raw["before"][shared["path"]], raw["after"][shared["path"]])
+        for missing in ledger["missing_original_artifacts"]:
+            self.assertFalse(subprocess.check_output(["git", "ls-files", "--", missing], cwd=REPO))
+        self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+
     def test_reference_assessor_and_ghia_path_replays_keep_provenance(self):
         import gzip
 

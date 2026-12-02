@@ -147,7 +147,7 @@ CT 扫描类合成岩石几何三个横截面。
 - 测试: `tests/test_pore_scale_flow.py` (29 tests, all passed)
 - 图件: `artifacts/pore_scale_flow/fig*.png`
 - 报告数据: `artifacts/pore_scale_flow/report.json`
-- 生成脚本: `scripts/generate_pore_scale_figures.py`
+- 生成脚本: `development/verification/pore-scale-flow-history/generate_pore_scale_figures.py`
 
 ## 8. 局限
 
@@ -159,3 +159,9 @@ CT 扫描类合成岩石几何三个横截面。
 ---
 *报告生成时间: 2026-11-10*
 *TensorLBM 版本: 见 `src/tensorlbm/_version.py`*
+
+Repository layout follow-up (2026-12-02):
+[historical case discovery and fresh path replay](../../benchmarks/pore_scale_flow_history/README.md).
+The original report data and figures were not tracked at the migration source
+revision; new output is explicitly labeled and does not replace them or
+establish a new scientific acceptance.

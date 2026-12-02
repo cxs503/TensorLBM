@@ -25,6 +25,28 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertEqual(sum("pdf" in row["tutorial"] for row in records), 33)
         self.assertTrue(all(row["current_acceptance"] == "not_evaluated" for row in records))
 
+    def test_offline_mm_recomputation_and_historical_figures_are_discoverable(self):
+        (record,) = self.registry("--case", "benchmarks/pending/dam_break_recompute_mm.json")
+        self.assertEqual(record["id"], "campaign:dam_break_mm_reference_recomputation")
+        self.assertEqual(record["current_acceptance"], "not_evaluated")
+        self.assertEqual(len(record["variants"][0]["reference_files"]), 6)
+        self.assertEqual(
+            record["variants"][0]["results"], ["benchmarks/pending/dam_break_recompute_mm.json"]
+        )
+        (record,) = self.registry("--case", "docs/pore_scale_flow/verification_report.md")
+        self.assertEqual(record["id"], "campaign:pore_scale_flow_history")
+        self.assertEqual(record["current_acceptance"], "not_evaluated")
+        self.assertEqual(sum(p.endswith(".png") for p in record["variants"][0]["evidence"]), 6)
+        (record,) = self.registry("--case", "campaign:cavity_lattice_comparison_history")
+        self.assertEqual(record["current_acceptance"], "not_evaluated")
+        self.assertEqual(sum(p.endswith(".png") for p in record["variants"][0]["evidence"]), 3)
+        (record,) = self.registry(
+            "--case",
+            "benchmarks/verified/acoustics/evidence/migration-replay-2026-12-02/acoustic_wave_1d_comparison.png",
+        )
+        self.assertEqual(record["id"], "acoustics")
+        self.assertEqual(record["current_acceptance"], "not_evaluated")
+
     def test_reference_assessors_and_distinct_lid_wall_histories_are_discoverable(self):
         (record,) = self.registry("--case", "campaign:pressure_gradient_wall_reference_history")
         self.assertEqual(record["current_acceptance"], "not_evaluated")
