@@ -1231,6 +1231,28 @@ def run_lid_driven_cavity(config: LidDrivenCavityConfig) -> Path:
             "quoted without its convention (m16740)."
         )
 
+    # pytest-baseline-reference (upstream pylbm tests/baseline convention):
+    # every production run writes its final state as a reference block so
+    # the regression suite can compare run-vs-committed-baseline with
+    # machine precision.  Missing baseline = hard error in the test.
+    from .baseline_io import save_baseline_block
+
+    ref_block_path = run_dir / "reference_block.npz"
+    save_baseline_block(
+        ref_block_path,
+        {
+            "ux": ux.detach().cpu().numpy(),
+            "uy": uy.detach().cpu().numpy(),
+            "rho": rho.detach().cpu().numpy(),
+        },
+        case=(
+            f"lid_driven_cavity_nx{nx}_re{re_int}"
+            f"_uin{config.u_lid}_steps{config.n_steps}"
+        ),
+        config={**asdict(config), "output_root": str(config.output_root)},
+    )
+    logger.info("Saved reference block: %s", ref_block_path)
+
     meta_path = run_dir / "run_metadata.json"
     meta_path.write_text(
         json.dumps(metadata, indent=2, sort_keys=True) + "\n",
