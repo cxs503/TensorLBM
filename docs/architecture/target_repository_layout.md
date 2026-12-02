@@ -356,3 +356,5 @@ the published report, seven original gate evidence files and the case ID. The re
 round-one layered Poiseuille archive retains its existing paths.
 
 The [MCMP report evidence and T3 snapshot ledger](migrations/mcmp-report-evidence-and-t3-snapshot-2026-12-02.json) records the offline reconstruction of four report figures, the preserved Round 3 audit section, and the coverage snapshot version refresh.
+
+The [machine-asserted XVAL gate migration ledger](migrations/xval-machine-assertion-gate-2026-12-03.json) places the live m29203 runner and its evidence under the owning benchmark. Its original report URL and command forward to the benchmark, and the old default output directory remains ignored.

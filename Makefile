@@ -121,7 +121,7 @@ clean:
 # gate (real solver runs vs analytic/experimental anchors, fail-closed on NaN,
 # writes results.json/kpi.csv/provenance.json + figures; exit 0 iff all pass)
 xval-gate:
-	PYTHONPATH=src $(PYTHON) xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py --cases fast
+	PYTHONPATH=src $(PYTHON) benchmarks/cross_validation/xval_machine_assertion_gate/run_xval.py --cases fast
 
 # anchor XVAL-LBM-ORACLE-MINIMAL-D2Q9-FS: Körner free-surface dam break vs Martin & Moyce 1952
 xval-oracle-d2q9:
