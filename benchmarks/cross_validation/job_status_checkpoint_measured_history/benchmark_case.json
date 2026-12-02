@@ -1,0 +1,46 @@
+{
+  "scope": "Measured comparison of actual job status/checkpoint runtime against the recorded MF-LBM transition reference table; historical report includes injected-clock trigger checks and current probe deliberately does not. Software checkpoint parity is not a physical science acceptance or an external executable reproduction.",
+  "criteria": {
+    "scope": "Archived original records only. Use each original record for its own criterion and status. No current acceptance or threshold changes.",
+    "historical_result_records": [
+      "docs/evidence/xval_job_status_checkpoint_measured/evidence.json",
+      "docs/evidence/xval_job_status_checkpoint_measured/parity_curve.json"
+    ],
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/job_checkpoint.py",
+    "src/tensorlbm/verification/job_status_checkpoint_measured.py",
+    "examples/xval_job_status_checkpoint_measured_report.py",
+    "tests/test_xval_job_status_checkpoint_measured.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/cross_validation/job_status_checkpoint_measured_history/README.md",
+    "docs/XVAL_LBM_JOB_STATUS_CHECKPOINT_MEASURED.md",
+    "development/audit/m17970/m17970_xval_lbm_job_status_checkpoint_machine.md"
+  ],
+  "reference_files": [],
+  "references": [
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/xval_job_status_checkpoint_measured/evidence.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/xval_job_status_checkpoint_measured/parity_curve.json"
+    }
+  ],
+  "results": [
+    "docs/evidence/xval_job_status_checkpoint_measured/evidence.json",
+    "docs/evidence/xval_job_status_checkpoint_measured/parity_curve.json"
+  ],
+  "evidence": [
+    "docs/evidence/xval_job_status_checkpoint_measured/fig_integrity_checks.png",
+    "docs/evidence/xval_job_status_checkpoint_measured/fig_resume_parity.png",
+    "docs/evidence/xval_job_status_checkpoint_measured/fig_transition_matrix.png",
+    "development/verification/engineering_evidence_history/replay-checkpoint-2026-12-01/current-checkpoint.json",
+    "development/verification/engineering_evidence_history/replay-checkpoint-2026-12-01/executed-probe.py.txt",
+    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json"
+  ]
+}

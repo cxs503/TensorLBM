@@ -1,0 +1,67 @@
+{
+  "scope": "Historical flat-plate V4/V5 wall source, same-configuration L256/L384/L512 friction sequence and checkpoint-only wall diagnostics. The admitted historical grid sequence is not a new physical verification and is not a substitute for SUBOFF wall validation.",
+  "criteria": {
+    "scope": "Archived original records only. Use each original record for its own criterion and status. No current acceptance or threshold changes.",
+    "historical_result_records": [
+      "docs/evidence/flat-plate-v4-v5-wall-source-comparison-r1.json",
+      "docs/evidence/flat-plate-v5-equivalent-l256-32000-r1.json",
+      "docs/evidence/flat-plate-v5-equivalent-l384-48000-r1.json",
+      "docs/evidence/flat-plate-v5-l256-l384-interim-r1.json",
+      "docs/evidence/flat-plate-v5-l256-l384-l512-convergence-admitted-r1.json",
+      "docs/evidence/flat-plate-v5-l256-l384-l512-convergence-r1.json"
+    ],
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "examples/flat_plate_wall_model_validate.py",
+    "examples/flat_plate_convergence_assess.py",
+    "scripts/inspect_flat_plate_wall_checkpoint.py",
+    "src/tensorlbm/flat_plate_wall_model.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/flat_plate_wall_model_history/README.md",
+    "docs/flat-plate-wall-model-validation.md"
+  ],
+  "reference_files": [],
+  "references": [
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/flat-plate-v4-v5-wall-source-comparison-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/flat-plate-v5-equivalent-l256-32000-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/flat-plate-v5-equivalent-l384-48000-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/flat-plate-v5-l256-l384-interim-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/flat-plate-v5-l256-l384-l512-convergence-admitted-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/flat-plate-v5-l256-l384-l512-convergence-r1.json"
+    }
+  ],
+  "results": [
+    "docs/evidence/flat-plate-v4-v5-wall-source-comparison-r1.json",
+    "docs/evidence/flat-plate-v5-equivalent-l256-32000-r1.json",
+    "docs/evidence/flat-plate-v5-equivalent-l384-48000-r1.json",
+    "docs/evidence/flat-plate-v5-l256-l384-interim-r1.json",
+    "docs/evidence/flat-plate-v5-l256-l384-l512-convergence-admitted-r1.json",
+    "docs/evidence/flat-plate-v5-l256-l384-l512-convergence-r1.json"
+  ],
+  "evidence": [
+    "docs/evidence/flat-plate-v5-equivalent-l256-final-wall-audit-r1.json",
+    "docs/evidence/flat-plate-v5-equivalent-l256-step12288-wall-audit-r1.json",
+    "docs/evidence/wall-traction-source-moment-audit-r1.json",
+    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json"
+  ]
+}

@@ -1,0 +1,380 @@
+{
+  "scope": "Nested/SUBOFF four-level geometry, allocation, SGS, wall exchange, startup, population health and resistance histories. Receipts span different versions, configurations, devices and time windows; retain every rejection and diagnostic-only result. Raw remote checkpoints/inputs are not independently recovered; no claim of a current or verified resistance result.",
+  "criteria": {
+    "scope": "Archived original records only. Use each original record for its own criterion and status. No current acceptance or threshold changes.",
+    "historical_result_records": [
+      "docs/evidence/amr-crossing-link-reflux-pulse-r1.json",
+      "docs/evidence/suboff-l120-aff8-low-memory-allocation-r1.json",
+      "docs/evidence/suboff-nested-gradient-sgs-defaults-rejected-r1.json",
+      "docs/evidence/suboff-nested-gradient-sgs-periodic-boundary-rejected-r1.json",
+      "docs/evidence/suboff-nested-gradient-sgs-unmasked-solid-rejected-r1.json",
+      "docs/evidence/suboff-nested-l120-interface-instability-rejected-r1.json",
+      "docs/evidence/suboff-nested-l150-interface-instability-rejected-r1.json",
+      "docs/evidence/suboff-nested-l150-re2k-startup-r1.json",
+      "docs/evidence/suboff-nested-l90-bidirectional-transfer-rejected-r1.json",
+      "docs/evidence/suboff-nested-l90-continuation-startup-r1.json",
+      "docs/evidence/suboff-nested-l90-crossing-link-reflux-rejected-r1.json",
+      "docs/evidence/suboff-nested-l90-expanded-wall24-rejected-r1.json",
+      "docs/evidence/suboff-nested-l90-expanded-wall32-rejected-r1.json",
+      "docs/evidence/suboff-nested-l90-injection-rejected-r1.json",
+      "docs/evidence/suboff-nested-l90-kinetic-filter-w2s10-rejected-r1.json",
+      "docs/evidence/suboff-nested-l90-kinetic-filter-w4s02-rejected-r1.json",
+      "docs/evidence/suboff-nested-l90-no-wall-stress-rejected-r1.json",
+      "docs/evidence/suboff-nested-l90-regularized-prolongation-rejected-r1.json",
+      "docs/evidence/suboff-nested-l90-slow-re-ramp-rejected-r1.json",
+      "docs/evidence/suboff-nested-l90-smagorinsky-sensitivity-step2400-r1.json",
+      "docs/evidence/suboff-nested-l90-split-wall-rejected-r1.json",
+      "docs/evidence/suboff-nested-l90-v3-rejected-r1.json",
+      "docs/evidence/suboff-nested-v10-l90-rejected-r1.json",
+      "docs/evidence/suboff-nested-v13-no-inlet-sponge-rejected-r1.json",
+      "docs/evidence/suboff-nested-v14-crosses-v32-failure-window-r1.json",
+      "docs/evidence/suboff-nested-v20-l90-integration-r1.json",
+      "docs/evidence/suboff-nested-v20-l90-longtime-sensitivity-r1.json",
+      "docs/evidence/suboff-nested-v23-natural-kbc-integration-r1.json",
+      "docs/evidence/suboff-nested-v23-natural-kbc-longtime-rejected-r1.json",
+      "docs/evidence/suboff-nested-v23-surface-pressure-observer-rejected-r1.json",
+      "docs/evidence/suboff-nested-v25-re500k-short-rejected-r1.json",
+      "docs/evidence/suboff-nested-v30-re200k-12k-rejected-r1.json",
+      "docs/evidence/suboff-nested-v30-wale100-rejected-r1.json",
+      "docs/evidence/suboff-nested-v31-vreman100-rejected-r1.json",
+      "docs/evidence/suboff-nested-v32-natural-kbc-root-failure-r1.json",
+      "docs/evidence/suboff-nested-v33-cs010-longtime-rejected-r1.json",
+      "docs/evidence/suboff-nested-v34-v36-link-force-decomposition-r1.json",
+      "docs/evidence/suboff-surface-pressure-observer-candidates-rejected-r1.json",
+      "docs/evidence/suboff-v12-aff8-four-level-l90-preflight-r1.json",
+      "docs/evidence/suboff-v12-four-level-force-aggregation-rejected-r1.json",
+      "docs/evidence/suboff-v12-four-level-l120-memory-preflight-r1.json",
+      "docs/evidence/suboff-v12-four-level-l90-3k-rejected-r1.json",
+      "docs/evidence/suboff-v12-four-level-l90-allocation-rejected-r1.json",
+      "docs/evidence/suboff-v12-four-level-l90-step750-integration-r1.json",
+      "docs/evidence/suboff-v17-chunked-memory-calibration-r1.json",
+      "docs/evidence/suboff-v23-compiled-step750-throughput-r1.json",
+      "docs/evidence/suboff-v23-re200k-l90-3k-rejected-r1.json",
+      "docs/evidence/suboff-v23-re200k-step1500-components-r1.json",
+      "docs/evidence/suboff-v23-v29-wall-exchange-ab-final-r1.json",
+      "docs/evidence/suboff-v23-v29-wall-exchange-ab-step1500-r1.json",
+      "docs/evidence/suboff-v28-scaled-wall-allocation-r1.json",
+      "docs/evidence/suboff-v8-equivalent-l150-rejected-r1.json",
+      "docs/evidence/suboff-v9-l120-32k-longtime-rejected-r1.json",
+      "docs/evidence/suboff-v9-l120-single-grid-rejected-r1.json"
+    ],
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "examples/suboff_nested_static_amr_smoke.py",
+    "examples/suboff_nested_convergence_assess.py",
+    "examples/suboff_static_amr_resistance.py",
+    "examples/suboff_static_amr_resistance_v5.py",
+    "scripts/assess_nested_startup.py",
+    "scripts/inspect_nested_suboff_checkpoint.py",
+    "scripts/inspect_nested_suboff_wall_checkpoint.py",
+    "scripts/inspect_suboff_surface_pressure_checkpoint.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/suboff_nested_amr_history/README.md",
+    "docs/SUBOFF_VALIDATION.md",
+    "docs/benchmarks/suboff_cd_re_20260821.md",
+    "docs/benchmarks/suboff_geo_campaign_20260822.md"
+  ],
+  "reference_files": [],
+  "references": [
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/amr-crossing-link-reflux-pulse-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-l120-aff8-low-memory-allocation-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-gradient-sgs-defaults-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-gradient-sgs-periodic-boundary-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-gradient-sgs-unmasked-solid-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-l120-interface-instability-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-l150-interface-instability-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-l150-re2k-startup-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-l90-bidirectional-transfer-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-l90-continuation-startup-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-l90-crossing-link-reflux-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-l90-expanded-wall24-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-l90-expanded-wall32-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-l90-injection-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-l90-kinetic-filter-w2s10-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-l90-kinetic-filter-w4s02-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-l90-no-wall-stress-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-l90-regularized-prolongation-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-l90-slow-re-ramp-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-l90-smagorinsky-sensitivity-step2400-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-l90-split-wall-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-l90-v3-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-v10-l90-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-v13-no-inlet-sponge-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-v14-crosses-v32-failure-window-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-v20-l90-integration-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-v20-l90-longtime-sensitivity-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-v23-natural-kbc-integration-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-v23-natural-kbc-longtime-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-v23-surface-pressure-observer-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-v25-re500k-short-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-v30-re200k-12k-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-v30-wale100-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-v31-vreman100-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-v32-natural-kbc-root-failure-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-v33-cs010-longtime-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-nested-v34-v36-link-force-decomposition-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-surface-pressure-observer-candidates-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-v12-aff8-four-level-l90-preflight-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-v12-four-level-force-aggregation-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-v12-four-level-l120-memory-preflight-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-v12-four-level-l90-3k-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-v12-four-level-l90-allocation-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-v12-four-level-l90-step750-integration-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-v17-chunked-memory-calibration-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-v23-compiled-step750-throughput-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-v23-re200k-l90-3k-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-v23-re200k-step1500-components-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-v23-v29-wall-exchange-ab-final-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-v23-v29-wall-exchange-ab-step1500-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-v28-scaled-wall-allocation-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-v8-equivalent-l150-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-v9-l120-32k-longtime-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/suboff-v9-l120-single-grid-rejected-r1.json"
+    }
+  ],
+  "results": [
+    "docs/evidence/amr-crossing-link-reflux-pulse-r1.json",
+    "docs/evidence/suboff-l120-aff8-low-memory-allocation-r1.json",
+    "docs/evidence/suboff-nested-gradient-sgs-defaults-rejected-r1.json",
+    "docs/evidence/suboff-nested-gradient-sgs-periodic-boundary-rejected-r1.json",
+    "docs/evidence/suboff-nested-gradient-sgs-unmasked-solid-rejected-r1.json",
+    "docs/evidence/suboff-nested-l120-interface-instability-rejected-r1.json",
+    "docs/evidence/suboff-nested-l150-interface-instability-rejected-r1.json",
+    "docs/evidence/suboff-nested-l150-re2k-startup-r1.json",
+    "docs/evidence/suboff-nested-l90-bidirectional-transfer-rejected-r1.json",
+    "docs/evidence/suboff-nested-l90-continuation-startup-r1.json",
+    "docs/evidence/suboff-nested-l90-crossing-link-reflux-rejected-r1.json",
+    "docs/evidence/suboff-nested-l90-expanded-wall24-rejected-r1.json",
+    "docs/evidence/suboff-nested-l90-expanded-wall32-rejected-r1.json",
+    "docs/evidence/suboff-nested-l90-injection-rejected-r1.json",
+    "docs/evidence/suboff-nested-l90-kinetic-filter-w2s10-rejected-r1.json",
+    "docs/evidence/suboff-nested-l90-kinetic-filter-w4s02-rejected-r1.json",
+    "docs/evidence/suboff-nested-l90-no-wall-stress-rejected-r1.json",
+    "docs/evidence/suboff-nested-l90-regularized-prolongation-rejected-r1.json",
+    "docs/evidence/suboff-nested-l90-slow-re-ramp-rejected-r1.json",
+    "docs/evidence/suboff-nested-l90-smagorinsky-sensitivity-step2400-r1.json",
+    "docs/evidence/suboff-nested-l90-split-wall-rejected-r1.json",
+    "docs/evidence/suboff-nested-l90-v3-rejected-r1.json",
+    "docs/evidence/suboff-nested-v10-l90-rejected-r1.json",
+    "docs/evidence/suboff-nested-v13-no-inlet-sponge-rejected-r1.json",
+    "docs/evidence/suboff-nested-v14-crosses-v32-failure-window-r1.json",
+    "docs/evidence/suboff-nested-v20-l90-integration-r1.json",
+    "docs/evidence/suboff-nested-v20-l90-longtime-sensitivity-r1.json",
+    "docs/evidence/suboff-nested-v23-natural-kbc-integration-r1.json",
+    "docs/evidence/suboff-nested-v23-natural-kbc-longtime-rejected-r1.json",
+    "docs/evidence/suboff-nested-v23-surface-pressure-observer-rejected-r1.json",
+    "docs/evidence/suboff-nested-v25-re500k-short-rejected-r1.json",
+    "docs/evidence/suboff-nested-v30-re200k-12k-rejected-r1.json",
+    "docs/evidence/suboff-nested-v30-wale100-rejected-r1.json",
+    "docs/evidence/suboff-nested-v31-vreman100-rejected-r1.json",
+    "docs/evidence/suboff-nested-v32-natural-kbc-root-failure-r1.json",
+    "docs/evidence/suboff-nested-v33-cs010-longtime-rejected-r1.json",
+    "docs/evidence/suboff-nested-v34-v36-link-force-decomposition-r1.json",
+    "docs/evidence/suboff-surface-pressure-observer-candidates-rejected-r1.json",
+    "docs/evidence/suboff-v12-aff8-four-level-l90-preflight-r1.json",
+    "docs/evidence/suboff-v12-four-level-force-aggregation-rejected-r1.json",
+    "docs/evidence/suboff-v12-four-level-l120-memory-preflight-r1.json",
+    "docs/evidence/suboff-v12-four-level-l90-3k-rejected-r1.json",
+    "docs/evidence/suboff-v12-four-level-l90-allocation-rejected-r1.json",
+    "docs/evidence/suboff-v12-four-level-l90-step750-integration-r1.json",
+    "docs/evidence/suboff-v17-chunked-memory-calibration-r1.json",
+    "docs/evidence/suboff-v23-compiled-step750-throughput-r1.json",
+    "docs/evidence/suboff-v23-re200k-l90-3k-rejected-r1.json",
+    "docs/evidence/suboff-v23-re200k-step1500-components-r1.json",
+    "docs/evidence/suboff-v23-v29-wall-exchange-ab-final-r1.json",
+    "docs/evidence/suboff-v23-v29-wall-exchange-ab-step1500-r1.json",
+    "docs/evidence/suboff-v28-scaled-wall-allocation-r1.json",
+    "docs/evidence/suboff-v8-equivalent-l150-rejected-r1.json",
+    "docs/evidence/suboff-v9-l120-32k-longtime-rejected-r1.json",
+    "docs/evidence/suboff-v9-l120-single-grid-rejected-r1.json"
+  ],
+  "evidence": [
+    "docs/evidence/grid-quality-lattice-unit-correction-r1.json",
+    "docs/evidence/suboff-nested-v19-sgs-audit-step900-r1.json",
+    "docs/evidence/suboff-nested-v20-equivalent-l90-12k-wall-audit-r1.json",
+    "docs/evidence/suboff-nested-v20-sgs-audit-step1500-r1.json",
+    "docs/evidence/suboff-nested-v20-sgs-audit-step2400-r1.json",
+    "docs/evidence/suboff-nested-v20-sgs-audit-step5250-r1.json",
+    "docs/evidence/suboff-nested-v20-sgs-audit-step600-r1.json",
+    "docs/evidence/suboff-nested-v21-sgs-audit-step2400-r1.json",
+    "docs/evidence/suboff-nested-v21-sgs-audit-step600-r1.json",
+    "docs/evidence/suboff-nested-v22-sgs-audit-step2400-r1.json",
+    "docs/evidence/suboff-nested-v23-equivalent-l90-3k-wall-audit-r1.json",
+    "docs/evidence/suboff-nested-v23-equivalent-l90-3k-wall-audit-r2.json",
+    "docs/evidence/suboff-nested-v23-equivalent-l90-3k-wall-audit-r3.json",
+    "docs/evidence/suboff-nested-v28-gradient-sgs-audit-step300-r1.json",
+    "docs/evidence/suboff-nested-v28-gradient-sgs-audit-step600-r1.json",
+    "docs/evidence/suboff-nested-v29-gradient-sgs-audit-step300-r1.json",
+    "docs/evidence/suboff-nested-v29-gradient-sgs-audit-step600-r1.json",
+    "docs/evidence/suboff-nested-v30-gradient-sgs-audit-step600-r1.json",
+    "docs/evidence/suboff-nested-v30-step6000-wall-persistence-r1.json",
+    "docs/evidence/suboff-nested-wall-exchange-scaling-r1.json",
+    "docs/evidence/suboff-wall-exchange-yplus-policy-r1.json",
+    "docs/evidence/wall-traction-source-moment-audit-r1.json",
+    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json"
+  ]
+}

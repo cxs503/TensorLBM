@@ -25,6 +25,74 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertEqual(sum("pdf" in row["tutorial"] for row in records), 33)
         self.assertTrue(all(row["current_acceptance"] == "not_evaluated" for row in records))
 
+    def test_historical_engineering_receipts_have_exact_owners_without_promotion(self):
+        ledger = json.loads(
+            (
+                ROOT / "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json"
+            ).read_text()
+        )
+        records = {r["id"]: r for r in self.registry("--json")}
+        index = json.loads(
+            subprocess.check_output(
+                [sys.executable, "tools/benchmark_registry.py", "--evidence-index"],
+                cwd=ROOT,
+            )
+        )
+        by_path = {asset["path"]: asset for asset in index["assets"]}
+        self.assertEqual(len(ledger["entries"]), 141)
+        self.assertEqual(len(ledger["new_case_ids"]), 11)
+        for cid in ledger["new_case_ids"]:
+            self.assertEqual(records[cid]["current_acceptance"], "not_evaluated")
+        assigned = non_benchmark = 0
+        for row in ledger["entries"]:
+            path = row["path"]
+            with self.subTest(path=path):
+                payload = (ROOT / path).read_bytes()
+                self.assertEqual(len(payload), row["size_bytes"])
+                self.assertEqual(hashlib.sha256(payload).hexdigest(), row["original_sha256"])
+                if path.endswith(".json"):
+                    raw = json.loads(payload)
+                    self.assertEqual(raw.get("status"), row["recorded_status"])
+                    self.assertEqual(
+                        raw.get("physical_validation"), row["recorded_physical_validation"]
+                    )
+                asset = by_path[path]
+                self.assertEqual(asset["git_oid"], row["original_git_blob"])
+                self.assertEqual(asset["git_mode"], row["git_mode"])
+                links = {link["case_id"]: link["roles"] for link in asset["case_links"]}
+                self.assertEqual(set(links), set(row["case_roles"]))
+                for cid, role in row["case_roles"].items():
+                    self.assertIn(role, links[cid])
+                    self.assertIn(path, records[cid]["variants"][0][role])
+                if row["case_roles"]:
+                    assigned += 1
+                else:
+                    non_benchmark += 1
+                    self.assertIn("CI quarantine", row["non_benchmark_reason"])
+        self.assertEqual((assigned, non_benchmark), (140, 1))
+        unassigned = [
+            asset["path"]
+            for asset in index["assets"]
+            if asset["path"].startswith("docs/evidence/")
+            and not asset["directory_case_ids"]
+            and not asset["case_links"]
+        ]
+        self.assertEqual(unassigned, ["docs/evidence/ci-quarantine-burndown-r1.json"])
+        replay = ledger["checkpoint_runtime_replay"]
+        for row in replay["assets"]:
+            payload = (ROOT / row["path"]).read_bytes()
+            self.assertEqual(len(payload), row["size_bytes"])
+            self.assertEqual(hashlib.sha256(payload).hexdigest(), row["sha256"])
+        receipt_path = next(
+            row["path"] for row in replay["assets"] if row["path"].endswith(".json")
+        )
+        receipt = json.loads((ROOT / receipt_path).read_text())
+        self.assertEqual(receipt["transitions"]["total_pairs"], 25)
+        self.assertEqual(receipt["transitions"]["agreement_pct"], 100.0)
+        self.assertTrue(receipt["resume_parity"]["final_population_bit_identical"])
+        self.assertEqual(receipt["resume_parity"]["max_abs_population_diff"], 0.0)
+        self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+
     def test_octree_drag_history_has_searchable_candidate_and_rejected_receipts(self):
         case_id = "campaign:octree_sphere_drag_history"
         (record,) = self.registry("--case", case_id)

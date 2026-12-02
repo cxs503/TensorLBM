@@ -1,0 +1,52 @@
+{
+  "scope": "Historical collision operator cross-validation, recovered molecular viscosity, gradient SGS and high-Re limiting audits. These are method/operator diagnostics, not a hull/flow scientific acceptance.",
+  "criteria": {
+    "scope": "Archived original records only. Use each original record for its own criterion and status. No current acceptance or threshold changes.",
+    "historical_result_records": [
+      "docs/evidence/collision-matrix-cross-validation-r1.json",
+      "docs/evidence/collision-viscosity-audit-r1.json",
+      "docs/evidence/collision-viscosity-gradient-sgs-audit-r1.json",
+      "docs/evidence/collision-viscosity-high-re-limit-r1.json"
+    ],
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/collision_matrix_cross_validation.py",
+    "src/tensorlbm/collision_viscosity_audit.py",
+    "examples/collision_viscosity_audit.py",
+    "scripts/assess_collision_viscosity_schedule.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/collision_viscosity_precision_history/README.md",
+    "docs/collision_matrix_cross_validation_r1.md"
+  ],
+  "reference_files": [],
+  "references": [
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/collision-matrix-cross-validation-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/collision-viscosity-audit-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/collision-viscosity-gradient-sgs-audit-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/collision-viscosity-high-re-limit-r1.json"
+    }
+  ],
+  "results": [
+    "docs/evidence/collision-matrix-cross-validation-r1.json",
+    "docs/evidence/collision-viscosity-audit-r1.json",
+    "docs/evidence/collision-viscosity-gradient-sgs-audit-r1.json",
+    "docs/evidence/collision-viscosity-high-re-limit-r1.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json"
+  ]
+}

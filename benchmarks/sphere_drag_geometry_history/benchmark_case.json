@@ -1,0 +1,94 @@
+{
+  "scope": "Different historical Re=100 sphere grid, inlet/domain, collision and BFL observer investigations. Earlier admitted R9/R12/R15 does not validate later projected-pressure candidates or current code; distinct from AMR route and octree cases.",
+  "criteria": {
+    "scope": "Archived original records only. Use each original record for its own criterion and status. No current acceptance or threshold changes.",
+    "historical_result_records": [
+      "docs/evidence/natural-kbc-sphere-r9-cross-collision-r1.json",
+      "docs/evidence/sphere-cross-validation-r1.json",
+      "docs/evidence/sphere-domain-and-inlet-sensitivity-r1.json",
+      "docs/evidence/sphere-v10-projected-linear-r9-rejected-r1.json",
+      "docs/evidence/sphere-v4-bounded-natural-kbc-convergence-r1.json",
+      "docs/evidence/sphere-v4-bounded-natural-kbc-interim-r1.json",
+      "docs/evidence/sphere-v7-no-inlet-r9-r12-r15-convergence-r1.json",
+      "docs/evidence/sphere-v9-corrected-bfl-r15-interim-r1.json",
+      "docs/evidence/sphere-v9-corrected-bfl-r9-interim-r1.json",
+      "docs/evidence/sphere-v9-corrected-bfl-r9-r12-r15-convergence-admitted-r1.json"
+    ],
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "examples/sphere_bfl_cv_validate.py",
+    "examples/sphere_grid_convergence_assess.py",
+    "examples/sphere_domain_convergence_assess.py",
+    "examples/sphere_boundary_factorial_assess.py",
+    "examples/sphere_inlet_sponge_sensitivity_assess.py",
+    "scripts/assess_sphere_projected_pressure.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/sphere_drag_geometry_history/README.md",
+    "docs/GAP-LBM-SPHERE_curved_boundary_verification.md",
+    "docs/GAP-LBM-SPHERE_v2_root_cause_and_fix.md",
+    "docs/GAP-LBM-SPHERE_v3_converged_control_verdict.md"
+  ],
+  "reference_files": [],
+  "references": [
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/natural-kbc-sphere-r9-cross-collision-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/sphere-cross-validation-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/sphere-domain-and-inlet-sensitivity-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/sphere-v10-projected-linear-r9-rejected-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/sphere-v4-bounded-natural-kbc-convergence-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/sphere-v4-bounded-natural-kbc-interim-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/sphere-v7-no-inlet-r9-r12-r15-convergence-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/sphere-v9-corrected-bfl-r15-interim-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/sphere-v9-corrected-bfl-r9-interim-r1.json"
+    },
+    {
+      "title": "Original historical record (its own method/reference/acceptance scope)",
+      "source": "docs/evidence/sphere-v9-corrected-bfl-r9-r12-r15-convergence-admitted-r1.json"
+    }
+  ],
+  "results": [
+    "docs/evidence/natural-kbc-sphere-r9-cross-collision-r1.json",
+    "docs/evidence/sphere-cross-validation-r1.json",
+    "docs/evidence/sphere-domain-and-inlet-sensitivity-r1.json",
+    "docs/evidence/sphere-v10-projected-linear-r9-rejected-r1.json",
+    "docs/evidence/sphere-v4-bounded-natural-kbc-convergence-r1.json",
+    "docs/evidence/sphere-v4-bounded-natural-kbc-interim-r1.json",
+    "docs/evidence/sphere-v7-no-inlet-r9-r12-r15-convergence-r1.json",
+    "docs/evidence/sphere-v9-corrected-bfl-r15-interim-r1.json",
+    "docs/evidence/sphere-v9-corrected-bfl-r9-interim-r1.json",
+    "docs/evidence/sphere-v9-corrected-bfl-r9-r12-r15-convergence-admitted-r1.json"
+  ],
+  "evidence": [
+    "docs/evidence/bfl-link-fraction-and-reconstruction-correction-r1.json",
+    "docs/evidence/farfield-vs-channel-cd-comparison.json",
+    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json"
+  ]
+}
