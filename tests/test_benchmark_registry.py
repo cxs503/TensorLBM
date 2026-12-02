@@ -25,6 +25,36 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertEqual(sum("pdf" in row["tutorial"] for row in records), 33)
         self.assertTrue(all(row["current_acceptance"] == "not_evaluated" for row in records))
 
+    def test_octree_drag_history_has_searchable_candidate_and_rejected_receipts(self):
+        case_id = "campaign:octree_sphere_drag_history"
+        (record,) = self.registry("--case", case_id)
+        self.assertEqual(record["current_acceptance"], "not_evaluated")
+        variant = record["variants"][0]
+        self.assertEqual(len(variant["results"]), 5)
+        status_by_path = {
+            path: json.loads((ROOT / path).read_text())["status"] for path in variant["results"]
+        }
+        self.assertEqual(status_by_path["docs/evidence/octree-p3-final-r2.json"], "admitted")
+        self.assertEqual(
+            status_by_path["docs/evidence/octree-r10-current-geometry-4k-rejected-r1.json"],
+            "rejected",
+        )
+        self.assertEqual(
+            status_by_path["docs/evidence/octree-dmax2-highre-development-r1.json"],
+            "development_stable_not_physically_accepted",
+        )
+        for path in variant["results"]:
+            (found,) = self.registry("--case", path)
+            self.assertEqual(found["id"], case_id)
+        self.assertIn(
+            "docs/octree_integrated_cd_investigation_20260922.md", variant["documentation"]
+        )
+        self.assertIn(
+            "development/verification/octree-sphere-diagnostics/diag_bfl_tau_chain.py",
+            variant["source"],
+        )
+        self.assertIn("scripts/diag_ghost_hosts.py", variant["source"])
+
     def test_bitwise_and_capillary_cases_expose_archived_reports_without_promotion(self):
         (bitwise,) = self.registry("--case", "campaign:xval_bitwise_refdata")
         variant = bitwise["variants"][0]

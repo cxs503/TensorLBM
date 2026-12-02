@@ -1,0 +1,970 @@
+{
+  "environment": {
+    "architecture": "x86_64",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.5",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TORCH_DEVICE_BACKEND_AUTOLOAD": "0"
+    }
+  },
+  "before": {
+    "diag_bfl_tau_chain": {
+      "sha256": "07c0b9c527c74028b095f32c0d0702a7003f60f950b8d1951296714987a1256f",
+      "imports": [
+        "import argparse",
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.cascaded_collision import collide_cascaded_d3q19",
+        "from tensorlbm.d3q19 import C, equilibrium3d",
+        "from tensorlbm.octree_boundary.bfl import bfl_apply_gather, bfl_ramp_wall_velocity, leaf_force_weights",
+        "from tensorlbm.octree_boundary.force import ShellForceLedger, build_shell_control_volume, convert_leaf_force_to_l1",
+        "from tensorlbm.octree_boundary.geometry import SHELL_OUTSIDE, SOLID, FANOUT, build_octree_shell",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan, step_octree_shell",
+        "from tensorlbm.solver3d import stream3d",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry, root_advance",
+        "from tensorlbm.sponge_layer import build_sponge_sigma_3d",
+        "from tensorlbm.static_block_amr import AMRAdvanceResult, NestedStaticBlockAMR3D, StaticBlockAMRConfig",
+        "from tensorlbm.d3q19 import macroscopic3d"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "cli_help",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "d59e772c80d981d8ca9d1fb4273de8f7371ac692444763a13e1f77c3e3e9f3c9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_costheta_steady": {
+      "sha256": "f936eda623d62363d85a9b22e28c3ea549c1c221fe0d0cb5b2b12a9c58e89fbd",
+      "imports": [
+        "import argparse",
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.cascaded_collision import collide_cascaded_d3q19",
+        "from tensorlbm.d3q19 import C, equilibrium3d, macroscopic3d",
+        "from tensorlbm.octree_boundary.bfl import bfl_apply_gather, bfl_ramp_wall_velocity, leaf_force_weights",
+        "from tensorlbm.octree_boundary.force import ShellForceLedger, build_shell_control_volume, convert_leaf_force_to_l1",
+        "from tensorlbm.octree_boundary.geometry import SHELL_OUTSIDE, SOLID, build_octree_shell",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan, step_octree_shell",
+        "from tensorlbm.solver3d import stream3d",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry, root_advance",
+        "from tensorlbm.sponge_layer import build_sponge_sigma_3d",
+        "from tensorlbm.static_block_amr import AMRAdvanceResult, NestedStaticBlockAMR3D, StaticBlockAMRConfig"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "cli_help",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "5d31822ea082446d740dd75caf20406f28de63dabc3e0549d51d425c911b3963",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_cv_components": {
+      "sha256": "95158dcdac10e44d8a465d2c9369ddf30090d661cd91d4e40f29d342d83f9fe5",
+      "imports": [
+        "import argparse",
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.control_volume_force import fluid_momentum, streaming_momentum_import",
+        "from tensorlbm.cumulant import collide_cumulant_d3q19",
+        "from tensorlbm.d3q19 import C, equilibrium3d",
+        "from tensorlbm.octree_boundary.bfl import bfl_apply_gather, bfl_ramp_wall_velocity, leaf_force_weights",
+        "from tensorlbm.octree_boundary.force import ShellForceLedger, build_shell_control_volume, convert_leaf_force_to_l1",
+        "from tensorlbm.octree_boundary.geometry import build_octree_shell",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan, step_octree_shell",
+        "from tensorlbm.solver3d import stream3d",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry, root_advance",
+        "from tensorlbm.sponge_layer import build_sponge_sigma_3d",
+        "from tensorlbm.static_block_amr import AMRAdvanceResult, NestedStaticBlockAMR3D, StaticBlockAMRConfig",
+        "from tensorlbm.cascaded_collision import collide_cascaded_d3q19",
+        "from tensorlbm.cascaded_collision import collide_cascaded_d3q19"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "cli_help",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "994a0eacce5e34cbfb1ad5bba999939ea54145cbe1505fe97dbf9430f72abf69",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_geo_r6_r8": {
+      "sha256": "6f7c5502b2ca89c31a650f01c5e227c5a6524fd0c3d21ad37b6e7c960222de6a",
+      "imports": [
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.d3q19 import equilibrium3d",
+        "from tensorlbm.octree_boundary.geometry import build_octree_shell",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry",
+        "from tensorlbm.static_block_amr import NestedStaticBlockAMR3D, StaticBlockAMRConfig",
+        "from tensorlbm.octree_boundary.stepping import build_shell_coarse_links"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "static_geometry",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "87385becba81d401f0ee3a8a6e6a8fa9adc4288567013960d1c48146977088c9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_ghost_hosts": {
+      "sha256": "543119fc30459956e420cc69dde22584ad9231074d110eb0dc7a179d9c2b6103",
+      "imports": [
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.d3q19 import C, OPPOSITE, equilibrium3d",
+        "from tensorlbm.octree_boundary.geometry import SHELL_OUTSIDE, SOLID, build_octree_shell",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry",
+        "from tensorlbm.static_block_amr import NestedStaticBlockAMR3D, StaticBlockAMRConfig",
+        "from collections import Counter"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "static_geometry",
+      "compatibility": {
+        "exit": 1,
+        "stdout_sha256": "283276cf3b05ea4f79753ebc583867e5182f266b92de6730a23bda2a302c8a24",
+        "stderr_sha256": "f231155726c2dc53332eefd19fcf2a37910443b4ea596444283efe2f8d51d146"
+      }
+    },
+    "diag_ghost_outer_feed": {
+      "sha256": "f5bec3bc49e9d8bb44c8e89a2810159b47a5473b7ee6688b7c5ce3dc4e2a84c4",
+      "imports": [
+        "import argparse",
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.cumulant import collide_cumulant_d3q19",
+        "from tensorlbm.d3q19 import equilibrium3d, macroscopic3d",
+        "from tensorlbm.octree_boundary.bfl import bfl_apply_gather, bfl_ramp_wall_velocity, leaf_force_weights",
+        "from tensorlbm.octree_boundary.force import ShellForceLedger",
+        "from tensorlbm.octree_boundary.geometry import build_octree_shell",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan, fill_ghost, step_octree_shell",
+        "from tensorlbm.solver3d import stream3d",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry, root_advance",
+        "from tensorlbm.sponge_layer import build_sponge_sigma_3d",
+        "from tensorlbm.static_block_amr import AMRAdvanceResult, NestedStaticBlockAMR3D, StaticBlockAMRConfig"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "cli_help",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "4357fc0e0fa9bf2b7879bfa811a8ca94422c6abd0f476a5b1e17051727ca439e",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_ghost_sign": {
+      "sha256": "c35f37fbdbb00725a0d59a9c561239f01bd4f05c467ace9526bef09fb721bc90",
+      "imports": [
+        "import torch",
+        "from tensorlbm.d3q19 import C, equilibrium3d",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan, build_plane_shell",
+        "from tensorlbm.refinement import BoxRegion"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "static_geometry",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "b787d28b9e5109ff7114199fe6c679c0738c22a19b3382121e08b4f65964f6e8",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_l1_outer_bc": {
+      "sha256": "95ee7d5db4f264d547ec8cd9df2f8cba37f903939f922d7745a03e730a2395c9",
+      "imports": [
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.cascaded_collision import collide_cascaded_d3q19",
+        "from tensorlbm.d3q19 import equilibrium3d, macroscopic3d",
+        "from tensorlbm.octree_boundary.geometry import build_octree_shell",
+        "from tensorlbm.solver3d import stream3d",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry, root_advance",
+        "from tensorlbm.sponge_layer import build_sponge_sigma_3d",
+        "from tensorlbm.static_block_amr import AMRAdvanceResult, NestedStaticBlockAMR3D, StaticBlockAMRConfig"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "imports_only_no_time_stepping"
+    },
+    "diag_mem_links": {
+      "sha256": "d7384f20050d0d48ef595f47ee9da08d492824e9d0ff825c02a1f254a883f328",
+      "imports": [
+        "import argparse",
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.cascaded_collision import collide_cascaded_d3q19",
+        "from tensorlbm.d3q19 import C, equilibrium3d",
+        "from tensorlbm.octree_boundary.bfl import bfl_apply_gather, bfl_ramp_wall_velocity, leaf_force_weights",
+        "from tensorlbm.octree_boundary.force import ShellForceLedger, build_shell_control_volume, convert_leaf_force_to_l1",
+        "from tensorlbm.octree_boundary.geometry import SHELL_OUTSIDE, SOLID, FANOUT, build_octree_shell",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan, step_octree_shell",
+        "from tensorlbm.solver3d import stream3d",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry, root_advance",
+        "from tensorlbm.sponge_layer import build_sponge_sigma_3d",
+        "from tensorlbm.static_block_amr import AMRAdvanceResult, NestedStaticBlockAMR3D, StaticBlockAMRConfig"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "cli_help",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "7388fee303911a841c95cd4b9330f18b9492a695fd1f779033d295b5154a69c1",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_momentum_audit": {
+      "sha256": "be11aace3762dae84160e4c2e728eaf7fdf7ec076a378b906008892f4a26200f",
+      "imports": [
+        "import argparse",
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.control_volume_force import fluid_momentum, streaming_momentum_import",
+        "from tensorlbm.cascaded_collision import collide_cascaded_d3q19",
+        "from tensorlbm.d3q19 import C, equilibrium3d",
+        "from tensorlbm.octree_boundary.bfl import bfl_apply_gather, bfl_ramp_wall_velocity, leaf_force_weights",
+        "from tensorlbm.octree_boundary.force import ShellForceLedger, build_shell_control_volume, convert_leaf_force_to_l1",
+        "from tensorlbm.octree_boundary.geometry import build_octree_shell",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan, step_octree_shell",
+        "from tensorlbm.solver3d import stream3d",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry, root_advance",
+        "from tensorlbm.sponge_layer import build_sponge_sigma_3d",
+        "from tensorlbm.static_block_amr import AMRAdvanceResult, NestedStaticBlockAMR3D, StaticBlockAMRConfig"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "cli_help",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "955c7ee44171a37e61df33eee775068eee65a8a8fbb2b9d6cb9a4cd8b5252548",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_nearwall_iface": {
+      "sha256": "79703c4e5832694d1ac211e957af4284aebe818ed240464a5f80289b5ff6b568",
+      "imports": [
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.d3q19 import C, equilibrium3d",
+        "from tensorlbm.octree_boundary.geometry import SHELL_OUTSIDE, build_octree_shell",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry",
+        "from tensorlbm.static_block_amr import NestedStaticBlockAMR3D, StaticBlockAMRConfig"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "static_geometry",
+      "compatibility": {
+        "exit": 1,
+        "stdout_sha256": "76653d53b9506e237b20d117af0cc1f303466a8c49c93256b62a4d237a6025cc",
+        "stderr_sha256": "d16ddeeb5f7a6e3ffa9b5f86e3591f82f531f06092f7b233e225c19f9c95ca64"
+      }
+    },
+    "diag_octree_freeze": {
+      "sha256": "ea24a214c8d60e015f48737e5eb524ce148731c1dc1e0a447fa8feed309d3503",
+      "imports": [
+        "import argparse",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.d3q19 import equilibrium3d",
+        "from tensorlbm.octree_boundary.geometry import build_octree_shell, SOLID, SHELL_OUTSIDE",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry",
+        "from tensorlbm.static_block_amr import StaticBlockAMRConfig, NestedStaticBlockAMR3D",
+        "from tensorlbm.octree_boundary.geometry import sphere_distance_field"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "cli_help",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "f57af5bea93044f3b3d6c3cdb992242aaa0357ef5826a2cc947ea8a4a6dd1552",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_octree_step": {
+      "sha256": "3e184e0c5e8e2ae767429d7811dfa82ea847f18d088bd3edf75961c9f9e4d0a7",
+      "imports": [
+        "import argparse",
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.cumulant import collide_cumulant_d3q19",
+        "from tensorlbm.d3q19 import equilibrium3d, macroscopic3d",
+        "from tensorlbm.octree_boundary.bfl import bfl_apply_gather, bfl_ramp_wall_velocity, leaf_force_weights",
+        "from tensorlbm.octree_boundary.force import ShellForceLedger, build_shell_control_volume",
+        "from tensorlbm.octree_boundary.geometry import build_octree_shell",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan, step_octree_shell",
+        "from tensorlbm.solver3d import stream3d",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry, root_advance",
+        "from tensorlbm.sponge_layer import build_sponge_sigma_3d",
+        "from tensorlbm.static_block_amr import AMRAdvanceResult, NestedStaticBlockAMR3D, StaticBlockAMRConfig",
+        "import math"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "cli_help",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "a31a88bada55cf43cce8c7f16acf308902b4e593457769865542d31172c9b5cb",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_qfield_r6_r8": {
+      "sha256": "38dd3080563e741fac6c789226313411a5b20b49d54150d52cfb8cb23f00b89f",
+      "imports": [
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.d3q19 import C, equilibrium3d",
+        "from tensorlbm.octree_boundary.geometry import build_octree_shell",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry",
+        "from tensorlbm.static_block_amr import NestedStaticBlockAMR3D, StaticBlockAMRConfig",
+        "from tensorlbm.octree_boundary.geometry import sphere_distance_field"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "static_geometry",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "fbdb68aa10a8b937d28b205f630653a6efc1049f02ab5fa28e158186d312119a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_r6_r8_geometry": {
+      "sha256": "711950c28c18228a8e85787bafc362c06d64e709de92ae492badd379b3c9fe40",
+      "imports": [
+        "import math",
+        "import torch",
+        "from tensorlbm.octree_boundary.geometry import build_octree_shell"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "static_geometry",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "d3a9205a49c28f2102094fa568cca6f87a57b6030e5c5a47aa29935ad616bf92",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_r6_r8_geometry2": {
+      "sha256": "fef7280ef68dbd95b1cc96603711a4e1d84499e204167c5479bbbab7a3b96e20",
+      "imports": [
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.octree_boundary.geometry import build_octree_shell",
+        "from tensorlbm.octree_boundary.force import build_shell_control_volume",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry",
+        "from tensorlbm.static_block_amr import NestedStaticBlockAMR3D, StaticBlockAMRConfig",
+        "from tensorlbm.d3q19 import equilibrium3d"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "static_geometry",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "a1177d00603837be106b6a092a20c6a90c746d441a12902cdf4923fd60efcd8a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_r8_r6_deep": {
+      "sha256": "3df92af8f8d5bf0fe4f8eef7b5261d9a4af6bc3d4620db522f775e606c4f3fe0",
+      "imports": [
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.d3q19 import C, OPPOSITE, equilibrium3d",
+        "from tensorlbm.octree_boundary.geometry import DOMAIN_OUT, FANOUT, SHELL_OUTSIDE, SOLID, build_octree_shell",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry",
+        "from tensorlbm.static_block_amr import NestedStaticBlockAMR3D, StaticBlockAMRConfig",
+        "from tensorlbm.d3q19 import W"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "static_geometry",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "029dae18b111056661e9c2712692463093a29382faa731703be3c89986449bcd",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_reflux_probe": {
+      "sha256": "a90a4118759477c6596ebf166473a220755d416d388e35ca6d97cef7845d374f",
+      "imports": [
+        "import argparse",
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.d3q19 import C",
+        "from tensorlbm.octree_boundary.geometry import SHELL_OUTSIDE, build_octree_shell",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry",
+        "from tensorlbm.static_block_amr import convective_refined_tau",
+        "from collections import Counter"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "cli_help",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "2fb3f6e4d76b643992c9cbb64b17c4bedab1a2f1dfc4cf92d4910b4e882e5cfb",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_shell_rings": {
+      "sha256": "40bc4f256e1031139885afe69464e4660480e8dd1e09684d1d5eef7c8ed00255",
+      "imports": [
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.d3q19 import C, OPPOSITE, equilibrium3d",
+        "from tensorlbm.octree_boundary.geometry import FANOUT, SHELL_OUTSIDE, SOLID, build_octree_shell",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry",
+        "from tensorlbm.static_block_amr import NestedStaticBlockAMR3D, StaticBlockAMRConfig"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "static_geometry",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "15ba30061b731d0baad8c3ae321852b96f83eff7c51c07facb9f99f1d3fd8ed9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_stale_tensor": {
+      "sha256": "bd9e19c8e07faf28eaccd7f44c2a7c2bfce4eb52c88c49c6afdaf38d257030c2",
+      "imports": [
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.cumulant import collide_cumulant_d3q19",
+        "from tensorlbm.d3q19 import equilibrium3d",
+        "from tensorlbm.solver3d import stream3d",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry",
+        "from tensorlbm.static_block_amr import AMRAdvanceResult, NestedStaticBlockAMR3D, StaticBlockAMRConfig"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "imports_only_no_time_stepping"
+    }
+  },
+  "after": {
+    "diag_bfl_tau_chain": {
+      "sha256": "07c0b9c527c74028b095f32c0d0702a7003f60f950b8d1951296714987a1256f",
+      "imports": [
+        "import argparse",
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.cascaded_collision import collide_cascaded_d3q19",
+        "from tensorlbm.d3q19 import C, equilibrium3d",
+        "from tensorlbm.octree_boundary.bfl import bfl_apply_gather, bfl_ramp_wall_velocity, leaf_force_weights",
+        "from tensorlbm.octree_boundary.force import ShellForceLedger, build_shell_control_volume, convert_leaf_force_to_l1",
+        "from tensorlbm.octree_boundary.geometry import SHELL_OUTSIDE, SOLID, FANOUT, build_octree_shell",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan, step_octree_shell",
+        "from tensorlbm.solver3d import stream3d",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry, root_advance",
+        "from tensorlbm.sponge_layer import build_sponge_sigma_3d",
+        "from tensorlbm.static_block_amr import AMRAdvanceResult, NestedStaticBlockAMR3D, StaticBlockAMRConfig",
+        "from tensorlbm.d3q19 import macroscopic3d"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "cli_help",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "d59e772c80d981d8ca9d1fb4273de8f7371ac692444763a13e1f77c3e3e9f3c9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_costheta_steady": {
+      "sha256": "f936eda623d62363d85a9b22e28c3ea549c1c221fe0d0cb5b2b12a9c58e89fbd",
+      "imports": [
+        "import argparse",
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.cascaded_collision import collide_cascaded_d3q19",
+        "from tensorlbm.d3q19 import C, equilibrium3d, macroscopic3d",
+        "from tensorlbm.octree_boundary.bfl import bfl_apply_gather, bfl_ramp_wall_velocity, leaf_force_weights",
+        "from tensorlbm.octree_boundary.force import ShellForceLedger, build_shell_control_volume, convert_leaf_force_to_l1",
+        "from tensorlbm.octree_boundary.geometry import SHELL_OUTSIDE, SOLID, build_octree_shell",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan, step_octree_shell",
+        "from tensorlbm.solver3d import stream3d",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry, root_advance",
+        "from tensorlbm.sponge_layer import build_sponge_sigma_3d",
+        "from tensorlbm.static_block_amr import AMRAdvanceResult, NestedStaticBlockAMR3D, StaticBlockAMRConfig"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "cli_help",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "5d31822ea082446d740dd75caf20406f28de63dabc3e0549d51d425c911b3963",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_cv_components": {
+      "sha256": "95158dcdac10e44d8a465d2c9369ddf30090d661cd91d4e40f29d342d83f9fe5",
+      "imports": [
+        "import argparse",
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.control_volume_force import fluid_momentum, streaming_momentum_import",
+        "from tensorlbm.cumulant import collide_cumulant_d3q19",
+        "from tensorlbm.d3q19 import C, equilibrium3d",
+        "from tensorlbm.octree_boundary.bfl import bfl_apply_gather, bfl_ramp_wall_velocity, leaf_force_weights",
+        "from tensorlbm.octree_boundary.force import ShellForceLedger, build_shell_control_volume, convert_leaf_force_to_l1",
+        "from tensorlbm.octree_boundary.geometry import build_octree_shell",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan, step_octree_shell",
+        "from tensorlbm.solver3d import stream3d",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry, root_advance",
+        "from tensorlbm.sponge_layer import build_sponge_sigma_3d",
+        "from tensorlbm.static_block_amr import AMRAdvanceResult, NestedStaticBlockAMR3D, StaticBlockAMRConfig",
+        "from tensorlbm.cascaded_collision import collide_cascaded_d3q19",
+        "from tensorlbm.cascaded_collision import collide_cascaded_d3q19"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "cli_help",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "994a0eacce5e34cbfb1ad5bba999939ea54145cbe1505fe97dbf9430f72abf69",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_geo_r6_r8": {
+      "sha256": "6f7c5502b2ca89c31a650f01c5e227c5a6524fd0c3d21ad37b6e7c960222de6a",
+      "imports": [
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.d3q19 import equilibrium3d",
+        "from tensorlbm.octree_boundary.geometry import build_octree_shell",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry",
+        "from tensorlbm.static_block_amr import NestedStaticBlockAMR3D, StaticBlockAMRConfig",
+        "from tensorlbm.octree_boundary.stepping import build_shell_coarse_links"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "static_geometry",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "87385becba81d401f0ee3a8a6e6a8fa9adc4288567013960d1c48146977088c9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_ghost_outer_feed": {
+      "sha256": "f5bec3bc49e9d8bb44c8e89a2810159b47a5473b7ee6688b7c5ce3dc4e2a84c4",
+      "imports": [
+        "import argparse",
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.cumulant import collide_cumulant_d3q19",
+        "from tensorlbm.d3q19 import equilibrium3d, macroscopic3d",
+        "from tensorlbm.octree_boundary.bfl import bfl_apply_gather, bfl_ramp_wall_velocity, leaf_force_weights",
+        "from tensorlbm.octree_boundary.force import ShellForceLedger",
+        "from tensorlbm.octree_boundary.geometry import build_octree_shell",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan, fill_ghost, step_octree_shell",
+        "from tensorlbm.solver3d import stream3d",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry, root_advance",
+        "from tensorlbm.sponge_layer import build_sponge_sigma_3d",
+        "from tensorlbm.static_block_amr import AMRAdvanceResult, NestedStaticBlockAMR3D, StaticBlockAMRConfig"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "cli_help",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "4357fc0e0fa9bf2b7879bfa811a8ca94422c6abd0f476a5b1e17051727ca439e",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_ghost_sign": {
+      "sha256": "c35f37fbdbb00725a0d59a9c561239f01bd4f05c467ace9526bef09fb721bc90",
+      "imports": [
+        "import torch",
+        "from tensorlbm.d3q19 import C, equilibrium3d",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan, build_plane_shell",
+        "from tensorlbm.refinement import BoxRegion"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "static_geometry",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "b787d28b9e5109ff7114199fe6c679c0738c22a19b3382121e08b4f65964f6e8",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_mem_links": {
+      "sha256": "d7384f20050d0d48ef595f47ee9da08d492824e9d0ff825c02a1f254a883f328",
+      "imports": [
+        "import argparse",
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.cascaded_collision import collide_cascaded_d3q19",
+        "from tensorlbm.d3q19 import C, equilibrium3d",
+        "from tensorlbm.octree_boundary.bfl import bfl_apply_gather, bfl_ramp_wall_velocity, leaf_force_weights",
+        "from tensorlbm.octree_boundary.force import ShellForceLedger, build_shell_control_volume, convert_leaf_force_to_l1",
+        "from tensorlbm.octree_boundary.geometry import SHELL_OUTSIDE, SOLID, FANOUT, build_octree_shell",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan, step_octree_shell",
+        "from tensorlbm.solver3d import stream3d",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry, root_advance",
+        "from tensorlbm.sponge_layer import build_sponge_sigma_3d",
+        "from tensorlbm.static_block_amr import AMRAdvanceResult, NestedStaticBlockAMR3D, StaticBlockAMRConfig"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "cli_help",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "7388fee303911a841c95cd4b9330f18b9492a695fd1f779033d295b5154a69c1",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_momentum_audit": {
+      "sha256": "be11aace3762dae84160e4c2e728eaf7fdf7ec076a378b906008892f4a26200f",
+      "imports": [
+        "import argparse",
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.control_volume_force import fluid_momentum, streaming_momentum_import",
+        "from tensorlbm.cascaded_collision import collide_cascaded_d3q19",
+        "from tensorlbm.d3q19 import C, equilibrium3d",
+        "from tensorlbm.octree_boundary.bfl import bfl_apply_gather, bfl_ramp_wall_velocity, leaf_force_weights",
+        "from tensorlbm.octree_boundary.force import ShellForceLedger, build_shell_control_volume, convert_leaf_force_to_l1",
+        "from tensorlbm.octree_boundary.geometry import build_octree_shell",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan, step_octree_shell",
+        "from tensorlbm.solver3d import stream3d",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry, root_advance",
+        "from tensorlbm.sponge_layer import build_sponge_sigma_3d",
+        "from tensorlbm.static_block_amr import AMRAdvanceResult, NestedStaticBlockAMR3D, StaticBlockAMRConfig"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "cli_help",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "955c7ee44171a37e61df33eee775068eee65a8a8fbb2b9d6cb9a4cd8b5252548",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_octree_freeze": {
+      "sha256": "ea24a214c8d60e015f48737e5eb524ce148731c1dc1e0a447fa8feed309d3503",
+      "imports": [
+        "import argparse",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.d3q19 import equilibrium3d",
+        "from tensorlbm.octree_boundary.geometry import build_octree_shell, SOLID, SHELL_OUTSIDE",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry",
+        "from tensorlbm.static_block_amr import StaticBlockAMRConfig, NestedStaticBlockAMR3D",
+        "from tensorlbm.octree_boundary.geometry import sphere_distance_field"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "cli_help",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "f57af5bea93044f3b3d6c3cdb992242aaa0357ef5826a2cc947ea8a4a6dd1552",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_octree_step": {
+      "sha256": "3e184e0c5e8e2ae767429d7811dfa82ea847f18d088bd3edf75961c9f9e4d0a7",
+      "imports": [
+        "import argparse",
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.cumulant import collide_cumulant_d3q19",
+        "from tensorlbm.d3q19 import equilibrium3d, macroscopic3d",
+        "from tensorlbm.octree_boundary.bfl import bfl_apply_gather, bfl_ramp_wall_velocity, leaf_force_weights",
+        "from tensorlbm.octree_boundary.force import ShellForceLedger, build_shell_control_volume",
+        "from tensorlbm.octree_boundary.geometry import build_octree_shell",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan, step_octree_shell",
+        "from tensorlbm.solver3d import stream3d",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry, root_advance",
+        "from tensorlbm.sponge_layer import build_sponge_sigma_3d",
+        "from tensorlbm.static_block_amr import AMRAdvanceResult, NestedStaticBlockAMR3D, StaticBlockAMRConfig",
+        "import math"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "cli_help",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "a31a88bada55cf43cce8c7f16acf308902b4e593457769865542d31172c9b5cb",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_qfield_r6_r8": {
+      "sha256": "38dd3080563e741fac6c789226313411a5b20b49d54150d52cfb8cb23f00b89f",
+      "imports": [
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.d3q19 import C, equilibrium3d",
+        "from tensorlbm.octree_boundary.geometry import build_octree_shell",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry",
+        "from tensorlbm.static_block_amr import NestedStaticBlockAMR3D, StaticBlockAMRConfig",
+        "from tensorlbm.octree_boundary.geometry import sphere_distance_field"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "static_geometry",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "fbdb68aa10a8b937d28b205f630653a6efc1049f02ab5fa28e158186d312119a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_r6_r8_geometry": {
+      "sha256": "711950c28c18228a8e85787bafc362c06d64e709de92ae492badd379b3c9fe40",
+      "imports": [
+        "import math",
+        "import torch",
+        "from tensorlbm.octree_boundary.geometry import build_octree_shell"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "static_geometry",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "d3a9205a49c28f2102094fa568cca6f87a57b6030e5c5a47aa29935ad616bf92",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_r6_r8_geometry2": {
+      "sha256": "fef7280ef68dbd95b1cc96603711a4e1d84499e204167c5479bbbab7a3b96e20",
+      "imports": [
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.octree_boundary.geometry import build_octree_shell",
+        "from tensorlbm.octree_boundary.force import build_shell_control_volume",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry",
+        "from tensorlbm.static_block_amr import NestedStaticBlockAMR3D, StaticBlockAMRConfig",
+        "from tensorlbm.d3q19 import equilibrium3d"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "static_geometry",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "a1177d00603837be106b6a092a20c6a90c746d441a12902cdf4923fd60efcd8a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_r8_r6_deep": {
+      "sha256": "3df92af8f8d5bf0fe4f8eef7b5261d9a4af6bc3d4620db522f775e606c4f3fe0",
+      "imports": [
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.d3q19 import C, OPPOSITE, equilibrium3d",
+        "from tensorlbm.octree_boundary.geometry import DOMAIN_OUT, FANOUT, SHELL_OUTSIDE, SOLID, build_octree_shell",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry",
+        "from tensorlbm.static_block_amr import NestedStaticBlockAMR3D, StaticBlockAMRConfig",
+        "from tensorlbm.d3q19 import W"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "static_geometry",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "029dae18b111056661e9c2712692463093a29382faa731703be3c89986449bcd",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_reflux_probe": {
+      "sha256": "a90a4118759477c6596ebf166473a220755d416d388e35ca6d97cef7845d374f",
+      "imports": [
+        "import argparse",
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.d3q19 import C",
+        "from tensorlbm.octree_boundary.geometry import SHELL_OUTSIDE, build_octree_shell",
+        "from tensorlbm.octree_boundary.stepping import build_ghost_plan",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry",
+        "from tensorlbm.static_block_amr import convective_refined_tau",
+        "from collections import Counter"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "cli_help",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "2fb3f6e4d76b643992c9cbb64b17c4bedab1a2f1dfc4cf92d4910b4e882e5cfb",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diag_shell_rings": {
+      "sha256": "40bc4f256e1031139885afe69464e4660480e8dd1e09684d1d5eef7c8ed00255",
+      "imports": [
+        "import math",
+        "import torch",
+        "from tensorlbm.amr_shell_planning import plan_body_shell_box",
+        "from tensorlbm.d3q19 import C, OPPOSITE, equilibrium3d",
+        "from tensorlbm.octree_boundary.geometry import FANOUT, SHELL_OUTSIDE, SOLID, build_octree_shell",
+        "from tensorlbm.sphere_amr_common import build_fine_block_geometry, build_sphere_geometry",
+        "from tensorlbm.static_block_amr import NestedStaticBlockAMR3D, StaticBlockAMRConfig"
+      ],
+      "import_check": {
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compatibility_kind": "static_geometry",
+      "compatibility": {
+        "exit": 0,
+        "stdout_sha256": "15ba30061b731d0baad8c3ae321852b96f83eff7c51c07facb9f99f1d3fd8ed9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "raw_receipt": {
+    "path": "development/verification/octree-sphere-diagnostics/compatibility-receipt.json.gz",
+    "sha256": "94a4ee4f15d81726d61b42ebe864696e7b8a1234ba59dfbd29d80db1f4a0b451"
+  },
+  "executed_probe": {
+    "path": "development/verification/octree-sphere-diagnostics/compatibility-probe.py.txt",
+    "sha256": "d0e1b1e6d654e0ac87a1287284bfa570310dfdad7c97bd5c6583db0f5bc5145c"
+  },
+  "summary": {
+    "moved_count": 16,
+    "exact_before_after_match_count": 16,
+    "old_import_check_pass_count": 20,
+    "cli_help_pass_count": 9,
+    "static_geometry_pass_count": 7,
+    "retained_failure_count": 2,
+    "retained_unexecuted_time_stepping_count": 2
+  },
+  "scientific_replay": "not_run",
+  "scientific_acceptance": "not_evaluated"
+}

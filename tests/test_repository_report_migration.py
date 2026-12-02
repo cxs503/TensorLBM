@@ -49,6 +49,65 @@ class RepositoryReportMigrationTests(unittest.TestCase):
     def setUpClass(cls):
         cls.ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8"))
 
+    def test_octree_diagnostic_cohort_preserves_originals_and_actual_receipts(self):
+        import gzip
+
+        path = LEDGER_PATH.parent / "octree-sphere-diagnostics-2026-12-01.json"
+        ledger = json.loads(path.read_text())
+        archive = REPO / "development/verification/octree-sphere-diagnostics"
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            rows = {
+                row["old_path"]: row["new_path"]
+                for row in csv.DictReader(stream)
+                if row["verification"] == path.relative_to(REPO).as_posix()
+            }
+        moved = {
+            row["old_path"]: row["new_path"]
+            for row in ledger["entries"]
+            if row["disposition"] == "archived_byte_identically"
+        }
+        self.assertEqual(rows, moved)
+        self.assertEqual(len(moved), 16)
+        self.assertEqual(len(ledger["entries"]), 20)
+        for row in ledger["entries"]:
+            destination = REPO / row["new_path"]
+            self.assert_fingerprint(destination, row["original_sha256"], row["size_bytes"])
+            mode, blob = subprocess.check_output(
+                ["git", "ls-files", "-s", "--", row["new_path"]], cwd=REPO, text=True
+            ).split()[:2]
+            self.assertEqual((mode, blob), (row["git_mode"], row["original_git_blob"]))
+            if row["old_path"] in moved:
+                self.assertFalse((REPO / row["old_path"]).exists())
+            else:
+                self.assertEqual(row["old_path"], row["new_path"])
+        for row in ledger["unchanged_original_results"]:
+            original = REPO / row["path"]
+            self.assert_fingerprint(original, row["original_sha256"], row["size_bytes"])
+            self.assertEqual(json.loads(original.read_text())["status"], row["recorded_status"])
+        for row in ledger["compatibility_assets"]:
+            self.assert_fingerprint(REPO / row["path"], row["sha256"], row["size_bytes"])
+        summary = json.loads((archive / "compatibility-summary.json").read_text())
+        raw = json.loads(gzip.decompress((archive / "compatibility-receipt.json.gz").read_bytes()))
+        self.assertEqual(ledger["compatibility"], summary["summary"])
+        self.assertEqual(set(summary["after"]), {Path(p).stem for p in moved})
+        self.assertEqual(len(summary["before"]), 20)
+        self.assertEqual(summary["summary"]["retained_failure_count"], 2)
+        self.assertEqual(summary["summary"]["retained_unexecuted_time_stepping_count"], 2)
+        for name, result in summary["after"].items():
+            self.assertEqual(result, summary["before"][name])
+            self.assertEqual(result["compatibility"]["exit"], 0)
+        for stage in ("before", "after"):
+            for name, result in summary[stage].items():
+                checks = {"imports": result["import_check"]}
+                if "compatibility" in result:
+                    kind = "help" if result["compatibility_kind"] == "cli_help" else "geometry"
+                    checks[kind] = result["compatibility"]
+                for kind, check in checks.items():
+                    for stream in ("stdout", "stderr"):
+                        payload = raw[stage][f"{name}.{kind}.{stream}"].encode()
+                        self.assertEqual(hashlib.sha256(payload).hexdigest(), check[f"{stream}_sha256"])
+        self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+
     def test_nebb_loose_and_sparse_audits_preserve_unique_originals(self):
         path = LEDGER_PATH.parent / "nebb-early-rounds-and-sparse-audits-2026-11-27.json"
         ledger = json.loads(path.read_text())

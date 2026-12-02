@@ -16,3 +16,5 @@ advertising it as maintained; do not bulk rename legacy diagnostics. Follow the
 
 SDAA case sweep drivers are cataloged with the [historical hardware
 reports](../docs/sdaa_sweep/README.md).
+
+The archived [octree sphere diagnostics](../development/verification/octree-sphere-diagnostics/README.md) list relocated scripts and the four retained compatibility blockers.

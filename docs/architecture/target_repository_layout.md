@@ -275,3 +275,5 @@ The [bitwise and capillary audit navigation ledger](migrations/bitwise-capillary
 archives two internal reports, registers the existing bitwise reference-data benchmark,
 and attaches the independent capillary-rise audit to its existing case without
 changing archived verdicts or published manual URLs.
+
+The [octree sphere diagnostic archive](migrations/octree-sphere-diagnostics-2026-12-01.json) moves 16 historical diagnostic scripts after actual CLI/geometry compatibility probes, retains four scripts with baseline failures or deferred time stepping, and indexes five original historical evidence records without promoting scientific acceptance. The published report URL is unchanged.
