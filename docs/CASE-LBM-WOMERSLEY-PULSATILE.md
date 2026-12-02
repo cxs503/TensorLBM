@@ -12,7 +12,7 @@ smaller than the tolerance (0.05 % amplitude, 0.06° phase at `H = 32`).
 
 * module: `src/tensorlbm/verification/womersley_pulsatile/legacy_lbm.py`
 * tests: `tests/test_womersley_pulsatile_lbm.py` (15 tests, ≈13 s)
-* study driver: `scripts/run_womersley_pulsatile_case.py`
+* study driver: `benchmarks/verified/womersley_pulsatile/run_legacy_channel.py`
 * artifacts: `artifacts/womersley_pulsatile_20261112/` (`results.json`,
   `table_study.md`, figures)
 
@@ -162,8 +162,11 @@ it fixes the systematic floor of the pulsatile case too (see §5).
 
 ```bash
 python -m pytest tests/test_womersley_pulsatile_lbm.py -q      # 15 tests, ~13 s
-python scripts/run_womersley_pulsatile_case.py                 # full study, ~2 min, single core
+python benchmarks/verified/womersley_pulsatile/run_legacy_channel.py                 # full study, ~2 min, single core
 ```
+
+Run the study in a disposable checkout because it also copies figures into
+`docs/figures/`. If specifying `--out`, use an absolute path inside that checkout.
 
 Both are single-core and memory-light (largest array `9 × 48 × 1` doubles); the
 study needs no cluster.

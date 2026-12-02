@@ -20,7 +20,7 @@ Study design (each block answers a different question):
 
 Usage::
 
-    python scripts/run_womersley_pulsatile_case.py [--out DIR] [--quick]
+    python benchmarks/verified/womersley_pulsatile/run_legacy_channel.py [--out DIR] [--quick]
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ import numpy as np
 
 import sys
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[3]
 if str(REPO / "src") not in sys.path:
     sys.path.insert(0, str(REPO / "src"))
 
@@ -65,7 +65,11 @@ def _sweep_resolution():
     for ny in (16, 24, 32, 48):
         res = run_pulsatile_channel(
             ChannelPulsatileConfig(
-                ny=ny, nu=NU, alpha=ALPHA_GATE, skip_periods=2, measure_periods=2,
+                ny=ny,
+                nu=NU,
+                alpha=ALPHA_GATE,
+                skip_periods=2,
+                measure_periods=2,
                 tag=f"resolution_ny{ny}",
             )
         )
@@ -86,7 +90,11 @@ def _sweep_alpha():
         ny = max(12, int(round(STOKES_NODES * alpha / math.sqrt(2.0))))
         res = run_pulsatile_channel(
             ChannelPulsatileConfig(
-                ny=ny, nu=NU, alpha=alpha, skip_periods=2, measure_periods=2,
+                ny=ny,
+                nu=NU,
+                alpha=alpha,
+                skip_periods=2,
+                measure_periods=2,
                 tag=f"alpha{alpha:g}_ny{ny}",
             )
         )
@@ -188,7 +196,10 @@ def _fig_inst_profiles(res, path):
         k = int(frac * n) % n
         ang = ph[k]
         ax.plot(
-            u_num[k], y, "o", ms=3,
+            u_num[k],
+            y,
+            "o",
+            ms=3,
             label=f"LBM  $\\omega t$={math.degrees(ang):.0f}°",
         )
         ax.plot(np.real(z_ana * np.exp(1j * ang)), y, "-", lw=1.0, c="k")
@@ -322,7 +333,11 @@ def main() -> int:
     ap.add_argument("--quick", action="store_true", help="skip the alpha sweep")
     args = ap.parse_args()
 
-    out = Path(args.out) if args.out else REPO / "artifacts" / f"womersley_pulsatile_{date.today():%Y%m%d}"
+    out = (
+        Path(args.out)
+        if args.out
+        else REPO / "artifacts" / f"womersley_pulsatile_{date.today():%Y%m%d}"
+    )
     out.mkdir(parents=True, exist_ok=True)
     t_start = time.time()
 
