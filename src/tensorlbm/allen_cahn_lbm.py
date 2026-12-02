@@ -84,6 +84,7 @@ from .phasefield.operators import central_gradient_3d, laplacian_3d
 __all__ = [
     "AllenCahnParameters",
     "allen_cahn_step",
+    "allen_cahn_step_csf",
     "free_energy_parameters",
     "initialize_allen_cahn",
     "interface_profile_1d",
@@ -528,3 +529,70 @@ def laplace_pressure_jump(
         "dp_laplace": expected,
         "relative_error": abs(dp - expected) / expected,
     }
+
+
+def allen_cahn_step_csf(
+    f: torch.Tensor,
+    phi: torch.Tensor,
+    *,
+    rho_h: float = 1.0,
+    rho_l: float = 0.1,
+    nu_h: float = 0.1,
+    nu_l: float = 0.02,
+    sigma: float = 1e-2,
+    W: float = 4.0,
+    mobility: float = 5e-3,
+    gravity: tuple[float, float, float] = (0.0, 0.0, 0.0),
+    advance_phase_field: bool = True,
+    beta: float | None = None,
+    kappa: float | None = None,
+    config: "ForceChainConfig | None" = None,
+) -> tuple[torch.Tensor, torch.Tensor, dict[str, torch.Tensor]]:
+    """One coupled Allen-Cahn / CSF step with the full lbmpy force chain.
+
+    Main-solver entry for the ``XVAL-LBM-ALLEN-CAHN-CSF-FORCE-CHAIN``
+    capability: delegates to
+    :func:`tensorlbm.phasefield.ac_csf_force_chain.ac_csf_step`, the
+    density-deviation (pressure-evolution) formulation with the complete
+    ``F = F_st + F_p + F_v + F_body`` chain.  This is the verified replacement
+    for the hydrodynamics of :func:`allen_cahn_step`, which stays WITHHELD
+    (pinned-density formulation diverges on droplets).
+
+    Args:
+        f: hydrodynamic populations ``(19, nz, ny, nx)``.
+        phi: phase field ``(nz, ny, nx)``, ``phi = +1`` heavy phase.
+        rho_h, rho_l, nu_h, nu_l: bulk densities / kinematic viscosities.
+        sigma, W: surface tension and interface thickness (mapped to the
+            double-well coefficients via :func:`free_energy_parameters`
+            unless ``beta``/``kappa`` are given explicitly).
+        mobility: Allen-Cahn mobility.
+        gravity: body acceleration triple (multiplied by ``rho(phi)``).
+        advance_phase_field: ``False`` freezes ``phi`` (hydro-only probe).
+        beta, kappa: explicit double-well coefficients (override the mapping).
+        config: :class:`ForceChainConfig` switches (terms / formulation /
+            sub-iterations / momentum density); default is the lbmpy chain.
+
+    Returns:
+        ``(f_new, phi_new, diag)`` as in
+        :func:`tensorlbm.phasefield.ac_csf_force_chain.ac_csf_step`.
+    """
+    from .phasefield.ac_csf_force_chain import ForceChainConfig, ac_csf_step
+
+    if config is None:
+        config = ForceChainConfig()
+    return ac_csf_step(
+        f,
+        phi,
+        rho_h=rho_h,
+        rho_l=rho_l,
+        nu_h=nu_h,
+        nu_l=nu_l,
+        sigma=sigma,
+        W=W,
+        mobility=mobility,
+        config=config,
+        gravity=gravity,
+        advance_phase_field=advance_phase_field,
+        beta=beta,
+        kappa=kappa,
+    )
