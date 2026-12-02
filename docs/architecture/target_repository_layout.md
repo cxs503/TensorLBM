@@ -85,7 +85,7 @@ The [historical import restoration ledger](migrations/restore-historical-import-
 | `tests/` | Keep | Preserve test collection and the semantics of fixtures and rules. |
 | `tmp/` | No tracked root | Reused paths are recorded by source revision. See the [m26816](migrations/m26816-root-retirement-2026-11-21.json) and [m26843](migrations/m26843-root-report-2026-11-21.json) ledgers for distinct versions of `tmp/report.json`. |
 | `tools/` | Keep | Maintain shared tooling and repository policy together. |
-| `xval/` | `benchmarks/` and `development/verification/` | Move by campaign. Link formal evidence from the canonical benchmark entry and preserve method, references and historical verdicts. The [preregistration ledger](migrations/xval-preregistrations-2026-11-22.json) records the first two preregistration-only directory retirements. |
+| `xval/` | `benchmarks/` and `development/verification/` | Move by campaign. Link formal evidence from the canonical benchmark entry and preserve method, references and historical verdicts. The [preregistration ledger](migrations/xval-preregistrations-2026-11-22.json) records the first two preregistration-only directory retirements. The [SCMP planar-interface archive ledger](migrations/scmp-planar-interface-archive-2026-12-02.json) records the six-file handoff and the reduced replay against the frozen checkout. |
 
 The [Ludwig placement ledger](migrations/ludwig-benchmark-placement-2026-11-23.json)
 moves the registered case into `benchmarks/cross_validation/` with the same
@@ -351,8 +351,3 @@ the published report, seven original gate evidence files and the case ID. The re
 round-one layered Poiseuille archive retains its existing paths.
 
 The [MCMP report evidence and T3 snapshot ledger](migrations/mcmp-report-evidence-and-t3-snapshot-2026-12-02.json) records the offline reconstruction of four report figures, the preserved Round 3 audit section, and the coverage snapshot version refresh.
-
-The [SCMP planar-interface archive ledger](migrations/scmp-planar-interface-archive-2026-12-02.json)
-moves the six-file historical campaign out of the legacy XVAL directory. The
-case index keeps its original identity and missing-result record. The migration
-replays only the N=32 path for compatibility with the frozen checkout.
