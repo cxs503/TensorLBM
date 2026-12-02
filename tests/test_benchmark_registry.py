@@ -1131,6 +1131,46 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertIn(f"{base}/evidence/m18190/xval_poiseuille_results.json", variant["results"])
         self.assertEqual(sum(p.endswith(".png") for p in variant["evidence"]), 4)
 
+    def test_round2_poiseuille_audit_indexes_original_partial_replays(self):
+        (case,) = self.registry("--case", "xval:phasefield_mcmp_poiseuille_round2_audit")
+        self.assertEqual(case["current_acceptance"], "not_evaluated")
+        (variant,) = case["variants"]
+        self.assertEqual(len(variant["results"]), 3)
+        receipt = "docs/architecture/migrations/phasefield-poiseuille-m29206-probes-2026-12-03.json"
+        self.assertIn(receipt, variant["evidence"])
+        ledger = json.loads((ROOT / receipt).read_text())
+        report = ledger["compatibility"]["report"]
+        self.assertIn(report, variant["documentation"])
+        report_path = ROOT / report
+        declared = set(
+            variant["documentation"] + variant["evidence"] + variant["results"] + variant["config"]
+        )
+        for path, original in ledger["original_tracked_evidence"].items():
+            self.assertIn(path, declared)
+            data = (ROOT / path).read_bytes()
+            if path == report:
+                data = data[: original["size_bytes"]]
+            self.assertEqual(hashlib.sha256(data).hexdigest(), original["sha256"], path)
+
+        self.assertEqual(len(ledger["entries"]), 2)
+        for entry in ledger["entries"]:
+            path = ROOT / entry["new_path"]
+            self.assertIn(entry["new_path"], variant["source"])
+            self.assertFalse((ROOT / entry["old_path"]).exists())
+            self.assertIn(f"](../../{entry['new_path']})", report_path.read_text())
+            data = path.read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), entry["new_sha256"])
+            edit = entry["path_edit"]
+            self.assertEqual(data.count(edit["new"].encode()), edit["count"])
+            data = data.replace(edit["new"].encode(), edit["old"].encode())
+            original = entry["original"]
+            self.assertEqual(len(data), original["size_bytes"])
+            self.assertEqual(hashlib.sha256(data).hexdigest(), original["sha256"])
+            self.assertEqual(
+                hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest(),
+                original["git_blob"],
+            )
+
     def test_xval_registration_preserves_archived_and_replayed_results(self):
         (case,) = self.registry("--case", "xval:ludwig_fe_stress")
         self.assertEqual(case["current_acceptance"], "not_evaluated")

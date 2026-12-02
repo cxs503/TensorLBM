@@ -186,6 +186,8 @@ The [m28104 concurrent DFG correction ledger](migrations/m28104-dfg-concurrent-p
 
 The [DFG and Cartesian MPI audit ledger](migrations/dfg-and-cartesian-mpi-audits-2026-11-27.json) preserves two mission archives, the original DFG evidence and figures, and records historical-input reanalysis parity without scientific promotion.
 
+The [m29206 Poiseuille audit ledger](migrations/phasefield-poiseuille-m29206-probes-2026-12-03.json) locates both independent Round 2 probes under development, links their retained cluster receipts from the benchmark, and records the missing original mission payload.
+
 The [historical publication script handoff ledger](migrations/historical-publication-script-handoff-2026-11-28.json) archives one-off report helpers, preserves stable report URLs, and records local build compatibility and original input gaps without publishing externally.
 
 The [hotpatch records ledger](migrations/hotpatch-mission-records-2026-11-22.json)
