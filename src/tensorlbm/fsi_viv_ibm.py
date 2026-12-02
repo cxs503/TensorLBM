@@ -350,9 +350,9 @@ def _make_accelerator(name: str):
     return table[name]()
 
 
+@torch.no_grad()
 def run_fixed_cylinder(cfg: VIVConfig, *, n_steps: int = 20000, warmup: int = 8000) -> dict:
     """Fixed-cylinder drag/Strouhal validation (no structural motion)."""
-    torch.set_grad_enabled(False)
     f, c_dev, w_dev, ops = _tensors(cfg)
     markers = lagrangian_markers(
         cfg.x_center, cfg.y_center, 0.5 * cfg.diameter,
@@ -400,6 +400,7 @@ def _amplitude_and_frequency(signal: np.ndarray, inflow: float, diameter: int) -
     return 0.5 * float(x.max() - x.min()), float(freqs[k] * diameter / inflow)
 
 
+@torch.no_grad()
 def run_viv_case(cfg: VIVConfig) -> VIVResult:
     """Run one elastically mounted cylinder case with partitioned coupling.
 
@@ -409,7 +410,6 @@ def run_viv_case(cfg: VIVConfig) -> VIVResult:
     state is advanced.  This keeps the time accuracy of the strong coupling
     while the cost stays at ``n_iter <= max_sub_iter`` LBM steps per step.
     """
-    torch.set_grad_enabled(False)
     f, c_dev, w_dev, ops = _tensors(cfg)
 
     mass, stiffness, damping = cfg.mass, cfg.stiffness, cfg.damping

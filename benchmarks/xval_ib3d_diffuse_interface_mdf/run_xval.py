@@ -172,6 +172,7 @@ def make_grid_field(shape_zyx: tuple[int, int, int], dtype=torch.float64) -> tor
 # --------------------------------------------------------------------------- #
 
 
+@torch.no_grad()
 def stage_operator(out: Path) -> dict:
     """Compare the torch port against the executed OSS operator, cell by cell."""
     import jax.numpy as jnp
@@ -181,7 +182,6 @@ def stage_operator(out: Path) -> dict:
 
     from tensorlbm import ibm3d_mdf as tl
 
-    torch.set_grad_enabled(False)
 
     shape_zyx = (24, 28, 32)          # nz, ny, nx
     center = (16.0, 14.0, 12.0)       # x, y, z
@@ -388,6 +388,7 @@ CD_LITERATURE = {
 }
 
 
+@torch.no_grad()
 def stage_physics(args) -> dict:
     import vivsim.ib as oss_ib      # noqa: F401  (import proves the OSS side is runnable)
     import jax.numpy as jnp
@@ -396,7 +397,6 @@ def stage_physics(args) -> dict:
     from tensorlbm.ibm_sphere_surface_force import _lbm_step
     from tensorlbm.solver3d import equilibrium3d, macroscopic3d, stream3d
 
-    torch.set_grad_enabled(False)
     torch.set_num_threads(args.threads)
     dtype = torch.float64 if args.dtype == "float64" else torch.float32
 

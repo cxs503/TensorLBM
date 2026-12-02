@@ -62,7 +62,6 @@ for _p in (_ROOT, _ROOT / "src"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-torch.set_grad_enabled(False)
 
 
 # --------------------------------------------------------------------------- #
@@ -205,6 +204,7 @@ def _random_markers(n: int, shape, dtype, gen) -> torch.Tensor:
     return lo + u * (hi - lo)
 
 
+@torch.no_grad()
 def stage_operator() -> dict:
     from tensorlbm import ibm3d_mdf as mdf
 
@@ -384,6 +384,7 @@ def stage_operator() -> dict:
 # stage: physics
 # --------------------------------------------------------------------------- #
 
+@torch.no_grad()
 def stage_physics(args) -> dict:
     import numpy as np
 
