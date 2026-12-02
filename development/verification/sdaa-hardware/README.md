@@ -9,6 +9,7 @@
 | M4 domain decomposition | [CPU harness record](domain-decomposition/m4_dd.json) | [M4 validation](../../../scripts/m4_dd_validation.py) · [method notes](../../../docs/domain_decomposition.md) |
 | M2/M3 operator equivalence | [archived result](m2m3-equivalence/m2m3_equiv.json) | [validation script](m2m3-equivalence/validate_m2m3.py) |
 | Obstacle parity diagnostic | Historical debug harness | [archived debug trace](diagnostics/debug_trace.py) |
+| SUBOFF feat2 profiling | Frozen original private SDAA diagnostic cohort; runtime unverified | [archive and provenance](suboff-feat2-profile/README.md) |
 
 Use the baseline tool in `tools/` for a new SDAA measurement. The archived
 baseline source preserves its original workspace-relative paths. The M2/M3

@@ -3134,6 +3134,46 @@ class RepositoryReportMigrationTests(unittest.TestCase):
             for link in links:
                 self.assertTrue((doc.parent / link).is_dir(), link)
 
+    def test_suboff_feat2_private_profile_cohort_keeps_original_git_objects(self):
+        ledger_path = LEDGER_PATH.parent / "suboff-feat2-profiling-archive-2026-12-01.json"
+        ledger = json.loads(ledger_path.read_text())
+        rows = ledger["entries"]
+        self.assertEqual(len(rows), 10)
+        self.assertEqual(ledger["retired_top_level_directories"], [])
+        self.assertEqual(ledger["scientific_replay"], "not_run")
+        self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+        with (ledger_path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            registered = {row["old_path"]: row["new_path"] for row in csv.DictReader(stream)
+                          if row["verification"] == ledger_path.relative_to(REPO).as_posix()}
+        self.assertEqual(registered, {row["old_path"]: row["new_path"] for row in rows})
+        old_paths = {row["old_path"] for row in rows}
+        new_paths = {row["new_path"] for row in rows}
+        parents = {Path(path).parent for path in new_paths}
+        self.assertEqual(len(parents), 1)
+        for row in rows:
+            self.assertFalse(subprocess.check_output(
+                ["git", "ls-files", "--", row["old_path"]], cwd=REPO))
+            data = (REPO / row["new_path"]).read_bytes()
+            self.assertEqual(len(data), row["size_bytes"], row["new_path"])
+            self.assertEqual(hashlib.sha256(data).hexdigest(), row["original_sha256"])
+            entry = subprocess.check_output(
+                ["git", "ls-files", "--stage", "--", row["new_path"]], cwd=REPO, text=True)
+            mode, oid, stage = entry.split("\t")[0].split()
+            self.assertEqual((mode, oid, stage),
+                             (row["git_mode"], row["original_git_blob"], "0"))
+            compile(data, row["new_path"], "exec")
+            self.assertNotIn("__file__", {node.id for node in ast.walk(ast.parse(data))
+                                          if isinstance(node, ast.Name)})
+            for sibling in row["sibling_imports"]:
+                self.assertIn(str(Path(row["new_path"]).parent / (sibling + ".py")), new_paths)
+        for scan in ledger["tracked_reference_scan"].values():
+            for paths in scan.values():
+                self.assertTrue(set(paths) <= old_paths)
+        for path in ledger["retained_active_entrypoints"]:
+            self.assertTrue(subprocess.check_output(
+                ["git", "ls-files", "--", path], cwd=REPO), path)
+        self.assertIn("not_executed", ledger["runtime_compatibility"])
+
 
 if __name__ == "__main__":
     unittest.main()
