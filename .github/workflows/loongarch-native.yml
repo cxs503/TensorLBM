@@ -52,7 +52,7 @@ jobs:
           fi
       - name: Run tests with coverage
         run: |
-          pytest -q ${{ steps.scope.outputs.args }} -o timeout_func_only=false \
+          python -m pytest -q ${{ steps.scope.outputs.args }} -o timeout_func_only=false \
             --cov=tensorlbm --cov-report=term-missing --cov-report=xml \
             --durations=30 --junitxml=artifacts/ci/junit.xml \
             2>&1 | tee artifacts/ci/pytest.log
@@ -111,7 +111,7 @@ jobs:
           } 2>&1 | tee artifacts/ci/environment.txt
       - name: Run fast platform tests
         run: |
-          PYTHONPATH=src pytest -q app/tests --timeout=600 -o timeout_func_only=false \
+          PYTHONPATH=src python -m pytest -q app/tests --timeout=600 -o timeout_func_only=false \
             --durations=30 --junitxml=artifacts/ci/junit.xml \
             2>&1 | tee artifacts/ci/pytest.log
       - name: Upload platform diagnostics
