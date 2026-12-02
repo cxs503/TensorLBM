@@ -198,7 +198,6 @@ def _womersley_alpha5_run() -> Dict[str, Any]:
     """Run Womersley pulsatile channel flow alpha=5 and return results."""
     from tensorlbm.verification.womersley_pulsatile import (
         ChannelPulsatileConfig, ChannelPulsatileSolver,
-        evaluate_case,
     )
 
     cfg = ChannelPulsatileConfig(
@@ -208,25 +207,37 @@ def _womersley_alpha5_run() -> Dict[str, Any]:
     solver = ChannelPulsatileSolver(cfg)
     result = solver.run()
 
-    # evaluate_case returns the gate metrics
-    eval_result = evaluate_case(result, cfg)
-
-    amp_rel = eval_result.get("amplitude_rel_pct", 0.0) / 100.0
-    phase_rel = eval_result.get("phase_rel_pct", 0.0) / 100.0
-
+    # The gate metrics live in result["metrics"] (percent units) and the
+    # verdict in result["gate"].  The previous wrapper called
+    # evaluate_case(result, cfg) and then read top-level keys that never
+    # exist in its output, so it silently reported 0.0 errors -- a vacuous
+    # pass of exactly the kind this anchor (NO-ASSERTS) exists to kill.
+    m = result["metrics"]
     return {
-        "f": np.zeros(1),  # Womersley solver doesn't expose f directly
+        "f": solver.f.detach().cpu().numpy(),
         "scalars": {
-            "amplitude_rel_pct": amp_rel,
-            "phase_rel_pct": phase_rel,
+            "amplitude_rel_pct": m["amplitude_rel_pct"] / 100.0,
+            "phase_rel_pct": m["phase_rel_pct"] / 100.0,
         },
-        "arrays": {},
+        "arrays": {
+            "centerline_phase_averaged": np.asarray(
+                result["profile"]["centerline_phase_averaged"], dtype=float
+            ),
+            "centerline_ana_waveform": np.asarray(
+                result["profile"]["centerline_ana_waveform"], dtype=float
+            ),
+            "phase_centers": np.asarray(
+                result["profile"]["phase_centers"], dtype=float
+            ),
+        },
         "reference": {
             "scalars": {
                 "amplitude_rel_pct": 0.0,
                 "phase_rel_pct": 0.0,
             },
         },
+        "gate": result["gate"],
+        "finite": result["finite"],
     }
 
 
@@ -282,8 +293,18 @@ def _two_component_sc_layered_run() -> Dict[str, Any]:
 
 
 def _two_component_sc_layered_reference() -> Dict[str, Any]:
-    """Reference scalars: the reported quantities are already errors vs the exact solution."""
-    return {"scalars": {}}
+    """Reference scalars: the reported quantities are already errors vs the exact
+    solution, so the reference is 0.0 for each key and the registry reports the
+    error itself as the metric (an empty reference dict used to leave the case
+    with zero metrics, i.e. a vacuous pass)."""
+    return {
+        "scalars": {
+            "eps_inf": 0.0,
+            "eps_l2_rel": 0.0,
+            "u_peak_err": 0.0,
+            "Q_err": 0.0,
+        }
+    }
 
 
 TWO_COMPONENT_SC_LAYERED_CASE = XValCase(
