@@ -1,0 +1,71 @@
+{
+  "audit_mission": 29529,
+  "audited_mission": 23013,
+  "anchor": "LBM-P0-DROPLET",
+  "repo": "TensorLBM",
+  "commit_audited": "f6091fe4c09cb8c0bea62f63b7805cbaea9ac925 (Merge #2597 m23013 via merge-master, 2026-11-16)",
+  "proposed_level": 2,
+  "checks": [
+    {
+      "check": "A1_code_real",
+      "pass": true,
+      "evidence": "git diff f6091fe4c^1 f6091fe4c -- examples/droplet_impact.py: +210/-15; _apply_tank_boundaries:43, _make_tank_wall_mask:94, _resolve_density_params:229, liquid_centroid_x:346, gh408_fixes metadata:397; 新文件 scripts/analyze_droplet_impact.py(118行) tests/test_gh408_droplet_impact.py(153行)"
+    },
+    {
+      "check": "A2_tests",
+      "pass": true,
+      "evidence": "python3 -m pytest tests/test_gh408_droplet_impact.py -v @main(9912f065d) → 11 passed in 4.23s（10 函数，test_top_pressure_prescribes_density_and_zero_tangential_velocity 参数化×2）"
+    },
+    {
+      "check": "A3_short_runs_reproduce",
+      "pass": true,
+      "evidence": "f6091fe4c worktree 实跑 3 条命令 rc=0；10/10 指标与 docs/m23013/analysis_summary.json 位级一致（rel_dev=0.0%）：dens5@120 drift=0.36607082495348076 max_u=0.008688526228070259 phi=[-1.0238258838653564,1.0032618045806885] cy=68.75269760620907；std@300 drift=0.36451319381255687 max_u=0.0093368049710989 phi=[-1.040460228919983,1.0029133558273315] cy=123.15688205341588"
+    },
+    {
+      "check": "A4_full_3000step_run",
+      "pass": false,
+      "evidence": "cluster_jobs id=4531: DB state=succeeded rc=0 note='run rc=0'；节点日志 /root/tp-agent/cluster/jobs/cj4531.log sha256=d4511ae8… 内容 {\"rc\":1,\"output_tail\":\"bash: line 1: cd: /root/tp-agent/work/m23013: Permission denied\"}；取回工件 /root/tp-agent/cluster/fetch/cj4531_n330.tar.gz(467754276B, sha256=0ee8eb68…) 内 grep gh408|droplet_impact 仅 3 个源码文件，无 outputs/droplet_impact/gh408_full/* → 3000 步基准从未执行；DB 记账与节点日志矛盾"
+    },
+    {
+      "check": "A5_benchmark_case_registered",
+      "pass": false,
+      "evidence": "SELECT case_name,metric,tolerance FROM tensor_benchmark_cases WHERE anchor_slug='LBM-P0-DROPLET' → 0 行；anchor_slug LIKE 'LBM-P0%' → 0 行 → 基准裁判缺失，benchmark ref vs got 无法核验"
+    },
+    {
+      "check": "A6_prereg_mass_conservation",
+      "pass": false,
+      "evidence": "PREREG.json acceptance_criteria.mass_conservation: '<1% relative drift over 3000 steps'；交付态 300 步实测 36.5%（本单复现位级一致）→ 超判据 36×；报告 §5 称『模型特性』，但 PR #2753(66c2f28d0) 引入 geq_convention='lee_lin' 后当前 main 同参数 --fast 漂移 ~4.6e-17（本单复跑）→ 漂移可修正，非不可约模型特性；报告 §6 该行未回答『是否<3%』"
+    },
+    {
+      "check": "A7_prereg_impact_force_peak",
+      "pass": false,
+      "evidence": "PREREG.json acceptance_criteria.impact_force_peak: 'Within 1 order of magnitude of analytical estimate'；REPORT.md/analysis_summary.json/report.json 均无任何冲击峰力数值 → 判据未验证"
+    },
+    {
+      "check": "A8_run_artifacts_surviving",
+      "pass": false,
+      "evidence": "m23013 工作树已剪除（/root/tp-agent/work/m23013 不存在）；REPORT.md §4 引用的 outputs/droplet_impact/gh408_short/{diagnostic_curves.png,contours/phase_0000300.png} 无存留副本；仓内存留仅 docs/m23013/comparison_curves.png sha256=407d440c0ea520846f324d54e7ffc4ce52afae11bc1407e2de9abb1b547b8987（201943B）"
+    },
+    {
+      "check": "A9_report_six_sections",
+      "pass": true,
+      "evidence": "docs/m23013/REPORT.md sha256=4342d788… 8 节齐全（案例介绍/修复清单/计算结果/结果图/注意点/误差判定/复现命令/外部锚点）；但 tensor_reports id=20769 正文仅 42 字符『协调者代落表：交付=TensorLBM docs/m23013/REPORT.md』=指针非报告；§4 图引用已丢失路径"
+    },
+    {
+      "check": "A10_integration_callers",
+      "pass": false,
+      "evidence": "grep -rn '_apply_tank_boundaries|_make_tank_wall_mask|_resolve_density_params' src/ app/ benchmarks/ scripts/ → 0 命中（仅 examples/droplet_impact.py 自身 + tests/test_gh408_droplet_impact.py + tests/test_droplet_contact.py 间接）→ 无主求解器/平台决策路径调用方，L3 不达"
+    },
+    {
+      "check": "A11_honesty",
+      "pass": true,
+      "evidence": "run_metadata.json status='exploratory_not_yet_reference_validated'（代码自声明未对标验证）；报告未虚报 3000 步完成（写『基准运行中』）；虚报点在 §5 把 36.5% 漂移定性为『模型特性』（部分属实但误导，见 A6）"
+    }
+  ],
+  "level_rationale": "L1✅(11 passed 复跑) / L2✅(真代码四项修复+入口+三条短跑位级复现+已合并 f6091fe4c) / L3❌(0 决策路径调用方) / L4❌(3000步基准未执行+无注册基准case+PREREG 质量漂移/冲击峰力判据未达) → 裁定 L2",
+  "checks_not_run": [
+    "3000 步完整基准重跑（>2h 集群作业；且原 cmd 设计缺陷需先修 stage_dir 递交方式，超出交差核验范围）",
+    "lee_lin 约定下 3000 步漂移的完整量化（仅 --fast 120 步探针 ~4.6e-17）",
+    "Worthington/Truscott 文献定量对标（无注册基准 case，无冲击峰力输出，无法执行）"
+  ]
+}
