@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "base_main": "6ffe3fd561bcc516c6b0d4655cbb09ac715748bd",
+  "base_main_tree": "8cedc0f6bb066ebbef98b3939315db9145d0c574",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "case": {
+    "id": "benchmarks/case_pool/mcmp_laplace",
+    "inputs": [
+      {
+        "path": "benchmarks/case_pool/mcmp_laplace/artifacts/summary.json",
+        "sha256": "24c59267f5d6363bc61a78ec947968cbc8d7114e2ed8b2f11de48980737cdf8a",
+        "git_blob": "eae64a69ed6fb00eb89b3d46c9d44aaedaad7666",
+        "size_bytes": 95083
+      },
+      {
+        "path": "benchmarks/case_pool/mcmp_laplace/artifacts/hero_fields.npz",
+        "sha256": "1d87e092a661472bc8c081f998cf535fe22dfc16978a1c7ae24256cd2b814a8d",
+        "git_blob": "24e2fc0bb75c8a72b70364c9079505349110664e",
+        "size_bytes": 110738
+      },
+      {
+        "path": "benchmarks/case_pool/mcmp_laplace/artifacts/hero_profile.json",
+        "sha256": "3587b63d3c81b63baff382fa1b128c26b3386c764920d085c02b3ce223ccf1d2",
+        "git_blob": "3c112303465ace497b5688caf9e1c12ee5520eb8",
+        "size_bytes": 1471
+      },
+      {
+        "path": "benchmarks/case_pool/mcmp_laplace/artifacts/round3_closed_virial.json",
+        "sha256": "5295137a858a1232bd1279c183332755475bc49ab81e8a65059702ea1127f47d",
+        "git_blob": "0099e104fb390e71ef054fbafbe051b6bb63dfb8",
+        "size_bytes": 2961
+      }
+    ],
+    "renderer": {
+      "original": {
+        "path": "benchmarks/case_pool/mcmp_laplace/make_report.py",
+        "sha256": "d657e21727ca82aed2ea35196cde16690a6986cddc885f26912934d83b135f12",
+        "git_blob": "2828432cc3b8808ebb1f4bd833d9cdd57f5494f7",
+        "size_bytes": 30261
+      },
+      "current": {
+        "path": "benchmarks/case_pool/mcmp_laplace/make_report.py",
+        "size_bytes": 30383,
+        "sha256": "958f2033b6777bcc37a3b97ba0c9c2f05d4919e30d8e2f77b8548bc6554bfa56"
+      }
+    },
+    "retained_round3_report_section": {
+      "original": {
+        "path": "benchmarks/case_pool/mcmp_laplace/README.md",
+        "sha256": "5fc8dcb55ef15ea7b1949e88561c64b42703d44b073267fdec4dc2a70e7f228b",
+        "git_blob": "81a3b5fd60733024838f20cc21838e656adbd46f",
+        "size_bytes": 19356
+      },
+      "current": {
+        "path": "benchmarks/case_pool/mcmp_laplace/round3_summary.md",
+        "size_bytes": 3327,
+        "sha256": "f21e12ef8da7a0b4d5492b0db858f197e4954ddb11fd141d6c98a4813a7b411b"
+      }
+    },
+    "published_manual": {
+      "original": {
+        "path": "docs/CASE-MCMP-LAPLACE.md",
+        "sha256": "828b5dfe66b8caa33f1832772b36dd90c672429878d2eacad5285f21384ba236",
+        "git_blob": "5665ce8b7c052380229199cb4274a06b818c1da3",
+        "size_bytes": 16176
+      },
+      "current": {
+        "path": "docs/CASE-MCMP-LAPLACE.md",
+        "size_bytes": 19504,
+        "sha256": "a278c6120dfdcec01ff927de78a20b8980b35d7a31b2df22e0f938f142ec59e2"
+      },
+      "changes": "Adds the same Round 3 section already in the unchanged case README. All earlier text and relative image links are preserved."
+    },
+    "figures": [
+      {
+        "path": "benchmarks/case_pool/mcmp_laplace/figures/laplace_law.png",
+        "size_bytes": 80706,
+        "sha256": "c84cf372e0ccfe1388512a186a721acfea188bfcebf0b536f0cce7760c6c7d70",
+        "classification": "regenerated_from_tracked_historical_data"
+      },
+      {
+        "path": "benchmarks/case_pool/mcmp_laplace/figures/sigma_vs_radius.png",
+        "size_bytes": 30799,
+        "sha256": "09f4c8df0a23510edb65ddead01617eae05ab02aee6e2ac7bfae057c4792a55e",
+        "classification": "regenerated_from_tracked_historical_data"
+      },
+      {
+        "path": "benchmarks/case_pool/mcmp_laplace/figures/droplet_field.png",
+        "size_bytes": 53509,
+        "sha256": "c2e6ff2d5d627ff2f5d24185d5f60a747adc99ccf9dfa6eab8ab120da91a8ea8",
+        "classification": "regenerated_from_tracked_historical_data"
+      },
+      {
+        "path": "benchmarks/case_pool/mcmp_laplace/figures/routeB_flatness.png",
+        "size_bytes": 91471,
+        "sha256": "f907070f19508e4cec1b5e1a9ea3e7f5b94590db1f6abb10b4fa716c06d89573",
+        "classification": "regenerated_from_tracked_historical_data"
+      }
+    ],
+    "original_figures_recovered": false,
+    "source_environment": {
+      "python": "3.12",
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5"
+    },
+    "second_independent_offline_render_byte_identical": true
+  },
+  "coverage_snapshot": {
+    "original": {
+      "path": "benchmarks/validation_matrix/T3_COVERAGE.json",
+      "sha256": "80c46c654b2ce96fb7a3d096b4a73fab4d2fde9be7e47906fd1868c823b8a0da",
+      "git_blob": "5c855f9db4dc16850882562061fa47526d88f09c",
+      "size_bytes": 9793
+    },
+    "current": {
+      "path": "benchmarks/validation_matrix/T3_COVERAGE.json",
+      "size_bytes": 9793,
+      "sha256": "09bdb758aa7902d85a0e84de86c5d7269a811e60663b2d5f4ab1882101bb2276"
+    },
+    "changed_keys": [
+      "matrix_version"
+    ],
+    "versions": [
+      "1.1",
+      "1.2"
+    ],
+    "unchanged_headline": {
+      "verified": 6,
+      "partial": 1,
+      "gap": 2,
+      "slots": 9,
+      "statement": "6/9 T3 lineages are verified by a passing case whose physics matches the lineage and whose evidence carries the required components; 1 is partial and 2 is a gap. The matrix case count ('passed N') is not this number and must not be reported as slot coverage."
+    }
+  },
+  "local_regression": {
+    "report_and_coverage_tests_passed": 25,
+    "solver_rerun": false
+  },
+  "unresolved": {
+    "separate_mcmp_verify_bench_bundle": "The full protocol results.json, oss_consumption_chain.json and hero_fields.npz are absent at the documented path. The published m8636/m17610 branch tips omit them. No replacement data or acceptance is asserted."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

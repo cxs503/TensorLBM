@@ -347,3 +347,5 @@ The [No-MCMP kernel-boundary handoff ledger](migrations/no-mcmp-kernel-boundary-
 records a complete eight-file case handoff out of the legacy XVAL directory. It preserves
 the published report, seven original gate evidence files and the case ID. The related
 round-one layered Poiseuille archive retains its existing paths.
+
+The [MCMP report evidence and T3 snapshot ledger](migrations/mcmp-report-evidence-and-t3-snapshot-2026-12-02.json) records the offline reconstruction of four report figures, the preserved Round 3 audit section, and the coverage snapshot version refresh.
