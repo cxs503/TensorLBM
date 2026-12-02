@@ -36,7 +36,7 @@ class TestThermalRadiation:
         cfg = RadiationEnclosureConfig(surfaces=[
             SurfaceRadiationProps(temperature=400.0, emissivity=0.9, area=1.0),
             SurfaceRadiationProps(temperature=300.0, emissivity=0.85, area=1.0),
-        ])
+        ], view_factors=[[0.0, 1.0], [1.0, 0.0]])
         result = compute_net_radiation_flux(cfg)
         # Hot surface loses heat (positive net flux outward)
         assert result.net_flux[0] > result.net_flux[1]
@@ -61,9 +61,10 @@ class TestThermalRadiation:
         q = solar_flux_on_surface(normals, solar, absorptance=1.0)
         assert q[0].item() == pytest.approx(0.0, abs=1e-10)
 
-    def test_run_radiation_step_json(self):
+    def test_run_radiation_step_returns_radiation_result(self):
         from tensorlbm.thermal_radiation import (
             RadiationEnclosureConfig,
+            RadiationResult,
             SolarSettings,
             SurfaceRadiationProps,
             run_radiation_step,
@@ -74,11 +75,14 @@ class TestThermalRadiation:
                 SurfaceRadiationProps(temperature=280.0, emissivity=0.9),
             ],
             solar=SolarSettings(enabled=True, irradiance=800.0),
+            view_factors=[[0.0, 1.0], [1.0, 0.0]],
         )
-        out = run_radiation_step(cfg)
-        assert "surfaces" in out
-        assert out["n_surfaces"] == 2
-        assert out["solar_enabled"] is True
+        normals = torch.tensor([[0.0, 1.0, 0.0], [0.0, -1.0, 0.0]], dtype=torch.float64)
+        out = run_radiation_step(cfg, surface_normals=normals)
+        assert isinstance(out, RadiationResult)
+        assert len(out.net_flux) == 2
+        assert out.solar_flux[0] > 0.0
+        assert out.solar_flux[1] == 0.0
 
     def test_apply_radiation_source(self):
         from tensorlbm.thermal_radiation import apply_radiation_source
@@ -361,8 +365,8 @@ class TestThermalRadiationAPI:
         resp = client.post("/api/postprocess/thermal-radiation", json={})
         assert resp.status_code == 200
         data = resp.json()
-        assert "surfaces" in data
-        assert data["n_surfaces"] == 2
+        assert len(data["surfaces"]) == data["n_surfaces"] == 2
+        assert [surface["net_flux"] for surface in data["surfaces"]] == data["net_flux"]
 
     def test_thermal_radiation_with_surfaces(self, client):
         payload = {
@@ -372,12 +376,23 @@ class TestThermalRadiationAPI:
             ],
             "solar_enabled": True,
             "solar_irradiance": 1000.0,
+            # Concentric enclosure, outer surface first. The inner
+            # surface sees only the outer surface; A_outer F_oi = A_inner.
+            "view_factors": [[0.25, 0.75], [1.0, 0.0]],
         }
         resp = client.post("/api/postprocess/thermal-radiation", json=payload)
         assert resp.status_code == 200
         data = resp.json()
         assert data["solar_enabled"] is True
         assert data["n_surfaces"] == 2
+
+    @pytest.mark.parametrize("view_factors", [None, [[1.0]], [[0.0, 1.1], [1.0, 0.0]]])
+    def test_thermal_radiation_rejects_invalid_view_factors(self, client, view_factors):
+        resp = client.post(
+            "/api/postprocess/thermal-radiation",
+            json={"surfaces": [{}, {}], "view_factors": view_factors},
+        )
+        assert resp.status_code == 422
 
     def test_thermal_radiation_solar_off(self, client):
         resp = client.post(

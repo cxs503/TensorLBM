@@ -121,7 +121,7 @@ Five new modules close the remaining physics gaps vs PowerFlow and XFlow:
 
 | Module | API | PowerFlow/XFlow analogue |
 |---|---|---|
-| **Thermal Radiation** (`thermal_radiation.py`) | `POST /api/postprocess/thermal-radiation` | Solar load, grey-body enclosure radiation |
+| **Thermal Radiation** (`thermal_radiation.py`) | `POST /api/postprocess/thermal-radiation` | Solar load, grey-body enclosure radiation; custom surfaces require an explicit square `view_factors` matrix in surface order |
 | **6-DOF Dynamics** (`sixdof.py`) | `POST /api/solve/sixdof` | XFlow 6-DOF rigid-body motion |
 | **DDES/SAS Turbulence** (`ddes.py`) | `GET /api/postprocess/ddes-diagnostics/{job_id}` | PowerFlow VLES hybrid RANS/LES |
 | **Acoustic Beamforming** (`acoustic_beamforming.py`) | `POST /api/postprocess/acoustic-beamforming` | PowerFlow acoustic source maps |
