@@ -1,0 +1,26 @@
+{
+  "scope": "m29177 cavity software baseline for Re=100, 33×33 cells, 300 CPU time steps. The tracked historical regression reported PASS. A fresh x86-64 replay with PyTorch 2.9.1+cpu produced 1,288 violations and maximum absolute error 6.556510925292969e-07. The current comparison failed and the artifact paths stay available for reproducing the discrepancy.",
+  "criteria": {
+    "archive": "Pointwise against the committed NPZ using the baseline comparator; integration test also requires maximum absolute error <= 1e-7."
+  },
+  "source": [
+    "xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/run_xval.py"
+  ],
+  "config": [
+    "tests/test_cavity_baseline.py"
+  ],
+  "documentation": [],
+  "reference_files": [
+    "tests/reference/cavity_re100_nx33_u0.1_s300.npz"
+  ],
+  "results": [
+    "xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/artifacts/baseline_regression.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/concurrent-xval-evidence-2026-12-02.json",
+    "xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/artifacts/run_metadata.json",
+    "xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/artifacts/run/lid_driven_cavity/nx33_re100_uin0.100_steps300/run_metadata.json",
+    "xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/artifacts/run/lid_driven_cavity/nx33_re100_uin0.100_steps300/ghia_comparison.csv",
+    "xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/artifacts/run/lid_driven_cavity/nx33_re100_uin0.100_steps300/reference_block.npz"
+  ]
+}
