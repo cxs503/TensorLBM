@@ -1,0 +1,64 @@
+{
+  "audit": "m29213",
+  "mission": "m21756",
+  "anchor": "XVAL-LBM-SINGLE-PHASE-PERIODIC-X-PLUS-CONSTANT-DP",
+  "snapshot_module_sha256_note": "see development/audit/m29213/SHA256SUMS",
+  "reference_check": {
+    "rows": [
+      {
+        "H": 32.0,
+        "Wo": 10.0,
+        "wall": "halfway_bb",
+        "ny": 34,
+        "max_rel_diff_vs_auditor_fd": 3.200576820221666e-08,
+        "max_abs_diff": 2.7355889774444415e-11,
+        "amp_mod": 0.0008547174872231249
+      },
+      {
+        "H": 32.0,
+        "Wo": 10.0,
+        "wall": "regularised",
+        "ny": 33,
+        "max_rel_diff_vs_auditor_fd": 3.192959282983582e-08,
+        "max_abs_diff": 2.7289861748020308e-11,
+        "amp_mod": 0.000854688686243439
+      },
+      {
+        "H": 16.0,
+        "Wo": 10.0,
+        "wall": "halfway_bb",
+        "ny": 18,
+        "max_rel_diff_vs_auditor_fd": 3.162763577370398e-08,
+        "max_abs_diff": 2.7031782468413046e-11,
+        "amp_mod": 0.000854688686243439
+      },
+      {
+        "H": 16.0,
+        "Wo": 10.0,
+        "wall": "regularised",
+        "ny": 17,
+        "max_rel_diff_vs_auditor_fd": 3.196327774174738e-08,
+        "max_abs_diff": 2.7289861748020308e-11,
+        "amp_mod": 0.0008537879615636821
+      },
+      {
+        "H": 32.0,
+        "Wo": 20.0,
+        "wall": "halfway_bb",
+        "ny": 34,
+        "max_rel_diff_vs_auditor_fd": 1.2619179609024953e-07,
+        "max_abs_diff": 2.6959715849721417e-11,
+        "amp_mod": 0.00021364079666827496
+      },
+      {
+        "H": 32.0,
+        "Wo": 20.0,
+        "wall": "regularised",
+        "ny": 33,
+        "max_rel_diff_vs_auditor_fd": 1.2581612153109774e-07,
+        "max_abs_diff": 2.6901137286200607e-11,
+        "amp_mod": 0.00021381311837331994
+      }
+    ]
+  }
+}
