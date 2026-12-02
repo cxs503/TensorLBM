@@ -10,18 +10,12 @@ and the repo full-impulse convention coincide for a steady uniform body force.
 
 from __future__ import annotations
 
-import sys
-from pathlib import Path
-
 import numpy as np
 
-REPO = Path(__file__).resolve().parents[1]
-ANCHOR = REPO / "xval" / "XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR"
-sys.path.insert(0, str(ANCHOR))
-sys.path.insert(0, str(REPO / "src"))
-
-import poiseuille_kernels as K  # noqa: E402
-import tensorlbm.channel_kernel_numpy as ck  # noqa: E402
+import tensorlbm.channel_kernel_numpy as ck
+from benchmarks.cross_validation.single_component_poiseuille_force_anchor import (
+    poiseuille_kernels as K,
+)
 
 
 def test_reference_profile_is_symmetric_about_midplane():

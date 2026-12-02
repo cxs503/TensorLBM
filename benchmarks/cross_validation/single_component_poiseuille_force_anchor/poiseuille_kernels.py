@@ -214,8 +214,9 @@ def repo_step_oss_forcing(f, solid, tau, force, *, collision="bgk", magic_lambda
 def repo_step(f, solid, tau, force, *, forcing="repo", collision="bgk", magic_lambda=3.0 / 16.0):
     """One repo-path step; ``forcing='repo'`` is bit-identical to the repo ``step``."""
     if forcing == "oss":
-        return repo_step_oss_forcing(f, solid, tau, force, collision=collision,
-                                     magic_lambda=magic_lambda)
+        return repo_step_oss_forcing(
+            f, solid, tau, force, collision=collision, magic_lambda=magic_lambda
+        )
     ck = _repo_modules()
     collided = ck.collide(f, tau, collision=collision, magic_lambda=magic_lambda)
     post = np.where(solid[None, :, :, :], f, collided)
@@ -225,8 +226,19 @@ def repo_step(f, solid, tau, force, *, forcing="repo", collision="bgk", magic_la
     return ck.bounce_back_walls(ck.stream(post), solid)
 
 
-def simulate_repo(ny, tau, force, *, nx=1, nz=1, collision="bgk", forcing="repo",
-                  steps=200000, tol=1e-9, check_every=500):
+def simulate_repo(
+    ny,
+    tau,
+    force,
+    *,
+    nx=1,
+    nz=1,
+    collision="bgk",
+    forcing="repo",
+    steps=200000,
+    tol=1e-9,
+    check_every=500,
+):
     ck = _repo_modules()
     nu = (tau - 0.5) / 3.0
     solid = np.zeros((nx, ny, nz), dtype=bool)
@@ -284,8 +296,12 @@ def fit_parabola(ny: int, u) -> dict:
     amp = -a2
     y_center = a1 / (2.0 * amp)
     height = float(ny - 2)
-    return {"ok": True, "amplitude": float(amp), "y_center": float(y_center),
-            "y0": float(y_center - height / 2.0)}
+    return {
+        "ok": True,
+        "amplitude": float(amp),
+        "y_center": float(y_center),
+        "y0": float(y_center - height / 2.0),
+    }
 
 
 def evaluate(record: dict, wall_origin: float = 0.5) -> dict:
@@ -302,9 +318,9 @@ def evaluate(record: dict, wall_origin: float = 0.5) -> dict:
     return {
         "rel_err_u_max_pct": 100.0 * abs(umax - umax_exact_nodes) / umax_exact_nodes,
         "rel_err_u_max_vs_continuum_pct": 100.0
-        * abs(umax - analytic_umax(ny, nu, force, wall_origin)) / analytic_umax(ny, nu, force, wall_origin),
-        "profile_rel_l2_pct": 100.0
-        * float(np.linalg.norm(u - u_exact) / np.linalg.norm(u_exact)),
+        * abs(umax - analytic_umax(ny, nu, force, wall_origin))
+        / analytic_umax(ny, nu, force, wall_origin),
+        "profile_rel_l2_pct": 100.0 * float(np.linalg.norm(u - u_exact) / np.linalg.norm(u_exact)),
         "u_max": umax,
         "u_max_exact_nodes": umax_exact_nodes,
         "u_mean": u_mean,

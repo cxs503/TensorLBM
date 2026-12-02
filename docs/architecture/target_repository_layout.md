@@ -108,6 +108,8 @@ and [voxel porosity](../../development/verification/voxel_porosity/README.md) st
 
 The [legacy XVAL evidence index ledger](migrations/legacy-xval-evidence-index-2026-11-28.json) records four newly discoverable historical cross-validation anchors and attaches the alpha-family follow-ups to the existing interpolated-bounce-back case. All original paths remain intact; missing original runs, pending measurements and existing regression failures remain blockers for directory retirement.
 
+The [single-component Poiseuille placement ledger](migrations/poiseuille-force-anchor-placement-2026-12-02.json) moves the archived driver and results beside their case, keeps both published URLs, and records exact offline output parity.
+
 The [EOS and FSI report ledger](migrations/eos-fsi-xval-reports-2026-11-23.json)
 places the archived Maxwell stability and vivsim fixed-point evidence in their
 benchmark directories.
