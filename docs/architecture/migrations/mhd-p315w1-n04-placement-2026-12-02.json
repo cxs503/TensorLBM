@@ -158,5 +158,29 @@
     "receipt_sha256": "31e6e9a694e90df94646dafd8e53f20bd4241be4d92a5d782f61910ac18290cb"
   },
   "original_evidence_gap": "Historical JSON and figures named by the published report are absent from the base Git tree.",
-  "scientific_acceptance": "not_evaluated"
+  "scientific_acceptance": "not_evaluated",
+  "report_builder_followup": {
+    "path": "development/audit/m10860/build_p315w1_n04_report.py",
+    "previous_sha256": "a32dace9d8f091f28c2b551c37548e97f84f9a344fdc39b17d9a04cb7975ad1a",
+    "previous_size_bytes": 18872,
+    "current_sha256": "3a9bffa518a91fc518b2fc9a8800be76c88678ee20d75f27e68b006664793758",
+    "current_size_bytes": 19115,
+    "reverse_edits": [
+      {
+        "new": "benchmarks/case_pool/mhd_p315w1_n04/plot_p315w1_n04_mhd.py",
+        "old": "scripts/plot_p315w1_n04_mhd.py",
+        "count": 2
+      },
+      {
+        "new": "benchmarks/case_pool/mhd_p315w1_n04/run_p315w1_n04_mhd.py",
+        "old": "scripts/run_p315w1_n04_mhd.py",
+        "count": 3
+      },
+      {
+        "new": "    add(\"[\u7b97\u4f8b\u7d22\u5f15\u4e0e\u8fc1\u79fb\u6838\u9a8c](../benchmarks/case_pool/mhd_p315w1_n04/README.md)\")\n    add(\"\")\n",
+        "old": "",
+        "count": 1
+      }
+    ]
+  }
 }
