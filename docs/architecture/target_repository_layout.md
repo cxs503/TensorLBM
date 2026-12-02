@@ -122,6 +122,8 @@ The [wetting and kernel report ledger](migrations/wetting-r6-fused-kernel-report
 places the Round 6 wetting report with its benchmark and preserves the fused
 kernel comparison under development with its independent audits.
 
+The [MPI ghost exchange R3 evidence ledger](migrations/mpi-ghost-r3-evidence-placement-2026-12-02.json) places the tracked n32_r2 output and test receipt with the registered comparison. It records the retained report URL, missing fields and figures, and the older R2 replay dependency.
+
 ## Second-level placement
 
 The [Shan–Chen Laplace evidence index ledger](migrations/shan-chen-laplace-evidence-index-2026-11-28.json)

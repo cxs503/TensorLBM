@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import unittest
@@ -921,6 +922,36 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 path,
             )
         self.assertFalse(replacements)
+
+    def test_mpi_round3_evidence_retains_exact_assets_and_report_links(self):
+        ledger_path = "docs/architecture/migrations/mpi-ghost-r3-evidence-placement-2026-12-02.json"
+        ledger = json.loads((ROOT / ledger_path).read_text())
+        (case,) = self.registry("--case", ledger["case_id"])
+        self.assertEqual(case["current_acceptance"], "not_evaluated")
+        (variant,) = case["variants"]
+        declared = set(variant["results"] + variant["evidence"])
+        self.assertIn(ledger_path, declared)
+        report = ledger["stable_report"]
+        self.assertIn(report["path"], variant["documentation"])
+        report_path = ROOT / report["path"]
+        report_bytes = report_path.read_bytes()
+        original = report_bytes[: report["original"]["size_bytes"]]
+        self.assertEqual(hashlib.sha256(original).hexdigest(), report["original"]["sha256"])
+        self.assertEqual(len(ledger["entries"]), 4)
+        for row in ledger["entries"]:
+            self.assertFalse((ROOT / row["old_path"]).exists(), row["old_path"])
+            self.assertIn(row["new_path"], declared)
+            raw = (ROOT / row["new_path"]).read_bytes()
+            self.assertEqual(len(raw), row["size_bytes"])
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), row["sha256"])
+            self.assertEqual(
+                hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest(), row["git_blob"]
+            )
+            if row["new_path"].endswith("figures.json"):
+                self.assertEqual(json.loads(raw), [])
+            else:
+                target = os.path.relpath(ROOT / row["new_path"], report_path.parent)
+                self.assertIn(f"]({target})", report_bytes.decode())
 
     def test_contact_angle_case_retains_all_archived_round_dependencies(self):
         (record,) = self.registry("--case", "xval:contact_angle_geodesic")
