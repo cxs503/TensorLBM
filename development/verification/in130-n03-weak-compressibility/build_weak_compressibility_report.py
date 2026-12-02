@@ -371,7 +371,7 @@ def build_markdown(rec: dict, fig_captions: dict[str, str],
     md.append("**审计链**：全部数字来自 `artifacts/IN130-N03/verification.json`，"
               "其 `provenance.raw_files` 给出每个分片 JSON 的 sha256；"
               "生成命令 `scripts/run_weak_compressibility_campaign.py --task all` "
-              "→ `scripts/plot_weak_compressibility.py` → 本报告。\n")
+              "→ `development/verification/in130-n03-weak-compressibility/plot_weak_compressibility.py` → 本报告。\n")
     md.append(f"*生成时间：{prov.get('generated_at', time.strftime('%Y-%m-%dT%H:%M:%S'))}*\n")
     return "\n".join(md)
 

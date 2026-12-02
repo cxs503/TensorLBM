@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "base_main": "c7b009cae5450b8b20cf79227d8ff0d4e6310a10",
-  "base_main_tree": "8005bfe47b11c0b4c8099128b84b7fd01a50f442",
+  "base_main": "7c521940b3e67e202c740d28feab26ed5e523b68",
+  "base_main_tree": "b4ca4bddd5df2efad1ace94ca46709631e7010b4",
   "top_level_directories_before": [
     ".github",
     "app",
@@ -34,8 +34,8 @@
   "tracked_paths": {
     "xval_before": 334,
     "xval_candidate": 333,
-    "scripts_before": 475,
-    "scripts_candidate": 475
+    "scripts_before": 473,
+    "scripts_candidate": 473
   },
   "entries": [
     {
@@ -149,5 +149,9 @@
     "m18324_original_full_machine_result_tracked": false,
     "m20921_original_figures_recovered": false
   },
-  "scientific_acceptance": "not_evaluated"
+  "scientific_acceptance": "not_evaluated",
+  "concurrent_main": {
+    "landed_pr": 3127,
+    "conflict_resolution": "Preserved both migration links in the layout document. IN130-N03 renderers and files are byte-identical to the new main."
+  }
 }
