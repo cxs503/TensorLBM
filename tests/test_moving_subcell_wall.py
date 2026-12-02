@@ -27,10 +27,10 @@ import numpy as np
 import pytest
 import torch
 
-BENCH = Path(__file__).resolve().parents[1] / "benchmarks" / "xval_per_step_hook_mask_blend"
-sys.path.insert(0, str(BENCH))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
-import run_r4_moving as M  # noqa: E402
+from benchmarks.xval_per_step_hook_mask_blend import run_r4_moving as M  # noqa: E402
 
 NY, NX, TAU, U = 16, 8, 0.8, 0.02
 
@@ -124,7 +124,7 @@ def test_binary_moving_wall_is_still_exact():
     top = torch.zeros(NY, NX, dtype=torch.float64)
     top[-1, :] = 1.0
     import tensorlbm.step_hooks as SH
-    import run_xval as R
+    from benchmarks.xval_per_step_hook_mask_blend import run_xval as R
 
     f0 = R.rest_field(NY, NX)
     op = SH.masked_step(
