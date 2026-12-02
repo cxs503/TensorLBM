@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "measured_solver_limitation_diagnostic",
+  "status": "known_blocker_for_general_pore_corner_wetting_validation",
+  "timestamp_utc": "2026-12-02T09:17:54.898906+00:00",
+  "base_commit": "6ffe3fd561bcc516c6b0d4655cbb09ac715748bd",
+  "working_tree_source_path": "src/tensorlbm/cac_lbm2d.py",
+  "working_tree_source_sha256": "65a449dec0cfd41dd1ba9808341241735e2d8aceb949754a2a509c3fd1a5205d",
+  "torch_version": "2.10.0+cpu",
+  "units": "lattice",
+  "device": "cpu",
+  "dtype": "float64",
+  "threads": 1,
+  "problem": "Uniform pure liquid in a 5x5 fluid square surrounded by a two-cell solid wall inside a 9x9 box; stationary neutral walls, no gravity.",
+  "controlled_difference": "Only initial solid-cell phase storage is changed, from 0 to 1. Fluid populations and initial fluid phase are identical.",
+  "expected_physics": "A spatially uniform pure phase with neutral walls has zero phase gradient and no capillary-driven fluid motion regardless of irrelevant solid storage.",
+  "observed_cause": "Four-axis ghost filling leaves solid stencil nodes that are only diagonally adjacent to fluid unchanged. D2Q9 derivatives read those values.",
+  "results": [
+    {
+      "solid_phi_initial": 0.0,
+      "fluid_phi_initial_unique": [
+        1.0000000000000002
+      ],
+      "max_fluid_gradient_t0": 0.11785113019775793,
+      "max_fluid_speed_t0": 0.001178511301977581,
+      "initial_fluid_phase_sum": 25.000000000000004,
+      "fluid_phi_min_after_5": 0.9989377043180389,
+      "fluid_phi_max_after_5": 1.000357309429085,
+      "max_fluid_speed_after_5": 0.00025390933710411337,
+      "final_fluid_phase_sum": 25.0
+    },
+    {
+      "solid_phi_initial": 1.0,
+      "fluid_phi_initial_unique": [
+        1.0000000000000002
+      ],
+      "max_fluid_gradient_t0": 0.0,
+      "max_fluid_speed_t0": 0.0,
+      "initial_fluid_phase_sum": 25.000000000000004,
+      "fluid_phi_min_after_5": 1.0000000000000002,
+      "fluid_phi_max_after_5": 1.0000000000000002,
+      "max_fluid_speed_after_5": 0.0,
+      "final_fluid_phase_sum": 25.000000000000004
+    }
+  ],
+  "interpretation": "Streaming mass conservation still holds. It does not establish corner wetting/force correctness. This probe does not affect planar-wall or fully periodic benchmark geometry.",
+  "next_gate": "Implement and verify consistent diagonal/corner ghost treatment; add uniform-pure-phase zero-force and solid-storage-invariance regression tests before claiming arbitrary pore-wall accuracy.",
+  "reproduction_workdir": "/workspace/scratch/da47431c7746/TensorLBM",
+  "reproduction_environment": "PYTHONPATH=src:/workspace/scratch/7ff1b5b0b333/tensorlbm-torch-deps",
+  "reproduction_python": "import torch\nfrom tensorlbm import cac_lbm2d as cac\n\ndef run_probe():\n    torch.set_num_threads(1)\n    shape=(9,9)\n    mask=torch.ones(shape,dtype=torch.bool)\n    mask[2:7,2:7]=False\n    records=[]\n    for solid_value in (0.,1.):\n        sim=cac.CAC2D(shape,rho_l=1.,rho_g=.1,mu_l=.1,mu_g=.01,\n            sigma=.02,width=4.,mobility=.05,axes=\"ww\",wall_mask=mask,\n            wall_phi_policy=\"neumann\",wall_contact_closure=\"no_flux\",dtype=torch.float64)\n        phi=torch.full(shape,solid_value,dtype=torch.float64)\n        phi[~mask]=1.\n        sim.initialize(phi)\n        fields=cac.macro(sim)\n        record={\n            \"solid_phi_initial\":solid_value,\n            \"fluid_phi_initial_unique\":fields[\"phi\"][~mask].unique().tolist(),\n            \"max_fluid_gradient_t0\":float(torch.hypot(*fields[\"grad\"])[~mask].max()),\n            \"max_fluid_speed_t0\":float(torch.hypot(*fields[\"u\"])[~mask].max()),\n            \"initial_fluid_phase_sum\":float(fields[\"phi\"][~mask].sum()),\n        }\n        for _ in range(5):\n            sim.step()\n        fields=cac.macro(sim)\n        record.update({\n            \"fluid_phi_min_after_5\":float(fields[\"phi\"][~mask].min()),\n            \"fluid_phi_max_after_5\":float(fields[\"phi\"][~mask].max()),\n            \"max_fluid_speed_after_5\":float(torch.hypot(*fields[\"u\"])[~mask].max()),\n            \"final_fluid_phase_sum\":float(fields[\"phi\"][~mask].sum()),\n        })\n        records.append(record)\n    return records\n\nif __name__ == \"__main__\":\n    import json\n    print(json.dumps(run_probe(),indent=2))\n"
+}

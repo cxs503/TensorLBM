@@ -19,14 +19,13 @@ Wetting (gas-liquid-solid) walls
 --------------------------------
 Solid nodes carry a ghost phase-field value.  Four policies are provided:
 
-``"freeze"``    keep whatever bounce-back leaves there (default, no wetting).
+``"freeze"``    keep the stored solid phase value (default, no wetting).
 ``"neumann"``   zero normal gradient, i.e. the neutral 90 deg contact angle.
-``"contact"``   Young wall condition for a prescribed contact angle.  With the
-                linear wall energy ``f_w = -h phi`` the natural boundary
-                condition is ``k dphi/dn = h = sigma cos(theta)`` (n = solid ->
-                fluid), i.e. ``dphi/dn = 2 cos(theta) / (3 W)``.  The ghost
-                value is set to ``phi_fluid - dphi/dn`` (unit node spacing,
-                bounce-back wall half way between the nodes).
+``"contact"``   Geometric diffuse-interface wall condition for a prescribed
+                contact angle measured through liquid.  The normal is solid
+                -> fluid: ``dphi/dn = -cos(theta) 4 phi(1-phi)/W``.  With
+                unit ghost-node spacing the solid value is therefore
+                ``phi_fluid + cos(theta) 4 phi(1-phi)/W``.
 
 ``"wall_order"`` the diffuse-interface route: the caller prescribes a *wall order
                 parameter* ``psi_w`` instead of an angle and the Young angle is
@@ -36,9 +35,11 @@ Solid nodes carry a ghost phase-field value.  Four policies are provided:
                 ``docs/XVAL-LBM-DIFFUSE-INTERFACE-WETTING-VIA-WALL-ORDER-PARAMETER.md``).
                 The ghost/flux machinery is identical to ``"contact"``.
 
-The ``"contact"`` policy is verified in ``tensorlbm.wetting`` (IN32-L01
-ladder); it is opt-in and bit-identical to the D3Q19 scheme at
-``contact_angle_deg = 90`` (the Neumann limit).
+``wall_contact_closure="no_flux"`` is the conservative impermeable-wall
+route.  The geometric ghost enters derivatives only; population streaming
+reflects at each fluid-solid link.  The older population/potential closures
+remain available for replay of their historical evidence.  A prescribed
+angle alone is not evidence that the evolved contact angle is accurate.
 
 This module deliberately owns no validation claims: the acceptance numbers
 live in ``benchmarks/in32_l01_wetting_ladder`` and ``docs/IN32_L01_WETTING_LADDER.md``.
@@ -50,16 +51,19 @@ import math
 
 import torch
 
-from .d2q9 import C, OPPOSITE, W
+from .d2q9 import OPPOSITE, W_EXACT, C
 
 CS2 = 1.0 / 3.0
 
 WALL_POLICIES = ("freeze", "neumann", "contact", "wall_order")
-CONTACT_CLOSURES = ("population", "potential")
+CONTACT_CLOSURES = ("population", "potential", "no_flux")
 
 
 def _w(dtype, device) -> torch.Tensor:
-    return W.to(device=device, dtype=dtype)
+    # Casting the float32 W table to float64 preserves a 7.45e-9 excess
+    # zeroth moment.  It becomes a phase source at every collision.  Construct
+    # from the canonical rational weights instead (float32 is unchanged).
+    return torch.tensor(W_EXACT, device=device, dtype=dtype)
 
 
 def _c(dtype, device) -> torch.Tensor:
@@ -67,14 +71,12 @@ def _c(dtype, device) -> torch.Tensor:
 
 
 def wall_contact_flux_from_angle(contact_angle_deg: float, width: float) -> float:
-    """Continuum Young wall flux ``dphi/dn = h/k = 2 cos(theta) / (3 W)``.
+    """Legacy linear-energy flux ``dphi/dn = -2 cos(theta) / (3 W)``.
 
     ``sigma cos(theta) = h`` (linear wall energy) and ``k = 1.5 sigma W``.
     ``theta = 90`` deg returns 0 (neutral/Neumann).  This constant is the
-    *sharp-interface* limit; the discrete ghost condition used by
-    :class:`CAC2D` multiplies it by the local ``4 phi (1-phi)`` profile factor
-    (see :func:`wall_contact_ghost`) so that the wall exchanges no phase field
-    deep inside either bulk phase.
+    linear-energy convention.  The actual geometric ghost condition uses
+    :func:`wall_contact_ghost`; this reporting helper does not set its slope.
     """
     return -(2.0 / 3.0) * math.cos(math.radians(float(contact_angle_deg))) / float(width)
 
@@ -90,9 +92,7 @@ def wall_contact_ghost(phi_fluid: torch.Tensor, cos_theta: float, width: float) 
         dphi/dn_w = -cos(theta) |grad phi| = -cos(theta) 4 phi (1-phi) / W,
 
     and the ghost node one spacing behind the half-way wall carries
-    ``phi_solid = phi_fluid - cos(theta) 4 phi (1-phi) / W`` (sign fixed by
-    the measured calibration: the symmetric wetting case must bring the
-g    apparent angle below 90 deg -- see the ladder report).  The
+    ``phi_solid = phi_fluid + cos(theta) 4 phi (1-phi) / W``.  The
     ``4 phi (1-phi)`` factor makes the wall flux vanish in both bulk phases
     (constant-flux ghosts act as an infinite phase-field reservoir and pump
     mass -- measured, see docs/IN32_L01_WETTING_LADDER.md).  ``theta = 90`` deg
@@ -288,7 +288,20 @@ def macroscopic_g(g, rho, grad_phi, drho, F, w0):
 
 
 class CAC2D:
-    """D2Q9 CAC + HCH phase-field solver with optional wetting walls."""
+    """D2Q9 CAC + HCH phase-field solver with optional wetting walls.
+
+    ``wall_contact_closure="no_flux"`` separates the wetting ghost field from
+    the transported populations and applies link-wise halfway bounce-back to
+    both populations.  Thus impermeable walls cannot absorb or supply phase,
+    including at internal obstacles.  No global mass correction is applied.
+
+    ``"population"`` and ``"potential"`` retain the legacy on-node streaming
+    boundary for historical replay.  The former overwrites solid populations
+    and is not a conservative wetting boundary.  The latter stores populations
+    at solid nodes, so the fluid-only phase integral need not be invariant.
+    The incompressible hydrodynamic model is unchanged: ``no_flux`` does not
+    introduce a physical compressible-air equation of state or open outlets.
+    """
 
     def __init__(
         self,
@@ -331,7 +344,9 @@ class CAC2D:
             # the contact angle is *emergent* from the wall order parameter -- the
             # caller does not prescribe it (diffuse-interface wall-energy route,
             # docs/XVAL-LBM-DIFFUSE-INTERFACE-WETTING-VIA-WALL-ORDER-PARAMETER.md).
-            from .wetting.wall_order_parameter_2d import young_cos_theta  # lazy: avoids an import cycle
+            from .wetting.wall_order_parameter_2d import (
+                young_cos_theta,  # lazy: avoids an import cycle
+            )
 
             contact_angle_deg = math.degrees(math.acos(max(-1.0, min(1.0, young_cos_theta(wall_order_parameter)))))
             if wall_order_parameter_top is not None:
@@ -377,7 +392,7 @@ class CAC2D:
         )
         self.drho = rho_l - rho_g
         self.wv, self.cf = _views(dtype, device)
-        self.w0 = float(W[0].item())
+        self.w0 = float(self.wv[0, 0, 0].item())
         fm = self.fluid_mask
         self.fm_f = fm.to(dtype).unsqueeze(0)
         self.inv_tau_f = torch.where(
@@ -388,6 +403,31 @@ class CAC2D:
         self.step_count = 0
         self.f = None
         self.g = None
+        self._prepare_no_flux_links()
+
+    def _prepare_no_flux_links(self) -> None:
+        """Cache pull links whose source is solid; reject unmodelled outlets."""
+        self._blocked_pull = None
+        if self.wall_contact_closure != "no_flux":
+            return
+        if len(self.axes) != 2 or any(axis not in "pw" for axis in self.axes):
+            raise ValueError("no_flux requires two axes policies, each 'p' or 'w'")
+        if tuple(self.fluid_mask.shape) != tuple(self.shape):
+            raise ValueError("wall_mask must match the simulation shape")
+        for axis, policy in enumerate(self.axes):
+            if policy == "w":
+                if bool(self.fluid_mask.select(axis, 0).any()) or bool(
+                    self.fluid_mask.select(axis, self.shape[axis] - 1).any()
+                ):
+                    raise ValueError(
+                        "no_flux requires solid cells on both faces of every 'w' axis; "
+                        "an open pressure/velocity boundary is not implemented"
+                    )
+        self._blocked_pull = []
+        for q in range(9):
+            dx, dy = (int(v) for v in C[q].tolist())
+            source_fluid = _shift(self.fluid_mask, -dy, -dx, self.axes)
+            self._blocked_pull.append(self.fluid_mask & ~source_fluid)
 
     # -- initialisation ---------------------------------------------------
     def initialize(self, phi0: torch.Tensor) -> None:
@@ -412,10 +452,12 @@ class CAC2D:
             torch.full(self.shape, 1.0 / self.tau_f, dtype=self.dtype, device=self.device),
             torch.zeros(self.shape, dtype=self.dtype, device=self.device),
         ).unsqueeze(0)
+        self._wall_ghost = self._wall_ghost_mask = None
+        self._prepare_no_flux_links()
 
     # -- one step ---------------------------------------------------------
-    def refresh_solid_ghosts(self) -> None:
-        """Ghost phase field at solid nodes (``neumann`` / ``contact`` policies).
+    def _solid_ghost_values(self, phi: torch.Tensor):
+        """Build wetting stencil values without changing any population.
 
         The Young condition is applied **along the local wall normal**: for every
         solid node the ghost value is extrapolated from the fluid node one
@@ -433,18 +475,17 @@ class CAC2D:
         docs/CASE_MCMP_CAPILLARY_RISE.md §4).
         """
         if self.wall_phi_policy == "freeze" or self.wall_mask is None:
-            return
+            return None, None
         target = self.wall_mask
         if not bool(target.any()):
-            return
-        phi = self.f.sum(dim=0)
-        zero = torch.zeros(self.shape, dtype=self.dtype, device=self.device)
+            return None, None
+        zero = torch.zeros_like(phi)
         pf = torch.where(self.fluid_mask, phi, zero)
-        fm_f = self.fluid_mask.to(self.dtype)
-        acc = torch.zeros(self.shape, dtype=self.dtype, device=self.device)
-        cnt = torch.zeros(self.shape, dtype=self.dtype, device=self.device)
-        c_pos = torch.zeros(self.shape, dtype=self.dtype, device=self.device)
-        c_neg = torch.zeros(self.shape, dtype=self.dtype, device=self.device)
+        fm_f = self.fluid_mask.to(phi.dtype)
+        acc = torch.zeros_like(phi)
+        cnt = torch.zeros_like(phi)
+        c_pos = torch.zeros_like(phi)
+        c_neg = torch.zeros_like(phi)
         for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             # value and fluid-ness of the node one spacing away in this normal
             w = _shift(fm_f, dy, dx, axes=self.axes)
@@ -456,7 +497,7 @@ class CAC2D:
                 c_neg = c_neg + w
         has = target & (cnt > 0)
         if not bool(has.any()):
-            return
+            return None, None
         base = acc / cnt.clamp(min=1.0)
         cos_n: object = self.wall_contact_cos
         if self.wall_contact_cos_top is not None:
@@ -467,15 +508,31 @@ class CAC2D:
                                 torch.full_like(base, float(self.wall_contact_cos)))
         ghost = wall_contact_ghost(base, cos_n, self.width)
         if self.wall_contact_zero_net and self.wall_contact_closure == "population":
-            # Global phase conservation: the conservative Allen-Cahn field is a
-            # conserved quantity, so a wall flux may *redistribute* phase but must
-            # not create it.  The mean wetting shift over the active wall is
-            # therefore removed (zero-net-flux constraint), which keeps int(phi)
-            # drift at the round-off level.
+            # Historical heuristic only: subtracting the mean ghost offset
+            # does NOT conserve the fluid phase when wall populations stream.
+            # Retained to replay old evidence; use no_flux for impermeable walls.
             ghost = ghost - (ghost - base)[has].mean()
+        return ghost, has
+
+    def stencil_phase(self, phi: torch.Tensor) -> torch.Tensor:
+        """Current phase field for spatial derivatives, including wetting ghosts.
+
+        Diagnostics call this with the current populations, so they neither
+        reuse a ghost from the previous step nor omit the boundary condition.
+        This method does not mutate populations or the cached collision ghosts.
+        """
+        if self.wall_contact_closure not in ("potential", "no_flux"):
+            return phi
+        ghost, has = self._solid_ghost_values(phi)
+        return phi if ghost is None else torch.where(has, ghost, phi)
+
+    def refresh_solid_ghosts(self) -> None:
+        """Refresh wall stencil data; legacy population mode also rewrites f."""
+        phi = self.f.sum(dim=0)
+        ghost, has = self._solid_ghost_values(phi)
         self._wall_ghost = ghost
         self._wall_ghost_mask = has
-        if self.wall_contact_closure == "potential":
+        if ghost is None or self.wall_contact_closure in ("potential", "no_flux"):
             # Mass-conservative route: the wall value enters *only* the
             # gradient/Laplacian stencils that build the chemical potential
             # (the diffuse-interface surface-energy term), while the
@@ -484,7 +541,8 @@ class CAC2D:
             # the wall (measured below in docs/); see the class docstring.
             return
         phi_new = torch.where(has, ghost, phi)
-        feq = f_equilibrium(phi_new, zero, self.wv, self.cf)
+        zero = torch.zeros_like(phi)
+        feq = f_equilibrium(phi_new, (zero, zero), self.wv, self.cf)
         self.f = torch.where(has.unsqueeze(0), feq, self.f)
 
     def collide(self) -> None:
@@ -496,7 +554,7 @@ class CAC2D:
         # Young condition enters through the chemical potential instead of a
         # phase source at the wall.
         st_phi = phi
-        if self.wall_contact_closure == "potential" and self._wall_ghost is not None:
+        if self.wall_contact_closure in ("potential", "no_flux") and self._wall_ghost is not None:
             st_phi = torch.where(self._wall_ghost_mask, self._wall_ghost, phi)
         nb = shifted_neighbors(st_phi, axes=self.axes)  # (8, ny, nx): phi(x + c_i)
         grad = iso_gradient_2d(st_phi, axes=self.axes, nb=nb)
@@ -539,10 +597,19 @@ class CAC2D:
             # pull streaming: population arriving at x came from x - c_i
             f[q] = _shift(self.f[q], -dy, -dx, self.axes)
             g[q] = _shift(self.g[q], -dy, -dx, self.axes)
+            if self._blocked_pull is not None:
+                # Reflect the outgoing opposite population on the same fluid
+                # cell.  Solid populations are never used as a mass reservoir.
+                blocked = self._blocked_pull[q]
+                opposite = int(OPPOSITE[q])
+                f[q] = torch.where(blocked, self.f[opposite], f[q])
+                g[q] = torch.where(blocked, self.g[opposite], g[q])
+                f[q] = torch.where(self.fluid_mask, f[q], self.f[q])
+                g[q] = torch.where(self.fluid_mask, g[q], self.g[q])
         self.f, self.g = f, g
 
     def apply_boundaries(self) -> None:
-        if self.wall_mask is None:
+        if self.wall_mask is None or self.wall_contact_closure == "no_flux":
             return
         opp = OPPOSITE.to(self.f.device)
         m = self.wall_mask.unsqueeze(0)
@@ -653,8 +720,10 @@ def macro(sim: CAC2D, dtype=torch.float64) -> dict:
     """Recompute the macroscopic chain in ``dtype`` from ``f, g``."""
     phi = sim.f.to(dtype).sum(dim=0)
     rho = rho_of_phi(phi, sim.rho_l, sim.rho_g)
-    grad = iso_gradient_2d(phi, axes=sim.axes)
-    lap = iso_laplacian_2d(phi, axes=sim.axes)
+    st_phi = sim.stencil_phase(phi)
+    nb = shifted_neighbors(st_phi, axes=sim.axes)
+    grad = iso_gradient_2d(st_phi, axes=sim.axes, nb=nb)
+    lap = iso_laplacian_2d(st_phi, axes=sim.axes, nb=nb)
     mu_phi = chemical_potential(phi, lap, sim.beta, sim.k)
     fm = sim.fluid_mask
     if sim.gravity_mode == "rho":
@@ -701,5 +770,5 @@ def run(sim: CAC2D, n_steps: int, sample_every: int = 100, on_sample=None, progr
             if on_sample is not None:
                 on_sample(sim, d)
         if progress_every and n % progress_every == 0:
-            print(f"[cac2d] step {n}/{n_steps}  {(time.time() - t0) / n * 1e3:.2f} ms/step", flush=True)
+            print(f"[cac2d] step {n}/{n_steps}  {(_time.time() - t0) / n * 1e3:.2f} ms/step", flush=True)
     return diags

@@ -1,0 +1,43 @@
+{
+  "scope": "D2Q9 incompressible CAC/HCH method verification at density ratio 10: periodic liquid/gas curvature, aligned planar wetting and independent phase-volume conservation. Full resolution study records both passing and failing cases; it does not establish experimental soil, physical compressible-air, arbitrary pore-wall or Washburn-speed validation.",
+  "criteria": {
+    "phase_balance_relative": 1e-8,
+    "laplace_relative_error": 0.03,
+    "contact_absolute_error_deg": 3.0,
+    "contact_tail_range_deg": 0.5,
+    "laplace_tail_range_over_reference": 0.02,
+    "circle_fit_relative_rms": 0.01,
+    "stationary_capillary_number": 0.001,
+    "acceptance_scope": "See each recorded check and the separate finest_resolution_passed flag. Source identities, complete time evolution and measurements must remain valid. Registry inventory alone does not evaluate the current checkout."
+  },
+  "source": [
+    "src/tensorlbm/cac_lbm2d.py",
+    "src/tensorlbm/wetting/metrics.py",
+    "benchmarks/soil_water_air_capillary/run.py",
+    "benchmarks/soil_water_air_capillary/summarize.py",
+    "development/verification/soil_water_air_no_flux/reproduce_diagnostic.py"
+  ],
+  "config": ["benchmarks/soil_water_air_capillary/config.json"],
+  "documentation": [
+    "benchmarks/soil_water_air_capillary/README.md",
+    "benchmarks/soil_water_air_capillary/evidence/REPORT.md"
+  ],
+  "reference_files": ["src/tensorlbm/verification/capillary_displacement.py"],
+  "references": [
+    {
+      "source": "https://doi.org/10.1103/PhysRev.17.273",
+      "value": "Washburn capillary flow; slit full-gap and circular-radius conventions are explicit in the independent reference module. The current LBM campaign does not certify front-speed agreement."
+    },
+    {
+      "source": "https://doi.org/10.1140/epjst/e2009-01012-0",
+      "value": "Capillary filling with lattice Boltzmann models; physical scope distinguishes binary-fluid displacement from phase-changing liquid-vapour dynamics."
+    }
+  ],
+  "results": ["benchmarks/soil_water_air_capillary/evidence/results.json"],
+  "evidence": [
+    "benchmarks/soil_water_air_capillary/evidence/summary.csv",
+    "benchmarks/soil_water_air_capillary/evidence/summary.svg",
+    "development/verification/soil_water_air_no_flux/jurin_diagnostic.json",
+    "development/verification/soil_water_air_no_flux/corner_stencil_diagnostic.json"
+  ]
+}

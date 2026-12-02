@@ -15,6 +15,10 @@ already exist; their names alone are not independent proof of physical validity.
   reference provenance gate, CI-tier cases, generated three-level table).
 - [model_units/](model_units/README.md): analytic regression cases used by the
   generated model-unit CI matrix.
+- [soil_water_air_capillary/](soil_water_air_capillary/README.md): evolved
+  capillary-pressure, planar-wetting and two-phase-volume checks with explicit
+  resolution studies and independent displacement references. The recorded
+  numerical verdicts and remaining soil/air-model limits are case-specific.
 - `pending/`: incomplete validation or unresolved acceptance blockers.
 - `verified/`: a recorded acceptance claim whose scope, source revision, references
   and metrics must be checked before reuse.

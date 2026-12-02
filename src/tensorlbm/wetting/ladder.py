@@ -348,6 +348,37 @@ def contact_two_impl(
 # ---------------------------------------------------------------------------
 
 
+def jurin_geometry(shape, gap, baffle, pool, headspace=8, immersion=8):
+    """Return a pool/plate-channel mask with a connected gas headspace.
+
+    ``headspace`` counts fluid rows between the baffle tips and the top wall.
+    Zero recreates the old sealed channel solely for explicitly labelled
+    historical/negative-control runs; it is not an open-gas Jurin geometry.
+    ``immersion`` places the lower baffle tips below the initial pool surface,
+    preventing the outside contact line from starting pinned at a baffle tip.
+    """
+    ny, nx = shape
+    if min(gap, baffle) < 1 or pool < 4 or headspace < 0 or immersion < 0:
+        raise ValueError("gap/baffle must be positive, pool >= 4, headspace/immersion >= 0")
+    baffle_bottom = pool - immersion
+    if baffle_bottom < 4:
+        raise ValueError("pool must leave at least two fluid rows below the immersed baffles")
+    if headspace not in (0,) and headspace < 4:
+        raise ValueError("a resolved gas headspace requires at least four fluid rows")
+    baffle_top = ny - 2 - headspace
+    if baffle_top <= pool + 2:
+        raise ValueError("domain is too short for the pool, baffles and gas headspace")
+    x_c = nx // 2
+    x_left = x_c - gap // 2 - baffle
+    x_right = x_c + (gap - gap // 2)
+    if x_left < 8 or x_right + baffle > nx - 8:
+        raise ValueError("domain must leave resolved reservoirs on both sides of the baffles")
+    mask = cac.solid_plate(shape, 2, "bottom") | cac.solid_plate(shape, 2, "top")
+    mask[baffle_bottom:baffle_top, x_left:x_left + baffle] = True
+    mask[baffle_bottom:baffle_top, x_right:x_right + baffle] = True
+    return mask, x_left, x_right, baffle_top
+
+
 def jurin(
     theta_deg: float = 60.0,
     sigma: float = 0.03,
@@ -360,36 +391,59 @@ def jurin(
     sample_every: int = 50,
     mu_l: float = 0.05,
     mu_g: float = 0.005,
+    headspace: int = 8,
+    immersion: int = 8,
+    closure: str = "no_flux",
+    legacy_closed_top: bool = False,
+    dtype: torch.dtype = torch.float64,
 ) -> dict:
     """Capillary rise between two vertical baffles standing in a pool.
 
     Geometry (rows grow upward): bottom plate ``rows 0-1``, top plate at the
     last two rows, one baffle pair of thickness ``baffle`` separated by
-    ``gap`` fluid columns, spanning rows ``pool .. ny-3``.  The liquid pool
+    ``gap`` fluid columns, starting ``immersion`` rows below the initial pool
+    surface and ending ``headspace`` rows below the top wall. The liquid pool
     starts at row ``pool`` across the whole width, so the gas displaced by the
     rising column escapes over the baffle tops (a closed tube would block the
     rise in an incompressible formulation).
 
+    The infinite-reservoir relation is
     ``h = 2 sigma cos(theta) / (drho g * gap)`` with ``drho = rho_l - rho_g``.
+    Here the periodic outer reservoir is another finite slit, so that relation
+    is only a conservative clearance estimate, not an applicable height gate.
+    The default no-flux wall closure conserves the fluid phase without a
+    global correction.  ``legacy_closed_top=True, closure="population"``
+    explicitly recreates the old obstructed-air case for negative controls;
+    its output is labelled as inapplicable to the open-gas Jurin reference.
     """
     t0 = time.time()
     ny, nx = shape
-    mask = cac.solid_plate(shape, 2, "bottom") | cac.solid_plate(shape, 2, "top")
-    x_c = nx // 2
-    x_left = x_c - gap // 2 - baffle
-    x_right = x_c + (gap - gap // 2)
-    mask[pool : ny - 2, x_left : x_left + baffle] = True
-    mask[pool : ny - 2, x_right : x_right + baffle] = True
+    if steps < 1 or sample_every < 1 or gravity <= 0.0:
+        raise ValueError("steps, sample_every and gravity must be positive")
+    if headspace == 0 and not legacy_closed_top:
+        raise ValueError("headspace=0 seals the gas; use legacy_closed_top for a negative control")
+    actual_headspace = 0 if legacy_closed_top else headspace
+    actual_immersion = 0 if legacy_closed_top else immersion
+    mask, x_left, x_right, baffle_top = jurin_geometry(
+        shape, gap, baffle, pool, actual_headspace, actual_immersion
+    )
+    expected_rise = 2.0 * sigma * math.cos(math.radians(theta_deg)) / (
+        (BASE["rho_l"] - BASE["rho_g"]) * gravity * gap
+    )
+    if not legacy_closed_top and pool + max(expected_rise, 0.0) + 2 * BASE["width"] >= baffle_top:
+        raise ValueError("baffles are too short for the expected rise plus two interface widths")
     sim = _sim(
         shape, sigma=sigma, wall_mask=mask, policy="contact", angle=theta_deg, axes="wp",
         gravity=(0.0, -gravity), gravity_mode="rho", mu_l=mu_l, mu_g=mu_g,
+        wall_contact_closure=closure, dtype=dtype,
     )
-    sim.initialize(cac.init_phi_layers(shape, BASE["width"], y0=float(pool)))
+    sim.initialize(cac.init_phi_layers(shape, BASE["width"], y0=float(pool), dtype=dtype))
+    mass0 = float(sim.f.sum(dim=0)[sim.fluid_mask].sum())
     ch_lo, ch_hi = x_left + baffle + 1, x_right - 1
     res_lo, res_hi = 4, x_left - 2
     traj = []
     for k in range(0, steps, sample_every):
-        cac.run(sim, sample_every, sample_every=0)
+        cac.run(sim, min(sample_every, steps - k), sample_every=0)
         phi = _numpy(sim)["phi"].numpy()
         h_ch, h_ch_std = M.meniscus_height(phi, ch_lo, ch_hi)
         h_res, h_res_std = M.meniscus_height(phi, res_lo, res_hi)
@@ -401,16 +455,32 @@ def jurin(
             "y_channel_std": h_ch_std,
             "y_reservoir": h_res,
             "h": h_ch - h_res,
-            "u_max": float(speed.max().item()),
+            "u_max": float(speed[sim.fluid_mask].max().item()),
+            "phi_integral_fluid": float(sim.f.sum(dim=0)[sim.fluid_mask].sum()),
         })
     u = cac.macro(sim)["u"]
-    speed = float((u[0] ** 2 + u[1] ** 2).sqrt().max().item())
+    speed = float((u[0] ** 2 + u[1] ** 2).sqrt()[sim.fluid_mask].max().item())
+    mass_end = float(sim.f.sum(dim=0)[sim.fluid_mask].sum())
     return {
         "case": "jurin",
         "theta_input_deg": float(theta_deg),
-        "inputs": {"shape": list(shape), "steps": steps, "gap": gap, "baffle": baffle, "pool": pool,
+        "inputs": {**BASE, "shape": list(shape), "steps": steps, "gap": gap, "baffle": baffle, "pool": pool,
                    "gravity": gravity, "sigma_input": sigma, "x_channel": [ch_lo, ch_hi],
-                   "x_reservoir": [res_lo, res_hi], "mu_l": mu_l, "mu_g": mu_g, **BASE},
+                   "x_reservoir": [res_lo, res_hi], "mu_l": mu_l, "mu_g": mu_g,
+                   "headspace": actual_headspace, "baffle_top_exclusive": baffle_top,
+                   "immersion": actual_immersion, "baffle_bottom": pool - actual_immersion,
+                   "periodic_reservoir_gap": nx - gap - 2 * baffle,
+                   "wall_contact_closure": closure, "dtype": str(dtype).removeprefix("torch.")},
+        "gas_headspace_connected": not legacy_closed_top,
+        "reference_geometry_applicable": False,
+        "infinite_reservoir_reference_applicable": False,
+        "reference_geometry_note": (
+            "The x-periodic exterior is a second finite slit, not a flat infinite reservoir; "
+            "a height-difference reference must account for both meniscus curvatures."
+        ),
+        "mass_initial_fluid": mass0,
+        "mass_final_fluid": mass_end,
+        "mass_drift_rel": (mass_end - mass0) / mass0,
         "traj": traj,
         "u_max": speed,
         "wall_time_s": time.time() - t0,
