@@ -1,0 +1,57 @@
+{
+  "node": "XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S",
+  "mission": 29164,
+  "cluster_jobs": [
+    "cj6901",
+    "cj6904"
+  ],
+  "local_stages": [
+    "5-transient",
+    "6-evidence"
+  ],
+  "git_commit": "3995b83d81eaa1da6e134d4e3df22cb7fc2bc9d0",
+  "git_branch": "agent/m29164",
+  "python": "3.11.6",
+  "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+  "declared_run_artifacts": [
+    {
+      "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/results.json",
+      "exists": true,
+      "bytes": 33913,
+      "sha256": "e83ccd369e8719940be9465d74fc5ddc49dbe83883383c178eb961a447d4c226"
+    },
+    {
+      "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/cli_guo_ny10.json",
+      "exists": true,
+      "bytes": 2002,
+      "sha256": "e699c99ed42edae7aeb181e02f00b9df0b1b55e9607134ed4e8b2608b73c3197"
+    },
+    {
+      "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/corepath/result.json",
+      "exists": true,
+      "bytes": 4504,
+      "sha256": "0cac6af97f90d217a011700a89275673870a787cabeeb9d55150360d7cfcb12e"
+    },
+    {
+      "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/r4_invariants.json",
+      "exists": true,
+      "bytes": 2121,
+      "sha256": "fb93f3cb1b2af6892f83fd53113ab2c5fe5c8d03d1c4c1d0305a9ef9d4152228"
+    },
+    {
+      "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/results.json",
+      "exists": true,
+      "bytes": 140267,
+      "sha256": "64d80a1dc0d1125ac721edd6c69a3d3d22a6b0a0ca80e4e6aadaf6a578f2b11a"
+    },
+    {
+      "path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/figures.json",
+      "exists": true,
+      "bytes": 606,
+      "sha256": "650043c5d3f03566d7cede92f4bb13e05277e669fea4f4b5fb28c14bad192680"
+    }
+  ],
+  "claimed_level": 5,
+  "gate_check": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/gate_check.json",
+  "note": "the judge-facing paths are relative to the repository root; the sha256 column pins the bytes that were checked"
+}

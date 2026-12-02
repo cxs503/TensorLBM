@@ -56,7 +56,12 @@ NODE = "XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S"
 ARTIFACTS = f"xval/{NODE}/artifacts"
 #: transient (impulsive-start) campaign of the same driver -- separate run dir
 #: because it is a different referee (start-up series, not the steady parabola)
-STARTUP_ART = "artifacts/xval_nebb_startup"
+#: transient (impulsive-start) campaign of the same driver -- separate run dir
+#: because it is a different referee (start-up series, not the steady parabola).
+#: m29164: the path moved INTO the tracked ``xval/<NODE>/artifacts`` tree -- the
+#: old ``artifacts/...`` location is git-ignored, so the judge resolved the two
+#: transient paths to "missing" and downgraded the whole bundle to L1.
+STARTUP_ART = f"{ARTIFACTS}/startup"
 
 IMPL_FILES = [
     "src/tensorlbm/nebb_bodyforce.py",

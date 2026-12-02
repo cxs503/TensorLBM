@@ -55,6 +55,11 @@ from .laplace_droplet_calibration import (
     xi_analytic,
 )
 from .operators import central_gradient_3d, laplacian_3d
+from .pf_pressure_evolution import (
+    PFPressureEvolution,
+    laplace_pressure_2d,
+    taylor_green_amplitude,
+)
 from .phase_inventory_flux import (
     ADAPTER_STREAM_DIAGNOSTIC_ONLY,
     AdapterStreamBoundaryCrossing,
@@ -142,14 +147,17 @@ __all__ = [
     "isotropic_gradient_2d",
     "isotropic_laplacian_2d",
     "lambda_from_sigma",
+    "laplace_pressure_2d",
     "laplacian_3d",
     "phase_volume_smoothed",
     "phase_volume_threshold",
+    "PFPressureEvolution",
     "periodic_chemical_potential_and_korteweg_force",
     "planar_profile_ternary",
     "run_closed_periodic_free_energy_diagnostic",
     "run_free_energy_adapter_stream_loop",
     "run_free_energy_collision_only",
+    "taylor_green_amplitude",
     "uniform_phase_capillary_force",
     "validate_ch6_convention",
 ]

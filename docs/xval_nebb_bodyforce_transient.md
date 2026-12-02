@@ -5,7 +5,7 @@ Closes the open item recorded in `docs/xval_nebb_bodyforce_anchor.md` §5:
 
 > | transient / unsteady channel start-up | — | out of scope (steady-state driver only) |
 
-Artefacts: `artifacts/xval_nebb_startup/{results.json,fig_startup_profiles.png,fig_startup_errors.png,fig_startup_decay.png}`,
+Artefacts: `xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/{results.json,fig_startup_profiles.png,fig_startup_errors.png,fig_startup_decay.png}`,
 produced by `benchmarks/xval/xval_nebb_startup_transient.py`; regression battery
 `tests/test_nebb_bodyforce_startup.py` (19 tests).
 
