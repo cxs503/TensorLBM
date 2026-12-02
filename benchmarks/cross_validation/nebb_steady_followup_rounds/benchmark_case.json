@@ -1,5 +1,5 @@
 {
-  "scope": "Historical later steady NEBB forcing/integration and invariant campaigns R2--R7; explicitly separate from the registered Round-1 audit and transient CPU replay. The bundle is shared with the transient case as evidence only. Some historical raw runs are missing and the current core-path mass regression fails; do not assign current acceptance.",
+  "scope": "Historical NEBB forcing/integration and invariant campaigns R2–R8. Round 8 refreshed the live bundle; the earlier bytes are archived and its transient results are indexed under the separate startup case. Some historical raw runs are missing and the previous core-path mass regression failed. Current acceptance is unevaluated.",
   "criteria": {
     "historical_round2_gate_source": "xval/REPORT_XVAL_NEBB_BODYFORCE_R2.md",
     "historical_round3_gate_source": "xval/REPORT_XVAL_NEBB_BODYFORCE_R3.md",
@@ -41,7 +41,8 @@
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/README.md",
     "xval/REPORT_XVAL_NEBB_BODYFORCE_R2.md",
     "xval/REPORT_XVAL_NEBB_BODYFORCE_R3.md",
-    "docs/xval_nebb_bodyforce_anchor.md"
+    "docs/xval_nebb_bodyforce_anchor.md",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/REPORT_R8.md"
   ],
   "reference_files": [
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/oss_solutions.json",
@@ -75,6 +76,24 @@
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/make_report_r7.py",
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/repro_all.sh",
     "xval/insert_verdict_r2.sql",
-    "docs/architecture/migrations/remaining-xval-rounds-index-2026-11-28.json"
+    "docs/architecture/migrations/remaining-xval-rounds-index-2026-11-28.json",
+    "development/verification/nebb_bodyforce_pre_r8/artifacts/README.md",
+    "development/verification/nebb_bodyforce_pre_r8/artifacts/corepath/result.json",
+    "development/verification/nebb_bodyforce_pre_r8/artifacts/evidence.json",
+    "development/verification/nebb_bodyforce_pre_r8/artifacts/fig_convergence.svg",
+    "development/verification/nebb_bodyforce_pre_r8/artifacts/fig_cross_arm.svg",
+    "development/verification/nebb_bodyforce_pre_r8/artifacts/fig_field.svg",
+    "development/verification/nebb_bodyforce_pre_r8/artifacts/fig_profile.svg",
+    "development/verification/nebb_bodyforce_pre_r8/artifacts/r4_invariants.json",
+    "development/verification/nebb_bodyforce_pre_r8/artifacts/results.json",
+    "development/verification/nebb_bodyforce_pre_r8/repro_all.sh",
+    "docs/architecture/migrations/concurrent-xval-evidence-2026-12-02.json",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/gate_check.json",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/run_provenance.json",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/gate_check.py",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/insert_verdict_m29164.py",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/make_provenance.py",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/make_report_r8.py",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/post_report_m29164.py"
   ]
 }

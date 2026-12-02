@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "base_main": "5ce04ddb1505c662320de27530c154d86a6da106",
+  "base_main_tree": "e8c256454d6a1e236f2cf65349b72f820b45c850",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "previous_ledger": "docs/architecture/migrations/bitwise-capillary-audit-navigation-2026-11-28.json",
+  "historical_result": {
+    "source_tree": "160befa32da9328b1d7c91e4b6ac906a0f2ab8a6",
+    "original_path": "benchmarks/xval_bitwise_refdata/result.json",
+    "path": "development/audit/m17718/repro/result-2026-11-17.json",
+    "sha256": "f5ec3ddfef72924d212708c746f42351efe2009761ee4a7b1d59a4679d44c168",
+    "git_blob": "953b9eb7fb963d403ab6320829b3eb253e8006e0",
+    "size_bytes": 39613,
+    "checked_utc": "2026-11-17T23:27:03Z"
+  },
+  "subsequent_result": {
+    "source_tree": "5ce04ddb1505c662320de27530c154d86a6da106",
+    "source_pr": 3141,
+    "path": "benchmarks/xval_bitwise_refdata/result.json",
+    "sha256": "f590ee40df75e2c2dc4dcbca2429117e1fecaabf0531befeea9fd38e80891690",
+    "git_blob": "f6fc7a5b645f4a4dc3f0fb9c74d03f826f4bce3b",
+    "size_bytes": 39707,
+    "reported_revision": "160befa32da9328b1d7c91e4b6ac906a0f2ab8a6",
+    "checked_utc": "2026-12-02T12:09:43Z",
+    "environment": {
+      "torch": "2.7.1",
+      "numpy": "2.4.6",
+      "python": "3.11.6",
+      "machine": "loongarch64",
+      "system": "Linux",
+      "torch_threads": 1
+    },
+    "reported_cases_bitwise": 9,
+    "reported_overall_pass": true
+  },
+  "current_replay": {
+    "tested_revision": "5ce04ddb1505c662320de27530c154d86a6da106",
+    "path": "development/audit/m17718/repro/result-2026-12-02-x86_64.json.gz",
+    "sha256": "f21c75068fc61dbd27732eaeb4b833ba4e98b31fbe17c8050dd7602eed8b05b3",
+    "git_blob": "c8a31a99e78406585d41bf26d5e5d9b686ca02ee",
+    "size_bytes": 9666,
+    "raw_json_sha256": "37bde9a4591498aea00a303b9226dc7a846f15211ed89e4a4fa15c1e589577a0",
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python benchmarks/xval_bitwise_refdata/run.py check --no-figure --out <scratch.json>",
+    "environment": {
+      "torch": "2.10.0+cpu",
+      "numpy": "2.3.5",
+      "python": "3.12.16",
+      "machine": "x86_64",
+      "system": "Linux",
+      "torch_threads": 1
+    },
+    "bitwise_cases": 8,
+    "total_cases": 9,
+    "failing_case": "mrt_step_16",
+    "max_ulp": 9.0,
+    "ulp_budget": 2.0,
+    "negative_controls_detected": true,
+    "tgv_worst_error_pct": 0.741309242729913,
+    "tgv_threshold_pct": 15.0,
+    "overall_pass": false,
+    "exit_code": 1
+  },
+  "compatibility": {
+    "live_result": "benchmarks/xval_bitwise_refdata/result.json",
+    "historical_renderer_input": "development/audit/m17718/repro/result-2026-11-17.json",
+    "immutable_original_proof": "The original file is byte-identical to the previous ledger, and the historical report renderer uses it in the isolated test.",
+    "live_result_policy": "The published case keeps the current result at its existing path. The historical renderer test uses the archived input."
+  },
+  "current_scientific_acceptance": "not_evaluated"
+}

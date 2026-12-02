@@ -18,7 +18,7 @@ What is produced (all numbers programmatic, no hand-copied values):
 Run::
 
     PYTHONPATH=src python benchmarks/xval/xval_nebb_startup_transient.py \
-        --out artifacts/xval_nebb_startup
+        --out xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup
 
 Cost: each arm is a 2 x ny lattice for a few thousand steps -- seconds.
 """
@@ -248,7 +248,12 @@ def make_figures(results: dict, out_dir: Path, profiles: dict) -> list[dict]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="artifacts/xval_nebb_startup")
+    ap.add_argument(
+        "--out",
+        default="xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup",
+        help="artifact directory (tracked tree: the old artifacts/... default was "
+        "git-ignored, so the judge could not resolve the transient run artifacts)",
+    )
     ap.add_argument("--no-figures", action="store_true")
     args = ap.parse_args(argv)
     out_dir = Path(args.out)

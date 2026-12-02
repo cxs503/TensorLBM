@@ -1,5 +1,5 @@
 {
-  "scope": "Historical diffuse-interface wetting via wall order parameter, distinct from Akai and OpenLBMPM geometric-wetting anchors. The committed summary and independent audit snapshots/rerun figures are discoverable; missing original per-run fields and the withheld external reference prevent full replay or scientific promotion. Vendored unlicensed reference is recorded in place for provenance only, not an approved dependency or runnable source.",
+  "scope": "Historical diffuse-interface wetting via wall order parameter, distinct from Akai and OpenLBMPM geometric wetting. The published path retains its m29165 update; the exact pre-update report and summary are retained separately. Missing original per-run fields and the withheld reference still limit replay. The unlicensed reference is recorded for provenance.",
   "criteria": {
     "historical_preregistered_thresholds": {
       "accept_pct": 15.0,
@@ -28,7 +28,8 @@
       "cac_all_stable": true,
       "all_converged": false
     },
-    "historical_audit_limits": "m17853 reports failed external arm and local carrier dissociation; m18085 records L3, not L4. Original runs and field payloads are not tracked."
+    "historical_audit_limits": "m17853 reports failed external arm and local carrier dissociation; m18085 records L3, not L4. Original runs and field payloads are not tracked.",
+    "recorded_summary_source": "development/verification/wall_order_parameter_wetting_pre_m29165/summary.json"
   },
   "source": [
     "xval/LBM_WALL_ORDER_PARAMETER_WETTING/run_xval.py",
@@ -94,6 +95,9 @@
     "docs/board_audit/m17853/verify_snapshot.py",
     "xval/LBM_WALL_ORDER_PARAMETER_WETTING/finish_runs.sh",
     "xval/LBM_WALL_ORDER_PARAMETER_WETTING/sweep_port.sh",
-    "docs/architecture/migrations/legacy-xval-evidence-index-2026-11-28.json"
+    "docs/architecture/migrations/legacy-xval-evidence-index-2026-11-28.json",
+    "development/verification/wall_order_parameter_wetting_pre_m29165/XVAL-LBM-DIFFUSE-INTERFACE-WETTING-VIA-WALL-ORDER-PARAMETER.md",
+    "development/verification/wall_order_parameter_wetting_pre_m29165/summary.json",
+    "docs/architecture/migrations/concurrent-xval-evidence-2026-12-02.json"
   ]
 }
