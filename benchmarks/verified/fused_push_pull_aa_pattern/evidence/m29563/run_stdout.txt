@@ -1,0 +1,30 @@
+# m29563 run -- full -- 2026-12-02T21:21:52+0000
+# repo: /root/tp-agent/work/m29563
+$ PYTHONPATH=/root/tp-agent/work/m29563/src /usr/bin/python3 /root/tp-agent/work/m29563/benchmarks/verified/fused_push_pull_aa_pattern/run.py --out /root/tp-agent/work/m29563/benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/result.json
+  [arm] n= 32 steps= 120 ab               ux_lu2=4.848891e-03 rho_lu2=1.2238e-01 mass_drift=6.66e-15 wall=0.2s
+  [arm] n= 32 steps= 120 fused_push_pull  ux_lu2=4.848891e-03 rho_lu2=1.2238e-01 mass_drift=6.77e-15 wall=0.3s
+  [arm] n= 48 steps= 270 ab               ux_lu2=2.100696e-03 rho_lu2=1.9081e-02 mass_drift=1.50e-14 wall=0.7s
+  [arm] n= 48 steps= 270 fused_push_pull  ux_lu2=2.100696e-03 rho_lu2=1.9081e-02 mass_drift=1.50e-14 wall=0.9s
+  [arm] n= 64 steps= 480 ab               ux_lu2=1.121228e-03 rho_lu2=4.0694e-02 mass_drift=2.65e-14 wall=10.0s
+  [arm] n= 64 steps= 480 fused_push_pull  ux_lu2=1.121228e-03 rho_lu2=4.0694e-02 mass_drift=2.65e-14 wall=2.3s
+  [equiv] max|fused - C(ab)| = 3.331e-16 ; rel.L2 |u_fused - u_ab| = 3.066e-14
+  [ladder] ab: orders=['2.063', '2.182']
+  [ladder] fused_push_pull: orders=['2.063', '2.182']
+  [control] nu_bias_25pct: ux_lu2=3.2394e-01 exceeds_gate=True
+  [control] mirror_we_initial: ux_lu2=1.9365e+00 exceeds_gate=True
+  [done] wrote /root/tp-agent/work/m29563/benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/result.json
+  -> rc=0 in 23.1s
+$ PYTHONPATH=/root/tp-agent/work/m29563/src /usr/bin/python3 /root/tp-agent/work/m29563/benchmarks/verified/fused_push_pull_aa_pattern/ordering_audit.py --out /root/tp-agent/work/m29563/benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/ordering_audit.json
+  [audit] n= 32 steps= 120 fidelity_max_abs=0.000e+00 ordering_state_rel=5.743e-04 ordering_macro_rel=3.189e-05 equiv_metric(eq/non-eq)=1.72e-16/3.19e-05 rough_state_rel=3.30e-04 rough_1step_gap=0.140
+  [audit] n= 48 steps= 270 fidelity_max_abs=0.000e+00 ordering_state_rel=3.813e-04 ordering_macro_rel=2.402e-05 equiv_metric(eq/non-eq)=2.07e-16/2.40e-05 rough_state_rel=9.98e-05 rough_1step_gap=0.120
+  [audit] n= 64 steps= 480 fidelity_max_abs=0.000e+00 ordering_state_rel=2.855e-04 ordering_macro_rel=2.018e-05 equiv_metric(eq/non-eq)=2.15e-16/2.02e-05 rough_state_rel=6.11e-05 rough_1step_gap=0.141
+  [audit] wrote /root/tp-agent/work/m29563/benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/ordering_audit.json
+  [audit] VERDICT PASS
+  -> rc=0 in 48.7s
+[copy] canonical result.json / ordering_audit.json / figures refreshed
+[evidence] wrote /root/tp-agent/work/m29563/benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/evidence.json
+$ PYTHONPATH=/root/tp-agent/work/m29563/src /usr/bin/python3 /root/tp-agent/work/m29563/benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/gate_selfcheck.py --evidence /root/tp-agent/work/m29563/benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/evidence.json --repo /root/tp-agent/work/m29563 --out /root/tp-agent/work/m29563/benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/gate_selfcheck.json
+  [gate_selfcheck] claimed L4 -> gate L4
+  [gate_selfcheck] wrote /root/tp-agent/work/m29563/benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/gate_selfcheck.json
+  -> rc=0 in 0.3s
+[done] all artefacts written
