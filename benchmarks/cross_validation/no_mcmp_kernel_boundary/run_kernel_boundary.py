@@ -23,13 +23,11 @@ G6           two-phase-only physics anchor: relaxed flat-interface coexisting
 
 Usage::
 
-    PYTHONPATH=src python xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/run_xval.py
-    ... --stages G1,G2,G5 --quick        # subset / fast settings
-    ... --merge                          # build results.json + figures from chunks
+    python benchmarks/cross_validation/no_mcmp_kernel_boundary/run_kernel_boundary.py --stages G1,G2,G5 --quick
+    python benchmarks/cross_validation/no_mcmp_kernel_boundary/run_kernel_boundary.py --stages "" --merge
 
-Each stage writes ``artifacts/gates_<stage>.json`` so the suite can be split
-across short compute windows; ``--merge`` combines the chunks into
-``artifacts/results.json`` and draws the figures.
+Each stage writes ``evidence/gates_<stage>.json`` so the suite can be split
+across short compute windows. ``--merge`` assembles ``evidence/results.json`` and ``--figures`` also renders the figures.
 """
 
 from __future__ import annotations
@@ -39,21 +37,21 @@ import json
 import pathlib
 import sys
 
-import torch
-
 CASE = pathlib.Path(__file__).resolve().parent
-ARTIFACTS = CASE / "artifacts" / "kernel_boundary"
+ARTIFACTS = CASE / "evidence"
 ARTIFACTS.mkdir(parents=True, exist_ok=True)
 
 
 def _import_gates():
-    sys.path.insert(0, str(CASE.parent.parent / "src"))
+    sys.path.insert(0, str(CASE.parents[2] / "src"))
     from tensorlbm.xval import no_mcmp_two_phase as gates
 
     return gates
 
 
 def stage_G1(gates, quick: bool) -> dict:
+    import torch
+
     return {
         "G1": [
             gates.gate_force_kernel_identity(G=5.0, psi="exp", dtype=torch.float64),
@@ -148,7 +146,7 @@ def merge() -> dict:
         for value in chunks.values()
     )
     (ARTIFACTS / "results.json").write_text(json.dumps(results, indent=1))
-    print(f"merged -> artifacts/results.json  pass={results['pass']} "
+    print(f"merged -> evidence/results.json  pass={results['pass']} "
           f"({results['gate_count_passed']}/{results['gate_count']} gates)")
     return results
 
@@ -162,15 +160,16 @@ def make_figures() -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import numpy as np
+    import torch
 
-    sys.path.insert(0, str(CASE.parent.parent / "src"))
+    sys.path.insert(0, str(CASE.parents[2] / "src"))
     from tensorlbm.multiphase import psi_exp, sc_single_component_force, sc_two_component_force
     from tensorlbm.sc_eos_coexistence import maxwell_coexistence
     from tensorlbm.xval import no_mcmp_two_phase as gates
 
     results = json.loads((ARTIFACTS / "results.json").read_text())
     figs = CASE / "figures" / "kernel_boundary"
-    figs.mkdir(exist_ok=True)
+    figs.mkdir(parents=True, exist_ok=True)
 
     # --- fig 1: kernel identity + null-coupling purity ---------------------
     rho = gates.random_smooth_field(48, 64, seed=0)

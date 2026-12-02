@@ -145,9 +145,15 @@ class SourceAuthorityTests(unittest.TestCase):
                 self.assertEqual(original.count(edit["new"].encode()), edit["count"])
                 original = original.replace(edit["new"].encode(), edit["old"].encode())
             self.assertEqual(hashlib.sha256(original).hexdigest(), row["original_sha256"])
+        handoff_path = (
+            ROOT / "docs/architecture/migrations/no-mcmp-kernel-boundary-handoff-2026-12-02.json"
+        )
+        handoff = json.loads(handoff_path.read_text())
+        moved = {row["old_path"]: row["new_path"] for row in handoff["entries"]}
         for row in ledger["unchanged_historical_assets"]:
+            path = moved.get(row["old_path"], row["old_path"])
             self.assertEqual(
-                hashlib.sha256((ROOT / row["old_path"]).read_bytes()).hexdigest(),
+                hashlib.sha256((ROOT / path).read_bytes()).hexdigest(),
                 row["original_sha256"],
             )
         rows = subprocess.check_output(

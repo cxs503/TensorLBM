@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "base_main": "af373b5689471b27aa7cdd276001d01614b96486",
+  "base_main_tree": "de3eff742424e05fde73f579b0904a5d0e109102",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "registered_case_id": "xval:no_mcmp_kernel_boundary",
+  "entries": [
+    {
+      "old_path": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/run_kernel_boundary.py",
+      "new_path": "benchmarks/cross_validation/no_mcmp_kernel_boundary/run_kernel_boundary.py",
+      "original_git_blob": "acc1505495616c108c748aac5d09c4eda7bf7826",
+      "original_size_bytes": 13897,
+      "original_sha256": "cabda98802e72b686a95177dfffebe3eb77e12b7d05a2fe887ada78640a9557b",
+      "candidate_sha256": "6fdae5d2cd2048b06b89765cda663492d8b4e6f01f49d7abe88f65dbcc533898",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G1.json",
+      "new_path": "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/gates_G1.json",
+      "original_git_blob": "826fa2129abd0dca5410ff9a7bdc71397dfdc8ef",
+      "original_size_bytes": 1214,
+      "original_sha256": "227cfb4f572aae9646206379fd42cb38e4b0f0ec2800cb4d22b7104c626b355b",
+      "candidate_sha256": "227cfb4f572aae9646206379fd42cb38e4b0f0ec2800cb4d22b7104c626b355b",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G2.json",
+      "new_path": "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/gates_G2.json",
+      "original_git_blob": "78d7eb25bf725888ac692e4b0783fb967ca0bfa4",
+      "original_size_bytes": 268,
+      "original_sha256": "d2cb69460363019fdc49496c1d3e03d9f13ce0386e763b6d9fbd398212ece783",
+      "candidate_sha256": "d2cb69460363019fdc49496c1d3e03d9f13ce0386e763b6d9fbd398212ece783",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G3.json",
+      "new_path": "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/gates_G3.json",
+      "original_git_blob": "b571aaa26176531c873400baf140c2dab6e2fcc0",
+      "original_size_bytes": 1789,
+      "original_sha256": "32e820205b70b5f8c6044434bff09c437b839375496720d947ba7343712fd511",
+      "candidate_sha256": "32e820205b70b5f8c6044434bff09c437b839375496720d947ba7343712fd511",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G4.json",
+      "new_path": "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/gates_G4.json",
+      "original_git_blob": "20fd3befefb0e8534547892fae05aac0c199b5bc",
+      "original_size_bytes": 671,
+      "original_sha256": "2cf4e64169fe80e5e6fc6a6c146c16365671726ff1fccb52242639d1822c5ef6",
+      "candidate_sha256": "2cf4e64169fe80e5e6fc6a6c146c16365671726ff1fccb52242639d1822c5ef6",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G5.json",
+      "new_path": "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/gates_G5.json",
+      "original_git_blob": "979b7ea03aeac33c86e1123c4fd66b3dbeec7ddd",
+      "original_size_bytes": 1333,
+      "original_sha256": "7d9d8f6e753603c03272ed163b040461a1f5c3a0fa77aa27d92b2a80d6108d51",
+      "candidate_sha256": "7d9d8f6e753603c03272ed163b040461a1f5c3a0fa77aa27d92b2a80d6108d51",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G6.json",
+      "new_path": "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/gates_G6.json",
+      "original_git_blob": "a0a93dc1bce7de8fd9bcf06c2049c55fcdd466cf",
+      "original_size_bytes": 2868,
+      "original_sha256": "e4ffae9dea3fb51c4b893b31f57079121888de67969ad5fbc32f2ca7d80faaa1",
+      "candidate_sha256": "e4ffae9dea3fb51c4b893b31f57079121888de67969ad5fbc32f2ca7d80faaa1",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/results.json",
+      "new_path": "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/results.json",
+      "original_git_blob": "980072c08a3a8b45887cb9a7994d92a7f2eca212",
+      "original_size_bytes": 8669,
+      "original_sha256": "fb14132541456f15f7ecc1481735a4686c2332de0348f3e5d58faa950f9b72b6",
+      "candidate_sha256": "fb14132541456f15f7ecc1481735a4686c2332de0348f3e5d58faa950f9b72b6",
+      "byte_identical": true
+    }
+  ],
+  "replay": {
+    "command": "python -S benchmarks/cross_validation/no_mcmp_kernel_boundary/run_kernel_boundary.py --stages \"\" --merge",
+    "python": "3.12.16",
+    "exit_code": 0,
+    "git_tracked_original_gate_chunk_count": 6,
+    "output_removed_before_aggregation": true,
+    "sha256": "fb14132541456f15f7ecc1481735a4686c2332de0348f3e5d58faa950f9b72b6",
+    "byte_identical_to_tracked_original": true,
+    "archived_gate_count": 9,
+    "archived_gate_count_passed": 9,
+    "solver_invoked": false,
+    "figure_generation_executed": false
+  },
+  "compatibility": {
+    "published_report": "docs/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY-KERNEL-BOUNDARY.md",
+    "published_report_original_sha256": "f66e7fe1e8597355aa2edb36486c4274988b949c710d4ac85206ae173e42ed2b",
+    "published_report_candidate_sha256": "b10e57f370aabc231bb1f8caed60d04a6e286a91b608e0298a1e6af2b3f6d740",
+    "original_path_policy": "Historical paths remain retrievable at base_main. The stable report points to the relocated case and documents the new CLI path.",
+    "runtime_dependencies": "Offline aggregation uses the standard library. Numerical stages import the original canonical Torch solver, and figures require Torch, NumPy and Matplotlib.",
+    "driver_changes": "Only path discovery, usage and path messages, deferred Torch imports and figure output parent-directory creation changed. Numerical stage bodies and aggregation logic are unchanged.",
+    "blocker": "Torch is unavailable in this runtime and both CPU wheel index and PyPI access timed out. No solver or figure run is claimed. Original figure files are absent from the tracked baseline.",
+    "retained_xval_paths": "Round-one layered Poiseuille assets and compatibility imports were preserved. Other campaigns still require independent checks for whole-root retirement."
+  },
+  "scientific_acceptance": "not_evaluated",
+  "xval_tracked_files": {
+    "base_main": 342,
+    "candidate": 334
+  }
+}
