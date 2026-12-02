@@ -10,6 +10,7 @@ import csv as csv_mod
 import io
 import json
 import zipfile
+from dataclasses import asdict
 from pathlib import Path
 from typing import Annotated, Any
 
@@ -3327,7 +3328,24 @@ async def thermal_radiation(req: ThermalRadiationRequest) -> dict:
 
     cfg = RadiationEnclosureConfig(surfaces=surf_props, solar=solar, view_factors=view_factors)
     result = run_radiation_step(cfg, surface_normals=normals)
-    return result
+    return {
+        **asdict(result),
+        "n_surfaces": n,
+        "solar_enabled": solar.enabled,
+        "surfaces": [
+            {
+                "temperature_K": result.surface_temperatures[i],
+                "area_m2": surface.area,
+                "net_flux": result.net_flux[i],
+                "radiosity": result.radiosity[i],
+                "irradiation": result.irradiation[i],
+                "solar_flux": result.solar_flux[i],
+                "sky_flux": result.sky_flux[i],
+                "band_radiance_8_12": result.band_radiance_8_12[i],
+            }
+            for i, surface in enumerate(surf_props)
+        ],
+    }
 
 
 

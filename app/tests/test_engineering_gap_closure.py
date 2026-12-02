@@ -61,9 +61,10 @@ class TestThermalRadiation:
         q = solar_flux_on_surface(normals, solar, absorptance=1.0)
         assert q[0].item() == pytest.approx(0.0, abs=1e-10)
 
-    def test_run_radiation_step_json(self):
+    def test_run_radiation_step_returns_radiation_result(self):
         from tensorlbm.thermal_radiation import (
             RadiationEnclosureConfig,
+            RadiationResult,
             SolarSettings,
             SurfaceRadiationProps,
             run_radiation_step,
@@ -76,10 +77,12 @@ class TestThermalRadiation:
             solar=SolarSettings(enabled=True, irradiance=800.0),
             view_factors=[[0.0, 1.0], [1.0, 0.0]],
         )
-        out = run_radiation_step(cfg)
-        assert "surfaces" in out
-        assert out["n_surfaces"] == 2
-        assert out["solar_enabled"] is True
+        normals = torch.tensor([[0.0, 1.0, 0.0], [0.0, -1.0, 0.0]], dtype=torch.float64)
+        out = run_radiation_step(cfg, surface_normals=normals)
+        assert isinstance(out, RadiationResult)
+        assert len(out.net_flux) == 2
+        assert out.solar_flux[0] > 0.0
+        assert out.solar_flux[1] == 0.0
 
     def test_apply_radiation_source(self):
         from tensorlbm.thermal_radiation import apply_radiation_source
@@ -362,8 +365,8 @@ class TestThermalRadiationAPI:
         resp = client.post("/api/postprocess/thermal-radiation", json={})
         assert resp.status_code == 200
         data = resp.json()
-        assert "surfaces" in data
-        assert data["n_surfaces"] == 2
+        assert len(data["surfaces"]) == data["n_surfaces"] == 2
+        assert [surface["net_flux"] for surface in data["surfaces"]] == data["net_flux"]
 
     def test_thermal_radiation_with_surfaces(self, client):
         payload = {
