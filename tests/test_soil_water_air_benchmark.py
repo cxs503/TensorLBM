@@ -51,18 +51,22 @@ def test_unrelaxed_real_solver_is_not_a_pass(short_evolution):
 
 
 def test_phase_errors_cannot_cancel_into_a_pass():
-    history = [dict(liquid_volume=4.0, gas_volume=6.0),
-               dict(liquid_volume=5.0, gas_volume=5.0),
-               dict(liquid_volume=4.0, gas_volume=6.0)]
+    history = [
+        dict(liquid_volume=4.0, gas_volume=6.0),
+        dict(liquid_volume=5.0, gas_volume=5.0),
+        dict(liquid_volume=4.0, gas_volume=6.0),
+    ]
     residuals, passed = RUN.phase_gate(history, {"phase_balance_relative": 1e-8})
     assert not passed
     assert residuals["liquid"]["max_relative_residual"] == 0.25
-    assert residuals["gas"]["max_relative_residual"] == pytest.approx(1/6)
+    assert residuals["gas"]["max_relative_residual"] == pytest.approx(1 / 6)
 
 
 def test_nonfinite_phase_error_remains_a_failure_after_json_cleanup():
-    history = [dict(liquid_volume=4.0, gas_volume=6.0),
-               dict(liquid_volume=float("nan"), gas_volume=float("nan"))]
+    history = [
+        dict(liquid_volume=4.0, gas_volume=6.0),
+        dict(liquid_volume=float("nan"), gas_volume=float("nan")),
+    ]
     residuals, passed = RUN.phase_gate(history, {"phase_balance_relative": 1e-8})
     receipt = RUN.finite_json({"phase_balance": residuals, "passed": passed})
     assert not receipt["passed"]
@@ -74,9 +78,12 @@ def receipt(short_evolution):
     config, case = short_evolution
     return {
         "evidence_kind": "evolved_lattice_boltzmann_fields",
-        "criteria": config["criteria"], "cases": [case],
-        "provenance": {"source_sha256": {"source": "unit-test-identity"},
-                       "config_sha256": "unit-test-configuration-identity"},
+        "criteria": config["criteria"],
+        "cases": [case],
+        "provenance": {
+            "source_sha256": {"source": "unit-test-identity"},
+            "config_sha256": "unit-test-configuration-identity",
+        },
         "acceptance": {"sources_unchanged_during_run": True},
         "wall_time_seconds": 0.0,
     }
