@@ -1,68 +1,58 @@
-# Mission 4654 Completion Report
+# Mission 4654 repository-layout record
 
-## Task
-Fix PR #668 CI failure (repository-layout) in TensorLBM branch agent/m4630
+## 1. Why this report exists twice
 
-## Status: ✅ COMPLETED
+The [original mission report at PR #672](https://github.com/cxs503/TensorLBM/blob/47c6c2fc222a44dc0b4c8d2176972342feaabac8/docs/MISSION_4654_COMPLETION.md)
+described work on the branch for [PR #668](https://github.com/cxs503/TensorLBM/pull/668).
+This page records the paths checked against the current repository. The original
+report counted `AGENTS.md` among the root offenders. The
+[layout policy](architecture/repository_layout_policy.json) allows it at the root.
 
-## What Was Done
+## 2. Subsequent relocations
 
-### 1. Root Cause Analysis
-- PR #668 (branch agent/m4630) had 8 files in repository root violating layout policy
-- Files: AGENTS.md, M1_P2_SUMMARY.md, MS2_SUMMARY.md, SDAA_ROUND3_SUMMARY.md, bench_sdaa_baseline.py, debug_trace.py, smoke_marker_m4630.py, validate_m2m3.py
+The [documentation ledger](architecture/migrations/docs-process-directories-2026-11-22.json)
+records the three summary files under `docs/mission_summaries/`. The
+[SDAA ledger](architecture/migrations/sdaa-script-directory-retirement-2026-11-24.json)
+records the archived scripts, the maintained baseline launcher, and the
+historical checkout needed by the debug trace.
 
-### 2. Fix Applied
-Moved 8 files to appropriate owned directories:
-- 4 markdown files → docs/
-- 1 benchmark script → benchmarks/
-- 1 debug script → scripts/
-- 2 test files → tests/
+## 3. Relocation table
 
-Updated 2 references:
-- docs/M1_P2_SUMMARY.md: debug_trace.py path reference
-- tests/test_smoke_m4630.py: import statement
+The second column records the original report's intended destination area.
+The third column selects the current path checked by CI. The compatibility
+launchers for the SDAA debug trace and M2/M3 validation also remain in `tools/`.
 
-### 3. Verification
-All CI checks pass:
+<!-- m4654-relocation-table:begin -->
+| root_file | m4654_target | current_path | status |
+| --- | --- | --- | --- |
+| AGENTS.md | docs/ | AGENTS.md | canonical-root |
+| M1_P2_SUMMARY.md | docs/ | docs/mission_summaries/M1_P2_SUMMARY.md | relocated |
+| MS2_SUMMARY.md | docs/ | docs/mission_summaries/MS2_SUMMARY.md | relocated |
+| SDAA_ROUND3_SUMMARY.md | docs/ | docs/mission_summaries/SDAA_ROUND3_SUMMARY.md | relocated |
+| bench_sdaa_baseline.py | benchmarks/ | tools/bench_sdaa_baseline.py | relocated |
+| debug_trace.py | scripts/ | development/verification/sdaa-hardware/diagnostics/debug_trace.py | relocated |
+| smoke_marker_m4630.py | tests/ | tests/smoke_marker_m4630.py | relocated |
+| validate_m2m3.py | tests/ | development/verification/sdaa-hardware/m2m3-equivalence/validate_m2m3.py | relocated |
+<!-- m4654-relocation-table:end -->
+
+## 4. Verification
+
+```bash
+python tests/test_mission_4654_completion_doc.py
+python tools/check_repository_layout.py
 ```
-✅ tools/check_repository_layout.py: Repository layout OK (5127 paths)
-✅ tests/test_repository_layout.py: 12 tests OK
-✅ tests/test_repository_report_migration.py: 6 tests OK
-✅ tests/test_smoke_m4630.py: 2 tests PASSED
-```
 
-### 4. Commit
-```
-36003daf fix(ci): resolve repository-layout violations by relocating 8 root files to owned directories
-```
+## 5. Evidence
 
-## Deliverables
+The original workspace paths and test claims remain available in the
+[historical report on main](https://github.com/cxs503/TensorLBM/blob/30a8f0028d395b27187889424f920619ec5133dd/docs/MISSION_4654_COMPLETION.md).
+The two migration ledgers retain the original Git object IDs and SHA-256
+fingerprints for the summary and SDAA files.
 
-### In /srv/tensor/agent/work/m4630 (fix applied here)
-- 8 files relocated
-- 2 files updated
-- Commit 36003daf created
+## 6. Scope
 
-### In /srv/tensor/agent/work/m4654 (evidence archived)
-- artifacts/m4654/FIX_SUMMARY.md - Detailed fix documentation
-- artifacts/m4654/report.json - Mission report (JSON format)
-- artifacts/m4654/check_repository_layout.log - CI check output
-- artifacts/m4654/test_repository_layout.log - Unit test output
-- artifacts/m4654/test_repository_report_migration.log - Migration test output
-- artifacts/m4654/test_smoke_m4630.log - Smoke test output
+The guard checks the root policy, the recorded paths and the smoke marker.
 
-## Compliance
-- ✅ Minimal changes (9 files, ≤10 limit)
-- ✅ Only touched CI-related files
-- ✅ All tests pass
-- ✅ No functional changes
-- ✅ Evidence archived
+## 7. Limitations
 
-## Next Steps
-Platform will push branch agent/m4630 to GitHub. PR #668 CI should turn green.
-
-## Notes
-- This is a CI infrastructure fix, not a numerical computation task
-- No figures generated (not applicable)
-- No error metrics (not applicable)
-- All verification is based on CI check pass/fail status
+The original worktree logs and SDAA numerical runs are outside this path check.
