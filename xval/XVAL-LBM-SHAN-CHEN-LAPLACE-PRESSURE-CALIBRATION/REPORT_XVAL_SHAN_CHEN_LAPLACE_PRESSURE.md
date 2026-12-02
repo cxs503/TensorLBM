@@ -58,7 +58,7 @@ TensorLBM 全算 4000 步做动力学等价确认（省 4× 墙钟，不改物�
 **预注册**：`predeclared.json`（决策/备选/假设/KPI/阈值/停止规则/混淆项/分析计划，
 在任何 4000 步结果被查看前写定）。
 
-**复现命令**：`python xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/run_xval.py`
+**复现命令**：`PYTHONPATH=src python -m benchmarks.cross_validation.shan_chen_laplace_calibration.m18324.run_xval`
 （墙钟 74.6 s，2 线程，float64）；产物 `artifacts/xval_shan_chen_laplace/`。
 
 ---
@@ -172,7 +172,7 @@ TensorLBM 全算 4000 步做动力学等价确认（省 4× 墙钟，不改物�
 **工件**（均在 `artifacts/xval_shan_chen_laplace/`）：
 `summary.json`（全部数字）、`radius_sweep.csv`、`time_convergence.csv`、`sensitivity.csv`、
 `fig_laplace_gamma.png`（γ–r 与 15% 带）、`fig_profiles.png`（密度与两种压力读数剖面）、
-`figures_b64.json`；代码 `xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/{oss_port.py,run_xval.py,predeclared.json}`；
+`figures_b64.json`；代码 [`oss_port.py`](../../benchmarks/cross_validation/shan_chen_laplace_calibration/m18324/oss_port.py)、[`run_xval.py`](../../benchmarks/cross_validation/shan_chen_laplace_calibration/m18324/run_xval.py)、[`predeclared.json`](predeclared.json)；
 回归测试 `tests/test_xval_shan_chen_laplace.py`（6 例：核等价 1e−12、closure 恒等、flux≠closure、
 两套标定器互校、UB 护栏、稳态 γ>0）。
 

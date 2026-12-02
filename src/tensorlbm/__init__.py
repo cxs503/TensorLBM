@@ -486,6 +486,8 @@ _LAZY_ATTRS: dict[str, tuple[str, str]] = {
     "collide_advanced_3d": ("advanced_collision_contract", "collide_advanced_3d"),
     "collide_ai_les_bgk": ("ai", "collide_ai_les_bgk"),
     "collide_bgk": ("solver", "collide_bgk"),
+    "collide_bgk_les": ("solver", "collide_bgk_les"),
+    "calibrate_les_sc": ("solver", "calibrate_les_sc"),
     "collide_bgk27": ("d3q27", "collide_bgk27"),
     "collide_bgk3d": ("solver3d", "collide_bgk3d"),
     "collide_bgk_dg": ("dg_advection", "collide_bgk_dg"),
@@ -2073,6 +2075,7 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
         make_sloshing_wall_mask,
         run_sloshing_tank,
     )
+    from .solver import calibrate_les_sc, collide_bgk_les
     from .solver import collide_bgk, collide_mrt, collide_rlbm, collide_trt, correct_mass, stream
     from .solver3d import (
         collide_bgk3d,
@@ -2471,6 +2474,8 @@ __all__ = [
     "apply_zou_he_channel_boundaries",
     "apply_zou_he_pressure_channel_boundaries",
     "collide_bgk",
+    "collide_bgk_les",
+    "calibrate_les_sc",
     "collide_mrt",
     "collide_rlbm",
     "collide_trt",

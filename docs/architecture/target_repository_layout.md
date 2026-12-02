@@ -44,6 +44,8 @@ The [thermal root-evidence extension](migrations/thermal-root-evidence-extension
 
 The [thermal concurrent-main repair ledger](migrations/thermal-concurrent-main-repair-2026-12-01.json) preserves the additional contact-temperature-jump record and verifies format/import-only conflict resolution against the latest canonical source.
 
+The [historical import restoration ledger](migrations/restore-historical-import-contracts-2026-12-02.json) fingerprints the recovered mission sources, restores the original test contracts, and separates the m18324 Shan–Chen driver from later evidence.
+
 ## Existing first-level directory disposition
 
 | Existing directory | Target | Constraint or decision |

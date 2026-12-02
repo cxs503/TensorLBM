@@ -4,12 +4,18 @@ Independent historical calibration against the existing locked reference. The tr
 
 ## Existing tracked assets
 
-- **Source**: [run_xval.py](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/run_xval.py), [ref_sc.py](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/ref_sc.py), [make_report.py](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/make_report.py), [make_figures.py](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/make_figures.py), [oss_port.py](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/oss_port.py)
+- **Source**: [run_xval.py](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/run_xval.py), [ref_sc.py](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/ref_sc.py), [make_report.py](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/make_report.py), [make_figures.py](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/make_figures.py), [oss_port.py](m18324/oss_port.py)
 - **Configuration**: No separately tracked file for this scope.
 - **Reports**: [REPORT.md](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/REPORT.md), [REPORT_XVAL_SHAN_CHEN_LAPLACE_PRESSURE.md](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/REPORT_XVAL_SHAN_CHEN_LAPLACE_PRESSURE.md), [DIFF_OSS_VS_TENSORLBM.md](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/DIFF_OSS_VS_TENSORLBM.md)
 - **Results**: [result.json](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/artifacts/result.json)
 - **Evidence**: [field_snapshot_R20.json](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/artifacts/field_snapshot_R20.json), [PROVENANCE.json](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/artifacts/figures/PROVENANCE.json), [predeclared.json](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/predeclared.json), [shan-chen-laplace-evidence-index-2026-11-28.json](../../../docs/architecture/migrations/shan-chen-laplace-evidence-index-2026-11-28.json)
 
-Do not mistake the missing original PNG files for recovered assets. The ledger records exact attempted offline plot regeneration and checksum mismatch. The pre-existing artifact tests still fail; leave the legacy paths in place.
+Do not mistake the missing original PNG files for recovered assets. The ledger records exact attempted offline plot regeneration and checksum mismatch. The missing original m20921 figures remain tracked as an evidence gap.
 
 All archived verdicts are historical. Current scientific acceptance is not evaluated.
+
+The recovered m18324 protocol uses its own [driver](m18324/run_xval.py)
+and [OSS port](m18324/oss_port.py). Its invocation from an installed
+checkout is `python -m benchmarks.cross_validation.shan_chen_laplace_calibration.m18324.run_xval`.
+Its outputs go to the ignored `artifacts/xval_shan_chen_laplace/` directory.
+The m20921 driver and its recorded results use their existing paths.

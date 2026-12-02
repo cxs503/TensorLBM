@@ -14,30 +14,24 @@ These tests pin the two facts the cross-validation rests on:
    turned into an exception by the port's guardrail.
 
 They are deliberately a smoke-level subset (a few hundred steps); the calibrated
-sweep lives in ``xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/run_xval.py``.
+sweep is defined in the m18324 driver beside the owning benchmark.
 """
 
 from __future__ import annotations
-
-import sys
-from pathlib import Path
 
 import numpy as np
 import pytest
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
-XVAL = ROOT / "xval" / "XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION"
-if str(XVAL) not in sys.path:
-    sys.path.insert(0, str(XVAL))
-
-from oss_port import (OSSShanChen, RadiusEstimatorFailed, calibrate,  # noqa: E402
-                      closure_pressure)
-import run_xval as X  # noqa: E402
-
-from tensorlbm.d2q9 import equilibrium  # noqa: E402
-from tensorlbm.sc_surface_tension import (pressure_eos, pressure_flux,  # noqa: E402
-                                          step_sc)
+from benchmarks.cross_validation.shan_chen_laplace_calibration.m18324 import run_xval as X
+from benchmarks.cross_validation.shan_chen_laplace_calibration.m18324.oss_port import (
+    OSSShanChen,
+    RadiusEstimatorFailed,
+    calibrate,
+    closure_pressure,
+)
+from tensorlbm.d2q9 import equilibrium
+from tensorlbm.sc_surface_tension import pressure_eos, pressure_flux, step_sc
 
 torch.set_num_threads(2)
 
@@ -47,9 +41,11 @@ G_EFF = -4.7
 
 def _same_initial_field(R: float = 16.0) -> np.ndarray:
     rho = X.sharp_droplet(R)
-    return equilibrium(torch.tensor(rho, dtype=torch.float64),
-                       torch.zeros(N, N, dtype=torch.float64),
-                       torch.zeros(N, N, dtype=torch.float64)).numpy()
+    return equilibrium(
+        torch.tensor(rho, dtype=torch.float64),
+        torch.zeros(N, N, dtype=torch.float64),
+        torch.zeros(N, N, dtype=torch.float64),
+    ).numpy()
 
 
 def test_kernel_is_algebraically_identical_to_oss_port():
@@ -78,8 +74,7 @@ def test_flux_readout_differs_from_closure():
     for _ in range(20):
         f = step_sc(f, G_eff=G_EFF, tau=X.TAU, stencil=X.STENCIL)
     rho = f.sum(0)
-    d = float(np.max(np.abs(pressure_flux(f, G_EFF).numpy()
-                            - pressure_eos(rho, G_EFF).numpy())))
+    d = float(np.max(np.abs(pressure_flux(f, G_EFF).numpy() - pressure_eos(rho, G_EFF).numpy())))
     assert d > 0.0
 
 

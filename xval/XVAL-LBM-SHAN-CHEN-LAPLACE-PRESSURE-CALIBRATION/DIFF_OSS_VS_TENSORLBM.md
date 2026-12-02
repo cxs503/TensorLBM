@@ -1,8 +1,8 @@
 # Diff list: TensorLBM vs `lbm-principles-practice/code`（Shan–Chen Young–Laplace 标定）
 
 第 1 轮 XVAL，锚点 `XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION`。
-叙述与数字见 `REPORT_XVAL_SHAN_CHEN_LAPLACE_PRESSURE.md`；端口代码 `oss_port.py`；
-驱动 `run_xval.py`；产物 `artifacts/xval_shan_chen_laplace/`。
+叙述与数字见 `REPORT_XVAL_SHAN_CHEN_LAPLACE_PRESSURE.md`；端口代码 [`oss_port.py`](../../benchmarks/cross_validation/shan_chen_laplace_calibration/m18324/oss_port.py)；
+驱动 [`run_xval.py`](../../benchmarks/cross_validation/shan_chen_laplace_calibration/m18324/run_xval.py)；产物 `artifacts/xval_shan_chen_laplace/`。
 OSS 侧事实全部来自盘点工件
 `TensorPlatform/docs/oss-inventory/REPORT_lbm-principles-practice-code.md` §4.1/§4.3/§九（带行号）。
 

@@ -11,7 +11,8 @@
     "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/ref_sc.py",
     "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/make_report.py",
     "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/make_figures.py",
-    "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/oss_port.py"
+    "benchmarks/cross_validation/shan_chen_laplace_calibration/m18324/oss_port.py",
+    "benchmarks/cross_validation/shan_chen_laplace_calibration/m18324/run_xval.py"
   ],
   "config": [],
   "documentation": [

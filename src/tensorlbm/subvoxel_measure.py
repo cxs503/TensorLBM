@@ -20,7 +20,26 @@ from typing import Literal
 import numpy as np
 from scipy import ndimage
 
+from ._subvoxel_cutcell import (
+    SubvoxelMeasure,
+    band_measure,
+    band_measure_nodal,
+    mask_to_levelset,
+    plane_box_measure,
+    plane_cube_measure,
+    staircase_surface_area,
+    subvoxel_measure,
+)
+
 __all__ = [
+    "SubvoxelMeasure",
+    "band_measure",
+    "band_measure_nodal",
+    "mask_to_levelset",
+    "plane_box_measure",
+    "plane_cube_measure",
+    "staircase_surface_area",
+    "subvoxel_measure",
     "MeasurementResult",
     "measure_surface_area",
     "measure_volume",
