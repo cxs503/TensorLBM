@@ -44,6 +44,8 @@ The [thermal root-evidence extension](migrations/thermal-root-evidence-extension
 
 The [thermal concurrent-main repair ledger](migrations/thermal-concurrent-main-repair-2026-12-01.json) preserves the additional contact-temperature-jump record and verifies format/import-only conflict resolution against the latest canonical source.
 
+The [IN130-N03 report-tool ledger](migrations/in130-report-renderers-2026-12-02.json) archives the two offline renderers, updates the historical local launcher, and records the original artifacts needed for a complete replay.
+
 ## Existing first-level directory disposition
 
 | Existing directory | Target | Constraint or decision |
