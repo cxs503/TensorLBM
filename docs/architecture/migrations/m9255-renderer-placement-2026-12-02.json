@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "base_main": "82ca35d3ffc0a1d1563f4856f91fd8802492c2cf",
+  "base_main_tree": "bf6c4acc8996621390c50eda051361617db93ee3",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked": {
+    "before": 478,
+    "candidate": 476
+  },
+  "entries": [
+    {
+      "old_path": "scripts/make_p83w2_n01_figures.py",
+      "new_path": "development/audit/m9255/make_p83w2_n01_figures.py",
+      "original_git_blob": "986c69aaa329ebabad84630eb1d741655fa115e3",
+      "original_sha256": "d8dd250604b2c62bcdb681d19a227e174b723f150f37b6691906fa7f12e124bd",
+      "candidate_sha256": "d8dd250604b2c62bcdb681d19a227e174b723f150f37b6691906fa7f12e124bd",
+      "size_bytes": 12266,
+      "normalized_ast_equal": true,
+      "byte_identical_help": true,
+      "missing_input_error_equal": true
+    },
+    {
+      "old_path": "scripts/make_p83w2_n01_report.py",
+      "new_path": "development/audit/m9255/make_p83w2_n01_report.py",
+      "original_git_blob": "e0088445f4cedd5608940efbb51be7ac2b0fda51",
+      "original_sha256": "be43126628460efa56fe71ab7ca71774ba966d0bb9e999b1b0da00fc56c11252",
+      "candidate_sha256": "9b8a223f4f0763e4c03e0de094c210ed812348126670bb1a6a307f6b1a54976f",
+      "size_bytes": 18901,
+      "normalized_ast_equal": true,
+      "byte_identical_help": true,
+      "missing_input_error_equal": true
+    }
+  ],
+  "published_report": {
+    "path": "docs/P83W2_N01_MA_ERROR_LAW.md",
+    "original_sha256": "ecfab55c04bf05f9dc8de4925911c56cad99ca97a433d11206940094617a35e0",
+    "candidate_sha256": "3cae14b14c74573332e36b3e4c6cad5d07e827f81f9d1c61f9abaee2f0c52663"
+  },
+  "dependencies": {
+    "offline_runtime": [
+      "Python",
+      "NumPy",
+      "Matplotlib"
+    ],
+    "legacy_input": "artifacts/p83w2_n01/verification.json",
+    "legacy_input_tracked": false,
+    "compatibility": "Both command options, artifact defaults and output interfaces are preserved. The stable report names the new renderer paths. The solver driver and archived publication helper remain at their existing paths."
+  },
+  "full_renderer_replay": "blocked_original_verification_json_absent",
+  "scientific_acceptance": "not_evaluated"
+}
