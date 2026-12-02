@@ -679,6 +679,29 @@ def write_markdown(out: Path, summary: dict[str, Any]) -> Path:
     return path
 
 
+def write_manifest(out: Path) -> Path:
+    """Digest manifest of the checkpoint generations under ``out/cases``.
+
+    ``*.pt`` is gitignored, so this manifest is the committed evidence that the
+    two checkpoint generations (primary + dual backup) exist and are intact;
+    ``tests/test_xval_job_checkpoint_artifact.py`` re-derives the digests from
+    the working tree when the files are still present.
+    """
+    cases = []
+    for case_dir in sorted((out / "cases").iterdir()):
+        if not case_dir.is_dir():
+            continue
+        files = {}
+        for pt in sorted(case_dir.glob("*.pt")):
+            blob = pt.read_bytes()
+            files[pt.name] = {"bytes": len(blob), "sha256": hashlib.sha256(blob).hexdigest()}
+        cases.append({"case": case_dir.name, "files": files})
+    manifest = {"schema": "xval-job-checkpoint-manifest-v1", "cases": cases}
+    path = out / "CHECKPOINT_MANIFEST.json"
+    path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    return path
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("artifacts/xval_job_checkpoint"))
@@ -756,6 +779,7 @@ def main(argv: list[str] | None = None) -> int:
     summary["generated_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
     (out / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    write_manifest(out)
     (out / "BENCHMARK_REF_VS_GOT.json").write_text(
         json.dumps(summary["ref_vs_got"], indent=2), encoding="utf-8"
     )
