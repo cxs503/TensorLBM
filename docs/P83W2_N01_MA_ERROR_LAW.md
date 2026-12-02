@@ -4,7 +4,7 @@
 **仓**：TensorLBM（模块 `src/tensorlbm/compressibility_error_law.py`，驱动
 `scripts/run_p83w2_n01_ma_error_law.py`）
 **记录**：`artifacts/p83w2_n01/verification.json`（本文件所有数字均由
-`scripts/make_p83w2_n01_report.py` 从该 JSON 注入，无手抄）
+`development/audit/m9255/make_p83w2_n01_report.py` 从该 JSON 注入，无手抄）
 **主机/环境**：Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38 / loongarch64 / python
 3.11.6 / numpy 2.4.6
 
@@ -236,7 +236,7 @@ python scripts/run_p83w2_n01_ma_error_law.py --task grid --re 100 --mach 0.2 \
 # 拟合 / 包络 / 判据
 python scripts/run_p83w2_n01_ma_error_law.py --task aggregate --out artifacts/p83w2_n01
 # 图
-python scripts/make_p83w2_n01_figures.py --root artifacts/p83w2_n01
+python development/audit/m9255/make_p83w2_n01_figures.py --root artifacts/p83w2_n01
 # 测试
 python -m pytest tests/test_compressibility_error_law.py -q
 ```
