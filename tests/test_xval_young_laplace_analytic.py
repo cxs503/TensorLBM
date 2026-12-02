@@ -23,18 +23,11 @@ here asserts an invariant that would otherwise be easy to break silently:
 from __future__ import annotations
 
 import math
-import os
-import sys
 
 import numpy as np
 import pytest
 
-REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-XV = os.path.join(REPO, "development", "verification", "young_laplace_analytic")
-sys.path.insert(0, os.path.join(REPO, "src"))
-sys.path.insert(0, XV)
-
-import xval_lib as XL  # noqa: E402
+from development.verification.young_laplace_analytic import xval_lib as XL
 
 
 @pytest.mark.parametrize("sigma,xi", [(0.005, 3.0), (0.01, 3.0), (0.02, 3.0), (0.01, 2.0), (0.01, 4.0)])

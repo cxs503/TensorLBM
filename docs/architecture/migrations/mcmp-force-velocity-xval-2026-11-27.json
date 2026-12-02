@@ -183,9 +183,10 @@
       "original_git_blob": "f47dad9d92b78a0928c29797db806529fbe18b7a",
       "original_sha256": "fcd3871848cac25d29e5c59998a755f54ab0860ea3b1b11f883de574431626ac",
       "original_size_bytes": 22582,
-      "current_sha256": "fcd3871848cac25d29e5c59998a755f54ab0860ea3b1b11f883de574431626ac",
-      "current_size_bytes": 22582,
-      "byte_identical": true
+      "current_sha256": "25a576d44f19d360f4560972f688c749d4e9c45f56a814d7e15a90c552242363",
+      "current_size_bytes": 22527,
+      "byte_identical": false,
+      "compatibility_change": "Qualified imports isolate the two independent archived xval_lib modules when tests run in one process. Direct script execution still imports its sibling."
     },
     {
       "old_path": "xval/XVAL-LBM-MCMP-TWO-COMPONENT-CROSS-FORCE/xval_lib.py",

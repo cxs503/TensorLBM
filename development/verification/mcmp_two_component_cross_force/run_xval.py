@@ -50,13 +50,14 @@ from pathlib import Path
 import numpy as np
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tensorlbm.d2q9 import macroscopic
+from tensorlbm.mcmp_verification import simulate_planar_slab
+from tensorlbm.multiphase import sc_two_component_force
 
-import xval_lib as L  # noqa: E402
-
-from tensorlbm.d2q9 import macroscopic  # noqa: E402
-from tensorlbm.mcmp_verification import simulate_planar_slab  # noqa: E402
-from tensorlbm.multiphase import sc_two_component_force  # noqa: E402
+if __package__:
+    from . import xval_lib as L
+else:
+    import xval_lib as L
 
 HERE = Path(__file__).resolve().parent
 torch.set_num_threads(1)
