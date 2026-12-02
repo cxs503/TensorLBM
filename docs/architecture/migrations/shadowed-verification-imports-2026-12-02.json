@@ -69,5 +69,23 @@
       "phase_difference_deg": 0.25448036320228307
     },
     "scientific_acceptance": "not_evaluated"
+  },
+  "free_surface_compatibility": {
+    "historical_source_commit": "52961eb6bcc0a2bdb3be20e89e87fc6c71701dc8",
+    "regression_merge": "402aae14f96a942a18e5aea1da064db17166cc13",
+    "path": "src/tensorlbm/free_surface_tension/csf.py",
+    "original_blob": "1c8e48dc3f106320963ee4867204c4a3ba94149a",
+    "original_sha256": "2130af0322c3f5b681d6bda2f8527af59cc091d1c9736983cd4586bf7d809619",
+    "truncated_source_sha256": "d31e4868d452b825f8f8afa4a15364f07134360da0873cbc299a296f84bd1051",
+    "restored_source_sha256": "a6c9d39cfe8b255efe2ce5169e4611bcd32f2dee332f138e2974ebacea369ef0",
+    "preserved_prefix": "All definitions preceding _coords are byte-identical to main, including curvature smoothing.",
+    "restored_tail": [
+      "_coords",
+      "tanh_droplet_phi",
+      "tanh_ellipse_phi",
+      "tanh_sphere_phi",
+      "tanh_flat_phi"
+    ],
+    "checks": "Historical and restored helper ASTs are identical. Numerical validation depends on the hosted tests."
   }
 }
