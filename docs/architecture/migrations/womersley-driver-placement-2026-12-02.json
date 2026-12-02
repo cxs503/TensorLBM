@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "base_main": "82ca35d3ffc0a1d1563f4856f91fd8802492c2cf",
+  "base_main_tree": "bf6c4acc8996621390c50eda051361617db93ee3",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked": {
+    "before": 478,
+    "candidate": 477
+  },
+  "entries": [
+    {
+      "old_path": "scripts/run_womersley_pulsatile_case.py",
+      "new_path": "benchmarks/verified/womersley_pulsatile/run_legacy_channel.py",
+      "original_git_blob": "9733bc739c2b699c9b8d6a16c4c22a3796f66f94",
+      "original_sha256": "b9763cca33285f35665b12edb95fddacab63930789f8daed8955a22b37dc6abe",
+      "candidate_sha256": "60fc383bfb71a1c76eec792cdcfd065d09b0f7fe958372aa7833cee7ffb6f608",
+      "size_bytes": 14712
+    }
+  ],
+  "unchanged_evidence_and_sources": [
+    {
+      "path": "src/tensorlbm/verification/womersley_pulsatile/legacy_lbm.py",
+      "git_blob": "a67e0301f2c912ff7288ecde4ee5c0695dd3c4e2",
+      "sha256": "80240fde1df1d7680cb193f240a3ab01f1a1d7bc3f097f1cacf3902d2a9b59d6"
+    },
+    {
+      "path": "benchmarks/verified/womersley_pulsatile/run.py",
+      "git_blob": "8956a8cab15dbbcd85e9ec87b8484f6f26b2f6b1",
+      "sha256": "afc02f4381052033da79e269fa24fbd681b39f61a5a7662228a9f59107a99a4b"
+    },
+    {
+      "path": "docs/figures/womersley_pulsatile_alpha_sweep.png",
+      "git_blob": "3b00f7ce8ffae717b8b5b63bc3f097c0f4dcbd70",
+      "sha256": "41d8a295d60de6a77801528eb9d00b7d893ebc0a7d6fd933404a23315118be67"
+    },
+    {
+      "path": "docs/figures/womersley_pulsatile_centreline_waveform.png",
+      "git_blob": "3b4dc005aab370a07b77adff08567bb44d98f029",
+      "sha256": "4fea91bddb430cd670617124456c38d604bb5fdb99ccf5f8d14bf6906f52c7c9"
+    },
+    {
+      "path": "docs/figures/womersley_pulsatile_convergence.png",
+      "git_blob": "d74ce8182c2c5869a23008de011467c5e2a8592d",
+      "sha256": "286202b7fee8e92da7251651b2113bdd05f6fa38ee0c526dcd2b9a012e373af2"
+    },
+    {
+      "path": "docs/figures/womersley_pulsatile_inst_profiles.png",
+      "git_blob": "cf001676bb9f9054870432fa6e1c9218e07d2349",
+      "sha256": "fcb62a776f22cfaf3e30cc3b996ed51d27b37b21735069bda623feba2b11b892"
+    },
+    {
+      "path": "docs/figures/womersley_pulsatile_profile_alpha5.png",
+      "git_blob": "d95001a59ab261b1434b791a33b552f52a80b8ef",
+      "sha256": "60180737026daf84f62c465d0859d567407bfa6c018f75dc52e21257e4160a50"
+    }
+  ],
+  "published_report": {
+    "path": "docs/CASE-LBM-WOMERSLEY-PULSATILE.md",
+    "original_sha256": "068e3468a6107178ac900349e30ece48113e48ee3d7a27f307fc97e22733aac3",
+    "candidate_sha256": "b6f8c316f31067d2dc73fe3d33ec5489ecf1c63c2e1bd15e3d485d9920f21953"
+  },
+  "compatibility": {
+    "driver_changes": "The documented invocation and repository root depth changed. Ruff normalized formatting because the candidate enters the benchmarks lint scope. Driver AST matches the original after normalizing the two path changes.",
+    "entry": "python benchmarks/verified/womersley_pulsatile/run_legacy_channel.py [--out DIR] [--quick]",
+    "historical_entry": "scripts/run_womersley_pulsatile_case.py",
+    "dependencies": [
+      "canonical legacy Womersley solver",
+      "numpy",
+      "matplotlib",
+      "installed TensorLBM runtime dependencies for the package import"
+    ],
+    "published_figures": "Generation copies figures to docs/figures; published report asks for a disposable checkout.",
+    "historical_results": "The published tables are searchable; original raw results.json and table_study.md are absent from the baseline.",
+    "scientific_acceptance": "not_evaluated"
+  }
+}
