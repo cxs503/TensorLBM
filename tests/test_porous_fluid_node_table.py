@@ -58,7 +58,9 @@ def square_grain(n: int, porosity: float) -> torch.Tensor:
     off = [n // 4, 3 * n // 4]
     for y0 in off:
         for x0 in off:
-            solid[y0 - side // 2 : y0 - side // 2 + side, x0 - side // 2 : x0 - side // 2 + side] = True
+            solid[
+                y0 - side // 2 : y0 - side // 2 + side, x0 - side // 2 : x0 - side // 2 + side
+            ] = True
     return solid
 
 

@@ -1,7 +1,6 @@
 """XVAL regression: ludwig pressure-tensor body force reproduces the analytic
 surface tension and a vanishing equilibrium body force (<15% criterion)."""
 
-
 import pytest
 
 from tensorlbm.free_energy_stress import (
