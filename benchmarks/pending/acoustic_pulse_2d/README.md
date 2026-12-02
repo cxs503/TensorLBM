@@ -47,3 +47,6 @@ r^(-1/2) 渐近区；因此 3.3–5.4% 的偏差是**仪器窗口标定问题**�
 
 测试：`tests/test_acoustic_pulse_2d.py`（8 项，含一项**反证**：把参考解声速改成 1.25c_s 后
 3% 门必须被拒）。
+
+Historical diagnostic: [original pulse-metrics probe and migration notes](../../../development/verification/acoustic-pulse-history/README.md).
+Its replay does not change the case's pending classification.

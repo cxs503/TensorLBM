@@ -49,6 +49,65 @@ class RepositoryReportMigrationTests(unittest.TestCase):
     def setUpClass(cls):
         cls.ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8"))
 
+    def test_case_path_probe_migration_preserves_originals_and_real_replays(self):
+        import gzip
+
+        path = LEDGER_PATH.parent / "case-path-compatibility-probes-2026-12-01.json"
+        ledger = json.loads(path.read_text())
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            rows = {
+                row["old_path"]: row["new_path"]
+                for row in csv.DictReader(stream)
+                if row["verification"] == path.relative_to(REPO).as_posix()
+            }
+        self.assertEqual(rows, {row["old_path"]: row["new_path"] for row in ledger["entries"]})
+        self.assertEqual(len(rows), 3)
+        for row in ledger["entries"]:
+            self.assertFalse((REPO / row["old_path"]).exists())
+            original = REPO / row["original_retained_path"]
+            destination = REPO / row["new_path"]
+            self.assert_fingerprint(original, row["original_sha256"], row["size_bytes"])
+            self.assert_fingerprint(destination, row["current_sha256"], row["current_size_bytes"])
+            mode, blob = subprocess.check_output(
+                ["git", "ls-files", "-s", "--", original.relative_to(REPO).as_posix()],
+                cwd=REPO, text=True,
+            ).split()[:2]
+            self.assertEqual((mode, blob), (row["git_mode"], row["original_git_blob"]))
+            if row["byte_identical"]:
+                self.assertEqual(original.read_bytes(), destination.read_bytes())
+            else:
+                # The case-local CLI changed only docstring, import order and formatting.
+                def normalized(source):
+                    body = ast.parse(source).body
+                    imports = sorted(ast.dump(n) for n in body if isinstance(n, (ast.Import, ast.ImportFrom)))
+                    executable = [
+                        ast.dump(n) for n in body[1:] if not isinstance(n, (ast.Import, ast.ImportFrom))
+                    ]
+                    return imports, executable
+
+                self.assertEqual(normalized(original.read_bytes()), normalized(destination.read_bytes()))
+        rec = ledger["actual_runtime"]["receipt"]
+        self.assert_fingerprint(REPO / rec["path"], rec["sha256"], rec["size_bytes"])
+        raw = json.loads(gzip.decompress((REPO / rec["path"]).read_bytes()))
+        for stage in ("before", "after"):
+            for name, value in raw[stage].items():
+                if name.endswith(".exit"):
+                    self.assertEqual(value.strip(), "0")
+        self.assertEqual(raw["before"]["poiseuille.json"], raw["after"]["poiseuille.json"])
+        self.assertFalse(json.loads(raw["after"]["poiseuille.json"])["steady"])
+        self.assertEqual(raw["after"]["inverse.stdout"].count("f=equal drag=equal -> OK"), 5)
+        self.assertIn("12 passed", raw["after"]["pytest.stdout"])
+        acoustic = []
+        for stage in ("before", "after"):
+            data = json.loads(raw[stage]["pulse_metrics.json"])
+            self.assertEqual(set(data["tiers"]), {"8.0", "12.0", "16.0"})
+            for tier in data["tiers"].values():
+                self.assertTrue(tier["finite"])
+                tier.pop("wall_s")
+            acoustic.append(data)
+        self.assertEqual(*acoustic)
+        self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
+
     def test_thermal_d12_and_analytic_diagnostic_handoff_preserves_real_outputs(self):
         import gzip
 

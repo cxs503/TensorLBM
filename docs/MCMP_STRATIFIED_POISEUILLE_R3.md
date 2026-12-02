@@ -51,7 +51,7 @@ BGK model, primary) and **component** `nu_layer = nu of the component occupying 
 2. **Round-3 matrix driver** `run_final_matrix.py` — 12 pre-declared cells
    `{standard, edm} × {driven, static} × ny ∈ {25,33,49}`, shardable (`--shard i/n`).
 3. **Library entry point** `tensorlbm.cases.two_layer_poiseuille.run_two_layer_poiseuille`
-   (+ `scripts/run_two_layer_poiseuille_check.py`), i.e. the case is reachable from *library* code,
+   (+ `benchmarks/verified/mcmp_stratified_poiseuille/run_two_layer_poiseuille_check.py`), i.e. the case is reachable from *library* code,
    not only from the benchmark directory; `tests/test_two_layer_poiseuille_entry.py` exercises it.
 4. **L4 evidence bundle**: `result_r3.json` (ref vs got + errors + verdicts + provenance +
    `repro_cmd` + `external_anchor`), figures `docs/figures/r3_*.png`, this report.
@@ -156,7 +156,7 @@ PYTHONPATH=src python benchmarks/verified/mcmp_stratified_poiseuille/run_final_m
 PYTHONPATH=src:. python benchmarks/verified/mcmp_stratified_poiseuille/r3_benchmark.py         # result_r3.json + figures
 PYTHONPATH=src:. python -m pytest tests/test_two_layer_poiseuille_entry.py \
     tests/test_mcmp_wall_neutral.py tests/test_mcmp_stratified_poiseuille.py -q
-PYTHONPATH=src:. python scripts/run_two_layer_poiseuille_check.py --ny 25 --steps 20000
+PYTHONPATH=src:. python benchmarks/verified/mcmp_stratified_poiseuille/run_two_layer_poiseuille_check.py --ny 25 --steps 20000
 ```
 
 ## 7. Artifact map
