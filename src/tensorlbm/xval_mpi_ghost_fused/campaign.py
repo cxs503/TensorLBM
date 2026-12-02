@@ -92,7 +92,9 @@ def worker(rank: int, world_size: int, cfg: dict, out_dir: str) -> None:
     import torch.distributed as dist
 
     torch.set_num_threads(1)
-    init_file = os.path.join(out_dir, f"gloo_init_{world_size}")
+    # abspath: a relative --out would make "file://<rel>" parse its first
+    # segment as the URI host and break the FileStore rendezvous.
+    init_file = os.path.abspath(os.path.join(out_dir, f"gloo_init_{world_size}"))
     dist.init_process_group(
         backend="gloo", init_method=f"file://{init_file}", rank=rank, world_size=world_size
     )
