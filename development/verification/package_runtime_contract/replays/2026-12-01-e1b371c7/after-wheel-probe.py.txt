@@ -1,0 +1,115 @@
+"""Actual installed-wheel alias checks in fresh interpreters, no mock."""
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import ast
+import hashlib
+import importlib.metadata
+import json
+import os
+import platform
+import subprocess
+import sys
+import zipfile
+
+install = Path(sys.argv[1]).resolve()
+wheel = Path(sys.argv[2]).resolve()
+source = Path(sys.argv[3]).resolve()
+def run(code):
+    p = subprocess.run([sys.executable, "-c", code], text=True, capture_output=True, timeout=75)
+    return {"returncode": p.returncode, "stdout": p.stdout, "stderr": p.stderr}
+def identity(pair):
+    a,b=pair
+    code=f"""
+import importlib, pathlib, sys
+first=importlib.import_module({a!r})
+second=importlib.import_module({b!r})
+assert first is second, ({a!r}, {b!r}, first, second)
+root=pathlib.Path({str(install)!r})
+assert pathlib.Path(first.__file__).resolve().is_relative_to(root/'tensorlbm'), first.__file__
+if {a!r}.startswith('tensorlbm.') and {b!r}.startswith('tensorlbm.'):
+    import tensorlbm
+    short=({a!r} if {a!r}.count('.') == 1 else {b!r}).split('.')[-1]
+    assert getattr(tensorlbm,short) is first
+assert not any('development/legacy/TensorLBM' in str(p) for p in sys.path)
+print(first.__name__, first.__file__)
+"""
+    return {"order":[a,b], **run(code)}
+
+pairs=[]
+contract=ast.parse((source/"tests/test_legacy_import_paths.py").read_text())
+relocations=next(ast.literal_eval(n.value) for n in contract.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=="RELOCATIONS" for t in n.targets))
+assert len(relocations)==30
+for a,b in relocations:
+    old,new="tensorlbm."+a,"tensorlbm."+b
+    pairs.extend([(old,new),(new,old)])
+for a,b in (
+    ("lbm.collision.d3q27","tensorlbm.verification.d3q27_spherical.collision.d3q27"),
+    ("lbm.boundary.spherical_force","tensorlbm.verification.d3q27_spherical.boundary.spherical_force"),
+):
+    pairs.extend([(a,b),(b,a)])
+new_modules=[]
+for package in ("boundary","turbulence"):
+    for p in sorted((install/"tensorlbm"/package).glob("*.py")):
+        mod=f"{package}.{p.stem}"
+        if p.stem not in ("__init__", package) and mod not in {b for _,b in relocations}:
+            new_modules.append("tensorlbm."+mod)
+def canonical(name):
+    code=f"import importlib,pathlib; m=importlib.import_module({name!r}); assert pathlib.Path(m.__file__).resolve().is_relative_to(pathlib.Path({str(install)!r})/'tensorlbm'); print(m.__file__)"
+    return {"module":name,**run(code)}
+with zipfile.ZipFile(wheel) as z:
+    names=z.namelist()
+    shim=[p for p in names if p.startswith("lbm/") and p.endswith(".py")]
+    assert set(shim)=={"lbm/__init__.py","lbm/boundary/__init__.py","lbm/boundary/spherical_force.py","lbm/collision/__init__.py","lbm/collision/d3q27.py"}, shim
+    assert not any(p.startswith(("development/","TensorLBM/","xval/","scripts/")) for p in names)
+    files=[p for p in names if p.startswith(("tensorlbm/","lbm/")) and p.endswith(".py")]
+    assert all(z.read(p)==(source/"src"/p).read_bytes() for p in files)
+    py_file_count=len(files)
+with ThreadPoolExecutor(max_workers=3) as ex:
+    checks=list(ex.map(identity,pairs))
+    canonical_checks=list(ex.map(canonical,new_modules))
+
+extra = {
+    "lazy_turbulence":run("import sys; import tensorlbm.turbulence; assert 'torch' not in sys.modules"),
+    "exports":run("""
+import importlib
+import lbm.boundary, lbm.collision
+from tensorlbm.verification.d3q27_spherical.boundary import spherical_force
+from tensorlbm.verification.d3q27_spherical.collision import d3q27
+assert all(getattr(lbm.boundary,k) is getattr(spherical_force,k) for k in lbm.boundary.__all__)
+assert all(getattr(lbm.collision,k) is getattr(d3q27,k) for k in lbm.collision.__all__)
+from tensorlbm.turbulence import *
+from tensorlbm.turbulence import turbulence as impl
+assert collide_smagorinsky_bgk is impl.collide_smagorinsky_bgk
+"""),
+    "runtime_data":run("""
+from tensorlbm.turbulence.spectral_dit import cbc_spectra
+from tensorlbm.validation.mkm1999 import load_profile
+from tensorlbm.external_survey.lit_anchors import load_record_store
+from tensorlbm.ice_wave_resistance import load_ice_properties
+import numpy as np
+for station in (42,98,172):
+    k,e=cbc_spectra(station)
+    assert len(k)>0 and np.isfinite(k).all() and np.isfinite(e).all()
+for re_tau in (180,395,590):
+    assert load_profile(re_tau) is not None
+assert load_record_store()
+assert load_ice_properties() is not None
+import tensorlbm.d2q9, tensorlbm.boundary.d2q9
+assert tensorlbm.d2q9 is not tensorlbm.boundary.d2q9
+"""),
+    "installed_path_and_distribution":run(f"""
+import pathlib, importlib.metadata, tensorlbm, torch
+assert pathlib.Path(tensorlbm.__file__).resolve().is_relative_to(pathlib.Path({str(install)!r}))
+assert importlib.metadata.version('tensorlbm')=='0.3.0'
+print(tensorlbm.__file__,torch.__version__)
+""")
+}
+res={"source_commit":subprocess.check_output(["git","-C",str(source),"rev-parse","HEAD"],text=True).strip(),
+     "source_tree":subprocess.check_output(["git","-C",str(source),"rev-parse","HEAD^{tree}"],text=True).strip(),
+     "wheel_sha256":hashlib.sha256(wheel.read_bytes()).hexdigest(),"wheel_bytes":wheel.stat().st_size,
+     "python":sys.version.split()[0],"platform":platform.machine(),"package_python_files_byte_identical":py_file_count,
+     "installed_legacy_shim_count":len(shim),"alias_checks":checks,"canonical_checks":canonical_checks,"canonical_pass":sum(x["returncode"]==0 for x in canonical_checks),"canonical_total":len(canonical_checks),"extras":extra,
+     "alias_pass":sum(x["returncode"]==0 for x in checks),"alias_total":len(checks),
+     "extras_pass":sum(x["returncode"]==0 for x in extra.values()),"extras_total":len(extra)}
+print(json.dumps(res,indent=2,sort_keys=True))
+if res["alias_pass"]!=res["alias_total"] or res["canonical_pass"]!=res["canonical_total"] or res["extras_pass"]!=res["extras_total"]: sys.exit(1)

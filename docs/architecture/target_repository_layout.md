@@ -246,6 +246,8 @@ The [retained-root real replay ledger](migrations/retained-roots-real-replay-202
 
 The [SUBOFF SDAA private profiling cohort ledger](migrations/suboff-feat2-profiling-archive-2026-12-01.json) archives ten byte-identical historical diagnostics as a single dependency group; active launch/progress entries stay in scripts and the original hardware replay is not claimed.
 
+The [installed-wheel runtime contract ledger](migrations/wheel-runtime-contract-2026-12-01.json) repairs missing original reference/native assets in the actual wheel, preserves the exact historical alias contract, and records real installed-package and source import checks separately from native CI and scientific acceptance.
+
 The [six-root migration ledger](migrations/bulk-root-retirement-2026-11-21.json)
 records the paths, original Git objects, checksums and compatibility checks for
 `configs/`, `demos/`, `notebooks/`, `references/`, `regression_rules/`
