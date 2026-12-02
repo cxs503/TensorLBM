@@ -1,0 +1,33 @@
+{
+  "judge_module": "/root/tp-agent/maturity_gate.py",
+  "judge_sha256": "14b5affadaed1b5a63400dc559aeb2d7e148af5c4c2922dfd42bc8f4d88c0681",
+  "bundle": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/evidence.json",
+  "repo": "TensorLBM",
+  "audit_mission": 29164,
+  "declared_level": 5,
+  "replayed_gate_level": 5,
+  "replayed_why": [],
+  "counterfactual_replay": {
+    "declared_5": {
+      "gate_level": 5,
+      "why": []
+    },
+    "declared_4": {
+      "gate_level": 4,
+      "why": []
+    },
+    "declared_3": {
+      "gate_level": 3,
+      "why": []
+    },
+    "declared_2": {
+      "gate_level": 2,
+      "why": []
+    },
+    "declared_1": {
+      "gate_level": 1,
+      "why": []
+    }
+  },
+  "machine_verified": true
+}
