@@ -609,7 +609,7 @@ def calibrate_les_sc(
     boundary: torch.Tensor | None = None,
     iters: int = 120,
     lr: float = 0.05,
-) -> dict:
+) -> dict[str, float | int | list[float]]:
     """Identify the LES parameter ``Sc`` by back-propagation through time.
 
     ``target_vel`` is the reference velocity history (one tensor per unrolled
@@ -633,7 +633,9 @@ def calibrate_les_sc(
 STEP_KERNELS: tuple[str, ...] = ("ab", "fused_push_pull")
 
 
-def step_stream_collide(f: torch.Tensor, tau: float, *, kernel: str = "ab") -> torch.Tensor:
+def step_stream_collide(
+    f: torch.Tensor, tau: float | torch.Tensor, *, kernel: str = "ab"
+) -> torch.Tensor:
     """Advance periodic D2Q9 populations by one BGK timestep with a chosen kernel.
 
     Parameters

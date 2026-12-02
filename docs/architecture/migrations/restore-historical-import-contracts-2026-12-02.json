@@ -68,8 +68,8 @@
         "sha256": "286aefa358d0b0b5eb8753a469cf5fa87a0fdeb095ef315a5744f73f2ff5c408"
       },
       "destination": "src/tensorlbm/solver.py",
-      "destination_sha256": "38943c614e5587f764dec6e3bcf1076ca1de52e408ab3ee206cf110d27f58d12",
-      "compatibility": "Restores only collide_bgk_les and calibrate_les_sc. Historical callable ASTs match and route into the existing byte-identical LES kernel."
+      "destination_sha256": "5c87b798052a41922c90a8a682930d5946c2f8d5293aed3e6afd7ef2598cb2d0",
+      "compatibility": "Restores only collide_bgk_les and calibrate_les_sc. Historical callable ASTs match and route into the existing byte-identical LES kernel. Type annotations describe the existing callable inputs and result."
     },
     {
       "original": {
@@ -79,8 +79,8 @@
         "sha256": "09fccaed5a46dc9fa4677f7aac4db04429869dc132db8ff34c90205cc9f83fca"
       },
       "destination": "src/tensorlbm/solver.py",
-      "destination_sha256": "38943c614e5587f764dec6e3bcf1076ca1de52e408ab3ee206cf110d27f58d12",
-      "compatibility": "Restores STEP_KERNELS and step_stream_collide. Historical dispatcher body matches and routes into the existing byte-identical fused kernel. Docstring distinguishes the one-collision state offset."
+      "destination_sha256": "5c87b798052a41922c90a8a682930d5946c2f8d5293aed3e6afd7ef2598cb2d0",
+      "compatibility": "Restores STEP_KERNELS and step_stream_collide. Historical dispatcher body matches and routes into the existing byte-identical fused kernel. Docstring distinguishes the one-collision state offset. Type annotations describe the existing callable inputs and result."
     },
     {
       "original": {
@@ -139,7 +139,11 @@
     "matching_historical_callable_asts": true,
     "existing_main_functions_preserved": true,
     "targeted_regression_tests_passed": 59,
-    "ruff_ratchet_passed": true
+    "ruff_ratchet_passed": true,
+    "annotation_only_mypy_followup": [
+      "src/tensorlbm/solver.py",
+      "src/tensorlbm/fused_push_pull.py"
+    ]
   },
   "historical_replay": {
     "m18324_original_full_machine_result_tracked": false,

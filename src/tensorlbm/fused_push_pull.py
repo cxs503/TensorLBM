@@ -70,7 +70,7 @@ import torch
 from .d2q9 import C
 
 
-def _relaxation(tau: float) -> tuple[float, float]:
+def _relaxation(tau: float | torch.Tensor) -> tuple[float, float]:
     tau = float(tau)
     if not tau > 0.5:
         raise ValueError(f"tau must be > 0.5, got {tau}")
@@ -83,7 +83,7 @@ def tau_from_nu(nu: float) -> float:
     return 3.0 * float(nu) + 0.5
 
 
-def nu_from_tau(tau: float) -> float:
+def nu_from_tau(tau: float | torch.Tensor) -> float:
     return (float(tau) - 0.5) / 3.0
 
 
@@ -155,7 +155,7 @@ class FusedPushPullStepper:
     def __init__(
         self,
         f: torch.Tensor,
-        tau: float,
+        tau: float | torch.Tensor,
         *,
         single_buffer: bool = False,
         keep_momenta: bool = True,
