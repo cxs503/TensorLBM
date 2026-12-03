@@ -1,0 +1,166 @@
+{
+  "base_main": "fd0beadb2ea73a3c4a6945b0c3352b2db2c32d4f",
+  "case_id": "xval:cavity_cpu_baseline_reference",
+  "source_prs": [
+    3150,
+    3183
+  ],
+  "original_m29177_main_commit": "9299242e01a2d4fa6786f17efdd112523bf1e9ad",
+  "m29402_main_commit": "3eda051dfb03fe385626e30bebc133e5246182da",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "retired_legacy_directory": "xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE",
+  "entries": [
+    {
+      "old_path": "xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/artifacts/baseline_regression.json",
+      "new_path": "benchmarks/cross_validation/cavity_cpu_baseline_reference/evidence/m29402/baseline_regression.json",
+      "original_git_blob": "0711d4581eb520f63c9b1a84240b11c61af99e63",
+      "original_sha256": "fe1431480d52c98c358eaad7b6ae52de1a4dc7bb528b109e1fe47f933d86a179",
+      "original_size_bytes": 33441,
+      "prior_snapshot_path": "benchmarks/cross_validation/cavity_cpu_baseline_reference/evidence/m29177/baseline_regression.json",
+      "prior_snapshot_git_blob": "dfa774c437359dc2bc43d357cd203efd0bb37951",
+      "prior_snapshot_sha256": "3cad422ca755f0f6514d9462785f86381639d5577b28d25d1baece1a0c70302f",
+      "path_edits": [],
+      "current_sha256": "fe1431480d52c98c358eaad7b6ae52de1a4dc7bb528b109e1fe47f933d86a179"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/artifacts/run/lid_driven_cavity/nx33_re100_uin0.100_steps300/ghia_comparison.csv",
+      "new_path": "benchmarks/cross_validation/cavity_cpu_baseline_reference/evidence/m29402/run/lid_driven_cavity/nx33_re100_uin0.100_steps300/ghia_comparison.csv",
+      "original_git_blob": "2230409186ea11ec92f3ef8eaa2115e91cf5b7da",
+      "original_sha256": "cac6a769ba2159bd7cfa779525e1ce8272f42d2dffe85941691ae64e6534cd37",
+      "original_size_bytes": 1242,
+      "path_edits": [],
+      "current_sha256": "cac6a769ba2159bd7cfa779525e1ce8272f42d2dffe85941691ae64e6534cd37"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/artifacts/run/lid_driven_cavity/nx33_re100_uin0.100_steps300/reference_block.npz",
+      "new_path": "benchmarks/cross_validation/cavity_cpu_baseline_reference/evidence/m29402/run/lid_driven_cavity/nx33_re100_uin0.100_steps300/reference_block.npz",
+      "original_git_blob": "c569c65ab17584a62dccbb341f02aa7e95252bc6",
+      "original_sha256": "fa704b91f6e0b202c2b986c809c92b4e850ae8517f92447f9ee3192c706acfa2",
+      "original_size_bytes": 29380,
+      "prior_snapshot_path": "benchmarks/cross_validation/cavity_cpu_baseline_reference/evidence/m29177/run/lid_driven_cavity/nx33_re100_uin0.100_steps300/reference_block.npz",
+      "prior_snapshot_git_blob": "6f5893659bce0a1ece1b506f1c3ea1e88ecb877a",
+      "prior_snapshot_sha256": "ff7ef64a967f5deb80a54f8300e28a16d9891c291c2a5c578bb04a1065bdbd15",
+      "path_edits": [],
+      "current_sha256": "fa704b91f6e0b202c2b986c809c92b4e850ae8517f92447f9ee3192c706acfa2"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/artifacts/run/lid_driven_cavity/nx33_re100_uin0.100_steps300/run_metadata.json",
+      "new_path": "benchmarks/cross_validation/cavity_cpu_baseline_reference/evidence/m29402/run/lid_driven_cavity/nx33_re100_uin0.100_steps300/run_metadata.json",
+      "original_git_blob": "f2c5850f96d592d94fd8321d6a5e20b5386bbc28",
+      "original_sha256": "4404123ac4c476628f7212a5dea88e19d73af2df4528fcc8aac60305fd65ce2c",
+      "original_size_bytes": 7581,
+      "prior_snapshot_path": "benchmarks/cross_validation/cavity_cpu_baseline_reference/evidence/m29177/run/lid_driven_cavity/nx33_re100_uin0.100_steps300/run_metadata.json",
+      "prior_snapshot_git_blob": "01494fd0dd3d921f3f781670a10cc0d506b370c0",
+      "prior_snapshot_sha256": "be4ce7319dc7d006bbcf316eda1cceff292540474b19ac34856e96b522f13607",
+      "path_edits": [],
+      "current_sha256": "4404123ac4c476628f7212a5dea88e19d73af2df4528fcc8aac60305fd65ce2c"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/artifacts/run_metadata.json",
+      "new_path": "benchmarks/cross_validation/cavity_cpu_baseline_reference/evidence/m29402/run_metadata.json",
+      "original_git_blob": "f2c5850f96d592d94fd8321d6a5e20b5386bbc28",
+      "original_sha256": "4404123ac4c476628f7212a5dea88e19d73af2df4528fcc8aac60305fd65ce2c",
+      "original_size_bytes": 7581,
+      "prior_snapshot_path": "benchmarks/cross_validation/cavity_cpu_baseline_reference/evidence/m29177/run_metadata.json",
+      "prior_snapshot_git_blob": "01494fd0dd3d921f3f781670a10cc0d506b370c0",
+      "prior_snapshot_sha256": "be4ce7319dc7d006bbcf316eda1cceff292540474b19ac34856e96b522f13607",
+      "path_edits": [],
+      "current_sha256": "4404123ac4c476628f7212a5dea88e19d73af2df4528fcc8aac60305fd65ce2c"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/run_xval.py",
+      "new_path": "benchmarks/cross_validation/cavity_cpu_baseline_reference/run_xval.py",
+      "original_git_blob": "e9b9ca3155c0b57daa5e64b6120f0d3dceb550ea",
+      "original_sha256": "a80aecbf4ec48ab24e88dff35178d07c5213e3d80f3b71c506290efa25f8dba4",
+      "original_size_bytes": 4926,
+      "path_edits": [
+        {
+          "before": "Generate (re)create the committed baseline from a fresh production run::\n\n    python xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/run_xval.py --generate",
+          "after": "Generate a candidate baseline from a fresh production run::\n\n    python benchmarks/cross_validation/cavity_cpu_baseline_reference/run_xval.py --generate"
+        },
+        {
+          "before": "centreline figure, run metadata) under ``artifacts/``::\n\n    python xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/run_xval.py",
+          "after": "centreline figure, run metadata) under ``outputs/cavity_cpu_baseline_reference/``::\n\n    python benchmarks/cross_validation/cavity_cpu_baseline_reference/run_xval.py"
+        },
+        {
+          "before": "REPO_ROOT = Path(__file__).resolve().parents[2]",
+          "after": "REPO_ROOT = Path(__file__).resolve().parents[3]"
+        },
+        {
+          "before": "ANCHOR_DIR = Path(__file__).resolve().parent\nARTIFACTS = ANCHOR_DIR / \"artifacts\"",
+          "after": "DEFAULT_OUTPUT = REPO_ROOT / \"outputs\" / \"cavity_cpu_baseline_reference\""
+        },
+        {
+          "before": "    ap.add_argument(\"--generate\", action=\"store_true\", help=\"recreate the committed baseline\")\n    ap.add_argument(\"--baseline\", type=Path, default=BASELINE)\n    args = ap.parse_args(argv)\n\n    ARTIFACTS.mkdir(parents=True, exist_ok=True)\n    run_dir = _run_case(ARTIFACTS / \"run\")",
+          "after": "    ap.add_argument(\"--generate\", action=\"store_true\", help=\"write a candidate baseline\")\n    ap.add_argument(\n        \"--baseline\", type=Path, help=\"reference to compare, or destination with --generate\"\n    )\n    ap.add_argument(\"--out\", type=Path, default=DEFAULT_OUTPUT, help=\"run output directory\")\n    args = ap.parse_args(argv)\n    baseline = args.baseline or (args.out / \"candidate_baseline.npz\" if args.generate else BASELINE)\n\n    args.out.mkdir(parents=True, exist_ok=True)\n    run_dir = _run_case(args.out / \"run\")"
+        },
+        {
+          "before": "            args.baseline,\n            fields,",
+          "after": "            baseline,\n            fields,"
+        },
+        {
+          "before": "print(f\"baseline written: {args.baseline}\")",
+          "after": "print(f\"baseline written: {baseline}\")"
+        },
+        {
+          "before": "        args.baseline,\n        ARTIFACTS / \"baseline_regression.json\",",
+          "after": "        baseline,\n        args.out / \"baseline_regression.json\","
+        },
+        {
+          "before": "_ghia_figure(run_dir, ARTIFACTS / \"figures\" / \"fig1_ghia_centerlines.png\")\n    (ARTIFACTS / \"run_metadata.json\")",
+          "after": "_ghia_figure(run_dir, args.out / \"figures\" / \"fig1_ghia_centerlines.png\")\n    (args.out / \"run_metadata.json\")"
+        }
+      ],
+      "current_sha256": "a6da8c6de4d7eb084764c48b6580d5cc6c9f56ad68c7494d1f77eb166e4c2215"
+    }
+  ],
+  "dependency_paths": [
+    "tests/reference/cavity_re100_nx33_u0.1_s300.npz",
+    "src/tensorlbm/lid_driven_cavity.py",
+    "src/tensorlbm/verification/baseline_reference.py"
+  ],
+  "previous_evidence_ledger": "docs/architecture/migrations/concurrent-xval-evidence-2026-12-02.json",
+  "compatibility": {
+    "active_runner": "benchmarks/cross_validation/cavity_cpu_baseline_reference/run_xval.py",
+    "direct_command": "PYTHONPATH=src python benchmarks/cross_validation/cavity_cpu_baseline_reference/run_xval.py",
+    "previous_command": "python xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/run_xval.py",
+    "legacy_replay": "Use the pinned source revision fd0beadb2ea73a3c4a6945b0c3352b2db2c32d4f for the historical command, embedded paths and original runner.",
+    "new_default_output": "outputs/cavity_cpu_baseline_reference",
+    "generated_baseline": "Candidate baseline in the output directory by default. An explicit --baseline preserves the caller's ability to name a destination."
+  },
+  "missing_original_figure": "xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/artifacts/figures/fig1_ghia_centerlines.png",
+  "scientific_acceptance": "not_evaluated",
+  "offline_verification": {
+    "runner_help": "Completed from outside the repository, with the relative repository source resolved by the runner.",
+    "historical_comparison": "Read both original run reference blocks and the committed comparator input. Both historical verdicts, compare fields, and reference-vs-result tables matched their original JSON with zero recorded violations in each.",
+    "scientific_replay": "not_run"
+  }
+}

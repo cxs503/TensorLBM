@@ -1393,22 +1393,31 @@ class BenchmarkRegistryTests(unittest.TestCase):
             ]
         )
         receipt = self.xval_revision_receipt()
-        placement = json.loads(
-            (
-                ROOT / "docs/architecture/migrations/"
-                "allen-cahn-pressure-evolution-placement-2026-12-02.json"
-            ).read_text()
+        placement_ledgers = (
+            "allen-cahn-pressure-evolution-placement-2026-12-02.json",
+            "cavity-cpu-baseline-handoff-2026-12-03.json",
         )
-        pressure_moves = {row["old_path"]: row for row in placement["entries"]}
+        moves = {}
+        for name in placement_ledgers:
+            ledger_path = ROOT / "docs/architecture/migrations" / name
+            for row in json.loads(ledger_path.read_text())["entries"]:
+                moves[row["old_path"]] = row
         for case_id, paths in receipt["newly_associated_xval_paths"].items():
             self.assertEqual(records[case_id]["current_acceptance"], "not_evaluated")
             for original in paths:
                 path = original
-                if row := pressure_moves.pop(original, None):
+                if row := moves.pop(original, None):
                     self.assertNotIn(original, assets)
                     path = row["new_path"]
                     raw = (ROOT / path).read_bytes()
                     self.assertEqual(hashlib.sha256(raw).hexdigest(), row["current_sha256"])
+                    if snapshot := row.get("prior_snapshot_path"):
+                        self.assertEqual(
+                            {link["case_id"] for link in assets[snapshot]["case_links"]},
+                            {case_id},
+                            snapshot,
+                        )
+                        raw = (ROOT / snapshot).read_bytes()
                     for edit in reversed(row["path_edits"]):
                         self.assertEqual(raw.count(edit["after"].encode()), 1)
                         raw = raw.replace(edit["after"].encode(), edit["before"].encode())
@@ -1418,7 +1427,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 self.assertEqual(
                     {link["case_id"] for link in assets[path]["case_links"]}, {case_id}, path
                 )
-        self.assertFalse(pressure_moves)
+        self.assertFalse(moves)
         transfer_path = (
             ROOT / "docs/architecture/migrations/scmp-planar-interface-archive-2026-12-02.json"
         )
