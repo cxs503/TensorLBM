@@ -117,6 +117,11 @@ class DamBreakConfig:
     G: float = 0.9
     # Relaxation time (viscosity: ν = cs²(τ − ½) = (τ − 0.5)/3)
     tau: float = 1.0
+    # SCMP body-force injection scheme (pluggable axis, m29857):
+    #   "velocity_shift" (default, historical) | "edm" | "guo"
+    # Only honoured by the "scmp" model; see
+    # tensorlbm.multiphase.collide_sc_single_component.
+    forcing: str = "velocity_shift"
     # Gravity acceleration (lattice units)
     g: float = 5e-5
     # Time-stepping
@@ -380,6 +385,7 @@ def run_dam_break(config: DamBreakConfig) -> Path:
                 psi_fn=psi_exp,
                 gy=gy,
                 solid_mask=wall,
+                forcing=config.forcing,
             )
             f_single = stream(f_single)
             f_single = bounce_back_cells(f_single, wall)

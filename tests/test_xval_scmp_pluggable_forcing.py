@@ -164,3 +164,45 @@ def test_stored_results_gate():
     for k, v in res["scheme_independence"].items():
         if k.startswith("cross_arm"):
             assert v["within_15pct"], f"cross-arm {k} must be within 15%"
+
+
+# ---------------------------------------------------------------------------
+# L3 integration: the pluggable forcing axis is a first-class config option
+# in the main-solver dam-break runner (m29857).
+# ---------------------------------------------------------------------------
+
+
+def test_dam_break_config_exposes_forcing_axis():
+    """DamBreakConfig carries the pluggable SCMP forcing axis (default
+    preserves historical velocity_shift behaviour)."""
+    from tensorlbm.dam_break import DamBreakConfig
+
+    base = dict(nx=64, ny=32, dam_width=16, model="scmp", G=-1.0)
+    assert DamBreakConfig(**base).forcing == "velocity_shift"
+    assert DamBreakConfig(**base, forcing="edm").forcing == "edm"
+    assert DamBreakConfig(**base, forcing="guo").forcing == "guo"
+
+
+def test_dam_break_scmp_passes_forcing_through():
+    """The scmp branch of run_dam_break forwards config.forcing to
+    collide_sc_single_component (verified by intercepting the kernel)."""
+    import torch
+    from unittest import mock
+
+    import tensorlbm.dam_break as db
+
+    calls: list[dict] = []
+
+    def fake_collide(f, G, tau=1.0, psi_fn=None, gx=0.0, gy=0.0,
+                     solid_mask=None, wall_psi=None, forcing="velocity_shift",
+                     scheme="standard"):
+        calls.append({"G": G, "tau": tau, "forcing": forcing, "scheme": scheme})
+        return f  # identity: keep the state valid for one step
+
+    cfg = db.DamBreakConfig(nx=32, ny=16, dam_width=8, model="scmp",
+                            G=-1.0, n_steps=1, output_root="/tmp/m29857_db",
+                            forcing="edm", overwrite=True)
+    with mock.patch.object(db, "collide_sc_single_component", fake_collide):
+        db.run_dam_break(cfg)
+    assert calls, "collide_sc_single_component was not called"
+    assert all(c["forcing"] == "edm" for c in calls), calls
