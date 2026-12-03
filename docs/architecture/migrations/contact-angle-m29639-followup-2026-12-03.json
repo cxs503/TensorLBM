@@ -1,0 +1,132 @@
+{
+  "main_revision": "d5c2d008a7a6ad5085ae68c499eb498f2604c2fe",
+  "source_pr": 3233,
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "work",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "entries": [
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/REPORT_R3.md",
+      "new_path": "development/verification/contact-angle/m29639/REPORT_R3.md",
+      "original_git_blob": "134c99d8dbc6b53c893581314143b12f1b1aec5c",
+      "original_sha256": "86f3267183fe6a9157d867244ab73316bc165dc0bc65dbac3110993adc177a1c",
+      "new_sha256": "86f3267183fe6a9157d867244ab73316bc165dc0bc65dbac3110993adc177a1c",
+      "size_bytes": 10879,
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/evidence/m29639/evidence.json",
+      "new_path": "development/verification/contact-angle/m29639/evidence/m29639/evidence.json",
+      "original_git_blob": "17447da252162d06d47c63906c5b3226b8b90937",
+      "original_sha256": "55652275fb7f456b77c9581420864a1f2f8f35caa70c07d5de17305c6a169ba7",
+      "new_sha256": "55652275fb7f456b77c9581420864a1f2f8f35caa70c07d5de17305c6a169ba7",
+      "size_bytes": 14175,
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/evidence/m29639/gate_selfcheck.json",
+      "new_path": "development/verification/contact-angle/m29639/evidence/m29639/gate_selfcheck.json",
+      "original_git_blob": "0c35e7d43b7b0439b2d065f2b8ef7b7ae14d2e8d",
+      "original_sha256": "a669c2faacaaf9a092ad594a0a8a47c4dc136302c0c2a7d41f46379feac3efea",
+      "new_sha256": "a669c2faacaaf9a092ad594a0a8a47c4dc136302c0c2a7d41f46379feac3efea",
+      "size_bytes": 800,
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/evidence/m29639/gate_selfcheck.py",
+      "new_path": "development/verification/contact-angle/m29639/evidence/m29639/gate_selfcheck.py",
+      "original_git_blob": "3c4a8f8b9bc1958049ad6936ada363799eaaacde",
+      "original_sha256": "96879809fd5440467a4337429619fa4fafc71040ed27b553f05ae334fff90c8c",
+      "new_sha256": "96879809fd5440467a4337429619fa4fafc71040ed27b553f05ae334fff90c8c",
+      "size_bytes": 7503,
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/evidence/m29639/run_m29639.py",
+      "new_path": "development/verification/contact-angle/m29639/evidence/m29639/run_m29639.py",
+      "original_git_blob": "1f6b4e1ffd34a9e749b4f6afe4ace4824e995744",
+      "original_sha256": "8edb413bd502383eb5aae0789d04b452c47847bdbff9a6b77813ffa3986a8f46",
+      "new_sha256": "8edb413bd502383eb5aae0789d04b452c47847bdbff9a6b77813ffa3986a8f46",
+      "size_bytes": 12229,
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/evidence/m29639/run_stdout.txt",
+      "new_path": "development/verification/contact-angle/m29639/evidence/m29639/run_stdout.txt",
+      "original_git_blob": "5aa918d950baf922ab79527487e671fc1c9158d3",
+      "original_sha256": "37c7186f05b6c5fe9b347fd45dce50fffa644f0f9dd549337558ea197fb890fc",
+      "new_sha256": "37c7186f05b6c5fe9b347fd45dce50fffa644f0f9dd549337558ea197fb890fc",
+      "size_bytes": 1009,
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/evidence/m29639/verdict_m29639.sql",
+      "new_path": "development/verification/contact-angle/m29639/evidence/m29639/verdict_m29639.sql",
+      "original_git_blob": "c4d6391cb870a5dd4d5581e728fd00d077a3698a",
+      "original_sha256": "6eb4d6c482fd1448aec39beecae17310f3d2eef1d224266d16d203ef4c4986dd",
+      "new_sha256": "6eb4d6c482fd1448aec39beecae17310f3d2eef1d224266d16d203ef4c4986dd",
+      "size_bytes": 14894,
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/publish_report_r3.py",
+      "new_path": "development/verification/contact-angle/m29639/publish_report_r3.py",
+      "original_git_blob": "fc1205c5c06344ecfc55165ae91ac36934f0284e",
+      "original_sha256": "aa9f59e2f3207bc165e44977dfbf7fa07aea28442658f0c2635b5971fc53d5cb",
+      "new_sha256": "aa9f59e2f3207bc165e44977dfbf7fa07aea28442658f0c2635b5971fc53d5cb",
+      "size_bytes": 3388,
+      "byte_identical": true
+    }
+  ],
+  "stable_guide": "docs/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS.md",
+  "compatibility": {
+    "historical_path_map": {
+      "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/run_xval.py": "development/verification/contact-angle/m29468-round-6/run_xval.py",
+      "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/runs_r6/summary.json": "development/verification/contact-angle/m29468-round-6/runs_r6/summary.json",
+      "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/runs_r6/criteria.json": "development/verification/contact-angle/m29468-round-6/runs_r6/criteria.json",
+      "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/runs_r6/angles.csv": "development/verification/contact-angle/m29468-round-6/runs_r6/angles.csv",
+      "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/runs_r6/rows.jsonl": "development/verification/contact-angle/m29468-round-6/runs_r6/rows.jsonl",
+      "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/runs_r6/solver_rows.json": "development/verification/contact-angle/m29468-round-6/runs_r6/solver_rows.json",
+      "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/evidence/m29639/evidence.json": "development/verification/contact-angle/m29639/evidence/m29639/evidence.json",
+      "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/evidence/m29639/gate_selfcheck.json": "development/verification/contact-angle/m29639/evidence/m29639/gate_selfcheck.json",
+      "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/evidence/m29639/run_stdout.txt": "development/verification/contact-angle/m29639/evidence/m29639/run_stdout.txt"
+    },
+    "missing_original_figures": [
+      "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/runs_r6/figures/fig1_ref_vs_got.png",
+      "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/runs_r6/figures/fig2_cross_arm.png",
+      "xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/runs_r6/figures/fig3_wall_row.png"
+    ],
+    "missing_figures_provenance": "The three paths occur in the archived evidence and original Round 6 summary. No corresponding image is tracked in the pinned main revision. The migration leaves these evidence gaps explicit.",
+    "public_runner": "benchmarks/case_pool/two_impl_contact_angle/run_case.py",
+    "archived_wrapper": "development/verification/contact-angle/m29468-round-6/run_xval.py",
+    "historical_commands": "The evidence JSON and archived scripts retain their original output paths and commands. The path map is for reading existing evidence. Historical publisher and verdict submission were not executed.",
+    "historical_criteria": "development/verification/contact-angle/m29468-round-6/runs_r6/criteria.json"
+  },
+  "scientific_acceptance": "not_evaluated"
+}
