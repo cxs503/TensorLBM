@@ -57,7 +57,8 @@ from tensorlbm.free_surface_lbm_2d import (
     total_liquid_inventory_2d,
 )
 
-OUT = Path(__file__).parent / "artifacts"
+REPO = Path(__file__).resolve().parents[3]
+OUT = REPO / "outputs" / "xval_average_surround_init"
 THRESHOLD = 0.15
 OSS_SOURCE = "Maarten-vd-Sande/lbm @573a01c lbm/update_types.py::average_surround"
 
@@ -453,7 +454,7 @@ def main() -> dict:
         "all_finite": all(r["finite"] for r in runs),
         "overall_pass": bool(max(op_avg) < THRESHOLD and all(r["finite"] for r in runs)),
         "runtime_s": round(time.time() - t_start, 1),
-        "figure": str(fig_path.relative_to(OUT.parents[3])),
+        "figure": str(fig_path.relative_to(REPO)),
     }
     results["verdict"] = verdict
 

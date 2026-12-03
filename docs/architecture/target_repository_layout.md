@@ -388,3 +388,5 @@ The [m29601 work-root follow-up](migrations/work-m29601-root-handoff-2026-12-03.
 The [m29607 work-root follow-up](migrations/work-m29607-root-handoff-2026-12-03.json) archives the publisher and SQL verdict from #3225 alongside their audit, records their source checksums and keeps the published report at its existing URL.
 
 The [m29704 ABB/Inamuro evidence handoff](migrations/antibb-wetnode-m29704-evidence-handoff-2026-12-03.json) indexes the Round 2 reports, archives the two report and registration helpers, and tracks the missing original cluster artifacts. The published runner keeps its command.
+
+The [m29695 average-surround handoff](migrations/average-surround-m29695-evidence-handoff-2026-12-03.json) restores the original experiment objects, preserves the follow-up results separately, and directs new runs to the ignored output tree.

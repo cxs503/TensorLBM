@@ -222,3 +222,5 @@ PYTHONPATH=src python development/experiments/xval_average_surround_init/make_ta
 **< 3 %** and **< 15 %**). The system-level claim is an equivalence claim, 0.00 % between modes.
 No experimental benchmark exists for a 2D lattice dam break at this resolution, so no
 experiment-vs-simulation error is claimed here (stated explicitly rather than implied).
+
+New local runs and tables write to `outputs/xval_average_surround_init/`. The [historical evidence ledger](architecture/migrations/average-surround-m29695-evidence-handoff-2026-12-03.json) distinguishes the original results from the later m29695 delivery.
