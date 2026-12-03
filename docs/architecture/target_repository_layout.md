@@ -386,3 +386,5 @@ The [adjoint audit root handoff](migrations/adjoint-audit-m29634-root-handoff-20
 The [m29601 work-root follow-up](migrations/work-m29601-root-handoff-2026-12-03.json) moves the report builder and historical publisher out of the reintroduced work directory. The original report URL stays accessible and the ledger records the unavailable run data.
 
 The [m29607 work-root follow-up](migrations/work-m29607-root-handoff-2026-12-03.json) archives the publisher and SQL verdict from #3225 alongside their audit, records their source checksums and keeps the published report at its existing URL.
+
+The [m29704 ABB/Inamuro evidence handoff](migrations/antibb-wetnode-m29704-evidence-handoff-2026-12-03.json) indexes the Round 2 reports, archives the two report and registration helpers, and tracks the missing original cluster artifacts. The published runner keeps its command.

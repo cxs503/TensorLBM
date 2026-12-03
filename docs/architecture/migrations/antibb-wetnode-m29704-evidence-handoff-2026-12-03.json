@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "base_main": "d0955cbbc407e7a14942d795af9e789fb116bc35",
+  "base_main_tree": "e0c40cc9716c99048cc9b4496329826e4b314a63",
+  "source_prs": [
+    3235,
+    3236
+  ],
+  "source_pr_heads": {
+    "3235": "3c972cac1f5d41c593276c9c078ad7d73e910576",
+    "3236": "d59e15ac7c307dc7b30fa7c81ddb2585fadeae1c"
+  },
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "scripts/make_antibb_report_figures.py",
+      "new_path": "development/verification/antibb-wetnode/m29704/make_antibb_report_figures.py",
+      "original_git_blob": "e6300dfa96936cb430735301b4ddb3528e515bd1",
+      "original_sha256": "27d73f8e500bc7ad10902ec084dc4c03097d3ba6412ff60d6c7dd790cdab9d3a",
+      "new_sha256": "27d73f8e500bc7ad10902ec084dc4c03097d3ba6412ff60d6c7dd790cdab9d3a",
+      "size_bytes": 4481,
+      "byte_identical": true
+    },
+    {
+      "old_path": "scripts/register_antibb_benchmark.py",
+      "new_path": "development/verification/antibb-wetnode/m29704/register_antibb_benchmark.py",
+      "original_git_blob": "d48ddc6495abfc860a4ee9a1c5964caf9a2d9289",
+      "original_sha256": "2a5935f09604a88e3a419a2b9c94a483531ea303660d1f27031fd86012915401",
+      "new_sha256": "2a5935f09604a88e3a419a2b9c94a483531ea303660d1f27031fd86012915401",
+      "size_bytes": 5022,
+      "byte_identical": true
+    }
+  ],
+  "existing_case_id": "campaign:xval_abb_inamuro_wetnode",
+  "new_archive_case_id": "xval:antibb_wetnode_m29704",
+  "stable_reports": [
+    "docs/xval_abb_inamuro_wetnode_r2_report.md",
+    "docs/m29720/audit_m29704_abb_inamuro_wetnode.md"
+  ],
+  "compatibility": {
+    "public_runner": "scripts/run_antibb_wetnode_verification.py",
+    "original_command": "PYTHONPATH=src python scripts/run_antibb_wetnode_verification.py",
+    "helper_inputs": [
+      "artifacts/antibb_wetnode_verification.json"
+    ],
+    "old_helper_paths": "Original blobs remain available at the pinned main revision. No tracked caller or public guide uses the old helper paths.",
+    "renderer": "Archived report generator with repository-relative input and output under artifacts/. Static compilation only.",
+    "registration": "Historical platform database writer. Archived byte for byte and compiled without executing it."
+  },
+  "original_artifacts": {
+    "historical_cluster_job": "cj7105",
+    "reported_original_commit": "c5b2b200f",
+    "reported_commit_lookup": "GitHub returned no commit for c5b2b200f.",
+    "excluded_paths": [
+      "artifacts/antibb_wetnode_verification.json",
+      "artifacts/antibb_wetnode_verification.png",
+      "artifacts/fig_profiles.png",
+      "artifacts/fig_convergence.png"
+    ],
+    "git_verification": "These paths are absent from the Git trees for pinned main and both PR heads. PR #3235 records that its delivery filter excluded four files. The reports are historical records and cannot replace the raw result."
+  },
+  "scientific_acceptance": "not_evaluated"
+}
