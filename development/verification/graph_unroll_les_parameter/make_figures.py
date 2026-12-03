@@ -16,7 +16,7 @@ import numpy as np
 import torch
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
+REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(HERE))
 import oss_arm  # noqa: E402
@@ -24,8 +24,8 @@ from tensorlbm import les_bptt as L  # noqa: E402
 
 torch.set_num_threads(1)
 RES = json.loads((HERE / "artifacts" / "results.json").read_text())
-FIG = HERE / "figures"
-FIG.mkdir(exist_ok=True)
+FIG = REPO / "outputs" / "graph_unroll_les_parameter" / "m18115" / "figures"
+FIG.mkdir(parents=True, exist_ok=True)
 CASE = RES["source_of_record"] and {"n": 48, "u0": 0.2, "k": 2, "tau0": 0.56, "sc": 0.17}
 
 

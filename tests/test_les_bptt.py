@@ -17,26 +17,27 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-import pytest
 import torch
+
+from development.verification.graph_unroll_les_parameter import oss_arm
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
-sys.path.insert(0, str(REPO / "xval" / "XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER"))
 
 from tensorlbm import les_bptt as L  # noqa: E402
 from tensorlbm.solver import collide_bgk, collide_bgk_les  # noqa: E402
 
 torch.set_num_threads(1)
-oss_arm = pytest.importorskip("oss_arm")
 
 
 def test_conv_stream_equals_roll_gather():
     torch.manual_seed(0)
     f = torch.rand(1, 9, 8, 10, dtype=torch.float64)
     rolled = torch.stack(
-        [torch.roll(f[:, q], shifts=(int(c[1]), int(c[0])), dims=(1, 2))
-         for q, c in enumerate(L.D2Q9_C)],
+        [
+            torch.roll(f[:, q], shifts=(int(c[1]), int(c[0])), dims=(1, 2))
+            for q, c in enumerate(L.D2Q9_C)
+        ],
         dim=1,
     )
     assert torch.allclose(L.stream(f), rolled, atol=1e-14)
@@ -73,9 +74,12 @@ def test_bptt_gradient_matches_finite_difference():
     eps = 1e-3
 
     def loss_at(val):
-        return float(L.velocity_mse_loss(
-            L.unroll(f0, steps, tau0=tau0, sc=torch.tensor(val, dtype=f0.dtype), boundary=b),
-            target))
+        return float(
+            L.velocity_mse_loss(
+                L.unroll(f0, steps, tau0=tau0, sc=torch.tensor(val, dtype=f0.dtype), boundary=b),
+                target,
+            )
+        )
 
     fd = (loss_at(0.17 + eps) - loss_at(0.17 - eps)) / (2 * eps)
     assert abs(fd - grad_ad) / abs(fd) < 1e-2
@@ -85,8 +89,9 @@ def test_bptt_calibration_reduces_loss():
     f0, b = L.taylor_green_state(n=16, u0=0.2, k=2)
     steps, tau0, sc_true = 15, 0.56, 0.17
     target = [s.vel.detach() for s in L.unroll(f0, steps, tau0=tau0, sc=sc_true, boundary=b)]
-    hist = L.calibrate_les_parameter(target, f0, tau0=tau0, sc_init=0.05, boundary=b,
-                                    iters=60, lr=0.2)
+    hist = L.calibrate_les_parameter(
+        target, f0, tau0=tau0, sc_init=0.05, boundary=b, iters=60, lr=0.2
+    )
     assert hist["loss"] < hist["loss_history"][0]
     assert abs(hist["sc"] - sc_true) < 0.5 * sc_true
 

@@ -1,7 +1,7 @@
 {
-  "scope": "Historical graph-unroll calibration comparison (m18115). Record original report, result table and vendor provenance only; current canonical test module cannot collect because the referenced import is absent. No current calibration or scientific claim.",
+  "scope": "Historical m18115 graph-unroll calibration comparison. Retains the predeclared protocol, raw result, vendor source and historical verdict. Current scientific acceptance has not been evaluated.",
   "criteria": {
-    "historical_preregistered_protocol": "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/predeclared.json",
+    "historical_preregistered_protocol": "development/verification/graph_unroll_les_parameter/predeclared.json",
     "historical_recorded_verdict": {
       "all_pass": true,
       "checks": {
@@ -15,40 +15,41 @@
         "A6": true
       },
       "owner_precision_standard_15pct": "applied to A2/A3/A4/A6; A1 uses a tighter 1e-4 parity gate"
-    },
-    "current_regression": "tests/test_les_bptt.py collection error; no rerun"
+    }
   },
   "source": [
-    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/make_figures.py",
-    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_arm.py",
-    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/run_xval.py"
+    "development/verification/graph_unroll_les_parameter/make_figures.py",
+    "development/verification/graph_unroll_les_parameter/oss_arm.py",
+    "development/verification/graph_unroll_les_parameter/run_xval.py"
   ],
   "config": [
-    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/predeclared.json"
+    "development/verification/graph_unroll_les_parameter/predeclared.json"
   ],
   "documentation": [
-    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/README.md",
-    "development/audit/m18115/REPORT.md"
+    "development/verification/graph_unroll_les_parameter/README.md",
+    "development/audit/m18115/REPORT.md",
+    "docs/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER.md"
   ],
   "reference_files": [
-    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_src/D2Q9.py",
-    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_src/Domain.py",
-    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_src/PROVENANCE.md",
-    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_src/les_train.py",
-    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_src/utils.py"
+    "development/verification/graph_unroll_les_parameter/oss_src/D2Q9.py",
+    "development/verification/graph_unroll_les_parameter/oss_src/Domain.py",
+    "development/verification/graph_unroll_les_parameter/oss_src/PROVENANCE.md",
+    "development/verification/graph_unroll_les_parameter/oss_src/les_train.py",
+    "development/verification/graph_unroll_les_parameter/oss_src/utils.py"
   ],
   "references": [
     {
       "title": "Historical vendor provenance",
-      "source": "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_src/PROVENANCE.md"
+      "source": "development/verification/graph_unroll_les_parameter/oss_src/PROVENANCE.md"
     }
   ],
   "results": [
-    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/artifacts/results.json",
-    "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/artifacts/table.csv"
+    "development/verification/graph_unroll_les_parameter/artifacts/results.json",
+    "development/verification/graph_unroll_les_parameter/artifacts/table.csv"
   ],
   "evidence": [
     "development/audit/m18115/manifest.json",
-    "docs/architecture/migrations/remaining-xval-rounds-index-2026-11-28.json"
+    "docs/architecture/migrations/remaining-xval-rounds-index-2026-11-28.json",
+    "docs/architecture/migrations/graph-unroll-m18115-handoff-2026-12-03.json"
   ]
 }

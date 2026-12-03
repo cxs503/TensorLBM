@@ -1194,10 +1194,21 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         ledger = json.loads(
             (LEDGER_PATH.parent / "development-archive-first-batch.json").read_text()
         )
-        campaign = REPO / "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/README.md"
+        campaign = REPO / "development/verification/graph_unroll_les_parameter/README.md"
         text = campaign.read_text(encoding="utf-8")
         targets = re.findall(r"\]\(([^)]+)\)", text)
-        resolved = {(campaign.parent / target).resolve() for target in targets}
+        handoff = json.loads(
+            (LEDGER_PATH.parent / "graph-unroll-m18115-handoff-2026-12-03.json").read_text()
+        )
+        pinned = handoff["compatibility"]["pinned_legacy_revision"]
+        self.assertRegex(pinned, r"^[a-f0-9]{40}$")
+        self.assertEqual(pinned, handoff["base_main"])
+        archive_url = (
+            f"https://github.com/cxs503/TensorLBM/tree/{pinned}/"
+            f"{handoff['retired_legacy_directory']}"
+        )
+        self.assertIn(archive_url, targets)
+        resolved = {(campaign.parent / target).resolve() for target in targets if target != archive_url}
         for target in resolved:
             self.assertTrue(target.is_file(), str(target))
         for item in ledger["entries"]:

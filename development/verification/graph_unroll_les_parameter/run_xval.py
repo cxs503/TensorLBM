@@ -20,7 +20,7 @@ A6 sensitivity: unroll length / ``sc_init`` / ``tau0``
 
 Usage
 -----
-    python3 run_xval.py            # full run, writes artifacts/ + table.csv
+    python3 run_xval.py            # full run, writes the ignored output JSON
     python3 run_xval.py --quick    # reduced iteration counts (smoke test)
 """
 
@@ -37,7 +37,7 @@ import numpy as np
 import torch
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
+REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(HERE))
 
@@ -46,8 +46,8 @@ from tensorlbm import les_bptt as L  # noqa: E402
 
 torch.set_num_threads(1)  # tiny tensors: avoids thread thrash (40 steps ~0.2 s)
 
-ART = HERE / "artifacts"
-ART.mkdir(exist_ok=True)
+ARCHIVED_RESULTS = HERE / "artifacts" / "results.json"
+OUTPUT = REPO / "outputs" / "graph_unroll_les_parameter" / "m18115"
 PREDECL = json.loads((HERE / "predeclared.json").read_text())
 PRECL_THRESH = PREDECL["predeclared_thresholds"]
 
@@ -354,8 +354,10 @@ def env_probe() -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true", help="reduced iterations (smoke test)")
-    ap.add_argument("--out", default=str(ART / "results.json"))
+    ap.add_argument("--out", type=Path, default=OUTPUT / "results.json")
     args = ap.parse_args()
+    if args.out.resolve() == ARCHIVED_RESULTS:
+        ap.error("--out must not overwrite the archived results")
 
     iters = 30 if args.quick else 200
     case = dict(PREDECL["cases"]["tg_k2_u02"])
@@ -401,7 +403,8 @@ def main() -> int:
         "owner_precision_standard_15pct": "applied to A2/A3/A4/A6; A1 uses a tighter 1e-4 parity gate",
     }
 
-    Path(args.out).write_text(json.dumps(results, indent=2, default=float))
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(results, indent=2, default=float))
     print(json.dumps({k: results[k] for k in ("A1_tg", "A1_disc")}, indent=2, default=float)[:1500])
     for k in ("A2", "A3", "A4", "A5", "A6"):
         if k in results:

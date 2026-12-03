@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "base_main": "9b5b0e9cc93cb305e36f97a2a1c689359cdb7309",
+  "base_main_tree": "d70a4d998e421322d2581feb2a9bf2f3f32c1e23",
+  "case_id": "xval:graph_unroll_les_parameter",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "xval_child_directories_before": 15,
+  "xval_child_directories_after": 14,
+  "retired_legacy_directory": "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER",
+  "entries": [
+    {
+      "old_path": "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/README.md",
+      "new_path": "development/verification/graph_unroll_les_parameter/README.md",
+      "git_mode": "100644",
+      "original_git_blob": "e5925e86f30b45afd74604ed4dbdfa5263fcc988",
+      "original_sha256": "8cd67e27c0be30e9d0420575074ae94b0e3573e218487efef1b71419f6b13f12",
+      "original_size_bytes": 351,
+      "path_edits": [
+        {
+          "before": "../../development/audit/m18115/REPORT.md",
+          "after": "../../audit/m18115/REPORT.md"
+        },
+        {
+          "before": "../../development/audit/m18115/manifest.json",
+          "after": "../../audit/m18115/manifest.json"
+        },
+        {
+          "before": "The linked evidence records the historical campaign and its verdict.",
+          "after": "The linked evidence records the historical campaign and its verdict. For the\nseparate m17843 study, see the [published report](../../../docs/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER.md).\n\nFrom the repository root, `python development/verification/graph_unroll_les_parameter/run_xval.py --help`\nshows the available arguments. Fresh results and figures default to the ignored\n`outputs/graph_unroll_les_parameter/m18115/` directory. The historical result\nunder `artifacts/` is preserved. The four original figures listed in the\nhistorical manifest were absent from the tracked source revision.\n\nThe historical command and paths are available from the\n[pinned checkout](https://github.com/cxs503/TensorLBM/tree/9b5b0e9cc93cb305e36f97a2a1c689359cdb7309/xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER).\nThe historical OSS comparison used a NumPy port and a TensorFlow table-loading\nshim. Current scientific acceptance has not been evaluated."
+        }
+      ],
+      "candidate_sha256": "c29e6f5652e6aea047591d7d8c0c4e647e37b949da53a5ada97013bf6b7f484d",
+      "candidate_size_bytes": 1193
+    },
+    {
+      "old_path": "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/artifacts/results.json",
+      "new_path": "development/verification/graph_unroll_les_parameter/artifacts/results.json",
+      "git_mode": "100644",
+      "original_git_blob": "ea453d72c3e0df37caa78ff87f0cb32fd93ec18a",
+      "original_sha256": "b3e5a0f1ce7cd1e4f8e5f60019a4ecffea0f9a8a434b64977a11a1730ad1049f",
+      "original_size_bytes": 13650,
+      "path_edits": [],
+      "candidate_sha256": "b3e5a0f1ce7cd1e4f8e5f60019a4ecffea0f9a8a434b64977a11a1730ad1049f",
+      "candidate_size_bytes": 13650
+    },
+    {
+      "old_path": "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/artifacts/table.csv",
+      "new_path": "development/verification/graph_unroll_les_parameter/artifacts/table.csv",
+      "git_mode": "100644",
+      "original_git_blob": "4cba5fc206dfc9d4850adea1b81228aed1a3dac3",
+      "original_sha256": "48245c720d17f4b22c92d99fcfa216f0227ff70a0877dadb64dd82ace23959eb",
+      "original_size_bytes": 1744,
+      "path_edits": [],
+      "candidate_sha256": "48245c720d17f4b22c92d99fcfa216f0227ff70a0877dadb64dd82ace23959eb",
+      "candidate_size_bytes": 1744
+    },
+    {
+      "old_path": "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/make_figures.py",
+      "new_path": "development/verification/graph_unroll_les_parameter/make_figures.py",
+      "git_mode": "100644",
+      "original_git_blob": "3cb3f135f5e7b22aeda05c68cdcc1ea9fc74f317",
+      "original_sha256": "e377d86006c348bb6231d282be54ff9b5343edc5f464e549935d79018c718d1f",
+      "original_size_bytes": 6050,
+      "path_edits": [
+        {
+          "before": "REPO = HERE.parents[1]",
+          "after": "REPO = HERE.parents[2]"
+        },
+        {
+          "before": "FIG = HERE / \"figures\"\nFIG.mkdir(exist_ok=True)",
+          "after": "FIG = REPO / \"outputs\" / \"graph_unroll_les_parameter\" / \"m18115\" / \"figures\"\nFIG.mkdir(parents=True, exist_ok=True)"
+        }
+      ],
+      "candidate_sha256": "6fcd3ac7b07dae72769178c9ec4231765d63521f004cfbd0e742abc4afd198dc",
+      "candidate_size_bytes": 6118
+    },
+    {
+      "old_path": "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_arm.py",
+      "new_path": "development/verification/graph_unroll_les_parameter/oss_arm.py",
+      "git_mode": "100644",
+      "original_git_blob": "f680208fdc662400177598b0a8619f697ffd04b8",
+      "original_sha256": "7155bbd2664a32b70c8edd3fe0a49d27f9315825238b8cd94c783abe5f441bba",
+      "original_size_bytes": 9109,
+      "path_edits": [],
+      "candidate_sha256": "7155bbd2664a32b70c8edd3fe0a49d27f9315825238b8cd94c783abe5f441bba",
+      "candidate_size_bytes": 9109
+    },
+    {
+      "old_path": "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_src/D2Q9.py",
+      "new_path": "development/verification/graph_unroll_les_parameter/oss_src/D2Q9.py",
+      "git_mode": "100644",
+      "original_git_blob": "8512dae84ac4685a6c1d7506bb25587480546f3d",
+      "original_sha256": "8acdfd9974d8fccf31912318f2e03c76fd60304182749052f8ba7335c558c0b7",
+      "original_size_bytes": 1347,
+      "path_edits": [],
+      "candidate_sha256": "8acdfd9974d8fccf31912318f2e03c76fd60304182749052f8ba7335c558c0b7",
+      "candidate_size_bytes": 1347
+    },
+    {
+      "old_path": "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_src/Domain.py",
+      "new_path": "development/verification/graph_unroll_les_parameter/oss_src/Domain.py",
+      "git_mode": "100644",
+      "original_git_blob": "2ce7564c421c12f653d52293a57c7425926ddebc",
+      "original_sha256": "d0c21f76df0e79ef511fc40581586b6a0a1bfff4dba1452fdbecd68525475522",
+      "original_size_bytes": 8657,
+      "path_edits": [],
+      "candidate_sha256": "d0c21f76df0e79ef511fc40581586b6a0a1bfff4dba1452fdbecd68525475522",
+      "candidate_size_bytes": 8657
+    },
+    {
+      "old_path": "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_src/PROVENANCE.md",
+      "new_path": "development/verification/graph_unroll_les_parameter/oss_src/PROVENANCE.md",
+      "git_mode": "100644",
+      "original_git_blob": "11c3113a27583cc203c6ffdcc2582ecd339a93da",
+      "original_sha256": "7fdcbdf2827a8116fdd6e185a44c4b4cb25611da9224aa1d076056df30069f8a",
+      "original_size_bytes": 1323,
+      "path_edits": [],
+      "candidate_sha256": "7fdcbdf2827a8116fdd6e185a44c4b4cb25611da9224aa1d076056df30069f8a",
+      "candidate_size_bytes": 1323
+    },
+    {
+      "old_path": "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_src/les_train.py",
+      "new_path": "development/verification/graph_unroll_les_parameter/oss_src/les_train.py",
+      "git_mode": "100644",
+      "original_git_blob": "1fcd9b235539db6c25c966dec2d4752cb4ab184b",
+      "original_sha256": "435c6ebc192943e8093a9206ef0a176b13466a56bbb9574bf401fca5c40c9ab8",
+      "original_size_bytes": 4854,
+      "path_edits": [],
+      "candidate_sha256": "435c6ebc192943e8093a9206ef0a176b13466a56bbb9574bf401fca5c40c9ab8",
+      "candidate_size_bytes": 4854
+    },
+    {
+      "old_path": "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/oss_src/utils.py",
+      "new_path": "development/verification/graph_unroll_les_parameter/oss_src/utils.py",
+      "git_mode": "100644",
+      "original_git_blob": "a40ad35ef1adfdadb18e4bef783a3238add43e97",
+      "original_sha256": "bfeb6f59ff91c022907ebdf4db43f87db03cf6e82cadfa609c071d54973ecdaf",
+      "original_size_bytes": 762,
+      "path_edits": [],
+      "candidate_sha256": "bfeb6f59ff91c022907ebdf4db43f87db03cf6e82cadfa609c071d54973ecdaf",
+      "candidate_size_bytes": 762
+    },
+    {
+      "old_path": "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/predeclared.json",
+      "new_path": "development/verification/graph_unroll_les_parameter/predeclared.json",
+      "git_mode": "100644",
+      "original_git_blob": "55efd468ae88ba3f4da2f32b6cebd462ce864fd1",
+      "original_sha256": "0dd3c9e17cbeef8ed40c52bc42e2681f0382155080d78ae6b36ae4ad68230412",
+      "original_size_bytes": 3300,
+      "path_edits": [],
+      "candidate_sha256": "0dd3c9e17cbeef8ed40c52bc42e2681f0382155080d78ae6b36ae4ad68230412",
+      "candidate_size_bytes": 3300
+    },
+    {
+      "old_path": "xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/run_xval.py",
+      "new_path": "development/verification/graph_unroll_les_parameter/run_xval.py",
+      "git_mode": "100644",
+      "original_git_blob": "8f4b2e979b2f9e0647daa60b2481d463b596f3de",
+      "original_sha256": "dcb670f15f38b8c8bcb9279fbe7abb23cf2aa45974ff51bd2ab5e7b9a4d99851",
+      "original_size_bytes": 16018,
+      "path_edits": [
+        {
+          "before": "    python3 run_xval.py            # full run, writes artifacts/ + table.csv",
+          "after": "    python3 run_xval.py            # full run, writes the ignored output JSON"
+        },
+        {
+          "before": "REPO = HERE.parents[1]",
+          "after": "REPO = HERE.parents[2]"
+        },
+        {
+          "before": "ART = HERE / \"artifacts\"\nART.mkdir(exist_ok=True)",
+          "after": "ARCHIVED_RESULTS = HERE / \"artifacts\" / \"results.json\"\nOUTPUT = REPO / \"outputs\" / \"graph_unroll_les_parameter\" / \"m18115\""
+        },
+        {
+          "before": "ap.add_argument(\"--out\", default=str(ART / \"results.json\"))\n    args = ap.parse_args()",
+          "after": "ap.add_argument(\"--out\", type=Path, default=OUTPUT / \"results.json\")\n    args = ap.parse_args()\n    if args.out.resolve() == ARCHIVED_RESULTS:\n        ap.error(\"--out must not overwrite the archived results\")"
+        },
+        {
+          "before": "    Path(args.out).write_text(json.dumps(results, indent=2, default=float))",
+          "after": "    args.out.parent.mkdir(parents=True, exist_ok=True)\n    args.out.write_text(json.dumps(results, indent=2, default=float))"
+        }
+      ],
+      "candidate_sha256": "abeab65e63f7288a55423fe7fa541e98b854f82c177b69b89387789434073878",
+      "candidate_size_bytes": 16263
+    }
+  ],
+  "dependencies": [
+    "src/tensorlbm/les_bptt.py",
+    "tests/test_les_bptt.py",
+    "development/audit/m18115/manifest.json"
+  ],
+  "compatibility": {
+    "pinned_legacy_revision": "9b5b0e9cc93cb305e36f97a2a1c689359cdb7309",
+    "old_cli": "python xval/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER/run_xval.py",
+    "new_cli": "python development/verification/graph_unroll_les_parameter/run_xval.py",
+    "public_reports": [
+      "development/audit/m18115/REPORT.md",
+      "docs/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER.md"
+    ],
+    "output_directory": "outputs/graph_unroll_les_parameter/m18115"
+  },
+  "missing_original_figures": [
+    "fig1_bptt_convergence.png",
+    "fig2_tg_decay_analytic.png",
+    "fig3_forward_parity.png",
+    "fig4_sensitivity.png"
+  ],
+  "scientific_acceptance": "not_evaluated",
+  "verification": {
+    "legacy_and_relocated_cli_help": "Byte-identical output from a working directory outside the checkout.",
+    "archive_write_protection": "Relocated CLI rejected the committed results path before computation.",
+    "targeted_cpu_tests": {
+      "command": "python -m pytest -q tests/test_les_bptt.py -k 'not forward_parity_with_oss_reference'",
+      "base_passed": 5,
+      "candidate_passed": 5,
+      "excluded": "The historical OSS arm requires a TensorFlow compatibility shim."
+    },
+    "historical_renderer": "Path changes checked statically; the renderer's shim-backed rollouts were not rerun."
+  }
+}
