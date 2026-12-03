@@ -236,8 +236,12 @@ def no_bc_control() -> dict:
     """
     H = 16
     force = 8.0 * NU * UMAX / H**2
+    # True no-wall control: also stop prescribing the wall velocity in the
+    # collision equilibrium, or the collision pins the wet-node velocity and the
+    # channel equilibrates to Poiseuille instead of running away.
     setup = ChannelSetup(
-        ny=17, nx=NX, tau=3 * NU + 0.5, force=force, steps=2000, wall_mode="none"
+        ny=17, nx=NX, tau=3 * NU + 0.5, force=force, steps=2000, wall_mode="none",
+        prescribe_wall_in_collision=False,
     )
     res = run_channel(setup)
     prof = res.ux[:, NX // 2].double()
@@ -495,8 +499,9 @@ def main(argv: list[str] | None = None) -> int:
     no_bc = no_bc_control()
     ablation = collision_ablation()
     tau_rows = tau_sweep() if not args.quick else []
-    if args.quick:
-        no_bc = {"skipped": True}
+    # the no-BC negative control is only ~2000 steps (fast) and is the proof
+    # that the channel study measures the boundary rule (without it the forced
+    # channel runs away), so it is kept in the quick-mode artifacts too.
 
     payload = {
         "study": "antibb_wetnode_inamuro",
