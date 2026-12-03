@@ -1,0 +1,87 @@
+{
+ "full_case": {
+  "name": "A050_l064_g2e-4",
+  "A": 0.5,
+  "g": 0.0002,
+  "lam": 64.0,
+  "nu": 0.005,
+  "k": 0.09817477042468103,
+  "sigma_inviscid": 0.0031332853432887507,
+  "sigma_viscous_ref": 0.003085464497242449,
+  "sigma_sim_rederived": 0.0027724725632275403,
+  "sigma_sim_claimed": 0.002772472580044335,
+  "rel_dev_rederived_vs_claimed": 6.065630587575339e-09,
+  "err_pct_rederived": -10.144078283663182,
+  "err_pct_claimed": -10.144077738630353,
+  "gate_15pct_pass": true,
+  "n_window_samples": 85,
+  "window_steps": [
+   276.0,
+   780.0
+  ],
+  "bit_identical_to_committed_KD_l064": true,
+  "n_steps_run": 2526,
+  "phi_min": -1.0,
+  "phi_max": 1.0
+ },
+ "quick_suite": [
+  {
+   "name": "A050_l064_g1e-4",
+   "sigma_sim": NaN,
+   "sigma_viscous": 0.0021678999365640525,
+   "err_pct": NaN,
+   "gate": false,
+   "n_steps_run": 396
+  },
+  {
+   "name": "A050_l064_g2e-4",
+   "sigma_sim": 0.002544785557369819,
+   "sigma_viscous": 0.003085464497242449,
+   "err_pct": -17.52342120143814,
+   "gate": false,
+   "n_steps_run": 396
+  },
+  {
+   "name": "A050_l064_g2e-4_legacy",
+   "sigma_sim": 0.0026947147490133405,
+   "sigma_viscous": 0.003085464497242449,
+   "err_pct": -12.66421145271095,
+   "gate": true,
+   "n_steps_run": 396
+  },
+  {
+   "name": "A050_l064_g2e-4_tau505",
+   "sigma_sim": 0.0026024378350930195,
+   "sigma_viscous": 0.0031172627119502947,
+   "err_pct": -16.51528678938896,
+   "gate": false,
+   "n_steps_run": 396
+  },
+  {
+   "name": "A050_l064_g2e-4_tau530",
+   "sigma_sim": 0.0024768643707089796,
+   "sigma_viscous": 0.003038384551729393,
+   "err_pct": -18.480879278457575,
+   "gate": false,
+   "n_steps_run": 396
+  },
+  {
+   "name": "A050_l096_g3e-4",
+   "sigma_sim": 0.0027112368352803754,
+   "sigma_viscous": 0.00311194013575584,
+   "err_pct": -12.876317763038847,
+   "gate": true,
+   "n_steps_run": 396
+  },
+  {
+   "name": "A050_l128_g4e-4",
+   "sigma_sim": 0.0027078935144912923,
+   "sigma_viscous": 0.003121260648993726,
+   "err_pct": -13.2435954887555,
+   "gate": true,
+   "n_steps_run": 396
+  }
+ ],
+ "quick_within_15pct": 3,
+ "quick_n": 7
+}
