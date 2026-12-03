@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import subprocess
 from importlib import resources
@@ -24,14 +25,22 @@ def test_mapped_files_and_historical_objects_are_retained() -> None:
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
     assert ledger["base_revision"] == "2822dddb763c04b8dbe34572056329057bbe55e4"
     assert len(ledger["path_mappings"]) == ledger["compatibility"]["mapped_files"]
+    later = dict(ledger["later_canonical_revisions"])
     for row in ledger["path_mappings"]:
         old = ROOT / "development" / "legacy" / row["historical_path"]
         new = ROOT / row["canonical_path"]
         assert old.is_file() and new.is_file()
         assert git_blob(old) == row["historical_git_blob"]
-        assert git_blob(new) == row["candidate_git_blob"]
-        if row["byte_identical"]:
-            assert old.read_bytes() == new.read_bytes()
+        if revision := later.pop(row["canonical_path"], None):
+            assert row["byte_identical"]
+            assert git_blob(old) == row["candidate_git_blob"]
+            assert git_blob(new) == revision["git_blob"]
+            assert hashlib.sha256(new.read_bytes()).hexdigest() == revision["sha256"]
+        else:
+            assert git_blob(new) == row["candidate_git_blob"]
+            if row["byte_identical"]:
+                assert old.read_bytes() == new.read_bytes()
+    assert not later
 
 
 def test_packaged_reference_is_the_recorded_fixture() -> None:
@@ -49,8 +58,20 @@ def test_packaged_reference_is_the_recorded_fixture() -> None:
 
 def test_migrated_entrypoints_select_the_canonical_tree() -> None:
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
+    relocated = {}
+    for ledger_path in ledger["entrypoint_relocation_ledgers"]:
+        handoff = json.loads((ROOT / ledger_path).read_text(encoding="utf-8"))
+        for entry in handoff["entries"]:
+            relocated[entry["old_path"]] = entry
     for row in ledger["active_entrypoints"]:
-        text = (ROOT / row["path"]).read_text(encoding="utf-8")
+        original = ROOT / row["path"]
+        if entry := relocated.get(row["path"]):
+            assert not original.exists()
+            current = ROOT / entry["new_path"]
+            assert hashlib.sha256(current.read_bytes()).hexdigest() == entry["new_sha256"]
+        else:
+            current = original
+        text = current.read_text(encoding="utf-8")
         assert 'REPO / "TensorLBM" / "src"' not in text
         assert 'REPO / "src"' in text
 

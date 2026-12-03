@@ -315,5 +315,25 @@
       ],
       "blocker": "They import the same historical D2Q9 public surface. A smoke run was stopped before completion; no migration claim is made."
     }
+  ],
+  "later_canonical_revisions": {
+    "src/tensorlbm/verification/xval/cases.py": {
+      "commit_on_main": "27bc0db3346c6c130d72ef456edac36e0f71341a",
+      "git_blob": "9c52934800761f97fb94469fdf9d75b966ad2ec6",
+      "sha256": "30fd9757ea2923764466cac19db204c82919c38ad5e48253b27add75d8de63c9"
+    },
+    "src/tensorlbm/verification/xval/registry.py": {
+      "commit_on_main": "27bc0db3346c6c130d72ef456edac36e0f71341a",
+      "git_blob": "71904ee1d088056fa23b5641d1fc0253c35f4c96",
+      "sha256": "f4e8669852222540789c6a992e58e9d64a3d43e7471d36edec723d7cca041b8e"
+    },
+    "src/tensorlbm/verification/layered_poiseuille/benchmark.py": {
+      "commit_on_main": "14a1d82d4e09a3579a9328d89f2d4ab220e64f9b",
+      "git_blob": "a9944c982dbf8c3baceb361f460340b486c9a9ca",
+      "sha256": "db27efc2086fe486340e234057e92666a1dfd1ca09089d25854941814aa765ed"
+    }
+  },
+  "entrypoint_relocation_ledgers": [
+    "docs/architecture/migrations/periodic-poiseuille-2026-11-26.json"
   ]
 }
