@@ -85,7 +85,7 @@ The [historical import restoration ledger](migrations/restore-historical-import-
 | `tests/` | Keep | Preserve test collection and the semantics of fixtures and rules. |
 | `tmp/` | No tracked root | Reused paths are recorded by source revision. See the [m26816](migrations/m26816-root-retirement-2026-11-21.json) and [m26843](migrations/m26843-root-report-2026-11-21.json) ledgers for distinct versions of `tmp/report.json`. |
 | `tools/` | Keep | Maintain shared tooling and repository policy together. |
-| `xval/` | `benchmarks/` and `development/verification/` | Move by campaign. Link formal evidence from the canonical benchmark entry and preserve method, references and historical verdicts. The [preregistration ledger](migrations/xval-preregistrations-2026-11-22.json) records the first two preregistration-only directory retirements. |
+| `xval/` | `benchmarks/` and `development/verification/` | Move by campaign. Link formal evidence from the canonical benchmark entry and preserve method, references and historical verdicts. The [preregistration ledger](migrations/xval-preregistrations-2026-11-22.json) records the first two preregistration-only directory retirements. The [SCMP planar-interface archive ledger](migrations/scmp-planar-interface-archive-2026-12-02.json) records the six-file handoff and the reduced replay against the frozen checkout. |
 
 The [Ludwig placement ledger](migrations/ludwig-benchmark-placement-2026-11-23.json)
 moves the registered case into `benchmarks/cross_validation/` with the same
