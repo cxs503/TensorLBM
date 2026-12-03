@@ -34,12 +34,18 @@
     }
   ],
   "results": [
-    "benchmarks/cross_validation/nebb_startup_transient/evidence/2026-11-25/results.json"
+    "benchmarks/cross_validation/nebb_startup_transient/evidence/2026-11-25/results.json",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/results.json"
   ],
   "evidence": [
     "benchmarks/cross_validation/nebb_startup_transient/evidence/2026-11-25/provenance.json",
     "benchmarks/cross_validation/nebb_startup_transient/evidence/2026-11-25/figures.json",
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/evidence.json",
-    "docs/architecture/migrations/nebb-startup-evidence-2026-11-25.json"
+    "docs/architecture/migrations/nebb-startup-evidence-2026-11-25.json",
+    "docs/architecture/migrations/concurrent-xval-evidence-2026-12-02.json",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/figures.json",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_decay.svg",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_profiles.svg",
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_errors.svg"
   ]
 }

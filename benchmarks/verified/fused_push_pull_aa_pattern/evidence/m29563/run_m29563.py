@@ -38,9 +38,9 @@ import subprocess
 import sys
 import time
 
-HERE = pathlib.Path(__file__).resolve().parent          # .../evidence/m29563
-BENCH = HERE.parents[1]                                  # .../fused_push_pull_aa_pattern
-REPO = BENCH.parents[2]                                  # repository root
+HERE = pathlib.Path(__file__).resolve().parent  # .../evidence/m29563
+BENCH = HERE.parents[1]  # .../fused_push_pull_aa_pattern
+REPO = BENCH.parents[2]  # repository root
 
 LOG = HERE / "run_stdout.txt"
 _log_fh = None
@@ -65,8 +65,9 @@ def child_env() -> dict:
 def run_step(cmd: list[str]) -> None:
     log(f"$ PYTHONPATH={REPO / 'src'} {' '.join(cmd)}")
     t0 = time.perf_counter()
-    proc = subprocess.run(cmd, cwd=REPO, env=child_env(), stdout=subprocess.PIPE,
-                          stderr=subprocess.STDOUT, text=True)
+    proc = subprocess.run(
+        cmd, cwd=REPO, env=child_env(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
+    )
     for line in proc.stdout.splitlines():
         log("  " + line)
     log(f"  -> rc={proc.returncode} in {time.perf_counter() - t0:.1f}s")
@@ -125,7 +126,7 @@ def build_evidence(physics: dict, audit: dict) -> dict:
             "tolerance_rel": 0.15,
             "passed": bool(fid_max <= 1e-13),
             "source": "lbm-principles-practice/code ch.13 gpu_stream_collide_save "
-                      "(independent NumPy transliteration, non-equilibrium IC)",
+            "(independent NumPy transliteration, non-equilibrium IC)",
         },
         {
             "metric": "ordering_state_rel_l2_vs_textbook_ab",
@@ -136,7 +137,7 @@ def build_evidence(physics: dict, audit: dict) -> dict:
             "tolerance_rel": None,
             "passed": None,
             "source": "documented operator-ordering difference (upstream CS vs textbook SC), "
-                      "non-error: reported for transparency",
+            "non-error: reported for transparency",
         },
     ]
 
@@ -176,8 +177,8 @@ def build_evidence(physics: dict, audit: dict) -> dict:
             "rows": benchmark_rows,
             "gate_pct": 0.15,
             "note": "ref = closed-form / upstream CUDA kernel; got = this repository's "
-                    "fused push-pull kernel; every number read back from result.json "
-                    "and ordering_audit.json (no hand-copying)",
+            "fused push-pull kernel; every number read back from result.json "
+            "and ordering_audit.json (no hand-copying)",
         },
         "repro_cmd": "python benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/run_m29563.py",
         "external_anchor": "benchmarks/verified/fused_push_pull_aa_pattern/evidence/m17839/ref/PROVENANCE.json",
@@ -188,13 +189,13 @@ def build_evidence(physics: dict, audit: dict) -> dict:
         ],
         "notes": {
             "entry_symbols": "FusedPushPullStepper (src/tensorlbm/fused_push_pull.py); "
-                             "solver.step_stream_collide(kernel='fused_push_pull') "
-                             "(src/tensorlbm/solver.py)",
+            "solver.step_stream_collide(kernel='fused_push_pull') "
+            "(src/tensorlbm/solver.py)",
             "degeneracy_fix": "the previous equivalence arm started from an equilibrium state "
-                              "(C f_eq = f_eq), which made 'fused == collide_bgk(ab)' a "
-                              "tautology; m29563 repeats the comparison from a non-equilibrium "
-                              "state and certifies the upstream fidelity against the "
-                              "independent NumPy transliteration of the upstream CUDA kernel",
+            "(C f_eq = f_eq), which made 'fused == collide_bgk(ab)' a "
+            "tautology; m29563 repeats the comparison from a non-equilibrium "
+            "state and certifies the upstream fidelity against the "
+            "independent NumPy transliteration of the upstream CUDA kernel",
             "benchmark_ab_ux_lu2": ab_finest["ux_lu2"],
         },
     }
@@ -208,7 +209,9 @@ def main() -> int:
 
     HERE.mkdir(parents=True, exist_ok=True)
     _log_fh = LOG.open("w")
-    log(f"# m29563 run -- {'quick' if args.quick else 'full'} -- {time.strftime('%Y-%m-%dT%H:%M:%S%z')}")
+    log(
+        f"# m29563 run -- {'quick' if args.quick else 'full'} -- {time.strftime('%Y-%m-%dT%H:%M:%S%z')}"
+    )
     log(f"# repo: {REPO}")
 
     py = sys.executable
@@ -218,7 +221,9 @@ def main() -> int:
     run_step([py, str(BENCH / "run.py"), "--out", str(HERE / "result.json"), *extra])
 
     # 2) non-degenerate fidelity / ordering audit ---------------------------
-    run_step([py, str(BENCH / "ordering_audit.py"), "--out", str(HERE / "ordering_audit.json"), *extra])
+    run_step(
+        [py, str(BENCH / "ordering_audit.py"), "--out", str(HERE / "ordering_audit.json"), *extra]
+    )
 
     # 3) refresh the canonical artefacts -------------------------------------
     shutil.copy2(HERE / "result.json", BENCH / "result.json")
@@ -241,8 +246,18 @@ def main() -> int:
     # the self-check output is itself listed among the run artefacts, so create
     # the file first (the checker overwrites it with the real verdict).
     (HERE / "gate_selfcheck.json").write_text(json.dumps({"status": "pending"}, indent=2) + "\n")
-    run_step([py, str(HERE / "gate_selfcheck.py"), "--evidence", str(HERE / "evidence.json"),
-              "--repo", str(REPO), "--out", str(HERE / "gate_selfcheck.json")])
+    run_step(
+        [
+            py,
+            str(HERE / "gate_selfcheck.py"),
+            "--evidence",
+            str(HERE / "evidence.json"),
+            "--repo",
+            str(REPO),
+            "--out",
+            str(HERE / "gate_selfcheck.json"),
+        ]
+    )
 
     log("[done] all artefacts written")
     if _log_fh is not None:

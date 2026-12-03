@@ -106,9 +106,7 @@ def main() -> int:
             "tg_uy_peak_got": float(uy.abs().max()),
             "nu_ref": NU,
             "nu_got": nu_inv,
-            "tg_ux_lu2_got": float(
-                ((ux - ux_ref) ** 2).sum() ** 0.5 / ((ux_ref**2).sum() ** 0.5)
-            ),
+            "tg_ux_lu2_got": float(((ux - ux_ref) ** 2).sum() ** 0.5 / ((ux_ref**2).sum() ** 0.5)),
             "mass_drift_rel_got": abs(float(rho.sum()) - float(rho0.sum())) / float(rho0.sum()),
             "ab_vs_fused_ux_max_abs": float((ux - ux_ab).abs().max()),
             "ab_vs_fused_rho_max_abs": float((rho - rho_ab).abs().max()),

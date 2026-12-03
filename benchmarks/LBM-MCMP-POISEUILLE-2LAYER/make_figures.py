@@ -58,8 +58,7 @@ def main() -> None:
             prof = np.array(ana["profile"])
             ls = "--" if tag == "halfway" else ":"
             lw = 1.6 if (tag == "halfway" and rule == "component") else 1.0
-            ax.plot(y, prof, ls, lw=lw, alpha=0.85,
-                    label=f"analytic {tag}/{rule}")
+            ax.plot(y, prof, ls, lw=lw, alpha=0.85, label=f"analytic {tag}/{rule}")
     ax.axvline(half, color="k", lw=0.8, alpha=0.5, label=f"interface y={half}")
     ax.set_xlabel("lattice row y")
     ax.set_ylabel("u_mix (lattice units)")

@@ -1,0 +1,593 @@
+{
+  "source_commit": "2e04ce22d690da7fee1ca44ce3238f7805300ef1",
+  "source_prs": [
+    3177,
+    3187
+  ],
+  "work_source_commit": "49c443e830d81f91a50aff964f559012ff5e8a9f",
+  "original_work_git_tree": "2a8146daa7429cbfbbff993e84268aec40bc9c43",
+  "retired_root": "work",
+  "root_directories_before": 13,
+  "root_directories_after": 12,
+  "root_names_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "work",
+    "xval"
+  ],
+  "root_names_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "reference_scan": "Tracked paths outside work and the two original reports had no exact references to the old runner or report paths. The canonical pyproject discovers only src. The m29173 and m29412 published reports keep their existing paths and link to the relocated material.",
+  "compatibility": {
+    "work_replay": "The exact staging subtree and five mission helpers are preserved as historical files. The model-matrix integration script expects an isolated staging parent src, the probes expect cwd/src, the figure helper resolves docs beside the original work directory, and the platform/report helpers depend on the original machine paths or platform service. Inspect the pinned source revision for those original launch paths.",
+    "original_report_links": "Both previously root-level file paths are recoverable from the pinned source revision. The two relocated reports preserve original bytes, including historical paths and result claims. The preregistration referenced as docs/m23011/PREREG.json is not present in the source revision."
+  },
+  "entries": [
+    {
+      "old_path": "m23011_full_report.md",
+      "new_path": "docs/m23011/m23011_full_report.md",
+      "original_git_blob": "94f4411a3ebc05ac41b4999e3a727cbaae4ef74d",
+      "git_mode": "100644",
+      "size_bytes": 4852,
+      "original_sha256": "683f14eec89f34a8319fe72f2fa01ad1ec711840b8c775a7048ea9f5aa7a0de8"
+    },
+    {
+      "old_path": "m23011_report.md",
+      "new_path": "docs/m23011/m23011_report.md",
+      "original_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "git_mode": "100644",
+      "size_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old_path": "work/fill_report.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/fill_report.py",
+      "original_git_blob": "986467fbb55f1e7cd796a4a45ebee87f7f77535b",
+      "git_mode": "100644",
+      "size_bytes": 4127,
+      "original_sha256": "ad4ede7afaf2e30c3f380a8265f76dce3f51ad01ac32a25a6203513c00e46aea"
+    },
+    {
+      "old_path": "work/kb_probe.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/kb_probe.py",
+      "original_git_blob": "da141898cdcf37a4b43bbc887509493fddd24f9f",
+      "git_mode": "100644",
+      "size_bytes": 1028,
+      "original_sha256": "9c8bdcc9de6fcda9ed8ad5ceb9fe25852ed64c579f1328afc120deadfdc800ed"
+    },
+    {
+      "old_path": "work/kb_probe2.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/kb_probe2.py",
+      "original_git_blob": "11d90d142ac1df3bb6c7bf6976653df755f36f10",
+      "git_mode": "100644",
+      "size_bytes": 756,
+      "original_sha256": "f50c94e1dc2b4c6587eceaf25b29c8b293a76d9fa6c8d5f3214bb3b1f4afb38d"
+    },
+    {
+      "old_path": "work/make_report_figures.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/make_report_figures.py",
+      "original_git_blob": "79f528b6c04719af9a1fb6666fb4889ffbff766d",
+      "git_mode": "100644",
+      "size_bytes": 4648,
+      "original_sha256": "59a36c10a5cf79a870637998d21ad51ff5d56b3aabccc8d014fb24c9b68c0117"
+    },
+    {
+      "old_path": "work/make_verdict_sql.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/make_verdict_sql.py",
+      "original_git_blob": "6b0ab29662028677bd710ac55fbf028bfe3f4425",
+      "git_mode": "100644",
+      "size_bytes": 6343,
+      "original_sha256": "f4146e5a9e8074c16b433273fee96ce905a31bd641c54e9cb0204dea8708d3b9"
+    },
+    {
+      "old_path": "work/mm_stage/model_matrix_integration.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/model_matrix_integration.py",
+      "original_git_blob": "a5df18f98910af49a1e89319c0109383ffd47cb1",
+      "git_mode": "100644",
+      "size_bytes": 5278,
+      "original_sha256": "5a8bfbc8527b99ff04b33423e69ee13c4cfc415a72346f2878cbcdf072f106f8"
+    },
+    {
+      "old_path": "work/mm_stage/probe_cascaded.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/probe_cascaded.py",
+      "original_git_blob": "299982fde4367a5fad89e4384a91551d2ae49b8f",
+      "git_mode": "100644",
+      "size_bytes": 1853,
+      "original_sha256": "f1ec8070cbc8250c3aed8ca105f7e510b31745679e874382dd8b11b9b5828e51"
+    },
+    {
+      "old_path": "work/mm_stage/probe_numpy.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/probe_numpy.py",
+      "original_git_blob": "685e6787f8956f46247b9d186ec093035e62687f",
+      "git_mode": "100644",
+      "size_bytes": 997,
+      "original_sha256": "3987628e891a0ad13eb9bbd96c988293e5f5195ee12b8851e431ec3f62ccd5f9"
+    },
+    {
+      "old_path": "work/mm_stage/pyproject.toml",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/pyproject.toml",
+      "original_git_blob": "5c467e6687a866e8f745aec9c55ebf1260a1235a",
+      "git_mode": "100644",
+      "size_bytes": 5567,
+      "original_sha256": "6af8e21d6462327f3092c3d0ea0aee10850b69169f5a3204a22b7e2378d516f5"
+    },
+    {
+      "old_path": "work/mm_stage/src/lbm/__init__.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/lbm/__init__.py",
+      "original_git_blob": "bcca27732dc8276b58400d4d7f65fce9e674ddb5",
+      "git_mode": "100644",
+      "size_bytes": 70,
+      "original_sha256": "3d9c6f6fd540c9c510a0ddf00361c6d9ac40ba2706a25c623c0788b2600bd0c8"
+    },
+    {
+      "old_path": "work/mm_stage/src/lbm/boundary/__init__.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/lbm/boundary/__init__.py",
+      "original_git_blob": "c0815d63ea241dde8fb805bbd3b7aa191e25e188",
+      "git_mode": "100644",
+      "size_bytes": 379,
+      "original_sha256": "498f2fef764b767766545c4b285dcff7fdb7d421b3f8d72cd34e9a9a2a4a28bb"
+    },
+    {
+      "old_path": "work/mm_stage/src/lbm/boundary/spherical_force.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/lbm/boundary/spherical_force.py",
+      "original_git_blob": "37264ba1f81fe44a0df9d82e742f3a60fc57c55f",
+      "git_mode": "100644",
+      "size_bytes": 206,
+      "original_sha256": "1daa8c2837c7c7d0b1ec40178a7056d28e47b057637656df12a7fb466889153a"
+    },
+    {
+      "old_path": "work/mm_stage/src/lbm/collision/__init__.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/lbm/collision/__init__.py",
+      "original_git_blob": "15787e7736649da97f0131c09854d70e5be7fb16",
+      "git_mode": "100644",
+      "size_bytes": 446,
+      "original_sha256": "b5bcd1aabeb3b9a8aa1e8e3bf0b006bcad1805e077f15ccd56bb5b73eaa86c01"
+    },
+    {
+      "old_path": "work/mm_stage/src/lbm/collision/d3q27.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/lbm/collision/d3q27.py",
+      "original_git_blob": "e332dbce3ad8e995f8c50e06c521f85f39da3a8e",
+      "git_mode": "100644",
+      "size_bytes": 181,
+      "original_sha256": "f00637e9501bba46b90b3c43352ea1624392adb8e9f1220e24c216699d0f92d2"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/__init__.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/__init__.py",
+      "original_git_blob": "ab0f5b6507d58bc5ccc67417217b3ff5818443a4",
+      "git_mode": "100644",
+      "size_bytes": 130177,
+      "original_sha256": "a0cc5716f34a75f371800e6fa84a2c7a2509128663aaa4a24c44c7da4af070fd"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/_airfoil_benchmark_legacy.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/_airfoil_benchmark_legacy.py",
+      "original_git_blob": "3de5fd25669e3958d8ae2403e3835ea1ea98b483",
+      "git_mode": "100644",
+      "size_bytes": 10587,
+      "original_sha256": "fc2dcf1735877289a742cd7133a2c9b1d33e23de0f750c9d8081205ba83cde97"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/_subvoxel_cutcell.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/_subvoxel_cutcell.py",
+      "original_git_blob": "59d5acdb95d3fa1f07da28addcecb31cbfec25b0",
+      "git_mode": "100644",
+      "size_bytes": 27674,
+      "original_sha256": "c33c9cdd33c8daa0223468784c63f2983f52e347bfc48f56fd9b81c9120ce281"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/_version.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/_version.py",
+      "original_git_blob": "493f7415d73d5d2a0875222a1c7296000935cccc",
+      "git_mode": "100644",
+      "size_bytes": 22,
+      "original_sha256": "56b5e91c3bb77ab933c25fd65eba883419bdc5691cc94cb9dc840e8f4e3674eb"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/_voxel_kernels.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/_voxel_kernels.py",
+      "original_git_blob": "eccd48f11270e9d00db4d12062aaa66a1d615aff",
+      "git_mode": "100644",
+      "size_bytes": 23048,
+      "original_sha256": "178315c76bd6fed2e241f07baab3fcd64222a7b2934fb9c10ac00fdff739f0c8"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/aa_fused_push_pull.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/aa_fused_push_pull.py",
+      "original_git_blob": "f2c0924255a74d1db6adb328d1798e78d09a6a63",
+      "git_mode": "100644",
+      "size_bytes": 10023,
+      "original_sha256": "3fd6be00f62cfe14557fa77561e70318791025848583d001f9173d1306b33b21"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/aa_fused_push_pull_inplace.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/aa_fused_push_pull_inplace.py",
+      "original_git_blob": "a99bf16c80b75d77d31ca2ebef5d46990fcd3846",
+      "git_mode": "100644",
+      "size_bytes": 10025,
+      "original_sha256": "cb95b6d6c1a0b99758aad79ba4bb20f22c2742e0a1d7480fee1522a0e5827325"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/aa_fused_stream_collide.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/aa_fused_stream_collide.py",
+      "original_git_blob": "a1ed0a6c0106f36d03aa68fc81e13dbde35f30af",
+      "git_mode": "100644",
+      "size_bytes": 9932,
+      "original_sha256": "3bbff543eb0f0b5fe89b0c27d2720c926630865946b08c2983e1e9f57b36e6ca"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/aa_layout.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/aa_layout.py",
+      "original_git_blob": "33fdb5b2e45f78854f9fb1d490f4ddfb8b8bdd39",
+      "git_mode": "100644",
+      "size_bytes": 14436,
+      "original_sha256": "0a75ffd8f88f604c3369911ec44c9fa10760fcf3997202611559b18c14faa843"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/aa_pattern.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/aa_pattern.py",
+      "original_git_blob": "0479a199ec1b0defae62b2408237b908bb5747bf",
+      "git_mode": "100644",
+      "size_bytes": 15752,
+      "original_sha256": "ae82b0fffdf8168f5bfae746a5bc2f4e75307dcfd256a039b005413ef2f41dce"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/accuracy_recommendation.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/accuracy_recommendation.py",
+      "original_git_blob": "8f69c571f3795fe236b0ce704b9bafc60acb921a",
+      "git_mode": "100644",
+      "size_bytes": 11171,
+      "original_sha256": "7b225d8800484323a1f42cee5cf66c9e7898a2e48ed86f8e0ab9704d5e28bcc4"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/acoustic_beamforming.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/acoustic_beamforming.py",
+      "original_git_blob": "097a96c09d75b5670767f2b0b700fb89ebef7c7d",
+      "git_mode": "100644",
+      "size_bytes": 13195,
+      "original_sha256": "97b479be323c32833e999adf0a2bb8a318fcef72f177d6d7b18f21958d466694"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/acoustic_pulse_2d.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/acoustic_pulse_2d.py",
+      "original_git_blob": "30a6b739355305363537030821e3eb80e37f3b81",
+      "git_mode": "100644",
+      "size_bytes": 17780,
+      "original_sha256": "efb8c58560ac02a7ead9ee8d0fdd5681bbb5869fd72cd243475cdcdbd523e34a"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/acoustic_streaming.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/acoustic_streaming.py",
+      "original_git_blob": "52841ef4122045eeecef2290599b816681d7d175",
+      "git_mode": "100644",
+      "size_bytes": 16869,
+      "original_sha256": "cd858ff34c97fd29b9bfd838a82b7dfef46fd170eb1e627943866ddd884c3b46"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/acoustic_wave.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/acoustic_wave.py",
+      "original_git_blob": "ace49559599ccf4e52f7f9e5150f69da7b17f4ad",
+      "git_mode": "100644",
+      "size_bytes": 13956,
+      "original_sha256": "96c74a35168887d5c306c5744f5de9dcc729b0c3404a1ae84fb07fb1932ac25b"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/acoustics.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/acoustics.py",
+      "original_git_blob": "fb38f9fe0bd11fb2fb24708e5d32123f1c379b61",
+      "git_mode": "100644",
+      "size_bytes": 18659,
+      "original_sha256": "49e7f66b8c993e33f0578fa8c22fd5e8604c19d10614a31df36722515e3919e5"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/acoustics_capability_contract.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/acoustics_capability_contract.py",
+      "original_git_blob": "dab4591feee42c833f9cb3072f207dbbf3c02555",
+      "git_mode": "100644",
+      "size_bytes": 21733,
+      "original_sha256": "7718aef7363561fca43704b3972614ed3a609cb991ae92b135b7fda27f813dc7"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/acoustics_porous_absorber.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/acoustics_porous_absorber.py",
+      "original_git_blob": "ea1b2b717f924430a3df629c2522231e858a3d9c",
+      "git_mode": "100644",
+      "size_bytes": 32015,
+      "original_sha256": "d60bf085161604de5ca6efeada74252a8ce58e2d423e5606baf1d627c29009d1"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/acoustics_rotating.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/acoustics_rotating.py",
+      "original_git_blob": "41477eee7ef4bb9babb64141bc06600c567c5716",
+      "git_mode": "100644",
+      "size_bytes": 24695,
+      "original_sha256": "dfe3b437ef7c37df5fa3b34a2723124c88a46e0ad06cf4ba1d06a11accb6816f"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/acoustics_validation.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/acoustics_validation.py",
+      "original_git_blob": "6ea89b8fe8b91718b9ad4dce88c2b97b32eb7924",
+      "git_mode": "100644",
+      "size_bytes": 13629,
+      "original_sha256": "e4b2e633fbdb7f4aa5527d4c33d3b2c9a91d5761cbc4e4b99c5a93349624e571"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/actuator_disk.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/actuator_disk.py",
+      "original_git_blob": "43c6e3cba78470488c2ab885dcc1242c6334112b",
+      "git_mode": "100644",
+      "size_bytes": 15886,
+      "original_sha256": "5be07c11d6a721ac467a22af43c434ed9bdcd3e64bcbd83601124048b94f7103"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/actuator_disk_selfpropulsion.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/actuator_disk_selfpropulsion.py",
+      "original_git_blob": "6a2156ae314d01494e7627dcb3e1418773516d62",
+      "git_mode": "100644",
+      "size_bytes": 43516,
+      "original_sha256": "318475f7a33ba2e2598c3c0aa9e7780f475e557ec91e26005d6a87cd439e57ee"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/actuator_line.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/actuator_line.py",
+      "original_git_blob": "43e05bf6b1d22efb5cae7c2019b8d43da00b95a3",
+      "git_mode": "100644",
+      "size_bytes": 47436,
+      "original_sha256": "a2b0deffe07d5308c8d84aa237382500d8b54aefc505f0959d5fcd6fe1db6f06"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/adaptive_prism.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/adaptive_prism.py",
+      "original_git_blob": "08db149113be5084539753d54f2ba96f7176cbbf",
+      "git_mode": "100644",
+      "size_bytes": 6384,
+      "original_sha256": "dcfd543ab578ae92f57ea8c6850048db0baf74592d3c66972fb8bee27d7fe86b"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/adaptive_refinement.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/adaptive_refinement.py",
+      "original_git_blob": "f8f8b678754200c075feca172406fe5c03c8e69a",
+      "git_mode": "100644",
+      "size_bytes": 50730,
+      "original_sha256": "6fc0d8dd1e4a9581bc6a31b87592bfde3e9ed2a6d74b3d6a425d746cbe4e76f7"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/adjoint.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/adjoint.py",
+      "original_git_blob": "60f3b4b68d81693adf363880d246f064e05d0233",
+      "git_mode": "100644",
+      "size_bytes": 14340,
+      "original_sha256": "7bee2474e74b8f2222bcf6756ce7b3a9f99e6be1cfa650d8380735542edf242b"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/adjoint_ootc/__init__.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/adjoint_ootc/__init__.py",
+      "original_git_blob": "4b2f4c5cffc0760c665e40aa4b83635d16f0ddc5",
+      "git_mode": "100644",
+      "size_bytes": 1663,
+      "original_sha256": "c18d728e6cefeebff7d01647b552bffc06224289b90bd2e991bf6dd4da36f756"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/adjoint_ootc/bptt.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/adjoint_ootc/bptt.py",
+      "original_git_blob": "d61093748038ff49efd5a3b51301ec01750df0f0",
+      "git_mode": "100644",
+      "size_bytes": 6483,
+      "original_sha256": "2d21271434d199dd7b94876e24fe0e26f9fc6028958f8ca0aa7f2c6091cc28f0"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/adjoint_ootc/inversion.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/adjoint_ootc/inversion.py",
+      "original_git_blob": "ab569eac5bda99c090a32a53f814004ed4f782f8",
+      "git_mode": "100644",
+      "size_bytes": 9305,
+      "original_sha256": "a64eaf47be49bf8f5b4e5219dd586e589bbce33c3080f26484ad76957204451b"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/adjoint_ootc/lbm2d.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/adjoint_ootc/lbm2d.py",
+      "original_git_blob": "8a041649abbd6988d6c832eeaeaa563d72c134db",
+      "git_mode": "100644",
+      "size_bytes": 3205,
+      "original_sha256": "2c755adb4d565792fa48de0afebb674889e6d759acacf93d0c7dc3ec1e4693f9"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/adjoint_ootc/ootc.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/adjoint_ootc/ootc.py",
+      "original_git_blob": "e405c09cfad455f044579b183b3401ea1173f892",
+      "git_mode": "100644",
+      "size_bytes": 5273,
+      "original_sha256": "49f84019aeff64c3024a570ea0c6b29299535efa1e65729432f28a41b12e7ffe"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/advanced_collision.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/advanced_collision.py",
+      "original_git_blob": "bcef86a61e7cc6df91d8f40fabff25f8120961ad",
+      "git_mode": "100644",
+      "size_bytes": 9914,
+      "original_sha256": "3de9ac1d0303026148a02582301e4dce4ec3014eaba7dfe7b541a2b8676b8966"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/advanced_collision_contract.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/advanced_collision_contract.py",
+      "original_git_blob": "63ae87148a40ff044a54aa7b550a81b0d6124f3e",
+      "git_mode": "100644",
+      "size_bytes": 10628,
+      "original_sha256": "fa7b87ced57f31fdf95fe9fdf578c22f5648b68d94d5972fa8774480eddbf63a"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/advanced_collision_d3q19.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/advanced_collision_d3q19.py",
+      "original_git_blob": "430797cfeb2976d57497e140783bc9c75eea4e30",
+      "git_mode": "100644",
+      "size_bytes": 1116,
+      "original_sha256": "62bc94ccacb5a11138b57c724053abb7476c4cbeed9bc07940704bbc2a457cf1"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/aero_reference.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/aero_reference.py",
+      "original_git_blob": "6e14143895b00a8cb782c7ce35934e325cb11f7d",
+      "git_mode": "100644",
+      "size_bytes": 21360,
+      "original_sha256": "4f6de6ac9acec0fcdd1284de22bf983614ac1ca1fa4993cd55daa50b19d02ff4"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/ai/__init__.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/ai/__init__.py",
+      "original_git_blob": "3589cede0ebc3dc5b8e9f40de42ddb4deae6162b",
+      "git_mode": "100644",
+      "size_bytes": 9045,
+      "original_sha256": "39d1d2ac3226c4297b0153a943634b180a72e2cf964c95c66d1e21b95c252a1d"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/ai/active_learning.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/ai/active_learning.py",
+      "original_git_blob": "d7bcef32e0cc6c1113a0a3c0202bf24abaf56205",
+      "git_mode": "100644",
+      "size_bytes": 82601,
+      "original_sha256": "d0e0d3f3f4c4a47faa9e5219c5fb98f52d4febe416a6c4d96e87185bff13fe7d"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/ai/active_learning_grad.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/ai/active_learning_grad.py",
+      "original_git_blob": "0dd2c8574e9a9c9aa5509c224eab30a5a0e8b3bb",
+      "git_mode": "100644",
+      "size_bytes": 34963,
+      "original_sha256": "36e079fbf61b91ef3727c479dd2d2311b07dd00560019dae4b086773c8a83563"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/ai/ai_les_platform_pipeline.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/ai/ai_les_platform_pipeline.py",
+      "original_git_blob": "231805062cfb3c5d7e3cdb4887693a4fc585242d",
+      "git_mode": "100644",
+      "size_bytes": 6355,
+      "original_sha256": "666fad07b9d8bcbec9523946ca5f72572107233ec4e21f177b92ca1419af92fa"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/ai/anchor_selection.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/ai/anchor_selection.py",
+      "original_git_blob": "30f14749ce66eae08d674feecc7df3c8dfe92ee8",
+      "git_mode": "100644",
+      "size_bytes": 8865,
+      "original_sha256": "a5612b020530863ef714a355688af69dd26de417ebc1ed6f9f1420bdda8c982b"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/ai/ckpt_bundle.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/ai/ckpt_bundle.py",
+      "original_git_blob": "985e080e8ce6ce3b6d687d5db8e6688a64ca8164",
+      "git_mode": "100644",
+      "size_bytes": 45594,
+      "original_sha256": "cca8bd5c5b3e2eb15c094d27a1061d6abe727f4fedd514cb7b05e88e25a2153c"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/ai/cylinder_multimodal_data.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/ai/cylinder_multimodal_data.py",
+      "original_git_blob": "9a450c34e5bdae517f3fc98c623b7c8759062bf1",
+      "git_mode": "100644",
+      "size_bytes": 43638,
+      "original_sha256": "513941bb8d0631bf8257a4ad040cd4c353770e407a3c61601a6606f0af0fe23c"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/ai/cylinder_multimodal_model.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/ai/cylinder_multimodal_model.py",
+      "original_git_blob": "b14fae620463ca3777370d98c65d6a795e633df2",
+      "git_mode": "100644",
+      "size_bytes": 70240,
+      "original_sha256": "5987db1e3ddeb4e7a18d1048380b434f400f6b6c156e1d883048ddbaa976892a"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/ai/database.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/ai/database.py",
+      "original_git_blob": "94f10082c4916592bb49564783d480d5d39e3c6c",
+      "git_mode": "100644",
+      "size_bytes": 8030,
+      "original_sha256": "6dc3a026e78a32c47e67d374ded53b140d61caebf8e3a2df29a543315a554cd5"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/ai/dataset.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/ai/dataset.py",
+      "original_git_blob": "bdf53ac7dacffe7503a61d3e590e38560d289597",
+      "git_mode": "100644",
+      "size_bytes": 8148,
+      "original_sha256": "62c4c077be131674bf328f66f2ac92ad272fbc3ed7162b6e3a4fcdc02501eb22"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/ai/drag_cond.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/ai/drag_cond.py",
+      "original_git_blob": "591ba4f5062773b83e04d7e3153d21b540f8cffa",
+      "git_mode": "100644",
+      "size_bytes": 27322,
+      "original_sha256": "5b0d6300cdfd48d232ad4df8357c22c1a3daf349611352791fc87e82a013ee9b"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/ai/drag_surrogate.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/ai/drag_surrogate.py",
+      "original_git_blob": "84dfcf7ad4e2502c4d030c0e9ed368149480e192",
+      "git_mode": "100644",
+      "size_bytes": 28630,
+      "original_sha256": "275f2ee4d8748dbd24a73d8dba5704700899ef31ab08b90e85c232af986ca55e"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/ai/field_borrow.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/ai/field_borrow.py",
+      "original_git_blob": "64e3e294dc15fd8a759008ad5c937c4d3c61bd19",
+      "git_mode": "100644",
+      "size_bytes": 12502,
+      "original_sha256": "eaf6f13f74053df6858704085101e903a464bb709fa1e1dee64d760483841d45"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/ai/field_provider.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/ai/field_provider.py",
+      "original_git_blob": "9e4a3ba29e5a7d8d00c698eb03a4d2479943d3be",
+      "git_mode": "100644",
+      "size_bytes": 28461,
+      "original_sha256": "1837105ef37c0afeda37f92e50559394123370dcbfc51890cd86e4856c2b78d7"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/ai/flow_field_loop.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/ai/flow_field_loop.py",
+      "original_git_blob": "39f94946f517321817c4ee6237a03104fb7e6a34",
+      "git_mode": "100644",
+      "size_bytes": 42424,
+      "original_sha256": "2500eb0e1281ba4201521f470ec008e91234b4f6372d43a0f261c6b11a7f8f1a"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/ai/flow_transformer_platform_pipeline.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/ai/flow_transformer_platform_pipeline.py",
+      "original_git_blob": "2ebc855d70c9a36868718293647861aa6bb613a0",
+      "git_mode": "100644",
+      "size_bytes": 7056,
+      "original_sha256": "d5ff85f4b928ca132f9fcd9bf8d396660fa4bc5c296d7211655ee8b7b665a1f8"
+    },
+    {
+      "old_path": "work/mm_stage/src/tensorlbm/ai/fno.py",
+      "new_path": "development/archived/mission_workspaces/m29173/work/mm_stage/src/tensorlbm/ai/fno.py",
+      "original_git_blob": "39956d7db4f7221d22b772461cf33a2bad31a087",
+      "git_mode": "100644",
+      "size_bytes": 9594,
+      "original_sha256": "5e34f0df0d6269684803510a4015f96cd0dc6dbca672143b09ef9a99fff304e8"
+    }
+  ],
+  "scientific_scope": "Archive-only migration and directory guard. No scientific reproduction was run."
+}

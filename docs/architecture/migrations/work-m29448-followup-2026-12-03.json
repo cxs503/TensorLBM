@@ -1,0 +1,61 @@
+{
+  "source_commit": "c080c0bb9329fecb24a57359bc47d39d4567ec4a",
+  "source_pr": 3211,
+  "main_roots": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "work",
+    "xval"
+  ],
+  "candidate_roots": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "published_report": "docs/m29448/REPORT.md",
+  "entries": [
+    {
+      "old_path": "work/gen_figs_m29448.py",
+      "new_path": "development/audit/m29448/gen_figs_m29448.py",
+      "original_git_blob": "ba52ae3623ae8aa805862aa9aab6911c10bc382b",
+      "original_sha256": "9b531313f78aa094736feeab7a0c132d159f853e61377e3b4f9a8fc304381bd7",
+      "new_sha256": "f4f70779561556d6648c6ac44fa1d2ee227a337dfe2555a46caa8831c6bb42bf",
+      "size_bytes": 4578
+    },
+    {
+      "old_path": "work/gen_report_m29448.py",
+      "new_path": "development/audit/m29448/gen_report_m29448.py",
+      "original_git_blob": "4eba5e05e2a597230ae0efab3ac63b18d3eae5b1",
+      "original_sha256": "f7ff886b4434c9148395872a44449da75615fb4dd191091e739948478dcb551e",
+      "new_sha256": "f7ff886b4434c9148395872a44449da75615fb4dd191091e739948478dcb551e",
+      "size_bytes": 6315
+    },
+    {
+      "old_path": "work/post_report_m29448.py",
+      "new_path": "development/audit/m29448/post_report_m29448.py",
+      "original_git_blob": "98ec5d37574995f881dc39c910e2e98c9d461b86",
+      "original_sha256": "70fd4b60d968c5eefd957287ef58dbd4242de3a1632e5ca33c8f9f3cb2ec04ac",
+      "new_sha256": "70fd4b60d968c5eefd957287ef58dbd4242de3a1632e5ca33c8f9f3cb2ec04ac",
+      "size_bytes": 2066
+    }
+  ],
+  "compatibility": "The figure script's parent traversal reaches the same repo root. The other scripts retain their repo-root working directory requirement. Figures and report generation require artifacts/adjoint_ootc_acceptance/results.json and inversion_convergence.json, neither tracked at the source commit. The publishing script also requires its original external service and credentials. No report generation, publication, or fresh scientific acceptance was performed."
+}

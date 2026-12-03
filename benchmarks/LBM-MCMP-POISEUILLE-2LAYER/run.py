@@ -49,15 +49,34 @@ from benchmarks.verified.mcmp_stratified_poiseuille.run_sweep import run_case  #
 torch.set_grad_enabled(False)
 
 CASE = dict(
-    ny=33, nx=4, half=16, tau_lower=1.0, tau_upper=0.75,
-    G_x=5e-5, steps=30000, G_12=-2.5, u_eq="viscous",
-    force_scheme="guo", rho_heavy=0.7, rho_light=0.3,
-    interface_width=3.0, mode="two_phase", wall_mode="dry", sc_form="standard",
+    ny=33,
+    nx=4,
+    half=16,
+    tau_lower=1.0,
+    tau_upper=0.75,
+    G_x=5e-5,
+    steps=30000,
+    G_12=-2.5,
+    u_eq="viscous",
+    force_scheme="guo",
+    rho_heavy=0.7,
+    rho_light=0.3,
+    interface_width=3.0,
+    mode="two_phase",
+    wall_mode="dry",
+    sc_form="standard",
 )
 
 
-def reference_matrix(ny: int, half: int, G_x: float, tau_lower: float,
-                     tau_upper: float, rho_heavy: float, rho_light: float) -> dict:
+def reference_matrix(
+    ny: int,
+    half: int,
+    G_x: float,
+    tau_lower: float,
+    tau_upper: float,
+    rho_heavy: float,
+    rho_light: float,
+) -> dict:
     """All (wall convention x viscosity rule) closed-form references.
 
     Each convention carries its own interface position ``h`` (the half-way
@@ -67,12 +86,16 @@ def reference_matrix(ny: int, half: int, G_x: float, tau_lower: float,
     out = {}
     for wall_tag, conv in wall_conventions(ny).items():
         for rule in ("component", "mixture"):
-            nu_lo, nu_up = layer_viscosities(
-                tau_lower, tau_upper, rho_heavy, rho_light, rule)
+            nu_lo, nu_up = layer_viscosities(tau_lower, tau_upper, rho_heavy, rho_light, rule)
             ana = layered_poiseuille(ny, conv["h"], G_x, nu_lo, nu_up, H=conv["H"])
             out[f"{wall_tag}/{rule}"] = dict(
-                H=conv["H"], h=conv["h"], nu_lower=nu_lo, nu_upper=nu_up,
-                Q_total=ana["Q_total"], Q_lower=ana["Q_lower"], Q_upper=ana["Q_upper"],
+                H=conv["H"],
+                h=conv["h"],
+                nu_lower=nu_lo,
+                nu_upper=nu_up,
+                Q_total=ana["Q_total"],
+                Q_lower=ana["Q_lower"],
+                Q_upper=ana["Q_upper"],
                 u_interface=ana["u_interface"],
             )
     return out
@@ -90,9 +113,13 @@ def main(argv=None) -> int:
         return 3
 
     refs = reference_matrix(
-        rec["config"]["ny"], rec["config"]["half"], rec["config"]["G_x"],
-        rec["config"]["tau_lower"], rec["config"]["tau_upper"],
-        rec["config"]["rho_heavy"], rec["config"]["rho_light"],
+        rec["config"]["ny"],
+        rec["config"]["half"],
+        rec["config"]["G_x"],
+        rec["config"]["tau_lower"],
+        rec["config"]["tau_upper"],
+        rec["config"]["rho_heavy"],
+        rec["config"]["rho_light"],
     )
 
     Q_mix = rec["Q_mix"]
@@ -111,11 +138,16 @@ def main(argv=None) -> int:
         anchor="BENCH-LBM-MCMP-POISEUILLE-2LAYER",
         case=CASE,
         run=dict(
-            finite=rec["finite"], steady=rec["steady"],
+            finite=rec["finite"],
+            steady=rec["steady"],
             steps_total=rec["steps_total"],
-            Q_mix=Q_mix, Q1=rec["Q1"], Q2=rec["Q2"],
-            u_max_mix=rec["u_max_mix"], spurious_mix=rec["spurious_mix"],
-            phi_contrast=rec["phi_contrast"], stratified=rec["stratified"],
+            Q_mix=Q_mix,
+            Q1=rec["Q1"],
+            Q2=rec["Q2"],
+            u_max_mix=rec["u_max_mix"],
+            spurious_mix=rec["spurious_mix"],
+            phi_contrast=rec["phi_contrast"],
+            stratified=rec["stratified"],
             interface_crossing=rec["interface_crossing"],
             trace_velocity_max=rec["trace_velocity_max"],
             u_profile_mix=rec["u_profile_mix"],
@@ -129,13 +161,17 @@ def main(argv=None) -> int:
         json.dump(record, fh, indent=1)
 
     print("\n" + "=" * 70)
-    print(f"finite={rec['finite']}  steady={rec['steady']}  "
-          f"stratified={rec['stratified']}  phi_contrast={rec['phi_contrast']:.3f}")
+    print(
+        f"finite={rec['finite']}  steady={rec['steady']}  "
+        f"stratified={rec['stratified']}  phi_contrast={rec['phi_contrast']:.3f}"
+    )
     print(f"Q_mix (sim) = {Q_mix:.6f}")
     for tag, c in comp.items():
-        print(f"  vs {tag:22s}  Q_ref={c['Q_total_ref']:.6f}  "
-              f"err_Q={c['err_Q_mix']*100:+.2f}%  "
-              f"u_ifc_ref={c['u_interface_ref']:.6f}  err_u={c['err_u_interface']*100:+.2f}%")
+        print(
+            f"  vs {tag:22s}  Q_ref={c['Q_total_ref']:.6f}  "
+            f"err_Q={c['err_Q_mix'] * 100:+.2f}%  "
+            f"u_ifc_ref={c['u_interface_ref']:.6f}  err_u={c['err_u_interface'] * 100:+.2f}%"
+        )
     print("=" * 70)
     return 0
 

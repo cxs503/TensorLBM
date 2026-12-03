@@ -19,7 +19,7 @@ tol_policy=``<5%``（owner 算例池令）。
   ``|b| R_max / |a| <= 5%``、flat interface ``flatness <= 5%``、以及库内 guardrail
   （未收敛 / 周期映像 / 各向异性 / 负 sigma）。
 
-所有数字由本文件写入 ``artifacts/summary.json``，报告 markdown 与图由
+所有数字由本文件写入 ``artifacts/summary-m29451-v2.json``，报告 markdown 与图由
 ``make_report.py`` 从该 json 程序化渲染（零手抄）。
 
 用法::
@@ -141,7 +141,7 @@ def run_verification() -> dict[str, Any]:
     t0 = time.time()
     out_dir = HERE / "artifacts"
     out_dir.mkdir(parents=True, exist_ok=True)
-    
+
     results = {
         "protocol": PROTOCOL,
         "per_level": [],
@@ -152,21 +152,21 @@ def run_verification() -> dict[str, Any]:
         "verdict": {},
         "elapsed_s": 0.0,
     }
-    
+
     for G in PROTOCOL["G_levels"]:
         # Route B: flat interface surface tension
         _quiet()
         flat_cfg = SCMCPressureConfig(
-            ny=PROTOCOL["flat"]["ny"], 
-            nx=PROTOCOL["flat"]["nx"], 
-            n_steps=PROTOCOL["flat"]["steps"], 
-            G12=G, 
-            tau=PROTOCOL["tau"]
+            ny=PROTOCOL["flat"]["ny"],
+            nx=PROTOCOL["flat"]["nx"],
+            n_steps=PROTOCOL["flat"]["steps"],
+            G12=G,
+            tau=PROTOCOL["tau"],
         )
         f1_flat, f2_flat = simulate_flat_interface(flat_cfg, steep=False)
         flat_prof = flat_interface_pressure_profile(f1_flat, f2_flat, G, pairing="closed")
         sigma_flat = surface_tension_flat(f1_flat, f2_flat, G, pairing="closed")
-        
+
         flat_result = {
             "G_12": G,
             "ny": PROTOCOL["flat"]["ny"],
@@ -187,31 +187,39 @@ def run_verification() -> dict[str, Any]:
             "elapsed_s": 0.0,  # Will be updated later
         }
         results["routeB_status"].append(flat_result)
-        
+
         # Route A: Laplace law sweep
         laplace_cfg = SCMCPressureConfig(
-            ny=PROTOCOL["n_main"], 
-            nx=PROTOCOL["n_main"], 
-            n_steps=PROTOCOL["steps_droplet"], 
-            G12=G, 
-            tau=PROTOCOL["tau"]
+            ny=PROTOCOL["n_main"],
+            nx=PROTOCOL["n_main"],
+            n_steps=PROTOCOL["steps_droplet"],
+            G12=G,
+            tau=PROTOCOL["tau"],
         )
-        laplace_result = laplace_sweep(radii=tuple(PROTOCOL["radii"]), config=laplace_cfg, pairing="closed")
-        
+        laplace_result = laplace_sweep(
+            radii=tuple(PROTOCOL["radii"]), config=laplace_cfg, pairing="closed"
+        )
+
         # Calculate metrics
         sigma_laplace = laplace_result["sigma_mean"]
-        cross_route_rel_err = abs(sigma_laplace - sigma_flat) / sigma_flat if sigma_flat else float("nan")
-        
+        cross_route_rel_err = (
+            abs(sigma_laplace - sigma_flat) / sigma_flat if sigma_flat else float("nan")
+        )
+
         # Check Laplace law consistency
         sigma_per_radius = laplace_result["sigma_per_radius"]
         mean_sigma = sum(sigma_per_radius) / len(sigma_per_radius) if sigma_per_radius else 0.0
-        max_rel_err_law = (max(sigma_per_radius) - min(sigma_per_radius)) / abs(mean_sigma) if mean_sigma else float("nan")
-        
+        max_rel_err_law = (
+            (max(sigma_per_radius) - min(sigma_per_radius)) / abs(mean_sigma)
+            if mean_sigma
+            else float("nan")
+        )
+
         # R^2 from fit
         inv_r = [1.0 / float(row["r"]) for row in laplace_result["per_radius"]]
         dp = [float(row["delta_p"]) for row in laplace_result["per_radius"]]
         fit_result = _fit_through_origin(inv_r, dp)
-        
+
         level_result = {
             "G_12": G,
             "sigma_laplace": sigma_laplace,
@@ -223,14 +231,15 @@ def run_verification() -> dict[str, Any]:
             "tol_family_pass": cross_route_rel_err < TOL and max_rel_err_law < TOL,
         }
         results["per_level"].append(level_result)
-    
+
     # Calculate overall verdict
     tol_family_pass = all(l["tol_family_pass"] for l in results["per_level"])
     guard_family_pass = all(
-        l["r2"] >= THRESHOLDS["r2_min"] and l["max_offset_fraction"] <= THRESHOLDS["max_offset_fraction"]
+        l["r2"] >= THRESHOLDS["r2_min"]
+        and l["max_offset_fraction"] <= THRESHOLDS["max_offset_fraction"]
         for l in results["per_level"]
     ) and all(fb["valid"] for fb in results["routeB_status"])
-    
+
     results["verdict"] = {
         "tol_family_pass": tol_family_pass,
         "guard_family_pass": guard_family_pass,
@@ -238,11 +247,11 @@ def run_verification() -> dict[str, Any]:
         "routeB_status": results["routeB_status"],
     }
     results["elapsed_s"] = round(time.time() - t0, 1)
-    
+
     # Write results
-    with (out_dir / "summary.json").open("w", encoding="utf-8") as fh:
+    with (out_dir / "summary-m29451-v2.json").open("w", encoding="utf-8") as fh:
         json.dump(results, fh, indent=2, sort_keys=True)
-    
+
     return results
 
 
@@ -251,11 +260,11 @@ def main():
     parser.add_argument("--quick", action="store_true", help="Quick run with fewer steps")
     parser.add_argument("--jobs", type=int, default=1, help="Number of parallel jobs")
     args = parser.parse_args()
-    
+
     global PROTOCOL
     if args.quick:
         PROTOCOL = QUICK
-    
+
     results = run_verification()
     print(json.dumps({k: v for k, v in results.items() if k != "protocol"}, indent=2))
 

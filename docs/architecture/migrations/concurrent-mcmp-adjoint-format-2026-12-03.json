@@ -1,0 +1,72 @@
+{
+  "main_revision": "31722910dc4f3ba01dabfddf7b6703150590b4b5",
+  "candidate_parent": "5d4f23e4a8781d86bc818f9c9736c5bdf20f9315",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "work",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "format_repairs": [
+    {
+      "path": "benchmarks/LBM-MCMP-POISEUILLE-2LAYER/make_audit_figure.py",
+      "old_git_blob": "3aaf4794d1c9e13855b325f44fb5a2bd4b482230",
+      "old_sha256": "fb9d6021d47ffcc57eab187e8cc472991eef240f7dccfaf9d173590cc730e9f1",
+      "new_sha256": "cf09b394b7d87937c18a082d4647cc8ded57a89560320e8c364c7c65baf14ed6"
+    },
+    {
+      "path": "benchmarks/LBM-MCMP-POISEUILLE-2LAYER/make_figures.py",
+      "old_git_blob": "ab54f0cbf43534ae5befda1f1a753e4ebce70d02",
+      "old_sha256": "8a215fbc5ce3e3fb7f4e3b4bed0ac995bb266096e2fb9d06bfde38ad58370fe1",
+      "new_sha256": "56a197374eac44f426edc0312bad6fb8caa9fd3511e11dccb773cabee571db3b"
+    },
+    {
+      "path": "benchmarks/LBM-MCMP-POISEUILLE-2LAYER/run.py",
+      "old_git_blob": "c6b9d9c67556a779a6006628dbf145159eb317f4",
+      "old_sha256": "e417669789dc443b66106640107e2bbe8e235e95774a3de28cd6f45ad3fff9ab",
+      "new_sha256": "5aac6043f135435b9177bee9e53abc84c70facb0d54529f4b094944faf73bacf"
+    },
+    {
+      "path": "benchmarks/adjoint_shape_opt_driver.py",
+      "old_git_blob": "cf2ebe6347089029dfcfaee505219226ddf46060",
+      "old_sha256": "263bfff4032ff86e1336878dfb0de5c1300aa3689357af65d221b749c9f2909e",
+      "new_sha256": "735270b366f0b03d14c3005408087f580f351826505d601718f3f154405ff4f9"
+    },
+    {
+      "path": "benchmarks/adjoint_verdict_fixed_point.py",
+      "old_git_blob": "cec6c3289e3af487fd14bf93a530e7a0ccfc4ea3",
+      "old_sha256": "e0bbd6fafa323dcf7e208c0dd766ef4c4aea3350648f273af742ac9f0859c31b",
+      "new_sha256": "b6b1817cee6a0839d5cc7132aea1cb2691a891255fe58a9a88262971daf94ae2"
+    },
+    {
+      "path": "tests/test_adjoint_shape_opt_driver.py",
+      "old_git_blob": "5b6858e18fa148dfd6ec1ab222d67a6940f1fff0",
+      "old_sha256": "2ee63ea84c5ccc8a18f8b2a48bb86d426c757c10d0912b62593181022e840934",
+      "new_sha256": "08a3ddd3c7feb8d0d164365bb084e1f4a9cd6c9f27edfdad554c476bb50166d7"
+    }
+  ],
+  "compatibility": "Public paths, Python ASTs, numeric thresholds and original Git blobs are preserved. No scientific acceptance was evaluated by this formatting repair."
+}

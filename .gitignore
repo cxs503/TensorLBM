@@ -44,6 +44,7 @@ outputs/
 
 # Legacy run and CI outputs. New simulation output belongs under outputs/.
 /artifacts/
+/xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/artifacts/
 
 # One-off octree debug diagnostics (methods captured in tensorlbm-development skill)
 scripts/diag_*.py
@@ -135,3 +136,6 @@ benchmarks/*/shard_*.log
 
 # Local scratch; tracked historical copies live under development/archived.
 /_scratch/
+
+# Generated MCMP v2 results. The delivered record is in the case evidence tree.
+/benchmarks/case_pool/mcmp_laplace/artifacts/summary-m29451-v2.json

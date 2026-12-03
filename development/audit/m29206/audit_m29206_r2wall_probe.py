@@ -11,10 +11,10 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 from tensorlbm.phasefield.soy_two_phase import SOYConfig, SOYTwoPhase  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "runs" / "audit_m29206_r2wall_probe"
 OUT.mkdir(parents=True, exist_ok=True)
 

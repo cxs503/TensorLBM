@@ -222,9 +222,7 @@ def audit_grid(n: int, steps: int) -> dict:
     # --- arm ordering: upstream ordering C S vs textbook ordering S C --------
     ab = run_ab(f_neq, TAU, steps)
     ord_state_rel = rel_l2(fu, ab)
-    ord_macro_rel = rel_l2(
-        torch.stack(macroscopic(fu)), torch.stack(macroscopic(ab))
-    )
+    ord_macro_rel = rel_l2(torch.stack(macroscopic(fu)), torch.stack(macroscopic(ab)))
     # degenerate counterpart: same comparison from the equilibrium state
     ab_eq = run_ab(f_eq, TAU, steps)
     ord_eq_state_rel = rel_l2(fu_eq, ab_eq)
@@ -245,9 +243,7 @@ def audit_grid(n: int, steps: int) -> dict:
     fid_rough = float(np.abs(fu_rough.numpy() - oss_rough).max())
     ab_rough = run_ab(f_rough, TAU, steps)
     ord_rough_state = rel_l2(fu_rough, ab_rough)
-    ord_rough_macro = rel_l2(
-        torch.stack(macroscopic(fu_rough)), torch.stack(macroscopic(ab_rough))
-    )
+    ord_rough_macro = rel_l2(torch.stack(macroscopic(fu_rough)), torch.stack(macroscopic(ab_rough)))
     # worst case of the ordering difference: a *single* step from the rough
     # field.  This is the construction of the KB card
     # ``cap:TensorLBM:m18111_XVAL-LBM-FUSED-KERNEL-TYPE-SELECTOR`` ("C o S !=
@@ -331,14 +327,30 @@ def make_figure(rows: list[dict], figdir: pathlib.Path) -> str | None:
     figdir.mkdir(parents=True, exist_ok=True)
     n = [r["grid"] for r in rows]
     fig, ax = plt.subplots(figsize=(6.4, 4.2))
-    ax.loglog(n, [max(r["ordering_state_rel_l2_vs_textbook_ab"], 1e-18) for r in rows],
-              "o-", label=r"state rel. $L_2$: fused ($CS$) vs textbook AB ($SC$)")
-    ax.loglog(n, [max(r["ordering_macro_rel_l2_vs_textbook_ab"], 1e-18) for r in rows],
-              "s-", label=r"macro rel. $L_2$ ($\rho, u_x, u_y$): fused vs textbook AB")
-    ax.loglog(n, [max(r["fidelity_max_abs_vs_upstream_port"], 1e-18) for r in rows],
-              "^-", label=r"max abs diff vs upstream NumPy port (fidelity)")
-    ax.loglog(n, [max(r["rough_field_ordering_state_rel_l2"], 1e-18) for r in rows],
-              "d-", label=r"rough (white-noise) IC: state rel. $L_2$, fused vs AB")
+    ax.loglog(
+        n,
+        [max(r["ordering_state_rel_l2_vs_textbook_ab"], 1e-18) for r in rows],
+        "o-",
+        label=r"state rel. $L_2$: fused ($CS$) vs textbook AB ($SC$)",
+    )
+    ax.loglog(
+        n,
+        [max(r["ordering_macro_rel_l2_vs_textbook_ab"], 1e-18) for r in rows],
+        "s-",
+        label=r"macro rel. $L_2$ ($\rho, u_x, u_y$): fused vs textbook AB",
+    )
+    ax.loglog(
+        n,
+        [max(r["fidelity_max_abs_vs_upstream_port"], 1e-18) for r in rows],
+        "^-",
+        label=r"max abs diff vs upstream NumPy port (fidelity)",
+    )
+    ax.loglog(
+        n,
+        [max(r["rough_field_ordering_state_rel_l2"], 1e-18) for r in rows],
+        "d-",
+        label=r"rough (white-noise) IC: state rel. $L_2$, fused vs AB",
+    )
     ax.set_xlabel("grid $n$ (steps $\\propto n^2$, fixed physical time)")
     ax.set_ylabel("difference")
     ax.set_title("m29563: non-degenerate fidelity + operator-ordering audit")
@@ -376,9 +388,12 @@ def main() -> int:
         )
 
     orders = [
-        _order(rows[i]["ordering_state_rel_l2_vs_textbook_ab"],
-               rows[i + 1]["ordering_state_rel_l2_vs_textbook_ab"],
-               rows[i]["grid"], rows[i + 1]["grid"])
+        _order(
+            rows[i]["ordering_state_rel_l2_vs_textbook_ab"],
+            rows[i + 1]["ordering_state_rel_l2_vs_textbook_ab"],
+            rows[i]["grid"],
+            rows[i + 1]["grid"],
+        )
         for i in range(len(rows) - 1)
     ]
     ctrl = controls(rows[0]["grid"], rows[0]["steps"])
@@ -395,14 +410,18 @@ def main() -> int:
         ),
         "reference": {
             "upstream": "lbm-principles-practice/code chapter13/gpu/LBM.cu "
-                        "gpu_stream_collide_save (MIT, Krueger et al.)",
+            "gpu_stream_collide_save (MIT, Krueger et al.)",
             "upstream_transliteration": "benchmarks/verified/fused_push_pull_aa_pattern/"
-                                        "evidence/m17839/oss_port.py",
+            "evidence/m17839/oss_port.py",
             "analytic": "closed-form Taylor-Green decay (run.py physics arm)",
         },
         "parameters": {
-            "nu": NU, "tau": TAU, "u_max": U_MAX, "dtype": "float64",
-            "boundary": "periodic", "perturbation_amplitude": 1.0e-3,
+            "nu": NU,
+            "tau": TAU,
+            "u_max": U_MAX,
+            "dtype": "float64",
+            "boundary": "periodic",
+            "perturbation_amplitude": 1.0e-3,
             "ladder": [{"grid": n, "steps": s} for n, s in ladder],
             "fidelity_atol": FIDELITY_ATOL,
             "ordering_min_rel": ORDERING_MIN_REL,
@@ -416,12 +435,15 @@ def main() -> int:
     out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print(f"[audit] wrote {out}")
 
-    ok = all(r["pass_fidelity"] for r in rows) and all(
-        r["pass_ordering_visible"] for r in rows
-    ) and all(r["pass_degeneracy_broken"] for r in rows) and all(
-        r["pass_rough_fidelity"] for r in rows
+    ok = (
+        all(r["pass_fidelity"] for r in rows)
+        and all(r["pass_ordering_visible"] for r in rows)
+        and all(r["pass_degeneracy_broken"] for r in rows)
+        and all(r["pass_rough_fidelity"] for r in rows)
     )
-    ok = ok and all(c["exceeds_fidelity_tolerance"] for c in ctrl if c["name"] != "reference_fidelity")
+    ok = ok and all(
+        c["exceeds_fidelity_tolerance"] for c in ctrl if c["name"] != "reference_fidelity"
+    )
     print(f"[audit] VERDICT {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1
 

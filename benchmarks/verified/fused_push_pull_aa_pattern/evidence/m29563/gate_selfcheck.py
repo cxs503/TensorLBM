@@ -46,8 +46,15 @@ SCHEME: dict[int, list[str]] = {
     2: ["impl_files", "entry", "run_artifacts"],
     3: ["impl_files", "entry", "run_artifacts", "integration_callers"],
     4: ["impl_files", "entry", "run_artifacts", "integration_callers", "benchmark", "repro_cmd"],
-    5: ["impl_files", "entry", "run_artifacts", "integration_callers", "benchmark",
-        "repro_cmd", "external_anchor"],
+    5: [
+        "impl_files",
+        "entry",
+        "run_artifacts",
+        "integration_callers",
+        "benchmark",
+        "repro_cmd",
+        "external_anchor",
+    ],
 }
 
 
@@ -79,8 +86,7 @@ def impl_real(paths: Iterable[Any], roots: list[pathlib.Path]) -> bool:
             continue
         txt = cand.read_text(errors="ignore")
         body = "\n".join(
-            line for line in txt.splitlines()
-            if line.strip() and not line.strip().startswith("#")
+            line for line in txt.splitlines() if line.strip() and not line.strip().startswith("#")
         )
         if len(body) > 40 and len(PLACEHOLDER_PAT.findall(txt)) < 3:
             ok += 1
@@ -94,7 +100,9 @@ def callers_verified(callers: Iterable[Any], repo_root: pathlib.Path) -> bool:
     c = str(callers[0]).split(":")[0][:60]
     proc = subprocess.run(
         f"grep -rl --include='*.py' -F {json.dumps(c)} {repo_root} 2>/dev/null | head -1",
-        shell=True, capture_output=True, text=True,
+        shell=True,
+        capture_output=True,
+        text=True,
     )
     return bool(proc.stdout.strip())
 
@@ -105,8 +113,9 @@ def has_numbers(obj: Any) -> bool:
     return bool(re.search(r"\d+(\.\d+)?\s*(%|e-?\d|[eE]rr|误差)?", s)) and len(s) > 8
 
 
-def judge(level: int, evidence: dict, roots: list[pathlib.Path],
-          repo_root: pathlib.Path) -> tuple[int, list[str]]:
+def judge(
+    level: int, evidence: dict, roots: list[pathlib.Path], repo_root: pathlib.Path
+) -> tuple[int, list[str]]:
     """Return ``(gate_level, reasons)`` -- the platform's descending rule set."""
     reasons: list[str] = []
     for lv in range(min(int(level), 5), 0, -1):

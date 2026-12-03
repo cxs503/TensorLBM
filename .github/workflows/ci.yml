@@ -139,7 +139,7 @@ jobs:
           # anchor XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS: real solver runs vs
           # analytic/experimental anchors; exit 0 iff every case passes
           # (fail-closed on non-finite metrics). ~2.5 min single-threaded.
-          python xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py --cases fast \
+          python benchmarks/cross_validation/xval_machine_assertion_gate/run_xval.py --cases fast \
             --out artifacts/ci/xval_gate
       - name: Upload test diagnostics
         if: always()

@@ -94,9 +94,7 @@ def compare_baseline(
     if not names:
         raise BaselineBlockError("no common fields between got and ref")
     if set(got) != set(ref):
-        raise BaselineBlockError(
-            f"field mismatch: got={sorted(got)} ref={sorted(ref)}"
-        )
+        raise BaselineBlockError(f"field mismatch: got={sorted(got)} ref={sorted(ref)}")
     n_points = 0
     n_violations = 0
     max_abs = 0.0

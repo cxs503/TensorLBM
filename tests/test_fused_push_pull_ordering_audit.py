@@ -32,7 +32,9 @@ import torch
 REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "benchmarks" / "verified" / "fused_push_pull_aa_pattern"))
-sys.path.insert(0, str(REPO / "benchmarks" / "verified" / "fused_push_pull_aa_pattern" / "evidence" / "m17839"))
+sys.path.insert(
+    0, str(REPO / "benchmarks" / "verified" / "fused_push_pull_aa_pattern" / "evidence" / "m17839")
+)
 
 from oss_port import OSSFusedStepper  # noqa: E402
 
@@ -94,7 +96,10 @@ def test_ordering_difference_shrinks_with_the_grid():
     """The two orderings are consistent discretisations: the gap must shrink."""
     coarse = ordering_audit.audit_grid(24, 60)
     fine = ordering_audit.audit_grid(32, 120)
-    assert fine["ordering_state_rel_l2_vs_textbook_ab"] < coarse["ordering_state_rel_l2_vs_textbook_ab"]
+    assert (
+        fine["ordering_state_rel_l2_vs_textbook_ab"]
+        < coarse["ordering_state_rel_l2_vs_textbook_ab"]
+    )
     assert coarse["pass_fidelity"] and fine["pass_fidelity"]
 
 
@@ -142,10 +147,7 @@ def test_evidence_bundle_paths_exist_and_carry_numbers():
     # integration_callers are grep needles, not paths: each must occur in a .py file
     assert ev.get("integration_callers")
     for needle in ev["integration_callers"]:
-        hit = [
-            f for f in REPO.rglob("*.py")
-            if needle in f.read_text(errors="ignore")
-        ]
+        hit = [f for f in REPO.rglob("*.py") if needle in f.read_text(errors="ignore")]
         assert hit, f"integration_callers: {needle}"
     rows = ev["benchmark"]["rows"]
     assert rows

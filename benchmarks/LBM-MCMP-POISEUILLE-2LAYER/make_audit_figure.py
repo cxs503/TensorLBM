@@ -4,8 +4,10 @@ Reads the independent re-run output and the from-scratch closed-form,
 plots the velocity profile (sim vs both wall-convention analytic refs)
 and the Q_total error bar chart. Zero hand-typed numbers.
 """
+
 import json, os, math
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
@@ -19,16 +21,23 @@ u_sim = run["u_profile_mix"]
 
 # from-scratch closed-form (independent), both conventions
 G = 5e-5
-NU_LO, NU_UP = 1/6, 1/12
+NU_LO, NU_UP = 1 / 6, 1 / 12
+
+
 def solve(H, h):
-    a_lo=-G/(2*NU_LO); a_up=-G/(2*NU_UP); k=NU_UP/NU_LO
-    b_up=(a_up*(h*h-H*H)-a_lo*h*h)/(H-h+k*h); b_lo=k*b_up
-    c_up=-a_up*H*H-b_up*H
-    prof=[]
+    a_lo = -G / (2 * NU_LO)
+    a_up = -G / (2 * NU_UP)
+    k = NU_UP / NU_LO
+    b_up = (a_up * (h * h - H * H) - a_lo * h * h) / (H - h + k * h)
+    b_lo = k * b_up
+    c_up = -a_up * H * H - b_up * H
+    prof = []
     for j in range(ny):
-        yy=float(j)
-        prof.append(a_lo*yy*yy+b_lo*yy if yy<=h else a_up*yy*yy+b_up*yy+c_up)
+        yy = float(j)
+        prof.append(a_lo * yy * yy + b_lo * yy if yy <= h else a_up * yy * yy + b_up * yy + c_up)
     return prof
+
+
 hw = solve(31.0, 15.5)
 cc = solve(32.0, 16.0)
 
@@ -38,21 +47,26 @@ ax[0].plot(y, hw, "--", lw=1.6, color="tab:green", label="closed-form half-way (
 ax[0].plot(y, cc, ":", lw=1.6, color="tab:red", label="closed-form cell-centre (H=32,h=16)")
 ax[0].axvline(15.5, color="gray", ls="-.", lw=0.8)
 ax[0].axvline(16.0, color="gray", ls="-.", lw=0.8)
-ax[0].set_xlabel("row y"); ax[0].set_ylabel("u_mix (lattice units)")
+ax[0].set_xlabel("row y")
+ax[0].set_ylabel("u_mix (lattice units)")
 ax[0].set_title("Two-layer Poiseuille velocity profile (ny=33)")
-ax[0].legend(fontsize=8); ax[0].grid(alpha=0.3)
+ax[0].legend(fontsize=8)
+ax[0].grid(alpha=0.3)
 
 comp = rec["comparison"]
-tags = ["halfway/component","halfway/mixture","cellcentre/component","cellcentre/mixture"]
-errs = [comp[t]["err_Q_mix"]*100 for t in tags]
-cols = ["tab:green","tab:orange","tab:red","tab:purple"]
+tags = ["halfway/component", "halfway/mixture", "cellcentre/component", "cellcentre/mixture"]
+errs = [comp[t]["err_Q_mix"] * 100 for t in tags]
+cols = ["tab:green", "tab:orange", "tab:red", "tab:purple"]
 bars = ax[1].bar(range(4), errs, color=cols, alpha=0.85)
-ax[1].axhline(5, color="k", ls="--", lw=1); ax[1].axhline(-5, color="k", ls="--", lw=1)
+ax[1].axhline(5, color="k", ls="--", lw=1)
+ax[1].axhline(-5, color="k", ls="--", lw=1)
 ax[1].axhline(0, color="k", lw=0.8)
-for i,e in enumerate(errs):
-    ax[1].text(i, e + (0.4 if e>=0 else -0.9), f"{e:+.2f}%", ha="center", fontsize=8)
-ax[1].set_xticks(range(4)); ax[1].set_xticklabels(["hw/comp","hw/mixt","cc/comp","cc/mixt"], fontsize=8)
-ax[1].set_ylabel("err Q_total (%)"); ax[1].set_title("Q_total error vs reference (gate = ±5%)")
+for i, e in enumerate(errs):
+    ax[1].text(i, e + (0.4 if e >= 0 else -0.9), f"{e:+.2f}%", ha="center", fontsize=8)
+ax[1].set_xticks(range(4))
+ax[1].set_xticklabels(["hw/comp", "hw/mixt", "cc/comp", "cc/mixt"], fontsize=8)
+ax[1].set_ylabel("err Q_total (%)")
+ax[1].set_title("Q_total error vs reference (gate = ±5%)")
 ax[1].grid(alpha=0.3, axis="y")
 
 fig.tight_layout()

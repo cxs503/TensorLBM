@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 ART = os.path.join(REPO, "artifacts", "adjoint_ootc_acceptance")
 FIG = os.path.join(ART, "figures")
 os.makedirs(FIG, exist_ok=True)

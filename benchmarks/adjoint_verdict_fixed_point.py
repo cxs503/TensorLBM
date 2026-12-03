@@ -249,7 +249,10 @@ def run_config(cfg: Config, args, out_dir: str) -> dict:
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
         save_fields(base, os.path.join(out_dir, f"fields_{cfg.name}.npz"))
-    print(f"[{cfg.name}] steady {base.steps} steps C_L={cl0:.6e} (Re={ref.reynolds():.2f})", flush=True)
+    print(
+        f"[{cfg.name}] steady {base.steps} steps C_L={cl0:.6e} (Re={ref.reynolds():.2f})",
+        flush=True,
+    )
 
     # ---- FD reference ----------------------------------------------------
     fd = {}
@@ -278,8 +281,11 @@ def run_config(cfg: Config, args, out_dir: str) -> dict:
             "shape_derivative_only": ad["shape_derivative_only"],
             "optimization_path_eligible": ad["optimization_path_eligible"],
         }
-        print(f"[{cfg.name}] AD n={n}: {ad['dJ_dy_c']:.6e} "
-              f"(rel err vs FD {lad[f'n={n}']['rel_error_vs_fd']:.2e})", flush=True)
+        print(
+            f"[{cfg.name}] AD n={n}: {ad['dJ_dy_c']:.6e} "
+            f"(rel err vs FD {lad[f'n={n}']['rel_error_vs_fd']:.2e})",
+            flush=True,
+        )
     rec["sources"]["ad"] = {
         "ladder": lad,
         "dJ_dy_c": lad[f"n={cfg.unroll_sweep[-1]}"]["dJ_dy_c"],
@@ -299,9 +305,12 @@ def run_config(cfg: Config, args, out_dir: str) -> dict:
     fp["rel_diff_vs_ad"] = abs(fp["dJ_dy_c"] - rec["sources"]["ad"]["dJ_dy_c"]) / abs(fp["dJ_dy_c"])
     fp["wall_seconds"] = round(fp_wall, 1)
     rec["sources"]["fp"] = fp
-    print(f"[{cfg.name}] FP adjoint: {fp['dJ_dy_c']:.6e} (rel err vs FD {fp['rel_error_vs_fd']:.2e}, "
-          f"cos vs AD {fp['cos_vs_ad']:+.5f}, krylov {fp['krylov_iterations']} matvecs, "
-          f"rel res {fp['krylov_relative_residual']:.1e})", flush=True)
+    print(
+        f"[{cfg.name}] FP adjoint: {fp['dJ_dy_c']:.6e} (rel err vs FD {fp['rel_error_vs_fd']:.2e}, "
+        f"cos vs AD {fp['cos_vs_ad']:+.5f}, krylov {fp['krylov_iterations']} matvecs, "
+        f"rel res {fp['krylov_relative_residual']:.1e})",
+        flush=True,
+    )
 
     # ---- frozen-field derivatives ---------------------------------------
     frozen = frozen_field_gradient(base, u_ref=u_ref)
@@ -315,8 +324,11 @@ def run_config(cfg: Config, args, out_dir: str) -> dict:
     ship["amplitude_ratio_vs_fp"] = abs(ship["dJ_dy_c"]) / abs(fp["dJ_dy_c"])
     ship["rel_error_vs_fd"] = abs(ship["dJ_dy_c"] - g_ref) / abs(g_ref)
     rec["sources"]["ship"] = ship
-    print(f"[{cfg.name}] frozen: {frozen['dJ_dy_c']:.6e} cos_vs_fp={frozen['cos_vs_fp']:+.4f}; "
-          f"ship: {ship['dJ_dy_c']:.6e} cos_vs_fp={ship['cos_vs_fp']:+.4f}", flush=True)
+    print(
+        f"[{cfg.name}] frozen: {frozen['dJ_dy_c']:.6e} cos_vs_fp={frozen['cos_vs_fp']:+.4f}; "
+        f"ship: {ship['dJ_dy_c']:.6e} cos_vs_fp={ship['cos_vs_fp']:+.4f}",
+        flush=True,
+    )
 
     # ---- decomposition: explicit term must equal the frozen derivative ---
     rec["decomposition"] = {
@@ -343,8 +355,11 @@ def run_config(cfg: Config, args, out_dir: str) -> dict:
         "g_dn": fp_mirror["dJ_dy_c"],
         "g_evenness_rel": abs(fp["dJ_dy_c"] - fp_mirror["dJ_dy_c"]) / abs(fp["dJ_dy_c"]),
     }
-    print(f"[{cfg.name}] mirror: C_L oddness {rec['mirror']['C_L_oddness_rel']:.2e}, "
-          f"g evenness {rec['mirror']['g_evenness_rel']:.2e}", flush=True)
+    print(
+        f"[{cfg.name}] mirror: C_L oddness {rec['mirror']['C_L_oddness_rel']:.2e}, "
+        f"g evenness {rec['mirror']['g_evenness_rel']:.2e}",
+        flush=True,
+    )
 
     # ---- one-step optimisation (lift maximisation) -----------------------
     for key in ("fp", "ad", "frozen", "ship"):
@@ -362,8 +377,11 @@ def run_config(cfg: Config, args, out_dir: str) -> dict:
             "delta_C_L": cl_new - cl0,
             "improved": bool(cl_new > cl0),
         }
-        print(f"[{cfg.name}] traj[{key}] y_c {yc0:.2f}->{yc_new:.2f} "
-              f"dC_L={cl_new - cl0:+.3e} improved={cl_new > cl0}", flush=True)
+        print(
+            f"[{cfg.name}] traj[{key}] y_c {yc0:.2f}->{yc_new:.2f} "
+            f"dC_L={cl_new - cl0:+.3e} improved={cl_new > cl0}",
+            flush=True,
+        )
 
     # ---- judgement -------------------------------------------------------
     rec["verdict"] = {
@@ -379,7 +397,9 @@ def run_config(cfg: Config, args, out_dir: str) -> dict:
         "frozen_trajectory_wrong_way": bool(not rec["trajectory"]["frozen"]["improved"]),
         "fp_trajectory_improves": bool(rec["trajectory"]["fp"]["improved"]),
         "mirror_g_evenness_rel": rec["mirror"]["g_evenness_rel"],
-        "mirror_ok": bool(rec["mirror"]["g_evenness_rel"] < 5e-2 and rec["mirror"]["C_L_oddness_rel"] < 5e-2),
+        "mirror_ok": bool(
+            rec["mirror"]["g_evenness_rel"] < 5e-2 and rec["mirror"]["C_L_oddness_rel"] < 5e-2
+        ),
         "declared_surrogate_verdict": FROZEN_FIELD_VERDICT,
     }
     return rec
@@ -452,12 +472,21 @@ def make_figures(payload: dict, fig_dir: str) -> list[str]:
     for i, name in enumerate(names):
         rec = payload["configs"][name]
         srcs = rec["sources"]
-        vals = [srcs["fp"]["dJ_dy_c"], srcs["ad"]["dJ_dy_c"],
-                srcs["frozen"]["dJ_dy_c"], srcs["ship"]["dJ_dy_c"]]
+        vals = [
+            srcs["fp"]["dJ_dy_c"],
+            srcs["ad"]["dJ_dy_c"],
+            srcs["frozen"]["dJ_dy_c"],
+            srcs["ship"]["dJ_dy_c"],
+        ]
         x = np.arange(4) + i * width
         ax.bar(x, vals, width=width, label=name)
-        ax.axhline(rec["fd"]["reference"], color="k", ls="--", lw=0.8,
-                   label="FD reference" if i == 0 else None)
+        ax.axhline(
+            rec["fd"]["reference"],
+            color="k",
+            ls="--",
+            lw=0.8,
+            label="FD reference" if i == 0 else None,
+        )
     ax.set_xticks(np.arange(4) + width * (len(names) - 1) / 2)
     ax.set_xticklabels(["fixed-point", "unrolled AD", "frozen", "shipped"])
     ax.set_ylabel(r"$dC_L/dy_c$")
@@ -472,8 +501,11 @@ def make_figures(payload: dict, fig_dir: str) -> list[str]:
         ns = [int(k.split("=")[1]) for k in lad]
         errs = [lad[k]["rel_error_vs_fd"] for k in lad]
         ax.loglog(ns, errs, "o-", label=f"{name} unrolled AD")
-        ax.axhline(rec["sources"]["fp"]["rel_error_vs_fd"], ls=":",
-                   label=f"{name} fixed-point (horizon-free)")
+        ax.axhline(
+            rec["sources"]["fp"]["rel_error_vs_fd"],
+            ls=":",
+            label=f"{name} fixed-point (horizon-free)",
+        )
     ax.set_xlabel("unroll horizon $n$")
     ax.set_ylabel("relative error vs FD")
     ax.set_title("horizon truncation of the unrolled route")
@@ -485,8 +517,11 @@ def make_figures(payload: dict, fig_dir: str) -> list[str]:
     for name in names:
         rec = payload["configs"][name]
         labels += [f"{name} fp-vs-fd", f"{name} fp-vs-ad", f"{name} frozen-vs-fp"]
-        vals += [rec["verdict"]["fp_cos_vs_fd"], rec["sources"]["fp"]["cos_vs_ad"],
-                 rec["sources"]["frozen"]["cos_vs_fp"]]
+        vals += [
+            rec["verdict"]["fp_cos_vs_fd"],
+            rec["sources"]["fp"]["cos_vs_ad"],
+            rec["sources"]["frozen"]["cos_vs_fp"],
+        ]
         colors += ["tab:green", "tab:blue", "tab:red"]
     ax.bar(np.arange(len(vals)), vals, color=colors)
     ax.axhline(COS_GATE, color="k", ls="--", lw=1, label="gate cos = 0.99")
@@ -508,8 +543,13 @@ def make_figures(payload: dict, fig_dir: str) -> list[str]:
         rec = payload["configs"][name]
         for key, marker in (("fp", "o"), ("frozen", "x"), ("ship", "s")):
             t = rec["trajectory"][key]
-            ax.plot([t["y_c_from"], t["y_c_to"]], [t["C_L_from"], t["C_L_to"]],
-                    marker=marker, ls="-", label=f"{name} {key}")
+            ax.plot(
+                [t["y_c_from"], t["y_c_to"]],
+                [t["C_L_from"], t["C_L_to"]],
+                marker=marker,
+                ls="-",
+                label=f"{name} {key}",
+            )
     ax.axhline(0.0, color="k", lw=0.6)
     ax.set_xlabel("$y_c$ [lu]")
     ax.set_ylabel("$C_L$")
@@ -522,8 +562,9 @@ def make_figures(payload: dict, fig_dir: str) -> list[str]:
         rec = payload["configs"][name]
         m = rec["mirror"]
         ax.plot([m["y_c_up"], m["y_c_dn"]], [m["C_L_up"], m["C_L_dn"]], "o-", label=f"{name} $C_L$")
-        ax.plot([m["y_c_up"], m["y_c_dn"]], [m["g_up"], m["g_dn"]], "s--",
-                label=f"{name} $dC_L/dy_c$")
+        ax.plot(
+            [m["y_c_up"], m["y_c_dn"]], [m["g_up"], m["g_dn"]], "s--", label=f"{name} $dC_L/dy_c$"
+        )
     ax.axhline(0.0, color="k", lw=0.6)
     ax.set_xlabel("$y_c$ [lu]")
     ax.set_title("mirror symmetry: $C_L$ odd, $dC_L/dy_c$ even")

@@ -1,18 +1,20 @@
 # XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS — 两套独立接触角实现的交叉验证（第 2 轮）
 
-> **返修轮 2（m29468, 2026-12-02）**：入口目录 `xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/`
+> **返修轮 2（m29468, 2026-12-02）**：入口目录 `development/verification/contact-angle/m29468-round-6/`
 > 已补齐（此前文档指向的入口与运行工件缺失，是原单判 L1 的直接原因）。本轮在预注册矩阵
 > （60/90/110/135° × 3 臂 + 生产求解器臂 G7）上重跑全部工件（`runs_r6/`，已入库）：
 > **可测行 9/9 全部 <15%（最大 8.64%）**，独立两臂在可测角互差 6.04–10.67%，90° 处两臂场
 > 逐位相同（G6=0.0），生产 CAC2D 臂 90/110/135° 误差 1.64/4.31/3.42%（G7 通过）；
 > 60° 强润湿行 dirichlet −94.13% / neumann_flux −34.88% 为**如实 FAIL**（geometric 臂局部
-> 法向估计器仍读 60.41°），判据未放宽。详见入口目录 `REPORT.md`。
+> 法向估计器仍读 60.41°），判据未放宽。详见 [m29468 返修报告](../development/verification/contact-angle/m29468-round-6/REPORT.md)。机器判据的整体结果为 FAIL。
 
 > Repository migration note: archived campaign assets now live at [development/verification/contact-angle/round-2](../development/verification/contact-angle/round-2/). Historical mission paths and verdicts remain tied to the original revision.
 
-**入口**：`xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/`（`predeclared.json` 预注册判据、
-`run_xval.py` 矩阵 + 汇总、`make_report.py` 图与报告、`runs/*/result.json` 原始数据、
-`REPORT.md` 六段论文级报告；本文件只是指针，不复制任何测量数字）。
+**m29468 入口**：[预注册判据](../development/verification/contact-angle/m29468-round-6/predeclared.json)、
+[运行脚本](../development/verification/contact-angle/m29468-round-6/run_xval.py)、
+[原始结果](../development/verification/contact-angle/m29468-round-6/runs_r6/)、
+[机器判据](../development/verification/contact-angle/m29468-round-6/runs_r6/criteria.json)和
+[完整报告](../development/verification/contact-angle/m29468-round-6/REPORT.md)。
 
 **一句话结论**：同一自由能上的**两套互不共享代码的壁面润湿实现**——壁面通量
 (`kappa d_n psi = (3/4) sigma cos(theta)(1-psi^2)`) 与**纯几何 ghost**
@@ -47,14 +49,16 @@
 
 ## 复现
 
-返修轮 2 工件（`xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/runs_r6/`）的 repro_cmd：
+重跑 m29468 时将输出写入临时目录，避免覆盖已归档的 `runs_r6/`。
 
 ```bash
+output_dir="$(mktemp -d)"
 PYTHONPATH=src python3 benchmarks/case_pool/two_impl_contact_angle/run_case.py \
-    --out xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/runs_r6 \
+    --out "$output_dir" \
     --solver --solver-steps 2000 --threads 8
 # 或经入口（同一代码路径）：
-PYTHONPATH=src python3 xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/run_xval.py
+PYTHONPATH=src python3 development/verification/contact-angle/m29468-round-6/run_xval.py \
+    --out "$output_dir" --solver --solver-steps 2000 --threads 8
 PYTHONPATH=src python3 -m pytest tests/test_two_impl_contact_angle.py \
     tests/test_two_impl_contact_angle_r3.py tests/test_two_impl_contact_angle_xval.py -q
 ```

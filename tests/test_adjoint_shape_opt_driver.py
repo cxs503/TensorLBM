@@ -28,7 +28,8 @@ from tensorlbm.adjoint import optimization_path_eligible
 
 DRIVER = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "benchmarks", "adjoint_shape_opt_driver.py",
+    "benchmarks",
+    "adjoint_shape_opt_driver.py",
 )
 
 
@@ -42,20 +43,21 @@ def test_integration_call_site_present():
 
 def test_gate_rejects_frozen_contract():
     """The frozen-field contract must stay out of the optimisation path."""
-    assert optimization_path_eligible(
-        {"shape_derivative_only": True, "includes_flow_response": False}
-    ) is False
-    assert optimization_path_eligible(
-        {"shape_derivative_only": False, "includes_flow_response": True}
-    ) is True
+    assert (
+        optimization_path_eligible({"shape_derivative_only": True, "includes_flow_response": False})
+        is False
+    )
+    assert (
+        optimization_path_eligible({"shape_derivative_only": False, "includes_flow_response": True})
+        is True
+    )
 
 
 def test_one_adjoint_step_improves_lift():
     """One adjoint-driven step on a tiny grid improves the converged lift."""
     from benchmarks.adjoint_shape_opt_driver import run_optimisation
 
-    cfg = dict(nx=16, ny=12, diameter=2.0, tau=0.6, u_bulk=0.05,
-               epsilon=0.3, wall_thickness=2)
+    cfg = dict(nx=16, ny=12, diameter=2.0, tau=0.6, u_bulk=0.05, epsilon=0.3, wall_thickness=2)
     solve = dict(max_steps=2500, min_steps=200, tol=1e-9, check_every=50)
     res = run_optimisation(cfg, solve, y_c0=6.0, step_size=1.5, n_steps=1)
 
