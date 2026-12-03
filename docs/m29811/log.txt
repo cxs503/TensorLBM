@@ -1,0 +1,45 @@
+# lbm-cavity-ghia-re100 · TensorAcademy 案例复算 R1 (m29811)
+# 时间戳均为 UTC
+
+2026-12-03T11:52Z 开工。git rev-parse HEAD = 2c044cf8af54903b61943f2138f2bb1aa5a1474b
+  != 规格 sourceCommit a471bed839f566e1389ff62f505a07e2fbcca006。
+  按任务令：如实记录，以工作树 HEAD 为准。
+  入口 xval/XVAL-LBM-CAVITY/ 在 HEAD 中已不存在（2026-12-03 cavity-cpu-baseline-handoff
+  合并后 xval/ 目录重组）；从 a471bed83 原样抽出 runner 到
+  artifacts/academy/lbm-cavity-ghia-re100/runner/，仅改 cavity_spec.py 的 REPO_ROOT
+  与 party_a_tensorlbm.py 的 sys.path 的 parents 索引（2->4）以适配新位置；求解器代码零改动。
+2026-12-03T11:55Z env.json 落盘（控制面：loongarch64, py3.11.6, numpy 2.4.6, torch 2.7.1, 128 核）。
+2026-12-03T11:57Z 本地计时探针（2000 步, W64, 4 线程, float64）：3.28 ms/步
+  -> 估算 A_re100_W64 ~8min, A_re100_W128 ~53min, A_re400_W64 ~16min，合计 >10min
+  -> 按纪律走 cluster_queue（run_compute submit，不指定节点）。
+2026-12-03T11:58Z 探针作业 cj7167 递交（stage_dir=/tmp/academy-stage-lbm-cavity，
+  含 src/ + ghia_re5000_reference.json + runner/）。
+2026-12-03T12:0xZ 开工三查：
+  - knowledge_base: API /tensor/knowledge/search?q=tensorlbm -> engine_offline(:8021 拒连)，不可用
+  - negative_knowledge_ledger: /tensor/negative-knowledge/search?q=tensorlbm -> 0 命中（干净）
+  - oss_solutions: psql 无 SELECT 权限（pg user root），不可用
+  均如实记录于 env.json。
+2026-12-03T12:1xZ cj7167 成功（n330）：节点环境 py3.11.6 / numpy 2.0.1 / torch 2.13.0。
+2026-12-03T12:1xZ 三工况递交：cj7169=A_re100_W64(idx1), cj7170=A_re100_W128(idx0), cj7171=A_re400_W64(idx3)。
+2026-12-03T12:2xZ cj7169 (A_re100_W64) 成功：28000 步收敛（resid 4.049e-07 < 1e-6），
+  u_min=-0.21585 (Ghia -0.2109, rel 2.35%), v_max=0.17978 (Ghia 0.17527, rel 2.57%)。
+  与规格 rationale 引用的归档实算（-2.35% / +2.57%）一致。
+2026-12-03T12:2xZ cj7170 (A_re100_W128) 成功：52000 步收敛（resid 4.961e-07），
+  u_min=-0.21488 (rel 1.89%), v_max=0.17985 (rel 2.61%)。
+2026-12-03T12:3xZ cj7171 (A_re400_W64) 成功返回但解发散：300000 步（=max_steps）未收敛，
+  resid 自 290000 步起为 NaN，全场速度 NaN（仅壁面赋值点非 NaN）。
+  判定：honest-FAIL（Re=400 臂）。tau=0.5288 接近稳定性下限 0.5，MRT 剪切模 1/tau=1.89
+  在该 Re/W 组合下失稳；不修求解器、不放宽容差、不挑工况。
+2026-12-03T12:3xZ analyze.py 生成 metrics.json（passed=false）与 curves/*.csv。
+2026-12-03T12:3xZ make_figures.py 生成 figures/centreline_re100.png、centreline_re400.png
+  （Re=400 图内标注发散）。
+2026-12-03T12:4xZ dump_field.py 本地同规格复跑 A_re100_W64（83.8s）：28000 步、
+  resid 4.049e-07、u_min -0.21585 —— 与集群归档逐位一致（确定性验证），
+  产出 figures/field_re100_w64.png 云图。
+2026-12-03T12:4xZ 结论：Re=100 两臂全量预注册阈值 PASS（6/6）；Re=400 臂发散 FAIL（2/2 不可评）。
+  案例总判定 FAIL（headline）。
+2026-12-03T12:5xZ 报告发布：POST /tensor/reports -> 200, id=27100（六要素齐全，
+  3 图内嵌，payload 242KB < 250KB 雷区线）。
+2026-12-03T12:5xZ 收尾：git add/commit（仅最终成果）。
+2026-12-03T12:5xZ 报告门雷区自检：v1(id=27100) 含一处仓内路径斜杠写法（xval 目录入口），
+  报告无更新端点 -> 发布 v2 修正重发 id=27102（取代 27100）。
