@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import json
 import sys
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
 import numpy as np
@@ -30,11 +31,13 @@ import pytest
 import torch
 
 REPO = Path(__file__).resolve().parents[1]
-XVAL = REPO / "xval" / "XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT"
+XVAL = REPO / "development/verification/pluggable-scmp-forcing/m29856"
 sys.path.insert(0, str(REPO / "src"))
-sys.path.insert(0, str(XVAL))
 
-import ref_sc_numpy as ref  # noqa: E402
+spec = spec_from_file_location("scmp_m29856_reference", XVAL / "ref_sc_numpy.py")
+assert spec is not None and spec.loader is not None
+ref = module_from_spec(spec)
+spec.loader.exec_module(ref)
 
 from tensorlbm.d2q9 import equilibrium as t_equilibrium  # noqa: E402
 from tensorlbm.d2q9 import macroscopic as t_macroscopic  # noqa: E402
@@ -88,10 +91,13 @@ def test_momentum_identity_repo(scheme, tau):
     f_np = _random_state()
     f = torch.tensor(f_np, dtype=torch.float64)
     rho, ux, uy = t_macroscopic(f)
-    fx, fy = sc_single_component_force(rho, G=G_LIB, psi_fn=lambda r: psi_eos_carnahan_starling(r, T_R))
+    fx, fy = sc_single_component_force(
+        rho, G=G_LIB, psi_fn=lambda r: psi_eos_carnahan_starling(r, T_R)
+    )
     bgk = f - (f - t_equilibrium(rho, ux, uy)) / tau
     out = collide_sc_single_component(
-        f, G=G_LIB, tau=tau, psi_fn=lambda r: psi_eos_carnahan_starling(r, T_R), forcing=scheme)
+        f, G=G_LIB, tau=tau, psi_fn=lambda r: psi_eos_carnahan_starling(r, T_R), forcing=scheme
+    )
     d = out - bgk
     cx = torch.tensor(ref.CX, dtype=torch.float64).view(9, 1, 1)
     cy = torch.tensor(ref.CY, dtype=torch.float64).view(9, 1, 1)
@@ -140,7 +146,8 @@ def test_repo_matches_reference_single_step(scheme):
     # round-off is covered by the separately-verified momentum identity)
     f_t = torch.tensor(f_np, dtype=torch.float64)
     f_t = collide_sc_single_component(
-        f_t, G=G_LIB, tau=1.0, psi_fn=lambda r: psi_eos_carnahan_starling(r, T_R), forcing=scheme)
+        f_t, G=G_LIB, tau=1.0, psi_fn=lambda r: psi_eos_carnahan_starling(r, T_R), forcing=scheme
+    )
     # stream (vectorised gather, same as the reference per-population roll)
     f_t = t_stream(f_t)
     rho_t = f_t.sum(axis=0).numpy()
@@ -154,12 +161,9 @@ def test_repo_matches_reference_single_step(scheme):
 
 
 def test_stored_results_gate():
-    """If the campaign ``results.json`` is present, the momentum-identity and
-    cross-arm acceptance flags it stores must be true."""
-    rp = XVAL / "runs" / "results.json"
-    if not rp.exists():
-        pytest.skip("campaign results.json not present in this checkout")
-    res = json.loads(rp.read_text())
+    """Check the archived subgates without treating them as an aggregate pass."""
+    res = json.loads((XVAL / "results.json").read_text())
+    assert res["verdict"]["all_pass_15"] is False
     assert all(v["pass_machine"] for v in res["momentum_identity"].values())
     for k, v in res["scheme_independence"].items():
         if k.startswith("cross_arm"):

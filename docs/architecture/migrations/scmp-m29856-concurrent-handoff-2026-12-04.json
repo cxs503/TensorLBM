@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "base_main": "b3cf0e9d7cb5576850bf47457de273c3a8f86094",
+  "base_main_tree": "16ec7e2e7e14315f5768a9a2f36e7d808e370e8c",
+  "reintroduction_prs": [
+    3256,
+    3257
+  ],
+  "retired_legacy_directory": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "xval_child_directories_before": 15,
+  "xval_child_directories_after": 14,
+  "case_id": "xval:pluggable_scmp_forcing_m29856",
+  "entries": [
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/DIFF_OSS_VS_TENSORLBM.md",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/DIFF_OSS_VS_TENSORLBM.md",
+      "git_mode": "100644",
+      "original_git_blob": "2ae9cf472c0a3f978e445411d887c96516830dbe",
+      "original_sha256": "b428916f6997b9aa706e944dd3bcb0806fb7c849cf00fc77fe3ddd5b32606ba8",
+      "original_size_bytes": 3254,
+      "path_edits": [],
+      "candidate_sha256": "b428916f6997b9aa706e944dd3bcb0806fb7c849cf00fc77fe3ddd5b32606ba8",
+      "candidate_size_bytes": 3254
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/REPORT.md",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/REPORT.md",
+      "git_mode": "100644",
+      "original_git_blob": "b68a0dd1ca3fdc86250d8c883219460d3f8e657d",
+      "original_sha256": "be6973840969d52b39608a8e1b62e1f6309adce76e159833baac59b87aaf3382",
+      "original_size_bytes": 8777,
+      "path_edits": [],
+      "candidate_sha256": "be6973840969d52b39608a8e1b62e1f6309adce76e159833baac59b87aaf3382",
+      "candidate_size_bytes": 8777
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/make_figure.py",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/make_figure.py",
+      "git_mode": "100644",
+      "original_git_blob": "dc56ee25cfa71fe6908003ccfea0be08c3e901ce",
+      "original_sha256": "d0da2a6244c774d9d46e40eb06be6a44b4fc5b2fd4b8b2cc27e5ce474ba8e840",
+      "original_size_bytes": 3925,
+      "path_edits": [
+        {
+          "before": "REPO = os.path.abspath(os.path.join(HERE, \"..\", \"..\", \"..\"))",
+          "after": "REPO = os.path.abspath(os.path.join(HERE, \"..\", \"..\", \"..\", \"..\"))\nOUTPUT = os.path.join(REPO, \"outputs\", \"pluggable_scmp_forcing_m29856\")"
+        },
+        {
+          "before": "import json\n",
+          "after": "import argparse\nimport json\n"
+        },
+        {
+          "before": "T_R = 0.08",
+          "after": "parser = argparse.ArgumentParser()\nparser.add_argument(\"--results\", default=os.path.join(OUTPUT, \"results.json\"))\nparser.add_argument(\"--out\", default=os.path.join(OUTPUT, \"figure_benchmark.png\"))\nargs = parser.parse_args()\n\nT_R = 0.08"
+        },
+        {
+          "before": "res = json.load(open(os.path.join(HERE, \"runs\", \"results.json\")))",
+          "after": "with open(args.results) as source:\n    res = json.load(source)"
+        },
+        {
+          "before": "out = os.path.join(HERE, \"figure_benchmark.png\")\nfig.savefig(out, dpi=150)\nprint(f\"wrote {out}\")",
+          "after": "os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)\nfig.savefig(args.out, dpi=150)\nprint(f\"wrote {args.out}\")"
+        }
+      ],
+      "candidate_sha256": "2f8d731c3f12b230fb30a14fb6e4e527206b3b1756d2e8696186015ed5314917",
+      "candidate_size_bytes": 4273
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/predeclared.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/predeclared.json",
+      "git_mode": "100644",
+      "original_git_blob": "b51f2e7cf3e32f9e3bcaa9e13bf8c75ddd68b7cc",
+      "original_sha256": "de2e2346397b0539324af32856fc58c95e30cca8543c16cb916bf4923e1d223b",
+      "original_size_bytes": 2953,
+      "path_edits": [],
+      "candidate_sha256": "de2e2346397b0539324af32856fc58c95e30cca8543c16cb916bf4923e1d223b",
+      "candidate_size_bytes": 2953
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/ref_sc_numpy.py",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/ref_sc_numpy.py",
+      "git_mode": "100644",
+      "original_git_blob": "8d446e14087b1485d29bb3bae1f5e597f1ef213e",
+      "original_sha256": "c72db9ed620bcf999d9633474ff7174803a1cfe242212853ee026bf1468ca95b",
+      "original_size_bytes": 10152,
+      "path_edits": [],
+      "candidate_sha256": "c72db9ed620bcf999d9633474ff7174803a1cfe242212853ee026bf1468ca95b",
+      "candidate_size_bytes": 10152
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/results.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/results.json",
+      "git_mode": "100644",
+      "original_git_blob": "3b3493225ff48e4a0f946454d53ae88a7b6999a8",
+      "original_sha256": "b6fb27ba25700c3125c5766dddeb417da0094c6346708e37a4cf21e4e8e01059",
+      "original_size_bytes": 23772,
+      "path_edits": [],
+      "candidate_sha256": "b6fb27ba25700c3125c5766dddeb417da0094c6346708e37a4cf21e4e8e01059",
+      "candidate_size_bytes": 23772
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/run_xval.py",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/run_xval.py",
+      "git_mode": "100644",
+      "original_git_blob": "eb39bbe9b1dcc128e84e1a519560707ea2177119",
+      "original_sha256": "161c81053a395ddda6dd170fc9c5c7c4513418b11905d43c3ffd03c1a401de2b",
+      "original_size_bytes": 22400,
+      "path_edits": [
+        {
+          "before": "REPO = os.path.abspath(os.path.join(HERE, \"..\", \"..\", \"..\"))",
+          "after": "REPO = os.path.abspath(os.path.join(HERE, \"..\", \"..\", \"..\", \"..\"))\nOUTPUT = os.path.join(REPO, \"outputs\", \"pluggable_scmp_forcing_m29856\")"
+        },
+        {
+          "before": "parser.add_argument(\"--out\", type=str, default=\"runs\")\n    args = parser.parse_args()",
+          "after": "parser.add_argument(\"--out\", type=str, default=OUTPUT)\n    args = parser.parse_args()\n    result_path = os.path.join(args.out, \"results.json\")\n    if os.path.realpath(result_path) == os.path.realpath(os.path.join(HERE, \"results.json\")):\n        parser.error(\"--out must not overwrite the archived results\")"
+        },
+        {
+          "before": "        with open(os.path.join(args.out, \"results.json\"), \"w\") as fh:\n            json.dump(res, fh, indent=1)\n        # also publish a copy at the xval root (the canonical, non-ignored\n        # location that the maturity gate / report references)\n        with open(os.path.join(HERE, \"results.json\"), \"w\") as fh:\n            json.dump(res, fh, indent=1)",
+          "after": "        with open(result_path, \"w\") as fh:\n            json.dump(res, fh, indent=1)"
+        }
+      ],
+      "candidate_sha256": "494770d3468b8a990a37433dc43dd5b4422a64cfdadd4dc31b9c62957d782ae9",
+      "candidate_size_bytes": 22427
+    }
+  ],
+  "dependencies": [
+    "src/tensorlbm/d2q9.py",
+    "src/tensorlbm/multiphase.py",
+    "src/tensorlbm/solver.py",
+    "NumPy",
+    "SciPy",
+    "PyTorch",
+    "Matplotlib"
+  ],
+  "compatibility": {
+    "pinned_legacy_revision": "b3cf0e9d7cb5576850bf47457de273c3a8f86094",
+    "retained_audit": "docs/m29856/REPORT.md",
+    "old_cli": "PYTHONPATH=src python xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/run_xval.py",
+    "new_cli": "python development/verification/pluggable-scmp-forcing/m29856/run_xval.py",
+    "output_directory": "outputs/pluggable_scmp_forcing_m29856"
+  },
+  "historical_all_pass_15": false,
+  "scientific_acceptance": "not_evaluated",
+  "verification": {
+    "baseline_governance": "Seven retired-directory violations at b3cf0e9d.",
+    "targeted_tests": {
+      "baseline_passed": 16,
+      "baseline_skipped": 1,
+      "candidate_passed": 17
+    },
+    "entrypoint_help": "Exact CLI help parity from outside the checkout.",
+    "archive_write_protection": "The new CLI rejects the original results destination before running.",
+    "figure_compatibility": {
+      "input": "Byte-identical tracked historical results.json; real NumPy profiles.",
+      "baseline_sha256": "bd8c201d4e2039cb1b815ea09447e19cfdb8f9ee24c5d8ae75b609eb902df17e",
+      "candidate_sha256": "bd8c201d4e2039cb1b815ea09447e19cfdb8f9ee24c5d8ae75b609eb902df17e"
+    },
+    "full_matrix_rerun": false
+  },
+  "retained_audit_sha256": {
+    "docs/m29856/REPORT.md": "3a768730258bfebb6f9a785bd0a03022ebf78894400328a203a4abd3bd74c130",
+    "docs/m29856/audit_figure.png": "ad9abab90307e83f501639cd4e5f2b2fd788ec2f9c4c7b8da013ec83bb0f523a"
+  }
+}

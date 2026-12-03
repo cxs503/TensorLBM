@@ -1,0 +1,29 @@
+{
+  "scope": "Historical m29826 SCMP comparison returned by the m29856 audit. Record the archived negative result and audit. No current scientific acceptance.",
+  "criteria": {
+    "protocol": "development/verification/pluggable-scmp-forcing/m29856/predeclared.json",
+    "historical_all_pass_15": false
+  },
+  "source": [
+    "development/verification/pluggable-scmp-forcing/m29856/run_xval.py",
+    "development/verification/pluggable-scmp-forcing/m29856/ref_sc_numpy.py",
+    "development/verification/pluggable-scmp-forcing/m29856/make_figure.py"
+  ],
+  "config": [
+    "development/verification/pluggable-scmp-forcing/m29856/predeclared.json"
+  ],
+  "documentation": [
+    "development/verification/pluggable-scmp-forcing/m29856/README.md",
+    "development/verification/pluggable-scmp-forcing/m29856/REPORT.md",
+    "development/verification/pluggable-scmp-forcing/m29856/DIFF_OSS_VS_TENSORLBM.md",
+    "docs/m29856/REPORT.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "development/verification/pluggable-scmp-forcing/m29856/results.json"
+  ],
+  "evidence": [
+    "docs/m29856/audit_figure.png",
+    "docs/architecture/migrations/scmp-m29856-concurrent-handoff-2026-12-04.json"
+  ]
+}

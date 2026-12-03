@@ -42,7 +42,8 @@ import time
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
+OUTPUT = os.path.join(REPO, "outputs", "pluggable_scmp_forcing_m29856")
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, "src"))
 
@@ -477,8 +478,11 @@ def main():
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--shard", type=str, default=None)
     parser.add_argument("--analyze", action="store_true")
-    parser.add_argument("--out", type=str, default="runs")
+    parser.add_argument("--out", type=str, default=OUTPUT)
     args = parser.parse_args()
+    result_path = os.path.join(args.out, "results.json")
+    if os.path.realpath(result_path) == os.path.realpath(os.path.join(HERE, "results.json")):
+        parser.error("--out must not overwrite the archived results")
 
     os.makedirs(args.out, exist_ok=True)
     cases = build_cases()
@@ -493,11 +497,7 @@ def main():
 
     if args.all or args.shard or args.analyze:
         res = analyse(args.out)
-        with open(os.path.join(args.out, "results.json"), "w") as fh:
-            json.dump(res, fh, indent=1)
-        # also publish a copy at the xval root (the canonical, non-ignored
-        # location that the maturity gate / report references)
-        with open(os.path.join(HERE, "results.json"), "w") as fh:
+        with open(result_path, "w") as fh:
             json.dump(res, fh, indent=1)
         print(json.dumps(res, indent=2))
 
