@@ -75,3 +75,20 @@ budget_exhausted+forced_finish，report_owed=t。
   3. 发布平台报告（六要素）并销 report_owed；
   4. 补 arm E（Laplace）honest-FAIL 的在盘证据；
   5. 澄清 9.14%（legacy 壁面）的测量步数/口径——审计轨迹 2.61%@4k→6.23%@16k 非单调，9.14% 未在任何阶梯点复现。
+
+
+## Audit probe entry points
+
+Run the audit probes from the repository root with the solver dependencies installed.
+
+- [audit_m29206_contrast_probe.py](../../development/audit/m29206/audit_m29206_contrast_probe.py)
+- [audit_m29206_r2wall_probe.py](../../development/audit/m29206/audit_m29206_r2wall_probe.py)
+
+```bash
+PYTHONPATH=src python development/audit/m29206/audit_m29206_contrast_probe.py
+PYTHONPATH=src python development/audit/m29206/audit_m29206_r2wall_probe.py
+```
+
+New output goes to the ignored `runs/audit_m29206_*/` directories. The three tracked cluster receipts are the independent m29206 audit results. The original m23120 full payload is unavailable.
+
+See the [Round 1 case](../../benchmarks/phasefield_mcmp_poiseuille/README.md) for the original comparison.
