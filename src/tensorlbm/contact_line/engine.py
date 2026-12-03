@@ -285,6 +285,18 @@ class WallStepper:
         scheme:       Interaction-force discretisation (``"standard"`` or
                       ``"pressure_tensor"``).
         wall_fraction: Initial uniform wall wetting ``psi_w / psi(rho_l)``.
+        theta_target: Optional target equilibrium contact angle (degrees).
+                      When set, ``wall_fraction`` is derived from
+                      ``calibration`` via the Huang-2007 calibration-based
+                      inversion (:mod:`tensorlbm.contact_angle_inversion`)
+                      instead of the Young relation, which is systematically
+                      wrong for SC-LBM walls (measured slope ratio ~3-5x, grid dependent;
+                      see benchmarks/xval_huang2007_contact_angle_inversion).
+                      The calibration must come from the same grid
+                      (nx, ny, radius, steps) as the target run.
+        calibration:  ``CalibrationResult`` from
+                      ``tensorlbm.contact_angle_inversion.calibrate``;
+                      required together with ``theta_target``.
         dtype:        Torch dtype of the distribution.
         compile_step: Wrap the fused step in ``torch.compile``.
         drive:        How a body force is distributed over the phases.
@@ -314,6 +326,8 @@ class WallStepper:
         forcing: str = "edm",
         scheme: str = "standard",
         wall_fraction: float = 0.6,
+        theta_target: float | None = None,
+        calibration=None,
         dtype: torch.dtype = torch.float32,
         compile_step: bool = False,
         drive: str = "uniform",
@@ -334,6 +348,23 @@ class WallStepper:
         self.drive = drive
         self.solid = channel.solid_mask(self.device)
         self.psi_l = float(psi_fn(torch.tensor(self.rho_l, dtype=dtype)))
+        if theta_target is not None:
+            if calibration is None:
+                raise ValueError(
+                    "theta_target requires a calibration object "
+                    "(tensorlbm.contact_angle_inversion.calibrate)"
+                )
+            # Lazy import: contact_angle_inversion imports this module.
+            from ..contact_angle_inversion import invert
+
+            fw = invert(calibration, float(theta_target))
+            if not math.isfinite(fw):
+                raise ValueError(
+                    f"theta_target={theta_target} deg outside calibration "
+                    f"range {tuple(calibration.valid_range)} (cos space); "
+                    "run a wider sweep"
+                )
+            wall_fraction = float(fw)
         self.wall_psi = self.uniform_wall(wall_fraction)
         self._step_fn = self._raw_step
         if compile_step:  # pragma: no cover - depends on the torch build

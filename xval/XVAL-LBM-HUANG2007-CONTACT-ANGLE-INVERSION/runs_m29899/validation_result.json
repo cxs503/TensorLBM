@@ -1,0 +1,193 @@
+{
+  "calibration": {
+    "nx": 128,
+    "ny": 64,
+    "radius": 15.0,
+    "steps": 8000,
+    "wall_rows": 2,
+    "psi_l": 0.8587183952331543,
+    "psi_v": 0.14751529693603516,
+    "points": [
+      {
+        "f_w": 0.3,
+        "theta_measured": 180.0,
+        "cos_measured": -1.0,
+        "status": "ok",
+        "n_contour": 0,
+        "drift_deg": 0.0
+      },
+      {
+        "f_w": 0.35,
+        "theta_measured": 157.1885235713351,
+        "cos_measured": -0.9217855131558463,
+        "status": "ok",
+        "n_contour": 0,
+        "drift_deg": 0.0
+      },
+      {
+        "f_w": 0.4,
+        "theta_measured": 140.8904850686348,
+        "cos_measured": -0.7759416620021435,
+        "status": "ok",
+        "n_contour": 0,
+        "drift_deg": 0.0
+      },
+      {
+        "f_w": 0.45,
+        "theta_measured": 128.4156366322558,
+        "cos_measured": -0.6213616354872118,
+        "status": "ok",
+        "n_contour": 0,
+        "drift_deg": 0.0
+      },
+      {
+        "f_w": 0.5,
+        "theta_measured": 117.9382121460172,
+        "cos_measured": -0.46851911798504553,
+        "status": "ok",
+        "n_contour": 0,
+        "drift_deg": 0.0
+      },
+      {
+        "f_w": 0.55,
+        "theta_measured": 105.57272310053989,
+        "cos_measured": -0.2684612557123486,
+        "status": "ok",
+        "n_contour": 0,
+        "drift_deg": 0.0
+      },
+      {
+        "f_w": 0.6,
+        "theta_measured": 93.79477200087302,
+        "cos_measured": -0.0661828549329582,
+        "status": "ok",
+        "n_contour": 0,
+        "drift_deg": 0.0
+      },
+      {
+        "f_w": 0.65,
+        "theta_measured": 83.49829254631867,
+        "cos_measured": 0.113232822843073,
+        "status": "ok",
+        "n_contour": 0,
+        "drift_deg": 0.0
+      },
+      {
+        "f_w": 0.7,
+        "theta_measured": 73.51152844953282,
+        "cos_measured": 0.2838224154105356,
+        "status": "ok",
+        "n_contour": 0,
+        "drift_deg": 0.0
+      },
+      {
+        "f_w": 0.75,
+        "theta_measured": 61.666676471752815,
+        "cos_measured": 0.4746002191178569,
+        "status": "ok",
+        "n_contour": 0,
+        "drift_deg": 0.0
+      },
+      {
+        "f_w": 0.8,
+        "theta_measured": 49.14710333590943,
+        "cos_measured": 0.654119199119304,
+        "status": "ok",
+        "n_contour": 0,
+        "drift_deg": 0.0
+      }
+    ],
+    "fw_values": [
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8
+    ],
+    "cos_values": [
+      -1.0,
+      -0.9217855131558463,
+      -0.7759416620021435,
+      -0.6213616354872118,
+      -0.46851911798504553,
+      -0.2684612557123486,
+      -0.0661828549329582,
+      0.113232822843073,
+      0.2838224154105356,
+      0.4746002191178569,
+      0.654119199119304
+    ],
+    "valid_range": [
+      0.3,
+      0.8
+    ],
+    "young_slope": 1.207416555537006,
+    "measured_slope": 3.4376284248440054,
+    "slope_ratio": 2.8470939950919414,
+    "neutral_fw_young": 0.17178541621433724,
+    "neutral_fw_measured": 0.6186646051472802
+  },
+  "test_results": [
+    {
+      "theta_target": 80.0,
+      "fw": 0.6677078079367489,
+      "theta_measured": 80.07246128852807,
+      "error_deg": 0.0725,
+      "error_pct": 0.0906,
+      "status": "ok",
+      "converged": true,
+      "drift_deg": 0.0,
+      "n_samples": 16,
+      "runtime_s": 29.36
+    },
+    {
+      "theta_target": 100.0,
+      "fw": 0.5734362832808886,
+      "theta_measured": 100.14175872149816,
+      "error_deg": 0.1418,
+      "error_pct": 0.1418,
+      "status": "ok",
+      "converged": true,
+      "drift_deg": 0.0,
+      "n_samples": 16,
+      "runtime_s": 26.34
+    },
+    {
+      "theta_target": 120.0,
+      "fw": 0.4897015298722399,
+      "theta_measured": 119.79606184066068,
+      "error_deg": 0.2039,
+      "error_pct": 0.1699,
+      "status": "ok",
+      "converged": true,
+      "drift_deg": 0.0,
+      "n_samples": 16,
+      "runtime_s": 27.46
+    },
+    {
+      "theta_target": 140.0,
+      "fw": 0.4032013252637816,
+      "theta_measured": 140.8904850686348,
+      "error_deg": 0.8905,
+      "error_pct": 0.6361,
+      "status": "ok",
+      "converged": true,
+      "drift_deg": 0.0,
+      "n_samples": 16,
+      "runtime_s": 27.55
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "max_error_pct": 0.6361,
+    "pass_rate": 100.0
+  }
+}
