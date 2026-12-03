@@ -1,0 +1,36 @@
+{
+  "scope": "Historical m29657 periodic D3Q19 BGK Taylor–Green ladder. The recorded 15% error gate passed at all three grids, while the 3% target failed. The recorded evidence covers a periodic domain without forcing or walls. Current scientific acceptance is unevaluated.",
+  "criteria": {
+    "historical_velocity_relative_l2_lt": 0.15,
+    "historical_velocity_relative_l2_target_lt": 0.03,
+    "recorded_target_pass": false,
+    "historical_contract": "benchmarks/verified/fused_push_pull_aa_pattern_3d/EVIDENCE.json"
+  },
+  "source": [
+    "benchmarks/verified/fused_push_pull_aa_pattern_3d/run.py",
+    "benchmarks/verified/fused_push_pull_aa_pattern_3d/verify.py",
+    "src/tensorlbm/fused_push_pull3d.py",
+    "src/tensorlbm/solver3d.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/m29657/REPORT.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/verified/fused_push_pull_aa_pattern_3d/result.json"
+  ],
+  "evidence": [
+    "benchmarks/verified/fused_push_pull_aa_pattern_3d/EVIDENCE.json",
+    "docs/m29657/figures/fig1_3d_error_ladder.png",
+    "docs/m29657/figures/fig2_3d_fields_n32.png",
+    "docs/m29657/figures/fig3_3d_decay_rate.png",
+    "docs/m29657/figures/fig4_2d_context.png"
+  ],
+  "references": [
+    {
+      "title": "Periodic single-mode 3-D Taylor–Green analytic reference and discrete decay rate",
+      "source": "benchmarks/verified/fused_push_pull_aa_pattern_3d/result.json"
+    }
+  ]
+}

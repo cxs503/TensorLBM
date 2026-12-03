@@ -1,6 +1,6 @@
 # Benchmark status (generated 2026-10-05, after the 22-agent marine sweep)
 
-verified: **93** | pending: **64**  (counts machine-refreshed by `benchmarks/status_ledger.py --write`)
+verified: **94** | pending: **64**  (counts machine-refreshed by `benchmarks/status_ledger.py --write`)
 
 These are **directory inventory counts**, not counts of scientifically validated LBM capabilities.
 See [the validation matrix](validation_matrix/STATUS_MATRIX.md) for numeric verdicts and separately admitted LBM benchmark passes. Synthetic, reference-only and correlation-only results cannot supply those passes.
@@ -29,6 +29,7 @@ are re-audited from their cited sources by `validation_matrix/reference_audit.py
 | `cylinder_3d` | 3D extruded cyl Re=40: +2.45%/-0.19% (surface-only Ladd MEM, span 2.64%) |
 | `droplet_oscillation` | analytic / standard case |
 | `floating_body_free_decay` | 6DOF still-water free-decay eigenfrequency: heave +1.07%/+0.26%, roll +1.21%/+0.30% |
+| `fused_push_pull_aa_pattern_3d` | Historical m29657 periodic D3Q19 Taylor–Green ladder. The recorded error met the 15% owner gate and missed the 3% target. [Report and limitations](../docs/m29657/REPORT.md). Current scientific rerun pending. |
 | `kovasznay_2d` | analytic / standard case |
 | `laplace_droplet` | analytic / standard case |
 | `maneuvering_steady_turn` | steady turning response: R +0.009%, beta -0.011%, span <0.001% (given-derivative closure) |
@@ -107,7 +108,7 @@ are re-audited from their cited sources by `validation_matrix/reference_audit.py
 <!-- STATUS_LEDGER:BEGIN -->
 ### verified 机器台账（自动生成，勿手改）
 
-verified 目录 **93** · STATUS.md 人工表已写 note 的 **38** · advertised header verified=93 pending=64
+verified 目录 **94** · STATUS.md 人工表已写 note 的 **39** · advertised header verified=94 pending=64
 
 人工表未覆盖 **55** 个目录（notes 待补；下表由目录扫描生成，覆盖=该目录是否已出现在上方人工表）：
 
@@ -136,6 +137,7 @@ verified 目录 **93** · STATUS.md 人工表已写 note 的 **38** · advertise
 | `floating_body_free_decay` | yes |
 | `forchheimer_weak_inertia` | **no** |
 | `fused_push_pull_aa_pattern` | **no** |
+| `fused_push_pull_aa_pattern_3d` | yes |
 | `fwh_acoustics` | **no** |
 | `fwh_rotating` | **no** |
 | `graetz_tube` | **no** |

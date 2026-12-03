@@ -1,34 +1,21 @@
-"""Evidence-bundle tests for the m29639 rework (XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS).
+"""Static checks for the archived m29639 contact-angle delivery and its path map."""
 
-These tests assert the *maturity-gate contract* on the shipped evidence bundle,
-so the delivery can be judged by machine before an auditor looks at it:
-
-* ``test_judge_keys_are_plain_paths_that_exist`` -- every ``impl_files`` /
-  ``entry`` / ``run_artifacts`` path in ``evidence.json`` is a *clean* path
-  (no parenthetical description appended, which is what made the previous
-  round's evidence fail the platform gate) and resolves in the repository tree;
-* ``test_impl_files_are_not_placeholders`` -- the implementation files have
-  real bodies (no ``pass`` / ``NotImplementedError`` placeholders);
-* ``test_integration_callers_are_greppable`` -- the caller strings really occur
-  in ``*.py`` files of the repository (the platform gate greps for them);
-* ``test_benchmark_has_numeric_ref_got`` -- the benchmark block carries
-  numeric ref/got/error rows;
-* ``test_repro_cmd_is_executable_shape`` -- the repro command is a real
-  command string (not a placeholder).
-"""
 
 from __future__ import annotations
 
+import hashlib
 import json
 import pathlib
 import re
 import subprocess
-import sys
-
-import pytest
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
-EVIDENCE = REPO / "xval" / "XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS" / "evidence" / "m29639" / "evidence.json"
+EVIDENCE = (
+    REPO / "development/verification/contact-angle/m29639/evidence/m29639/evidence.json"
+)
+MIGRATIONS = REPO / "docs/architecture/migrations"
+CONTACT_ANGLE_RECEIPT = MIGRATIONS / "contact-angle-m29639-followup-2026-12-03.json"
+AUDIT_RECEIPT = MIGRATIONS / "work-m29664-root-handoff-2026-12-03.json"
 
 PLACEHOLDER_PAT = re.compile(
     r"NotImplementedError|raise TODO|pass\s*#\s*placeholder|^\s*pass\s*$", re.M
@@ -40,32 +27,47 @@ def _load_evidence() -> dict:
     return json.loads(EVIDENCE.read_text())
 
 
-def _resolve(p: str) -> pathlib.Path | None:
-    cand = pathlib.Path(p)
-    if cand.is_absolute():
-        return cand if cand.exists() else None
-    return cand if (REPO / cand).exists() else None
-
-
-def test_judge_keys_are_plain_paths_that_exist():
-    """Every impl/entry/run-artifact path is clean (no ' (desc)' suffix) and exists."""
+def test_historical_evidence_paths_and_known_gaps():
+    """Every recorded path resolves or is listed as a missing original figure."""
     ev = _load_evidence()
+    compatibility = json.loads(CONTACT_ANGLE_RECEIPT.read_text())["compatibility"]
+    path_map = compatibility["historical_path_map"]
+    visited = set()
+    unresolved = set()
     for key in ("impl_files", "entry", "run_artifacts"):
         paths = ev[key]
-        assert isinstance(paths, list) and len(paths) > 0, f"{key} empty"
-        for p in paths:
-            # the previous round's failure mode: 'path (description)' appended
-            assert " (" not in p, f"{key} path has description suffix: {p!r}"
-            assert _resolve(p) is not None, f"{key} path does not resolve: {p!r}"
+        assert isinstance(paths, list) and paths, f"{key} empty"
+        for path in paths:
+            relative = pathlib.PurePosixPath(path)
+            assert " (" not in path, f"{key} path has description suffix: {path!r}"
+            assert not relative.is_absolute() and ".." not in relative.parts, path
+            visited.add(path)
+            if not (REPO / path_map.get(path, path)).is_file():
+                unresolved.add(path)
+
+    assert path_map.keys() <= visited
+    assert unresolved == set(compatibility["missing_original_figures"])
+    assert unresolved <= set(ev["run_artifacts"])
+
+
+def test_archived_deliveries_preserve_original_bytes():
+    for receipt in (CONTACT_ANGLE_RECEIPT, AUDIT_RECEIPT):
+        for entry in json.loads(receipt.read_text())["entries"]:
+            archived = (REPO / entry["new_path"]).read_bytes()
+            assert len(archived) == entry["size_bytes"], entry["new_path"]
+            assert hashlib.sha256(archived).hexdigest() == entry["original_sha256"], (
+                entry["new_path"]
+            )
 
 
 def test_impl_files_are_not_placeholders():
     """"At least one impl file has a real (non-placeholder) body."""
     ev = _load_evidence()
     ok = 0
-    for p in ev["impl_files"]:
-        f = _resolve(p)
-        if f is None or not f.is_file():
+    path_map = json.loads(CONTACT_ANGLE_RECEIPT.read_text())["compatibility"]["historical_path_map"]
+    for path in ev["impl_files"]:
+        f = REPO / path_map.get(path, path)
+        if not f.is_file():
             continue
         txt = f.read_text(errors="ignore")
         body = "\n".join(
