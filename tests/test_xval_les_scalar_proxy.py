@@ -25,24 +25,20 @@ from __future__ import annotations
 
 import json
 import math
-import sys
 from pathlib import Path
 
 import numpy as np
 import pytest
 import torch
 
+from benchmarks.xval_les_scalar_proxy import oss_port as OSS
+
+from tensorlbm.d2q9 import C as C2D, W as W2D, equilibrium, macroscopic
+from tensorlbm.solver import collide_bgk
+from tensorlbm.turbulence.turbulence import _neq_stress_norm_2d, _smagorinsky_tau
+
 ROOT = Path(__file__).resolve().parents[1]
 BENCH = ROOT / "benchmarks" / "xval_les_scalar_proxy"
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(BENCH))
-
-import oss_port as OSS  # noqa: E402
-
-from tensorlbm.d2q9 import C as C2D, W as W2D, equilibrium, macroscopic  # noqa: E402
-from tensorlbm.solver import collide_bgk  # noqa: E402
-from tensorlbm.turbulence.turbulence import _neq_stress_norm_2d, _smagorinsky_tau  # noqa: E402
-
 CS_OWN = 0.1
 SC_OSS = 0.17
 

@@ -29,19 +29,14 @@ import numpy as np
 import pytest
 import torch
 
-REPO = pathlib.Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO / "src"))
-sys.path.insert(0, str(REPO / "benchmarks" / "verified" / "fused_push_pull_aa_pattern"))
-sys.path.insert(
-    0, str(REPO / "benchmarks" / "verified" / "fused_push_pull_aa_pattern" / "evidence" / "m17839")
+from benchmarks.verified.fused_push_pull_aa_pattern import ordering_audit
+from benchmarks.verified.fused_push_pull_aa_pattern.evidence.m17839.oss_port import (
+    OSSFusedStepper,
 )
+from tensorlbm.fused_push_pull import FusedPushPullStepper
+from tensorlbm.solver import collide_bgk, stream
 
-from oss_port import OSSFusedStepper  # noqa: E402
-
-import ordering_audit  # noqa: E402
-from tensorlbm.fused_push_pull import FusedPushPullStepper  # noqa: E402
-from tensorlbm.solver import collide_bgk, stream  # noqa: E402
-
+REPO = pathlib.Path(__file__).resolve().parents[1]
 EVID = REPO / "benchmarks" / "verified" / "fused_push_pull_aa_pattern" / "evidence" / "m29563"
 
 

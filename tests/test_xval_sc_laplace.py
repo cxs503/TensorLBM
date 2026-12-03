@@ -14,23 +14,18 @@ Guards the *cross-validation* itself (not the physics benchmark, which lives in
 
 from __future__ import annotations
 
-import sys
-from pathlib import Path
+from importlib import import_module
 
 import numpy as np
 import pytest
 
-REPO = Path(__file__).resolve().parents[1]
-XVAL = REPO / "xval" / "XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION"
-sys.path.insert(0, str(XVAL))
-sys.path.insert(0, str(REPO / "src"))
-
-ref_sc = pytest.importorskip("ref_sc")
+CASE = "xval.XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION"
+ref_sc = pytest.importorskip(f"{CASE}.ref_sc")
+run_xval = import_module(f"{CASE}.run_xval")
 
 
 def _torch_solver():
     pytest.importorskip("torch")
-    import run_xval
 
     return run_xval.TorchSolver(threads=2)
 
@@ -38,7 +33,6 @@ def _torch_solver():
 def test_reference_impl_matches_library_step_by_step():
     """ref_sc.py and TensorLBM produce the same distribution function."""
     lib = _torch_solver()
-    import run_xval
 
     L, R = 32, 8.0
     rho0, _ = run_xval.init_droplet(L, R)
@@ -101,7 +95,6 @@ def test_maxwell_coexistence_is_self_consistent():
 @pytest.mark.parametrize("R", [8.0, 12.0])
 def test_droplet_laplace_short_run(R):
     """Short-run Young-Laplace check: converged dp in a plausible range."""
-    import run_xval
 
     lib = _torch_solver()
     row = run_xval.run_case(
@@ -118,7 +111,6 @@ def test_droplet_laplace_short_run(R):
 
 def test_laplace_pressure_decreases_with_radius():
     """dp ~ 1/R: the two radii of the short run must be ordered."""
-    import run_xval
 
     lib = _torch_solver()
     rows = [

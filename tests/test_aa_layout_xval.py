@@ -9,17 +9,12 @@ executable evidence rather than to a re-derivation.
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 import pytest
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "benchmarks" / "xval_lbt_layout_pattern"))
-
-from tensorlbm.aa_layout import (  # noqa: E402
+from tensorlbm.aa_layout import (
     D2Q9_DX,
     D2Q9_DY,
     D2Q9_MASK,
@@ -33,6 +28,7 @@ from tensorlbm.aa_layout import (  # noqa: E402
     equilibrium_d2q9,
 )
 
+ROOT = Path(__file__).resolve().parents[1]
 REF_FILE = ROOT / "artifacts" / "xval_lbt_layout" / "lbt_ref_layout.json"
 
 
@@ -115,7 +111,7 @@ def test_dense_roundtrip_drops_no_masked_slot():
 
 def test_poiseuille_matches_analytic_and_production_kernels():
     """Physics gate: analytic Poiseuille (<15 %) and storage transparency."""
-    import run_xval
+    from benchmarks.xval_lbt_layout_pattern import run_xval
 
     ny, nx, tau, force = 9, 4, 0.8, 2e-5
     nu = (tau - 0.5) / 3.0
