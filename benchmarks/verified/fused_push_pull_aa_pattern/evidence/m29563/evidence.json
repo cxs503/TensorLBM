@@ -1,0 +1,101 @@
+{
+  "benchmark": {
+    "gate_pct": 0.15,
+    "note": "ref = closed-form / upstream CUDA kernel; got = this repository's fused push-pull kernel; every number read back from result.json and ordering_audit.json (no hand-copying)",
+    "rows": [
+      {
+        "abs_error": 0.00011860343478575786,
+        "got": 0.16678527010145242,
+        "metric": "nu_inverted_from_energy_decay",
+        "passed": true,
+        "ref": 0.16666666666666666,
+        "rel_error": 0.0007116206087145471,
+        "source": "closed-form Taylor-Green energy decay E(t)=E0*exp(-4 nu k^2 t)",
+        "tolerance_rel": 0.15
+      },
+      {
+        "abs_error": 0.0011212279241876186,
+        "got": 0.0011212279241876186,
+        "metric": "tg_ux_rel_l2_grid64",
+        "passed": true,
+        "ref": 0.0,
+        "rel_error": 0.0011212279241876186,
+        "source": "closed-form Taylor-Green velocity field (relative L2)",
+        "tolerance_rel": 0.15
+      },
+      {
+        "abs_error": 0.0011212279241885413,
+        "got": 0.0011212279241885413,
+        "metric": "tg_uy_rel_l2_grid64",
+        "passed": true,
+        "ref": 0.0,
+        "rel_error": 0.0011212279241885413,
+        "source": "closed-form Taylor-Green velocity field (relative L2)",
+        "tolerance_rel": 0.15
+      },
+      {
+        "abs_error": 0.0,
+        "got": 0.0,
+        "metric": "fidelity_max_abs_vs_upstream_cuda_port",
+        "passed": true,
+        "ref": 0.0,
+        "rel_error": null,
+        "source": "lbm-principles-practice/code ch.13 gpu_stream_collide_save (independent NumPy transliteration, non-equilibrium IC)",
+        "tolerance_rel": 0.15
+      },
+      {
+        "abs_error": 0.0002854813042882743,
+        "got": 0.0002854813042882743,
+        "metric": "ordering_state_rel_l2_vs_textbook_ab",
+        "passed": null,
+        "ref": 0.0,
+        "rel_error": null,
+        "source": "documented operator-ordering difference (upstream CS vs textbook SC), non-error: reported for transparency",
+        "tolerance_rel": null
+      }
+    ]
+  },
+  "entry": [
+    "benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/run_m29563.py",
+    "benchmarks/verified/fused_push_pull_aa_pattern/run.py",
+    "benchmarks/verified/fused_push_pull_aa_pattern/ordering_audit.py"
+  ],
+  "external_anchor": "benchmarks/verified/fused_push_pull_aa_pattern/evidence/m17839/ref/PROVENANCE.json",
+  "impl_files": [
+    "src/tensorlbm/fused_push_pull.py",
+    "src/tensorlbm/aa_fused_push_pull.py",
+    "src/tensorlbm/solver.py",
+    "benchmarks/verified/fused_push_pull_aa_pattern/ordering_audit.py"
+  ],
+  "integration_callers": [
+    "from .fused_push_pull import FusedPushPullStepper",
+    "kernel=\"fused_push_pull\"",
+    "tensorlbm.fused_push_pull"
+  ],
+  "level": 4,
+  "notes": {
+    "benchmark_ab_ux_lu2": 0.0011212279241848769,
+    "degeneracy_fix": "the previous equivalence arm started from an equilibrium state (C f_eq = f_eq), which made 'fused == collide_bgk(ab)' a tautology; m29563 repeats the comparison from a non-equilibrium state and certifies the upstream fidelity against the independent NumPy transliteration of the upstream CUDA kernel",
+    "entry_symbols": "FusedPushPullStepper (src/tensorlbm/fused_push_pull.py); solver.step_stream_collide(kernel='fused_push_pull') (src/tensorlbm/solver.py)"
+  },
+  "repro_cmd": "python benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/run_m29563.py",
+  "run_artifacts": [
+    "benchmarks/verified/fused_push_pull_aa_pattern/result.json",
+    "benchmarks/verified/fused_push_pull_aa_pattern/ordering_audit.json",
+    "benchmarks/verified/fused_push_pull_aa_pattern/figures/fig1_error_vs_grid.png",
+    "benchmarks/verified/fused_push_pull_aa_pattern/figures/fig2_fields.png",
+    "benchmarks/verified/fused_push_pull_aa_pattern/figures/fig3_conservation.png",
+    "benchmarks/verified/fused_push_pull_aa_pattern/figures/fig4_ordering.png",
+    "benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/result.json",
+    "benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/ordering_audit.json",
+    "benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/evidence.json",
+    "benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/gate_selfcheck.json",
+    "benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/run_stdout.txt"
+  ],
+  "scope": "m29563 XVAL-LBM-FUSED-PUSH-PULL-AA-PATTERN",
+  "tests": [
+    "tests/test_fused_push_pull_xval.py",
+    "tests/test_fused_push_pull_integration.py",
+    "tests/test_fused_push_pull_ordering_audit.py"
+  ]
+}

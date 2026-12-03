@@ -410,20 +410,34 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 "standalone-benchmark-evidence-index-2026-11-28.json"
             ).read_text()
         )
+        refresh = json.loads(
+            (
+                ROOT / "docs/architecture/migrations/"
+                "concurrent-rayleigh-taylor-poiseuille-evidence-2026-12-03.json"
+            ).read_text()
+        )
+        rayleigh_taylor = refresh["rayleigh_taylor"]
+        preserved = {row["path"]: row["new_path"] for row in rayleigh_taylor["historical_paths"]}
         records = {row["id"]: row for row in self.registry("--json")}
         owners = {}
         for case in ledger["cases"]:
             record = records[case["case_id"]]
             self.assertEqual(record["current_acceptance"], "not_evaluated")
             results = record["variants"][0]["results"]
-            self.assertEqual(results, case["result_paths"])
+            expected = [preserved.get(path, path) for path in case["result_paths"]]
+            if case["case_id"] == rayleigh_taylor["case_id"]:
+                expected.extend(case["result_paths"])
+                for path in expected:
+                    measured = json.loads((ROOT / path).read_text())
+                    self.assertEqual(measured["verdict"]["status"], "FAIL", path)
+            self.assertEqual(results, expected)
             for path in results:
                 self.assertNotIn(path, owners)
                 owners[path] = case["case_id"]
         for row in ledger["entries"]:
             self.assertEqual(row["old_path"], row["new_path"])
             self.assertTrue(row["byte_identical"])
-            data = (ROOT / row["new_path"]).read_bytes()
+            data = (ROOT / preserved.get(row["new_path"], row["new_path"])).read_bytes()
             self.assertEqual(len(data), row["size_bytes"])
             self.assertEqual(hashlib.sha256(data).hexdigest(), row["original_sha256"])
             blob = b"blob %d\0" % len(data) + data
