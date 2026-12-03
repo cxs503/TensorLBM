@@ -22,3 +22,19 @@ python tools/benchmark_registry.py --case benchmarks/case_pool/oscillatory_cylin
 ```
 
 The [earlier independent m17888 audit](../../../development/audit/m17888/README.md) records the original m17844 delivery limits and historical failed comparison. It does not change the current acceptance.
+
+## Morison inertia follow-up
+
+The [m29724 ladder setup](../../LBM-OSC-CYL-INERTIA-CM2/case.json) used
+three cylinder resolutions with the same 15% threshold. The [archived
+verdict](../../LBM-OSC-CYL-INERTIA-CM2/verdict.json) records 0/3 passes and
+23.8% error at the finest resolution. The [m29809 diagnosis](../../../docs/m29809/diagnosis.md)
+describes the open reference-convention and numerical-bias hypotheses.
+The diagnosis reused the m29724 results. The raw per-resolution outputs and
+figure listed in the verdict are currently untracked.
+
+The original checkout command remains available with an explicit output path:
+
+```sh
+PYTHONPATH=src python benchmarks/LBM-OSC-CYL-INERTIA-CM2/run.py --out outputs/oscillatory-inertia-cm2
+```

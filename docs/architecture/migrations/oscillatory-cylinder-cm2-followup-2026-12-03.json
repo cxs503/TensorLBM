@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "base_main": "06fb32bfc1c80137f73beaef03169c2991e66c90",
+  "base_main_tree": "fe6b0e5fd6656eb7c770e429a6c6db7de9f3ba26",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "registry_owner": "benchmarks/case_pool/oscillatory_cylinder_inertia",
+  "origin_prs": [
+    3246
+  ],
+  "entries": [
+    {
+      "old_path": "benchmarks/LBM-OSC-CYL-INERTIA-CM2/run.py",
+      "new_path": "benchmarks/LBM-OSC-CYL-INERTIA-CM2/run.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "7c277b96d2c15fe707bf0d1f8d3f41be0eda851a",
+      "original_sha256": "cc36c32ca54a348cd0af82c4eb0ad4c36a476a0415ed3feda12707f3aba0958c"
+    },
+    {
+      "old_path": "benchmarks/LBM-OSC-CYL-INERTIA-CM2/case.json",
+      "new_path": "benchmarks/LBM-OSC-CYL-INERTIA-CM2/case.json",
+      "original_git_mode": "100644",
+      "original_git_blob": "c380e3fa223884b61403bf86f224b40c5b8ee61c",
+      "original_sha256": "291cb9270b40d5d1ca98e67148f02386b49fe778ab6315e304ea3c4f61df0399"
+    },
+    {
+      "old_path": "benchmarks/LBM-OSC-CYL-INERTIA-CM2/verdict.json",
+      "new_path": "benchmarks/LBM-OSC-CYL-INERTIA-CM2/verdict.json",
+      "original_git_mode": "100644",
+      "original_git_blob": "2d353b2072e45306c2b2dca50a3b154d45e23f13",
+      "original_sha256": "3fba40e7f78abf02cd48a4afb87a53b202c74361083b3f608eae5ea437d51560"
+    },
+    {
+      "old_path": "docs/m29809/diagnosis.md",
+      "new_path": "docs/m29809/diagnosis.md",
+      "original_git_mode": "100644",
+      "original_git_blob": "27c8159e8419b52ae32ce0ff2aae4d06c0709e8a",
+      "original_sha256": "a41d8060ca6e286e35e20133a518b76e527f82136bedc3985d1ec9a145f286d8"
+    }
+  ],
+  "dependencies": [
+    "src/tensorlbm/oscillatory_cylinder_inertia.py",
+    "benchmarks/case_pool/oscillatory_cylinder_inertia/historical_survey/predeclared.json"
+  ],
+  "compatibility": {
+    "checkout_command": "PYTHONPATH=src python benchmarks/LBM-OSC-CYL-INERTIA-CM2/run.py --out runs/osc_cyl_cm2",
+    "published_diagnosis": "docs/m29809/diagnosis.md",
+    "discovery_command": "python tools/benchmark_registry.py --case benchmarks/case_pool/oscillatory_cylinder_inertia"
+  },
+  "untracked_historical_run_artifacts": [
+    "runs/osc_cyl_cm2/res16/result.json",
+    "runs/osc_cyl_cm2/base/result.json",
+    "runs/osc_cyl_cm2/res32/result.json",
+    "runs/osc_cyl_cm2/res16/cm.json",
+    "runs/osc_cyl_cm2/base/cm.json",
+    "runs/osc_cyl_cm2/res32/cm.json",
+    "runs/osc_cyl_cm2/verdict.json",
+    "runs/osc_cyl_cm2/fig_cm_ladder.png"
+  ],
+  "historical_verdict": "FAIL (0/3; finest error 0.23795373313386436; tolerance 0.15)",
+  "scientific_acceptance": "not_evaluated_on_this_change"
+}
