@@ -60,6 +60,8 @@ The [historical import restoration ledger](migrations/restore-historical-import-
 
 The [concurrent XVAL evidence ledger](migrations/concurrent-xval-evidence-2026-12-02.json) archives the exact earlier NEBB and wetting evidence, registers the later evidence at its existing paths, and records the fresh CPU cavity baseline failure.
 
+The [Allen–Cahn pressure-evolution placement ledger](migrations/allen-cahn-pressure-evolution-placement-2026-12-02.json) moves all three root XVAL files beside their case and retains the runnable command and report URL.
+
 ## Existing first-level directory disposition
 
 | Existing directory | Target | Constraint or decision |

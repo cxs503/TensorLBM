@@ -1393,12 +1393,32 @@ class BenchmarkRegistryTests(unittest.TestCase):
             ]
         )
         receipt = self.xval_revision_receipt()
+        placement = json.loads(
+            (
+                ROOT / "docs/architecture/migrations/"
+                "allen-cahn-pressure-evolution-placement-2026-12-02.json"
+            ).read_text()
+        )
+        pressure_moves = {row["old_path"]: row for row in placement["entries"]}
         for case_id, paths in receipt["newly_associated_xval_paths"].items():
             self.assertEqual(records[case_id]["current_acceptance"], "not_evaluated")
-            for path in paths:
+            for original in paths:
+                path = original
+                if row := pressure_moves.pop(original, None):
+                    self.assertNotIn(original, assets)
+                    path = row["new_path"]
+                    raw = (ROOT / path).read_bytes()
+                    self.assertEqual(hashlib.sha256(raw).hexdigest(), row["current_sha256"])
+                    for edit in reversed(row["path_edits"]):
+                        self.assertEqual(raw.count(edit["after"].encode()), 1)
+                        raw = raw.replace(edit["after"].encode(), edit["before"].encode())
+                    prior = receipt["associated_asset_fingerprints_at_base"][original]
+                    self.assertEqual(hashlib.sha256(raw).hexdigest(), prior["sha256"])
+                    self.assertEqual(len(raw), prior["size_bytes"])
                 self.assertEqual(
                     {link["case_id"] for link in assets[path]["case_links"]}, {case_id}, path
                 )
+        self.assertFalse(pressure_moves)
         transfer_path = (
             ROOT / "docs/architecture/migrations/scmp-planar-interface-archive-2026-12-02.json"
         )

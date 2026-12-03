@@ -10,7 +10,7 @@ PYTHONPATH=src python3 scripts/xval_m18194_pf_pressure_evolution.py
 - 资源：12 workers 并行，wall ≈ 360 s（12 核）；单核 ≈ 30 min。
 - 输出：`artifacts/xval_m18194/{summary.json, run.log, oss_extract.json, fields.npz, fig1_laplace.png, fig2_fields.png, fig3_profiles.png, fig4_taylor_green.png, figures.json}`
 - 机器可读判据：`summary.json` 的 `gates` 字段（G1-G4，预注册阈值见
-  `xval/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD/predeclared_m29176.json`）。
+  `benchmarks/cross_validation/allen_cahn_pressure_evolution_history/predeclared_m29176.json`）。
 - 退出码：0 = 四门全 PASS；非 0 = 有门 FAIL（honest FAIL，不粉饰）。
 - 可选参数：`--quick`（减步数冒烟）、`--workers N`、`--steps N`、`--grid N`。
 - OSS 取证：若 `TCLB_ROOT`（默认 /tmp/TCLB）存在 `models/multiphase/d2q9_pf_pressureEvolution/`
