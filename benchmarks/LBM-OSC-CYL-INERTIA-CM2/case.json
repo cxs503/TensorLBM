@@ -1,0 +1,33 @@
+{
+  "code": "LBM-OSC-CYL-INERTIA-CM2",
+  "title": "Circular cylinder in harmonic oscillatory flow: Morison inertia coefficient C_M vs exact potential-flow value 2.0",
+  "anchor": "BENCH-LBM-OSC-CYL-INERTIA-CM2",
+  "physics": "Fixed circular cylinder in a doubly-periodic box driven by a uniform harmonic body force (Guo 2nd-order source); the in-phase (inertial) force coefficient C_M from Morison least-squares decomposition is compared with the exact ideal-fluid value C_M=1+C_a=2 (C_a=1 for a circular cylinder)",
+  "params": {
+    "grid": "resolution ladder D in {16, 24, 32} lattice cells (res16/base/res32), predeclared pass rule: |C_M(E1)-2.00|/2.00 <= 15% at finest AND >=2 of 3 resolutions pass",
+    "regime": "KC=1.0 (inertia-dominated, drag basis <1% of force energy), Ma=0.0693<0.1",
+    "lattice": "D2Q9 BGK + Guo harmonic body force (tensorlbm.boussinesq.apply_guo_forcing)",
+    "boundary": "halfway bounce-back on the cylinder (D_halfway wetted diameter headline)",
+    "fit_window": "last 3 periods, transient 1.5 periods discarded",
+    "force_estimators": "E1 Ladd momentum exchange (primary) + E2 fluid momentum budget F=sum_fluid a(t)-dP/dt (independent cross-check)"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 2.0,
+      "source": "Morison, O'Brien, Johnson & Schaaf (1950); Sarpkaya (1986) -- ideal-fluid circular cylinder added-mass coefficient C_a=1 (m_a=rho*pi*D^2/4 per unit length), so C_M=1+C_a=2. Exact, machine-checkable.",
+      "locator": "benchmarks/case_pool/oscillatory_cylinder_inertia/historical_survey/predeclared.json::reference (value=2.0, source Morison 1950/Sarpkaya 1986)",
+      "quantity": "C_M (Morison inertia coefficient, circular cylinder, ideal fluid)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.15,
+    "quantity": "C_M (E1, D_halfway)"
+  },
+  "pass_rule": "|C_M(E1, D_halfway) - 2.00| / 2.00 <= 15% at the finest resolution run AND at least two of the three resolutions pass",
+  "stability_rule": "a run that produces a non-finite force/momentum or |C_M| > 10 is declared failed and excluded, not tuned",
+  "no_post_hoc_tuning": "geometry convention (D_halfway headline, D_area and D_input reported), fit window and thresholds are fixed before any run",
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-OSC-CYL-INERTIA-CM2/run.py --out runs/osc_cyl_cm2",
+  "compute_estimate": "~15 min CPU (3-resolution ladder, KC<=2, 4.5 periods each)",
+  "reuse": "src/tensorlbm/oscillatory_cylinder_inertia.py (run_arm, CASES res16/base/res32); Morison LS post-processing on the E1 Ladd trace with measured box-mean U(t)"
+}

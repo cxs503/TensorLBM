@@ -1,0 +1,35 @@
+{
+  "mission_id": 29724,
+  "round": 1,
+  "verdict": "FAIL",
+  "ref": {
+    "C_M": 2.0,
+    "source": "Morison, O'Brien, Johnson & Schaaf (1950); Sarpkaya (1986) -- ideal-fluid circular cylinder C_a=1, C_M=1+C_a=2",
+    "verified": "predeclared.json (benchmarks/case_pool/oscillatory_cylinder_inertia/historical_survey/predeclared.json::reference value=2.0) + module docstring (src/tensorlbm/oscillatory_cylinder_inertia.py: C_M=1+C_a=2, C_a=1 for a circular cylinder). Reference value confirmed; no change."
+  },
+  "got": {
+    "res16": {"CM_E1_halfway": 1.509832378092197, "CM_E1_area": 1.6840438063336047},
+    "base": {"CM_E1_halfway": 1.523663881295846, "CM_E1_area": 1.6392990865727637},
+    "res32": {"CM_E1_halfway": 1.5240925337322713, "CM_E1_area": 1.610432751160451}
+  },
+  "rel_error": {
+    "res16": {"halfway": 0.24508381095390153, "area": 0.15797809683319763},
+    "base": {"halfway": 0.23816805935207697, "area": 0.18035045671361816},
+    "res32": {"halfway": 0.23795373313386436, "area": 0.19478362441977448}
+  },
+  "tolerance": {"rel_tol": 0.15, "quantity": "C_M (E1, D_halfway)"},
+  "pass_rule": "|C_M(E1, D_halfway) - 2.00| / 2.00 <= 15% at the finest resolution AND >=2 of 3 pass",
+  "pass_count": 0,
+  "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-OSC-CYL-INERTIA-CM2/run.py --out runs/osc_cyl_cm2",
+  "artifacts": [
+    "runs/osc_cyl_cm2/res16/result.json",
+    "runs/osc_cyl_cm2/base/result.json",
+    "runs/osc_cyl_cm2/res32/result.json",
+    "runs/osc_cyl_cm2/res16/cm.json",
+    "runs/osc_cyl_cm2/base/cm.json",
+    "runs/osc_cyl_cm2/res32/cm.json",
+    "runs/osc_cyl_cm2/verdict.json",
+    "runs/osc_cyl_cm2/fig_cm_ladder.png"
+  ],
+  "notes": "FAIL: C_M(E1,D_halfway) = 1.510/1.524/1.524 at D=16/24/32, rel_error 24.5%/23.8%/23.8% vs ref 2.00 -- all 3 resolutions exceed the 15% tolerance (0/3 pass). Failure mode: the Ladd momentum-exchange in-phase force is systematically ~24% BELOW the ideal-fluid Morison value 2.0, and the error is roughly resolution-independent (no convergence to 2.0 on the D ladder). Internal consistency is good: the independent E2 fluid-momentum-budget estimator (F=sum_fluid a(t)-dP/dt) gives C_M=1.508/1.522/1.523, within 0.2% of E1, so the ~24% deficit is a systematic bias, not noise. Two caveats for the next round: (1) the module's own docstring (src/tensorlbm/oscillatory_cylinder_inertia.py) states that in a body-force-driven doubly-periodic box the Froude-Krylov term is ABSENT, so the 'conventional invariant' of this configuration is the added-mass coefficient C_a=1 (same-mask potential reference c_a~0.95-1.06), not the Morison C_M=1+C_a=2 -- the measured C_M=1.52 sits between C_a=1 and C_M=2, and even against C_a=1 it is +50% off, so the configuration does not reproduce either invariant; (2) the geometry convention matters at the 15% budget: C_M scales as 1/D^2, and with D_input (D=16) the res16 C_M=1.74 is -13% (inside tolerance) while the predeclared headline D_halfway gives -24.5%. Next-step suggestions (solver fix is out of scope for this round): re-examine the Ladd force normalisation / body-force injection near the solid boundary (the ~50% added-mass overestimate vs the same-mask potential reference), and re-baseline the geometry convention (D_halfway vs D_area vs D_input) with an independent calibration before re-running."
+}
