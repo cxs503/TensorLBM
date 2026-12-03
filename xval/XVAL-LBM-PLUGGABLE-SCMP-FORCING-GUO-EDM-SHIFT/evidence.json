@@ -1,0 +1,110 @@
+{
+ "scope": "m29857 XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT",
+ "level": 4,
+ "audit": "m29857 round-5 rework of m29826/m29502/m21238; gate L1->L4 repair: clean entry path, committed run_artifacts, verified integration_callers; benchmark re-run bit-exact (results.json identical to m29826 committed)",
+ "impl_files": [
+  "src/tensorlbm/multiphase.py:972 (collide_sc_single_component, pluggable forcing axis guo/edm/velocity_shift)",
+  "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/ref_sc_numpy.py (independent numpy float64 reference: D2Q9 eq, 3 forcing schemes, CS EOS, Maxwell equal-area)",
+  "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/run_xval.py (dual-arm driver, 12 droplet cases + 6 identity checks)",
+  "src/tensorlbm/dam_break.py:124 (DamBreakConfig.forcing pluggable axis, m29857) + :388 (scmp branch forwards forcing=config.forcing)"
+ ],
+ "entry": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/run_xval.py",
+ "run_artifacts": [
+  "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/results.json (canonical committed, all numbers)",
+  "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/runs/results.json (aggregated per-run)",
+  "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/runs/repo_edm_R14.json (per-case, committed)",
+  "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/runs/repo_guo_R14.json (per-case, committed)"
+ ],
+ "integration_callers": "collide_sc_single_component(f, G, tau=tau, psi_fn=psi_exp, forcing=\"edm\")",
+ "benchmark": {
+  "anchor": "XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT",
+  "A1_maxwell_coexistence": {
+   "ref_rho_l": 0.2803721351500204,
+   "ref_rho_v": 0.0311455391547356,
+   "repo_edm_R14": {
+    "rho_in": 0.28262540954682563,
+    "rho_out": 0.03196264006700389,
+    "err_liquid_pct": 0.804,
+    "err_vapour_pct": 2.623,
+    "pass_15": true
+   },
+   "repo_guo_R14": {
+    "rho_in": 0.27919010644157727,
+    "rho_out": 0.024480393345051338,
+    "err_liquid_pct": 0.422,
+    "err_vapour_pct": 21.4,
+    "pass_15": false
+   }
+  },
+  "A2_young_laplace": {
+   "repo_edm": {
+    "r2": 0.9999217166427289,
+    "sigma_tensor_mean": 0.0022452062633620067
+   },
+   "repo_guo": {
+    "r2": 0.9762389204811943,
+    "sigma_tensor_mean": 9.590288045523387e-06
+   }
+  },
+  "A3_momentum_identity_machine": {
+   "repo_guo": {
+    "scheme": "guo",
+    "tau": 1.0,
+    "mass_err": 0.0,
+    "momx_err": 0.0,
+    "momy_err": 0.0,
+    "pass_machine": true
+   },
+   "repo_edm": {
+    "scheme": "edm",
+    "tau": 1.0,
+    "mass_err": 0.0,
+    "momx_err": 0.0,
+    "momy_err": 0.0,
+    "pass_machine": true
+   },
+   "repo_velocity_shift": {
+    "scheme": "velocity_shift",
+    "tau": 1.0,
+    "mass_err": 0.0,
+    "momx_err": 0.0,
+    "momy_err": 0.0,
+    "pass_machine": true
+   }
+  },
+  "A4_scheme_independence": {
+   "cross_arm_guo": {
+    "ref_sigma": 9.577851589652218e-06,
+    "repo_sigma": 9.590288045523387e-06,
+    "rel_diff": 0.0012984598638597826,
+    "within_15pct": true,
+    "within_3pct": true
+   },
+   "cross_arm_edm": {
+    "ref_sigma": 0.0022451924836396487,
+    "repo_sigma": 0.0022452062633620067,
+    "rel_diff": 6.137434744845819e-06,
+    "within_15pct": true,
+    "within_3pct": true
+   },
+   "guo_vs_edm_repo": {
+    "guo_sigma": 9.590288045523387e-06,
+    "edm_sigma": 0.0022452062633620067,
+    "rel_diff": 233.1124951309505,
+    "within_15pct": false
+   }
+  },
+  "verdict": {
+   "maxwell_pass_15": false,
+   "laplace_linear": true,
+   "tensor_consistent_15": false,
+   "scheme_independence_15": false,
+   "momentum_identity_machine": true,
+   "all_pass_15": false,
+   "note": "L4 benchmark: ref (numpy) vs repo (torch) at fixed (G,T,tau); A1 analytic Maxwell, A2 Young-Laplace, A3 momentum identity, A4 scheme independence."
+  }
+ },
+ "repro_cmd": "cd xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT && PYTHONPATH=../../src python3 run_xval.py --all --out runs && python3 make_figure.py",
+ "tests": "tests/test_xval_scmp_pluggable_forcing.py (19 passed, 0 skipped, 5.82s; re-run by m29857; +2 new L3 integration tests: test_dam_break_config_exposes_forcing_axis, test_dam_break_scmp_passes_forcing_through)",
+ "external_anchor": "Guo-Zheng-Shi 2002 PRE 65 046308 eq.(20); Kupershtokh 2004 EDM; Shan-Chen 1993; Yuan-Schaefer 2006 CS EOS (a=1,b=4,R=1); analytic Maxwell equal-area rho_l=0.280372/rho_v=0.0311455 at T=0.08 (residual 1.3e-17)"
+}
