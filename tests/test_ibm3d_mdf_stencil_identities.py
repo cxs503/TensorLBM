@@ -25,7 +25,10 @@ import torch
 
 from tensorlbm import ibm3d_mdf as mdf
 
-torch.set_grad_enabled(False)
+@pytest.fixture(autouse=True)
+def _no_grad():
+    with torch.no_grad():
+        yield
 
 DTYPE = torch.float64
 SHAPE = (16, 18, 20)

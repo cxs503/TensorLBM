@@ -25,7 +25,10 @@ from tensorlbm.blockforest import (
 from tensorlbm.d3q19 import equilibrium3d
 from tensorlbm.solver3d import collide_bgk3d, stream3d_roll
 
-torch.set_grad_enabled(False)
+@pytest.fixture(autouse=True)
+def _no_grad():
+    with torch.no_grad():
+        yield
 
 
 def _shear_wave_fields(ny: int, amp: float = 0.05, dtype=torch.float64):

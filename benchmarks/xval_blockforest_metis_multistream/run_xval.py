@@ -631,9 +631,9 @@ def make_tables(res) -> str:
     return "\n".join(L)
 
 
+@torch.no_grad()
 def main(fast: bool = False):
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    torch.set_grad_enabled(False)
     res = {"predeclared": PREDECLARED, "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
     print("[E1] exhaustive-optimum comparison ...", flush=True)

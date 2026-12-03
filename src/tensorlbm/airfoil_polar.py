@@ -392,13 +392,13 @@ def _panel_velocity(xr, yr, x1, y1, x2, y2, gamma):
 # ---------------------------------------------------------------------------
 
 
+@torch.no_grad()
 def run_polar_case(cfg: AirfoilPolarConfig, verbose: bool = False) -> dict:
     """Run one incidence of the NACA0012 polar and return the measurement."""
     from .d2q9 import equilibrium, macroscopic
     from .solver import collide_mrt, stream
 
     torch.manual_seed(cfg.seed)
-    torch.set_grad_enabled(False)
     dev = torch.device(cfg.device)
     grid = build_airfoil_grid(cfg, dev)
 
