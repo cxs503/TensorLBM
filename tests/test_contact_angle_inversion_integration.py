@@ -29,8 +29,9 @@ COS = [0.8, 0.4, 0.0, -0.4, -0.8]  # strictly monotone decreasing
 
 
 def _cal() -> CalibrationResult:
-    cal = CalibrationResult(nx=64, ny=32, radius=8.0, steps=1, wall_rows=2,
-                            psi_l=0.8587, psi_v=0.1475)
+    cal = CalibrationResult(
+        nx=64, ny=32, radius=8.0, steps=1, wall_rows=2, psi_l=0.8587, psi_v=0.1475
+    )
     cal.fw_values = list(FW)
     cal.cos_values = list(COS)
     cal.valid_range = (FW[0], FW[-1])

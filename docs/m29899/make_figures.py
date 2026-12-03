@@ -95,20 +95,27 @@ def main(artifact_dir: str, out_dir: str) -> None:
     plt.close(fig)
 
     # ---- fig 3: density field snapshot (local 2000-step run) -------------
-    repo_root = Path(artifact_dir).parents[1]  # <repo>/artifacts/<case> -> <repo>
+    repo_root = Path(__file__).resolve().parents[2]
     snap = repo_root / "runs" / "m29899" / "field_snapshot_fw05241.pt"
-    if snap.exists():
+    snapshot_array = art / "field_snapshot_fw05241.npy"
+    snapshot_meta = art / "field_meta_fw05241.json"
+    if snapshot_array.is_file() and snapshot_meta.is_file():
+        rho = np.load(snapshot_array, allow_pickle=False)
+        snapshot = json.loads(snapshot_meta.read_text())
+    elif snap.is_file():
         import torch
 
-        d = torch.load(snap, weights_only=False)
-        rho = d["rho"].numpy()
-        solid = d["solid"].numpy()
-        meas = d["meas"]
+        snapshot = torch.load(snap, weights_only=False)
+        rho = snapshot["rho"].numpy()
+    else:
+        rho = None
+    if rho is not None:
+        meas = snapshot["meas"]
         fig, ax = plt.subplots(figsize=(7.6, 4.0), dpi=100)
         im = ax.imshow(rho, origin="lower", cmap="viridis",
                        vmin=0.5 * (1.957 + 0.1596) - 0.35,
                        vmax=0.5 * (1.957 + 0.1596) + 0.35, aspect="auto")
-        ax.set_title(f"Sessile drop density field, $f_w$={d['fw']} "
+        ax.set_title(f"Sessile drop density field, $f_w$={snapshot['fw']} "
                      f"(2000-step relaxation snapshot)\n"
                      f"measured $\\theta$ = {meas['theta_deg']:.1f}$^\\circ$, "
                      f"$R_{{fit}}$ = {meas['R_fit']:.1f} cells")
@@ -119,7 +126,7 @@ def main(artifact_dir: str, out_dir: str) -> None:
         fig.savefig(out / "fig3_density_field.png")
         plt.close(fig)
     else:
-        print(f"WARNING: snapshot missing at {snap}; fig3 skipped")
+        print(f"WARNING: snapshot missing in {art} and at {snap}; fig3 skipped")
 
     print("figures written to", out)
 

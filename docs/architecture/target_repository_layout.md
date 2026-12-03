@@ -97,7 +97,7 @@ The [Allen–Cahn pressure-evolution placement ledger](migrations/allen-cahn-pre
 | `src/` | Keep | Keep the installable package and its published import surface stable. |
 | `teaching/` | `examples/teaching/` | Keep teaching commands and the companion comparison together. |
 | `tests/` | Keep | Preserve test collection and the semantics of fixtures and rules. |
-| `tmp/` | No tracked root | Reused paths are recorded by source revision. See the [m26816](migrations/m26816-root-retirement-2026-11-21.json) and [m26843](migrations/m26843-root-report-2026-11-21.json) ledgers for distinct versions of `tmp/report.json`. |
+| `tmp/` | No tracked root | Reused paths are recorded by source revision. See the [m26816](migrations/m26816-root-retirement-2026-11-21.json) and [m26843](migrations/m26843-root-report-2026-11-21.json) ledgers and the [m29873 reintroduction ledger](migrations/m29873-m29891-concurrent-root-handoff-2026-12-04.json) for distinct versions of `tmp/report.json`. |
 | `tools/` | Keep | Maintain shared tooling and repository policy together. |
 | `work/` | `development/archived/mission_workspaces/m29173/work/` | The [work-root retirement ledger](migrations/m29173-work-root-retirement-2026-12-03.json) preserves the partial staging checkout and mission helpers. The packaging signature is checked for new nested copies, and the two loose m23011 reports are linked from their published review. A [follow-up ledger](migrations/work-m29448-followup-2026-12-03.json) covers the separate m29448 audit helpers. |
 | `xval/` | `benchmarks/` and `development/verification/` | Move by campaign. Link formal evidence from the canonical benchmark entry and preserve method, references and historical verdicts. The [preregistration ledger](migrations/xval-preregistrations-2026-11-22.json) records the first two preregistration-only directory retirements. The [SCMP planar-interface archive ledger](migrations/scmp-planar-interface-archive-2026-12-02.json) records the six-file handoff and the reduced replay against the frozen checkout. |
@@ -399,3 +399,16 @@ the case. The
 published reports and archived result remain available. The old command is
 recorded against its original Git revision, and new outputs are written outside
 the archived evidence.
+
+The [m29856 SCMP handoff](migrations/scmp-m29856-concurrent-handoff-2026-12-04.json) re-retires the
+reintroduced campaign directory. Twenty-one files are archived with the existing
+forcing investigations, with the m29856 audit and its historical failed verdict
+available from the case registry.
+
+The [m29898 Zou/He follow-up ledger](migrations/m29898-zou-he-evidence-handoff-2026-12-04.json)
+preserves the reintroduced result at its byte-identical published path and records
+a fresh 6,000-step check of the stable reproduction command.
+
+The [m29899 and m29907 concurrent handoff ledger](migrations/m29899-m29907-concurrent-root-handoff-2026-12-04.json)
+records the four new temporary audit helpers, the six Huang contact-angle artifacts,
+and byte-identical offline reproduction of the three published figures.

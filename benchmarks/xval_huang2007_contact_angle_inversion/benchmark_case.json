@@ -22,6 +22,8 @@
     "benchmarks/xval_huang2007_contact_angle_inversion/holdout/REPORT.md",
     "benchmarks/xval_huang2007_contact_angle_inversion/estimator_budget/REPORT.md",
     "docs/XVAL_LBM_HUANG2007_CONTACT_ANGLE_INVERSION_HOLDOUT.md",
+    "docs/m29873/REPORT.md",
+    "development/audit/m29873/README.md",
     "docs/m29899/EVIDENCE.md"
   ],
   "reference_files": [
@@ -41,6 +43,14 @@
     "docs/audit_m17889/verdict_m17889_evidence.json",
     "benchmarks/xval_huang2007_contact_angle_inversion/holdout/summary.json",
     "benchmarks/xval_huang2007_contact_angle_inversion/estimator_budget/evidence/D_budget.json",
-    "xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/runs_m29899/validation_result.json"
+    "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29899/validation_result.json"
+  ],
+  "evidence": [
+    "development/audit/m29873/report.json",
+    "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29899/README.md",
+    "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29899/validate_stdout.txt",
+    "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29899/field_snapshot_fw05241.npy",
+    "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29899/field_solid_fw05241.npy",
+    "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29899/field_meta_fw05241.json"
   ]
 }

@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "base_main": "c943c72e847783ee1bfcf146ee09ca8a42934bd5",
+  "base_main_tree": "a94b256c460bc64b1f0a22bae3b29d81acd70a8d",
+  "reintroduction_prs": [
+    3256,
+    3257,
+    3259
+  ],
+  "retired_legacy_directory": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "xval_child_directories_before": 15,
+  "xval_child_directories_after": 14,
+  "case_id": "xval:pluggable_scmp_forcing_m29856",
+  "entries": [
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/DIFF_OSS_VS_TENSORLBM.md",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/DIFF_OSS_VS_TENSORLBM.md",
+      "git_mode": "100644",
+      "original_git_blob": "2ae9cf472c0a3f978e445411d887c96516830dbe",
+      "original_sha256": "b428916f6997b9aa706e944dd3bcb0806fb7c849cf00fc77fe3ddd5b32606ba8",
+      "original_size_bytes": 3254,
+      "path_edits": [],
+      "candidate_sha256": "b428916f6997b9aa706e944dd3bcb0806fb7c849cf00fc77fe3ddd5b32606ba8",
+      "candidate_size_bytes": 3254
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/REPORT.md",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/REPORT.md",
+      "git_mode": "100644",
+      "original_git_blob": "b68a0dd1ca3fdc86250d8c883219460d3f8e657d",
+      "original_sha256": "be6973840969d52b39608a8e1b62e1f6309adce76e159833baac59b87aaf3382",
+      "original_size_bytes": 8777,
+      "path_edits": [],
+      "candidate_sha256": "be6973840969d52b39608a8e1b62e1f6309adce76e159833baac59b87aaf3382",
+      "candidate_size_bytes": 8777
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/make_figure.py",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/make_figure.py",
+      "git_mode": "100644",
+      "original_git_blob": "dc56ee25cfa71fe6908003ccfea0be08c3e901ce",
+      "original_sha256": "d0da2a6244c774d9d46e40eb06be6a44b4fc5b2fd4b8b2cc27e5ce474ba8e840",
+      "original_size_bytes": 3925,
+      "path_edits": [
+        {
+          "before": "REPO = os.path.abspath(os.path.join(HERE, \"..\", \"..\", \"..\"))",
+          "after": "REPO = os.path.abspath(os.path.join(HERE, \"..\", \"..\", \"..\", \"..\"))\nOUTPUT = os.path.join(REPO, \"outputs\", \"pluggable_scmp_forcing_m29856\")"
+        },
+        {
+          "before": "import json\n",
+          "after": "import argparse\nimport json\n"
+        },
+        {
+          "before": "T_R = 0.08",
+          "after": "parser = argparse.ArgumentParser()\nparser.add_argument(\"--results\", default=os.path.join(OUTPUT, \"results.json\"))\nparser.add_argument(\"--out\", default=os.path.join(OUTPUT, \"figure_benchmark.png\"))\nargs = parser.parse_args()\n\nT_R = 0.08"
+        },
+        {
+          "before": "res = json.load(open(os.path.join(HERE, \"runs\", \"results.json\")))",
+          "after": "with open(args.results) as source:\n    res = json.load(source)"
+        },
+        {
+          "before": "out = os.path.join(HERE, \"figure_benchmark.png\")\nfig.savefig(out, dpi=150)\nprint(f\"wrote {out}\")",
+          "after": "os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)\nfig.savefig(args.out, dpi=150)\nprint(f\"wrote {args.out}\")"
+        }
+      ],
+      "candidate_sha256": "2f8d731c3f12b230fb30a14fb6e4e527206b3b1756d2e8696186015ed5314917",
+      "candidate_size_bytes": 4273
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/predeclared.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/predeclared.json",
+      "git_mode": "100644",
+      "original_git_blob": "b51f2e7cf3e32f9e3bcaa9e13bf8c75ddd68b7cc",
+      "original_sha256": "de2e2346397b0539324af32856fc58c95e30cca8543c16cb916bf4923e1d223b",
+      "original_size_bytes": 2953,
+      "path_edits": [],
+      "candidate_sha256": "de2e2346397b0539324af32856fc58c95e30cca8543c16cb916bf4923e1d223b",
+      "candidate_size_bytes": 2953
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/ref_sc_numpy.py",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/ref_sc_numpy.py",
+      "git_mode": "100644",
+      "original_git_blob": "8d446e14087b1485d29bb3bae1f5e597f1ef213e",
+      "original_sha256": "c72db9ed620bcf999d9633474ff7174803a1cfe242212853ee026bf1468ca95b",
+      "original_size_bytes": 10152,
+      "path_edits": [],
+      "candidate_sha256": "c72db9ed620bcf999d9633474ff7174803a1cfe242212853ee026bf1468ca95b",
+      "candidate_size_bytes": 10152
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/results.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/results.json",
+      "git_mode": "100644",
+      "original_git_blob": "3b3493225ff48e4a0f946454d53ae88a7b6999a8",
+      "original_sha256": "b6fb27ba25700c3125c5766dddeb417da0094c6346708e37a4cf21e4e8e01059",
+      "original_size_bytes": 23772,
+      "path_edits": [],
+      "candidate_sha256": "b6fb27ba25700c3125c5766dddeb417da0094c6346708e37a4cf21e4e8e01059",
+      "candidate_size_bytes": 23772
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/run_xval.py",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/run_xval.py",
+      "git_mode": "100644",
+      "original_git_blob": "eb39bbe9b1dcc128e84e1a519560707ea2177119",
+      "original_sha256": "161c81053a395ddda6dd170fc9c5c7c4513418b11905d43c3ffd03c1a401de2b",
+      "original_size_bytes": 22400,
+      "path_edits": [
+        {
+          "before": "REPO = os.path.abspath(os.path.join(HERE, \"..\", \"..\", \"..\"))",
+          "after": "REPO = os.path.abspath(os.path.join(HERE, \"..\", \"..\", \"..\", \"..\"))\nOUTPUT = os.path.join(REPO, \"outputs\", \"pluggable_scmp_forcing_m29856\")"
+        },
+        {
+          "before": "parser.add_argument(\"--out\", type=str, default=\"runs\")\n    args = parser.parse_args()",
+          "after": "parser.add_argument(\"--out\", type=str, default=OUTPUT)\n    args = parser.parse_args()\n    result_path = os.path.join(args.out, \"results.json\")\n    archived = (os.path.join(HERE, \"results.json\"), os.path.join(HERE, \"runs\", \"results.json\"))\n    if os.path.realpath(result_path) in {os.path.realpath(path) for path in archived}:\n        parser.error(\"--out must not overwrite the archived results\")"
+        },
+        {
+          "before": "        with open(os.path.join(args.out, \"results.json\"), \"w\") as fh:\n            json.dump(res, fh, indent=1)\n        # also publish a copy at the xval root (the canonical, non-ignored\n        # location that the maturity gate / report references)\n        with open(os.path.join(HERE, \"results.json\"), \"w\") as fh:\n            json.dump(res, fh, indent=1)",
+          "after": "        with open(result_path, \"w\") as fh:\n            json.dump(res, fh, indent=1)"
+        }
+      ],
+      "candidate_sha256": "f86ae17f40d7a6c817ed689cd2acb577fb7830a8cdb8006d587126fd4003d7c2",
+      "candidate_size_bytes": 22516
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/evidence.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/evidence.json",
+      "git_mode": "100644",
+      "original_git_blob": "a805a23cc7d0c9f4c2117e5cb123ded30d2eaa26",
+      "original_sha256": "2c3b8536b63dd9ec14fce6db8f02c5214a7dcf9aafb1eef6491e801fd073cc9b",
+      "original_size_bytes": 4323,
+      "path_edits": [],
+      "candidate_sha256": "2c3b8536b63dd9ec14fce6db8f02c5214a7dcf9aafb1eef6491e801fd073cc9b",
+      "candidate_size_bytes": 4323
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/runs/ref_edm_R10.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/runs/ref_edm_R10.json",
+      "git_mode": "100644",
+      "original_git_blob": "516146e54475d370a078b3fa476c4e79cff011b1",
+      "original_sha256": "b1d3b3513485ccae270b7755787e04306bebb539bc7a924c9e52921d8d39009f",
+      "original_size_bytes": 2647,
+      "path_edits": [],
+      "candidate_sha256": "b1d3b3513485ccae270b7755787e04306bebb539bc7a924c9e52921d8d39009f",
+      "candidate_size_bytes": 2647
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/runs/ref_edm_R14.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/runs/ref_edm_R14.json",
+      "git_mode": "100644",
+      "original_git_blob": "ddafe184a9089696d58351a98eb8e412d2f15916",
+      "original_sha256": "a8933faf2a7925055b789d9aecb893f83093759e6ef38e1a3944bba2dd3d1239",
+      "original_size_bytes": 2661,
+      "path_edits": [],
+      "candidate_sha256": "a8933faf2a7925055b789d9aecb893f83093759e6ef38e1a3944bba2dd3d1239",
+      "candidate_size_bytes": 2661
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/runs/ref_edm_R18.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/runs/ref_edm_R18.json",
+      "git_mode": "100644",
+      "original_git_blob": "9b75e91c8bca291eef964fcc234ba08bf8674599",
+      "original_sha256": "8458e222ff71d5a59d5b8463a598f393fc4faeca8428a80b045f6ec459898343",
+      "original_size_bytes": 2652,
+      "path_edits": [],
+      "candidate_sha256": "8458e222ff71d5a59d5b8463a598f393fc4faeca8428a80b045f6ec459898343",
+      "candidate_size_bytes": 2652
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/runs/ref_guo_R10.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/runs/ref_guo_R10.json",
+      "git_mode": "100644",
+      "original_git_blob": "fd051e19325c017cea4dcc0e966195b9608eb2b0",
+      "original_sha256": "7e9a43d76c029ab816a6fb523d44cbb78aa4680860f26ccff89fd82da2650575",
+      "original_size_bytes": 2669,
+      "path_edits": [],
+      "candidate_sha256": "7e9a43d76c029ab816a6fb523d44cbb78aa4680860f26ccff89fd82da2650575",
+      "candidate_size_bytes": 2669
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/runs/ref_guo_R14.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/runs/ref_guo_R14.json",
+      "git_mode": "100644",
+      "original_git_blob": "5cca85eb44082d424fa4de9acbebe41e7e4a356f",
+      "original_sha256": "4d0ecbedc2fd3b37bf40356fea6d8592e6382633a0e620c4197869269f959762",
+      "original_size_bytes": 2676,
+      "path_edits": [],
+      "candidate_sha256": "4d0ecbedc2fd3b37bf40356fea6d8592e6382633a0e620c4197869269f959762",
+      "candidate_size_bytes": 2676
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/runs/ref_guo_R18.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/runs/ref_guo_R18.json",
+      "git_mode": "100644",
+      "original_git_blob": "2c3af4b5991fa261a4b725e9712ddbb13edd57f5",
+      "original_sha256": "ad39673036974be57788c951cb66b778e9bdafddb8886761a98d5878146ac407",
+      "original_size_bytes": 2667,
+      "path_edits": [],
+      "candidate_sha256": "ad39673036974be57788c951cb66b778e9bdafddb8886761a98d5878146ac407",
+      "candidate_size_bytes": 2667
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/runs/repo_edm_R10.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/runs/repo_edm_R10.json",
+      "git_mode": "100644",
+      "original_git_blob": "d669e47eb38bc6fa70e9fa35890c8de5b7c73af3",
+      "original_sha256": "6ee936f05d2bc2b869ef582bd5c7282e891d67f8fd5971f74ebc32c646bb0851",
+      "original_size_bytes": 2652,
+      "path_edits": [],
+      "candidate_sha256": "6ee936f05d2bc2b869ef582bd5c7282e891d67f8fd5971f74ebc32c646bb0851",
+      "candidate_size_bytes": 2652
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/runs/repo_edm_R14.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/runs/repo_edm_R14.json",
+      "git_mode": "100644",
+      "original_git_blob": "585a5ca93f1fa7a479bd375ecf8d7dea768854e6",
+      "original_sha256": "384ff915922c119b02a933be8fd35b59f2ea0ec552953b72e2bdaac35f2e4aa0",
+      "original_size_bytes": 2651,
+      "path_edits": [],
+      "candidate_sha256": "384ff915922c119b02a933be8fd35b59f2ea0ec552953b72e2bdaac35f2e4aa0",
+      "candidate_size_bytes": 2651
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/runs/repo_edm_R18.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/runs/repo_edm_R18.json",
+      "git_mode": "100644",
+      "original_git_blob": "ff53f8c009b2d70848e88659f959592f1276a5c2",
+      "original_sha256": "b74f16b4911e88a7bc897ab5833bc1b96ee09cf7e67f9fdd7feafcdd7f294e28",
+      "original_size_bytes": 2661,
+      "path_edits": [],
+      "candidate_sha256": "b74f16b4911e88a7bc897ab5833bc1b96ee09cf7e67f9fdd7feafcdd7f294e28",
+      "candidate_size_bytes": 2661
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/runs/repo_guo_R10.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/runs/repo_guo_R10.json",
+      "git_mode": "100644",
+      "original_git_blob": "43fd8b61a3e8e33cb87f8388e1229cb8527f99e0",
+      "original_sha256": "a43587dd3a7552e34066126dc38d504047324a222ac4515ca9aefd9b1060d43e",
+      "original_size_bytes": 2675,
+      "path_edits": [],
+      "candidate_sha256": "a43587dd3a7552e34066126dc38d504047324a222ac4515ca9aefd9b1060d43e",
+      "candidate_size_bytes": 2675
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/runs/repo_guo_R14.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/runs/repo_guo_R14.json",
+      "git_mode": "100644",
+      "original_git_blob": "56ce4f7408bba30b3fb777b69ffb5e9803faa8fe",
+      "original_sha256": "54238c2a0dbfc5c0920a685fe9811fc8cff9e5805cead40739654565fe3f09b0",
+      "original_size_bytes": 2677,
+      "path_edits": [],
+      "candidate_sha256": "54238c2a0dbfc5c0920a685fe9811fc8cff9e5805cead40739654565fe3f09b0",
+      "candidate_size_bytes": 2677
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/runs/repo_guo_R18.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/runs/repo_guo_R18.json",
+      "git_mode": "100644",
+      "original_git_blob": "f5980d14604eff5ce5b081159211950a4e58ea74",
+      "original_sha256": "f2fdb43565f8f9410bcc4f2d85f6e1dc0648d0745e167dcbef9078aea3ad03f0",
+      "original_size_bytes": 2671,
+      "path_edits": [],
+      "candidate_sha256": "f2fdb43565f8f9410bcc4f2d85f6e1dc0648d0745e167dcbef9078aea3ad03f0",
+      "candidate_size_bytes": 2671
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/runs/results.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29856/runs/results.json",
+      "git_mode": "100644",
+      "original_git_blob": "3b3493225ff48e4a0f946454d53ae88a7b6999a8",
+      "original_sha256": "b6fb27ba25700c3125c5766dddeb417da0094c6346708e37a4cf21e4e8e01059",
+      "original_size_bytes": 23772,
+      "path_edits": [],
+      "candidate_sha256": "b6fb27ba25700c3125c5766dddeb417da0094c6346708e37a4cf21e4e8e01059",
+      "candidate_size_bytes": 23772
+    }
+  ],
+  "dependencies": [
+    "src/tensorlbm/d2q9.py",
+    "src/tensorlbm/multiphase.py",
+    "src/tensorlbm/solver.py",
+    "NumPy",
+    "SciPy",
+    "PyTorch",
+    "Matplotlib",
+    "src/tensorlbm/dam_break.py"
+  ],
+  "compatibility": {
+    "pinned_legacy_revision": "c943c72e847783ee1bfcf146ee09ca8a42934bd5",
+    "retained_audit": "docs/m29856/REPORT.md",
+    "old_cli": "PYTHONPATH=src python xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/run_xval.py",
+    "new_cli": "python development/verification/pluggable-scmp-forcing/m29856/run_xval.py",
+    "output_directory": "outputs/pluggable_scmp_forcing_m29856"
+  },
+  "historical_all_pass_15": false,
+  "scientific_acceptance": "not_evaluated",
+  "verification": {
+    "full_matrix_rerun": false,
+    "earlier_seven_file_checks": {
+      "baseline_governance": "Seven retired-directory violations at b3cf0e9d.",
+      "targeted_tests": {
+        "baseline_passed": 16,
+        "baseline_skipped": 1,
+        "candidate_passed": 17
+      },
+      "entrypoint_help": "Exact CLI help parity from outside the checkout.",
+      "archive_write_protection": "The new CLI rejects the original results destination before running.",
+      "figure_compatibility": {
+        "input": "Byte-identical tracked historical results.json; real NumPy profiles.",
+        "baseline_sha256": "bd8c201d4e2039cb1b815ea09447e19cfdb8f9ee24c5d8ae75b609eb902df17e",
+        "candidate_sha256": "bd8c201d4e2039cb1b815ea09447e19cfdb8f9ee24c5d8ae75b609eb902df17e"
+      }
+    },
+    "synced_candidate": {
+      "targeted_tests_passed": 19,
+      "preserved_aggregate_paths_protected": 2,
+      "same_environment_reaggregation_sha256": "36f77b8469bd247d0e9f706499f088ac5f856f20e04fcf0da0807e2d3c42857a",
+      "same_environment_old_new_reaggregation_byte_identical": true,
+      "compared_to_archived_aggregate": "Six fit values differ by at most 1.2e-16 on this host. Verdict and thresholds are identical. The original aggregate is retained."
+    }
+  },
+  "retained_audit_sha256": {
+    "docs/m29856/REPORT.md": "3a768730258bfebb6f9a785bd0a03022ebf78894400328a203a4abd3bd74c130",
+    "docs/m29856/audit_figure.png": "ad9abab90307e83f501639cd4e5f2b2fd788ec2f9c4c7b8da013ec83bb0f523a"
+  },
+  "previous_candidate_base": "b3cf0e9d7cb5576850bf47457de273c3a8f86094",
+  "concurrent_m29857": {
+    "commit": "c943c72e847783ee1bfcf146ee09ca8a42934bd5",
+    "moved_files": 14,
+    "individual_case_results": 12,
+    "aggregate_matches_m29826_byte_for_byte": true,
+    "historic_manifest_preserved_at": "development/verification/pluggable-scmp-forcing/m29856/evidence.json",
+    "historic_manifest_path_resolution": "The original xval paths in evidence.json refer to the pinned revision; this ledger maps them to the current tracked files.",
+    "integration_test": "Exercises the real dam-break solver with different forcing schemes and a default-mode control."
+  }
+}

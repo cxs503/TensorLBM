@@ -5,6 +5,7 @@ momentum-injection identity residuals.  Writes ``figure_benchmark.png``.
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -15,12 +16,18 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
+OUTPUT = os.path.join(REPO, "outputs", "pluggable_scmp_forcing_m29856")
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, "src"))
 
 import ref_sc_numpy as ref  # noqa: E402
 from run_xval import _seed_droplet  # noqa: E402
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--results", default=os.path.join(OUTPUT, "results.json"))
+parser.add_argument("--out", default=os.path.join(OUTPUT, "figure_benchmark.png"))
+args = parser.parse_args()
 
 T_R = 0.08
 L = 64
@@ -59,7 +66,8 @@ axes[0].set_xlim(0, 32)
 # --------------------------------------------------------------------------
 # (b) Young-Laplace dp vs 1/R_eq
 # --------------------------------------------------------------------------
-res = json.load(open(os.path.join(HERE, "runs", "results.json")))
+with open(args.results) as source:
+    res = json.load(source)
 for key, v in res["laplace"].items():
     arm, scheme = key.split(":")
     if arm != "ref":
@@ -95,6 +103,6 @@ axes[2].set_title("(c) momentum-injection identity")
 axes[2].legend(fontsize=8)
 
 fig.tight_layout()
-out = os.path.join(HERE, "figure_benchmark.png")
-fig.savefig(out, dpi=150)
-print(f"wrote {out}")
+os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+fig.savefig(args.out, dpi=150)
+print(f"wrote {args.out}")

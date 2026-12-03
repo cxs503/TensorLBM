@@ -51,7 +51,7 @@ def main() -> int:
 
     md = f"""# LBM-WALL-SHEAR-POISEUILLE — 壁面剪应力 link-table 动量交换验证 (R1)
 
-**判定: PASS** — 两个 H 档壁面剪应力相对误差 {pct(h8['tau_w_rel_err'])} 与 {pct(h16['tau_w_rel_err'])}，均远小于 5% 容差。
+**判定: PASS** — 两个 H 档壁面剪应力相对误差 {pct(h8["tau_w_rel_err"])} 与 {pct(h16["tau_w_rel_err"])}，均远小于 5% 容差。
 
 ## ① 案例介绍（物理背景 / 几何 / 参数）
 
@@ -87,14 +87,14 @@ Guo + 半程反弹路径，u_wall=0 退化为纯 Poiseuille），**不另起炉�
 
 | 量 | H=8 ref | H=8 got | 相对误差 | H=16 ref | H=16 got | 相对误差 |
 |---|---|---|---|---|---|---|
-| tau_w (link-table 均值) | 4.000000e-05 | {h8['tau_w_got']:.6e} | {pct(h8['tau_w_rel_err'])} | 8.000000e-05 | {h16['tau_w_got']:.6e} | {pct(h16['tau_w_rel_err'])} |
-| tau_w 底壁 | — | {h8['tau_w_bottom']:.6e} | — | — | {h16['tau_w_bottom']:.6e} | — |
-| tau_w 顶壁 | — | {h8['tau_w_top']:.6e} | — | — | {h16['tau_w_top']:.6e} | — |
-| 剖面 L2 相对误差 | — | — | {pct(h8['profile_l2_rel_err'])} | — | — | {pct(h16['profile_l2_rel_err'])} |
-| u_max | 7.8750e-04 | {h8['u_max_num']:.4e} | — | 3.1875e-03 | {h16['u_max_num']:.4e} | — |
-| 末1000步剖面漂移 | — | {h8['steady_drift_1000']:.3e} | — | — | {h16['steady_drift_1000']:.3e} | — |
-| 流体质量漂移 | — | {h8['mass_drift']:.3e} | — | — | {h16['mass_drift']:.3e} | — |
-| walltime | — | {h8['walltime_s']:.1f}s | — | — | {h16['walltime_s']:.1f}s | — |
+| tau_w (link-table 均值) | 4.000000e-05 | {h8["tau_w_got"]:.6e} | {pct(h8["tau_w_rel_err"])} | 8.000000e-05 | {h16["tau_w_got"]:.6e} | {pct(h16["tau_w_rel_err"])} |
+| tau_w 底壁 | — | {h8["tau_w_bottom"]:.6e} | — | — | {h16["tau_w_bottom"]:.6e} | — |
+| tau_w 顶壁 | — | {h8["tau_w_top"]:.6e} | — | — | {h16["tau_w_top"]:.6e} | — |
+| 剖面 L2 相对误差 | — | — | {pct(h8["profile_l2_rel_err"])} | — | — | {pct(h16["profile_l2_rel_err"])} |
+| u_max | 7.8750e-04 | {h8["u_max_num"]:.4e} | — | 3.1875e-03 | {h16["u_max_num"]:.4e} | — |
+| 末1000步剖面漂移 | — | {h8["steady_drift_1000"]:.3e} | — | — | {h16["steady_drift_1000"]:.3e} | — |
+| 流体质量漂移 | — | {h8["mass_drift"]:.3e} | — | — | {h16["mass_drift"]:.3e} | — |
+| walltime | — | {h8["walltime_s"]:.1f}s | — | — | {h16["walltime_s"]:.1f}s | — |
 
 ## ④ 结果图
 
@@ -104,8 +104,8 @@ Guo + 半程反弹路径，u_wall=0 退化为纯 Poiseuille），**不另起炉�
 ## ⑤ 注意点 / 局限 / 适用范围
 
 - 壁面剪应力由**动量平衡**锁定（稳态下壁面对流体的力必须平衡体力），故对网格分辨率
-  极不敏感（两档均 <0.07%）；而速度剖面受格子离散影响，H=8 粗网格 L2 误差 {pct(h8['profile_l2_rel_err'])}、
-  H=16 为 {pct(h16['profile_l2_rel_err'])}（剖面是次级诊断量，不影响本单判据）。
+  极不敏感（两档均 <0.07%）；而速度剖面受格子离散影响，H=8 粗网格 L2 误差 {pct(h8["profile_l2_rel_err"])}、
+  H=16 为 {pct(h16["profile_l2_rel_err"])}（剖面是次级诊断量，不影响本单判据）。
 - 底/顶壁剪应力对称性：H=8 完全对称，H=16 相差 <0.01%，佐证抽取实现正确。
 - 适用：单组分、低 Ma（Ma~1e-3）、稳态、no-slip 平壁；非滑移/滑移壁、多相、非稳态不在本单范围。
 - 计算量小（~26s/档，CPU），本地跑，未走 cluster_queue。
@@ -114,8 +114,8 @@ Guo + 半程反弹路径，u_wall=0 退化为纯 Poiseuille），**不另起炉�
 
 | 关键量 | 相对误差 | <3%? |
 |---|---|---|
-| tau_w (H=8) | {pct(h8['tau_w_rel_err'])} | 是 |
-| tau_w (H=16) | {pct(h16['tau_w_rel_err'])} | 是 |
+| tau_w (H=8) | {pct(h8["tau_w_rel_err"])} | 是 |
+| tau_w (H=16) | {pct(h16["tau_w_rel_err"])} | 是 |
 
 **结论：PASS。** 两档壁面剪应力均 <0.07%（<3% 且 <5% 容差），稳态判据满足，
 link-table 动量交换抽取实现正确。

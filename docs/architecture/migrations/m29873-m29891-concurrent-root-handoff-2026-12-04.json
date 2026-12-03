@@ -1,0 +1,138 @@
+{
+  "main_revision": "fe4153cdd26918a08d5dd7ffdca71d71e25e2503",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tmp",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_xval_directories": 16,
+  "candidate_xval_directories": 14,
+  "retired_directories": [
+    "tmp/",
+    "xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTION/"
+  ],
+  "companion_ledger": "docs/architecture/migrations/scmp-m29856-concurrent-handoff-2026-12-04.json",
+  "entries": [
+    {
+      "source_pr": 3261,
+      "source_revision": "7afdff549cb61b7f03f078884e0c11c49b50e083",
+      "old_path": "generate_report.py",
+      "new_path": "development/audit/m29876/generate_report.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "5ef8909e4d579ba898b74e7a9dfaaf81672ee9cb",
+      "original_sha256": "d440df16587fd40bd4fd2b1289d4e694fcb89b36729cc81c30c6bf97a1e6dc1e",
+      "size_bytes": 3326,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/08eaebc6558a3a74e932c83e419e38e9956374fb/generate_report.py"
+    },
+    {
+      "source_pr": 3265,
+      "source_revision": "08eaebc6558a3a74e932c83e419e38e9956374fb",
+      "old_path": "get_token.sh",
+      "new_path": "development/audit/m29891/get_token.sh",
+      "original_git_mode": "100644",
+      "original_git_blob": "b78f051d830c43d22ded2032048d4ff5dff915b4",
+      "original_sha256": "0a7394f3a17f8fc17d8d6788148214104e3aac10b1257cbc9ad98986d0bb1268",
+      "size_bytes": 143,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/08eaebc6558a3a74e932c83e419e38e9956374fb/get_token.sh"
+    },
+    {
+      "source_pr": 3265,
+      "source_revision": "08eaebc6558a3a74e932c83e419e38e9956374fb",
+      "old_path": "submit_report_no_auth.py",
+      "new_path": "development/audit/m29891/submit_report_no_auth.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "20357252a4709a7c2361e511cb97f8f30f303413",
+      "original_sha256": "a9bdad811bb8f10af8f64169716b7b35f64a276142351c0b3eca83fef7769d14",
+      "size_bytes": 555,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/08eaebc6558a3a74e932c83e419e38e9956374fb/submit_report_no_auth.py"
+    },
+    {
+      "source_pr": 3262,
+      "source_revision": "2d6a90c2d17ffdbf8597d754f39a0c43d11c6742",
+      "old_path": "tmp/report.json",
+      "new_path": "development/audit/m29873/report.json",
+      "original_git_mode": "100644",
+      "original_git_blob": "e7cc402b4e265e7a4f19155686985b092ec37062",
+      "original_sha256": "a3d56a27d521b16daf3f72307f2d06c5677e61bdfc4723ed6e699ff77883b4b2",
+      "size_bytes": 6097,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/08eaebc6558a3a74e932c83e419e38e9956374fb/tmp/report.json"
+    },
+    {
+      "source_pr": 3263,
+      "source_revision": "d84bdb6f10e35c16da0f344a806ee0c373e94a07",
+      "old_path": "xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTION/make_figure.py",
+      "new_path": "development/verification/zou-he-channel/m29879/make_figure.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "da74907203b2777f77eb8e71f834ffcdd203927d",
+      "original_sha256": "eba7d74a4fcbb2d8d9f16de2a76f1b5a54b4261faa0d1fa3f66c0057d4f47ee0",
+      "size_bytes": 1018,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/08eaebc6558a3a74e932c83e419e38e9956374fb/xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTION/make_figure.py"
+    },
+    {
+      "source_pr": 3263,
+      "source_revision": "d84bdb6f10e35c16da0f344a806ee0c373e94a07",
+      "old_path": "xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTION/run_convergence.py",
+      "new_path": "development/verification/zou-he-channel/m29879/run_convergence.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "0e467f5cf3cdc124024b8d67efa0db9496686f2b",
+      "original_sha256": "78a5bab234ce239b963fb9ff5e454f30b86748d74d544bf1b47c65c634c4e004",
+      "size_bytes": 2749,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/08eaebc6558a3a74e932c83e419e38e9956374fb/xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTION/run_convergence.py"
+    },
+    {
+      "source_pr": 3263,
+      "source_revision": "d84bdb6f10e35c16da0f344a806ee0c373e94a07",
+      "old_path": "xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTION/run_xval.py",
+      "new_path": "development/verification/zou-he-channel/m29879/run_xval.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "57f0ddc2d90d54d79ad009b7f1e7376a28144a5e",
+      "original_sha256": "ba11eea4a17852e98d1b0ab7f9d73084bb06870ade3f8e9766f7944e934df057",
+      "size_bytes": 4229,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/08eaebc6558a3a74e932c83e419e38e9956374fb/xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTION/run_xval.py"
+    }
+  ],
+  "compatibility": {
+    "reference_scan": "No tracked checkout-relative caller uses these root paths. Several unrelated tools use the absolute /tmp/report.json path. The m29879 payload records its original xval command, retained with source-revision links and archived reproduction prerequisites.",
+    "m29873": "Published docs/m29873/REPORT.md remains byte-identical. Registered the report and the original submission JSON as historical evidence. The mission-specific run data and original workspace are unavailable.",
+    "m29876": "The generator needs m21157 workspace-local inputs. The recent docs/m29876/generate_figures.py remains at its published path. No report generation was executed.",
+    "m29879": "Published docs/m29879/report.json remains byte-identical and is discoverable through the registered case. Its figures array is empty and its original result JSON, convergence JSON and PNG are absent. Archived commands use the real src/tensorlbm imports with PYTHONPATH. The renderer and convergence driver retain their scratch working-directory requirements.",
+    "m29891": "Publication helpers require the original environment and input payload. Archived as historical source; checked syntax without invoking either helper."
+  },
+  "validation": {
+    "original_and_relocated_driver": "Both produced the same one-step CPU JSON and exit status 1. Profile tolerance failed with dp_max=1.0; mass error was 0.0.",
+    "one_step_cpu_json_sha256": "cbe7b6f12b1156385a9407856d71e046a2b3c719c19e858d36c28df756891bbb",
+    "renderer_png_sha256": "d90f90c1c17ee7a608d6954e39db2acb504892f78ab54abbcd64a4d431ecd236"
+  },
+  "scientific_acceptance": "not_evaluated"
+}

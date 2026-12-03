@@ -37,8 +37,8 @@ def main() -> None:
         ax.set_xlabel(r"$u_x$ (lattice units)")
         ax.set_ylabel("$y$ (lattice units)")
         ax.set_title(
-            f"$H$={d['H']} (ny={d['ny']}), $\\tau_w$ err {100*d['tau_w_rel_err']:.3f}%, "
-            f"profile L2 {100*d['profile_l2_rel_err']:.2f}%"
+            f"$H$={d['H']} (ny={d['ny']}), $\\tau_w$ err {100 * d['tau_w_rel_err']:.3f}%, "
+            f"profile L2 {100 * d['profile_l2_rel_err']:.2f}%"
         )
         ax.legend(fontsize=8)
         ax.grid(alpha=0.3)
@@ -62,9 +62,11 @@ def main() -> None:
     ax.bar([i + 1.5 * w for i in x], top, w, label="top wall", color="tab:green")
     for i, k in enumerate(keys):
         ax.annotate(
-            f"{100*r[k]['tau_w_rel_err']:.3f}%",
-            xy=(i, ref[i]), xytext=(i, ref[i] * 1.12),
-            ha="center", fontsize=9,
+            f"{100 * r[k]['tau_w_rel_err']:.3f}%",
+            xy=(i, ref[i]),
+            xytext=(i, ref[i] * 1.12),
+            ha="center",
+            fontsize=9,
         )
     ax.set_xticks(list(x))
     ax.set_xticks([i - w for i in x], minor=True)

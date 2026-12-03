@@ -147,9 +147,7 @@ def run_one(H: int, g: float, tau: float, nx: int, steps: int, device: str) -> d
     u_num = ux[fluid, :].mean(dim=1).to(torch.float64)
     u_exact = (g / (2.0 * nu)) * y_star * (H - y_star)
     denom = float(torch.linalg.vector_norm(u_exact))
-    profile_l2 = (
-        float(torch.linalg.vector_norm(u_num - u_exact)) / denom if denom > 0.0 else 0.0
-    )
+    profile_l2 = float(torch.linalg.vector_norm(u_num - u_exact)) / denom if denom > 0.0 else 0.0
 
     mass1 = float(f[:, fluid, :].sum())
     mass_drift = abs(mass1 - mass0) / mass0
@@ -187,7 +185,9 @@ def run_one(H: int, g: float, tau: float, nx: int, steps: int, device: str) -> d
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     ap.add_argument("--H", type=int, default=8)
     ap.add_argument("--H2", type=int, default=16)
     ap.add_argument("--g", type=float, default=1e-5)

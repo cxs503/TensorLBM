@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "main_revision": "70d8042274b893b220fa9a2498f690c3f90a34be",
+  "source_prs": [
+    3270,
+    3272
+  ],
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tmp",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_xval_directory_count": 17,
+  "candidate_xval_directory_count": 14,
+  "retired_directories_in_this_batch": [
+    "tmp",
+    "xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION"
+  ],
+  "changes": [
+    {
+      "source_pr": 3272,
+      "old_path": "tmp/build_report_m29907.py",
+      "new_path": "development/audit/m29907/build_report_m29907.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "c2afdf595f828daeb9cef4487a848d656a41f5dc",
+      "original_sha256": "bf3e3a7a4c48f565695c23ae1fb1f222747ab08d8083251bded60a37dad7664f",
+      "original_size_bytes": 6636,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/70d8042274b893b220fa9a2498f690c3f90a34be/tmp/build_report_m29907.py"
+    },
+    {
+      "source_pr": 3272,
+      "old_path": "tmp/insert_verdict_m29907.sql",
+      "new_path": "development/audit/m29907/insert_verdict_m29907.sql",
+      "original_git_mode": "100644",
+      "original_git_blob": "d737b0f383672daf4d39ef2cedc4a862afcebd4a",
+      "original_sha256": "a41f1c26bed1b6aec2eb0aa5c74bb991230be2cdfaaf9696dc12e98d86b7e86d",
+      "original_size_bytes": 2342,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/70d8042274b893b220fa9a2498f690c3f90a34be/tmp/insert_verdict_m29907.sql"
+    },
+    {
+      "source_pr": 3272,
+      "old_path": "tmp/make_audit_fig.py",
+      "new_path": "development/audit/m29907/make_audit_fig.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "74463c7c54236d4477eae367d0be65ee5e86da1d",
+      "original_sha256": "e55a829f0ffc7af1bab0b3d4faf01b20385b536a8a5c0e4c70fbd8db800e0057",
+      "original_size_bytes": 1702,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/70d8042274b893b220fa9a2498f690c3f90a34be/tmp/make_audit_fig.py"
+    },
+    {
+      "source_pr": 3272,
+      "old_path": "tmp/update_verdict_m29907.sql",
+      "new_path": "development/audit/m29907/update_verdict_m29907.sql",
+      "original_git_mode": "100644",
+      "original_git_blob": "3a5fbe602d2ec99f2a90adf8d4bed021a9ebd2be",
+      "original_sha256": "fc22971f7fdfcdc99670487326998895559eb6e997a4c6108810dda85883ac18",
+      "original_size_bytes": 2174,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/70d8042274b893b220fa9a2498f690c3f90a34be/tmp/update_verdict_m29907.sql"
+    },
+    {
+      "source_pr": 3270,
+      "old_path": "xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/runs_m29899/README.md",
+      "new_path": "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29899/README.md",
+      "original_git_mode": "100644",
+      "original_git_blob": "f0adc8c65e74862e2a1b52114d19cfdc2c880027",
+      "original_sha256": "bb25c11f6b4d4d4f339e72fe0d260565576adbcd5c77a1b0114d3815a5a6528f",
+      "original_size_bytes": 1020,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/70d8042274b893b220fa9a2498f690c3f90a34be/xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/runs_m29899/README.md"
+    },
+    {
+      "source_pr": 3270,
+      "old_path": "xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/runs_m29899/field_meta_fw05241.json",
+      "new_path": "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29899/field_meta_fw05241.json",
+      "original_git_mode": "100644",
+      "original_git_blob": "efa5c77db4c17e0bd614a3a93009a9f8391a8e4e",
+      "original_sha256": "7696da464f4035edb794752b4601c065aa9c334daa37a4e1af5b15f32126d175",
+      "original_size_bytes": 423,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/70d8042274b893b220fa9a2498f690c3f90a34be/xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/runs_m29899/field_meta_fw05241.json"
+    },
+    {
+      "source_pr": 3270,
+      "old_path": "xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/runs_m29899/field_snapshot_fw05241.npy",
+      "new_path": "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29899/field_snapshot_fw05241.npy",
+      "original_git_mode": "100644",
+      "original_git_blob": "8d113c00163ba8baa2d790c01c19b821f34a7ed9",
+      "original_sha256": "3658d9d5736f9aa9b616398979935bc3c698c356c7450a38671c99d2fb674ca4",
+      "original_size_bytes": 32896,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/70d8042274b893b220fa9a2498f690c3f90a34be/xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/runs_m29899/field_snapshot_fw05241.npy"
+    },
+    {
+      "source_pr": 3270,
+      "old_path": "xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/runs_m29899/field_solid_fw05241.npy",
+      "new_path": "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29899/field_solid_fw05241.npy",
+      "original_git_mode": "100644",
+      "original_git_blob": "9c2737d5b1193ed363df6d420c0f1b7ff7e2c8cf",
+      "original_sha256": "e87a203f3155027a04ddc0b40bc1d82b690db8ea9d9172f6150f16540df3e99c",
+      "original_size_bytes": 8320,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/70d8042274b893b220fa9a2498f690c3f90a34be/xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/runs_m29899/field_solid_fw05241.npy"
+    },
+    {
+      "source_pr": 3270,
+      "old_path": "xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/runs_m29899/validate_stdout.txt",
+      "new_path": "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29899/validate_stdout.txt",
+      "original_git_mode": "100644",
+      "original_git_blob": "775fc6d74cf9e9cf566aede525346020cfe63289",
+      "original_sha256": "c744aa2c28a447059728c4b196074219e0733b279d8aa01ddfeadef52795cef1",
+      "original_size_bytes": 1647,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/70d8042274b893b220fa9a2498f690c3f90a34be/xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/runs_m29899/validate_stdout.txt"
+    },
+    {
+      "source_pr": 3270,
+      "old_path": "xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/runs_m29899/validation_result.json",
+      "new_path": "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29899/validation_result.json",
+      "original_git_mode": "100644",
+      "original_git_blob": "14057adc050d79c8528800bc3bf97e647d360b82",
+      "original_sha256": "fec750cce8ed0e9a6262de0c3c7afac62fde1ca8233ea43bbb461bfde2e90aa4",
+      "original_size_bytes": 4398,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/70d8042274b893b220fa9a2498f690c3f90a34be/xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/runs_m29899/validation_result.json"
+    },
+    {
+      "source_pr": 3270,
+      "old_path": "docs/m29899/EVIDENCE.md",
+      "new_path": "docs/m29899/EVIDENCE.md",
+      "original_git_mode": "100644",
+      "original_git_blob": "292a64bfede9976e6650a381b0a3bfe19c97163e",
+      "original_sha256": "86710db3863f44c7f2e4c7be6f70e18b7f35680ffaaa745bb8a3ae44a4a821a9",
+      "current_sha256": "b86728a056be092d3b678de95eb58743a05ce19d233ec81d4b941e4de06309d1",
+      "original_size_bytes": 4294,
+      "byte_identical": false,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/70d8042274b893b220fa9a2498f690c3f90a34be/docs/m29899/EVIDENCE.md"
+    },
+    {
+      "source_pr": 3270,
+      "old_path": "docs/m29899/make_figures.py",
+      "new_path": "docs/m29899/make_figures.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "46897b3a43af0657275330e3533efc799eec0102",
+      "original_sha256": "646523660616ab590d230be8e587b5ef1db5dee347e5bda13eb9943bb932e474",
+      "current_sha256": "aaabc6c15ffd14757f330adfd22bb3eeb2a75c2cfa3ae604767669a1ff81138b",
+      "original_size_bytes": 5333,
+      "byte_identical": false,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/70d8042274b893b220fa9a2498f690c3f90a34be/docs/m29899/make_figures.py"
+    }
+  ],
+  "compatibility": {
+    "published_reports": [
+      "docs/m29899/EVIDENCE.md",
+      "docs/m29907/AUDIT.md"
+    ],
+    "huang_figure_command": "python3 docs/m29899/make_figures.py benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29899 runs/m29899-figures",
+    "huang_figure_inputs": "The committed JSON and local NPY snapshot and metadata are used directly. The renderer still accepts the original local PT snapshot under runs/m29899/ when the archived data is absent. The committed PNGs were not overwritten.",
+    "unchanged_solver_scope": "Preserves the source revision merged by #3270 verbatim. The CPU figure replay renders existing evidence and introduces no validation solver runs.",
+    "m29907_helpers": "Read-only archival relocation. The report builder and figure generator contain paths from the original mission workspace; the publication helper and SQL records use the external platform ledger. No external service or SQL operation was executed.",
+    "historical_results": "The two reports describe different original runs. Historical PASS assertions are recorded as such. The m29899 cluster simulation was not rerun."
+  },
+  "validation": {
+    "offline_figures": [
+      {
+        "path": "docs/m29899/figures/fig1_calibration_curve.png",
+        "regenerated_sha256": "94e1cf3a2d6dac687aab57b1486d1b9227cb65c4e9c9164f17081c7b355928aa",
+        "byte_identical": true
+      },
+      {
+        "path": "docs/m29899/figures/fig2_holdout_ref_vs_got.png",
+        "regenerated_sha256": "8924fefbb0ee31330a77cfc42c01b3f12e2dc5dddf82b9275c3a909a5ed9239c",
+        "byte_identical": true
+      },
+      {
+        "path": "docs/m29899/figures/fig3_density_field.png",
+        "regenerated_sha256": "c3dc526664a2b0c89a7ea105af465f4682b6fac80bbfe136ade0e537c5253a6a",
+        "byte_identical": true
+      }
+    ],
+    "focused_pytest_passed": 36
+  },
+  "scientific_acceptance": "not_evaluated",
+  "format_only_ci_repairs": [
+    {
+      "path": "benchmarks/LBM-WALL-SHEAR-POISEUILLE/make_audit_report.py",
+      "original_sha256": "9e51ca6089309479db8d78d9bacfb34940cf1cd8965859a87da5837953322ed9",
+      "current_sha256": "e8eb83dd1fa5ea8c2eda82be8596ba645a95510f466dc7f8510b72bb15fedceb",
+      "matching_python_ast": true
+    },
+    {
+      "path": "benchmarks/LBM-WALL-SHEAR-POISEUILLE/make_figures.py",
+      "original_sha256": "b1ec2adcf65e0d3dae913f0963d59791fc9d428226031180a51edeba87cb7220",
+      "current_sha256": "81923c6a5a100d0bbfcc05c3417a22d9fb8356b3ea8253699d8a921ad761ff5f",
+      "matching_python_ast": true
+    },
+    {
+      "path": "benchmarks/LBM-WALL-SHEAR-POISEUILLE/make_report.py",
+      "original_sha256": "3ce6b25a60516f561b07c9602159759f2efd2f61d8fc55379d06766de11d5082",
+      "current_sha256": "ba0e8c1993ba0502456b1d8ca59b256b723736fbc9c54d4ccee34d8a5bcd295a",
+      "matching_python_ast": true
+    },
+    {
+      "path": "benchmarks/LBM-WALL-SHEAR-POISEUILLE/run.py",
+      "original_sha256": "ee2a09a15be7a9f6e1ba195e7d18931b8528c94b2f4ee7d16b3b5278831d62f4",
+      "current_sha256": "22d5e85bdd452cdc01efef852fe34389419e650cec95bda07051c749f9dc5153",
+      "matching_python_ast": true
+    },
+    {
+      "path": "tests/test_contact_angle_inversion_integration.py",
+      "original_sha256": "ffc7a75363c54148d1fea09a4e4951b78c22417c56253589e8b9b316e581afb1",
+      "current_sha256": "a150b774edc818fa15a452f31764ded584c9794e8d66d15d3576fa8128f14f02",
+      "matching_python_ast": true
+    }
+  ]
+}

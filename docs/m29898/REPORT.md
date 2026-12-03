@@ -1,5 +1,9 @@
 # Zou/He 通道进出口重构交叉验证（D2Q9 压力驱动 Poiseuille）—— m29898 返修轮3
 
+目录迁移后，原命令 `python3 docs/m29898/run.py` 继续可用。新计算和证据生成写入
+`runs/m29898/`，本报告中的数据、判定和旧路径记录对应原始提交。参见
+[迁移台账](../architecture/migrations/m29898-zou-he-evidence-handoff-2026-12-04.json)。
+
 锚点：XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTI（总账 XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTI）
 判级目标：L4（impl_files + entry + run_artifacts + integration_callers + benchmark + repro_cmd）
 

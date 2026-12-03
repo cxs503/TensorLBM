@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """m29898 evidence-chain builder (zero hand-copy).
 
-Reads the real run artifact (runs/results.json) and the working tree, then
-emits the machine-recheckable evidence bundle for the maturity gate:
+Reads the fresh run artifact and the working tree, then emits the
+machine-recheckable evidence bundle under runs/m29898/:
 
   case.json                 spec (geometry / params / predeclared thresholds)
   benchmark.json            ref vs got numeric comparison (injected from results.json)
@@ -18,13 +18,13 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-RESULTS = HERE / "evidence" / "results.json"
+OUT = REPO / "runs" / "m29898"
+RESULTS = OUT / "evidence" / "results.json"
 
 ANCHOR = "XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTI"
 ANCHOR_FULL = "XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTION"
@@ -35,7 +35,7 @@ IMPL_FILES = [
     "src/tensorlbm/__init__.py",
 ]
 # entry point (one-command driver)
-ENTRY = "xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTION/run_xval.py"
+ENTRY = "development/verification/zou-he-channel/m29879/run_xval.py"
 # integration callers: (path, what it calls)
 CALLER_PATTERNS = [
     ("app/backend/services/generic_run.py", "zou_he_outlet_pressure"),
@@ -165,17 +165,17 @@ def main() -> int:
     }
 
     # --- write everything ----------------------------------------------------
-    (HERE / "case.json").write_text(json.dumps(case, indent=2) + "\n")
-    (HERE / "benchmark.json").write_text(json.dumps(benchmark, indent=2) + "\n")
-    (HERE / "verdict.json").write_text(json.dumps(verdict, indent=2) + "\n")
-    (HERE / "impl_manifest.json").write_text(json.dumps(impl, indent=2) + "\n")
-    (HERE / "integration_callers.json").write_text(json.dumps(callers, indent=2) + "\n")
-    (HERE / "repro_cmd").write_text(
+    (OUT / "case.json").write_text(json.dumps(case, indent=2) + "\n")
+    (OUT / "benchmark.json").write_text(json.dumps(benchmark, indent=2) + "\n")
+    (OUT / "verdict.json").write_text(json.dumps(verdict, indent=2) + "\n")
+    (OUT / "impl_manifest.json").write_text(json.dumps(impl, indent=2) + "\n")
+    (OUT / "integration_callers.json").write_text(json.dumps(callers, indent=2) + "\n")
+    (OUT / "repro_cmd").write_text(
         "# one-command reproduction (from repo root)\n"
         "python3 docs/m29898/run.py\n"
         "# equivalent raw driver call:\n"
-        f"python3 {ENTRY} --nx {r['nx']} --ny {r['ny']} --tau {r['tau']} "
-        f"--steps {r['steps']} --d_rho {r['d_rho']} --out docs/m29898/runs\n")
+        f"PYTHONPATH=src python3 {ENTRY} --nx {r['nx']} --ny {r['ny']} --tau {r['tau']} "
+        f"--steps {r['steps']} --d_rho {r['d_rho']} --out runs/m29898/evidence\n")
 
     print(f"verdict={verdict['verdict']}  dp_max={dp_max:.6f}  mass_err={mass_err:.3e}")
     print(f"impl_ok={impl_ok}  callers_ok={callers_ok}")
