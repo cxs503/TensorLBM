@@ -30,7 +30,8 @@
     "development/verification/zou_he_channel_2d/REVIEW_ROUND3.md",
     "docs/XVAL-ZOU-HE-CHANNEL-3D-D3Q19-LADDER.md",
     "development/verification/zou-he-channel/m29879/README.md",
-    "docs/m29898/REPORT.md"
+    "docs/m29898/REPORT.md",
+    "docs/m29907/AUDIT.md"
   ],
   "reference_files": [
     "development/verification/zou_he_channel_2d/independent_zouhe.py",
@@ -58,6 +59,7 @@
     "docs/architecture/migrations/zou-he-dam-break-slot-xval-2026-11-27.json",
     "docs/m29879/report.json",
     "docs/m29898/verdict.json",
-    "docs/m29898/fig_profile.png"
+    "docs/m29898/fig_profile.png",
+    "docs/m29907/fig_audit_zouhe.png"
   ]
 }

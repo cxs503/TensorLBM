@@ -962,6 +962,43 @@ def contact_angle_from_wall_psi(
     return math.degrees(math.acos(cos_t))
 
 
+def wall_fraction_from_contact_angle(
+    theta_deg: float,
+    calibration,
+) -> float:
+    """Huang-2007 calibration-based inversion: target angle -> wall fraction.
+
+    Returns the wall wetting fraction ``f_w = psi_w / psi(rho_l)`` that a
+    sessile drop on the *calibrated grid* relaxes to ``theta_deg``.  This is
+    the practical remedy for the systematic Young-relation bias documented in
+    Huang et al. (2007), Phys. Rev. E 76, 066701: the wall pseudopotential
+    acts on a single lattice row while the fluid-fluid interaction spans the
+    whole diffuse interface, so ``cos(theta) = (psi_w - psi_g)/(psi_l - psi_g)``
+    (eq. 7, :func:`wall_psi_from_contact_angle`) is only an approximation
+    (measured slope ratio 2.85x on the 128x64/R=15 grid, cj7216; see
+    ``benchmarks/xval_huang2007_contact_angle_inversion``).
+
+    Args:
+        theta_deg:   Target equilibrium contact angle in degrees.
+        calibration: ``CalibrationResult`` from
+                     ``tensorlbm.contact_angle_inversion.calibrate`` on the
+                     same grid (nx, ny, radius, steps) as the target run.
+
+    Raises:
+        ValueError: if the target angle is outside the calibration range.
+    """
+    # Lazy import: contact_angle_inversion imports this module.
+    from .contact_angle_inversion import invert
+
+    fw = invert(calibration, float(theta_deg))
+    if not math.isfinite(fw):
+        raise ValueError(
+            f"theta={theta_deg} deg outside calibration range "
+            f"{tuple(calibration.valid_range)} (cos space); run a wider sweep"
+        )
+    return float(fw)
+
+
 def sessile_rho(
     ny: int,
     nx: int,

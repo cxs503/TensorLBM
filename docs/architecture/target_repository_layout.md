@@ -408,3 +408,7 @@ available from the case registry.
 The [m29898 Zou/He follow-up ledger](migrations/m29898-zou-he-evidence-handoff-2026-12-04.json)
 preserves the reintroduced result at its byte-identical published path and records
 a fresh 6,000-step check of the stable reproduction command.
+
+The [m29899 and m29907 concurrent handoff ledger](migrations/m29899-m29907-concurrent-root-handoff-2026-12-04.json)
+records the four new temporary audit helpers, the six Huang contact-angle artifacts,
+and byte-identical offline reproduction of the three published figures.
