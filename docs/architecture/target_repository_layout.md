@@ -362,3 +362,5 @@ the published report, seven original gate evidence files and the case ID. The re
 round-one layered Poiseuille archive retains its existing paths.
 
 The [MCMP report evidence and T3 snapshot ledger](migrations/mcmp-report-evidence-and-t3-snapshot-2026-12-02.json) records the offline reconstruction of four report figures, the preserved Round 3 audit section, and the coverage snapshot version refresh.
+
+The [concurrent MCMP and adjoint formatting ledger](migrations/concurrent-mcmp-adjoint-format-2026-12-03.json) records the six files corrected after the latest main updates, with original hashes and equal Python ASTs. The proposed root retirement still removes only `work/`.
