@@ -14,14 +14,20 @@ Guards the *cross-validation* itself (not the physics benchmark, which lives in
 
 from __future__ import annotations
 
-from importlib import import_module
+from importlib.util import module_from_spec, spec_from_file_location
+from pathlib import Path
 
 import numpy as np
 import pytest
 
-CASE = "xval.XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION"
-ref_sc = pytest.importorskip(f"{CASE}.ref_sc")
-run_xval = import_module(f"{CASE}.run_xval")
+CASE = (
+    Path(__file__).resolve().parents[1] / "xval" / "XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION"
+)
+_runner_spec = spec_from_file_location("shan_chen_laplace_runner", CASE / "run_xval.py")
+assert _runner_spec is not None and _runner_spec.loader is not None
+run_xval = module_from_spec(_runner_spec)
+_runner_spec.loader.exec_module(run_xval)
+ref_sc = run_xval.REF
 
 
 def _torch_solver():
@@ -97,9 +103,7 @@ def test_droplet_laplace_short_run(R):
     """Short-run Young-Laplace check: converged dp in a plausible range."""
 
     lib = _torch_solver()
-    row = run_xval.run_case(
-        lib, R, int(4 * R), verbose=False, min_steps=1200, max_steps=2500
-    )
+    row = run_xval.run_case(lib, R, int(4 * R), verbose=False, min_steps=1200, max_steps=2500)
     assert row["converged"], f"R={R} did not converge in the short run"
     # 2-D cylinder: dp = sigma / R with sigma ~ 0.056 (lattice units)
     assert 0.040 < row["sigma_i"] < 0.075, f"sigma_i={row['sigma_i']:.5f} out of range"

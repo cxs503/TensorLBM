@@ -9,16 +9,16 @@ regression with machine-precision tolerances.
 
 Usage
 -----
-Generate (re)create the committed baseline from a fresh production run::
+Generate a candidate baseline from a fresh production run::
 
-    python xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/run_xval.py --generate
+    python benchmarks/cross_validation/cavity_cpu_baseline_reference/run_xval.py --generate
 
 Default: run the production solver, compare the run's reference block
 against the committed baseline, and write the machine-checkable
 artifacts (regression JSON with ref-vs-got benchmark table, Ghia
-centreline figure, run metadata) under ``artifacts/``::
+centreline figure, run metadata) under ``outputs/cavity_cpu_baseline_reference/``::
 
-    python xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/run_xval.py
+    python benchmarks/cross_validation/cavity_cpu_baseline_reference/run_xval.py
 
 Exit code 0 = regression PASS, 1 = FAIL, 2 = environment error.
 """
@@ -36,7 +36,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from tensorlbm.lid_driven_cavity import (  # noqa: E402
@@ -49,8 +49,7 @@ from tensorlbm.verification.baseline_reference import (  # noqa: E402
     run_baseline_regression,
 )
 
-ANCHOR_DIR = Path(__file__).resolve().parent
-ARTIFACTS = ANCHOR_DIR / "artifacts"
+DEFAULT_OUTPUT = REPO_ROOT / "outputs" / "cavity_cpu_baseline_reference"
 BASELINE = REPO_ROOT / "tests" / "reference" / "cavity_re100_nx33_u0.1_s300.npz"
 
 # Fixed case definition (Re=100, u_lid=0.1, nx=33, 300 steps):
@@ -105,12 +104,16 @@ def _ghia_figure(run_dir: Path, out_png: Path) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--generate", action="store_true", help="recreate the committed baseline")
-    ap.add_argument("--baseline", type=Path, default=BASELINE)
+    ap.add_argument("--generate", action="store_true", help="write a candidate baseline")
+    ap.add_argument(
+        "--baseline", type=Path, help="reference to compare, or destination with --generate"
+    )
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUTPUT, help="run output directory")
     args = ap.parse_args(argv)
+    baseline = args.baseline or (args.out / "candidate_baseline.npz" if args.generate else BASELINE)
 
-    ARTIFACTS.mkdir(parents=True, exist_ok=True)
-    run_dir = _run_case(ARTIFACTS / "run")
+    args.out.mkdir(parents=True, exist_ok=True)
+    run_dir = _run_case(args.out / "run")
 
     if args.generate:
         from tensorlbm.baseline_io import load_baseline_block
@@ -118,22 +121,22 @@ def main(argv: list[str] | None = None) -> int:
         block = load_baseline_block(run_dir / "reference_block.npz")
         fields = {k: v for k, v in block.items() if k != "meta"}
         generate_baseline(
-            args.baseline,
+            baseline,
             fields,
             case=block["meta"]["case"],
             config=block["meta"].get("config", {}),
         )
-        print(f"baseline written: {args.baseline}")
+        print(f"baseline written: {baseline}")
         return 0
 
     payload = run_baseline_regression(
         run_dir,
-        args.baseline,
-        ARTIFACTS / "baseline_regression.json",
+        baseline,
+        args.out / "baseline_regression.json",
         case="cavity_re100_nx33_u0.1_s300",
     )
-    _ghia_figure(run_dir, ARTIFACTS / "figures" / "fig1_ghia_centerlines.png")
-    (ARTIFACTS / "run_metadata.json").write_text(
+    _ghia_figure(run_dir, args.out / "figures" / "fig1_ghia_centerlines.png")
+    (args.out / "run_metadata.json").write_text(
         (run_dir / "run_metadata.json").read_text(encoding="utf-8"), encoding="utf-8"
     )
     verdict = payload["verdict"]

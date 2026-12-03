@@ -18,7 +18,7 @@ import gzip
 import hashlib
 import json
 import sys
-from importlib import import_module
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
 import numpy as np
@@ -41,7 +41,10 @@ from two_phase_only import (  # noqa: E402
 )
 from tensorlbm.porous_media import _two_phase_poiseuille_analytical  # noqa: E402
 
-run_xval = import_module(f"xval.{XVAL_DIR.name}.run_xval")
+_runner_spec = spec_from_file_location("no_mcmp_two_phase_only_runner", XVAL_DIR / "run_xval.py")
+assert _runner_spec is not None and _runner_spec.loader is not None
+run_xval = module_from_spec(_runner_spec)
+_runner_spec.loader.exec_module(run_xval)
 
 
 # ---------------------------------------------------------------------------
