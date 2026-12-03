@@ -1,0 +1,219 @@
+{
+ "caseId": "lbm-cavity-ghia-re100",
+ "sourceCommit": "a471bed839f566e1389ff62f505a07e2fbcca006",
+ "worktreeHead": "2c044cf8af54903b61943f2138f2bb1aa5a1474b",
+ "commitMatch": false,
+ "runAtUTC": "2026-12-03T12:31:33Z",
+ "preregisteredAt": "2026-12-03T08:10:00Z",
+ "thresholds": [
+  {
+   "unit": "fraction",
+   "operator": "<=",
+   "quantity": "u_centerline_max_dev = max|u_num-u_Ghia|/U_lid（Table I 17 点）",
+   "rationale": "逐工况：W64 与 W128 均 3%。仓内归档 W64 实算 0.83%；3% 与 Academy 已发布案例的 3% 自标一致，且远低于 owner 15% 底线；Ghia 表为 65x65 FVM 解，与 LBM 离散不同，3% 覆盖离散族间系统差。",
+   "threshold": 0.03
+  },
+  {
+   "unit": "fraction",
+   "operator": "<=",
+   "quantity": "u_min_rel = |u_min_num-u_min_Ghia|/|u_min_Ghia|",
+   "rationale": "逐工况：W64 与 W128 均 5%。归档实算 -2.35%；极值点对壁面处理（Zou-He 顶盖 vs Ghia 多网格 FVM）敏感，5% 为极值量预注册容差。",
+   "threshold": 0.05
+  },
+  {
+   "unit": "fraction",
+   "operator": "<=",
+   "quantity": "v_max_rel = |v_max_num-v_max_Ghia|/|v_max_Ghia|",
+   "rationale": "逐工况：W64 与 W128 均 5%。归档实算 +2.57%。",
+   "threshold": 0.05
+  },
+  {
+   "unit": "fraction",
+   "operator": "<=",
+   "quantity": "u_centerline_max_dev（Re=400 工况）",
+   "rationale": "逐工况放宽：Re=400 边界层更薄，Ghia 65x65 表本身欠分辨（文献自述网格敏感性），5% 为预注册放宽值并须如实报告。",
+   "threshold": 0.05
+  },
+  {
+   "unit": "fraction",
+   "operator": "<=",
+   "quantity": "u_min_rel（Re=400 工况）",
+   "rationale": "同上，极值量再放宽至 8%，理由=参考表自身欠分辨。",
+   "threshold": 0.08
+  }
+ ],
+ "results": [
+  {
+   "variant": "A_re100_W64",
+   "quantity": "u_centerline_max_dev",
+   "value": 0.008282030020627024,
+   "ref": null,
+   "relError": 0.008282030020627024,
+   "operator": "<=",
+   "threshold": 0.03,
+   "passed": true
+  },
+  {
+   "variant": "A_re100_W64",
+   "quantity": "u_min_rel",
+   "value": 0.023463724838133353,
+   "ref": -0.2109,
+   "relError": 0.023463724838133353,
+   "operator": "<=",
+   "threshold": 0.05,
+   "passed": true
+  },
+  {
+   "variant": "A_re100_W64",
+   "quantity": "v_max_rel",
+   "value": 0.02572422547320455,
+   "ref": 0.17527,
+   "relError": 0.02572422547320455,
+   "operator": "<=",
+   "threshold": 0.05,
+   "passed": true
+  },
+  {
+   "variant": "A_re100_W64",
+   "quantity": "u_center (u(0.5,0.5)/U_lid)",
+   "value": -0.21248853853514876,
+   "ref": -0.20581,
+   "relError": 0.032450019606184204,
+   "operator": "info",
+   "threshold": null,
+   "passed": null
+  },
+  {
+   "variant": "A_re100_W64",
+   "quantity": "v_center (v(0.5,0.5)/U_lid)",
+   "value": 0.05615519719730258,
+   "ref": 0.05454,
+   "relError": 0.02961491010822484,
+   "operator": "info",
+   "threshold": null,
+   "passed": null
+  },
+  {
+   "variant": "A_re100_W128",
+   "quantity": "u_centerline_max_dev",
+   "value": 0.005948660361993152,
+   "ref": null,
+   "relError": 0.005948660361993152,
+   "operator": "<=",
+   "threshold": 0.03,
+   "passed": true
+  },
+  {
+   "variant": "A_re100_W128",
+   "quantity": "u_min_rel",
+   "value": 0.018864764178484494,
+   "ref": -0.2109,
+   "relError": 0.018864764178484494,
+   "operator": "<=",
+   "threshold": 0.05,
+   "passed": true
+  },
+  {
+   "variant": "A_re100_W128",
+   "quantity": "v_max_rel",
+   "value": 0.026141250678276936,
+   "ref": 0.17527,
+   "relError": 0.026141250678276936,
+   "operator": "<=",
+   "threshold": 0.05,
+   "passed": true
+  },
+  {
+   "variant": "A_re100_W128",
+   "quantity": "u_center (u(0.5,0.5)/U_lid)",
+   "value": -0.2106232969518306,
+   "ref": -0.20581,
+   "relError": 0.023387089800449973,
+   "operator": "info",
+   "threshold": null,
+   "passed": null
+  },
+  {
+   "variant": "A_re100_W128",
+   "quantity": "v_center (v(0.5,0.5)/U_lid)",
+   "value": 0.05727081500121707,
+   "ref": 0.05454,
+   "relError": 0.05006994868384805,
+   "operator": "info",
+   "threshold": null,
+   "passed": null
+  },
+  {
+   "variant": "A_re400_W64",
+   "quantity": "u_centerline_max_dev",
+   "value": null,
+   "ref": null,
+   "relError": null,
+   "operator": "<=",
+   "threshold": 0.05,
+   "passed": false,
+   "status": "diverged_nan"
+  },
+  {
+   "variant": "A_re400_W64",
+   "quantity": "u_min_rel",
+   "value": null,
+   "ref": -0.32726,
+   "relError": null,
+   "operator": "<=",
+   "threshold": 0.08,
+   "passed": false,
+   "status": "diverged_nan"
+  },
+  {
+   "variant": "A_re400_W64",
+   "quantity": "u_center (u(0.5,0.5)/U_lid)",
+   "value": null,
+   "ref": -0.11477,
+   "relError": null,
+   "operator": "info",
+   "threshold": null,
+   "passed": null,
+   "status": "diverged_nan"
+  },
+  {
+   "variant": "A_re400_W64",
+   "quantity": "v_center (v(0.5,0.5)/U_lid)",
+   "value": null,
+   "ref": 0.05186,
+   "relError": null,
+   "operator": "info",
+   "threshold": null,
+   "passed": null,
+   "status": "diverged_nan"
+  }
+ ],
+ "runs": {
+  "A_re100_W64": {
+   "steps": 28000,
+   "elapsed_s": 59.0,
+   "final_resid": 4.0490133609965195e-07,
+   "n_nodes": 66,
+   "tau": 0.6152,
+   "tool_version": "unknown"
+  },
+  "A_re100_W128": {
+   "steps": 52000,
+   "elapsed_s": 240.4,
+   "final_resid": 4.96127232583558e-07,
+   "n_nodes": 130,
+   "tau": 0.7303999999999999,
+   "tool_version": "unknown"
+  },
+  "A_re400_W64": {
+   "steps": 300000,
+   "elapsed_s": 703.2,
+   "final_resid": NaN,
+   "n_nodes": 66,
+   "tau": 0.5288,
+   "tool_version": "unknown"
+  }
+ },
+ "passed": false,
+ "notes": "工作树 HEAD(2c044cf8a) != 规格 sourceCommit(a471bed83)：按任务令以工作树 HEAD 的求解器代码为准；入口 xval/XVAL-LBM-CAVITY/ 在 HEAD 中已不存在，从 a471bed83 原样抽出（仅适配 REPO_ROOT/sys.path 的 parents 索引，求解器零改动）。计算在集群节点执行（>10min 走 cluster_queue，不指定节点）。u_center/v_center 两行为规格 references 列表中的信息量，无预注册阈值（passed=null）。Re=400 工况预注册仅含 u_centerline_max_dev 与 u_min_rel 两项（v_max_rel 未预注册，不评）。"
+}
