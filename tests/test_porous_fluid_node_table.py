@@ -38,7 +38,7 @@ from tensorlbm.porous import (  # noqa: E402
 )
 from tensorlbm.d2q9 import C, OPPOSITE  # noqa: E402
 
-torch.set_default_dtype(torch.float64)  # the module is a float64 reference implementation
+pytestmark = pytest.mark.usefixtures("float64_default_dtype")
 
 TAU = 0.8
 NU = (TAU - 0.5) / 3.0
@@ -58,7 +58,9 @@ def square_grain(n: int, porosity: float) -> torch.Tensor:
     off = [n // 4, 3 * n // 4]
     for y0 in off:
         for x0 in off:
-            solid[y0 - side // 2 : y0 - side // 2 + side, x0 - side // 2 : x0 - side // 2 + side] = True
+            solid[
+                y0 - side // 2 : y0 - side // 2 + side, x0 - side // 2 : x0 - side // 2 + side
+            ] = True
     return solid
 
 

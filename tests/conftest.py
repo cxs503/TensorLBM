@@ -88,6 +88,19 @@ def pytest_terminal_summary(terminalreporter, exitstatus):  # noqa: ARG001
         terminalreporter.write_line(f"({reason}): {len(names)} files: {', '.join(names)}")
 
 
+@pytest.fixture
+def float64_default_dtype():
+    """Use float64 within a test without changing other tests or collection."""
+    import torch
+
+    previous = torch.get_default_dtype()
+    torch.set_default_dtype(torch.float64)
+    try:
+        yield
+    finally:
+        torch.set_default_dtype(previous)
+
+
 _QUARANTINE_FILE = _TESTS_DIR / "ci_quarantine.txt"
 
 

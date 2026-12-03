@@ -1,22 +1,20 @@
 """XVAL regression: ludwig pressure-tensor body force reproduces the analytic
 surface tension and a vanishing equilibrium body force (<15% criterion)."""
 
-import math
-import torch
+import pytest
 
 from tensorlbm.free_energy_stress import (
     FreeEnergyParams,
+    droplet_profile,
     grad,
+    grad_mu_force,
     interface_width,
     planar_profile,
-    droplet_profile,
     stress_divergence_force,
-    grad_mu_force,
     surface_tension_analytic,
-    pressure_tensor,
 )
 
-torch.set_default_dtype(torch.float64)
+pytestmark = pytest.mark.usefixtures("float64_default_dtype")
 
 
 def test_surface_tension_from_pressure_tensor():

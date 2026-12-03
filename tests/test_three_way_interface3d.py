@@ -14,21 +14,12 @@ Run::
 from __future__ import annotations
 
 import math
-import pathlib
-import sys
 
 import pytest
 import torch
 
-_SRC = str(pathlib.Path(__file__).resolve().parents[1] / "src")
-while _SRC in sys.path:
-    sys.path.remove(_SRC)
-sys.path.insert(0, _SRC)
-for _m in [m for m in list(sys.modules) if m == "tensorlbm" or m.startswith("tensorlbm.")]:
-    del sys.modules[_m]
-
-from tensorlbm.beam_fem import BeamProperties, EulerBernoulliBeamFEM  # noqa: E402
-from tensorlbm.three_way.interface3d import (  # noqa: E402
+from tensorlbm.beam_fem import BeamProperties, EulerBernoulliBeamFEM
+from tensorlbm.three_way.interface3d import (
     CouplingClock,
     HexGrid3D,
     InterfaceLedger,
