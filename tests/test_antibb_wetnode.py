@@ -276,3 +276,87 @@ def test_halfway_bounce_back_wall_position_differs():
             (err_for(d), d) for d in torch.linspace(-0.6, 0.4, 101).tolist()
         )
     assert abs(offsets["antibb"][1] - offsets["halfway"][1]) > 0.03
+
+# ---------------------------------------------------------------------------
+# main-solver-side integration (tensorlbm.solver.apply_antibb_channel_boundaries)
+# ---------------------------------------------------------------------------
+
+
+def test_solver_export_matches_direct_rule():
+    """tensorlbm.solver.apply_antibb_channel_boundaries == direct ABB rule."""
+    import torch
+
+    from tensorlbm.boundary.antibb_wetnode import (
+        apply_antibb_wetnode,
+        bottom_top_normals,
+    )
+    from tensorlbm.d2q9 import equilibrium
+    from tensorlbm.solver import apply_antibb_channel_boundaries, stream
+
+    ny, nx = 9, 5
+    f = equilibrium(
+        torch.full((ny, nx), 1.0, dtype=torch.float64),
+        torch.zeros((ny, nx), dtype=torch.float64),
+        torch.zeros((ny, nx), dtype=torch.float64),
+    )
+    f_post = f.clone()
+    f_streamed = stream(f_post)
+
+    via_solver = apply_antibb_channel_boundaries(
+        f_post, f_streamed, u_wall_bottom=0.0, u_wall_top=0.04
+    )
+    wet = torch.zeros((ny, nx), dtype=torch.bool)
+    wet[0, :] = True
+    wet[-1, :] = True
+    normals = bottom_top_normals(ny, nx, dtype=torch.float64)
+    u_wall = torch.zeros((ny, nx, 2), dtype=torch.float64)
+    u_wall[-1, :, 0] = 0.04
+    direct = apply_antibb_wetnode(f_post, f_streamed, wet, normals, u_wall, 1.0)
+
+    assert torch.equal(via_solver, direct)
+    # interior (non-wet) rows are preserved by streaming (slice the y-axis!)
+    assert torch.equal(via_solver[:, 1:-1, :], f_streamed[:, 1:-1, :])
+    # the rule touches exactly the wet rows
+    diff_rows = [r for r in range(ny) if (via_solver - f_streamed).abs()[:, r].max() > 0]
+    assert set(diff_rows) <= {0, ny - 1}
+
+
+def test_solver_export_couette_reaches_linear_profile():
+    """Main-solver stream kernel + ABB wet-node BC: Couette -> linear u(y)."""
+    import torch
+
+    from tensorlbm.d2q9 import C, equilibrium, macroscopic
+    from tensorlbm.solver import apply_antibb_channel_boundaries, stream
+
+    ny, nx, tau = 17, 4, 0.65
+    ub, ut = 0.0, 0.05
+    f = equilibrium(
+        torch.full((ny, nx), 1.0, dtype=torch.float64),
+        torch.zeros((ny, nx), dtype=torch.float64),
+        torch.zeros((ny, nx), dtype=torch.float64),
+    )
+    c = C.to(dtype=torch.float64)
+    w = torch.tensor([4 / 9] + [1 / 9] * 4 + [1 / 36] * 4, dtype=torch.float64)
+    cx, cy, wb = c[:, 0].view(-1, 1, 1), c[:, 1].view(-1, 1, 1), w.view(-1, 1, 1)
+
+    wet = torch.zeros((ny, nx), dtype=torch.bool)
+    wet[0, :] = True
+    wet[-1, :] = True
+    uwx = torch.zeros((ny, nx), dtype=torch.float64)
+    uwx[-1, :] = ut  # per-wall Dirichlet value (bottom ub=0, top ut)
+    for _ in range(6000):
+        rho, ux, uy = macroscopic(f)
+        # prescribe the Dirichlet wall velocity in the collision equilibrium
+        ux = torch.where(wet, uwx, ux)
+        uy = torch.zeros_like(uy)
+        u_sq = ux * ux + uy * uy
+        cu = cx * ux + cy * uy
+        feq = wb * rho.unsqueeze(0) * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * u_sq.unsqueeze(0))
+        f_post = f - (f - feq) / tau
+        f = apply_antibb_channel_boundaries(f_post, stream(f_post), ub, ut)
+
+    _, ux, _ = macroscopic(f)
+    y = torch.arange(ny, dtype=torch.float64)
+    exact = ub + (ut - ub) * y / (ny - 1)
+    err = float(((ux[:, 0] - exact).norm() / exact.norm()))
+    assert err < 0.05, f"Couette L2 rel err {err:.4f} >= 5%"

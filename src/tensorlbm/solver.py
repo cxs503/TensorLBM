@@ -5,6 +5,7 @@ from typing import Any, cast
 import torch
 
 from .boundaries import (
+    apply_antibb_channel_boundaries,
     apply_simple_channel_boundaries,
     bounce_back_cells,
     cylinder_mask,
@@ -682,6 +683,7 @@ def step_stream_collide(
 
 
 __all__ = [
+    "apply_antibb_channel_boundaries",
     "cylinder_mask",
     "make_channel_wall_mask",
     "bounce_back_cells",
