@@ -378,3 +378,5 @@ places the runner, renderer, verdict generator and report builder with their
 benchmark. The stable report retains its historical results and links to the case.
 The ledger records a reduced CPU path-compatibility replay and the unavailable
 original cluster artifacts.
+
+The [adjoint audit root handoff](migrations/adjoint-audit-m29634-root-handoff-2026-12-03.json) preserves the original #3220 audit under development, with links from the two historical adjoint cases. The physical evidence and scope of the audit are unchanged.
