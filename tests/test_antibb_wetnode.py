@@ -231,8 +231,12 @@ def test_wall_rule_required_negative_control():
     """Without a wall rule the forced channel never balances the body force."""
     ny, H = 17, 16
     force = 8.0 * NU * 0.02 / H**2
+    # A *true* no-wall control must also stop prescribing the wall velocity in
+    # the collision equilibrium; otherwise the collision still pins the wet-node
+    # velocity and the channel equilibrates to Poiseuille (measured err 5.8 %,
+    # indistinguishable from the ABB baseline) instead of running away.
     setup = ChannelSetup(ny=ny, nx=NX, tau=3 * NU + 0.5, force=force, steps=1500,
-                         wall_mode="none")
+                         wall_mode="none", prescribe_wall_in_collision=False)
     res = run_channel(setup)
     prof = res.ux[:, NX // 2].double()
     err = l2_relative_error(prof[1:-1], poiseuille_profile(setup)[1:-1])
