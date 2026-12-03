@@ -1,17 +1,17 @@
 #!/usr/bin/env python
-"""Render ``artifacts/xval_results.json`` into the report tables (zero hand-copy).
+"""Render the run results into the report tables (zero hand-copy).
 
     PYTHONPATH=src python development/experiments/xval_average_surround_init/make_tables.py
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
-HERE = Path(__file__).parent
-RES = HERE / "artifacts" / "xval_results.json"
-OUT = HERE / "artifacts" / "xval_tables.md"
+REPO = Path(__file__).resolve().parents[3]
+OUTPUT_DIR = REPO / "outputs" / "xval_average_surround_init"
 THRESHOLD = 0.15
 
 
@@ -23,8 +23,12 @@ def fmt(v, nd=3):
     return str(v)
 
 
-def main() -> str:
-    d = json.loads(RES.read_text())
+def main(argv: list[str] | None = None) -> str:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--results", type=Path, default=OUTPUT_DIR / "xval_results.json")
+    parser.add_argument("--out", type=Path, default=OUTPUT_DIR / "xval_tables.md")
+    args = parser.parse_args(argv)
+    d = json.loads(args.results.read_text())
     L: list[str] = []
     L.append(f"### Operator table (ref = OSS literal `average_surround`, float64)\n")
     L.append("| case | active nbrs | ref rho | ref ux | got rho (avg) | rel_f (avg) | got rho (fixed) | rel_f (fixed) |")
@@ -102,7 +106,8 @@ def main() -> str:
     L.append(f"- all runs finite: **{v['all_finite']}**")
     L.append(f"- runtime: {v['runtime_s']} s")
     text = "\n".join(L) + "\n"
-    OUT.write_text(text)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(text)
     print(text)
     return text
 

@@ -1,0 +1,102 @@
+{
+  "base_main": "b8685e9a6d0d9bbc51c20ed19fea8ae265b14899",
+  "source_prs": [
+    3238,
+    3239
+  ],
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "overwritten_path": "development/experiments/xval_average_surround_init/artifacts/xval_results.json",
+      "new_snapshot_path": "development/verification/free-surface-init/m29695/xval_results.json",
+      "m29695_git_blob": "fcacd2670838a8d58f906ccc1d54319f9f004922",
+      "m29695_sha256": "003773017a5b9889b8a7b464dfcb72b4649ede854b6faa20a712b705bfbb9ec5",
+      "m29695_size_bytes": 13693,
+      "restored_original_git_blob": "e16c3b193ff76a4d30cc61dbba0dfafc65d07fb6",
+      "restored_original_sha256": "4fb6b2989eb865c80e00e3f3d2d4fdb94de3859fea0d8078c6b4bde4d06c3328"
+    },
+    {
+      "overwritten_path": "development/experiments/xval_average_surround_init/artifacts/xval_tables.md",
+      "new_snapshot_path": "development/verification/free-surface-init/m29695/xval_tables.md",
+      "m29695_git_blob": "70f712206ed2931cc64de330a48129d388232429",
+      "m29695_sha256": "7e92ed004a218e71e7cf792fa10a201dab31748494799a14f2c7f02812be6aff",
+      "m29695_size_bytes": 2454,
+      "restored_original_git_blob": "eb3434d50a72cabd350b4ec1a7247a5957de4bee",
+      "restored_original_sha256": "35d9ed7180a70a37a50e50eeb45967a80c5380e308e38332f66a18a2105c4345"
+    }
+  ],
+  "archived_patch": {
+    "old_path": "docs/m29695/patch_init_mode.py",
+    "new_path": "development/verification/free-surface-init/m29695/patch_init_mode.py",
+    "original_sha256": "76a7f35e7ab31fe3697efb0a8bea991936af10eb4e586d4431c3a518de7615c5",
+    "byte_identical": true,
+    "executed": false
+  },
+  "changed_compatibility_paths": [
+    {
+      "path": "development/experiments/xval_average_surround_init/run_xval.py",
+      "original_sha256": "8a1a3820826c26d9c38d1199553af28fce2639acb68b0a2a406c3a21b29e7a1a",
+      "new_sha256": "fcb3c250d13ec2a3b8e00880c3ba8c052b01b268c4f754963f349410e0f61318"
+    },
+    {
+      "path": "development/experiments/xval_average_surround_init/make_tables.py",
+      "original_sha256": "124ea015f02ba9df12052412db2e36a064347a35f8c472c95a5ec808b17a09bb",
+      "new_sha256": "fa051bcd617bf3b26ffd3b62379257ec7688686b6db1b196b3a40df8af1bfb45"
+    },
+    {
+      "path": "docs/XVAL_AVERAGE_SURROUND_INIT.md",
+      "original_sha256": "433610d4740f84be8c30f76dec031c8f291f91d578c47b06b4368fcf5e670216",
+      "new_sha256": "2eedf9640d9dea8698c12cebb523ef217edf08f780fe288a360ac05f2c938134"
+    },
+    {
+      "path": "docs/m29695/REPORT.md",
+      "original_sha256": "e9a01a86e627de7095a44d87bbf6d0912c1514ec2631f3267fcfd203dbf8dfd8",
+      "new_sha256": "6567be361cf197120beab85263146d1e74ab5624e6030b5e5b8105ac27fcb054"
+    }
+  ],
+  "original_migration_ledger": "docs/architecture/migrations/experiment-root-retirement-2026-11-21.json",
+  "published_report": "docs/m29695/REPORT.md",
+  "declared_missing_m29695_artifacts": [
+    "development/experiments/xval_average_surround_init/artifacts/xval_ref_vs_got.png",
+    "development/experiments/xval_average_surround_init/artifacts/xval_run.log"
+  ],
+  "compatibility": {
+    "runner": "development/experiments/xval_average_surround_init/run_xval.py",
+    "table_renderer": "development/experiments/xval_average_surround_init/make_tables.py",
+    "new_default_output": "outputs/xval_average_surround_init",
+    "frozen_path": "development/experiments/xval_average_surround_init/artifacts/"
+  },
+  "scientific_acceptance": "not_evaluated",
+  "offline_table_check": {
+    "frozen_snapshot": "Byte-for-byte match when rendering its restored original JSON.",
+    "m29695_snapshot": "Rendering the preserved m29695 JSON matches every line except the runtime. The archived table records 11.9 s while the JSON records 12.1 s. Both original files remain byte-identical to the delivered revision."
+  }
+}
