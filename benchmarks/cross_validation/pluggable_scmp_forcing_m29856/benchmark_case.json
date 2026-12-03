@@ -1,5 +1,5 @@
 {
-  "scope": "Historical m29826 SCMP comparison returned by the m29856 audit. Record the archived negative result and audit. No current scientific acceptance.",
+  "scope": "Historical m29826 SCMP comparison and m29856 audit, including the raw results delivered by the m29857 follow-up. The archived aggregate verdict is FAIL. No current scientific acceptance.",
   "criteria": {
     "protocol": "development/verification/pluggable-scmp-forcing/m29856/predeclared.json",
     "historical_all_pass_15": false
@@ -20,10 +20,24 @@
   ],
   "reference_files": [],
   "results": [
-    "development/verification/pluggable-scmp-forcing/m29856/results.json"
+    "development/verification/pluggable-scmp-forcing/m29856/results.json",
+    "development/verification/pluggable-scmp-forcing/m29856/runs/ref_edm_R10.json",
+    "development/verification/pluggable-scmp-forcing/m29856/runs/ref_edm_R14.json",
+    "development/verification/pluggable-scmp-forcing/m29856/runs/ref_edm_R18.json",
+    "development/verification/pluggable-scmp-forcing/m29856/runs/ref_guo_R10.json",
+    "development/verification/pluggable-scmp-forcing/m29856/runs/ref_guo_R14.json",
+    "development/verification/pluggable-scmp-forcing/m29856/runs/ref_guo_R18.json",
+    "development/verification/pluggable-scmp-forcing/m29856/runs/repo_edm_R10.json",
+    "development/verification/pluggable-scmp-forcing/m29856/runs/repo_edm_R14.json",
+    "development/verification/pluggable-scmp-forcing/m29856/runs/repo_edm_R18.json",
+    "development/verification/pluggable-scmp-forcing/m29856/runs/repo_guo_R10.json",
+    "development/verification/pluggable-scmp-forcing/m29856/runs/repo_guo_R14.json",
+    "development/verification/pluggable-scmp-forcing/m29856/runs/repo_guo_R18.json",
+    "development/verification/pluggable-scmp-forcing/m29856/runs/results.json"
   ],
   "evidence": [
     "docs/m29856/audit_figure.png",
-    "docs/architecture/migrations/scmp-m29856-concurrent-handoff-2026-12-04.json"
+    "docs/architecture/migrations/scmp-m29856-concurrent-handoff-2026-12-04.json",
+    "development/verification/pluggable-scmp-forcing/m29856/evidence.json"
   ]
 }

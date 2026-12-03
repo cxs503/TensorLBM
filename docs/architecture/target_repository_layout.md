@@ -401,6 +401,6 @@ recorded against its original Git revision, and new outputs are written outside
 the archived evidence.
 
 The [m29856 SCMP handoff](migrations/scmp-m29856-concurrent-handoff-2026-12-04.json) re-retires the
-reintroduced campaign directory. Seven files are archived with the existing
+reintroduced campaign directory. Twenty-one files are archived with the existing
 forcing investigations, with the m29856 audit and its historical failed verdict
 available from the case registry.

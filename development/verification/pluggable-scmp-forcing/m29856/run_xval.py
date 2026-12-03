@@ -481,7 +481,8 @@ def main():
     parser.add_argument("--out", type=str, default=OUTPUT)
     args = parser.parse_args()
     result_path = os.path.join(args.out, "results.json")
-    if os.path.realpath(result_path) == os.path.realpath(os.path.join(HERE, "results.json")):
+    archived = (os.path.join(HERE, "results.json"), os.path.join(HERE, "runs", "results.json"))
+    if os.path.realpath(result_path) in {os.path.realpath(path) for path in archived}:
         parser.error("--out must not overwrite the archived results")
 
     os.makedirs(args.out, exist_ok=True)

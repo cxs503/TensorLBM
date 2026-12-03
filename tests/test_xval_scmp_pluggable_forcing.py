@@ -168,3 +168,54 @@ def test_stored_results_gate():
     for k, v in res["scheme_independence"].items():
         if k.startswith("cross_arm"):
             assert v["within_15pct"], f"cross-arm {k} must be within 15%"
+
+
+# ---------------------------------------------------------------------------
+# L3 integration: the pluggable forcing axis is a first-class config option
+# in the main-solver dam-break runner (m29857).
+# ---------------------------------------------------------------------------
+
+
+def test_dam_break_config_exposes_forcing_axis():
+    """DamBreakConfig carries the pluggable SCMP forcing axis (default
+    preserves historical velocity_shift behaviour)."""
+    from tensorlbm.dam_break import DamBreakConfig
+
+    base = dict(nx=64, ny=32, dam_width=16, model="scmp", G=-1.0)
+    assert DamBreakConfig(**base).forcing == "velocity_shift"
+    assert DamBreakConfig(**base, forcing="edm").forcing == "edm"
+    assert DamBreakConfig(**base, forcing="guo").forcing == "guo"
+
+
+def test_dam_break_scmp_passes_forcing_through(tmp_path):
+    """The actual SCMP runner responds to its selected forcing scheme."""
+    from tensorlbm.dam_break import DamBreakConfig, run_dam_break
+
+    common = dict(
+        nx=32,
+        ny=16,
+        dam_width=8,
+        model="scmp",
+        G=-1.0,
+        tau=0.9,
+        g=0.001,
+        n_steps=12,
+        output_interval=12,
+        output_root=tmp_path,
+    )
+
+    def diagnostics(run_name, **forcing):
+        run = run_dam_break(DamBreakConfig(**common, run_name=run_name, **forcing))
+        metadata = json.loads((run / "run_metadata.json").read_text())
+        (result,) = metadata["diagnostics"]
+        assert result["step"] == 12
+        assert np.isfinite(result["mean_rho_heavy"])
+        return result
+
+    default = diagnostics("default")
+    shifted = diagnostics("velocity-shift", forcing="velocity_shift")
+    edm = diagnostics("edm", forcing="edm")
+    guo = diagnostics("guo", forcing="guo")
+    assert default == shifted
+    assert edm != shifted
+    assert edm != guo
