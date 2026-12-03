@@ -836,3 +836,53 @@ def specular_reflection(
         raise ValueError(msg)
     spec = (_SPECULAR_X if axis == "x" else _SPECULAR_Y).to(f.device)
     return torch.where(mask.unsqueeze(0), f[spec], f)
+
+
+def apply_antibb_channel_boundaries(
+    f_post: torch.Tensor,
+    f_streamed: torch.Tensor,
+    u_wall_bottom: float = 0.0,
+    u_wall_top: float = 0.0,
+    rho_w: float = 1.0,
+    closure: str = "exact",
+) -> torch.Tensor:
+    """Inamuro anti-bounceback (ABB) wet-node channel boundary for the main solver.
+
+    Drop-in wall treatment for the main solver's 2-D channel set-up (rows
+    ``0`` and ``ny-1`` are wet boundary nodes, streamwise ``x`` periodic):
+    the no-slip surface sits *on* the wet-node plane (effective wall offset
+    ``0``) and the prescribed wall velocity is imposed as a Dirichlet value,
+    so moving walls (Couette / lid-driven) need no momentum-exchange
+    bookkeeping.  Thin wrapper over
+    :func:`tensorlbm.boundary.antibb_wetnode.apply_antibb_wetnode` with the
+    axis-aligned bottom/top normals of
+    :func:`tensorlbm.boundary.antibb_wetnode.bottom_top_normals`.
+
+    Args:
+        f_post: Post-collision populations ``(9, ny, nx)`` at time ``t``.
+        f_streamed: Populations after streaming at ``t+1`` (unknown
+            boundary directions are overwritten).
+        u_wall_bottom: x-velocity prescribed on row ``0``.
+        u_wall_top: x-velocity prescribed on row ``ny-1``.
+        rho_w: Wall-node density for the equilibrium-like term.
+        closure: ``"exact"`` (default), ``"linear"`` or ``"none"``.
+
+    Returns:
+        Populations at ``t+1`` with the ABB rule applied on the wet rows.
+    """
+    from tensorlbm.boundary.antibb_wetnode import (
+        apply_antibb_wetnode,
+        bottom_top_normals,
+    )
+
+    ny, nx = f_streamed.shape[1], f_streamed.shape[2]
+    wet = torch.zeros((ny, nx), dtype=torch.bool, device=f_streamed.device)
+    wet[0, :] = True
+    wet[-1, :] = True
+    normals = bottom_top_normals(ny, nx, dtype=f_streamed.dtype, device=f_streamed.device)
+    u_wall = torch.zeros((ny, nx, 2), dtype=f_streamed.dtype, device=f_streamed.device)
+    u_wall[0, :, 0] = u_wall_bottom
+    u_wall[-1, :, 0] = u_wall_top
+    return apply_antibb_wetnode(
+        f_post, f_streamed, wet, normals, u_wall, rho_w, closure=closure
+    )
