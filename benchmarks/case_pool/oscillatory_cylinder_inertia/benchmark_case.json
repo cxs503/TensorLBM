@@ -1,20 +1,23 @@
 {
-  "scope": "Historical oscillatory-cylinder inertia campaign and OSS survey. The historical headline error exceeded the 15% criterion. This directory migration does not evaluate current scientific acceptance.",
+  "scope": "Historical oscillatory-cylinder inertia campaign and OSS survey. The historical headline error exceeded the 15% criterion. This directory migration does not evaluate current scientific acceptance. The m29724 ladder and m29809 diagnosis are separate follow-up records. The ladder reported 0 of 3 resolutions passing. The diagnosis did not rerun it.",
   "source": [
     "benchmarks/case_pool/oscillatory_cylinder_inertia/run.py",
     "benchmarks/case_pool/oscillatory_cylinder_inertia/historical_survey/run_arm.py",
     "benchmarks/case_pool/oscillatory_cylinder_inertia/historical_survey/survey.py",
     "benchmarks/case_pool/oscillatory_cylinder_inertia/historical_survey/analyze.py",
-    "src/tensorlbm/oscillatory_cylinder_inertia.py"
+    "src/tensorlbm/oscillatory_cylinder_inertia.py",
+    "benchmarks/LBM-OSC-CYL-INERTIA-CM2/run.py"
   ],
   "config": [
-    "benchmarks/case_pool/oscillatory_cylinder_inertia/historical_survey/predeclared.json"
+    "benchmarks/case_pool/oscillatory_cylinder_inertia/historical_survey/predeclared.json",
+    "benchmarks/LBM-OSC-CYL-INERTIA-CM2/case.json"
   ],
   "documentation": [
     "benchmarks/case_pool/oscillatory_cylinder_inertia/README.md",
     "docs/XVAL_LBM_HORIZONTAL_SURVEY_EMPTY.md",
     "docs/board_audit/m18089/AUDIT_m17981.md",
-    "development/audit/m17888/AUDIT_m17888.md"
+    "development/audit/m17888/AUDIT_m17888.md",
+    "docs/m29809/diagnosis.md"
   ],
   "reference_files": [
     "benchmarks/case_pool/oscillatory_cylinder_inertia/historical_survey/predeclared.json",
@@ -38,11 +41,13 @@
     "benchmarks/case_pool/oscillatory_cylinder_inertia/historical_survey/summary.json",
     "benchmarks/case_pool/oscillatory_cylinder_inertia/historical_survey/table.csv",
     "benchmarks/case_pool/oscillatory_cylinder_inertia/historical_survey/survey_summary.json",
-    "benchmarks/case_pool/oscillatory_cylinder_inertia/historical_survey/survey_table.csv"
+    "benchmarks/case_pool/oscillatory_cylinder_inertia/historical_survey/survey_table.csv",
+    "benchmarks/LBM-OSC-CYL-INERTIA-CM2/verdict.json"
   ],
   "evidence": [
     "docs/architecture/migrations/oscillatory-inertia-survey-xval-2026-11-25.json",
     "development/audit/m17888/README.md",
-    "docs/architecture/migrations/amr-survey-les-audit-docs-2026-11-27.json"
+    "docs/architecture/migrations/amr-survey-les-audit-docs-2026-11-27.json",
+    "docs/architecture/migrations/oscillatory-cylinder-cm2-followup-2026-12-03.json"
   ]
 }
