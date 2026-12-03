@@ -13,18 +13,11 @@ from __future__ import annotations
 
 import json
 import math
-import sys
-from pathlib import Path
 
 import pytest
 
-REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO / "src"))
-sys.path.insert(0, str(REPO / "benchmarks" / "case_pool" / "backward_step_armaly"))
-
-import run_case as RC  # noqa: E402
-
-from tensorlbm.bfs_armaly import ARMALY_EXPANSION_RATIO, armaly_geometry  # noqa: E402
+from benchmarks.case_pool.backward_step_armaly import run_case as RC
+from tensorlbm.bfs_armaly import ARMALY_EXPANSION_RATIO, armaly_geometry
 
 
 def test_grid_table_is_consistent():

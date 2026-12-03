@@ -25,16 +25,8 @@ semantics* that the case's gates depend on.
 from __future__ import annotations
 
 import math
-import sys
-from pathlib import Path
 
 import pytest
-
-REPO = Path(__file__).resolve().parents[1]
-BENCH = REPO / "benchmarks" / "case_pool" / "rayleigh_taylor_atwood05"
-for _p in (str(BENCH), str(BENCH / "ref")):
-    if _p not in sys.path:
-        sys.path.insert(0, _p)
 
 ATWOOD, G0, LAM0 = 0.5, 2.0e-4, 64
 
@@ -47,7 +39,7 @@ def _tau_unit(atwood: float = ATWOOD, g: float = G0, lam: float = LAM0) -> float
 # 1. unit semantics of the front-velocity estimator
 # ---------------------------------------------------------------------------
 def test_velocity_in_window_returns_lattice_units():
-    from run_case import velocity_in_window
+    from benchmarks.case_pool.rayleigh_taylor_atwood05.run_case import velocity_in_window
 
     tau_unit = _tau_unit()
     u_true = 0.0123                                   # lattice cells per step
@@ -69,7 +61,7 @@ def test_velocity_in_window_returns_lattice_units():
 
 
 def test_velocity_in_window_needs_three_points():
-    from run_case import velocity_in_window
+    from benchmarks.case_pool.rayleigh_taylor_atwood05.run_case import velocity_in_window
 
     assert math.isnan(velocity_in_window([1.0, 2.0], [1.0, 2.0], 0.0, 10.0, 1.0))
 
@@ -78,7 +70,7 @@ def test_velocity_in_window_needs_three_points():
 # 2. window semantics: amplitude windows of a/lam, not tau windows
 # ---------------------------------------------------------------------------
 def test_window_slope_filters_on_amplitude():
-    from run_case import window_slope
+    from benchmarks.case_pool.rayleigh_taylor_atwood05.run_case import window_slope
 
     # exponential growth a = a0 exp(sigma t): the fitted slope must be sigma
     sigma, a0 = 3.0e-3, 0.01
@@ -100,8 +92,8 @@ def test_window_slope_filters_on_amplitude():
 # 3. reference forms used by the gates
 # ---------------------------------------------------------------------------
 def test_layzer_goncharov_reference_forms():
-    import late_analysis as la
-    import ref_lock
+    from benchmarks.case_pool.rayleigh_taylor_atwood05 import late_analysis as la
+    from benchmarks.case_pool.rayleigh_taylor_atwood05.ref import ref_lock
 
     lam, g = LAM0, G0
     k = 2.0 * math.pi / lam
@@ -121,8 +113,8 @@ def test_layzer_goncharov_reference_forms():
 
 
 def test_late_and_case_specs_share_the_declared_windows():
-    import late_analysis as la
-    import run_case
+    from benchmarks.case_pool.rayleigh_taylor_atwood05 import late_analysis as la
+    from benchmarks.case_pool.rayleigh_taylor_atwood05 import run_case
 
     assert la.TAU_LO == run_case.TAU_LO
     assert la.TAU_HI == run_case.TAU_HI
@@ -134,7 +126,7 @@ def test_late_and_case_specs_share_the_declared_windows():
 # 4. the similarity ladder holds its dimensionless groups
 # ---------------------------------------------------------------------------
 def test_simladder_holds_similarity_groups():
-    import run_simladder as sl
+    from benchmarks.case_pool.rayleigh_taylor_atwood05 import run_simladder as sl
 
     specs = {s.name: s for s in sl.sim_specs()}
     ladder = [specs[n] for n in sl.LADDER_NAMES if n in specs]

@@ -62,7 +62,7 @@ torch.set_num_threads(int(os.environ.get("RT_THREADS", "4")))
 BENCH_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BENCH_DIR.parents[2]
 SRC_ROOT = REPO_ROOT / "src"
-for _p in (str(SRC_ROOT), str(REPO_ROOT), str(BENCH_DIR / "ref")):
+for _p in (str(SRC_ROOT), str(REPO_ROOT)):
     if _p in sys.path:
         sys.path.remove(_p)
     sys.path.insert(0, _p)
@@ -103,8 +103,12 @@ GATE_PCT = 10.0
 #: (the fitted numbers are recorded in ``ref_lock.CONVENTION_CONFLICT``).  Importing the locked
 #: value makes that failure mode impossible, and the alternate convention is
 #: still evaluated (``C_2D_ALT``) so its influence on the verdict is visible.
-from ref_lock import C_2D, C_2D_ALT, CONVENTION_CONFLICT  # noqa: E402
-from ref_lock import boussinesq_velocity as _locked_boussinesq_velocity  # noqa: E402
+from benchmarks.case_pool.rayleigh_taylor.ref.ref_lock import (  # noqa: E402
+    C_2D,
+    C_2D_ALT,
+    CONVENTION_CONFLICT,
+    boussinesq_velocity as _locked_boussinesq_velocity,
+)
 
 
 

@@ -9,18 +9,16 @@ from __future__ import annotations
 
 import json
 import math
-import sys
 from pathlib import Path
 
 import numpy as np
 import pytest
 import torch
 
+from benchmarks.case_pool.square_cyl_norberg.run_case import run, square_mask, strouhal_from_lift
+
 REPO = Path(__file__).resolve().parents[1]
 CASE_DIR = REPO / "benchmarks" / "case_pool" / "square_cyl_norberg"
-sys.path.insert(0, str(CASE_DIR))
-
-from run_case import square_mask, strouhal_from_lift  # noqa: E402
 
 
 def test_square_mask_geometry():
@@ -63,8 +61,6 @@ def test_refs_match_ledger_anchor():
 
 def test_smoke_run_finite_and_forcing():
     """Tiny run: populations stay finite, drag force is non-zero and positive-mean."""
-    from run_case import run
-
     out = REPO / "runs" / "test_square_cyl_norberg_smoke"
     res = run(
         D=10,
