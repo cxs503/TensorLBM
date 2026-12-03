@@ -877,6 +877,15 @@ class BenchmarkRegistryTests(unittest.TestCase):
         )
         fields = ("source", "config", "documentation", "reference_files", "results", "evidence")
         shared = ledger["intentionally_shared_asset"]["path"]
+        graph_handoff = json.loads(
+            (
+                ROOT / "docs/architecture/migrations/graph-unroll-m18115-handoff-2026-12-03.json"
+            ).read_text()
+        )
+        graph_paths = {entry["old_path"]: entry for entry in graph_handoff["entries"]}
+        self.assertEqual(len(graph_paths), 12)
+        self.assertFalse((ROOT / graph_handoff["retired_legacy_directory"]).exists())
+        self.assertEqual(graph_handoff["scientific_acceptance"], "not_evaluated")
         for group in ledger["groups"]:
             directory = group["case_directory"]
             owner = directory if "/case_pool/" in directory else f"xval:{Path(directory).name}"
@@ -885,9 +894,13 @@ class BenchmarkRegistryTests(unittest.TestCase):
             variant = case["variants"][0]
             self.assertEqual(variant["path"], directory)
             registered = {p for field in fields for p in variant.get(field, [])}
-            self.assertEqual(len(group["legacy_files"]), group["legacy_count"])
-            self.assertTrue(set(group["legacy_files"]) <= registered)
-            for path in group["legacy_files"]:
+            paths = [
+                graph_paths[path]["new_path"] if path in graph_paths else path
+                for path in group["legacy_files"]
+            ]
+            self.assertEqual(len(paths), group["legacy_count"])
+            self.assertTrue(set(paths) <= registered)
+            for path in paths:
                 owners = {
                     case_id
                     for case_id, record in records.items()
@@ -944,11 +957,26 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 self.assertEqual(entry["original_git_blob"], original["original_git_blob"])
                 path = entry["new_path"]
                 expected_sha = entry["candidate_sha256"]
-            self.assertEqual(
-                hashlib.sha256((ROOT / path).read_bytes()).hexdigest(),
-                expected_sha,
-                path,
-            )
+            if path in graph_paths:
+                entry = graph_paths.pop(path)
+                path = entry["new_path"]
+                raw = (ROOT / path).read_bytes()
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), entry["candidate_sha256"], path)
+                self.assertEqual(len(raw), entry["candidate_size_bytes"], path)
+                for edit in reversed(entry["path_edits"]):
+                    after = edit["after"].encode()
+                    self.assertEqual(raw.count(after), 1, path)
+                    raw = raw.replace(after, edit["before"].encode())
+                self.assertEqual(len(raw), entry["original_size_bytes"], path)
+                self.assertEqual(
+                    hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest(),
+                    original["original_git_blob"],
+                    path,
+                )
+            else:
+                raw = (ROOT / path).read_bytes()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), expected_sha, path)
+        self.assertFalse(graph_paths)
         self.assertFalse(replacements)
 
     def test_mpi_round3_evidence_retains_exact_assets_and_report_links(self):
