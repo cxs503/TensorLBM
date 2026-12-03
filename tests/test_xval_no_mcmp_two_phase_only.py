@@ -18,6 +18,7 @@ import gzip
 import hashlib
 import json
 import sys
+from importlib import import_module
 from pathlib import Path
 
 import numpy as np
@@ -31,7 +32,6 @@ XVAL_DIR = REPO_ROOT / "xval" / "XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY"
 sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(XVAL_DIR))
 
-import run_xval  # noqa: E402
 from two_phase_only import (  # noqa: E402
     analytic_profile,
     mix_viscosity,
@@ -40,6 +40,8 @@ from two_phase_only import (  # noqa: E402
     two_layer_analytic,
 )
 from tensorlbm.porous_media import _two_phase_poiseuille_analytical  # noqa: E402
+
+run_xval = import_module(f"xval.{XVAL_DIR.name}.run_xval")
 
 
 # ---------------------------------------------------------------------------

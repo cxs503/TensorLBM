@@ -12,28 +12,25 @@ convention (West/East swap) does not.
 from __future__ import annotations
 
 import math
-import sys
-from pathlib import Path
 
 import numpy as np
 import pytest
 import torch
 
-REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO / "src"))
-sys.path.insert(0, str(REPO / "benchmarks/verified/fused_push_pull_aa_pattern/evidence/m17839"))
+from benchmarks.verified.fused_push_pull_aa_pattern.evidence.m17839.oss_port import (
+    OSSFusedStepper,
+    taylor_green_eval,
+)
 
-from oss_port import OSSFusedStepper, taylor_green_eval  # noqa: E402
-
-from tensorlbm.d2q9 import C, OPPOSITE, macroscopic  # noqa: E402
-from tensorlbm.fused_push_pull import (  # noqa: E402
+from tensorlbm.d2q9 import C, OPPOSITE, macroscopic
+from tensorlbm.fused_push_pull import (
     FusedPushPullStepper,
     equilibrium_upstream,
     nu_from_tau,
     tau_from_nu,
     tg_l2_errors,
 )
-from tensorlbm.solver import collide_bgk, stream  # noqa: E402
+from tensorlbm.solver import collide_bgk, stream
 
 GATE = 0.15
 

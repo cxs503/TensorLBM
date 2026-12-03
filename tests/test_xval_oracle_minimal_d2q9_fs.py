@@ -26,7 +26,7 @@ sys.path.insert(0, str(HERE.parent / "src"))
 
 
 def test_design_declares_owner_gate():
-    import run_xval as X
+    from benchmarks.xval_oracle_minimal_d2q9_fs.reference_study import run_xval as X
 
     assert X.DESIGN["thresholds_pct"]["z_max_rel_err"] == 15.0
     assert X.DESIGN["thresholds_pct"]["arm_arm_max_rel_diff"] == 15.0
@@ -76,7 +76,7 @@ def test_port_ledger_conservative_static():
 
 
 def test_tensorlbm_arm_smoke():
-    import run_xval as X
+    from benchmarks.xval_oracle_minimal_d2q9_fs.reference_study import run_xval as X
 
     a = 8
     r = X.run_tensorlbm(a=a, tau=1.0, g=5e-5, t_max=1.0, sample_dt=0.25)
@@ -95,7 +95,7 @@ def test_tensorlbm_arm_smoke():
 
 
 def test_evaluate_gate_logic():
-    import run_xval as X
+    from benchmarks.xval_oracle_minimal_d2q9_fs.reference_study import run_xval as X
 
     good = {"arm": "a", "a": 8, "tau": 1.0, "g": 5e-5,
             "series": [{"step": 0, "T": 0.5, "Z": 1.45}],
