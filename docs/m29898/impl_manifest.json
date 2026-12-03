@@ -1,0 +1,24 @@
+[
+  {
+    "path": "src/tensorlbm/boundary/boundaries.py",
+    "sha256": "486f0127362b510cf4c737e77cede35edf99851217e46f6d4a405ace76a14fe2",
+    "lines": 889,
+    "n_defs": 22,
+    "non_placeholder": true
+  },
+  {
+    "path": "src/tensorlbm/__init__.py",
+    "sha256": "fbdac6dc90a258b19cd9e653696005159c95178c97410853b266ce31f05603f9",
+    "lines": 3270,
+    "n_defs": 4,
+    "non_placeholder": true
+  },
+  {
+    "path": "xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTION/run_xval.py",
+    "sha256": "ba11eea4a17852e98d1b0ab7f9d73084bb06870ade3f8e9766f7944e934df057",
+    "lines": 145,
+    "n_defs": 3,
+    "non_placeholder": true,
+    "role": "entry"
+  }
+]

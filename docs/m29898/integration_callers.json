@@ -1,0 +1,52 @@
+[
+  {
+    "path": "app/backend/services/generic_run.py",
+    "symbol": "zou_he_outlet_pressure",
+    "found": true,
+    "lines": [
+      32,
+      199,
+      376,
+      426,
+      435
+    ]
+  },
+  {
+    "path": "app/backend/schemas/solver.py",
+    "symbol": "zou_he",
+    "found": true,
+    "lines": [
+      15,
+      57
+    ]
+  },
+  {
+    "path": "tests/test_zou_he_channel_reconstruction.py",
+    "symbol": "zou_he_inlet_pressure",
+    "found": true,
+    "lines": [
+      25,
+      66
+    ]
+  },
+  {
+    "path": "tests/test_zou_he_channel_reconstruction.py",
+    "symbol": "zou_he_outlet_pressure",
+    "found": true,
+    "lines": [
+      27,
+      85,
+      98,
+      116
+    ]
+  },
+  {
+    "path": "xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTION/run_xval.py",
+    "symbol": "apply_zou_he_pressure_channel_boundaries",
+    "found": true,
+    "lines": [
+      22,
+      63
+    ]
+  }
+]
