@@ -201,6 +201,15 @@ _LAZY_ATTRS: dict[str, tuple[str, str]] = {
     "LBMSimulation": ("simulation", "LBMSimulation"),
     "AaPopulation": ("aa_layout", "AaPopulation"),
     "AaLayout": ("aa_layout", "AaLayout"),
+    "aa_fused_step": ("aa_fused_stream_collide", "aa_fused_step"),
+    "separate_stream_collide": ("aa_fused_stream_collide", "separate_stream_collide"),
+    "separate_step": ("aa_fused_stream_collide", "separate_step"),
+    "fused_push_pull_step": ("aa_fused_push_pull", "fused_push_pull_step"),
+    "FusedPushPullStepper": ("fused_push_pull", "FusedPushPullStepper"),
+    "taylor_green_fields": ("fused_push_pull", "taylor_green_fields"),
+    "equilibrium_upstream": ("fused_push_pull", "equilibrium_upstream"),
+    "tg_l2_errors": ("fused_push_pull", "tg_l2_errors"),
+    "tau_from_nu": ("fused_push_pull", "tau_from_nu"),
     "LBMStepExecutor": ("lbm_step", "LBMStepExecutor"),
     "LBMUnitConverter": ("unit_converter", "LBMUnitConverter"),
     "LaplaceTestConfig": ("porous_media", "LaplaceTestConfig"),
@@ -871,7 +880,6 @@ _LAZY_ATTRS: dict[str, tuple[str, str]] = {
     "require_wall_function_run": ("boundary.wall_function_admission", "require_wall_function_run"),
     "resolve_device": ("utils", "resolve_device"),
     "resolve_zoo_root": ("zoo", "resolve_zoo_root"),
-    "rollout": ("autograd_path", "rollout"),
     "rotating_wall_velocity": ("rotating_cylinder", "rotating_wall_velocity"),
     "rotating_wall_velocity_3d": ("propeller_benchmark", "rotating_wall_velocity_3d"),
     "roughness_b_correction": ("roughness", "roughness_b_correction"),
@@ -1414,7 +1422,6 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
     from .autograd_path import (
         differentiable_step,
         obstacle_force,
-        rollout,
     )
     from .backends import get_backend, set_backend
     from .backward_facing_step import (
@@ -2340,6 +2347,47 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
     from .zoo import load as zoo_load
     from .zoo import register as zoo_register
     from .zoo import validate as zoo_validate
+
+    from .aa_layout import AaLayout
+    from .aa_layout import AaPopulation
+    from .shape_gradient import ChannelDisk
+    from .adjoint import FROZEN_FIELD_VERDICT
+    from .fused_push_pull import FusedPushPullStepper
+    from .adjoint import SHAPE_DERIVATIVE_ONLY
+    from .shape_gradient import SteadySolution
+    from .finite_wing_induced_drag import VortexLattice
+    from .aa_fused_stream_collide import aa_fused_step
+    from .adjoint import adjoint_sensitivity
+    from .shape_gradient import disk_fluid_weight
+    from .shape_gradient import drag_from_probe
+    from .finite_wing_induced_drag import elliptic_twist
+    from .fused_push_pull import equilibrium_upstream
+    from .fixed_point_adjoint import fixed_point_adjoint
+    from .fixed_point_adjoint import fixed_point_residual
+    from .shape_gradient import frozen_field_gradient
+    from .aa_fused_push_pull import fused_push_pull_step
+    from .shape_gradient import initial_condition
+    from .shape_gradient import lift_from_probe
+    from .shape_gradient import make_channel
+    from .adjoint import optimization_path_eligible
+    from .shape_gradient import poiseuille_profile
+    from .shape_gradient import poiseuille_umax
+    from .multiphase_benchmarks import run_free_energy_young_laplace_benchmark
+    from .finite_wing_induced_drag import run_induced_drag_study
+    from .shape_gradient import run_to_steady
+    from .aa_fused_stream_collide import separate_step
+    from .aa_fused_stream_collide import separate_stream_collide
+    from .shape_gradient import shape_gradient_through_flow
+    from .finite_wing_induced_drag import solve_lifting_line
+    from .shape_gradient import step
+    from .shape_gradient import stream_periodic
+    from .shape_gradient import rollout
+    from .fused_push_pull import tau_from_nu
+    from .fused_push_pull import taylor_green_fields
+    from .fused_push_pull import tg_l2_errors
+    from .finite_wing_induced_drag import tip_vortex_position_prediction
+    from .finite_wing_induced_drag import tip_vortex_rollup
+    from .finite_wing_induced_drag import trefftz_energy_kirchhoff
 
 __all__ = [
     "__version__",

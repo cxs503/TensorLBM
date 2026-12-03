@@ -9,13 +9,13 @@ import torch
 torch.set_default_dtype(torch.float64)
 import numpy as np
 
-from tensorlbm import (
+from tensorlbm.aa_fused_stream_collide import (
     aa_fused_stream_collide, separate_stream_collide, aa_fused_step, separate_step,
 )
-from tensorlbm import (
+from tensorlbm.aa_fused_push_pull import (
     fused_push_pull_step, analytic_poiseuille, analytic_couette, channel_masks, macroscopic,
 )
-from tensorlbm import (
+from tensorlbm.fused_push_pull import (
     taylor_green_fields, equilibrium_upstream, tau_from_nu, tg_l2_errors,
 )
 
@@ -61,7 +61,7 @@ for scale in [2, 4]:
             samples.append({'t': n+1, **{k: float(v) for k, v in err.items()}})
     elapsed = time.time() - t0; final = samples[-1]
     tg.append({"scale": scale, "NX": nx, "nsteps": nsteps, "elapsed_s": elapsed, "final_errors": final})
-    print(f"  scale={scale} NX={nx}: energy={final['energy']:.4e}, ux={final['ux']:.4e}, uy={final['uy']:.4e}")
+    print(f"  scale={scale} NX={nx}: energy={final['energy']:.4e}, ux={final['ux_lu2']:.4e}, uy={final['uy_lu2']:.4e}")
 results["taylor_green"] = tg
 
 # 3. Couette
@@ -72,7 +72,8 @@ for L in [16, 32, 64]:
     solid = torch.zeros((n,1), dtype=torch.bool); solid[0,0]=True; solid[-1,0]=True
     f = torch.zeros((9,n,1)); f[0]=4./9.
     for i in range(1,9): f[i]=W9[i]
-    steps = max(4000, L*200); t0 = time.time()
+    # characteristic time ~ L^2/nu; run 10x to be safely converged
+    steps = max(4000, int(L*L*10)); t0 = time.time()
     for _ in range(steps): f = aa_fused_step(f, tau, solid, u_lid=U, lid_row=-1)
     elapsed = time.time()-t0
     rho_f = f.sum(0); ux_f = (f*C9[:,0].view(-1,1,1)).sum(0)/rho_f
@@ -102,8 +103,8 @@ for n_fluid in [8, 16, 24, 48]:
     print(f"  n={n_fluid}: u_max_err={100*u_max_rel_err:.2f}%, L2={100*profile_rel_l2:.2f}%, gate_15%={'PASS' if u_max_rel_err<GATE else 'FAIL'}")
 results["poiseuille"] = pois
 
-# 5. Cavity
-print("\n=== 5. Cavity vs Ghia Re=100 ===")
+# 5. Cavity (fused kernel + simple halfway bounce-back; lid at TOP row 0)
+print("\n=== 5. Cavity vs Ghia Re=100 (fused + simple bounce-back) ===")
 cavity = []
 for L in [32, 64]:
     U=0.1; Re=100.; tau=0.5+3.*(U*L/Re); nu=(tau-0.5)/3.; n=L+2
@@ -114,7 +115,7 @@ for L in [32, 64]:
     t0=time.time(); converged_at=None; prev_u=None; stable_hits=0
     for s in range(1,max_steps+1):
         u_lid=U*min(1.,s/ramp) if ramp else U
-        f=aa_fused_step(f,tau,solid,u_lid=u_lid,lid_row=-1)
+        f=aa_fused_step(f,tau,solid,u_lid=u_lid,lid_row=0)   # TOP lid (matches Ghia)
         if s%monitor==0:
             rho_f=f.sum(0); ux_f=(f*C9[:,0].view(-1,1,1)).sum(0)/rho_f; uy_f=(f*C9[:,1].view(-1,1,1)).sum(0)/rho_f
             u=np.stack([ux_f.numpy(),uy_f.numpy()])
@@ -134,7 +135,8 @@ for L in [32, 64]:
     uxc=ux_f[wt:wt+L,n//2].numpy(); uyc=uy_f[n//2,wt:wt+L].numpy()
     L2_u=profile_error(uxc,ys,GHIA_U,U); L2_v=profile_error(uyc,ys,GHIA_V,U)
     L2_u_int=profile_error(uxc,ys,GHIA_U,U,interior=True); L2_v_int=profile_error(uyc,ys,GHIA_V,U,interior=True)
-    mass_drift=float(abs(f[:,fluid].sum()-(4./9.+8./9.)*fluid.sum())/((4./9.+8./9.)*fluid.sum()))
+    # initial mass per node is sum(W9)=1 (not 4/3); drift is relative to that
+    mass_drift=float(abs(f[:,fluid].sum()-1.0*fluid.sum())/(1.0*fluid.sum()))
     cavity.append({"L":L,"U":U,"Re":Re,"tau":tau,"nu":nu,"steps_run":s,"converged_at":converged_at,"elapsed_s":elapsed,
         "L2_u_full":L2_u,"L2_v_full":L2_v,"L2_u_interior":L2_u_int,"L2_v_interior":L2_v_int,
         "fluid_mass_drift_rel":mass_drift,"gate_15pct_u":L2_u<GATE,"gate_15pct_v":L2_v<GATE,

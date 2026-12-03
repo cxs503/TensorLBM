@@ -1,0 +1,185 @@
+{
+  "anchor": "XVAL-LBM-AA-PATTERN-FUSED-STREAM-COLLIDE",
+  "gate": 0.15,
+  "rows": [
+    {
+      "metric": "bit_identity_max_abs_diff_200steps",
+      "ref": 0.0,
+      "got": 0.0,
+      "abs_error": 0.0,
+      "rel_error": NaN,
+      "unit": "abs",
+      "tolerance_rel": 0.0,
+      "passed": false,
+      "source": "aa_fused_stream_collide vs separate_stream_collide, 200 steps, float64"
+    },
+    {
+      "metric": "taylor_green_ux_lu2_NX64",
+      "ref": 0.0,
+      "got": 0.0019194569784645032,
+      "abs_error": 0.0019194569784645032,
+      "rel_error": NaN,
+      "unit": "abs",
+      "tolerance_rel": 0.15,
+      "passed": false,
+      "source": "closed-form TG mode (Kruger ch.13), fused kernel"
+    },
+    {
+      "metric": "taylor_green_uy_lu2_NX64",
+      "ref": 0.0,
+      "got": 0.001919456978465457,
+      "abs_error": 0.001919456978465457,
+      "rel_error": NaN,
+      "unit": "abs",
+      "tolerance_rel": 0.15,
+      "passed": false,
+      "source": "closed-form TG mode (Kruger ch.13), fused kernel"
+    },
+    {
+      "metric": "taylor_green_ux_lu2_NX128",
+      "ref": 0.0,
+      "got": 0.0003673123246500491,
+      "abs_error": 0.0003673123246500491,
+      "rel_error": NaN,
+      "unit": "abs",
+      "tolerance_rel": 0.15,
+      "passed": false,
+      "source": "closed-form TG mode (Kruger ch.13), fused kernel"
+    },
+    {
+      "metric": "taylor_green_uy_lu2_NX128",
+      "ref": 0.0,
+      "got": 0.00036731232463892415,
+      "abs_error": 0.00036731232463892415,
+      "rel_error": NaN,
+      "unit": "abs",
+      "tolerance_rel": 0.15,
+      "passed": false,
+      "source": "closed-form TG mode (Kruger ch.13), fused kernel"
+    },
+    {
+      "metric": "couette_rel_err_max_L16",
+      "ref": 0.0,
+      "got": 1.231423045477964e-07,
+      "abs_error": 1.231423045477964e-07,
+      "rel_error": NaN,
+      "unit": "abs",
+      "tolerance_rel": 0.01,
+      "passed": false,
+      "source": "exact linear Couette profile, fused+bounce-back"
+    },
+    {
+      "metric": "couette_rel_err_max_L32",
+      "ref": 0.0,
+      "got": 3.271809606686382e-05,
+      "abs_error": 3.271809606686382e-05,
+      "rel_error": NaN,
+      "unit": "abs",
+      "tolerance_rel": 0.01,
+      "passed": false,
+      "source": "exact linear Couette profile, fused+bounce-back"
+    },
+    {
+      "metric": "couette_rel_err_max_L64",
+      "ref": 0.0,
+      "got": 3.287542816678146e-05,
+      "abs_error": 3.287542816678146e-05,
+      "rel_error": NaN,
+      "unit": "abs",
+      "tolerance_rel": 0.01,
+      "passed": false,
+      "source": "exact linear Couette profile, fused+bounce-back"
+    },
+    {
+      "metric": "poiseuille_u_max_rel_err_n8",
+      "ref": 0.0,
+      "got": 0.029375003354954226,
+      "abs_error": 0.029375003354954226,
+      "rel_error": NaN,
+      "unit": "abs",
+      "tolerance_rel": 0.15,
+      "passed": false,
+      "source": "analytic u_max = g H^2/(8 nu), fused+Guo force"
+    },
+    {
+      "metric": "poiseuille_u_max_rel_err_n16",
+      "ref": 0.0,
+      "got": 0.00944532326968255,
+      "abs_error": 0.00944532326968255,
+      "rel_error": NaN,
+      "unit": "abs",
+      "tolerance_rel": 0.15,
+      "passed": false,
+      "source": "analytic u_max = g H^2/(8 nu), fused+Guo force"
+    },
+    {
+      "metric": "poiseuille_u_max_rel_err_n24",
+      "ref": 0.0,
+      "got": 0.019993147515476938,
+      "abs_error": 0.019993147515476938,
+      "rel_error": NaN,
+      "unit": "abs",
+      "tolerance_rel": 0.15,
+      "passed": false,
+      "source": "analytic u_max = g H^2/(8 nu), fused+Guo force"
+    },
+    {
+      "metric": "poiseuille_u_max_rel_err_n48",
+      "ref": 0.0,
+      "got": 0.1326246995379289,
+      "abs_error": 0.1326246995379289,
+      "rel_error": NaN,
+      "unit": "abs",
+      "tolerance_rel": 0.15,
+      "passed": false,
+      "source": "analytic u_max = g H^2/(8 nu), fused+Guo force"
+    },
+    {
+      "metric": "cavity_L2_u_full_L32",
+      "ref": 0.0,
+      "got": 0.3371058912238553,
+      "abs_error": 0.3371058912238553,
+      "rel_error": NaN,
+      "unit": "abs",
+      "tolerance_rel": 0.15,
+      "passed": false,
+      "source": "Ghia et al. 1982 Re=100 u-profile, fused+simple bounce-back"
+    },
+    {
+      "metric": "cavity_L2_v_full_L32",
+      "ref": 0.0,
+      "got": 0.1570676237648508,
+      "abs_error": 0.1570676237648508,
+      "rel_error": NaN,
+      "unit": "abs",
+      "tolerance_rel": 0.15,
+      "passed": false,
+      "source": "Ghia et al. 1982 Re=100 v-profile, fused+simple bounce-back"
+    },
+    {
+      "metric": "cavity_L2_u_full_L64",
+      "ref": 0.0,
+      "got": 0.3408287040177209,
+      "abs_error": 0.3408287040177209,
+      "rel_error": NaN,
+      "unit": "abs",
+      "tolerance_rel": 0.15,
+      "passed": false,
+      "source": "Ghia et al. 1982 Re=100 u-profile, fused+simple bounce-back"
+    },
+    {
+      "metric": "cavity_L2_v_full_L64",
+      "ref": 0.0,
+      "got": 0.16467795786931833,
+      "abs_error": 0.16467795786931833,
+      "rel_error": NaN,
+      "unit": "abs",
+      "tolerance_rel": 0.15,
+      "passed": false,
+      "source": "Ghia et al. 1982 Re=100 v-profile, fused+simple bounce-back"
+    }
+  ],
+  "overall_gate_15pct": false,
+  "repro_cmd": "python docs/xval_aa_fused_stream_collide/run_validation.py",
+  "verify_cmd": "python docs/xval_aa_fused_stream_collide/verify.py"
+}
