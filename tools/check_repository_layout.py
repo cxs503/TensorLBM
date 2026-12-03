@@ -44,6 +44,7 @@ RETIRED_ROOT_DIRECTORIES = {
     "runs",
     "teaching",
     "tmp",
+    "work",
 }
 RETIRED_FILES = {
     "scripts/run_sixdof_rotation_validation.py",
@@ -387,12 +388,18 @@ def check_files(repo: Path, names: list[str], policy: dict) -> list[str]:
     if "historical_checkouts" in policy:
         known = set(policy["historical_checkouts"])
         tracked = set(names)
+        checkout_roots = set()
         for name in names:
-            suffix = "/.github/workflows/ci.yml"
-            if name.endswith(suffix):
-                checkout = name.removesuffix(suffix)
-                if checkout not in known and f"{checkout}/CITATION.cff" in tracked:
-                    failures.append(f"nested-checkout: {checkout}/ — review the source and archive mapping")
+            if name.endswith("/.github/workflows/ci.yml"):
+                checkout = name.removesuffix("/.github/workflows/ci.yml")
+                if f"{checkout}/CITATION.cff" in tracked:
+                    checkout_roots.add(checkout)
+            elif name.endswith("/pyproject.toml"):
+                checkout = name.removesuffix("/pyproject.toml")
+                if f"{checkout}/src/tensorlbm/__init__.py" in tracked:
+                    checkout_roots.add(checkout)
+        for checkout in sorted(checkout_roots - known):
+            failures.append(f"nested-checkout: {checkout}/ — review the source and archive mapping")
     unexpected_dirs = set()
     for name in names:
         path = repo / name

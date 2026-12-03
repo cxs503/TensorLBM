@@ -137,6 +137,7 @@ def _wavy_interface(
     return -torch.tanh((ys - y_int) / width)
 
 
+@torch.no_grad()
 def ac_shear_translation(
     ny: int,
     nx: int,
@@ -170,7 +171,6 @@ def ac_shear_translation(
     simultaneous space/time refinement; the caller reports whichever value comes
     out (round 3, check ``E6``).
     """
-    torch.set_grad_enabled(False)
     y_c = 0.5 * (ny - 1)
     ys = torch.arange(ny, dtype=dtype).view(1, ny, 1)
     xs = torch.arange(nx, dtype=dtype).view(1, 1, nx)
@@ -287,6 +287,7 @@ def _two_layer_analytic():
     return two_phase_only
 
 
+@torch.no_grad()
 def run_two_phase_only_evolving(
     ny: int,
     nx: int = 8,
@@ -325,7 +326,6 @@ def run_two_phase_only_evolving(
     step, so neither the interface position nor the width is an input after
     ``t = 0``.
     """
-    torch.set_grad_enabled(False)
     device = torch.device(device)
     r1 = _two_layer_analytic()
     y_int = 0.5 * (ny - 1)

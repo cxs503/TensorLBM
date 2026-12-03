@@ -1,0 +1,41 @@
+{
+  "impl_files": [],
+  "entry": null,
+  "run_artifacts": [],
+  "tests": [],
+  "integration_callers": [],
+  "benchmark": "tensor_benchmark_cases anchor row count = 0 (SELECT count(*) WHERE anchor_slug='XVAL-LBM-ANTI-BOUNCE-BACK-INAMURO-WETNODE'); mission ran no benchmark (result.checks: '未跑任何基准/测试（未进入实现阶段）'); no ref-vs-got numbers exist to check against tolerance",
+  "repro_cmd": null,
+  "external_anchor": null,
+  "audit_mission": "m29396 (board-audit, 交差核验 per owner 2026-11-11 任务榜令)",
+  "audited_mission": {
+    "id": 18945,
+    "task_key": "xval-lbm-anti-bounce-back-inamuro-wetnode-r2",
+    "status": "succeeded",
+    "accepted": true,
+    "decision_note": "[auto-approve] TP_AUTO_APPROVE_DEV_ACCEPTANCE",
+    "model": "Qwen3.8-27B",
+    "tool_calls": 31,
+    "wall_clock": "2026-11-13 18:23:29Z -> 18:32:03Z (~9 min)",
+    "self_reported_headline": "honest-FAIL（fail_stage=调研·选型；failure_reason=预算/时间耗尽，仅完成开工调研的前半段，未进入实现与验收）",
+    "fail_stage": "no_progress+forced_finish",
+    "head_commit": null,
+    "branch": null
+  },
+  "acceptance_trio_check": {
+    "run_artifacts": "ABSENT - no runs/ or artifacts/ anywhere; result.git_status shows only 5 untracked _scratch/*.py API-exploration scripts (api.py, api_discover.py, api_paths.py, auth.py, pg.py), never committed; worktree /root/tp-agent/work/m18945 pruned so the untracked files are unrecoverable",
+    "benchmark_ref_vs_got": "ABSENT - nothing was executed; no referee row in tensor_benchmark_cases for the anchor (0 rows)",
+    "repro_cmd": "ABSENT - no repro_cmd in result, report, or branch"
+  },
+  "git_forensics": {
+    "local_ref_agent_m18945": "a9274fbdc37bcc13e9e49d5ee2328a4c52d600e1 (2026-11-14 02:17:35 +0800 = 18:17:35Z, 6 min before mission creation; equals old-main tip 'Merge #2242 (m17994) via merge-master')",
+    "unique_commits_on_branch": 0,
+    "remote_ref": "refs/heads/agent/m18945 does NOT exist on origin (git ls-remote) - nothing was ever pushed",
+    "conclusion": "branch is a bare pointer at pre-mission main; zero deliverable commits"
+  },
+  "report_check": "tensor_reports mission_id=18945 -> 0 rows; report six-section requirement unmet (no report exists); mission.report_owed flag is false despite no report",
+  "oss_solutions_check": "0 rows for feature_slug='XVAL-LBM-ANTI-BOUNCE-BACK-INAMURO-WETNODE' (goal item 3 选型沉淀 deliverable missing)",
+  "feature_ledger": "id=308 slug=XVAL-LBM-ANTI-BOUNCE-BACK-INAMURO-WETNODE status=open (anchor remains open; consistent with zero delivery)",
+  "grade_rationale": "L0 is the floor of the scale (L0=文档成果). m18945 has no persistent deliverable of any kind - no code, no test, no artifact, no report, no oss_solutions entry, no commit, no push. The only durable trace is the honest-FAIL record inside tensor_dev_missions.result. Effective substance is below L0; recorded as 0 (minimum). The honest self-report is credited in the record, but honesty does not raise the functional level. Note: mission status 'succeeded' + accepted=true via TP_AUTO_APPROVE_DEV_ACCEPTANCE on an honest-FAIL with zero deliverables is a process gap flagged in the audit report.",
+  "context_same_anchor": "m17450 -> L1 (verdict id=580, audit m17492); m17603 -> L2 (verdict id=617, audit m17664); m17769 implemented Inamuro ABB wet-node BC with analytic verification (report id=16785, remote branch agent/m17769 exists) - none of this belongs to m18945 and does not raise its level"
+}

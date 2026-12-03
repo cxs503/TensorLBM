@@ -17,17 +17,10 @@ No solver is run in the loop.
 
 from __future__ import annotations
 
-import sys
-from pathlib import Path
-
 import pytest
 import torch
 
-HERE = Path(__file__).resolve().parent
-REPO_ROOT = HERE.parents[1]
-sys.path.insert(0, str(REPO_ROOT / "benchmarks" / "case_pool" / "mcmp_laplace"))
-
-from run_case import eos_sigma_from_fields  # noqa: E402
+from benchmarks.case_pool.mcmp_laplace.run_case import eos_sigma_from_fields
 
 
 def _flat_interface(n: int = 96, rho_l: float = 0.9, rho_g: float = 0.1, w: float = 2.0):

@@ -1,0 +1,78 @@
+{
+  "main_revision": "d5c2d008a7a6ad5085ae68c499eb498f2604c2fe",
+  "source_pr": 3234,
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "work",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "entries": [
+    {
+      "old_path": "work/build_evidence_m29664.py",
+      "new_path": "development/audit/m29664/build_evidence_m29664.py",
+      "original_git_blob": "67d2633c889f6c876cd07006ed2e495e129c5702",
+      "original_sha256": "6a1502fb227fe89d4490e4b38feaba892671beffc2b4bd6b3f2fd166dc2b57ac",
+      "new_sha256": "6a1502fb227fe89d4490e4b38feaba892671beffc2b4bd6b3f2fd166dc2b57ac",
+      "size_bytes": 4792,
+      "byte_identical": true
+    },
+    {
+      "old_path": "work/evidence_m29664.json",
+      "new_path": "development/audit/m29664/evidence_m29664.json",
+      "original_git_blob": "bc13991c8757f66665e861dd706d96e983bf415c",
+      "original_sha256": "3d8328c2373b258cb5f507d3b7ff0bc1043ea69fbd2e6bf21fb40286233674f5",
+      "new_sha256": "3d8328c2373b258cb5f507d3b7ff0bc1043ea69fbd2e6bf21fb40286233674f5",
+      "size_bytes": 4329,
+      "byte_identical": true
+    },
+    {
+      "old_path": "work/post_report_m29664.py",
+      "new_path": "development/audit/m29664/post_report_m29664.py",
+      "original_git_blob": "0fdf61311456c102936836efa991acbee50ae83a",
+      "original_sha256": "d19dd07cb63c5b38a8eb943e49a733ef9e59ec739248317405c337e06447d6c3",
+      "new_sha256": "d19dd07cb63c5b38a8eb943e49a733ef9e59ec739248317405c337e06447d6c3",
+      "size_bytes": 6904,
+      "byte_identical": true
+    },
+    {
+      "old_path": "work/verdict_m29664.sql",
+      "new_path": "development/audit/m29664/verdict_m29664.sql",
+      "original_git_blob": "c2a3296316ae347b8c7a02b7dbe8183fe9e42b39",
+      "original_sha256": "47371127852b2bf68474674acbcdba4a01cebd020d3c575fab0c54f8ca9bc6b2",
+      "new_sha256": "47371127852b2bf68474674acbcdba4a01cebd020d3c575fab0c54f8ca9bc6b2",
+      "size_bytes": 4801,
+      "byte_identical": true
+    }
+  ],
+  "stable_report": "docs/m29664/audit_m29466_phasefield_mcmp_poiseuille.md",
+  "compatibility": {
+    "old_paths": "The original paths are available at the pinned main revision. No tracked caller outside work/ uses the old paths.",
+    "builder_and_publisher": "Historical audit scripts reference the original /root/tp-agent/work/m29664 workspace and authenticated platform or cluster inputs. Static compilation only.",
+    "sql": "Historical database verdict submission, preserved byte for byte."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

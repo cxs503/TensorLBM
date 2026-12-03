@@ -43,9 +43,9 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[1]))
 
-import run_xval as R  # noqa: E402
+from benchmarks.xval_per_step_hook_mask_blend import run_xval as R  # noqa: E402
 
 OUT = HERE.parents[1] / "artifacts" / "xval_frac_mask_wall_position"
 PREDECL = json.loads((HERE / "predeclared_r3_fractional.json").read_text())

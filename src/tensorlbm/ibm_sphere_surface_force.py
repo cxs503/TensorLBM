@@ -734,6 +734,7 @@ class SphereDragConfig:
         return 0.5 + 3.0 * self.nu
 
 
+@torch.no_grad()
 def run_sphere_drag(config: SphereDragConfig, *, device: str = "cpu", verbose: bool = False) -> dict:
     """Steady/unsteady flow past a sphere: drag from the surface quadrature.
 
@@ -749,7 +750,6 @@ def run_sphere_drag(config: SphereDragConfig, *, device: str = "cpu", verbose: b
     """
     from .solver3d import stream3d
 
-    torch.set_grad_enabled(False)
     dtype = _resolve_dtype(config.dtype)
     nz, ny, nx = config.grid()
     shape = (nz, ny, nx)
@@ -987,6 +987,7 @@ class SphereRotationConfig:
         return 0.5 + 3.0 * self.nu
 
 
+@torch.no_grad()
 def run_sphere_rotation(
     config: SphereRotationConfig, *, device: str = "cpu", verbose: bool = False
 ) -> dict:
@@ -1001,7 +1002,6 @@ def run_sphere_rotation(
     """
     from .solver3d import stream3d
 
-    torch.set_grad_enabled(False)
     dtype = _resolve_dtype(config.dtype)
     nz, ny, nx = config.grid()
     shape = (nz, ny, nx)

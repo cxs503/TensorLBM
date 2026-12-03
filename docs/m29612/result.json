@@ -1,0 +1,172 @@
+{
+  "anchor": "CASE-RT-INSTABILITY-ATWOOD",
+  "benchmark": {
+    "anchor": "Tryggvason/Scardovelli/Zaleski (2011) spectral-DNS lineage; targets = closed-form linear growth rates (Rayleigh 1883 / Taylor 1950 / Chandrasekhar 1961 viscous correction), locked in ref/ref_lock.py + ref/ref_lock.json",
+    "gate": "|sigma_sim/sigma_viscous - 1| <= 15%",
+    "kdelta_reference": {
+      "err_vs_viscous_pct": -10.144077738630353,
+      "gate_sigma_15pct": true,
+      "name": "KD_l064 (similarity-preserving ladder reference)",
+      "ref_sigma_viscous": 0.003085464497242449,
+      "source": "benchmarks/case_pool/rayleigh_taylor_atwood05/artifacts/runs_kdelta/summary.json"
+    },
+    "quick_suite_note": "fresh 7-case smoke run of this tree (runs/m29612/rt_quick); quick mode stops at <=400 steps, i.e. inside the startup transient, so its gate column is informational only; the gated number is the full run above",
+    "quick_suite_this_tree": [
+      {
+        "atwood": 0.5,
+        "err_vs_viscous_pct": null,
+        "g": 0.0001,
+        "gate_sigma_15pct": false,
+        "lam": 64,
+        "ma_peak": 0.018804251375994206,
+        "n_steps_run": 396,
+        "name": "A050_l064_g1e-4",
+        "note": "quick smoke run (<=400 steps): inside startup transient, gate not meaningful",
+        "sigma_sim": null,
+        "sigma_viscous": 0.0021678999365640525
+      },
+      {
+        "atwood": 0.5,
+        "err_vs_viscous_pct": -17.52342120143814,
+        "g": 0.0002,
+        "gate_sigma_15pct": false,
+        "lam": 64,
+        "ma_peak": 0.03775579473196359,
+        "n_steps_run": 396,
+        "name": "A050_l064_g2e-4",
+        "note": "quick smoke run (<=400 steps): inside startup transient, gate not meaningful",
+        "sigma_sim": 0.002544785557369819,
+        "sigma_viscous": 0.003085464497242449
+      },
+      {
+        "atwood": 0.5,
+        "err_vs_viscous_pct": -12.66421145271095,
+        "g": 0.0002,
+        "gate_sigma_15pct": true,
+        "lam": 64,
+        "ma_peak": 0.03775932096422978,
+        "n_steps_run": 396,
+        "name": "A050_l064_g2e-4_legacy",
+        "note": "quick smoke run (<=400 steps): inside startup transient, gate not meaningful",
+        "sigma_sim": 0.0026947147490133405,
+        "sigma_viscous": 0.003085464497242449
+      },
+      {
+        "atwood": 0.5,
+        "err_vs_viscous_pct": -16.51528678938896,
+        "g": 0.0002,
+        "gate_sigma_15pct": false,
+        "lam": 64,
+        "ma_peak": 0.03783452036760818,
+        "n_steps_run": 396,
+        "name": "A050_l064_g2e-4_tau505",
+        "note": "quick smoke run (<=400 steps): inside startup transient, gate not meaningful",
+        "sigma_sim": 0.0026024378350930195,
+        "sigma_viscous": 0.0031172627119502947
+      },
+      {
+        "atwood": 0.5,
+        "err_vs_viscous_pct": -18.480879278457575,
+        "g": 0.0002,
+        "gate_sigma_15pct": false,
+        "lam": 64,
+        "ma_peak": 0.037647384866601505,
+        "n_steps_run": 396,
+        "name": "A050_l064_g2e-4_tau530",
+        "note": "quick smoke run (<=400 steps): inside startup transient, gate not meaningful",
+        "sigma_sim": 0.0024768643707089796,
+        "sigma_viscous": 0.003038384551729393
+      },
+      {
+        "atwood": 0.5,
+        "err_vs_viscous_pct": -12.876317763038847,
+        "g": 0.0003,
+        "gate_sigma_15pct": true,
+        "lam": 96,
+        "ma_peak": 0.08514941135564887,
+        "n_steps_run": 396,
+        "name": "A050_l096_g3e-4",
+        "note": "quick smoke run (<=400 steps): inside startup transient, gate not meaningful",
+        "sigma_sim": 0.0027112368352803754,
+        "sigma_viscous": 0.00311194013575584
+      },
+      {
+        "atwood": 0.5,
+        "err_vs_viscous_pct": -13.2435954887555,
+        "g": 0.0004,
+        "gate_sigma_15pct": true,
+        "lam": 128,
+        "ma_peak": 0.13716418923923338,
+        "n_steps_run": 396,
+        "name": "A050_l128_g4e-4",
+        "note": "quick smoke run (<=400 steps): inside startup transient, gate not meaningful",
+        "sigma_sim": 0.0027078935144912923,
+        "sigma_viscous": 0.003121260648993726
+      }
+    ],
+    "reference_case": {
+      "err_pct": -10.144077738630353,
+      "got_sigma_sim": 0.002772472580044335,
+      "name": "A050_l064_g2e-4 (A=1/2, lam=64, g=2e-4, nu=0.005, tau=0.515, layers=8)",
+      "ref_sigma_viscous": 0.003085464497242449,
+      "source": "runs/m29612/rt_full/A050_l064_g2e-4/case.json (fresh full run in this tree, n_steps_run=2526, amplitude guard a_zc_peak=0.6005); bit-identical to committed artifact benchmarks/case_pool/rayleigh_taylor_atwood05/artifacts/runs_kdelta/summary.json KD_l064 (sigma_sim=0.002772472580044335, err=-10.144077738630353%); long-time driver artifact artifacts/late/summary.json (5166 steps) also -10.144% PASS",
+      "within_tolerance": true
+    }
+  },
+  "case_code": "RT-INSTABILITY-ATWOOD",
+  "cited_kb": [
+    "cap:TensorLBM:m15618_GAP-LBM-T1-MULTIPHASE",
+    "cap:TensorLBM:m17762_XVAL-LBM-FREE-ENERGY-CAHN-HILLIARD-CORE"
+  ],
+  "cluster_job_full_rerun": "cj7066 submitted 2026-12-02 23:05Z but staging FAILED on n330 (node has no github.com egress; queue marked it succeeded rc=0 - bookkeeping defect, honest note); full reference case rerun therefore executed locally in this tree (30s wall, <8 cores, <10 min): runs/m29612/rt_full, deterministic match with committed artifact",
+  "entry": "benchmarks/case_pool/rayleigh_taylor_atwood05/run_case.py",
+  "entry_cmd": "python3 benchmarks/case_pool/rayleigh_taylor_atwood05/run_case.py --quick --out runs/m29612/rt_quick",
+  "honest_failures": [
+    "tests/test_rayleigh_taylor.py::test_rt_step_conserves_phase_mass and ::test_short_run_returns_finite_growth_rate FAIL on clean origin/main (pre-existing, not introduced by m29612): they probe the legacy BGK advected-scalar phase transport, which the module docstring documents as unbounded (|phi| drift); the gated case uses the bounded Allen-Cahn scheme (phi in [-1,1] verified in all fresh runs)",
+    "quick-suite gate column: 3/7 within 15% - expected, quick mode is a smoke run inside the startup transient (pre-declared in run_case.py docstring)"
+  ],
+  "impl_files": [
+    "src/tensorlbm/rayleigh_taylor.py",
+    "src/tensorlbm/allen_cahn_lbm.py",
+    "benchmarks/case_pool/rayleigh_taylor_atwood05/run_case.py",
+    "benchmarks/case_pool/rayleigh_taylor_atwood05/ref/ref_lock.py",
+    "benchmarks/rayleigh_taylor/growth_rate.py"
+  ],
+  "integration_callers": "benchmarks/case_pool/rayleigh_taylor_atwood05/run_case.py + src/tensorlbm/mcmp_verification_surface.py::verify_rayleigh_taylor (J3 gate) call tensorlbm.rayleigh_taylor; case-pool driver is the platform case-pool entry for this anchor",
+  "level_target": "L2 (L3/L4 fields included where evidence exists)",
+  "mission_id": 29612,
+  "repair_of": 29470,
+  "repro_cmd": "python3 benchmarks/case_pool/rayleigh_taylor_atwood05/run_case.py --quick --out runs/m29612/rt_quick && python3 -m pytest tests/test_rt_atwood_case_bundle.py tests/test_rayleigh_taylor.py tests/test_rayleigh_taylor_twofluid.py -q",
+  "run_artifacts": [
+    "runs/m29612/rt_full/A050_l064_g2e-4/case.json",
+    "runs/m29612/rt_full/A050_l064_g2e-4/history.csv",
+    "runs/m29612/rt_full/summary.json",
+    "runs/m29612/rt_quick/summary.json",
+    "runs/m29612/rt_quick/acceptance_table.md",
+    "runs/m29612/rt_quick/A050_l064_g1e-4/case.json",
+    "runs/m29612/rt_quick/A050_l064_g2e-4/case.json",
+    "runs/m29612/rt_quick/A050_l064_g2e-4_legacy/case.json",
+    "runs/m29612/rt_quick/A050_l064_g2e-4_tau505/case.json",
+    "runs/m29612/rt_quick/A050_l064_g2e-4_tau530/case.json",
+    "runs/m29612/rt_quick/A050_l096_g3e-4/case.json",
+    "runs/m29612/rt_quick/A050_l128_g4e-4/case.json",
+    "runs/m29612/rt_quick/A050_l064_g1e-4/history.csv",
+    "runs/m29612/rt_quick/A050_l064_g2e-4/history.csv",
+    "runs/m29612/rt_quick/A050_l064_g2e-4_legacy/history.csv",
+    "runs/m29612/rt_quick/A050_l064_g2e-4_tau505/history.csv",
+    "runs/m29612/rt_quick/A050_l064_g2e-4_tau530/history.csv",
+    "runs/m29612/rt_quick/A050_l096_g3e-4/history.csv",
+    "runs/m29612/rt_quick/A050_l128_g4e-4/history.csv",
+    "benchmarks/case_pool/rayleigh_taylor_atwood05/artifacts/late/summary.json",
+    "benchmarks/case_pool/rayleigh_taylor_atwood05/artifacts/runs_kdelta/summary.json",
+    "benchmarks/case_pool/rayleigh_taylor_atwood05/artifacts/kdelta/convergence.json",
+    "benchmarks/case_pool/rayleigh_taylor_atwood05/artifacts/audit/AUDIT.json",
+    "docs/m29612/fig1_amplitude_growth.png",
+    "docs/m29612/fig2_sigma_ref_vs_got.png"
+  ],
+  "tests": [
+    "tests/test_rt_atwood_case_bundle.py (6 passed, m29612 rerun 2026-12-02)",
+    "tests/test_rayleigh_taylor.py (14 passed, 2 pre-existing failures on origin/main: legacy BGK phase-mass conservation, documented unbounded legacy scheme)",
+    "tests/test_rayleigh_taylor_twofluid.py (22 passed, 1 xfailed, m29612 rerun 2026-12-02)"
+  ]
+}

@@ -48,6 +48,7 @@ from tensorlbm.thermal3d import (
 from tensorlbm.thermal_common import apply_buoyancy_3d
 
 
+@torch.no_grad()
 def main() -> None:
     p = argparse.ArgumentParser(
         description="3D cubic thermal cavity (W9-A): D3Q19+D3Q7, full-way BB, "
@@ -69,7 +70,6 @@ def main() -> None:
     p.add_argument("--tag", default=None, help="archive tag (default: fm_ra{RA}_n{N})")
     args = p.parse_args()
 
-    torch.set_grad_enabled(False)
     dev = torch.device(args.device)
     dt = torch.float64 if args.dtype == "fp64" else torch.float32
 

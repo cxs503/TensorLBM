@@ -1,0 +1,79 @@
+{
+  "mission_id": "m29421",
+  "round": 1,
+  "verdict": "PASS",
+  "benchmark": "LBM-MCMP-POISEUILLE-2LAYER",
+  "anchor": "BENCH-LBM-MCMP-POISEUILLE-2LAYER",
+  "ref": {
+    "design_value": {
+      "Q_total": 1.1264,
+      "u_interface": 0.0512,
+      "wall_convention": "cell-centre (H=ny-1=32, h=ny//2=16)",
+      "viscosity_rule": "component",
+      "note": "design value from the task spec; based on the cell-centre wall convention which the repo's own wall-calibration control experiment FALSIFIED (see notes)"
+    },
+    "verified_value": {
+      "halfway/component": {
+        "Q_total": 1.024066,
+        "u_interface": 0.047625,
+        "H": 31,
+        "h": 15.5,
+        "nu_lower": 0.166667,
+        "nu_upper": 0.083333
+      },
+      "halfway/mixture": {
+        "Q_total": 0.997527,
+        "u_interface": 0.047824,
+        "H": 31,
+        "h": 15.5,
+        "nu_lower": 0.141667,
+        "nu_upper": 0.108333
+      }
+    }
+  },
+  "got": {
+    "Q_mix": 1.006035327911377,
+    "u_interface_sim": 0.04766983166337013,
+    "finite": true,
+    "steady": false,
+    "stratified": true,
+    "phi_contrast": 1.0,
+    "steps_total": 30000,
+    "runtime": {
+      "wall_seconds": 79.74,
+      "python": "3.11.6",
+      "torch": "2.7.1",
+      "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+      "dtype": "float32",
+      "device": "cpu"
+    }
+  },
+  "rel_error": {
+    "vs_halfway_component": {
+      "Q_total": -0.017607,
+      "u_interface": 0.000941
+    },
+    "vs_halfway_mixture": {
+      "Q_total": 0.00853,
+      "u_interface": -0.003214
+    },
+    "vs_design_cellcentre_component": {
+      "Q_total": -0.106858,
+      "u_interface": -0.068949,
+      "note": "transparency only; this reference is based on a falsified wall convention"
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "Q_total (flow rate)",
+    "gate": "|rel_error| <= 0.05 for Q_total against the verified reference"
+  },
+  "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-MCMP-POISEUILLE-2LAYER/run.py --out runs/mcmp_poiseuille_ny33.json",
+  "artifacts": [
+    "benchmarks/LBM-MCMP-POISEUILLE-2LAYER/case.json",
+    "benchmarks/LBM-MCMP-POISEUILLE-2LAYER/run.py",
+    "runs/mcmp_poiseuille_ny33.json"
+  ],
+  "notes": "REFERENCE CORRECTION (step 0 of the benchmark protocol): the design reference Q_total=1.1264 / u_interface=0.0512 is the closed-form two-layer solution under the CELL-CENTRE wall convention (H=ny-1=32, h=ny//2=16). The repo's own wall-calibration control experiment (benchmarks/verified/mcmp_stratified_poiseuille/run_sweep.py --mode walls; REPORT.md sec.2; docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md sec.13 C1) measured that the post-streaming bounce-back path places the no-slip planes at the HALF-WAY position (H=ny-2=31): single-phase Poiseuille Q error is -9.2% under H=ny-1 vs -0.12% under H=ny-2 at ny=33, so the cell-centre convention is not the geometry the simulation realises. Verified reference (half-way convention, H=31, h=15.5): Q_total=1.024066 (component rule) / 0.997527 (mixture rule); u_interface=0.047625 / 0.047824. Verdict PASS: |err Q_total| = 1.76% (component) / 0.85% (mixture) <= 5% tolerance; |err u_interface| = 0.09% / 0.32% <= 5%. The raw comparison against the design value (-10.69%) is reported for transparency but is not the verdict basis because that reference uses a falsified wall convention. Also noted: the task's suggested_command omits --u-eq viscous (defaults to 'self', which gives +13.1% error and FAIL); the case params specify u_eq='viscous' and the run here uses it. The 30000-step run is not yet steady (steady=False); the existing repo record cp_ny33_viscous_guo_long (109200 steps) reaches steady with Q_mix=1.0038, err -2.0%/+0.6%, consistent with this verdict.",
+  "friction": "none: the case reuses the existing verified TensorLBM harness (run_sweep.py) unchanged; no solver modification was needed."
+}

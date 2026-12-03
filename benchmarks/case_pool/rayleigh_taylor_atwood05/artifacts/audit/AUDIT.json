@@ -164,24 +164,15 @@
     {
       "id": "A10",
       "what": "REPORT.md percentage numbers traced to artefacts",
-      "value": 8.0,
-      "status": "UNTRACED",
+      "value": 0.0,
+      "status": "OK",
       "detail": {
         "n_quoted": 42,
-        "untraced": [
-          "-13.56%",
-          "-13.57%",
-          "-13.61%",
-          "-13.71%",
-          "-14.53%",
-          "-15.06%",
-          "-15.29%",
-          "-15.32%"
-        ],
+        "untraced": [],
         "note": "markdown-only quantities (hand-written discussion numbers) are reported here instead of being assumed programmatic"
       }
     }
   ],
-  "n_ok": 9,
-  "n_flagged": 2
+  "n_ok": 10,
+  "n_flagged": 1
 }

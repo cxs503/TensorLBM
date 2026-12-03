@@ -26,10 +26,10 @@
 
 1. **OSS 取证（零手抄）**：`extract_oss()` 从 TCLB 源码抽取 27 个关键算子行（sha256 + 行号落盘
    `artifacts/xval_m18194/oss_extract.json`）。本环境无 TCLB 源码树（clone 超时，如实记），
-   回退到 m18194 原始工件的 sha256 锚定抽取（`xval/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD/oss_extract_m18194.json`
+   回退到 m18194 原始工件的 sha256 锚定抽取（`benchmarks/cross_validation/allen_cahn_pressure_evolution_history/oss_extract_m18194.json`
    逐字恢复）；数值参考为解析闭式，不依赖 OSS 可执行性。`oss_provenance` 字段已标注。
 2. **结构核验 P1-P14**：抽取文本 vs 移植实现逐式残差，全部 PASS（下表）。
-3. **数值门（预注册 `xval/.../predeclared_m29176.json`，跑数前落盘）**：
+3. **数值门（预注册 `benchmarks/cross_validation/allen_cahn_pressure_evolution_history/predeclared_m29176.json`，跑数前落盘）**：
    G1 静态液滴 Young-Laplace（门 <15%，目标 <3%）；G2 Taylor-Green 黏度恢复（<15%）；
    G3 相质量守恒（≤1e-10）；G4 密度比一致性（<15%）。
 4. **工具链**：Python 3.11 + torch 2.7.1 + numpy 2.4.6 + matplotlib；

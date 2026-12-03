@@ -1,0 +1,32 @@
+{
+  "anchor": "XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS",
+  "generated_utc": "2026-12-02T15:24:45+00:00",
+  "git": {
+    "git_sha": "",
+    "git_branch": "",
+    "git_dirty": false
+  },
+  "python": "3.11.6",
+  "torch": "2.13.0",
+  "numpy": "2.0.1",
+  "threads": 1,
+  "cases_mode": "fast",
+  "cases": [
+    "poiseuille_2d_H16",
+    "womersley_alpha5",
+    "two_component_sc_layered_poiseuille",
+    "poiseuille_2d_H16_bitwise",
+    "lid_cavity_re100_n33_bitwise"
+  ],
+  "elapsed_s": 128.9,
+  "results_sha256": "ca5b4aed40af79362e1d6e7f924537322650e8c87ba95ded2c079cb39a7f33ca",
+  "kpi_sha256": "e8ad80a4d73ab2813184323097277228888e5ee3ec6fb384b149154993954263",
+  "figures": [
+    "figures/poiseuille_profile_H16.png",
+    "figures/womersley_centerline_alpha5.png",
+    "figures/poiseuille_refinement_H16_H32.png"
+  ],
+  "repro_cmd": "PYTHONPATH=src python3 xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py --cases fast --out xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/artifacts",
+  "git_note": "generated on cluster node n330 (job cj6949) from the staged worktree; the stage tar excludes .git, so git_sha is empty here. Worktree base at generation = origin/main 389e2a863 (branch agent/m29203, pre-commit). results_sha256 pins the numeric content independently of the git state.",
+  "cluster_job": "cj6949"
+}

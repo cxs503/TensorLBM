@@ -32,22 +32,18 @@ from __future__ import annotations
 
 import json
 import math
-import sys
 from pathlib import Path
 
 import pytest
 import torch
 
+from benchmarks.case_pool.rayleigh_taylor import run_case as rc
+from benchmarks.case_pool.rayleigh_taylor.ref import ref_lock
+from tensorlbm.d2q9 import W, equilibrium, macroscopic
+from tensorlbm.rayleigh_taylor import RTConfig, rt_step
+
 REPO = Path(__file__).resolve().parents[1]
 BENCH = REPO / "benchmarks" / "case_pool" / "rayleigh_taylor"
-for _p in (str(REPO / "src"), str(BENCH), str(BENCH / "ref")):
-    if _p not in sys.path:
-        sys.path.insert(0, _p)
-
-import run_case as rc                                        # noqa: E402
-import ref_lock                                              # noqa: E402
-from tensorlbm.d2q9 import W, equilibrium, macroscopic       # noqa: E402
-from tensorlbm.rayleigh_taylor import RTConfig, rt_step      # noqa: E402
 
 # ---------------------------------------------------------------------------
 # 1. one source of truth for the geometric constant

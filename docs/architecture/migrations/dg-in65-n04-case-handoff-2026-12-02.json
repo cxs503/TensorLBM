@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "base_main": "20e72f6fb9c5884ace47660031d3065739ba9d46",
+  "base_main_tree": "a20f280cc09dc8f85155c1bc5912ebf18300f37f",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts": {
+    "base_main": 473,
+    "candidate": 469
+  },
+  "entries": [
+    {
+      "old_path": "scripts/plot_dg_frontier_in65.py",
+      "new_path": "benchmarks/case_pool/dg_frontier_in65_n04/plot_dg_frontier_in65.py",
+      "original_git_blob": "bb9e702f6fa46a772292badb77346edda8e52b71",
+      "mode": "100644",
+      "original_sha256": "9839a9f94e6d0de2a698eb29d33b9bb9d1208c6205750eae3e1609ccda9b7a55",
+      "candidate_sha256": "94001ee673c4b3fd5c93cac4d473ba16f1af5bb78b3442f97bbc4d7ac64367ba",
+      "original_size_bytes": 17685,
+      "candidate_size_bytes": 18696
+    },
+    {
+      "old_path": "scripts/report_dg_frontier_in65.py",
+      "new_path": "benchmarks/case_pool/dg_frontier_in65_n04/report_dg_frontier_in65.py",
+      "original_git_blob": "8aed52d1e5eaf36d95ec2b1636b6a8d82c4d5c80",
+      "mode": "100644",
+      "original_sha256": "2f55bcd0eb606c4ea81dadbf8f012f4d9a648c5a5ee6ad1cb6c6a2b874ddbfda",
+      "candidate_sha256": "6754fe063399bd5c95f3e37441c29ccb5ee56213a4edde5aba65b4797d6c28f8",
+      "original_size_bytes": 25671,
+      "candidate_size_bytes": 28062
+    },
+    {
+      "old_path": "scripts/run_dg_frontier_in65.py",
+      "new_path": "benchmarks/case_pool/dg_frontier_in65_n04/run_dg_frontier_in65.py",
+      "original_git_blob": "e84d19f0040b5e2e474153067730f74f2f10c073",
+      "mode": "100644",
+      "original_sha256": "62d0f776693d55443a82018394fdef615b1daaaca5f2e6dadfde7b475ec329e6",
+      "candidate_sha256": "b5c0aa19722eb90541aa71ea46d7998a4e06e956f92539c2773c6270270d2de9",
+      "original_size_bytes": 4811,
+      "candidate_size_bytes": 4946
+    },
+    {
+      "old_path": "scripts/verdict_dg_frontier_in65.py",
+      "new_path": "benchmarks/case_pool/dg_frontier_in65_n04/verdict_dg_frontier_in65.py",
+      "original_git_blob": "d56ab4335d2443b025cac594431f4f521cc5618f",
+      "mode": "100644",
+      "original_sha256": "1a778057d0756856182d399443eb766f93ef92905b5adc30bdadd26dcbad3e39",
+      "candidate_sha256": "884a8741ea7c11610a88e47d8bd1a442aa51707a6c07fafde1f954be6a3ece97",
+      "original_size_bytes": 11755,
+      "candidate_size_bytes": 12033
+    }
+  ],
+  "dependencies": {
+    "source": [
+      "src/tensorlbm/dg_verification/frontier.py",
+      "src/tensorlbm/dg_verification/hllc.py"
+    ],
+    "reference": {
+      "path": "benchmarks/verified/sod_shock_tube/profiles_nx2000.npz",
+      "sha256": "9f41058a41f2d2a9e15a812114fb5a8c1746a19f5f3171a75c143ea7bf95c724"
+    },
+    "active_consumers": [
+      "docs/IN65_N04_dg_frontier.md",
+      "tests/test_dg_frontier_in65.py",
+      "benchmarks/case_pool/dg_frontier_in65_n04/benchmark_case.json"
+    ]
+  },
+  "stable_documents": [
+    "docs/IN65_N04_dg_frontier.md"
+  ],
+  "historical_evidence_gap": "The original cluster JSON, verdict, and PNGs under artifacts/IN65_N04 are absent from the base Git tree. The stable report retains the historical 8/14 result.",
+  "compatibility": {
+    "cwd": "repository root",
+    "command": "python benchmarks/case_pool/dg_frontier_in65_n04/run_dg_frontier_in65.py --case all --fast",
+    "postprocessors": [
+      "benchmarks/case_pool/dg_frontier_in65_n04/verdict_dg_frontier_in65.py",
+      "benchmarks/case_pool/dg_frontier_in65_n04/plot_dg_frontier_in65.py",
+      "benchmarks/case_pool/dg_frontier_in65_n04/report_dg_frontier_in65.py"
+    ],
+    "default_output": "artifacts/IN65_N04",
+    "old_entrypoints": "No wrappers: all tracked consumers have been updated. Original scripts remain retrievable at base_main by old_path and original_git_blob.",
+    "receipt": "benchmarks/case_pool/dg_frontier_in65_n04/replay/comparison.json.gz",
+    "receipt_sha256": "3e0796b50d1c13bfeb074c04c90805a5be80abdbefa00d18089101bd3d893750",
+    "matched_outputs": "Ten metric payloads with wall-clock fields excluded, byte-identical verdict and six PNGs, equivalent JSON and Markdown report after replacing only moved path strings.",
+    "reduced_verdict": "9 of 14 gates passed; five failed. Two additional comparison records have no boolean gate."
+  },
+  "scientific_acceptance": "Full campaign not rerun for this migration."
+}

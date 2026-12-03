@@ -85,15 +85,14 @@ import torch
 torch.set_num_threads(int(os.environ.get("RT_THREADS", "4")))
 
 BENCH_DIR = Path(__file__).resolve().parent
-if str(BENCH_DIR) not in sys.path:
-    sys.path.insert(0, str(BENCH_DIR))
-if str(BENCH_DIR / "ref") not in sys.path:
-    sys.path.insert(0, str(BENCH_DIR / "ref"))
+REPO_ROOT = BENCH_DIR.parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
-import ref_lock  # noqa: E402  (reference values: single source of truth)
-import run_late as la  # noqa: E402  (long-run driver; reused, not duplicated)
-import late_analysis as lan  # noqa: E402  (pure analysis: C_2D / gate / Layzer)
-from run_case import CaseSpec  # noqa: E402  (case definition; single source)
+from benchmarks.case_pool.rayleigh_taylor_atwood05 import late_analysis as lan  # noqa: E402
+from benchmarks.case_pool.rayleigh_taylor_atwood05 import run_late as la  # noqa: E402
+from benchmarks.case_pool.rayleigh_taylor_atwood05.ref import ref_lock  # noqa: E402
+from benchmarks.case_pool.rayleigh_taylor_atwood05.run_case import CaseSpec  # noqa: E402
 
 OUT_ROOT = BENCH_DIR / "artifacts" / "simladder"
 

@@ -14,19 +14,8 @@ The tests pin three things:
 
 from __future__ import annotations
 
-import sys
-from pathlib import Path
-
 import numpy as np
 import pytest
-
-# the tests must exercise the working tree, not an installed copy of tensorlbm
-# (the editable install may point at another worktree; purge and re-resolve)
-_SRC = str(Path(__file__).resolve().parents[1] / "src")
-if _SRC not in sys.path:
-    sys.path.insert(0, _SRC)
-for _name in [k for k in list(sys.modules) if k == "tensorlbm" or k.startswith("tensorlbm.")]:
-    del sys.modules[_name]
 
 from tensorlbm.bitflag_d2q9 import (
     BitflagD2Q9,

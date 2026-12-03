@@ -1,0 +1,42 @@
+{
+ "audited_delivery": "m23120 (status=succeeded, fail_stage=budget_exhausted+forced_finish; PR #2611 merged 2026-11-16, PR #2733 merged 2026-11-17; deliverables commit ca811ed27 'm23120: matured mission deliverables'; 4 files, 1359 insertions)",
+ "impl_files": [
+  "src/tensorlbm/phasefield/soy_two_phase.py:1-486 (SOYConfig/SOYTwoPhase: step, set_planar, set_droplet, poiseuille_error, layered_reference, interface_width, psi_mass, max_velocity, velocity_profile, macroscopic; LayeredPoiseuille analytic reference)",
+  "scripts/xval_phasefield_mcmp_poiseuille_r2.py:1-386 (R2 campaign arms A-E, writes runs/phasefield_mcmp_poiseuille_r2/results.json)",
+  "scripts/render_phasefield_mcmp_poiseuille_r2_doc.py:1-275 (doc renderer; never executed to completion at delivery)"
+ ],
+ "entry": "scripts/xval_phasefield_mcmp_poiseuille_r2.py (main; arm selection via argv, e.g. D_round1_binding)",
+ "run_artifacts": "MISSING-LOST: runs/phasefield_mcmp_poiseuille_r2/ listed in mission result on_disk_changes but never committed to git; m23120 worktree recycled; find over current main (da8106fef) locates no R2 results.json or R2 figures anywhere in the repo. Mission result self-admits: 'H=46/64 three-arm ladder and 1:3 arm (job cj4629 queued, not retrieved)'. Only persistent numeric record of the R2 numbers is the mission result text itself.",
+ "tests": [
+  "tests/test_soy_two_phase_poiseuille.py (13 tests at delivery; 14th test_round1_archive_binding_preserves_committed_reference added post-delivery by cf231aa4f 2026-11-27)",
+  "AUDIT INDEPENDENT RUN 2026-12-02 on main da8106fef: pytest tests/test_soy_two_phase_poiseuille.py -q -> 14 passed in 60.44s (CPU, local short-test lane)"
+ ],
+ "integration_callers": "NONE: grep -rln soy_two_phase over src/ app/ examples/ returns no importers; module is standalone in the library tree (L3 not met by construction)",
+ "benchmark": {
+  "ledger_rows": 0,
+  "referee_query": "SELECT case_name,metric,tolerance FROM tensor_benchmark_cases WHERE anchor_slug='XVAL-LBM-PHASEFIELD-MCMP-POISEUILLE' -> 0 rows (2026-12-02); feature_ledger anchor still status=open, acceptance '<15%'",
+  "ref_source": "analytic layered Poiseuille: piecewise parabola with velocity and shear-stress continuity at the interface; implemented in src/tensorlbm/phasefield/soy_two_phase.py (LayeredPoiseuille) and archived R1 reference benchmarks/phasefield_mcmp_poiseuille/reference/round1.py (analytical_stratified_poiseuille)",
+  "claimed_got_pct": {
+   "r1_kernel_as_shipped_l2_H46": 5.46,
+   "r1_u_max": 0.016176,
+   "r2_kernel_r1_wall_schedule_l2_H46": 9.14,
+   "r2_kernel_corrected_walls_l2_H46": 0.04,
+   "viscosity_contrast_3to1_l2": 1.52,
+   "laplace_arm": "honest FAIL/WITHHELD (ratio 0.08 / -0.63), per mission result"
+  },
+  "audit_repro": "cluster jobs on current main da8106fef (node n330, 8 cores): cj6942 arm D_round1_binding rc=0 -> r1_kernel_as_shipped l2=5.4612% u_max=1.6176e-2 (claimed 5.46%/1.6176e-2: EXACT); r2_kernel_round1_walls l2=2.6060%@4000steps; r2_kernel_corrected_walls l2=4.4392%@4000steps. cj6944 wall-convergence ladder (H=46): legacy 44.56%@1k->18.33%@2k->2.61%@4k->5.99%@8k->6.23%@16k (non-monotonic); corrected 45.90%@1k->21.09%@2k->4.44%@4k->0.18%@8k->0.0209%@16k (converging; claimed 0.04% reproduced in magnitude, claimed 9.14% legacy value NOT reproduced at any ladder point). cj6948 contrast 3:1 probe: l2=1.5328% (ny=34/4000, claimed 1.52%: reproduced), 7.4271% (ny=66/6000, unconverged). test-level independent evidence green: uniform arm asserts l2_rel<0.01 (obs ~4e-4), contrast arm asserts l2_rel<0.15 and linf_rel<0.15, wall-aliasing detectability asserts legacy > 3x corrected, rest-state asserts spurious current <1e-5 and mass drift <1e-9",
+  "tolerance": "<15% owner precision standard (feature_ledger acceptance for the anchor)"
+ },
+ "repro_cmd": "PYTHONPATH=src python3 scripts/xval_phasefield_mcmp_poiseuille_r2.py [arm names] -- verified executable on cluster node n330 (cj6942); bare local run exceeds the 10-min local lane and is routed to the compute queue per owner 2026-11-13 compute dispatch order",
+ "external_anchor": "ebinan92/Fingering_dynamics phasefield-mcmp-poiseuille (OSS counterpart; method-lineage diff at benchmarks/phasefield_mcmp_poiseuille/reference/DIFF_OSS_VS_TENSORLBM_PHASEFIELD_MCMP_POISEUILLE.md; R1 archive benchmarks/phasefield_mcmp_poiseuille/ with evidence/m18190/xval_poiseuille_results.json)",
+ "findings": {
+  "F1_HIGH_no_persistent_artifacts": "run_artifacts lost: results.json + figures never committed, worktree recycled; the 0.04%/9.14%/5.46% numbers exist only in mission result text - no in-repo artifact can be cited",
+  "F2_HIGH_no_benchmark_row": "tensor_benchmark_cases has 0 rows for the anchor, so the benchmark referee had no registered ref/tolerance to adjudicate; the anchor remains open in feature_ledger",
+  "F3_MEDIUM_no_report": "tensor_reports WHERE mission_id=23120 -> 0 rows; report_owed=t; docs/XVAL-LBM-PHASEFIELD-MCMP-POISEUILLE_R2.md never rendered/committed (budget exhausted before the render step)",
+  "F4_LOW_laplace_withheld": "arm E (Laplace curved interface) is honest FAIL/WITHHELD per mission result; this audit did not re-run arm E (not submitted), so the WITHHELD status stands unchallenged",
+  "F5_INFO_test_count_drift": "mission claims '13 passed'; audit run shows 14 passed because the 14th test was added post-delivery (cf231aa4f) - not a delivery defect",
+  "F6_MEDIUM_legacy_value_not_reproduced": "the claimed 9.14% (R2 kernel + round-1 wall schedule, H=46) is not reproduced at any step-ladder point (audit trajectory 2.61%@4k -> 5.99%@8k -> 6.23%@16k, non-monotonic); the qualitative claim (legacy wall schedule measurably worse than corrected: 6.23% vs 0.021% at 16k steps) IS confirmed. The 0.04% corrected-wall value is reproduced in magnitude (0.0209% at 16k steps). Measurement step-count/protocol for the 9.14% figure is not recorded anywhere persistent (run artifacts lost), so it cannot be reconciled."
+ },
+ "level_rationale": "L2 (independent functional implementation): real 486-line SOY kernel + 386-line campaign script merged to main; 13 invariant-grade tests green on the audit's independent run (14 passed in 60.44s on current main, 14th test added post-delivery by cf231aa4f). Core scientific claim independently reproduced: R1 kernel 5.4612% (exact), corrected-wall channel 0.0209%@16k (claimed 0.04%, magnitude reproduced), contrast 3:1 1.5328% (claimed 1.52%). L3 not met: no integration_callers anywhere in src/app/examples. L4 not met: benchmark-verification evidence chain broken - no persistent run artifacts (lost with the recycled worktree), 0 tensor_benchmark_cases rows for the anchor, no published report (report_owed=t); mission's own result admits docs/report incomplete (fail_stage=budget_exhausted+forced_finish). One claimed number (9.14% legacy wall) not exactly reproducible (F6), which further bars an L4 'benchmark verified' grade.",
+ "remediation": "1) re-run the full R2 campaign and archive runs/phasefield_mcmp_poiseuille_r2/ (results.json + figures) into the repo under benchmarks/phasefield_mcmp_poiseuille/evidence/; 2) register the tensor_benchmark_cases row(s) for the anchor (case_name/metric/tolerance/ref_source); 3) publish the six-section platform report and clear report_owed; 4) archive arm E honest-FAIL evidence on disk"
+}

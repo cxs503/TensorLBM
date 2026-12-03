@@ -1,0 +1,64 @@
+{
+  "audit_mission": 29261,
+  "audited_mission": 27819,
+  "anchor_slug": "LBM-SUBOFF-BENCH",
+  "repo": "TensorLBM",
+  "audited_commit": "965d1cac01b4890c26e42b7e04c03d89a5a84452",
+  "audited_branch": "agent/m27819",
+  "mission_status": "succeeded",
+  "mission_self_report": {
+    "headline": "R19 在 SUBOFF 壁模 runner 接入 D3Q19 正则化 BGK，更新阻力探针和台账，新增 AFF-1、AFF-8 首速等黏度对拍请求。单个 CPU 短测通过，Ruff、AST、JSON 和差异检查通过。仿真与回归待 99 SDAA，阻力精度尚未验证。",
+    "resistance_accuracy_verified": false,
+    "source": "tensor_dev_missions.id=27819.result.evidence.summary.headline"
+  },
+  "acceptance_triple": {
+    "run_artifacts": {
+      "present": false,
+      "detail": "commit 965d1cac0 仅新增 2 个 req/ 请求文件（force-regularized-r19-aff1-l64.json / force-regularized-r19-aff8-l64.json），二者是 99 SDAA 的『验证请求』而非结果；git ls-tree 965d1cac0 BB/suboff_loop/res/ 中无任何 r19/regularized 对应 res/ 结果文件。无 run_artifacts。"
+    },
+    "benchmark_ref_vs_got": {
+      "present": false,
+      "detail": "无 got 数值。mission 自述『阻力精度尚未验证』；LEDGER R19 段自述『R19 阻力、网格和时间步不确定度及实验误差带归属均未算』。无 ref vs got 数值对。"
+    },
+    "repro_cmd": {
+      "present": false,
+      "detail": "req/ 请求内含 cmd（python3 BB/suboff_loop/force_observer_probe.py --hull bare_hull --length 64 --comparison regularized-collision，8 CPU/32GB/7200s），但这是待 99 SDAA 执行的请求，非已验证可复现命令；本机未跑仿真。"
+    }
+  },
+  "benchmark_registry": {
+    "table": "tensor_benchmark_cases",
+    "query": "SELECT case_name,metric,tolerance FROM tensor_benchmark_cases WHERE anchor_slug='LBM-SUBOFF-BENCH'",
+    "rows": 0,
+    "suboff_like_rows": 0,
+    "detail": "该锚点在基准裁判表中 0 行；全表无任何 SUBOFF 相关 anchor_slug/case_name。基准判据（唯一裁判）无登记，无法逐项核 got 是否在容差内。"
+  },
+  "reports": {
+    "query": "GET /tensor/reports?mission_id=27819",
+    "count": 0,
+    "detail": "tensor_reports 中 mission 27819 无任何报告。"
+  },
+  "actual_substance": {
+    "type": "development_round_R19",
+    "code_changes": [
+      "src/tensorlbm/suboff_wallmodel_les_runner.py:63 import collide_rlbm3d",
+      "src/tensorlbm/suboff_wallmodel_les_runner.py:177 collision_kernel: str = 'bgk_smag'",
+      "src/tensorlbm/suboff_wallmodel_les_runner.py:599-608 collision_kernel dispatch (cumulant/bgk/rlbm/bgk_smag/mrt)",
+      "BB/suboff_loop/force_observer_probe.py:30 'regularized-collision' comparison option",
+      "BB/suboff_loop/force_observer_probe.py:127-128 arm_config collision_kernel rlbm/bgk",
+      "BB/suboff_loop/force_observer_probe.py:193 suboff-regularized-collision-probe/v1"
+    ],
+    "new_requests": [
+      "BB/suboff_loop/req/force-regularized-r19-aff1-l64.json",
+      "BB/suboff_loop/req/force-regularized-r19-aff8-l64.json"
+    ],
+    "ledger": "BB/suboff_loop/LEDGER.md R19 段（mission#27819）",
+    "verified_only": [
+      "tests/test_rlbm.py::TestCollideRLBM3D::test_pi_neq_relaxed_correctly (1 passed, 5.96s, 本机 CPU 短测)",
+      "Ruff/AST/JSON 结构/git diff --check 静态检查"
+    ]
+  },
+  "level": 1,
+  "level_rationale": "锚点 LBM-SUBOFF-BENCH 要求 L4（基准验证：完整算例+误差分析+可复现）。m27819 实为 SUBOFF 自主改进环第 19 轮开发轮：接入 D3Q19 正则化 BGK 碰撞核 + 新增 regularized-collision 对拍模式 + 2 条 99 SDAA 验证请求。唯一被验证的实质是单个 CPU 单元短测（test_rlbm.py 1 passed）与静态检查；无 run_artifacts、无 ref vs got、无已验证 repro_cmd；基准裁判表该锚点 0 行；mission 自述『阻力精度尚未验证』『99 SDAA 对拍和回归待执行』。故判 L1（数学/单元验证），锚点 L4 未达成，属虚标，写明差异。",
+  "overclaim": "任务榜将 m27819 记为『LBM-SUBOFF-BENCH·TensorLBM SUBOFF 全部行业基准算准』，但 m27819 是开发轮而非基准验证轮，未产出任何基准 got 数值，锚点未达成。",
+  "disposition": "reopened（返修）：锚点 LBM-SUBOFF-BENCH 需待 99 SDAA 对拍回写 res/ 并逐项核 got 在容差内后方可消账。"
+}

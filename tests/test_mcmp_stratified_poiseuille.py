@@ -38,7 +38,11 @@ from benchmarks.verified.mcmp_stratified_poiseuille.run_sweep import run_case  #
 from tensorlbm.d2q9 import equilibrium, macroscopic  # noqa: E402
 from tensorlbm.multiphase import collide_sc_two_component  # noqa: E402
 
-torch.set_grad_enabled(False)
+
+@pytest.fixture(autouse=True)
+def _no_grad():
+    with torch.no_grad():
+        yield
 
 
 @pytest.mark.unit

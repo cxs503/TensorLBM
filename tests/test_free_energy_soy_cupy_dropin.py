@@ -27,27 +27,12 @@ from __future__ import annotations
 import ast
 import importlib
 import pathlib
-import sys
 
 import numpy as np
 import pytest
 
-# --- worktree hygiene -------------------------------------------------------
-# This developer box has an editable `tensorlbm` install pointing at *another*
-# worktree; the tests must exercise the code of THIS checkout.
-_SRC = pathlib.Path(__file__).resolve().parents[1] / "src"
-if str(_SRC) not in sys.path:
-    sys.path.insert(0, str(_SRC))
-_ROOT = _SRC.parent
-import tensorlbm  # noqa: E402
-
-if not str(pathlib.Path(tensorlbm.__file__).resolve()).startswith(str(_ROOT)):
-    for _name in [k for k in list(sys.modules) if k == "tensorlbm" or k.startswith("tensorlbm.")]:
-        del sys.modules[_name]
-    importlib.invalidate_caches()
-    import tensorlbm  # noqa: F811,E402
-
-from tensorlbm.multiphase_soy_dropin import (  # noqa: E402
+from development.verification.cupy_dropin_no_kernel_fusion import oss_adapter
+from tensorlbm.multiphase_soy_dropin import (
     E,
     SOYConfig,
     SOYFreeEnergyD2Q9,
@@ -230,16 +215,8 @@ def test_solver_layer_caller_returns_laplace_diagnostics():
 # ---------------------------------------------------------------------------
 # external reference arm
 # ---------------------------------------------------------------------------
-def _oss_adapter():
-    path = pathlib.Path(__file__).resolve().parents[1] / "development" / "verification" / "cupy_dropin_no_kernel_fusion"
-    if str(path) not in sys.path:
-        sys.path.insert(0, str(path))
-    return importlib.import_module("oss_adapter")
-
-
 def test_oss_reference_provenance_and_agreement():
-    mod = _oss_adapter()
-    ref = mod.OSSReference(nx=32, ny=32, radius=8.0, sigma=SIGMA, xi=XI)
+    ref = oss_adapter.OSSReference(nx=32, ny=32, radius=8.0, sigma=SIGMA, xi=XI)
     prov = ref.provenance()
     if not prov["available"]:
         pytest.skip(f"OSS checkout unavailable: {prov['reason']}")

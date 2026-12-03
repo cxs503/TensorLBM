@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "base_main": "f83ff767474ea5b07a5a3169eb618c85e678beb3",
+  "prerequisite_pr": 3142,
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "xval_tracked_before": 345,
+  "xval_tracked_after": 342,
+  "fully_retired_xval_directory": "xval/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD",
+  "case_id": "xval:allen_cahn_pressure_evolution_history",
+  "entries": [
+    {
+      "old_path": "xval/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD/REPRO.md",
+      "new_path": "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/REPRO.md",
+      "original_git_blob": "5f1f406beccfab43623d17aa88aa453344f649da",
+      "original_sha256": "732a06864c75774c7e66832a5a212e7ab7b7d2c4d1aa8356e0a78e93cd22a156",
+      "original_size_bytes": 1702,
+      "current_sha256": "dd90dcf6230e58b8a6869956a7ffed41cd68887eac2a5064fa5796e45e92e64d",
+      "byte_identical": false,
+      "path_edits": [
+        {
+          "before": "xval/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD/predeclared_m29176.json",
+          "after": "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/predeclared_m29176.json"
+        }
+      ]
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD/oss_extract_m18194.json",
+      "new_path": "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/oss_extract_m18194.json",
+      "original_git_blob": "0ab33a6a0181f9968e5178220de9b20ead87541a",
+      "original_sha256": "9932dbbb6131edca4eb4c7dfbeb48a4f25ed5f59d108ed93d79573039b3dfe6a",
+      "original_size_bytes": 5628,
+      "current_sha256": "9932dbbb6131edca4eb4c7dfbeb48a4f25ed5f59d108ed93d79573039b3dfe6a",
+      "byte_identical": true,
+      "path_edits": []
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD/predeclared_m29176.json",
+      "new_path": "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/predeclared_m29176.json",
+      "original_git_blob": "690453ea54352b550b590c5758da1a58af0bc7c0",
+      "original_sha256": "1a2e905efc91a3ba530d6cf73b20f912969c91323258e5656f21bd7c08bfc3fd",
+      "original_size_bytes": 1885,
+      "current_sha256": "1a2e905efc91a3ba530d6cf73b20f912969c91323258e5656f21bd7c08bfc3fd",
+      "byte_identical": true,
+      "path_edits": []
+    }
+  ],
+  "active_path_edits": [
+    {
+      "path": "scripts/xval_m18194_pf_pressure_evolution.py",
+      "before": "REPO / \"xval\" / \"XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD\" / \"oss_extract_m18194.json\"",
+      "after": "REPO / \"benchmarks/cross_validation/allen_cahn_pressure_evolution_history/oss_extract_m18194.json\"",
+      "original_sha256": "94cf9300c4554972e1ddd9a0355204a0c94df490aec5f996229ea51f323e92df",
+      "new_sha256": "2df1c30d5ce1ad38d24ea820763797aa77e617360d4d6ab7159f67b03aa0b7ae"
+    },
+    {
+      "path": "docs/m29176/REPORT.md",
+      "before": "xval/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD/oss_extract_m18194.json",
+      "after": "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/oss_extract_m18194.json",
+      "original_sha256": "a045d624145105afc25a363395be3ea2625c5d880b5e57bc27903707a3825a16",
+      "new_sha256": "f5af78506d60e9c9b8889b9f94fe8369c1db6255062fdd04bae3531df9456bd5"
+    },
+    {
+      "path": "docs/m29176/REPORT.md",
+      "before": "xval/.../predeclared_m29176.json",
+      "after": "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/predeclared_m29176.json",
+      "original_sha256": "f5af78506d60e9c9b8889b9f94fe8369c1db6255062fdd04bae3531df9456bd5",
+      "new_sha256": "8700f649e2bb11b9381c30d61ea9ff33af57f9c712fab7db331539957ec634ae"
+    }
+  ],
+  "compatibility": {
+    "public_report": "docs/m29176/REPORT.md",
+    "cli": "PYTHONPATH=src python scripts/xval_m18194_pf_pressure_evolution.py",
+    "external_source": "TCLB_ROOT live-source extraction is unchanged; the exact pre-recorded fallback now resolves beside its registered benchmark.",
+    "published_original": "https://github.com/cxs503/TensorLBM/tree/f83ff767474ea5b07a5a3169eb618c85e678beb3/xval/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD",
+    "dependencies": [
+      "src/tensorlbm/phasefield/pf_pressure_evolution.py",
+      "PyTorch",
+      "NumPy",
+      "Matplotlib"
+    ],
+    "replay": {
+      "command": "PYTHONPATH=src python scripts/xval_m18194_pf_pressure_evolution.py --quick --workers 1",
+      "environment": {
+        "torch": "2.9.1+cpu",
+        "omp_threads": 2,
+        "tclb_source": "absent, archived extraction used"
+      },
+      "exit_before": 1,
+      "exit_after": 1,
+      "summary_equal_after_excluding_wall_times": true,
+      "bitwise_equal_field_arrays": 8,
+      "identical_output_sha256": {
+        "oss_extract.json": "fa91a76f7bc4db74d6d021e4b7c332e707c2762421be72474055981206588201",
+        "figures.json": "87b9e494b1eba37f3235359e44657ae412fbcccb9f94dbf5611f341e9a7d76d5",
+        "fig1_laplace.png": "f91db6b757d3bef59b2871ef583b3e4e9d4323ebe94dbb1f3a276757aa20bef6",
+        "fig2_fields.png": "861e59cad464528200d40d3b7a3393378c55e33cd70ba9085c80a35570e4b6fd",
+        "fig3_profiles.png": "9f1e814ebeb412fd32ee165df4d5ae5cf0bd67acd161ca9ca3b6cb7430010d35",
+        "fig4_taylor_green.png": "90593f4e9b172c2bf61dd3eced7f2e5190ebab267dd71be7b1a639044196ea96"
+      },
+      "gates": {
+        "G1_laplace_max_abs_err_pct": 18.167753911144978,
+        "G1_pass": false,
+        "G2_viscosity_abs_err_pct": 0.05149128823844773,
+        "G2_pass": true,
+        "G3_mass_error_max": 1.2849493831901706e-13,
+        "G3_pass": true,
+        "G4_density_ratio_consistency_pct": 18.46712785538852,
+        "G4_pass": false
+      }
+    }
+  },
+  "scientific_acceptance": "not_evaluated"
+}

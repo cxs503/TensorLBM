@@ -82,14 +82,19 @@ torch.set_num_threads(int(os.environ.get("RT_THREADS", "4")))
 BENCH_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BENCH_DIR.parents[2]
 SRC_ROOT = REPO_ROOT / "src"
-for _p in (str(SRC_ROOT), str(REPO_ROOT), str(BENCH_DIR), str(BENCH_DIR / "ref")):
+for _p in (str(SRC_ROOT), str(REPO_ROOT)):
     if _p in sys.path:
         sys.path.remove(_p)
     sys.path.insert(0, _p)
 
-import late_analysis as la  # noqa: E402
-import ref_lock  # noqa: E402
-from run_case import CaseSpec, WINDOWS, PRIMARY_WINDOW, window_slope  # noqa: E402
+from benchmarks.case_pool.rayleigh_taylor_atwood05 import late_analysis as la  # noqa: E402
+from benchmarks.case_pool.rayleigh_taylor_atwood05.ref import ref_lock  # noqa: E402
+from benchmarks.case_pool.rayleigh_taylor_atwood05.run_case import (  # noqa: E402
+    CaseSpec,
+    WINDOWS,
+    PRIMARY_WINDOW,
+    window_slope,
+)
 
 from tensorlbm.d2q9 import macroscopic  # noqa: E402
 from tensorlbm.rayleigh_taylor import (  # noqa: E402

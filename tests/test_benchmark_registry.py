@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import unittest
@@ -409,20 +410,34 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 "standalone-benchmark-evidence-index-2026-11-28.json"
             ).read_text()
         )
+        refresh = json.loads(
+            (
+                ROOT / "docs/architecture/migrations/"
+                "concurrent-rayleigh-taylor-poiseuille-evidence-2026-12-03.json"
+            ).read_text()
+        )
+        rayleigh_taylor = refresh["rayleigh_taylor"]
+        preserved = {row["path"]: row["new_path"] for row in rayleigh_taylor["historical_paths"]}
         records = {row["id"]: row for row in self.registry("--json")}
         owners = {}
         for case in ledger["cases"]:
             record = records[case["case_id"]]
             self.assertEqual(record["current_acceptance"], "not_evaluated")
             results = record["variants"][0]["results"]
-            self.assertEqual(results, case["result_paths"])
+            expected = [preserved.get(path, path) for path in case["result_paths"]]
+            if case["case_id"] == rayleigh_taylor["case_id"]:
+                expected.extend(case["result_paths"])
+                for path in expected:
+                    measured = json.loads((ROOT / path).read_text())
+                    self.assertEqual(measured["verdict"]["status"], "FAIL", path)
+            self.assertEqual(results, expected)
             for path in results:
                 self.assertNotIn(path, owners)
                 owners[path] = case["case_id"]
         for row in ledger["entries"]:
             self.assertEqual(row["old_path"], row["new_path"])
             self.assertTrue(row["byte_identical"])
-            data = (ROOT / row["new_path"]).read_bytes()
+            data = (ROOT / preserved.get(row["new_path"], row["new_path"])).read_bytes()
             self.assertEqual(len(data), row["size_bytes"])
             self.assertEqual(hashlib.sha256(data).hexdigest(), row["original_sha256"])
             blob = b"blob %d\0" % len(data) + data
@@ -909,18 +924,62 @@ class BenchmarkRegistryTests(unittest.TestCase):
             for row in self.xval_revision_receipt()["archive_entries"]
             if row["prior_ledger"] == "remaining-xval-rounds-index-2026-11-28.json"
         }
+        transfer = json.loads(
+            (
+                ROOT / "docs/architecture/migrations/scmp-planar-interface-archive-2026-12-02.json"
+            ).read_text()
+        )
+        moved = {entry["old_path"]: entry for entry in transfer["entries"]}
+        self.assertFalse(replacements.keys() & moved.keys())
         for original in ledger["entries"]:
             self.assertEqual(original["old_path"], original["new_path"])
             self.assertTrue(original["byte_identical"])
             path = self.frozen_xval_path(
                 original, records["xval:nebb_steady_followup_rounds"], replacements
             )
+            expected_sha = original["original_sha256"]
+            if path in moved:
+                entry = moved[path]
+                self.assertEqual(entry["original_sha256"], expected_sha)
+                self.assertEqual(entry["original_git_blob"], original["original_git_blob"])
+                path = entry["new_path"]
+                expected_sha = entry["candidate_sha256"]
             self.assertEqual(
                 hashlib.sha256((ROOT / path).read_bytes()).hexdigest(),
-                original["original_sha256"],
+                expected_sha,
                 path,
             )
         self.assertFalse(replacements)
+
+    def test_mpi_round3_evidence_retains_exact_assets_and_report_links(self):
+        ledger_path = "docs/architecture/migrations/mpi-ghost-r3-evidence-placement-2026-12-02.json"
+        ledger = json.loads((ROOT / ledger_path).read_text())
+        (case,) = self.registry("--case", ledger["case_id"])
+        self.assertEqual(case["current_acceptance"], "not_evaluated")
+        (variant,) = case["variants"]
+        declared = set(variant["results"] + variant["evidence"])
+        self.assertIn(ledger_path, declared)
+        report = ledger["stable_report"]
+        self.assertIn(report["path"], variant["documentation"])
+        report_path = ROOT / report["path"]
+        report_bytes = report_path.read_bytes()
+        original = report_bytes[: report["original"]["size_bytes"]]
+        self.assertEqual(hashlib.sha256(original).hexdigest(), report["original"]["sha256"])
+        self.assertEqual(len(ledger["entries"]), 4)
+        for row in ledger["entries"]:
+            self.assertFalse((ROOT / row["old_path"]).exists(), row["old_path"])
+            self.assertIn(row["new_path"], declared)
+            raw = (ROOT / row["new_path"]).read_bytes()
+            self.assertEqual(len(raw), row["size_bytes"])
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), row["sha256"])
+            self.assertEqual(
+                hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest(), row["git_blob"]
+            )
+            if row["new_path"].endswith("figures.json"):
+                self.assertEqual(json.loads(raw), [])
+            else:
+                target = os.path.relpath(ROOT / row["new_path"], report_path.parent)
+                self.assertIn(f"]({target})", report_bytes.decode())
 
     def test_contact_angle_case_retains_all_archived_round_dependencies(self):
         (record,) = self.registry("--case", "xval:contact_angle_geodesic")
@@ -1099,6 +1158,59 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertIn(f"{base}/reference/round1.py", variant["source"])
         self.assertIn(f"{base}/evidence/m18190/xval_poiseuille_results.json", variant["results"])
         self.assertEqual(sum(p.endswith(".png") for p in variant["evidence"]), 4)
+
+    def test_round2_poiseuille_audit_indexes_original_partial_replays(self):
+        (case,) = self.registry("--case", "xval:phasefield_mcmp_poiseuille_round2_audit")
+        self.assertEqual(case["current_acceptance"], "not_evaluated")
+        (variant,) = case["variants"]
+        self.assertEqual(len(variant["results"]), 3)
+        receipt = "docs/architecture/migrations/phasefield-poiseuille-m29206-probes-2026-12-03.json"
+        self.assertIn(receipt, variant["evidence"])
+        ledger = json.loads((ROOT / receipt).read_text())
+        report = ledger["compatibility"]["report"]
+        self.assertIn(report, variant["documentation"])
+        report_path = ROOT / report
+        declared = set(
+            variant["documentation"]
+            + variant["evidence"]
+            + variant["results"]
+            + variant["config"]
+            + variant["source"]
+        )
+        for path, original in ledger["original_tracked_evidence"].items():
+            self.assertIn(path, declared)
+            data = (ROOT / path).read_bytes()
+            if path == report:
+                data = data[: original["size_bytes"]]
+            self.assertEqual(hashlib.sha256(data).hexdigest(), original["sha256"], path)
+
+        followup = ledger["concurrent_followup"]
+        self.assertEqual(followup["acceptance"], "not_evaluated")
+        for asset in followup["reference_and_report_files"]:
+            self.assertIn(asset["path"], declared)
+            data = (ROOT / asset["path"]).read_bytes()
+            self.assertEqual(len(data), asset["size_bytes"])
+            self.assertEqual(hashlib.sha256(data).hexdigest(), asset["sha256"])
+        self.assertNotIn(followup["reported_result_path"], variant["results"])
+
+        self.assertEqual(len(ledger["entries"]), 2)
+        for entry in ledger["entries"]:
+            path = ROOT / entry["new_path"]
+            self.assertIn(entry["new_path"], variant["source"])
+            self.assertFalse((ROOT / entry["old_path"]).exists())
+            self.assertIn(f"](../../{entry['new_path']})", report_path.read_text())
+            data = path.read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), entry["new_sha256"])
+            edit = entry["path_edit"]
+            self.assertEqual(data.count(edit["new"].encode()), edit["count"])
+            data = data.replace(edit["new"].encode(), edit["old"].encode())
+            original = entry["original"]
+            self.assertEqual(len(data), original["size_bytes"])
+            self.assertEqual(hashlib.sha256(data).hexdigest(), original["sha256"])
+            self.assertEqual(
+                hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest(),
+                original["git_blob"],
+            )
 
     def test_xval_registration_preserves_archived_and_replayed_results(self):
         (case,) = self.registry("--case", "xval:ludwig_fe_stress")
@@ -1281,15 +1393,57 @@ class BenchmarkRegistryTests(unittest.TestCase):
             ]
         )
         receipt = self.xval_revision_receipt()
+        placement = json.loads(
+            (
+                ROOT / "docs/architecture/migrations/"
+                "allen-cahn-pressure-evolution-placement-2026-12-02.json"
+            ).read_text()
+        )
+        pressure_moves = {row["old_path"]: row for row in placement["entries"]}
         for case_id, paths in receipt["newly_associated_xval_paths"].items():
             self.assertEqual(records[case_id]["current_acceptance"], "not_evaluated")
-            for path in paths:
+            for original in paths:
+                path = original
+                if row := pressure_moves.pop(original, None):
+                    self.assertNotIn(original, assets)
+                    path = row["new_path"]
+                    raw = (ROOT / path).read_bytes()
+                    self.assertEqual(hashlib.sha256(raw).hexdigest(), row["current_sha256"])
+                    for edit in reversed(row["path_edits"]):
+                        self.assertEqual(raw.count(edit["after"].encode()), 1)
+                        raw = raw.replace(edit["after"].encode(), edit["before"].encode())
+                    prior = receipt["associated_asset_fingerprints_at_base"][original]
+                    self.assertEqual(hashlib.sha256(raw).hexdigest(), prior["sha256"])
+                    self.assertEqual(len(raw), prior["size_bytes"])
                 self.assertEqual(
                     {link["case_id"] for link in assets[path]["case_links"]}, {case_id}, path
                 )
+        self.assertFalse(pressure_moves)
+        transfer_path = (
+            ROOT / "docs/architecture/migrations/scmp-planar-interface-archive-2026-12-02.json"
+        )
+        transfer = json.loads(transfer_path.read_text())
+        moved = {row["old_path"]: row for row in transfer["entries"]}
+        scmp = records[transfer["case_id"]]["variants"][0]
+        related = {
+            path for field in ("source", "config", "reference_files") for path in scmp[field]
+        }
+        for entry in transfer["entries"]:
+            self.assertFalse((ROOT / entry["old_path"]).exists())
+            self.assertIn(entry["new_path"], related)
+            data = (ROOT / entry["new_path"]).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), entry["candidate_sha256"])
         for path in ledger["new_associated_xval_paths"]:
-            self.assertTrue(assets[path]["case_links"], path)
+            if path in moved:
+                self.assertIn(moved[path]["new_path"], related)
+            else:
+                self.assertTrue(assets[path]["case_links"], path)
         for row in ledger["unchanged_assets"]:
+            if row["path"] in moved:
+                entry = moved[row["path"]]
+                self.assertEqual(entry["original_sha256"], row["original_sha256"])
+                self.assertEqual(entry["original_size_bytes"], row["size_bytes"])
+                continue
             data = (ROOT / row["path"]).read_bytes()
             self.assertEqual(hashlib.sha256(data).hexdigest(), row["original_sha256"], row["path"])
             self.assertEqual(len(data), row["size_bytes"], row["path"])

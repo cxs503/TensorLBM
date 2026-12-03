@@ -1,0 +1,102 @@
+{
+  "main_revision": "fe9addf757d99c8dfb77b1756070330ce00b3200",
+  "source_pr": 3222,
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "work",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "entries": [
+    {
+      "old_path": "work/make_report_m29601.py",
+      "new_path": "development/audit/m29601/make_report_m29601.py",
+      "original_git_blob": "a621bcbcc300a8dc3708701af09a52e833740550",
+      "original_sha256": "69caa77650a51425f1f450225afd8ed96508c4a9005779e754b5710da4bc5c3e",
+      "new_sha256": "69caa77650a51425f1f450225afd8ed96508c4a9005779e754b5710da4bc5c3e",
+      "size_bytes": 9078,
+      "byte_identical": true
+    },
+    {
+      "old_path": "work/post_report_m29601.py",
+      "new_path": "development/audit/m29601/post_report_m29601.py",
+      "original_git_blob": "1684b1c8cc1510d6b122214adbb216c50ef53e99",
+      "original_sha256": "8ed5128af430a3403300e31e08ec1b7082d0554014517c2bd779f6b0f4f32b9e",
+      "new_sha256": "8ed5128af430a3403300e31e08ec1b7082d0554014517c2bd779f6b0f4f32b9e",
+      "size_bytes": 1000,
+      "byte_identical": true
+    }
+  ],
+  "stable_report": {
+    "path": "docs/m29601/report.md",
+    "original_git_blob": "97781b84f619fb2897b953c19eab3884ed4714f0",
+    "original_sha256": "130cb7c53c395821ca9b7fa4d4c7f63983bd877d45df2daafbc9325f415d5ba2",
+    "new_sha256": "759d51db5ac812391759739ba36c878663e8e1d5d40c41746c0b15076b893187"
+  },
+  "dependencies": {
+    "tracked_case": "benchmarks/case_pool/square_cyl_norberg/",
+    "untracked_original_inputs": [
+      "runs/square_cyl_norberg/result_D20.json",
+      "runs/square_cyl_norberg/fig1_vorticity.png",
+      "runs/square_cyl_norberg/fig2_forces.png",
+      "runs/square_cyl_norberg/fig3_spectrum.png",
+      "runs/square_cyl_norberg/fig4_ref_vs_got.png"
+    ],
+    "publisher": "Reads /tmp/report.json plus authenticated platform environment; external publication was not executed."
+  },
+  "verification": "Both Python files compile without execution. The old and new report builder --help outputs match byte for byte from the checkout root. Runtime report reconstruction remains pending without the original inputs.",
+  "scientific_acceptance": "not_evaluated",
+  "format_repairs": [
+    {
+      "path": "benchmarks/case_pool/square_cyl_norberg/make_report.py",
+      "original_git_blob": "8022c0a724669fa1812965cf98935398b9f4ad23",
+      "original_sha256": "dd56e1df5a429cd586221ad44fb5df03bfe610e00bbf322ae5d4554e99b799c2",
+      "new_sha256": "509c536ae95e6be2ac78eec1fbdad21778a97136355bc438596e7b65d133a3b9",
+      "python_ast_equal": true
+    },
+    {
+      "path": "benchmarks/case_pool/square_cyl_norberg/reduce.py",
+      "original_git_blob": "02aac8cb5f2456b6d5ff4ddf0f19a8b7a9901d13",
+      "original_sha256": "e7be6b1e2e79adb6084e7c74c5b07efe4751d16a97614620e88caae4fcbbbace",
+      "new_sha256": "9cd2c43351fbb40e49c6fe38a01d50492d1f167c70ff924c2d61001d2d98f958",
+      "python_ast_equal": true
+    },
+    {
+      "path": "benchmarks/case_pool/square_cyl_norberg/run_case.py",
+      "original_git_blob": "9129f2ad2314b42e1730f3b1f20ba9ec9e1786fa",
+      "original_sha256": "1f951b2823ce35de17926b0564133d02ffa9d0e4cfa3e2d8cace848e69656564",
+      "new_sha256": "d40e02c6fb910bcb2b9fc200ee5b7e6ed02ad0057a37cf3d08fb0be99b92cfdc",
+      "python_ast_equal": true
+    },
+    {
+      "path": "tests/test_square_cyl_norberg.py",
+      "original_git_blob": "2437fe391ded319b3f48d13d34b983a667471bcb",
+      "original_sha256": "7e66f5297eb463c05229bbbd5f2c944e3c7430eca8e41e6b994b94fad3ca8bf9",
+      "new_sha256": "c1ffb98e2a23b1e44906b9a0d2ce5b10cf41df1f38460dc40f6eaaf36a0fef4e",
+      "python_ast_equal": true
+    }
+  ]
+}

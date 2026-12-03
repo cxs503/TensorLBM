@@ -22,7 +22,10 @@ import torch
 from tensorlbm import ibm3d_mdf as mdf
 from tensorlbm.ibm import ibm_delta_4pt
 
-torch.set_grad_enabled(False)
+@pytest.fixture(autouse=True)
+def _no_grad():
+    with torch.no_grad():
+        yield
 
 
 def _sphere(shape=(20, 20, 20), radius=3.0, subdivisions=2):

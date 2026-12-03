@@ -1,0 +1,110 @@
+{
+  "main_observed": "418446b1f7fff75adb01dbb17ce9d8fbe562e5ec",
+  "source_prs": {
+    "rayleigh_taylor_refresh": 3197,
+    "poiseuille_round2_audit": 3198
+  },
+  "root_names_main": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "work",
+    "xval"
+  ],
+  "root_names_candidate": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "note_on_root_counts": "This follow-up removes one loose root file and one source backup. The parent work-root repair accounts for the top-level directory delta.",
+  "relocations": [
+    {
+      "path": "src/tensorlbm/rayleigh_taylor.py.bak",
+      "source_commit": "418446b1f7fff75adb01dbb17ce9d8fbe562e5ec",
+      "original_git_blob": "2d74bba7a2feda41cfdf2857e2eea52b2bbd9109",
+      "size_bytes": 25074,
+      "sha256": "f4041540f8fa1fa291d85dd9dd149de7adceacb49c95a0fdd879ae3c965534a3",
+      "new_path": "development/archived/mission_workspaces/m29470/source_snapshot/rayleigh_taylor.py.bak"
+    },
+    {
+      "path": "verdict.md",
+      "source_commit": "418446b1f7fff75adb01dbb17ce9d8fbe562e5ec",
+      "original_git_blob": "850aa9db60ac012d9b650261919df62b78850355",
+      "size_bytes": 708,
+      "sha256": "d0c2fd98f48752510c7dd8c040d81d64321213899a299509b3208e2b8e77391c",
+      "new_path": "development/audit/m29517/poiseuille-round2-verdict.md"
+    }
+  ],
+  "rayleigh_taylor": {
+    "case_id": "campaign:rayleigh_taylor",
+    "historical_paths": [
+      {
+        "path": "benchmarks/rayleigh_taylor/README.md",
+        "source_commit": "9912f065da89397b80e565fea7c0814a22b805f6",
+        "original_git_blob": "b0e0be28ce3c29e7569bfb398f6e4415541193ee",
+        "size_bytes": 4038,
+        "sha256": "3a148eeddc0ac2d421848bb34ded5acb82ed7e884d74c91e70f0401a22cf3255",
+        "new_path": "benchmarks/rayleigh_taylor/evidence/pre_m29470/README.md"
+      },
+      {
+        "path": "benchmarks/rayleigh_taylor/result.json",
+        "source_commit": "9912f065da89397b80e565fea7c0814a22b805f6",
+        "original_git_blob": "11160c9a4059540259fe480e53c325e93d46725d",
+        "size_bytes": 3780,
+        "sha256": "eacdcfe5963d6d1a408de782ed598232e7ef6cc17b5d8b2471cf474ab119adc4",
+        "new_path": "benchmarks/rayleigh_taylor/evidence/pre_m29470/result.json"
+      }
+    ],
+    "current_files": [
+      {
+        "path": "benchmarks/rayleigh_taylor/README.md",
+        "source_commit": "418446b1f7fff75adb01dbb17ce9d8fbe562e5ec",
+        "original_git_blob": "51129edf4c2ed5f4d9888ffb6b8ea7e3a5cd4d53",
+        "size_bytes": 3260,
+        "sha256": "854a79fe77e12312aa9352229e7a77e2736ea7a2820d61e9312a26ebaded8c6c"
+      },
+      {
+        "path": "benchmarks/rayleigh_taylor/result.json",
+        "source_commit": "418446b1f7fff75adb01dbb17ce9d8fbe562e5ec",
+        "original_git_blob": "2e92419c8598564e5b0122ab7455868bf619c15d",
+        "size_bytes": 3729,
+        "sha256": "2607f1f9398d9ef80b3d2e21033e5a6aa05b7ac894f855c158f309e8afd853e8"
+      },
+      {
+        "path": "docs/m29470/report.md",
+        "source_commit": "418446b1f7fff75adb01dbb17ce9d8fbe562e5ec",
+        "original_git_blob": "b1ace0725ac275e8d6e4e4e5a1ac89a5fa4deba1",
+        "size_bytes": 1805,
+        "sha256": "b0e557e287223fb47ede5a9ea441d7ce87941bec983ad8f7f840670d86c614ef"
+      },
+      {
+        "path": "src/tensorlbm/rayleigh_taylor.py",
+        "source_commit": "418446b1f7fff75adb01dbb17ce9d8fbe562e5ec",
+        "original_git_blob": "6d126aebdcea35d5e7f0f0ff08def257f8ab0f07",
+        "size_bytes": 25080,
+        "sha256": "81b85e6570d903844dffebdac768cb3fb0158fd1db4eb55c77b75999109b3de5"
+      }
+    ],
+    "historical_outcome": "The archived pre-m29470 machine result records FAIL. The newer m29470 machine result also records FAIL. The latter report discusses a separate 15% context and two out of three wavelengths within that threshold; this does not supersede the machine verdict.",
+    "new_current_scientific_acceptance": "not_evaluated"
+  },
+  "compatibility": "Keep the current source, runner, published Rayleigh-Taylor README path and result path. Keep the pre-m29470 pair in a case-owned archive. The backup is byte-identical to the canonical source immediately before #3197. No tracked consumer invoked the backup or referred to the loose root verdict.",
+  "poiseuille_round2": "The relocated verdict is preserved verbatim as audit testimony. It acknowledges missing m29466 run artifacts and cites historical m18190 numbers, so it does not establish current Round 2 acceptance. Refer to #3175 for the independent audit receipts and follow-up gap."
+}

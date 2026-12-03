@@ -1,0 +1,39 @@
+{
+  "scope": "Historical m29468 contact-angle Round 6 delivery, distinct from earlier contact-angle measurements. The aggregate machine criteria fail even though several measurable rows pass. No fresh replay or acceptance. The m29639 delivery audit reused Round 6 results and records three missing original figures in its migration receipt.",
+  "criteria": {
+    "record": "development/verification/contact-angle/m29468-round-6/runs_r6/criteria.json",
+    "historical_all_accepted": false,
+    "threshold": "Apply the original preregistered per-gate thresholds."
+  },
+  "source": [
+    "development/verification/contact-angle/m29468-round-6/run_xval.py",
+    "development/verification/contact-angle/m29468-round-6/run_chunk.py",
+    "development/verification/contact-angle/m29468-round-6/run_solver_arm.py"
+  ],
+  "config": [
+    "development/verification/contact-angle/m29468-round-6/predeclared.json"
+  ],
+  "documentation": [
+    "docs/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS.md",
+    "development/verification/contact-angle/m29468-round-6/REPORT.md",
+    "development/verification/contact-angle/m29639/REPORT_R3.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "development/verification/contact-angle/m29468-round-6/runs_r6/angles.csv",
+    "development/verification/contact-angle/m29468-round-6/runs_r6/chunk_times.jsonl",
+    "development/verification/contact-angle/m29468-round-6/runs_r6/criteria.json",
+    "development/verification/contact-angle/m29468-round-6/runs_r6/rows.jsonl",
+    "development/verification/contact-angle/m29468-round-6/runs_r6/solver_rows.json",
+    "development/verification/contact-angle/m29468-round-6/runs_r6/summary.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/contact-angle-m29468-r6-followup-2026-12-03.json",
+    "development/verification/contact-angle/m29468-round-6/make_tables.py",
+    "development/verification/contact-angle/m29468-round-6/publish_report.py",
+    "docs/architecture/migrations/contact-angle-m29639-followup-2026-12-03.json",
+    "development/verification/contact-angle/m29639/evidence/m29639/evidence.json",
+    "development/verification/contact-angle/m29639/evidence/m29639/gate_selfcheck.json",
+    "development/verification/contact-angle/m29639/evidence/m29639/run_stdout.txt"
+  ]
+}

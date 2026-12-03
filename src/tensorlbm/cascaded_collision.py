@@ -182,9 +182,16 @@ def _build_moment_matrix(
 
 
 _M19_DATA = _build_moment_matrix(_C19, _D3Q19_DEGREES)
-_M19_INV_DATA = np.linalg.inv(_M19_DATA)
+# Inverse via the verified backend (see ``tensorlbm.linalg_safe``): on the
+# loong64 cluster nodes (numpy 2.0.1) raw ``np.linalg.inv`` returns NaN for
+# this well-conditioned matrix, which made every cascaded run go non-finite
+# on the first collision.  ``inverse_f64`` computes with torch's LAPACK and
+# verifies M @ M^-1 = I before accepting the result.
+from .linalg_safe import inverse_f64  # noqa: E402
+
+_M19_INV_DATA = inverse_f64(_M19_DATA)
 _M27_DATA = _build_moment_matrix(_C27, _D3Q27_DEGREES)
-_M27_INV_DATA = np.linalg.inv(_M27_DATA)
+_M27_INV_DATA = inverse_f64(_M27_DATA)
 
 
 @functools.cache

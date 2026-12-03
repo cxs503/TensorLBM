@@ -1,0 +1,34 @@
+{
+  "scope": "Historical m29203 upstream gate evidence from #3179. The recorded fast-mode run covered five cases. The separate n=65 Ghia cavity arm was reported divergent and was outside that fast run. This index records the original package without rerunning or promoting it.",
+  "criteria": {
+    "general_limit": "Use each original case's declared metric threshold, with the published 15% owner ceiling",
+    "poiseuille_analytic": "2% relative profile tolerance; mass drift at most 1e-8",
+    "nonfinite_metrics": "An explicit failure",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/cross_validation/xval_machine_assertion_gate/run_xval.py",
+    "src/tensorlbm/verification/xval/registry.py",
+    "src/tensorlbm/verification/xval/cases.py",
+    "tests/test_xval_assert_gate.py"
+  ],
+  "config": [
+    ".github/workflows/ci.yml"
+  ],
+  "documentation": [
+    "benchmarks/cross_validation/xval_machine_assertion_gate/README.md",
+    "benchmarks/cross_validation/xval_machine_assertion_gate/m29203_original_report.md",
+    "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/cross_validation/xval_machine_assertion_gate/artifacts/results.json",
+    "benchmarks/cross_validation/xval_machine_assertion_gate/artifacts/kpi.csv",
+    "benchmarks/cross_validation/xval_machine_assertion_gate/artifacts/sensitivity.json"
+  ],
+  "evidence": [
+    "benchmarks/cross_validation/xval_machine_assertion_gate/artifacts/provenance.json",
+    "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py",
+    "docs/architecture/migrations/xval-machine-assertion-gate-2026-12-03.json"
+  ]
+}

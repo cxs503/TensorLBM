@@ -1,0 +1,50 @@
+{
+  "main_revision": "b0c45545032715eefde79d733868c24c0538a6df",
+  "source_pr": 3220,
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "entries": [
+    {
+      "old_path": "verdict_m29634.md",
+      "new_path": "development/audit/m29634/verdict_m29634.md",
+      "original_git_blob": "8e3bde34d538de5726388367dae4827c818bb897",
+      "original_sha256": "5f41855a954c757dbb11a083a7d0b81a4850e6311d4f5bbfa0ddfefc7e65fd2c",
+      "new_sha256": "5f41855a954c757dbb11a083a7d0b81a4850e6311d4f5bbfa0ddfefc7e65fd2c",
+      "size_bytes": 4293,
+      "byte_identical": true
+    }
+  ],
+  "dependencies": [
+    "benchmarks/verified/adjoint_verdict_fixed_point/result.json",
+    "benchmarks/verified/adjoint_shape_opt_driver/result.json"
+  ],
+  "compatibility": "No tracked reader refers to the old root path. Git history retains it at the pinned main revision. Both case rows in the published status index link to the relocated audit. Embedded commands are repository-relative.",
+  "scientific_acceptance": "not_evaluated",
+  "source_main_revision": "cebaab5be5d07b49da61b50c93de51b9347d48f7"
+}

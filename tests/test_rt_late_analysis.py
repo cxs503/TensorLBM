@@ -18,18 +18,10 @@ the defects fixed by this study lived.
 from __future__ import annotations
 
 import math
-import sys
-from pathlib import Path
 
 import pytest
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-CASE_DIR = REPO_ROOT / "benchmarks" / "case_pool" / "rayleigh_taylor_atwood05"
-for _p in (str(REPO_ROOT / "src"), str(CASE_DIR), str(CASE_DIR / "ref")):
-    if _p not in sys.path:
-        sys.path.insert(0, _p)
-
-import late_analysis as la  # noqa: E402
+from benchmarks.case_pool.rayleigh_taylor_atwood05 import late_analysis as la
 
 
 # ---------------------------------------------------------------------------
@@ -122,7 +114,7 @@ def test_rel_pct():
 def test_topmost_crossing_returns_the_last_light_heavy_transition():
     torch = pytest.importorskip("torch")
     pytest.importorskip("tensorlbm")
-    import run_late
+    from benchmarks.case_pool.rayleigh_taylor_atwood05 import run_late
     from tensorlbm.rayleigh_taylor import interface_zero_crossing
 
     # one column, heavy (phi > 0) at the very top: light -> heavy at rows 2-3
@@ -139,7 +131,7 @@ def test_topmost_crossing_returns_the_last_light_heavy_transition():
 def test_topmost_crossing_matches_lowest_for_a_single_valued_interface():
     torch = pytest.importorskip("torch")
     pytest.importorskip("tensorlbm")
-    import run_late
+    from benchmarks.case_pool.rayleigh_taylor_atwood05 import run_late
     from tensorlbm.rayleigh_taylor import interface_zero_crossing
 
     y = torch.arange(10, dtype=torch.float64).view(10, 1)

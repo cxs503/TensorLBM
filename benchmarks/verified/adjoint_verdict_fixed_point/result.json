@@ -1,0 +1,278 @@
+{
+  "benchmark": "adjoint_verdict_fixed_point",
+  "anchor": "GAP-DIFFLBM-ADJOINT-VERDICT",
+  "mode": "quick",
+  "started": "2026-12-02T22:30:27",
+  "environment": {
+    "python": "3.11.6",
+    "torch": "2.7.1",
+    "machine": "loongarch64",
+    "hostname": "ec6ae0b42a0c",
+    "threads": 4,
+    "dtype": "torch.float64"
+  },
+  "configs": {
+    "Q": {
+      "name": "Q",
+      "units": "lattice (D2Q9 BGK, Guo forcing, partially saturated bounce-back)",
+      "config": {
+        "nx": 24,
+        "ny": 16,
+        "diameter": 3.0,
+        "y_c": 8.0,
+        "H": 10.0,
+        "offset_over_H": 0.05,
+        "tau": 0.56,
+        "nu": 0.020000000000000018,
+        "u_bulk": 0.05000000000000001,
+        "reynolds": 7.499999999999995,
+        "epsilon": 0.3,
+        "wall_thickness": 3,
+        "blockage_D_over_H": 0.3
+      },
+      "sources": {
+        "ad": {
+          "ladder": {
+            "n=100": {
+              "dJ_dy_c": -0.002950553183143872,
+              "rel_error_vs_fd": 0.38190913491681644,
+              "shape_derivative_only": false,
+              "optimization_path_eligible": true
+            },
+            "n=200": {
+              "dJ_dy_c": -0.004276126952386609,
+              "rel_error_vs_fd": 0.10422390543391226,
+              "shape_derivative_only": false,
+              "optimization_path_eligible": true
+            },
+            "n=400": {
+              "dJ_dy_c": -0.004696921007333621,
+              "rel_error_vs_fd": 0.0160746855079966,
+              "shape_derivative_only": false,
+              "optimization_path_eligible": true
+            }
+          },
+          "dJ_dy_c": -0.004696921007333621,
+          "rel_error_vs_fd": 0.0160746855079966,
+          "grad_vector": [
+            -0.004696921007333621
+          ],
+          "optimization_path_eligible": true,
+          "method": "unrolled AD (truncated BPTT, n_unroll=400)"
+        },
+        "fp": {
+          "dJ_dy_c": -0.004772268366979054,
+          "grad": {
+            "y_c": -0.004772268366979054
+          },
+          "grad_vector": [
+            -0.004772268366979054
+          ],
+          "differentiate": [
+            "y_c"
+          ],
+          "objective": -0.002404214901134219,
+          "y_c": 8.0,
+          "reynolds": 7.499999999999995,
+          "explicit_term": {
+            "y_c": 0.0032118371574803434
+          },
+          "flow_response_term": {
+            "y_c": -0.007984105524459398
+          },
+          "shape_derivative_only": false,
+          "includes_flow_response": true,
+          "method": "fixed-point discrete adjoint (transposed Krylov, implicit-function theorem)",
+          "fixed_point_residual": 8.759229452870443e-12,
+          "krylov_iterations": 365,
+          "krylov_info": 0,
+          "krylov_relative_residual": 9.84848154907937e-07,
+          "adjoint_norm": 5134.596486303504,
+          "krylov_rtol": 1e-06,
+          "optimization_path_eligible": true,
+          "rel_error_vs_fd": 0.00029069118075093276,
+          "cos_vs_fd": 1.0,
+          "cos_vs_ad": 1.0,
+          "rel_diff_vs_ad": 0.015788583929350477,
+          "wall_seconds": 3.1
+        },
+        "frozen": {
+          "dJ_dy_c": 0.002495331264422418,
+          "grad": {
+            "y_c": 0.002495331264422418
+          },
+          "grad_vector": [
+            0.002495331264422418
+          ],
+          "differentiate": [
+            "y_c"
+          ],
+          "objective": -0.002404214901134219,
+          "method": "frozen-field: derivative through the geometry weight only",
+          "shape_derivative_only": true,
+          "includes_flow_response": false,
+          "optimization_path_eligible": false,
+          "rel_error_vs_fd": 1.5227295914227756,
+          "cos_vs_fd": -1.0,
+          "cos_vs_fp": -1.0,
+          "amplitude_ratio_vs_fp": 0.5228815884891266
+        },
+        "ship": {
+          "dJ_dy_c": -4.784309479354149e-07,
+          "grad": {
+            "y_c": -4.784309479354149e-07
+          },
+          "grad_vector": [
+            -4.784309479354149e-07
+          ],
+          "shape_derivative_only": true,
+          "includes_flow_response": false,
+          "optimization_path_eligible": false,
+          "method": "adjoint.adjoint_sensitivity (frozen field, folded over boundary nodes)",
+          "cos_vs_fp": 1.0,
+          "amplitude_ratio_vs_fp": 0.00010025231423401103,
+          "rel_error_vs_fd": 0.9998997768282296
+        }
+      },
+      "mirror": {
+        "y_c_up": 8.0,
+        "y_c_dn": 7.0,
+        "C_L_up": -0.0024042149007641447,
+        "C_L_dn": 0.0024042149006161147,
+        "C_L_oddness_rel": 6.157104578722046e-11,
+        "g_up": -0.004772268366979054,
+        "g_dn": -0.004772268367009954,
+        "g_evenness_rel": 6.474858398501397e-12
+      },
+      "trajectory": {
+        "fp": {
+          "y_c_from": 8.0,
+          "y_c_to": 6.0,
+          "C_L_from": -0.0024042149007641447,
+          "C_L_to": 0.007210529546923062,
+          "delta_C_L": 0.009614744447687206,
+          "improved": true
+        },
+        "ad": {
+          "y_c_from": 8.0,
+          "y_c_to": 6.0,
+          "C_L_from": -0.0024042149007641447,
+          "C_L_to": 0.007210529546923062,
+          "delta_C_L": 0.009614744447687206,
+          "improved": true
+        },
+        "frozen": {
+          "y_c_from": 8.0,
+          "y_c_to": 10.0,
+          "C_L_from": -0.0024042149007641447,
+          "C_L_to": -0.012376471898608202,
+          "delta_C_L": -0.009972256997844056,
+          "improved": false
+        },
+        "ship": {
+          "y_c_from": 8.0,
+          "y_c_to": 6.0,
+          "C_L_from": -0.0024042149007641447,
+          "C_L_to": 0.007210529546923062,
+          "delta_C_L": 0.009614744447687206,
+          "improved": true
+        }
+      },
+      "base": {
+        "C_L": -0.0024042149007641447,
+        "C_D": 0.4871677149542136,
+        "steps": 2900,
+        "residual": 9.762952863042615e-11,
+        "wall_seconds": 5.8,
+        "fixed_point_residual": 8.759229452870443e-12
+      },
+      "fd": {
+        "steps": {
+          "h=0.25": {
+            "C_L_plus": -0.003601988908238002,
+            "C_L_minus": -0.0012085855960316152,
+            "dJ_dy_c": -0.004786806624412774
+          },
+          "h=0.125": {
+            "C_L_plus": -0.0030017257539594043,
+            "C_L_minus": -0.0018074898349299902,
+            "dJ_dy_c": -0.004776943676117656
+          }
+        },
+        "reference": -0.004773656026685951,
+        "reference_vector": [
+          -0.004773656026685951
+        ]
+      },
+      "decomposition": {
+        "explicit_term": 0.0032118371574803434,
+        "frozen_field_derivative": 0.002495331264422418,
+        "flow_response_term": -0.007984105524459398,
+        "total": -0.004772268366979054,
+        "flow_response_fraction": 1.6730210689122462,
+        "explicit_vs_frozen_rel_diff": 0.28713858687767113
+      },
+      "verdict": {
+        "cos_gate": 0.99,
+        "fp_rel_error_vs_fd": 0.00029069118075093276,
+        "fp_cos_vs_fd": 1.0,
+        "fp_matches_fd": true,
+        "fp_agrees_with_ad": true,
+        "fp_krylov_converged": false,
+        "fp_eligible": true,
+        "frozen_fails_gate": true,
+        "ship_fails_gate": false,
+        "frozen_trajectory_wrong_way": true,
+        "fp_trajectory_improves": true,
+        "mirror_g_evenness_rel": 6.474858398501397e-12,
+        "mirror_ok": true,
+        "declared_surrogate_verdict": {
+          "anchor": "GAP-DIFFLBM-ADJOINT-VERDICT",
+          "objective": "lift",
+          "parameter": "y_c (disk centre, transverse)",
+          "cos_vs_unrolled_ad": -1.0,
+          "amplitude_ratio_vs_true": 2.289,
+          "optimization_trajectory_reversed": true,
+          "shape_derivative_only": true,
+          "includes_flow_response": false,
+          "optimization_path_eligible": false,
+          "replacement": "tensorlbm.shape_gradient.shape_gradient_through_flow"
+        }
+      },
+      "wall_seconds": 78.6
+    }
+  },
+  "field_dir": "artifacts/adjoint_verdict_fixed_point",
+  "summary": {
+    "rows": [
+      {
+        "config": "Q",
+        "reynolds": 7.499999999999995,
+        "C_L": -0.0024042149007641447,
+        "g_fd": -0.004773656026685951,
+        "g_ad": -0.004696921007333621,
+        "g_fp": -0.004772268366979054,
+        "g_frozen": 0.002495331264422418,
+        "g_ship": -4.784309479354149e-07,
+        "fp_rel_err_vs_fd": 0.00029069118075093276,
+        "fp_cos_vs_fd": 1.0,
+        "fp_cos_vs_ad": 1.0,
+        "frozen_cos_vs_fp": -1.0,
+        "ship_cos_vs_fp": 1.0,
+        "frozen_amp_ratio": 0.5228815884891266,
+        "traj_fp_improved": true,
+        "trajectory_frozen_wrong_way": true,
+        "mirror_g_evenness_rel": 6.474858398501397e-12
+      }
+    ],
+    "tol_grad": 0.05,
+    "verdict": "PASS",
+    "claim": "the horizon-free fixed-point adjoint reproduces the converged finite-difference lifting gradient; the frozen-field surrogate stays anti-parallel and its optimisation step still moves the wrong way"
+  },
+  "wall_seconds_total": 78.6,
+  "figures": [
+    "figures/adjoint_verdict_fixed_point_gradients.png",
+    "figures/adjoint_verdict_fixed_point_trajectory.png",
+    "figures/adjoint_verdict_fixed_point_field_Q.png"
+  ]
+}

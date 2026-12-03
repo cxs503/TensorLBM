@@ -1,0 +1,110 @@
+{
+ "n_rows_total": 34,
+ "thresholds": {
+  "accept_pct": 15.0,
+  "cross_arm_pct": 15.0,
+  "estimator_agreement_deg": 10.0,
+  "measurable_apex_over_xi": 2.0,
+  "measurable_circle_rms_over_xi": 0.15,
+  "gas_supersaturation_abs": 0.1
+ },
+ "per_arm_rederived": {
+  "dirichlet": {
+   "n_measurable": 5,
+   "n_pass_rederived": 5,
+   "median_err_pct_rederived": 6.7973,
+   "max_err_pct_rederived": 8.7397,
+   "recorded": {
+    "n_measurable": 5,
+    "n_pass": 5,
+    "median_err_pct": 7.715854034476127,
+    "max_err_pct": 8.739673313258688
+   }
+  },
+  "neumann_flux": {
+   "n_measurable": 10,
+   "n_pass_rederived": 10,
+   "median_err_pct_rederived": 0.9915,
+   "max_err_pct_rederived": 9.347,
+   "recorded": {
+    "n_measurable": 10,
+    "n_pass": 10,
+    "median_err_pct": 2.6885917016995715,
+    "max_err_pct": 9.346955957507745
+   }
+  },
+  "geometric_ghost": {
+   "n_measurable": 10,
+   "n_pass_rederived": 10,
+   "median_err_pct_rederived": 1.3351,
+   "max_err_pct_rederived": 6.4256,
+   "recorded": {
+    "n_measurable": 10,
+    "n_pass": 10,
+    "median_err_pct": 2.96026159772458,
+    "max_err_pct": 6.425597068024571
+   }
+  }
+ },
+ "cross_arm_rederived": [
+  {
+   "grid": "baseline",
+   "theta": 70.0,
+   "diff_pct_rederived": 3.4382,
+   "recorded_diff_pct": 0.9620135297445691,
+   "pass": true
+  },
+  {
+   "grid": "baseline",
+   "theta": 90.0,
+   "diff_pct_rederived": 0.0,
+   "recorded_diff_pct": 0.0,
+   "pass": true
+  },
+  {
+   "grid": "baseline",
+   "theta": 110.0,
+   "diff_pct_rederived": 0.8447,
+   "recorded_diff_pct": 0.7404811315360988,
+   "pass": true
+  },
+  {
+   "grid": "baseline",
+   "theta": 135.0,
+   "diff_pct_rederived": 6.8396,
+   "recorded_diff_pct": 6.8395652497026855,
+   "pass": true
+  },
+  {
+   "grid": "refined",
+   "theta": 70.0,
+   "diff_pct_rederived": 3.392,
+   "recorded_diff_pct": 3.3919505048341234,
+   "pass": true
+  },
+  {
+   "grid": "refined",
+   "theta": 90.0,
+   "diff_pct_rederived": 0.0,
+   "recorded_diff_pct": 0.0,
+   "pass": true
+  },
+  {
+   "grid": "refined",
+   "theta": 110.0,
+   "diff_pct_rederived": 0.7563,
+   "recorded_diff_pct": 0.7562583860954093,
+   "pass": true
+  }
+ ],
+ "mismatches": [],
+ "estimator_flag_violations": [
+  "dirichlet__th090.0__baseline__xi3",
+  "dirichlet__th090.0__refined__xi6"
+ ],
+ "recorded_verdict": "PASS",
+ "recorded_anchor_pass": true,
+ "all_measurable_rows_pass": true,
+ "cross_arm_all_pass": true,
+ "gate_rederived_pass": true
+}
