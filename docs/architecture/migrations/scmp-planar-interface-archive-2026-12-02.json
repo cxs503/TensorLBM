@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "base_main": "160befa32da9328b1d7c91e4b6ac906a0f2ab8a6",
+  "base_main_tree": "439cce8c0b60d0a29137eb6af9cac350e92fcc3e",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "xval_tracked_files_before": 323,
+  "xval_tracked_files_after": 317,
+  "legacy_path_retired": "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE",
+  "archive_path": "development/verification/scmp-two-component-planar-interface",
+  "case_id": "xval:scmp_two_component_planar_interface_history",
+  "entries": [
+    {
+      "old_path": "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/analyze.py",
+      "new_path": "development/verification/scmp-two-component-planar-interface/analyze.py",
+      "mode": "100644",
+      "original_git_blob": "b744fed8ccd6dce515b4b36d1c1a967a4ce558c6",
+      "original_sha256": "26aa00f8a8d331d2c86fc67c38555ec20e314097d9dddfbc4c461a796b4354d0",
+      "original_size_bytes": 10758,
+      "candidate_sha256": "3301fa7ec4f3819b47f79dcf928f34a81b7eeeff6a94aa206e4f3b000f4e053b",
+      "candidate_size_bytes": 10758,
+      "same_bytes": false
+    },
+    {
+      "old_path": "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/oss_arm.py",
+      "new_path": "development/verification/scmp-two-component-planar-interface/oss_arm.py",
+      "mode": "100644",
+      "original_git_blob": "80a2f36fba7cae0f14966a83c5ba7fcdcc6a6609",
+      "original_sha256": "14ecae4b07936a47e53c7a9c9acc443b8b9b30395c2561d4490f72ae0ae775dc",
+      "original_size_bytes": 7343,
+      "candidate_sha256": "14ecae4b07936a47e53c7a9c9acc443b8b9b30395c2561d4490f72ae0ae775dc",
+      "candidate_size_bytes": 7343,
+      "same_bytes": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/predeclared.json",
+      "new_path": "development/verification/scmp-two-component-planar-interface/predeclared.json",
+      "mode": "100644",
+      "original_git_blob": "b107f38b308eecdeaeacaee99e0378279b943f39",
+      "original_sha256": "b10e8ee567df2cdb1f1075c867955a09f91c7540f515966be29fbb86bd457c11",
+      "original_size_bytes": 7214,
+      "candidate_sha256": "b10e8ee567df2cdb1f1075c867955a09f91c7540f515966be29fbb86bd457c11",
+      "candidate_size_bytes": 7214,
+      "same_bytes": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/ref/shanchen.cpp",
+      "new_path": "development/verification/scmp-two-component-planar-interface/ref/shanchen.cpp",
+      "mode": "100644",
+      "original_git_blob": "14e7808141bda65319cbaf854f99851dcc9703a3",
+      "original_sha256": "216029bb79d532d15587dca34f20eb33bc3b95690f971e3c31adb4e798537bfd",
+      "original_size_bytes": 12837,
+      "candidate_sha256": "216029bb79d532d15587dca34f20eb33bc3b95690f971e3c31adb4e798537bfd",
+      "candidate_size_bytes": 12837,
+      "same_bytes": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/run_all.py",
+      "new_path": "development/verification/scmp-two-component-planar-interface/run_all.py",
+      "mode": "100644",
+      "original_git_blob": "fdf2891aec797ec3ab11c47ee1a859362937df97",
+      "original_sha256": "ba0393b76e100bae40d894b01743a014488941992231236a5ffc9c4176ca2584",
+      "original_size_bytes": 3868,
+      "candidate_sha256": "5278af580f79f98f881e5b03424c67a600482c6d92b182d37bac705f7fc0a56e",
+      "candidate_size_bytes": 3868,
+      "same_bytes": false
+    },
+    {
+      "old_path": "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/tl_arm.py",
+      "new_path": "development/verification/scmp-two-component-planar-interface/tl_arm.py",
+      "mode": "100644",
+      "original_git_blob": "b870f154beb62d40c8b57af7477ec3d6bc61bdf4",
+      "original_sha256": "2b60ea869ccaf7dbf6e28358e53ad44ab0977cb7d155061b0a4e3b70ede8b8fc",
+      "original_size_bytes": 8369,
+      "candidate_sha256": "ac3680f85dbf8a4bcf96dc5c09535f53eb7866eeb4d8e79ee8ebd5f1a6ad8099",
+      "candidate_size_bytes": 8369,
+      "same_bytes": false
+    }
+  ],
+  "dependencies": {
+    "frozen_tree_oid": "f482f80c56e861d7a5c038d1b6647394edaa1ba2",
+    "source_authority_policy": "docs/architecture/source_authority_policy.json",
+    "published_case_index": "benchmarks/cross_validation/scmp_two_component_planar_interface_history/README.md",
+    "historical_audit": "development/audit/m18322/verdict_m18322.sql",
+    "old_entry_retrieval": "Use base_main with each old path to locate the original files. Internal navigational links point to the archived runner."
+  },
+  "compatibility": {
+    "command": "python development/verification/scmp-two-component-planar-interface/run_all.py oss_n32 tl_n32",
+    "environment": {
+      "architecture": "x86_64",
+      "python": "3.12.16",
+      "gxx": "g++ (Debian 14.2.0-19) 14.2.0",
+      "threads": 1
+    },
+    "both_arms": "Completed the existing 12000-step N=32 variant in each location; both final fields finite.",
+    "normalization": "Arm JSON comparisons omit wall_seconds, replace the two archive path references in the OSS compiler command, and omit only the OSS elapsed CPU time line. KPI JSON and table compare byte for byte.",
+    "outputs": [
+      {
+        "file": "oss_oss_n32.json",
+        "before_sha256": "67a55044a0bcaba51479406711c6e7420ae894c3a15d77e8901c1a9b05fe6ae5",
+        "after_sha256": "91d95b61781843b2201971f92a27965444b606e10a8894e597657bcc06a7be02",
+        "matched_sha256": "d26bb1c0ab2ccfc12f890be69318978d0f7ffb37c7f48dd2f17f11eabf629b8a",
+        "byte_identical": false
+      },
+      {
+        "file": "tl_tl_n32.json",
+        "before_sha256": "76d65f522e476af46cb58051d177f74b31fd7935da4f6261026123361d3859e5",
+        "after_sha256": "f458982377b934022cd12ed92da0550a07f91d65ff00310f9a0b280a5fcf93e1",
+        "matched_sha256": "62aae11b54c0784a8384d9e7b41b6926bc1c71b48f3897b70d73d8a913791586",
+        "byte_identical": false
+      },
+      {
+        "file": "kpi.json",
+        "before_sha256": "7e5f18276535bf66a9e31fdbed32ed800cf26ab233c293a9e50b6a949d44705a",
+        "after_sha256": "7e5f18276535bf66a9e31fdbed32ed800cf26ab233c293a9e50b6a949d44705a",
+        "matched_sha256": "7e5f18276535bf66a9e31fdbed32ed800cf26ab233c293a9e50b6a949d44705a",
+        "byte_identical": true
+      },
+      {
+        "file": "KPI_TABLE.md",
+        "before_sha256": "205f957df7a8307a43186c53db545b86b1b5e507e7cf782414e2e228f952fd1a",
+        "after_sha256": "205f957df7a8307a43186c53db545b86b1b5e507e7cf782414e2e228f952fd1a",
+        "matched_sha256": "205f957df7a8307a43186c53db545b86b1b5e507e7cf782414e2e228f952fd1a",
+        "byte_identical": true
+      }
+    ],
+    "n32_bulk_max_error_pct": 42.28051068441626,
+    "n32_profile_error_pct": 28.58919348098307,
+    "analyze_cli": "KPI JSON and table written in both paths. Both then stop at the same missing N=64 OSS primary file, oss_oss_primary.json. No figures were produced."
+  },
+  "current_scientific_acceptance": "not_evaluated",
+  "historical_evidence_state": "historical_incomplete",
+  "historical_missing_results": "The original research JSONs, KPI table and primary results remain unavailable in the base Git tree. This compatibility replay is independent of the historical study."
+}

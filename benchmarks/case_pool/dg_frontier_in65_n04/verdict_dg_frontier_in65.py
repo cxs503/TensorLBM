@@ -4,7 +4,7 @@
 Every campaign criterion is evaluated here from the JSON artefacts (no
 hand-copied numbers); the report quotes this file.  Honest FAILs stay FAILs.
 
-    PYTHONPATH=src python scripts/verdict_dg_frontier_in65.py \
+    PYTHONPATH=src python benchmarks/case_pool/dg_frontier_in65_n04/verdict_dg_frontier_in65.py \
         --data-dir artifacts/IN65_N04
 """
 
@@ -13,8 +13,9 @@ from __future__ import annotations
 import argparse
 import json
 import os
+from pathlib import Path
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = Path(__file__).resolve().parents[3]
 
 
 def _load(data_dir: str, case: str):
@@ -54,8 +55,8 @@ def main() -> None:
             "threshold": thr,
             "pass": bool(got >= thr),
             "note": "LeVeque cone is C0 (kink on the base circle): the initial data "
-                    "is in H^{3/2-eps}, so the L2 rate is capped at ~1.5 for every "
-                    "degree.  Measured value is compared with the cap below.",
+            "is in H^{3/2-eps}, so the L2 rate is capped at ~1.5 for every "
+            "degree.  Measured value is compared with the cap below.",
             "cap_check_1p5": bool(abs(got - 1.5) <= 0.35),
             "artifact": "cone.json",
         }
@@ -68,7 +69,7 @@ def main() -> None:
             "threshold": thr,
             "pass": bool(got >= thr),
             "note": "sigma=0.05 Gaussian (support inside r<0.5): the order the scheme "
-                    "delivers on smooth data through the same rotating operator.",
+            "delivers on smooth data through the same rotating operator.",
             "artifact": "smooth.json",
         }
     for p, thr in ((1, 1.8), (2, 2.7)):
@@ -78,9 +79,9 @@ def main() -> None:
             "threshold": thr,
             "pass": bool(got >= thr),
             "note": "sigma=0.1 Gaussian (IN70's companion): its support reaches "
-                    "r=0.55 > 0.5, outside the inscribed disk where the rotating "
-                    "velocity is smooth on the torus, so its error plateaus "
-                    "(the 'P2 floor' of IN70) -- kept as the documented artefact.",
+            "r=0.55 > 0.5, outside the inscribed disk where the rotating "
+            "velocity is smooth on the torus, so its error plateaus "
+            "(the 'P2 floor' of IN70) -- kept as the documented artefact.",
             "artifact": "gaussian.json",
         }
     criteria["rotating_hump_order_P2"] = {
@@ -97,19 +98,24 @@ def main() -> None:
         "measured_P2": _order(kink["kink"], 2),
         "smooth_P2": _order(kink["smooth"], 2),
         "pass": bool(
-            abs(_order(kink["kink"], 2) - 1.5) <= 0.45
-            and _order(kink["smooth"], 2) >= 2.7
+            abs(_order(kink["kink"], 2) - 1.5) <= 0.45 and _order(kink["smooth"], 2) >= 2.7
         ),
         "note": "1-D tent (kinked) vs Gaussian (smooth) through the same solver: "
-                "separates data regularity from scheme order.",
+        "separates data regularity from scheme order.",
         "artifact": "kink.json",
     }
 
     # 3) manufactured solution orders ----------------------------------------
-    dev_u = {f"P{p}": abs(_order(mms, p, "L2_u") - (p + 1)) for p in (1, 2, 3)
-             if f"P{p}" in mms["orders"]}
-    dev_q = {f"P{p}": abs(_order(mms, p, "L2_q") - (p + 1)) for p in (1, 2, 3)
-             if f"P{p}" in mms["orders"]}
+    dev_u = {
+        f"P{p}": abs(_order(mms, p, "L2_u") - (p + 1))
+        for p in (1, 2, 3)
+        if f"P{p}" in mms["orders"]
+    }
+    dev_q = {
+        f"P{p}": abs(_order(mms, p, "L2_q") - (p + 1))
+        for p in (1, 2, 3)
+        if f"P{p}" in mms["orders"]
+    }
     criteria["mms_order_vs_theory"] = {
         "theory": "p+1",
         "dev_u": dev_u,
@@ -132,15 +138,15 @@ def main() -> None:
         "pass": bool(max(r["shock_pos_err_pct"] for r in prod_rows) < 2.0),
         "coarse_grid_exception": {
             "config": "P2, n=100 (the TVB-minmod limiter is active over the whole "
-                      "domain at 100 cells, so the scheme is effectively first order)",
+            "domain at 100 cells, so the scheme is effectively first order)",
             "measured_pct": worst_hllc["shock_pos_err_pct"],
             "note": "recorded separately below as an honest FAIL of the strict "
-                    "'every single run < 2 %' reading of the gate",
+            "'every single run < 2 %' reading of the gate",
         },
         "locator": "pressure gradient (pressure is continuous across the contact); "
-                   "the density-gradient locator latches onto the contact",
+        "the density-gradient locator latches onto the contact",
         "bc": "outflow (transmissive): a periodic length-1 tube lets the wrap-around "
-              "Riemann problem destroy the plateau before t=0.2",
+        "Riemann problem destroy the plateau before t=0.2",
         "artifact": "sod.json",
     }
     criteria["sod_shock_position_2pct_all_runs"] = {
@@ -148,19 +154,23 @@ def main() -> None:
         "threshold_pct": 2.0,
         "pass": bool(worst_hllc["shock_pos_err_pct"] < 2.0),
         "note": "strict reading (every HLLC run must beat 2 %): fails on the single "
-                "P2 n=100 configuration; all other 5 HLLC runs are 0.28-1.82 %.",
+        "P2 n=100 configuration; all other 5 HLLC runs are 0.28-1.82 %.",
         "artifact": "sod.json",
     }
     rusanov_rows = [r for r in rows_sod if r["flux"] == "rusanov"]
     criteria["sod_flux_comparison"] = {
         "hllc_mean_contact_width_cells": float(
-            sum(r["contact_width_cells"] for r in hllc_rows) / len(hllc_rows)),
+            sum(r["contact_width_cells"] for r in hllc_rows) / len(hllc_rows)
+        ),
         "rusanov_mean_contact_width_cells": float(
-            sum(r["contact_width_cells"] for r in rusanov_rows) / len(rusanov_rows)),
+            sum(r["contact_width_cells"] for r in rusanov_rows) / len(rusanov_rows)
+        ),
         "hllc_mean_shock_strength_err_pct": float(
-            sum(r["shock_strength_err_pct"] for r in hllc_rows) / len(hllc_rows)),
+            sum(r["shock_strength_err_pct"] for r in hllc_rows) / len(hllc_rows)
+        ),
         "rusanov_mean_shock_strength_err_pct": float(
-            sum(r["shock_strength_err_pct"] for r in rusanov_rows) / len(rusanov_rows)),
+            sum(r["shock_strength_err_pct"] for r in rusanov_rows) / len(rusanov_rows)
+        ),
         "artifact": "sod.json",
     }
 
@@ -215,13 +225,21 @@ def main() -> None:
     modes_unl = [r for r in square["mode_rows"] if not r["limiter"]]
     criteria["dissipation_dispersion"] = {
         "P1_n256_limited_amplitude_ratio": next(
-            (r["amplitude_ratio"] for r in modes_lim if r["degree"] == 1 and r["n_cells"] == 256), None),
+            (r["amplitude_ratio"] for r in modes_lim if r["degree"] == 1 and r["n_cells"] == 256),
+            None,
+        ),
         "P1_n256_unlimited_amplitude_ratio": next(
-            (r["amplitude_ratio"] for r in modes_unl if r["degree"] == 1 and r["n_cells"] == 256), None),
+            (r["amplitude_ratio"] for r in modes_unl if r["degree"] == 1 and r["n_cells"] == 256),
+            None,
+        ),
         "P1_n256_limited_phase_err_rad": next(
-            (r["phase_err_rad"] for r in modes_lim if r["degree"] == 1 and r["n_cells"] == 256), None),
+            (r["phase_err_rad"] for r in modes_lim if r["degree"] == 1 and r["n_cells"] == 256),
+            None,
+        ),
         "P2_n256_limited_amplitude_ratio": next(
-            (r["amplitude_ratio"] for r in modes_lim if r["degree"] == 2 and r["n_cells"] == 256), None),
+            (r["amplitude_ratio"] for r in modes_lim if r["degree"] == 2 and r["n_cells"] == 256),
+            None,
+        ),
         "artifact": "square.json",
     }
 
@@ -240,9 +258,23 @@ def main() -> None:
     out = os.path.join(args.data_dir, "VERDICT.json")
     with open(out, "w") as fh:
         json.dump(verdict, fh, indent=1, default=float)
-    print(json.dumps({k: (c.get("pass"), {kk: vv for kk, vv in c.items() if kk in
-                                           ("measured", "threshold", "threshold_pct")})
-                      for k, c in criteria.items()}, indent=1, default=float))
+    print(
+        json.dumps(
+            {
+                k: (
+                    c.get("pass"),
+                    {
+                        kk: vv
+                        for kk, vv in c.items()
+                        if kk in ("measured", "threshold", "threshold_pct")
+                    },
+                )
+                for k, c in criteria.items()
+            },
+            indent=1,
+            default=float,
+        )
+    )
     print(f"\n{passed}/{len(judged)} criteria pass -> {out}")
     print("honest fails:", verdict["honest_fails"])
 

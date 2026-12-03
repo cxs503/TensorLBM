@@ -161,11 +161,11 @@ def _spectral_peak(signal: np.ndarray) -> float:
     return float(freqs[int(np.argmax(spec[1:]) + 1)])
 
 
+@torch.no_grad()
 def run_fixed_cylinder_bb(
     cfg: VIVConfig, *, n_steps: int = 20000, warmup: int = 10000
 ) -> dict:
     """Fixed-cylinder drag and Strouhal validation."""
-    torch.set_grad_enabled(False)
     solver = BBSolver(cfg)
     solver.set_body(cfg.y_center)
     drag, lift = [], []
@@ -209,9 +209,9 @@ class VIVBBResult:
     extra: dict = field(default_factory=dict)
 
 
+@torch.no_grad()
 def run_viv_bb(cfg: VIVConfig, *, verbose: bool = False) -> VIVBBResult:
     """Partitioned VIV with bounce-back fluid and momentum-exchange load."""
-    torch.set_grad_enabled(False)
     solver = BBSolver(cfg)
     mass, stiffness, damping = cfg.mass, cfg.stiffness, cfg.damping
     gamma, beta_n = 0.5, 0.25

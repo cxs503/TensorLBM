@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P315W1-N04 MHD ledger](migrations/mhd-p315w1-n04-placement-2026-12-02.json)
+places the launch and plot scripts with the benchmark, records reduced CPU
+path compatibility, and preserves the published report and its historical scope.
+
 The [packaged reference and user-demo ledger](migrations/packaged-reference-and-user-demo-2026-11-28.json) removes the package fallback dependency on a root script and places the documented GIF demonstration in examples. No reference values or solver algorithms changed.
 
 The [P482 report-helper ledger](migrations/p482-report-helper-handoff-2026-11-28.json) archives two historical report generators that referenced the frozen checkout. The stable report and original input checksums are preserved; report regeneration uses an ignored output path and no new scientific verdict is assigned.
@@ -94,7 +98,7 @@ The [concurrent XVAL evidence ledger](migrations/concurrent-xval-evidence-2026-1
 | `tmp/` | No tracked root | Reused paths are recorded by source revision. See the [m26816](migrations/m26816-root-retirement-2026-11-21.json) and [m26843](migrations/m26843-root-report-2026-11-21.json) ledgers for distinct versions of `tmp/report.json`. |
 | `tools/` | Keep | Maintain shared tooling and repository policy together. |
 | `work/` | `development/archived/mission_workspaces/m29173/work/` | The [work-root retirement ledger](migrations/m29173-work-root-retirement-2026-12-03.json) preserves the partial staging checkout and mission helpers. The packaging signature is checked for new nested copies, and the two loose m23011 reports are linked from their published review. A [follow-up ledger](migrations/work-m29448-followup-2026-12-03.json) covers the separate m29448 audit helpers. |
-| `xval/` | `benchmarks/` and `development/verification/` | Move by campaign. Link formal evidence from the canonical benchmark entry and preserve method, references and historical verdicts. The [preregistration ledger](migrations/xval-preregistrations-2026-11-22.json) records the first two preregistration-only directory retirements. |
+| `xval/` | `benchmarks/` and `development/verification/` | Move by campaign. Link formal evidence from the canonical benchmark entry and preserve method, references and historical verdicts. The [preregistration ledger](migrations/xval-preregistrations-2026-11-22.json) records the first two preregistration-only directory retirements. The [SCMP planar-interface archive ledger](migrations/scmp-planar-interface-archive-2026-12-02.json) records the six-file handoff and the reduced replay against the frozen checkout. |
 
 The [Ludwig placement ledger](migrations/ludwig-benchmark-placement-2026-11-23.json)
 moves the registered case into `benchmarks/cross_validation/` with the same
@@ -368,3 +372,9 @@ The [MCMP report evidence and T3 snapshot ledger](migrations/mcmp-report-evidenc
 The [machine-asserted XVAL gate migration ledger](migrations/xval-machine-assertion-gate-2026-12-03.json) places the live m29203 runner and its evidence under the owning benchmark. Its original report URL and command forward to the benchmark, and the old default output directory remains ignored.
 
 The [concurrent MCMP and adjoint formatting ledger](migrations/concurrent-mcmp-adjoint-format-2026-12-03.json) records the six files corrected after the latest main updates, with original hashes and equal Python ASTs. The proposed root retirement still removes only `work/`.
+
+The [IN65-N04 DG case handoff](migrations/dg-in65-n04-case-handoff-2026-12-02.json)
+places the runner, renderer, verdict generator and report builder with their
+benchmark. The stable report retains its historical results and links to the case.
+The ledger records a reduced CPU path-compatibility replay and the unavailable
+original cluster artifacts.

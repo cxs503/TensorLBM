@@ -1,0 +1,31 @@
+{
+  "scope": "IN65-N04 DG convection-diffusion and discontinuity verification. The published report records the original cluster campaign. The attached reduced-matrix CPU replay checks relocation compatibility. Full current scientific acceptance remains unevaluated.",
+  "criteria": {
+    "scope": "Rotating cone and smooth companion order, manufactured-solution convergence, Sod shock location and LBM cross-check, limiter TVD and conservative balance.",
+    "historical_evidence_gap": "The original cluster JSON and figures are absent from the current Git tree; the report retains its historical verdict.",
+    "compatibility": "The reduced before/after replay uses the existing evaluator and records its failing gates."
+  },
+  "source": [
+    "benchmarks/case_pool/dg_frontier_in65_n04/run_dg_frontier_in65.py",
+    "benchmarks/case_pool/dg_frontier_in65_n04/plot_dg_frontier_in65.py",
+    "benchmarks/case_pool/dg_frontier_in65_n04/verdict_dg_frontier_in65.py",
+    "benchmarks/case_pool/dg_frontier_in65_n04/report_dg_frontier_in65.py",
+    "src/tensorlbm/dg_verification/frontier.py",
+    "src/tensorlbm/dg_verification/hllc.py",
+    "tests/test_dg_frontier_in65.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/case_pool/dg_frontier_in65_n04/README.md",
+    "docs/IN65_N04_dg_frontier.md"
+  ],
+  "reference_files": [
+    "benchmarks/verified/sod_shock_tube/profiles_nx2000.npz"
+  ],
+  "results": [
+    "benchmarks/case_pool/dg_frontier_in65_n04/replay/comparison.json.gz"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/dg-in65-n04-case-handoff-2026-12-02.json"
+  ]
+}

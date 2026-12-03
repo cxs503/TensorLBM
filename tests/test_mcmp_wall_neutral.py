@@ -57,7 +57,11 @@ from tensorlbm.multiphase import (  # noqa: E402
 )
 from tensorlbm.solver import stream  # noqa: E402
 
-torch.set_grad_enabled(False)
+
+@pytest.fixture(autouse=True)
+def _no_grad():
+    with torch.no_grad():
+        yield
 
 
 def _channel(ny=25, nx=4):

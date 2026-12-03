@@ -92,10 +92,6 @@
     "benchmarks/cross_validation/compressed_fluid_node_table/run_xval.py": {
       "matches": 1,
       "matching_lines_sha256": "2da357fcbf4c667d8a8dcf2e04fea48af0d7320d15a516c9e39368f4f0dc2fce"
-    },
-    "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/tl_arm.py": {
-      "matches": 1,
-      "matching_lines_sha256": "683d874325c3145d822f8cdadabb1573c4ab23d6caf9d16f71b9f55fdb51f369"
     }
   },
   "canonical_root": "src",

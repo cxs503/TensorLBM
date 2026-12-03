@@ -924,15 +924,29 @@ class BenchmarkRegistryTests(unittest.TestCase):
             for row in self.xval_revision_receipt()["archive_entries"]
             if row["prior_ledger"] == "remaining-xval-rounds-index-2026-11-28.json"
         }
+        transfer = json.loads(
+            (
+                ROOT / "docs/architecture/migrations/scmp-planar-interface-archive-2026-12-02.json"
+            ).read_text()
+        )
+        moved = {entry["old_path"]: entry for entry in transfer["entries"]}
+        self.assertFalse(replacements.keys() & moved.keys())
         for original in ledger["entries"]:
             self.assertEqual(original["old_path"], original["new_path"])
             self.assertTrue(original["byte_identical"])
             path = self.frozen_xval_path(
                 original, records["xval:nebb_steady_followup_rounds"], replacements
             )
+            expected_sha = original["original_sha256"]
+            if path in moved:
+                entry = moved[path]
+                self.assertEqual(entry["original_sha256"], expected_sha)
+                self.assertEqual(entry["original_git_blob"], original["original_git_blob"])
+                path = entry["new_path"]
+                expected_sha = entry["candidate_sha256"]
             self.assertEqual(
                 hashlib.sha256((ROOT / path).read_bytes()).hexdigest(),
-                original["original_sha256"],
+                expected_sha,
                 path,
             )
         self.assertFalse(replacements)
@@ -1385,9 +1399,31 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 self.assertEqual(
                     {link["case_id"] for link in assets[path]["case_links"]}, {case_id}, path
                 )
+        transfer_path = (
+            ROOT / "docs/architecture/migrations/scmp-planar-interface-archive-2026-12-02.json"
+        )
+        transfer = json.loads(transfer_path.read_text())
+        moved = {row["old_path"]: row for row in transfer["entries"]}
+        scmp = records[transfer["case_id"]]["variants"][0]
+        related = {
+            path for field in ("source", "config", "reference_files") for path in scmp[field]
+        }
+        for entry in transfer["entries"]:
+            self.assertFalse((ROOT / entry["old_path"]).exists())
+            self.assertIn(entry["new_path"], related)
+            data = (ROOT / entry["new_path"]).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), entry["candidate_sha256"])
         for path in ledger["new_associated_xval_paths"]:
-            self.assertTrue(assets[path]["case_links"], path)
+            if path in moved:
+                self.assertIn(moved[path]["new_path"], related)
+            else:
+                self.assertTrue(assets[path]["case_links"], path)
         for row in ledger["unchanged_assets"]:
+            if row["path"] in moved:
+                entry = moved[row["path"]]
+                self.assertEqual(entry["original_sha256"], row["original_sha256"])
+                self.assertEqual(entry["original_size_bytes"], row["size_bytes"])
+                continue
             data = (ROOT / row["path"]).read_bytes()
             self.assertEqual(hashlib.sha256(data).hexdigest(), row["original_sha256"], row["path"])
             self.assertEqual(len(data), row["size_bytes"], row["path"])

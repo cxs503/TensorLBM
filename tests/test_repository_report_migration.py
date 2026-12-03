@@ -3240,14 +3240,26 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         self.assertEqual(len(manifest), 6)
         for old in manifest:
             self.assertFalse(subprocess.check_output(["git", "ls-files", "--", old], cwd=REPO))
+        followup_path = LEDGER_PATH.parent / "mhd-p315w1-n04-placement-2026-12-02.json"
+        followup = json.loads(followup_path.read_text())["report_builder_followup"]
+        self.assertEqual(followup["path"], "development/audit/m10860/build_p315w1_n04_report.py")
         for row in ledger["entries"] + ledger["consumer_edits"]:
             destination = REPO / row["new_path"]
-            self.assert_fingerprint(destination, row["current_sha256"], row["current_size_bytes"])
+            original = destination.read_bytes()
+            if row["new_path"] == followup["path"]:
+                self.assert_fingerprint(destination, followup["current_sha256"],
+                                        followup["current_size_bytes"])
+                self.assertEqual(followup["previous_sha256"], row["current_sha256"])
+                self.assertEqual(followup["previous_size_bytes"], row["current_size_bytes"])
+                for change in followup["reverse_edits"]:
+                    self.assertEqual(original.count(change["new"].encode()), change["count"])
+                    original = original.replace(change["new"].encode(), change["old"].encode())
+            self.assertEqual(hashlib.sha256(original).hexdigest(), row["current_sha256"])
+            self.assertEqual(len(original), row["current_size_bytes"])
             mode, blob = subprocess.check_output(
                 ["git", "ls-files", "-s", "--", row["new_path"]], cwd=REPO, text=True,
             ).split()[:2]
             self.assertEqual(mode, row["git_mode"])
-            original = destination.read_bytes()
             if row["byte_identical"]:
                 self.assertEqual(blob, row["original_git_blob"])
             else:

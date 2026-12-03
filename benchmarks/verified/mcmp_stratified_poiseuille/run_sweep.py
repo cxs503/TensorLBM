@@ -50,7 +50,6 @@ from benchmarks.verified.mcmp_stratified_poiseuille.analytic import (  # noqa: E
     layered_poiseuille,
 )
 
-torch.set_grad_enabled(False)
 
 
 def _init_fields(ny, nx, half, rho_heavy, rho_light, width, single_phase):
@@ -81,6 +80,7 @@ def _interface_crossing(alpha_profile) -> float:
     return float("nan")
 
 
+@torch.no_grad()
 def run_case(
     ny: int = 25,
     nx: int = 4,

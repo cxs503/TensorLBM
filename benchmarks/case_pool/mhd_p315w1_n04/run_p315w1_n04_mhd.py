@@ -23,9 +23,9 @@ Criteria (fixed before any run, taken from the node specification)
 
 Usage::
 
-    python scripts/run_p315w1_n04_mhd.py                # full campaign
-    python scripts/run_p315w1_n04_mhd.py --quick        # tiny grids (smoke test)
-    python scripts/run_p315w1_n04_mhd.py --with-tests   # also collect pytest counts
+    python benchmarks/case_pool/mhd_p315w1_n04/run_p315w1_n04_mhd.py                # full campaign
+    python benchmarks/case_pool/mhd_p315w1_n04/run_p315w1_n04_mhd.py --quick        # tiny grids (smoke test)
+    python benchmarks/case_pool/mhd_p315w1_n04/run_p315w1_n04_mhd.py --with-tests   # also collect pytest counts
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.mhd.damping import (  # noqa: E402
@@ -164,6 +164,7 @@ def hartmann_ladder(ny_list: tuple[int, ...], ha_list: tuple[float, ...]) -> dic
             seed[ny] = list(res.u_profile)
             y = res.y_hat
             u_an = hartmann_normalised_profile(y, ha) * U_MEAN
+
             def _pw(fraction: float) -> float:
                 mask = np.abs(u_an) >= fraction * abs(res.u_mean_analytic)
                 return float(
@@ -254,8 +255,7 @@ def shercliff_ladder(ny_list: tuple[int, ...], ha_list: tuple[float, ...]) -> di
                 "lorentz_mean_relative": run["lorentz_mean_relative"],
                 "u_centre_lbm": centre_value(run["u_profile"]),
                 "u_centre_analytic": u_center_an,
-                "rel_centre": abs(centre_value(run["u_profile"]) - u_center_an)
-                / abs(u_center_an),
+                "rel_centre": abs(centre_value(run["u_profile"]) - u_center_an) / abs(u_center_an),
                 "wall_clock_s": round(time.time() - t0, 1),
                 "y_hat": [float(v) for v in y],
                 "u_lbm": [float(v) for v in run["u_profile"]],
@@ -567,13 +567,11 @@ def combine(out: Path, ny_list: tuple[int, ...], with_tests: bool = False) -> in
     shard_files = sorted(out.glob("_shard_*.json"))
     if not shard_files:
         raise SystemExit(f"no shard files in {out}")
-    shards = {p.name[len("_shard_"):-len(".json")]: json.loads(p.read_text()) for p in shard_files}
-    hart = _merge_branch(
-        [v for k, v in shards.items() if k.startswith("hartmann_")], "ha_list"
-    )
-    sher = _merge_branch(
-        [v for k, v in shards.items() if k.startswith("shercliff_")], "ha_list"
-    )
+    shards = {
+        p.name[len("_shard_") : -len(".json")]: json.loads(p.read_text()) for p in shard_files
+    }
+    hart = _merge_branch([v for k, v in shards.items() if k.startswith("hartmann_")], "ha_list")
+    sher = _merge_branch([v for k, v in shards.items() if k.startswith("shercliff_")], "ha_list")
     pois_runs: dict = {}
     for key, value in shards.items():
         if key == "poiseuille":
@@ -605,7 +603,11 @@ def combine(out: Path, ny_list: tuple[int, ...], with_tests: bool = False) -> in
     }
     artefacts = []
     for path in sorted(out.glob("*.json")):
-        if path.name in ("acceptance.json", "environment.json", "report_payload.json") or path.name.startswith("_shard_"):
+        if path.name in (
+            "acceptance.json",
+            "environment.json",
+            "report_payload.json",
+        ) or path.name.startswith("_shard_"):
             continue
         artefacts.append(
             {"path": str(path.resolve().relative_to(ROOT.resolve())), "sha256": sha256(path)}
@@ -654,8 +656,13 @@ def combine(out: Path, ny_list: tuple[int, ...], with_tests: bool = False) -> in
         },
     )
     dump_json(out / "acceptance.json", payload)
-    print(json.dumps({k: (v.get("value"), v.get("passed")) for k, v in crit.items()},
-                     ensure_ascii=False, indent=2))
+    print(
+        json.dumps(
+            {k: (v.get("value"), v.get("passed")) for k, v in crit.items()},
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
     print(f"all_passed={payload['all_passed']}")
     return 0 if payload["all_passed"] else 1
 
@@ -689,14 +696,15 @@ def main(argv: list[str] | None = None) -> int:
 
     out = Path(args.outdir)
     if args.combine:
-        return combine(out, ny_list=QUICK_NY if args.quick else NY_LIST,
-                       with_tests=args.with_tests)
+        return combine(out, ny_list=QUICK_NY if args.quick else NY_LIST, with_tests=args.with_tests)
     if args.shard:
         return run_shard(out, args.shard, QUICK_NY if args.quick else NY_LIST)
     if args.augment:
         path = out / "damping.json"
         data = json.loads(path.read_text())
-        data["refinement"] = damping_refinement(float(data["ha_values"][1]), (16, 32, 64, 128), data["nu"])
+        data["refinement"] = damping_refinement(
+            float(data["ha_values"][1]), (16, 32, 64, 128), data["nu"]
+        )
         dump_json(path, data)
         ref = data["refinement"]
         print("damping refinement errors:", ref["rel_rate_errors"], "orders:", ref["orders"])
@@ -762,8 +770,11 @@ def main(argv: list[str] | None = None) -> int:
         "node": NODE,
         "repo": "TensorLBM",
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "grid_plan": {"ny_list": list(ny_list), "ha_list": list(HA_LIST),
-                      "shercliff_ha": list(SHERCLIFF_HA)},
+        "grid_plan": {
+            "ny_list": list(ny_list),
+            "ha_list": list(HA_LIST),
+            "shercliff_ha": list(SHERCLIFF_HA),
+        },
         "conventions": {
             "nu": NU,
             "u_mean": U_MEAN,
@@ -799,8 +810,13 @@ def main(argv: list[str] | None = None) -> int:
         },
     )
     dump_json(out / "acceptance.json", payload)
-    print(json.dumps({k: (v.get("value"), v.get("passed")) for k, v in crit.items()},
-                     ensure_ascii=False, indent=2))
+    print(
+        json.dumps(
+            {k: (v.get("value"), v.get("passed")) for k, v in crit.items()},
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
     print(f"all_passed={payload['all_passed']} wall={payload['wall_clock_s']}s")
     return 0 if payload["all_passed"] else 1
 
