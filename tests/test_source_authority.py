@@ -138,8 +138,33 @@ class SourceAuthorityTests(unittest.TestCase):
         ]
         self.assertEqual(functions, ["__getattr__", "__dir__"])
         self.assertIn("sys.modules[__name__] = _canonical", shim.read_text())
+        scope_path = (
+            ROOT / "docs/architecture/migrations/round1-two-phase-grad-scope-2026-12-02.json"
+        )
+        grad_scope = json.loads(scope_path.read_text())
+        self.assertEqual(grad_scope["previous_ledger"], ledger_path.relative_to(ROOT).as_posix())
+        self.assertEqual(
+            grad_scope["path"], "src/tensorlbm/verification/two_phase_only_evolving.py"
+        )
+        [scoped_row] = [
+            row for row in ledger["consumer_edits"] if row["new_path"] == grad_scope["path"]
+        ]
+        self.assertEqual(grad_scope["previous_sha256"], scoped_row["current_sha256"])
+        self.assertEqual(grad_scope["previous_size_bytes"], scoped_row["current_size_bytes"])
         for row in ledger["consumer_edits"]:
             original = (ROOT / row["new_path"]).read_bytes()
+            if row["new_path"] == grad_scope["path"]:
+                self.assertEqual(hashlib.sha256(original).hexdigest(), grad_scope["current_sha256"])
+                self.assertEqual(len(original), grad_scope["current_size_bytes"])
+                for change in reversed(grad_scope["changes"]):
+                    after = change["after"].encode()
+                    self.assertEqual(original.count(after), 1)
+                    original = original.replace(after, change["before"].encode())
+                self.assertEqual(len(original), grad_scope["previous_size_bytes"])
+                self.assertEqual(
+                    hashlib.sha1(f"blob {len(original)}\0".encode() + original).hexdigest(),
+                    grad_scope["previous_git_blob"],
+                )
             self.assertEqual(hashlib.sha256(original).hexdigest(), row["current_sha256"])
             for edit in reversed(row["path_only_edits"]):
                 self.assertEqual(original.count(edit["new"].encode()), edit["count"])

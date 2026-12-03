@@ -376,10 +376,10 @@ def test_ibm_probe_smoke():
 
     from tensorlbm.fsi_viv_ibm import VIVConfig, _tensors, lagrangian_markers, lbm_step_ibm
 
-    torch.set_grad_enabled(False)
-    cfg = VIVConfig(diameter=8, length_x=8.0, height_y=8.0, n_steps=5, warmup=1)
-    f, c, w, ops = _tensors(cfg)
-    markers = lagrangian_markers(cfg.x_center, cfg.y_center, 0.5 * cfg.diameter)
-    for _ in range(3):
-        f, fx, fy = lbm_step_ibm(f, cfg, markers, (0.0, 0.0), ops, c, w)
-    assert torch.isfinite(f).all()
+    with torch.no_grad():
+        cfg = VIVConfig(diameter=8, length_x=8.0, height_y=8.0, n_steps=5, warmup=1)
+        f, c, w, ops = _tensors(cfg)
+        markers = lagrangian_markers(cfg.x_center, cfg.y_center, 0.5 * cfg.diameter)
+        for _ in range(3):
+            f, fx, fy = lbm_step_ibm(f, cfg, markers, (0.0, 0.0), ops, c, w)
+        assert torch.isfinite(f).all()

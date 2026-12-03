@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P315W1-N04 MHD ledger](migrations/mhd-p315w1-n04-placement-2026-12-02.json)
+places the launch and plot scripts with the benchmark, records reduced CPU
+path compatibility, and preserves the published report and its historical scope.
+
 The [packaged reference and user-demo ledger](migrations/packaged-reference-and-user-demo-2026-11-28.json) removes the package fallback dependency on a root script and places the documented GIF demonstration in examples. No reference values or solver algorithms changed.
 
 The [P482 report-helper ledger](migrations/p482-report-helper-handoff-2026-11-28.json) archives two historical report generators that referenced the frozen checkout. The stable report and original input checksums are preserved; report regeneration uses an ignored output path and no new scientific verdict is assigned.
@@ -37,6 +41,12 @@ claim. Use a versioned external location for heavy output, with retrieval and
 integrity verified before retiring a tracked copy.
 
 The [standalone evidence ledger](migrations/standalone-benchmark-evidence-index-2026-11-28.json) indexes three previously unregistered historical campaigns and the earlier rounds of the existing Taylor–Green case-pool entry. It retains the original result paths and fingerprints, including failed gates and rejected audits; no directory is retired or new scientific acceptance asserted.
+
+The [concurrent Rayleigh–Taylor and Poiseuille migration ledger](migrations/concurrent-rayleigh-taylor-poiseuille-evidence-2026-12-03.json) records the archived source backup and audit verdict, plus both standalone Rayleigh–Taylor result generations and their published paths.
+
+The [concurrent SCMP, MCMP and fused-gate ledger](migrations/concurrent-scmp-mcmp-and-fused-evidence-2026-12-03.json) archives the files reintroduced under a retired XVAL directory, preserves the distinct MCMP summary schemas, and assigns the loose fused-gate audit to its case.
+
+The [m29468 contact-angle follow-up ledger](migrations/contact-angle-m29468-r6-followup-2026-12-03.json) re-retires the reintroduced XVAL directory, links the distinct Round 6 delivery, and retains its failed aggregate criteria.
 
 The [thermal loose-evidence ledger](migrations/thermal-evidence-loose-file-retirement-2026-11-29.json) places all eight loose verified-directory JSON records into two case-owned evidence groups, preserving their individual original source revisions and byte-identical results. Current scientific acceptance is not evaluated.
 
@@ -89,7 +99,8 @@ The [Allen–Cahn pressure-evolution placement ledger](migrations/allen-cahn-pre
 | `tests/` | Keep | Preserve test collection and the semantics of fixtures and rules. |
 | `tmp/` | No tracked root | Reused paths are recorded by source revision. See the [m26816](migrations/m26816-root-retirement-2026-11-21.json) and [m26843](migrations/m26843-root-report-2026-11-21.json) ledgers for distinct versions of `tmp/report.json`. |
 | `tools/` | Keep | Maintain shared tooling and repository policy together. |
-| `xval/` | `benchmarks/` and `development/verification/` | Move by campaign. Link formal evidence from the canonical benchmark entry and preserve method, references and historical verdicts. The [preregistration ledger](migrations/xval-preregistrations-2026-11-22.json) records the first two preregistration-only directory retirements. |
+| `work/` | `development/archived/mission_workspaces/m29173/work/` | The [work-root retirement ledger](migrations/m29173-work-root-retirement-2026-12-03.json) preserves the partial staging checkout and mission helpers. The packaging signature is checked for new nested copies, and the two loose m23011 reports are linked from their published review. A [follow-up ledger](migrations/work-m29448-followup-2026-12-03.json) covers the separate m29448 audit helpers. |
+| `xval/` | `benchmarks/` and `development/verification/` | Move by campaign. Link formal evidence from the canonical benchmark entry and preserve method, references and historical verdicts. The [preregistration ledger](migrations/xval-preregistrations-2026-11-22.json) records the first two preregistration-only directory retirements. The [SCMP planar-interface archive ledger](migrations/scmp-planar-interface-archive-2026-12-02.json) records the six-file handoff and the reduced replay against the frozen checkout. |
 
 The [Ludwig placement ledger](migrations/ludwig-benchmark-placement-2026-11-23.json)
 moves the registered case into `benchmarks/cross_validation/` with the same
@@ -187,6 +198,8 @@ The [oracle and Norberg audit ledger](migrations/oracle-and-square-cylinder-audi
 The [m28104 concurrent DFG correction ledger](migrations/m28104-dfg-concurrent-path-corrections-2026-11-28.json) archives the new internal mission directory, extends the existing pending case evidence, and records the exact reversible path-only changes introduced by #3086 without replacing the prior provenance.
 
 The [DFG and Cartesian MPI audit ledger](migrations/dfg-and-cartesian-mpi-audits-2026-11-27.json) preserves two mission archives, the original DFG evidence and figures, and records historical-input reanalysis parity without scientific promotion.
+
+The [m29206 Poiseuille audit ledger](migrations/phasefield-poiseuille-m29206-probes-2026-12-03.json) locates both independent Round 2 probes under development, links their retained cluster receipts from the benchmark, and records the missing original mission payload.
 
 The [historical publication script handoff ledger](migrations/historical-publication-script-handoff-2026-11-28.json) archives one-off report helpers, preserves stable report URLs, and records local build compatibility and original input gaps without publishing externally.
 
@@ -357,3 +370,19 @@ the published report, seven original gate evidence files and the case ID. The re
 round-one layered Poiseuille archive retains its existing paths.
 
 The [MCMP report evidence and T3 snapshot ledger](migrations/mcmp-report-evidence-and-t3-snapshot-2026-12-02.json) records the offline reconstruction of four report figures, the preserved Round 3 audit section, and the coverage snapshot version refresh.
+
+The [machine-asserted XVAL gate migration ledger](migrations/xval-machine-assertion-gate-2026-12-03.json) places the live m29203 runner and its evidence under the owning benchmark. Its original report URL and command forward to the benchmark, and the old default output directory remains ignored.
+
+The [concurrent MCMP and adjoint formatting ledger](migrations/concurrent-mcmp-adjoint-format-2026-12-03.json) records the six files corrected after the latest main updates, with original hashes and equal Python ASTs. The proposed root retirement still removes only `work/`.
+
+The [IN65-N04 DG case handoff](migrations/dg-in65-n04-case-handoff-2026-12-02.json)
+places the runner, renderer, verdict generator and report builder with their
+benchmark. The stable report retains its historical results and links to the case.
+The ledger records a reduced CPU path-compatibility replay and the unavailable
+original cluster artifacts.
+
+The [adjoint audit root handoff](migrations/adjoint-audit-m29634-root-handoff-2026-12-03.json) preserves the original #3220 audit under development, with links from the two historical adjoint cases. The physical evidence and scope of the audit are unchanged.
+
+The [m29601 work-root follow-up](migrations/work-m29601-root-handoff-2026-12-03.json) moves the report builder and historical publisher out of the reintroduced work directory. The original report URL stays accessible and the ledger records the unavailable run data.
+
+The [m29607 work-root follow-up](migrations/work-m29607-root-handoff-2026-12-03.json) archives the publisher and SQL verdict from #3225 alongside their audit, records their source checksums and keeps the published report at its existing URL.

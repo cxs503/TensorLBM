@@ -134,13 +134,13 @@ def convergence_order(e1: float, e2: float, n1: int, n2: int) -> float:
     return math.log(e1 / e2) / math.log(n2 / n1)  # e1 = coarse, e2 = fine
 
 
+@torch.no_grad()
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true", help="coarse ladder, for CI smoke")
     ap.add_argument("--out", default=str(OUT_DIR / "result.json"))
     args = ap.parse_args()
 
-    torch.set_grad_enabled(False)
     scale = 0.25 if args.quick else 1.0
     ladder = [(32, 120), (48, 270), (64, 480)]
     if args.quick:

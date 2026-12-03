@@ -771,7 +771,7 @@
  ],
  "counts": {
   "advertised_pending": 64,
-  "advertised_verified": 91,
+  "advertised_verified": 93,
   "pending_dirs": 64,
   "pending_index_rows": 36,
   "pending_machine_fail": 19,
@@ -779,8 +779,8 @@
   "pending_machine_unknown": 44,
   "pending_with_readme": 51,
   "pending_with_result_json": 31,
-  "status_md_verified_rows": 36,
-  "verified_dirs": 91
+  "status_md_verified_rows": 38,
+  "verified_dirs": 93
  },
  "index_rows": [
   {
@@ -1040,6 +1040,8 @@
  "tool": "benchmarks/status_ledger.py",
  "verified": [
   "acoustics",
+  "adjoint_shape_opt_driver",
+  "adjoint_verdict_fixed_point",
   "aircraft_icing_naca0012_rime",
   "brinkman_channel",
   "cavity",

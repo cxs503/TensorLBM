@@ -1,5 +1,5 @@
 {
-  "baseline": "/root/tp-agent/work/m29177/tests/reference/cavity_re100_nx33_u0.1_s300.npz",
+  "baseline": "/root/tp-agent/work/m29402/tests/reference/cavity_re100_nx33_u0.1_s300.npz",
   "baseline_sha256": "756984b10ddd1c6651807c830601f74533110dabe2fd1fd589a1b9951893c578",
   "benchmark_table": [
     {
@@ -1585,7 +1585,7 @@
     "n_steps": 300,
     "nx": 33,
     "output_interval": 300,
-    "output_root": "/root/tp-agent/work/m29177/xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/artifacts/run",
+    "output_root": "/root/tp-agent/work/m29402/xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/artifacts/run",
     "overwrite": true,
     "re": 100.0,
     "run_name": null,
@@ -1593,6 +1593,6 @@
     "u_lid": 0.1,
     "use_compile": false
   },
-  "run_dir": "/root/tp-agent/work/m29177/xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/artifacts/run/lid_driven_cavity/nx33_re100_uin0.100_steps300",
+  "run_dir": "/root/tp-agent/work/m29402/xval/XVAL-LBM-PYTEST-BASELINE-REFERENCE/artifacts/run/lid_driven_cavity/nx33_re100_uin0.100_steps300",
   "verdict": "PASS"
 }

@@ -1,6 +1,6 @@
 # Benchmark status (generated 2026-10-05, after the 22-agent marine sweep)
 
-verified: **91** | pending: **64**  (counts machine-refreshed by `benchmarks/status_ledger.py --write`)
+verified: **93** | pending: **64**  (counts machine-refreshed by `benchmarks/status_ledger.py --write`)
 
 These are **directory inventory counts**, not counts of scientifically validated LBM capabilities.
 See [the validation matrix](validation_matrix/STATUS_MATRIX.md) for numeric verdicts and separately admitted LBM benchmark passes. Synthetic, reference-only and correlation-only results cannot supply those passes.
@@ -19,6 +19,8 @@ are re-audited from their cited sources by `validation_matrix/reference_audit.py
 | case | note |
 |---|---|
 | `acoustics` | analytic / standard case |
+| `adjoint_shape_opt_driver` | Historical single-step lift optimisation integration evidence from #3217. [Case and recorded gates](verified/adjoint_shape_opt_driver/README.md). [Board audit m29634](../development/audit/m29634/verdict_m29634.md). Current scientific rerun pending. |
+| `adjoint_verdict_fixed_point` | Historical LoongArch quick Q case from #3217. [Case and recorded gates](verified/adjoint_verdict_fixed_point/README.md). [Board audit m29634](../development/audit/m29634/verdict_m29634.md). Current scientific rerun pending. |
 | `aircraft_icing_naca0012_rime` | NACA 0012 IRT rime: internal-consistency family all PASS (G1 closure 0.0, G7 bitwise 15/15, G9 LWC linearity 1.66%, G10 Richardson |err| <= 0.86%); no external anchor |
 | `cavity` | analytic / standard case |
 | `cavity_3d_full` | analytic / standard case |
@@ -105,13 +107,15 @@ are re-audited from their cited sources by `validation_matrix/reference_audit.py
 <!-- STATUS_LEDGER:BEGIN -->
 ### verified 机器台账（自动生成，勿手改）
 
-verified 目录 **91** · STATUS.md 人工表已写 note 的 **36** · advertised header verified=91 pending=64
+verified 目录 **93** · STATUS.md 人工表已写 note 的 **38** · advertised header verified=93 pending=64
 
 人工表未覆盖 **55** 个目录（notes 待补；下表由目录扫描生成，覆盖=该目录是否已出现在上方人工表）：
 
 | verified case | in human table |
 |---|---|
 | `acoustics` | yes |
+| `adjoint_shape_opt_driver` | yes |
+| `adjoint_verdict_fixed_point` | yes |
 | `aircraft_icing_naca0012_rime` | yes |
 | `brinkman_channel` | **no** |
 | `cavity` | yes |

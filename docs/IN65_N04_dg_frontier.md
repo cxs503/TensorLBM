@@ -31,7 +31,7 @@ DG（间断 Galerkin）是 TensorLBM 里唯一能同时给出高阶精度与严�
 * `hllc.py`：Toro HLLC 通量（三相波 $S_L<S_M<S_R$，恢复**接触间断**；波速估计用 PVRS 与双稀疏波估计取小者，Sod 跳跃上 $p^*=0.307$ 对精确 0.3031）；等温闭合 $p=c_s^2\rho$ 同实现（与 D2Q9 晶格一致）；`zhang_shu_limit`：Zhang–Shu 正性保持缩放限制器（$U\leftarrow\bar U+\theta(U-\bar U)$，$p(\theta)$ 对 $\theta$ 是凹二次型 ⇒ 二分法找最大可行 $\theta$；单元均值精确不变 ⇒ 严格守恒）。
 * `frontier.py`：`EulerDG1D_HLLC`（**纯空间算子**，限制器只在阶段末施加；通量 hllc/rusanov 可切；边界 periodic/outflow）、`ScalarDG1D`、七个基准与量化指标。
 
-**流程**：① 参数化基准 → ② `scripts/run_dg_frontier_in65.py --case all` 产出 JSON（集群 n315/n330 loong64 9 分片，日志与 JSON 均落工件） → ③ `scripts/plot_dg_frontier_in65.py` 出图（场量重算，不抄数） → ④ `scripts/verdict_dg_frontier_in65.py` 依判据自动裁 PASS/FAIL → ⑤ `scripts/report_dg_frontier_in65.py` 程序化注入本报告。
+**流程**：① 参数化基准 → ② `benchmarks/case_pool/dg_frontier_in65_n04/run_dg_frontier_in65.py --case all` 产出 JSON（集群 n315/n330 loong64 9 分片，日志与 JSON 均落工件） → ③ `benchmarks/case_pool/dg_frontier_in65_n04/plot_dg_frontier_in65.py` 出图（场量重算，不抄数） → ④ `benchmarks/case_pool/dg_frontier_in65_n04/verdict_dg_frontier_in65.py` 依判据自动裁 PASS/FAIL → ⑤ `benchmarks/case_pool/dg_frontier_in65_n04/report_dg_frontier_in65.py` 程序化注入本报告。
 
 
 ## 3. 计算结果（数字表，程序化注入）
@@ -271,12 +271,15 @@ TVB 阈值放宽（$M=50$，光滑区不再被限成一层）对照：
 
 
 ## 复现
+
+[算例索引与本次目录迁移核验](../benchmarks/case_pool/dg_frontier_in65_n04/README.md)。
+
 ```bash
 PYTHONPATH=src python -m pytest tests/test_dg_frontier_in65.py -q     # 19 项，~25 s
-PYTHONPATH=src python scripts/run_dg_frontier_in65.py --case all      # 全套基准 -> artifacts/
-PYTHONPATH=src python scripts/plot_dg_frontier_in65.py                # 图 -> artifacts/IN65_N04/figures
-PYTHONPATH=src python scripts/verdict_dg_frontier_in65.py             # -> VERDICT.json
-PYTHONPATH=src python scripts/report_dg_frontier_in65.py --out /tmp/report.json
+PYTHONPATH=src python benchmarks/case_pool/dg_frontier_in65_n04/run_dg_frontier_in65.py --case all      # 全套基准 -> artifacts/
+PYTHONPATH=src python benchmarks/case_pool/dg_frontier_in65_n04/plot_dg_frontier_in65.py                # 图 -> artifacts/IN65_N04/figures
+PYTHONPATH=src python benchmarks/case_pool/dg_frontier_in65_n04/verdict_dg_frontier_in65.py             # -> VERDICT.json
+PYTHONPATH=src python benchmarks/case_pool/dg_frontier_in65_n04/report_dg_frontier_in65.py --out /tmp/report.json
 ```
 
 

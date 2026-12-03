@@ -36,6 +36,9 @@ class XValResult:
         SHA-256 hash of the final distribution (for bitwise repro check).
     benchmark : dict or None
         Benchmark timing data (if benchmarking was enabled).
+    arrays : dict
+        Named arrays returned by ``run_fn`` (e.g. velocity profiles),
+        retained for figures and post-hoc inspection.
     """
 
     case_name: str
@@ -45,6 +48,7 @@ class XValResult:
     details: Dict[str, Any] = dataclasses.field(default_factory=dict)
     state_hash: Optional[str] = None
     benchmark: Optional[Dict[str, float]] = None
+    arrays: Dict[str, Any] = dataclasses.field(default_factory=dict)
 
     def summary_line(self) -> str:
         status = "PASS" if self.passed else "FAIL"
@@ -207,6 +211,7 @@ class XValRegistry:
             details=details,
             state_hash=state_hash,
             benchmark=result.get("benchmark"),
+            arrays=result.get("arrays", {}),
         )
 
     def run_all(self, compute_hash: bool = True) -> List[XValResult]:

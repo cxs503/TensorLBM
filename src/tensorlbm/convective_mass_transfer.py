@@ -128,7 +128,6 @@ _W5 = tuple(float(v) for v in W_D2Q5)  # (2/6, 1/6, 1/6, 1/6, 1/6)
 #: Leveque similarity constant ``1 / (9^{1/3} Gamma(4/3)) = 0.5383592...``
 LEVEQUE_CONST = 1.0 / (9.0 ** (1.0 / 3.0) * math.gamma(4.0 / 3.0))
 
-torch.set_grad_enabled(False)
 
 
 # ---------------------------------------------------------------------------
@@ -447,6 +446,7 @@ def _apply_plate_bcs(
     return g
 
 
+@torch.no_grad()
 def solve_frozen_field_ad(
     ux: torch.Tensor,
     uy: torch.Tensor,
@@ -654,6 +654,7 @@ def _momentum_step(
     return f, ux, uy, fx, fy
 
 
+@torch.no_grad()
 def solve_channel_plate_momentum(
     nx: int,
     ny: int,
@@ -769,6 +770,7 @@ def solve_channel_plate_momentum(
     }
 
 
+@torch.no_grad()
 def run_cylinder_mass_transfer(
     nx: int,
     ny: int,
@@ -907,6 +909,7 @@ def _strouhal_from_series(series: Sequence[float], u_in: float, diameter: float)
 # ---------------------------------------------------------------------------
 
 
+@torch.no_grad()
 def effective_diffusivity(
     diffusivity: float,
     u: float = 0.0,

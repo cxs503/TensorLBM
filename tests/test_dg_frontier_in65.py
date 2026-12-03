@@ -17,7 +17,7 @@ not state, in the order of the module documentation:
   are finite and quantified.
 
 Sizes are deliberately small: the fidelity runs live in
-``scripts/run_dg_frontier_in65.py`` (artefacts in ``artifacts/IN65_N04``), the
+``benchmarks/case_pool/dg_frontier_in65_n04/run_dg_frontier_in65.py`` (artefacts in ``artifacts/IN65_N04``), the
 tests only guard the mechanisms (whole file < 60 s).
 """
 

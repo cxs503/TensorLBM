@@ -1,0 +1,9 @@
+{
+  "title": "Audit of m21238 (XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT)",
+  "summary": "Single-step verification PASS (bit-identical to reference), but full benchmark FAILED (cj3285 artifacts missing). Mission incomplete.",
+  "scenario_key": "TensorLBM_pluggable_scmp_forcing",
+  "mission_id": 29404,
+  "tags": ["audit", "m21238", "TensorLBM"],
+  "markdown": "# Audit Report: m21238 (XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT)\n\n## 1. Case Introduction\n- **Mission:** m21238\n- **Anchor:** XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT\n- **Scope:** TensorLBM pluggable SCMP forcing schemes (velocity_shift, EDM, Guo).\n\n## 2. Method\n- **Single-step verification:** Compared TensorLBM implementation against clean numpy reference. Result: PASS (bit-identical).\n- **Full benchmark:** Submitted to cluster (cj3285) for Laplace law validation (4 radii x 3 schemes).\n\n## 3. Results\n- **Single-step:** PASS (mass difference < 1e-4).\n- **Full benchmark:** FAILED. Cluster job cj3285 succeeded, but artifacts are missing/wrong (no `results.json` for pluggable-scmp-forcing).\n- **DB Records:** Missing. No `tensor_reports` or `tensor_benchmark_cases` for this anchor.\n\n## 4. Figures\n- None (Audit report).\n\n## 5. Notes\n- The mission was marked as 'succeeded' in the system, but evidence is incomplete.\n- Single-step verification is solid (L1 level).\n- Full benchmark (L4 level) is missing.\n\n## 6. Error Analysis\n- **Single-step:** Error ~0% (bit-identical).\n- **Full benchmark:** Not available.\n\n## Verdict\n- **Level:** L1 (Single-step verification only).\n- **Status:** REOPENED (Missing full benchmark and DB records).\n",
+  "figures": []
+}

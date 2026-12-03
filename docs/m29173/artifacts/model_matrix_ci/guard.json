@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "git_rev": "unknown",
+    "python": "3.11.6",
+    "torch": "2.13.0",
+    "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+    "dtype": "float64"
+  },
+  "guard": [
+    {
+      "model": "d3q19/bgk",
+      "status": "GUARD_PASS",
+      "finite": true,
+      "source": "tensorlbm.solver3d:collide_bgk3d",
+      "reason": ""
+    },
+    {
+      "model": "d3q19/cascaded",
+      "status": "GUARD_PASS",
+      "finite": true,
+      "source": "tensorlbm.cascaded_collision:collide_cascaded_d3q19",
+      "reason": ""
+    },
+    {
+      "model": "d3q19/cumulant",
+      "status": "GUARD_PASS",
+      "finite": true,
+      "source": "tensorlbm.cumulant:collide_cumulant_d3q19",
+      "reason": ""
+    },
+    {
+      "model": "d3q19/mrt",
+      "status": "GUARD_PASS",
+      "finite": true,
+      "source": "tensorlbm.solver3d:collide_mrt3d",
+      "reason": ""
+    },
+    {
+      "model": "d3q19/mrt-smag",
+      "status": "GUARD_PASS",
+      "finite": true,
+      "source": "tensorlbm.turbulence.turbulence:collide_smagorinsky_mrt3d",
+      "reason": ""
+    },
+    {
+      "model": "d3q19/rlbm",
+      "status": "GUARD_PASS",
+      "finite": true,
+      "source": "tensorlbm.solver3d:collide_rlbm3d",
+      "reason": ""
+    },
+    {
+      "model": "d3q19/trt",
+      "status": "GUARD_PASS",
+      "finite": true,
+      "source": "tensorlbm.solver3d:collide_trt3d",
+      "reason": ""
+    },
+    {
+      "model": "d3q27/cascaded",
+      "status": "GUARD_PASS",
+      "finite": true,
+      "source": "tensorlbm.advanced_collision:collide_cascaded_d3q27",
+      "reason": ""
+    },
+    {
+      "model": "d3q27/cascaded-impl2",
+      "status": "GUARD_PASS",
+      "finite": true,
+      "source": "tensorlbm.cascaded_collision:collide_cascaded_d3q27",
+      "reason": ""
+    },
+    {
+      "model": "d3q27/cascaded-les",
+      "status": "GUARD_PASS",
+      "finite": true,
+      "source": "tensorlbm.advanced_collision:collide_cascaded_d3q27",
+      "reason": ""
+    },
+    {
+      "model": "d3q27/cumulant-geier",
+      "status": "GUARD_PASS",
+      "finite": true,
+      "source": "tensorlbm.cumulant:collide_cumulant_geier_d3q27",
+      "reason": ""
+    },
+    {
+      "model": "d3q27/cumulant-legacy",
+      "status": "GUARD_PASS",
+      "finite": true,
+      "source": "tensorlbm.cumulant:collide_cumulant_d3q27",
+      "reason": ""
+    },
+    {
+      "model": "d3q27/kbc",
+      "status": "GUARD_PASS",
+      "finite": true,
+      "source": "tensorlbm.advanced_collision:collide_kbc_d3q27",
+      "reason": ""
+    },
+    {
+      "model": "d3q27/kbc-les",
+      "status": "GUARD_PASS",
+      "finite": true,
+      "source": "tensorlbm.advanced_collision:collide_kbc_d3q27",
+      "reason": ""
+    }
+  ],
+  "verdict": "PASS"
+}

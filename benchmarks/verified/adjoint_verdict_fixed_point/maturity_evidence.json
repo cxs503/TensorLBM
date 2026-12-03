@@ -1,0 +1,40 @@
+{
+  "anchor": "GAP-DIFFLBM-ADJOINT-VERDICT",
+  "mission": "m29575 (rework of m22003)",
+  "declared_level": 4,
+  "impl_files": [
+    "src/tensorlbm/fixed_point_adjoint.py",
+    "src/tensorlbm/shape_gradient.py",
+    "src/tensorlbm/adjoint.py",
+    "benchmarks/adjoint_verdict_fixed_point.py",
+    "benchmarks/adjoint_shape_opt_driver.py"
+  ],
+  "entry": "benchmarks/adjoint_verdict_fixed_point.py",
+  "run_artifacts": [
+    "benchmarks/verified/adjoint_verdict_fixed_point/result.json",
+    "benchmarks/verified/adjoint_shape_opt_driver/result.json"
+  ],
+  "integration_callers": [
+    "fixed_point_adjoint(steady)",
+    "benchmarks/adjoint_shape_opt_driver.py: run_optimisation() calls fixed_point_adjoint(steady) and steps y_c by its sign (the main lift-maximisation loop consumes the adjoint gradient)"
+  ],
+  "benchmark": {
+    "case": "CASE-ADJOINT-VERDICT-FIXED-POINT (quick mode, 24x16, Re=7.5, y_c=8.0)",
+    "metric": "d(C_L)/d(y_c) at the converged state",
+    "ref_fd_richardson": -0.004773656026685951,
+    "got_fp_adjoint": -0.004772268366979054,
+    "fp_rel_err_vs_fd": 0.00029069118075093276,
+    "fp_cos_vs_fd": 1.0,
+    "frozen_cos_vs_fp": -1.0,
+    "frozen_amp_ratio": 0.5228815884891266,
+    "tol_grad": 0.05,
+    "verdict": "PASS",
+    "note": "the horizon-free fixed-point adjoint matches the converged finite-difference lifting gradient to 2.9e-4 (well under the 3% bar); the frozen-field surrogate stays anti-parallel (cos=-1.000) and its optimisation step moves the disk the wrong way"
+  },
+  "repro_cmd": "python benchmarks/verified/adjoint_verdict_fixed_point/run.py",
+  "tests": [
+    "tests/test_fixed_point_adjoint.py",
+    "tests/test_adjoint_shape_opt_driver.py"
+  ],
+  "external_anchor": "Pironneau JFM 59 (1973) 97; Mohammadi & Pironneau, Applied Shape Optimization for Fluids (2nd ed. 2010) ch.2-3; Ataei & Salehipour, Comput. Phys. Commun. 300 (2024) 109187 (differentiable LBM adjoint)"
+}

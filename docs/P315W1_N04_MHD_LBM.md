@@ -1,8 +1,10 @@
 # 节点 p315w1-n04 · LBM 磁流体动力学验证面：Hartmann 层流 + Shercliff 管流 + 磁场阻尼衰减率
 
+[算例索引与迁移核验](../benchmarks/case_pool/mhd_p315w1_n04/README.md)
+
 **仓** TensorLBM · **模块** `tensorlbm.mhd`（`hartmann` / `shercliff` / `damping`） · **生成** 2026-11-10T21:28:56Z · **网格阶梯** ny = [32, 64, 128] · **Ha** = [5.0, 10.0, 20.0]
 
-**验收结论**（机器判据，全部数字由 `scripts/run_p315w1_n04_mhd.py` 程序化写入 `artifacts/mhd_p315w1_n04/acceptance.json`）：`all_passed = true`，累计墙钟 26.0 s。
+**验收结论**（机器判据，全部数字由 `benchmarks/case_pool/mhd_p315w1_n04/run_p315w1_n04_mhd.py` 程序化写入 `artifacts/mhd_p315w1_n04/acceptance.json`）：`all_passed = true`，累计墙钟 26.0 s。
 
 ## ① 案例介绍
 
@@ -30,7 +32,7 @@
   * 阻尼：完全周期边界、无驱动，`F=-σB0²(u-⟨u⟩)`，初场 `U sin(ky)`。
 * **误差度量**：剖面误差主判据用 `‖u_lbm-u_exact‖_∞/u_mean`（ASME V&V 20 约定的参考尺度归一化 L∞ 范数），并附「承载 ≥50 % u_mean 的行的逐点相对误差」作为病态受控的局部判据——无滑移壁面处 `u→0`，原始逐点相对误差无界，不是收敛泛函。
 * **衰减率测量**：把 LBM 速度场投影到 `sin(ky)` 模态 `A(t)=2⟨u sin ky⟩`，对 `ln A(t)`做最小二乘斜率得 `γ_fit`，与闭式 `νk²+νHa²/h²` 比；另用 `√E(t)` 独立复核（`E∝A²`，两者应相差 <2 %）。
-* **工具链**：`scripts/run_p315w1_n04_mhd.py`（分片模式：每个「分支×Ha」是独立进程，7 个分片并行；集群作业因排队长（>25 min 未派发）被撤销，改在控制面分片执行，单分片墙钟 0.5–4 min）→ `artifacts/mhd_p315w1_n04/*.json`（含每档网格剖面原始数组）→ `scripts/plot_p315w1_n04_mhd.py`（图）→ 本报告（数字零手抄；acceptance 汇总墙钟 26.0 s）。
+* **工具链**：`benchmarks/case_pool/mhd_p315w1_n04/run_p315w1_n04_mhd.py`（分片模式：每个「分支×Ha」是独立进程，7 个分片并行；集群作业因排队长（>25 min 未派发）被撤销，改在控制面分片执行，单分片墙钟 0.5–4 min）→ `artifacts/mhd_p315w1_n04/*.json`（含每档网格剖面原始数组）→ `benchmarks/case_pool/mhd_p315w1_n04/plot_p315w1_n04_mhd.py`（图）→ 本报告（数字零手抄；acceptance 汇总墙钟 26.0 s）。
 
 ## ③ 计算结果
 
@@ -124,5 +126,5 @@ Ha = 0 对照：γ_fit = 0.00193332 vs νk² = 0.00192766（相对误差 0.294 %
 | `artifacts/mhd_p315w1_n04/hartmann_ladder.json` | `82e354e839b0afc8e08251de596a0b2e…` |
 | `artifacts/mhd_p315w1_n04/shercliff_centreline.json` | `5b48761442e910e6fc1bd88d3a18294a…` |
 
-节点 `p315w1-n04-lbm-mhd` · 仓 `TensorLBM` · 复现命令 `python scripts/run_p315w1_n04_mhd.py --with-tests && python scripts/plot_p315w1_n04_mhd.py`
+节点 `p315w1-n04-lbm-mhd` · 仓 `TensorLBM` · 复现命令 `python benchmarks/case_pool/mhd_p315w1_n04/run_p315w1_n04_mhd.py --with-tests && python benchmarks/case_pool/mhd_p315w1_n04/plot_p315w1_n04_mhd.py`
 

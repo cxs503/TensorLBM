@@ -2,85 +2,85 @@
   "benchmark": "rayleigh_taylor_growth_rate",
   "cases": [
     {
-      "diffusivity": 0.0010000000000000009,
+      "diffusivity": 0.01666666666666668,
       "fit_a_over_lam": [
-        0.01073691844658339,
-        0.04772238202160993
+        0.01067674413681,
+        0.04933001793468597
       ],
-      "fit_points": 39,
-      "fit_r2": 0.9991669694716809,
+      "fit_points": 17,
+      "fit_r2": 0.9970505388934876,
       "interface_width": 1.5,
       "k": 0.19634954084936207,
       "lam": 32,
       "nu": 0.003333333333333336,
       "nx": 32,
-      "ny": 96,
-      "phase_mass_drift_pct": 0.0001430511474609375,
-      "ratio_sim_over_analytic": 0.9160267111853089,
-      "ratio_sim_over_viscous": 0.9206396931273112,
-      "rel_error_pct": -8.397328881469113,
-      "rel_error_vs_viscous_pct": -7.936030687268881,
+      "ny": 64,
+      "phase_mass_drift_pct": 37.19215393066406,
+      "ratio_sim_over_analytic": 0.9986644407345575,
+      "ratio_sim_over_viscous": 1.0036935746833562,
+      "rel_error_pct": -0.13355592654424875,
+      "rel_error_vs_viscous_pct": 0.3693574683356182,
       "sigma_analytic": 0.025583167698662212,
-      "sigma_sim": 0.023434864968707773,
-      "sigma_sim_colmoment": 0.024419185673602038,
+      "sigma_sim": 0.025548999862002895,
+      "sigma_sim_colmoment": 0.019856465817600758,
       "sigma_viscous_theory": 0.02545497999233786,
-      "steps_run": 112,
+      "steps_run": 135,
       "tau": 0.51,
-      "tau_phi": 0.503
+      "tau_phi": 0.55
     },
     {
-      "diffusivity": 0.0010000000000000009,
+      "diffusivity": 0.01666666666666668,
       "fit_a_over_lam": [
-        0.010292149098993356,
-        0.04901590449093395
+        0.01012122137980933,
+        0.046902577979047844
       ],
-      "fit_points": 55,
-      "fit_r2": 0.9994130605719075,
+      "fit_points": 24,
+      "fit_r2": 0.9948915922709023,
       "interface_width": 1.5,
       "k": 0.09817477042468103,
       "lam": 64,
       "nu": 0.003333333333333336,
       "nx": 64,
-      "ny": 192,
-      "phase_mass_drift_pct": 0.0007867827179097731,
-      "ratio_sim_over_analytic": 0.8984974958263772,
-      "ratio_sim_over_viscous": 0.9000946305945563,
-      "rel_error_pct": -10.150250417362283,
-      "rel_error_vs_viscous_pct": -9.99053694054437,
+      "ny": 128,
+      "phase_mass_drift_pct": 37.73519633122453,
+      "ratio_sim_over_analytic": 0.8692821368948246,
+      "ratio_sim_over_viscous": 0.870827339558873,
+      "rel_error_pct": -13.071786310517542,
+      "rel_error_vs_viscous_pct": -12.917266044112697,
       "sigma_analytic": 0.01809003136395669,
-      "sigma_sim": 0.01625384787993571,
-      "sigma_sim_colmoment": 0.018223102986084615,
+      "sigma_sim": 0.01572534112055467,
+      "sigma_sim_colmoment": 0.012674621103518562,
       "sigma_viscous_theory": 0.018057932274520128,
-      "steps_run": 156,
+      "steps_run": 175,
       "tau": 0.51,
-      "tau_phi": 0.503
+      "tau_phi": 0.55
     },
     {
-      "diffusivity": 0.0010000000000000009,
+      "diffusivity": 0.01666666666666668,
       "fit_a_over_lam": [
-        0.010282679537208718,
-        0.036249231397233975
+        0.010164060025180766,
+        0.04757807272725046
       ],
-      "fit_points": 66,
-      "fit_r2": 0.9991497299376253,
+      "fit_points": 37,
+      "fit_r2": 0.9945390234960286,
       "interface_width": 1.5,
       "k": 0.04908738521234052,
       "lam": 128,
       "nu": 0.003333333333333336,
       "nx": 128,
-      "ny": 384,
-      "phase_mass_drift_pct": 0.0015258905478710005,
-      "ratio_sim_over_analytic": 0.8108514190317196,
-      "ratio_sim_over_viscous": 0.8113607168647111,
-      "rel_error_pct": -18.914858096828034,
-      "rel_error_vs_viscous_pct": -18.863928313528888,
+      "ny": 256,
+      "phase_mass_drift_pct": 10.788995919988597,
+      "ratio_sim_over_analytic": 0.8,
+      "ratio_sim_over_viscous": 0.8005024820291735,
+      "rel_error_pct": -19.999999999999996,
+      "rel_error_vs_viscous_pct": -19.949751797082648,
       "sigma_analytic": 0.012791583849331106,
-      "sigma_sim": 0.010372073915893353,
-      "sigma_sim_colmoment": 0.012875583626885564,
+      "sigma_sim": 0.010233267079464885,
+      "sigma_sim_colmoment": 0.007852545463615832,
       "sigma_viscous_theory": 0.012783554466345732,
-      "steps_run": 132,
+      "steps_run": 260,
       "tau": 0.51,
-      "tau_phi": 0.503
+      "tau_phi": 0.55
     }
   ],
   "gates": {
@@ -89,18 +89,18 @@
   },
   "grid_convergence": {
     "abs_error": {
-      "128": 0.18914858096828036,
-      "32": 0.08397328881469113,
-      "64": 0.10150250417362283
+      "128": 0.19999999999999996,
+      "32": 0.0013355592654424875,
+      "64": 0.1307178631051754
     },
     "gci": {
       "gci_128": NaN,
       "gci_64": NaN
     },
     "normalised_ratio": {
-      "128": 0.8108514190317196,
-      "32": 0.9160267111853089,
-      "64": 0.8984974958263772
+      "128": 0.8,
+      "32": 0.9986644407345575,
+      "64": 0.8692821368948246
     },
     "observed_order_mean": NaN,
     "observed_orders": {
@@ -123,7 +123,7 @@
     "observed_order_ge_gate": false,
     "per_lambda_error_gate": {
       "128": false,
-      "32": false,
+      "32": true,
       "64": false
     },
     "status": "FAIL"

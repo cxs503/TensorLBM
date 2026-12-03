@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "base_main": "5a0673d5434e0881c2a5e06877e7a32514a12468",
+  "original_delivery": "60f303bf9986bd1ce3381c249ed3ceb613292d4e",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "scripts_tracked_before": 479,
+  "scripts_tracked_after": 477,
+  "case_id": "xval:phasefield_mcmp_poiseuille_round2_audit",
+  "entries": [
+    {
+      "old_path": "scripts/audit_m29206_contrast_probe.py",
+      "new_path": "development/audit/m29206/audit_m29206_contrast_probe.py",
+      "original": {
+        "git_blob": "f13195e489fd9ee3a2054d7bc7b3cd06a07292eb",
+        "git_mode": "100644",
+        "size_bytes": 1741,
+        "sha256": "9e37efa3cca1257c20de2012f77152275377447d758e00f2b2ef7c2288e3ae8d"
+      },
+      "new_sha256": "2dc1031e88c88dfc9813ca76d831af1d807f972232471f0a6a60eb887cc71b29",
+      "path_edit": {
+        "old": "Path(__file__).resolve().parents[1]",
+        "new": "Path(__file__).resolve().parents[3]",
+        "count": 2
+      }
+    },
+    {
+      "old_path": "scripts/audit_m29206_r2wall_probe.py",
+      "new_path": "development/audit/m29206/audit_m29206_r2wall_probe.py",
+      "original": {
+        "git_blob": "833ace7c0e17111dd6377e6029c5a217a92ab6b1",
+        "git_mode": "100644",
+        "size_bytes": 1813,
+        "sha256": "42352c8740ce0d3cfb750da57e406f957510e4cc457d5e40c125a8cd5f3d0682"
+      },
+      "new_sha256": "8bb0bc2b1e17a98fbf4694e2e5d19246e7985da960f6b87210bf4ed81941c3dd",
+      "path_edit": {
+        "old": "Path(__file__).resolve().parents[1]",
+        "new": "Path(__file__).resolve().parents[3]",
+        "count": 2
+      }
+    }
+  ],
+  "original_tracked_evidence": {
+    "docs/m29206/audit_m23120_phasefield_mcmp_poiseuille_r2.md": {
+      "git_blob": "dd7b669dbade208e9b0163c4e44c783508cd8390",
+      "git_mode": "100644",
+      "size_bytes": 5801,
+      "sha256": "fc91b0f25f3849ed0b2a2e39c24f8735b6690c46e4a81de249ed4b66cd2a3575"
+    },
+    "docs/m29206/evidence_m23120.json": {
+      "git_blob": "5faf6b23a19c1336f918903f9fe2092c05cc6bb0",
+      "git_mode": "100644",
+      "size_bytes": 7332,
+      "sha256": "ce812263b76a14cf568a0de170cb16fa7a5280c2ad031b14775c2a782f3456a9"
+    },
+    "docs/m29206/evidence_runs/cj6942_armD_results.json": {
+      "git_blob": "057b84fd5ce76ad3595f9ad7ab39741c5f6a2cc9",
+      "git_mode": "100644",
+      "size_bytes": 1041,
+      "sha256": "3bbb493961e376ee076a73848da4b9bbde55fe030d80e541499b0c389e4f3a98"
+    },
+    "docs/m29206/evidence_runs/cj6944_wall_ladder_results.json": {
+      "git_blob": "615c9a7f6e604107a5820927d2cb6b4d76a0cf16",
+      "git_mode": "100644",
+      "size_bytes": 2629,
+      "sha256": "97e9710c9f45157d2f42f12bc6f25c248b70c82e6b2323f2ecc1f9d4f117c227"
+    },
+    "docs/m29206/evidence_runs/cj6948_contrast_results.json": {
+      "git_blob": "1ae7c8ecff7f6f6495619a8ae8e90ecd7aad06b2",
+      "git_mode": "100644",
+      "size_bytes": 675,
+      "sha256": "88af396a29893634ca62e885263fd7a349ab19041bf31164820b7dea8d4d7759"
+    },
+    "docs/m29206/figs/fig1_wall_defect_binding_audit_repro.png": {
+      "git_blob": "bf7decd998dfba63656e862e3192f248eed85837",
+      "git_mode": "100644",
+      "size_bytes": 33722,
+      "sha256": "cc2d109cd505ef01f56aa53de5093d28ef7411dac1a34c5ec46d2c8da90f3e0e"
+    },
+    "docs/m29206/figs/fig2_wall_convergence_ladder_audit.png": {
+      "git_blob": "243304999e40207ff2cab8ae9cb1fae86de536c9",
+      "git_mode": "100644",
+      "size_bytes": 72060,
+      "sha256": "4bec09052b842b2292b527f5aafb9035247f22549eeaa06f37c41fc90ebb38cd"
+    },
+    "docs/m29206/verdict_m29206.sql": {
+      "git_blob": "2229cb076b808481ad0c58ecbddcb678d97c1440",
+      "git_mode": "100644",
+      "size_bytes": 7733,
+      "sha256": "aaba6fa66cc67016c715643cdd4dd87f84dc9f8024745ff53c65414e2df7424f"
+    }
+  },
+  "published_report_sha256_after_link_append": "20619c6ef82d0caa6f24d2ac5231ec45868956cc12c15b02e466d73b1277d8fa",
+  "compatibility": {
+    "commands": [
+      "PYTHONPATH=src python development/audit/m29206/audit_m29206_contrast_probe.py",
+      "PYTHONPATH=src python development/audit/m29206/audit_m29206_r2wall_probe.py"
+    ],
+    "report": "docs/m29206/audit_m23120_phasefield_mcmp_poiseuille_r2.md",
+    "dependencies": [
+      "torch",
+      "src/tensorlbm/phasefield/soy_two_phase.py"
+    ],
+    "ignored_output_paths": [
+      "runs/audit_m29206_contrast_probe/results.json",
+      "runs/audit_m29206_r2wall_probe/results.json"
+    ],
+    "retained_external_gap": "Full original m23120 output was not tracked. The retained data are independent audit receipts cj6942, cj6944 and cj6948.",
+    "verification": "Both root bootstraps resolve src from the repository root. Reversing the two parent-index edits restores original bytes and ASTs."
+  },
+  "scientific_acceptance": "not_evaluated",
+  "concurrent_followup": {
+    "main_commit": "8e49ba9cf5c3298292128839adb3be6829b84975",
+    "source_prs": [
+      3192,
+      3193
+    ],
+    "reported_job": "cj6995",
+    "reference_and_report_files": [
+      {
+        "path": "docs/m29466/REPORT_m29466_phasefield_mcmp_poiseuille_r2.md",
+        "git_blob": "cba9267346137d988680e380c86dd9f31302af23",
+        "size_bytes": 5110,
+        "sha256": "08b22619bb273cba824380dac8003c58bd86fde96da59914a983174dab007f27"
+      },
+      {
+        "path": "docs/m29466/oss_solutions_XVAL-LBM-PHASEFIELD-MCMP-POISEUILLE.md",
+        "git_blob": "6d65bb2596c87a3024d6170694e332128c3cfd54",
+        "size_bytes": 3886,
+        "sha256": "e214f72829ea0331d40a131d1d94b4fffe8a6e25f8ef1b3d66ec5fcc941fd457"
+      },
+      {
+        "path": "docs/m29466/benchmark_registration.sql",
+        "git_blob": "a15a69eee5fdec1f8260f8eca34fa75e44293b0f",
+        "size_bytes": 1275,
+        "sha256": "dafe5b4286a62a8f782e35d5974484a095fe075fb2edbd9f0732cf9c138afef0"
+      },
+      {
+        "path": "scripts/xval_phasefield_mcmp_poiseuille_r2.py",
+        "git_blob": "f9e267e971afbe081ff84a91b0258f3b966c6fbb",
+        "size_bytes": 15498,
+        "sha256": "d302263153670329f5df36bee1c6a0713ad66c694a7b41bc636cb52048014320"
+      }
+    ],
+    "reported_result_path": "benchmarks/phasefield_mcmp_poiseuille/evidence/m29466/results.json",
+    "reported_result_tracked": false,
+    "report_table_populated": false,
+    "acceptance": "not_evaluated",
+    "scope": "Retain the three original m29206 results. The follow-up report claims an exit code but provides no numerical results or figures at its stated evidence directory; its SQL proposes an open judge row."
+  }
+}
