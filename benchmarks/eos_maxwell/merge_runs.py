@@ -24,15 +24,17 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-_HERE = Path(__file__).resolve().parent
-if str(_HERE) not in sys.path:
-    sys.path.insert(0, str(_HERE))
+# Use the local driver when executed as a script and its qualified name
+# when imported alongside other benchmark drivers named run.py.
+if __package__:
+    from . import run as R
+else:
+    import run as R
 
-import run as R  # noqa: E402
+_HERE = Path(__file__).resolve().parent
 
 ARMS = ("tiers", "controls", "boundary", "widths", "longhold", "schemes", "repeats", "threads", "robust", "tau")
 IDENTITY_KEYS = ("benchmark", "eos", "prereg")
