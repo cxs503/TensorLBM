@@ -57,6 +57,10 @@ from .example_harness import (
     record_digest,
     run_case,
 )
+from .models.ci_unit import build_unit as model_unit_build
+from .models.ci_unit import discover_units as list_model_units
+from .models.ci_unit import run_all as run_model_unit_ci
+from .models.ci_unit import write_artifacts as write_model_unit_artifacts
 from .soft_geometry import SoftGeometry
 from .solver import collide_bgk, collide_mrt, collide_rlbm, collide_trt, correct_mass, stream
 from .solver3d import (
@@ -161,6 +165,11 @@ __all__ = [
     "run_case",
     "analytic_reference",
     "record_digest",
+    # model-directory build and verification
+    "list_model_units",
+    "model_unit_build",
+    "run_model_unit_ci",
+    "write_model_unit_artifacts",
     # evidence-driven maturity audit (GAP-LBM-INTL-BENCH)
     "intl_bench_audit",
     "intl_bench_scorecard",
