@@ -24,12 +24,11 @@ import numpy as np
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO_ROOT / "benchmarks" / "cross_validation" / "component_protocol_codegen"))
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from tensorlbm.codegen import (  # noqa: E402
-    BGKComponent,
     D2Q9,
+    BGKComponent,
     ComponentSpec,
     GeneratedKernel,
     ProtocolViolation,
@@ -213,7 +212,7 @@ def test_collide_conserves_mass_and_momentum():
 @pytest.mark.parametrize("family", ["BGK", "TRT"])
 def test_taylor_green_decay_matches_analytic_viscosity(family):
     """Generated kernel reproduces the declared viscosity on the analytic case."""
-    import run_arm  # xval harness, reused so the test and the artifact agree
+    from benchmarks.cross_validation.component_protocol_codegen import run_arm
 
     build = (lambda: BGKComponent(tau=0.56)) if family == "BGK" else (lambda: TRTComponent(tau=0.56))
     component = build()

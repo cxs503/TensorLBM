@@ -2824,6 +2824,11 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         self.assertEqual(sum(not item["byte_identical"] for item in ledger["entries"]), 2)
         for entry in ledger["entries"] + ledger["consumer_edits"]:
             raw = (REPO / entry["new_path"]).read_bytes()
+            if followup := entry.get("current_import_followup"):
+                self.assert_fingerprint(REPO / entry["new_path"], followup["sha256"], followup["size_bytes"])
+                after = followup["after"].encode()
+                self.assertEqual(raw.count(after), 1)
+                raw = raw.replace(after, followup["before"].encode())
             self.assertEqual(hashlib.sha256(raw).hexdigest(), entry["current_sha256"])
             self.assertEqual(len(raw), entry["current_size_bytes"])
             index = subprocess.check_output(

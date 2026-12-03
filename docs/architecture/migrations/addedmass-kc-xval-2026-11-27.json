@@ -384,6 +384,13 @@
       "path_only_edit": {
         "old": "/ \"xval\"\n                       / \"XVAL-LBM-ADDEDMASS-KC-RESPONSE-ENVELOPE\"",
         "new": "/ \"development\" / \"verification\"\n                       / \"addedmass_kc_response_envelope\""
+      },
+      "current_import_followup": {
+        "reason": "Resolve the retained reference by its qualified package path when coverage has already imported another reference.py.",
+        "before": "from tensorlbm.oscillatory_cylinder_inertia import (\n    ArmCase,\n    harmonic_decompose,\n    run_arm,\n)\n\nsys.path.insert(0, str(Path(__file__).resolve().parents[1] / \"development\" / \"verification\"\n                       / \"addedmass_kc_response_envelope\"))\n\nimport reference as ref  # noqa: E402\n\n\n",
+        "after": "from development.verification.addedmass_kc_response_envelope import reference as ref\nfrom tensorlbm.oscillatory_cylinder_inertia import (\n    ArmCase,\n    harmonic_decompose,\n    run_arm,\n)\n\n\n",
+        "sha256": "a6a5f5fb5a4de21870193e93f985fc0a97a200dedcc787448b024f4eb9306f93",
+        "size_bytes": 4149
       }
     }
   ],
