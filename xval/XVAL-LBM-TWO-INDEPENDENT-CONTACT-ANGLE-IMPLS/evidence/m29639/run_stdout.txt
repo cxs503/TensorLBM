@@ -1,0 +1,9 @@
+# m29639 run -- 2026-12-03T04:24:22+0000
+# repo: /root/tp-agent/work/m29639
+[figures] regenerated 3 figures: runs_r6/figures/fig1_ref_vs_got.png, runs_r6/figures/fig2_cross_arm.png, runs_r6/figures/fig3_wall_row.png
+[evidence] wrote /root/tp-agent/work/m29639/xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/evidence/m29639/evidence.json
+$ PYTHONPATH=/root/tp-agent/work/m29639/src /usr/bin/python3 /root/tp-agent/work/m29639/xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/evidence/m29639/gate_selfcheck.py --evidence /root/tp-agent/work/m29639/xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/evidence/m29639/evidence.json --repo /root/tp-agent/work/m29639 --out /root/tp-agent/work/m29639/xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/evidence/m29639/gate_selfcheck.json
+  [gate_selfcheck] claimed L4 -> gate L4
+  [gate_selfcheck] wrote /root/tp-agent/work/m29639/xval/XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS/evidence/m29639/gate_selfcheck.json
+  -> rc=0 in 0.3s
+[done] all artefacts written

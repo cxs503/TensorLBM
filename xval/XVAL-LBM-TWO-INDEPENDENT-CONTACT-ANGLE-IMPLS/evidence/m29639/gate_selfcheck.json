@@ -1,0 +1,41 @@
+{
+  "checked_keys": {
+    "1": [
+      "tests"
+    ],
+    "2": [
+      "impl_files",
+      "entry",
+      "run_artifacts"
+    ],
+    "3": [
+      "impl_files",
+      "entry",
+      "run_artifacts",
+      "integration_callers"
+    ],
+    "4": [
+      "impl_files",
+      "entry",
+      "run_artifacts",
+      "integration_callers",
+      "benchmark",
+      "repro_cmd"
+    ],
+    "5": [
+      "impl_files",
+      "entry",
+      "run_artifacts",
+      "integration_callers",
+      "benchmark",
+      "repro_cmd",
+      "external_anchor"
+    ]
+  },
+  "claimed_level": 4,
+  "gate_level": 4,
+  "judge": "re-implementation of maturity_gate.py JUDGE_SCHEME (owner 2026-11-11)",
+  "reasons": [],
+  "repo_root": "/root/tp-agent/work/m29639",
+  "scope": "m29639 XVAL-LBM-TWO-INDEPENDENT-CONTACT-ANGLE-IMPLS"
+}
