@@ -1,0 +1,39 @@
+{
+  "anchor": "XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT",
+  "mission_id": 29826,
+  "decision": "Cross-validate TensorLBM's pluggable SCMP forcing axis (Guo / EDM / velocity shift) against a clean numpy reference and analytic anchors, at fixed (G, T, tau) with the corrected-sign Carnahan-Starling EOS.",
+  "hypothesis": "The three forcing schemes (a) implement the published discrete equations exactly (momentum-injection identity at machine precision), (b) reproduce the same physics as a clean reference transcription (cross-arm error < 15%), and (c) are interchangeable at fixed (G, T, tau): the surface tension sigma from the pressure-tensor integral agrees between guo and edm within 15% (strict gate 3%).",
+  "metrics": [
+    "sigma (pressure-tensor integral, primary)",
+    "sigma_bulk (Laplace dp * R_eq, secondary)",
+    "spurious velocity u_max",
+    "bulk densities rho_in / rho_out vs Maxwell coexistence",
+    "mass drift"
+  ],
+  "baseline": "Clean numpy (float64) reference transcription of the published formulas (Shan-Chen 1993, Kupershtokh 2004, Guo 2002) with the corrected-sign CS EOS (Yuan & Schaefer 2006); analytic Maxwell (equal-area) construction of the CS EOS.",
+  "predeclared_thresholds": {
+    "pass_15": "cross-arm sigma error < 15%",
+    "pass_3": "cross-arm sigma error < 3% (strict)",
+    "scheme_independence_15": "guo vs edm sigma (pressure-tensor) < 15%",
+    "scheme_independence_3": "guo vs edm sigma (pressure-tensor) < 3% (strict)",
+    "maxwell_liquid": "rho_in vs Maxwell rho_l < 15%",
+    "maxwell_vapour": "rho_out vs Maxwell rho_v < 15%",
+    "laplace_linear": "dp vs 1/R_eq fit R^2 > 0.95",
+    "momentum_identity": "sum_i c_i (f_i^out - f_i^BGK) = F at machine precision (1e-12)",
+    "mass_drift": "< 5e-8 per step",
+    "stability": "no NaN / negative density"
+  },
+  "variables": {
+    "controlled": ["G_lib=+1.0", "T=0.08 (T_r=0.848)", "tau=1.0", "L=64", "D2Q9", "periodic BC", "CS EOS a=1.0 b=4.0 R=1.0"],
+    "changed": ["forcing scheme: guo vs edm vs velocity_shift", "droplet radius: 10 / 14 / 18"]
+  },
+  "confounders": [
+    "spurious currents (u_max ~ 0.08-0.09) differ between schemes and can shift the equilibrium droplet radius",
+    "finite-box vapour density is set by total-mass conservation, not by the Maxwell coexistence value",
+    "interface width (~4-5 cells) limits the bulk-plateau measurement window"
+  ],
+  "repetition_rationale": "3 radii (10, 14, 18) for the Young-Laplace fit; each run converges to a steady state (R_eq stable over 1000-2000 steps); both arms (ref numpy, repo torch) run the identical case matrix.",
+  "environment": "CPU, float64 (numpy reference) vs float32 (torch repo engine); single-threaded",
+  "stopping_rule": "convergence when R_eq and rho_in/rho_out drift < 1e-3 for 3 consecutive checkpoints, or max 2000 steps",
+  "safety_limits": "max 2000 steps per run, 3 radii x 2 primary schemes x 2 arms = 12 droplet runs + 6 momentum-identity checks"
+}
