@@ -1,0 +1,23 @@
+{
+  "title": "CASE-LBM-SQUARE-CYL-NORBERG 方柱绕流 LBM 验证（Norberg 1993, Re=200, 阻塞比 1/20）",
+  "summary": "D2Q9 MRT LBM 方柱绕流 Re=200：Cd=1.5204（ref 1.5，+1.36% PASS）；St=0.1551（ref 0.13，+19.30% FAIL，2D 物理局限）。honest partial。",
+  "scenario_key": "CASE-LBM-SQUARE-CYL-NORBERG",
+  "mission_id": 29601,
+  "tags": [
+    "TensorLBM",
+    "LBM",
+    "square-cylinder",
+    "Norberg1993",
+    "vortex-shedding",
+    "validation",
+    "case-pool",
+    "honest-partial"
+  ],
+  "report_id": 26822,
+  "figures": [
+    "fig1_vorticity.png",
+    "fig2_forces.png",
+    "fig3_spectrum.png",
+    "fig4_ref_vs_got.png"
+  ]
+}
