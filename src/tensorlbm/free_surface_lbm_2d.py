@@ -53,6 +53,15 @@ import os
 import torch
 
 from .d2q9 import OPPOSITE, C, W, equilibrium, macroscopic
+from .free_surface_init_modes import (
+    D2Q9_SHIFTS,
+    INIT_MODE_AVERAGE_SURROUND,
+    INIT_MODE_FIXED_RHO,
+    INIT_MODE_LEGACY,
+    birth_population,
+    normalize_init_mode,
+    resolve_birth_mode,
+)
 from .solver import stream as _stream2d
 
 GAS = 0
@@ -208,7 +217,12 @@ def _specular_wall_mirror_index_2d(slip_mask, device):
     return idx
 
 
-REFILL_POLICIES = ("repo_average", "walberla_equilibrium", "fixed_rho")
+REFILL_POLICIES = (
+    "repo_average",
+    "walberla_equilibrium",
+    "fixed_rho",
+    "average_surround",
+)
 
 #: Selectors for the INTERFACE/INTERFACE link of the Körner eq. 9 mass
 #: exchange (see :data:`INTERFACE_EXCHANGE_RULES`).
@@ -222,14 +236,15 @@ def _init_new_2d(
     rho_init,
     ux=None,
     uy=None,
-    refill_policy="repo_average",
+    refill_policy=None,
     newly_converted=None,
+    init_mode=None,
 ):
     """Reinitialize newly converted cells with a neighbour-averaged-velocity
-    equilibrium at ``rho_init`` (vectorized, no boolean sync).
+    equilibrium (vectorized, no boolean sync).
 
-    ``refill_policy`` selects how the *density* of a refilled cell is chosen
-    (the velocity is neighbour-averaged in every policy):
+    ``refill_policy`` (legacy) selects how the *density* of a refilled cell is
+    chosen (the velocity is neighbour-averaged in every policy):
 
     ``repo_average`` (default, historical behaviour)
         Average the LBM density of every LIQUID/INTERFACE neighbour (newly
@@ -245,42 +260,81 @@ def _init_new_2d(
     ``fixed_rho``
         Use ``rho_init`` for every refilled cell (the pre-2026 behaviour and
         waLBerla's fallback value).
+    ``average_surround``
+        OSS ``Maarten-vd-Sande/lbm::average_surround`` semantics: the
+        neighbour-averaged density *and* velocity, with ``rho_init`` (or 0
+        when ``rho_init`` is ``None``) as the isolated-cell fallback.
 
     ``newly_converted`` is the boolean mask of cells converted GAS->INTERFACE
     during the current step; it is only consumed by ``walberla_equilibrium``.
+
+    ``init_mode`` (XVAL-LBM-AVERAGE-SURROUND-INIT) is the higher-level
+    birth-mode selector; when given it overrides ``refill_policy``:
+
+    ``"legacy"``
+        Historical per-call-site behaviour — ``rho_init=None`` ⇒
+        ``repo_average`` (neighbour-averaged density, zero fallback); a
+        scalar/tensor ``rho_init`` ⇒ ``fixed_rho`` (equilibrium at
+        ``rho_init``).
+    ``"fixed_rho"``
+        Equilibrium at ``rho_init`` for every refilled cell.
+    ``"average_surround"``
+        OSS ``average_surround``: neighbour-averaged density *and* velocity,
+        with the caller's reference density as the isolated-cell fallback.
     """
-    if refill_policy not in REFILL_POLICIES:
-        raise ValueError(f"refill_policy must be one of {REFILL_POLICIES}, got {refill_policy!r}")
     if ux is None or uy is None:
         _, ux, uy = macroscopic(f)
+
+    # ``init_mode`` (higher level) overrides ``refill_policy`` when given.
+    if init_mode is not None:
+        mode = normalize_init_mode(init_mode, allow_legacy=True)
+        if mode == INIT_MODE_LEGACY:
+            refill_policy = "repo_average" if rho_init is None else "fixed_rho"
+        elif mode == INIT_MODE_FIXED_RHO:
+            refill_policy = "fixed_rho"
+        else:  # INIT_MODE_AVERAGE_SURROUND
+            refill_policy = "average_surround"
+
+    # Default: respect ``rho_init`` (the historical ``_init_new_2d`` contract).
+    if refill_policy is None:
+        refill_policy = "repo_average" if rho_init is None else "fixed_rho"
+
+    if refill_policy not in REFILL_POLICIES:
+        raise ValueError(
+            f"refill_policy must be one of {REFILL_POLICIES}, got {refill_policy!r}"
+        )
+
     active = (flags == LIQUID) | (flags == INTERFACE)
     if refill_policy == "walberla_equilibrium" and newly_converted is not None:
         active = active & ~newly_converted
-    nb = torch.stack(_neighbor_masks(active)).to(f.dtype)
-    n_nb = nb.sum(dim=0)
-    cnt = n_nb.clamp(min=1.0)
-    ux_nb = torch.stack([_roll_from_pull(ux, q) for q in _MOVING_Q]) * nb
-    uy_nb = torch.stack([_roll_from_pull(uy, q) for q in _MOVING_Q]) * nb
-    ux_m = ux_nb.sum(dim=0) / cnt
-    uy_m = uy_nb.sum(dim=0) / cnt
+
     if refill_policy == "fixed_rho":
-        if isinstance(rho_init, torch.Tensor):
-            rho_field = rho_init.to(f.dtype)
-        else:
-            rho_field = torch.full_like(ux, float(1.0 if rho_init is None else rho_init))
-        feq = equilibrium(rho_field, ux_m, uy_m)
-        return torch.where(mask.unsqueeze(0), feq, f)
-    rho = f.sum(0)
-    rho_nb = (torch.stack([_roll_from_pull(rho, q) for q in _MOVING_Q]) * nb).sum(dim=0) / cnt
-    if refill_policy == "walberla_equilibrium":
-        # hasConvertedFromGasToInterface -> excluded above; fallback rho=1, u=0.
-        rho_field = torch.where(n_nb > 0, rho_nb, torch.ones_like(rho_nb))
-        ux_m = torch.where(n_nb > 0, ux_m, torch.zeros_like(ux_m))
-        uy_m = torch.where(n_nb > 0, uy_m, torch.zeros_like(uy_m))
+        rho_ref = 1.0 if rho_init is None else rho_init
+        mode = INIT_MODE_FIXED_RHO
+    elif refill_policy == "walberla_equilibrium":
+        rho_ref = 1.0
+        mode = INIT_MODE_AVERAGE_SURROUND
+    elif refill_policy == "average_surround":
+        rho_ref = 0.0 if rho_init is None else rho_init
+        mode = INIT_MODE_AVERAGE_SURROUND
     else:  # repo_average
-        rho_field = torch.where(n_nb > 0, rho_nb, torch.zeros_like(rho_nb))
-    feq = equilibrium(rho_field, ux_m, uy_m)
-    return torch.where(mask.unsqueeze(0), feq, f)
+        rho_ref = 0.0
+        mode = INIT_MODE_AVERAGE_SURROUND
+
+    return birth_population(
+        f,
+        mask,
+        rho_ref,
+        ux,
+        uy,
+        None,
+        mode=mode,
+        equilibrium_fn=equilibrium,
+        active=active,
+        liquid_flag=LIQUID,
+        interface_flag=INTERFACE,
+        shifts=D2Q9_SHIFTS,
+    )
 
 
 def _conservative_clamp(field, upper, weight=None):
@@ -327,6 +381,7 @@ def _address_interface_layer(
     to_gas=None,
     rho=None,
     refill_policy="repo_average",
+    init_mode=None,
 ):
     """Conversion-driven envelope + LIQUID demotion (no halo sweep, no isolation).
 
@@ -338,6 +393,12 @@ def _address_interface_layer(
       * new cells are refilled with neighbour-averaged density/velocity
         (waLBerla ``EquilibriumRefilling``) and their fill is normalised by
         the refilled density.
+
+    ``init_mode`` (XVAL-LBM-AVERAGE-SURROUND-INIT) re-selects the envelope
+    birth state: ``"legacy"`` (default) keeps the historical waLBerla
+    ``EquilibriumRefilling`` (neighbour-averaged density, zero isolated-cell
+    fallback); an explicit mode refills an isolated shell at the liquid scale
+    so ``fill = mass / rho`` cannot blow up through the density clamp.
     """
     if recv_new is None:
         recv_new = torch.zeros_like(solid_mask)
@@ -347,16 +408,25 @@ def _address_interface_layer(
         rho = torch.full_like(mass, float(rho_liquid))
     rho_reset = rho.to(mass.dtype)
     to_i = recv_new & (flags == GAS) & ~solid_mask
-    f = _init_new_2d(
-        f,
-        flags,
-        to_i,
-        None,
-        ux=ux,
-        uy=uy,
-        refill_policy=refill_policy,
-        newly_converted=to_i,
-    )
+    if init_mode is not None:
+        # ``init_mode`` (higher level) re-selects the envelope birth state.
+        # ``legacy`` keeps the historical waLBerla EquilibriumRefilling
+        # (neighbour-averaged density, zero isolated-cell fallback); an
+        # explicit mode refills an isolated shell at the liquid scale.
+        site_mode = resolve_birth_mode(init_mode, site="envelope")
+        rho_ref = None if init_mode == INIT_MODE_LEGACY else rho_liquid
+        f = _init_new_2d(f, flags, to_i, rho_ref, ux=ux, uy=uy, init_mode=site_mode)
+    else:
+        f = _init_new_2d(
+            f,
+            flags,
+            to_i,
+            None,
+            ux=ux,
+            uy=uy,
+            refill_policy=refill_policy,
+            newly_converted=to_i,
+        )
     flags = torch.where(to_i, torch.full_like(flags, INTERFACE), flags)
     rho_fill = torch.where(to_i, f.sum(dim=0).clamp(min=1e-6), rho_reset)
     _liq_adj_new_gas = torch.stack(_neighbor_masks(to_gas)).any(dim=0)
@@ -391,6 +461,7 @@ def koerner_step_2d(
     free_slip_mask=None,
     free_slip_all=False,
     refill_policy="repo_average",
+    init_mode=None,
     interface_exchange_rule="repo",
 ):
     """One faithful Körner free-surface timestep (D2Q9).
@@ -726,7 +797,19 @@ def koerner_step_2d(
     ).sum(dim=0)
 
     # A newly born GAS->INTERFACE cell needs a valid population set.
-    f = _init_new_2d(f, flags, to_iface, rho_liquid, ux=ux, uy=uy)
+    f = _init_new_2d(
+        f,
+        flags,
+        to_iface,
+        rho_liquid,
+        ux=ux,
+        uy=uy,
+        init_mode=(
+            resolve_birth_mode(init_mode, site="conversion")
+            if init_mode is not None
+            else None
+        ),
+    )
     flags = torch.where(to_iface, torch.full_like(flags, INTERFACE), flags)
 
     mass = mass + redistribution_increment
@@ -753,6 +836,7 @@ def koerner_step_2d(
         to_gas=to_gas,
         rho=rho_new,
         refill_policy=refill_policy,
+        init_mode=init_mode,
     )
     fill_t = torch.where(flags == INTERFACE, mass / rho_fill.clamp(min=1e-6), fill_t)
     fill_t = torch.where(flags == LIQUID, torch.ones_like(fill_t), fill_t)
@@ -789,6 +873,7 @@ def free_surface_step_2d(
     free_slip_mask=None,
     free_slip_all=False,
     refill_policy="repo_average",
+    init_mode=None,
     interface_exchange_rule="repo",
 ):
     """One 2D free-surface timestep (D2Q9) — faithful Körner model.
@@ -821,6 +906,7 @@ def free_surface_step_2d(
         free_slip_mask=free_slip_mask,
         free_slip_all=free_slip_all,
         refill_policy=refill_policy,
+        init_mode=init_mode,
         interface_exchange_rule=interface_exchange_rule,
     )
     if return_mass:

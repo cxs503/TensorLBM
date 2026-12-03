@@ -3,7 +3,7 @@
   "oss_reference": "Maarten-vd-Sande/lbm @573a01c lbm/update_types.py::average_surround",
   "tensorlbm_impl": "src/tensorlbm/free_surface_init_modes.py",
   "threshold": 0.15,
-  "repro_cmd": "PYTHONPATH=src python experiments/xval_average_surround_init/run_xval.py",
+  "repro_cmd": "PYTHONPATH=src python development/experiments/xval_average_surround_init/run_xval.py",
   "operator_cases": [
     {
       "case": "C1_homogeneous",
@@ -204,7 +204,7 @@
       "front_legacy": 16.0,
       "front_mode": 16.0,
       "front_rel_diff": 0.0,
-      "inventory_rel_diff": 4.766740127958054e-08,
+      "inventory_rel_diff": 5.084522819312991e-08,
       "under_15pct": true
     },
     {
@@ -235,9 +235,9 @@
       "grid": "32x64",
       "steps": 160,
       "mode": "legacy",
-      "runtime_s": 4.15,
-      "inventory": 300.1026773452759,
-      "inventory_drift_rel": 0.000342257817586263,
+      "runtime_s": 2.54,
+      "inventory": 300.10267639160156,
+      "inventory_drift_rel": 0.000342254638671875,
       "mass_drift": 0.0081787109375,
       "front": 16.0,
       "n_interface": 37,
@@ -291,7 +291,7 @@
         {
           "step": 160,
           "front": 16.0,
-          "inventory": 300.1026773452759
+          "inventory": 300.10267639160156
         }
       ]
     },
@@ -299,7 +299,7 @@
       "grid": "32x64",
       "steps": 160,
       "mode": "fixed_rho",
-      "runtime_s": 3.72,
+      "runtime_s": 2.52,
       "inventory": 300.1026916503906,
       "inventory_drift_rel": 0.00034230550130208334,
       "mass_drift": 0.008209228515625,
@@ -363,9 +363,9 @@
       "grid": "32x64",
       "steps": 160,
       "mode": "average_surround",
-      "runtime_s": 3.89,
-      "inventory": 300.1026773452759,
-      "inventory_drift_rel": 0.000342257817586263,
+      "runtime_s": 2.44,
+      "inventory": 300.10267639160156,
+      "inventory_drift_rel": 0.000342254638671875,
       "mass_drift": 0.0081787109375,
       "front": 16.0,
       "n_interface": 37,
@@ -419,7 +419,7 @@
         {
           "step": 160,
           "front": 16.0,
-          "inventory": 300.1026773452759
+          "inventory": 300.10267639160156
         }
       ]
     },
@@ -427,7 +427,7 @@
       "grid": "64x128",
       "steps": 80,
       "mode": "legacy",
-      "runtime_s": 4.13,
+      "runtime_s": 1.71,
       "inventory": 1271.284538269043,
       "inventory_drift_rel": 0.0002238696058559943,
       "mass_drift": -0.039794921875,
@@ -491,7 +491,7 @@
       "grid": "64x128",
       "steps": 80,
       "mode": "fixed_rho",
-      "runtime_s": 3.25,
+      "runtime_s": 1.73,
       "inventory": 1271.284538269043,
       "inventory_drift_rel": 0.0002238696058559943,
       "mass_drift": -0.039794921875,
@@ -561,7 +561,7 @@
     "system_inventory_max_drift_rel": 0.00034230550130208334,
     "all_finite": true,
     "overall_pass": true,
-    "runtime_s": 20.7,
-    "figure": "experiments/xval_average_surround_init/artifacts/xval_ref_vs_got.png"
+    "runtime_s": 12.1,
+    "figure": "development/experiments/xval_average_surround_init/artifacts/xval_ref_vs_got.png"
   }
 }
