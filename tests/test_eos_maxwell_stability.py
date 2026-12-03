@@ -38,19 +38,17 @@ from __future__ import annotations
 
 import importlib.util
 import json
-import sys
 from pathlib import Path
 
 import pytest
 import torch
 
+from benchmarks.eos_maxwell import merge_runs as M
+from benchmarks.eos_maxwell import run as R
+
 _HERE = Path(__file__).resolve().parent
 _BENCH = _HERE.parent / "benchmarks" / "eos_maxwell"
-
-if str(_BENCH) not in sys.path:
-    sys.path.insert(0, str(_BENCH))
-
-import probe_lib as P  # noqa: E402
+P = R.P
 
 # ---------------------------------------------------------------------------
 # 1-2. construction
@@ -225,10 +223,8 @@ def _tau_row(ratio, tau, ma, err, stable=True, collapse_step=None):
     )
 
 
-def test_tau_arm_is_wired_and_predeclared(monkeypatch):
+def test_tau_arm_is_wired_and_predeclared():
     """The tau arm must exist in the driver and its rule must be predeclared."""
-    import run as R  # driver module (no side effects under __main__ guard)
-
     assert "tau" in R.ALL_MODES
     pre = P.PREREG["tau_arm"]
     assert pre["grid"]["tau"], "tau grid not predeclared"
@@ -354,7 +350,6 @@ def test_results_artefact_matches_tree_code_hashes():
         assert present <= covered, (present - covered)
 
     # the verdict block is a deterministic function of the arms
-    import run as R
     assert res["verdict"] == R._verdict(dict(res)), "stored verdict disagrees with the driver rule"
 
 
@@ -381,8 +376,6 @@ def test_criterion_artefact_matches_the_artefact_it_describes():
 
 def test_merge_tool_refuses_artefacts_from_different_code_states(tmp_path):
     """A merged table must describe one code state (no silent concatenation)."""
-    import merge_runs as M
-
     def doc(sha, tag):
         return {
             "benchmark": "eos_maxwell_droplet_stability_probe",
