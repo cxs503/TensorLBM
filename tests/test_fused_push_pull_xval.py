@@ -21,8 +21,7 @@ from benchmarks.verified.fused_push_pull_aa_pattern.evidence.m17839.oss_port imp
     OSSFusedStepper,
     taylor_green_eval,
 )
-
-from tensorlbm.d2q9 import C, OPPOSITE, macroscopic
+from tensorlbm.d2q9 import OPPOSITE, C, macroscopic
 from tensorlbm.fused_push_pull import (
     FusedPushPullStepper,
     equilibrium_upstream,
@@ -185,7 +184,7 @@ def test_mirror_x_control_fails_the_gate():
     nx, nsteps = 32, 200
     ref = OSSFusedStepper(nx, nx, 1.0 / 6.0, 0.02)
     bad = OSSFusedStepper(nx, nx, 1.0 / 6.0, 0.02)
-    from run import _variant_step  # xval bench helper
+    from benchmarks.verified.fused_push_pull_aa_pattern.evidence.m17839.run import _variant_step
 
     for n in range(nsteps):
         ref.step()

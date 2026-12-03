@@ -2348,46 +2348,60 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
     from .zoo import register as zoo_register
     from .zoo import validate as zoo_validate
 
-    from .aa_layout import AaLayout
-    from .aa_layout import AaPopulation
-    from .shape_gradient import ChannelDisk
-    from .adjoint import FROZEN_FIELD_VERDICT
-    from .fused_push_pull import FusedPushPullStepper
-    from .adjoint import SHAPE_DERIVATIVE_ONLY
-    from .shape_gradient import SteadySolution
-    from .finite_wing_induced_drag import VortexLattice
-    from .aa_fused_stream_collide import aa_fused_step
-    from .adjoint import adjoint_sensitivity
-    from .shape_gradient import disk_fluid_weight
-    from .shape_gradient import drag_from_probe
-    from .finite_wing_induced_drag import elliptic_twist
-    from .fused_push_pull import equilibrium_upstream
-    from .fixed_point_adjoint import fixed_point_adjoint
-    from .fixed_point_adjoint import fixed_point_residual
-    from .shape_gradient import frozen_field_gradient
-    from .aa_fused_push_pull import fused_push_pull_step
-    from .shape_gradient import initial_condition
-    from .shape_gradient import lift_from_probe
-    from .shape_gradient import make_channel
-    from .adjoint import optimization_path_eligible
-    from .shape_gradient import poiseuille_profile
-    from .shape_gradient import poiseuille_umax
+    from .aa_fused_push_pull import fused_push_pull_step as fused_push_pull_step
+    from .aa_fused_stream_collide import (
+        aa_fused_step as aa_fused_step,
+        separate_step as separate_step,
+        separate_stream_collide as separate_stream_collide,
+    )
+    from .aa_layout import (
+        AaLayout as AaLayout,
+        AaPopulation as AaPopulation,
+    )
+    from .adjoint import (
+        FROZEN_FIELD_VERDICT,
+        SHAPE_DERIVATIVE_ONLY,
+        adjoint_sensitivity,
+        optimization_path_eligible,
+    )
+    from .finite_wing_induced_drag import (
+        VortexLattice as VortexLattice,
+        elliptic_twist as elliptic_twist,
+        run_induced_drag_study as run_induced_drag_study,
+        solve_lifting_line as solve_lifting_line,
+        tip_vortex_position_prediction as tip_vortex_position_prediction,
+        tip_vortex_rollup as tip_vortex_rollup,
+        trefftz_energy_kirchhoff as trefftz_energy_kirchhoff,
+    )
+    from .fixed_point_adjoint import (
+        fixed_point_adjoint,
+        fixed_point_residual,
+    )
+    from .fused_push_pull import (
+        FusedPushPullStepper as FusedPushPullStepper,
+        equilibrium_upstream as equilibrium_upstream,
+        tau_from_nu as tau_from_nu,
+        taylor_green_fields as taylor_green_fields,
+        tg_l2_errors as tg_l2_errors,
+    )
     from .multiphase_benchmarks import run_free_energy_young_laplace_benchmark
-    from .finite_wing_induced_drag import run_induced_drag_study
-    from .shape_gradient import run_to_steady
-    from .aa_fused_stream_collide import separate_step
-    from .aa_fused_stream_collide import separate_stream_collide
-    from .shape_gradient import shape_gradient_through_flow
-    from .finite_wing_induced_drag import solve_lifting_line
-    from .shape_gradient import step
-    from .shape_gradient import stream_periodic
-    from .shape_gradient import rollout
-    from .fused_push_pull import tau_from_nu
-    from .fused_push_pull import taylor_green_fields
-    from .fused_push_pull import tg_l2_errors
-    from .finite_wing_induced_drag import tip_vortex_position_prediction
-    from .finite_wing_induced_drag import tip_vortex_rollup
-    from .finite_wing_induced_drag import trefftz_energy_kirchhoff
+    from .shape_gradient import (
+        ChannelDisk,
+        SteadySolution,
+        disk_fluid_weight,
+        drag_from_probe,
+        frozen_field_gradient,
+        initial_condition,
+        lift_from_probe,
+        make_channel,
+        poiseuille_profile,
+        poiseuille_umax,
+        rollout,
+        run_to_steady,
+        shape_gradient_through_flow,
+        step,
+        stream_periodic,
+    )
 
 __all__ = [
     "__version__",

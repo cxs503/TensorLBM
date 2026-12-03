@@ -24,16 +24,12 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from development.verification.addedmass_kc_response_envelope import reference as ref
 from tensorlbm.oscillatory_cylinder_inertia import (
     ArmCase,
     harmonic_decompose,
     run_arm,
 )
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "development" / "verification"
-                       / "addedmass_kc_response_envelope"))
-
-import reference as ref  # noqa: E402
 
 
 # --------------------------------------------------------------------------- #

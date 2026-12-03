@@ -63,7 +63,7 @@ def test_reference_field_is_exact_solution() -> None:
 
 def test_outlet_band_dominates_the_full_field_error() -> None:
     """Live run (ny=32, xmax=3): interior error << full-field error."""
-    from run import simulate
+    from benchmarks.verified.kovasznay_2d.reproduction.run import simulate
 
     m = simulate(32, xmax=3.0, steps=3000, threads=4)
     assert m["finite"] and m["steady"] in (True, False)
@@ -81,7 +81,7 @@ def test_outlet_band_dominates_the_full_field_error() -> None:
 
 def test_shorter_domain_is_worse() -> None:
     """xmax is the single variable that controls the boundary term."""
-    from run import simulate
+    from benchmarks.verified.kovasznay_2d.reproduction.run import simulate
 
     short = simulate(32, xmax=2.0, steps=2000, threads=4)["full"]["v_l2_rel_pct"]
     long_ = simulate(32, xmax=3.0, steps=2000, threads=4)["full"]["v_l2_rel_pct"]
