@@ -656,7 +656,7 @@ def main() -> int:
         # OSS source tree unavailable in this environment: fall back to the
         # sha256-anchored extraction recorded by the original m18194 run
         # (restored verbatim, zero hand-copy; numerical refs are analytic).
-        restored = REPO / "xval" / "XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD" / "oss_extract_m18194.json"
+        restored = REPO / "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/oss_extract_m18194.json"
         ex = json.loads(restored.read_text(encoding="utf-8"))
         ex["oss_provenance"] = "restored from m18194 artifact (TCLB source tree unavailable here)"
     for k, v in ex["items"].items():
