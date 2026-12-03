@@ -1,0 +1,128 @@
+{
+  "main_observed": "49363329e145eca01e15f4ab1f38adbf453575c2",
+  "main_roots": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "work",
+    "xval"
+  ],
+  "candidate_roots": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "relocations": [
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/REPORT.md",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29502/REPORT.md",
+      "original_git_blob": "353d895e66890a286cf809e1004fa2dab26f7273",
+      "original_sha256": "65d51915f06721139c6ada263214d82b7c8f36ed2cd090ef43a7cc2203b609a5",
+      "size_bytes": 4285,
+      "new_sha256": "65d51915f06721139c6ada263214d82b7c8f36ed2cd090ef43a7cc2203b609a5"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/run_xval.py",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29502/run_xval.py",
+      "original_git_blob": "63db62575bca84dd66bec2f43ea08bec97a1f654",
+      "original_sha256": "aeb81648bbf9befc12849636e80fdc6ecc90a0338717b0843db2b1e6efbd3441",
+      "size_bytes": 15786,
+      "new_sha256": "20e2ce32b648a7dcbd7baaf8c00c314719739462e915800c09e661f5c930bb10"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/runs/edm_R10_tau1.0.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29502/evidence/edm_R10_tau1.0.json",
+      "original_git_blob": "15b6f0aa928e9d5bd2295d0256e45d5a65279b97",
+      "original_sha256": "dba6e96898410eefaf720cef1a3b3eff5624aa9ba654de751f1a865d8d27b0ae",
+      "size_bytes": 149,
+      "new_sha256": "dba6e96898410eefaf720cef1a3b3eff5624aa9ba654de751f1a865d8d27b0ae"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/runs/guo_R10_tau1.0.json",
+      "new_path": "development/verification/pluggable-scmp-forcing/m29502/evidence/guo_R10_tau1.0.json",
+      "original_git_blob": "d4af7cc0725c132e6db5dc7d765ea0dbb1a540a6",
+      "original_sha256": "d192a77adfa050b091b5d691866816ccb606cdcde2fd09e2f6529dfa34f30039",
+      "size_bytes": 153,
+      "new_sha256": "d192a77adfa050b091b5d691866816ccb606cdcde2fd09e2f6529dfa34f30039"
+    },
+    {
+      "old_path": "verdict_m29400.md",
+      "new_path": "benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29556/verdict_m29400.md",
+      "original_git_blob": "b97c1d6263ba7101be7c21989b489da5b79863e6",
+      "original_sha256": "7b3a67d59e65a256afa4ebd07f0dcf46758f849dd386c8b14ee033d1dd1b40f5",
+      "size_bytes": 2784,
+      "new_sha256": "7b3a67d59e65a256afa4ebd07f0dcf46758f849dd386c8b14ee033d1dd1b40f5"
+    },
+    {
+      "old_path": "benchmarks/case_pool/mcmp_laplace/artifacts/summary.json",
+      "new_path": "benchmarks/case_pool/mcmp_laplace/evidence/m29451/summary-v2.json",
+      "original_git_blob": "261f21be682f3f9f87f16fcb8353092d43301cfa",
+      "original_sha256": "4ef48c2b4e97689d8d5b97279e4dff0605842f57cd6cd26272c28a760aba1548",
+      "size_bytes": 29465,
+      "new_sha256": "4ef48c2b4e97689d8d5b97279e4dff0605842f57cd6cd26272c28a760aba1548"
+    }
+  ],
+  "mcmp_compatibility": {
+    "restored_input": "benchmarks/case_pool/mcmp_laplace/artifacts/summary.json",
+    "source_commit": "fc0e4a880eb29b8ed26234386a83c08f69579c76",
+    "sha256": "24c59267f5d6363bc61a78ec947968cbc8d7114e2ed8b2f11de48980737cdf8a",
+    "v2_output": "benchmarks/case_pool/mcmp_laplace/artifacts/summary-m29451-v2.json",
+    "reason": "The original renderer and pinned audit inputs use the old summary schema; V2 writes its own path.",
+    "archived_v2_receipt": "benchmarks/case_pool/mcmp_laplace/evidence/m29451/summary-v2.json"
+  },
+  "scmp_compatibility": {
+    "command": "cd development/verification/pluggable-scmp-forcing/m29502 && python run_xval.py --all --out runs",
+    "inputs": "NumPy and canonical installed source",
+    "report": "Preserved byte for byte. Its original paths are recoverable from the observed main commit."
+  },
+  "science_acceptance": "not_evaluated",
+  "format_only_compatibility_repairs": [
+    {
+      "path": "benchmarks/case_pool/mcmp_laplace/run_case_v2.py",
+      "original_sha256": "8a17fb3ed5ba09f3eded88cd0799fb0cfee7ca2f239f190c585251d969145f53",
+      "current_sha256": "5c901270f977c3a4fde160f7575092beddfb91735891df26dc2da6ca8d23ba4c"
+    },
+    {
+      "path": "benchmarks/verified/fused_push_pull_aa_pattern/ordering_audit.py",
+      "original_sha256": "4958047c42673271d3bda46f5723022c1d47640e9cc763d116fa417185d1b90f",
+      "current_sha256": "daf29f168ddfadd5775d6aa3dc9308ac71c324349ccc2a316c872f73980f964a"
+    },
+    {
+      "path": "tests/test_fused_push_pull_ordering_audit.py",
+      "original_sha256": "830998e0e15a4bd7a909d5c0550bda25584faa79d3d60a8dcb5657b3f3f05b72",
+      "current_sha256": "5bf85b6e5b2468d2a01812df3290b9816079231a928489e29ca8dfee37ee1a46"
+    },
+    {
+      "path": "benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/bench_stdout.py",
+      "original_sha256": "d400908b8588b3d88370ac2d76aedc4ee954e6ec39e5764de7d8f14a0943a046",
+      "current_sha256": "607073095ce8bc36ab22e4fef61da714f76e861353166af1f78216e820505350"
+    },
+    {
+      "path": "benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/gate_selfcheck.py",
+      "original_sha256": "289a53b88243d5a7652bbb789371c4ebe875c06c80370876ec7b27c93d2ea822",
+      "current_sha256": "5f558a9eba330c940da80d797aab72bbb1eaa603588a35facb37c545437ede80"
+    },
+    {
+      "path": "benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/run_m29563.py",
+      "original_sha256": "acc0fee944f4f1f8070f9e63679b17fa4be1d118d16f1a76c22dfd93c7f33a39",
+      "current_sha256": "2f21a1a3ffed6047bc8e1f178e50fde54f970b4adf7e5d2fdaa6ae545c2b5dea"
+    }
+  ]
+}

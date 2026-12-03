@@ -7,15 +7,15 @@ and [SHA-256 manifest](TensorLBM.sha256) preserve provenance.
 Run `sha256sum -c TensorLBM.sha256` from this directory to verify the contents.
 
 The [installable solver](../../src/tensorlbm/) supplies the supported library.
-Historical replay entry points keep their original CLI paths and explicitly
-load this frozen version when their old interfaces are required.
+Historical replay entry points below use their archived paths and load this
+frozen version when their old interfaces are required.
 
 | Replay | Existing entry point |
 | --- | --- |
-| Collision matrix | [local](../../benchmarks/collision_operator_matrix/run_all.py), [cluster](../../benchmarks/collision_operator_matrix/run_cluster.py) |
-| Model matrix | [run_matrix.py](../../xval/model_matrix_ci_plus_coverage/run_matrix.py) |
-| Shan–Chen forcing | [run_xval.py](../../xval/XVAL-LBM-PLUGGABLE-SCMP-FORCING-GUO-EDM-SHIFT/run_xval.py) |
-| Planar interface | [tl_arm.py](../../xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/tl_arm.py) |
+| Collision matrix | [local](../audit/m23039/run_all.py), [cluster](../audit/m23039/run_cluster.py) |
+| Model matrix | [run_matrix.py](../verification/model-units/coverage/run_matrix.py) |
+| Shan–Chen forcing | [run_xval.py](../verification/pluggable-scmp-forcing/run_xval.py) |
+| Planar interface | [tl_arm.py](../verification/scmp-two-component-planar-interface/tl_arm.py) |
 
 Run campaign commands from the project checkout root. Some original scripts
 inside the snapshot contain their historical workspace paths. To reproduce

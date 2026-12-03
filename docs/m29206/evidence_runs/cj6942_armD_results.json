@@ -1,0 +1,40 @@
+{
+  "anchor": "XVAL-LBM-PHASEFIELD-MCMP-POISEUILLE",
+  "round": 2,
+  "config": {
+    "sigma": 0.01,
+    "xi": 4.0,
+    "Gx": 1e-05,
+    "gate": 0.15
+  },
+  "oss_counterpart": "ebinan92/Fingering_dynamics (phasefield-mcmp-poiseuille)",
+  "arms": {
+    "D_round1_binding": {
+      "r1_kernel_as_shipped": {
+        "ny": 48,
+        "steps": 5000,
+        "l2_rel": 0.05461155682659817,
+        "u_max": 0.016175750068052438,
+        "u_max_ana": 0.015870000000000002
+      },
+      "r2_kernel_round1_walls": {
+        "ny": 48,
+        "steps": 4000,
+        "l2_rel": 0.026059595637275133,
+        "linf_rel": 0.041880031613195576,
+        "u_max_sim": 0.01571445250812189,
+        "u_max_ana": 0.0158625
+      },
+      "r2_kernel_corrected_walls": {
+        "ny": 48,
+        "steps": 4000,
+        "l2_rel": 0.04439220244185826,
+        "linf_rel": 0.045886081265548044,
+        "u_max_sim": 0.015134668689157926,
+        "u_max_ana": 0.0158625
+      },
+      "_seconds": 42.40554141998291
+    }
+  },
+  "total_seconds": 42.40631699562073
+}

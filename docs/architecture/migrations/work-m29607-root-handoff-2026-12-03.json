@@ -1,0 +1,61 @@
+{
+  "main_revision": "2e025c0b48a1b688771a976ba453308a0086b2ed",
+  "source_pr": 3225,
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "work",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "entries": [
+    {
+      "old_path": "work/post_report_m29607.py",
+      "new_path": "development/audit/m29607/post_report_m29607.py",
+      "original_git_blob": "cdb730889f47f5b56204009343ef99b78f1442c3",
+      "original_sha256": "32aa659568b6c6cae478df36bdd645dc7f6bc4e45d82d26be740e8ef88b2a49e",
+      "new_sha256": "32aa659568b6c6cae478df36bdd645dc7f6bc4e45d82d26be740e8ef88b2a49e",
+      "size_bytes": 2662,
+      "byte_identical": true
+    },
+    {
+      "old_path": "work/verdict_m29563.sql",
+      "new_path": "development/audit/m29607/verdict_m29563.sql",
+      "original_git_blob": "12443006ee86efa4826856611ac4e76c6633e17d",
+      "original_sha256": "c0f0459ffd880dce3ae88ae98900620663377e2362f304175a2a7822e3eeba19",
+      "new_sha256": "c0f0459ffd880dce3ae88ae98900620663377e2362f304175a2a7822e3eeba19",
+      "size_bytes": 5226,
+      "byte_identical": true
+    }
+  ],
+  "stable_report": "docs/m29607/REPORT.md",
+  "compatibility": {
+    "retained_public_case": "benchmarks/verified/fused_push_pull_aa_pattern/",
+    "old_paths": "The original paths are retained at the pinned main revision. No tracked caller outside work/ uses the old paths.",
+    "publisher": "The archived publisher uses absolute paths from its original agent workspace and authenticated platform environment. The exact three figure files under its hardcoded figure path are missing in this checkout. Python was compiled without executing publication.",
+    "sql": "Historical database verdict submission. Archived byte for byte. No database or external API action was executed."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

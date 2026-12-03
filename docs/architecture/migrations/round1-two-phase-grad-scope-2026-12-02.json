@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "base_main": "30a8f0028d395b27187889424f920619ec5133dd",
+  "previous_ledger": "docs/architecture/migrations/round1-two-phase-package-authority-2026-11-28.json",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "path": "src/tensorlbm/verification/two_phase_only_evolving.py",
+  "previous_git_blob": "0acfe54db597aa33e8abf186e4654d4c31af7eb7",
+  "previous_sha256": "400957d405a284cec66bd6dc439f63676b4f3829f883b554ae6e1b4f15c6bf91",
+  "previous_size_bytes": 17463,
+  "current_sha256": "94643ffd3642140921b9d2275251e44d085b8dcee0a0fa9a8ec0d4ade5e30329",
+  "current_size_bytes": 17429,
+  "changes": [
+    {
+      "before": "def ac_shear_translation(\n",
+      "after": "@torch.no_grad()\ndef ac_shear_translation(\n"
+    },
+    {
+      "before": "    torch.set_grad_enabled(False)\n    y_c = 0.5 * (ny - 1)\n",
+      "after": "    y_c = 0.5 * (ny - 1)\n"
+    },
+    {
+      "before": "def run_two_phase_only_evolving(\n",
+      "after": "@torch.no_grad()\ndef run_two_phase_only_evolving(\n"
+    },
+    {
+      "before": "    torch.set_grad_enabled(False)\n    device = torch.device(device)\n",
+      "after": "    device = torch.device(device)\n"
+    }
+  ],
+  "scope": "Scope the existing forward-only PyTorch setting to the two calls so the caller's grad mode is restored. The canonical round-one reference, legacy alias, solver operations and scientific criteria keep their prior identities."
+}

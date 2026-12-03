@@ -108,7 +108,7 @@ class RTConfig:
     eta0_frac: float = 0.01       # initial amplitude eta_0 = eta0_frac * lam
     interface_width: float = 1.5  # tanh half-width of the diffuse interface
     tau: float = 0.51             # flow relaxation time  (nu = (tau-1/2)/3)
-    tau_phi: float = 0.503        # phase-field relaxation time (D = (tau_phi-1/2)/3)
+    tau_phi: float = 0.55        # phase-field relaxation time (D = (tau_phi-1/2)/3)
     n_steps: int = 600            # maximum number of lattice steps
     sample_every: int = 5         # amplitude sampling interval
     a_lo_frac: float = 0.01       # fit window lower bound on a/lam
@@ -123,15 +123,15 @@ class RTConfig:
     #: interface-capturing model of Chiu & Lin (2011) J. Comput. Phys. 230:185,
     #: reusing the verified kernel parameters of
     #: :mod:`tensorlbm.allen_cahn_lbm`.
-    phase_scheme: str = "bgk"
+    phase_scheme: str = "allen_cahn"
     #: surface tension of the AC interface (kept small so that it does not
     #: modify the RT dynamics: ``sigma k^2 << A g``).
     ac_sigma: float = 3.0e-4
     #: equilibrium interface thickness ``xi = sqrt(2 kappa / beta)`` in cells.
-    ac_width: float = 2.0
+    ac_width: float = 1.0
     #: Allen-Cahn mobility; explicit stability limit is
     #: ``M (6 kappa + beta) < 1``.
-    ac_mobility: float = 20.0
+    ac_mobility: float = 15.0
     device: str = "cpu"
 
     @property

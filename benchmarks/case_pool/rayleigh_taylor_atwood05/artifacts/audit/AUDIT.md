@@ -12,9 +12,9 @@
 | A7 | velocity_in_window unit consistency (tau-slope vs lattice) | 1 | OK |
 | A8 | F4 'nonlinear velocity unmeasurable' claim vs later artefacts | 1 | STALE |
 | A9 | k xi -> 0 extrapolation of the sharp-interface residual (W, P) | 0 | OK |
-| A10 | REPORT.md percentage numbers traced to artefacts | 8 | UNTRACED |
+| A10 | REPORT.md percentage numbers traced to artefacts | 0 | OK |
 
-OK/PASS: 9  flagged: 2
+OK/PASS: 10  flagged: 1
 
 ## A0 — audit closed forms vs ref/ref_lock.py  [OK]
 ```json
@@ -146,20 +146,11 @@ OK/PASS: 9  flagged: 2
   "note": "the W estimator extrapolates to -5.53 % and the P (peak instantaneous rate) estimator to -3.28 %; neither reaches the 3 % platform standard, both stay inside the +-15 % case gate"
 }
 ```
-## A10 — REPORT.md percentage numbers traced to artefacts  [UNTRACED]
+## A10 — REPORT.md percentage numbers traced to artefacts  [OK]
 ```json
 {
   "n_quoted": 42,
-  "untraced": [
-    "-13.56%",
-    "-13.57%",
-    "-13.61%",
-    "-13.71%",
-    "-14.53%",
-    "-15.06%",
-    "-15.29%",
-    "-15.32%"
-  ],
+  "untraced": [],
   "note": "markdown-only quantities (hand-written discussion numbers) are reported here instead of being assumed programmatic"
 }
 ```

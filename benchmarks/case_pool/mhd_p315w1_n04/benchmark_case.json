@@ -1,0 +1,27 @@
+{
+  "scope": "P315W1-N04 MHD verification with Hartmann, Shercliff, damping, and zero-field Poiseuille. The published report contains the historical campaign results. The attached reduced CPU replay validates the path migration.",
+  "criteria": {
+    "historical_and_quick_runs": "The evaluator retains its analytic profile, wall shear, damping, Poiseuille and convergence gates. The quick replay verdict is recorded separately.",
+    "original_evidence_gap": "The published report's original campaign JSON and figures are absent from the base Git tree."
+  },
+  "source": [
+    "benchmarks/case_pool/mhd_p315w1_n04/run_p315w1_n04_mhd.py",
+    "benchmarks/case_pool/mhd_p315w1_n04/plot_p315w1_n04_mhd.py",
+    "src/tensorlbm/mhd/damping.py",
+    "src/tensorlbm/mhd/hartmann.py",
+    "src/tensorlbm/mhd/shercliff.py",
+    "tests/test_mhd_node_acceptance.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/case_pool/mhd_p315w1_n04/README.md",
+    "docs/P315W1_N04_MHD_LBM.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/case_pool/mhd_p315w1_n04/replay/comparison.json.gz"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/mhd-p315w1-n04-placement-2026-12-02.json"
+  ]
+}
