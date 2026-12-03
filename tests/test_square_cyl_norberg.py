@@ -4,6 +4,7 @@ Run::
 
     PYTHONPATH=src python -m pytest tests/test_square_cyl_norberg.py -q
 """
+
 from __future__ import annotations
 
 import json
@@ -39,7 +40,9 @@ def test_strouhal_synthetic_recovery():
     """A synthetic lift signal at known frequency must recover St (invariant)."""
     D, u_in, st_true, n = 20.0, 0.1, 0.13, 12000
     t = np.arange(n)
-    lift = np.sin(2.0 * np.pi * st_true * u_in / D * t) + 0.01 * np.random.default_rng(7).standard_normal(n)
+    lift = np.sin(2.0 * np.pi * st_true * u_in / D * t) + 0.01 * np.random.default_rng(
+        7
+    ).standard_normal(n)
     st, st_cross = strouhal_from_lift(lift, 1.0, D, u_in)
     assert abs(st - st_true) / st_true < 0.02
     assert math.isfinite(st_cross) and abs(st_cross - st_true) / st_true < 0.05
@@ -50,7 +53,9 @@ def test_refs_match_ledger_anchor():
     refs = json.loads((CASE_DIR / "refs.json").read_text())
     assert refs["anchor"] == "CASE-LBM-SQUARE-CYL-NORBERG"
     assert refs["dimensionless"]["Re"] == 200.0
-    assert abs(refs["dimensionless"]["u_in"] * 20.0 / 200.0 - refs["dimensionless"]["nu_lb"]) < 1e-12
+    assert (
+        abs(refs["dimensionless"]["u_in"] * 20.0 / 200.0 - refs["dimensionless"]["nu_lb"]) < 1e-12
+    )
     assert refs["tolerance"]["st"] == pytest.approx(0.08)
     assert refs["tolerance"]["cd"] == pytest.approx(0.10)
     assert "10.1016/0167-6105(93)90014-f" in refs["ref"]["source"]
@@ -61,8 +66,18 @@ def test_smoke_run_finite_and_forcing():
     from run_case import run
 
     out = REPO / "runs" / "test_square_cyl_norberg_smoke"
-    res = run(D=10, ld=12.0, hd=20.0, u_in=0.1, re=200.0, steps=300,
-              warmup_frac=0.5, out_dir=out, nthreads=4, snapshot=False)
+    res = run(
+        D=10,
+        ld=12.0,
+        hd=20.0,
+        u_in=0.1,
+        re=200.0,
+        steps=300,
+        warmup_frac=0.5,
+        out_dir=out,
+        nthreads=4,
+        snapshot=False,
+    )
     assert res["finite"] is True
     assert res["blockage"] == pytest.approx(0.05)  # D/H = 1/20 per ledger
     assert res["cd"] > 0.0  # drag opposes the flow

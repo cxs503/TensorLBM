@@ -12,6 +12,7 @@ Usage::
     PYTHONPATH=src python3 benchmarks/case_pool/square_cyl_norberg/reduce.py \
         --run-dir runs/square_cyl_norberg --D 20
 """
+
 from __future__ import annotations
 
 import argparse
@@ -54,15 +55,19 @@ def main():
     res["st"] = round(st, 4) if math.isfinite(st) else None
     res["st_crossing"] = round(st_cross, 4) if math.isfinite(st_cross) else None
     res["benchmark"] = {
-        "ref": {"st": ref_st, "cd": ref_cd, "source": refs["ref"]["source"],
-                "provenance": refs["ref"].get("provenance", "")},
-        "got": {"st": round(st, 4) if math.isfinite(st) else None,
-                "cd": round(cd_mean, 4)},
-        "err": {"st": round(err_st, 4) if math.isfinite(err_st) else None,
-                "cd": round(err_cd, 4)},
+        "ref": {
+            "st": ref_st,
+            "cd": ref_cd,
+            "source": refs["ref"]["source"],
+            "provenance": refs["ref"].get("provenance", ""),
+        },
+        "got": {"st": round(st, 4) if math.isfinite(st) else None, "cd": round(cd_mean, 4)},
+        "err": {"st": round(err_st, 4) if math.isfinite(err_st) else None, "cd": round(err_cd, 4)},
         "tol": {"st": tol_st, "cd": tol_cd},
-        "pass": {"st": bool(err_st < tol_st) if math.isfinite(err_st) else False,
-                 "cd": bool(err_cd < tol_cd)},
+        "pass": {
+            "st": bool(err_st < tol_st) if math.isfinite(err_st) else False,
+            "cd": bool(err_cd < tol_cd),
+        },
     }
     (rd / f"result_D{D}.json").write_text(json.dumps(res, indent=2))
     print(json.dumps(res["benchmark"], indent=2))

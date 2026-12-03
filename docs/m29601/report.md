@@ -42,7 +42,7 @@ FFT 谱峰（抛物线插值），并用滞回零交叉独立复核（本单 0.1
 长时程带 checkpoint 续算（每 1000 步），节点崩溃最多丢一个检查点区间。
 
 工具链：TensorLBM（src/tensorlbm，torch CPU）；集群作业 cj7069（8 线程，n315，
-rc=0）；pytest 回归 5 项；报告数字全部由 `work/make_report_m29601.py` 从
+rc=0）；pytest 回归 5 项；报告数字全部由 [make_report_m29601.py](../../development/audit/m29601/make_report_m29601.py) 从
 `runs/square_cyl_norberg/result_D20.json` 程序化注入，零手抄。
 
 ## ③ 计算结果

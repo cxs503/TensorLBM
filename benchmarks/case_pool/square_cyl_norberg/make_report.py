@@ -14,6 +14,7 @@ Usage::
     PYTHONPATH=src python3 benchmarks/case_pool/square_cyl_norberg/make_report.py \
         --run-dir runs/square_cyl_norberg --D 20
 """
+
 from __future__ import annotations
 
 import argparse
@@ -95,8 +96,9 @@ def main():
     for ax, key, name in ((b1, "st", "Strouhal number"), (b2, "cd", "Mean drag coefficient")):
         r, g, tl = ref[key], got[key], tol[key]
         ax.bar([0, 1], [r, g], width=0.5, color=["tab:gray", "tab:blue"])
-        ax.axhspan(r * (1 - tl), r * (1 + tl), color="green", alpha=0.15,
-                   label=f"tolerance {tl:.0%}")
+        ax.axhspan(
+            r * (1 - tl), r * (1 + tl), color="green", alpha=0.15, label=f"tolerance {tl:.0%}"
+        )
         ax.set_xticks([0, 1])
         ax.set_xticklabels(["Norberg 1993", "LBM (this work)"])
         ax.set_title(f"{name}: err = {res['benchmark']['err'][key]:.2%}")
@@ -105,9 +107,19 @@ def main():
     fig.savefig(rd / "fig4_ref_vs_got.png")
     plt.close(fig)
 
-    print(json.dumps({"figures": ["fig1_vorticity.png", "fig2_forces.png",
-                                  "fig3_spectrum.png", "fig4_ref_vs_got.png"],
-                      "run_dir": str(rd)}))
+    print(
+        json.dumps(
+            {
+                "figures": [
+                    "fig1_vorticity.png",
+                    "fig2_forces.png",
+                    "fig3_spectrum.png",
+                    "fig4_ref_vs_got.png",
+                ],
+                "run_dir": str(rd),
+            }
+        )
+    )
 
 
 if __name__ == "__main__":

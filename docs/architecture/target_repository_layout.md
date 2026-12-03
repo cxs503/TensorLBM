@@ -378,3 +378,9 @@ places the runner, renderer, verdict generator and report builder with their
 benchmark. The stable report retains its historical results and links to the case.
 The ledger records a reduced CPU path-compatibility replay and the unavailable
 original cluster artifacts.
+
+The [adjoint audit root handoff](migrations/adjoint-audit-m29634-root-handoff-2026-12-03.json) preserves the original #3220 audit under development, with links from the two historical adjoint cases. The physical evidence and scope of the audit are unchanged.
+
+The [m29601 work-root follow-up](migrations/work-m29601-root-handoff-2026-12-03.json) moves the report builder and historical publisher out of the reintroduced work directory. The original report URL stays accessible and the ledger records the unavailable run data.
+
+The [m29607 work-root follow-up](migrations/work-m29607-root-handoff-2026-12-03.json) archives the publisher and SQL verdict from #3225 alongside their audit, records their source checksums and keeps the published report at its existing URL.

@@ -19,8 +19,8 @@ are re-audited from their cited sources by `validation_matrix/reference_audit.py
 | case | note |
 |---|---|
 | `acoustics` | analytic / standard case |
-| `adjoint_shape_opt_driver` | Historical single-step lift optimisation integration evidence from #3217. [Case and recorded gates](verified/adjoint_shape_opt_driver/README.md). Current scientific rerun pending. |
-| `adjoint_verdict_fixed_point` | Historical LoongArch quick Q case from #3217. [Case and recorded gates](verified/adjoint_verdict_fixed_point/README.md). Current scientific rerun pending. |
+| `adjoint_shape_opt_driver` | Historical single-step lift optimisation integration evidence from #3217. [Case and recorded gates](verified/adjoint_shape_opt_driver/README.md). [Board audit m29634](../development/audit/m29634/verdict_m29634.md). Current scientific rerun pending. |
+| `adjoint_verdict_fixed_point` | Historical LoongArch quick Q case from #3217. [Case and recorded gates](verified/adjoint_verdict_fixed_point/README.md). [Board audit m29634](../development/audit/m29634/verdict_m29634.md). Current scientific rerun pending. |
 | `aircraft_icing_naca0012_rime` | NACA 0012 IRT rime: internal-consistency family all PASS (G1 closure 0.0, G7 bitwise 15/15, G9 LWC linearity 1.66%, G10 Richardson |err| <= 0.86%); no external anchor |
 | `cavity` | analytic / standard case |
 | `cavity_3d_full` | analytic / standard case |
