@@ -1,0 +1,29 @@
+{
+  "anchor": "XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTI",
+  "mission_id": 29898,
+  "title": "Zou/He channel inlet-outlet reconstruction (D2Q9, pressure-driven)",
+  "geometry": {
+    "nx": 60,
+    "ny": 12,
+    "walls": "top+bottom (half-way bounce-back)"
+  },
+  "params": {
+    "tau": 0.8,
+    "steps": 6000,
+    "d_rho": 0.004,
+    "rho_in": 1.002,
+    "rho_out": 0.998
+  },
+  "bc": {
+    "inlet": "zou_he_inlet_pressure (rho = rho_in)",
+    "outlet": "zou_he_outlet_pressure (rho = rho_out)",
+    "walls": "half-way bounce-back"
+  },
+  "reference": "analytic plane Poiseuille; Zou & He (1997) Phys. Fluids 9, 1591",
+  "predeclared_thresholds": {
+    "dp_max_max": 0.15,
+    "mass_err_max": 0.01
+  },
+  "run_artifact": "evidence/results.json",
+  "run_artifact_sha256": "03fac593a791109f598e6883a78b7a7340f85a4e68d57f53da9e3c84eac42339"
+}
