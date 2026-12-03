@@ -28,7 +28,8 @@
     "development/verification/zou_he_channel_2d/README.md",
     "development/verification/zou_he_channel_2d/REPORT.md",
     "development/verification/zou_he_channel_2d/REVIEW_ROUND3.md",
-    "docs/XVAL-ZOU-HE-CHANNEL-3D-D3Q19-LADDER.md"
+    "docs/XVAL-ZOU-HE-CHANNEL-3D-D3Q19-LADDER.md",
+    "development/verification/zou-he-channel/m29879/README.md"
   ],
   "reference_files": [
     "development/verification/zou_he_channel_2d/independent_zouhe.py",
@@ -52,6 +53,7 @@
     "development/verification/zou_he_channel_2d/figures/fig5_drift_gate.png",
     "development/verification/zou_he_channel_2d/figures/fig6_dpmax_convergence.png",
     "development/verification/zou_he_channel_2d/figures/figures_manifest.json",
-    "docs/architecture/migrations/zou-he-dam-break-slot-xval-2026-11-27.json"
+    "docs/architecture/migrations/zou-he-dam-break-slot-xval-2026-11-27.json",
+    "docs/m29879/report.json"
   ]
 }
