@@ -1,0 +1,55 @@
+{
+  "mission_audited": 29451,
+  "audit_mission": 29868,
+  "anchor": "CASE-MCMP-LAPLACE",
+  "repo": "TensorLBM",
+  "level": 2,
+  "verdict_id": 1176,
+  "verdict_by": "board-audit",
+  "three_piece_set": {
+    "run_artifacts": {
+      "exists": true,
+      "paths": [
+        "benchmarks/case_pool/mcmp_laplace/artifacts/summary.json",
+        "benchmarks/case_pool/mcmp_laplace/artifacts/hero_fields.npz",
+        "benchmarks/case_pool/mcmp_laplace/artifacts/hero_profile.json",
+        "benchmarks/case_pool/mcmp_laplace/artifacts/round3_closed_virial.json"
+      ],
+      "on_origin_main": true,
+      "note": "origin/main summary.json = full-protocol round-3 (2026-11-13, git_sha 9bcc6db6, restored by governance merge #3190); m29451 worktree summary.json = QUICK v2 (2026-12-02, honest FAIL)"
+    },
+    "benchmark_ref_vs_got": {
+      "registered_in_tensor_benchmark_cases": false,
+      "ref": "Delta p = sigma / R (Laplace analytic law, 2D circular droplet)",
+      "tolerance": "<5% (case pool feature_ledger CASE-MCMP-LAPLACE)",
+      "got_m29451_quick_v2": {
+        "max_rel_err_law": 0.24995075104654027,
+        "cross_route_rel_err_per_interface": 0.09522818237059524,
+        "cross_route_rel_err_raw": 0.45238590881470236,
+        "r2": -0.15183869547701057,
+        "tol_family_pass": false,
+        "within_tolerance": false
+      },
+      "got_full_protocol_round3_reference": {
+        "max_point_rel_err": 0.025389770873714815,
+        "within_tolerance": true,
+        "provenance": "earlier mission (2026-11-13), NOT m29451 deliverable"
+      }
+    },
+    "repro_cmd": {
+      "cmd": "python benchmarks/case_pool/mcmp_laplace/run_case_v2.py --quick",
+      "auditor_rerun": "exit=0, ~2min, bit-identical: sigma_laplace=0.019364356994628906, sigma_flat=0.03536131978034973, max_rel_err_law=0.24995075104654027, r2=-0.15183869547701057",
+      "executable": true
+    }
+  },
+  "tests": {
+    "cmd": "pytest tests/benchmarks/test_case_mcmp_laplace_report.py tests/test_scmc_closed_virial.py tests/test_mcmp_laplace_anchor_gate.py",
+    "result": "21 passed in 30.68s"
+  },
+  "level_rationale": "L2: real code (run_case_v2.py, 264 lines, mechanical pressure tensor closed pairing) + entry + real run artifacts (bit-for-bit reproducible). NOT L4: m29451's own deliverable (QUICK v2) fails the case-pool benchmark (9.52%/25% > 5%, r2=-0.15). NOT L3: no integration_callers (standalone case-pool benchmark).",
+  "discrepancies": [
+    "tensor_benchmark_cases has 0 rows for anchor_slug='CASE-MCMP-LAPLACE' (benchmark judge absent; fell back to feature_ledger case-pool criterion)",
+    "previous audit m29578 (failed) claimed L4 using full-protocol round-3 numbers (2.54%) that are not m29451's deliverable",
+    "m29451 worktree summary.json (QUICK, FAIL) differs from origin/main summary.json (full-protocol round-3, PASS) due to governance merge #3190 restoring historical bitwise evidence"
+  ]
+}
