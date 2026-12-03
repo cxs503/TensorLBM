@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "main_revision": "9a417a4f06e1563ac9569dc9f241f00e19a67e00",
+  "source_pr": 3269,
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tmp",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_xval_directory_count": 16,
+  "candidate_xval_directory_count": 14,
+  "changes": [
+    {
+      "old_path": "xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTION/results.json",
+      "new_path": "docs/m29898/evidence/results.json",
+      "original_git_mode": "100644",
+      "original_git_blob": "2d4ec6066a28046ba506e553de0861a60b8c4f5e",
+      "original_sha256": "03fac593a791109f598e6883a78b7a7340f85a4e68d57f53da9e3c84eac42339",
+      "current_sha256": "03fac593a791109f598e6883a78b7a7340f85a4e68d57f53da9e3c84eac42339",
+      "original_size_bytes": 1029,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/9a417a4f06e1563ac9569dc9f241f00e19a67e00/xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTION/results.json"
+    },
+    {
+      "old_path": "docs/m29898/run.py",
+      "new_path": "docs/m29898/run.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "d77b771eddb42cca2d7246912aa1925a940faa86",
+      "original_sha256": "6970cb7df8cf82da3e90ba3181e23becb10e0fd5447ac0cc6baf3d7056b8f67b",
+      "current_sha256": "2cb9b29cb7a0c7449726b3ed33b6fb03b548f9c87d998b6ab616109172a611eb",
+      "original_size_bytes": 1420,
+      "byte_identical": false,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/9a417a4f06e1563ac9569dc9f241f00e19a67e00/docs/m29898/run.py"
+    },
+    {
+      "old_path": "docs/m29898/build_evidence.py",
+      "new_path": "docs/m29898/build_evidence.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "f0ddd6e6e2c539bac0c9420960c7b5044ee419bc",
+      "original_sha256": "5eb0b6a245493129dbef1bdeac6a8c414921a34e4925a3d7dbe7c71b0c654bb9",
+      "current_sha256": "7887e7fb292e97bec03b7a3b3f83d91004cd541e9438e1c06ebfed0fd10823ff",
+      "original_size_bytes": 7690,
+      "byte_identical": false,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/9a417a4f06e1563ac9569dc9f241f00e19a67e00/docs/m29898/build_evidence.py"
+    },
+    {
+      "old_path": "docs/m29898/REPORT.md",
+      "new_path": "docs/m29898/REPORT.md",
+      "original_git_mode": "100644",
+      "original_git_blob": "8bdf96ff16f5bd28cbaa1f5d9346856d207e5c5b",
+      "original_sha256": "a6b1bbef3e9cb477819f3f8109a763f0f6b195b0b4515cadc48ef5c492ab72a5",
+      "current_sha256": "d52aea8c73318757c52e1ec215512d37a59e460113a145ef940df08d41971192",
+      "original_size_bytes": 4913,
+      "byte_identical": false,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/9a417a4f06e1563ac9569dc9f241f00e19a67e00/docs/m29898/REPORT.md"
+    }
+  ],
+  "unchanged_driver": {
+    "old_path": "xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTION/run_xval.py",
+    "new_path": "development/verification/zou-he-channel/m29879/run_xval.py",
+    "original_git_mode": "100644",
+    "original_git_blob": "57f0ddc2d90d54d79ad009b7f1e7376a28144a5e",
+    "original_sha256": "ba11eea4a17852e98d1b0ab7f9d73084bb06870ade3f8e9766f7944e934df057",
+    "current_sha256": "ba11eea4a17852e98d1b0ab7f9d73084bb06870ade3f8e9766f7944e934df057",
+    "original_size_bytes": 4229,
+    "byte_identical": true,
+    "original_url": "https://github.com/cxs503/TensorLBM/blob/9a417a4f06e1563ac9569dc9f241f00e19a67e00/xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTION/run_xval.py"
+  },
+  "unchanged_published_evidence": [
+    "docs/m29898/benchmark.json",
+    "docs/m29898/case.json",
+    "docs/m29898/fig_profile.png",
+    "docs/m29898/impl_manifest.json",
+    "docs/m29898/integration_callers.json",
+    "docs/m29898/repro_cmd",
+    "docs/m29898/verdict.json",
+    "docs/m29898/evidence/results.json"
+  ],
+  "reference_scan": "The obsolete result path has no tracked consumer. Its original bytes and mode match the already tracked m29898 published artifact; the equivalent public location is linked from the registered case.",
+  "compatibility": {
+    "command": "python3 docs/m29898/run.py",
+    "fresh_outputs": "runs/m29898/",
+    "source": "src/tensorlbm, passed through PYTHONPATH for the unchanged relocated driver",
+    "published_entries": "Historical manifests still describe the original path at the pinned Git revision. New manifests record the relocated path and are written to the ignored run directory."
+  },
+  "validation": {
+    "scope": "One 6,000-step D2Q9 CPU case with 60x12 grid, tau=0.8 and d_rho=0.004. The pre-migration driver and the stable command after migration both completed and wrote results byte-identical to the original tracked artifact.",
+    "result_sha256": "03fac593a791109f598e6883a78b7a7340f85a4e68d57f53da9e3c84eac42339",
+    "fresh_case_verdict": "PASS",
+    "fresh_case_metrics": {
+      "dp_max": 0.04039500096840378,
+      "mass_err": 4.0668598734700266e-07,
+      "l2_error": 0.00013685182429520515,
+      "u_max_analytic": 0.003418079096045196
+    },
+    "profile_max_threshold": 0.15,
+    "mass_error_threshold": 0.01
+  },
+  "scientific_acceptance": "The one stated migration compatibility case passed its original thresholds on a fresh CPU run. Repository-wide benchmark acceptance remains open."
+}

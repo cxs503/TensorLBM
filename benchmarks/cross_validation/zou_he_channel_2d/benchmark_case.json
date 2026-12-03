@@ -29,7 +29,8 @@
     "development/verification/zou_he_channel_2d/REPORT.md",
     "development/verification/zou_he_channel_2d/REVIEW_ROUND3.md",
     "docs/XVAL-ZOU-HE-CHANNEL-3D-D3Q19-LADDER.md",
-    "development/verification/zou-he-channel/m29879/README.md"
+    "development/verification/zou-he-channel/m29879/README.md",
+    "docs/m29898/REPORT.md"
   ],
   "reference_files": [
     "development/verification/zou_he_channel_2d/independent_zouhe.py",
@@ -43,7 +44,8 @@
     "development/verification/zou_he_channel_2d/artifacts/repro_round2.json",
     "development/verification/zou_he_channel_2d/artifacts/round1_baseline_smoke.json",
     "development/verification/zou_he_channel_2d/artifacts/verification.json",
-    "development/verification/zou_he_channel_2d/artifacts/zou_he_channel_results.json"
+    "development/verification/zou_he_channel_2d/artifacts/zou_he_channel_results.json",
+    "docs/m29898/evidence/results.json"
   ],
   "evidence": [
     "development/verification/zou_he_channel_2d/figures/fig1_profiles.png",
@@ -54,6 +56,8 @@
     "development/verification/zou_he_channel_2d/figures/fig6_dpmax_convergence.png",
     "development/verification/zou_he_channel_2d/figures/figures_manifest.json",
     "docs/architecture/migrations/zou-he-dam-break-slot-xval-2026-11-27.json",
-    "docs/m29879/report.json"
+    "docs/m29879/report.json",
+    "docs/m29898/verdict.json",
+    "docs/m29898/fig_profile.png"
   ]
 }

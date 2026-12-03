@@ -23,3 +23,5 @@ PYTHONPATH=src python development/verification/zou_he_channel_2d/run_xval.py --h
 ```
 
 [Migration and source-object ledger](../../../docs/architecture/migrations/zou-he-dam-break-slot-xval-2026-11-27.json). Original path: `xval/XVAL-LBM-ZOU-HE-CHANNEL-INLET-OUTLET-RECONSTRUCTION` at `c06cb1c28ece2a024545e34c12a2a644a505ae3c`.
+
+The [m29898 follow-up](../../../docs/m29898/REPORT.md) links the separately recorded 6,000-step run, its raw evidence and the retained reproduction command.
