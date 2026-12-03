@@ -34,9 +34,9 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 BENCH = ROOT / "benchmarks" / "xval_per_step_hook_mask_blend"
-sys.path.insert(0, str(BENCH))
+sys.path.insert(0, str(ROOT))
 
-import run_xval as R  # noqa: E402
+from benchmarks.xval_per_step_hook_mask_blend import run_xval as R  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "src"))
 import tensorlbm.step_hooks as SH  # noqa: E402

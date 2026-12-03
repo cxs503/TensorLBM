@@ -26,10 +26,10 @@ from pathlib import Path
 import pytest
 import torch
 
-BENCH = Path(__file__).resolve().parents[1] / "benchmarks" / "xval_per_step_hook_mask_blend"
-sys.path.insert(0, str(BENCH))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
-import run_xval as R  # noqa: E402
+from benchmarks.xval_per_step_hook_mask_blend import run_xval as R  # noqa: E402
 
 NY, NX, TAU, EPS = 16, 8, 0.8, 0.5
 OFFSET_TOL_DX = 0.05

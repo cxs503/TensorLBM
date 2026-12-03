@@ -24,11 +24,9 @@ import numpy as np
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-for _p in (REPO_ROOT / "src", REPO_ROOT / "benchmarks" / "verified" / "tgv2d_analytic_l2_xval"):
-    if str(_p) not in sys.path:
-        sys.path.insert(0, str(_p))
+sys.path.insert(0, str(REPO_ROOT))
 
-import run as xval  # noqa: E402
+from benchmarks.verified.tgv2d_analytic_l2_xval import run as xval  # noqa: E402
 
 from tensorlbm.verification.analytic_l2 import (  # noqa: E402
     cell_centred_coordinates,

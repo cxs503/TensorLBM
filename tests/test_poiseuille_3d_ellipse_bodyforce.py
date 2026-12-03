@@ -32,9 +32,9 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 BENCH = ROOT / "benchmarks" / "pending" / "poiseuille_3d_ellipse_bodyforce"
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(BENCH))
+sys.path.insert(0, str(ROOT))
 
-from run import (  # noqa: E402
+from benchmarks.pending.poiseuille_3d_ellipse_bodyforce.run import (  # noqa: E402
     analytic_profile,
     analytic_uc,
     ellipse_setup,

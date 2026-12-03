@@ -28,9 +28,7 @@ import json
 import pytest
 import torch
 
-torch.set_default_dtype(torch.float64)
-
-from tensorlbm.porous_media import (  # noqa: E402
+from tensorlbm.porous_media import (
     SinglePhaseDarcyConfig,
     _guo_macroscopic,
     _single_phase_step_dense,
@@ -38,14 +36,26 @@ from tensorlbm.porous_media import (  # noqa: E402
     run_single_phase_darcy,
 )
 
+pytestmark = pytest.mark.usefixtures("float64_default_dtype")
+
 NY, NX, H = 16, 16, 10
 G = 1.0e-4
 TAU = 0.8
 
 
 def _run(tmp_path, layout: str, **over) -> dict:
-    kw = dict(ny=NY, nx=NX, h_fluid=H, g=G, tau=TAU, steps_cap=6000, tol=1.0e-9,
-              check_every=25, layout=layout, output_root=tmp_path)
+    kw = dict(
+        ny=NY,
+        nx=NX,
+        h_fluid=H,
+        g=G,
+        tau=TAU,
+        steps_cap=6000,
+        tol=1.0e-9,
+        check_every=25,
+        layout=layout,
+        output_root=tmp_path,
+    )
     kw.update(over)
     return run_single_phase_darcy(SinglePhaseDarcyConfig(**kw))
 
@@ -98,8 +108,16 @@ def test_vs_xval_record_h16():
     from pathlib import Path
 
     with tempfile.TemporaryDirectory() as td:
-        meta = _run(Path(td), "compressed", ny=24, nx=24, h_fluid=16, steps_cap=8000,
-                    tol=1.0e-10, check_every=50)
+        meta = _run(
+            Path(td),
+            "compressed",
+            ny=24,
+            nx=24,
+            h_fluid=16,
+            steps_cap=8000,
+            tol=1.0e-10,
+            check_every=50,
+        )
     assert meta["converged"]
     assert meta["err_pct"] == pytest.approx(-0.109375, abs=2e-3)
     assert meta["final_state"]["ma_max"] < 0.1
@@ -123,7 +141,9 @@ def test_determinism(tmp_path):
 
 def test_artifacts_of_record_written(tmp_path):
     meta = _run(tmp_path, "compressed")
-    run_dir = tmp_path / "single_phase_darcy" / "single_phase_darcy_compressed_ny16_h10_g0.0001_tau0.8"
+    run_dir = (
+        tmp_path / "single_phase_darcy" / "single_phase_darcy_compressed_ny16_h10_g0.0001_tau0.8"
+    )
     meta_path = run_dir / "run_metadata.json"
     assert meta_path.is_file()
     assert (run_dir / "profile.png").is_file()
@@ -163,7 +183,9 @@ def test_dense_helper_wall_rules_differ_by_half_cell():
     f = torch.zeros((9, NY, NX)) + torch.tensor(W_EXACT, dtype=torch.float64).view(9, 1, 1)
     for _ in range(50):
         f_node = _single_phase_step_dense(f, solid, TAU, G, 0.0, torch.device("cpu"), wall="node")
-        f_half = _single_phase_step_dense(f, solid, TAU, G, 0.0, torch.device("cpu"), wall="halfway")
+        f_half = _single_phase_step_dense(
+            f, solid, TAU, G, 0.0, torch.device("cpu"), wall="halfway"
+        )
         assert not torch.allclose(f_node, f_half, atol=0.0, rtol=0.0)
         f = f_half
     _, u_node, _ = _guo_macroscopic(f_node, G, 0.0, torch.device("cpu"))

@@ -50,7 +50,7 @@ from tensorlbm.ibm_curved_force import (
 )
 from tensorlbm.ibm_force_transfer import build_stencil, direct_forcing
 
-torch.set_default_dtype(torch.float64)
+pytestmark = pytest.mark.usefixtures("float64_default_dtype")
 
 
 # --------------------------------------------------------------------------- #
@@ -347,12 +347,8 @@ def test_sphere_forcing_is_axisymmetric() -> None:
     )
     assert res.closure_rel < 1e-14
     assert float(res.force_total[0].item()) < 0.0  # force on the fluid is upstream
-    assert abs(float(res.force_total[1].item())) < 1e-3 * abs(
-        float(res.force_total[0].item())
-    )
-    assert abs(float(res.force_total[2].item())) < 1e-3 * abs(
-        float(res.force_total[0].item())
-    )
+    assert abs(float(res.force_total[1].item())) < 1e-3 * abs(float(res.force_total[0].item()))
+    assert abs(float(res.force_total[2].item())) < 1e-3 * abs(float(res.force_total[0].item()))
     assert surface.measure_rel_error is not None and surface.measure_rel_error < 1e-12
 
 

@@ -11,25 +11,22 @@ from __future__ import annotations
 
 import json
 import math
-import sys
 from pathlib import Path
 
 import numpy as np
 import pytest
 
+from development.verification.mcmp_two_component_cross_force import xval_lib as L
+
 ROOT = Path(__file__).resolve().parents[1]
 XV = ROOT / "development" / "verification" / "mcmp_two_component_cross_force"
-sys.path.insert(0, str(XV))
-sys.path.insert(0, str(ROOT / "src"))
-
-import xval_lib as L  # noqa: E402
 
 
 @pytest.fixture(scope="module")
 def arms():
-    import run_xval as R
+    from development.verification.mcmp_two_component_cross_force import run_xval
 
-    return R
+    return run_xval
 
 
 def test_symbol_closed_form_matches_expansion(arms):
