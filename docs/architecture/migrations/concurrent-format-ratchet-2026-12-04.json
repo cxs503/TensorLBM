@@ -68,7 +68,7 @@
   "compatibility": {
     "huang": "Index the additional m29924 audit in the existing case; preserve the audit text and its original reported result.",
     "ch": "Keep the benchmark and test commands at their current paths, with only formatting changes verified by identical Python ASTs.",
-    "mcmp": "The separate report and provisional generator introduced by #3274 remain in place. Test fixtures in artifacts/mcmp_verify_bench/ are absent from the tracked tree. The provisional generator was not accepted as a source of replacement data."
+    "mcmp": "The report from #3274 retains its published path. Its provisional generator is archived under development/audit/m29883/. The test fixtures in artifacts/mcmp_verify_bench/ are absent from the tracked tree. The provisional generator is unsuitable as replacement evidence."
   },
   "scientific_acceptance": "not_evaluated",
   "validation": {

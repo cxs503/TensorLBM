@@ -416,3 +416,7 @@ and byte-identical offline reproduction of the three published figures.
 The [concurrent CI repair ledger](migrations/concurrent-format-ratchet-2026-12-04.json)
 records three format-only fixes and indexes the m29924 audit at the existing
 Huang case. Published numerical records are retained.
+
+The [m29883 MCMP generator ledger](migrations/m29883-mcmp-generator-handoff-2026-12-04.json)
+archives the provisional generator by mission and records the maintained benchmark command,
+its remaining evidence gap and the retained root dependencies.
