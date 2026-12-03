@@ -30,9 +30,9 @@ active neighbours = 0; OSS ref rho = 0.000 (set_equi -> empty population); Tenso
 
 | grid | steps | mode | births (cells) | inventory | rel drift | front [cells] | iface | finite |
 |---|---|---|---|---|---|---|---|---|
-| 32x64 | 160 | legacy | 6 | 300.102677 | 3.42e-04 | 16 | 37 | True |
+| 32x64 | 160 | legacy | 6 | 300.102676 | 3.42e-04 | 16 | 37 | True |
 | 32x64 | 160 | fixed_rho | 6 | 300.102692 | 3.42e-04 | 16 | 37 | True |
-| 32x64 | 160 | average_surround | 6 | 300.102677 | 3.42e-04 | 16 | 37 | True |
+| 32x64 | 160 | average_surround | 6 | 300.102676 | 3.42e-04 | 16 | 37 | True |
 | 64x128 | 80 | legacy | 0 | 1271.284538 | 2.24e-04 | 31 | 72 | True |
 | 64x128 | 80 | fixed_rho | 0 | 1271.284538 | 2.24e-04 | 31 | 72 | True |
 
@@ -51,4 +51,4 @@ active neighbours = 0; OSS ref rho = 0.000 (set_equi -> empty population); Tenso
 - system front max rel diff across modes: **0.00%**
 - system inventory max rel drift: **3.42e-04**
 - all runs finite: **True**
-- runtime: 20.7 s
+- runtime: 11.9 s
