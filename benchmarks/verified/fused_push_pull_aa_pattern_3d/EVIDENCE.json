@@ -1,0 +1,39 @@
+{
+  "_note": "Clean-path evidence manifest for the maturity gate (JUDGE_SCHEME keys). Every path is relative to the TensorLBM repo root and exists in-tree after this branch merges. The gate's files_exist/impl_real/callers_verified checks resolve these literally, so do NOT append line numbers or parenthetical annotations to the path strings when copying them into a verdict's evidence.",
+  "anchor": "XVAL-LBM-FUSED-PUSH-PULL-AA-PATTERN-3D",
+  "registered_case_id": 242,
+  "impl_files": [
+    "src/tensorlbm/fused_push_pull3d.py",
+    "src/tensorlbm/solver3d.py"
+  ],
+  "entry": [
+    "benchmarks/verified/fused_push_pull_aa_pattern_3d/run.py"
+  ],
+  "run_artifacts": [
+    "benchmarks/verified/fused_push_pull_aa_pattern_3d/result.json",
+    "benchmarks/verified/fused_push_pull_aa_pattern_3d/verify.py"
+  ],
+  "tests": [
+    "tests/test_fused_push_pull3d.py"
+  ],
+  "integration_callers": [
+    "src/tensorlbm/solver3d.py:step_stream_collide3d (kernel=\"fused_push_pull\" dispatches to fused_push_pull_step3d; STEP_KERNELS_3D)",
+    "tests/test_fused_push_pull3d.py (documents the solver3d call site)"
+  ],
+  "benchmark": {
+    "case": "3d_taylor_green_decay_d3q19_bgk_fused_push_pull_vs_ab",
+    "ref": "closed-form single-mode 3-D Taylor-Green Stokes mode (tensorlbm.xval_mpi_ghost_fused.case.TGV; Krueger 2016 ch.13)",
+    "ref_vs_got": [
+      {"metric": "u_rel_l2_n16", "ref": "closed-form 3-D TGV", "got": "see result.json grids[0].arms (10.09% fused == ab)", "gate": "<15%", "pass": true, "target_3pct": false},
+      {"metric": "u_rel_l2_n24", "ref": "closed-form 3-D TGV", "got": "see result.json grids[1].arms (5.06%)", "gate": "<15%", "pass": true, "target_3pct": false},
+      {"metric": "u_rel_l2_n32", "ref": "closed-form 3-D TGV", "got": "see result.json grids[2].arms (3.98%)", "gate": "<15%", "pass": true, "target_3pct": false},
+      {"metric": "equivalence_max_abs_fused_minus_pull_collide", "ref": 0.0, "got": 0.0, "gate": "<1e-13", "pass": true},
+      {"metric": "mass_drift_rel_max", "ref": 0.0, "got": "see result.json (<=1e-14)", "gate": "<1e-12", "pass": true},
+      {"metric": "rate_excess_rel_finest", "ref": "<0.03", "got": "see result.json grids[2] (1.93%)", "pass": true},
+      {"metric": "dispersion_c_spread", "ref": "<1.3", "got": "see result.json (0.459/0.462/0.500 -> 1.09)", "pass": true}
+    ],
+    "honest_fail": "3% self-target NOT met at this ladder (re_k=1.0-2.0 borderline nonlinear regime); owner 15% gate met at all grids. verify.py (machine referee) exits 0."
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/verified/fused_push_pull_aa_pattern_3d/run.py && PYTHONPATH=src python3 benchmarks/verified/fused_push_pull_aa_pattern_3d/verify.py",
+  "report": "docs/m29657/REPORT.md (tensor_reports id=26892)"
+}
