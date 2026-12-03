@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P315W1-N04 MHD ledger](migrations/mhd-p315w1-n04-placement-2026-12-02.json)
+places the launch and plot scripts with the benchmark, records reduced CPU
+path compatibility, and preserves the published report and its historical scope.
+
 The [packaged reference and user-demo ledger](migrations/packaged-reference-and-user-demo-2026-11-28.json) removes the package fallback dependency on a root script and places the documented GIF demonstration in examples. No reference values or solver algorithms changed.
 
 The [P482 report-helper ledger](migrations/p482-report-helper-handoff-2026-11-28.json) archives two historical report generators that referenced the frozen checkout. The stable report and original input checksums are preserved; report regeneration uses an ignored output path and no new scientific verdict is assigned.

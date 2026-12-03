@@ -84,6 +84,8 @@ def build_markdown(acc: dict, hart: dict, sher: dict, damp: dict, pois: dict) ->
     add = lines.append
     add("# 节点 p315w1-n04 · LBM 磁流体动力学验证面：Hartmann 层流 + Shercliff 管流 + 磁场阻尼衰减率")
     add("")
+    add("[算例索引与迁移核验](../benchmarks/case_pool/mhd_p315w1_n04/README.md)")
+    add("")
     add(
         f"**仓** TensorLBM · **模块** `tensorlbm.mhd`（`hartmann` / `shercliff` / `damping`） · "
         f"**生成** {acc['generated_at']} · **网格阶梯** ny = {ny_list} · "
@@ -91,7 +93,7 @@ def build_markdown(acc: dict, hart: dict, sher: dict, damp: dict, pois: dict) ->
     )
     add("")
     add(
-        f"**验收结论**（机器判据，全部数字由 `scripts/run_p315w1_n04_mhd.py` 程序化写入 "
+        f"**验收结论**（机器判据，全部数字由 `benchmarks/case_pool/mhd_p315w1_n04/run_p315w1_n04_mhd.py` 程序化写入 "
         f"`artifacts/mhd_p315w1_n04/acceptance.json`）：`all_passed = "
         f"{str(acc['all_passed']).lower()}`，累计墙钟 {acc['wall_clock_s']} s。"
     )
@@ -153,10 +155,10 @@ def build_markdown(acc: dict, hart: dict, sher: dict, damp: dict, pois: dict) ->
         "两者应相差 <2 %）。"
     )
     add(
-        "* **工具链**：`scripts/run_p315w1_n04_mhd.py`（分片模式：每个「分支×Ha」是独立进程，"
+        "* **工具链**：`benchmarks/case_pool/mhd_p315w1_n04/run_p315w1_n04_mhd.py`（分片模式：每个「分支×Ha」是独立进程，"
         "7 个分片并行；集群作业因排队长（>25 min 未派发）被撤销，改在控制面分片执行，"
         "单分片墙钟 0.5–4 min）→ `artifacts/mhd_p315w1_n04/*.json`（含每档网格剖面原始数组）→ "
-        "`scripts/plot_p315w1_n04_mhd.py`（图）→ 本报告（数字零手抄；acceptance 汇总墙钟 "
+        "`benchmarks/case_pool/mhd_p315w1_n04/plot_p315w1_n04_mhd.py`（图）→ 本报告（数字零手抄；acceptance 汇总墙钟 "
         f"{acc['wall_clock_s']} s）。"
     )
     add("")
@@ -329,7 +331,7 @@ def build_markdown(acc: dict, hart: dict, sher: dict, damp: dict, pois: dict) ->
     add("")
     add(
         f"节点 `{acc['node']}` · 仓 `{acc['repo']}` · 复现命令 "
-        "`python scripts/run_p315w1_n04_mhd.py --with-tests && python scripts/plot_p315w1_n04_mhd.py`"
+        "`python benchmarks/case_pool/mhd_p315w1_n04/run_p315w1_n04_mhd.py --with-tests && python benchmarks/case_pool/mhd_p315w1_n04/plot_p315w1_n04_mhd.py`"
     )
     add("")
     return "\n".join(lines)
