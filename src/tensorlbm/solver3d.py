@@ -690,6 +690,59 @@ def inversion_gradient_3d(f0, f_obs, steps, tau0=0.62, lr=0.5, iters=25,
                        segment=segment, dtype=dtype, device=device)
 
 
+# ---------------------------------------------------------------------------
+# Step-level kernel dispatch (anchor XVAL-LBM-FUSED-PUSH-PULL-AA-PATTERN, 3-D)
+# ---------------------------------------------------------------------------
+# Mirrors :func:`tensorlbm.solver.step_stream_collide` (2-D) for the D3Q19
+# lattice: the same two step-level kernels, so a driver can select the
+# textbook AB pattern or the upstream fused push-pull kernel by one flag.
+
+STEP_KERNELS_3D: tuple[str, ...] = ("ab", "fused_push_pull")
+
+
+def step_stream_collide3d(
+    f: torch.Tensor, tau: float, *, kernel: str = "ab"
+) -> torch.Tensor:
+    """Advance periodic D3Q19 populations by one BGK timestep with a chosen kernel.
+
+    Parameters
+    ----------
+    f:
+        Populations, shape ``(19, nz, ny, nx)``; direction order of
+        :data:`tensorlbm.d3q19.C`.
+    tau:
+        BGK relaxation time, ``> 0.5`` (validated inside the kernel).
+    kernel:
+        ``"ab"`` (default) -- textbook AB pattern,
+        ``stream3d_gather(collide_bgk3d(f))``: a post-collision field is
+        materialised, then permuted.  ``"fused_push_pull"`` -- the upstream
+        fused kernel (:func:`tensorlbm.fused_push_pull3d.fused_push_pull_step3d`):
+        pull the shifted neighbours, moments from the pulled set, relax, write
+        the next buffer; no intermediate "streamed but not yet collided" field.
+
+    Returns
+    -------
+    torch.Tensor
+        Populations at ``t+1``, shape ``(19, nz, ny, nx)``, same dtype/device.
+
+    Notes
+    -----
+    Both kernels assume **periodic** boundaries.  The fused populations carry
+    one additional collision relative to AB; the exact same-order reference is
+    ``collide_bgk3d(stream3d_gather(f))`` (pinned in
+    ``tests/test_fused_push_pull3d.py`` and the referee
+    ``benchmarks/verified/fused_push_pull_aa_pattern_3d/``).
+    """
+    if kernel == "ab":
+        # Same call pair the 3-D AB drivers in the library use.
+        return stream3d_gather(collide_bgk3d(f, tau))
+    if kernel == "fused_push_pull":
+        from .fused_push_pull3d import fused_push_pull_step3d
+
+        return fused_push_pull_step3d(f, tau)
+    raise ValueError(f"unknown kernel {kernel!r}; expected one of {STEP_KERNELS_3D}")
+
+
 __all__ = [
     "collide_bgk3d",
     "collide_mrt3d",
@@ -703,4 +756,6 @@ __all__ = [
     "stream3d_roll",
     "correct_mass3d",
     "inversion_gradient_3d",
+    "STEP_KERNELS_3D",
+    "step_stream_collide3d",
 ]
