@@ -1,0 +1,30 @@
+{
+  "scope": "Historical R2 five-point discrete comparison and its separate continuum audit, and R3 fourth-order continuum comparison. Preserve each verdict and reference, with current scientific acceptance unevaluated.",
+  "criteria": {
+    "r2": "Relative error at most 5% for critical wavenumber and the selected rate against the five-point discrete reference. The independent continuum audit applies the separate 5% continuum gate.",
+    "r3": "Relative error at most 5% for critical wavenumber and the selected rate against the continuum reference."
+  },
+  "source": [
+    "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/run.py",
+    "src/tensorlbm/multiphase.py",
+    "src/tensorlbm/phasefield/operators.py"
+  ],
+  "config": [
+    "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/README.md"
+  ],
+  "reference_files": [
+    "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/case.json"
+  ],
+  "results": [
+    "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/verdict.json",
+    "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/evidence/r3/verdict.json"
+  ],
+  "evidence": [
+    "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/audit.json",
+    "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/evidence/r3/audit.json",
+    "docs/architecture/migrations/ch-r3-evidence-and-source-provenance-2026-12-04.json"
+  ]
+}

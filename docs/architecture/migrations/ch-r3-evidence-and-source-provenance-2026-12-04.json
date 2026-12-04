@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "main_revision": "6323cd058f28856212b27e623ed9ddf6310b900c",
+  "source_prs": [
+    3287,
+    3288
+  ],
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "entries": [
+    {
+      "original_commit": "7695490686e5c06569261c2e95d8951c6db78069",
+      "old_path": "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/audit.json",
+      "new_path": "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/audit.json",
+      "original_git_blob": "87ab9d38b0eaab854af18c27b30d57486b1e3655",
+      "original_sha256": "9714061af1022cbe7b6154e7fdf95d4432136736c0e00aa3060f931266a4520d",
+      "size_bytes": 8186
+    },
+    {
+      "original_commit": "7695490686e5c06569261c2e95d8951c6db78069",
+      "old_path": "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/verdict.json",
+      "new_path": "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/verdict.json",
+      "original_git_blob": "983b29df60d6ed3b3ffe555b8c4f2dd32451f50f",
+      "original_sha256": "8484c01648b88fcef46380981481f6b366f564362560488ab70ba3cfb0f78d75",
+      "size_bytes": 29975
+    },
+    {
+      "original_commit": "6323cd058f28856212b27e623ed9ddf6310b900c",
+      "old_path": "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/audit.json",
+      "new_path": "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/evidence/r3/audit.json",
+      "original_git_blob": "10fb577d1e368132e2eb9342cfa663709178d3fc",
+      "original_sha256": "8e9ea860fa52cd8bd5a02dd36cf2c9857ee7524c173315089c354df4332af28b",
+      "size_bytes": 5423
+    },
+    {
+      "original_commit": "6323cd058f28856212b27e623ed9ddf6310b900c",
+      "old_path": "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/verdict.json",
+      "new_path": "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/evidence/r3/verdict.json",
+      "original_git_blob": "5e0f5f03e72944413b3405321d93f2ee6b44f710",
+      "original_sha256": "2ab340a68fad8afba7da597a883b521bfc19ec4429f7127f7067ec182666ebed",
+      "size_bytes": 30658
+    },
+    {
+      "original_commit": "65a7b903325c2f4b84f94f59ea2acb66a3b354aa",
+      "old_path": "src/tensorlbm/multiphase.py",
+      "new_path": "development/verification/scmp-two-component-planar-interface/multiphase.py.txt",
+      "original_git_blob": "ccb304f1f8f96cd4211d44b794128ba9e37eceb6",
+      "original_sha256": "9f6002909568fab679ddbb633eb6664b21c3c74e378a9902777bd0efc4feb280",
+      "size_bytes": 63598
+    }
+  ],
+  "registered_case_id": "campaign:LBM-CH-DISPERSION-SINGLE-MODE",
+  "compatibility": {
+    "published_r2": "The original report, verdict and audit path identify the five-point experiment; the replay command selects order 2 explicitly.",
+    "published_r3": "The R3 verdict and separate audit retain their exact incoming bytes at case-local evidence/r3 paths. The previous R3 URLs remain available by their source revision.",
+    "source_snapshot": "The tracked .py.txt is an inert copy of the exact SCMP provenance input. The live package remains src/tensorlbm and uses the current multiphase.py.",
+    "output_contract": "The current runner retains its default order 4 and output files under --out. The guard prevents direct or symlink writes into the published case."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

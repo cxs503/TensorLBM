@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.join(HERE, "tools"))
 import collision_claim_registry as ccr  # noqa: E402
 
 
-def test_registry_kernels_import_and_conserve():
+def test_registry_kernels_import_and_conserve(float64_default_dtype):
     """R3: every AVAILABLE registry cell must exist and conserve mass/momentum."""
     matrix = ccr.registry_matrix()
     n_cells = 0
@@ -37,7 +37,7 @@ def test_registry_kernels_import_and_conserve():
     assert n_cells >= 14
 
 
-def test_shear_relaxation_is_tau_controlled():
+def test_shear_relaxation_is_tau_controlled(float64_default_dtype):
     """Every registered kernel must relax deviatoric stress by (1 - 1/tau)."""
     for lattice, row in ccr.registry_matrix().items():
         for family, cell in row.items():
@@ -58,7 +58,7 @@ def test_claim_extraction_finds_kbc_and_cumulant_surfaces():
     assert any(c.source.startswith("README") for c in claims)
 
 
-def test_unbacked_claim_is_flagged(monkeypatch):
+def test_unbacked_claim_is_flagged(monkeypatch, float64_default_dtype):
     """R1: a claim whose family is not graded REAL must fail the check."""
     ledger = ccr.build_ledger()
     for rec in ledger["families"].values():
@@ -68,7 +68,7 @@ def test_unbacked_claim_is_flagged(monkeypatch):
     assert any(f["gate"] == "R1" for f in res["fails"])
 
 
-def test_stale_withholding_is_flagged(monkeypatch):
+def test_stale_withholding_is_flagged(monkeypatch, float64_default_dtype):
     """R2: a WITHHELD doc line for a family graded REAL must fail the check."""
 
     class FakeClaim:
@@ -90,7 +90,7 @@ def test_stale_withholding_is_flagged(monkeypatch):
     assert any(f["gate"] == "R2" and f["family"] == "KBC" for f in res["fails"])
 
 
-def test_ledger_file_is_regenerable_and_matches_grades():
+def test_ledger_file_is_regenerable_and_matches_grades(float64_default_dtype):
     """The committed ledger must be reproducible from the current sources."""
     if not os.path.exists(ccr.LEDGER):
         pytest.skip("ledger not generated yet")

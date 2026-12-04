@@ -150,7 +150,7 @@ def test_mrt_shear_rate_sets_nu_and_energy_rate_sets_zeta():
 # --------------------------------------------------------------------------- #
 # solver round trip (small, fast)
 # --------------------------------------------------------------------------- #
-def test_measured_shear_decay_matches_derived_viscosity():
+def test_measured_shear_decay_matches_derived_viscosity(float64_default_dtype):
     """One real D2Q9 BGK run through ``tensorlbm.solver`` against the derivation."""
     import numpy as np
     import torch
@@ -158,7 +158,6 @@ def test_measured_shear_decay_matches_derived_viscosity():
     from tensorlbm.d2q9 import equilibrium, macroscopic
     from tensorlbm.solver import collide_bgk, stream
 
-    torch.set_default_dtype(torch.float64)
     nx, ny, tau = 32, 8, 0.8
     k = 2.0 * math.pi / nx
     profile = torch.sin(k * torch.arange(nx, dtype=torch.float64)).view(1, nx).expand(ny, nx)
