@@ -17,6 +17,8 @@
 | **re1000/** | Re=1000（高 Re 多涡） | **RLBM** | 192²/256² | 1.14%→1.05% | MRT 在 Re≥576 失稳→RLBM 修复 |
 | **3d/** | 3D 展向周期 Re=400 | MRT | 96²×24/128²×32 | 1.96%→1.38% | 3D 顶盖 BC（z 对角对 17/18 修复） |
 
+另见 [Re=100 BGK 历史对照](../../cross_validation/cavity_re100_bgk/README.md)，其中 u 中线误差未达到该对照预定的 3% 门槛。
+
 ## 共性模块
 
 - solver.collide_mrt / collide_rlbm + stream + d2q9
