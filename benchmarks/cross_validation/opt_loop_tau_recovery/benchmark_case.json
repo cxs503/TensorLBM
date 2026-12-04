@@ -1,35 +1,91 @@
 {
-  "scope": "Historical m15399 Taylor\u2013Green tau/Re recovery from 18 inversions and the separate m30016 scoped replay. Preserve the known evidence gap and its legacy verdicts. Current scientific acceptance is unevaluated.",
+  "scope": "Taylor–Green tau/Re recovery across the original m15399 campaign, the m30016 scoped replay, and the distinct m30021 delivery with the m30119 coverage audit. Current full scientific acceptance is unevaluated.",
   "criteria": {
     "protocol": "docs/OPT_LOOP_TAU_RECOVERY.md",
-    "primary": "Relative absolute Reynolds-number recovery error less than 3%, across the three prescribed seeds and specified arms."
+    "primary": "Relative absolute Reynolds-number recovery error less than 3%, across the three prescribed seeds and specified arms.",
+    "m15399_original_evidence": {
+      "reason": "Original campaign JSON and figure are absent from the inspected Git trees. The later independent audit retained only the twin16 seed-0 replay JSON and its derivative figure.",
+      "missing_original_results": [
+        "artifacts/opt_loop_tau_recovery.json",
+        "figures/opt_loop_tau_recovery.png"
+      ]
+    },
+    "m30021_coverage": {
+      "expected_gated_pairs": 15,
+      "historical_observed_gated_pairs": 12,
+      "missing_historical_gated_pairs": [
+        [
+          "analytic32",
+          0
+        ],
+        [
+          "analytic32",
+          1
+        ],
+        [
+          "analytic32",
+          2
+        ]
+      ],
+      "current_full_acceptance": "not_evaluated"
+    }
   },
   "source": [
     "src/tensorlbm/opt_loop_tau_recovery.py",
-    "tests/test_opt_loop_tau_recovery.py"
+    "tests/test_opt_loop_tau_recovery.py",
+    "benchmarks/LBM-OPTLOOP-TAU-RE/run.py"
   ],
-  "config": [],
+  "config": [
+    "benchmarks/LBM-OPTLOOP-TAU-RE/case.json"
+  ],
   "documentation": [
     "benchmarks/cross_validation/opt_loop_tau_recovery/README.md",
     "docs/OPT_LOOP_TAU_RECOVERY.md",
     "docs/opt_loop_tau_recovery_report.md",
     "docs/board_audit/m15449/REPORT.md",
-    "docs/m30016/AUDIT.md"
+    "docs/m30016/AUDIT.md",
+    "benchmarks/LBM-OPTLOOP-TAU-RE/README.md",
+    "docs/m30021/README.md",
+    "docs/m30119/README.md",
+    "docs/m30119/report.md"
   ],
-  "reference_files": [],
-  "results": [],
+  "reference_files": [
+    "benchmarks/LBM-OPTLOOP-TAU-RE/case.json"
+  ],
+  "results": [
+    "benchmarks/LBM-OPTLOOP-TAU-RE/results.json",
+    "benchmarks/LBM-OPTLOOP-TAU-RE/verdict.json"
+  ],
   "evidence": [
     "docs/m30016/audit_repro_twin16_seed0.json",
     "docs/m30016/audit_repro_convergence.png",
     "docs/board_audit/m15449/audit_evidence.json",
     "development/audit/m30016/verdict_upsert.sql",
-    "docs/architecture/migrations/opt-loop-m30016-evidence-2026-12-04.json"
-  ],
-  "historical_evidence_gap": {
-    "reason": "Original campaign JSON and figure are absent from the inspected Git trees. The later independent audit retained only the twin16 seed-0 replay JSON and its derivative figure.",
-    "missing_original_results": [
-      "artifacts/opt_loop_tau_recovery.json",
-      "figures/opt_loop_tau_recovery.png"
-    ]
-  }
+    "docs/architecture/migrations/opt-loop-m30016-evidence-2026-12-04.json",
+    "docs/m30021/artifacts/convergence/analytic16_fixed_seed0.json",
+    "docs/m30021/artifacts/convergence/analytic16_fixed_seed1.json",
+    "docs/m30021/artifacts/convergence/analytic16_fixed_seed2.json",
+    "docs/m30021/artifacts/convergence/analytic16_seed0.json",
+    "docs/m30021/artifacts/convergence/analytic16_seed1.json",
+    "docs/m30021/artifacts/convergence/analytic16_seed2.json",
+    "docs/m30021/artifacts/convergence/twin16_noise0.2_seed0.json",
+    "docs/m30021/artifacts/convergence/twin16_noise0.2_seed1.json",
+    "docs/m30021/artifacts/convergence/twin16_noise0.2_seed2.json",
+    "docs/m30021/artifacts/convergence/twin16_noise1.0_seed0.json",
+    "docs/m30021/artifacts/convergence/twin16_noise1.0_seed1.json",
+    "docs/m30021/artifacts/convergence/twin16_noise1.0_seed2.json",
+    "docs/m30021/artifacts/convergence/twin16_seed0.json",
+    "docs/m30021/artifacts/convergence/twin16_seed1.json",
+    "docs/m30021/artifacts/convergence/twin16_seed2.json",
+    "docs/m30021/artifacts/opt_loop_tau_recovery.json",
+    "docs/m30021/artifacts/shard_a0.json",
+    "docs/m30021/artifacts/shard_a1.json",
+    "docs/m30021/artifacts/shard_a2.json",
+    "docs/m30021/artifacts/shard_a3.json",
+    "docs/m30021/artifacts/shard_a4.json",
+    "docs/m30021/opt_loop_tau_recovery.png",
+    "docs/m30119/fig_gate_check.png",
+    "docs/m30119/table_rows.md",
+    "docs/architecture/migrations/opt-loop-m30021-coverage-2026-12-05.json"
+  ]
 }

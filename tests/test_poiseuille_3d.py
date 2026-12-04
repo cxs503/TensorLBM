@@ -46,11 +46,10 @@ ARTIFACT = (
 
 
 @pytest.fixture(autouse=True)
-def _single_thread() -> None:
+def _single_thread(float64_default_dtype) -> None:
     """Tiny 3D tensors: torch's thread dispatch would dominate wall clock."""
     saved = torch.get_num_threads()
     torch.set_num_threads(1)
-    torch.set_default_dtype(torch.float64)
     try:
         yield
     finally:
@@ -61,11 +60,13 @@ def _single_thread() -> None:
 def ladder() -> dict:
     """The full 4-rung ladder, computed once per session."""
     saved = torch.get_num_threads()
+    previous_dtype = torch.get_default_dtype()
     torch.set_num_threads(1)
     torch.set_default_dtype(torch.float64)
     try:
         return run_ladder()
     finally:
+        torch.set_default_dtype(previous_dtype)
         torch.set_num_threads(saved)
 
 
@@ -73,11 +74,13 @@ def ladder() -> dict:
 def recheck() -> dict:
     """L=8 re-run with 1.5x the ladder step count, full profile kept."""
     saved = torch.get_num_threads()
+    previous_dtype = torch.get_default_dtype()
     torch.set_num_threads(1)
     torch.set_default_dtype(torch.float64)
     try:
         return run_duct_case(length=10, steps=3000, nx=4, tau=1.0, u_nominal=0.05)
     finally:
+        torch.set_default_dtype(previous_dtype)
         torch.set_num_threads(saved)
 
 

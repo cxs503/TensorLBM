@@ -1,0 +1,592 @@
+{
+  "anchor": "GAP-DIFFLBM-ADJOINT-VERDICT",
+  "schema": "tensorlbm/adjoint-verdict-diff-lbm/v1",
+  "mode": "quick",
+  "generated_at": "2026-12-04T05:33:10Z",
+  "environment": {
+    "python": "3.11.6",
+    "torch": "2.13.0",
+    "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+    "machine": "loongarch64",
+    "threads": 4,
+    "device": "cpu"
+  },
+  "predeclared": {
+    "objective": "lift (C_L, momentum-exchange force, normalised by 0.5*rho0*u_bulk^2*D)",
+    "parameter": "y_c (disk centre, transverse)",
+    "gate": "cos(g_AD, g_surrogate) >= 0.99 required for the optimisation path",
+    "fd_steps": [
+      1.0,
+      0.5
+    ],
+    "unroll_sweep": [
+      25,
+      50,
+      100
+    ],
+    "opt_step_lattice_units": 2.0,
+    "solver_tol": 1e-09,
+    "max_steps": 6000
+  },
+  "configs": {
+    "Q_yc050": {
+      "name": "Q_yc050",
+      "config": {
+        "nx": 48,
+        "ny": 32,
+        "diameter": 6.0,
+        "y_c": 15.5,
+        "y_c_over_H": 0.5,
+        "tau": 0.56,
+        "nu": 0.020000000000000018,
+        "u_bulk": 0.05,
+        "epsilon": 0.4,
+        "wall_thickness": 3,
+        "reynolds": 14.99999999999999,
+        "mach": 0.08660254037844388,
+        "blockage_D_over_H": 0.23076923076923078,
+        "cells_per_diameter": 7.5,
+        "roles": [
+          "smoke-scale",
+          "yc=0.50H"
+        ]
+      },
+      "fd": {
+        "y_c_h=1.0": {
+          "C_L_plus": -0.0030285681235161133,
+          "C_L_minus": 0.003028568123841779,
+          "dJ_dy_c": -0.003028568123678946,
+          "steps_plus": 6000,
+          "steps_minus": 6000,
+          "residual_plus": 1.0,
+          "residual_minus": 1.0
+        },
+        "y_c_h=0.5": {
+          "C_L_plus": -0.001498466894241564,
+          "C_L_minus": 0.0014984668943303818,
+          "dJ_dy_c": -0.002996933788571946,
+          "steps_plus": 6000,
+          "steps_minus": 6000,
+          "residual_plus": 1.0,
+          "residual_minus": 1.0
+        },
+        "extrapolated": {
+          "dJ_dy_c": -0.0029863890102029456,
+          "formula": "2-point Richardson extrapolation in h^2"
+        },
+        "reference": -0.0029863890102029456,
+        "x_c_h": {
+          "h": 1.0,
+          "C_L_plus": 5.921189464667501e-14,
+          "C_L_minus": 1.480297366166875e-13,
+          "dJ_dx_c": -4.440892098500625e-14
+        },
+        "reference_vector": [
+          -0.0029863890102029456,
+          -4.440892098500625e-14
+        ]
+      },
+      "ad": {
+        "n=25": {
+          "dJ_dy_c": 0.002984720421680166,
+          "grad": {
+            "y_c": 0.002984720421680166
+          },
+          "grad_vector": [
+            0.002984720421680166
+          ],
+          "differentiate": [
+            "y_c"
+          ],
+          "objective": -6.631732200427601e-14,
+          "n_unroll": 25,
+          "window": 25,
+          "y_c": 15.5,
+          "shape_derivative_only": false,
+          "includes_flow_response": true,
+          "optimization_path_eligible": true,
+          "method": "unrolled discrete adjoint (AD through the LBM step chain)",
+          "wall_seconds": 0.2,
+          "rel_error_vs_fd": 1.9994412688644785
+        },
+        "n=50": {
+          "dJ_dy_c": 0.002636834339444482,
+          "grad": {
+            "y_c": 0.002636834339444482
+          },
+          "grad_vector": [
+            0.002636834339444482
+          ],
+          "differentiate": [
+            "y_c"
+          ],
+          "objective": -9.888386405994728e-14,
+          "n_unroll": 50,
+          "window": 50,
+          "y_c": 15.5,
+          "shape_derivative_only": false,
+          "includes_flow_response": true,
+          "optimization_path_eligible": true,
+          "method": "unrolled discrete adjoint (AD through the LBM step chain)",
+          "wall_seconds": 0.4,
+          "rel_error_vs_fd": 1.8829507242478403
+        },
+        "n=100": {
+          "dJ_dy_c": 0.0008728639647350964,
+          "grad": {
+            "y_c": 0.0008728639647350964
+          },
+          "grad_vector": [
+            0.0008728639647350964
+          ],
+          "differentiate": [
+            "y_c"
+          ],
+          "objective": 1.107262429892823e-13,
+          "n_unroll": 100,
+          "window": 50,
+          "y_c": 15.5,
+          "shape_derivative_only": false,
+          "includes_flow_response": true,
+          "optimization_path_eligible": true,
+          "method": "unrolled discrete adjoint (AD through the LBM step chain)",
+          "wall_seconds": 0.8,
+          "rel_error_vs_fd": 1.2922807315969125
+        },
+        "reference": 0.0008728639647350964,
+        "vector": [
+          0.0008728639647350964,
+          -6.173397042221567e-15
+        ],
+        "rel_error_vector": [
+          1.2922807315969125,
+          0.8609874569052042
+        ]
+      },
+      "frozen": {
+        "dJ_dy_c": 0.005251554733855329,
+        "grad": {
+          "y_c": 0.005251554733855329,
+          "x_c": -6.375698668866213e-14
+        },
+        "grad_vector": [
+          0.005251554733855329,
+          -6.375698668866213e-14
+        ],
+        "differentiate": [
+          "y_c",
+          "x_c"
+        ],
+        "objective": -8.881784197001251e-14,
+        "method": "frozen-field: derivative through the geometry weight only",
+        "shape_derivative_only": true,
+        "includes_flow_response": false,
+        "optimization_path_eligible": false,
+        "cos_vs_ad": 1.0,
+        "cos_vs_ad_y_only": 1.0,
+        "cos_vs_fd": -1.0,
+        "amplitude_ratio_vs_ad": 6.016464129607083,
+        "vector_norm_ratio_vs_ad": 6.016464129607083,
+        "rel_error_vs_fd": 2.7584965374281394
+      },
+      "ship": {
+        "dJ_dy_c": -0.0006379517209115842,
+        "grad": {
+          "y_c": -0.0006379517209115842,
+          "x_c": 2.7138935630027777e-14
+        },
+        "grad_vector": [
+          -0.0006379517209115842,
+          2.7138935630027777e-14
+        ],
+        "raw_node_sum": -4.784637906836883e-06,
+        "n_boundary_nodes": 14,
+        "objective_value_proxy": 1.8504281765717445e-16,
+        "method": "adjoint.adjoint_sensitivity (frozen field, lift proxy)",
+        "shape_derivative_only": true,
+        "includes_flow_response": false,
+        "optimization_path_eligible": false,
+        "flags_in_result": {
+          "shape_derivative_only": true,
+          "includes_flow_response": false,
+          "optimization_path_eligible": false
+        },
+        "cos_vs_ad": -1.0,
+        "cos_vs_ad_y_only": -1.0,
+        "cos_vs_fd": 1.0,
+        "amplitude_ratio_vs_ad": 0.7308718731505829,
+        "vector_norm_ratio_vs_ad": 0.7308718731505829,
+        "rel_error_vs_fd": 0.7863802342119418
+      },
+      "trajectory": {
+        "ad": {
+          "y_c_from": 15.5,
+          "y_c_to": 17.5,
+          "C_L_from": 0.0,
+          "C_L_to": -0.006307871030664102,
+          "delta_C_L": -0.006307871030664102,
+          "improved": false,
+          "steps": 6000
+        },
+        "frozen": {
+          "y_c_from": 15.5,
+          "y_c_to": 17.5,
+          "C_L_from": 0.0,
+          "C_L_to": -0.006307871030664102,
+          "delta_C_L": -0.006307871030664102,
+          "improved": false,
+          "steps": 6000
+        },
+        "ship": {
+          "y_c_from": 15.5,
+          "y_c_to": 13.5,
+          "C_L_from": 0.0,
+          "C_L_to": 0.00630787103060489,
+          "delta_C_L": 0.00630787103060489,
+          "improved": true,
+          "steps": 6000
+        }
+      },
+      "base": {
+        "C_L": 0.0,
+        "C_D": 0.16728843330427637,
+        "steps": 6000,
+        "residual": 1.0,
+        "wall_seconds": 14.6,
+        "mass_drift": -7.223661668831483e-10
+      },
+      "decomposition": {
+        "direct_term": 0.005251554733855329,
+        "flow_response_term": -0.004378690769120233,
+        "total_unrolled_ad": 0.0008728639647350964,
+        "flow_response_fraction_of_total": -5.016464129607083,
+        "direct_term_x_c": -6.375698668866213e-14,
+        "flow_response_term_x_c": 5.758358964644056e-14
+      },
+      "verdict": {
+        "cos_gate": 0.99,
+        "cos_ship_vs_ad": -1.0,
+        "cos_frozen_vs_ad": 1.0,
+        "cos_ship_vs_ad_y_only": -1.0,
+        "cos_frozen_vs_ad_y_only": 1.0,
+        "ship_passes_gate": false,
+        "frozen_passes_gate": true,
+        "ad_matches_fd": false,
+        "ad_rel_error_vs_fd": 1.2922807315969125,
+        "ship_admissible": false,
+        "frozen_admissible": true
+      }
+    },
+    "Q_yc055": {
+      "name": "Q_yc055",
+      "config": {
+        "nx": 48,
+        "ny": 32,
+        "diameter": 6.0,
+        "y_c": 16.8,
+        "y_c_over_H": 0.55,
+        "tau": 0.56,
+        "nu": 0.020000000000000018,
+        "u_bulk": 0.05,
+        "epsilon": 0.4,
+        "wall_thickness": 3,
+        "reynolds": 14.99999999999999,
+        "mach": 0.08660254037844388,
+        "blockage_D_over_H": 0.23076923076923078,
+        "cells_per_diameter": 7.5,
+        "roles": [
+          "smoke-scale",
+          "yc=0.55H"
+        ]
+      },
+      "fd": {
+        "y_c_h=1.0": {
+          "C_L_plus": -0.007376736389671141,
+          "C_L_minus": -0.0008968604700380447,
+          "dJ_dy_c": -0.0032399379598165483,
+          "steps_plus": 6000,
+          "steps_minus": 6000,
+          "residual_plus": 1.0,
+          "residual_minus": 1.0
+        },
+        "y_c_h=0.5": {
+          "C_L_plus": -0.00561882086413945,
+          "C_L_minus": -0.0024112763195915927,
+          "dJ_dy_c": -0.0032075445445478574,
+          "steps_plus": 6000,
+          "steps_minus": 6000,
+          "residual_plus": 1.0,
+          "residual_minus": 1.0
+        },
+        "extrapolated": {
+          "dJ_dy_c": -0.0031967467394582935,
+          "formula": "2-point Richardson extrapolation in h^2"
+        },
+        "reference": -0.0031967467394582935,
+        "x_c_h": {
+          "h": 1.0,
+          "C_L_plus": -0.003972189608406987,
+          "C_L_minus": -0.003972189575248326,
+          "dJ_dx_c": -1.6579330790189584e-11
+        },
+        "reference_vector": [
+          -0.0031967467394582935,
+          -1.6579330790189584e-11
+        ]
+      },
+      "ad": {
+        "n=25": {
+          "dJ_dy_c": 0.0032326064762393785,
+          "grad": {
+            "y_c": 0.0032326064762393785
+          },
+          "grad_vector": [
+            0.0032326064762393785
+          ],
+          "differentiate": [
+            "y_c"
+          ],
+          "objective": -0.003967312661920629,
+          "n_unroll": 25,
+          "window": 25,
+          "y_c": 16.8,
+          "shape_derivative_only": false,
+          "includes_flow_response": true,
+          "optimization_path_eligible": true,
+          "method": "unrolled discrete adjoint (AD through the LBM step chain)",
+          "wall_seconds": 0.3,
+          "rel_error_vs_fd": 2.0112175720204726
+        },
+        "n=50": {
+          "dJ_dy_c": 0.0028768057454683703,
+          "grad": {
+            "y_c": 0.0028768057454683703
+          },
+          "grad_vector": [
+            0.0028768057454683703
+          ],
+          "differentiate": [
+            "y_c"
+          ],
+          "objective": -0.003962369372151997,
+          "n_unroll": 50,
+          "window": 50,
+          "y_c": 16.8,
+          "shape_derivative_only": false,
+          "includes_flow_response": true,
+          "optimization_path_eligible": true,
+          "method": "unrolled discrete adjoint (AD through the LBM step chain)",
+          "wall_seconds": 0.4,
+          "rel_error_vs_fd": 1.8999166902899105
+        },
+        "n=100": {
+          "dJ_dy_c": 0.0009917191350367143,
+          "grad": {
+            "y_c": 0.0009917191350367143
+          },
+          "grad_vector": [
+            0.0009917191350367143
+          ],
+          "differentiate": [
+            "y_c"
+          ],
+          "objective": -0.003943096410766364,
+          "n_unroll": 100,
+          "window": 50,
+          "y_c": 16.8,
+          "shape_derivative_only": false,
+          "includes_flow_response": true,
+          "optimization_path_eligible": true,
+          "method": "unrolled discrete adjoint (AD through the LBM step chain)",
+          "wall_seconds": 0.7,
+          "rel_error_vs_fd": 1.3102276207231753
+        },
+        "reference": 0.0009917191350367143,
+        "vector": [
+          0.0009917191350367143,
+          0.003469103696332934
+        ],
+        "rel_error_vector": [
+          1.3102276207231753,
+          209242686.37941784
+        ]
+      },
+      "frozen": {
+        "dJ_dy_c": 0.005625767716013407,
+        "grad": {
+          "y_c": 0.005625767716013407,
+          "x_c": 0.008209427802424271
+        },
+        "grad_vector": [
+          0.005625767716013407,
+          0.008209427802424271
+        ],
+        "differentiate": [
+          "y_c",
+          "x_c"
+        ],
+        "objective": -0.003971818632149866,
+        "method": "frozen-field: derivative through the geometry weight only",
+        "shape_derivative_only": true,
+        "includes_flow_response": false,
+        "optimization_path_eligible": false,
+        "cos_vs_ad": 0.9484986727776034,
+        "cos_vs_ad_y_only": 1.0,
+        "cos_vs_fd": -0.5652854222114386,
+        "amplitude_ratio_vs_ad": 5.672742934223142,
+        "vector_norm_ratio_vs_ad": 2.7582825765360055,
+        "rel_error_vs_fd": 2.7598415434582484
+      },
+      "ship": {
+        "dJ_dy_c": -0.0006426787121890005,
+        "grad": {
+          "y_c": -0.0006426787121890005,
+          "x_c": -0.00042342319216774165
+        },
+        "grad_vector": [
+          -0.0006426787121890005,
+          -0.00042342319216774165
+        ],
+        "raw_node_sum": -4.8200903414175045e-06,
+        "n_boundary_nodes": 16,
+        "objective_value_proxy": 1.1047138577284052e-05,
+        "method": "adjoint.adjoint_sensitivity (frozen field, lift proxy)",
+        "shape_derivative_only": true,
+        "includes_flow_response": false,
+        "optimization_path_eligible": false,
+        "flags_in_result": {
+          "shape_derivative_only": true,
+          "includes_flow_response": false,
+          "optimization_path_eligible": false
+        },
+        "cos_vs_ad": -0.7585015954490425,
+        "cos_vs_ad_y_only": -1.0,
+        "cos_vs_fd": 0.8350540206592715,
+        "amplitude_ratio_vs_ad": 0.6480450860365904,
+        "vector_norm_ratio_vs_ad": 0.21330649865965748,
+        "rel_error_vs_fd": 0.7989585148375233
+      },
+      "trajectory": {
+        "ad": {
+          "y_c_from": 16.8,
+          "y_c_to": 18.8,
+          "C_L_from": -0.003972189606038511,
+          "C_L_to": -0.011376736023175717,
+          "delta_C_L": -0.0074045464171372056,
+          "improved": false,
+          "steps": 6000
+        },
+        "frozen": {
+          "y_c_from": 16.8,
+          "y_c_to": 18.8,
+          "C_L_from": -0.003972189606038511,
+          "C_L_to": -0.011376736023175717,
+          "delta_C_L": -0.0074045464171372056,
+          "improved": false,
+          "steps": 6000
+        },
+        "ship": {
+          "y_c_from": 16.8,
+          "y_c_to": 14.8,
+          "C_L_from": -0.003972189606038511,
+          "C_L_to": 0.002105386336233768,
+          "delta_C_L": 0.006077575942272279,
+          "improved": true,
+          "steps": 6000
+        }
+      },
+      "base": {
+        "C_L": -0.003972189606038511,
+        "C_D": 0.16817254744253177,
+        "steps": 6000,
+        "residual": 1.0,
+        "wall_seconds": 14.3,
+        "mass_drift": -7.241851562866941e-10
+      },
+      "decomposition": {
+        "direct_term": 0.005625767716013407,
+        "flow_response_term": -0.004634048580976692,
+        "total_unrolled_ad": 0.0009917191350367143,
+        "flow_response_fraction_of_total": -4.672742934223141,
+        "direct_term_x_c": 0.008209427802424271,
+        "flow_response_term_x_c": -0.004740324106091338
+      },
+      "verdict": {
+        "cos_gate": 0.99,
+        "cos_ship_vs_ad": -0.7585015954490425,
+        "cos_frozen_vs_ad": 0.9484986727776034,
+        "cos_ship_vs_ad_y_only": -1.0,
+        "cos_frozen_vs_ad_y_only": 1.0,
+        "ship_passes_gate": false,
+        "frozen_passes_gate": false,
+        "ad_matches_fd": false,
+        "ad_rel_error_vs_fd": 1.3102276207231753,
+        "ship_admissible": false,
+        "frozen_admissible": false
+      }
+    }
+  },
+  "wall_seconds": 291.75358963012695,
+  "summary": [
+    {
+      "config": "Q_yc050",
+      "reynolds": 14.99999999999999,
+      "C_L_base": 0.0,
+      "C_D_base": 0.16728843330427637,
+      "g_fd": -0.0029863890102029456,
+      "g_ad": 0.0008728639647350964,
+      "g_frozen": 0.005251554733855329,
+      "g_ship": -0.0006379517209115842,
+      "g_ad_vec": [
+        0.0008728639647350964,
+        -6.173397042221567e-15
+      ],
+      "g_fd_vec": [
+        -0.0029863890102029456,
+        -4.440892098500625e-14
+      ],
+      "ad_rel_err_vs_fd": 1.2922807315969125,
+      "cos_frozen_vs_ad": 1.0,
+      "cos_ship_vs_ad": -1.0,
+      "ratio_ship_vs_ad": 0.7308718731505829,
+      "g_ad_xc": -6.173397042221567e-15,
+      "g_fd_xc": -4.440892098500625e-14,
+      "ship_improved": true,
+      "ad_improved": false
+    },
+    {
+      "config": "Q_yc055",
+      "reynolds": 14.99999999999999,
+      "C_L_base": -0.003972189606038511,
+      "C_D_base": 0.16817254744253177,
+      "g_fd": -0.0031967467394582935,
+      "g_ad": 0.0009917191350367143,
+      "g_frozen": 0.005625767716013407,
+      "g_ship": -0.0006426787121890005,
+      "g_ad_vec": [
+        0.0009917191350367143,
+        0.003469103696332934
+      ],
+      "g_fd_vec": [
+        -0.0031967467394582935,
+        -1.6579330790189584e-11
+      ],
+      "ad_rel_err_vs_fd": 1.3102276207231753,
+      "cos_frozen_vs_ad": 0.9484986727776034,
+      "cos_ship_vs_ad": -0.7585015954490425,
+      "ratio_ship_vs_ad": 0.6480450860365904,
+      "g_ad_xc": 0.003469103696332934,
+      "g_fd_xc": -1.6579330790189584e-11,
+      "ship_improved": true,
+      "ad_improved": false
+    }
+  ],
+  "verdict": {
+    "gate": "cos < 0.99 => frozen-field surrogate is banned from the optimisation path",
+    "frozen_field_surrogate_banned": false,
+    "adjoint_py_declares_shape_derivative_only": true,
+    "adjoint_py_optimization_path_eligible": false,
+    "ad_matches_fd_all_configs": false,
+    "wall_seconds": 291.8
+  }
+}

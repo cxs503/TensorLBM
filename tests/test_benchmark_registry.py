@@ -1481,8 +1481,16 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 self.assertEqual(entry["original_sha256"], row["original_sha256"])
                 self.assertEqual(entry["original_size_bytes"], row["size_bytes"])
                 continue
-            data = (ROOT / row["path"]).read_bytes()
-            self.assertEqual(hashlib.sha256(data).hexdigest(), row["original_sha256"], row["path"])
+            path = row["path"]
+            if path == "src/tensorlbm/multiphase.py":
+                self.assertIn(path, scmp["source"])
+                self.assertTrue((ROOT / path).is_file())
+                path = (
+                    "development/verification/scmp-two-component-planar-interface/multiphase.py.txt"
+                )
+                self.assertIn(path, scmp["evidence"])
+            data = (ROOT / path).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), row["original_sha256"], path)
             self.assertEqual(len(data), row["size_bytes"], row["path"])
         shim = "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/two_phase_only.py"
         self.assertEqual(

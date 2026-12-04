@@ -1,0 +1,79 @@
+{
+  "anchor": "GAP-DIFFLBM-ADJOINT-VERDICT",
+  "mode": "paper",
+  "source_artifact": "docs/m30022/results_paper.json",
+  "rows": [
+    {
+      "config": "R1_yc050",
+      "Re": 39.999999999999964,
+      "C_L_base": -2.664535259100375e-13,
+      "g_fd_ref": -0.0011566207975081488,
+      "g_ad": 0.007543635129984685,
+      "g_frozen": 0.01696694169128324,
+      "g_ship": -0.0014835249738026632,
+      "ad_rel_err_vs_fd": 7.522133396042049,
+      "cos_frozen_vs_ad": 1.0,
+      "cos_ship_vs_ad": -1.0,
+      "amplitude_ratio_ship_vs_ad": 0.1966591634192248,
+      "ship_trajectory": {
+        "y_c_from": 47.5,
+        "y_c_to": 45.5,
+        "C_L_from": -2.664535259100375e-13,
+        "C_L_to": 0.002318715164761897,
+        "delta_C_L": 0.0023187151650283506,
+        "improved": true,
+        "steps": 30000
+      },
+      "ad_trajectory": {
+        "y_c_from": 47.5,
+        "y_c_to": 49.5,
+        "C_L_from": -2.664535259100375e-13,
+        "C_L_to": -0.0023187151651171685,
+        "delta_C_L": -0.002318715164850715,
+        "improved": false,
+        "steps": 30000
+      },
+      "ship_flags": {
+        "shape_derivative_only": true,
+        "includes_flow_response": false,
+        "optimization_path_eligible": false
+      }
+    },
+    {
+      "config": "R1_yc055",
+      "Re": 39.999999999999964,
+      "C_L_base": -0.005528680018596076,
+      "g_fd_ref": -0.0014563751294716099,
+      "g_ad": 0.007701059610492054,
+      "g_frozen": 0.01737948613887097,
+      "g_ship": -0.0014546104279672396,
+      "ad_rel_err_vs_fd": 6.287826916740943,
+      "cos_frozen_vs_ad": 0.9990457617784951,
+      "cos_ship_vs_ad": -0.9947292379954092,
+      "amplitude_ratio_ship_vs_ad": 0.18888445247008007,
+      "ship_trajectory": {
+        "y_c_from": 52.0,
+        "y_c_to": 50.0,
+        "C_L_from": -0.005528680018596076,
+        "C_L_to": -0.00290901585433545,
+        "delta_C_L": 0.002619664164260626,
+        "improved": true,
+        "steps": 30000
+      },
+      "ad_trajectory": {
+        "y_c_from": 52.0,
+        "y_c_to": 54.0,
+        "C_L_from": -0.005528680018596076,
+        "C_L_to": -0.008592917563277068,
+        "delta_C_L": -0.0030642375446809913,
+        "improved": false,
+        "steps": 30000
+      },
+      "ship_flags": {
+        "shape_derivative_only": true,
+        "includes_flow_response": false,
+        "optimization_path_eligible": false
+      }
+    }
+  ]
+}

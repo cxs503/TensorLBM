@@ -8,6 +8,7 @@ linear dispersion relation omega = Gamma*(tau_g-0.5)*s2*(A-kappa*s2) within
 from __future__ import annotations
 
 import math
+import runpy
 import sys
 from pathlib import Path
 
@@ -20,8 +21,8 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from tensorlbm.d2q9 import equilibrium
 from tensorlbm.multiphase import free_energy_step, init_free_energy_g
-from tensorlbm.solver import stream
 from tensorlbm.phasefield.operators import central_gradient_2d, laplacian_2d
+from tensorlbm.solver import stream
 
 
 @pytest.mark.parametrize("m", [4, 7, 11, 14, 15])
@@ -73,7 +74,9 @@ def test_ch_dispersion_single_mode(m: int) -> None:
 
     s2 = 4.0 * math.sin(k / 2.0) ** 2
     expected_discrete = Gamma * (tau_g - 0.5) * s2 * (A - kappa * s2)
-    rel_error = abs(measured - expected_discrete) / abs(expected_discrete) if expected_discrete else 0.0
+    rel_error = (
+        abs(measured - expected_discrete) / abs(expected_discrete) if expected_discrete else 0.0
+    )
 
     assert rel_error < 0.05, f"m={m}: relative error {rel_error:.4f} >= 0.05"
 
@@ -134,7 +137,9 @@ def test_ch_dispersion_kc_discrete() -> None:
     kc_discrete = math.pi / 2.0
     rel_err = abs(kc_sim - kc_discrete) / kc_discrete if kc_sim else 1.0
 
-    assert rel_err < 0.05, f"k_c_sim={kc_sim:.4f}, k_c_discrete={kc_discrete:.4f}, rel_err={rel_err:.4f}"
+    assert rel_err < 0.05, (
+        f"k_c_sim={kc_sim:.4f}, k_c_discrete={kc_discrete:.4f}, rel_err={rel_err:.4f}"
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -190,7 +195,7 @@ def test_laplacian_2d_4th_eigenvalue_matches_analytic() -> None:
         # the allowed residual is the genuine k^6/90 term plus roundoff.
         resid = eig_num + k**2  # = k^6/90 + O(k^8)
         assert abs(resid) < 0.1 * k**6 + 1e-12, (
-            f"m={m}: k^4 contamination {resid:.3e} (expected O(k^6)={k**6/90:.3e})"
+            f"m={m}: k^4 contamination {resid:.3e} (expected O(k^6)={k**6 / 90:.3e})"
         )
 
 
@@ -199,7 +204,6 @@ def test_ch_dispersion_zero_4th_within_5pct_of_continuum() -> None:
     must be within 5% of the continuum k_c=sqrt(A/kappa).  The five-point
     stencil (legacy default) is 11.0% off (zero at pi/2) and must stay
     flagged; the fourth-order stencil is 2.6% off and passes."""
-    from tensorlbm.phasefield.operators import laplacian_2d, laplacian_2d_4th
 
     A, kappa = 0.075, 0.0375
     kc_cont = math.sqrt(A / kappa)  # sqrt(2) = 1.4142 (spec reference)
@@ -245,17 +249,54 @@ def test_free_energy_step_accepts_laplacian_order() -> None:
     g4 = init_free_energy_g(phi0, geq_convention="lee_lin", mu=mu4, Gamma=Gamma)
 
     f2, g2_out = free_energy_step(
-        f, g2, tau_g=tau_g, A=A, B=B, kappa=kappa, Gamma=Gamma,
-        geq_convention="lee_lin", laplacian_order=2,
+        f,
+        g2,
+        tau_g=tau_g,
+        A=A,
+        B=B,
+        kappa=kappa,
+        Gamma=Gamma,
+        geq_convention="lee_lin",
+        laplacian_order=2,
     )
     f4, g4_out = free_energy_step(
-        f, g4, tau_g=tau_g, A=A, B=B, kappa=kappa, Gamma=Gamma,
-        geq_convention="lee_lin", laplacian_order=4,
+        f,
+        g4,
+        tau_g=tau_g,
+        A=A,
+        B=B,
+        kappa=kappa,
+        Gamma=Gamma,
+        geq_convention="lee_lin",
+        laplacian_order=4,
     )
     # the two orders must produce different updates (different mu stencils)
     assert not torch.allclose(g2_out, g4_out, atol=1e-15)
     with pytest.raises(ValueError):
         free_energy_step(
-            f, g2, tau_g=tau_g, A=A, B=B, kappa=kappa, Gamma=Gamma,
-            geq_convention="lee_lin", laplacian_order=3,
+            f,
+            g2,
+            tau_g=tau_g,
+            A=A,
+            B=B,
+            kappa=kappa,
+            Gamma=Gamma,
+            geq_convention="lee_lin",
+            laplacian_order=3,
         )
+
+
+@pytest.mark.parametrize("use_symlink", [False, True])
+def test_cli_rejects_published_evidence_output(tmp_path, capsys, use_symlink):
+    repo_root = Path(__file__).resolve().parents[1]
+    case = repo_root / "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE"
+    out = case / "evidence/r3"
+    if use_symlink:
+        out = tmp_path / "published"
+        out.symlink_to(case / "evidence/r3", target_is_directory=True)
+
+    entry = runpy.run_path(str(case / "run.py"))["main"]
+    with pytest.raises(SystemExit) as raised:
+        entry(["--out", str(out)])
+    assert raised.value.code == 2
+    assert "outside the published benchmark directory" in capsys.readouterr().err
