@@ -884,6 +884,24 @@ class BenchmarkRegistryTests(unittest.TestCase):
         )
         graph_paths = {entry["old_path"]: entry for entry in graph_handoff["entries"]}
         self.assertEqual(len(graph_paths), 12)
+        mpi_round2_path = (
+            "docs/architecture/migrations/mpi-ghost-r2-evidence-placement-2026-12-04.json"
+        )
+        mpi_round2 = json.loads((ROOT / mpi_round2_path).read_text())
+        mpi_round2_paths = {entry["old_path"]: entry for entry in mpi_round2["entries"]}
+        mpi_round2_tools = {
+            entry["path"]: entry for entry in mpi_round2["compatibility"]["entry_points"]
+        }
+        self.assertEqual(len(mpi_round2_paths), 5)
+        self.assertEqual(mpi_round2["scientific_acceptance"], "not_evaluated")
+        variant = records[mpi_round2["case_id"]]["variants"][0]
+        self.assertIn(mpi_round2_path, variant["evidence"])
+        for report in mpi_round2["stable_reports"]:
+            self.assertIn(report["path"], variant["documentation"])
+            self.assertEqual(
+                hashlib.sha256((ROOT / report["path"]).read_bytes()).hexdigest(),
+                report["sha256"],
+            )
         self.assertFalse((ROOT / graph_handoff["retired_legacy_directory"]).exists())
         self.assertEqual(graph_handoff["scientific_acceptance"], "not_evaluated")
         for group in ledger["groups"]:
@@ -894,8 +912,9 @@ class BenchmarkRegistryTests(unittest.TestCase):
             variant = case["variants"][0]
             self.assertEqual(variant["path"], directory)
             registered = {p for field in fields for p in variant.get(field, [])}
+            handoffs = graph_paths | mpi_round2_paths
             paths = [
-                graph_paths[path]["new_path"] if path in graph_paths else path
+                handoffs[path]["new_path"] if path in handoffs else path
                 for path in group["legacy_files"]
             ]
             self.assertEqual(len(paths), group["legacy_count"])
@@ -957,7 +976,21 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 self.assertEqual(entry["original_git_blob"], original["original_git_blob"])
                 path = entry["new_path"]
                 expected_sha = entry["candidate_sha256"]
-            if path in graph_paths:
+            if path in mpi_round2_paths:
+                entry = mpi_round2_paths.pop(path)
+                self.assertFalse((ROOT / path).exists(), path)
+                self.assertEqual(entry["git_blob"], original["original_git_blob"])
+                self.assertEqual(entry["sha256"], expected_sha)
+                path = entry["new_path"]
+            if path in mpi_round2_tools:
+                entry = mpi_round2_tools.pop(path)
+                raw = (ROOT / path).read_bytes()
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), entry["candidate"]["sha256"])
+                for edit in reversed(entry["path_edits"]):
+                    after = edit["after"].encode()
+                    self.assertEqual(raw.count(after), 1, path)
+                    raw = raw.replace(after, edit["before"].encode())
+            elif path in graph_paths:
                 entry = graph_paths.pop(path)
                 path = entry["new_path"]
                 raw = (ROOT / path).read_bytes()
@@ -977,6 +1010,8 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 raw = (ROOT / path).read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(), expected_sha, path)
         self.assertFalse(graph_paths)
+        self.assertFalse(mpi_round2_paths)
+        self.assertFalse(mpi_round2_tools)
         self.assertFalse(replacements)
 
     def test_mpi_round3_evidence_retains_exact_assets_and_report_links(self):
