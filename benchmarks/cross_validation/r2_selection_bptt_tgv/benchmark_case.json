@@ -1,0 +1,34 @@
+{
+  "scope": "Historical Re=500 Taylor\u2013Green LES objective and closure selection. The report and preregistration are retained. Current scientific acceptance remains unevaluated.",
+  "criteria": {
+    "protocol": "docs/XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR-PREREG.md",
+    "held_out_relative_error_lt": 0.15,
+    "regret_percentage_points_max": 15
+  },
+  "source": [
+    "src/tensorlbm/les_graph_unroll/selection.py",
+    "src/tensorlbm/les_graph_unroll/tgv_anchor.py",
+    "src/tensorlbm/verification/tgv_r2_selection.py",
+    "scripts/xval_r2_selection_bptt_tgv.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/cross_validation/r2_selection_bptt_tgv/README.md",
+    "docs/XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR.md",
+    "docs/XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR-PREREG.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/r2-selection-anchor-facade-2026-12-04.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The full historical benchmark JSON, result JSON, reference arrays and figure manifest are absent from the inspected Git tree. The report is tracked as historical documentation.",
+    "missing_original_results": [
+      "artifacts/xval_r2_selection_bptt_tgv/benchmark.json",
+      "artifacts/xval_r2_selection_bptt_tgv/results.json",
+      "artifacts/xval_r2_selection_bptt_tgv/reference.npz",
+      "artifacts/xval_r2_selection_bptt_tgv/figures.json"
+    ]
+  }
+}

@@ -68,6 +68,10 @@ _LAZY_ATTRS: dict[str, tuple[str, str]] = {
     "erf_diffusion_profile": ("passive_scalar_verification", "erf_diffusion_profile"),
     "run_verification": ("passive_scalar_verification", "run_verification"),
     "VerificationSpec": ("passive_scalar_verification", "VerificationSpec"),
+    "AnchorConfig": ("les_graph_unroll.tgv_anchor", "AnchorConfig"),
+    "SelectionCase": ("les_graph_unroll.selection", "SelectionCase"),
+    "run_tgv_anchor": ("les_graph_unroll.tgv_anchor", "run_tgv_anchor"),
+    "select_and_judge": ("les_graph_unroll.selection", "select_and_judge"),
     "AIPipelineResult": ("ai", "AIPipelineResult"),
     "AMRAdvanceResult": ("static_block_amr", "AMRAdvanceResult"),
     "AMRInterfaceValidationConfig": ("amr_interface_validation", "AMRInterfaceValidationConfig"),
@@ -2218,6 +2222,12 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
         run_verification,
         taylor_aris_ratio,
     )
+    from .les_graph_unroll import (
+        AnchorConfig,
+        SelectionCase,
+        run_tgv_anchor,
+        select_and_judge,
+    )
     from .thermal import (
         C_D2Q5,
         W_D2Q5,
@@ -2422,6 +2432,10 @@ __all__ = [
     "erf_diffusion_profile",
     "run_verification",
     "VerificationSpec",
+    "AnchorConfig",
+    "SelectionCase",
+    "run_tgv_anchor",
+    "select_and_judge",
     "AdaptationSchedule",
     "AMRPatch2D",
     "AMRPatch3D",
