@@ -93,7 +93,10 @@ m22680 的「succeeded」终态**不被基准判据支持**：
 
 ## 4. 结果图
 
-见 `figures/m29232/audit_benchmark_vs_got.png`（审计生成的基准对照图：shear-zero caliper 与流函数法在收敛阶梯上的误差带）。
+见[基准对照图](../../benchmarks/pending/backward_step/evidence/m29232/audit_benchmark_vs_got.png)。
+此图由[归档绘图脚本](../../development/verification/backward_step_re100/m29232_audit_figure.py)
+读取 Git 中的 `result.json` 重新渲染，显示 shear-zero caliper 与流函数法的收敛阶梯和误差带。
+历史路径 `figures/m29232/audit_benchmark_vs_got.png` 的原始图片未见于 Git 交付。
 
 ---
 
@@ -126,13 +129,13 @@ m22680 的「succeeded」终态**不被基准判据支持**：
 **级别：L1（数学/单元验证）**——功能实质 = 文档 + 硬编码可视化脚本；无独立计算、无运行工件、无基准完成、无报告。
 
 **证据指针**（evidence 键 → 真实指针）：
-- `impl_files`: `scripts/backstep_grid_convergence.py`（m22680 交付，硬编码数据）；`benchmarks/case_pool/backward_step_armaly/verdict.py`（判据机，读工件）
-- `entry`: `scripts/backstep_grid_convergence.py`（main 出图）
+- `impl_files`: [历史绘图脚本](../../development/verification/backward_step_re100/backstep_grid_convergence.py)（m22680 交付，硬编码数据）；`benchmarks/case_pool/backward_step_armaly/verdict.py`（判据机，读工件）
+- `entry`: `development/verification/backward_step_re100/backstep_grid_convergence.py`（历史出图）
 - `run_artifacts`: **缺失**（main 无 `artifacts/case_backward_step_armaly/`；工件在未合并分支 `agent/m22496`）
 - `tests`: `tests/test_case_pool_backward_step_armaly_gates.py`（5 passed，本席独立运行）
 - `integration_callers`: **无**（脚本独立，未接入主求解器）
 - `benchmark`: `tensor_benchmark_cases` id=151/152 **pending**；`verdict.py::judge_run` 对 L3p row1 → -14.87% FAIL
-- `repro_cmd`: `PYTHONPATH=src python3 scripts/backstep_grid_convergence.py`（仅出图，非复现）；`verdict.py` 无工件可读
+- `repro_cmd`: `python3 development/verification/backward_step_re100/backstep_grid_convergence.py`（只重画历史图表）；审计时 `verdict.py` 无工件可读
 - `external_anchor`: Armaly 1983（3.05）、Erturk 2008（2.878），见 `refs.json:19-34`
 
 **落表**：`INSERT INTO tensor_maturity_verdicts (repo, scope, mission_id, level, evidence, verdict_by) VALUES ('TensorLBM', 'm22680 CASE-BACKSTEP-FVM-RE100', 29232, 1, '<JSON>', 'board-audit')`

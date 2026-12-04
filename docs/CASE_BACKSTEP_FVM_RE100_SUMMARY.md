@@ -21,11 +21,11 @@
 
 ### 3. 产物
 - `docs/CASE_BACKSTEP_FVM_RE100_GRID_CONVERGENCE.md`: 完整网格收敛分析报告
-- `figures/CASE_BACKSTEP_FVM_RE100/`: 3 张出版级图表
+- `outputs/backward_step_re100/CASE_BACKSTEP_FVM_RE100/`：历史绘图脚本的 3 个输出
   - `grid_convergence.png`: X1/s vs 1/h_in 收敛图
   - `error_comparison.png`: 误差 vs 网格分辨率
   - `summary_dashboard.png`: 关键指标仪表板
-- `scripts/backstep_grid_convergence.py`: 可视化脚本
+- [历史可视化脚本](../development/verification/backward_step_re100/backstep_grid_convergence.py)使用脚本中记录的数据绘图。见 [m29232 后续审计](m29232/AUDIT_M22680_BACKSTEP_RE100.md)对注册度量和收敛判据的核对。
 - `benchmarks/case_pool/backward_step_armaly/refs.json`: 更新方法比较记录
 
 ### 4. 集群作业
