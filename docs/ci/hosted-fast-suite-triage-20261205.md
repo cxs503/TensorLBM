@@ -29,3 +29,19 @@ listed corrections. Other failures require their own evidence and review.
 
 This triage uses main `9d776fd2` as the current integration base. It retains the
 same 12 top-level directories and makes no new scientific acceptance claim.
+
+## Platform dependency regression
+
+The [platform job on #3298](https://github.com/cxs503/TensorLBM/actions/runs/47375202709/job/145188340226)
+installed FastAPI 0.165.1 and OpenTelemetry API 1.46.0. The app's request
+middleware raised a `TypeError` before dispatch because the logger API made
+its version and provider parameters keyword-only. The job reported 438 failed
+and 10 errors. The [platform job on #3299](https://github.com/cxs503/TensorLBM/actions/runs/47380419439/job/145206708079)
+reproduced the same failure. The earlier [platform job on #3295](https://github.com/cxs503/TensorLBM/actions/runs/47353373402/job/145111367198)
+installed the same FastAPI with OpenTelemetry API 1.45.3 and passed.
+
+The current app requirements cap OpenTelemetry API below 1.46. A local request
+to the actual app's `GET /api/health` reproduced the middleware error with
+1.46.0 and returned HTTP 200 with 1.45.3. The cap can be revisited when FastAPI
+supports the new logger call signature. This change applies to app dependency
+resolution and leaves the platform test job enabled.
