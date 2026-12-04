@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "main_revision": "69beb1662df427b9f08707b609d0d80ce82440fb",
+  "source_pr": 3283,
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "audit_m29970",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_xval_directory_count": 15,
+  "candidate_xval_directory_count": 14,
+  "retired_directory": "audit_m29970/",
+  "entries": [
+    {
+      "old_path": "audit_m29970/insert_verdict.py",
+      "new_path": "development/audit/m29988/insert_verdict.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "4876bd62c5d1daeb82111fd26f9f72be13a84b2a",
+      "original_sha256": "212758928f32c384a85a64d2b1b50eaef50d873c9c23678c05ede7356417e10d",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/69beb1662df427b9f08707b609d0d80ce82440fb/audit_m29970/insert_verdict.py"
+    },
+    {
+      "old_path": "audit_m29970/make_figure.py",
+      "new_path": "development/audit/m29988/make_figure.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "0879ae460bccacef1e1be0cf7a25a55bd22df3cb",
+      "original_sha256": "86f773a63ff79ef52ded63d77c7ca7f81c20524342703ba0097e59950a2e350d",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/69beb1662df427b9f08707b609d0d80ce82440fb/audit_m29970/make_figure.py"
+    },
+    {
+      "old_path": "audit_m29970/publish_report.py",
+      "new_path": "development/audit/m29988/publish_report.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "221b7b7272f46fd529e1061ab22e95ee83621c8d",
+      "original_sha256": "ed885dc8106d83600b0c0310f27289cc45edbcb4a303eabd3a1f1e0f8361d70d",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/69beb1662df427b9f08707b609d0d80ce82440fb/audit_m29970/publish_report.py"
+    },
+    {
+      "old_path": "audit_m29970/report_m29988.md",
+      "new_path": "development/audit/m29988/report_m29988.md",
+      "original_git_mode": "100644",
+      "original_git_blob": "433d8f2293370c6f2afc0e61e3dcf3ea9879e1c2",
+      "original_sha256": "96a36aff10ec26c2cd18bf2b18862f6b9b5d32bc9166f217d6341879f359bc66",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/69beb1662df427b9f08707b609d0d80ce82440fb/audit_m29970/report_m29988.md"
+    },
+    {
+      "old_path": "audit_m29970/simulate_gate.py",
+      "new_path": "development/audit/m29988/simulate_gate.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "c13c3b3fbe353779b9799e422bfcdab43c7e6a91",
+      "original_sha256": "76e924a7adb1e1a0b48c2dc3c5534e7cd108a9f94ba21bf05518d0540901b744",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/69beb1662df427b9f08707b609d0d80ce82440fb/audit_m29970/simulate_gate.py"
+    },
+    {
+      "old_path": "audit_m29970/update_verdict.py",
+      "new_path": "development/audit/m29988/update_verdict.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "4c47a386ea977245b4d1765ec9d550f43e661094",
+      "original_sha256": "2cc0cd193b68f92e30688013978b15b3fa5c9cff7ca3e7eb435fbf8908627cb3",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/69beb1662df427b9f08707b609d0d80ce82440fb/audit_m29970/update_verdict.py"
+    }
+  ],
+  "compatibility": {
+    "reference_scan": "No tracked callers outside the retired root use its checkout-relative name.",
+    "case_entry": "benchmarks/case_pool/mcmp_laplace/README.md",
+    "stable_published_report": "docs/m29970/report_m29970.md",
+    "historical_helpers": "The figure and publication helpers refer to the original absolute mission workspace, and the gate adapter imports an external platform path. The referenced audit PNG is absent from this Git tree. Original scripts and report bytes are archived. No platform publication, database operation or figure regeneration was performed.",
+    "historical_scope": "The audit reports a table-rendering issue and preserves its recorded gate claims. The migration does not assign a new scientific verdict."
+  },
+  "validation": "Exact Git identities and SHA-256 values checked. Five archived Python files parsed without running publication code.",
+  "scientific_acceptance": "not_evaluated"
+}

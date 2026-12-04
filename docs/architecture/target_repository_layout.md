@@ -423,3 +423,10 @@ its remaining evidence gap and the retained root dependencies.
 
 The [round-two CH evidence handoff](migrations/concurrent-ch-evidence-protection-2026-12-04.json)
 records the runner conflict resolution, published evidence hashes and output isolation check.
+
+The [m29947 gate handoff ledger](migrations/m29947-huang-gate-handoff-2026-12-04.json)
+re-retires the Huang XVAL directory, links the evidence from its owning case,
+and records a real audit replay with output isolated from the published receipt.
+
+The [m29988 audit-root handoff ledger](migrations/m29988-mcmp-audit-root-handoff-2026-12-04.json)
+retires the entire audit_m29970 root and links the unchanged historical audit from the MCMP case.

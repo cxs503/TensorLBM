@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "main_revision": "5957e19255d974274483b0e9b981acd04f02ca62",
+  "source_prs": [
+    3279,
+    3280
+  ],
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_xval_directory_count": 15,
+  "candidate_xval_directory_count": 14,
+  "retired_directory": "xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION",
+  "entries": [
+    {
+      "old_path": "xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/evidence/m29947/evidence.json",
+      "new_path": "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29947/evidence.json",
+      "original_git_mode": "100644",
+      "original_git_blob": "dec1be778fd1bcaa167a774f369c3b8245360d10",
+      "original_sha256": "d03968113f51aacc2ac838665a2577faa716a5a0041072d5ae853e9dc1a470f3",
+      "candidate_sha256": "d03968113f51aacc2ac838665a2577faa716a5a0041072d5ae853e9dc1a470f3",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/5957e19255d974274483b0e9b981acd04f02ca62/xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/evidence/m29947/evidence.json"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/evidence/m29947/gate_selfcheck.json",
+      "new_path": "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29947/gate_selfcheck.json",
+      "original_git_mode": "100644",
+      "original_git_blob": "21207527de8971602e67e08ad8652c92c1d30c18",
+      "original_sha256": "065b9f6db814e0cbfff0e9c55c05df6f34c18739b0ff2f32b72687c5a8f85855",
+      "candidate_sha256": "065b9f6db814e0cbfff0e9c55c05df6f34c18739b0ff2f32b72687c5a8f85855",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/5957e19255d974274483b0e9b981acd04f02ca62/xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/evidence/m29947/gate_selfcheck.json"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/evidence/m29947/gate_selfcheck.py",
+      "new_path": "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29947/gate_selfcheck.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "54f66e633e52f0bee7fb1a5ca5d185a6135b2923",
+      "original_sha256": "ee04532905056598fcde9923b72c351fdb644d4abe6fb705239dd20171a87a3b",
+      "candidate_sha256": "68811e08a56eb9e77ed8cf68143cbcb9d6947e336232831e23e6609ebb91ba4d",
+      "byte_identical": false,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/5957e19255d974274483b0e9b981acd04f02ca62/xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/evidence/m29947/gate_selfcheck.py"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/evidence/m29947/verdict_m29947.sql",
+      "new_path": "development/audit/m29947/verdict_m29947.sql",
+      "original_git_mode": "100644",
+      "original_git_blob": "f35c3739ef07931500fa3f6defb7691e999ca7d3",
+      "original_sha256": "8ee20c1dbd1450001c882cef0189297792864e5ed2ecffa022e6766690cd732c",
+      "candidate_sha256": "8ee20c1dbd1450001c882cef0189297792864e5ed2ecffa022e6766690cd732c",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/5957e19255d974274483b0e9b981acd04f02ca62/xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/evidence/m29947/verdict_m29947.sql"
+    }
+  ],
+  "stable_evidence_index": {
+    "path": "docs/m29947/EVIDENCE.md",
+    "original_sha256": "3d0fd59ae1fb511baed839c006ad40e2c5a6b301c54fe9a9c464aecffb389b9a",
+    "candidate_sha256": "fe624c745eeebefae4cc9874eceaead1548ef1f422e6e9a4f05b23757497e897"
+  },
+  "compatibility": {
+    "new_command": "python3 benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29947/gate_selfcheck.py",
+    "new_outputs": "runs/huang-m29947/gate_selfcheck.json",
+    "untouched_artifacts": "The published report, original gate receipt, numeric evidence and report payload retain their input bytes. The SQL is archived as historical source.",
+    "dependent_inputs": "The checker reads the retained m29899 evidence and canonical src/tensorlbm paths referenced by the original evidence manifest.",
+    "old_command": "The original command and script are preserved at pinned revision 5957e19255d974274483b0e9b981acd04f02ca62."
+  },
+  "validation": {
+    "local_gate_selfcheck": "Old and relocated commands produced byte-identical new receipts when run against the same checkout. Both exited 0 and reported gate level 4. This is evidence-structure checking only.",
+    "fresh_gate_receipt_sha256": "bd384c10b6df5cce720d16536163e1f32ab299a46cb0dd417a1405bfb9aa5542",
+    "published_output_guard": "An output via a symlink into the published evidence directory was rejected with exit code 2. The archived receipt hash was rechecked.",
+    "format_only_repair": {
+      "path": "benchmarks/case_pool/mcmp_laplace/maturity_evidence.py",
+      "original_sha256": "f5054bb10d830bcb2606f206489d9f62d8ffb0742d3e59e85ff454cb7b5d7d13",
+      "candidate_sha256": "d1d52839f931396548e9d708258654808378b5b284f60fcd9765805176e51e7a",
+      "matching_python_ast": true
+    }
+  },
+  "scientific_acceptance": "not_evaluated"
+}
