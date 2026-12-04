@@ -48,7 +48,9 @@ from tensorlbm.multi_gpu import D3Q19GlooTransport  # noqa: E402
 from tensorlbm.xval_mpi_ghost_fused import campaign  # noqa: E402
 from tensorlbm.xval_mpi_ghost_fused.case import TGV, tgv_error  # noqa: E402
 
-PREDECLARED = json.loads((HERE / "predeclared.json").read_text())
+PREDECLARED = json.loads(
+    (ROOT / "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2" / "predeclared.json").read_text()
+)
 
 
 def checkpoints_for(steps: int) -> List[int]:

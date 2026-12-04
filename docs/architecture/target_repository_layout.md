@@ -137,6 +137,10 @@ kernel comparison under development with its independent audits.
 
 The [MPI ghost exchange R3 evidence ledger](migrations/mpi-ghost-r3-evidence-placement-2026-12-02.json) places the tracked n32_r2 output and test receipt with the registered comparison. It records the retained report URL, missing fields and figures, and the older R2 replay dependency.
 
+The [selective MPI ghost exchange R2 ledger](migrations/mpi-ghost-r2-evidence-placement-2026-12-04.json)
+records the five original protocol and result files with the registered case.
+The published reports and the CLI entry points retain their paths.
+
 ## Second-level placement
 
 The [Shan–Chen Laplace evidence index ledger](migrations/shan-chen-laplace-evidence-index-2026-11-28.json)

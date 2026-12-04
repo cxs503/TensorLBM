@@ -34,6 +34,7 @@ from tensorlbm.xval_mpi_ghost_fused import campaign  # noqa: E402
 from tensorlbm.xval_mpi_ghost_fused.case import TGV, macroscopics, tgv_error  # noqa: E402
 from tensorlbm.xval_mpi_ghost_fused.campaign import stream_periodic  # noqa: E402
 
+ARCHIVED_RUNS = ROOT / "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2" / "local_runs"
 ART = HERE / "artifacts"
 ART.mkdir(exist_ok=True)
 
@@ -135,8 +136,10 @@ def stage_report() -> None:
     import matplotlib.pyplot as plt
     import numpy as np
 
-    ladder = _load(ART / "local_ladder.json")
-    arms = _load(ART / "local_arms.json")
+    ladder_path = ART / "local_ladder.json"
+    arms_path = ART / "local_arms.json"
+    ladder = _load(ladder_path if ladder_path.is_file() else ARCHIVED_RUNS / ladder_path.name)
+    arms = _load(arms_path if arms_path.is_file() else ARCHIVED_RUNS / arms_path.name)
     cluster = {}
     cluster_dir = HERE / "artifacts_cluster"
     if cluster_dir.exists():
