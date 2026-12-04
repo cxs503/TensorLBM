@@ -1,0 +1,70 @@
+{
+  "anchor": "GAP-DIFFLBM-ADJOINT-VERDICT",
+  "objective": "lift (C_L) maximisation",
+  "parameter": "y_c (disk centre, transverse)",
+  "config": {
+    "nx": 24,
+    "ny": 16,
+    "diameter": 3.0,
+    "tau": 0.6,
+    "u_bulk": 0.05,
+    "epsilon": 0.3,
+    "wall_thickness": 3
+  },
+  "y_c0": 8.0,
+  "step_size": 2.0,
+  "n_steps": 2,
+  "trajectory": [
+    {
+      "iter": 0,
+      "y_c0": 8.0,
+      "y_c1": 6.0,
+      "g_fp": -0.013158389693456273,
+      "explicit_term": 0.00885050536039921,
+      "flow_response_term": -0.022008895053855483,
+      "krylov_iterations": 270,
+      "krylov_relative_residual": 9.989835723006455e-07,
+      "shape_derivative_only": false,
+      "includes_flow_response": true,
+      "optimization_path_eligible": true,
+      "C_L0": -0.0063644064418462865,
+      "C_L1": 0.019081144150738055,
+      "dC_L": 0.02544555059258434,
+      "improved": true
+    },
+    {
+      "iter": 1,
+      "y_c0": 6.0,
+      "y_c1": 4.0,
+      "g_fp": -0.013131105929739786,
+      "explicit_term": 0.016167920066057818,
+      "flow_response_term": -0.029299025995797603,
+      "krylov_iterations": 201001,
+      "krylov_relative_residual": 1.3554165154712087e-06,
+      "shape_derivative_only": false,
+      "includes_flow_response": true,
+      "optimization_path_eligible": true,
+      "C_L0": 0.019081144150738055,
+      "C_L1": 0.03696317600216935,
+      "dC_L": 0.017882031851431293,
+      "improved": true
+    }
+  ],
+  "frozen_control": {
+    "y_c0": 8.0,
+    "y_c1": 10.0,
+    "g_frozen": 0.006697824670476665,
+    "C_L0": -0.0063644064418462865,
+    "C_L1": -0.03133892840245047,
+    "dC_L": -0.024974521960604186,
+    "improved": false,
+    "optimization_path_eligible": false
+  },
+  "wall_seconds": 1596.4,
+  "verdict": {
+    "adjoint_loop_improves_lift": true,
+    "adjoint_loop_eligible_every_step": true,
+    "frozen_control_wrong_way": true,
+    "pass": true
+  }
+}

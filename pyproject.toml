@@ -76,7 +76,8 @@ dev = [
     "h5py",
     "pyyaml",
     "build",
-    "ruff",
+    # Keep the format and lint ratchet on the version used by the CI lint job.
+    "ruff==0.15.0",
     "pytest-timeout",
 ]
 

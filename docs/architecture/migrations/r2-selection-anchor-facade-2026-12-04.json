@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "main_revision": "6323cd058f28856212b27e623ed9ddf6310b900c",
+  "registered_case_id": "xval:r2_selection_bptt_tgv",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "entries": [
+    {
+      "old_path": "src/tensorlbm/les_graph_unroll/selection.py",
+      "new_path": "src/tensorlbm/les_graph_unroll/selection.py",
+      "original_git_blob": "233d9b02b81147f96e353f9d1b11da8e93668de7",
+      "original_sha256": "7cc7204a6abccc026e9073da55c17a0a87afcfaaf96887b24bb8abfddc369b3d",
+      "size_bytes": 11979
+    },
+    {
+      "old_path": "src/tensorlbm/les_graph_unroll/tgv_anchor.py",
+      "new_path": "src/tensorlbm/les_graph_unroll/tgv_anchor.py",
+      "original_git_blob": "57edcb970f1631f7e39b56bc39152c892f60ea8c",
+      "original_sha256": "7f92eb088b4e4afab592fc226054ac78c4de931462fed94b58d5592352763418",
+      "size_bytes": 12396
+    },
+    {
+      "old_path": "src/tensorlbm/verification/tgv_r2_selection.py",
+      "new_path": "src/tensorlbm/verification/tgv_r2_selection.py",
+      "original_git_blob": "5186deac15a31401b9d2b014019dc33829a5da69",
+      "original_sha256": "5219bb0bcacfb2832a2e77e5901d5df7596f91b0a5c4fe6982e365899beb8d06",
+      "size_bytes": 2830
+    },
+    {
+      "old_path": "scripts/xval_r2_selection_bptt_tgv.py",
+      "new_path": "scripts/xval_r2_selection_bptt_tgv.py",
+      "original_git_blob": "318ae6873cd04fcbb72d215dd8b69fa0fb613ef6",
+      "original_sha256": "c030d88b6982840c9d54b405242f6074840aa29b54fbe02facb06c6594af1da9",
+      "size_bytes": 19900
+    },
+    {
+      "old_path": "docs/XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR.md",
+      "new_path": "docs/XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR.md",
+      "original_git_blob": "4bbf64a7e58434731d4465464e0e18938b5773a9",
+      "original_sha256": "92b7a6ba75971575c57466e9a2add041748f844a0870bc489cb4e90232fbba1e",
+      "size_bytes": 16304
+    },
+    {
+      "old_path": "docs/XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR-PREREG.md",
+      "new_path": "docs/XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR-PREREG.md",
+      "original_git_blob": "d95995f2d0f30b8955b393fb00ebba1ae855ecb9",
+      "original_sha256": "078101aac45de41bd0e75c3131d112cefff4fdafff54402a2e8054e5391eb9d3",
+      "size_bytes": 6960
+    },
+    {
+      "old_path": "tests/test_r2_selection_integration.py",
+      "new_path": "tests/test_r2_selection_integration.py",
+      "original_git_blob": "f054aac6a2eb9f0a9758640ff2dbbc943503a62a",
+      "original_sha256": "c1295af9ba5e1bebc30df2d1fce7a79f477cde91e862706be0deea6cb7e9ad7b",
+      "size_bytes": 3234
+    }
+  ],
+  "compatibility": {
+    "entry": "src/tensorlbm/__init__.py",
+    "original_sha256": "fbdac6dc90a258b19cd9e653696005159c95178c97410853b266ce31f05603f9",
+    "candidate_sha256": "6f949da22b1476405d820dfd2a2c622f5635a04578594441f53bbeb08fcb1cdd",
+    "restored_names": [
+      "AnchorConfig",
+      "SelectionCase",
+      "run_tgv_anchor",
+      "select_and_judge"
+    ],
+    "history": "Restores the four documented lazy aliases as present before c0e14df7. The historical CLI and reference files retain their paths."
+  },
+  "historical_evidence_gap": {
+    "reason": "The full historical benchmark JSON, result JSON, reference arrays and figure manifest are absent from the inspected Git tree. The report is tracked as historical documentation.",
+    "missing_original_results": [
+      "artifacts/xval_r2_selection_bptt_tgv/benchmark.json",
+      "artifacts/xval_r2_selection_bptt_tgv/results.json",
+      "artifacts/xval_r2_selection_bptt_tgv/reference.npz",
+      "artifacts/xval_r2_selection_bptt_tgv/figures.json"
+    ]
+  },
+  "scientific_acceptance": "not_evaluated"
+}
