@@ -1,0 +1,130 @@
+{
+  "schema": "tensorlbm/inverse/convergence/v1",
+  "created_unix": 1796375565.853629,
+  "problem": "analytic16_fixed/seed1",
+  "seed": 1,
+  "history": [
+    {
+      "iter": 0,
+      "phase": "adam",
+      "loss": 0.002789879312245193,
+      "params": {
+        "log_nu": -3.9096696548119207
+      },
+      "gradients": {
+        "log_nu": -0.06186576927954404
+      },
+      "lr": 0.15,
+      "extra": {
+        "rel_mse": 0.002789879312245193,
+        "per_time": [
+          0.00024107658723133111,
+          0.00031910459040334824,
+          0.002941775052288089,
+          0.007657561019058004
+        ]
+      }
+    },
+    {
+      "iter": 1,
+      "phase": "adam",
+      "loss": 0.019733598226654245,
+      "params": {
+        "log_nu": -3.982247378233211
+      },
+      "gradients": {
+        "log_nu": 0.17852571792703997
+      },
+      "extra": {
+        "rel_mse": 0.019733598226654245,
+        "per_time": [
+          0.0022808095710091327,
+          0.010445023817255164,
+          0.024232707056497323,
+          0.04197585246185536
+        ]
+      }
+    },
+    {
+      "iter": 2,
+      "phase": "lbfgs_eval",
+      "loss": 0.008939762130036026,
+      "params": {
+        "log_nu": -3.982247378233211
+      },
+      "gradients": {
+        "log_nu": 0.11886848614237183
+      },
+      "lr": 1.0
+    },
+    {
+      "iter": 3,
+      "phase": "lbfgs_eval",
+      "loss": 0.0005855886646705997,
+      "params": {
+        "log_nu": -4.101115864375583
+      },
+      "gradients": {
+        "log_nu": 0.022185416022413206
+      },
+      "lr": 1.0
+    },
+    {
+      "iter": 4,
+      "phase": "lbfgs_eval",
+      "loss": 0.0002760299023843182,
+      "params": {
+        "log_nu": -4.128392064994274
+      },
+      "gradients": {
+        "log_nu": 0.0005607661808148765
+      },
+      "lr": 1.0
+    },
+    {
+      "iter": 5,
+      "phase": "lbfgs_eval",
+      "loss": 0.00027583019864906337,
+      "params": {
+        "log_nu": -4.12909938608202
+      },
+      "gradients": {
+        "log_nu": 3.945090544679199e-06
+      },
+      "lr": 1.0
+    },
+    {
+      "iter": 6,
+      "phase": "lbfgs_eval",
+      "loss": 0.000275830188762134,
+      "params": {
+        "log_nu": -4.129104397468593
+      },
+      "gradients": {
+        "log_nu": 7.485789552598214e-10
+      },
+      "lr": 1.0
+    },
+    {
+      "iter": 7,
+      "phase": "final",
+      "loss": 0.000275830188762134,
+      "params": {
+        "log_nu": -4.129104397468593
+      }
+    }
+  ],
+  "summary": {
+    "wall_s": 16.864,
+    "converged": true,
+    "n_iterations": 8,
+    "final_loss": 0.000275830188762134,
+    "initial_loss": 0.002789879312245193,
+    "params": {
+      "log_nu": -4.129104397468593
+    },
+    "stop_reason": "lbfgs_polish",
+    "polished": true,
+    "n_lbfgs_evaluations": 5
+  }
+}

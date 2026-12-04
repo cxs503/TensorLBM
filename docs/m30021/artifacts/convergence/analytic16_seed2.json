@@ -1,0 +1,188 @@
+{
+  "schema": "tensorlbm/inverse/convergence/v1",
+  "created_unix": 1796375541.570281,
+  "problem": "analytic16/seed2",
+  "seed": 2,
+  "history": [
+    {
+      "iter": 0,
+      "phase": "adam",
+      "loss": 0.0006722937559730624,
+      "params": {
+        "log_nu": -3.860938583196351,
+        "amplitude": 0.7000001462209486
+      },
+      "gradients": {
+        "log_nu": -0.0248314429560198,
+        "amplitude": 0.0205168860444263
+      },
+      "lr": 0.15,
+      "extra": {
+        "rel_mse": 0.0006722937559730624,
+        "per_time": [
+          0.0004069468455085366,
+          2.518328185296761e-05,
+          0.0006016503850324081,
+          0.0016553945114983373
+        ]
+      }
+    },
+    {
+      "iter": 1,
+      "phase": "adam",
+      "loss": 0.16924180790183624,
+      "params": {
+        "log_nu": -3.9649912364841127,
+        "amplitude": 0.8085499338164783
+      },
+      "gradients": {
+        "log_nu": 0.3419874234949888,
+        "amplitude": -0.6821003298368182
+      },
+      "extra": {
+        "rel_mse": 0.16924180790183624,
+        "per_time": [
+          0.11373358819063963,
+          0.1491536091849329,
+          0.1876314768015343,
+          0.22644855743023815
+        ]
+      }
+    },
+    {
+      "iter": 2,
+      "phase": "lbfgs_eval",
+      "loss": 0.07379484275911186,
+      "params": {
+        "log_nu": -3.9649912364841127,
+        "amplitude": 0.8085499338164783
+      },
+      "gradients": {
+        "log_nu": 0.2582382726272006,
+        "amplitude": -0.4838027331465887
+      },
+      "lr": 1.0
+    },
+    {
+      "iter": 3,
+      "phase": "lbfgs_eval",
+      "loss": 0.12325500590193084,
+      "params": {
+        "log_nu": -4.223229509111313,
+        "amplitude": 1.2923526669630672
+      },
+      "gradients": {
+        "log_nu": -0.5120788541078158,
+        "amplitude": 0.7256452153101813
+      },
+      "lr": 1.0
+    },
+    {
+      "iter": 4,
+      "phase": "lbfgs_eval",
+      "loss": 8.85583715299371e-05,
+      "params": {
+        "log_nu": -4.084594458744084,
+        "amplitude": 1.0326234812183663
+      },
+      "gradients": {
+        "log_nu": 0.0013794395909678774,
+        "amplitude": 0.0007270244968482567
+      },
+      "lr": 1.0
+    },
+    {
+      "iter": 5,
+      "phase": "lbfgs_eval",
+      "loss": 8.747993817509782e-05,
+      "params": {
+        "log_nu": -4.085234327904539,
+        "amplitude": 1.0322885635350774
+      },
+      "gradients": {
+        "log_nu": 0.0011978314167600237,
+        "amplitude": 0.0007891277780032093
+      },
+      "lr": 1.0
+    },
+    {
+      "iter": 6,
+      "phase": "lbfgs_eval",
+      "loss": 8.203687840553335e-05,
+      "params": {
+        "log_nu": -4.090993150348637,
+        "amplitude": 1.0292743043854755
+      },
+      "gradients": {
+        "log_nu": -0.00041382972573961277,
+        "amplitude": 0.0013331250542255755
+      },
+      "lr": 1.0
+    },
+    {
+      "iter": 7,
+      "phase": "lbfgs_eval",
+      "loss": 8.129956550957818e-05,
+      "params": {
+        "log_nu": -4.092575378271924,
+        "amplitude": 1.0275906596184585
+      },
+      "gradients": {
+        "log_nu": 7.332797405495166e-05,
+        "amplitude": -0.0001382157206060044
+      },
+      "lr": 1.0
+    },
+    {
+      "iter": 8,
+      "phase": "lbfgs_eval",
+      "loss": 8.129444057739771e-05,
+      "params": {
+        "log_nu": -4.092550525231419,
+        "amplitude": 1.0276781933556174
+      },
+      "gradients": {
+        "log_nu": -1.8550960915981586e-07,
+        "amplitude": 3.506980616241044e-07
+      },
+      "lr": 1.0
+    },
+    {
+      "iter": 9,
+      "phase": "lbfgs_eval",
+      "loss": 8.12944405443014e-05,
+      "params": {
+        "log_nu": -4.092550590582968,
+        "amplitude": 1.0276779704180945
+      },
+      "gradients": {
+        "log_nu": 1.0635171781366755e-11,
+        "amplitude": 1.1338405791721357e-11
+      },
+      "lr": 1.0
+    },
+    {
+      "iter": 10,
+      "phase": "final",
+      "loss": 8.12944405443014e-05,
+      "params": {
+        "log_nu": -4.092550590582968,
+        "amplitude": 1.0276779704180945
+      }
+    }
+  ],
+  "summary": {
+    "wall_s": 24.136,
+    "converged": true,
+    "n_iterations": 11,
+    "final_loss": 8.12944405443014e-05,
+    "initial_loss": 0.0006722937559730624,
+    "params": {
+      "log_nu": -4.092550590582968,
+      "amplitude": 1.0276779704180945
+    },
+    "stop_reason": "lbfgs_polish",
+    "polished": true,
+    "n_lbfgs_evaluations": 8
+  }
+}

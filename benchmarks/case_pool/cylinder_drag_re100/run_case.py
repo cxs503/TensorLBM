@@ -12,11 +12,11 @@ The solver chain lives in the library (no physics here); this file owns only the
 benchmark protocol: grid list, tolerances, artifact layout, provenance, verdict.
 
     PYTHONPATH=src python benchmarks/case_pool/cylinder_drag_re100/run_case.py \
-        --grids 20 28 40 --steps 14000 20000 27200 --out runs/cylinder_drag_re100
+        --grids 20 28 40 --steps 14000 20000 27300 --out runs/cylinder_drag_re100
 
     # fast smoke check (NOT a validation claim: not converged, D=10)
     PYTHONPATH=src python benchmarks/case_pool/cylinder_drag_re100/run_case.py \
-        --grids 10 --steps 600 --out /tmp/cylinder_drag_re100_quick
+        --grids 10 --steps 4800 --avg-periods 6 --out /tmp/cylinder_drag_re100_quick
 """
 
 from __future__ import annotations
@@ -118,6 +118,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--threads", type=int, default=0)
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
+    if a.steps is not None and len(a.steps) != len(a.grids):
+        ap.error("--steps must provide one step count per grid")
+    if any(grid <= 0 for grid in a.grids) or a.u_lb <= 0:
+        ap.error("--grids and --u-lb must be positive")
 
     threads = a.threads or min(8, os.cpu_count() or 1)
     torch.set_num_threads(threads)
@@ -134,12 +138,24 @@ def main(argv: list[str] | None = None) -> int:
     t_all = time.time()
 
     for i, D in enumerate(a.grids):
-        cfg_probe = cdfg.CaseConfig(D_cells=D, u_mean_lb=a.u_lb, n_steps=1)
-        steps = (a.steps[i] if a.steps else int(round(24 * cfg_probe.period_steps)))
-        print(f"=== D={D} cells ({cfg_probe.nx}x{cfg_probe.ny}), steps={steps}, "
-              f"tau={cfg_probe.tau:.5f} ===", flush=True)
-        cfg = cdfg.CaseConfig(D_cells=D, u_mean_lb=a.u_lb, n_steps=steps,
-                              avg_periods=a.avg_periods)
+        period = cdfg.shedding_period_steps(D, a.u_lb)
+        steps = round(24 * period) if a.steps is None else a.steps[i]
+        # Declare all steps before the requested tail window as startup, while
+        # preserving the solver's minimum startup window and validation.
+        transient = max(
+            cdfg.CaseConfig.transient_periods, (steps - round(a.avg_periods * period)) / period
+        )
+        try:
+            cfg = cdfg.CaseConfig(
+                D_cells=D, u_mean_lb=a.u_lb, n_steps=steps, avg_periods=a.avg_periods,
+                transient_periods=transient,
+            )
+        except ValueError as exc:
+            ap.error(f"D={D}: {exc}")
+        print(
+            f"=== D={D} cells ({cfg.nx}x{cfg.ny}), steps={steps}, tau={cfg.tau:.5f} ===",
+            flush=True,
+        )
         res = cdfg.run_case(cfg, threads=threads, keep_series=True)
         series = res.pop("series", {})
         (out / f"results_D{D}.json").write_text(

@@ -1,0 +1,42 @@
+{
+  "impl_files": [
+    "src/tensorlbm/adjoint.py:1-393 (SHAPE_DERIVATIVE_ONLY=True; docstring+return value declare shape_derivative_only=True; optimization_path_eligible()=False)",
+    "src/tensorlbm/shape_gradient.py:1-612 (shape_gradient_through_flow: flow-response AD, disk centre in autograd graph)",
+    "benchmarks/adjoint_verdict_diff_lbm.py:1-569 (FD/AD/frozen/ship four-source comparison; signed cos gate; per-config ship_passes_gate at :427)"
+  ],
+  "entry": "benchmarks/adjoint_verdict_diff_lbm.py (CLI --mode quick|paper --out <json> --figures)",
+  "run_artifacts": [
+    "docs/m30022/results_quick.json",
+    "docs/m30022/results_paper.json",
+    "docs/m30022/results_driver.json",
+    "docs/m30022/results.json",
+    "docs/m30022/verdict.json",
+    "docs/m30022/evidence.json",
+    "docs/m30022/report.md",
+    "docs/m30022/figures/adjoint_verdict_diff_lbm_cos.png",
+    "docs/m30022/figures/adjoint_verdict_diff_lbm_trajectory.png",
+    "docs/m30022/figures/adjoint_verdict_diff_lbm_convergence.png",
+    "docs/m30022/figures/adjoint_verdict_diff_lbm_field_Q_yc050.png",
+    "docs/m30022/figures/adjoint_verdict_diff_lbm_field_Q_yc055.png",
+    "docs/m30022/figures/adjoint_verdict_diff_lbm_field_R1_yc050.png",
+    "docs/m30022/figures/adjoint_verdict_diff_lbm_field_R1_yc055.png"
+  ],
+  "tests": [
+    "tests/test_shape_gradient.py",
+    "tests/test_adjoint_verdict_merge.py",
+    "tests/test_adjoint_shape_opt_driver.py",
+    "tests/test_fixed_point_adjoint.py"
+  ],
+  "integration_callers": [
+    "app/backend/routers/postprocess.py:3238 (POST /adjoint-sensitivity/{job_id} platform endpoint on job checkpoints)",
+    "benchmarks/adjoint_shape_opt_driver.py:129 (fixed_point_adjoint(steady) call site; frozen surrogate as negative control)"
+  ],
+  "benchmark": {
+    "tensor_benchmark_cases": "id=135 (REFERENCE-GRADIENT, passed @36x64/Re=6.99) + id=136 (FROZEN-PROXY-GATE, failed/expected: cos=-1.0000/-0.9950 => proxy inadmissible)",
+    "got_vs_ref": "cos_ship_vs_ad = -1.0 (R1_yc050) / -0.9947 (R1_yc055), matches case 136 expected -1.0/-0.9950, both < 0.99 => proxy banned (gate PASS)",
+    "defect": "summarise() at benchmarks/adjoint_verdict_diff_lbm.py:482 computes frozen_field_surrogate_banned=all(cos_frozen<0.99 AND cos_ship<0.99)=False for real results (cos_frozen=+1.0), contradicting per-config ship_passes_gate=False and run.py judge()=PASS; criterion-implementation drift, same class as m21600 abs(cos) fix; should be all(cos_ship<0.99)",
+    "ad_truncation": "unrolled AD (n<=100) anti-parallel to FD at paper scale (rel err 6.29-7.52), honestly declared; AD=true-gradient premise not established at n<=100"
+  },
+  "repro_cmd": "PYTHONPATH=src python benchmarks/adjoint_verdict_diff_lbm.py --mode quick --out artifacts/adjoint_verdict_diff_lbm_quick.json --figures && python docs/m30022/run.py (verified: --existing post-processing of artifacts/adjoint_verdict_diff_lbm.json reproduces verdict PASS, exit 0; full quick ~10min exceeds local 120s tool limit)",
+  "external_anchor": "docs/GAP_DIFFLBM_ADJOINT_VERDICT.md (Pironneau 1973 JFM 59:97; Mohammadi & Pironneau 2010 ch.2-3; Griewank & Walther 2008; Ataei & Salehipour 2024 CPC 300:109187; Ladd 1994 JFM 271:285; Kr\u00fcger et al. 2017 ch.5; Poiseuille analytic channel)"
+}

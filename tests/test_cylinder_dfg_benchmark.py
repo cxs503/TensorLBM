@@ -15,12 +15,12 @@ mission m15776 and are fixed in m15918:
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
-import torch
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
@@ -41,7 +41,7 @@ def test_dp_bands_are_the_same_interval_in_two_unit_systems():
 
 def test_dp_reported_in_both_unit_systems_from_one_run():
     """One smoke run: dp_over_rho_u2 must be dp/2 (no hidden renormalisation)."""
-    cfg = cdfg.CaseConfig(D_cells=10, n_steps=120, avg_periods=1.0, report_every=0,
+    cfg = cdfg.CaseConfig(D_cells=10, n_steps=2401, avg_periods=1.0, report_every=0,
                           row_sample_every=1, seed_ampl=0.02)
     res = cdfg.run_case(cfg, threads=2, keep_series=False)
     assert res["dp_over_rho_u2"] == pytest.approx(res["dp"] / 2.0, rel=1e-12)
@@ -67,21 +67,23 @@ def test_case_pool_entry_emits_machine_readable_comparison(tmp_path):
     """CLI end-to-end on a tiny grid: summary.json carries numeric ref vs got."""
     out = tmp_path / "quick"
     r = subprocess.run(
-        [sys.executable, str(POOL / "run_case.py"), "--grids", "10", "--steps", "300",
-         "--avg-periods", "1", "--threads", "2", "--out", str(out)],
+        [sys.executable, str(POOL / "run_case.py"), "--grids", "10", "--steps", "4800",
+         "--avg-periods", "6", "--threads", "2", "--out", str(out)],
         capture_output=True, text=True, cwd=str(REPO),
-        env={"PYTHONPATH": str(REPO / "src"), "PATH": "/usr/bin:/bin:/usr/local/bin"},
         timeout=1200,
     )
     assert r.returncode in (0, 1), r.stderr[-2000:]
-    summary = json.loads((out / "summary.json").read_text())
+    summary_path = out / "summary.json"
+    assert summary_path.is_file(), r.stderr
+    summary = json.loads(summary_path.read_text())
     v = summary["verdict"]
     assert set(v["per_metric"]) == {"cd", "cl_amp", "st", "dp"}
     for m, d in v["per_metric"].items():
         assert isinstance(d["err_pct"], float), m          # numeric, not a string
         assert len(d["ref_band"]) == 2, m
-        assert d["got"] == pytest.approx(d["got"])        # finite
-    assert (out / "results_D10.json").is_file()
+        assert math.isfinite(d["got"]) and math.isfinite(d["err_pct"]), m
+    result = json.loads((out / "results_D10.json").read_text())
+    assert result["transient_steps"] + result["avg_window"] == 4800
     assert (out / "series_D10.csv").read_text().startswith("step,cd,cl")
 
 
