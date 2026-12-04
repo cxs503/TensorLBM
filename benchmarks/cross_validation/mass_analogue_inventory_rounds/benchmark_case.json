@@ -1,70 +1,73 @@
 {
   "scope": "Historical no-mass-analogue inventory and separate R1--R3 audit/reanalysis reports, not the registered KC response envelope. Later R3 report disputes the R2 reference and the original R3 analysis cannot be replayed from all required inputs. Preserve the original negative and withheld findings; no new simulation or reference correction.",
   "criteria": {
-    "historical_round1_protocol": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/predeclared.json",
+    "historical_round1_protocol": "development/verification/mass_analogue_inventory_rounds/predeclared.json",
     "historical_round2_report": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/REPORT2.md",
-    "historical_round3_protocol": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/predeclared.json",
+    "historical_round3_protocol": "development/verification/mass_analogue_inventory_rounds/r3/predeclared.json",
     "historical_round3_report": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/REPORT3.md",
     "historical_scope": "R3 report revisits the reference; archived R2 verdict must not stand in for R3 or fresh validation"
   },
   "source": [
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/analyze.py",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/local_evidence.py",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/make_figures.py",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/analyze_r2.py",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/make_field_figure.py",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/make_figures_r2.py",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/oc_added_mass_r2.py",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/analyze_r3.py",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/make_figures_r3.py",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/run_r3.py",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/run_xval.py"
+    "development/verification/mass_analogue_inventory_rounds/analyze.py",
+    "development/verification/mass_analogue_inventory_rounds/local_evidence.py",
+    "development/verification/mass_analogue_inventory_rounds/make_figures.py",
+    "development/verification/mass_analogue_inventory_rounds/r2/analyze_r2.py",
+    "development/verification/mass_analogue_inventory_rounds/r2/make_field_figure.py",
+    "development/verification/mass_analogue_inventory_rounds/r2/make_figures_r2.py",
+    "development/verification/mass_analogue_inventory_rounds/r2/oc_added_mass_r2.py",
+    "development/verification/mass_analogue_inventory_rounds/r3/analyze_r3.py",
+    "development/verification/mass_analogue_inventory_rounds/r3/make_figures_r3.py",
+    "development/verification/mass_analogue_inventory_rounds/r3/run_r3.py",
+    "development/verification/mass_analogue_inventory_rounds/run_xval.py"
   ],
   "config": [
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/predeclared.json",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/predeclared.json"
+    "development/verification/mass_analogue_inventory_rounds/predeclared.json",
+    "development/verification/mass_analogue_inventory_rounds/r3/predeclared.json"
   ],
   "documentation": [
     "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/REPORT.md",
     "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/REPORT2.md",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/summary_r2.md",
+    "development/verification/mass_analogue_inventory_rounds/r2/summary_r2.md",
     "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/REPORT3.md",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/summary_r3.md",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/summary.md"
+    "development/verification/mass_analogue_inventory_rounds/r3/summary_r3.md",
+    "development/verification/mass_analogue_inventory_rounds/summary.md",
+    "benchmarks/cross_validation/mass_analogue_inventory_rounds/README.md",
+    "docs/m29650/verdict_m23214.md"
   ],
   "reference_files": [
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/oss_survey.json",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/reference/potential_grid.json"
+    "development/verification/mass_analogue_inventory_rounds/oss_survey.json",
+    "development/verification/mass_analogue_inventory_rounds/reference/potential_grid.json"
   ],
   "references": [
     {
       "title": "Original inventory provenance",
-      "source": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/oss_survey.json"
+      "source": "development/verification/mass_analogue_inventory_rounds/oss_survey.json"
     }
   ],
   "results": [
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2_b50_d16/result.json",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2l_b100_d16/result.json",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2l_b25_d16/result.json",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2l_b50_d16_int4/result.json",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2l_b50_d16_kc_half/result.json",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/summary_r2.json",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/summary_r3.json",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/e3_beta_50/result.json",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/proto_t1p5_m3/result.json",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/proto_t3_m3/result.json",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/proto_t8_m5/result.json",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/rep_d12/result.json",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/rep_d16/result.json",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/rep_d8/result.json",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/summary.json"
+    "development/verification/mass_analogue_inventory_rounds/r2/runs/r2_b50_d16/result.json",
+    "development/verification/mass_analogue_inventory_rounds/r2/runs/r2l_b100_d16/result.json",
+    "development/verification/mass_analogue_inventory_rounds/r2/runs/r2l_b25_d16/result.json",
+    "development/verification/mass_analogue_inventory_rounds/r2/runs/r2l_b50_d16_int4/result.json",
+    "development/verification/mass_analogue_inventory_rounds/r2/runs/r2l_b50_d16_kc_half/result.json",
+    "development/verification/mass_analogue_inventory_rounds/r2/summary_r2.json",
+    "development/verification/mass_analogue_inventory_rounds/r3/summary_r3.json",
+    "development/verification/mass_analogue_inventory_rounds/runs/e3_beta_50/result.json",
+    "development/verification/mass_analogue_inventory_rounds/runs/proto_t1p5_m3/result.json",
+    "development/verification/mass_analogue_inventory_rounds/runs/proto_t3_m3/result.json",
+    "development/verification/mass_analogue_inventory_rounds/runs/proto_t8_m5/result.json",
+    "development/verification/mass_analogue_inventory_rounds/runs/rep_d12/result.json",
+    "development/verification/mass_analogue_inventory_rounds/runs/rep_d16/result.json",
+    "development/verification/mass_analogue_inventory_rounds/runs/rep_d8/result.json",
+    "development/verification/mass_analogue_inventory_rounds/summary.json"
   ],
   "evidence": [
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/publish_report.py",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/figures/fig3_interior_zeroing.json",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/publish_report_r2.py",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/report_payload.json",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/manifest.json",
-    "docs/architecture/migrations/remaining-xval-rounds-index-2026-11-28.json"
+    "development/verification/mass_analogue_inventory_rounds/publish_report.py",
+    "development/verification/mass_analogue_inventory_rounds/r2/figures/fig3_interior_zeroing.json",
+    "development/verification/mass_analogue_inventory_rounds/r2/publish_report_r2.py",
+    "development/verification/mass_analogue_inventory_rounds/report_payload.json",
+    "development/verification/mass_analogue_inventory_rounds/runs/manifest.json",
+    "docs/architecture/migrations/remaining-xval-rounds-index-2026-11-28.json",
+    "docs/architecture/migrations/mass-analogue-xval-archive-2026-12-05.json"
   ]
 }

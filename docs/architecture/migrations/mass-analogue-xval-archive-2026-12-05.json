@@ -1,0 +1,536 @@
+{
+  "schema_version": 1,
+  "base_main": "9d776fd28102cfdf0462601498c71c8806f7351d",
+  "base_main_tree": "b9113f356878370d25777cf7018f65a2d60d4a9b",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "xval_tracked_files_before": 321,
+  "xval_tracked_files_after": 283,
+  "registered_case_id": "xval:mass_analogue_inventory_rounds",
+  "entries": [
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/REPORT.md",
+      "new_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/REPORT.md",
+      "git_mode": "100644",
+      "original_git_blob": "463051c1efd821e4aab5d29e1e39354f24760ca2",
+      "original_sha256": "4c8bb09aaa3079d838f6715cd21cc9f1274eb21f11f0f9d2fef438292265aff4",
+      "original_size_bytes": 11608,
+      "candidate_sha256": "59f5b4fd2901fdc1f6d9874c8b2239a1f1783d094557ea56fd94ff6a785a13fb",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/analyze.py",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/analyze.py",
+      "git_mode": "100644",
+      "original_git_blob": "4de369b2c90eb6e8a716a347fa5a43cceade675a",
+      "original_sha256": "edc48e820da0f980f67141e7c0ce5ae8f493af19e682fa6339548138f76375c5",
+      "original_size_bytes": 7987,
+      "candidate_sha256": "edc48e820da0f980f67141e7c0ce5ae8f493af19e682fa6339548138f76375c5",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/local_evidence.py",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/local_evidence.py",
+      "git_mode": "100644",
+      "original_git_blob": "27fda210c5477b390455ef5b0c6bdbbd0ebf4f01",
+      "original_sha256": "0e963e0b0ee1bc6adce867d7011dded1f4fe3eeae868ab5e9ab0f3a258f6b815",
+      "original_size_bytes": 3520,
+      "candidate_sha256": "0e963e0b0ee1bc6adce867d7011dded1f4fe3eeae868ab5e9ab0f3a258f6b815",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/make_figures.py",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/make_figures.py",
+      "git_mode": "100644",
+      "original_git_blob": "3bba5a39c05fdfeac605acc8b5ea0c23849b747a",
+      "original_sha256": "f0937b3a8b5a11ad81ab8e52e8872648981e1c6917bb7a52ade877cd84cc8366",
+      "original_size_bytes": 6699,
+      "candidate_sha256": "f0937b3a8b5a11ad81ab8e52e8872648981e1c6917bb7a52ade877cd84cc8366",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/oss_survey.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/oss_survey.json",
+      "git_mode": "100644",
+      "original_git_blob": "05db24ac0a12e84685aac3bba5b776f315c62fc5",
+      "original_sha256": "b1f91955ba111f128fe6c0f55b932c98a95aaed2eb94200a9f0afa9645a6b00b",
+      "original_size_bytes": 1748,
+      "candidate_sha256": "b1f91955ba111f128fe6c0f55b932c98a95aaed2eb94200a9f0afa9645a6b00b",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/predeclared.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/predeclared.json",
+      "git_mode": "100644",
+      "original_git_blob": "329259766cc6d2c5bcb4117227c211146847a147",
+      "original_sha256": "03ac24422e469409411934b5102ca5673cae4f54de5bff13e91aef1e93c0cad9",
+      "original_size_bytes": 4196,
+      "candidate_sha256": "03ac24422e469409411934b5102ca5673cae4f54de5bff13e91aef1e93c0cad9",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/publish_report.py",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/publish_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "930d0671a5d171af992e094ff523bb19c2de24ca",
+      "original_sha256": "2f6f039c9a5bd8eaeb9a0b9ba353a19ffed74012bbc55d912dadc9b8a1561917",
+      "original_size_bytes": 1213,
+      "candidate_sha256": "2f6f039c9a5bd8eaeb9a0b9ba353a19ffed74012bbc55d912dadc9b8a1561917",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/REPORT2.md",
+      "new_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/REPORT2.md",
+      "git_mode": "100644",
+      "original_git_blob": "1f17ed327d8850109ff6dd7f1c2773bed016839d",
+      "original_sha256": "baed97fb01fad3eeb555d0e7319cb800cfd79aed57815bae3b6f91f8e9d6894c",
+      "original_size_bytes": 12058,
+      "candidate_sha256": "6a4e4f035a2eac1de82fef2fc96d4850ebaf2a7fc19b79520488952ec81b425c",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/analyze_r2.py",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/r2/analyze_r2.py",
+      "git_mode": "100644",
+      "original_git_blob": "0df09d4bfa93931ed7475a0a934db1b5a6fd9ad3",
+      "original_sha256": "47d1f5d933000d7392c98eaab439234905ea6a17aa6e0d110c915029eaf3aab7",
+      "original_size_bytes": 6950,
+      "candidate_sha256": "47d1f5d933000d7392c98eaab439234905ea6a17aa6e0d110c915029eaf3aab7",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/figures/fig3_interior_zeroing.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/r2/figures/fig3_interior_zeroing.json",
+      "git_mode": "100644",
+      "original_git_blob": "73dcfa718fa57a0cf9928eae42e3dd7eb34dc818",
+      "original_sha256": "c9268723045569aca9fb12b5b1eaf105116a4ccdbd19408c9cb032e996c3f953",
+      "original_size_bytes": 261,
+      "candidate_sha256": "c9268723045569aca9fb12b5b1eaf105116a4ccdbd19408c9cb032e996c3f953",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/make_field_figure.py",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/r2/make_field_figure.py",
+      "git_mode": "100644",
+      "original_git_blob": "f4cb1893c4bdf6f58851da2b9d8111f7582b6d5a",
+      "original_sha256": "d65bc3b64cb8ab12e4dc40cec0f4a37c9869def38487dcb955b29833eebce9e0",
+      "original_size_bytes": 5008,
+      "candidate_sha256": "d65bc3b64cb8ab12e4dc40cec0f4a37c9869def38487dcb955b29833eebce9e0",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/make_figures_r2.py",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/r2/make_figures_r2.py",
+      "git_mode": "100644",
+      "original_git_blob": "9f6f31be5fd62f161d5db32c932cabcdd8093edc",
+      "original_sha256": "65781123b72e7b6aa49ab57236d411507a16374aafdf7e382ff8af0da9040d5d",
+      "original_size_bytes": 5656,
+      "candidate_sha256": "65781123b72e7b6aa49ab57236d411507a16374aafdf7e382ff8af0da9040d5d",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/oc_added_mass_r2.py",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/r2/oc_added_mass_r2.py",
+      "git_mode": "100644",
+      "original_git_blob": "304eefc2d840784bf2fbd1ae729093d1c4d031db",
+      "original_sha256": "dd949478ccf2636b97c1b8dfa7e5ebde2edee7853e8156a0efccb075677636f5",
+      "original_size_bytes": 22657,
+      "candidate_sha256": "dd949478ccf2636b97c1b8dfa7e5ebde2edee7853e8156a0efccb075677636f5",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/publish_report_r2.py",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/r2/publish_report_r2.py",
+      "git_mode": "100644",
+      "original_git_blob": "85b84904f7e25138d9f9b35962cf44b2d04f9e86",
+      "original_sha256": "89979ab6620d1ff30d5d38c96a149c68b2234fadd322c5637ff8b00c126fe405",
+      "original_size_bytes": 3670,
+      "candidate_sha256": "89979ab6620d1ff30d5d38c96a149c68b2234fadd322c5637ff8b00c126fe405",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2_b50_d16/result.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/r2/runs/r2_b50_d16/result.json",
+      "git_mode": "100644",
+      "original_git_blob": "8f409b16e99e739d2f310dc076b789bb906be809",
+      "original_sha256": "bb8ceda7ca6d10b5f9c5f1ddac066bf298f8adcb0d3d1570dfb487e38ba62880",
+      "original_size_bytes": 7720,
+      "candidate_sha256": "bb8ceda7ca6d10b5f9c5f1ddac066bf298f8adcb0d3d1570dfb487e38ba62880",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2l_b100_d16/result.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/r2/runs/r2l_b100_d16/result.json",
+      "git_mode": "100644",
+      "original_git_blob": "2f30240223e31eafdcea5f5c9c85a58564b5a5c4",
+      "original_sha256": "c6a97a62c6710e328793270c9ed08dda97bb4e5239c3f0ae308eadfb827d4771",
+      "original_size_bytes": 7725,
+      "candidate_sha256": "c6a97a62c6710e328793270c9ed08dda97bb4e5239c3f0ae308eadfb827d4771",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2l_b25_d16/result.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/r2/runs/r2l_b25_d16/result.json",
+      "git_mode": "100644",
+      "original_git_blob": "300e36489d1ab27d4a0169ff4ef777652b9c221a",
+      "original_sha256": "5aaa37f0e2ed7baad9b773d5af53ce3fa909f90137b2731a3a78179dad418517",
+      "original_size_bytes": 7723,
+      "candidate_sha256": "5aaa37f0e2ed7baad9b773d5af53ce3fa909f90137b2731a3a78179dad418517",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2l_b50_d16_int4/result.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/r2/runs/r2l_b50_d16_int4/result.json",
+      "git_mode": "100644",
+      "original_git_blob": "6d4ca0630e3da5dcf7a96d499d66b72ac5e04f13",
+      "original_sha256": "b207f6ca6f5fdf5ded8e565b6477fade8752c122851c5e6b3225ed8554832931",
+      "original_size_bytes": 7714,
+      "candidate_sha256": "b207f6ca6f5fdf5ded8e565b6477fade8752c122851c5e6b3225ed8554832931",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2l_b50_d16_kc_half/result.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/r2/runs/r2l_b50_d16_kc_half/result.json",
+      "git_mode": "100644",
+      "original_git_blob": "7415bddb1557472b41d62f4443200c50722fda37",
+      "original_sha256": "2cf0aad0402855bf7577fe095a63a8e810cbde589a418716d50aad6d2fa16618",
+      "original_size_bytes": 7752,
+      "candidate_sha256": "2cf0aad0402855bf7577fe095a63a8e810cbde589a418716d50aad6d2fa16618",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/summary_r2.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/r2/summary_r2.json",
+      "git_mode": "100644",
+      "original_git_blob": "46d475c1fdcfb337d8f0c8a6838bd6458d59e2fd",
+      "original_sha256": "992636f9844569ebf3defecd8f24fafe79ffe8ed64213f52dd62782a4a6a7ee5",
+      "original_size_bytes": 1412,
+      "candidate_sha256": "992636f9844569ebf3defecd8f24fafe79ffe8ed64213f52dd62782a4a6a7ee5",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/summary_r2.md",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/r2/summary_r2.md",
+      "git_mode": "100644",
+      "original_git_blob": "d89bee27c4236481d3d5bbc1935971c52526f9f7",
+      "original_sha256": "24a284a5bbf0b1b962c7485a727cfc5fff75e79d6ec444d5387410f5223e3dee",
+      "original_size_bytes": 3236,
+      "candidate_sha256": "24a284a5bbf0b1b962c7485a727cfc5fff75e79d6ec444d5387410f5223e3dee",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/REPORT3.md",
+      "new_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/REPORT3.md",
+      "git_mode": "100644",
+      "original_git_blob": "6ec442f000d504c6015c72fcd17449c2d8f8b1e6",
+      "original_sha256": "6267bfc8afb6b5ce03817d5d99e60e84942edf22b8797ba632005741dcd12a76",
+      "original_size_bytes": 13695,
+      "candidate_sha256": "181e344e47d2b11efbb02416b0f21942fc23fb079f182ca00e496f4adfe52d4e",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/analyze_r3.py",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/r3/analyze_r3.py",
+      "git_mode": "100644",
+      "original_git_blob": "9975b2ab39fffd84de0a694bcc3157d87ed1c483",
+      "original_sha256": "cd6d48d7e356216c70dbe5001885a767bd0a170f0c3b87a924473f3da3bff7a3",
+      "original_size_bytes": 19264,
+      "candidate_sha256": "cd6d48d7e356216c70dbe5001885a767bd0a170f0c3b87a924473f3da3bff7a3",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/make_figures_r3.py",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/r3/make_figures_r3.py",
+      "git_mode": "100644",
+      "original_git_blob": "2f5b4ed27f900ef0ce18ecda4674ff1b84ef9191",
+      "original_sha256": "7398c5a638c02487333bc836c97fb2fcb065b7b43606b78b6a1b7948f5999db8",
+      "original_size_bytes": 5018,
+      "candidate_sha256": "7398c5a638c02487333bc836c97fb2fcb065b7b43606b78b6a1b7948f5999db8",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/predeclared.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/r3/predeclared.json",
+      "git_mode": "100644",
+      "original_git_blob": "aac07ab1dc8000ba88a4b7b5715867468f5c7aa7",
+      "original_sha256": "42c6272884ae70e266739531953ff8eb4afebc4ce15064e75e720e5e049ca9d7",
+      "original_size_bytes": 7896,
+      "candidate_sha256": "42c6272884ae70e266739531953ff8eb4afebc4ce15064e75e720e5e049ca9d7",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/run_r3.py",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/r3/run_r3.py",
+      "git_mode": "100644",
+      "original_git_blob": "89414f0ef38187a1d57dc3001a9ed9a79a892ba2",
+      "original_sha256": "f1d4817417975eae1703f781176338a38221371ac97e56d5b2da575fe8c2aee0",
+      "original_size_bytes": 5417,
+      "candidate_sha256": "f1d4817417975eae1703f781176338a38221371ac97e56d5b2da575fe8c2aee0",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/summary_r3.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/r3/summary_r3.json",
+      "git_mode": "100644",
+      "original_git_blob": "db726dacc9fca8e563cf0a5adfe176abf64ca3ce",
+      "original_sha256": "84a8dcaf60d2de25c30ce7a419ac2a8cd006a1fa8152ca280d6600eb7b1d2cb0",
+      "original_size_bytes": 6810,
+      "candidate_sha256": "84a8dcaf60d2de25c30ce7a419ac2a8cd006a1fa8152ca280d6600eb7b1d2cb0",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/summary_r3.md",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/r3/summary_r3.md",
+      "git_mode": "100644",
+      "original_git_blob": "c72d412ade1714b01272d7e5db49e7c3946460da",
+      "original_sha256": "9edb6bcf91faa44fc963a1ddd58b21528ef01cd0c073ef5637784ac709add569",
+      "original_size_bytes": 3599,
+      "candidate_sha256": "9edb6bcf91faa44fc963a1ddd58b21528ef01cd0c073ef5637784ac709add569",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/reference/potential_grid.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/reference/potential_grid.json",
+      "git_mode": "100644",
+      "original_git_blob": "596a9df8b383954eae2ed6fd4a36e305d79e7478",
+      "original_sha256": "48216416f604e5d51491e100fbe642c69e4a78e8c7cdc974efce6cb190436bef",
+      "original_size_bytes": 650,
+      "candidate_sha256": "48216416f604e5d51491e100fbe642c69e4a78e8c7cdc974efce6cb190436bef",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/report_payload.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/report_payload.json",
+      "git_mode": "100644",
+      "original_git_blob": "d8b7fc6e7c7f1847cb324ba2d011b70560f11d5b",
+      "original_sha256": "95beb9c7323f471e8aafab7d953a393cda1280849b81f6a738049dd57705deac",
+      "original_size_bytes": 3722,
+      "candidate_sha256": "95beb9c7323f471e8aafab7d953a393cda1280849b81f6a738049dd57705deac",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/run_xval.py",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/run_xval.py",
+      "git_mode": "100644",
+      "original_git_blob": "de82c0f7ffc6472772c1a22c8e0f806ca95ad7de",
+      "original_sha256": "3b01efbe685cadc8a5038b56e6e8d1ad0d7951414e68b4341068c6152acc986f",
+      "original_size_bytes": 11887,
+      "candidate_sha256": "3b01efbe685cadc8a5038b56e6e8d1ad0d7951414e68b4341068c6152acc986f",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/e3_beta_50/result.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/runs/e3_beta_50/result.json",
+      "git_mode": "100644",
+      "original_git_blob": "9e2b9ffbcb809ad1659fe404e5fa8b44e86c66e1",
+      "original_sha256": "db8bc703339a94aca8b45b5185f6db180e11c7b810f3af88a5bc6b1d1e4e8e36",
+      "original_size_bytes": 2954,
+      "candidate_sha256": "db8bc703339a94aca8b45b5185f6db180e11c7b810f3af88a5bc6b1d1e4e8e36",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/manifest.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/runs/manifest.json",
+      "git_mode": "100644",
+      "original_git_blob": "a7af121baefc87fe5074aa5749850176b85dd737",
+      "original_sha256": "d0084f84d3e530ffd617dcea19ee740efa2c796d71539d4d95af005068ef1444",
+      "original_size_bytes": 1784,
+      "candidate_sha256": "d0084f84d3e530ffd617dcea19ee740efa2c796d71539d4d95af005068ef1444",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/proto_t1p5_m3/result.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/runs/proto_t1p5_m3/result.json",
+      "git_mode": "100644",
+      "original_git_blob": "80e04167d78c64e730835903a7a5c17d7d03bb5b",
+      "original_sha256": "7aee9ccdf54c7c88da8ce13d147fc3057e3f2c319a4f65a4b92afad0a432c17b",
+      "original_size_bytes": 3676,
+      "candidate_sha256": "7aee9ccdf54c7c88da8ce13d147fc3057e3f2c319a4f65a4b92afad0a432c17b",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/proto_t3_m3/result.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/runs/proto_t3_m3/result.json",
+      "git_mode": "100644",
+      "original_git_blob": "0c462769cba34c730bf285a5adbb8fdcfb0508af",
+      "original_sha256": "6d1ce6fd0c52ab044929ed5c9105beefabe01f4408ba7ef09ced13f0f7380075",
+      "original_size_bytes": 3688,
+      "candidate_sha256": "6d1ce6fd0c52ab044929ed5c9105beefabe01f4408ba7ef09ced13f0f7380075",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/proto_t8_m5/result.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/runs/proto_t8_m5/result.json",
+      "git_mode": "100644",
+      "original_git_blob": "25325c1a1f68d9aa5b65d143068d6a8f45d5fede",
+      "original_sha256": "0fdc684a4511da4b4ee17cd33b8dccdf74fc2a4a96695b8f8e93462c7fe9a4f3",
+      "original_size_bytes": 3672,
+      "candidate_sha256": "0fdc684a4511da4b4ee17cd33b8dccdf74fc2a4a96695b8f8e93462c7fe9a4f3",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/rep_d12/result.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/runs/rep_d12/result.json",
+      "git_mode": "100644",
+      "original_git_blob": "af5ea86d8ac7a36da6b39bc47956301022d4f274",
+      "original_sha256": "382ba381fa141930e2066cda01ca25dad9c4b1d4c15060b503253bba0fbfc54a",
+      "original_size_bytes": 3703,
+      "candidate_sha256": "382ba381fa141930e2066cda01ca25dad9c4b1d4c15060b503253bba0fbfc54a",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/rep_d16/result.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/runs/rep_d16/result.json",
+      "git_mode": "100644",
+      "original_git_blob": "b3b054671184e96807655bfd696754667819a111",
+      "original_sha256": "fed08fdacc1878704e1f53b6a5cb33105216c94a9559d28a102fc220815299c4",
+      "original_size_bytes": 3658,
+      "candidate_sha256": "fed08fdacc1878704e1f53b6a5cb33105216c94a9559d28a102fc220815299c4",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/rep_d8/result.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/runs/rep_d8/result.json",
+      "git_mode": "100644",
+      "original_git_blob": "6763decddf2444c31b87cccb472ccd645b569cb9",
+      "original_sha256": "c2ff9718fe83e0b953817c9e6cebf549b261edd629de840149a9be2b2a19979c",
+      "original_size_bytes": 3644,
+      "candidate_sha256": "c2ff9718fe83e0b953817c9e6cebf549b261edd629de840149a9be2b2a19979c",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/summary.json",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/summary.json",
+      "git_mode": "100644",
+      "original_git_blob": "618ea598643045beed8fe406136d3b1a66443da3",
+      "original_sha256": "7d738ee8d6952b3cdd8f375379981af6e168060b427f3dc0e906983281d80848",
+      "original_size_bytes": 2857,
+      "candidate_sha256": "7d738ee8d6952b3cdd8f375379981af6e168060b427f3dc0e906983281d80848",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/summary.md",
+      "new_path": "development/verification/mass_analogue_inventory_rounds/summary.md",
+      "git_mode": "100644",
+      "original_git_blob": "dcc1a54b8819619617bc4feff6f336c8036c0f42",
+      "original_sha256": "015aecf69ea9207cb6cc1f5fc0f2b3d7b168bf2be4faa727e75358704c4f1ebe",
+      "original_size_bytes": 1870,
+      "candidate_sha256": "015aecf69ea9207cb6cc1f5fc0f2b3d7b168bf2be4faa727e75358704c4f1ebe",
+      "byte_identical": true
+    }
+  ],
+  "compatibility": {
+    "immutable_original_bundle_url": "https://github.com/cxs503/TensorLBM/tree/9d776fd28102cfdf0462601498c71c8806f7351d/xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY",
+    "published_reports": [
+      "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/REPORT.md",
+      "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/REPORT2.md",
+      "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/REPORT3.md"
+    ],
+    "report_changes": "A navigation note was inserted after each original title. Original text, verdicts and historical reproduction blocks are preserved.",
+    "relative_file_layout": "Run, reference, analysis and configuration paths within the working bundle retain their relative locations. Historical absolute server and Git paths in archived evidence were kept as recorded.",
+    "runtime_dependencies": [
+      "Python 3.12",
+      "TensorLBM canonical src package",
+      "CPU PyTorch",
+      "NumPy",
+      "SciPy"
+    ],
+    "offline_replay": {
+      "commands": {
+        "analyze.py": {
+          "before_exit": 0,
+          "after_exit": 0,
+          "stdout_sha256": "b4994c149e791259fb4e4a1f550477e412edefd88a2b5ddeb20389b2b81b02ea",
+          "stdout_byte_identical": true
+        },
+        "r2/analyze_r2.py": {
+          "before_exit": 0,
+          "after_exit": 0,
+          "stdout_sha256": "24a284a5bbf0b1b962c7485a727cfc5fff75e79d6ec444d5387410f5223e3dee",
+          "stdout_byte_identical": true
+        },
+        "r3/analyze_r3.py": {
+          "before_exit": 1,
+          "after_exit": 1,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_byte_identical": true,
+          "error": "TypeError: unsupported format string passed to NoneType.__format__"
+        },
+        "run_xval.py --help": {
+          "before_exit": 0,
+          "after_exit": 0,
+          "stdout_sha256": "ee417fc399cc47a53e3503ff4d954acf0e4f1ecea795a74e3ff58dd8e094b837",
+          "stdout_byte_identical": true
+        },
+        "r2/oc_added_mass_r2.py --list": {
+          "before_exit": 0,
+          "after_exit": 0,
+          "stdout_sha256": "30e07b798e1ff9a63fa92df9035d043e7286c5ebf91f7cfac9fc7d699163f913",
+          "stdout_byte_identical": true
+        },
+        "r3/run_r3.py --list": {
+          "before_exit": 0,
+          "after_exit": 0,
+          "stdout_sha256": "e6b56416b138f7df9695d891b039bc892ed793ac0c0f05afc2362d18d6d0a621",
+          "stdout_byte_identical": true
+        }
+      },
+      "generated_outputs": {
+        "summary.json": {
+          "sha256": "7d738ee8d6952b3cdd8f375379981af6e168060b427f3dc0e906983281d80848",
+          "size_bytes": 2857,
+          "byte_identical": true
+        },
+        "summary.md": {
+          "sha256": "015aecf69ea9207cb6cc1f5fc0f2b3d7b168bf2be4faa727e75358704c4f1ebe",
+          "size_bytes": 1870,
+          "byte_identical": true
+        },
+        "r2/summary_r2.json": {
+          "sha256": "992636f9844569ebf3defecd8f24fafe79ffe8ed64213f52dd62782a4a6a7ee5",
+          "size_bytes": 1412,
+          "byte_identical": true
+        },
+        "r2/summary_r2.md": {
+          "sha256": "24a284a5bbf0b1b962c7485a727cfc5fff75e79d6ec444d5387410f5223e3dee",
+          "size_bytes": 3236,
+          "byte_identical": true
+        }
+      }
+    },
+    "outstanding": "The original R3 run inputs and unavailable threshold crossing keep the R3 analyzer red on both trees. Publishing, database, cluster- and solver-dependent workflows were not run."
+  },
+  "retained_roots": {
+    "xval": "Three published report paths for this campaign and other registered legacy campaigns still occupy this root.",
+    "scripts": "Tracked historical and active command consumers remain.",
+    "models": "The published checkpoint still needs alternative retrieval and original-data inference verified."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

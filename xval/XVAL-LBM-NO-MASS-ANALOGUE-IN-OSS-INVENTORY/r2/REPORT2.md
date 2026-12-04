@@ -1,5 +1,7 @@
 # XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY — round 2: the missing reference, and a real solver-adjacent defect
 
+> Repository layout update: the [case index](../../../benchmarks/cross_validation/mass_analogue_inventory_rounds/README.md) has the archived inputs, runner paths and replay instructions. The commands and verdicts below record the original report.
+
 *Repo: TensorLBM · anchor: `XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY` · round 1: mission m21062 (#2429) + re-run (#2556) · this round: mission m22617*
 
 ## 0. What round 1 left open, and what round 2 answers
