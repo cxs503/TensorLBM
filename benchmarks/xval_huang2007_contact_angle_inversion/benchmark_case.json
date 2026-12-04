@@ -1,5 +1,5 @@
 {
-  "scope": "Historical Shan\u2013Chen wetting benchmark for calibration-based contact-angle inversion. The independent m17889 audit rejected the original pass claim. The frozen delivery and both reports are retained for comparison. The later hold-out and estimator-budget evidence are registered as separate historical follow-ups at this case.",
+  "scope": "Historical Shan–Chen wetting benchmark for calibration-based contact-angle inversion. The independent m17889 audit rejected the original pass claim. The frozen delivery and both reports are retained for comparison. The later hold-out and estimator-budget evidence are registered as separate historical follow-ups at this case.",
   "criteria": {
     "historical_threshold": "Relative error below 15 percent for the measured contact angle.",
     "independence": "Evaluate against an independent measurement. A round trip through the same calibration table does not test this criterion."
@@ -25,7 +25,9 @@
     "docs/m29873/REPORT.md",
     "development/audit/m29873/README.md",
     "docs/m29899/EVIDENCE.md",
-    "docs/verdict_m29924.md"
+    "docs/verdict_m29924.md",
+    "docs/m29947/EVIDENCE.md",
+    "docs/m29947/REPORT.md"
   ],
   "reference_files": [
     "benchmarks/xval_huang2007_contact_angle_inversion/REPORT.md",
@@ -52,6 +54,11 @@
     "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29899/validate_stdout.txt",
     "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29899/field_snapshot_fw05241.npy",
     "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29899/field_solid_fw05241.npy",
-    "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29899/field_meta_fw05241.json"
+    "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29899/field_meta_fw05241.json",
+    "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29947/evidence.json",
+    "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29947/gate_selfcheck.json",
+    "benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29947/gate_selfcheck.py",
+    "development/audit/m29947/verdict_m29947.sql",
+    "docs/m29947/report_payload.json"
   ]
 }
