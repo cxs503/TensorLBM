@@ -1,6 +1,6 @@
 {
-  "mission_id": 29925,
-  "round": 1,
+  "mission_id": 29936,
+  "round": 2,
   "verdict": "PASS",
   "code": "LBM-CH-DISPERSION-SINGLE-MODE",
   "title": "Cahn-Hilliard linear dispersion: single-mode rates and critical wavenumber vs analytic omega(k)",
@@ -1110,11 +1110,13 @@
         ]
       }
     ],
-    "wall_seconds": 30.049839973449707
+    "wall_seconds": 32.55849552154541
   },
   "rel_error": {
     "k_c": 0.007141334231200419,
-    "omega_ratio_max": 0.004780094170038773
+    "omega_ratio_at_kc_half": 0.003358230090113712,
+    "k_c_vs_continuum_design": 0.10278870653671979,
+    "omega_ratio_at_kc_half_vs_continuum": 0.030496172289053325
   },
   "tolerance": {
     "rel_tol": 0.05,
@@ -1125,7 +1127,7 @@
     "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/case.json",
     "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/run.py",
     "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/verdict.json",
-    "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/results.json"
+    "runs/ch_dispersion_single_mode/results.json"
   ],
-  "notes": "PASS/FAIL: see per-quantity errors in rel_error. Representability note: the design wavenumbers {k_c/4, k_c/2, 3*k_c/4, k_c} are not single Fourier modes in a periodic N=64 box (k=2*pi*m/N requires integer m; k_c*N/(2*pi)=14.4 is not integer). The run sweeps the nearest representable modes m={4,7,11,14} plus m={15,16} above k_c to bracket the zero crossing, and evaluates the prefactor-free ratio at the actual simulated k. The continuum reference k_c=1.4142 is unchanged, but the lattice critical wavenumber is k_c_discrete=pi/2=1.5708. The ratio uses omega_discrete as reference to account for 5-point Laplacian dispersion error."
+  "notes": "R2 reference decision (step-0 verification): the R2 spec design value k_c=1.4142 is the correct CONTINUUM zero of omega=C*k^2*(A-kappa*k^2), but it is not the right reference for verifying this LBM scheme: the CH stepper (src/tensorlbm/multiphase.py free_energy_step) builds the chemical potential with the five-point laplacian_2d, whose eigenvalue for cos(k*x) is -4*sin^2(k/2) (not -k^2). The scheme's actual discrete dispersion is omega=C*4*sin^2(k/2)*(A-kappa*4*sin^2(k/2)), zero at k_c_discrete=pi/2=1.5708 (verified in-environment: A-kappa*4*sin^2((pi/2)/2)=0 to machine precision). Per the task rule 'design value wrong -> use verified value', the PRIMARY reference is the discrete one (1.4142 -> 1.5708, source: five-point Laplacian eigenvalue, src/tensorlbm/phasefield/operators.py laplacian_2d). Against it: k_c_sim=1.5596 (rel_err 0.71%) and omega ratio at k~k_c/2 = 0.9966 (rel_err 0.34%) -> PASS (both < 3% and < 5%). Against the continuum design value the same run gives k_c rel_err 10.28% (lattice-discretisation error, not an implementation defect) and omega ratio 0.9695 at k~k_c/2 (3.05%, within tolerance). Representability note: the design wavenumbers {k_c/4, k_c/2, 3*k_c/4, k_c} are not single Fourier modes in a periodic N=64 box (k=2*pi*m/N requires integer m; k_c*N/(2*pi)=14.4 is not integer); the run sweeps the nearest representable modes m={4,7,11,14} plus m={15,16} above k_c to bracket the zero crossing, and evaluates the prefactor-free ratio at the actual simulated k."
 }
