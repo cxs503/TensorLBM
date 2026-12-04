@@ -1,0 +1,45 @@
+{
+  "anchor": "GAP-DIFFLBM-ADJOINT-VERDICT",
+  "mission": "m30022 (rework round 4 of m29777; original anchor mission m29642 honest-FAIL)",
+  "schema": "tensorlbm/adjoint-verdict-diff-lbm/case/v1",
+  "objective": "lift coefficient C_L (maximisation)",
+  "design_parameter": "y_c (disk centre, transverse coordinate, lattice units)",
+  "geometry": "plane channel, SDF disk obstacle, bounded (no periodicity in y)",
+  "predeclared_gate": {
+    "criterion": "cos(g_expanded_AD, g_frozen_surrogate) < 0.99  =>  frozen-field surrogate is BANNED from the optimisation path",
+    "cosine_convention": "signed cosine (anti-parallel cos = -1 must fail; |cos| is not the gate)",
+    "required_flag": "adjoint.py must declare shape_derivative_only=True in docstring AND in every returned result",
+    "source_of_criterion": "ledger predeclaration (owner 2026-11-11 two-round method, round 2); not tuned after the run"
+  },
+  "gradient_sources": {
+    "fd": "central difference of the CONVERGED C_L(y_c); steps h = 1.0 and 0.5 lattice units; 2-point Richardson extrapolation in h^2 -> mechanical reference",
+    "ad": "unrolled/expanded AD: tensorlbm.shape_gradient.shape_gradient_through_flow (disk centre stays in the autograd graph of the LBM step chain; includes flow response dJ/df . df/dy_c)",
+    "frozen": "exact frozen-field derivative of the same objective (converged field held fixed, only the geometry weight differentiated) -- theoretical ceiling of any frozen-field method",
+    "ship": "tensorlbm.adjoint.adjoint_sensitivity as shipped (objective='lift'), folded over boundary nodes -- the module under judgement"
+  },
+  "probe": "one-step optimisation from y_c0 with step size 2 lattice units for each gradient source; converged C_L re-measured (a sign error shows up as a trajectory that goes the wrong way)",
+  "configs": {
+    "paper": [
+      {"name": "R1_yc050", "nx": 128, "ny": 96, "diameter": 16.0, "yc_frac": 0.50, "tau": 0.56, "u_bulk": 0.05, "Re": 40},
+      {"name": "R1_yc055", "nx": 128, "ny": 96, "diameter": 16.0, "yc_frac": 0.55, "tau": 0.56, "u_bulk": 0.05, "Re": 40},
+      {"name": "R2_yc050", "nx": 192, "ny": 144, "diameter": 24.0, "yc_frac": 0.50, "tau": 0.56, "u_bulk": 0.05, "Re": 40},
+      {"name": "R2_yc055", "nx": 192, "ny": 144, "diameter": 24.0, "yc_frac": 0.55, "tau": 0.56, "u_bulk": 0.05, "Re": 40}
+    ],
+    "quick": [
+      {"name": "Q_yc050", "nx": 48, "ny": 32, "diameter": 6.0, "yc_frac": 0.50, "tau": 0.56, "u_bulk": 0.05, "epsilon": 0.40},
+      {"name": "Q_yc055", "nx": 48, "ny": 32, "diameter": 6.0, "yc_frac": 0.55, "tau": 0.56, "u_bulk": 0.05, "epsilon": 0.40}
+    ]
+  },
+  "tolerances": {
+    "ad_vs_fd_rel_error_max": 0.05,
+    "cos_gate": 0.99
+  },
+  "entry": "benchmarks/adjoint_verdict_diff_lbm.py (CLI: --mode quick|paper --out <json> --figures)",
+  "integration_callers": [
+    "benchmarks/adjoint_shape_opt_driver.py (fixed_point_adjoint(steady) call site; frozen surrogate as negative control in a real optimisation loop)",
+    "app/backend/routers/postprocess.py (POST /adjoint-sensitivity/{job_id} platform endpoint calling adjoint_sensitivity on job checkpoints)"
+  ],
+  "repro_cmd": "PYTHONPATH=src python benchmarks/adjoint_verdict_diff_lbm.py --mode paper --out artifacts/adjoint_verdict_diff_lbm.json --figures",
+  "repro_cmd_quick": "PYTHONPATH=src python benchmarks/adjoint_verdict_diff_lbm.py --mode quick --out artifacts/adjoint_verdict_diff_lbm_quick.json --figures",
+  "repro_cmd_driver": "PYTHONPATH=src python benchmarks/adjoint_shape_opt_driver.py --out artifacts/adjoint_shape_opt_driver.json"
+}

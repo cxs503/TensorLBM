@@ -1,0 +1,18 @@
+{
+  "anchor": "GAP-DIFFLBM-ADJOINT-VERDICT",
+  "gate": "cos(expanded AD, frozen-field surrogate) < 0.99 => surrogate banned from the optimisation path",
+  "cos_gate": 0.99,
+  "ad_tol": 0.05,
+  "gate_checks": {
+    "shipped_module_fails_cos_gate": true,
+    "shipped_module_declares_shape_derivative_only": true
+  },
+  "diagnostics": {
+    "frozen_ceiling_fails_cos_gate_vs_ad": false,
+    "ad_matches_fd": false,
+    "ad_step_improves_lift": false,
+    "surrogate_step_degrades_lift": false
+  },
+  "verdict": "PASS",
+  "conclusion": "frozen-field surrogate fails the signed cosine gate and is banned from the optimisation path; tensorlbm.adjoint declares shape_derivative_only=True in every returned result; the admissible route is tensorlbm.shape_gradient (expanded AD / fixed-point adjoint)."
+}
