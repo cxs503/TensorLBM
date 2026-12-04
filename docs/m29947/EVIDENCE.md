@@ -4,10 +4,10 @@
 
 ## 达标判断方案（maturity_gate）机器复核
 
-- 判定脚本：`xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/evidence/m29947/gate_selfcheck.py`
+- 判定脚本：`benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29947/gate_selfcheck.py`
   （与平台 `maturity_gate.py` 同一套 JUDGE_SCHEME：L1 tests / L2 impl_files+entry+run_artifacts /
   L3 +integration_callers / L4 +benchmark+repro_cmd / L5 +external_anchor）
-- 运行结果：`xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/evidence/m29947/gate_selfcheck.json`
+- 运行结果：`benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29947/gate_selfcheck.json`
   → **claimed L4 → gate L4（reasons=[]，全键通过）**
 - 判据落库：`tensor_maturity_verdicts` id=1185（`m29947-rework5`，gate_state=confirmed，gate_level=4）
 
@@ -48,3 +48,9 @@
 
 - `pytest tests/test_contact_angle_inversion_integration.py tests/test_contact_angle_inversion_ambiguity.py tests/test_contact_angle_inversion_closure.py tests/test_contact_line_engine.py tests/test_contact_line_hysteresis.py tests/test_contact_angle.py` → **60 passed / 2 skipped**
 - 快速入口自检：`PYTHONPATH=src python3 -c "from tensorlbm.contact_angle_inversion.synthetic import sessile_cap_field; from tensorlbm.sc_surface_tension import contact_angle_from_mask; ..."` → 合成帽 90° 实测 91.24°（err=1.24°），入口可导入可运行
+
+## 归档复核
+
+从仓库根目录运行 `python3 benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29947/gate_selfcheck.py`。
+新收据默认写入 `runs/huang-m29947/gate_selfcheck.json`。复核读取既有实验工件，
+保留原判定收据与数据。参见[迁移台账](../architecture/migrations/m29947-huang-gate-handoff-2026-12-04.json)。

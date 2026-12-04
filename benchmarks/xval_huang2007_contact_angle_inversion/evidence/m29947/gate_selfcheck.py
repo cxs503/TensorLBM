@@ -21,7 +21,7 @@ this mission (m29947, anchor ``XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION``),
 so that the delivery can be judged by machine **before** an auditor looks at it
 -- and so an auditor can re-run it with one command::
 
-    python xval/XVAL-LBM-HUANG2007-CONTACT-ANGLE-INVERSION/evidence/m29947/gate_selfcheck.py
+    python benchmarks/xval_huang2007_contact_angle_inversion/evidence/m29947/gate_selfcheck.py
 
 The judge is intentionally conservative: a path that cannot be resolved is a
 failure, never a "probably fine".
@@ -47,8 +47,15 @@ SCHEME: dict[int, list[str]] = {
     2: ["impl_files", "entry", "run_artifacts"],
     3: ["impl_files", "entry", "run_artifacts", "integration_callers"],
     4: ["impl_files", "entry", "run_artifacts", "integration_callers", "benchmark", "repro_cmd"],
-    5: ["impl_files", "entry", "run_artifacts", "integration_callers", "benchmark",
-        "repro_cmd", "external_anchor"],
+    5: [
+        "impl_files",
+        "entry",
+        "run_artifacts",
+        "integration_callers",
+        "benchmark",
+        "repro_cmd",
+        "external_anchor",
+    ],
 }
 
 
@@ -80,8 +87,7 @@ def impl_real(paths: Iterable[Any], roots: list[pathlib.Path]) -> bool:
             continue
         txt = cand.read_text(errors="ignore")
         body = "\n".join(
-            line for line in txt.splitlines()
-            if line.strip() and not line.strip().startswith("#")
+            line for line in txt.splitlines() if line.strip() and not line.strip().startswith("#")
         )
         if len(body) > 40 and len(PLACEHOLDER_PAT.findall(txt)) < 3:
             ok += 1
@@ -95,7 +101,9 @@ def callers_verified(callers: Iterable[Any], repo_root: pathlib.Path) -> bool:
     c = str(callers[0]).split(":")[0][:60]
     proc = subprocess.run(
         f"grep -rl --include='*.py' -F {json.dumps(c)} {repo_root} 2>/dev/null | head -1",
-        shell=True, capture_output=True, text=True,
+        shell=True,
+        capture_output=True,
+        text=True,
     )
     return bool(proc.stdout.strip())
 
@@ -106,8 +114,9 @@ def has_numbers(obj: Any) -> bool:
     return bool(re.search(r"\d+(\.\d+)?\s*(%|e-?\d|[eE]rr|误差)?", s)) and len(s) > 8
 
 
-def judge(level: int, evidence: dict, roots: list[pathlib.Path],
-          repo_root: pathlib.Path) -> tuple[int, list[str]]:
+def judge(
+    level: int, evidence: dict, roots: list[pathlib.Path], repo_root: pathlib.Path
+) -> tuple[int, list[str]]:
     """Return ``(gate_level, reasons)`` -- the platform's descending rule set."""
     reasons: list[str] = []
     for lv in range(min(int(level), 5), 0, -1):
@@ -153,12 +162,15 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--evidence", default=str(here / "evidence.json"))
     ap.add_argument("--repo", default=str(repo_root))
-    ap.add_argument("--out", default=str(here / "gate_selfcheck.json"))
+    ap.add_argument("--out", type=pathlib.Path)
     ap.add_argument("--level", type=int, default=4)
     args = ap.parse_args()
 
     evidence = json.loads(pathlib.Path(args.evidence).read_text())
     repo = pathlib.Path(args.repo).resolve()
+    out = args.out or repo / "runs" / "huang-m29947" / "gate_selfcheck.json"
+    if out.resolve().is_relative_to(here):
+        ap.error("--out must be outside the published evidence directory")
     roots = [repo]
     level, reasons = judge(args.level, evidence, roots, repo)
 
@@ -171,11 +183,12 @@ def main() -> int:
         "repo_root": str(repo),
         "checked_keys": {lv: SCHEME[lv] for lv in sorted(SCHEME)},
     }
-    pathlib.Path(args.out).write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
     print(f"[gate_selfcheck] claimed L{args.level} -> gate L{level}")
     for r in reasons:
         print(f"[gate_selfcheck]   {r}")
-    print(f"[gate_selfcheck] wrote {args.out}")
+    print(f"[gate_selfcheck] wrote {out}")
     return 0 if level >= int(args.level) else 1
 
 
