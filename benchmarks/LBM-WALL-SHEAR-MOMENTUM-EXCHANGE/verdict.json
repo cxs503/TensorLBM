@@ -1,0 +1,35 @@
+{
+  "mission_id": 30179,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "tau_w_H8": 0.004,
+    "tau_w_H16": 0.008,
+    "source": "analytic tau_w = Gx*H/2 (steady plane Poiseuille momentum balance, Guo et al. 2002 Eq. (2.13)); Gx=0.001 -> H=8: 0.004, H=16: 0.008. Independently re-derived in-environment (nu cancels: tau_w = nu*(Gx/nu)*H/2 = Gx*H/2), not transcribed."
+  },
+  "got": {
+    "tau_w_H8": 0.003999996930360794,
+    "tau_w_H16": 0.007999969646334648,
+    "tau_w_H8_bottom": 0.003999996930360794,
+    "tau_w_H8_top": 0.003999996930360794,
+    "tau_w_H16_bottom": 0.007999949157238007,
+    "tau_w_H16_top": 0.00799999013543129
+  },
+  "rel_error": {
+    "tau_w_H8": 7.67409801503971e-07,
+    "tau_w_H16": 3.794208169004276e-06
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "wall_shear_stress_tau_w",
+    "H8_ok": true,
+    "H16_ok": true
+  },
+  "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/run.py --H 8 --H2 16 --Gx 0.001 --tau 0.8 --steps 50000 --out runs/wall_shear_momentum_exchange",
+  "artifacts": [
+    "benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/case.json",
+    "benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/run.py",
+    "runs/wall_shear_momentum_exchange/results.json"
+  ],
+  "notes": "PASS: both H rungs within 0.0004% of the analytic tau_w = Gx*H/2 (tol 5%). Wall shear extracted by the Ladd-1994 link-table momentum exchange (sum 2*c_i*f_i over wall links / wall length), reusing the verified couette_poiseuille D2Q9 BGK+Guo+half-way bounce-back harness (no solver re-implementation). Steady state confirmed (profile drift over last 1000 steps = 0.0 for both H, < 1e-6). Bottom/top wall shear symmetric to <0.001% (H16), confirming the extraction. Design-value note: spec params list nu_lb=0.016667 but tau=0.8 gives nu=(tau-0.5)/3=0.1; the reference tau_w=Gx*H/2 is independent of nu (momentum balance, nu cancels in nu*(Gx/nu)*H/2), so this inconsistency does not affect the verdict -- the run used tau=0.8/nu=0.1 as the suggested command specifies. Secondary: velocity-profile L2 rel err H8=1.97%, H16=0.49% (coarse-grid lattice effect; does not affect the momentum-balance wall shear)."
+}
