@@ -1269,6 +1269,7 @@ def free_energy_step(
     geq_convention: str = "swift",
     boundary: str = "periodic",
     solid_mask: torch.Tensor | None = None,
+    laplacian_order: int = 2,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """Free-Energy two-phase step for D2Q9.
 
@@ -1300,6 +1301,13 @@ def free_energy_step(
         rho_light:  Effective density for the φ=−1 phase.
         boundary:   'periodic' (legacy default) or 'no_flux' for scalar stencils.
         solid_mask: Inactive solid cells; their distributions are preserved.
+        laplacian_order: 2 (default, five-point stencil, eigenvalue
+                    -4 sin²(k/2) = -k² + k⁴/12 + …) or 4 (fourth-order
+                    stencil, eigenvalue -k² + O(k⁶)).  Order 4 makes the
+                    Cahn-Hilliard linear dispersion relation match the
+                    continuum omega = M k² (A - kappa k²) to fourth order
+                    in k, moving the discrete critical wavenumber from
+                    pi/2 toward sqrt(A/kappa).
 
     Returns:
         Updated ``(f, g)`` after one collision step.
@@ -1326,9 +1334,19 @@ def free_energy_step(
         rho_eff = rho
 
     # Chemical potential: μ = −Aφ + Bφ³ − κ∇²φ
-    from .phasefield.operators import central_gradient_2d, laplacian_2d
+    from .phasefield.operators import (
+        central_gradient_2d,
+        laplacian_2d,
+        laplacian_2d_4th,
+    )
 
-    mu = -A * phi + B * phi**3 - kappa * laplacian_2d(phi, boundary=boundary, solid_mask=solid_mask)
+    if laplacian_order == 4:
+        lap = laplacian_2d_4th(phi, boundary=boundary, solid_mask=solid_mask)
+    elif laplacian_order == 2:
+        lap = laplacian_2d(phi, boundary=boundary, solid_mask=solid_mask)
+    else:
+        raise ValueError("laplacian_order must be 2 or 4")
+    mu = -A * phi + B * phi**3 - kappa * lap
     # Use the same boundary policy for the chemical potential and its force.
     grad_mu_x, grad_mu_y = central_gradient_2d(mu, boundary=boundary, solid_mask=solid_mask)
     Fx = -phi * grad_mu_x + rho_eff * gx

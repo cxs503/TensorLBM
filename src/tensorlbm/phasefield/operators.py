@@ -141,3 +141,41 @@ def laplacian_2d(
         - 4.0 * field
     )
     return result if solid_mask is None else result.masked_fill(solid_mask, 0.0)
+
+
+def laplacian_2d_4th(
+    field: torch.Tensor,
+    *,
+    boundary: BoundaryPolicy,
+    solid_mask: torch.Tensor | None = None,
+) -> torch.Tensor:
+    """Fourth-order accurate 2-D Laplacian (9-point stencil: center + 4 face + 4 second-neighbor).
+
+    Stencil (1-D per axis, h=1):
+        f''(x) ≈ (-f_{i-2} + 16f_{i-1} - 30f_i + 16f_{i+1} - f_{i+2}) / 12
+
+    Eigenvalue for mode e^{ikx}: λ(k) = (-cos(2k) + 16cos(k) - 15)/6
+    which satisfies λ(k) = -k² + O(k⁶), so the Cahn-Hilliard dispersion
+    relation matches the continuum to fourth order in k.
+
+    The 2-D stencil is the sum of the 1-D stencils along x and y:
+        ∇²φ ≈ (1/12)[Σ_x(-φ_{i±2} + 16φ_{i±1} - 30φ_i)
+                      + Σ_y(-φ_{j±2} + 16φ_{j±1} - 30φ_j)]
+    """
+    if field.ndim != 2:
+        raise ValueError("laplacian_2d_4th requires a 2-D scalar tensor")
+    _validate(field, boundary, solid_mask)
+    # 1-D 4th-order stencil along each axis, summed.
+    # x-axis (dim=1): -f_{i-2} + 16f_{i-1} - 30f_i + 16f_{i+1} - f_{i+2}
+    # y-axis (dim=0): -f_{j-2} + 16f_{j-1} - 30f_j + 16f_{j+1} - f_{j+2}
+    result = torch.zeros_like(field)
+    for dim in (0, 1):
+        n2 = _neighbor(field, dim, -2, boundary, solid_mask)
+        n1 = _neighbor(field, dim, -1, boundary, solid_mask)
+        p1 = _neighbor(field, dim, 1, boundary, solid_mask)
+        p2 = _neighbor(field, dim, 2, boundary, solid_mask)
+        result = result + (-n2 + 16.0 * n1 - 30.0 * field + 16.0 * p1 - p2)
+    result = result / 12.0
+    if solid_mask is not None:
+        result = result.masked_fill(solid_mask, 0.0)
+    return result
