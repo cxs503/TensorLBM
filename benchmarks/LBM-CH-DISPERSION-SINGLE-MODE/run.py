@@ -55,12 +55,12 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from tensorlbm.d2q9 import equilibrium  # noqa: E402
 from tensorlbm.multiphase import free_energy_step, init_free_energy_g  # noqa: E402
-from tensorlbm.solver import stream  # noqa: E402
 from tensorlbm.phasefield.operators import (  # noqa: E402
     central_gradient_2d,
     laplacian_2d,
     laplacian_2d_4th,
 )
+from tensorlbm.solver import stream  # noqa: E402
 
 
 @torch.no_grad()
@@ -139,9 +139,7 @@ def run_single_mode(
     # of the effective A), so the amplitude must stay below a_lin for the rate
     # to be within ~0.2% of the continuum value.  Skip the initial transient
     # (first 50 steps) and the noise floor (amplitude < 1e-8).
-    samples = [
-        r for r in history if r["step"] >= 50 and 1e-8 < r["amplitude"] < a_lin
-    ]
+    samples = [r for r in history if r["step"] >= 50 and 1e-8 < r["amplitude"] < a_lin]
     complete = finite and step == steps and len(samples) >= 6
     measured = None
     fit_residual = None
@@ -160,9 +158,7 @@ def run_single_mode(
     # deviation of omega_sim from the continuum near k_c.
     s2 = 4.0 * math.sin(k / 2.0) ** 2
     expected_discrete = Gamma * (tau_g - 0.5) * s2 * (A - kappa * s2)
-    error = (
-        abs(measured - expected) / abs(expected) if complete and expected else None
-    )
+    error = abs(measured - expected) / abs(expected) if complete and expected else None
     error_discrete = (
         abs(measured - expected_discrete) / abs(expected_discrete)
         if complete and expected_discrete
@@ -196,15 +192,29 @@ def main(argv=None) -> int:
     parser.add_argument("--tau-g", type=float, default=1.0)
     parser.add_argument("--steps", type=int, default=2000)
     parser.add_argument("--epsilon", type=float, default=1e-4)
-    parser.add_argument("--a-lin", type=float, default=0.05,
-                        help="linear-regime amplitude cap (nonlinearity <~0.2%% at A=B)")
-    parser.add_argument("--laplacian-order", type=int, default=4,
-                        help="2=five-point (default legacy), 4=fourth-order "
-                             "(continuum-matching dispersion)")
+    parser.add_argument(
+        "--a-lin",
+        type=float,
+        default=0.05,
+        help="linear-regime amplitude cap (nonlinearity <~0.2%% at A=B)",
+    )
+    parser.add_argument(
+        "--laplacian-order",
+        type=int,
+        default=4,
+        help="2=five-point (legacy), 4=fourth-order (default, continuum-matching dispersion)",
+    )
     parser.add_argument("--modes", type=str, default="4,7,11,14,15,16")
     parser.add_argument("--out", type=Path, default=Path("runs/ch_dispersion_single_mode"))
     parser.add_argument("--threads", type=int, default=1)
     args = parser.parse_args(argv)
+    out = args.out
+    published_dir = Path(__file__).resolve().parent
+    if any(
+        (out / name).resolve().is_relative_to(published_dir)
+        for name in ("results.json", "verdict.json")
+    ):
+        parser.error("--out must write results outside the published benchmark directory")
     torch.set_num_threads(args.threads)
     B = args.B if args.B is not None else args.A
     modes = [int(v) for v in args.modes.split(",") if v.strip()]
@@ -228,7 +238,6 @@ def main(argv=None) -> int:
         )
         for m in modes
     ]
-    out = args.out
     wall = time.time() - t0
 
     # k_c_sim from the zero crossing of the fitted omega(k).
@@ -295,10 +304,7 @@ def main(argv=None) -> int:
         if _near and _near["omega_analytic"] and abs(_near["omega_analytic"]) > 1e-10
         else None
     )
-    ratio_ok = (
-        _ratio_at_kc_half_cont is not None
-        and abs(_ratio_at_kc_half_cont - 1.0) <= rel_tol
-    )
+    ratio_ok = _ratio_at_kc_half_cont is not None and abs(_ratio_at_kc_half_cont - 1.0) <= rel_tol
     verdict = "PASS" if (all_finite and kc_ok and ratio_ok) else "FAIL"
 
     # Discrete five-point ratio at k=k_c/2 (transparency, not a spec quantity).
@@ -352,9 +358,7 @@ def main(argv=None) -> int:
             "omega_ratio_at_kc_half": (
                 abs(_ratio_at_kc_half_cont - 1.0) if _ratio_at_kc_half_cont else None
             ),
-            "k_c_vs_discrete_5pt": (
-                abs(kc_sim - kc_discrete) / kc_discrete if kc_sim else None
-            ),
+            "k_c_vs_discrete_5pt": (abs(kc_sim - kc_discrete) / kc_discrete if kc_sim else None),
             "omega_ratio_at_kc_half_vs_discrete": (
                 abs(_ratio_at_kc_half_disc - 1.0) if _ratio_at_kc_half_disc else None
             ),
@@ -399,12 +403,6 @@ def main(argv=None) -> int:
         json.dump(result, f, indent=2)
     with open(out / "verdict.json", "w") as f:
         json.dump(result, f, indent=2)
-    # Committed copy of the verdict next to run.py (overwrites the previous
-    # round's file, per the benchmark-line convention).
-    bench_dir = Path(__file__).resolve().parent
-    with open(bench_dir / "verdict.json", "w") as f:
-        json.dump(result, f, indent=2)
-
     print(json.dumps(result, indent=2))
     return 0 if verdict == "PASS" else 1
 

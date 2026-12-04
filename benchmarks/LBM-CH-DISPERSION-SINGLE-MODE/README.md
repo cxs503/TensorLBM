@@ -3,7 +3,14 @@
 Cahn-Hilliard linear dispersion: single-mode decay frequency and critical
 wavenumber vs analytic omega(k).
 
-**Verdict: PASS (round 2, mission 29936)** — see [verdict.json](verdict.json).
+- **Round 2, five-point stencil** — [discrete PASS receipt](verdict.json) and
+  [independent continuum FAIL audit](audit.json).
+- **Round 3, fourth-order stencil** — [continuum PASS receipt](evidence/r3/verdict.json)
+  and [independent audit](evidence/r3/audit.json). The recorded errors are
+  2.66% for the critical wavenumber and 4.12% for the selected rate, against
+  the 5% gates. Other mode errors remain visible in the receipt.
+
+These records describe separate historical configurations.
 
 ## What is tested
 
@@ -64,10 +71,10 @@ run sweeps the nearest representable modes m = {4, 7, 11, 14} plus m = {15, 16}
 above k_c to bracket the zero crossing, and evaluates the prefactor-free ratio
 at the *actual* simulated k.
 
-## Reproduce
+## Reproduce the Round 2 configuration
 
     PYTHONPATH=src python benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/run.py \
-        --N 64 --A 0.075 --kappa 0.0375 --out runs/ch_dispersion_single_mode
+        --N 64 --A 0.075 --kappa 0.0375 --laplacian-order 2 --out runs/ch_dispersion_single_mode
     python benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/gen_figures.py
 
 The command writes `results.json` and `verdict.json` under the ignored
@@ -75,11 +82,9 @@ The command writes `results.json` and `verdict.json` under the ignored
 [verdict](verdict.json) and [independent audit](audit.json) retain their original
 reference criteria and conclusions.
 
-## Next steps (suggested)
+## Reproduce the Round 3 configuration
 
-1. Use an isotropic / higher-order Laplacian (e.g. the D2Q9 lattice's own
-   isotropic discretisation) to bring the k_c error vs the *continuum* below
-   5%.
-2. Or keep this case as a *discrete-consistency* benchmark (reference = the
-   4·sin²(k/2) dispersion, which the solver matches to <0.5%) and run a
-   separate continuum-accuracy resolution study.
+    PYTHONPATH=src python benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/run.py \
+        --N 64 --A 0.075 --kappa 0.0375 --laplacian-order 4 --out runs/ch_dispersion_single_mode_r3
+
+The fourth-order stencil is the current CLI default.

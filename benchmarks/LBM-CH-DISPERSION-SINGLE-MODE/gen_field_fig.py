@@ -27,11 +27,11 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from tensorlbm.d2q9 import equilibrium  # noqa: E402
 from tensorlbm.multiphase import free_energy_step, init_free_energy_g  # noqa: E402
-from tensorlbm.solver import stream  # noqa: E402
 from tensorlbm.phasefield.operators import (  # noqa: E402
     central_gradient_2d,
     laplacian_2d_4th,
 )
+from tensorlbm.solver import stream  # noqa: E402
 
 N, M = 64, 7
 A = B = 0.075
@@ -93,7 +93,7 @@ def main() -> int:
             ax.set_ylabel("y")
     fig.colorbar(cs, ax=axes, pad=0.01, label=r"$\phi(x,t)$ (shared scale)")
     fig.suptitle(
-        f"CH single mode m={M} (k={k:.4f} = 2$\\pi$·{M}/{N}, nearest to k$_c$/2={math.sqrt(A/KAPPA)/2:.4f}), "
+        f"CH single mode m={M} (k={k:.4f} = 2$\\pi$·{M}/{N}, nearest to k$_c$/2={math.sqrt(A / KAPPA) / 2:.4f}), "
         f"4th-order Laplacian, N={N}, periodic D2Q9",
         fontsize=10,
     )
