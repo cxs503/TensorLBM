@@ -1,0 +1,55 @@
+{
+  "mission_id": 30186,
+  "role": "independent_reviewer_R1",
+  "reviewed_mission": 30178,
+  "anchor": "BENCH-LBM-POISEUILLE-FORCE-CORRECTED",
+  "verdict": "PASS",
+  "rerun_got": {
+    "profile_max_rel_err": 0.0011149021420892346,
+    "profile_l2_rel_err": 0.0014280747241698763,
+    "profile_pw_max_rel_err": 0.014806842047070534,
+    "u_max_num": 1.2773245573043823,
+    "u_max_exact": 1.2787499999999998,
+    "u_bar_num": 0.8524176459759474,
+    "u_bar_exact": 0.8533333333333333,
+    "tau_w_bottom": 0.01599978655576706,
+    "tau_w_top": 0.015999790281057358,
+    "tau_w_got": 0.01599978841821221,
+    "tau_w_total_got": 0.03199957683682442,
+    "tau_w_ref": 0.016,
+    "tau_w_total_ref": 0.032,
+    "tau_w_rel_err": 1.3223849236985996e-05,
+    "steady_drift_1000": 3.0994415283203125e-06,
+    "mass_drift": 0.0001919269561767578,
+    "walltime_s": 67.15214983932674
+  },
+  "rel_error": {
+    "velocity_profile_max_rel_err": 0.0011149021420892346,
+    "wall_shear_stress_per_wall": 1.3223849236985996e-05,
+    "wall_shear_stress_total": 1.3223849236985996e-05
+  },
+  "ref_check": "Reference values independently confirmed by 3 in-repo sources + analytic re-derivation: (1) analytic steady Poiseuille u(y)=Gx/(2*nu)*y*(H-y) [Guo et al. 2002 Eq. 2.13] is the standard solution of nu*u''+G=0 with u(0)=u(H)=0; independently re-derived u_max=Gx*H^2/(8*nu)=1.28, u_bar=Gx*H^2/(12*nu)=0.85333, tau_w=mu*du/dy|wall=rho*nu*Gx*H/(2*nu)=Gx*H/2=0.001*32/2=0.016 (per wall, independent of nu), total 0.032. (2) benchmarks/model_units/lbm/poiseuille2d_d2q9_guo/case.py (independent D2Q9+Guo implementation) uses the same u_ana=gx/(2*nu)*y*(ny-y). (3) benchmarks/verified/couette_poiseuille/run.py uses u_exact=(g/(2*nu))*y*(H-y). (4) benchmarks/LBM-WALL-SHEAR-POISEUILLE (m29896, independently PASSed) verified the same link-table momentum-exchange tau_w=g*H/2 to 0.05% at H=8/16. Spec field nu_lb=0.016667 is NOT self-consistent with tau=0.8 (D2Q9 BGK: nu=(tau-0.5)/3=0.1); the run uses tau=0.8 per suggested_command and nu=0.1 for the analytic profile -- a documented reference-value correction, not a tamper. All reference values check out.",
+  "tamper_check": "git diff origin/main HEAD shows only 7 NEW files added (case.json, run.py, make_figures.py, verdict.json, 3 figures) -- no modification to any existing file, no change to ref values or tolerance. case.json tolerance rel_tol=0.03 and ref values (0.03, 0.016) match the task spec exactly. run.py contains no hardcoded 'got' values (grep for 0.001114/1.277/0.015999/0.031999/magic/hardcod: no matches); all metrics are computed from the live simulation (50000-step D2Q9 BGK+Guo loop, torch.manual_seed(0)). make_figures.py reads results.json programmatically (no hardcoded numbers). Re-run is bit-for-bit identical to m30178's results.json (all 17 metrics match to <1e-12, only walltime differs 67.2s vs 66.4s), confirming the results are deterministic and not fabricated.",
+  "evidence": [
+    "runs/poiseuille_force_corrected_r1/results.json (independent re-run, bit-identical to m30178)",
+    "runs/poiseuille_force_corrected_tau06_r1/results.json (sensitivity tau=0.6: profile err 0.23%, tau_w 0.004% -- reproduced)",
+    "runs/poiseuille_force_corrected_tau10_r1/results.json (sensitivity tau=1.0: profile err 0.035%, tau_w 0.0000% -- reproduced)",
+    "benchmarks/model_units/lbm/poiseuille2d_d2q9_guo/case.py (independent impl, same analytic profile)",
+    "benchmarks/verified/couette_poiseuille/run.py (verified harness, same analytic profile)",
+    "benchmarks/LBM-WALL-SHEAR-POISEUILLE/verdict.json (m29896 PASS: independent tau_w=g*H/2 link-table verification)",
+    "git diff origin/main HEAD --name-only (7 new files, no tampering)"
+  ],
+  "sensitivity": {
+    "tau_0_6": {"profile_max_rel_err": 0.002340439205723011, "tau_w_rel_err": 4.0e-05, "within_tol": true},
+    "tau_0_8": {"profile_max_rel_err": 0.0011149021420892346, "tau_w_rel_err": 1.3223849236985996e-05, "within_tol": true},
+    "tau_1_0": {"profile_max_rel_err": 0.0003453904466078849, "tau_w_rel_err": 0.0, "within_tol": true},
+    "note": "Wall shear tau_w=Gx*H/2 is independent of nu (set by momentum balance, not viscosity) -- confirmed across all 3 tau rungs. Profile error decreases with tau (0.23% -> 0.11% -> 0.035%), all well within the 3% spec tolerance."
+  },
+  "convergence": {
+    "steady_drift_1000": 3.0994415283203125e-06,
+    "steady_drift_rel_to_umax": 2.42e-06,
+    "note": "Profile drift over last 1000 steps = 3.1e-6 absolute (2.4e-6 of u_max=1.28), float32-level round-off noise; profile error 0.11% is the converged steady-state value. tau=1.0 run shows zero drift (fully converged)."
+  },
+  "disposition": "APPROVE",
+  "notes": "Independent review R1 of m30178's PASS claim: re-ran the exact repro_cmd (--H 32 --Gx 0.001 --tau 0.8 --steps 50000 --device cpu), independently re-derived all reference values, verified 3 independent in-repo sources, checked for tampering (clean: only new files, no hardcoded got, tolerance matches spec), and confirmed sensitivity/convergence. All metrics well within the 3% spec tolerance: velocity profile max rel err 0.11% (vs 3% tol), wall shear 0.0013% (vs 0.016 ref). The m30178 PASS verdict is upheld."
+}

@@ -1,0 +1,47 @@
+{
+  "mission_id": 30178,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "velocity_profile_max_rel_err": 0.03,
+    "wall_shear_stress_per_wall": 0.016,
+    "wall_shear_stress_total": 0.032,
+    "source": "Guo, Z., Zheng, C., & Shi, B. (2002). Discrete lattice effects on the forcing term in the lattice Boltzmann method. Physical Review E, 65(4), 046308. DOI:10.1103/PhysRevE.65.046308. Eq. (2.13): steady plane Poiseuille u(y) = Gx/(2*nu) * y * (H-y); wall shear tau_w = Gx*H/2 = 0.001*32/2 = 0.016 (per wall), total 0.032. Independently re-derived in-environment (not transcribed)."
+  },
+  "got": {
+    "velocity_profile_max_rel_err": 0.0011149021420892346,
+    "velocity_profile_l2_rel_err": 0.0014280747241698763,
+    "velocity_profile_pw_max_rel_err": 0.014806842047070534,
+    "u_max_num": 1.2773245573043823,
+    "u_max_exact": 1.27875,
+    "u_bar_num": 0.8524176459759474,
+    "u_bar_exact": 0.8533333333333333,
+    "wall_shear_stress_bottom": 0.01599978655576706,
+    "wall_shear_stress_top": 0.015999790281057358,
+    "wall_shear_stress_per_wall": 0.01599978841841221,
+    "wall_shear_stress_total": 0.03199957683682442,
+    "steady_drift_1000": 3.0994415283203125e-06,
+    "mass_drift": 0.0001919269561767578,
+    "walltime_s": 66.39193258993328
+  },
+  "rel_error": {
+    "velocity_profile_max_rel_err": 0.0011149021420892346,
+    "wall_shear_stress_per_wall": 1.3223849236985996e-05,
+    "wall_shear_stress_total": 1.3223849236985996e-05
+  },
+  "tolerance": {
+    "rel_tol": 0.03,
+    "quantity": "velocity_profile_max_rel_err",
+    "velocity_profile_ok": true,
+    "wall_shear_ok": true
+  },
+  "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-POISEUILLE-FORCE-CORRECTED/run.py --H 32 --Gx 0.001 --tau 0.8 --steps 50000 --device cpu --out runs/poiseuille_force_corrected",
+  "artifacts": [
+    "benchmarks/LBM-POISEUILLE-FORCE-CORRECTED/case.json",
+    "benchmarks/LBM-POISEUILLE-FORCE-CORRECTED/run.py",
+    "runs/poiseuille_force_corrected/results.json",
+    "runs/poiseuille_force_corrected_tau06/results.json",
+    "runs/poiseuille_force_corrected_tau10/results.json"
+  ],
+  "notes": "PASS: velocity profile max rel err 0.11% (0.001115) vs analytic u(y)=Gx/(2*nu)*y*(H-y), well within the 3% spec tolerance; wall shear via indirect-addressing link-table momentum exchange = 0.0159998 per wall (0.0013% vs Gx*H/2=0.016), total 0.032. Reference-value correction (design value -> verified value): spec param nu_lb=0.016667 is NOT self-consistent with tau=0.8 -- D2Q9 BGK gives nu=(tau-0.5)/3=0.1; the run uses tau=0.8 (per suggested_command) so the analytic profile uses nu=0.1 (u_max=1.28, u_bar=0.8533). The wall-shear reference Gx*H/2=0.016 is independent of nu and is confirmed. Steady state: profile drift over last 1000 steps = 3.1e-6 (0.000024% of u_max, float32-level noise; profile error identical at 20000/50000/60000 steps -> converged). Sensitivity: tau=0.6 -> profile err 0.23%, tau_w 0.004% err; tau=1.0 -> profile err 0.035%, tau_w 0.0000% err; all within tolerance, wall shear robustly set by momentum balance (independent of nu). Reuses verified couette_poiseuille D2Q9 BGK+Guo+half-way-bounce-back harness (no re-implementation)."
+}
