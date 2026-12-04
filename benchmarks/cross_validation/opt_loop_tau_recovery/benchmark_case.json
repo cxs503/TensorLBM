@@ -1,0 +1,35 @@
+{
+  "scope": "Historical m15399 Taylor\u2013Green tau/Re recovery from 18 inversions and the separate m30016 scoped replay. Preserve the known evidence gap and its legacy verdicts. Current scientific acceptance is unevaluated.",
+  "criteria": {
+    "protocol": "docs/OPT_LOOP_TAU_RECOVERY.md",
+    "primary": "Relative absolute Reynolds-number recovery error less than 3%, across the three prescribed seeds and specified arms."
+  },
+  "source": [
+    "src/tensorlbm/opt_loop_tau_recovery.py",
+    "tests/test_opt_loop_tau_recovery.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/cross_validation/opt_loop_tau_recovery/README.md",
+    "docs/OPT_LOOP_TAU_RECOVERY.md",
+    "docs/opt_loop_tau_recovery_report.md",
+    "docs/board_audit/m15449/REPORT.md",
+    "docs/m30016/AUDIT.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/m30016/audit_repro_twin16_seed0.json",
+    "docs/m30016/audit_repro_convergence.png",
+    "docs/board_audit/m15449/audit_evidence.json",
+    "development/audit/m30016/verdict_upsert.sql",
+    "docs/architecture/migrations/opt-loop-m30016-evidence-2026-12-04.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "Original campaign JSON and figure are absent from the inspected Git trees. The later independent audit retained only the twin16 seed-0 replay JSON and its derivative figure.",
+    "missing_original_results": [
+      "artifacts/opt_loop_tau_recovery.json",
+      "figures/opt_loop_tau_recovery.png"
+    ]
+  }
+}

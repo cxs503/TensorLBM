@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "main_revision": "6323cd058f28856212b27e623ed9ddf6310b900c",
+  "source_prs": [
+    1957,
+    3288
+  ],
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "registered_case_id": "xval:opt_loop_tau_recovery",
+  "entries": [
+    {
+      "old_path": "docs/OPT_LOOP_TAU_RECOVERY.md",
+      "new_path": "docs/OPT_LOOP_TAU_RECOVERY.md",
+      "original_git_blob": "b816112709792f7f5597bcaba8c876c5fff5f54f",
+      "original_sha256": "300cd9cd8ea8818a3c4ce26600483ffd014c406f9bbece00eb34d0653aa64d57",
+      "size_bytes": 8113
+    },
+    {
+      "old_path": "docs/opt_loop_tau_recovery_report.md",
+      "new_path": "docs/opt_loop_tau_recovery_report.md",
+      "original_git_blob": "6bd50584c62cf8b4cf27897a009fdda36bcd4694",
+      "original_sha256": "ffa264e75fb2eb91d4f295364d87549dd0160f8f551e9cc10bab0f649af46131",
+      "size_bytes": 5371
+    },
+    {
+      "old_path": "docs/board_audit/m15449/REPORT.md",
+      "new_path": "docs/board_audit/m15449/REPORT.md",
+      "original_git_blob": "bc774600b9e814bd530f2ba560bcd84d59a25b37",
+      "original_sha256": "8ce296f77284366a1e9728c7c1f0e75264ceea10129514ec0b570befbca130ff",
+      "size_bytes": 8547
+    },
+    {
+      "old_path": "docs/m30016/AUDIT.md",
+      "new_path": "docs/m30016/AUDIT.md",
+      "original_git_blob": "f46b127ff8078d7b8f236d4b56c633b75e0ca4bc",
+      "original_sha256": "c91ba36bcae4ea104ef88a45e67b10654c628cbc022ae64e63c009446ea5b664",
+      "size_bytes": 7220
+    },
+    {
+      "old_path": "docs/m30016/audit_repro_twin16_seed0.json",
+      "new_path": "docs/m30016/audit_repro_twin16_seed0.json",
+      "original_git_blob": "3529d390231ab49a1d4e2012fc4620b03c1eb6b4",
+      "original_sha256": "8e56ff900b6b994b6a610e3863d79d3d54ac79ac0b40c135edf8871d48e90e5b",
+      "size_bytes": 10478
+    },
+    {
+      "old_path": "docs/m30016/audit_repro_convergence.png",
+      "new_path": "docs/m30016/audit_repro_convergence.png",
+      "original_git_blob": "13960144e47561d54613c26aea17fd4ef725e5e0",
+      "original_sha256": "066fb057b9eb26cd04e29e3b4469143f4d6a0d65d09b09f6f05fb5d2f829a7f2",
+      "size_bytes": 61189
+    },
+    {
+      "old_path": "docs/board_audit/m15449/audit_evidence.json",
+      "new_path": "docs/board_audit/m15449/audit_evidence.json",
+      "original_git_blob": "d104b3bc8a79c50e446e59483752fd25a585b686",
+      "original_sha256": "0637c30a460b5c0e2657efa0036dc99c0dc5897c3b79fa7fc5e4cc43075aa225",
+      "size_bytes": 12986
+    },
+    {
+      "old_path": "src/tensorlbm/opt_loop_tau_recovery.py",
+      "new_path": "src/tensorlbm/opt_loop_tau_recovery.py",
+      "original_git_blob": "b663da15371c04386dc690d765945c790e8ffedd",
+      "original_sha256": "98e065e6a02f4be2f992864166ece88c301f282590da0e11ed956e9a81a1125a",
+      "size_bytes": 32500
+    },
+    {
+      "old_path": "tests/test_opt_loop_tau_recovery.py",
+      "new_path": "tests/test_opt_loop_tau_recovery.py",
+      "original_git_blob": "ef1ab5aeb0bdf7bdabe154c97667e1bf9cc46e0f",
+      "original_sha256": "c41e858c500f786511e27c570b3ac4a6d52838874c8650bda693c31b29280c3f",
+      "size_bytes": 10170
+    },
+    {
+      "old_path": "docs/m30016/verdict_upsert.sql",
+      "new_path": "development/audit/m30016/verdict_upsert.sql",
+      "original_git_blob": "b219c54a04f663aab2a7863deb0309b317fb3c5d",
+      "original_sha256": "436ac1552ed94741e12b21e991d9289aaeb39e3672bff1024a4d63e1e608f3ff",
+      "size_bytes": 2758
+    }
+  ],
+  "historical_evidence_gap": {
+    "reason": "Original campaign JSON and figure are absent from the inspected Git trees. The later independent audit retained only the twin16 seed-0 replay JSON and its derivative figure.",
+    "missing_original_results": [
+      "artifacts/opt_loop_tau_recovery.json",
+      "figures/opt_loop_tau_recovery.png"
+    ]
+  },
+  "compatibility": {
+    "stable_docs": [
+      "docs/OPT_LOOP_TAU_RECOVERY.md",
+      "docs/opt_loop_tau_recovery_report.md",
+      "docs/board_audit/m15449/REPORT.md",
+      "docs/m30016/AUDIT.md"
+    ],
+    "stable_source": "src/tensorlbm/opt_loop_tau_recovery.py",
+    "archived_sql_old_url": "https://github.com/cxs503/TensorLBM/blob/6323cd058f28856212b27e623ed9ddf6310b900c/docs/m30016/verdict_upsert.sql",
+    "dependency": "Official replay requires the TensorLBM PyTorch environment. The SQL is an archived database receipt; reproduction does not use it."
+  },
+  "scientific_acceptance": "not_evaluated"
+}
