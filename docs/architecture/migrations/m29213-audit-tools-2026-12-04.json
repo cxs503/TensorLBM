@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "base_main": "d4a86453888881a0f1cd521b3eb954ee8fc8377d",
+  "case_id": "xval:periodic_channel_dpdx",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "tracked_scripts_before": 472,
+  "tracked_scripts_after": 468,
+  "entries": [
+    {
+      "old_path": "scripts/audit_m29213_m21756.py",
+      "new_path": "development/audit/m29213/tools/audit_m29213_m21756.py",
+      "original_git_blob": "c44ba2cd72d36ce9e3566e24b43d69b0c008ae29",
+      "original_sha256": "b6744ec33b0842a5b88553378480ff3813703454aa11982f2ee9f5f3dc97a51f",
+      "original_size_bytes": 14218,
+      "candidate_sha256": "9996ec0c288178ae3d3510cb4271c9715869bc95998a94aadf4aebb2b27c36fc",
+      "candidate_size_bytes": 14218
+    },
+    {
+      "old_path": "scripts/audit_consolidate_m29213.py",
+      "new_path": "development/audit/m29213/tools/audit_consolidate_m29213.py",
+      "original_git_blob": "31cc4416151edd48b6f0030562522658416fd882",
+      "original_sha256": "608070526145dadc143e7a5bda946b3e28106d8fc907f38883682722a59cfa63",
+      "original_size_bytes": 10795,
+      "candidate_sha256": "62710116e323a1d985cdc850c4946a7234aabeeb03a95c381818a28c1da9a7cd",
+      "candidate_size_bytes": 10795
+    },
+    {
+      "old_path": "scripts/make_audit_report_m29213.py",
+      "new_path": "development/audit/m29213/tools/make_audit_report_m29213.py",
+      "original_git_blob": "cddb8ef2a2be7a424d534d7b8fdd8aeceb3394d6",
+      "original_sha256": "7237ffd96ea182c3f09e86c564e017891b9196cf9c4b59fc8ead6d319edd2c5a",
+      "original_size_bytes": 17936,
+      "candidate_sha256": "4ab2e0a8b42d2792c6a04bc5eef5ef1a3367f1844934532969aa2c5764f318d5",
+      "candidate_size_bytes": 17936
+    },
+    {
+      "old_path": "scripts/make_verdict_m29213.py",
+      "new_path": "development/audit/m29213/tools/make_verdict_m29213.py",
+      "original_git_blob": "4a6e46fe418cc41f9a71ffb030b4eb6309fdbabe",
+      "original_sha256": "0f1a406653ce10e2cd41e887b6818ac88273b96a4f91031d3d82f226c4e0d5f9",
+      "original_size_bytes": 26772,
+      "candidate_sha256": "4c50ac19b02e2d55ee43c4fb3b90c7b6f850b7d12778a99332546e72fb3f1431",
+      "candidate_size_bytes": 26772
+    }
+  ],
+  "path_edit": {
+    "before": "ROOT = pathlib.Path(__file__).resolve().parents[1]",
+    "after": "ROOT = pathlib.Path(__file__).resolve().parents[4]"
+  },
+  "retained_evidence": [
+    {
+      "path": "docs/m29213/audit_m21756_xval_periodic_dpdx.md",
+      "sha256": "b70f392da0d5dc5c9251afa9d20235ed6a66ace1880a75b4a1f3aa944b5cfd8e"
+    },
+    {
+      "path": "docs/m29213/_reference_check.json",
+      "sha256": "3a5e1b1cd7dd931d6c462a85b67e87df2f7f3174183b85f5c1d39d7b7f089bc5"
+    },
+    {
+      "path": "docs/m29213/repro_evidence_m21756.json",
+      "sha256": "de9bf0cc9b2ac74623cdd3d6e6d3b7014cc8374d72c8729b95e5fcf74d1051d0"
+    },
+    {
+      "path": "docs/m29213/report_payload_m29213.json",
+      "sha256": "f9f4153a33e9d1a742cfcb573053d35da596179e4f4bb0d0385a0f1532c7e1fb"
+    },
+    {
+      "path": "docs/m29213/verdict_evidence_m21756.json",
+      "sha256": "44e347715c3fd017581adb8a2d5a0c5d5016e34fab6b1b2a2ea1b0cb9e15c9d3"
+    },
+    {
+      "path": "docs/m29213/verdict_insert.sql",
+      "sha256": "a602f6bf4303c939a73cef88c97acfcca726c60afccd6df3e7ea2ab85ae8a52e"
+    },
+    {
+      "path": "docs/m29213/figures/fig_audit_m21756.png",
+      "sha256": "7b48262428872774114c4514021e3d34418e91d466b5faf6c7965c1e704dd01d"
+    },
+    {
+      "path": "development/audit/m29213/SHA256SUMS",
+      "sha256": "81acea51abd3976a7a77ae686dccc94534509dd537ad761f9da2600ad01f6578"
+    }
+  ],
+  "dependencies": [
+    "Frozen m21756 R5 evidence snapshot",
+    "NumPy",
+    "SciPy",
+    "Matplotlib",
+    "PyTorch and canonical package imports for the archived replay"
+  ],
+  "compatibility": {
+    "active_callers": "No tracked CI workflow, solver, or test invokes the old tool paths. The historical verdict files preserve their original commands.",
+    "entrance": "development/audit/m29213/README.md",
+    "published_reports": "Published reports and original evidence are preserved at their existing paths.",
+    "parent_root": "Retain scripts/ while supported commands and CI callers remain.",
+    "local_path_replay": {
+      "scope": "Isolated before/after workspaces. The real analytic reference command, offline renderer outputs and CLI behavior matched. Consolidation's no-input usage and exit status matched. The complete numerical run matrix was deferred.",
+      "regenerated_sha256": {
+        "reference.json": "b758f31cf236b373091a85fa5a09ad9eb983ba54d534d756b0fec3f2d73e468f",
+        "docs/m29213/audit_m21756_xval_periodic_dpdx.md": "b70f392da0d5dc5c9251afa9d20235ed6a66ace1880a75b4a1f3aa944b5cfd8e",
+        "docs/m29213/report_payload_m29213.json": "f9f4153a33e9d1a742cfcb573053d35da596179e4f4bb0d0385a0f1532c7e1fb",
+        "docs/m29213/verdict_evidence_m21756.json": "44e347715c3fd017581adb8a2d5a0c5d5016e34fab6b1b2a2ea1b0cb9e15c9d3",
+        "docs/m29213/verdict_insert.sql": "a602f6bf4303c939a73cef88c97acfcca726c60afccd6df3e7ea2ab85ae8a52e"
+      }
+    }
+  },
+  "scientific_acceptance": "not_evaluated"
+}
