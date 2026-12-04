@@ -1,0 +1,133 @@
+{
+  "baseline_main_commit": "69beb1662df427b9f08707b609d0d80ce82440fb",
+  "case_id": "xval:cavity_re100_bgk",
+  "kind": "historical_evidence_index",
+  "historical_delivery": {
+    "pr": 3252,
+    "commit": "9b5b0e9cc93cb305e36f97a2a1c689359cdb7309"
+  },
+  "historical_audit": {
+    "pr": 3281,
+    "commit": "76afda8ec78d556d7eb59b364ade545e8d8e5f63"
+  },
+  "root_directories_added": [],
+  "root_directories_retired": [],
+  "current_scientific_acceptance": "not_evaluated",
+  "published_compatibility": "Original report, payload and figure URLs retain their existing paths. The Git registry indexes the archived delivery. The external TensorPlatform benchmark table is outside this change.",
+  "recovery_dependency": "Original cluster job cj7173 and the m29800 worktree or a trusted archive of it. A new run produces distinct evidence.",
+  "historical_evidence_gap": {
+    "reason": "The historical audit recorded the four originals under the m29800 cluster worktree. They are absent from the inspected Git trees. Published figures and reports are retained as audit evidence.",
+    "missing_original_results": [
+      "artifacts/cavity_re100_nx128/lid_driven_cavity/cavity_re100_nx128/run_metadata.json",
+      "artifacts/cavity_re100_nx128/lid_driven_cavity/cavity_re100_nx128/ghia_comparison.csv",
+      "artifacts/cavity_re100_nx128/lid_driven_cavity/cavity_re100_nx128/reference_block.npz",
+      "artifacts/cavity_re100_nx32/lid_driven_cavity/cavity_re100_nx32/run_metadata.json"
+    ]
+  },
+  "placements": [
+    {
+      "old_path": "docs/m29800/report.md",
+      "new_path": "docs/m29800/report.md",
+      "original_commit": "9b5b0e9cc93cb305e36f97a2a1c689359cdb7309",
+      "git_blob_sha": "494007d04991e4f3ce72b38979c79aa31af17aa5",
+      "sha256": "f0c9a3b3a66682dce0f686e054cbd0b64a40274d0d6a227c3ed8808090fe9bdd",
+      "bytes": 3926
+    },
+    {
+      "old_path": "docs/m29800/report.json",
+      "new_path": "docs/m29800/report.json",
+      "original_commit": "9b5b0e9cc93cb305e36f97a2a1c689359cdb7309",
+      "git_blob_sha": "0aa2e821dda706bd2b63d280fb9105cf5a875c32",
+      "sha256": "408311cacebc635ada1919afdcb3ad26c4c891c639f01b3af0390b4581045574",
+      "bytes": 183187
+    },
+    {
+      "old_path": "docs/m29973/report.md",
+      "new_path": "docs/m29973/report.md",
+      "original_commit": "76afda8ec78d556d7eb59b364ade545e8d8e5f63",
+      "git_blob_sha": "fedc380c0d60d3d48f58661ef8794c560722571b",
+      "sha256": "cda66282c37f3a9dc9fed7c60a557a342eb4aa22b883f15addb5fd55d179eb73",
+      "bytes": 6185
+    },
+    {
+      "old_path": "docs/m29973/audit_evidence.json",
+      "new_path": "docs/m29973/audit_evidence.json",
+      "original_commit": "76afda8ec78d556d7eb59b364ade545e8d8e5f63",
+      "git_blob_sha": "26d4a951e7e73c5b12645de36eddec3108f5c955",
+      "sha256": "b085551e8a85fde51a57dada98760970bb38281a8a330d5c9200e58b2ec47913",
+      "bytes": 4987
+    },
+    {
+      "old_path": "docs/m29973/fig_centerline_re100.png",
+      "new_path": "docs/m29973/fig_centerline_re100.png",
+      "original_commit": "76afda8ec78d556d7eb59b364ade545e8d8e5f63",
+      "git_blob_sha": "8255ee2a0bce014b6ccefe67a777d0d0beeadac6",
+      "sha256": "6abfa9ec0a4b14fd1bbf559e68dddd8e4c4bf13e9ce21a4d8496424813c1371e",
+      "bytes": 47359
+    },
+    {
+      "old_path": "docs/m29973/fig_convergence.png",
+      "new_path": "docs/m29973/fig_convergence.png",
+      "original_commit": "76afda8ec78d556d7eb59b364ade545e8d8e5f63",
+      "git_blob_sha": "f00586148a12d4e102e566b51ad7528f91814032",
+      "sha256": "2263387803fa1b4149ecf02776a712faed87e23b52b8383d0c54469fc7801dd1",
+      "bytes": 27795
+    },
+    {
+      "old_path": "docs/m29973/fig_pointwise_dev.png",
+      "new_path": "docs/m29973/fig_pointwise_dev.png",
+      "original_commit": "76afda8ec78d556d7eb59b364ade545e8d8e5f63",
+      "git_blob_sha": "8be32ab48cf501ae5cf6e8d89cbdb4a0383b8a12",
+      "sha256": "5f3956340abba32836d48bbebd8d9b8616f0a996a43b022254fec2519224bb7e",
+      "bytes": 40328
+    },
+    {
+      "old_path": "docs/m29973/fig_velocity_field.png",
+      "new_path": "docs/m29973/fig_velocity_field.png",
+      "original_commit": "76afda8ec78d556d7eb59b364ade545e8d8e5f63",
+      "git_blob_sha": "a6e1cf975e7cb9b860695db3960d5a495712bc05",
+      "sha256": "4901f42cdb0bb18119b8026738aafe96f066503e3b8a7f229b389feef50f12a6",
+      "bytes": 35851
+    },
+    {
+      "old_path": "benchmarks/anchors/data/ghia1982_re100_tableI.csv",
+      "new_path": "benchmarks/anchors/data/ghia1982_re100_tableI.csv",
+      "original_commit": "69beb1662df427b9f08707b609d0d80ce82440fb",
+      "git_blob_sha": "04400fd1395d7970cd508bb3b7c00b805f28c92a",
+      "sha256": "78c09ad741455860ee822f266b1f7b1a991671b91060473778bd384e82160a74",
+      "bytes": 957
+    },
+    {
+      "old_path": "benchmarks/anchors/data/ghia1982_re100_tableII.csv",
+      "new_path": "benchmarks/anchors/data/ghia1982_re100_tableII.csv",
+      "original_commit": "69beb1662df427b9f08707b609d0d80ce82440fb",
+      "git_blob_sha": "7705ecc33fcf697f196dac9459e556840ee9811d",
+      "sha256": "fca04e384c2a1fed45654ab617569bfe23052cd8e78ddb9bd8578021eb185e87",
+      "bytes": 956
+    },
+    {
+      "old_path": "benchmarks/anchors/ghia1982_provenance.json",
+      "new_path": "benchmarks/anchors/ghia1982_provenance.json",
+      "original_commit": "69beb1662df427b9f08707b609d0d80ce82440fb",
+      "git_blob_sha": "f4c3c0a615696802959083f39bdb59a4ce6f8d87",
+      "sha256": "ca145d01b34b50985ef79afc8ea8f4c97a98a70aa2f96e7826e14966b735bc6c",
+      "bytes": 8861
+    },
+    {
+      "old_path": "examples/lid_driven_cavity.py",
+      "new_path": "examples/lid_driven_cavity.py",
+      "original_commit": "69beb1662df427b9f08707b609d0d80ce82440fb",
+      "git_blob_sha": "5b5077208f497a78b243a5cd40a805b9746b912a",
+      "sha256": "78299dcb9a709d36f555f1bb8fad3c7442fbed76f1bc8bedf24fb8fef1a26795",
+      "bytes": 2121
+    },
+    {
+      "old_path": "src/tensorlbm/lid_driven_cavity.py",
+      "new_path": "src/tensorlbm/lid_driven_cavity.py",
+      "original_commit": "69beb1662df427b9f08707b609d0d80ce82440fb",
+      "git_blob_sha": "5b618e3724fc44b3872235e88c397c3ee6c6ce34",
+      "sha256": "f409e0b31e233d936e82d45b9125a8151944bb03fccc82bc67a5255fe1134122",
+      "bytes": 43729
+    }
+  ]
+}
