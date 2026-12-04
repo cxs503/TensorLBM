@@ -75,7 +75,7 @@ def test_strouhal_extraction_recovers_known_period():
 
 def test_smoke_run_is_finite():
     """Tiny grid, few steps: the entry path executes and returns finite numbers."""
-    cfg = cdfg.CaseConfig(D_cells=10, n_steps=200, avg_periods=1.0, report_every=0,
+    cfg = cdfg.CaseConfig(D_cells=10, n_steps=2401, avg_periods=1.0, report_every=0,
                           row_sample_every=1, seed_ampl=0.02)
     res = cdfg.run_case(cfg, threads=2, keep_series=True)
     assert np.isfinite(res["cd"]) and res["cd"] > 0
