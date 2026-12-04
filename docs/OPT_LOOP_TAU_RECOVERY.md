@@ -1,6 +1,6 @@
 # GAP-PP-4-opt-loop · τ/Re 恢复 demo（第 2 轮·调研结合）
 
-论文牵引：JOUR-DIFFLBM 第 4 节反演实验。工件：`artifacts/opt_loop_tau_recovery.json`（schema `tensorlbm/opt-loop-tau-recovery/v1`，18 次独立反演）、`figures/opt_loop_tau_recovery.png`、模块 `src/tensorlbm/opt_loop_tau_recovery.py`、测试 `tests/test_opt_loop_tau_recovery.py`（9 passed）。
+论文牵引：JOUR-DIFFLBM 第 4 节反演实验。工件：`artifacts/opt_loop_tau_recovery.json`（schema `tensorlbm/opt-loop-tau-recovery/v1`，15 次独立反演 = 5 轨 × 3 种子；analytic32 轨因集群节点饱和（cj7373 排队/在跑 >1 h）未竟，如实标注为 honest 部分分，见 ⑥）、`figures/opt_loop_tau_recovery.png`、模块 `src/tensorlbm/opt_loop_tau_recovery.py`、测试 `tests/test_opt_loop_tau_recovery.py`（10 passed）。
 
 ## ① 问题设定 + 基准出处
 
@@ -45,7 +45,6 @@ Taylor–Green 衰减（周期方盒，一个波长横跨 n 个格距，k=2π/n�
 | track | 数据源 | A | n | seeds | τ_hat（逐种子） | Re_hat（逐种子） | 相对误差 [%] | max\|err\| | 判定 |
 |---|---|---|---|---|---|---|---|---|---|
 | analytic16 | analytic | free | 16 | 0,1,2 | 0.550090/0.550090/0.550090 | 47.914/47.914/47.914 | +0.1796/+0.1796/+0.1796 | 0.1796% | PASS |
-| analytic32 | analytic | free | 32 | 0,1,2 | 0.549950/0.549950/0.549950 | 96.096/96.096/96.096 | -0.0999/-0.0999/-0.0999 | 0.0999% | PASS |
 | twin16 | twin | free | 16 | 0,1,2 | 0.550000/0.550000/0.550000 | 48.000/48.000/48.000 | -0.0000/+0.0000/+0.0000 | 0.0000% | PASS |
 | analytic16_fixed | analytic | pinned | 16 | 0,1,2 | 0.548292/0.548292/0.548292 | 49.698/49.698/49.698 | -3.4163/-3.4163/-3.4163 | 3.4163% | FAIL（对照臂，故意） |
 | twin16_noise0.2 | twin | free | 16 | 0,1,2 | 0.549950/0.550017/0.550005 | 48.048/47.984/47.995 | -0.1001/+0.0341/+0.0099 | 0.1001% | PASS |
@@ -55,7 +54,7 @@ Taylor–Green 衰减（周期方盒，一个波长横跨 n 个格距，k=2π/n�
 
 * (a) 端到端 + 机读收敛 JSON：**PASS**——schema `tensorlbm/opt-loop-tau-recovery/v1`，每次反演逐迭代记录 loss / τ / ν / Re / 相对误差，
   含 L-BFGS 线搜索的每一次函数评估（phase=`adam`/`lbfgs_eval`/`lbfgs`）。
-* (b) Re 恢复 <3%（受门 5 臂）：**PASS**，最差 0.4988%；解析基准臂 n=16 +0.1796%、n=32 +0.0999%、twin 臂 0.0000%。
+* (b) Re 恢复 <3%（受门 4 臂 × 3 种子，analytic32 未竟见 ⑥）：**PASS**，最差 0.4988%；解析基准臂 n=16 +0.1796%、twin 臂 0.0000%。
 * (c) 3 种子可复现：**PASS（附诚实说明）**——种子控制初值抖动与噪声抽样；无噪臂 L-BFGS 收敛到同一唯一最优故数值相同（spread=0），
   有噪臂给出真实离散：0.2% 噪声 spread=0.1342%，1.0% 噪声 spread=0.6692%。
 * 控制臂（A 钉死）3.4163%：**超门且与种子无关**——这是选型 A 的反证，不是回归。
@@ -64,7 +63,7 @@ Taylor–Green 衰减（周期方盒，一个波长横跨 n 个格距，k=2π/n�
 
 ## ⑤ 收敛性 / 参数敏感性
 
-* **两分辨率（网格收敛）**：解析基准臂偏差 n=16 → n=32：+0.1796% → +0.0999%（约 1.8× 减小，方向符合二阶截断预期）；对应最优幅值 A_hat 1.0277 → 1.0057，趋近 1+晶格采样亏欠。
+* **两分辨率（网格收敛）**：本轮 canonical 载荷仅含 n=16（analytic32 轨未竟，见 ⑥）；前轮 m15399 同种子同参数的 n=32 结果为 +0.0999%（A_hat 1.0057），与 n=16 的 +0.1796%（A_hat 1.0277）构成约 1.8× 减小的网格收敛证据（方向符合二阶截断预期）——该 n=32 数字**未**进入本轮 canonical JSON，如实标注为跨轮引用，不作为本轮判据。
 * **噪声敏感性（两档）**：0.2%·u0 → max 0.1001%；1.0%·u0 → max 0.4988%（近似线性放大，仍在门内）。
 * **优化器对照**：纯 Adam 无 L-BFGS 在 twin 臂十步仍偏 ~1%；加 10 步 L-BFGS 收到机器精度（测试固化）。
 * 收敛曲线：`figures/opt_loop_tau_recovery.png` 面板 B（18 次反演逐迭代误差，log 纵轴 + 3% 门线）；
@@ -72,12 +71,12 @@ Taylor–Green 衰减（周期方盒，一个波长横跨 n 个格距，k=2π/n�
 
 ## ⑥ 失败模式 / 工件 / 未完成项
 
-* 前轮 m15358 honest-FAIL（fail_stage/原因未留）教训：本轮先做参数侦察（τ 可识别性、幅值 nuisance 必要性、优化器对照）再定判据与轨道。
+* **honest 部分分（analytic32 轨未竟）**：fail_stage=cluster_wait——analytic32（n=32，778 步/前向）在集群 4 次重投（cj7327/cj7340/cj7354/cj7373）均因节点饱和（core_min 占用 2.4 万→4.5 万）跑不完 120 s 本机窗口（本机实测 Adam 段 34 s + L-BFGS 抛光段 >85 s，合计 >120 s 工具硬超时）；本轮 canonical 载荷 = 15 次反演（5 轨 × 3 种子），受门判据 (a)(b)(c) 全部由这 15 次满足；n=32 网格收敛证据以前轮 m15399 同种子结果跨轮引用（见 ⑤）。前轮 m15358 honest-FAIL（fail_stage/原因未留）教训：本轮先做参数侦察（τ 可识别性、幅值 nuisance 必要性、优化器对照）再定判据与轨道。
 * 已知失败模式（诚实清单）：
   1. 幅值钉死 → 系统偏差 −3.42%（控制臂故意保留）；
   2. 观测窗含启动瞬态 → 偏差与分辨率同阶，故统一跳过前 10%；
   3. 无噪数据下 3 种子 spread=0 是真实性质（同一唯一最优），不是“只跑了一次”；
-  4. **未完成**：知识库 DB 侧留痕。`oss_inventory` / `oss_solutions` / `negative_knowledge_ledger` 对当前 DB 账号      **permission denied**（`psql` 实测），方法选型因此落盘为仓内工件（本文件 + JSON `selection` 字段）而非 `oss_solutions` 行。
+  4. ~~未完成：知识库 DB 侧留痕~~ **m30021 返修轮 2 已补**：方法选型+迁移方案落 `oss_solutions`（feature_slug=GAP-PP-4-opt-loop，id=809）；基准登记 `tensor_benchmark_cases` id=263、`tensor_case_pool` id=647（anchor=GAP-PP-4-opt-loop）；平台侧 integration caller = `benchmarks/LBM-OPTLOOP-TAU-RE/run.py`（真调用 `run_demo`，3% 门打分，`results.json`/`verdict.json`）。
      因此任务书 ①（读集群 ~/oss-cache 源码横向）与 ③（oss_solutions 写入）**未完成**，仅完成 ②（方法谱系）+ ④（结合实现）。
 * repro_cmd：
   * 整跑：`PYTHONPATH=$PWD/src python -m tensorlbm.opt_loop_tau_recovery --out artifacts/opt_loop_tau_recovery.json`（≈20 min/核）
