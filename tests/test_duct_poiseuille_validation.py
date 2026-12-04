@@ -39,11 +39,10 @@ ARTIFACT = (
 
 
 @pytest.fixture(autouse=True)
-def _single_thread() -> None:
+def _single_thread(float64_default_dtype) -> None:
     """Tiny 3D tensors: thread dispatch dominates the wall clock."""
     saved = torch.get_num_threads()
     torch.set_num_threads(1)
-    torch.set_default_dtype(torch.float64)
     try:
         yield
     finally:
