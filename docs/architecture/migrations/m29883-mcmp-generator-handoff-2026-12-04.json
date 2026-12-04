@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "main_revision": "49664d23e27cc3999f62e312091f0dce3b3924eb",
+  "source_pr": 3274,
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_scripts_tracked_paths": 473,
+  "candidate_scripts_tracked_paths": 472,
+  "entries": [
+    {
+      "old_path": "scripts/gen_mcmp_verify_artifacts.py",
+      "new_path": "development/audit/m29883/gen_mcmp_verify_artifacts.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "93280822e3ac5d3da2f2a118db13f1afc49eaba1",
+      "original_sha256": "69b60cd87045a3cdb9d4ce880ef9c6a757d28c971b94a857b8c4e7a1d1d214b2",
+      "original_size_bytes": 13717,
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/49664d23e27cc3999f62e312091f0dce3b3924eb/scripts/gen_mcmp_verify_artifacts.py"
+    }
+  ],
+  "compatibility": {
+    "reference_scan": "No repository-tracked callers reference the provisional script path.",
+    "stable_report": "docs/MCMP_VERIFY_BENCH.md",
+    "supported_cli": "PYTHONPATH=src python benchmarks/mcmp_verify_bench.py --out runs/mcmp_verify_bench --jobs 1",
+    "provisional_generator": "Historically wrote into ignored artifacts and the tracked report. The reduced replay in the companion ledger found it computed zero velocity from density inputs while the actual velocity field was nonzero. Its original command is recorded against the original Git revision.",
+    "evidence_gap": "The current published report's dedicated JSON, OSS chain and image inputs are absent from the tracked tree. No replacement or result verdict was generated."
+  },
+  "retained_roots": {
+    "scripts": "Active scripts and published entry points need further ownership and compatibility review.",
+    "models": "The published checkpoint has a recorded strict-load receipt. The original inference channel data and retrieval compatibility remain open.",
+    "xval_r2_selective_ghost": {
+      "command": "OMP_NUM_THREADS=1 GLOO_SOCKET_IFNAME=lo python xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py --only R2-product-n32-r4 --out <scratch>",
+      "status": "blocked_before_time_marching",
+      "reason": "Gloo TCP device creation returned Operation not permitted.",
+      "log_sha256": "409960192b59679cd7f65adf02f575e6c16f096b452c9e47b09c9adac9d2424a"
+    }
+  },
+  "scientific_acceptance": "not_evaluated",
+  "validation": {
+    "governance_tests_passed": 176,
+    "lint_ratchet": "pass",
+    "first_quick_run": "The single-worker invocation timed out after 90 seconds during the spurious-current stage before producing a results JSON.",
+    "quick_cpu_replay": {
+      "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python benchmarks/mcmp_verify_bench.py --quick --jobs 4 --out <scratch>",
+      "exit_code": 0,
+      "result_sha256": "c6dbb623de146c0ba398e09f126e9f138874128274dafbcb7e49fd8546a84d53",
+      "quick": true,
+      "laplace_reduced_protocol_pass": true,
+      "spurious_rows": 9,
+      "spurious_rows_not_converged": 1
+    }
+  }
+}

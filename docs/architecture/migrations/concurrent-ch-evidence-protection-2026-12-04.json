@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "main_revision": "e969a43e22d0ec9cbb51b68f7a4cad98ccf301fc",
+  "source_prs": [
+    3277,
+    3278
+  ],
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_xval_directory_count": 14,
+  "changes": [
+    {
+      "path": "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/run.py",
+      "original_git_blob": "d1b020a6dd68f24a33309679d255f76a7b2f6273",
+      "original_sha256": "c191c6c4a55557eae14edd7dc752a3445b098bdb5e967884a85abd71088416a6",
+      "candidate_sha256": "5ba1697c025197fd050f340283aca5eb4df93d533b59fd2697564c0e62210dda",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e969a43e22d0ec9cbb51b68f7a4cad98ccf301fc/benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/run.py"
+    },
+    {
+      "path": "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/README.md",
+      "original_git_blob": "d0334d875970bdc1f34eb309f459389f04b6a824",
+      "original_sha256": "5444f41035a90df753720e1b63b35b8f4ad68669bada58698686d5c16224f512",
+      "candidate_sha256": "1104df7732c9d5cd45faf5310bf88e9d0b271b674f66d234d6a49bf6f1f6b7dc",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e969a43e22d0ec9cbb51b68f7a4cad98ccf301fc/benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/README.md"
+    },
+    {
+      "path": "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/gen_audit_fig.py",
+      "original_git_blob": "2f4a4009619714e63e0216ad1ceefb320db5cc38",
+      "original_sha256": "198a5602a78b1e316ced0a8d5377253074e196b567dd63586420ae078ed64da2",
+      "candidate_sha256": "84f4a61189ee71b7bdf985e03160448790d29e395c776685463343b60377dfd4",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e969a43e22d0ec9cbb51b68f7a4cad98ccf301fc/benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/gen_audit_fig.py"
+    }
+  ],
+  "published_evidence_sha256": {
+    "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/audit.json": "9714061af1022cbe7b6154e7fdf95d4432136736c0e00aa3060f931266a4520d",
+    "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/verdict.json": "8484c01648b88fcef46380981481f6b366f564362560488ab70ba3cfb0f78d75"
+  },
+  "compatibility": {
+    "stable_entry": "PYTHONPATH=src python benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/run.py --out runs/ch_dispersion_single_mode",
+    "outputs": [
+      "results.json",
+      "verdict.json"
+    ],
+    "evidence_protection": "Fresh outputs are written only beneath --out. A resolved output into the published case directory, including a symlink alias, exits before time marching.",
+    "merge_resolution": "Start from main's R2 runner; preserve its numerical functions and verdict gates. Resolve only the old formatting conflict and the output path regression."
+  },
+  "validation": {
+    "replay": "Ran the untouched main runner from an isolated copy and the candidate runner from its stable path, each with the default 6 Fourier modes and 2000 steps. Both exited 0. Complete computed JSON matched after excluding the artifact location list and the wall-clock duration.",
+    "candidate_results_sha256": "40352f6ecf3f8674be52b91e29861a103891762d9bdcf0e114c2df5faf40a72b",
+    "relative_errors": {
+      "k_c": 0.0071413342312005605,
+      "omega_ratio_at_kc_half": 0.003358230090114156,
+      "k_c_vs_continuum_design": 0.10278870653671962,
+      "omega_ratio_at_kc_half_vs_continuum": 0.03049617228905377
+    },
+    "symlink_guard_exit_code": 2,
+    "focused_pytest_passed": 17,
+    "lint_ratchet": "pass"
+  },
+  "scientific_scope": "The unchanged runner's discrete test reports PASS with about 0.714% k_c error. Against the continuum design reference the same run gives about 10.279% k_c error. The independently recorded continuum audit remains FAIL. Repository-wide scientific acceptance is still open."
+}

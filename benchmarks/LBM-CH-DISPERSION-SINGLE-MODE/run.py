@@ -135,9 +135,7 @@ def run_single_mode(
     # of the effective A), so the amplitude must stay below a_lin for the rate
     # to be within ~0.2% of the continuum value.  Skip the initial transient
     # (first 50 steps) and the noise floor (amplitude < 1e-8).
-    samples = [
-        r for r in history if r["step"] >= 50 and 1e-8 < r["amplitude"] < a_lin
-    ]
+    samples = [r for r in history if r["step"] >= 50 and 1e-8 < r["amplitude"] < a_lin]
     complete = finite and step == steps and len(samples) >= 6
     measured = None
     fit_residual = None
@@ -156,9 +154,7 @@ def run_single_mode(
     # deviation of omega_sim from the continuum near k_c.
     s2 = 4.0 * math.sin(k / 2.0) ** 2
     expected_discrete = Gamma * (tau_g - 0.5) * s2 * (A - kappa * s2)
-    error = (
-        abs(measured - expected) / abs(expected) if complete and expected else None
-    )
+    error = abs(measured - expected) / abs(expected) if complete and expected else None
     error_discrete = (
         abs(measured - expected_discrete) / abs(expected_discrete)
         if complete and expected_discrete
@@ -192,12 +188,23 @@ def main(argv=None) -> int:
     parser.add_argument("--tau-g", type=float, default=1.0)
     parser.add_argument("--steps", type=int, default=2000)
     parser.add_argument("--epsilon", type=float, default=1e-4)
-    parser.add_argument("--a-lin", type=float, default=0.05,
-                        help="linear-regime amplitude cap (nonlinearity <~0.2%% at A=B)")
+    parser.add_argument(
+        "--a-lin",
+        type=float,
+        default=0.05,
+        help="linear-regime amplitude cap (nonlinearity <~0.2%% at A=B)",
+    )
     parser.add_argument("--modes", type=str, default="4,7,11,14,15,16")
     parser.add_argument("--out", type=Path, default=Path("runs/ch_dispersion_single_mode"))
     parser.add_argument("--threads", type=int, default=1)
     args = parser.parse_args(argv)
+    out = args.out
+    published_dir = Path(__file__).resolve().parent
+    if any(
+        (out / name).resolve().is_relative_to(published_dir)
+        for name in ("results.json", "verdict.json")
+    ):
+        parser.error("--out must write results outside the published benchmark directory")
     torch.set_num_threads(args.threads)
     B = args.B if args.B is not None else args.A
     modes = [int(v) for v in args.modes.split(",") if v.strip()]
@@ -220,7 +227,6 @@ def main(argv=None) -> int:
         )
         for m in modes
     ]
-    out = args.out
     wall = time.time() - t0
 
     # k_c_sim from the zero crossing of the fitted omega(k).
@@ -264,7 +270,8 @@ def main(argv=None) -> int:
     # Verdict: all omega ratios within rel_tol AND k_c_sim within rel_tol.
     rel_tol = 0.05
     ratios_ok = [
-        r for r in ratios
+        r
+        for r in ratios
         if r["ratio"] is not None
         and abs(r["ratio"] - 1.0) <= rel_tol
         and r["omega_discrete"] is not None
@@ -273,7 +280,13 @@ def main(argv=None) -> int:
     kc_rel_err = abs(kc_sim - kc_discrete) / kc_discrete if kc_sim else None
     kc_ok = kc_rel_err is not None and kc_rel_err <= rel_tol
     all_finite = all(c["completed_finite"] for c in cases)
-    valid_ratios = [r for r in ratios if r["ratio"] is not None and r["omega_discrete"] is not None and abs(r["omega_discrete"]) > 1e-10]
+    valid_ratios = [
+        r
+        for r in ratios
+        if r["ratio"] is not None
+        and r["omega_discrete"] is not None
+        and abs(r["omega_discrete"]) > 1e-10
+    ]
     verdict = "PASS" if (all_finite and len(ratios_ok) == len(valid_ratios) and kc_ok) else "FAIL"
 
     # R2 spec quantity: prefactor-free omega ratio at k=k_c/2 (nearest mode).
@@ -386,12 +399,6 @@ def main(argv=None) -> int:
         json.dump(result, f, indent=2)
     with open(out / "verdict.json", "w") as f:
         json.dump(result, f, indent=2)
-    # Committed copy of the verdict next to run.py (overwrites the previous
-    # round's file, per the benchmark-line convention).
-    bench_dir = Path(__file__).resolve().parent
-    with open(bench_dir / "verdict.json", "w") as f:
-        json.dump(result, f, indent=2)
-
     print(json.dumps(result, indent=2))
     return 0 if verdict == "PASS" else 1
 

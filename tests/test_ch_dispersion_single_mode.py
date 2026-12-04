@@ -73,7 +73,9 @@ def test_ch_dispersion_single_mode(m: int) -> None:
 
     s2 = 4.0 * math.sin(k / 2.0) ** 2
     expected_discrete = Gamma * (tau_g - 0.5) * s2 * (A - kappa * s2)
-    rel_error = abs(measured - expected_discrete) / abs(expected_discrete) if expected_discrete else 0.0
+    rel_error = (
+        abs(measured - expected_discrete) / abs(expected_discrete) if expected_discrete else 0.0
+    )
 
     assert rel_error < 0.05, f"m={m}: relative error {rel_error:.4f} >= 0.05"
 
@@ -134,4 +136,6 @@ def test_ch_dispersion_kc_discrete() -> None:
     kc_discrete = math.pi / 2.0
     rel_err = abs(kc_sim - kc_discrete) / kc_discrete if kc_sim else 1.0
 
-    assert rel_err < 0.05, f"k_c_sim={kc_sim:.4f}, k_c_discrete={kc_discrete:.4f}, rel_err={rel_err:.4f}"
+    assert rel_err < 0.05, (
+        f"k_c_sim={kc_sim:.4f}, k_c_discrete={kc_discrete:.4f}, rel_err={rel_err:.4f}"
+    )

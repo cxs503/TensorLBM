@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "main_revision": "7b94c6ed005403f44ff23ecc40ca2fb256d69e4b",
+  "source_prs": [
+    3273,
+    3274,
+    3275
+  ],
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tmp",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_xval_directory_count": 17,
+  "candidate_xval_directory_count": 14,
+  "format_only_ci_repairs": [
+    {
+      "path": "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/gen_figures.py",
+      "original_git_blob": "cac6b2a3a27d01c65cd665b122d4bb45934d9a07",
+      "original_sha256": "ac9eae4510055599f6fab66f149869622f2a0aa544990e01ddee2c8bb23e5885",
+      "current_sha256": "22b65d3c2578cec5e71f649cfaac4e00fcc1dd84c7016db89b63be608e544326",
+      "matching_python_ast": true
+    },
+    {
+      "path": "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/run.py",
+      "original_git_blob": "068959a52034256f39d3e2ace7163149c4551914",
+      "original_sha256": "4f2cb1d73eb0224feeaf4637628fed0b654344bf650689f8e82edf5099b203b9",
+      "current_sha256": "96c48f2f5a257b8f3ddfd3166dac5b1111579abe0b42158466a171f4715d01ee",
+      "matching_python_ast": true
+    },
+    {
+      "path": "tests/test_ch_dispersion_single_mode.py",
+      "original_git_blob": "8f3d5307caffdbf667ad0514ca1a2b57af6b14ac",
+      "original_sha256": "9e1651b8e42805a21f4ea6dd70f173c036f5cad55680d6b24d8bc18d9900e2a9",
+      "current_sha256": "2b407ccefc2dd514bc037a9b113498a5a1b4f40b74afd66a06a6517e2a1c61aa",
+      "matching_python_ast": true
+    }
+  ],
+  "stable_paths": [
+    "docs/verdict_m29924.md",
+    "benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/run.py",
+    "docs/MCMP_VERIFY_BENCH.md"
+  ],
+  "compatibility": {
+    "huang": "Index the additional m29924 audit in the existing case; preserve the audit text and its original reported result.",
+    "ch": "Keep the benchmark and test commands at their current paths, with only formatting changes verified by identical Python ASTs.",
+    "mcmp": "The report from #3274 retains its published path. Its provisional generator is archived under development/audit/m29883/. The test fixtures in artifacts/mcmp_verify_bench/ are absent from the tracked tree. The provisional generator is unsuitable as replacement evidence."
+  },
+  "scientific_acceptance": "not_evaluated",
+  "validation": {
+    "focused_pytest_passed": 36,
+    "layout_and_registry": "pass",
+    "lint_ratchet": {
+      "before_formatter": 2198,
+      "after_formatter": 2195,
+      "limit": 2195
+    },
+    "mcmp_reduced_diagnostic": {
+      "scope": "Real CPU droplet with radius 10. Coexistence bootstrapped with the provisional generator's 4000-step default. Both measurements use the same computed fields. No full-protocol acceptance.",
+      "finding": "The provisional generator passes two density fields to barycentric_velocity, whose inputs are the two distribution tensors. Broadcasting accepts these inputs and returns zero velocity for this case.",
+      "measurement": {
+        "grid": [
+          48,
+          48
+        ],
+        "steps": 100,
+        "G_12": -2.5,
+        "density_input_shape": [
+          48,
+          48
+        ],
+        "velocity_field_u_max": 0.015223891474306583,
+        "helper_u_max": 0.0
+      }
+    }
+  }
+}

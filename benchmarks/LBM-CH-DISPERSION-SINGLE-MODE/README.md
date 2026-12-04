@@ -70,8 +70,10 @@ at the *actual* simulated k.
         --N 64 --A 0.075 --kappa 0.0375 --out runs/ch_dispersion_single_mode
     python benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/gen_figures.py
 
-(~30 s local; run artifacts land in `runs/` which is git-ignored; the
-verdict.json is written both to `runs/` and next to this file.)
+The command writes `results.json` and `verdict.json` under the ignored
+`runs/ch_dispersion_single_mode/` directory. The published
+[verdict](verdict.json) and [independent audit](audit.json) retain their original
+reference criteria and conclusions.
 
 ## Next steps (suggested)
 

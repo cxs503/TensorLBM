@@ -1,5 +1,5 @@
 {
-  "scope": "Historical Shan–Chen wetting benchmark for calibration-based contact-angle inversion. The independent m17889 audit rejected the original pass claim. The frozen delivery and both reports are retained for comparison. The later hold-out and estimator-budget evidence are registered as separate historical follow-ups at this case.",
+  "scope": "Historical Shan\u2013Chen wetting benchmark for calibration-based contact-angle inversion. The independent m17889 audit rejected the original pass claim. The frozen delivery and both reports are retained for comparison. The later hold-out and estimator-budget evidence are registered as separate historical follow-ups at this case.",
   "criteria": {
     "historical_threshold": "Relative error below 15 percent for the measured contact angle.",
     "independence": "Evaluate against an independent measurement. A round trip through the same calibration table does not test this criterion."
@@ -24,7 +24,8 @@
     "docs/XVAL_LBM_HUANG2007_CONTACT_ANGLE_INVERSION_HOLDOUT.md",
     "docs/m29873/REPORT.md",
     "development/audit/m29873/README.md",
-    "docs/m29899/EVIDENCE.md"
+    "docs/m29899/EVIDENCE.md",
+    "docs/verdict_m29924.md"
   ],
   "reference_files": [
     "benchmarks/xval_huang2007_contact_angle_inversion/REPORT.md",
