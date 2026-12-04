@@ -1,0 +1,61 @@
+{
+ "audit_mission": 29973,
+ "audited_mission": 29800,
+ "anchor": "XVAL-LBM-CAVITY",
+ "repo": "TensorLBM",
+ "verdict_id": 1187,
+ "verdict_by": "board-audit",
+ "level_claimed": 4,
+ "gate_dryrun_level": 4,
+ "report_id": 27359,
+ "findings": {
+  "run_artifacts": "EXISTS on disk (m29800 worktree), auditor-recomputed RMSE matches to 6 decimals; gitignored (.gitignore:46) not in repo",
+  "benchmark_ref_vs_got": "RMSE_u=0.031963 (3.20%>3% FAIL), RMSE_v=0.014405 (1.44%<3% PASS); independent recompute exact match; tensor_benchmark_cases 0 rows for anchor",
+  "repro_cmd": "smoke-tested RC=0 (nx=32/300 steps); full cmd in report sec5",
+  "tests": "33 passed (test_lid_driven_cavity + test_ghia_metric_convention)",
+  "integration": "app/backend/routers/solver.py:257-276 + benchmarks/bench_accuracy.py:100-139"
+ },
+ "gaps": [
+  "RMSE_u=3.20%>3% honest FAIL on u-centreline metric (v metric passes); reported honestly in report and mission result",
+  "tensor_benchmark_cases: 0 rows for anchor_slug=XVAL-LBM-CAVITY - benchmark case never registered in canonical referee ledger",
+  "run_artifacts gitignored (.gitignore:46 /artifacts/) - evidence not durable in repo; same failure mode as m20179 audit (verdict id=937, gate L1)",
+  "anchor acceptance (feature_ledger id=71: three-way same-spec comparison, status=open) NOT met by this single-party BGK deliverable; three-way MRT W=64 evidence archived at development/verification/cavity_three_way/ but its runs/*.json were never committed"
+ ],
+ "level_rationale": "L4 substance met for the single-party benchmark validation: complete case (nx=128 Re=100 10000 steps real run) + error analysis (RMSE vs Ghia, nx32->nx128 convergence, metric-convention sensitivity, honest FAIL) + reproducibility (repro_cmd works, code+reference committed, artifacts verified). Gaps are registration/durability, not substance.",
+ "evidence": {
+  "gaps": [
+   "RMSE_u=3.20%>3% honest FAIL on u-centreline metric (v metric passes); reported honestly in report and mission result",
+   "tensor_benchmark_cases: 0 rows for anchor_slug=XVAL-LBM-CAVITY - benchmark case never registered in canonical referee ledger",
+   "run_artifacts gitignored (.gitignore:46 /artifacts/) - evidence not durable in repo; same failure mode as m20179 audit (verdict id=937, gate L1)",
+   "anchor acceptance (feature_ledger id=71: three-way same-spec comparison, status=open) NOT met by this single-party BGK deliverable; three-way MRT W=64 evidence archived at development/verification/cavity_three_way/ but its runs/*.json were never committed"
+  ],
+  "entry": [
+   "examples/lid_driven_cavity.py:1 (build_parser/main; package export src/tensorlbm/__init__.py:922 run_lid_driven_cavity)"
+  ],
+  "tests": [
+   "tests/test_lid_driven_cavity.py",
+   "tests/test_cavity_baseline.py",
+   "tests/test_ghia_metric_convention.py"
+  ],
+  "benchmark": "docs/m29800/report.md sec3.2: RMSE_u=0.031963 (3.20% of u_lid, >3% FAIL), RMSE_v=0.014405 (1.44%, <3% PASS); auditor independent recompute from reference_block.npz + benchmarks/anchors/data/ghia1982_re100_tableI/II.csv = exact match (0.031963/0.014405; interior 0.034028/0.015335); GAP: tensor_benchmark_cases has 0 rows for anchor_slug=XVAL-LBM-CAVITY (canonical referee table empty for this anchor)",
+  "repro_cmd": "PYTHONPATH=src python examples/lid_driven_cavity.py --nx 128 --re 100 --n-steps 10000 --output-root <root> --run-name cavity_re100_nx128 (docs/m29800/report.md sec5; cluster job cj7173; auditor smoke test nx=32/300 steps RC=0)",
+  "impl_files": [
+   "src/tensorlbm/lid_driven_cavity.py:853 (compare_ghia; also centreline_coordinates:501, run_lid_driven_cavity:1064); committed in TensorLBM main (PR#3252 merged)"
+  ],
+  "run_artifacts": [
+   "/root/tp-agent/work/m29800/artifacts/cavity_re100_nx128/lid_driven_cavity/cavity_re100_nx128/run_metadata.json",
+   "/root/tp-agent/work/m29800/artifacts/cavity_re100_nx128/lid_driven_cavity/cavity_re100_nx128/ghia_comparison.csv",
+   "/root/tp-agent/work/m29800/artifacts/cavity_re100_nx128/lid_driven_cavity/cavity_re100_nx128/reference_block.npz",
+   "/root/tp-agent/work/m29800/artifacts/cavity_re100_nx32/lid_driven_cavity/cavity_re100_nx32/run_metadata.json"
+  ],
+  "external_anchor": [
+   "benchmarks/anchors/data/ghia1982_re100_tableI.csv:1 (Ghia, Ghia & Shin 1982 JCP 48:387-411 Table I/II; machine transcription sha256-verified, provenance benchmarks/anchors/ghia1982_provenance.json)"
+  ],
+  "level_rationale": "L4 substance met for the single-party benchmark validation: complete case (nx=128 Re=100 10000 steps real run) + error analysis (RMSE vs Ghia, nx32->nx128 convergence, metric-convention sensitivity, honest FAIL) + reproducibility (repro_cmd works, code+reference committed, artifacts verified). Gaps are registration/durability, not substance.",
+  "integration_callers": [
+   "run_lid_driven_cavity",
+   "app/backend/routers/solver.py:257-276 (platform POST /lid-driven-cavity endpoint)",
+   "benchmarks/bench_accuracy.py:100-139 (benchmark suite)"
+  ]
+ }
+}
