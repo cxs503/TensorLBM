@@ -1,0 +1,44 @@
+{
+  "scope": "Historical m30022 frozen-field shape-derivative comparison against unrolled AD and FD. The archived scoped verdict and partial paper results have separate scopes, with R2 incomplete and current scientific acceptance unevaluated.",
+  "criteria": {
+    "protocol": "docs/m30022/case.json",
+    "signed_cosine_gate": 0.99,
+    "ad_fd_relative_error_max": 0.05
+  },
+  "source": [
+    "benchmarks/adjoint_verdict_diff_lbm.py",
+    "benchmarks/adjoint_verdict_merge.py",
+    "benchmarks/adjoint_verdict_report.py",
+    "docs/m30022/run.py"
+  ],
+  "config": [
+    "docs/m30022/case.json"
+  ],
+  "documentation": [
+    "benchmarks/cross_validation/adjoint_verdict_diff_lbm/README.md",
+    "docs/m30022/report.md",
+    "docs/m30022/DEFECT_paper_grid_heap_corruption.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/m30022/results.json",
+    "docs/m30022/results_driver.json",
+    "docs/m30022/results_paper.json",
+    "docs/m30022/results_quick.json"
+  ],
+  "evidence": [
+    "docs/m30022/evidence.json",
+    "docs/m30022/figures/adjoint_verdict_diff_lbm_convergence.png",
+    "docs/m30022/figures/adjoint_verdict_diff_lbm_cos.png",
+    "docs/m30022/figures/adjoint_verdict_diff_lbm_field_Q_yc050.png",
+    "docs/m30022/figures/adjoint_verdict_diff_lbm_field_Q_yc055.png",
+    "docs/m30022/figures/adjoint_verdict_diff_lbm_field_R1_yc050.png",
+    "docs/m30022/figures/adjoint_verdict_diff_lbm_field_R1_yc055.png",
+    "docs/m30022/figures/adjoint_verdict_diff_lbm_trajectory.png",
+    "docs/m30022/make_report.py",
+    "docs/m30022/merge_and_report.py",
+    "docs/m30022/post_report.py",
+    "docs/m30022/verdict.json",
+    "docs/architecture/migrations/m30022-adjoint-evidence-2026-12-04.json"
+  ]
+}
