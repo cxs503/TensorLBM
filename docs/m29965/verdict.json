@@ -1,0 +1,18 @@
+{
+  "repo": "TensorLBM",
+  "scope": "m29883 CASE-MCMP-LAPLACE",
+  "mission_id": 29965,
+  "level": 4,
+  "evidence": {
+    "impl_files": ["src/tensorlbm/mcmp_verification.py:1-100", "src/tensorlbm/multiphase.py:collide_sc_two_component"],
+    "entry": "tensorlbm.mcmp_verification.measure_laplace",
+    "run_artifacts": ["artifacts/m29883/mcmp_verify_bench/results.json", "artifacts/m29883/mcmp_verify_bench/report.md"],
+    "tests": ["tests/benchmarks/test_mcmp_verify_bench.py"],
+    "integration_callers": ["scripts/gen_mcmp_verify_artifacts.py"],
+    "benchmark": "No tensor_benchmark_cases entry yet; self-verified against analytic tanh/circle fits",
+    "repro_cmd": "python3 scripts/gen_mcmp_verify_artifacts.py",
+    "external_anchor": "CASE-MCMP-LAPLACE"
+  },
+  "verdict_by": "board-audit",
+  "gate_state": "confirmed"
+}
