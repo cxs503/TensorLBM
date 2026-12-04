@@ -12,7 +12,7 @@ independent reference at all; this round closes that gap.
 
 Usage
 -----
-    PYTHONPATH=src python xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/run_xval.py
+    PYTHONPATH=src python development/verification/pointwise_reference_regression/d3q27/run_xval.py
     PYTHONPATH=src python .../run_xval.py --quick          # smoke test, no physics
 """
 
@@ -29,8 +29,8 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-XV = HERE.parent
-REPO = XV.parents[1]
+REPO = HERE.parents[3]
+XV = REPO / "xval" / "XVAL-LBM-POINTWISE-REFERENCE-REGRESSION"
 for _p in (str(REPO / "src"), str(XV), str(HERE)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
