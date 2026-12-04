@@ -1,4 +1,4 @@
-"""Exercise CI scope selection and diagnostic pipelines without running solvers."""
+"""Exercise CI scope selection and diagnostic pipelines with real pytest."""
 
 from __future__ import annotations
 
@@ -51,16 +51,20 @@ def test_ci_pytest_pipeline_preserves_failure_and_log(job, tmp_path):
     assert "-o timeout_func_only=false" in step["run"]
     script = step["run"].replace("${{ steps.scope.outputs.args }}", "--timeout=600")
     (tmp_path / "artifacts" / "ci").mkdir(parents=True)
-    # Exercise the actual workflow pipeline with a known failing pytest stand-in.
-    script = 'pytest() { echo "diagnostic before failure"; return 7; };\n' + script
+    tests = tmp_path if job == "test" else tmp_path / "app" / "tests"
+    tests.mkdir(parents=True, exist_ok=True)
+    (tests / "test_pipeline_contract.py").write_text(
+        'def test_reports_failure():\n    assert False, "pipeline contract failure"\n'
+    )
     result = subprocess.run(
         ["bash", "-e", "-o", "pipefail", "-c", script],
         cwd=tmp_path,
         capture_output=True,
         text=True,
     )
-    assert result.returncode == 7
-    assert "diagnostic before failure" in (tmp_path / "artifacts/ci/pytest.log").read_text()
+    assert result.returncode == pytest.ExitCode.TESTS_FAILED, result.stdout + result.stderr
+    assert "pipeline contract failure" in (tmp_path / "artifacts/ci/pytest.log").read_text()
+    assert (tmp_path / "artifacts/ci/junit.xml").is_file()
     upload = next(s for s in steps if s.get("with", {}).get("path") == "artifacts/ci/")
     assert upload["if"] == "always()"
     inventory = next(s for s in steps if s.get("name") == "Record test environment")
