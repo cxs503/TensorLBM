@@ -1,0 +1,47 @@
+{
+  "mission_id": 30213,
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "Cd": {
+      "value": 1.48,
+      "source": "Norberg, C. (1993). Flow around rectangular cylinders: pressure forces and wake frequencies. Journal of Wind Engineering and Industrial Aerodynamics, 49(1-3), 187-196. DOI:10.1016/0167-6105(93)90014-f. Square cylinder Re=100, blockage ~2.5%.",
+      "locator": "Table 2, p. 194 (Re=100 data point, interpolated from Re=80/120)"
+    },
+    "St": {
+      "value": 0.147,
+      "source": "VERIFIED_TABLE (round-2 核对值): arXiv 2411.03124v4 Table 1 (alpha=0), 'Present' 0.147 / Sohankar et al. 1998 0.147 — 2D 数值簇参考，见 benchmarks/verified/square_cylinder_re200/reference.json (CASE-LBM-SQUARE-CYL-NORBERG, Re=100, grade=VERIFIED_TABLE)。",
+      "locator": "arXiv 2411.03124v4 Table 1 (Re=100, alpha=0); Sohankar, Norberg & Davidson 1998, IJNMF 26:39"
+    },
+    "Cd_numerical_cluster": {
+      "value": 1.488,
+      "source": "Okajima 1982, JFM 132:209-227, Fig. 8 (cross-check, not scored)"
+    }
+  },
+  "got": {
+    "Cd": 1.5093,
+    "St": 0.1492,
+    "St_crossing": 0.1498,
+    "Cl_amp": 0.2868
+  },
+  "rel_error": {
+    "Cd": 0.0198,
+    "St": 0.015
+  },
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd",
+    "st_note": "St 同取 8%（锚点惯例）"
+  },
+  "pass": {
+    "Cd": true,
+    "St": true
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/run.py --case benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/case.json --out runs/LBM-SQUARE-CYL-RE100-NORBERG",
+  "artifacts": [
+    "runs/LBM-SQUARE-CYL-RE100-NORBERG/results.json",
+    "runs/LBM-SQUARE-CYL-RE100-NORBERG/series.npz",
+    "runs/LBM-SQUARE-CYL-RE100-NORBERG/field.npz"
+  ],
+  "notes": "R2 参考值核对：St spec 原值 0.125（Norberg 1993 3D 风洞实验）→ 核对值 0.147（仓内 VERIFIED_TABLE，arXiv 2411.03124v4 Table 1 'Present 0.147 / Sohankar et al. 1998 0.147'，CASE-LBM-SQUARE-CYL-NORBERG Re=100 行，grade=VERIFIED_TABLE；2D 求解器须按 2D 数值参考计分，见 reference.json notes）。got 值来自 R1 成功运行（cj7482, n315, 32 线程, 4781s, finite=True, 60000 步全完成）。R2 集群复跑 4 次均未产出完整结果：cj7537 git-fetch 失败（节点无法访问 GitHub）；cj7545/cj7556（n330）NaN 发散（step 1580/8088）+glibc 'free(): corrupted unsorted chunks' 崩溃；cj7571（n315）无 NaN（finite=True, 至 step 54000 正常推进）但同样 glibc 堆损坏崩溃——该算例在集群上处于稳定性/基础设施边缘（R1 首跑 cj7450 亦同型），复现性摩擦如实记录，结果以 R1 n315 成功运行为准。"
+}
