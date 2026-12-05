@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [backward-facing step Re=100 ledger](migrations/backward-step-re100-renderers-2026-12-05.json)
+places both historical renderers under development and indexes the regenerated
+comparison figure from the existing pending case.
+
 The [P315W1-N04 MHD ledger](migrations/mhd-p315w1-n04-placement-2026-12-02.json)
 places the launch and plot scripts with the benchmark, records reduced CPU
 path compatibility, and preserves the published report and its historical scope.

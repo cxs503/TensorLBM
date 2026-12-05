@@ -5,22 +5,21 @@ Generates publication-quality figures for the backward-facing step
 grid convergence study at Re=100.
 
 Usage:
-    PYTHONPATH=src python3 scripts/backstep_grid_convergence.py
+    python3 development/verification/backward_step_re100/backstep_grid_convergence.py
 """
 from __future__ import annotations
 
-import json
-import math
 import sys
 from pathlib import Path
 
 import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 
-REPO = Path(__file__).resolve().parents[1]
-FIG_DIR = REPO / "figures" / "CASE_BACKSTEP_FVM_RE100"
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+REPO = Path(__file__).resolve().parents[3]
+FIG_DIR = REPO / "outputs/backward_step_re100/CASE_BACKSTEP_FVM_RE100"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 # Reference values
@@ -170,7 +169,7 @@ def plot_summary_dashboard():
     methods = ["Shear\n(L3p)", "Streamfunction\n(L3p)", "Richardson\nExt."]
     values = [2.597, 2.753, 2.845]
     colors = ["blue", "red", "purple"]
-    bars = ax.bar(methods, values, color=colors, alpha=0.7)
+    ax.bar(methods, values, color=colors, alpha=0.7)
     ax.axhline(y=ARMALY_X1, color="green", linestyle="--", label="Armaly (3.05)")
     ax.axhline(y=ERTURK_X1, color="orange", linestyle="--", label="Erturk (2.878)")
     ax.set_ylabel("X1/s")

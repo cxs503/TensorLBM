@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "base_main": "9d776fd28102cfdf0462601498c71c8806f7351d",
+  "base_main_tree": "b9113f356878370d25777cf7018f65a2d60d4a9b",
+  "source_missions": [
+    22680,
+    29232
+  ],
+  "source_branch_heads_inspected": {
+    "agent/m22680": "93d54d8535818e2c343402c0972540cfb1b096d5",
+    "agent/m29232": "76aaccccf5c2c4bcf7d1c4ab03c5a19bf75deebf"
+  },
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_before": 472,
+  "scripts_tracked_after": 470,
+  "registered_case_id": "benchmarks/pending/backward_step",
+  "entries": [
+    {
+      "old_path": "scripts/backstep_grid_convergence.py",
+      "new_path": "development/verification/backward_step_re100/backstep_grid_convergence.py",
+      "git_mode": "100644",
+      "original_git_blob": "fc41bc0c7fb6f054491bd43c988d177364286cd8",
+      "original_size_bytes": 8733,
+      "original_sha256": "49b9bb9ea8c3ccd074c070d7e139706c4adca9321c3e163d8c30718ade1370df",
+      "candidate_sha256": "76a56d114804aec3f0350efd26de63d7614233bdc5cda1edcd455bafeba75c7c",
+      "byte_identical": false
+    },
+    {
+      "old_path": "scripts/m29232_audit_figure.py",
+      "new_path": "development/verification/backward_step_re100/m29232_audit_figure.py",
+      "git_mode": "100644",
+      "original_git_blob": "5220be29ff099f37ad33395778a204ca90ce71d5",
+      "original_size_bytes": 2166,
+      "original_sha256": "f4cba460ed79e86bf231426dd871e5b64fa4ee83efe5d3dc28a6f4a02ba4aa34",
+      "candidate_sha256": "d3cb283b07105ac1bad7076a352bef2b6a38e59849655b7e0e74161ae3db6e9e",
+      "byte_identical": false
+    },
+    {
+      "old_path": "docs/CASE_BACKSTEP_FVM_RE100_SUMMARY.md",
+      "new_path": "docs/CASE_BACKSTEP_FVM_RE100_SUMMARY.md",
+      "git_mode": "100644",
+      "original_git_blob": "af851065e59f9b35ac706a0a39d51f0c204c50cd",
+      "original_size_bytes": 1674,
+      "original_sha256": "0bd14e7e3c16b8a0b4945e06418a9847bd8b80944a95d78411a09a022a8213ca",
+      "candidate_sha256": "90d84293cbdf3380b9ce5f73f62c4fd28ca94719c5e6536c622d80f8b2f0466f",
+      "byte_identical": false
+    },
+    {
+      "old_path": "docs/m29232/AUDIT_M22680_BACKSTEP_RE100.md",
+      "new_path": "docs/m29232/AUDIT_M22680_BACKSTEP_RE100.md",
+      "git_mode": "100644",
+      "original_git_blob": "671727383453cf88d97dbcee9a34d564c9965eba",
+      "original_size_bytes": 9685,
+      "original_sha256": "fd7490ab9ae21e32ca0f79794d2ffdcd5b2e2904d76e83996ccf267f0f5f7fee",
+      "candidate_sha256": "fa54c907fce398b567be58bc1ba9384c30b542854ed1b310774b4595e6f6732d",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/pending/backward_step/README.md",
+      "new_path": "benchmarks/pending/backward_step/README.md",
+      "git_mode": "100644",
+      "original_git_blob": "b56d60d4b46a590c05bb2b66ec7f0ed181710310",
+      "original_size_bytes": 13491,
+      "original_sha256": "4a81f00bb58b8c8482ca00fc6665544b78b9926c2210aaeccabf71f626ba406c",
+      "candidate_sha256": "01996ea019378d2e5a88e4fdbfa938fdeca34a5a764f5229ba2aaab1b3f34ce9",
+      "byte_identical": false
+    },
+    {
+      "old_path": "docs/architecture/target_repository_layout.md",
+      "new_path": "docs/architecture/target_repository_layout.md",
+      "git_mode": "100644",
+      "original_git_blob": "1bf5505478e7551876b48988f4da4ce371d637a1",
+      "original_size_bytes": 43682,
+      "original_sha256": "a762f2933de02c47c25bd0b6fc5497e781f8c44e1c37a554c31620814c622d36",
+      "candidate_sha256": "1fdf9d82ed1a86e2958bd46caac66777345cacc4f4b5339cd7adb87bbbd90e6d",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/pending/backward_step/result.json",
+      "new_path": "benchmarks/pending/backward_step/result.json",
+      "git_mode": "100644",
+      "original_git_blob": "0655f6ffa856553d0a9af2ff88dc1f0657096d4c",
+      "original_size_bytes": 8632,
+      "original_sha256": "4e78863e7340439a7697956411b198a7bd8248285a543195b1d7443a885472be",
+      "candidate_sha256": "4e78863e7340439a7697956411b198a7bd8248285a543195b1d7443a885472be",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/case_pool/backward_step_armaly/refs.json",
+      "new_path": "benchmarks/case_pool/backward_step_armaly/refs.json",
+      "git_mode": "100644",
+      "original_git_blob": "61eae606d3dbb9032c3462e265325dc96a00514d",
+      "original_size_bytes": 4176,
+      "original_sha256": "5b782c3f89c4a41f8aaf46ff8cd8f73844f3518bf558e2e829f3bad5af1c418b",
+      "candidate_sha256": "5b782c3f89c4a41f8aaf46ff8cd8f73844f3518bf558e2e829f3bad5af1c418b",
+      "byte_identical": true
+    }
+  ],
+  "compatibility": {
+    "published_report_paths": [
+      "docs/CASE_BACKSTEP_FVM_RE100_SUMMARY.md",
+      "docs/m29232/AUDIT_M22680_BACKSTEP_RE100.md"
+    ],
+    "immutable_old_script_urls": [
+      "https://github.com/cxs503/TensorLBM/blob/9d776fd28102cfdf0462601498c71c8806f7351d/scripts/backstep_grid_convergence.py",
+      "https://github.com/cxs503/TensorLBM/blob/9d776fd28102cfdf0462601498c71c8806f7351d/scripts/m29232_audit_figure.py"
+    ],
+    "runtime_dependencies": {
+      "python": "3.12.16",
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5"
+    },
+    "callers": "The root-script references in the repository were the two historical reports and the old grid renderer usage. The script and output paths have been updated there.",
+    "output_contract": "Both relocated report helpers write to git-ignored outputs/backward_step_re100/. The tracked derived figure is a separate copy linked from the unchanged case ID."
+  },
+  "offline_rendering": {
+    "baseline_commands": [
+      "python3 scripts/backstep_grid_convergence.py",
+      "python3 scripts/m29232_audit_figure.py"
+    ],
+    "candidate_commands": [
+      "python3 development/verification/backward_step_re100/backstep_grid_convergence.py",
+      "python3 development/verification/backward_step_re100/m29232_audit_figure.py"
+    ],
+    "output_figures": [
+      {
+        "baseline_local_output": "figures/m29232/audit_benchmark_vs_got.png",
+        "candidate_local_output": "outputs/backward_step_re100/m29232/audit_benchmark_vs_got.png",
+        "sha256": "3252732f95976c24c7ba61e24099b99815b49c4b350e3e44bc3ad20397ce2474",
+        "size_bytes": 83408,
+        "same_environment_byte_identical": true,
+        "published_regenerated_path": "benchmarks/pending/backward_step/evidence/m29232/audit_benchmark_vs_got.png"
+      },
+      {
+        "baseline_local_output": "figures/CASE_BACKSTEP_FVM_RE100/grid_convergence.png",
+        "candidate_local_output": "outputs/backward_step_re100/CASE_BACKSTEP_FVM_RE100/grid_convergence.png",
+        "sha256": "fa58ed9951683eebb4537a8549077f3b1adaece3d8dd809e79f448a274779cce",
+        "size_bytes": 71846,
+        "same_environment_byte_identical": true,
+        "published_regenerated_path": null
+      },
+      {
+        "baseline_local_output": "figures/CASE_BACKSTEP_FVM_RE100/error_comparison.png",
+        "candidate_local_output": "outputs/backward_step_re100/CASE_BACKSTEP_FVM_RE100/error_comparison.png",
+        "sha256": "b157cc47249574d24fd6e9b8f5940c5780c1312129c85315f5033f129cdc3c8a",
+        "size_bytes": 61642,
+        "same_environment_byte_identical": true,
+        "published_regenerated_path": null
+      },
+      {
+        "baseline_local_output": "figures/CASE_BACKSTEP_FVM_RE100/summary_dashboard.png",
+        "candidate_local_output": "outputs/backward_step_re100/CASE_BACKSTEP_FVM_RE100/summary_dashboard.png",
+        "sha256": "106dea623c40c7188143445efa6b8130a96c9343d419c1dd7e0d4131c778f91b",
+        "size_bytes": 148493,
+        "same_environment_byte_identical": true,
+        "published_regenerated_path": null
+      }
+    ],
+    "original_figure_status": "The original mission figures were not tracked in main or the inspected mission branch heads. The comparison only establishes byte parity between local rerenders.",
+    "history_discrepancy": "The m22680 script computes 2.7997 from its embedded inputs while the separate dashboard displays its preexisting hard-coded 2.845. Both are preserved as historical material."
+  },
+  "remaining_roots": {
+    "scripts": "Additional maintained, historical and published command consumers remain.",
+    "xval": "Published commands and reports plus incomplete original campaign evidence remain.",
+    "models": "The published checkpoint still requires an equivalent download and original-data inference before retirement."
+  },
+  "scientific_acceptance": "not_evaluated; report renderers only, no solver executed"
+}

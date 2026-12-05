@@ -8,15 +8,15 @@ with the registered 10%/5% tolerance bands.
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 
-REPO = Path(__file__).resolve().parents[1]
-FIG = REPO / "figures" / "m29232"
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+REPO = Path(__file__).resolve().parents[3]
+FIG = REPO / "outputs/backward_step_re100/m29232"
 FIG.mkdir(parents=True, exist_ok=True)
 
 res = json.loads((REPO / "benchmarks/pending/backward_step/result.json").read_text())
