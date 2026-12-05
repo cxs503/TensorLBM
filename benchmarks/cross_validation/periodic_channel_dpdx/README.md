@@ -17,3 +17,6 @@ use a disposable checkout to avoid overwriting frozen evidence. Full scientific
 campaigns were deferred in this relocation.
 
 [Migration record](../../../docs/architecture/migrations/periodic-poiseuille-2026-11-26.json).
+
+The [independent Round 5 audit](../../../development/audit/m29213/README.md)
+indexes the frozen delivery, published verdict and relocated audit tools.

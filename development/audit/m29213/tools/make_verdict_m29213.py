@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 import pathlib
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[4]
 OUT = ROOT / "docs/m29213"
 EVID = OUT / "repro_evidence_m21756.json"
 

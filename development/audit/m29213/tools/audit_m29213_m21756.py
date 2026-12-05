@@ -47,7 +47,7 @@ from scipy.interpolate import CubicSpline
 from scipy.linalg import solve_banded
 from scipy.special import roots_legendre
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[4]
 SNAP = ROOT / "development/audit/m29213/evidence_snapshot"
 
 TAU = 0.5375
