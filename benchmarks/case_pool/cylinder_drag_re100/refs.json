@@ -37,6 +37,6 @@
   "tolerance_pct": 5.0,
   "entry": "benchmarks/case_pool/cylinder_drag_re100/run_case.py",
   "library": "src/tensorlbm/validation/cylinder_dfg.py",
-  "repro_cmd": "PYTHONPATH=src python benchmarks/case_pool/cylinder_drag_re100/run_case.py --grids 20 28 40 --steps 14000 20000 27200 --out runs/cylinder_drag_re100",
-  "quick_cmd": "PYTHONPATH=src python benchmarks/case_pool/cylinder_drag_re100/run_case.py --grids 10 --steps 600 --out /tmp/cylinder_drag_re100_quick"
+  "repro_cmd": "PYTHONPATH=src python benchmarks/case_pool/cylinder_drag_re100/run_case.py --grids 20 28 40 --steps 14000 20000 27300 --out runs/cylinder_drag_re100",
+  "quick_cmd": "PYTHONPATH=src python benchmarks/case_pool/cylinder_drag_re100/run_case.py --grids 10 --steps 4800 --avg-periods 6 --out /tmp/cylinder_drag_re100_quick"
 }

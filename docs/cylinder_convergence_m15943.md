@@ -147,7 +147,7 @@ PYTHONPATH=src python benchmarks/case_pool/cylinder_drag_re20/run_case.py \
 ### Re=100 repro_cmd
 ```bash
 PYTHONPATH=src python benchmarks/case_pool/cylinder_drag_re100/run_case.py \
-    --grids 20 28 40 --steps 14000 20000 27200 --out runs/cylinder_drag_re100
+    --grids 20 28 40 --steps 14000 20000 27300 --out runs/cylinder_drag_re100
 ```
 
 Both commands exit with code 0 when all grids pass the 5% tolerance gate.

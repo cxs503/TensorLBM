@@ -77,10 +77,6 @@
       "matches": 2,
       "matching_lines_sha256": "42effb676ffd68213b1ac4e69484b5c308368da4bfbfbc2003018bde65afdae4"
     },
-    "tests/test_adjoint_inversion.py": {
-      "matches": 2,
-      "matching_lines_sha256": "d6a212f80520ee7444f2a2972f13ad8e59a14c02277a1fc19437a07f93a04e10"
-    },
     "tests/test_lbm_collision_stability_envelope.py": {
       "matches": 1,
       "matching_lines_sha256": "36928c422e468e79e9a2699b76acff31d17fc7bfec7bdc0d0c1330fc35ab22b9"

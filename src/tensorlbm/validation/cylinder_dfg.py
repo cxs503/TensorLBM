@@ -130,6 +130,12 @@ def band_mid(band: tuple[float, float]) -> float:
     return 0.5 * (band[0] + band[1])
 
 
+def shedding_period_steps(diameter_cells: int, u_mean_lb: float) -> float:
+    """Shedding period in lattice steps at the benchmark Strouhal number."""
+    st = band_mid(REFERENCE_BANDS["2D-2"]["st"])
+    return diameter_cells / (st * u_mean_lb)
+
+
 def band_error(value: float, band: tuple[float, float]) -> dict:
     """Error bookkeeping against a reference band (no hidden convention)."""
     mid = band_mid(band)
@@ -200,8 +206,7 @@ class CaseConfig:
     @property
     def period_steps(self) -> float:
         """Shedding period in lattice steps at the benchmark Strouhal number."""
-        st = band_mid(REFERENCE_BANDS["2D-2"]["st"])
-        return self.D_cells / (st * self.u_mean_lb)
+        return shedding_period_steps(self.D_cells, self.u_mean_lb)
 
     @property
     def transient_steps(self) -> int:
