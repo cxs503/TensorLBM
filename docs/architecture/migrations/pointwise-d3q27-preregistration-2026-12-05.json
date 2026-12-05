@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "base_main": "9d776fd28102cfdf0462601498c71c8806f7351d",
+  "base_main_tree": "b9113f356878370d25777cf7018f65a2d60d4a9b",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "retired_subdirectory": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27",
+  "tracked_xval_paths": {
+    "original": 321,
+    "candidate": 315
+  },
+  "case_id": "xval:pointwise_reference_regression",
+  "compatibility": {
+    "published_report": "docs/REPORT_XVAL_LBM_POINTWISE_ROUND4_D3Q27.md",
+    "source_at_original_path": "https://github.com/cxs503/TensorLBM/tree/9d776fd28102cfdf0462601498c71c8806f7351d/xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27",
+    "runner": "development/verification/pointwise_reference_regression/d3q27/run_xval.py",
+    "reference_regression_gate": "tests/test_xval_pointwise_d3q27_refdata.py",
+    "shared_reference": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/lbmpy_pointwise_ref.py",
+    "solver_source": "src/tensorlbm",
+    "dependencies": [
+      "NumPy",
+      "PyTorch",
+      "SymPy",
+      "lbmpy (for reference calculation)"
+    ],
+    "output_location": "The runner writes beside its new location. Locally generated reference bundles can be copied into the new refdata/ directory after verifying their manifests.",
+    "retained_xval_work": "The D2Q9 and D3Q19 rounds, tolerance audit and shared reference module retain their current paths."
+  },
+  "scientific_acceptance": "not_evaluated",
+  "scientific_blocker": "The candidate tree has neither refdata/pointwise_d3q27_v1.npz nor refdata/pointwise_d3q27_v1.manifest.json. The historical report records a pending measurement.",
+  "entries": [
+    {
+      "old_path": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/arms27.py",
+      "new_path": "development/verification/pointwise_reference_regression/d3q27/arms27.py",
+      "git_mode": "100644",
+      "original_git_blob": "d9b601ff784086faa4298ccc3336f157a87657ca",
+      "original_sha256": "8491eab631b2a9b00d84fdd11cc0495bc0916e5303e5bd90f873bff3753c8deb",
+      "original_size_bytes": 4392,
+      "sha256": "fc64b481562f1df0a06d202de98ce59026ed7ceb6d9f674b51455287b62bdb6a",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/predeclared.json",
+      "new_path": "development/verification/pointwise_reference_regression/d3q27/predeclared.json",
+      "git_mode": "100644",
+      "original_git_blob": "d254abb8913390e3b907cada06731c0d01d56925",
+      "original_sha256": "5a64af28123a49e6cc94a32a0380c9cd8d93a5f886695ef435128e5d9b618b96",
+      "original_size_bytes": 5676,
+      "sha256": "5a64af28123a49e6cc94a32a0380c9cd8d93a5f886695ef435128e5d9b618b96",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/probe_feasibility.py",
+      "new_path": "development/verification/pointwise_reference_regression/d3q27/probe_feasibility.py",
+      "git_mode": "100644",
+      "original_git_blob": "1c5682b08e5fb3be5f1cf6fb24fa0ad7bd6d7b99",
+      "original_sha256": "aa1c123753872dd964151683ccaa27010d0757701294351ea3295bc2dc7874e4",
+      "original_size_bytes": 2720,
+      "sha256": "30f766fefdc898134b557349427c0ef2e137e0dc39492a9fc9d4eafc7857cfb4",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/ref27.py",
+      "new_path": "development/verification/pointwise_reference_regression/d3q27/ref27.py",
+      "git_mode": "100644",
+      "original_git_blob": "106e7201eb7ef40843c1d82d4ae8cb090daad795",
+      "original_sha256": "97976a9db011cfa8a3694998812a07c389e895c372bd5c902592c4cf6610a96a",
+      "original_size_bytes": 4644,
+      "sha256": "b2d412a59603c426bbe9c02863e4f31229837e921b9d0e306e89aa42efe75762",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/refcore27.py",
+      "new_path": "development/verification/pointwise_reference_regression/d3q27/refcore27.py",
+      "git_mode": "100644",
+      "original_git_blob": "9ad474ee4c4eb66dcb6a89923c67a8954a1b1a08",
+      "original_sha256": "4c1590ad4a122086c651bc06ff7bf8cbc1739eb5e4cbf297edad76b4fd05ebfe",
+      "original_size_bytes": 6635,
+      "sha256": "007671e9a7a793789c27e0c5c07d8f0acb60d223f556b4273c33ff04f523644c",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/run_xval.py",
+      "new_path": "development/verification/pointwise_reference_regression/d3q27/run_xval.py",
+      "git_mode": "100644",
+      "original_git_blob": "e19c2f67a9647cac6744898102aa7b4aae18bf0b",
+      "original_sha256": "5f654dd7022cd1b9b9fdda61663b029ad855aff8e401de078f9dc29508ffa95b",
+      "original_size_bytes": 20230,
+      "sha256": "1668b513f06146dd6a368ec6ee66f2c0d86c6884c7d525555cb9333a96e30fce",
+      "byte_identical": false
+    }
+  ]
+}

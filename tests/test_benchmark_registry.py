@@ -1179,9 +1179,31 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 / "docs/architecture/migrations/poiseuille-force-anchor-placement-2026-12-02.json"
             ).read_text()
         )
-        relocated = {entry["old_path"]: entry for entry in placement["entries"]}
-        (forcing_variant,) = by_id["xval:single_component_poiseuille_force_anchor"]["variants"]
-        registered_forcing = {path for field in fields for path in forcing_variant.get(field, [])}
+        d3q27_receipt = (
+            "docs/architecture/migrations/pointwise-d3q27-preregistration-2026-12-05.json"
+        )
+        d3q27_placement = json.loads((ROOT / d3q27_receipt).read_text())
+        (pointwise_variant,) = pointwise["variants"]
+        self.assertIn(d3q27_receipt, pointwise_variant["evidence"])
+        self.assertEqual(d3q27_placement["scientific_acceptance"], "not_evaluated")
+        self.assertEqual(
+            subprocess.check_output(
+                ["git", "ls-files", "--", d3q27_placement["retired_subdirectory"]],
+                cwd=ROOT,
+            ),
+            b"",
+        )
+        relocated = {}
+        for receipt, owner in (
+            (placement, by_id["xval:single_component_poiseuille_force_anchor"]),
+            (d3q27_placement, pointwise),
+        ):
+            (variant,) = owner["variants"]
+            registered = {path for field in fields for path in variant.get(field, [])}
+            for entry in receipt["entries"]:
+                self.assertIn(entry["new_path"], registered)
+                self.assertNotIn(entry["old_path"], registered)
+                relocated[entry["old_path"]] = entry
         replacements = {
             row["active_path"]: row
             for row in self.xval_revision_receipt()["archive_entries"]
@@ -1197,7 +1219,6 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 self.assertEqual(entry["original_git_blob"], asset["original_git_blob"])
                 path = entry["new_path"]
                 expected = entry["sha256"]
-                self.assertIn(path, registered_forcing)
             else:
                 path = self.frozen_xval_path(
                     asset, by_id["xval:wall_order_parameter_wetting"], replacements

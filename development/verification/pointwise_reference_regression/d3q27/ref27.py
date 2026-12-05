@@ -18,8 +18,8 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-XV = HERE.parent
-REPO = XV.parents[1]
+REPO = HERE.parents[3]
+XV = REPO / "xval" / "XVAL-LBM-POINTWISE-REFERENCE-REGRESSION"
 for _p in (str(REPO / "src"), str(XV), str(HERE)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
