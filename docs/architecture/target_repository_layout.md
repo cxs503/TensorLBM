@@ -107,6 +107,10 @@ moves the registered case into `benchmarks/cross_validation/` with the same
 `xval:ludwig_fe_stress` case ID. Use that directory for registered
 cross-validations and keep historical supporting material in development.
 
+The [mass analogue inventory ledger](migrations/mass-analogue-xval-archive-2026-12-05.json)
+archives the three-round working bundle under development and retains the
+three published reports at their existing URLs.
+
 The [geometry verification ledger](migrations/geometry-xval-2026-11-26.json)
 records the archived [fill-gradient normal](../../development/verification/fill_gradient_normal/README.md)
 and [EDT geometry tagging](../../development/verification/edt_two_segment_geometry_tag_compression/README.md) studies.
