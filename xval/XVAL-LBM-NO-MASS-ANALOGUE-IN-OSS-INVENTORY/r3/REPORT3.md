@@ -1,5 +1,7 @@
 # XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY — round 3: the unsteady-Stokes reference of round 2 was wrong by √2
 
+> Repository layout update: the [case index](../../../benchmarks/cross_validation/mass_analogue_inventory_rounds/README.md) has the archived inputs, runner paths and replay instructions. The commands and verdicts below record the original report.
+
 *Repo: TensorLBM · anchor `XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY` · mission m23214 · parent: `r2/REPORT2.md` (mission m22617-era closure, claim "C_I within 6.0–14.6 %, PASS at the 15 % gate, quadrature WITHHELD at 29–38 % low")*
 
 ## ⓪ What changed and why it matters

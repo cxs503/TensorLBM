@@ -1,5 +1,7 @@
 # XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY — verification-debt closure (re-run, protocol audit, verdict)
 
+> Repository layout update: the [case index](../../benchmarks/cross_validation/mass_analogue_inventory_rounds/README.md) has the archived inputs, runner paths and replay instructions. The commands and verdicts below record the original report.
+
 *Repo: TensorLBM · anchor: `XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY` · prior closure: mission m21062 (merge #2429) · this pass: re-execution + adversarial review of that closure*
 
 ## 0. Why this document exists

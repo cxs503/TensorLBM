@@ -869,6 +869,15 @@ class BenchmarkRegistryTests(unittest.TestCase):
         )
 
     def test_remaining_xval_rounds_preserve_protocols_and_shared_bundle(self):
+        mass_handoff = json.loads(
+            (
+                ROOT / "docs/architecture/migrations/mass-analogue-xval-archive-2026-12-05.json"
+            ).read_text()
+        )
+        self.assertEqual(mass_handoff["scientific_acceptance"], "not_evaluated")
+        mass_paths = {entry["old_path"]: entry for entry in mass_handoff["entries"]}
+        self.assertEqual(len(mass_paths), 41)
+        self.assertEqual(sum(entry["byte_identical"] for entry in mass_paths.values()), 38)
         records = {row["id"]: row for row in self.registry("--json")}
         ledger = json.loads(
             (
@@ -918,6 +927,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 for path in group["legacy_files"]
             ]
             self.assertEqual(len(paths), group["legacy_count"])
+            paths = [mass_paths[path]["new_path"] if path in mass_paths else path for path in paths]
             self.assertTrue(set(paths) <= registered)
             for path in paths:
                 owners = {
@@ -970,6 +980,12 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 original, records["xval:nebb_steady_followup_rounds"], replacements
             )
             expected_sha = original["original_sha256"]
+            if path in mass_paths:
+                entry = mass_paths.pop(path)
+                self.assertEqual(entry["original_sha256"], expected_sha)
+                self.assertEqual(entry["original_git_blob"], original["original_git_blob"])
+                path = entry["new_path"]
+                expected_sha = entry["candidate_sha256"]
             if path in moved:
                 entry = moved[path]
                 self.assertEqual(entry["original_sha256"], expected_sha)
@@ -1009,6 +1025,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
             else:
                 raw = (ROOT / path).read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(), expected_sha, path)
+        self.assertFalse(mass_paths)
         self.assertFalse(graph_paths)
         self.assertFalse(mpi_round2_paths)
         self.assertFalse(mpi_round2_tools)
