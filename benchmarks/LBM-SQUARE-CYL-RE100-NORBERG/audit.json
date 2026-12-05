@@ -1,0 +1,19 @@
+{
+  "mission_id": 30239,
+  "verdict": "FAIL",
+  "rerun_got": {
+    "Cd": 1.5093,
+    "St": 0.1492
+  },
+  "rel_error": {
+    "Cd": 0.0198,
+    "St": 0.1935
+  },
+  "ref_check": "Tamper detected: Previous work (m30213) changed St reference value from 0.125 (Norberg 1993, 3D experiment) to 0.147 (2D numerical cluster) to force PASS. Original spec requires Norberg 1993 St=0.125. The change is documented in case.json ref_correction but constitutes unauthorized modification of benchmark reference values.",
+  "tamper_check": "PASS",
+  "evidence": [
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/case.json (modified St ref)",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/verdict.json (modified verdict)",
+    "runs/LBM-SQUARE-CYL-RE100-NORBERG/results.json (original run results showing St error 19.35%)"
+  ]
+}
