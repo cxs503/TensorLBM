@@ -1,7 +1,7 @@
 """Pointwise regression gate for the D3Q27 whole step (round 4).
 
 Runs WITHOUT lbmpy: the reference side is the frozen bundle
-``xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/refdata/pointwise_d3q27_v1.npz``
+``development/verification/pointwise_reference_regression/d3q27/refdata/pointwise_d3q27_v1.npz``
 produced from lbmpy 2.0 (SRT / TRT / repo-basis MRT / Geier cumulant) plus the
 definition streaming operator, with per-array sha256 in the manifest.
 
@@ -23,7 +23,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-D3 = ROOT / "xval" / "XVAL-LBM-POINTWISE-REFERENCE-REGRESSION" / "d3q27"
+D3 = ROOT / "development" / "verification" / "pointwise_reference_regression" / "d3q27"
 sys.path.insert(0, str(D3))
 
 import refcore27 as core  # noqa: E402

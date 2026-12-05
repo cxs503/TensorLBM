@@ -121,9 +121,11 @@ The [kernel and preprocessing ledger](migrations/kernel-preprocess-xval-2026-11-
 records the archived [warp-shift streaming](../../development/verification/warp_shift_streaming/README.md)
 and [voxel porosity](../../development/verification/voxel_porosity/README.md) studies.
 
-The [legacy XVAL evidence index ledger](migrations/legacy-xval-evidence-index-2026-11-28.json) records four newly discoverable historical cross-validation anchors and attaches the alpha-family follow-ups to the existing interpolated-bounce-back case. All original paths remain intact; missing original runs, pending measurements and existing regression failures remain blockers for directory retirement.
+The [legacy XVAL evidence index ledger](migrations/legacy-xval-evidence-index-2026-11-28.json) records four newly discoverable historical cross-validation anchors and attaches the alpha-family follow-ups to the existing interpolated-bounce-back case. All original paths were intact at indexing. Missing original runs, pending measurements and existing regression failures remain blockers for directory retirement.
 
 The [single-component Poiseuille placement ledger](migrations/poiseuille-force-anchor-placement-2026-12-02.json) moves the archived driver and results beside their case, keeps both published URLs, and records exact offline output parity.
+
+The [D3Q27 round-4 ledger](migrations/pointwise-d3q27-preregistration-2026-12-05.json) moves the complete preregistered harness into development and preserves the published report URL. The shared reference module and the earlier pointwise rounds still depend on `xval/`. The frozen D3Q27 reference bundle is missing from Git.
 
 The [EOS and FSI report ledger](migrations/eos-fsi-xval-reports-2026-11-23.json)
 places the archived Maxwell stability and vivsim fixed-point evidence in their

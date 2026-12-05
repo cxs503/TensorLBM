@@ -13,8 +13,8 @@ import numpy as np
 import torch
 
 HERE = Path(__file__).resolve().parent
-XV = HERE.parent
-REPO = XV.parents[1]
+REPO = HERE.parents[3]
+XV = REPO / "xval" / "XVAL-LBM-POINTWISE-REFERENCE-REGRESSION"
 for p in (str(REPO / "src"), str(XV), str(HERE)):
     if p not in sys.path:
         sys.path.insert(0, p)

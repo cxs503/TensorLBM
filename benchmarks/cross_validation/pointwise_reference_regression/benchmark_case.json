@@ -120,11 +120,11 @@
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/ref3d.py",
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/refcore3d.py",
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/run_xval.py",
-    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/arms27.py",
-    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/probe_feasibility.py",
-    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/ref27.py",
-    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/refcore27.py",
-    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/run_xval.py",
+    "development/verification/pointwise_reference_regression/d3q27/arms27.py",
+    "development/verification/pointwise_reference_regression/d3q27/probe_feasibility.py",
+    "development/verification/pointwise_reference_regression/d3q27/ref27.py",
+    "development/verification/pointwise_reference_regression/d3q27/refcore27.py",
+    "development/verification/pointwise_reference_regression/d3q27/run_xval.py",
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/lbmpy_pointwise_ref.py",
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/make_figures.py",
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/run_xval.py",
@@ -138,7 +138,7 @@
   ],
   "config": [
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/predeclared.json",
-    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q27/predeclared.json",
+    "development/verification/pointwise_reference_regression/d3q27/predeclared.json",
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/predeclared.json",
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/predeclared.json",
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/tolerance/tolerance_policy.json"
@@ -181,6 +181,7 @@
   ],
   "evidence": [
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/publish_report.py",
-    "docs/architecture/migrations/legacy-xval-evidence-index-2026-11-28.json"
+    "docs/architecture/migrations/legacy-xval-evidence-index-2026-11-28.json",
+    "docs/architecture/migrations/pointwise-d3q27-preregistration-2026-12-05.json"
   ]
 }
