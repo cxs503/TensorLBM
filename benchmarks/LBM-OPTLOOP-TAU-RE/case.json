@@ -22,13 +22,13 @@
   "seeds": [0, 1, 2],
   "entry": "benchmarks/LBM-OPTLOOP-TAU-RE/run.py",
   "impl_module": "src/tensorlbm/opt_loop_tau_recovery.py",
-  "repro_cmd": "PYTHONPATH=$PWD/src python3 benchmarks/LBM-OPTLOOP-TAU-RE/run.py --out benchmarks/LBM-OPTLOOP-TAU-RE/results.json",
-  "quick_cmd": "PYTHONPATH=$PWD/src python3 benchmarks/LBM-OPTLOOP-TAU-RE/run.py --quick --out /tmp/optloop_quick.json",
+  "repro_cmd": "PYTHONPATH=$PWD/src python3 benchmarks/LBM-OPTLOOP-TAU-RE/run.py --out outputs/opt_loop_tau_recovery/results.json",
+  "quick_cmd": "PYTHONPATH=$PWD/src python3 benchmarks/LBM-OPTLOOP-TAU-RE/run.py --quick --out outputs/opt_loop_tau_recovery/smoke/results.json",
   "artifacts": {
     "results": "benchmarks/LBM-OPTLOOP-TAU-RE/results.json",
     "verdict": "benchmarks/LBM-OPTLOOP-TAU-RE/verdict.json",
-    "canonical_run": "artifacts/opt_loop_tau_recovery.json",
-    "convergence_dir": "artifacts/convergence",
-    "figure": "figures/opt_loop_tau_recovery.png"
+    "canonical_run": "docs/m30021/artifacts/opt_loop_tau_recovery.json",
+    "convergence_dir": "docs/m30021/artifacts/convergence",
+    "figure": "docs/m30021/opt_loop_tau_recovery.png"
   }
 }

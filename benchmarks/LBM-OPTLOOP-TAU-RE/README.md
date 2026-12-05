@@ -25,12 +25,18 @@ ref 值：τ_true=0.55，ν_true=1/60，Re_true=48.0 (n=16) / 96.0 (n=32)。
 ```
 # 全量（18 次反演，≈20 min/核；HPC 走 cluster 分片）
 PYTHONPATH=$PWD/src python3 benchmarks/LBM-OPTLOOP-TAU-RE/run.py \
-    --out benchmarks/LBM-OPTLOOP-TAU-RE/results.json
+    --out outputs/opt_loop_tau_recovery/results.json
 # 冒烟（twin16 × seed0，≈40 s）
-PYTHONPATH=$PWD/src python3 benchmarks/LBM-OPTLOOP-TAU-RE/run.py --quick
+PYTHONPATH=$PWD/src python3 benchmarks/LBM-OPTLOOP-TAU-RE/run.py --quick \
+    --out outputs/opt_loop_tau_recovery/smoke/results.json
 ```
 
-退出码 0 ⇔ verdict PASS。工件：`results.json` / `verdict.json`（本目录）、
-`artifacts/opt_loop_tau_recovery.json`（canonical 收敛 JSON，schema
-`tensorlbm/opt-loop-tau-recovery/v1`）、`artifacts/convergence/*.json`
-（`tensorlbm/inverse/convergence/v1` 逐迭代记录）、`figures/opt_loop_tau_recovery.png`。
+退出码 0 表示本次运行范围通过。冒烟结果标记为 `scope: smoke`，
+`full_acceptance_pass` 为 `false`。全量验收要求 15 个受门组合各出现一次，
+且全部收敛、误差严格小于 3%。
+
+本目录的 [results.json](results.json) 和 [verdict.json](verdict.json) 是历史交付。
+[m30119 独立审计](../../docs/m30119/report.md) 核实其中有 12 个受门组合，
+缺少 `analytic32` 的三个种子。[原始收敛 JSON](../../docs/m30021/artifacts/opt_loop_tau_recovery.json)、
+[逐迭代记录](../../docs/m30021/artifacts/convergence/)和[收敛图](../../docs/m30021/opt_loop_tau_recovery.png)
+可从[案例登记](../cross_validation/opt_loop_tau_recovery/README.md)查找。
