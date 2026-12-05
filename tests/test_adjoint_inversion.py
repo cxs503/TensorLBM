@@ -4,9 +4,8 @@ Context: GAP-PP-3-adjoint-ootc's gradient gate was met, but its inversion
 driver (hand-tuned steepest descent) stalled at |d tau|/tau = 20 % and was
 recorded as UNFINISHED.  These tests pin the replacement driver:
 
-1. it is importable from the *installed* package (the kernels used to live
-   in a nested ``TensorLBM/src`` shadow tree that the installed package
-   could not reach);
+1. it is importable from the canonical source tree (the kernels previously
+   lived in a shadow checkout that the installed package could not reach);
 2. it recovers tau to well below the 3 % accuracy bar;
 3. it converges from several starting points, including from the
    non-convex (J concave) far field;
@@ -19,8 +18,8 @@ recorded as UNFINISHED.  These tests pin the replacement driver:
 
 from __future__ import annotations
 
-import os
 import tracemalloc
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -48,10 +47,9 @@ class TestImportability:
     """The kernels must ship in the installable tree."""
 
     def test_package_is_the_src_tree(self):
-        path = os.path.abspath(adj.__file__)
-        assert os.path.join("src", "tensorlbm", "adjoint_ootc") in path, path
-        # not the nested shadow copy
-        assert "/TensorLBM/src/" not in path, path
+        root = Path(__file__).resolve().parents[1]
+        expected = root / "src" / "tensorlbm" / "adjoint_ootc" / "__init__.py"
+        assert Path(adj.__file__).resolve() == expected
 
     def test_public_api(self):
         for name in (

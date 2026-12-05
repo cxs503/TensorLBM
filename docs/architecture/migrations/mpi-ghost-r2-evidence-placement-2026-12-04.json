@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "base_main": "bf2cae2534c3b0a0b92edc8c2b417cbfb59c5947",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "xval_tracked_before": 321,
+  "xval_tracked_after": 316,
+  "case_id": "xval:mpi_ghost_exchange_reference",
+  "entries": [
+    {
+      "old_path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/artifacts/local_arms.json",
+      "new_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/local_runs/local_arms.json",
+      "size_bytes": 9753,
+      "sha256": "5769a289d5f24da19d18c65b07b266928bd41ed0f05156baa880f0abc27ad6d0",
+      "git_blob": "0c445c0baec1065f13d999fee56d62e3303e916e"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/artifacts/local_ladder.json",
+      "new_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/local_runs/local_ladder.json",
+      "size_bytes": 5683,
+      "sha256": "1a9951fabf68487bbbd9811ed600f0e33e3a066d2c3bef64336b35ff38fa01c6",
+      "git_blob": "12bb84a427fe43089f45738dfd9420f502d8e8c6"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/figures.json",
+      "new_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/figures.json",
+      "size_bytes": 387399,
+      "sha256": "51a40f5e8de96826d5117eb3cc8abbbd7bdc92ba0adade45621fbbf93e65e6eb",
+      "git_blob": "a8c6fe87c971aa1821e8c32a0083e7ab4be6bc0a"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/report_payload.json",
+      "new_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/report_payload.json",
+      "size_bytes": 10563,
+      "sha256": "36ac2db1d3677687995585e4f24bc46675dd10b2e3290a1248e13cd832d2a708",
+      "git_blob": "d8304cfc1ea5799b6fc2fe8312b02ee40e2ec116"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/predeclared.json",
+      "new_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/predeclared.json",
+      "size_bytes": 8102,
+      "sha256": "3a27204b0bbb3693ea88e35266ad6eeaac46bbde15fa220c82c2b8590e9b4148",
+      "git_blob": "3e51f72004ed3754974f53acb760d6304124e566"
+    }
+  ],
+  "stable_reports": [
+    {
+      "path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/REPORT.md",
+      "size_bytes": 11496,
+      "sha256": "fefe2be30da4ce8a541bc9918fb534765d9234f403ab53b10e6653414fa7990d",
+      "git_blob": "52d966478d093d49484ae84811559f2801a5bf70"
+    },
+    {
+      "path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/DIFF_OSS_VS_TENSORLBM_R2.md",
+      "size_bytes": 6083,
+      "sha256": "3bd201aa8bc2c3cfcb84fc550d99ad4ca4bc9d5ef891d4a94662a598fd097035",
+      "git_blob": "ba90a24a2de76ab03c998f5035f045751471df0b"
+    }
+  ],
+  "compatibility": {
+    "entry_points": [
+      {
+        "path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py",
+        "original": {
+          "size_bytes": 14673,
+          "sha256": "5f655f90d7e14945b8712594d820036ac6f491f98c7d5370bcce6006051dc23c",
+          "git_blob": "a3f174892111ff3ac649a1070a56db3bfe798a0c"
+        },
+        "candidate": {
+          "size_bytes": 14759,
+          "sha256": "5b541646ab1b51877630c792b51f262838bc66763bba202ccaba15142c20757f",
+          "git_blob": "218c50c75e43bcd9d9423a5c131a5606a4131522"
+        },
+        "path_edits": [
+          {
+            "before": "PREDECLARED = json.loads((HERE / \"predeclared.json\").read_text())",
+            "after": "PREDECLARED = json.loads(\n    (ROOT / \"benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2\" / \"predeclared.json\").read_text()\n)"
+          }
+        ]
+      },
+      {
+        "path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/make_artifacts.py",
+        "original": {
+          "size_bytes": 25208,
+          "sha256": "8b7d67298796acccf367741672d9cbd9f1ae74d92424ae5d01629cc13298bcef",
+          "git_blob": "81485b60a8c717cb9077012c192b290cb34b4fca"
+        },
+        "candidate": {
+          "size_bytes": 25502,
+          "sha256": "acb10bfc6005cdf3814dcd78cb778e9281bbc96123791015be71691de22374d0",
+          "git_blob": "6b341f2f81ab43197f633e898ea66706192e1da8"
+        },
+        "path_edits": [
+          {
+            "before": "ART = HERE / \"artifacts\"",
+            "after": "ARCHIVED_RUNS = ROOT / \"benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2\" / \"local_runs\"\nART = HERE / \"artifacts\""
+          },
+          {
+            "before": "    ladder = _load(ART / \"local_ladder.json\")\n    arms = _load(ART / \"local_arms.json\")",
+            "after": "    ladder_path = ART / \"local_ladder.json\"\n    arms_path = ART / \"local_arms.json\"\n    ladder = _load(ladder_path if ladder_path.is_file() else ARCHIVED_RUNS / ladder_path.name)\n    arms = _load(arms_path if arms_path.is_file() else ARCHIVED_RUNS / arms_path.name)"
+          }
+        ]
+      }
+    ],
+    "dependencies": [
+      "PyTorch",
+      "Matplotlib for report rendering",
+      "src/tensorlbm/xval_mpi_ghost_fused",
+      "a native MPI environment for the full distributed matrix"
+    ],
+    "retained_root_reason": "Published reports and legacy CLI entry points remain at their stable paths. Native MPI replay was deferred to the scientific acceptance stage.",
+    "regenerated_inputs": "Report generation prefers fresh local JSON when present and otherwise reads the archived pair."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

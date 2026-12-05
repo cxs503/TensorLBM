@@ -2222,11 +2222,13 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
         run_verification,
         taylor_aris_ratio,
     )
-    from .les_graph_unroll import (
-        AnchorConfig,
+    from .les_graph_unroll.selection import (
         SelectionCase,
-        run_tgv_anchor,
         select_and_judge,
+    )
+    from .les_graph_unroll.tgv_anchor import (
+        AnchorConfig,
+        run_tgv_anchor,
     )
     from .thermal import (
         C_D2Q5,

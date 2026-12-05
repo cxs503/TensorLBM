@@ -1,18 +1,13 @@
 """Pytest configuration: environment-dependent collection.
 
-The CI ``test`` job installs only ``pip install -e ".[dev]"``: torch from
-PyPI plus the dev extras, with no GPU device.  fastapi and the rest of the
-platform-app stack stay out of that set, so modules that hard-require what
-is missing are skipped at collection time; the full suite runs wherever the
-dependencies exist (e.g. the 8x5090 dev server).
+The hosted CI ``test`` job installs CPU-index PyTorch and the dev and fused
+extras. Triton is present for import and dispatch coverage. CUDA execution
+still requires a GPU. The platform-app dependencies are installed and
+tested in a separate job.
 
-Two facts from the 2026-09-05 CI-coverage audit
-(``runs/ci_audit_20260905``): stock PyPI torch (>=2.14) depends on triton
-on Linux, so CI *does* have triton and the triton branch below is inert
-there — it only fires for CPU-index torch builds; and ``collect_ignore``
-entries are invisible in pytest output, which is how PR #272's catalog
-test went unrun for its whole life.  Ignored files are therefore reported
-via ``pytest_terminal_summary`` so the gap stays visible in every log.
+Local environments with missing dependencies may omit some files from
+collection. Pytest's ordinary skip count excludes those files. The terminal
+summary reports them explicitly so coverage gaps remain visible.
 """
 
 from __future__ import annotations

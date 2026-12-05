@@ -73,6 +73,7 @@ dev = [
     "mypy",
     "hypothesis",
     "scipy",
+    "trimesh",
     "h5py",
     "pyyaml",
     "build",
