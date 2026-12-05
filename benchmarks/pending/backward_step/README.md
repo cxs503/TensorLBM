@@ -4,6 +4,9 @@
 
 （Wave-2 W2-C 定源记录，PR #301 入库；本 README 为案例导引，完整判决见 `result.json` 与暂存 `NOTES.md` 预注册。）
 
+[m29232 独立审计](../../../docs/m29232/AUDIT_M22680_BACKSTEP_RE100.md)记录了另一轮交付的注册度量、
+[现有收敛记录的误差带图](evidence/m29232/audit_benchmark_vs_got.png)和未通过的稳态判据。
+
 ## 物理问题
 
 Armaly 1983（JFM 127:473）背向台阶装置：入口段高 h_i=0.52 cm、台阶高 s=0.49 cm、下游高 H=1.01 cm，ER=1.9423；Re = Ū·2h_i/ν = 100（Armaly 原文口径，ν 按离散入口 profile 平均定标到 Re=100.00 精确）。观测量为底壁再附着长度 X_r（主判据 = 流函数 ψ 基再附着，等价 Erturk X1 定义）。
