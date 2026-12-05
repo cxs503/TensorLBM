@@ -205,6 +205,8 @@ The [DFG and Cartesian MPI audit ledger](migrations/dfg-and-cartesian-mpi-audits
 
 The [m29206 Poiseuille audit ledger](migrations/phasefield-poiseuille-m29206-probes-2026-12-03.json) locates both independent Round 2 probes under development, links their retained cluster receipts from the benchmark, and records the missing original mission payload.
 
+The [m29213 independent audit migration](migrations/m29213-audit-tools-2026-12-04.json) places four periodic-channel audit tools under development. It records their original fingerprints, published evidence, and verified offline output parity.
+
 The [historical publication script handoff ledger](migrations/historical-publication-script-handoff-2026-11-28.json) archives one-off report helpers, preserves stable report URLs, and records local build compatibility and original input gaps without publishing externally.
 
 The [hotpatch records ledger](migrations/hotpatch-mission-records-2026-11-22.json)

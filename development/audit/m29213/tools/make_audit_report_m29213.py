@@ -16,7 +16,7 @@ import base64
 import json
 import pathlib
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[4]
 OUT_DIR = ROOT / "docs/m29213"
 EVID = OUT_DIR / "repro_evidence_m21756.json"
 FIG = OUT_DIR / "figures/fig_audit_m21756.png"

@@ -23,7 +23,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[4]
 SNAP = ROOT / "development/audit/m29213/evidence_snapshot"
 OUT_DIR = ROOT / "docs/m29213"
 FIG_DIR = OUT_DIR / "figures"

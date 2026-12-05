@@ -22,7 +22,9 @@
     "docs/reports/XVAL_LBM_PERIODIC_X_CONSTANT_DPDX.md",
     "docs/reports/XVAL_LBM_PERIODIC_X_CONSTANT_DPDX_R3.md",
     "docs/reports/XVAL_LBM_PERIODIC_X_CONSTANT_DPDX_R4.md",
-    "docs/reports/M23997_REOPEN_R3_DELIVERY_CONFIRM.md"
+    "docs/reports/M23997_REOPEN_R3_DELIVERY_CONFIRM.md",
+    "development/audit/m29213/README.md",
+    "docs/m29213/audit_m21756_xval_periodic_dpdx.md"
   ],
   "reference_files": [
     "docs/reports/XVAL_LBM_PERIODIC_X_CONSTANT_DPDX.md",
@@ -45,6 +47,18 @@
     "docs/reports/figures/xval_periodic_dpdx_r4_order.png",
     "docs/reports/figures/xval_periodic_dpdx_r4_profiles.png",
     "benchmarks/cross_validation/periodic_channel_dpdx/out/report_payload_r3.json",
-    "benchmarks/cross_validation/periodic_channel_dpdx/out/report_payload_r4.json"
+    "benchmarks/cross_validation/periodic_channel_dpdx/out/report_payload_r4.json",
+    "docs/m29213/_reference_check.json",
+    "docs/m29213/repro_evidence_m21756.json",
+    "docs/m29213/report_payload_m29213.json",
+    "docs/m29213/verdict_evidence_m21756.json",
+    "docs/m29213/verdict_insert.sql",
+    "docs/m29213/figures/fig_audit_m21756.png",
+    "development/audit/m29213/SHA256SUMS",
+    "development/audit/m29213/tools/audit_m29213_m21756.py",
+    "development/audit/m29213/tools/audit_consolidate_m29213.py",
+    "development/audit/m29213/tools/make_audit_report_m29213.py",
+    "development/audit/m29213/tools/make_verdict_m29213.py",
+    "docs/architecture/migrations/m29213-audit-tools-2026-12-04.json"
   ]
 }
