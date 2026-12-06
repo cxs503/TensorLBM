@@ -6,6 +6,9 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [free-surface dispersion campaign ledger](migrations/p485w1-n05-free-surface-dispersion-placement-2026-12-06.json)
+archives both P485W1-N05 drivers and preserves the published report URL.
+
 The [lattice shear stability ledger](migrations/p269w2-n04-lattice-shear-stability-placement-2026-12-06.json)
 archives the full five-driver campaign and records the missing historical data and figures.
 

@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "base_main": "ed570a516e51ec8b805d725ad69a09bce47d3dd8",
+  "base_main_tree": "33364e13fe5c143d2fcca708a4fa54e8f92799cf",
+  "migration_branch_prior_head": "cf3d7a1e7ca4dce65d57d48c03a99d001b0f3d2a",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "main_tracked_script_paths": 467,
+  "candidate_tracked_script_paths": 432,
+  "entries": [
+    {
+      "old_path": "scripts/p485w1_n05_dispersion.py",
+      "new_path": "development/verification/p485w1_n05_free_surface_dispersion/p485w1_n05_dispersion.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "ea5dc161c6d76b644ed5bfc98075ae48fb37da5e",
+      "original_size_bytes": 31835,
+      "original_sha256": "a7e733c452e7a1004d231d7eeafb51d76a060b2bdf08df782700ae292d1cfb72",
+      "candidate_sha256": "e7773cd0eca19be7cbc713fee673b0070ab0517146a8faa0a52a4e39e60f23e2",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/ed570a516e51ec8b805d725ad69a09bce47d3dd8/scripts/p485w1_n05_dispersion.py"
+    },
+    {
+      "old_path": "scripts/p485w1_n05_report.py",
+      "new_path": "development/verification/p485w1_n05_free_surface_dispersion/p485w1_n05_report.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "f1697cdb3b80450f5fc045416868ba5f5e21d564",
+      "original_size_bytes": 22496,
+      "original_sha256": "9e3379fe15952bd6ec527fefbd0bcd6235e0c86857176119e1e8c3b83b9ca690",
+      "candidate_sha256": "87df71cf6f89089779f58a2dd658226995b9d8b84f420503d621e1f833feac0d",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/ed570a516e51ec8b805d725ad69a09bce47d3dd8/scripts/p485w1_n05_report.py"
+    }
+  ],
+  "published_report": {
+    "path": "docs/P485W1_N05_FS_DISPERSION.md",
+    "original_sha256": "599c06b26c986a26e3d30b5792a97fb1a4f69b047b922c875f38886f5eb44431",
+    "candidate_sha256": "9a1a595433598498323a6ccb473ebf5796bfcc59963fcbe58fb9256fb6e2827f",
+    "changes": "Two references to the moved driver."
+  },
+  "dependencies": {
+    "canonical_source": "src/tensorlbm/free_surface_dispersion.py",
+    "runtime": [
+      "NumPy",
+      "PyTorch"
+    ],
+    "default_artifacts": "artifacts/p485w1_n05_dispersion/",
+    "published_markdown": "docs/P485W1_N05_FS_DISPERSION.md",
+    "report_payload": "/tmp/p485w1_n05_report.json",
+    "publication_not_executed": true
+  },
+  "verification": {
+    "source_reversible_by_path_edits": true,
+    "cli_identity": {
+      "dispersion.list": {
+        "sha256": "1a97b987a694d5e0d69dba766712da731ffb930a2ceb6562e3facc798bfa75c2",
+        "lines": 35
+      },
+      "dispersion.help": {
+        "sha256": "518776fe1f2955c179ca453c5d1bc7c09736f82161d6c41e9195775626c690b8",
+        "lines": 26
+      },
+      "report.help": {
+        "sha256": "ca0f7ae7a18a32e124579c6a16d2a27d799aa5a31c801a87d5ab15e8ba527419",
+        "lines": 12
+      }
+    },
+    "same_runtime_imports_and_paths": true,
+    "untracked_historical_inputs": [
+      "artifacts/p485w1_n05_dispersion/summary.json",
+      "artifacts/p485w1_n05_dispersion/figures/"
+    ],
+    "solver_replay": false
+  },
+  "scientific_acceptance": "not_evaluated"
+}

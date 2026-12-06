@@ -18,7 +18,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "p485w1_n05_dispersion"
 DOC = ROOT / "docs" / "P485W1_N05_FS_DISPERSION.md"
 MISSION = 9103
@@ -124,7 +124,7 @@ def build(summary: dict) -> str:
     md = f"""# p485w1-n05 — 自由面 LBM 离散色散关系闭式与相位校准算子
 
 **仓库** TensorLBM · **模块** `src/tensorlbm/free_surface_dispersion.py` ·
-**驱动器** `scripts/p485w1_n05_dispersion.py` · **工件** `artifacts/p485w1_n05_dispersion/`
+**驱动器** `development/verification/p485w1_n05_free_surface_dispersion/p485w1_n05_dispersion.py` · **工件** `artifacts/p485w1_n05_dispersion/`
 
 ---
 
@@ -274,7 +274,7 @@ $\\gamma = {sci(long_case.get('gamma'))}$ /step，理论黏性率 $2\\nu k^2 = {
 3. `fig3_waveform_*.png` — 100/20 周期长跑的首末波形与振幅历史（对比 $2\\nu k^2$）。
 4. `fig4_budget_group.png` — 闭式误差预算分项 + 实测群速度 vs 闭式。
 
-（图由 `scripts/p485w1_n05_dispersion.py --analyze` 程序化生成，无手工绘制。）
+（图由 `development/verification/p485w1_n05_free_surface_dispersion/p485w1_n05_dispersion.py --analyze` 程序化生成，无手工绘制。）
 
 ## 5. 注意点（踩坑／局限／适用范围）
 
