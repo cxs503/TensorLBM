@@ -87,8 +87,13 @@ def strouhal_from_lift(lift: np.ndarray, dt: float, diameter: float, u_inf: floa
     return st, st_cross
 
 
-def run(case: dict, out_dir: Path, snapshot: bool = True,
-        checkpoint_every: int = 2000, resume: bool = False):
+def run(
+    case: dict,
+    out_dir: Path,
+    snapshot: bool = True,
+    checkpoint_every: int = 2000,
+    resume: bool = False,
+):
     p = case["params"]
     D = int(p["D"])
     re = float(p["Re"])
@@ -117,8 +122,12 @@ def run(case: dict, out_dir: Path, snapshot: bool = True,
     mask = square_mask(nx, ny, x0, y0, D, device)
 
     sigma = make_sponge_strength(
-        ny, nx, int(nx - sponge_d * D), int(sponge_d * D),
-        power=sponge_power, device=device,
+        ny,
+        nx,
+        int(nx - sponge_d * D),
+        int(sponge_d * D),
+        power=sponge_power,
+        device=device,
     )
     tau_field = tau * (1.0 + sponge_alpha * sigma)
 
@@ -169,7 +178,7 @@ def run(case: dict, out_dir: Path, snapshot: bool = True,
         if step % 2000 == 0:
             rate = (step - start_step) / max(time.time() - t0, 1e-9)
             eta = (steps - step) / max(rate, 1e-9)
-            print(f"[step {step}/{steps}] {rate:.1f} steps/s, ETA {eta/60:.1f} min", flush=True)
+            print(f"[step {step}/{steps}] {rate:.1f} steps/s, ETA {eta / 60:.1f} min", flush=True)
     elapsed = time.time() - t0
     if not bool(torch.isfinite(f).all().item()):
         raise RuntimeError(f"D={D}: non-finite populations after {steps} steps")
@@ -197,7 +206,9 @@ def run(case: dict, out_dir: Path, snapshot: bool = True,
 
     np.savez_compressed(
         out_dir / "series.npz",
-        cd=cd_series, cl=cl_series, analyze_from=w0,
+        cd=cd_series,
+        cl=cl_series,
+        analyze_from=w0,
         steps=np.arange(1, steps + 1, dtype=np.int64),
     )
 
@@ -215,8 +226,15 @@ def run(case: dict, out_dir: Path, snapshot: bool = True,
         dudy = np.gradient(ux, axis=0)
         np.savez_compressed(
             out_dir / "field.npz",
-            ux=ux, uy=uy, vort=dvdx - dudy,
-            x_cyl=x_cyl, y_cyl=y_cyl, D=D, u_in=u_in, x0=x0, y0=y0,
+            ux=ux,
+            uy=uy,
+            vort=dvdx - dudy,
+            x_cyl=x_cyl,
+            y_cyl=y_cyl,
+            D=D,
+            u_in=u_in,
+            x0=x0,
+            y0=y0,
         )
 
     res = {
