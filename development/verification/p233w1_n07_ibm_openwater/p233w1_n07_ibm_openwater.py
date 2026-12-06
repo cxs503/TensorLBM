@@ -15,7 +15,7 @@ hand: the report generator reads the artefacts back.
 
 Example
 -------
-    python scripts/p233w1_n07_ibm_openwater.py --task openwater --diameter 24 \
+    python development/verification/p233w1_n07_ibm_openwater/p233w1_n07_ibm_openwater.py --task openwater --diameter 24 \
         --out artifacts/p233w1_n07_ibm_openwater/openwater_d24.json
 """
 
@@ -31,7 +31,7 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm.ibm_openwater import (  # noqa: E402
     CYLINDER_CD_2D,

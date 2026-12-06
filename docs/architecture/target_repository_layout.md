@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P233W1-N07 open-water investigation ledger](migrations/p233w1-n07-ibm-openwater-placement-2026-12-07.json)
+archives both campaign drivers, preserves the published report URL and
+records the historical output gap.
+
 The [P40W3-N02 cavitation ledger](migrations/p40w3-n02-cavitation-placement-2026-12-06.json)
 archives both historical drivers, preserves the published report URLs, and
 records the missing original results and figures.

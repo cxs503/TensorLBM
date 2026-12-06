@@ -9,11 +9,11 @@ nothing is left.
 
 Examples
 --------
-    python scripts/p233w1_n07_run_points.py --kind openwater \
+    python development/verification/p233w1_n07_ibm_openwater/p233w1_n07_run_points.py --kind openwater \
         --points 12:0.2 12:0.4 12:0.6 12:0.8 12:1.0 --workers 5 --budget 100
-    python scripts/p233w1_n07_run_points.py --kind cylinder \
+    python development/verification/p233w1_n07_ibm_openwater/p233w1_n07_run_points.py --kind cylinder \
         --re 20 40 60 --workers 3 --budget 100
-    python scripts/p233w1_n07_run_points.py --kind aggregate
+    python development/verification/p233w1_n07_ibm_openwater/p233w1_n07_run_points.py --kind aggregate
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
 OUT = ROOT / "artifacts/p233w1_n07_ibm_openwater"

@@ -2,8 +2,10 @@
 
 **节点**：`p233w1-N07`（战役 DAG，物理域 推进/冰桨耦合）
 **仓**：TensorLBM ｜ **模块**：`src/tensorlbm/ibm_openwater.py`（新增）
-**驱动**：`scripts/p233w1_n07_ibm_openwater.py`、`scripts/p233w1_n07_run_points.py`
+**驱动**：[`p233w1_n07_ibm_openwater.py`](../development/verification/p233w1_n07_ibm_openwater/p233w1_n07_ibm_openwater.py)、[`p233w1_n07_run_points.py`](../development/verification/p233w1_n07_ibm_openwater/p233w1_n07_run_points.py)
 **产物**：`artifacts/p233w1_n07_ibm_openwater/**`、`figures/p233w1_n07/*.png`
+历史产物仍按报告原路径列出。原始 JSON 与四张图未在本次核查的主线和任务提交中找到。详见[迁移台账](architecture/migrations/p233w1-n07-ibm-openwater-placement-2026-12-07.json)。
+
 **测试**：`tests/test_ibm_openwater.py`（22 例全通过，17 s）
 
 > 结论先行（诚实结论，不粉饰）：**AC3 / AC5 / AC6 通过；AC1 / AC2 / AC4 未通过（honest FAIL）**。
@@ -72,7 +74,7 @@
    另有闭箱（周期、无进出流）动量守恒审计 `momentum_balance_audit`。
 
 **执行方式**：控制面共享、负载 160–520/128 核，因此每个点写成独立进程 + JSON 产物
-（`scripts/p233w1_n07_run_points.py`），聚合脚本把逐点 JSON 合成曲线/网格收敛产物
+（[`p233w1_n07_run_points.py`](../development/verification/p233w1_n07_ibm_openwater/p233w1_n07_run_points.py)），聚合脚本把逐点 JSON 合成曲线/网格收敛产物
 （`--kind aggregate`）；报告中所有数字均由 `report.json` 读回，无手抄。
 
 **先做的定标（关键）**：二维单剖面试验（平板在相对流中，IBM + `slip_friction`）

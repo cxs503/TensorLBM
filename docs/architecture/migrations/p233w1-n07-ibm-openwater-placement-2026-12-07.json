@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "base_main": "04e6c7bd042f15a5719c12b842a4a94622f49784",
+  "base_main_tree": "9a3829a045e2549b9b3c0acd8c71ef86e134828c",
+  "migration_branch_prior_head": "bce84240b092aa47dc71a92ea567cdcbba258c70",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "main_tracked_script_paths": 467,
+  "candidate_tracked_script_paths": 428,
+  "entries": [
+    {
+      "old_path": "scripts/p233w1_n07_ibm_openwater.py",
+      "new_path": "development/verification/p233w1_n07_ibm_openwater/p233w1_n07_ibm_openwater.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "9563ceee37fea122359f2399c0c004f90492817c",
+      "original_sha256": "aa83bcaf58b9a4bf55660b48a69e83a0a0360ca2e64a2f7db3a05d641ccb9249",
+      "original_size_bytes": 17416,
+      "candidate_sha256": "80b9113afc28256b9f4ede562cf219eaa9d6db7394e8cfa07e2bbbfbdc9d1a1e",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p233w1_n07_ibm_openwater.py"
+    },
+    {
+      "old_path": "scripts/p233w1_n07_run_points.py",
+      "new_path": "development/verification/p233w1_n07_ibm_openwater/p233w1_n07_run_points.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "d46a58977f889181c64d983728fbd69f4c19bf21",
+      "original_sha256": "30e08d5db987fe3d77043639e2502ce79856175ac1fb1753a4a6a5579c2e876d",
+      "original_size_bytes": 13038,
+      "candidate_sha256": "743972c2e5dea303adf6d412ad64351d7e8d1d80b7cd8262962bba4885d9def2",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p233w1_n07_run_points.py"
+    }
+  ],
+  "published_report": {
+    "path": "docs/P233W1_N07_IBM_OPENWATER.md",
+    "original_sha256": "ef8582003169117f777e216f84f0d1535bddaa5ebcb756d44b84cb6176524097",
+    "candidate_sha256": "78d5bdf90d0639b2f9cbbf390f00b474ba7a8979008b0d53c01a1a864bfcb927"
+  },
+  "dependencies": {
+    "canonical_source": "src/tensorlbm/ibm_openwater.py",
+    "runtime": [
+      "PyTorch"
+    ],
+    "output_root": "artifacts/p233w1_n07_ibm_openwater/",
+    "point_runner_workspace": "Repository root resolved from script path",
+    "campaign_runner_default_output_scope": "Relative to its caller working directory"
+  },
+  "historical_asset_search": {
+    "original_task_ref": "refs/heads/agent/m15273",
+    "original_task_commit": "e436af054f80bf6faf77696d88bfb1fb3f12ab80",
+    "missing_from_both_trees": [
+      "artifacts/p233w1_n07_ibm_openwater/",
+      "figures/p233w1_n07/",
+      "docs/figures/p233w1_n07/"
+    ],
+    "figure_names_from_report": [
+      "openwater_curve.png",
+      "openwater_history.png",
+      "cylinder_drag.png",
+      "grid_convergence.png"
+    ],
+    "original_task_report_and_drivers_match_main_bytes": true,
+    "reported_filtered_count": 5,
+    "filtered_paths_verified": false,
+    "historical_verdict": "AC3, AC5 and AC6 passed. AC1, AC2 and AC4 failed."
+  },
+  "scientific_acceptance": "not_evaluated",
+  "verification": {
+    "original_bytes_recovered_by_reversing_path_edits": true,
+    "new_report_links_resolve": true,
+    "cli_help_equivalent_after_path_and_line_wrapping_normalization": {
+      "openwater": {
+        "original_sha256": "72b049aa179cf52c60dc34f469098418a045f76c69d685f16f38fa882c40f263",
+        "relocated_sha256": "1d1f8cdf152c64964953613120115ffe6e76399e6b95619b69003b35a44fb535",
+        "byte_identical": false
+      },
+      "points": {
+        "original_sha256": "785fa70e7751b95bb02d02bf87f1d12964b480f4cf824315c2987edce6c3a92f",
+        "relocated_sha256": "785fa70e7751b95bb02d02bf87f1d12964b480f4cf824315c2987edce6c3a92f",
+        "byte_identical": true
+      }
+    },
+    "canonical_solver_import_and_output_paths_checked_from_outside_the_checkout": true,
+    "scientific_campaign_executed": false
+  }
+}
