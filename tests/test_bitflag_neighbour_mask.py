@@ -73,7 +73,7 @@ def test_mask_kernels_match_scan_kernels():
 
     assert cmp(stream_mask_vector(f, ct, mask), stream_scan_vector(f, ct))
     assert cmp(stream_mask_scalar(f, ct, mask), stream_scan_scalar(f, ct))
-    assert cmp(stream_mask_vector(f, ct, mask), stream_mask_scalar(f, ct))
+    assert cmp(stream_mask_vector(f, ct, mask), stream_mask_scalar(f, ct, mask))
 
     uw = np.zeros((28, 18))
     uw[:, 9:] = 0.05
@@ -98,7 +98,10 @@ def test_interior_nodes_need_no_direction_decision():
     assert st_scan.neighbour_type_tests == 8 * stats.open_nodes
     assert st_mask.neighbour_type_tests == 0
     assert st_mask.mask_word_tests == stats.open_nodes
-    assert st_mask.bit_tests == 8 * stats.open_nodes
+    # The scalar kernel visits all eight directions only on the boundary path.
+    boundary_nodes = np.count_nonzero(open_cells(ct) & (mask != 0))
+    assert 0 < boundary_nodes < stats.open_nodes
+    assert st_mask.bit_tests == 8 * boundary_nodes
     assert st_scan.decision_count > 2.0 * st_mask.decision_count
     # identical physical work underneath
     assert st_scan.bounces == st_mask.bounces
