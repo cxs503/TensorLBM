@@ -1,0 +1,266 @@
+{
+  "case": "kelvin_helmholtz",
+  "quantity": "numerical growth rate Im(omega) at k=10 vs inviscid dispersion relation",
+  "computed": 8.692269874498885,
+  "reference": 8.692269873603532,
+  "rel_err": 1.0300567492657457e-10,
+  "evidence_grade": "REAL",
+  "reference_source": "Inviscid two-layer Kelvin-Helmholtz dispersion relation (Chandrasekhar 1961 Sec.101; Drazin & Reid 1981 Sec.22): omega = k Ubar +/- i k sqrt(rho1 rho2 dU^2/(rho1+rho2)^2 - sigma k/(rho1+rho2))",
+  "checks": [
+    {
+      "name": "growth_rate_k2",
+      "quantity": "numerical growth rate Im(omega) at k=2",
+      "computed": 1.8571184369914082,
+      "reference": 1.8571184369578826,
+      "rel_err": 1.8052497919372656e-11,
+      "tol": 0.03,
+      "pass": true,
+      "reference_source": "Inviscid two-layer Kelvin-Helmholtz dispersion relation (Chandrasekhar 1961 Sec.101; Drazin & Reid 1981 Sec.22): omega = k Ubar +/- i k sqrt(rho1 rho2 dU^2/(rho1+rho2)^2 - sigma k/(rho1+rho2))"
+    },
+    {
+      "name": "growth_rate_k10",
+      "quantity": "numerical growth rate Im(omega) at k=10",
+      "computed": 8.692269874498885,
+      "reference": 8.692269873603532,
+      "rel_err": 1.0300567492657457e-10,
+      "tol": 0.03,
+      "pass": true,
+      "reference_source": "Inviscid two-layer Kelvin-Helmholtz dispersion relation (Chandrasekhar 1961 Sec.101; Drazin & Reid 1981 Sec.22): omega = k Ubar +/- i k sqrt(rho1 rho2 dU^2/(rho1+rho2)^2 - sigma k/(rho1+rho2))"
+    },
+    {
+      "name": "growth_rate_k20",
+      "quantity": "numerical growth rate Im(omega) at k=20",
+      "computed": 15.776212758878836,
+      "reference": 15.77621275493231,
+      "rel_err": 2.5015678492236154e-10,
+      "tol": 0.03,
+      "pass": true,
+      "reference_source": "Inviscid two-layer Kelvin-Helmholtz dispersion relation (Chandrasekhar 1961 Sec.101; Drazin & Reid 1981 Sec.22): omega = k Ubar +/- i k sqrt(rho1 rho2 dU^2/(rho1+rho2)^2 - sigma k/(rho1+rho2))"
+    },
+    {
+      "name": "phase_speed",
+      "quantity": "phase speed Re(omega)/k, worst over k in [2.0, 10.0, 20.0]",
+      "computed": 8.326672684688674e-16,
+      "reference": 0.0,
+      "rel_err": 8.326672684688674e-16,
+      "tol": 0.03,
+      "pass": true,
+      "reference_source": "Inviscid two-layer Kelvin-Helmholtz dispersion relation (Chandrasekhar 1961 Sec.101; Drazin & Reid 1981 Sec.22): omega = k Ubar +/- i k sqrt(rho1 rho2 dU^2/(rho1+rho2)^2 - sigma k/(rho1+rho2))"
+    },
+    {
+      "name": "growth_rate_worst",
+      "quantity": "worst growth-rate relative error over k in [2.0, 10.0, 20.0]",
+      "computed": 2.5015678492236154e-10,
+      "reference": 0.0,
+      "rel_err": 2.5015678492236154e-10,
+      "tol": 0.03,
+      "pass": true,
+      "reference_source": "Inviscid two-layer Kelvin-Helmholtz dispersion relation (Chandrasekhar 1961 Sec.101; Drazin & Reid 1981 Sec.22): omega = k Ubar +/- i k sqrt(rho1 rho2 dU^2/(rho1+rho2)^2 - sigma k/(rho1+rho2))"
+    },
+    {
+      "name": "spectral_convergence_shortfall",
+      "quantity": "shortfall of the observed convergence order against the 2nd-order expectation (0 = the scheme is at least 2nd order in the mesh size; Chebyshev collocation is expected to be spectral)",
+      "computed": 0.0,
+      "reference": 0.0,
+      "rel_err": 0.0,
+      "tol": 1e-12,
+      "pass": true,
+      "reference_source": "Chebyshev collocation of an analytic eigenfunction -> exponential convergence; observed orders ['8.43', '14.55', '25.54']",
+      "note": "error ratio n=16 -> 24 is 3.15e+04"
+    },
+    {
+      "name": "surface_tension_cutoff",
+      "quantity": "growth rate at k=1.2 k_c (analytically stable, Im omega = 0)",
+      "computed": 0.0,
+      "reference": 0.0,
+      "rel_err": 0.0,
+      "tol": 1e-06,
+      "pass": true,
+      "reference_source": "Inviscid two-layer Kelvin-Helmholtz dispersion relation (Chandrasekhar 1961 Sec.101; Drazin & Reid 1981 Sec.22): omega = k Ubar +/- i k sqrt(rho1 rho2 dU^2/(rho1+rho2)^2 - sigma k/(rho1+rho2))",
+      "note": "k_c = 66.6667, longest surface-tension-stabilised wavelength"
+    },
+    {
+      "name": "sigma_zero_branch",
+      "quantity": "growth rate with sigma=0 at k=5 vs k |dU| sqrt(rho1 rho2)/(rho1+rho2)",
+      "computed": 4.714045207910315,
+      "reference": 4.714045207910317,
+      "rel_err": 3.76822190084106e-16,
+      "tol": 0.03,
+      "pass": true,
+      "reference_source": "Inviscid two-layer Kelvin-Helmholtz dispersion relation (Chandrasekhar 1961 Sec.101; Drazin & Reid 1981 Sec.22): omega = k Ubar +/- i k sqrt(rho1 rho2 dU^2/(rho1+rho2)^2 - sigma k/(rho1+rho2))",
+      "note": "regression guard on the surface-tension term"
+    },
+    {
+      "name": "equal_density_limit",
+      "quantity": "growth rate with rho1=rho2, sigma=0, k=7 vs k |dU|/2",
+      "computed": 7.000000000000001,
+      "reference": 7.0,
+      "rel_err": 1.2688263138573217e-16,
+      "tol": 0.03,
+      "pass": true,
+      "reference_source": "vortex-sheet limit of the same relation (rho1 = rho2, sigma = 0)"
+    },
+    {
+      "name": "most_unstable_wavenumber",
+      "quantity": "numerical argmax_k Im(omega) vs 2 k_c/3",
+      "computed": 44.443389741896574,
+      "reference": 44.44444444444445,
+      "rel_err": 2.373080732720467e-05,
+      "tol": 0.03,
+      "pass": true,
+      "reference_source": "Inviscid two-layer Kelvin-Helmholtz dispersion relation (Chandrasekhar 1961 Sec.101; Drazin & Reid 1981 Sec.22): omega = k Ubar +/- i k sqrt(rho1 rho2 dU^2/(rho1+rho2)^2 - sigma k/(rho1+rho2))"
+    },
+    {
+      "name": "far_field_truncation",
+      "quantity": "growth-rate error at k=10 with L=35/k, n=32 (shows that L=25/k sets the e^-25 floor of the main runs)",
+      "computed": 3.8174546168618163e-13,
+      "reference": 0.0,
+      "rel_err": 3.8174546168618163e-13,
+      "tol": 1e-09,
+      "pass": true,
+      "reference_source": "Inviscid two-layer Kelvin-Helmholtz dispersion relation (Chandrasekhar 1961 Sec.101; Drazin & Reid 1981 Sec.22): omega = k Ubar +/- i k sqrt(rho1 rho2 dU^2/(rho1+rho2)^2 - sigma k/(rho1+rho2))"
+    }
+  ],
+  "dispersion": {
+    "rho1": 1.0,
+    "rho2": 0.5,
+    "U1": 1.0,
+    "U2": -1.0,
+    "sigma": 0.02,
+    "k_cutoff": 66.66666666666667,
+    "k_most_unstable_analytic": 44.44444444444445,
+    "k_most_unstable_numeric": 44.443389741896574,
+    "growth_at_kmax_numeric": 24.192491619719867,
+    "k": [
+      2.0,
+      10.0,
+      20.0
+    ],
+    "omega_imag_numeric": [
+      1.8571184369914082,
+      8.692269874498885,
+      15.776212758878836
+    ],
+    "omega_imag_analytic": [
+      1.8571184369578826,
+      8.692269873603532,
+      15.77621275493231
+    ],
+    "omega_real_numeric": [
+      0.6666666666666672,
+      3.333333333333332,
+      6.666666666666668
+    ],
+    "omega_real_analytic": [
+      0.6666666666666666,
+      3.333333333333333,
+      6.666666666666666
+    ],
+    "rel_err": [
+      1.8052497919372656e-11,
+      1.0300567492657457e-10,
+      2.5015678492236154e-10
+    ],
+    "rows": [
+      {
+        "k": 2.0,
+        "omega_real": 0.6666666666666672,
+        "omega_imag": 1.8571184369914082,
+        "omega_real_analytic": 0.6666666666666666,
+        "omega_imag_analytic": 1.8571184369578826,
+        "growth_rel_err": 1.8052497919372656e-11,
+        "phase_speed": 0.3333333333333336,
+        "phase_speed_analytic": 0.3333333333333333,
+        "phase_rel_err": 8.326672684688674e-16,
+        "n": 24,
+        "L": 12.5
+      },
+      {
+        "k": 10.0,
+        "omega_real": 3.333333333333332,
+        "omega_imag": 8.692269874498885,
+        "omega_real_analytic": 3.333333333333333,
+        "omega_imag_analytic": 8.692269873603532,
+        "growth_rel_err": 1.0300567492657457e-10,
+        "phase_speed": 0.3333333333333332,
+        "phase_speed_analytic": 0.3333333333333333,
+        "phase_rel_err": 3.3306690738754696e-16,
+        "n": 24,
+        "L": 2.5
+      },
+      {
+        "k": 20.0,
+        "omega_real": 6.666666666666668,
+        "omega_imag": 15.776212758878836,
+        "omega_real_analytic": 6.666666666666666,
+        "omega_imag_analytic": 15.77621275493231,
+        "growth_rel_err": 2.5015678492236154e-10,
+        "phase_speed": 0.33333333333333337,
+        "phase_speed_analytic": 0.3333333333333333,
+        "phase_rel_err": 1.6653345369377348e-16,
+        "n": 24,
+        "L": 1.25
+      }
+    ]
+  },
+  "grid_convergence": {
+    "k": 10.0,
+    "n": [
+      8,
+      12,
+      16,
+      24
+    ],
+    "rel_err": [
+      0.006512039645004668,
+      0.0002132667307327324,
+      3.2399900855871114e-06,
+      1.0300567492657457e-10
+    ],
+    "observed_order": [
+      8.431956999597366,
+      14.554168543669098,
+      25.541770518785913
+    ],
+    "method": "Chebyshev collocation, spectral (exponential) convergence"
+  },
+  "degenerate": {
+    "sigma_zero": {
+      "k": 5.0,
+      "omega_imag_numeric": 4.714045207910315,
+      "omega_imag_analytic": 4.714045207910317
+    },
+    "equal_density": {
+      "k": 7.0,
+      "omega_imag_numeric": 7.000000000000001,
+      "omega_imag_analytic": 7.0
+    },
+    "cutoff": {
+      "k": 80.0,
+      "omega_imag_numeric": 0.0
+    },
+    "far_field": {
+      "L_over_k": 35.0,
+      "n": 32,
+      "rel_err": 3.8174546168618163e-13
+    }
+  },
+  "params": {
+    "n_chebyshev": 24,
+    "L_over_k": 25.0,
+    "wall_time_s": 0.03846883773803711
+  },
+  "scope": "linear inviscid dispersion only; nonlinear two-phase LBM growth-rate benchmark not delivered (documented in docs/guide_gaps/REPORT.md)",
+  "command": "python3 examples/guide_gaps/kelvin_helmholtz.py --quick",
+  "meta": {
+    "schema": "guide-gap-artifact/v1",
+    "tols": {
+      "accept": 0.15,
+      "tight": 0.03
+    },
+    "quick": true,
+    "solver": "examples/guide_gaps/kelvin_helmholtz_solver.py"
+  },
+  "generated_utc": "2026-12-06T09:03:23Z",
+  "primary_tol": 0.03
+}
