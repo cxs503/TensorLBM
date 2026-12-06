@@ -6,6 +6,9 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [E779A development study ledger](migrations/p129w3-n04-insean-e779a-placement-2026-12-06.json)
+archives its four campaign scripts and preserves the published report path.
+
 The [shock stand-off W2 ledger](migrations/shock-standoff-resolvability-w2-placement-2026-12-06.json)
 moves all five historical drivers under development. The published report
 retains its URL and records the relocated entry points.

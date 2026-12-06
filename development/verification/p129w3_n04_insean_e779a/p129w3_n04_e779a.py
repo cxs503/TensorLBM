@@ -15,9 +15,9 @@ the report generator reads these files back.
 
 Examples
 --------
-    python scripts/p129w3_n04_e779a.py geometry --D 48 --out artifacts/p129w3_n04_e779a
-    python scripts/p129w3_n04_e779a.py sweep --js 0.1,0.2,0.3 --D 32 --shard 0 --nshards 3
-    python scripts/p129w3_n04_e779a.py gci --j 0.6 --grids 24,32,40
+    python development/verification/p129w3_n04_insean_e779a/p129w3_n04_e779a.py geometry --D 48 --out artifacts/p129w3_n04_e779a
+    python development/verification/p129w3_n04_insean_e779a/p129w3_n04_e779a.py sweep --js 0.1,0.2,0.3 --D 32 --shard 0 --nshards 3
+    python development/verification/p129w3_n04_insean_e779a/p129w3_n04_e779a.py gci --j 0.6 --grids 24,32,40
 """
 
 from __future__ import annotations

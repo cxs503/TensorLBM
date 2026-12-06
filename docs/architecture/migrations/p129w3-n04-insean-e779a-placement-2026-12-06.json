@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "base_main": "85c9962bfb7c3040ce560b1b5d18cd4bd74ee48c",
+  "base_main_tree": "6af31cf7d8f76453e9cdfa447d04d081fd30a3e2",
+  "migration_branch_prior_head": "b13b5aa99e78f48944f7d11cc744e81df78edb45",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "main_tracked_script_paths": 467,
+  "candidate_tracked_script_paths": 442,
+  "main_tracked_xval_paths": 272,
+  "candidate_tracked_xval_paths": 261,
+  "entries": [
+    {
+      "old_path": "scripts/p129w3_n04_diag_plate.py",
+      "new_path": "development/verification/p129w3_n04_insean_e779a/p129w3_n04_diag_plate.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "7292d774625f2e2aca95be723045011022699128",
+      "original_size_bytes": 3564,
+      "original_sha256": "975943c9744d067c88ba9c0349f2b06e0a015b2acfd1e3df54d122f654f797ef",
+      "candidate_sha256": "975943c9744d067c88ba9c0349f2b06e0a015b2acfd1e3df54d122f654f797ef",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/85c9962bfb7c3040ce560b1b5d18cd4bd74ee48c/scripts/p129w3_n04_diag_plate.py"
+    },
+    {
+      "old_path": "scripts/p129w3_n04_e779a.py",
+      "new_path": "development/verification/p129w3_n04_insean_e779a/p129w3_n04_e779a.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "27deed2522f70f7ce157d0bfc0406d243a1c07f6",
+      "original_size_bytes": 7922,
+      "original_sha256": "6cf952e3717d1fa60d4224b332d9cd856146800eb76c4b5eed1bf03b20bff915",
+      "candidate_sha256": "af659da30f0d9ebbf710138e717851675ac84cd1ec4babeb93c2e5af3928bed2",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/85c9962bfb7c3040ce560b1b5d18cd4bd74ee48c/scripts/p129w3_n04_e779a.py",
+      "normalized_cli_help_sha256": "7d31045b2b19cac56cd96528568caedd8abd3a53f927a1010a3fb9e0a893bb37"
+    },
+    {
+      "old_path": "scripts/p129w3_n04_report.py",
+      "new_path": "development/verification/p129w3_n04_insean_e779a/p129w3_n04_report.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "44775c790372d88c4ba183745e087483fa327f9b",
+      "original_size_bytes": 13223,
+      "original_sha256": "a741aa69d98da8bf2e3187bab17d50718865a83b6cb16ed675a1bccc3656eead",
+      "candidate_sha256": "addb0f17d001040ae1a43c222f4a9fc6b183c7bb5a050257b4a6f44432f6d4ec",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/85c9962bfb7c3040ce560b1b5d18cd4bd74ee48c/scripts/p129w3_n04_report.py",
+      "normalized_cli_help_sha256": "d9c035a09a53d8165fce76e55f366dd1ea3ea4f80baa843ca0f7b1fca163c051"
+    },
+    {
+      "old_path": "scripts/p129w3_n04_summary.py",
+      "new_path": "development/verification/p129w3_n04_insean_e779a/p129w3_n04_summary.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "4ca2d1c9f2d83a684003b24f7efbc54dcd0a3397",
+      "original_size_bytes": 21534,
+      "original_sha256": "560ac457bad831e5150738bc2f0738c9bd68f731a24b0451a652f31f5b762662",
+      "candidate_sha256": "560ac457bad831e5150738bc2f0738c9bd68f731a24b0451a652f31f5b762662",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/85c9962bfb7c3040ce560b1b5d18cd4bd74ee48c/scripts/p129w3_n04_summary.py",
+      "normalized_cli_help_sha256": "6518d06279ec6cab1ad794f39ab028dc3d31dc4ce1c2c781f801b383e6d0a2c1"
+    }
+  ],
+  "published_report": {
+    "path": "docs/P129W3_N04_INSEAN_E779A_OPENWATER.md",
+    "original_sha256": "c118135ac6ecc7c6542499988647262be4746b2b82bcc3e5e89efbb573b81dd4",
+    "candidate_sha256": "576bc75f955e9aac87250dae19db80a859f758f035a48692a5d21b65827a9092"
+  },
+  "dependencies": {
+    "solver": "Canonical tensorlbm.insean_e779a, tensorlbm.d3q19, and tensorlbm.solver3d through src/tensorlbm.",
+    "python": [
+      "PyTorch",
+      "NumPy",
+      "Matplotlib"
+    ],
+    "outputs": [
+      "artifacts/p129w3_n04_e779a/",
+      "figures/p129w3_n04/"
+    ],
+    "legacy_cli": "The stable report uses the relocated commands. The original CLI paths are preserved at the immutable revision URLs. Run the drivers with the source package installed or PYTHONPATH=src."
+  },
+  "verification": {
+    "original_bytes_recovered_by_reversing_only_paths": true,
+    "cli_help_matches_after_path_normalization": 3,
+    "diagnostic_import_before_and_after": "src/tensorlbm/insean_e779a.py",
+    "analytic_tests_before_and_after": [
+      5,
+      5
+    ],
+    "historical_input_gap": "The committed tree has no files under artifacts/p129w3_n04_e779a/ or figures/p129w3_n04/.",
+    "solver_replayed": false
+  },
+  "scientific_acceptance": "not_evaluated"
+}
