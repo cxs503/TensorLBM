@@ -1,0 +1,109 @@
+{
+  "mission_id": 30454,
+  "role": "independent_reviewer_R1",
+  "reviewed_mission": 30430,
+  "verdict": "PASS",
+  "rerun_cmd": "PYTHONPATH=src python benchmarks/LBM-SHAN-CHEN-PSI/run.py --G 5.0 --R 15,20,25 --device cpu --out /tmp/m30454_rerun",
+  "rerun_got": {
+    "R15": {
+      "rho_in": 1.9646409749984741,
+      "rho_out": 0.16081584990024567,
+      "density_ratio": 12.216712321684362,
+      "psi_in": 0.8597938418388367,
+      "psi_out": 0.14855113625526428,
+      "psi_self_max_abs": 0.0,
+      "converged": true,
+      "step": 6000
+    },
+    "R20": {
+      "rho_in": 1.9570753574371338,
+      "rho_out": 0.15975748002529144,
+      "density_ratio": 12.250289358140266,
+      "psi_in": 0.8587289452552795,
+      "psi_out": 0.14764954149723053,
+      "psi_self_max_abs": 0.0,
+      "converged": true,
+      "step": 6000
+    },
+    "R25": {
+      "rho_in": 1.9523632526397705,
+      "rho_out": 0.1591121405363083,
+      "density_ratio": 12.270360049579338,
+      "psi_in": 0.858061671257019,
+      "psi_out": 0.14709928631782532,
+      "psi_self_max_abs": 0.0,
+      "converged": true,
+      "step": 9000
+    }
+  },
+  "rel_error": {
+    "R15": {
+      "rho_in_rel_err": 0.003904432804534516,
+      "rho_out_rel_err": 0.007618107144396458,
+      "density_ratio_rel_err": 0.003685597066518115
+    },
+    "R20": {
+      "rho_in_rel_err": 3.850661069684018e-05,
+      "rho_out_rel_err": 0.0009867169504476881,
+      "density_ratio_rel_err": 0.0009472756468133014
+    },
+    "R25": {
+      "rho_in_rel_err": 0.0023693139296012086,
+      "rho_out_rel_err": 0.0030567635569655597,
+      "density_ratio_rel_err": 0.0006895574414216809
+    },
+    "max_rho_in_out": 0.007618107144396458,
+    "max_density_ratio": 0.003685597066518115,
+    "tolerance": 0.02,
+    "all_within_tol": true
+  },
+  "reproducibility": {
+    "bit_identical": true,
+    "max_abs_diff_rho_in": 0.0,
+    "max_abs_diff_rho_out": 0.0,
+    "max_abs_diff_density_ratio": 0.0,
+    "note": "Rerun with the exact repro_cmd (config unchanged) produced bit-identical results to the submitted results.json (max diff = 0.0 for all physical quantities); only dt_s (wall-clock) and generated_utc differ."
+  },
+  "ref_check": {
+    "status": "OK",
+    "ref_rho_l": 1.957,
+    "ref_rho_v": 0.1596,
+    "ref_psi_l_analytic": 0.8587183693189592,
+    "ref_psi_g_analytic": 0.1475152853376086,
+    "ref_density_ratio_analytic": 12.2619047619047628,
+    "independent_sources": [
+      "benchmarks/verified/laplace_droplet/run.py (pre-existing on origin/main, RHO_L=1.957, RHO_V=0.1596, G_LIB=5.0)",
+      "benchmarks/verified/laplace_droplet/result.json (pass_laplace=true, R2=0.9999995, max_dev_sigma_pct=0.80% < 3%)",
+      "benchmarks/verified/laplace_droplet/evidence/sdaa/sdaa_laplace_droplet.json (device/config/criteria evidence)",
+      "src/tensorlbm/multiphase.py:69 psi_exp(rho, rho0=1.0) = rho0*(1-exp(-rho/rho0)) — implementation matches Shan-Chen 1994 / Palabos convention",
+      "src/tensorlbm/multiphase.py:989 'critical coupling is exactly G_c = +4.0 (classic -4.0)... default +5.0 sits inside the coexistence window (discrete density ratio ~12)'",
+      "docs/board_audit/m18359/VERDICT_m18326.md (D1: Palabos side never executed, values hand-typed; D2: cross-EOS comparison)"
+    ],
+    "spec_original_ref_assessment": {
+      "psi_profile_0_0": "placeholder (m18359 D1: Palabos side never executed, hand-typed values) — correctly identified and replaced by analytic psi_exp profile",
+      "density_ratio_12_25_at_G1_2": "misattribution — m18359's G=1.2 belongs to the two-component MCMP model (xval_summary.json: G_Palabos=1.2, ratio_Palabos=9.1, hand-typed); 12.25 does not appear anywhere in m18359 refs; corrected to 12.26 = 1.957/0.1596 from verified laplace_droplet",
+      "G_design_1_2_1_4": "below SCMP critical coupling G_c=+4.0 (library convention) — negative control confirms no phase separation (rho_std~0.06, n_liq_cells=0); corrected to G=5.0 (G_eff=-5.0, standard SC94)"
+    }
+  },
+  "tamper_check": {
+    "status": "CLEAN",
+    "diff_origin_main_HEAD": "8 files added (benchmarks/LBM-SHAN-CHEN-PSI/{case.json, run.py, results.json, verdict.json, make_figures.py, figures/*.png}) — no modifications to existing files",
+    "library_code_changed": false,
+    "reference_changed": false,
+    "tolerance_changed": false,
+    "test_modified_to_pass": false,
+    "got_hardcoded": false,
+    "note": "run.py computes all 'got' quantities from the live simulation (collide_sc_single_component + stream + field extraction); only the reference constants (RHO_L_REF=1.957, RHO_V_REF=0.1596) are hardcoded, which is the legitimate reference (not the got). The rerun produced bit-identical results, confirming results.json was not hand-edited."
+  },
+  "evidence": [
+    "benchmarks/LBM-SHAN-CHEN-PSI/audit.json",
+    "benchmarks/LBM-SHAN-CHEN-PSI/verdict.json (reviewed)",
+    "benchmarks/LBM-SHAN-CHEN-PSI/results.json (reviewed, bit-identical to rerun)",
+    "/tmp/m30454_rerun/results.json (independent rerun artifact)",
+    "benchmarks/verified/laplace_droplet/result.json (reference verification)",
+    "benchmarks/verified/laplace_droplet/evidence/sdaa/sdaa_laplace_droplet.json (reference evidence)",
+    "docs/board_audit/m18359/VERDICT_m18326.md (original ref provenance assessment)",
+    "docs/board_audit/m18359/refs/XVAL-LBM-SHAN-CHEN-MCMP-PSI-FIELD/artifacts/xval_summary.json (G_Palabos=1.2, ratio_Palabos=9.1 — confirms spec ref misattribution)"
+  ],
+  "notes": "Independent review R1 of m30430 (LBM-SHAN-CHEN-PSI). All validation quantities (rho_in, rho_out, density_ratio, psi_in, psi_out) are within the 2% tolerance. The reference correction (spec 0.0 placeholder / 12.25@G=1.2 misattribution → verified laplace_droplet 1.957/0.1596) is well-documented and independently confirmed. No tampering detected. Verdict: PASS."
+}
