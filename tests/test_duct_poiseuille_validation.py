@@ -1,6 +1,6 @@
 """Tests for the D3Q27 square-duct Poiseuille anchor (physical-accuracy evidence).
 
-The point of these tests is *not* "the code ran": they bind the published
+The point of these tests is *not* "the code ran": they bind the generated
 artifact to a re-executable measurement and to closed-form references, and
 they include controls that must fail if the acceptance loses discriminating
 power (a wrong-viscosity reference must be rejected; a quarter-length run must
@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import json
 import math
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -30,12 +32,16 @@ from tensorlbm.duct_poiseuille_validation import (
     run_duct_case,
 )
 
-ARTIFACT = (
-    Path(__file__).resolve().parents[1]
-    / "artifacts"
-    / "duct_poiseuille_validation"
-    / "results.json"
-)
+
+@pytest.fixture(scope="module")
+def artifact_path(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    path = tmp_path_factory.mktemp("duct_poiseuille_validation") / "results.json"
+    subprocess.run(
+        [sys.executable, "-m", "tensorlbm.duct_poiseuille_validation", "--json", str(path)],
+        cwd=Path(__file__).resolve().parents[1],
+        check=True,
+    )
+    return path
 
 
 @pytest.fixture(autouse=True)
@@ -132,13 +138,13 @@ def test_mrt_reduces_to_bgk_in_the_all_rates_limit() -> None:
 
 
 # --------------------------------------------------------------------------- #
-# 4. the published artifact must be self-consistent and still passing
+# 4. fresh evidence must be self-consistent and pass the published gates
 # --------------------------------------------------------------------------- #
 
 
-def test_artifact_exists_and_its_checks_pass() -> None:
-    assert ARTIFACT.exists(), "missing artifact: run python -m tensorlbm.duct_poiseuille_validation"
-    data = json.loads(ARTIFACT.read_text())
+def test_artifact_exists_and_its_checks_pass(artifact_path: Path) -> None:
+    assert artifact_path.is_file()
+    data = json.loads(artifact_path.read_text(encoding="utf-8"))
     assert data["all_checks_passed"] is True, [c for c in data["checks"] if not c["passed"]]
     assert len(data["checks"]) >= 9, "vacuous check list"
     for name in (
@@ -151,14 +157,14 @@ def test_artifact_exists_and_its_checks_pass() -> None:
         assert any(c["name"] == name for c in data["checks"]), name
 
 
-def test_artifact_sha256_matches_its_own_content() -> None:
-    data = json.loads(ARTIFACT.read_text())
+def test_artifact_sha256_matches_its_own_content(artifact_path: Path) -> None:
+    data = json.loads(artifact_path.read_text(encoding="utf-8"))
     payload = {k: v for k, v in data.items() if k != "artifact_sha256"}
     assert data["artifact_sha256"] == _canonical_sha256(payload)
 
 
-def test_artifact_ladder_is_monotone_and_passes_the_profile_gate() -> None:
-    data = json.loads(ARTIFACT.read_text())
+def test_artifact_ladder_is_monotone_and_passes_the_profile_gate(artifact_path: Path) -> None:
+    data = json.loads(artifact_path.read_text(encoding="utf-8"))
     errors = data["ladder_errors"]
     assert len(errors) >= 3
     assert all(b < a for a, b in zip(errors, errors[1:])), errors
@@ -166,8 +172,10 @@ def test_artifact_ladder_is_monotone_and_passes_the_profile_gate() -> None:
     assert all(1.5 < order < 2.5 for order in data["observed_orders"]), data["observed_orders"]
 
 
-def test_artifact_records_withholding_and_forcing_convention_disclosure() -> None:
-    data = json.loads(ARTIFACT.read_text())
+def test_artifact_records_withholding_and_forcing_convention_disclosure(
+    artifact_path: Path,
+) -> None:
+    data = json.loads(artifact_path.read_text(encoding="utf-8"))
     assert "WITHHELD" in data["general_capability_matrix_effect"]
     controls = {c["control"]: c for c in data["controls"]}
     # the forcing convention on solid cells must be disclosed, not hidden

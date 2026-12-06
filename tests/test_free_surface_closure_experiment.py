@@ -99,7 +99,9 @@ def test_real_step_matrix_records_independent_inventory_ledger_ownership_and_top
     )
 
 
-def test_experiment_is_reproducible_and_never_promotes_withheld_diagnostics_to_pass() -> None:
+def test_experiment_is_reproducible_and_never_promotes_withheld_diagnostics_to_pass(
+    float64_default_dtype,
+) -> None:
     first = run_free_surface_closure_experiment()
     second = run_free_surface_closure_experiment()
 
@@ -113,9 +115,9 @@ def test_invalid_topology_is_fail_closed_with_retained_reason() -> None:
     flags = torch.full(shape, GAS, dtype=torch.int8)
     flags[:, :, 1] = LIQUID
     flags[:, :, 2] = GAS  # direct D3Q19 L/G link: invalid before a solver update
-    fill = torch.where(flags == LIQUID, torch.ones(shape), torch.zeros(shape))
-    zero = torch.zeros(shape)
-    f = equilibrium3d(torch.ones(shape), zero, zero, zero)
+    zero = torch.zeros(shape, dtype=torch.float32)
+    fill = torch.where(flags == LIQUID, torch.ones_like(zero), zero)
+    f = equilibrium3d(torch.ones_like(zero), zero, zero, zero)
     solid = torch.zeros(shape, dtype=torch.bool)
 
     report = run_free_surface_closure_experiment(
@@ -137,10 +139,10 @@ def test_nonfinite_state_is_fail_closed_with_retained_reason() -> None:
     flags[:, :, 0] = INTERFACE
     flags[:, :, 2] = INTERFACE
     flags[:, :, 3:] = LIQUID
-    fill = torch.where(flags == LIQUID, torch.ones(shape), torch.zeros(shape))
+    zero = torch.zeros(shape, dtype=torch.float32)
+    fill = torch.where(flags == LIQUID, torch.ones_like(zero), zero)
     fill[flags == INTERFACE] = 0.5
-    zero = torch.zeros(shape)
-    f = equilibrium3d(torch.ones(shape), zero, zero, zero)
+    f = equilibrium3d(torch.ones_like(zero), zero, zero, zero)
     f[0, 0, 0, 0] = float("nan")
     solid = torch.zeros(shape, dtype=torch.bool)
 
@@ -170,8 +172,8 @@ def test_experiment_fails_closed_on_malformed_extra_case(extra_case, message: st
 @pytest.mark.parametrize("bad_dtype", [torch.int64, torch.float64, torch.bool])
 def test_experiment_rejects_non_float32_field_bytes(bad_dtype: torch.dtype) -> None:
     shape = (3, 3, 5)
-    f = equilibrium3d(torch.ones(shape), torch.zeros(shape), torch.zeros(shape), torch.zeros(shape))
-    fill = torch.zeros(shape)
+    fill = torch.zeros(shape, dtype=torch.float32)
+    f = equilibrium3d(torch.ones_like(fill), fill, fill, fill)
     flags = torch.full(shape, GAS, dtype=torch.int8)
     solid = torch.zeros(shape, dtype=torch.bool)
     bad_f = f.to(bad_dtype)
@@ -188,8 +190,8 @@ def test_experiment_rejects_non_float32_field_bytes(bad_dtype: torch.dtype) -> N
 @pytest.mark.parametrize("field_name", ["f", "fill", "flags", "solid"])
 def test_experiment_rejects_sparse_case_fields(field_name: str) -> None:
     shape = (3, 3, 5)
-    f = equilibrium3d(torch.ones(shape), torch.zeros(shape), torch.zeros(shape), torch.zeros(shape))
-    fill = torch.zeros(shape)
+    fill = torch.zeros(shape, dtype=torch.float32)
+    f = equilibrium3d(torch.ones_like(fill), fill, fill, fill)
     flags = torch.full(shape, GAS, dtype=torch.int8)
     solid = torch.zeros(shape, dtype=torch.bool)
     fields = {"f": f, "fill": fill, "flags": flags, "solid": solid}
@@ -229,8 +231,8 @@ def test_experiment_rejects_non_tuple_extra_cases() -> None:
 
 def test_experiment_rejects_nonpositive_requested_steps() -> None:
     shape = (3, 3, 5)
-    f = equilibrium3d(torch.ones(shape), torch.zeros(shape), torch.zeros(shape), torch.zeros(shape))
-    fill = torch.zeros(shape)
+    fill = torch.zeros(shape, dtype=torch.float32)
+    f = equilibrium3d(torch.ones_like(fill), fill, fill, fill)
     flags = torch.full(shape, GAS, dtype=torch.int8)
     solid = torch.zeros(shape, dtype=torch.bool)
     with pytest.raises(ClosureExperimentError, match="positive"):
