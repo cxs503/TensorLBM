@@ -17,7 +17,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.gpu_core_path import (
     GPUCorePathConfig,
@@ -25,7 +26,8 @@ from tensorlbm.gpu_core_path import (
     channel_analytic_velocity,
 )
 
-out = Path(__file__).resolve().parent
+out = ROOT / "artifacts" / "nebb_bodyforce_round2"
+out.mkdir(parents=True, exist_ok=True)
 
 
 def run_repo(nx, ny, nz, tau, u_max, steps):
@@ -44,8 +46,7 @@ def run_repo(nx, ny, nz, tau, u_max, steps):
 y10, u10, ref10 = run_repo(8, 10, 8, 1.1, 0.05, 8000)
 # OSS D2Q9 reference (from board-audit rerun)
 oss = json.loads(
-    (Path(__file__).resolve().parents[1] / ".." / "m17963" / "docs" / "board_audit"
-     / "m17963" / "rerun" / "xval_nebb_bodyforce_driver.json").read_text()
+    (ROOT / "docs/board_audit/m17963/rerun/xval_nebb_bodyforce_driver.json").read_text()
 )["runs"]["vivsim_bgk_edm"]["ux_profile"]
 oss = np.array(oss)
 

@@ -50,7 +50,8 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.gpu_core_path import (
     GPUCorePathConfig,
@@ -98,7 +99,8 @@ def run_repo_channel(nx, ny, nz, tau, u_max_target, steps):
 
 
 def main():
-    out = Path(__file__).resolve().parent
+    out = ROOT / "artifacts" / "nebb_bodyforce_round2"
+    out.mkdir(parents=True, exist_ok=True)
     res = {
         "anchor": "XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S",
         "round": 2,
@@ -133,8 +135,7 @@ def main():
     # ---- OSS reference (vivsim D2Q9) from the board-audit rerun ----------- #
     # The audit independently reproduced the OSS arm (bit-identical JSON).
     audit_json = (
-        Path(__file__).resolve().parents[1]
-        / ".." / "m17963" / "docs" / "board_audit" / "m17963" / "rerun" / "xval_nebb_bodyforce_driver.json"
+        ROOT / "docs/board_audit/m17963/rerun/xval_nebb_bodyforce_driver.json"
     )
     if audit_json.exists():
         oss = json.loads(audit_json.read_text())

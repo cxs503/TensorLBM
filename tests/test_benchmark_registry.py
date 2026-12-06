@@ -913,6 +913,12 @@ class BenchmarkRegistryTests(unittest.TestCase):
             )
         self.assertFalse((ROOT / graph_handoff["retired_legacy_directory"]).exists())
         self.assertEqual(graph_handoff["scientific_acceptance"], "not_evaluated")
+        nebb_handoff_path = "docs/architecture/migrations/nebb-round2-loose-assets-2026-12-07.json"
+        nebb_handoff = json.loads((ROOT / nebb_handoff_path).read_text())
+        nebb_paths = {entry["old_path"]: entry for entry in nebb_handoff["entries"]}
+        self.assertEqual(len(nebb_paths), 6)
+        self.assertEqual(nebb_handoff["scientific_acceptance"], "not_evaluated")
+        handoffs = graph_paths | mpi_round2_paths | nebb_paths
         for group in ledger["groups"]:
             directory = group["case_directory"]
             owner = directory if "/case_pool/" in directory else f"xval:{Path(directory).name}"
@@ -921,7 +927,6 @@ class BenchmarkRegistryTests(unittest.TestCase):
             variant = case["variants"][0]
             self.assertEqual(variant["path"], directory)
             registered = {p for field in fields for p in variant.get(field, [])}
-            handoffs = graph_paths | mpi_round2_paths
             paths = [
                 handoffs[path]["new_path"] if path in handoffs else path
                 for path in group["legacy_files"]
@@ -943,6 +948,13 @@ class BenchmarkRegistryTests(unittest.TestCase):
         nebb = records["xval:nebb_steady_followup_rounds"]["variants"][0]
         self.assertIn(shared, nebb["evidence"])
         self.assertNotIn(shared, nebb["results"])
+        self.assertIn(nebb_handoff_path, nebb["evidence"])
+        for entry in nebb_paths.values():
+            new_path = entry["new_path"]
+            self.assertFalse((ROOT / entry["old_path"]).exists())
+            if new_path.endswith(".json"):
+                self.assertTrue(entry["byte_identical"])
+                self.assertIn(new_path, nebb["results"])
         early = records["xval:nebb_steady_early_rounds"]["variants"][0]
         self.assertEqual(
             early["results"], ["docs/board_audit/m17963/rerun/xval_nebb_bodyforce_driver.json"]
@@ -998,7 +1010,22 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 self.assertEqual(entry["git_blob"], original["original_git_blob"])
                 self.assertEqual(entry["sha256"], expected_sha)
                 path = entry["new_path"]
-            if path in mpi_round2_tools:
+            if path in nebb_paths:
+                entry = nebb_paths.pop(path)
+                self.assertEqual(entry["original_sha256"], expected_sha)
+                self.assertEqual(entry["original_git_blob"], original["original_git_blob"])
+                raw = (ROOT / entry["new_path"]).read_bytes()
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), entry["candidate_sha256"])
+                for edit in reversed(entry["path_edits"]):
+                    self.assertEqual(raw.count(edit["relocated"].encode()), 1)
+                    raw = raw.replace(edit["relocated"].encode(), edit["original"].encode())
+            elif path == nebb_handoff["published_report"]["path"]:
+                report = nebb_handoff["published_report"]
+                published = (ROOT / path).read_bytes()
+                self.assertEqual(hashlib.sha256(published).hexdigest(), report["candidate_sha256"])
+                raw = published[: report["original_size_bytes"]]
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), report["original_sha256"])
+            elif path in mpi_round2_tools:
                 entry = mpi_round2_tools.pop(path)
                 raw = (ROOT / path).read_bytes()
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), entry["candidate"]["sha256"])
@@ -1027,6 +1054,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(raw).hexdigest(), expected_sha, path)
         self.assertFalse(mass_paths)
         self.assertFalse(graph_paths)
+        self.assertFalse(nebb_paths)
         self.assertFalse(mpi_round2_paths)
         self.assertFalse(mpi_round2_tools)
         self.assertFalse(replacements)

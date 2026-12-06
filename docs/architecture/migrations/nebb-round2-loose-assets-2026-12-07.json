@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "base_main": "04e6c7bd042f15a5719c12b842a4a94622f49784",
+  "base_main_tree": "9a3829a045e2549b9b3c0acd8c71ef86e134828c",
+  "prior_candidate": "78a130bea6f31092e13a7330c7c19b8259e67475",
+  "case_id": "xval:nebb_steady_followup_rounds",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_xval_paths_at_main": 272,
+  "tracked_xval_paths_in_candidate": 255,
+  "entries": [
+    {
+      "old_path": "xval/make_xval_figure_r2.py",
+      "new_path": "development/verification/nebb_bodyforce_round2/make_xval_figure_r2.py",
+      "original_git_blob": "526e6da41facfebd8e0aa3d986c5ce8a74f57e53",
+      "original_mode": "100644",
+      "original_sha256": "f9b66eea5e52c58dcc24e0d80635f2f73ac45f0f41de87b405eb070063799427",
+      "original_size_bytes": 2249,
+      "candidate_sha256": "de4ff90186e6668886d33b1ede152e6c70bcfbb601cafc7f332c0ed078e4b62e",
+      "byte_identical": false,
+      "path_edits": [
+        {
+          "original": "sys.path.insert(0, str(Path(__file__).resolve().parents[1] / \"src\"))",
+          "relocated": "ROOT = Path(__file__).resolve().parents[3]\nsys.path.insert(0, str(ROOT / \"src\"))"
+        },
+        {
+          "original": "out = Path(__file__).resolve().parent",
+          "relocated": "out = ROOT / \"artifacts\" / \"nebb_bodyforce_round2\"\nout.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "original": "(Path(__file__).resolve().parents[1] / \"..\" / \"m17963\" / \"docs\" / \"board_audit\"\n     / \"m17963\" / \"rerun\" / \"xval_nebb_bodyforce_driver.json\").read_text()",
+          "relocated": "(ROOT / \"docs/board_audit/m17963/rerun/xval_nebb_bodyforce_driver.json\").read_text()"
+        }
+      ],
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/xval/make_xval_figure_r2.py"
+    },
+    {
+      "old_path": "xval/probe_real_repo_channel.py",
+      "new_path": "development/verification/nebb_bodyforce_round2/probe_real_repo_channel.py",
+      "original_git_blob": "0ae48110d4573e6543253c3677272cac8a4b55fc",
+      "original_mode": "100644",
+      "original_sha256": "8b402857fef8b908e4b759ec6e605c072f45db08d3231f9811fbed5a90f11ef2",
+      "original_size_bytes": 3445,
+      "candidate_sha256": "2531e913cd6a669551f27cb0972e45df7dbbd867d41b774e6ac223cd10e8912c",
+      "byte_identical": false,
+      "path_edits": [
+        {
+          "original": "sys.path.insert(0, str(Path(__file__).resolve().parents[1] / \"src\"))",
+          "relocated": "ROOT = Path(__file__).resolve().parents[3]\nsys.path.insert(0, str(ROOT / \"src\"))"
+        },
+        {
+          "original": "out = Path(__file__).resolve().parent / \"probe_real_repo_channel.json\"",
+          "relocated": "out = ROOT / \"artifacts\" / \"nebb_bodyforce_round2\" / \"probe_real_repo_channel.json\"\n    out.parent.mkdir(parents=True, exist_ok=True)"
+        }
+      ],
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/xval/probe_real_repo_channel.py"
+    },
+    {
+      "old_path": "xval/xval_nebb_bodyforce_driver_r2.py",
+      "new_path": "development/verification/nebb_bodyforce_round2/xval_nebb_bodyforce_driver_r2.py",
+      "original_git_blob": "dc69616efa00a2ec85ae1945a4982932c033cd15",
+      "original_mode": "100644",
+      "original_sha256": "0bd66d53cb1e02f9bed60f0b5b52f48ffbe30c936ae453412c28904ade460ae1",
+      "original_size_bytes": 9530,
+      "candidate_sha256": "d1a229294c793bc0988fc15cdd700ec980ba2eefdd3f2ac0a1498a99d69256d8",
+      "byte_identical": false,
+      "path_edits": [
+        {
+          "original": "sys.path.insert(0, str(Path(__file__).resolve().parents[1] / \"src\"))",
+          "relocated": "ROOT = Path(__file__).resolve().parents[3]\nsys.path.insert(0, str(ROOT / \"src\"))"
+        },
+        {
+          "original": "out = Path(__file__).resolve().parent",
+          "relocated": "out = ROOT / \"artifacts\" / \"nebb_bodyforce_round2\"\n    out.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "original": "Path(__file__).resolve().parents[1]\n        / \"..\" / \"m17963\" / \"docs\" / \"board_audit\" / \"m17963\" / \"rerun\" / \"xval_nebb_bodyforce_driver.json\"",
+          "relocated": "ROOT / \"docs/board_audit/m17963/rerun/xval_nebb_bodyforce_driver.json\""
+        }
+      ],
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/xval/xval_nebb_bodyforce_driver_r2.py"
+    },
+    {
+      "old_path": "xval/insert_verdict_r2.sql",
+      "new_path": "development/verification/nebb_bodyforce_round2/insert_verdict_r2.sql",
+      "original_git_blob": "a41288b0d87f70538780bb37c46645c9518dd669",
+      "original_mode": "100644",
+      "original_sha256": "a28e374c04cac25da21e466bf2e42e78e09d14cfd89eb7ebf7f3df4ab5c5c74e",
+      "original_size_bytes": 3969,
+      "candidate_sha256": "a28e374c04cac25da21e466bf2e42e78e09d14cfd89eb7ebf7f3df4ab5c5c74e",
+      "byte_identical": true,
+      "path_edits": [],
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/xval/insert_verdict_r2.sql"
+    },
+    {
+      "old_path": "xval/probe_real_repo_channel.json",
+      "new_path": "benchmarks/cross_validation/nebb_steady_followup_rounds/evidence/round2/probe_real_repo_channel.json",
+      "original_git_blob": "b958097324f2e05aa714ae08dcc1f23c3d278334",
+      "original_mode": "100644",
+      "original_sha256": "11a417b96f57e2b255e045135e0bdfa84a2af0d7bfe089d947ebf6f35d868016",
+      "original_size_bytes": 1301,
+      "candidate_sha256": "11a417b96f57e2b255e045135e0bdfa84a2af0d7bfe089d947ebf6f35d868016",
+      "byte_identical": true,
+      "path_edits": [],
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/xval/probe_real_repo_channel.json"
+    },
+    {
+      "old_path": "xval/xval_nebb_bodyforce_driver_r2.json",
+      "new_path": "benchmarks/cross_validation/nebb_steady_followup_rounds/evidence/round2/xval_nebb_bodyforce_driver_r2.json",
+      "original_git_blob": "c1d21dc84111517ed11d5d3d32eb7bb3c7f93a19",
+      "original_mode": "100644",
+      "original_sha256": "e75d28f4e21020afe54c1edddc0ca98af3ec7c0a5d880b8ec954cebc445c17f8",
+      "original_size_bytes": 3379,
+      "candidate_sha256": "e75d28f4e21020afe54c1edddc0ca98af3ec7c0a5d880b8ec954cebc445c17f8",
+      "byte_identical": true,
+      "path_edits": [],
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/xval/xval_nebb_bodyforce_driver_r2.json"
+    }
+  ],
+  "published_report": {
+    "path": "xval/REPORT_XVAL_NEBB_BODYFORCE_R2.md",
+    "original_sha256": "42ecb00c7848caa0af10bcfef007e13861009959ecee7065c8316255642dc4c3",
+    "candidate_sha256": "009c28f777e4247e606c8eb3092f4650015fc5d18c72f0a634337e0671bccfd9",
+    "original_size_bytes": 6544,
+    "original_bytes_preserved_as_prefix": true,
+    "immutable_original_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/xval/REPORT_XVAL_NEBB_BODYFORCE_R2.md"
+  },
+  "retained_later_report": "xval/REPORT_XVAL_NEBB_BODYFORCE_R3.md",
+  "dependencies": {
+    "canonical_solver": {
+      "path": "src/tensorlbm/gpu_core_path.py",
+      "sha256": "45f386ec1f42438ddd4d9d0516288d784e008e9981609ac581b8f37152441de0"
+    },
+    "original_oss_reference": {
+      "path": "docs/board_audit/m17963/rerun/xval_nebb_bodyforce_driver.json",
+      "sha256": "c62ff2bd899b4a4e0aa00b5a939c15742e7bfdb18b110dac40066bcc39f2c197",
+      "exact_r2_fields": [
+        "ux_profile",
+        "err_global_vs_analytic",
+        "max_rel_err_vs_analytic_interior"
+      ]
+    },
+    "runtime": [
+      "NumPy",
+      "PyTorch",
+      "Matplotlib (figure only)"
+    ],
+    "new_ignored_output_directory": "artifacts/nebb_bodyforce_round2/",
+    "missing_original_figure": "xval/xval_nebb_bodyforce_r2_profile.png"
+  },
+  "verification": {
+    "original_bytes_recoverable": true,
+    "source_compilation_passed": true,
+    "full_scientific_replay": false,
+    "database_mutation_performed": false,
+    "runnable_modules_import_and_callable_surface_match_from_outside_checkout": true,
+    "figure_source_compiled_without_importing_the_top_level_solver_run": true,
+    "output_directory_is_git_ignored": true
+  },
+  "scientific_acceptance": "not_evaluated"
+}

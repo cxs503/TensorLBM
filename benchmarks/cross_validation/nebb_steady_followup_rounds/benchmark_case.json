@@ -22,9 +22,9 @@
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/run_xval_r6_driver_consistency.py",
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/run_xval_r7_drive_width_ab.py",
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/run_xval_r7b_order_refine.py",
-    "xval/make_xval_figure_r2.py",
-    "xval/probe_real_repo_channel.py",
-    "xval/xval_nebb_bodyforce_driver_r2.py"
+    "development/verification/nebb_bodyforce_round2/make_xval_figure_r2.py",
+    "development/verification/nebb_bodyforce_round2/probe_real_repo_channel.py",
+    "development/verification/nebb_bodyforce_round2/xval_nebb_bodyforce_driver_r2.py"
   ],
   "config": [
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/predeclared.json",
@@ -61,8 +61,8 @@
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/r7/drive_width_ab.json",
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/r7/evidence_r7.json",
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/results.json",
-    "xval/probe_real_repo_channel.json",
-    "xval/xval_nebb_bodyforce_driver_r2.json"
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/evidence/round2/probe_real_repo_channel.json",
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/evidence/round2/xval_nebb_bodyforce_driver_r2.json"
   ],
   "evidence": [
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/corepath/nebb_bodyforce_xval.svg",
@@ -75,7 +75,7 @@
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/make_report_r6.py",
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/make_report_r7.py",
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/repro_all.sh",
-    "xval/insert_verdict_r2.sql",
+    "development/verification/nebb_bodyforce_round2/insert_verdict_r2.sql",
     "docs/architecture/migrations/remaining-xval-rounds-index-2026-11-28.json",
     "development/verification/nebb_bodyforce_pre_r8/artifacts/README.md",
     "development/verification/nebb_bodyforce_pre_r8/artifacts/corepath/result.json",
@@ -94,6 +94,7 @@
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/insert_verdict_m29164.py",
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/make_provenance.py",
     "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/make_report_r8.py",
-    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/post_report_m29164.py"
+    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/post_report_m29164.py",
+    "docs/architecture/migrations/nebb-round2-loose-assets-2026-12-07.json"
   ]
 }

@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [NEBB Round 2 loose-asset ledger](migrations/nebb-round2-loose-assets-2026-12-07.json)
+places three drivers and the historical SQL under development, moves the
+two original result JSONs beside their case, and preserves both report URLs.
+
 The [mass-transfer, partial-slip and cavitation driver ledger](migrations/mass-transfer-slip-cavitation-drivers-2026-12-07.json)
 archives three campaign toolchains. The public reports keep their URLs and
 the available cavitation figures retain their original bytes.

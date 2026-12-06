@@ -16,7 +16,8 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.gpu_core_path import (
     GPUCorePathConfig,
@@ -82,7 +83,8 @@ def main():
         "u_got": u_got_np.tolist(),
         "u_ref": u_ref.tolist(),
     }
-    out = Path(__file__).resolve().parent / "probe_real_repo_channel.json"
+    out = ROOT / "artifacts" / "nebb_bodyforce_round2" / "probe_real_repo_channel.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=2))
     print(json.dumps(res["metrics"], indent=2))
     print("wrote", out)

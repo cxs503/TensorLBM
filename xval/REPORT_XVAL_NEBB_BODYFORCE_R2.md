@@ -126,3 +126,23 @@ grid).  The OSS reference arm is the *comparison* arm, not the deliverable.
   * `xval/probe_real_repo_channel.py` / `.json` — F1/F3 probe
   * `xval/make_xval_figure_r2.py`, `xval/xval_nebb_bodyforce_r2_profile.png`
   * `docs/board_audit/m17963/AUDIT_m17759.md` — the audit this round remediates
+
+
+## Current checkout paths
+
+The original Round 2 records above retain their original text and measurements.
+Use these paths from the current checkout.
+
+| Asset | Location |
+| --- | --- |
+| `make_xval_figure_r2.py` | [Current file](../development/verification/nebb_bodyforce_round2/make_xval_figure_r2.py) |
+| `probe_real_repo_channel.py` | [Current file](../development/verification/nebb_bodyforce_round2/probe_real_repo_channel.py) |
+| `xval_nebb_bodyforce_driver_r2.py` | [Current file](../development/verification/nebb_bodyforce_round2/xval_nebb_bodyforce_driver_r2.py) |
+| `insert_verdict_r2.sql` | [Current file](../development/verification/nebb_bodyforce_round2/insert_verdict_r2.sql) |
+| `probe_real_repo_channel.json` | [Current file](../benchmarks/cross_validation/nebb_steady_followup_rounds/evidence/round2/probe_real_repo_channel.json) |
+| `xval_nebb_bodyforce_driver_r2.json` | [Current file](../benchmarks/cross_validation/nebb_steady_followup_rounds/evidence/round2/xval_nebb_bodyforce_driver_r2.json) |
+
+The original profile PNG was unavailable in the tracked tree. A new run would
+write it to the ignored `artifacts/nebb_bodyforce_round2/` directory. The
+[migration ledger](../docs/architecture/migrations/nebb-round2-loose-assets-2026-12-07.json)
+records the input reference and original file checksums.
