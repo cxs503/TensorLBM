@@ -21,7 +21,8 @@ import torch
 import math
 
 # Add src to path
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
+REPO_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from tensorlbm.cavitation_airfoil import (
     CavitationFlowConfig,
@@ -194,7 +195,7 @@ def main():
     results = run_validation_matrix()
     
     # Save results
-    output_dir = Path(__file__).parent.parent / "artifacts" / "p40w3_n02"
+    output_dir = REPO_ROOT / "artifacts" / "p40w3_n02"
     output_dir.mkdir(parents=True, exist_ok=True)
     
     output_file = output_dir / "validation_results.json"

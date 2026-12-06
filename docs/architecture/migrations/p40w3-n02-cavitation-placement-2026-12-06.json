@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "base_main": "d7537b8a6d4823f42a52e2e4f0bae3a53684fe86",
+  "base_main_tree": "fb1746da82c017acc1b1b449367923aa54416782",
+  "migration_branch_prior_head": "8ba1d84d3fa23994853bb5a6a00e1374520f1f13",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "main_tracked_script_paths": 467,
+  "candidate_tracked_script_paths": 430,
+  "entries": [
+    {
+      "old_path": "scripts/p40w3_n02_figures.py",
+      "new_path": "development/verification/p40w3_n02_cavitation/p40w3_n02_figures.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "b6625f4b5a93bb9be1a1c6f46ec312cdda3be4aa",
+      "original_size_bytes": 8725,
+      "original_sha256": "356c0d4ec81d2f71028d7da1788ac5baf5fdc8097a7dea80a63b3721bfbc1a24",
+      "candidate_sha256": "90ac3885a95d77af1b2e2dc7a6130956cf1c6d4f4e30974c46a401e71b51c992",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/d7537b8a6d4823f42a52e2e4f0bae3a53684fe86/scripts/p40w3_n02_figures.py"
+    },
+    {
+      "old_path": "scripts/p40w3_n02_validation_campaign.py",
+      "new_path": "development/verification/p40w3_n02_cavitation/p40w3_n02_validation_campaign.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "1ee9a87d36f9a9c547ab4e38c2f682ae9dfafe93",
+      "original_size_bytes": 9381,
+      "original_sha256": "4fbc6c9b9021386c3d744fc4ccd2908f7c78e960bb3dedbf29829c276aaf3753",
+      "candidate_sha256": "012606538a5da4a7d5a69a3563df4ab69d13a185cb3b2edb7936257c476731e0",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/d7537b8a6d4823f42a52e2e4f0bae3a53684fe86/scripts/p40w3_n02_validation_campaign.py"
+    }
+  ],
+  "published_reports": [
+    {
+      "path": "docs/P40W3_N02_cavitation_dynamics_m8517.md",
+      "original_sha256": "83de87ee3fc203ae7a6297fc7dc2f0d069b905307d117b7b7665c4308e89b665",
+      "candidate_sha256": "c0fe92b05432c30cb00b48c2912da03dc902f582948ac95699a2003ef98f182d"
+    },
+    {
+      "path": "docs/reports/MISSION_M8517_SUMMARY.md",
+      "original_sha256": "d9282e217eea1bcbee53efafa2fcb5387928d0ea10ba8112bf043f7ef1561edf",
+      "candidate_sha256": "e550ec104af8036d999a96b47258d3eb3d814cada6170a80e33af018af03bff7"
+    }
+  ],
+  "dependencies": {
+    "canonical_source": "src/tensorlbm/cavitation_airfoil.py",
+    "runtime": [
+      "PyTorch",
+      "NumPy",
+      "Matplotlib"
+    ],
+    "validation_driver_output": "artifacts/p40w3_n02/validation_results.json",
+    "figure_driver_input": "artifacts/p40w3_n02/validation_results.json",
+    "figure_driver_outputs": [
+      "figures/p40w3_n02_cloud_history.png",
+      "figures/p40w3_n02_delta_vs_sigma.png",
+      "figures/p40w3_n02_grid_convergence.png",
+      "figures/p40w3_n02_lcav_vs_sigma.png",
+      "figures/p40w3_n02_pressure_field.png"
+    ]
+  },
+  "verification": {
+    "change": "A checkout-relative anchor is the only driver change. Reversing it recovers the exact original bytes.",
+    "import_check": "Both original and relocated modules expose the same locally defined callables and load the canonical cavitation solver. The relocated modules were imported from outside the checkout without running their main functions.",
+    "published_report_paths_preserved": true,
+    "historical_verdict": "HONEST FAIL",
+    "solver_replay": false,
+    "historical_asset_search": {
+      "mission_head": "2187a31ca36b8c053946c1402bf3dbb619e7778e",
+      "mission_tree": "36d4bec6c63085a10af5cfe89cbb599663cf721a",
+      "mission_git_ref": "refs/heads/agent/m8517",
+      "main_and_mission_head_have_identical_report_and_script_blobs": true,
+      "missing_from_both_trees": [
+        "artifacts/p40w3_n02/summary.json",
+        "artifacts/p40w3_n02/validation_results.json",
+        "artifacts/p40w3_n02/report.json",
+        "figures/p40w3_n02_cloud_history.png",
+        "figures/p40w3_n02_delta_vs_sigma.png",
+        "figures/p40w3_n02_grid_convergence.png",
+        "figures/p40w3_n02_lcav_vs_sigma.png",
+        "figures/p40w3_n02_pressure_field.png",
+        "docs/figures/p40w3_n02_cloud_history.png",
+        "docs/figures/p40w3_n02_delta_vs_sigma.png",
+        "docs/figures/p40w3_n02_grid_convergence.png",
+        "docs/figures/p40w3_n02_lcav_vs_sigma.png",
+        "docs/figures/p40w3_n02_pressure_field.png"
+      ],
+      "mission_commit_reports_filtered_files": 8,
+      "filter_identities_verified": false,
+      "github_actions_runs_found": {
+        "push": 0,
+        "pull_request": 0,
+        "workflow_dispatch": 0
+      }
+    }
+  },
+  "scientific_acceptance": "not_evaluated"
+}

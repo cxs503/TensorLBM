@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P40W3-N02 cavitation ledger](migrations/p40w3-n02-cavitation-placement-2026-12-06.json)
+archives both historical drivers, preserves the published report URLs, and
+records the missing original results and figures.
+
 The [free-surface dispersion campaign ledger](migrations/p485w1-n05-free-surface-dispersion-placement-2026-12-06.json)
 archives both P485W1-N05 drivers and preserves the published report URL.
 

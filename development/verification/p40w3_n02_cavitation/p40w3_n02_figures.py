@@ -11,7 +11,8 @@ import torch
 import numpy as np
 
 matplotlib.use('Agg')
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
+REPO_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from tensorlbm.cavitation_airfoil import (
     CavitationFlowConfig,
@@ -24,7 +25,7 @@ torch.set_num_threads(1)
 
 def load_results():
     """Load validation results."""
-    results_file = Path(__file__).parent.parent / "artifacts" / "p40w3_n02" / "validation_results.json"
+    results_file = REPO_ROOT / "artifacts" / "p40w3_n02" / "validation_results.json"
     with open(results_file) as f:
         return json.load(f)
 
@@ -59,7 +60,7 @@ def plot_lcav_vs_sigma(results):
     ax.set_ylim(0, 0.8)
     
     plt.tight_layout()
-    fig_path = Path(__file__).parent.parent / "figures" / "p40w3_n02_lcav_vs_sigma.png"
+    fig_path = REPO_ROOT / "figures" / "p40w3_n02_lcav_vs_sigma.png"
     fig_path.parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(fig_path, dpi=150, bbox_inches='tight')
     print(f"Saved: {fig_path}")
@@ -94,7 +95,7 @@ def plot_delta_vs_sigma(results):
     ax.set_ylim(0, 0.08)
     
     plt.tight_layout()
-    fig_path = Path(__file__).parent.parent / "figures" / "p40w3_n02_delta_vs_sigma.png"
+    fig_path = REPO_ROOT / "figures" / "p40w3_n02_delta_vs_sigma.png"
     plt.savefig(fig_path, dpi=150, bbox_inches='tight')
     print(f"Saved: {fig_path}")
     plt.close()
@@ -127,7 +128,7 @@ def plot_grid_convergence(results):
     ax2.set_xscale('log')
     
     plt.tight_layout()
-    fig_path = Path(__file__).parent.parent / "figures" / "p40w3_n02_grid_convergence.png"
+    fig_path = REPO_ROOT / "figures" / "p40w3_n02_grid_convergence.png"
     plt.savefig(fig_path, dpi=150, bbox_inches='tight')
     print(f"Saved: {fig_path}")
     plt.close()
@@ -193,7 +194,7 @@ def plot_pressure_field():
     ax.set_aspect('equal')
     
     plt.tight_layout()
-    fig_path = Path(__file__).parent.parent / "figures" / "p40w3_n02_pressure_field.png"
+    fig_path = REPO_ROOT / "figures" / "p40w3_n02_pressure_field.png"
     plt.savefig(fig_path, dpi=150, bbox_inches='tight')
     print(f"Saved: {fig_path}")
     plt.close()
@@ -222,7 +223,7 @@ def plot_cloud_cavitation_history(results):
                     bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.5))
     
     plt.tight_layout()
-    fig_path = Path(__file__).parent.parent / "figures" / "p40w3_n02_cloud_history.png"
+    fig_path = REPO_ROOT / "figures" / "p40w3_n02_cloud_history.png"
     plt.savefig(fig_path, dpi=150, bbox_inches='tight')
     print(f"Saved: {fig_path}")
     plt.close()

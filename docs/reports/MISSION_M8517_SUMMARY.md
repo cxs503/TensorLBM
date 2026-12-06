@@ -57,6 +57,8 @@ L_cav 随网格分辨率非单调变化（cpc=20→25→30→40：0.042→0.030�
 
 ## 产物清单
 
+历史清单记载的 JSON 和五张图片未在 Git 迁移盘点中找到。详见[迁移台账](../architecture/migrations/p40w3-n02-cavitation-placement-2026-12-06.json)。
+
 ### 文档
 - `docs/P40W3_N02_cavitation_dynamics_m8517.md` - 论文级报告（12KB）
 - `artifacts/p40w3_n02/summary.json` - 结构化结果（5KB）
@@ -71,8 +73,8 @@ L_cav 随网格分辨率非单调变化（cpc=20→25→30→40：0.042→0.030�
 - `figures/p40w3_n02_cloud_history.png` - 云空化时间历程
 
 ### 脚本
-- `scripts/p40w3_n02_validation_campaign.py` - 验证矩阵驱动（9KB）
-- `scripts/p40w3_n02_figures.py` - 图表生成（9KB）
+- [`p40w3_n02_validation_campaign.py`](../../development/verification/p40w3_n02_cavitation/p40w3_n02_validation_campaign.py) - 验证矩阵驱动（9KB）
+- [`p40w3_n02_figures.py`](../../development/verification/p40w3_n02_cavitation/p40w3_n02_figures.py) - 图表生成（9KB）
 
 ### 测试
 - `tests/test_cavitation_airfoil.py` - 15 例（几何/源项/算子/指标/谱/集成）
