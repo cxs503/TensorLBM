@@ -17,9 +17,9 @@ Two families of work are exposed:
 
 Usage
 -----
-    PYTHONPATH=src python scripts/p162w1_n05_selfpropulsion_actuator_disk.py \
+    PYTHONPATH=src python development/verification/p162w1_n05_actuator_disk/p162w1_n05_selfpropulsion_actuator_disk.py \
         --case analytic --out-dir artifacts/p162w1_n05
-    PYTHONPATH=src python scripts/p162w1_n05_selfpropulsion_actuator_disk.py \
+    PYTHONPATH=src python development/verification/p162w1_n05_actuator_disk/p162w1_n05_selfpropulsion_actuator_disk.py \
         --case lbm:main --out-dir artifacts/p162w1_n05
 
 All numbers written to disk are computed; nothing is transcribed by hand.

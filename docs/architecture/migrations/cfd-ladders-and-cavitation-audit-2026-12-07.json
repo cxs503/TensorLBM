@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "base_main": "04e6c7bd042f15a5719c12b842a4a94622f49784",
+  "base_main_tree": "9a3829a045e2549b9b3c0acd8c71ef86e134828c",
+  "prior_candidate": "389242451e56ac0ce329f0c654894e7c33bb6d94",
+  "original_task_tree": "2187a31ca36b8c053946c1402bf3dbb619e7778e",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_on_main": 467,
+  "tracked_scripts_on_prior_candidate": 415,
+  "tracked_scripts_after": 411,
+  "entries": [
+    {
+      "old_path": "scripts/p128w3_channel_ladder.py",
+      "new_path": "development/verification/p128w3_cfd_maturity/p128w3_channel_ladder.py",
+      "git_blob": "2833a3ab552a9ff86780530292207115f263bd5a",
+      "git_mode": "100644",
+      "original_sha256": "7a24adcd61a86e1b6663482dedea03667df451ecbec593591162a77ff02551ad",
+      "new_sha256": "7a24adcd61a86e1b6663482dedea03667df451ecbec593591162a77ff02551ad",
+      "size_bytes": 5982,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p128w3_channel_ladder.py"
+    },
+    {
+      "old_path": "scripts/p128w3_vof_ladder.py",
+      "new_path": "development/verification/p128w3_cfd_maturity/p128w3_vof_ladder.py",
+      "git_blob": "2c51bfc70b28f0ebe2a268d888337b15dd9a1d81",
+      "git_mode": "100644",
+      "original_sha256": "b155d88d2e66b1ec2c1ff5919d661a9c06b3c279b8d3f569bd98bffb301bd134",
+      "new_sha256": "b155d88d2e66b1ec2c1ff5919d661a9c06b3c279b8d3f569bd98bffb301bd134",
+      "size_bytes": 4473,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p128w3_vof_ladder.py"
+    },
+    {
+      "old_path": "scripts/p40w3b_n02_cavitation_diagnostics.py",
+      "new_path": "development/verification/p40w3b_n02_cavitation_audit/p40w3b_n02_cavitation_diagnostics.py",
+      "git_blob": "a211855a1f9ff3a64cb3e64a55f8cbfd280d85a1",
+      "git_mode": "100644",
+      "original_sha256": "97698a843c848775a3e2c3db7558c3848551c2ca92bfb94f23c2b4153676a07c",
+      "new_sha256": "e26428f714585c87da3a0f4072e71442f66e9bd7e964af09dea677f4b3c352ed",
+      "size_bytes": 9730,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p40w3b_n02_cavitation_diagnostics.py"
+    },
+    {
+      "old_path": "scripts/p40w3b_n02_figures.py",
+      "new_path": "development/verification/p40w3b_n02_cavitation_audit/p40w3b_n02_figures.py",
+      "git_blob": "61f2458886ea6e604d1eebfaa7fe658421c61e76",
+      "git_mode": "100644",
+      "original_sha256": "e1e0413676ca713e1e7fc4fe19e83704de759c3159b225180aa4407ecc2fe99b",
+      "new_sha256": "fd34b66926dd8112fd3503d109ec6700460e718be870e1b1d4082bf09da66f49",
+      "size_bytes": 6234,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p40w3b_n02_figures.py"
+    }
+  ],
+  "updated_references": [
+    {
+      "path": "docs/P40W3B-N02_cavitation_audit.md",
+      "original_sha256": "8d75315bea2fd7c7429ff120a36acb220550025e8baa63a3a9bd7e9d243d2c9b",
+      "new_sha256": "7ac12f9abef692ed227d1df3bfdca3854b51f3d2eb78114fdcfc2ed038bc8828"
+    },
+    {
+      "path": "tests/test_vof_free_surface.py",
+      "original_sha256": "77fb4f11e7cfcc51d46c229dfbac2655e970041dba39a4c20f1708fdefb00253",
+      "new_sha256": "f06ec38660b2cd074e00a75c19b3794e3fa0cdc0e11ece2131a9509fec507582"
+    }
+  ],
+  "exact_preserved_published_figures": [
+    {
+      "path": "docs/figures/p40w3b_n02_closure_timescales.png",
+      "sha256": "8b0f43a8c366bc949fdb38737a303f31e9c177b57384859478c512809dd54465"
+    },
+    {
+      "path": "docs/figures/p40w3b_n02_divergence.png",
+      "sha256": "106ebbc22e2e5dcb2d7dcdae579b3af6364ee3cb81aceecac86663c8b69aba07"
+    },
+    {
+      "path": "docs/figures/p40w3b_n02_field_map.png",
+      "sha256": "25e4de0fb976526d8543a144a9df11715729d0cce1b1f1c964b777c6a4209485"
+    },
+    {
+      "path": "docs/figures/p40w3b_n02_lcav_vs_sigma.png",
+      "sha256": "8bc9c289901e574ff51ddee91ce9db98f08c965162a1042b6b2d75bba95fde0f"
+    },
+    {
+      "path": "docs/figures/p40w3b_n02_panel_verification.png",
+      "sha256": "b9fad81fe3fe7e2fe08c0b8fc27bac00bdd47bd45eed63e219072b6e1ecceec2"
+    }
+  ],
+  "runtime_dependencies": {
+    "P128W3": [
+      "PyTorch via tensorlbm",
+      "NumPy",
+      "Matplotlib",
+      "launch from repository root for published relative output paths"
+    ],
+    "P40W3B-N02": [
+      "PyTorch",
+      "NumPy",
+      "Matplotlib",
+      "canonical cavitation and panel modules",
+      "prior case JSON for rendering"
+    ]
+  },
+  "compatibility": [
+    {
+      "path": "development/verification/p128w3_cfd_maturity/p128w3_channel_ladder.py",
+      "canonical_module": "tensorlbm.turbulent_channel",
+      "output_path_relative_to_launch_directory": "artifacts/p128w3_cfd_maturity"
+    },
+    {
+      "path": "development/verification/p128w3_cfd_maturity/p128w3_vof_ladder.py",
+      "canonical_module": "tensorlbm.vof_free_surface.ladder",
+      "output_path_relative_to_launch_directory": "artifacts/p128w3_cfd_maturity"
+    },
+    {
+      "path": "development/verification/p40w3b_n02_cavitation_audit/p40w3b_n02_cavitation_diagnostics.py",
+      "cli_help_identical": true,
+      "cli_help_sha256": "4efb8e5727735a82912333c4d33f620243c5db2ac8ea15f372c24263ef9fa870",
+      "artifact_directory": "artifacts/p40w3b_n02"
+    },
+    {
+      "path": "development/verification/p40w3b_n02_cavitation_audit/p40w3b_n02_figures.py",
+      "same_actual_missing_input_at_both_paths": "artifacts/p40w3b_n02/sheet.json",
+      "plotting_and_solver_not_reached": true
+    }
+  ],
+  "missing_historical_output_roots_in_original_and_main": [
+    "artifacts/p40w3b_n02",
+    "artifacts/p128w3_cfd_maturity"
+  ],
+  "original_bytes_verified": true,
+  "scientific_acceptance": "not_evaluated"
+}

@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 from tensorlbm import free_surface_step, init_flags_from_fill, init_mass_from_fill, init_population_from_fill
 
 LIQUID = 1; INTERFACE = 2

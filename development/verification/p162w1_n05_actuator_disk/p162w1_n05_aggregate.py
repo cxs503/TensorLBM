@@ -9,7 +9,7 @@ node criteria C1-C7 with their numbers, writes:
 
 Usage
 -----
-    PYTHONPATH=src python scripts/p162w1_n05_aggregate.py \
+    PYTHONPATH=src python development/verification/p162w1_n05_actuator_disk/p162w1_n05_aggregate.py \
         --in-dir artifacts/p162w1_n05 --out-dir artifacts/p162w1_n05
 """
 
@@ -724,7 +724,7 @@ def main(argv=None) -> int:
 
     (out / "criteria.json").write_text(json.dumps(
         {"mission_id": args.mission_id, "criteria": crit,
-         "runs_present": sorted(runs), "generated_by": "scripts/p162w1_n05_aggregate.py"},
+         "runs_present": sorted(runs), "generated_by": "development/verification/p162w1_n05_actuator_disk/p162w1_n05_aggregate.py"},
         indent=2))
 
     md = build_markdown(analytic, runs, crit, figs)

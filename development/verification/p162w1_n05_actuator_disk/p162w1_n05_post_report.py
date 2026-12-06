@@ -1,13 +1,13 @@
 """Post the P162W1-N05 report payload to the Tensor platform report API.
 
 The payload is ``artifacts/p162w1_n05/report.json`` (produced by
-``scripts/p162w1_n05_aggregate.py``): title / summary / scenario_key /
+``development/verification/p162w1_n05_actuator_disk/p162w1_n05_aggregate.py``): title / summary / scenario_key /
 mission_id / tags / markdown / figures[{name, caption, png_base64}].
 
 Usage
 -----
     TENSOR_AGENT_USER=... TENSOR_AGENT_PASS=... PYTHONPATH=src \
-        python scripts/p162w1_n05_post_report.py
+        python development/verification/p162w1_n05_actuator_disk/p162w1_n05_post_report.py
 """
 
 from __future__ import annotations

@@ -4,7 +4,7 @@ The tests are deliberately cheap (each run is a few dozen grid cells for a few
 dozen steps): they guard the *mechanism* - conservative transport, a
 divergence-free projection, hydrostatic equilibrium and the analytic anchors -
 while the quantitative ladder numbers are produced by
-``scripts/p128w3_vof_ladder.py``.
+``development/verification/p128w3_cfd_maturity/p128w3_vof_ladder.py``.
 """
 
 from __future__ import annotations

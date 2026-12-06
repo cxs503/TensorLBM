@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "pre_merge_main": "04e6c7bd042f15a5719c12b842a4a94622f49784",
+  "main": "a774de6eeab2f4d167b4103d822288982d4e33fc",
+  "main_tree": "242e89890c0a95674b511e389d23ac995a87eae3",
+  "main_source_tree": "e170a34d1eced758a5cf98e4dcdd2c48d6ef0c20",
+  "merged_prs": [
+    {
+      "number": 3307,
+      "commit": "757f45068b7cd3befc75f9fdaa30431930cfc169",
+      "head": "ed8c6981ec62dacbbcb6c540135ecfb4df67dbfd",
+      "merged_at": "2026-12-07T06:58:04+08:00",
+      "coverage_job": 146238901553,
+      "coverage_result": "failure",
+      "tests_failed": 272,
+      "test_errors": 12,
+      "tests_passed": 18784,
+      "taylor_green_test_group": {
+        "junit_artifact": 16015977262,
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0,
+        "includes_native_palabos_analytic_decay_test": true
+      }
+    },
+    {
+      "number": 3308,
+      "commit": "a774de6eeab2f4d167b4103d822288982d4e33fc",
+      "head": "389242451e56ac0ce329f0c654894e7c33bb6d94",
+      "merged_at": "2026-12-07T06:58:21+08:00",
+      "coverage_job": 146266333568,
+      "coverage_result_at_merge": "in_progress"
+    }
+  ],
+  "main_ci_run": 47713308987,
+  "main_ci_result_when_recorded": "pending",
+  "top_level_directories_before": [".github", "app", "benchmarks", "development", "docs", "examples", "models", "scripts", "src", "tests", "tools", "xval"],
+  "top_level_directories_after": [".github", "app", "benchmarks", "development", "docs", "examples", "models", "scripts", "src", "tests", "tools", "xval"],
+  "retired_top_level_directories": [],
+  "tracked_paths": {
+    "scripts": {"pre_merge": 467, "main": 415, "follow_up": 405},
+    "xval": {"pre_merge": 272, "main": 259, "follow_up": 259}
+  },
+  "follow_up_ledgers": [
+    "cfd-ladders-and-cavitation-audit-2026-12-07.json",
+    "suboff-checkpoint-pinned-retrieval-2026-12-07.json",
+    "m407-triage-and-actuator-disk-tools-2026-12-07.json"
+  ],
+  "retained_root_disposition": {
+    "scripts": "Move remaining coupled drivers by owner after confirming working-directory, import and documented launch contracts.",
+    "xval": "Keep active runner and published evidence paths while campaign compatibility is verified.",
+    "models": "Keep the published default checkpoint path pending original-data inference and consumer compatibility. The commit-pinned download and strict CPU load were verified separately."
+  },
+  "scientific_acceptance": "not_evaluated_by_this_handoff"
+}

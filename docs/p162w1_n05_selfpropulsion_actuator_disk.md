@@ -3,8 +3,8 @@
 **节点**：P162W1-N05（战役 P162 第 1 波）
 **仓库**：TensorLBM
 **模块**：`src/tensorlbm/actuator_disk_selfpropulsion.py`
-**驱动**：`scripts/p162w1_n05_selfpropulsion_actuator_disk.py`
-**汇总/判据**：`scripts/p162w1_n05_aggregate.py`
+**驱动**：`development/verification/p162w1_n05_actuator_disk/p162w1_n05_selfpropulsion_actuator_disk.py`
+**汇总/判据**：`development/verification/p162w1_n05_actuator_disk/p162w1_n05_aggregate.py`
 **用例**：`tests/test_actuator_disk_selfpropulsion.py`
 **产物**：`artifacts/p162w1_n05/`（`analytic.json`、`lbm_*.json`、`criteria.json`、`REPORT.md`、`fig_*.png`）
 
@@ -94,7 +94,7 @@ dT/dn  = ρD⁴ (2nK_T − n J dK_T/dJ)
 
 ## 4. 结果
 
-数值结果由 `scripts/p162w1_n05_aggregate.py` 程序化写入 `artifacts/p162w1_n05/REPORT.md`
+数值结果由 `development/verification/p162w1_n05_actuator_disk/p162w1_n05_aggregate.py` 程序化写入 `artifacts/p162w1_n05/REPORT.md`
 与 `criteria.json`（零手抄）；论文级六要素全文见同目录 `REPORT.md`，本仓归档副本为
 `docs/p162w1_n05_selfpropulsion_actuator_disk_RESULTS.md`，原始逐算例诊断在
 `artifacts/p162w1_n05/raw/lbm_*.json`（聚合器只读这些文件）。

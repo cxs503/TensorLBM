@@ -5,6 +5,8 @@
 ## 1) SUBOFF v0.3（平台端到端产物）
 
 - **文件**：[`models/suboff_v0.3.pt`](../models/suboff_v0.3.pt)
+- **固定版本下载**：[SUBOFF v0.3 checkpoint](https://raw.githubusercontent.com/cxs503/TensorLBM/04e6c7bd042f15a5719c12b842a4a94622f49784/models/suboff_v0.3.pt)
+- **下载校验**：SHA-256 `61292065f3878fcd6a98c4f7a73256c3e4542717646ae3f4027a6bda0f4c06d5`。下载后的文件可通过演示命令的 `--checkpoint` 参数指定。[下载与权重加载记录](architecture/migrations/suboff-checkpoint-pinned-retrieval-2026-12-07.json)
 - **来源**：`tensorlbm.ai.suboff_platform_pipeline.SuboffPlatformPipeline` 端到端跑通（数据登记 → 训练作业 → 模型注册）
 - **格式**：PyTorch checkpoint（包含 `encoder`、`decoder`、优化器与调度器状态）
 - **适用场景**：SUBOFF surrogate 流程联调、平台演示、checkpoint 加载验证

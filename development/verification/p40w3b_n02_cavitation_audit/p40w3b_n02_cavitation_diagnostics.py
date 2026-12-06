@@ -15,7 +15,7 @@ transcription).  Three blocks:
 
 Usage::
 
-    python3 scripts/p40w3b_n02_cavitation_diagnostics.py --steps 900 --cpc 50
+    python3 development/verification/p40w3b_n02_cavitation_audit/p40w3b_n02_cavitation_diagnostics.py --steps 900 --cpc 50
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ import torch
 
 torch.set_num_threads(2)
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.cavitation_airfoil import (  # noqa: E402
