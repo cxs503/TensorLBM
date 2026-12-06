@@ -2,8 +2,10 @@
 
 **战役节点**: `p495w4-n04`（承接 `m9103`：该轮给出 Laplace 校准后残余 +4.045%，本轮推导两项律并验证）
 **仓库**: TensorLBM · **模块**: `src/tensorlbm/free_surface_dispersion.py`
-**驱动器**: `scripts/p495w4_n04_final_analysis.py` · **工件**: `artifacts/p495w4_n04_interface_layer/`
+**驱动器**: [`p495w4_n04_final_analysis.py`](../development/verification/p495w4_n04_interface_layer/p495w4_n04_final_analysis.py) · **工件**: `artifacts/p495w4_n04_interface_layer/`
 **测试**: `tests/test_interface_layer_law_p495w4_n04.py`（15 项全绿）
+
+当前仓库可查看[归档工具与路径校验记录](architecture/migrations/p495w4-n04-interface-layer-tools-2026-12-06.json)。本报告引用的原始 `summary.json` 和四张图未随 Git 存档。下文的结果和测试描述来自当时的报告。
 
 ---
 
@@ -72,8 +74,8 @@ $$\min_{c_1\xi, c_2} \sum_i \left[\text{err}_i - \left(-\frac{c_1\xi}{h_i} L_1(k
 ### 2.3 工具链
 
 - **理论模块**: `src/tensorlbm/free_surface_dispersion.py`（新增 `TwoTermLaw`, `fit_two_term_law`）
-- **分析脚本**: `scripts/p495w4_n04_final_analysis.py`
-- **图生成**: `scripts/p495w4_n04_generate_figures.py`
+- **分析脚本**: [`p495w4_n04_final_analysis.py`](../development/verification/p495w4_n04_interface_layer/p495w4_n04_final_analysis.py)
+- **图生成**: [`p495w4_n04_generate_figures.py`](../development/verification/p495w4_n04_interface_layer/p495w4_n04_generate_figures.py)
 - **测试**: `tests/test_interface_layer_law_p495w4_n04.py`（15 项）
 
 ---
@@ -293,8 +295,8 @@ L₁(kh) = kh/sinh(2kh) 单调递减：
 | 文件 | 说明 |
 |---|---|
 | `src/tensorlbm/free_surface_dispersion.py` | 新增 `TwoTermLaw`, `fit_two_term_law` |
-| `scripts/p495w4_n04_final_analysis.py` | 主分析脚本 |
-| `scripts/p495w4_n04_generate_figures.py` | 图生成脚本 |
+| [`p495w4_n04_final_analysis.py`](../development/verification/p495w4_n04_interface_layer/p495w4_n04_final_analysis.py) | 主分析脚本 |
+| [`p495w4_n04_generate_figures.py`](../development/verification/p495w4_n04_interface_layer/p495w4_n04_generate_figures.py) | 图生成脚本 |
 | `tests/test_interface_layer_law_p495w4_n04.py` | 15 项 pytest 测试 |
 | `artifacts/p495w4_n04_interface_layer/summary.json` | 数值结果 |
 | `artifacts/p495w4_n04_interface_layer/fig*.png` | 4 张结果图 |

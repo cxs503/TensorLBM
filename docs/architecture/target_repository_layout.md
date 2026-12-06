@@ -6,6 +6,8 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P495W4-N04 interface-layer ledger](migrations/p495w4-n04-interface-layer-tools-2026-12-06.json) places all five historical analysis and plotting scripts under development. The report keeps its published URL and records the missing original result bundle.
+
 The [backward-facing step Re=100 ledger](migrations/backward-step-re100-renderers-2026-12-05.json)
 places both historical renderers under development and indexes the regenerated
 comparison figure from the existing pending case.
