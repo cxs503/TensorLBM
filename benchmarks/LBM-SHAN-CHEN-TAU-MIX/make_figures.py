@@ -31,12 +31,11 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
-import torch  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from tensorlbm.d2q9 import equilibrium, macroscopic  # noqa: E402
+from tensorlbm.d2q9 import macroscopic  # noqa: E402
 from tensorlbm.multiphase import collide_sc_two_component  # noqa: E402
 
 # reuse the benchmark's helpers (import the module, not re-implement)
@@ -77,7 +76,12 @@ def fig_velocity_field_parity(out_dir: Path) -> Path:
     ax = axes[0]
     ax.scatter(ref_ux.flatten().numpy(), ux_rec.flatten().numpy(), s=40, c="tab:blue", alpha=0.8)
     ax.scatter(
-        ref_ux.flatten().numpy(), ux_rec2.flatten().numpy(), s=40, c="tab:orange", alpha=0.8, marker="x"
+        ref_ux.flatten().numpy(),
+        ux_rec2.flatten().numpy(),
+        s=40,
+        c="tab:orange",
+        alpha=0.8,
+        marker="x",
     )
     lim = [
         min(ref_ux.min().item(), ux_rec.min().item(), ux_rec2.min().item()) - 0.002,

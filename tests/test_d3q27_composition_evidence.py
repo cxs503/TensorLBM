@@ -34,7 +34,7 @@ def test_probe_version_is_declared() -> None:
 def test_expected_source_hash_matches_existing_audit() -> None:
     """The source hash must match the one already locked by the consistency audit."""
     assert (
-        EXPECTED_SOURCE_SHA256 == "434974062b049b79605ede06e6b9853d7da7b3dba97da82f07d15ea57a2554e5"
+        EXPECTED_SOURCE_SHA256 == "3a61afdc9424eb08bffb9f0c273f6bb122f632e6b9d75d42f3156a08e36eb8a8"
     )
 
 

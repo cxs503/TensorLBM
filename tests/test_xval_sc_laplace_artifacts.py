@@ -9,8 +9,8 @@ shipped while the four cited PNGs were missing from the tree.
 The tests here are cheap (no lattice solver is run) and lock the contract:
 
 1. every figure cited in the report exists, is a real PNG and is listed in
-   ``artifacts/figures/PROVENANCE.json`` with a matching sha256, so a figure
-   cannot go stale with respect to ``artifacts/result.json``;
+   the render receipt with a matching sha256. The historical
+   ``artifacts/figures/PROVENANCE.json`` still records the original figure bytes;
 2. no figure file is orphaned (present on disk but not cited in the report);
 3. the report renders deterministically from ``artifacts/result.json`` through
    ``make_report.py`` — key numbers (``sigma``, ``R2``, per-radius ``dp``, the
@@ -98,8 +98,27 @@ def test_figure_provenance_matches_the_committed_bytes():
     assert prov["result_json"]["sha256"] == _sha256(ART / "result.json")
     assert prov["field_snapshot"]["sha256"] == _sha256(ART / "field_snapshot_R20.json")
     assert set(prov["figures"]) == EXPECTED_FIGURES
-    for name, meta in prov["figures"].items():
+    case = REPO / "benchmarks/cross_validation/shan_chen_laplace_calibration/evidence"
+    render = json.loads((case / "m20921-figure-rerender-2026-12-07.json").read_text())
+    assert render["original_pngs_recovered"] is False
+    assert render["original_figure_manifest"]["sha256"] == _sha256(FIG / "PROVENANCE.json")
+    assert render["historical_result"]["sha256"] == prov["result_json"]["sha256"]
+    assert render["historical_field_summary"]["sha256"] == prov["field_snapshot"]["sha256"]
+
+    field = REPO / render["replayed_field_summary"]["path"]
+    assert render["replayed_field_summary"]["sha256"] == _sha256(field)
+    old_summary = json.loads((ART / "field_snapshot_R20.json").read_text())
+    new_summary = json.loads(field.read_text())
+    assert old_summary.keys() == new_summary.keys()
+    assert render["fresh_minus_historical_field_summary"] == {
+        key: new_summary[key] - old_summary[key] for key in old_summary
+    }
+
+    assert set(render["figures"]) == EXPECTED_FIGURES
+    for name, meta in render["figures"].items():
         path = FIG / name
+        assert REPO / meta["path"] == path
+        assert meta["original_sha256"] == prov["figures"][name]["sha256"]
         assert meta["sha256"] == _sha256(path), f"{name} changed since it was stamped"
         assert meta["bytes"] == path.stat().st_size
 

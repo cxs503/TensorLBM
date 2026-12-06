@@ -92,6 +92,16 @@ def test_doc_image_links_resolve_relative_to_docs():
     assert not missing, f"dead image link(s) in {DOC}: {missing}"
 
 
+@pytest.mark.parametrize("report", [CASE / "README.md", DOC])
+def test_migration_links_resolve_relative_to_each_report(report):
+    links = re.findall(r"\[(?:m29988 历史交差审计|迁移台账)\]\(([^)]+)\)", report.read_text())
+    assert [(report.parent / link).resolve() for link in links] == [
+        REPO / "development/audit/m29988/report_m29988.md",
+        REPO / "docs/architecture/migrations/m29988-mcmp-audit-root-handoff-2026-12-04.json",
+    ]
+    assert all((report.parent / link).is_file() for link in links)
+
+
 def test_doc_and_readme_link_the_same_figure_set():
     readme = {Path(l).name for l in _image_links((CASE / "README.md").read_text())}
     doc = {Path(l).name for l in _image_links(DOC.read_text())}

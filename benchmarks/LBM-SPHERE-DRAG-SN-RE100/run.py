@@ -163,9 +163,7 @@ def run_case(
 
     nu_lb = (tau - 0.5) / 3.0
     re_eff = ulb * D / nu_lb
-    R_lb = cfg.geometry.sphere_radius / (
-        cfg.physics.reference_length / cfg.solver.resolution
-    )
+    R_lb = cfg.geometry.sphere_radius / (cfg.physics.reference_length / cfg.solver.resolution)
     dpS = 0.5 * ulb**2 * math.pi * R_lb**2  # dynamic-pressure reference area
     solid = engine.solid
     nz, ny, nx = solid.shape
@@ -182,8 +180,7 @@ def run_case(
         links = bfl_boundary_link_indices(bfl_mask, bfl_q, lattice="D3Q19")
         if links.n_links != n_links or links.n_wrapped != 0:
             raise RuntimeError(
-                f"link precompute mismatch: {links.n_links} vs {n_links}, "
-                f"wrapped={links.n_wrapped}"
+                f"link precompute mismatch: {links.n_links} vs {n_links}, wrapped={links.n_wrapped}"
             )
         q_min = float(links.link_q.min().item())
         q_max = float(links.link_q.max().item())
@@ -255,16 +252,14 @@ def run_case(
             break
         if step % 2000 == 0:
             el = time.time() - t0
-            print(f"step {step}/{steps} ({el:.0f}s, {el/step*1000:.0f} ms/step)", flush=True)
+            print(f"step {step}/{steps} ({el:.0f}s, {el / step * 1000:.0f} ms/step)", flush=True)
 
     # ---- observable: window-mean Cd over the last `window_frac` of samples ----
     n_win = max(1, int(len(hist) * window_frac))
     win = hist[-n_win:]
     cd_window = sum(e["cd"] for e in win) / len(win)
     cd_prev = (
-        sum(e["cd"] for e in hist[-2 * n_win : -n_win]) / n_win
-        if len(hist) >= 2 * n_win
-        else None
+        sum(e["cd"] for e in hist[-2 * n_win : -n_win]) / n_win if len(hist) >= 2 * n_win else None
     )
     drift_pct = (cd_window - cd_prev) / cd_prev * 100.0 if cd_prev else None
     cd_ref = cd_ref_family(re_eff)
@@ -332,7 +327,9 @@ def main() -> None:
     ap.add_argument("--kernel", choices=["dense", "sparse"], default="sparse")
     ap.add_argument("--sample", type=int, default=50)
     ap.add_argument("--window_frac", type=float, default=0.20)
-    ap.add_argument("--quick", action="store_true", help="small-domain CPU/CI check (not verdict tier)")
+    ap.add_argument(
+        "--quick", action="store_true", help="small-domain CPU/CI check (not verdict tier)"
+    )
     args = ap.parse_args()
 
     # Re=100 anchor: tau = 3·u_lb·D/Re + 0.5  (D3Q19 nu=(tau-0.5)/3)

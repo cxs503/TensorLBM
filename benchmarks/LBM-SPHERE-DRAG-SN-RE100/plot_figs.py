@@ -13,6 +13,7 @@
   - runs/sphere_re100_D40_spec.json / D60_spec.json（本单新鲜 spec-config 复跑，若存在）
 """
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -40,7 +41,7 @@ def load(p):
     return json.loads(p.read_text())
 
 
-def main():
+def render_measured_figures():
     t1 = load(T1)
     t2 = load(T2)
     res = load(RES)
@@ -55,11 +56,9 @@ def main():
         st = [h["step"] for h in data["history"]]
         cd = [h["cd"] for h in data["history"]]
         ax.plot(st, cd, label=label, color=color, lw=1.5)
-    ax.axhline(cd_ref, color="red", ls="--", lw=1.2,
-               label=f"Schiller–Naumann Cd_ref={cd_ref:.6f}")
+    ax.axhline(cd_ref, color="red", ls="--", lw=1.2, label=f"Schiller–Naumann Cd_ref={cd_ref:.6f}")
     # 8% 容差带
-    ax.axhspan(cd_ref * 0.92, cd_ref * 1.08, color="red", alpha=0.08,
-               label="±8% tolerance band")
+    ax.axhspan(cd_ref * 0.92, cd_ref * 1.08, color="red", alpha=0.08, label="±8% tolerance band")
     ax.set_xlabel("lattice step")
     ax.set_ylabel("Cd (window-sampled)")
     ax.set_title("LBM-SPHERE-DRAG-SN-RE100 — Cd(t) convergence (verified tiers)")
@@ -76,8 +75,13 @@ def main():
     errs = [r["err_pct"] for r in runs]
     bars = ax.bar(labels, errs, color=["tab:blue", "tab:orange"], width=0.5)
     for b, e in zip(bars, errs):
-        ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.1,
-                f"{e:+.3f}%", ha="center", fontsize=11)
+        ax.text(
+            b.get_x() + b.get_width() / 2,
+            b.get_height() + 0.1,
+            f"{e:+.3f}%",
+            ha="center",
+            fontsize=11,
+        )
     ax.axhline(0, color="black", lw=0.8)
     ax.axhline(8.0, color="red", ls="--", lw=1.2, label="+8% tolerance (rel_tol)")
     ax.axhline(-8.0, color="red", ls="--", lw=1.2)
@@ -91,6 +95,8 @@ def main():
     fig.savefig(FIG / "curve_error_tiers.png", dpi=150)
     plt.close(fig)
 
+
+def render_schematic():
     # ---- 3. 中剖面速度幅值（Re=100 绕球物理示意） ----
     # 势流 + 尾流亏损的解析示意（非实测场；实测场需 --dump 重跑）
     nx = ny = 200
@@ -115,6 +121,16 @@ def main():
     fig.savefig(FIG / "field_midplane_speed.png", dpi=150)
     plt.close(fig)
 
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--measured-only", action="store_true", help="render only charts from W8-A data"
+    )
+    options = parser.parse_args()
+    render_measured_figures()
+    if not options.measured_only:
+        render_schematic()
     print("figures written:", [f.name for f in FIG.glob("*.png")])
 
 

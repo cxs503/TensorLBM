@@ -12,6 +12,7 @@ This script re-implements the D2Q9 TRT two-component collision independently
 
 The reference formula is transcribed in plain numpy here.
 """
+
 from __future__ import annotations
 
 import json
@@ -24,7 +25,7 @@ import torch
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from tensorlbm.d2q9 import equilibrium, macroscopic, OPPOSITE  # noqa: E402
+from tensorlbm.d2q9 import OPPOSITE, equilibrium, macroscopic  # noqa: E402
 
 LAMBDA_TRT = 3.0 / 16.0
 
@@ -88,7 +89,10 @@ def probe(f1, f2, tau1, tau2, tau_mixing):
     rho1, ux1, uy1 = macroscopic(f1)
     rho2, ux2, uy2 = macroscopic(f2)
     post1, post2 = trt_collide(
-        f1, f2, tau1, tau2,
+        f1,
+        f2,
+        tau1,
+        tau2,
         u_eq="viscous" if tau_mixing == "viscosity_weighted" else "mixture",
     )
     _, px1, py1 = macroscopic(post1)
@@ -103,8 +107,14 @@ def probe(f1, f2, tau1, tau2, tau_mixing):
     uy_rec2 = (jy2 + t2 * (rho2 * py2 - jy2)) / rho2
 
     ref_ux, ref_uy = ref_vel_mix_tau_minus_np(
-        rho1.numpy(), ux1.numpy(), uy1.numpy(),
-        rho2.numpy(), ux2.numpy(), uy2.numpy(), tau1, tau2,
+        rho1.numpy(),
+        ux1.numpy(),
+        uy1.numpy(),
+        rho2.numpy(),
+        ux2.numpy(),
+        uy2.numpy(),
+        tau1,
+        tau2,
     )
     scale = max(float(np.abs(ref_ux).max()), float(np.abs(ref_uy).max()), 1e-300)
     dev = max(
@@ -132,13 +142,19 @@ def main():
                 worst_dev = max(worst_dev, dev)
                 worst_drift = max(worst_drift, drift)
                 results[f"{tau_mixing}/dr{dr:g}/s{seed}"] = {
-                    "rel_dev": dev, "mass_drift": drift,
+                    "rel_dev": dev,
+                    "mass_drift": drift,
                 }
-    print(json.dumps({
-        "independent_trt_worst_rel_dev": worst_dev,
-        "independent_trt_worst_mass_drift": worst_drift,
-        "n_cases": len(results),
-    }, indent=1))
+    print(
+        json.dumps(
+            {
+                "independent_trt_worst_rel_dev": worst_dev,
+                "independent_trt_worst_mass_drift": worst_drift,
+                "n_cases": len(results),
+            },
+            indent=1,
+        )
+    )
     return 0
 
 

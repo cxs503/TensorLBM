@@ -1,0 +1,49 @@
+{
+  "case": "CASE-LBM-KOVASZNAY-EXACT",
+  "arm": "mach refinement (fixed ny, fixed Re, decreasing U0)",
+  "ny": 64,
+  "xmax": 3.0,
+  "rows": [
+    {
+      "u0": 0.03,
+      "ma": 0.05196152422706631,
+      "tau": 0.644,
+      "nu": 0.048,
+      "u_interior_pct": 0.10233090576413754,
+      "v_interior_pct": 0.11247126479762568,
+      "u_full_pct": 0.16542838441435084,
+      "v_full_pct": 2.7108817757075987,
+      "u_interior_max_abs": 0.0008355958723154186
+    },
+    {
+      "u0": 0.015,
+      "ma": 0.025980762113533156,
+      "tau": 0.5720000000000001,
+      "nu": 0.024,
+      "u_interior_pct": 0.028287600948108876,
+      "v_interior_pct": 0.024529261979874057,
+      "u_full_pct": 0.1299397533528836,
+      "v_full_pct": 2.775222779449397,
+      "u_interior_max_abs": 0.000284249326037706
+    },
+    {
+      "u0": 0.0075,
+      "ma": 0.012990381056766578,
+      "tau": 0.536,
+      "nu": 0.012,
+      "u_interior_pct": NaN,
+      "v_interior_pct": NaN,
+      "u_full_pct": NaN,
+      "v_full_pct": NaN,
+      "u_interior_max_abs": NaN
+    }
+  ],
+  "u_halving_ratios": [
+    3.617518005569105,
+    NaN
+  ],
+  "v_halving_ratios": [
+    4.585187474857862,
+    NaN
+  ]
+}

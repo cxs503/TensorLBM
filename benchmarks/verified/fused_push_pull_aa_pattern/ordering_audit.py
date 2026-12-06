@@ -398,7 +398,8 @@ def main() -> int:
     ]
     ctrl = controls(rows[0]["grid"], rows[0]["steps"])
 
-    fig = make_figure(rows, HERE / "figures")
+    out = pathlib.Path(args.out)
+    fig = make_figure(rows, out.parent / "figures")
     result = {
         "anchor": "XVAL-LBM-FUSED-PUSH-PULL-AA-PATTERN",
         "mission": "m29563",
@@ -431,7 +432,6 @@ def main() -> int:
         "controls": ctrl,
         "figures": ([{"name": "fig4_ordering.png", "path": fig}] if fig else []),
     }
-    out = pathlib.Path(args.out)
     out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print(f"[audit] wrote {out}")
 

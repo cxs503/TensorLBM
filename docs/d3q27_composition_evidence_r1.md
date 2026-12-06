@@ -76,3 +76,7 @@ pytest -q tests/test_d3q27_composition_evidence.py
 探针输入明确限定为 `float32`。D3Q27 的 cached moment matrices（`_get_d3q27_mrt_matrices`）无论 population dtype 都返回 `torch.float32` matrix 与 inverse，因此以 `float64` populations 调用 `collide_mrt27` 会在矩阵乘法处以 dtype mismatch `RuntimeError` 失败。该限制由 `test_d3q19_d3q27_mrt_consistency.py::test_d3q27_mrt_documented_float32_only_matrix_limitation` 锁定。
 
 本 artifact 证明的是当前 float32 CPU 路径下的组件级数值一致性；不外推到 float64、GPU/其他加速器、streaming/boundary/forcing 耦合、长时间稳定性或物理解精度。
+
+## 2026-12-06 质量读数复核
+
+探针继续推进同一组 float32 粒子分布，整体质量的求和使用 float64 累加。独立 `math.fsum` 得到相同质量差 `5.53671270608902e-7`，通过既有 `1e-6` 门槛。原 float32 累加得到 `1.9073486328125e-6`。当前源码指纹和两种默认 dtype 的结果见 [复核数据](verification/mrt_component_consistency_2026-12-06.json)。

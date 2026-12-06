@@ -1,0 +1,74 @@
+{
+  "case": "CASE-LBM-KOVASZNAY-EXACT",
+  "lattice": "D2Q9",
+  "collision": "BGK",
+  "reference": "Kovasznay 1948 Proc. Camb. Phil. Soc. 44:58 (DOI 10.1017/S0305004100023999)",
+  "criterion": "velocity-field L2 relative error vs exact solution < 3% at Re=40, N>=128",
+  "criterion_metric_definition": "max(u, v) full-field L2 relative error [%]; both components must be < 3%",
+  "measured": {
+    "u_l2_rel_pct": 0.1590481472334743,
+    "v_l2_rel_pct": 2.5549400463277556,
+    "u_max_rel_pct": 1.1896337530369705,
+    "v_max_rel_pct": 1.5109671247362435,
+    "u_max_abs_over_uref": 0.005615500340908365,
+    "v_max_abs_over_uref": 0.0542394757635699
+  },
+  "velocity_l2_rel_pct": 2.5549400463277556,
+  "verdict": "PASS",
+  "extrap": "none",
+  "reference_certification": {
+    "res_mom_x_max": 2.4424906541753444e-15,
+    "res_mom_y_max": 3.3306690738754696e-16,
+    "res_div_max": 0.0,
+    "compat_lhs": 8.526512829121202e-14,
+    "nu_dimensionless": 0.025,
+    "nu_from_compat": 0.025000000000000057,
+    "form": "dimensionless: U.grad U = -grad P + (1/Re) lap U, |U| <= 1",
+    "re": 40.0,
+    "u0": 0.03,
+    "lam": -0.9637405441957689,
+    "ny": 64,
+    "lam_check_vs_formula": 0.0,
+    "lam_is_negative": true,
+    "verdict": true
+  },
+  "run": {
+    "ny": 128,
+    "nx": 384,
+    "xmax": 3.0,
+    "re": 40.0,
+    "u0": 0.03,
+    "tau": 0.788,
+    "nu": 0.096,
+    "lam": -0.9637405441957689,
+    "ma_max": 0.10392304845413264,
+    "dtype": "float64",
+    "steps": 12000,
+    "steady": true,
+    "elapsed_s": 153.65,
+    "mass_drift_pct": -0.02707312749577658,
+    "finite": true,
+    "full": {
+      "u_l2_rel_pct": 0.1590481472334743,
+      "v_l2_rel_pct": 2.5549400463277556,
+      "u_max_rel_pct": 1.1896337530369705,
+      "v_max_rel_pct": 1.5109671247362435,
+      "u_max_abs_over_uref": 0.005615500340908365,
+      "v_max_abs_over_uref": 0.0542394757635699
+    },
+    "interior": {
+      "cols": [
+        1,
+        256
+      ],
+      "n_cols": 255,
+      "u_l2_rel_pct": 0.10127719319277165,
+      "v_l2_rel_pct": 0.12239691472412084,
+      "u_max_rel_pct": 0.1699131570476771,
+      "v_max_rel_pct": 0.1982323027427085,
+      "u_max_abs_over_uref": 0.0007655979446662346,
+      "v_max_abs_over_uref": 0.0014820527291760726
+    },
+    "velocity_l2_rel_pct": 2.5549400463277556
+  }
+}

@@ -81,8 +81,10 @@ def main() -> None:
 
     VERDICT.write_text(json.dumps(verdict, indent=2))
     print(f"wrote {VERDICT}")
-    print(f"verdict={verdict['verdict']}  H8 rel_err={rel_error['tau_w_H8']:.3e}  "
-          f"H16 rel_err={rel_error['tau_w_H16']:.3e}")
+    print(
+        f"verdict={verdict['verdict']}  H8 rel_err={rel_error['tau_w_H8']:.3e}  "
+        f"H16 rel_err={rel_error['tau_w_H16']:.3e}"
+    )
 
 
 if __name__ == "__main__":

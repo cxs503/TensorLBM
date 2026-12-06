@@ -1,0 +1,41 @@
+{
+  "source_revision": "5ab067a3e0db75b863b7fbb3c06f7932555b6ea8",
+  "scope": "Actual quick-protocol replay; original November report retained. Its original bundle remains unavailable in Git.",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "thread_settings": {
+    "OMP_NUM_THREADS": 1,
+    "MKL_NUM_THREADS": 1,
+    "OPENBLAS_NUM_THREADS": 1
+  },
+  "source_sha256": {
+    "examples/guide_gaps/_common.py": "5565dab80fcc97c57f1d3ca2157c22b5fd59305fcf6a944ef253bc7d19c83351",
+    "examples/guide_gaps/brinkman_forchheimer.py": "e8d770b5e4be8c973dc6060cc778c7c0ee8fe3e40c52fcfc334fa560d3d3904d",
+    "examples/guide_gaps/dam_break_sc.py": "53dbbd8f53c4271d2bf349245ff07e049892c8e5551d9a9bad377b590f3bcf17",
+    "examples/guide_gaps/forchheimer.py": "fada6f034dfcae6efec9b24c57f539dac4d4577b163c2ccf0ca993718540bd65",
+    "examples/guide_gaps/kelvin_helmholtz.py": "451545eeda92916a5708c3550534980238eac428aee47a13f1c6ff83132e79fd",
+    "examples/guide_gaps/kelvin_helmholtz_solver.py": "2d628e3480dc48f8362e88b9735b8640c3c7b83af3801c722562862316b1e1df",
+    "examples/guide_gaps/make_report.py": "4ac3cfbc4958abbbf7b221d041bd4a9bb2ec8202c9debe481d4377c3d64a3a76",
+    "examples/guide_gaps/make_summary.py": "be7671d25ac489bb1a7cedc3d865a8082ba587df06f0de06b35ef0e3a5f64b69",
+    "examples/guide_gaps/swe2d.py": "fc10ecd819ce132437b616a7808fd782b18765cbde6b666dea0e290d42924268"
+  },
+  "original_report_sha256": "f3d8a2e5e538e6b5b6b86d2cd8ce956453afec3841f9f7593e746ed7e54e585f",
+  "payload_sha256": {
+    "dam_break_sc.json": "f205abbb49da85cadc1e8ff3df0894f63f3507969c89791c33a70a1bf3a52609",
+    "figures/fig_dam_break.png": "f425515e693345c3cb2978d5a9388e49a23ef2dd76bcabbfc2ec770de9865fa3",
+    "figures/fig_forchheimer.png": "d8601bd755ca8695eddad16da4050c197110588697519555027268db753f78a9",
+    "figures/fig_kelvin_helmholtz.png": "8e712fe8b7f9b3389c47712df26682033b3d52dfc8fb920a479bed4a8504e064",
+    "figures/fig_summary.png": "4aba4024955e04ed6fd62fd583763f6eb27a53fc2563794a9c4c2253857f7843",
+    "forchheimer.json": "e6c98cdea7c4f5bd509ef434d0221d0bcc07e85a1f1a01e621053122dc5f9f9b",
+    "kelvin_helmholtz.json": "a4dd8d352b0e59a0cccb54a0392152e3cbbff14e258662bae7d64b71961fb084",
+    "summary.json": "a8112c574095f845a6762a7246823ee9a86c1cc4172d7c2e52e4abfd376c23d2"
+  },
+  "commands": [
+    "python examples/guide_gaps/dam_break_sc.py --quick",
+    "python examples/guide_gaps/forchheimer.py --quick",
+    "python examples/guide_gaps/kelvin_helmholtz.py --quick",
+    "python examples/guide_gaps/make_report.py"
+  ]
+}

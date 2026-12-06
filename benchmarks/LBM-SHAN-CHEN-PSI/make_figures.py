@@ -75,8 +75,13 @@ def main() -> None:
     # droplet boundary at the measured R_eq
     theta = np.linspace(0, 2 * np.pi, 200)
     cx = cy = L / 2.0
-    ax.plot(cx + R25["R_eq"] * np.cos(theta), cy + R25["R_eq"] * np.sin(theta),
-            "w--", lw=1.2, label=f"$R_{{eq}}$={R25['R_eq']:.2f}")
+    ax.plot(
+        cx + R25["R_eq"] * np.cos(theta),
+        cy + R25["R_eq"] * np.sin(theta),
+        "w--",
+        lw=1.2,
+        label=f"$R_{{eq}}$={R25['R_eq']:.2f}",
+    )
     ax.legend(loc="upper right")
     fig.tight_layout()
     fig.savefig(FIG_DIR / "psi_field_R25.png", dpi=150)
@@ -114,11 +119,22 @@ def main() -> None:
     Rs = [r["R_init"] for r in runs]
     ratios = [r["density_ratio"] for r in runs]
     ax.plot(Rs, ratios, "o-", lw=1.5, label="measured $\\rho_{in}/\\rho_{out}$")
-    ax.axhline(ref["density_ratio"], color="r", ls="--", lw=1.5,
-               label=f"reference {ref['density_ratio']:.3f}")
+    ax.axhline(
+        ref["density_ratio"],
+        color="r",
+        ls="--",
+        lw=1.5,
+        label=f"reference {ref['density_ratio']:.3f}",
+    )
     # 2% tolerance band
-    ax.fill_between(Rs, ref["density_ratio"] * 0.98, ref["density_ratio"] * 1.02,
-                    color="r", alpha=0.12, label="±2% tolerance")
+    ax.fill_between(
+        Rs,
+        ref["density_ratio"] * 0.98,
+        ref["density_ratio"] * 1.02,
+        color="r",
+        alpha=0.12,
+        label="±2% tolerance",
+    )
     ax.set_xlabel("$R_{init}$ [lattice]")
     ax.set_ylabel("density ratio $\\rho_{in}/\\rho_{out}$")
     ax.set_title("Coexistence density ratio vs reference")

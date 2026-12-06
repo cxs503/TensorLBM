@@ -1,0 +1,71 @@
+{
+  "scope": "Three archived D10 force traces only",
+  "source_main": "ed570a516e51ec8b805d725ad69a09bce47d3dd8",
+  "agent_m19252": "c57c5d5c2d704348aff341023f8232d39ca21153",
+  "records": [
+    {
+      "arm": "A1_D10",
+      "inputs": {
+        "xval/benchmark_method_selection/runs/A1_D10/result.json": "cc39ae3eb428eac8655d616a46bcad84006348a547e6df093968b61aad0eb9b3",
+        "xval/benchmark_method_selection/runs/A1_D10/trace.npz": "25e2b1a5aec1891beac69b43b2f4bdb9e89729f92d4124d12ec4c4d58c8c5b47"
+      },
+      "calculated": {
+        "cd_mean": 1.6143262481245584,
+        "cd_mean_last50": 1.6132947378116644,
+        "cl_amp": 0.6579248352005606,
+        "st_fft": 0.16899580031695963,
+        "st_zc": 0.1686253854682881
+      },
+      "absolute_difference": {
+        "cd_mean": 0.0,
+        "cd_mean_last50": 0.0,
+        "cl_amp": 0.0,
+        "st_fft": 0.0,
+        "st_zc": 0.0
+      }
+    },
+    {
+      "arm": "A2_D10",
+      "inputs": {
+        "xval/benchmark_method_selection/runs/A2_D10/result.json": "df57b7a3943692d54e79024e932ac66c302f8bdebb84a9e63e13186d9daf6577",
+        "xval/benchmark_method_selection/runs/A2_D10/trace.npz": "f7d925ca0bc370947e908e4ea5cd06bb28c898f3d2bf06b8cecebb87ee656aa1"
+      },
+      "calculated": {
+        "cd_mean": 1.4661360417278881,
+        "cd_mean_last50": 1.4660336012540012,
+        "cl_amp": 0.3515523646082385,
+        "st_fft": 0.17662926112262423,
+        "st_zc": 0.17795736822813527
+      },
+      "absolute_difference": {
+        "cd_mean": 0.0,
+        "cd_mean_last50": 0.0,
+        "cl_amp": 0.0,
+        "st_fft": 0.0,
+        "st_zc": 0.0
+      }
+    },
+    {
+      "arm": "A4_D10",
+      "inputs": {
+        "xval/benchmark_method_selection/runs/A4_D10/result.json": "11c2bb3c0e86a29c0f5df5e29c3ca1ee629b4c718cd5755b98ac759594c92d70",
+        "xval/benchmark_method_selection/runs/A4_D10/trace.npz": "ae19e906884eeec66528ef3d9d22601d44cfa28407c0258bd45a7d42e1427a6c"
+      },
+      "calculated": {
+        "cd_mean": 1.6423615055096823,
+        "cd_mean_last50": 1.642771191938185,
+        "cl_amp": 0.556625096634633,
+        "st_fft": 0.1717673074998151,
+        "st_zc": 0.17173279438599795
+      },
+      "absolute_difference": {
+        "cd_mean": 0.0,
+        "cd_mean_last50": 0.0,
+        "cl_amp": 0.0,
+        "st_fft": 0.0,
+        "st_zc": 0.0
+      }
+    }
+  ],
+  "independent_oss_and_platform_rows": "not_reverified"
+}

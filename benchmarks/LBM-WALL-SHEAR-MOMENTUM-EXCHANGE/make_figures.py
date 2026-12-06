@@ -42,7 +42,9 @@ def main() -> None:
         )
         ax.legend(fontsize=8)
         ax.grid(alpha=0.3)
-    fig.suptitle("Forced plane Poiseuille: velocity profile vs analytic (Gx=0.001, tau=0.8)", y=1.02)
+    fig.suptitle(
+        "Forced plane Poiseuille: velocity profile vs analytic (Gx=0.001, tau=0.8)", y=1.02
+    )
     fig.tight_layout()
     fig.savefig(FIGDIR / "profiles.png", dpi=140, bbox_inches="tight")
     plt.close(fig)

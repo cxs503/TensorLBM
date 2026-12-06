@@ -170,10 +170,10 @@ def run_cell(
     print(
         f"  {tag}: finite={rec['finite']} stratified={rec['stratified']} "
         f"ifc_frac={final_fraction:.4f} (target {f}) "
-        f"err_ifc={interface_position_error*100:.2f}% "
+        f"err_ifc={interface_position_error * 100:.2f}% "
         f"drift={flow_rate_drift:.5f} "
         f"spurious={spurious_ratio:.5f} "
-        f"Q_err={Q_error*100:+.2f}%",
+        f"Q_err={Q_error * 100:+.2f}%",
         flush=True,
     )
     return cell
@@ -184,7 +184,9 @@ def main(argv=None) -> int:
     ap.add_argument("--model", default="mcmp", choices=["mcmp"])
     ap.add_argument("--M", default="1,3,5", help="viscosity ratios, comma-separated")
     ap.add_argument("--H", default="32,64,96", help="channel heights, comma-separated")
-    ap.add_argument("--f", default="0.5,0.25", help="interface positions (fraction of H), comma-separated")
+    ap.add_argument(
+        "--f", default="0.5,0.25", help="interface positions (fraction of H), comma-separated"
+    )
     ap.add_argument("--steps", type=int, default=STEPS_DEFAULT)
     ap.add_argument("--out", default="runs/mcmp_poiseuille_sweep.json")
     ap.add_argument("--shard", type=int, default=0, help="shard index (0-based)")
@@ -206,7 +208,7 @@ def main(argv=None) -> int:
     cells = []
     total = len(all_cells)
     idx = 0
-    for (M, H, f) in all_cells:
+    for M, H, f in all_cells:
         idx += 1
         print(f"[{idx}/{total}] M={M:g} H={H} f={f:g}", flush=True)
         cell = run_cell(M, H, f, args.steps, out_dir)
@@ -255,10 +257,10 @@ def main(argv=None) -> int:
     print("\n" + "=" * 70)
     print(f"VERDICT: {verdict}")
     print(f"  all_finite={all_finite}  all_stratified={all_stratified}")
-    print(f"  max interface_position_error = {max_ifc_err*100:.2f}% (tol {tol*100:.0f}%)")
+    print(f"  max interface_position_error = {max_ifc_err * 100:.2f}% (tol {tol * 100:.0f}%)")
     print(f"  max flow_rate_drift          = {max_drift:.5f}")
     print(f"  max spurious_ratio           = {max_spurious:.5f} (threshold 0.005)")
-    print(f"  max |Q_error|                = {max_Q_err*100:.2f}%")
+    print(f"  max |Q_error|                = {max_Q_err * 100:.2f}%")
     print("=" * 70)
     return 0 if verdict == "PASS" else 1
 

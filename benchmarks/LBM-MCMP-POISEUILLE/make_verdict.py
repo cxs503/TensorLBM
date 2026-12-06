@@ -106,9 +106,21 @@ def main(argv=None) -> int:
         benchmark="LBM-MCMP-POISEUILLE",
         anchor="BENCH-LBM-MCMP-POISEUILLE",
         ref={
-            "interface_position": {"value": 0.5, "source": "Huang, Krafcyk, Luo (2011)", "locator": "Eq. 15-18"},
-            "flow_rate": {"value": 0.0, "source": "Huang, Krafcyk, Luo (2011)", "locator": "Analytic derivation"},
-            "spurious_current": {"value": 0.005, "source": "Huang, Krafcyk, Luo (2011)", "locator": "Stability analysis"},
+            "interface_position": {
+                "value": 0.5,
+                "source": "Huang, Krafcyk, Luo (2011)",
+                "locator": "Eq. 15-18",
+            },
+            "flow_rate": {
+                "value": 0.0,
+                "source": "Huang, Krafcyk, Luo (2011)",
+                "locator": "Analytic derivation",
+            },
+            "spurious_current": {
+                "value": 0.005,
+                "source": "Huang, Krafcyk, Luo (2011)",
+                "locator": "Stability analysis",
+            },
         },
         got={
             "max_interface_position_error": max_ifc_err,
@@ -138,10 +150,10 @@ def main(argv=None) -> int:
         ],
         notes=(
             f"Verdict {verdict}: {len(cells)} cells completed, {len(interrupted)} interrupted. "
-            f"max interface_position_error = {max_ifc_err*100:.2f}% (tol {tol*100:.0f}%). "
+            f"max interface_position_error = {max_ifc_err * 100:.2f}% (tol {tol * 100:.0f}%). "
             f"max flow_rate_drift = {max_drift:.5f}. "
             f"max spurious_ratio = {max_spurious:.5f} (threshold 0.005; known MCMP issue, not used for acceptance per spec doc). "
-            f"max |Q_error| = {max_Q_err*100:.2f}%. "
+            f"max |Q_error| = {max_Q_err * 100:.2f}%. "
             "Wall convention: half-way (H=ny-2), verified by the repo's wall-calibration control experiment. "
             "u_eq=viscous, force_scheme=guo (same as the verified 2LAYER benchmark)."
         ),
@@ -154,14 +166,15 @@ def main(argv=None) -> int:
         json.dump(verdict_rec, fh, indent=1)
     print(f"verdict written to {out_path}")
     print(f"VERDICT: {verdict}")
-    print(f"  max interface_position_error = {max_ifc_err*100:.2f}% (tol {tol*100:.0f}%)")
+    print(f"  max interface_position_error = {max_ifc_err * 100:.2f}% (tol {tol * 100:.0f}%)")
     print(f"  max flow_rate_drift          = {max_drift:.5f}")
     print(f"  max spurious_ratio           = {max_spurious:.5f}")
-    print(f"  max |Q_error|                = {max_Q_err*100:.2f}%")
+    print(f"  max |Q_error|                = {max_Q_err * 100:.2f}%")
 
     # --- Figures ---
     try:
         import matplotlib
+
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
 
@@ -172,12 +185,15 @@ def main(argv=None) -> int:
         fig, axes = plt.subplots(1, 2, figsize=(12, 5))
         for f_val in [0.5, 0.25]:
             for H_val in [32, 64, 96]:
-                errs = [c["interface_position_error"] * 100 for c in cells
-                        if c["f"] == f_val and c["H"] == H_val]
+                errs = [
+                    c["interface_position_error"] * 100
+                    for c in cells
+                    if c["f"] == f_val and c["H"] == H_val
+                ]
                 Ms = [c["M"] for c in cells if c["f"] == f_val and c["H"] == H_val]
                 if errs:
                     axes[0].plot(Ms, errs, "o-", label=f"f={f_val}, H={H_val}")
-        axes[0].axhline(tol * 100, color="r", linestyle="--", label=f"tol={tol*100:.0f}%")
+        axes[0].axhline(tol * 100, color="r", linestyle="--", label=f"tol={tol * 100:.0f}%")
         axes[0].set_xlabel("Viscosity ratio M")
         axes[0].set_ylabel("Interface position error (%)")
         axes[0].set_title("Interface position error vs M")

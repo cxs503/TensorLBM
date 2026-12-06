@@ -96,9 +96,14 @@ frictions: `[{"tool": "openfoam", "kind": "tool_unavailable", "reason": "icoFoam
 ## 6 复现
 
 ```bash
-# ③ palabos 库（一次性）
-git clone --depth 1 https://gitlab.com/unigespc/palabos.git /tmp/palabos
-bash benchmarks/xval_taylor_green/palabos/build.sh      # 生成 bin/tg2d_palabos
+# Palabos 本机参考程序（GCC ≥ 11、CMake ≥ 3.16）
+revision=4127697e90169bbef982295f1d1c933cf6e90caa
+git init -q /tmp/palabos
+git -C /tmp/palabos fetch --depth=1 https://gitlab.com/unigespc/palabos.git "$revision"
+git -C /tmp/palabos checkout --detach "$revision"
+PLB_ROOT=/tmp/palabos PLB_BUILD=/tmp/palabos-build \
+  bash benchmarks/xval_taylor_green/palabos/build.sh /tmp/taylor-green-bin
+export XVAL_PALABOS_BIN=/tmp/taylor-green-bin/tg2d_palabos
 
 # 主案例（N=128, Re=100, 4900 步）→ result.json + 图
 PYTHONPATH=src python -m tensorlbm.xval --out runs/xval_taylor_green --tools tensorlbm,palabos,openfoam
@@ -112,3 +117,7 @@ PYTHONPATH=src python -m pytest tests/test_xval_taylor_green.py -q
 # 平台侧调用面
 curl -s -X POST $API/api/v1/xval/taylor-green -H 'Content-Type: application/json' -d '{"n":32,"steps":600,"tools":["tensorlbm","palabos"]}'
 ```
+
+[`palabos/bin/tg2d_palabos`](../benchmarks/xval_taylor_green/palabos/bin/tg2d_palabos)
+是历史 LoongArch 可执行文件。
+在 x86-64 上通过 `XVAL_PALABOS_BIN` 使用上述本机编译结果。

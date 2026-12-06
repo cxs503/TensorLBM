@@ -70,9 +70,8 @@ import torch
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from tensorlbm.d2q9 import equilibrium, macroscopic, OPPOSITE  # noqa: E402
+from tensorlbm.d2q9 import OPPOSITE, equilibrium, macroscopic  # noqa: E402
 from tensorlbm.mcmp_tau_mixed import (  # noqa: E402
-    CS2,
     mixture_effective_tau,
     mixture_effective_viscosity,
     oss_vel_mix,
@@ -94,8 +93,12 @@ def tau_minus(tau: float) -> float:
 
 
 def barycentric_velocity(
-    rho1: torch.Tensor, ux1: torch.Tensor, uy1: torch.Tensor,
-    rho2: torch.Tensor, ux2: torch.Tensor, uy2: torch.Tensor,
+    rho1: torch.Tensor,
+    ux1: torch.Tensor,
+    uy1: torch.Tensor,
+    rho2: torch.Tensor,
+    ux2: torch.Tensor,
+    uy2: torch.Tensor,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """Common (barycentric) velocity u_mix = (ρ₁u₁ + ρ₂u₂)/(ρ₁ + ρ₂)."""
     rho_tot = rho1 + rho2
@@ -103,9 +106,16 @@ def barycentric_velocity(
 
 
 def reference_mixed_velocity(
-    rho1: torch.Tensor, ux1: torch.Tensor, uy1: torch.Tensor,
-    rho2: torch.Tensor, ux2: torch.Tensor, uy2: torch.Tensor,
-    tau1: float, tau2: float, tau_mixing: str, collision: str,
+    rho1: torch.Tensor,
+    ux1: torch.Tensor,
+    uy1: torch.Tensor,
+    rho2: torch.Tensor,
+    ux2: torch.Tensor,
+    uy2: torch.Tensor,
+    tau1: float,
+    tau2: float,
+    tau_mixing: str,
+    collision: str,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """Reference mixed velocity for the given (tau_mixing, collision) arm.
 
@@ -215,14 +225,21 @@ def momentum_probe(
 
     if collision == "BGK":
         post1, post2 = collide_sc_two_component(
-            f1, f2, G_12=0.0, tau1=tau1, tau2=tau2,
+            f1,
+            f2,
+            G_12=0.0,
+            tau1=tau1,
+            tau2=tau2,
             u_eq="viscous" if tau_mixing == "viscosity_weighted" else "mixture",
             force_scheme="shift",
         )
         relax1, relax2 = tau1, tau2
     elif collision == "TRT":
         post1, post2 = collide_sc_two_component_trt(
-            f1, f2, tau1, tau2,
+            f1,
+            f2,
+            tau1,
+            tau2,
             u_eq="viscous" if tau_mixing == "viscosity_weighted" else "mixture",
         )
         relax1, relax2 = tau_minus(tau1), tau_minus(tau2)

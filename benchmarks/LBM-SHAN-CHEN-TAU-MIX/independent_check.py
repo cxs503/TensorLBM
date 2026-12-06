@@ -14,6 +14,7 @@ Second-implementation cross-check of the LBM-SHAN-CHEN-TAU-MIX claim:
 Only the *library* collision is imported (that is the object under test); the
 reference formula and the recovery algebra are re-implemented here.
 """
+
 from __future__ import annotations
 
 import json
@@ -64,7 +65,11 @@ def probe(f1, f2, tau1, tau2, tau_mixing):
     rho1, ux1, uy1 = macroscopic(f1)
     rho2, ux2, uy2 = macroscopic(f2)
     post1, post2 = collide_sc_two_component(
-        f1, f2, G_12=0.0, tau1=tau1, tau2=tau2,
+        f1,
+        f2,
+        G_12=0.0,
+        tau1=tau1,
+        tau2=tau2,
         u_eq="viscous" if tau_mixing == "viscosity_weighted" else "mixture",
         force_scheme="shift",
     )
@@ -80,8 +85,14 @@ def probe(f1, f2, tau1, tau2, tau_mixing):
 
     # independent reference (numpy transcription)
     ref_ux, ref_uy = ref_vel_mix_np(
-        rho1.numpy(), ux1.numpy(), uy1.numpy(),
-        rho2.numpy(), ux2.numpy(), uy2.numpy(), tau1, tau2,
+        rho1.numpy(),
+        ux1.numpy(),
+        uy1.numpy(),
+        rho2.numpy(),
+        ux2.numpy(),
+        uy2.numpy(),
+        tau1,
+        tau2,
     )
     scale = max(float(np.abs(ref_ux).max()), float(np.abs(ref_uy).max()), 1e-300)
     dev = max(
@@ -110,14 +121,20 @@ def main():
                 worst_dev = max(worst_dev, dev)
                 worst_drift = max(worst_drift, drift)
                 results[f"{tau_mixing}/dr{dr:g}/s{seed}"] = {
-                    "rel_dev": dev, "mass_drift": drift,
+                    "rel_dev": dev,
+                    "mass_drift": drift,
                 }
-    print(json.dumps({
-        "independent_worst_rel_dev": worst_dev,
-        "independent_worst_mass_drift": worst_drift,
-        "n_cases": len(results),
-        "cases": results,
-    }, indent=1))
+    print(
+        json.dumps(
+            {
+                "independent_worst_rel_dev": worst_dev,
+                "independent_worst_mass_drift": worst_drift,
+                "n_cases": len(results),
+                "cases": results,
+            },
+            indent=1,
+        )
+    )
     return 0
 
 

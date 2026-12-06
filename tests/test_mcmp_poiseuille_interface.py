@@ -25,25 +25,24 @@ from __future__ import annotations
 import os
 import sys
 
-import pytest
 import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from tensorlbm.boundary.boundaries import bounce_back_cells  # noqa: E402
-from tensorlbm.d2q9 import macroscopic  # noqa: E402
-from tensorlbm.multiphase import collide_sc_two_component  # noqa: E402
-from tensorlbm.solver import stream  # noqa: E402
 from benchmarks.verified.mcmp_stratified_poiseuille.run_sweep import (  # noqa: E402
     _init_fields,
     _interface_crossing,
     _profile,
 )
+from tensorlbm.boundary.boundaries import bounce_back_cells  # noqa: E402
+from tensorlbm.d2q9 import macroscopic  # noqa: E402
+from tensorlbm.multiphase import collide_sc_two_component  # noqa: E402
+from tensorlbm.solver import stream  # noqa: E402
 
 
+@torch.no_grad()
 def _run_cell(ny: int, half: int, tau_upper: float, steps: int, G_12: float) -> tuple[float, float]:
     """Run one cell and return (final_interface_fraction, phi_contrast)."""
-    torch.set_grad_enabled(False)
     nx = 4
     wall = torch.zeros((ny, nx), dtype=torch.bool)
     wall[0, :] = True
@@ -52,9 +51,17 @@ def _run_cell(ny: int, half: int, tau_upper: float, steps: int, G_12: float) -> 
     H_eff = float(ny - 2)
     for _ in range(steps):
         f1, f2 = collide_sc_two_component(
-            f1, f2, G_12=G_12, tau1=1.0, tau2=tau_upper, gx=5e-5,
-            solid_mask=wall, u_eq="viscous", force_scheme="guo",
-            wall_mode="dry", sc_form="standard",
+            f1,
+            f2,
+            G_12=G_12,
+            tau1=1.0,
+            tau2=tau_upper,
+            gx=5e-5,
+            solid_mask=wall,
+            u_eq="viscous",
+            force_scheme="guo",
+            wall_mode="dry",
+            sc_form="standard",
         )
         f1, f2 = stream(f1), stream(f2)
         f1, f2 = bounce_back_cells(f1, wall), bounce_back_cells(f2, wall)

@@ -16,8 +16,10 @@ disagreeing with the report.
 
 from __future__ import annotations
 
+import hashlib
 import importlib
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -26,8 +28,8 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 GAP_DIR = REPO / "examples" / "guide_gaps"
-ART_DIR = REPO / "artifacts" / "guide_gaps"
 DOC = REPO / "docs" / "guide_gaps" / "REPORT.md"
+ART_DIR = DOC.parent / "evidence" / "2026-12-06-5ab067a3"
 
 if str(GAP_DIR) not in sys.path:
     sys.path.insert(0, str(GAP_DIR))
@@ -50,8 +52,8 @@ def _check(payload: dict, name: str) -> dict:
     raise KeyError(f"check {name!r} not found in {payload['case']}")
 
 
-def _artifact(case: str) -> dict:
-    return json.loads((ART_DIR / f"{case}.json").read_text(encoding="utf-8"))
+def _artifact(case: str, directory: Path = ART_DIR) -> dict:
+    return json.loads((directory / f"{case}.json").read_text(encoding="utf-8"))
 
 
 # --------------------------------------------------------------------------- #
@@ -192,9 +194,18 @@ def test_kh_degenerate_branches():
 # --------------------------------------------------------------------------- #
 # pack-level gates
 # --------------------------------------------------------------------------- #
-def test_artifact_schema_and_summary_verdicts():
+@pytest.fixture
+def isolated_guide_examples(tmp_path):
+    scripts = tmp_path / "examples" / "guide_gaps"
+    shutil.copytree(GAP_DIR, scripts)
+    return scripts
+
+
+def test_artifact_schema_and_summary_verdicts(isolated_guide_examples):
     """Every artifact carries the mandated schema; the summary verdicts agree."""
-    import make_summary
+    root = isolated_guide_examples.parents[1]
+    outputs = root / "artifacts" / "guide_gaps"
+    outputs.mkdir(parents=True)
 
     for case in ("dam_break_sc", "forchheimer", "kelvin_helmholtz"):
         art = _artifact(case)
@@ -206,8 +217,18 @@ def test_artifact_schema_and_summary_verdicts():
             assert art.get("withheld_reason")
         assert art["checks"], case
         assert all(c["pass"] for c in art["checks"]), case
+        shutil.copyfile(ART_DIR / f"{case}.json", outputs / f"{case}.json")
 
-    summary = make_summary.build_summary(write=False, run_missing=False)
+    subprocess.run(
+        [sys.executable, str(isolated_guide_examples / "make_summary.py"), "--no-run"],
+        cwd=root,
+        check=True,
+        timeout=60,
+        capture_output=True,
+        text=True,
+    )
+    summary = _artifact("summary", outputs)
+    assert summary["cases"] == _artifact("summary")["cases"]
     assert summary["n_cases"] == 3
     for case, row in summary["cases"].items():
         assert isinstance(row["lt_15pct"], bool) and isinstance(row["lt_3pct"], bool)
@@ -219,18 +240,20 @@ def test_artifact_schema_and_summary_verdicts():
     assert summary["grades_acceptable"]
 
 
-def test_examples_cli_quick_exit_zero(tmp_path):
+def test_examples_cli_quick_exit_zero(isolated_guide_examples):
     """Each example must run standalone as a script and write its artifact."""
+    root = isolated_guide_examples.parents[1]
+    outputs = root / "artifacts" / "guide_gaps"
     for case in ("kelvin_helmholtz", "forchheimer", "dam_break_sc"):
         proc = subprocess.run(
-            [sys.executable, str(GAP_DIR / f"{case}.py"), "--quick"],
-            cwd=str(REPO),
+            [sys.executable, str(isolated_guide_examples / f"{case}.py"), "--quick"],
+            cwd=root,
             capture_output=True,
             text=True,
             timeout=600,
         )
         assert proc.returncode == 0, (case, proc.stdout[-2000:], proc.stderr[-2000:])
-        art = _artifact(case)
+        art = _artifact(case, outputs)
         assert art["case"] == case
         assert art["evidence_grade"] in ("REAL", "WITHHELD")
         assert art["command"].endswith("--quick")
@@ -248,3 +271,8 @@ def test_report_present_with_figures():
     assert len(figs) >= 1
     assert figs[0].stat().st_size > 5000
     assert "figures/" in text
+    receipt = _artifact("receipt")
+    for path, digest in receipt["payload_sha256"].items():
+        assert hashlib.sha256((ART_DIR / path).read_bytes()).hexdigest() == digest, path
+    for figure in figs:
+        assert f"({figure.relative_to(DOC.parent).as_posix()})" in text

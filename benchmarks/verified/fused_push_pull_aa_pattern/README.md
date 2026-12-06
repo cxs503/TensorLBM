@@ -1,5 +1,7 @@
 # Verified: fused push-pull AA pattern (anchor `XVAL-LBM-FUSED-PUSH-PULL-AA-PATTERN`)
 
+The [m29563 CPU replay and figure receipt](evidence/m29563/replay-2026-12-06-ed570a51/receipt.json) records four regenerated figures against the unchanged archived results. The fidelity comparison uses the upstream NumPy port.
+
 [Historical m17839 cross-validation](evidence/m17839/README.md) includes the upstream source snapshot, replay driver, and original result.
 
 Reference practice: ``lbm-principles-practice/code`` chapter 13 GPU kernel
