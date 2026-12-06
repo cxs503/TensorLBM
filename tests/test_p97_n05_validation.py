@@ -1,4 +1,4 @@
-"""Tests for the P97-N05 campaign harness (``scripts/p97_n05_*.py``).
+"""Tests for the P97-N05 campaign harness (``development/verification/p97_n05_thermal_scalar/p97_n05_*.py``).
 
 These tests pin the *measurement* layer rather than the physics:
 
@@ -6,7 +6,7 @@ These tests pin the *measurement* layer rather than the physics:
   (any offset there would silently bias every Nu number in the campaign);
 * the Rayleigh–Bénard lattice parameters must satisfy the definition of ``Ra``;
 * the Dirichlet wall treatment must actually impose the wall temperatures;
-* the acceptance gate (:func:`scripts.p97_n05_campaign.evaluate`) must flip
+* the acceptance gate (:func:`p97_n05_campaign.evaluate`) must flip
   red when a number is off — a gate that cannot fail is worthless.
 """
 
@@ -22,7 +22,7 @@ import pytest
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
-for p in (ROOT / "src", ROOT / "scripts"):
+for p in (ROOT / "src", ROOT / "development/verification/p97_n05_thermal_scalar"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 

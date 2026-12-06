@@ -3349,9 +3349,28 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                 self.assertFalse(subprocess.check_output(
                     ["git", "ls-files", "--", row["old_path"]], cwd=REPO))
                 ast.parse(target.read_bytes())
+        driver_ledger_path = (
+            path.with_name("mass-transfer-slip-cavitation-drivers-2026-12-07.json")
+        )
+        driver_ledger = json.loads(driver_ledger_path.read_text())
+        (mass_transfer,) = (
+            row for row in driver_ledger["cohorts"]
+            if row["campaign"] == "p154w3_n11"
+        )
+        report = mass_transfer["published_report"]
+        original_report = REPO / report["byte_exact_original_copy"]
         for asset in ledger["unchanged_related_assets"]:
-            self.assert_fingerprint(REPO / asset["path"], asset["original_sha256"],
+            preserved = original_report if asset["path"] == report["path"] else REPO / asset["path"]
+            self.assert_fingerprint(preserved, asset["original_sha256"],
                                     asset["original_size_bytes"])
+        public_version = original_report.read_bytes()
+        for script in mass_transfer["moved_files"]:
+            old_path = script["old_path"].encode()
+            if old_path in public_version:
+                self.assertTrue((REPO / script["new_path"]).is_file())
+                public_version = public_version.replace(old_path, script["new_path"].encode())
+        self.assertEqual((REPO / report["path"]).read_bytes(), public_version)
+        self.assertEqual(hashlib.sha256(public_version).hexdigest(), report["new_sha256"])
         replay = ledger["offline_static_audit_replay"]
         self.assertEqual(replay["exit_codes"], [0, 0])
         self.assertEqual(set(replay["outputs"]), {"registry_audit.json", "registry_audit.md",

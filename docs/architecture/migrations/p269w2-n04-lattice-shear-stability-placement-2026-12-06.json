@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "base_main": "ed570a516e51ec8b805d725ad69a09bce47d3dd8",
+  "base_main_tree": "33364e13fe5c143d2fcca708a4fa54e8f92799cf",
+  "migration_branch_prior_head": "f9e96cc445fa135e7e8f08d32134f0940c9cab54",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "main_tracked_script_paths": 467,
+  "candidate_tracked_script_paths": 434,
+  "entries": [
+    {
+      "old_path": "scripts/p269w2_n04_a1_chunk.py",
+      "new_path": "development/verification/p269w2_n04_lattice_shear_stability/p269w2_n04_a1_chunk.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "7bd8fde77b878352b05e4e0f777599a4a746b3c7",
+      "original_size_bytes": 2232,
+      "original_sha256": "7ceff946374257a72c941b7528ec72ed593d19c03eb87aa2e08b3dd5a827bf2f",
+      "candidate_sha256": "769bffecf82d0374be95c99f21351fed270fc331355a25bd05189f5bc1a026ff",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/ed570a516e51ec8b805d725ad69a09bce47d3dd8/scripts/p269w2_n04_a1_chunk.py"
+    },
+    {
+      "old_path": "scripts/p269w2_n04_campaign.py",
+      "new_path": "development/verification/p269w2_n04_lattice_shear_stability/p269w2_n04_campaign.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "14b41bb8fe2b1a886aeeeac84a345c3d30315c59",
+      "original_size_bytes": 23932,
+      "original_sha256": "69bca5648f96e205bc4bc0293e31efc3c64a77fa2ff7d0292d3b3ffbb746f0e8",
+      "candidate_sha256": "db110ce1b56bfce2a96cea6d1a822e9e7d2e38f86316b6e5de37b8af7168acfb",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/ed570a516e51ec8b805d725ad69a09bce47d3dd8/scripts/p269w2_n04_campaign.py"
+    },
+    {
+      "old_path": "scripts/p269w2_n04_figures.py",
+      "new_path": "development/verification/p269w2_n04_lattice_shear_stability/p269w2_n04_figures.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "b10ee2a4b580850fd8fd70adaccd94ddf96f7432",
+      "original_size_bytes": 11513,
+      "original_sha256": "928fbf08b8e5e0d6b1125bad898274722db150cad4c766ea93d9a08590836867",
+      "candidate_sha256": "6aec2e3ecbc03329f466fa41b2ca88b3e71119abd3358c070203a65fe2f41dfe",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/ed570a516e51ec8b805d725ad69a09bce47d3dd8/scripts/p269w2_n04_figures.py"
+    },
+    {
+      "old_path": "scripts/p269w2_n04_publish.py",
+      "new_path": "development/verification/p269w2_n04_lattice_shear_stability/p269w2_n04_publish.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "3b10ae9626ed36383c0e63bb98005ef09382e925",
+      "original_size_bytes": 1034,
+      "original_sha256": "28775b1fe2f29bea153ab28f62358b332d8c039d3f1fac17355ed58b20df0c64",
+      "candidate_sha256": "28775b1fe2f29bea153ab28f62358b332d8c039d3f1fac17355ed58b20df0c64",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/ed570a516e51ec8b805d725ad69a09bce47d3dd8/scripts/p269w2_n04_publish.py"
+    },
+    {
+      "old_path": "scripts/p269w2_n04_report.py",
+      "new_path": "development/verification/p269w2_n04_lattice_shear_stability/p269w2_n04_report.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "7b3db97414e2437fa1a370d32d5a4d78b981c1af",
+      "original_size_bytes": 23282,
+      "original_sha256": "a1e4364c4236091348e1d760ae3d6adcb7fc06d075acaa5a610bd4f78b4e0914",
+      "candidate_sha256": "84c797437fbf211d17118a68dc66435493cfd4c5bb37c9060389f4ed0b818007",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/ed570a516e51ec8b805d725ad69a09bce47d3dd8/scripts/p269w2_n04_report.py"
+    }
+  ],
+  "stable_report": {
+    "path": "docs/P269W2_N04_lattice_shear_stability.md",
+    "sha256": "76e516c75cfe5e39f01e388ad7101d8bd3b959f24015d0911534c1a7b6dfc37b",
+    "existing_untracked_figure_links": [
+      "artifacts/p269w2_n04/figures/fig1_spectrum.png",
+      "artifacts/p269w2_n04/figures/fig2_growth_vs_re.png",
+      "artifacts/p269w2_n04/figures/fig3_deviation.png",
+      "artifacts/p269w2_n04/figures/fig4_convergence.png",
+      "artifacts/p269w2_n04/figures/fig5_mode_shape.png",
+      "artifacts/p269w2_n04/figures/fig6_stokes.png"
+    ]
+  },
+  "dependencies": {
+    "canonical_source": [
+      "src/tensorlbm/stability/channel_shear.py",
+      "src/tensorlbm/stability/orr_sommerfeld.py"
+    ],
+    "python": [
+      "PyTorch",
+      "NumPy",
+      "Matplotlib"
+    ],
+    "artifacts": "artifacts/p269w2_n04/",
+    "optional_paths": [
+      "P269_ART",
+      "P269_PAYLOAD"
+    ],
+    "publication": "The original publisher was moved byte for byte. Publication and login were not executed."
+  },
+  "verification": {
+    "all_original_blobs_recoverable_by_reversing_path_only_edits": true,
+    "cli_outputs_byte_identical": {
+      "campaign.list": {
+        "sha256": "5c0032359b9c95761e1f521c663afff7eae4bc321fb5e87ec0cebb9972bae8a5",
+        "lines": 124
+      },
+      "campaign.help": {
+        "sha256": "79fbbc8e6808dac4d4adb198b2f3217818b011d40f9d6ced078c845557a6d909",
+        "lines": 13
+      },
+      "a1.help": {
+        "sha256": "e187afcf71fd15428043f43269da1445f998e03b8f4ba57f29b9a7b7e5d02c9f",
+        "lines": 9
+      }
+    },
+    "non_publishing_imports": 4,
+    "test": "tests/test_p269w2_n04_lattice_shear_stability.py",
+    "tests_passed_before_and_after": [
+      22,
+      22
+    ],
+    "historical_inputs_missing": [
+      "artifacts/p269w2_n04/acceptance.json",
+      "artifacts/p269w2_n04/points/"
+    ],
+    "full_campaign_executed": false
+  },
+  "scientific_acceptance": "not_evaluated"
+}

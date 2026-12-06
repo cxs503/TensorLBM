@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "base_main": "04e6c7bd042f15a5719c12b842a4a94622f49784",
+  "base_main_tree": "9a3829a045e2549b9b3c0acd8c71ef86e134828c",
+  "migration_branch_prior_head": "efd69dd840b71e62035ee8ac16d79a34eed22a73",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "main_tracked_script_paths": 467,
+  "prior_candidate_tracked_script_paths": 420,
+  "candidate_tracked_script_paths": 415,
+  "entries": [
+    {
+      "old_path": "scripts/p22w2_n09_cavitation_dynamics.py",
+      "new_path": "development/verification/p22w2_n09_cavitation_dynamics/p22w2_n09_cavitation_dynamics.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "d04ca81c54e52e0993d3fe57d942e8531d03463a",
+      "original_size_bytes": 10645,
+      "original_sha256": "36664c8fc57bef6a045ba80df1f255972c310e82237e48ea1d4de6b60bc57b8f",
+      "candidate_sha256": "c089b626d46dc604518e40187091c808e4dff6dc2272459b8af0f551c376ad80",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p22w2_n09_cavitation_dynamics.py"
+    },
+    {
+      "old_path": "scripts/p22w2_n09_report.py",
+      "new_path": "development/verification/p22w2_n09_cavitation_dynamics/p22w2_n09_report.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "7e948ce904c1776c0b8f2779aafce625c74283a5",
+      "original_size_bytes": 15755,
+      "original_sha256": "7e106fc2848bff2e2153240ded8c16a9344d62ccad15105028dbed146cb7fb81",
+      "candidate_sha256": "08628096a41f486f3614ea37687c2aad6f490f53d4d4c37e752eb89cba2a284d",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p22w2_n09_report.py"
+    },
+    {
+      "old_path": "scripts/p40w3c_n02_cavitation_validation.py",
+      "new_path": "development/verification/p40w3c_n02_cavitation_validation/p40w3c_n02_cavitation_validation.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "ae0d1427cc8b39cafdddbbbd4a2c914ef37ca5e4",
+      "original_size_bytes": 11176,
+      "original_sha256": "7a27c27c49de0870586f52a29c710954925166e142f2afd33377f43bf85a4dfe",
+      "candidate_sha256": "190e85a5521a8c31ff96fb37419748c151b14765bd780818ace6ed87f75c0954",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p40w3c_n02_cavitation_validation.py"
+    },
+    {
+      "old_path": "scripts/p40w3c_n02_figures.py",
+      "new_path": "development/verification/p40w3c_n02_cavitation_validation/p40w3c_n02_figures.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "a747ff3ed5d19a3e4846510c1f2d2ee49af1ff2e",
+      "original_size_bytes": 5102,
+      "original_sha256": "0d5d61de25d928e427bb2f0d5097db022b69d3839abc61b8eac72b6508a2a5f3",
+      "candidate_sha256": "cc30d6d2b04014bdcf34ea273316d47ffffc2930f9fb6823fb5c92da77f31528",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p40w3c_n02_figures.py"
+    },
+    {
+      "old_path": "scripts/p40w3c_n02_validation_honest.py",
+      "new_path": "development/verification/p40w3c_n02_cavitation_validation/p40w3c_n02_validation_honest.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "b032990b9a23187a2b0f1e004602b8a2c3ca33b3",
+      "original_size_bytes": 6083,
+      "original_sha256": "bd5432a2dced3db3d3d437e40e48ca961c2d79fb604b69ea8c9c7763141299c3",
+      "candidate_sha256": "6b5c72d649f5aa8ebce4cfa5bcd873900500a3488da620dfc85ba6c92bf18fc2",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p40w3c_n02_validation_honest.py"
+    }
+  ],
+  "published_reports": [
+    {
+      "path": "docs/P22W2-N09_cavitation_dynamics.md",
+      "original_sha256": "16afbb1c8130d62ee3264591b79c9eb1686c17421c22e85e9fbce61eca71cb97",
+      "candidate_sha256": "915982b77b6b43ba298596bc58b9fce3162f7e5219baaba9974bead837bb154f"
+    },
+    {
+      "path": "docs/P40W3C-N02_cavitation_validation_m7603.md",
+      "original_sha256": "ceaf9adb672238480905535f5c0adbe133e94958249217a645922bddca02b30c",
+      "candidate_sha256": "5646ed06cb3e386cacde0b205623e531a235a5ef260cac192a4d222904ef61e6"
+    }
+  ],
+  "preserved_published_figures": [
+    {
+      "path": "docs/figures/p40w3c_n02_delta_vs_sigma.png",
+      "sha256": "4d92e3e89ed3b87a92f380e1cacba9971c7649268503517b85d992bfcbaf5d95"
+    },
+    {
+      "path": "docs/figures/p40w3c_n02_lcav_vs_sigma.png",
+      "sha256": "362017a027b096325469978ebcfce06654e6e92f2c0b153e625a68daa4df0046"
+    },
+    {
+      "path": "docs/figures/p40w3c_n02_pressure_field.png",
+      "sha256": "e4b37fac11bec50c694ca769a68128326df0d15a22286d8dd662fde494a854e0"
+    }
+  ],
+  "dependencies": {
+    "P22W2-N09": {
+      "canonical_source": "src/tensorlbm/cavitation_dynamics/",
+      "runtime": [
+        "NumPy",
+        "Matplotlib",
+        "PyTorch through the canonical package"
+      ],
+      "working_directory": "Original relative artifacts/ and docs/ paths require launch from the repository root",
+      "original_task": "1067d331e27c75c8a6760a3ba67a63955f03354e",
+      "historical_outputs_absent_from_main_and_original_task": [
+        "artifacts/p22w2_n09/validation.json",
+        "artifacts/p22w2_n09/figures.json",
+        "the five linked historical figures under artifacts/p22w2_n09/"
+      ]
+    },
+    "P40W3C-N02": {
+      "canonical_source": "src/tensorlbm/cavitation_airfoil.py",
+      "runtime": [
+        "PyTorch",
+        "NumPy",
+        "Matplotlib for figures"
+      ],
+      "original_task_ref": "refs/heads/agent/m7603",
+      "original_task": "84090b31eefa00ad04ec0bfc8e23de4a91f3ee4f",
+      "historical_outputs_absent_from_main_and_original_task": [
+        "artifacts/p40w3c_n02/summary.json",
+        "artifacts/p40w3c_n02/ per-case JSON"
+      ],
+      "figure_output": "docs/figures/ as before; the existing published figures were read and fingerprinted"
+    }
+  },
+  "verification": {
+    "all_original_bytes_recovered_by_reversing_path_edits": true,
+    "all_five_tools_loaded_from_outside_the_checkout": true,
+    "runtime_paths_and_canonical_solver_imports_checked": true,
+    "cli_help": {
+      "p22w2_n09_cavitation_dynamics.py": {
+        "cli_help_sha256": "7a97192bc57d3fb7c0ec7f1e8935da5b4361b8dd5643f81c2ae52206128cb358",
+        "identical_to_original": true
+      },
+      "p40w3c_n02_cavitation_validation.py": {
+        "cli_help_sha256": "1d7772e01cd6bb69dd99445544547ea199c967125b85eb6521589980525a455c",
+        "identical_to_original": true
+      }
+    },
+    "science_campaigns_executed": false,
+    "historical_verdicts_preserved": true
+  },
+  "scientific_acceptance": "not_evaluated"
+}

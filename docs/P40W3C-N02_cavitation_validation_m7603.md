@@ -78,8 +78,8 @@ S_α = 3 C α_l α_v / R_b · √(2|p - p_v|/(3 ρ_l))  （Schnerr-Sauer）
 
 ### 工具链
 
-- `scripts/p40w3c_n02_validation_honest.py`：验证矩阵驱动
-- `scripts/p40w3c_n02_figures.py`：图表生成
+- [`p40w3c_n02_validation_honest.py`](../development/verification/p40w3c_n02_cavitation_validation/p40w3c_n02_validation_honest.py)：验证矩阵驱动
+- [`p40w3c_n02_figures.py`](../development/verification/p40w3c_n02_cavitation_validation/p40w3c_n02_figures.py)：图表生成
 - `tests/test_cavitation_airfoil.py`：15 例 pytest 覆盖几何/源项/算子/指标/谱/集成
 
 ---
@@ -213,8 +213,8 @@ Brinkman 罚函数反力积分在 η=1e-3、cpc=20 网格下给 Cl≈1.0（薄�
 |---|---|
 | 求解器/几何/源项/指标 | `src/tensorlbm/cavitation_airfoil.py` |
 | 用例（15） | `tests/test_cavitation_airfoil.py` |
-| 验证矩阵驱动 | `scripts/p40w3c_n02_validation_honest.py` |
-| 图表生成 | `scripts/p40w3c_n02_figures.py` |
+| 验证矩阵驱动 | [`p40w3c_n02_validation_honest.py`](../development/verification/p40w3c_n02_cavitation_validation/p40w3c_n02_validation_honest.py) |
+| 图表生成 | [`p40w3c_n02_figures.py`](../development/verification/p40w3c_n02_cavitation_validation/p40w3c_n02_figures.py) |
 | 逐例原始数据 | `artifacts/p40w3c_n02/*.json` |
 | 判据汇总（机器可读） | `artifacts/p40w3c_n02/summary.json` |
 | 本报告 | `docs/P40W3C-N02_cavitation_validation_m7603.md` |

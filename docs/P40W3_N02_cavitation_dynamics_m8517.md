@@ -76,8 +76,8 @@ S_α = 3 C α_l α_v / R_b · √(2|p - p_v|/(3 ρ_l))  （Schnerr-Sauer）
 
 ### 工具链
 
-- `scripts/p40w3_n02_validation_campaign.py`：验证矩阵驱动
-- `scripts/p40w3_n02_figures.py`：图表生成
+- [`p40w3_n02_validation_campaign.py`](../development/verification/p40w3_n02_cavitation/p40w3_n02_validation_campaign.py)：验证矩阵驱动
+- [`p40w3_n02_figures.py`](../development/verification/p40w3_n02_cavitation/p40w3_n02_figures.py)：图表生成
 - `tests/test_cavitation_airfoil.py`：15 例 pytest 覆盖几何/源项/算子/指标/谱/集成
 
 ---
@@ -118,23 +118,25 @@ S_α = 3 C α_l α_v / R_b · √(2|p - p_v|/(3 ρ_l))  （Schnerr-Sauer）
 
 ## ④ 结果图
 
-![空泡长度 L_cav/c vs 空化数 sigma：本工作 vs Brennen(1994) 实验与 Merkle(1998) 数值解](figures/p40w3_n02_lcav_vs_sigma.png)
+以下为历史图注和原始输出名称。迁移盘点未在 Git 中找到原始图像或结果数据。原始路径和依赖见[迁移台账](architecture/migrations/p40w3-n02-cavitation-placement-2026-12-06.json)。
+
+空泡长度 L_cav/c vs 空化数 sigma：本工作 vs Brennen(1994) 实验与 Merkle(1998) 数值解（预期输出 `figures/p40w3_n02_lcav_vs_sigma.png`）
 
 *图 1：空泡长度 L_cav/c vs 空化数 sigma。本工作（等压截断判据）系统性低估空泡长度约 90%，方向与文献所述「最小压力判据偏短」一致。*
 
-![最大空泡厚度 delta_cav/c vs sigma：本工作 vs Brennen(1994)](figures/p40w3_n02_delta_vs_sigma.png)
+最大空泡厚度 delta_cav/c vs sigma：本工作 vs Brennen(1994)（预期输出 `figures/p40w3_n02_delta_vs_sigma.png`）
 
 *图 2：最大空泡厚度 δ_cav/c vs sigma。本工作在 σ=0.8/0.6 时与实验符合较好（误差 <20%），σ=1.0 时误差 40%。*
 
-![网格收敛：L_cav 与 δ_cav vs cells/chord](figures/p40w3_n02_grid_convergence.png)
+网格收敛：L_cav 与 δ_cav vs cells/chord（预期输出 `figures/p40w3_n02_grid_convergence.png`）
 
 *图 3：网格收敛研究。L_cav 与 δ_cav 随网格分辨率非单调变化，相对变化约 57%，未达 <15% 验收标准。*
 
-![压力场与空泡轮廓](figures/p40w3_n02_pressure_field.png)
+压力场与空泡轮廓（预期输出 `figures/p40w3_n02_pressure_field.png`）
 
 *图 4：NACA0015 翼型压力场（彩色等值线）与空泡轮廓（红色等值线，α_indicator=0.5）。空泡位于吸力面低压区，但范围远小于实验观测。*
 
-![Clark-Y 云空化算例的 L_cav(t) 时间历程](figures/p40w3_n02_cloud_history.png)
+Clark-Y 云空化算例的 L_cav(t) 时间历程（预期输出 `figures/p40w3_n02_cloud_history.png`）
 
 *图 5：Clark-Y 翼型在 σ=0.5/0.4 下的 L_cav(t) 时间历程。无自持脱落现象，L_cav 准稳态。*
 
@@ -203,8 +205,8 @@ Brinkman 罚函数反力积分在 η=1e-3、c=25 网格下给 Cl≈1.8（薄翼�
 
 - **代码**：`src/tensorlbm/cavitation_airfoil.py`（1002 行）
 - **测试**：`tests/test_cavitation_airfoil.py`（15 例全绿）
-- **验证脚本**：`scripts/p40w3_n02_validation_campaign.py`
-- **图表脚本**：`scripts/p40w3_n02_figures.py`
+- **验证脚本**：[`p40w3_n02_validation_campaign.py`](../development/verification/p40w3_n02_cavitation/p40w3_n02_validation_campaign.py)
+- **图表脚本**：[`p40w3_n02_figures.py`](../development/verification/p40w3_n02_cavitation/p40w3_n02_figures.py)
 - **结果数据**：`artifacts/p40w3_n02/validation_results.json`
 - **图表**：`figures/p40w3_n02_*.png`（5 张）
 

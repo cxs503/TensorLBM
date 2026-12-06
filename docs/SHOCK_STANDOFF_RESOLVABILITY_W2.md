@@ -166,21 +166,21 @@ Monotone decreasing with Mach: **PASS** (blunt-body stand-off shrinks as Mach gr
 
 ```bash
 # one grid of the ladder (torch/parallel/serial backends are interchangeable)
-python scripts/run_resolvability_study.py grid --mach 3 --nx 600 --ny 200 --t-end 2.0 \
+python development/verification/shock_standoff_resolvability_w2/run_resolvability_study.py grid --mach 3 --nx 600 --ny 200 --t-end 2.0 \
     --backend parallel --nprocs 12 --label G3_fine --save-fields runs/resolvability/fields_ma3_G3.npz \
     --out runs/resolvability/ma3_G3_fine.json
 # merge the ladder -> A1/A2/A2_extended/verdicts/mass audit
-python scripts/run_resolvability_study.py collect --mach 3 --qoi mass \
+python development/verification/shock_standoff_resolvability_w2/run_resolvability_study.py collect --mach 3 --qoi mass \
     --inputs runs/resolvability/ma3_G{0,1,2,3}*.json runs/resolvability/ma3_N*.json \
     --out runs/resolvability/ma3_ladder.json
 # Mach trend (A4) + grid budget law
-python scripts/run_resolvability_study.py mach-scan --machs 1.5 2.0 2.5 3.0 3.5 4.0 \
+python development/verification/shock_standoff_resolvability_w2/run_resolvability_study.py mach-scan --machs 1.5 2.0 2.5 3.0 3.5 4.0 \
     --summaries runs/resolvability/ma*_scan.json --p-ref 1.15 \
     --out runs/resolvability/mach_scan.json
 # A5 no-regression gate on the 1-D scan
-python scripts/check_shock_1d_regression.py --out runs/resolvability/a5_shock_1d_scan.json
+python development/verification/shock_standoff_resolvability_w2/check_shock_1d_regression.py --out runs/resolvability/a5_shock_1d_scan.json
 # figures + this report (numbers injected from the artifacts)
-python scripts/make_resolvability_figures.py --ladder runs/resolvability/ma3_ladder.json \
+python development/verification/shock_standoff_resolvability_w2/make_resolvability_figures.py --ladder runs/resolvability/ma3_ladder.json \
     --machscan runs/resolvability/mach_scan.json --fields runs/resolvability/fields_ma3_G3.npz \
     --outdir figures/resolvability
 python -m pytest tests/test_shock_resolvability_gate.py -q   # A1-A5 gate

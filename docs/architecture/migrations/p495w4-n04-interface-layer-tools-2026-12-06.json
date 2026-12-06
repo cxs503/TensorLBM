@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "base_main": "06a5fabbef496e37eedc96a5bf6602a893ef3c48",
+  "base_main_tree": "29cea90f96949e76f8258fe50660ac35cc98b9dd",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_before": 467,
+  "scripts_tracked_after": 462,
+  "source_mission": "p495w4-n04",
+  "entries": [
+    {
+      "old_path": "scripts/p495w4_n04_complete_analysis.py",
+      "new_path": "development/verification/p495w4_n04_interface_layer/p495w4_n04_complete_analysis.py",
+      "git_mode": "100644",
+      "original_git_blob": "57ffa6bfc594f07132ae7996e25685069a83abe4",
+      "original_size_bytes": 12352,
+      "original_sha256": "7a9ab724c8b3d3f81a9384273082e41cee4555fe94210a436a8fbe69669eef99",
+      "candidate_sha256": "fadf3c2eee285bc63bc218814b23ddbd183eecc322b03e9e2128df4ce9e8ba2d",
+      "byte_identical": false
+    },
+    {
+      "old_path": "scripts/p495w4_n04_final_analysis.py",
+      "new_path": "development/verification/p495w4_n04_interface_layer/p495w4_n04_final_analysis.py",
+      "git_mode": "100644",
+      "original_git_blob": "5246757c52b232385702a33fe524604dd9b5bf1d",
+      "original_size_bytes": 8883,
+      "original_sha256": "f3f2cd0d6b5e2efbc767b6a0a520e954eb915d9a556453574367318bc915b1e0",
+      "candidate_sha256": "d49ff9aa15083ca88e5a88052d1929ebc28edb34347eb040262f1d7679263df3",
+      "byte_identical": false
+    },
+    {
+      "old_path": "scripts/p495w4_n04_generate_figures.py",
+      "new_path": "development/verification/p495w4_n04_interface_layer/p495w4_n04_generate_figures.py",
+      "git_mode": "100644",
+      "original_git_blob": "60263aeeca1661eb3e0c7fb968c5ddf40c2bd0f2",
+      "original_size_bytes": 6763,
+      "original_sha256": "b1d8f912073dcdd6293bc68a52c65ccf5ccad4ae8cad6a181e694d8c1867d45f",
+      "candidate_sha256": "5af48ef34cb4973951a5a85d5dcf73ad63d5c34a249ac9e02fd74d9330a3bb02",
+      "byte_identical": false
+    },
+    {
+      "old_path": "scripts/p495w4_n04_interface_layer_law.py",
+      "new_path": "development/verification/p495w4_n04_interface_layer/p495w4_n04_interface_layer_law.py",
+      "git_mode": "100644",
+      "original_git_blob": "fda31ce5ee45f9fcc0e0a90a3dbddc315d361385",
+      "original_size_bytes": 17376,
+      "original_sha256": "a6059f871b50479f0529c75704472130f2a8245d58ad435f8c447f2ec705219d",
+      "candidate_sha256": "7e4ffe6894982f3f96bba7da60cece87806f3ec7e0cf91e35b69c9a7ad212aa5",
+      "byte_identical": false
+    },
+    {
+      "old_path": "scripts/p495w4_n04_theory_verification.py",
+      "new_path": "development/verification/p495w4_n04_interface_layer/p495w4_n04_theory_verification.py",
+      "git_mode": "100644",
+      "original_git_blob": "3e5189d3171759acb16ca513934e2da9127ddee2",
+      "original_size_bytes": 12899,
+      "original_sha256": "6dd79eda2e4b5b68e885f5adca2d475c095d235837392c7a07c3a5fe60d319e5",
+      "candidate_sha256": "fbf3df7b1e467749214507cd3ed794a3e99f96f7ddbd5513cab22be9f5718f60",
+      "byte_identical": false
+    },
+    {
+      "old_path": "docs/P495W4_N04_INTERFACE_LAYER_LAW.md",
+      "new_path": "docs/P495W4_N04_INTERFACE_LAYER_LAW.md",
+      "git_mode": "100644",
+      "original_git_blob": "4a0e346692163b98aef0ec5d684e7a13b3ee331f",
+      "original_size_bytes": 10725,
+      "original_sha256": "2769b22b140e65b9844da0fc4918b77ff7192953e8dfd4f6b8c9c0d5fe25ddbf",
+      "candidate_sha256": "e6ca01570c7136ca06b89fe402cb320f8be0e19f7f23dec9f8241ba8f36a4ca8",
+      "byte_identical": false
+    }
+  ],
+  "compatibility": {
+    "published_report": "docs/P495W4_N04_INTERFACE_LAYER_LAW.md",
+    "canonical_solver_file": "src/tensorlbm/free_surface_dispersion.py",
+    "dependencies": [
+      "Python",
+      "NumPy",
+      "SciPy (complete analysis)",
+      "Matplotlib (figures)",
+      "TensorLBM"
+    ],
+    "test_path": "tests/test_interface_layer_law_p495w4_n04.py",
+    "output_directory": "artifacts/p495w4_n04_interface_layer/",
+    "original_command_files": "https://github.com/cxs503/TensorLBM/tree/06a5fabbef496e37eedc96a5bf6602a893ef3c48/scripts",
+    "evidence_gap": "The base Git tree has neither the original summary.json nor the four report figures. This migration preserves the published report and the tools that produced those outputs."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "base_main": "04e6c7bd042f15a5719c12b842a4a94622f49784",
+  "base_main_tree": "9a3829a045e2549b9b3c0acd8c71ef86e134828c",
+  "migration_branch_prior_head": "9e1b63fc976bf1ecc534d6b812fb4e483ffe79b7",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "main_tracked_script_paths": 467,
+  "candidate_tracked_script_paths": 420,
+  "cohorts": [
+    {
+      "campaign": "p154w3_n11",
+      "moved_files": [
+        {
+          "old_path": "scripts/p154w3_n11_mass_transfer.py",
+          "new_path": "development/verification/p154w3_n11_convective_mass_transfer/p154w3_n11_mass_transfer.py",
+          "old_git_mode": "100644",
+          "old_git_blob": "a339f4aa8b813fe377501a51b6297375b3f95a42",
+          "size_bytes": 19535,
+          "old_sha256": "cb648c47db0c13889f29d8ed9566f9e5cd703f14a98a5783bb01fe620df3c3f7",
+          "new_sha256": "64ff6d6c220b1cedc9cffa2c2adf4cf49f6e473d3c5a7f1259622909243269a1",
+          "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p154w3_n11_mass_transfer.py"
+        },
+        {
+          "old_path": "scripts/p154w3_n11_report.py",
+          "new_path": "development/verification/p154w3_n11_convective_mass_transfer/p154w3_n11_report.py",
+          "old_git_mode": "100644",
+          "old_git_blob": "69c4bbab1c38aa0dff71aca6ecdea9c49f37db08",
+          "size_bytes": 13982,
+          "old_sha256": "7765749f1a7d2a885de14cb581580004d4b4dc89ef37b4ea9496bed2acf3feb3",
+          "new_sha256": "eec7610cda3c99e69249ee7c3d6277efad5291549bc1f36145a7e0bb801d6867",
+          "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p154w3_n11_report.py"
+        },
+        {
+          "old_path": "scripts/p154w3_n11_report_md.py",
+          "new_path": "development/verification/p154w3_n11_convective_mass_transfer/p154w3_n11_report_md.py",
+          "old_git_mode": "100644",
+          "old_git_blob": "96a3605450a29828459ad9fa78116404f47cca3b",
+          "size_bytes": 19708,
+          "old_sha256": "e00d218a8211dcbcd7020128ddf7be213198d6838eea7cecdb8d599b65f7fec3",
+          "new_sha256": "c4172165b432f1946e4cb2d22de217edeff1451d1f88de3302b6fe2f2e7c25ae",
+          "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p154w3_n11_report_md.py"
+        }
+      ],
+      "published_report": {
+        "path": "docs/P154W3_N11_CONVECTIVE_MASS_TRANSFER.md",
+        "old_sha256": "2d9f35d4554b70669808692e83db2c6be6b0ff45061a0fda38fc94805b3e8114",
+        "new_sha256": "fd216a8e2cdb1cf437a0c80e6318dbadac822631ee56d68db1ead9e656f1e9c6",
+        "byte_exact_original_copy": "development/verification/p154w3_n11_convective_mass_transfer/P154W3_N11_CONVECTIVE_MASS_TRANSFER.original.md"
+      },
+      "canonical_source_sha256": {
+        "src/tensorlbm/convective_mass_transfer.py": "0501d9e22b87235686084fe1d2102385db25d1c9d408470ce51665858028121e"
+      },
+      "missing_from_main": [
+        "artifacts/p154w3_n11/summary.json",
+        "artifacts/p154w3_n11/figs/"
+      ],
+      "retained_report_images_sha256": {},
+      "existing_archive": [
+        "development/audit/historical_report_tools/p154w3_n11_publish.py",
+        "development/audit/historical_report_tools/p154w3_n11_post_report.py"
+      ]
+    },
+    {
+      "campaign": "p247w1_n10",
+      "moved_files": [
+        {
+          "old_path": "scripts/p247w1_n10_c6_grid.py",
+          "new_path": "development/verification/p247w1_n10_partial_slip/p247w1_n10_c6_grid.py",
+          "old_git_mode": "100644",
+          "old_git_blob": "306f8f49994a85deccfeb68d4de7744ae2afc7ca",
+          "size_bytes": 9888,
+          "old_sha256": "10ab586f70279fe04a7380ae925a12cc9680e43e813ea89bd2ef00cae1ceff54",
+          "new_sha256": "8253e413d250453fc8e61114ff382a87cfc67c6e97fd6627ac74a9dc827065a8",
+          "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p247w1_n10_c6_grid.py"
+        },
+        {
+          "old_path": "scripts/p247w1_n10_evidence.py",
+          "new_path": "development/verification/p247w1_n10_partial_slip/p247w1_n10_evidence.py",
+          "old_git_mode": "100644",
+          "old_git_blob": "a79560cc086edde373f7058f9f377dac2bcb8dec",
+          "size_bytes": 2983,
+          "old_sha256": "af2ca62ac32ba22c0a3df9323b74209d367878c61ac03ea9171afb7cf81a9271",
+          "new_sha256": "ecc4f3056e47d831eac4539146972717dd33167a9b23277425e17b0c6709b92e",
+          "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p247w1_n10_evidence.py"
+        },
+        {
+          "old_path": "scripts/p247w1_n10_report.py",
+          "new_path": "development/verification/p247w1_n10_partial_slip/p247w1_n10_report.py",
+          "old_git_mode": "100644",
+          "old_git_blob": "87605af9bcec667bd53750a0ca2b64cf33edd4a8",
+          "size_bytes": 16193,
+          "old_sha256": "ea33869375feb8b2c80731a8fbc06f7648c40cb98eb7ca959b4df90793d86f13",
+          "new_sha256": "7ca4f4050f730fee11f2dd6eab09ef54ce130c0f16607231f31eeec010fe2b41",
+          "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p247w1_n10_report.py"
+        }
+      ],
+      "published_report": {
+        "path": "docs/p247w1_n10_slip_second_order.md",
+        "old_sha256": "1ed88a0eec2d4a4a3e2537751eadb0de379c90a838ebe8a54f48c51ec97014e2",
+        "new_sha256": "912e467c38633eee668559d98746fd64ff2202dca8ef6449a1b7438c2f75e2fc"
+      },
+      "canonical_source_sha256": {
+        "src/tensorlbm/boundary/partial_slip_second_order.py": "e6bf329b06091f06286885ed04494827b6754242517e1bbee893380826380418",
+        "src/tensorlbm/boundary/partial_slip_wall.py": "b6c62721c9b8fcc5d95f26e43ecb7d4de649410f63bd465bea371c17450268e9"
+      },
+      "missing_from_main": [
+        "artifacts/p247w1_n10_c6_grid.json",
+        "artifacts/p247w1_n10_evidence.json"
+      ],
+      "retained_report_images_sha256": {},
+      "publication": "The historical publisher was imported and its entry point was not invoked."
+    },
+    {
+      "campaign": "p41_n02",
+      "moved_files": [
+        {
+          "old_path": "scripts/p41_n02_cavitation_airfoil.py",
+          "new_path": "development/verification/p41_n02_cavitation_airfoil/p41_n02_cavitation_airfoil.py",
+          "old_git_mode": "100644",
+          "old_git_blob": "2bc6999354efa8539acbf6b6b6dbe353079ebfd5",
+          "size_bytes": 16078,
+          "old_sha256": "781564e30b998f696649c2052fa60b88b725592d35f5bdcf6676997acf1792dc",
+          "new_sha256": "890e66fe5f18a53386663581add42cc2a948778a985476522a1128907679d7f6",
+          "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p41_n02_cavitation_airfoil.py"
+        },
+        {
+          "old_path": "scripts/p41_n02_report.py",
+          "new_path": "development/verification/p41_n02_cavitation_airfoil/p41_n02_report.py",
+          "old_git_mode": "100644",
+          "old_git_blob": "129e6e5b255bb0e143c8ad8738bf319fce04369f",
+          "size_bytes": 16600,
+          "old_sha256": "f9ee1f409d7c0e3a3931f39b383d9a2390e16ac5da634ca46cd89edd5b8f1c00",
+          "new_sha256": "77a23c5c092daa9a44e1dd40a5a03ca379d83c45f127256a46d38338766a1215",
+          "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p41_n02_report.py"
+        }
+      ],
+      "published_report": {
+        "path": "docs/P41-N02_cavitation_airfoil_validation.md",
+        "old_sha256": "dad032fae9dc9d556b5993d1ac0f93f4ea7190db93b6fb65273adf2008ba55b2",
+        "new_sha256": "85d22cc82c35ce0e9508ce2d64dc9f1333ef47f5db77015ad2567ab96b1adbc5"
+      },
+      "canonical_source_sha256": {
+        "src/tensorlbm/cavitation_airfoil.py": "b74fedbf5ed935b7ac2b0f91935d3e382542ba665f777c8f571481c3dad05b4b"
+      },
+      "missing_from_main": [
+        "artifacts/p41_n02/summary.json"
+      ],
+      "retained_report_images_sha256": {
+        "docs/figures/p41_n02_cloud_history.png": "f25eb7b4c25226d4b2df6b1615d60e92989c2e5eff4673346024b1d5dff2a9e2",
+        "docs/figures/p41_n02_delta_vs_sigma.png": "57bfb6b2254491cbf144b126751eaad59e8df3d14466f1ded5ffc4469d19ed1f",
+        "docs/figures/p41_n02_lcav_vs_sigma.png": "339509fef4aca09795a0f467b343c28c2cf8066713beb3bf32713638e008811f"
+      }
+    }
+  ],
+  "verification": {
+    "reversing_checkout_and_example_path_edits_recovers_exact_originals": true,
+    "callables_and_output_paths_match_from_outside_checkout": true,
+    "canonical_package_imports_checked": true,
+    "cli_help_equivalent_after_path_and_line_wrapping_normalization": {
+      "p154w3_n11_mass_transfer": {
+        "original_sha256": "72e83925758a1374f719d9e1aa20ae2674b1de09a58fea4427f581517a822eec",
+        "relocated_sha256": "72e83925758a1374f719d9e1aa20ae2674b1de09a58fea4427f581517a822eec",
+        "byte_identical": true
+      },
+      "p41_n02_cavitation_airfoil": {
+        "original_sha256": "36801374256ad5343df8de126d730f975acf1712cf1142e36219ba39fbffb9cb",
+        "relocated_sha256": "36801374256ad5343df8de126d730f975acf1712cf1142e36219ba39fbffb9cb",
+        "byte_identical": true
+      }
+    },
+    "scientific_campaign_executed": false
+  },
+  "scientific_acceptance": "not_evaluated"
+}

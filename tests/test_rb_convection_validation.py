@@ -5,7 +5,7 @@
 (无量纲自洽 ΔT 缩放不变性) · (老缺陷回归：H 口径不一致必须被本模块挡住)。
 
 重档（多分辨率 GCI、Ra=1e5/1e6、k_c 扫描）由
-``scripts/p96w3_n04_campaign.py`` 在集群/后台跑，结果落
+``development/verification/p96w3_n04_thermal_convection/p96w3_n04_campaign.py`` 在集群/后台跑，结果落
 ``artifacts/p96w3_n04/*.json``；这里只保留能在单机分钟级复现的判据。
 """
 
@@ -130,7 +130,7 @@ class TestLinearStability:
         """时间推进测得的 Ra_c 必须落在 1707.76 的 ±10% 内（快档粗网格）。
 
         正式判据（≤5%）在战役网格 ny=48 上由
-        ``scripts/p96w3_n04_campaign.py --task c1-rac`` 给出（artifacts JSON）；
+        ``development/verification/p96w3_n04_thermal_convection/p96w3_n04_campaign.py --task c1-rac`` 给出（artifacts JSON）；
         这里只保证机制在最小算例上就能复现（粗格 ny=32 的 Ma≈0.38，压缩性
         会把零交点推偏几个百分点，属已知系统误差）。
         """

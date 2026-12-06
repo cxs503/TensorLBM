@@ -57,4 +57,4 @@ PYTHONPATH=src python benchmarks/LBM-SHAN-CHEN-TAU-MIX/make_figures.py \
 - `case.json`（机器入表规格）· `run.py`（一键复现）· `make_figures.py`（图）·
   `verdict.json`（PASS/FAIL）
 - `runs/lbm_shan_chen_tau_mix.json`（零手抄数字源，gitignored）
-- `docs/m30431/report.md`（论文级报告）· `docs/m30431/figures/*.png`
+- 历史清单中的 `docs/m30431/report.md` 和 `docs/m30431/figures/*.png` 未进入 Git 主线。现存的[审计报告](../../docs/m30464/audit_report.md)与[单步复跑凭据](evidence/2026-12-06-d7537b8a/receipt.json)可查阅。

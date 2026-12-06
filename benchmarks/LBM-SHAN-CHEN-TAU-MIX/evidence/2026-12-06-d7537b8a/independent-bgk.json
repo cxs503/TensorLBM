@@ -1,0 +1,87 @@
+{
+ "independent_worst_rel_dev": 2.6492866508136334e-15,
+ "independent_worst_mass_drift": 6.715290385545288e-16,
+ "n_cases": 20,
+ "cases": {
+  "common/dr2/s0": {
+   "rel_dev": 1.6937236819387696e-15,
+   "mass_drift": 2.6189900341108515e-16
+  },
+  "common/dr2/s1": {
+   "rel_dev": 1.4728209838604752e-15,
+   "mass_drift": 6.715290385545288e-16
+  },
+  "common/dr2/s2": {
+   "rel_dev": 1.547112274447839e-15,
+   "mass_drift": 6.203012424724512e-16
+  },
+  "common/dr2/s3": {
+   "rel_dev": 1.6098492846066791e-15,
+   "mass_drift": 1.2851898919043628e-16
+  },
+  "common/dr2/s4": {
+   "rel_dev": 1.8642300098210378e-15,
+   "mass_drift": 2.376518019100761e-16
+  },
+  "common/dr10/s0": {
+   "rel_dev": 1.1933656223240443e-15,
+   "mass_drift": 1.5485649017555558e-16
+  },
+  "common/dr10/s1": {
+   "rel_dev": 1.079277277142066e-15,
+   "mass_drift": 0.0
+  },
+  "common/dr10/s2": {
+   "rel_dev": 1.0672898692406069e-15,
+   "mass_drift": 1.7739050656344924e-16
+  },
+  "common/dr10/s3": {
+   "rel_dev": 1.24999515379498e-15,
+   "mass_drift": 1.4851250039594772e-16
+  },
+  "common/dr10/s4": {
+   "rel_dev": 1.3444754131631896e-15,
+   "mass_drift": 0.0
+  },
+  "viscosity_weighted/dr2/s0": {
+   "rel_dev": 1.7439331953307894e-15,
+   "mass_drift": 0.0
+  },
+  "viscosity_weighted/dr2/s1": {
+   "rel_dev": 1.3388997454191214e-15,
+   "mass_drift": 2.238430128515096e-16
+  },
+  "viscosity_weighted/dr2/s2": {
+   "rel_dev": 2.3505443075535725e-15,
+   "mass_drift": 1.550753106181128e-16
+  },
+  "viscosity_weighted/dr2/s3": {
+   "rel_dev": 1.461568697415647e-15,
+   "mass_drift": 1.2851898919043628e-16
+  },
+  "viscosity_weighted/dr2/s4": {
+   "rel_dev": 2.6492866508136334e-15,
+   "mass_drift": 3.5647770286511416e-16
+  },
+  "viscosity_weighted/dr10/s0": {
+   "rel_dev": 1.37014160833766e-15,
+   "mass_drift": 0.0
+  },
+  "viscosity_weighted/dr10/s1": {
+   "rel_dev": 1.1513317631907083e-15,
+   "mass_drift": 1.3533287040239393e-16
+  },
+  "viscosity_weighted/dr10/s2": {
+   "rel_dev": 1.4961255178962345e-15,
+   "mass_drift": 0.0
+  },
+  "viscosity_weighted/dr10/s3": {
+   "rel_dev": 1.5930451349972544e-15,
+   "mass_drift": 2.9702500079189544e-16
+  },
+  "viscosity_weighted/dr10/s4": {
+   "rel_dev": 1.1592317206923347e-15,
+   "mass_drift": 2.8277135171467744e-16
+  }
+ }
+}

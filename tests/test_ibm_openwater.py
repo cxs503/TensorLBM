@@ -6,7 +6,7 @@ Two families:
   invariants) — cheap, no long time integration;
 * **verification smoke tests** — a very short cylinder and rotor run that pin
   down the sign conventions and the momentum-exact forcing.  The quantitative
-  sweeps (AC1/AC2/AC4) live in ``scripts/p233w1_n07_ibm_openwater.py`` and
+  sweeps (AC1/AC2/AC4) live in ``development/verification/p233w1_n07_ibm_openwater/p233w1_n07_ibm_openwater.py`` and
   their numbers are read back from JSON artefacts, not from these tests.
 """
 
