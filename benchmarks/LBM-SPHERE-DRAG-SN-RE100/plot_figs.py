@@ -13,6 +13,7 @@
   - runs/sphere_re100_D40_spec.json / D60_spec.json（本单新鲜 spec-config 复跑，若存在）
 """
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -40,7 +41,7 @@ def load(p):
     return json.loads(p.read_text())
 
 
-def main():
+def render_measured_figures():
     t1 = load(T1)
     t2 = load(T2)
     res = load(RES)
@@ -94,6 +95,8 @@ def main():
     fig.savefig(FIG / "curve_error_tiers.png", dpi=150)
     plt.close(fig)
 
+
+def render_schematic():
     # ---- 3. 中剖面速度幅值（Re=100 绕球物理示意） ----
     # 势流 + 尾流亏损的解析示意（非实测场；实测场需 --dump 重跑）
     nx = ny = 200
@@ -118,6 +121,16 @@ def main():
     fig.savefig(FIG / "field_midplane_speed.png", dpi=150)
     plt.close(fig)
 
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--measured-only", action="store_true", help="render only charts from W8-A data"
+    )
+    options = parser.parse_args()
+    render_measured_figures()
+    if not options.measured_only:
+        render_schematic()
     print("figures written:", [f.name for f in FIG.glob("*.png")])
 
 
