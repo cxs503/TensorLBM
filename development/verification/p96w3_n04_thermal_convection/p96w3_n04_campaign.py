@@ -6,9 +6,9 @@
 
 用法示例::
 
-    PYTHONPATH=src python scripts/p96w3_n04_campaign.py --task c1-rac --ny 32
-    PYTHONPATH=src python scripts/p96w3_n04_campaign.py --task c2 --ra 1e4 --ny 60
-    PYTHONPATH=src python scripts/p96w3_n04_campaign.py --task quick
+    PYTHONPATH=src python development/verification/p96w3_n04_thermal_convection/p96w3_n04_campaign.py --task c1-rac --ny 32
+    PYTHONPATH=src python development/verification/p96w3_n04_thermal_convection/p96w3_n04_campaign.py --task c2 --ra 1e4 --ny 60
+    PYTHONPATH=src python development/verification/p96w3_n04_thermal_convection/p96w3_n04_campaign.py --task quick
 """
 
 from __future__ import annotations
@@ -23,11 +23,11 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm import rb_convection_validation as V  # noqa: E402
 
-OUT = Path(__file__).resolve().parents[1] / "artifacts" / "p96w3_n04"
+OUT = Path(__file__).resolve().parents[3] / "artifacts" / "p96w3_n04"
 
 
 def _dump(name: str, payload: dict) -> Path:
@@ -35,7 +35,7 @@ def _dump(name: str, payload: dict) -> Path:
     path = OUT / f"{name}.json"
     payload = dict(payload)
     payload.setdefault("generated_at", time.strftime("%Y-%m-%dT%H:%M:%S"))
-    payload["script"] = "scripts/p96w3_n04_campaign.py"
+    payload["script"] = "development/verification/p96w3_n04_thermal_convection/p96w3_n04_campaign.py"
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False, default=float))
     print(f"[wrote] {path}", flush=True)
     return path

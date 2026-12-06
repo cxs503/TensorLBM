@@ -12,7 +12,7 @@ import json
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 import numpy as np
 import torch
@@ -37,7 +37,7 @@ from tensorlbm.scalar import (
 from tensorlbm.d2q9 import equilibrium as f_equilibrium
 
 DEVICE = torch.device("cpu")
-ARTIFACTS_DIR = Path(__file__).resolve().parent.parent / "artifacts" / "p96w3_n05"
+ARTIFACTS_DIR = Path(__file__).resolve().parents[3] / "artifacts" / "p96w3_n05"
 ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
 
 

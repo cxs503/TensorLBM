@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P96W3 thermal and scalar ledger](migrations/p96w3-thermal-scalar-placement-2026-12-06.json)
+moves the six N04 and N05 campaign drivers under development. The N04
+published report keeps its URL and command compatibility is recorded.
+
 The [P97-N05 thermal scalar ledger](migrations/p97-n05-thermal-scalar-placement-2026-12-06.json)
 maps the five historical campaign drivers to development. The published
 report retains its URL and points to the relocated entry points. Original

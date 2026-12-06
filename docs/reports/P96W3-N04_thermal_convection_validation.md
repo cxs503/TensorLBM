@@ -28,7 +28,7 @@
 7. **C6**：周期域正弦温度波衰减反演 α_eff，网格 16/32/64/128 做精度阶。
 8. **C7 回归**：既有 `tests/test_thermal*.py` 全绿。
 
-**工具链**：PyTorch float64（保精度判据）/ float32（高分辨率长跑）、脚本 `scripts/p96w3_n04_campaign.py`（每任务一 JSON，可任意分片）、`scripts/p96w3_n04_figures.py`（零手抄出图）。
+**工具链**：PyTorch float64（保精度判据）/ float32（高分辨率长跑）、脚本 `development/verification/p96w3_n04_thermal_convection/p96w3_n04_campaign.py`（每任务一 JSON，可任意分片）、`development/verification/p96w3_n04_thermal_convection/p96w3_n04_figures.py`（零手抄出图）。
 
 ## ③ 计算结果（数字表）
 ### C1 临界 Rayleigh 数（时间推进实测）

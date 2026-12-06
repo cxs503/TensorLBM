@@ -3,8 +3,8 @@
 
 用法::
 
-    PYTHONPATH=src python scripts/p96w3_n04_report.py --dry-run   # 只生成 markdown
-    PYTHONPATH=src python scripts/p96w3_n04_report.py             # 并 POST 到 /tensor/reports
+    PYTHONPATH=src python development/verification/p96w3_n04_thermal_convection/p96w3_n04_report.py --dry-run   # 只生成 markdown
+    PYTHONPATH=src python development/verification/p96w3_n04_thermal_convection/p96w3_n04_report.py             # 并 POST 到 /tensor/reports
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ import subprocess
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "p96w3_n04"
 DOC = ROOT / "docs" / "reports" / "P96W3-N04_thermal_convection_validation.md"
 MISSION = os.environ.get("MISSION_ID", "9294")
@@ -306,8 +306,8 @@ def build_markdown() -> tuple[str, dict]:
         "7. **C6**：周期域正弦温度波衰减反演 α_eff，网格 16/32/64/128 做精度阶。\n"
         "8. **C7 回归**：既有 `tests/test_thermal*.py` 全绿。\n")
     s.append("\n**工具链**：PyTorch float64（保精度判据）/ float32（高分辨率长跑）、"
-             "脚本 `scripts/p96w3_n04_campaign.py`（每任务一 JSON，可任意分片）、"
-             "`scripts/p96w3_n04_figures.py`（零手抄出图）。\n")
+             "脚本 `development/verification/p96w3_n04_thermal_convection/p96w3_n04_campaign.py`（每任务一 JSON，可任意分片）、"
+             "`development/verification/p96w3_n04_thermal_convection/p96w3_n04_figures.py`（零手抄出图）。\n")
 
     s.append("\n## ③ 计算结果（数字表）\n")
     s.append("### C1 临界 Rayleigh 数（时间推进实测）\n")

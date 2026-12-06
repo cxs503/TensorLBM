@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "base_main": "5ab067a3e0db75b863b7fbb3c06f7932555b6ea8",
+  "base_main_tree": "88d4f8b6244be85b529053847102cd973c9605b1",
+  "migration_branch_prior_head": "82c53ed5f784caf1f15c9292f949b2915e9e1f69",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "main_scripts_tracked_paths": 467,
+  "candidate_scripts_tracked_paths": 451,
+  "entries": [
+    {
+      "old_path": "scripts/p96w3_n04_campaign.py",
+      "new_path": "development/verification/p96w3_n04_thermal_convection/p96w3_n04_campaign.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "4675012fde704559c01735cceb6b040cd2ad794f",
+      "original_sha256": "e24081add442a9e87c2ee700b17d7b890252a08508994e24c64cb17a76ea1bc1",
+      "original_size_bytes": 11266,
+      "candidate_sha256": "fc65ed959c776d056cb19267319bea55376d6e8d71ee397614ce1d3fddd0c5ee",
+      "entry": {
+        "out": "artifacts/p96w3_n04",
+        "entry": true
+      },
+      "old_url": "https://github.com/cxs503/TensorLBM/blob/5ab067a3e0db75b863b7fbb3c06f7932555b6ea8/scripts/p96w3_n04_campaign.py",
+      "cli_help_sha256": "1b75a58fee0472894815125eeb1df6aa2e464db9a9ba34ab301f67981f377d89"
+    },
+    {
+      "old_path": "scripts/p96w3_n04_figures.py",
+      "new_path": "development/verification/p96w3_n04_thermal_convection/p96w3_n04_figures.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "f1c015315c6a68bd3398daa42ba8012444d7addc",
+      "original_sha256": "6fcdee1495767740df122949a346f49e51d2b7d05009165bf9e8b79706758fa0",
+      "original_size_bytes": 8369,
+      "candidate_sha256": "2c7a8df634755fa7b56288011f2bb7ac763dd7a703eb0136371b57611ba1a9ce",
+      "entry": {
+        "out": "artifacts/p96w3_n04",
+        "entry": true
+      },
+      "old_url": "https://github.com/cxs503/TensorLBM/blob/5ab067a3e0db75b863b7fbb3c06f7932555b6ea8/scripts/p96w3_n04_figures.py"
+    },
+    {
+      "old_path": "scripts/p96w3_n04_report.py",
+      "new_path": "development/verification/p96w3_n04_thermal_convection/p96w3_n04_report.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "f6841eb47d77621172eced7fc41721e1c962af0e",
+      "original_sha256": "8fabdf4869d6834652a88b986195fb3bc851399c1b655eb7aa41688e61b445fd",
+      "original_size_bytes": 28660,
+      "candidate_sha256": "3af8d354af35a67c85d551b7af5c11f9a7ef65f5b97459eea6101f83ffbc49f5",
+      "entry": {
+        "out": "artifacts/p96w3_n04",
+        "entry": true
+      },
+      "old_url": "https://github.com/cxs503/TensorLBM/blob/5ab067a3e0db75b863b7fbb3c06f7932555b6ea8/scripts/p96w3_n04_report.py",
+      "cli_help_sha256": "1f5cf6b2a9017695f4b0fc854753b31696483260ba4d21422ede77d8eafd67a1"
+    },
+    {
+      "old_path": "scripts/generate_figures_p96w3_n05.py",
+      "new_path": "development/verification/p96w3_n05_scalar_transport/generate_figures_p96w3_n05.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "49801ef3c18d5c0b4bac01582ac11dd125ecffc3",
+      "original_sha256": "672bf4425385c4d9a7a8254c19945fe330975dd1abe2ec7540db341e3f21132f",
+      "original_size_bytes": 6350,
+      "candidate_sha256": "48979ba7f89b5ac82f6236a08f38497f95da94e69caae9a3f70188ac393277a3",
+      "entry": {
+        "out": "artifacts/p96w3_n05",
+        "entry": true
+      },
+      "old_url": "https://github.com/cxs503/TensorLBM/blob/5ab067a3e0db75b863b7fbb3c06f7932555b6ea8/scripts/generate_figures_p96w3_n05.py"
+    },
+    {
+      "old_path": "scripts/run_p96w3_n05_fast.py",
+      "new_path": "development/verification/p96w3_n05_scalar_transport/run_p96w3_n05_fast.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "6c7376b26247641652fba83846148ad74bef4939",
+      "original_sha256": "3f928563e64df70cf9668c9c88d1798f92f759dedb1b0dbfa93aee2a906e5801",
+      "original_size_bytes": 8311,
+      "candidate_sha256": "e6ae0ceb5d52af234dcd79a550f36f89b468cbf74162e5fc531c727d2a964658",
+      "entry": {
+        "out": "artifacts/p96w3_n05",
+        "entry": true
+      },
+      "old_url": "https://github.com/cxs503/TensorLBM/blob/5ab067a3e0db75b863b7fbb3c06f7932555b6ea8/scripts/run_p96w3_n05_fast.py"
+    },
+    {
+      "old_path": "scripts/run_p96w3_n05_verification.py",
+      "new_path": "development/verification/p96w3_n05_scalar_transport/run_p96w3_n05_verification.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "6e386ba221e87bbeae4cde0e187aa2d30fced77f",
+      "original_sha256": "2affc1550959b0ad99abcf6ab0cf91895a8bcdc55fb2404c4113d6aec2096aa3",
+      "original_size_bytes": 27938,
+      "candidate_sha256": "ef5dda24de6fddbea2d69d79d0c4e50adef5bd81507c1d8ed6401b6ef2c6f5a5",
+      "entry": {
+        "out": "artifacts/p96w3_n05",
+        "entry": true
+      },
+      "old_url": "https://github.com/cxs503/TensorLBM/blob/5ab067a3e0db75b863b7fbb3c06f7932555b6ea8/scripts/run_p96w3_n05_verification.py"
+    }
+  ],
+  "published_report": {
+    "path": "docs/reports/P96W3-N04_thermal_convection_validation.md",
+    "original_sha256": "032160b2100d70652f6eaba5d7cb87c9e608f0eacf30c598711195b879a2314d",
+    "candidate_sha256": "e948aed549509fbcd4929a03dc28d0b400be639c52080bb59ebbf5312fba107f"
+  },
+  "dependencies": {
+    "solver": "Canonical src/tensorlbm, including rb_convection_validation, scalar, D2Q9 and solver.",
+    "python": [
+      "PyTorch",
+      "NumPy",
+      "Matplotlib"
+    ],
+    "report_publication": "The historical N04 report client can publish with external credentials. Imports and CLI help were exercised offline; no publication was attempted.",
+    "old_cli": "The revision-bound original scripts are linked per file. The published N04 report shows the relocated commands.",
+    "retained_output_paths": [
+      "artifacts/p96w3_n04/",
+      "artifacts/p96w3_n05/"
+    ]
+  },
+  "verification": {
+    "path_only_edits_reverse_to_original_bytes": true,
+    "import_and_output_paths_match_count": 6,
+    "cli_help_byte_identical_count": 2,
+    "selected_analytic_tests_before_after": [
+      4,
+      4
+    ],
+    "historical_original_inputs": "Original per-run artifacts are absent from the tracked tree.",
+    "scientific_campaign_replayed": false
+  },
+  "scientific_acceptance": "not_evaluated"
+}

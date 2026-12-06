@@ -28,7 +28,7 @@ from pathlib import Path
 import numpy as np
 
 # Ensure tensorlbm is importable
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 import torch
 
@@ -60,7 +60,7 @@ from tensorlbm.d2q9 import macroscopic as f_macroscopic
 from tensorlbm.solver import collide_bgk, stream as flow_stream
 
 # ── Output directories ───────────────────────────────────────────────────────
-ARTIFACTS_DIR = Path(__file__).resolve().parent.parent / "artifacts" / "p96w3_n05"
+ARTIFACTS_DIR = Path(__file__).resolve().parents[3] / "artifacts" / "p96w3_n05"
 ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
 FIGURES_DIR = ARTIFACTS_DIR / "figures"
 FIGURES_DIR.mkdir(parents=True, exist_ok=True)

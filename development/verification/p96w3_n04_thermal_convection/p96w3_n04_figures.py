@@ -23,7 +23,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "p96w3_n04"
 FIG = ROOT / "figures" / "p96w3_n04"
 FIG.mkdir(parents=True, exist_ok=True)
