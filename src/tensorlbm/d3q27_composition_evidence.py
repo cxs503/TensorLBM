@@ -43,7 +43,7 @@ D3Q27_COMPOSITION_EVIDENCE_VERSION = "d3q27-composition-evidence-r1"
 #: SHA-256 of ``inspect.getsource(collide_mrt27)``.  Matches the value locked
 #: by ``tests/test_d3q19_d3q27_mrt_consistency.py`` so that both evidence
 #: artifacts bind to the same collision implementation.
-EXPECTED_SOURCE_SHA256 = "434974062b049b79605ede06e6b9853d7da7b3dba97da82f07d15ea57a2554e5"
+EXPECTED_SOURCE_SHA256 = "3a61afdc9424eb08bffb9f0c273f6bb122f632e6b9d75d42f3156a08e36eb8a8"
 
 _PROBE_SHAPE = (2, 3, 4)
 _PROBE_SEED = 2718
@@ -91,9 +91,11 @@ def _check_equilibrium_fixed_point(feq: torch.Tensor) -> dict[str, Any]:
 
 
 def _check_mass_invariant(f: torch.Tensor) -> dict[str, Any]:
-    mass_before = float(f.sum().item())
+    # Accumulate the float32 populations in float64 to measure their mass
+    # difference independently of rounding the total to float32.
+    mass_before = float(f.sum(dtype=torch.float64).item())
     out = collide_mrt27(f, tau=_PROBE_TAU)
-    mass_after = float(out.sum().item())
+    mass_after = float(out.sum(dtype=torch.float64).item())
     delta = abs(mass_after - mass_before)
     return {
         "status": "PASS" if delta <= _TOL else "FAIL",

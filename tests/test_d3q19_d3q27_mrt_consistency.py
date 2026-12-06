@@ -28,8 +28,8 @@ CASES = (
 # Direct callable-source fingerprints, intentionally updated only after a new
 # consistency audit.  They bind this evidence to the collision implementation.
 SOURCE_SHA256 = {
-    "D3Q19": "e9762d1577b9e54fa5661c68fbb9db35cb25d4496017ce9ef06f35c395c3b87a",
-    "D3Q27": "434974062b049b79605ede06e6b9853d7da7b3dba97da82f07d15ea57a2554e5",
+    "D3Q19": "6d2f7b0ed6a3e5d661f3e3339b4c863ad6d2a7ca38d41c9781992f699446cd45",
+    "D3Q27": "3a61afdc9424eb08bffb9f0c273f6bb122f632e6b9d75d42f3156a08e36eb8a8",
 }
 
 

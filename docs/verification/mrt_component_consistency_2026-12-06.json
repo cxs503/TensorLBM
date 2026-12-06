@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "source_main": "ed570a516e51ec8b805d725ad69a09bce47d3dd8",
+  "proof_scope": "CPU collision-only. Production collision code, seeded population inputs and acceptance tolerances are unchanged.",
+  "environment": {
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "torch": "2.15.0+cpu"
+  },
+  "previous_direct_source_locks": {
+    "D3Q19": "e9762d1577b9e54fa5661c68fbb9db35cb25d4496017ce9ef06f35c395c3b87a",
+    "D3Q27": "434974062b049b79605ede06e6b9853d7da7b3dba97da82f07d15ea57a2554e5"
+  },
+  "reaudited_direct_source_sha256": {
+    "D3Q19": "6d2f7b0ed6a3e5d661f3e3339b4c863ad6d2a7ca38d41c9781992f699446cd45",
+    "D3Q27": "3a61afdc9424eb08bffb9f0c273f6bb122f632e6b9d75d42f3156a08e36eb8a8"
+  },
+  "default_dtype_checks": {
+    "torch.float32": {
+      "previous_float32_reduction_delta": 1.9073486328125e-06,
+      "independent_fsum_delta": 5.53671270608902e-07,
+      "probe": {
+        "artifact_id": "d3q27-mrt-composition-evidence-r1",
+        "version": "d3q27-composition-evidence-r1",
+        "lattice": "D3Q27",
+        "collision": "MRT",
+        "entrypoint": "tensorlbm.d3q27.collide_mrt27",
+        "probe_config": {
+          "shape": [
+            2,
+            3,
+            4
+          ],
+          "dtype": "float32",
+          "device": "cpu",
+          "seed": 2718,
+          "tau": 0.8
+        },
+        "checks": {
+          "equilibrium_fixed_point": {
+            "status": "PASS",
+            "max_abs_delta": 8.940696716308594e-08,
+            "tolerance": 1e-06,
+            "description": "collide_mrt27(feq, tau=0.8) == feq within atol=1e-6"
+          },
+          "mass_invariant": {
+            "status": "PASS",
+            "max_abs_delta": 5.53671270608902e-07,
+            "tolerance": 1e-06,
+            "description": "sum(collide_mrt27(f)) == sum(f) within atol=1e-6"
+          },
+          "momentum_invariant": {
+            "status": "PASS",
+            "max_abs_delta": 6.146728992462158e-08,
+            "tolerance": 1e-06,
+            "description": "rho*u before == rho*u after within atol=1e-6 (all 3 components)"
+          },
+          "finite_output": {
+            "status": "PASS",
+            "all_finite": true,
+            "description": "all post-collision population values are finite"
+          },
+          "determinism": {
+            "status": "PASS",
+            "bitwise_identical": true,
+            "description": "two runs on identical clones produce bitwise-identical output (torch.equal)"
+          },
+          "source_hash": {
+            "status": "PASS",
+            "sha256": "3a61afdc9424eb08bffb9f0c273f6bb122f632e6b9d75d42f3156a08e36eb8a8",
+            "expected_sha256": "3a61afdc9424eb08bffb9f0c273f6bb122f632e6b9d75d42f3156a08e36eb8a8",
+            "description": "SHA-256 of inspect.getsource(collide_mrt27) matches locked value"
+          }
+        },
+        "component_evidence_tier": "component_contract",
+        "withheld_composition": {
+          "wall_treatment": {
+            "status": "WITHHELD",
+            "reason": "bounce_back_cells_27 + collide_mrt27 coupling not verified as a complete wall-treatment composition; no integrated mass/momentum balance test across bounce-back + MRT collision exists."
+          },
+          "geometry": {
+            "status": "WITHHELD",
+            "reason": "static_solid_mask + collide_mrt27 not verified as a complete geometry composition; no obstacle-mask + MRT integration test with closed mass/momentum balance exists."
+          },
+          "boundary": {
+            "status": "WITHHELD",
+            "reason": "Zou/He inlet/outlet (zou_he_inlet_velocity_27, zou_he_outlet_pressure_27) + collide_mrt27 not verified as a complete boundary composition; no inlet/outlet + MRT mass conservation test exists."
+          },
+          "output": {
+            "status": "WITHHELD",
+            "reason": "macroscopic27 (rho/velocity extraction) + collide_mrt27 not verified as a complete output composition; no end-to-end output accuracy test against a reference solution exists."
+          },
+          "streaming_collision_coupling": {
+            "status": "WITHHELD",
+            "reason": "stream27 + collide_mrt27 coupling not verified as a complete time-stepping composition; no multi-step mass/momentum conservation test across stream + collide exists."
+          },
+          "force_observation": {
+            "status": "WITHHELD",
+            "reason": "compute_obstacle_forces_27 + collide_mrt27 not verified as a complete force-observation composition; no force + MRT integration test with momentum balance exists."
+          }
+        },
+        "capability_matrix_cross_reference": {
+          "general_capability_matrix": "WITHHELD",
+          "evidence_tier": "no_composition_evidence",
+          "reason_code": "WITHHELD_D3Q27_COMPOSITION",
+          "advanced_collision_contract": "AVAILABLE"
+        },
+        "artifact_sha256": "2a01e232a423dbad840581fcc0705ea0097ff7331bfa81789862e156d7ea1bf3"
+      }
+    },
+    "torch.float64": {
+      "previous_float32_reduction_delta": 1.9073486328125e-06,
+      "independent_fsum_delta": 5.53671270608902e-07,
+      "probe": {
+        "artifact_id": "d3q27-mrt-composition-evidence-r1",
+        "version": "d3q27-composition-evidence-r1",
+        "lattice": "D3Q27",
+        "collision": "MRT",
+        "entrypoint": "tensorlbm.d3q27.collide_mrt27",
+        "probe_config": {
+          "shape": [
+            2,
+            3,
+            4
+          ],
+          "dtype": "float32",
+          "device": "cpu",
+          "seed": 2718,
+          "tau": 0.8
+        },
+        "checks": {
+          "equilibrium_fixed_point": {
+            "status": "PASS",
+            "max_abs_delta": 8.940696716308594e-08,
+            "tolerance": 1e-06,
+            "description": "collide_mrt27(feq, tau=0.8) == feq within atol=1e-6"
+          },
+          "mass_invariant": {
+            "status": "PASS",
+            "max_abs_delta": 5.53671270608902e-07,
+            "tolerance": 1e-06,
+            "description": "sum(collide_mrt27(f)) == sum(f) within atol=1e-6"
+          },
+          "momentum_invariant": {
+            "status": "PASS",
+            "max_abs_delta": 6.146728992462158e-08,
+            "tolerance": 1e-06,
+            "description": "rho*u before == rho*u after within atol=1e-6 (all 3 components)"
+          },
+          "finite_output": {
+            "status": "PASS",
+            "all_finite": true,
+            "description": "all post-collision population values are finite"
+          },
+          "determinism": {
+            "status": "PASS",
+            "bitwise_identical": true,
+            "description": "two runs on identical clones produce bitwise-identical output (torch.equal)"
+          },
+          "source_hash": {
+            "status": "PASS",
+            "sha256": "3a61afdc9424eb08bffb9f0c273f6bb122f632e6b9d75d42f3156a08e36eb8a8",
+            "expected_sha256": "3a61afdc9424eb08bffb9f0c273f6bb122f632e6b9d75d42f3156a08e36eb8a8",
+            "description": "SHA-256 of inspect.getsource(collide_mrt27) matches locked value"
+          }
+        },
+        "component_evidence_tier": "component_contract",
+        "withheld_composition": {
+          "wall_treatment": {
+            "status": "WITHHELD",
+            "reason": "bounce_back_cells_27 + collide_mrt27 coupling not verified as a complete wall-treatment composition; no integrated mass/momentum balance test across bounce-back + MRT collision exists."
+          },
+          "geometry": {
+            "status": "WITHHELD",
+            "reason": "static_solid_mask + collide_mrt27 not verified as a complete geometry composition; no obstacle-mask + MRT integration test with closed mass/momentum balance exists."
+          },
+          "boundary": {
+            "status": "WITHHELD",
+            "reason": "Zou/He inlet/outlet (zou_he_inlet_velocity_27, zou_he_outlet_pressure_27) + collide_mrt27 not verified as a complete boundary composition; no inlet/outlet + MRT mass conservation test exists."
+          },
+          "output": {
+            "status": "WITHHELD",
+            "reason": "macroscopic27 (rho/velocity extraction) + collide_mrt27 not verified as a complete output composition; no end-to-end output accuracy test against a reference solution exists."
+          },
+          "streaming_collision_coupling": {
+            "status": "WITHHELD",
+            "reason": "stream27 + collide_mrt27 coupling not verified as a complete time-stepping composition; no multi-step mass/momentum conservation test across stream + collide exists."
+          },
+          "force_observation": {
+            "status": "WITHHELD",
+            "reason": "compute_obstacle_forces_27 + collide_mrt27 not verified as a complete force-observation composition; no force + MRT integration test with momentum balance exists."
+          }
+        },
+        "capability_matrix_cross_reference": {
+          "general_capability_matrix": "WITHHELD",
+          "evidence_tier": "no_composition_evidence",
+          "reason_code": "WITHHELD_D3Q27_COMPOSITION",
+          "advanced_collision_contract": "AVAILABLE"
+        },
+        "artifact_sha256": "2a01e232a423dbad840581fcc0705ea0097ff7331bfa81789862e156d7ea1bf3"
+      }
+    }
+  },
+  "pytest_passes_per_default_dtype": 29
+}
