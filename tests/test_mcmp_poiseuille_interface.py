@@ -40,9 +40,9 @@ from tensorlbm.multiphase import collide_sc_two_component  # noqa: E402
 from tensorlbm.solver import stream  # noqa: E402
 
 
+@torch.no_grad()
 def _run_cell(ny: int, half: int, tau_upper: float, steps: int, G_12: float) -> tuple[float, float]:
     """Run one cell and return (final_interface_fraction, phi_contrast)."""
-    torch.set_grad_enabled(False)
     nx = 4
     wall = torch.zeros((ny, nx), dtype=torch.bool)
     wall[0, :] = True
