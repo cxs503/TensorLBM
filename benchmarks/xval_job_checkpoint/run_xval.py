@@ -222,7 +222,19 @@ def study_overhead(
     cost of one checkpoint write is reported separately, so the overhead can be
     cross-checked as ``saves * t_write / t_run`` instead of trusting two noisy
     wall times.
+
+    The original step count is a lower bound for this timing arm. Short runs
+    on fast hosts can end before the first scheduled save.
     """
+    requested_steps = steps
+    pilot = taylor_green(nx, ny)
+    pilot.run(steps)
+    pilot_start = time.perf_counter()
+    pilot.run(steps)
+    pilot_wall_s = time.perf_counter() - pilot_start
+    target_wall_s = 2.5 * max(intervals_s)
+    steps = max(steps, math.ceil(steps * target_wall_s / pilot_wall_s))
+
     rows = []
     base_times: list[float] = []
     step_times: list[float] = []
@@ -267,6 +279,11 @@ def study_overhead(
             step_times.append(base / steps)
             ck_times.append(t_ck)
             last = sim
+            if len(last.checkpoints.receipts) < 2:
+                raise CheckpointError(
+                    f"timing case {case.name}, repetition {rep + 1}: expected two automatic "
+                    f"saves in {steps} steps, recorded {len(last.checkpoints.receipts)}"
+                )
         receipts = last.checkpoints.receipts
         measured = sorted(r.elapsed_hours for r in receipts[:-1]) or sorted(
             r.elapsed_hours for r in receipts
@@ -342,7 +359,9 @@ def study_overhead(
 
     return {
         "reps": reps,
+        "requested_steps": requested_steps,
         "steps": steps,
+        "pilot_wall_s": pilot_wall_s,
         "rows": rows,
         "auto_restart": auto,
         "single_checkpoint_write_s": single_write,
@@ -626,7 +645,7 @@ def write_markdown(out: Path, summary: dict[str, Any]) -> Path:
         "## Case",
         "",
         f"- D2Q9 Taylor-Green vortex, {summary['case']['nx']}x{summary['case']['ny']}, tau={TAU}, u0={U0}, periodic",
-        f"- {summary['case']['steps']} LBM steps per arm; single continuous baseline wall {summary['baseline']['wall_s']:.2f} s",
+        f"- {summary['case']['steps']} LBM steps per restart trajectory; single continuous baseline wall {summary['baseline']['wall_s']:.2f} s",
         f"- kinetic energy: {summary['baseline']['ke_start']:.6e} -> {summary['baseline']['ke_end']:.6e} "
         f"(flow genuinely evolves, ratio {summary['baseline']['ke_ratio']:.4f})",
         f"- baseline field sha256: `{summary['baseline']['digest'][:16]}…`",
@@ -648,6 +667,9 @@ def write_markdown(out: Path, summary: dict[str, Any]) -> Path:
         "(XVAL criterion <15%; bit-exact rows exact).",
         "",
         "## Sensitivity",
+        "",
+        f"Each timed A/B run used {summary['overhead_study']['steps']} steps, "
+        "calibrated on this host against the configured save intervals.",
         "",
         "| interval s | checkpoints | overhead % (A/B, order-alternated) | overhead predicted from write cost % | base wall CV % | median measured interval (s) | rel err % | timer excess (steps) | step time (ms) |",
         "|---|---|---|---|---|---|---|---|---|",
