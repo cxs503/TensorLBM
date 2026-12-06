@@ -113,7 +113,26 @@ jobs:
             echo 'args=--timeout=1800' >> "$GITHUB_OUTPUT"
             echo "scope=full (including slow campaigns)" >> "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Build the native Palabos Taylor–Green reference
+        run: |
+          mkdir -p artifacts/ci
+          {
+            revision=4127697e90169bbef982295f1d1c933cf6e90caa
+            source_dir="$RUNNER_TEMP/palabos-source"
+            build_dir="$RUNNER_TEMP/palabos-build"
+            binary_dir="$RUNNER_TEMP/palabos-bin"
+            git init -q "$source_dir"
+            git -C "$source_dir" fetch --depth=1 https://gitlab.com/unigespc/palabos.git "$revision"
+            git -C "$source_dir" checkout -q --detach "$revision"
+            git -C "$source_dir" rev-parse HEAD
+            g++ --version
+            PLB_ROOT="$source_dir" PLB_BUILD="$build_dir" PLB_JOBS=4 \
+              bash benchmarks/xval_taylor_green/palabos/build.sh "$binary_dir"
+            sha256sum "$binary_dir/tg2d_palabos"
+            echo "XVAL_PALABOS_BIN=$binary_dir/tg2d_palabos" >> "$GITHUB_ENV"
+          } 2>&1 | tee artifacts/ci/palabos_build.log
       - name: Run tests with coverage
+        if: ${{ !cancelled() && steps.scope.outcome == 'success' }}
         run: |
           python -m pytest -q ${{ steps.scope.outputs.args }} -o timeout_func_only=false \
             --cov=tensorlbm --cov-report=term-missing --cov-report=xml \
