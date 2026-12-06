@@ -1,7 +1,7 @@
 """Tests for the stand-off resolvability law, its negative controls and its
 mass-flux bookkeeping.
 
-The expensive production run lives in ``scripts/run_resolvability_ladder.sh``;
+The expensive production run lives in ``development/verification/shock_standoff_resolvability_w2/run_resolvability_ladder.sh``;
 these tests use deliberately tiny grids so the whole file stays in seconds while
 still exercising every judgement the study makes:
 

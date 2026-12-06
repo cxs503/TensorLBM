@@ -4,11 +4,11 @@
 Two subcommands so that the expensive part is one grid per cluster job::
 
     # one grid of the ladder (parallel y-slabs inside the node)
-    python scripts/run_resolvability_study.py grid --mach 3 --nx 1200 --ny 400 \
+    python development/verification/shock_standoff_resolvability_w2/run_resolvability_study.py grid --mach 3 --nx 1200 --ny 400 \
         --t-end 2 --backend parallel --nprocs 24 --out runs/resolvability/ma3_G4.json
 
     # merge the per-grid records: Richardson, GCI, three-state verdict, budget
-    python scripts/run_resolvability_study.py collect --mach 3 \
+    python development/verification/shock_standoff_resolvability_w2/run_resolvability_study.py collect --mach 3 \
         --inputs runs/resolvability/ma3_G1.json ... --out runs/resolvability/ma3_summary.json
 
 The ``grid`` records are self-describing (geometry, t_end, backend, wall time,
@@ -23,7 +23,7 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "src"))
 
 from tensorlbm.compressible_shock import resolvability as R  # noqa: E402
 

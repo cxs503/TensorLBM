@@ -10,7 +10,7 @@ through the public case builder and fails if the worst error grows.
 
 Usage::
 
-    python scripts/check_shock_1d_regression.py --out runs/resolvability/a5_shock_1d_scan.json
+    python development/verification/shock_standoff_resolvability_w2/check_shock_1d_regression.py --out runs/resolvability/a5_shock_1d_scan.json
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "src"))
 
 from tensorlbm.compressible_shock import analysis, cases  # noqa: E402
 

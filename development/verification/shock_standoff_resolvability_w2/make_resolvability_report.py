@@ -10,7 +10,7 @@ artifacts.  Two outputs:
 ``--payload`` report JSON for ``POST /tensor/reports`` (title/summary/tags/
               markdown/figures with base64 PNGs)
 
-    python scripts/make_resolvability_report.py \
+    python development/verification/shock_standoff_resolvability_w2/make_resolvability_report.py \
         --ladder runs/resolvability/ma3_ladder.json \
         --machscan runs/resolvability/mach_scan.json \
         --shock1d runs/resolvability/a5_shock_1d_scan.json \
@@ -317,21 +317,21 @@ def build_markdown(ladder, machscan, shock1d, cutcorner, figures):
     md.append("## 6. Reproduction (exact commands)\n")
     md.append("```bash\n"
               "# one grid of the ladder (torch/parallel/serial backends are interchangeable)\n"
-              "python scripts/run_resolvability_study.py grid --mach 3 --nx 600 --ny 200 --t-end 2.0 \\\n"
+              "python development/verification/shock_standoff_resolvability_w2/run_resolvability_study.py grid --mach 3 --nx 600 --ny 200 --t-end 2.0 \\\n"
               "    --backend parallel --nprocs 12 --label G3_fine --save-fields runs/resolvability/fields_ma3_G3.npz \\\n"
               "    --out runs/resolvability/ma3_G3_fine.json\n"
               "# merge the ladder -> A1/A2/A2_extended/verdicts/mass audit\n"
-              "python scripts/run_resolvability_study.py collect --mach 3 --qoi mass \\\n"
+              "python development/verification/shock_standoff_resolvability_w2/run_resolvability_study.py collect --mach 3 --qoi mass \\\n"
               "    --inputs runs/resolvability/ma3_G{0,1,2,3}*.json runs/resolvability/ma3_N*.json \\\n"
               "    --out runs/resolvability/ma3_ladder.json\n"
               "# Mach trend (A4) + grid budget law\n"
-              "python scripts/run_resolvability_study.py mach-scan --machs 1.5 2.0 2.5 3.0 3.5 4.0 \\\n"
+              "python development/verification/shock_standoff_resolvability_w2/run_resolvability_study.py mach-scan --machs 1.5 2.0 2.5 3.0 3.5 4.0 \\\n"
               "    --summaries runs/resolvability/ma*_scan.json --p-ref 1.15 \\\n"
               "    --out runs/resolvability/mach_scan.json\n"
               "# A5 no-regression gate on the 1-D scan\n"
-              "python scripts/check_shock_1d_regression.py --out runs/resolvability/a5_shock_1d_scan.json\n"
+              "python development/verification/shock_standoff_resolvability_w2/check_shock_1d_regression.py --out runs/resolvability/a5_shock_1d_scan.json\n"
               "# figures + this report (numbers injected from the artifacts)\n"
-              "python scripts/make_resolvability_figures.py --ladder runs/resolvability/ma3_ladder.json \\\n"
+              "python development/verification/shock_standoff_resolvability_w2/make_resolvability_figures.py --ladder runs/resolvability/ma3_ladder.json \\\n"
               "    --machscan runs/resolvability/mach_scan.json --fields runs/resolvability/fields_ma3_G3.npz \\\n"
               "    --outdir figures/resolvability\n"
               "python -m pytest tests/test_shock_resolvability_gate.py -q   # A1-A5 gate\n"

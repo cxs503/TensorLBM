@@ -2,10 +2,10 @@
 """Figures for the stand-off resolvability study.
 
 Every number drawn comes from a JSON/NPZ record produced by
-``scripts/run_resolvability_study.py`` (grid runs, ladder collect, Mach scan) --
+``development/verification/shock_standoff_resolvability_w2/run_resolvability_study.py`` (grid runs, ladder collect, Mach scan) --
 nothing is hard-coded, so a figure can never disagree with the report tables.
 
-    python scripts/make_resolvability_figures.py \
+    python development/verification/shock_standoff_resolvability_w2/make_resolvability_figures.py \
         --ladder runs/resolvability/ma3_ladder.json \
         --machscan runs/resolvability/mach_scan.json \
         --budget runs/resolvability/mach_scan.json \
@@ -26,7 +26,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "src"))
 
 STATE_COLOR = {"PASS": "#1b7f3a", "UNRESOLVED": "#d98200", "WITHHELD": "#8b1a1a"}
 

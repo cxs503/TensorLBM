@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [shock stand-off W2 ledger](migrations/shock-standoff-resolvability-w2-placement-2026-12-06.json)
+moves all five historical drivers under development. The published report
+retains its URL and records the relocated entry points.
+
 The [P96W3 thermal and scalar ledger](migrations/p96w3-thermal-scalar-placement-2026-12-06.json)
 moves the six N04 and N05 campaign drivers under development. The N04
 published report keeps its URL and command compatibility is recorded.

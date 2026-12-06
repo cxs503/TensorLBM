@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "base_main": "5ab067a3e0db75b863b7fbb3c06f7932555b6ea8",
+  "base_main_tree": "88d4f8b6244be85b529053847102cd973c9605b1",
+  "migration_branch_prior_head": "5ed576fd4f874b5c74ca2104eba1301b3a950ac9",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "main_tracked_script_paths": 467,
+  "candidate_tracked_script_paths": 446,
+  "entries": [
+    {
+      "old_path": "scripts/check_shock_1d_regression.py",
+      "new_path": "development/verification/shock_standoff_resolvability_w2/check_shock_1d_regression.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "6cf8216bbeae787619a16b0888e4110edf861a3c",
+      "original_size_bytes": 4158,
+      "original_sha256": "d45995030b42637e90bf8c0a640bea298a39897abc1e3c871a52085c4e332e37",
+      "candidate_sha256": "049136eece913bc44997b90877024b2477c3c09842a0d44252b0ea68c0b8ea7a",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/5ab067a3e0db75b863b7fbb3c06f7932555b6ea8/scripts/check_shock_1d_regression.py",
+      "original_help_sha256": "192e4ac80dc25d573f8cb703f335ebf8e4d83c08bfafb158457c62fea45b1053",
+      "new_help_sha256": "192e4ac80dc25d573f8cb703f335ebf8e4d83c08bfafb158457c62fea45b1053"
+    },
+    {
+      "old_path": "scripts/make_resolvability_figures.py",
+      "new_path": "development/verification/shock_standoff_resolvability_w2/make_resolvability_figures.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "6db663d6b633d0924bae79c8f6688f6f62f3d37a",
+      "original_size_bytes": 13489,
+      "original_sha256": "ce65564e256211216c61d604cd37fd60f32e5d8a1aa03149e8139453195070fc",
+      "candidate_sha256": "34ea10741810bed8e6db26bf0618302c9b98167c54913041280fdda383b0e5b2",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/5ab067a3e0db75b863b7fbb3c06f7932555b6ea8/scripts/make_resolvability_figures.py",
+      "original_help_sha256": "8d8f9038dac0420bbeb3e63612584e8c494ea325b48e64368d747ce4eb477084",
+      "new_help_sha256": "289759b86e4b82bc41871bcca83de2fd0f7f94d982cdabb479b0adfb80b59030"
+    },
+    {
+      "old_path": "scripts/make_resolvability_report.py",
+      "new_path": "development/verification/shock_standoff_resolvability_w2/make_resolvability_report.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "56f2ed0929e5a3e36a3930b802e0eafecd8f174a",
+      "original_size_bytes": 30272,
+      "original_sha256": "5f055eac51128890186b19ea7641b962fc68b7facdf2136bb99cbbc0d1020f8c",
+      "candidate_sha256": "6dff8785ef2087193a3296ee5637672bef5378bfeae21bcdac4875c0e853f8f1",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/5ab067a3e0db75b863b7fbb3c06f7932555b6ea8/scripts/make_resolvability_report.py",
+      "original_help_sha256": "b925babf9128d35f2afa5880031154d83c9c51e344f8107de987d399bff79947",
+      "new_help_sha256": "b925babf9128d35f2afa5880031154d83c9c51e344f8107de987d399bff79947"
+    },
+    {
+      "old_path": "scripts/run_resolvability_ladder.sh",
+      "new_path": "development/verification/shock_standoff_resolvability_w2/run_resolvability_ladder.sh",
+      "original_git_mode": "100644",
+      "original_git_blob": "dafcee44c3f8fbd4dbe96660e4450615f03fe694",
+      "original_size_bytes": 1954,
+      "original_sha256": "674442fa107723a2a5c182325391eb0ad4efece65e578e05493edf2734a9b22b",
+      "candidate_sha256": "f5a15c20cc14d241f1eed44431e8156178ce427ac5cfc599ff325fcf811a32c5",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/5ab067a3e0db75b863b7fbb3c06f7932555b6ea8/scripts/run_resolvability_ladder.sh"
+    },
+    {
+      "old_path": "scripts/run_resolvability_study.py",
+      "new_path": "development/verification/shock_standoff_resolvability_w2/run_resolvability_study.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "80b5f261c31040f3c40be35453d822e4e5c47bdc",
+      "original_size_bytes": 8516,
+      "original_sha256": "79a29970442007234ccec5c5a7c3cdbe48a1caa93b8251b8922ec99cc57ead96",
+      "candidate_sha256": "fd3dfeece3fdccbb9aa8925e0d9b584be4ebdad22e2deb78f37bc3c0e9e5fbb0",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/5ab067a3e0db75b863b7fbb3c06f7932555b6ea8/scripts/run_resolvability_study.py",
+      "original_help_sha256": "9f72dd7fe56f637d8d0d0e752b8028cba7f5695c9226d670a107f07cdc0fc35f",
+      "new_help_sha256": "ed7c9e2f4b72ad27977956b2a89a08d5adf47140367324911af243cacdca7ae5"
+    }
+  ],
+  "published_report": {
+    "path": "docs/SHOCK_STANDOFF_RESOLVABILITY_W2.md",
+    "original_sha256": "5157f7c9a8486959c061ff89dc5b5deaaf5b08686c06fe3ccfd1e2859ee4aafe",
+    "candidate_sha256": "f2a82d9c49bab11de9786b2ad456f17d4679703f295a6e21051ce0d256d4b4a3"
+  },
+  "dependencies": {
+    "solver": "Canonical tensorlbm.compressible_shock through src/tensorlbm.",
+    "python": [
+      "PyTorch",
+      "NumPy",
+      "Matplotlib"
+    ],
+    "shell": "The bash ladder uses the relocated study script and keeps the repository-root working directory.",
+    "outputs": [
+      "runs/",
+      "runs/resolvability/",
+      "figures/resolvability/"
+    ],
+    "w1": "The separate W1 report and its two scripts remain at their existing paths.",
+    "legacy_cli": "The immutable old-revision URLs are recorded; the stable W2 report uses the new commands."
+  },
+  "verification": {
+    "original_bytes_recovered_by_reversing_only_paths": true,
+    "cli_help_matches_after_path_normalization": 4,
+    "bash_syntax": "pass",
+    "unknown_bash_mode_exit_code_before_and_after": [
+      2,
+      2
+    ],
+    "analytic_tests_before_and_after": [
+      7,
+      7
+    ],
+    "historical_input_gap": "The tracked tree has neither ma3_ladder.json nor a5_shock_1d_scan.json.",
+    "solver_replayed": false
+  },
+  "scientific_acceptance": "not_evaluated"
+}

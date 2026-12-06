@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
 # Production driver for the stand-off resolvability study.
 #
-#   bash scripts/run_resolvability_ladder.sh full   # Ma=3 four-grid ladder + negative controls
-#   bash scripts/run_resolvability_ladder.sh scan   # Ma=2/4/5 three-grid ladders + temporal check
+#   bash development/verification/shock_standoff_resolvability_w2/run_resolvability_ladder.sh full   # Ma=3 four-grid ladder + negative controls
+#   bash development/verification/shock_standoff_resolvability_w2/run_resolvability_ladder.sh scan   # Ma=2/4/5 three-grid ladders + temporal check
 #
 # Every grid is one independent process writing one self-describing JSON record
 # into runs/, so a job can be re-run grid by grid and the summary is rebuilt from
 # the records (see `run_resolvability_study.py collect`).
 set -u
 MODE="${1:-full}"
-cd "$(dirname "$0")/.." || exit 1
+cd "$(dirname "$0")/../../.." || exit 1
 mkdir -p runs
 
 run_grid() {  # mach nx ny t_end nprocs label out
-  python scripts/run_resolvability_study.py grid \
+  python development/verification/shock_standoff_resolvability_w2/run_resolvability_study.py grid \
     --mach "$1" --nx "$2" --ny "$3" --t-end "$4" --backend "${6:-parallel}" \
     --nprocs "$5" --label "$7" --out "$8"
 }
