@@ -1,7 +1,7 @@
 """Render the P97-N05 figures and the paper-grade report from the run artefacts.
 
 Everything in the report is read back from the JSON produced by
-``scripts/p97_n05_campaign.py --collect`` (or recomputed here from the raw run
+``development/verification/p97_n05_thermal_scalar/p97_n05_campaign.py --collect`` (or recomputed here from the raw run
 files), so no number is copied by hand:
 
 * ``artifacts/p97_n05/validation.json`` — acceptance gates C1…C6;
@@ -31,7 +31,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 RUNS = ROOT / "runs" / "p97_n05"
 ART = ROOT / "artifacts" / "p97_n05"
 FIG = ART / "figures"
@@ -325,7 +325,7 @@ def build_notes(val: dict) -> str:
 
 ### 5.4 可复现性
 
-所有案例由 `scripts/p97_n05_campaign.py` 的 `CASES` 单一案例表驱动，可在集群上 `--shard i --nshards n` 分片；`--collect` 重算判据并写 `artifacts/p97_n05/validation.json`（含每案配置、拟合窗、$R^2$、质量漂移）。新增单测 39 条（`tests/test_taylor_aris.py`、`tests/test_p97_n05_validation.py`），覆盖闭式/离散 Aris、质量守恒、零通量壁、纯扩散标定、plug 对照、Pe=10 物理对标，以及**判据门本身**（空证据集必须判 FAIL）。
+所有案例由 `development/verification/p97_n05_thermal_scalar/p97_n05_campaign.py` 的 `CASES` 单一案例表驱动，可在集群上 `--shard i --nshards n` 分片；`--collect` 重算判据并写 `artifacts/p97_n05/validation.json`（含每案配置、拟合窗、$R^2$、质量漂移）。新增单测 39 条（`tests/test_taylor_aris.py`、`tests/test_p97_n05_validation.py`），覆盖闭式/离散 Aris、质量守恒、零通量壁、纯扩散标定、plug 对照、Pe=10 物理对标，以及**判据门本身**（空证据集必须判 FAIL）。
 """
     text = text.replace("__K64__", pct("ta_pe30_nx64")).replace("__K256__", pct("ta_pe30_nx256"))
     text = text.replace("__N9__", pct("ta_pe10")).replace("__N17__", pct("ta_pe10_n17"))
@@ -347,7 +347,7 @@ def build_markdown(val: dict, figs: dict[str, Path]) -> str:
     A = L.append
     A("# P97-N05 · TensorLBM 热对流与被动标量验证面（Rayleigh–Bénard 临界 Ra_c / Nu(Ra) / 差分加热腔 / Taylor–Aris 弥散）")
     A("")
-    A("**节点**：P97-N05（TensorLBM）· **报告类型**：论文级验证报告 · **生成方式**：`scripts/p97_n05_campaign.py --collect` + `scripts/p97_n05_report.py`（所有数字从 `artifacts/p97_n05/validation.json` 与 `runs/p97_n05/*.json` 程序化注入，无手抄）")
+    A("**节点**：P97-N05（TensorLBM）· **报告类型**：论文级验证报告 · **生成方式**：`development/verification/p97_n05_thermal_scalar/p97_n05_campaign.py --collect` + `development/verification/p97_n05_thermal_scalar/p97_n05_report.py`（所有数字从 `artifacts/p97_n05/validation.json` 与 `runs/p97_n05/*.json` 程序化注入，无手抄）")
     A("")
     A("## 1. 案例介绍")
     A("")
@@ -364,7 +364,7 @@ def build_markdown(val: dict, figs: dict[str, Path]) -> str:
     A("")
     A("## 2. 怎么做的")
     A("")
-    A("**工具链**：`tensorlbm.thermal`（D2Q9+D2Q5 双分布、Guo 力、anti-bounce-back 等温壁）、`tensorlbm.rb_continuum_stability`（四阶算子有限差分离散 + 稠密广义特征值）、新增 `tensorlbm.taylor_aris`（标量 D2Q9 + Aris 辅助问题 + 弥散计）、`scripts/p97_n05_*`（案例表→分片执行→判据收敛→图）。全部案例由 `scripts/p97_n05_campaign.py` 的单一案例表 `CASES` 驱动，外协方双节点 loong64 集群分片执行。")
+    A("**工具链**：`tensorlbm.thermal`（D2Q9+D2Q5 双分布、Guo 力、anti-bounce-back 等温壁）、`tensorlbm.rb_continuum_stability`（四阶算子有限差分离散 + 稠密广义特征值）、新增 `tensorlbm.taylor_aris`（标量 D2Q9 + Aris 辅助问题 + 弥散计）、`development/verification/p97_n05_thermal_scalar/p97_n05_*`（案例表→分片执行→判据收敛→图）。全部案例由 `development/verification/p97_n05_thermal_scalar/p97_n05_campaign.py` 的单一案例表 `CASES` 驱动，外协方双节点 loong64 集群分片执行。")
     A("")
     A("**C1**：在 $a_c=3.1163$ 上对 $Ra$ 做二分（每个 $M$ 用稠密 QZ 全谱取最不稳定支，$\\sigma=0$ 处定临界），再对 $M\\in\\{50,100,200\\}$ 做 Richardson 外推；另在 $M=100$ 上扫描 $a$ 以验证最小临界点位置。**注意**：包内 `critical_at`/`critical_rayleigh_continuous` 依赖 ARPACK shift-invert 近零特征值，在本问题上返回伪谱（见 §5 缺陷登记），因此改走稠密路径。")
     A("")

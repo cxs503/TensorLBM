@@ -2,7 +2,7 @@
 
 Usage::
 
-    python scripts/p97_n05_taylor_case.py --case '{"ny": 9, "nx": 64, ...}' --out out.json
+    python development/verification/p97_n05_thermal_scalar/p97_n05_taylor_case.py --case '{"ny": 9, "nx": 64, ...}' --out out.json
 
 The case dict is unpacked into :class:`tensorlbm.taylor_aris.DispersionConfig`.
 Writes a JSON dict in the same format as the campaign collector expects.
@@ -18,7 +18,7 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm.taylor_aris import DispersionConfig, simulate_channel_dispersion  # noqa: E402
 

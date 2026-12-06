@@ -12,7 +12,7 @@ dimensionless quantity to compare with the benchmark is
 
 Usage::
 
-    python scripts/p97_n05_cavity_case.py --nx 128 --ra 1e4 --steps 400000 \
+    python development/verification/p97_n05_thermal_scalar/p97_n05_cavity_case.py --nx 128 --ra 1e4 --steps 400000 \
         --out runs/p97_n05/cavity_ra1e4_n128.json --fields-out ...npz
 """
 
@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm.d2q9 import equilibrium, macroscopic  # noqa: E402
 from tensorlbm.solver import stream  # noqa: E402

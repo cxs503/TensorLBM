@@ -22,7 +22,7 @@ Diagnostics
 
 Usage::
 
-    python scripts/p97_n05_rb_case.py --ra 1e5 --nx 100 --ny 50 --steps 120000 \
+    python development/verification/p97_n05_thermal_scalar/p97_n05_rb_case.py --ra 1e5 --nx 100 --ny 50 --steps 120000 \
         --out runs/p97_n05/rb_ra1e5.json --fields-out runs/p97_n05/rb_ra1e5.npz
 """
 
@@ -38,7 +38,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm.d2q9 import equilibrium, macroscopic  # noqa: E402
 from tensorlbm.solver import stream  # noqa: E402

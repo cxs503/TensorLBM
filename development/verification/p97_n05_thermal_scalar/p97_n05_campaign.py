@@ -8,9 +8,9 @@ acceptance criteria C1…C6 against those files, writes
 
 Examples::
 
-    python scripts/p97_n05_campaign.py --shard 0 --nshards 8     # cluster shard
-    python scripts/p97_n05_campaign.py --case ta_pe10           # single case
-    python scripts/p97_n05_campaign.py --collect                # criteria + figures
+    python development/verification/p97_n05_thermal_scalar/p97_n05_campaign.py --shard 0 --nshards 8     # cluster shard
+    python development/verification/p97_n05_thermal_scalar/p97_n05_campaign.py --case ta_pe10           # single case
+    python development/verification/p97_n05_thermal_scalar/p97_n05_campaign.py --collect                # criteria + figures
 """
 
 from __future__ import annotations
@@ -24,9 +24,9 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 RUNS = ROOT / "runs" / "p97_n05"
 ART = ROOT / "artifacts" / "p97_n05"
@@ -209,7 +209,7 @@ def _load(name: str) -> dict | None:
 
 
 def evaluate() -> dict:
-    out: dict = {"criteria": {}, "cases": {}, "generated_by": "scripts/p97_n05_campaign.py"}
+    out: dict = {"criteria": {}, "cases": {}, "generated_by": "development/verification/p97_n05_thermal_scalar/p97_n05_campaign.py"}
     for c in CASES:
         r = _load(c["name"])
         if r is None:
