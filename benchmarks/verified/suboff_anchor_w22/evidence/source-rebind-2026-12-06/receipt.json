@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "reference_main": "ed570a516e51ec8b805d725ad69a09bce47d3dd8",
+  "originals_preserved": {
+    "benchmarks/verified/suboff_anchor/anchor_points.json": "1e841eef6246018d5997ab91cc614c2036394ad338ded96e3dc3bd5fc49eba7f",
+    "benchmarks/verified/suboff_anchor_w22/anchor_transcription.json": "0c9dadd978ab8447b143381ba1df86d7ca0e003ae332406cdcfc3c16084815f9"
+  },
+  "current_replays": {
+    "benchmarks/verified/suboff_anchor/evidence/source-rebind-2026-12-06/anchor_points.json.gz": "957baafda1db379953d4803386d7bd8cc2101e413ba175a433da24c6d1541b35",
+    "benchmarks/verified/suboff_anchor_w22/evidence/source-rebind-2026-12-06/anchor_transcription.json.gz": "00a7f05caad959f763d645c93d5fac1e436fe242d31e4d2da1d09a81a7af333e"
+  },
+  "anchor_quote_source_digest_changes": [
+    {
+      "key": "IN25_R1",
+      "source": "docs/survey/IN25_T6_external_mature_tech_survey.md",
+      "previous": "6cf49960577ee1d3dbf88879abfca42443ddb7260c985d274efb33fbcc37bfc2",
+      "current": "38cd05336a2444edcb463cf906afee76c67d90b032ffd9e1d81239759bca43e5"
+    },
+    {
+      "key": "IN25_R2",
+      "source": "docs/survey/IN25_T6_external_mature_tech_survey.md",
+      "previous": "6cf49960577ee1d3dbf88879abfca42443ddb7260c985d274efb33fbcc37bfc2",
+      "current": "38cd05336a2444edcb463cf906afee76c67d90b032ffd9e1d81239759bca43e5"
+    },
+    {
+      "key": "IN25_R3",
+      "source": "docs/survey/IN25_T6_external_mature_tech_survey.md",
+      "previous": "6cf49960577ee1d3dbf88879abfca42443ddb7260c985d274efb33fbcc37bfc2",
+      "current": "38cd05336a2444edcb463cf906afee76c67d90b032ffd9e1d81239759bca43e5"
+    },
+    {
+      "key": "IN25_R4",
+      "source": "docs/survey/IN25_T6_external_mature_tech_survey.md",
+      "previous": "6cf49960577ee1d3dbf88879abfca42443ddb7260c985d274efb33fbcc37bfc2",
+      "current": "38cd05336a2444edcb463cf906afee76c67d90b032ffd9e1d81239759bca43e5"
+    },
+    {
+      "key": "IN25_R5",
+      "source": "docs/survey/IN25_T6_external_mature_tech_survey.md",
+      "previous": "6cf49960577ee1d3dbf88879abfca42443ddb7260c985d274efb33fbcc37bfc2",
+      "current": "38cd05336a2444edcb463cf906afee76c67d90b032ffd9e1d81239759bca43e5"
+    },
+    {
+      "key": "IN25_R6",
+      "source": "docs/survey/IN25_T6_external_mature_tech_survey.md",
+      "previous": "6cf49960577ee1d3dbf88879abfca42443ddb7260c985d274efb33fbcc37bfc2",
+      "current": "38cd05336a2444edcb463cf906afee76c67d90b032ffd9e1d81239759bca43e5"
+    },
+    {
+      "key": "IN25_HEAD",
+      "source": "docs/survey/IN25_T6_external_mature_tech_survey.md",
+      "previous": "6cf49960577ee1d3dbf88879abfca42443ddb7260c985d274efb33fbcc37bfc2",
+      "current": "38cd05336a2444edcb463cf906afee76c67d90b032ffd9e1d81239759bca43e5"
+    },
+    {
+      "key": "N_CELLS_EXTERNAL",
+      "source": "docs/survey/IN25_T6_external_mature_tech_survey.md",
+      "previous": "6cf49960577ee1d3dbf88879abfca42443ddb7260c985d274efb33fbcc37bfc2",
+      "current": "38cd05336a2444edcb463cf906afee76c67d90b032ffd9e1d81239759bca43e5"
+    }
+  ],
+  "w22_source_rebindings": {
+    "S3": {
+      "path": "benchmarks/verified/suboff_sail_resistance/tau_ladder_report_m298.md",
+      "previous_sha256": "8a8a141fc4ba585266bc33c9c4823e5cc48665812c6517f6718ce4223aaea60b",
+      "current_sha256": "44a48330c5988bdc19629a09766505e5140429324a3618517bc3c8823ca6553e",
+      "previous_bytes": 13933,
+      "current_bytes": 13982
+    },
+    "S4": {
+      "path": "benchmarks/verified/suboff_sail_resistance/tau_ladder_verdict_m298.json",
+      "previous_sha256": "7bfcf64ec9fff0d90447e6227a7bac7f74cb422cc13c8c1003412a567e7f88e5",
+      "current_sha256": "6b25ef1f877be4b25cd6fa4d8eba0aee55322b2b2f710485af7978aa3bca2de9",
+      "previous_bytes": 17299,
+      "current_bytes": 17341
+    },
+    "S7": {
+      "path": "benchmarks/verified/suboff_sail_resistance/result.json",
+      "previous_sha256": "8a8cf4b96934d57d72d37a442fc4771d62e3bb550ffb1cea07e44939a6f155ef",
+      "current_sha256": "1026ba7ec8441b127083a7bec5a9a336678a9552bc1a8071109b328410400173",
+      "previous_bytes": 6530,
+      "current_bytes": 6544
+    },
+    "S8": {
+      "path": "benchmarks/verified/suboff_sail_resistance/prereg.md",
+      "previous_sha256": "cfcb3f17e0d33119992aa53da73e7b13424de62b0187eb1ef029e8df589a953d",
+      "current_sha256": "4ddc4d95bd45b3df429c647b85707b01c15ce8a413d8fc8410e9e6e91677647d",
+      "previous_bytes": 5994,
+      "current_bytes": 6001
+    }
+  },
+  "w22_locator_column_changes": [
+    {
+      "source": "S3",
+      "pointer": "/md_prose/tok11",
+      "from": 54,
+      "to": 61
+    },
+    {
+      "source": "S3",
+      "pointer": "/md_prose/tok12",
+      "from": 59,
+      "to": 66
+    }
+  ],
+  "w22_leaf_values_unchanged": 2342,
+  "point_metrics_and_verdicts_unchanged": true,
+  "scientific_acceptance": "not_evaluated"
+}

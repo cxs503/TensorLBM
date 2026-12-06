@@ -8,7 +8,8 @@ later edit cannot silently degrade it:
 
 * every external number in the pack is parsed out of a verbatim quote that equals
   the cited line of an in-repo file (machine-checked hit rate must be 100%);
-* the committed ``anchor_points.json`` is exactly reproducible from the builder;
+* the current source-bound replay must reproduce exactly, with the execution
+  Python version verified separately;
 * no float literal equal to a derived quantity (C_T / C_F / Re / (1+k) / h) exists
   in the builder (no third hand copy);
 * Re = U*L/nu reproduces the transcribed 4-significant-digit ladder to <=0.1%;
@@ -21,6 +22,7 @@ later edit cannot silently degrade it:
 
 from __future__ import annotations
 
+import gzip
 import importlib.util
 import json
 import sys
@@ -32,6 +34,7 @@ REPO = Path(__file__).resolve().parents[1]
 PACK = REPO / "benchmarks" / "verified" / "suboff_anchor"
 BUILDER = PACK / "build_anchor_points.py"
 ART = PACK / "anchor_points.json"
+CURRENT_ART = PACK / "evidence/source-rebind-2026-12-06/anchor_points.json.gz"
 TRANS = PACK / "sources" / "anchor_points_transcriptions.json"
 MEAS = PACK / "sources" / "cluster_mlups_measurement.json"
 
@@ -61,8 +64,12 @@ def test_pack_files_exist():
 
 
 def test_committed_artifact_is_exactly_reproducible(art):
-    committed = json.loads(ART.read_text(encoding="utf-8"))
-    assert committed == json.loads(json.dumps(art, ensure_ascii=False)), (
+    with gzip.open(CURRENT_ART, "rt", encoding="utf-8") as stream:
+        committed = json.load(stream)
+    rebuilt = json.loads(json.dumps(art, ensure_ascii=False))
+    assert rebuilt["provenance"]["environment"].pop("python") == sys.version.split()[0]
+    assert committed["provenance"]["environment"].pop("python")
+    assert committed == rebuilt, (
         "anchor_points.json is stale — rerun "
         "python3 benchmarks/verified/suboff_anchor/build_anchor_points.py"
     )

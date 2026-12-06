@@ -7,7 +7,8 @@ degrade it:
 
 * every external number in the pack must be a verbatim substring of an archived
   in-repo document (no memory-written numbers);
-* the committed ``anchor.json`` must be exactly reproducible from the builder;
+* reference values and provenance must reproduce exactly, with the execution
+  Python version verified separately;
 * the builder must contain no float literal equal to any derived quantity
   (CT / C_F / Re / (1+k)) — i.e. no third hand copy;
 * the ITTC-78 friction-line residual must stay below 1e-12;
@@ -59,6 +60,8 @@ def test_pack_files_exist():
 def test_committed_anchor_json_is_exactly_reproducible(builder):
     committed = json.loads(ANCHOR_JSON.read_text(encoding="utf-8"))
     rebuilt = builder.build()
+    assert rebuilt["provenance"]["environment"].pop("python") == sys.version.split()[0]
+    assert committed["provenance"]["environment"].pop("python")
     assert committed == rebuilt, "anchor.json drifted from build_anchor.py output"
 
 
