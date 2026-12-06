@@ -4,6 +4,8 @@
 对标对象：**lssfau/lbmpy 的 pointwise-reference-regression 纪律**（同一 PDF 场上逐点比对，禁总量聚合代替）
 上游轮次：第 1 轮（merged #2263）只覆盖**单步碰撞核**，迁移半步、30 步轨迹累积、以及对 lbmpy 活体安装的运行时依赖未覆盖。
 
+[迁移台账](architecture/migrations/pointwise-d2q9-stepwise-placement-2026-12-06.json)记录了冻结参考及工具的原始路径、校验和和现行入口。
+
 ## ① 案例介绍（物理背景与设置）
 
 LBM 一步 = 碰撞（局部、逐方向）＋迁移（非局部、逐方向索引）。第 1 轮用 lbmpy 的符号碰撞算子做点对点真值，
@@ -103,8 +105,8 @@ lbmpy 2.0）；复算复现 eps = 0.0（逐位相同）。
 ## 复现
 
 ```bash
-python xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/run_xval.py     # 需 lbmpy
-python xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/make_refdata.py  # 冻结参考
-python xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/make_figures.py
+python development/verification/pointwise_reference_regression/stepwise/run_xval.py     # 需 lbmpy
+python development/verification/pointwise_reference_regression/stepwise/make_refdata.py  # 冻结参考
+python development/verification/pointwise_reference_regression/stepwise/make_figures.py
 python -m pytest tests/test_xval_pointwise_stepwise_refdata.py -q             # 无 lbmpy 也跑
 ```

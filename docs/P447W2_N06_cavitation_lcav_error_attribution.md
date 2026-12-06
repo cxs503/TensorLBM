@@ -36,7 +36,7 @@
 3. **离散族**：由 $h=1/\mathrm{cpc}$ 构成两套三序列 20-25-30 与 25-30-40，用**非等距推广的 Richardson**（Celik et al. 2008 的定点迭代形式）求观测阶 $p$ 与 $h\to0$ 外推值，$GCI_{fine}=1.25\,|e_a|/(r^{p}-1)$；序列非单调/退化时明确返回 `valid=False` 并给出原因（绝不编造 $p$）。
 4. **两因子方差分解**：响应量 = 相对误差 $|L-L_{ref}|/L_{ref}$，因子 = 判据口径(3) × 网格(4)，每格 6 个块重复 → 二因素带交互 ANOVA，输出判据/网格/交互/残差 的平方和占比。
 5. **加法误差构成**：`error_budget` 望远镜式分解 $L_{ref}-L_{base}=\Delta_{crit}+\Delta_{disc}+\Delta_{resid}$，三项严格闭合（JSON 中 `closure_check` 恒为 0）。
-6. **工具链**：`scripts/p447w2_n06_cavitation_attribution.py`（矩阵驱动 + 进程并行 + 逐网格 JSON/场快照）→ `scripts/p447w2_n06_figures.py`（图）→ `scripts/p447w2_n06_report.py`（本报告，零手抄）。pytest `tests/test_cavitation_lcav_attribution.py` 19 例覆盖判据/外推/方差分解/守恒/逐位复现。
+6. **工具链**：`development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_cavitation_attribution.py`（矩阵驱动 + 进程并行 + 逐网格 JSON/场快照）→ `development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_figures.py`（图）→ `development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_report.py`（本报告，零手抄）。pytest `tests/test_cavitation_lcav_attribution.py` 19 例覆盖判据/外推/方差分解/守恒/逐位复现。
 
 ## ③ 计算结果（数字表）
 
@@ -223,13 +223,13 @@
 
 ```bash
 # 12 点矩阵 + GCI + ANOVA + 误差构成（4 进程并行，约 6 min）
-python3 scripts/p447w2_n06_cavitation_attribution.py --sigma 1.0 0.8 0.6 \
+python3 development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_cavitation_attribution.py --sigma 1.0 0.8 0.6 \
         --cells 20 25 30 40 --physical-time 6.0
 # 由已存网格结果重新聚合（秒级，不重解算）
-python3 scripts/p447w2_n06_cavitation_attribution.py --from-artifacts \
+python3 development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_cavitation_attribution.py --from-artifacts \
         --sigma 1.0 0.8 0.6 --cells 20 25 30 40
-python3 scripts/p447w2_n06_figures.py
-python3 scripts/p447w2_n06_report.py
+python3 development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_figures.py
+python3 development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_report.py
 python3 -m pytest tests/test_cavitation_lcav_attribution.py -q
 ```
 

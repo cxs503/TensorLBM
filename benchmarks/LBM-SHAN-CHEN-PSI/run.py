@@ -135,12 +135,8 @@ def run_droplet_extract(
                 m["step"] = step
                 hist.append(m)
                 if len(hist) >= 2:
-                    d_dp = abs(hist[-1]["dp"] - hist[-2]["dp"]) / max(
-                        abs(hist[-1]["dp"]), 1e-12
-                    )
-                    d_r = abs(hist[-1]["R_eq"] - hist[-2]["R_eq"]) / max(
-                        hist[-1]["R_eq"], 1e-12
-                    )
+                    d_dp = abs(hist[-1]["dp"] - hist[-2]["dp"]) / max(abs(hist[-1]["dp"]), 1e-12)
+                    d_r = abs(hist[-1]["R_eq"] - hist[-2]["R_eq"]) / max(hist[-1]["R_eq"], 1e-12)
                     if d_dp < CONV_DP and d_r < CONV_R and step >= min_steps:
                         converged = True
                         break

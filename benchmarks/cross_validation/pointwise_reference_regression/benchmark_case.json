@@ -128,11 +128,11 @@
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/lbmpy_pointwise_ref.py",
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/make_figures.py",
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/run_xval.py",
-    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/make_figures.py",
-    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/make_refdata.py",
-    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/refcore.py",
-    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/run_xval.py",
-    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/stepwise_ref.py",
+    "development/verification/pointwise_reference_regression/stepwise/make_figures.py",
+    "development/verification/pointwise_reference_regression/stepwise/make_refdata.py",
+    "development/verification/pointwise_reference_regression/stepwise/refcore.py",
+    "development/verification/pointwise_reference_regression/stepwise/run_xval.py",
+    "development/verification/pointwise_reference_regression/stepwise/stepwise_ref.py",
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/tolerance/precision_emulation.py",
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/tolerance/run_tolerance_audit.py"
   ],
@@ -140,7 +140,7 @@
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/predeclared.json",
     "development/verification/pointwise_reference_regression/d3q27/predeclared.json",
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/predeclared.json",
-    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/predeclared.json",
+    "development/verification/pointwise_reference_regression/stepwise/predeclared.json",
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/tolerance/tolerance_policy.json"
   ],
   "documentation": [
@@ -152,8 +152,8 @@
   "reference_files": [
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/refdata/pointwise_d3q19_v1.manifest.json",
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/refdata/pointwise_d3q19_v1.npz",
-    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/refdata/pointwise_stepwise_d2q9_v1.manifest.json",
-    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/refdata/pointwise_stepwise_d2q9_v1.npz"
+    "development/verification/pointwise_reference_regression/stepwise/refdata/pointwise_stepwise_d2q9_v1.manifest.json",
+    "development/verification/pointwise_reference_regression/stepwise/refdata/pointwise_stepwise_d2q9_v1.npz"
   ],
   "references": [
     {
@@ -162,7 +162,7 @@
     },
     {
       "title": "Frozen stepwise D2Q9 bundle",
-      "source": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/refdata/pointwise_stepwise_d2q9_v1.manifest.json"
+      "source": "development/verification/pointwise_reference_regression/stepwise/refdata/pointwise_stepwise_d2q9_v1.manifest.json"
     },
     {
       "title": "Frozen D3Q19 bundle",
@@ -171,8 +171,8 @@
   ],
   "results": [
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/summary.json",
-    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/summary.json",
-    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/table.csv",
+    "development/verification/pointwise_reference_regression/stepwise/summary.json",
+    "development/verification/pointwise_reference_regression/stepwise/table.csv",
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/summary.json",
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/table.csv",
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/tolerance/sensitivity.csv",
@@ -180,8 +180,9 @@
     "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/tolerance/table.csv"
   ],
   "evidence": [
-    "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/publish_report.py",
+    "development/verification/pointwise_reference_regression/stepwise/publish_report.py",
     "docs/architecture/migrations/legacy-xval-evidence-index-2026-11-28.json",
-    "docs/architecture/migrations/pointwise-d3q27-preregistration-2026-12-05.json"
+    "docs/architecture/migrations/pointwise-d3q27-preregistration-2026-12-05.json",
+    "docs/architecture/migrations/pointwise-d2q9-stepwise-placement-2026-12-06.json"
   ]
 }

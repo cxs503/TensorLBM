@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "base_main": "06a5fabbef496e37eedc96a5bf6602a893ef3c48",
+  "base_main_tree": "29cea90f96949e76f8258fe50660ac35cc98b9dd",
+  "migration_branch_prior_head": "72bc432a5a90abf6de0a08fb68ce2893a5c8a6cc",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "main_scripts_tracked_paths": 467,
+  "candidate_scripts_tracked_paths": 457,
+  "entries": [
+    {
+      "old_path": "scripts/p97_n05_campaign.py",
+      "new_path": "development/verification/p97_n05_thermal_scalar/p97_n05_campaign.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "9a36cfea35197e3dd80a0e4e2117a63b5527af39",
+      "original_sha256": "14dea09385149eef01aa97a5d62e6ab525d44dacf3ecfc963b7563c0bc3f1dc0",
+      "original_size_bytes": 19553,
+      "candidate_sha256": "54e83f90879aeda281c94a04ea53d689ba9b678968823641139055431b293e9d",
+      "cli_help_sha256": "53f507cedbb598d4e7af61f51a611028f9238eeb7a702e1fc3bf02c30d639237",
+      "old_url": "https://github.com/cxs503/TensorLBM/blob/06a5fabbef496e37eedc96a5bf6602a893ef3c48/scripts/p97_n05_campaign.py"
+    },
+    {
+      "old_path": "scripts/p97_n05_cavity_case.py",
+      "new_path": "development/verification/p97_n05_thermal_scalar/p97_n05_cavity_case.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "87c735c809d87380d526dffe5a82773a75b8313c",
+      "original_sha256": "110ae3ed36da144d60bbb146e06b564999fda9aa6d8b107e0d353f2a65f9768f",
+      "original_size_bytes": 7095,
+      "candidate_sha256": "b5c2d8dd8eead4a8825b3960d6be61b5f2d32b758ec41539b43daef215199b0f",
+      "cli_help_sha256": "0f5915586f08192ffc4e23db711bae17e233cd5b02841e928685cd215c79923a",
+      "old_url": "https://github.com/cxs503/TensorLBM/blob/06a5fabbef496e37eedc96a5bf6602a893ef3c48/scripts/p97_n05_cavity_case.py"
+    },
+    {
+      "old_path": "scripts/p97_n05_rb_case.py",
+      "new_path": "development/verification/p97_n05_thermal_scalar/p97_n05_rb_case.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "fdf643d69ed829a4c8fb4f1b2cd84276aed58083",
+      "original_sha256": "1a26f6225e3d3d040697b20f19ed230c58433b8f18500a8b166a726e517c752c",
+      "original_size_bytes": 10002,
+      "candidate_sha256": "194694f9469ccc5601f590886a4da783a769f83b5973e9de3097428344cbcdbc",
+      "cli_help_sha256": "0fe1ab8041800c743c6b06c91d35dd9705c9953edbb6880eb448ac10b530197d",
+      "old_url": "https://github.com/cxs503/TensorLBM/blob/06a5fabbef496e37eedc96a5bf6602a893ef3c48/scripts/p97_n05_rb_case.py"
+    },
+    {
+      "old_path": "scripts/p97_n05_report.py",
+      "new_path": "development/verification/p97_n05_thermal_scalar/p97_n05_report.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "bf166988a93ca9779f30ac4a76a9e0804e8d4aab",
+      "original_sha256": "744617f43a92589c51df983782ccbb3a288600dae84ac96bbb5b486a42bd9971",
+      "original_size_bytes": 30605,
+      "candidate_sha256": "796cc0386bbb3c81f90462b2a81437a8f493a2f97169a9be9160d678e1301105",
+      "cli_help_sha256": "bc4b25615d60ed7d49b13a7b9e3b8482774918b1875561473a1c58c62ad2da24",
+      "old_url": "https://github.com/cxs503/TensorLBM/blob/06a5fabbef496e37eedc96a5bf6602a893ef3c48/scripts/p97_n05_report.py"
+    },
+    {
+      "old_path": "scripts/p97_n05_taylor_case.py",
+      "new_path": "development/verification/p97_n05_thermal_scalar/p97_n05_taylor_case.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "a3594a711201ea53658b04157e6607dad8fc9a7d",
+      "original_sha256": "e2ca345198854dbdaf30f5fea01a091112d42daa16685d408591dbe5f7a56faf",
+      "original_size_bytes": 1578,
+      "candidate_sha256": "6d810110f19f18f9d225481e730ade4bbca695445d23c172e319a29dd59115c4",
+      "cli_help_sha256": "b488301ec6770d255c6b5f3d03e62d2031754d896821a662ff8f7448bc4841bd",
+      "old_url": "https://github.com/cxs503/TensorLBM/blob/06a5fabbef496e37eedc96a5bf6602a893ef3c48/scripts/p97_n05_taylor_case.py"
+    }
+  ],
+  "published_report": {
+    "path": "docs/reports/P97-N05_thermal_scalar_validation.md",
+    "original_sha256": "d4c404335f3c5f88a8c5acc9eef47a0b9fb0b15a731cd9d42fa6c38295692ccb",
+    "candidate_sha256": "79f0775ae855faa18005403051178fb2a4524dd673f229518e991c1654bf3d96",
+    "edits": "Campaign and renderer command paths only."
+  },
+  "dependencies": {
+    "solver": "Canonical src/tensorlbm, including thermal, Taylor–Aris, D2Q9 and Rayleigh–Bénard stability modules.",
+    "python": [
+      "PyTorch",
+      "NumPy",
+      "SciPy",
+      "Matplotlib"
+    ],
+    "sibling_drivers": "The campaign resolves its cavity and Rayleigh–Bénard drivers from its own directory.",
+    "outputs": [
+      "runs/p97_n05/",
+      "artifacts/p97_n05/"
+    ],
+    "entry_point": "python development/verification/p97_n05_thermal_scalar/p97_n05_campaign.py --help",
+    "legacy_path": "Original revision-bound GitHub URLs recorded per file. The current stable report uses the new commands."
+  },
+  "verification": {
+    "path_only_edits_reverse_to_original_bytes": true,
+    "cli_help_byte_identical_count": 5,
+    "static_analytic_tests_before_and_after": [
+      10,
+      10
+    ],
+    "historical_original_inputs": "Original per-run outputs and validation.json are absent from the tracked tree.",
+    "solver_campaign_replayed": false
+  },
+  "scientific_acceptance": "not_evaluated"
+}

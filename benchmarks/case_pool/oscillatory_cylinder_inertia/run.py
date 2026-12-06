@@ -7,6 +7,7 @@ Wraps :mod:`tensorlbm.oscillatory_cylinder_inertia`; see
     python benchmarks/case_pool/oscillatory_cylinder_inertia/run.py --case quick
     python benchmarks/case_pool/oscillatory_cylinder_inertia/run.py --case base --out runs/xval_horizontal
 """
+
 from __future__ import annotations
 
 import sys

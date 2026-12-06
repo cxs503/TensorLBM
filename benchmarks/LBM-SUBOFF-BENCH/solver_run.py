@@ -10,6 +10,7 @@ Usage:
     PYTHONPATH=src python benchmarks/LBM-SUBOFF-BENCH/solver_run.py \
         --run-id S0-A1 --anchor A1 --grid G1 --out benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json
 """
+
 from __future__ import annotations
 
 import argparse
@@ -56,12 +57,13 @@ def extract_field_slice(path: str) -> dict:
     """
     import torch as _torch
     import numpy as _np
+
     try:
         blob = _torch.load(path, map_location="cpu", weights_only=False)
         u = blob["u"] if isinstance(blob, dict) and "u" in blob else blob
         solid = blob.get("solid") if isinstance(blob, dict) else None
         arr = _np.asarray(u[0])
-        if arr.ndim == 3:                      # (nz, ny, nx) -> span-wise mid plane
+        if arr.ndim == 3:  # (nz, ny, nx) -> span-wise mid plane
             arr = arr[arr.shape[0] // 2, :, :]
         out = {
             "u_x_midplane": [[round(float(v), 8) for v in row] for row in arr],
@@ -81,7 +83,9 @@ def extract_field_slice(path: str) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-id", default=None)
-    ap.add_argument("--shard", type=int, default=None, help="1-based shard index into case.json shard_plan")
+    ap.add_argument(
+        "--shard", type=int, default=None, help="1-based shard index into case.json shard_plan"
+    )
     ap.add_argument("--nshards", type=int, default=None)
     ap.add_argument("--anchor", default=None)
     ap.add_argument("--grid", default="G1")
@@ -90,13 +94,18 @@ def main() -> int:
     ap.add_argument("--warmup", type=int, default=None)
     ap.add_argument("--threads", type=int, default=None)
     ap.add_argument("--dump-fields", action="store_true")
-    ap.add_argument("--checkpoint-path", default=None,
-                    help="checkpoint file (enables chunked runs)")
+    ap.add_argument(
+        "--checkpoint-path", default=None, help="checkpoint file (enables chunked runs)"
+    )
     ap.add_argument("--checkpoint-interval", type=int, default=0)
     ap.add_argument("--resume", action="store_true")
-    ap.add_argument("--window-start", type=int, default=None,
-                    help="global post-warmup window start (steps); recorded for the analysis, "
-                         "independent of the chunk-local --warmup used by the runner")
+    ap.add_argument(
+        "--window-start",
+        type=int,
+        default=None,
+        help="global post-warmup window start (steps); recorded for the analysis, "
+        "independent of the chunk-local --warmup used by the runner",
+    )
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
@@ -148,8 +157,11 @@ def main() -> int:
 
     steps = int(args.steps if args.steps is not None else cfg_case["steps"])
     warmup = int(args.warmup if args.warmup is not None else cfg_case["warmup_steps"])
-    resolved_re = float(args.resolved_reynolds if args.resolved_reynolds is not None
-                        else cfg_case["resolved_reynolds"])
+    resolved_re = float(
+        args.resolved_reynolds
+        if args.resolved_reynolds is not None
+        else cfg_case["resolved_reynolds"]
+    )
 
     from tensorlbm.suboff_wallmodel_les_runner import (
         SuboffWallModelLesConfig,
@@ -209,7 +221,9 @@ def main() -> int:
         "hull_configuration": case["hull_configuration"]["code"],
         "hull_type": case["hull_configuration"]["solver_hull_type"],
         "mesh_source": case["hull_configuration"]["solver_mesh_source"],
-        "anchor_speed_kn": float(next(a for a in case["anchors"] if a["id"] == args.anchor)["speed_kn"]),
+        "anchor_speed_kn": float(
+            next(a for a in case["anchors"] if a["id"] == args.anchor)["speed_kn"]
+        ),
         "anchor_speed_mps": v_ms,
         "anchor_RT_N": rt_n,
         "anchor_source_citation": citation,
@@ -243,9 +257,13 @@ def main() -> int:
             if prev_series:
                 artifact["ct_time_series"] = list(prev_series) + list(artifact["ct_time_series"])
                 chunks = list((prev.get("benchmark_meta") or {}).get("chunks") or [])
-                chunks.append({"resumed_from_step": prev["benchmark_meta"].get("resumed_from_step"),
-                               "steps": prev["benchmark_meta"].get("steps"),
-                               "n_series": len(prev_series)})
+                chunks.append(
+                    {
+                        "resumed_from_step": prev["benchmark_meta"].get("resumed_from_step"),
+                        "steps": prev["benchmark_meta"].get("steps"),
+                        "n_series": len(prev_series),
+                    }
+                )
         except Exception as exc:
             print(f"WARNING: could not merge previous series: {exc}")
     meta["chunks"] = chunks
@@ -256,9 +274,19 @@ def main() -> int:
 
     out.parent.mkdir(parents=True, exist_ok=True)
     write_artifact(artifact, out)
-    print(json.dumps({"run_id": args.run_id, "out": str(out), "wall_clock_s": wall_s,
-                      "Ct_cv": artifact["result"]["Ct_cv"], "Ct_fric": artifact["result"]["Ct_fric"],
-                      "finite": artifact["result"]["finite"]}, ensure_ascii=False))
+    print(
+        json.dumps(
+            {
+                "run_id": args.run_id,
+                "out": str(out),
+                "wall_clock_s": wall_s,
+                "Ct_cv": artifact["result"]["Ct_cv"],
+                "Ct_fric": artifact["result"]["Ct_fric"],
+                "finite": artifact["result"]["finite"],
+            },
+            ensure_ascii=False,
+        )
+    )
     return 0
 
 

@@ -227,7 +227,9 @@ def test_relative_error_and_block_means():
 
 def _load_driver():
     spec = importlib.util.spec_from_file_location(
-        "p447w2_n06_driver", ROOT / "scripts" / "p447w2_n06_cavitation_attribution.py"
+        "p447w2_n06_driver",
+        ROOT / "development/verification/p447w2_n06_cavitation_attribution"
+        / "p447w2_n06_cavitation_attribution.py",
     )
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)

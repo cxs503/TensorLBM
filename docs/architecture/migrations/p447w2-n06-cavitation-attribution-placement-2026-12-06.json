@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "base_main": "ed570a516e51ec8b805d725ad69a09bce47d3dd8",
+  "base_main_tree": "33364e13fe5c143d2fcca708a4fa54e8f92799cf",
+  "migration_branch_prior_head": "23789f4a38cded0a810163f9d3be52a2b667aced",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "main_tracked_script_paths": 467,
+  "candidate_tracked_script_paths": 439,
+  "entries": [
+    {
+      "old_path": "scripts/p447w2_n06_cavitation_attribution.py",
+      "new_path": "development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_cavitation_attribution.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "4f09560ea81811f960bf5f22a4deb625ddb9e8b7",
+      "original_size_bytes": 23424,
+      "original_sha256": "729d946b30ca866c58d198da61a87c2e3b0973d1d1aada530fd16b270dee6fb7",
+      "candidate_sha256": "c35ebddca946d3d6f9c44280af63a2bccf388a1aa6f1552f8db4f577dd2af07d",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/ed570a516e51ec8b805d725ad69a09bce47d3dd8/scripts/p447w2_n06_cavitation_attribution.py"
+    },
+    {
+      "old_path": "scripts/p447w2_n06_figures.py",
+      "new_path": "development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_figures.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "ce61e7b5c919a336c4762dec62e806c259da2118",
+      "original_size_bytes": 8503,
+      "original_sha256": "d040eb4f5c4b1629f5f51f5b31ee97530fa7f8a76fba823aba714d1d66300fdb",
+      "candidate_sha256": "31a32f87db16f1ce295fd09fb933dde8036993fee452af8ba538cfc2fd4116df",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/ed570a516e51ec8b805d725ad69a09bce47d3dd8/scripts/p447w2_n06_figures.py"
+    },
+    {
+      "old_path": "scripts/p447w2_n06_report.py",
+      "new_path": "development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_report.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "d95d68a1fabe46f2ff6c70014b32d26bfb9de426",
+      "original_size_bytes": 27360,
+      "original_sha256": "01a9ba7f1d49ea1b4cc651b3dae77c13cb849d5914ee0bcf8ab8b9eb7437d043",
+      "candidate_sha256": "521a3ecb064600c2c37c44fc4fce534c55c94de65c6f769ee6fdd18de7db572c",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/ed570a516e51ec8b805d725ad69a09bce47d3dd8/scripts/p447w2_n06_report.py"
+    }
+  ],
+  "published_report": {
+    "path": "docs/P447W2_N06_cavitation_lcav_error_attribution.md",
+    "original_sha256": "ff3512359ecbcc5ced0025eb16c43204f17cfcf81eab189f6b9d0d4f655761ff",
+    "candidate_sha256": "83bb747ca3b455980aed7fbcad58dafa203a2bb413f01e6d874bde9bb396ffe9",
+    "unchanged_published_figures": {
+      "docs/figures/p447w2_n06_matrix_heatmap.png": "0459e720dc505d14b5ca7ea3355bef5414c1d44690360591443d3fb2f619d7ba",
+      "docs/figures/p447w2_n06_convergence.png": "3221c8aa290bf6abafb3c2915d1f114da7021272fd28fa4b01922f28fb708a98",
+      "docs/figures/p447w2_n06_fields.png": "2eb76ca802c2951fb37c4bfbcf1a9ba5190bbc42fd9350525677f50be7f57254",
+      "docs/figures/p447w2_n06_variance.png": "a28c6f9d3d92df62514b1ece76df713f1303fe3fb1c0bd90da14140c54aeec68",
+      "docs/figures/p447w2_n06_sensitivity.png": "1dff26d5bcfb9f7619a35e211d36b337f6702db6b206c4a3e31e832b3447ffae"
+    }
+  },
+  "compatibility_test": {
+    "path": "tests/test_cavitation_lcav_attribution.py",
+    "original_sha256": "885eebc5c2b7a41187a0d66cd116e1b5139d02612df9ecd0babfebdc5383842c",
+    "candidate_sha256": "d627bc6568adfd2edbebb7e3f0c99464677be392b9eada65f897ecf0c851ef7d"
+  },
+  "dependencies": {
+    "source": "src/tensorlbm/cavitation_airfoil.py and src/tensorlbm/cavitation_lcav_attribution.py",
+    "runtime": [
+      "PyTorch",
+      "NumPy",
+      "Matplotlib"
+    ],
+    "output_roots": [
+      "artifacts/p447w2_n06/",
+      "docs/figures/"
+    ],
+    "legacy_invocation": "Historical commands are preserved at the immutable URLs; the stable report points to the moved drivers."
+  },
+  "verification": {
+    "original_bytes_recovered_by_reversing_only_paths": true,
+    "cli_help_byte_identical": 2,
+    "runtime_roots_match_for_all_three_imports": true,
+    "published_image_links_verified": 5,
+    "test_suite_before_and_after": [
+      19,
+      19
+    ],
+    "missing_historical_raw_root": "artifacts/p447w2_n06/",
+    "full_scientific_replay": false,
+    "platform_publication_executed": false
+  },
+  "scientific_acceptance": "not_evaluated"
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "SCMP D2Q9 static droplets, radii 15, 20, and 25, G=+5 in the library convention. The analytic psi form and the in-repository coexistence reference do not qualify as a measured Palabos comparison.",
+  "source": [
+    "benchmarks/LBM-SHAN-CHEN-PSI/run.py",
+    "benchmarks/LBM-SHAN-CHEN-PSI/make_figures.py"
+  ],
+  "config": [
+    "benchmarks/LBM-SHAN-CHEN-PSI/case.json"
+  ],
+  "documentation": [
+    "docs/m30454/report.json"
+  ],
+  "reference_files": [
+    "benchmarks/verified/laplace_droplet/result.json"
+  ],
+  "results": [
+    "benchmarks/LBM-SHAN-CHEN-PSI/results.json",
+    "benchmarks/LBM-SHAN-CHEN-PSI/verdict.json",
+    "benchmarks/LBM-SHAN-CHEN-PSI/evidence/2026-12-06-ed570a51/results.json",
+    "benchmarks/LBM-SHAN-CHEN-PSI/evidence/2026-12-06-ed570a51/verdict.json"
+  ],
+  "evidence": [
+    "benchmarks/LBM-SHAN-CHEN-PSI/audit.json",
+    "benchmarks/LBM-SHAN-CHEN-PSI/evidence/2026-12-06-ed570a51/receipt.json"
+  ],
+  "criteria": {
+    "published_runner": "Use the existing 2% tolerance in case.json and retain both reported density deviations and the two subcritical controls.",
+    "independent_oss": "No measured Palabos reference was available."
+  }
+}

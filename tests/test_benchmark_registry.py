@@ -1193,16 +1193,31 @@ class BenchmarkRegistryTests(unittest.TestCase):
             ),
             b"",
         )
+        stepwise_receipt = (
+            "docs/architecture/migrations/pointwise-d2q9-stepwise-placement-2026-12-06.json"
+        )
+        stepwise_placement = json.loads((ROOT / stepwise_receipt).read_text())
+        self.assertIn(stepwise_receipt, pointwise_variant["evidence"])
+        self.assertEqual(stepwise_placement["scientific_acceptance"], "not_evaluated")
+        self.assertEqual(
+            subprocess.check_output(
+                ["git", "ls-files", "--", stepwise_placement["retired_subdirectory"]],
+                cwd=ROOT,
+            ),
+            b"",
+        )
         relocated = {}
         for receipt, owner in (
             (placement, by_id["xval:single_component_poiseuille_force_anchor"]),
             (d3q27_placement, pointwise),
+            (stepwise_placement, pointwise),
         ):
             (variant,) = owner["variants"]
             registered = {path for field in fields for path in variant.get(field, [])}
             for entry in receipt["entries"]:
                 self.assertIn(entry["new_path"], registered)
-                self.assertNotIn(entry["old_path"], registered)
+                if entry["old_path"] != entry["new_path"]:
+                    self.assertNotIn(entry["old_path"], registered)
                 relocated[entry["old_path"]] = entry
         replacements = {
             row["active_path"]: row

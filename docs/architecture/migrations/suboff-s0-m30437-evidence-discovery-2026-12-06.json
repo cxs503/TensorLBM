@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "base_main": "85c9962bfb7c3040ce560b1b5d18cd4bd74ee48c",
+  "registry_case": "campaign:LBM-SUBOFF-BENCH",
+  "rendered_from_tracked_inputs": {
+    "benchmarks/LBM-SUBOFF-BENCH/case.json": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+    "benchmarks/LBM-SUBOFF-BENCH/results.json": "253c14cd1d7ede9be644ca32c2eb39d5cbdbb2bda597fd1585db3ae29b4c96bd",
+    "benchmarks/LBM-SUBOFF-BENCH/make_figures.py": "53541fb5c1cadd99ff438912a630f24ed86a2352176c6ad2d3893e8a87cd20a9",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63"
+  },
+  "rendered_figures": {
+    "benchmarks/LBM-SUBOFF-BENCH/figures/fig1_ct_vs_speed.png": "529f68e9abdf0d90b65e716ac58e650d76bb40544a2e44ce5be8685404d8b869",
+    "benchmarks/LBM-SUBOFF-BENCH/figures/fig2_error_bars.png": "25b5d17e35d2a302a2db03cda7da03b60b341d45847091e4e4a54c5e960fe0cc",
+    "benchmarks/LBM-SUBOFF-BENCH/figures/fig3_field_midplane.png": "02a155f4af49bcb9efe53b264ca4d5766ef5ae83dd2ba62955d1ab0a4f75fc9b",
+    "benchmarks/LBM-SUBOFF-BENCH/figures/fig4_geometry_and_reference.png": "b17ea3c3c73e81dabc9a4c270104990d491794bb1d63c435b9584dbd39eff2d7",
+    "benchmarks/LBM-SUBOFF-BENCH/figures/fig5_decomposition.png": "85afad201bf0ef131a096ab33681edca9d224e4011431886303bce535b38493f"
+  },
+  "byte_identical_render_runs": 2,
+  "renderer_versions": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "Pillow": "13.0.0"
+  },
+  "midplane_field_source": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+  "stable_report": {
+    "path": "docs/m30437/REPORT.md",
+    "original_sha256": "22ee015e646d6f26177f9f2d32f6ed57181e662af23e97290f506935e8834e6c",
+    "candidate_sha256": "47bcebfbc55f334373e4dcb8f7d922993e380075ef2eb2c6b663b39d9ac288d4",
+    "edits": "Five image destinations made relative to the published report. Historical report body and all reported values are preserved."
+  },
+  "archived_verdict": {
+    "path": "benchmarks/LBM-SUBOFF-BENCH/verdict.json",
+    "sha256": "1da4d2cf0c3b692b9e19d96437b8641ab9f57828fc073d31fcdea64980d5d44f",
+    "overall": "FAIL",
+    "M1_anchors_passing": 0,
+    "M1_anchors_declared": 3
+  },
+  "unavailable_original_run": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-RE3E5.json",
+  "solver_replayed": false,
+  "scientific_acceptance": "not_evaluated"
+}

@@ -2,7 +2,7 @@
 
 Companion of ``tests/test_xval_pointwise_reference_regression.py`` (round 1:
 collision only, skips without lbmpy).  Here the reference is the frozen
-artefact ``xval/.../stepwise/refdata/pointwise_stepwise_d2q9_v1.npz``, produced
+artefact ``development/verification/pointwise_reference_regression/stepwise/refdata/pointwise_stepwise_d2q9_v1.npz``, produced
 by ``make_refdata.py`` from an lbmpy oracle, so this gate runs **everywhere**:
 
     ref step  = np.roll definition streaming ∘ lbmpy collision symbols
@@ -27,7 +27,7 @@ import pytest
 torch = pytest.importorskip("torch")
 
 REPO = Path(__file__).resolve().parents[1]
-STEP = REPO / "xval" / "XVAL-LBM-POINTWISE-REFERENCE-REGRESSION" / "stepwise"
+STEP = REPO / "development" / "verification" / "pointwise_reference_regression" / "stepwise"
 for _p in (str(REPO / "src"), str(STEP)):
     sys.path.insert(0, _p)
 

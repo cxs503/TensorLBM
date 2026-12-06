@@ -6,6 +6,30 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [lattice shear stability ledger](migrations/p269w2-n04-lattice-shear-stability-placement-2026-12-06.json)
+archives the full five-driver campaign and records the missing historical data and figures.
+
+The [cavitation attribution ledger](migrations/p447w2-n06-cavitation-attribution-placement-2026-12-06.json)
+archives three campaign drivers and records the preserved report figures.
+
+The [E779A development study ledger](migrations/p129w3-n04-insean-e779a-placement-2026-12-06.json)
+archives its four campaign scripts and preserves the published report path.
+
+The [shock stand-off W2 ledger](migrations/shock-standoff-resolvability-w2-placement-2026-12-06.json)
+moves all five historical drivers under development. The published report
+retains its URL and records the relocated entry points.
+
+The [P96W3 thermal and scalar ledger](migrations/p96w3-thermal-scalar-placement-2026-12-06.json)
+moves the six N04 and N05 campaign drivers under development. The N04
+published report keeps its URL and command compatibility is recorded.
+
+The [P97-N05 thermal scalar ledger](migrations/p97-n05-thermal-scalar-placement-2026-12-06.json)
+maps the five historical campaign drivers to development. The published
+report retains its URL and points to the relocated entry points. Original
+per-run and validation outputs remain an evidence gap.
+
+The [P495W4-N04 interface-layer ledger](migrations/p495w4-n04-interface-layer-tools-2026-12-06.json) places all five historical analysis and plotting scripts under development. The report keeps its published URL and records the missing original result bundle.
+
 The [backward-facing step Re=100 ledger](migrations/backward-step-re100-renderers-2026-12-05.json)
 places both historical renderers under development and indexes the regenerated
 comparison figure from the existing pending case.
@@ -133,7 +157,9 @@ The [legacy XVAL evidence index ledger](migrations/legacy-xval-evidence-index-20
 
 The [single-component Poiseuille placement ledger](migrations/poiseuille-force-anchor-placement-2026-12-02.json) moves the archived driver and results beside their case, keeps both published URLs, and records exact offline output parity.
 
-The [D3Q27 round-4 ledger](migrations/pointwise-d3q27-preregistration-2026-12-05.json) moves the complete preregistered harness into development and preserves the published report URL. The shared reference module and the earlier pointwise rounds still depend on `xval/`. The frozen D3Q27 reference bundle is missing from Git.
+The [D2Q9 stepwise migration ledger](migrations/pointwise-d2q9-stepwise-placement-2026-12-06.json) places all eleven round-2 files under development, including the original frozen NPZ, manifest and measured records. The published report URL and the existing case ID remain valid.
+
+The [D3Q27 round-4 ledger](migrations/pointwise-d3q27-preregistration-2026-12-05.json) moves the complete preregistered harness into development and preserves the published report URL. The shared reference module and the other pointwise rounds still depend on `xval/`. The frozen D3Q27 reference bundle is missing from Git.
 
 The [EOS and FSI report ledger](migrations/eos-fsi-xval-reports-2026-11-23.json)
 places the archived Maxwell stability and vivsim fixed-point evidence in their

@@ -2,9 +2,9 @@
 
 **节点**：`P129W3-N04`（战役 DAG，物理域：推进 / 空化） · **仓**：TensorLBM
 **代码**：`src/tensorlbm/insean_e779a.py`（新增，唯一模块入口）
-**驱动**：`scripts/p129w3_n04_e779a.py`（geometry / point / sweep / gci）
-**诊断**：`scripts/p129w3_n04_diag_plate.py`（单斜板升力标定，见 ⑤）
-**汇总/出图/报告**：`scripts/p129w3_n04_summary.py`、`scripts/p129w3_n04_report.py`
+**驱动**：`development/verification/p129w3_n04_insean_e779a/p129w3_n04_e779a.py`（geometry / point / sweep / gci）
+**诊断**：`development/verification/p129w3_n04_insean_e779a/p129w3_n04_diag_plate.py`（单斜板升力标定，见 ⑤）
+**汇总/出图/报告**：`development/verification/p129w3_n04_insean_e779a/p129w3_n04_summary.py`、`development/verification/p129w3_n04_insean_e779a/p129w3_n04_report.py`
 **测试**：`tests/test_insean_e779a.py`（33 例全通过，22 s）
 **产物**：`artifacts/p129w3_n04_e779a/{geometry_gate_D48.json, points/*.json, gci/*.json, criteria.json, diagnostic_plate_*.json}`、`figures/p129w3_n04/*.png`
 
@@ -142,7 +142,7 @@ GCI 渐近区、n=0 负控——最后一条由 pytest 覆盖但本 JSON 未落�
 
 ## ⑤ 注意点（踩过的坑 / 局限 / 适用范围）
 
-1. **斜板标定决定"载荷模型是否可信"**（`scripts/p129w3_n04_diag_plate.py`）：
+1. **斜板标定决定"载荷模型是否可信"**（`development/verification/p129w3_n04_insean_e779a/p129w3_n04_diag_plate.py`）：
    同一入口/出口/侧壁 + 同一移动壁算子在 $Re_c$=3750 上置一块 20×14 格斜板，
    实测 $|C_l|$=0.925（α=8°，薄翼 2πα=0.877，**偏差 5.5 %**）、$C_d$=0.246；α=16° 时
    $|C_l|$=1.02，出现失速。→ **动量交换载荷模型本身是对的**，量级误差来自叶型/分辨率/Re，
