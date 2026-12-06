@@ -4,8 +4,8 @@ The full A1 table (6 configurations x 2000 nonlinear box steps) does not fit in 
 single interactive shell slot on a loaded node, so the campaign can build the
 same JSON record incrementally:
 
-    python scripts/p269w2_n04_a1_chunk.py --out artifacts/p269w2_n04_local 32:0.6,32:0.8
-    python scripts/p269w2_n04_a1_chunk.py --out artifacts/p269w2_n04_local 64:0.6,64:0.8
+    python development/verification/p269w2_n04_lattice_shear_stability/p269w2_n04_a1_chunk.py --out artifacts/p269w2_n04_local 32:0.6,32:0.8
+    python development/verification/p269w2_n04_lattice_shear_stability/p269w2_n04_a1_chunk.py --out artifacts/p269w2_n04_local 64:0.6,64:0.8
 
 Rows are merged (de-duplicated by ``(n, tau)``) into
 ``<out>/points/001_a1_stokes.json`` in exactly the schema the campaign's
@@ -20,7 +20,7 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 

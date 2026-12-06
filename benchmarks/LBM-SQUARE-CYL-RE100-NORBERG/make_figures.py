@@ -58,11 +58,16 @@ def main(argv=None):
     fig, ax = plt.subplots(figsize=(7, 5))
     vmax = float(np.percentile(np.abs(vort_c), 99.5))
     im = ax.imshow(
-        vort_c, origin="lower", cmap="RdBu_r", vmin=-vmax, vmax=vmax,
+        vort_c,
+        origin="lower",
+        cmap="RdBu_r",
+        vmin=-vmax,
+        vmax=vmax,
         extent=[x_lo, x_hi, y_lo, y_hi],
     )
-    ax.add_patch(plt.Rectangle((x_cyl - D / 2, y_cyl - D / 2), D, D,
-                               fill=False, edgecolor="k", lw=1.5))
+    ax.add_patch(
+        plt.Rectangle((x_cyl - D / 2, y_cyl - D / 2), D, D, fill=False, edgecolor="k", lw=1.5)
+    )
     ax.set_title(f"Vorticity field, wake region (final step), square cylinder Re=100, D={D}")
     ax.set_xlabel("x (lattice)")
     ax.set_ylabel("y (lattice)")

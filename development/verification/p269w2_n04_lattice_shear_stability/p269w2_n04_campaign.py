@@ -5,10 +5,10 @@ finally an aggregated ``acceptance.json`` with the A1-A4 verdicts.
 
 Usage
 -----
-    python scripts/p269w2_n04_campaign.py --list
-    python scripts/p269w2_n04_campaign.py --run-all            # full campaign
-    python scripts/p269w2_n04_campaign.py --shard 3/16         # sharded run
-    python scripts/p269w2_n04_campaign.py --aggregate          # merge + criteria
+    python development/verification/p269w2_n04_lattice_shear_stability/p269w2_n04_campaign.py --list
+    python development/verification/p269w2_n04_lattice_shear_stability/p269w2_n04_campaign.py --run-all            # full campaign
+    python development/verification/p269w2_n04_lattice_shear_stability/p269w2_n04_campaign.py --shard 3/16         # sharded run
+    python development/verification/p269w2_n04_lattice_shear_stability/p269w2_n04_campaign.py --aggregate          # merge + criteria
 
 The task list is deterministic, so ``--shard i/n`` always covers the same
 subset and the shards can be re-run independently.
@@ -27,7 +27,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 

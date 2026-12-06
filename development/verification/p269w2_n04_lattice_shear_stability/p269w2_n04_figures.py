@@ -4,7 +4,7 @@ Reads ``artifacts/p269w2_n04/acceptance.json`` (+ the per-task point records)
 and writes PNG figures into ``artifacts/p269w2_n04/figures/``.  Every number in
 the figures comes from those JSON records - nothing is typed by hand.
 
-    python scripts/p269w2_n04_figures.py
+    python development/verification/p269w2_n04_lattice_shear_stability/p269w2_n04_figures.py
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = Path(os.environ.get("P269_ART", ROOT / "artifacts" / "p269w2_n04"))
 FIG = ART / "figures"
 RE_C = 5772.2218  # Orszag (1971) critical Reynolds number

@@ -6,6 +6,9 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [lattice shear stability ledger](migrations/p269w2-n04-lattice-shear-stability-placement-2026-12-06.json)
+archives the full five-driver campaign and records the missing historical data and figures.
+
 The [cavitation attribution ledger](migrations/p447w2-n06-cavitation-attribution-placement-2026-12-06.json)
 archives three campaign drivers and records the preserved report figures.
 

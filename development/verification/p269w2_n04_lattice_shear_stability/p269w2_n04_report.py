@@ -7,7 +7,7 @@ is transcribed by hand.  Outputs
 * ``/tmp/report_p269w2_n04.json`` (title / summary / tags / markdown / figures
   with base64 PNGs, ready for ``POST /tensor/reports``)
 
-    python scripts/p269w2_n04_report.py
+    python development/verification/p269w2_n04_lattice_shear_stability/p269w2_n04_report.py
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ import os
 import math
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = Path(os.environ.get("P269_ART", ROOT / "artifacts" / "p269w2_n04"))
 FIG = ART / "figures"
 DOC = ROOT / "docs" / "P269W2_N04_lattice_shear_stability.md"
