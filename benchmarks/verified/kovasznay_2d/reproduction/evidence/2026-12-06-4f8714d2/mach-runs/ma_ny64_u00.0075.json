@@ -1,0 +1,40 @@
+{
+  "ny": 64,
+  "nx": 192,
+  "xmax": 3.0,
+  "re": 40.0,
+  "u0": 0.0075,
+  "tau": 0.536,
+  "nu": 0.012,
+  "lam": -0.9637405441957689,
+  "ma_max": 0.02598076211353316,
+  "dtype": "float64",
+  "steps": 48000,
+  "steady": false,
+  "elapsed_s": 149.86,
+  "mass_drift_pct": NaN,
+  "finite": false,
+  "full": {
+    "u_l2_rel_pct": NaN,
+    "v_l2_rel_pct": NaN,
+    "u_max_rel_pct": NaN,
+    "v_max_rel_pct": NaN,
+    "u_max_abs_over_uref": NaN,
+    "v_max_abs_over_uref": NaN
+  },
+  "interior": {
+    "cols": [
+      1,
+      128
+    ],
+    "n_cols": 127,
+    "u_l2_rel_pct": NaN,
+    "v_l2_rel_pct": NaN,
+    "u_max_rel_pct": NaN,
+    "v_max_rel_pct": NaN,
+    "u_max_abs_over_uref": NaN,
+    "v_max_abs_over_uref": NaN
+  },
+  "velocity_l2_rel_pct": NaN,
+  "ma": 0.012990381056766578
+}

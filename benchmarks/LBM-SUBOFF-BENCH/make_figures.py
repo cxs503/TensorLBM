@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Figures for the LBM-SUBOFF-BENCH report (all numbers read from results.json)."""
+
 from __future__ import annotations
 
 import json
@@ -7,6 +8,7 @@ import math
 import pathlib
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
@@ -40,8 +42,15 @@ def fig_ct_curve(res, case):
     ax.plot(v, ct, "o-", color="#1f77b4", lw=2, label="experiment AFF-1 (bare hull), C_T")
     ax.plot(v, cf, "--", color="#7f7f7f", lw=1.5, label="ITTC-1957 C_F at anchor Re")
     if rows:
-        ax.plot([r_["V_ms"] for r_ in rows], [r_["Ct_sim_primary"] for r_ in rows],
-                "s--", color="#d62728", lw=2, ms=6, label="TensorLBM LES (this case)")
+        ax.plot(
+            [r_["V_ms"] for r_ in rows],
+            [r_["Ct_sim_primary"] for r_ in rows],
+            "s--",
+            color="#d62728",
+            lw=2,
+            ms=6,
+            label="TensorLBM LES (this case)",
+        )
     ax.set_xlabel("tow-tank speed [m/s]")
     ax.set_ylabel("coefficient (wetted-area basis)")
     ax.set_title("SUBOFF S0 bare hull: measured vs simulated total resistance")
@@ -61,7 +70,11 @@ def fig_error(res, case):
     errs = [r_["err_pct_M1"] for r_ in rows]
     colors = ["#2ca02c" if abs(e) <= thr["M1_pass_pct"] else "#d62728" for e in errs]
     ax.bar(names, errs, color=colors)
-    for lvl, st in ((thr["M1_pass_pct"], "-"), (thr["M1_hard_gate_pct"], "--"), (thr["M1_strict_band_pct"], ":")):
+    for lvl, st in (
+        (thr["M1_pass_pct"], "-"),
+        (thr["M1_hard_gate_pct"], "--"),
+        (thr["M1_strict_band_pct"], ":"),
+    ):
         ax.axhline(lvl, color="k", ls=st, lw=1)
         ax.axhline(-lvl, color="k", ls=st, lw=1)
     ax.set_yscale("symlog", linthresh=10)
@@ -81,7 +94,7 @@ def fig_field(res, case):
         fs = blob.get("field_slice")
         if fs and "u_x_midplane" in fs:
             picked = (path.name, fs)
-            if path.stem == "S0-A1":       # prefer the first declared anchor
+            if path.stem == "S0-A1":  # prefer the first declared anchor
                 break
     if picked is None:
         return None
@@ -105,8 +118,9 @@ def fig_geometry(res, case):
     names = list(rows)
     dev = [rows[n]["dev_pct"] for n in names]
     bands = [rows[n]["band_pct"] for n in names]
-    axes[0].bar(names, dev, color=["#2ca02c" if abs(d) <= b else "#d62728"
-                                   for d, b in zip(dev, bands)])
+    axes[0].bar(
+        names, dev, color=["#2ca02c" if abs(d) <= b else "#d62728" for d, b in zip(dev, bands)]
+    )
     axes[0].axhline(0, color="k", lw=1)
     axes[0].set_ylabel("deviation [%]")
     axes[0].set_title("geometry gate G1 (analytic vs experimental)")
@@ -116,8 +130,13 @@ def fig_geometry(res, case):
     paths = res["reference_recomputation"]["paths"]
     labels = sorted(paths["P1"]["points"], key=float)
     for name, p in paths.items():
-        axes[1].plot([p["points"][s]["CT"] for s in labels], [float(s) for s in labels],
-                     "o-", ms=4, label=name)
+        axes[1].plot(
+            [p["points"][s]["CT"] for s in labels],
+            [float(s) for s in labels],
+            "o-",
+            ms=4,
+            label=name,
+        )
     axes[1].set_xlabel("C_T (bare hull)")
     axes[1].set_ylabel("speed [kn]")
     axes[1].set_title("four-way reference recomputation")
@@ -143,11 +162,13 @@ def fig_decomposition(res, case):
     axes[0].bar(x + 0.2, cfr, 0.4, label="ITTC-1957 C_F at anchor Re", color="#7f7f7f")
     for i, r in enumerate(rows):
         axes[0].plot([i, i], [0, ct[i]], color="#d62728", lw=1, alpha=0.6)
-    axes[0].set_xticks(x); axes[0].set_xticklabels(labels, rotation=20, fontsize=8)
+    axes[0].set_xticks(x)
+    axes[0].set_xticklabels(labels, rotation=20, fontsize=8)
     axes[0].set_yscale("log")
     axes[0].set_ylabel("C_F  (log scale)")
     axes[0].set_title("friction level: LBM vs ITTC-1957 (red = total C_T)")
-    axes[0].legend(fontsize=7); axes[0].grid(alpha=0.3, axis="y")
+    axes[0].legend(fontsize=7)
+    axes[0].grid(alpha=0.3, axis="y")
 
     names = [r["run_id"] for r in rows]
     errs = [r["err_pct_M1"] for r in rows]
@@ -166,6 +187,7 @@ def _shrink(path) -> None:
     """Palette-quantise the PNG so the report payload stays below the API limit."""
     try:
         from PIL import Image
+
         img = Image.open(path).convert("RGB")
         img = img.quantize(colors=96, method=Image.MEDIANCUT, dither=Image.FLOYDSTEINBERG)
         img.save(path, optimize=True)
@@ -183,8 +205,17 @@ def main() -> int:
     fig_decomposition(res, case)
     for png in sorted(FIG.glob("*.png")):
         _shrink(png)
-    print(json.dumps({"figures": sorted(p.name for p in FIG.glob("*.png")), "field_from": field,
-                      "sizes_kb": {p.name: round(p.stat().st_size / 1024, 1) for p in sorted(FIG.glob("*.png"))}}))
+    print(
+        json.dumps(
+            {
+                "figures": sorted(p.name for p in FIG.glob("*.png")),
+                "field_from": field,
+                "sizes_kb": {
+                    p.name: round(p.stat().st_size / 1024, 1) for p in sorted(FIG.glob("*.png"))
+                },
+            }
+        )
+    )
     return 0
 
 

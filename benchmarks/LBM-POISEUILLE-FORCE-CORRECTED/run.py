@@ -162,9 +162,7 @@ def run_one(H: int, Gx: float, tau: float, nx: int, steps: int, device: str) -> 
     profile_max_rel = float((u_num - u_exact).abs().max()) / u_scale if u_scale > 0.0 else 0.0
     # L2 relative error of the whole profile
     denom = float(torch.linalg.vector_norm(u_exact))
-    profile_l2 = (
-        float(torch.linalg.vector_norm(u_num - u_exact)) / denom if denom > 0.0 else 0.0
-    )
+    profile_l2 = float(torch.linalg.vector_norm(u_num - u_exact)) / denom if denom > 0.0 else 0.0
     # pointwise max relative error (near-wall points where u_exact->0 dominate;
     # reported as a secondary diagnostic only)
     pw_rel = (u_num - u_exact).abs() / u_exact.abs().clamp_min(1e-12)
@@ -232,10 +230,7 @@ def main(argv: list[str] | None = None) -> int:
         f"H={res['H']} ny={res['ny']} nx={res['nx']} tau={res['tau']} nu={res['nu']:.6f} "
         f"Gx={res['Gx']} steps={res['steps']}"
     )
-    print(
-        f"profile_max_rel_err = {res['profile_max_rel_err']:.6f} "
-        f"(tol 0.03)"
-    )
+    print(f"profile_max_rel_err = {res['profile_max_rel_err']:.6f} (tol 0.03)")
     print(
         f"profile_L2_rel_err   = {res['profile_l2_rel_err']:.6f}   "
         f"u_max_num={res['u_max_num']:.6f} u_max_exact={res['u_max_exact']:.6f}"

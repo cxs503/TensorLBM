@@ -1,0 +1,130 @@
+{
+  "anchor": "XVAL-LBM-FUSED-PUSH-PULL-AA-PATTERN",
+  "audit": "non-degenerate upstream fidelity + operator ordering",
+  "controls": [
+    {
+      "exceeds_fidelity_tolerance": true,
+      "max_abs_vs_reference_kernel": 0.000481386601592082,
+      "name": "viscosity_bias_25pct",
+      "note": "upstream port run with nu*1.25 -> must break the fidelity claim"
+    },
+    {
+      "exceeds_fidelity_tolerance": true,
+      "max_abs_vs_reference_kernel": 0.007704746001265583,
+      "name": "mirror_ew_pull_index",
+      "note": "east/west pull offsets swapped -> must break the fidelity claim"
+    },
+    {
+      "exceeds_fidelity_tolerance": false,
+      "max_abs_vs_reference_kernel": 0.0,
+      "name": "reference_fidelity",
+      "note": "unmodified upstream port (the arm that must pass)"
+    }
+  ],
+  "figures": [
+    {
+      "name": "fig4_ordering.png",
+      "path": "/workspace/scratch/cbd8e0198f1e/lbm-fused-1936/repeat/figures/fig4_ordering.png"
+    }
+  ],
+  "mission": "m29563",
+  "ordering_state_convergence_orders": [
+    1.0100088381473546,
+    1.0060818765209523
+  ],
+  "parameters": {
+    "boundary": "periodic",
+    "dtype": "float64",
+    "fidelity_atol": 1e-13,
+    "ladder": [
+      {
+        "grid": 32,
+        "steps": 120
+      },
+      {
+        "grid": 48,
+        "steps": 270
+      },
+      {
+        "grid": 64,
+        "steps": 480
+      }
+    ],
+    "nu": 0.16666666666666666,
+    "ordering_min_rel": 1e-06,
+    "perturbation_amplitude": 0.001,
+    "tau": 1.0,
+    "u_max": 0.02
+  },
+  "reference": {
+    "analytic": "closed-form Taylor-Green decay (run.py physics arm)",
+    "upstream": "lbm-principles-practice/code chapter13/gpu/LBM.cu gpu_stream_collide_save (MIT, Krueger et al.)",
+    "upstream_transliteration": "benchmarks/verified/fused_push_pull_aa_pattern/evidence/m17839/oss_port.py"
+  },
+  "rows": [
+    {
+      "equivalence_metric_rel_l2_equilibrium_ic": 1.7161501588274697e-16,
+      "equivalence_metric_rel_l2_non_equilibrium_ic": 3.189509616208639e-05,
+      "fidelity_max_abs_equilibrium_ic": 0.0,
+      "fidelity_max_abs_vs_upstream_port": 0.0,
+      "fidelity_rel_l2_vs_upstream_port": 0.0,
+      "grid": 32,
+      "ordering_macro_rel_l2_vs_textbook_ab": 3.189225328327469e-05,
+      "ordering_state_rel_l2_equilibrium_ic": 0.0005614212325296326,
+      "ordering_state_rel_l2_vs_textbook_ab": 0.0005742883401174462,
+      "pass_degeneracy_broken": true,
+      "pass_fidelity": true,
+      "pass_ordering_visible": true,
+      "pass_rough_fidelity": true,
+      "rough_field_fidelity_max_abs_vs_upstream_port": 0.0,
+      "rough_field_one_step_gap_rel_to_max_f": 0.1402370227093308,
+      "rough_field_one_step_gap_rel_to_max_f_tau0p8": 0.1752962783866635,
+      "rough_field_ordering_macro_rel_l2": 2.1296778277819635e-16,
+      "rough_field_ordering_state_rel_l2": 0.000329684569473059,
+      "steps": 120
+    },
+    {
+      "equivalence_metric_rel_l2_equilibrium_ic": 2.0748978522590936e-16,
+      "equivalence_metric_rel_l2_non_equilibrium_ic": 2.4020835924419125e-05,
+      "fidelity_max_abs_equilibrium_ic": 0.0,
+      "fidelity_max_abs_vs_upstream_port": 0.0,
+      "fidelity_rel_l2_vs_upstream_port": 0.0,
+      "grid": 48,
+      "ordering_macro_rel_l2_vs_textbook_ab": 2.4021489049370047e-05,
+      "ordering_state_rel_l2_equilibrium_ic": 0.0003738053895956438,
+      "ordering_state_rel_l2_vs_textbook_ab": 0.00038130831063005793,
+      "pass_degeneracy_broken": true,
+      "pass_fidelity": true,
+      "pass_ordering_visible": true,
+      "pass_rough_fidelity": true,
+      "rough_field_fidelity_max_abs_vs_upstream_port": 0.0,
+      "rough_field_one_step_gap_rel_to_max_f": 0.11993892435412223,
+      "rough_field_one_step_gap_rel_to_max_f_tau0p8": 0.14992365544265274,
+      "rough_field_ordering_macro_rel_l2": 2.285395729906394e-16,
+      "rough_field_ordering_state_rel_l2": 9.983464417187894e-05,
+      "steps": 270
+    },
+    {
+      "equivalence_metric_rel_l2_equilibrium_ic": 2.1452952402067666e-16,
+      "equivalence_metric_rel_l2_non_equilibrium_ic": 2.0185059924663905e-05,
+      "fidelity_max_abs_equilibrium_ic": 0.0,
+      "fidelity_max_abs_vs_upstream_port": 0.0,
+      "fidelity_rel_l2_vs_upstream_port": 0.0,
+      "grid": 64,
+      "ordering_macro_rel_l2_vs_textbook_ab": 2.018344026907993e-05,
+      "ordering_state_rel_l2_equilibrium_ic": 0.0002802296640308904,
+      "ordering_state_rel_l2_vs_textbook_ab": 0.0002854813042882743,
+      "pass_degeneracy_broken": true,
+      "pass_fidelity": true,
+      "pass_ordering_visible": true,
+      "pass_rough_fidelity": true,
+      "rough_field_fidelity_max_abs_vs_upstream_port": 0.0,
+      "rough_field_one_step_gap_rel_to_max_f": 0.14122671855135344,
+      "rough_field_one_step_gap_rel_to_max_f_tau0p8": 0.1765333981891916,
+      "rough_field_ordering_macro_rel_l2": 2.326794821666674e-16,
+      "rough_field_ordering_state_rel_l2": 6.10887625739909e-05,
+      "steps": 480
+    }
+  ],
+  "why": "the equilibrium IC makes C(f_eq)=f_eq, hence C(SC)^n f_eq=(CS)^n f_eq; the previous equivalence arm could therefore not distinguish the upstream ordering CS from the textbook ordering SC"
+}

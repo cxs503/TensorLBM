@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "source_revision": "ed570a516e51ec8b805d725ad69a09bce47d3dd8",
+  "case": "XVAL-LBM-FUSED-PUSH-PULL-AA-PATTERN",
+  "historical_figure_status": "Original PNG bytes unavailable in the tracked delivery. These PNGs are newly generated from a complete replay.",
+  "commands": [
+    "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python benchmarks/verified/fused_push_pull_aa_pattern/run.py --out <output>/result.json",
+    "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python benchmarks/verified/fused_push_pull_aa_pattern/ordering_audit.py --out <output>/ordering_audit.json"
+  ],
+  "renderer_change": "The candidate only directs the ordering plot to the parent of the explicit output JSON. Both revisions rendered identical PNGs.",
+  "environment": {
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "results": {
+    "benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/replay-2026-12-06-ed570a51/result.json": "cd2aba54bc5736a202a0e3d5fb8463c2affbd3044a47485107cdfcbfcdc9f320",
+    "benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/replay-2026-12-06-ed570a51/ordering_audit.json": "fea58f1d7f4b49090a1a7a7e6bc27aa1bac38dd80d8b5ba426d9f28e4a63eedf"
+  },
+  "figures": {
+    "benchmarks/verified/fused_push_pull_aa_pattern/figures/fig1_error_vs_grid.png": "a510c48d079b0a5cca267fb4e281fdd3f5e02eae156688e368db55c941afba7b",
+    "benchmarks/verified/fused_push_pull_aa_pattern/figures/fig2_fields.png": "d51e9a4e2a70d4c6c9da86e452e711bad6f4455d90b5a236013fb699afc90b2f",
+    "benchmarks/verified/fused_push_pull_aa_pattern/figures/fig3_conservation.png": "e779ac67aa4c12dfd9d2d7041d2b3b0227ab4c7cb519e5d310cdf42a6dfdf6e7",
+    "benchmarks/verified/fused_push_pull_aa_pattern/figures/fig4_ordering.png": "1a950ed843c4b770ffd5848f386f0b8538d624d06bd086f7522df006e494f44d"
+  },
+  "archived_objects_preserved": {
+    "benchmarks/verified/fused_push_pull_aa_pattern/result.json": "0982212f1b16d37ad329a236187d8bc0f1c8893d424dc8b059b0c5e3c5750477",
+    "benchmarks/verified/fused_push_pull_aa_pattern/ordering_audit.json": "a1f01090396c133e14aea2a2f85f9d83d55def6d02f9b701666de91a765e602b",
+    "benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/evidence.json": "18023812ba39b24eb2e87185fe6ec230f1892bf3aec0fbb3eb900f7fe774ea3c",
+    "benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/result.json": "0982212f1b16d37ad329a236187d8bc0f1c8893d424dc8b059b0c5e3c5750477",
+    "benchmarks/verified/fused_push_pull_aa_pattern/evidence/m29563/ordering_audit.json": "a1f01090396c133e14aea2a2f85f9d83d55def6d02f9b701666de91a765e602b"
+  },
+  "replay": {
+    "grids": [
+      32,
+      48,
+      64
+    ],
+    "physics_arms": 6,
+    "max_error_against_analytic_on_finest_grid": 0.0011212279241880798,
+    "max_fidelity_difference_against_numpy_port": 0.0,
+    "max_absolute_delta_vs_archived_ordering_metrics": 5.421010862427522e-20,
+    "max_absolute_delta_vs_archived_mass_drift": 1.110223024625125e-16,
+    "negative_controls_pass": true,
+    "png_bytes_equal_across_renders": true,
+    "independent_cuda_executed": false
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "mission": "m21096",
+  "pack": "guide_gaps",
+  "generated_utc": "2026-12-06T09:05:07Z",
+  "n_cases": 3,
+  "tolerances": {
+    "accept": 0.15,
+    "tight": 0.03
+  },
+  "judged_tolerance_rule": "checks registered with tol == 0.03 are the judged physical quantities; all other checks are numerical guards",
+  "cases": {
+    "dam_break_sc": {
+      "case": "dam_break_sc",
+      "quantity": "dimensionless shock front position Z(t)/(t c0), theta=30 deg",
+      "computed": 0.9487252103607264,
+      "reference": 0.9480343886542384,
+      "rel_err": 0.0007286884471234788,
+      "evidence_grade": "REAL",
+      "reference_source": "Stoker (1957) Water Waves, Sec. 10.6 wet-bed dam break, closed form (rarefaction/shock matching solved by bisection to 1e-15) at t=0.22, hL=1.00, hR=0.20, g=1.0",
+      "lt_15pct": true,
+      "lt_3pct": true,
+      "judged_checks": [
+        "front_position_theta0",
+        "shock_strength_theta0",
+        "front_position_oblique",
+        "shock_strength_oblique",
+        "rarefaction_head_theta0",
+        "max_front_error_all_angles"
+      ],
+      "worst_judged_rel_err": 0.007502138175937777,
+      "worst_judged_lt_15pct": true,
+      "worst_judged_lt_3pct": true,
+      "n_checks": 10,
+      "n_checks_failed": 0,
+      "failed_checks": [],
+      "generated_utc": "2026-12-06T09:03:44Z",
+      "scope": ""
+    },
+    "forchheimer": {
+      "case": "forchheimer",
+      "quantity": "K inverted from the coarse-mesh Q(G) curve / Ergun K",
+      "computed": 1.0015616211620724,
+      "reference": 1.0,
+      "rel_err": 0.0015616211620723686,
+      "evidence_grade": "REAL",
+      "reference_source": "Ergun (1952) Chem. Eng. Prog. 48:89 correlation: K = d^2 phi^3/(150(1-phi)^2), beta = 1.75(1-phi)/(phi^3 d)",
+      "lt_15pct": true,
+      "lt_3pct": true,
+      "judged_checks": [
+        "quadratic_coefficient",
+        "permeability_from_intercept",
+        "bulk_velocity_agreement",
+        "channel_Q_error_finest",
+        "permeability_inversion_ergun",
+        "forchheimer_coefficient_inversion_ergun",
+        "inversion_mesh_sensitivity",
+        "darcy_degeneration_closed_form",
+        "darcy_degeneration_slope",
+        "darcy_degeneration_K"
+      ],
+      "worst_judged_rel_err": 0.005168180276161241,
+      "worst_judged_lt_15pct": true,
+      "worst_judged_lt_3pct": true,
+      "n_checks": 12,
+      "n_checks_failed": 0,
+      "failed_checks": [],
+      "generated_utc": "2026-12-06T09:03:24Z",
+      "scope": ""
+    },
+    "kelvin_helmholtz": {
+      "case": "kelvin_helmholtz",
+      "quantity": "numerical growth rate Im(omega) at k=10 vs inviscid dispersion relation",
+      "computed": 8.692269874498885,
+      "reference": 8.692269873603532,
+      "rel_err": 1.0300567492657457e-10,
+      "evidence_grade": "REAL",
+      "reference_source": "Inviscid two-layer Kelvin-Helmholtz dispersion relation (Chandrasekhar 1961 Sec.101; Drazin & Reid 1981 Sec.22): omega = k Ubar +/- i k sqrt(rho1 rho2 dU^2/(rho1+rho2)^2 - sigma k/(rho1+rho2))",
+      "lt_15pct": true,
+      "lt_3pct": true,
+      "judged_checks": [
+        "growth_rate_k2",
+        "growth_rate_k10",
+        "growth_rate_k20",
+        "phase_speed",
+        "growth_rate_worst",
+        "sigma_zero_branch",
+        "equal_density_limit",
+        "most_unstable_wavenumber"
+      ],
+      "worst_judged_rel_err": 2.373080732720467e-05,
+      "worst_judged_lt_15pct": true,
+      "worst_judged_lt_3pct": true,
+      "n_checks": 11,
+      "n_checks_failed": 0,
+      "failed_checks": [],
+      "generated_utc": "2026-12-06T09:03:23Z",
+      "scope": "linear inviscid dispersion only; nonlinear two-phase LBM growth-rate benchmark not delivered (documented in docs/guide_gaps/REPORT.md)"
+    }
+  },
+  "all_lt_15pct": true,
+  "all_lt_3pct": true,
+  "all_judged_lt_15pct": true,
+  "all_judged_lt_3pct": true,
+  "n_checks_total": 33,
+  "n_checks_failed": 0,
+  "grades": {
+    "dam_break_sc": "REAL",
+    "forchheimer": "REAL",
+    "kelvin_helmholtz": "REAL"
+  },
+  "grades_acceptable": true,
+  "withheld_or_not_supported": {},
+  "commands": {
+    "pytest": "python3 -m pytest tests/test_guide_gaps.py -q",
+    "cases": [
+      "python3 examples/guide_gaps/dam_break_sc.py --quick",
+      "python3 examples/guide_gaps/forchheimer.py --quick",
+      "python3 examples/guide_gaps/kelvin_helmholtz.py --quick"
+    ],
+    "summary": "python3 examples/guide_gaps/make_summary.py",
+    "report": "python3 examples/guide_gaps/make_report.py"
+  }
+}

@@ -52,8 +52,16 @@ def main(argv=None):
         "round": args.round,
         "verdict": verdict,
         "ref": {
-            "Cd": {"value": ref_cd, "source": refs["Cd"]["source"], "locator": refs["Cd"]["locator"]},
-            "St": {"value": ref_st, "source": refs["St"]["source"], "locator": refs["St"]["locator"]},
+            "Cd": {
+                "value": ref_cd,
+                "source": refs["Cd"]["source"],
+                "locator": refs["Cd"]["locator"],
+            },
+            "St": {
+                "value": ref_st,
+                "source": refs["St"]["source"],
+                "locator": refs["St"]["locator"],
+            },
             "Cd_numerical_cluster": {
                 "value": 1.488,
                 "source": "Okajima 1982, JFM 132:209-227, Fig. 8 (cross-check, not scored)",

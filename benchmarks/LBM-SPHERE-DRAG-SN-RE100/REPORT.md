@@ -42,9 +42,9 @@
 
 ## ④ 结果图
 
-- `figures/curve_cd_convergence.png` — Cd(t) 收敛史（T1/T2 双档 + S-N 参考线 + ±8% 容差带）。
-- `figures/curve_error_tiers.png` — 两档误差 vs 8% 容差（+2.7708% / +2.5401%，均 < 3% 更严门）。
-- `figures/field_midplane_speed.png` — Re=100 球中剖面速度幅值（物理示意；真实场量需 --dump 重跑）。
+- [curve_cd_convergence.png](figures/curve_cd_convergence.png) — Cd(t) 收敛史（T1/T2 双档 + S-N 参考线 + ±8% 容差带）。
+- [curve_error_tiers.png](figures/curve_error_tiers.png) — 两档误差 vs 8% 容差（+2.7708% / +2.5401%，均 < 3% 更严门）。
+这两张图由已有 W8-A 记录重新生成，见[输入与校验和](evidence_from_w8a.json)。实测中剖面场量仍待获取。
 
 ## ⑤ 注意点（踩过的坑 / 局限 / 适用范围）
 

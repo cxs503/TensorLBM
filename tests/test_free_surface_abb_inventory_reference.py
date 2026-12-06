@@ -23,7 +23,7 @@ def _state() -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, to
     flags[:, :, 0] = INTERFACE
     flags[:, :, 2] = INTERFACE
     flags[:, :, 3:] = LIQUID
-    fill = torch.zeros((nz, ny, nx))
+    fill = torch.zeros((nz, ny, nx), dtype=torch.float32)
     fill[flags == INTERFACE] = 0.50
     fill[flags == LIQUID] = 1.0
     solid = torch.zeros_like(flags, dtype=torch.bool)

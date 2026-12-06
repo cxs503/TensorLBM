@@ -8,6 +8,8 @@ Proc. Cambridge Philos. Soc. 44:58–62, DOI 10.1017/S0305004100023999**
 > **全部数字来自 `benchmarks/verified/kovasznay_2d/reproduction/RESULTS.md`（由 `make_report.py` 从
 > `artifacts/kovasznay_2d/*.json` 程序化生成，零手抄）**；本 README 只做解释与判读。
 
+2026-12-06 的独立 CPU 复跑见[可复现证据和校验和](evidence/2026-12-06-4f8714d2/README.md)。
+
 ## 裁决（先给结论）
 
 1. **锚点判据达成**：ny=128、Re=40、xmax=3 的全场速度 L2 相对误差

@@ -17,9 +17,11 @@ artifacts `artifacts/guide_gaps/` · 自动生成 2026-11-15T00:00:54Z
 合计 33 项机器可算校核，失败 0 项；
 全部判据项 < 3 %：**True**；全部判据项 < 15 %：**True**。
 
-![summary](../../artifacts/guide_gaps/figures/fig_summary.png)
+![summary](evidence/2026-12-06-5ab067a3/figures/fig_summary.png)
 
 *图 0 三缺口判据项最差相对误差（对数坐标），绿线 3 %、红线 15 % 验收线。*
+
+图件来自 2026-12-06 的独立 quick 复跑。原报告数值保留，新复跑的[原始结果和校验和](evidence/2026-12-06-5ab067a3/receipt.json)单独归档。
 
 ## 1. 案例介绍（物理背景 / 几何 / 参数）
 
@@ -157,7 +159,7 @@ python3 -m pytest tests/test_guide_gaps.py -q             # 门禁测试
 θ=45° 前缘 `7.501e-03 → 3.152e-03`，
 涌高 `1.825e-03 → 2.743e-04`。
 
-![dam_break_sc](../../artifacts/guide_gaps/figures/fig_dam_break.png)
+![dam_break_sc](evidence/2026-12-06-5ab067a3/figures/fig_dam_break.png)
 
 *图 1 左：各 θ 的平面平均水深剖面与 Stoker 精确解；右：前缘位置、涌高、伪切向速度随 cosθ 的退化（对数纵轴，绿/红虚线为 3 %/15 % 门线）。*
 
@@ -202,7 +204,7 @@ python3 -m pytest tests/test_guide_gaps.py -q             # 门禁测试
 **注意**：固壁通道里用纯 bulk Darcy-Forchheimer 拟合会把 Brinkman 壁面阻力误记到 K 上，
 本算例该偏置系数为 `K_eff/K = 0.8277`（<1 即壁面使等效渗透率下降）。
 
-![forchheimer](../../artifacts/guide_gaps/figures/fig_forchheimer.png)
+![forchheimer](evidence/2026-12-06-5ab067a3/figures/fig_forchheimer.png)
 
 *图 2 左：G/Q–Q 曲线（数值点、拟合直线、解析斜率）；中：最强驱动工况的通道速度剖面（粗网格 vs 细网格 Newton 参考）；右：Q 的网格收敛（双对数，虚线为二阶斜率）。*
 
@@ -237,7 +239,7 @@ Chebyshev 谱收敛（k=10）：n = [8, 12, 16, 24] → 误差
 ['8.43', '14.55', '25.54']；最不稳定波数数值
 44.44339 vs 2k_c/3 = 44.44444。
 
-![kelvin_helmholtz](../../artifacts/guide_gaps/figures/fig_kelvin_helmholtz.png)
+![kelvin_helmholtz](evidence/2026-12-06-5ab067a3/figures/fig_kelvin_helmholtz.png)
 
 *图 3 左：ω_i(k) 数值点 vs 解析曲线（含表面张力），并给出 σ=0 分支、k_c 与 2k_c/3；右：增长率误差随 Chebyshev 点数的谱收敛（半对数）。*
 

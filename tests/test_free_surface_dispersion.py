@@ -24,6 +24,18 @@ from tensorlbm.d2q9 import C as C_TORCH
 from tensorlbm.wave_tank2d import stokes2
 
 
+@pytest.fixture(autouse=True)
+def _preserve_default_dtype():
+    """Keep this suite's float32 wave runs isolated from other test modules."""
+    import torch
+
+    dtype = torch.get_default_dtype()
+    try:
+        yield
+    finally:
+        torch.set_default_dtype(dtype)
+
+
 # ---------------------------------------------------------------------------
 # lattice identity
 # ---------------------------------------------------------------------------
@@ -273,7 +285,6 @@ def _tiny_state(nx: int = 24, ny: int = 16, h: float = 8.0, g: float = 1e-3):
         init_mass_from_fill_2d,
     )
 
-    torch.set_default_dtype(torch.float32)
     y = torch.arange(ny, dtype=torch.float32).unsqueeze(1).expand(ny, nx)
     x = torch.arange(nx, dtype=torch.float32).unsqueeze(0).expand(ny, nx)
     fill = (h + 0.3 * torch.cos(2 * math.pi * x / nx) - (y - 0.5)).clamp(0.0, 1.0)

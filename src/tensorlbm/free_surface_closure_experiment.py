@@ -136,7 +136,7 @@ def _frozen_runtime_state() -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, t
     flags[:, :, 0] = INTERFACE
     flags[:, :, 2] = INTERFACE
     flags[:, :, 3:] = LIQUID
-    fill = torch.zeros(shape)
+    fill = torch.zeros(shape, dtype=torch.float32)
     fill[flags == INTERFACE] = 0.5
     fill[flags == LIQUID] = 1.0
     rho = torch.where(flags == GAS, torch.full_like(fill, 0.001), torch.ones_like(fill))
@@ -149,7 +149,7 @@ def _frozen_runtime_state() -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, t
 def _conversion_state() -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     shape = (5, 6, 7)
     flags = torch.full(shape, GAS, dtype=torch.int8)
-    fill = torch.zeros(shape)
+    fill = torch.zeros(shape, dtype=torch.float32)
     centre = (2, 3, 3)
     flags[centre] = INTERFACE
     fill[centre] = 1.0
@@ -160,9 +160,9 @@ def _conversion_state() -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch
         )
         flags[cell] = INTERFACE
         fill[cell] = 0.5
-    zero = torch.zeros(shape)
+    zero = torch.zeros_like(fill)
     return (
-        equilibrium3d(torch.ones(shape), zero, zero, zero),
+        equilibrium3d(torch.ones_like(fill), zero, zero, zero),
         fill,
         flags,
         torch.zeros(shape, dtype=torch.bool),

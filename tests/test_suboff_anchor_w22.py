@@ -10,6 +10,7 @@ stronger independent check is available:
 
 from __future__ import annotations
 
+import gzip
 import importlib.util
 import json
 import math
@@ -23,6 +24,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[1]
 CASE = REPO / "benchmarks/verified/suboff_anchor_w22"
 TRANS_PATH = CASE / "anchor_transcription.json"
+CURRENT_TRANS_PATH = CASE / "evidence/source-rebind-2026-12-06/anchor_transcription.json.gz"
 CLOS_PATH = CASE / "ittc57_closure.json"
 
 
@@ -40,6 +42,12 @@ def artifacts():
                     "build_ittc57_closure.py")
     return (json.loads(TRANS_PATH.read_text(encoding="utf-8")),
             json.loads(CLOS_PATH.read_text(encoding="utf-8")))
+
+
+@pytest.fixture(scope="module")
+def current_transcription():
+    with gzip.open(CURRENT_TRANS_PATH, "rt", encoding="utf-8") as stream:
+        return json.load(stream)
 
 
 def resolve(doc, pointer: str):
@@ -66,9 +74,9 @@ def test_transcription_completeness_and_no_duplicate_pointers(artifacts):
         assert len(src["sha256"]) == 64
 
 
-def test_readback_reimplemented_against_sources(artifacts):
+def test_readback_reimplemented_against_sources(current_transcription):
     """Independent readback: re-open each source and compare a stride sample."""
-    trans, _ = artifacts
+    trans = current_transcription
     by_source = {}
     for leaf in trans["leaves"]:
         by_source.setdefault(leaf["source_id"], []).append(leaf)
@@ -97,7 +105,7 @@ def test_readback_reimplemented_against_sources(artifacts):
     assert checked >= 50
 
 
-def test_transcription_builder_is_deterministic(tmp_path):
+def test_transcription_builder_is_deterministic(tmp_path, current_transcription):
     out = tmp_path / "trans.json"
     env = dict(os.environ, W22_TRANSCRIPTION_OUT=str(out))
     proc = subprocess.run(
@@ -105,9 +113,8 @@ def test_transcription_builder_is_deterministic(tmp_path):
         cwd=REPO, env=env, capture_output=True, text=True)
     assert proc.returncode == 0, proc.stderr
     fresh = json.loads(out.read_text(encoding="utf-8"))
-    committed = json.loads(TRANS_PATH.read_text(encoding="utf-8"))
-    assert fresh["leaves"] == committed["leaves"]
-    assert fresh["sources"] == committed["sources"]
+    assert fresh["leaves"] == current_transcription["leaves"]
+    assert fresh["sources"] == current_transcription["sources"]
 
 
 # --------------------------------------------------------------------- ITTC-1957

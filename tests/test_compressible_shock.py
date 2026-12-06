@@ -71,11 +71,13 @@ class TestRankineHugoniot:
 class TestBGKSolver:
     def test_equilibrium_conservation(self):
         """Equilibrium should conserve mass, momentum."""
+        from tensorlbm import d2q9
+
         rho = torch.ones(10, 10)
         ux = torch.ones(10, 10) * 0.1
         uy = torch.ones(10, 10) * 0.1
-        f_eq = tensorlbm.d2q9.equilibrium(rho, ux, uy)
-        rho_rec, ux_rec, uy_rec = tensorlbm.d2q9.macroscopic(f_eq)
+        f_eq = d2q9.equilibrium(rho, ux, uy)
+        rho_rec, ux_rec, uy_rec = d2q9.macroscopic(f_eq)
         assert torch.allclose(rho, rho_rec, atol=1e-6)
         assert torch.allclose(ux, ux_rec, atol=1e-6)
         assert torch.allclose(uy, uy_rec, atol=1e-6)

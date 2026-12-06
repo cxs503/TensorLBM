@@ -684,6 +684,13 @@ def render(res: dict, figs: list[Path]) -> str:
         "* 绝对 σ：**无独立基准**（Route B 作废，⑤⑥ 已给量化证据），故不声称绝对 σ 误差；本轮只裁半径无关性。"
     )
     A("")
+    A("")
+    A(
+        "[m29988 历史交差审计](../../../development/audit/m29988/report_m29988.md)记录了 m29970 报告逐半径表的渲染问题。"
+    )
+    A(
+        "[迁移台账](../../../docs/architecture/migrations/m29988-mcmp-audit-root-handoff-2026-12-04.json)保留原始校验和及复现依赖。"
+    )
     return "\n".join(P) + "\n"
 
 
@@ -726,8 +733,12 @@ DOC_FIG_PREFIX = "../benchmarks/case_pool/mcmp_laplace/figures/"
 
 
 def render_doc(md: str) -> str:
-    """Re-target ``figures/`` image links for the ``docs/`` copy of the report."""
-    return md.replace("](figures/", f"]({DOC_FIG_PREFIX}")
+    """Re-target figure and audit links for the ``docs/`` copy of the report."""
+    return (
+        md.replace("](figures/", f"]({DOC_FIG_PREFIX}")
+        .replace("](../../../development/", "](../development/")
+        .replace("](../../../docs/", "](")
+    )
 
 
 def main() -> int:

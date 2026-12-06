@@ -451,14 +451,13 @@ def ma_study(
             for r in rows
         ],
     }
-    # consecutive-halving ratios: 4.0 => pure Ma^2 term, 1.0 => grid-limited floor
+    # Consecutive-halving ratios: a divergent run leaves the ratio undefined.
     for comp in ("u", "v"):
         key = f"{comp}_interior_pct"
+        errors = [row[key] for row in out["rows"]]
         out[f"{comp}_halving_ratios"] = [
-            (rows[i][ "interior" if False else "interior"][key] / rows[i + 1]["interior"][key])
-            if rows[i + 1]["interior"][key] > 0
-            else float("nan")
-            for i in range(len(rows) - 1)
+            coarse / fine if math.isfinite(coarse) and 0.0 < fine < math.inf else float("nan")
+            for coarse, fine in zip(errors, errors[1:])
         ]
     return out
 

@@ -74,6 +74,12 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch the historical F2 forcing audit source
+        shell: bash
+        run: |
+          revision=d5d4a42130e84778e93da80d4def221586afe0ca
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$revision"
+          git cat-file -e "$revision:src/tensorlbm/native/rough_channel3d.c"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

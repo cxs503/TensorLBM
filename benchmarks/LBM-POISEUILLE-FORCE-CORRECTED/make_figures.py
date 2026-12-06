@@ -52,12 +52,13 @@ def main() -> int:
     # --- fig 1: velocity profile vs analytic ---------------------------------
     fig, ax = plt.subplots(figsize=(6.4, 4.8))
     ax.plot(y, u_num, "o-", ms=4, lw=1.2, label=f"LBM (Guo force, H={int(H)})")
-    ax.plot(y, u_exact, "--", lw=1.5, color="C3",
-            label=f"analytic $u(y)=G_x/(2\\nu)\\,y\\,(H-y)$")
+    ax.plot(y, u_exact, "--", lw=1.5, color="C3", label=f"analytic $u(y)=G_x/(2\\nu)\\,y\\,(H-y)$")
     ax.set_xlabel("$y$ (lattice units, wall at $y=0.5$)")
     ax.set_ylabel("$u_x$ (lattice units)")
-    ax.set_title(f"Poiseuille profile  $G_x={Gx}$, $\\tau={res['tau']}$, "
-                 f"$\\nu={nu:.4f}$  (max rel err {res['profile_max_rel_err']:.4%})")
+    ax.set_title(
+        f"Poiseuille profile  $G_x={Gx}$, $\\tau={res['tau']}$, "
+        f"$\\nu={nu:.4f}$  (max rel err {res['profile_max_rel_err']:.4%})"
+    )
     ax.legend(loc="lower right")
     ax.grid(alpha=0.3)
     fig.tight_layout()
@@ -71,8 +72,9 @@ def main() -> int:
     for j, u in zip(range(1, ny - 1), u_num):
         field[j, :] = u
     fig, ax = plt.subplots(figsize=(6.4, 3.2))
-    im = ax.imshow(field.T, origin="lower", aspect="auto", cmap="viridis",
-                   extent=[0.5, ny - 1.5, 0, nx])
+    im = ax.imshow(
+        field.T, origin="lower", aspect="auto", cmap="viridis", extent=[0.5, ny - 1.5, 0, nx]
+    )
     ax.set_xlabel("$y$ (lattice rows)")
     ax.set_ylabel("$x$ (periodic)")
     ax.set_title("Steady $u_x$ field (x-periodic channel, half-way bounce-back)")
@@ -92,20 +94,19 @@ def main() -> int:
     tau_w_ref = Gx * H / 2.0
     fig, ax = plt.subplots(figsize=(6.4, 4.0))
     ax.plot(taus, tau_w_got, "o-", ms=6, lw=1.5, label="link-table $\\tau_w$ (Ladd 1994)")
-    ax.axhline(tau_w_ref, color="C3", ls="--", lw=1.5,
-               label=f"analytic $\\tau_w=G_x H/2={tau_w_ref:.4f}$")
+    ax.axhline(
+        tau_w_ref, color="C3", ls="--", lw=1.5, label=f"analytic $\\tau_w=G_x H/2={tau_w_ref:.4f}$"
+    )
     ax.set_xlabel("$\\tau$ (relaxation)")
     ax.set_ylabel("$\\tau_w$ (lattice units)")
-    ax.set_title("Wall shear stress vs analytic momentum balance "
-                 "(independent of $\\nu$)")
+    ax.set_title("Wall shear stress vs analytic momentum balance (independent of $\\nu$)")
     ax.legend()
     ax.grid(alpha=0.3)
     fig.tight_layout()
     fig.savefig(OUT / "fig3_shear.png", dpi=150)
     plt.close(fig)
 
-    print(f"wrote {OUT / 'fig1_profile.png'}, {OUT / 'fig2_field.png'}, "
-          f"{OUT / 'fig3_shear.png'}")
+    print(f"wrote {OUT / 'fig1_profile.png'}, {OUT / 'fig2_field.png'}, {OUT / 'fig3_shear.png'}")
     return 0
 
 
