@@ -4,7 +4,7 @@
 All numbers are injected from ``artifacts/p22w2_n09/validation.json`` and
 ``artifacts/p22w2_n09/figures.json`` -- nothing is typed by hand.
 
-    PYTHONPATH=src python scripts/p22w2_n09_report.py
+    PYTHONPATH=src python development/verification/p22w2_n09_cavitation_dynamics/p22w2_n09_report.py
 """
 
 from __future__ import annotations
@@ -247,8 +247,8 @@ def main() -> None:
     A("- 代码：`src/tensorlbm/cavitation_dynamics/{kunz_fv,thrust,references,validation}.py`")
     A("- 回归：`tests/test_cavitation_dynamics.py`（26 个用例，pytest 全绿）")
     A("- 复现：`PYTHONPATH=src python -m tensorlbm.cavitation_dynamics.validation` / "
-      "`PYTHONPATH=src python scripts/p22w2_n09_cavitation_dynamics.py` / "
-      "`PYTHONPATH=src python scripts/p22w2_n09_report.py`")
+      "`PYTHONPATH=src python development/verification/p22w2_n09_cavitation_dynamics/p22w2_n09_cavitation_dynamics.py` / "
+      "`PYTHONPATH=src python development/verification/p22w2_n09_cavitation_dynamics/p22w2_n09_report.py`")
     A(f"- 运行环境：{data['environment']['python']} / numpy {data['environment']['numpy']}")
     A("")
 

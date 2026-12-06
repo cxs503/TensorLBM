@@ -183,5 +183,5 @@ St_L 区间 0.199, 0.299。
 - 图与 sha256：`artifacts/p22w2_n09/figures.json`
 - 代码：`src/tensorlbm/cavitation_dynamics/{kunz_fv,thrust,references,validation}.py`
 - 回归：`tests/test_cavitation_dynamics.py`（26 个用例，pytest 全绿）
-- 复现：`PYTHONPATH=src python -m tensorlbm.cavitation_dynamics.validation` / `PYTHONPATH=src python scripts/p22w2_n09_cavitation_dynamics.py` / `PYTHONPATH=src python scripts/p22w2_n09_report.py`
+- 复现：`PYTHONPATH=src python -m tensorlbm.cavitation_dynamics.validation` / `PYTHONPATH=src python development/verification/p22w2_n09_cavitation_dynamics/p22w2_n09_cavitation_dynamics.py` / `PYTHONPATH=src python development/verification/p22w2_n09_cavitation_dynamics/p22w2_n09_report.py`
 - 运行环境：3.11.6 / numpy 2.4.6

@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [two cavitation campaigns ledger](migrations/two-cavitation-campaigns-2026-12-07.json)
+archives all five P22W2-N09 and P40W3C-N02 drivers, keeps the published report
+URLs and P40W3C-N02 figures, and records the missing historical artifacts.
+
 The [NEBB Round 2 loose-asset ledger](migrations/nebb-round2-loose-assets-2026-12-07.json)
 places three drivers and the historical SQL under development, moves the
 two original result JSONs beside their case, and preserves both report URLs.

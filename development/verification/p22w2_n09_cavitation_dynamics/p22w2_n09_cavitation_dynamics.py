@@ -5,7 +5,7 @@ Every plotted number is recomputed here (or read from
 ``artifacts/p22w2_n09/validation.json``) -- nothing is typed in by hand.  Each
 figure is registered with its sha256 in ``figures.json`` for provenance.
 
-    PYTHONPATH=src python scripts/p22w2_n09_cavitation_dynamics.py
+    PYTHONPATH=src python development/verification/p22w2_n09_cavitation_dynamics/p22w2_n09_cavitation_dynamics.py
 """
 
 from __future__ import annotations
