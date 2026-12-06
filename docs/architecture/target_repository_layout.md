@@ -6,6 +6,9 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [cavitation attribution ledger](migrations/p447w2-n06-cavitation-attribution-placement-2026-12-06.json)
+archives three campaign drivers and records the preserved report figures.
+
 The [E779A development study ledger](migrations/p129w3-n04-insean-e779a-placement-2026-12-06.json)
 archives its four campaign scripts and preserves the published report path.
 

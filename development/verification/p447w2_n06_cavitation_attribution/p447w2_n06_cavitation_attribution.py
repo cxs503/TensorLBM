@@ -33,7 +33,7 @@ Outputs (all numbers generated here, never transcribed):
 
 Usage::
 
-    python3 scripts/p447w2_n06_cavitation_attribution.py --sigma 1.0 0.8
+    python3 development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_cavitation_attribution.py --sigma 1.0 0.8
 """
 
 from __future__ import annotations
@@ -48,7 +48,7 @@ from pathlib import Path
 
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.cavitation_airfoil import (  # noqa: E402

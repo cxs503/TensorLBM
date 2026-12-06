@@ -9,8 +9,8 @@ typed by hand.  Writes
 
 Usage::
 
-    python3 scripts/p447w2_n06_report.py            # write docs + payload
-    python3 scripts/p447w2_n06_report.py --publish  # ... and POST to the platform
+    python3 development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_report.py            # write docs + payload
+    python3 development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_report.py --publish  # ... and POST to the platform
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "p447w2_n06"
 FIG = ROOT / "docs" / "figures"
 DOC = ROOT / "docs" / "P447W2_N06_cavitation_lcav_error_attribution.md"
@@ -130,9 +130,9 @@ def build_markdown(data) -> str:
     add("5. **加法误差构成**：`error_budget` 望远镜式分解 "
         "$L_{ref}-L_{base}=\\Delta_{crit}+\\Delta_{disc}+\\Delta_{resid}$，"
         "三项严格闭合（JSON 中 `closure_check` 恒为 0）。")
-    add("6. **工具链**：`scripts/p447w2_n06_cavitation_attribution.py`（矩阵驱动 + 进程并行 + "
-        "逐网格 JSON/场快照）→ `scripts/p447w2_n06_figures.py`（图）→ "
-        "`scripts/p447w2_n06_report.py`（本报告，零手抄）。"
+    add("6. **工具链**：`development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_cavitation_attribution.py`（矩阵驱动 + 进程并行 + "
+        "逐网格 JSON/场快照）→ `development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_figures.py`（图）→ "
+        "`development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_report.py`（本报告，零手抄）。"
         "pytest `tests/test_cavitation_lcav_attribution.py` 19 例覆盖判据/外推/方差分解/守恒/逐位复现。\n")
 
     # ---------------- ③ results ----------------
@@ -344,13 +344,13 @@ def build_markdown(data) -> str:
     add("## 复现\n")
     add("```bash")
     add("# 12 点矩阵 + GCI + ANOVA + 误差构成（4 进程并行，约 6 min）")
-    add("python3 scripts/p447w2_n06_cavitation_attribution.py --sigma 1.0 0.8 0.6 \\")
+    add("python3 development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_cavitation_attribution.py --sigma 1.0 0.8 0.6 \\")
     add("        --cells 20 25 30 40 --physical-time 6.0")
     add("# 由已存网格结果重新聚合（秒级，不重解算）")
-    add("python3 scripts/p447w2_n06_cavitation_attribution.py --from-artifacts \\")
+    add("python3 development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_cavitation_attribution.py --from-artifacts \\")
     add("        --sigma 1.0 0.8 0.6 --cells 20 25 30 40")
-    add("python3 scripts/p447w2_n06_figures.py")
-    add("python3 scripts/p447w2_n06_report.py")
+    add("python3 development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_figures.py")
+    add("python3 development/verification/p447w2_n06_cavitation_attribution/p447w2_n06_report.py")
     add("python3 -m pytest tests/test_cavitation_lcav_attribution.py -q")
     add("```")
     add("")

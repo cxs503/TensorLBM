@@ -1,0 +1,67 @@
+{
+  "mission_id": 30430,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "psi_profile": {
+      "psi_l": 0.8587183693189592,
+      "psi_g": 0.1475152853376086,
+      "source": "benchmarks/verified/laplace_droplet/run.py (RHO_L=1.957, RHO_V=0.1596)",
+      "note": "spec \u539f\u503c 0.0 \u4e3a\u5360\u4f4d\u7b26\uff08m18359 D1 \u624b\u6253 ref\uff09\uff1b\u6838\u5bf9\u503c\u4e3a\u89e3\u6790 psi_exp \u5256\u9762"
+    },
+    "density_ratio": {
+      "value": 12.261904761904763,
+      "source": "laplace_droplet \u5df2\u9a8c\u8bc1\u5171\u5b58 1.957/0.1596",
+      "note": "spec \u539f\u503c 12.25@G=1.2 \u5f52\u5c5e\u9519\u8bef\uff08G=1.2 \u5c5e\u4e24\u7ec4\u5206 MCMP \u624b\u6253\u503c 9.1\uff09\uff1b\u6838\u5bf9\u503c 12.26@G_eff=-5.0"
+    }
+  },
+  "got": {
+    "psi_in": [
+      0.8597938418388367,
+      0.8587289452552795,
+      0.8580617904663086
+    ],
+    "psi_out": [
+      0.1485511213541031,
+      0.14764954149723053,
+      0.14709928631782532
+    ],
+    "rho_in": [
+      1.9646409749984741,
+      1.957075595855713,
+      1.95236337184906
+    ],
+    "rho_out": [
+      0.16081584990024567,
+      0.15975749492645264,
+      0.1591121405363083
+    ],
+    "density_ratio": [
+      12.216712321684362,
+      12.250289707889381,
+      12.270360798794886
+    ],
+    "psi_self_max_abs": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "rel_error": {
+    "rho_in_max": 0.003904432804534516,
+    "rho_out_max": 0.007618107144396458,
+    "density_ratio_max": 0.003685597066518115
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "psi_profile"
+  },
+  "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-SHAN-CHEN-PSI/run.py --G 5.0 --R 15,20,25 --device cpu",
+  "artifacts": [
+    "benchmarks/LBM-SHAN-CHEN-PSI/case.json",
+    "benchmarks/LBM-SHAN-CHEN-PSI/run.py",
+    "benchmarks/LBM-SHAN-CHEN-PSI/results.json",
+    "benchmarks/LBM-SHAN-CHEN-PSI/verdict.json"
+  ],
+  "notes": "\u53c2\u8003\u503c\u6838\u5bf9\uff1a\u2460 psi_profile \u539f\u503c 0.0 \u4e3a\u5360\u4f4d\u7b26\uff08m18359 \u5ba1\u8ba1 D1\uff1aPalabos \u4fa7\u4ece\u672a\u6267\u884c\u3001\u6570\u503c\u624b\u6253\uff09\uff0c\u6838\u5bf9\u503c\u4e3a\u89e3\u6790 psi_exp \u5256\u9762\uff0c\u5171\u5b58\u503c psi_l=0.8587/psi_g=0.1475 \u51fa\u81ea benchmarks/verified/laplace_droplet\uff1b\u2461 density_ratio \u539f\u503c 12.25@G=1.2 \u5f52\u5c5e\u9519\u8bef\u2014\u2014m18359 \u7684 G=1.2 \u5c5e\u4e24\u7ec4\u5206 MCMP\uff08\u624b\u6253 ratio=9.1\uff09\uff0c\u5355\u7ec4\u5206 SCMP psi_exp \u7684\u6838\u5bf9\u503c\u4e3a 12.26@G_eff=-5.0\uff08\u5e93 G=+5.0\uff09\uff1b\u2462 \u8bbe\u8ba1 G=[1.2,1.4] \u4f4e\u4e8e SCMP \u4e34\u754c G_c=+4.0\uff0c\u8d1f\u63a7\u5b9e\u6d4b\u521d\u59cb\u5bc6\u5ea6\u5bf9\u6bd4 ~500 \u6b65\u6eb6\u89e3\u4e3a\u5747\u5300\u76f8\uff08\u65e0\u6db2\u6ef4\uff09\uff0c\u6545\u4e3b\u8dd1\u7528\u6838\u5bf9\u540e\u7684\u6807\u51c6 SC94 \u8026\u5408\u3002psi \u81ea\u6d3d\uff08psi==psi_exp(rho)\uff09\u4e3a\u673a\u5668\u7cbe\u5ea6\uff08~1e-7 \u6d6e\u70b9\uff09\uff0c\u9a8c\u8bc1 psi_exp \u5b9e\u73b0\u6b63\u786e\u3002"
+}
