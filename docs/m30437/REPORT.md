@@ -134,23 +134,23 @@
 
 ## ④ 结果图
 
-![C_T vs 航速：实验 vs 仿真](benchmarks/LBM-SUBOFF-BENCH/figures/fig1_ct_vs_speed.png)
+![C_T vs 航速：实验 vs 仿真](../../benchmarks/LBM-SUBOFF-BENCH/figures/fig1_ct_vs_speed.png)
 
 *图 1：实测裸艇总阻力系数、ITTC-1957 摩擦线与本单 TensorLBM LES 结果（后窗均值）。*
 
-![逐锚点误差](benchmarks/LBM-SUBOFF-BENCH/figures/fig2_error_bars.png)
+![逐锚点误差](../../benchmarks/LBM-SUBOFF-BENCH/figures/fig2_error_bars.png)
 
 *图 2：逐锚点 M1 误差（symlog），横线为 5% / 15% / 3% 预声明门。*
 
-![流场中平面](benchmarks/LBM-SUBOFF-BENCH/figures/fig3_field_midplane.png)
+![流场中平面](../../benchmarks/LBM-SUBOFF-BENCH/figures/fig3_field_midplane.png)
 
 *图 3：艇体中平面流向速度云图（求解器末步宏观场，机器导出）。*
 
-![摩擦/形状分解与网格探针](benchmarks/LBM-SUBOFF-BENCH/figures/fig5_decomposition.png)
+![摩擦/形状分解与网格探针](../../benchmarks/LBM-SUBOFF-BENCH/figures/fig5_decomposition.png)
 
 *图 5：左—LBM 摩擦系数 vs ITTC-1957 相关线（红线为总阻力）；右—粗网格 G0 与主网格 G1 的 M1 误差对比。*
 
-![几何门与参考复算](benchmarks/LBM-SUBOFF-BENCH/figures/fig4_geometry_and_reference.png)
+![几何门与参考复算](../../benchmarks/LBM-SUBOFF-BENCH/figures/fig4_geometry_and_reference.png)
 
 *图 4：左—几何门偏差与容差带；右—四路参考复算逐锚点对比。*
 

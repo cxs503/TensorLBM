@@ -1,0 +1,44 @@
+{
+  "scope": "Mission 30437 SUBOFF S0/AFF-1 bare hull total resistance at three Liu and Huang Table 14 anchors. The archive records FAIL with zero passing M1 anchors. It is distinct from the AFF-8 campaign.",
+  "source": [
+    "benchmarks/LBM-SUBOFF-BENCH/run.py",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_run.py",
+    "benchmarks/LBM-SUBOFF-BENCH/make_figures.py",
+    "benchmarks/LBM-SUBOFF-BENCH/make_report.py"
+  ],
+  "config": [
+    "benchmarks/LBM-SUBOFF-BENCH/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-SUBOFF-BENCH/README.md",
+    "docs/m30437/REPORT.md"
+  ],
+  "reference_files": [
+    "src/tensorlbm/suboff_reference_data.py",
+    "docs/suboff_experimental_resistance_validation_2026-08-01.md",
+    "benchmarks/anchors/lbm-suboff-tau.json",
+    "benchmarks/pending/suboff_highre_resistance/refs_lock.json",
+    "benchmarks/anchors/evidence/suboff_w31/w31_suboff_transcription_verdict.json"
+  ],
+  "results": [
+    "benchmarks/LBM-SUBOFF-BENCH/results.json",
+    "benchmarks/LBM-SUBOFF-BENCH/verdict.json",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/suboff-s0-m30437-evidence-discovery-2026-12-06.json",
+    "benchmarks/LBM-SUBOFF-BENCH/figures/fig1_ct_vs_speed.png",
+    "benchmarks/LBM-SUBOFF-BENCH/figures/fig2_error_bars.png",
+    "benchmarks/LBM-SUBOFF-BENCH/figures/fig3_field_midplane.png",
+    "benchmarks/LBM-SUBOFF-BENCH/figures/fig4_geometry_and_reference.png",
+    "benchmarks/LBM-SUBOFF-BENCH/figures/fig5_decomposition.png"
+  ],
+  "criteria": {
+    "M1": "Absolute total-resistance coefficient error at most 5% at at least two of three declared anchors.",
+    "G1": "Geometry bands from the preregistered case.json.",
+    "G2": "Four-way reference recomputation spread at most 1%."
+  }
+}
