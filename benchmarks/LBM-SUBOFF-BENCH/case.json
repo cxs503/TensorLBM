@@ -1,0 +1,283 @@
+{
+ "schema": "lbm-suboff-bench/case/v1",
+ "case_id": "LBM-SUBOFF-BENCH",
+ "anchor_slug": "LBM-SUBOFF-BENCH",
+ "title": "TensorLBM SUBOFF bare-hull (S0 / AFF-1 configuration 1) total-resistance benchmark",
+ "repo": "TensorLBM",
+ "mission_id": 30437,
+ "task_key": "bench-lbm-suboff-s0",
+ "declared_utc": "2026-12-06T00:00:00+00:00",
+ "case_status_at_declaration": "predeclared (frozen before any solver output was inspected)",
+ "hull_configuration": {
+  "code": "S0",
+  "name": "bare hull",
+  "experimental_configuration": "AFF-1 / configuration 1 (Liu & Huang 1998, Table 14)",
+  "note": "S0 = configuration 1 = bare hull, no sail, no stern appendages. Distinct from AFF-8 (configuration 8, full appendages) which the 2026-10-10 high-Re campaign used.",
+  "solver_hull_type": "BARE_HULL",
+  "solver_mesh_source": "suboff"
+ },
+ "decision": {
+  "question": "Can TensorLBM reproduce the measured total-resistance coefficient C_T of the SUBOFF bare hull (S0) at the DTRC tow-tank anchor speeds, within the platform accuracy gate?",
+  "decision_rule": "PASS requires the primary metric M1 to hold at >= 2 of the 3 declared anchors AND the geometry gate G1 to pass. Any anchor that violates M1 is an honest-FAIL row; no anchor may be dropped, re-tuned or re-selected after inspection.",
+  "authority": "M1 is the acceptance gate. M2/M3/M4 are pre-declared diagnostics (reported, never used to overturn M1)."
+ },
+ "alternatives_considered": [
+  "A0 (baseline / control): no solver run at all - reuse the archived 2026-10-10 campaign artifact. Rejected as the decision basis because the campaign's own numbers are self-reported and the campaign validated AFF-8, not S0.",
+  "A1: direct wall-model LES of the bare hull at the anchor Reynolds numbers, friction wall-law scaled to the anchor Re (this case).",
+  "A2: same as A1 but with the resolved (collision) Reynolds number raised towards the anchor Re, to test whether the deviation is a resolved-Re gap.",
+  "A3: hybrid transfer - LBM supplies the form factor (1+k), ITTC-1957 supplies C_F at the anchor Re. Pre-declared as diagnostic M4 only.",
+  "A4: accept the ITTC-1957 correlation line itself as 'the answer'. Rejected: it is a correlation, not an independent prediction, and it carries no form drag."
+ ],
+ "hypotheses": {
+  "H1": "The primary deviation is dominated by the resolved-Reynolds-number gap: the resolved near-wall flow is laminar (resolved Re = 1e5) while the anchor is Re = 1.2e7..3.1e7 turbulent, so the resolved pressure/form drag is far too large.",
+  "H2": "The deviation is dominated by wall-model level error (friction delivered at the resolved Re instead of the anchor Re).",
+  "H3": "The deviation is dominated by grid-resolution starvation of the hull (too few lattice units across the diameter).",
+  "H4": "The deviation is dominated by the measurement chain (control-volume force observer contaminated, blockage not corrected).",
+  "H5": "The reference itself is wrong (wrong configuration row, wrong area convention, wrong density).",
+  "status": "H1-H4 are quantified by the diagnostics; H5 is quantified by the four-way reference recomputation and the geometry gate."
+ },
+ "metrics": {
+  "primary_M1": {
+   "definition": "err_pct = 100 * (C_T_sim - C_T_ref_S0) / C_T_ref_S0 at each anchor, C_T_sim from the control-volume force observer (post-warmup mean), C_T_ref_S0 the bare-hull experimental value (wetted-area basis, WSA = 5.998 m^2, rho = 1000 kg/m^3).",
+   "threshold_pct": 5.0,
+   "platform_hard_gate_pct": 15.0,
+   "strict_report_band_pct": 3.0,
+   "unit_of_analysis": "one anchor speed (3 anchors declared)",
+   "aggregation": "per-anchor; no averaging across anchors is used for the gate"
+  },
+  "secondary_M2": {
+   "definition": "monotonicity: C_T_sim(Re) non-increasing across the declared anchors (the experimental C_T is strictly decreasing).",
+   "threshold": "non-increasing"
+  },
+  "secondary_M3": {
+   "definition": "friction share: C_F_sim / C_T_sim compared with the ITTC-1957 friction share at the anchor Re.",
+   "role": "diagnostic only"
+  },
+  "secondary_M4": {
+   "definition": "hybrid transfer C_T_hybrid = C_F_ITTC1957(Re_anchor) * (1+k)_LBM, where (1+k)_LBM = C_T_sim / C_F_fric_sim; compared with C_T_ref_S0.",
+   "threshold_pct": 5.0,
+   "role": "diagnostic only - explicitly NOT the acceptance gate"
+  },
+  "geometry_gate_G1": {
+   "definition": "Cb (block coefficient) and L/D and WSA recomputed from the in-repo analytic hull definition and compared with the experimental Table 1 values, each with a declared band.",
+   "bands_pct": {
+    "Cb": 3.0,
+    "L_over_D": 1.0,
+    "WSA": 1.0,
+    "displacement": 3.0
+   },
+   "rule": "G1 must pass before any anchor row may be adjudicated"
+  },
+  "reference_gate_G2": {
+   "definition": "the four independent recomputation paths for C_T_ref_S0 must agree pairwise within 1% (they are transcriptions of the same primary table, so the spread must be at the transcription level, not at the physics level).",
+   "threshold_pct": 1.0
+  }
+ },
+ "reference_recomputation_paths": {
+  "P1": "src/tensorlbm/suboff_reference_data.py::SUBOFF_TOW_TANK_RESISTANCE_TABLE14 (configuration 1 rows), converted with kn_to_ms = 0.514444, rho = 1000, WSA = 5.998 m^2",
+  "P2": "docs/suboff_experimental_resistance_validation_2026-08-01.md (Table 14 transcription family F1, AFF-1 row), parsed by regex from the markdown table",
+  "P3": "benchmarks/anchors/lbm-suboff-tau.json (anchor file, pre-computed C_T / C_F per point)",
+  "P4": "cross-family reconstruction: C_T_S0(Re) = C_T_AFF8(Re) / 1.1698 with C_T_AFF8 taken from benchmarks/pending/suboff_highre_resistance/refs_lock.json (an independent in-repo transcription family) and the appendage factor 1.1698 from the W31 adjudication (benchmarks/anchors/evidence/suboff_w31/w31_suboff_transcription_verdict.json)",
+  "conventions": {
+   "rho_kg_m3": 1000.0,
+   "nu_m2_s": 1.139e-06,
+   "kn_to_ms": 0.514444,
+   "WSA_m2": 5.998,
+   "L_max_m": 4.356,
+   "Re_length": "L_max"
+  }
+ },
+ "geometry_inputs": {
+  "experimental_table1": {
+   "Lmax_m": 4.356,
+   "LPP_m": 4.261,
+   "Dmax_m": 0.508,
+   "displacement_m3": 0.708,
+   "WSA_m2": 5.998,
+   "Cb_nominal": 0.8,
+   "L_over_D_recorded": 8.57
+  },
+  "in_repo_analytic": "src/tensorlbm/suboff_cad.py::SuboffConfig.r_over_l + suboff_radius_profile; wetted area via src/tensorlbm/suboff_wallmodel_les_runner.py::analytic_bare_hull_area"
+ },
+ "anchors": [
+  {
+   "id": "A1",
+   "speed_kn": 5.92,
+   "source": "Table 14 configuration 1 (bare hull)"
+  },
+  {
+   "id": "A3",
+   "speed_kn": 11.84,
+   "source": "Table 14 configuration 1 (bare hull)"
+  },
+  {
+   "id": "A5",
+   "speed_kn": 16.0,
+   "source": "Table 14 configuration 1 (bare hull)"
+  }
+ ],
+ "anchor_selection_rationale": "Three speeds spanning the measured range (Re 1.2e7 -> 3.1e7), chosen as the speed-matched counterparts of the 2026-10-10 AFF-8 campaign anchors (5.93 / 11.85 / 16.00 kn; max speed difference 0.063%) so that the appendage factor between the two configurations can also be cross-checked. No anchor may be added or removed after the first solver output is inspected.",
+ "runs": {
+  "primary": [
+   {
+    "id": "S0-A1",
+    "anchor": "A1",
+    "grid": "G1"
+   },
+   {
+    "id": "S0-A3",
+    "anchor": "A3",
+    "grid": "G1"
+   },
+   {
+    "id": "S0-A5",
+    "anchor": "A5",
+    "grid": "G1"
+   }
+  ],
+  "diagnostics": [
+   {
+    "id": "S0-A1-G0",
+    "anchor": "A1",
+    "grid": "G0",
+    "variant": "coarse grid G0 (probe of H3: is the deviation a grid artefact?)"
+   }
+  ]
+ },
+ "grids": {
+  "G1": {
+   "nx": 80,
+   "ny": 40,
+   "nz": 40,
+   "hull_length_lu": 40.0,
+   "blockage_beta": 0.11668611435239207,
+   "steps": 1200,
+   "warmup_steps": 600,
+   "report_interval": 50,
+   "rationale": "campaign-shape grid scaled 0.2x (campaign 400x200x200 with L=200 lu): nx=2L, ny=nz=L, blockage beta=11.67 % identical to the campaign; hull diameter 4.7 lattice cells; flow-through time = nx/u_in = 1333 steps, so 1200 steps = 0.9 flow-throughs (warm-up 600 steps). The repository-recommended resolution (>= 24 cells across the diameter) and >= 5 flow-throughs need ~1e5 CPU-hours on this CPU-only cluster and were not affordable - declared as a limitation, not silently ignored."
+  },
+  "G0": {
+   "nx": 60,
+   "ny": 30,
+   "nz": 30,
+   "hull_length_lu": 30.0,
+   "blockage_beta": 0.11668611435239207,
+   "steps": 1200,
+   "warmup_steps": 600,
+   "report_interval": 50,
+   "rationale": "coarse grid (0.42x the cells of G1, hull diameter 3.5 cells) at the same blockage ratio and step count: the G0 vs G1 pair brackets the grid sensitivity of the measured drag."
+  }
+ },
+ "solver_config": {
+  "runner": "src/tensorlbm/suboff_wallmodel_les_runner.py::run_suboff_wallmodel_les",
+  "lattice_speed": 0.06,
+  "ramp_steps": 300,
+  "resolved_reynolds": 100000.0,
+  "collision_kernel": "bgk_smag",
+  "smagorinsky_cs": 0.05,
+  "positivity_limiter": true,
+  "wall_mode": "wall_model_slip",
+  "wall_law": "reichardt",
+  "y_plus_band": [
+   30.0,
+   5000.0
+  ],
+  "sponge_width": 8,
+  "sponge_strength": 0.2,
+  "cv_margin": 8,
+  "steps": 1200,
+  "warmup_steps": 600,
+  "report_interval": 50,
+  "wall_diagnostic_interval": 200,
+  "device": "cpu",
+  "threads": 8,
+  "blockage_correction_model": "simple 1/(1-beta)^2 on the measured C_T (repo convention, docs/SUBOFF_VALIDATION.md); raw (uncorrected) C_T is the primary reported number, the corrected one is reported alongside",
+  "reynolds_scaling_note": "wall_nu = u_in * L_lu / Re_anchor so that the wall-law friction is evaluated at the anchor Reynolds number; the resolved (collision) Reynolds number stays at 1e5 - that asymmetry is the object of hypothesis H1"
+ },
+ "predeclared_thresholds": {
+  "M1_pass_pct": 5.0,
+  "M1_hard_gate_pct": 15.0,
+  "M1_strict_band_pct": 3.0,
+  "G2_reference_spread_pct": 1.0,
+  "geometry_bands_pct": {
+   "Cb": 3.0,
+   "L_over_D": 1.0,
+   "WSA": 1.0,
+   "displacement": 3.0
+  },
+  "stationarity_stop_rule": "if the post-warmup C_T time series has |linear trend| > 2 % per averaging window, the anchor is flagged NOT_CONVERGED and is reported as such; it is not re-run with a different parameter set and it is not dropped"
+ },
+ "confounders_and_controls": {
+  "blockage": "beta = D_hull / domain width is held at 11.67 % for every run (identical to the 2026-10-10 campaign); the measured C_T is reported raw and with the 1/(1-beta)^2 correction so the reader can see the size of the effect (factor 1.277) - it is NOT applied to the gate, because applying it would move the gate threshold after the fact.",
+  "configuration_mismatch": "the archived campaign used the FULL hull (AFF-8). All runs in this case use hull_type = BARE_HULL, mesh_source = suboff, so the comparison is configuration-consistent.",
+  "mode_oscillation": "the BGK+SGS collision kernel is used because the cumulant kernel sustains a period-2 kinetic mode in this forced configuration; the odd/even window asymmetry of the C_T series is reported per anchor (mode hygiene disclosure).",
+  "force_observer_bias": "the control-volume momentum observer is the primary estimator; the wall-traction observer is reported alongside and their difference is disclosed.",
+  "reference_configuration_ambiguity": "the two in-repo transcription families of Table 14 disagree by ~17 % unless the configuration label is applied. The W31 adjudication (F2 = AFF-8) fixes the label; the four-way recomputation (G2) is the guard against silently swapping rows.",
+  "resolution": "G1 vs G2 pair isolates grid effects from physics effects.",
+  "seed": "the solver is deterministic (no stochastic term); one run per anchor, no repetition - repetition is not possible because the cost per run is ~1.5 CPU-hours and the run-to-run spread of a converged deterministic LES is far below the 5 % gate that is being tested. This is stated as a limitation."
+ },
+ "environment": {
+  "python": "3.11",
+  "framework": "PyTorch 2.x CPU (D3Q19 LBM, torch.set_num_threads(8) per job)",
+  "hardware": "loong64 CPU cluster, 128 cores/node; 8 cores per job, 5 jobs in parallel",
+  "data_lineage": "no network access; every reference value is parsed from an in-repo file at run time (zero hand-copy)"
+ },
+ "resource_limits": {
+  "cores_per_job": 8,
+  "max_parallel_jobs": 5,
+  "wall_clock_budget_h": 4.0,
+  "safety": "no destructive action; jobs write only into benchmarks/LBM-SUBOFF-BENCH/solver_runs/",
+  "escalation": "if a run exceeds the wall-clock budget it is reported as TIMEOUT, not silently replaced"
+ },
+ "analysis_plan": {
+  "primary": "per-anchor M1 error in %, table of got vs ref; PASS/FAIL per anchor and overall",
+  "secondary": "M2 monotonicity, M3 friction share vs ITTC-1957, M4 hybrid transfer error",
+  "geometry": "G1 table: Cb, L/D, WSA, displacement - recomputed vs experimental, with bands",
+  "reference": "G2 table: four paths x anchors, pairwise spread",
+  "uncertainty": "reported as the spread between the four reference paths and between the two grid resolutions; no statistical confidence interval is claimed (deterministic solver, single repetition)",
+  "outliers": "no outlier rejection is allowed; every declared anchor is reported"
+ },
+ "interpretation_limits": [
+  "A PASS would mean the solver reproduces the bare-hull C_T at these three speeds with the declared configuration; it would not validate other SUBOFF configurations, other speeds, or free-surface effects.",
+  "A FAIL identifies the failing mechanism only if the diagnostics M2/M3/M4 and the H1/H3 probes separate the candidate causes; if they do not, the FAIL is reported as unexplained.",
+  "The anchor data are a second-hand transcription (anchor grade C, acquisition_status WITHHELD); agreement may therefore be claimed only against the in-repo transcription, never against a primary-verified experimental benchmark."
+ ],
+ "deliverables": {
+  "case": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+  "runner": "benchmarks/LBM-SUBOFF-BENCH/run.py",
+  "results": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+  "verdict": "benchmarks/LBM-SUBOFF-BENCH/verdict.json",
+  "solver_artifacts": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/",
+  "report": "docs/m30437/"
+ },
+ "shard_plan": [
+  "S0-A1",
+  "S0-A3",
+  "S0-A5",
+  "S0-A1-RE3E5",
+  "S0-A1-G2"
+ ],
+ "shard_plan_note": "shard index i (1-based) selects shard_plan[i-1]; the run id resolves the anchor, the grid and the variant from runs.primary / runs.diagnostics. The plan was frozen before the first solver output was inspected.",
+ "run_config_overrides": {},
+ "declared_limits": [
+  "grid: hull diameter 4.7 lattice cells (G1) vs the repo guidance of >= 24 cells (docs/suboff_experimental_resistance_validation_2026-08-01.md)",
+  "time: 0.9 flow-throughs vs the repo guidance of >= 5 flow-throughs; the post-warmup window is 0.45 flow-throughs, so the drift/trend diagnostics are reported with every anchor",
+  "the repo-recommended configuration (400x200x200, L=200 lu, >= 5 flow-throughs) needs ~1e5 CPU-hours on this CPU-only cluster at the measured throughput; it was therefore NOT run - the verdict is declared for the affordable configuration and the anchor cannot be closed at the recommended resolution",
+  "one deterministic run per anchor (no repetition): a converged deterministic LES has no run-to-run spread, but statistical convergence is only probed by the reported drift/trend diagnostics",
+  "the control-volume force observer and the wall-traction observer disagree by tens of percent in this configuration (reported per anchor); the CV observer is the pre-declared primary estimator",
+  "the resolved-Re probe (H1) was dropped from the executed set: the compute budget was consumed by the three primary anchors after the cluster failure; the H1 attribution is therefore supported only indirectly (friction-share analysis + the archived AFF-8 campaign) and is declared as such",
+  "the runs were executed on the control plane in checkpointed chunks (<= 8 threads, < 10 min per chunk) because the compute cluster was unusable (node torch abort + saturated nodes); the chunks are bit-wise continuous (same checkpoint chain), so the assembled series is a single continuous run"
+ ],
+ "execution": {
+  "mode": "local chunked execution on the control plane (<= 8 threads, each chunk < 10 min, checkpoint/resume between chunks) - the cluster was unusable for this case: the node's torch 2.13.0 build aborted with a glibc heap corruption ('free(): corrupted unsorted chunks') inside the runner, and both nodes were fully saturated (load 124/128 and 116/128) with other tenants' 128-core jobs, so no slot opened within the case budget",
+  "chunks": "each anchor is executed as 4 sequential chunks of 300 steps with checkpoint/resume; the drag series is accumulated across chunks by the driver (benchmarks/LBM-SUBOFF-BENCH/solver_run.py)",
+  "why_not_cluster": "documented in docs/m30437/REPORT.md section 5 and in the platform findings of the mission report",
+  "cluster_jobs_abandoned": "cj8094 crashed on the node (glibc heap corruption in the node's torch 2.13.0); cj8095-cj8098 were queued with the pre-crash configuration and were killed by m30437 so that they cannot overwrite the artifacts of the configuration actually declared and executed here",
+  "artifacts": {
+   "S0-A1": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json (4 chunks, 1200 steps, 1200 drag samples)",
+   "S0-A3": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json (4 chunks, 1200 steps, 1200 drag samples)",
+   "S0-A5": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json (4 chunks, 1200 steps, 1200 drag samples; the 4th chunk was written by the driver to a mistyped path and merged back by step order - recorded in benchmark_meta.merge_note)",
+   "S0-A1-G0": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json (3 chunks, 1200 steps, 1200 drag samples)"
+  }
+ }
+}

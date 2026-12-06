@@ -1,0 +1,166 @@
+{
+ "schema": "lbm-suboff-bench/verdict/v1",
+ "generated_utc": "2026-12-06T09:17:33.176161+00:00",
+ "case_id": "LBM-SUBOFF-BENCH",
+ "anchor_slug": "LBM-SUBOFF-BENCH",
+ "mission_id": 30437,
+ "overall": "FAIL",
+ "decision_rule": "PASS requires the primary metric M1 to hold at >= 2 of the 3 declared anchors AND the geometry gate G1 to pass. Any anchor that violates M1 is an honest-FAIL row; no anchor may be dropped, re-tuned or re-selected after inspection.",
+ "criteria": {
+  "G1_geometry": {
+   "pass": true,
+   "detail": {
+    "Cb": {
+     "dev_pct": -0.8963424242696555,
+     "band_pct": 3.0,
+     "pass": true
+    },
+    "L_over_D": {
+     "dev_pct": 0.056046086421212456,
+     "band_pct": 1.0,
+     "pass": true
+    },
+    "WSA_m2": {
+     "dev_pct": -0.10745775890558364,
+     "band_pct": 1.0,
+     "pass": true
+    },
+    "displacement_m3": {
+     "dev_pct": -1.1329469107362313,
+     "band_pct": 3.0,
+     "pass": true
+    }
+   }
+  },
+  "G2_reference_spread": {
+   "pass": true,
+   "max_spread_pct": 0.17234247787431728,
+   "threshold_pct": 1.0
+  },
+  "M1_primary_anchor_error": {
+   "rule": "|err_pct| <= 5.0 % at >= 2 of 3 declared anchors",
+   "n_anchors": 3,
+   "n_pass": 0,
+   "n_within_hard_gate_15pct": 0,
+   "pass": false,
+   "per_anchor": [
+    {
+     "run_id": "S0-A1",
+     "anchor": "A1",
+     "CT_sim": 0.08798992992151564,
+     "CT_ref_S0": 0.0031420662705313055,
+     "err_pct": 2700.3842804574915,
+     "err_pct_blockage_corrected": 2084.9814099166656,
+     "pass_5pct": false,
+     "within_15pct_hard_gate": false,
+     "strict_3pct": false
+    },
+    {
+     "run_id": "S0-A3",
+     "anchor": "A3",
+     "CT_sim": 0.08563190567904623,
+     "CT_ref_S0": 0.002991973287928694,
+     "err_pct": 2762.0544850628708,
+     "err_pct_blockage_corrected": 2133.0991813057044,
+     "pass_5pct": false,
+     "within_15pct_hard_gate": false,
+     "strict_3pct": false
+    },
+    {
+     "run_id": "S0-A5",
+     "anchor": "A5",
+     "CT_sim": 0.0657192001533202,
+     "CT_ref_S0": 0.002839277854784622,
+     "err_pct": 2214.6449031951274,
+     "err_pct_blockage_corrected": 1705.9864566921115,
+     "pass_5pct": false,
+     "within_15pct_hard_gate": false,
+     "strict_3pct": false
+    }
+   ]
+  },
+  "M2_monotonicity": {
+   "rule": "C_T_sim non-increasing with Re",
+   "pass": true,
+   "sequence": [
+    0.08798992992151564,
+    0.08563190567904623,
+    0.0657192001533202
+   ]
+  },
+  "M3_friction_share": {
+   "role": "diagnostic",
+   "per_anchor": [
+    {
+     "run_id": "S0-A1",
+     "friction_share_sim": 0.034946762568069875,
+     "friction_share_ref": 0.9299875908941387
+    },
+    {
+     "run_id": "S0-A3",
+     "friction_share_sim": 0.03221933753922651,
+     "friction_share_ref": 0.8701602935203654
+    },
+    {
+     "run_id": "S0-A5",
+     "friction_share_sim": 0.04165503924727755,
+     "friction_share_ref": 0.8738570298960582
+    },
+    {
+     "run_id": "S0-A1-G0",
+     "friction_share_sim": 0.04310724450656538,
+     "friction_share_ref": 0.9299875908941387
+    }
+   ]
+  },
+  "M4_hybrid_transfer": {
+   "role": "diagnostic",
+   "per_anchor": [
+    {
+     "run_id": "S0-A1",
+     "CT_hybrid": 0.08361526008795404,
+     "err_pct": 2561.1552045277253
+    },
+    {
+     "run_id": "S0-A3",
+     "CT_hybrid": 0.08080539679810025,
+     "err_pct": 2600.7392453707644
+    },
+    {
+     "run_id": "S0-A5",
+     "CT_hybrid": 0.05956357161262067,
+     "err_pct": 1997.8422915618087
+    },
+    {
+     "run_id": "S0-A1-G0",
+     "CT_hybrid": 0.06778634716297156,
+     "err_pct": 2057.381204805374
+    }
+   ]
+  }
+ },
+ "honest_flags": {
+  "not_converged_runs": [
+   "S0-A1",
+   "S0-A3",
+   "S0-A5",
+   "S0-A1-G0"
+  ],
+  "non_finite_runs": [],
+  "n_solver_runs": 4,
+  "anchor_grade": "TRANSCRIBED-SECONDARY (grade C) - the experimental table is an in-repo second-hand transcription; agreement may only be claimed against it",
+  "blocking_issue": "M1 primary metric not met (see per-anchor table)"
+ },
+ "explicit_answers": {
+  "is_error_below_3pct": {
+   "per_anchor": {
+    "S0-A1": false,
+    "S0-A3": false,
+    "S0-A5": false,
+    "S0-A1-G0": false
+   },
+   "all_below_3pct": false,
+   "statement": "the strict 3 % band is answered per anchor in criteria.M1_primary_anchor_error"
+  }
+ }
+}
