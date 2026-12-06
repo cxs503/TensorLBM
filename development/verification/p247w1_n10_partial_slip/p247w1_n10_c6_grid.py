@@ -4,7 +4,7 @@
   artifacts/p247w1_n10_c6_grid.json   —— 判据数字（零手抄，报告从这里注入）
   figures/p247w1_n10_*.png            —— 图（b(sigma) 曲线 / 偏置 c(H) / 剖面残差）
 
-用法：  PYTHONPATH=src python scripts/p247w1_n10_c6_grid.py
+用法：  PYTHONPATH=src python development/verification/p247w1_n10_partial_slip/p247w1_n10_c6_grid.py
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ from tensorlbm.boundary.partial_slip_wall import (
     nu_from_tau,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts"
 FIG = ROOT / "figures"
 TAU = 1.1          # nu = 0.2：格点粘度大、收敛快（偏置闭式与 tau 无关，已在 tests 里扫过）

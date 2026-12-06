@@ -1,7 +1,7 @@
 """p247w1-N10 辅助证据：伪滑移闭式（tau/g 扫描）、Couette、剖面残差。
 
 产出 artifacts/p247w1_n10_evidence.json（报告数字全部从这里注入，零手抄）。
-用法：PYTHONPATH=src python scripts/p247w1_n10_evidence.py
+用法：PYTHONPATH=src python development/verification/p247w1_n10_partial_slip/p247w1_n10_evidence.py
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from tensorlbm.boundary.partial_slip_second_order import (
 )
 from tensorlbm.boundary.partial_slip_wall import analytic_plane_profile, invert_slip_length, nu_from_tau
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts"
 G = 1e-5
 

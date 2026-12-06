@@ -3,7 +3,7 @@
 
 Writes ``artifacts/p154w3_n11/figs/*.png`` and ``artifacts/p154w3_n11/summary.json``.
 Nothing here computes physics: every number is read back from the per-case JSON
-files written by ``scripts/p154w3_n11_mass_transfer.py``, so the report can be
+files written by ``development/verification/p154w3_n11_convective_mass_transfer/p154w3_n11_mass_transfer.py``, so the report can be
 assembled without hand-copying a single value.
 """
 
@@ -19,7 +19,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "p154w3_n11"
 FIG = ART / "figs"
 SRC = ROOT / "src"

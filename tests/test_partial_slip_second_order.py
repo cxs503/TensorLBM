@@ -70,7 +70,7 @@ def test_kappa_closed_form_matches_simulation():
 @pytest.mark.parametrize("tau", [0.6, 0.8, 1.1])
 def test_kappa_closed_form_across_tau(tau):
     """tau 扫描：闭式对 0.6 / 0.8 / 1.1 都成立（本测试 tol=1e-11，取 1e-5 相对；
-    tol=1e-12 的 2e-7 级吻合见 runs/p247w1_n10_evidence.py 的 kappa_table）。"""
+    tol=1e-12 的 2e-7 级吻合见 development/verification/p247w1_n10_partial_slip/p247w1_n10_evidence.py 的 kappa_table）。"""
     p = probe_parabola_residual(_run(17, 0.0, correction=False, tau=tau))
     assert p["offset_over_g"] == pytest.approx(spurious_slip_coefficient(tau), rel=1e-5)
 
@@ -286,7 +286,7 @@ def test_C6_grid_artifact():
     """C6：读取 H=32/64/128 大网格产物（runs/p247w1_n10_c6_grid.json）做判据校验。"""
     path = Path(__file__).resolve().parents[1] / "artifacts" / "p247w1_n10_c6_grid.json"
     if not path.exists():
-        pytest.skip("C6 大网格产物缺失（由 runs/p247w1_n10_c6_grid.py 生成）")
+        pytest.skip("C6 大网格产物缺失（由 development/verification/p247w1_n10_partial_slip/p247w1_n10_c6_grid.py 生成）")
     data = json.loads(path.read_text())
     S = data["summary"]
     for row in data["rows"]:

@@ -2,11 +2,11 @@
 
 Zero hand-transcription: every number in the markdown/report comes from
 ``artifacts/p41_n02/summary.json`` and the per-case JSON files written by
-``scripts/p41_n02_cavitation_airfoil.py``.
+``development/verification/p41_n02_cavitation_airfoil/p41_n02_cavitation_airfoil.py``.
 
 Usage
 -----
-    python3 scripts/p41_n02_report.py            # writes docs + /tmp/report.json
+    python3 development/verification/p41_n02_cavitation_airfoil/p41_n02_report.py            # writes docs + /tmp/report.json
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "p41_n02"
 FIG = ROOT / "docs" / "figures"
 DOC = ROOT / "docs" / "P41-N02_cavitation_airfoil_validation.md"
@@ -129,7 +129,7 @@ def main() -> int:
         "伪势界面无法解析且 SCMP 松弛不稳定（库内 `docs/g_ledger_g3_cavitation_coexistence.md` "
         "已记录同类结论），故改用工程上对这两个基准的标准模型族（Merkle/Schnerr–Sauer 型匀质混合物）。\n"
     )
-    L.append("**工具链**：`scripts/p41_n02_cavitation_airfoil.py`（矩阵驱动、进程并行、逐例 JSON 落盘）→ `scripts/p41_n02_report.py`（本报告，零手抄）。pytest 15 例覆盖几何/源项/算子/指标/谱/集成。\n")
+    L.append("**工具链**：`development/verification/p41_n02_cavitation_airfoil/p41_n02_cavitation_airfoil.py`（矩阵驱动、进程并行、逐例 JSON 落盘）→ `development/verification/p41_n02_cavitation_airfoil/p41_n02_report.py`（本报告，零手抄）。pytest 15 例覆盖几何/源项/算子/指标/谱/集成。\n")
 
     L.append("## ③ 计算结果（数字表）\n")
     L.append("### (a)(b) 片状空化：L_cav/c、delta_cav/c vs Brennen / Merkle\n")
@@ -259,8 +259,8 @@ def main() -> int:
     L.append("|---|---|")
     L.append("| 求解器/几何/源项/指标 | `src/tensorlbm/cavitation_airfoil.py` |")
     L.append("| 用例（15） | `tests/test_cavitation_airfoil.py` |")
-    L.append("| 矩阵驱动 | `scripts/p41_n02_cavitation_airfoil.py` |")
-    L.append("| 报告生成（零手抄） | `scripts/p41_n02_report.py` |")
+    L.append("| 矩阵驱动 | `development/verification/p41_n02_cavitation_airfoil/p41_n02_cavitation_airfoil.py` |")
+    L.append("| 报告生成（零手抄） | `development/verification/p41_n02_cavitation_airfoil/p41_n02_report.py` |")
     L.append("| 逐例原始数据 | `artifacts/p41_n02/*.json` |")
     L.append("| 判据汇总（机器可读） | `artifacts/p41_n02/summary.json` |")
     L.append("")

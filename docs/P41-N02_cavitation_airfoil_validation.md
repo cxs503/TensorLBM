@@ -43,7 +43,7 @@ S_alpha = 3 C alpha_l alpha_v / R_b * sqrt(2|p - p_v|/(3 rho_l))
 
 **空泡判据**：本次运行的可复现结果采用**等压（p=p_v）截断**判据——把蒸汽指示场取为`alpha = sigmoid((p_v - p)/(0.05|p_v|))`，即在单相压力场上取 p<p_v 的等压面为片状空泡轮廓；`L_cav`/`delta_cav` 由翼型弦向坐标系上逐站采样得到（`cavity_metrics`）。这一判据是经典的最小压力/等压空泡判据，也是 Brennen 教材里 L/c(σ) 的一阶模型。**与任务书建议的伪势(Shan–Chen)路线偏离**：在 1e3 密度比、Re=1e5、c=50~200 网格下伪势界面无法解析且 SCMP 松弛不稳定（库内 `docs/g_ledger_g3_cavitation_coexistence.md` 已记录同类结论），故改用工程上对这两个基准的标准模型族（Merkle/Schnerr–Sauer 型匀质混合物）。
 
-**工具链**：`scripts/p41_n02_cavitation_airfoil.py`（矩阵驱动、进程并行、逐例 JSON 落盘）→ `scripts/p41_n02_report.py`（本报告，零手抄）。pytest 15 例覆盖几何/源项/算子/指标/谱/集成。
+**工具链**：`development/verification/p41_n02_cavitation_airfoil/p41_n02_cavitation_airfoil.py`（矩阵驱动、进程并行、逐例 JSON 落盘）→ `development/verification/p41_n02_cavitation_airfoil/p41_n02_report.py`（本报告，零手抄）。pytest 15 例覆盖几何/源项/算子/指标/谱/集成。
 
 ## ③ 计算结果（数字表）
 
@@ -132,7 +132,7 @@ S_alpha = 3 C alpha_l alpha_v / R_b * sqrt(2|p - p_v|/(3 rho_l))
 |---|---|
 | 求解器/几何/源项/指标 | `src/tensorlbm/cavitation_airfoil.py` |
 | 用例（15） | `tests/test_cavitation_airfoil.py` |
-| 矩阵驱动 | `scripts/p41_n02_cavitation_airfoil.py` |
-| 报告生成（零手抄） | `scripts/p41_n02_report.py` |
+| 矩阵驱动 | `development/verification/p41_n02_cavitation_airfoil/p41_n02_cavitation_airfoil.py` |
+| 报告生成（零手抄） | `development/verification/p41_n02_cavitation_airfoil/p41_n02_report.py` |
 | 逐例原始数据 | `artifacts/p41_n02/*.json` |
 | 判据汇总（机器可读） | `artifacts/p41_n02/summary.json` |

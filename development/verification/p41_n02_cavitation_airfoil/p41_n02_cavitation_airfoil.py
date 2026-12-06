@@ -11,7 +11,7 @@ oscillation, compares them with the reference tables and writes
 
 Usage
 -----
-    python3 scripts/p41_n02_cavitation_airfoil.py --steps 600 --cpc 50 100
+    python3 development/verification/p41_n02_cavitation_airfoil/p41_n02_cavitation_airfoil.py --steps 600 --cpc 50 100
 
 The driver is deterministic (fixed seed) and every number written to JSON is
 produced by the solver, never transcribed by hand.
@@ -33,7 +33,7 @@ import torch
 
 torch.set_num_threads(1)
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.cavitation_airfoil import (  # noqa: E402

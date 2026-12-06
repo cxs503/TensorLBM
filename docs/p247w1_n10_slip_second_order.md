@@ -1,7 +1,7 @@
 # 组合滑移边界的二阶重构：清偿 σ→0 的 O(1/H) 振幅偏置
 
 节点：`p247w1-N10` · 来源：`m7963-c1` · 模块：`src/tensorlbm/boundary/partial_slip_second_order.py`
-产物：`scripts/p247w1_n10_c6_grid.py`（C6 网格族）、`scripts/p247w1_n10_evidence.py`（κ/Couette/剖面）、
+产物：`development/verification/p247w1_n10_partial_slip/p247w1_n10_c6_grid.py`（C6 网格族）、`development/verification/p247w1_n10_partial_slip/p247w1_n10_evidence.py`（κ/Couette/剖面）、
 `artifacts/p247w1_n10_c6_grid.json`、`artifacts/p247w1_n10_evidence.json`、
 `figures/p247w1_n10_*.png`、`tests/test_partial_slip_second_order.py`（39 例）。
 
@@ -87,8 +87,8 @@ b(σ) = 3 ν σ/(1-σ) + c ,      c = u_wall ν / (g H)
 ## 6. 复现
 
 ```bash
-PYTHONPATH=src python scripts/p247w1_n10_c6_grid.py     # C6 网格族 + 图 → artifacts/, figures/
-PYTHONPATH=src python scripts/p247w1_n10_evidence.py    # κ 扫描 / Couette / 剖面 → artifacts/
+PYTHONPATH=src python development/verification/p247w1_n10_partial_slip/p247w1_n10_c6_grid.py     # C6 网格族 + 图 → artifacts/, figures/
+PYTHONPATH=src python development/verification/p247w1_n10_partial_slip/p247w1_n10_evidence.py    # κ 扫描 / Couette / 剖面 → artifacts/
 PYTHONPATH=src python -m pytest tests/test_partial_slip_second_order.py -q
-python scripts/p247w1_n10_report.py                     # 发论文级报告（数字全从 artifacts 注入）
+python development/verification/p247w1_n10_partial_slip/p247w1_n10_report.py                     # 发论文级报告（数字全从 artifacts 注入）
 ```

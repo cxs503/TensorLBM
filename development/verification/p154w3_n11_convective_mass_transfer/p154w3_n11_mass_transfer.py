@@ -32,11 +32,11 @@ os.environ.setdefault("TORCH_DEVICE_BACKEND_AUTOLOAD", "0")
 
 import torch  # noqa: E402
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 import tensorlbm.convective_mass_transfer as cmt  # noqa: E402
 
-OUT = Path(__file__).resolve().parents[1] / "artifacts" / "p154w3_n11"
+OUT = Path(__file__).resolve().parents[3] / "artifacts" / "p154w3_n11"
 
 # --- case tables (single source of truth for the sweep and for the report) ---
 

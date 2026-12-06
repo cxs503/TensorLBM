@@ -3,7 +3,7 @@
 
 No number in the report is typed by hand: every value is formatted from the
 summary that :mod:`scripts.p154w3_n11_report` assembled from the per-case run
-JSONs.  Run ``scripts/p154w3_n11_report.py`` first.
+JSONs.  Run ``development/verification/p154w3_n11_convective_mass_transfer/p154w3_n11_report.py`` first.
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "p154w3_n11"
 DOC = ROOT / "docs" / "P154W3_N11_CONVECTIVE_MASS_TRANSFER.md"
 
@@ -54,7 +54,7 @@ def main() -> None:
       "the Chilton-Colburn analogy")
     A("")
     A("**Repository:** TensorLBM · **Module:** `src/tensorlbm/convective_mass_transfer.py` · "
-      "**Driver:** `scripts/p154w3_n11_mass_transfer.py` · "
+      "**Driver:** `development/verification/p154w3_n11_convective_mass_transfer/p154w3_n11_mass_transfer.py` · "
       "**Artifacts:** `artifacts/p154w3_n11/` (per-case JSON + `summary.json` + `figs/`)")
     A("")
     A("## 1. Case introduction")
@@ -334,7 +334,7 @@ def main() -> None:
     A("")
     A("* every number above comes from `artifacts/p154w3_n11/*.json`; `summary.json` is the "
       "machine-readable aggregate and this markdown is generated from it "
-      "(`scripts/p154w3_n11_report_md.py`);")
+      "(`development/verification/p154w3_n11_convective_mass_transfer/p154w3_n11_report_md.py`);")
     A("* each case JSON records `steps`, `converged`, the flux-history residual, the collision "
       "actually used (`trt` / `bgk_tau_s_capped`) and the fit window, so every claim can be "
       "re-derived from the artifact;")

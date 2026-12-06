@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [mass-transfer, partial-slip and cavitation driver ledger](migrations/mass-transfer-slip-cavitation-drivers-2026-12-07.json)
+archives three campaign toolchains. The public reports keep their URLs and
+the available cavitation figures retain their original bytes.
+
 The [P233W1-N07 open-water investigation ledger](migrations/p233w1-n07-ibm-openwater-placement-2026-12-07.json)
 archives both campaign drivers, preserves the published report URL and
 records the historical output gap.

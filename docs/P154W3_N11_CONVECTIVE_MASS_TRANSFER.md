@@ -1,6 +1,6 @@
 # P154W3-N11 — LBM convective mass transfer: Leveque, Blasius, Ranz-Marshall and the Chilton-Colburn analogy
 
-**Repository:** TensorLBM · **Module:** `src/tensorlbm/convective_mass_transfer.py` · **Driver:** `scripts/p154w3_n11_mass_transfer.py` · **Artifacts:** `artifacts/p154w3_n11/` (per-case JSON + `summary.json` + `figs/`)
+**Repository:** TensorLBM · **Module:** `src/tensorlbm/convective_mass_transfer.py` · **Driver:** `development/verification/p154w3_n11_convective_mass_transfer/p154w3_n11_mass_transfer.py` · **Artifacts:** `artifacts/p154w3_n11/` (per-case JSON + `summary.json` + `figs/`)
 
 ## 1. Case introduction
 
@@ -131,7 +131,7 @@ Explicit answers: the Leveque wall and the `Sc = 1` Blasius plate are **within 3
 
 ## 6. Audit chain
 
-* every number above comes from `artifacts/p154w3_n11/*.json`; `summary.json` is the machine-readable aggregate and this markdown is generated from it (`scripts/p154w3_n11_report_md.py`);
+* every number above comes from `artifacts/p154w3_n11/*.json`; `summary.json` is the machine-readable aggregate and this markdown is generated from it (`development/verification/p154w3_n11_convective_mass_transfer/p154w3_n11_report_md.py`);
 * each case JSON records `steps`, `converged`, the flux-history residual, the collision actually used (`trt` / `bgk_tau_s_capped`) and the fit window, so every claim can be re-derived from the artifact;
 * acceptance tests: `tests/test_convective_mass_transfer.py` (closed forms, exponent recovery, cylinder mass budget).
 

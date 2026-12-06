@@ -1,6 +1,6 @@
 """p247w1-N10 论文级报告生成器：所有数字从 artifacts/*.json 注入（零手抄），图内嵌 base64。
 
-用法：PYTHONPATH=src python scripts/p247w1_n10_report.py
+用法：PYTHONPATH=src python development/verification/p247w1_n10_partial_slip/p247w1_n10_report.py
 环境：TENSOR_API_BASE / TENSOR_AGENT_USER / TENSOR_AGENT_PASS
 """
 
@@ -12,7 +12,7 @@ import os
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts"
 FIG = ROOT / "figures"
 API = os.environ.get("TENSOR_API_BASE", "http://127.0.0.1:8010/api/v1")
@@ -166,8 +166,8 @@ O(1/H) 的振幅偏置 c ≈ −0.139/H，使小滑移区反演系统偏负、b�
 6. **反演与判据**：剖面最小二乘 u = A + B(x−x_c)²，b = (A+B L²)ν/(gL)；理论律
    b = 3νσ/(1−σ)（= (ν/c_s²)σ/(1−σ)，c_s²=1/3）。
 7. **工具链**：numpy（列求解器，纯 numpy 内核）、pytest（tests/test_partial_slip_second_order.py，
-   39 例：Poiseuille/Couette/斜向力/收敛性/负控/结构性质）、matplotlib（图）、`scripts/p247w1_n10_c6_grid.py`
-   与 `scripts/p247w1_n10_evidence.py`（本报告所有数字的产地）。
+   39 例：Poiseuille/Couette/斜向力/收敛性/负控/结构性质）、matplotlib（图）、`development/verification/p247w1_n10_partial_slip/p247w1_n10_c6_grid.py`
+   与 `development/verification/p247w1_n10_partial_slip/p247w1_n10_evidence.py`（本报告所有数字的产地）。
 
 ## ③ 计算结果
 
@@ -214,7 +214,7 @@ b=(δν)/(gH) 放大成 O(H) 的 b 误差，故 c·H 随 H 缓涨；仍比 C1 �
 ## ④ 结果图
 
 {fig_block}
-（三张图均由 `scripts/p247w1_n10_c6_grid.py` 用 artifacts 里的同一批数字绘制，见 figures/。）
+（三张图均由 `development/verification/p247w1_n10_partial_slip/p247w1_n10_c6_grid.py` 用 artifacts 里的同一批数字绘制，见 figures/。）
 
 ## ⑤ 注意点与局限
 
