@@ -1,0 +1,198 @@
+{
+  "case": {
+    "slug": "CASE-LBM-KOVASZNAY-EXACT",
+    "title": "算例池·二维定常 Kovasznay 精确解流场",
+    "reference": "Kovasznay 1948, Proc. Camb. Phil. Soc. 44:58, DOI 10.1017/S0305004100023999",
+    "tolerance_pct": 3.0,
+    "metric": "velocity-field L2 relative error vs exact solution, Re=40, N>=128"
+  },
+  "gate": {
+    "anchor": {
+      "slug": "CASE-LBM-KOVASZNAY-EXACT",
+      "title": "算例池·二维定常 Kovasznay 精确解流场",
+      "reference": "Kovasznay 1948, Proc. Camb. Phil. Soc. 44:58, DOI 10.1017/S0305004100023999",
+      "tolerance_pct": 3.0,
+      "metric": "velocity-field L2 relative error vs exact solution, Re=40, N>=128"
+    },
+    "config": {
+      "ny": 128,
+      "nx": 384,
+      "xmax": 3.0,
+      "re": 40.0,
+      "u0": 0.03,
+      "tau": 0.788,
+      "ma_max": 0.10392304845413264,
+      "steps": 12000,
+      "steady": true,
+      "lattice": "D2Q9",
+      "collision": "BGK",
+      "inlet": "Zou-He analytic velocity inlet (library zou_he_inlet_velocity)",
+      "outlet": "zero-gradient Neumann (library zero_gradient_outlet_2d)"
+    },
+    "u_l2_rel_pct": 0.1590481472334743,
+    "v_l2_rel_pct": 2.5549400463277556,
+    "velocity_l2_rel_pct": 2.5549400463277556,
+    "margin_pct_points": 0.4450599536722444,
+    "verdict": "PASS",
+    "extrap": "none"
+  },
+  "grid_refinement_at_xmax3": [
+    {
+      "ny": 32,
+      "nx": 96,
+      "tau": 0.5720000000000001,
+      "u_full_pct": 0.18036548881518707,
+      "v_full_pct": 3.0199576564132355,
+      "u_interior_pct": 0.1102344686479687,
+      "v_interior_pct": 0.17637171466354928
+    },
+    {
+      "ny": 64,
+      "nx": 192,
+      "tau": 0.644,
+      "u_full_pct": 0.16542838441435087,
+      "v_full_pct": 2.7108817757075987,
+      "u_interior_pct": 0.10233090576413754,
+      "v_interior_pct": 0.11247126479762568
+    },
+    {
+      "ny": 128,
+      "nx": 384,
+      "tau": 0.788,
+      "u_full_pct": 0.1590481472334743,
+      "v_full_pct": 2.5549400463277556,
+      "u_interior_pct": 0.10127719319277165,
+      "v_interior_pct": 0.12239691472412084
+    }
+  ],
+  "order_of_accuracy": {
+    "u": {
+      "p_full_32_64": 0.12471652409925316,
+      "p_full_64_128": 0.05674322932566471,
+      "p_interior_32_64": 0.10733347272465454,
+      "p_interior_64_128": 0.01493260318027539,
+      "interior_grid_independent": true
+    },
+    "v": {
+      "p_full_32_64": 0.15576612414212582,
+      "p_full_64_128": 0.0854727595702512,
+      "p_interior_32_64": 0.6490627540932623,
+      "p_interior_64_128": -0.122010736872417,
+      "interior_grid_independent": false
+    }
+  },
+  "xmax_scaling": {
+    "32": {
+      "xmax": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "u_full_pct": [
+        1.63614505424097,
+        0.4586554047537477,
+        0.18036548881518707,
+        0.13180878437459922
+      ],
+      "v_full_pct": [
+        22.29860656672043,
+        7.953307509360539,
+        3.0199576564132355,
+        1.166032679820039
+      ],
+      "u_interior_pct": [
+        0.09351597855224836,
+        0.07899136111652598,
+        0.1102344686479687,
+        0.12132135397890191
+      ],
+      "v_interior_pct": [
+        1.345368672922292,
+        0.18202864354396942,
+        0.17637171466354928,
+        0.17952279261548534
+      ],
+      "n_interior_cols": [
+        15,
+        31,
+        63,
+        95
+      ],
+      "slope_v_full": -2.0750394575394493,
+      "slope_u_full": -1.8743648837755365,
+      "outlet_share_v_pct": [
+        99.63597838525249,
+        99.94761777802395,
+        99.65892006866888,
+        97.62962124449933
+      ]
+    },
+    "64": {
+      "xmax": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "u_full_pct": [
+        1.3998634859109322,
+        0.4027850987351046,
+        0.16542838441435087,
+        0.12513937352004417
+      ],
+      "v_full_pct": [
+        20.090811020741466,
+        7.155716512644869,
+        2.7108817757075987,
+        1.0398199104266803
+      ],
+      "u_interior_pct": [
+        0.08009330466414791,
+        0.07530903578717031,
+        0.10233090576413754,
+        0.11361189483951217
+      ],
+      "v_interior_pct": [
+        1.1791104854107681,
+        0.12156709077303926,
+        0.11247126479762568,
+        0.11249883076230124
+      ],
+      "n_interior_cols": [
+        31,
+        63,
+        127,
+        191
+      ],
+      "slope_v_full": -2.0815677997754096,
+      "slope_u_full": -1.8005139299699953,
+      "outlet_share_v_pct": [
+        99.6555596152816,
+        99.97113804177567,
+        99.82786784650219,
+        98.82947751846721
+      ]
+    }
+  },
+  "mach_refinement_ny64": {
+    "u": {
+      "interior_pct_u0_0.03": 0.10233090576413754,
+      "interior_pct_u0_0.015": 0.028287600948108876,
+      "ratio_halving": 3.617518005569105,
+      "ma2_prediction": 4.0
+    },
+    "v": {
+      "interior_pct_u0_0.03": 0.11247126479762568,
+      "interior_pct_u0_0.015": 0.024529261979874057,
+      "ratio_halving": 4.585187474857862,
+      "ma2_prediction": 4.0
+    },
+    "stability_wall": {
+      "u0_0.0075_ny64": "diverged to NaN (tau = 0.536)",
+      "u0_0.0075_ny32": "diverged to NaN (tau = 0.518)",
+      "last_stable_tau": 0.572,
+      "note": "BGK + Zou-He inlet + zero-gradient outlet is unstable below tau ~ 0.57"
+    }
+  }
+}

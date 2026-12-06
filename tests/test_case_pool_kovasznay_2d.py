@@ -13,7 +13,7 @@ ny=128 anchor run lives in the committed artifact, not in CI):
    the interior (outlet-free) error far below the full-field error, which is the
    quantitative claim this case entry makes.
 4. ``test_committed_artifact_acceptance`` -- the committed
-   ``artifacts/kovasznay_2d/results.json`` must carry a PASS verdict on the
+   fresh replay bundle under the case evidence directory must carry a PASS verdict on the
    anchor criterion at N >= 128 together with its own provenance.
 
 Run: PYTHONPATH=src python -m pytest -q tests/test_case_pool_kovasznay_2d.py
@@ -21,6 +21,7 @@ Run: PYTHONPATH=src python -m pytest -q tests/test_case_pool_kovasznay_2d.py
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -35,7 +36,7 @@ for p in (REPO / "src", CASE):
 
 import analytic as A  # noqa: E402
 
-ARTIFACT = REPO / "artifacts" / "kovasznay_2d" / "results.json"
+ARTIFACT = CASE / "evidence/2026-12-06-4f8714d2/results.json"
 
 
 def test_lambda_root_and_paper_correction() -> None:
@@ -91,6 +92,11 @@ def test_shorter_domain_is_worse() -> None:
 def test_committed_artifact_acceptance() -> None:
     """The committed evidence must pass the anchor criterion, with provenance."""
     assert ARTIFACT.exists(), f"missing case-pool evidence: {ARTIFACT}"
+    checksums = json.loads((ARTIFACT.parent / "sha256.json").read_text(encoding="utf-8"))
+    assert ARTIFACT.name in checksums
+    for name, digest in checksums.items():
+        payload = (ARTIFACT.parent / name).read_bytes()
+        assert hashlib.sha256(payload).hexdigest() == digest, name
     d = json.loads(ARTIFACT.read_text(encoding="utf-8"))
     gate = d["gate"]
     assert gate["anchor"]["tolerance_pct"] == 3.0
