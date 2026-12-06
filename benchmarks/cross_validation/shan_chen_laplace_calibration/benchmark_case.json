@@ -29,7 +29,13 @@
     "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/artifacts/field_snapshot_R20.json",
     "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/artifacts/figures/PROVENANCE.json",
     "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/predeclared.json",
-    "docs/architecture/migrations/shan-chen-laplace-evidence-index-2026-11-28.json"
+    "docs/architecture/migrations/shan-chen-laplace-evidence-index-2026-11-28.json",
+    "benchmarks/cross_validation/shan_chen_laplace_calibration/evidence/m20921-figure-rerender-2026-12-07.json",
+    "benchmarks/cross_validation/shan_chen_laplace_calibration/evidence/m20921-r20-replayed-field-2026-12-07.json",
+    "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/artifacts/figures/fig1_droplet_field.png",
+    "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/artifacts/figures/fig2_laplace_fit.png",
+    "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/artifacts/figures/fig3_sigma_vs_R.png",
+    "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/artifacts/figures/fig4_sensitivity.png"
   ],
   "references": [
     "Historical Young–Laplace calibration and locked reference described by the archived m20921 report. Earlier OSS comparison report is a separate report-only record."

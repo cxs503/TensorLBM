@@ -21,3 +21,8 @@ Its outputs go to the ignored `artifacts/xval_shan_chen_laplace/` directory.
 The m18324 reports retain their original bytes. Use the command above to
 resolve their historical driver and port references. The m20921 driver and
 its recorded results use their existing paths.
+
+The four report URLs now serve regenerated figures. Three plots use the
+historical table data. The field image uses a separate 5,000-step CPU
+replay, with the historical and replayed field summaries both preserved.
+See the [render receipt](evidence/m20921-figure-rerender-2026-12-07.json).
