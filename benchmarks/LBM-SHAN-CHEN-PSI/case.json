@@ -1,0 +1,50 @@
+{
+  "code": "LBM-SHAN-CHEN-PSI",
+  "anchor": "BENCH-LBM-SHAN-CHEN-PSI",
+  "title": "Shan-Chen 多相伪势场精度验证",
+  "physics": "D2Q9 BGK 单组分 Shan-Chen (SCMP) 静态液滴：验证指数伪势场 psi(rho)=1-exp(-rho) 的分布（中心/远场共存值）与共存密度比，对标已验证参考 (laplace_droplet)。",
+  "domain": "multiphase/lattice-boltzmann/pseudopotential",
+  "model": {
+    "lattice": "D2Q9",
+    "collision": "BGK (tau=1.0)",
+    "pseudopotential": "psi_exp: psi(rho) = 1 - exp(-rho) (Shan-Chen 1994 / Palabos 约定)",
+    "force": "tensorlbm.multiphase.sc_single_component_force (standard scheme, 库 backward-gather 约定)",
+    "streaming": "tensorlbm.solver.stream (periodic)",
+    "extraction": "静态液滴平衡后提取密度场 rho 与伪势场 psi=psi_exp(rho)；中心/远场箱平均得共存密度与 psi 值"
+  },
+  "params": {
+    "G": [1.2, 1.4],
+    "G_corrected": "G_eff=-5.0 (library G=+5.0)。设计值 G=1.2/1.4 低于 SCMP 临界耦合 G_c=+4.0（库约定，经典 -4.0），无 spinodal、无法形成静态液滴（负控实测：初始密度对比 ~500 步内溶解为均匀相）；见 verdict.notes 原值→核对值。",
+    "model": "Shan-Chen (SCMP single-component)",
+    "radius": [15, 20, 25],
+    "lattice": "D2Q9",
+    "collision": "BGK",
+    "tau": 1.0,
+    "L": "4*R (periodic)",
+    "interface_width": 4.0
+  },
+  "ref": [
+    {
+      "unit": "LBM_units",
+      "value": 0.0,
+      "source": "m18359 audit (Palabos psi_exp)",
+      "locator": "Hand-typed reference profiles",
+      "quantity": "psi_profile",
+      "corrected": "占位符非真实参考（m18359 审计 D1：Palabos 侧从未执行，数值为手打近似）。核对值为解析 psi_exp 剖面 psi(rho)=1-exp(-rho)，共存值 psi_l=1-exp(-1.957)=0.8587、psi_g=1-exp(-0.1596)=0.1475；出处 benchmarks/verified/laplace_droplet/run.py (RHO_L=1.957, RHO_V=0.1596)。"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 12.25,
+      "source": "m18359 audit",
+      "locator": "Measured at G=1.2",
+      "quantity": "density_ratio",
+      "corrected": "核对值 12.26 = 1.957/0.1596（laplace_droplet 已验证共存）。'G=1.2' 归属错误：m18359 审计的 Palabos G=1.2 属两组分 MCMP 模型（手打值 ratio=9.1，从未运行），与单组分 SCMP psi_exp 非同模型。"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "psi_profile"
+  },
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-SHAN-CHEN-PSI/run.py --G 5.0 --R 15,20,25 --device cpu",
+  "compute_estimate": "~8 min CPU"
+}
