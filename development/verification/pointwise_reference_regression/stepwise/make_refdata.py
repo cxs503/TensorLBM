@@ -81,7 +81,7 @@ def write(arrays: dict[str, np.ndarray], cases: list[dict]) -> dict:
         "anchor": "XVAL-LBM-POINTWISE-REFERENCE-REGRESSION",
         "round": 2,
         "created_utc": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "generator": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/make_refdata.py",
+        "generator": "development/verification/pointwise_reference_regression/stepwise/make_refdata.py",
         "oracle": "lbmpy collision symbols evaluated pointwise + np.roll definition streaming",
         "provenance": S.provenance(),
         "npz_sha256": S.sha256_file(NPZ),

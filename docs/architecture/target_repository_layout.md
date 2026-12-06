@@ -135,7 +135,9 @@ The [legacy XVAL evidence index ledger](migrations/legacy-xval-evidence-index-20
 
 The [single-component Poiseuille placement ledger](migrations/poiseuille-force-anchor-placement-2026-12-02.json) moves the archived driver and results beside their case, keeps both published URLs, and records exact offline output parity.
 
-The [D3Q27 round-4 ledger](migrations/pointwise-d3q27-preregistration-2026-12-05.json) moves the complete preregistered harness into development and preserves the published report URL. The shared reference module and the earlier pointwise rounds still depend on `xval/`. The frozen D3Q27 reference bundle is missing from Git.
+The [D2Q9 stepwise migration ledger](migrations/pointwise-d2q9-stepwise-placement-2026-12-06.json) places all eleven round-2 files under development, including the original frozen NPZ, manifest and measured records. The published report URL and the existing case ID remain valid.
+
+The [D3Q27 round-4 ledger](migrations/pointwise-d3q27-preregistration-2026-12-05.json) moves the complete preregistered harness into development and preserves the published report URL. The shared reference module and the other pointwise rounds still depend on `xval/`. The frozen D3Q27 reference bundle is missing from Git.
 
 The [EOS and FSI report ledger](migrations/eos-fsi-xval-reports-2026-11-23.json)
 places the archived Maxwell stability and vivsim fixed-point evidence in their

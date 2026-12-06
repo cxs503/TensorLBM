@@ -15,7 +15,7 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]
+REPO = HERE.parents[3]
 DOC = REPO / "docs" / "REPORT_XVAL_LBM_POINTWISE_ROUND2_STEPWISE_REFDATA.md"
 MISSION = 20532
 
@@ -146,9 +146,9 @@ lbmpy {prov.get('lbmpy_version')}）；复算复现 eps = 0.0（逐位相同）�
 ## 复现
 
 ```bash
-python xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/run_xval.py     # 需 lbmpy
-python xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/make_refdata.py  # 冻结参考
-python xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/make_figures.py
+python development/verification/pointwise_reference_regression/stepwise/run_xval.py     # 需 lbmpy
+python development/verification/pointwise_reference_regression/stepwise/make_refdata.py  # 冻结参考
+python development/verification/pointwise_reference_regression/stepwise/make_figures.py
 python -m pytest tests/test_xval_pointwise_stepwise_refdata.py -q             # 无 lbmpy 也跑
 ```
 """

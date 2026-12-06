@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "base_main": "06a5fabbef496e37eedc96a5bf6602a893ef3c48",
+  "base_main_tree": "29cea90f96949e76f8258fe50660ac35cc98b9dd",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "retired_subdirectory": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise",
+  "tracked_xval_paths": {
+    "original": 272,
+    "candidate": 261
+  },
+  "case_id": "xval:pointwise_reference_regression",
+  "compatibility": {
+    "published_report": "docs/REPORT_XVAL_LBM_POINTWISE_ROUND2_STEPWISE_REFDATA.md",
+    "frozen_reference_test": "tests/test_xval_pointwise_stepwise_refdata.py",
+    "shared_reference_helper": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/lbmpy_pointwise_ref.py",
+    "original_generator_provenance": "https://github.com/cxs503/TensorLBM/tree/06a5fabbef496e37eedc96a5bf6602a893ef3c48/xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise",
+    "dependencies": [
+      "NumPy",
+      "PyTorch",
+      "SymPy",
+      "lbmpy (live oracle only)",
+      "Matplotlib (figures)"
+    ],
+    "frozen_payloads": "Keep recorded NPZ, manifest, preregistration, JSON summary and CSV byte-identical. Original generator path in the manifest is provenance.",
+    "historical_publisher": "The publisher's destination report URL is unchanged. Its remote publication and the full live oracle were not invoked."
+  },
+  "scientific_acceptance": "not_evaluated",
+  "entries": [
+    {
+      "old_path": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/make_figures.py",
+      "new_path": "development/verification/pointwise_reference_regression/stepwise/make_figures.py",
+      "git_mode": "100644",
+      "original_git_blob": "9e6ed8cd05ec247d9705afeaf49713c65b566ade",
+      "original_size_bytes": 4047,
+      "original_sha256": "86206e8b8c0d4d9341a0cb22e4af81a34ddd8aa00ef59c343af39a6c48c62664",
+      "sha256": "86206e8b8c0d4d9341a0cb22e4af81a34ddd8aa00ef59c343af39a6c48c62664",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/make_refdata.py",
+      "new_path": "development/verification/pointwise_reference_regression/stepwise/make_refdata.py",
+      "git_mode": "100644",
+      "original_git_blob": "f7f62066cb5e0acdc92dc5aa4db4b22fb1c214c9",
+      "original_size_bytes": 5029,
+      "original_sha256": "3b85ed78eb877bab0e99307870577adf0d9004d1085b81e3ecd07184ac7d6cc7",
+      "sha256": "5fa6a5a2050de459be150ef50cc1633f40bffb2d8c1d2b479cb39876a0c074f7",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/predeclared.json",
+      "new_path": "development/verification/pointwise_reference_regression/stepwise/predeclared.json",
+      "git_mode": "100644",
+      "original_git_blob": "6ab921888dbd0b9a24218a634f975b069014b58c",
+      "original_size_bytes": 3853,
+      "original_sha256": "fde05de06e6df4ef0d5cb44f1dcecbc167e784e6777dd238900f15ef1363bd91",
+      "sha256": "fde05de06e6df4ef0d5cb44f1dcecbc167e784e6777dd238900f15ef1363bd91",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/publish_report.py",
+      "new_path": "development/verification/pointwise_reference_regression/stepwise/publish_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "cbea236e65973f27d3913c00732019182211a750",
+      "original_size_bytes": 12696,
+      "original_sha256": "177fcdc75c5c92662e2b4f89036c4763eaddab598099525fcd5f5d99311a2e57",
+      "sha256": "064f6d713071f98843fb43f98da580c2b6c95d193c0bc6aeda9c02b83883e6e3",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/refcore.py",
+      "new_path": "development/verification/pointwise_reference_regression/stepwise/refcore.py",
+      "git_mode": "100644",
+      "original_git_blob": "a482564eb37e9b98c8a7d281cc5fdc5e112f82b0",
+      "original_size_bytes": 4922,
+      "original_sha256": "29f0598f90e9252552b56624c740f5898f9be73d3de5175178cf2d318e6dba21",
+      "sha256": "2c10953d99818e2886d39f02222f26e093ed2dac21c33ce2628ec8deb4de8bc8",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/refdata/pointwise_stepwise_d2q9_v1.manifest.json",
+      "new_path": "development/verification/pointwise_reference_regression/stepwise/refdata/pointwise_stepwise_d2q9_v1.manifest.json",
+      "git_mode": "100644",
+      "original_git_blob": "711ad1661a9425240768f79c6c019b6a84b70cb4",
+      "original_size_bytes": 5954,
+      "original_sha256": "c854f942649391426e29cb9df1aa3ce9cb3d5516dd177bc5ba8f6147aa9107c8",
+      "sha256": "c854f942649391426e29cb9df1aa3ce9cb3d5516dd177bc5ba8f6147aa9107c8",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/refdata/pointwise_stepwise_d2q9_v1.npz",
+      "new_path": "development/verification/pointwise_reference_regression/stepwise/refdata/pointwise_stepwise_d2q9_v1.npz",
+      "git_mode": "100644",
+      "original_git_blob": "d987fbc9ed10bae9c27632a555ae325f23f98ea7",
+      "original_size_bytes": 253777,
+      "original_sha256": "2f6349a06f4746d13c344f7b9ad7a5f8e976b0c19c2adf2569466f6f9242a5f1",
+      "sha256": "2f6349a06f4746d13c344f7b9ad7a5f8e976b0c19c2adf2569466f6f9242a5f1",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/run_xval.py",
+      "new_path": "development/verification/pointwise_reference_regression/stepwise/run_xval.py",
+      "git_mode": "100644",
+      "original_git_blob": "a7341ecaa50bab71e119b8b571709f4f38e17770",
+      "original_size_bytes": 12302,
+      "original_sha256": "fd3b3fdcc63f99192596ebb409c9c1eb8356a3da268870c9ec8c4232e80edb0f",
+      "sha256": "04416bef5365e3305c717115b07d7bc8f1fe3f1a71be8ac8e05290a870ba7c84",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/stepwise_ref.py",
+      "new_path": "development/verification/pointwise_reference_regression/stepwise/stepwise_ref.py",
+      "git_mode": "100644",
+      "original_git_blob": "bdfa7da92d85c6e1ba273e238ae8eb7149f9181e",
+      "original_size_bytes": 5373,
+      "original_sha256": "86c95e047f7b29d198393dc9e0c9f219de5845338003cb9c3544ee878815b006",
+      "sha256": "48a425d2ccb9ba3ba10adec5bc26da4b907425da9e4ac56c2548bbe08d8ee1ff",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/summary.json",
+      "new_path": "development/verification/pointwise_reference_regression/stepwise/summary.json",
+      "git_mode": "100644",
+      "original_git_blob": "d7612b89bc184b70f209820313e2d5eac04f2d33",
+      "original_size_bytes": 21745,
+      "original_sha256": "48b70cebab63f1b510a0a13d150537fe94da172af0362e9ff1ef07d8cde8b6ec",
+      "sha256": "48b70cebab63f1b510a0a13d150537fe94da172af0362e9ff1ef07d8cde8b6ec",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/table.csv",
+      "new_path": "development/verification/pointwise_reference_regression/stepwise/table.csv",
+      "git_mode": "100644",
+      "original_git_blob": "e68beaf7aa70eb8cadebd0c2de5312551568c3b4",
+      "original_size_bytes": 1257,
+      "original_sha256": "518a831d16bd799156135ccbf8c1f2246e2a05ac3cb32eb46f4199391ea9bada",
+      "sha256": "518a831d16bd799156135ccbf8c1f2246e2a05ac3cb32eb46f4199391ea9bada",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/REPORT_XVAL_LBM_POINTWISE_ROUND2_STEPWISE_REFDATA.md",
+      "new_path": "docs/REPORT_XVAL_LBM_POINTWISE_ROUND2_STEPWISE_REFDATA.md",
+      "git_mode": "100644",
+      "original_git_blob": "1defc9caa8008c838eec11c528cca32a6f895325",
+      "original_size_bytes": 7464,
+      "original_sha256": "362d79a0a332fe0406a63f8b946a1c6cacea39af11ab7237310d5d2f37711030",
+      "sha256": "69544f5d12bf3ce80633c8648300f751a18e28793f6c5af2b70fa84272a0a13c",
+      "byte_identical": false
+    }
+  ]
+}

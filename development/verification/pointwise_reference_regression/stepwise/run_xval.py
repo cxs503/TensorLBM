@@ -8,7 +8,7 @@ X   cross-implementation audit: every in-repo streaming kernel of the repo
     checked pointwise against the definition (each in its native layout).
 P   physics arm: shear-wave amplitude decay vs ``exp(-nu k^2 t)``.
 
-Outputs (``xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/stepwise/``):
+Outputs (``development/verification/pointwise_reference_regression/stepwise/``):
     summary.json, table.csv, runs/raw.npz
 Run ``make_figures.py`` afterwards for the figures used by the report.
 """
