@@ -1,0 +1,72 @@
+{
+  "mission_id": "30458",
+  "round": 2,
+  "verdict": "FAIL",
+  "benchmark": "LBM-MCMP-POISEUILLE",
+  "anchor": "BENCH-LBM-MCMP-POISEUILLE",
+  "ref": {
+    "interface_position": {
+      "value": 0.5,
+      "unit": "H",
+      "source": "Huang, Krafcyk, Luo (2011)",
+      "locator": "Eq. 15-18",
+      "note": "interface stays at its initial fraction of H (0.5 or 0.25 per cell); verified against the closed-form two-layer Poiseuille solution in benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
+    },
+    "flow_rate": {
+      "value": 0.0,
+      "unit": "LBM_units",
+      "source": "Huang, Krafcyk, Luo (2011)",
+      "locator": "Analytic derivation",
+      "note": "interface advection rate (drift of the interface position) must be 0 in steady stratified Poiseuille flow"
+    },
+    "spurious_current": {
+      "value": 0.005,
+      "unit": "U_max",
+      "source": "Huang, Krafcyk, Luo (2011)",
+      "locator": "Stability analysis",
+      "note": "spurious transverse current S/u_max,mix = max|u_y,mix|/max|u_x,mix| must be < 0.005 (spec doc sec.4 criterion 3); known MCMP issue, not used for acceptance per docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md"
+    }
+  },
+  "got": {
+    "max_interface_position_error": 0.9730596129271603,
+    "max_flow_rate_drift": 0.47102825838785667,
+    "max_spurious_ratio": 2.160060781652992,
+    "max_Q_error": 0.19471920196339243,
+    "all_finite": true,
+    "all_stratified": false,
+    "n_cells": 18,
+    "n_interrupted": 0,
+    "cells_passing_ifc_gate": 1,
+    "cells_passing_detail": "M3_H96_f0.5 (4.96%) is the only cell within the 5% gate; M1_H96_f0.5 (6.49%) and M5_H96_f0.5 (6.51%) are close but outside"
+  },
+  "rel_error": {
+    "interface_position": 0.9730596129271603,
+    "flow_rate": 0.47102825838785667,
+    "spurious_current": 2.160060781652992
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "interface_position",
+    "gate": "max |interface_position_error| <= 0.05 over all cells"
+  },
+  "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-MCMP-POISEUILLE/run.py --model mcmp --M 1,3,5 --H 32,64,96 --f 0.5,0.25 --out runs/mcmp_poiseuille_sweep.json",
+  "artifacts": [
+    "benchmarks/LBM-MCMP-POISEUILLE/case.json",
+    "benchmarks/LBM-MCMP-POISEUILLE/run.py",
+    "benchmarks/LBM-MCMP-POISEUILLE/make_verdict.py",
+    "benchmarks/LBM-MCMP-POISEUILLE/verdict.json",
+    "runs/mcmp_poiseuille_sweep.json",
+    "runs/cells/",
+    "tests/test_mcmp_poiseuille_interface.py"
+  ],
+  "fail_stage": "interface_position",
+  "failure_reason": "Interface collapse persists for 17/18 cells even with the reduced SC coupling G_12=-1.5 (down from -2.5). The collapse is a transient oscillation driven by the MCMP spurious transverse current (S/u_max ~ 0.1-2.2, threshold 0.005) and the wall-interface interaction. The recovery time scales with H and f: at H=32 f=0.5 the interface recovers within 30000 steps (error 3.05% with G_12=-2.5), but at H>=64 or f=0.25 the recovery time exceeds the 30000-step window. Tested fixes (all insufficient): (1) G_12=-1.5 (reduces spurious current but f=0.25 cells still collapse); (2) sc_form=edm (well-balanced force, no improvement); (3) interface_width=5 (wider interface, no improvement); (4) wall_mode=mirror (neutral wetting, helps f=0.25 at H=32 but not f=0.5). This is a fundamental limitation of the MCMP model: the spurious current is proportional to the shear at the interface (scales as H^2) and cannot be eliminated without changing the model (e.g., free-energy model, higher-order force discretisation, or a different interface-capturing scheme).",
+  "next_steps": [
+    "Implement a free-energy (Swift et al. 1995/1996) two-component model with a curl-free pressure-tensor force, which is known to have O(h^2) smaller spurious currents than MCMP",
+    "Or: use a higher-order (D2Q9 -> D2Q17/D2Q25) lattice with a well-balanced force discretisation",
+    "Or: increase the simulation time to >100000 steps for H>=64 cells (the interface does recover, but slowly)",
+    "Or: restrict the benchmark to H<=32 and f=0.5 (the regime where the MCMP model works within 30000 steps)"
+  ],
+  "notes": "REFERENCE VERIFICATION (step 0): the design references (interface_position=0.5, flow_rate=0.0, spurious_current=0.005) are consistent with Huang, Krafcyk, Luo (2011) Eq. 15-18 and the repo's own spec doc (docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md). No reference correction needed. Wall convention: half-way (H=ny-2), verified by the repo's wall-calibration control experiment. u_eq=viscous, force_scheme=guo (same as the verified 2LAYER benchmark). The sweep used 30000 steps per cell (18 cells total, ~52 min CPU on cluster node n315). The interface collapse for H>=64 and f=0.25 is a real MCMP limitation (spurious current + wall-interface interaction), not a transient that recovers within the benchmark window. The spurious current ratio is high (0.1-2.2, threshold 0.005), consistent with the known MCMP issue documented in docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md.",
+  "friction": "The cluster queue sharding approach was slow (shards not running in parallel); ran sequentially with 8 cores per cell. Total wall time ~52 min for 18 cells x 30000 steps."
+}
