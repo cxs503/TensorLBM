@@ -6,6 +6,9 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P218-N06 rarefied slip-flow ledger](migrations/p218-n06-rarefied-slip-toolchain-2026-12-08.json)
+archives both report tools, preserves the published report URL and records the original evidence gaps.
+
 The [sphere Re=1000 evidence ledger](migrations/m30608-concurrent-sphere-intake-2026-12-08.json) preserves the concurrent campaign, links its R3 failure and the two regenerated plots, and records the missing R4 run.
 
 The [FCM particle suspension ledger](migrations/fcm-particle-suspension-toolchain-2026-12-07.json)

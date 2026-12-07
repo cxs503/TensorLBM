@@ -162,8 +162,10 @@ Knudsen 极小的约定依赖性：本表用 $Kn=\lambda/H$（黏性基准平均
 
 ## 审计链
 
+下列路径来自原始报告。当前 Git 树未找到原始逐判据 JSON 和五张图，已在[案例登记](../benchmarks/cross_validation/rarefied_slip_ladder_history/benchmark_case.json)标明。
+
 - 求解器：`src/tensorlbm/rarefied/{knudsen,bgk_slab,dsmc_slab,ladder}.py`
 - 阶梯 JSON（逐判据增量落盘）：`runs/P218-N06_ladder/ladder.json`（入库副本 `artifacts/P218-N06/ladder.json`）
-- 图：`runs/P218-N06_ladder/figures/fig1..fig5*.png`（入库副本 `artifacts/P218-N06/figures/`，由 `scripts/rarefied_ladder_figures.py` 生成）
+- 图：`runs/P218-N06_ladder/figures/fig1..fig5*.png`（入库副本 `artifacts/P218-N06/figures/`，由 [`rarefied_ladder_figures.py`](../development/verification/p218_n06_rarefied_slip/rarefied_ladder_figures.py) 生成）
 - 测试：`tests/test_rarefied_ladder.py`
-- 报告生成器：`scripts/rarefied_ladder_report.py`（数字全部由 JSON 注入，零手抄）
+- 报告生成器：[`rarefied_ladder_report.py`](../development/verification/p218_n06_rarefied_slip/rarefied_ladder_report.py)（数字全部由 JSON 注入，零手抄）

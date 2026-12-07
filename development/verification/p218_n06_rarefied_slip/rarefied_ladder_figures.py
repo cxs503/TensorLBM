@@ -5,7 +5,7 @@ and writes publication-quality PNGs into ``<outdir>/figures``.  All plotted
 numbers come from the JSON (or from cheap recomputation of the same solvers), so
 no value is hand-copied.
 
-    python scripts/rarefied_ladder_figures.py --outdir runs/P218-N06_ladder
+    python development/verification/p218_n06_rarefied_slip/rarefied_ladder_figures.py --outdir runs/P218-N06_ladder
 """
 
 from __future__ import annotations
@@ -14,6 +14,7 @@ import argparse
 import json
 import os
 import sys
+from pathlib import Path
 
 import matplotlib
 
@@ -21,7 +22,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm.rarefied import knudsen as K  # noqa: E402
 from tensorlbm.rarefied.bgk_slab import LinearizedBGKSlab  # noqa: E402
