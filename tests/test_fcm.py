@@ -211,7 +211,7 @@ def test_single_sphere_drag_near_stokes():
     The tolerance is deliberately loose: this *unit* test runs a small,
     under-resolved configuration (d = 6 lattice units, 2500 steps).  The
     quantitative verification (resolution and domain studies, <15% band) lives
-    in ``scripts/fcm_suspension_campaign.py --case drag``.
+    in ``development/audit/m9387/fcm_suspension_campaign.py --case drag``.
     """
     L, d, nu = 24, 6.0, 0.1
     a = d / 2
@@ -252,7 +252,7 @@ def test_single_sphere_drag_near_stokes():
     # box at Re < 1 needs O(10^4) steps to reach the steady state, so this fast
     # check only asserts the order of magnitude.  The quantitative verification
     # (resolution + domain studies, convergence table) is produced by
-    # ``scripts/fcm_suspension_campaign.py --case drag``.
+    # ``development/audit/m9387/fcm_suspension_campaign.py --case drag``.
     assert 0.5 < cd / cd_sn < 3.5, f"C_D/C_D,SN = {cd / cd_sn:.3f} at Re={re:.3f}"
     # the coupling force must absorb a finite fraction of the drive
     drive_total = float(g[0].sum())

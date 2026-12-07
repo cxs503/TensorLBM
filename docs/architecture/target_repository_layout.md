@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [FCM particle suspension ledger](migrations/fcm-particle-suspension-toolchain-2026-12-07.json)
+places both campaign tools beside the historical report builder,
+keeps the report URL stable and records the failed gates and missing original outputs.
+
 The [Lighthill volume verification ledger](migrations/lighthill-volume-toolchain-2026-12-07.json)
 places the four campaign tools in development, preserves both published
 report paths and records the missing original output bundles.
