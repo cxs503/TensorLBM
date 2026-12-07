@@ -1,18 +1,21 @@
 {
-  "scope": "Historical square-cylinder Re=100 pipeline. The initial failing report and the follow-up drag-only pass are retained separately. The stated reference provenance and raw simulation bundle require verification before current scientific acceptance.",
+  "scope": "Historical square-cylinder Re=100 pipeline. The initial failure, drag-only follow-up and m30694 independent review are retained. The arXiv square-cylinder table values are verified against the paper. The original Norberg (2003) citation concerns circular-cylinder lift, and the review's raw run bundle is absent.",
   "criteria": {
     "historical_scored_quantity": "Cd_mean",
     "historical_drag_relative_tolerance": 0.05,
     "historical_drag_relative_error": 0.0102,
     "historical_strouhal_relative_error_unscored": 0.1317,
-    "reference_provenance": "unresolved",
-    "current_scientific_acceptance": "not_evaluated"
+    "reference_provenance": "square_cylinder_table_verified_norberg_attribution_unresolved",
+    "current_scientific_acceptance": "not_evaluated",
+    "latest_historical_review_drag_relative_error": 0.010211,
+    "latest_historical_review_2d_strouhal_relative_error_unscored": 0.039271
   },
   "source": [
     "benchmarks/LBM-SQUARE-CYL-RE100/run.py",
     "benchmarks/LBM-SQUARE-CYL-RE100/make_figures.py",
     "docs/m30627/build_report.py",
-    "tests/test_square_cyl_re100_pipeline.py"
+    "tests/test_square_cyl_re100_pipeline.py",
+    "docs/m30694/build_report.py"
   ],
   "config": [
     "benchmarks/LBM-SQUARE-CYL-RE100/case.json",
@@ -27,17 +30,23 @@
     {
       "title": "Norberg 2003 circular-cylinder paper checked against the archive citation",
       "url": "https://doi.org/10.1016/S0889-9746(02)00099-3"
+    },
+    {
+      "title": "Kabilan, Sen and Saha, square cylinder Re=100, isothermal zero-incidence Table 1",
+      "url": "https://arxiv.org/html/2411.03124v4"
     }
   ],
   "results": [
     "benchmarks/LBM-SQUARE-CYL-RE100/report.json",
-    "benchmarks/LBM-SQUARE-CYL-RE100/verdict.json"
+    "benchmarks/LBM-SQUARE-CYL-RE100/verdict.json",
+    "benchmarks/LBM-SQUARE-CYL-RE100/audit.json"
   ],
   "evidence": [
     "docs/architecture/migrations/m30627-concurrent-square-cylinder-intake-2026-12-07.json",
     "docs/m30627/figures/fig_cd_series.png",
     "docs/m30627/figures/fig_cl_spectrum.png",
     "docs/m30627/figures/fig_convergence.png",
-    "docs/m30627/figures/fig_velocity_field.png"
+    "docs/m30627/figures/fig_velocity_field.png",
+    "docs/architecture/migrations/m30694-square-cylinder-review-intake-2026-12-08.json"
   ]
 }

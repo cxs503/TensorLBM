@@ -6,6 +6,9 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m30694 square-cylinder review ledger](migrations/m30694-square-cylinder-review-intake-2026-12-08.json)
+records the concurrent review, independently checks the reference attribution, and identifies the missing original run files.
+
 The [GCI convention audit ledger](migrations/gci-convention-audit-placement-2026-12-08.json)
 archives the audit tool, preserves the report and figure URLs, and verifies its outputs before and after relocation.
 

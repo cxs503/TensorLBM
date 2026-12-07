@@ -25,6 +25,9 @@ def load(p: Path):
     return json.loads(p.read_text())
 
 
+DPI = 130
+
+
 def fig_cd_series(run_dir: Path, out: Path):
     d = np.load(run_dir / "series.npz")
     steps = d["steps"]
@@ -57,7 +60,7 @@ def fig_cd_series(run_dir: Path, out: Path):
     ax.legend(fontsize=8, loc="upper right")
     ax.grid(alpha=0.3)
     fig.tight_layout()
-    fig.savefig(out, dpi=130)
+    fig.savefig(out, dpi=DPI)
     plt.close(fig)
     print("wrote", out)
 
@@ -94,7 +97,7 @@ def fig_cl_spectrum(run_dir: Path, out: Path):
     ax[1].legend(fontsize=8)
     ax[1].grid(alpha=0.3)
     fig.tight_layout()
-    fig.savefig(out, dpi=130)
+    fig.savefig(out, dpi=DPI)
     plt.close(fig)
     print("wrote", out)
 
@@ -122,7 +125,7 @@ def fig_velocity_field(run_dir: Path, out: Path):
     fig.colorbar(im1, ax=ax[1], fraction=0.046)
     fig.suptitle("Final flow field — square cylinder, Re=100")
     fig.tight_layout()
-    fig.savefig(out, dpi=130)
+    fig.savefig(out, dpi=DPI)
     plt.close(fig)
     print("wrote", out)
 
@@ -162,7 +165,7 @@ def fig_convergence(conv_dirs: list[Path], out: Path):
     ax[1].legend(fontsize=8)
     ax[1].grid(alpha=0.3)
     fig.tight_layout()
-    fig.savefig(out, dpi=130)
+    fig.savefig(out, dpi=DPI)
     plt.close(fig)
     print("wrote", out)
 
@@ -170,6 +173,9 @@ def fig_convergence(conv_dirs: list[Path], out: Path):
 if __name__ == "__main__":
     run_dir = Path(sys.argv[1])
     out_dir = Path(sys.argv[2])
+    if len(sys.argv) > 3 and sys.argv[3].isdigit():
+        DPI = int(sys.argv[3])
+        sys.argv = sys.argv[:3] + sys.argv[4:]
     out_dir.mkdir(parents=True, exist_ok=True)
     fig_cd_series(run_dir, out_dir / "fig_cd_series.png")
     fig_cl_spectrum(run_dir, out_dir / "fig_cl_spectrum.png")

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "base_main": "8fa194aab539d04452eb09516cf6fa168596f0d5",
+  "base_main_tree": "9f6a22eddb201d4571da3ddbb849f376ea54402d",
+  "previous_candidate": "06c837e5289bcc7d540f1d0249b0e74be60aebb2",
+  "concurrent_pull_request": 3332,
+  "registered_case_id": "campaign:LBM-SQUARE-CYL-RE100",
+  "top_level_directories_on_main": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_on_main": 381,
+  "tracked_scripts_after": 371,
+  "canonical_solver_subtree": "6e7d09bb92a9349aab3ed3ed5d81bb462e3665cd",
+  "entries": [
+    {
+      "old_path": "benchmarks/LBM-SQUARE-CYL-RE100/audit.json",
+      "new_path": "benchmarks/LBM-SQUARE-CYL-RE100/audit.json",
+      "original_git_blob": "0c3784ee7bea43bf87bab8a67eaa9d76367ea604",
+      "original_sha256": "730d2f4aa2d90760c0e9b582c684dbb08160dbe0cc2d38955164d64e38190648",
+      "candidate_sha256": "730d2f4aa2d90760c0e9b582c684dbb08160dbe0cc2d38955164d64e38190648",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-SQUARE-CYL-RE100/make_figures.py",
+      "new_path": "benchmarks/LBM-SQUARE-CYL-RE100/make_figures.py",
+      "original_git_blob": "e79f678410b47893a8df0d1cb060af24c468c03f",
+      "original_sha256": "dda5fc9b2a51dfdac4bc271e80178cde2edc1adf0588272d5ae8e25bb7adf762",
+      "candidate_sha256": "3108bdd15f9de623c1679ba0d407d33a465895765111a8bc2dd9d256bb34dd41",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/LBM-SQUARE-CYL-RE100/verdict.json",
+      "new_path": "benchmarks/LBM-SQUARE-CYL-RE100/verdict.json",
+      "original_git_blob": "e3bd2b4758c0c7f7baa6be5eac24db441b0ca6af",
+      "original_sha256": "32cf0997216ae8d463ed914f1df78f39e5894740e95577e0527ffb4f1ea111e8",
+      "candidate_sha256": "32cf0997216ae8d463ed914f1df78f39e5894740e95577e0527ffb4f1ea111e8",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/m30694/build_report.py",
+      "new_path": "docs/m30694/build_report.py",
+      "original_git_blob": "9e633bf9c236c24b73947d63a79bdd585485cbe0",
+      "original_sha256": "05a53ab9031ce4a0a9110126a0adb1bc2dc7be9c4c3dcefef3f3fdd7754b5095",
+      "candidate_sha256": "900b6bdd860fc6b747539b9dfa0673f047c815819e46357be2826b3652209cb7",
+      "byte_identical": false
+    }
+  ],
+  "reference_check": {
+    "square_cylinder_paper": "https://arxiv.org/html/2411.03124v4",
+    "locator": "Table 1, Re=100, zero incidence, isothermal",
+    "paper_present_drag": 1.48,
+    "paper_present_strouhal": 0.147,
+    "cited_norberg_paper": "https://www.sciencedirect.com/science/article/pii/S0889974602000993",
+    "provenance_limit": "Norberg (2003) concerns circular cylinders. Table 1 confirms the square-cylinder comparison values. The paper describes a 2% blockage for its reference domain; the TensorLBM case declares 2.5%. Exact experimental provenance remains unresolved."
+  },
+  "historical_review": {
+    "artifact": "benchmarks/LBM-SQUARE-CYL-RE100/audit.json",
+    "original_verdict": "PASS",
+    "scored_quantity": "Cd_mean",
+    "relative_tolerance": 0.05,
+    "recomputed_from_reported_values": {
+      "drag_error": 0.01021081081081082,
+      "unscored_2d_strouhal_error": 0.03927210884353742
+    },
+    "missing_original_run_files": [
+      "runs/LBM-SQUARE-CYL-RE100/results.json",
+      "runs/LBM-SQUARE-CYL-RE100/series.npz",
+      "runs/LBM-SQUARE-CYL-RE100/field.npz"
+    ],
+    "scope": "Recomputed ratios from recorded audit numbers; the small Strouhal difference is within displayed-value rounding. The time series and flow field remain unavailable. No current science replay was performed."
+  },
+  "compatibility": {
+    "builder": "docs/m30694/build_report.py",
+    "builder_disposition": "Keep this historical path while the builder's external worktree and original input bundle are missing. Static syntax only.",
+    "plotter_disposition": "Preserved the concurrent DPI argument and all output paths. Python ASTs agree after accounting for the existing NumPy/Matplotlib import order difference.",
+    "case_and_runner_policy": "Preserve the numerical settings, runtime runner, recorded thresholds, and historical verdict files. Record corrected provenance in the case registry."
+  },
+  "current_scientific_acceptance": "not_evaluated"
+}
