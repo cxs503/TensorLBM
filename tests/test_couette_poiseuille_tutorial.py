@@ -260,3 +260,11 @@ def test_reversed_couette_maximum_is_at_stationary_wall(case):
     result = case.run_case(ny=10, steps=1280, checkpoint=64, accel=0.0, u_wall=-0.02)
     assert result["metrics"]["peak_y_star_exact"] == 0.0
     assert result["metrics"]["peak_y_star_quadratic"] is None
+
+
+def test_double_precision_channel_resolves_subcell_peak(case):
+    result = case.run_case(ny=18, nx=8, steps=5120, checkpoint=256, dtype="float64")
+    assert result["params"]["dtype"] == "float64"
+    assert result["all_ok"]
+    assert result["metrics"]["peak_y_star_quadratic"] / 16 == pytest.approx(0.75, abs=1e-5)
+    assert result["metrics"]["mass_drift"] < 1e-10

@@ -56,7 +56,7 @@ from pathlib import Path
 
 import torch
 
-from tensorlbm.d2q9 import OPPOSITE, C, W, equilibrium, macroscopic
+from tensorlbm.d2q9 import OPPOSITE, C, _w_for, equilibrium, macroscopic
 from tensorlbm.solver import stream
 
 # D2Q9 direction groups (see tensorlbm.d2q9.C)
@@ -80,13 +80,9 @@ def _c_dev(device: torch.device) -> torch.Tensor:
     return C.to(device=device, dtype=torch.float32)
 
 
-def _w_dev(device: torch.device) -> torch.Tensor:
-    return W.to(device=device, dtype=torch.float32)
-
-
-def make_state(ny: int, nx: int, device: torch.device) -> torch.Tensor:
+def make_state(ny: int, nx: int, device: torch.device, dtype: torch.dtype = torch.float32) -> torch.Tensor:
     """Rest state: rho = 1, u = 0 (kinematic normalisation: nu = (tau-0.5)/3)."""
-    rho = torch.ones((ny, nx), device=device)
+    rho = torch.ones((ny, nx), device=device, dtype=dtype)
     zero = torch.zeros_like(rho)
     return equilibrium(rho, zero, zero)
 
@@ -99,7 +95,7 @@ def guo_source(
 ) -> torch.Tensor:
     """Guo (2002) discrete force source for a unit-density, x-only body force."""
     c = _c_dev(device)
-    w = _w_dev(device).view(9, 1, 1)
+    w = _w_for(ux.dtype, device).view(9, 1, 1)
     cx = c[:, 0].view(9, 1, 1)
     ux_b = ux.unsqueeze(0)
     cdotu = cx * ux_b  # uy == 0 for this wall-normal family of flows
@@ -120,7 +116,7 @@ def apply_bounce_back(
     the Ladd momentum transfer added.
     """
     c = _c_dev(device)
-    w = _w_dev(device)
+    w = _w_for(f.dtype, device)
     cs2 = 1.0 / 3.0
     ny = f.shape[1]
 
@@ -146,6 +142,7 @@ def run_case(
     checkpoint: int = 1000,
     device: str = "cpu",
     return_field: bool = False,
+    dtype: str = "float32",
 ) -> dict:
     """Run one grid, return metrics, profiles and gate verdicts.
 
@@ -173,7 +170,9 @@ def run_case(
         accel = 4.0 * nu * u_wall / (H * H)
     fluid = slice(1, ny - 1)  # ghost rows are buffers, not fluid mass
 
-    f = make_state(ny, nx, dev)
+    if dtype not in ("float32", "float64"):
+        raise ValueError("dtype must be float32 or float64")
+    f = make_state(ny, nx, dev, getattr(torch, dtype))
     mass0 = float(f[:, fluid, :].sum())
     rho, ux, uy = macroscopic(f)
 
@@ -264,6 +263,7 @@ def run_case(
     return {
         "case": "couette_poiseuille",
         "params": {
+            "dtype": dtype,
             "ny": ny,
             "nx": nx,
             "tau": tau,
@@ -349,6 +349,7 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--steps", type=int, default=12000)
         p.add_argument("--checkpoint", type=int, default=1000)
         p.add_argument("--device", default="cpu")
+        p.add_argument("--dtype", choices=("float32", "float64"), default="float32")
 
     p_single = sub.add_parser("single", help="run one grid and write a JSON result")
     p_single.add_argument("out", type=Path)
@@ -367,6 +368,7 @@ def main(argv: list[str] | None = None) -> int:
         steps=args.steps,
         checkpoint=args.checkpoint,
         device=args.device,
+        dtype=args.dtype,
     )
 
     if args.cmd == "single":
