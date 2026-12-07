@@ -27,7 +27,7 @@ with ``pb = rho/3 + A(-phi^2/2 + 3 phi^4/4)``.  Any mismatch is reported as an
 exact coefficient pair ``(c_xx, c_xy)`` -- that is the number the transplant has
 to reproduce, and it is what the XVAL report quotes.
 
-Run: ``python xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/derive_oss_pressure_tensor.py``
+Run: ``python development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/derive_oss_pressure_tensor.py``
 """
 from __future__ import annotations
 

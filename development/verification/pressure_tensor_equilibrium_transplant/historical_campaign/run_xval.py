@@ -15,7 +15,7 @@ Arms
 Everything the report quotes is written to
 ``artifacts/xval_pressure_tensor_equilibrium/results.json``.
 
-Run: ``python xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_xval.py``
+Run: ``python development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/run_xval.py``
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ import time
 import torch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 
 from tensorlbm.phasefield.pressure_tensor_equilibrium import (  # noqa: E402

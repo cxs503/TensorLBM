@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "case_id": "xval:pressure_tensor_equilibrium_transplant_history",
+  "base_main": "1cae48449d71325b797cf80fb9ec6bef1c3d6fd4",
+  "base_main_tree": "79281a977bfb2f6b235b9e625d85e08afe8022ef",
+  "prior_candidate": "30922f708fb5570ba7e0510bc764026d8f63751a",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "retired_subdirectory": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT",
+  "tracked_xval_on_main": 259,
+  "tracked_xval_before": 250,
+  "tracked_xval_after": 238,
+  "entries": [
+    {
+      "old_path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/derive_oss_pressure_tensor.py",
+      "new_path": "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/derive_oss_pressure_tensor.py",
+      "git_mode": "100644",
+      "original_git_blob": "f3229707890c990410dbb9bb634938c51a0d0133",
+      "original_sha256": "4187a0edf7f0a30c500e12c8284a138606bd57a43dfc075ebce6a3cf720f8c95",
+      "current_sha256": "88656a8169c7e7aabfa686402dafb27398ce8a850e6add5b8f32321d35cfe916",
+      "original_size_bytes": 7510,
+      "byte_identical": false,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/derive_oss_pressure_tensor.py"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/fetch_ref.py",
+      "new_path": "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/fetch_ref.py",
+      "git_mode": "100644",
+      "original_git_blob": "ecc85b0fff16415a446faffaa3607874a75e211b",
+      "original_sha256": "31794fc1379d6d683d6d73878f466d6f909dfe10fda7f102ee2cfd1012777f78",
+      "current_sha256": "31794fc1379d6d683d6d73878f466d6f909dfe10fda7f102ee2cfd1012777f78",
+      "original_size_bytes": 2043,
+      "byte_identical": true,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/fetch_ref.py"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/predeclared.json",
+      "new_path": "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/predeclared.json",
+      "git_mode": "100644",
+      "original_git_blob": "b6dee526aec61f22b76d59d60181aa84ed4fddc7",
+      "original_sha256": "ab53baf726bca6cb9e4def1a1f36e213e78841331793e6b9a818fcfd91a8cb28",
+      "current_sha256": "ab53baf726bca6cb9e4def1a1f36e213e78841331793e6b9a818fcfd91a8cb28",
+      "original_size_bytes": 5791,
+      "byte_identical": true,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/predeclared.json"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/NOTICE.md",
+      "new_path": "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/ref/NOTICE.md",
+      "git_mode": "100644",
+      "original_git_blob": "59fdd432b2499820b0cd67bb70d678a354acd1d0",
+      "original_sha256": "17b970f348d21d636d6df4919155557f1b0341cd69fe70aa9353437a23bf11ec",
+      "current_sha256": "17b970f348d21d636d6df4919155557f1b0341cd69fe70aa9353437a23bf11ec",
+      "original_size_bytes": 1031,
+      "byte_identical": true,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/NOTICE.md"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/oss_discrete_pressure_tensor.json",
+      "new_path": "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/ref/oss_discrete_pressure_tensor.json",
+      "git_mode": "100644",
+      "original_git_blob": "6568fd020dac0abd7bc4a9ae813450695b0d2298",
+      "original_sha256": "5c8fd3d483eb02c80a5b2d87501f2de08e4713defe35bcc0977b252eef0ed7ab",
+      "current_sha256": "5c8fd3d483eb02c80a5b2d87501f2de08e4713defe35bcc0977b252eef0ed7ab",
+      "original_size_bytes": 731,
+      "byte_identical": true,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/oss_discrete_pressure_tensor.json"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/lb_binary.py",
+      "new_path": "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/ref/sailfish_src/sailfish/lb_binary.py",
+      "git_mode": "100644",
+      "original_git_blob": "ab43db628e3fcc88001bb4915c4ef42ed7d3ee21",
+      "original_sha256": "925270922d6ce5c80fa8447cfae4a5208e395f8da2084b158226fc385a7dc9fd",
+      "current_sha256": "925270922d6ce5c80fa8447cfae4a5208e395f8da2084b158226fc385a7dc9fd",
+      "original_size_bytes": 21468,
+      "byte_identical": true,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/lb_binary.py"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/sym.py",
+      "new_path": "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/ref/sailfish_src/sailfish/sym.py",
+      "git_mode": "100644",
+      "original_git_blob": "8d8919ced9c4aa578b12942f389ac14a43bee11e",
+      "original_sha256": "77dfe766e72c4ca72acd89a3370064d0c095221629d3a46af93bfdcd87082dcf",
+      "current_sha256": "77dfe766e72c4ca72acd89a3370064d0c095221629d3a46af93bfdcd87082dcf",
+      "original_size_bytes": 38449,
+      "byte_identical": true,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/sym.py"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/sym_equilibrium.py",
+      "new_path": "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/ref/sailfish_src/sailfish/sym_equilibrium.py",
+      "git_mode": "100644",
+      "original_git_blob": "aefdfdabe9887f041066b0617452ee3a59c0aa6c",
+      "original_sha256": "6ef58388944bf0ab6087aa09092a6241b6e6994c65a6102ffc5cf9c828464cb1",
+      "current_sha256": "6ef58388944bf0ab6087aa09092a6241b6e6994c65a6102ffc5cf9c828464cb1",
+      "original_size_bytes": 10909,
+      "byte_identical": true,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/sym_equilibrium.py"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/templates/finite_difference_optimized.mako",
+      "new_path": "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/ref/sailfish_src/sailfish/templates/finite_difference_optimized.mako",
+      "git_mode": "100644",
+      "original_git_blob": "16848efa908168005711b1c252e3b59cd0dac303",
+      "original_sha256": "f5479378c803921ad0caaff8703adeaa46071be12cf8e00b5750c97c2c8445e9",
+      "current_sha256": "f5479378c803921ad0caaff8703adeaa46071be12cf8e00b5750c97c2c8445e9",
+      "original_size_bytes": 2300,
+      "byte_identical": true,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/templates/finite_difference_optimized.mako"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/render_report.py",
+      "new_path": "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/render_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "21fb40476d557514a6a393aaa9d6304f8d733ac4",
+      "original_sha256": "d55d88d7bbb0a16d4808a2b973529812f9166d6c229ab70563aa3429e3b10cca",
+      "current_sha256": "761e5c80180823ae49dc03b2c55f00f15a918a84eef5d88f9a6c6a7a7b5109f0",
+      "original_size_bytes": 20216,
+      "byte_identical": false,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/render_report.py"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_coupled_arm.py",
+      "new_path": "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/run_coupled_arm.py",
+      "git_mode": "100644",
+      "original_git_blob": "9afdf60f9aba4c4ddb662323d07f1bf2b2151a89",
+      "original_sha256": "1c0616dc77a9d2c6ab5f455c527330da048e07df7cb6ba3ba29313816db58d4c",
+      "current_sha256": "a9030b2368801b1b113a9d35115c188ccc98f4c35c938e7ed6d3b43b3286d1de",
+      "original_size_bytes": 5163,
+      "byte_identical": false,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_coupled_arm.py"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_xval.py",
+      "new_path": "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/run_xval.py",
+      "git_mode": "100644",
+      "original_git_blob": "6c5b2f5be3e5bfef8de2adec7b0392824c3de50f",
+      "original_sha256": "b05c7405e7356129920ea6a25fd0daeb616fe3753ce4edde07cb9f3f80ab3fa9",
+      "current_sha256": "f352feed2e741e52106135d92905a73b748cdbc766d8d52d191d72b5724a56a3",
+      "original_size_bytes": 20574,
+      "byte_identical": false,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_xval.py"
+    }
+  ],
+  "updated_references": [
+    {
+      "path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/benchmark_case.json",
+      "original_sha256": "d72fdae654990a961e48a2b7e4db539f8b4d1eb0d8ede7132befe27db9d58098",
+      "current_sha256": "0821e917c3e2caa043fcb7056653079b627161fb58323b2f52cfde9f31f32cf2",
+      "original_size_bytes": 6544
+    },
+    {
+      "path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/README.md",
+      "original_sha256": "c2776b68440c221894a80e24e1abcc94b850d7363065777304dad5fceda1f7f3",
+      "current_sha256": "530cdc5019626b8fbd44e5235c6d93e908911a6d198f765e086f8ca61344486b",
+      "original_size_bytes": 1278
+    },
+    {
+      "path": "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/README.md",
+      "original_sha256": "bbf60a447dda7baca80b92f5c7c06fe77ec83d913cda4ca2b62c1af1008e8d1b",
+      "current_sha256": "1c6f484d291f4dc463883c522394c623aab580f26798497d6a1d0458d42d1853",
+      "original_size_bytes": 2698
+    },
+    {
+      "path": "benchmarks/case_pool/pressure_tensor_droplet/README.md",
+      "original_sha256": "47344fde36b63a2c53d1768dbe0aeacfd1029f57fc1d6aac116acbd4612c39ed",
+      "current_sha256": "1f775537ede87407f8d3b8a857d5473db569e75d39f29f9c3e32910f998f4cc7",
+      "original_size_bytes": 630
+    },
+    {
+      "path": "benchmarks/case_pool/pressure_tensor_droplet/run.py",
+      "original_sha256": "c46f8e0bc7fc068542e7c8f61fba7d876282db2975374b69d65c3dcc8b5b909c",
+      "current_sha256": "fc3b36d57ed64e8b71601080a9d2a87098274d5029ab5c199901a5ed650243da",
+      "original_size_bytes": 2776
+    },
+    {
+      "path": "docs/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT.md",
+      "original_sha256": "1c38f787d03dd6a0fe1df5df504d936bab20536909e98d773010b5665b0d2a38",
+      "current_sha256": "61c47adc3f4a713a40c96b8cc2f0346f597ff539b5ecbfeeaeac3a441b442437",
+      "original_size_bytes": 12804
+    }
+  ],
+  "compatibility": {
+    "published_report": "docs/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT.md",
+    "runtime": "The original historical runners locate the same src/tensorlbm modules, colocated predeclared protocol and reference files, and write to the same ignored artifacts/xval_pressure_tensor_equilibrium directory.",
+    "prior_evidence": "Original replay logs and data retain their path literals. The archived replay README changes only the clickable coupled-runner link. Published figures and tracked vendor files remain byte-identical.",
+    "frozen_source": "Citations embedded in the original numerical source and immutable replay collectors refer to the historic pathname. The Git objects above preserve those paths at the pinned commit.",
+    "external": "Internal references searched and updated. URLs to removed tools are available at the pinned commit only."
+  },
+  "original_evidence_gaps": [
+    "Original complete results.json and ref/provenance.json are still missing.",
+    "The recorded full driver cannot complete because its evolved report reads laplace_rel_error_max, absent from the original preregistration.",
+    "The separate historical coupled replay failed its 15% scientific gate. Migration does not change its criteria or outcome."
+  ],
+  "scientific_acceptance": "not_evaluated"
+}

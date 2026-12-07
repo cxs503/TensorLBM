@@ -1,7 +1,7 @@
 {
   "scope": "Historical m18195 pressure-tensor equilibrium transplant (frozen-field equilibrium closure and distinct follow-up), not the case-pool evolving droplet runner. The independent m18313 audit extracted numbers and withheld L3/L4. Original measured JSON and vendor provenance manifest absent from current main and the surviving mission branch. Audits and published figures are not original raw results. New scoped CPU replay is linked separately in evidence; the original raw results remain missing and the overall case is not accepted.",
   "criteria": {
-    "protocol": "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/predeclared.json",
+    "protocol": "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/predeclared.json",
     "historical_thresholds": {
       "closure_residual_max": 1e-12,
       "sigma_rel_error_max": 0.15,
@@ -22,28 +22,28 @@
     }
   },
   "source": [
-    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/derive_oss_pressure_tensor.py",
-    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/fetch_ref.py",
-    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/render_report.py",
-    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_coupled_arm.py",
-    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_xval.py",
+    "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/derive_oss_pressure_tensor.py",
+    "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/fetch_ref.py",
+    "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/render_report.py",
+    "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/run_coupled_arm.py",
+    "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/run_xval.py",
     "src/tensorlbm/phasefield/pressure_tensor_equilibrium.py",
     "tests/test_pressure_tensor_equilibrium_xval.py",
     "tools/m18195_precheck.py"
   ],
   "config": [
-    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/predeclared.json"
+    "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/predeclared.json"
   ],
   "documentation": [
     "docs/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT.md"
   ],
   "reference_files": [
-    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/NOTICE.md",
-    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/oss_discrete_pressure_tensor.json",
-    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/lb_binary.py",
-    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/sym.py",
-    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/sym_equilibrium.py",
-    "xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/sailfish/templates/finite_difference_optimized.mako"
+    "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/ref/NOTICE.md",
+    "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/ref/oss_discrete_pressure_tensor.json",
+    "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/ref/sailfish_src/sailfish/lb_binary.py",
+    "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/ref/sailfish_src/sailfish/sym.py",
+    "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/ref/sailfish_src/sailfish/sym_equilibrium.py",
+    "development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/ref/sailfish_src/sailfish/templates/finite_difference_optimized.mako"
   ],
   "references": [
     {
@@ -68,6 +68,7 @@
     "docs/figures/xval_pte_fields.png",
     "docs/figures/xval_pte_coupled_laplace.png",
     "docs/architecture/migrations/xval-incomplete-archive-discovery-2026-12-01.json",
+    "docs/architecture/migrations/pressure-tensor-xval-placement-2026-12-07.json",
     "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/README.md",
     "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/benchmark_summary.json",
     "benchmarks/cross_validation/pressure_tensor_equilibrium_transplant_history/replays/2026-12-01-65a7b903/benchmark_table.csv",

@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [pressure-tensor XVAL ledger](migrations/pressure-tensor-xval-placement-2026-12-07.json)
+archives the full historical harness and its pinned reference files under development.
+The registered case, published report and recorded replay outcomes remain discoverable.
+
 The [wall-order wetting ledger](migrations/wall-order-parameter-wetting-placement-2026-12-07.json)
 retires its complete nine-file legacy cross-validation directory and locates
 the historical campaign under development. Its case indexes the moved assets,

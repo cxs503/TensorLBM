@@ -918,6 +918,11 @@ class BenchmarkRegistryTests(unittest.TestCase):
         nebb_paths = {entry["old_path"]: entry for entry in nebb_handoff["entries"]}
         self.assertEqual(len(nebb_paths), 6)
         self.assertEqual(nebb_handoff["scientific_acceptance"], "not_evaluated")
+        pte_placement = json.loads(
+            (ROOT / "docs/architecture/migrations/pressure-tensor-xval-placement-2026-12-07.json")
+            .read_text()
+        )
+        pte_paths = {entry["old_path"]: entry for entry in pte_placement["entries"]}
         handoffs = graph_paths | mpi_round2_paths | nebb_paths
         for group in ledger["groups"]:
             directory = group["case_directory"]
@@ -1033,6 +1038,17 @@ class BenchmarkRegistryTests(unittest.TestCase):
                     after = edit["after"].encode()
                     self.assertEqual(raw.count(after), 1, path)
                     raw = raw.replace(after, edit["before"].encode())
+            elif path in pte_paths:
+                entry = pte_paths.pop(path)
+                self.assertEqual(entry["original_sha256"], expected_sha)
+                self.assertEqual(entry["original_git_blob"], original["original_git_blob"])
+                current = entry["new_path"]
+                self.assertEqual(
+                    hashlib.sha256((ROOT / current).read_bytes()).hexdigest(),
+                    entry["current_sha256"],
+                    current,
+                )
+                continue
             elif path in graph_paths:
                 entry = graph_paths.pop(path)
                 path = entry["new_path"]
@@ -1054,6 +1070,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(raw).hexdigest(), expected_sha, path)
         self.assertFalse(mass_paths)
         self.assertFalse(graph_paths)
+        self.assertFalse(pte_paths)
         self.assertFalse(nebb_paths)
         self.assertFalse(mpi_round2_paths)
         self.assertFalse(mpi_round2_tools)
@@ -1609,9 +1626,38 @@ class BenchmarkRegistryTests(unittest.TestCase):
             self.assertIn(entry["new_path"], related)
             data = (ROOT / entry["new_path"]).read_bytes()
             self.assertEqual(hashlib.sha256(data).hexdigest(), entry["candidate_sha256"])
+        pte_receipt = "docs/architecture/migrations/pressure-tensor-xval-placement-2026-12-07.json"
+        pte_placement = json.loads((ROOT / pte_receipt).read_text())
+        pte_record = records[pte_placement["case_id"]]
+        self.assertIn(pte_receipt, pte_record["variants"][0]["evidence"])
+        self.assertEqual(pte_placement["scientific_acceptance"], "not_evaluated")
+        self.assertEqual(len(pte_placement["entries"]), 12)
+        self.assertEqual(
+            subprocess.check_output(
+                ["git", "ls-files", "--", pte_placement["retired_subdirectory"]],
+                cwd=ROOT,
+            ),
+            b"",
+        )
+        for entry in pte_placement["entries"]:
+            prior, current = entry["old_path"], entry["new_path"]
+            self.assertNotIn(prior, assets)
+            self.assertEqual(
+                {link["case_id"] for link in assets[current]["case_links"]},
+                {pte_placement["case_id"]},
+                current,
+            )
+            raw = (ROOT / current).read_bytes()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), entry["current_sha256"])
+            moved[prior] = entry
+        updated = {entry["path"]: entry for entry in pte_placement["updated_references"]}
         for path in ledger["new_associated_xval_paths"]:
             if path in moved:
-                self.assertIn(moved[path]["new_path"], related)
+                current = moved[path]["new_path"]
+                if path.startswith(pte_placement["retired_subdirectory"] + "/"):
+                    self.assertTrue(assets[current]["case_links"], current)
+                else:
+                    self.assertIn(current, related)
             else:
                 self.assertTrue(assets[path]["case_links"], path)
         for row in ledger["unchanged_assets"]:
@@ -1621,6 +1667,14 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 self.assertEqual(entry["original_size_bytes"], row["size_bytes"])
                 continue
             path = row["path"]
+            if path in updated:
+                entry = updated[path]
+                self.assertEqual(entry["original_sha256"], row["original_sha256"])
+                self.assertEqual(entry["original_size_bytes"], row["size_bytes"])
+                self.assertEqual(
+                    hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), entry["current_sha256"]
+                )
+                continue
             if path == "src/tensorlbm/multiphase.py":
                 self.assertIn(path, scmp["source"])
                 self.assertTrue((ROOT / path).is_file())
@@ -1700,8 +1754,23 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertEqual(ledger["retired_top_level_directories"], [])
         # Freeze the actual receipt artifacts, not the live numerical source.
         # The original source fingerprints refer to the immutable replay commit.
+        placement = json.loads(
+            (ROOT / "docs/architecture/migrations/pressure-tensor-xval-placement-2026-12-07.json")
+            .read_text()
+        )
+        link_change = next(
+            row for row in placement["updated_references"] if "/replays/" in row["path"]
+        )
+        moved_runner = next(
+            row for row in placement["entries"] if row["old_path"].endswith("/run_coupled_arm.py")
+        )
         for row in pte["fresh_assets"] + model["fresh_assets"]:
             data = (ROOT / row["path"]).read_bytes()
+            if row["path"] == link_change["path"]:
+                self.assertEqual(hashlib.sha256(data).hexdigest(), link_change["current_sha256"])
+                current = moved_runner["new_path"].encode()
+                self.assertEqual(data.count(current), 1)
+                data = data.replace(current, moved_runner["old_path"].encode())
             self.assertEqual(len(data), row["size_bytes"], row["path"])
             self.assertEqual(hashlib.sha256(data).hexdigest(), row["sha256"], row["path"])
         for row in pte["raw_output_preservation"]:

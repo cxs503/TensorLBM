@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import torch  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = HERE.parents[3]
 ART = ROOT / "artifacts/xval_pressure_tensor_equilibrium/results.json"
 DOC = ROOT / "docs/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT.md"
 FIGDIR = ROOT / "docs/figures"
@@ -145,9 +145,9 @@ def build(d: dict) -> tuple[str, list[dict]]:
 
 锚点 `XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT`（mission m18195，仓 TensorLBM）。
 机器可复核产物：`artifacts/xval_pressure_tensor_equilibrium/results.json`；驱动
-`xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_xval.py`；门 `tests/test_pressure_tensor_equilibrium_xval.py`（12 passed）。
+`development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/run_xval.py`；门 `tests/test_pressure_tensor_equilibrium_xval.py`（12 passed）。
 本文所有数字由 `xval/.../render_report.py` 从该 JSON **程序化注入**，无手抄。
-复现：`python xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_xval.py`（{d['wall_seconds']} s，单核 CPU）。
+复现：`python development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/run_xval.py`（{d['wall_seconds']} s，单核 CPU）。
 
 ## ① 问题与 ref 出处
 
@@ -159,7 +159,7 @@ TensorLBM 的自由能/相场链（`src/tensorlbm/phasefield/`）把 Korteweg �
 的相反做法移植进来并交叉对标：**把压强张量放进平衡态**。
 
 对标对象（OSS）：`sailfish-team/sailfish` @ `{d['provenance']['oss_commit']}`（LGPL3），
-关键源码位置（本仓 vendor 副本 `xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/`，
+关键源码位置（本仓 vendor 副本 `development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/ref/sailfish_src/`，
 sha256 见 `ref/provenance.json`）：
 
 | 文件:行 | 内容 |
@@ -298,7 +298,7 @@ P_ab = [pb - κ φ ∇²φ] δ_ab + κ (∂_aφ ∂_bφ - ½|∇φ|² δ_ab),   
 * **未覆盖**：D3Q19 分支（仅系数表不同，未实测）；φ 输运（`Γ` 的碰撞率）未做活算例；壁面边界未涉。
 * 工件：
   * `artifacts/xval_pressure_tensor_equilibrium/results.json`（全部点 + 判定 + 环境）
-  * `xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/{{predeclared.json, run_xval.py, derive_oss_pressure_tensor.py, fetch_ref.py, render_report.py, ref/*}}`
+  * `development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/{{predeclared.json, run_xval.py, derive_oss_pressure_tensor.py, fetch_ref.py, render_report.py, ref/*}}`
   * `src/tensorlbm/phasefield/pressure_tensor_equilibrium.py`、`tests/test_pressure_tensor_equilibrium_xval.py`
   * 图：`docs/figures/{STEM}_convergence.png`、`{STEM}_fields.png`
 

@@ -6,14 +6,14 @@ re-runs the frozen-phi stages too).  Writes
 ``artifacts/xval_pressure_tensor_equilibrium/coupled_laplace.json`` and the
 ref-vs-got table ``benchmark_table.csv``.
 
-    python xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_coupled_arm.py
+    python development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/run_coupled_arm.py
 """
 from __future__ import annotations
 import csv, json, os, sys, time
 import torch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 from tensorlbm.phasefield.pressure_tensor_equilibrium import run_coupled_droplet  # noqa: E402
 

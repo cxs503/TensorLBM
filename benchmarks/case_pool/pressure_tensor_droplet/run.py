@@ -4,7 +4,7 @@
 Anchor: ``XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT``.
 Model: free-energy binary LBM whose equilibrium carries the pressure tensor
 (OSS ``sailfish`` semantics, vendored at
-``xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src``).
+``development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/ref/sailfish_src``).
 
 This is the *solver-side* entry of the transplanted model (the xval driver in
 ``xval/...`` is the verification harness): it advances the coupled system,
