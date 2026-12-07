@@ -11,8 +11,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-ARTIFACTS_DIR = Path(__file__).resolve().parent.parent / "artifacts" / "p96w2_n05"
-FIGURES_DIR = Path(__file__).resolve().parent.parent / "outputs" / "figures" / "p96w2_n05"
+REPO_ROOT = Path(__file__).resolve().parents[3]
+ARTIFACTS_DIR = REPO_ROOT / "artifacts" / "p96w2_n05"
+FIGURES_DIR = REPO_ROOT / "outputs" / "figures" / "p96w2_n05"
 FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
 

@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P96W2-N05 Taylor–Aris ledger](migrations/p96w2-n05-taylor-aris-renderer-2026-12-08.json)
+places the historical renderer under development, preserves the report and figure locations,
+and identifies the missing raw inputs.
+
 The [P218-N06 rarefied slip-flow ledger](migrations/p218-n06-rarefied-slip-toolchain-2026-12-08.json)
 archives both report tools, preserves the published report URL and records the original evidence gaps.
 

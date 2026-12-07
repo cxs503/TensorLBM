@@ -101,7 +101,7 @@ $$D_{\text{eff}} = D + \frac{a^2 U^2}{48D}$$
 
 ## 4. 结果图
 
-历史图件保存在[图表清单](assets/taylor-aris/p96w2_n05/figures.json)。重新生成的图写入 `outputs/figures/p96w2_n05/`：
+历史图件保存在[图表清单](assets/taylor-aris/p96w2_n05/figures.json)。取得原始输入后，可用[历史出图工具](../development/verification/p96w2_n05_taylor_aris/gen_taylor_aris_figures.py)重新生成以下图件，输出至 `outputs/figures/p96w2_n05/`：
 - `c1_diffusion_validation.png`: 纯扩散 D_eff vs D
 - `c2_numerical_diffusion.png`: 数值扩散标定曲线
 - `c3_taylor_aris.png`: Taylor–Aris 实测 vs 解析
@@ -136,6 +136,8 @@ $$D_{\text{eff}} = D + \frac{a^2 U^2}{48D}$$
 **全部判据通过。**
 
 ## 审计链
+
+以下是原报告记录的运行和输出。本次目录检查核实了四张历史图的 PNG 内容，原始 JSON 和 CSV 尚未在 Git 树中找到，详见[案例登记](../benchmarks/cross_validation/p96w2_n05_taylor_aris_history/benchmark_case.json)。
 
 - 代码：`src/tensorlbm/scalar.py`（新建，22KB）
 - 测试：`tests/test_scalar_taylor_aris.py`（新建，16KB）
