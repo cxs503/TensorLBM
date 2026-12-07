@@ -1,0 +1,69 @@
+{
+  "code": "LBM-SPHERE-DRAG",
+  "title": "球绕流阻力系数关联验证",
+  "physics": "D3Q19 BGK 均匀流绕球，验证不同 Re 下 Cd 与 Schiller-Naumann 关联式吻合度",
+  "params": {
+    "Re": [
+      10,
+      50,
+      100
+    ],
+    "lattice": "D3Q19",
+    "diameter": [
+      40,
+      60,
+      80
+    ],
+    "collision": "BGK",
+    "force_method": "momentum_exchange",
+    "mem_variant": "wet_node",
+    "u_lb": 0.05,
+    "domain": "explicit pad=1.5 (domain=4D, transverse blockage 25%); was auto (bbox x3, streamwise x3.5, blockage ~33%)",
+    "steps": {
+      "Re10_D40": 3500,
+      "Re50_D60": 5250,
+      "Re100_D80": 7000
+    },
+    "steps_rationale": "steps = 1.25 x (domain_length/u_lb) = 1.25 x 70D: wake fills the 3.5D-long domain before the analysis window",
+    "pairing": "one run per (Re, D) pair: (10,40), (50,60), (100,80) — higher Re gets finer resolution, per spec suggested_command",
+    "fix_note": "R1 (m30460): mem_variant standard->wet_node (removes O(1/tau) free-stream background of the Ladd sum form) + explicit pad=1.5 (blockage 33%->25%)"
+  },
+  "ref": [
+    {
+      "quantity": "Cd",
+      "unit": "dimensionless",
+      "value": 4.151066,
+      "re": 10,
+      "source": "Schiller & Naumann (1933), as tabulated in Clift, Grace & Weber (1978), Bubbles, Drops and Particles, 2nd ed., Ch. 2",
+      "locator": "Cd = 24/Re * (1 + 0.15*Re^0.687) at Re=10",
+      "ref_correction": {
+        "original_value": 41.52,
+        "original_locator": "spec ref[1] 'Schiller-Naumann correlation, Ch. 2 (Re=10)'",
+        "reason": "设计值 41.52 为 10 倍小数点错位：24/10*(1+0.15*10^0.687) = 4.151066，41.52/4.151066 = 10.002。以核对值 4.151066 计分。"
+      }
+    },
+    {
+      "quantity": "Cd",
+      "unit": "dimensionless",
+      "value": 1.538096,
+      "re": 50,
+      "source": "Schiller & Naumann (1933), as tabulated in Clift, Grace & Weber (1978), Bubbles, Drops and Particles, 2nd ed., Ch. 2",
+      "locator": "Cd = 24/Re * (1 + 0.15*Re^0.687) at Re=50"
+    },
+    {
+      "quantity": "Cd",
+      "unit": "dimensionless",
+      "value": 1.091731,
+      "re": 100,
+      "source": "Schiller & Naumann (1933), as tabulated in Clift, Grace & Weber (1978), Bubbles, Drops and Particles, 2nd ed., Ch. 2",
+      "locator": "Cd = 24/Re * (1 + 0.15*Re^0.687) at Re=100"
+    }
+  ],
+  "ref_note": "spec 原 ref[0] value=24.0 为 Stokes 极限 (Re->0) 的 Cd，不对应本案例任一 Re（10/50/100），弃用；spec 原 ref[1] value=41.52 (Re=10) 为 10 倍错位，核对值 4.151066。Re=50/100 的核对值按同一关联式计算。",
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-SPHERE-DRAG/run.py --Re 10,50,100 --D 40,60,80 --method mem --out runs/LBM-SPHERE-DRAG",
+  "compute_estimate": "~30-90 min CPU (128 threads), 3 cases: 2.0M/6.8M/16.1M cells x 3500/5250/7000 steps"
+}
