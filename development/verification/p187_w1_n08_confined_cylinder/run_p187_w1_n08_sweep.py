@@ -6,7 +6,7 @@
 ``status=partial`` 写进 JSON，下一次调用从断点续跑，直到 ``status=done``。
 
 用法：
-    python scripts/run_p187_w1_n08_sweep.py --time-budget 85 --workers 12
+    python development/verification/p187_w1_n08_confined_cylinder/run_p187_w1_n08_sweep.py --time-budget 85 --workers 12
 重复调用直到打印 ``ALL DONE``。
 """
 
@@ -20,7 +20,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 OUT_DIR = ROOT / "runs" / "p187_w1_n08"
 
 DEFAULT_HDS = (4.0, 6.0, 8.0, 12.0, 16.0, 24.0)
@@ -45,7 +45,7 @@ def is_done(jpath: Path) -> bool:
 def launch(hd: float, dia: int, args) -> dict:
     jpath, ckpt, logp = case_paths(hd, dia)
     cmd = [
-        sys.executable, str(ROOT / "scripts" / "run_p187_w1_n08_case.py"),
+        sys.executable, str(Path(__file__).resolve().with_name("run_p187_w1_n08_case.py")),
         "--h-over-d", str(hd), "--diameter", str(dia),
         "--re", str(args.re), "--pr", str(args.pr), "--u-in", str(args.u_in),
         "--upstream-d", str(args.upstream_d), "--downstream-d", str(args.downstream_d),

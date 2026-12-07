@@ -4,7 +4,7 @@
 用途：扫掠未跑满时也要有**程序化、可审计**的判据 JSON 与图（honest partial）。
 所有数字来自 ``runs/p187_w1_n08/*.json``（零手抄）。
 
-    python scripts/finalize_p187_w1_n08.py --min-t 80 --grid 11
+    python development/verification/p187_w1_n08_confined_cylinder/finalize_p187_w1_n08.py --min-t 80 --grid 11
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.confined_cylinder_law import (  # noqa: E402

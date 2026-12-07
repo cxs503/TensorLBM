@@ -6,6 +6,12 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P187 confined-cylinder ledger](migrations/p187-confined-cylinder-tools-2026-12-07.json)
+places the complete five-tool campaign under development and retains the
+published report URL. The raw sweep, generated tables and original figure
+remain missing. The registered case retains the reported failures and withheld
+criteria.
+
 The [MCMP Poiseuille evidence ledger](migrations/m30524-mcmp-poiseuille-discovery-2026-12-07.json)
 indexes the historical campaign and its tracked key-cell measurements. It
 preserves the published report URL, the recorded failure and the missing

@@ -9,7 +9,7 @@
 * ``runs/p187_w1_n08/summary.json``：图表数据与诊断（Re/S t/一致性）
 
 用法：
-    python scripts/analyze_p187_w1_n08.py --metric balance
+    python development/verification/p187_w1_n08_confined_cylinder/analyze_p187_w1_n08.py --metric balance
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.confined_cylinder_law import (  # noqa: E402
