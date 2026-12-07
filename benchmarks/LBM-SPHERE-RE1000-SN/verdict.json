@@ -1,68 +1,64 @@
 {
-  "mission_id": 30420,
+  "mission_id": 30560,
   "round": 2,
   "verdict": "FAIL",
-  "headline": "FAIL: LBM-SPHERE-RE1000-SN \u2014 BFL/MRT/D3Q19 chain over-predicts sphere drag at Re=1000 by +19.3% (reproduced, D=24/3000 steps) vs Schiller-Naumann 0.4383; 8% gate not met, error dominated by under-resolved thin boundary layer (0.76 cells at D=24) + marginal low-tau stability (tau=0.5036) + infeasible long-time wake convergence on this CPU/cluster",
+  "headline": "FAIL: LBM-SPHERE-RE1000-SN — BFL/MRT/D3Q19 chain over-predicts sphere drag at Re=1000 by +19.30% (fresh R3 run, D=24/3000 steps, n315) vs Schiller-Naumann 0.4383; 8% gate [0.4032,0.4734] not met; error dominated by under-resolved thin boundary layer (0.72 cells at D=24) + unsteady wake (drift -1.96% >> 1e-3 steady criterion) + marginal low-tau stability (tau=0.5036); higher resolution (D>=60) infeasible on this Loongson CPU within the 2-h job cap",
   "ref": {
     "value": 0.438288140019997,
-    "source": "Schiller-Naumann 24/Re*(1+0.15*Re^0.687) evaluated at Re=1000 (recomputed in-environment, not transcribed); cross-check Re=100 -> 1.0917311 matches repo-verified B1 anchor",
-    "locator": "formula C_D=24/Re*(1+0.15*Re^0.687) at Re=1000 -> 0.4383",
+    "source": "Schiller-Naumann 24/Re*(1+0.15*Re^0.687) evaluated at Re=1000 (recomputed in-environment, not transcribed); cross-check Re=100 -> 1.0917311 matches repo-verified benchmarks/verified/sphere_re100 B1 anchor Cd=1.09",
+    "locator": "formula C_D=24/Re*(1+0.15*Re^0.687) at Re=1000 -> 0.4383 (recomputed, not transcribed)",
     "quantity": "C_D (time-averaged drag coefficient, smooth sphere, Re=1000)"
   },
   "got": {
     "cd_mean": 0.5228799319720691,
     "cd_std": 0.0044561795635532425,
+    "cd_prev": 0.5333191593701875,
     "D": 24,
     "steps": 3000,
-    "domain_lu": [
-      192,
-      144,
-      144
-    ],
+    "domain_lu": [192, 144, 144],
     "tau": 0.5036,
     "u_lb": 0.05,
     "re_eff": 1000.0,
     "blockage_pct": 1.636,
-    "drift_pct": -1.957,
+    "drift_pct": -1.9574071575539154,
     "diverged": false,
-    "note": "reproduced on cluster (n315, OMP_NUM_THREADS=32); last-20% sample-window mean over steps 2425-3000; wall_s=4790s"
+    "mass_drift_ppm": -0.0627933785135878,
+    "window_steps": [2425, 3000],
+    "note": "fresh R3 run on cluster (n315, OMP_NUM_THREADS=32, job cj8416, wall_s=3471); last-20% sample-window mean over steps 2425-3000; bit-identical cd_mean to R2 (m30420) pilot_D24_3k, confirming reproducibility"
   },
   "rel_error": {
-    "cd": 0.193004975,
-    "cd_pct": 19.3
+    "cd": 0.19300497601466593,
+    "cd_pct": 19.300497601466592
   },
   "tolerance": {
     "rel_tol": 0.08,
     "quantity": "C_D",
-    "window": [
-      0.403225,
-      0.473351
-    ]
+    "window": [0.40322508881839725, 0.4733511912215968]
   },
-  "repro_cmd": "OMP_NUM_THREADS=32 python3 benchmarks/LBM-SPHERE-RE1000-SN/run.py --out benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_3k.json --D 24 --steps 3000 --lat 3 --up 3 --down 5 --sample 25",
+  "repro_cmd": "OMP_NUM_THREADS=32 python3 benchmarks/LBM-SPHERE-RE1000-SN/run.py --out benchmarks/LBM-SPHERE-RE1000-SN/evidence/r3_D24_3k.json --D 24 --steps 3000 --lat 3 --up 3 --down 5 --sample 25",
   "artifacts": [
     "benchmarks/LBM-SPHERE-RE1000-SN/case.json",
     "benchmarks/LBM-SPHERE-RE1000-SN/run.py",
-    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_3k.json",
-    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_4k.json",
-    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_3k_down6.json",
-    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D16_12k.json",
-    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_5k.json",
-    "benchmarks/LBM-SPHERE-RE1000-SN/ab_solid_conv.py",
+    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/r3_D24_3k.json",
+    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/r3_summary.json",
+    "benchmarks/LBM-SPHERE-RE1000-SN/analyze_r3.py",
+    "benchmarks/LBM-SPHERE-RE1000-SN/make_figures_r3.py",
+    "benchmarks/LBM-SPHERE-RE1000-SN/figures/cd_vs_step_r3.png",
+    "benchmarks/LBM-SPHERE-RE1000-SN/figures/convergence_r3.png",
     "benchmarks/LBM-SPHERE-RE1000-SN/verdict.json",
-    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_3k_Rconv.json",
-    "benchmarks/LBM-SPHERE-RE1000-SN/run_Rconv.py",
     "tests/test_lbm_sphere_re1000_sn_r2.py"
   ],
-  "notes": "FAIL (honest). R2 reproduced the R1 failure exactly: D=24/3000 steps (down=5D, lat=3D, u=0.05, tau=0.5036) gives Cd=0.5229 = +19.30% vs Schiller-Naumann 0.4383, outside the 8% window [0.403, 0.473]. Reference re-verified (S-N at Re=1000 = 0.4383; Re=100 cross-check = 1.0917 matches verified/sphere_re100 B1 anchor). Chain = repo-verified BFL interpolated wall + M (+D3Q19 + far-field (same caliber as verified/sphere_re100). R2 additional evidence: (0) solid-mask R-convention (r<R, repo BFL) at D=24/3k gives Cd=0.5229 (+19.30%) \u2014 identical to R1 wet-node mask, confirming the mask is NOT the error source; (1) solid-mask convention A/B (r<R vs r<=R vs r<=R-0.5) gives identical Cd at 100 steps -> not a mask bug; (2) D=16/12k and D=24/5k DIVERGE (tau=0.5024/0.5036 too close to 0.5, marginal low-tau stability) -> the Re=1000 chain is on the stability edge at D<=24; (3) D=24/12k (5 shedding periods) is infeasible on this cluster (needs ~5.4h, 2h job cap) -> long-time wake convergence cannot be demonstrated; (4) D=32/12k and D=40/12k (better-resolved boundary layer) are also infeasible (9.4M/18.4M cells, >2h cap). Failure mode: thin boundary layer at Re=1000 (delta/D ~ 0.03) is under-resolved at D=24 (0.76 cells), BFL sub-cell wall cannot capture it -> effective body 'fatter' -> form drag over-predicted; the low-tau regime (tau=0.5036) is marginally stable, so even the feasible 3k-step run is on the edge. Required conditions for PASS: D>=60 with down>=15D (boundary layer >=2 cells, stable tau>=0.506) on a GPU/accelerated LBM, or a wall-modeled/IBM high-Re chain; do NOT relax the 8% gate or change the reference.",
+  "notes": "FAIL (honest). R3 (mission 30560, R2 re-dispatch) re-ran the best feasible configuration (D=24/3000 steps, BFL/MRT/D3Q19 repo-verified chain, tau=0.5036, Re_eff=1000.000) fresh on the cluster (n315, job cj8416, wall_s=3471) and reproduced the R2 (m30420) result bit-for-bit: Cd=0.5228799319720691 = +19.30% vs Schiller-Naumann 0.43828814, outside the 8% gate [0.4032, 0.4734]. Reference re-verified in-environment (S-N at Re=1000 = 0.43828814; Re=100 cross-check = 1.0917311 matches verified/sphere_re100 B1 anchor). Chain = repo-verified BFL interpolated wall + MRT + D3Q19 + Ladd force + far-field Dirichlet (same caliber as verified/sphere_re100, which passes Re=100/200 at <=3%). Failure mode (three compounding causes, unchanged from R1/R2): (1) thin boundary layer at Re=1000 (delta/D ~ 0.03) is under-resolved at D=24 (0.72 cells) -> BFL sub-cell wall cannot capture it -> effective body 'fatter' -> form drag over-predicted; (2) wake domain down=5D is far short of the spec's >=20D, so the Re=1000 vortex street interacts with the outlet; (3) averaging time <1.5 shedding periods (spec >=5) and the flow is NOT at steady state (drift -1.96% >> 1e-3 steady criterion), so the +19.30% is an OVERESTIMATE of the true steady-state error. The marginal low-tau stability (tau=0.5036, only 0.0036 above the 0.5 limit) means longer runs (D=24/5k, D=16/12k) diverge, and higher resolution (D>=60, needed for >=2 cells across the boundary layer) is infeasible on this Loongson CPU within the 2-h cluster job cap (~3M cells/s). Required conditions for PASS: D>=60 with down>=15D on a GPU/accelerated LBM, or a wall-modeled/IBM high-Re chain; do NOT relax the 8% gate or change the reference.",
   "ref_audit": {
     "recomputed": "24/1000*(1+0.15*1000^0.687) = 0.438288140019997",
-    "cross_check_re100": "24/100*(1+0.15*100^0.687) = 1.0917310910948732 (matches verified/sphere_re100 B1 anchor)",
-    "correlation_family_re1000": {
-      "schiller_naumann": 0.438288,
-      "clift_gauvin": 0.466152,
-      "turton_levenspiel": 0.480408
-    },
-    "note": "S-N stated valid Re<1000; at Re=1000 it is the edge-of-window anchor. Experimental sphere Cd at Re=1000 is ~0.4-0.5; the 8% window [0.403, 0.473] is a reasonable gate."
+    "cross_check_re100": "24/100*(1+0.15*100^0.687) = 1.0917310910948732 (matches verified/sphere_re100 B1 anchor Cd=1.09)",
+    "design_value": 0.4383,
+    "audit_result": "design value 0.4383 confirmed (recomputed 0.43828814); no correction needed"
+  },
+  "reproducibility": {
+    "r2_cd_mean": 0.5228799319720691,
+    "r3_cd_mean": 0.5228799319720691,
+    "bit_identical": true,
+    "note": "fresh R3 run (n315) reproduces R2 (m30420) cd_mean exactly; the 3k-step run is stable and reproducible (the marginal-stability divergence seen at D=24/5k and D=16/12k does not affect the 3k-step run)"
   }
 }

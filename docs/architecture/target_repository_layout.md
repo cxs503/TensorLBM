@@ -6,6 +6,8 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [sphere Re=1000 evidence ledger](migrations/m30608-concurrent-sphere-intake-2026-12-08.json) preserves the concurrent campaign, links its R3 failure and the two regenerated plots, and records the missing R4 run.
+
 The [FCM particle suspension ledger](migrations/fcm-particle-suspension-toolchain-2026-12-07.json)
 places both campaign tools beside the historical report builder,
 keeps the report URL stable and records the failed gates and missing original outputs.

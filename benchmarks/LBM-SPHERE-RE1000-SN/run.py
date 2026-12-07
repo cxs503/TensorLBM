@@ -79,10 +79,10 @@ def cd_ref_family(re: float) -> float:
 
 
 def build_domain(D: int, lat: float, up: float, down: float) -> tuple[int, int, int]:
-    """Domain in lattice cells: (up+down)*D in x, 2*lat*D in y/z."""
-    nz = int(round((up + down) * D))
+    """Domain in lattice cells: (up+down)*D in x (flow dir), 2*lat*D in y/z."""
+    nx = int(round((up + down) * D))
     ny = int(round(2 * lat * D))
-    nx = int(round(2 * lat * D))
+    nz = int(round(2 * lat * D))
     return nz, ny, nx
 
 
@@ -112,7 +112,8 @@ def run_case(
     cy_lb = lat * D
     cz_lb = lat * D
 
-    # ---- solid mask (wet-node convention: solid cells inside R-0.5) ----
+    # ---- solid mask (repo BFL convention: solid cells inside R, matching
+    #      compute_q_sphere's fluid/solid classification dist<=R^2) ----
     zz, yy, xx = torch.meshgrid(
         torch.arange(nz, device=dev),
         torch.arange(ny, device=dev),
@@ -120,7 +121,7 @@ def run_case(
         indexing="ij",
     )
     r2 = (xx - cx_lb) ** 2 + (yy - cy_lb) ** 2 + (zz - cz_lb) ** 2
-    solid = r2 <= (R_lb - 0.5) ** 2
+    solid = r2 < R_lb**2
     del zz, yy, xx, r2
     n_solid = int(solid.sum().item())
 
