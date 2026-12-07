@@ -90,6 +90,8 @@ def run_case(
     f = equilibrium(rho, ux0, uy0)  # feq 初值即可（瞬态 ~10τ 内消失）
 
     mass0 = float(f.sum().item())
+    _, initial_ux, initial_uy = macroscopic(f)
+    initial_energy = float((0.5 * (initial_ux.square() + initial_uy.square())).mean().item())
     e0_theory = u0 * u0 / 4.0  # 0.5·mean(sin²) = 1/4
     umax0_meas = float(ux0.abs().max().item())  # y=H/4 处 sin 峰值恰在格点上
 
@@ -160,7 +162,7 @@ def run_case(
         "err_e_pct": err_e_pct,
         "r2_e": r2_e,
         "e0_theory": e0_theory,
-        "e0_meas": energies[0],
+        "e0_meas": initial_energy,
         "umax0_theory": u0,
         "umax0_meas": umax0_meas,
         "mass_drift_rel": (mass_end - mass0) / mass0,
