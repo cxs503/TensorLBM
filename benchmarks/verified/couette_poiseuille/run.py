@@ -215,11 +215,20 @@ def run_case(
     profile_max_rel = profile_max_abs / u_scale
 
     # Extremum: discrete peak row vs analytic vertex (clipped to the channel).
-    y_peak = float(y_star[int(torch.argmax(u_num))])
+    peak_index = int(torch.argmax(u_num))
+    y_peak = float(y_star[peak_index])
+    # Supplement the discrete gate with a local vertex on equally spaced rows.
+    # A boundary maximum has no two-sided stencil.
+    fitted_peak = None
+    if 0 < peak_index < len(u_num) - 1:
+        left, middle, right = u_num[peak_index - 1:peak_index + 2].tolist()
+        curvature = (left - middle) + (right - middle)
+        if curvature < 0:
+            fitted_peak = y_peak + 0.5 * (left - right) / curvature
     if g > 0.0:
         y_v_exact = H / 2.0 + nu * u_wall / (g * H)
     else:
-        y_v_exact = H  # pure Couette: maximum at the sliding plate
+        y_v_exact = H if u_wall > 0 else 0.0  # convex or linear: compare wall velocities
     y_v_exact = min(max(y_v_exact, 0.0), H)
     peak_pos_err = abs(y_peak - y_v_exact) / H
 
@@ -272,6 +281,7 @@ def run_case(
             "profile_max_abs": profile_max_abs,
             "profile_max_rel": profile_max_rel,
             "peak_y_star": y_peak,
+            "peak_y_star_quadratic": fitted_peak,
             "peak_y_star_exact": y_v_exact,
             "peak_pos_rel_err": peak_pos_err,
             "u_wall_node": u_wall_node,
