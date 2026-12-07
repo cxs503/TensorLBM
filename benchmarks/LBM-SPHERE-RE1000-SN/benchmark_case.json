@@ -1,0 +1,36 @@
+{
+  "scope": "Historical smooth-sphere Re=1000 drag campaign. The tracked pilots and R2 verdict document a failed 8% gate, unstable cases and limited wake convergence. The original verdict also cites two untracked pilot files.",
+  "criteria": {
+    "drag_relative_error_max": 0.08,
+    "historical_recorded_verdict": "FAIL",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-SPHERE-RE1000-SN/run.py",
+    "benchmarks/LBM-SPHERE-RE1000-SN/run_Rconv.py",
+    "benchmarks/LBM-SPHERE-RE1000-SN/ab_solid_conv.py",
+    "benchmarks/LBM-SPHERE-RE1000-SN/analyze_r2.py",
+    "benchmarks/LBM-SPHERE-RE1000-SN/make_figures.py",
+    "tests/test_lbm_sphere_re1000_sn_r2.py"
+  ],
+  "config": [
+    "benchmarks/LBM-SPHERE-RE1000-SN/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-SPHERE-RE1000-SN/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/LBM-SPHERE-RE1000-SN/verdict.json",
+    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D16_12k.json",
+    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_3k.json",
+    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_3k_Rconv.json",
+    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_3k_u01.json",
+    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_5k.json"
+  ],
+  "evidence": [
+    "benchmarks/LBM-SPHERE-RE1000-SN/report_r2.json",
+    "docs/m30420/report_r2.json",
+    "docs/m30420/verdict_r2.json"
+  ]
+}
