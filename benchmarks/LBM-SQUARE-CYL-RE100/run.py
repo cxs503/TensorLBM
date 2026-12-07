@@ -93,8 +93,13 @@ def pipeline_step(f: torch.Tensor, tau: float, u_in: float, mask: torch.Tensor):
     return f, fx, fy
 
 
-def run(case: dict, out_dir: Path, snapshot: bool = True,
-        checkpoint_every: int = 2000, resume: bool = False):
+def run(
+    case: dict,
+    out_dir: Path,
+    snapshot: bool = True,
+    checkpoint_every: int = 2000,
+    resume: bool = False,
+):
     p = case["params"]
     D = int(p["D"])
     re = float(p["Re"])
@@ -163,7 +168,7 @@ def run(case: dict, out_dir: Path, snapshot: bool = True,
         if step % 2000 == 0:
             rate = (step - start_step) / max(time.time() - t0, 1e-9)
             eta = (steps - step) / max(rate, 1e-9)
-            print(f"[step {step}/{steps}] {rate:.1f} steps/s, ETA {eta/60:.1f} min", flush=True)
+            print(f"[step {step}/{steps}] {rate:.1f} steps/s, ETA {eta / 60:.1f} min", flush=True)
     elapsed = time.time() - t0
     if not bool(torch.isfinite(f).all().item()):
         raise RuntimeError(f"D={D}: non-finite populations after {steps} steps")
@@ -191,7 +196,9 @@ def run(case: dict, out_dir: Path, snapshot: bool = True,
 
     np.savez_compressed(
         out_dir / "series.npz",
-        cd=cd_series, cl=cl_series, analyze_from=w0,
+        cd=cd_series,
+        cl=cl_series,
+        analyze_from=w0,
         steps=np.arange(1, steps + 1, dtype=np.int64),
     )
 
@@ -209,8 +216,15 @@ def run(case: dict, out_dir: Path, snapshot: bool = True,
         dudy = np.gradient(ux, axis=0)
         np.savez_compressed(
             out_dir / "field.npz",
-            ux=ux, uy=uy, vort=dvdx - dudy,
-            x_cyl=x_cyl, y_cyl=y_cyl, D=D, u_in=u_in, x0=x0, y0=y0,
+            ux=ux,
+            uy=uy,
+            vort=dvdx - dudy,
+            x_cyl=x_cyl,
+            y_cyl=y_cyl,
+            D=D,
+            u_in=u_in,
+            x0=x0,
+            y0=y0,
         )
 
     res = {
@@ -271,9 +285,7 @@ def run(case: dict, out_dir: Path, snapshot: bool = True,
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(
-        description="Square cylinder, Re=100, BGK, blockage 1/40"
-    )
+    ap = argparse.ArgumentParser(description="Square cylinder, Re=100, BGK, blockage 1/40")
     ap.add_argument("--case", default=str(Path(__file__).resolve().parent / "case.json"))
     ap.add_argument("--out", default="runs/LBM-SQUARE-CYL-RE100")
     ap.add_argument("--steps", type=int, default=None, help="override case.json steps (smoke test)")

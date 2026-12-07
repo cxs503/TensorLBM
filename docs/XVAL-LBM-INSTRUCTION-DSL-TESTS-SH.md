@@ -121,6 +121,8 @@ figures/poiseuille_taylor_green.png；复跑 `python benchmarks/xval_instruction
 
 ### 7.2 入口与复现命令（repro_cmd）
 
+当前 GitHub 检查使用固定的 [pylbm 源码提交](https://github.com/pylbm/pylbm/tree/f9f5d1647ccc10aa2fc7a93690cc56450432ee24)和 Open MPI。已有该源码检出的本地环境可设置 `PYLBM_CACHE` 为其绝对路径，并安装其 Python 依赖和 MPI 运行库。本页前文保留历史运行的环境与结果。
+
 ```bash
 # 1) 三条锚点 + pylbm 算子对表（约 35 s，CPU）
 python3 benchmarks/xval_instruction_dsl/run_xval.py

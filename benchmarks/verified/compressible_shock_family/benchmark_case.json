@@ -1,0 +1,46 @@
+{
+  "scope": "P19-N04 normal-shock scan, double Mach reflection and forward-facing step. Archived fields and gate evaluation are retained. The six figures and replay receipt come from reassembling the archived fields.",
+  "criteria": {
+    "definition": "The original gate and threshold for each measurement is listed in gates_verified.json.",
+    "archived_gate_counts": {
+      "passed": 11,
+      "total": 12
+    },
+    "known_failing_gate": {
+      "id": "FFS-02",
+      "threshold_degrees": 1.0
+    },
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/verified/compressible_shock_family/run_family.py",
+    "benchmarks/verified/compressible_shock_family/analyze_family.py",
+    "benchmarks/verified/compressible_shock_family/make_report.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/verified/compressible_shock_family/README.md",
+    "benchmarks/verified/compressible_shock_family/REPORT.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/verified/compressible_shock_family/result.json",
+    "benchmarks/verified/compressible_shock_family/gates_verified.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/p19n04-compressible-shock-figures-2026-12-07.json",
+    "benchmarks/verified/compressible_shock_family/out/normal_shock.json",
+    "benchmarks/verified/compressible_shock_family/out/fields/dmr_240x60.npz",
+    "benchmarks/verified/compressible_shock_family/out/fields/dmr_360x90.npz",
+    "benchmarks/verified/compressible_shock_family/out/fields/dmr_480x120.npz",
+    "benchmarks/verified/compressible_shock_family/out/fields/ffs_150x50.npz",
+    "benchmarks/verified/compressible_shock_family/out/fields/ffs_225x75.npz",
+    "benchmarks/verified/compressible_shock_family/out/fields/ffs_300x100.npz",
+    "benchmarks/verified/compressible_shock_family/figures/dmr_convergence.png",
+    "benchmarks/verified/compressible_shock_family/figures/dmr_density.png",
+    "benchmarks/verified/compressible_shock_family/figures/ffs_convergence.png",
+    "benchmarks/verified/compressible_shock_family/figures/ffs_density.png",
+    "benchmarks/verified/compressible_shock_family/figures/normal_shock_scan.png",
+    "benchmarks/verified/compressible_shock_family/figures/slip_line_score.png"
+  ]
+}

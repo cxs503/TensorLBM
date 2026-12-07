@@ -6,7 +6,7 @@ instruction text only (no case-specific Python):
 
 1. **Scheme semantics vs the OSS reference.**  The very instruction text that
    TensorLBM executes is translated programmatically into a ``pylbm`` scheme
-   dictionary (``pylbm`` = ``/root/oss-cache/pylbm``, commit ``f9f5d16``) and
+   dictionary (pylbm commit ``f9f5d16`` in hosted CI) and
    ``pylbm`` recomputes the moment matrix ``M``, the rest equilibrium (= the
    lattice weights) and the population equilibrium ``f_eq = M^-1 . EQ``.  The
    translation is mechanical: velocity numbers are recovered from
@@ -71,8 +71,7 @@ from tensorlbm.instruction_dsl import (  # noqa: E402
 
 FEATURE_SLUG = "XVAL-LBM-INSTRUCTION-DSL-TESTS-SH"
 OUT_DIR = ROOT / "artifacts" / "xval_instruction_dsl"
-PYLBM_CACHE = Path(os.environ.get("PYLBM_CACHE", "/root/oss-cache/pylbm"))
-PYLBM_STUB = ROOT / "tools" / "xval_pylbm_stub"
+PYLBM_CACHE = Path(os.environ.get("PYLBM_CACHE", Path.home() / "oss-cache" / "pylbm"))
 
 #: declared before any run (owner精度标准: > 15 % unacceptable)
 THRESHOLDS = {
@@ -121,12 +120,26 @@ QUICK_STEPS = {"poiseuille_ny22": 4000, "poiseuille_ny32": 8000}
 # ---------------------------------------------------------------------------
 def pylbm_reference(prog) -> Dict[str, Any]:
     """Rebuild the same scheme with pylbm and return the comparison numbers."""
-    sys.path.insert(0, str(PYLBM_STUB))
-    sys.path.insert(0, str(PYLBM_CACHE))
     import sympy as sp  # noqa: PLC0415
+    from mpi4py import MPI  # noqa: PLC0415
 
-    import pylbm  # noqa: PLC0415
-    from pylbm.stencil import Velocity  # noqa: PLC0415
+    mpi_library = MPI.Get_library_version().strip("\0\n")
+    cache = PYLBM_CACHE.resolve()
+    use_cache = (cache / "pylbm" / "__init__.py").is_file()
+    if not use_cache and "PYLBM_CACHE" in os.environ:
+        raise FileNotFoundError(f"pylbm source is missing from PYLBM_CACHE: {cache}")
+    if use_cache:
+        sys.path.insert(0, str(cache))
+    try:
+        import pylbm  # noqa: PLC0415
+        from pylbm.stencil import Velocity  # noqa: PLC0415
+    finally:
+        if use_cache:
+            sys.path.remove(str(cache))
+
+    reference_path = Path(pylbm.__file__).resolve().parents[1]
+    if use_cache and reference_path != cache:
+        raise ImportError(f"pylbm loaded from {reference_path}, expected {cache}")
 
     pylbm.utils.log.setLevel(logging.ERROR)
 
@@ -186,15 +199,15 @@ def pylbm_reference(prog) -> Dict[str, Any]:
         "reference": {
             "package": "pylbm",
             "version": getattr(pylbm, "__version__", "unknown"),
-            "path": str(PYLBM_CACHE),
-            "commit": _git_head(PYLBM_CACHE),
+            "path": str(reference_path),
+            "commit": _git_head(reference_path),
             "entry_points": {
                 "scheme": "pylbm/scheme.py:506 _create_moments_matrices",
                 "equilibrium": "pylbm/scheme.py:238 _get_equilibrium",
                 "stencil": "pylbm/stencil.py:643 Stencil.__init__",
                 "validator": "pylbm/validator.py:187 validate",
             },
-            "offline_shim": "tools/xval_pylbm_stub/mpi4py (single-rank no-op, import only)",
+            "mpi_library": mpi_library,
         },
         "velocity_numbers": vel_idx,
         "moment_matrix_max_abs_diff": float(np.max(np.abs(M_ref - dsl.M))),

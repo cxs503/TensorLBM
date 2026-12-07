@@ -40,10 +40,7 @@ from tensorlbm.d2q9 import equilibrium, macroscopic
 def _load_pipeline_step():
     """Import ``pipeline_step`` from the benchmark script (no side effects)."""
     run_path = (
-        Path(__file__).resolve().parents[1]
-        / "benchmarks"
-        / "LBM-SQUARE-CYL-RE100"
-        / "run.py"
+        Path(__file__).resolve().parents[1] / "benchmarks" / "LBM-SQUARE-CYL-RE100" / "run.py"
     )
     spec = importlib.util.spec_from_file_location("_square_cyl_re100_run", run_path)
     mod = importlib.util.module_from_spec(spec)

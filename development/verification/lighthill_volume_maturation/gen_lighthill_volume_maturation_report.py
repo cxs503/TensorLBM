@@ -3,7 +3,7 @@
 Every number in the report is injected from
 ``artifacts/m9740/lighthill_volume_maturation_results.json`` (no hand copying).
 
-Run:  python scripts/gen_lighthill_volume_maturation_report.py
+Run:  python development/verification/lighthill_volume_maturation/gen_lighthill_volume_maturation_report.py
 """
 
 from __future__ import annotations
@@ -11,8 +11,9 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+from pathlib import Path
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.fspath(Path(__file__).resolve().parents[3])
 JSON = os.path.join(ROOT, "artifacts", "m9740", "lighthill_volume_maturation_results.json")
 OUT = os.path.join(ROOT, "docs", "lighthill_volume", "MATURATION_REPORT.md")
 
@@ -40,7 +41,7 @@ rows.append(f"**节点**: {D['mission']} — {D['node']}  ")
 rows.append("**仓库**: TensorLBM（继承 P19-N06 FWH 面源链 + P171W1-N04 体积项初版）  ")
 rows.append(f"**模块**: `src/tensorlbm/lighthill_volume.py`  ")
 rows.append("**新增测试**: `tests/test_lighthill_volume_maturation.py`（23 用例）  ")
-rows.append("**驱动脚本**: `scripts/validate_lighthill_volume_maturation.py`  ")
+rows.append("**驱动脚本**: `development/verification/lighthill_volume_maturation/validate_lighthill_volume_maturation.py`  ")
 rows.append(f"**证据 JSON**: `artifacts/m9740/lighthill_volume_maturation_results.json`  ")
 rows.append(f"**commit**: `{D.get('git_commit')}`　**分支**: `{D.get('branch')}`  ")
 rows.append(f"**环境**: Python {D['python']}, NumPy {D['numpy']}, {D['platform']}\n")
@@ -121,8 +122,8 @@ rows.append(
 rows.append("### 2.3 工具链与可复现性\n")
 rows.append(
     "Python + NumPy/SciPy(Hankel) + matplotlib；全部数值由 "
-    "`scripts/validate_lighthill_volume_maturation.py` 一次跑出并写 JSON，"
-    "本报告的表格由 `scripts/gen_lighthill_volume_maturation_report.py` 从 JSON 注入。"
+    "`development/verification/lighthill_volume_maturation/validate_lighthill_volume_maturation.py` 一次跑出并写 JSON，"
+    "本报告的表格由 `development/verification/lighthill_volume_maturation/gen_lighthill_volume_maturation_report.py` 从 JSON 注入。"
     f"整脚本耗时 {D['elapsed_s']:.1f} s（单核）。"
     "测试：`pytest tests/test_lighthill_volume_maturation.py`（23 用例，≈53 s）。\n")
 

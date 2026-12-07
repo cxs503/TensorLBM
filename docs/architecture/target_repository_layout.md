@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [Lighthill volume verification ledger](migrations/lighthill-volume-toolchain-2026-12-07.json)
+places the four campaign tools in development, preserves both published
+report paths and records the missing original output bundles.
+
 The [m30580 papers retirement ledger](migrations/m30580-papers-root-retirement-2026-12-07.json)
 maps the complete Shan–Chen surface-tension campaign reintroduced by #3324
 to its benchmark owner. The original report has a commit-pinned URL, and the

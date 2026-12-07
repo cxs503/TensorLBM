@@ -1,0 +1,43 @@
+{
+  "scope": "Historical square-cylinder Re=100 pipeline. The initial failing report and the follow-up drag-only pass are retained separately. The stated reference provenance and raw simulation bundle require verification before current scientific acceptance.",
+  "criteria": {
+    "historical_scored_quantity": "Cd_mean",
+    "historical_drag_relative_tolerance": 0.05,
+    "historical_drag_relative_error": 0.0102,
+    "historical_strouhal_relative_error_unscored": 0.1317,
+    "reference_provenance": "unresolved",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-SQUARE-CYL-RE100/run.py",
+    "benchmarks/LBM-SQUARE-CYL-RE100/make_figures.py",
+    "docs/m30627/build_report.py",
+    "tests/test_square_cyl_re100_pipeline.py"
+  ],
+  "config": [
+    "benchmarks/LBM-SQUARE-CYL-RE100/case.json",
+    "benchmarks/LBM-SQUARE-CYL-RE100/_conv_D8.json",
+    "benchmarks/LBM-SQUARE-CYL-RE100/_conv_D12.json"
+  ],
+  "documentation": [
+    "docs/m30627/report.md"
+  ],
+  "reference_files": [],
+  "references": [
+    {
+      "title": "Norberg 2003 circular-cylinder paper checked against the archive citation",
+      "url": "https://doi.org/10.1016/S0889-9746(02)00099-3"
+    }
+  ],
+  "results": [
+    "benchmarks/LBM-SQUARE-CYL-RE100/report.json",
+    "benchmarks/LBM-SQUARE-CYL-RE100/verdict.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m30627-concurrent-square-cylinder-intake-2026-12-07.json",
+    "docs/m30627/figures/fig_cd_series.png",
+    "docs/m30627/figures/fig_cl_spectrum.png",
+    "docs/m30627/figures/fig_convergence.png",
+    "docs/m30627/figures/fig_velocity_field.png"
+  ]
+}

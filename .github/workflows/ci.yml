@@ -88,6 +88,19 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -e ".[dev,fused]"
+      - name: Install the pinned pylbm reference with Open MPI
+        shell: bash
+        run: |
+          revision=f9f5d1647ccc10aa2fc7a93690cc56450432ee24
+          reference_dir="$RUNNER_TEMP/pylbm-reference"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libopenmpi-dev
+          git init -q "$reference_dir"
+          git -C "$reference_dir" fetch --depth=1 https://github.com/pylbm/pylbm.git "$revision"
+          git -C "$reference_dir" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$reference_dir" rev-parse HEAD)" = "$revision"
+          python -m pip install "$reference_dir" "mpi4py==4.1.2"
+          echo "PYLBM_CACHE=$reference_dir" >> "$GITHUB_ENV"
       - name: Record test environment
         if: always()
         run: |

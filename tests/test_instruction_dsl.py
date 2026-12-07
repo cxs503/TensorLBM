@@ -254,23 +254,22 @@ def test_poiseuille_profile_matches_analytic_parabola():
 # cross-validation against the OSS reference implementation (pylbm)
 # ---------------------------------------------------------------------------
 def test_scheme_matches_pylbm_reference():
-    pytest.importorskip("sympy")
-    import sys
-    from pathlib import Path
+    import importlib.util
+    import os
 
-    root = Path(__file__).resolve().parents[1]
-    stub = root / "tools" / "xval_pylbm_stub"
-    cache = Path("/root/oss-cache/pylbm")
-    if not cache.is_dir():
-        pytest.skip("pylbm reference cache not available")
-    sys.path.insert(0, str(stub))
-    sys.path.insert(0, str(cache))
-    try:
-        from benchmarks.xval_instruction_dsl.run_xval import pylbm_reference  # noqa: PLC0415
-    except Exception as exc:  # pragma: no cover - import environment
-        pytest.skip(f"pylbm reference not importable: {exc}")
+    from benchmarks.xval_instruction_dsl.run_xval import PYLBM_CACHE, pylbm_reference
+
+    expected_revision = "f9f5d1647ccc10aa2fc7a93690cc56450432ee24"
+    hosted = os.environ.get("GITHUB_ACTIONS") == "true"
+    if not hosted and "PYLBM_CACHE" not in os.environ:
+        if not PYLBM_CACHE.is_dir() and importlib.util.find_spec("pylbm") is None:
+            pytest.skip("pylbm reference is unavailable in this local environment")
+
     prog = parse(program(UNIFORM_BODY))
     ref = pylbm_reference(prog)
+    if hosted:
+        assert ref["reference"]["commit"] == expected_revision
+    assert ref["reference"]["mpi_library"]
     assert ref["moment_matrix_max_abs_diff"] <= 1e-12
     assert ref["weights_max_abs_diff"] <= 1e-12
     assert ref["equilibrium_population_max_abs_diff"] <= 1e-12
