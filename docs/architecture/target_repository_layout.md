@@ -6,6 +6,9 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [GCI convention audit ledger](migrations/gci-convention-audit-placement-2026-12-08.json)
+archives the audit tool, preserves the report and figure URLs, and verifies its outputs before and after relocation.
+
 The [P96W2-N05 Taylor–Aris ledger](migrations/p96w2-n05-taylor-aris-renderer-2026-12-08.json)
 places the historical renderer under development, preserves the report and figure locations,
 and identifies the missing raw inputs.
