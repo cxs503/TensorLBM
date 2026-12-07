@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "base_main": "1cae48449d71325b797cf80fb9ec6bef1c3d6fd4",
+  "base_main_tree": "79281a977bfb2f6b235b9e625d85e08afe8022ef",
+  "previous_pr_head": "603828d56c2138451daa46b3b478349781973b0f",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_on_main": 415,
+  "tracked_scripts_on_prior_candidate": 401,
+  "tracked_scripts_after": 395,
+  "entries": [
+    {
+      "old_path": "scripts/p299w4_n03_alm_propeller_study.py",
+      "new_path": "development/verification/p299w4_n03_alm_propeller/p299w4_n03_alm_propeller_study.py",
+      "git_blob": "dbf8dfa8a7be5e6131ce2015cc83953165da0798",
+      "git_mode": "100644",
+      "original_size_bytes": 44624,
+      "original_sha256": "7f6ca871e56d7a9dd14b6032b139eba171e4c245dfaf2ddf290ff441d96fefdc",
+      "new_sha256": "434139ea48de5b24c2ea63bf137a74da981fd4088af9184818d186122e461fb7",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/scripts/p299w4_n03_alm_propeller_study.py"
+    },
+    {
+      "old_path": "scripts/p299w4_n03_provenance.py",
+      "new_path": "development/verification/p299w4_n03_alm_propeller/p299w4_n03_provenance.py",
+      "git_blob": "20fa010a892cec798830b8758851ded6cf467ddd",
+      "git_mode": "100644",
+      "original_size_bytes": 1665,
+      "original_sha256": "382286ea769c211823f98dfe0b9d33d980a732df08e43e04243a2da7a24fb166",
+      "new_sha256": "402ddea2ae3e938ed2c51c3ef6d96c436ce2714a8ebbd5d350ac5fd84d072f28",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/scripts/p299w4_n03_provenance.py"
+    },
+    {
+      "old_path": "scripts/p66_w2_n04_check_report.py",
+      "new_path": "development/verification/p66_w2_n04_ice_resistance/p66_w2_n04_check_report.py",
+      "git_blob": "839b14f6c9da20b7d24620236a32e6d8c0b76cfa",
+      "git_mode": "100644",
+      "original_size_bytes": 908,
+      "original_sha256": "0d369fcae1c65e2b587fb3dd42e67f3c65e27f537ebe8f366c9c408cb296a0a2",
+      "new_sha256": "0d369fcae1c65e2b587fb3dd42e67f3c65e27f537ebe8f366c9c408cb296a0a2",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/scripts/p66_w2_n04_check_report.py"
+    },
+    {
+      "old_path": "scripts/p66_w2_n04_dem_run.py",
+      "new_path": "development/verification/p66_w2_n04_ice_resistance/p66_w2_n04_dem_run.py",
+      "git_blob": "bd307ebe30966dff0fe530119da845fad3290c59",
+      "git_mode": "100644",
+      "original_size_bytes": 2832,
+      "original_sha256": "dd6f7ba15473322e04736ac3b85552626a2db540f63a5622fe7598a0e7a9428f",
+      "new_sha256": "65a531b5d29f0e92e1d49c520488114efb8bc4612e17bcbaf5e62ddad9de9752",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/scripts/p66_w2_n04_dem_run.py"
+    },
+    {
+      "old_path": "scripts/p66_w2_n04_lbm_study.py",
+      "new_path": "development/verification/p66_w2_n04_ice_resistance/p66_w2_n04_lbm_study.py",
+      "git_blob": "cd34224c871b3dee9d57ea51a11c68533d757d5d",
+      "git_mode": "100644",
+      "original_size_bytes": 3377,
+      "original_sha256": "1f2fd204c2660359b5e3bba3edbedb590354485f26075ec60462b69d8175b1c4",
+      "new_sha256": "6e65032847ec5e78801b5f7a3e6f948f25a70dc7ff0e6a665f47012a0bd8d9f0",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/scripts/p66_w2_n04_lbm_study.py"
+    },
+    {
+      "old_path": "scripts/p66_w2_n04_post_report.py",
+      "new_path": "development/verification/p66_w2_n04_ice_resistance/p66_w2_n04_post_report.py",
+      "git_blob": "cec734ac7745f620f03ac2420c05d0f3b72c9563",
+      "git_mode": "100644",
+      "original_size_bytes": 1336,
+      "original_sha256": "a93e8e9f3d7dad5d2bd481a277f92fb10c7b974e5d083e39ceb0dac0610eb1db",
+      "new_sha256": "a93e8e9f3d7dad5d2bd481a277f92fb10c7b974e5d083e39ceb0dac0610eb1db",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/scripts/p66_w2_n04_post_report.py"
+    }
+  ],
+  "updated_references": [
+    {
+      "path": "docs/P299W4_N03_ALM_PROPELLER.md",
+      "original_sha256": "20082b41756724722adf04a6dda30d8e3d63c8cab24b9227d09e4b3daec23859",
+      "new_sha256": "60d8cbef9d2ea7c3330407682614fb58ff6d8ed349b760622939e731072b9184"
+    },
+    {
+      "path": "docs/p66_w2_n04_ice_resistance_chain.md",
+      "original_sha256": "9ba4c1145fc6c66900096139114fd63a92675ca74a12348ebd348d9ba43d1c08",
+      "new_sha256": "41401db9b5f6f80be42576f6de5e4e54b3c55b620c71ff11d725bc2c4d78edb9"
+    }
+  ],
+  "runtime_dependencies": {
+    "p299": "Run from the repository root. The study uses NumPy, Matplotlib and the packaged actuator-line and B-series APIs. Its existing artifacts/p299w4_n03_alm output stays local.",
+    "p66": "Run the DEM and LBM drivers from the repository root to keep runs/p66_w2_n04 as the output directory. The local kernels resolve from src/tensorlbm/ice_fullship. The separate historical publishing helpers require service credentials and the original report payload."
+  },
+  "compatibility": {
+    "published_reports": [
+      "docs/P299W4_N03_ALM_PROPELLER.md",
+      "docs/p66_w2_n04_ice_resistance_chain.md"
+    ],
+    "old_tool_paths": "The immutable source URLs above preserve historical citations. The maintained report references point to the relocated drivers. No tracked CI, test or benchmark record depended on the original six scripts paths.",
+    "retained_roots": "Active launch paths still exist under scripts/ and xval/. The published SUBOFF checkpoint remains at models/suboff_v0.3.pt."
+  },
+  "evidence_gaps": [
+    "Original P299 per-arm output, aggregate and four report figures were not found in current main or fetched history.",
+    "Original P66 criteria.json, dem_base.json, lbm_study.json, three report figures and publisher payload were not found in current main."
+  ],
+  "scientific_replay": "The historical campaigns and their publishing helpers were not executed."
+}

@@ -35,12 +35,46 @@
   ],
   "main_ci_run": 47713308987,
   "main_ci_result_when_recorded": "pending",
-  "top_level_directories_before": [".github", "app", "benchmarks", "development", "docs", "examples", "models", "scripts", "src", "tests", "tools", "xval"],
-  "top_level_directories_after": [".github", "app", "benchmarks", "development", "docs", "examples", "models", "scripts", "src", "tests", "tools", "xval"],
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
   "retired_top_level_directories": [],
   "tracked_paths": {
-    "scripts": {"pre_merge": 467, "main": 415, "follow_up": 405},
-    "xval": {"pre_merge": 272, "main": 259, "follow_up": 259}
+    "scripts": {
+      "pre_merge": 467,
+      "main": 415,
+      "follow_up": 405
+    },
+    "xval": {
+      "pre_merge": 272,
+      "main": 259,
+      "follow_up": 259
+    }
   },
   "follow_up_ledgers": [
     "cfd-ladders-and-cavitation-audit-2026-12-07.json",
@@ -52,5 +86,47 @@
     "xval": "Keep active runner and published evidence paths while campaign compatibility is verified.",
     "models": "Keep the published default checkpoint path pending original-data inference and consumer compatibility. The commit-pinned download and strict CPU load were verified separately."
   },
-  "scientific_acceptance": "not_evaluated_by_this_handoff"
+  "scientific_acceptance": "not_evaluated_by_this_handoff",
+  "subsequent_hosted_coverage": [
+    {
+      "pull_request": 3308,
+      "head": "389242451e56ac0ce329f0c654894e7c33bb6d94",
+      "workflow_run": 47707827803,
+      "job": 146266333568,
+      "coverage_summary_at": "2026-12-07T08:54:24+08:00",
+      "conclusion": "failure",
+      "pytest": {
+        "failed": 246,
+        "errors": 22,
+        "passed": 18797,
+        "skipped": 402,
+        "deselected": 119
+      }
+    },
+    {
+      "pull_request": 3315,
+      "head": "f306f96c02826afb2d203032eb49f84a0f1cdb2d",
+      "workflow_run": 47717553615,
+      "job": 146297314455,
+      "coverage_summary_at": "2026-12-07T09:29:44+08:00",
+      "conclusion": "failure",
+      "pytest": {
+        "failed": 149,
+        "errors": 12,
+        "passed": 18907,
+        "skipped": 401,
+        "deselected": 119
+      }
+    }
+  ],
+  "observed_follow_up": {
+    "main": "1cae48449d71325b797cf80fb9ec6bef1c3d6fd4",
+    "main_tree": "79281a977bfb2f6b235b9e625d85e08afe8022ef",
+    "main_ci_run": 47720623964,
+    "main_ci_result_when_recorded": "pending",
+    "actual_draft_head": "603828d56c2138451daa46b3b478349781973b0f",
+    "actual_draft_tree": "445bbb3a08525125e9b8bd7d196c2ca389a982b2",
+    "head_change": "Advanced #3315 with an expected-head guard after the predecessor coverage run completed.",
+    "comparison_limit": "Coverage summaries describe separate hosted runs. They do not assign every outcome change to the test-state fixture or record scientific acceptance."
+  }
 }

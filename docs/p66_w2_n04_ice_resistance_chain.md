@@ -7,6 +7,8 @@
 
 ---
 
+[历史工具与证据清单](architecture/migrations/p299-p66-maritime-tools-2026-12-07.json)记录了迁移后路径。原始运行数据和报告所列图件尚未从可用 Git 历史恢复。
+
 ## 1. 案例介绍（物理背景 / 几何 / 参数）
 
 ### 1.1 物理背景
@@ -159,8 +161,8 @@ DEM 势能/功率平衡残差 `|P_balance − R·U|/(R·U) = 1.43e9`。
 
 - 源码：`src/tensorlbm/ice_fullship/{floe_field,lbm_porous,fsi,dem_field,riska,chain}.py`
 - 判据 JSON：`runs/p66_w2_n04/criteria.json`
-- 水相网格研究：`runs/p66_w2_n04/lbm_study.json`（脚本 `scripts/p66_w2_n04_lbm_study.py`）
-- DEM 长程：`runs/p66_w2_n04/dem_base.json`（脚本 `scripts/p66_w2_n04_dem_run.py`，40 000 步 / 608 s）
+- 水相网格研究：`runs/p66_w2_n04/lbm_study.json`（脚本 `development/verification/p66_w2_n04_ice_resistance/p66_w2_n04_lbm_study.py`）
+- DEM 长程：`runs/p66_w2_n04/dem_base.json`（脚本 `development/verification/p66_w2_n04_ice_resistance/p66_w2_n04_dem_run.py`，40 000 步 / 608 s）
 - 图：`runs/p66_w2_n04/fig{1,2,3}_*.png`
 - 测试：`tests/test_ice_fullship_chain.py`（23 项，覆盖五个部件 + 参考模型）
 - 参考实现（基线，未改动）：`src/tensorlbm/ship_hull_geometry.py::riska_ice_resistance`

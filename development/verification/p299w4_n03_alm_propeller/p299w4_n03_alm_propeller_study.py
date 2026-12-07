@@ -29,7 +29,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
@@ -584,7 +584,7 @@ def cmd_report(_args: argparse.Namespace) -> int:
     add("")
     add("> 战役节点 `p299w4-n03-lbm-alm-propeller` · 仓 TensorLBM · "
         f"commit `{bem.get('git_rev', 'unknown')[:12]}` · "
-        f"生成时间 {bem.get('generated', '')} · 全部数字由 `scripts/p299w4_n03_alm_propeller_study.py` "
+        f"生成时间 {bem.get('generated', '')} · 全部数字由 `development/verification/p299w4_n03_alm_propeller/p299w4_n03_alm_propeller_study.py` "
         "从 JSON 工件程序化注入（零手抄）。")
     add("")
     add("## 1. 案例介绍")

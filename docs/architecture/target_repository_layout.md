@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P299 and P66 campaign ledger](migrations/p299-p66-maritime-tools-2026-12-07.json)
+archives both complete historical toolchains, keeps their published report URLs,
+and records the missing original results and figures.
+
 The [M7059 and P180W1-N01 ledger](migrations/m7059-p180w1-n01-tools-2026-12-07.json)
 places the convergence and spherical-force campaign tools under development,
 preserves the published report paths, and records the missing original evidence.
