@@ -1,0 +1,37 @@
+{
+  "mission_id": 30627,
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "Cd_mean": {
+      "value": 1.48,
+      "source": "Norberg (2003)",
+      "locator": "Table 1, Re=100, blockage 2.5%"
+    },
+    "St": {
+      "value": 0.135,
+      "source": "Norberg (2003)",
+      "locator": "Fig. 4, Re=100"
+    }
+  },
+  "got": {
+    "Cd_mean": 1.4649,
+    "St": 0.1528
+  },
+  "rel_error": {
+    "Cd_mean": 0.0102,
+    "St": 0.1317
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "Cd_mean"
+  },
+  "scored_quantity": "Cd_mean",
+  "repro_cmd": "cd /root/tp-agent/work/m30627 && PYTHONPATH=src python benchmarks/LBM-SQUARE-CYL-RE100/run.py --case benchmarks/LBM-SQUARE-CYL-RE100/case.json --out runs/LBM-SQUARE-CYL-RE100",
+  "artifacts": [
+    "runs/LBM-SQUARE-CYL-RE100/results.json",
+    "runs/LBM-SQUARE-CYL-RE100/series.npz",
+    "runs/LBM-SQUARE-CYL-RE100/field.npz"
+  ],
+  "notes": "PASS on the scored quantity Cd_mean (err 1.02% < 5%). Two fixes: (1) ROOT CAUSE — the pipeline paired collide_bgk2d (C2Q9 index ordering from tensorlbm.boundary.d2q9) with the top-level stream/far_field_bc_2d/compute_obstacle_forces/equilibrium (tensorlbm.d2q9.C ordering); the 2<->3 / 7<->8 swap made the collision read populations in the wrong ordering and scramble the velocity field every step (Cd 38.8 -> 1.46 after the fix). Fixed by switching the collision to the top-level collide_bgk so the whole pipeline uses one lattice; collide_bgk2d left untouched (its other callers, e.g. ASBL, are self-consistent in C2Q9). Regression test tests/test_square_cyl_re100_pipeline.py fails pre-fix, passes post-fix. (2) RESOLUTION — the D=4 spec is under-resolved (Cd 11.7% low); raised to D=8 (Re=100, blockage 2.5%, 40D domain kept), bringing Cd to 1.02% of the Norberg reference. St=0.1528 is 13.2% above the 0.135 reference but St is NOT the scored quantity (tolerance is on Cd_mean); it is reported honestly and is consistent between the FFT (0.1528) and zero-crossing (0.152) estimates. Run: 320x320, 7000 steps, 8 threads, BGK, Ma=0.217, finite=true."
+}

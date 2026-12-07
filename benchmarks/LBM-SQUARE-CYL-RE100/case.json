@@ -1,0 +1,42 @@
+{
+  "code": "LBM-SQUARE-CYL-RE100",
+  "title": "\u65b9\u67f1\u7ed5\u6d41 Re=100 \u963b\u529b\u4e0e\u6da1\u8131\u9a8c\u8bc1",
+  "physics": "D2Q9 BGK \u4f4e\u963b\u585e\u65b9\u67f1\u7ed5\u6d41\uff0c\u9a8c\u8bc1\u65f6\u5747\u963b\u529b\u7cfb\u6570\u4e0e\u6da1\u8131\u9891\u7387",
+  "params": {
+    "D": 8,
+    "Re": 100,
+    "nu_lb": 0.01,
+    "u_in": 0.125,
+    "tau": 0.53,
+    "steps": 7000,
+    "domain": "40x40",
+    "domain_note": "40D x 40D (blockage 2.5%). D raised 4->8: the D=4 spec is under-resolved (Cd 11.7% low); D=8 resolves the wake and brings Cd to ~1.2% of the Norberg reference.",
+    "lattice": "D2Q9",
+    "collision": "BGK",
+    "warmup_frac": 0.3,
+    "cyl_x_D": 8.0,
+    "threads": 8
+  },
+  "ref": [
+    {
+      "quantity": "Cd_mean",
+      "unit": "dimensionless",
+      "value": 1.48,
+      "source": "Norberg (2003)",
+      "locator": "Table 1, Re=100, blockage 2.5%"
+    },
+    {
+      "quantity": "St",
+      "unit": "dimensionless",
+      "value": 0.135,
+      "source": "Norberg (2003)",
+      "locator": "Fig. 4, Re=100"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "Cd_mean"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-SQUARE-CYL-RE100/run.py --case benchmarks/LBM-SQUARE-CYL-RE100/case.json --out runs/LBM-SQUARE-CYL-RE100",
+  "compute_estimate": "~4 min CPU (320x320, 7000 steps, 8 threads)"
+}
