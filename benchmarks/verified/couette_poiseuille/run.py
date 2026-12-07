@@ -240,8 +240,16 @@ def run_case(
     bottom_node_rel_err = abs(u_bottom_node - bottom_node_exact) / u_scale
 
     ubar = float(u_num.mean())
-    ubar_exact = g * H * H / (12.0 * nu) + 0.5 * u_wall
+    pressure_mean = g * H * H / (12.0 * nu)
+    wall_mean = 0.5 * u_wall
+    ubar_exact = pressure_mean + wall_mean
     ubar_err = abs(ubar - ubar_exact) / max(abs(ubar_exact), 1e-12)
+
+    # At balanced nonzero drives the continuous mean vanishes to roundoff.
+    # Retain the conventional relative metric for existing archive consumers.
+    balanced = u_wall != 0.0 and abs(ubar_exact) <= math.ulp(max(abs(pressure_mean), abs(wall_mean)))
+    mean_error = abs(ubar - ubar_exact) / abs(u_wall) if balanced else ubar_err
+    mean_limit = 0.005 if balanced else TOL_UBAR
 
     steady_rel = steady / u_scale if math.isfinite(steady) else float("inf")
     finite = bool(torch.isfinite(f).all())
@@ -254,7 +262,7 @@ def run_case(
             "tol": TOL_WALL_UC,
             "ok": moving_wall_uc_err <= TOL_WALL_UC,
         },
-        "mean_velocity": {"value": ubar_err, "tol": TOL_UBAR, "ok": ubar_err <= TOL_UBAR},
+        "mean_velocity": {"value": mean_error, "tol": mean_limit, "ok": mean_error <= mean_limit},
         "mass_drift": {"value": mass_drift, "tol": TOL_MASS, "ok": mass_drift <= TOL_MASS},
         "steady_state": {"value": steady_rel, "tol": TOL_STEADY, "ok": steady_rel <= TOL_STEADY},
         "finite": {"value": finite, "tol": True, "ok": finite},
@@ -293,6 +301,7 @@ def run_case(
             "ubar": ubar,
             "ubar_exact": ubar_exact,
             "ubar_rel_err": ubar_err,
+            "mean_error_scale": "wall_speed" if balanced else "reference_mean",
             "mass_drift": mass_drift,
             "steady_change_rel": steady_rel,
             "walltime_s": walltime,
@@ -322,7 +331,8 @@ def _print_summary(res: dict) -> None:
     print(f"profile max |du|      = {m['profile_max_abs']:.3e}  ({m['profile_max_rel']:.4%} of peak)")
     print(f"peak y*/H rel err     = {m['peak_pos_rel_err']:.6f}  (tol {TOL_PEAK_POS})")
     print(f"moving-wall u rel err = {m['moving_wall_uc_rel_err']:.6f}  (tol {TOL_WALL_UC})")
-    print(f"mean velocity rel err = {m['ubar_rel_err']:.6f}  (tol {TOL_UBAR})")
+    mean_check = res["checks"]["mean_velocity"]
+    print(f"mean error / {m['mean_error_scale']} = {mean_check['value']:.6f}  (tol {mean_check['tol']})")
     print(f"fluid mass drift      = {m['mass_drift']:.3e}  (tol {TOL_MASS})")
     print(f"steady change / peak  = {m['steady_change_rel']:.3e}  (tol {TOL_STEADY})")
     print(f"walltime              = {m['walltime_s']:.2f} s")
