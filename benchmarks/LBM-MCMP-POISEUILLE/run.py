@@ -21,6 +21,28 @@ Reference verification (step 0 of the benchmark protocol):
   * The spurious current is measured as S/u_max,mix = max|u_y,mix| /
     max|u_x,mix| (spec doc sec.4 criterion 3), threshold 0.005.
 
+R2 solver/case corrections (this round, m30524):
+  * ``wall_mode="mirror"`` (neutral-wetting wall) instead of ``"dry"``.  The
+    dry SC wall (``wall_psi=0``) contributes an O(|G_12| rho^2) artificial
+    force on the first fluid row that wets the wall, drags the interface and
+    drives a persistent transverse (spurious) current (see
+    ``_mirror_wall_fill`` in ``tensorlbm/multiphase.py``).  The mirror fill is
+    the physically neutral choice for a channel whose analytic reference
+    assumes no wetting preference, and it is what the verified 2LAYER
+    benchmark (``benchmarks/verified/mcmp_stratified_poiseuille``) used for
+    its acceptance cells.
+  * ``G_12 = -2.5`` (the spec value) instead of the R1 ``-1.5``.  The weaker
+    coupling does not hold the interface against the body force: with
+    ``G_12=-1.5`` the interface collapses (``phi_contrast`` drops below 0.5)
+    even with the mirror wall.  ``-2.5`` is the value of the verified 2LAYER
+    benchmark and keeps the interface stratified across the full sweep.
+  * ``half = f*H + 0.5`` (float tanh centre) instead of
+    ``int(round(f*H + 0.5))``.  In the half-way wall convention the physical
+    interface position is ``h = half - 0.5``, so ``half = f*H + 0.5`` places
+    the interface exactly at the target fraction ``f`` of the effective
+    height ``H = ny-2`` (the integer-rounded form was off by ``0.5/H``, which
+    alone is >5% of ``f=0.25`` at ``H=32``).
+
 Usage::
 
     PYTHONPATH=src python benchmarks/LBM-MCMP-POISEUILLE/run.py \
@@ -50,13 +72,12 @@ torch.set_grad_enabled(False)
 
 # Fixed case parameters (same as the verified 2LAYER benchmark)
 G_X = 5e-05
-# G_12: SC coupling constant.  The upstream value -2.5 drives a spurious
-# transverse current (S/u_max ~ 1-3) that advects the interface into a
-# transient collapse at H>=64 (recovery time > 30000 steps).  -1.5 is the
-# weakest coupling that still maintains stratification (phi_contrast > 0.5)
-# across the full H=32/64/96 sweep while keeping the spurious current small
-# enough that the interface is preserved within the 5% gate.
-G_12 = -1.5
+# G_12: SC coupling constant.  -2.5 is the spec value and the value of the
+# verified 2LAYER benchmark; it keeps the interface stratified across the
+# full H=32/64/96 sweep.  (R1 tried -1.5 to shrink the spurious current, but
+# that coupling is too weak: the interface collapses even with the mirror
+# wall.)
+G_12 = -2.5
 U_EQ = "viscous"
 FORCE_SCHEME = "guo"
 RHO_HEAVY = 0.7
@@ -80,7 +101,9 @@ def run_cell(
 ) -> dict:
     """Run one cell of the (M, H, f) sweep and return the comparison record."""
     ny = H + 2  # half-way convention: H = ny - 2
-    half = int(round(f * H + 0.5))  # tanh centre in row units
+    # half-way wall planes at y=0.5 and y=ny-1.5 -> physical interface at
+    # h = half - 0.5;  half = f*H + 0.5 places it exactly at fraction f.
+    half = f * H + 0.5  # tanh centre in row units (float, not rounded)
     tau_upper = 0.5 + M * CS2 * (TAU_LOWER - 0.5)  # nu_upper = M * nu_lower
 
     tag = f"M{M:g}_H{H}_f{f:g}"
@@ -101,7 +124,7 @@ def run_cell(
         rho_light=RHO_LIGHT,
         interface_width=INTERFACE_WIDTH,
         mode="two_phase",
-        wall_mode="dry",
+        wall_mode="mirror",  # neutral-wetting wall (no artificial SC wall force)
         sc_form="standard",
     )
     if rec.get("interrupted"):

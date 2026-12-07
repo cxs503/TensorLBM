@@ -71,13 +71,32 @@ def _profile(x, nx):
 
 
 def _interface_crossing(alpha_profile) -> float:
-    """Interpolated y where alpha crosses 0.5 (alpha = heavy fraction)."""
+    """Interpolated y where alpha crosses 0.5 (alpha = heavy fraction).
+
+    Locates the *main* interface: the ``alpha = 0.5`` crossing with the
+    steepest gradient, restricted to the fluid bulk (rows ``1 .. ny-2``).
+
+    The historical "first crossing" is unreliable for the SC two-component
+    model: the SC wall force creates an artificial density-depletion layer on
+    the first fluid row (a spurious ``alpha < 0.5`` dip next to the wall, see
+    ``_mirror_wall_fill``), so the first ``alpha = 0.5`` crossing can sit at
+    the wall instead of at the physical interface.  The physical interface is
+    the *steepest* ``alpha`` transition in the bulk (the tanh centre), which
+    is what this routine returns.
+    """
     a = alpha_profile.tolist()
-    for j in range(len(a) - 1):
+    best_j = None
+    best_grad = -1.0
+    for j in range(1, len(a) - 2):  # fluid bulk only (skip the two wall rows)
         if (a[j] - 0.5) * (a[j + 1] - 0.5) <= 0 and a[j] != a[j + 1]:
-            t = (0.5 - a[j]) / (a[j + 1] - a[j])
-            return j + t
-    return float("nan")
+            grad = abs(a[j + 1] - a[j])
+            if grad > best_grad:
+                best_grad = grad
+                best_j = j
+    if best_j is None:
+        return float("nan")
+    t = (0.5 - a[best_j]) / (a[best_j + 1] - a[best_j])
+    return best_j + t
 
 
 @torch.no_grad()
