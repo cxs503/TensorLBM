@@ -1,0 +1,79 @@
+{
+  "code": "LBM-MCMP-POISEUILLE-F05",
+  "anchor": "BENCH-LBM-MCMP-POISEUILLE-F05",
+  "title": "MCMP stratified Poiseuille, symmetric f=0.5 -- closed-form numerical refs (u_max / Q_total / u_interface) + interface / flow-rate / spurious-current gates",
+  "physics": "D2Q9 BGK Shan-Chen two-component (SC-MCMP) two-layer stratified channel flow (rho_heavy=0.7 lower, rho_light=0.3 upper) driven by a uniform body force G_x; symmetric interface at f=0.5; verifies the velocity profile, total flow rate, interface position, and spurious transverse current against the closed-form two-layer Poiseuille solution (Huang, Krafcyk & Luo 2011).",
+  "model": {
+    "collision": "tensorlbm.multiphase.collide_sc_two_component",
+    "lattice": "D2Q9",
+    "force_scheme": "guo",
+    "u_eq": "viscous",
+    "walls": "post-streaming bounce-back on rows 0 and ny-1; SC wall treatment = mirror (neutral wetting)"
+  },
+  "params": {
+    "lattice": "D2Q9",
+    "collision": "BGK",
+    "nx": 4,
+    "ny": 33,
+    "H": 32,
+    "M": 1,
+    "f": 0.5,
+    "G_x": 5e-05,
+    "G_12": -2.5,
+    "u_eq": "viscous",
+    "force_scheme": "guo",
+    "rho_heavy": 0.7,
+    "rho_light": 0.3,
+    "tau_lower": 1.0,
+    "interface_width": 3.0,
+    "steps": 30000,
+    "wall_mode": "mirror",
+    "sc_form": "standard",
+    "wall_convention": "half-way (H = ny-2 = 31), fixed by the in-repo wall_calibration control (benchmarks/verified/mcmp_stratified_poiseuille/result.json); nu_lower = cs^2*(tau_lower-1/2) = 1/6; nu_upper = M*nu_lower = 1/6",
+    "half_placement": "half = f*H_eff + 0.5 (float tanh centre, H_eff = ny-2 = 31); places the interface exactly at fraction f of the effective height"
+  },
+  "ref": [
+    {
+      "unit": "lattice units",
+      "value": 0.0360375,
+      "quantity": "u_max (peak streamwise velocity, at y=H/2)",
+      "source": "Closed-form two-layer Poiseuille (Huang, Krafcyk & Luo 2011, Eq. 15-18); M=1 (nu_lower=nu_upper=nu=1/6) reduces to single-layer parabola u(y)=G/(2*nu)*y*(H-y); u_max=G*H^2/(8*nu)=5e-5*31^2/(8/6)=0.0360375 with H=ny-2=31 (verified wall convention)",
+      "locator": "benchmarks/LBM-MCMP-POISEUILLE-F05/ref_computation.py::case1_mcmp"
+    },
+    {
+      "unit": "lattice units",
+      "value": 0.744775,
+      "quantity": "Q_total (total volume flow rate, sum_y u(y))",
+      "source": "Same closed-form solution; Q_total=G*H^3/(12*nu)=5e-5*31^3/(12/6)=0.744775 with H=31",
+      "locator": "benchmarks/LBM-MCMP-POISEUILLE-F05/ref_computation.py::case1_mcmp"
+    },
+    {
+      "unit": "lattice units",
+      "value": 0.0360375,
+      "quantity": "u_interface (velocity at the interface, y=h=H/2)",
+      "source": "Same closed-form solution; for M=1 the interface is at the velocity peak, so u_interface=u_max=0.0360375",
+      "locator": "benchmarks/LBM-MCMP-POISEUILLE-F05/ref_computation.py::case1_mcmp"
+    },
+    {
+      "unit": "H (dimensionless fraction)",
+      "value": 0.5,
+      "quantity": "interface_position (fraction of H where the interface sits at steady state)",
+      "source": "Huang, Krafcyk & Luo (2011), J. Comput. Phys. 230:2429-2444, Eq. 15-18: in steady stratified Poiseuille flow the interface does not advect, so it stays at its initial fraction f=0.5",
+      "locator": "Huang-Krafcyk-Luo 2011, Eq. 15-18"
+    },
+    {
+      "unit": "fraction of U_max (dimensionless)",
+      "value": 0.005,
+      "quantity": "spurious_current (max|u_y,mix|/max|u_x,mix|, must be below this threshold)",
+      "source": "Huang, Krafcyk & Luo (2011), stability analysis: spurious transverse current at a flat interface must be < 0.005 * U_max for the SC model to be considered well-balanced",
+      "locator": "Huang-Krafcyk-Luo 2011, stability analysis"
+    }
+  ],
+  "ref_correction_note": "Design refs (u_max=0.0384, Q_total=0.8192) assumed H=ny-1=32. The in-repo wall_calibration control (single-phase Poiseuille through the identical collision/streaming/bounce-back path, benchmarks/verified/mcmp_stratified_poiseuille/result.json, cell walls_ny33_tau1) measures the no-slip planes at H=ny-2=31 (u_max error 0.056% at H=31 vs 6.2% at H=32). Per protocol step 0 the verified H=31 values are used as refs; original->verified: u_max 0.0384->0.0360375, Q_total 0.8192->0.744775, u_interface 0.0384->0.0360375.",
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "interface_position (primary gate); secondary gates: Q_total rel_tol=0.10, spurious_current < 0.005*U_max; u_max and u_interface at rel_tol=0.05"
+  },
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-MCMP-POISEUILLE-F05/run.py --out runs/mcmp_poiseuille_f05.json",
+  "compute_estimate": "~8 min CPU (nx=4 x ny=33, 30000 steps, D2Q9 BGK, single core)"
+}

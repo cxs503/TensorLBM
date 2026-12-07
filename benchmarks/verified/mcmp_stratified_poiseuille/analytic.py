@@ -248,3 +248,25 @@ def reference_block(rec: dict, G_x: float, rho_heavy: float = 0.7,
                 profile=prof,
             )
     return out
+
+
+def compute_tau_upper(tau_lower: float, M: float) -> float:
+    """Relaxation time of the upper layer for a given viscosity ratio ``M``.
+
+    ``nu = cs^2 (tau - 1/2)``, so ``nu_upper = M * nu_lower`` requires
+
+        cs^2 (tau_upper - 1/2) = M * cs^2 (tau_lower - 1/2)
+        tau_upper = 1/2 + M * (tau_lower - 1/2) .
+
+    The ``cs^2`` factor cancels -- it must NOT appear in the tau mapping
+    (a historical F05-harness bug multiplied by ``1/3`` and silently ran the
+    M=1 symmetric case as M=1/3, see ``tests/test_mcmp_poiseuille_f05_tau_upper.py``).
+
+    Args:
+        tau_lower: relaxation time of the lower (heavy) layer.
+        M:         viscosity ratio ``nu_upper / nu_lower``.
+
+    Returns:
+        ``tau_upper`` such that ``nu_upper = M * nu_lower`` exactly.
+    """
+    return 0.5 + M * (tau_lower - 0.5)
