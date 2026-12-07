@@ -6,6 +6,11 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [MCMP Poiseuille evidence ledger](migrations/m30524-mcmp-poiseuille-discovery-2026-12-07.json)
+indexes the historical campaign and its tracked key-cell measurements. It
+preserves the published report URL, the recorded failure and the missing
+full-sweep evidence as separate facts.
+
 The [remaining pointwise rounds ledger](migrations/pointwise-remaining-rounds-placement-2026-12-07.json)
 moves the final 23 paths into the existing pointwise archive and reconnects
 the D2Q9 and D3Q27 shared reference imports. Published reports keep their URLs.

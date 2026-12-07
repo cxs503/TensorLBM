@@ -35,16 +35,16 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO_ROOT, "src"))
 sys.path.insert(0, REPO_ROOT)
 
+from benchmarks.verified.mcmp_stratified_poiseuille.analytic import CS2  # noqa: E402
 from benchmarks.verified.mcmp_stratified_poiseuille.run_sweep import (  # noqa: E402
     _interface_crossing,
     run_case,
 )
-from benchmarks.verified.mcmp_stratified_poiseuille.analytic import CS2  # noqa: E402
-
 
 # ---------------------------------------------------------------------------
 # 1. Unit test: _interface_crossing must find the physical (bulk) interface
 # ---------------------------------------------------------------------------
+
 
 def _synthetic_alpha_with_wall_depletion(ny: int, iface: float) -> list[float]:
     """Alpha profile with a wall depletion dip + a physical tanh interface.
@@ -60,19 +60,19 @@ def _synthetic_alpha_with_wall_depletion(ny: int, iface: float) -> list[float]:
     a = []
     for j in range(ny):
         if j == 0:
-            a.append(0.90)          # wall row (mirror fill)
+            a.append(0.90)  # wall row (mirror fill)
         elif j == 1:
-            a.append(0.35)          # depletion dip (SC wall force)
+            a.append(0.35)  # depletion dip (SC wall force)
         elif j == 2:
-            a.append(0.55)          # recovery (crosses 0.5 -> spurious)
+            a.append(0.55)  # recovery (crosses 0.5 -> spurious)
         elif j < iface - 1:
-            a.append(1.00)          # heavy bulk
+            a.append(1.00)  # heavy bulk
         elif j < iface + 2:
             # steep tanh transition around the physical interface
             t = (j - iface) / 1.0
             a.append(max(0.0, min(1.0, 0.5 * (1.0 - t))))
         else:
-            a.append(0.00)          # light bulk
+            a.append(0.00)  # light bulk
     return a
 
 
@@ -83,6 +83,7 @@ def test_interface_crossing_finds_bulk_not_wall_depletion():
     iface = 17.5  # physical interface (row units)
     prof = _synthetic_alpha_with_wall_depletion(ny, iface)
     import torch
+
     prof_t = torch.tensor(prof, dtype=torch.float32)
 
     crossing = _interface_crossing(prof_t)
@@ -100,12 +101,13 @@ def test_interface_crossing_finds_bulk_not_wall_depletion():
 # 2. End-to-end: corrected benchmark path keeps the interface within 5%
 # ---------------------------------------------------------------------------
 
+
 @pytest.mark.slow
 def test_corrected_benchmark_interface_stays_within_gate():
     """Short run through the corrected path: interface stays within 5%."""
-    ny = 34          # H = 32
+    ny = 34  # H = 32
     f = 0.5
-    half = f * (ny - 2) + 0.5   # 16.5: interface exactly at fraction 0.5
+    half = f * (ny - 2) + 0.5  # 16.5: interface exactly at fraction 0.5
     tau_lower = 1.0
     M = 1
     tau_upper = 0.5 + M * CS2 * (tau_lower - 0.5)
@@ -136,6 +138,6 @@ def test_corrected_benchmark_interface_stays_within_gate():
     final_frac = (rec["interface_crossing"] - 0.5) / H_eff
     err = abs(final_frac - f) / f
     assert err < 0.05, (
-        f"interface position error {err*100:.2f}% exceeds the 5% gate "
+        f"interface position error {err * 100:.2f}% exceeds the 5% gate "
         f"(final_frac={final_frac:.4f}, target {f})"
     )

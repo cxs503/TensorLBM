@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "base_main": "fba4d7d0defc04285278d915b3714b27a158c7fd",
+  "base_main_tree": "c423ca141d464f548459e0d4d5a3122f079b6b4c",
+  "main_pull_request": 3318,
+  "case_id": "campaign:LBM-MCMP-POISEUILLE",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "entries": [
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE/case.json",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE/case.json",
+      "original_git_blob": "88f625b69169efdf06b82862cd0f828470ecbf85",
+      "original_sha256": "ba4a1c1e4f8d889b8a8ff7ef90e12b8825d0846373968af985d961bf9b9a9043",
+      "sha256": "ba4a1c1e4f8d889b8a8ff7ef90e12b8825d0846373968af985d961bf9b9a9043",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE/run.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE/run.py",
+      "original_git_blob": "c4cfc1eb26467eb649e053e10af62f1fba77b772",
+      "original_sha256": "c863fd7731f8e964725b9ee50f358582fc7c50f15d75a4c131171ba6e06e3876",
+      "sha256": "c863fd7731f8e964725b9ee50f358582fc7c50f15d75a4c131171ba6e06e3876",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE/verdict.json",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE/verdict.json",
+      "original_git_blob": "db1364a5a6a8e99aca85706645b0c77f28ce1b48",
+      "original_sha256": "cc38b99ee9f188ac71645ebe1d78c277c5039974b3f26d7d93c1c6789c954e95",
+      "sha256": "cc38b99ee9f188ac71645ebe1d78c277c5039974b3f26d7d93c1c6789c954e95",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/verified/mcmp_stratified_poiseuille/run_sweep.py",
+      "new_path": "benchmarks/verified/mcmp_stratified_poiseuille/run_sweep.py",
+      "original_git_blob": "532c0a7d11b4c36b6b13e31b99ac232df8b209ca",
+      "original_sha256": "65d7b27debadbddc4439c3060630ed038912ba402502b60c190f3aad67954719",
+      "sha256": "59795d5d614b186742701a52fed1ddc13df114cc19877193a02d400c4bc65467",
+      "byte_identical": false,
+      "changes": "Import ordering and Ruff formatting"
+    },
+    {
+      "old_path": "docs/m30524/ANALYSIS.md",
+      "new_path": "docs/m30524/ANALYSIS.md",
+      "original_git_blob": "e4397435069834c503ea3115978be272dd34aa54",
+      "original_sha256": "e0e21dd0ac1d33d45fc75a13b4e8c6691fdb2961e6623f3d25677a8618a33ddf",
+      "sha256": "e0e21dd0ac1d33d45fc75a13b4e8c6691fdb2961e6623f3d25677a8618a33ddf",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/m30524/figures/r2_summary.png",
+      "new_path": "docs/m30524/figures/r2_summary.png",
+      "original_git_blob": "860098419e44f984e029874349cbfe6c019b04c4",
+      "original_sha256": "33ff2fbb2124cdde762b2d48b8dd8998516d2756178e74e8bf8980b9f6e20e5e",
+      "sha256": "33ff2fbb2124cdde762b2d48b8dd8998516d2756178e74e8bf8980b9f6e20e5e",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/m30524/key_cell_f025_h32.json",
+      "new_path": "docs/m30524/key_cell_f025_h32.json",
+      "original_git_blob": "9d4515eb62b4bb251a839c0a99eef09764da9213",
+      "original_sha256": "6d03cea4cb57f0fb7a1f60842711b6d14a952de5521d63a8ff06295409ab0a8f",
+      "sha256": "6d03cea4cb57f0fb7a1f60842711b6d14a952de5521d63a8ff06295409ab0a8f",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/m30524/key_cells_local.json",
+      "new_path": "docs/m30524/key_cells_local.json",
+      "original_git_blob": "75bcd45f552760edda860a5c4a83cf912ab29e72",
+      "original_sha256": "fabaee670a916e81dfc2ee795a5de3ec9b63f51163f4c96ec02738eec16ec64e",
+      "sha256": "fabaee670a916e81dfc2ee795a5de3ec9b63f51163f4c96ec02738eec16ec64e",
+      "byte_identical": true
+    },
+    {
+      "old_path": "tests/test_mcmp_poiseuille_interface_fix.py",
+      "new_path": "tests/test_mcmp_poiseuille_interface_fix.py",
+      "original_git_blob": "3047c7bd22e47d4a28050f90f153302f0e534ce1",
+      "original_sha256": "74e859336a8d952cc62313bf4f9ce9170022c708b9e2989537011e9a444cf307",
+      "sha256": "65cc3fc85bf9df392166c7f1e99e98860044ca22516391d55b770b355debcbb7",
+      "byte_identical": false,
+      "changes": "Import ordering and Ruff formatting"
+    }
+  ],
+  "stable_report": "docs/m30524/ANALYSIS.md",
+  "registry_entry": "benchmarks/LBM-MCMP-POISEUILLE/benchmark_case.json",
+  "compatibility_entry": "PYTHONPATH=src python benchmarks/LBM-MCMP-POISEUILLE/run.py",
+  "source_tree": "e170a34d1eced758a5cf98e4dcdd2c48d6ef0c20",
+  "historical_recorded_verdict": "FAIL",
+  "current_scientific_acceptance": "not_evaluated",
+  "evidence_gaps": [
+    "Complete 18-cell, 30000-step sweep and output manifest for cluster job cj8395 are absent from the tracked tree.",
+    "Historical 40.65% off-centre H=32 interface error exceeds the unchanged 5% gate."
+  ]
+}
