@@ -6,7 +6,7 @@ Zero hand-typed numbers: every table cell is read from
 produced by ``python -m tensorlbm.convergence_mms``), and the report is published
 to the platform with the four PNG figures embedded.
 
-    PYTHONPATH=src python scripts/m7059_report.py [--dry-run] [--out-md PATH]
+    PYTHONPATH=src python development/verification/m7059_convergence/m7059_report.py [--dry-run] [--out-md PATH]
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "lbm_convergence_m7059"
 EV = ART / "convergence_evidence.json"
 OUT_MD = ROOT / "docs" / "reports" / "M7059_lbm_second_order_convergence.md"
@@ -301,8 +301,8 @@ def build_markdown(ev: dict) -> str:
     A("```bash")
     A("PYTHONPATH=src python -m tensorlbm.convergence_mms \\")
     A("    --out artifacts/lbm_convergence_m7059/convergence_evidence.json   # 证据记录")
-    A("PYTHONPATH=src python scripts/m7059_convergence_figures.py             # 四张图")
-    A("PYTHONPATH=src python scripts/m7059_report.py                         # 本报告")
+    A("PYTHONPATH=src python development/verification/m7059_convergence/m7059_convergence_figures.py             # 四张图")
+    A("PYTHONPATH=src python development/verification/m7059_convergence/m7059_report.py                         # 本报告")
     A("pytest tests/test_convergence_mms.py                                  # 19 项测试")
     A("```")
     A("")

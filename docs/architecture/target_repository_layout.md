@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [M7059 and P180W1-N01 ledger](migrations/m7059-p180w1-n01-tools-2026-12-07.json)
+places the convergence and spherical-force campaign tools under development,
+preserves the published report paths, and records the missing original evidence.
+
 The [post-merge handoff ledger](migrations/post-merge-handoff-2026-12-07.json)
 records the actual main tree after #3307 and #3308, the pending legacy roots,
 and the observed CI outcomes separately from benchmark acceptance.

@@ -73,8 +73,8 @@ Guo(2002) 半力格式：宏观速度取 $\rho u=\sum_i c_i f_i+\tfrac12 F$，�
 ```bash
 PYTHONPATH=src python -m tensorlbm.convergence_mms \
     --out artifacts/lbm_convergence_m7059/convergence_evidence.json   # 证据记录
-PYTHONPATH=src python scripts/m7059_convergence_figures.py             # 四张图
-PYTHONPATH=src python scripts/m7059_report.py                         # 本报告
+PYTHONPATH=src python development/verification/m7059_convergence/m7059_convergence_figures.py             # 四张图
+PYTHONPATH=src python development/verification/m7059_convergence/m7059_report.py                         # 本报告
 pytest tests/test_convergence_mms.py                                  # 19 项测试
 ```
 

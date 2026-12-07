@@ -17,8 +17,8 @@ Two stages, both resumable and safe to run in parallel workers:
 
 Usage
 -----
-    python scripts/p180w1_n01_surface_force_study.py --stage cases --workers 8
-    python scripts/p180w1_n01_surface_force_study.py --stage report
+    python development/verification/p180w1_n01_spherical_force/p180w1_n01_surface_force_study.py --stage cases --workers 8
+    python development/verification/p180w1_n01_spherical_force/p180w1_n01_surface_force_study.py --stage report
 
 The heavy stage never runs inside pytest; the fast integrator checks live in
 ``tests/test_spherical_force.py``.
@@ -36,7 +36,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 

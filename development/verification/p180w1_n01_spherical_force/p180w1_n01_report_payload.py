@@ -5,7 +5,7 @@ Every number in the markdown is read from ``artifacts/sf/*.json`` (no hand
 copying); figures are embedded as base64 PNGs.
 
     TENSOR_AGENT_USER=... TENSOR_AGENT_PASS=... \
-        python scripts/p180w1_n01_report_payload.py --post
+        python development/verification/p180w1_n01_spherical_force/p180w1_n01_report_payload.py --post
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ARTIFACTS = ROOT / "artifacts" / "sf"
 MISSION_ID = int(os.environ.get("MISSION_ID", "9320"))
 TITLE = "P180W1-N01 球面力法：曲面边界力积分精度与圆柱绕流阻力系数验证"
@@ -115,9 +115,9 @@ def build_markdown(cd: dict, cp: dict) -> str:
         "→ 圆柱绕流四档 Re 阻力系数对标文献 → 面元数加密、格点加密、阻塞比敏感性 → 负控三件套。"
     )
     lines.append(
-        "4. **工具链**：`scripts/p180w1_n01_surface_force_study.py`（案例矩阵 + 报告聚合，可断点续跑），"
+        "4. **工具链**：`development/verification/p180w1_n01_spherical_force/p180w1_n01_surface_force_study.py`（案例矩阵 + 报告聚合，可断点续跑），"
         "`tests/test_spherical_force.py`（20 个 pytest 用例，覆盖几何/积分器/驱动管路），"
-        "全部数字由脚本写入 `artifacts/sf/*.json`，本报告由 `scripts/p180w1_n01_report_payload.py` 程序化生成。"
+        "全部数字由脚本写入 `artifacts/sf/*.json`，本报告由 `development/verification/p180w1_n01_spherical_force/p180w1_n01_report_payload.py` 程序化生成。"
     )
     lines.append("")
 

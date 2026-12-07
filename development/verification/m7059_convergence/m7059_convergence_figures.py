@@ -6,7 +6,7 @@ Every number plotted here is read from
 ``python -m tensorlbm.convergence_mms``) or recomputed by the same module for the
 field snapshots -- nothing is hand-typed.
 
-    PYTHONPATH=src python scripts/m7059_convergence_figures.py
+    PYTHONPATH=src python development/verification/m7059_convergence/m7059_convergence_figures.py
 
 Writes PNGs next to the evidence record:
 
@@ -28,7 +28,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.convergence_mms import (  # noqa: E402
