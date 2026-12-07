@@ -6,6 +6,11 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [wall-order wetting ledger](migrations/wall-order-parameter-wetting-placement-2026-12-07.json)
+retires its complete nine-file legacy cross-validation directory and locates
+the historical campaign under development. Its case indexes the moved assets,
+and the published report keeps its URL.
+
 The [P299 and P66 campaign ledger](migrations/p299-p66-maritime-tools-2026-12-07.json)
 archives both complete historical toolchains, keeps their published report URLs,
 and records the missing original results and figures.

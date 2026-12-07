@@ -25,12 +25,12 @@ gates.  No number in the report is typed by hand.
 
 Reproduce (fully):
 
-    python3 xval/LBM_WALL_ORDER_PARAMETER_WETTING/run_xval.py sweep
-    python3 xval/LBM_WALL_ORDER_PARAMETER_WETTING/run_xval.py summarize
+    python3 development/verification/wall_order_parameter_wetting/historical_campaign/run_xval.py sweep
+    python3 development/verification/wall_order_parameter_wetting/historical_campaign/run_xval.py summarize
 
 One arm:
 
-    python3 xval/LBM_WALL_ORDER_PARAMETER_WETTING/run_xval.py port --psi-wall 0.35 --xi 3
+    python3 development/verification/wall_order_parameter_wetting/historical_campaign/run_xval.py port --psi-wall 0.35 --xi 3
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ import numpy as np
 import torch
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
+REPO = HERE.parents[3]
 sys.path.insert(0, str(REPO / "src"))
 
 from tensorlbm.wetting.wall_order_parameter_2d import (  # noqa: E402

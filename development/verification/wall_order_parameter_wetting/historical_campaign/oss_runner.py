@@ -41,7 +41,7 @@ import torch
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "oss_src" / "validation_ebinan92.py"
 
-sys.path.insert(0, str(HERE.parents[1] / "src"))
+sys.path.insert(0, str(HERE.parents[3] / "src"))
 from tensorlbm.wetting.wall_order_parameter_2d import contact_angle_from_field  # noqa: E402
 
 

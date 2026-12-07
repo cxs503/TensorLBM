@@ -32,12 +32,12 @@
     "recorded_summary_source": "development/verification/wall_order_parameter_wetting_pre_m29165/summary.json"
   },
   "source": [
-    "xval/LBM_WALL_ORDER_PARAMETER_WETTING/run_xval.py",
-    "xval/LBM_WALL_ORDER_PARAMETER_WETTING/make_figures.py",
-    "xval/LBM_WALL_ORDER_PARAMETER_WETTING/oss_runner.py"
+    "development/verification/wall_order_parameter_wetting/historical_campaign/run_xval.py",
+    "development/verification/wall_order_parameter_wetting/historical_campaign/make_figures.py",
+    "development/verification/wall_order_parameter_wetting/historical_campaign/oss_runner.py"
   ],
   "config": [
-    "xval/LBM_WALL_ORDER_PARAMETER_WETTING/predeclared.json",
+    "development/verification/wall_order_parameter_wetting/historical_campaign/predeclared.json",
     "docs/board_audit/m17853/refs/xval/predeclared.json",
     "docs/board_audit/m17853/refs/rerun/predeclared.json"
   ],
@@ -48,7 +48,7 @@
     "docs/board_audit/m17853/refs/XVAL-LBM-DIFFUSE-INTERFACE-WETTING-VIA-WALL-ORDER-PARAMETER.md"
   ],
   "reference_files": [
-    "xval/LBM_WALL_ORDER_PARAMETER_WETTING/oss_src/validation_ebinan92.py"
+    "development/verification/wall_order_parameter_wetting/historical_campaign/oss_src/validation_ebinan92.py"
   ],
   "references": [
     {
@@ -58,8 +58,8 @@
     }
   ],
   "results": [
-    "xval/LBM_WALL_ORDER_PARAMETER_WETTING/summary.json",
-    "xval/LBM_WALL_ORDER_PARAMETER_WETTING/closure_compare.json",
+    "development/verification/wall_order_parameter_wetting/historical_campaign/summary.json",
+    "development/verification/wall_order_parameter_wetting/historical_campaign/closure_compare.json",
     "docs/board_audit/m17853/refs/xval/summary.json",
     "docs/board_audit/m17853/refs/rerun/summary.json",
     "docs/board_audit/m17853/artifacts/rerun_compare.json"
@@ -93,11 +93,12 @@
     "docs/board_audit/m17853/register_and_verdict.py",
     "docs/board_audit/m17853/rerun_all.sh",
     "docs/board_audit/m17853/verify_snapshot.py",
-    "xval/LBM_WALL_ORDER_PARAMETER_WETTING/finish_runs.sh",
-    "xval/LBM_WALL_ORDER_PARAMETER_WETTING/sweep_port.sh",
+    "development/verification/wall_order_parameter_wetting/historical_campaign/finish_runs.sh",
+    "development/verification/wall_order_parameter_wetting/historical_campaign/sweep_port.sh",
     "docs/architecture/migrations/legacy-xval-evidence-index-2026-11-28.json",
     "development/verification/wall_order_parameter_wetting_pre_m29165/XVAL-LBM-DIFFUSE-INTERFACE-WETTING-VIA-WALL-ORDER-PARAMETER.md",
     "development/verification/wall_order_parameter_wetting_pre_m29165/summary.json",
-    "docs/architecture/migrations/concurrent-xval-evidence-2026-12-02.json"
+    "docs/architecture/migrations/concurrent-xval-evidence-2026-12-02.json",
+    "docs/architecture/migrations/wall-order-parameter-wetting-placement-2026-12-07.json"
   ]
 }

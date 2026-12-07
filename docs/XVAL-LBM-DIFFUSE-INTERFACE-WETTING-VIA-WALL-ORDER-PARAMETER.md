@@ -50,10 +50,11 @@
 ## 6. 失败模式与工件
 - **Port Arm 失败模式**：高润湿性 (`psi_w > 0.35`) 下，壁面吸附层吸收液滴，导致 `cap_measurable=false` 或测量失效。这是 diffuse-interface 方法的固有局限（adsorption layer capacity）。
 - **工件**：
-  - `xval/LBM_WALL_ORDER_PARAMETER_WETTING/summary.json`
-  - `xval/LBM_WALL_ORDER_PARAMETER_WETTING/runs/` (result.json, psi.npz)
+  - [登记的历史汇总](../development/verification/wall_order_parameter_wetting/historical_campaign/summary.json)
+  - `development/verification/wall_order_parameter_wetting/historical_campaign/runs/`（复跑输出。原始逐工况 `result.json` 和 `psi.npz` 未入库）
   - `src/tensorlbm/wetting/wall_order_parameter_2d.py`
   - `src/tensorlbm/wetting/ladder.py`
+  - [历史运行器](../development/verification/wall_order_parameter_wetting/historical_campaign/run_xval.py)与[迁移台账](architecture/migrations/wall-order-parameter-wetting-placement-2026-12-07.json)
 
 ## 7. 结论
 CAC arm (production solver) 成功复现了 wall-order-parameter 湿模型，误差 < 2%，满足 L4 基准要求。Port arm (direct port) 在低润湿性下有效，但在高润湿性下因吸附层效应失效，如实报告为 honest-FAIL。

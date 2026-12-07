@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "case_id": "xval:wall_order_parameter_wetting",
+  "base_main": "1cae48449d71325b797cf80fb9ec6bef1c3d6fd4",
+  "base_main_tree": "79281a977bfb2f6b235b9e625d85e08afe8022ef",
+  "prior_candidate": "1076362cdd33f963f279c26c2a1082e69d5bba43",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "retired_subdirectory": "xval/LBM_WALL_ORDER_PARAMETER_WETTING",
+  "tracked_xval_before": 259,
+  "tracked_xval_after": 250,
+  "entries": [
+    {
+      "old_path": "xval/LBM_WALL_ORDER_PARAMETER_WETTING/closure_compare.json",
+      "new_path": "development/verification/wall_order_parameter_wetting/historical_campaign/closure_compare.json",
+      "git_mode": "100644",
+      "original_git_blob": "89318b20590b809a5dd70b9f6548f701fe1287f2",
+      "original_sha256": "a097da449ca74aa3bd5be4939d49ead869bc3c6bb4e0a6241ffeba6be28d3937",
+      "sha256": "a097da449ca74aa3bd5be4939d49ead869bc3c6bb4e0a6241ffeba6be28d3937",
+      "byte_identical": true,
+      "original_size_bytes": 2237,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/LBM_WALL_ORDER_PARAMETER_WETTING/closure_compare.json"
+    },
+    {
+      "old_path": "xval/LBM_WALL_ORDER_PARAMETER_WETTING/finish_runs.sh",
+      "new_path": "development/verification/wall_order_parameter_wetting/historical_campaign/finish_runs.sh",
+      "git_mode": "100644",
+      "original_git_blob": "6a458953ed02f2748ab7ddeada8dd49853b76de9",
+      "original_sha256": "2e07011a199a208eaa593d7a5296641173385ce45059e76b3e5e65436affe9e5",
+      "sha256": "2e07011a199a208eaa593d7a5296641173385ce45059e76b3e5e65436affe9e5",
+      "byte_identical": true,
+      "original_size_bytes": 665,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/LBM_WALL_ORDER_PARAMETER_WETTING/finish_runs.sh"
+    },
+    {
+      "old_path": "xval/LBM_WALL_ORDER_PARAMETER_WETTING/make_figures.py",
+      "new_path": "development/verification/wall_order_parameter_wetting/historical_campaign/make_figures.py",
+      "git_mode": "100644",
+      "original_git_blob": "12a73714187384bd79b8849b11ef46a338e0903c",
+      "original_sha256": "3a16435f04683d285910a73a1c7d929e4359fb27de68f21cd1d2885b011ae574",
+      "sha256": "3a16435f04683d285910a73a1c7d929e4359fb27de68f21cd1d2885b011ae574",
+      "byte_identical": true,
+      "original_size_bytes": 3771,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/LBM_WALL_ORDER_PARAMETER_WETTING/make_figures.py"
+    },
+    {
+      "old_path": "xval/LBM_WALL_ORDER_PARAMETER_WETTING/oss_runner.py",
+      "new_path": "development/verification/wall_order_parameter_wetting/historical_campaign/oss_runner.py",
+      "git_mode": "100644",
+      "original_git_blob": "09f76e59dd99cb9df21eddc6d0b0fc040393ba3b",
+      "original_sha256": "328d270667c283f070d602638bc54de65e5a7e530ad4ef40ff819d931c37ce5c",
+      "sha256": "e57faed2937a71ac936651f224fa1b388f527211d046c83cfa43685015759d73",
+      "byte_identical": false,
+      "original_size_bytes": 6253,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/LBM_WALL_ORDER_PARAMETER_WETTING/oss_runner.py"
+    },
+    {
+      "old_path": "xval/LBM_WALL_ORDER_PARAMETER_WETTING/oss_src/validation_ebinan92.py",
+      "new_path": "development/verification/wall_order_parameter_wetting/historical_campaign/oss_src/validation_ebinan92.py",
+      "git_mode": "100644",
+      "original_git_blob": "18595cab97f6e73cbe0558305779d2d9d7bdb102",
+      "original_sha256": "c42e7c237fa92af8999e39b16947fa4ac1bde8c16b14168a6bd10406055d61e1",
+      "sha256": "c42e7c237fa92af8999e39b16947fa4ac1bde8c16b14168a6bd10406055d61e1",
+      "byte_identical": true,
+      "original_size_bytes": 16647,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/LBM_WALL_ORDER_PARAMETER_WETTING/oss_src/validation_ebinan92.py"
+    },
+    {
+      "old_path": "xval/LBM_WALL_ORDER_PARAMETER_WETTING/predeclared.json",
+      "new_path": "development/verification/wall_order_parameter_wetting/historical_campaign/predeclared.json",
+      "git_mode": "100644",
+      "original_git_blob": "69395074c0b60ee4e5469098e90c52ed2fca7e4e",
+      "original_sha256": "ed002e937833c0bd8dcf8e4d60a551fc7ad0e907228dd6b72c6ac20eac1382cf",
+      "sha256": "ed002e937833c0bd8dcf8e4d60a551fc7ad0e907228dd6b72c6ac20eac1382cf",
+      "byte_identical": true,
+      "original_size_bytes": 5237,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/LBM_WALL_ORDER_PARAMETER_WETTING/predeclared.json"
+    },
+    {
+      "old_path": "xval/LBM_WALL_ORDER_PARAMETER_WETTING/run_xval.py",
+      "new_path": "development/verification/wall_order_parameter_wetting/historical_campaign/run_xval.py",
+      "git_mode": "100644",
+      "original_git_blob": "0d962ebec862f8be7bd2a30c883798cfe164521a",
+      "original_sha256": "21252d3ee2c98fb6666436dc0d6c7aa2dfdf435077426dfeaf07313eabe041ff",
+      "sha256": "524d9a6cb8fb2ce2fc615059e62b6c24dff7f03e4bb480ef43f3bd00ff6eff2d",
+      "byte_identical": false,
+      "original_size_bytes": 13066,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/LBM_WALL_ORDER_PARAMETER_WETTING/run_xval.py"
+    },
+    {
+      "old_path": "xval/LBM_WALL_ORDER_PARAMETER_WETTING/summary.json",
+      "new_path": "development/verification/wall_order_parameter_wetting/historical_campaign/summary.json",
+      "git_mode": "100644",
+      "original_git_blob": "800c3b56c2f0e39cec7fb0496cc2af9ef746c429",
+      "original_sha256": "aa70bf5fff1983ba9cdfbc6ac407521f0a6bee1d86197953b77d554405ed0e31",
+      "sha256": "aa70bf5fff1983ba9cdfbc6ac407521f0a6bee1d86197953b77d554405ed0e31",
+      "byte_identical": true,
+      "original_size_bytes": 7106,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/LBM_WALL_ORDER_PARAMETER_WETTING/summary.json"
+    },
+    {
+      "old_path": "xval/LBM_WALL_ORDER_PARAMETER_WETTING/sweep_port.sh",
+      "new_path": "development/verification/wall_order_parameter_wetting/historical_campaign/sweep_port.sh",
+      "git_mode": "100755",
+      "original_git_blob": "e68a45b1fae32a6e42d15f88b90eeca5faf4e1b7",
+      "original_sha256": "cf4224969083495ca84142df05eb0731516946ff929b47641f597d0fb123d978",
+      "sha256": "cf4224969083495ca84142df05eb0731516946ff929b47641f597d0fb123d978",
+      "byte_identical": true,
+      "original_size_bytes": 299,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/xval/LBM_WALL_ORDER_PARAMETER_WETTING/sweep_port.sh"
+    }
+  ],
+  "stable_report": {
+    "path": "docs/XVAL-LBM-DIFFUSE-INTERFACE-WETTING-VIA-WALL-ORDER-PARAMETER.md",
+    "original_sha256": "efcffce8e5bcfc4a51c1984b4f1e96a146c623acc2e9fd7dbb89734731cf3ff6",
+    "sha256": "b95cd74efd0eaeb7fe2b33e26aeac32b6bc334020787de3a4b6b3a8a8c4549dc"
+  },
+  "earlier_revisions": {
+    "report_and_summary_archive": "development/verification/wall_order_parameter_wetting_pre_m29165",
+    "archived_board_snapshot": "docs/board_audit/m17853",
+    "preservation": "Earlier snapshots retain their original bytes, recorded paths and hashes. The relocated summary is the distinct current-main revision."
+  },
+  "compatibility": {
+    "current_cli_help": "python development/verification/wall_order_parameter_wetting/historical_campaign/run_xval.py --help",
+    "runtime": "The runner still resolves src/tensorlbm, uses the same colocated preregistration, and writes runs/ next to the harness. Shell helpers locate their sibling launchers relative to their own directory.",
+    "legacy": "Historical citations and preregistration text are preserved. Use the commit-pinned URLs for the former paths, and substitute the new campaign path in current launch commands. No CI workflow imports the old directory.",
+    "reference": "The already tracked reference snapshot is transferred byte-for-byte for provenance. Its reference arm was not executed."
+  },
+  "unavailable_originals": [
+    "Original per-run result.json files and psi.npz fields"
+  ],
+  "scientific_acceptance": "not_evaluated"
+}

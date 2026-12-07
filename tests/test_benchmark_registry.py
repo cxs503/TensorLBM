@@ -827,7 +827,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertIn(f"{archive}/cmb5_verdict.json", variant["evidence"])
         self.assertIn(f"{archive}/arms/cmb5_parity/result.json.gz", variant["evidence"])
 
-    def frozen_xval_path(self, original, case, replacements):
+    def frozen_xval_path(self, original, case, replacements, *, registered_path=None):
         path = original["new_path"]
         snapshot = replacements.pop(path, None)
         if snapshot is None:
@@ -836,7 +836,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertEqual(snapshot["original_sha256"], original["original_sha256"])
         self.assertEqual(snapshot["original_git_blob"], original["original_git_blob"])
         self.assertIn(
-            path,
+            registered_path or path,
             {
                 p
                 for variant in case["variants"]
@@ -1138,7 +1138,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
     def test_legacy_xval_evidence_has_one_owner_without_current_acceptance(self):
         by_id = {record["id"]: record for record in self.registry("--json")}
         mapping = {
-            "xval/LBM_WALL_ORDER_PARAMETER_WETTING": "xval:wall_order_parameter_wetting",
+            "development/verification/wall_order_parameter_wetting/historical_campaign": "xval:wall_order_parameter_wetting",
             "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR": "xval:single_component_poiseuille_force_anchor",
             "xval/XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING": "xval:pluggable_pseudopotential_guo_forcing",
             "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION": "xval:pointwise_reference_regression",
@@ -1234,8 +1234,23 @@ class BenchmarkRegistryTests(unittest.TestCase):
             ),
             b"",
         )
+        wetting_receipt = (
+            "docs/architecture/migrations/wall-order-parameter-wetting-placement-2026-12-07.json"
+        )
+        wetting_placement = json.loads((ROOT / wetting_receipt).read_text())
+        self.assertIn(wetting_receipt, wall["variants"][0]["evidence"])
+        self.assertEqual(wetting_placement["scientific_acceptance"], "not_evaluated")
+        self.assertEqual(len(wetting_placement["entries"]), 9)
+        self.assertEqual(
+            subprocess.check_output(
+                ["git", "ls-files", "--", wetting_placement["retired_subdirectory"]],
+                cwd=ROOT,
+            ),
+            b"",
+        )
         relocated = {}
         for receipt, owner in (
+            (wetting_placement, wall),
             (placement, by_id["xval:single_component_poiseuille_force_anchor"]),
             (d3q27_placement, pointwise),
             (stepwise_placement, pointwise),
@@ -1246,6 +1261,8 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 self.assertIn(entry["new_path"], registered)
                 if entry["old_path"] != entry["new_path"]:
                     self.assertNotIn(entry["old_path"], registered)
+                digest = hashlib.sha256((ROOT / entry["new_path"]).read_bytes()).hexdigest()
+                self.assertEqual(digest, entry["sha256"], entry["new_path"])
                 relocated[entry["old_path"]] = entry
         replacements = {
             row["active_path"]: row
@@ -1257,15 +1274,21 @@ class BenchmarkRegistryTests(unittest.TestCase):
             self.assertTrue(asset["byte_identical"])
             path = asset["new_path"]
             expected = asset["original_sha256"]
-            if entry := relocated.pop(path, None):
+            entry = relocated.pop(path, None)
+            if path in replacements:
+                if entry is not None:
+                    self.assertEqual(
+                        entry["original_sha256"], replacements[path]["active_sha256_at_base"]
+                    )
+                path = self.frozen_xval_path(
+                    asset, wall, replacements,
+                    registered_path=entry["new_path"] if entry is not None else None,
+                )
+            elif entry is not None:
                 self.assertEqual(entry["original_sha256"], expected)
                 self.assertEqual(entry["original_git_blob"], asset["original_git_blob"])
                 path = entry["new_path"]
                 expected = entry["sha256"]
-            else:
-                path = self.frozen_xval_path(
-                    asset, by_id["xval:wall_order_parameter_wetting"], replacements
-                )
             self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), expected, path)
         self.assertFalse(relocated)
         self.assertFalse(replacements)
