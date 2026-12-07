@@ -8,7 +8,7 @@
     "lattice": "D2Q9",
     "force_scheme": "guo",
     "u_eq": "viscous",
-    "walls": "post-streaming bounce-back on rows 0 and ny-1 (half-way no-slip planes, H = ny-2)"
+    "walls": "post-streaming bounce-back on rows 0 and ny-1 (half-way no-slip planes, H = ny-2); SC wall treatment = mirror (neutral wetting, no artificial O(|G_12| rho^2) wall force)"
   },
   "sweep": {
     "model": "mcmp",
@@ -29,7 +29,9 @@
     "tau_lower": 1.0,
     "interface_width": 3.0,
     "steps": 30000,
-    "wall_convention": "half-way (H = ny-2); nu_lower = cs^2*(tau_lower-1/2) = 1/6; nu_upper = M*nu_lower"
+    "wall_convention": "half-way (H = ny-2); nu_lower = cs^2*(tau_lower-1/2) = 1/6; nu_upper = M*nu_lower",
+    "wall_mode": "mirror",
+    "half_placement": "half = f*H + 0.5 (float tanh centre; places the interface exactly at fraction f of the effective height H = ny-2)"
   },
   "ref": [
     {

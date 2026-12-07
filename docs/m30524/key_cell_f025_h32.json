@@ -1,0 +1,18 @@
+{
+ "tag": "M1_H32_f0.25",
+ "H": 32,
+ "f": 0.25,
+ "M": 1,
+ "ny": 34,
+ "half": 8.5,
+ "finite": true,
+ "stratified": true,
+ "interface_crossing": 11.751757723876741,
+ "final_frac": 0.35161742887114816,
+ "interface_position_error": 0.40646971548459265,
+ "phi": 1.0,
+ "spurious": 0.009950400330126286,
+ "u_max": 0.06386329978704453,
+ "Q_mix": 1.2877861261367798,
+ "runtime": 106.46632170677185
+}
