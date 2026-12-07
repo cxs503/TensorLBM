@@ -37,19 +37,19 @@ import time
 
 import torch
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
-
-from tensorlbm.boundary.boundaries import bounce_back_cells  # noqa: E402
-from tensorlbm.d2q9 import equilibrium, macroscopic  # noqa: E402
-from tensorlbm.multiphase import collide_sc_two_component  # noqa: E402
-from tensorlbm.solver import stream  # noqa: E402
+sys.path.insert(
+    0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+)
 
 from benchmarks.verified.mcmp_stratified_poiseuille.analytic import (  # noqa: E402
     CS2,
     layer_viscosities,
     layered_poiseuille,
 )
-
+from tensorlbm.boundary.boundaries import bounce_back_cells  # noqa: E402
+from tensorlbm.d2q9 import equilibrium, macroscopic  # noqa: E402
+from tensorlbm.multiphase import collide_sc_two_component  # noqa: E402
+from tensorlbm.solver import stream  # noqa: E402
 
 
 def _init_fields(ny, nx, half, rho_heavy, rho_light, width, single_phase):
@@ -137,7 +137,18 @@ def run_case(
         # exceed a single scheduling window).  Only the solution state and the
         # sample history are carried over; every parameter comes from this call.
         st = torch.load(state_path, weights_only=False)
-        if st["config_core"] != [ny, nx, half, tau_lower, tau_upper, g12, u_eq, force_scheme, wall_mode, sc_form]:
+        if st["config_core"] != [
+            ny,
+            nx,
+            half,
+            tau_lower,
+            tau_upper,
+            g12,
+            u_eq,
+            force_scheme,
+            wall_mode,
+            sc_form,
+        ]:
             raise ValueError("checkpoint was produced with different parameters")
         f1, f2 = st["f1"], st["f2"]
         mass0 = tuple(st["mass0"])
@@ -153,9 +164,17 @@ def run_case(
     t0 = time.time()
     for step in range(start_step, start_step + steps):
         f1, f2 = collide_sc_two_component(
-            f1, f2, G_12=g12, tau1=tau_lower, tau2=tau_upper,
-            gx=G_x, solid_mask=wall, u_eq=u_eq, force_scheme=force_scheme,
-            wall_mode=wall_mode, sc_form=sc_form,
+            f1,
+            f2,
+            G_12=g12,
+            tau1=tau_lower,
+            tau2=tau_upper,
+            gx=G_x,
+            solid_mask=wall,
+            u_eq=u_eq,
+            force_scheme=force_scheme,
+            wall_mode=wall_mode,
+            sc_form=sc_form,
         )
         f1, f2 = stream(f1), stream(f2)
         f1, f2 = bounce_back_cells(f1, wall), bounce_back_cells(f2, wall)
@@ -168,20 +187,39 @@ def run_case(
                 break
             Q1 = float(_profile(ux1, nx).sum())
             Q2 = float(_profile(ux2, nx).sum())
-            hist.append(dict(
-                step=step,
-                Q1=Q1,
-                Q2=Q2,
-                u_max=max(float(ux1[1:-1].abs().max()), float(ux2[1:-1].abs().max())),
-                spurious=max(float(uy1[1:-1].abs().max()), float(uy2[1:-1].abs().max())),
-                finite=True,
-            ))
-        if (time_budget_s is not None and step % 200 == 0
-                and (time.time() - t0) > time_budget_s):
-            torch.save(dict(
-                f1=f1, f2=f2, step=step, hist=hist, mass0=mass0,
-                config_core=[ny, nx, half, tau_lower, tau_upper, g12, u_eq, force_scheme, wall_mode, sc_form],
-            ), state_path)
+            hist.append(
+                dict(
+                    step=step,
+                    Q1=Q1,
+                    Q2=Q2,
+                    u_max=max(float(ux1[1:-1].abs().max()), float(ux2[1:-1].abs().max())),
+                    spurious=max(float(uy1[1:-1].abs().max()), float(uy2[1:-1].abs().max())),
+                    finite=True,
+                )
+            )
+        if time_budget_s is not None and step % 200 == 0 and (time.time() - t0) > time_budget_s:
+            torch.save(
+                dict(
+                    f1=f1,
+                    f2=f2,
+                    step=step,
+                    hist=hist,
+                    mass0=mass0,
+                    config_core=[
+                        ny,
+                        nx,
+                        half,
+                        tau_lower,
+                        tau_upper,
+                        g12,
+                        u_eq,
+                        force_scheme,
+                        wall_mode,
+                        sc_form,
+                    ],
+                ),
+                state_path,
+            )
             print(f"checkpoint written at step {step} (time budget reached)", flush=True)
             return dict(interrupted=True, step=step, finite=True, mode=mode)
     wall_time = time.time() - t0
@@ -215,21 +253,37 @@ def run_case(
         mode=mode,
         steps_total=steps_total,
         config=dict(
-            ny=ny, nx=nx, half=half, tau_lower=tau_lower, tau_upper=tau_upper,
-            G_x=G_x, steps=steps, G_12=g12, u_eq=u_eq, force_scheme=force_scheme,
-            rho_heavy=rho_heavy, rho_light=rho_light, interface_width=interface_width,
+            ny=ny,
+            nx=nx,
+            half=half,
+            tau_lower=tau_lower,
+            tau_upper=tau_upper,
+            G_x=G_x,
+            steps=steps,
+            G_12=g12,
+            u_eq=u_eq,
+            force_scheme=force_scheme,
+            rho_heavy=rho_heavy,
+            rho_light=rho_light,
+            interface_width=interface_width,
             wall_mode=wall_mode,
             wall="post-streaming bounce-back, walls at cell centres (rows 0 and ny-1)",
         ),
         runtime=dict(
-            wall_seconds=wall_time, python=platform.python_version(),
-            torch=torch.__version__, platform=platform.platform(),
-            dtype="float32", device="cpu",
+            wall_seconds=wall_time,
+            python=platform.python_version(),
+            torch=torch.__version__,
+            platform=platform.platform(),
+            dtype="float32",
+            device="cpu",
         ),
         finite=finite,
         steady=steady,
-        Q1=Q1, Q2=Q2, Q_total=Q1 + Q2,
-        u_profile_1=prof1.tolist(), u_profile_2=prof2.tolist(),
+        Q1=Q1,
+        Q2=Q2,
+        Q_total=Q1 + Q2,
+        u_profile_1=prof1.tolist(),
+        u_profile_2=prof2.tolist(),
         u_profile_mix=u_mix_prof.tolist(),
         u_max=max(float(ux1[1:-1].abs().max()), float(ux2[1:-1].abs().max())),
         spurious=max(float(uy1[1:-1].abs().max()), float(uy2[1:-1].abs().max())),
@@ -273,8 +327,10 @@ def run_case(
             trace1 = ux1[(r1 < 0.05) & (~wall)]
             trace2 = ux2[(r2 < 0.05) & (~wall)]
         record["trace_velocity_max"] = float(
-            max(trace1.abs().max().item() if trace1.numel() else 0.0,
-                trace2.abs().max().item() if trace2.numel() else 0.0)
+            max(
+                trace1.abs().max().item() if trace1.numel() else 0.0,
+                trace2.abs().max().item() if trace2.numel() else 0.0,
+            )
         )
         low = slice(0, int(half))
         up = slice(int(half), ny)
@@ -290,15 +346,20 @@ def run_case(
             nu_lo, nu_up = layer_viscosities(tau_lower, tau_upper, rho_heavy, rho_light, rule)
             ana = layered_poiseuille(ny, float(half), G_x, nu_lo, nu_up)
             refs[rule] = dict(
-                nu_lower=nu_lo, nu_upper=nu_up,
-                Q_lower=ana["Q_lower"], Q_upper=ana["Q_upper"], Q_total=ana["Q_total"],
+                nu_lower=nu_lo,
+                nu_upper=nu_up,
+                Q_lower=ana["Q_lower"],
+                Q_upper=ana["Q_upper"],
+                Q_total=ana["Q_total"],
                 u_profile=ana["profile"],
                 err_Q1=(Q1 - ana["Q_lower"]) / ana["Q_lower"],
                 err_Q2=(Q2 - ana["Q_upper"]) / ana["Q_upper"],
                 err_Q_total=(Q1 + Q2 - ana["Q_total"]) / ana["Q_total"],
                 err_profile_L2=float(
-                    math.sqrt(sum((a - b) ** 2 for a, b in zip(u_mix_prof.tolist(), ana["profile"]))
-                              / max(sum(b * b for b in ana["profile"]), 1e-300))
+                    math.sqrt(
+                        sum((a - b) ** 2 for a, b in zip(u_mix_prof.tolist(), ana["profile"]))
+                        / max(sum(b * b for b in ana["profile"]), 1e-300)
+                    )
                 ),
                 err_interface_rel=(record["interface_crossing"] - half) / half,
                 err_Q_mix=(Q_mix - ana["Q_total"]) / ana["Q_total"],
@@ -324,21 +385,37 @@ def main(argv=None) -> int:
     ap.add_argument("--mode", default="two_phase", choices=["two_phase", "walls"])
     ap.add_argument("--out", default=None)
     ap.add_argument("--state", default=None, help="checkpoint path (enables resume)")
-    ap.add_argument("--time-budget", type=float, default=None,
-                    help="seconds; stop and checkpoint when exceeded")
+    ap.add_argument(
+        "--time-budget", type=float, default=None, help="seconds; stop and checkpoint when exceeded"
+    )
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--sc-form", default="standard", choices=["standard", "edm"])
-    ap.add_argument("--wall-mode", default="dry", choices=["dry", "mirror"],
-                    help="SC wall treatment: 'dry' (historical, artificial wall "
-                         "force) or 'mirror' (neutral wetting, no wall force)")
+    ap.add_argument(
+        "--wall-mode",
+        default="dry",
+        choices=["dry", "mirror"],
+        help="SC wall treatment: 'dry' (historical, artificial wall "
+        "force) or 'mirror' (neutral wetting, no wall force)",
+    )
     args = ap.parse_args(argv)
 
     rec = run_case(
-        ny=args.ny, nx=args.nx, half=args.half, tau_lower=args.tau_lower,
-        tau_upper=args.tau_upper, G_x=args.gx, steps=args.steps, G_12=args.g12,
-        u_eq=args.u_eq, force_scheme=args.force_scheme, mode=args.mode,
-        state_path=args.state, time_budget_s=args.time_budget, resume=args.resume,
-        wall_mode=args.wall_mode, sc_form=args.sc_form,
+        ny=args.ny,
+        nx=args.nx,
+        half=args.half,
+        tau_lower=args.tau_lower,
+        tau_upper=args.tau_upper,
+        G_x=args.gx,
+        steps=args.steps,
+        G_12=args.g12,
+        u_eq=args.u_eq,
+        force_scheme=args.force_scheme,
+        mode=args.mode,
+        state_path=args.state,
+        time_budget_s=args.time_budget,
+        resume=args.resume,
+        wall_mode=args.wall_mode,
+        sc_form=args.sc_form,
     )
     if rec.get("interrupted"):
         print(f"INTERRUPTED at step {rec['step']}")
@@ -349,18 +426,31 @@ def main(argv=None) -> int:
         with open(args.out, "w") as fh:
             fh.write(text)
     summary = dict(
-        mode=rec["mode"], ny=rec["config"]["ny"], u_eq=rec["config"]["u_eq"],
+        mode=rec["mode"],
+        ny=rec["config"]["ny"],
+        u_eq=rec["config"]["u_eq"],
         force_scheme=rec["config"]["force_scheme"],
-        wall_mode=rec["config"]["wall_mode"], sc_form=rec["config"]["sc_form"], finite=rec["finite"],
-        steady=rec["steady"], Q1=rec["Q1"], Q2=rec["Q2"], Q_total=rec["Q_total"],
-        u_max=rec["u_max"], spurious=rec["spurious"],
+        wall_mode=rec["config"]["wall_mode"],
+        sc_form=rec["config"]["sc_form"],
+        finite=rec["finite"],
+        steady=rec["steady"],
+        Q1=rec["Q1"],
+        Q2=rec["Q2"],
+        Q_total=rec["Q_total"],
+        u_max=rec["u_max"],
+        spurious=rec["spurious"],
     )
     if rec["mode"] == "two_phase":
-        summary.update(dict(
-            Q_mix=rec["Q_mix"], u_max_mix=rec["u_max_mix"],
-            spurious_mix=rec["spurious_mix"], phi_contrast=rec["phi_contrast"],
-            stratified=rec["stratified"], trace_velocity_max=rec["trace_velocity_max"],
-        ))
+        summary.update(
+            dict(
+                Q_mix=rec["Q_mix"],
+                u_max_mix=rec["u_max_mix"],
+                spurious_mix=rec["spurious_mix"],
+                phi_contrast=rec["phi_contrast"],
+                stratified=rec["stratified"],
+                trace_velocity_max=rec["trace_velocity_max"],
+            )
+        )
         summary["interface_crossing"] = rec["interface_crossing"]
         summary["errors"] = {
             rule: {k: v for k, v in ref.items() if k.startswith("err_") or k.startswith("Q_")}

@@ -513,6 +513,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
             row["declared_case_ids"],
             [
                 "benchmarks/verified/mcmp_stratified_poiseuille",
+                "campaign:LBM-MCMP-POISEUILLE",
                 "xval:mcmp_two_lattice_shan_chen",
                 "xval:mcmp_velocity_mixing",
             ],
@@ -527,6 +528,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
             {link["case_id"]: link["roles"] for link in row["case_links"]},
             {
                 "benchmarks/verified/mcmp_stratified_poiseuille": ["source"],
+                "campaign:LBM-MCMP-POISEUILLE": ["reference_files"],
                 "xval:mcmp_two_lattice_shan_chen": ["reference_files"],
                 "xval:mcmp_velocity_mixing": ["reference_files"],
             },
