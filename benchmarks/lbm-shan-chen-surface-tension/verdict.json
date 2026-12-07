@@ -1,0 +1,31 @@
+{
+ "PASS": true,
+ "criteria": {
+  "R2": 0.9995348607245661,
+  "R2_min": 0.99,
+  "R2_ok": true,
+  "max_rel_err_pct": 4.340738245283984,
+  "rel_err_max_pct": 5.0,
+  "rel_err_ok": true
+ },
+ "fit_eos": {
+  "sigma_through_origin": 0.05404691923776378,
+  "sigma_free_intercept": 0.052191310219533715,
+  "intercept": 0.00013545162239995718,
+  "intercept_frac_pct": 2.667964933789088,
+  "R2": 0.9995348607245661,
+  "max_abs_dev_pct_through_origin": 4.340738245283984,
+  "max_abs_dev_pct_free_intercept": 8.050467202888631,
+  "n_points": 3
+ },
+ "fit_flux": {
+  "sigma_through_origin": 0.05404648921322196,
+  "sigma_free_intercept": 0.05219317083199387,
+  "intercept": 0.00013528441557179516,
+  "intercept_frac_pct": 2.6645765008294515,
+  "R2": 0.999539719691547,
+  "max_abs_dev_pct_through_origin": 4.344622130434522,
+  "max_abs_dev_pct_free_intercept": 8.049777481105256,
+  "n_points": 3
+ }
+}

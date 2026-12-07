@@ -6,6 +6,11 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m30580 papers retirement ledger](migrations/m30580-papers-root-retirement-2026-12-07.json)
+maps the complete Shan–Chen surface-tension campaign reintroduced by #3324
+to its benchmark owner. The original report has a commit-pinned URL, and the
+case registry links its recorded results and missing figures.
+
 The [P106 backend-equivalence ledger](migrations/p106-backend-equivalence-toolchain-2026-12-07.json)
 places its four tools together under development. The published report stays
 at its existing URL, and the registry records the missing outputs and the
