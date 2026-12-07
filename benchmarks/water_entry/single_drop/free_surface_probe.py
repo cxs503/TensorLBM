@@ -247,6 +247,13 @@ def _closure_summary(rows, history, contact_step, sc):
     }
 
 
+def _cs_from_cli(request):
+    """Return the explicit SGS coefficient or the historical TL_FS_CS default."""
+    if request is not None:
+        return float(request)
+    return float(os.environ.get("TL_FS_CS") or 0.0)
+
+
 def _read_iface_tau_dose(base_dir=None):
     """Dose channel for the shared SDAA lane (wrapper passes no new env).
 
@@ -288,10 +295,14 @@ def probe(
     cav_closure=False,
     gas_flow=False,
     iface_tau_dose=None,
+    C_s=None,
 ):
+    C_s = _cs_from_cli(C_s)
     if iface_tau_dose is None:
         iface_tau_dose = _read_iface_tau_dose()
     iface_tau_dose = float(iface_tau_dose)
+    if C_s > 0.0 and iface_tau_dose != 0.0:
+        raise ValueError("BGK Smagorinsky and interface relaxation dose require separate runs")
     diag_cavity = diag_cavity_enabled(diag_cavity)
     diag_budget = bool(diag_budget)
     momconv = momconv_mode(momconv)
@@ -542,6 +553,7 @@ def probe(
                     surface_tension=sc["sigma"],
                     rho_gas=1.0,
                     collision="bgk",
+                    C_s=C_s,
                     capacity_redistribution=capacity,
                     simple_mass_exchange=simple,
                     runtime_ledger=runtime_ledger,
@@ -599,6 +611,7 @@ def probe(
         "side_view_measurement": silhouette_summary,
         "history": history,
         "iface_tau_dose": iface_tau_dose,
+        "C_s": C_s,
     }
     if ledger:
         result["mass_ledger_summary"] = _summarize_ledger(runtime_ledger)
@@ -741,6 +754,12 @@ if __name__ == "__main__":
         help="fill-weighted interface relaxation dose (defaults to WE_IFACE_DOSE, then "
         "phase_tau_dose.json, then 0.0 to disable)",
     )
+    parser.add_argument(
+        "--cs",
+        type=float,
+        default=None,
+        help="BGK Smagorinsky coefficient (defaults to TL_FS_CS, then 0.0 to disable)",
+    )
     parser.add_argument("--gap", type=float, default=0.4)
     parser.add_argument(
         "--momconv",
@@ -787,6 +806,7 @@ if __name__ == "__main__":
         args.momconv,
         args.cav_closure,
         iface_tau_dose=args.iface_tau_dose,
+        C_s=args.cs,
     )
     for row in result["history"]:
         for key, value in row.items():
