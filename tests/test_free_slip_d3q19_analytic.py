@@ -55,8 +55,14 @@ _AXES = (0, 1, 2)
 @pytest.fixture(scope="module")
 def results() -> dict:
     """全套案例只跑一次（约 80 s），所有断言共用同一份数字。"""
-    torch.set_num_threads(1)
-    return build_results()
+    previous_dtype = torch.get_default_dtype()
+    previous_threads = torch.get_num_threads()
+    try:
+        torch.set_num_threads(1)
+        return build_results()
+    finally:
+        torch.set_default_dtype(previous_dtype)
+        torch.set_num_threads(previous_threads)
 
 
 # ---------------------------------------------------------------------------

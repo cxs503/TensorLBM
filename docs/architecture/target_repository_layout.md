@@ -6,6 +6,44 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [remaining pointwise rounds ledger](migrations/pointwise-remaining-rounds-placement-2026-12-07.json)
+moves the final 23 paths into the existing pointwise archive and reconnects
+the D2Q9 and D3Q27 shared reference imports. Published reports keep their URLs.
+
+The [pressure-tensor XVAL ledger](migrations/pressure-tensor-xval-placement-2026-12-07.json)
+archives the full historical harness and its pinned reference files under development.
+The registered case, published report and recorded replay outcomes remain discoverable.
+
+The [wall-order wetting ledger](migrations/wall-order-parameter-wetting-placement-2026-12-07.json)
+retires its complete nine-file legacy cross-validation directory and locates
+the historical campaign under development. Its case indexes the moved assets,
+and the published report keeps its URL.
+
+The [P299 and P66 campaign ledger](migrations/p299-p66-maritime-tools-2026-12-07.json)
+archives both complete historical toolchains, keeps their published report URLs,
+and records the missing original results and figures.
+
+The [M7059 and P180W1-N01 ledger](migrations/m7059-p180w1-n01-tools-2026-12-07.json)
+places the convergence and spherical-force campaign tools under development,
+preserves the published report paths, and records the missing original evidence.
+
+The [post-merge handoff ledger](migrations/post-merge-handoff-2026-12-07.json)
+records the actual main tree after #3307 and #3308, the pending legacy roots,
+and the observed CI outcomes separately from benchmark acceptance.
+
+The [m407 and actuator-disk tools ledger](migrations/m407-triage-and-actuator-disk-tools-2026-12-07.json)
+archives both three-tool campaigns under development, links their original
+checksums and retained evidence, and records the missing replay inputs.
+
+The [SUBOFF checkpoint retrieval ledger](migrations/suboff-checkpoint-pinned-retrieval-2026-12-07.json)
+records the verified commit-pinned download and strict CPU loading. The
+published path under `models/` stays in place pending original-data inference
+and compatibility verification for existing consumers.
+
+The [CFD ladders and cavitation audit ledger](migrations/cfd-ladders-and-cavitation-audit-2026-12-07.json)
+archives both P128W3 ladders and both P40W3B-N02 audit tools, preserves the
+published report and five figures, and records the historical data gaps.
+
 The [two cavitation campaigns ledger](migrations/two-cavitation-campaigns-2026-12-07.json)
 archives all five P22W2-N09 and P40W3C-N02 drivers, keeps the published report
 URLs and P40W3C-N02 figures, and records the missing historical artifacts.

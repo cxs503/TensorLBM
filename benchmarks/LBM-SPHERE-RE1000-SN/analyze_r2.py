@@ -4,8 +4,13 @@ Loads all pilot_*.json from evidence/, prints a summary table, and writes
 figures (cd_vs_step, convergence) to figures/.  Zero-hand-copy: every
 number in the table is read from the JSON meta.
 """
-import json, glob, os
+
+import glob
+import json
+import os
+
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -22,18 +27,22 @@ pilots = {}
 for f in sorted(glob.glob(os.path.join(EVID, "pilot_*.json"))):
     d = json.load(open(f))
     m = d["meta"]
-    key = f"D{m['D']}_u{m['u_lb']}_s{m['steps']}_d{m.get('down',5)}"
+    key = f"D{m['D']}_u{m['u_lb']}_s{m['steps']}_d{m.get('down', 5)}"
     pilots[key] = {"meta": m, "hist": d["history"], "file": os.path.basename(f)}
 
 print("=== R2 pilot summary (mission 30420) ===")
-print(f"{'key':<28} {'D':>3} {'down':>4} {'steps':>6} {'Cd':>8} {'err%':>7} {'drift%':>7} {'div':>5} {'wall_s':>7}")
+print(
+    f"{'key':<28} {'D':>3} {'down':>4} {'steps':>6} {'Cd':>8} {'err%':>7} {'drift%':>7} {'div':>5} {'wall_s':>7}"
+)
 for key, p in sorted(pilots.items()):
     m = p["meta"]
     cd = m.get("cd_mean", float("nan"))
     err = m.get("rel_err_pct", float("nan"))
     drift = m.get("drift_pct", float("nan"))
-    print(f"{key:<28} {m['D']:>3} {m.get('down',5):>4} {m['steps']:>6} "
-          f"{cd:>8.4f} {err:>7.2f} {drift:>7.2f} {str(m['diverged']):>5} {m['wall_s']:>7.1f}")
+    print(
+        f"{key:<28} {m['D']:>3} {m.get('down', 5):>4} {m['steps']:>6} "
+        f"{cd:>8.4f} {err:>7.2f} {drift:>7.2f} {str(m['diverged']):>5} {m['wall_s']:>7.1f}"
+    )
 
 # ---- Fig 1: Cd vs step (time history, finite runs only) ----
 fig, ax = plt.subplots(figsize=(8, 5))

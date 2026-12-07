@@ -1,6 +1,11 @@
 """Generate report figures for LBM-SPHERE-RE1000-SN (mission 29893)."""
-import json, glob, os
+
+import glob
+import json
+import os
+
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -23,12 +28,24 @@ for f in sorted(glob.glob(os.path.join(RUNS, "pilot_*.json"))):
 
 # ---- Fig 1: Cd vs step (time history) ----
 fig, ax = plt.subplots(figsize=(8, 5))
-colors = {"D16_s1000": "tab:blue", "D24_s1000": "tab:green", "D32_s1000": "tab:orange", "D24_s3000": "tab:red"}
+colors = {
+    "D16_s1000": "tab:blue",
+    "D24_s1000": "tab:green",
+    "D32_s1000": "tab:orange",
+    "D24_s3000": "tab:red",
+}
 for key, p in pilots.items():
     h = p["hist"]
     steps = [e["step"] for e in h]
     cd = [e["cd"] for e in h]
-    ax.plot(steps, cd, "-", lw=1.2, label=f"{key} (Cd={p['meta']['cd_mean']:.4f})", color=colors.get(key))
+    ax.plot(
+        steps,
+        cd,
+        "-",
+        lw=1.2,
+        label=f"{key} (Cd={p['meta']['cd_mean']:.4f})",
+        color=colors.get(key),
+    )
 ax.axhline(REF, color="k", ls="--", lw=1.5, label=f"S-N ref {REF:.4f}")
 ax.axhspan(TOL_LO, TOL_HI, color="green", alpha=0.15, label="8% gate")
 ax.set_xlabel("lattice step")

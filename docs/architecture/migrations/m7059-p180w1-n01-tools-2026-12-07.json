@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "base_main": "1cae48449d71325b797cf80fb9ec6bef1c3d6fd4",
+  "base_main_tree": "79281a977bfb2f6b235b9e625d85e08afe8022ef",
+  "prior_candidate": "f306f96c02826afb2d203032eb49f84a0f1cdb2d",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_on_main": 415,
+  "tracked_scripts_on_prior_candidate": 405,
+  "tracked_scripts_after": 401,
+  "entries": [
+    {
+      "old_path": "scripts/m7059_convergence_figures.py",
+      "new_path": "development/verification/m7059_convergence/m7059_convergence_figures.py",
+      "git_blob": "8f74668fab4a466d2baa03de2f91db52b4c75db9",
+      "git_mode": "100644",
+      "original_sha256": "45464c231a53d4f8fce24c7328bd91f90dcec9900b280d13a6fd4779d0da7fe5",
+      "new_sha256": "2b0a8ec059209b3a06c0cb5de1ab62b7d070af264e0ef9571a8cb177cbcc4606",
+      "original_size_bytes": 9556,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/scripts/m7059_convergence_figures.py"
+    },
+    {
+      "old_path": "scripts/m7059_report.py",
+      "new_path": "development/verification/m7059_convergence/m7059_report.py",
+      "git_blob": "a9e44a21ec0db13798bcc4068a35ad8bfe3bf259",
+      "git_mode": "100644",
+      "original_sha256": "d654a95d1d9f496d3caf2dc73d44b70220c4352fdf96cc758afd77d49adcbdc2",
+      "new_sha256": "0b145c1b78cfee67fcc948d99a4234d309dd5df7fc9dd0b2da2987e7e2a1c2f8",
+      "original_size_bytes": 27850,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/scripts/m7059_report.py"
+    },
+    {
+      "old_path": "scripts/p180w1_n01_report_payload.py",
+      "new_path": "development/verification/p180w1_n01_spherical_force/p180w1_n01_report_payload.py",
+      "git_blob": "adde611914e4c9a6e757fdb9b0d12f28e2432c00",
+      "git_mode": "100644",
+      "original_sha256": "01cce268f789ca741c12282b7d80cc307935c1d9a525ac3bd63fec40fc3c4b0f",
+      "new_sha256": "a17598bf8107da2dd9e0cf55c591e79aee7e68583360b29edd7cdff4d9c660ce",
+      "original_size_bytes": 20520,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/scripts/p180w1_n01_report_payload.py"
+    },
+    {
+      "old_path": "scripts/p180w1_n01_surface_force_study.py",
+      "new_path": "development/verification/p180w1_n01_spherical_force/p180w1_n01_surface_force_study.py",
+      "git_blob": "89030faf639dbe5fa2b5dcfad6af1b9ddebd9e93",
+      "git_mode": "100644",
+      "original_sha256": "f2f4815356a6b1a9dae9978a1de88caf673f6c8761eab09c90cbba80bdac2706",
+      "new_sha256": "2933fe37849ff29db3968f0d3a756f0489bd21b0b08466c972f1f2858ee1a9bb",
+      "original_size_bytes": 26601,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1cae48449d71325b797cf80fb9ec6bef1c3d6fd4/scripts/p180w1_n01_surface_force_study.py"
+    }
+  ],
+  "updated_references": [
+    {
+      "path": "docs/reports/M7059_lbm_second_order_convergence.md",
+      "original_sha256": "18ae6d60891cefc5f69e446014001fa2f42427be998963d2d1257df376377bb1",
+      "new_sha256": "24cc73e2bcc34deecbdaa8f0bcf8ebf30a6a2c40b03ddbc8d2eccc74d05ad684"
+    },
+    {
+      "path": "docs/SPHERICAL_FORCE_METHOD.md",
+      "original_sha256": "6994e240cb8d89b50cbfaf1d964af0dfdee4f4d3952ef309ea90c8f1854f04fa",
+      "new_sha256": "ef751b8eefae5928cf9a8aab291e395385a3ad36759a26ade447d8b7d085c9ab"
+    }
+  ],
+  "runtime_dependencies": {
+    "m7059": "The packaged tensorlbm.convergence_mms runner, NumPy and Matplotlib. Existing renderers expect artifacts/lbm_convergence_m7059/ and four PNGs beside the original archived output.",
+    "p180w1_n01": "The packaged tensorlbm.spherical_force API, NumPy and Matplotlib. Campaign outputs and report inputs keep artifacts/sf/; publishing requires the historical service configuration."
+  },
+  "compatibility": {
+    "published_report_paths": [
+      "docs/reports/M7059_lbm_second_order_convergence.md",
+      "docs/SPHERICAL_FORCE_METHOD.md"
+    ],
+    "former_cli": "Original source is accessible from the immutable URLs above. Current commands use the development paths. No tracked CI, tests or benchmark registrations reference the former tool paths.",
+    "existing_outputs": "Both tools resolve the same repository root and original output directories after relocation."
+  },
+  "evidence_gaps": [
+    "No original M7059 convergence evidence JSON or four linked PNGs were found in current main or fetched history.",
+    "No original P180W1-N01 cd_re_study.json, cp_distribution.json or campaign figures were found in current main; the published narrative and verdicts stay at their existing paths."
+  ],
+  "scientific_replay": "Deferred for this path-only change. Neither campaign nor a publishing command was executed."
+}

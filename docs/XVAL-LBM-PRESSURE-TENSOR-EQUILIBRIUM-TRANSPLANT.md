@@ -2,9 +2,9 @@
 
 锚点 `XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT`（mission m18195，仓 TensorLBM）。
 机器可复核产物：`artifacts/xval_pressure_tensor_equilibrium/results.json`；驱动
-`xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_xval.py`；门 `tests/test_pressure_tensor_equilibrium_xval.py`（12 passed）。
+`development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/run_xval.py`；门 `tests/test_pressure_tensor_equilibrium_xval.py`（12 passed）。
 本文所有数字由 `xval/.../render_report.py` 从该 JSON **程序化注入**，无手抄。
-复现：`python xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/run_xval.py`（3.8 s，单核 CPU）。
+复现：`python development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/run_xval.py`（3.8 s，单核 CPU）。
 
 ## ① 问题与 ref 出处
 
@@ -16,7 +16,7 @@ TensorLBM 的自由能/相场链（`src/tensorlbm/phasefield/`）把 Korteweg �
 的相反做法移植进来并交叉对标：**把压强张量放进平衡态**。
 
 对标对象（OSS）：`sailfish-team/sailfish` @ `b7140c580e1f4cb406dde947c8d8d5a8a6b2d79e`（LGPL3），
-关键源码位置（本仓 vendor 副本 `xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/ref/sailfish_src/`，
+关键源码位置（本仓 vendor 副本 `development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/ref/sailfish_src/`，
 sha256 见 `ref/provenance.json`）：
 
 | 文件:行 | 内容 |
@@ -53,7 +53,7 @@ P_ab = [pb - κ φ ∇²φ] δ_ab + κ (∂_aφ ∂_bφ - ½|∇φ|² δ_ab),   
   * **B 臂（本仓现行力形式对照）**：标准 BGK 平衡态 + 显式 `F = μ∇φ`（Guo 半增量）；压强只能取 `cs²ρ`。
 * 淬火（φ 冻结）设定：静平衡压强是"固定序参量下力平衡"的性质，与 Cahn–Hilliard 输运无关，
   因此先把平衡态语义单独测干净（本仓 `benchmarks/free_energy_laplace` 的 quench 块同一思路）。
-* 预登记：`xval/.../predeclared.json`（判据、阈值、臂、混淆项、敏感性计划、解释边界），阈值未在看到结果后放宽。
+* 预登记：[原始预登记文件](../development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/predeclared.json)（判据、阈值、臂、混淆项、敏感性计划、解释边界），阈值未在看到结果后放宽。
 
 ## ③ 参数表（无量纲）
 
@@ -175,7 +175,7 @@ P_ab = [pb - κ φ ∇²φ] δ_ab + κ (∂_aφ ∂_bφ - ½|∇φ|² δ_ab),   
 * **未覆盖**：D3Q19 分支（仅系数表不同，未实测）；φ 输运（`Γ` 的碰撞率）未做活算例；壁面边界未涉。
 * 工件：
   * `artifacts/xval_pressure_tensor_equilibrium/results.json`（全部点 + 判定 + 环境）
-  * `xval/XVAL-LBM-PRESSURE-TENSOR-EQUILIBRIUM-TRANSPLANT/{predeclared.json, run_xval.py, derive_oss_pressure_tensor.py, fetch_ref.py, render_report.py, ref/*}`
+  * `development/verification/pressure_tensor_equilibrium_transplant/historical_campaign/{predeclared.json, run_xval.py, derive_oss_pressure_tensor.py, fetch_ref.py, render_report.py, ref/*}`
   * `src/tensorlbm/phasefield/pressure_tensor_equilibrium.py`、`tests/test_pressure_tensor_equilibrium_xval.py`
   * 图：`docs/figures/xval_pte_convergence.png`、`xval_pte_fields.png`
 

@@ -3,7 +3,7 @@
 Transplant of the lssfau/lbmpy practice: construct the collision operator
 symbolically in the OSS project, evaluate it pointwise on the same PDF field
 the in-repo kernel sees, and require agreement at the predeclared tolerance
-(see ``xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/predeclared.json``).
+(see ``development/verification/pointwise_reference_regression/historical_campaign/predeclared.json``).
 
 Skips when lbmpy is not installed so the suite stays runnable without it.
 """
@@ -21,7 +21,7 @@ pytest.importorskip("pystencils")
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
-sys.path.insert(0, str(REPO / "xval" / "XVAL-LBM-POINTWISE-REFERENCE-REGRESSION"))
+sys.path.insert(0, str(REPO / "development/verification/pointwise_reference_regression/historical_campaign"))
 
 import lbmpy_pointwise_ref as ref  # noqa: E402
 from tensorlbm import solver  # noqa: E402

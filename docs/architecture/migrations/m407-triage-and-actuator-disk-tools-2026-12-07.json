@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "base_main": "04e6c7bd042f15a5719c12b842a4a94622f49784",
+  "base_main_tree": "9a3829a045e2549b9b3c0acd8c71ef86e134828c",
+  "prior_candidate": "b426127d12bf93dff85ba2438f0b3bb66b1f3a32",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "main_tracked_scripts": 467,
+  "prior_candidate_tracked_scripts": 411,
+  "candidate_tracked_scripts": 405,
+  "entries": [
+    {
+      "old_path": "scripts/m407_dambreak3d_campaign.py",
+      "new_path": "development/verification/m407_sdaa_triage/m407_dambreak3d_campaign.py",
+      "original_sha256": "7d4b63d48d6c2f2bc4a29a60574b7787b905d0b786b8587d3ad9efcbbbe53f36",
+      "candidate_sha256": "7f84baa7c7c49cf7e6aaa392654c1f57520648acbe8f2cbadd9c778573d09def",
+      "original_git_blob": "9523d014603d5fcf18f8ddbdaa870ad576368e67",
+      "original_git_mode": "100644",
+      "size_bytes": 9732,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/m407_dambreak3d_campaign.py"
+    },
+    {
+      "old_path": "scripts/m407_db3d_single.py",
+      "new_path": "development/verification/m407_sdaa_triage/m407_db3d_single.py",
+      "original_sha256": "794fd869defa0a776b9a81ea1f8e5e9e3e5f84f0917f891b15824f2b2e386bfc",
+      "candidate_sha256": "a5e250ff217543faaba4e505454c37293d815f0e6835ad8736195b92e74fc744",
+      "original_git_blob": "62659547540c00775aca325a1a02023a0ebc1907",
+      "original_git_mode": "100644",
+      "size_bytes": 3744,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/m407_db3d_single.py"
+    },
+    {
+      "old_path": "scripts/m407_laplace_recut.py",
+      "new_path": "development/verification/m407_sdaa_triage/m407_laplace_recut.py",
+      "original_sha256": "c78436e1dda6c75ee85474f8039ac092228efee9f2c51abc9e18d886ecbb33ee",
+      "candidate_sha256": "526d78ed2ba3103c989d4309db752971351c6370559c005fb0e3d3572b139491",
+      "original_git_blob": "b4b2f809cbbeb6dac036fab999b6d43add668ac8",
+      "original_git_mode": "100644",
+      "size_bytes": 8829,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/m407_laplace_recut.py"
+    },
+    {
+      "old_path": "scripts/p162w1_n05_aggregate.py",
+      "new_path": "development/verification/p162w1_n05_actuator_disk/p162w1_n05_aggregate.py",
+      "original_sha256": "6bbe7629b621cd160a3e42d546a75ad9998573607746a455af90a9fd21149f03",
+      "candidate_sha256": "9d0b979a4412bb814423ed4d2ca81d63f238e781ba9b22b5dc9b7f7a5653e32a",
+      "original_git_blob": "6f73f518789a926fe632a6b38e8a4aff536ba75c",
+      "original_git_mode": "100644",
+      "size_bytes": 38267,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p162w1_n05_aggregate.py"
+    },
+    {
+      "old_path": "scripts/p162w1_n05_post_report.py",
+      "new_path": "development/verification/p162w1_n05_actuator_disk/p162w1_n05_post_report.py",
+      "original_sha256": "2c155e6c265b411637dcbfcca50e2d3cd24cc8577b7ca5d99b491a0857f5b0cb",
+      "candidate_sha256": "d012b8a67b84b5cbf9ae92059082ee4a8fe77a65c06216f1b29d3f6147b8b049",
+      "original_git_blob": "79fc7d98c69590690703d600fa5328365a67cbb9",
+      "original_git_mode": "100644",
+      "size_bytes": 1845,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p162w1_n05_post_report.py"
+    },
+    {
+      "old_path": "scripts/p162w1_n05_selfpropulsion_actuator_disk.py",
+      "new_path": "development/verification/p162w1_n05_actuator_disk/p162w1_n05_selfpropulsion_actuator_disk.py",
+      "original_sha256": "40fa4668ad141f25670ff3bcbdd80e6bdad5025d117b656c4eb681de27bc614e",
+      "candidate_sha256": "849d7ed5f1d4b007c429f8d25801c3139ef9d6a5605128f9d1cc0579823c9aa3",
+      "original_git_blob": "74931b2b98f12a2fbb9e8ad92eadb02ac6ad6d7c",
+      "original_git_mode": "100644",
+      "size_bytes": 14718,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/scripts/p162w1_n05_selfpropulsion_actuator_disk.py"
+    }
+  ],
+  "compatibility": [
+    {
+      "path": "development/verification/m407_sdaa_triage/m407_dambreak3d_campaign.py",
+      "check": "canonical import without entering main"
+    },
+    {
+      "path": "development/verification/m407_sdaa_triage/m407_db3d_single.py",
+      "check": "canonical import and CLI help parity",
+      "new_help_sha256": "1b4bde8432bb3d4bc709e528fa8f79861bfac636ef99456300e0b3223305abb9"
+    },
+    {
+      "path": "development/verification/m407_sdaa_triage/m407_laplace_recut.py",
+      "check": "canonical import without entering main"
+    },
+    {
+      "path": "development/verification/p162w1_n05_actuator_disk/p162w1_n05_aggregate.py",
+      "check": "canonical import and CLI help parity",
+      "new_help_sha256": "4fa05e329431422a7137f007cbc0fe6f0e93cd266af2215f602dc704e01d7964"
+    },
+    {
+      "path": "development/verification/p162w1_n05_actuator_disk/p162w1_n05_post_report.py",
+      "check": "AST and exact reverse-path check only; publisher not executed"
+    },
+    {
+      "path": "development/verification/p162w1_n05_actuator_disk/p162w1_n05_selfpropulsion_actuator_disk.py",
+      "check": "canonical import and CLI help parity",
+      "new_help_sha256": "1c0abb96db364a0bb2d229dee6a3d7439a4fb29b53ecb7ca568401543cc07c5f"
+    }
+  ],
+  "unchanged_original_evidence": [
+    {
+      "path": "benchmarks/pending/dam_break_3d_mm/evidence/m407-triage/sdaa_dambreak3d.json",
+      "sha256": "5a287cf88e4a30246331788364b4fbb3158558841dca260c61ee577b5500a8c5"
+    },
+    {
+      "path": "benchmarks/pending/dam_break_3d_mm/evidence/m407-triage/series_cpu.json",
+      "sha256": "bcbcb0e2bd8aaa4f1352ac73d6efb034268ab81aa8680224e47453e2bd7d75b7"
+    },
+    {
+      "path": "benchmarks/pending/dam_break_3d_mm/evidence/m407-triage/series_sdaa_0.json",
+      "sha256": "89fd34a64b41c36294452b84a4c037d657ed1b7a9c133242e274a4f89cf7e509"
+    },
+    {
+      "path": "benchmarks/verified/laplace_cac_phasefield/evidence/m407-recut/laplace_R10_64.json",
+      "sha256": "0cc620894be9546060e1b2252e5f9211356fe303abd99ea42d8a3203f0eb0247"
+    },
+    {
+      "path": "benchmarks/verified/laplace_cac_phasefield/evidence/m407-recut/laplace_R16_64.json",
+      "sha256": "d8a9cc5aebf8aa57d2fa0607d996b496b39242f879e989868c40d776b5112ed6"
+    },
+    {
+      "path": "benchmarks/verified/laplace_cac_phasefield/evidence/m407-recut/laplace_R20_96.json",
+      "sha256": "e8942793626a2e8afafa8fe751ae7932f65f6d9ec4ca44e019d9a77c574cb450"
+    },
+    {
+      "path": "benchmarks/verified/laplace_cac_phasefield/evidence/m407-recut/sdaa_laplace_recut.json",
+      "sha256": "482f5c1f5408448d3b87db2e8cb0ca4e29aad3d638769fca74f986b70b1720ea"
+    },
+    {
+      "path": "docs/p162w1_n05_selfpropulsion_actuator_disk_RESULTS.md",
+      "sha256": "a68f7450cdc5b07a15f1b77c0b0e6f27513ff0f899157658253472f63ffdd084"
+    }
+  ],
+  "retained_report": {
+    "path": "docs/p162w1_n05_selfpropulsion_actuator_disk.md",
+    "original_sha256": "c2c1f1e7bf6d067c310e6d06adf2242ecf2224ee3f9063df94e1683dd28b6343",
+    "candidate_sha256": "143637e362ef688c0f1ffd619f788e533df42bb2c24a281cf0c28ef9c7b8d439"
+  },
+  "dependencies": {
+    "m407": [
+      "canonical TensorLBM free-surface and CAC modules",
+      "PyTorch",
+      "SDAA for original backend comparison",
+      "outputs relative to launch working directory"
+    ],
+    "P162W1-N05": [
+      "canonical TensorLBM actuator-disk module",
+      "NumPy",
+      "Matplotlib",
+      "relative artifacts/p162w1_n05/ directories",
+      "historical publisher uses Tensor Platform endpoint and explicit credentials when run"
+    ]
+  },
+  "known_gaps": [
+    "m407 historical height-field NPZ files were absent from the tracked tree",
+    "P162W1-N05 original artifacts/p162w1_n05/ raw outputs and report payload are not tracked",
+    "authenticated publication and SDAA replay were not attempted"
+  ],
+  "scientific_acceptance": "not_evaluated"
+}

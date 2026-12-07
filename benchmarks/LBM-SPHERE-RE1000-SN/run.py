@@ -204,7 +204,7 @@ def run_case(
         if step % 2000 == 0:
             el = time.time() - t0
             print(
-                f"step {step}/{steps} ({el:.0f}s, {el/step*1000:.0f} ms/step)",
+                f"step {step}/{steps} ({el:.0f}s, {el / step * 1000:.0f} ms/step)",
                 flush=True,
             )
 
@@ -218,14 +218,10 @@ def run_case(
         else float("nan")
     )
     drift_pct = (cd_mean - cd_prev) / cd_prev * 100.0 if cd_prev and cd_prev != 0 else float("nan")
-    cd_std = (
-        (sum((h["cd"] - cd_mean) ** 2 for h in win) / len(win)) ** 0.5 if win else float("nan")
-    )
+    cd_std = (sum((h["cd"] - cd_mean) ** 2 for h in win) / len(win)) ** 0.5 if win else float("nan")
     cl_mean = sum(h["cl"] for h in win) / len(win) if win else float("nan")
     cs_mean = sum(h["cs"] for h in win) / len(win) if win else float("nan")
-    mass_drift_ppm = (
-        (float(f.sum().item()) - initial_mass) / initial_mass * 1e6 if finite else None
-    )
+    mass_drift_ppm = (float(f.sum().item()) - initial_mass) / initial_mass * 1e6 if finite else None
 
     cd_ref = cd_ref_family(re_eff)
     rel_err = (cd_mean - cd_ref) / cd_ref if cd_ref else float("nan")
@@ -275,7 +271,7 @@ def run_case(
         json.dump(result, fh, indent=2)
     print("written", out_path)
     print(
-        f"Cd_mean={cd_mean:.6f}  ref={cd_ref:.6f}  rel_err={rel_err*100:+.3f}%  "
+        f"Cd_mean={cd_mean:.6f}  ref={cd_ref:.6f}  rel_err={rel_err * 100:+.3f}%  "
         f"drift={drift_pct:+.4f}%  n_win={n_win}"
     )
     return result
@@ -300,21 +296,22 @@ def main():
         args.tau = 0.5 + 3.0 * args.ulb * args.D / 1000.0
     try:
         run_case(
-        args.out,
-        args.D,
-        args.steps,
-        args.lat,
-        args.up,
-        args.down,
-        args.tau,
-        args.ulb,
-        args.treat,
-        args.sample,
-        args.cv_tail,
-        args.seed,
+            args.out,
+            args.D,
+            args.steps,
+            args.lat,
+            args.up,
+            args.down,
+            args.tau,
+            args.ulb,
+            args.treat,
+            args.sample,
+            args.cv_tail,
+            args.seed,
         )
     except Exception as exc:
         import traceback
+
         print("RUN FAILED:", exc, flush=True)
         traceback.print_exc()
         sys.exit(1)

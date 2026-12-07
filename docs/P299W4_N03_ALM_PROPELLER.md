@@ -1,6 +1,8 @@
 # TensorLBM 第三代桨模型：致动线法（ALM）与致动盘/叶元互裁
 
-> 战役节点 `p299w4-n03-lbm-alm-propeller` · 仓 TensorLBM · commit `4e003abc6194` · 生成时间 2026-11-10T21:09:53 · 全部数字由 `scripts/p299w4_n03_alm_propeller_study.py` 从 JSON 工件程序化注入（零手抄）。
+> 战役节点 `p299w4-n03-lbm-alm-propeller` · 仓 TensorLBM · commit `4e003abc6194` · 生成时间 2026-11-10T21:09:53 · 全部数字由 `development/verification/p299w4_n03_alm_propeller/p299w4_n03_alm_propeller_study.py` 从 JSON 工件程序化注入（零手抄）。
+
+[历史工具与证据清单](architecture/migrations/p299-p66-maritime-tools-2026-12-07.json)记录了迁移后路径。原始运行数据和报告所列图件尚未从可用 Git 历史恢复。
 
 ## 1. 案例介绍
 

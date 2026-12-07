@@ -23,16 +23,15 @@ CPU/cluster (under-resolved boundary layer + marginal low-tau stability +
 infeasible long-time wake convergence).  See
 ``benchmarks/LBM-SPHERE-RE1000-SN/verdict.json`` (mission 30420).
 """
-from __future__ import annotations
 
-import math
+from __future__ import annotations
 
 import pytest
 import torch
 
 from tensorlbm.bfl_common import (
-    bfl_boundary_link_indices,
     bfl_bounce_back_sparse,
+    bfl_boundary_link_indices,
     bfl_force_ledger_sparse,
 )
 from tensorlbm.boundaries3d import bounce_back_cells_3d, far_field_bc_3d
@@ -68,9 +67,7 @@ def test_bfl_solid_mask_convention_matches_compute_q():
     nx = int(round(2 * lat * D))
     R = 0.5 * D
     cx, cy, cz = up * D, lat * D, lat * D
-    zz, yy, xx = torch.meshgrid(
-        torch.arange(nz), torch.arange(ny), torch.arange(nx), indexing="ij"
-    )
+    zz, yy, xx = torch.meshgrid(torch.arange(nz), torch.arange(ny), torch.arange(nx), indexing="ij")
     r2 = (xx - cx) ** 2 + (yy - cy) ** 2 + (zz - cz) ** 2
     solid_R = r2 < R * R  # repo BFL convention
     bfl_mask, _ = compute_q_sphere(nx, ny, nz, cx, cy, cz, R, torch.device("cpu"))
@@ -93,16 +90,12 @@ def test_short_run_stable_at_re1000_d24():
     (R2: +19.3% at 3k steps, outside the 8% gate — see verdict.json).
     """
     D, steps, lat, up, down, ulb = 24, 50, 3.0, 3.0, 5.0, 0.05
-    Re = 1000.0
-    tau = _re_lock_tau(ulb, D, Re)
     nz = int(round((up + down) * D))
     ny = int(round(2 * lat * D))
     nx = int(round(2 * lat * D))
     R = 0.5 * D
     cx, cy, cz = up * D, lat * D, lat * D
-    zz, yy, xx = torch.meshgrid(
-        torch.arange(nz), torch.arange(ny), torch.arange(nx), indexing="ij"
-    )
+    zz, yy, xx = torch.meshgrid(torch.arange(nz), torch.arange(ny), torch.arange(nx), indexing="ij")
     r2 = (xx - cx) ** 2 + (yy - cy) ** 2 + (zz - cz) ** 2
     solid = r2 < R * R
     bfl_mask, bfl_q = compute_q_sphere(nx, ny, nz, cx, cy, cz, R, torch.device("cpu"))

@@ -1,7 +1,7 @@
 # P40W3B-N02 空化动力学验证面：翼型片状/云状空化 —— 数值链路审计与诚实判定
 
 > 任务 P40W3B-N02（TensorLBM，分支 agent/m7590）· 全部数字由
-> `scripts/p40w3b_n02_cavitation_diagnostics.py` 程序化写入
+> `development/verification/p40w3b_n02_cavitation_audit/p40w3b_n02_cavitation_diagnostics.py` 程序化写入
 > `artifacts/p40w3b_n02/*.json`，本文零手抄（引用的每个数字都标注来源文件）。
 
 ## 结论先行（honest verdict）
@@ -79,9 +79,9 @@ test_naca0015_thickness_and_area`）。
 
 ### 2.3 工具链
 
-`scripts/p40w3b_n02_cavitation_diagnostics.py`（跑例 + JSON 落盘）→
-`scripts/p40w3b_n02_cavitation_diagnostics.py --wave closure/panel`（闭式量）→
-`scripts/p40w3b_n02_figures.py`（图，全部从 JSON 读数）→ 本文。
+`development/verification/p40w3b_n02_cavitation_audit/p40w3b_n02_cavitation_diagnostics.py`（跑例 + JSON 落盘）→
+`development/verification/p40w3b_n02_cavitation_audit/p40w3b_n02_cavitation_diagnostics.py --wave closure/panel`（闭式量）→
+`development/verification/p40w3b_n02_cavitation_audit/p40w3b_n02_figures.py`（图，全部从 JSON 读数）→ 本文。
 `pytest tests/test_cavitation_numerics.py`（13 例，含 1 个 strict-xfail 记录已知缺口）。
 
 ## ③ 计算结果（数字表）
@@ -133,11 +133,11 @@ test_naca0015_thickness_and_area`）。
 
 ### 图（`docs/figures/p40w3b_n02_*.png`，均由 `p40w3b_n02_figures.py` 生成）
 
-1. `p40w3b_n02_lcav_vs_sigma.png` —— L/c vs σ：本工作（锚定/未锚定）vs Brennen vs Merkle；
-2. `p40w3b_n02_closure_timescales.png` —— Schnerr–Sauer 松弛时间 vs RP 时间；闭式 ODE 积分 vs `α∝t³`；
-3. `p40w3b_n02_divergence.png` —— `max|u|` 随步数指数增长与 step 569 发散点；
-4. `p40w3b_n02_field_map.png` —— σ=0.8 压力场云图 + `p=p_v` 等压线（即空泡轮廓）+ C_L(t)；
-5. `p40w3b_n02_panel_verification.png` —— 面元法 vs 解析圆柱表面速度。
+1. [`p40w3b_n02_lcav_vs_sigma.png`](figures/p40w3b_n02_lcav_vs_sigma.png) —— L/c vs σ：本工作（锚定/未锚定）vs Brennen vs Merkle；
+2. [`p40w3b_n02_closure_timescales.png`](figures/p40w3b_n02_closure_timescales.png) —— Schnerr–Sauer 松弛时间 vs RP 时间；闭式 ODE 积分 vs `α∝t³`；
+3. [`p40w3b_n02_divergence.png`](figures/p40w3b_n02_divergence.png) —— `max|u|` 随步数指数增长与 step 569 发散点；
+4. [`p40w3b_n02_field_map.png`](figures/p40w3b_n02_field_map.png) —— σ=0.8 压力场云图 + `p=p_v` 等压线（即空泡轮廓）+ C_L(t)；
+5. [`p40w3b_n02_panel_verification.png`](figures/p40w3b_n02_panel_verification.png) —— 面元法 vs 解析圆柱表面速度。
 
 ## ④ 误差判定（逐项，显式回答"是否<3%"）
 
@@ -187,10 +187,10 @@ k-ω SST + 壁面函数。→ 判据本身与所用的无壁面模型 LES 分辨
 ## ⑥ 复现
 
 ```bash
-python3 scripts/p40w3b_n02_cavitation_diagnostics.py --wave closure   # 闭式量 + 面元校验
-python3 scripts/p40w3b_n02_cavitation_diagnostics.py --wave stability --steps 900
-python3 scripts/p40w3b_n02_cavitation_diagnostics.py --wave sheet --steps 500 --cpc 50
-python3 scripts/p40w3b_n02_figures.py
+python3 development/verification/p40w3b_n02_cavitation_audit/p40w3b_n02_cavitation_diagnostics.py --wave closure   # 闭式量 + 面元校验
+python3 development/verification/p40w3b_n02_cavitation_audit/p40w3b_n02_cavitation_diagnostics.py --wave stability --steps 900
+python3 development/verification/p40w3b_n02_cavitation_audit/p40w3b_n02_cavitation_diagnostics.py --wave sheet --steps 500 --cpc 50
+python3 development/verification/p40w3b_n02_cavitation_audit/p40w3b_n02_figures.py
 python3 -m pytest tests/test_cavitation_numerics.py -q   # 13 passed, 1 xfailed
 ```
 

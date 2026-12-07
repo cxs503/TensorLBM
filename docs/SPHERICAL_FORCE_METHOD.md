@@ -1,8 +1,8 @@
 # 球面力法（Spherical Force Method）：曲面边界力积分与验证
 
 > 节点：P180W1-N01（TensorLBM）· 模块：`src/tensorlbm/spherical_force.py` · 用例：`tests/test_spherical_force.py`
-> 算例驱动：`scripts/p180w1_n01_surface_force_study.py` · 产物：`artifacts/sf/{cd_re_study.json, cp_distribution.json, figures/*.png}`
-> 报告生成：`scripts/p180w1_n01_report_payload.py`（所有数字程序化取自 JSON，零手抄）
+> 算例驱动：`development/verification/p180w1_n01_spherical_force/p180w1_n01_surface_force_study.py` · 产物：`artifacts/sf/{cd_re_study.json, cp_distribution.json, figures/*.png}`
+> 报告生成：`development/verification/p180w1_n01_spherical_force/p180w1_n01_report_payload.py`（所有数字程序化取自 JSON，零手抄）
 
 ---
 

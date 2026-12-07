@@ -19,7 +19,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
-XV = REPO / "xval" / "XVAL-LBM-POINTWISE-REFERENCE-REGRESSION"
+XV = REPO / "development/verification/pointwise_reference_regression/historical_campaign"
 for _p in (str(REPO / "src"), str(XV), str(HERE)):
     if _p not in sys.path:
         sys.path.insert(0, _p)

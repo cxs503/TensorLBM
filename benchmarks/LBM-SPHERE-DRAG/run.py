@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import sys
 import time
 from pathlib import Path
@@ -46,6 +45,7 @@ from tensorlbm.general_sim import (  # noqa: E402
     SolverConfig,
     WallTreatment,
 )
+
 
 # Schiller-Naumann (1933), as given in Clift, Grace & Weber (1978),
 # Bubbles, Drops and Particles, 2nd ed., Ch. 2:

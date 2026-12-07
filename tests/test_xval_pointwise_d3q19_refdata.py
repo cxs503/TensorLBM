@@ -1,7 +1,7 @@
 """Pointwise regression gate for the D3Q19 whole step (round 3).
 
 Runs WITHOUT lbmpy: the reference side is the frozen bundle
-``xval/.../d3q19/refdata/pointwise_d3q19_v1.npz`` produced from lbmpy 2.0 +
+``development/verification/pointwise_reference_regression/historical_campaign/d3q19/refdata/pointwise_d3q19_v1.npz`` produced from lbmpy 2.0 +
 the definition streaming operator, with per-array sha256 in the manifest.
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-D3 = ROOT / "xval" / "XVAL-LBM-POINTWISE-REFERENCE-REGRESSION" / "d3q19"
+D3 = ROOT / "development/verification/pointwise_reference_regression/historical_campaign" / "d3q19"
 sys.path.insert(0, str(D3))
 
 import arms3d  # noqa: E402
