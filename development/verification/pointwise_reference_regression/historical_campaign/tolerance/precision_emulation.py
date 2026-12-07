@@ -48,7 +48,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 XV = HERE.parent
 D3 = XV / "d3q19"
-REPO = XV.parents[1]  # .../xval/<anchor> -> repo root
+REPO = XV.parents[3]
 for _p in (str(D3), str(REPO / "src")):
     if _p not in sys.path:
         sys.path.insert(0, _p)

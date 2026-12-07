@@ -1158,7 +1158,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
             "development/verification/wall_order_parameter_wetting/historical_campaign": "xval:wall_order_parameter_wetting",
             "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR": "xval:single_component_poiseuille_force_anchor",
             "xval/XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING": "xval:pluggable_pseudopotential_guo_forcing",
-            "xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION": "xval:pointwise_reference_regression",
+            "development/verification/pointwise_reference_regression/historical_campaign": "xval:pointwise_reference_regression",
             "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME": "xval:linear_interpolated_bounce_back",
         }
         fields = ("source", "config", "documentation", "reference_files", "results", "evidence")
@@ -1265,8 +1265,26 @@ class BenchmarkRegistryTests(unittest.TestCase):
             ),
             b"",
         )
+        pointwise_receipt = (
+            "docs/architecture/migrations/pointwise-remaining-rounds-placement-2026-12-07.json"
+        )
+        pointwise_placement = json.loads((ROOT / pointwise_receipt).read_text())
+        self.assertIn(pointwise_receipt, pointwise_variant["evidence"])
+        self.assertEqual(pointwise_placement["scientific_acceptance"], "not_evaluated")
+        self.assertEqual(len(pointwise_placement["entries"]), 23)
+        self.assertEqual(
+            subprocess.check_output(
+                ["git", "ls-files", "--", pointwise_placement["retired_subdirectory"]],
+                cwd=ROOT,
+            ),
+            b"",
+        )
+        shared_import_updates = {
+            row["path"]: row for row in pointwise_placement["updated_references"]
+        }
         relocated = {}
         for receipt, owner in (
+            (pointwise_placement, pointwise),
             (wetting_placement, wall),
             (placement, by_id["xval:single_component_poiseuille_force_anchor"]),
             (d3q27_placement, pointwise),
@@ -1279,7 +1297,11 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 if entry["old_path"] != entry["new_path"]:
                     self.assertNotIn(entry["old_path"], registered)
                 digest = hashlib.sha256((ROOT / entry["new_path"]).read_bytes()).hexdigest()
-                self.assertEqual(digest, entry["sha256"], entry["new_path"])
+                expected_digest = entry["sha256"]
+                if update := shared_import_updates.get(entry["new_path"]):
+                    self.assertEqual(update["original_sha256"], expected_digest)
+                    expected_digest = update["sha256"]
+                self.assertEqual(digest, expected_digest, entry["new_path"])
                 relocated[entry["old_path"]] = entry
         replacements = {
             row["active_path"]: row
@@ -1306,6 +1328,9 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 self.assertEqual(entry["original_git_blob"], asset["original_git_blob"])
                 path = entry["new_path"]
                 expected = entry["sha256"]
+            if update := shared_import_updates.get(path):
+                self.assertEqual(update["original_sha256"], expected)
+                expected = update["sha256"]
             self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), expected, path)
         self.assertFalse(relocated)
         self.assertFalse(replacements)

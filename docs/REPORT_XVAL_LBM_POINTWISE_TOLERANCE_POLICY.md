@@ -1,8 +1,10 @@
 # 点对点参考回归门的精度容差策略（round 4）
 
 **锚点**：`XVAL-LBM-POINTWISE-REFERENCE-REGRESSION`（lssfau/lbmpy 的 pointwise-reference-regression 做法）  
-**仓库**：TensorLBM  ·  **目录**：`xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/tolerance/`  
-**参考束**：`xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/d3q19/refdata/pointwise_d3q19_v1.npz` sha256=`b02d92e007d1e8ae…`（未改动）  
+**仓库**：TensorLBM  ·  **目录**：`development/verification/pointwise_reference_regression/historical_campaign/tolerance/`
+
+**参考束**：`development/verification/pointwise_reference_regression/historical_campaign/d3q19/refdata/pointwise_d3q19_v1.npz` sha256=`b02d92e007d1e8ae…`（未改动）
+
 **被测门**：`tests/test_xval_pointwise_d3q19_refdata.py`，阈值 eps_inf ≤ 1e-10
 
 ## 1. 案例介绍
@@ -71,11 +73,11 @@ round 1–3 已把 D3Q19 整步（`Stream∘Collide`）的点对点参考冻结�
 
 ## 4. 结果图
 
-![eps vs step](xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/tolerance/fig_eps_vs_step.png)
+原图 `fig_eps_vs_step.png` 未入库。
 
 图 1：偏差随步数的增长，各精度模式；虚线为现行 fp64 门 1e-10 与 fp32 建议门 2e-4。
 
-![sensitivity](xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/tolerance/fig_sensitivity.png)
+原图 `fig_sensitivity.png` 未入库。
 
 图 2：注入 τ 回归的信号（实线）与各精度噪声地板（灰色点线）之比 —— 两线交会处即该精度的可检测下限。
 
@@ -108,7 +110,7 @@ fp16/bf16 存储下点对点门基本失效（地板 8.5e-4 / 7.6e-3）。
 ## 7. 复现
 
 ```
-python xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/tolerance/run_tolerance_audit.py
+python development/verification/pointwise_reference_regression/historical_campaign/tolerance/run_tolerance_audit.py
 pytest tests/test_xval_pointwise_tolerance_policy.py -q   # 13 passed
 ```
 

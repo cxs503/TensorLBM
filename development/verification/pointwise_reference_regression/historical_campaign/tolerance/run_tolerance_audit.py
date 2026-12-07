@@ -11,7 +11,7 @@ Produces, next to this file:
     fig_eps_vs_step.png   deviation-from-reference growth, per precision mode
     fig_sensitivity.png   eps_inf vs injected tau regression, with noise bands
 
-Run:  python xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/tolerance/run_tolerance_audit.py
+Run:  python development/verification/pointwise_reference_regression/historical_campaign/tolerance/run_tolerance_audit.py
 """
 from __future__ import annotations
 
@@ -196,7 +196,7 @@ def main() -> int:
                        "tau": MANIFEST["config"]["tau"], "steps": STEPS},
             "gate_under_audit": {"file": "tests/test_xval_pointwise_d3q19_refdata.py",
                                  "threshold_eps_inf": GATE_FP64},
-            "supersedes": "xval/<anchor>/summary.json : fp32_sensitivity[*].eps_scaled_inf_fp32_rounding "
+            "supersedes": "development/verification/pointwise_reference_regression/historical_campaign/summary.json : fp32_sensitivity[*].eps_scaled_inf_fp32_rounding "
                           "== 0.0 is a tautology (both sides cast from fp64 arrays that already agree); "
                           "round 4 measures the reduced precision inside the time loop instead.",
         },

@@ -4,7 +4,7 @@ Round 3 froze the D3Q19 pointwise bundle and gated the in-repo kernels at
 ``eps_inf <= 1e-10`` in fp64.  Two claims were asserted without measurement:
 (a) that the gate is insensitive to reduced precision, and (b) that the gate
 would catch "any" regression.  This test reads
-``xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/tolerance/tolerance_policy.json``
+``development/verification/pointwise_reference_regression/historical_campaign/tolerance/tolerance_policy.json``
 (produced by ``tolerance/run_tolerance_audit.py``) and enforces the parts that
 must stay true, plus one *recomputed* point so the policy cannot drift away
 from the data it claims to describe.
@@ -23,7 +23,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-ANCHOR = ROOT / "xval" / "XVAL-LBM-POINTWISE-REFERENCE-REGRESSION"
+ANCHOR = ROOT / "development/verification/pointwise_reference_regression/historical_campaign"
 TOL = ANCHOR / "tolerance"
 BUNDLE = ANCHOR / "d3q19" / "refdata" / "pointwise_d3q19_v1.npz"
 POLICY_F = TOL / "tolerance_policy.json"

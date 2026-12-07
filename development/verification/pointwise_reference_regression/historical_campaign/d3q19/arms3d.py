@@ -16,7 +16,7 @@ import torch
 
 HERE = Path(__file__).resolve().parent
 XV = HERE.parent
-REPO = XV.parents[1]
+REPO = XV.parents[3]
 _SRC = str(REPO / "src")
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)

@@ -16,7 +16,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 XV = HERE.parent
-REPO = XV.parents[1]
+REPO = XV.parents[3]
 for _p in (str(REPO / "src"), str(XV)):
     if _p not in sys.path:
         sys.path.insert(0, _p)

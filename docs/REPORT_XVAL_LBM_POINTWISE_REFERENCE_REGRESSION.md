@@ -44,7 +44,7 @@ lbmpy 计算**同一个算子**？能否把 lbmpy 的"点对点参考回归"纪�
 A5 MRT 原生率（s_e=1.64, s_ε=1.54, s_q=1.7, s_ν=1/τ）｜A6 D3Q19（lbmpy 默认连续平衡态）｜
 A6b D3Q19（lbmpy 离散平衡态）｜A7 RLBM（定义式参考）｜C1–C3 阳性对照｜物理臂（周期剪切波 200 步）。
 
-**产物**：`xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/`（`predeclared.json` / `lbmpy_pointwise_ref.py` /
+**产物**：`development/verification/pointwise_reference_regression/historical_campaign/`（`predeclared.json` / `lbmpy_pointwise_ref.py` /
 `run_xval.py` / `make_figures.py` / `summary.json` / `table.csv` / `runs/raw_points.json` / `figures/`），
 回归门：`tests/test_xval_pointwise_reference_regression.py`（17 例，缺 lbmpy 自动 skip）。
 
@@ -138,7 +138,7 @@ A6b D3Q19（lbmpy 离散平衡态）｜A7 RLBM（定义式参考）｜C1–C3 �
 **工件**
 
 ```
-xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/
+development/verification/pointwise_reference_regression/historical_campaign/
 ├── predeclared.json          # 决策/假设/判据/停时规则（先于运行）
 ├── lbmpy_pointwise_ref.py    # 参考算子适配层（置换反推 + 矩基重建 + lambdify + 指标）
 ├── run_xval.py               # 臂驱动 → summary.json / table.csv / runs/raw_points.json

@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [remaining pointwise rounds ledger](migrations/pointwise-remaining-rounds-placement-2026-12-07.json)
+moves the final 23 paths into the existing pointwise archive and reconnects
+the D2Q9 and D3Q27 shared reference imports. Published reports keep their URLs.
+
 The [pressure-tensor XVAL ledger](migrations/pressure-tensor-xval-placement-2026-12-07.json)
 archives the full historical harness and its pinned reference files under development.
 The registered case, published report and recorded replay outcomes remain discoverable.

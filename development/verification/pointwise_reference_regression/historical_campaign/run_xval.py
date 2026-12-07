@@ -6,7 +6,7 @@ Runs the predeclared arms (see ``predeclared.json``) and writes ``summary.json``
 
 Usage
 -----
-    PYTHONPATH=src python xval/XVAL-LBM-POINTWISE-REFERENCE-REGRESSION/run_xval.py
+    PYTHONPATH=src python development/verification/pointwise_reference_regression/historical_campaign/run_xval.py
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent.parent
+REPO = HERE.parents[3]
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(HERE))
 
