@@ -1,0 +1,27 @@
+{
+  "scope": "Historical m30580 single-component D2Q9 circular-drop Laplace comparison. Three converged archived radii use velocity-shift forcing and the 2-D law. The archived run passed the stated criteria; the original figures are untracked.",
+  "criteria": {
+    "historical_recorded_verdict": "PASS",
+    "R2_min_strict": 0.99,
+    "relative_error_max_pct_strict": 5.0,
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/lbm-shan-chen-surface-tension/run.py",
+    "benchmarks/lbm-shan-chen-surface-tension/make_figures.py"
+  ],
+  "config": [
+    "benchmarks/lbm-shan-chen-surface-tension/case.json"
+  ],
+  "documentation": [
+    "benchmarks/lbm-shan-chen-surface-tension/REPORT.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/lbm-shan-chen-surface-tension/results.json",
+    "benchmarks/lbm-shan-chen-surface-tension/verdict.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m30580-papers-root-retirement-2026-12-07.json"
+  ]
+}

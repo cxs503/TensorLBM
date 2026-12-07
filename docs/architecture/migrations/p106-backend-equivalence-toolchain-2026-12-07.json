@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "base_main": "0aeb94810b744fea3c934ee0db8bc3ed4cfa6e16",
+  "base_main_tree": "f891c5c6e4a18ac97471ceae90c6d69346d2a94f",
+  "previous_candidate": "92edd346af6914f849a1cf11050cd190561128b1",
+  "source_tree": "e170a34d1eced758a5cf98e4dcdd2c48d6ef0c20",
+  "case_id": "xval:heterogeneous_backend_equivalence_ladder_history",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_on_main": 395,
+  "tracked_scripts_on_previous_candidate": 385,
+  "tracked_scripts_after": 381,
+  "entries": [
+    {
+      "old_path": "scripts/l1_advance.sh",
+      "new_path": "development/verification/p106w3a2_n01_backend_equivalence/l1_advance.sh",
+      "git_mode": "100755",
+      "original_git_blob": "783fc118da08d991bb97e3b5ea02ab9634b9cacb",
+      "original_sha256": "03503bde9e0041f4e11ed106ec32083c30c393563b1e169cf2a5e5e9a157d510",
+      "sha256": "4df3ef3e35f6214a2853caa3cf10d52f660a3dbb5f998ec12ac0312b4f0aa983",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0aeb94810b744fea3c934ee0db8bc3ed4cfa6e16/scripts/l1_advance.sh"
+    },
+    {
+      "old_path": "scripts/make_p106w3a2_n01_figures.py",
+      "new_path": "development/verification/p106w3a2_n01_backend_equivalence/make_p106w3a2_n01_figures.py",
+      "git_mode": "100644",
+      "original_git_blob": "48d3432f871fe759974a80ad8c0b84d4fee3aa6a",
+      "original_sha256": "1a37461e70a9a1583d2774b0406c417f252b04bf5cc8a475b83e29589fb72728",
+      "sha256": "d2adfa947489161a1481f4dec4e5f85212b9905694eaa1ca8ef85854b22e798d",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0aeb94810b744fea3c934ee0db8bc3ed4cfa6e16/scripts/make_p106w3a2_n01_figures.py"
+    },
+    {
+      "old_path": "scripts/render_p106w3a2_n01_report.py",
+      "new_path": "development/verification/p106w3a2_n01_backend_equivalence/render_p106w3a2_n01_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "f74c406ecf6ee7190ec684be5866eadaa18c4c33",
+      "original_sha256": "2921f7a5ce21721defd82afa56510b14c2dfb2f2630310bb776720d0dc2d5a36",
+      "sha256": "740fb5a3043b0e84ca93a636949726da017bd1e188c6e84e11db9e6fb1415046",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0aeb94810b744fea3c934ee0db8bc3ed4cfa6e16/scripts/render_p106w3a2_n01_report.py"
+    },
+    {
+      "old_path": "scripts/run_p106w3a2_n01_equivalence.py",
+      "new_path": "development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py",
+      "git_mode": "100644",
+      "original_git_blob": "1ecf457a163d7df88bed2332865ea6987a9c5536",
+      "original_sha256": "87fa728e907490be914c6fbce400a6bb4f1dbaf04f467f6439cec863c686de90",
+      "sha256": "4f8317cc8fa9a1fe95a251278b13cee7682165d43fc28924e8f777de68a392bb",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0aeb94810b744fea3c934ee0db8bc3ed4cfa6e16/scripts/run_p106w3a2_n01_equivalence.py"
+    },
+    {
+      "old_path": "docs/P106W3A2_N01_BACKEND_EQUIVALENCE_LADDER.md",
+      "new_path": "docs/P106W3A2_N01_BACKEND_EQUIVALENCE_LADDER.md",
+      "git_mode": "100644",
+      "original_git_blob": "e5bbdcc0eca18920c0b5861f21783acbcb004a40",
+      "original_sha256": "bc80d4bb0c8760c620f1d4179c57e6bf5fa99b885c7a11b33e9822609888f744",
+      "sha256": "477ffd01ead1c96c4b1a80842abaefcf67f49f093c718a1c321d1e95eb805736",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0aeb94810b744fea3c934ee0db8bc3ed4cfa6e16/docs/P106W3A2_N01_BACKEND_EQUIVALENCE_LADDER.md"
+    },
+    {
+      "old_path": "tests/test_hetero_equivalence.py",
+      "new_path": "tests/test_hetero_equivalence.py",
+      "git_mode": "100644",
+      "original_git_blob": "83e7afdd5a8d6ab72568a5e945e3250664d1d3f1",
+      "original_sha256": "9d0eee236fceef6b5e2bf7be0f3fe637311fc51c9237fc5e9f78b1e2e80e35d1",
+      "sha256": "668447ffeb8a2689095a88eaaf93c517c7f8cb2765416afaa6565cfc077561e2",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0aeb94810b744fea3c934ee0db8bc3ed4cfa6e16/tests/test_hetero_equivalence.py"
+    }
+  ],
+  "stable_report": "docs/P106W3A2_N01_BACKEND_EQUIVALENCE_LADDER.md",
+  "unchanged_output_directories": [
+    "artifacts/p106w3a2_n01/",
+    "figures/p106w3a2_n01/"
+  ],
+  "dependencies": [
+    "src/tensorlbm/hetero_equivalence.py",
+    "NumPy",
+    "PyTorch",
+    "Matplotlib",
+    "Bash"
+  ],
+  "compatibility": {
+    "launcher": "development/verification/p106w3a2_n01_backend_equivalence/l1_advance.sh",
+    "runner": "development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py",
+    "historical_paths": "Original script and report bytes are linked at the base revision.",
+    "replay_requirements": "Full replay needs the original artifact bundle and SDAA execution for the accelerator tiers."
+  },
+  "missing_original_results": [
+    "artifacts/p106w3a2_n01/inventory.json",
+    "artifacts/p106w3a2_n01/l0.json",
+    "artifacts/p106w3a2_n01/l0/golden_cpu_fp64_serial.npz",
+    "figures/p106w3a2_n01/fig1_l0_ladder.png",
+    "figures/p106w3a2_n01/fig2_l1_profiles.png",
+    "figures/p106w3a2_n01/fig3_pareto.png"
+  ],
+  "scientific_acceptance": "not_evaluated"
+}

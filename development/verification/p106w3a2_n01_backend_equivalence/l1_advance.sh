@@ -7,7 +7,7 @@
 # population field and the running statistics, so progress is never lost and the
 # loop can simply be re-issued.
 #
-#   scripts/l1_advance.sh <profile> <chunk_steps> <budget_seconds> [extra args]
+#   development/verification/p106w3a2_n01_backend_equivalence/l1_advance.sh <profile> <chunk_steps> <budget_seconds> [extra args]
 #
 # Extra args are forwarded to the driver (grid, smagorinsky, wall scheme, ...).
 set -u
@@ -16,11 +16,11 @@ CHUNK=${2:-500}
 BUDGET=${3:-100}
 shift 3 || true
 PY=${PYTHON:-python3}
-HERE=$(cd "$(dirname "$0")/.." && pwd)
+HERE=$(cd "$(dirname "$0")/../../.." && pwd)
 export PYTHONPATH="$HERE/src${PYTHONPATH:+:$PYTHONPATH}"
 START=$(date +%s)
 while :; do
-  $PY "$HERE/scripts/run_p106w3a2_n01_equivalence.py" --stage l1 --profile "$PROFILE" \
+  $PY "$(dirname "$0")/run_p106w3a2_n01_equivalence.py" --stage l1 --profile "$PROFILE" \
       --advance "$CHUNK" "$@" || exit 1
   NOW=$(date +%s)
   DONE=$($PY - "$HERE" "$PROFILE" "$@" <<'PY'

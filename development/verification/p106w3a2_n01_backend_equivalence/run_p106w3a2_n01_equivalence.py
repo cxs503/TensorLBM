@@ -4,13 +4,13 @@
 Stages (each stage is short enough to run under a per-command wall-time cap;
 ``l1`` is resumable through a checkpoint file):
 
-    python scripts/run_p106w3a2_n01_equivalence.py --stage inventory
-    python scripts/run_p106w3a2_n01_equivalence.py --stage l0 --tier cpu_fp64_serial
-    python scripts/run_p106w3a2_n01_equivalence.py --stage l0-amp --tier cpu_fp64_serial
-    python scripts/run_p106w3a2_n01_equivalence.py --stage l0-check
-    python scripts/run_p106w3a2_n01_equivalence.py --stage l1 --profile cpu_fp64_torch --advance 1000
-    python scripts/run_p106w3a2_n01_equivalence.py --stage l1-finalize --profile cpu_fp64_torch --tag full
-    python scripts/run_p106w3a2_n01_equivalence.py --stage aggregate
+    python development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py --stage inventory
+    python development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py --stage l0 --tier cpu_fp64_serial
+    python development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py --stage l0-amp --tier cpu_fp64_serial
+    python development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py --stage l0-check
+    python development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py --stage l1 --profile cpu_fp64_torch --advance 1000
+    python development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py --stage l1-finalize --profile cpu_fp64_torch --tag full
+    python development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py --stage aggregate
 
 ``--stage refusals`` probes every registered tier and records the refusals
 (fail-closed inventory).  ``--stage resume`` prints the state of a chunked run.
@@ -28,7 +28,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 

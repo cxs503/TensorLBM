@@ -4,7 +4,7 @@
 用于集群分片（每个 shard 跑一个 H/D x 网格级），也可本地单跑。
 
 示例：
-    python scripts/run_p187_w1_n08_case.py --h-over-d 8 --diameter 25 \\
+    python development/verification/p187_w1_n08_confined_cylinder/run_p187_w1_n08_case.py --h-over-d 8 --diameter 25 \\
         --t-end-d 110 --out runs/p187_w1_n08/hd08_D25.json --threads 1
 """
 
@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.confined_cylinder_law import (  # noqa: E402

@@ -10,6 +10,8 @@
 
 ---
 
+> 工具迁移记录见[路径与校验和台账](architecture/migrations/p187-confined-cylinder-tools-2026-12-07.json)。历史原始扫掠、判据 JSON 和图仍待取回。
+
 ## 1 案例介绍（物理背景 / 几何 / 参数表）
 
 受限域（槽道）内等温加热圆柱的强制对流：壁面把流动挤向圆柱，使换热相对无界基准系统偏高；
@@ -48,12 +50,12 @@ $$ \mathrm{Nu}(H/D,\tau) = \mathrm{Nu}_\infty \cdot f(H/D)\cdot t(\tau),\qquad
    * 速度入口用**内点密度外推**（定压入口会把质量流量压偏 +12%，实测），
      每 5 步把总质量归一到 $\rho_0 N$（不可压 LBM 压力水平自由）；
    * 支持**断点续跑**（`checkpoint` + `time_budget_s`）：本机 shell 单次 ≤120 s，
-     用「多进程×单线程 + 分块续跑」把大算例推进（`scripts/run_p187_w1_n08_sweep.py`）。
+     用「多进程×单线程 + 分块续跑」把大算例推进（`development/verification/p187_w1_n08_confined_cylinder/run_p187_w1_n08_sweep.py`）。
 2. **三条互相独立的 Nu 估计器**（这是本节点最有价值的方法学产出）
    * `nu_local`：壁面法向梯度积分（非均匀三点 0/0.5/1.5 二阶单侧差分）；
    * `nu_global`：进出口焓通量差（$\dot m c_p \bar T$，绝热上下壁）；
    * `nu_bc`：**由等温反反弹边界本身计量**的放热率 $\sum_{\rm links} 2(w_iT_w-g_i)$（无插值误差）。
-3. **判据程序化**：`evaluate_criteria()`（模块内）+ `scripts/finalize_p187_w1_n08.py`
+3. **判据程序化**：`evaluate_criteria()`（模块内）+ `development/verification/p187_w1_n08_confined_cylinder/finalize_p187_w1_n08.py`
    （小网格播种 + Levenberg–Marquardt 拟合、对数残差 AIC 对照、双向 ANOVA 交互项、
    嵌套 F 检验负控）。**所有数字由脚本生成，零手抄**（`artifacts/p187_w1_n08/criteria.json`）。
 4. **测试**：`tests/test_confined_cylinder_law.py`（13 项）——几何口径、迁移等价、
@@ -99,7 +101,7 @@ $$ \mathrm{Nu}(H/D,\tau) = \mathrm{Nu}_\infty \cdot f(H/D)\cdot t(\tau),\qquad
 
 ### 3.4 图
 
-![fig1](figures/fig1_law_overview.png)
+原始图未随仓库提交。下文保留图的内容说明和历史工件路径。
 
 `artifacts/p187_w1_n08/figures/fig1_law_overview.png`：
 (a) 各 H/D 的 Nu(t) 时间历程（灰带 = 战役四个统计窗）；
@@ -171,10 +173,10 @@ $$ \mathrm{Nu}(H/D,\tau) = \mathrm{Nu}_\infty \cdot f(H/D)\cdot t(\tau),\qquad
 |---|---|
 | 求解器 + 定律/判据库 | `src/tensorlbm/confined_cylinder_law.py` |
 | 测试（13 项） | `tests/test_confined_cylinder_law.py` |
-| 单算例驱动（断点续跑） | `scripts/run_p187_w1_n08_case.py` |
-| 扫掠驱动（多进程分块） | `scripts/run_p187_w1_n08_sweep.py` |
-| 判据/拟合（完整版） | `scripts/analyze_p187_w1_n08.py` |
-| 判据/拟合（快速定稿） | `scripts/finalize_p187_w1_n08.py` |
+| 单算例驱动（断点续跑） | `development/verification/p187_w1_n08_confined_cylinder/run_p187_w1_n08_case.py` |
+| 扫掠驱动（多进程分块） | `development/verification/p187_w1_n08_confined_cylinder/run_p187_w1_n08_sweep.py` |
+| 判据/拟合（完整版） | `development/verification/p187_w1_n08_confined_cylinder/analyze_p187_w1_n08.py` |
+| 判据/拟合（快速定稿） | `development/verification/p187_w1_n08_confined_cylinder/finalize_p187_w1_n08.py` |
 | 判据数字 + 溯源 | `artifacts/p187_w1_n08/criteria.json` |
 | 完整窗均值表 | `artifacts/p187_w1_n08/window_table.json` |
 | 图 | `artifacts/p187_w1_n08/figures/fig1_law_overview.png` |
@@ -184,6 +186,6 @@ $$ \mathrm{Nu}(H/D,\tau) = \mathrm{Nu}_\infty \cdot f(H/D)\cdot t(\tau),\qquad
 
 ```bash
 pytest tests/test_confined_cylinder_law.py -q
-python scripts/run_p187_w1_n08_sweep.py --time-budget 85 --workers 12   # 反复调用直到 ALL DONE
-python scripts/finalize_p187_w1_n08.py --grid 11 --min-t 80 --primary balance
+python development/verification/p187_w1_n08_confined_cylinder/run_p187_w1_n08_sweep.py --time-budget 85 --workers 12   # 反复调用直到 ALL DONE
+python development/verification/p187_w1_n08_confined_cylinder/finalize_p187_w1_n08.py --grid 11 --min-t 80 --primary balance
 ```

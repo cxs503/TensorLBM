@@ -10,7 +10,7 @@ cannot drift from the runs.
 
 Usage::
 
-    python scripts/in62_n02_summary.py
+    python development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_summary.py
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "sliding_mesh_kvlcc2"
 DOC = ROOT / "docs" / "SLIDING_MESH_KVLCC2_SELFPROPULSION_2026-11-10.md"
 
@@ -494,10 +494,10 @@ def main() -> None:
         "`src/tensorlbm/kvlcc2_selfpropulsion.py`（KVLCC2 案例）"
     )
     A(
-        "**驱动**：`scripts/sliding_mesh_kvlcc2_selfpropulsion.py`（集群阶段）、"
-        "`scripts/in62_n02_runner.py`（可续跑分块执行器）"
+        "**驱动**：`development/verification/in62_n02_kvlcc2_selfpropulsion/sliding_mesh_kvlcc2_selfpropulsion.py`（集群阶段）、"
+        "`development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_runner.py`（可续跑分块执行器）"
     )
-    A("**汇总/出图**：`scripts/in62_n02_summary.py` → `criteria.json` + `fig_*.png` + 本文件")
+    A("**汇总/出图**：`development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_summary.py` → `criteria.json` + `fig_*.png` + 本文件")
     A("**测试**：`tests/test_sliding_mesh_propulsion.py`")
     A("")
     A(
@@ -740,7 +740,7 @@ def main() -> None:
         "等效盘只能复现推力量级，诱导压力场分辨率极低 ⇒ 即使算力充足，t 也只能到 MODEL 级。"
     )
     A(
-        "7. **可续跑执行器**：`scripts/in62_n02_runner.py` 把阶段切成 ≤budget 秒的块并 checkpoint，"
+        "7. **可续跑执行器**：`development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_runner.py` 把阶段切成 ≤budget 秒的块并 checkpoint，"
         "用于在饱和机器上逐步推进同一算例（状态文件 `_state_*.pt`，完成后自动删除）。"
     )
     A("")
@@ -778,12 +778,12 @@ def main() -> None:
         "| 解析锚测试 | `pytest tests/test_sliding_mesh_propulsion.py` | 9 项断言（穿透/质量/旋转系/TC/载荷单调） |"
     )
     A(
-        "| 集群阶段 | `python scripts/sliding_mesh_kvlcc2_selfpropulsion.py {verification,openwater,hull,behindhull,assemble,figures}` | `artifacts/sliding_mesh_kvlcc2/*.json` |"
+        "| 集群阶段 | `python development/verification/in62_n02_kvlcc2_selfpropulsion/sliding_mesh_kvlcc2_selfpropulsion.py {verification,openwater,hull,behindhull,assemble,figures}` | `artifacts/sliding_mesh_kvlcc2/*.json` |"
     )
     A(
-        "| 可续跑阶段 | `python scripts/in62_n02_runner.py {openwater,hull,behindhull,modelchain}` | `ow_*.json` / `hull.json` / `behindhull.json` / `model_chain.json` |"
+        "| 可续跑阶段 | `python development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_runner.py {openwater,hull,behindhull,modelchain}` | `ow_*.json` / `hull.json` / `behindhull.json` / `model_chain.json` |"
     )
-    A("| 汇总 | `python scripts/in62_n02_summary.py` | `criteria.json` + `fig_*.png` + 本文件 |")
+    A("| 汇总 | `python development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_summary.py` | `criteria.json` + `fig_*.png` + 本文件 |")
     A("")
     A(
         "集群作业号：cj37/cj39（首轮验证与稳定性探针，已完成）、cj63–cj80（阶段作业，排队未派发；"

@@ -1,0 +1,35 @@
+{
+  "scope": "Historical immersed-boundary force transfer and blade–floe verification. The cylinder shedding frequency and added-mass gates failed. The raw case JSONs and original figures are absent.",
+  "criteria": {
+    "historical_recorded_verdicts": {
+      "AC4": "FAIL",
+      "AC5": "FAIL"
+    },
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/ibm_validation_cases.py",
+    "tests/test_ibm_force_transfer_validation.py",
+    "development/verification/in54w1_n02_ibm_force_transfer/in54w1_n02_ibm_validation.py",
+    "development/verification/in54w1_n02_ibm_force_transfer/in54w1_n02_report.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/IN54W1-N02_IBM_ice_propeller_validation.md"
+  ],
+  "reference_files": [],
+  "references": [
+    "Analytic Taylor–Couette torque and potential-flow added mass, as cited in the tracked report."
+  ],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/ibm-and-kvlcc2-toolchains-2026-12-07.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The published report is tracked. The original output bundle and figures are not tracked.",
+    "missing_original_results": [
+      "artifacts/in54w1_n02/summary.json",
+      "artifacts/in54w1_n02/report.json"
+    ]
+  }
+}

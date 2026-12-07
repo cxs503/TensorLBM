@@ -6,7 +6,7 @@ Every number in the report is read from ``artifacts/in54w1_n02/case_*.json`` /
 
 Usage::
 
-    PYTHONPATH=src python3 scripts/in54w1_n02_report.py --dir artifacts/in54w1_n02
+    PYTHONPATH=src python3 development/verification/in54w1_n02_ibm_force_transfer/in54w1_n02_report.py --dir artifacts/in54w1_n02
 """
 
 from __future__ import annotations
@@ -222,7 +222,7 @@ def build(d: Path) -> dict:
         "acceleration gives `C_A` (potential flow: 1). (e) A rotating 2-blade rotor + a DEM floe with two-way "
         "coupling: the IBM load and the DEM contact force are superposed in the 6-DOF integration, and the floe "
         "trajectory through the rotor plane is recorded. All numbers in this report are produced by "
-        "`scripts/in54w1_n02_ibm_validation.py` and read back from the JSON artefacts.\n"
+        "`development/verification/in54w1_n02_ibm_force_transfer/in54w1_n02_ibm_validation.py` and read back from the JSON artefacts.\n"
     )
     md.append("## ③ Results\n")
     md.append(result_table + "\n")

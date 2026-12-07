@@ -52,14 +52,14 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]
+REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "xval" / "XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION"))
 
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
-
 from run_xval import TorchSolver, init_droplet, laplace_fit  # noqa: E402
+
 from tensorlbm.sc_surface_tension import pressure_flux  # noqa: E402
 
 # ---------------------------------------------------------------------------
@@ -71,14 +71,14 @@ CFG = {
     "model": "SCMP single-component Shan-Chen (Shan & Chen 1993/1994)",
     "psi": "psi(rho) = 1 - exp(-rho)  (rho0 = 1)",
     "G_eff": -5.0,  # physical (standard-convention) SC94 coupling: attractive
-    "G_lib": 5.0,   # library argument (= -G_eff)
-    "tau": 1.0,     # nu = 1/6
+    "G_lib": 5.0,  # library argument (= -G_eff)
+    "tau": 1.0,  # nu = 1/6
     "lattice": "D2Q9",
     "forcing": "velocity_shift",
     "radii": [10.0, 20.0, 40.0],
     "domain_rule": "L = 4*R",
-    "w_int": 4.0,   # tanh interface width
-    "bands": (0.5, 1.5),   # r <= 0.5 R_eq (liquid) / r >= 1.5 R_eq (vapour)
+    "w_int": 4.0,  # tanh interface width
+    "bands": (0.5, 1.5),  # r <= 0.5 R_eq (liquid) / r >= 1.5 R_eq (vapour)
     "min_steps": 4000,
     "max_steps": 30000,
     "sample_every": 1000,
@@ -86,7 +86,7 @@ CFG = {
     "conv_r": 2e-3,
     "law": "dp = sigma / R  (2-D cylinder)",
     "criteria": {
-        "R2_min": 0.99,          # Laplace linearity
+        "R2_min": 0.99,  # Laplace linearity
         "rel_err_max_pct": 5.0,  # per-radius sigma_i vs fitted sigma
     },
 }
@@ -108,9 +108,10 @@ def run_benchmark(R: float, solver: TorchSolver, verbose: bool = True) -> dict:
             rho, ux, uy = solver.fields(f)
             rho_t = torch.tensor(rho, dtype=torch.float32)
             # EOS pressure (closed form)
-            p_eos = rho_t * (1.0 / 3.0) + (CFG["G_eff"] * (1.0 / 3.0) / 2.0) * (
-                1.0 - torch.exp(-rho_t)
-            ) ** 2
+            p_eos = (
+                rho_t * (1.0 / 3.0)
+                + (CFG["G_eff"] * (1.0 / 3.0) / 2.0) * (1.0 - torch.exp(-rho_t)) ** 2
+            )
             # momentum-flux pressure (model-free readout)
             p_flux = pressure_flux(f, G_eff=CFG["G_eff"])
             # equivalent radius (self-consistent, from mid-density contour)
@@ -124,8 +125,10 @@ def run_benchmark(R: float, solver: TorchSolver, verbose: bool = True) -> dict:
                 raise RuntimeError(f"non-finite state: R={R} L={L} step={step}")
             hist.append({"step": step, "dp_eos": dp_e, "dp_flux": dp_f, "R_eq": r_eq})
             if verbose:
-                print(f"  [R={R}] step {step} dp_eos={dp_e:.6f} dp_flux={dp_f:.6f} "
-                      f"R_eq={r_eq:.3f}", flush=True)
+                print(
+                    f"  [R={R}] step {step} dp_eos={dp_e:.6f} dp_flux={dp_f:.6f} R_eq={r_eq:.3f}",
+                    flush=True,
+                )
             if len(hist) >= 2 and step >= CFG["min_steps"]:
                 d_dp = abs(hist[-1]["dp_eos"] - hist[-2]["dp_eos"]) / max(
                     abs(hist[-1]["dp_eos"]), 1e-12
@@ -137,9 +140,9 @@ def run_benchmark(R: float, solver: TorchSolver, verbose: bool = True) -> dict:
     # final measurement
     rho, ux, uy = solver.fields(f)
     rho_t = torch.tensor(rho, dtype=torch.float32)
-    p_eos = rho_t * (1.0 / 3.0) + (CFG["G_eff"] * (1.0 / 3.0) / 2.0) * (
-        1.0 - torch.exp(-rho_t)
-    ) ** 2
+    p_eos = (
+        rho_t * (1.0 / 3.0) + (CFG["G_eff"] * (1.0 / 3.0) / 2.0) * (1.0 - torch.exp(-rho_t)) ** 2
+    )
     p_flux = pressure_flux(f, G_eff=CFG["G_eff"])
     r_eq = _equiv_radius(rho, rr, R)
     r = rr
@@ -205,10 +208,13 @@ def main(argv: list[str] | None = None) -> int:
     for R in radii:
         res = run_benchmark(R, solver)
         rows.append(res)
-        print(f"[done] R={R} R_eq={res['R_eq']:.3f} dp_eos={res['dp_eos']:.6f} "
-              f"dp_flux={res['dp_flux']:.6f} sigma_eos={res['sigma_eos']:.5f} "
-              f"sigma_flux={res['sigma_flux']:.5f} steps={res['steps']} "
-              f"conv={res['converged']} ({res['wall_s']:.1f}s)", flush=True)
+        print(
+            f"[done] R={R} R_eq={res['R_eq']:.3f} dp_eos={res['dp_eos']:.6f} "
+            f"dp_flux={res['dp_flux']:.6f} sigma_eos={res['sigma_eos']:.5f} "
+            f"sigma_flux={res['sigma_flux']:.5f} steps={res['steps']} "
+            f"conv={res['converged']} ({res['wall_s']:.1f}s)",
+            flush=True,
+        )
 
     # fit on the EOS pressure (primary readout)
     fit_eos = laplace_fit([{**r, "dp": r["dp_eos"]} for r in rows])

@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "base_main": "09ec4deb0a16453b6e4390d2a28dda9f2995d3c5",
+  "base_main_tree": "acce74f4a004e56c88a8d61d522f6a3e3a81d3d0",
+  "prior_draft_candidate": "71933dd4fac076bba1b4fd1dd7bdb778c489fc31",
+  "concurrent_pull_request": 3324,
+  "case_id": "campaign:lbm-shan-chen-surface-tension",
+  "source_tree": "e170a34d1eced758a5cf98e4dcdd2c48d6ef0c20",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "papers",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [
+    "papers"
+  ],
+  "entries": [
+    {
+      "old_path": "papers/artifacts/lbm-shan-chen-surface-tension/REPORT.md",
+      "new_path": "benchmarks/lbm-shan-chen-surface-tension/REPORT.md",
+      "git_mode": "100644",
+      "original_git_blob": "940bbf7f4311884ac868778183d2232831a3c40c",
+      "original_sha256": "4779726d7a2e2ca52d6d56be41eac501f0f694df4abae421651096e4630bd934",
+      "sha256": "afb5564cecea8acc75e8746b9f8bce18952c69525629d63e7574730d0ecebb1a",
+      "original_size_bytes": 5404,
+      "byte_identical": false,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/09ec4deb0a16453b6e4390d2a28dda9f2995d3c5/papers/artifacts/lbm-shan-chen-surface-tension/REPORT.md"
+    },
+    {
+      "old_path": "papers/artifacts/lbm-shan-chen-surface-tension/case.json",
+      "new_path": "benchmarks/lbm-shan-chen-surface-tension/case.json",
+      "git_mode": "100644",
+      "original_git_blob": "eb5eb3d4d587d6dee5863c9d81409dafd824c83c",
+      "original_sha256": "17314c4927bd0191f8b3d5f5649cc94d65b1247b6f9506db95bea2d1ec1c4019",
+      "sha256": "17314c4927bd0191f8b3d5f5649cc94d65b1247b6f9506db95bea2d1ec1c4019",
+      "original_size_bytes": 1140,
+      "byte_identical": true,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/09ec4deb0a16453b6e4390d2a28dda9f2995d3c5/papers/artifacts/lbm-shan-chen-surface-tension/case.json"
+    },
+    {
+      "old_path": "papers/artifacts/lbm-shan-chen-surface-tension/make_figures.py",
+      "new_path": "benchmarks/lbm-shan-chen-surface-tension/make_figures.py",
+      "git_mode": "100644",
+      "original_git_blob": "2da9a1d188dd3ec60accdb21c5a224e47721b3e3",
+      "original_sha256": "e26b53b651ea90e3dc80874f2f2595c45ddab83f1966350c8f245f64534d2d91",
+      "sha256": "5aed6784bc81bcbe5883f1fa3f62d38b4a80d1e397be64a7c02a9655d234aa41",
+      "original_size_bytes": 2630,
+      "byte_identical": false,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/09ec4deb0a16453b6e4390d2a28dda9f2995d3c5/papers/artifacts/lbm-shan-chen-surface-tension/make_figures.py"
+    },
+    {
+      "old_path": "papers/artifacts/lbm-shan-chen-surface-tension/results.json",
+      "new_path": "benchmarks/lbm-shan-chen-surface-tension/results.json",
+      "git_mode": "100644",
+      "original_git_blob": "d4ce369146878897cbcd2c37d1c031a4fdac7607",
+      "original_sha256": "042138ec61597882801b69efc03a4c85657f6d217afcf67405c016b40d0dea81",
+      "sha256": "042138ec61597882801b69efc03a4c85657f6d217afcf67405c016b40d0dea81",
+      "original_size_bytes": 5083,
+      "byte_identical": true,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/09ec4deb0a16453b6e4390d2a28dda9f2995d3c5/papers/artifacts/lbm-shan-chen-surface-tension/results.json"
+    },
+    {
+      "old_path": "papers/artifacts/lbm-shan-chen-surface-tension/run.py",
+      "new_path": "benchmarks/lbm-shan-chen-surface-tension/run.py",
+      "git_mode": "100644",
+      "original_git_blob": "cddc92d68c0c6c0ba47fcc9825a59edfbf04b97c",
+      "original_sha256": "476e64bfeb04bca7dc57669a6a16fefbf8cff2142f0dff7fc2dd665c16b983ca",
+      "sha256": "8baa894fb75c8a9b062042789e151762ffa80868de72b6c5e917c3da3d618620",
+      "original_size_bytes": 10832,
+      "byte_identical": false,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/09ec4deb0a16453b6e4390d2a28dda9f2995d3c5/papers/artifacts/lbm-shan-chen-surface-tension/run.py"
+    },
+    {
+      "old_path": "papers/artifacts/lbm-shan-chen-surface-tension/verdict.json",
+      "new_path": "benchmarks/lbm-shan-chen-surface-tension/verdict.json",
+      "git_mode": "100644",
+      "original_git_blob": "755866bbbba69a80771042b8dc58a1fa8c715dad",
+      "original_sha256": "1b00ede392df08fb0a195c19691d4ec33cdec4c8f6090179f05ef7e0c4225f0e",
+      "sha256": "1b00ede392df08fb0a195c19691d4ec33cdec4c8f6090179f05ef7e0c4225f0e",
+      "original_size_bytes": 884,
+      "byte_identical": true,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/09ec4deb0a16453b6e4390d2a28dda9f2995d3c5/papers/artifacts/lbm-shan-chen-surface-tension/verdict.json"
+    }
+  ],
+  "dependencies": {
+    "reference_runner": "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/run_xval.py",
+    "pressure_readout": "src/tensorlbm/sc_surface_tension.py",
+    "runtime": [
+      "NumPy",
+      "PyTorch"
+    ],
+    "figures": [
+      "NumPy",
+      "Matplotlib"
+    ]
+  },
+  "compatibility": {
+    "runner": "PYTHONPATH=src python benchmarks/lbm-shan-chen-surface-tension/run.py --out <output-directory>",
+    "report": "benchmarks/lbm-shan-chen-surface-tension/REPORT.md",
+    "original_report_url": "https://github.com/cxs503/TensorLBM/blob/09ec4deb0a16453b6e4390d2a28dda9f2995d3c5/papers/artifacts/lbm-shan-chen-surface-tension/REPORT.md",
+    "consumer_search": "The old path occurs only inside the moved report in the pinned main. Existing XVAL imports remain on their current path.",
+    "python_move_validation": "Both scripts retain the original Python syntax tree after accounting for repository lookup depth. Formatting and import-group whitespace changed to meet the benchmark lint scope."
+  },
+  "missing_original_figures": [
+    "figures/laplace_linearity.png",
+    "figures/sigma_consistency.png"
+  ],
+  "historical_verdict": "PASS",
+  "scientific_acceptance": "not_evaluated"
+}

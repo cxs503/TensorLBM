@@ -7,7 +7,7 @@ copying).
 
 Usage::
 
-    PYTHONPATH=src python3 scripts/in54w1_n02_ibm_validation.py \
+    PYTHONPATH=src python3 development/verification/in54w1_n02_ibm_force_transfer/in54w1_n02_ibm_validation.py \
         --cases tg,couette2d,st,added_mass --out artifacts/in54w1_n02
 
 Case names: ``tg``, ``couette2d``, ``couette3d``, ``st``, ``added_mass``,

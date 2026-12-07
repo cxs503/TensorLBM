@@ -6,6 +6,27 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m30580 papers retirement ledger](migrations/m30580-papers-root-retirement-2026-12-07.json)
+maps the complete Shan–Chen surface-tension campaign reintroduced by #3324
+to its benchmark owner. The original report has a commit-pinned URL, and the
+case registry links its recorded results and missing figures.
+
+The [P106 backend-equivalence ledger](migrations/p106-backend-equivalence-toolchain-2026-12-07.json)
+places its four tools together under development. The published report stays
+at its existing URL, and the registry records the missing outputs and the
+original limits on the DNS comparison and strict conservation claims.
+
+The [IBM force-transfer and KVLCC2 toolchain ledger](migrations/ibm-and-kvlcc2-toolchains-2026-12-07.json)
+places all five IN54 and IN62 tools under development. Both published report
+URLs and output directories remain available. The registry records the original
+failed or withheld gates and the missing campaign inputs.
+
+The [P187 confined-cylinder ledger](migrations/p187-confined-cylinder-tools-2026-12-07.json)
+places the complete five-tool campaign under development and retains the
+published report URL. The raw sweep, generated tables and original figure
+remain missing. The registered case retains the reported failures and withheld
+criteria.
+
 The [MCMP Poiseuille evidence ledger](migrations/m30524-mcmp-poiseuille-discovery-2026-12-07.json)
 indexes the historical campaign and its tracked key-cell measurements. It
 preserves the published report URL, the recorded failure and the missing

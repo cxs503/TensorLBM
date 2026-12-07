@@ -1,0 +1,43 @@
+{
+  "scope": "Historical KVLCC2 and B4-70 sliding-mesh campaign. The report gives a model-grade fallback power chain and a partial verdict. The lattice open-water sweep, wake fraction and thrust deduction were withheld.",
+  "criteria": {
+    "historical_recorded_verdicts": {
+      "overall": "PARTIAL",
+      "passed": 5,
+      "total": 9,
+      "C6": "WITHHELD",
+      "C9": "WITHHELD",
+      "C10": "WITHHELD"
+    },
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/kvlcc2_selfpropulsion.py",
+    "src/tensorlbm/sliding_mesh_propulsion.py",
+    "tests/test_sliding_mesh_propulsion.py",
+    "development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_runner.py",
+    "development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_summary.py",
+    "development/verification/in62_n02_kvlcc2_selfpropulsion/sliding_mesh_kvlcc2_selfpropulsion.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/SLIDING_MESH_KVLCC2_SELFPROPULSION_2026-11-10.md"
+  ],
+  "reference_files": [],
+  "references": [
+    "KVLCC2 geometry, B4-70 propeller curves and ITTC-78 model resistance as cited in the tracked report."
+  ],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/ibm-and-kvlcc2-toolchains-2026-12-07.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The published report is tracked. The original output bundle and figures are not tracked.",
+    "missing_original_results": [
+      "artifacts/sliding_mesh_kvlcc2/criteria.json",
+      "artifacts/sliding_mesh_kvlcc2/verification.json",
+      "artifacts/sliding_mesh_kvlcc2/model_chain.json",
+      "artifacts/sliding_mesh_kvlcc2/behindhull.json"
+    ]
+  }
+}

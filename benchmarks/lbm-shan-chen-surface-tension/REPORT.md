@@ -2,8 +2,8 @@
 
 > **基准**: `lbm-shan-chen-surface-tension`（mission m30580）
 > **仓库**: TensorLBM · **分支**: `agent/m30580`
-> **驱动**: `papers/artifacts/lbm-shan-chen-surface-tension/run.py`
-> **工件**: `papers/artifacts/lbm-shan-chen-surface-tension/{results,verdict}.json` + `figures/`
+> **驱动**: `benchmarks/lbm-shan-chen-surface-tension/run.py`
+> **工件**: `benchmarks/lbm-shan-chen-surface-tension/{results,verdict}.json` + `figures/`
 > **渲染**: 本文件所有数字由 `results.json` 程序化注入，零手抄
 
 ## ① 案例介绍（物理背景 / 几何 / 参数）

@@ -8,14 +8,14 @@ saturated for long periods.  This runner therefore advances a stage for a wall
 clock budget, checkpoints the lattice state to disk, and continues on the next
 invocation::
 
-    python scripts/in62_n02_runner.py openwater --j 0.7 --tag ow07
-    python scripts/in62_n02_runner.py openwater --j 0.7 --tag ow07   # continue
-    python scripts/in62_n02_runner.py hull --mode towed
-    python scripts/in62_n02_runner.py hull --mode propelled
-    python scripts/in62_n02_runner.py behindhull --j 0.7
+    python development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_runner.py openwater --j 0.7 --tag ow07
+    python development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_runner.py openwater --j 0.7 --tag ow07   # continue
+    python development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_runner.py hull --mode towed
+    python development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_runner.py hull --mode propelled
+    python development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_runner.py behindhull --j 0.7
 
 Each stage writes the same JSON structure as
-``scripts/sliding_mesh_kvlcc2_selfpropulsion.py`` (``ow_<tag>.json``, ``hull.json``,
+``development/verification/in62_n02_kvlcc2_selfpropulsion/sliding_mesh_kvlcc2_selfpropulsion.py`` (``ow_<tag>.json``, ``hull.json``,
 ``behindhull.json``) so that ``assemble`` / ``figures`` / ``in62_n02_summary.py``
 consume them unchanged.  The checkpoint file is removed when a stage finishes.
 """
@@ -31,7 +31,7 @@ from pathlib import Path
 
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.kvlcc2_selfpropulsion import (  # noqa: E402
@@ -462,7 +462,7 @@ def stage_modelchain(args) -> None:
     """
     import sys as _sys
 
-    _sys.path.insert(0, str(ROOT / "scripts"))
+    _sys.path.insert(0, str(Path(__file__).resolve().parent))
     from sliding_mesh_kvlcc2_selfpropulsion import bem_open_water  # noqa: E402
 
     from tensorlbm.kvlcc2_selfpropulsion import (  # noqa: E402

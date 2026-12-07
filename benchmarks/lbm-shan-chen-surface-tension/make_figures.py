@@ -3,6 +3,7 @@
 
 Reads ``results.json`` (zero hand-copy) and writes ``figures/*.png``.
 """
+
 from __future__ import annotations
 
 import json
@@ -10,9 +11,10 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[2] / "src"))
+sys.path.insert(0, str(HERE.parents[1] / "src"))
 
 import matplotlib  # noqa: E402
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
@@ -35,17 +37,23 @@ b = res["fit_eos"]["intercept"]
 fig, ax = plt.subplots(figsize=(6, 4.5))
 xs = np.linspace(x.min() * 0.8, x.max() * 1.2, 100)
 ax.plot(xs, sigma_o * xs, "k--", lw=1, label=f"$\\sigma_{{origin}}$={sigma_o:.4f}")
-ax.plot(xs, sigma_f * xs + b, "r-", lw=1.5,
-        label=f"$\\sigma_{{free}}$={sigma_f:.4f}, $b$={b:.2e}")
+ax.plot(xs, sigma_f * xs + b, "r-", lw=1.5, label=f"$\\sigma_{{free}}$={sigma_f:.4f}, $b$={b:.2e}")
 ax.plot(x, dp, "o", ms=8, color="tab:blue", zorder=5)
 for i, r in enumerate(rows):
-    ax.annotate(f"$R_{{eq}}$={r['R_eq']:.1f}\n$\\sigma_i$={r['sigma_eos']:.4f}",
-                (x[i], dp[i]), textcoords="offset points", xytext=(8, -14), fontsize=8)
+    ax.annotate(
+        f"$R_{{eq}}$={r['R_eq']:.1f}\n$\\sigma_i$={r['sigma_eos']:.4f}",
+        (x[i], dp[i]),
+        textcoords="offset points",
+        xytext=(8, -14),
+        fontsize=8,
+    )
 ax.set_xlabel("$1/R_{eq}$  (lattice$^{-1}$)")
 ax.set_ylabel("$\\Delta p$  (lattice)")
-ax.set_title("Shan-Chen Laplace law: $\\Delta p = \\sigma / R$\n"
-             f"$R^2$={res['fit_eos']['R2']:.5f}, "
-             f"max dev={res['fit_eos']['max_abs_dev_pct_through_origin']:.2f}%")
+ax.set_title(
+    "Shan-Chen Laplace law: $\\Delta p = \\sigma / R$\n"
+    f"$R^2$={res['fit_eos']['R2']:.5f}, "
+    f"max dev={res['fit_eos']['max_abs_dev_pct_through_origin']:.2f}%"
+)
 ax.legend(fontsize=8)
 ax.grid(alpha=0.3)
 fig.tight_layout()

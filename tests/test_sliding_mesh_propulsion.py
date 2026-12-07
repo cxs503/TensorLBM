@@ -14,7 +14,7 @@ closed-form invariant of the sliding interface or of the rotating frame
 * monotone dependence of the rotor loads on the rotation rate.
 
 Numerical propeller-to-EFD adjudication lives in
-``scripts/sliding_mesh_kvlcc2_selfpropulsion.py`` (too heavy for unit tests).
+``development/verification/in62_n02_kvlcc2_selfpropulsion/sliding_mesh_kvlcc2_selfpropulsion.py`` (too heavy for unit tests).
 """
 
 from __future__ import annotations
