@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "base_main": "0aeb94810b744fea3c934ee0db8bc3ed4cfa6e16",
+  "base_main_tree": "f891c5c6e4a18ac97471ceae90c6d69346d2a94f",
+  "previous_draft_head": "c755f374d691112a43be8617322188a2fb4b7151",
+  "source_tree": "e170a34d1eced758a5cf98e4dcdd2c48d6ef0c20",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_on_main": 395,
+  "tracked_scripts_on_prior_candidate": 390,
+  "tracked_scripts_after": 385,
+  "compatibility": {
+    "IN54": "Run both CLI tools with TensorLBM installed or PYTHONPATH=src.",
+    "IN62": "Run either CLI or the report generator from the repository. The modelchain imports its relocated sibling. Preserve the published report URLs.",
+    "replay_limit": "The renderers and full campaigns require the missing original result bundles."
+  },
+  "campaigns": [
+    {
+      "case_id": "xval:ibm_force_transfer_ice_propeller_history",
+      "stable_report": "docs/IN54W1-N02_IBM_ice_propeller_validation.md",
+      "unchanged_output": "artifacts/in54w1_n02/",
+      "dependencies": [
+        "src/tensorlbm/ibm_validation_cases.py"
+      ],
+      "missing_original_results": [
+        "artifacts/in54w1_n02/summary.json",
+        "artifacts/in54w1_n02/report.json"
+      ],
+      "entries": [
+        {
+          "old_path": "scripts/in54w1_n02_ibm_validation.py",
+          "new_path": "development/verification/in54w1_n02_ibm_force_transfer/in54w1_n02_ibm_validation.py",
+          "git_mode": "100644",
+          "original_git_blob": "7e558112d1c9f22e19fc93c148b91f492810a825",
+          "original_sha256": "f0ff4f7f71c877437c0fbdb0151a78a0b76d1196e81e774055ebec9eadfd98eb",
+          "sha256": "0a085ffff75f7d050c02bd67a15e1f7a3435db46da912aca83b6e828f4937600",
+          "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0aeb94810b744fea3c934ee0db8bc3ed4cfa6e16/scripts/in54w1_n02_ibm_validation.py"
+        },
+        {
+          "old_path": "scripts/in54w1_n02_report.py",
+          "new_path": "development/verification/in54w1_n02_ibm_force_transfer/in54w1_n02_report.py",
+          "git_mode": "100644",
+          "original_git_blob": "555a354b2a8972ff09fbafe5d06e21562f326c9f",
+          "original_sha256": "3e071bf2ee00ba71c3abc75b9418288a3376a5177c2bebc1723252f2b8e3334f",
+          "sha256": "e2e4371ba67b586470025f6aaa160a24e5ef7f451b5bd01fc8fd0b369e679967",
+          "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0aeb94810b744fea3c934ee0db8bc3ed4cfa6e16/scripts/in54w1_n02_report.py"
+        },
+        {
+          "old_path": "docs/IN54W1-N02_IBM_ice_propeller_validation.md",
+          "new_path": "docs/IN54W1-N02_IBM_ice_propeller_validation.md",
+          "git_mode": "100644",
+          "original_git_blob": "576ae07cedd373e0013d733bc3aaff3df65b902d",
+          "original_sha256": "65e6475df957cc047d87f20bb12b843b972f6805f464f9dabfa8dbe4f88fbfc7",
+          "sha256": "edd75fa7ccaabcd02df504a4597d736c248babea6580f926fb804f34436e4963",
+          "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0aeb94810b744fea3c934ee0db8bc3ed4cfa6e16/docs/IN54W1-N02_IBM_ice_propeller_validation.md"
+        },
+        {
+          "old_path": "tests/test_ibm_force_transfer_validation.py",
+          "new_path": "tests/test_ibm_force_transfer_validation.py",
+          "git_mode": "100644",
+          "original_git_blob": "cd7e9372bfaf6a4b680dd8bdd3cc67ac61b69f37",
+          "original_sha256": "7e925f32e7bf8d9211adae5c399bd7a502b697b0a7009d1f10dfd546809d41b5",
+          "sha256": "e459a359b74e7e49950aa3322c42a344f077fbd62e33c8163753cab1b7009f22",
+          "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0aeb94810b744fea3c934ee0db8bc3ed4cfa6e16/tests/test_ibm_force_transfer_validation.py"
+        }
+      ]
+    },
+    {
+      "case_id": "xval:kvlcc2_sliding_mesh_selfpropulsion_history",
+      "stable_report": "docs/SLIDING_MESH_KVLCC2_SELFPROPULSION_2026-11-10.md",
+      "unchanged_output": "artifacts/sliding_mesh_kvlcc2/",
+      "dependencies": [
+        "src/tensorlbm/kvlcc2_selfpropulsion.py",
+        "src/tensorlbm/sliding_mesh_propulsion.py"
+      ],
+      "missing_original_results": [
+        "artifacts/sliding_mesh_kvlcc2/criteria.json",
+        "artifacts/sliding_mesh_kvlcc2/verification.json",
+        "artifacts/sliding_mesh_kvlcc2/model_chain.json",
+        "artifacts/sliding_mesh_kvlcc2/behindhull.json"
+      ],
+      "entries": [
+        {
+          "old_path": "scripts/in62_n02_runner.py",
+          "new_path": "development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_runner.py",
+          "git_mode": "100644",
+          "original_git_blob": "487532b9946524af86cd86d365c3b695e3ae4c0f",
+          "original_sha256": "6046860192ffd2cf6ec34f7804c4a26c88f20cc5f89e10a47fb738d9c785c01e",
+          "sha256": "78c338486f5d9fd9d72f47fc79c964ebf8331d3a690ecd57047d278989e1f1ac",
+          "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0aeb94810b744fea3c934ee0db8bc3ed4cfa6e16/scripts/in62_n02_runner.py"
+        },
+        {
+          "old_path": "scripts/in62_n02_summary.py",
+          "new_path": "development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_summary.py",
+          "git_mode": "100644",
+          "original_git_blob": "b561803aff0ee81b18dfc49b3cb727e0069e9630",
+          "original_sha256": "3d5ed840c131d7e5573be9434f2f97eddfa2efb638e837f0d40c7b5ace06dc9e",
+          "sha256": "aa358a667786163799e4ba1027b60aea19858236381442659b7693a9aeaede6a",
+          "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0aeb94810b744fea3c934ee0db8bc3ed4cfa6e16/scripts/in62_n02_summary.py"
+        },
+        {
+          "old_path": "scripts/sliding_mesh_kvlcc2_selfpropulsion.py",
+          "new_path": "development/verification/in62_n02_kvlcc2_selfpropulsion/sliding_mesh_kvlcc2_selfpropulsion.py",
+          "git_mode": "100644",
+          "original_git_blob": "c741c2aa61073ddd0e407f918c43d6392131e65a",
+          "original_sha256": "ad62f23b1ecf2f97a139620bf470cd3d8f2ecdc54e832fdb49853845633abdb5",
+          "sha256": "d05ca47859f9b75a8b9fc61efa1a5800dd7e3236a2e3d8d4efd2a52ef1128673",
+          "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0aeb94810b744fea3c934ee0db8bc3ed4cfa6e16/scripts/sliding_mesh_kvlcc2_selfpropulsion.py"
+        },
+        {
+          "old_path": "docs/SLIDING_MESH_KVLCC2_SELFPROPULSION_2026-11-10.md",
+          "new_path": "docs/SLIDING_MESH_KVLCC2_SELFPROPULSION_2026-11-10.md",
+          "git_mode": "100644",
+          "original_git_blob": "851a20de4896f0e17b153ed97d41bbbe7b952569",
+          "original_sha256": "6bd1f7994e5a48c64bfebf86e4f8e35310df74088dc92b5b66577bece1b4a462",
+          "sha256": "c844cf68fbb5de640fe8911b349dc64de4e0e83d43c5a9c4094aab11fa69cc93",
+          "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0aeb94810b744fea3c934ee0db8bc3ed4cfa6e16/docs/SLIDING_MESH_KVLCC2_SELFPROPULSION_2026-11-10.md"
+        },
+        {
+          "old_path": "tests/test_sliding_mesh_propulsion.py",
+          "new_path": "tests/test_sliding_mesh_propulsion.py",
+          "git_mode": "100644",
+          "original_git_blob": "c751253d78bad519d7d617d020d0ba23e99491ce",
+          "original_sha256": "0978dce5117844fc4db3f21bb689e624a0dfab42d5c534b944bcce8c5c9ac809",
+          "sha256": "a95da4d84a3e3619c669ec0ccf40e39d4de7c3c443a637cee5f4ccc65392327b",
+          "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0aeb94810b744fea3c934ee0db8bc3ed4cfa6e16/tests/test_sliding_mesh_propulsion.py"
+        }
+      ]
+    }
+  ],
+  "scientific_acceptance": "not_evaluated"
+}

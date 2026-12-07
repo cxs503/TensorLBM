@@ -244,3 +244,19 @@ def test_readme_links_tutorial():
     assert "docs/benchmarks/tutorials/couette_poiseuille.md" in readme
     index = TUTORIAL_INDEX.read_text()
     assert "](couette_poiseuille.md)" in index
+
+def test_subcell_peak_uses_only_an_interior_stencil(mixed, couette):
+    import numpy as np
+
+    profile = mixed["profile"]
+    index = int(np.argmax(profile["u_num"]))
+    window = slice(index - 1, index + 2)
+    a, b, _ = np.polyfit(profile["y_star"][window], profile["u_num"][window], 2)
+    assert mixed["metrics"]["peak_y_star_quadratic"] == pytest.approx(-b / (2 * a), abs=1e-10)
+    assert couette["metrics"]["peak_y_star_quadratic"] is None
+
+
+def test_reversed_couette_maximum_is_at_stationary_wall(case):
+    result = case.run_case(ny=10, steps=1280, checkpoint=64, accel=0.0, u_wall=-0.02)
+    assert result["metrics"]["peak_y_star_exact"] == 0.0
+    assert result["metrics"]["peak_y_star_quadratic"] is None

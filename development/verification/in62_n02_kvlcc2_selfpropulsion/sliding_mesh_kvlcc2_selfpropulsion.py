@@ -12,11 +12,11 @@ Stages (each writes its own JSON into ``artifacts/sliding_mesh_kvlcc2/``):
 
 Example
 -------
-  python scripts/sliding_mesh_kvlcc2_selfpropulsion.py verification
-  python scripts/sliding_mesh_kvlcc2_selfpropulsion.py openwater --js 0.5 0.7 0.9
-  python scripts/sliding_mesh_kvlcc2_selfpropulsion.py hull --steps 6000
-  python scripts/sliding_mesh_kvlcc2_selfpropulsion.py assemble
-  python scripts/sliding_mesh_kvlcc2_selfpropulsion.py figures
+  python development/verification/in62_n02_kvlcc2_selfpropulsion/sliding_mesh_kvlcc2_selfpropulsion.py verification
+  python development/verification/in62_n02_kvlcc2_selfpropulsion/sliding_mesh_kvlcc2_selfpropulsion.py openwater --js 0.5 0.7 0.9
+  python development/verification/in62_n02_kvlcc2_selfpropulsion/sliding_mesh_kvlcc2_selfpropulsion.py hull --steps 6000
+  python development/verification/in62_n02_kvlcc2_selfpropulsion/sliding_mesh_kvlcc2_selfpropulsion.py assemble
+  python development/verification/in62_n02_kvlcc2_selfpropulsion/sliding_mesh_kvlcc2_selfpropulsion.py figures
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 

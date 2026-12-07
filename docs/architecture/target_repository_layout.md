@@ -6,6 +6,11 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [IBM force-transfer and KVLCC2 toolchain ledger](migrations/ibm-and-kvlcc2-toolchains-2026-12-07.json)
+places all five IN54 and IN62 tools under development. Both published report
+URLs and output directories remain available. The registry records the original
+failed or withheld gates and the missing campaign inputs.
+
 The [P187 confined-cylinder ledger](migrations/p187-confined-cylinder-tools-2026-12-07.json)
 places the complete five-tool campaign under development and retains the
 published report URL. The raw sweep, generated tables and original figure
