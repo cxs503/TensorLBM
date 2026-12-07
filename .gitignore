@@ -140,3 +140,4 @@ benchmarks/*/shard_*.log
 
 # Generated MCMP v2 results. The delivered record is in the case evidence tree.
 /benchmarks/case_pool/mcmp_laplace/artifacts/summary-m29451-v2.json
+.stage/
