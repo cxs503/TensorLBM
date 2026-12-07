@@ -6,6 +6,11 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P106 backend-equivalence ledger](migrations/p106-backend-equivalence-toolchain-2026-12-07.json)
+places its four tools together under development. The published report stays
+at its existing URL, and the registry records the missing outputs and the
+original limits on the DNS comparison and strict conservation claims.
+
 The [IBM force-transfer and KVLCC2 toolchain ledger](migrations/ibm-and-kvlcc2-toolchains-2026-12-07.json)
 places all five IN54 and IN62 tools under development. Both published report
 URLs and output directories remain available. The registry records the original

@@ -13,7 +13,7 @@ Coverage map (each test names the gate it protects):
 * Pareto helper
 
 Heavy integration runs (64^3 x 200 steps, Re_tau=180 x 10^4 steps) are executed
-by ``scripts/run_p106w3a2_n01_equivalence.py`` and stored under
+by ``development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py`` and stored under
 ``artifacts/p106w3a2_n01/``; the tests here keep the small, fast checks so that
 ``pytest -q tests/test_hetero_equivalence.py`` stays sub-minute.
 """

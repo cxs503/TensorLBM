@@ -55,7 +55,7 @@ Re_τ = 180.0。参数表：
 `CertificationError`。任何路径都不回退 CPU、不静默降精度（`tests/test_hetero_equivalence.py` 逐条覆盖）。
 
 **(f) 工程实现**：单条命令有墙钟上限，故 L1 用 `ChunkedChannelRun` 分块积分并 checkpoint
-（群体场 + 累加统计），`scripts/l1_advance.sh` 在预算内循环推进；分块与一次性积分结果等价性有单测
+（群体场 + 累加统计），`development/verification/p106w3a2_n01_backend_equivalence/l1_advance.sh` 在预算内循环推进；分块与一次性积分结果等价性有单测
 （`test_chunked_channel_matches_monolithic`，剖面差 < 1e-12）。
 
 ## 3. 计算结果
@@ -161,7 +161,7 @@ L1 负对照（关掉 SGS 闭合，物理方案变更）同样被 2 % 判据拒�
   (b) 三个方向 rms 剖面。
 - `figures/p106w3a2_n01/fig3_pareto.png`：L0 与 L1 的误差-成本散点与 Pareto 前沿。
 
-图与表同源（脚本 `scripts/make_p106w3a2_n01_figures.py` 直接读 `artifacts/p106w3a2_n01/*.json`）。
+图与表同源（脚本 `development/verification/p106w3a2_n01_backend_equivalence/make_p106w3a2_n01_figures.py` 直接读 `artifacts/p106w3a2_n01/*.json`）。
 
 ## 5. 注意点（踩坑 / 局限 / 适用范围）
 
@@ -215,20 +215,20 @@ L1 负对照（关掉 SGS 闭合，物理方案变更）同样被 2 % 判据拒�
 
 ```bash
 export PYTHONPATH=src
-python scripts/run_p106w3a2_n01_equivalence.py --stage inventory
+python development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py --stage inventory
 for t in cpu_fp64_serial cpu_fp64_numpy_tree cpu_fp64_torch_gemm cpu_fp32_torch \
          sdaa_fp64_torch sdaa_fp32_torch cpu_fp64_shipped_w; do
-  python scripts/run_p106w3a2_n01_equivalence.py --stage l0 --tier $t
+  python development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py --stage l0 --tier $t
 done
-python scripts/run_p106w3a2_n01_equivalence.py --stage l0-amp --tier cpu_fp64_serial
-python scripts/run_p106w3a2_n01_equivalence.py --stage l0-check
-bash scripts/l1_advance.sh cpu_fp64_torch 200 95 --steps 10000 --warmup 3000 \
+python development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py --stage l0-amp --tier cpu_fp64_serial
+python development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py --stage l0-check
+bash development/verification/p106w3a2_n01_backend_equivalence/l1_advance.sh cpu_fp64_torch 200 95 --steps 10000 --warmup 3000 \
      --sample-interval 10 --nx 32 --nz 32 --ny 64 --smagorinsky-cs 0.1
-python scripts/run_p106w3a2_n01_equivalence.py --stage l1-finalize --profile cpu_fp64_torch \
+python development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py --stage l1-finalize --profile cpu_fp64_torch \
      --steps 10000 --warmup 3000 --sample-interval 10 --nx 32 --nz 32 --ny 64 --smagorinsky-cs 0.1 --tag full
-python scripts/run_p106w3a2_n01_equivalence.py --stage aggregate
-python scripts/make_p106w3a2_n01_figures.py
-python scripts/render_p106w3a2_n01_report.py
+python development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py --stage aggregate
+python development/verification/p106w3a2_n01_backend_equivalence/make_p106w3a2_n01_figures.py
+python development/verification/p106w3a2_n01_backend_equivalence/render_p106w3a2_n01_report.py
 pytest -q tests/test_hetero_equivalence.py
 ```
 

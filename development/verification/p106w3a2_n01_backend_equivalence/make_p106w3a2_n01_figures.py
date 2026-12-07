@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Figures for P106W3A2-N01 (heterogeneous-backend equivalence ladder).
 
-Reads the artifacts written by ``scripts/run_p106w3a2_n01_equivalence.py`` and
+Reads the artifacts written by ``development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py`` and
 produces:
 
 * ``fig1_l0_ladder.png``    L0 deviation growth vs rounding budget + drift (L2)
@@ -23,7 +23,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "p106w3a2_n01"
 FIG = ROOT / "figures" / "p106w3a2_n01"
 

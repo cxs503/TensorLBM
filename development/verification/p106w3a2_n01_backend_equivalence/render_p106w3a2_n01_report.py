@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "p106w3a2_n01"
 OUT = ROOT / "docs" / "P106W3A2_N01_BACKEND_EQUIVALENCE_LADDER.md"
 
@@ -124,7 +124,7 @@ def main() -> None:
     A("`CertificationError`。任何路径都不回退 CPU、不静默降精度（`tests/test_hetero_equivalence.py` 逐条覆盖）。")
     A("")
     A("**(f) 工程实现**：单条命令有墙钟上限，故 L1 用 `ChunkedChannelRun` 分块积分并 checkpoint")
-    A("（群体场 + 累加统计），`scripts/l1_advance.sh` 在预算内循环推进；分块与一次性积分结果等价性有单测")
+    A("（群体场 + 累加统计），`development/verification/p106w3a2_n01_backend_equivalence/l1_advance.sh` 在预算内循环推进；分块与一次性积分结果等价性有单测")
     A("（`test_chunked_channel_matches_monolithic`，剖面差 < 1e-12）。")
     A("")
 
@@ -262,7 +262,7 @@ def main() -> None:
     A("  (b) 三个方向 rms 剖面。")
     A("- `figures/p106w3a2_n01/fig3_pareto.png`：L0 与 L1 的误差-成本散点与 Pareto 前沿。")
     A("")
-    A("图与表同源（脚本 `scripts/make_p106w3a2_n01_figures.py` 直接读 `artifacts/p106w3a2_n01/*.json`）。")
+    A("图与表同源（脚本 `development/verification/p106w3a2_n01_backend_equivalence/make_p106w3a2_n01_figures.py` 直接读 `artifacts/p106w3a2_n01/*.json`）。")
     A("")
 
     # ---------------------------------------------------------------- 5
@@ -333,20 +333,20 @@ def main() -> None:
     A("")
     A("```bash")
     A("export PYTHONPATH=src")
-    A("python scripts/run_p106w3a2_n01_equivalence.py --stage inventory")
+    A("python development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py --stage inventory")
     A("for t in cpu_fp64_serial cpu_fp64_numpy_tree cpu_fp64_torch_gemm cpu_fp32_torch \\")
     A("         sdaa_fp64_torch sdaa_fp32_torch cpu_fp64_shipped_w; do")
-    A("  python scripts/run_p106w3a2_n01_equivalence.py --stage l0 --tier $t")
+    A("  python development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py --stage l0 --tier $t")
     A("done")
-    A("python scripts/run_p106w3a2_n01_equivalence.py --stage l0-amp --tier cpu_fp64_serial")
-    A("python scripts/run_p106w3a2_n01_equivalence.py --stage l0-check")
-    A("bash scripts/l1_advance.sh cpu_fp64_torch 200 95 --steps 10000 --warmup 3000 \\")
+    A("python development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py --stage l0-amp --tier cpu_fp64_serial")
+    A("python development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py --stage l0-check")
+    A("bash development/verification/p106w3a2_n01_backend_equivalence/l1_advance.sh cpu_fp64_torch 200 95 --steps 10000 --warmup 3000 \\")
     A("     --sample-interval 10 --nx 32 --nz 32 --ny 64 --smagorinsky-cs 0.1")
-    A("python scripts/run_p106w3a2_n01_equivalence.py --stage l1-finalize --profile cpu_fp64_torch \\")
+    A("python development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py --stage l1-finalize --profile cpu_fp64_torch \\")
     A("     --steps 10000 --warmup 3000 --sample-interval 10 --nx 32 --nz 32 --ny 64 --smagorinsky-cs 0.1 --tag full")
-    A("python scripts/run_p106w3a2_n01_equivalence.py --stage aggregate")
-    A("python scripts/make_p106w3a2_n01_figures.py")
-    A("python scripts/render_p106w3a2_n01_report.py")
+    A("python development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py --stage aggregate")
+    A("python development/verification/p106w3a2_n01_backend_equivalence/make_p106w3a2_n01_figures.py")
+    A("python development/verification/p106w3a2_n01_backend_equivalence/render_p106w3a2_n01_report.py")
     A("pytest -q tests/test_hetero_equivalence.py")
     A("```")
     A("")
