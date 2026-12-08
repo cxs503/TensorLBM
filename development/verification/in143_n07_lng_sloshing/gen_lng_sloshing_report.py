@@ -6,7 +6,7 @@ Every number in the produced markdown is injected from
 
 Usage::
 
-    PYTHONPATH=src python scripts/gen_lng_sloshing_report.py \
+    PYTHONPATH=src python development/verification/in143_n07_lng_sloshing/gen_lng_sloshing_report.py \
         --report artifacts/lng_sloshing/campaign_report.json \
         --out docs/LNG_SLOSHING_IN143_N07.md
 """
@@ -86,7 +86,7 @@ def build(report: dict) -> str:
     A("")
     A("> 战役节点 `IN143-N07`（TensorLBM 域，LNG 液货舱晃荡）。全部数字由 "
       "`artifacts/lng_sloshing/campaign_report.json` 程序化注入本文件"
-      "（`scripts/gen_lng_sloshing_report.py`），无手抄；原始算例 JSON 在 "
+      "（`development/verification/in143_n07_lng_sloshing/gen_lng_sloshing_report.py`），无手抄；原始算例 JSON 在 "
       "`artifacts/lng_sloshing/cases/`，图在 `artifacts/lng_sloshing/figs/`。")
     A("")
     A("## 摘要")
@@ -339,7 +339,7 @@ def build(report: dict) -> str:
     A("PYTHONPATH=src python -m tensorlbm.lng_sloshing.campaign summarize \\")
     A("    --case-dir runs/lng_sloshing_cases --out-dir artifacts/lng_sloshing")
     A("# 本报告")
-    A("PYTHONPATH=src python scripts/gen_lng_sloshing_report.py")
+    A("PYTHONPATH=src python development/verification/in143_n07_lng_sloshing/gen_lng_sloshing_report.py")
     A("```")
     A("")
     A("## 8 参考")

@@ -6,6 +6,9 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [IN143-N07 LNG historical renderer ledger](migrations/in143-n07-lng-sloshing-renderer-2026-12-08.json)
+places the renderer under development and keeps the published report, recorded gate outcomes and original-evidence gaps searchable.
+
 The [pending Taylor–Aris audit figures ledger](migrations/taylor-aris-caliber-figures-2026-12-08.json)
 links three plots rendered from tracked audit inputs and records the failed preregistered monotonicity gate.
 
