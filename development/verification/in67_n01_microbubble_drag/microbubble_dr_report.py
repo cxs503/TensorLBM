@@ -295,7 +295,7 @@ those are real and machine-checked above.
 ```
 PYTHONPATH=src python -m tensorlbm.microbubble_dr.campaign --cases reference --out artifacts/microbubble_dr_in67_n01/cases
 PYTHONPATH=src python -m tensorlbm.microbubble_dr.campaign --assemble artifacts/microbubble_dr_in67_n01/cases/*.json --figures
-PYTHONPATH=src python scripts/microbubble_dr_report.py
+PYTHONPATH=src python development/verification/in67_n01_microbubble_drag/microbubble_dr_report.py
 PYTHONPATH=src python -m pytest tests/test_microbubble_dr.py -q
 ```
 """

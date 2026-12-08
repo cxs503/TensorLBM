@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [IN67-N01 microbubble drag ledger](migrations/in67-n01-microbubble-drag-toolchain-2026-12-09.json)
+archives four campaign tools and indexes nine recovered cluster summaries.
+Offline re-evaluation recovers the historical C2 and C3 failures.
+
 The [m30877 symmetric MCMP Poiseuille ledger](migrations/m30877-mcmp-symmetric-poiseuille-evidence-intake-2026-12-09.json)
 indexes the recorded 12-cell failure, records the missing original run and cell
 outputs, and checks the benchmark runner's gradient-mode compatibility.
