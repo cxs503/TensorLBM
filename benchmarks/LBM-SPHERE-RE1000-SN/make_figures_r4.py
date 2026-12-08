@@ -43,7 +43,7 @@ def main():
     # Moving average (window = 5 samples)
     if len(cds) >= 5:
         ma = np.convolve(cds, np.ones(5) / 5, mode="valid")
-        ax.plot(steps[2:len(steps) - 2], ma, "r-", lw=1.5, label="Cd (5-pt MA)")
+        ax.plot(steps[2 : len(steps) - 2], ma, "r-", lw=1.5, label="Cd (5-pt MA)")
     ax.axhline(cd_ref_val, color="k", ls="--", lw=1.5, label=f"S-N ref = {cd_ref_val:.4f}")
     ax.axhspan(lo, hi, color="g", alpha=0.15, label="8% gate")
     ax.set_xlabel("Step")

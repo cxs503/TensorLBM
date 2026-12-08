@@ -4,6 +4,7 @@ BASE = os.environ["TENSOR_API_BASE"].rstrip("/")
 USER = os.environ["TENSOR_AGENT_USER"]
 PASS = os.environ["TENSOR_AGENT_PASS"]
 
+
 def post(path, payload, token=None):
     url = BASE + path
     data = json.dumps(payload).encode()
@@ -18,6 +19,7 @@ def post(path, payload, token=None):
         return e.code, e.read().decode()
     except Exception as e:
         return -1, str(e)
+
 
 token = ""
 payloads = [{"username": USER, "password": PASS}, {"user": USER, "pass": PASS}]

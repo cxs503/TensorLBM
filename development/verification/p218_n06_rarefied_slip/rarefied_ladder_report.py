@@ -4,7 +4,7 @@ All numbers in the markdown are injected programmatically from
 ``<outdir>/ladder.json`` (no hand copying); figures are listed with their paths
 so the report-publishing step can embed them.
 
-    python scripts/rarefied_ladder_report.py --outdir runs/P218-N06_ladder \
+    python development/verification/p218_n06_rarefied_slip/rarefied_ladder_report.py --outdir runs/P218-N06_ladder \
         --md docs/P218-N06_rarefied_slip_ladder.md
 """
 
@@ -275,9 +275,9 @@ def build_report(payload, figdir):
     A("- 求解器：`src/tensorlbm/rarefied/{knudsen,bgk_slab,dsmc_slab,ladder}.py`")
     A("- 阶梯 JSON（逐判据增量落盘）：`runs/P218-N06_ladder/ladder.json`（入库副本 `artifacts/P218-N06/ladder.json`）")
     A("- 图：`runs/P218-N06_ladder/figures/fig1..fig5*.png`（入库副本 `artifacts/P218-N06/figures/`，"
-      "由 `scripts/rarefied_ladder_figures.py` 生成）")
+      "由 `development/verification/p218_n06_rarefied_slip/rarefied_ladder_figures.py` 生成）")
     A("- 测试：`tests/test_rarefied_ladder.py`")
-    A("- 报告生成器：`scripts/rarefied_ladder_report.py`（数字全部由 JSON 注入，零手抄）")
+    A("- 报告生成器：`development/verification/p218_n06_rarefied_slip/rarefied_ladder_report.py`（数字全部由 JSON 注入，零手抄）")
     return "\n".join(L) + "\n"
 
 

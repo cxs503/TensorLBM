@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build /tmp/report.json for m30694 (independent review R2, BENCH-LBM-SQUARE-CYL-RE100).
 All numbers injected from JSON/NPZ artifacts — zero hand-copying."""
+
 import base64
 import json
 from pathlib import Path
@@ -34,7 +35,7 @@ seed = res["seed"]
 
 md = f"""# PASS — BENCH-LBM-SQUARE-CYL-RE100 独立复核 R2（m30694）：Cd_mean 1.4649 vs 1.48，误差 1.02% ≤ 5%
 
-**结论：PASS**（评分量 Cd_mean：got {cdm:.4f} vs ref {CD_REF}，rel_err {err_cd*100:.3f}% ≤ 5% 容差，且 < 3%）。
+**结论：PASS**（评分量 Cd_mean：got {cdm:.4f} vs ref {CD_REF}，rel_err {err_cd * 100:.3f}% ≤ 5% 容差，且 < 3%）。
 本单为独立复核官（不信任上轮 m30667 报告）：全量重跑 + 独立复算 + 参考值出处核查 + 造假迹象检查，四项全部通过。
 
 ## ① 案例介绍（物理背景 / 几何 / 参数）
@@ -45,12 +46,12 @@ md = f"""# PASS — BENCH-LBM-SQUARE-CYL-RE100 独立复核 R2（m30694）：Cd_
 
 | 参数 | 值 | 参数 | 值 |
 |---|---|---|---|
-| 晶格 / 碰撞 | D2Q9 / BGK | Re | {res['Re']:.0f} |
-| 分辨率 D | {res['D']} lu（{res['nx']}×{res['ny']} 网格） | u_in | {res['u_in']} |
-| ν_lb / τ | {res['nu_lb']} / {res['tau']} | Ma | {res['ma']:.4f} |
-| 步数 | {res['steps']}（warmup {res['warmup_frac']:.0%}，分析窗自 step {res['analyze_from']}） | 阻塞比 | {res['blockage']*100:.1f}% |
-| 柱体位置 | x0={ob['x0']}, y0={ob['y0']}, side={ob['side']} | 线程 | {p['threads']} |
-| 激励种子 | St_seed={seed['st_seed']}, 幅值 {seed['ampl_frac']:.0%}·u_in, {seed['periods']:.0f} 周期（{seed['steps']} 步） | 边界 | 入口 Dirichlet / 出口零梯度 / 侧壁半程反弹 |
+| 晶格 / 碰撞 | D2Q9 / BGK | Re | {res["Re"]:.0f} |
+| 分辨率 D | {res["D"]} lu（{res["nx"]}×{res["ny"]} 网格） | u_in | {res["u_in"]} |
+| ν_lb / τ | {res["nu_lb"]} / {res["tau"]} | Ma | {res["ma"]:.4f} |
+| 步数 | {res["steps"]}（warmup {res["warmup_frac"]:.0%}，分析窗自 step {res["analyze_from"]}） | 阻塞比 | {res["blockage"] * 100:.1f}% |
+| 柱体位置 | x0={ob["x0"]}, y0={ob["y0"]}, side={ob["side"]} | 线程 | {p["threads"]} |
+| 激励种子 | St_seed={seed["st_seed"]}, 幅值 {seed["ampl_frac"]:.0%}·u_in, {seed["periods"]:.0f} 周期（{seed["steps"]} 步） | 边界 | 入口 Dirichlet / 出口零梯度 / 侧壁半程反弹 |
 
 ## ② 怎么做的（方法 / 流程 / 关键设置 / 工具链）
 
@@ -67,18 +68,18 @@ md = f"""# PASS — BENCH-LBM-SQUARE-CYL-RE100 独立复核 R2（m30694）：Cd_
 
 | 量 | got（本单重跑） | 独立复算 | 上轮 m30667 报告 | 一致 |
 |---|---|---|---|---|
-| Cd_mean | {res['cd']} | {cdm:.6f} | 1.4649 | ✓ |
-| St（FFT） | {res['st']} | {st:.6f} | 0.1528 | ✓ |
-| St（零交叉） | {res['st_crossing']} | — | 0.152 | ✓ |
-| Cl_amp | {res['cl_amp']} | — | 0.2422 | ✓ |
+| Cd_mean | {res["cd"]} | {cdm:.6f} | 1.4649 | ✓ |
+| St（FFT） | {res["st"]} | {st:.6f} | 0.1528 | ✓ |
+| St（零交叉） | {res["st_crossing"]} | — | 0.152 | ✓ |
+| Cl_amp | {res["cl_amp"]} | — | 0.2422 | ✓ |
 
 确定性管线：本单重跑与上轮报告数字逐位一致（checkpoint/resume 不改变结果）。
-finite=true，elapsed（末段）{res['elapsed_s']}s，resumed_from={res['resumed_from']}。
+finite=true，elapsed（末段）{res["elapsed_s"]}s，resumed_from={res["resumed_from"]}。
 
 ## ④ 结果图
 
-- 图1：Cd(t) 时程 + Norberg 参考线 ±5% 带（分析窗均值 {res['cd']}）。
-- 图2：升力系数频谱（主峰 St={res['st']}）与升力时程。
+- 图1：Cd(t) 时程 + Norberg 参考线 ±5% 带（分析窗均值 {res["cd"]}）。
+- 图2：升力系数频谱（主峰 St={res["st"]}）与升力时程。
 - 图3：终态速度场/涡量场（涡脱清晰可见）。
 - 图4：分辨率收敛（D=4/8/12；D=4 点承自上轮 verdict 笔记引 R1 运行，D=8 为本单独立复现，D=12 取自 m30627 工作树工件 conv_D12/results.json，部分运行 step 6000/12000）。
 
@@ -94,9 +95,9 @@ finite=true，elapsed（末段）{res['elapsed_s']}s，resumed_from={res['resume
 
 | 量 | ref | got | rel_err | 容差 | 判定 | <3%? |
 |---|---|---|---|---|---|---|
-| **Cd_mean（评分量）** | 1.48（Norberg 2003 Table 1, Re=100, blockage 2.5%） | {cdm:.4f} | **{err_cd*100:.3f}%** | 5% | **PASS** | **是（1.021% < 3%）** |
-| St（vs 3D 实验 spec） | 0.135（Norberg 2003 Fig. 4） | {st:.4f} | {err_st3*100:.3f}% | 非评分量 | 如实报告 | 否（2D/3D 口径差） |
-| St（vs 2D 数值参考） | 0.147（VERIFIED_TABLE：Present 0.147 / Sohankar 1998 0.147） | {st:.4f} | {err_st2*100:.3f}% | 非评分量 | 如实报告 | 否（3.93%，2D 参考口径） |
+| **Cd_mean（评分量）** | 1.48（Norberg 2003 Table 1, Re=100, blockage 2.5%） | {cdm:.4f} | **{err_cd * 100:.3f}%** | 5% | **PASS** | **是（1.021% < 3%）** |
+| St（vs 3D 实验 spec） | 0.135（Norberg 2003 Fig. 4） | {st:.4f} | {err_st3 * 100:.3f}% | 非评分量 | 如实报告 | 否（2D/3D 口径差） |
+| St（vs 2D 数值参考） | 0.147（VERIFIED_TABLE：Present 0.147 / Sohankar 1998 0.147） | {st:.4f} | {err_st2 * 100:.3f}% | 非评分量 | 如实报告 | 否（3.93%，2D 参考口径） |
 
 **参考值出处核查（PASS）**：spec Cd=1.48 与两个独立仓内来源逐字一致——
 (a) 仓内 VERIFIED_TABLE 参考文件（verified 目录、square_cylinder_re200 的 reference.json）re=100 的 cd 行：ref 1.48，grade VERIFIED_TABLE（arXiv 2411.03124v4 Table 1, alpha=0：Present 1.48、Sohankar 1998 1.46、Yoon 1.44）；
@@ -116,18 +117,28 @@ for name, cap in [
     ("fig_convergence.png", "分辨率收敛：Cd 1.307(D=4)→1.4649(D=8)→1.495(D=12) 自下方逼近 1.48"),
 ]:
     pth = RUN / "figures" / name
-    figs.append({
-        "name": name,
-        "caption": cap,
-        "png_base64": base64.b64encode(pth.read_bytes()).decode(),
-    })
+    figs.append(
+        {
+            "name": name,
+            "caption": cap,
+            "png_base64": base64.b64encode(pth.read_bytes()).decode(),
+        }
+    )
 
 payload = {
     "title": "PASS — BENCH-LBM-SQUARE-CYL-RE100 独立复核 R2：Cd_mean 1.4649 vs 1.48（1.02% ≤ 5%），参考值双源核验、无造假",
-    "summary": f"独立复核官 R2（m30694）：全量重跑 7000 步复现 Cd_mean={res['cd']}（独立复算 {cdm:.6f}，rel_err {err_cd*100:.3f}% ≤ 5% 且 <3%）；St={res['st']} 对 3D 实验 spec 0.135 偏 13.17%（非评分量，对 2D 参考 0.147 偏 3.93%）；ref 1.48 经仓内两个独立 VERIFIED 来源核验；git diff 审查无改 ref/放宽容差/硬编码 got；回归测试 2 passed。判定 PASS。",
+    "summary": f"独立复核官 R2（m30694）：全量重跑 7000 步复现 Cd_mean={res['cd']}（独立复算 {cdm:.6f}，rel_err {err_cd * 100:.3f}% ≤ 5% 且 <3%）；St={res['st']} 对 3D 实验 spec 0.135 偏 13.17%（非评分量，对 2D 参考 0.147 偏 3.93%）；ref 1.48 经仓内两个独立 VERIFIED 来源核验；git diff 审查无改 ref/放宽容差/硬编码 got；回归测试 2 passed。判定 PASS。",
     "scenario_key": "BENCH-LBM-SQUARE-CYL-RE100",
     "mission_id": 30694,
-    "tags": ["TensorLBM", "benchmark", "independent-review", "square-cylinder", "Re100", "LBM", "PASS"],
+    "tags": [
+        "TensorLBM",
+        "benchmark",
+        "independent-review",
+        "square-cylinder",
+        "Re100",
+        "LBM",
+        "PASS",
+    ],
     "markdown": md,
     "figures": figs,
 }

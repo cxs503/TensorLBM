@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "base_main": "661bacbb77dfa1ee19fafea3768d27268fbfbfd7",
+  "base_main_tree": "635b88a76c470a40973bd981a2d360d902324348",
+  "previous_candidate": "1d3d928826549b5a9bf702b1c4a424f833d47ed8",
+  "source_pr": 3329,
+  "mission_id": 30627,
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "papers",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_retirement_in_preceding_candidate": [
+    "papers"
+  ],
+  "source_tree": "e170a34d1eced758a5cf98e4dcdd2c48d6ef0c20",
+  "registered_case_id": "campaign:LBM-SQUARE-CYL-RE100",
+  "entries": [
+    {
+      "old_path": "benchmarks/LBM-SQUARE-CYL-RE100/_conv_D12.json",
+      "new_path": "benchmarks/LBM-SQUARE-CYL-RE100/_conv_D12.json",
+      "git_mode": "100644",
+      "original_git_blob": "519e959a29e68abee68ba8d7471391b875bf0700",
+      "original_sha256": "b85fc942706219ca6248c8c65a29f1c7cc8c611a658432dc9eb584a0af207f80",
+      "sha256": "b85fc942706219ca6248c8c65a29f1c7cc8c611a658432dc9eb584a0af207f80",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-SQUARE-CYL-RE100/_conv_D8.json",
+      "new_path": "benchmarks/LBM-SQUARE-CYL-RE100/_conv_D8.json",
+      "git_mode": "100644",
+      "original_git_blob": "373029b2ca084b098612b406c0e97fb73bdbf5bd",
+      "original_sha256": "93d17ea242440dc04acbc1b1b47bc009eb9c08357313a1961d0d6c0b557fdeab",
+      "sha256": "93d17ea242440dc04acbc1b1b47bc009eb9c08357313a1961d0d6c0b557fdeab",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-SQUARE-CYL-RE100/case.json",
+      "new_path": "benchmarks/LBM-SQUARE-CYL-RE100/case.json",
+      "git_mode": "100644",
+      "original_git_blob": "9842846140dccaa4e45b5f4bb4ee3e9169d3a485",
+      "original_sha256": "1a425a480d087b16aefa1c4cee9363d795a3dd5166a513e3dacafa14a9d7b547",
+      "sha256": "1a425a480d087b16aefa1c4cee9363d795a3dd5166a513e3dacafa14a9d7b547",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-SQUARE-CYL-RE100/make_figures.py",
+      "new_path": "benchmarks/LBM-SQUARE-CYL-RE100/make_figures.py",
+      "git_mode": "100644",
+      "original_git_blob": "10eda4744060c471e5387c39988c88d5fbadf106",
+      "original_sha256": "a3e55f952538b7b4ff87edb8bf5861b45c7fa5083e3ca144a9dccfee95f9bb94",
+      "sha256": "0953b6e2622657178a6be153f4ffd04b7c153fbe20c604ea07caa221e4830e7d",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/LBM-SQUARE-CYL-RE100/report.json",
+      "new_path": "benchmarks/LBM-SQUARE-CYL-RE100/report.json",
+      "git_mode": "100644",
+      "original_git_blob": "966a72523287cb0518fb89cc56f57560cbc4d00e",
+      "original_sha256": "9ed1a4309ea3a45ba533040bfee92c0ace0b680db2434df1cf81c31b2dfe5c86",
+      "sha256": "9ed1a4309ea3a45ba533040bfee92c0ace0b680db2434df1cf81c31b2dfe5c86",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-SQUARE-CYL-RE100/run.py",
+      "new_path": "benchmarks/LBM-SQUARE-CYL-RE100/run.py",
+      "git_mode": "100644",
+      "original_git_blob": "02cd0bacb8e8f9f1c2ba7c5e78cb00c505c60c52",
+      "original_sha256": "f2da3573d7ef4456650a280bf48c5b7009a2122bfa1db735642c6f6cce80e289",
+      "sha256": "2ee039e887ea9a430056510bae9bde52a856b0b5c8be4306c229cf4c74b13048",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/LBM-SQUARE-CYL-RE100/verdict.json",
+      "new_path": "benchmarks/LBM-SQUARE-CYL-RE100/verdict.json",
+      "git_mode": "100644",
+      "original_git_blob": "1e4181bdf59d9618efe6c2708543d84d30b548d8",
+      "original_sha256": "eeae4acefad5a95f304e6916ec0a4586c3fc81c06b2ae292181ff8442b7ff107",
+      "sha256": "eeae4acefad5a95f304e6916ec0a4586c3fc81c06b2ae292181ff8442b7ff107",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/m30627/build_report.py",
+      "new_path": "docs/m30627/build_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "01fc643d0f421087193042dd334308adf7d4290e",
+      "original_sha256": "1dfabf8c8cd02449528e0a2d0ed90ff066751c0cdb3a6d42ac4b689f520b32a9",
+      "sha256": "1dfabf8c8cd02449528e0a2d0ed90ff066751c0cdb3a6d42ac4b689f520b32a9",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/m30627/figures/fig_cd_series.png",
+      "new_path": "docs/m30627/figures/fig_cd_series.png",
+      "git_mode": "100644",
+      "original_git_blob": "2274e23ee24cd201488c7321390750cbdddd9ef6",
+      "original_sha256": "1feea1594d580a27380c9c947c98c11c37d5e16eab239a41b4a4917c2a6a6035",
+      "sha256": "1feea1594d580a27380c9c947c98c11c37d5e16eab239a41b4a4917c2a6a6035",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/m30627/figures/fig_cl_spectrum.png",
+      "new_path": "docs/m30627/figures/fig_cl_spectrum.png",
+      "git_mode": "100644",
+      "original_git_blob": "9ad8dacba35978abb34bd7b8742f3f09837585fd",
+      "original_sha256": "d3779f9ebf1f20089b3685d11fdc91a6a77e7bc498e396b2c8f4ba06a5461c7c",
+      "sha256": "d3779f9ebf1f20089b3685d11fdc91a6a77e7bc498e396b2c8f4ba06a5461c7c",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/m30627/figures/fig_convergence.png",
+      "new_path": "docs/m30627/figures/fig_convergence.png",
+      "git_mode": "100644",
+      "original_git_blob": "fe6c1f0d3b33ca2f2acfe03781f84e0c9e2cfd96",
+      "original_sha256": "1424397e3d8cad97da729237d8ccea4e4d6a28c8449f83edc875dd687027edf9",
+      "sha256": "1424397e3d8cad97da729237d8ccea4e4d6a28c8449f83edc875dd687027edf9",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/m30627/figures/fig_velocity_field.png",
+      "new_path": "docs/m30627/figures/fig_velocity_field.png",
+      "git_mode": "100644",
+      "original_git_blob": "23761de45872d8301073ae7b432f028baef7a27b",
+      "original_sha256": "e24bd9682be1b98d89c4b96f219c7e550426a5691de59a0a5e02996c87d10153",
+      "sha256": "e24bd9682be1b98d89c4b96f219c7e550426a5691de59a0a5e02996c87d10153",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/m30627/report.md",
+      "new_path": "docs/m30627/report.md",
+      "git_mode": "100644",
+      "original_git_blob": "f9dcc7eeab0d4856eabc6b9cb57a8ab5521d107d",
+      "original_sha256": "a78605855dc9902559e017e173bda875cf446e4ebd224464ccfa3faa5a79693c",
+      "sha256": "a78605855dc9902559e017e173bda875cf446e4ebd224464ccfa3faa5a79693c",
+      "byte_identical": true
+    },
+    {
+      "old_path": "tests/test_square_cyl_re100_pipeline.py",
+      "new_path": "tests/test_square_cyl_re100_pipeline.py",
+      "git_mode": "100644",
+      "original_git_blob": "be49738d5802ec77ed3a716e317a748ea2d44f5a",
+      "original_sha256": "d0b211a4ae672eeab52b362ca384ea8ee252f7f7d44d7ca26bf0827770a40f9a",
+      "sha256": "dca66d5d8cf8fbd485c3ec2299a3f874fd370fc7841d4440b185de06ab6b7496",
+      "byte_identical": false
+    }
+  ],
+  "paths": {
+    "published_report": "docs/m30627/report.md",
+    "launch_from_checkout": "PYTHONPATH=src python benchmarks/LBM-SQUARE-CYL-RE100/run.py --case benchmarks/LBM-SQUARE-CYL-RE100/case.json --out runs/LBM-SQUARE-CYL-RE100",
+    "reference_provenance_gap": "The cited title and locator do not identify a verifiable square-cylinder source. The identified 2003 Norberg publication is about a circular cylinder. The archive retains the quoted numbers and thresholds pending verification against a geometry-matched source.",
+    "publication_checked": "https://doi.org/10.1016/S0889-9746(02)00099-3"
+  },
+  "historical_evidence": {
+    "failed_report": "benchmarks/LBM-SQUARE-CYL-RE100/report.json",
+    "follow_up_drag_pass": "benchmarks/LBM-SQUARE-CYL-RE100/verdict.json",
+    "scored_quantity": "Cd_mean",
+    "missing_raw_inputs": [
+      "runs/LBM-SQUARE-CYL-RE100/results.json",
+      "runs/LBM-SQUARE-CYL-RE100/series.npz",
+      "runs/LBM-SQUARE-CYL-RE100/field.npz"
+    ]
+  },
+  "scientific_acceptance": "not_evaluated"
+}

@@ -8,8 +8,9 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.fspath(Path(__file__).resolve().parents[3])
 J = json.load(open(os.path.join(ROOT, "artifacts", "p171w1_n02",
                                 "lighthill_volume_criteria.json")))
 OUT = os.path.join(ROOT, "docs", "lighthill_volume", "P171W1_N02_MATURATION_REPORT.md")
@@ -36,7 +37,7 @@ w(f"**节点**: p171w1-n02　**任务号**: {J['mission_id']}　**仓库**: Tens
   f"**分支**: `{J['branch']}`　**验证提交**: `{J['git_commit']}`")
 w("")
 w("**模块**: `src/tensorlbm/lighthill_volume.py`　"
-  "**驱动**: `scripts/validate_lighthill_volume_p171w1_n02.py`　"
+  "**驱动**: `development/verification/lighthill_volume_maturation/validate_lighthill_volume_p171w1_n02.py`　"
   "**测试**: `tests/test_lighthill_volume_p171w1_n02.py`（5 用例）+ 继承的 37 用例")
 w("")
 w("**证据 JSON**: `artifacts/p171w1_n02/lighthill_volume_criteria.json`　"
@@ -141,8 +142,8 @@ w("")
 w("### 2.3 工具链与可复现性")
 w("")
 w("Python + NumPy/SciPy(Hankel) + matplotlib。全部数字由 "
-  "`scripts/validate_lighthill_volume_p171w1_n02.py` 一次跑出并写 JSON；本报告由 "
-  "`scripts/gen_lighthill_volume_p171w1_n02_report.py` 从 JSON 注入，零手抄。"
+  "`development/verification/lighthill_volume_maturation/validate_lighthill_volume_p171w1_n02.py` 一次跑出并写 JSON；本报告由 "
+  "`development/verification/lighthill_volume_maturation/gen_lighthill_volume_p171w1_n02_report.py` 从 JSON 注入，零手抄。"
   f"整脚本耗时 {f(J['elapsed_s'],4)} s（单核）。")
 w("")
 w("## 3. 计算结果")
@@ -314,7 +315,7 @@ w("**逐项回答“是否<3%”**：C1 算子 0.0028 % / 0.069 %、C2 主频 0 
 w("")
 w("## 7. 审计链")
 w("")
-w(f"- 验证脚本: `scripts/validate_lighthill_volume_p171w1_n02.py`（本次运行 {f(J['elapsed_s'],4)} s）")
+w(f"- 验证脚本: `development/verification/lighthill_volume_maturation/validate_lighthill_volume_p171w1_n02.py`（本次运行 {f(J['elapsed_s'],4)} s）")
 w("- 证据 JSON: `artifacts/p171w1_n02/lighthill_volume_criteria.json`（所有数字程序化写入）")
 w("- 测试: `tests/test_lighthill_volume_p171w1_n02.py`（5 用例：符号回归、全局符号相位、分量翻转、单极子、C1 锚）")
 w("- 继承测试: `tests/test_lighthill_volume_maturation.py` + `tests/test_lighthill_volume.py`（37 用例全绿）")

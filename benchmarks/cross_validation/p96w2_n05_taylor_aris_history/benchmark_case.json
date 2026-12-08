@@ -1,0 +1,42 @@
+{
+  "scope": "Historical P96W2-N05 passive-scalar shear-dispersion verification. The report and the four original figures are preserved. This campaign is separate from the public Taylor–Aris dispersion and KH extrapolation cases.",
+  "criteria": {
+    "current_scientific_acceptance": "not_evaluated",
+    "historical_reported_outcome": "The report records that its campaign criteria passed, including 1.27% long-time dispersion error on the Pe=10 arm.",
+    "historical_long_time_dispersion_limit_percent": 5,
+    "historical_mass_drift_limit": 5e-06
+  },
+  "source": [
+    "development/verification/p96w2_n05_taylor_aris/gen_taylor_aris_figures.py",
+    "src/tensorlbm/scalar.py",
+    "tests/test_scalar_taylor_aris.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/p96w2_n05_taylor_aris_report.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/assets/taylor-aris/p96w2_n05/figures.json",
+    "docs/architecture/migrations/p96w2-n05-taylor-aris-renderer-2026-12-08.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The unchanged original PNG bundle and report are tracked, but the original machine-readable trial inputs are absent from the inspected Git revisions.",
+    "missing_original_results": [
+      "artifacts/p96w2_n05/c1_D0.0200.json",
+      "artifacts/p96w2_n05/c1_D0.0500.json",
+      "artifacts/p96w2_n05/c1_D0.1000.json",
+      "artifacts/p96w2_n05/c2_calibration.json",
+      "artifacts/p96w2_n05/c3_Pe10.json",
+      "artifacts/p96w2_n05/c4_early_shear.json",
+      "artifacts/p96w2_n05/c2_calibration.csv",
+      "artifacts/p96w2_n05/c2_working_domain.json",
+      "artifacts/p96w2_n05/c5_conservation.json",
+      "artifacts/p96w2_n05/c6_grid_consistency.json",
+      "artifacts/p96w2_n05/c7a_U_zero.json",
+      "artifacts/p96w2_n05/c7b_D_zero.json",
+      "artifacts/p96w2_n05/summary.json"
+    ]
+  }
+}

@@ -136,3 +136,12 @@ def test_probe_dose_channel(tmp_path, monkeypatch):
     assert _read_iface_tau_dose(base_dir=tmp_path) == 0.5
     monkeypatch.setenv("WE_IFACE_DOSE", "-0.25")
     assert _read_iface_tau_dose(base_dir=tmp_path) == -0.25  # env wins over file
+
+
+def test_probe_runs_with_interface_dose_and_disabled_dynamic_contact_angle():
+    from benchmarks.water_entry.single_drop.free_surface_probe import probe
+
+    result = probe(n=8, speed=0.06, limit=2, gap_fraction=0.18, iface_tau_dose=0.5)
+
+    assert result["iface_tau_dose"] == 0.5
+    assert result["history"][-1]["step"] == 2

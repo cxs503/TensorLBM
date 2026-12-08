@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "base_main": "f43e483ffd43ad2f7851cf1f1fbdba2dc8f20835",
+  "base_main_tree": "b90ebcc8c64bd7e28b590d25e7789b628fbdfa54",
+  "previous_candidate": "db4e3668e1d3420e8f3506c09838938a27511fb6",
+  "top_level_directories_on_main": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories_in_this_batch": [],
+  "tracked_scripts_on_main": 381,
+  "tracked_scripts_on_previous_candidate": 377,
+  "tracked_scripts_after": 375,
+  "registered_case_id": "xval:fcm_particle_suspension_history",
+  "entries": [
+    {
+      "old_path": "scripts/fcm_suspension_campaign.py",
+      "new_path": "development/audit/m9387/fcm_suspension_campaign.py",
+      "git_mode": "100644",
+      "original_git_blob": "bed8d3e2c5ff6ae7a93b81fe51fb496d91a74cdd",
+      "original_sha256": "6beb3fdb27092f69da07865d9d00705d1ba72dec663fcf7d7094ffa7749d54b9",
+      "size_bytes": 22565,
+      "candidate_sha256": "6beb3fdb27092f69da07865d9d00705d1ba72dec663fcf7d7094ffa7749d54b9",
+      "byte_identical": true,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/f43e483ffd43ad2f7851cf1f1fbdba2dc8f20835/scripts/fcm_suspension_campaign.py"
+    },
+    {
+      "old_path": "scripts/fcm_plot_report.py",
+      "new_path": "development/audit/m9387/fcm_plot_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "0d05902b40090973e19702a982e635aea182437d",
+      "original_sha256": "92d447b4847c5fa148ef6f797467f433bf34e978f603d0a4a5528d466086ed6a",
+      "size_bytes": 15144,
+      "candidate_sha256": "92d447b4847c5fa148ef6f797467f433bf34e978f603d0a4a5528d466086ed6a",
+      "byte_identical": true,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/f43e483ffd43ad2f7851cf1f1fbdba2dc8f20835/scripts/fcm_plot_report.py"
+    },
+    {
+      "old_path": "development/audit/m9387/fcm_report_payload.py",
+      "new_path": "development/audit/m9387/fcm_report_payload.py",
+      "git_mode": "100644",
+      "original_git_blob": "93a8065f347a3e089282721dc1b2e369cbacaf7e",
+      "original_sha256": "27c50dc353bb42bbb6948c60ca47fc0db2d41e09911679b2c6d337dd3f03977e",
+      "size_bytes": 17951,
+      "candidate_sha256": "27c50dc353bb42bbb6948c60ca47fc0db2d41e09911679b2c6d337dd3f03977e",
+      "byte_identical": true,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/f43e483ffd43ad2f7851cf1f1fbdba2dc8f20835/development/audit/m9387/fcm_report_payload.py"
+    },
+    {
+      "old_path": "docs/FCM_PARTICLE_SUSPENSION.md",
+      "new_path": "docs/FCM_PARTICLE_SUSPENSION.md",
+      "git_mode": "100644",
+      "original_git_blob": "25537e2025463428450ea8a463d795af642de8b2",
+      "original_sha256": "a4a9079bd5833c6ade31434c9837a918a9fca7674fc7c5872e287b6c2caff07c",
+      "size_bytes": 10640,
+      "candidate_sha256": "737a9d4321b709e3c1ee155f71b1d9e57fe160630995c5af7cebb2e043c3ffbe",
+      "byte_identical": false,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/f43e483ffd43ad2f7851cf1f1fbdba2dc8f20835/docs/FCM_PARTICLE_SUSPENSION.md"
+    }
+  ],
+  "dependencies": {
+    "runtime_source": [
+      "src/tensorlbm/fcm.py",
+      "src/tensorlbm/particle_suspension.py"
+    ],
+    "runtime": [
+      "PyTorch",
+      "NumPy",
+      "Matplotlib"
+    ],
+    "historical_pipeline": "Campaign runner → per-lane JSON → plotter and summary.json → report payload builder."
+  },
+  "compatibility": {
+    "root_relative_invocations": [
+      "python development/audit/m9387/fcm_suspension_campaign.py --help",
+      "python development/audit/m9387/fcm_plot_report.py --help",
+      "python development/audit/m9387/fcm_report_payload.py --help"
+    ],
+    "preserved_output_directory": "artifacts/fcm_suspension/",
+    "stable_report_path": "docs/FCM_PARTICLE_SUSPENSION.md",
+    "old_launch_paths": "The immutable original links above preserve the two previous paths. The published report links to the relocated commands.",
+    "historical_report_builder": "The builder remains frozen under its prior archival path. Its citations reflect the historic checkout and it can overwrite the published report when run with historical inputs."
+  },
+  "verified_cli_help": {
+    "fcm_suspension_campaign.py": {
+      "identical_before_and_after": true,
+      "stdout_sha256": "2c7552539151cecad0e8e32397f7322000195d4a4c4e367277a9bbe1cb716484"
+    },
+    "fcm_plot_report.py": {
+      "identical_before_and_after": true,
+      "stdout_sha256": "3209136994304b728f6ea2ec585ca5dd06c3cfdcac0a9bb44288d7fc085cfe68"
+    },
+    "fcm_report_payload.py": {
+      "stdout_sha256": "744612f852e78f16071873f63a4506bc62d7e9ab9a21d99ac7e869ffbef42442"
+    }
+  },
+  "original_artifact_revisions_checked": [
+    "f43e483ffd43ad2f7851cf1f1fbdba2dc8f20835",
+    "db4e3668e1d3420e8f3506c09838938a27511fb6",
+    "551bc1e64d7876afe998196c8f074f44304cad6b"
+  ],
+  "missing_original_outputs": [
+    "artifacts/fcm_suspension/drag_L32_d8_nu0.1_s1.5.json",
+    "artifacts/fcm_suspension/settling_L32_d8_nu0.1.json",
+    "artifacts/fcm_suspension/lubrication_d16_nu0.1.json",
+    "artifacts/fcm_suspension/tg_L32_d8_nu0.1.json",
+    "artifacts/fcm_suspension/summary.json",
+    "artifacts/fcm_suspension/drag_transient_convergence.log",
+    "artifacts/fcm_suspension/fig_drag_cd.png",
+    "artifacts/fcm_suspension/fig_settling.png",
+    "artifacts/fcm_suspension/fig_lubrication.png",
+    "artifacts/fcm_suspension/fig_tg_viscosity.png"
+  ],
+  "current_scientific_acceptance": "not_evaluated",
+  "local_solver_regression": {
+    "command": "python -m pytest -q tests/test_fcm.py",
+    "environment": "Python 3.12, PyTorch 2.15.0+cpu, OMP_NUM_THREADS=2, MKL_NUM_THREADS=2",
+    "passed": 13,
+    "failed": 1,
+    "failing_test": "tests/test_fcm.py::test_single_sphere_drag_near_stokes",
+    "identical_failure_on_base_main_and_candidate": {
+      "measured_average_particle_force": 0.1381839469373226,
+      "final_external_drive_force": 0.046512670814991,
+      "asserted_upper_ratio": 1.6
+    },
+    "scope": "Existing small-grid CPU regression test. The historical multi-lane campaign was not rerun.",
+    "paired_window_diagnostic": {
+      "scope": "The original integration loop with added measurement of the applied drive in the same last 500 steps as the particle force. The accumulated state and solver are unchanged.",
+      "mean_external_drive_force": 0.042676945321261886,
+      "average_particle_force_to_mean_external_drive_ratio": 3.237906225412966,
+      "mean_velocity_window_start": 0.013713321648538113,
+      "mean_velocity_window_end": 0.010269461199641228
+    }
+  }
+}

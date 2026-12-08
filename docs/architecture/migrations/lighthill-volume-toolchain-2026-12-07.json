@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "base_main": "09ec4deb0a16453b6e4390d2a28dda9f2995d3c5",
+  "base_main_tree": "acce74f4a004e56c88a8d61d522f6a3e3a81d3d0",
+  "previous_candidate": "d3a4ad3158a60d8c8ba2cdfb918a60090e375d58",
+  "source_tree": "e170a34d1eced758a5cf98e4dcdd2c48d6ef0c20",
+  "top_level_directories_on_main": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "papers",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories_in_this_batch": [],
+  "tracked_scripts_on_main": 395,
+  "tracked_scripts_after": 377,
+  "registered_case_id": "xval:lighthill_volume_maturation_history",
+  "entries": [
+    {
+      "old_path": "scripts/gen_lighthill_volume_maturation_report.py",
+      "new_path": "development/verification/lighthill_volume_maturation/gen_lighthill_volume_maturation_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "8ded65b5474916c09f03d99650bfe8e5c0c01223",
+      "original_sha256": "c0d722fe61faecc6f5e53bb2738d18b06f5baf26a7d3db6474f8e92fce171694",
+      "sha256": "e330326c7b3b128681e4de1c6b6f0436c70345f31640f7733bd50c99471d42ee",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/09ec4deb0a16453b6e4390d2a28dda9f2995d3c5/scripts/gen_lighthill_volume_maturation_report.py"
+    },
+    {
+      "old_path": "scripts/gen_lighthill_volume_p171w1_n02_report.py",
+      "new_path": "development/verification/lighthill_volume_maturation/gen_lighthill_volume_p171w1_n02_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "264b04cd441802e7738a72af0d5bde8517660833",
+      "original_sha256": "0400a35dd6934250cd677c031bcbca7a4cfe2ba46eea5b0ea6f072127a7fee20",
+      "sha256": "6bca8fa9a7d04054efffd8e0d96abffb13bdda5b80dff17665f8e53bf3e389ca",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/09ec4deb0a16453b6e4390d2a28dda9f2995d3c5/scripts/gen_lighthill_volume_p171w1_n02_report.py"
+    },
+    {
+      "old_path": "scripts/validate_lighthill_volume_maturation.py",
+      "new_path": "development/verification/lighthill_volume_maturation/validate_lighthill_volume_maturation.py",
+      "git_mode": "100644",
+      "original_git_blob": "c4e90349b4ac13b84476e6101d5fe09e81239f08",
+      "original_sha256": "810bd783c03fa084712604da4e45f452ee41ced94aa003a9095425618ef28898",
+      "sha256": "f4f14675ca1b8f1c44a1a04e2ac7e5ffbdad8f8656f39c6054cf611aaa1ba555",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/09ec4deb0a16453b6e4390d2a28dda9f2995d3c5/scripts/validate_lighthill_volume_maturation.py"
+    },
+    {
+      "old_path": "scripts/validate_lighthill_volume_p171w1_n02.py",
+      "new_path": "development/verification/lighthill_volume_maturation/validate_lighthill_volume_p171w1_n02.py",
+      "git_mode": "100644",
+      "original_git_blob": "5f0a1da4c5ff91c0393d41c585dc1e26dd79505a",
+      "original_sha256": "cd7af5cc239d9e34aa0db130039ca70853495b8f02be51db98e326933ab779a0",
+      "sha256": "9229185eaa965cbfbdc9a525f787546f580670e94ec69e718a523dd914fa35c6",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/09ec4deb0a16453b6e4390d2a28dda9f2995d3c5/scripts/validate_lighthill_volume_p171w1_n02.py"
+    },
+    {
+      "old_path": "docs/lighthill_volume/MATURATION_REPORT.md",
+      "new_path": "docs/lighthill_volume/MATURATION_REPORT.md",
+      "git_mode": "100644",
+      "original_git_blob": "5551ad4e3e0fcf1c0eb37d2514076eca2e63440e",
+      "original_sha256": "5b490f91a1b3d403144e31f7890067af5f5944953207ea220d810906ae3dca63",
+      "sha256": "6e6055d23027c760fcf2f756760f6a21146109c8a222e081d1311089b309f92d",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/09ec4deb0a16453b6e4390d2a28dda9f2995d3c5/docs/lighthill_volume/MATURATION_REPORT.md"
+    },
+    {
+      "old_path": "docs/lighthill_volume/P171W1_N02_MATURATION_REPORT.md",
+      "new_path": "docs/lighthill_volume/P171W1_N02_MATURATION_REPORT.md",
+      "git_mode": "100644",
+      "original_git_blob": "58e6033176b04424c7a3f2bcabdee2f585743755",
+      "original_sha256": "b852b9684c34996790d1c306a42488876b7ef22cd7b0aced37bd4eef9734b394",
+      "sha256": "392f0917501d8f52afe75fa405969c55c71aa32480d8a78996efd7264edf6a33",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/09ec4deb0a16453b6e4390d2a28dda9f2995d3c5/docs/lighthill_volume/P171W1_N02_MATURATION_REPORT.md"
+    }
+  ],
+  "stable_report_paths": [
+    "docs/lighthill_volume/MATURATION_REPORT.md",
+    "docs/lighthill_volume/P171W1_N02_MATURATION_REPORT.md"
+  ],
+  "dependencies": {
+    "shared_driver": "development/verification/lighthill_volume_maturation/validate_lighthill_volume_maturation.py",
+    "runtime_source": "src/tensorlbm/lighthill_volume.py",
+    "runtime": [
+      "NumPy",
+      "SciPy",
+      "Matplotlib"
+    ]
+  },
+  "compatibility": {
+    "invocations_from_repository_root": [
+      "python development/verification/lighthill_volume_maturation/gen_lighthill_volume_maturation_report.py",
+      "python development/verification/lighthill_volume_maturation/gen_lighthill_volume_p171w1_n02_report.py",
+      "python development/verification/lighthill_volume_maturation/validate_lighthill_volume_maturation.py",
+      "python development/verification/lighthill_volume_maturation/validate_lighthill_volume_p171w1_n02.py"
+    ],
+    "preserved_output_directories": [
+      "artifacts/m9740/",
+      "artifacts/p171w1_n02/"
+    ],
+    "the_four_old_launch_paths": "Use the immutable original revision links or the relocated commands above. The published reports stay at their original paths."
+  },
+  "original_source_revisions_checked": [
+    "d1c6ff2e94332f78e193bcfcc836962122cc19bb",
+    "5f3e30f546c4b7ad70bf3ad6f997d74a8d4d9e10"
+  ],
+  "missing_original_results": [
+    "artifacts/m9740/lighthill_volume_maturation_results.json",
+    "artifacts/p171w1_n02/lighthill_volume_criteria.json"
+  ],
+  "scientific_acceptance": "not_evaluated",
+  "original_submission_branch_heads_checked": {
+    "agent/m9740": "2cd5d9b3a3c3f3dc3f76c891512d9672a66c43ea",
+    "agent/m12484": "998936ad8133125b2a7a7a7d6d1a84983472b495"
+  },
+  "local_compatibility_checks": {
+    "driver_imports_from_outside_repository": 2,
+    "report_input_paths_checked": 2,
+    "checksum_and_mode_pairs": 6,
+    "focused_cpu_regression_tests_passed": 19,
+    "focused_cpu_command": "python -m pytest -q tests/test_lighthill_volume.py tests/test_lighthill_volume_p171w1_n02.py",
+    "full_campaigns": "not_run",
+    "report_rebuilds": "blocked_on_original_machine_written_json"
+  }
+}

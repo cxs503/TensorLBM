@@ -77,9 +77,7 @@ def test_build_domain_transverse_centred():
     assert abs(cz - nz / 2.0) < 1e-9, f"z-centre {cz} != domain centre {nz / 2}"
     # x-centre at up*D from inlet, down*D from outlet
     cx = up * D
-    assert abs((nx - cx) - down * D) < 1e-9, (
-        f"downstream room {nx - cx} != down*D = {down * D}"
-    )
+    assert abs((nx - cx) - down * D) < 1e-9, f"downstream room {nx - cx} != down*D = {down * D}"
 
 
 def test_solid_mask_covers_bfl_wall():
@@ -93,18 +91,14 @@ def test_solid_mask_covers_bfl_wall():
         "run.py solid mask is not the repo BFL convention (r2 < R**2)"
     )
     # The pre-fix wet-node expression must be absent
-    assert "(R_lb - 0.5)" not in src, (
-        "run.py still uses the wet-node mask (R-0.5) — pre-fix defect"
-    )
+    assert "(R_lb - 0.5)" not in src, "run.py still uses the wet-node mask (R-0.5) — pre-fix defect"
     # Mathematical sanity: the (R-0.5, R] shell is non-empty; the fixed mask
     # covers it, the wet-node mask does not.
     D, lat, up, down = 24, 3.0, 3.0, 5.0
     nz, ny, nx = run_mod.build_domain(D, lat, up, down)
     R = 0.5 * D
     cx, cy, cz = up * D, lat * D, lat * D
-    zz, yy, xx = torch.meshgrid(
-        torch.arange(nz), torch.arange(ny), torch.arange(nx), indexing="ij"
-    )
+    zz, yy, xx = torch.meshgrid(torch.arange(nz), torch.arange(ny), torch.arange(nx), indexing="ij")
     r2 = (xx - cx) ** 2 + (yy - cy) ** 2 + (zz - cz) ** 2
     shell = (r2 > (R - 0.5) ** 2) & (r2 < R**2)
     assert int(shell.sum()) > 0, "sanity: the (R-0.5, R] shell must be non-empty"

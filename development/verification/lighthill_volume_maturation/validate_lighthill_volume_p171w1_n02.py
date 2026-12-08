@@ -14,7 +14,7 @@ All numbers are written programmatically to
 ``artifacts/p171w1_n02/lighthill_volume_criteria.json``; nothing is hand
 copied into the report.
 
-Run:  python scripts/validate_lighthill_volume_p171w1_n02.py
+Run:  python development/verification/lighthill_volume_maturation/validate_lighthill_volume_p171w1_n02.py
 """
 
 from __future__ import annotations
@@ -27,12 +27,13 @@ import shutil
 import subprocess
 import sys
 import time
+from pathlib import Path
 from typing import Dict
 
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+ROOT = os.fspath(Path(__file__).resolve().parents[3])
 sys.path.insert(0, os.path.join(ROOT, "src"))
 sys.path.insert(0, HERE)
 

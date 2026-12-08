@@ -1,5 +1,5 @@
 # Lighthill 体积四极子声学 —— 成熟化验证报告
-**节点**: P170W2B-N03 — TensorLBM FWH chain: Lighthill volume quadrupole maturation  **仓库**: TensorLBM（继承 P19-N06 FWH 面源链 + P171W1-N04 体积项初版）  **模块**: `src/tensorlbm/lighthill_volume.py`  **新增测试**: `tests/test_lighthill_volume_maturation.py`（23 用例）  **驱动脚本**: `scripts/validate_lighthill_volume_maturation.py`  **证据 JSON**: `artifacts/m9740/lighthill_volume_maturation_results.json`  **commit**: `d1c6ff2e94332f78e193bcfcc836962122cc19bb`　**分支**: `agent/m9740`  **环境**: Python 3.11.6, NumPy 2.4.6, Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38
+**节点**: P170W2B-N03 — TensorLBM FWH chain: Lighthill volume quadrupole maturation  **仓库**: TensorLBM（继承 P19-N06 FWH 面源链 + P171W1-N04 体积项初版）  **模块**: `src/tensorlbm/lighthill_volume.py`  **新增测试**: `tests/test_lighthill_volume_maturation.py`（23 用例）  **驱动脚本**: `development/verification/lighthill_volume_maturation/validate_lighthill_volume_maturation.py`  **证据 JSON**: `artifacts/m9740/lighthill_volume_maturation_results.json`  **commit**: `d1c6ff2e94332f78e193bcfcc836962122cc19bb`　**分支**: `agent/m9740`  **环境**: Python 3.11.6, NumPy 2.4.6, Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38
 ---
 ## 1. 案例介绍
 ### 1.1 物理背景
@@ -37,7 +37,7 @@ $$p'_Q(\mathbf{x},t)=\frac{1}{4\pi}\Big[\frac{1}{c_0^2}\frac{\partial^2}{\partia
 - 三维精确核：$\partial_i\partial_jG=\big[-k^2-3ik/r+3/r^2\big]G\hat r_i\hat r_j+\big[ik/r-1/r^2\big]G\delta_{ij}$ ⇒ 迟滞时间三项式（本节点实现的正是这三项）。
 - 旋转四极子的远场为 $\hat p(\theta)\propto e^{i m\theta}$（$m=\pm2$）：**幅值 $|\hat p|$ 与角度无关**，而相位绕数为 2；四叶 $|\cos2\theta|$ 是**相位锁定瞬时图案**，以 $\Omega=\omega/2$ 旋转。
 ### 2.3 工具链与可复现性
-Python + NumPy/SciPy(Hankel) + matplotlib；全部数值由 `scripts/validate_lighthill_volume_maturation.py` 一次跑出并写 JSON，本报告的表格由 `scripts/gen_lighthill_volume_maturation_report.py` 从 JSON 注入。整脚本耗时 97.0 s（单核）。测试：`pytest tests/test_lighthill_volume_maturation.py`（23 用例，≈53 s）。
+Python + NumPy/SciPy(Hankel) + matplotlib；全部数值由 `development/verification/lighthill_volume_maturation/validate_lighthill_volume_maturation.py` 一次跑出并写 JSON，本报告的表格由 `development/verification/lighthill_volume_maturation/gen_lighthill_volume_maturation_report.py` 从 JSON 注入。整脚本耗时 97.0 s（单核）。测试：`pytest tests/test_lighthill_volume_maturation.py`（23 用例，≈53 s）。
 ## 3. 计算结果
 ### 3.1 判据 A — 算子级锚：体积积分 vs 非紧致远场闭式解
 | $\sigma/\lambda$ | $k\sigma$ | $kr$ | 瓣内最大相对误差 | $L_2$ 相对误差 | 源点数 |

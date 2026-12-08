@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "base_main": "04fde4d99f920bd300fa707a30d8f43e1c11ef04",
+  "base_main_tree": "cdc0a6b1f5c8a131f6b71980bd475c9df2a0f852",
+  "pr_head": "8999b2c1b15394d369de2cff7df9948014e9d040",
+  "previous_candidate": "087a20fe30fcdefed64d54673fc5f3a67a57e070",
+  "top_level_directories_on_main": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_on_main": 381,
+  "tracked_scripts_after": 373,
+  "registered_case": "xval:rarefied_slip_ladder_history",
+  "entries": [
+    {
+      "old_path": "scripts/rarefied_ladder_figures.py",
+      "new_path": "development/verification/p218_n06_rarefied_slip/rarefied_ladder_figures.py",
+      "git_mode": "100644",
+      "original_git_blob": "13cf8f124e68cc99610be332fde790b099a07ead",
+      "original_size_bytes": 7686,
+      "original_sha256": "afa11a7e789b0013cc68e6ab35ada1ac069baf434e7dd3a5a109e5efa2cd96ea",
+      "candidate_sha256": "55561689a550a80dcce99cdac80c2c17cf66ac5f5fb09cebd8eb4aab5aa9ab50",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04fde4d99f920bd300fa707a30d8f43e1c11ef04/scripts/rarefied_ladder_figures.py"
+    },
+    {
+      "old_path": "scripts/rarefied_ladder_report.py",
+      "new_path": "development/verification/p218_n06_rarefied_slip/rarefied_ladder_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "5a8d006e3ab3709a73afb2bc70f65267ed7193c1",
+      "original_size_bytes": 19581,
+      "original_sha256": "43c48e61feed55e5076857906207732b4b6c53c5a29fcf2709e8a4964452ac8c",
+      "candidate_sha256": "55c298aaabf44be25812b91b08cf8b2fb3276190ae5c90f6ffb7e58165851ffe",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04fde4d99f920bd300fa707a30d8f43e1c11ef04/scripts/rarefied_ladder_report.py"
+    },
+    {
+      "old_path": "docs/P218-N06_rarefied_slip_ladder.md",
+      "new_path": "docs/P218-N06_rarefied_slip_ladder.md",
+      "git_mode": "100644",
+      "original_git_blob": "243582c18ab179fe7921bbef37bac2ad4ddda6c1",
+      "original_size_bytes": 13980,
+      "original_sha256": "4e360cad2bb227eb64068fe0132083f7aab6646cc7d8aa71a51c07736ca5a784",
+      "candidate_sha256": "b286409a82ef502ee060631d34a8ff3ca1535ab57e93c0e1939455a6ba083853",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04fde4d99f920bd300fa707a30d8f43e1c11ef04/docs/P218-N06_rarefied_slip_ladder.md"
+    },
+    {
+      "old_path": "docs/architecture/target_repository_layout.md",
+      "new_path": "docs/architecture/target_repository_layout.md",
+      "git_mode": "100644",
+      "original_git_blob": "0d07384f936c99391fcde3f035ab1e785b012c69",
+      "original_size_bytes": 52131,
+      "original_sha256": "4a1481dddf560839e8c952392294fd9628f502ceeba24a71b7e5632eba8c9a36",
+      "candidate_sha256": "2c04a1c1f484e9d97da089e9ef0e3eb654fafa2851a00f03e354f80c36677368",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04fde4d99f920bd300fa707a30d8f43e1c11ef04/docs/architecture/target_repository_layout.md"
+    }
+  ],
+  "dependencies": {
+    "canonical_source": [
+      "src/tensorlbm/rarefied/knudsen.py",
+      "src/tensorlbm/rarefied/bgk_slab.py",
+      "src/tensorlbm/rarefied/dsmc_slab.py",
+      "src/tensorlbm/rarefied/ladder.py"
+    ],
+    "figures": [
+      "Matplotlib",
+      "NumPy",
+      "tensorlbm.rarefied"
+    ],
+    "report": [
+      "Python standard library"
+    ]
+  },
+  "compatibility": {
+    "entrypoints_from_checkout": [
+      "python development/verification/p218_n06_rarefied_slip/rarefied_ladder_figures.py --outdir runs/P218-N06_ladder",
+      "python development/verification/p218_n06_rarefied_slip/rarefied_ladder_report.py --outdir runs/P218-N06_ladder"
+    ],
+    "canonical_case_runner": "PYTHONPATH=src python -m tensorlbm.rarefied.ladder",
+    "published_report": "docs/P218-N06_rarefied_slip_ladder.md",
+    "generated_output_location": "runs/P218-N06_ladder/figures/",
+    "original_launch_commands": "The previous paths remain retrievable through the commit-pinned links above.",
+    "changes": "Rebase the figure module's import search to src and update documentation paths. Report and plot defaults, source modules and numerical behavior are preserved."
+  },
+  "local_cli_help": {
+    "method": "Executed both original and relocated help commands with the real dependencies, then compared output byte for byte.",
+    "sha256": {
+      "rarefied_ladder_figures.py": "4603457000f9ec048ef5b283e9f037ee0691eef5da00ced5ce326d873284c55e",
+      "rarefied_ladder_report.py": "46a09f26ef8500b70011a7e7ddf68d4963ec426dee38f0c57756ae1e03cbc61a"
+    }
+  },
+  "original_artifact_revisions_checked": [
+    "04fde4d99f920bd300fa707a30d8f43e1c11ef04",
+    "551bc1e64d7876afe998196c8f074f44304cad6b",
+    "8999b2c1b15394d369de2cff7df9948014e9d040"
+  ],
+  "missing_original_outputs": [
+    "artifacts/P218-N06/ladder.json",
+    "artifacts/P218-N06/figures/fig1_couette_profiles.png",
+    "artifacts/P218-N06/figures/fig2_slip_length.png",
+    "artifacts/P218-N06/figures/fig3_flow_rate.png",
+    "artifacts/P218-N06/figures/fig4_knudsen_layer.png",
+    "artifacts/P218-N06/figures/fig5_fm_degeneration.png",
+    "runs/P218-N06_ladder/ladder.json",
+    "runs/P218-N06_ladder/figures/fig1_couette_profiles.png",
+    "runs/P218-N06_ladder/figures/fig2_slip_length.png",
+    "runs/P218-N06_ladder/figures/fig3_flow_rate.png",
+    "runs/P218-N06_ladder/figures/fig4_knudsen_layer.png",
+    "runs/P218-N06_ladder/figures/fig5_fm_degeneration.png"
+  ],
+  "scientific_acceptance": "not_evaluated"
+}

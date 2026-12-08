@@ -6,6 +6,29 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m30694 square-cylinder review ledger](migrations/m30694-square-cylinder-review-intake-2026-12-08.json)
+records the concurrent review, independently checks the reference attribution, and identifies the missing original run files.
+
+The [GCI convention audit ledger](migrations/gci-convention-audit-placement-2026-12-08.json)
+archives the audit tool, preserves the report and figure URLs, and verifies its outputs before and after relocation.
+
+The [P96W2-N05 Taylor–Aris ledger](migrations/p96w2-n05-taylor-aris-renderer-2026-12-08.json)
+places the historical renderer under development, preserves the report and figure locations,
+and identifies the missing raw inputs.
+
+The [P218-N06 rarefied slip-flow ledger](migrations/p218-n06-rarefied-slip-toolchain-2026-12-08.json)
+archives both report tools, preserves the published report URL and records the original evidence gaps.
+
+The [sphere Re=1000 evidence ledger](migrations/m30608-concurrent-sphere-intake-2026-12-08.json) preserves the concurrent campaign, links its R3 failure and the two regenerated plots, and records the missing R4 run.
+
+The [FCM particle suspension ledger](migrations/fcm-particle-suspension-toolchain-2026-12-07.json)
+places both campaign tools beside the historical report builder,
+keeps the report URL stable and records the failed gates and missing original outputs.
+
+The [Lighthill volume verification ledger](migrations/lighthill-volume-toolchain-2026-12-07.json)
+places the four campaign tools in development, preserves both published
+report paths and records the missing original output bundles.
+
 The [m30580 papers retirement ledger](migrations/m30580-papers-root-retirement-2026-12-07.json)
 maps the complete Shan–Chen surface-tension campaign reintroduced by #3324
 to its benchmark owner. The original report has a commit-pinned URL, and the

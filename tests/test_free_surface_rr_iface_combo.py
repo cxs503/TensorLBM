@@ -14,6 +14,7 @@ runs (runs/cmb8_*).
 
 from __future__ import annotations
 
+import pytest
 import torch
 
 from tensorlbm.free_surface_lbm import (
@@ -71,6 +72,20 @@ def test_probe_cs_channel_cli_wins_over_env() -> None:
         assert P._cs_from_cli(None) == 0.0  # empty env = off
     finally:
         os.environ.pop("TL_FS_CS", None)
+
+
+def test_single_drop_probe_applies_the_selected_smagorinsky_coefficient() -> None:
+    from benchmarks.water_entry.single_drop.free_surface_probe import probe
+
+    settings = {"n": 8, "speed": 0.06, "limit": 2, "gap_fraction": 0.18}
+    control = probe(**settings, C_s=0.0, iface_tau_dose=0.0)
+    sgs = probe(**settings, C_s=0.1, iface_tau_dose=0.0)
+
+    assert sgs["C_s"] == 0.1
+    assert sgs["history"][-1]["step"] == control["history"][-1]["step"] == 2
+    assert sgs["history"] != control["history"]
+    with pytest.raises(ValueError, match="Smagorinsky and interface relaxation dose"):
+        probe(**settings, C_s=0.1, iface_tau_dose=0.5)
 
 
 def test_rr_iface_cs0_zero_behavior() -> None:

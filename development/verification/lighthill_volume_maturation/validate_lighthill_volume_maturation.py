@@ -17,7 +17,7 @@ E. Compact limit    : exact finite-size vs point-quadrupole closed form and
                       closed-form acoustic power vs numerical intensity
                       integral (task (e)).
 
-Run:  python scripts/validate_lighthill_volume_maturation.py
+Run:  python development/verification/lighthill_volume_maturation/validate_lighthill_volume_maturation.py
 """
 
 from __future__ import annotations
@@ -29,11 +29,13 @@ import platform
 import subprocess
 import sys
 import time
+from pathlib import Path
 from typing import Dict, List
 
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
+ROOT = os.fspath(Path(__file__).resolve().parents[3])
+sys.path.insert(0, os.path.join(ROOT, "src"))
 
 from tensorlbm.lighthill_volume import (  # noqa: E402
     analytical_gaussian_quadrupole_farfield,
@@ -54,7 +56,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 C0 = 1.0 / math.sqrt(3.0)
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 ART = os.path.join(ROOT, "artifacts", "m9740")
 os.makedirs(ART, exist_ok=True)
 FIG: List[Dict[str, str]] = []

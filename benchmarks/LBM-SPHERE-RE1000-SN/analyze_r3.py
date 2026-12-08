@@ -5,6 +5,7 @@ Loads the fresh D=24/3k run output, computes the judgment observable
 Schiller-Naumann reference (recomputed in-environment), and emits a machine
 summary.  Zero hand-transcription: every number is read from the run JSON.
 """
+
 from __future__ import annotations
 
 import json
@@ -21,8 +22,8 @@ def sn(re: float) -> float:
 
 
 def main() -> None:
-    run_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
-        HERE, "evidence", "r3_D24_3k.json"
+    run_path = (
+        sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "evidence", "r3_D24_3k.json")
     )
     with open(run_path) as fh:
         d = json.load(fh)
@@ -36,7 +37,7 @@ def main() -> None:
     n_win = max(1, len(hist) // 5)
     win = hist[-n_win:]
     cd_mean = sum(h["cd"] for h in win) / len(win)
-    prev = hist[-2 * n_win:-n_win]
+    prev = hist[-2 * n_win : -n_win]
     cd_prev = sum(h["cd"] for h in prev) / len(prev) if len(prev) else float("nan")
     drift_pct = (cd_mean - cd_prev) / cd_prev * 100.0 if cd_prev else float("nan")
     cd_std = math.sqrt(sum((h["cd"] - cd_mean) ** 2 for h in win) / len(win))

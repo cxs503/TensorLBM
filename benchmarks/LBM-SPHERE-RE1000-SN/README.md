@@ -2,6 +2,12 @@
 
 **Benchmark 专项·验证 R1** · anchor `BENCH-LBM-SPHERE-RE1000-SN` · mission 29893 · **verdict: FAIL**
 
+## R3 recorded run and R4 draft
+
+The [R3 report](report_r3_draft.md) and [tracked run](evidence/r3_D24_3k.json) record a drag coefficient of 0.52288 (+19.30% against the 8% gate). The [time history](figures/cd_vs_step_r3.png) and [partial pilot plot](figures/convergence_r3.png) were regenerated from the saved run files. The pilot plot has two coincident D24/3000 measurements. The original D24/1000 and D32/1000 files are absent, so it cannot establish convergence.
+
+The [R4 draft](report_r4_draft.md) covers the later case-runner changes. The R4 raw run and figures are unavailable. The R3 failure belongs to the earlier run and does not evaluate the R4 runner. See the [intake ledger](../../docs/architecture/migrations/m30608-concurrent-sphere-intake-2026-12-08.json) for the original paths, checksums and limits.
+
 ## 1. Physics & reference
 
 Uniform flow past a **smooth sphere** at **Re = U·D/ν = 1000** (edge of the

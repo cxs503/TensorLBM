@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "campaign": "P19-N04",
+  "base_commit": "fca983ddbf26b35b071b524bb21c154098022f8f",
+  "source_tree": "e170a34d1eced758a5cf98e4dcdd2c48d6ef0c20",
+  "case_path": "benchmarks/verified/compressible_shock_family",
+  "archived_inputs": [
+    {
+      "path": "benchmarks/verified/compressible_shock_family/out/normal_shock.json",
+      "sha256": "d239a2ecead08ad1b2b50e1778261c7b953cfb6e3e4001e91aa3678d2390c41a",
+      "bytes": 28571,
+      "git_blob": "999f084f782c726b9661c863daf8ff30081203bc"
+    },
+    {
+      "path": "benchmarks/verified/compressible_shock_family/out/fields/dmr_240x60.npz",
+      "sha256": "520aedd9901b26615e540922a106c00443e48ed31c0d917e60868598b02c7f8b",
+      "bytes": 110362,
+      "git_blob": "6dd9d98291a8042c1c768cfcd3aa19dfe1410218"
+    },
+    {
+      "path": "benchmarks/verified/compressible_shock_family/out/fields/dmr_360x90.npz",
+      "sha256": "5ed602d3fe0bfc9e89759e5e960b7b82e303d4664a096355a9e1aa80eed0315d",
+      "bytes": 227467,
+      "git_blob": "8dd5d7a236b406f8d6748d87e47d33a417b3246c"
+    },
+    {
+      "path": "benchmarks/verified/compressible_shock_family/out/fields/dmr_480x120.npz",
+      "sha256": "9af3ee2d8f05ca3ddf55bfed0d2671795b170b22d2b58b1732dee161e18dbc34",
+      "bytes": 382199,
+      "git_blob": "833fb68a43ee52d91daa3b2246815a8f184b4757"
+    },
+    {
+      "path": "benchmarks/verified/compressible_shock_family/out/fields/ffs_150x50.npz",
+      "sha256": "db0c33f7f8301cd34379f383fd3b5b93f8c3987aee1775b369c1e7315e7250cc",
+      "bytes": 99028,
+      "git_blob": "b63afd3895e26f0cf8b6cee64b9c2325dc503a9e"
+    },
+    {
+      "path": "benchmarks/verified/compressible_shock_family/out/fields/ffs_225x75.npz",
+      "sha256": "ae3fb0dd518849cd60630200cb4b0cf9a1933eee442f47d1d395249e9c1d5152",
+      "bytes": 215214,
+      "git_blob": "cf1c348250292b43aad46d92175fcf2bb56c5767"
+    },
+    {
+      "path": "benchmarks/verified/compressible_shock_family/out/fields/ffs_300x100.npz",
+      "sha256": "b88585333613698439ee78b20177b676d32922838f2d397eddc3548040d45ca9",
+      "bytes": 376478,
+      "git_blob": "fdca39252dfecdf3a4214b43e235bdfe8169caed"
+    }
+  ],
+  "replay_scripts": [
+    {
+      "path": "benchmarks/verified/compressible_shock_family/run_family.py",
+      "sha256": "2143f9190f3bf2ddf8c95040be9e3a3a3572d88e38bbff47f0863d9973dddf12",
+      "bytes": 10335,
+      "git_blob": "7b193c70b8176ab87df3d1da12614debf9bdc8b2"
+    },
+    {
+      "path": "benchmarks/verified/compressible_shock_family/analyze_family.py",
+      "sha256": "75aa33cb2b15dcd22e504e1e9dbad33c9174be1184c3a081f7438408fd52f4c7",
+      "bytes": 43459,
+      "git_blob": "c649c115498348b1f77870c5f22ac6838e3ad899"
+    }
+  ],
+  "command_from_case_directory": "MPLBACKEND=Agg python run_family.py --assemble",
+  "environment": {
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8",
+    "pytorch": "2.15.0+cpu"
+  },
+  "unchanged_archived_verdicts": [
+    {
+      "path": "benchmarks/verified/compressible_shock_family/gates_verified.json",
+      "sha256": "94eddfc6aef609ef81d18fe44c57be172af4b0d2267e2ed25f4d2213ad09a741",
+      "bytes": 10180,
+      "git_blob": "37ab403d623bed140b606fb7d8f9c2618eca4c84"
+    },
+    {
+      "path": "benchmarks/verified/compressible_shock_family/result.json",
+      "sha256": "c2b85a2615aedd2027070dee6e81d7ec28af6a35e25f22895988c6af719f5a20",
+      "bytes": 75678,
+      "git_blob": "dcf1644050a07ee19ed127795693ec1ae7d29b36"
+    }
+  ],
+  "gate_replay": {
+    "passed": 11,
+    "total": 12,
+    "measurements": [
+      {
+        "id": "NS-M2",
+        "threshold": 0.01,
+        "unit": "relative",
+        "archived_measurement": 0.0013606961489455295,
+        "replayed_measurement": 0.0013606961489455295,
+        "pass": true
+      },
+      {
+        "id": "NS-M3",
+        "threshold": 0.01,
+        "unit": "relative",
+        "archived_measurement": 0.0012578800623779967,
+        "replayed_measurement": 0.0012578800623779967,
+        "pass": true
+      },
+      {
+        "id": "NS-M5",
+        "threshold": 0.01,
+        "unit": "relative",
+        "archived_measurement": 0.0013579709531409757,
+        "replayed_measurement": 0.0013579709531409757,
+        "pass": true
+      },
+      {
+        "id": "NS-M8",
+        "threshold": 0.01,
+        "unit": "relative",
+        "archived_measurement": 0.0021257291669241154,
+        "replayed_measurement": 0.0021257291669241154,
+        "pass": true
+      },
+      {
+        "id": "NS-M10",
+        "threshold": 0.01,
+        "unit": "relative",
+        "archived_measurement": 0.0015706106758306042,
+        "replayed_measurement": 0.0015706106758306042,
+        "pass": true
+      },
+      {
+        "id": "DMR-01",
+        "threshold": 1.0,
+        "unit": "deg",
+        "archived_measurement": 0.2943093311223137,
+        "replayed_measurement": 0.29430933112234925,
+        "pass": true
+      },
+      {
+        "id": "DMR-02",
+        "threshold": 0.05,
+        "unit": "relative",
+        "archived_measurement": 0.004143714718860808,
+        "replayed_measurement": 0.004143714718880682,
+        "pass": true
+      },
+      {
+        "id": "DMR-03",
+        "threshold": 3.0,
+        "unit": "deg",
+        "archived_measurement": 1.75,
+        "replayed_measurement": 1.75,
+        "pass": true
+      },
+      {
+        "id": "DMR-04",
+        "threshold": 0.05,
+        "unit": "H",
+        "archived_measurement": 0.007923699163568457,
+        "replayed_measurement": 0.007923699163568443,
+        "pass": true
+      },
+      {
+        "id": "FFS-01",
+        "threshold": 2.0,
+        "unit": "deg",
+        "archived_measurement": 0.5658980359210943,
+        "replayed_measurement": 0.5658980359210943,
+        "pass": true
+      },
+      {
+        "id": "FFS-02",
+        "threshold": 1.0,
+        "unit": "deg",
+        "archived_measurement": 1.4579703048905017,
+        "replayed_measurement": 1.4579703048903596,
+        "pass": false
+      },
+      {
+        "id": "FFS-03",
+        "threshold": 0.05,
+        "unit": "relative",
+        "archived_measurement": 0.003361536622690404,
+        "replayed_measurement": 0.003361536622690404,
+        "pass": true
+      }
+    ]
+  },
+  "new_figures": [
+    {
+      "path": "benchmarks/verified/compressible_shock_family/figures/dmr_convergence.png",
+      "sha256": "e0a11ddb74d079e889da832feca5b621f17addf7bd56f57df6dcfa279092dc65",
+      "bytes": 73252
+    },
+    {
+      "path": "benchmarks/verified/compressible_shock_family/figures/dmr_density.png",
+      "sha256": "f902ad4fe63454f7d694ef9a81d0845a0e9a9ddbefdf59adb5aebaf13b08fb10",
+      "bytes": 161309
+    },
+    {
+      "path": "benchmarks/verified/compressible_shock_family/figures/ffs_convergence.png",
+      "sha256": "fb4099fbe0af0a45813c2992aedd9c98cce2e6dda8afedb60d22f1adfe56a22b",
+      "bytes": 59217
+    },
+    {
+      "path": "benchmarks/verified/compressible_shock_family/figures/ffs_density.png",
+      "sha256": "d7b37d3b532efa37bbdcacd3f192626deb98d8d9611251587c7b4767ae409409",
+      "bytes": 180298
+    },
+    {
+      "path": "benchmarks/verified/compressible_shock_family/figures/normal_shock_scan.png",
+      "sha256": "ad7e5e3b3ec23805455e081384b7d46f62f5de7647b484f2f1dbb15ed64f6e84",
+      "bytes": 96534
+    },
+    {
+      "path": "benchmarks/verified/compressible_shock_family/figures/slip_line_score.png",
+      "sha256": "560da47d0f94f97c5dd8a1c8a344d045344e7fa6497d13767638a5ad49d58b49",
+      "bytes": 82470
+    }
+  ],
+  "evidence_scope": "Regenerated figures and replayed analysis from tracked simulation fields. Original figure bytes are unavailable.",
+  "simulation_rerun": "not_run",
+  "current_scientific_acceptance": "not_evaluated"
+}
