@@ -6,6 +6,11 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P153W2-N04 and m7708 renderer ledger](migrations/compressible-report-renderers-2026-12-09.json)
+archives both historical figure tools and keeps their published report URLs.
+The registry records the missing original figure bundles and the historical
+relaxed or partial criteria.
+
 The [P40W2-N02 multiphase frontier ledger](migrations/p40w2-n02-multiphase-frontier-tools-2026-12-09.json)
 places the historical runner and report publisher under development. The
 published report retains its URL, and the case records the missing original

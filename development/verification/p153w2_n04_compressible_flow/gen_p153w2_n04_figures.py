@@ -8,7 +8,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm.compressible.solver import normal_shock_relations, GodunovSolver1D
 from tensorlbm.compressible.airfoil import (
@@ -21,7 +21,7 @@ from tensorlbm.compressible.isentropic import (
 )
 from tensorlbm.compressible.naca0012_lbm import NACA0012LBMConfig, NACA0012LBMSolver
 
-OUTPUT_DIR = Path(__file__).parent.parent / "artifacts" / "p153w2_n04"
+OUTPUT_DIR = Path(__file__).resolve().parents[3] / "artifacts" / "p153w2_n04"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 

@@ -90,6 +90,8 @@ This campaign extends TensorLBM from low-Mach incompressible flow to subsonic-tr
 
 ## 4. Figures
 
+The [migration ledger](architecture/migrations/compressible-report-renderers-2026-12-09.json) records the original figure and report-bundle gaps.
+
 ### Figure 1: Normal Shock Profile
 ![Normal Shock](artifacts/p153w2_n04/fig1_normal_shock.png)
 
@@ -133,5 +135,5 @@ This campaign extends TensorLBM from low-Mach incompressible flow to subsonic-tr
 - `src/tensorlbm/compressible/naca0012_lbm.py` - New: NACA0012 LBM solver with entropy/h0 diagnostics
 - `src/tensorlbm/compressible/__init__.py` - Updated: Export new module
 - `tests/test_compressible_p153w2_n04.py` - New: 34 verification tests for C1-C8
-- `scripts/gen_p153w2_n04_figures.py` - New: Figure generation script
+- `development/verification/p153w2_n04_compressible_flow/gen_p153w2_n04_figures.py` - New: Figure generation script
 - `artifacts/p153w2_n04/` - New: 5 verification figures + report.json

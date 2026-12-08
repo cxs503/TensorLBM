@@ -1,0 +1,34 @@
+{
+  "scope": "Historical p153w2_n04 compressible-flow report and renderer. The report retains its published URL.",
+  "criteria": {
+    "historical_c7_target_max_percent": 3,
+    "historical_c7_reported": "<6%, recorded as relaxed; result does not demonstrate the original 3% gate.",
+    "historical_c2_scope": "The report describes a Godunov shock check, with no separate transonic LBM result bundle.",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/p153w2_n04_compressible_flow/gen_p153w2_n04_figures.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/p153w2_n04_report.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/compressible-report-renderers-2026-12-09.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The historical bundle and referenced PNGs are absent from the tracked tree. The analytic renderer compatibility probe is recorded separately.",
+    "missing_original_results": [
+      "artifacts/p153w2_n04/report.json"
+    ],
+    "missing_original_figures": [
+      "artifacts/p153w2_n04/fig1_normal_shock.png",
+      "artifacts/p153w2_n04/fig2_naca0012_cp.png",
+      "artifacts/p153w2_n04/fig3_n_wave.png",
+      "artifacts/p153w2_n04/fig4_isentropic.png",
+      "artifacts/p153w2_n04/fig5_shock_strength.png"
+    ]
+  }
+}
