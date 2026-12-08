@@ -1,0 +1,67 @@
+{
+ "mission_id": 30849,
+ "round": 1,
+ "verdict": "FAIL",
+ "benchmark": "LBM-MCMP-POISEUILLE-M2",
+ "anchor": "BENCH-LBM-MCMP-POISEUILLE-M2",
+ "ref": {
+  "Q_total": {
+   "value": 1.0240656250000009,
+   "source": "Huang, Krafcyk & Luo (2011) two-layer Poiseuille analytic solution",
+   "locator": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille(ny=33, h=15.5, G_x=5e-5, nu_lower=1/6, nu_upper=1/12, H=31)"
+  },
+  "u_interface": {
+   "value": 0.047625000000000015,
+   "source": "same Huang-Krafcyk-Luo 2011 two-layer analytic solution (profile at row floor(h)=15)",
+   "locator": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille(...)"
+  },
+  "interface_position": {
+   "value": 0.5,
+   "source": "Huang, Krafcyk & Luo (2011), Eq. 15-18",
+   "locator": "benchmarks/LBM-MCMP-POISEUILLE/verdict.json::ref.interface_position"
+  },
+  "spurious_current": {
+   "value": 0.005,
+   "source": "Huang, Krafcyk & Luo (2011) stability analysis (threshold)",
+   "locator": "benchmarks/LBM-MCMP-POISEUILLE/verdict.json::ref.spurious_current"
+  }
+ },
+ "got": {
+  "Q_total": 1.0725568532943726,
+  "u_interface": 0.046506840735673904,
+  "interface_position": 0.484136352558281,
+  "spurious_current": 0.1593258469827009,
+  "steady": true,
+  "phi_contrast": 1.0,
+  "interface_crossing": 15.508226929306712,
+  "u_max_mix": 0.06025538221001625,
+  "spurious_mix": 0.009600239805877209
+ },
+ "rel_error": {
+  "Q_total": 0.047351680508142875,
+  "u_interface": 0.0234784097496296,
+  "interface_position": 0.03172729488343795,
+  "spurious_current": 0.1593258469827009
+ },
+ "tolerance": {
+  "rel_tol": 0.1,
+  "quantity": "Q_total",
+  "gate": "rel_error <= 0.1 for Q_total, u_interface, interface_position; spurious_current < 0.005 (threshold); finite and stratified sanity gates"
+ },
+ "gates": {
+  "finite": true,
+  "stratified": true,
+  "Q_total": true,
+  "u_interface": true,
+  "interface_position": true,
+  "spurious_current": false
+ },
+ "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-MCMP-POISEUILLE-M2/run.py --out runs/mcmp_poiseuille_M2.json",
+ "artifacts": [
+  "benchmarks/LBM-MCMP-POISEUILLE-M2/case.json",
+  "benchmarks/LBM-MCMP-POISEUILLE-M2/run.py",
+  "benchmarks/LBM-MCMP-POISEUILLE-M2/verdict.json",
+  "runs/mcmp_poiseuille_M2.json"
+ ],
+ "notes": "R1 fix: changed u_eq from \"viscous\" to \"self\" because \"viscous\" diverges for |G_12|>=2 with unequal tau (m8802 stability caveat). EDM and pressure_tensor sc_form options also diverge for this configuration. Q_total error improved from 5.24% to 4.74%. u_interface error improved from 5.07% to 2.35%. interface_position error is 3.17% (within 10% tolerance). spurious_current remains 0.159 (15.9%) which is 32x above the 0.005 threshold. This is a known SC-MCMP artifact for G_12=-2.5; the Huang-Krafcyk-Luo (2011) paper achieves lower spurious currents with a different force formulation not available in this implementation. The standard D2Q9 stencil has O(h^2) discrete curl that generates spurious vorticity at the interface. EDM and pressure_tensor forms were tested but diverge for |G_12|>=2 with unequal tau."
+}

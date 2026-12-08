@@ -6,6 +6,11 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m30849 M=2 MCMP evidence ledger](migrations/m30849-mcmp-m2-evidence-intake-2026-12-08.json)
+registers the archived verdict and both figures. The runner and test scope
+their existing no-gradient behavior to the simulation. The original
+mixing-mode discrepancy and failed spurious-current gate remain visible.
+
 The [m30853 papers retirement ledger](migrations/m30853-papers-root-retirement-2026-12-08.json)
 moves the complete Shan–Chen contact-angle campaign introduced by #3338 to
 its benchmark owner and preserves the published report URL. The case links

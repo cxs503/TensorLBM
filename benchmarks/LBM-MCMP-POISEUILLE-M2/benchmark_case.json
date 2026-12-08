@@ -1,0 +1,29 @@
+{
+  "scope": "m30849 R1, D2Q9 stratified Shan–Chen two-layer Poiseuille at viscosity ratio 2. The archived spurious-current gate failed. The original case metadata specifies viscous mixing; its runner and verdict specify self mixing.",
+  "criteria": {
+    "historical_recorded_verdict": "FAIL",
+    "historical_relative_error_max": 0.1,
+    "historical_spurious_current_ratio_max_strict": 0.005,
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-MCMP-POISEUILLE-M2/run.py",
+    "benchmarks/verified/mcmp_stratified_poiseuille/run_sweep.py",
+    "tests/test_mcmp_stratified_poiseuille_r1.py"
+  ],
+  "config": [
+    "benchmarks/LBM-MCMP-POISEUILLE-M2/case.json"
+  ],
+  "documentation": [],
+  "reference_files": [
+    "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
+  ],
+  "results": [
+    "benchmarks/LBM-MCMP-POISEUILLE-M2/verdict.json"
+  ],
+  "evidence": [
+    "docs/m30849/figures/spurious_current.png",
+    "docs/m30849/figures/velocity_profile.png",
+    "docs/architecture/migrations/m30849-mcmp-m2-evidence-intake-2026-12-08.json"
+  ]
+}
