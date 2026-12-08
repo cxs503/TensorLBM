@@ -1,0 +1,139 @@
+{
+  "mission_id": "30805",
+  "round": 1,
+  "verdict": "FAIL",
+  "headline": "FAIL: Re = 0.1 arm matches the closed-form Stokes/Oseen values, but the Re = 0.5 arm stays ~29 % above the Oseen reference - traced to the spurious confinement of the far-field BC at the spec's 25 % blockage",
+  "ref": {
+    "Cd_Oseen_Re0.1": 249.00000000000003,
+    "Cd_Stokes_Re0.1": 240.0,
+    "Cd_Oseen_Re0.5": 57.0,
+    "Cd_Stokes_Re0.5": 48.0
+  },
+  "got": {
+    "Cd_Re0.1": 235.5692599283815,
+    "Cd_Re0.5": 73.60465932642865
+  },
+  "rel_error": {
+    "Cd_Re0.1_vs_Oseen": 0.053938715147062305,
+    "Cd_Re0.1_vs_Stokes": 0.01846141696507703,
+    "Cd_Re0.5_vs_Oseen": 0.2913098127443622,
+    "Cd_Re0.5_vs_Stokes": 0.5334304026339302
+  },
+  "gates": {
+    "oseen_correction_Re0.1": 0.05393871514706222,
+    "stokes_limit_Re0p1": 0.01846141696507697,
+    "oseen_correction_Re0.5": 0.29130981274436213
+  },
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "Cd * Re / 24 vs the Oseen series (max over scored arms)",
+    "oseen_correction": "<= 0.1",
+    "stokes_limit_Re0p1": "<= 0.05"
+  },
+  "per_arm": {
+    "Re0.1": {
+      "cd": 235.5692599283815,
+      "ref_oseen": 249.00000000000003,
+      "ref_stokes": 240.0,
+      "rel_err_vs_oseen_pct": 5.39387151470623,
+      "rel_err_vs_stokes_pct": 1.846141696507703,
+      "window_stability_pct": 0.1056023924103802,
+      "window_drift_pct": 0.015117181349197928,
+      "u_lb": 0.01,
+      "nu_lb": 2.0,
+      "tau": 6.499999999999998,
+      "Ma": 0.01732050807568877,
+      "domain_lu": [
+        80,
+        80,
+        80
+      ],
+      "mem_variant": "wet_node",
+      "steps": 6000,
+      "diverged": false,
+      "alt_estimators": {}
+    },
+    "Re0.5": {
+      "cd": 73.60465932642865,
+      "ref_oseen": 57.0,
+      "ref_stokes": 48.0,
+      "rel_err_vs_oseen_pct": 29.13098127443622,
+      "rel_err_vs_stokes_pct": 53.343040263393014,
+      "window_stability_pct": 0.14326850546280745,
+      "window_drift_pct": 0.009922451464117766,
+      "u_lb": 0.01,
+      "nu_lb": 0.4,
+      "tau": 1.6999999999999997,
+      "Ma": 0.01732050807568877,
+      "domain_lu": [
+        80,
+        80,
+        80
+      ],
+      "mem_variant": "wet_node",
+      "steps": 6000,
+      "diverged": false,
+      "alt_estimators": {}
+    }
+  },
+  "baseline_prefix_u005_standard": {
+    "Cd_Re0.1": 33.99320713404776,
+    "rel_err_vs_Stokes_pct_Re0.1": -85.83616369414676,
+    "rel_err_vs_Oseen_pct_Re0.1": -86.34810958471978,
+    "u_lb_Re0.1": 0.05,
+    "mem_variant_Re0.1": "standard",
+    "Cd_Re0.5": 21.66694586542373,
+    "rel_err_vs_Stokes_pct_Re0.5": -54.86052944703389,
+    "rel_err_vs_Oseen_pct_Re0.5": -61.98781427118645,
+    "u_lb_Re0.5": 0.05,
+    "mem_variant_Re0.5": "standard"
+  },
+  "estimator_matrix_u001": {
+    "Re0.1": {
+      "cd_mem_standard": 109.12778410946869,
+      "cd_mem_galilean": 117.52223838139591,
+      "cd_mem_bgsub": 109.12778410946869,
+      "cd_mem_wet_node": 240.26617156146474,
+      "cd_mem_pair": 240.30568041126372
+    },
+    "Re0.5": {
+      "cd_mem_standard": 49.12068663217885,
+      "cd_mem_galilean": 63.5678420517972,
+      "cd_mem_bgsub": 49.12068663217885,
+      "cd_mem_wet_node": 79.7602474081372,
+      "cd_mem_pair": 79.78512447491421
+    }
+  },
+  "stability": {
+    "window_stability_pct": {
+      "Re0.1": 0.1056023924103802,
+      "Re0.5": 0.14326850546280745
+    },
+    "requirement": "< 1 %",
+    "ok": true
+  },
+  "fix": {
+    "R1_defect_1_lattice_velocity": "The engine hard-coded u_lb = 0.05 (Ma = 0.087); the creeping-flow balance -grad p = nu laplacian u with p = rho cs^2 needs d(rho)/rho = 12 u_lb^2/Re = 0.30 at Re = 0.1 (40x Ma^2), which corrupts the momentum balance and collapses the drag to 13-31 % of 24/Re. Fixed with the new SolverConfig.u_lb knob + u_lb = 0.01 in the case (nu_lb = u_lb D / Re unchanged, so the physics is unchanged).",
+    "R1_defect_2_force_estimator": "mem_variant 'standard' (Ladd sum form) pairs populations from two different steps and only the 6 face-adjacent links; the stepper's half-way bounce-back reverses all 18 directions, so the wall momentum is the wet-node form (F = 2 sum over ALL fluid->solid links). Fixed by mem_variant = 'wet_node', cross-checked by the independent 'pair' momentum-budget identity (agreement 0.01 %).",
+    "residual_limitation": "The far-field (free-stream Dirichlet) closure on the lateral faces produces a spurious confinement error of +30 % (7D) to +50 % (4D) in the creeping regime; at the spec geometry (pad = 1.5, 25 % blockage) it keeps the Re = 0.5 arm outside the Oseen band. See case.json fix_R1_m30805.residual_limitation for the next-round recipe."
+  },
+  "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-SPHERE-CREEP-OSEEN/run.py --Re 0.1,0.5 --D 20 --method mem --steps 6000 --u-lb 0.01 --mem-variant wet_node --out benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet",
+  "artifacts": [
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/case.json",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/run.py",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/diagnose.py",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/make_figures.py",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/make_verdict.py",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/verdict.json",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet/results.json",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/prefix_u005_standard/results.json",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_all/results.json",
+    "tests/test_lbm_sphere_creep_oseen_case.py",
+    "docs/m30805_lbm_sphere_creep_oseen_r1.md"
+  ],
+  "cluster_jobs": {
+    "cj8830": "scored fixed configuration (u_lb=0.01, wet_node, D=20, 6000 steps, both arms)",
+    "cj8831": "estimator matrix at the same configuration (mem_variant=all)",
+    "cj8832": "pre-fix baseline (u_lb=0.05, standard MEM) - reproduction of the failure"
+  }
+}

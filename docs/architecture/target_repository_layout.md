@@ -6,6 +6,9 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m30805 creeping-sphere evidence ledger](migrations/m30805-sphere-creep-oseen-evidence-intake-2026-12-08.json)
+registers the newly merged R1 case, its recorded failed gate and four plots reproduced from tracked outputs.
+
 The [IN143-N07 LNG historical renderer ledger](migrations/in143-n07-lng-sloshing-renderer-2026-12-08.json)
 places the renderer under development and keeps the published report, recorded gate outcomes and original-evidence gaps searchable.
 

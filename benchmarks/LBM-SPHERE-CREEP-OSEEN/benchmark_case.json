@@ -1,0 +1,56 @@
+{
+  "scope": "Historical m30805 R1 sphere drag in the creeping regime. Results are tracked outputs from the original run and include the failed Re=0.5 gate. Four plots are post-processing of those data. Current science is unevaluated.",
+  "criteria": {
+    "historical_r1_verdict": "FAIL",
+    "historical_oseen_Re0_1_relative_error": 0.053938715147062305,
+    "historical_oseen_Re0_5_relative_error": 0.2913098127443622,
+    "historical_oseen_relative_error_limit": 0.1,
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/run.py",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/diagnose.py",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/make_figures.py",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/make_report.py",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/make_verdict.py",
+    "src/tensorlbm/general_sim.py",
+    "tests/test_lbm_sphere_creep_oseen_case.py"
+  ],
+  "config": [
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/case.json"
+  ],
+  "reference_files": [
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/case.json"
+  ],
+  "references": [
+    {
+      "title": "Stokes limit and Oseen reference convention as used by the historical campaign",
+      "source": "benchmarks/LBM-SPHERE-CREEP-OSEEN/case.json"
+    }
+  ],
+  "documentation": [
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/README.md",
+    "docs/m30805_lbm_sphere_creep_oseen_r1.md"
+  ],
+  "results": [
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/diagnose_matrix.json",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_all/results.json",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet/re0.1_d20/forces.csv",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet/re0.1_d20/results.json",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet/re0.5_d20/forces.csv",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet/re0.5_d20/results.json",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet/results.json",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/prefix_u005_standard/re0.1_d20/forces.csv",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/prefix_u005_standard/re0.1_d20_forces.csv",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/prefix_u005_standard/re0.5_d20/forces.csv",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/prefix_u005_standard/results.json",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/verdict.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m30805-sphere-creep-oseen-evidence-intake-2026-12-08.json",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig1_cd_vs_re.png",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig2_u_lb_sweep.png",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig3_pad_sweep.png",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig4_estimators.png"
+  ]
+}
