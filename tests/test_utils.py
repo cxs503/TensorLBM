@@ -51,9 +51,17 @@ class TestConfigureCpuThreads:
         current = torch.get_num_threads()
         assert configure_cpu_threads("cpu", None) == current
 
-    def test_non_cpu_device_is_noop(self) -> None:
+    @pytest.mark.parametrize("device", ["cuda:0", torch.device("cuda:0")])
+    def test_non_cpu_device_is_noop(self, device: str | torch.device) -> None:
+        # A CUDA device descriptor is usable on CPU-only PyTorch builds.
         current = torch.get_num_threads()
-        assert configure_cpu_threads("sdaa:0", 2) == current
+        requested = 1 if current != 1 else 2
+        try:
+            assert configure_cpu_threads(device, requested) == current
+            assert torch.get_num_threads() == current
+        finally:
+            if torch.get_num_threads() != current:
+                torch.set_num_threads(current)
 
     def test_invalid_thread_count_raises(self) -> None:
         with pytest.raises(ValueError, match="num_threads"):
