@@ -514,6 +514,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
             [
                 "benchmarks/verified/mcmp_stratified_poiseuille",
                 "campaign:LBM-MCMP-POISEUILLE",
+                "campaign:LBM-MCMP-POISEUILLE-F05",
                 "xval:mcmp_two_lattice_shan_chen",
                 "xval:mcmp_velocity_mixing",
             ],
@@ -529,9 +530,16 @@ class BenchmarkRegistryTests(unittest.TestCase):
             {
                 "benchmarks/verified/mcmp_stratified_poiseuille": ["source"],
                 "campaign:LBM-MCMP-POISEUILLE": ["reference_files"],
+                "campaign:LBM-MCMP-POISEUILLE-F05": ["reference_files"],
                 "xval:mcmp_two_lattice_shan_chen": ["reference_files"],
                 "xval:mcmp_velocity_mixing": ["reference_files"],
             },
+        )
+
+        frozen = "development/verification/mcmp_velocity_mixing/reference/analytic.py"
+        self.assertEqual(
+            owner(frozen)["case_links"],
+            [{"case_id": "xval:mcmp_velocity_mixing", "roles": ["reference_files"]}],
         )
 
         manual = self.registry("--case", "couette_2d")[0]["tutorial"]["manual"]["path"]

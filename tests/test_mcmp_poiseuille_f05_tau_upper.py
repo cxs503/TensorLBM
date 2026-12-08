@@ -112,7 +112,7 @@ def test_f05_mcmp_u_max_sits_on_m1_reference():
     # 10% tolerance: the cell is short (3000 steps, still transient); the
     # buggy formula gives ~40% error here, so 10% cleanly discriminates.
     assert err < 0.10, (
-        f"u_max={u_max:.6f} vs M=1 ref {ref_u_max:.6f} (err {err*100:.1f}%); "
+        f"u_max={u_max:.6f} vs M=1 ref {ref_u_max:.6f} (err {err * 100:.1f}%); "
         f"tau_upper={compute_tau_upper(TAU_LOWER, 1.0)} -- is the cs^2 factor "
         f"leaking into the viscosity-ratio mapping?"
     )

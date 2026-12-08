@@ -3,7 +3,7 @@
 Every number in the markdown is read back from ``runs/p142w3_n01/*.json`` and
 ``*.npz`` (programmatic injection, no hand copying).
 
-    python scripts/gen_p142w3_report.py --outdir runs/p142w3_n01
+    python development/verification/p142w3_n01_lng_membrane_sloshing/gen_p142w3_report.py --outdir runs/p142w3_n01
 """
 
 from __future__ import annotations

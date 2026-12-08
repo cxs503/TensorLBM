@@ -112,11 +112,7 @@ def layered_poiseuille(
         profile.append(u)
 
     Q_lower = a_low * h**3 / 3.0 + b_low * h**2 / 2.0
-    Q_upper = (
-        a_up * (H**3 - h**3) / 3.0
-        + b_up * (H * H - h * h) / 2.0
-        + c_up * (H - h)
-    )
+    Q_upper = a_up * (H**3 - h**3) / 3.0 + b_up * (H * H - h * h) / 2.0 + c_up * (H - h)
     du_low = 2.0 * a_low * h + b_low
     du_up = 2.0 * a_up * h + b_up
     s_low = nu_lower * du_low
@@ -154,7 +150,7 @@ def _selftest() -> None:
     for j in range(2, ny - 2):
         y = float(j)
         nu_j = CS2 * 0.5 if y < 12.0 else CS2 * 0.25
-        num = (ana2["profile"][j + 1] - 2 * ana2["profile"][j] + ana2["profile"][j - 1])
+        num = ana2["profile"][j + 1] - 2 * ana2["profile"][j] + ana2["profile"][j - 1]
         if abs(y - 12.0) > 1.5:
             assert abs(num - (-G / nu_j)) < 2e-5, (j, num, -G / nu_j)
     print("analytic selftest OK")
@@ -166,6 +162,7 @@ if __name__ == "__main__":
 # ---------------------------------------------------------------------------
 # Wall conventions and the per-record reference block
 # ---------------------------------------------------------------------------
+
 
 def wall_conventions(ny: int) -> dict:
     """The two candidate wall conventions for the post-streaming bounce-back path.
@@ -198,9 +195,20 @@ def layered_reference(ny: int, conv: dict, G_x: float, nu_lower: float, nu_upper
     c_up = -a_up * H * H - b_up * H
     Q_lower = a_low * h**3 / 3.0 + b_low * h**2 / 2.0
     Q_upper = a_up * (H**3 - h**3) / 3.0 + b_up * (H * H - h * h) / 2.0 + c_up * (H - h)
-    return dict(H=H, h=h, nu_lower=nu_lower, nu_upper=nu_upper,
-                a_low=a_low, a_up=a_up, b_low=b_low, b_up=b_up, c_up=c_up,
-                Q_lower=Q_lower, Q_upper=Q_upper, Q_total=Q_lower + Q_upper)
+    return dict(
+        H=H,
+        h=h,
+        nu_lower=nu_lower,
+        nu_upper=nu_upper,
+        a_low=a_low,
+        a_up=a_up,
+        b_low=b_low,
+        b_up=b_up,
+        c_up=c_up,
+        Q_lower=Q_lower,
+        Q_upper=Q_upper,
+        Q_total=Q_lower + Q_upper,
+    )
 
 
 def sample_profile(ref: dict, y_offset: float, ny: int) -> list[float]:
@@ -217,8 +225,7 @@ def sample_profile(ref: dict, y_offset: float, ny: int) -> list[float]:
     return out
 
 
-def reference_block(rec: dict, G_x: float, rho_heavy: float = 0.7,
-                    rho_light: float = 0.3) -> dict:
+def reference_block(rec: dict, G_x: float, rho_heavy: float = 0.7, rho_light: float = 0.3) -> dict:
     """All four (wall convention x viscosity rule) references for one flow record.
 
     ``rec`` must carry ``config`` (ny, tau_lower, tau_upper), ``Q_mix``,
@@ -230,18 +237,23 @@ def reference_block(rec: dict, G_x: float, rho_heavy: float = 0.7,
     for wall_tag, conv in wall_conventions(ny).items():
         for rule in ("component", "mixture"):
             nu_low, nu_up = layer_viscosities(
-                rec["config"]["tau_lower"], rec["config"]["tau_upper"],
-                rho_heavy, rho_light, rule)
+                rec["config"]["tau_lower"], rec["config"]["tau_upper"], rho_heavy, rho_light, rule
+            )
             ref = layered_reference(ny, conv, G_x, nu_low, nu_up)
             prof = sample_profile(ref, conv["y_offset"], ny)
             sim = rec["u_profile_mix"]
             norm = math.sqrt(sum(v * v for v in prof)) or 1e-300
             out[f"{wall_tag}/{rule}"] = dict(
-                Q_total=ref["Q_total"], Q_lower=ref["Q_lower"], Q_upper=ref["Q_upper"],
-                nu_lower=nu_low, nu_upper=nu_up,
+                Q_total=ref["Q_total"],
+                Q_lower=ref["Q_lower"],
+                Q_upper=ref["Q_upper"],
+                nu_lower=nu_low,
+                nu_upper=nu_up,
                 err_Q_mix=(rec["Q_mix"] - ref["Q_total"]) / ref["Q_total"],
-                err_Q_mix_lower=(rec["layer_flux"]["Q_mix_lower"] - ref["Q_lower"]) / ref["Q_lower"],
-                err_Q_mix_upper=(rec["layer_flux"]["Q_mix_upper"] - ref["Q_upper"]) / ref["Q_upper"],
+                err_Q_mix_lower=(rec["layer_flux"]["Q_mix_lower"] - ref["Q_lower"])
+                / ref["Q_lower"],
+                err_Q_mix_upper=(rec["layer_flux"]["Q_mix_upper"] - ref["Q_upper"])
+                / ref["Q_upper"],
                 err_profile_L2=math.sqrt(sum((a - b) ** 2 for a, b in zip(sim, prof))) / norm,
                 err_interface_rel=((rec["interface_crossing"] - conv["y_offset"]) - conv["h"])
                 / conv["h"],

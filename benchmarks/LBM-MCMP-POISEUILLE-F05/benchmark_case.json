@@ -1,0 +1,35 @@
+{
+  "scope": "Historical symmetric two-layer Shan\u2013Chen Poiseuille campaign. The recorded 30000-step result failed the spurious-current gate; the raw run record is unavailable. The earlier off-centre Poiseuille case remains separate.",
+  "criteria": {
+    "historical_recorded_verdict": "FAIL",
+    "historical_spurious_current_ratio": 0.278906397358428,
+    "spurious_current_ratio_limit": 0.005,
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-MCMP-POISEUILLE-F05/run.py",
+    "benchmarks/LBM-MCMP-POISEUILLE-F05/ref_computation.py",
+    "benchmarks/LBM-MCMP-POISEUILLE-F05/make_figures.py",
+    "benchmarks/LBM-MCMP-POISEUILLE-F05/make_report.py",
+    "benchmarks/LBM-MCMP-POISEUILLE-F05/make_verdict.py",
+    "benchmarks/LBM-MCMP-POISEUILLE-F05/steady_state_diagnostic.py",
+    "tests/test_mcmp_poiseuille_f05_tau_upper.py",
+    "benchmarks/verified/mcmp_stratified_poiseuille/run_sweep.py"
+  ],
+  "config": [
+    "benchmarks/LBM-MCMP-POISEUILLE-F05/case.json"
+  ],
+  "reference_files": [
+    "benchmarks/LBM-MCMP-POISEUILLE-F05/ref.json",
+    "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
+  ],
+  "results": [
+    "benchmarks/LBM-MCMP-POISEUILLE-F05/verdict.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m30679-mcmp-f05-evidence-intake-2026-12-08.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-MCMP-POISEUILLE-F05/README.md"
+  ]
+}

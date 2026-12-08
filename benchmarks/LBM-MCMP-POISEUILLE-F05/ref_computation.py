@@ -73,12 +73,16 @@ def case1_mcmp(
     y_peak = h if M == 1.0 else (h if nu_lower >= nu_upper else H - h)
     u_max = u(y_peak)
     u_interface = u(h)
-    Q_total = G_x * H**3 / (12.0 * nu_lower) if M == 1.0 else (
-        a_low * h**3 / 3.0
-        + b_low * h**2 / 2.0
-        + a_up * (H**3 - h**3) / 3.0
-        + b_up * (H * H - h * h) / 2.0
-        + c_up * (H - h)
+    Q_total = (
+        G_x * H**3 / (12.0 * nu_lower)
+        if M == 1.0
+        else (
+            a_low * h**3 / 3.0
+            + b_low * h**2 / 2.0
+            + a_up * (H**3 - h**3) / 3.0
+            + b_up * (H * H - h * h) / 2.0
+            + c_up * (H - h)
+        )
     )
 
     # Self-consistency: the M=1 closed form must equal the parabola values.
@@ -89,8 +93,17 @@ def case1_mcmp(
 
     return dict(
         case="LBM-MCMP-POISEUILLE-F05",
-        params=dict(G_x=G_x, ny=ny, H=H, M=M, f=f, tau_lower=tau_lower,
-                    nu_lower=nu_lower, nu_upper=nu_upper, h=h),
+        params=dict(
+            G_x=G_x,
+            ny=ny,
+            H=H,
+            M=M,
+            f=f,
+            tau_lower=tau_lower,
+            nu_lower=nu_lower,
+            nu_upper=nu_upper,
+            h=h,
+        ),
         refs=dict(
             u_max=u_max,
             Q_total=Q_total,
@@ -105,7 +118,9 @@ def case1_mcmp(
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "ref.json"))
+    ap.add_argument(
+        "--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "ref.json")
+    )
     args = ap.parse_args(argv)
     rec = case1_mcmp()
     with open(args.out, "w") as fh:
@@ -113,7 +128,9 @@ def main(argv=None) -> int:
     r = rec["refs"]
     print(f"H={rec['params']['H']:g}  nu={rec['params']['nu_lower']:.6f}")
     print(f"u_max={r['u_max']:.6f}  Q_total={r['Q_total']:.6f}  u_interface={r['u_interface']:.6f}")
-    print(f"interface_position={r['interface_position']}  spurious_threshold={r['spurious_current_threshold']}")
+    print(
+        f"interface_position={r['interface_position']}  spurious_threshold={r['spurious_current_threshold']}"
+    )
     print(f"wrote {args.out}")
     return 0
 

@@ -217,8 +217,8 @@
       "original_git_blob": "4bb3c7c9d9d31b928ac5effe0afb88b0663e1d26",
       "original_sha256": "110ac27a183ca4e96eebd1c631cab5ce8238030824ff4da83cd4c23d3bb26e57",
       "original_size_bytes": 24821,
-      "current_sha256": "1e0e5ca972cd731a6112b94cb19dce6e982b84e3f63daa2c710845d48b1657ba",
-      "current_size_bytes": 24839,
+      "current_sha256": "c1bad3be259cefdffbef0935a4886e36055ef175b8f6f4a2a42696a1c54474e4",
+      "current_size_bytes": 24819,
       "byte_identical": false
     },
     {
@@ -426,7 +426,7 @@
       "renderer": "development/verification/mcmp_velocity_mixing/analyze.py",
       "inputs": {
         "development/verification/mcmp_velocity_mixing/artifacts/result.json": "0a3e4748e0a133b7bfc515b7440b97c3c5ef8246d8e8446cb25cc686a7b9a7eb",
-        "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py": "add2a6a1e65e5e7ea60b2b3ae1b905ef1104f0f40f979534748ec1c680f57bc6"
+        "development/verification/mcmp_velocity_mixing/reference/analytic.py": "add2a6a1e65e5e7ea60b2b3ae1b905ef1104f0f40f979534748ec1c680f57bc6"
       },
       "verification": "Actual before/after render byte-identical; original recorded result tables unchanged."
     },
@@ -436,7 +436,7 @@
       "renderer": "development/verification/mcmp_velocity_mixing/analyze.py",
       "inputs": {
         "development/verification/mcmp_velocity_mixing/artifacts/result.json": "0a3e4748e0a133b7bfc515b7440b97c3c5ef8246d8e8446cb25cc686a7b9a7eb",
-        "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py": "add2a6a1e65e5e7ea60b2b3ae1b905ef1104f0f40f979534748ec1c680f57bc6"
+        "development/verification/mcmp_velocity_mixing/reference/analytic.py": "add2a6a1e65e5e7ea60b2b3ae1b905ef1104f0f40f979534748ec1c680f57bc6"
       },
       "verification": "Actual before/after render byte-identical; original recorded result tables unchanged."
     },
@@ -446,7 +446,7 @@
       "renderer": "development/verification/mcmp_velocity_mixing/analyze.py",
       "inputs": {
         "development/verification/mcmp_velocity_mixing/artifacts/result.json": "0a3e4748e0a133b7bfc515b7440b97c3c5ef8246d8e8446cb25cc686a7b9a7eb",
-        "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py": "add2a6a1e65e5e7ea60b2b3ae1b905ef1104f0f40f979534748ec1c680f57bc6"
+        "development/verification/mcmp_velocity_mixing/reference/analytic.py": "add2a6a1e65e5e7ea60b2b3ae1b905ef1104f0f40f979534748ec1c680f57bc6"
       },
       "verification": "Actual before/after render byte-identical; original recorded result tables unchanged."
     },
@@ -456,7 +456,7 @@
       "renderer": "development/verification/mcmp_velocity_mixing/analyze.py",
       "inputs": {
         "development/verification/mcmp_velocity_mixing/artifacts/result.json": "0a3e4748e0a133b7bfc515b7440b97c3c5ef8246d8e8446cb25cc686a7b9a7eb",
-        "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py": "add2a6a1e65e5e7ea60b2b3ae1b905ef1104f0f40f979534748ec1c680f57bc6"
+        "development/verification/mcmp_velocity_mixing/reference/analytic.py": "add2a6a1e65e5e7ea60b2b3ae1b905ef1104f0f40f979534748ec1c680f57bc6"
       },
       "verification": "Actual before/after render byte-identical; original recorded result tables unchanged."
     },
@@ -466,7 +466,7 @@
       "renderer": "development/verification/mcmp_velocity_mixing/analyze.py",
       "inputs": {
         "development/verification/mcmp_velocity_mixing/artifacts/result.json": "0a3e4748e0a133b7bfc515b7440b97c3c5ef8246d8e8446cb25cc686a7b9a7eb",
-        "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py": "add2a6a1e65e5e7ea60b2b3ae1b905ef1104f0f40f979534748ec1c680f57bc6"
+        "development/verification/mcmp_velocity_mixing/reference/analytic.py": "add2a6a1e65e5e7ea60b2b3ae1b905ef1104f0f40f979534748ec1c680f57bc6"
       },
       "verification": "Actual before/after render byte-identical; original recorded result tables unchanged."
     }

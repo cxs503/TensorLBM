@@ -3,7 +3,7 @@
 All panels are built from the campaign JSON + the per-case ``.npz`` time series;
 no number is typed by hand.
 
-    python scripts/make_p88w1_figures.py --artifacts artifacts/p88w1
+    python development/verification/p88w1_n01_forced_sloshing/make_p88w1_figures.py --artifacts artifacts/p88w1
 """
 
 from __future__ import annotations

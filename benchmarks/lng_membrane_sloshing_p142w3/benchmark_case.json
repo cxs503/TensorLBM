@@ -1,0 +1,26 @@
+{
+  "scope": "Historical LNG membrane-tank roll and sloshing campaign. The report records five failed quantitative gates and withholds experimental comparison. Original raw histories and figures are absent.",
+  "criteria": {
+    "historical_quantitative_passed": 0,
+    "historical_quantitative_total": 5,
+    "experimental_comparison": "withheld",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/p142w3_n01_lng_membrane_sloshing/gen_p142w3_doc.py",
+    "development/verification/p142w3_n01_lng_membrane_sloshing/gen_p142w3_report.py",
+    "src/tensorlbm/lng_membrane_sloshing/campaign.py",
+    "tests/test_lng_membrane_sloshing_p142w3.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/P142W3_N01_lng_membrane_sloshing.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/P142W3_N01_lng_membrane_sloshing.md"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/p142w3-n01-lng-report-placement-2026-12-08.json"
+  ]
+}
