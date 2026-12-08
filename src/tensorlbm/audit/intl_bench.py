@@ -14,7 +14,7 @@ verified 需 (a) benchmarks/verified/<case>/ 在盘 (b) 其 result.json 有真�
 
 from __future__ import annotations
 import argparse, glob, hashlib, json, os, platform, re, subprocess, sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 AUDIT_ID, MISSION = "m15617-intl-bench-v1", 15617
 # The mission ships ONE generated SQL snapshot.  Both docs/ names are written from
@@ -941,7 +941,7 @@ def provenance(repo, rows):
     }
 
 
-def run_audit(repo_root=".", out_dir=None, doc_sql=False):
+def run_audit(repo_root=".", out_dir=None, doc_sql=False, *, snapshot_week: str | None = None):
     """Run the whole audit against ``repo_root``.
 
     ``doc_sql`` refreshes the in-tree deliverables listed in ``DOC_SQL_FILES``
@@ -949,12 +949,18 @@ def run_audit(repo_root=".", out_dir=None, doc_sql=False):
     test suite must not rewrite the tree they are auditing.  Every name gets
     byte-identical bytes from one string, and that string's digest is recorded
     in ``rep["sql_deliverable"]`` so the deliverable can be traced to a run.
+    Set ``snapshot_week`` to reproduce the SQL week key of an archived report.
+    It defaults to the UTC week in which the audit is run.
 
     Returns the report dict (same object that is written to disk).  Every number in
     the report is extracted from files on disk (``benchmarks/STATUS.md``,
     ``benchmarks/{verified,pending}/<case>/result.json``) or from the upstream
     reference checkouts -- nothing is typed in by hand.
     """
+    generated_at = datetime.now(timezone.utc)
+    week = generated_at.strftime("%G-W%V") if snapshot_week is None else _validate_week(
+        snapshot_week
+    )
     repo = os.path.abspath(repo_root)
     status = load_status(repo)
     rows = apply_evidence_isolation([grade(repo, status, m) for m in MODULES])
@@ -962,7 +968,7 @@ def run_audit(repo_root=".", out_dir=None, doc_sql=False):
         "audit_id": AUDIT_ID,
         "mission_id": MISSION,
         "repo": "TensorLBM",
-        "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_utc": generated_at.isoformat(timespec="seconds"),
         "ladder": [
             "1 模块存在",
             "2 API测试",
@@ -1065,7 +1071,6 @@ def run_audit(repo_root=".", out_dir=None, doc_sql=False):
     # The gate tables already exist in Postgres with the owner's column set, so the
     # generator follows that schema instead of inventing a parallel one (a previous
     # revision wrote an incompatible DDL and silently failed to load).
-    week = datetime.now(timezone.utc).strftime("%G-W%V")
     disp_of = {k: kind for kind, keys in rep["disposition"].items() for k in keys}
     task_of = {}
     for t in tasks:
@@ -1243,6 +1248,13 @@ def run_audit(repo_root=".", out_dir=None, doc_sql=False):
     return rep
 
 
+def _validate_week(week: str) -> str:
+    if not re.fullmatch(r"[0-9]{4}-W[0-9]{2}", week):
+        raise ValueError("snapshot week must use YYYY-Www")
+    date.fromisoformat(f"{week}-1")
+    return week
+
+
 def q_week(w):
     """SQL literal for an ISO week key (kept identical to the `week` column)."""
     return "'" + str(w).replace("'", "''") + "'"
@@ -1304,8 +1316,14 @@ def main(argv=None):
     )
     ap.add_argument("--repo-root", default=".")
     ap.add_argument("--out", default=None, help="artifact directory (default artifacts/m15617)")
+    ap.add_argument("--snapshot-week", help="ISO week of the SQL snapshot (default current UTC week)")
     a = ap.parse_args(argv)
-    rep = run_audit(a.repo_root, a.out, doc_sql=True)
+    try:
+        if a.snapshot_week is not None:
+            _validate_week(a.snapshot_week)
+    except ValueError as exc:
+        ap.error(str(exc))
+    rep = run_audit(a.repo_root, a.out, doc_sql=True, snapshot_week=a.snapshot_week)
     LAST_REPORT = rep
     bad = rep.get("citation_failures") or []
     return 0 if not bad else 3

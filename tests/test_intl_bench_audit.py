@@ -188,6 +188,7 @@ def test_public_api_caller_returns_scorecard(tmp_path):
 # check cannot see any of that, so these tests compare *values* against a fresh
 # in-memory audit.  When they fail the repair is one command:
 #     python -m tensorlbm.audit --repo-root . --out artifacts/m15617
+# Pass --snapshot-week YYYY-Www to reproduce the week key of a previous snapshot.
 EVIDENCE_KEYS = ("evidence_tier", "tier_why", "impl_paths", "test_paths", "doc_paths",
                  "case_verified", "case_pending", "verdict_fields",
                  "has_convergence_field", "error_samples", "status_row",
@@ -255,9 +256,15 @@ def test_committed_docs_sql_compete_rows_match_current_audit(tmp_path):
 
 def test_docs_sql_deliverables_are_one_snapshot(tmp_path):
     """Every docs/ name is written from one string -- byte-identical, generator-equal."""
-    sc = ib.run_audit(REPO, tmp_path / "now")
     texts = [(REPO / "docs" / n).read_text() for n in ib.DOC_SQL_FILES]
     assert len(set(texts)) == 1, f"docs names diverge: {ib.DOC_SQL_FILES}"
+    snapshot_week = re.search(
+        r"^DELETE FROM tensorlbm_compete_score WHERE week = '([0-9]{4}-W[0-9]{2})';$",
+        texts[0],
+        re.MULTILINE,
+    )
+    assert snapshot_week, "the committed SQL must declare its snapshot week"
+    sc = ib.run_audit(REPO, tmp_path / "now", snapshot_week=snapshot_week.group(1))
     assert sc["sql_deliverable"]["files"] == list(ib.DOC_SQL_FILES)
     assert sc["sql_deliverable"]["sha256"] == hashlib.sha256(texts[0].encode()).hexdigest()
     assert texts[0] == (tmp_path / "now" / "maturity.sql").read_text()
