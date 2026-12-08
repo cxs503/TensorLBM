@@ -1,10 +1,10 @@
 """Figures for the P82W5-N04 report (D3Q19 yield-stress LBM with moving walls).
 
 Reads ``artifacts/P82W5-N04/*.json`` + the ``.npy`` fields written by
-``scripts/bench_yield_stress_moving_wall_3d.py`` and writes PNGs into
+``development/verification/p82w5_n04_yield_stress/bench_yield_stress_moving_wall_3d.py`` and writes PNGs into
 ``outputs/figures/p82w5_n04/``.
 
-    python scripts/gen_yield_stress_moving_wall_figures.py
+    python development/verification/p82w5_n04_yield_stress/gen_yield_stress_moving_wall_figures.py
 """
 
 from __future__ import annotations
@@ -13,13 +13,14 @@ import glob
 import json
 import os
 import sys
+from pathlib import Path
 
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = str(Path(__file__).resolve().parents[3])
 ART = os.path.join(ROOT, "artifacts", "P82W5-N04")
 FIG = os.path.join(ROOT, "outputs", "figures", "p82w5_n04")
 

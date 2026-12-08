@@ -6,6 +6,11 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P82W5-N04 yield-stress toolchain ledger](migrations/p82w5-n04-yield-stress-toolchain-2026-12-09.json)
+places all four campaign tools under development. The published report
+and its original figure index remain accessible, and the case entry records
+the failed historical criteria and missing original run inputs.
+
 The [m30849 M=2 MCMP evidence ledger](migrations/m30849-mcmp-m2-evidence-intake-2026-12-08.json)
 registers the archived verdict and both figures. The runner and test scope
 their existing no-gradient behavior to the simulation. The original

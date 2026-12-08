@@ -5,19 +5,20 @@ yield-surface *estimators* are pure post-processing, so a corrected estimator ca
 be re-applied without re-running the solver (and the same function is used by the
 benchmark itself).
 
-    python scripts/reanalyze_p82w5_n04.py
+    python development/verification/p82w5_n04_yield_stress/reanalyze_p82w5_n04.py
 """
 from __future__ import annotations
 
 import json
 import os
 import sys
+from pathlib import Path
 
 import numpy as np
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
-from scripts.bench_yield_stress_moving_wall_3d import (  # noqa: E402
+ROOT = str(Path(__file__).resolve().parents[3])
+sys.path.insert(0, str(Path(ROOT) / "src"))
+from bench_yield_stress_moving_wall_3d import (  # noqa: E402
     _plug_from_stress,
     _slope,
     _yield_surface_from_gamma,
@@ -111,7 +112,7 @@ def reanalyze_case_e():
         return
     data = json.load(open(path))
     e = data["cases"]["e"]
-    from src.tensorlbm.yield_stress_analytical_moving_wall import (
+    from tensorlbm.yield_stress_analytical_moving_wall import (
         bingham_channel_flow_rate, newtonian_square_duct_series,
         rectangular_duct_shape_factor)
     G = e["parameters"]["G"]
