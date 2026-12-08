@@ -23,6 +23,7 @@ fundamental SC-model property (the "standard" and "edm" force forms both sit
 at the interface, not by the tau_upper mapping).  This is a MODEL limitation,
 not a harness defect: the primary physics is now on the closed-form reference.
 """
+
 import json
 import os
 
@@ -45,10 +46,10 @@ notes = (
     "(compute_tau_upper: tau_upper = 1/2 + M*(tau_lower-1/2), the cs^2=1/3 "
     "factor removed) and re-runs the spec 30000-step M=1 symmetric case. "
     f"At 30000 steps steady={run['gates'].get('steady')}; gate results: "
-    f"u_max err={e['u_max']*100:.2f}% (tol 5%), "
-    f"Q_total err={e['Q_total']*100:.2f}% (tol 10%), "
-    f"u_interface err={e['u_interface']*100:.2f}% (tol 5%), "
-    f"interface_position err={e['interface_position']*100:.2f}% (tol 5%), "
+    f"u_max err={e['u_max'] * 100:.2f}% (tol 5%), "
+    f"Q_total err={e['Q_total'] * 100:.2f}% (tol 10%), "
+    f"u_interface err={e['u_interface'] * 100:.2f}% (tol 5%), "
+    f"interface_position err={e['interface_position'] * 100:.2f}% (tol 5%), "
     f"spurious_current={e['spurious_current']:.4f} (threshold 0.005). "
 )
 notes += (

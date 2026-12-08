@@ -6,6 +6,13 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m30679 symmetric MCMP Poiseuille ledger](migrations/m30679-mcmp-f05-evidence-intake-2026-12-08.json)
+preserves the recorded failed gate and pins the earlier figure renderer to its original analytic input.
+
+The [D2Q9 free-surface oracle CI ledger](migrations/d2q9-free-surface-oracle-ci-2026-12-08.json)
+pins the upstream snapshot for the static-column parity check and records the
+real Numba replay separately from dam-break campaign acceptance.
+
 The [m30694 square-cylinder review ledger](migrations/m30694-square-cylinder-review-intake-2026-12-08.json)
 records the concurrent review, independently checks the reference attribution, and identifies the missing original run files.
 

@@ -5,10 +5,12 @@ Zero hand-copy: every curve is read from
   runs/f05_long.json                (100k steady-state diagnostic, R2)
   ref.json                          (verified closed-form refs, H=31)
 """
+
 import json
 import os
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -34,8 +36,14 @@ u_ana = np.clip(u_ana, 0, None)
 # ---- Fig 1: velocity profile vs analytic (30k R2) ----
 fig, ax = plt.subplots(figsize=(7, 5))
 ax.plot(y, u_ana, "k-", lw=2, label="analytic parabola (H=31)")
-ax.plot(y, run["u_profile_mix"], "o-", ms=3, color="tab:red",
-        label=f"LBM 30k steps (steady={run['gates'].get('steady')})")
+ax.plot(
+    y,
+    run["u_profile_mix"],
+    "o-",
+    ms=3,
+    color="tab:red",
+    label=f"LBM 30k steps (steady={run['gates'].get('steady')})",
+)
 ax.axhline(ref["refs"]["u_max"], color="k", ls=":", lw=1)
 ax.text(2, ref["refs"]["u_max"] * 1.02, f"u_max ref={ref['refs']['u_max']:.4f}", fontsize=8)
 ax.set_xlabel("y (row)")
@@ -69,15 +77,23 @@ if long and long.get("history"):
     axes[2].set_xlabel("step")
     for a in axes:
         a.grid(alpha=0.3)
-    fig.suptitle("F05 R3 (tau_upper fixed): 100k-step convergence (plateaus, still above analytic)", y=1.02)
+    fig.suptitle(
+        "F05 R3 (tau_upper fixed): 100k-step convergence (plateaus, still above analytic)", y=1.02
+    )
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "convergence.png"), dpi=100, bbox_inches="tight")
     plt.close(fig)
 
 # ---- Fig 3: interface (alpha) profile ----
 fig, ax = plt.subplots(figsize=(7, 5))
-ax.plot(run["alpha_profile"], y, "-o", ms=3, color="tab:purple",
-        label=f"alpha (heavy fraction) 30k, phi_contrast={run.get('phi_contrast', float('nan')):.3f}")
+ax.plot(
+    run["alpha_profile"],
+    y,
+    "-o",
+    ms=3,
+    color="tab:purple",
+    label=f"alpha (heavy fraction) 30k, phi_contrast={run.get('phi_contrast', float('nan')):.3f}",
+)
 ax.axhline(16.0, color="k", ls=":", lw=1)
 ax.text(0.02, 16.4, "tanh centre = 16.0", fontsize=8)
 ax.invert_yaxis()

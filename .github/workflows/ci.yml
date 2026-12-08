@@ -101,6 +101,16 @@ jobs:
           test "$(git -C "$reference_dir" rev-parse HEAD)" = "$revision"
           python -m pip install "$reference_dir" "mpi4py==4.1.2"
           echo "PYLBM_CACHE=$reference_dir" >> "$GITHUB_ENV"
+      - name: Install the pinned D2Q9 free-surface oracle
+        run: |
+          revision=573a01c4d2e6321f3634ff271adca4ce91872e6f
+          reference_dir="$RUNNER_TEMP/d2q9-fs-oracle"
+          git init -q "$reference_dir"
+          git -C "$reference_dir" fetch --depth=1 https://github.com/Maarten-vd-Sande/lbm.git "$revision"
+          git -C "$reference_dir" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$reference_dir" rev-parse HEAD)" = "$revision"
+          python -m pip install "numba==0.68.1"
+          echo "TENSORLBM_D2Q9_OSS_ROOT=$reference_dir" >> "$GITHUB_ENV"
       - name: Record test environment
         if: always()
         run: |

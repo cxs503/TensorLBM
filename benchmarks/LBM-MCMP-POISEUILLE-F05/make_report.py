@@ -6,6 +6,7 @@ Zero hand-copy: every number is read from
   ref.json / verdict.json
 Figures are embedded as base64 PNG.
 """
+
 import base64
 import json
 import os
@@ -24,11 +25,14 @@ err = run["rel_error"]
 gates = run["gates"]
 p = run["params"]
 
+
 def pct(x):
-    return f"{x*100:.2f}%"
+    return f"{x * 100:.2f}%"
+
 
 def mark(ok):
     return "PASS" if ok else "FAIL"
+
 
 # 100k derived
 H = 31.0
@@ -41,17 +45,26 @@ long_ifc_err = abs(long_frac - 0.5) / 0.5
 # ---- figures (base64) ----
 figs = []
 for name, cap in [
-    ("profile.png", "Streamwise velocity profile (30k R2, red) vs the closed-form "
-                   "two-layer Poiseuille parabola (black, H=31). The LBM profile is "
-                   "skewed toward the (buggy, 3x-less-viscous) upper layer and peaks "
-                   "~53% above the analytic u_max."),
-    ("convergence.png", "100k-step steady-state diagnostic: Q1+Q2, u_max and the "
-                       "spurious transverse current all plateau (steady from ~50k) "
-                       "yet remain ~50% above the analytic reference -- a systematic "
-                       "error, not a transient."),
-    ("interface.png", "Interface (heavy-fraction alpha) profile at 30k: the flow stays "
-                     "stratified (phi_contrast=1.0) and the interface sits at fraction "
-                     "0.490 of H (ref 0.5, err 1.98%) -- the only passing gate."),
+    (
+        "profile.png",
+        "Streamwise velocity profile (30k R2, red) vs the closed-form "
+        "two-layer Poiseuille parabola (black, H=31). The LBM profile is "
+        "skewed toward the (buggy, 3x-less-viscous) upper layer and peaks "
+        "~53% above the analytic u_max.",
+    ),
+    (
+        "convergence.png",
+        "100k-step steady-state diagnostic: Q1+Q2, u_max and the "
+        "spurious transverse current all plateau (steady from ~50k) "
+        "yet remain ~50% above the analytic reference -- a systematic "
+        "error, not a transient.",
+    ),
+    (
+        "interface.png",
+        "Interface (heavy-fraction alpha) profile at 30k: the flow stays "
+        "stratified (phi_contrast=1.0) and the interface sits at fraction "
+        "0.490 of H (ref 0.5, err 1.98%) -- the only passing gate.",
+    ),
 ]:
     fp = os.path.join(HERE, "figures", name)
     if os.path.exists(fp):
@@ -60,9 +73,9 @@ for name, cap in [
 
 md = f"""# LBM-MCMP-POISEUILLE-F05 (R2) — MCMP symmetric stratified Poiseuille, f=0.5, M=1
 
-**Verdict: FAIL** — u_max +{pct(err['u_max'])}, Q_total +{pct(err['Q_total'])},
-u_interface +{pct(err['u_interface'])} (all far above the 5%/10% tolerances);
-spurious current {err['spurious_current']:.3f} (threshold 0.005). Root cause is a
+**Verdict: FAIL** — u_max +{pct(err["u_max"])}, Q_total +{pct(err["Q_total"])},
+u_interface +{pct(err["u_interface"])} (all far above the 5%/10% tolerances);
+spurious current {err["spurious_current"]:.3f} (threshold 0.005). Root cause is a
 **benchmark-harness tau_upper formula bug** (upper layer ran 3x less viscous than
 specified), not a solver defect.
 
@@ -110,15 +123,15 @@ verified H=31 refs are used: u_max=0.0360375, Q_total=0.744775, u_interface=0.03
 
 | quantity | ref | got (30k) | rel err | tol | gate |
 |---|---|---|---|---|---|
-| u_max | {R['u_max']:.6f} | {got['u_max']:.6f} | {pct(err['u_max'])} | 5% | {mark(gates['u_max'])} |
-| Q_total | {R['Q_total']:.6f} | {got['Q_total']:.6f} | {pct(err['Q_total'])} | 10% | {mark(gates['Q_total'])} |
-| u_interface | {R['u_interface']:.6f} | {got['u_interface']:.6f} | {pct(err['u_interface'])} | 5% | {mark(gates['u_interface'])} |
-| interface_position | {R['interface_position']:.3f} | {got['interface_position']:.5f} | {pct(err['interface_position'])} | 5% | {mark(gates['interface_position'])} |
-| spurious_current | <0.005 | {err['spurious_current']:.4f} | (abs) | 0.005 | {mark(gates['spurious_current'])} |
-| steady (30k) | - | {gates['steady']} | - | - | {mark(gates['steady'])} |
+| u_max | {R["u_max"]:.6f} | {got["u_max"]:.6f} | {pct(err["u_max"])} | 5% | {mark(gates["u_max"])} |
+| Q_total | {R["Q_total"]:.6f} | {got["Q_total"]:.6f} | {pct(err["Q_total"])} | 10% | {mark(gates["Q_total"])} |
+| u_interface | {R["u_interface"]:.6f} | {got["u_interface"]:.6f} | {pct(err["u_interface"])} | 5% | {mark(gates["u_interface"])} |
+| interface_position | {R["interface_position"]:.3f} | {got["interface_position"]:.5f} | {pct(err["interface_position"])} | 5% | {mark(gates["interface_position"])} |
+| spurious_current | <0.005 | {err["spurious_current"]:.4f} | (abs) | 0.005 | {mark(gates["spurious_current"])} |
+| steady (30k) | - | {gates["steady"]} | - | - | {mark(gates["steady"])} |
 
 100k-step steady-state diagnostic (round-1 data, valid: solver/harness byte-identical):
-steady={long['steady']}, Q_total err {pct(long_q_err)}, u_max err {pct(long_um_err)},
+steady={long["steady"]}, Q_total err {pct(long_q_err)}, u_max err {pct(long_um_err)},
 spurious {long_sp:.3f}, interface_position err {pct(long_ifc_err)}.
 
 ## 4. Result figures
@@ -148,11 +161,11 @@ spurious {long_sp:.3f}, interface_position err {pct(long_ifc_err)}.
 
 | quantity | rel err | <3%? |
 |---|---|---|
-| u_max | {pct(err['u_max'])} | NO |
-| Q_total | {pct(err['Q_total'])} | NO |
-| u_interface | {pct(err['u_interface'])} | NO |
-| interface_position | {pct(err['interface_position'])} | NO ({pct(err['interface_position'])} > 3%) |
-| spurious_current | {err['spurious_current']:.3f} (abs, thr 0.005) | NO |
+| u_max | {pct(err["u_max"])} | NO |
+| Q_total | {pct(err["Q_total"])} | NO |
+| u_interface | {pct(err["u_interface"])} | NO |
+| interface_position | {pct(err["interface_position"])} | NO ({pct(err["interface_position"])} > 3%) |
+| spurious_current | {err["spurious_current"]:.3f} (abs, thr 0.005) | NO |
 
 **None of the key quantities is within 3% of the baseline.** The case FAILs all gates
 except interface_position (1.98%, which is <3% but the other gates dominate the

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "main_revision": "8fa194aab539d04452eb09516cf6fa168596f0d5",
+  "candidate_parent": "b9ceb4e3f15da9b6bf0a9a361b771ab58eed3357",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "registered_case_id": "campaign:xval_oracle_minimal_d2q9_fs",
+  "entries": [
+    {
+      "old_path": ".github/workflows/ci.yml",
+      "new_path": ".github/workflows/ci.yml",
+      "original_git_blob": "673b4663e4f6043a174bc70a5e8963dec87bcdf7",
+      "original_sha256": "cd88931588bfe091663912254a64b8e111c4f9a77e84d4f2a41e2a6135033e7e",
+      "candidate_sha256": "9bcea64059d6f24a7648f15f4b0d1a7b073ed92d9cfbd442fe1c7b426fc0f4e5"
+    },
+    {
+      "old_path": "tests/test_xval_oracle_minimal_d2q9_fs.py",
+      "new_path": "tests/test_xval_oracle_minimal_d2q9_fs.py",
+      "original_git_blob": "724f085e9e699bc1678298d02d8cc93a13454d8b",
+      "original_sha256": "d49c10cb26883d9b5bb2ace7392f279299632807e5449eb0adb93b9348c27794",
+      "candidate_sha256": "a55e1986796509e79f9f488cc921084ef13f52129aaf2ecb44fa5c73c2e157e8"
+    }
+  ],
+  "upstream": {
+    "url": "https://github.com/Maarten-vd-Sande/lbm",
+    "commit": "573a01c4d2e6321f3634ff271adca4ce91872e6f",
+    "lbm_source_sha256": {
+      "init.py": "aff2ffa1403d70731eceeaa707b97faa36c32f19d51ef394ebcb0f618cb35b65",
+      "streamcollide.py": "6d9d5315da97a10fa3d77408ad70d55845be8f87a8c4f7fc558ac2fcac1cb926",
+      "time_evolve.py": "5f1a9dcd764f47cf03d9cefb5a095f027a7bdc8e7d9a8e64661de32fca328ae3",
+      "update_types.py": "58be1e813fed9b7a2b27e9acbaee4fa808058a390080d287acdd1d349b08c780",
+      "util.py": "867f8370c9e18bce33b30709f340093bc42bf69f5a69a28c31ae3b3ee7253afb"
+    },
+    "hash_record": "xval/benchmark_method_selection/oss_crosscheck.json",
+    "numba": "0.68.1",
+    "numpy_local": "2.5.5"
+  },
+  "compatibility": {
+    "old_failure": "PermissionError reading the workstation-only /root/oss-cache path",
+    "hosted_failure_run": 47916603158,
+    "configured_root": "TENSORLBM_D2Q9_OSS_ROOT",
+    "configured_path_behavior": "Missing or inaccessible configured snapshots fail the test.",
+    "local_default_behavior": "The original workstation cache path remains available as the fallback. If inaccessible, the unconfigured optional comparison is explicitly skipped.",
+    "solver_changed": false,
+    "reference_bridge": "The test imports the real Numba dispatcher and restores the module import state after the comparison."
+  },
+  "local_comparison": {
+    "test": "test_port_matches_upstream_snapshot",
+    "grid": [
+      40,
+      24
+    ],
+    "steps": 5,
+    "flags_equal": true,
+    "max_population_abs_difference": 8.940696716308594e-08,
+    "max_mass_abs_difference": 3.5762786865234375e-07,
+    "max_velocity_abs_difference": 9.31012659743935e-08,
+    "liquid_inventory_abs_difference": 0.0,
+    "field_abs_tolerance": 1e-05,
+    "inventory_abs_tolerance": 0.0001
+  },
+  "scientific_acceptance": "not_evaluated",
+  "scope": "Static-column upstream/port parity. No replay of the preregistered dam-break resolution ladder."
+}

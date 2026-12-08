@@ -105,8 +105,11 @@ def main(argv=None) -> int:
     half = args.f * H_eff + 0.5  # float tanh centre -> interface at fraction f
     tau_upper = compute_tau_upper(TAU_LOWER, args.M)  # nu_upper = M*nu_lower (cs^2 cancels)
 
-    print(f"[F05] ny={ny} nx={NX} M={args.M:g} f={args.f:g} H_eff={H_eff:g} half={half:g} "
-          f"tau_lower={TAU_LOWER} tau_upper={tau_upper:.6f} steps={args.steps}", flush=True)
+    print(
+        f"[F05] ny={ny} nx={NX} M={args.M:g} f={args.f:g} H_eff={H_eff:g} half={half:g} "
+        f"tau_lower={TAU_LOWER} tau_upper={tau_upper:.6f} steps={args.steps}",
+        flush=True,
+    )
 
     rec = run_case(
         ny=ny,
@@ -176,11 +179,24 @@ def main(argv=None) -> int:
         anchor="BENCH-LBM-MCMP-POISEUILLE-F05",
         model=args.model,
         params=dict(
-            ny=ny, nx=NX, M=args.M, f=args.f, H_eff=H_eff, half=half,
-            tau_lower=TAU_LOWER, tau_upper=tau_upper, G_x=G_X, G_12=G_12,
-            u_eq=U_EQ, force_scheme=FORCE_SCHEME, rho_heavy=RHO_HEAVY,
-            rho_light=RHO_LIGHT, interface_width=INTERFACE_WIDTH,
-            steps=args.steps, wall_mode="mirror", sc_form="standard",
+            ny=ny,
+            nx=NX,
+            M=args.M,
+            f=args.f,
+            H_eff=H_eff,
+            half=half,
+            tau_lower=TAU_LOWER,
+            tau_upper=tau_upper,
+            G_x=G_X,
+            G_12=G_12,
+            u_eq=U_EQ,
+            force_scheme=FORCE_SCHEME,
+            rho_heavy=RHO_HEAVY,
+            rho_light=RHO_LIGHT,
+            interface_width=INTERFACE_WIDTH,
+            steps=args.steps,
+            wall_mode="mirror",
+            sc_form="standard",
         ),
         ref=R,
         got=dict(
@@ -208,12 +224,22 @@ def main(argv=None) -> int:
 
     print("\n" + "=" * 70)
     print(f"VERDICT: {verdict}")
-    print(f"  finite={rec['finite']}  steady={rec['steady']}  stratified={rec['stratified']}  "
-          f"phi_contrast={rec['phi_contrast']:.3f}")
-    print(f"  u_max:      got={u_max_mix:.6f}  ref={R['u_max']:.6f}  err={err['u_max']*100:.3f}%  (tol {TOL_UMAX*100:.0f}%)")
-    print(f"  Q_total:    got={Q_mix:.6f}  ref={R['Q_total']:.6f}  err={err['Q_total']*100:.3f}%  (tol {TOL_Q*100:.0f}%)")
-    print(f"  u_interface:got={u_interface:.6f}  ref={R['u_interface']:.6f}  err={err['u_interface']*100:.3f}%  (tol {TOL_UIFC*100:.0f}%)")
-    print(f"  interface:  got={final_fraction:.5f}  ref={args.f}  err={ifc_err*100:.3f}%  (tol {TOL_IFC*100:.0f}%)")
+    print(
+        f"  finite={rec['finite']}  steady={rec['steady']}  stratified={rec['stratified']}  "
+        f"phi_contrast={rec['phi_contrast']:.3f}"
+    )
+    print(
+        f"  u_max:      got={u_max_mix:.6f}  ref={R['u_max']:.6f}  err={err['u_max'] * 100:.3f}%  (tol {TOL_UMAX * 100:.0f}%)"
+    )
+    print(
+        f"  Q_total:    got={Q_mix:.6f}  ref={R['Q_total']:.6f}  err={err['Q_total'] * 100:.3f}%  (tol {TOL_Q * 100:.0f}%)"
+    )
+    print(
+        f"  u_interface:got={u_interface:.6f}  ref={R['u_interface']:.6f}  err={err['u_interface'] * 100:.3f}%  (tol {TOL_UIFC * 100:.0f}%)"
+    )
+    print(
+        f"  interface:  got={final_fraction:.5f}  ref={args.f}  err={ifc_err * 100:.3f}%  (tol {TOL_IFC * 100:.0f}%)"
+    )
     print(f"  spurious:   got={spurious_ratio:.6f}  (threshold {SPURIOUS_THRESH})")
     print(f"  wrote {args.out}")
     print("=" * 70)

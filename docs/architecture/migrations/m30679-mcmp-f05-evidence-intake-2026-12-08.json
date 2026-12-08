@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "main_revision": "453e478147ae36bcfa0fe54d5e53b88f40df59af",
+  "main_tree": "36eca5ffe0dd2abe2029df3b2f37c28186004180",
+  "source_pr": 3333,
+  "registered_case_id": "campaign:LBM-MCMP-POISEUILLE-F05",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_canonical_source_tree": "6e7d09bb92a9349aab3ed3ed5d81bb462e3665cd",
+  "compatibility": {
+    "live_reference": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py",
+    "frozen_reference": "development/verification/mcmp_velocity_mixing/reference/analytic.py",
+    "historical_renderer": "development/verification/mcmp_velocity_mixing/analyze.py",
+    "reason": "The additive F05 tau helper is kept at its published path. The older renderer reads its original, checksum-pinned analytic input.",
+    "previous_failed_job": 147073865627,
+    "offline_renderer_replay": {
+      "same_environment_before_after": {
+        "png": 5,
+        "json_or_tables": 3,
+        "byte_identical": true
+      },
+      "committed_asset_parity_in_local_environment": "3 of 8 byte-identical. No archived outputs overwritten."
+    },
+    "analytic_reference_replay": "ref_computation.py regenerated ref.json byte for byte."
+  },
+  "historical_record": {
+    "status": "FAIL",
+    "failing_gate": "spurious_current",
+    "reported_spurious_current_ratio": 0.278906397358428,
+    "ratio_limit": 0.005,
+    "missing_raw_artifacts": [
+      "runs/mcmp_poiseuille_f05_r3_fixed.json"
+    ],
+    "scope": "Original historical verdict and reference are kept, without scientific promotion."
+  },
+  "current_scientific_acceptance": "not_evaluated",
+  "entries": [
+    {
+      "source_revision": "453e478147ae36bcfa0fe54d5e53b88f40df59af",
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-F05/case.json",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-F05/case.json",
+      "original_git_blob": "da6302432a3aca0dd3211c5512e87dc7603f7664",
+      "original_sha256": "05e164cacf3f9a8cb5d3bb53ab9b53c0ef238711fa054a81929c8dc3c5320268",
+      "current_sha256": "05e164cacf3f9a8cb5d3bb53ab9b53c0ef238711fa054a81929c8dc3c5320268",
+      "byte_identical": true
+    },
+    {
+      "source_revision": "453e478147ae36bcfa0fe54d5e53b88f40df59af",
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-F05/make_figures.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-F05/make_figures.py",
+      "original_git_blob": "51991240a477ac9906860d2eff3fb17e693d951f",
+      "original_sha256": "117ee4e48e7e8059641d657fd574368ed67674199a3b11ab86cc111d88431640",
+      "current_sha256": "4b6e27bcef001f973d3734f20760454b30dbf8ec9058a625f87e548d5ef83e09",
+      "byte_identical": false,
+      "verification": "Same AST after ignoring the reordered top-level imports."
+    },
+    {
+      "source_revision": "453e478147ae36bcfa0fe54d5e53b88f40df59af",
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-F05/make_report.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-F05/make_report.py",
+      "original_git_blob": "ad5429d74ce4547a40140293c80e8083388ed624",
+      "original_sha256": "2df3cfbc8139689e1f5b9a613af17dbc6047ef0f07056a0270c32e5dbc9075e6",
+      "current_sha256": "3c8536a09ad39f6b962f64f0e71d06deb2d428bd1dea4d61afcba0b47b819cb3",
+      "byte_identical": false,
+      "verification": "Same Python AST."
+    },
+    {
+      "source_revision": "453e478147ae36bcfa0fe54d5e53b88f40df59af",
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-F05/make_verdict.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-F05/make_verdict.py",
+      "original_git_blob": "aadcf017d0b317d260d180e500abf229b82377c9",
+      "original_sha256": "ef88c4258ebec52e36b628d6a7d8fbda5fdd37eb58ffd327134b196220f73290",
+      "current_sha256": "000aca47f10b807f42e08f2cd3d59cc18ea2e16b7e72bc6d72781045bfb95f9d",
+      "byte_identical": false,
+      "verification": "Same Python AST."
+    },
+    {
+      "source_revision": "453e478147ae36bcfa0fe54d5e53b88f40df59af",
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-F05/ref.json",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-F05/ref.json",
+      "original_git_blob": "4c6ffdb17f10b9ccbc07df09ab4749b812e64c25",
+      "original_sha256": "911d05306e431f85af1c378362a1a4c33003d49aff73ce3f2a0f2f63bf3ef352",
+      "current_sha256": "911d05306e431f85af1c378362a1a4c33003d49aff73ce3f2a0f2f63bf3ef352",
+      "byte_identical": true
+    },
+    {
+      "source_revision": "453e478147ae36bcfa0fe54d5e53b88f40df59af",
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-F05/ref_computation.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-F05/ref_computation.py",
+      "original_git_blob": "ccfa735875e98e008e9ebd5ae2642a50f3634e32",
+      "original_sha256": "c72062506767cca602bb672ea74c2c0b53d696892b605bfcd56c2e96db45b3ab",
+      "current_sha256": "70787ef3a6027baee98bb782569d1fa21c3a136c04243fc9348897b28c6ee0f8",
+      "byte_identical": false,
+      "verification": "Same Python AST."
+    },
+    {
+      "source_revision": "453e478147ae36bcfa0fe54d5e53b88f40df59af",
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-F05/run.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-F05/run.py",
+      "original_git_blob": "8b706ab4fb824fb1d47b6f8721571ea88dc69142",
+      "original_sha256": "20122e6164def9f485d274787602c45d57301fcc58e92ca0f64b50d0e5f8c31b",
+      "current_sha256": "625ee031e27c1c6bf70c09a6f21d55eac84c49fa5eda58a0f9c0e794a804f79a",
+      "byte_identical": false,
+      "verification": "Same Python AST."
+    },
+    {
+      "source_revision": "453e478147ae36bcfa0fe54d5e53b88f40df59af",
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-F05/steady_state_diagnostic.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-F05/steady_state_diagnostic.py",
+      "original_git_blob": "c4910087dbd237210e0d2cbed46f3de1c40de228",
+      "original_sha256": "e53fd5a214b6ab1bc8fa08ed5071f106cfcceac72b2d6805544d62281c30b350",
+      "current_sha256": "4f5370cd3a4a7e8b967fdb26c3fd586a6cc2de0d21b172ae8dee03bb98f7325a",
+      "byte_identical": false,
+      "verification": "Same Python AST."
+    },
+    {
+      "source_revision": "453e478147ae36bcfa0fe54d5e53b88f40df59af",
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-F05/verdict.json",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-F05/verdict.json",
+      "original_git_blob": "0e292de598b13dea8ae93ac9a0197e8c56ce4853",
+      "original_sha256": "2bd8c96649538f15664b6081204780f01957516e1ce712b17f7a65393d1a7385",
+      "current_sha256": "2bd8c96649538f15664b6081204780f01957516e1ce712b17f7a65393d1a7385",
+      "byte_identical": true
+    },
+    {
+      "source_revision": "453e478147ae36bcfa0fe54d5e53b88f40df59af",
+      "old_path": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py",
+      "new_path": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py",
+      "original_git_blob": "ac22dd215c0379c0cb097ee9d2c29543f0b37bb9",
+      "original_sha256": "4b1e3d3e4009aae51a61b91bdf0fbe11879716bf077f9fa5bb55ae1752e2754b",
+      "current_sha256": "f8b27ebef3a1b408fc469dac21ede0c06c6c69883e3854c8c6455da059121069",
+      "byte_identical": false,
+      "verification": "Same Python AST."
+    },
+    {
+      "source_revision": "453e478147ae36bcfa0fe54d5e53b88f40df59af",
+      "old_path": "tests/test_mcmp_poiseuille_f05_tau_upper.py",
+      "new_path": "tests/test_mcmp_poiseuille_f05_tau_upper.py",
+      "original_git_blob": "bcacdb7e4ce2f73c88644b56dc0ee61082a3cb9c",
+      "original_sha256": "a06b4b4ac7a5074800977b22f1eddd52aa117f548a788c2aad31285ebe3d229a",
+      "current_sha256": "9aa863130c12686bbfa328800177751c9db4eb516fce69a2f4dbc80be6f0cf99",
+      "byte_identical": false,
+      "verification": "Same Python AST."
+    },
+    {
+      "source_revision": "8fa194aab539d04452eb09516cf6fa168596f0d5",
+      "old_path": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py",
+      "new_path": "development/verification/mcmp_velocity_mixing/reference/analytic.py",
+      "original_git_blob": "a342cf7afcd885339eac3dae24d5831ea1e30695",
+      "original_sha256": "add2a6a1e65e5e7ea60b2b3ae1b905ef1104f0f40f979534748ec1c680f57bc6",
+      "current_sha256": "add2a6a1e65e5e7ea60b2b3ae1b905ef1104f0f40f979534748ec1c680f57bc6",
+      "byte_identical": true
+    },
+    {
+      "source_revision": "8fa194aab539d04452eb09516cf6fa168596f0d5",
+      "old_path": "development/verification/mcmp_velocity_mixing/analyze.py",
+      "new_path": "development/verification/mcmp_velocity_mixing/analyze.py",
+      "original_git_blob": "b2e8aac1be9a472b46bc1a2421147865163c05e2",
+      "original_sha256": "1e0e5ca972cd731a6112b94cb19dce6e982b84e3f63daa2c710845d48b1657ba",
+      "current_sha256": "c1bad3be259cefdffbef0935a4886e36055ef175b8f6f4a2a42696a1c54474e4",
+      "byte_identical": false
+    },
+    {
+      "source_revision": "453e478147ae36bcfa0fe54d5e53b88f40df59af",
+      "old_path": "benchmarks/cross_validation/mcmp_velocity_mixing/benchmark_case.json",
+      "new_path": "benchmarks/cross_validation/mcmp_velocity_mixing/benchmark_case.json",
+      "byte_identical": false,
+      "original_git_blob": "957813dbe290a65fe761090e88f6a11b0bbf69cd",
+      "original_sha256": "695c7351ecef05f31db7f3135ca211add28d54247f87c63338c4d39c76bb68ce",
+      "current_sha256": "c5065ce9ebd1295cf18d9d8c304fbd3a0c59f1536026af9683793ba01f161ac4",
+      "verification": "Registry now exposes the newly shared live analytic and the separate historical snapshot."
+    },
+    {
+      "source_revision": "453e478147ae36bcfa0fe54d5e53b88f40df59af",
+      "old_path": "tests/test_benchmark_registry.py",
+      "new_path": "tests/test_benchmark_registry.py",
+      "byte_identical": false,
+      "original_git_blob": "7c801c02d9262418e59346ef567f5981c81616bc",
+      "original_sha256": "965f509b752347f4d937605d36e86d4696789c4d0b1d6dc5e19903c7bd754b74",
+      "current_sha256": "11d65ea38c33462851d29ba94b32e0d872773ce62ae44c8fa6035b8ca7df2422",
+      "verification": "Registry now exposes the newly shared live analytic and the separate historical snapshot."
+    }
+  ]
+}

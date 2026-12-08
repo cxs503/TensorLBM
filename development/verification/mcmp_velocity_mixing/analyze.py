@@ -28,12 +28,14 @@ import matplotlib.pyplot as plt  # noqa: E402
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO))
-sys.path.insert(0, str(REPO / "benchmarks" / "verified" / "mcmp_stratified_poiseuille"))
 
 ART = HERE / "artifacts"
 FIG = HERE / "figures"
 
-from analytic import layered_poiseuille, layer_viscosities  # noqa: E402
+from development.verification.mcmp_velocity_mixing.reference.analytic import (  # noqa: E402
+    layer_viscosities,
+    layered_poiseuille,
+)
 
 G_X = 5e-5
 OWNER_TOL = 0.15   # owner precision standard: > 15% is not acceptable
