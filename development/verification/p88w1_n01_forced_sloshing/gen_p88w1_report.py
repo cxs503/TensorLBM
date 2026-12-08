@@ -3,7 +3,7 @@
 Every number in the markdown is formatted from the campaign JSON (zero hand-copy);
 the verdict table is derived from the same criterion dictionaries the tests read.
 
-    python scripts/gen_p88w1_report.py --artifacts artifacts/p88w1
+    python development/verification/p88w1_n01_forced_sloshing/gen_p88w1_report.py --artifacts artifacts/p88w1
 """
 
 from __future__ import annotations
@@ -48,8 +48,8 @@ def build(camp: dict, fig_dir: str) -> str:
     )
     A("")
     A(
-        "> 本报告的全部数字由 `scripts/gen_p88w1_report.py` 从 `artifacts/p88w1/campaign.json` "
-        "（及同目录 `*.npz` 时历）程序化注入，零手抄；图由 `scripts/make_p88w1_figures.py` "
+        "> 本报告的全部数字由 `development/verification/p88w1_n01_forced_sloshing/gen_p88w1_report.py` 从 `artifacts/p88w1/campaign.json` "
+        "（及同目录 `*.npz` 时历）程序化注入，零手抄；图由 `development/verification/p88w1_n01_forced_sloshing/make_p88w1_figures.py` "
         "从同一批工件生成。"
     )
     A("")
@@ -151,7 +151,7 @@ def build(camp: dict, fig_dir: str) -> str:
     A("| 液舱层 | `tensorlbm.sloshing_resonance.tank2d`（P87W2-N01，**未改动**）：几何、Froude/Mach 一致标定、测量 | REAL |")
     A("| 受迫扫描层 | `tensorlbm.sloshing_forced`（本节点新增）：工况规格、谐波识别、压力/爬高度量、判据 | REAL |")
     A("| 解析锚 | `tensorlbm.sloshing_forced.theory`（色散、受迫 RAO、有限时长时间参考 ODE、压力界） | REAL |")
-    A("| 图 / 报告 | `scripts/make_p88w1_figures.py`、`scripts/gen_p88w1_report.py`（本文由 JSON 注入） | — |")
+    A("| 图 / 报告 | `development/verification/p88w1_n01_forced_sloshing/make_p88w1_figures.py`、`development/verification/p88w1_n01_forced_sloshing/gen_p88w1_report.py`（本文由 JSON 注入） | — |")
     A("")
     A("### 2.2 格子标定（GCI 的前提）")
     A("")

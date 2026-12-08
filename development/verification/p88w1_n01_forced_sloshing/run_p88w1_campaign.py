@@ -1,10 +1,10 @@
 """Run the P88W1-N01 forced-sloshing campaign and regenerate report + figures.
 
-    python scripts/run_p88w1_campaign.py --workers 10
+    python development/verification/p88w1_n01_forced_sloshing/run_p88w1_campaign.py --workers 10
 
 Steps: campaign (cases in ``tensorlbm.sloshing_forced.campaign.case_table``) ->
-figures (``scripts/make_p88w1_figures.py``) -> report + JSON summary
-(``scripts/gen_p88w1_report.py``).
+figures (``development/verification/p88w1_n01_forced_sloshing/make_p88w1_figures.py``) -> report + JSON summary
+(``development/verification/p88w1_n01_forced_sloshing/gen_p88w1_report.py``).
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 
 
 def main(argv=None) -> int:
@@ -37,11 +37,11 @@ def main(argv=None) -> int:
             check=True, cwd=ROOT, env=run_env,
         )
     subprocess.run(
-        [sys.executable, "scripts/make_p88w1_figures.py", "--artifacts", str(args.artifacts)],
+        [sys.executable, "development/verification/p88w1_n01_forced_sloshing/make_p88w1_figures.py", "--artifacts", str(args.artifacts)],
         check=True, cwd=ROOT, env=run_env,
     )
     subprocess.run(
-        [sys.executable, "scripts/gen_p88w1_report.py", "--artifacts", str(args.artifacts)],
+        [sys.executable, "development/verification/p88w1_n01_forced_sloshing/gen_p88w1_report.py", "--artifacts", str(args.artifacts)],
         check=True, cwd=ROOT, env=run_env,
     )
     return 0

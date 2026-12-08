@@ -6,6 +6,9 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P88W1-N01 forced-sloshing tools ledger](migrations/p88w1-n01-forced-sloshing-tools-2026-12-08.json)
+archives all three campaign tools and preserves the published report and its machine-written summary.
+
 The [P142W3-N01 LNG sloshing report ledger](migrations/p142w3-n01-lng-report-placement-2026-12-08.json)
 places both renderers under development, preserves the report URL, and records the missing data and figures.
 

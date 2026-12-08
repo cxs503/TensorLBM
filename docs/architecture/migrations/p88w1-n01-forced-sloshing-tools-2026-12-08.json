@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "main_revision": "f7bd685ae12eaebd27107972565839d62e912624",
+  "candidate_parent": "61937cdb5e0de1838fbf0fcdaad461e5034675a4",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_tracked_scripts": 371,
+  "parent_tracked_scripts": 369,
+  "candidate_tracked_scripts": 366,
+  "entries": [
+    {
+      "old_path": "scripts/gen_p88w1_report.py",
+      "new_path": "development/verification/p88w1_n01_forced_sloshing/gen_p88w1_report.py",
+      "original_git_blob": "03b65c6e74499fbcbe22e157496d0f74da33451e",
+      "original_sha256": "a7d4831abf5b65201d68a3992f1037cfb3de7183b554fcdd2250235c2d34c514",
+      "current_sha256": "cc4b7a5241a204eb653f85e20f9d20bf21c822199d62314fd8982a80e6c2709f",
+      "byte_identical": false,
+      "change": "Historical command paths and, for the orchestrator, the depth of the unchanged checkout root."
+    },
+    {
+      "old_path": "scripts/make_p88w1_figures.py",
+      "new_path": "development/verification/p88w1_n01_forced_sloshing/make_p88w1_figures.py",
+      "original_git_blob": "eac3864ed36be2bdbc8217d5cb4c224f54fa8fce",
+      "original_sha256": "57d6b23de5dc1fbde2fabbb39f8acb3a4c73eaeaccd43764134517a0aabf038c",
+      "current_sha256": "4d555f6ba63641335ada20c4d2f0feb8760a939f0854c4aab2902e5245afb8e7",
+      "byte_identical": false,
+      "change": "Historical command paths and, for the orchestrator, the depth of the unchanged checkout root."
+    },
+    {
+      "old_path": "scripts/run_p88w1_campaign.py",
+      "new_path": "development/verification/p88w1_n01_forced_sloshing/run_p88w1_campaign.py",
+      "original_git_blob": "0b724135ee45019a3d19837dfd5cf0bbf1fd3798",
+      "original_sha256": "35062ad7b4037e20ee5eb5a7f1d1b37e51e3b644ec34feba9721a9f4fe3b6fa6",
+      "current_sha256": "a106d39503b27e814b406c9592a5d1331656442e99d1ea69bdf092c0936290c0",
+      "byte_identical": false,
+      "change": "Historical command paths and, for the orchestrator, the depth of the unchanged checkout root."
+    },
+    {
+      "old_path": "docs/P88W1_N01_sloshing_forced.md",
+      "new_path": "docs/P88W1_N01_sloshing_forced.md",
+      "original_git_blob": "c7108f66fc9476bb0e654701b1d59fa7e7bf7fa2",
+      "original_sha256": "0396aa6541aefbacee9e778583af69f700cecb901f690d7df822dd9b31a1720e",
+      "current_sha256": "51781b4cb2c1f16392f29939fc8e6ab3a7fbb322e2cf02ee88a1f0c617fede34",
+      "byte_identical": false,
+      "change": "Historical command paths and an original-input availability note."
+    },
+    {
+      "old_path": "docs/P88W1_N01_sloshing_forced.json",
+      "new_path": "docs/P88W1_N01_sloshing_forced.json",
+      "original_git_blob": "5bfd27fc472c2e06c15c48423d6b25e3fbcd35c8",
+      "original_sha256": "3043596cf69317c2d022f4effa91b0454b097f25a68e1e1f5363b95dbb977a83",
+      "current_sha256": "3043596cf69317c2d022f4effa91b0454b097f25a68e1e1f5363b95dbb977a83",
+      "byte_identical": true,
+      "change": "Published historical numerical summary preserved."
+    }
+  ],
+  "dependencies": [
+    "src/tensorlbm/sloshing_forced",
+    "NumPy",
+    "Matplotlib"
+  ],
+  "compatibility": {
+    "report_url": "docs/P88W1_N01_sloshing_forced.md",
+    "summary_url": "docs/P88W1_N01_sloshing_forced.json",
+    "run_output_default": "artifacts/p88w1",
+    "source_branch": "agent/m10395",
+    "missing_exact_campaign": "artifacts/p88w1/campaign.json",
+    "missing_raw_timeseries": [
+      "artifacts/p88w1/decay_m1.npz",
+      "artifacts/p88w1/decay_m1_noslip.npz",
+      "artifacts/p88w1/decay_m1_ul005.npz",
+      "artifacts/p88w1/decay_m2.npz",
+      "artifacts/p88w1/gci_ref_r1.00.npz",
+      "artifacts/p88w1/impact_x012_r1.00.npz",
+      "artifacts/p88w1/sweep_r0.60.npz",
+      "artifacts/p88w1/sweep_r0.70.npz",
+      "artifacts/p88w1/sweep_r0.80.npz",
+      "artifacts/p88w1/sweep_r0.90.npz",
+      "artifacts/p88w1/sweep_r1.00.npz",
+      "artifacts/p88w1/sweep_r1.10.npz",
+      "artifacts/p88w1/sweep_r1.20.npz",
+      "artifacts/p88w1/sweep_r1.40.npz",
+      "artifacts/p88w1/sweep_r1.75.npz"
+    ],
+    "missing_figures": [
+      "artifacts/p88w1/figures/fig1_resonance_curve.png",
+      "artifacts/p88w1/figures/fig2_free_decay_sensitivity.png",
+      "artifacts/p88w1/figures/fig3_pressure_and_waveform.png",
+      "artifacts/p88w1/figures/fig4_grid_convergence.png"
+    ]
+  },
+  "historical_record": {
+    "historical_passed": 6,
+    "historical_total": 9,
+    "historical_failed_gates": [
+      "b_pressure_linear",
+      "b_pressure_impact",
+      "d_grid_convergence"
+    ],
+    "experimental_comparison": "withheld",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "current_scientific_acceptance": "not_evaluated"
+}
