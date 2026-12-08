@@ -2,7 +2,7 @@
 """Assemble the campaign p40w2-n02 paper-grade report and publish it.
 
 Numbers are read back from ``artifacts/p40w2_n02/*.json`` (produced by
-``scripts/run_p40w2_n02_frontier.py``) -- nothing is transcribed by hand.
+``development/verification/p40w2_n02_multiphase_frontier/run_p40w2_n02_frontier.py``) -- nothing is transcribed by hand.
 Figures are base64-embedded from ``figures/p40w2_n02/*.png``.
 """
 
@@ -14,7 +14,7 @@ import os
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "p40w2_n02"
 FIG = ROOT / "figures" / "p40w2_n02"
 TITLE = "TensorLBM 多相流前沿验证面：VIV 锁定共振 · 空化动力学 · 非牛顿流变"
@@ -55,7 +55,7 @@ def main() -> int:
     A(f"# {TITLE}\n")
     A("> TensorLBM · 战役 p40w2-n02 · 全部数字由 `artifacts/p40w2_n02/*.json` "
       "程序化注入（零手抄）。模块 `src/tensorlbm/multiphase_frontier/`，"
-      "驱动 `scripts/run_p40w2_n02_frontier.py`，测试 "
+      "驱动 `development/verification/p40w2_n02_multiphase_frontier/run_p40w2_n02_frontier.py`，测试 "
       "`tests/test_multiphase_frontier.py`（31 项全绿，22 s）。\n")
 
     # ---------------------------------------------------------------- (1)

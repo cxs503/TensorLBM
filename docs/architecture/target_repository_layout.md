@@ -6,6 +6,11 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P40W2-N02 multiphase frontier ledger](migrations/p40w2-n02-multiphase-frontier-tools-2026-12-09.json)
+places the historical runner and report publisher under development. The
+published report retains its URL, and the case records the missing original
+files and the failed and withheld results.
+
 The [m30860 sphere drag ledger](migrations/m30860-sphere-drag-re50-evidence-intake-2026-12-09.json)
 registers the separate ten-step Re=50 diagnostic. Its failed drag gate,
 missing raw run and unpropagated viscosity input remain visible.

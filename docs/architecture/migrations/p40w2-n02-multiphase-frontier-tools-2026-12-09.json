@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "main_revision": "e0c1eb27080fc56a101e9400bd2aff9127aa12ff",
+  "main_tree": "f04fdf021bdfc403450ae333fdc6c80d04843f99",
+  "candidate_base_revision": "ee5fc1e005d83f05f2e2707af1400227f8e6e993",
+  "canonical_source_tree": "d034461c366a6194ad3a33152c2fc77c873d1331",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_tracked_script_paths": 360,
+  "tracked_script_paths_before": 356,
+  "tracked_script_paths_after": 354,
+  "registered_case_id": "xval:p40w2_n02_multiphase_frontier",
+  "entries": [
+    {
+      "old_path": "scripts/run_p40w2_n02_frontier.py",
+      "new_path": "development/verification/p40w2_n02_multiphase_frontier/run_p40w2_n02_frontier.py",
+      "original_git_blob": "1e149ebf1a5f2f51f3199beabc523fd777ecec04",
+      "original_sha256": "c9b70f79fe96bcab04ed428625826479365a23097a46e58b456186edef7054c8",
+      "original_size_bytes": 25863,
+      "current_sha256": "44246ad8da612a22bf8f532120aed5b5607b38dd707166c28ed3fd93148eda29",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/e0c1eb27080fc56a101e9400bd2aff9127aa12ff/scripts/run_p40w2_n02_frontier.py"
+    },
+    {
+      "old_path": "scripts/report_p40w2_n02.py",
+      "new_path": "development/verification/p40w2_n02_multiphase_frontier/report_p40w2_n02.py",
+      "original_git_blob": "8bdb70464371d0c471071bb0edd45215c4a5bdd9",
+      "original_sha256": "fe6482b1c177268b31edba0ca1e14465b86cbc5a96d493047e23665aa67fb9d8",
+      "original_size_bytes": 19703,
+      "current_sha256": "f75d2771d88285c9caea5041a4178e266c9ce2e770e0ad394367245c9dccead5",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/e0c1eb27080fc56a101e9400bd2aff9127aa12ff/scripts/report_p40w2_n02.py"
+    },
+    {
+      "old_path": "docs/P40W2_N02_multiphase_frontier.md",
+      "new_path": "docs/P40W2_N02_multiphase_frontier.md",
+      "original_git_blob": "12c8086f7816b19d6d83c659bebe3d56917028d2",
+      "original_sha256": "564d866e0614677fe7ce90e930cffb2d64cf1fb7d96efd77023a555ff9015a40",
+      "original_size_bytes": 14521,
+      "current_sha256": "746cad5984a47572995ddedc79d6f1eb4f951ccfa6ddc313d409b10eaef8be28",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/e0c1eb27080fc56a101e9400bd2aff9127aa12ff/docs/P40W2_N02_multiphase_frontier.md"
+    }
+  ],
+  "compatibility": {
+    "stable_report": "docs/P40W2_N02_multiphase_frontier.md",
+    "cli": "python development/verification/p40w2_n02_multiphase_frontier/run_p40w2_n02_frontier.py --help",
+    "compatibility_entry_for_legacy_scripts": "Commit-pinned original paths recorded above.",
+    "default_inputs": "artifacts/p40w2_n02/",
+    "default_figure_output": "figures/p40w2_n02/",
+    "dependencies": [
+      "numpy",
+      "matplotlib for figure generation",
+      "multiprocessing for VIV sweep",
+      "canonical tensorlbm.multiphase_frontier",
+      "historical publisher requires Tensor platform API access"
+    ],
+    "checks": {
+      "driver_help": "Byte-identical when invoked from outside the checkout.",
+      "path_defaults": "Identical repository, artifact and figure paths.",
+      "report_text": "Byte-identical after reversing the relocated driver reference.",
+      "runner_and_publisher": "Byte-identical after reversing path-only changes.",
+      "report_publisher": "Import and formatting checked without running the network publishing entry point."
+    }
+  },
+  "historical_evidence": {
+    "original_pull_request": "https://github.com/cxs503/TensorLBM/pull/1023",
+    "main_commit_introducing_report": "9493e85b7ad5b9cc5d85033ff80f6b05f58c5240",
+    "search_scope": "GitHub's change history for the three expected data and figure directories on main, and the original pull request's changed files.",
+    "historical_reported_failures": [
+      "Generalized Newtonian LBM channel diverged after viscosity feedback.",
+      "Multiple fixed-cylinder grid/observable combinations missed the recorded 3% gate.",
+      "Schnerr–Sauer closure differed from Rayleigh–Plesset dα/dt by a median of 0.991."
+    ],
+    "historical_withheld": [
+      "High-Reynolds-number VIV comparison against Trim and Chaplin experiments.",
+      "Quantitatively converged VIV amplitudes at U_r=6, 7 and 9."
+    ],
+    "current_scientific_acceptance": "not_evaluated",
+    "missing_original_results": [
+      "artifacts/p40w2_n02/rheology.json",
+      "artifacts/p40w2_n02/cavitation.json",
+      "artifacts/p40w2_n02/viv_fixed.json",
+      "artifacts/p40w2_n02/viv_sweep.json"
+    ],
+    "missing_original_figures": [
+      "docs/figures/p40w2_n02/cavitation_dynamics.png",
+      "docs/figures/p40w2_n02/rheology_profiles.png",
+      "docs/figures/p40w2_n02/viv_fixed_validation.png",
+      "docs/figures/p40w2_n02/viv_lockin_sweep.png",
+      "docs/figures/p40w2_n02/viv_vorticity.png"
+    ],
+    "original_figure_output_paths": [
+      "figures/p40w2_n02/cavitation_dynamics.png",
+      "figures/p40w2_n02/rheology_profiles.png",
+      "figures/p40w2_n02/viv_fixed_validation.png",
+      "figures/p40w2_n02/viv_lockin_sweep.png",
+      "figures/p40w2_n02/viv_vorticity.png"
+    ]
+  }
+}
