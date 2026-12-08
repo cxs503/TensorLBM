@@ -1,0 +1,10 @@
+{
+  "fw": 0.75,
+  "theta_meas": 61.6666764717528,
+  "status": "ok",
+  "n_contour": 0,
+  "drift_deg": 0.0,
+  "mass_rel_change": 2.3663388804969923e-05,
+  "theta_target": 0.75,
+  "rho_file": "CAL_0.75.npy"
+}

@@ -1,0 +1,229 @@
+{
+  "task": "LBM Shan-Chen contact angle vs Young's law verification (T2 r2)",
+  "mission_id": 30853,
+  "model": {
+    "method": "Shan-Chen (1994) multicomponent LBM, D2Q9, BGK",
+    "tau": 1.0,
+    "G": 5.0,
+    "psi": "psi_exp (SC94, from tensorlbm.multiphase)",
+    "rho_l": 1.957,
+    "rho_v": 0.1596,
+    "geometry": "sessile drop on no-slip bottom wall, periodic channel",
+    "nx": 128,
+    "ny": 64,
+    "wall_rows": 2,
+    "radius": 15.0
+  },
+  "psi_l": 0.8587183952331543,
+  "psi_v": 0.14751529693603516,
+  "steps_per_stage": 6000,
+  "conservation_metric": "total mass (all cells); the fluid-only mass is not conserved by construction because sessile_drop_state initialises solid cells at rho_l and they relax during the run",
+  "arm_A_young_naive": {
+    "stages": [
+      {
+        "theta_target_deg": 30.0,
+        "fw": 0.8890402855574767,
+        "theta_meas_deg": 26.824433027307617,
+        "rel_error": 0.10585223242307945,
+        "mass_rel_change": 4.221957139303987e-05,
+        "drift_deg": 0.0,
+        "status": "ok",
+        "n_contour": 0
+      },
+      {
+        "theta_target_deg": 60.0,
+        "fw": 0.5858927081071686,
+        "theta_meas_deg": 96.84076117701186,
+        "rel_error": 0.6140126862835309,
+        "mass_rel_change": 3.668676465806488e-05,
+        "drift_deg": 0.0,
+        "status": "ok",
+        "n_contour": 0
+      },
+      {
+        "theta_target_deg": 90.0,
+        "fw": 0.1717854162143373,
+        "theta_meas_deg": 180.0,
+        "rel_error": 1.0,
+        "mass_rel_change": 3.702724507252488e-05,
+        "drift_deg": 0.0,
+        "status": "ok",
+        "n_contour": 0
+      },
+      {
+        "theta_target_deg": 120.0,
+        "fw": -0.24232187567849395,
+        "theta_meas_deg": NaN,
+        "rel_error": null,
+        "mass_rel_change": NaN,
+        "drift_deg": NaN,
+        "status": "not_settable_young_fw_negative",
+        "n_contour": 0
+      },
+      {
+        "theta_target_deg": 150.0,
+        "fw": -0.5454694531288022,
+        "theta_meas_deg": NaN,
+        "rel_error": null,
+        "mass_rel_change": NaN,
+        "drift_deg": NaN,
+        "status": "not_settable_young_fw_negative",
+        "n_contour": 0
+      }
+    ],
+    "n_not_settable": 2,
+    "r2_theta": 0.9975519606683045,
+    "r2_cos": 0.9834745625289025,
+    "max_rel_error": 1.0,
+    "max_mass_rel_change": 4.221957139303987e-05,
+    "all_converged": false
+  },
+  "arm_B_huang2007_calibrated": {
+    "stages": [
+      {
+        "theta_target_deg": 30.0,
+        "fw": 0.8841754567315654,
+        "theta_meas_deg": 29.42755270441365,
+        "rel_error": 0.019081576519545014,
+        "mass_rel_change": 4.1879090978579864e-05,
+        "drift_deg": 0.0,
+        "status": "ok",
+        "n_contour": 0
+      },
+      {
+        "theta_target_deg": 60.0,
+        "fw": 0.75870671416722,
+        "theta_meas_deg": 59.79155794192157,
+        "rel_error": 0.0034740343013072088,
+        "mass_rel_change": 3.5835563621914885e-05,
+        "drift_deg": 0.0,
+        "status": "ok",
+        "n_contour": 0
+      },
+      {
+        "theta_target_deg": 90.0,
+        "fw": 0.618357505469949,
+        "theta_meas_deg": 90.08563571430668,
+        "rel_error": 0.0009515079367408437,
+        "mass_rel_change": 3.779332600505988e-05,
+        "drift_deg": 0.0,
+        "status": "ok",
+        "n_contour": 0
+      },
+      {
+        "theta_target_deg": 120.0,
+        "fw": 0.4827898795139611,
+        "theta_meas_deg": 121.01173990073269,
+        "rel_error": 0.008431165839439102,
+        "mass_rel_change": 3.540996310383989e-05,
+        "drift_deg": 0.0,
+        "status": "ok",
+        "n_contour": 0
+      },
+      {
+        "theta_target_deg": 150.0,
+        "fw": 0.3530748896990217,
+        "theta_meas_deg": 153.28605314343488,
+        "rel_error": 0.02190702095623256,
+        "mass_rel_change": 3.396292134238489e-05,
+        "drift_deg": 0.0,
+        "status": "ok",
+        "n_contour": 0
+      }
+    ],
+    "n_not_settable": 0,
+    "r2_theta": 0.999830579668579,
+    "r2_cos": 0.9999680126441081,
+    "max_rel_error": 0.02190702095623256,
+    "max_mass_rel_change": 4.1879090978579864e-05,
+    "all_converged": true
+  },
+  "calibration": {
+    "points": [
+      {
+        "fw": 0.15,
+        "theta_measured": 180.0,
+        "status": "ok"
+      },
+      {
+        "fw": 0.3,
+        "theta_measured": 180.0,
+        "status": "ok"
+      },
+      {
+        "fw": 0.45,
+        "theta_measured": 128.4156366322558,
+        "status": "ok"
+      },
+      {
+        "fw": 0.6,
+        "theta_measured": 93.79477200087302,
+        "status": "ok"
+      },
+      {
+        "fw": 0.75,
+        "theta_measured": 61.6666764717528,
+        "status": "ok"
+      },
+      {
+        "fw": 0.9,
+        "theta_measured": 24.190262657980398,
+        "status": "ok"
+      },
+      {
+        "fw": 0.0,
+        "theta_measured": NaN,
+        "status": "no-liquid"
+      }
+    ],
+    "valid_fw_values": [
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9
+    ],
+    "valid_cos_values": [
+      -1.0,
+      -1.0,
+      -0.6213616354872118,
+      -0.0661828549329582,
+      0.4746002191178571,
+      0.9121897688777021
+    ],
+    "slope_ratio": 2.2937486953515136,
+    "valid_range": [
+      0.15,
+      0.9
+    ]
+  },
+  "verdict": {
+    "arm_A_young_naive": {
+      "r2_theta": 0.9975519606683045,
+      "r2_cos": 0.9834745625289025,
+      "max_rel_error": 1.0,
+      "max_mass_rel_change": 4.221957139303987e-05,
+      "n_not_settable": 2,
+      "all_converged": false,
+      "pass_r2": true,
+      "pass_per_stage": false,
+      "pass_conservation": true,
+      "PASS": false
+    },
+    "arm_B_huang2007_calibrated": {
+      "r2_theta": 0.999830579668579,
+      "r2_cos": 0.9999680126441081,
+      "max_rel_error": 0.02190702095623256,
+      "max_mass_rel_change": 4.1879090978579864e-05,
+      "n_not_settable": 0,
+      "all_converged": true,
+      "pass_r2": true,
+      "pass_per_stage": true,
+      "pass_conservation": true,
+      "PASS": true
+    },
+    "primary_arm": "arm_A_young_naive",
+    "overall_PASS": false
+  }
+}
