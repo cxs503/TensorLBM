@@ -1,0 +1,144 @@
+{
+  "benchmark": "LBM-SPHERE-CREEP-OSEEN",
+  "anchor": "BENCH-LBM-SPHERE-CREEP-OSEEN",
+  "smoke": false,
+  "force_method": "momentum_exchange",
+  "mem_variant": "all",
+  "u_lb": 0.01,
+  "cases": [
+    {
+      "case": "Re0.1_D20",
+      "Re": 0.1,
+      "D_cells": 20,
+      "lattice": "D3Q19",
+      "collision": "BGK",
+      "force_method": "momentum_exchange",
+      "mem_variant": "all",
+      "u_lb": 0.01,
+      "u_lb_requested": 0.01,
+      "nu_lb": 2.0,
+      "tau": 6.499999999999998,
+      "Ma": 0.01732050807568877,
+      "domain_lu": [
+        80,
+        80,
+        80
+      ],
+      "total_cells": 512000,
+      "blockage_transverse": 0.25,
+      "pad_D": 1.5,
+      "steps_requested": 400,
+      "steps_done": 400,
+      "diverged": false,
+      "setup_s": 0.08,
+      "run_s": 80.73,
+      "ms_per_step": 201.82,
+      "ref": {
+        "Cd_Oseen": 249.00000000000003,
+        "Cd_Stokes": 240.0,
+        "Cd_SchillerNaumann": 247.4012061455429
+      },
+      "got": {
+        "Cd_MEM_window_mean": 109.12778410946869,
+        "Cd_MEM_alt_estimators": {
+          "cd_mem_standard": {
+            "window_mean": 109.12778410946869,
+            "last": 107.0614242125675
+          },
+          "cd_mem_galilean": {
+            "window_mean": 117.52223838139591,
+            "last": 115.29723595737256
+          },
+          "cd_mem_bgsub": {
+            "window_mean": 109.12778410946869,
+            "last": 107.0614242125675
+          },
+          "cd_mem_wet_node": {
+            "window_mean": 240.26617156146474,
+            "last": 235.7086747140802
+          },
+          "cd_mem_pair": {
+            "window_mean": 240.30568041126372,
+            "last": 235.7124996200154
+          }
+        },
+        "Cd_MEM_window_std": 2.3729888236561987,
+        "Cd_MEM_window_stability_pct": 2.1745047267484114,
+        "Cd_MEM_window_drift_pct": 3.191303571848931,
+        "Cd_MEM_last100": 109.12778410946869,
+        "Cl_window_mean": -0.07483890594547712,
+        "n_samples": 4,
+        "first_sample_step": 100,
+        "last_sample_step": 400
+      },
+      "output_dir": "/tmp/d20all_re01/re0.1_d20"
+    },
+    {
+      "case": "Re0.5_D20",
+      "Re": 0.5,
+      "D_cells": 20,
+      "lattice": "D3Q19",
+      "collision": "BGK",
+      "force_method": "momentum_exchange",
+      "mem_variant": "all",
+      "u_lb": 0.01,
+      "u_lb_requested": 0.01,
+      "nu_lb": 0.4,
+      "tau": 1.6999999999999997,
+      "Ma": 0.01732050807568877,
+      "domain_lu": [
+        80,
+        80,
+        80
+      ],
+      "total_cells": 512000,
+      "blockage_transverse": 0.25,
+      "pad_D": 1.5,
+      "steps_requested": 400,
+      "steps_done": 400,
+      "diverged": false,
+      "setup_s": 0.06,
+      "run_s": 73.55,
+      "ms_per_step": 183.871,
+      "ref": {
+        "Cd_Oseen": 57.0,
+        "Cd_Stokes": 48.0,
+        "Cd_SchillerNaumann": 52.47223781442398
+      },
+      "got": {
+        "Cd_MEM_window_mean": 49.12068663217885,
+        "Cd_MEM_alt_estimators": {
+          "cd_mem_standard": {
+            "window_mean": 49.12068663217885,
+            "last": 46.2278131329135
+          },
+          "cd_mem_galilean": {
+            "window_mean": 63.5678420517972,
+            "last": 59.824200189515054
+          },
+          "cd_mem_bgsub": {
+            "window_mean": 49.12068663217885,
+            "last": 46.2278131329135
+          },
+          "cd_mem_wet_node": {
+            "window_mean": 79.7602474081372,
+            "last": 75.30244096623852
+          },
+          "cd_mem_pair": {
+            "window_mean": 79.78512447491421,
+            "last": 75.30960507576796
+          }
+        },
+        "Cd_MEM_window_std": 3.0136343618371444,
+        "Cd_MEM_window_stability_pct": 6.135163346562259,
+        "Cd_MEM_window_drift_pct": 9.493574762916714,
+        "Cd_MEM_last100": 49.12068663217885,
+        "Cl_window_mean": -0.03618717075187308,
+        "n_samples": 4,
+        "first_sample_step": 100,
+        "last_sample_step": 400
+      },
+      "output_dir": "/tmp/d20all_re05/re0.5_d20"
+    }
+  ]
+}
