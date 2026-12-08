@@ -4,8 +4,8 @@
 **分支** `agent/m9017` ｜ **证据分级** 自由液面 LBM = REAL，解析锚（色散/Wagner/MLM/Dirlik）= REAL，
 实验对标 = WITHHELD（本仓无可用数字化模型试验数据，拒绝编造）。
 
-> 本报告全部数字由 `scripts/gen_p142w3_doc.py` 从 `runs/p142w3_n01/report_data.json`
-> 与 `runs/p142w3_n01/*.json` 程序化注入，零手抄；图由 `scripts/gen_p142w3_report.py`
+> 本报告全部数字由 `development/verification/p142w3_n01_lng_membrane_sloshing/gen_p142w3_doc.py` 从 `runs/p142w3_n01/report_data.json`
+> 与 `runs/p142w3_n01/*.json` 程序化注入，零手抄；图由 `development/verification/p142w3_n01_lng_membrane_sloshing/gen_p142w3_report.py`
 > 从同一批 npz 时历生成。
 
 ## 摘要（判据 → 结论）
@@ -190,6 +190,8 @@ Wagner 楔形体入水湿半宽 `c(t) = (π/2)V t / tanβ`；平板边界条件 
 
 ## 4 结果图
 
+> 归档说明：当前 Git 树缺少原始运行数据和以下三张图。保留原路径供追溯。
+
 ![fig1](../runs/p142w3_n01/figures/fig1_free_surface.png)
 
 **图 1** 三个充装率下自由面 `η(x,t)` 演化（共振强迫横摇稳态段）。
@@ -264,15 +266,15 @@ Wagner 楔形体入水湿半宽 `c(t) = (π/2)V t / tanβ`；平板边界条件 
 | 算例工件 | `runs/p142w3_n01/*.json`（标量）+ `*.npz`（时历）|
 | 汇总判据 | `runs/p142w3_n01/report_data.json` |
 | 图 | `runs/p142w3_n01/figures/fig{1,2,3}_*.png` |
-| 生成脚本 | `scripts/gen_p142w3_report.py`、`scripts/gen_p142w3_doc.py` |
+| 生成脚本 | `development/verification/p142w3_n01_lng_membrane_sloshing/gen_p142w3_report.py`、`development/verification/p142w3_n01_lng_membrane_sloshing/gen_p142w3_doc.py` |
 
 复现：
 
 ```bash
 PYTHONPATH=src python -m tensorlbm.lng_membrane_sloshing.campaign run --case 1 --outdir runs/p142w3_n01
 PYTHONPATH=src python -m tensorlbm.lng_membrane_sloshing.campaign summarize --outdir runs/p142w3_n01
-python scripts/gen_p142w3_report.py --outdir runs/p142w3_n01
-python scripts/gen_p142w3_doc.py --outdir runs/p142w3_n01 --md docs/P142W3_N01_lng_membrane_sloshing.md
+python development/verification/p142w3_n01_lng_membrane_sloshing/gen_p142w3_report.py --outdir runs/p142w3_n01
+python development/verification/p142w3_n01_lng_membrane_sloshing/gen_p142w3_doc.py --outdir runs/p142w3_n01 --md docs/P142W3_N01_lng_membrane_sloshing.md
 python -m pytest -q tests/test_lng_membrane_sloshing_p142w3.py
 ```
 

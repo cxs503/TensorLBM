@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "main_revision": "f7bd685ae12eaebd27107972565839d62e912624",
+  "candidate_parent": "21f83e73b1a2884dc2f53743a1a664d880d1d71a",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_tracked_scripts": 371,
+  "candidate_tracked_scripts": 369,
+  "entries": [
+    {
+      "old_path": "scripts/gen_p142w3_doc.py",
+      "new_path": "development/verification/p142w3_n01_lng_membrane_sloshing/gen_p142w3_doc.py",
+      "original_git_blob": "93647604f8777861dd42917a5d0c35d88ac5c719",
+      "original_sha256": "1d86fa1c26b51f568c562232262fae3ffae8e24edb5cb1cc983b28b094be28cc",
+      "current_sha256": "c070946acf361099a46f86d173f5f3e6aa2565f85622240857517b5e99fbea18",
+      "change": "Historical command path strings only."
+    },
+    {
+      "old_path": "scripts/gen_p142w3_report.py",
+      "new_path": "development/verification/p142w3_n01_lng_membrane_sloshing/gen_p142w3_report.py",
+      "original_git_blob": "27f4a58fdd8c583087350d072c81203e9a176703",
+      "original_sha256": "d8965aa274b30ec480ae94adbab41b3c20ba487d983280ece3840afbb3c28369",
+      "current_sha256": "a62b19dce1e9d851bc2bc910f6b367a58ef8072154742133234a79be9ed1a303",
+      "change": "Historical command path strings only."
+    },
+    {
+      "old_path": "docs/P142W3_N01_lng_membrane_sloshing.md",
+      "new_path": "docs/P142W3_N01_lng_membrane_sloshing.md",
+      "original_git_blob": "84b0b59be2ce23f9a325d0e5bf54f07c49381a7c",
+      "original_sha256": "9ce0b7d1ecf06bd612f58917b7d5a2946bec402945e50fdd7ffe8945e19fe78c",
+      "current_sha256": "8f369e3332e01c8e8e9328bfa23c998468a2936a78c9e2d061cc82e9e34718de",
+      "change": "Command paths and missing original figure note."
+    }
+  ],
+  "dependencies": [
+    "src/tensorlbm/lng_membrane_sloshing",
+    "NumPy",
+    "Matplotlib"
+  ],
+  "compatibility": {
+    "report_url": "docs/P142W3_N01_lng_membrane_sloshing.md",
+    "output_defaults": [
+      "runs/p142w3_n01",
+      "docs/P142W3_N01_lng_membrane_sloshing.md"
+    ],
+    "missing_inputs": [
+      "runs/p142w3_n01/report_data.json",
+      "runs/p142w3_n01/*.json",
+      "runs/p142w3_n01/*.npz"
+    ],
+    "missing_figures": [
+      "fig1_free_surface.png",
+      "fig2_impact_pressure.png",
+      "fig3_fatigue_spectrum.png"
+    ]
+  },
+  "historical_record": {
+    "quantitative_criteria_passed": 0,
+    "quantitative_criteria_total": 5,
+    "experimental_comparison": "withheld"
+  },
+  "current_scientific_acceptance": "not_evaluated"
+}

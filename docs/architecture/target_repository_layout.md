@@ -6,6 +6,9 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P142W3-N01 LNG sloshing report ledger](migrations/p142w3-n01-lng-report-placement-2026-12-08.json)
+places both renderers under development, preserves the report URL, and records the missing data and figures.
+
 The [m30679 symmetric MCMP Poiseuille ledger](migrations/m30679-mcmp-f05-evidence-intake-2026-12-08.json)
 preserves the recorded failed gate and pins the earlier figure renderer to its original analytic input.
 
