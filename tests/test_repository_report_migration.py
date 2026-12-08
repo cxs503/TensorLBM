@@ -1752,6 +1752,12 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         self.assertEqual(ledger["root_directories_before"], 14)
         self.assertEqual(ledger["root_directories_after"], 13)
         self.assertEqual(len(ledger["entries"]), 35)
+        followup = json.loads(
+            (ledger_path.parent / "suboff-w28-w31-historical-replay-2026-12-08.json").read_text()
+        )
+        snapshot = followup["original_sidecar"]
+        self.assert_fingerprint(REPO / snapshot["new_path"], snapshot["sha256"], snapshot["size_bytes"])
+        w28 = followup["w28_builder"]
         self.assertEqual(sum("new_sha256" in item for item in ledger["entries"]), 15)
         self.assertFalse(subprocess.check_output(
             ["git", "ls-files", "--", "papers"], cwd=REPO, text=True
@@ -1761,13 +1767,22 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                 raw = (REPO / item["new_path"]).read_bytes()
                 expected_sha = item.get("new_sha256", item["original_sha256"])
                 expected_blob = item.get("new_git_blob", item["original_git_blob"])
-                self.assertEqual(hashlib.sha256(raw).hexdigest(), expected_sha)
                 index = subprocess.check_output(
                     ["git", "ls-files", "-s", "--", item["new_path"]],
                     cwd=REPO,
                     text=True,
                 ).split()
-                self.assertEqual(index[:2], [item["git_mode"], expected_blob])
+                if item["new_path"] == w28["path"]:
+                    self.assertEqual(hashlib.sha256(raw).hexdigest(), w28["current_sha256"])
+                    self.assertEqual(index[:2], [item["git_mode"], w28["current_git_blob"]])
+                    self.assertEqual(w28["previous_sha256"], expected_sha)
+                    self.assertEqual(w28["previous_git_blob"], expected_blob)
+                    for edit in w28["reverse_edits"]:
+                        self.assertEqual(raw.count(edit["new"].encode()), 1)
+                        raw = raw.replace(edit["new"].encode(), edit["old"].encode(), 1)
+                else:
+                    self.assertEqual(index[:2], [item["git_mode"], expected_blob])
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), expected_sha)
                 self.assertFalse((REPO / item["old_path"]).exists())
 
     def test_young_laplace_two_pdf_archive_preserves_original_evidence(self):

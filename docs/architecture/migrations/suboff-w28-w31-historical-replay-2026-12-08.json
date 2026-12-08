@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "main_revision": "aa4e3e26c582765f8f4216948df179c63ae841c7",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "original_sidecar": {
+    "old_path": "benchmarks/anchors/README.md",
+    "new_path": "benchmarks/anchors/evidence/suboff_w28/source_anchors_readme.md",
+    "source_pr": 2500,
+    "source_commit": "7136cd2a86099bc48d703c818d268b92b0f0c661",
+    "git_blob": "4f27ea86a9bc8519eb49b5c6f22bb2256e19e1d9",
+    "sha256": "eea7ba387deedf06debe43d67535117645c2f6c84e9acf74ee8fe4c6d729e167",
+    "verified_equal_to_existing_w28_pin": true,
+    "size_bytes": 3265
+  },
+  "w28_builder": {
+    "path": "benchmarks/anchors/evidence/suboff_w28/build_anchor_landing.py",
+    "previous_sha256": "0f94607e1ff5befb246cb15f4e87595d863a8df7d4856a9bdc347b081470a9da",
+    "previous_git_blob": "809e034ac93e47f4bd5fcb5151a08eb6114e8eab",
+    "current_sha256": "fcd6f25cf034469ba2267d4804c1d308248b982cf1d6c2a8a9dd29abe3f710db",
+    "current_git_blob": "ff2d002db18b00f2ed14e4fd57bb60cdc708ce19",
+    "reverse_edits": [
+      {
+        "old": "README_REL = \"benchmarks/anchors/README.md\"\n",
+        "new": "README_REL = \"benchmarks/anchors/README.md\"\nREADME_SNAPSHOT_REL = \"benchmarks/anchors/evidence/suboff_w28/source_anchors_readme.md\"\n"
+      },
+      {
+        "old": "    \"\"\"Preserve a historical pin only when the path migration ledger matches.\"\"\"\n    got = sha256_file(rel) if (REPO / rel).exists() else None\n",
+        "new": "    \"\"\"Check historical sidecar bytes without treating the live README as a snapshot.\"\"\"\n    source_rel = README_SNAPSHOT_REL if rel == README_REL else rel\n    got = sha256_file(source_rel) if (REPO / source_rel).exists() else None\n"
+      },
+      {
+        "old": "        b = git_blob(rel)\n        if b is None and (REPO / rel).exists():\n",
+        "new": "        if rel == README_REL:\n            sidecars.append(sidecar_record(rel, pinned))\n            continue\n        b = git_blob(rel)\n        if b is None and (REPO / rel).exists():\n"
+      },
+      {
+        "old": "            \"inputs\": {rel: (sidecar_record(rel, GEN_BRANCH_BLOB_SHA256)[\"sha256\"]\n                             if rel == GEN_REL else sha256_file(rel)) for rel in sorted(\n",
+        "new": "            \"inputs\": {rel: (sidecar_record(rel, GEN_BRANCH_BLOB_SHA256)[\"sha256\"]\n                             if rel == GEN_REL else (sha256_file(README_SNAPSHOT_REL)\n                             if rel == README_REL else sha256_file(rel))) for rel in sorted(\n"
+      }
+    ]
+  },
+  "w31_test": {
+    "path": "tests/test_w31_suboff_verdict.py",
+    "previous_sha256": "21a97b17288f83423eb5db45dbd143a2334d4200f48476ddf505ff13239e4e02",
+    "current_sha256": "5055609dad46f58f4c3d5d7927669811726daa7f1639842be81145ea8ae4b76d",
+    "scope": "Four observed aggregate floats within two ULP; all other fields exact. Archived verdict, reference data, code, and scientific gates are unchanged."
+  },
+  "current_scientific_acceptance": "not_evaluated"
+}

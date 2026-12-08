@@ -6,6 +6,9 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [SUBOFF W28/W31 historical replay ledger](migrations/suboff-w28-w31-historical-replay-2026-12-08.json)
+restores W28's pinned README input, preserves the live README and records the W31 floating-point replay check.
+
 The [IN50-W4-N04 compressible verification ledger](migrations/in50-w4-n04-compressible-report-tools-2026-12-08.json)
 places the historical runner and report tool under development and records three failed drag gates and missing campaign evidence.
 
