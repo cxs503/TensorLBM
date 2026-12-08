@@ -1,0 +1,97 @@
+{
+  "code": "LBM-SPHERE-CREEP-OSEEN",
+  "title": "Creeping-flow sphere drag (Re = 0.1 / 0.5): Stokes limit 24/Re and the Oseen first-order inertial correction",
+  "physics": "In the creeping-flow regime the drag on a sphere must approach the exact Stokes value Cd = 24/Re; Oseen's first-order inertial correction gives Cd = (24/Re)(1 + 3 Re/8). Scoring against the closed form instead of a correlation checks the drag estimator where the Schiller-Naumann correlation is used well outside its validated range.",
+  "params": {
+    "gates": {
+      "oseen_correction": "|Cd(Re) * Re / 24 - (1 + 3 Re/8)| / (1 + 3 Re/8) <= 0.10 over the scored arms",
+      "stokes_limit_Re0p1": "|Cd(Re=0.1) * Re / 24 - 1| <= 0.05"
+    },
+    "steps": 6000,
+    "lattice": "D3Q19",
+    "nu_rule": "nu_lb = u_lb * D / Re (tau = 0.5 + 3 nu_lb): Re = 0.1 -> nu_lb = 10.0 (tau = 30.5); Re = 0.5 -> nu_lb = 2.0 (tau = 6.5)",
+    "geometry": "sphere of D = 20 cells, pad = 1.5 (domain 4D), uniform free stream u_lb = 0.05",
+    "sampling": "average the drag over the last 4000 steps (sample every 100 steps); require the window mean to be stable to < 1 %",
+    "collision": "BGK + Ladd standard momentum exchange (same caliber as the existing sphere case so that only the regime changes)",
+    "scored_arms": [
+      0.1,
+      0.5
+    ],
+    "why_executable": "the same runner as the existing sphere case is used with a different --Re list; the Re -> nu_lb rule (nu_lb = u_lb D / Re) is the runner's own convention",
+    "predeclared_diagnostic_arm": "Re = 1.0 is report-only: the Oseen series is truncated at O(Re), and the neglected term is O(Re^2 ln Re) ~ 10 % at Re = 1, i.e. of the same size as the acceptance band, so the arm cannot discriminate the model from the reference truncation error. Excluded a priori with the reason stated.",
+    "fix_R1_m30805": {
+      "summary": "Two independent defects, both fixed in the case implementation + one engine knob.",
+      "defect_1_lattice_velocity": {
+        "what": "The engine hard-coded the lattice velocity u_lb = 0.05 (Ma = 0.0866). The creeping-flow momentum balance -grad p = nu laplacian u with p = rho cs^2 and nu = u_lb D / Re requires a density anomaly d(rho)/rho = 12 u_lb^2 / Re = 0.30 at Re = 0.1 - 40x the weakly-compressible scale Ma^2 = 0.75 %. The momentum balance is corrupted and the drag collapses to 13 % (Ladd sum MEM) / 31 % (wet-node MEM) of 24/Re.",
+        "fix": "New engine knob SolverConfig.u_lb (the unit converter already supports u_lb; the engine had no way to reach it). The case now sets u_lb = 0.01 (Ma = 0.0173) and keeps the spec's own rule nu_lb = u_lb D / Re, so the lattice Reynolds number - and therefore the physics of the case - is unchanged.",
+        "evidence": "Controlled u_lb sweep at fixed Re (D = 8): the drag converges to the Stokes value as 12 u_lb^2/Re -> 0; the measured d(rho)/rho tracks the required 12 u_lb^2/Re."
+      },
+      "defect_2_force_estimator": {
+        "what": "mem_variant='standard' (Ladd sum form) pairs f_q(x_fluid) with f_opp(x_solid) sampled from two different steps and is restricted to the 6 face-adjacent links, so it is not the momentum the stepper's half-way bounce-back actually hands to the wall (the stepper reverses all 18 directions at solid cells).",
+        "fix": "mem_variant='wet_node' (F = 2 sum over ALL fluid->solid links of c_q f_q(x_solid)) - the exact bounce-back momentum transfer. It is cross-checked by the independent 'pair' estimator (the discrete momentum-budget identity), which agrees to 0.01 %.",
+        "evidence": "At D = 20, Re = 0.1: standard = 109.1, wet_node = 240.3, pair = 240.3 (Cd), the closed-form Stokes value being 240."
+      },
+      "residual_limitation": {
+        "what": "The far-field (free-stream Dirichlet) boundary condition on the lateral faces produces a spurious confinement-like error of +30 % (7D domain) to +50 % (4D domain) in the creeping regime (measured by the pad sweep in the compressibility-free limit u_lb -> 0).",
+        "impact": "At the spec geometry (pad = 1.5, domain 4D) the Re = 0.5 arm lands ~29 % above the Oseen reference; the gate (<= 10 %) cannot be met at that blockage. The Re = 0.1 arm passes (the confinement error and the residual compressibility suppression partially cancel).",
+        "next_round": "Use a non-equilibrium (extrapolation) far-field closure or the periodic/ledger formulation of benchmarks/verified/stokes_sphere_dg, and re-derive the Re = 0.1 Stokes gate (the Oseen value 249 is only 3.75 % above the Stokes value 240, so a 5 % band leaves 1.25 % of numerical headroom)."
+      },
+      "scored_configuration": {
+        "D": 20,
+        "lattice": "D3Q19",
+        "collision": "BGK",
+        "force_method": "momentum_exchange",
+        "mem_variant": "wet_node",
+        "u_lb": 0.01,
+        "nu_rule": "nu_lb = u_lb D / Re (tau = 0.5 + 3 nu_lb)",
+        "pad": 1.5,
+        "steps": 6000,
+        "sampling": "mean over the last 4000 steps (sample every 100 steps)",
+        "domain": "4D = 80^3 = 512000 cells"
+      }
+    }
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 249.00000000000003,
+      "source": "Oseen, C. (1913) Z. Math. Phys. 54, 571-609 (first-order inertial correction of the Stokes sphere drag); standard form in Clift, R., Grace, J.R. & Weber, M.E. (1978) Bubbles, Drops and Particles, 2nd ed., Academic Press, Ch. 6 (creeping flow around a sphere) and Batchelor, G.K. (1967) An Introduction to Fluid Dynamics, Ch. 4",
+      "locator": "closed form Cd = (24/Re)(1 + 3 Re/8) evaluated at Re = 0.1 (the print tables are not reachable offline, so the closed form is the reference)",
+      "quantity": "Cd at Re = 0.1 (Oseen first-order series)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 57.0,
+      "source": "same Oseen (1913) / Clift, Grace & Weber (1978) Ch. 6 closed form",
+      "locator": "closed form Cd = (24/Re)(1 + 3 Re/8) evaluated at Re = 0.5",
+      "quantity": "Cd at Re = 0.5 (Oseen first-order series)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 240.0,
+      "source": "exact Stokes solution for a sphere, F = 6 pi mu a U (Landau & Lifshitz, Fluid Mechanics, Sec. 20; Lamb, Hydrodynamics, art. 92)",
+      "locator": "closed form Cd = 24/Re at Re = 0.1",
+      "quantity": "Cd at Re = 0.1 (exact Stokes limit, no inertial correction)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 48.0,
+      "source": "same exact Stokes solution",
+      "locator": "closed form Cd = 24/Re at Re = 0.5",
+      "quantity": "Cd at Re = 0.5 (exact Stokes limit, no inertial correction)"
+    }
+  ],
+  "ref_note": "四路独立复算核对（2026-12-08）：Oseen 闭式 Cd=(24/Re)(1+3Re/8) 在 Re=0.1 得 249.00000000000003、Re=0.5 得 57.0；Stokes 极限 24/Re 在 Re=0.1/0.5 得 240.0/48.0。与 spec 设计值逐位一致，无需修正。Schiller-Naumann 关联式（仅诊断，不计分）在 Re=0.1/0.5 得 247.40/52.47，与 Oseen 相差 0.64%/7.95%——正是本案例要检验的『关联式在爬行流验证范围外』场景。",
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "Cd * Re / 24 vs the Oseen series (max over the scored arms Re = 0.1 / 0.5)"
+  },
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-SPHERE-CREEP-OSEEN/run.py --Re 0.1,0.5 --D 20 --method mem --steps 6000 --out runs/LBM-SPHERE-CREEP-OSEEN",
+  "compute_estimate": "~5 min CPU (D = 20 -> 0.6 M cells, 6000 steps x 2 arms; local run is fine)",
+  "repro_commands": {
+    "scored_fixed": "PYTHONPATH=src python benchmarks/LBM-SPHERE-CREEP-OSEEN/run.py --Re 0.1,0.5 --D 20 --method mem --steps 6000 --u-lb 0.01 --mem-variant wet_node --out benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet",
+    "pre_fix_baseline": "PYTHONPATH=src python benchmarks/LBM-SPHERE-CREEP-OSEEN/run.py --Re 0.1,0.5 --D 20 --method mem --steps 6000 --u-lb 0.05 --mem-variant standard --out benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/prefix_u005_standard",
+    "estimator_matrix": "PYTHONPATH=src python benchmarks/LBM-SPHERE-CREEP-OSEEN/run.py --Re 0.1,0.5 --D 20 --method mem --steps 6000 --u-lb 0.01 --mem-variant all --out benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_all",
+    "diagnosis_matrix": "PYTHONPATH=src python benchmarks/LBM-SPHERE-CREEP-OSEEN/diagnose.py --mode matrix --D 8 --steps 1200 --out benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence"
+  }
+}
