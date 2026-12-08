@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m30877 symmetric MCMP Poiseuille ledger](migrations/m30877-mcmp-symmetric-poiseuille-evidence-intake-2026-12-09.json)
+indexes the recorded 12-cell failure, records the missing original run and cell
+outputs, and checks the benchmark runner's gradient-mode compatibility.
+
 The [P153W2-N04 and m7708 renderer ledger](migrations/compressible-report-renderers-2026-12-09.json)
 archives both historical figure tools and keeps their published report URLs.
 The registry records the missing original figure bundles and the historical

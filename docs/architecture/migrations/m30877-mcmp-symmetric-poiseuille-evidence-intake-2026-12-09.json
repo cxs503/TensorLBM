@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "source_pr": 3343,
+  "main_revision": "401ee3dea6db30f77d3bb8fe821ed49cadaa75da",
+  "main_tree": "c56d78218145c9efdd40f7fb5394849542b82b86",
+  "main_canonical_source_tree": "d034461c366a6194ad3a33152c2fc77c873d1331",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "registered_case_id": "campaign:LBM-MCMP-POISEUILLE-SYM",
+  "entries": [
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-SYM/case.json",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-SYM/case.json",
+      "original_git_blob": "35a0d6530ee4d3b79793b795618f4a90e050a612",
+      "original_sha256": "5e7b690fbf8ffe199d93e853c52e30e662607033686f341f8dda9d86aab4aceb",
+      "current_sha256": "5e7b690fbf8ffe199d93e853c52e30e662607033686f341f8dda9d86aab4aceb",
+      "original_size_bytes": 6341
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-SYM/run.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-SYM/run.py",
+      "original_git_blob": "38d015faafc296c488b64e5a69dc845a7e0addac",
+      "original_sha256": "48d6934faf52452eabfcca326fc9df6b416bf3e37725e36754f8d87f48bdcee0",
+      "current_sha256": "b072cfb3b4ab57f1b8464e78facb0634a51a8b3d2ae94133e4bbcb8f7a31c905",
+      "original_size_bytes": 11903,
+      "verification": "AST identical after removing the import-time gradient toggle; remaining changes are Ruff formatting."
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-SYM/verdict.json",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-SYM/verdict.json",
+      "original_git_blob": "41a561e3da904e2bbd45845eaab927ae0fa0c562",
+      "original_sha256": "80b6e373caad8a4af2ecde49f505f31368e144fa2818c41dbeedbcc4fe951881",
+      "current_sha256": "80b6e373caad8a4af2ecde49f505f31368e144fa2818c41dbeedbcc4fe951881",
+      "original_size_bytes": 4001
+    }
+  ],
+  "historical_record": {
+    "historical_recorded_verdict": "FAIL",
+    "historical_origin": "Results from round 2 (cj8881, node n330), identical after reverting well_balanced form",
+    "historical_cells": 12,
+    "historical_spurious_passed_cells": 0,
+    "historical_max_spurious_ratio": 0.7003854178242914,
+    "spurious_current_ratio_limit": 0.005,
+    "historical_failed_aggregate_gates": [
+      "flow_rate_Q",
+      "spurious_current",
+      "interface_position"
+    ],
+    "current_scientific_acceptance": "not_evaluated",
+    "missing_original_run_and_cell_paths": [
+      "runs/mcmp_poiseuille_sym.json",
+      "runs/cells/M0.5_H32_f0.5.json",
+      "runs/cells/M0.5_H64_f0.5.json",
+      "runs/cells/M0.5_H96_f0.5.json",
+      "runs/cells/M1_H32_f0.5.json",
+      "runs/cells/M1_H64_f0.5.json",
+      "runs/cells/M1_H96_f0.5.json",
+      "runs/cells/M3_H32_f0.5.json",
+      "runs/cells/M3_H64_f0.5.json",
+      "runs/cells/M3_H96_f0.5.json",
+      "runs/cells/M5_H32_f0.5.json",
+      "runs/cells/M5_H64_f0.5.json",
+      "runs/cells/M5_H96_f0.5.json"
+    ],
+    "report_discrepancies": [
+      "The config summary describes nine scored cells in one tolerance line, while its sweep and the verdict contain 12.",
+      "The archived interface-velocity aggregate is 0.18517953524133202; the largest absolute value in the rounded cell rows is 0.5410. The original rows and aggregate are both retained.",
+      "The reported R3 metrics are attributed to R2 after the alternate force arm was reverted. They are historical evidence and do not establish an independently reproduced R3."
+    ]
+  },
+  "compatibility": {
+    "runner": "benchmarks/LBM-MCMP-POISEUILLE-SYM/run.py",
+    "dependencies": [
+      "torch 2.15.0+cpu for the probe",
+      "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py",
+      "benchmarks/verified/mcmp_stratified_poiseuille/run_sweep.py"
+    ],
+    "default_output": "runs/mcmp_poiseuille_sym.json",
+    "import_contract": "Removing the benchmark-level global gradient toggle preserves the caller's PyTorch gradient mode. The existing no-gradient decorator on the solver run_case remains in effect.",
+    "cli_help": "Byte-identical before and after, invoked from /tmp with the canonical src on PYTHONPATH.",
+    "real_solver_smoke": {
+      "case": "M=0.5, H=32, f=0.5, 8 steps, one CPU thread",
+      "comparison": "Aggregate and cell JSON fields identical aside from runtime.wall_seconds.",
+      "observed_exit_code": 1,
+      "verdict": "FAIL",
+      "scope": "Short compatibility execution. The 30,000-step historical sweep has not been replayed."
+    }
+  }
+}

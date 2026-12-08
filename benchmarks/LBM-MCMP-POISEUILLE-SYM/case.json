@@ -1,0 +1,86 @@
+{
+  "code": "LBM-MCMP-POISEUILLE-SYM",
+  "anchor": "BENCH-LBM-MCMP-POISEUILLE-SYM",
+  "title": "MCMP(Shan-Chen) two-component stratified Poiseuille: interface position / flow rate / spurious current vs the closed-form two-layer solution",
+  "physics": "Two-component Shan-Chen MCMP flow in a plane channel driven by a uniform body force: the flat diffuse interface must not be advected, the total flow rate must match the closed-form two-layer Poiseuille profile (velocity and shear stress continuous at the interface), and the transverse spurious current at the flat interface must stay below 0.005 of the axial velocity scale.",
+  "model": {
+    "collision": "tensorlbm.multiphase.collide_sc_two_component",
+    "lattice": "D2Q9",
+    "bgk": "BGK + Guo forcing",
+    "pseudopotential": "linear psi = rho",
+    "components": "rho_heavy = 0.7 / rho_light = 0.3",
+    "force_scheme": "guo",
+    "u_eq": "viscous",
+    "walls": "post-streaming bounce-back on rows 0 and ny-1 (half-way no-slip planes, H = ny-2); SC wall treatment = mirror (neutral wetting, no artificial O(|G_12| rho^2) wall force)"
+  },
+  "sweep": {
+    "model": "mcmp",
+    "M": [0.5, 1, 3, 5],
+    "H": [32, 64, 96],
+    "interface_fraction_f": 0.5,
+    "n_cells": 12
+  },
+  "params": {
+    "lattice": "D2Q9",
+    "collision": "BGK",
+    "nx": 4,
+    "G_x": 5e-05,
+    "G_12": -2.5,
+    "u_eq": "viscous",
+    "force_scheme": "guo",
+    "rho_heavy": 0.7,
+    "rho_light": 0.3,
+    "tau_lower": 1.0,
+    "interface_width": 3.0,
+    "steps": 30000,
+    "wall_mode": "mirror",
+    "sc_coupling_G12": -2.5,
+    "M_convention": "M = nu_upper / nu_lower; tau_upper = 0.5 + M*(tau_lower - 0.5) (compute_tau_upper, cs^2 cancels).  NOTE: the design-spec field 'tau_upper = 0.5 + M*CS2*(tau_lower - 0.5)' is the historical F05-harness bug (extra cs^2=1/3 factor); with it M=0.5 would run nu_upper=1/36 (M_actual=1/6) and Q=1.7701, 57% off the anchor.  The correct mapping (analytic.py::compute_tau_upper, pinned by tests/test_mcmp_poiseuille_f05_tau_upper.py) gives M=0.5 -> nu_lower=1/6, nu_upper=1/12, i.e. exactly the canonical anchor cell.",
+    "half_placement": "half = f*H + 0.5 (float tanh centre; puts the interface exactly at fraction f of the effective height H = ny-2)"
+  },
+  "gates": {
+    "flow_rate_Q": "max over the 12 cells of |Q_measured - Q_analytic| / Q_analytic <= 0.10 (anchor gate)",
+    "spurious_current": "max over the 12 cells of max|u_y,mix| / max|u_x,mix| < 0.005 (anchor gate, absolute upper bound, not a relative error)",
+    "interface_position": "max over the 12 cells of |f_measured - 0.5| / 0.5 <= 0.05 (anchor gate)",
+    "reference_Q_analytic": 1.1263999999999998,
+    "reference_u_interface": 0.05120000000000001,
+    "reference_Q_lattice_units": "sum_y u_mix(y) for ny = 33, h = 16, G_x = 5e-5, nu_lower = 1/6, nu_upper = 1/12 (closed form)"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless (fraction of the effective channel height H = ny-2)",
+      "value": 0.5,
+      "source": "Huang, D., Krafcyk, M., Luo, L.S. (2011) Multi-component multiphase lattice Boltzmann model with interface consistency and absence of spurious currents, Phys. Rev. E 83, 036305 -- a flat diffuse interface in steady stratified Poiseuille flow must stay advected-free (interface-consistency requirement)",
+      "locator": "benchmarks/LBM-MCMP-POISEUILLE/case.json ref[0] (spec cites Huang, Krafcyk & Luo (2011) Eq. 15-18); in-repo provenance chain: benchmarks/LBM-MCMP-POISEUILLE/verdict.json (mission 30524) and docs/m30524/ANALYSIS.md",
+      "quantity": "interface_position_fraction (f = interface row / H)"
+    },
+    {
+      "unit": "lattice units (sum_y u_mix(y))",
+      "value": 1.1263999999999998,
+      "source": "closed-form two-layer Poiseuille solution (u_i'' = -G/nu_i per layer, u_lower(0) = 0, u_upper(H) = 0, velocity and shear stress continuous at the interface) as used for the Huang-Krafcyk-Luo (2011) MCMP stratified channel",
+      "locator": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille(ny=33, half=16, G_x=5e-5, nu_lower=1/6, nu_upper=1/12) -> Q_total; identical convention in benchmarks/LBM-MCMP-POISEUILLE-2LAYER/case.json. The scored runner recomputes the same closed form per (M, H) cell (benchmarks/LBM-MCMP-POISEUILLE/run.py calls layered_poiseuille with the cell viscosities), so this row is the anchor value of the ladder, not the only value.",
+      "quantity": "flow_rate_Q_total (anchor cell: M = 0.5, H = 32 -> ny = 33, h = 16, G_x = 5e-5, nu_lower = 1/6, nu_upper = 1/12)"
+    },
+    {
+      "unit": "lattice units",
+      "value": 0.05120000000000001,
+      "source": "same closed-form two-layer Poiseuille solution",
+      "locator": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille(ny=33, half=16, G_x=5e-5, nu_lower=1/6, nu_upper=1/12) -> u_interface (same per-cell recomputation as above)",
+      "quantity": "interface_velocity u_interface (same anchor cell / same closed form)"
+    },
+    {
+      "unit": "dimensionless (fraction of the axial velocity scale)",
+      "value": 0.005,
+      "source": "Huang, Krafcyk & Luo (2011), Phys. Rev. E 83, 036305 -- spurious currents at a flat interface are the model's known defect; the in-repo spec sets the acceptance bound at 0.005",
+      "locator": "benchmarks/LBM-MCMP-POISEUILLE/case.json ref[2] (spec doc sec.4 criterion 3)",
+      "quantity": "spurious_current_ratio S/u_max,mix (upper bound)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "interface_position_fraction (max over the 9 scored cells)"
+  },
+  "predeclared_exclusion": "f = 0.25 (off-centre interface) arm excluded from the gate: mission m30524 honest-FAIL recorded 40.65 % interface drift and S/u_max = 0.168 at f = 0.25 / H = 32 (Shan-Chen spurious-current limitation, Huang, Krafcyk & Luo 2011 discuss spurious currents at flat interfaces). Exclusion declared a priori with provenance, not chosen after inspecting the result.",
+  "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-MCMP-POISEUILLE-SYM/run.py --model mcmp --M 0.5,1,3,5 --H 32,64,96 --f 0.5 --steps 30000 --out runs/mcmp_poiseuille_sym.json",
+  "compute_estimate": "~13-24 min CPU (12 cells x 30000 steps, D2Q9 channels ny <= 97, nx = 4; in-repo rate ~2 min/cell). Submit to cluster_queue (no node specified) if the local 10 min gate is exceeded."
+}

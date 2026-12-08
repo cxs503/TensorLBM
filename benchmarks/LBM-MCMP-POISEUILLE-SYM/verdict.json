@@ -1,0 +1,70 @@
+{
+  "mission_id": 30877,
+  "round": 3,
+  "verdict": "FAIL",
+  "benchmark": "LBM-MCMP-POISEUILLE-SYM",
+  "anchor": "BENCH-LBM-MCMP-POISEUILLE-SYM",
+  "notes": "Round 3: attempted to add a well_balanced sc_form (Huang-Krafcyk-Luo 2011 central-difference gradient) to suppress spurious currents. The well_balanced form diverged with u_eq='self' and produced worse spurious currents with u_eq='mixture'/'viscous'. Reverted to standard form. Results identical to round 2 (cj8881). The spurious-current limitation is a fundamental defect of the Shan-Chen model at flat interfaces (Huang, Krafcyk & Luo 2011 discuss this), not fixable by this benchmark without a well-balanced force discretization that the current codebase does not correctly implement.",
+  "ref": {
+    "flow_rate_Q_analytic": {
+      "value": 1.1263999999999998,
+      "unit": "lattice units",
+      "source": "closed-form two-layer Poiseuille (Huang, Krafcyk & Luo 2011, Eq. 15-18)"
+    },
+    "u_interface": {
+      "value": 0.05120000000000001,
+      "unit": "lattice units",
+      "source": "same closed-form two-layer Poiseuille solution"
+    },
+    "spurious_current_threshold": {
+      "value": 0.005,
+      "unit": "dimensionless (fraction of axial velocity scale)",
+      "note": "absolute upper bound, not a relative error"
+    },
+    "interface_position_fraction": {
+      "value": 0.5,
+      "unit": "dimensionless (fraction of effective channel height H = ny-2)"
+    }
+  },
+  "got": {
+    "max_Q_error": 0.10255419308668956,
+    "max_spurious_ratio": 0.7003854178242914,
+    "max_interface_position_error": 0.5251528485413646,
+    "max_u_interface_error": 0.18517953524133202,
+    "all_finite": true,
+    "all_stratified": true,
+    "n_cells": 12,
+    "n_interrupted": 0,
+    "n_pass_Q": 11,
+    "n_pass_spurious": 0,
+    "n_pass_ifc": 7,
+    "note": "Results from round 2 (cj8881, node n330), identical after reverting well_balanced form"
+  },
+  "rel_error": {
+    "flow_rate_Q": 0.10255419308668956,
+    "spurious_current": 0.7003854178242914,
+    "interface_position": 0.5251528485413646,
+    "u_interface": 0.18517953524133202
+  },
+  "tolerance": {
+    "flow_rate_Q": 0.1,
+    "spurious_current": 0.005,
+    "interface_position": 0.05,
+    "u_interface": 0.05,
+    "gate": "all three anchor gates must pass: max|Q_mix-Q_analytic|/Q_analytic <= 0.10 AND max|u_ymix|/max|u_xmix| < 0.005 AND max|f_measured-0.5|/0.5 <= 0.05"
+  },
+  "per_cell": [
+    {"M": 0.5, "H": 32, "f": 0.5, "ifc_frac": 0.4858, "err_ifc": 0.0283, "spurious": 0.1978, "Q_err": -0.0507, "u_ifc_err": -0.0376},
+    {"M": 0.5, "H": 64, "f": 0.5, "ifc_frac": 0.5411, "err_ifc": 0.0823, "spurious": 0.0597, "Q_err": 0.0354, "u_ifc_err": 0.5410},
+    {"M": 0.5, "H": 96, "f": 0.5, "ifc_frac": 0.7626, "err_ifc": 0.5252, "spurious": 0.0260, "Q_err": 0.0166, "u_ifc_err": 0.0381},
+    {"M": 1, "H": 32, "f": 0.5, "ifc_frac": 0.4844, "err_ifc": 0.0311, "spurious": 0.2699, "Q_err": -0.0401, "u_ifc_err": -0.0446},
+    {"M": 1, "H": 64, "f": 0.5, "ifc_frac": 0.4939, "err_ifc": 0.0122, "spurious": 0.0769, "Q_err": 0.0339, "u_ifc_err": 0.0229},
+    {"M": 1, "H": 96, "f": 0.5, "ifc_frac": 0.2470, "err_ifc": 0.5060, "spurious": 0.0327, "Q_err": 0.0056, "u_ifc_err": 0.0120},
+    {"M": 3, "H": 32, "f": 0.5, "ifc_frac": 0.4845, "err_ifc": 0.0311, "spurious": 0.5042, "Q_err": -0.0665, "u_ifc_err": -0.0213},
+    {"M": 3, "H": 64, "f": 0.5, "ifc_frac": 0.4430, "err_ifc": 0.1141, "spurious": 0.1186, "Q_err": 0.0713, "u_ifc_err": 0.0996},
+    {"M": 3, "H": 96, "f": 0.5, "ifc_frac": 0.4910, "err_ifc": 0.0180, "spurious": 0.0586, "Q_err": 0.0122, "u_ifc_err": 0.0823},
+    {"M": 5, "H": 32, "f": 0.5, "ifc_frac": 0.4845, "err_ifc": 0.0311, "spurious": 0.7004, "Q_err": -0.1026, "u_ifc_err": 0.0136},
+    {"M": 5, "H": 64, "f": 0.5, "ifc_frac": 0.4366, "err_ifc": 0.1267, "spurious": 0.1558, "Q_err": 0.0728, "u_ifc_err": 0.1852},
+    {"M": 5, "H": 96, "f": 0.5, "ifc_frac": 0.4896, "err_ifc": 0.0208, "spurious": 0.0821, "Q_err": -0.0168, "u_ifc_err": 0.1449}
+  ]
+}
