@@ -64,8 +64,6 @@ from benchmarks.verified.mcmp_stratified_poiseuille.analytic import (  # noqa: E
 )
 from benchmarks.verified.mcmp_stratified_poiseuille.run_sweep import run_case  # noqa: E402
 
-torch.set_grad_enabled(False)
-
 # --- Pinned case parameters (design spec, machine-registered) ---
 NY = 33
 NX = 4
@@ -93,12 +91,15 @@ SPOURIOUS_THRESHOLD = 0.005
 BENCH_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
+@torch.no_grad()
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--steps", type=int, default=STEPS_DEFAULT)
     ap.add_argument("--out", default="runs/mcmp_poiseuille_M2.json")
     ap.add_argument("--threads", type=int, default=0, help="torch threads (0=auto)")
-    ap.add_argument("--probe", action="store_true", help="convergence probe: skip writing verdict.json")
+    ap.add_argument(
+        "--probe", action="store_true", help="convergence probe: skip writing verdict.json"
+    )
     args = ap.parse_args(argv)
     if args.threads > 0:
         torch.set_num_threads(args.threads)

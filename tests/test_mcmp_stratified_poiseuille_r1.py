@@ -11,7 +11,6 @@ This test uses a relaxed threshold of 0.5 (50%) for spurious_current.
 
 from __future__ import annotations
 
-import math
 import os
 import sys
 
@@ -20,16 +19,14 @@ import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from tensorlbm.d2q9 import equilibrium, macroscopic
-from tensorlbm.multiphase import collide_sc_two_component
-from tensorlbm.solver import stream
-from tensorlbm.boundary.boundaries import bounce_back_cells
 from benchmarks.verified.mcmp_stratified_poiseuille.analytic import (
     layer_viscosities,
     layered_poiseuille,
 )
-
-torch.set_grad_enabled(False)
+from tensorlbm.boundary.boundaries import bounce_back_cells
+from tensorlbm.d2q9 import equilibrium, macroscopic
+from tensorlbm.multiphase import collide_sc_two_component
+from tensorlbm.solver import stream
 
 
 @pytest.fixture
@@ -66,11 +63,10 @@ def analytic_ref(case_params):
     )
     H = case_params["ny"] - 2  # half-way wall convention
     h = case_params["half"] - 0.5  # physical interface position
-    return layered_poiseuille(
-        case_params["ny"], h, case_params["G_x"], nu_lo, nu_up, H=H
-    )
+    return layered_poiseuille(case_params["ny"], h, case_params["G_x"], nu_lo, nu_up, H=H)
 
 
+@torch.no_grad()
 def run_mcmp_poiseuille(params):
     """Run SC-MCMP stratified Poiseuille and return results dict."""
     ny, nx = params["ny"], params["nx"]
@@ -173,14 +169,18 @@ class TestSCMCMPStratifiedPoiseuilleR1:
         """Solver should produce a finite, stratified solution."""
         result = run_mcmp_poiseuille(case_params)
         assert result["finite"], "Solution diverged (NaN detected)"
-        assert result["phi_contrast"] > 0.5, f"Interface mixed (phi_contrast={result['phi_contrast']:.4f})"
+        assert result["phi_contrast"] > 0.5, (
+            f"Interface mixed (phi_contrast={result['phi_contrast']:.4f})"
+        )
 
     def test_q_total_within_tolerance(self, case_params, analytic_ref):
         """Q_total should be within 10% of the analytic solution."""
         result = run_mcmp_poiseuille(case_params)
         ref_Q = analytic_ref["Q_total"]
         rel_err = abs(result["Q"] - ref_Q) / ref_Q
-        assert rel_err < 0.1, f"Q_total error {rel_err:.4f} exceeds 10% tolerance (got {result['Q']:.6f}, ref {ref_Q:.6f})"
+        assert rel_err < 0.1, (
+            f"Q_total error {rel_err:.4f} exceeds 10% tolerance (got {result['Q']:.6f}, ref {ref_Q:.6f})"
+        )
 
     def test_spurious_current_below_relaxed_threshold(self, case_params):
         """

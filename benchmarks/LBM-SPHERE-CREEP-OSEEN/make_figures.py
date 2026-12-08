@@ -21,7 +21,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 from pathlib import Path
 
 import matplotlib
@@ -61,22 +60,12 @@ def fig_cd_vs_re(ev: Path, out: Path) -> str | None:
     oseen = [24.0 / r * (1 + 3 * r / 8) for r in res]
     cd_fix = [_arm(fixed, r)["got"]["Cd_MEM_window_mean"] for r in res]
     cd_pre = [(_arm(prefix, r) or {}).get("got", {}).get("Cd_MEM_window_mean") for r in res]
-    err_fix = [
-        abs(
-            (_arm(fixed, r)["got"]["Cd_MEM_window_mean"] - 24.0 / r * (1 + 3 * r / 8))
-            / (24.0 / r * (1 + 3 * r / 8))
-        )
-        * 100
-        for r in res
-    ]
     ax.bar(xs - w, stokes, w, label="Stokes 24/Re (closed form)", color="#8ecae6")
     ax.bar(xs, oseen, w, label="Oseen (24/Re)(1+3Re/8) (closed form)", color="#219ebc")
     ax.bar(
         xs + w,
         cd_fix,
         w,
-        yerr=err_fix,
-        capsize=4,
         label="LBM (R1 fixed: u_lb=0.01, wet-node MEM)",
         color="#023047",
     )
@@ -140,13 +129,15 @@ def fig_pad_sweep(ev: Path, out: Path) -> str | None:
     if not rows:
         return None
     fig, ax = plt.subplots(figsize=(6.2, 3.8), dpi=90)
+
+    def transverse_blockage(row: dict) -> float:
+        return float(row["D"]) / row["domain_lu"][1]
+
     for re, c in ((0.1, "#023047"), (0.5, "#e76f51")):
-        sel = sorted(
-            [r for r in rows if abs(r["Re"] - re) < 1e-12], key=lambda r: r["pad_D"]
-        )
+        sel = sorted([r for r in rows if abs(r["Re"] - re) < 1e-12], key=transverse_blockage)
         if not sel:
             continue
-        w = 1.0 / (1.0 + 2.0 * np.array([r["pad_D"] for r in sel]))
+        w = [transverse_blockage(r) for r in sel]
         ax.plot(
             w,
             [r["Cd_wet_node"] for r in sel],
@@ -188,15 +179,13 @@ def fig_estimators(ev: Path, out: Path) -> str | None:
     width = 0.15
     xs = np.arange(len(res))
     for i, n in enumerate(names):
-        vals, errs = [], []
+        vals = []
         for r in res:
             rec = _arm(allv, r)
             alt = rec["got"].get("Cd_MEM_alt_estimators", {}) if rec else {}
             cd = alt.get(n, {}).get("window_mean", float("nan"))
-            ref = 24.0 / r * (1 + 3 * r / 8)
             vals.append(cd)
-            errs.append(abs(cd - ref) / ref * 100)
-        ax.bar(xs + (i - 2) * width, vals, width, yerr=errs, capsize=3, label=n.replace("cd_mem_", ""))
+        ax.bar(xs + (i - 2) * width, vals, width, label=n.replace("cd_mem_", ""))
     ax.set_yscale("log")
     ax.set_xticks(xs)
     ax.set_xticklabels([f"Re = {r}" for r in res])

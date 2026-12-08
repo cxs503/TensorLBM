@@ -1,7 +1,7 @@
 # LBM Shan-Chen 接触角 vs Young 定律验证（T2 r2）
 
 **任务**: LBM Shan-Chen contact angle vs Young's law verification (T2 r2)（mission 30853）
-**工件**: `papers/artifacts/lbm-shan-chen-contact-angle/results.json`
+**工件**: [归档结果](../../benchmarks/lbm-shan-chen-contact-angle/results.json)
 **结论（一句话）**: 朴素 Young 关系在 SC-LBM 墙上系统性失效（90° 目标实测 180°，120°/150° 所需壁面态模型不可表示）——honest FAIL；经 Huang-2007 标定反演设定壁面后，五档目标角全部复现，最大逐档相对误差 2.19%，R²=0.99983，质量守恒 4.2e-05，**PASS**。
 
 ## 1. 案例介绍（物理背景 / 几何 / 参数）

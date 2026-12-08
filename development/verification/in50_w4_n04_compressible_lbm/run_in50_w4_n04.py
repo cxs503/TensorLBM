@@ -19,9 +19,9 @@ System verification of the compressible solver family in
 
 Usage
 -----
-    python scripts/run_in50_w4_n04.py --suite all --workers 20
-    python scripts/run_in50_w4_n04.py --suite lift
-    python scripts/run_in50_w4_n04.py --assemble     # gates + figures
+    python development/verification/in50_w4_n04_compressible_lbm/run_in50_w4_n04.py --suite all --workers 20
+    python development/verification/in50_w4_n04_compressible_lbm/run_in50_w4_n04.py --suite lift
+    python development/verification/in50_w4_n04_compressible_lbm/run_in50_w4_n04.py --assemble     # gates + figures
 
 Raw per-case results go to ``artifacts/compressible_lbm/raw/``; the assembled
 verification record (``result.json``, ``gates_verified.json``, ``figures/``) is
@@ -41,7 +41,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 
 import numpy as np
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 ART = os.path.join(ROOT, "artifacts", "compressible_lbm")
 RAW = os.path.join(ART, "raw")
 FIG = os.path.join(ART, "figures")

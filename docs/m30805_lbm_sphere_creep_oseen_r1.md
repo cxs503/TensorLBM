@@ -88,15 +88,15 @@ Pre-fix configuration = the spec's own `u_lb = 0.05` with the Ladd sum momentum 
 
 ## 4. Figures
 
-![Cd vs Re](benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig1_cd_vs_re.png)
+![Cd vs Re](../benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig1_cd_vs_re.png)
 
-![u_lb sweep](benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig2_u_lb_sweep.png)
+![u_lb sweep](../benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig2_u_lb_sweep.png)
 
-![domain sweep](benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig3_pad_sweep.png)
+![domain sweep](../benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig3_pad_sweep.png)
 
-![estimators](benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig4_estimators.png)
+![estimators](../benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig4_estimators.png)
 
-![field](benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig5_field.png)
+The field panel requires the original `final_field.npz`. It is absent from this checkout.
 
 ## 5. Caveats / limits of validity
 

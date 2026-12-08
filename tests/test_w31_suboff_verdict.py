@@ -6,8 +6,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 import sys
+from copy import deepcopy
 from pathlib import Path
 
 import pytest
@@ -52,7 +54,24 @@ def test_provenance_sha256_matches_files(art):
 def test_artifact_rebuild_is_deterministic(art, rebuilt):
     volatile = {"generated_utc", "git"}
     a = {k: v for k, v in art.items() if k not in volatile}
-    b = {k: v for k, v in rebuilt.items() if k not in volatile}
+    b = deepcopy({k: v for k, v in rebuilt.items() if k not in volatile})
+    # Python runtimes can differ at the last bits of these floating-point
+    # reductions. Compare every source value, gate and other field exactly.
+    paths = (
+        ("votes", "F1_AFF1", "mean_abs_rel_diff_pct"),
+        ("votes", "F3_AFF1", "mean_abs_rel_diff_pct"),
+        ("ratio_stats", "delta_cf_implied_ratio_mean"),
+        ("ratio_stats", "delta_cf_implied_sd_rel_pct"),
+    )
+    for *parents, key in paths:
+        expected = a["arbitration"]
+        actual = b["arbitration"]
+        for parent in parents:
+            expected = expected[parent]
+            actual = actual[parent]
+        assert type(actual[key]) is float
+        assert abs(actual[key] - expected[key]) <= 2 * math.ulp(expected[key]), (*parents, key)
+        actual[key] = expected[key]
     assert a == b, "工件与脚本重建结果不一致（说明有人手改过工件）"
 
 

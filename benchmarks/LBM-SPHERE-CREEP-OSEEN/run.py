@@ -140,9 +140,7 @@ def run_case(
     u_lb: float = 0.01,
 ) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
-    cfg = build_config(
-        re, d_cells, steps, out_dir, pad=pad, mem_variant=mem_variant, u_lb=u_lb
-    )
+    cfg = build_config(re, d_cells, steps, out_dir, pad=pad, mem_variant=mem_variant, u_lb=u_lb)
     engine = GeneralSimEngine(cfg)
     t0 = time.time()
     setup_info = engine.setup()
@@ -198,7 +196,9 @@ def run_case(
         series = np.array([e.get(key, float("nan")) for e in log], dtype=float)
         if np.isfinite(series).any():
             alt[key] = {
-                "window_mean": float(np.nanmean(series[-40:])) if series.size >= 40 else float(np.nanmean(series)),
+                "window_mean": float(np.nanmean(series[-40:]))
+                if series.size >= 40
+                else float(np.nanmean(series)),
                 "last": float(series[-1]),
             }
 
@@ -251,11 +251,15 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--Re", default="0.1,0.5", help="comma list (scored arms; 1.0 = diagnostic)")
     ap.add_argument("--D", default="20", help="comma list (cells across diameter)")
-    ap.add_argument("--method", default="mem", choices=["mem"], help="force method (spec: momentum_exchange)")
+    ap.add_argument(
+        "--method", default="mem", choices=["mem"], help="force method (spec: momentum_exchange)"
+    )
     ap.add_argument("--steps", default=6000, type=int, help="steps for all cases")
     ap.add_argument("--out", default=str(REPO_ROOT / "runs" / "LBM-SPHERE-CREEP-OSEEN"))
     ap.add_argument("--smoke", action="store_true", help="tiny 200-step Re=0.1 D=20 pipeline check")
-    ap.add_argument("--save-field", action="store_true", help="save final macroscopic field (report figure)")
+    ap.add_argument(
+        "--save-field", action="store_true", help="save final macroscopic field (report figure)"
+    )
     ap.add_argument("--pad", default="1.5", help="domain padding in units of D (all 6 faces)")
     ap.add_argument(
         "--mem-variant",

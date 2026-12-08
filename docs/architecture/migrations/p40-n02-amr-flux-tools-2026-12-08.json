@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "main_revision": "02bd977e8401be6449181873091ad23e1815150c",
+  "candidate_parent": "02bd977e8401be6449181873091ad23e1815150c",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_tracked_scripts": 366,
+  "parent_tracked_scripts": 366,
+  "candidate_tracked_scripts": 363,
+  "entries": [
+    {
+      "old_path": "scripts/assemble_p40n02_report.py",
+      "new_path": "development/verification/p40_n02_amr_flux/assemble_p40n02_report.py",
+      "original_git_blob": "83b596463712dfb55c3292639aa950aad29b86a8",
+      "original_sha256": "519647724cd4c0078ae983b9dd473dd130929fe6bea04a39d19b87fa8784905b",
+      "current_sha256": "51bc9fd362275c88d616b92beac83af0e12ab8a1788bcf79e841fad027062b22"
+    },
+    {
+      "old_path": "scripts/p40n02_report_md.py",
+      "new_path": "development/verification/p40_n02_amr_flux/p40n02_report_md.py",
+      "original_git_blob": "54759e9b539ab1d091a39c06a27c67dc3a356f96",
+      "original_sha256": "b6a520b0926ca46eb67a7c90dbebfe284ac29f3e77201ee0049c0058cc668131",
+      "current_sha256": "30f06be81fdbdb64859f2da2fd947b9b237a1fab9fab02b245c70b4fac301a5c"
+    },
+    {
+      "old_path": "scripts/run_p40n02_amr_case.py",
+      "new_path": "development/verification/p40_n02_amr_flux/run_p40n02_amr_case.py",
+      "original_git_blob": "7a5690462897c177615d847e98f3292690559274",
+      "original_sha256": "b095b76bd92fb6f49e95f9ebbfea6c181ebcaee157546a69b8cd470e09a56c37",
+      "current_sha256": "892036f94d23c79bc1ed6c20031e2aeeb61a40f8e5ea1b7e84c2c0cec231a263"
+    },
+    {
+      "old_path": "docs/P40_N02_amr_flux_conservation_report.md",
+      "new_path": "docs/P40_N02_amr_flux_conservation_report.md",
+      "original_git_blob": "e373cbc3aa110c6e34e5dca05841e216c2419320",
+      "original_sha256": "55bf388b361c1f6a2ceba47c198159dd093b19ef5196bb806eb4a819418ca492",
+      "current_sha256": "dd584208f04354eb3b110b5a098c5a0f368ed397fdda415197af11cfc656baec"
+    }
+  ],
+  "dependencies": [
+    "src/tensorlbm/amr_flux_verification.py",
+    "NumPy",
+    "Matplotlib",
+    "PyTorch"
+  ],
+  "compatibility": {
+    "report_url": "docs/P40_N02_amr_flux_conservation_report.md",
+    "output_default": "artifacts/p40n02",
+    "source_branch": "agent/m6945",
+    "source_branch_sha": "1d6bc82587d83a0ecdf4c450856cf9cca1f33586",
+    "missing_raw": [
+      "artifacts/p40n02/*.json"
+    ],
+    "missing_figures": [
+      "fig1_tg_energy.png",
+      "fig2_reflux_conservation.png",
+      "fig4_cavity_profiles.png",
+      "fig5_cylinder_cd_st.png"
+    ]
+  },
+  "historical_record": {
+    "historical_cavity_profile": "fail",
+    "historical_cylinder_drag_strouhal": "fail",
+    "historical_reflux_conservation": "pass",
+    "historical_taylor_green_energy": "pass",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "current_scientific_acceptance": "not_evaluated",
+  "prepared_against_main": "f7bd685ae12eaebd27107972565839d62e912624"
+}

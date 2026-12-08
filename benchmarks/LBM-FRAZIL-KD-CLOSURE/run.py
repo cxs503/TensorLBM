@@ -41,8 +41,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
-import os
 import sys
 from pathlib import Path
 
@@ -75,12 +73,13 @@ def _ref_map(case: dict) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--phi", default=",".join(map(str, DEFAULT_PHI)),
-                    help="comma-separated concentrations")
-    ap.add_argument("--out", default="runs/frazil_kd_closure.json",
-                    help="results.json output path")
-    ap.add_argument("--verdict-out", default=str(HERE / "verdict.json"),
-                    help="verdict.json output path")
+    ap.add_argument(
+        "--phi", default=",".join(map(str, DEFAULT_PHI)), help="comma-separated concentrations"
+    )
+    ap.add_argument("--out", default="runs/frazil_kd_closure.json", help="results.json output path")
+    ap.add_argument(
+        "--verdict-out", default=str(HERE / "verdict.json"), help="verdict.json output path"
+    )
     args = ap.parse_args()
 
     phi_list = [float(x) for x in args.phi.split(",") if x.strip()]
@@ -146,8 +145,10 @@ def main() -> int:
         "verdict": verdict,
         "benchmark": case["code"],
         "anchor": case["anchor"],
-        "ref": {k: {"value": v["value"], "source": v["source"], "locator": v["locator"]}
-                for k, v in refs.items()},
+        "ref": {
+            k: {"value": v["value"], "source": v["source"], "locator": v["locator"]}
+            for k, v in refs.items()
+        },
         "got": got,
         "rel_error": rel_error,
         "einstein_cross_check": {
@@ -160,7 +161,7 @@ def main() -> int:
         },
         "tolerance": {"rel_tol": rel_tol, "quantity": case["tolerance"]["quantity"]},
         "repro_cmd": f"PYTHONPATH=src python3 {HERE.name}/run.py "
-                     f"--phi {','.join(map(str, phi_list))} --out {out_path}",
+        f"--phi {','.join(map(str, phi_list))} --out {out_path}",
         "artifacts": [
             str(HERE / "case.json"),
             str(out_path),
@@ -185,10 +186,14 @@ def main() -> int:
     print(f"verdict: {verdict}")
     for phi in phi_list:
         k = f"phi_{phi:g}"
-        print(f"  phi={phi:g}: got={got[k]:.9f} ref={refs[next(x for x in refs if f'phi={phi:g}' in x)]['value']:.9f} "
-              f"rel_err={rel_error[k]:.3e} {'OK' if rel_error[k] <= rel_tol else 'FAIL'}")
-    print(f"  Einstein cross-check @phi=0.05: K-D={mu_kd_05:.9f} vs 1+2.5*phi={mu_einstein:.9f} "
-          f"rel_err={einstein_rel:.4f} ({'within' if einstein_pass else 'outside'} 1.3% band)")
+        print(
+            f"  phi={phi:g}: got={got[k]:.9f} ref={refs[next(x for x in refs if f'phi={phi:g}' in x)]['value']:.9f} "
+            f"rel_err={rel_error[k]:.3e} {'OK' if rel_error[k] <= rel_tol else 'FAIL'}"
+        )
+    print(
+        f"  Einstein cross-check @phi=0.05: K-D={mu_kd_05:.9f} vs 1+2.5*phi={mu_einstein:.9f} "
+        f"rel_err={einstein_rel:.4f} ({'within' if einstein_pass else 'outside'} 1.3% band)"
+    )
     print(f"  results -> {out_path}")
     print(f"  verdict -> {args.verdict_out}")
     return 0 if all_pass else 1

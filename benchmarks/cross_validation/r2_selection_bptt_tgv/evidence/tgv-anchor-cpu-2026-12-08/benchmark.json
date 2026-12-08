@@ -1,0 +1,95 @@
+{
+  "all_pass": true,
+  "anchor": "XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR",
+  "environment": {
+    "dtype": "float64",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu"
+  },
+  "mission": 18462,
+  "repro_cmd": "python scripts/xval_r2_selection_bptt_tgv.py anchor",
+  "rows": [
+    {
+      "abs_err": 5.056915105786097e-06,
+      "got": 0.0021253025573097425,
+      "id": "anchor-ref-ke",
+      "note": "fine grid 128^2 vs exact TGV K(t)",
+      "pass": true,
+      "ref": 0.0021303594724155286,
+      "rel_err": 0.002373737940129074,
+      "threshold": 0.15
+    },
+    {
+      "abs_err": 5.364757056841097e-08,
+      "got": 1.0204615575586796e-05,
+      "id": "anchor-ref-enstrophy",
+      "note": "fine grid 128^2 vs exact TGV Z(t)",
+      "pass": true,
+      "ref": 1.0258263146155207e-05,
+      "rel_err": 0.005229693351015085,
+      "threshold": 0.15
+    },
+    {
+      "abs_err": 1.1854222987860326e-05,
+      "got": 0.0021006429539644133,
+      "id": "selected-holdout-ke-vs-filtered-ref",
+      "note": "BPTT-selected LES vs filtered fine-grid reference (held-out step)",
+      "pass": true,
+      "ref": 0.0021124971769522737,
+      "rel_err": 0.0056114740020446145,
+      "threshold": 0.15
+    },
+    {
+      "abs_err": 2.9716518451115316e-05,
+      "got": 0.0021006429539644133,
+      "id": "selected-holdout-ke-vs-analytic",
+      "note": "BPTT-selected LES vs exact TGV K(t)",
+      "pass": true,
+      "ref": 0.0021303594724155286,
+      "rel_err": 0.013949062980165012,
+      "threshold": 0.15
+    },
+    {
+      "abs_err": 1.1849476420562263e-05,
+      "got": 0.0021006477005317114,
+      "id": "nomodel-holdout-ke-vs-filtered-ref",
+      "note": "theta=0 control vs filtered reference (identifiability control)",
+      "pass": true,
+      "ref": 0.0021124971769522737,
+      "rel_err": 0.005609227103279566,
+      "threshold": 0.15
+    },
+    {
+      "abs_err": 8.462364103552797e-07,
+      "got": 0.00015950044071750034,
+      "id": "selected-holdout-enstrophy-vs-filtered-ref",
+      "note": "BPTT-selected LES enstrophy vs filtered reference",
+      "pass": true,
+      "ref": 0.00016034667712785562,
+      "rel_err": 0.005277542544149613,
+      "threshold": 0.15
+    },
+    {
+      "abs_err": 2.971177188381682e-05,
+      "got": 0.002100647700531712,
+      "id": "convergence-32-ke",
+      "note": "plain BGK 32^2 vs exact TGV K(t)",
+      "pass": true,
+      "ref": 0.0021303594724155286,
+      "rel_err": 0.013946834920835139,
+      "threshold": 0.15
+    },
+    {
+      "abs_err": 5.056915105786097e-06,
+      "got": 0.0021253025573097425,
+      "id": "convergence-128-ke",
+      "note": "plain BGK 128^2 vs exact TGV K(t)",
+      "pass": true,
+      "ref": 0.0021303594724155286,
+      "rel_err": 0.002373737940129074,
+      "threshold": 0.15
+    }
+  ],
+  "source_mission": 18237,
+  "threshold": 0.15
+}

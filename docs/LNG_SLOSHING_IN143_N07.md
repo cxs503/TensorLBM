@@ -1,6 +1,6 @@
 # IN143-N07 — LNG 液货舱部分充装晃荡：自由液面 LBM × Abramson 解析锚 × 冲击压力
 
-> 战役节点 `IN143-N07`（TensorLBM 域，LNG 液货舱晃荡）。全部数字由 `artifacts/lng_sloshing/campaign_report.json` 程序化注入本文件（`scripts/gen_lng_sloshing_report.py`），无手抄；原始算例 JSON 在 `artifacts/lng_sloshing/cases/`，图在 `artifacts/lng_sloshing/figs/`。
+> 战役节点 `IN143-N07`（TensorLBM 域，LNG 液货舱晃荡）。全部数字由 `artifacts/lng_sloshing/campaign_report.json` 程序化注入本文件（`development/verification/in143_n07_lng_sloshing/gen_lng_sloshing_report.py`），无手抄；原始算例 JSON 在 `artifacts/lng_sloshing/cases/`，图在 `artifacts/lng_sloshing/figs/`。
 
 ## 摘要
 
@@ -117,15 +117,17 @@ LNG 船液货舱在部分充装（10%–95%）航行时，舱内自由液面晃�
 
 ## 4 结果图
 
-![fig1](../artifacts/lng_sloshing/figs/fig1_frequency_vs_fill.png)
+当前仓库缺少本报告所用的原始汇总 JSON、逐算例结果和 3 张原图。下列图注、表格和判定为历史记录，本次未复跑。参见[迁移与证据台账](architecture/migrations/in143-n07-lng-sloshing-renderer-2026-12-08.json)。
+
+原始文件 · `artifacts/lng_sloshing/figs/fig1_frequency_vs_fill.png`
 
 *图 1*：一阶共振频率随充装率变化（左）与相对偏差（右）。红点=LBM 自由衰减，黑线=Abramson (1966) 势流解析；虚线为 ±5% 验收带。
 
-![fig2](../artifacts/lng_sloshing/figs/fig2_pressure_vs_frequency_ratio.png)
+原始文件 · `artifacts/lng_sloshing/figs/fig2_pressure_vs_frequency_ratio.png`
 
 *图 2*：壁面压力峰值随激励频率比变化（左，纵轴对数），红=LBM 基准表峰值、橙=静水面冲击尖峰、蓝=一阶谐波幅值、绿/黑=线性壁压律（预测/实测 η₁ 代入）；右为逐点偏差。
 
-![fig3](../artifacts/lng_sloshing/figs/fig3_free_surface_waveform.png)
+原始文件 · `artifacts/lng_sloshing/figs/fig3_free_surface_waveform.png`
 
 *图 3*：自由液面波形对比（左：4 个相位下 η(x)，点=LBM、线=单模态势流解；右：反节点时间历程）。
 
@@ -186,7 +188,7 @@ PYTHONPATH=src python -m tensorlbm.lng_sloshing.campaign run --shard 0/1 \
 PYTHONPATH=src python -m tensorlbm.lng_sloshing.campaign summarize \
     --case-dir runs/lng_sloshing_cases --out-dir artifacts/lng_sloshing
 # 本报告
-PYTHONPATH=src python scripts/gen_lng_sloshing_report.py
+PYTHONPATH=src python development/verification/in143_n07_lng_sloshing/gen_lng_sloshing_report.py
 ```
 
 ## 8 参考

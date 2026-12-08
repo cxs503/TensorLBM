@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Assemble the P40-N02 verification artefacts (numbers + figures).
 
-Reads the per-case JSON files produced by ``scripts/run_p40n02_amr_case.py``
+Reads the per-case JSON files produced by ``development/verification/p40_n02_amr_flux/run_p40n02_amr_case.py``
 and writes
 
 * ``artifacts/p40n02/verification_results.json`` — every criterion with its
@@ -23,7 +23,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 
 from tensorlbm.amr_flux_verification import (  # noqa: E402

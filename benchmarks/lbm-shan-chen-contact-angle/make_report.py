@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]
+REPO = HERE.parents[1]
 R = json.loads((HERE / "results.json").read_text())
 V = R["verdict"]
 A = R["arm_A_young_naive"]
@@ -48,8 +48,10 @@ def cal_rows() -> str:
 
 def verdict_rows() -> str:
     lines = []
-    for name, key in (("Arm A (naive Young)", "arm_A_young_naive"),
-                      ("Arm B (Huang-2007 calibrated)", "arm_B_huang2007_calibrated")):
+    for name, key in (
+        ("Arm A (naive Young)", "arm_A_young_naive"),
+        ("Arm B (Huang-2007 calibrated)", "arm_B_huang2007_calibrated"),
+    ):
         v = V[key]
         lines.append(
             f"| {name} | {v['r2_theta']:.5f} | {v['r2_cos']:.5f} | "
@@ -61,9 +63,9 @@ def verdict_rows() -> str:
 
 MD = f"""# LBM Shan-Chen 接触角 vs Young 定律验证（T2 r2）
 
-**任务**: {R['task']}（mission {R['mission_id']}）
-**工件**: `papers/artifacts/lbm-shan-chen-contact-angle/results.json`
-**结论（一句话）**: 朴素 Young 关系在 SC-LBM 墙上系统性失效（90° 目标实测 180°，120°/150° 所需壁面态模型不可表示）——honest FAIL；经 Huang-2007 标定反演设定壁面后，五档目标角全部复现，最大逐档相对误差 {pct(B['max_rel_error'])}，R²={B['r2_theta']:.5f}，质量守恒 {B['max_mass_rel_change']:.1e}，**PASS**。
+**任务**: {R["task"]}（mission {R["mission_id"]}）
+**工件**: [归档结果](../../benchmarks/lbm-shan-chen-contact-angle/results.json)
+**结论（一句话）**: 朴素 Young 关系在 SC-LBM 墙上系统性失效（90° 目标实测 180°，120°/150° 所需壁面态模型不可表示）——honest FAIL；经 Huang-2007 标定反演设定壁面后，五档目标角全部复现，最大逐档相对误差 {pct(B["max_rel_error"])}，R²={B["r2_theta"]:.5f}，质量守恒 {B["max_mass_rel_change"]:.1e}，**PASS**。
 
 ## 1. 案例介绍（物理背景 / 几何 / 参数）
 
@@ -79,13 +81,13 @@ Young 定律。
 | 参数 | 值 |
 |---|---|
 | 模型 | SC94 多组分 LBM，D2Q9，BGK |
-| τ / G | {M['tau']} / {M['G']} |
+| τ / G | {M["tau"]} / {M["G"]} |
 | 伪势 | psi_exp（SC94） |
-| 共存密度 ρ_l / ρ_v | {M['rho_l']} / {M['rho_v']} |
-| ψ_l / ψ_v | {R['psi_l']:.6f} / {R['psi_v']:.6f} |
-| 网格 nx × ny | {M['nx']} × {M['ny']}（wall_rows={M['wall_rows']}） |
-| 液滴半径 R | {M['radius']}（初始与底壁相切） |
-| 弛豫步数 | {R['steps_per_stage']}（每档） |
+| 共存密度 ρ_l / ρ_v | {M["rho_l"]} / {M["rho_v"]} |
+| ψ_l / ψ_v | {R["psi_l"]:.6f} / {R["psi_v"]:.6f} |
+| 网格 nx × ny | {M["nx"]} × {M["ny"]}（wall_rows={M["wall_rows"]}） |
+| 液滴半径 R | {M["radius"]}（初始与底壁相切） |
+| 弛豫步数 | {R["steps_per_stage"]}（每档） |
 | 接触角测量 | 界面轮廓（ρ=mid 等值线）圆拟合，`contact_angle_from_mask` |
 | 守恒量 | 全域总质量（方案守恒量；流体区质量因初始化约定不守恒，见 §5） |
 
@@ -94,7 +96,7 @@ Young 定律。
 两条臂（arm），同一网格、同一初始化、同一测量器：
 
 - **Arm A（主判据，任务字面义）**：按朴素 Young 关系反解壁面分数
-  f_w = (cos θ·(ψ_l−ψ_v)+ψ_v)/ψ_l，弛豫 {R['steps_per_stage']} 步后测平衡角。
+  f_w = (cos θ·(ψ_l−ψ_v)+ψ_v)/ψ_l，弛豫 {R["steps_per_stage"]} 步后测平衡角。
 - **Arm B（交叉验证）**：先在本网格做 7 点壁面扫描（f_w = 0.0…0.90，4000 步/点，
   f_w=0.90 用 8000 步收敛），在 cos θ 空间做单调分段线性标定
   （`tensorlbm.contact_angle_inversion`，Huang 2007 标定反演），再对每个目标角
@@ -113,8 +115,8 @@ Young 定律。
 |---|---|---|---|---|---|
 {stage_rows(A)}
 
-R²(θ 空间) = {A['r2_theta']:.5f}，R²(cos 空间) = {A['r2_cos']:.5f}，
-最大逐档相对误差 = {pct(A['max_rel_error'])}，最大质量相对变化 = {A['max_mass_rel_change']:.2e}。
+R²(θ 空间) = {A["r2_theta"]:.5f}，R²(cos 空间) = {A["r2_cos"]:.5f}，
+最大逐档相对误差 = {pct(A["max_rel_error"])}，最大质量相对变化 = {A["max_mass_rel_change"]:.2e}。
 
 ### 3.2 Arm B：Huang-2007 标定反演（交叉验证）
 
@@ -124,15 +126,15 @@ R²(θ 空间) = {A['r2_theta']:.5f}，R²(cos 空间) = {A['r2_cos']:.5f}，
 |---|---|---|
 {cal_rows()}
 
-标定斜率比（实测 dcosθ/df_w ÷ Young 斜率）= **{CAL['slope_ratio']:.3f}**
+标定斜率比（实测 dcosθ/df_w ÷ Young 斜率）= **{CAL["slope_ratio"]:.3f}**
 （文献/仓内基准 cj7216 同网格 2.85，量级一致）。
 
 | 目标 θ (°) | f_w (标定反演) | 实测 θ (°) | 逐档相对误差 | 质量相对变化 | 状态 |
 |---|---|---|---|---|---|
 {stage_rows(B)}
 
-R²(θ 空间) = {B['r2_theta']:.5f}，R²(cos 空间) = {B['r2_cos']:.5f}，
-最大逐档相对误差 = {pct(B['max_rel_error'])}，最大质量相对变化 = {B['max_mass_rel_change']:.2e}。
+R²(θ 空间) = {B["r2_theta"]:.5f}，R²(cos 空间) = {B["r2_cos"]:.5f}，
+最大逐档相对误差 = {pct(B["max_rel_error"])}，最大质量相对变化 = {B["max_mass_rel_change"]:.2e}。
 
 ### 3.3 判据汇总（任务判据：R²>0.99、逐档相对误差<5%、守恒<2%）
 
@@ -151,7 +153,7 @@ R²(θ 空间) = {B['r2_theta']:.5f}，R²(cos 空间) = {B['r2_cos']:.5f}，
 ## 5. 注意点（坑 / 局限 / 适用范围）
 
 1. **朴素 Young 关系的系统性偏差被定量复现**：90° 目标（f_w=0.172）实测 180°
-   （液滴完全退润成球）；60° 目标实测 96.8°。标定斜率比 {CAL['slope_ratio']:.2f}
+   （液滴完全退润成球）；60° 目标实测 96.8°。标定斜率比 {CAL["slope_ratio"]:.2f}
    与仓内已记录的 Huang-2007 偏差（同网格 2.85，cj7216）一致：壁面伪势只作用于
    单层格点，而流体-流体相互作用跨越整个弥散界面，故 eq.7 只是近似。
 2. **120°/150° 在 Arm A 下不可表示**：朴素 Young 关系要求 f_w = −0.242 / −0.545
@@ -164,7 +166,7 @@ R²(θ 空间) = {B['r2_theta']:.5f}，R²(cos 空间) = {B['r2_cos']:.5f}，
 4. **f_w=0.90 标定点在 4000 步未收敛**（末 2000 步漂移 >1°），8000 步后收敛
    （24.19°）；强润湿端弛豫慢，标定步数需按端点漂移判据自适应。
 5. **f_w=0.0 无接触线**（液滴完全脱壁成自由球，`no-liquid`），标定有效域为
-   f_w ∈ [{CAL['valid_range'][0]:.2f}, {CAL['valid_range'][1]:.2f}]；θ→180° 端
+   f_w ∈ [{CAL["valid_range"][0]:.2f}, {CAL["valid_range"][1]:.2f}]；θ→180° 端
    的测量是圆拟合外推，不确定度大于中段。
 6. 适用范围：本验证绑定本网格（128×64，R=15，τ=1，G=5，SC94 共存对）；换网格
    需重做标定（标定是网格相关的，这正是 Huang 2007 的结论）。
@@ -176,18 +178,18 @@ R²(θ 空间) = {B['r2_theta']:.5f}，R²(cos 空间) = {B['r2_cos']:.5f}，
 
 | 臂 | 关键量 | 数值 | 判据 <5% | 是否 <3% |
 |---|---|---|---|---|
-| A | R²(θ) | {A['r2_theta']:.5f} | {'是' if A['r2_theta'] > 0.99 else '否'} | n/a（判据 0.99） |
-| A | 最大逐档相对误差 | {pct(A['max_rel_error'])} | 否 | 否 |
-| A | 最大质量相对变化 | {A['max_mass_rel_change']:.2e} | 是 | 是 |
+| A | R²(θ) | {A["r2_theta"]:.5f} | {"是" if A["r2_theta"] > 0.99 else "否"} | n/a（判据 0.99） |
+| A | 最大逐档相对误差 | {pct(A["max_rel_error"])} | 否 | 否 |
+| A | 最大质量相对变化 | {A["max_mass_rel_change"]:.2e} | 是 | 是 |
 | A | 可表示性 | 2/5 档不可表示（f_w<0） | 否 | 否 |
-| B | R²(θ) | {B['r2_theta']:.5f} | 是 | 是 |
-| B | 最大逐档相对误差 | {pct(B['max_rel_error'])} | 是 | 是 |
-| B | 最大质量相对变化 | {B['max_mass_rel_change']:.2e} | 是 | 是 |
+| B | R²(θ) | {B["r2_theta"]:.5f} | 是 | 是 |
+| B | 最大逐档相对误差 | {pct(B["max_rel_error"])} | 是 | 是 |
+| B | 最大质量相对变化 | {B["max_mass_rel_change"]:.2e} | 是 | 是 |
 
-**显式回答**：Arm A（任务字面判据）——R²(θ)={A['r2_theta']:.5f}>0.99 达标，但
-逐档相对误差最大 {pct(A['max_rel_error'])}（90°→180°）远超 5%，且 120°/150°
+**显式回答**：Arm A（任务字面判据）——R²(θ)={A["r2_theta"]:.5f}>0.99 达标，但
+逐档相对误差最大 {pct(A["max_rel_error"])}（90°→180°）远超 5%，且 120°/150°
 不可表示，**不 <3%，FAIL（honest，与 Huang 2007 已记录偏差一致，非求解器缺陷）**。
-Arm B（标定反演）——全部判据达标，最大逐档相对误差 {pct(B['max_rel_error'])}，
+Arm B（标定反演）——全部判据达标，最大逐档相对误差 {pct(B["max_rel_error"])}，
 **<3%，PASS**。
 """
 
@@ -198,14 +200,21 @@ figures = []
 from PIL import Image
 
 for name, cap in (
-    ("fields_armA.png", "Arm A（朴素 Young 壁面）五档终态密度场：30°/60°/90° 可测，120°/150° 壁面态不可表示"),
+    (
+        "fields_armA.png",
+        "Arm A（朴素 Young 壁面）五档终态密度场：30°/60°/90° 可测，120°/150° 壁面态不可表示",
+    ),
     ("fields_armB.png", "Arm B（Huang-2007 标定壁面）五档终态密度场"),
-    ("measured_vs_target.png", "实测 vs 目标接触角：Arm A（圆）系统性偏离恒等线，Arm B（方）贴合恒等线"),
+    (
+        "measured_vs_target.png",
+        "实测 vs 目标接触角：Arm A（圆）系统性偏离恒等线，Arm B（方）贴合恒等线",
+    ),
 ):
     img = Image.open(HERE / "figures" / name)
     if img.width > 900:
         img = img.resize((900, int(img.height * 900 / img.width)), Image.LANCZOS)
     import io
+
     buf = io.BytesIO()
     img.save(buf, format="PNG", optimize=True)
     b64 = base64.b64encode(buf.getvalue()).decode()
@@ -218,11 +227,19 @@ payload = {
         f"120°/150° 所需 f_w<0 不可表示，R²(θ)={A['r2_theta']:.4f}，最大逐档相对误差 {pct(A['max_rel_error'])}，"
         f"守恒 {A['max_mass_rel_change']:.1e} → FAIL（honest，复现 Huang 2007 偏差，斜率比 {CAL['slope_ratio']:.2f}）。"
         f"Arm B（Huang-2007 标定反演设壁）：R²(θ)={B['r2_theta']:.5f}>0.99，最大逐档相对误差 {pct(B['max_rel_error'])}<5%（且<3%），"
-        f"守恒 {B['max_mass_rel_change']:.1e}<2% → PASS。工件 papers/artifacts/lbm-shan-chen-contact-angle/results.json。"
+        f"守恒 {B['max_mass_rel_change']:.1e}<2% → PASS。工件 benchmarks/lbm-shan-chen-contact-angle/results.json。"
     ),
     "scenario_key": "lbm-shan-chen-contact-angle-young",
     "mission_id": 30853,
-    "tags": ["TensorLBM", "Shan-Chen", "contact-angle", "young-law", "wetting", "verification", "honest-fail"],
+    "tags": [
+        "TensorLBM",
+        "Shan-Chen",
+        "contact-angle",
+        "young-law",
+        "wetting",
+        "verification",
+        "honest-fail",
+    ],
     "markdown": MD,
     "figures": figures,
 }

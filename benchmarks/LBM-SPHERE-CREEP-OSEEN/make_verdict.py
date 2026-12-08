@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -78,7 +77,7 @@ def main() -> int:
     prefix = load(ev / "prefix_u005_standard" / "results.json")
     allv = load(ev / "fixed_u001_all" / "results.json")
     if not fixed:
-        print(f"no scored results at {ev/'fixed_u001_wet'/'results.json'}", flush=True)
+        print(f"no scored results at {ev / 'fixed_u001_wet' / 'results.json'}", flush=True)
         return 1
 
     ref, got, rel_error, gates, stability = {}, {}, {}, {}, {}

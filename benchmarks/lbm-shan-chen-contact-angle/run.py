@@ -39,7 +39,7 @@ import numpy as np
 import torch
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]
+REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 from tensorlbm.contact_angle_inversion import (  # noqa: E402
@@ -130,15 +130,20 @@ def load_calibration() -> CalibrationResult:
     points = []
     for jf in sorted(STAGES.glob("CAL_*.json")):
         r = json.loads(jf.read_text())
-        points.append(CalibrationPoint(
-            f_w=r["fw"],
-            theta_measured=r["theta_meas"],
-            cos_measured=(math.cos(math.radians(r["theta_meas"]))
-                          if math.isfinite(r["theta_meas"]) else float("nan")),
-            status=r["status"],
-            n_contour=r["n_contour"],
-            drift_deg=r["drift_deg"],
-        ))
+        points.append(
+            CalibrationPoint(
+                f_w=r["fw"],
+                theta_measured=r["theta_meas"],
+                cos_measured=(
+                    math.cos(math.radians(r["theta_meas"]))
+                    if math.isfinite(r["theta_meas"])
+                    else float("nan")
+                ),
+                status=r["status"],
+                n_contour=r["n_contour"],
+                drift_deg=r["drift_deg"],
+            )
+        )
     valid = sorted(
         (p for p in points if p.status == "ok" and math.isfinite(p.cos_measured)),
         key=lambda p: p.f_w,
@@ -179,8 +184,10 @@ def cmd_one(arm: str, value: float, steps_override: int | None = None) -> None:
     pl = float(psi_exp(torch.tensor(RHO_L_DEFAULT)))
     pv = float(psi_exp(torch.tensor(RHO_V_DEFAULT)))
     channel = Channel(
-        nx=CASE["model"]["nx"], ny=CASE["model"]["ny"],
-        wall_rows=CASE["model"]["wall_rows"], device="cpu",
+        nx=CASE["model"]["nx"],
+        ny=CASE["model"]["ny"],
+        wall_rows=CASE["model"]["wall_rows"],
+        device="cpu",
     )
     steps = CASE["steps_per_stage"] if arm in ("A", "B") else CASE["calibration"]["steps"]
     if steps_override is not None:
@@ -190,22 +197,30 @@ def cmd_one(arm: str, value: float, steps_override: int | None = None) -> None:
         fw = young_fw(value, pl, pv)
         if fw < 0.0:
             st = {
-                "fw": float(fw), "theta_meas": float("nan"),
-                "status": "not_settable_young_fw_negative", "n_contour": 0,
-                "drift_deg": float("nan"), "mass_rel_change": float("nan"), "rho": None,
+                "fw": float(fw),
+                "theta_meas": float("nan"),
+                "status": "not_settable_young_fw_negative",
+                "n_contour": 0,
+                "drift_deg": float("nan"),
+                "mass_rel_change": float("nan"),
+                "rho": None,
             }
             print(f"[A] theta={value:.1f} fw={fw:+.4f} -> NOT SETTABLE (engine requires fw>=0)")
         else:
             t0 = time.time()
             st = run_stage(channel, fw, steps, CASE["sample_interval"])
-            print(f"[A] theta={value:.1f} fw={fw:+.4f} -> theta_meas={st['theta_meas']:.3f} "
-                  f"({st['status']}) mass={st['mass_rel_change']:+.3e} in {time.time() - t0:.1f}s")
+            print(
+                f"[A] theta={value:.1f} fw={fw:+.4f} -> theta_meas={st['theta_meas']:.3f} "
+                f"({st['status']}) mass={st['mass_rel_change']:+.3e} in {time.time() - t0:.1f}s"
+            )
         save_stage(f"A_{value:g}", value, st)
     elif arm == "CAL":
         t0 = time.time()
         st = run_stage(channel, value, steps, CASE["sample_interval"])
-        print(f"[CAL] fw={value:+.4f} -> theta_meas={st['theta_meas']:.3f} "
-              f"({st['status']}) mass={st['mass_rel_change']:+.3e} in {time.time() - t0:.1f}s")
+        print(
+            f"[CAL] fw={value:+.4f} -> theta_meas={st['theta_meas']:.3f} "
+            f"({st['status']}) mass={st['mass_rel_change']:+.3e} in {time.time() - t0:.1f}s"
+        )
         save_stage(f"CAL_{value:g}", value, st)
     elif arm == "B":
         cal = load_calibration()
@@ -216,8 +231,10 @@ def cmd_one(arm: str, value: float, steps_override: int | None = None) -> None:
             raise SystemExit(f"theta={value} outside calibration cos range {cal.valid_range}")
         t0 = time.time()
         st = run_stage(channel, fw, steps, CASE["sample_interval"])
-        print(f"[B] theta={value:.1f} fw={fw:+.4f} -> theta_meas={st['theta_meas']:.3f} "
-              f"({st['status']}) mass={st['mass_rel_change']:+.3e} in {time.time() - t0:.1f}s")
+        print(
+            f"[B] theta={value:.1f} fw={fw:+.4f} -> theta_meas={st['theta_meas']:.3f} "
+            f"({st['status']}) mass={st['mass_rel_change']:+.3e} in {time.time() - t0:.1f}s"
+        )
         save_stage(f"B_{value:g}", value, st)
     else:
         raise SystemExit(f"unknown arm {arm}")
@@ -253,7 +270,9 @@ def summarize_arm(targets: list[float], stages: list[dict]) -> dict:
                 "theta_target_deg": t,
                 "fw": s["fw"],
                 "theta_meas_deg": s["theta_meas"],
-                "rel_error": (abs(s["theta_meas"] - t) / t) if math.isfinite(s["theta_meas"]) else None,
+                "rel_error": (abs(s["theta_meas"] - t) / t)
+                if math.isfinite(s["theta_meas"])
+                else None,
                 "mass_rel_change": s["mass_rel_change"],
                 "drift_deg": s["drift_deg"],
                 "status": s["status"],
@@ -292,13 +311,18 @@ def cmd_assemble() -> None:
     cal_points = []
     for jf in sorted(STAGES.glob("CAL_*.json")):
         r = json.loads(jf.read_text())
-        cal_points.append({
-            "fw": r["fw"], "theta_measured": r["theta_meas"], "status": r["status"],
-        })
+        cal_points.append(
+            {
+                "fw": r["fw"],
+                "theta_measured": r["theta_meas"],
+                "status": r["status"],
+            }
+        )
     cal = load_calibration()
 
     # ---------------- figures ----------------
     import matplotlib
+
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
@@ -326,20 +350,27 @@ def cmd_assemble() -> None:
         fig.savefig(figdir / fname, dpi=140)
         plt.close(fig)
 
-    field_figure(arm_a, "fields_armA.png",
-                 "Arm A (naive Young wall): density field at relaxation end")
-    field_figure(arm_b, "fields_armB.png",
-                 "Arm B (Huang-2007 calibrated wall): density field at relaxation end")
+    field_figure(
+        arm_a, "fields_armA.png", "Arm A (naive Young wall): density field at relaxation end"
+    )
+    field_figure(
+        arm_b,
+        "fields_armB.png",
+        "Arm B (Huang-2007 calibrated wall): density field at relaxation end",
+    )
 
     fig, ax = plt.subplots(figsize=(5.2, 5.0))
     meas_all = [s["theta_meas"] for s in arm_a + arm_b if math.isfinite(s["theta_meas"])]
     lo = min(min(targets), min(meas_all)) - 10
     hi = max(max(targets), max(meas_all)) + 10
     ax.plot([lo, hi], [lo, hi], "k--", lw=1, label="identity")
-    for stages, mk, lab in ((arm_a, "o", "Arm A: naive Young wall"),
-                            (arm_b, "s", "Arm B: calibrated wall")):
-        pts = [(s["theta_meas"], t) for t, s in zip(targets, stages)
-               if math.isfinite(s["theta_meas"])]
+    for stages, mk, lab in (
+        (arm_a, "o", "Arm A: naive Young wall"),
+        (arm_b, "s", "Arm B: calibrated wall"),
+    ):
+        pts = [
+            (s["theta_meas"], t) for t, s in zip(targets, stages) if math.isfinite(s["theta_meas"])
+        ]
         if pts:
             ax.scatter([p[0] for p in pts], [p[1] for p in pts], marker=mk, s=42, label=lab)
     ax.set_xlabel("measured contact angle (deg)")
@@ -364,8 +395,10 @@ def cmd_assemble() -> None:
             and math.isfinite(s["max_rel_error"])
             and s["max_rel_error"] < crit["per_stage_rel_error_max"]
         )
-        ok_cons = (math.isfinite(s["max_mass_rel_change"])
-                   and s["max_mass_rel_change"] < crit["mass_conservation_max"])
+        ok_cons = (
+            math.isfinite(s["max_mass_rel_change"])
+            and s["max_mass_rel_change"] < crit["mass_conservation_max"]
+        )
         return {
             "r2_theta": s["r2_theta"],
             "r2_cos": s["r2_cos"],

@@ -6,7 +6,7 @@ Every number in the generated markdown is read from
 script writes ``docs/IN50_W4_N04_COMPRESSIBLE_LBM.md`` and, with ``--publish``,
 posts the report (markdown + base64 figures) to the platform report API.
 
-    python scripts/report_in50_w4_n04.py --publish
+    python development/verification/in50_w4_n04_compressible_lbm/report_in50_w4_n04.py --publish
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import json
 import os
 import urllib.request
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 ART = os.path.join(ROOT, "artifacts", "compressible_lbm")
 DOC = os.path.join(ROOT, "docs", "IN50_W4_N04_COMPRESSIBLE_LBM.md")
 
@@ -57,8 +57,8 @@ def build_markdown(res):
     A(f"**验收门**：{gs['n_pass']}/{gs['n_gates']} 通过 "
       f"（all_pass={gs['all_pass']}）；未通过门：{gs['failed'] if gs['failed'] else '无'}\n")
     A("**新增代码**：`src/tensorlbm/compressible/convergence.py`（验证度量层：Richardson/GCI、"
-      "RH 激波强度、N 波签名）；`scripts/run_in50_w4_n04.py`（算例驱动 + 门判定 + 出图）；"
-      "`scripts/report_in50_w4_n04.py`（报告生成/发布，数字全部程序化注入）；"
+      "RH 激波强度、N 波签名）；`development/verification/in50_w4_n04_compressible_lbm/run_in50_w4_n04.py`（算例驱动 + 门判定 + 出图）；"
+      "`development/verification/in50_w4_n04_compressible_lbm/report_in50_w4_n04.py`（报告生成/发布，数字全部程序化注入）；"
       "`tests/test_compressible_lbm.py`（单测 24 项）。\n"
       "**几何/网格缺陷修复（2 项）**：① `contour_loop` 后缘节点重复 → O 网 wrap-around "
       "i-face 退化、后缘折叠薄片 → **网格相关爆震**；② 同一函数把前缘节点漏掉，环在前缘以"
@@ -143,10 +143,10 @@ def build_markdown(res):
           f"{f(gg['threshold'])} {gg.get('unit','')} |")
     A("\n### 2.4 复现命令\n")
     A("```bash\n"
-      "python scripts/run_in50_w4_n04.py --suite all --workers 26      # 34 个算例\n"
-      "python scripts/run_in50_w4_n04.py --assemble                   # 门判定 + 出图\n"
+      "python development/verification/in50_w4_n04_compressible_lbm/run_in50_w4_n04.py --suite all --workers 26      # 34 个算例\n"
+      "python development/verification/in50_w4_n04_compressible_lbm/run_in50_w4_n04.py --assemble                   # 门判定 + 出图\n"
       "python -m pytest tests/test_compressible_lbm.py -q\n"
-      "python scripts/report_in50_w4_n04.py --publish\n"
+      "python development/verification/in50_w4_n04_compressible_lbm/report_in50_w4_n04.py --publish\n"
       "```\n")
 
     # ---------------------------------------------------------------- ③

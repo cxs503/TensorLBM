@@ -41,12 +41,13 @@ import sys
 import time
 from pathlib import Path
 
-import numpy as np
 import torch
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from run import build_config  # noqa: E402
 
 from tensorlbm.d3q19 import macroscopic3d  # noqa: E402
 from tensorlbm.drag_pressure import get_near_wall_3d  # noqa: E402
@@ -57,8 +58,6 @@ from tensorlbm.momentum_exchange import (  # noqa: E402
     momentum_exchange_standard,
     momentum_exchange_wet_node,
 )
-
-from run import build_config  # noqa: E402
 
 FACE_LINKS = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))
 
@@ -134,7 +133,9 @@ def _run_engine(re, d_cells, steps, pad, u_lb, mem_variant, out_dir):
     """Build + run the engine with an explicit lattice velocity."""
     import tensorlbm.general_sim as gs
 
-    cfg = build_config(re, d_cells, steps, Path(out_dir), pad=pad, mem_variant=mem_variant, u_lb=u_lb)
+    cfg = build_config(
+        re, d_cells, steps, Path(out_dir), pad=pad, mem_variant=mem_variant, u_lb=u_lb
+    )
     engine = gs.GeneralSimEngine(cfg)
     info = engine.setup()
     t0 = time.time()

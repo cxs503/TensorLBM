@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "main_revision": "02bd977e8401be6449181873091ad23e1815150c",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "case_id": "benchmarks/pending/taylor_aris_dispersion",
+  "tracked_original_inputs_and_records": [
+    {
+      "path": "benchmarks/pending/taylor_aris_dispersion/README.md",
+      "git_blob": "30a99e3dafaa04787c18c07bda4b841e8c70cbb8",
+      "sha256": "0b984d9cac07914faf7e9d044caec67d8362c4bec3862175f94e5c114cce55bb"
+    },
+    {
+      "path": "benchmarks/pending/taylor_aris_dispersion/CALIBER_AUDIT.md",
+      "git_blob": "a955d1e61e3f304bb767131facf72c3a5696fec4",
+      "sha256": "3abda150dfa58eaeef3651d461e7bb824d78a8063e8d673ef630a80bcce67c11"
+    },
+    {
+      "path": "benchmarks/pending/taylor_aris_dispersion/result.json",
+      "git_blob": "e485a0e8731f7b8eaf7a1b35fe3a1beed8313edd",
+      "sha256": "159dd82fbf6c44b8e53cf1b4c7421eea31b50c4333e70b4380b2d89c79d60fc2"
+    },
+    {
+      "path": "benchmarks/pending/taylor_aris_dispersion/out/caliber_audit.json",
+      "git_blob": "66794906d6b4562af2aaaded0760fa78e6e6dcb1",
+      "sha256": "41cd2f4dc3d2596f94485e7e9d446dc24958ec5ab66678103652983b7a7152e5"
+    },
+    {
+      "path": "benchmarks/pending/taylor_aris_dispersion/caliber_audit.py",
+      "git_blob": "a61bef4cc3cde6324a99f34177a3e80f092e573e",
+      "sha256": "c4654a201a9482c0116c15a5259d21ee69282a201eeb425573392cd4c96fc6d6"
+    }
+  ],
+  "plots_regenerated_at_published_paths": [
+    {
+      "path": "benchmarks/pending/taylor_aris_dispersion/out/fig_residual_vs_pe.png",
+      "git_blob": "51852b6779e8e18bb5aee2a3252998a1008e04b1",
+      "sha256": "120fa925546e652cd9a87c51d5c22b39b207dd21c16496af29f6acf13ef2a129",
+      "width": 960,
+      "height": 630
+    },
+    {
+      "path": "benchmarks/pending/taylor_aris_dispersion/out/fig_residual_vs_refinement.png",
+      "git_blob": "c7fecca0ee1be8eb03976e6af81a14c3238b336b",
+      "sha256": "47cfc202b1f390496af5d0d57cfdf04f8df94cb5b3e813283caab22982e42ddc",
+      "width": 960,
+      "height": 630
+    },
+    {
+      "path": "benchmarks/pending/taylor_aris_dispersion/out/fig_floor_refutation.png",
+      "git_blob": "d91097c0a8e4732a578bed634cd70c44fd562ecc",
+      "sha256": "31c02b5ae9cbb6f56513fc457cf4b30969970816595a63754dd3dc590e7d9ec7",
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "render_command_in_disposable_case_copy": "MPLBACKEND=Agg python caliber_audit.py --write",
+  "render_environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8"
+  },
+  "verification": "Generated audit JSON and Markdown matched the tracked copies byte for byte. The original PNGs were absent from main and reachable local Git history. Images are fresh visualizations of the tracked post-processing inputs.",
+  "historical_result": {
+    "max_abs_error_percent": 0.2624,
+    "preregistered_monotonicity_passed": 0,
+    "preregistered_monotonicity_total": 3
+  },
+  "current_scientific_acceptance": "not_evaluated"
+}

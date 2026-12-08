@@ -14,3 +14,14 @@ reference arrays, and figure manifest are absent from the inspected Git
 tree. The [migration ledger](../../../docs/architecture/migrations/r2-selection-anchor-facade-2026-12-04.json)
 records the original paths and the checksum of each retained asset.
 Current scientific acceptance remains unevaluated.
+
+## CPU replay of the analytic anchor
+
+The 2026-12-08 run executed the existing `anchor` stage with its full
+128² fine grid, 32² comparison grid and 200 steps. All eight comparisons
+passed the existing 15% threshold. The greatest relative error was
+1.394906%. The archived [machine comparison](evidence/tgv-anchor-cpu-2026-12-08/benchmark.json),
+[raw run](evidence/tgv-anchor-cpu-2026-12-08/results.json) and
+[provenance](evidence/tgv-anchor-cpu-2026-12-08/provenance.json) cover the
+analytic anchor. The original closure/objective sweep, reference arrays and
+figure manifest remain evidence gaps for the full campaign.

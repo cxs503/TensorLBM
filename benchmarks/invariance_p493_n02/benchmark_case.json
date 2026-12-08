@@ -1,0 +1,37 @@
+{
+  "scope": "Historical P493-N02 invariance certificate. The restored figures come from the archived publication payload. The raw numerical histories and per-run JSON are unavailable.",
+  "criteria": {
+    "historical_passed": 7,
+    "historical_total": 11,
+    "historical_failed_gates": [
+      "C1b",
+      "C9",
+      "C2",
+      "C3"
+    ],
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/invariance/__init__.py",
+    "scripts/run_invariance_campaign_p493.py",
+    "scripts/run_invariance_legacy_p493.py",
+    "scripts/make_invariance_report_p493.py",
+    "tests/test_invariance_p493.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/P493_N02_INVARIANCE_MATURITY.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "development/experiments/archived/workspaces/scratch/report_p493.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/p493-n02-invariance-figures-2026-12-08.json",
+    "docs/figures/fig1_resolution.png",
+    "docs/figures/fig2_wall_offset.png",
+    "docs/figures/fig3_galilean.png",
+    "docs/figures/fig4_cylinder.png",
+    "docs/figures/fig5_error_bands.png"
+  ]
+}

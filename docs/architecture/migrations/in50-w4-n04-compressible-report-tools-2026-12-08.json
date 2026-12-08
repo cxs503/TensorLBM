@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "main_revision": "aa4e3e26c582765f8f4216948df179c63ae841c7",
+  "candidate_parent": "44efd1a81ca5f9c3ec2c2f49e90aa6f860ba6dc6",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_tracked_scripts": 366,
+  "parent_tracked_scripts": 362,
+  "candidate_tracked_scripts": 360,
+  "entries": [
+    {
+      "old_path": "scripts/run_in50_w4_n04.py",
+      "new_path": "development/verification/in50_w4_n04_compressible_lbm/run_in50_w4_n04.py",
+      "original_git_blob": "00bf993e1ea0cd42e1733445b06ff5e786ed80e6",
+      "original_sha256": "cab5f9326d3ee717f57aa85fdc2e4895c3ca521093cf7b41690fcf82731ffdcb",
+      "current_sha256": "033629094e50dac3666a3ae4890e813e6573e43948e53648a84d1f450f848cc6",
+      "immutable_original_url": "https://github.com/cxs503/TensorLBM/blob/aa4e3e26c582765f8f4216948df179c63ae841c7/scripts/run_in50_w4_n04.py"
+    },
+    {
+      "old_path": "scripts/report_in50_w4_n04.py",
+      "new_path": "development/verification/in50_w4_n04_compressible_lbm/report_in50_w4_n04.py",
+      "original_git_blob": "c94355dfff290fe1d9ee64a9919fffed7833f92f",
+      "original_sha256": "917c8f6e0a7ea6a96c7e10b4c5d0cfbdbb664ecbf2d3ab088a335d473d3b39d2",
+      "current_sha256": "6af833f477d343f055ef5c2a609acc0bf32e14b8c458fb67035fddffeae68c14",
+      "immutable_original_url": "https://github.com/cxs503/TensorLBM/blob/aa4e3e26c582765f8f4216948df179c63ae841c7/scripts/report_in50_w4_n04.py"
+    },
+    {
+      "old_path": "docs/IN50_W4_N04_COMPRESSIBLE_LBM.md",
+      "new_path": "docs/IN50_W4_N04_COMPRESSIBLE_LBM.md",
+      "original_git_blob": "a4f56c9076a4405c91f37f76b12dc55b0802ac04",
+      "original_sha256": "623e1a48325fab36619eb388fa939cd0cbbc4a6996c060c70070297789558042",
+      "current_sha256": "d781fe9afcf441e68d65a3aad24f4fb92f4ae7a5dbb1290ffc72e1aeb27e52a0",
+      "immutable_original_url": "https://github.com/cxs503/TensorLBM/blob/aa4e3e26c582765f8f4216948df179c63ae841c7/docs/IN50_W4_N04_COMPRESSIBLE_LBM.md"
+    },
+    {
+      "old_path": "tests/test_compressible_lbm.py",
+      "new_path": "tests/test_compressible_lbm.py",
+      "original_git_blob": "364136d43757ad54f9e80d2c5e5667c9da0aff47",
+      "original_sha256": "6dad425a8ef153a71b93a59438fbfcd4e46ba75f0b036bc6b5f2c5233b8f565d",
+      "current_sha256": "e06e6938870ec76ca043cb85620abec725c6dc3cd2ff6e2db75aace34116d0cf",
+      "immutable_original_url": "https://github.com/cxs503/TensorLBM/blob/aa4e3e26c582765f8f4216948df179c63ae841c7/tests/test_compressible_lbm.py"
+    }
+  ],
+  "dependencies": [
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "src/tensorlbm/compressible"
+  ],
+  "compatibility": {
+    "stable_report": "docs/IN50_W4_N04_COMPRESSIBLE_LBM.md",
+    "runner_raw_output": "artifacts/compressible_lbm/raw/",
+    "assembled_output": "artifacts/compressible_lbm/result.json",
+    "original_missing_assets": [
+      "artifacts/compressible_lbm/result.json",
+      "artifacts/compressible_lbm/gates_verified.json",
+      "artifacts/compressible_lbm/figures/fig1_cl_cd_vs_alpha.png",
+      "artifacts/compressible_lbm/figures/fig2_lift_slope_vs_ma.png",
+      "artifacts/compressible_lbm/figures/fig3_cp_transonic_grids.png",
+      "artifacts/compressible_lbm/figures/fig4_grid_convergence.png",
+      "artifacts/compressible_lbm/figures/fig5_nwave_signature.png",
+      "artifacts/compressible_lbm/figures/fig6_boom_vs_ackeret.png",
+      "artifacts/compressible_lbm/figures/fig7_mach_field_transonic.png"
+    ],
+    "report_publisher_option": "--publish (option retained, external publication not invoked)"
+  },
+  "verification": "The tools differ only in checkout-root and command path strings. Reversing those edits reproduces the original bytes. Published numerical table rows are unchanged.",
+  "historical_criteria": {
+    "historical_passed": 17,
+    "historical_total": 20,
+    "historical_failed_gates": [
+      "G4-SPURIOUS-DRAG",
+      "G8-GCI-ma0.3_alpha2-cd",
+      "G8-GCI-ma0.85_alpha0-cd"
+    ],
+    "historical_experimental_comparison": "withheld",
+    "current_scientific_acceptance": "not_evaluated"
+  }
+}

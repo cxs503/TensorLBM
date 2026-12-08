@@ -38,5 +38,5 @@
     "per_stage_rel_error_max": 0.05,
     "mass_conservation_max": 0.02
   },
-  "artifact": "papers/artifacts/lbm-shan-chen-contact-angle/results.json"
+  "artifact": "benchmarks/lbm-shan-chen-contact-angle/results.json"
 }

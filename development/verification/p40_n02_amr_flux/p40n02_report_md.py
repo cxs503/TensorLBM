@@ -9,7 +9,7 @@ import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 ART = os.path.join(ROOT, "artifacts", "p40n02")
 OUT = os.path.join(ROOT, "docs", "P40_N02_amr_flux_conservation_report.md")
 
@@ -104,8 +104,8 @@ def main() -> int:
     a("  ├─ _crossing_fluxes()             # 界面通量账本（含对角/角点耦合，逐面精确）")
     a("  └─ _inject()                      # reflux 修正（局部平衡微扰，质量/动量精确）")
     a("src/tensorlbm/amr_flux_verification.py  # 三案例 + 判据（新增）")
-    a("scripts/run_p40n02_amr_case.py          # 单案例运行器（可并行/上集群）")
-    a("scripts/assemble_p40n02_report.py       # 汇总数字 + 出图（本报告数字源）")
+    a("development/verification/p40_n02_amr_flux/run_p40n02_amr_case.py          # 单案例运行器（可并行/上集群）")
+    a("development/verification/p40_n02_amr_flux/assemble_p40n02_report.py       # 汇总数字 + 出图（本报告数字源）")
     a("```")
     a("")
     a("### 2.2 reflux 修正（Berger–Colella 1989 通量平均）")
@@ -165,7 +165,7 @@ def main() -> int:
           "未跑完 12000 粗步（实测 ~78 ms/步），因此判据 (c) 无数字，按 honest 规则记"
           "「未裁决」。均匀细格基准已完成并落盘（`artifacts/p40n02/cavity_uniform.json`，"
           "24000 细步，质量漂移 ~1e-12），可在算力允许时补齐 AMR 侧后直接重跑 "
-          "`scripts/assemble_p40n02_report.py`。")
+          "`development/verification/p40_n02_amr_flux/assemble_p40n02_report.py`。")
         a("")
     a(f"* 中心线速度剖面 vs 均匀细格基准：最大偏差 "
       f"**{pct(cav.get('error_max_vs_uniform_normalised_by_u_lid', float('nan')))}·u_lid**（判据 ≤1 %）→ "
@@ -268,10 +268,10 @@ def main() -> int:
     a("| 圆柱原始数据 | `artifacts/p40n02/cylinder_amr.json`, `artifacts/p40n02/cylinder_uniform.json` |")
     a("| 求解器 | `src/tensorlbm/amr_composite2d.py` |")
     a("| 验证面 | `src/tensorlbm/amr_flux_verification.py` |")
-    a("| 运行/汇总脚本 | `scripts/run_p40n02_amr_case.py`, `scripts/assemble_p40n02_report.py` |")
+    a("| 运行/汇总脚本 | `development/verification/p40_n02_amr_flux/run_p40n02_amr_case.py`, `development/verification/p40_n02_amr_flux/assemble_p40n02_report.py` |")
     a("| 测试 | `tests/test_amr_composite2d.py`（23 passed） |")
     a("")
-    a("> 本报告由 `scripts/p40n02_report_md.py` 从 `artifacts/p40n02/verification_results.json` 程序化生成，"
+    a("> 本报告由 `development/verification/p40_n02_amr_flux/p40n02_report_md.py` 从 `artifacts/p40n02/verification_results.json` 程序化生成，"
       "数字零手抄。")
 
     with open(OUT, "w") as fh:

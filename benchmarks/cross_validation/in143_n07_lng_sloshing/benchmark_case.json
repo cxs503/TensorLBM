@@ -1,0 +1,42 @@
+{
+  "scope": "Historical IN143-N07 partial-fill LNG tank sloshing audit with withheld experimental impact pressure, separate from IN143 variants and P142W3-N01 membrane sloshing. No fresh scientific replay.",
+  "criteria": {
+    "historical_abramson_frequency_passed": 8,
+    "historical_abramson_frequency_total": 10,
+    "historical_abramson_frequency_gate": "partial_fail",
+    "historical_experimental_impact_pressure": "withheld",
+    "historical_free_surface_waveform_l2_percent": 9.81,
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/in143_n07_lng_sloshing/gen_lng_sloshing_report.py",
+    "src/tensorlbm/lng_sloshing/campaign.py",
+    "src/tensorlbm/lng_sloshing/abramson.py",
+    "tests/test_lng_sloshing.py"
+  ],
+  "config": [],
+  "reference_files": [],
+  "documentation": [
+    "docs/LNG_SLOSHING_IN143_N07.md"
+  ],
+  "references": [
+    {
+      "title": "Abramson and Faltinsen references cited by the campaign",
+      "source": "docs/LNG_SLOSHING_IN143_N07.md",
+      "section": "8 参考"
+    }
+  ],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/in143-n07-lng-sloshing-renderer-2026-12-08.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The report's machine-written campaign JSON, original run directories and three reported figures are unavailable from the inspected main tree. Historical report numbers remain visible.",
+    "missing_original_results": [
+      "artifacts/lng_sloshing/campaign_report.json",
+      "artifacts/lng_sloshing/figs/fig1_frequency_vs_fill.png",
+      "artifacts/lng_sloshing/figs/fig2_pressure_vs_frequency_ratio.png",
+      "artifacts/lng_sloshing/figs/fig3_free_surface_waveform.png"
+    ]
+  }
+}

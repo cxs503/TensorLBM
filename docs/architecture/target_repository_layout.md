@@ -6,6 +6,37 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m30849 M=2 MCMP evidence ledger](migrations/m30849-mcmp-m2-evidence-intake-2026-12-08.json)
+registers the archived verdict and both figures. The runner and test scope
+their existing no-gradient behavior to the simulation. The original
+mixing-mode discrepancy and failed spurious-current gate remain visible.
+
+The [m30853 papers retirement ledger](migrations/m30853-papers-root-retirement-2026-12-08.json)
+moves the complete Shan–Chen contact-angle campaign introduced by #3338 to
+its benchmark owner and preserves the published report URL. The case links
+the archived raw stages, the primary failure, and the calibrated cross-check.
+
+The [SUBOFF W28/W31 historical replay ledger](migrations/suboff-w28-w31-historical-replay-2026-12-08.json)
+restores W28's pinned README input, preserves the live README and records the W31 floating-point replay check.
+
+The [IN50-W4-N04 compressible verification ledger](migrations/in50-w4-n04-compressible-report-tools-2026-12-08.json)
+places the historical runner and report tool under development and records three failed drag gates and missing campaign evidence.
+
+The [m30805 creeping-sphere evidence ledger](migrations/m30805-sphere-creep-oseen-evidence-intake-2026-12-08.json)
+registers the newly merged R1 case, its recorded failed gate and four plots reproduced from tracked outputs.
+
+The [IN143-N07 LNG historical renderer ledger](migrations/in143-n07-lng-sloshing-renderer-2026-12-08.json)
+places the renderer under development and keeps the published report, recorded gate outcomes and original-evidence gaps searchable.
+
+The [pending Taylor–Aris audit figures ledger](migrations/taylor-aris-caliber-figures-2026-12-08.json)
+links three plots rendered from tracked audit inputs and records the failed preregistered monotonicity gate.
+
+The [P493-N02 original figure ledger](migrations/p493-n02-invariance-figures-2026-12-08.json)
+restores all five figures from the original report payload at the published report links.
+
+The [P40-N02 AMR flux tools ledger](migrations/p40-n02-amr-flux-tools-2026-12-08.json)
+places the complete campaign toolchain under development and registers the original report with its failed cavity and cylinder gates.
+
 The [P88W1-N01 forced-sloshing tools ledger](migrations/p88w1-n01-forced-sloshing-tools-2026-12-08.json)
 archives all three campaign tools and preserves the published report and its machine-written summary.
 

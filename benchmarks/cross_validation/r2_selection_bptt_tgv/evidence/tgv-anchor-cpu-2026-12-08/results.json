@@ -1,0 +1,239 @@
+{
+  "anchor": {
+    "analytic_anchor": {
+      "coarse_grid": {
+        "enstrophy": 0.00015950080066185886,
+        "enstrophy_ref_analytic": 0.00016216395895927852,
+        "enstrophy_rel_err": 0.01642262753395415,
+        "grid": 32,
+        "ke": 0.002100647700531712,
+        "ke_ref_analytic": 0.0021303594724155286,
+        "ke_rel_err": 0.013946834920835139,
+        "step": 200,
+        "tau": 0.5155629338074631
+      },
+      "convergence": [
+        {
+          "enstrophy": 0.00015950080066185886,
+          "enstrophy_ref_analytic": 0.00016216395895927852,
+          "enstrophy_rel_err": 0.01642262753395415,
+          "grid": 32,
+          "ke": 0.002100647700531712,
+          "ke_ref_analytic": 0.0021303594724155286,
+          "ke_rel_err": 0.013946834920835139,
+          "step": 200,
+          "tau": 0.5155629338074631
+        },
+        {
+          "enstrophy": 1.0204615575586796e-05,
+          "enstrophy_ref_analytic": 1.0258263146155207e-05,
+          "enstrophy_rel_err": 0.005229693351015085,
+          "grid": 128,
+          "ke": 0.0021253025573097425,
+          "ke_ref_analytic": 0.0021303594724155286,
+          "ke_rel_err": 0.002373737940129074,
+          "step": 200,
+          "tau": 0.7490069409194093
+        }
+      ],
+      "fine_grid": {
+        "enstrophy": 1.0204615575586796e-05,
+        "enstrophy_ref_analytic": 1.0258263146155207e-05,
+        "enstrophy_rel_err": 0.005229693351015085,
+        "grid": 128,
+        "ke": 0.0021253025573097425,
+        "ke_ref_analytic": 0.0021303594724155286,
+        "ke_rel_err": 0.002373737940129074,
+        "step": 200,
+        "tau": 0.7490069409194093
+      }
+    },
+    "anchor": "XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR",
+    "benchmark": {
+      "all_pass": true,
+      "rows": [
+        {
+          "abs_err": 5.056915105786097e-06,
+          "got": 0.0021253025573097425,
+          "id": "anchor-ref-ke",
+          "note": "fine grid 128^2 vs exact TGV K(t)",
+          "pass": true,
+          "ref": 0.0021303594724155286,
+          "rel_err": 0.002373737940129074,
+          "threshold": 0.15
+        },
+        {
+          "abs_err": 5.364757056841097e-08,
+          "got": 1.0204615575586796e-05,
+          "id": "anchor-ref-enstrophy",
+          "note": "fine grid 128^2 vs exact TGV Z(t)",
+          "pass": true,
+          "ref": 1.0258263146155207e-05,
+          "rel_err": 0.005229693351015085,
+          "threshold": 0.15
+        },
+        {
+          "abs_err": 1.1854222987860326e-05,
+          "got": 0.0021006429539644133,
+          "id": "selected-holdout-ke-vs-filtered-ref",
+          "note": "BPTT-selected LES vs filtered fine-grid reference (held-out step)",
+          "pass": true,
+          "ref": 0.0021124971769522737,
+          "rel_err": 0.0056114740020446145,
+          "threshold": 0.15
+        },
+        {
+          "abs_err": 2.9716518451115316e-05,
+          "got": 0.0021006429539644133,
+          "id": "selected-holdout-ke-vs-analytic",
+          "note": "BPTT-selected LES vs exact TGV K(t)",
+          "pass": true,
+          "ref": 0.0021303594724155286,
+          "rel_err": 0.013949062980165012,
+          "threshold": 0.15
+        },
+        {
+          "abs_err": 1.1849476420562263e-05,
+          "got": 0.0021006477005317114,
+          "id": "nomodel-holdout-ke-vs-filtered-ref",
+          "note": "theta=0 control vs filtered reference (identifiability control)",
+          "pass": true,
+          "ref": 0.0021124971769522737,
+          "rel_err": 0.005609227103279566,
+          "threshold": 0.15
+        },
+        {
+          "abs_err": 8.462364103552797e-07,
+          "got": 0.00015950044071750034,
+          "id": "selected-holdout-enstrophy-vs-filtered-ref",
+          "note": "BPTT-selected LES enstrophy vs filtered reference",
+          "pass": true,
+          "ref": 0.00016034667712785562,
+          "rel_err": 0.005277542544149613,
+          "threshold": 0.15
+        },
+        {
+          "abs_err": 2.971177188381682e-05,
+          "got": 0.002100647700531712,
+          "id": "convergence-32-ke",
+          "note": "plain BGK 32^2 vs exact TGV K(t)",
+          "pass": true,
+          "ref": 0.0021303594724155286,
+          "rel_err": 0.013946834920835139,
+          "threshold": 0.15
+        },
+        {
+          "abs_err": 5.056915105786097e-06,
+          "got": 0.0021253025573097425,
+          "id": "convergence-128-ke",
+          "note": "plain BGK 128^2 vs exact TGV K(t)",
+          "pass": true,
+          "ref": 0.0021303594724155286,
+          "rel_err": 0.002373737940129074,
+          "threshold": 0.15
+        }
+      ],
+      "threshold": 0.15
+    },
+    "config": {
+      "closure": "smagorinsky",
+      "holdout_step": 200,
+      "iters": 20,
+      "lr": 0.1,
+      "ma": 0.17320508075688773,
+      "n_steps": 200,
+      "nu_phys": 0.0002,
+      "nx_les": 32,
+      "nx_ref": 128,
+      "objective": "energy",
+      "re": 500.0,
+      "sweep": [
+        0.0,
+        0.025,
+        0.05,
+        0.075,
+        0.1,
+        0.125,
+        0.15,
+        0.175,
+        0.2,
+        0.225,
+        0.25,
+        0.275,
+        0.3,
+        0.325,
+        0.35,
+        0.375,
+        0.4,
+        0.425,
+        0.45,
+        0.475,
+        0.5,
+        0.525,
+        0.55,
+        0.575,
+        0.6
+      ],
+      "tau_les": 0.5155629338074631,
+      "tau_ref": 0.7490069409194093,
+      "theta_init": 0.02,
+      "train_steps": [
+        50,
+        100,
+        150
+      ],
+      "u0": 0.1
+    },
+    "environment": {
+      "dtype": "float64",
+      "numpy": "2.5.5",
+      "torch": "2.15.0+cpu"
+    },
+    "holdout": {
+      "no_model": {
+        "closure": "smagorinsky",
+        "field_err": 0.14621342277191565,
+        "ke": 0.0021006477005317114,
+        "ke_err": 0.005609227103279566,
+        "ke_ref": 0.0021124971769522737,
+        "spec_err": 0.0007328394359206535,
+        "step": 200,
+        "theta": 0.0,
+        "z": 0.00015950080066185886,
+        "z_err": 0.005275297755763766,
+        "z_ref": 0.00016034667712785562
+      },
+      "selected": {
+        "closure": "smagorinsky",
+        "field_err": 0.14621334611690198,
+        "ke": 0.0021006429539644133,
+        "ke_err": 0.0056114740020446145,
+        "ke_ref": 0.0021124971769522737,
+        "spec_err": 0.0007328442361652869,
+        "step": 200,
+        "theta": 0.0016292822039414743,
+        "z": 0.00015950044071750034,
+        "z_err": 0.005277542544149613,
+        "z_ref": 0.00016034667712785562
+      }
+    },
+    "repro_cmd": "python -m tensorlbm.les_graph_unroll.tgv_anchor --out anchor.json",
+    "selection": {
+      "bounds_hit": true,
+      "loss_at_start": 0.0001294407832123163,
+      "loss_gap_rel": 0.00016354971595306206,
+      "loss_no_model": 0.00012659071234018176,
+      "loss_selected": 0.0001266114162152273,
+      "sweep_argmin_loss": 0.00012659071234018176,
+      "sweep_argmin_theta": 0.0,
+      "theta_rel_gap": null,
+      "theta_selected": 0.0016292822039414743
+    },
+    "wall_seconds": 8.994648218154907
+  },
+  "arms": {},
+  "meta": {},
+  "ref": {},
+  "verdict": {},
+  "windows": {}
+}
