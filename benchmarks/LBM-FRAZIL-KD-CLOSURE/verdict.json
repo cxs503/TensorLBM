@@ -1,0 +1,65 @@
+{
+  "mission_id": "30825",
+  "round": 1,
+  "verdict": "PASS",
+  "benchmark": "LBM-FRAZIL-KD-CLOSURE",
+  "anchor": "BENCH-LBM-FRAZIL-KD-CLOSURE",
+  "ref": {
+    "mu_r (relative viscosity, Krieger-Dougherty, phi=0.05)": {
+      "value": 1.139417,
+      "source": "Krieger & Dougherty (1959) mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; independently re-computed in m30788",
+      "locator": "src/tensorlbm/frazil_rheology.py::relative_viscosity_krieger_dougherty (formula); value (1-0.05/0.6)^(-2.5*0.6)=1.139417"
+    },
+    "mu_r (relative viscosity, Krieger-Dougherty, phi=0.1)": {
+      "value": 1.314534,
+      "source": "same Krieger-Dougherty (1959) formula; independently re-computed in m30788",
+      "locator": "(1-0.1/0.6)^(-2.5*0.6)=1.314534"
+    },
+    "mu_r (relative viscosity, Krieger-Dougherty, phi=0.2)": {
+      "value": 1.837117,
+      "source": "same Krieger-Dougherty (1959) formula; independently re-computed in m30788",
+      "locator": "(1-0.2/0.6)^(-2.5*0.6)=1.837117"
+    },
+    "mu_r (relative viscosity, Krieger-Dougherty, phi=0.3)": {
+      "value": 2.828427,
+      "source": "same Krieger-Dougherty (1959) formula; independently re-computed in m30788",
+      "locator": "(1-0.3/0.6)^(-2.5*0.6)=2.828427"
+    },
+    "mu_r (Einstein linear limit, phi=0.05)": {
+      "value": 1.125,
+      "source": "Einstein (1906) mu_r=1+2.5*phi (dilute hard-sphere suspension); cross-check that K-D at phi=0.05 (1.1394) is within 1.3% of the linear limit",
+      "locator": "standard result; 1+2.5*0.05=1.125"
+    }
+  },
+  "got": {
+    "phi_0.05": 1.139417384437295,
+    "phi_0.1": 1.314534138012399,
+    "phi_0.2": 1.8371173070873836,
+    "phi_0.3": 2.8284271247461903
+  },
+  "rel_error": {
+    "phi_0.05": 3.3739824410988476e-07,
+    "phi_0.1": 1.049895999971022e-07,
+    "phi_0.2": 1.6715722706938703e-07,
+    "phi_0.3": 4.4104440477508574e-08
+  },
+  "einstein_cross_check": {
+    "phi": 0.05,
+    "mu_kd": 1.139417384437295,
+    "mu_einstein": 1.125,
+    "rel_error": 0.01281545283315112,
+    "band": 0.013,
+    "pass": true
+  },
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "mu_r"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 LBM-FRAZIL-KD-CLOSURE/run.py --phi 0.05,0.1,0.2,0.3 --out runs/frazil_kd_closure.json",
+  "artifacts": [
+    "/root/tp-agent/work/m30852/benchmarks/LBM-FRAZIL-KD-CLOSURE/case.json",
+    "runs/frazil_kd_closure.json",
+    "/root/tp-agent/work/m30852/benchmarks/LBM-FRAZIL-KD-CLOSURE/verdict.json"
+  ],
+  "notes": "Pure closure evaluation (no LBM simulation): verifies tensorlbm.frazil_rheology.relative_viscosity_krieger_dougherty against the analytic Krieger-Dougherty (1959) reference values at phi=0.05/0.1/0.2/0.3 (phi_max=0.60, [eta]=2.5) and the Einstein (1906) linear limit 1+2.5*phi at phi=0.05. All four K-D values match the independently re-computed closed form to 6 significant figures (max rel_error ~1e-7 << 10% tolerance); the Einstein cross-check sits at 1.28% < 1.3% band. Reference values verified in step 0: no design-value correction needed."
+}
