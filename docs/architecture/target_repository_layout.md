@@ -6,6 +6,15 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [pending Taylor–Aris audit figures ledger](migrations/taylor-aris-caliber-figures-2026-12-08.json)
+links three plots rendered from tracked audit inputs and records the failed preregistered monotonicity gate.
+
+The [P493-N02 original figure ledger](migrations/p493-n02-invariance-figures-2026-12-08.json)
+restores all five figures from the original report payload at the published report links.
+
+The [P40-N02 AMR flux tools ledger](migrations/p40-n02-amr-flux-tools-2026-12-08.json)
+places the complete campaign toolchain under development and registers the original report with its failed cavity and cylinder gates.
+
 The [P88W1-N01 forced-sloshing tools ledger](migrations/p88w1-n01-forced-sloshing-tools-2026-12-08.json)
 archives all three campaign tools and preserves the published report and its machine-written summary.
 

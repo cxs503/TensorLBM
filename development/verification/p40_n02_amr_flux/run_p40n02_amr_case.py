@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run one P40-N02 AMR flux-conservation case and dump JSON.
 
-    python scripts/run_p40n02_amr_case.py --case tg --out artifacts/p40n02/tg.json
+    python development/verification/p40_n02_amr_flux/run_p40n02_amr_case.py --case tg --out artifacts/p40n02/tg.json
 """
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "src"))
 
 from tensorlbm.amr_flux_verification import (  # noqa: E402
     CavityConfig,

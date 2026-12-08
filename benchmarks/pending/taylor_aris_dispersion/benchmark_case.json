@@ -1,0 +1,37 @@
+{
+  "scope": "Pending six-arm Taylor–Aris slit dispersion campaign and independent post-processing audit. The periodic-shear verified case is separate.",
+  "criteria": {
+    "historical_residual_tolerance_percent": 3.0,
+    "historical_residual_tolerance_passed": 6,
+    "historical_preregistered_monotonicity_passed": 0,
+    "historical_preregistered_monotonicity_total": 3,
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/pending/taylor_aris_dispersion/run.py",
+    "benchmarks/pending/taylor_aris_dispersion/caliber_audit.py"
+  ],
+  "config": [
+    "benchmarks/pending/taylor_aris_dispersion/case_pe10_H128.json",
+    "benchmarks/pending/taylor_aris_dispersion/case_pe10_H64.json",
+    "benchmarks/pending/taylor_aris_dispersion/case_pe20_H128.json",
+    "benchmarks/pending/taylor_aris_dispersion/case_pe20_H64.json",
+    "benchmarks/pending/taylor_aris_dispersion/case_pe30_H128.json",
+    "benchmarks/pending/taylor_aris_dispersion/case_pe30_H64.json"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/pending/taylor_aris_dispersion/result.json",
+    "benchmarks/pending/taylor_aris_dispersion/out/caliber_audit.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/taylor-aris-caliber-figures-2026-12-08.json",
+    "benchmarks/pending/taylor_aris_dispersion/out/fig_residual_vs_pe.png",
+    "benchmarks/pending/taylor_aris_dispersion/out/fig_residual_vs_refinement.png",
+    "benchmarks/pending/taylor_aris_dispersion/out/fig_floor_refutation.png"
+  ],
+  "documentation": [
+    "benchmarks/pending/taylor_aris_dispersion/README.md",
+    "benchmarks/pending/taylor_aris_dispersion/CALIBER_AUDIT.md"
+  ]
+}

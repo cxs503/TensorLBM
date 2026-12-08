@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "main_revision": "02bd977e8401be6449181873091ad23e1815150c",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "parent_tracked_scripts": 363,
+  "candidate_tracked_scripts": 363,
+  "original_report": {
+    "path": "docs/P493_N02_INVARIANCE_MATURITY.md",
+    "git_blob": "64e7980abf4f459c64b2ca696e0713ffbc5d0843",
+    "sha256": "2d84d346d3c0ca894ae70f773b2c78648994661e662580c5bb2b57c306c30d20"
+  },
+  "payload": {
+    "path": "development/experiments/archived/workspaces/scratch/report_p493.json",
+    "git_blob": "63380de78d585d33ae0c231a50d901a0e3e0d57c",
+    "sha256": "99b8caba84d93bd39416d44cc748ce9ff89244d14b96dbae134987b357242ba6"
+  },
+  "restored_figures": [
+    {
+      "source_field": "figures[fig1_resolution.png].png_base64",
+      "destination": "docs/figures/fig1_resolution.png",
+      "sha256": "e78482b9e2456bd9c68010e773d115b5c6c9fa6dd78820f39a573ebe4dae9f78",
+      "size_bytes": 105542,
+      "pixels": [
+        1400,
+        588
+      ]
+    },
+    {
+      "source_field": "figures[fig2_wall_offset.png].png_base64",
+      "destination": "docs/figures/fig2_wall_offset.png",
+      "sha256": "a091f9a215f6520fa487fde918693ee3fcba173ffe65bdc4088e8b8aac5524f0",
+      "size_bytes": 59220,
+      "pixels": [
+        756,
+        560
+      ]
+    },
+    {
+      "source_field": "figures[fig3_galilean.png].png_base64",
+      "destination": "docs/figures/fig3_galilean.png",
+      "sha256": "c8cdd414abb04116ca727fc7897239fa0d33b5be6434acf2ff5016ca0e503b72",
+      "size_bytes": 91373,
+      "pixels": [
+        1400,
+        560
+      ]
+    },
+    {
+      "source_field": "figures[fig4_cylinder.png].png_base64",
+      "destination": "docs/figures/fig4_cylinder.png",
+      "sha256": "aba5fff14b6a446a2ce4a961509011c92e06dcf57e568f8bafe405f9d3435d0e",
+      "size_bytes": 73031,
+      "pixels": [
+        1400,
+        560
+      ]
+    },
+    {
+      "source_field": "figures[fig5_error_bands.png].png_base64",
+      "destination": "docs/figures/fig5_error_bands.png",
+      "sha256": "64e7d55382b491715a033f25f3ea15097478d73549bd28e288f1f86d097efd36",
+      "size_bytes": 57950,
+      "pixels": [
+        784,
+        560
+      ]
+    }
+  ],
+  "historical_record": {
+    "historical_passed": 7,
+    "historical_total": 11,
+    "historical_failed_gates": [
+      "C1b",
+      "C9",
+      "C2",
+      "C3"
+    ],
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "compatibility": {
+    "stable_report_path": "docs/P493_N02_INVARIANCE_MATURITY.md",
+    "stable_relative_figure_links": true,
+    "existing_script_commands_retained": true,
+    "missing_raw_directory": "artifacts/invariance/P493-N02/"
+  },
+  "current_scientific_acceptance": "not_evaluated",
+  "prepared_against_main": "f7bd685ae12eaebd27107972565839d62e912624",
+  "main_tracked_scripts": 366,
+  "prepared_candidate_parent": "63a83ccbd97b4730a11a83ceb1be2acdea1878e3"
+}
