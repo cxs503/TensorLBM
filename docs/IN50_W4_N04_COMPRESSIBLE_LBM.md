@@ -4,10 +4,12 @@
 
 **验收门**：17/20 通过 （all_pass=False）；未通过门：['G4-SPURIOUS-DRAG', 'G8-GCI-ma0.3_alpha2-cd', 'G8-GCI-ma0.85_alpha0-cd']
 
-**新增代码**：`src/tensorlbm/compressible/convergence.py`（验证度量层：Richardson/GCI、RH 激波强度、N 波签名）；`scripts/run_in50_w4_n04.py`（算例驱动 + 门判定 + 出图）；`scripts/report_in50_w4_n04.py`（报告生成/发布，数字全部程序化注入）；`tests/test_compressible_lbm.py`（单测 24 项）。
+**新增代码**：`src/tensorlbm/compressible/convergence.py`（验证度量层：Richardson/GCI、RH 激波强度、N 波签名）；`development/verification/in50_w4_n04_compressible_lbm/run_in50_w4_n04.py`（算例驱动 + 门判定 + 出图）；`development/verification/in50_w4_n04_compressible_lbm/report_in50_w4_n04.py`（报告生成/发布，数字全部程序化注入）；`tests/test_compressible_lbm.py`（单测 24 项）。
 **几何/网格缺陷修复（2 项）**：① `contour_loop` 后缘节点重复 → O 网 wrap-around i-face 退化、后缘折叠薄片 → **网格相关爆震**；② 同一函数把前缘节点漏掉，环在前缘以弦线闭合，**前缘被截掉 0.7% 弦长**（160 个表面点）→ 吸力峰被削平、弦长偏短。两处修复后：弦长 1.000000 c、前缘精确闭合、`n_folded = 2 → 0`，全部加密层稳定。
 
 **产物**：`artifacts/compressible_lbm/{result.json,gates_verified.json,raw/,figures/}`
+
+当前 Git 树缺少本报告引用的原始 JSON、34 个算例原始输出及 7 张原图。以下表格和判定保留历史记录，本次未复跑。详见[迁移与证据台账](architecture/migrations/in50-w4-n04-compressible-report-tools-2026-12-08.json)。
 
 
 ## ① 案例介绍
@@ -98,10 +100,10 @@
 ### 2.4 复现命令
 
 ```bash
-python scripts/run_in50_w4_n04.py --suite all --workers 26      # 34 个算例
-python scripts/run_in50_w4_n04.py --assemble                   # 门判定 + 出图
+python development/verification/in50_w4_n04_compressible_lbm/run_in50_w4_n04.py --suite all --workers 26      # 34 个算例
+python development/verification/in50_w4_n04_compressible_lbm/run_in50_w4_n04.py --assemble                   # 门判定 + 出图
 python -m pytest tests/test_compressible_lbm.py -q
-python scripts/report_in50_w4_n04.py --publish
+python development/verification/in50_w4_n04_compressible_lbm/report_in50_w4_n04.py --publish
 ```
 
 
@@ -204,31 +206,31 @@ CL–α 全表（单元格 “—” 表示该马赫数下未计算；Ma=0.85 �
 
 **fig1_cl_cd_vs_alpha.png** — C_L(α)、C_D(α)：Ma=0.3/0.5/0.7/0.85。无粘升力线性、Ma=0.85 阻力突增（终激波）。
 
-![fig1_cl_cd_vs_alpha.png](artifacts/compressible_lbm/figures/fig1_cl_cd_vs_alpha.png)
+原始图路径 · `artifacts/compressible_lbm/figures/fig1_cl_cd_vs_alpha.png`
 
 **fig2_lift_slope_vs_ma.png** — 升力线斜率 vs Ma，与 Prandtl–Glauert 2π/β 及薄翼 2π 对比。
 
-![fig2_lift_slope_vs_ma.png](artifacts/compressible_lbm/figures/fig2_lift_slope_vs_ma.png)
+原始图路径 · `artifacts/compressible_lbm/figures/fig2_lift_slope_vs_ma.png`
 
 **fig3_cp_transonic_grids.png** — Ma=0.85, α=0 上表面 Cp：三套网格族对比，三角标为激波位置判读。
 
-![fig3_cp_transonic_grids.png](artifacts/compressible_lbm/figures/fig3_cp_transonic_grids.png)
+原始图路径 · `artifacts/compressible_lbm/figures/fig3_cp_transonic_grids.png`
 
 **fig4_grid_convergence.png** — 网格收敛：C_L、亚声速区 max 熵偏差、x_shock 随 h 的变化。
 
-![fig4_grid_convergence.png](artifacts/compressible_lbm/figures/fig4_grid_convergence.png)
+原始图路径 · `artifacts/compressible_lbm/figures/fig4_grid_convergence.png`
 
 **fig5_nwave_signature.png** — Ma=2 双楔壁面 N 波源签名（θ=2°/5°/10°）：压缩平台→膨胀平台。
 
-![fig5_nwave_signature.png](artifacts/compressible_lbm/figures/fig5_nwave_signature.png)
+原始图路径 · `artifacts/compressible_lbm/figures/fig5_nwave_signature.png`
 
 **fig6_boom_vs_ackeret.png** — θ=10° 过压 vs Ma：求解器 / 精确斜激波 / Ackeret；右图为“求解器−Ackeret”与“精确−Ackeret”重合 ⇒ 差值来自线性理论截断而非求解器。
 
-![fig6_boom_vs_ackeret.png](artifacts/compressible_lbm/figures/fig6_boom_vs_ackeret.png)
+原始图路径 · `artifacts/compressible_lbm/figures/fig6_boom_vs_ackeret.png`
 
 **fig7_mach_field_transonic.png** — Ma=0.85, α=0 局部 Mach 场（最细网格）：超声速泡 + 终激波。
 
-![fig7_mach_field_transonic.png](artifacts/compressible_lbm/figures/fig7_mach_field_transonic.png)
+原始图路径 · `artifacts/compressible_lbm/figures/fig7_mach_field_transonic.png`
 
 
 ## ⑤ 注意点（踩坑 / 局限 / 适用范围）

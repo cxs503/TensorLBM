@@ -3,7 +3,7 @@
 These tests cover the *verification metric layer*
 (:mod:`tensorlbm.compressible.convergence`) plus the end-to-end wiring of the
 compressible solvers used by the node driver
-``scripts/run_in50_w4_n04.py``:
+``development/verification/in50_w4_n04_compressible_lbm/run_in50_w4_n04.py``:
 
 * geometry of the NACA0012 test article (analytic 4-digit anchors);
 * Richardson extrapolation / observed order / Roache GCI, including the

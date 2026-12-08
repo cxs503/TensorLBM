@@ -6,6 +6,9 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [IN50-W4-N04 compressible verification ledger](migrations/in50-w4-n04-compressible-report-tools-2026-12-08.json)
+places the historical runner and report tool under development and records three failed drag gates and missing campaign evidence.
+
 The [m30805 creeping-sphere evidence ledger](migrations/m30805-sphere-creep-oseen-evidence-intake-2026-12-08.json)
 registers the newly merged R1 case, its recorded failed gate and four plots reproduced from tracked outputs.
 
