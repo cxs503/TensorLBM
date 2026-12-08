@@ -1,0 +1,28 @@
+{
+  "arm_A_young_naive": {
+    "r2_theta": 0.9975519606683045,
+    "r2_cos": 0.9834745625289025,
+    "max_rel_error": 1.0,
+    "max_mass_rel_change": 4.221957139303987e-05,
+    "n_not_settable": 2,
+    "all_converged": false,
+    "pass_r2": true,
+    "pass_per_stage": false,
+    "pass_conservation": true,
+    "PASS": false
+  },
+  "arm_B_huang2007_calibrated": {
+    "r2_theta": 0.999830579668579,
+    "r2_cos": 0.9999680126441081,
+    "max_rel_error": 0.02190702095623256,
+    "max_mass_rel_change": 4.1879090978579864e-05,
+    "n_not_settable": 0,
+    "all_converged": true,
+    "pass_r2": true,
+    "pass_per_stage": true,
+    "pass_conservation": true,
+    "PASS": true
+  },
+  "primary_arm": "arm_A_young_naive",
+  "overall_PASS": false
+}
