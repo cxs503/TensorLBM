@@ -38,14 +38,14 @@ def test_port_matches_upstream_snapshot():
     """Port == unmodified upstream (float32 round-off) on a static column."""
     import oss_original as O
 
-    configured_root = os.environ.get("TENSORLBM_D2Q9_OSS_ROOT")
+    configured_root = os.environ.get("XVAL_D2Q9_OSS_ROOT")
     root = Path(configured_root) if configured_root else O.OSS_ROOT
     try:
         (root / "lbm" / "util.py").stat()
     except (FileNotFoundError, PermissionError) as exc:
         if configured_root:
             pytest.fail(f"Configured OSS snapshot is unavailable: {exc}")
-        pytest.skip(f"OSS snapshot unavailable ({root}). Set TENSORLBM_D2Q9_OSS_ROOT.")
+        pytest.skip(f"OSS snapshot unavailable ({root}). Set XVAL_D2Q9_OSS_ROOT.")
 
     from numba.core.registry import CPUDispatcher
 

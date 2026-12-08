@@ -37,14 +37,14 @@
       "new_path": ".github/workflows/ci.yml",
       "original_git_blob": "673b4663e4f6043a174bc70a5e8963dec87bcdf7",
       "original_sha256": "cd88931588bfe091663912254a64b8e111c4f9a77e84d4f2a41e2a6135033e7e",
-      "candidate_sha256": "9bcea64059d6f24a7648f15f4b0d1a7b073ed92d9cfbd442fe1c7b426fc0f4e5"
+      "candidate_sha256": "574f1dea933e915921f57d449462b5db35d34adc1d9ca1742f1cad99cdb5e327"
     },
     {
       "old_path": "tests/test_xval_oracle_minimal_d2q9_fs.py",
       "new_path": "tests/test_xval_oracle_minimal_d2q9_fs.py",
       "original_git_blob": "724f085e9e699bc1678298d02d8cc93a13454d8b",
       "original_sha256": "d49c10cb26883d9b5bb2ace7392f279299632807e5449eb0adb93b9348c27794",
-      "candidate_sha256": "a55e1986796509e79f9f488cc921084ef13f52129aaf2ecb44fa5c73c2e157e8"
+      "candidate_sha256": "de697d76cff746948058a263d7d8f8581d93b27753e43c6db67ac7d386195eea"
     }
   ],
   "upstream": {
@@ -64,11 +64,19 @@
   "compatibility": {
     "old_failure": "PermissionError reading the workstation-only /root/oss-cache path",
     "hosted_failure_run": 47916603158,
-    "configured_root": "TENSORLBM_D2Q9_OSS_ROOT",
+    "configured_root": "XVAL_D2Q9_OSS_ROOT",
     "configured_path_behavior": "Missing or inaccessible configured snapshots fail the test.",
     "local_default_behavior": "The original workstation cache path remains available as the fallback. If inaccessible, the unconfigured optional comparison is explicitly skipped.",
     "solver_changed": false,
-    "reference_bridge": "The test imports the real Numba dispatcher and restores the module import state after the comparison."
+    "reference_bridge": "The test imports the real Numba dispatcher and restores the module import state after the comparison.",
+    "hosted_environment_namespace_regression": {
+      "affected_head": "21f83e73b1a2884dc2f53743a1a664d880d1d71a",
+      "run_id": 47961325389,
+      "job_id": 147124165124,
+      "previous_variable": "TENSORLBM_D2Q9_OSS_ROOT",
+      "cause": "The test-only prefix was interpreted as package config and produced an unexpected d2q9_oss_root constructor keyword.",
+      "change": "Use the XVAL-prefixed path for the existing reference setup and parity test."
+    }
   },
   "local_comparison": {
     "test": "test_port_matches_upstream_snapshot",
