@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m30860 sphere drag ledger](migrations/m30860-sphere-drag-re50-evidence-intake-2026-12-09.json)
+registers the separate ten-step Re=50 diagnostic. Its failed drag gate,
+missing raw run and unpropagated viscosity input remain visible.
+
 The [P82W5-N04 yield-stress toolchain ledger](migrations/p82w5-n04-yield-stress-toolchain-2026-12-09.json)
 places all four campaign tools under development. The published report
 and its original figure index remain accessible, and the case entry records

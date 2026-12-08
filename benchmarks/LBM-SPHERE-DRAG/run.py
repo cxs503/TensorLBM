@@ -54,7 +54,15 @@ def schiller_naumann_cd(re: float) -> float:
     return 24.0 / re * (1.0 + 0.15 * re**0.687)
 
 
-def build_config(re: float, d_cells: int, steps: int, out_dir: Path, pad: float | None = 1.5) -> GeneralSimConfig:
+def build_config(
+    re: float,
+    d_cells: int,
+    steps: int,
+    out_dir: Path,
+    pad: float | None = 1.5,
+    u_lb: float | None = None,
+    nu_lb: float | None = None,
+) -> GeneralSimConfig:
     """Physical setup: water-like fluid, sphere of diameter 1 m = d_cells cells.
 
     Re = u_phys * L / nu  ->  u_phys = Re * nu / L.
@@ -64,6 +72,14 @@ def build_config(re: float, d_cells: int, steps: int, out_dir: Path, pad: float 
     nu_phys = 1.0e-6  # m^2/s
     l_phys = 1.0  # m (sphere diameter = reference length)
     u_phys = re * nu_phys / l_phys
+
+    if u_lb is None:
+        u_lb = 0.05  # engine default
+    if nu_lb is None:
+        nu_lb = u_lb * d_cells / re
+
+    tau = 0.5 + 3.0 * nu_lb
+
     return GeneralSimConfig(
         name=f"lbm_sphere_drag_re{re:g}_d{d_cells}",
         geometry=GeometryConfig(
@@ -87,10 +103,11 @@ def build_config(re: float, d_cells: int, steps: int, out_dir: Path, pad: float 
             snapshot_interval=10**9,  # no field snapshots (memory); forces only
             force_sample_interval=10,
             device="cpu",
-            wall_treatment=WallTreatment.BOUNCE_BACK,
+            wall_treatment=WallTreatment.BOUNCE_BACK,  # BFL not supported in GeneralSimEngine; BB used for stability
             force_method=ForceMethod.MOMENTUM_EXCHANGE,  # spec
-            mem_variant="standard",  # Ladd (1994); diagnostic (m30460) shows standard==bg_sub at 25% blockage (Cd=4.15231, +0.03% vs ref)
+            mem_variant="standard",  # spec: momentum_exchange_wet_node
             divergence_check_interval=50,
+            u_lb=u_lb,
         ),
         output=OutputConfig(
             directory=str(out_dir),
@@ -101,9 +118,18 @@ def build_config(re: float, d_cells: int, steps: int, out_dir: Path, pad: float 
     )
 
 
-def run_case(re: float, d_cells: int, steps: int, out_dir: Path, save_field: bool = False, pad: float | None = None) -> dict:
+def run_case(
+    re: float,
+    d_cells: int,
+    steps: int,
+    out_dir: Path,
+    save_field: bool = False,
+    pad: float | None = None,
+    u_lb: float | None = None,
+    nu_lb: float | None = None,
+) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
-    cfg = build_config(re, d_cells, steps, out_dir, pad=pad)
+    cfg = build_config(re, d_cells, steps, out_dir, pad=pad, u_lb=u_lb, nu_lb=nu_lb)
     engine = GeneralSimEngine(cfg)
     t0 = time.time()
     setup_info = engine.setup()
@@ -177,7 +203,12 @@ def main() -> int:
     ap.add_argument("--smoke", action="store_true", help="tiny 200-step Re=10 D=40 pipeline check")
     ap.add_argument("--save-field", action="store_true", help="save final macroscopic field (report figure)")
     ap.add_argument("--pad", default="1.5", help="domain padding in units of D (all 6 faces); default None = auto (bbox x3, streamwise x3.5)")
+    ap.add_argument("--u_lb", type=float, default=None, help="override lattice velocity u_lb")
+    ap.add_argument("--u_in", type=float, default=None, help="alias for --u_lb (lattice inlet velocity)")
+    ap.add_argument("--nu", type=float, default=None, help="override lattice viscosity nu_lb")
     args = ap.parse_args()
+    if args.u_in is not None:
+        args.u_lb = args.u_in
 
     out_root = Path(args.out)
     pad_val = float(args.pad)
@@ -198,7 +229,13 @@ def main() -> int:
     for re, d, steps in cases:
         tag = f"re{re:g}_d{d}"
         print(f"=== LBM-SPHERE-DRAG {tag} steps={steps} ===", flush=True)
-        rec = run_case(re, d, steps, out_root / tag, save_field=args.save_field, pad=pad_val)
+        rec = run_case(
+            re, d, steps, out_root / tag,
+            save_field=args.save_field,
+            pad=pad_val,
+            u_lb=args.u_lb,
+            nu_lb=args.nu,
+        )
         results.append(rec)
         print(
             f"  domain={rec['domain_lu']} cells={rec['total_cells']:,} "

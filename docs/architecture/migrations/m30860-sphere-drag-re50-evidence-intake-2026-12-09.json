@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "origin_main": "e0c1eb27080fc56a101e9400bd2aff9127aa12ff",
+  "origin_main_tree": "f04fdf021bdfc403450ae333fdc6c80d04843f99",
+  "origin_pr": 3342,
+  "previous_p82_candidate": "a192803f8bb4d680cae4f5f0762b51f043e1ff15",
+  "root_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "root_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "registered_case_id": "campaign:LBM-SPHERE-DRAG-SN-RE50",
+  "entries": [
+    {
+      "old_path": "benchmarks/LBM-SPHERE-DRAG-SN-RE50/verdict.json",
+      "new_path": "benchmarks/LBM-SPHERE-DRAG-SN-RE50/verdict.json",
+      "original_git_blob": "01e8f8b1459fec6fd80c217efad935591b18d606",
+      "original_sha256": "5e9b632d99a8a6ef0f954e75774384c0e9fd247d2cd97bb9d69f71e96f66e18f",
+      "current_sha256": "5e9b632d99a8a6ef0f954e75774384c0e9fd247d2cd97bb9d69f71e96f66e18f",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-DRAG/run.py",
+      "new_path": "benchmarks/LBM-SPHERE-DRAG/run.py",
+      "original_git_blob": "5196ede6972b755cd9e2838812130f80c252e4ae",
+      "original_sha256": "fb6a04faadfb32112425c9b3a7962079b10ccd91edeb0af13b14f1e8c0711b6c",
+      "current_sha256": "2d35de12de71666efd320fae283caee53a871597eed27e865f375f9f5ee2f576",
+      "byte_identical": false
+    }
+  ],
+  "compatibility": {
+    "runner": "benchmarks/LBM-SPHERE-DRAG/run.py",
+    "repro_cmd_from_original_verdict": "PYTHONPATH=src python benchmarks/LBM-SPHERE-DRAG/run.py --Re 50 --D 40 --nu 0.016 --u_in 0.02 --steps 10 --method mem --out runs/LBM-SPHERE-DRAG-SN-RE50 --pad 1.5",
+    "dependencies": [
+      "tensorlbm.general_sim",
+      "numpy",
+      "CPU PyTorch"
+    ],
+    "runner_change": "Trailing whitespace only; Python AST is identical.",
+    "input_discrepancy": "The shared runner accepts --nu and computes a local tau; that local value is not passed into SolverConfig."
+  },
+  "archived_evidence": {
+    "verdict": "FAIL",
+    "reference_cd": 1.538096,
+    "reported_cd": 70.48084347094682,
+    "relative_error_max": 0.08,
+    "steps": 10,
+    "first_sample_step": 10,
+    "last_sample_step": 10,
+    "missing_original_paths": [
+      "benchmarks/LBM-SPHERE-DRAG-SN-RE50/case.json",
+      "benchmarks/LBM-SPHERE-DRAG-SN-RE50/run.py",
+      "runs/LBM-SPHERE-DRAG-SN-RE50/results.json"
+    ]
+  },
+  "current_scientific_acceptance": "not_evaluated"
+}
