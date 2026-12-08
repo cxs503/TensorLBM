@@ -1,0 +1,76 @@
+{
+  "code": "LBM-MCMP-POISEUILLE-M2",
+  "anchor": "BENCH-LBM-MCMP-POISEUILLE-M2",
+  "title": "SC-MCMP two-layer stratified Poiseuille at viscosity ratio M=2 vs Huang-Krafcyk-Luo closed-form solution (interface / flow-rate / spurious-current gates)",
+  "physics": "D2Q9 BGK Shan-Chen two-component (SC-MCMP) two-layer stratified channel flow (rho_heavy=0.7 lower, rho_light=0.3 upper) driven by a uniform body force G_x=5e-5; viscosity ratio M=2 (nu_lower=1/6, nu_upper=1/12); verifies the velocity profile (Q_total, u_interface), the interface staying at its initial fraction f=0.5, and the spurious transverse current against the closed-form two-layer Poiseuille solution (Huang, Krafcyk & Luo 2011, Phys. Rev. E 84, 026707).",
+  "params": {
+    "f": 0.5,
+    "nx": 4,
+    "ny": 33,
+    "G_x": 5e-05,
+    "G_12": -2.5,
+    "u_eq": "viscous",
+    "steps": 30000,
+    "lattice": "D2Q9",
+    "collision": "tensorlbm.multiphase.collide_sc_two_component",
+    "rho_heavy": 0.7,
+    "rho_light": 0.3,
+    "tau_lower": 1.0,
+    "tau_upper": 0.75,
+    "wall_mode": "mirror",
+    "H_effective": 31,
+    "h_interface": 15.5,
+    "force_scheme": "guo",
+    "pseudopotential": "linear (psi = rho)",
+    "wall_convention": "half-way (H = ny-2 = 31), pinned by the repo wall-calibration control (benchmarks/verified/mcmp_stratified_poiseuille/run_sweep.py --mode walls)",
+    "nu_lower_component": 0.166667,
+    "nu_upper_component": 0.083333
+  },
+  "ref": [
+    {
+      "unit": "lattice units (sum_y u_mix(y))",
+      "value": 1.024066,
+      "source": "Huang, Krafcyk & Luo (2011) two-layer Poiseuille analytic solution (u_i''=-G/nu_i per layer, u_lower(0)=0, u_upper(H)=0, u_lower(h)=u_upper(h), nu_lower*u_lower'(h)=nu_upper*u_upper'(h)); H=31 (half-way wall planes), h=15.5",
+      "locator": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille(ny=33, h=15.5, G_x=5e-5, nu_lower=1/6, nu_upper=1/12, H=31) -> Q_total=1.024066 (independently re-computed in m30788)",
+      "quantity": "Q_total (total volume flow rate, ny=33, M=2, halfway/component convention)"
+    },
+    {
+      "unit": "lattice units",
+      "value": 0.047625,
+      "source": "same Huang-Krafcyk-Luo 2011 two-layer analytic solution",
+      "locator": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille(...) -> u_interface=0.047625 (independently re-computed in m30788)",
+      "quantity": "u_interface (mixture velocity at the interface, y=h=15.5)"
+    },
+    {
+      "unit": "fraction of H",
+      "value": 0.5,
+      "source": "Huang, Krafcyk & Luo (2011), Eq. 15-18 (interface stays at its initial fraction of H in steady stratified Poiseuille flow)",
+      "locator": "benchmarks/LBM-MCMP-POISEUILLE/verdict.json::ref.interface_position (value=0.5)",
+      "quantity": "interface_position (fraction of H at which the density interface stays)"
+    },
+    {
+      "unit": "dimensionless (threshold)",
+      "value": 0.005,
+      "source": "Huang, Krafcyk & Luo (2011) stability analysis (spurious transverse current below 0.005 of the streamwise maximum)",
+      "locator": "benchmarks/LBM-MCMP-POISEUILLE/verdict.json::ref.spurious_current (value=0.005)",
+      "quantity": "spurious_current_ratio (S/u_max,mix = max|u_y,mix|/max|u_x,mix|)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "Q_total",
+    "note": "spec pins rel_tol=0.1 for Q_total; the task protocol requires every reference quantity to be within rel_tol, so 0.1 is applied to Q_total, u_interface and interface_position; spurious_current is a threshold gate (got < 0.005), not a relative-error target"
+  },
+  "ref_verification": {
+    "date": "2026-12-08",
+    "method": "step-0 protocol: closed form re-computed in this worktree from benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille(ny=33, half=15.5, G_x=5e-5, nu_lower=1/6, nu_upper=1/12, H=31)",
+    "Q_total": 1.024065625,
+    "u_interface_row15": 0.047625,
+    "stress_jump": 0.0,
+    "nu_from_tau": {"nu_lower": 0.16666666666666666, "nu_upper": 0.08333333333333333},
+    "conclusion": "design references reproduced exactly (Q_total 1.024065625 vs 1.024066; u_interface 0.047625 vs 0.047625); nu(tau_lower=1.0)=1/6 and nu(tau_upper=0.75)=1/12 match the spec component viscosities; no reference correction needed",
+    "note_on_suggested_command": "the design suggested_command '--H 32' follows the legacy runner convention ny=H+2 (would give ny=34, H=32, h=16 and a different reference); the spec params (ny=33, H_effective=31, h_interface=15.5) are consistent with the pinned references and are authoritative here"
+  },
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-MCMP-POISEUILLE-M2/run.py --out runs/mcmp_poiseuille_M2.json",
+  "compute_estimate": "~2 min CPU (ny=33, nx=4, 30000 steps, single M=2 point; local run, <10 min)"
+}
