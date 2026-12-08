@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "case_id": "xval:r2_selection_bptt_tgv",
+  "executed_on": "2026-12-08",
+  "baseline_revision": "7a21ee70599c880ed96d8c9ce25fd61079edc65c",
+  "observed_main_revision": "acb37fec2ca22fe0929eb86a6ec5ddc90a5da27a",
+  "canonical_source_git_tree": "3fa2ee30bd4c4a9765baae25529d2d6afe566d31",
+  "runner": {
+    "path": "scripts/xval_r2_selection_bptt_tgv.py",
+    "size_bytes": 20181,
+    "sha256": "db0cddf25fbac165fda46cb0cd18b74c8c7e903eade3a55f161a3406916eb176"
+  },
+  "runner_git_blob": "1e4fc0f3237fc0cd1a39b144babdfbd7da97fff9",
+  "command": "python scripts/xval_r2_selection_bptt_tgv.py anchor",
+  "runtime": {
+    "dtype": "float64",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu",
+    "python": "3.12.16",
+    "platform": "Linux x86_64",
+    "device": "cpu",
+    "omp_num_threads": 2,
+    "mkl_num_threads": 2
+  },
+  "scope": "Existing anchor stage, in empty output directories. No historical campaign results were loaded.",
+  "preregistered_relative_error_max_strict": 0.15,
+  "rows_total": 8,
+  "rows_passed": 8,
+  "max_relative_error": 0.013949062980165012,
+  "repeat": "Two reruns emitted byte-identical benchmark JSON and identical run contents excluding the measured wall-clock runtime; rows also match the unmodified driver.",
+  "outputs": [
+    {
+      "path": "benchmarks/cross_validation/r2_selection_bptt_tgv/evidence/tgv-anchor-cpu-2026-12-08/benchmark.json",
+      "size_bytes": 2821,
+      "sha256": "5bcca0c0e4a3a5bcd47dd8eb4e79035fe2323dd68347d6fea88714aaa421db55"
+    },
+    {
+      "path": "benchmarks/cross_validation/r2_selection_bptt_tgv/evidence/tgv-anchor-cpu-2026-12-08/results.json",
+      "size_bytes": 7075,
+      "sha256": "2a83569307fb8d2549031ee071c2d92242d0a22a77a7726b545c5f5e656ce36a"
+    }
+  ],
+  "historical_artifact_retrieval": {
+    "checked_refs": [
+      "f95e1d63",
+      "agent/m18237",
+      "d66db311030a3c5d9aaf0aa1193717130029b131",
+      "eb8637dfa06daef86f6d086a2d3be7252ae04c0d"
+    ],
+    "outcome": "The four recorded original paths returned 404 at these references. The first abbreviated revision could not be resolved by GitHub."
+  },
+  "full_campaign_scientific_acceptance": "not_evaluated",
+  "root_directories_changed_by_this_commit": []
+}

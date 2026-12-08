@@ -23,7 +23,9 @@ import pytest
 torch = pytest.importorskip("torch")
 
 ROOT = Path(__file__).resolve().parents[1]
-BENCHMARK = ROOT / "artifacts" / "xval_r2_selection_bptt_tgv" / "benchmark.json"
+ANCHOR_EVIDENCE = (
+    ROOT / "benchmarks/cross_validation/r2_selection_bptt_tgv/evidence/tgv-anchor-cpu-2026-12-08"
+)
 
 # Implementation files the capability is declared on (kept as literals so a
 # repo-wide grep for any of them lands in a Python file).
@@ -71,12 +73,15 @@ def test_anchor_reference_tracks_exact_solution() -> None:
 
 
 def test_committed_benchmark_artifact() -> None:
-    assert BENCHMARK.is_file(), "run scripts/xval_r2_selection_bptt_tgv.py anchor"
-    bench = json.loads(BENCHMARK.read_text())
+    bench = json.loads((ANCHOR_EVIDENCE / "benchmark.json").read_text())
+    run = json.loads((ANCHOR_EVIDENCE / "results.json").read_text())
     assert bench["anchor"] == "XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR"
     assert bench["threshold"] == 0.15
-    assert isinstance(bench["repro_cmd"], str) and len(bench["repro_cmd"]) > 5
-    assert bench["rows"], "no ref/got rows"
+    assert bench["repro_cmd"] == "python scripts/xval_r2_selection_bptt_tgv.py anchor"
+    assert not run["arms"] and not run["verdict"], "the committed run is anchor-only"
+    assert bench["environment"] == run["anchor"]["environment"]
+    assert bench["rows"] == run["anchor"]["benchmark"]["rows"]
+    assert len(bench["rows"]) == 8
     for row in bench["rows"]:
         assert {"ref", "got", "rel_err", "pass"} <= set(row), row
         assert row["rel_err"] < row["threshold"], row

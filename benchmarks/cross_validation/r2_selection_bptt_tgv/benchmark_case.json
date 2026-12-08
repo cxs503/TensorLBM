@@ -3,7 +3,14 @@
   "criteria": {
     "protocol": "docs/XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR-PREREG.md",
     "held_out_relative_error_lt": 0.15,
-    "regret_percentage_points_max": 15
+    "regret_percentage_points_max": 15,
+    "cpu_analytic_anchor_replay": {
+      "date": "2026-12-08",
+      "scope": "anchor stage only",
+      "rows_passed": 8,
+      "rows_total": 8,
+      "max_relative_error": 0.013949062980165012
+    }
   },
   "source": [
     "src/tensorlbm/les_graph_unroll/selection.py",
@@ -20,7 +27,10 @@
   "reference_files": [],
   "results": [],
   "evidence": [
-    "docs/architecture/migrations/r2-selection-anchor-facade-2026-12-04.json"
+    "docs/architecture/migrations/r2-selection-anchor-facade-2026-12-04.json",
+    "benchmarks/cross_validation/r2_selection_bptt_tgv/evidence/tgv-anchor-cpu-2026-12-08/benchmark.json",
+    "benchmarks/cross_validation/r2_selection_bptt_tgv/evidence/tgv-anchor-cpu-2026-12-08/results.json",
+    "benchmarks/cross_validation/r2_selection_bptt_tgv/evidence/tgv-anchor-cpu-2026-12-08/provenance.json"
   ],
   "historical_evidence_gap": {
     "reason": "The full historical benchmark JSON, result JSON, reference arrays and figure manifest are absent from the inspected Git tree. The report is tracked as historical documentation.",

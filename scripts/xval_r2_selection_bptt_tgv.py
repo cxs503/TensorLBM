@@ -13,7 +13,7 @@ The driver is stage-wise because a single shell call here is capped at ~100 s:
     python3 scripts/xval_r2_selection_bptt_tgv.py window       # secondary train-window study
     python3 scripts/xval_r2_selection_bptt_tgv.py judge        # verdict table (+P1..P5)
     python3 scripts/xval_r2_selection_bptt_tgv.py anchor       # exact-TGV anchor + benchmark.json
-    python3 scripts/xval_r2_selection_bptt_tgv.py figures
+    python3 scripts/xval_r2_selection_bptt_tgv_figures.py
     python3 scripts/xval_r2_selection_bptt_tgv.py all          # everything (slow)
 
 Every number in the report is read back from
@@ -276,6 +276,18 @@ def benchmark_rows(res: dict) -> list:
 
 def write_benchmark(res: dict) -> dict:
     rows = benchmark_rows(res)
+    anchor_only = bool(res.get("anchor")) and not res.get("verdict")
+    if anchor_only:
+        repro_cmd = "python scripts/xval_r2_selection_bptt_tgv.py anchor"
+        environment = res["anchor"]["environment"]
+    else:
+        repro_cmd = (
+            "python scripts/xval_r2_selection_bptt_tgv.py all --force && "
+            "python scripts/xval_r2_selection_bptt_tgv_figures.py && "
+            "python -m tensorlbm.verification.tgv_r2_selection "
+            "--convergence --out artifacts/xval_r2_selection_bptt_tgv/acceptance.json"
+        )
+        environment = res.get("verdict", {}).get("environment", {})
     out = {
         "anchor": "XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR",
         "mission": MISSION,
@@ -283,11 +295,8 @@ def write_benchmark(res: dict) -> dict:
         "threshold": 0.15,
         "rows": rows,
         "all_pass": bool(rows) and all(r["pass"] for r in rows),
-        "repro_cmd": ("python scripts/xval_r2_selection_bptt_tgv.py all --force && "
-                      "python scripts/xval_r2_selection_bptt_tgv.py figures && "
-                      "python -m tensorlbm.verification.tgv_r2_selection "
-                      "--convergence --out artifacts/xval_r2_selection_bptt_tgv/acceptance.json"),
-        "environment": res.get("verdict", {}).get("environment", {}),
+        "repro_cmd": repro_cmd,
+        "environment": environment,
     }
     BENCHMARK.write_text(json.dumps(out, indent=2, sort_keys=True))
     return out
