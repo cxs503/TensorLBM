@@ -1,0 +1,56 @@
+{
+  "code": "LBM-FRAZIL-KD-CLOSURE",
+  "anchor": "BENCH-LBM-FRAZIL-KD-CLOSURE",
+  "title": "Frazil-ice suspension relative-viscosity closure vs Krieger-Dougherty formula (with Einstein linear-limit cross-check)",
+  "physics": "Effective (relative) viscosity of a frazil-ice suspension follows the Krieger-Dougherty closure mu_r = (1 - phi/phi_max)^(-[eta]*phi_max) with phi_max=0.60 and intrinsic viscosity [eta]=2.5 (rigid spheres); the closure is verified against the analytic formula at four concentrations and against the Einstein linear limit mu_r = 1 + 2.5*phi at low phi.",
+  "params": {
+    "phi": [0.05, 0.1, 0.2, 0.3],
+    "closure": "tensorlbm.frazil_rheology.relative_viscosity_krieger_dougherty",
+    "phi_max": 0.6,
+    "einstein_limit": "mu_r = 1 + 2.5*phi (phi -> 0)",
+    "intrinsic_viscosity": 2.5
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.139417,
+      "source": "Krieger & Dougherty (1959) mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; independently re-computed in m30788",
+      "locator": "src/tensorlbm/frazil_rheology.py::relative_viscosity_krieger_dougherty (formula); value (1-0.05/0.6)^(-2.5*0.6)=1.139417",
+      "quantity": "mu_r (relative viscosity, Krieger-Dougherty, phi=0.05)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.314534,
+      "source": "same Krieger-Dougherty (1959) formula; independently re-computed in m30788",
+      "locator": "(1-0.1/0.6)^(-2.5*0.6)=1.314534",
+      "quantity": "mu_r (relative viscosity, Krieger-Dougherty, phi=0.1)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.837117,
+      "source": "same Krieger-Dougherty (1959) formula; independently re-computed in m30788",
+      "locator": "(1-0.2/0.6)^(-2.5*0.6)=1.837117",
+      "quantity": "mu_r (relative viscosity, Krieger-Dougherty, phi=0.2)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 2.828427,
+      "source": "same Krieger-Dougherty (1959) formula; independently re-computed in m30788",
+      "locator": "(1-0.3/0.6)^(-2.5*0.6)=2.828427",
+      "quantity": "mu_r (relative viscosity, Krieger-Dougherty, phi=0.3)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.125,
+      "source": "Einstein (1906) mu_r=1+2.5*phi (dilute hard-sphere suspension); cross-check that K-D at phi=0.05 (1.1394) is within 1.3% of the linear limit",
+      "locator": "standard result; 1+2.5*0.05=1.125",
+      "quantity": "mu_r (Einstein linear limit, phi=0.05)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "mu_r"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-FRAZIL-KD-CLOSURE/run.py --phi 0.05,0.1,0.2,0.3 --out runs/frazil_kd_closure.json",
+  "compute_estimate": "<1 min CPU (closure evaluation, no simulation)"
+}

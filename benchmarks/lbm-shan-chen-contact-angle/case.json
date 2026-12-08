@@ -1,0 +1,42 @@
+{
+  "task": "LBM Shan-Chen contact angle vs Young's law verification (T2 r2)",
+  "mission_id": 30853,
+  "model": {
+    "method": "Shan-Chen (1994) multicomponent LBM, D2Q9, BGK",
+    "tau": 1.0,
+    "G": 5.0,
+    "psi": "psi_exp (SC94, from tensorlbm.multiphase)",
+    "rho_l": 1.957,
+    "rho_v": 0.1596,
+    "geometry": "sessile drop on no-slip bottom wall, periodic channel",
+    "nx": 128,
+    "ny": 64,
+    "wall_rows": 2,
+    "radius": 15.0
+  },
+  "theta_targets_deg": [30.0, 60.0, 90.0, 120.0, 150.0],
+  "arms": {
+    "A_young_naive": {
+      "description": "wall set by the naive Young relation cos(theta) = (psi_w - psi_v)/(psi_l - psi_v), i.e. f_w = (cos(theta)*(psi_l - psi_v) + psi_v)/psi_l. Note: the engine contract requires f_w >= 0, so targets whose Young f_w is negative are not settable and are recorded as such.",
+      "role": "primary (task literal: LBM contact angle vs Young's law)"
+    },
+    "B_huang2007_calibrated": {
+      "description": "wall set by Huang-2007 calibration-based inversion (contact_angle_inversion.calibrate + invert) on the same grid",
+      "role": "cross-check (documented remedy for the systematic Young-relation bias)"
+    }
+  },
+  "calibration": {
+    "fw_values": [0.0, 0.15, 0.30, 0.45, 0.60, 0.75, 0.90],
+    "steps": 4000
+  },
+  "steps_per_stage": 6000,
+  "sample_interval": 500,
+  "drift_limit_deg": 1.0,
+  "conservation_metric": "total mass (all cells); the fluid-only mass is not conserved by construction because sessile_drop_state initialises solid cells at rho_l and they relax during the run",
+  "criteria": {
+    "r2_min": 0.99,
+    "per_stage_rel_error_max": 0.05,
+    "mass_conservation_max": 0.02
+  },
+  "artifact": "benchmarks/lbm-shan-chen-contact-angle/results.json"
+}

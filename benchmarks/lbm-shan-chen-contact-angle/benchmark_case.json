@@ -1,0 +1,64 @@
+{
+  "scope": "Historical m30853 D2Q9 Shan–Chen sessile-drop contact-angle campaign. The primary Young-law arm failed; the Huang-calibrated cross-check passed in the historical run. The original PNGs were not tracked.",
+  "criteria": {
+    "historical_primary_arm": "FAIL",
+    "historical_calibrated_cross_check": "PASS",
+    "r2_min_strict": 0.99,
+    "relative_error_max_strict": 0.05,
+    "mass_conservation_max_strict": 0.02,
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/lbm-shan-chen-contact-angle/run.py",
+    "benchmarks/lbm-shan-chen-contact-angle/make_report.py"
+  ],
+  "config": [
+    "benchmarks/lbm-shan-chen-contact-angle/case.json"
+  ],
+  "documentation": [
+    "docs/m30853/REPORT.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/lbm-shan-chen-contact-angle/results.json",
+    "benchmarks/lbm-shan-chen-contact-angle/verdict.json",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/A_120.json",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/A_150.json",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/A_30.json",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/A_30.npy",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/A_60.json",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/A_60.npy",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/A_90.json",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/A_90.npy",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/B_120.json",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/B_120.npy",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/B_150.json",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/B_150.npy",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/B_30.json",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/B_30.npy",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/B_60.json",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/B_60.npy",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/B_90.json",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/B_90.npy",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/CAL_0.15.json",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/CAL_0.15.npy",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/CAL_0.3.json",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/CAL_0.3.npy",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/CAL_0.45.json",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/CAL_0.45.npy",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/CAL_0.6.json",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/CAL_0.6.npy",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/CAL_0.75.json",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/CAL_0.75.npy",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/CAL_0.9.json",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/CAL_0.9.npy",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/CAL_0.json",
+    "benchmarks/lbm-shan-chen-contact-angle/stages/CAL_0.npy"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m30853-papers-root-retirement-2026-12-08.json",
+    "benchmarks/lbm-shan-chen-contact-angle/figures/fields_armA.png",
+    "benchmarks/lbm-shan-chen-contact-angle/figures/fields_armB.png",
+    "benchmarks/lbm-shan-chen-contact-angle/figures/measured_vs_target.png"
+  ]
+}

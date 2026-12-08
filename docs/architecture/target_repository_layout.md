@@ -6,6 +6,11 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m30853 papers retirement ledger](migrations/m30853-papers-root-retirement-2026-12-08.json)
+moves the complete Shan–Chen contact-angle campaign introduced by #3338 to
+its benchmark owner and preserves the published report URL. The case links
+the archived raw stages, the primary failure, and the calibrated cross-check.
+
 The [SUBOFF W28/W31 historical replay ledger](migrations/suboff-w28-w31-historical-replay-2026-12-08.json)
 restores W28's pinned README input, preserves the live README and records the W31 floating-point replay check.
 
