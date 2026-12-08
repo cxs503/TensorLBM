@@ -45,6 +45,7 @@ from tensorlbm.autograd_path import (
     InletSpec,
     OutletSpec,
     WallSpec,
+    apply_boundaries,
     differentiable_step,
     obstacle_force,
     rollout,
@@ -1696,3 +1697,75 @@ def test_perface_wall_spec_validation() -> None:
     # valid constructions: empty mapping and periodic override specs
     assert WallSpec(method="free-slip", overrides={}).overrides == {}
     assert WallSpec(overrides={"+z": WallSpec(method="periodic")}).overrides is not None
+
+
+# ---------------------------------------------------------------------------
+# 10. The boundary phase on its own (for callers that stream by other means)
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("dtype", [torch.float64, torch.float32])
+def test_apply_boundaries_is_the_boundary_phase_of_the_step(dtype) -> None:
+    """``apply_boundaries(stream3d(collide))`` is bitwise the probe of the eager step."""
+    device = DEVICE
+    mask = make_bounded_mask(device)
+    f = uniform_flow_f0(U_IN, dtype, device)
+    tau = 0.8
+    u_conv = torch.tensor(0.06, dtype=dtype, device=device)
+    inlet = {"zouhe": InletSpec(ux=U_IN, method="zouhe")}
+    inlet["equilibrium"] = InletSpec(ux=U_IN, method="equilibrium")
+    cases = [
+        {},
+        {"inlet": inlet["zouhe"], "outlet": OutletSpec(method="convective", u_conv=u_conv)},
+        {"inlet": inlet["equilibrium"], "outlet": OutletSpec()},
+        {"walls": _perface_walls(0.05)},
+        {
+            "inlet": inlet["zouhe"],
+            "outlet": OutletSpec(method="convective", u_conv=0.06),
+            "walls": _perface_walls(0.05),
+        },
+    ]
+    for kwargs in cases:
+        probe = differentiable_step(f, tau, mask, return_probe=True, **kwargs)[1]
+        f_str = stream3d(torch.where(mask.unsqueeze(0), f, collide_bgk3d(f, tau)))
+        standalone = apply_boundaries(f_str, outlet_prev=f[..., -1:], **kwargs)
+        assert torch.equal(standalone, probe), sorted(kwargs)
+    streamed = stream3d(f)
+    assert apply_boundaries(streamed) is streamed
+
+
+def test_apply_boundaries_passes_gradients_to_the_spec_tensors() -> None:
+    """Same gradient as the probe of the eager step, for the state and every spec tensor."""
+    dtype, device = torch.float64, DEVICE
+    mask = make_bounded_mask(device)
+    u_conv = torch.tensor(0.06, dtype=dtype, device=device, requires_grad=True)
+    u_fs = torch.tensor(0.05, dtype=dtype, device=device, requires_grad=True)
+    ux = torch.tensor(U_IN, dtype=dtype, device=device, requires_grad=True)
+    kwargs = {
+        "inlet": InletSpec(ux=ux, method="zouhe"),
+        "outlet": OutletSpec(method="convective", u_conv=u_conv),
+        "walls": _perface_walls(u_fs),
+    }
+    leaf = uniform_flow_f0(U_IN, dtype, device).requires_grad_(True)
+    leaves = [leaf, ux, u_conv, u_fs]
+    probe = differentiable_step(leaf, 0.8, mask, return_probe=True, **kwargs)[1]
+    gen = torch.Generator().manual_seed(3)
+    weights = torch.rand(probe.shape, generator=gen, dtype=dtype).to(device) - 0.5
+    from_step = torch.autograd.grad((probe * weights).sum(), leaves)
+
+    f_str = stream3d(torch.where(mask.unsqueeze(0), leaf, collide_bgk3d(leaf, 0.8)))
+    alone = apply_boundaries(f_str, outlet_prev=leaf[..., -1:], **kwargs)
+    standalone = torch.autograd.grad((alone * weights).sum(), leaves)
+    for theirs, mine in zip(from_step, standalone, strict=True):
+        assert torch.equal(theirs, mine)
+
+
+def test_apply_boundaries_rejects_incomplete_outlet_history() -> None:
+    dtype, device = torch.float64, DEVICE
+    f = uniform_flow_f0(U_IN, dtype, device)
+    with pytest.raises(ValueError, match="pass outlet_prev"):
+        apply_boundaries(f, outlet=OutletSpec(method="convective"))
+    with pytest.raises(ValueError, match="outlet_prev must be the previous outlet face"):
+        apply_boundaries(f, outlet=OutletSpec(method="convective"), outlet_prev=f[..., -2:])
+    # a copy outlet has no time history: nothing else is needed
+    assert apply_boundaries(f, outlet=OutletSpec()).shape == f.shape
