@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P338W3-N05 wave–ice report ledger](migrations/p338w3-n05-wave-ice-report-tool-2026-12-09.json)
+archives the report renderer, preserves the published URL, and indexes the
+original report JSON and figure gaps.
+
 The [IN67-N01 microbubble drag ledger](migrations/in67-n01-microbubble-drag-toolchain-2026-12-09.json)
 archives four campaign tools and indexes nine recovered cluster summaries.
 Offline re-evaluation recovers the historical C2 and C3 failures.

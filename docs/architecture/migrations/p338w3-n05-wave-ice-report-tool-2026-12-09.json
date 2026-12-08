@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "main_revision": "401ee3dea6db30f77d3bb8fe821ed49cadaa75da",
+  "main_tree": "c56d78218145c9efdd40f7fb5394849542b82b86",
+  "candidate_base_revision": "8082279e67190fc1cef864bdbe4b77da73885980",
+  "canonical_source_tree": "566b20e8baf10ee96673fecc4f0a84f33c123499",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_tracked_script_paths": 360,
+  "tracked_script_paths_before": 348,
+  "tracked_script_paths_after": 347,
+  "registered_case_id": "xval:p338w3_n05_wave_ice_dispersion",
+  "entries": [
+    {
+      "old_path": "scripts/p338w3_n05_report.py",
+      "new_path": "development/verification/p338w3_n05_wave_ice_dispersion/p338w3_n05_report.py",
+      "original_git_blob": "ed03c75fc52bf026b6caa023bbf565f7aa2e1de1",
+      "original_sha256": "bcdcfd99be17a2b1da4f855524026efe56f00e9f041622e17530cb48f13cf75f",
+      "current_sha256": "a71a88aa2a99c04ce5b0b313e2d08e94944bfc1998f570bf92c72af390d82f93",
+      "original_size_bytes": 19956,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/401ee3dea6db30f77d3bb8fe821ed49cadaa75da/scripts/p338w3_n05_report.py"
+    },
+    {
+      "old_path": "docs/P338W3_N05_WAVE_ICE_DISPERSION.md",
+      "new_path": "docs/P338W3_N05_WAVE_ICE_DISPERSION.md",
+      "original_git_blob": "08f64358bf6a6117068074087052cde2ebdffe4e",
+      "original_sha256": "38121721bb996b08d250aba8d8a682948dd2aa23bfdc50f7623d00115608ad25",
+      "current_sha256": "7a16fbc4e36fc6afbe1cc6cd7731e46c9573377892f173467af979e8f043d9fa",
+      "original_size_bytes": 19228,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/401ee3dea6db30f77d3bb8fe821ed49cadaa75da/docs/P338W3_N05_WAVE_ICE_DISPERSION.md"
+    }
+  ],
+  "original_delivery": "https://github.com/cxs503/TensorLBM/commit/13f0a2032ea2b19016cf771cd9d3d6910a24ae83",
+  "compatibility": {
+    "published_report": "docs/P338W3_N05_WAVE_ICE_DISPERSION.md",
+    "renderer": "PYTHONPATH=src python development/verification/p338w3_n05_wave_ice_dispersion/p338w3_n05_report.py",
+    "working_directory": "Repository root for normal use, with the original relative input and output paths.",
+    "dependency": "Canonical tensorlbm.wave_ice_dispersion.analytic module and Python stdlib.",
+    "probe": "Original and relocated scripts imported the canonical analytic module and matched percent formatting. Both identified the exact original missing JSON and left the output untouched when invoked from an isolated working directory.",
+    "report_parity": "Published report bytes match the original after reversing the script path update and the asset-gap note."
+  },
+  "historical_evidence": {
+    "historical_recorded_all_pass": true,
+    "historical_group_velocity_direct_difference_max_percent": 16.267,
+    "historical_group_velocity_matched_discretization_error_percent": 0.952,
+    "current_scientific_acceptance": "not_evaluated",
+    "missing_original_results": [
+      "artifacts/p338w3_n05_wave_ice_dispersion/report.json"
+    ],
+    "missing_original_figures": [
+      "artifacts/p338w3_n05_wave_ice_dispersion/fig1_dispersion_cp_cg.png",
+      "artifacts/p338w3_n05_wave_ice_dispersion/fig2_error_matrix.png",
+      "artifacts/p338w3_n05_wave_ice_dispersion/fig3_negative_controls.png",
+      "artifacts/p338w3_n05_wave_ice_dispersion/fig4_grid_convergence.png"
+    ],
+    "searched": "Current remote Git tree, expected-path commit history, and original delivery changed files."
+  }
+}
