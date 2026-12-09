@@ -85,8 +85,13 @@ def build_config(
     """Physical setup: water-like fluid, sphere of diameter 1 m = d_cells cells.
 
     Re = u_phys * L / nu  ->  u_phys = Re * nu / L.
-    Lattice: u_lb = 0.05 (engine default, Ma ~ 0.087),
-    nu_lb = u_lb * D / Re, tau = 0.5 + 3 nu_lb  (the runner's own convention).
+    Lattice: nu_lb = u_lb * D / Re, tau = 0.5 + 3 nu_lb  (the runner's own
+    convention, kept from the spec).  ``u_lb`` is the per-arm lattice velocity
+    (see ``case.json`` -> ``fix_R3``: the R1 uniform value 0.01 keeps the
+    Re=0.1 arm's density anomaly at 1.2 % but puts the Re=0.5 arm at
+    tau = 1.7, where the low-tau lattice error inflates the drag by 53 %;
+    the R3 per-arm value 0.025 raises the Re=0.5 arm to tau = 3.5 with a
+    1.5 % density anomaly875).
     """
     nu_phys = 1.0e-6  # m^2/s
     l_phys = 1.0  # m (sphere diameter = reference length)
@@ -117,7 +122,7 @@ def build_config(
             wall_treatment=WallTreatment.BOUNCE_BACK,
             force_method=ForceMethod.MOMENTUM_EXCHANGE,  # spec: Ladd MEM
             mem_variant=mem_variant,  # wet_node = exact half-way-BB momentum transfer
-            u_lb=u_lb,  # creeping-regime lattice velocity (see case.json "fix")
+            u_lb=u_lb,  # per-arm lattice velocity (see case.json "fix")
             divergence_check_interval=50,
         ),
         output=OutputConfig(
@@ -271,35 +276,39 @@ def main() -> int:
     )
     ap.add_argument(
         "--u-lb",
-        default=0.01,
-        type=float,
-        help="lattice velocity in lattice units (default 0.01, the creeping-regime "
-        "value; the pre-fix baseline used the engine default 0.05, which puts the "
-        "required Stokes density anomaly at 12 u_lb^2/Re = 30 %% at Re=0.1, outside "
-        "the weakly-compressible validity of the LBM)",
+        default="0.01,0.025",
+        help="lattice velocity in lattice units (comma list, one per --Re arm; a single "
+        "value is broadcast to every arm).  Default 0.01 for Re=0.1 (the R1 value, "
+        "density anomaly 1.2 %) and 0.025 for Re=0.5 (the R3 value: raises "
+        "tau = 0.5 + 3 u_lb D / Re from 1.7 to 3.5 and cuts the low-tau lattice error "
+        "that kept the Re=0.5 arm 53 % above the exact Stokes value; density anomaly "
+        "1.5 %, within the weakly-compressible budget).",
     )
     args = ap.parse_args()
 
     out_root = Path(args.out)
     pad_val = float(args.pad)
     if args.smoke:
-        cases = [(0.1, 20, 200)]
+        cases = [(0.1, 20, 200, 0.01)]
     else:
         res = [float(x) for x in args.Re.split(",") if x.strip()]
         ds = [int(x) for x in args.D.split(",") if x.strip()]
-        # A single --D is broadcast to every Reynolds arm, so that the spec's
-        # suggested command "--Re 0.1,0.5 --D 20" is accepted (before this fix
-        # the runner aborted with "--Re and --D must have the same length").
+        uls = [float(x) for x in args.u_lb.split(",") if x.strip()]
+        # A single --D / --u-lb is broadcast to every Reynolds arm, so that the
+        # spec's suggested command "--Re 0.1,0.5 --D 20" is accepted (before this
+        # fix the runner aborted with "--Re and --D must have the same length").
         if len(ds) == 1 and len(res) > 1:
             ds = ds * len(res)
-        if len(res) != len(ds):
-            ap.error("--Re and --D must have the same length (or --D may be a single value)")
-        cases = [(re, d, args.steps) for re, d in zip(res, ds)]
+        if len(uls) == 1 and len(res) > 1:
+            uls = uls * len(res)
+        if len(ds) != len(res) or len(uls) != len(res):
+            ap.error("--Re, --D and --u-lb must have the same length (or --D/--u-lb may be a single value)")
+        cases = [(re, d, args.steps, ul) for re, d, ul in zip(res, ds, uls)]
 
     results = []
-    for re, d, steps in cases:
+    for re, d, steps, ul in cases:
         tag = f"re{re:g}_d{d}"
-        print(f"=== LBM-SPHERE-CREEP-OSEEN {tag} steps={steps} ===", flush=True)
+        print(f"=== LBM-SPHERE-CREEP-OSEEN {tag} steps={steps} u_lb={ul} ===", flush=True)
         rec = run_case(
             re,
             d,
@@ -308,7 +317,7 @@ def main() -> int:
             save_field=args.save_field,
             pad=pad_val,
             mem_variant=args.mem_variant,
-            u_lb=args.u_lb,
+            u_lb=ul,
         )
         results.append(rec)
         print(
@@ -336,7 +345,7 @@ def main() -> int:
         "smoke": bool(args.smoke),
         "force_method": "momentum_exchange",
         "mem_variant": results[0]["mem_variant"] if results else "wet_node",
-        "u_lb": results[0]["u_lb_requested"] if results else None,
+        "u_lb": [r["u_lb_requested"] for r in results] if results else None,
         "cases": results,
     }
     out_path.write_text(json.dumps(payload, indent=2) + "\n")

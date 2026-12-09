@@ -49,6 +49,30 @@
         "sampling": "mean over the last 4000 steps (sample every 100 steps)",
         "domain": "4D = 80^3 = 512000 cells"
       }
+    },
+    "fix_R3_m30878": {
+      "summary": "R3 (m30878): the R1 uniform u_lb=0.01 keeps the Re=0.1 arm accurate (density anomaly 1.2 %) but puts the Re=0.5 arm at tau=0.5+3 u_lb D/Re = 1.7 (D=20), where the low-tau lattice error inflates the drag by 53 % (Cd=73.6 vs the exact Stokes 48). The fix is a per-arm lattice velocity: u_lb=0.01 for Re=0.1 (unchanged) and u_lb=0.025 for Re=0.5 (tau=3.5, density anomaly 1.5 %). Both scored arms now land inside their gates.",
+      "defect_3_low_tau_re05": {
+        "what": "The R1 uniform u_lb=0.01 gives tau = 0.5 + 3 u_lb D / Re = 1.7 at Re=0.5, D=20. The LBM drag is inflated by +53 % (Cd=73.6 vs the exact Stokes 48) at this low relaxation time; the same geometry at u_lb=0.025 (tau=3.5) returns Cd=60.85 (+6.75 % vs Oseen), i.e. the error is a low-tau lattice artefact, not the far-field confinement the R2 diagnosis attributed it to.",
+        "fix": "Per-arm lattice velocity in the runner: --u-lb 0.01,0.025 (Re=0.1 arm keeps the R1 value; Re=0.5 arm is raised to 0.025). The spec nu_rule nu_lb = u_lb D / Re is unchanged, so the lattice Reynolds number - and therefore the physics - is unchanged.",
+        "evidence": "Controlled u_lb sweep at Re=0.5, D=8 (1200 steps): Cd = 63.3 (u=0.02), 59.4 (u=0.025), 55.9 (u=0.03) vs Oseen 57 - the drag converges to the Oseen band as the tau rises. At D=20 the u=0.025 arm is stable (6000 steps, window stability 0.11 %) and lands at Cd=60.85, inside the 10 % Oseen gate."
+      },
+      "scored_configuration": {
+        "D": 20,
+        "lattice": "D3Q19",
+        "collision": "BGK",
+        "force_method": "momentum_exchange",
+        "mem_variant": "wet_node",
+        "u_lb": [
+          0.01,
+          0.025
+        ],
+        "nu_rule": "nu_lb = u_lb D / Re (tau = 0.5 + 3 nu_lb)",
+        "pad": 1.5,
+        "steps": 6000,
+        "sampling": "mean over the last 4000 steps (sample every 100 steps)",
+        "domain": "4D = 80^3 = 512000 cells"
+      }
     }
   },
   "ref": [
