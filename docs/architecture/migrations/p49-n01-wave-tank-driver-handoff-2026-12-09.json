@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "main_revision": "759169107edd28feeb494942b974343a062f6e83",
+  "main_tree": "3f399399104ca5f7e156049cbfdf3e2cf2888d0a",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "canonical_source_tree": "896ffe6432de8b47218ca2728df2b195b8c5a508",
+  "entries": [
+    {
+      "old_path": "scripts/p49n01_wave_tank.py",
+      "new_path": "development/audit/m5391/p49n01_wave_tank.py",
+      "original_git_blob": "b48b4cfe0da1e54aacc04ef6973aeca445856e54",
+      "original_sha256": "9f2e2e8154f97923b9064373dc60c60ee4e398a1a404638baa08bab47bc7be8c",
+      "current_sha256": "a9824e2cdf2ae7e11e39d2a8f275b15c670ea0bc71aa8acdc28f57cb62548288",
+      "original_size_bytes": 6377,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/759169107edd28feeb494942b974343a062f6e83/scripts/p49n01_wave_tank.py",
+      "change": "Update the repository-relative source lookup for the deeper directory."
+    }
+  ],
+  "published_report": {
+    "path": "docs/P49_N01_STOKES_WAVE_TANK.md",
+    "sha256": "e07f4dbd3ba6b14782e2e559271a53fe1923295b614ec970aa61036a0e394397",
+    "byte_identical": true
+  },
+  "compatibility_entry": "scripts/p49n01_wave_tank.py",
+  "dependencies": [
+    "NumPy",
+    "src/tensorlbm/wave_tank2d",
+    "Matplotlib (report command)"
+  ],
+  "default_output": "artifacts/P49_N01",
+  "cli_verification": {
+    "help_stdout_sha256": "b25950543e6e50f70aa195aee3485f0af5d68b5a08cf247cc4319a9819e5dd1b",
+    "help_stdout_matches_original": [
+      "legacy launcher from outside the checkout",
+      "archived launcher from outside the checkout"
+    ],
+    "unsupported_command_exit_code": 2
+  },
+  "missing_evidence": [
+    "Original P49-N01 periodic and tank JSON and NPZ results",
+    "Original report summary.json and generated figures"
+  ],
+  "scientific_replay": "Deferred with the directory-only handoff. The original report inputs and figure bundle are absent from the main Git tree."
+}

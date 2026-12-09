@@ -415,6 +415,8 @@ maneuvering report figures and W31 transcription evidence.
 
 The [m15884 board and intelligence design ledger](migrations/dfg-board-and-drop-design-records-2026-11-27.json) preserves two internal historical work folders and links their evidence from existing cases. It also records the baseline reanalysis failure and incomplete NEBB evidence which prevent XVAL root retirements.
 
+The [P49-N01 wave-tank driver ledger](migrations/p49-n01-wave-tank-driver-handoff-2026-12-09.json) places the historical driver alongside the archived report helper. The published report and command remain accessible. The ledger records the missing original run data and figures.
+
 The [historical campaign report script handoff ledger](migrations/historical-campaign-report-script-handoff-2026-11-28.json) archives seven one-off report helpers and registers original paths, compatible CLI help and missing historical inputs while keeping published reports stable.
 
 The [offline figure-helper ledger](migrations/offline-figure-helper-handoff-2026-11-28.json) archives four independent historical figure generators under development, retains published report URLs and records byte-identical before/after output without assigning new scientific acceptance.
