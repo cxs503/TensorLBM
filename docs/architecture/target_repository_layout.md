@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m30931 sphere-drag ladder ledger](migrations/m30931-sphere-drag-ladder-intake-2026-12-10.json)
+registers its failed Re=10 arm, unscored Re=50 arm and cited Re=100 history as
+one ladder with its original criterion, independent of the single-case runs.
+
 The [m31062 and m30997 evidence intake ledger](migrations/m31062-m30997-concurrent-intake-2026-12-09.json)
 archives the Re=10 sphere audit renderer, preserves its three figure URLs
 and records the existing MCMP failure and missing original run data.

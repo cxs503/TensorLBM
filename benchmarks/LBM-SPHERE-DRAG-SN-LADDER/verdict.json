@@ -1,0 +1,78 @@
+{
+  "mission_id": 30931,
+  "round": 2,
+  "verdict": "FAIL",
+  "headline": "FAIL — Re=10 arm Cd=5.026 vs Schiller-Naumann 4.151 (+21.1% > 8% tol); the round-2 wall-frame regression (703f378bc) is reverted (laboratory frame restored as the spec's primary drag caliber, regression test updated), but the 25% transverse blockage of the ladder-arm domain (pad=1.5, 4D box) remains the root cause and is NOT fixed by the force-caliber change",
+  "ref": {
+    "Re10": {"quantity": "Cd", "unit": "dimensionless", "value": 4.151065940489262, "source": "Schiller & Naumann (1933) Eq.(1): 24/Re*(1+0.15*Re^0.687) at Re=10; tabulated in Clift, Grace & Weber (1978) Ch.2"},
+    "Re50": {"quantity": "Cd", "unit": "dimensionless", "value": 1.5380955536986358, "source": "same closed form at Re=50"},
+    "Re100": {"quantity": "Cd", "unit": "dimensionless", "value": 1.0917310910948732, "source": "same closed form at Re=100; in-repo verified register benchmarks/verified/sphere_re100/result.json reference.cd_ref"},
+    "ref_audit": "all five spec reference values reproduced bit-for-bit from the closed form 24/Re*(1+0.15*Re^0.687) (and the S-N 0.681 / Clift-Gauvin cross-forms); no correction needed"
+  },
+  "got": {
+    "Re10": {
+      "cd": 5.025828918402345,
+      "scored": true,
+      "n_samples": 350,
+      "drift_pct": -0.10998130677871111,
+      "stable": true,
+      "enough_samples": true,
+      "steps_done": 3500,
+      "diverged": false,
+      "domain_lu": [160, 160, 160],
+      "blockage_area": 0.04908738521234052,
+      "blockage_transverse_linear": 0.25,
+      "tau": 1.1,
+      "re_eff": 9.999999999999998,
+      "source": "runs/ladder_re10.json (cluster job cj8796, 128 cores, D3Q19 MRT + BFL sparse ledger in the LABORATORY frame — the spec's primary — 3500 steps, 4D ladder box, 25% transverse blockage); the round-2 wall-frame regression (703f378bc) is reverted in this worktree, so the laboratory frame is again the primary observable"
+    },
+    "Re50": {
+      "cd": null,
+      "scored": false,
+      "status": "report-only — not rerun in R2: the cluster was saturated (diagnostic job cj9461 queued >2h); the previous round's estimate (6000 steps x 1.764 s/step = 2.94 h on the 4.1M-cell ladder domain) still exceeds the 2 h hard cap",
+      "source": "previous round (m30774) estimate; not rerun"
+    },
+    "Re100": {
+      "cd": 1.1219804015117896,
+      "scored": true,
+      "err_pct": 2.7707656824703957,
+      "within_8pct": true,
+      "source": "in-repo verified register benchmarks/verified/sphere_re100/result.json (D40, 280x280x320, 1.6% area blockage, 12000 steps, BFL laboratory frame) — this arm is within the 8% tolerance and is NOT the cause of the FAIL",
+      "note": "the Re=100 arm uses the verified 1.6%-blockage geometry (per spec 'scored arm'), which is why it passes; the Re=10/Re=50 ladder arms use the 25%-blockage 4D box, which is the root cause of the FAIL"
+    }
+  },
+  "rel_error": {
+    "Re10": 0.21073213253027226,
+    "Re50": null,
+    "Re100": 0.027707656824703957
+  },
+  "rel_error_pct": {
+    "Re10": "+21.07%",
+    "Re50": null,
+    "Re100": "+2.77%"
+  },
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd vs Schiller-Naumann (max relative error over the Re ladder)",
+    "Re10_within": false,
+    "Re50_within": null,
+    "Re100_within": true
+  },
+  "fail_stage": "accuracy — the Re=10 ladder arm (4D box, 25% transverse blockage) measures Cd=5.026 vs the free-stream Schiller-Naumann reference 4.151 (+21.1%), exceeding the 8% tolerance",
+  "failure_reason": "the 25% transverse blockage of the ladder-arm domain (pad=1.5, 4D box) confines the sphere's wake and systematically raises the drag above the free-stream correlation; the Schiller-Naumann reference is for an UNBOUNDED flow, so the 4D-box comparison is physically unfair.  This is a case-implementation (domain) issue, NOT a force-caliber or statistical-convergence issue (the Re=10 window is stable to -0.11% with 350 samples).",
+  "r2_fix_applied": {
+    "summary": "reverted the round-2 wall-frame regression (commit 703f378bc): the BFL force ledger primary is restored to force_frame='laboratory' (the spec's declared primary caliber), and the wall frame is kept as a cross-check (cd_wall)",
+    "evidence": "the wall-frame claim is falsified by runs/diag_frames_re10.json: on a D=20 Re=10 sphere the wall frame reads Cd~0.37 (-91% vs Schiller-Naumann) while the laboratory frame reads Cd~6.8 — the wall frame is the BFL interpolation-correction term (frac*(f_bc_stat - f_streamed_unk)), ~10x smaller than the true momentum exchange, and is NOT the drag observable",
+    "regression_test": "tests/test_lbm_sphere_drag_sn_ladder_wall_frame.py updated to assert the laboratory frame is the primary (fails on the pre-fix wall-frame config, passes post-fix); 2 tests pass",
+    "commit": "4051ad833"
+  },
+  "next_steps": [
+    "(1) reduce the ladder-arm blockage: rerun Re=10/Re=50 on the verified 1.6%-blockage geometry (or a compact low-blockage domain, e.g. 200x200x240) to isolate the blockage effect — the previous round's notes (m30774) already recommend this",
+    "(2) the low-blockage domain is ~9.6-25M cells, which exceeds the cluster 2 h cap at the current per-step cost (1.76 s/step @4.1M cells); either raise the job cap, use both cluster nodes (256 cores), or switch to the fused-MRT/cat-stream kernels (algebraically identical, ~1.4-2.5x faster) to make the arms feasible",
+    "(3) the Re=100 arm is already within tolerance (verified register, +2.77%); the FAIL is entirely on the Re=10/Re=50 ladder arms"
+  ],
+  "cluster_jobs": {
+    "cj9461": "diagnostic (Re=10, 500 steps, patched run.py) — submitted but still queued (>2h) due to cluster saturation; not used for the verdict"
+  },
+  "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-SPHERE-DRAG-SN-LADDER/run.py --arm 10 --out runs/ladder_re10.json   # (Re=50/100 via --arm 50 / --arm 100; all three via no --arm)"
+}
