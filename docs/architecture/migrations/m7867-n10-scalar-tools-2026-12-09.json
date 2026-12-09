@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "main_revision": "487f2dad8a3f6cba7365310b77c6ce610179f371",
+  "main_tree": "36eac7adb6ee7935519b42c4af162405002d4659",
+  "candidate_base_revision": "3fb636d2220276e988867aea82df350afe4fb059",
+  "canonical_source_tree": "896ffe6432de8b47218ca2728df2b195b8c5a508",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "main_tracked_script_paths": 344,
+  "tracked_script_paths_before": 332,
+  "tracked_script_paths_after": 330,
+  "original_delivery": "https://github.com/cxs503/TensorLBM/pull/1479",
+  "entries": [
+    {
+      "old_path": "scripts/n10_scalar_transport_face.py",
+      "new_path": "development/audit/m7867/n10_scalar_transport_face.py",
+      "original_git_blob": "cc9d0af85ba99769f0461018fac6dbebe43ba2a7",
+      "original_sha256": "9e2ee6a73ec81f5e38ee07794dcf2802bf1ad6e5652e4d5cb67a116e52ca7e5b",
+      "current_sha256": "9e2ee6a73ec81f5e38ee07794dcf2802bf1ad6e5652e4d5cb67a116e52ca7e5b",
+      "original_size_bytes": 14256,
+      "normalized_help_sha256": "d84b4da02c25f1dd67862f4bb6a499c96052ee08eaa9ea8eabb498e57066068c",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/487f2dad8a3f6cba7365310b77c6ce610179f371/scripts/n10_scalar_transport_face.py"
+    },
+    {
+      "old_path": "scripts/n10_write_docs.py",
+      "new_path": "development/audit/m7867/n10_write_docs.py",
+      "original_git_blob": "5012023fd89a4fa92f9b6fd6cbb998fad51c7fb3",
+      "original_sha256": "c50d41e6d4940d3ed12b273596ca1105e386f5ef9188bc81cd2f424e6d048aa4",
+      "current_sha256": "c50d41e6d4940d3ed12b273596ca1105e386f5ef9188bc81cd2f424e6d048aa4",
+      "original_size_bytes": 20650,
+      "normalized_help_sha256": "a00e584cd6a4ccd9da67996955d674b833115284849ea72dc0731c567065df9b",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/487f2dad8a3f6cba7365310b77c6ce610179f371/scripts/n10_write_docs.py"
+    }
+  ],
+  "published_report": {
+    "path": "docs/scalar-transport-verification-n10.md",
+    "git_blob": "2bdbf25a52d30deb7fef6a77269bcf81ea1684d8",
+    "sha256": "b44881bd00f7062ccc84eb372957748877ca12191b829b81d264f7167dad4ccf",
+    "byte_identical": true
+  },
+  "preserved_publication_tool": "development/audit/m7867/n10_publish_report.py",
+  "compatibility": {
+    "archive_index": "development/audit/m7867/README.md",
+    "runtime_dependencies": [
+      "Python",
+      "NumPy",
+      "Matplotlib",
+      "canonical tensorlbm.scalar_transport_verification and tensorlbm.taylor_aris"
+    ],
+    "verified": [
+      "Both files are byte-identical to the original Git objects and CLI help is equal from outside their checkouts.",
+      "The aggregator resolves evaluate_gates from the canonical source tree.",
+      "The writer exits 1 with the same FileNotFoundError and does not write its output when the original JSON is absent."
+    ],
+    "missing_writer_input_diagnostic": "FileNotFoundError: [Errno 2] No such file or directory: 'missing-original.json'",
+    "published_report_uses_historical_path_text": true
+  },
+  "unavailable_original_inputs": [
+    "artifacts/scalar_transport_n10/report.json",
+    "artifacts/scalar_transport_n10/items_merged.json",
+    "artifacts/scalar_transport_n10/tables.md",
+    "figures/scalar_transport_n10/"
+  ],
+  "scientific_acceptance": "not_evaluated"
+}

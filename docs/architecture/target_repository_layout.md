@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m7867 N10 scalar transport tools ledger](migrations/m7867-n10-scalar-tools-2026-12-09.json)
+archives the original aggregation and report renderers with the publication
+helper. The published report retains its original bytes and URL.
+
 The [m30899 Porter layered Stokes ledger](migrations/m30899-porter-root-repair-2026-12-09.json)
 archives eleven root-level development probes introduced by #3348, records the
 lint repair, and keeps the case contract and recorded verdict discoverable.
