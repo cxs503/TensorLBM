@@ -1,0 +1,98 @@
+{
+  "code": "LBM-SPHERE-DRAG-SN-LADDER",
+  "title": "3D sphere drag coefficient vs the Schiller-Naumann / Clift correlation ladder (Re = 10 / 50 / 100) with the reference spread declared",
+  "mission_id": 30774,
+  "round": 1,
+  "anchor": "BENCH-LBM-SPHERE-DRAG-SN-LADDER",
+  "physics": "Uniform free-stream flow past a sphere: the drag coefficient measured by the wall momentum-exchange ledger must agree with the standard sphere-drag correlation; the irreducible spread between the accepted correlation forms (exponent 0.687 vs 0.681 and the Clift-Gauvin tabulation) is declared up front and is itself a part of the acceptance budget.",
+  "params": {
+    "arms": [
+      {"D": 40, "Re": 10, "steps": 3500, "domain": "ladder (pad=1.5, 4D box, transverse blockage 25 %)"},
+      {"D": 40, "Re": 50, "steps": 6000, "domain": "ladder (pad=1.5, 4D box, transverse blockage 25 %)"},
+      {"D": 40, "Re": 100, "steps": 12000, "domain": "scored arm: verified sphere_re100 geometry (lateral 3D, upstream 3D, downstream 4D, blockage 1.6 %)"}
+    ],
+    "u_lb": 0.05,
+    "domain": "pad = 1.5 (domain 4D, transverse blockage 25 %) for the ladder arm; the scored arm uses the verified sphere_re100 geometry (lateral 3D, upstream 3D, downstream 4D, blockage 1.6 %)",
+    "lattice": "D3Q19",
+    "collision": "MRT (collide_mrt3d_low_memory) + Bouzidi interpolated (sub-cell smooth) bounce-back wall",
+    "nu_lb_rule": "nu_lb = u_lb * D / Re (tau = 0.5 + 3 nu_lb)",
+    "force_caliber": "BFL per-link momentum ledger in the laboratory frame (bfl_force_ledger_sparse) = primary; Ladd standard momentum exchange = cross-check (the staircase Ladd caliber is biased high by ~9 % and is diagnostic only)",
+    "predeclared_fallback": "if the cluster 2 h hard cap is hit (mission 30460 cj8260/cj8261 evidence), the arm is downgraded to report-only with the partial-step history as evidence and the case is recorded as honest-FAIL -- the reference values and the tolerance are never relaxed",
+    "statistical_convergence": "the drag is averaged over the last 100 samples (one sample every 10 steps); the arm is only scored if the window mean is stable to < 0.5 % and >= 200 samples are collected (mission 30460 stopped at 150/60 samples and was an honest-FAIL on non-convergence, not on accuracy)",
+    "reference_spread_declared": {
+      "note": "the correlation family spans ~3.8 % at Re = 100; the anchor tolerance 8 % is therefore ~2x the reference spread",
+      "band_Re100": [1.0685190542670633, 1.1092345787735252],
+      "clift_gauvin_Re100": 1.1092345787735252,
+      "schiller_naumann_0.681_Re100": 1.0685190542670633,
+      "schiller_naumann_0.687_Re100": 1.0917310910948732
+    }
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 4.151065940489262,
+      "source": "Schiller, L. & Naumann, A. (1933) Ueber die grundlegende Berechnung der durch Stroemungswiderstand charakterisierte Stroemung, Chem.-Ing.-Techn. 5(6), 318-326, Eq. (1); tabulated in Clift, R., Grace, J.R. & Weber, M.E. (1978) Bubbles, Drops and Particles, 2nd ed., Academic Press, Ch. 2 (sphere-drag chart)",
+      "locator": "closed form Cd = 24/Re (1 + 0.15 Re^0.687) evaluated at Re = 10; in-repo cross-check: benchmarks/LBM-SPHERE-DRAG/case.json ref[0] and benchmarks/verified/sphere_re100/REFERENCE_AUDIT.md",
+      "quantity": "Cd at Re = 10 (Schiller-Naumann, exponent 0.687)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.5380955536986358,
+      "source": "same Schiller & Naumann (1933) Eq. (1) / Clift, Grace & Weber (1978) Ch. 2 tabulation",
+      "locator": "closed form Cd = 24/Re (1 + 0.15 Re^0.687) evaluated at Re = 50",
+      "quantity": "Cd at Re = 50 (Schiller-Naumann, exponent 0.687)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.0917310910948732,
+      "source": "same Schiller & Naumann (1933) Eq. (1); in-repo verified register benchmarks/verified/sphere_re100/result.json reference.cd_ref",
+      "locator": "closed form Cd = 24/Re (1 + 0.15 Re^0.687) evaluated at Re = 100",
+      "quantity": "Cd at Re = 100 (Schiller-Naumann, exponent 0.687)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.0685190542670633,
+      "source": "read from the in-repo verified register benchmarks/verified/sphere_re100/result.json reference.cross_references.schiller_naumann_0681 (multi-source audit, REFERENCE_AUDIT.md)",
+      "locator": "benchmarks/verified/sphere_re100/result.json -> reference.cross_references.schiller_naumann_0681",
+      "quantity": "Cd at Re = 100 (Schiller-Naumann with exponent 0.681, alternative published form)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.1092345787735252,
+      "source": "read from the in-repo verified register benchmarks/verified/sphere_re100/result.json reference.cross_references.clift_gauvin (Clift, Grace & Weber (1978) Ch. 2 correlation fit, as audited in REFERENCE_AUDIT.md)",
+      "locator": "benchmarks/verified/sphere_re100/result.json -> reference.cross_references.clift_gauvin",
+      "quantity": "Cd at Re = 100 (Clift-Gauvin published tabulation)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd vs Schiller-Naumann (max relative error over the Re ladder)"
+  },
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-SPHERE-DRAG/run.py --Re 10,50,100 --D 40 --method mem --out runs/sphere_drag_sn_ladder.json && PYTHONPATH=src python benchmarks/LBM-SPHERE-DRAG-SN-RE100/run.py --D 40 --out runs/sphere_re100_D40.json",
+  "compute_estimate": "~5 h CPU for the three arms on 128-core loong64 (D = 40 -> 25 M cells; 12000 steps ~ 3e11 cell updates). Submit to cluster_queue (no node specified); the cluster hard cap is 2 h per job, so the Re = 100 arm must go alone. The Re = 10 arm alone is ~1.4 h.",
+  "ref_audit_m30774": {
+    "status": "VERIFIED — all five spec reference values reproduced bit-for-bit from the closed form (no correction needed)",
+    "method": "python3: Cd(Re)=24/Re*(1+0.15*Re**0.687) at Re=10/50/100; S-N(0.681) and Clift-Gauvin 24/Re*(1+0.1315*Re**0.72) at Re=100",
+    "reproduced": {
+      "Re10_SN0687": 4.1510659404892616,
+      "Re50_SN0687": 1.5380955536986358,
+      "Re100_SN0687": 1.0917310910948732,
+      "Re100_SN0681": 1.0685190542670633,
+      "Re100_CliftGauvin": 1.1092345787735252
+    },
+    "in_repo_cross_checks": [
+      "benchmarks/LBM-SPHERE-DRAG/case.json ref (4.151066/1.538096/1.091731, same closed form)",
+      "benchmarks/verified/sphere_re100/result.json reference (cd_ref=1.0917310910948732 + cross_references)",
+      "benchmarks/verified/sphere_re100/REFERENCE_AUDIT.md (multi-source audit, band [1.069, 1.109])"
+    ]
+  },
+  "param_audit_m30774": {
+    "status": "CONSISTENT — spec params self-consistent; no correction needed",
+    "checks": [
+      "nu_lb = u_lb*D/Re with u_lb=0.05, D=40: Re=10 -> nu_lb=0.2, tau=1.1; Re=50 -> nu_lb=0.04, tau=0.62; Re=100 -> nu_lb=0.02, tau=0.56 (matches the repo-verified W8-A tau=0.56 for Re=100)",
+      "ladder domain pad=1.5 -> 4D box = 160^3 cells for D=40, transverse blockage D/4D = 25 % (matches spec)",
+      "scored-arm domain lat3/up3/down4 -> 280x280x320 cells for D=40, blockage pi*R^2/(ny*nz) = 1.6 % (matches the verified register benchmarks/verified/sphere_re100/w8a/result.json t1_d40big_12k)",
+      "note: the spec suggested_command points at the older BGK/staircase runners (LBM-SPHERE-DRAG, LBM-SPHERE-DRAG-SN-RE100); this case's declared caliber is MRT + Bouzidi-interpolated BFL sparse ledger, so run.py here reuses the verified W8-A BFL sparse route (benchmarks/LBM-SPHERE-DRAG-SN-RE100/run.py main loop) rather than the suggested_command runners"
+    ]
+  }
+}
