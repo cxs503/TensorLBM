@@ -233,28 +233,31 @@ def test_dns_cross_check_agrees_with_series() -> None:
 
 
 def test_verdict_fails_when_cross_checks_break() -> None:
-    """The new gates must be able to fail, else they are decoration."""
-    anchor = {"max_rel_err": 0.0}
-    refconv = {"order_convergence_rel": 0.0, "workgrid_invariance_rel": 0.0,
-               "field_workgrid": {"field_workgrid_rel": 1e-9}}
-    primary = {"n": rc.SMOKE_GRID, "energy_ratio_series": 1.0,
-               "energy_ratio_rel_err_pct": 0.0, "enstrophy_ratio_series": 1.0,
-               "enstrophy_ratio_rel_err_pct": 0.0, "u_l2_ref": 1.0,
-               "velocity_l2_rel_err_pct": 0.0, "vorticity_l2_rel_err_pct": 0.0,
-               "series_truncation_rel": 0.0, "rho_deviation": 0.0, "history": []}
-    good = {"series_vs_dns_rel": 1e-9}
-    ok = rc.build_verdict(grid=rc.SMOKE_GRID, anchor=anchor, refconv=refconv,
-                          primary=primary, grid_leg=None, dns=good)
-    assert ok["verdict"]["pass"]
-    bad_dns = dict(good, series_vs_dns_rel=1.0)
-    v1 = rc.build_verdict(grid=rc.SMOKE_GRID, anchor=anchor, refconv=refconv,
-                          primary=primary, grid_leg=None, dns=bad_dns)
-    assert v1["verdict"]["failed"] == ["Q10_series_vs_dns_rel"]
-    bad_fw = {"order_convergence_rel": 0.0, "workgrid_invariance_rel": 0.0,
-              "field_workgrid": {"field_workgrid_rel": 6e-2}}
-    v2 = rc.build_verdict(grid=rc.SMOKE_GRID, anchor=anchor, refconv=bad_fw,
-                          primary=primary, grid_leg=None, dns=good)
-    assert v2["verdict"]["failed"] == ["Q11_series_field_workgrid_rel"]
+    """Replay the verdict from committed measurements, then exercise each failed gate."""
+    summary = json.loads((ART / "summary.json").read_text())
+    legs = summary["legs"]
+    primary = dict(legs["primary"], history=legs["primary_history"])
+    verdict_inputs = {
+        "grid": summary["protocol"]["grid_primary"],
+        "anchor": legs["anchor"],
+        "primary": primary,
+        # Reuse the genuine grid result so verdict-only checks do not rerun the solver.
+        "grid_leg": legs["grid"],
+    }
+    refconv, dns = legs["reference_convergence"], legs["dns"]
+    baseline = rc.build_verdict(**verdict_inputs, refconv=refconv, dns=dns)
+    assert baseline["quantities"] == summary["quantities"]
+    assert baseline["verdict"] == summary["verdict"]
+    assert baseline["verdict"]["pass"]
+
+    bad_dns = dict(dns, series_vs_dns_rel=1.0)
+    dns_result = rc.build_verdict(**verdict_inputs, refconv=refconv, dns=bad_dns)
+    assert dns_result["verdict"]["failed"] == ["Q10_series_vs_dns_rel"]
+
+    bad_field = dict(refconv["field_workgrid"], field_workgrid_rel=6e-2)
+    bad_refconv = dict(refconv, field_workgrid=bad_field)
+    field_result = rc.build_verdict(**verdict_inputs, refconv=bad_refconv, dns=dns)
+    assert field_result["verdict"]["failed"] == ["Q11_series_field_workgrid_rel"]
 
 
 def test_committed_artifact_carries_cross_check_evidence() -> None:
