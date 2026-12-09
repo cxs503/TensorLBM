@@ -8,7 +8,7 @@ Produces:
 4. Paper-quality report with figures
 
 Usage:
-    PYTHONPATH=src python scripts/run_wave_probe_inversion_study.py
+    PYTHONPATH=src python development/verification/p35-n3-wave-probe-inversion/run_wave_probe_inversion_study.py
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 
 # Ensure src is on path
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
 import matplotlib

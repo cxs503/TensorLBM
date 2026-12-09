@@ -14,7 +14,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "p248_n02"
 
 
@@ -40,7 +40,7 @@ def build(j: dict) -> str:
     A("# P248-N02 体素化 LBM 浸没表面亚体素测度：湿面积/排水体积的二阶收敛\n")
     A("**仓**: TensorLBM · **节点**: P248-N02 · **模块**: "
       "`src/tensorlbm/subvoxel_measure.py` · **战役脚本**: "
-      "`scripts/subvoxel_measure_campaign.py`\n")
+      "`development/verification/p248-n02-subvoxel-measure/subvoxel_measure_campaign.py`\n")
     A(f"**运行时间**: {j['elapsed_s']:.1f} s（单机 CPU，numpy float64，"
       f"quick={j['quick']}）\n")
 
@@ -256,7 +256,7 @@ def build(j: dict) -> str:
       "`staircase_surface_area`）\n")
     A("- 测试：`tests/test_subvoxel_measure.py`（12 项，含核函数 vs 独立 "
       "Gauss–Legendre 精确积分对照、二阶收敛、各向异性不变性、负控、确定性）\n")
-    A("- 战役脚本：`scripts/subvoxel_measure_campaign.py`（本报告全部数字来源）\n")
+    A("- 战役脚本：`development/verification/p248-n02-subvoxel-measure/subvoxel_measure_campaign.py`（本报告全部数字来源）\n")
     A(f"- 数据：`{ART / 'p248n02_campaign.json'}`\n")
     for f_ in j.get("figures", []):
         A(f"- 图：`{f_['path']}` — {f_['caption']}\n")

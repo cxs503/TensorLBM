@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "main_revision": "377a2017c48d46d209048e49ac8eb432cbb2644c",
+  "main_tree": "e18cd62719af133ba0bbfb0e3f73dd8803a16afb",
+  "canonical_source_tree": "896ffe6432de8b47218ca2728df2b195b8c5a508",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_script_paths_before": 347,
+  "tracked_script_paths_after": 346,
+  "entries": [
+    {
+      "old_path": "scripts/run_wave_probe_inversion_study.py",
+      "new_path": "development/verification/p35-n3-wave-probe-inversion/run_wave_probe_inversion_study.py",
+      "file_mode": "100644",
+      "original_git_blob": "e2b71a9c35376e77ab0920e4d628451af89f57df",
+      "original_size_bytes": 13154,
+      "original_sha256": "c10f0bc96e7efb2d00096828aa73cb71e236a804621ff347351c99d98ec71ff7",
+      "current_sha256": "80fd6f2519d9a724beb2bc4125bb8fb887dc67f7942845f7d6721b2b9d772aa3",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/377a2017c48d46d209048e49ac8eb432cbb2644c/scripts/run_wave_probe_inversion_study.py"
+    },
+    {
+      "old_path": "docs/wave_probe_inversion_identifiability_study.md",
+      "new_path": "docs/wave_probe_inversion_identifiability_study.md",
+      "file_mode": "100644",
+      "original_git_blob": "30865482b6874c5bbbfd7496ed896bd7c5dbcb54",
+      "original_size_bytes": 14357,
+      "original_sha256": "f4cdd0dda1f0bad1432a77424f97612a44eb17ccc39ee38401908ef11000fc93",
+      "current_sha256": "aee38ee8113907b4601bc35391c881046ccea55e808a7bbaee58c208e2e93e88",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/377a2017c48d46d209048e49ac8eb432cbb2644c/docs/wave_probe_inversion_identifiability_study.md"
+    }
+  ],
+  "compatibility": {
+    "old_command": "PYTHONPATH=src python scripts/run_wave_probe_inversion_study.py",
+    "new_command": "PYTHONPATH=src python development/verification/p35-n3-wave-probe-inversion/run_wave_probe_inversion_study.py",
+    "published_report": "docs/wave_probe_inversion_identifiability_study.md",
+    "output_directory": "artifacts/wave_probe_inversion",
+    "runtime_dependencies": [
+      "Python",
+      "NumPy",
+      "Matplotlib",
+      "canonical tensorlbm.wave_probe_inversion"
+    ],
+    "related_separate_entry_points": [
+      "development/experiments/archived/wave_probe_inversion/run_lbm_holdout_cluster.py",
+      "development/experiments/archived/wave_probe_inversion/study_complete.py",
+      "development/experiments/archived/wave_probe_inversion/study_wave_probe_inversion.py"
+    ],
+    "verified": [
+      "Original and relocated drivers import from outside their checkouts.",
+      "Six imported solver symbols resolve under each checkout's canonical source tree.",
+      "The output directory contract is unchanged.",
+      "Reversing the repository-depth and command-path edits reproduces the original driver bytes."
+    ],
+    "frozen_experiment_archive": "The earlier development/experiments/archived/ tree remains byte-identical."
+  },
+  "missing_original_outputs": [
+    "artifacts/wave_probe_inversion/results.json",
+    "artifacts/wave_probe_inversion/synthetic_waveforms.png",
+    "artifacts/wave_probe_inversion/error_map_R_error.png",
+    "artifacts/wave_probe_inversion/error_map_kr_error.png",
+    "artifacts/wave_probe_inversion/error_map_alpha_error.png",
+    "artifacts/wave_probe_inversion/error_map_c_error.png",
+    "artifacts/wave_probe_inversion/protocol_envelope.png"
+  ],
+  "historical_replay": "Original result and figure files are absent from the main Git tree.",
+  "scientific_acceptance": "not_evaluated"
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "main_revision": "377a2017c48d46d209048e49ac8eb432cbb2644c",
+  "main_tree": "e18cd62719af133ba0bbfb0e3f73dd8803a16afb",
+  "candidate_base_revision": "a35c94b67bf6733824290e226a28b74220dfea03",
+  "canonical_source_tree": "896ffe6432de8b47218ca2728df2b195b8c5a508",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "main_tracked_script_paths": 347,
+  "tracked_script_paths_before": 346,
+  "tracked_script_paths_after": 344,
+  "entries": [
+    {
+      "old_path": "scripts/subvoxel_measure_campaign.py",
+      "new_path": "development/verification/p248-n02-subvoxel-measure/subvoxel_measure_campaign.py",
+      "git_mode": "100644",
+      "original_git_blob": "b12777fd4971bbd077bbe0fe1a80786ea1e05a2e",
+      "original_size_bytes": 30567,
+      "original_sha256": "8067492cec4a7db422180885d1a84838cc75648d9e36d005b474494b1c3afbd2",
+      "current_sha256": "7ebf810fd0d029a0c62b15a16aa7d809e96a911500caf206f916d46c390d58da",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/377a2017c48d46d209048e49ac8eb432cbb2644c/scripts/subvoxel_measure_campaign.py"
+    },
+    {
+      "old_path": "scripts/p248_n02_report.py",
+      "new_path": "development/verification/p248-n02-subvoxel-measure/p248_n02_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "9aa495def14245a5ddb48350894b3bcf573cee12",
+      "original_size_bytes": 20100,
+      "original_sha256": "f5311166b6ad01294ce5bb8e64ba05b6918719871b3ce2f8418eef6db0c94965",
+      "current_sha256": "94fe633a9a359db8857a382dc749055e572a4b547166f127304aa66763c7fcfe",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/377a2017c48d46d209048e49ac8eb432cbb2644c/scripts/p248_n02_report.py"
+    },
+    {
+      "old_path": "docs/P248_N02_SUBVOXEL_MEASURE.md",
+      "new_path": "docs/P248_N02_SUBVOXEL_MEASURE.md",
+      "git_mode": "100644",
+      "original_git_blob": "3f1d7871a75d78407165090d0bff9f8d23961e6c",
+      "original_size_bytes": 14119,
+      "original_sha256": "313af7729dc9712a3af6d836f3b33808b17605efa23876581a477bbc4269d249",
+      "current_sha256": "c9d0b4e845341c463dc333e60337ddb5492bb7f9befcf952122106a0872ac8f7",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/377a2017c48d46d209048e49ac8eb432cbb2644c/docs/P248_N02_SUBVOXEL_MEASURE.md"
+    }
+  ],
+  "original_delivery": "https://github.com/cxs503/TensorLBM/commit/02aa0717cc72ce7d8f7651804ea82ceb2cd1d56b",
+  "compatibility": {
+    "old_campaign_command": "python scripts/subvoxel_measure_campaign.py [--quick] [--out DIR]",
+    "new_campaign_command": "python development/verification/p248-n02-subvoxel-measure/subvoxel_measure_campaign.py [--quick] [--out DIR]",
+    "renderer_command_without_publication": "python development/verification/p248-n02-subvoxel-measure/p248_n02_report.py --no-post",
+    "published_report_path": "docs/P248_N02_SUBVOXEL_MEASURE.md",
+    "output_directory": "artifacts/p248_n02",
+    "runtime_dependencies": [
+      "Python",
+      "NumPy",
+      "Matplotlib for campaign figures",
+      "tensorlbm.subvoxel_measure"
+    ],
+    "source_binding": "The public band_measure_nodal import resolves to canonical src/tensorlbm/_subvoxel_cutcell.py.",
+    "backward_reference": "Pinned Git URLs preserve original scripts. Their live callers and generated report text point to the new directory.",
+    "verification": "Both tools import outside the original and current checkouts. Campaign CLI help matches after normalizing checkout roots. Reversing only path changes yields the original script and report bytes."
+  },
+  "missing_original_outputs": [
+    "artifacts/p248_n02/p248n02_campaign.json",
+    "artifacts/p248_n02/p248n02_convergence.png",
+    "artifacts/p248_n02/p248n02_band_slice.png",
+    "artifacts/p248_n02/p248n02_anisotropy_hulls.png"
+  ],
+  "historical_replay": "The original artifact directory is absent from the tracked main tree and the original mission tree. Original solver campaign and report publication were not executed.",
+  "scientific_acceptance": "not_evaluated"
+}
