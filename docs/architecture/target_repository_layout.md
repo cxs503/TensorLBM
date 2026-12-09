@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [mission 6319 zig-zag toolchain ledger](migrations/m6319-zigzag-toolchain-2026-12-09.json)
+archives both historical report tools, records a byte-identical payload
+comparison and keeps the published report available.
+
 The [m30991 IBM cylinder ledger](migrations/m30991-ibm-cylinder-placement-2026-12-09.json)
 archives the campaign code and tests, keeps the published report byte-identical,
 and records the unpopulated tables and missing results.

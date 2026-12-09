@@ -73,3 +73,4 @@ PYTHONPATH=src python -m pytest tests/test_maneuvering_zigzag.py -q   # 13 tests
 Figures: `figures/fig1_zigzag_histories.png` (heading/rudder histories, analytical
 vs RK4), `fig2_overshoot_convergence.png` (error vs dt, both schemes),
 `fig3_imo_gate.png` (overshoot vs yaw damping with the IMO limits).
+The [mission 6319 report tooling](../../../development/audit/m6319-zigzag/README.md) is available with its input and compatibility record.

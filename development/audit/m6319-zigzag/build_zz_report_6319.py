@@ -4,7 +4,7 @@ import base64, io, json, pathlib
 
 from PIL import Image
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[3]
 BENCH = ROOT / "benchmarks/verified/maneuvering_zigzag"
 res = json.loads((BENCH / "result.json").read_text())
 

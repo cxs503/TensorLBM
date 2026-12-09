@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "main_revision": "a84134b692b79c07bece1caa317428d471e3b2c5",
+  "main_tree": "0cc46f6e587d6c4aca1b6e0810c64c9a339612f9",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 330,
+  "tracked_scripts_after": 328,
+  "canonical_source_tree": "896ffe6432de8b47218ca2728df2b195b8c5a508",
+  "entries": [
+    {
+      "old_path": "scripts/build_zz_report_6319.py",
+      "new_path": "development/audit/m6319-zigzag/build_zz_report_6319.py",
+      "original_git_blob": "9d0a513ca77b47485546ab8d25985a7a782ce3dd",
+      "original_sha256": "fadb3a3fad13520efc316a6b29f8ca96f50dbfd605310b158c4259b85225a685",
+      "current_sha256": "723ec8d4aac208ffcd5b1333187a17ebcdcd60443995df0e158fd29a9b6e8511",
+      "original_size_bytes": 10007,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/a84134b692b79c07bece1caa317428d471e3b2c5/scripts/build_zz_report_6319.py",
+      "byte_identical": false
+    },
+    {
+      "old_path": "scripts/post_report_6319.py",
+      "new_path": "development/audit/m6319-zigzag/post_report_6319.py",
+      "original_git_blob": "f3a774870d5b07caa5f0658358c7867899cc11c8",
+      "original_sha256": "2d7aa06ed37126dc7a8da7ceaa296cde5532734ae1954e47c68dc20105d7f3bc",
+      "current_sha256": "2d7aa06ed37126dc7a8da7ceaa296cde5532734ae1954e47c68dc20105d7f3bc",
+      "original_size_bytes": 1273,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/a84134b692b79c07bece1caa317428d471e3b2c5/scripts/post_report_6319.py",
+      "byte_identical": true
+    }
+  ],
+  "claim_scope": "Historical report tooling; the registered benchmark and its measured result are preserved.",
+  "published_report": {
+    "path": "docs/maneuvering_zigzag_20261107.md",
+    "sha256": "412e60ec3e1423b44aca4c773a280371e123d07aa813c86a6f690a60e18bc8da",
+    "byte_identical": true
+  },
+  "dependencies": {
+    "builder": [
+      "Pillow",
+      "benchmarks/verified/maneuvering_zigzag/result.json",
+      "benchmarks/verified/maneuvering_zigzag/figures/*.png"
+    ],
+    "publisher": [
+      "TensorPlatform API and authorized credentials",
+      "/tmp/report.json"
+    ]
+  },
+  "compatibility": "No tracked caller used either old script path. The repository-relative location of the case was adjusted in the builder. The original tool URLs are commit-pinned above and its /tmp/report.json output is preserved.",
+  "builder_replay": {
+    "existing_result_sha256": "a1fd9bbb7525d4273740aabef3cf1cc8209a70482f11df3a17332a9b904c88f7",
+    "renderer": "benchmarks/verified/maneuvering_zigzag/run.py:make_figures",
+    "figures_regenerated_for_path_check": {
+      "fig1_zigzag_histories.png": "bcf7e28860c38303394f0a28fc57cd587f15d75f1b950f4fa1da59773053b79d",
+      "fig2_overshoot_convergence.png": "0d10667dcf428be512fcfb6bab80a6b462acbee6433888ec1f082bf26c582f1c",
+      "fig3_imo_gate.png": "4de7dc10aca66aae51083108cf54cb2186023847e1038172acb7e89784ef7633"
+    },
+    "payload_bytes": 110430,
+    "payload_sha256": "2b0b7b6296a2303ac82e2fde9fd41fdae19de72ffeb60771cfa8d0a0b7bbfe39",
+    "original_and_archived_payloads_match": true
+  },
+  "publisher_replay": "Syntax checked. No remote request and no credentials used.",
+  "historical_evidence_gap": "Original PNGs are absent from the tracked tree. The compatibility build used freshly rendered PNGs and did not replace historical evidence.",
+  "scientific_acceptance": "Not evaluated in this directory batch."
+}
