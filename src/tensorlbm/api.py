@@ -8,15 +8,8 @@ For experimental features and rapid-evolution interfaces, use
 from __future__ import annotations
 
 from ._version import __version__
-from .instruction_dsl import (
-    DSLSemanticError,
-    DSLSyntaxError,
-    Program as InstructionProgram,
-    Scheme as InstructionScheme,
-    build_scheme as build_instruction_scheme,
-    parse as parse_instruction_program,
-    run as run_instruction_program,
-)
+from .audit.intl_bench import run_audit as intl_bench_audit
+from .audit.intl_bench import scorecard as intl_bench_scorecard
 from .autograd_calib import (
     BoxCase,
     CalibResult,
@@ -57,11 +50,30 @@ from .example_harness import (
     record_digest,
     run_case,
 )
+from .instruction_dsl import (
+    DSLSemanticError,
+    DSLSyntaxError,
+)
+from .instruction_dsl import (
+    Program as InstructionProgram,
+)
+from .instruction_dsl import (
+    Scheme as InstructionScheme,
+)
+from .instruction_dsl import (
+    build_scheme as build_instruction_scheme,
+)
+from .instruction_dsl import (
+    parse as parse_instruction_program,
+)
+from .instruction_dsl import (
+    run as run_instruction_program,
+)
 from .models.ci_unit import build_unit as model_unit_build
 from .models.ci_unit import discover_units as list_model_units
 from .models.ci_unit import run_all as run_model_unit_ci
 from .models.ci_unit import write_artifacts as write_model_unit_artifacts
-from .soft_geometry import SoftGeometry
+from .soft_geometry import FunctionalGeometry, SampledGeometry, SoftGeometry
 from .solver import collide_bgk, collide_mrt, collide_rlbm, collide_trt, correct_mass, stream
 from .solver3d import (
     collide_bgk3d,
@@ -80,8 +92,6 @@ from .utils import (
     resolve_device,
     write_legacy_snapshot_alias,
 )
-from .audit.intl_bench import run_audit as intl_bench_audit
-from .audit.intl_bench import scorecard as intl_bench_scorecard
 from .zoo import KNOWN_TASKS, ModelInfo, ModelZoo, ZooValidation, resolve_zoo_root
 from .zoo import info as zoo_info
 from .zoo import list_models as zoo_list_models
@@ -123,6 +133,8 @@ __all__ = [
     "differentiable_step",
     "obstacle_force",
     "rollout",
+    "FunctionalGeometry",
+    "SampledGeometry",
     "SoftGeometry",
     # closure calibration (solver-in-the-loop)
     "BoxCase",

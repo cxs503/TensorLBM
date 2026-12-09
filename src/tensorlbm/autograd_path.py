@@ -706,6 +706,56 @@ def _apply_outlet(
     return torch.cat([f_str[..., :-1], plane_new], dim=-1)
 
 
+def apply_boundaries(
+    f_str: torch.Tensor,
+    *,
+    inlet: InletSpec | None = None,
+    outlet: OutletSpec | None = None,
+    walls: WallSpec | None = None,
+    outlet_prev: torch.Tensor | None = None,
+) -> torch.Tensor:
+    """The boundary phase of :func:`differentiable_step` on its own: walls -> inlet -> outlet.
+
+    For callers that stream by other means
+    (:mod:`tensorlbm.triton_autograd_path` streams with a Triton kernel) and
+    want the eager closures with their exact autograd adjoints: the same
+    three functions in the same order as the eager step, so every closure
+    type (free-slip / freestream walls, per-face overrides, equilibrium /
+    Zou-He inlet, copy / convective outlet) is supported and gradients reach
+    the spec tensors and the streamed state.
+
+    Args:
+        f_str: Post-stream state ``(19, nz, ny, nx)``.
+        inlet, outlet, walls: As in :func:`differentiable_step`.
+        outlet_prev: The previous post-boundary outlet face ``(19, nz, ny,
+            1)``, the time history of the convective outlet.  The eager step
+            seeds the first step from its own input state, which it has at
+            hand; here it must be given.
+
+    With no spec the state is returned unchanged (same object).
+    """
+    if walls is not None:
+        f_str = _apply_walls(f_str, walls)
+    if inlet is not None:
+        f_str = _apply_inlet(f_str, inlet)
+    if outlet is not None:
+        if outlet.method == "convective" and outlet_prev is None:
+            raise ValueError(
+                "a convective outlet recurses on the previous outlet face: pass "
+                "outlet_prev (the post-boundary face of the previous step, or the "
+                "outlet plane of the initial state on the first step)"
+            )
+        if outlet_prev is None:
+            outlet_prev = f_str[..., -1:]
+        if outlet_prev.shape != f_str[..., -1:].shape:
+            raise ValueError(
+                "outlet_prev must be the previous outlet face of shape "
+                f"{tuple(f_str[..., -1:].shape)}, got {tuple(outlet_prev.shape)}"
+            )
+        f_str = _apply_outlet(f_str, outlet, inlet, outlet_prev)
+    return f_str
+
+
 def differentiable_step(
     f: torch.Tensor,
     tau: float | torch.Tensor = 0.9,
