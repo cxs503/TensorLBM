@@ -72,14 +72,14 @@ def build_config(
     nu_phys = 1.0e-6  # m^2/s
     l_phys = 1.0  # m (sphere diameter = reference length)
     u_phys = re * nu_phys / l_phys
-    
+
     if u_lb is None:
         u_lb = 0.05  # engine default
     if nu_lb is None:
         nu_lb = u_lb * d_cells / re
-    
+
     tau = 0.5 + 3.0 * nu_lb
-    
+
     return GeneralSimConfig(
         name=f"lbm_sphere_drag_re{re:g}_d{d_cells}",
         geometry=GeometryConfig(

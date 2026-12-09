@@ -1,6 +1,6 @@
 # TensorLBM 多相流前沿验证面：VIV 锁定共振 · 空化动力学 · 非牛顿流变
 
-> TensorLBM · 战役 p40w2-n02 · 全部数字由 `artifacts/p40w2_n02/*.json` 程序化注入（零手抄）。模块 `src/tensorlbm/multiphase_frontier/`，驱动 `scripts/run_p40w2_n02_frontier.py`，测试 `tests/test_multiphase_frontier.py`（31 项全绿，22 s）。
+> TensorLBM · 战役 p40w2-n02 · 全部数字由 `artifacts/p40w2_n02/*.json` 程序化注入（零手抄）。模块 `src/tensorlbm/multiphase_frontier/`，驱动 `development/verification/p40w2_n02_multiphase_frontier/run_p40w2_n02_frontier.py`，测试 `tests/test_multiphase_frontier.py`（31 项全绿，22 s）。
 
 ## ① 案例介绍（物理背景 / 几何 / 参数表）
 

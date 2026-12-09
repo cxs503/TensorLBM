@@ -1,0 +1,37 @@
+{
+  "scope": "Historical P338W3-N05 flexural–gravity wave dispersion report and offline renderer. Phase and group velocity on an elastic ice cover; original machine data are missing.",
+  "criteria": {
+    "historical_recorded_all_pass": true,
+    "historical_group_velocity_direct_difference_max_percent": 16.267,
+    "historical_group_velocity_matched_discretization_error_percent": 0.952,
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/p338w3_n05_wave_ice_dispersion/p338w3_n05_report.py",
+    "src/tensorlbm/wave_ice_dispersion/campaign.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/P338W3_N05_WAVE_ICE_DISPERSION.md",
+    "docs/KNOWLEDGE_FLEXURAL_WAVE_NUMERICS.md"
+  ],
+  "reference_files": [
+    "src/tensorlbm/wave_ice_dispersion/analytic.py"
+  ],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/p338w3-n05-wave-ice-report-tool-2026-12-09.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The original JSON and four PNGs cited by the published report are absent from tracked paths.",
+    "missing_original_results": [
+      "artifacts/p338w3_n05_wave_ice_dispersion/report.json"
+    ],
+    "missing_original_figures": [
+      "artifacts/p338w3_n05_wave_ice_dispersion/fig1_dispersion_cp_cg.png",
+      "artifacts/p338w3_n05_wave_ice_dispersion/fig2_error_matrix.png",
+      "artifacts/p338w3_n05_wave_ice_dispersion/fig3_negative_controls.png",
+      "artifacts/p338w3_n05_wave_ice_dispersion/fig4_grid_convergence.png"
+    ]
+  }
+}

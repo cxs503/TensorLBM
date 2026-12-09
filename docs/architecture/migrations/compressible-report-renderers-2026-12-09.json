@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "main_revision": "e0c1eb27080fc56a101e9400bd2aff9127aa12ff",
+  "main_tree": "f04fdf021bdfc403450ae333fdc6c80d04843f99",
+  "candidate_base_revision": "6a7fb444970d5a9d4d747878c1caf2ab9091ae81",
+  "canonical_source_tree": "566b20e8baf10ee96673fecc4f0a84f33c123499",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_tracked_script_paths": 360,
+  "tracked_script_paths_before": 354,
+  "tracked_script_paths_after": 352,
+  "entries": [
+    {
+      "old_path": "scripts/gen_p153w2_n04_figures.py",
+      "new_path": "development/verification/p153w2_n04_compressible_flow/gen_p153w2_n04_figures.py",
+      "original_git_blob": "00aa7c535d2652fbde1480ad4e5944b51cb6b115",
+      "original_sha256": "ea82dfaa24634f8930766a360bbd5563314f7d4a3bb41607023d889fbbfcd9d8",
+      "original_size_bytes": 7176,
+      "current_sha256": "98335c7a4c8d54698b6e13551f4f9c125390f5afdace90b3d349a8a07e97bf76",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/e0c1eb27080fc56a101e9400bd2aff9127aa12ff/scripts/gen_p153w2_n04_figures.py"
+    },
+    {
+      "old_path": "docs/p153w2_n04_report.md",
+      "new_path": "docs/p153w2_n04_report.md",
+      "original_git_blob": "f3e2678ca3bd31adf3b57181e9876ba8f2d8ce57",
+      "original_sha256": "5023eb9ea999c89d0a17d3287281ff9f79615381d966fc54ecffc957a61e8baa",
+      "original_size_bytes": 4969,
+      "current_sha256": "2f4fd80a289e22b476445f29517a36ed0a8afda813359f4cb8adad7da6f4cbd2",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/e0c1eb27080fc56a101e9400bd2aff9127aa12ff/docs/p153w2_n04_report.md"
+    },
+    {
+      "old_path": "scripts/generate_m7708_figures.py",
+      "new_path": "development/verification/m7708_compressible_flow/generate_m7708_figures.py",
+      "original_git_blob": "ab61854e01b6403b44c569cec8df95b6889dd640",
+      "original_sha256": "08d9bf204624be6705342b849baa2b3be817a577328ac9074a2d3d3e7e0d3391",
+      "original_size_bytes": 9601,
+      "current_sha256": "7809039860beade5254aa89384a9cc91ac02c31c2ec5a5788d2f8324b50b1dd6",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/e0c1eb27080fc56a101e9400bd2aff9127aa12ff/scripts/generate_m7708_figures.py"
+    },
+    {
+      "old_path": "docs/m7708_verification_report.md",
+      "new_path": "docs/m7708_verification_report.md",
+      "original_git_blob": "1e23801584441d00ad52d096b169caf757e398fb",
+      "original_sha256": "08d32c1521267fd1390a7dd719c80315d18b91f327dc0d7afea171bee8cd13db",
+      "original_size_bytes": 7685,
+      "current_sha256": "ba8377b2e5a62d055b3fdf46a4f49106dc546986692f00d78bfc9ab4d0531727",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/e0c1eb27080fc56a101e9400bd2aff9127aa12ff/docs/m7708_verification_report.md"
+    }
+  ],
+  "campaigns": [
+    {
+      "registered_case_id": "xval:p153w2_n04_compressible_flow",
+      "original_delivery": "https://github.com/cxs503/TensorLBM/commit/d6b22d652a1c218f16b722d0e489c1482c199d2d",
+      "published_report": "docs/p153w2_n04_report.md",
+      "renderer": "development/verification/p153w2_n04_compressible_flow/gen_p153w2_n04_figures.py",
+      "compatibility": {
+        "invocation": "python development/verification/p153w2_n04_compressible_flow/gen_p153w2_n04_figures.py",
+        "legacy_path": "Original script remains accessible at its immutable GitHub revision above.",
+        "default_output": "artifacts/p153w2_n04/",
+        "dependencies": [
+          "Python",
+          "numpy 2.3.5",
+          "matplotlib 3.10.8",
+          "torch 2.15.0+cpu",
+          "tensorlbm.compressible"
+        ],
+        "probe_working_directory": "/tmp",
+        "analytic_renderer_probe": {
+          "function": "fig4_isentropic",
+          "png_bytes_before_and_after": 79848,
+          "sha256_before_and_after": "454bc2097ac06138e526c6878706b0a90c1d3be7c555c455b47357392c1c8694"
+        },
+        "report_check": "Byte-identical after reversing the renderer path update and evidence-gap link."
+      },
+      "historical_evidence": {
+        "historical_c7_target_max_percent": 3,
+        "historical_c7_reported": "<6%, recorded as relaxed; result does not demonstrate the original 3% gate.",
+        "historical_c2_scope": "The report describes a Godunov shock check, with no separate transonic LBM result bundle.",
+        "current_scientific_acceptance": "not_evaluated",
+        "missing_original_data_or_figure_bundle": "artifacts/p153w2_n04/report.json",
+        "missing_original_figure_paths": [
+          "artifacts/p153w2_n04/fig1_normal_shock.png",
+          "artifacts/p153w2_n04/fig2_naca0012_cp.png",
+          "artifacts/p153w2_n04/fig3_n_wave.png",
+          "artifacts/p153w2_n04/fig4_isentropic.png",
+          "artifacts/p153w2_n04/fig5_shock_strength.png"
+        ],
+        "missing_published_figure_link_targets": [
+          "docs/artifacts/p153w2_n04/fig1_normal_shock.png",
+          "docs/artifacts/p153w2_n04/fig2_naca0012_cp.png",
+          "docs/artifacts/p153w2_n04/fig3_n_wave.png",
+          "docs/artifacts/p153w2_n04/fig4_isentropic.png",
+          "docs/artifacts/p153w2_n04/fig5_shock_strength.png"
+        ],
+        "searched": "Actual main tree, main commit history at the expected output paths, and original delivery changed files."
+      }
+    },
+    {
+      "registered_case_id": "xval:m7708_compressible_flow",
+      "original_delivery": "https://github.com/cxs503/TensorLBM/pull/1581",
+      "published_report": "docs/m7708_verification_report.md",
+      "renderer": "development/verification/m7708_compressible_flow/generate_m7708_figures.py",
+      "compatibility": {
+        "invocation": "python development/verification/m7708_compressible_flow/generate_m7708_figures.py",
+        "legacy_path": "Original script remains accessible at its immutable GitHub revision above.",
+        "default_output": "artifacts/m7708/",
+        "dependencies": [
+          "Python",
+          "numpy 2.3.5",
+          "matplotlib 3.10.8",
+          "torch 2.15.0+cpu",
+          "tensorlbm.compressible"
+        ],
+        "probe_working_directory": "/tmp",
+        "analytic_renderer_probe": {
+          "function": "plot_naca0012_geometry",
+          "png_bytes_before_and_after": 59703,
+          "sha256_before_and_after": "3d252c14ff33f36ea6429e0f772ab5a91be58edde3fbf76996e4e9e6deb3d17e"
+        },
+        "report_check": "Byte-identical after reversing the renderer path update and evidence-gap link."
+      },
+      "historical_evidence": {
+        "historical_partial_criteria": [
+          "drag divergence",
+          "shock position",
+          "grid convergence"
+        ],
+        "historical_test_record": {
+          "passed": 26,
+          "total": 38
+        },
+        "current_scientific_acceptance": "not_evaluated",
+        "missing_original_data_or_figure_bundle": "artifacts/m7708/figures.json",
+        "missing_original_figure_paths": [
+          "artifacts/m7708/naca0012_geometry.png",
+          "artifacts/m7708/lift_curve_slope.png",
+          "artifacts/m7708/oblique_shock_theta_beta_M.png",
+          "artifacts/m7708/ackeret_sonic_boom.png",
+          "artifacts/m7708/verification_summary.png"
+        ],
+        "missing_published_figure_link_targets": [
+          "docs/artifacts/m7708/naca0012_geometry.png",
+          "docs/artifacts/m7708/lift_curve_slope.png",
+          "docs/artifacts/m7708/oblique_shock_theta_beta_M.png",
+          "docs/artifacts/m7708/ackeret_sonic_boom.png",
+          "docs/artifacts/m7708/verification_summary.png"
+        ],
+        "searched": "Actual main tree, main commit history at the expected output paths, and original delivery changed files."
+      }
+    }
+  ],
+  "current_scientific_acceptance": "not_evaluated"
+}

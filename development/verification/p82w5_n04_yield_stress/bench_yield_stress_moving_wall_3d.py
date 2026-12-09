@@ -16,9 +16,9 @@ measured numbers, the criteria and pass/fail flags:
 
 Usage
 -----
-    python scripts/bench_yield_stress_moving_wall_3d.py --case all \
+    python development/verification/p82w5_n04_yield_stress/bench_yield_stress_moving_wall_3d.py --case all \
         --out artifacts/P82W5-N04/bench.json --quick
-    python scripts/bench_yield_stress_moving_wall_3d.py --case a --out a.json
+    python development/verification/p82w5_n04_yield_stress/bench_yield_stress_moving_wall_3d.py --case a --out a.json
 """
 
 from __future__ import annotations
@@ -28,14 +28,15 @@ import json
 import math
 import os
 import sys
+from pathlib import Path
 import time
 
 import numpy as np
 import torch
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
-from src.tensorlbm.yield_stress_analytical_moving_wall import (  # noqa: E402
+from tensorlbm.yield_stress_analytical_moving_wall import (  # noqa: E402
     _couette_poiseuille_u_at_wall,
     bingham_channel_profile,
     bingham_channel_flow_rate,
@@ -47,7 +48,7 @@ from src.tensorlbm.yield_stress_analytical_moving_wall import (  # noqa: E402
     newtonian_square_duct_series,
     rectangular_duct_shape_factor,
 )
-from src.tensorlbm.yield_stress_moving_wall_3d import (  # noqa: E402
+from tensorlbm.yield_stress_moving_wall_3d import (  # noqa: E402
     run_channel_3d,
     run_duct_3d,
 )

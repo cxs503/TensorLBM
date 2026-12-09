@@ -6,6 +6,37 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P338W3-N05 wave–ice report ledger](migrations/p338w3-n05-wave-ice-report-tool-2026-12-09.json)
+archives the report renderer, preserves the published URL, and indexes the
+original report JSON and figure gaps.
+
+The [IN67-N01 microbubble drag ledger](migrations/in67-n01-microbubble-drag-toolchain-2026-12-09.json)
+archives four campaign tools and indexes nine recovered cluster summaries.
+Offline re-evaluation recovers the historical C2 and C3 failures.
+
+The [m30877 symmetric MCMP Poiseuille ledger](migrations/m30877-mcmp-symmetric-poiseuille-evidence-intake-2026-12-09.json)
+indexes the recorded 12-cell failure, records the missing original run and cell
+outputs, and checks the benchmark runner's gradient-mode compatibility.
+
+The [P153W2-N04 and m7708 renderer ledger](migrations/compressible-report-renderers-2026-12-09.json)
+archives both historical figure tools and keeps their published report URLs.
+The registry records the missing original figure bundles and the historical
+relaxed or partial criteria.
+
+The [P40W2-N02 multiphase frontier ledger](migrations/p40w2-n02-multiphase-frontier-tools-2026-12-09.json)
+places the historical runner and report publisher under development. The
+published report retains its URL, and the case records the missing original
+files and the failed and withheld results.
+
+The [m30860 sphere drag ledger](migrations/m30860-sphere-drag-re50-evidence-intake-2026-12-09.json)
+registers the separate ten-step Re=50 diagnostic. Its failed drag gate,
+missing raw run and unpropagated viscosity input remain visible.
+
+The [P82W5-N04 yield-stress toolchain ledger](migrations/p82w5-n04-yield-stress-toolchain-2026-12-09.json)
+places all four campaign tools under development. The published report
+and its original figure index remain accessible, and the case entry records
+the failed historical criteria and missing original run inputs.
+
 The [m30849 M=2 MCMP evidence ledger](migrations/m30849-mcmp-m2-evidence-intake-2026-12-08.json)
 registers the archived verdict and both figures. The runner and test scope
 their existing no-gradient behavior to the simulation. The original

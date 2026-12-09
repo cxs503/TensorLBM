@@ -1,0 +1,41 @@
+{
+  "scope": "Historical IN67-N01 microbubble drag-reduction campaign. Includes recovered compact cluster summaries and offline re-evaluation. The archived result failed C2 and C3.",
+  "criteria": {
+    "historical_recorded_verdict": "FAIL",
+    "offline_postprocessing": {
+      "C1_mass_conservation": true,
+      "C2_momentum_consistency": false,
+      "C3_mechanism_closure": false,
+      "C4_negative_control_zero_gas": true,
+      "C5_size_saturation": true
+    },
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/in67_n01_microbubble_drag/microbubble_dr_fetch.py",
+    "development/verification/in67_n01_microbubble_drag/microbubble_dr_publish.py",
+    "development/verification/in67_n01_microbubble_drag/microbubble_dr_report.py",
+    "development/verification/in67_n01_microbubble_drag/microbubble_dr_visual.py",
+    "src/tensorlbm/microbubble_dr/campaign.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/microbubble_dr/IN67_N01.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/offline_criteria.json",
+    "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/cluster_summaries/reference.json",
+    "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/cluster_summaries/single_d10.json",
+    "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/cluster_summaries/single_d20.json",
+    "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/cluster_summaries/single_d40.json",
+    "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/cluster_summaries/single_d5.json",
+    "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/cluster_summaries/void_n2.json",
+    "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/cluster_summaries/void_n4.json",
+    "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/cluster_summaries/void_n8.json",
+    "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/cluster_summaries/zero_gas.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/in67-n01-microbubble-drag-toolchain-2026-12-09.json"
+  ]
+}

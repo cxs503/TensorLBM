@@ -5,7 +5,7 @@ Every number in the markdown is read from
 ``artifacts/p338w3_n05_wave_ice_dispersion/report.json`` -- nothing is typed by
 hand (zero-transcription discipline).  Usage::
 
-    python scripts/p338w3_n05_report.py
+    python development/verification/p338w3_n05_wave_ice_dispersion/p338w3_n05_report.py
 """
 
 from __future__ import annotations
@@ -114,7 +114,7 @@ def main() -> None:
       f"`{gv['trim_rule']}`，剔除 {gv['n_cells_trimmed_near_cp_minimum']} 个单元）；"
       "②**波包追踪**：长周期域内高斯包络窄带波包，用 Hilbert 包络的右行部分能量质心随时间漂移求斜率。\n")
     w("**(f) 工具链。** `python -m tensorlbm.wave_ice_dispersion.campaign "
-      f"--out {ART}`；报告 JSON 由程序写出，本文档由 `scripts/p338w3_n05_report.py` "
+      f"--out {ART}`；报告 JSON 由程序写出，本文档由 `development/verification/p338w3_n05_wave_ice_dispersion/p338w3_n05_report.py` "
       "从 JSON 渲染（零手抄）；图由 matplotlib 在同一进程内生成。\n")
 
     # ---------------------------------------------------------------- 3
@@ -286,7 +286,7 @@ def main() -> None:
     w("* 代码：`src/tensorlbm/wave_ice_dispersion/{analytic,tank,circulant,campaign}.py`")
     w("* 用例：`tests/test_wave_ice_dispersion.py`")
     w("* 复现：`python -m tensorlbm.wave_ice_dispersion.campaign --out "
-      f"{ART}` → `python scripts/p338w3_n05_report.py`")
+      f"{ART}` → `python development/verification/p338w3_n05_wave_ice_dispersion/p338w3_n05_report.py`")
     w("")
 
     with open(OUT, "w") as fh:

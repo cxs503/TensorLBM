@@ -1,0 +1,20 @@
+{
+  "scope": "Historical m30860 Re=50 sphere drag Schiller–Naumann 10-step diagnostic, distinct from the Re ladder. The only recorded sample step is 10. The cited raw result and two case-specific files were not found.",
+  "criteria": {
+    "historical_recorded_verdict": "FAIL",
+    "drag_relative_error_max": 0.08,
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-SPHERE-DRAG/run.py"
+  ],
+  "config": [],
+  "documentation": [],
+  "reference_files": [],
+  "results": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE50/verdict.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m30860-sphere-drag-re50-evidence-intake-2026-12-09.json"
+  ]
+}

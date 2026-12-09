@@ -54,7 +54,7 @@ phi_t = -g eta - (D/rho_w) eta_xxxx      z = 0   (动力学, 无质量板)
 
 **(e) 群速度两条独立路径。** ①对测得的 `omega(k)` 曲线做中心差分（并剔除 `c_p` 极小点附近 `c_g → 0` 的病态单元，剔除规则 `|c_g| > 0.2 * max|c_g| for that thickness (c_g -> 0 at the c_p minimum)`，剔除 2 个单元）；②**波包追踪**：长周期域内高斯包络窄带波包，用 Hilbert 包络的右行部分能量质心随时间漂移求斜率。
 
-**(f) 工具链。** `python -m tensorlbm.wave_ice_dispersion.campaign --out artifacts/p338w3_n05_wave_ice_dispersion`；报告 JSON 由程序写出，本文档由 `scripts/p338w3_n05_report.py` 从 JSON 渲染（零手抄）；图由 matplotlib 在同一进程内生成。
+**(f) 工具链。** `python -m tensorlbm.wave_ice_dispersion.campaign --out artifacts/p338w3_n05_wave_ice_dispersion`；报告 JSON 由程序写出，本文档由 `development/verification/p338w3_n05_wave_ice_dispersion/p338w3_n05_report.py` 从 JSON 渲染（零手抄）；图由 matplotlib 在同一进程内生成。
 
 ## 3. 计算结果（数字表，程序化注入）
 
@@ -212,9 +212,11 @@ phi_t = -g eta - (D/rho_w) eta_xxxx      z = 0   (动力学, 无质量板)
 
 ### 审计链
 
+原始数值报告和图件的缺失路径见[迁移台账](architecture/migrations/p338w3-n05-wave-ice-report-tool-2026-12-09.json)。
+
 * 报告 JSON（数字唯一来源）：`artifacts/p338w3_n05_wave_ice_dispersion/report.json`（含每单元的解析值/数值值/dt/步数/拟合残差/机时）
 * 图：fig1_dispersion_cp_cg.png, fig2_error_matrix.png, fig3_negative_controls.png, fig4_grid_convergence.png
 * 代码：`src/tensorlbm/wave_ice_dispersion/{analytic,tank,circulant,campaign}.py`
 * 用例：`tests/test_wave_ice_dispersion.py`
-* 复现：`python -m tensorlbm.wave_ice_dispersion.campaign --out artifacts/p338w3_n05_wave_ice_dispersion` → `python scripts/p338w3_n05_report.py`
+* 复现：`python -m tensorlbm.wave_ice_dispersion.campaign --out artifacts/p338w3_n05_wave_ice_dispersion` → `python development/verification/p338w3_n05_wave_ice_dispersion/p338w3_n05_report.py`
 

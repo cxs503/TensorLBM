@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "main_revision": "401ee3dea6db30f77d3bb8fe821ed49cadaa75da",
+  "main_tree": "c56d78218145c9efdd40f7fb5394849542b82b86",
+  "candidate_base_revision": "854a6aaec53a1a2f10491bf534d27289e0e49545",
+  "canonical_source_tree": "566b20e8baf10ee96673fecc4f0a84f33c123499",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_tracked_script_paths": 360,
+  "tracked_script_paths_before": 352,
+  "tracked_script_paths_after": 348,
+  "registered_case_id": "xval:in67_n01_microbubble_drag",
+  "entries": [
+    {
+      "old_path": "scripts/microbubble_dr_fetch.py",
+      "new_path": "development/verification/in67_n01_microbubble_drag/microbubble_dr_fetch.py",
+      "original_git_blob": "70a06b215f382c53cf38e8312843ced24db284df",
+      "original_sha256": "f0cd901af0c6719e13b676c4dd20c8b8e1305afea1865a3eb5ada857c15743de",
+      "original_size_bytes": 9993,
+      "current_sha256": "f0cd901af0c6719e13b676c4dd20c8b8e1305afea1865a3eb5ada857c15743de",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/401ee3dea6db30f77d3bb8fe821ed49cadaa75da/scripts/microbubble_dr_fetch.py"
+    },
+    {
+      "old_path": "scripts/microbubble_dr_publish.py",
+      "new_path": "development/verification/in67_n01_microbubble_drag/microbubble_dr_publish.py",
+      "original_git_blob": "c009b42d2871c040df64145cbbb9c63c68918288",
+      "original_sha256": "b8098dd93ff20f2e6cd604f15e7fea760405a4aae31a662d0b830488ca0de0eb",
+      "original_size_bytes": 3809,
+      "current_sha256": "b8098dd93ff20f2e6cd604f15e7fea760405a4aae31a662d0b830488ca0de0eb",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/401ee3dea6db30f77d3bb8fe821ed49cadaa75da/scripts/microbubble_dr_publish.py"
+    },
+    {
+      "old_path": "scripts/microbubble_dr_report.py",
+      "new_path": "development/verification/in67_n01_microbubble_drag/microbubble_dr_report.py",
+      "original_git_blob": "c3ebb8b67f7b1c411178b47a78f62aa7f5c6e37c",
+      "original_sha256": "f14271375dd2ce12ce3bf969c3c58cdbfdfcff986bf1fcabf92207766394662a",
+      "original_size_bytes": 17328,
+      "current_sha256": "0b28148bec493d7bfaa107abd5805eb9b35c720d4b047d693a5a62d68aa57af5",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/401ee3dea6db30f77d3bb8fe821ed49cadaa75da/scripts/microbubble_dr_report.py"
+    },
+    {
+      "old_path": "scripts/microbubble_dr_visual.py",
+      "new_path": "development/verification/in67_n01_microbubble_drag/microbubble_dr_visual.py",
+      "original_git_blob": "e7537ddc1214b379794c89076bacc8b5bde394ce",
+      "original_sha256": "f7168e97e5c45111e1fa157bd47a91019ef1c2b7c52af59fe9d20b87b1db8ca4",
+      "original_size_bytes": 1398,
+      "current_sha256": "bee7015e1f0d620d03f89f1d4334d0d18266e5b5b7e8de92a2f2e410372fcd91",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/401ee3dea6db30f77d3bb8fe821ed49cadaa75da/scripts/microbubble_dr_visual.py"
+    },
+    {
+      "old_path": "docs/microbubble_dr/IN67_N01.md",
+      "new_path": "docs/microbubble_dr/IN67_N01.md",
+      "original_git_blob": "d97bc1fe2ae993a6d58a9bf7d0833bb68af56431",
+      "original_sha256": "bdd66d73046a1ac0263067f85b0b053be631fac69025b847d40c277ada3fcbb4",
+      "original_size_bytes": 15603,
+      "current_sha256": "db79a5e15b9fd8a136bd3cf9e7abd37bc43ffc336f17ebe7475834616af4ecaa",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/401ee3dea6db30f77d3bb8fe821ed49cadaa75da/docs/microbubble_dr/IN67_N01.md"
+    }
+  ],
+  "recovered_case_summaries": [
+    {
+      "former_local_path": "artifacts/microbubble_dr_in67_n01/cases/reference.json",
+      "path": "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/cluster_summaries/reference.json",
+      "bytes": 2673,
+      "sha256": "7276c4070b469c1a3027c91c016c498e117c95fc7f36f891ad8300dc7553a58a"
+    },
+    {
+      "former_local_path": "artifacts/microbubble_dr_in67_n01/cases/single_d10.json",
+      "path": "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/cluster_summaries/single_d10.json",
+      "bytes": 2760,
+      "sha256": "69a82fcde3e735b26cd705cd30647031a27cf8e5840173c98140e01db4a4b445"
+    },
+    {
+      "former_local_path": "artifacts/microbubble_dr_in67_n01/cases/single_d20.json",
+      "path": "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/cluster_summaries/single_d20.json",
+      "bytes": 2790,
+      "sha256": "78fa6a3e36e2022b48bfed3ba755eeb937716eda371c8f60b6754eee06df38a9"
+    },
+    {
+      "former_local_path": "artifacts/microbubble_dr_in67_n01/cases/single_d40.json",
+      "path": "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/cluster_summaries/single_d40.json",
+      "bytes": 2796,
+      "sha256": "ba0202c2b18ee817c7c4a481773f6da13e2e485d6d144763c1034a5bf40b03b1"
+    },
+    {
+      "former_local_path": "artifacts/microbubble_dr_in67_n01/cases/single_d5.json",
+      "path": "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/cluster_summaries/single_d5.json",
+      "bytes": 2760,
+      "sha256": "2525a0058babbc7b7643bd77bdcb1d47cc24d0e4f3fe2a95879e6a63d4915486"
+    },
+    {
+      "former_local_path": "artifacts/microbubble_dr_in67_n01/cases/void_n2.json",
+      "path": "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/cluster_summaries/void_n2.json",
+      "bytes": 2775,
+      "sha256": "f406b210d7a2c4fe91ed2920dd94523c38ca5799ee5114446edc1ca117285d4e"
+    },
+    {
+      "former_local_path": "artifacts/microbubble_dr_in67_n01/cases/void_n4.json",
+      "path": "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/cluster_summaries/void_n4.json",
+      "bytes": 2844,
+      "sha256": "91bccbd98cd9e72d0ee536648270d02b0334a41a18c347a2cbdb2c8825d1990b"
+    },
+    {
+      "former_local_path": "artifacts/microbubble_dr_in67_n01/cases/void_n8.json",
+      "path": "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/cluster_summaries/void_n8.json",
+      "bytes": 2913,
+      "sha256": "3549103c3fb61599ceb2461519fb622bb925f0c3d3b598760367932358770337"
+    },
+    {
+      "former_local_path": "artifacts/microbubble_dr_in67_n01/cases/zero_gas.json",
+      "path": "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/cluster_summaries/zero_gas.json",
+      "bytes": 2689,
+      "sha256": "97d2ccb411ecabb221967f5b54596c09ec4d838694e1ba5fe737abc975acdc61"
+    }
+  ],
+  "source_payload": {
+    "original_decoder_delivery": "https://github.com/cxs503/TensorLBM/pull/3224",
+    "base64_text_md5": "60413c2795366ce914e1fec93dbf1a40",
+    "scope": "Transferred cluster scalars and downsampled profiles embedded in the original decoder. Full-resolution fields were not in the payload.",
+    "missing_original_figures": [
+      "artifacts/microbubble_dr_in67_n01/fig1_void_field.png",
+      "artifacts/microbubble_dr_in67_n01/fig2_mean_profiles.png",
+      "artifacts/microbubble_dr_in67_n01/fig3_drag_vs_size.png",
+      "artifacts/microbubble_dr_in67_n01/fig4_void_path.png",
+      "artifacts/microbubble_dr_in67_n01/fig5_mechanism_split.png",
+      "artifacts/microbubble_dr_in67_n01/fig6_reynolds_utau.png"
+    ]
+  },
+  "compatibility": {
+    "report": "docs/microbubble_dr/IN67_N01.md",
+    "working_directory": "Repository root for normal use; identical relative defaults verified in two isolated directories.",
+    "dependencies": [
+      "Python stdlib for decoding and publishing",
+      "numpy for report rendering",
+      "canonical tensorlbm.microbubble_dr",
+      "PyTorch CPU for importing the campaign evaluator"
+    ],
+    "output": "artifacts/microbubble_dr_in67_n01/",
+    "published_report_note": "Published section 8 retains the historical commentary and updates the relocated command reference. Reproduction tests rendered into isolated directories.",
+    "replay": "Nine compact summaries and both generated aggregate JSONs matched byte for byte. Generated Markdown matched after reversing the relocated script path.",
+    "withheld": [
+      "Network publication",
+      "Fresh solver runs of the nine 8,000-step cases",
+      "Comparison against external DNS or experiments"
+    ]
+  },
+  "historical_recorded_verdict": "FAIL",
+  "offline_criteria": "benchmarks/cross_validation/in67_n01_microbubble_drag/evidence/offline_criteria.json",
+  "current_scientific_acceptance": "not_evaluated"
+}

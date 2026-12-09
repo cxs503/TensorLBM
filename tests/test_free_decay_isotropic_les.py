@@ -357,8 +357,8 @@ class TestAcceptanceCriteria:
         # Soft check - small grids may not have well-developed inertial range
         assert 0.5 < m < 3.0, f"Inertial subrange exponent {m} out of range"
 
-    def test_criterion_e_negative_control(self):
-        """(e) Without SGS (C_s=0), spectrum should show different behavior."""
+    def test_criterion_e_negative_control(self, tmp_path):
+        """(e) Record the spectra comparison for the reduced negative control."""
         config_sgs = FreeDecayConfig(
             N=32, u_rms=0.08, k_0=4.0, tau=0.52,
             C_s=0.12, max_steps=50, save_interval=25, seed=42,
@@ -380,16 +380,16 @@ class TestAcceptanceCriteria:
         high_k_ratio_sgs = np.sum(E_sgs[k_sgs > k_threshold]) / (np.sum(E_sgs) + 1e-30)
         high_k_ratio_no_sgs = np.sum(E_no_sgs[k_no_sgs > k_threshold]) / (np.sum(E_no_sgs) + 1e-30)
 
-        result_path = Path("/tmp/p71_negative_control.json")
-        result_path.write_text(json.dumps({
-            "high_k_fraction_sgs": round(high_k_ratio_sgs, 6),
-            "high_k_fraction_no_sgs": round(high_k_ratio_no_sgs, 6),
-            "pile_up_observed": high_k_ratio_no_sgs >= high_k_ratio_sgs * 0.8,
-        }, indent=2))
-
-        # The negative control should show different spectral behavior
-        # (not necessarily more high-k energy, but different distribution)
-        assert True  # Informational test
+        assert 0.0 <= high_k_ratio_sgs <= 1.0
+        assert 0.0 <= high_k_ratio_no_sgs <= 1.0
+        diagnostic = {
+            "high_k_fraction_sgs": round(float(high_k_ratio_sgs), 6),
+            "high_k_fraction_no_sgs": round(float(high_k_ratio_no_sgs), 6),
+            "pile_up_observed": bool(high_k_ratio_no_sgs >= high_k_ratio_sgs * 0.8),
+        }
+        result_path = tmp_path / "p71_negative_control.json"
+        result_path.write_text(json.dumps(diagnostic, indent=2), encoding="utf-8")
+        assert json.loads(result_path.read_text(encoding="utf-8")) == diagnostic
 
     def test_criterion_f_six_digit_precision(self, verification_config_32):
         """(f) All quantities should be saved with 6 significant digits."""

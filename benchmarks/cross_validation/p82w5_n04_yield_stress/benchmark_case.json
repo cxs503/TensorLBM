@@ -1,0 +1,41 @@
+{
+  "scope": "Historical P82W5-N04 yield-stress movable-wall campaign with D3Q19. Retains the archived 4/7 report and the original figure index.",
+  "criteria": {
+    "historical_recorded_verdict": "HONEST-FAIL",
+    "historical_passed": 4,
+    "historical_total": 7,
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/p82w5_n04_yield_stress/bench_yield_stress_moving_wall_3d.py",
+    "development/verification/p82w5_n04_yield_stress/gen_yield_stress_moving_wall_figures.py",
+    "development/verification/p82w5_n04_yield_stress/make_report_p82w5_n04.py",
+    "development/verification/p82w5_n04_yield_stress/reanalyze_p82w5_n04.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/reports/P82W5-N04_yield_stress_moving_wall_3d.md",
+    "docs/yield_stress_moving_wall_3d.md"
+  ],
+  "reference_files": [
+    "src/tensorlbm/yield_stress_analytical_moving_wall.py"
+  ],
+  "results": [],
+  "evidence": [
+    "docs/reports/figures/p82w5_n04/figures.json",
+    "docs/architecture/migrations/p82w5-n04-yield-stress-toolchain-2026-12-09.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The original case JSONs, field arrays, and PNGs were not found in tracked paths; the published report and figure index are retained.",
+    "missing_original_results": [
+      "artifacts/P82W5-N04/case_a.json",
+      "artifacts/P82W5-N04/case_b.json",
+      "artifacts/P82W5-N04/case_c.json",
+      "artifacts/P82W5-N04/case_d.json",
+      "artifacts/P82W5-N04/case_e.json",
+      "artifacts/P82W5-N04/case_f.json",
+      "artifacts/P82W5-N04/reference_high.json",
+      "artifacts/P82W5-N04/reference_refine_ladder.json"
+    ]
+  }
+}

@@ -3,7 +3,7 @@
 Numbers are injected programmatically (no hand-copied digits); figures are embedded
 as base64 PNGs.
 
-    python scripts/make_report_p82w5_n04.py [--out /tmp/report.json]
+    python development/verification/p82w5_n04_yield_stress/make_report_p82w5_n04.py [--out /tmp/report.json]
 """
 
 from __future__ import annotations
@@ -13,8 +13,9 @@ import glob
 import json
 import os
 import sys
+from pathlib import Path
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = str(Path(__file__).resolve().parents[3])
 ART = os.path.join(ROOT, "artifacts", "P82W5-N04")
 FIG = os.path.join(ROOT, "outputs", "figures", "p82w5_n04")
 
@@ -303,9 +304,9 @@ def main(argv=None):
         "* 内核：`src/tensorlbm/yield_stress_moving_wall_3d.py`\n"
         "* 参考解：`src/tensorlbm/yield_stress_analytical_moving_wall.py`\n"
         "* 文档：`docs/yield_stress_moving_wall_3d.md`\n"
-        "* 基准：`scripts/bench_yield_stress_moving_wall_3d.py`（JSON 落 "
+        "* 基准：`development/verification/p82w5_n04_yield_stress/bench_yield_stress_moving_wall_3d.py`（JSON 落 "
         "`artifacts/P82W5-N04/`，场数据 `.npy` 同名）\n"
-        "* 图：`scripts/gen_yield_stress_moving_wall_figures.py` → `outputs/figures/p82w5_n04/`\n"
+        "* 图：`development/verification/p82w5_n04_yield_stress/gen_yield_stress_moving_wall_figures.py` → `outputs/figures/p82w5_n04/`\n"
         "* 测试：`tests/test_yield_stress_moving_wall_3d.py`（11 项，含解析恒等式、"
         "AL 参考解交叉验证、移动壁牛顿锚、账本恒等式、质量守恒）\n")
 

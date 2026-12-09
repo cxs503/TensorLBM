@@ -13,7 +13,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm.compressible.naca0012 import (
     naca0012_coordinates,
@@ -29,7 +29,7 @@ from tensorlbm.compressible.sonic_boom import (
     oblique_shock_pressure_ratio,
 )
 
-OUTPUT_DIR = Path(__file__).resolve().parent.parent / "artifacts" / "m7708"
+OUTPUT_DIR = Path(__file__).resolve().parents[3] / "artifacts" / "m7708"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 

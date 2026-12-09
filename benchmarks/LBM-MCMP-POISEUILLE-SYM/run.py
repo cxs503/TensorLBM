@@ -63,8 +63,6 @@ from benchmarks.verified.mcmp_stratified_poiseuille.analytic import (  # noqa: E
 )
 from benchmarks.verified.mcmp_stratified_poiseuille.run_sweep import run_case  # noqa: E402
 
-torch.set_grad_enabled(False)
-
 # Fixed case parameters (same as the verified 2LAYER / F05 benchmark)
 G_X = 5e-05
 G_12 = -2.5
@@ -223,7 +221,9 @@ def main(argv=None) -> int:
     ap.add_argument("--model", default="mcmp", choices=["mcmp"])
     ap.add_argument("--M", default="0.5,1,3,5", help="viscosity ratios, comma-separated")
     ap.add_argument("--H", default="32,64,96", help="channel heights, comma-separated")
-    ap.add_argument("--f", default="0.5", help="interface positions (fraction of H), comma-separated")
+    ap.add_argument(
+        "--f", default="0.5", help="interface positions (fraction of H), comma-separated"
+    )
     ap.add_argument("--steps", type=int, default=STEPS_DEFAULT)
     ap.add_argument("--out", default="runs/mcmp_poiseuille_sym.json")
     ap.add_argument("--shard", type=int, default=0, help="shard index (0-based)")
@@ -266,7 +266,11 @@ def main(argv=None) -> int:
     spurious_pass = max_spurious < SPURIOUS_THRESH
     # Gate 3: interface position error <= 5%
     ifc_pass = max_ifc_err <= TOL_IFC
-    verdict = "PASS" if (all_finite and all_stratified and q_pass and spurious_pass and ifc_pass) else "FAIL"
+    verdict = (
+        "PASS"
+        if (all_finite and all_stratified and q_pass and spurious_pass and ifc_pass)
+        else "FAIL"
+    )
 
     record = dict(
         benchmark="LBM-MCMP-POISEUILLE-SYM",

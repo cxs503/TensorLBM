@@ -6,7 +6,7 @@ show the resolved bubble, the wall layer and the streamwise velocity field; the
 quantified table comes from the production campaign.  The distinction is stated
 in the report so no number from this run is mixed into the criteria.
 
-Usage: ``PYTHONPATH=src python scripts/microbubble_dr_visual.py [out.json]``
+Usage: ``PYTHONPATH=src python development/verification/in67_n01_microbubble_drag/microbubble_dr_visual.py [out.json]``
 """
 
 from __future__ import annotations
