@@ -8,7 +8,7 @@ in the output JSON is transcribed by hand.
 
 Usage::
 
-    python scripts/subvoxel_measure_campaign.py [--quick] [--out DIR]
+    python development/verification/p248-n02-subvoxel-measure/subvoxel_measure_campaign.py [--quick] [--out DIR]
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
