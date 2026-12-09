@@ -30,7 +30,7 @@ subprocess* because ``VmHWM`` is a high-water mark that cannot be reset):
 
 Usage (heavy configs go through the cluster queue, never the 99 control plane)::
 
-    python scripts/bench_difflbm3d_envelope.py --stage all --n 32 --steps 20 \\
+    python development/verification/difflbm3d-envelope/bench_difflbm3d_envelope.py --stage all --n 32 --steps 20 \\
         --out artifacts/difflbm3d_envelope/n32.json
 """
 
@@ -47,7 +47,7 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm.autograd_path import differentiable_step, rollout  # noqa: E402
 from tensorlbm.diff3d_envelope import (  # noqa: E402

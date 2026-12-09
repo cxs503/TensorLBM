@@ -1,0 +1,45 @@
+{
+  "scope": "Archived m30899 round-two layered Stokes channel comparison. The recorded R2 path uses Guo forcing with Shan–Chen phase separation against a half-way bounce-back reference. The R1 Porter forcing result and the cell-centre design reference are distinct. The tracked verdict is retained, and the raw run JSON is unavailable.",
+  "criteria": {
+    "historical_reference": "half-way (H=ny-2=31, h=15.5)",
+    "historical_gate": "|rel_error| <= 0.1 for Q_total against the verified (half-way) reference, ALL M must pass",
+    "historical_recorded_Q_total_errors": {
+      "M=1": -0.043,
+      "M=5": -0.0768,
+      "M=10": -0.098
+    },
+    "historical_recorded_verdict": "PASS",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/run.py",
+    "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/assemble_r2.py",
+    "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/make_figures.py"
+  ],
+  "config": [
+    "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/README.md"
+  ],
+  "reference_files": [
+    "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
+  ],
+  "references": [
+    {
+      "title": "Analytic two-layer Poiseuille reference",
+      "source": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
+    },
+    {
+      "title": "Original round-two measured comparison",
+      "source": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/verdict.json"
+    }
+  ],
+  "results": [
+    "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/verdict.json"
+  ],
+  "evidence": [
+    "development/verification/m30899-porter-layered-stokes/README.md",
+    "docs/architecture/migrations/m30899-porter-root-repair-2026-12-09.json"
+  ]
+}

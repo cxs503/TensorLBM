@@ -6,6 +6,15 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m30899 Porter layered Stokes ledger](migrations/m30899-porter-root-repair-2026-12-09.json)
+archives eleven root-level development probes introduced by #3348, records the
+lint repair, and keeps the case contract and recorded verdict discoverable.
+
+The [3-D differentiable LBM envelope ledger](migrations/difflbm3d-envelope-tools-2026-12-09.json)
+archives the cost-envelope driver and renderer from the m20072 delivery.
+The published report keeps its URL. The later audit of m20141 remains a
+separate historical record.
+
 The [SUBOFF closed-loop tools ledger](migrations/suboff-l2-closed-loop-tools-2026-12-09.json)
 archives the three closed-loop drivers with their reports and original source
 checksums. The serving walkthrough retains its documented entry point. The

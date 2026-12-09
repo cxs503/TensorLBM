@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "main_revision": "0c390c8aeca23f016ab9f93213c746d8e72f24f8",
+  "main_tree": "f9112af2bea9743c9b9c3f9a4e328b8a8b1b7041",
+  "candidate_base_revision": "1739ac64d8fd80f00765df7a1437049c4b09b2ab",
+  "canonical_source_tree": "896ffe6432de8b47218ca2728df2b195b8c5a508",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "main_tracked_script_paths": 344,
+  "tracked_script_paths_before": 334,
+  "tracked_script_paths_after": 332,
+  "original_delivery": "https://github.com/cxs503/TensorLBM/pull/2522",
+  "entries": [
+    {
+      "old_path": "scripts/bench_difflbm3d_envelope.py",
+      "new_path": "development/verification/difflbm3d-envelope/bench_difflbm3d_envelope.py",
+      "original_git_blob": "cd7e3a81a0806bb318b2a6b764d8529742726c10",
+      "original_sha256": "356a5128b636b735fd075149008a584c05e76d56aeba7ee3ad5c3de15077780c",
+      "original_size_bytes": 18431,
+      "current_sha256": "3ab19aedd90539417a090fd3e1873d90cc4b7c7b8f3f20c8f2cfb3c087e9d2d4",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0c390c8aeca23f016ab9f93213c746d8e72f24f8/scripts/bench_difflbm3d_envelope.py"
+    },
+    {
+      "old_path": "scripts/figures_difflbm3d_envelope.py",
+      "new_path": "development/verification/difflbm3d-envelope/figures_difflbm3d_envelope.py",
+      "original_git_blob": "add086c92c37a24642033a90676d7f360634f704",
+      "original_sha256": "1191bb82ca6f8a069519c1aa258ba927a55770c9f7e255c3d3ce7770ee648c61",
+      "original_size_bytes": 4119,
+      "current_sha256": "fd0cfc945486e187a0a4776353582a49cd6a11dffe9d7933689a1086653453c2",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0c390c8aeca23f016ab9f93213c746d8e72f24f8/scripts/figures_difflbm3d_envelope.py"
+    }
+  ],
+  "published_report": {
+    "old_path": "docs/DIFFLBM_3D_COST_ENVELOPE.md",
+    "new_path": "docs/DIFFLBM_3D_COST_ENVELOPE.md",
+    "original_git_blob": "1ef8c5c19a56cd1133ad9660295b11b6f63c5115",
+    "original_sha256": "b34b58ea3a35cee949197c66c06c49e10b0d77833445957b1680e9122361664a",
+    "original_size_bytes": 12742,
+    "current_sha256": "4e6e32b5b8e622c1a27971d6598428e0e9de559ad432c808f1fcbcea201ff30e",
+    "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0c390c8aeca23f016ab9f93213c746d8e72f24f8/docs/DIFFLBM_3D_COST_ENVELOPE.md"
+  },
+  "retained_historical_audits": [
+    "docs/AUDIT_M20141_DIFFLBM3D.md",
+    "development/audit/m20072/VERDICT_M20072.md"
+  ],
+  "compatibility": {
+    "entry_index": "development/verification/difflbm3d-envelope/README.md",
+    "runtime_dependencies": [
+      "Python",
+      "canonical src/tensorlbm",
+      "PyTorch",
+      "NumPy and Matplotlib for plot generation"
+    ],
+    "renderer_input_directory": "artifacts/difflbm3d_envelope",
+    "renderer_output_directory": "figures/difflbm3d_envelope",
+    "driver_check": "Both invocations run from outside the checkout, with equal help after normalizing the path and line wrapping and canonical solver imports.",
+    "renderer_probe": {
+      "normalized_help_sha256": "396c0fe2d9a849c0d46a7c15304eef12e27653c928e1839667192c530294be25",
+      "renderer_exit_code": 1,
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '<checkout>/artifacts/difflbm3d_envelope/physics_n32_n64.json'",
+      "partial_image_sha256": "a3f69619d88afbda7442a062f7e824e28e0a3af6bc10daee4ce8f53423e453bb",
+      "partial_output_is": "Isolated output from the existing embedded historical table. Used only to compare path behavior; no image was published."
+    },
+    "environment": "Python 3.12, torch 2.15.0+cpu, NumPy 2.5.5, Matplotlib 3.11.2"
+  },
+  "unavailable_original_inputs": [
+    "artifacts/difflbm3d_envelope/n32_fp64_grad.json",
+    "artifacts/difflbm3d_envelope/n96_fp32_env_segmented.json",
+    "artifacts/difflbm3d_envelope/n128_fp32_env_segmented.json",
+    "artifacts/difflbm3d_envelope/physics_n32_n64.json"
+  ],
+  "scientific_acceptance": "not_evaluated"
+}
