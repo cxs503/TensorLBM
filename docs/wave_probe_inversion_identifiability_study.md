@@ -311,10 +311,10 @@ For wave tank experiments or simulations targeting 3% wave speed accuracy:
 
 ### 6.3 Reproducibility
 
-All results reproducible with:
+Run the archived identifiability study from the repository root. The original cluster workspace was `/srv/tensor/agent/work/m6797`. The LBM hold-out and the other pending criteria in the table above require separate runs.
+
 ```bash
-cd /srv/tensor/agent/work/m6797
-PYTHONPATH=src python scripts/run_wave_probe_inversion_study.py
+PYTHONPATH=src python development/verification/p35-n3-wave-probe-inversion/run_wave_probe_inversion_study.py
 PYTHONPATH=src python -m pytest tests/test_wave_probe_inversion.py -v
 ```
 
@@ -333,7 +333,7 @@ PYTHONPATH=src python -m pytest tests/test_wave_probe_inversion.py -v
 
 - `tests/test_wave_probe_inversion.py`: 12 pytest cases
 
-- `scripts/run_wave_probe_inversion_study.py`: Main run script
+- [Archived identifiability study driver](../development/verification/p35-n3-wave-probe-inversion/run_wave_probe_inversion_study.py)
 
 ### 7.2 Data
 
