@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "main_revision": "759169107edd28feeb494942b974343a062f6e83",
+  "main_tree": "3f399399104ca5f7e156049cbfdf3e2cf2888d0a",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "canonical_source_tree": "896ffe6432de8b47218ca2728df2b195b8c5a508",
+  "original_delivery": "https://github.com/cxs503/TensorLBM/pull/3349",
+  "entries": [
+    {
+      "old_path": "docs/m30991/fill_report.py",
+      "new_path": "development/verification/m30991-ibm-cylinder/fill_report.py",
+      "original_git_blob": "eed0b1f3156c8b12ade8fd04371560bc042206da",
+      "original_sha256": "7e3b73979231cec812f77d9b9265e66158cb09132e77f4de13725d55abf92232",
+      "current_sha256": "7e3b73979231cec812f77d9b9265e66158cb09132e77f4de13725d55abf92232",
+      "original_size_bytes": 4921,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/759169107edd28feeb494942b974343a062f6e83/docs/m30991/fill_report.py"
+    },
+    {
+      "old_path": "docs/m30991/ibm_cylinder/__init__.py",
+      "new_path": "development/verification/m30991-ibm-cylinder/ibm_cylinder/__init__.py",
+      "original_git_blob": "8ade2c8ab63b5173190a90f1a9b34908a9699a14",
+      "original_sha256": "5bfe1c314baa3dddce9f18d9614e1dc5160d15249e49bf6128ac6a02b97fd944",
+      "current_sha256": "5bfe1c314baa3dddce9f18d9614e1dc5160d15249e49bf6128ac6a02b97fd944",
+      "original_size_bytes": 1398,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/759169107edd28feeb494942b974343a062f6e83/docs/m30991/ibm_cylinder/__init__.py"
+    },
+    {
+      "old_path": "docs/m30991/ibm_cylinder/acceptance.py",
+      "new_path": "development/verification/m30991-ibm-cylinder/ibm_cylinder/acceptance.py",
+      "original_git_blob": "2de229ce6d8b572bf59f85afc1906792d734426b",
+      "original_sha256": "1a3d0aa4792f4eab8d2debc58afb33ea3397abcce5d0177e624c4b8f639eac0e",
+      "current_sha256": "1a3d0aa4792f4eab8d2debc58afb33ea3397abcce5d0177e624c4b8f639eac0e",
+      "original_size_bytes": 3881,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/759169107edd28feeb494942b974343a062f6e83/docs/m30991/ibm_cylinder/acceptance.py"
+    },
+    {
+      "old_path": "docs/m30991/ibm_cylinder/plotting.py",
+      "new_path": "development/verification/m30991-ibm-cylinder/ibm_cylinder/plotting.py",
+      "original_git_blob": "cd9c9bea5d131a8f70d6ff4eae6d62aa77966c84",
+      "original_sha256": "570f4c8382a1ff921fb156399322d90f4aa2a524fe48ddbb43bd224c3c2b3785",
+      "current_sha256": "570f4c8382a1ff921fb156399322d90f4aa2a524fe48ddbb43bd224c3c2b3785",
+      "original_size_bytes": 7201,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/759169107edd28feeb494942b974343a062f6e83/docs/m30991/ibm_cylinder/plotting.py"
+    },
+    {
+      "old_path": "docs/m30991/ibm_cylinder/references.py",
+      "new_path": "development/verification/m30991-ibm-cylinder/ibm_cylinder/references.py",
+      "original_git_blob": "d7b053408006f8023fba33cf463beca63692cea5",
+      "original_sha256": "eb949184a6a48a12ddc243cc95ee178ce2e2caa8a991dbd5e3023a169250620f",
+      "current_sha256": "eb949184a6a48a12ddc243cc95ee178ce2e2caa8a991dbd5e3023a169250620f",
+      "original_size_bytes": 1567,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/759169107edd28feeb494942b974343a062f6e83/docs/m30991/ibm_cylinder/references.py"
+    },
+    {
+      "old_path": "docs/m30991/ibm_cylinder/validation.py",
+      "new_path": "development/verification/m30991-ibm-cylinder/ibm_cylinder/validation.py",
+      "original_git_blob": "59a75d594c193b32b848389bff056fbd6098332a",
+      "original_sha256": "72a137b5b7b58d0d0650f577f4808f07648746e9a84acfc39f4bbeeeed77fa5c",
+      "current_sha256": "72a137b5b7b58d0d0650f577f4808f07648746e9a84acfc39f4bbeeeed77fa5c",
+      "original_size_bytes": 18015,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/759169107edd28feeb494942b974343a062f6e83/docs/m30991/ibm_cylinder/validation.py"
+    },
+    {
+      "old_path": "docs/m30991/make_figures.py",
+      "new_path": "development/verification/m30991-ibm-cylinder/make_figures.py",
+      "original_git_blob": "6fa2f1d130c732c767e7c9f1e8ad537201073adc",
+      "original_sha256": "c0ed54a13f5bc9e804dffc5800d0ca0659ac5fab195a2949673df1150032d742",
+      "current_sha256": "c0ed54a13f5bc9e804dffc5800d0ca0659ac5fab195a2949673df1150032d742",
+      "original_size_bytes": 3668,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/759169107edd28feeb494942b974343a062f6e83/docs/m30991/make_figures.py"
+    },
+    {
+      "old_path": "docs/m30991/run_campaign.py",
+      "new_path": "development/verification/m30991-ibm-cylinder/run_campaign.py",
+      "original_git_blob": "35bc1e19cee77ed19a262f2ed2c5fd96970ca73f",
+      "original_sha256": "d5c3dc179df303cb9e420cdbefd517a513fcbed867eb053fc774ef7dcc52c1aa",
+      "current_sha256": "d5c3dc179df303cb9e420cdbefd517a513fcbed867eb053fc774ef7dcc52c1aa",
+      "original_size_bytes": 5198,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/759169107edd28feeb494942b974343a062f6e83/docs/m30991/run_campaign.py"
+    },
+    {
+      "old_path": "docs/m30991/submit_report.py",
+      "new_path": "development/verification/m30991-ibm-cylinder/submit_report.py",
+      "original_git_blob": "cd448fa6a18a7c7f31b5434a0096d792b0883bde",
+      "original_sha256": "935035b8fd595b8706db9d1964d02a8079b380d685713ecf1f0f2588bd79022a",
+      "current_sha256": "935035b8fd595b8706db9d1964d02a8079b380d685713ecf1f0f2588bd79022a",
+      "original_size_bytes": 4706,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/759169107edd28feeb494942b974343a062f6e83/docs/m30991/submit_report.py"
+    },
+    {
+      "old_path": "docs/m30991/tests/conftest.py",
+      "new_path": "development/verification/m30991-ibm-cylinder/tests/conftest.py",
+      "original_git_blob": "b79cb5b9f81558db7b2f88eb98a2c8611d0abe75",
+      "original_sha256": "b184d6c9b248628a61380be1f063bd3b1a4bfeac0de2da7863d38b1949367163",
+      "current_sha256": "6298b015157568a61d7579c968a3cec6bb6fab0b7d69448367ca06d320b0f26a",
+      "original_size_bytes": 783,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/759169107edd28feeb494942b974343a062f6e83/docs/m30991/tests/conftest.py"
+    },
+    {
+      "old_path": "docs/m30991/tests/test_ibm_cylinder_validation.py",
+      "new_path": "development/verification/m30991-ibm-cylinder/tests/test_ibm_cylinder_validation.py",
+      "original_git_blob": "f63de23ee19aca2d59dda46b1cd45e52c05e316c",
+      "original_sha256": "02837ea7a0097f5d22aadd861aa2f4afbd8f1cb9201a0221fc5225bf24493640",
+      "current_sha256": "02837ea7a0097f5d22aadd861aa2f4afbd8f1cb9201a0221fc5225bf24493640",
+      "original_size_bytes": 8083,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/759169107edd28feeb494942b974343a062f6e83/docs/m30991/tests/test_ibm_cylinder_validation.py"
+    }
+  ],
+  "published_report": {
+    "path": "docs/m30991/report.md",
+    "original_sha256": "ff45fdf117d598c3a21bb5a195e84c8506e32a6071861a94f4683b3a0450bcad",
+    "byte_identical": true,
+    "state": "protocol with unpopulated numerical tables"
+  },
+  "compatibility": {
+    "archive_index": "development/verification/m30991-ibm-cylinder/README.md",
+    "published_directory_index": "docs/m30991/README.md",
+    "dependencies": [
+      "canonical src/tensorlbm",
+      "PyTorch",
+      "NumPy",
+      "Matplotlib for figures",
+      "campaign results for report rendering"
+    ],
+    "verified": [
+      "All eleven Python files compile. Ten are byte-identical. Reversing the root depth and path label in conftest.py yields the original bytes.",
+      "Both runner help outputs are byte-identical; both pytest collections contain the same eleven tests.",
+      "The existing staged cluster path-discovery branch remains intact. No external publication was invoked."
+    ],
+    "runner_help_sha256": "38da7d386bdb26b8ebe9163ff772ff26d178c951fe2a2d5a188c5e0af020d211"
+  },
+  "unavailable_original_outputs": [
+    "results/*/result.json",
+    "results/campaign_summary.json",
+    "figures/*.png"
+  ],
+  "scientific_acceptance": "not_evaluated"
+}

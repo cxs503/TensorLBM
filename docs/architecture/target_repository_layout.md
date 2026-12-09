@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m30991 IBM cylinder ledger](migrations/m30991-ibm-cylinder-placement-2026-12-09.json)
+archives the campaign code and tests, keeps the published report byte-identical,
+and records the unpopulated tables and missing results.
+
 The [m7867 N10 scalar transport tools ledger](migrations/m7867-n10-scalar-tools-2026-12-09.json)
 archives the original aggregation and report renderers with the publication
 helper. The published report retains its original bytes and URL.
