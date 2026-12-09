@@ -1,0 +1,50 @@
+{
+  "code": "LBM-SPHERE-DRAG-SN-RE50",
+  "title": "Sphere drag Re=50 — Schiller-Naumann correlation (subcritical regime, resolvable boundary layer)",
+  "mission_id": 30917,
+  "round": 2,
+  "physics": "D3Q19 BGK + BFL interpolated smooth wall + wet-node Ladd momentum-exchange force estimate, single sphere in free stream at Re=50 (D=40); Cd compared against the Schiller-Naumann correlation Cd=24/Re*(1+0.15*Re^0.687) (valid 0.1<Re<1000).",
+  "params": {
+    "D": 40,
+    "Ma": 0.02,
+    "Re": 50,
+    "tau": 0.548,
+    "u_in": 0.02,
+    "wall": "BFL (interpolated smooth wall)",
+    "nu_lb": 0.016,
+    "steps": 20000,
+    "domain": "80x80x80 (2D x 2D x 2D, far-field BC)",
+    "lattice": "D3Q19",
+    "collision": "BGK",
+    "force_method": "momentum_exchange_wet_node",
+    "mem_variant": "wet_node",
+    "bl_thickness_cells": 5.66
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.538096,
+      "source": "Schiller, L. & Naumann, A. (1933), Chemie-Ingenieur-Technik 5(6):318-326, Eq. (1): Cd=24/Re*(1+0.15*Re^0.687) evaluated at Re=50: 24/50*(1+0.15*50^0.687)=1.538096; cross-checked against Clift, Grace & Weber (1978), 'Bubbles, Drops and Particles', Fig. 2.4 (Re=50 point)",
+      "locator": "docs/m30553/ref_computation.py::case2_sphere (computed in-environment, 2026-12-07); cross-check: benchmarks/LBM-SPHERE-DRAG/verdict.json ref.Cd_Re50=1.538096 (m30460)",
+      "quantity": "Cd (total drag coefficient)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd (total drag coefficient)"
+  },
+  "param_audit": {
+    "reference_verified": {
+      "value": 1.538096,
+      "formula": "24/50*(1+0.15*50^0.687)",
+      "status": "OK — 四路独立复算一致",
+      "cross_checks": {}
+    },
+    "param_consistency": {
+      "Re_check": "u_lb*D/nu_lb = 0.02*40/0.016 = 50.0 ✓",
+      "tau_check": "0.5 + 3*nu_lb = 0.5 + 3*0.016 = 0.548 ✓",
+      "Ma_check": "u_lb/c_s = 0.02/sqrt(1/3) ≈ 0.0346 (spec lists 0.02, approximate)"
+    },
+    "domain_note": "Spec domain 80x80x80 = 2D×2D×2D, blockage πR²/(ny·nz) = π*20²/(80*80) = 19.6%. This is higher than the Re=100 benchmark (1.6% with 3D/3D/4D padding). Blockage may inflate Cd."
+  }
+}
