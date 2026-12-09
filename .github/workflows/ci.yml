@@ -71,7 +71,9 @@ jobs:
 
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    # Full runs include campaigns with a 30-minute per-test cap. Preserve the
+    # fast-run budget and allow full runs time to report failures and diagnostics.
+    timeout-minutes: ${{ (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref != 'refs/heads/main')) && 180 || 300 }}
     steps:
       - uses: actions/checkout@v4
       - name: Fetch the historical F2 forcing audit source
@@ -154,13 +156,8 @@ jobs:
             sha256sum "$binary_dir/tg2d_palabos"
             echo "XVAL_PALABOS_BIN=$binary_dir/tg2d_palabos" >> "$GITHUB_ENV"
           } 2>&1 | tee artifacts/ci/palabos_build.log
-      - name: Run tests with coverage
-        if: ${{ !cancelled() && steps.scope.outcome == 'success' }}
-        run: |
-          python -m pytest -q ${{ steps.scope.outputs.args }} -o timeout_func_only=false \
-            --cov=tensorlbm --cov-report=term-missing --cov-report=xml \
-            --durations=30 --junitxml=artifacts/ci/junit.xml \
-            2>&1 | tee artifacts/ci/pytest.log
+      # Record the benchmark checks before coverage, which can exhaust the
+      # job budget on full runs. Each check still fails the job on a bad result.
       - name: Check canonical Poiseuille and cavity solvers
         if: ${{ !cancelled() && steps.scope.outcome == 'success' }}
         env:
@@ -189,6 +186,23 @@ jobs:
           # (fail-closed on non-finite metrics). ~2.5 min single-threaded.
           python benchmarks/cross_validation/xval_machine_assertion_gate/run_xval.py --cases fast \
             --out artifacts/ci/xval_gate
+      - name: Upload cross-validation diagnostics
+        if: ${{ !cancelled() && steps.scope.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: xval-diagnostics-py312
+          path: |
+            artifacts/ci/xval_canonical.log
+            artifacts/ci/xval_assert_gate.log
+            artifacts/ci/xval_gate/
+          if-no-files-found: warn
+      - name: Run tests with coverage
+        if: ${{ !cancelled() && steps.scope.outcome == 'success' }}
+        run: |
+          python -m pytest -q ${{ steps.scope.outputs.args }} -o timeout_func_only=false \
+            --cov=tensorlbm --cov-report=term-missing --cov-report=xml \
+            --durations=30 --junitxml=artifacts/ci/junit.xml \
+            2>&1 | tee artifacts/ci/pytest.log
       - name: Upload test diagnostics
         if: always()
         uses: actions/upload-artifact@v4
