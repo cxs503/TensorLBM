@@ -1,0 +1,31 @@
+{
+  "code": "LBM-SPHERE-DRAG-RE10",
+  "title": "Free-stream sphere drag at Re=10 (low-Re Stokes-adjacent regime) vs Schiller-Naumann correlation",
+  "physics": "Uniform free-stream flow past a smooth sphere at Re=U*D/nu=10 (low-Reynolds, Stokes-adjacent, steady axisymmetric wake); drag coefficient Cd = Fx/(0.5*rho*U^2*pi*R^2) vs the Schiller-Naumann correlation Cd=24/Re*(1+0.15*Re^0.687).",
+  "params": {
+    "Re": 10.0,
+    "u_lb": 0.05,
+    "steps": 3500,
+    "lattice": "D3Q19",
+    "boundary": "half-way bounce-back on the sphere surface",
+    "geometry": "smooth sphere, diameter D=40, free-stream (explicit pad=1.5, domain=4D, transverse blockage 25%)",
+    "collision": "BGK",
+    "force_method": "momentum_exchange (Ladd 1994 standard, mem_variant=standard)",
+    "steps_rationale": "steps = 1.25 x (domain_length/u_lb) = 1.25 x 70D: wake fills the 3.5D-long domain before the analysis window"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 4.151066,
+      "source": "Schiller & Naumann (1933) correlation Cd=24/Re*(1+0.15*Re^0.687), as tabulated in Clift, Grace & Weber (1978), Bubbles, Drops and Particles, 2nd ed., Ch. 2; independently re-computed in m30788 (24/10*(1+0.15*10^0.687)=4.151066)",
+      "locator": "benchmarks/LBM-SPHERE-DRAG/case.json::ref[0] (value=4.151066, ref_correction: original 41.52 was a 10x decimal misplacement, corrected to 4.151066)",
+      "quantity": "Cd (drag coefficient of a smooth sphere, Re=10)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-SPHERE-DRAG-RE10/run.py --Re 10 --D 40 --method mem --out runs/LBM-SPHERE-DRAG-RE10",
+  "compute_estimate": "~8 min CPU (D=40, 3500 steps, single Re=10 run)"
+}
