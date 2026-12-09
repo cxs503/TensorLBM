@@ -277,7 +277,6 @@ def run(case: Case, threads: int = 8) -> dict:
             "T_steps": T,
             "omega": omega,
             "a0": a0,
-            "nu": nu,
             "n_steps": n_steps,
             "transient_steps": i0,
             "measure_steps": int(n_steps - i0),

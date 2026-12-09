@@ -705,3 +705,9 @@ and records a real audit replay with output isolated from the published receipt.
 
 The [m29988 audit-root handoff ledger](migrations/m29988-mcmp-audit-root-handoff-2026-12-04.json)
 retires the entire audit_m29970 root and links the unchanged historical audit from the MCMP case.
+
+The [m5759 CHT renderer handoff](migrations/m5759-cht-renderer-2026-12-10.json)
+places the original renderer beside the historical publication tool. Its
+published command forwards to development and its report keeps its stable URL.
+The ledger records the two unavailable original inputs and the retained
+`scripts/` root.
