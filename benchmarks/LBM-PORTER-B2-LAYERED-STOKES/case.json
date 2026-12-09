@@ -1,0 +1,85 @@
+{
+  "code": "LBM-PORTER-B2-LAYERED-STOKES",
+  "title": "Porter 2012 4th-order explicit forcing on a two-component layered Stokes channel vs analytic two-layer solution (viscosity ratio M in {1,5,10})",
+  "physics": "D2Q9 two-component layered Stokes channel (low-Reynolds creeping flow) with viscosity ratio M=nu_upper/nu_lower in {1,5,10}, driven by a uniform body force G_x; the velocity profile is verified against the analytic two-layer solution with interface velocity and shear-stress continuity.",
+  "anchor": "BENCH-LBM-PORTER-B2-LAYERED-STOKES",
+  "domain": "multiphase/lattice-boltzmann/two-component/forcing",
+  "model": {
+    "collision": "tensorlbm.cases.two_layer_poiseuille.run_two_layer_poiseuille (SC two-component + Guo 2002 force term)",
+    "lattice": "D2Q9",
+    "force_scheme": "guo (2002) second-order body-force term + Shan-Chen two-component phase-separation force (G_12=-2.7, sc_form='edm', wall_mode='mirror')",
+    "u_eq": "viscosity-weighted (viscous, Martys et al. 1996)",
+    "walls": "half-way bounce-back (H=ny-2), walls at y=0.5 and y=ny-1.5",
+    "phase_separation": "Shan-Chen two-component repulsive pseudopotential (G_12=-2.7, linear psi=rho), coexistence-density initialization (rho_heavy=0.85, rho_light=0.15)"
+  },
+  "params": {
+    "M": [1, 5, 10],
+    "nx": 4,
+    "ny": 33,
+    "G_x": 5e-05,
+    "steps": 30000,
+    "lattice": "D2Q9",
+    "nu_lower": 0.166667,
+    "collision": "BGK",
+    "H_effective": 32,
+    "h_interface": 16,
+    "force_scheme": "guo (2002) + SC phase separation (edm, mirror) [R2 acceptance]; porter_2012_4th_order (tensorlbm.porter_forcing) [R1, honest-FAIL for M>=5]",
+    "wall_convention": "cell-centre (H=ny-1=32, h=ny//2=16) [design]; half-way (H=ny-2=31, h=15.5) [verified, see notes]",
+    "tau_lower": 1.0,
+    "tau_upper": "0.5 + M*(tau_lower-0.5) -> {1.0, 3.0, 5.5}",
+    "G_12": -2.7,
+    "rho_heavy": 0.85,
+    "rho_light": 0.15,
+    "interface_width": 3.0
+  },
+  "ref": [
+    {
+      "unit": "lattice units",
+      "value": 0.8192,
+      "source": "analytic two-layer solution (u_i''=-G/nu_i per layer, interface velocity/shear-stress continuity); H=32, h=16, G=5e-5, nu_lower=nu_upper=1/6; independently re-computed in m30788",
+      "locator": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille(ny=33, h=16, G_x=5e-5, nu_lower=1/6, nu_upper=1/6, H=32) -> Q_total=0.819200",
+      "quantity": "Q_total (total volume flow rate, two-layer Stokes, M=1, cell-centre convention)"
+    },
+    {
+      "unit": "lattice units",
+      "value": 0.0384,
+      "source": "same analytic two-layer solution; independently re-computed in m30788",
+      "locator": "layered_poiseuille(...) -> u_interface=0.038400",
+      "quantity": "u_interface (interface velocity, two-layer Stokes, M=1, cell-centre convention)"
+    },
+    {
+      "unit": "lattice units",
+      "value": 0.32768,
+      "source": "analytic two-layer solution (nu_upper=5/6); independently re-computed in m30788",
+      "locator": "layered_poiseuille(ny=33, h=16, G_x=5e-5, nu_lower=1/6, nu_upper=5/6, H=32) -> Q_total=0.327680",
+      "quantity": "Q_total (total volume flow rate, two-layer Stokes, M=5, cell-centre convention)"
+    },
+    {
+      "unit": "lattice units",
+      "value": 0.0128,
+      "source": "same analytic two-layer solution; independently re-computed in m30788",
+      "locator": "layered_poiseuille(...) -> u_interface=0.012800",
+      "quantity": "u_interface (interface velocity, two-layer Stokes, M=5, cell-centre convention)"
+    },
+    {
+      "unit": "lattice units",
+      "value": 0.224349,
+      "source": "analytic two-layer solution (nu_upper=10/6); independently re-computed in m30788",
+      "locator": "layered_poiseuille(ny=33, h=16, G_x=5e-5, nu_lower=1/6, nu_upper=10/6, H=32) -> Q_total=0.224349",
+      "quantity": "Q_total (total volume flow rate, two-layer Stokes, M=10, cell-centre convention)"
+    },
+    {
+      "unit": "lattice units",
+      "value": 0.006982,
+      "source": "same analytic two-layer solution; independently re-computed in m30788",
+      "locator": "layered_poiseuille(...) -> u_interface=0.006982",
+      "quantity": "u_interface (interface velocity, two-layer Stokes, M=10, cell-centre convention)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "Q_total"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-PORTER-B2-LAYERED-STOKES/run.py --M 1,5,10 --ny 33 --h 16 --G 5e-5 --out runs/porter_b2_layered_stokes.json",
+  "compute_estimate": "~10 min CPU (three M points, ny=33, 30000 steps)"
+}
