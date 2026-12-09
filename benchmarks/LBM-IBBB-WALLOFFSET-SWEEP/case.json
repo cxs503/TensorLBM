@@ -1,0 +1,41 @@
+{
+  "code": "LBM-IBBB-WALLOFFSET-SWEEP",
+  "title": "强制平面 Poiseuille 亚网格壁偏移扫描：线性插值反弹 vs 精确解析剖面",
+  "physics": "x 周期、y 双直壁通道，壁面置于亚网格距离 delta 处，验证 2 点线性插值反弹(Bouzidi 族)重建的无滑移位置与速度剖面",
+  "params": {
+    "H": "(N-1)+2*delta",
+    "bc": "x-periodic, y walls at sub-grid delta",
+    "nu": 0.1,
+    "tau": 0.8,
+    "delta": [0.25, 0.5, 0.9],
+    "carrier": "bgk (fixed; trt_c/trt_d2 as CLI extension)",
+    "closure": ["halfway", "interp(Bouzidi)"],
+    "lattice": "D2Q9",
+    "n_fluid": [8, 16],
+    "u_max_target": 0.02
+  },
+  "ref": [
+    {
+      "unit": "lattice units",
+      "value": 0.02,
+      "source": "exact plane Poiseuille u(y)=g/(2*nu)*(H^2/4-(y-H/2)^2), u_max=g*H^2/(8*nu)=u_max_target",
+      "locator": "run_xval.py:19,164",
+      "quantity": "u_max"
+    },
+    {
+      "unit": "lattice units",
+      "value": 0.10667,
+      "source": "exact Poiseuille Q=g*H^3/(12*nu) at N=8, delta=0.5 (H=8.0, g=2.5e-4, nu=0.1)",
+      "locator": "run_xval.py:19,162-164",
+      "quantity": "Q"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.15,
+    "quantity": "l2_rel"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/cross_validation/linear_interpolated_bounce_back/run_xval.py --ns 8,16 --deltas 0.25,0.5,0.9 --arms halfway,interp",
+  "compute_estimate": "~2 min CPU (12 configs, 2D, 60000-step cap)",
+  "mission_id": 31116,
+  "round": 1
+}
