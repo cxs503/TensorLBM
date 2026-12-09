@@ -1,5 +1,5 @@
 {
-  "scope": "m30849 R1, D2Q9 stratified Shan–Chen two-layer Poiseuille at viscosity ratio 2. The archived spurious-current gate failed. The original case metadata specifies viscous mixing; its runner and verdict specify self mixing.",
+  "scope": "m30849 R1, D2Q9 stratified Shan\u2013Chen two-layer Poiseuille at viscosity ratio 2. The archived spurious-current gate failed. The original case metadata specifies viscous mixing; its runner and verdict specify self mixing. The current tracked m30997 R2 verdict also fails the original spurious-current gate. The raw R2 run and sweep are missing from Git.",
   "criteria": {
     "historical_recorded_verdict": "FAIL",
     "historical_relative_error_max": 0.1,
@@ -9,7 +9,8 @@
   "source": [
     "benchmarks/LBM-MCMP-POISEUILLE-M2/run.py",
     "benchmarks/verified/mcmp_stratified_poiseuille/run_sweep.py",
-    "tests/test_mcmp_stratified_poiseuille_r1.py"
+    "tests/test_mcmp_stratified_poiseuille_r1.py",
+    "tests/test_mcmp_poiseuille_m2_regression.py"
   ],
   "config": [
     "benchmarks/LBM-MCMP-POISEUILLE-M2/case.json"
@@ -24,6 +25,7 @@
   "evidence": [
     "docs/m30849/figures/spurious_current.png",
     "docs/m30849/figures/velocity_profile.png",
-    "docs/architecture/migrations/m30849-mcmp-m2-evidence-intake-2026-12-08.json"
+    "docs/architecture/migrations/m30849-mcmp-m2-evidence-intake-2026-12-08.json",
+    "docs/architecture/migrations/m31062-m30997-concurrent-intake-2026-12-09.json"
   ]
 }

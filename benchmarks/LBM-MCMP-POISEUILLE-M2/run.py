@@ -225,8 +225,8 @@ def main(argv=None) -> int:
         json.dump(results, fh, indent=1)
 
     verdict_doc = dict(
-        mission_id=30820,
-        round=1,
+        mission_id=30997,
+        round=2,
         verdict=verdict,
         benchmark="LBM-MCMP-POISEUILLE-M2",
         anchor="BENCH-LBM-MCMP-POISEUILLE-M2",
@@ -295,7 +295,22 @@ def main(argv=None) -> int:
             "sc_form options also diverge for this configuration. "
             "Spurious current remains ~0.16 (16%) which is a known SC-MCMP artifact for "
             "G_12=-2.5; the Huang-Krafcyk-Luo (2011) paper achieves lower spurious currents "
-            "with a different force formulation not available in this implementation."
+            "with a different force formulation not available in this implementation. "
+            "R2 (m30997) verification: Q_total error 4.7% (PASS), u_interface error 2.3% "
+            "(PASS), interface_position error 3.2% (PASS), spurious_current 0.159 (FAIL, "
+            "threshold 0.005). Honest FAIL: the spurious-current gate is not reachable by "
+            "the SC-MCMP model at ny=33 with any G_12 that keeps the interface stratified. "
+            "Root cause (evidence in this round): the SC-MCMP force discretisation at "
+            "G_12=-2.5 drives a parasitic transverse vortex pair (max|u_y,mix|/max|u_x,mix| "
+            "= 0.159, 32x above the 0.005 gate). A G_12 sweep shows the spurious ratio drops "
+            "to 0.0041 at G_12=-2.025 (the stratification boundary) but the u_interface "
+            "error then rises to 13.6% (over the 10% gate) -- the u_interface and spurious "
+            "gates are mutually exclusive at ny=33. EDM and pressure_tensor sc_forms "
+            "diverge for |G_12|>=2.2; 'mixture'/'viscous' u_eq give worse spurious ratios "
+            "(0.30/0.29). Required conditions to pass: finer grid (ny>=49) with |G_12|<=2.0 "
+            "(R2 ledger: ratio 0.0019 at ny=49/G_12=-2.0), or the free-energy binary LBM "
+            "selected in R5 (S_ifc/u_max = 7.8e-5). Regression test "
+            "tests/test_mcmp_poiseuille_m2_regression.py pins the honest-FAIL state."
         ),
     )
     if not args.probe:

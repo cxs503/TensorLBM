@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m31062 and m30997 evidence intake ledger](migrations/m31062-m30997-concurrent-intake-2026-12-09.json)
+archives the Re=10 sphere audit renderer, preserves its three figure URLs
+and records the existing MCMP failure and missing original run data.
+
 The [m31052 and m31022 evidence intake ledger](migrations/m31052-m31022-benchmark-evidence-intake-2026-12-09.json)
 registers two R2 campaign deliveries. It preserves the original verdicts
 and separates the sphere's short diagnostic from the absent full-run output.

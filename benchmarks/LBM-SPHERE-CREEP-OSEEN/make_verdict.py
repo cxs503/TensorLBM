@@ -16,6 +16,12 @@ Inputs (evidence trees, one per configuration)::
   evidence/fixed_u001_wet/results.json    -- the scored (post-fix) configuration
   evidence/prefix_u005_standard/results.json -- the pre-fix baseline
   evidence/fixed_u001_all/results.json    -- the estimator matrix (diagnostic)
+
+Round-2 (m30845) usage::
+
+  python3 make_verdict.py --mission-id 30845 --round 2 \
+      --cluster-jobs '{"cj8879": "R2 re-run of the scored configuration ..."}' \
+      --fix-json @fix_r2.json --artifacts @artifacts_r2.json
 """
 
 from __future__ import annotations
@@ -48,6 +54,15 @@ def load(path: Path) -> dict:
     return json.loads(p.read_text())
 
 
+def load_json_arg(value: str, default):
+    """Parse a JSON argument; ``@path`` reads from a file."""
+    if value is None:
+        return default
+    if value.startswith("@"):
+        return json.loads(Path(value[1:]).read_text())
+    return json.loads(value)
+
+
 def arm_record(payload: dict, re: float) -> dict:
     for c in payload.get("cases", []):
         if abs(float(c["Re"]) - re) < 1e-12:
@@ -65,11 +80,61 @@ def gates_for(cd: float, re: float) -> dict:
     return g
 
 
+DEFAULT_FIX = {
+    "R1_defect_1_lattice_velocity": (
+        "The engine hard-coded u_lb = 0.05 (Ma = 0.087); the creeping-flow "
+        "balance -grad p = nu laplacian u with p = rho cs^2 needs "
+        "d(rho)/rho = 12 u_lb^2/Re = 0.30 at Re = 0.1 (40x Ma^2), which "
+        "corrupts the momentum balance and collapses the drag to 13-31 % of "
+        "24/Re. Fixed with the new SolverConfig.u_lb knob + u_lb = 0.01 in "
+        "the case (nu_lb = u_lb D / Re unchanged, so the physics is unchanged)."
+    ),
+    "R1_defect_2_force_estimator": (
+        "mem_variant 'standard' (Ladd sum form) pairs populations from two "
+        "different steps and only the 6 face-adjacent links; the stepper's "
+        "half-way bounce-back reverses all 18 directions, so the wall momentum "
+        "is the wet-node form (F = 2 sum over ALL fluid->solid links). Fixed "
+        "by mem_variant = 'wet_node', cross-checked by the independent 'pair' "
+        "momentum-budget identity (agreement 0.01 %)."
+    ),
+    "residual_limitation": (
+        "The far-field (free-stream Dirichlet) closure on the lateral faces "
+        "produces a spurious confinement error of +30 % (7D) to +50 % (4D) in "
+        "the creeping regime; at the spec geometry (pad = 1.5, 25 % blockage) "
+        "it keeps the Re = 0.5 arm outside the Oseen band. See case.json "
+        "fix_R1_m30805.residual_limitation for the next-round recipe."
+    ),
+}
+
+DEFAULT_ARTIFACTS = [
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/case.json",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/run.py",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/diagnose.py",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/make_figures.py",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/make_verdict.py",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/verdict.json",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet/results.json",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/prefix_u005_standard/results.json",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_all/results.json",
+    "tests/test_lbm_sphere_creep_oseen_case.py",
+    "docs/m30805_lbm_sphere_creep_oseen_r1.md",
+]
+
+DEFAULT_CLUSTER_JOBS = {
+    "cj8830": "scored fixed configuration (u_lb=0.01, wet_node, D=20, 6000 steps, both arms)",
+    "cj8831": "estimator matrix at the same configuration (mem_variant=all)",
+    "cj8832": "pre-fix baseline (u_lb=0.05, standard MEM) - reproduction of the failure",
+}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--evidence", default=str(CASE_DIR / "evidence"))
     ap.add_argument("--mission-id", default="30805")
     ap.add_argument("--round", default=1, type=int)
+    ap.add_argument("--cluster-jobs", default=None, help="JSON object or @file")
+    ap.add_argument("--fix-json", default=None, help="JSON object or @file")
+    ap.add_argument("--artifacts", default=None, help="JSON list or @file")
     args = ap.parse_args()
 
     ev = Path(args.evidence)
@@ -143,6 +208,11 @@ def main() -> int:
             k: v["window_mean"] for k, v in rec["got"].get("Cd_MEM_alt_estimators", {}).items()
         }
 
+    # Compute the Re=0.5 excess over Oseen for the headline (zero hand-copy).
+    cd05 = got.get("Cd_Re0.5")
+    oseen05 = oseen_cd(0.5)
+    excess05_pct = ((cd05 - oseen05) / oseen05 * 100.0) if cd05 else float("nan")
+
     payload = {
         "mission_id": args.mission_id,
         "round": args.round,
@@ -151,9 +221,12 @@ def main() -> int:
             "PASS: creeping-flow sphere drag matches the closed-form references "
             "(wet-node MEM, creeping-regime lattice velocity u_lb = 0.01)"
             if verdict == "PASS"
-            else "FAIL: Re = 0.1 arm matches the closed-form Stokes/Oseen values, "
-            "but the Re = 0.5 arm stays ~29 % above the Oseen reference - traced to "
-            "the spurious confinement of the far-field BC at the spec's 25 % blockage"
+            else (
+                f"FAIL: Re = 0.1 arm matches the closed-form Stokes/Oseen values, "
+                f"but the Re = 0.5 arm stays {excess05_pct:.0f} % above the Oseen "
+                f"reference - traced to the spurious confinement of the far-field "
+                f"BC at the spec's 25 % blockage"
+            )
         ),
         "ref": ref,
         "got": got,
@@ -173,55 +246,15 @@ def main() -> int:
             "requirement": "< 1 %",
             "ok": stability_ok,
         },
-        "fix": {
-            "R1_defect_1_lattice_velocity": (
-                "The engine hard-coded u_lb = 0.05 (Ma = 0.087); the creeping-flow "
-                "balance -grad p = nu laplacian u with p = rho cs^2 needs "
-                "d(rho)/rho = 12 u_lb^2/Re = 0.30 at Re = 0.1 (40x Ma^2), which "
-                "corrupts the momentum balance and collapses the drag to 13-31 % of "
-                "24/Re. Fixed with the new SolverConfig.u_lb knob + u_lb = 0.01 in "
-                "the case (nu_lb = u_lb D / Re unchanged, so the physics is unchanged)."
-            ),
-            "R1_defect_2_force_estimator": (
-                "mem_variant 'standard' (Ladd sum form) pairs populations from two "
-                "different steps and only the 6 face-adjacent links; the stepper's "
-                "half-way bounce-back reverses all 18 directions, so the wall momentum "
-                "is the wet-node form (F = 2 sum over ALL fluid->solid links). Fixed "
-                "by mem_variant = 'wet_node', cross-checked by the independent 'pair' "
-                "momentum-budget identity (agreement 0.01 %)."
-            ),
-            "residual_limitation": (
-                "The far-field (free-stream Dirichlet) closure on the lateral faces "
-                "produces a spurious confinement error of +30 % (7D) to +50 % (4D) in "
-                "the creeping regime; at the spec geometry (pad = 1.5, 25 % blockage) "
-                "it keeps the Re = 0.5 arm outside the Oseen band. See case.json "
-                "fix_R1_m30805.residual_limitation for the next-round recipe."
-            ),
-        },
+        "fix": load_json_arg(args.fix_json, DEFAULT_FIX),
         "repro_cmd": (
             "PYTHONPATH=src python benchmarks/LBM-SPHERE-CREEP-OSEEN/run.py "
             "--Re 0.1,0.5 --D 20 --method mem --steps 6000 --u-lb 0.01 "
             "--mem-variant wet_node "
             "--out benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet"
         ),
-        "artifacts": [
-            "benchmarks/LBM-SPHERE-CREEP-OSEEN/case.json",
-            "benchmarks/LBM-SPHERE-CREEP-OSEEN/run.py",
-            "benchmarks/LBM-SPHERE-CREEP-OSEEN/diagnose.py",
-            "benchmarks/LBM-SPHERE-CREEP-OSEEN/make_figures.py",
-            "benchmarks/LBM-SPHERE-CREEP-OSEEN/make_verdict.py",
-            "benchmarks/LBM-SPHERE-CREEP-OSEEN/verdict.json",
-            "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet/results.json",
-            "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/prefix_u005_standard/results.json",
-            "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_all/results.json",
-            "tests/test_lbm_sphere_creep_oseen_case.py",
-            "docs/m30805_lbm_sphere_creep_oseen_r1.md",
-        ],
-        "cluster_jobs": {
-            "cj8830": "scored fixed configuration (u_lb=0.01, wet_node, D=20, 6000 steps, both arms)",
-            "cj8831": "estimator matrix at the same configuration (mem_variant=all)",
-            "cj8832": "pre-fix baseline (u_lb=0.05, standard MEM) - reproduction of the failure",
-        },
+        "artifacts": load_json_arg(args.artifacts, DEFAULT_ARTIFACTS),
+        "cluster_jobs": load_json_arg(args.cluster_jobs, DEFAULT_CLUSTER_JOBS),
     }
 
     out = CASE_DIR / "verdict.json"
