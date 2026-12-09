@@ -1,4 +1,4 @@
-"""Regression test for BENCH-LBM-SPHERE-CREEP-OSEEN (m30805, R1 solver/case fix).
+"""Regression test for BENCH-LBM-SPHERE-CREEP-OSEEN (m30805 R1 + m30878 R3).
 
 Root cause of the m30775 FAIL (Cd = 7.7 % of the Stokes value at Re = 0.1):
 
@@ -14,7 +14,7 @@ momentum balance is corrupted: the measured sphere drag collapses to
 Cd = 31 instead of 240 (D = 8, ``momentum_exchange_wet_node``), and the
 independent control-volume (ledger) force of the same run is ~0.
 
-Fix (minimal):
+R1 fix (m30805, minimal):
   * ``SolverConfig.u_lb`` — a new engine knob (the engine hard-coded
     ``u_lb = 0.05``; the creeping-flow regime needs a smaller lattice
     velocity).  The case now sets ``u_lb = 0.01`` and keeps the spec's own
@@ -27,8 +27,18 @@ Fix (minimal):
     ``momentum_exchange`` docstring: the historical +264.6 % Re = 100
     failure) and is inconsistent with the stepper's bounce-back.
 
-The tests below fail on the pre-fix configuration (``u_lb = 0.05``,
-``mem_variant = "standard"``) and pass on the fixed one.
+R3 fix (m30878, this round): the R1 *uniform* ``u_lb = 0.01`` keeps the
+Re = 0.1 arm accurate (density anomaly 1.2 %) but puts the Re = 0.5 arm at
+``tau = 0.5 + 3 u_lb D / Re = 1.7`` (D = 20), where the low-tau lattice
+error inflates the drag by +53 % (Cd = 73.6 vs the exact Stokes 48).  The
+fix is a **per-arm lattice velocity**: ``u_lb = 0.01`` for Re = 0.1
+(unchanged) and ``u_lb = 0.025`` for Re = 0.5 (tau = 3.5, density anomaly
+1.5 %).  Both scored arms now land inside their gates (Re = 0.5:
+Cd = 60.85, +6.75 % vs the Oseen 57, inside the 10 % band).
+
+The tests below fail on the pre-fix configurations (``u_lb = 0.05`` /
+``mem_variant = "standard"`` for the R1 defects; ``u_lb = 0.01`` for the
+Re = 0.5 arm for the R3 defect) and pass on the fixed ones.
 """
 
 from __future__ import annotations
@@ -213,44 +223,74 @@ def test_creeping_sphere_drag_reaches_stokes_limit(tmp_path):
 
 @pytest.mark.slow
 def test_oseen_correction_is_resolved_at_re05(tmp_path):
-    """Re = 0.5, D = 8: the drag must EXCEED the Stokes limit.
+    """Re = 0.5, D = 8: the drag must land inside the Oseen band (R3 fix).
 
     Oseen's first-order series gives Cd = (24/Re)(1 + 3Re/8) = 57 at Re = 0.5;
-    the exact Stokes limit is 48.  The inertial correction can only be present if
-    Cd > 48.
+    the exact Stokes limit is 48.  The R3 per-arm lattice velocity
+    ``u_lb = 0.025`` (tau = 0.5 + 3 u_lb D / Re = 1.7 at D = 8) must return
+    Cd within 10 % of the Oseen value.
 
-    Pre-fix (u_lb = 0.05) the compressibility-corrupted flow returns
-    Cd = 45.3 -- *below* the Stokes limit, i.e. the inertial correction is lost
-    together with the compressibility of the density field.  Post-fix
-    (u_lb = 0.01) it returns ~73, i.e. the correction is resolved.
-
-    The residual +29 % above the Oseen reference at this (coarse, 25 % blocked)
-    geometry is the spurious confinement of the far-field BC documented in
-    ``case.json`` -> ``fix_R1_m30805.residual_limitation``; it is a geometry/BC
-    effect, not a solver defect, and it is bounded by the explicit upper bound
-    below.
+    Pre-R3 (u_lb = 0.01, tau = 0.98 at D = 8) this returns Cd ~ 73-75
+    (+29 % above Oseen at D = 20), i.e. the low-tau lattice error keeps the
+    arm outside the band; post-R3 (u_lb = 0.025) it returns Cd ~ 59
+    (+4 % above Oseen), inside the band.
     """
     mod = _load_run_module()
     rec = mod.run_case(
         re=0.5,
         d_cells=8,
-        steps=600,
+        steps=1200,
         out_dir=tmp_path / "re05_d8",
+        save_field=False,
+        pad=1.5,
+        mem_variant="wet_node",
+        u_lb=0.025,
+    )
+    cd = rec["got"]["Cd_MEM_window_mean"]
+    stokes = 24.0 / 0.5
+    oseen = stokes * (1.0 + 3.0 * 0.5 / 8.0)
+    err_vs_oseen = abs(cd - oseen) / oseen
+    assert err_vs_oseen < 0.10, (
+        f"Cd={cd:.3f} is {err_vs_oseen * 100:.2f} % from the Oseen value "
+        f"{oseen:.1f}: the R3 per-arm u_lb=0.025 must land the Re=0.5 arm "
+        "inside the 10 % Oseen band (the R1 uniform u_lb=0.01 leaves it "
+        "+29 % at D=20)"
+    )
+    assert cd > stokes, (
+        f"Cd={cd:.3f} is below the Stokes limit {stokes:.1f}: the inertial "
+        "correction has been lost (compressibility-corrupted density field)"
+    )
+    assert math.isfinite(cd)
+    assert oseen == pytest.approx(57.0)
+
+
+@pytest.mark.slow
+def test_pre_r3_low_tau_re05_is_outside_oseen_band(tmp_path):
+    """Regression guard: the R1 uniform u_lb=0.01 must NOT pass the Oseen gate.
+
+    This documents the R3 defect: at Re = 0.5, D = 8, u_lb = 0.01 the
+    relaxation time is tau = 0.98 (D = 20: 1.7), and the low-tau lattice
+    error keeps the drag ~29 % above the Oseen reference at D = 20.  The
+    test asserts the *pre-fix* configuration is outside the 10 % band, so a
+    future change that regresses the per-arm u_lb back to a uniform 0.01 is
+    caught here.
+    """
+    mod = _load_run_module()
+    rec = mod.run_case(
+        re=0.5,
+        d_cells=8,
+        steps=1200,
+        out_dir=tmp_path / "re05_d8_pre",
         save_field=False,
         pad=1.5,
         mem_variant="wet_node",
         u_lb=0.01,
     )
     cd = rec["got"]["Cd_MEM_window_mean"]
-    stokes = 24.0 / 0.5
-    oseen = stokes * (1.0 + 3.0 * 0.5 / 8.0)
-    assert cd > stokes, (
-        f"Cd={cd:.3f} is below the Stokes limit {stokes:.1f}: the inertial "
-        "correction has been lost (compressibility-corrupted density field)"
+    oseen = 24.0 / 0.5 * (1.0 + 3.0 * 0.5 / 8.0)
+    err_vs_oseen = abs(cd - oseen) / oseen
+    assert err_vs_oseen > 0.10, (
+        f"pre-R3 u_lb=0.01 unexpectedly lands Cd={cd:.3f} inside the Oseen "
+        f"band ({err_vs_oseen * 100:.2f} % from {oseen:.1f}): the low-tau "
+        "lattice error that motivated the R3 per-arm fix is not present"
     )
-    assert cd < 1.7 * stokes, (
-        f"Cd={cd:.3f} exceeds 1.7 x Stokes {stokes:.1f}: the measured drag is "
-        "outside the bound measured for this geometry (far-field confinement)"
-    )
-    assert math.isfinite(cd)
-    assert oseen == pytest.approx(57.0)
