@@ -1,0 +1,50 @@
+{
+  "benchmark": "LBM-OSC-CYL-ADDED-MASS-CA1",
+  "mission_id": 31052,
+  "pass_count": 0,
+  "reference": {
+    "C_M": 2.0,
+    "four_way": {
+      "way1_morison_CM": 2.0,
+      "way2_potential_ca": {
+        "D16": 1.0808986610921678,
+        "D24": 1.0200836315892852,
+        "D32": 1.023440239249446
+      },
+      "way3_stokes_CI_beta100": 1.1596356512772834,
+      "way4_fk_analysis": "Froude-Krylov ABSENT in body-force-driven box -> invariant is C_a, not C_M=2"
+    }
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/run.py --D 16,24,32 --box 8 --out runs/osc_cyl_added_mass_ca1_r2.json",
+  "results": {
+    "res16": {
+      "CM_E1_halfway": 1.2804346359717667,
+      "CM_E2_area": 1.425952942550261,
+      "CM_E2_halfway": 1.2784405691829934,
+      "D_input": 16,
+      "err_pct_E1_halfway": -35.978268201411666,
+      "err_pct_E2_halfway": -36.07797154085033,
+      "pass_E2_halfway": false
+    },
+    "res24": {
+      "CM_E1_halfway": 1.3031507822126398,
+      "CM_E2_area": 1.4005131831478652,
+      "CM_E2_halfway": 1.3017217967847423,
+      "D_input": 24,
+      "err_pct_E1_halfway": -34.84246088936801,
+      "err_pct_E2_halfway": -34.91391016076288,
+      "pass_E2_halfway": false
+    },
+    "res32": {
+      "CM_E1_halfway": 1.3002785347254329,
+      "CM_E2_area": 1.3728122344113136,
+      "CM_E2_halfway": 1.2992115784871625,
+      "D_input": 32,
+      "err_pct_E1_halfway": -34.98607326372836,
+      "err_pct_E2_halfway": -35.039421075641876,
+      "pass_E2_halfway": false
+    }
+  },
+  "round": 2,
+  "verdict": "FAIL"
+}
