@@ -1,0 +1,31 @@
+{
+  "scope": "m31052 oscillating circular-cylinder added-mass follow-up. The E2 halfway-diameter ladder failed the original C_M=2 criterion at all three resolutions. The comparison with the proposed viscous reference is a reference-semantics diagnosis. This intake does not revise the gate or direct the verdict of the separate E1 campaign.",
+  "criteria": {
+    "reference_C_M": 2.0,
+    "relative_tolerance": 0.15,
+    "pass_rule": "|C_M(E2, D_halfway) - 2.00| / 2.00 <= 15% at the finest resolution AND >=2 of 3 pass",
+    "historical_recorded_verdict": "FAIL",
+    "historical_passing_resolutions": 0,
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/run.py",
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/gen_figs.py",
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/gen_figs_r2.py"
+  ],
+  "config": [
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/ANALYSIS.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/results.json",
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/verdict.json"
+  ],
+  "evidence": [
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/report_payload.json",
+    "docs/architecture/migrations/m31052-m31022-benchmark-evidence-intake-2026-12-09.json"
+  ]
+}

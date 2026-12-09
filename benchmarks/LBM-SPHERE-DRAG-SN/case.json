@@ -1,0 +1,35 @@
+{
+  "code": "LBM-SPHERE-DRAG-SN",
+  "title": "球 Re=100 阻力——Schiller-Naumann 关联",
+  "physics": "D3Q19 BGK 球绕流 Re=100，BFL 插值光滑壁 + 湿节点动量交换台账测 Cd，对标 Schiller-Naumann 关联式。",
+  "params": {
+    "D": 40,
+    "Re": 100,
+    "tau": 0.56,
+    "u_in": 0.05,
+    "nu_lb": 0.02,
+    "steps": 12000,
+    "domain": "320 x 280 x 280 (8D x 7D x 7D), far-field BC, BFL interpolated smooth wall",
+    "lattice": "D3Q19",
+    "collision": "BGK",
+    "warmup_frac": 0.5,
+    "sample_window_frac": 0.2,
+    "blockage_pct": 1.6
+  },
+  "param_note": "R2 fix: R1 used tau=0.515 (within 3% of the D3Q19 BGK stability limit tau=0.5) and a 4D x 2D x 2D domain (19.6% blockage, which over-predicts drag ~12% even when converged). R2 anchors Re=100 with the repo-verified lattice params tau=0.56 / u_in=0.05 / nu=0.02 and the verified 8D x 7D x 7D domain (1.6% blockage), matching the LBM-SPHERE-DRAG-SN-RE100 verified tier. Step count 12000 (drag converges by ~8000; the R1 verdict was taken after only 100 steps, deep in the startup transient).",
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.087,
+      "source": "Clift, R., Grace, J. R., & Weber, M. E. (1978). Bubbles, Drops, and Particles. Academic Press. p. 93, Table 3.2 (Schiller-Naumann correlation for sphere drag). Cd = 24/Re * (1 + 0.15*Re^0.687) at Re=100.",
+      "locator": "p. 93, Eq. 3.18 (Schiller-Naumann)",
+      "quantity": "Cd"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd"
+  },
+  "suggested_command": "python benchmarks/LBM-SPHERE-DRAG-SN/run.py --D 40 --Re 100 --steps 12000 --device cpu --threads 128",
+  "compute_estimate": "~65 min CPU (128 threads, loongarch64)"
+}
