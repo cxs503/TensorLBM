@@ -104,6 +104,4 @@ def test_reference_cd_schiller_naumann():
     """The Schiller-Naumann reference at Re=10 must be 4.151066 (spec)."""
     mod = _load_run_module()
     cd = mod.schiller_naumann_cd(10.0)
-    assert abs(cd - 4.151066) < 1e-6, (
-        f"Schiller-Naumann Cd(Re=10) must be 4.151066, got {cd}"
-    )
+    assert abs(cd - 4.151066) < 1e-6, f"Schiller-Naumann Cd(Re=10) must be 4.151066, got {cd}"

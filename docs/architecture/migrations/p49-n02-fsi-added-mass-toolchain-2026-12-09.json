@@ -161,6 +161,46 @@
     ],
     "retired_top_level_directories": [],
     "tracked_script_paths_before": 344,
-    "tracked_script_paths_after": 337
+    "tracked_script_paths_after": 337,
+    "concurrent_format_repair": {
+      "pull_requests": [
+        3345,
+        3346
+      ],
+      "unformatted_files_before": 2200,
+      "allowed_unformatted_files": 2195,
+      "files": [
+        {
+          "path": "benchmarks/LBM-SPHERE-DRAG-RE10/make_figures.py",
+          "original_sha256": "19fa45fe83710782e39ad4071ae545d0ba35ae9259d527ed29be5437c63c51a0",
+          "formatted_sha256": "61c5c8e4c02681a8df9c822cc6a624246c2b76f95f79c845aa79b7dbcd0e950b",
+          "python_ast_equal": true
+        },
+        {
+          "path": "benchmarks/LBM-SPHERE-DRAG-RE10/make_verdict.py",
+          "original_sha256": "de552577521eeb699c3ab520b51ed83f0cb1aef16edc0a4735c0376e7b0973ce",
+          "formatted_sha256": "b11f71990c971a783c7dcace64cbdab19acad17172a8e60c5c588a9930ad9434",
+          "python_ast_equal": true
+        },
+        {
+          "path": "benchmarks/LBM-SPHERE-DRAG-RE10/run.py",
+          "original_sha256": "a3b4a1a0109e3373b9d1c0911fbf35d60da6be1d154db8f432b2e98634412d95",
+          "formatted_sha256": "ea1895799811cdfa5a7da8c0f596ac43f87d8b17303e5c9566e61a1372438c30",
+          "python_ast_equal": true
+        },
+        {
+          "path": "benchmarks/LBM-SPHERE-DRAG-SN-RE50/run.py",
+          "original_sha256": "9b7d1d51194c144db4f7f18d19be2092765ca968876a72fada2e1f1f395143ad",
+          "formatted_sha256": "df20732a6188cbbc69931f1df47b64e79611197c3aa7394a3dd17db0969daccf",
+          "python_ast_equal": true
+        },
+        {
+          "path": "tests/test_sphere_drag_re10_case_config.py",
+          "original_sha256": "351a925d6a892e001b175ac4ed65a150cd52f398ae24ff9a0322f767c6e3d377",
+          "formatted_sha256": "e65c0b1cec09f6ded68fa6a06624e6409c47c0be92f8aa0c363cc32f0d00e011",
+          "python_ast_equal": true
+        }
+      ]
+    }
   }
 }

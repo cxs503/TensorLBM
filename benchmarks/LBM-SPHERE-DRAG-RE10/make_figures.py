@@ -42,8 +42,7 @@ def main() -> int:
         forces_csv = Path(c["output_dir"]) / "forces.csv"
         if not forces_csv.exists():
             # fall back: reconstruct from results.json (no per-step history)
-            ax.axhline(c["got"]["Cd_MEM_last100"], ls="--", lw=1.5,
-                        label=f"{tag} (last100 mean)")
+            ax.axhline(c["got"]["Cd_MEM_last100"], ls="--", lw=1.5, label=f"{tag} (last100 mean)")
             continue
         steps, cd = [], []
         with open(forces_csv) as fh:
@@ -58,10 +57,19 @@ def main() -> int:
                 except ValueError:
                     continue
         ax.plot(steps, cd, lw=1.0, label=f"{tag} (per-step)")
-        ax.axhline(c["got"]["Cd_MEM_last100"], ls="--", lw=1.5,
-                   label=f"{tag} last100={c['got']['Cd_MEM_last100']:.4f}")
-        ax.axhline(c["ref"]["Cd_SchillerNaumann"], ls=":", lw=1.5, color="k",
-                   label=f"SN ref={c['ref']['Cd_SchillerNaumann']:.4f}")
+        ax.axhline(
+            c["got"]["Cd_MEM_last100"],
+            ls="--",
+            lw=1.5,
+            label=f"{tag} last100={c['got']['Cd_MEM_last100']:.4f}",
+        )
+        ax.axhline(
+            c["ref"]["Cd_SchillerNaumann"],
+            ls=":",
+            lw=1.5,
+            color="k",
+            label=f"SN ref={c['ref']['Cd_SchillerNaumann']:.4f}",
+        )
     ax.set_xlabel("step")
     ax.set_ylabel("Cd (momentum exchange)")
     ax.set_title("LBM-SPHERE-DRAG-RE10 — Cd vs step (Re=10, D=40)")
@@ -81,8 +89,7 @@ def main() -> int:
         got = c["got"]["Cd_MEM_last100"]
         ref = c["ref"]["Cd_SchillerNaumann"]
         ax.plot(re, got, "o", ms=8, label=f"LBM Re={re:g} (got={got:.4f})")
-        ax.plot(re, ref, "s", ms=6, mfc="none", mec="k",
-                label=f"SN Re={re:g} (ref={ref:.4f})")
+        ax.plot(re, ref, "s", ms=6, mfc="none", mec="k", label=f"SN Re={re:g} (ref={ref:.4f})")
     ax.set_xlabel("Re")
     ax.set_ylabel("Cd")
     ax.set_title("LBM-SPHERE-DRAG-RE10 — Cd vs Re (Schiller-Naumann)")
