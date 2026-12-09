@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """L3 closed-loop, multi-Re increment: a mission-profile hull C_D objective.
 
-The 2026-09-08 single-Re loop (``scripts/l2_closed_loop_demo.py``, PR #286)
+The 2026-09-08 single-Re loop (``development/verification/suboff-l2-closed-loop/l2_closed_loop_demo.py``, PR #286)
 minimised C_D at ONE Reynolds number. Ship design cares about an operating
 RANGE: this script reruns the loop against a mission-profile objective
 
@@ -33,9 +33,9 @@ number tagged surrogate / truth / derived):
 
 Usage (paths default to the 5090 production layout; every one is a flag):
 
-    python scripts/l2_closed_loop_multire.py
-    python scripts/l2_closed_loop_multire.py --verify
-    python scripts/l2_closed_loop_multire.py --check-doc docs/l2_closed_loop_multire_20260908.md
+    python development/verification/suboff-l2-closed-loop/l2_closed_loop_multire.py
+    python development/verification/suboff-l2-closed-loop/l2_closed_loop_multire.py --verify
+    python development/verification/suboff-l2-closed-loop/l2_closed_loop_multire.py --check-doc docs/l2_closed_loop_multire_20260908.md
 """
 
 from __future__ import annotations
@@ -52,8 +52,8 @@ from typing import Any
 import numpy as np
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
-for _p in (ROOT / "src", ROOT / "scripts"):
+ROOT = Path(__file__).resolve().parents[3]
+for _p in (ROOT / "src", ROOT / "scripts", Path(__file__).resolve().parent):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 

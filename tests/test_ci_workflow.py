@@ -70,4 +70,14 @@ def test_ci_pytest_pipeline_preserves_failure_and_log(job, tmp_path):
     inventory = next(s for s in steps if s.get("name") == "Record test environment")
     assert inventory["if"] == "always()"
     assert "pip freeze --all" in inventory["run"]
-    assert workflow["jobs"][job]["timeout-minutes"] > 0
+    timeout = workflow["jobs"][job]["timeout-minutes"]
+    if job == "test":
+        # PRs and feature pushes use the fast budget. Main and full runs have
+        # a longer budget, with the per-test timeout still asserted above.
+        assert timeout == (
+            "${{ (github.event_name == 'pull_request' || "
+            "(github.event_name == 'push' && github.ref != 'refs/heads/main')) "
+            "&& 180 || 300 }}"
+        )
+    else:
+        assert isinstance(timeout, int) and timeout > 0

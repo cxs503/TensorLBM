@@ -1,9 +1,9 @@
 # L3 closed-loop multi-Re — mission-profile hull C_D objective (2026-09-08)
 
 Branch `exp/l2-loop-multire`. This is the multi-Re increment of the L3
-closed loop: the merged single-Re demo (`scripts/l2_closed_loop_demo.py`,
+closed loop: the merged single-Re demo (`development/verification/suboff-l2-closed-loop/l2_closed_loop_demo.py`,
 PR #286) optimised hull C_D at ONE Reynolds number (Re = 200); ship design
-cares about an operating range. The new `scripts/l2_closed_loop_multire.py`
+cares about an operating range. The new `development/verification/suboff-l2-closed-loop/l2_closed_loop_multire.py`
 reruns the loop against a mission-profile objective with the same two-arm
 shape, the same serving stack, and the same honesty rules — no new LBM was
 run for anything here; every number below is in
@@ -157,6 +157,6 @@ Reproduce:
 
     cd /srv/tensor/shared/worktrees/l2mre
     CUDA_VISIBLE_DEVICES=1 /srv/tensor/shared/venvs/tensorlbm/bin/python \
-        scripts/l2_closed_loop_multire.py
+        development/verification/suboff-l2-closed-loop/l2_closed_loop_multire.py
     ... --verify
     ... --check-doc docs/l2_closed_loop_multire_20260908.md

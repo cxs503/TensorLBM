@@ -21,10 +21,8 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 from benchmarks.verified.mcmp_stratified_poiseuille.analytic import (  # noqa: E402
-    CS2,
-    layered_poiseuille,
-    sample_profile,
     layered_reference,
+    sample_profile,
 )
 
 
@@ -42,13 +40,15 @@ def main() -> None:
         nu_lower = r["nu_lower"]
         nu_upper = r["nu_upper"]
         # half-way analytic profile (sampled at lattice rows, y = j - 0.5)
-        ref_hw = layered_reference(ny, dict(H=float(ny - 2), h=(ny - 2) / 2.0), G, nu_lower, nu_upper)
+        ref_hw = layered_reference(
+            ny, dict(H=float(ny - 2), h=(ny - 2) / 2.0), G, nu_lower, nu_upper
+        )
         prof = sample_profile(ref_hw, 0.5, ny)
         y = np.arange(ny) - 0.5
         ux = np.array(r["u_profile"])
         ax.plot(y, ux, "o-", ms=3, lw=1, label=f"LBM (Porter, M={M:g})")
         ax.plot(y, prof, "--", lw=1.5, label="analytic two-layer (half-way)")
-        ax.set_title(f"M={M:g}  (Q err {r['err_Q_halfway']*100:+.1f}%)")
+        ax.set_title(f"M={M:g}  (Q err {r['err_Q_halfway'] * 100:+.1f}%)")
         ax.set_xlabel("y (wall distance)")
         ax.legend(fontsize=7)
     axes[0].set_ylabel("u_x")

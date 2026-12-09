@@ -1,6 +1,6 @@
 """Pytest path setup for the m30991 IBM cylinder validation package.
 
-Works both in the worktree (docs/m30991/tests) and in the staged cluster job
+Works both in the worktree (development/verification/m30991-ibm-cylinder/tests) and in the staged cluster job
 directory (repo/tests), by locating the common ancestor that contains both
 the ``ibm_cylinder`` package and the TensorLBM ``src`` tree.
 """
@@ -21,6 +21,6 @@ for parent in HERE.parents:
 if root is not None:
     sys.path.insert(0, str(root / "src"))
     sys.path.insert(0, str(root))
-else:  # worktree layout: docs/m30991/tests
-    sys.path.insert(0, str(HERE.parents[3] / "src"))
+else:  # worktree layout: development/verification/m30991-ibm-cylinder/tests
+    sys.path.insert(0, str(HERE.parents[4] / "src"))
     sys.path.insert(0, str(HERE.parents[1]))

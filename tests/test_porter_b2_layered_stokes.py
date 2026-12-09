@@ -86,13 +86,15 @@ def test_two_layer_stokes_q_within_tolerance(M: float):
         force_scheme="guo",
     )
     assert rec["finite"], f"M={M}: non-finite state"
-    assert rec["phi_contrast"] > 0.5, f"M={M}: components not separated (phi={rec['phi_contrast']:.3f})"
+    assert rec["phi_contrast"] > 0.5, (
+        f"M={M}: components not separated (phi={rec['phi_contrast']:.3f})"
+    )
 
     Q_sim = float(rec["Q_mix"])
     Q_ref = _halfway_reference(M)
     rel_err = (Q_sim - Q_ref) / Q_ref
     assert abs(rel_err) <= TOL, (
-        f"M={M}: |err Q| = {abs(rel_err)*100:.2f}% > {TOL*100:.0f}% "
+        f"M={M}: |err Q| = {abs(rel_err) * 100:.2f}% > {TOL * 100:.0f}% "
         f"(Q_sim={Q_sim:.6f}, Q_ref={Q_ref:.6f})"
     )
 

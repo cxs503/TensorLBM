@@ -97,7 +97,9 @@ def build_config(
             lattice=LatticeModel.D3Q19,
             collision=CollisionModel.BGK,  # spec: BGK
             resolution=d_cells,  # D cells across the diameter
-            domain_padding=(pad,) * 6 if pad is not None else None,  # None = auto: bbox x3 (streamwise x3.5)
+            domain_padding=(pad,) * 6
+            if pad is not None
+            else None,  # None = auto: bbox x3 (streamwise x3.5)
             max_steps=steps,
             warmup_steps=None,
             snapshot_interval=10**9,  # no field snapshots (memory); forces only
@@ -156,7 +158,7 @@ def run_case(
     cl = np.array([e.get("cl", float("nan")) for e in log], dtype=float)
     n = cd_mem.size
     tail100 = cd_mem[-100:] if n >= 100 else cd_mem
-    tail30 = cd_mem[-max(10, n // 3):]
+    tail30 = cd_mem[-max(10, n // 3) :]
     got = {
         "Cd_MEM_last100": float(np.nanmean(tail100)),
         "Cd_MEM_last30pct": float(np.nanmean(tail30)),
@@ -197,14 +199,20 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--Re", default="10", help="Reynolds number (single value for this case)")
     ap.add_argument("--D", default="40", help="cells across diameter")
-    ap.add_argument("--method", default="mem", choices=["mem"], help="force method (spec: momentum_exchange)")
+    ap.add_argument(
+        "--method", default="mem", choices=["mem"], help="force method (spec: momentum_exchange)"
+    )
     ap.add_argument("--steps", default=None, help="override steps (int)")
     ap.add_argument("--out", default=str(REPO_ROOT / "runs" / "LBM-SPHERE-DRAG-RE10"))
     ap.add_argument("--smoke", action="store_true", help="tiny 200-step Re=10 D=40 pipeline check")
-    ap.add_argument("--save-field", action="store_true", help="save final macroscopic field (report figure)")
+    ap.add_argument(
+        "--save-field", action="store_true", help="save final macroscopic field (report figure)"
+    )
     ap.add_argument("--pad", default="1.5", help="domain padding in units of D (all 6 faces)")
     ap.add_argument("--u_lb", type=float, default=None, help="override lattice velocity u_lb")
-    ap.add_argument("--u_in", type=float, default=None, help="alias for --u_lb (lattice inlet velocity)")
+    ap.add_argument(
+        "--u_in", type=float, default=None, help="alias for --u_lb (lattice inlet velocity)"
+    )
     ap.add_argument("--nu", type=float, default=None, help="override lattice viscosity nu_lb")
     args = ap.parse_args()
     if args.u_in is not None:
@@ -230,7 +238,10 @@ def main() -> int:
         tag = f"re{re:g}_d{d}"
         print(f"=== LBM-SPHERE-DRAG-RE10 {tag} steps={steps} ===", flush=True)
         rec = run_case(
-            re, d, steps, out_root / tag,
+            re,
+            d,
+            steps,
+            out_root / tag,
             save_field=args.save_field,
             pad=pad_val,
             u_lb=args.u_lb,

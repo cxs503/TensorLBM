@@ -18,8 +18,8 @@ Five machine-checkable deliverables (see ``docs/FSI_ADDED_MASS_INSTABILITY.md``)
 
 Usage
 -----
-    python scripts/fsi_added_mass_campaign.py --out artifacts/fsi_added_mass --workers 8
-    python scripts/fsi_added_mass_campaign.py --mode domain --workers 3
+    python development/verification/p49-n02-fsi-added-mass/fsi_added_mass_campaign.py --out artifacts/fsi_added_mass --workers 8
+    python development/verification/p49-n02-fsi-added-mass/fsi_added_mass_campaign.py --mode domain --workers 3
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "src"))
 
 from tensorlbm.fsi_added_mass import (  # noqa: E402
     HeavingDiskPartitioned,

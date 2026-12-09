@@ -17,7 +17,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "air_layer_drag"
 
 
@@ -98,7 +98,7 @@ def main() -> int:
     md = f"""# IN30-N03 · 船底气层/微气泡减阻：覆盖率-减阻率-净功率收益闭包（LBM 两相）
 
 **模块**：`src/tensorlbm/air_layer_drag/`（新建领域包） ·
-**驱动**：`scripts/air_layer_drag_campaign.py` ·
+**驱动**：`development/verification/in30-n03-air-layer-drag/air_layer_drag_campaign.py` ·
 **数据**：`artifacts/air_layer_drag/results.json`（sha256
 `{hashlib.sha256((ART / 'results.json').read_bytes()).hexdigest()[:16]}…`）·
 **墙钟** {f(res['wall_clock_s'], 4)} s · **判据证据等级**：见第 6 节逐条。
@@ -277,8 +277,8 @@ DR 序列：{", ".join(f(x, 4) for x in dr_qg)}；
 ## 7 复现
 
 ```bash
-python scripts/air_layer_drag_campaign.py --procs 16      # 全量（约 8 min / 16 核）
-python scripts/air_layer_drag_literature_check.py          # 闸 (e)
+python development/verification/in30-n03-air-layer-drag/air_layer_drag_campaign.py --procs 16      # 全量（约 8 min / 16 核）
+python development/verification/in30-n03-air-layer-drag/air_layer_drag_literature_check.py          # 闸 (e)
 pytest tests/test_air_layer_drag.py -q                     # 闸 (a)(b)(c)+经济性
 ```
 """

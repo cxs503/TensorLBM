@@ -68,9 +68,7 @@ def main() -> int:
         if c["diverged"]:
             notes.append(f"Re={re}: run diverged")
         if not ok_out[f"Cd_Re{re}"]:
-            notes.append(
-                f"Re={re}: |err|={err_out[f'Cd_Re{re}'] * 100:.2f}% > {tol * 100:.0f}%"
-            )
+            notes.append(f"Re={re}: |err|={err_out[f'Cd_Re{re}'] * 100:.2f}% > {tol * 100:.0f}%")
     notes.append(
         "ref 核对: spec 原值 41.52 (Re=10) 为 10 倍小数点错位，核对值 4.151066；"
         "Schiller-Naumann: Cd=24/Re*(1+0.15*Re^0.687), Clift/Grace/Weber 1978 Ch.2。"
@@ -109,8 +107,10 @@ def main() -> int:
     out.write_text(json.dumps(verdict_doc, indent=2, ensure_ascii=False) + "\n")
     print(f"verdict={verdict} -> {out}")
     for k in sorted(err_out):
-        print(f"  {k}: got={got_out[k]:.5f} ref={ref_out[k]:.5f} "
-              f"err={err_out[k] * 100:+.2f}% ok={ok_out[k]}")
+        print(
+            f"  {k}: got={got_out[k]:.5f} ref={ref_out[k]:.5f} "
+            f"err={err_out[k] * 100:+.2f}% ok={ok_out[k]}"
+        )
     return 0
 
 

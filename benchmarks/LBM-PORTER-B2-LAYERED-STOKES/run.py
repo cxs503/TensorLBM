@@ -107,7 +107,9 @@ def main(argv=None) -> int:
         # half-way (verified): H = ny-2, h = (ny-2)/2
         ref_hw = layered_poiseuille(ny, (ny - 2) / 2.0, G, nu_lower, nu_upper, H=float(ny - 2))
         # discrete half-way profile (sampled at the lattice rows, y = j - 0.5)
-        ref_hw_rec = layered_reference(ny, dict(H=float(ny - 2), h=(ny - 2) / 2.0), G, nu_lower, nu_upper)
+        ref_hw_rec = layered_reference(
+            ny, dict(H=float(ny - 2), h=(ny - 2) / 2.0), G, nu_lower, nu_upper
+        )
         prof_hw = sample_profile(ref_hw_rec, 0.5, ny)
         Q_hw_disc = float(sum(prof_hw))
         u_ifc_hw_row = float(prof_hw[ny // 2])  # u(15.5) at row 16
@@ -189,12 +191,12 @@ def main(argv=None) -> int:
         json.dump(record, fh, indent=1)
 
     print("\n" + "=" * 78)
-    print(f"verdict: {verdict}  (tolerance {tol*100:.0f}% on Q_total, all M must pass)")
+    print(f"verdict: {verdict}  (tolerance {tol * 100:.0f}% on Q_total, all M must pass)")
     for r in runs:
         print(
             f"M={r['M']:5.1f}  Q_sim={r['Q_sim']:.6f}  "
-            f"vs cell-centre {r['ref_cellcentre']['Q_total']:.6f} ({r['err_Q_cellcentre']*100:+.2f}%)  "
-            f"vs half-way {r['ref_halfway']['Q_total']:.6f} ({r['err_Q_halfway']*100:+.2f}%)  "
+            f"vs cell-centre {r['ref_cellcentre']['Q_total']:.6f} ({r['err_Q_cellcentre'] * 100:+.2f}%)  "
+            f"vs half-way {r['ref_halfway']['Q_total']:.6f} ({r['err_Q_halfway'] * 100:+.2f}%)  "
             f"u_ifc_sim={r['u_ifc_sim']:.6f}  steady={r['steady']}  phi={r['phi_contrast']:.3f}"
         )
     print("=" * 78)

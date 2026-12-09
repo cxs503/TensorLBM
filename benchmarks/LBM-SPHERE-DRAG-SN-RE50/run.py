@@ -132,11 +132,14 @@ def run_case(
     # Window-mean Cd over last window_frac of samples
     n_win = max(1, int(n * window_frac))
     win = cd_total[-n_win:]
-    cd_window = sum(e for e in win if not math.isnan(e)) / max(1, sum(1 for e in win if not math.isnan(e)))
+    cd_window = sum(e for e in win if not math.isnan(e)) / max(
+        1, sum(1 for e in win if not math.isnan(e))
+    )
     cd_prev = (
         sum(e for e in cd_total[-2 * n_win : -n_win] if not math.isnan(e))
         / max(1, sum(1 for e in cd_total[-2 * n_win : -n_win] if not math.isnan(e)))
-        if n >= 2 * n_win else None
+        if n >= 2 * n_win
+        else None
     )
     drift_pct = (cd_window - cd_prev) / cd_prev * 100.0 if cd_prev and cd_prev != 0 else None
 
@@ -187,6 +190,7 @@ def run_case(
 
 def main() -> None:
     import argparse
+
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", required=True, help="output JSON path")
     ap.add_argument("--D", type=int, default=40)

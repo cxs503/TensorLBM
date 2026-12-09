@@ -6,6 +6,28 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m30991 IBM cylinder ledger](migrations/m30991-ibm-cylinder-placement-2026-12-09.json)
+archives the campaign code and tests, keeps the published report byte-identical,
+and records the unpopulated tables and missing results.
+
+The [m7867 N10 scalar transport tools ledger](migrations/m7867-n10-scalar-tools-2026-12-09.json)
+archives the original aggregation and report renderers with the publication
+helper. The published report retains its original bytes and URL.
+
+The [m30899 Porter layered Stokes ledger](migrations/m30899-porter-root-repair-2026-12-09.json)
+archives eleven root-level development probes introduced by #3348, records the
+lint repair, and keeps the case contract and recorded verdict discoverable.
+
+The [3-D differentiable LBM envelope ledger](migrations/difflbm3d-envelope-tools-2026-12-09.json)
+archives the cost-envelope driver and renderer from the m20072 delivery.
+The published report keeps its URL. The later audit of m20141 remains a
+separate historical record.
+
+The [SUBOFF closed-loop tools ledger](migrations/suboff-l2-closed-loop-tools-2026-12-09.json)
+archives the three closed-loop drivers with their reports and original source
+checksums. The serving walkthrough retains its documented entry point. The
+ledger records the unavailable corpus, model bundles, and run results.
+
 The [P338W3-N05 wave–ice report ledger](migrations/p338w3-n05-wave-ice-report-tool-2026-12-09.json)
 archives the report renderer, preserves the published URL, and indexes the
 original report JSON and figure gaps.
@@ -267,6 +289,10 @@ The [thermal root-evidence extension](migrations/thermal-root-evidence-extension
 
 The [thermal concurrent-main repair ledger](migrations/thermal-concurrent-main-repair-2026-12-01.json) preserves the additional contact-temperature-jump record and verifies format/import-only conflict resolution against the latest canonical source.
 
+The [P49-N02 added-mass ledger](migrations/p49-n02-fsi-added-mass-toolchain-2026-12-09.json) archives all four historical tools together. It links their current commands, stable report, and unavailable original outputs.
+
+The [IN30-N03 air-layer drag ledger](migrations/in30-n03-air-layer-drag-toolchain-2026-12-09.json) archives three historical tools as a batch and links them from the case index. It preserves the published report URL and records the missing original outputs.
+
 The [P248-N02 subvoxel-measure ledger](migrations/p248-n02-subvoxel-toolchain-2026-12-09.json) archives the campaign and report tools together, preserves the published report URL, and records the missing original run outputs.
 
 The [P35-N3 wave probe study driver ledger](migrations/p35-n3-wave-probe-study-driver-2026-12-09.json) archives the historical driver and links the related experiments. It records the original source bytes, the published report URL, and the missing result and figure files.
@@ -388,6 +414,8 @@ records the original objects and compatibility checks for the CH6 card,
 maneuvering report figures and W31 transcription evidence.
 
 The [m15884 board and intelligence design ledger](migrations/dfg-board-and-drop-design-records-2026-11-27.json) preserves two internal historical work folders and links their evidence from existing cases. It also records the baseline reanalysis failure and incomplete NEBB evidence which prevent XVAL root retirements.
+
+The [P49-N01 wave-tank driver ledger](migrations/p49-n01-wave-tank-driver-handoff-2026-12-09.json) places the historical driver alongside the archived report helper. The published report and command remain accessible. The ledger records the missing original run data and figures.
 
 The [historical campaign report script handoff ledger](migrations/historical-campaign-report-script-handoff-2026-11-28.json) archives seven one-off report helpers and registers original paths, compatible CLI help and missing historical inputs while keeping published reports stable.
 
