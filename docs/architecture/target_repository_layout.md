@@ -6,6 +6,11 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [SUBOFF closed-loop tools ledger](migrations/suboff-l2-closed-loop-tools-2026-12-09.json)
+archives the three closed-loop drivers with their reports and original source
+checksums. The serving walkthrough retains its documented entry point. The
+ledger records the unavailable corpus, model bundles, and run results.
+
 The [P338W3-N05 wave–ice report ledger](migrations/p338w3-n05-wave-ice-report-tool-2026-12-09.json)
 archives the report renderer, preserves the published URL, and indexes the
 original report JSON and figure gaps.

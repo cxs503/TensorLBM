@@ -8,7 +8,7 @@
   adjudication from the raw read-only datasets, decomposes every claim per
   design axis, and adds a certified-region search mode whose output IS
   certifiable.
-- Provenance: `scripts/l2_closed_loop_certify.py` imports the demo module
+- Provenance: `development/verification/suboff-l2-closed-loop/l2_closed_loop_certify.py` imports the demo module
   (`Evaluator`, `run_search`, `truth_at_re`) and the serving walkthrough —
   zero copied search code, zero new LBM, datasets read-only. Machine
   evidence of THIS run: `/srv/tensor/shared/runs/l2_loop_certify_20260908/`
@@ -18,10 +18,10 @@
 ## The story in one command
 
 ```
-python scripts/l2_closed_loop_certify.py            # full: replay + certify
-python scripts/l2_closed_loop_certify.py --truth-only   # label gates, no GPU
-python scripts/l2_closed_loop_certify.py --verify       # re-render + gate recheck
-python scripts/l2_closed_loop_certify.py --check-doc docs/l2_loop_certify_20260908.md
+python development/verification/suboff-l2-closed-loop/l2_closed_loop_certify.py            # full: replay + certify
+python development/verification/suboff-l2-closed-loop/l2_closed_loop_certify.py --truth-only   # label gates, no GPU
+python development/verification/suboff-l2-closed-loop/l2_closed_loop_certify.py --verify       # re-render + gate recheck
+python development/verification/suboff-l2-closed-loop/l2_closed_loop_certify.py --check-doc docs/l2_loop_certify_20260908.md
 ```
 
 ## Gates (all must be true, checked in-run and by `--verify`)

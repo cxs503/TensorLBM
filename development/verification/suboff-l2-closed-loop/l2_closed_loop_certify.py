@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """L3 closed-loop claim CERTIFICATION — decompose and certify every claim of
-``scripts/l2_closed_loop_demo.py`` against the accumulated campaign truth.
+``development/verification/suboff-l2-closed-loop/l2_closed_loop_demo.py`` against the accumulated campaign truth.
 
 The 2026-09-08 closed-loop demo reported surrogate-driven C_D savings at
 Re = 200 (greedy -2.01 %, LCB -1.88 % vs the corpus-best anchor row 233).
@@ -37,10 +37,10 @@ Truth sources (ALL read-only, no new LBM anywhere):
 
 Usage (5090 defaults):
 
-    python scripts/l2_closed_loop_certify.py
-    python scripts/l2_closed_loop_certify.py --truth-only     # truth gates, no GPU
-    python scripts/l2_closed_loop_certify.py --verify         # render + gate recheck
-    python scripts/l2_closed_loop_certify.py --check-doc docs/l2_loop_certify_20260908.md
+    python development/verification/suboff-l2-closed-loop/l2_closed_loop_certify.py
+    python development/verification/suboff-l2-closed-loop/l2_closed_loop_certify.py --truth-only     # truth gates, no GPU
+    python development/verification/suboff-l2-closed-loop/l2_closed_loop_certify.py --verify         # render + gate recheck
+    python development/verification/suboff-l2-closed-loop/l2_closed_loop_certify.py --check-doc docs/l2_loop_certify_20260908.md
 """
 
 from __future__ import annotations
@@ -56,8 +56,8 @@ from typing import Any
 import h5py
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-for _p in (ROOT / "src", ROOT / "scripts"):
+ROOT = Path(__file__).resolve().parents[3]
+for _p in (ROOT / "src", ROOT / "scripts", Path(__file__).resolve().parent):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 

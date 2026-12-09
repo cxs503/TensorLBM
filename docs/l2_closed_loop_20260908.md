@@ -17,8 +17,8 @@
 ## The story in one command
 
 ```
-python scripts/l2_closed_loop_demo.py            # 5090 defaults
-python scripts/l2_closed_loop_demo.py --device cpu --out /tmp/cl.json
+python development/verification/suboff-l2-closed-loop/l2_closed_loop_demo.py            # 5090 defaults
+python development/verification/suboff-l2-closed-loop/l2_closed_loop_demo.py --device cpu --out /tmp/cl.json
 ```
 
 Mission: **minimise C_D** at ONE fixed condition — hull `full`, Re = 200.0,

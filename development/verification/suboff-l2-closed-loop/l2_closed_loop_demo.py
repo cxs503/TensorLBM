@@ -30,8 +30,8 @@ no new LBM runs, every number tagged by origin (surrogate vs truth):
 
 Usage (paths default to the 5090 production layout; every one is a flag):
 
-    python scripts/l2_closed_loop_demo.py
-    python scripts/l2_closed_loop_demo.py --device cpu \\
+    python development/verification/suboff-l2-closed-loop/l2_closed_loop_demo.py
+    python development/verification/suboff-l2-closed-loop/l2_closed_loop_demo.py --device cpu \\
         --out /tmp/closed_loop.json --report /tmp/closed_loop.md
 """
 
@@ -47,8 +47,8 @@ from typing import Any
 import numpy as np
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
-for _p in (ROOT / "src", ROOT / "scripts"):
+ROOT = Path(__file__).resolve().parents[3]
+for _p in (ROOT / "src", ROOT / "scripts", Path(__file__).resolve().parent):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
