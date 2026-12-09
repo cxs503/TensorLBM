@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m16921 cavity audit handoff](migrations/m16921-cavity-audit-driver-2026-12-10.json)
+places the historical driver under development and preserves its published
+command, report and default output path.
+
 The [m30931 sphere-drag ladder ledger](migrations/m30931-sphere-drag-ladder-intake-2026-12-10.json)
 registers its failed Re=10 arm, unscored Re=50 arm and cited Re=100 history as
 one ladder with its original criterion, independent of the single-case runs.
