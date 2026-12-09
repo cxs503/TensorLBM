@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "main_revision": "377a2017c48d46d209048e49ac8eb432cbb2644c",
+  "main_tree": "e18cd62719af133ba0bbfb0e3f73dd8803a16afb",
+  "candidate_base_revision": "42d994050c5445caa17d71d6991171160e99436a",
+  "canonical_source_tree": "896ffe6432de8b47218ca2728df2b195b8c5a508",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "main_tracked_script_paths": 347,
+  "tracked_script_paths_before": 344,
+  "tracked_script_paths_after": 341,
+  "entries": [
+    {
+      "old_path": "scripts/air_layer_drag_campaign.py",
+      "new_path": "development/verification/in30-n03-air-layer-drag/air_layer_drag_campaign.py",
+      "mode": "100644",
+      "original_git_blob": "b1f767f4b1b21816513a7fd06db7d0f1a87c9184",
+      "original_sha256": "97b0f17327953b431735e0165c95de74d4f694e9b96fa3c18a6790f54bbea898",
+      "current_sha256": "f78a39ae207251e9c27ca3913bce04208ca8f063d27080646f1d13482be8ee40",
+      "original_size_bytes": 16449,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/377a2017c48d46d209048e49ac8eb432cbb2644c/scripts/air_layer_drag_campaign.py"
+    },
+    {
+      "old_path": "scripts/air_layer_drag_literature_check.py",
+      "new_path": "development/verification/in30-n03-air-layer-drag/air_layer_drag_literature_check.py",
+      "mode": "100644",
+      "original_git_blob": "d688109b655a1314210bd4fad9394548f1b471aa",
+      "original_sha256": "d632d290b85d3b25fb5375d7f46522bbedba31306bfe33ee17353247bfc8f865",
+      "current_sha256": "7fab3b9bc42ffcd226796f1dc956df4b82285586ac64876de174e1124c4205b7",
+      "original_size_bytes": 2881,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/377a2017c48d46d209048e49ac8eb432cbb2644c/scripts/air_layer_drag_literature_check.py"
+    },
+    {
+      "old_path": "scripts/air_layer_drag_report.py",
+      "new_path": "development/verification/in30-n03-air-layer-drag/air_layer_drag_report.py",
+      "mode": "100644",
+      "original_git_blob": "fc44310b7e11e6387ca1d026fa6416ba7e35a905",
+      "original_sha256": "166a644212ce5b35bf5f13927728d3a4d8eb9276fa1a2366b463da46f7a3e009",
+      "current_sha256": "dedc8f3e580c5c59efea937b90621a81a3cc9ca8bf55c93a63346a723a466323",
+      "original_size_bytes": 17043,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/377a2017c48d46d209048e49ac8eb432cbb2644c/scripts/air_layer_drag_report.py"
+    },
+    {
+      "old_path": "docs/IN30_N03_AIR_LAYER_DR.md",
+      "new_path": "docs/IN30_N03_AIR_LAYER_DR.md",
+      "mode": "100644",
+      "original_git_blob": "e1e33ebf78b1f284f1c58ad5bffc46e7af8c3274",
+      "original_sha256": "ab6862ddd4619623249c35d1d9c8464879c6b091fbd46feb6c08181086b41283",
+      "current_sha256": "0fafb883b9c960441de04ec5d1d7350eb6f3cb6e00dc511e985154acc3865a62",
+      "original_size_bytes": 12655,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/377a2017c48d46d209048e49ac8eb432cbb2644c/docs/IN30_N03_AIR_LAYER_DR.md"
+    },
+    {
+      "old_path": "tests/test_air_layer_drag.py",
+      "new_path": "tests/test_air_layer_drag.py",
+      "mode": "100644",
+      "original_git_blob": "d98369b658ac5ce09f1512dc669e7f976c588f60",
+      "original_sha256": "ee6fb5bb51282df5beb74ddd5a9d43638770a7a1639e5fe0adae65ed230bcf80",
+      "current_sha256": "4d81ec76b8c21ffb6a5bd1d3a56129451a44b4009b983bc3f4a7b85eb356cc21",
+      "original_size_bytes": 8848,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/377a2017c48d46d209048e49ac8eb432cbb2644c/tests/test_air_layer_drag.py"
+    },
+    {
+      "old_path": "benchmarks/air_layer_drag/README.md",
+      "new_path": "benchmarks/air_layer_drag/README.md",
+      "mode": "100644",
+      "original_git_blob": "b412feee19c9ac28ee881343f55de7958c49d53b",
+      "original_sha256": "25a9eaaed737f0355f2221c4d585f3efb2c7555e8fe1fcaa88c955f970f9f3a7",
+      "current_sha256": "445fb561006cff03d0d5006a2478611b1dc924032d2ab57f202db67d1f1bfb69",
+      "original_size_bytes": 557,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/377a2017c48d46d209048e49ac8eb432cbb2644c/benchmarks/air_layer_drag/README.md"
+    }
+  ],
+  "original_delivery": "https://github.com/cxs503/TensorLBM/commit/521394bfebea60e923b9cdd4df0f58576e29aa9e",
+  "compatibility": {
+    "tracked_reference": {
+      "old_path": "benchmarks/air_layer_drag/reference/air_lubrication_reference_points.json",
+      "new_path": "benchmarks/air_layer_drag/reference/air_lubrication_reference_points.json",
+      "mode": "100644",
+      "original_git_blob": "349d3e34f258867f3eb34f3125887781bfff639a",
+      "original_sha256": "21b0ee54e120524edf8afe4b9cfa2a03cc11bc96e3c9c86fd1eaa8835b7eb78b",
+      "current_sha256": "21b0ee54e120524edf8afe4b9cfa2a03cc11bc96e3c9c86fd1eaa8835b7eb78b",
+      "original_size_bytes": 2229,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/377a2017c48d46d209048e49ac8eb432cbb2644c/benchmarks/air_layer_drag/reference/air_lubrication_reference_points.json"
+    },
+    "report_and_benchmark_index": [
+      "docs/IN30_N03_AIR_LAYER_DR.md",
+      "benchmarks/air_layer_drag/README.md"
+    ],
+    "commands": [
+      "python development/verification/in30-n03-air-layer-drag/air_layer_drag_campaign.py",
+      "python development/verification/in30-n03-air-layer-drag/air_layer_drag_literature_check.py",
+      "python development/verification/in30-n03-air-layer-drag/air_layer_drag_report.py"
+    ],
+    "output_directory": "artifacts/air_layer_drag",
+    "historical_payload_path": "/tmp/report.json",
+    "runtime_dependencies": [
+      "Python",
+      "NumPy",
+      "Matplotlib for campaign plots",
+      "Pillow for report figure embedding",
+      "canonical tensorlbm.air_layer_drag"
+    ],
+    "verified": [
+      "Original and relocated modules import outside the checkout.",
+      "Reversing only root-depth and command path edits recovers the three original modules and the original published report.",
+      "Campaign CLI help matches after normalizing the checkout and command paths.",
+      "Both original and relocated literature and report tools explicitly fail on the same absent results.json before writing output."
+    ],
+    "campaign_help_sha256": "e1990f1ac6982762216c3f511c0d03cfcb53630dbab17d12027bb11692cad0e2"
+  },
+  "unavailable_outputs": [
+    "artifacts/air_layer_drag/results.json",
+    "artifacts/air_layer_drag/literature_check.json",
+    "artifacts/air_layer_drag/fig1_laplace_law.png",
+    "artifacts/air_layer_drag/fig2_dr_vs_theta.png",
+    "artifacts/air_layer_drag/fig3_dr_vs_cq.png",
+    "artifacts/air_layer_drag/fig4_net_power.png"
+  ],
+  "historical_replay": "The source delivery has no artifacts/air_layer_drag directory. The original run inputs were not replaced and the full campaign was not run.",
+  "scientific_acceptance": "not_evaluated"
+}

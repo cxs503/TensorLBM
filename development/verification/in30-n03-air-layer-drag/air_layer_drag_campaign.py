@@ -7,8 +7,8 @@ numbers), figures under ``artifacts/air_layer_drag/`` and a markdown note under
 
 Usage::
 
-    python scripts/air_layer_drag_campaign.py            # full campaign
-    python scripts/air_layer_drag_campaign.py --quick    # cheap sanity run
+    python development/verification/in30-n03-air-layer-drag/air_layer_drag_campaign.py            # full campaign
+    python development/verification/in30-n03-air-layer-drag/air_layer_drag_campaign.py --quick    # cheap sanity run
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.air_layer_drag.campaign import (  # noqa: E402

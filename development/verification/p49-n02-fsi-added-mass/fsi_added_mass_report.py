@@ -99,10 +99,10 @@ def main(argv=None):
         "module": "src/tensorlbm/fsi_added_mass.py",
         "tests": "tests/test_fsi_added_mass.py",
         "scripts": [
-            "scripts/fsi_added_mass_campaign.py",
-            "scripts/fsi_added_mass_invariance.py",
-            "scripts/fsi_added_mass_figures.py",
-            "scripts/fsi_added_mass_report.py",
+            "development/verification/p49-n02-fsi-added-mass/fsi_added_mass_campaign.py",
+            "development/verification/p49-n02-fsi-added-mass/fsi_added_mass_invariance.py",
+            "development/verification/p49-n02-fsi-added-mass/fsi_added_mass_figures.py",
+            "development/verification/p49-n02-fsi-added-mass/fsi_added_mass_report.py",
         ],
         "artifacts": {
             "campaign": f"{ART}/campaign.json",

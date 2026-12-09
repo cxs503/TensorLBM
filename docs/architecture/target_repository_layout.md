@@ -267,6 +267,10 @@ The [thermal root-evidence extension](migrations/thermal-root-evidence-extension
 
 The [thermal concurrent-main repair ledger](migrations/thermal-concurrent-main-repair-2026-12-01.json) preserves the additional contact-temperature-jump record and verifies format/import-only conflict resolution against the latest canonical source.
 
+The [P49-N02 added-mass ledger](migrations/p49-n02-fsi-added-mass-toolchain-2026-12-09.json) archives all four historical tools together. It links their current commands, stable report, and unavailable original outputs.
+
+The [IN30-N03 air-layer drag ledger](migrations/in30-n03-air-layer-drag-toolchain-2026-12-09.json) archives three historical tools as a batch and links them from the case index. It preserves the published report URL and records the missing original outputs.
+
 The [P248-N02 subvoxel-measure ledger](migrations/p248-n02-subvoxel-toolchain-2026-12-09.json) archives the campaign and report tools together, preserves the published report URL, and records the missing original run outputs.
 
 The [P35-N3 wave probe study driver ledger](migrations/p35-n3-wave-probe-study-driver-2026-12-09.json) archives the historical driver and links the related experiments. It records the original source bytes, the published report URL, and the missing result and figure files.
