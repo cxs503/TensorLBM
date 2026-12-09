@@ -27,18 +27,18 @@ from __future__ import annotations
 import pytest
 import torch
 import torch.nn.functional as F  # noqa: N812
-
-from tensorlbm.autograd_path import InletSpec, OutletSpec, obstacle_force, rollout
-from tensorlbm.boundaries3d import sphere_mask
-from tensorlbm.d3q19 import equilibrium3d
-from tensorlbm.soft_geometry import FunctionalGeometry, SampledGeometry
-from tests.gradcheck_kit import (
+from gradcheck_kit import (
     autograd_of,
     central_fd,
     check_gradient,
     format_sweep,
     rel_error,
 )
+
+from tensorlbm.autograd_path import InletSpec, OutletSpec, obstacle_force, rollout
+from tensorlbm.boundaries3d import sphere_mask
+from tensorlbm.d3q19 import equilibrium3d
+from tensorlbm.soft_geometry import FunctionalGeometry, SampledGeometry
 
 NZ, NY, NX = 8, 10, 20
 CENTRE = (6.0, 5.0, 4.0)  # (cx, cy, cz)
