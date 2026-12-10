@@ -68,7 +68,7 @@ class ClosedChannelConfig:
     kappa: float = 0.2
     Gamma: float = 0.05
     tau_f: float = 1.0
-    tau_f_top: float | None = None   # viscosity of the phi=+1 (top) component
+    tau_f_top: float | None = None  # viscosity of the phi=+1 (top) component
     tau_f_bottom: float | None = None  # viscosity of the phi=-1 (bottom) component
     tau_phi: float = 2.0
     G_x: float = 0.0
@@ -80,8 +80,11 @@ class ClosedChannelConfig:
     @property
     def params(self) -> FreeEnergyBinaryParams:
         return FreeEnergyBinaryParams(
-            A=self.A, kappa=self.kappa, Gamma=self.Gamma,
-            tau_f=self.tau_f, tau_phi=self.tau_phi,
+            A=self.A,
+            kappa=self.kappa,
+            Gamma=self.Gamma,
+            tau_f=self.tau_f,
+            tau_phi=self.tau_phi,
         )
 
     @property
@@ -118,7 +121,10 @@ class FreeEnergyClosedChannel:
         cfg = self.cfg
         if cfg.tau_f_top is None or cfg.tau_f_bottom is None:
             return torch.full_like(phi, cfg.tau_f)
-        return 0.5 * (cfg.tau_f_top + cfg.tau_f_bottom) + 0.5 * (cfg.tau_f_top - cfg.tau_f_bottom) * phi
+        return (
+            0.5 * (cfg.tau_f_top + cfg.tau_f_bottom)
+            + 0.5 * (cfg.tau_f_top - cfg.tau_f_bottom) * phi
+        )
 
     # ------------------------------------------------------------------ setup
     def init_stratified(self, y0: float | None = None) -> None:
@@ -180,9 +186,7 @@ class FreeEnergyClosedChannel:
             cu = self.cx * ux.view(1, *ux.shape) + self.cy * uy.view(1, *uy.shape)
             ciF = self.cx * fx + self.cy * fy
             uF = (ux * fx + uy * fy).view(1, *ux.shape)
-            src = (1.0 - 0.5 / tau_f) * self.w * (
-                3.0 * ciF + 9.0 * cu * ciF - 3.0 * uF
-            )
+            src = (1.0 - 0.5 / tau_f) * self.w * (3.0 * ciF + 9.0 * cu * ciF - 3.0 * uF)
             f_post = f_post + src
 
         # streaming: periodic in x and y, then half-way bounce-back on the wall rows
