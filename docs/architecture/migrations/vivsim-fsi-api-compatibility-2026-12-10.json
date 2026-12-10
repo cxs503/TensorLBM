@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "4c93d63306fbefdee04bfe77e74e081f49bcc6a2",
+  "baseline_tree": "231181a28cd5dfeb8b1dfd11896b617271c829cb",
+  "ci_reproduction": "https://github.com/cxs503/TensorLBM/actions/runs/48540494609/job/149131038624",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entry": {
+    "old_path": "benchmarks/xval_vivsim_fsi_fixed_point/run_xval.py",
+    "new_path": "benchmarks/xval_vivsim_fsi_fixed_point/run_xval.py",
+    "original_git_blob": "c4f7b8d74a4e94adba121cbcb72488c24ef3ac35",
+    "original_sha256": "d4646bae7d1029dbac945ed1d57635770069b32aa29f896d7109c3e89af03f2d",
+    "candidate_sha256": "25b2f93e562fb83441f7a56a426e287a5ec09ef56ee8a5d6c1547a0f05416925",
+    "compatibility": "Explicit and wet-mass calls without an explicit theta split no longer send the optional theta keyword. Theta-dependent calls continue to request theta directly from the solver."
+  },
+  "published_artifact_sha256": {
+    "benchmarks/xval_vivsim_fsi_fixed_point/REPORT.md": "503e4b326bd282102e3a67157a764a87060b86a1b87b8a2d546bd91aee699a89",
+    "benchmarks/xval_vivsim_fsi_fixed_point/DIFF_OSS_VS_TENSORLBM.md": "764ff70931b62dbd60b3b19ca9032288ad7b5d1f6fbec690961bed33afebb4b2",
+    "benchmarks/xval_vivsim_fsi_fixed_point/artifacts/xval_fsi_fixed_point.json": "ca932c060234d253b26065e1b5aa327189a7ca60eb7efcb1d93424f4c6a36bf1"
+  },
+  "reports_and_results_retained_byte_identical": true,
+  "command": "python -m pytest -q tests/test_xval_vivsim_fsi_fixed_point.py",
+  "local_baseline": {
+    "passed": 9,
+    "failed": 5
+  },
+  "local_candidate": {
+    "passed": 13,
+    "failed": 1,
+    "remaining_failure": "test_theta_split_is_exact_for_the_fixed_point",
+    "reason": "The current canonical solve_partitioned_1d signature has no theta argument or theta_split variant."
+  },
+  "external_reference": "Pinned vendored vivsim dyn.py with the repository's NumPy compatibility backend. The canonical TensorLBM solver ran without replacement.",
+  "whole_case_current_acceptance": "not_evaluated"
+}
