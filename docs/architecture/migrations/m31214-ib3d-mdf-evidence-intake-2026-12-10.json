@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "source_pr": 3365,
+  "baseline_commit": "b52b51e330b403a7c3d4f56b15f23b951b06d699",
+  "baseline_tree": "d13c515e3c62e9b13d260d5a894608716e6022ca",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_roots": [],
+  "entries": [
+    {
+      "old_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/case.json",
+      "new_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/case.json",
+      "original_blob": "6aec57e4ea546f736e0054f0611f1961883be5fd",
+      "original_sha256": "c42685481e85b8ca15ec07d8870c113841954bc5ef88773af656ba9ca696eea8",
+      "candidate_sha256": "c42685481e85b8ca15ec07d8870c113841954bc5ef88773af656ba9ca696eea8"
+    },
+    {
+      "old_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/report.json",
+      "new_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/report.json",
+      "original_blob": "0d45bb829947a9fa263f12b5445b8d998400c8e8",
+      "original_sha256": "6551422f3a1cbb9ecc912b75396f24debce162ded35952eece373c02146a333c",
+      "candidate_sha256": "6551422f3a1cbb9ecc912b75396f24debce162ded35952eece373c02146a333c"
+    },
+    {
+      "old_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/verdict.json",
+      "new_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/verdict.json",
+      "original_blob": "77cc014ef532476f0667b036e437a203066be05e",
+      "original_sha256": "896b3ecc4247b17b46e0b7e8a122db7bcc874ea4e2d69e39159ad0df6ea41b22",
+      "candidate_sha256": "896b3ecc4247b17b46e0b7e8a122db7bcc874ea4e2d69e39159ad0df6ea41b22"
+    },
+    {
+      "old_path": "benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts/physics_LBM-IB3D-MDF-SPH-RE100.json",
+      "new_path": "benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts/physics_LBM-IB3D-MDF-SPH-RE100.json",
+      "original_blob": "dbdef94fa534399c97bf856e6b4569e195c1d6a0",
+      "original_sha256": "2c0eda2ca6576a682d39f22d8cfbf7ef040772950cd1b90f31540856740bab2c",
+      "candidate_sha256": "2c0eda2ca6576a682d39f22d8cfbf7ef040772950cd1b90f31540856740bab2c"
+    },
+    {
+      "old_path": "benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts/physics_LBM-IB3D-MDF-SPH-RE100-LONG.json",
+      "new_path": "benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts/physics_LBM-IB3D-MDF-SPH-RE100-LONG.json",
+      "original_blob": "6278d71de4598e732cbbfb01267fe1ded644e499",
+      "original_sha256": "65384ba5c656a56cbc388c6eddffdc5791cfec2ccad1ee960501941f0040446a",
+      "candidate_sha256": "65384ba5c656a56cbc388c6eddffdc5791cfec2ccad1ee960501941f0040446a"
+    },
+    {
+      "old_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/run_artifact_full4000.json",
+      "new_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/run_artifact_full4000.json",
+      "original_blob": "ca86ddeb56374cde67c4b1442dfd738b93d3f6c7",
+      "original_sha256": "4bfb9d82551ae13950b82d01eeea1cc8811c03c4cbb47f03155d9a8f9c69cd19",
+      "candidate_sha256": "4bfb9d82551ae13950b82d01eeea1cc8811c03c4cbb47f03155d9a8f9c69cd19"
+    },
+    {
+      "old_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/run.py",
+      "new_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/run.py",
+      "original_blob": "cc76ec2021378b3ed73efa570541778bb2881999",
+      "original_sha256": "158bfa45bae6856ff53b7f781235555cb3d882f897e5cdaaea69bd2684b8c1f1",
+      "candidate_sha256": "fd0d7cdfdb5295e9f65be9acdd1b4dc5236bf7d565ec3900b7c8d0030bd47432"
+    },
+    {
+      "old_path": "benchmarks/xval_ib3d_diffuse_interface_mdf/run_xval.py",
+      "new_path": "benchmarks/xval_ib3d_diffuse_interface_mdf/run_xval.py",
+      "original_blob": "24c02e88108e50013b8c2e4cbf95a3908877c5bd",
+      "original_sha256": "16da446bd8ed7f2d005fc6420be5739e5fdf825ec52f70c3940092052c26dbb0",
+      "candidate_sha256": "2a262ea3b2de0211b59b855e29c2b589c110131331eef97309e5bb0187c4dd5d"
+    },
+    {
+      "old_path": "benchmarks/xval_ib3d_diffuse_interface_mdf/make_figures_r2.py",
+      "new_path": "benchmarks/xval_ib3d_diffuse_interface_mdf/make_figures_r2.py",
+      "original_blob": "fda9668ca9c80258047f52e3b049240a5b2012b1",
+      "original_sha256": "04186a51116273f3142a3a2908e4ee2288b4dac3c61611bd6965b7e4ebeccbdf",
+      "candidate_sha256": "917d20168e3c27e1056127d3ea56b241f0ed7903fc373de87ada0ce6bbf9b069"
+    },
+    {
+      "old_path": "tests/test_ib3d_mdf_re100.py",
+      "new_path": "tests/test_ib3d_mdf_re100.py",
+      "original_blob": "84690eaf621099279635953b47a70f2945fefbea",
+      "original_sha256": "5cd473c21ccfa3ebd661f54af5d6c75c0f6eedd4482a2b4aadd9f83667a834ee",
+      "candidate_sha256": "eb8dc7aa67d4db6ecfd9b35e445929509328359e34748987f583aedf1364c094"
+    }
+  ],
+  "stored_scopes": [
+    {
+      "scope": "r3",
+      "path": "benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts/physics_LBM-IB3D-MDF-SPH-RE100.json",
+      "n_iter": 1,
+      "accumulate": true,
+      "last_observed_step": 4000,
+      "grid_zyx": [
+        24,
+        28,
+        32
+      ],
+      "nominal": {
+        "re": 100,
+        "cd": 1.0917310910948732,
+        "drive_error": -0.05149160148551483,
+        "marker_error": -0.25714043110845963
+      },
+      "measured": {
+        "re": 105.48765510320663,
+        "cd": 1.0651219470630842,
+        "drive_error": -0.02779572641597346,
+        "marker_error": -0.23858212675792784
+      }
+    },
+    {
+      "scope": "long_different_configuration",
+      "path": "benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts/physics_LBM-IB3D-MDF-SPH-RE100-LONG.json",
+      "n_iter": 5,
+      "accumulate": false,
+      "last_observed_step": 20000,
+      "grid_zyx": [
+        24,
+        28,
+        32
+      ],
+      "first_nonfinite_observed_step": 3000
+    },
+    {
+      "scope": "earlier_4000_step_control",
+      "path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/run_artifact_full4000.json",
+      "n_iter": 5,
+      "accumulate": false,
+      "last_observed_step": 4000,
+      "grid_zyx": [
+        24,
+        28,
+        32
+      ],
+      "nominal": {
+        "re": 100,
+        "cd": 1.0917310910948732,
+        "drive_error": -0.038643676868627935,
+        "marker_error": -0.21271925152735385
+      },
+      "measured": {
+        "re": 105.35928905010223,
+        "cd": 1.0657184294581907,
+        "drive_error": -0.015178344887257115,
+        "marker_error": -0.1935028551913116
+      }
+    }
+  ],
+  "compatibility": {
+    "case_runner": "benchmarks/LBM-IB3D-MDF-SPH-RE100/run.py",
+    "solver_driver": "benchmarks/xval_ib3d_diffuse_interface_mdf/run_xval.py",
+    "dependencies": [
+      "PyTorch",
+      "NumPy",
+      "src/tensorlbm"
+    ],
+    "original_archive_unchanged": true,
+    "dedicated_physics_output_option": "--output",
+    "case_runner_output": "runs/ib3d_mdf_sphere_re100",
+    "output_path_smoke": {
+      "real_steps": 2,
+      "sha256": "fd8bc976b8731e477ccfa0b5f4a1111b5c278e0cc4d96c3790bcd8600fbf22dc",
+      "scope": "Output isolation only"
+    }
+  },
+  "original_claim_check": {
+    "reported_20000_step_stability_supported": false,
+    "reason": "Tracked long record uses five iterations with accumulation disabled and is nonfinite by saved step 3000. R3 recorded one iteration with accumulation and 4000 steps.",
+    "r3_gain": {
+      "reported": 0.1,
+      "present_in_raw_parameters": false
+    }
+  },
+  "scientific_acceptance": "not_accepted",
+  "fresh_cpu_replays": {
+    "source_commit": "d05417a0d7a2ada3936f841a93325e94171e9a76",
+    "source_tree": "8e9e8af69bcf5a28848e57f0cf6417265515ae09",
+    "round_3_command": "python benchmarks/xval_ib3d_diffuse_interface_mdf/run_xval.py --stage physics --impl mdf --kernel peskin4pt --n-iter 1 --accumulate --gain 0.1 --diameter 8 --lateral 3.5 --streamwise 4 --depth 3 --re 100 --speed 0.1 --dtype float32 --max-steps 4000 --report-interval 50 --tag r3-replay-20261210 --verbose --output /tmp/lbm-ib3d-1450/r3-replay.json",
+    "regression_command": "python -m pytest -q tests/test_ib3d_mdf_re100.py --basetemp=/tmp/lbm-ib3d-1450/slow-test",
+    "environment": "Real PyTorch 2.15.0+cpu on x86_64, Python 3.12.16, NumPy 2.3.5, 8 torch threads. The driver emits a fixed JAX metadata label. The MDF physics branch performs geometry, forcing, collision and streaming in NumPy and PyTorch. The vendored import is not used for the time integration.",
+    "results": [
+      {
+        "path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/evidence/cpu-x86_64-r3-replay-2026-12-10.json",
+        "sha256": "d8182b001c0a0a171da85c239dac1e0399180b91aee2a722eda37a1fac2d3a14",
+        "samples": 80,
+        "report_and_drive_feedback_interval": 50,
+        "re_measured": 105.48766311258078,
+        "drive_relative_error_at_measured_re": -0.027796011294946906,
+        "marker_relative_error_at_measured_re": -0.23858361019514374,
+        "drive_relative_error_at_nominal_re": -0.05149191253080321,
+        "marker_relative_error_at_nominal_re": -0.2571419043204437
+      },
+      {
+        "path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/evidence/cpu-x86_64-regression-2026-12-10.json",
+        "sha256": "22832aab03ba8f79cb6549a0e5e1b37c73a23d093bf4f4d2a59fea49bcaeb58a",
+        "samples": 40,
+        "report_and_drive_feedback_interval": 100,
+        "re_measured": 103.9915319532156,
+        "drive_relative_error_at_measured_re": 0.023209242748406834,
+        "marker_relative_error_at_measured_re": -0.2346640428250993,
+        "drive_relative_error_at_nominal_re": 0.004855789901085039,
+        "marker_relative_error_at_nominal_re": -0.2483919850831653
+      }
+    ],
+    "round_3_drive_gate": "passed",
+    "round_3_marker_gate": "failed",
+    "regression_gate": "passed for drive drag with the existing 100-step feedback interval",
+    "long_run": "not_run"
+  }
+}

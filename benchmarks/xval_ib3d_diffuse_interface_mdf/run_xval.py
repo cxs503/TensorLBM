@@ -566,7 +566,8 @@ def stage_physics(args) -> dict:
         },
         "history": history,
     }
-    out = ART / f"physics_{args.tag}.json"
+    out = args.output or ART / f"physics_{args.tag}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, indent=2, default=float))
     print(f"[{args.tag}] Cd_drive={cd_drive_mean:.4f} Cd_marker={cd_marker_mean:.4f} "
           f"ref={ref_sn:.4f} err_drive={payload['results']['error_drive_vs_ref']*100:+.2f}%", flush=True)
@@ -639,7 +640,10 @@ def main(argv=None) -> int:
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--tag", default="")
     parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("--output", type=Path, help="Physics JSON destination")
     args = parser.parse_args(argv)
+    if args.output is not None and args.stage != "physics":
+        parser.error("--output applies only to --stage physics")
 
     if args.stage == "operator":
         payload = stage_operator(ART / "operator_xval.json")
