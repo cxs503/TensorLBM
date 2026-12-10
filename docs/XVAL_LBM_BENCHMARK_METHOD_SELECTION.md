@@ -1,7 +1,7 @@
 # XVAL · LBM benchmark-method-selection：TensorLBM vs OSS（Maarten-vd-Sande/lbm）
 
 **锚点** XVAL-LBM-METHOD-SELECTION-FIRST-EVIDENCE（承接 XVAL-LBM-BENCHMARK-METHOD-SELECTION 第 2 轮） · 第 3 轮 = **第一证据：分辨率梯级 + 参数敏感性**  
-**OSS 基准** `Maarten-vd-Sande/lbm` @ `573a01c4d2e6321f3634ff271adca4ce91872e6f` （源码 sha256 见 `xval/benchmark_method_selection/oss_crosscheck.json`）  
+**OSS 基准** `Maarten-vd-Sande/lbm` @ `573a01c4d2e6321f3634ff271adca4ce91872e6f` （源码 sha256 见 `development/verification/benchmark_method_selection/oss_crosscheck.json`）\
 **判据** owner 精度标准：对标误差 > 15% 不可接受；收敛判据 10%（`predeclared_v2.json` 预注册，本轮回溯沿用、未按结果改）。本文所有数字由 `analyze.py`/`make_report.py` 从 `runs/*/result.json`、`oss_crosscheck.json` 与两份 predeclared 程序化注入（零手抄）。
 
 ---
@@ -22,7 +22,7 @@
 
 | D | 网格 | ν | τ | 步数 | 工件 |
 |---|---|---|---|---|---|
-| 10 | 200×200 | 0.00250 | 0.50750 | 21259 | `xval/benchmark_method_selection/runs/A1_D10/` |
+| 10 | 200×200 | 0.00250 | 0.50750 | 21259 | `development/verification/benchmark_method_selection/runs/A1_D10/` |
 
 **ref 出处（三级，均零手抄）**：
 
@@ -34,19 +34,19 @@
 
 ```
 # 第 2 轮矩阵（5 臂 × D=10）
-bash xval/benchmark_method_selection/run_matrix.sh
+bash development/verification/benchmark_method_selection/run_matrix.sh
 # 第 3 轮分辨率梯级（D=14/D=20；集群版单作业跑完，本地版按 300 s 分块断点续跑）
-bash xval/benchmark_method_selection/run_ladder.sh          # 本地 / 分块
-bash xval/benchmark_method_selection/run_ladder_cluster.sh  # 集群
+bash development/verification/benchmark_method_selection/run_ladder.sh          # 本地 / 分块
+bash development/verification/benchmark_method_selection/run_ladder_cluster.sh  # 集群
 # 聚合 + 出图（含梯级/收敛/差距维持/失败复现）
-python xval/benchmark_method_selection/analyze.py
+python development/verification/benchmark_method_selection/analyze.py
 # 出本报告（数字全注入）
-python xval/benchmark_method_selection/make_report.py
+python development/verification/benchmark_method_selection/make_report.py
 # OSS 源码级对照（执行 OSS 代码本身）
-python xval/benchmark_method_selection/oss_crosscheck.py
+python development/verification/benchmark_method_selection/oss_crosscheck.py
 ```
 
-单臂命令：`python xval/benchmark_method_selection/run_arm.py --arm A2 --D 14`；工件落在 `xval/benchmark_method_selection/runs/<arm>_D<D>/{result.json|fail.json,trace.npz}`。
+单臂命令：`python development/verification/benchmark_method_selection/run_arm.py --arm A2 --D 14`；工件落在 `development/verification/benchmark_method_selection/runs/<arm>_D<D>/{result.json|fail.json,trace.npz}`。
 
 **臂定义**（只改选型旋钮，BC/测力/后处理全部共享）：
 
@@ -164,7 +164,7 @@ St 双估计量互校（判据：|St_fft − St_zc|/St_fft < 5.0%）：
 | **生态摩擦**：节点架构 loongarch64，`pip install numba` 需源码编译 llvmlite 并失败（`error: failed-wheel-build-for-install`） | 本轮实测（OSS 源码 10 处 `@jit` 无法启用） | OSS 全算例端到端对照永久不可行（121 h/臂） | 证据链降级为「单步内核 + 做法移植」，如实申报 |
 | **生态摩擦**：控制面节点（99）属共享机，实测 load≈100–125/128 核 | `cat /proc/loadavg` | 本地并发跑梯级时每臂吞吐掉 2 个数量级（D=14 单臂 >40 min） | 梯级改为集群作业递交 + 本地分块续跑 |
 
-**工件清单**：`xval/benchmark_method_selection/{run_arm.py,run_matrix.sh,run_ladder.sh,run_ladder_cluster.sh,analyze.py,make_report.py,oss_crosscheck.py,predeclared_v2.json,predeclared_v3.json,summary.json,table.csv,oss_crosscheck.json,runs/<arm>_D<D>/{result.json|fail.json,trace.npz},figures/*.png,logs/*.log}`；入口 `benchmarks/xval_method_selection_bench.py`；集成测试 `tests/test_xval_benchmark_method_selection.py`。
+**工件清单**：`development/verification/benchmark_method_selection/{run_arm.py,run_matrix.sh,run_ladder.sh,run_ladder_cluster.sh,analyze.py,make_report.py,oss_crosscheck.py,predeclared_v2.json,predeclared_v3.json,summary.json,table.csv,oss_crosscheck.json,runs/<arm>_D<D>/{result.json|fail.json,trace.npz},figures/*.png,logs/*.log}`；入口 `benchmarks/xval_method_selection_bench.py`；集成测试 `tests/test_xval_benchmark_method_selection.py`。
 
 **D=10 梯级冻结（内容哈希，证明梯级基线未被事后改动）**：
 

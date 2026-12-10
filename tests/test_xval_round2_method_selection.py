@@ -25,7 +25,7 @@ import pytest
 import torch
 
 REPO = Path(__file__).resolve().parents[1]
-XV = REPO / "xval" / "benchmark_method_selection"
+XV = REPO / "development/verification/benchmark_method_selection"
 
 
 def _load(name: str, path: Path):

@@ -463,7 +463,7 @@ def make_figures(summary: dict, out_dir: Path) -> list[Path]:
 def main() -> None:
     runs = load_runs()
     if not runs:
-        raise SystemExit("no runs found — run xval/benchmark_method_selection/run_matrix.sh first")
+        raise SystemExit("no runs found — run development/verification/benchmark_method_selection/run_matrix.sh first")
     summary = build_summary(runs)
     (HERE / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     write_csv(summary, HERE / "table.csv")

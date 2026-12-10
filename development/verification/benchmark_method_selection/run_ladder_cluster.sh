@@ -5,8 +5,8 @@
 # Predeclared in predeclared_v3.json. Each arm runs to completion (no wall-clock chunking
 # needed: the cluster job budget is far larger than one rung).
 set -u
-cd "$(dirname "$0")/../.." || exit 1
-ROOT=xval/benchmark_method_selection
+cd "$(dirname "$0")/../../.." || exit 1
+ROOT=development/verification/benchmark_method_selection
 mkdir -p "$ROOT/runs" "$ROOT/logs"
 python -c "import torch, numpy; print('env', torch.__version__, numpy.__version__, torch.get_num_threads())"
 
@@ -29,7 +29,7 @@ wait
 # single JSON bundle of every ladder rung so the numbers can be read back from the job log
 python - <<'PY'
 import json, pathlib
-root = pathlib.Path("xval/benchmark_method_selection/runs")
+root = pathlib.Path("development/verification/benchmark_method_selection/runs")
 bundle = {}
 paths = []
 for pat in ("*_D1[4-9]/result.json", "*_D2[0-9]/result.json",

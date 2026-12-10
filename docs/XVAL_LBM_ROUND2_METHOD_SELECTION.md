@@ -2,11 +2,11 @@
 
 **Anchor:** `XVAL-LBM-ROUND2-METHOD-SELECTION` . mission 18241
 **OSS reference:** `Maarten-vd-Sande/lbm @ 573a01c4` (source at `/root/oss-cache/Maarten-vd-Sande_lbm`,
-sha256 per file in `xval/benchmark_method_selection/oss_crosscheck.json` and in
+sha256 per file in `development/verification/benchmark_method_selection/oss_crosscheck.json` and in
 `predeclared_round2.json::round1_reference::oss_source_sha256`; the source was never modified)
 **Repo arm:** TensorLBM `src/tensorlbm/solver.py`, `src/tensorlbm/boundary/boundaries.py`,
-`xval/benchmark_method_selection/run_arm.py`
-**Predeclaration (written before any round-2 run):** `xval/benchmark_method_selection/predeclared_round2.json`
+`development/verification/benchmark_method_selection/run_arm.py`
+**Predeclaration (written before any round-2 run):** `development/verification/benchmark_method_selection/predeclared_round2.json`
 **Machine-readable results:** `table_round2.csv`, `summary_round2.json`, `oss_outlet_bc_xval.json`
 
 > **Honest status line first.** The predeclared round-2 question (does the round-1
@@ -57,15 +57,15 @@ responsible for the round-1 gap.
 
 ```
 # predeclaration (committed before the runs; nothing below changed a threshold)
-cat xval/benchmark_method_selection/predeclared_round2.json
+cat development/verification/benchmark_method_selection/predeclared_round2.json
 # one rung, all arms of that rung in parallel inside one job
-THREADS=8  bash xval/benchmark_method_selection/run_round2.sh 14 A1 A2 A4 A6 A3 A5
-THREADS=16 bash xval/benchmark_method_selection/run_round2.sh 20 A1 A2 A4 A6
-THREADS=8  bash xval/benchmark_method_selection/run_round2.sh 10 A6 A2rep   # missing cell + determinism
+THREADS=8  bash development/verification/benchmark_method_selection/run_round2.sh 14 A1 A2 A4 A6 A3 A5
+THREADS=16 bash development/verification/benchmark_method_selection/run_round2.sh 20 A1 A2 A4 A6
+THREADS=8  bash development/verification/benchmark_method_selection/run_round2.sh 10 A6 A2rep   # missing cell + determinism
 # aggregate + figures (gated only by predeclared_round2.json)
-python xval/benchmark_method_selection/analyze_round2.py
+python development/verification/benchmark_method_selection/analyze_round2.py
 # outlet-BC instrument (round-1 gap: boundaries were excluded from the kernel XVAL)
-python xval/benchmark_method_selection/oss_outlet_bc_xval.py
+python development/verification/benchmark_method_selection/oss_outlet_bc_xval.py
 # tests (no cluster needed)
 python -m pytest tests/test_xval_round2_method_selection.py -q
 ```

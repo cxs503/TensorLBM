@@ -54,7 +54,7 @@ max(|rho'| of the incident packet at the probe), packets separated in time by th
 known pulse geometry (declared below, not chosen after looking at the traces).
 
 Usage:
-  python xval/benchmark_method_selection/oss_outlet_bc_xval.py
+  python development/verification/benchmark_method_selection/oss_outlet_bc_xval.py
 Writes ``oss_outlet_bc_xval.json`` next to this script and one PNG figure.
 """
 from __future__ import annotations
@@ -68,7 +68,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "src"))
 
 from tensorlbm.boundary.boundaries import far_field_bc_2d, make_sponge_strength  # noqa: E402

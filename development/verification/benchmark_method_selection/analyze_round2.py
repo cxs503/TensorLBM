@@ -12,7 +12,7 @@ and deliberately does **not** look at thresholds defined anywhere but
 
 Usage
 -----
-  python xval/benchmark_method_selection/analyze_round2.py
+  python development/verification/benchmark_method_selection/analyze_round2.py
 """
 from __future__ import annotations
 

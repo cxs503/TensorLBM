@@ -2,10 +2,10 @@
 """Render docs/XVAL_LBM_BENCHMARK_METHOD_SELECTION.md from the run artifacts.
 
 Zero hand-copied numbers: every value in the document is injected from
-  xval/benchmark_method_selection/summary.json        (analyze.py over runs/*/result.json)
-  xval/benchmark_method_selection/oss_crosscheck.json (executed OSS reference)
-  xval/benchmark_method_selection/predeclared_v2.json (thresholds fixed before the round-2 runs)
-  xval/benchmark_method_selection/predeclared_v3.json (ladder decision fixed before any D=14/D=20 KPI)
+  development/verification/benchmark_method_selection/summary.json        (analyze.py over runs/*/result.json)
+  development/verification/benchmark_method_selection/oss_crosscheck.json (executed OSS reference)
+  development/verification/benchmark_method_selection/predeclared_v2.json (thresholds fixed before the round-2 runs)
+  development/verification/benchmark_method_selection/predeclared_v3.json (ladder decision fixed before any D=14/D=20 KPI)
 so the document cannot drift from the raw data, and a re-run regenerates it.
 """
 from __future__ import annotations
@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
+REPO = HERE.parents[2]
 DOC = REPO / "docs" / "XVAL_LBM_BENCHMARK_METHOD_SELECTION.md"
 
 OSS_SOURCE_MAP = """| 环节 | TensorLBM（本仓记录选型，oss_solutions id=417） | OSS 做法（源码查得，零手抄） | 移植取舍 |
@@ -63,7 +63,7 @@ def main() -> None:
     A(f"**锚点** {pre3['anchor']}（承接 {pre['anchor']} 第 2 轮） · 第 3 轮 = **第一证据："
       "分辨率梯级 + 参数敏感性**  ")
     A(f"**OSS 基准** `Maarten-vd-Sande/lbm` @ `{oss['oss_commit']}` "
-      f"（源码 sha256 见 `xval/benchmark_method_selection/oss_crosscheck.json`）  ")
+      f"（源码 sha256 见 `development/verification/benchmark_method_selection/oss_crosscheck.json`）  ")
     A("**判据** owner 精度标准：对标误差 > 15% 不可接受；收敛判据 "
       f"{conv_pct:.0f}%（`predeclared_v2.json` 预注册，本轮回溯沿用、未按结果改）。"
       "本文所有数字由 `analyze.py`/`make_report.py` 从 `runs/*/result.json`、`oss_crosscheck.json` "
@@ -97,7 +97,7 @@ def main() -> None:
         if not r:
             continue
         A(f"| {D} | {r['nx']}×{r['ny']} | {f(r['nu'], '{:.5f}')} | {f(r['tau'], '{:.5f}')} | "
-          f"{r['total_steps']} | `xval/benchmark_method_selection/runs/A1_D{D}/` |")
+          f"{r['total_steps']} | `development/verification/benchmark_method_selection/runs/A1_D{D}/` |")
     A("")
     A("**ref 出处（三级，均零手抄）**：")
     A("")
@@ -114,20 +114,20 @@ def main() -> None:
     A("")
     A("```")
     A("# 第 2 轮矩阵（5 臂 × D=10）")
-    A("bash xval/benchmark_method_selection/run_matrix.sh")
+    A("bash development/verification/benchmark_method_selection/run_matrix.sh")
     A("# 第 3 轮分辨率梯级（D=14/D=20；集群版单作业跑完，本地版按 300 s 分块断点续跑）")
-    A("bash xval/benchmark_method_selection/run_ladder.sh          # 本地 / 分块")
-    A("bash xval/benchmark_method_selection/run_ladder_cluster.sh  # 集群")
+    A("bash development/verification/benchmark_method_selection/run_ladder.sh          # 本地 / 分块")
+    A("bash development/verification/benchmark_method_selection/run_ladder_cluster.sh  # 集群")
     A("# 聚合 + 出图（含梯级/收敛/差距维持/失败复现）")
-    A("python xval/benchmark_method_selection/analyze.py")
+    A("python development/verification/benchmark_method_selection/analyze.py")
     A("# 出本报告（数字全注入）")
-    A("python xval/benchmark_method_selection/make_report.py")
+    A("python development/verification/benchmark_method_selection/make_report.py")
     A("# OSS 源码级对照（执行 OSS 代码本身）")
-    A("python xval/benchmark_method_selection/oss_crosscheck.py")
+    A("python development/verification/benchmark_method_selection/oss_crosscheck.py")
     A("```")
     A("")
-    A("单臂命令：`python xval/benchmark_method_selection/run_arm.py --arm A2 --D 14`；"
-      "工件落在 `xval/benchmark_method_selection/runs/<arm>_D<D>/{result.json|fail.json,trace.npz}`。")
+    A("单臂命令：`python development/verification/benchmark_method_selection/run_arm.py --arm A2 --D 14`；"
+      "工件落在 `development/verification/benchmark_method_selection/runs/<arm>_D<D>/{result.json|fail.json,trace.npz}`。")
     A("")
     A("**臂定义**（只改选型旋钮，BC/测力/后处理全部共享）：")
     A("")
@@ -362,7 +362,7 @@ def main() -> None:
     A("| **生态摩擦**：控制面节点（99）属共享机，实测 load≈100–125/128 核 | `cat /proc/loadavg` | "
       "本地并发跑梯级时每臂吞吐掉 2 个数量级（D=14 单臂 >40 min） | 梯级改为集群作业递交 + 本地分块续跑 |")
     A("")
-    A("**工件清单**：`xval/benchmark_method_selection/{run_arm.py,run_matrix.sh,run_ladder.sh,"
+    A("**工件清单**：`development/verification/benchmark_method_selection/{run_arm.py,run_matrix.sh,run_ladder.sh,"
       "run_ladder_cluster.sh,analyze.py,make_report.py,oss_crosscheck.py,predeclared_v2.json,"
       "predeclared_v3.json,summary.json,table.csv,oss_crosscheck.json,runs/<arm>_D<D>/"
       "{result.json|fail.json,trace.npz},figures/*.png,logs/*.log}`；"

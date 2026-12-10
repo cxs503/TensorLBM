@@ -23,7 +23,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-XVAL = REPO / "xval" / "benchmark_method_selection"
+XVAL = REPO / "development/verification/benchmark_method_selection"
 sys.path.insert(0, str(REPO / "benchmarks"))
 sys.path.insert(0, str(XVAL))
 

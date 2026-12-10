@@ -8,22 +8,22 @@ summary + figures.
 Usage
 -----
   # smoke (control-node budget, < 2 min): A1 + A6 at D=6
-  python xval/benchmark_method_selection/run_round2_entry.py --smoke
+  python development/verification/benchmark_method_selection/run_round2_entry.py --smoke
 
   # rung D=10 (all arms): ~15 min on 8 cores
-  python xval/benchmark_method_selection/run_round2_entry.py --rung 10
+  python development/verification/benchmark_method_selection/run_round2_entry.py --rung 10
 
   # rung D=14 (all arms): ~30 min on 8 cores
-  python xval/benchmark_method_selection/run_round2_entry.py --rung 14
+  python development/verification/benchmark_method_selection/run_round2_entry.py --rung 14
 
   # rung D=20 (all arms): ~60 min on 8 cores
-  python xval/benchmark_method_selection/run_round2_entry.py --rung 20
+  python development/verification/benchmark_method_selection/run_round2_entry.py --rung 20
 
   # analyze + report (after all rungs finished)
-  python xval/benchmark_method_selection/run_round2_entry.py --analyze
+  python development/verification/benchmark_method_selection/run_round2_entry.py --analyze
 
   # full pipeline (smoke → rung 10 → analyze)
-  python xval/benchmark_method_selection/run_round2_entry.py --full
+  python development/verification/benchmark_method_selection/run_round2_entry.py --full
 """
 from __future__ import annotations
 
@@ -34,8 +34,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[2]
-XVAL = REPO / "xval" / "benchmark_method_selection"
+REPO = Path(__file__).resolve().parents[3]
+XVAL = Path(__file__).resolve().parent
 sys.path.insert(0, str(XVAL))
 sys.path.insert(0, str(REPO / "src"))
 
