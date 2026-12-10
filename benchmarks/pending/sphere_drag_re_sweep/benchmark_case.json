@@ -1,0 +1,30 @@
+{
+  "scope": "Historical m31081 single Re=10, D=40 diagnostic for the D3Q19 BGK sphere sweep. It is separate from the m30931 ladder and the earlier sphere drag runs. The archived one-point result failed accuracy and force agreement; the complete Reynolds sweep and grid convergence remain unevaluated.",
+  "criteria": {
+    "historical_recorded_verdict": "HONEST-FAIL",
+    "stokes_relative_error_max": 0.03,
+    "transition_relative_error_max": 0.05,
+    "newton_relative_error_max": 0.08,
+    "force_method_relative_difference_max": 0.01,
+    "grid_convergence_order_min": 1.5
+  },
+  "source": [
+    "benchmarks/pending/sphere_drag_re_sweep/run.py",
+    "benchmarks/pending/sphere_drag_re_sweep/test_sphere_drag_accuracy.py",
+    "tests/benchmarks/test_sphere_drag_re_sweep_evidence.py"
+  ],
+  "config": [
+    "benchmarks/pending/sphere_drag_re_sweep/case.json"
+  ],
+  "documentation": [
+    "benchmarks/pending/sphere_drag_re_sweep/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/pending/sphere_drag_re_sweep/results.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m31081-sphere-sweep-evidence-contract-2026-12-10.json",
+    "benchmarks/pending/sphere_drag_re_sweep/validation_status.json"
+  ]
+}

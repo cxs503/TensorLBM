@@ -24,6 +24,7 @@ README 记录：物理问题、计算结果现状、不达标清单、根因/诊
 
 | 案例 | 状态 | 卡点（一句话） | 晋级动作 | 预算 |
 |---|---|---|---|---|
+| [sphere_drag_re_sweep](sphere_drag_re_sweep/) | ❌ | Re=10 的 100 步诊断未达误差与力法一致性门槛 | 完整 Re 扫描与网格收敛待运行 | 未执行 |
 | [backward_step](backward_step/) | ❌ | τ 阶梯最好 -4.33% > 3%（BB 滑移伪差已定源；参考簇散布 ~6% 受限） | 参考裁决 + L4 细档（外推 -1.1%）或改判 Re=150/200 点 | CPU 日内 |
 | [blasius_flat_plate](blasius_flat_plate/) | ⏸️ | 终裁 TERMINAL：延长板长后误差反收敛（plate400 +27.38% → plate800 +27.74% → plate1600 +36.84%），累积位移效应（边缘加速）主导，非参数调优可解 | 终裁完成，无后续动作 | 0 |
 | [bstep_3d](bstep_3d/) | ⚠️ | 唯一完整档 Re=100 +13.18%；re200/re400 两档记录损坏；无预注册阶梯 | 按冻结协议重制或新工况预注册 | ~10–20× 存量 |
@@ -402,16 +403,16 @@ forchheimer/fibrous 的参考类裁决。
 <!-- STATUS_LEDGER:BEGIN -->
 ### 机器台账（自动生成，勿手改；`python benchmarks/status_ledger.py --write`）
 
-pending 目录 **64** · 已登记行 **36** · 带 result.json **31** · 机器判决 pass/fail/unknown = **1/19/44**
+pending 目录 **65** · 已登记行 **37** · 带 result.json **31** · 机器判决 pass/fail/unknown = **1/20/44**
 
 违规：hard **0** · soft **15**（hard 阻断 CI，soft 为已披露存量债，逐条列在下表/JSON）
 
 <details><summary>soft 存量债（逐条）</summary>
 
-- `duplicate_index_row` `cavity_3d_full` — 2 index rows (lines [41, 42])
+- `duplicate_index_row` `cavity_3d_full` — 2 index rows (lines [42, 43])
 - `missing_machine_verdict` `cavity_3d_re100` — no README and no machine verdict on disk
 - `status_claim_conflict` `cylinder_re40_st` — index class pass_candidate implies pass, machine verdict fail (verified=False in benchmarks/pending/cylinder_re40_st/result.json)
-- `duplicate_index_row` `dit_turbulence` — 2 index rows (lines [45, 47])
+- `duplicate_index_row` `dit_turbulence` — 2 index rows (lines [46, 48])
 - `missing_machine_verdict` `kcs_resistance` — no README and no machine verdict on disk
 - `missing_machine_verdict` `nwt_stokes2_2d` — no README and no machine verdict on disk
 - `missing_machine_verdict` `porous_ladder` — no README and no machine verdict on disk
@@ -420,9 +421,9 @@ pending 目录 **64** · 已登记行 **36** · 带 result.json **31** · 机器
 - `missing_machine_verdict` `ship_wave_michell` — no README and no machine verdict on disk
 - `missing_machine_verdict` `staircase_wall_offset` — no README and no machine verdict on disk
 - `missing_machine_verdict` `trt_wall_accuracy` — no README and no machine verdict on disk
-- `stale_index_row` `cavity_natural_convection` — index row at line 43 points to a non-pending case (moved to verified/)
-- `stale_index_row` `channel_turb` — index row at line 44 points to a non-pending case (no such directory)
-- `stale_index_row` `channel_turb` — index row at line 46 points to a non-pending case (no such directory)
+- `stale_index_row` `cavity_natural_convection` — index row at line 44 points to a non-pending case (moved to verified/)
+- `stale_index_row` `channel_turb` — index row at line 45 points to a non-pending case (no such directory)
+- `stale_index_row` `channel_turb` — index row at line 47 points to a non-pending case (no such directory)
 
 </details>
 
@@ -477,6 +478,7 @@ pending 目录 **64** · 已登记行 **36** · 带 result.json **31** · 机器
 | `ship_resistance_closure` | yes | **no** | unknown | 1 | fail |
 | `ship_wave_michell` | **no** | **no** | unknown | 0 | **unregistered** |
 | `sphere_drag_closure` | yes | **no** | unknown | 0 | **unregistered** |
+| `sphere_drag_re_sweep` | yes | **no** | fail (`status`) | 1 | fail |
 | `sphere_re100` | yes | **no** | unknown | 1 | closed |
 | `sphere_re100_mem` | yes | **no** | unknown | 1 | closed |
 | `sphere_re200` | yes | **no** | unknown | 1 | unverified |

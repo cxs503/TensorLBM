@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "source_pr": 3362,
+  "baseline_commit": "a5fe89259405ee2a360b846da72fab721f577e1d",
+  "baseline_tree": "257600d08a734d0f055d59e20ecbb7ad0da61f8f",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_roots": [],
+  "case_id": "benchmarks/pending/sphere_drag_re_sweep",
+  "entries": [
+    {
+      "old_path": "benchmarks/verified/sphere_drag_re_sweep/case.json",
+      "new_path": "benchmarks/pending/sphere_drag_re_sweep/case.json",
+      "original_blob": "96ea0817ccb35ca7d61eac458f88c451f91e8f80",
+      "original_sha256": "e24c3d2a0fe0ebf64ad6bea206d67225d8c06d3b4666191fbd25d5f2b6f8698c",
+      "candidate_sha256": "11e483b2909faebc789544dd1bbfe30563505661505ee5877f06f275c611c021"
+    },
+    {
+      "old_path": "benchmarks/verified/sphere_drag_re_sweep/results.json",
+      "new_path": "benchmarks/pending/sphere_drag_re_sweep/results.json",
+      "original_blob": "faa3c518e7aeaac570d1981eba4028e56763747d",
+      "original_sha256": "c7703d7b9a572a27735845e708c3f004e8c3a9b14e92a885e89909b4b3a572df",
+      "candidate_sha256": "c7703d7b9a572a27735845e708c3f004e8c3a9b14e92a885e89909b4b3a572df"
+    },
+    {
+      "old_path": "benchmarks/verified/sphere_drag_re_sweep/README.md",
+      "new_path": "benchmarks/pending/sphere_drag_re_sweep/README.md",
+      "original_blob": "5635a72c7989d3a504cafcfe15b2411461bcd7a2",
+      "original_sha256": "197d2ad27d23bfcd310588d37a183881d49316c7c09406a6d8e240e47989de3a",
+      "candidate_sha256": "9c58979f8f922c0dc1465dc6ed2b6d515308813236b05393fdd57d00cb8e796d"
+    },
+    {
+      "old_path": "benchmarks/verified/sphere_drag_re_sweep/run.py",
+      "new_path": "benchmarks/pending/sphere_drag_re_sweep/run.py",
+      "original_blob": "4a2be1b484f98dff573ee94dbc2bc97641c33635",
+      "original_sha256": "809cbf4b984360cafbf5670e3c9c3408718381b7c1d1fe72efb11e0ccd45897d",
+      "candidate_sha256": "8bcfc65999dea57fd06e0f4a444f4578f8c8d7f33df88a7037c8d227161d3a21"
+    },
+    {
+      "old_path": "benchmarks/verified/sphere_drag_re_sweep/test_sphere_drag_accuracy.py",
+      "new_path": "benchmarks/pending/sphere_drag_re_sweep/test_sphere_drag_accuracy.py",
+      "original_blob": "0b261ea80f061edab535683a794d6b2f6e28b005",
+      "original_sha256": "4d4df55cbabc6e3dc2c0beccf9c6d1a9b40375bb24b06e40ce0be021297b1cbf",
+      "candidate_sha256": "4263757b0dadd5dabe0e026f72918a33ae50e2a4afe6ead317cfffe7dcfceed0"
+    }
+  ],
+  "compatibility": {
+    "report": "benchmarks/pending/sphere_drag_re_sweep/README.md",
+    "runner": "benchmarks/pending/sphere_drag_re_sweep/run.py",
+    "evaluator": "benchmarks/pending/sphere_drag_re_sweep/test_sphere_drag_accuracy.py",
+    "runtime_result_default": "runs/sphere_drag_re_sweep/results.json",
+    "active_ci_tests": "tests/benchmarks/test_sphere_drag_re_sweep_evidence.py",
+    "dependencies": [
+      "NumPy",
+      "PyTorch",
+      "src/tensorlbm/general_sim.py"
+    ],
+    "baseline_behavior": "Direct evaluator printed a missing file and exited 1. Explicit pytest collection reported a pass because the test returned False. Bare pytest does not collect the benchmark directory.",
+    "candidate_behavior": "The evidence CLI rejects the stored incomplete matrix and preserves thresholds. The active tests verify rejection and the declared launch plan. The runner uses the repository root for imports and default output.",
+    "original_bundle_url": "https://github.com/cxs503/TensorLBM/tree/a5fe89259405ee2a360b846da72fab721f577e1d/benchmarks/verified/sphere_drag_re_sweep",
+    "status_classification": "pending"
+  },
+  "stored_evidence": {
+    "status": "HONEST-FAIL",
+    "recorded_re": 10.0,
+    "diameter_cells": 40,
+    "steps_completed": 100,
+    "declared_base_steps_for_point": 5000,
+    "offline_recomputed_differences": {
+      "mem_vs_schiller_naumann_pct": 68.25258861217817,
+      "pf_vs_schiller_naumann_pct": 33.06225437032318,
+      "mem_vs_pf_pct": 20.9151814733553
+    },
+    "original_reported_mem_vs_schiller_naumann_pct": 68.26,
+    "precision_note": "The stored rounded coefficients recompute 68.2525886% MEM error versus the recorded 68.26%. Both exceed 5%. The evaluator uses its original Clift–Gauvin transition reference.",
+    "missing_raw_run_directory": "runs/sphere_drag_re_sweep/local_test/re10_d40",
+    "missing_other_sweep_arms_and_grid_study": true
+  },
+  "scientific_acceptance": "not_evaluated",
+  "benchmark_buckets": {
+    "before": {
+      "verified": 95,
+      "pending": 64
+    },
+    "after": {
+      "verified": 94,
+      "pending": 65
+    }
+  }
+}

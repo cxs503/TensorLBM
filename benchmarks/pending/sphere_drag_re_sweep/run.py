@@ -6,7 +6,7 @@ Force methods: Momentum Exchange (MEM) vs Pressure-Friction (Stress Integration)
 
 One-click reproduction::
 
-    PYTHONPATH=src python3 benchmarks/verified/sphere_drag_re_sweep/run.py \\
+    PYTHONPATH=src python3 benchmarks/pending/sphere_drag_re_sweep/run.py \\
         --sweep --out runs/sphere_drag_re_sweep
 
 Writes ``<out>/results.json`` (zero-hand-copy source for the verdict).
@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 
 # Resolve repo root correctly regardless of cwd
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from tensorlbm.general_sim import (  # noqa: E402
@@ -41,8 +41,8 @@ from tensorlbm.general_sim import (  # noqa: E402
     WallTreatment,
 )
 
-
 # ── Reference Correlations ─────────────────────────────────────────────────
+
 
 def stokes_cd(re: float) -> float:
     """Stokes law: Cd = 24/Re."""
@@ -75,6 +75,7 @@ def get_reference(re: float) -> dict:
 
 # ── Config Builder ─────────────────────────────────────────────────────────
 
+
 def build_config(
     re: float,
     d_cells: int,
@@ -84,7 +85,7 @@ def build_config(
     u_lb: float = 0.05,
 ) -> GeneralSimConfig:
     """Build LBM config for sphere drag at given Re and resolution.
-    
+
     Re = u_phys * D / nu  ->  nu_lb = u_lb * D / Re.
     tau = 0.5 + 3 * nu_lb.
     """
@@ -131,6 +132,7 @@ def build_config(
 
 # ── Case Runner ────────────────────────────────────────────────────────────
 
+
 def run_case(
     re: float,
     d_cells: int,
@@ -143,33 +145,35 @@ def run_case(
     out_dir.mkdir(parents=True, exist_ok=True)
     cfg = build_config(re, d_cells, steps, out_dir, pad=pad, u_lb=u_lb)
     engine = GeneralSimEngine(cfg)
-    
+
     t0 = time.time()
     setup_info = engine.setup()
     t_setup = time.time() - t0
-    
+
     t0 = time.time()
     run_info = engine.run(steps=steps)
     t_run = time.time() - t0
-    
+
     # Extract forces
     log = engine.forces_log
     cd_mem = np.array([e.get("cd_mem", float("nan")) for e in log], dtype=float)
-    cd_pf = np.array([e.get("cd_total", float("nan")) for e in log], dtype=float)  # cd_total = cd_pressure + cd_friction
-    
+    cd_pf = np.array(
+        [e.get("cd_total", float("nan")) for e in log], dtype=float
+    )  # cd_total = cd_pressure + cd_friction
+
     n = cd_mem.size
     # Use last 20% of samples for averaging (steady state)
     tail_start = int(n * 0.8)
     tail_mem = cd_mem[tail_start:] if n > tail_start else cd_mem
     tail_pf = cd_pf[tail_start:] if n > tail_start else cd_pf
-    
+
     # MEM vs PF comparison
     mem_mean = float(np.nanmean(tail_mem))
     pf_mean = float(np.nanmean(tail_pf))
     diff = abs(mem_mean - pf_mean) / mem_mean if mem_mean != 0 else 0.0
-    
+
     ref = get_reference(re)
-    
+
     return {
         "case": f"Re{re:g}_D{d_cells}",
         "Re": re,
@@ -205,6 +209,39 @@ def run_case(
 
 # ── Main ───────────────────────────────────────────────────────────────────
 
+
+def build_run_plan(args: argparse.Namespace) -> list[tuple[float, int, int]]:
+    """Resolve the declared sweep and grid study without starting the solver."""
+    default_steps = {
+        0.1: 10000,
+        1: 8000,
+        10: 5000,
+        50: 4000,
+        100: 3500,
+        200: 3000,
+        500: 2500,
+        1000: 2000,
+    }
+    cases = {}
+    if args.sweep:
+        res = [float(value) for value in args.Re.split(",") if value.strip()]
+        ds = [int(value) for value in args.D.split(",") if value.strip()]
+        if len(ds) == 1:
+            ds *= len(res)
+        if len(res) != len(ds):
+            raise ValueError("--D must have one value or the same number of values as --Re")
+        for re, d in zip(res, ds, strict=True):
+            cases[re, d] = (
+                int(args.steps) if args.steps is not None else default_steps.get(re, 5000)
+            )
+
+    if args.grid_study:
+        for re in (10, 100, 1000):
+            for d in (10, 20, 40):
+                cases.setdefault((re, d), int(default_steps[re] * (40 / d)))
+    return [(re, d, steps) for (re, d), steps in cases.items()]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--sweep", action="store_true", help="Run full Re sweep (D=40)")
@@ -216,46 +253,25 @@ def main() -> int:
     ap.add_argument("--pad", type=float, default=2.0, help="domain padding in D")
     ap.add_argument("--u_lb", type=float, default=0.05, help="lattice velocity")
     args = ap.parse_args()
-    
-    out_root = Path(args.out)
-    out_root.mkdir(parents=True, exist_ok=True)
-    
-    cases = []
-    
-    if args.sweep:
-        res = [float(x) for x in args.Re.split(",") if x.strip()]
-        ds = [int(x) for x in args.D.split(",") if x.strip()]
-        if len(res) != len(ds):
-            ap.error("--Re and --D must have same length")
-        default_steps = {
-            0.1: 10000, 1: 8000, 10: 5000, 50: 4000,
-            100: 3500, 200: 3000, 500: 2500, 1000: 2000
-        }
-        cases.extend([
-            (re, d, int(args.steps) if args.steps else default_steps.get(re, 5000))
-            for re, d in zip(res, ds)
-        ])
-    
-    if args.grid_study:
-        # Grid study at Re=10, 100, 1000 with D=10, 20, 40
-        grid_re = [10, 100, 1000]
-        grid_d = [10, 20, 40]
-        for re in grid_re:
-            for d in grid_d:
-                steps = default_steps.get(re, 5000) * (40 / d)  # Scale steps with resolution
-                cases.append((re, d, int(steps)))
-    
+
+    try:
+        cases = build_run_plan(args)
+    except ValueError as exc:
+        ap.error(str(exc))
+
     if not cases:
         print("No cases specified. Use --sweep or --grid-study.")
         return 1
-    
+
+    out_root = Path(args.out)
+    out_root.mkdir(parents=True, exist_ok=True)
     results = []
     for i, (re, d, steps) in enumerate(cases):
         tag = f"re{re:g}_d{d}"
-        print(f"[{i+1}/{len(cases)}] LBM-SPHERE-DRAG {tag} steps={steps}", flush=True)
+        print(f"[{i + 1}/{len(cases)}] LBM-SPHERE-DRAG {tag} steps={steps}", flush=True)
         rec = run_case(re, d, steps, out_root / tag, pad=args.pad, u_lb=args.u_lb)
         results.append(rec)
-        
+
         # Print summary
         print(
             f"  Cd_MEM={rec['got']['Cd_MEM']:.5f} "
@@ -264,7 +280,7 @@ def main() -> int:
             f"ref_CG={rec['ref']['CliftGauvin']:.5f} "
             f"err={(rec['got']['Cd_MEM'] - rec['ref']['CliftGauvin']) / rec['ref']['CliftGauvin'] * 100:+.2f}%"
         )
-    
+
     # Save results
     out_path = out_root / "results.json"
     payload = {
