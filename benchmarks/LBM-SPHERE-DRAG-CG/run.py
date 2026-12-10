@@ -34,7 +34,6 @@ import functools
 import json
 import math
 import os
-import sys
 import time
 
 import torch
@@ -64,7 +63,6 @@ from tensorlbm.general_sim import (  # noqa: E402
     GeometrySource,
     LatticeModel,
     OutputConfig,
-    OutputFormat,
     PhysicsConfig,
     SolverConfig,
     WallTreatment,
@@ -77,10 +75,6 @@ from tensorlbm.solver3d import (  # noqa: E402
     stream3d,
     stream3d_roll,
 )
-
-# ---- CPU safety: no-op the CUDA-only bookkeeping when running on CPU ----
-if not torch.cuda.is_available():
-    torch.cuda.empty_cache = lambda: None  # type: ignore[assignment]
 
 
 # ---------------------------------------------------------------------------
@@ -267,20 +261,23 @@ def run_case(
             print(f"  step {step}/{steps} ({el:.0f}s, {el / step * 1000:.0f} ms/step)", flush=True)
 
     # ---- optional: save the final macroscopic field (report figure) ----
+    field_npz = None
     if save_field and finite:
         from tensorlbm.d3q19 import macroscopic3d
+
         rho, ux, uy, uz = macroscopic3d(f)
-        npz = os.path.join(os.path.dirname(os.path.abspath(out_path)), "final_field.npz")
+        field_stem = os.path.splitext(os.path.abspath(out_path))[0]
+        field_npz = field_stem + "_final_field.npz"
         import numpy as _np
+
         _np.savez_compressed(
-            npz,
+            field_npz,
             rho=rho.cpu().numpy(),
             ux=ux.cpu().numpy(),
             uy=uy.cpu().numpy(),
             uz=uz.cpu().numpy(),
             solid=solid.cpu().numpy(),
         )
-        meta["field_npz"] = npz
 
     # ---- observable: window-mean Cd over the last `window_frac` of samples ----
     n_win = max(1, int(len(hist) * window_frac))
@@ -332,6 +329,8 @@ def run_case(
         ),
         "wall_s": time.time() - t0,
     }
+    if field_npz is not None:
+        meta["field_npz"] = field_npz
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     with open(out_path, "w") as fh:
         json.dump({"meta": meta, "history": hist}, fh, indent=2)
@@ -359,7 +358,9 @@ def main() -> None:
     ap.add_argument("--window_frac", type=float, default=0.20)
     ap.add_argument("--out", default="artifacts/LBM-SPHERE-DRAG-CG/results.json")
     ap.add_argument("--smoke", action="store_true", help="tiny 200-step Re=100 D=8 pipeline check")
-    ap.add_argument("--save-field", action="store_true", help="save final macroscopic field (report figure)")
+    ap.add_argument(
+        "--save-field", action="store_true", help="save final macroscopic field (report figure)"
+    )
     args = ap.parse_args()
 
     if args.smoke:
@@ -377,8 +378,10 @@ def main() -> None:
     results = []
     for re in res_list:
         tag = f"re{re:g}_D{D}"
-        steps = args.steps if args.steps is not None else (
-            200 if args.smoke else default_steps.get(int(round(re)), 8000)
+        steps = (
+            args.steps
+            if args.steps is not None
+            else (200 if args.smoke else default_steps.get(int(round(re)), 8000))
         )
         print(f"=== LBM-SPHERE-DRAG-CG {tag} steps={steps} ===", flush=True)
         case_out = os.path.join(out_root, f"case_{tag}.json")

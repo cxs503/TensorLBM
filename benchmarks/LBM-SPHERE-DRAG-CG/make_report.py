@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """LBM-SPHERE-DRAG-CG — results.json -> paper-grade report markdown (zero-hand-copy)."""
+
 import json
 import sys
 from pathlib import Path
 
+
 def main() -> int:
-    results_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(
-        "benchmarks/LBM-SPHERE-DRAG-CG/results.json"
+    results_path = (
+        Path(sys.argv[1])
+        if len(sys.argv) > 1
+        else Path("benchmarks/LBM-SPHERE-DRAG-CG/results.json")
     )
     data = json.loads(results_path.read_text())
     cases = data["cases"]
@@ -81,15 +85,16 @@ def main() -> int:
 
 | 量 | 基准（CG 公式） | 实测 | 相对误差 | 是否 <5% |
 |---|---|---|---|---|
-{chr(10).join(f"| Cd (Re={c['re_eff']:.0f}) | {c['cd_ref_clift_gauvin']:.5f} | {c['cd_window']:.5f} | {c['err_pct_cg']:+.3f}% | {'✓' if abs(c['err_pct_cg'])<=5 else '✗'} |" for c in cases)}
+{chr(10).join(f"| Cd (Re={c['re_eff']:.0f}) | {c['cd_ref_clift_gauvin']:.5f} | {c['cd_window']:.5f} | {c['err_pct_cg']:+.3f}% | {'✓' if abs(c['err_pct_cg']) <= 5 else '✗'} |" for c in cases)}
 
-**显式回答**：{'全部 <5%，PASS' if all(abs(c['err_pct_cg'])<=5 and not c['diverged'] for c in cases) else '存在 ≥5% 档位，如实 FAIL（见上表）'}。
+**显式回答**：{"全部 <5%，PASS" if all(abs(c["err_pct_cg"]) <= 5 and not c["diverged"] for c in cases) else "存在 ≥5% 档位，如实 FAIL（见上表）"}。
 """
     out = results_path.parent / "REPORT.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(md)
     print(f"report -> {out}")
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())
