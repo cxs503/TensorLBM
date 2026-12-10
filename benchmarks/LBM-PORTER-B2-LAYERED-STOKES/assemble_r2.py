@@ -126,7 +126,7 @@ def main() -> int:
     record = dict(
         benchmark="LBM-PORTER-B2-LAYERED-STOKES",
         anchor="BENCH-LBM-PORTER-B2-LAYERED-STOKES",
-        mission_id="m30899",
+        mission_id="m31076",
         round=2,
         case=dict(
             ny=NY,

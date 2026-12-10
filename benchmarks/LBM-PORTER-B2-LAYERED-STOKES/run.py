@@ -1,6 +1,6 @@
 """One-click reproducible runner for benchmark LBM-PORTER-B2-LAYERED-STOKES.
 
-R2 (m30899) — solver/case fix: the two-component layered Stokes channel is
+R2 (m31076) — solver/case fix: the two-component layered Stokes channel is
 driven through the *solver-side* two-layer Poiseuille API
 (``tensorlbm.cases.two_layer_poiseuille.run_two_layer_poiseuille``), which
 combines the Shan–Chen two-component phase-separation force (``G_12 < 0``,
@@ -166,7 +166,7 @@ def main(argv=None) -> int:
     record = dict(
         benchmark="LBM-PORTER-B2-LAYERED-STOKES",
         anchor="BENCH-LBM-PORTER-B2-LAYERED-STOKES",
-        mission_id="m30899",
+        mission_id="m31076",
         round=2,
         case=dict(
             ny=ny,
