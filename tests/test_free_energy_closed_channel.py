@@ -55,8 +55,15 @@ def _make_channel(gx: float = 0.0, tau_f: float = 0.875) -> FreeEnergyClosedChan
     xi_target = 4.645 / tanh_10_90
     kappa = 0.5 * 0.1 * xi_target**2
     cfg = ClosedChannelConfig(
-        ny=NY, nx=NX, A=0.1, kappa=kappa, Gamma=0.05,
-        tau_f=tau_f, tau_phi=2.0, G_x=gx, dtype=torch.float64,
+        ny=NY,
+        nx=NX,
+        A=0.1,
+        kappa=kappa,
+        Gamma=0.05,
+        tau_f=tau_f,
+        tau_phi=2.0,
+        G_x=gx,
+        dtype=torch.float64,
     )
     ch = FreeEnergyClosedChannel(cfg)
     ch.init_stratified(y0=Y0)
@@ -77,7 +84,11 @@ def _measure(ch: FreeEnergyClosedChannel):
             g = abs(av[j + 1] - av[j])
             if g > best_g:
                 best_g, best_j = g, j
-    y_int = (best_j + (0.5 - av[best_j]) / (av[best_j + 1] - av[best_j])) if best_j is not None else float("nan")
+    y_int = (
+        (best_j + (0.5 - av[best_j]) / (av[best_j + 1] - av[best_j]))
+        if best_j is not None
+        else float("nan")
+    )
     finite = bool(torch.isfinite(ch.f).all() and torch.isfinite(ch.g).all())
     return s_ifc, y_int, finite
 

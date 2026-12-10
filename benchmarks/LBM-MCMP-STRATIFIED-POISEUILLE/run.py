@@ -126,9 +126,19 @@ def reference_matrix(
     return out
 
 
-
-def run_free_energy(ny, nx, half, G_x, steps, tau_f, A=0.1, kappa=0.223456,
-                    Gamma=0.05, tau_phi=2.0, sample_every=1000):
+def run_free_energy(
+    ny,
+    nx,
+    half,
+    G_x,
+    steps,
+    tau_f,
+    A=0.1,
+    kappa=0.223456,
+    Gamma=0.05,
+    tau_phi=2.0,
+    sample_every=1000,
+):
     """Run the free-energy closed channel (driven or static) and return a record.
 
     This is the migration target (R4 sec.6 / R5): the free-energy binary model with a
@@ -136,12 +146,21 @@ def run_free_energy(ny, nx, half, G_x, steps, tau_f, A=0.1, kappa=0.223456,
     spurious current decays (unlike the Shan-Chen plateau).
     """
     import math
+
     tanh_10_90 = 2.0 * math.atanh(0.8)
     xi_target = 4.645 / tanh_10_90
     kappa = 0.5 * A * xi_target**2
-    cfg = ClosedChannelConfig(ny=ny, nx=nx, A=A, kappa=kappa, Gamma=Gamma,
-                              tau_f=tau_f, tau_phi=tau_phi, G_x=G_x,
-                              dtype=torch.float64)
+    cfg = ClosedChannelConfig(
+        ny=ny,
+        nx=nx,
+        A=A,
+        kappa=kappa,
+        Gamma=Gamma,
+        tau_f=tau_f,
+        tau_phi=tau_phi,
+        G_x=G_x,
+        dtype=torch.float64,
+    )
     ch = FreeEnergyClosedChannel(cfg)
     ch.init_stratified(y0=float(half))
     series = []
@@ -163,19 +182,29 @@ def run_free_energy(ny, nx, half, G_x, steps, tau_f, A=0.1, kappa=0.223456,
                 g = abs(av[j + 1] - av[j])
                 if g > best_g:
                     best_g, best_j = g, j
-        y_int = (best_j + (0.5 - av[best_j]) / (av[best_j + 1] - av[best_j])) if best_j is not None else float("nan")
+        y_int = (
+            (best_j + (0.5 - av[best_j]) / (av[best_j + 1] - av[best_j]))
+            if best_j is not None
+            else float("nan")
+        )
         Q = float(ux.mean(dim=1)[1:-1].sum())
         u_max = float(ux[1:-1].abs().max())
         u_ifc = float(ux.mean(dim=1)[int(half)])
-        series.append(dict(step=step, Q=Q, u_max=u_max, u_ifc=u_ifc,
-                           S_ifc=S_ifc, y_int=y_int, finite=finite))
+        series.append(
+            dict(step=step, Q=Q, u_max=u_max, u_ifc=u_ifc, S_ifc=S_ifc, y_int=y_int, finite=finite)
+        )
         if not finite:
             break
     last = series[-1] if series else {}
     return dict(
-        Q_mix=last.get("Q"), u_max_mix=last.get("u_max"), u_ifc=last.get("u_ifc"),
-        S_ifc=last.get("S_ifc"), y_int=last.get("y_int"), finite=last.get("finite"),
-        steps_total=last.get("step", 0), series=series,
+        Q_mix=last.get("Q"),
+        u_max_mix=last.get("u_max"),
+        u_ifc=last.get("u_ifc"),
+        S_ifc=last.get("S_ifc"),
+        y_int=last.get("y_int"),
+        finite=last.get("finite"),
+        steps_total=last.get("step", 0),
+        series=series,
     )
 
 
@@ -337,7 +366,7 @@ def main(argv=None) -> int:
             tol=spurious_threshold,
             pass_=spurious_ok,
             note="static-control max|u_ymix| in interface band |alpha-0.5|<0.25; "
-                 "gate S_ifc < 0.005*u_max_driven",
+            "gate S_ifc < 0.005*u_max_driven",
         ),
     )
     verdict = "PASS" if all(g["pass_"] for g in gates.values()) else "FAIL"
