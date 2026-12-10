@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [Couette–Poiseuille CI and evidence ledger](migrations/couette-poiseuille-evidence-replay-2026-12-10.json)
+records the formatter repair and six CPU replays of the two-grid checks,
+alongside the unchanged published tutorial and original evidence.
+
 The [m31081 sphere-sweep evidence ledger](migrations/m31081-sphere-sweep-evidence-contract-2026-12-10.json)
 places the incomplete sphere-drag diagnostic under pending, repairs the status
 ledger and links the commit-pinned original delivery.

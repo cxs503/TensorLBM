@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "source_pr": 3325,
+  "related_pr_closed_unmerged": 3323,
+  "baseline_commit": "525539c77b8008c720c259e9d6ac358f828f42d7",
+  "baseline_tree": "64415a9c5b3b9393f63ecb9f8924caad7865cf74",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_roots": [],
+  "published_manual": "docs/benchmarks/tutorials/couette_poiseuille.md",
+  "entries": [
+    {
+      "old_path": "benchmarks/verified/couette_poiseuille/verify_counterflow.py",
+      "new_path": "benchmarks/verified/couette_poiseuille/verify_counterflow.py",
+      "original_blob": "7db47e1c0ef4d7078a514e69ba18c23af288a8ce",
+      "original_sha256": "05124c28776d9ad85f3161871b52bec3cade2ffd181a425a5e53bd5a61a3c0d2",
+      "candidate_sha256": "4e6bd19a5b02f81faa1107a4e09c2b3fa1ac762713c7a345396c5f153e0f408c"
+    },
+    {
+      "old_path": "benchmarks/verified/couette_poiseuille/verify_zero_flux.py",
+      "new_path": "benchmarks/verified/couette_poiseuille/verify_zero_flux.py",
+      "original_blob": "82cd2a05a2745c0b6a877cf0217a44ed5825e97b",
+      "original_sha256": "69b18522f354f8ab0e3112aa75a96052b11fd4928b001f61f386e183a7db75b6",
+      "candidate_sha256": "aa0723d8558235a427aaf23220e72aa859751fe54cfaa2b90b2ae47bdcafca33"
+    }
+  ],
+  "ci_format_check": {
+    "tool": "Ruff 0.15.0",
+    "unformatted_before": 2197,
+    "unformatted_after": 2195,
+    "baseline": 2195,
+    "code_equivalence": "Imports and executable ASTs matched after import sorting."
+  },
+  "compatibility": {
+    "canonical_case": "benchmarks/verified/couette_poiseuille/run.py",
+    "dependencies": [
+      "NumPy",
+      "PyTorch",
+      "src/tensorlbm"
+    ],
+    "runner_args": [
+      "single",
+      "scan",
+      "--dtype"
+    ],
+    "manual_and_original_evidence_unchanged": true
+  },
+  "local_tutorial_tests": {
+    "passed": 17,
+    "path": "tests/test_couette_poiseuille_tutorial.py"
+  },
+  "cpu_replay": {
+    "environment": {
+      "machine": "x86_64",
+      "python": "3.12.16",
+      "torch": "2.15.0+cpu",
+      "omp_num_threads": 1,
+      "mkl_num_threads": 1
+    },
+    "matched_peak_command": "run_case using archived ny, nx, tau, u_wall, accel, steps, checkpoint and dtype; return_field=True. Omit walltime from JSON.",
+    "metadata_difference": "The matched-peak and counterflow replays add mean_error_scale=reference_mean. All other parsed values agree.",
+    "records": [
+      {
+        "evidence": "benchmarks/verified/couette_poiseuille/evidence/matched_peak_fp64.json",
+        "original_blob": "b216067b38278b24721b4f4496cdbff69c4c9523",
+        "original_sha256": "ef57735f83acdfe884bd02fe258343a5460bc6445a27da1889a0cc1b4c2d082a",
+        "replay_sha256": "c3fa8582dc02bba075d2056a482f7ced4dfb316164ecd0afb844765915243aa5",
+        "byte_identical": false,
+        "velocity_profiles_and_fields_exact": true,
+        "rows": [
+          {
+            "height": 16,
+            "steps": 5120,
+            "dtype": "float64",
+            "error": 1.6378204348299619e-09,
+            "limit": 1e-05,
+            "passed": true
+          },
+          {
+            "height": 32,
+            "steps": 20480,
+            "dtype": "float64",
+            "error": 1.6932955038129194e-09,
+            "limit": 1e-05,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "evidence": "benchmarks/verified/couette_poiseuille/evidence/counterflow.json",
+        "original_blob": "aa9513e8474546df25f7416db01dabca5950d61b",
+        "original_sha256": "b5ac652d2a75b7e5ef82cb7f88091fba78254dd0438fe4392e0797e83fd6a2ad",
+        "replay_sha256": "a5137c6805f2821060fd9a59edc8bfbbf503f79197a8a393dc49f9a34d00e9d9",
+        "byte_identical": false,
+        "velocity_profiles_and_fields_exact": true,
+        "rows": [
+          {
+            "height": 16,
+            "steps": 5120,
+            "dtype": "float64",
+            "error": 0.0018201756848126305,
+            "limit": 0.005,
+            "passed": true
+          },
+          {
+            "height": 32,
+            "steps": 20480,
+            "dtype": "float64",
+            "error": 0.00042174820273799263,
+            "limit": 0.005,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "evidence": "benchmarks/verified/couette_poiseuille/evidence/zero_flux.json",
+        "original_blob": "8db32c83b0dc6fcec1b33028d5331005ee938dbd",
+        "original_sha256": "32f237cca9f9fd0bbfe6b684c165d01bfaaabebf91e91ccbe9b5ce615b448879",
+        "replay_sha256": "32f237cca9f9fd0bbfe6b684c165d01bfaaabebf91e91ccbe9b5ce615b448879",
+        "byte_identical": true,
+        "velocity_profiles_and_fields_exact": true,
+        "rows": [
+          {
+            "height": 16,
+            "steps": 5120,
+            "dtype": "float64",
+            "error": 0.0016247108190711734,
+            "limit": 0.005,
+            "passed": true
+          },
+          {
+            "height": 32,
+            "steps": 20480,
+            "dtype": "float64",
+            "error": 0.0003893592547195568,
+            "limit": 0.005,
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "scope": "Only the recorded two-grid float64 Couette–Poiseuille conditions and stated analytic gates were replayed."
+  }
+}
