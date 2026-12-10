@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m31081 sphere-sweep evidence ledger](migrations/m31081-sphere-sweep-evidence-contract-2026-12-10.json)
+places the incomplete sphere-drag diagnostic under pending, repairs the status
+ledger and links the commit-pinned original delivery.
+
 The [m17996 reference availability ledger](migrations/m17996-negative-oss-reference-2026-12-10.json)
 places the historical driver under development and makes the published report and
 original comparison and withheld results accessible through the case registry.

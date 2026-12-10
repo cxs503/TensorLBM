@@ -1,5 +1,9 @@
 # LBM-SPHERE-DRAG-RE-SWEEP 系统精度裁决报告
 
+> 历史结果为 **HONEST-FAIL**，仅完成单个 Re=10、D=40 的 100 步诊断。
+> 完整扫参、网格收敛和本次科学验收仍待实际运行。
+> [原始交付路径](https://github.com/cxs503/TensorLBM/tree/a5fe89259405ee2a360b846da72fab721f577e1d/benchmarks/verified/sphere_drag_re_sweep)固定在迁移前提交。
+
 ## ① 案例介绍
 - **物理背景**: D3Q19 BGK 均匀流绕球，验证 C_D(Re) 从 Stokes 区 (Re<1) 到牛顿区 (Re>1000) 的标度律
 - **几何**: 球体直径 D=1m，参数化球体 (PARAMETRIC_SPHERE)
@@ -43,3 +47,14 @@
 | 网格收敛阶 | p≥1.5 | 未测试 | NOT_TESTED |
 
 **结论**: HONEST-FAIL。GeneralSimEngine D3Q19+BGK 在 Re=10 下 Cd 误差远超 5% 阈值，且两种力法不一致。需进一步调查 MEM 实现或增加网格分辨率/步数。
+
+## ⑦ 核对历史记录
+
+以下命令只读取已归档结果。该记录含未覆盖的工况和已失败判据，命令应返回状态码 1。
+
+```sh
+python benchmarks/pending/sphere_drag_re_sweep/test_sphere_drag_accuracy.py \
+  --results benchmarks/pending/sphere_drag_re_sweep/results.json
+```
+
+[迁移与验证台账](../../../docs/architecture/migrations/m31081-sphere-sweep-evidence-contract-2026-12-10.json)记录原件校验和与兼容入口。

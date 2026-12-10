@@ -34,6 +34,6 @@
     "Transition": 0.05,
     "Newton": 0.08
   },
-  "suggested_command": "PYTHONPATH=src python3 benchmarks/verified/sphere_drag_re_sweep/run.py --sweep --out runs/sphere_drag_re_sweep",
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/pending/sphere_drag_re_sweep/run.py --sweep --out runs/sphere_drag_re_sweep",
   "compute_estimate": "~2-4 hours CPU (128 threads), ~17 cases"
 }
