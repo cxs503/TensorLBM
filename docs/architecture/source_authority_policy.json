@@ -73,10 +73,6 @@
       "matches": 2,
       "matching_lines_sha256": "1e779bbd7a3daeffd8fd1accb7ac9b883fcc81db47c3b62f9f54f554fbc7b0c0"
     },
-    "scripts/publish_audit_report_m17855.py": {
-      "matches": 2,
-      "matching_lines_sha256": "42effb676ffd68213b1ac4e69484b5c308368da4bfbfbc2003018bde65afdae4"
-    },
     "tests/test_lbm_collision_stability_envelope.py": {
       "matches": 1,
       "matching_lines_sha256": "36928c422e468e79e9a2699b76acff31d17fc7bfec7bdc0d0c1330fc35ab22b9"
