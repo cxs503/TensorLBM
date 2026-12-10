@@ -767,3 +767,7 @@ The ledger records the two unavailable original inputs and the retained
 The [m17855 board-audit helper ledger](migrations/m17855-private-audit-helpers-2026-12-10.json)
 archives the private database and publication helpers alongside their verdicts.
 The published report and probe keep their existing paths.
+
+The [m30182 wall-shear ledger](migrations/m30182-wall-shear-intake-2026-12-10.json)
+places the private publisher with the historical audit and registers both
+preserved summaries. The raw cluster result and two plots remain unavailable.
