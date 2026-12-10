@@ -1,0 +1,34 @@
+{
+  "code": "LBM-SPHERE-DRAG-SN-RE1000",
+  "title": "3D sphere drag at Re=1000 vs Schiller-Naumann / Clift-Grace-Weber correlation (upper edge of the 0.1<Re<1000 validity band, low-blockage free-stream domain)",
+  "physics": "Steady incompressible flow past a fixed sphere at the upper edge of the Schiller-Naumann validity; drag coefficient from the BFL momentum-exchange ledger in a low-blockage domain",
+  "params": {
+    "D": 24,
+    "Re": 1000,
+    "nu": 0.0012,
+    "tau": 0.5036,
+    "note": "R2 verified config (low-Mach stable path): Re=1000 -> u_in=Re*nu/D=1000*0.0012/24=0.05, tau=0.5+3*nu=0.5036, Ma=u_in/cs=0.087 < 0.1 (within standard LBM validity). The original spec config (D=40, u_in=0.5, Ma=0.87) exceeds LBM validity and diverges (Cd=NaN); the spec CAVEAT allows either enlarging D (D=200, u_in=0.1) or using a low-Mach stable path. The reference Cd is Re-based and independent of this choice.",
+    "u_in": 0.05,
+    "steps": 3000,
+    "domain": "8D x 7D x 7D (blockage ~1.6%, free-stream)",
+    "lattice": "D3Q19 BGK",
+    "precision": "float64",
+    "force_kernel": "BFL (bfl_force_ledger_sparse)"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 0.438288140019997,
+      "recomputed": "24/1000*(1+0.15*1000^0.687) = 0.438288140019997 (in-environment, not transcribed)",
+      "source": "Schiller & Naumann (1933) / Clift, Grace & Weber (1978): Cd = 24/Re*(1+0.15*Re^0.687), valid 0.1<Re<1000",
+      "locator": "tools/m31168_gen_proposal.py:schiller_naumann(1000)",
+      "quantity": "Cd (drag coefficient at Re=1000)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-SPHERE-DRAG-SN-RE1000/run.py --D 24 --Re 1000 --ulb 0.05 --steps 3000 --device cpu --threads 128 --out runs/sphere_drag_sn_re1000_d24_lowmach.json",
+  "compute_estimate": "~75 min CPU (8D x 7D x 7D D3Q19, 3000 steps, 128 threads; dispatch to cluster_queue if wall time exceeds budget)"
+}
