@@ -76,6 +76,27 @@ def test_exports_resolve_to_their_declared_submodule() -> None:
     assert mismatched == []
 
 
+@pytest.mark.parametrize("submodule_first", [True, False])
+def test_same_named_export_survives_both_import_orders(submodule_first: bool) -> None:
+    imports = [
+        "mod = import_module('tensorlbm.fixed_point_adjoint')",
+        "from tensorlbm import fixed_point_adjoint as public",
+    ]
+    if not submodule_first:
+        imports.reverse()
+    probe = "\n".join(
+        [
+            "from importlib import import_module",
+            *imports,
+            "import tensorlbm",
+            "from tensorlbm.fixed_point_adjoint import fixed_point_adjoint as qualified",
+            "assert public is qualified is mod.fixed_point_adjoint",
+            "assert tensorlbm.fixed_point_adjoint is public",
+        ]
+    )
+    subprocess.run([sys.executable, "-c", probe], check=True)
+
+
 def test_unknown_attribute_raises_attribute_error() -> None:
     """``__getattr__`` must not turn typos into ``ImportError`` or hangs."""
     with pytest.raises(AttributeError, match="no attribute 'definitely_not_exported'"):

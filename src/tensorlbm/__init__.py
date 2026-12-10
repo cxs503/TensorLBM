@@ -17,7 +17,10 @@ does and does not change:
   before, for all 786 exports.  Submodule attributes (``tensorlbm.d2q9``) that
   the eager ``from .x import y`` statements created as a side effect still
   resolve, including submodules that were only bound transitively — the
-  fallback branch resolves any real submodule via ``find_spec``.
+  fallback branch resolves any real submodule via ``find_spec``. An export
+  that shares its name with a submodule keeps the package-level name.
+  ``importlib.import_module`` and qualified ``from`` imports access the
+  submodule directly.
 * Because the target submodule is unchanged, every import-time side effect
   still happens, just at first use.  Two that matter: ``tensorlbm.cases``
   registers the built-in cases when imported (touching any of its exports
@@ -40,6 +43,8 @@ from __future__ import annotations
 
 import importlib as _importlib
 import importlib.util as _importlib_util
+import sys as _sys
+from types import ModuleType as _ModuleType
 from typing import TYPE_CHECKING, Any
 
 from ._version import __version__
@@ -1242,7 +1247,16 @@ _EAGER_BOUND_SUBMODULES: frozenset[str] = frozenset(
 
 # Names this module needs at runtime that are not part of the public surface.
 _PRIVATE_GLOBALS = frozenset(
-    {"annotations", "Any", "TYPE_CHECKING", "_importlib", "_importlib_util"}
+    {
+        "annotations",
+        "Any",
+        "TYPE_CHECKING",
+        "_importlib",
+        "_importlib_util",
+        "_ModuleType",
+        "_sys",
+        "_TensorLBMPackage",
+    }
 )
 
 
@@ -1296,6 +1310,22 @@ _SUBMODULE_NAMES: frozenset[str] | None = None
 def __dir__() -> list[str]:
     loaded = set(globals()) - _PRIVATE_GLOBALS - {"_SUBMODULE_NAMES"}
     return sorted(loaded | set(_LAZY_ATTRS) | _EAGER_BOUND_SUBMODULES | _iter_submodule_names())
+
+
+class _TensorLBMPackage(_ModuleType):
+    def __setattr__(self, name: str, value: Any) -> None:
+        # Importing a child module assigns it to the parent package after it
+        # has loaded. Preserve an explicitly exported object at that name.
+        if (
+            isinstance(value, _ModuleType)
+            and _LAZY_ATTRS.get(name) == (name, name)
+            and value.__name__ == f"{self.__name__}.{name}"
+        ):
+            value = getattr(value, name)
+        super().__setattr__(name, value)
+
+
+_sys.modules[__name__].__class__ = _TensorLBMPackage
 
 
 if TYPE_CHECKING:  # pragma: no cover - static-analysis only
