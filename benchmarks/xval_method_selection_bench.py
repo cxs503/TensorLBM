@@ -2,7 +2,7 @@
 """Benchmark entry for XVAL-LBM-BENCHMARK-METHOD-SELECTION.
 
 This is the *entry* of the method-selection cross-validation: it calls the same
-arm runner that produced the published matrix (``xval/benchmark_method_selection/
+arm runner that produced the published matrix (``development/verification/benchmark_method_selection/
 run_arm.py::run_arm``), so a smoke run and a published run are the same code
 path with different parameters.
 
@@ -35,7 +35,7 @@ import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-XVAL = REPO / "xval" / "benchmark_method_selection"
+XVAL = REPO / "development/verification/benchmark_method_selection"
 sys.path.insert(0, str(XVAL))
 sys.path.insert(0, str(REPO / "src"))
 

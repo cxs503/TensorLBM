@@ -3,7 +3,7 @@
 Anchor `XVAL-LBM-ROUND2-METHOD-SELECTION`, mission 18241. Full narrative and numbers:
 `docs/XVAL_LBM_ROUND2_METHOD_SELECTION.md`. OSS source read at
 `/root/oss-cache/Maarten-vd-Sande_lbm @ 573a01c4` (sha256 in
-`xval/benchmark_method_selection/oss_crosscheck.json`).
+`development/verification/benchmark_method_selection/oss_crosscheck.json`).
 
 ## Method selection (the decision this XVAL supports)
 

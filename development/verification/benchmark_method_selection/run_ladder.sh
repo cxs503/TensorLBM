@@ -5,8 +5,8 @@
 # resume from runs/<arm>_D<D>/state.npz. Order = cheapest rung first, so partial progress is
 # always useful (A3/A5 are failure probes, then the BGK arm, then the MRT arms).
 set -u
-cd "$(dirname "$0")/../.." || exit 1
-ROOT=xval/benchmark_method_selection
+cd "$(dirname "$0")/../../.." || exit 1
+ROOT=development/verification/benchmark_method_selection
 mkdir -p "$ROOT/logs"
 
 run_until_done() {           # arm, D, threads

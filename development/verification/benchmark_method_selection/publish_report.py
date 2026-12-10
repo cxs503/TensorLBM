@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Publish the mission progress report to the TensorPlatform reports API.
 
-Numbers are injected from xval/benchmark_method_selection/summary.json and the figures are
-read from xval/benchmark_method_selection/figures/, so the report cannot drift from the
-artifacts. Usage: python xval/benchmark_method_selection/publish_report.py
+Numbers are injected from development/verification/benchmark_method_selection/summary.json and the figures are
+read from development/verification/benchmark_method_selection/figures/, so the report cannot drift from the
+artifacts. Usage: python development/verification/benchmark_method_selection/publish_report.py
 """
 from __future__ import annotations
 

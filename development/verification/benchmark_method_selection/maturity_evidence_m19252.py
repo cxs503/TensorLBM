@@ -10,8 +10,8 @@ import hashlib
 import json
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[2]
-XVAL = REPO / "xval" / "benchmark_method_selection"
+REPO = Path(__file__).resolve().parents[3]
+XVAL = Path(__file__).resolve().parent
 
 
 def sha256(path: Path) -> str:
@@ -67,7 +67,7 @@ def count_run_artifacts() -> list[dict]:
 def main():
     evidence = {
         "case": "XVAL-LBM-ROUND2-METHOD-SELECTION",
-        "anchor": "TensorLBM / xval/benchmark_method_selection",
+        "anchor": "TensorLBM / development/verification/benchmark_method_selection",
         "mission_id": 19252,
         "levels": {
             "L1": {
@@ -85,23 +85,23 @@ def main():
             "L2": {
                 "impl_files": [
                     {
-                        "path": "xval/benchmark_method_selection/run_arm.py",
+                        "path": "development/verification/benchmark_method_selection/run_arm.py",
                         **file_info(XVAL / "run_arm.py"),
                     },
                     {
-                        "path": "xval/benchmark_method_selection/analyze_round2.py",
+                        "path": "development/verification/benchmark_method_selection/analyze_round2.py",
                         **file_info(XVAL / "analyze_round2.py"),
                     },
                     {
-                        "path": "xval/benchmark_method_selection/make_report.py",
+                        "path": "development/verification/benchmark_method_selection/make_report.py",
                         **file_info(XVAL / "make_report.py"),
                     },
                     {
-                        "path": "xval/benchmark_method_selection/oss_crosscheck.py",
+                        "path": "development/verification/benchmark_method_selection/oss_crosscheck.py",
                         **file_info(XVAL / "oss_crosscheck.py"),
                     },
                     {
-                        "path": "xval/benchmark_method_selection/run_round2_entry.py",
+                        "path": "development/verification/benchmark_method_selection/run_round2_entry.py",
                         **file_info(XVAL / "run_round2_entry.py"),
                     },
                     {
@@ -109,9 +109,9 @@ def main():
                         **file_info(REPO / "src" / "tensorlbm" / "method_selection.py"),
                     },
                 ],
-                "entry": "python3 xval/benchmark_method_selection/run_round2_entry.py --smoke",
+                "entry": "python3 development/verification/benchmark_method_selection/run_round2_entry.py --smoke",
                 "entry_file": {
-                    "path": "xval/benchmark_method_selection/run_round2_entry.py",
+                    "path": "development/verification/benchmark_method_selection/run_round2_entry.py",
                     **file_info(XVAL / "run_round2_entry.py"),
                 },
                 "run_artifacts": count_run_artifacts(),
@@ -132,11 +132,11 @@ def main():
             },
             "L4": {
                 "benchmark": {
-                    "path": "xval/benchmark_method_selection/benchmark_l4.py",
+                    "path": "development/verification/benchmark_method_selection/benchmark_l4.py",
                     **file_info(XVAL / "benchmark_l4.py"),
                 },
                 "benchmark_output": {
-                    "path": "xval/benchmark_method_selection/benchmark_l4.json",
+                    "path": "development/verification/benchmark_method_selection/benchmark_l4.json",
                     **file_info(XVAL / "benchmark_l4.json"),
                 },
                 "ref_vs_got_comparisons": [
@@ -148,9 +148,9 @@ def main():
                 ],
                 "repro_cmd": (
                     "python3 benchmarks/xval_method_selection_bench.py --smoke && "
-                    "python3 xval/benchmark_method_selection/run_round2_entry.py --rung 10 && "
-                    "python3 xval/benchmark_method_selection/analyze_round2.py && "
-                    "python3 xval/benchmark_method_selection/benchmark_l4.py"
+                    "python3 development/verification/benchmark_method_selection/run_round2_entry.py --rung 10 && "
+                    "python3 development/verification/benchmark_method_selection/analyze_round2.py && "
+                    "python3 development/verification/benchmark_method_selection/benchmark_l4.py"
                 ),
             },
         },

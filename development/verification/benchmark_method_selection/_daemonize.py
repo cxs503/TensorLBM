@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Detach a command into its own session so it survives the caller's timeout.
 
-Usage: python xval/benchmark_method_selection/_daemonize.py <logfile> <argv...>
+Usage: python development/verification/benchmark_method_selection/_daemonize.py <logfile> <argv...>
 """
 import os
 import subprocess

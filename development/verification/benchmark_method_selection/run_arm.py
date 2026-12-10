@@ -34,7 +34,7 @@ Artifacts written per arm (programmatic provenance for every reported number):
                                 stability failure (step, reason, diagnostics)
 
 Usage:
-  python xval/benchmark_method_selection/run_arm.py --arm A1 --D 10
+  python development/verification/benchmark_method_selection/run_arm.py --arm A1 --D 10
 """
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ import sys
 import time
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "src"))
 
 import numpy as np  # noqa: E402

@@ -11,7 +11,7 @@ The benchmark compares:
 
 Usage
 -----
-  python xval/benchmark_method_selection/benchmark_l4.py
+  python development/verification/benchmark_method_selection/benchmark_l4.py
 """
 from __future__ import annotations
 
@@ -19,8 +19,8 @@ import json
 import math
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[2]
-XVAL = REPO / "xval" / "benchmark_method_selection"
+REPO = Path(__file__).resolve().parents[3]
+XVAL = Path(__file__).resolve().parent
 
 
 def load_result(arm: str, D: int) -> dict | None:
@@ -273,9 +273,9 @@ def main():
         "figures": [{"name": f["name"], "caption": f["caption"]} for f in figures],
         "repro_cmd": (
             "python3 benchmarks/xval_method_selection_bench.py --smoke && "
-            "python3 xval/benchmark_method_selection/run_round2_entry.py --rung 10 && "
-            "python3 xval/benchmark_method_selection/analyze_round2.py && "
-            "python3 xval/benchmark_method_selection/benchmark_l4.py"
+            "python3 development/verification/benchmark_method_selection/run_round2_entry.py --rung 10 && "
+            "python3 development/verification/benchmark_method_selection/analyze_round2.py && "
+            "python3 development/verification/benchmark_method_selection/benchmark_l4.py"
         ),
     }
     out_path = XVAL / "benchmark_l4.json"

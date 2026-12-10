@@ -16,7 +16,7 @@ by hand).  This is the rework of m17990 (round 1): the round-2/3 work was real
 but never landed on main, so the gate saw an empty tree.  This file pins the
 evidence to the tree so the gate can re-verify it byte-for-byte.
 
-    PYTHONPATH=src python3 xval/benchmark_method_selection/maturity_evidence.py
+    PYTHONPATH=src python3 development/verification/benchmark_method_selection/maturity_evidence.py
 """
 from __future__ import annotations
 
@@ -26,18 +26,18 @@ import re
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[2]
-XVAL = REPO / "xval" / "benchmark_method_selection"
+REPO = Path(__file__).resolve().parents[3]
+XVAL = Path(__file__).resolve().parent
 RUNS = XVAL / "runs"
 
 # L2 impl files: the real, non-placeholder implementation of the method-selection
 # cross-validation.  Each is scanned for placeholder markers and must have >=40
 # lines and >=2 functions to count as non-placeholder.
 IMPL_FILES = [
-    "xval/benchmark_method_selection/run_arm.py",
-    "xval/benchmark_method_selection/analyze.py",
-    "xval/benchmark_method_selection/make_report.py",
-    "xval/benchmark_method_selection/oss_crosscheck.py",
+    "development/verification/benchmark_method_selection/run_arm.py",
+    "development/verification/benchmark_method_selection/analyze.py",
+    "development/verification/benchmark_method_selection/make_report.py",
+    "development/verification/benchmark_method_selection/oss_crosscheck.py",
 ]
 # L2 entry: the published entry that drives the same arm runner as the matrix.
 ENTRY = "python3 benchmarks/xval_method_selection_bench.py --smoke"
@@ -58,8 +58,8 @@ INTEGRATION_CALLERS = [
 ]
 # L4 repro command: the single command that reproduces the benchmark numbers.
 REPRO = ("python3 benchmarks/xval_method_selection_bench.py --smoke && "
-         "python3 xval/benchmark_method_selection/analyze.py && "
-         "python3 xval/benchmark_method_selection/maturity_evidence.py")
+         "python3 development/verification/benchmark_method_selection/analyze.py && "
+         "python3 development/verification/benchmark_method_selection/maturity_evidence.py")
 
 PLACEHOLDER_PATTERNS = (r"\bNotImplementedError\b", r"\bTODO\b", r"\bFIXME\b",
                         r"\bpass\s*#\s*stub", r"\bXXX\b")
@@ -180,7 +180,7 @@ def main() -> int:
     art = run_artifact_records()
     evidence = {
         "case": "XVAL-LBM-METHOD-SELECTION-FIRST-EVIDENCE",
-        "anchor": "TensorLBM / xval/benchmark_method_selection",
+        "anchor": "TensorLBM / development/verification/benchmark_method_selection",
         "mission_id": 18288,
         "levels": {
             "L1": {"tests": [file_record(f) for f in TEST_FILES]},
