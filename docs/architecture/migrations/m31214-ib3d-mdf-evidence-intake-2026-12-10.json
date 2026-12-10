@@ -192,5 +192,40 @@
       "present_in_raw_parameters": false
     }
   },
-  "scientific_acceptance": "not_evaluated"
+  "scientific_acceptance": "not_accepted",
+  "fresh_cpu_replays": {
+    "source_commit": "d05417a0d7a2ada3936f841a93325e94171e9a76",
+    "source_tree": "8e9e8af69bcf5a28848e57f0cf6417265515ae09",
+    "round_3_command": "python benchmarks/xval_ib3d_diffuse_interface_mdf/run_xval.py --stage physics --impl mdf --kernel peskin4pt --n-iter 1 --accumulate --gain 0.1 --diameter 8 --lateral 3.5 --streamwise 4 --depth 3 --re 100 --speed 0.1 --dtype float32 --max-steps 4000 --report-interval 50 --tag r3-replay-20261210 --verbose --output /tmp/lbm-ib3d-1450/r3-replay.json",
+    "regression_command": "python -m pytest -q tests/test_ib3d_mdf_re100.py --basetemp=/tmp/lbm-ib3d-1450/slow-test",
+    "environment": "Real PyTorch 2.15.0+cpu on x86_64, Python 3.12.16, NumPy 2.3.5, 8 torch threads. The driver emits a fixed JAX metadata label. The MDF physics branch performs geometry, forcing, collision and streaming in NumPy and PyTorch. The vendored import is not used for the time integration.",
+    "results": [
+      {
+        "path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/evidence/cpu-x86_64-r3-replay-2026-12-10.json",
+        "sha256": "d8182b001c0a0a171da85c239dac1e0399180b91aee2a722eda37a1fac2d3a14",
+        "samples": 80,
+        "report_and_drive_feedback_interval": 50,
+        "re_measured": 105.48766311258078,
+        "drive_relative_error_at_measured_re": -0.027796011294946906,
+        "marker_relative_error_at_measured_re": -0.23858361019514374,
+        "drive_relative_error_at_nominal_re": -0.05149191253080321,
+        "marker_relative_error_at_nominal_re": -0.2571419043204437
+      },
+      {
+        "path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/evidence/cpu-x86_64-regression-2026-12-10.json",
+        "sha256": "22832aab03ba8f79cb6549a0e5e1b37c73a23d093bf4f4d2a59fea49bcaeb58a",
+        "samples": 40,
+        "report_and_drive_feedback_interval": 100,
+        "re_measured": 103.9915319532156,
+        "drive_relative_error_at_measured_re": 0.023209242748406834,
+        "marker_relative_error_at_measured_re": -0.2346640428250993,
+        "drive_relative_error_at_nominal_re": 0.004855789901085039,
+        "marker_relative_error_at_nominal_re": -0.2483919850831653
+      }
+    ],
+    "round_3_drive_gate": "passed",
+    "round_3_marker_gate": "failed",
+    "regression_gate": "passed for drive drag with the existing 100-step feedback interval",
+    "long_run": "not_run"
+  }
 }

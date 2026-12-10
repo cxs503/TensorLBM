@@ -23,5 +23,17 @@ python benchmarks/xval_ib3d_diffuse_interface_mdf/run_xval.py \
 ```
 
 The gain is documented in the report and absent from the raw parameter block.
-This audit rechecked archived values and exercised the output path on two
-real simulation steps. A fresh 4000-step scientific replay remains open.
+## Fresh x86 CPU results
+
+| Recorded run | Report and feedback interval | Drive drag | Marker drag |
+| --- | ---: | --- | --- |
+| [R3 replay, 4000 steps](evidence/cpu-x86_64-r3-replay-2026-12-10.json) | 50 steps | 1.0355, −2.78% at measured Re | 0.8110, −23.86% at measured Re |
+| [Slow regression, 4000 steps](evidence/cpu-x86_64-regression-2026-12-10.json) | 100 steps | 1.0970, +2.32% at measured Re | 0.8206, −23.47% at measured Re |
+
+The R3 replay reached measured Re=105.49 and reproduced both archived drag
+coefficients to within 0.000002 absolute at 4000 steps. Relative to the
+nominal Re=100 correlation the errors were −5.15% and −25.71%, respectively.
+The drive criterion passes and the marker criterion fails under either
+reference. The slow regression asserts only the drive criterion. The feedback
+interval controls both sampling and the drive update. The 20,000-step R3
+stability claim remains unverified.
