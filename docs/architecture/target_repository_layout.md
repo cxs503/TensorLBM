@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m31196 sphere comparison ledger](migrations/m31196-sphere-cg-intake-2026-12-10.json)
+archives the timing probe and distinguishes the two historical comparison points
+from the four-Reynolds sweep whose output is missing.
+
 The [Couette–Poiseuille CI and evidence ledger](migrations/couette-poiseuille-evidence-replay-2026-12-10.json)
 records the formatter repair and six CPU replays of the two-grid checks,
 alongside the unchanged published tutorial and original evidence.

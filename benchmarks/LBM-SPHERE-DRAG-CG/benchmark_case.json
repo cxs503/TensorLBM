@@ -1,0 +1,42 @@
+{
+  "scope": "Clift–Gauvin sphere-drag sweep at four Reynolds numbers. The original full scan did not return; two independent historical records are linked as context.",
+  "criteria": {
+    "required_re": [
+      10,
+      50,
+      100,
+      200
+    ],
+    "relative_drag_error_pct_max": 5.0,
+    "historical_delivery": "HONEST-FAIL / incomplete",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-SPHERE-DRAG-CG/run.py",
+    "benchmarks/LBM-SPHERE-DRAG-CG/make_verdict.py",
+    "benchmarks/LBM-SPHERE-DRAG-CG/make_report.py",
+    "benchmarks/LBM-SPHERE-DRAG-CG/make_figures.py",
+    "development/verification/m31196_sphere_drag_cg/m31196_timing_probe.py"
+  ],
+  "config": [
+    "benchmarks/LBM-SPHERE-DRAG-CG/case/reference.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-SPHERE-DRAG-CG/README.md",
+    "docs/m31196_report.md"
+  ],
+  "reference_files": [
+    "benchmarks/LBM-SPHERE-DRAG-CG/case/reference.json"
+  ],
+  "references": [
+    "Clift–Gauvin correlation and Clift, Grace & Weber (1978) as cited in the original case specification."
+  ],
+  "results": [
+    "benchmarks/LBM-SPHERE-DRAG-CG/evidence/historical-reference-comparison.json"
+  ],
+  "evidence": [
+    "benchmarks/LBM-SPHERE-DRAG-RE10/audit.json",
+    "benchmarks/verified/sphere_re100/result.json",
+    "docs/architecture/migrations/m31196-sphere-cg-intake-2026-12-10.json"
+  ]
+}

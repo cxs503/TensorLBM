@@ -5,16 +5,19 @@ import json
 import sys
 from pathlib import Path
 
+from make_verdict import judge_sweep
+
 
 def main() -> int:
     results_path = (
         Path(sys.argv[1])
         if len(sys.argv) > 1
-        else Path("benchmarks/LBM-SPHERE-DRAG-CG/results.json")
+        else Path("artifacts/LBM-SPHERE-DRAG-CG/results.json")
     )
     data = json.loads(results_path.read_text())
     cases = data["cases"]
-    tol = data.get("tolerance_pct", 5.0)
+    decision = judge_sweep(data)
+    tol = decision["tolerance_pct"]
 
     rows = []
     for c in cases:
@@ -85,9 +88,9 @@ def main() -> int:
 
 | 量 | 基准（CG 公式） | 实测 | 相对误差 | 是否 <5% |
 |---|---|---|---|---|
-{chr(10).join(f"| Cd (Re={c['re_eff']:.0f}) | {c['cd_ref_clift_gauvin']:.5f} | {c['cd_window']:.5f} | {c['err_pct_cg']:+.3f}% | {'✓' if abs(c['err_pct_cg']) <= 5 else '✗'} |" for c in cases)}
+{chr(10).join(f"| Cd (Re={c['re_eff']:.0f}) | {c['cd_ref_clift_gauvin']:.5f} | {c['cd_window']:.5f} | {c['err_pct_cg']:+.3f}% | {'✓' if row['within_5pct'] else '✗'} |" for c, row in zip(cases, decision["rows"]))}
 
-**显式回答**：{"全部 <5%，PASS" if all(abs(c["err_pct_cg"]) <= 5 and not c["diverged"] for c in cases) else "存在 ≥5% 档位，如实 FAIL（见上表）"}。
+**整体判定**：`{decision["verdict"]}`。要求覆盖 Re `10, 50, 100, 200`，各档误差 ≤{tol:g}% 且无发散。
 """
     out = results_path.parent / "REPORT.md"
     out.parent.mkdir(parents=True, exist_ok=True)
