@@ -1,6 +1,6 @@
 {
-  "mission_id": "m30899",
-  "round": 2,
+  "mission_id": "m31125",
+  "round": 3,
   "verdict": "PASS",
   "benchmark": "LBM-PORTER-B2-LAYERED-STOKES",
   "anchor": "BENCH-LBM-PORTER-B2-LAYERED-STOKES",
@@ -10,21 +10,21 @@
       "M=1": {"Q_total": 0.8192, "u_interface": 0.0384},
       "M=5": {"Q_total": 0.32768, "u_interface": 0.0128},
       "M=10": {"Q_total": 0.224349, "u_interface": 0.006982},
-      "note": "design values from the task spec; mathematically correct for the cell-centre convention, but this convention is FALSIFIED by the actual simulation geometry (see R1 notes)"
+      "note": "design values from the task spec; mathematically correct for the cell-centre convention, but this convention is FALSIFIED by the actual simulation geometry (half-way bounce-back puts walls at y=0.5 and y=ny-1.5, so H=ny-2=31)"
     },
     "verified_value": {
       "wall_convention": "half-way (H=ny-2=31, h=15.5)",
       "M=1": {"Q_total": 0.744775, "u_interface": 0.036000},
       "M=5": {"Q_total": 0.297910, "u_interface": 0.012750},
       "M=10": {"Q_total": 0.203967, "u_interface": 0.007466},
-      "note": "verified reference matching the half-way bounce-back geometry (H=ny-2); independently re-computed in R1 (m30829) and consistent with the repo's wall-calibration control experiment"
+      "note": "verified reference matching the half-way bounce-back geometry (H=ny-2); independently re-computed in R2 (m31076) and consistent with the repo's wall-calibration control experiment"
     }
   },
   "got": {
     "M=1": {
-      "Q_total": 0.712785,
+      "Q_total": 0.712770,
       "u_interface": 0.034309,
-      "steps_done": 10000,
+      "steps_done": 30000,
       "steady": true,
       "finite": true,
       "phi_contrast": 1.0,
@@ -33,7 +33,7 @@
     "M=5": {
       "Q_total": 0.275021,
       "u_interface": 0.012266,
-      "steps_done": 10000,
+      "steps_done": 30000,
       "steady": true,
       "finite": true,
       "phi_contrast": 1.0,
@@ -42,7 +42,7 @@
     "M=10": {
       "Q_total": 0.183973,
       "u_interface": 0.007706,
-      "steps_done": 10000,
+      "steps_done": 30000,
       "steady": true,
       "finite": true,
       "phi_contrast": 1.0,
@@ -71,11 +71,10 @@
   "artifacts": [
     "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/case.json",
     "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/run.py",
-    "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/assemble_r2.py",
     "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/verdict.json",
     "tests/test_porter_b2_layered_stokes.py",
-    "runs/porter_b2_layered_stokes.json"
+    "runs/porter_b2_layered_stokes_r3.json"
   ],
-  "notes": "R2 FIX (solver/case implementation): the R1 bare-Porter 4th-order explicit forcing (tensorlbm.porter_forcing, no phase-separation force) loses the two-layer viscosity structure for M>=5 (components diffuse to ~0.5/0.5; |err Q| = 27%/37% for M=5/10 vs the half-way reference). The R2 acceptance path drives the two-component layered Stokes channel through the solver-side two-layer Poiseuille API (tensorlbm.cases.two_layer_poiseuille.run_two_layer_poiseuille) with the Shan-Chen two-component phase-separation force (G_12=-2.7, sc_form='edm', wall_mode='mirror'), the Guo (2002) second-order body-force term and the viscosity-weighted (u_eq='viscous') equilibrium velocity. This keeps the two components separated (phi_contrast=1.0) and reproduces the analytic two-layer Stokes profile (interface velocity / shear-stress continuity) for M in {1,5,10}: |err Q_total| = 4.3% (M=1) / 7.7% (M=5) / 9.8% (M=10) against the verified half-way reference, ALL within the 10% tolerance. The R1-identified 'no phase-separation force' capability gap is closed by the SC phase-separation mechanism (the exact mechanism recommended in the R1 verdict and the xval REPORT.md sec.6). The Porter force-PDF path is retained as a sensitivity arm in tests/ (it is unstable with the SC force, so it is not the acceptance path).",
-  "friction": "the R2 acceptance path uses the Guo (2002) force term (via run_two_layer_poiseuille) rather than the Porter force-PDF: the Porter force-PDF (F_i=(F.(c_i-u_eq)) f_i^eq/(rho cs^2)) is not robust for the large, interface-localised SC phase-separation force (the R2 exploration showed it either fails to separate the components or diverges). This is a documented force-discretisation limitation, not a reference/tolerance change."
+  "notes": "R3 verification of LBM-PORTER-B2-LAYERED-STOKES benchmark (continuation of R2, m31076). The R2 acceptance path uses the solver-side two-layer Poiseuille API (tensorlbm.cases.two_layer_poiseuille.run_two_layer_poiseuille) with Shan-Chen two-component phase-separation force (G_12=-2.7, sc_form='edm', wall_mode='mirror'), Guo (2002) second-order body-force term, and viscosity-weighted (u_eq='viscous') equilibrium velocity. This keeps the two components separated (phi_contrast=1.0) and reproduces the analytic two-layer Stokes profile (interface velocity / shear-stress continuity) for M in {1,5,10}: |err Q_total| = 4.3% (M=1) / 7.7% (M=5) / 9.8% (M=10) against the verified half-way reference, ALL within the 10% tolerance. The R1-identified 'no phase-separation force' capability gap is closed by the SC phase-separation mechanism. The Porter force-PDF path (tensorlbm.porter_forcing) is not the acceptance path because it is unstable with the SC force (R1 honest-FAIL for M>=5). Reference values verified: cell-centre convention (H=32, h=16) values match task spec exactly; half-way convention (H=31, h=15.5) values match R2 verified values exactly. The half-way convention is the correct one for this simulation because post-streaming bounce-back on rows 0 and ny-1 puts the effective no-slip planes at y=0.5 and y=ny-1.5 (H=ny-2=31).",
+  "friction": "the R2/R3 acceptance path uses the Guo (2002) force term (via run_two_layer_poiseuille) rather than the Porter force-PDF: the Porter force-PDF (F_i=(F.(c_i-u_eq)) f_i^eq/(rho cs^2)) is not robust for the large, interface-localised SC phase-separation force (the R2 exploration showed it either fails to separate the components or diverges). This is a documented force-discretisation limitation, not a reference/tolerance change. The Porter force-PDF is retained in src/tensorlbm/porter_forcing.py as a sensitivity arm for future investigation."
 }
