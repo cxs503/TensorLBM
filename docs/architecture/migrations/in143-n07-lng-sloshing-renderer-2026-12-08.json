@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "main_revision": "02bd977e8401be6449181873091ad23e1815150c",
+  "candidate_parent": "aaab425ad477b5d0432d99d8eb6fe8baa60b965b",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_tracked_scripts": 366,
+  "parent_tracked_scripts": 363,
+  "candidate_tracked_scripts": 362,
+  "entries": [
+    {
+      "old_path": "scripts/gen_lng_sloshing_report.py",
+      "new_path": "development/verification/in143_n07_lng_sloshing/gen_lng_sloshing_report.py",
+      "original_git_blob": "be807823430614a864ed32069df2f1ea7aba3599",
+      "original_sha256": "f8f67e201841839dde6e594f96db40b4db6cf5ff843d94c8393775eeea106962",
+      "current_sha256": "47cf86ca7c5ffcc458c223e0763b5e4842e5ce677192ddf6118a6cb241df6a28",
+      "immutable_original_url": "https://github.com/cxs503/TensorLBM/blob/02bd977e8401be6449181873091ad23e1815150c/scripts/gen_lng_sloshing_report.py"
+    },
+    {
+      "old_path": "docs/LNG_SLOSHING_IN143_N07.md",
+      "new_path": "docs/LNG_SLOSHING_IN143_N07.md",
+      "original_git_blob": "7c854964cb4316743b709c10e681351bee696375",
+      "original_sha256": "fc8ea6023c91a88d2aaa65a72c5c77402a933d3b194fe185628bf85b1f8745c7",
+      "current_sha256": "24959b5044436e6e9cabffab0592884ff22f78cf755027ccc560a328333d2e78",
+      "immutable_original_url": "https://github.com/cxs503/TensorLBM/blob/02bd977e8401be6449181873091ad23e1815150c/docs/LNG_SLOSHING_IN143_N07.md"
+    }
+  ],
+  "dependencies": [
+    "Python standard library",
+    "campaign JSON from src/tensorlbm/lng_sloshing/campaign.py"
+  ],
+  "compatibility": {
+    "renderer_from_repository_root": "PYTHONPATH=src python development/verification/in143_n07_lng_sloshing/gen_lng_sloshing_report.py",
+    "report_url": "docs/LNG_SLOSHING_IN143_N07.md",
+    "default_input": "artifacts/lng_sloshing/campaign_report.json",
+    "default_output": "docs/LNG_SLOSHING_IN143_N07.md",
+    "missing_original_results": [
+      "artifacts/lng_sloshing/campaign_report.json",
+      "artifacts/lng_sloshing/figs/fig1_frequency_vs_fill.png",
+      "artifacts/lng_sloshing/figs/fig2_pressure_vs_frequency_ratio.png",
+      "artifacts/lng_sloshing/figs/fig3_free_surface_waveform.png"
+    ],
+    "missing_original_case_directory": "artifacts/lng_sloshing/cases/",
+    "report_provenance_revision": "d4db6f0e0b78e290c83490ec5e98522ee77651f6",
+    "report_provenance_revision_lookup": "Git remote did not serve the cited commit. The original inputs and images are absent in the current main tree."
+  },
+  "verification": "The renderer differs only in embedded command paths. Reversing those path replacements recovers the original bytes. Published report URL and numerical tables are preserved.",
+  "historical_criteria": {
+    "historical_abramson_frequency_passed": 8,
+    "historical_abramson_frequency_total": 10,
+    "historical_abramson_frequency_gate": "partial_fail",
+    "historical_experimental_impact_pressure": "withheld",
+    "historical_free_surface_waveform_l2_percent": 9.81,
+    "current_scientific_acceptance": "not_evaluated"
+  }
+}

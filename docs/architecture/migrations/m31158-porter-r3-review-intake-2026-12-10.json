@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "source_pr": 3358,
+  "baseline_commit": "0793f9f0bb636de8d2a7435fc653a33be004a28d",
+  "baseline_tree": "b0e70bc5b41994573e0ddb5b1c8569c59b9d5327",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_roots": [],
+  "case_id": "campaign:LBM-PORTER-B2-LAYERED-STOKES",
+  "entries": [
+    {
+      "revision": "5e41346030f02f2563b9ea77b1e665326e8083f4",
+      "old_path": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/verdict.json",
+      "new_path": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/evidence/m30899-r2-verdict.json",
+      "original_blob": "889825afb9995fdc1764c1f1cd8936457d7e8c97",
+      "original_sha256": "fc86b25197e34da7b30681a410edcc248e506fe617acb18154fd8b64d51634b4",
+      "candidate_sha256": "fc86b25197e34da7b30681a410edcc248e506fe617acb18154fd8b64d51634b4"
+    },
+    {
+      "revision": "0793f9f0bb636de8d2a7435fc653a33be004a28d",
+      "old_path": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/verdict.json",
+      "new_path": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/verdict.json",
+      "original_blob": "9b642559460505b3fe2c194c17b91e47bb5b5105",
+      "original_sha256": "747f14042d284c88a9dd755d552afd244dd59a161294b24cc4d6c358d2b3a0df",
+      "candidate_sha256": "747f14042d284c88a9dd755d552afd244dd59a161294b24cc4d6c358d2b3a0df"
+    },
+    {
+      "revision": "0793f9f0bb636de8d2a7435fc653a33be004a28d",
+      "old_path": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/audit.json",
+      "new_path": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/audit.json",
+      "original_blob": "d2bc09aa19ef41204cda4b5385bc740457504f3f",
+      "original_sha256": "e1a95106912a06c65bb952e628e409872b9ce17b647323da13bbd5e8c6afe7cc",
+      "candidate_sha256": "e1a95106912a06c65bb952e628e409872b9ce17b647323da13bbd5e8c6afe7cc"
+    },
+    {
+      "revision": "0793f9f0bb636de8d2a7435fc653a33be004a28d",
+      "old_path": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/README.md",
+      "new_path": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/README.md",
+      "original_blob": "5a49cea7543eb9513b0719354bd1e9da2c77b2f8",
+      "original_sha256": "db68261951dd409e2a3bc8f09be1c339400a16c6c682a7d3f3ffdf8157d27c9e",
+      "candidate_sha256": "f5884b0b44a9b46dc71a2017affeb49862d3014d226d6d605c8a7cd6686ed51b"
+    }
+  ],
+  "compatibility": {
+    "stable_report": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/README.md",
+    "stable_verdict": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/verdict.json",
+    "runner": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/run.py",
+    "dependencies": [
+      "src/tensorlbm/cases/two_layer_poiseuille.py",
+      "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
+    ]
+  },
+  "review_recheck": {
+    "method": "Compute got / reference - 1 from the retained R3 and audit records. Compare to audit rounding and original 10% gate. No solver execution.",
+    "relative_flux_error_cell_centre": {
+      "M=1": -0.12991943359375002,
+      "M=5": -0.16070251464843754,
+      "M=10": -0.17996960093425862
+    },
+    "relative_flux_error_half_way": {
+      "M=1": -0.0429727098788224,
+      "M=5": -0.07683192910610581,
+      "M=10": -0.09802566101379151
+    },
+    "cell_centre_pass_count": 0,
+    "half_way_pass_count": 3,
+    "total": 3
+  },
+  "missing_raw_runs": {
+    "paths": [
+      "runs/porter_b2_layered_stokes_r3.json",
+      "runs/porter_b2_layered_stokes_r3_review.json"
+    ],
+    "pinned_delivery": "3d20d991910c046302eb3bec016bc47cd31166be",
+    "result": "Both paths absent from main and returned HTTP 404 on the pinned delivery."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

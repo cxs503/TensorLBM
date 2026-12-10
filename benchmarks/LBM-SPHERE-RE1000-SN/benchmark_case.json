@@ -1,9 +1,12 @@
 {
-  "scope": "Historical smooth-sphere Re=1000 drag campaign. The tracked pilots and R2 verdict document a failed 8% gate, unstable cases and limited wake convergence. The original verdict also cites two untracked pilot files.",
+  "scope": "Historical smooth-sphere Re=1000 drag campaign. The R2 pilots and R3 recorded run document a failed 8% gate. R4 updates the case runner and its draft report but supplies no tracked raw R4 output.",
   "criteria": {
     "drag_relative_error_max": 0.08,
     "historical_recorded_verdict": "FAIL",
-    "current_scientific_acceptance": "not_evaluated"
+    "current_scientific_acceptance": "not_evaluated",
+    "r3_drag_relative_error": 0.19300497601466593,
+    "r3_steady_criterion_met": false,
+    "r4_current_acceptance": "not_evaluated"
   },
   "source": [
     "benchmarks/LBM-SPHERE-RE1000-SN/run.py",
@@ -11,13 +14,21 @@
     "benchmarks/LBM-SPHERE-RE1000-SN/ab_solid_conv.py",
     "benchmarks/LBM-SPHERE-RE1000-SN/analyze_r2.py",
     "benchmarks/LBM-SPHERE-RE1000-SN/make_figures.py",
-    "tests/test_lbm_sphere_re1000_sn_r2.py"
+    "tests/test_lbm_sphere_re1000_sn_r2.py",
+    "benchmarks/LBM-SPHERE-RE1000-SN/analyze_r3.py",
+    "benchmarks/LBM-SPHERE-RE1000-SN/analyze_r4.py",
+    "benchmarks/LBM-SPHERE-RE1000-SN/make_figures_r3.py",
+    "benchmarks/LBM-SPHERE-RE1000-SN/make_figures_r4.py",
+    "benchmarks/LBM-SPHERE-RE1000-SN/submit_report_r3.py",
+    "tests/test_lbm_sphere_re1000_sn_r3.py"
   ],
   "config": [
     "benchmarks/LBM-SPHERE-RE1000-SN/case.json"
   ],
   "documentation": [
-    "benchmarks/LBM-SPHERE-RE1000-SN/README.md"
+    "benchmarks/LBM-SPHERE-RE1000-SN/README.md",
+    "benchmarks/LBM-SPHERE-RE1000-SN/report_r3_draft.md",
+    "benchmarks/LBM-SPHERE-RE1000-SN/report_r4_draft.md"
   ],
   "reference_files": [],
   "results": [
@@ -26,11 +37,16 @@
     "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_3k.json",
     "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_3k_Rconv.json",
     "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_3k_u01.json",
-    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_5k.json"
+    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_5k.json",
+    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/r3_D24_3k.json",
+    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/r3_summary.json"
   ],
   "evidence": [
     "benchmarks/LBM-SPHERE-RE1000-SN/report_r2.json",
     "docs/m30420/report_r2.json",
-    "docs/m30420/verdict_r2.json"
+    "docs/m30420/verdict_r2.json",
+    "docs/architecture/migrations/m30608-concurrent-sphere-intake-2026-12-08.json",
+    "benchmarks/LBM-SPHERE-RE1000-SN/figures/cd_vs_step_r3.png",
+    "benchmarks/LBM-SPHERE-RE1000-SN/figures/convergence_r3.png"
   ]
 }

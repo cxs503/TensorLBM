@@ -201,6 +201,17 @@ class SolverConfig:
     smagorinsky_cs: float = 0.1
     # Target Mach number for auto tau calculation
     target_mach: float = 0.05
+    # Lattice velocity in lattice units (None -> the unit converter's 0.05).
+    # Why this knob exists: the Stokes/creeping-flow sphere drag needs a density
+    # anomaly of d(rho)/rho = 12 u_lb^2 / Re (from -grad p = nu laplacian u with
+    # p = rho cs^2 and nu = u_lb D / Re).  At the default u_lb = 0.05 that is
+    # 30 % at Re = 0.1 -- far outside the weakly-compressible validity of the
+    # LBM (Ma^2 = 0.75 %), and the momentum balance is corrupted (measured: the
+    # sphere drag collapses to ~13 % of 24/Re).  Scaling u_lb down (with nu_lb
+    # following the same nu_lb = u_lb D / Re rule) keeps the lattice Reynolds
+    # number -- i.e. the physics -- unchanged while restoring the weakly
+    # compressible regime.  See benchmarks/LBM-SPHERE-CREEP-OSEEN.
+    u_lb: float | None = None
     # Device
     device: str = "cpu"
     # Wall treatment
@@ -521,6 +532,7 @@ class GeneralSimEngine:
             u_phys=phys.inlet_velocity,
             nu_phys=phys.viscosity,
             nx=sol.resolution,
+            **({"u_lb": sol.u_lb} if sol.u_lb is not None else {}),
         )
 
         # 3. Compute domain size

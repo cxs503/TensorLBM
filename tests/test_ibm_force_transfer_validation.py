@@ -202,7 +202,7 @@ def test_ice_blade_contact_triggers_inside_blade_sweep():
 @pytest.mark.slow
 @pytest.mark.integration
 def test_ice_propeller_captures_and_expels_floe():
-    # mirrors scripts/in54w1_n02_ibm_validation.py::run_ice (full configuration)
+    # mirrors development/verification/in54w1_n02_ibm_force_transfer/in54w1_n02_ibm_validation.py::run_ice (full configuration)
     cfg = IcePropellerConfig(
         n=32,
         n_steps=700,

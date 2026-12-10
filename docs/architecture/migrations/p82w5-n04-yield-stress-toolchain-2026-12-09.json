@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "main_revision": "c964c1172c23e480fb9b8113594192dfea175f46",
+  "main_tree": "2e244814dc49696f2fcb7d7d081d4d10ea6a7b4e",
+  "canonical_source_tree": "b441dff3617ee5d129c5e6aeb1066a80b23b62b1",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "tracked_script_paths_before": 360,
+  "tracked_script_paths_after": 356,
+  "registered_case_id": "xval:p82w5_n04_yield_stress",
+  "entries": [
+    {
+      "old_path": "scripts/bench_yield_stress_moving_wall_3d.py",
+      "new_path": "development/verification/p82w5_n04_yield_stress/bench_yield_stress_moving_wall_3d.py",
+      "original_git_blob": "3800974696cbf651aec28a71e1d9d98919cab237",
+      "original_sha256": "a7c6b349ea0a29c211ec4a7d2a54243a05cd057c6724ef69f70adff39b3d2de5",
+      "original_size_bytes": 32223,
+      "current_sha256": "575c32bf35c4bc121d415882d90dddf348a9f3b789c00330763354e1c68ac546",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/c964c1172c23e480fb9b8113594192dfea175f46/scripts/bench_yield_stress_moving_wall_3d.py"
+    },
+    {
+      "old_path": "scripts/gen_yield_stress_moving_wall_figures.py",
+      "new_path": "development/verification/p82w5_n04_yield_stress/gen_yield_stress_moving_wall_figures.py",
+      "original_git_blob": "579085ab8ca20fb506e8e1d9c53037256e74fc26",
+      "original_sha256": "652d1c823a2a1a58ee9e1a3058372a14a5915a29100abb0f324911f679a624b9",
+      "original_size_bytes": 8786,
+      "current_sha256": "8b91e3919eef04e06da682b7cb85f2008780f60df229c670a1191d3bcbed0e5a",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/c964c1172c23e480fb9b8113594192dfea175f46/scripts/gen_yield_stress_moving_wall_figures.py"
+    },
+    {
+      "old_path": "scripts/make_report_p82w5_n04.py",
+      "new_path": "development/verification/p82w5_n04_yield_stress/make_report_p82w5_n04.py",
+      "original_git_blob": "1ab66459fef0d0e2ae075e7684e0a1e351295ae8",
+      "original_sha256": "6c8c45c9bf4dc8d376b572302ed15d4e4621cea52bad22d14a3276011e10a0d6",
+      "original_size_bytes": 19365,
+      "current_sha256": "fb801b4a41dcc7d5ee35ff974d4bf99c45d0d20696d3c710d1183ff8c927b143",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/c964c1172c23e480fb9b8113594192dfea175f46/scripts/make_report_p82w5_n04.py"
+    },
+    {
+      "old_path": "scripts/reanalyze_p82w5_n04.py",
+      "new_path": "development/verification/p82w5_n04_yield_stress/reanalyze_p82w5_n04.py",
+      "original_git_blob": "1c797b0849559a951e897e6eb6e1526829d54b2a",
+      "original_sha256": "eccb44dd3c50929ec0e7dcd05121303dc0faa7b175c702bfbabb7518fc7f5930",
+      "original_size_bytes": 9395,
+      "current_sha256": "6a88800220cf9453d1bfdf87fa2ae7b5abeeed0f3556fc68dea4f593516d8d8d",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/c964c1172c23e480fb9b8113594192dfea175f46/scripts/reanalyze_p82w5_n04.py"
+    },
+    {
+      "old_path": "docs/reports/P82W5-N04_yield_stress_moving_wall_3d.md",
+      "new_path": "docs/reports/P82W5-N04_yield_stress_moving_wall_3d.md",
+      "original_git_blob": "6e99a907234e697ba8fc86ea6dfe563c30b22e23",
+      "original_sha256": "3aecaba222a48ab5a4d8bb5a4f99e5db36d4b3c893ebcde72e368f2ab17e96f1",
+      "original_size_bytes": 10171,
+      "current_sha256": "03c0e2bed8b216aaac89e81abcacd39ccf4c7ab1a648aa6b8f60651e60f53f0a",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/c964c1172c23e480fb9b8113594192dfea175f46/docs/reports/P82W5-N04_yield_stress_moving_wall_3d.md"
+    },
+    {
+      "old_path": "docs/reports/figures/p82w5_n04/figures.json",
+      "new_path": "docs/reports/figures/p82w5_n04/figures.json",
+      "original_git_blob": "817f03dc8e152336c45dc3a12cb1e0f1f990bfb4",
+      "original_sha256": "5fbdc8848a04a50b3813fd5f1c1691f357b488d080f22e89b7a75de1a33a6992",
+      "original_size_bytes": 307,
+      "current_sha256": "5fbdc8848a04a50b3813fd5f1c1691f357b488d080f22e89b7a75de1a33a6992",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/c964c1172c23e480fb9b8113594192dfea175f46/docs/reports/figures/p82w5_n04/figures.json"
+    },
+    {
+      "old_path": "development/audit/p82w5-n04/post_report_p82w5_n04.py",
+      "new_path": "development/audit/p82w5-n04/post_report_p82w5_n04.py",
+      "original_git_blob": "c9010cc7eb2e5c73324bbe1ceedb0564d07a3679",
+      "original_sha256": "a7bb3ed3b7c4369768f5b66e479465c9f7d83c75ac9f8b3c779e739338a710f7",
+      "original_size_bytes": 1954,
+      "current_sha256": "a7bb3ed3b7c4369768f5b66e479465c9f7d83c75ac9f8b3c779e739338a710f7",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/c964c1172c23e480fb9b8113594192dfea175f46/development/audit/p82w5-n04/post_report_p82w5_n04.py"
+    }
+  ],
+  "compatibility": {
+    "stable_report": "docs/reports/P82W5-N04_yield_stress_moving_wall_3d.md",
+    "figure_index": "docs/reports/figures/p82w5_n04/figures.json",
+    "historical_publisher": "development/audit/p82w5-n04/post_report_p82w5_n04.py",
+    "cli": "python development/verification/p82w5_n04_yield_stress/bench_yield_stress_moving_wall_3d.py --help",
+    "default_inputs": "artifacts/P82W5-N04/",
+    "default_figure_output": "outputs/figures/p82w5_n04/",
+    "dependencies": [
+      "numpy",
+      "torch",
+      "matplotlib",
+      "canonical tensorlbm analytical and 3-D yield-stress modules"
+    ],
+    "checks": {
+      "driver_help": "byte-identical when run from outside the repository",
+      "path_defaults": "identical repository, raw input and figure directories",
+      "imports": "Canonical analytical function and adjacent driver estimator resolve without src.tensorlbm imports",
+      "report_table_lines": 58,
+      "report_text": "byte-identical after reversing path-only updates"
+    }
+  },
+  "historical_evidence": {
+    "verdict": "HONEST-FAIL",
+    "passed": 4,
+    "total": 7,
+    "failed": [
+      "plug thickness",
+      "plug-area velocity coefficient of variation",
+      "yield-layer convergence slope"
+    ],
+    "missing_original_data": [
+      "artifacts/P82W5-N04/case_a.json",
+      "artifacts/P82W5-N04/case_b.json",
+      "artifacts/P82W5-N04/case_c.json",
+      "artifacts/P82W5-N04/case_d.json",
+      "artifacts/P82W5-N04/case_e.json",
+      "artifacts/P82W5-N04/case_f.json",
+      "artifacts/P82W5-N04/reference_high.json",
+      "artifacts/P82W5-N04/reference_refine_ladder.json"
+    ],
+    "missing_original_arrays": [
+      "artifacts/P82W5-N04/duct_*.npy",
+      "artifacts/P82W5-N04/channel_*.npy"
+    ],
+    "figure_names_in_original_index": [
+      "a_duct_field.png",
+      "b_couette_poiseuille.png",
+      "c_resolution_ladder.png",
+      "def_ledger_ratio_newtonian.png"
+    ]
+  },
+  "current_scientific_acceptance": "not_evaluated"
+}

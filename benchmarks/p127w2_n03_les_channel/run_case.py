@@ -119,7 +119,6 @@ def main(argv: list[str] | None = None) -> int:
             "lz_over_h": cfg.nz / cfg.half_height,
             "dy_plus": cfg.dy_plus,
             "first_fluid_node_y_plus": cfg.dy_plus * cfg.wall_origin,
-            "dy_plus": cfg.dy_plus,
             "wall_model": cfg.wall_model,
         },
         "wall_clock_seconds": time.time() - t0,

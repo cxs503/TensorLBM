@@ -1,7 +1,7 @@
 """Tests for the air-layer / micro-bubble drag-reduction module (campaign IN30-N03).
 
 Fast checks only (the full DP closure lives in
-``scripts/air_layer_drag_campaign.py``); every test asserts one of the campaign
+``development/verification/in30-n03-air-layer-drag/air_layer_drag_campaign.py``); every test asserts one of the campaign
 gates on a small grid so CI stays cheap.
 """
 

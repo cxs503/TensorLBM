@@ -6,6 +6,183 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m31081 sphere-sweep evidence ledger](migrations/m31081-sphere-sweep-evidence-contract-2026-12-10.json)
+places the incomplete sphere-drag diagnostic under pending, repairs the status
+ledger and links the commit-pinned original delivery.
+
+The [m17996 reference availability ledger](migrations/m17996-negative-oss-reference-2026-12-10.json)
+places the historical driver under development and makes the published report and
+original comparison and withheld results accessible through the case registry.
+
+The [m31158 Porter review ledger](migrations/m31158-porter-r3-review-intake-2026-12-10.json)
+retains the original R2 verdict and separates the R3 Guo flux comparison
+from the independent rejection of the Porter capability.
+
+The [m31116 wall-offset sweep ledger](migrations/m31116-wall-offset-sweep-intake-2026-12-10.json)
+registers the original failed wall-offset comparison from #3357. It reconciles
+the two arms against the stored rows and records the three absent figures.
+
+The [m16921 cavity audit handoff](migrations/m16921-cavity-audit-driver-2026-12-10.json)
+places the historical driver under development and preserves its published
+command, report and default output path.
+
+The [m30931 sphere-drag ladder ledger](migrations/m30931-sphere-drag-ladder-intake-2026-12-10.json)
+registers its failed Re=10 arm, unscored Re=50 arm and cited Re=100 history as
+one ladder with its original criterion, independent of the single-case runs.
+
+The [m31062 and m30997 evidence intake ledger](migrations/m31062-m30997-concurrent-intake-2026-12-09.json)
+archives the Re=10 sphere audit renderer, preserves its three figure URLs
+and records the existing MCMP failure and missing original run data.
+
+The [m31052 and m31022 evidence intake ledger](migrations/m31052-m31022-benchmark-evidence-intake-2026-12-09.json)
+registers two R2 campaign deliveries. It preserves the original verdicts
+and separates the sphere's short diagnostic from the absent full-run output.
+
+The [mission 6319 zig-zag toolchain ledger](migrations/m6319-zigzag-toolchain-2026-12-09.json)
+archives both historical report tools, records a byte-identical payload
+comparison and keeps the published report available.
+
+The [m30991 IBM cylinder ledger](migrations/m30991-ibm-cylinder-placement-2026-12-09.json)
+archives the campaign code and tests, keeps the published report byte-identical,
+and records the unpopulated tables and missing results.
+
+The [m7867 N10 scalar transport tools ledger](migrations/m7867-n10-scalar-tools-2026-12-09.json)
+archives the original aggregation and report renderers with the publication
+helper. The published report retains its original bytes and URL.
+
+The [m30899 Porter layered Stokes ledger](migrations/m30899-porter-root-repair-2026-12-09.json)
+archives eleven root-level development probes introduced by #3348, records the
+lint repair, and keeps the case contract and recorded verdict discoverable.
+
+The [3-D differentiable LBM envelope ledger](migrations/difflbm3d-envelope-tools-2026-12-09.json)
+archives the cost-envelope driver and renderer from the m20072 delivery.
+The published report keeps its URL. The later audit of m20141 remains a
+separate historical record.
+
+The [SUBOFF closed-loop tools ledger](migrations/suboff-l2-closed-loop-tools-2026-12-09.json)
+archives the three closed-loop drivers with their reports and original source
+checksums. The serving walkthrough retains its documented entry point. The
+ledger records the unavailable corpus, model bundles, and run results.
+
+The [P338W3-N05 wave–ice report ledger](migrations/p338w3-n05-wave-ice-report-tool-2026-12-09.json)
+archives the report renderer, preserves the published URL, and indexes the
+original report JSON and figure gaps.
+
+The [IN67-N01 microbubble drag ledger](migrations/in67-n01-microbubble-drag-toolchain-2026-12-09.json)
+archives four campaign tools and indexes nine recovered cluster summaries.
+Offline re-evaluation recovers the historical C2 and C3 failures.
+
+The [m30877 symmetric MCMP Poiseuille ledger](migrations/m30877-mcmp-symmetric-poiseuille-evidence-intake-2026-12-09.json)
+indexes the recorded 12-cell failure, records the missing original run and cell
+outputs, and checks the benchmark runner's gradient-mode compatibility.
+
+The [P153W2-N04 and m7708 renderer ledger](migrations/compressible-report-renderers-2026-12-09.json)
+archives both historical figure tools and keeps their published report URLs.
+The registry records the missing original figure bundles and the historical
+relaxed or partial criteria.
+
+The [P40W2-N02 multiphase frontier ledger](migrations/p40w2-n02-multiphase-frontier-tools-2026-12-09.json)
+places the historical runner and report publisher under development. The
+published report retains its URL, and the case records the missing original
+files and the failed and withheld results.
+
+The [m30860 sphere drag ledger](migrations/m30860-sphere-drag-re50-evidence-intake-2026-12-09.json)
+registers the separate ten-step Re=50 diagnostic. Its failed drag gate,
+missing raw run and unpropagated viscosity input remain visible.
+
+The [P82W5-N04 yield-stress toolchain ledger](migrations/p82w5-n04-yield-stress-toolchain-2026-12-09.json)
+places all four campaign tools under development. The published report
+and its original figure index remain accessible, and the case entry records
+the failed historical criteria and missing original run inputs.
+
+The [m30849 M=2 MCMP evidence ledger](migrations/m30849-mcmp-m2-evidence-intake-2026-12-08.json)
+registers the archived verdict and both figures. The runner and test scope
+their existing no-gradient behavior to the simulation. The original
+mixing-mode discrepancy and failed spurious-current gate remain visible.
+
+The [m30853 papers retirement ledger](migrations/m30853-papers-root-retirement-2026-12-08.json)
+moves the complete Shan–Chen contact-angle campaign introduced by #3338 to
+its benchmark owner and preserves the published report URL. The case links
+the archived raw stages, the primary failure, and the calibrated cross-check.
+
+The [SUBOFF W28/W31 historical replay ledger](migrations/suboff-w28-w31-historical-replay-2026-12-08.json)
+restores W28's pinned README input, preserves the live README and records the W31 floating-point replay check.
+
+The [IN50-W4-N04 compressible verification ledger](migrations/in50-w4-n04-compressible-report-tools-2026-12-08.json)
+places the historical runner and report tool under development and records three failed drag gates and missing campaign evidence.
+
+The [m30805 creeping-sphere evidence ledger](migrations/m30805-sphere-creep-oseen-evidence-intake-2026-12-08.json)
+registers the newly merged R1 case, its recorded failed gate and four plots reproduced from tracked outputs.
+
+The [IN143-N07 LNG historical renderer ledger](migrations/in143-n07-lng-sloshing-renderer-2026-12-08.json)
+places the renderer under development and keeps the published report, recorded gate outcomes and original-evidence gaps searchable.
+
+The [pending Taylor–Aris audit figures ledger](migrations/taylor-aris-caliber-figures-2026-12-08.json)
+links three plots rendered from tracked audit inputs and records the failed preregistered monotonicity gate.
+
+The [P493-N02 original figure ledger](migrations/p493-n02-invariance-figures-2026-12-08.json)
+restores all five figures from the original report payload at the published report links.
+
+The [P40-N02 AMR flux tools ledger](migrations/p40-n02-amr-flux-tools-2026-12-08.json)
+places the complete campaign toolchain under development and registers the original report with its failed cavity and cylinder gates.
+
+The [P88W1-N01 forced-sloshing tools ledger](migrations/p88w1-n01-forced-sloshing-tools-2026-12-08.json)
+archives all three campaign tools and preserves the published report and its machine-written summary.
+
+The [P142W3-N01 LNG sloshing report ledger](migrations/p142w3-n01-lng-report-placement-2026-12-08.json)
+places both renderers under development, preserves the report URL, and records the missing data and figures.
+
+The [m30679 symmetric MCMP Poiseuille ledger](migrations/m30679-mcmp-f05-evidence-intake-2026-12-08.json)
+preserves the recorded failed gate and pins the earlier figure renderer to its original analytic input.
+
+The [D2Q9 free-surface oracle CI ledger](migrations/d2q9-free-surface-oracle-ci-2026-12-08.json)
+pins the upstream snapshot for the static-column parity check and records the
+real Numba replay separately from dam-break campaign acceptance.
+
+The [m30694 square-cylinder review ledger](migrations/m30694-square-cylinder-review-intake-2026-12-08.json)
+records the concurrent review, independently checks the reference attribution, and identifies the missing original run files.
+
+The [GCI convention audit ledger](migrations/gci-convention-audit-placement-2026-12-08.json)
+archives the audit tool, preserves the report and figure URLs, and verifies its outputs before and after relocation.
+
+The [P96W2-N05 Taylor–Aris ledger](migrations/p96w2-n05-taylor-aris-renderer-2026-12-08.json)
+places the historical renderer under development, preserves the report and figure locations,
+and identifies the missing raw inputs.
+
+The [P218-N06 rarefied slip-flow ledger](migrations/p218-n06-rarefied-slip-toolchain-2026-12-08.json)
+archives both report tools, preserves the published report URL and records the original evidence gaps.
+
+The [sphere Re=1000 evidence ledger](migrations/m30608-concurrent-sphere-intake-2026-12-08.json) preserves the concurrent campaign, links its R3 failure and the two regenerated plots, and records the missing R4 run.
+
+The [FCM particle suspension ledger](migrations/fcm-particle-suspension-toolchain-2026-12-07.json)
+places both campaign tools beside the historical report builder,
+keeps the report URL stable and records the failed gates and missing original outputs.
+
+The [Lighthill volume verification ledger](migrations/lighthill-volume-toolchain-2026-12-07.json)
+places the four campaign tools in development, preserves both published
+report paths and records the missing original output bundles.
+
+The [m30580 papers retirement ledger](migrations/m30580-papers-root-retirement-2026-12-07.json)
+maps the complete Shan–Chen surface-tension campaign reintroduced by #3324
+to its benchmark owner. The original report has a commit-pinned URL, and the
+case registry links its recorded results and missing figures.
+
+The [P106 backend-equivalence ledger](migrations/p106-backend-equivalence-toolchain-2026-12-07.json)
+places its four tools together under development. The published report stays
+at its existing URL, and the registry records the missing outputs and the
+original limits on the DNS comparison and strict conservation claims.
+
+The [IBM force-transfer and KVLCC2 toolchain ledger](migrations/ibm-and-kvlcc2-toolchains-2026-12-07.json)
+places all five IN54 and IN62 tools under development. Both published report
+URLs and output directories remain available. The registry records the original
+failed or withheld gates and the missing campaign inputs.
+
+The [P187 confined-cylinder ledger](migrations/p187-confined-cylinder-tools-2026-12-07.json)
+places the complete five-tool campaign under development and retains the
+published report URL. The raw sweep, generated tables and original figure
+remain missing. The registered case retains the reported failures and withheld
+criteria.
+
 The [MCMP Poiseuille evidence ledger](migrations/m30524-mcmp-poiseuille-discovery-2026-12-07.json)
 indexes the historical campaign and its tracked key-cell measurements. It
 preserves the published report URL, the recorded failure and the missing
@@ -148,6 +325,14 @@ The [thermal root-evidence extension](migrations/thermal-root-evidence-extension
 
 The [thermal concurrent-main repair ledger](migrations/thermal-concurrent-main-repair-2026-12-01.json) preserves the additional contact-temperature-jump record and verifies format/import-only conflict resolution against the latest canonical source.
 
+The [P49-N02 added-mass ledger](migrations/p49-n02-fsi-added-mass-toolchain-2026-12-09.json) archives all four historical tools together. It links their current commands, stable report, and unavailable original outputs.
+
+The [IN30-N03 air-layer drag ledger](migrations/in30-n03-air-layer-drag-toolchain-2026-12-09.json) archives three historical tools as a batch and links them from the case index. It preserves the published report URL and records the missing original outputs.
+
+The [P248-N02 subvoxel-measure ledger](migrations/p248-n02-subvoxel-toolchain-2026-12-09.json) archives the campaign and report tools together, preserves the published report URL, and records the missing original run outputs.
+
+The [P35-N3 wave probe study driver ledger](migrations/p35-n3-wave-probe-study-driver-2026-12-09.json) archives the historical driver and links the related experiments. It records the original source bytes, the published report URL, and the missing result and figure files.
+
 The [IN130-N03 report-tool ledger](migrations/in130-report-renderers-2026-12-02.json) archives the two offline renderers, updates the historical local launcher, and records the original artifacts needed for a complete replay.
 
 The [historical import restoration ledger](migrations/restore-historical-import-contracts-2026-12-02.json) fingerprints the recovered mission sources, restores the original test contracts, and separates the m18324 Shan–Chen driver from later evidence.
@@ -231,6 +416,8 @@ The [EOS and FSI report ledger](migrations/eos-fsi-xval-reports-2026-11-23.json)
 places the archived Maxwell stability and vivsim fixed-point evidence in their
 benchmark directories.
 
+The [method-selection XVAL bundle ledger](migrations/method-selection-xval-bundle-2026-12-10.json) archives the complete historical tool and evidence directory under development and retains published report links and benchmark callers. The three archived force traces reproduce 15 stored values.
+
 The [remaining XVAL rounds index](migrations/remaining-xval-rounds-index-2026-11-28.json) links retained historical campaign protocols, measured records and audits to their case identities, including the existing method-selection wrapper. Prior compatibility regressions, missing raw data and the shared evidence bundle remain explicit; no original path is retired.
 
 The [wetting and kernel report ledger](migrations/wetting-r6-fused-kernel-reports-2026-11-23.json)
@@ -265,6 +452,8 @@ records the original objects and compatibility checks for the CH6 card,
 maneuvering report figures and W31 transcription evidence.
 
 The [m15884 board and intelligence design ledger](migrations/dfg-board-and-drop-design-records-2026-11-27.json) preserves two internal historical work folders and links their evidence from existing cases. It also records the baseline reanalysis failure and incomplete NEBB evidence which prevent XVAL root retirements.
+
+The [P49-N01 wave-tank driver ledger](migrations/p49-n01-wave-tank-driver-handoff-2026-12-09.json) places the historical driver alongside the archived report helper. The published report and command remain accessible. The ledger records the missing original run data and figures.
 
 The [historical campaign report script handoff ledger](migrations/historical-campaign-report-script-handoff-2026-11-28.json) archives seven one-off report helpers and registers original paths, compatible CLI help and missing historical inputs while keeping published reports stable.
 
@@ -538,3 +727,9 @@ and records a real audit replay with output isolated from the published receipt.
 
 The [m29988 audit-root handoff ledger](migrations/m29988-mcmp-audit-root-handoff-2026-12-04.json)
 retires the entire audit_m29970 root and links the unchanged historical audit from the MCMP case.
+
+The [m5759 CHT renderer handoff](migrations/m5759-cht-renderer-2026-12-10.json)
+places the original renderer beside the historical publication tool. Its
+published command forwards to development and its report keeps its stable URL.
+The ledger records the two unavailable original inputs and the retained
+`scripts/` root.

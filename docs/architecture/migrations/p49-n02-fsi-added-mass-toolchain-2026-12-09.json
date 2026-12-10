@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "main_revision": "377a2017c48d46d209048e49ac8eb432cbb2644c",
+  "main_tree": "e18cd62719af133ba0bbfb0e3f73dd8803a16afb",
+  "candidate_base_revision": "a1c7659c67c4960ad17cb715600cde5531719090",
+  "canonical_source_tree": "896ffe6432de8b47218ca2728df2b195b8c5a508",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "main_tracked_script_paths": 347,
+  "tracked_script_paths_before": 341,
+  "tracked_script_paths_after": 337,
+  "entries": [
+    {
+      "old_path": "scripts/fsi_added_mass_campaign.py",
+      "new_path": "development/verification/p49-n02-fsi-added-mass/fsi_added_mass_campaign.py",
+      "mode": "100644",
+      "original_git_blob": "ae21e46f3fc51faa70ca5fd0ab0f521cb3ad12dd",
+      "original_sha256": "7500d4ab029e01690d4dbdb29a6775a71bd5fdc035e9effc8a02c95f80b056df",
+      "original_size_bytes": 21925,
+      "current_sha256": "ea65704d6f6d591aa07736cad90d434d2fb709b6d8aa1965e7dd27dd1b5dc4db",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/377a2017c48d46d209048e49ac8eb432cbb2644c/scripts/fsi_added_mass_campaign.py",
+      "normalized_help_sha256": "833da86ae5c514ec27105f44c9b1eae4fe1ce11623ea8b8c693b09093effca45"
+    },
+    {
+      "old_path": "scripts/fsi_added_mass_figures.py",
+      "new_path": "development/verification/p49-n02-fsi-added-mass/fsi_added_mass_figures.py",
+      "mode": "100644",
+      "original_git_blob": "51f25c80f36d38dab3ccf51a714a30a98b5207e6",
+      "original_sha256": "0024143983f7885728b8b98d1f8a515d078aa0a6a1060ab9c13c14fc6efc41a3",
+      "original_size_bytes": 11009,
+      "current_sha256": "193cb20049ef62155c28b5ddbf40701433cf193a85ad5dfdad60459482c658f3",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/377a2017c48d46d209048e49ac8eb432cbb2644c/scripts/fsi_added_mass_figures.py",
+      "normalized_help_sha256": "c108c0a531c78ef24d37dac5dd3a15a1268fdd13077137c7c348c7e7dacf1f10"
+    },
+    {
+      "old_path": "scripts/fsi_added_mass_invariance.py",
+      "new_path": "development/verification/p49-n02-fsi-added-mass/fsi_added_mass_invariance.py",
+      "mode": "100644",
+      "original_git_blob": "dc3d7afaf3b4541c98ab3128f2bf380369760937",
+      "original_sha256": "525705ed0c28761019ea766c308210d43a2c26ef7ef35592956f95eeabc66e0c",
+      "original_size_bytes": 8044,
+      "current_sha256": "059754140d9bc6f220934b53090e1f7b93df78a9374b01f8393cb4a003288fd7",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/377a2017c48d46d209048e49ac8eb432cbb2644c/scripts/fsi_added_mass_invariance.py",
+      "normalized_help_sha256": "a55841ab19e299f8e60678488b2572eaba6c840421fdf6c0b984a3d89e378c74"
+    },
+    {
+      "old_path": "scripts/fsi_added_mass_report.py",
+      "new_path": "development/verification/p49-n02-fsi-added-mass/fsi_added_mass_report.py",
+      "mode": "100644",
+      "original_git_blob": "769ceadf60b93b5587f89753986b8073607c9578",
+      "original_sha256": "40bf97ede632f7e0f0e945d6906098ff1c5edfac0740c36a6afdf4b8d9609aaf",
+      "original_size_bytes": 25087,
+      "current_sha256": "02858976df46a00686e075ab9787e7d2d4fabf688cb8ed56474f438c4f7b9b51",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/377a2017c48d46d209048e49ac8eb432cbb2644c/scripts/fsi_added_mass_report.py",
+      "normalized_help_sha256": "bfbd587bc9f0a9d8552eb32f138d0a769d7d625bfd0b9e1081c24bd9ea3226da"
+    }
+  ],
+  "published_report": {
+    "old_path": "docs/FSI_ADDED_MASS_INSTABILITY.md",
+    "new_path": "docs/FSI_ADDED_MASS_INSTABILITY.md",
+    "mode": "100644",
+    "original_git_blob": "9adc02a19e26832394a13edd58098eddb71f8e80",
+    "original_sha256": "90bcdab3b00b3e454eef77e1c51e2d99756acc109191f652c76f91487bef3a8b",
+    "original_size_bytes": 10084,
+    "current_sha256": "90bcdab3b00b3e454eef77e1c51e2d99756acc109191f652c76f91487bef3a8b",
+    "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/377a2017c48d46d209048e49ac8eb432cbb2644c/docs/FSI_ADDED_MASS_INSTABILITY.md"
+  },
+  "original_delivery": "https://github.com/cxs503/TensorLBM/commit/96605b54a64cac0873fccb1cb3fa290edbc7f4ad",
+  "compatibility": {
+    "entry_index": "development/verification/p49-n02-fsi-added-mass/README.md",
+    "artifact_directory": "artifacts/fsi_added_mass",
+    "runtime_dependencies": [
+      "Python",
+      "NumPy",
+      "Matplotlib for figures",
+      "Pillow for figure conversion",
+      "canonical tensorlbm.fsi_added_mass"
+    ],
+    "verified": [
+      "All four original and relocated modules import from outside their checkouts.",
+      "Every imported solver symbol resolves to the same implementation under canonical src/tensorlbm.",
+      "All four CLI help blocks match after command and checkout paths are normalized.",
+      "Reversing only path edits recovers each original script. The published report is byte-identical."
+    ],
+    "publication": "The renderer retains its existing optional --post flag. Only --help and module import were exercised."
+  },
+  "unavailable_outputs": [
+    "artifacts/fsi_added_mass/campaign.json",
+    "artifacts/fsi_added_mass/verdicts.json",
+    "artifacts/fsi_added_mass/invariance.json",
+    "artifacts/fsi_added_mass/free_decay_series.json",
+    "artifacts/fsi_added_mass/error_sequences.json",
+    "artifacts/fsi_added_mass/figures.json",
+    "artifacts/fsi_added_mass/figs/fig1_rho_dd.png",
+    "artifacts/fsi_added_mass/figs/fig2_error_sequences.png",
+    "artifacts/fsi_added_mass/figs/fig3_stability_map.png",
+    "artifacts/fsi_added_mass/figs/fig4_invariance.png",
+    "artifacts/fsi_added_mass/figs/fig5_field.png"
+  ],
+  "historical_replay": "The original artifact directory is absent from the delivery and main. Full replay was deferred.",
+  "scientific_acceptance": "not_evaluated",
+  "integration": {
+    "paired_receipt": "in30-n03-air-layer-drag-toolchain-2026-12-09.json",
+    "main_revision": "0c390c8aeca23f016ab9f93213c746d8e72f24f8",
+    "main_tree": "f9112af2bea9743c9b9c3f9a4e328b8a8b1b7041",
+    "source_tree_before_and_after": "896ffe6432de8b47218ca2728df2b195b8c5a508",
+    "main_top_level_directories": [
+      ".github",
+      "app",
+      "benchmarks",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "tools",
+      "xval"
+    ],
+    "candidate_top_level_directories": [
+      ".github",
+      "app",
+      "benchmarks",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "tools",
+      "xval"
+    ],
+    "retired_top_level_directories": [],
+    "tracked_script_paths_before": 344,
+    "tracked_script_paths_after": 337,
+    "concurrent_format_repair": {
+      "pull_requests": [
+        3345,
+        3346
+      ],
+      "unformatted_files_before": 2200,
+      "allowed_unformatted_files": 2195,
+      "files": [
+        {
+          "path": "benchmarks/LBM-SPHERE-DRAG-RE10/make_figures.py",
+          "original_sha256": "19fa45fe83710782e39ad4071ae545d0ba35ae9259d527ed29be5437c63c51a0",
+          "formatted_sha256": "61c5c8e4c02681a8df9c822cc6a624246c2b76f95f79c845aa79b7dbcd0e950b",
+          "python_ast_equal": true
+        },
+        {
+          "path": "benchmarks/LBM-SPHERE-DRAG-RE10/make_verdict.py",
+          "original_sha256": "de552577521eeb699c3ab520b51ed83f0cb1aef16edc0a4735c0376e7b0973ce",
+          "formatted_sha256": "b11f71990c971a783c7dcace64cbdab19acad17172a8e60c5c588a9930ad9434",
+          "python_ast_equal": true
+        },
+        {
+          "path": "benchmarks/LBM-SPHERE-DRAG-RE10/run.py",
+          "original_sha256": "a3b4a1a0109e3373b9d1c0911fbf35d60da6be1d154db8f432b2e98634412d95",
+          "formatted_sha256": "ea1895799811cdfa5a7da8c0f596ac43f87d8b17303e5c9566e61a1372438c30",
+          "python_ast_equal": true
+        },
+        {
+          "path": "benchmarks/LBM-SPHERE-DRAG-SN-RE50/run.py",
+          "original_sha256": "9b7d1d51194c144db4f7f18d19be2092765ca968876a72fada2e1f1f395143ad",
+          "formatted_sha256": "df20732a6188cbbc69931f1df47b64e79611197c3aa7394a3dd17db0969daccf",
+          "python_ast_equal": true
+        },
+        {
+          "path": "tests/test_sphere_drag_re10_case_config.py",
+          "original_sha256": "351a925d6a892e001b175ac4ed65a150cd52f398ae24ff9a0322f767c6e3d377",
+          "formatted_sha256": "e65c0b1cec09f6ded68fa6a06624e6409c47c0be92f8aa0c363cc32f0d00e011",
+          "python_ast_equal": true
+        }
+      ]
+    }
+  }
+}

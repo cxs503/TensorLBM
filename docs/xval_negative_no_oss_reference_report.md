@@ -1,6 +1,6 @@
 # XVAL-LBM-NEGATIVE-NO-OSS-REFERENCE（生成报告快照）
 
-> 本文件是 `scripts/xval_negative_no_oss_reference.py` 生成的报告快照。设计与判据见[审计保留的原始预注册](board_audit/m18157/evidence/predeclared.json)，机器可读结果见[审计汇总](board_audit/m18157/evidence/summary.json)。
+> 本文件是历史生成报告快照。当前[运行入口](../development/verification/m17996_negative_oss_reference/xval_negative_no_oss_reference.py)和[案例索引](../benchmarks/cross_validation/negative_no_oss_reference/README.md)提供复现路径。设计与判据见[审计保留的原始预注册](board_audit/m18157/evidence/predeclared.json)，机器可读结果见[审计汇总](board_audit/m18157/evidence/summary.json)。
 
 # XVAL-LBM-NEGATIVE-NO-OSS-REFERENCE — 与成熟 OSS 实现的交叉对标 + 无参考能力的诚实登记
 
@@ -173,6 +173,6 @@ repo: TensorLBM · mission 17996 · branch `agent/m17996`
 **复现命令**
 
 ```
-python scripts/xval_negative_no_oss_reference.py --out artifacts/xval_negative_no_oss_reference
+python development/verification/m17996_negative_oss_reference/xval_negative_no_oss_reference.py --out artifacts/xval_negative_no_oss_reference
 python -m pytest tests/test_xval_oss_reference.py -q
 ```

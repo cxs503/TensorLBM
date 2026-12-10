@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "main_revision": "aa4e3e26c582765f8f4216948df179c63ae841c7",
+  "incoming_pr": 3336,
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_tracked_scripts": 366,
+  "candidate_tracked_scripts": 362,
+  "entries": [
+    {
+      "old_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/README.md",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/README.md",
+      "original_git_blob": "996a6adb45aebf6f1dc2a79ff2d118b4a54a8a32",
+      "original_sha256": "1e6145ec456238b5b1d3943696f62854d98dca8b5acbcb827eb524987e115122",
+      "candidate_sha256": "1e6145ec456238b5b1d3943696f62854d98dca8b5acbcb827eb524987e115122"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/case.json",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/case.json",
+      "original_git_blob": "2e8c4c4dab6e2e122c2a6ca6dd8d0c9a7cd2d352",
+      "original_sha256": "8d749033a1f773aa63048a531e1b5ce4ab015d6c80c60066d5390c5d00addae0",
+      "candidate_sha256": "8d749033a1f773aa63048a531e1b5ce4ab015d6c80c60066d5390c5d00addae0"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/diagnose.py",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/diagnose.py",
+      "original_git_blob": "fbd0a250f4c7775c39cfc4ea3f4b976e7d4d323d",
+      "original_sha256": "088098d34b1cf8013e24a8f2e6f9c1d8bd45e68b19133305185411ae1e2d940d",
+      "candidate_sha256": "8ecabf1f1e7aeae104bbb3d49a637e840d3462d0029b526b724a985764b63cda"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/diagnose_matrix.json",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/diagnose_matrix.json",
+      "original_git_blob": "3fedf951e4bb41716f6beea399676dbd5d3f873b",
+      "original_sha256": "111e85a105e469bd7e391a99f966e2930d90fb4a7653335e45e9335a27fbb75f",
+      "candidate_sha256": "111e85a105e469bd7e391a99f966e2930d90fb4a7653335e45e9335a27fbb75f"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_all/results.json",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_all/results.json",
+      "original_git_blob": "e85ff7bc4df5b24acaac541ab6da385659d0134b",
+      "original_sha256": "457aa6ddce15dee0c55fc283f37f355bb8d60bb14821b8aec588c41064ebc6d7",
+      "candidate_sha256": "457aa6ddce15dee0c55fc283f37f355bb8d60bb14821b8aec588c41064ebc6d7"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet/re0.1_d20/forces.csv",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet/re0.1_d20/forces.csv",
+      "original_git_blob": "3fba3fe37c0344be326feeeda36a7e7bac9d75d8",
+      "original_sha256": "4cf3f3a3e84b9c5857b1842d52a4cd8ac87f73e1501705906989a033c5c52de6",
+      "candidate_sha256": "4cf3f3a3e84b9c5857b1842d52a4cd8ac87f73e1501705906989a033c5c52de6"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet/re0.1_d20/results.json",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet/re0.1_d20/results.json",
+      "original_git_blob": "0806b5fb289e987fbcbcbfb3e2f06e6876286da5",
+      "original_sha256": "a2abe762d4340e227114f27b3e9a380bc465248c9492c05ea8701480c2e16170",
+      "candidate_sha256": "a2abe762d4340e227114f27b3e9a380bc465248c9492c05ea8701480c2e16170"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet/re0.5_d20/forces.csv",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet/re0.5_d20/forces.csv",
+      "original_git_blob": "f97af0ab06fe49a32cf19d4d696f1fb958820c42",
+      "original_sha256": "eea1e6a6afdebde2955b286df34e083b87154fbbd4f78f8988cc0843ace9bb3d",
+      "candidate_sha256": "eea1e6a6afdebde2955b286df34e083b87154fbbd4f78f8988cc0843ace9bb3d"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet/re0.5_d20/results.json",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet/re0.5_d20/results.json",
+      "original_git_blob": "647a8223b53fe806a90ec5b29afb1cd421430844",
+      "original_sha256": "c90e93f84af29a37a60f76b4dc7d78c118927005f5da0998069281094c6a8bf4",
+      "candidate_sha256": "c90e93f84af29a37a60f76b4dc7d78c118927005f5da0998069281094c6a8bf4"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet/results.json",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet/results.json",
+      "original_git_blob": "bf8d6402b91e0dabb98f4da3120124b6cb06fb4b",
+      "original_sha256": "a16df3d7460093ff4c2bd71d28e66408633d172a24cb4aa645584a5c5e06e989",
+      "candidate_sha256": "a16df3d7460093ff4c2bd71d28e66408633d172a24cb4aa645584a5c5e06e989"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/prefix_u005_standard/re0.1_d20/forces.csv",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/prefix_u005_standard/re0.1_d20/forces.csv",
+      "original_git_blob": "c1ef427d83df4ce48126285eeb02e4760eb6890b",
+      "original_sha256": "5e76042933ff3953d919d13d5f27ea235ef100856c701fcda92ad8a021a1bdc7",
+      "candidate_sha256": "5e76042933ff3953d919d13d5f27ea235ef100856c701fcda92ad8a021a1bdc7"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/prefix_u005_standard/re0.1_d20_forces.csv",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/prefix_u005_standard/re0.1_d20_forces.csv",
+      "original_git_blob": "c1ef427d83df4ce48126285eeb02e4760eb6890b",
+      "original_sha256": "5e76042933ff3953d919d13d5f27ea235ef100856c701fcda92ad8a021a1bdc7",
+      "candidate_sha256": "5e76042933ff3953d919d13d5f27ea235ef100856c701fcda92ad8a021a1bdc7"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/prefix_u005_standard/re0.5_d20/forces.csv",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/prefix_u005_standard/re0.5_d20/forces.csv",
+      "original_git_blob": "05e1c51d698ebe726ae502f1ad83f04f24c04fc8",
+      "original_sha256": "066ae865f533082fcaadba386ac1857c9e3950c68c7791a24f572a6671672753",
+      "candidate_sha256": "066ae865f533082fcaadba386ac1857c9e3950c68c7791a24f572a6671672753"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/prefix_u005_standard/results.json",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/prefix_u005_standard/results.json",
+      "original_git_blob": "ed5b9861b70e7d7a5cf7cf2c9db355b6c2185583",
+      "original_sha256": "aed5858719e72f1545c918e4a0bd9d3bb51067a7e109c3f7b7de4d09fbacc23a",
+      "candidate_sha256": "aed5858719e72f1545c918e4a0bd9d3bb51067a7e109c3f7b7de4d09fbacc23a"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/make_figures.py",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/make_figures.py",
+      "original_git_blob": "65ec6476b914094271ccc2149a3f51085e20e83a",
+      "original_sha256": "ffefc08622784987ba18398f57f362bd7c5bc36e82bc66e897336f5e75390998",
+      "candidate_sha256": "337d15daad464e8513f5160c0ef113dd0454e6535aabb1c3c151abe31e11fa64"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/make_report.py",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/make_report.py",
+      "original_git_blob": "2c1352913e2871be5f7e86a587c3c1ed413ddfa3",
+      "original_sha256": "cb277fb15750e7b577a1bc7ed60166fc66ec610d54b69fae6305689e7186c2ca",
+      "candidate_sha256": "fd0db07ea8b8064aa79e0125c073583f2fb35cf58e1380a05bd7f125a2122cd2"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/make_verdict.py",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/make_verdict.py",
+      "original_git_blob": "9bc90ca08b0e7e50265a47aaf98efa5361773b60",
+      "original_sha256": "39ea0b3ab5a28f593fda0e7a97805b58049bf45021326610b41b16984897d936",
+      "candidate_sha256": "151982b7739aa69d875682c9be3a08ae6ed0dd4ae8557db44248188b229ec678"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/run.py",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/run.py",
+      "original_git_blob": "66a2d8f65c4541e4a0f73bcc7be09f4d8848178d",
+      "original_sha256": "0b0811aa621ee37ad664f81e50d6f0c303093d2f6469e3ecdb8e562bb5d4130f",
+      "candidate_sha256": "afe68191cde280f3733cff8f052b777d382b6a505ae8f34d7d4079b1da11a030"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/verdict.json",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/verdict.json",
+      "original_git_blob": "b4352cec87d16821f3023e0292e3bda27f35f167",
+      "original_sha256": "75d0c322bfb4cf1c6dbd9e8ef1f6a8b3a788b81e393611cc7b7e3516f52347be",
+      "candidate_sha256": "75d0c322bfb4cf1c6dbd9e8ef1f6a8b3a788b81e393611cc7b7e3516f52347be"
+    },
+    {
+      "old_path": "docs/m30805_lbm_sphere_creep_oseen_r1.md",
+      "new_path": "docs/m30805_lbm_sphere_creep_oseen_r1.md",
+      "original_git_blob": "077b44712e0d1c0df425b7e73d2ff8aca26f7506",
+      "original_sha256": "d05c41c444d9a994f8c48b81eb7e8827502b4f06b8aef5a8c964c121706d07b2",
+      "candidate_sha256": "603fe7b98e4ce7a60a36e11cbc470a9c8e57f12c4ba8e69cf63422ca08212d72"
+    }
+  ],
+  "figure_postprocessing": {
+    "command": "python benchmarks/LBM-SPHERE-CREEP-OSEEN/make_figures.py",
+    "data": [
+      "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/diagnose_matrix.json",
+      "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_wet/results.json",
+      "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/prefix_u005_standard/results.json",
+      "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/fixed_u001_all/results.json"
+    ],
+    "figures": [
+      {
+        "path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig1_cd_vs_re.png",
+        "sha256": "a7f8a0de18bc5e05cc75f7b55f52482f06fa22946d3e266b819e9518647c0588",
+        "dimensions": [
+          558,
+          342
+        ]
+      },
+      {
+        "path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig2_u_lb_sweep.png",
+        "sha256": "627f0ecf946b3fdc9c1d4a63a4135b147e6e010c3995ef4a821262fa12ecc729",
+        "dimensions": [
+          558,
+          342
+        ]
+      },
+      {
+        "path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig3_pad_sweep.png",
+        "sha256": "8f130cb2ce0d45c08369504e0101b3ae659e8e737a6172c0e93343d7c0145328",
+        "dimensions": [
+          558,
+          342
+        ]
+      },
+      {
+        "path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig4_estimators.png",
+        "sha256": "cd01c17257b4f58131da2bc58fb9686b0954a971803db82892c85116208016d0",
+        "dimensions": [
+          576,
+          342
+        ]
+      }
+    ],
+    "plot_corrections": "Removed error bars that treated percent errors as absolute Cd errors. The blockage axis uses the tracked sphere diameter divided by the actual transverse domain size, rather than a nominal padding parameter.",
+    "remaining_gap": "The original final_field.npz and original field panel are absent. No replacement field was fabricated."
+  },
+  "compatibility": {
+    "report_url": "docs/m30805_lbm_sphere_creep_oseen_r1.md",
+    "source_tree_matches_main": "3fa2ee30bd4c4a9765baae25529d2d6afe566d31",
+    "case_directory": "benchmarks/LBM-SPHERE-CREEP-OSEEN",
+    "gate_measurements_files_byte_identical": true,
+    "published_table_rows_byte_identical": true
+  },
+  "historical_criteria": {
+    "historical_r1_verdict": "FAIL",
+    "historical_oseen_Re0_1_relative_error": 0.053938715147062305,
+    "historical_oseen_Re0_5_relative_error": 0.2913098127443622,
+    "historical_oseen_relative_error_limit": 0.1,
+    "current_scientific_acceptance": "not_evaluated"
+  }
+}

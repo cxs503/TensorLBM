@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "main_revision": "9d5b5affdf183e251c31e6110cffb17f30e56dd9",
+  "main_tree": "5d177d5f2a7b4c453df81cb7d7fe76d9bc1c867b",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "delivery": "https://github.com/cxs503/TensorLBM/pull/3356",
+  "original_objects": {
+    "benchmarks/LBM-SPHERE-DRAG-SN-LADDER/run.py": {
+      "original_git_blob": "08fd6f3249d8dd1f2e5dca27bec42cf9a3bbad20",
+      "original_sha256": "44886d25a6cc9c2ab35413f2e8a23447c1a05cbabc05fad83398457991640a98",
+      "current_sha256": "77f6e55bc6d4d06ca4224aed52a61122813a0243a6e779b99f3cd32212a1ea46",
+      "byte_identical": false
+    },
+    "benchmarks/LBM-SPHERE-DRAG-SN-LADDER/case.json": {
+      "original_git_blob": "097504d553cd2ada37a5fb30749f8f25ab68f753",
+      "original_sha256": "63e61709cb3f52576dd872639a407e166fd6815ac19802e7a2445c778914d73d",
+      "current_sha256": "63e61709cb3f52576dd872639a407e166fd6815ac19802e7a2445c778914d73d",
+      "byte_identical": true
+    },
+    "benchmarks/LBM-SPHERE-DRAG-SN-LADDER/verdict.json": {
+      "original_git_blob": "e5f72a3f5e6e24cf00e9d317ff4e98cc30fe2472",
+      "original_sha256": "33b272859c40aff2768e2c74d30c788431d56b2a5249ee1e04dabd89e38ad88b",
+      "current_sha256": "33b272859c40aff2768e2c74d30c788431d56b2a5249ee1e04dabd89e38ad88b",
+      "byte_identical": true
+    },
+    "tests/test_lbm_sphere_drag_sn_ladder_wall_frame.py": {
+      "original_git_blob": "3dca5df58f9f31f0a751358425bfbf44c82adb0c",
+      "original_sha256": "1f211c136c04fb1275c13c8f3cf0a22edc2f34b4fc89ed0c8a80cfd468f870e5",
+      "current_sha256": "89f42d9328fe6236e8e8ce39aa8284b16af83d3a21ee293f2b5f79bb7daa222e",
+      "byte_identical": false
+    }
+  },
+  "case_manifest": "benchmarks/LBM-SPHERE-DRAG-SN-LADDER/benchmark_case.json",
+  "reference_and_threshold_source": "benchmarks/LBM-SPHERE-DRAG-SN-LADDER/case.json",
+  "canonical_command": "PYTHONPATH=src python benchmarks/LBM-SPHERE-DRAG-SN-LADDER/run.py --arm 10 --out runs/ladder_re10.json   # (Re=50/100 via --arm 50 / --arm 100; all three via no --arm)",
+  "original_run_gap": "runs/ladder_re10.json, the Re=50 campaign and completed cj9461 output are not tracked in main. The ladder quotes an earlier Re=100 result.",
+  "lint_repair": "One formatter-only change in the runner and removal of an unused binding in the test. The test still imports the case runner and keeps all assertions.",
+  "scientific_acceptance": "not_evaluated"
+}

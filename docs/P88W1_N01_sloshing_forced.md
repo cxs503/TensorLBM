@@ -2,9 +2,11 @@
 
 **战役节点** P88W1-N01 ｜ **物理域** 液舱晃荡 / 耐波 ｜ **仓库** TensorLBM ｜ **模块** `tensorlbm.sloshing_forced` ｜ **分支** `agent/m10395` ｜ **证据分级** 自由液面 LBM + 解析锚 + 受迫传递函数 = REAL，模型试验数据 = WITHHELD（§5.1）
 
-> 本报告的全部数字由 `scripts/gen_p88w1_report.py` 从 `artifacts/p88w1/campaign.json` （及同目录 `*.npz` 时历）程序化注入，零手抄；图由 `scripts/make_p88w1_figures.py` 从同一批工件生成。
+> 本报告的全部数字由 `development/verification/p88w1_n01_forced_sloshing/gen_p88w1_report.py` 从 `artifacts/p88w1/campaign.json` （及同目录 `*.npz` 时历）程序化注入，零手抄；图由 `development/verification/p88w1_n01_forced_sloshing/make_p88w1_figures.py` 从同一批工件生成。
 
 ## 摘要
+
+> 归档说明：此处保留历史报告及 JSON 摘要。当前 Git 树缺少原始时序、运行总表和报告引用的图片。
 
 | 判据 | 判定 | 关键数字 | 门限 |
 |---|---|---|---|
@@ -80,7 +82,7 @@ F_n = -(2·Xddot/L)·((-1)^n - 1)·tanh(k_n·h)/k_n
 | 液舱层 | `tensorlbm.sloshing_resonance.tank2d`（P87W2-N01，**未改动**）：几何、Froude/Mach 一致标定、测量 | REAL |
 | 受迫扫描层 | `tensorlbm.sloshing_forced`（本节点新增）：工况规格、谐波识别、压力/爬高度量、判据 | REAL |
 | 解析锚 | `tensorlbm.sloshing_forced.theory`（色散、受迫 RAO、有限时长时间参考 ODE、压力界） | REAL |
-| 图 / 报告 | `scripts/make_p88w1_figures.py`、`scripts/gen_p88w1_report.py`（本文由 JSON 注入） | — |
+| 图 / 报告 | `development/verification/p88w1_n01_forced_sloshing/make_p88w1_figures.py`、`development/verification/p88w1_n01_forced_sloshing/gen_p88w1_report.py`（本文由 JSON 注入） | — |
 
 ### 2.2 格子标定（GCI 的前提）
 

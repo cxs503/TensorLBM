@@ -1,6 +1,6 @@
 # P248-N02 体素化 LBM 浸没表面亚体素测度：湿面积/排水体积的二阶收敛
 
-**仓**: TensorLBM · **节点**: P248-N02 · **模块**: `src/tensorlbm/subvoxel_measure.py` · **战役脚本**: `scripts/subvoxel_measure_campaign.py`
+**仓**: TensorLBM · **节点**: P248-N02 · **模块**: `src/tensorlbm/subvoxel_measure.py` · **战役脚本**: `development/verification/p248-n02-subvoxel-measure/subvoxel_measure_campaign.py`
 
 **运行时间**: 527.3 s（单机 CPU，numpy float64，quick=False）
 
@@ -162,7 +162,7 @@
 
 - 测试：`tests/test_subvoxel_measure.py`（12 项，含核函数 vs 独立 Gauss–Legendre 精确积分对照、二阶收敛、各向异性不变性、负控、确定性）
 
-- 战役脚本：`scripts/subvoxel_measure_campaign.py`（本报告全部数字来源）
+- 战役脚本：`development/verification/p248-n02-subvoxel-measure/subvoxel_measure_campaign.py`（本报告全部数字来源）
 
 - 数据：`/srv/tensor/agent/work/m7172/artifacts/p248_n02/p248n02_campaign.json`
 

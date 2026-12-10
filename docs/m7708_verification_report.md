@@ -108,6 +108,8 @@ dC_L/dα = 2π / √(1 - Ma²)
 
 ## 4. 结果图
 
+原始图件和图包的缺失路径见[迁移台账](architecture/migrations/compressible-report-renderers-2026-12-09.json)。
+
 ### 图1: NACA0012翼型几何
 ![NACA0012 Geometry](artifacts/m7708/naca0012_geometry.png)
 *NACA0012翼型几何：12%厚度分布，闭合后缘，最大厚度位于x/c≈0.30*
@@ -177,7 +179,7 @@ dC_L/dα = 2π / √(1 - Ma²)
 | `tests/test_compressible_sonic_boom.py` | 测试 | 12项测试（楔形/激波/Ackeret/LBM） |
 | `artifacts/m7708/*.png` | 图件 | 5张验证图 |
 | `artifacts/m7708/figures.json` | 数据 | 图件base64编码 |
-| `scripts/generate_m7708_figures.py` | 脚本 | 图件生成脚本 |
+| `development/verification/m7708_compressible_flow/generate_m7708_figures.py` | 脚本 | 图件生成脚本 |
 
 ---
 

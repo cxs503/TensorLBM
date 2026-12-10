@@ -1,0 +1,462 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "59305de474279a02f618ad70606c102528164a8b",
+  "baseline_tree": "8f647ddfe484d2d27d0b9808db78466d413e347e",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_roots": [],
+  "retired_legacy_subdirectory": "xval/benchmark_method_selection",
+  "xval_tracked_files_before": 215,
+  "xval_tracked_files_after": 177,
+  "entries": [
+    {
+      "old_path": "xval/benchmark_method_selection/_daemonize.py",
+      "new_path": "development/verification/benchmark_method_selection/_daemonize.py",
+      "mode": "100644",
+      "original_blob": "c2552fc21ec19b819533456bcc03c9a47dce217f",
+      "original_sha256": "de1305a44cc08201cc6e3ef24945cba52abdd337ad6f1d48f1bd4018e53bd7b5",
+      "candidate_sha256": "d616b62bdab1d16aa29abeeafe0296a17f4b04da78503c7e672f200c17984137",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/analyze.py",
+      "new_path": "development/verification/benchmark_method_selection/analyze.py",
+      "mode": "100644",
+      "original_blob": "cdf1bd7bc3e149bb8dc85ccc45b52fdfdd83d474",
+      "original_sha256": "4eab8cdd919b9a116a44618bf19204fdb1b48cdbc6ee46c2a6cc92257a6d30ef",
+      "candidate_sha256": "76d9ee80eab6b4864a4f1df4c93bd4a80d07a296cdeaedd8fa5beaef9b20fcf4",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/analyze_round2.py",
+      "new_path": "development/verification/benchmark_method_selection/analyze_round2.py",
+      "mode": "100644",
+      "original_blob": "c22bd7a68b3a0fbfa1a803e9b01728c2c8791243",
+      "original_sha256": "46b7b83357a18c3933f09df7a7b74314bf5e5e0fa758c8b1912013d87473cd4d",
+      "candidate_sha256": "a46e99059d95df30f6d8c0f3cf4c25e4651376da65dd75581e4d5a678584142e",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/benchmark_l4.json",
+      "new_path": "development/verification/benchmark_method_selection/benchmark_l4.json",
+      "mode": "100644",
+      "original_blob": "f6c7ad8e5e47b3ab0720bc8f38d0a1335c06f140",
+      "original_sha256": "259684a77c360b9ac5e34ff1187789eee3234eefdf83d75baefbafbc53769ca0",
+      "candidate_sha256": "259684a77c360b9ac5e34ff1187789eee3234eefdf83d75baefbafbc53769ca0",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/benchmark_l4.py",
+      "new_path": "development/verification/benchmark_method_selection/benchmark_l4.py",
+      "mode": "100644",
+      "original_blob": "24e333f906daf9e3db399982eddeedb985852691",
+      "original_sha256": "37ed140fde42dcbcce4e55086bf0c3e79c15c893d88ea5290e00adff4272ce50",
+      "candidate_sha256": "ca263dda9e8830b9ea6e2e22892a255be571282ec69fe1c19fc54fc3bd4b4390",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/make_report.py",
+      "new_path": "development/verification/benchmark_method_selection/make_report.py",
+      "mode": "100644",
+      "original_blob": "43f798f6db7f6878f24a330bd2267d3fd1b8c4c7",
+      "original_sha256": "02db850d60b34dee4aceba3d941f382c64edb7f59cee7d96ab8bf7a0ee6a1580",
+      "candidate_sha256": "23f73a3104cfba593643a20b0660af06d239afa087463d83c5b80e797c4d23c5",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/maturity_evidence.json",
+      "new_path": "development/verification/benchmark_method_selection/maturity_evidence.json",
+      "mode": "100644",
+      "original_blob": "f5b9d09c2f884e8ac92df419ccd6ac1c3cd0660d",
+      "original_sha256": "242407a5a019b0de54685e52978a369760af3aed6c296e0e917023c4f7fa02a9",
+      "candidate_sha256": "242407a5a019b0de54685e52978a369760af3aed6c296e0e917023c4f7fa02a9",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/maturity_evidence.py",
+      "new_path": "development/verification/benchmark_method_selection/maturity_evidence.py",
+      "mode": "100644",
+      "original_blob": "0cbd208b1c2e4beffeeded5dc42474c8e4964fe8",
+      "original_sha256": "f93cd5a448ca82c58a293527c6ee93236a56608cc5f860df3b968cd9ba4bdc6e",
+      "candidate_sha256": "cd66eba0f5f281f374729186cde78eac375d51ed77452d59de1327f415f7975c",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/maturity_evidence_m19252.json",
+      "new_path": "development/verification/benchmark_method_selection/maturity_evidence_m19252.json",
+      "mode": "100644",
+      "original_blob": "653770429697d4fb2b48fe4e32fe63f0bfa8fed8",
+      "original_sha256": "b3c4c3133ae4bd45c8dc865c13688e4ecbb3ed5ac9f7f19ac4026c3632e20f6c",
+      "candidate_sha256": "b3c4c3133ae4bd45c8dc865c13688e4ecbb3ed5ac9f7f19ac4026c3632e20f6c",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/maturity_evidence_m19252.py",
+      "new_path": "development/verification/benchmark_method_selection/maturity_evidence_m19252.py",
+      "mode": "100644",
+      "original_blob": "e546f791b69b4f1fae0240b5cbc4707f2091ed91",
+      "original_sha256": "5e93976b373b68e9417a0872fc212fb08e2555420217c0144dc3593016bf92cf",
+      "candidate_sha256": "dba41c2329019057d2cb8d261ae5722a344351b913c1365c0a0b7e9024eceaaf",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/oss_crosscheck.json",
+      "new_path": "development/verification/benchmark_method_selection/oss_crosscheck.json",
+      "mode": "100644",
+      "original_blob": "31ee2b53fd8ccb4f1f4a9e9b6a454cd349f4521b",
+      "original_sha256": "ce35bc6b0e4a3eb2fcf049f35fd9e46bf46e44653450ef20cb6244f2a28450ef",
+      "candidate_sha256": "ce35bc6b0e4a3eb2fcf049f35fd9e46bf46e44653450ef20cb6244f2a28450ef",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/oss_crosscheck.py",
+      "new_path": "development/verification/benchmark_method_selection/oss_crosscheck.py",
+      "mode": "100644",
+      "original_blob": "4d9466ada0cdeb5eeb26d405967ff60490046db9",
+      "original_sha256": "e2f1089579aeee8ba2633454904de74fc155fd213be18cc76475057fe0726167",
+      "candidate_sha256": "5166b0528c2a55c263c73e88d1d751cb9df0408773a6619ba21f72c61f506ba7",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/oss_outlet_bc_xval.json",
+      "new_path": "development/verification/benchmark_method_selection/oss_outlet_bc_xval.json",
+      "mode": "100644",
+      "original_blob": "c6fd8579169a47e44b34e86762baa410b062ad56",
+      "original_sha256": "0d2d445f6f96084511e3c4c83d78f12dbb8b14bbe6ba86fe5b2083be221db728",
+      "candidate_sha256": "0d2d445f6f96084511e3c4c83d78f12dbb8b14bbe6ba86fe5b2083be221db728",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/oss_outlet_bc_xval.py",
+      "new_path": "development/verification/benchmark_method_selection/oss_outlet_bc_xval.py",
+      "mode": "100644",
+      "original_blob": "689690f07cc4b4d00f0a55951a8cf81531a0b28d",
+      "original_sha256": "970e252b40f39ee9d29c5368b66bac02dacdbba32f808e600cbf1e9cba7c3000",
+      "candidate_sha256": "7d3f2bfa8c9a4209ca36f97cb49d0e57573c4db72aff126845f79b982d883eb6",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/predeclared.json",
+      "new_path": "development/verification/benchmark_method_selection/predeclared.json",
+      "mode": "100644",
+      "original_blob": "768a8a78f209df9ea9368fd73926a9b1c5f6a146",
+      "original_sha256": "a6c6bf1c2d3299394d73a670c8880dcab6617ef9f6fcb3a6ef92f105f86ea4ba",
+      "candidate_sha256": "a6c6bf1c2d3299394d73a670c8880dcab6617ef9f6fcb3a6ef92f105f86ea4ba",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/predeclared_round2.json",
+      "new_path": "development/verification/benchmark_method_selection/predeclared_round2.json",
+      "mode": "100644",
+      "original_blob": "e8e34f182696496514b43e59b6945b0ccea21eee",
+      "original_sha256": "9122f1a2b40ae495895e60ed27582808e00ee161bba4623087231d5385b8c6e0",
+      "candidate_sha256": "9122f1a2b40ae495895e60ed27582808e00ee161bba4623087231d5385b8c6e0",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/predeclared_v2.json",
+      "new_path": "development/verification/benchmark_method_selection/predeclared_v2.json",
+      "mode": "100644",
+      "original_blob": "fa95f60be9301e39e33f8be8b7cb83e61103ee5a",
+      "original_sha256": "6cfd57628f462b1e73bfa2800798443136a2f669f20d1a55d3d4e51810368178",
+      "candidate_sha256": "6cfd57628f462b1e73bfa2800798443136a2f669f20d1a55d3d4e51810368178",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/predeclared_v3.json",
+      "new_path": "development/verification/benchmark_method_selection/predeclared_v3.json",
+      "mode": "100644",
+      "original_blob": "a9e6654c9b0fd955a9c735162fcc4f0b4c3a11f9",
+      "original_sha256": "df5fbceeee9527a35ca082ab08c970be490659f23cd730e6fe18c0ff369dd264",
+      "candidate_sha256": "df5fbceeee9527a35ca082ab08c970be490659f23cd730e6fe18c0ff369dd264",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/publish_report.py",
+      "new_path": "development/verification/benchmark_method_selection/publish_report.py",
+      "mode": "100644",
+      "original_blob": "3af6801efb2c47306840f28eb2f663bea127dcd0",
+      "original_sha256": "7cd6efde6dc6427c84d55ee013257380754b0a303bba248dcc458c3cca942cf6",
+      "candidate_sha256": "6207229b8d0b83febc0ffa9780b9a6d3f86d3aa3383beba315a4bb15176f507d",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/run_arm.py",
+      "new_path": "development/verification/benchmark_method_selection/run_arm.py",
+      "mode": "100644",
+      "original_blob": "2db0f3212b57ec1b54b417dbc98d5eaf5f86c0fc",
+      "original_sha256": "cf5a003e24e88a2588d7211b0d488f29fe3c02e1be20e661bb901dd6926b94ed",
+      "candidate_sha256": "e17af97c49df712440a1b0d207868c93d1e2286d24cd1464569360aa87ffb7ac",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/run_chunk.sh",
+      "new_path": "development/verification/benchmark_method_selection/run_chunk.sh",
+      "mode": "100755",
+      "original_blob": "89a37476d72ca3c61f1ff6facf763e347e573098",
+      "original_sha256": "b4c16beaf5334b47dba8d4871d91af7c5d181513195e05c5210faad80405dc11",
+      "candidate_sha256": "70a0b5036ae102b1ff6980dc744337c5e47da0d30e43189bcbbe3a6675052468",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/run_ladder.sh",
+      "new_path": "development/verification/benchmark_method_selection/run_ladder.sh",
+      "mode": "100644",
+      "original_blob": "dd66f645d1c7e6a5e9b999ab1821a9d9e3d826c3",
+      "original_sha256": "7ad776ea69006daa7380426db8af6831d1e9f668ace9ce2e3cfc69284b386078",
+      "candidate_sha256": "07034dc0ac0b8a3dac3c8dcfc00ddb6c0c60c91bab2ca8993d45ceb01a30abeb",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/run_ladder_cluster.sh",
+      "new_path": "development/verification/benchmark_method_selection/run_ladder_cluster.sh",
+      "mode": "100644",
+      "original_blob": "8d115da6f45e9f8aa05538064ff29e5a7eda0966",
+      "original_sha256": "1476e273d94cc9ea102fd36fa196485268bd1a46ec5b9fe8b211d74ad57ca36b",
+      "candidate_sha256": "f11ec0d57533116f611bc7ade20804fc0f0b8259f48f6c85755342aa8f88fdf5",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/run_matrix.sh",
+      "new_path": "development/verification/benchmark_method_selection/run_matrix.sh",
+      "mode": "100755",
+      "original_blob": "21f40b6b24119a2e608527ad8e76fc903e11d591",
+      "original_sha256": "7effc530c2b8c1430ebd1c4f852e66563dbca132c13a60b108865596f04bb964",
+      "candidate_sha256": "4f8d504b65f5395e354302567625e22f19c086af966b8dc05891e0fee4290fbd",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/run_round2.sh",
+      "new_path": "development/verification/benchmark_method_selection/run_round2.sh",
+      "mode": "100755",
+      "original_blob": "06d0e3ac3c9b420344c0234d92fd627e75f394cc",
+      "original_sha256": "dbb2129cd33c61aac3080fcc4171050c99e975cdcbd11f2156f9a31117045c51",
+      "candidate_sha256": "bdee22b4248ac698b1008654a2d812033252a47e83487cecbdfc199be7cd9cfa",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/run_round2_entry.py",
+      "new_path": "development/verification/benchmark_method_selection/run_round2_entry.py",
+      "mode": "100644",
+      "original_blob": "d95081c6fd6d38fea1b94d45800528536b873ee6",
+      "original_sha256": "bc77b96b9b4096efe26b95d07566567dab2f19bbd1f2ba787dc214ee5d386453",
+      "candidate_sha256": "d694f41c2fe8a61515f368836495284de162fc7b2a1a7af17802ff3b252599b2",
+      "byte_identical": false
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/runs/A1_D10/result.json",
+      "new_path": "development/verification/benchmark_method_selection/runs/A1_D10/result.json",
+      "mode": "100644",
+      "original_blob": "99db9eef5b105084567b887bef66d5e5c0559149",
+      "original_sha256": "cc39ae3eb428eac8655d616a46bcad84006348a547e6df093968b61aad0eb9b3",
+      "candidate_sha256": "cc39ae3eb428eac8655d616a46bcad84006348a547e6df093968b61aad0eb9b3",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/runs/A1_D10/trace.npz",
+      "new_path": "development/verification/benchmark_method_selection/runs/A1_D10/trace.npz",
+      "mode": "100644",
+      "original_blob": "60750ad47be1810ad03a7d901561a982f98cec4b",
+      "original_sha256": "25e2b1a5aec1891beac69b43b2f4bdb9e89729f92d4124d12ec4c4d58c8c5b47",
+      "candidate_sha256": "25e2b1a5aec1891beac69b43b2f4bdb9e89729f92d4124d12ec4c4d58c8c5b47",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/runs/A2_D10/result.json",
+      "new_path": "development/verification/benchmark_method_selection/runs/A2_D10/result.json",
+      "mode": "100644",
+      "original_blob": "91474b5f91fcc6a90f13d98d8c79a24cfef28cd4",
+      "original_sha256": "df57b7a3943692d54e79024e932ac66c302f8bdebb84a9e63e13186d9daf6577",
+      "candidate_sha256": "df57b7a3943692d54e79024e932ac66c302f8bdebb84a9e63e13186d9daf6577",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/runs/A2_D10/trace.npz",
+      "new_path": "development/verification/benchmark_method_selection/runs/A2_D10/trace.npz",
+      "mode": "100644",
+      "original_blob": "7afb9105b977b25f5b3bec8502cd838d2d66ab35",
+      "original_sha256": "f7d925ca0bc370947e908e4ea5cd06bb28c898f3d2bf06b8cecebb87ee656aa1",
+      "candidate_sha256": "f7d925ca0bc370947e908e4ea5cd06bb28c898f3d2bf06b8cecebb87ee656aa1",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/runs/A3_D10/fail.json",
+      "new_path": "development/verification/benchmark_method_selection/runs/A3_D10/fail.json",
+      "mode": "100644",
+      "original_blob": "2682ecd93d34ed12de92c221d13633230f94c070",
+      "original_sha256": "2ce0e6cfd4c1a5c7b53cedb8952d5863d3715615b1d66683494cea4ab4683de8",
+      "candidate_sha256": "2ce0e6cfd4c1a5c7b53cedb8952d5863d3715615b1d66683494cea4ab4683de8",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/runs/A4_D10/result.json",
+      "new_path": "development/verification/benchmark_method_selection/runs/A4_D10/result.json",
+      "mode": "100644",
+      "original_blob": "61a63cdeaae84a2479b415b07b1d02e8af0ea920",
+      "original_sha256": "11c2bb3c0e86a29c0f5df5e29c3ca1ee629b4c718cd5755b98ac759594c92d70",
+      "candidate_sha256": "11c2bb3c0e86a29c0f5df5e29c3ca1ee629b4c718cd5755b98ac759594c92d70",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/runs/A4_D10/trace.npz",
+      "new_path": "development/verification/benchmark_method_selection/runs/A4_D10/trace.npz",
+      "mode": "100644",
+      "original_blob": "0e3a028ad29ed7164974963f320b94d264e77f7d",
+      "original_sha256": "ae19e906884eeec66528ef3d9d22601d44cfa28407c0258bd45a7d42e1427a6c",
+      "candidate_sha256": "ae19e906884eeec66528ef3d9d22601d44cfa28407c0258bd45a7d42e1427a6c",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/runs/A5_D10/fail.json",
+      "new_path": "development/verification/benchmark_method_selection/runs/A5_D10/fail.json",
+      "mode": "100644",
+      "original_blob": "5fe3e656472e4c557d470b80fbebbb5580bfb6b4",
+      "original_sha256": "7cb2ba4754729c9c32e70ad207720e104ac526fa49a9dff182d923c9ddaa6552",
+      "candidate_sha256": "7cb2ba4754729c9c32e70ad207720e104ac526fa49a9dff182d923c9ddaa6552",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/summary.json",
+      "new_path": "development/verification/benchmark_method_selection/summary.json",
+      "mode": "100644",
+      "original_blob": "f779f7190d460e41dae9fc5e8894f4b9346013ea",
+      "original_sha256": "b9d375d36e7219aa91dc4c2fa69c1fe39cdfcd681ee9187d8be69d2678e988bf",
+      "candidate_sha256": "b9d375d36e7219aa91dc4c2fa69c1fe39cdfcd681ee9187d8be69d2678e988bf",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/summary_round2.json",
+      "new_path": "development/verification/benchmark_method_selection/summary_round2.json",
+      "mode": "100644",
+      "original_blob": "916dd4dcf6bdb82be5fe0b3e3fd3a8a13d6db17d",
+      "original_sha256": "fc02713688288ea476a0dae32628eaa92c5285adada9425fa0ec767a41f692a0",
+      "candidate_sha256": "fc02713688288ea476a0dae32628eaa92c5285adada9425fa0ec767a41f692a0",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/table.csv",
+      "new_path": "development/verification/benchmark_method_selection/table.csv",
+      "mode": "100644",
+      "original_blob": "e1a466fb5492c407ef8345dea55f65f22d4e3902",
+      "original_sha256": "74b1a83c2a21dc3e9d5ab0ed98b4c34cbeac062343fdffa4098d7b91c689347e",
+      "candidate_sha256": "74b1a83c2a21dc3e9d5ab0ed98b4c34cbeac062343fdffa4098d7b91c689347e",
+      "byte_identical": true
+    },
+    {
+      "old_path": "xval/benchmark_method_selection/table_round2.csv",
+      "new_path": "development/verification/benchmark_method_selection/table_round2.csv",
+      "mode": "100644",
+      "original_blob": "95fa4dec2e9ce13a9b54bf4933d4257728fc137a",
+      "original_sha256": "efcb69e58086cebd7b49af7f603cfb060ed07897075f617dd85314ccc4b22ac1",
+      "candidate_sha256": "efcb69e58086cebd7b49af7f603cfb060ed07897075f617dd85314ccc4b22ac1",
+      "byte_identical": true
+    }
+  ],
+  "compatibility": {
+    "original_bundle_url": "https://github.com/cxs503/TensorLBM/tree/59305de474279a02f618ad70606c102528164a8b/xval/benchmark_method_selection",
+    "archived_bundle": "development/verification/benchmark_method_selection",
+    "published_reports": [
+      "docs/XVAL_LBM_BENCHMARK_METHOD_SELECTION.md",
+      "docs/XVAL_LBM_ROUND2_METHOD_SELECTION.md",
+      "docs/XVAL_LBM_METHOD_SELECTION_FIRST_EVIDENCE_REWORK.md",
+      "docs/AUDIT_m19475_m19252_XVAL_LBM_ROUND2.md",
+      "xval/DIFF_OSS_VS_TENSORLBM_ROUND2.md"
+    ],
+    "maintained_callers": [
+      "benchmarks/case_pool/xval_method_selection/run_case.py",
+      "benchmarks/xval_method_selection_bench.py"
+    ],
+    "default_archive_outputs": "development/verification/benchmark_method_selection/runs/",
+    "dependencies": [
+      "NumPy",
+      "PyTorch",
+      "src/tensorlbm/method_selection.py",
+      "src/tensorlbm/solver.py"
+    ],
+    "checks": {
+      "help_output_identical": [
+        "run_arm.py",
+        "run_round2_entry.py",
+        "benchmarks/case_pool/xval_method_selection/run_case.py",
+        "benchmarks/xval_method_selection_bench.py"
+      ],
+      "bash_syntax_files": 5,
+      "selected_existing_tests_passed_before_and_after": 5,
+      "stored_force_trace_recheck": {
+        "source": "benchmarks/case_pool/xval_method_selection/evidence/m19252/2026-12-06-offline-kpi-replay.json",
+        "arms": [
+          "A1_D10",
+          "A2_D10",
+          "A4_D10"
+        ],
+        "checked_values": 15,
+        "exact_matches": 15
+      }
+    },
+    "unchecked": "Cluster launch, database-backed audit and the external Maarten-vd-Sande/lbm checkout. These paths were not replayed.",
+    "updated_paths_in_prior_ledger": [
+      {
+        "path": "benchmarks/case_pool/xval_method_selection/run_case.py",
+        "original_blob": "efe5f6e02d36d81ed8db1378b5869c99bd905ab6",
+        "original_sha256": "f0b30d9f73e064c58376ea5393500c86c8ca08a94824cb768c3765290b2a4e41",
+        "candidate_sha256": "a8dd45070a77c579addc31606b0570ef19212198baaadc894a8bd85e11a24055"
+      },
+      {
+        "path": "docs/XVAL_LBM_BENCHMARK_METHOD_SELECTION.md",
+        "original_blob": "d6079729eb7897a78d1ed752b8ddb759cd08134a",
+        "original_sha256": "16b9bc5271742e354363d1ba07d83aaff0d2e50e7ba04ea22eee2bd7c25d9fa4",
+        "candidate_sha256": "2c226e11bbb4cc2249d001a7cd8e8ce1ec2e8dd32ba0ac65235ad4dbb2b6fec8"
+      },
+      {
+        "path": "docs/XVAL_LBM_METHOD_SELECTION_FIRST_EVIDENCE_REWORK.md",
+        "original_blob": "3504344e8ad9eed09eb533119ca6339bbbfe83c8",
+        "original_sha256": "5216c9323720187b9ccc52e12b35506a6d5ab59255f4a691bd2a65a5ec1a8852",
+        "candidate_sha256": "9ed8f488b72244bc7e42f2ef66ddbd67661a0bd73aa92b5735d306aa223c2493"
+      },
+      {
+        "path": "docs/XVAL_LBM_ROUND2_METHOD_SELECTION.md",
+        "original_blob": "c85036818e9ffc654ea466aefd3bbdce6dfbe162",
+        "original_sha256": "05e259172d0e76bf448075a1fc4bda4a923d24ecbeaadb04041fb54abaa0257f",
+        "candidate_sha256": "935ffca0e1c2eaeab59cde2758990ad6e0c0d3c808c976a11f4a6e0f345cc7ea"
+      },
+      {
+        "path": "xval/DIFF_OSS_VS_TENSORLBM_ROUND2.md",
+        "original_blob": "ba15b145e627e9029aee86bc00259c41a15121d4",
+        "original_sha256": "17d92813b5c7bdad5c4daada4b07c4829d360773844d2a8554ba9cda48d56d2b",
+        "candidate_sha256": "c2f7a4126f5f410d6abdb0a56403f0cdefa3bdd75a5eecaf3a38f10abc87625a"
+      }
+    ]
+  },
+  "retained_roots": {
+    "xval": "Other campaigns and published report URLs remain.",
+    "scripts": "Other historical and maintained command consumers remain.",
+    "models": "SUBOFF original-data inference and public default compatibility remain open."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

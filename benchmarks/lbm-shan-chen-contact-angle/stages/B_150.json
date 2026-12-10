@@ -1,0 +1,10 @@
+{
+  "fw": 0.3530748896990217,
+  "theta_meas": 153.28605314343488,
+  "status": "ok",
+  "n_contour": 0,
+  "drift_deg": 0.0,
+  "mass_rel_change": 3.396292134238489e-05,
+  "theta_target": 150.0,
+  "rho_file": "B_150.npy"
+}

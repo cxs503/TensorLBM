@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "main_revision": "616d7661fdda9f8825317667fcd211750622f4e4",
+  "main_tree": "e66df5b429ad6d79baa64668fae0a5c03ff430b9",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "canonical_source_tree": "896ffe6432de8b47218ca2728df2b195b8c5a508",
+  "deliveries": {
+    "m31052": "https://github.com/cxs503/TensorLBM/pull/3351",
+    "m31022": "https://github.com/cxs503/TensorLBM/pull/3352"
+  },
+  "preserved_original_objects": {
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/ANALYSIS.md": {
+      "git_blob": "0ef59014d12488580e80c5e03a6e19c6e52ebeb9",
+      "sha256": "4b99bdd368f516a927b65980bb8d6b274d164caf68e2f66eeca5cf12c90864bc",
+      "size_bytes": 3897
+    },
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/case.json": {
+      "git_blob": "8011e67219c872c746d3b65d7b98d7daa8c1e5c7",
+      "sha256": "cbc74b1625000691b048c334352dd4a310a9d3531f401313c2bdf8f9df19431e",
+      "size_bytes": 2862
+    },
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/gen_figs.py": {
+      "git_blob": "a7f9f167df21a8312a846be1c7a09829f476ca11",
+      "sha256": "56679e0908b2f293cd8bd13d9e82305f6307be72e31279bd3d2333977adc219d",
+      "size_bytes": 3816
+    },
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/gen_figs_r2.py": {
+      "git_blob": "58f2be6e4cab8ed88e278ad989a9d58d7a1c355c",
+      "sha256": "0e4bfa1dd5a7b5d06cfe9f4bb197c13c7ae3f0f018eae8c0a1cd67abae92ffe7",
+      "size_bytes": 3489
+    },
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/report_payload.json": {
+      "git_blob": "db8641a65b31a71de889afefdc6493cf7a1cff8c",
+      "sha256": "57e68376aa00428d8147ddcd1593e93e879506d8144a6c05c61aa9eece216483",
+      "size_bytes": 158441
+    },
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/results.json": {
+      "git_blob": "49c70aca62c4e56693a4f74dc360ccef525b4332",
+      "sha256": "e67b75947fe01dc985019542492972ccdcc07017381c485e4895bbf68d52d82a",
+      "size_bytes": 1571
+    },
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/run.py": {
+      "git_blob": "3d0cd70bd22253d25e8cffc3b4d54264767cefdc",
+      "sha256": "8fa03117af8d1ab0f9943d551639762acefaf282f037437d75f23ccb429a26b8",
+      "size_bytes": 9515
+    },
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/verdict.json": {
+      "git_blob": "e539dc9de492078553bdb57f8c525c73f09bcc89",
+      "sha256": "64313e3da65daae5a3a1b456db0a2fd85d0c4b09ac0598dc5303926b59b2e956",
+      "size_bytes": 3958
+    },
+    "benchmarks/LBM-SPHERE-DRAG-SN/REPORT_R2.md": {
+      "git_blob": "615aee8866baf9eeacfb757fb2343dd72c402f33",
+      "sha256": "2c93abc131693b0e068b5876cfbd095a11cd509d437674850635296c9af75adc",
+      "size_bytes": 5912
+    },
+    "benchmarks/LBM-SPHERE-DRAG-SN/case.json": {
+      "git_blob": "47fc92defc07dcecd1db4685444074d0a95bec66",
+      "sha256": "903644fe2b518cb2a46581d0f555b47f1c4c36fe45689234e1b59d11544088d5",
+      "size_bytes": 1722
+    },
+    "benchmarks/LBM-SPHERE-DRAG-SN/figures/fig_data.json": {
+      "git_blob": "1aa5d6d5639ea362fd045bde6072fdc371f1039b",
+      "sha256": "eb45711014ea45de80efe753d1c0b5ca0483235a42db90e8d539e61ae15bc3ab",
+      "size_bytes": 1164
+    },
+    "benchmarks/LBM-SPHERE-DRAG-SN/make_figures.py": {
+      "git_blob": "6c8e3565fdd58ba1b64884853b4eb31583e1bd20",
+      "sha256": "fb337cb9b085f2e434adf0a6727f393bb2dc9b3aa76e41cec92459a28a26d9bb",
+      "size_bytes": 3903
+    },
+    "benchmarks/LBM-SPHERE-DRAG-SN/results.json": {
+      "git_blob": "bb484b384d49b81279e9c432b7c4dd8e8ac451cb",
+      "sha256": "3ed7aae0c2cdd74d5a7b47d4e2df31ffa3ef16f64f013bac46569c263cef86fe",
+      "size_bytes": 662
+    },
+    "benchmarks/LBM-SPHERE-DRAG-SN/run.py": {
+      "git_blob": "3abe28f2a3c99b52f97e66ccd7c8a8fc19a28594",
+      "sha256": "b4727acc037f8ca1b8958024cbfbaede09bc9e0e383944b6455df8b34adad01b",
+      "size_bytes": 9733
+    },
+    "benchmarks/LBM-SPHERE-DRAG-SN/verdict.json": {
+      "git_blob": "0c0379070ffc446c9072a69b1a018a7875911462",
+      "sha256": "36ea75ed6544fc6ed0d8fa7d028a2e8d38f6a5454d957e4bb79d00e3fc9623da",
+      "size_bytes": 3883
+    },
+    "tests/test_lbm_sphere_drag_sn_r2.py": {
+      "git_blob": "409f94f1e722cfc6cd889d93bdeef1ab2aa24a8a",
+      "sha256": "09280bd109de7207c57020281ff3a4800da8babe67fbff5d474c595d9c5becd5",
+      "size_bytes": 5654
+    }
+  },
+  "case_registrations": {
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/benchmark_case.json": {
+      "recorded_outcome": "FAIL, 0/3 at original threshold",
+      "missing_evidence": [
+        "runs/osc_cyl_added_mass_ca1_r2.json/res16/result.json",
+        "runs/osc_cyl_added_mass_ca1_r2.json/res24/result.json",
+        "runs/osc_cyl_added_mass_ca1_r2.json/res32/result.json",
+        "runs/osc_cyl_added_mass_ca1_r2.json/res16/cm.json",
+        "runs/osc_cyl_added_mass_ca1_r2.json/res24/cm.json",
+        "runs/osc_cyl_added_mass_ca1_r2.json/res32/cm.json",
+        "runs/osc_cyl_added_mass_ca1_r2.json/verdict.json"
+      ],
+      "compatibility_entry": "PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/run.py --D 16,24,32 --box 8.0 --out runs/osc_cyl_added_mass_ca1_r2.json"
+    },
+    "benchmarks/LBM-SPHERE-DRAG-SN/benchmark_case.json": {
+      "recorded_outcome": "FAIL, full-run drag criterion unevaluated in the delivery",
+      "missing_evidence": [
+        "cj9418 full-run output",
+        "Original report figure PNGs",
+        "Raw diagnostic histories and the cited _debug_conv.py and _debug_force.py tools"
+      ],
+      "compatibility_entry": "python benchmarks/LBM-SPHERE-DRAG-SN/run.py --D 40 --Re 100 --steps 12000 --device cpu --threads 128",
+      "figure_data_provenance": "Report data copied from lists embedded in the tracked renderer. The source raw histories were not recovered, and the series are not used as acceptance evidence."
+    }
+  },
+  "scientific_acceptance": "No original evidence or gates changed. No full scientific rerun in this registration batch.",
+  "concurrent_lint_repair": {
+    "baseline_check_findings": 3023,
+    "main_check_findings": 3032,
+    "baseline_unformatted_files": 2195,
+    "main_unformatted_files": 2201,
+    "candidate_files": {
+      "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/gen_figs.py": {
+        "original_git_blob": "a7f9f167df21a8312a846be1c7a09829f476ca11",
+        "original_sha256": "56679e0908b2f293cd8bd13d9e82305f6307be72e31279bd3d2333977adc219d",
+        "current_sha256": "41caa0eb68b5f52b887501841e07699dfcfb1a44ad4cb57fd9f57e21db243847",
+        "verification": "Executable AST matches after normalizing top-level imports and literal f-strings."
+      },
+      "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/gen_figs_r2.py": {
+        "original_git_blob": "58f2be6e4cab8ed88e278ad989a9d58d7a1c355c",
+        "original_sha256": "0e4bfa1dd5a7b5d06cfe9f4bb197c13c7ae3f0f018eae8c0a1cd67abae92ffe7",
+        "current_sha256": "872fa32b8ba09b4b5e9f8851f901bff2cad74af90724215f7132b2ff82fb76ed",
+        "verification": "Executable AST matches after normalizing top-level imports and literal f-strings."
+      },
+      "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/run.py": {
+        "original_git_blob": "3d0cd70bd22253d25e8cffc3b4d54264767cefdc",
+        "original_sha256": "8fa03117af8d1ab0f9943d551639762acefaf282f037437d75f23ccb429a26b8",
+        "current_sha256": "d91363b7ee5f660fd2450163707edd9740fc8a62154f1c1ff2b7b62333c28c10",
+        "verification": "Executable AST matches after normalizing top-level imports and literal f-strings."
+      },
+      "benchmarks/LBM-SPHERE-DRAG-SN/make_figures.py": {
+        "original_git_blob": "6c8e3565fdd58ba1b64884853b4eb31583e1bd20",
+        "original_sha256": "fb337cb9b085f2e434adf0a6727f393bb2dc9b3aa76e41cec92459a28a26d9bb",
+        "current_sha256": "11f356f23be02a25b578f3139cc37d13511b287827bcbd2fef8b12adaaa97986",
+        "verification": "Executable AST matches after normalizing top-level imports and literal f-strings."
+      },
+      "benchmarks/LBM-SPHERE-DRAG-SN/run.py": {
+        "original_git_blob": "3abe28f2a3c99b52f97e66ccd7c8a8fc19a28594",
+        "original_sha256": "b4727acc037f8ca1b8958024cbfbaede09bc9e0e383944b6455df8b34adad01b",
+        "current_sha256": "e2f5c79b8f5ad3e294810ce5a6de2e5d96aca69d2997f4daa8cf5fb56de44c9c",
+        "verification": "Executable AST matches after normalizing top-level imports and literal f-strings."
+      },
+      "tests/test_lbm_sphere_drag_sn_r2.py": {
+        "original_git_blob": "409f94f1e722cfc6cd889d93bdeef1ab2aa24a8a",
+        "original_sha256": "09280bd109de7207c57020281ff3a4800da8babe67fbff5d474c595d9c5becd5",
+        "current_sha256": "c7f35c17f10bf3ef0fd36c20c63227152fbcd36afca066f2a60228530f7cdb3e",
+        "verification": "Executable AST matches after normalizing top-level imports and literal f-strings."
+      }
+    },
+    "scientific_inputs": "Published reports, case inputs, original results, and verdicts remain byte-identical."
+  }
+}

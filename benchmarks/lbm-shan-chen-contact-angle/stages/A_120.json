@@ -1,0 +1,10 @@
+{
+  "fw": -0.24232187567849395,
+  "theta_meas": NaN,
+  "status": "not_settable_young_fw_negative",
+  "n_contour": 0,
+  "drift_deg": NaN,
+  "mass_rel_change": NaN,
+  "theta_target": 120.0,
+  "rho_file": null
+}

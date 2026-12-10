@@ -1,0 +1,59 @@
+{
+ "mission_id": 30679,
+ "round": 3,
+ "verdict": "FAIL",
+ "benchmark": "LBM-MCMP-POISEUILLE-F05",
+ "anchor": "BENCH-LBM-MCMP-POISEUILLE-F05",
+ "steps": 30000,
+ "ref": {
+  "u_max": 0.03603750000000001,
+  "Q_total": 0.7447750000000001,
+  "u_interface": 0.03603750000000001,
+  "interface_position": 0.5,
+  "spurious_current_threshold": 0.005
+ },
+ "got": {
+  "u_max": 0.03442488983273506,
+  "Q_total": 0.7139540910720825,
+  "u_interface": 0.03442488983273506,
+  "interface_position": 0.4841307715222194,
+  "spurious_current": 0.278906397358428
+ },
+ "rel_error": {
+  "u_max": 0.04474811424946084,
+  "Q_total": 0.041382845729136385,
+  "u_interface": 0.04474811424946084,
+  "interface_position": 0.03173845695556121,
+  "spurious_current": 0.278906397358428
+ },
+ "tolerance": {
+  "rel_tol": 0.05,
+  "interface_position": 0.05,
+  "Q_total": 0.1,
+  "u_max": 0.05,
+  "u_interface": 0.05,
+  "spurious_current": "must be < 0.005 * U_max"
+ },
+ "gates": {
+  "finite": true,
+  "steady": true,
+  "stratified": true,
+  "interface_position": true,
+  "Q_total": true,
+  "spurious_current": false,
+  "u_max": true,
+  "u_interface": true
+ },
+ "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-MCMP-POISEUILLE-F05/run.py --steps 30000 --out runs/mcmp_poiseuille_f05_r3_fixed.json",
+ "artifacts": [
+  "benchmarks/LBM-MCMP-POISEUILLE-F05/case.json",
+  "benchmarks/LBM-MCMP-POISEUILLE-F05/ref_computation.py",
+  "benchmarks/LBM-MCMP-POISEUILLE-F05/ref.json",
+  "benchmarks/LBM-MCMP-POISEUILLE-F05/run.py",
+  "benchmarks/LBM-MCMP-POISEUILLE-F05/steady_state_diagnostic.py",
+  "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py",
+  "tests/test_mcmp_poiseuille_f05_tau_upper.py",
+  "runs/mcmp_poiseuille_f05_r3_fixed.json"
+ ],
+ "notes": "FAIL. Round 3 (mission 30679) applies the F05-harness tau_upper fix (compute_tau_upper: tau_upper = 1/2 + M*(tau_lower-1/2), the cs^2=1/3 factor removed) and re-runs the spec 30000-step M=1 symmetric case. At 30000 steps steady=True; gate results: u_max err=4.47% (tol 5%), Q_total err=4.14% (tol 10%), u_interface err=4.47% (tol 5%), interface_position err=3.17% (tol 5%), spurious_current=0.2789 (threshold 0.005). The four primary-physics gates now PASS: the tau_upper fix removes the ~50% flow-rate/velocity overestimate that round 2 attributed to the M=1/3-vs-M=1 viscosity-ratio misconfiguration (the buggy form ran the upper layer at nu=1/18 instead of nu=1/6).  The remaining FAIL is the spurious_current gate: the SC-MCMP model at the spec coupling G_12=-2.5 carries a parasitic transverse current max|u_y,mix| ~ 0.009014 (ratio 0.279 vs the 0.005*U_max = 0.00017 threshold) -- a fundamental SC-model property, not a harness defect.  Evidence: (a) the spurious current is present even at G_x=0 (stationary flat interface, max|u_y,mix| ~ 0.014), i.e. it is driven by the SC force-pressure imbalance at the interface, not by the body force; (b) both the 'standard' and 'edm' SC force forms sit at ~0.01 here (edm 0.0135 vs standard 0.0141 at 3000 steps); (c) the spurious current grows smoothly with |G_12| (ratio 0.015 at G_12=-2.0, 0.033 at -2.1, 0.28 at -2.5) while the stratification threshold (phi_contrast>0.5) requires |G_12| >= ~2.0 -- so no G_12 in the stratified window meets the 0.005*U_max spurious gate with the current force discretisation.  NEXT STEPS (out of scope here): a well-balanced (pressure-tensor) two-component SC force discretisation, or a re-specification of the benchmark at a weaker coupling (G_12 ~ -2.0) with the spurious gate re-calibrated to the model's achievable level.  REF CORRECTION (protocol step 0, unchanged from round 2): the design refs (u_max=0.0384, Q_total=0.8192, u_interface=0.0384) assumed H=ny-1=32; the in-repo wall_calibration control fixes the no-slip planes at H=ny-2=31, so the verified refs used here are u_max=0.0360375, Q_total=0.744775, u_interface=0.0360375 (original->verified)."
+}

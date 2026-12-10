@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "base_main": "04fde4d99f920bd300fa707a30d8f43e1c11ef04",
+  "base_main_tree": "cdc0a6b1f5c8a131f6b71980bd475c9df2a0f852",
+  "concurrent_pull_request": 3331,
+  "previous_candidate": "b43723198a36ceebf61070d7634f6d2bde758cfe",
+  "case_id": "campaign:LBM-SPHERE-RE1000-SN",
+  "top_level_directories_on_main": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories_in_this_batch": [],
+  "tracked_scripts_on_main": 381,
+  "tracked_scripts_after": 375,
+  "source_package_tree": "6e7d09bb92a9349aab3ed3ed5d81bb462e3665cd",
+  "entries": [
+    {
+      "old_path": "benchmarks/LBM-SPHERE-RE1000-SN/analyze_r3.py",
+      "new_path": "benchmarks/LBM-SPHERE-RE1000-SN/analyze_r3.py",
+      "original_git_blob": "6b2aea86702d05c0606f37f64fa81eaf7754d8af",
+      "original_sha256": "7cefc936725919b4b4caf751d807f61baf3cd8bcd730131c5efe0b9ca4678533",
+      "sha256": "6046af0acbec2c2506ed4e804502e40e438727413feb1671266b24a80d333749",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-RE1000-SN/analyze_r4.py",
+      "new_path": "benchmarks/LBM-SPHERE-RE1000-SN/analyze_r4.py",
+      "original_git_blob": "9c19537553d84c440f0e5c1cf5a2b4bbb7dfafa6",
+      "original_sha256": "e1af475df343912c8405e654d15b60dad68e2a072868ae63575c66ce1091ec1f",
+      "sha256": "e1af475df343912c8405e654d15b60dad68e2a072868ae63575c66ce1091ec1f",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-RE1000-SN/evidence/r3_D24_3k.json",
+      "new_path": "benchmarks/LBM-SPHERE-RE1000-SN/evidence/r3_D24_3k.json",
+      "original_git_blob": "cd2d11ca977acf4318cf919e65914e3a1adcde12",
+      "original_sha256": "16cc41bfbf8e71bd1d73999b1b9cba2bcce9601a12ed8d3cbf30c243e61ead65",
+      "sha256": "16cc41bfbf8e71bd1d73999b1b9cba2bcce9601a12ed8d3cbf30c243e61ead65",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-RE1000-SN/evidence/r3_summary.json",
+      "new_path": "benchmarks/LBM-SPHERE-RE1000-SN/evidence/r3_summary.json",
+      "original_git_blob": "2024e336ec4763b49fe8cdae429c2f4b60d456ad",
+      "original_sha256": "6fe2c83cd3dd9ae64064f0c36cb4616f63a065a36ccd67487ccccbc1da3da9f7",
+      "sha256": "6fe2c83cd3dd9ae64064f0c36cb4616f63a065a36ccd67487ccccbc1da3da9f7",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-RE1000-SN/make_figures_r3.py",
+      "new_path": "benchmarks/LBM-SPHERE-RE1000-SN/make_figures_r3.py",
+      "original_git_blob": "a10464b6e4c75ae1ca350b7213a7c463dbe62d21",
+      "original_sha256": "86a668fc8bcb8bca20ed49398b81df7a2cb7ba5ac867b28418ba594981cdd170",
+      "sha256": "3a9978d8669b0382868ab83a665c9fd48361105b79c90c61bcd31ac0720b6dd6",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-RE1000-SN/make_figures_r4.py",
+      "new_path": "benchmarks/LBM-SPHERE-RE1000-SN/make_figures_r4.py",
+      "original_git_blob": "151d316773f140a33eab2ef9c9bd890d2cd2de2b",
+      "original_sha256": "5e721a92e84b513e0e2751ca5f0160259feb0a824c62d964ba21352847ef7273",
+      "sha256": "47a978c258212eb92871284426aaa41e1514e8d822c45a8861d09fc943825799",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-RE1000-SN/report_r3_draft.md",
+      "new_path": "benchmarks/LBM-SPHERE-RE1000-SN/report_r3_draft.md",
+      "original_git_blob": "e90e91eed489855290d5940f1d1461a764a4efdd",
+      "original_sha256": "b46174dffcf9d6b93ee1df1afdd32bed329f99d0fc944a53d95f811d2aef1f0d",
+      "sha256": "b46174dffcf9d6b93ee1df1afdd32bed329f99d0fc944a53d95f811d2aef1f0d",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-RE1000-SN/report_r4_draft.md",
+      "new_path": "benchmarks/LBM-SPHERE-RE1000-SN/report_r4_draft.md",
+      "original_git_blob": "b0b0a9a5aef0d086ea773647860514d98fa053c5",
+      "original_sha256": "b047e09f055200306c9f55b215c29729138d7e7aed908b5aa047a11e1e4d471d",
+      "sha256": "b047e09f055200306c9f55b215c29729138d7e7aed908b5aa047a11e1e4d471d",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-RE1000-SN/run.py",
+      "new_path": "benchmarks/LBM-SPHERE-RE1000-SN/run.py",
+      "original_git_blob": "3a175edee39e770c00d2fc2ad07d39e2b8ab29bf",
+      "original_sha256": "03c3ebb3bad25290d997a41ac3357777c9cc6d631c5ed99aaf5d63a26d35a268",
+      "sha256": "03c3ebb3bad25290d997a41ac3357777c9cc6d631c5ed99aaf5d63a26d35a268",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-RE1000-SN/submit_report_r3.py",
+      "new_path": "benchmarks/LBM-SPHERE-RE1000-SN/submit_report_r3.py",
+      "original_git_blob": "a8d1b0c287e656285489793465beac9c8ce13e55",
+      "original_sha256": "4aaa9e60a26b7c5ab643e144b641ececfae7f37bffb39d149ea4a7de74f1741b",
+      "sha256": "9a7ca84d4d848b82733aa7759d0d797d5bd606d91cf3975639a5f61d5c968541",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-RE1000-SN/verdict.json",
+      "new_path": "benchmarks/LBM-SPHERE-RE1000-SN/verdict.json",
+      "original_git_blob": "575e79a749205d110806cd831a3373e1eae58bd7",
+      "original_sha256": "fc9b63c16a7a78b192f41ce0bcbd926568267e898da1ef56d9485547aa31f452",
+      "sha256": "fc9b63c16a7a78b192f41ce0bcbd926568267e898da1ef56d9485547aa31f452",
+      "byte_identical": true
+    },
+    {
+      "old_path": "tests/test_lbm_sphere_re1000_sn_r3.py",
+      "new_path": "tests/test_lbm_sphere_re1000_sn_r3.py",
+      "original_git_blob": "41737a83e947ce3d9cb459ff63da112b9533b234",
+      "original_sha256": "d94f019d4eaa7c74ca99c81f858474a4c37376098b2a884402fe1b88fbdcd190",
+      "sha256": "a2de6ce7b29338fc5cd2669a73df58bf9ab3852bca3656840ebf68ab80e82778",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-RE1000-SN/benchmark_case.json",
+      "new_path": "benchmarks/LBM-SPHERE-RE1000-SN/benchmark_case.json",
+      "original_git_blob": "0bc6a53cc9a11b0565a496c09746787743128ffa",
+      "original_sha256": "06b812e1d2a131d5ce85b7d90dc93e7b7b5056a982a56cf1a3ed559637e944b6",
+      "sha256": "a9346c464199c9245953d83e42aec1c3d0b52dde7d0358b27e6043022e38f4b1",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-RE1000-SN/README.md",
+      "new_path": "benchmarks/LBM-SPHERE-RE1000-SN/README.md",
+      "original_git_blob": "ce6cba88fd03960d0c9a56ef4a3b15bc7c6b07ee",
+      "original_sha256": "99a17677d1fb8cb55a3953faf13400b470fe5388dc05ebb7c0753fb4f2d15a3d",
+      "sha256": "d58ba349d6221b3fda1554ccc5e677a90201768564f307104f9f29b59c4d443e",
+      "byte_identical": false
+    }
+  ],
+  "compatibility": {
+    "paths": "All 12 concurrent paths and both report URLs remain in their original locations.",
+    "five_python_files": [
+      "benchmarks/LBM-SPHERE-RE1000-SN/analyze_r3.py",
+      "benchmarks/LBM-SPHERE-RE1000-SN/make_figures_r3.py",
+      "benchmarks/LBM-SPHERE-RE1000-SN/make_figures_r4.py",
+      "benchmarks/LBM-SPHERE-RE1000-SN/submit_report_r3.py",
+      "tests/test_lbm_sphere_re1000_sn_r3.py"
+    ],
+    "validation": "Before/after Python ASTs are equal for all five Ruff-formatted files.",
+    "current_runner": "benchmarks/LBM-SPHERE-RE1000-SN/run.py",
+    "previous_runner": "https://github.com/cxs503/TensorLBM/blob/f43e483ffd43ad2f7851cf1f1fbdba2dc8f20835/benchmarks/LBM-SPHERE-RE1000-SN/run.py",
+    "historical_source_limit": "The previous main runner documents the pre-R4 path. The archived cluster run does not pin the exact solver commit."
+  },
+  "regenerated_figures": {
+    "command": "python benchmarks/LBM-SPHERE-RE1000-SN/make_figures_r3.py",
+    "matplotlib": "3.10.8",
+    "inputs": [
+      {
+        "old_path": "benchmarks/LBM-SPHERE-RE1000-SN/evidence/r3_D24_3k.json",
+        "new_path": "benchmarks/LBM-SPHERE-RE1000-SN/evidence/r3_D24_3k.json",
+        "original_git_blob": "cd2d11ca977acf4318cf919e65914e3a1adcde12",
+        "original_sha256": "16cc41bfbf8e71bd1d73999b1b9cba2bcce9601a12ed8d3cbf30c243e61ead65",
+        "sha256": "16cc41bfbf8e71bd1d73999b1b9cba2bcce9601a12ed8d3cbf30c243e61ead65",
+        "byte_identical": true
+      },
+      {
+        "old_path": "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_3k.json",
+        "new_path": "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_3k.json",
+        "original_git_blob": "48a626ee441090642f49de3f62243d87399d97dc",
+        "original_sha256": "4d18606871f1a3370cc34b2e2fec04a660682b7e55f422aee2ad0acab3a93a08",
+        "sha256": "4d18606871f1a3370cc34b2e2fec04a660682b7e55f422aee2ad0acab3a93a08",
+        "byte_identical": true
+      },
+      {
+        "old_path": "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D16_12k.json",
+        "new_path": "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D16_12k.json",
+        "original_git_blob": "8b5539de02cdfc434677dd8e0e2714cda3bba6d7",
+        "original_sha256": "1cb3f8f5fce58dbb0ae95e56fb1b9e07e6a23113625e81b5ad85c431da3c9396",
+        "sha256": "1cb3f8f5fce58dbb0ae95e56fb1b9e07e6a23113625e81b5ad85c431da3c9396",
+        "byte_identical": true
+      },
+      {
+        "old_path": "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_5k.json",
+        "new_path": "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_5k.json",
+        "original_git_blob": "49c42480dd595cef6022394badab0c7fe101e62f",
+        "original_sha256": "f53ce907a55d06e51dab8d49ea918babc653e1d7b8f7ff70ff1f99d12987eda4",
+        "sha256": "f53ce907a55d06e51dab8d49ea918babc653e1d7b8f7ff70ff1f99d12987eda4",
+        "byte_identical": true
+      }
+    ],
+    "outputs": [
+      {
+        "path": "benchmarks/LBM-SPHERE-RE1000-SN/figures/cd_vs_step_r3.png",
+        "sha256": "57497268ae9239332d3c8b1552c531137c0da86467b51a75869ded5f6e965845"
+      },
+      {
+        "path": "benchmarks/LBM-SPHERE-RE1000-SN/figures/convergence_r3.png",
+        "sha256": "559cad4cafd7194493fdd662b2cb2f07ed56a4aa2c722fa203b37916229ebf94"
+      }
+    ],
+    "scope": "Historical analysis only. The incomplete pilot plot omits two missing runs and two diverged pilots. The two remaining measurements coincide at D=24, 3000 steps."
+  },
+  "missing_original_paths": [
+    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D24_1k.json",
+    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/pilot_D32_1k.json",
+    "benchmarks/LBM-SPHERE-RE1000-SN/evidence/r4_D24_16k.json",
+    "benchmarks/LBM-SPHERE-RE1000-SN/figures/cd_vs_step_r4.png",
+    "benchmarks/LBM-SPHERE-RE1000-SN/figures/convergence_r4.png"
+  ],
+  "r3_analysis_replay": {
+    "command": "python benchmarks/LBM-SPHERE-RE1000-SN/analyze_r3.py",
+    "artifact_policy": "Ran in an isolated copy of the tracked inputs and retained the original summary bytes.",
+    "raw_samples": 120,
+    "drag_mean": 0.5228799319720691,
+    "drag_relative_error": 0.19300497601466593,
+    "drag_relative_error_gate": 0.08,
+    "verdict": "FAIL",
+    "largest_absolute_roundoff_vs_archived_summary": 2.1e-14
+  },
+  "scientific_acceptance": "not_evaluated"
+}

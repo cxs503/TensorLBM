@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "main_revision": "2d044164b516aa5beff5a01327ffd785dc933048",
+  "main_tree": "1c9b1836455a4b6a9317d640da565dc0c5869d7a",
+  "source_pr": 3339,
+  "registered_case_id": "campaign:LBM-MCMP-POISEUILLE-M2",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "papers",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "main_canonical_source_tree": "b441dff3617ee5d129c5e6aeb1066a80b23b62b1",
+  "entries": [
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-M2/case.json",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-M2/case.json",
+      "original_git_blob": "799b55dbb4f769ca3ff7277e233d56162b35784c",
+      "original_sha256": "6fc6319e8564d0d9370fde0257e092336747f9dfa85ad0a9f144eedf57d0579c",
+      "current_sha256": "6fc6319e8564d0d9370fde0257e092336747f9dfa85ad0a9f144eedf57d0579c",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-M2/run.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-M2/run.py",
+      "original_git_blob": "2550f248bb1cb536b906a7a9ed453489dd29ca68",
+      "original_sha256": "0505ef5790ee0ac746e3593b08d67d9a3ff9d3c1f6f8e4eda1c905b8701be63d",
+      "current_sha256": "26bdd1ae872210899644de3c7f1dd9f77a2652e7abd0951af69ac597ac557065",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-M2/verdict.json",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-M2/verdict.json",
+      "original_git_blob": "6f5efbe1aa828c02fece14e7a70c7087edd56bf9",
+      "original_sha256": "87a900aee8d1ddfbfa46dd1dead7c8384bbdfd008eb901c7aad91c844643d5fd",
+      "current_sha256": "87a900aee8d1ddfbfa46dd1dead7c8384bbdfd008eb901c7aad91c844643d5fd",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/m30849/figures/spurious_current.png",
+      "new_path": "docs/m30849/figures/spurious_current.png",
+      "original_git_blob": "0efc1b3c7da2824b3fdb44af1928126d99ba1b35",
+      "original_sha256": "8e10f1512da1b0015d93186d3c9f7e5d60266cac9a9dcc9fa37c6b985ea1dd91",
+      "current_sha256": "8e10f1512da1b0015d93186d3c9f7e5d60266cac9a9dcc9fa37c6b985ea1dd91",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/m30849/figures/velocity_profile.png",
+      "new_path": "docs/m30849/figures/velocity_profile.png",
+      "original_git_blob": "b38a6b2bb95297882e2e99c66986d1f73ed34673",
+      "original_sha256": "39a210b1ac2824a35d7fc412bd42e9af286be99ef17bd741271e3e5e372a6002",
+      "current_sha256": "39a210b1ac2824a35d7fc412bd42e9af286be99ef17bd741271e3e5e372a6002",
+      "byte_identical": true
+    },
+    {
+      "old_path": "tests/test_mcmp_stratified_poiseuille_r1.py",
+      "new_path": "tests/test_mcmp_stratified_poiseuille_r1.py",
+      "original_git_blob": "dac21ad2239f969083c6feded1d3c1f22627cf43",
+      "original_sha256": "4867774210c531ede1e19063751d9251c8d10320a68fcf043d86a93b7e378896",
+      "current_sha256": "96a7b3e9062cd2045b17ec21aa79c32a5e17d9275413070fe9f8ef77f59ee345",
+      "byte_identical": false
+    }
+  ],
+  "compatibility": {
+    "published_paths": [
+      "benchmarks/LBM-MCMP-POISEUILLE-M2/case.json",
+      "benchmarks/LBM-MCMP-POISEUILLE-M2/run.py",
+      "benchmarks/LBM-MCMP-POISEUILLE-M2/verdict.json",
+      "docs/m30849/figures/spurious_current.png",
+      "docs/m30849/figures/velocity_profile.png"
+    ],
+    "dependencies": [
+      "benchmarks/verified/mcmp_stratified_poiseuille/run_sweep.py",
+      "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py",
+      "src/tensorlbm/multiphase.py",
+      "torch"
+    ],
+    "legacy_command": "PYTHONPATH=src python benchmarks/LBM-MCMP-POISEUILLE-M2/run.py --out runs/mcmp_poiseuille_M2.json",
+    "runner_scope_fix": "Apply no_grad to the command rather than changing the importing process.",
+    "test_scope_fix": "Apply no_grad to the MCMP test solver call rather than disabling autograd during test collection.",
+    "reproduced_before_fix": "Combined collection caused four R2 and LES autograd failures."
+  },
+  "historical_record": {
+    "status": "FAIL",
+    "failed_gate": "spurious_current",
+    "measured_ratio": 0.1593258469827009,
+    "scientific_ratio_limit_strict": 0.005,
+    "existing_software_regression_ratio_limit": 0.5,
+    "configured_u_eq_in_original_case": "viscous",
+    "u_eq_in_runner_and_archived_verdict": "self",
+    "missing_original_raw_run": "runs/mcmp_poiseuille_M2.json"
+  },
+  "current_scientific_acceptance": "not_evaluated"
+}

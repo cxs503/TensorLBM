@@ -58,6 +58,7 @@ GEN_REL = "benchmarks/anchors/lbm_suboff_tau_anchor.py"
 GEN_BRANCH_BLOB_SHA256 = "2f214291b95f9cbcdd6290bfb778a4c94d2386a29449d7adacd5d0647698808c"
 GEN_MIGRATED_SHA256 = "2fc140ca4263a5178964e8efc2b1b202ebfc1c89e5e16f4b7c5131c16c0a908d"
 README_REL = "benchmarks/anchors/README.md"
+README_SNAPSHOT_REL = "benchmarks/anchors/evidence/suboff_w28/source_anchors_readme.md"
 README_BRANCH_BLOB_SHA256 = "eea7ba387deedf06debe43d67535117645c2f6c84e9acf74ee8fe4c6d729e167"
 W27_RECONCILE_REL = "papers/artifacts/w27/lbm-suboff-tau/dtrc_suboff_anchor_reconcile.json"
 W27_RECONCILE_SHA256 = "722651ef9a8b16425394b4fe7f9089f8b49bdf54de87f2f30ac65c8cd64b7525"
@@ -164,8 +165,9 @@ def load_json(rel: str):
 
 
 def sidecar_record(rel: str, pinned: str) -> dict:
-    """Preserve a historical pin only when the path migration ledger matches."""
-    got = sha256_file(rel) if (REPO / rel).exists() else None
+    """Check historical sidecar bytes without treating the live README as a snapshot."""
+    source_rel = README_SNAPSHOT_REL if rel == README_REL else rel
+    got = sha256_file(source_rel) if (REPO / source_rel).exists() else None
     if rel == GEN_REL and got == GEN_MIGRATED_SHA256:
         ledger = load_json("docs/architecture/migrations/papers-root-retirement-2026-11-22.json")
         update = next(item for item in ledger["consumer_updates"] if item["path"] == rel)
@@ -293,6 +295,9 @@ def land():
 
     sidecars = []
     for rel, pinned in ((GEN_REL, GEN_BRANCH_BLOB_SHA256), (README_REL, README_BRANCH_BLOB_SHA256)):
+        if rel == README_REL:
+            sidecars.append(sidecar_record(rel, pinned))
+            continue
         b = git_blob(rel)
         if b is None and (REPO / rel).exists():
             b = (REPO / rel).read_bytes()
@@ -971,7 +976,8 @@ def assemble(landing, parsed_anchor, inserted_text, write=True):
                 "python -m pytest tests/test_w28_lbm_suboff_tau_anchor_landing.py -q",
             ],
             "inputs": {rel: (sidecar_record(rel, GEN_BRANCH_BLOB_SHA256)["sha256"]
-                             if rel == GEN_REL else sha256_file(rel)) for rel in sorted(
+                             if rel == GEN_REL else (sha256_file(README_SNAPSHOT_REL)
+                             if rel == README_REL else sha256_file(rel))) for rel in sorted(
                 list(anchor_doc["provenance"]["inputs"].keys())
                 + [ANCHOR_REL, GEN_REL, README_REL]
                 + ["%s/%s%d/result_L%d.json" % (LADDER_DIR, s["dir_prefix"], L, L)

@@ -1,0 +1,28 @@
+{
+  "scope": "Historical AMR flux conservation and Taylor\u2013Green, cavity and cylinder checks. The archived report records failed cavity and cylinder gates. Original run JSON and figures are absent.",
+  "criteria": {
+    "historical_cavity_profile": "fail",
+    "historical_cylinder_drag_strouhal": "fail",
+    "historical_reflux_conservation": "pass",
+    "historical_taylor_green_energy": "pass",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/p40_n02_amr_flux/assemble_p40n02_report.py",
+    "development/verification/p40_n02_amr_flux/p40n02_report_md.py",
+    "development/verification/p40_n02_amr_flux/run_p40n02_amr_case.py",
+    "src/tensorlbm/amr_flux_verification.py",
+    "tests/test_amr_composite2d.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/P40_N02_amr_flux_conservation_report.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/P40_N02_amr_flux_conservation_report.md"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/p40-n02-amr-flux-tools-2026-12-08.json"
+  ]
+}

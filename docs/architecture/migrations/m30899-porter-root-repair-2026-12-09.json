@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "main_revision": "487f2dad8a3f6cba7365310b77c6ce610179f371",
+  "main_tree": "36eac7adb6ee7935519b42c4af162405002d4659",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "main_tracked_script_paths": 344,
+  "candidate_tracked_script_paths": 332,
+  "canonical_source_tree": "896ffe6432de8b47218ca2728df2b195b8c5a508",
+  "original_delivery": "https://github.com/cxs503/TensorLBM/pull/3348",
+  "hosted_root_regression": "https://github.com/cxs503/TensorLBM/actions/runs/48265000244/job/148168044835",
+  "entries": [
+    {
+      "old_path": "scratch_coex2.py",
+      "new_path": "development/verification/m30899-porter-layered-stokes/scratch_coex2.py",
+      "original_git_blob": "e0d1d7049cbac4c7c1f86dcb182029bb6133cf27",
+      "current_git_blob": "e0d1d7049cbac4c7c1f86dcb182029bb6133cf27",
+      "original_sha256": "0a0a9453b88386b84da129aba46aff1bb83777340323fcfdbc96723179ad1b1e",
+      "current_sha256": "0a0a9453b88386b84da129aba46aff1bb83777340323fcfdbc96723179ad1b1e",
+      "original_size_bytes": 1491,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/487f2dad8a3f6cba7365310b77c6ce610179f371/scratch_coex2.py"
+    },
+    {
+      "old_path": "scratch_coexistence.py",
+      "new_path": "development/verification/m30899-porter-layered-stokes/scratch_coexistence.py",
+      "original_git_blob": "1f84a07cdffbcbea9fcd6b0909f98d9feb9f6ac7",
+      "current_git_blob": "1f84a07cdffbcbea9fcd6b0909f98d9feb9f6ac7",
+      "original_sha256": "a445a19ccda9800a332fbe8ba32a722a025cc2cd7fcb71499c1368c4eb7e934e",
+      "current_sha256": "a445a19ccda9800a332fbe8ba32a722a025cc2cd7fcb71499c1368c4eb7e934e",
+      "original_size_bytes": 3292,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/487f2dad8a3f6cba7365310b77c6ce610179f371/scratch_coexistence.py"
+    },
+    {
+      "old_path": "scratch_exp_sc_porter.py",
+      "new_path": "development/verification/m30899-porter-layered-stokes/scratch_exp_sc_porter.py",
+      "original_git_blob": "e072ef68b686e0c435347436a8536fe64063f5be",
+      "current_git_blob": "e072ef68b686e0c435347436a8536fe64063f5be",
+      "original_sha256": "1c9c7046b7b210f035593b83b62f2109acaa81a83a3275bc7c957831b9b3a912",
+      "current_sha256": "1c9c7046b7b210f035593b83b62f2109acaa81a83a3275bc7c957831b9b3a912",
+      "original_size_bytes": 5017,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/487f2dad8a3f6cba7365310b77c6ce610179f371/scratch_exp_sc_porter.py"
+    },
+    {
+      "old_path": "scratch_full_guo.py",
+      "new_path": "development/verification/m30899-porter-layered-stokes/scratch_full_guo.py",
+      "original_git_blob": "2445e8d1c89d1bb56d72db7de9d5a6bc8646e3f7",
+      "current_git_blob": "2445e8d1c89d1bb56d72db7de9d5a6bc8646e3f7",
+      "original_sha256": "a292ff1331bd2bf9c6ad77e884f34f84fc252cef6a98b1a10dfefd442ca57667",
+      "current_sha256": "a292ff1331bd2bf9c6ad77e884f34f84fc252cef6a98b1a10dfefd442ca57667",
+      "original_size_bytes": 1194,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/487f2dad8a3f6cba7365310b77c6ce610179f371/scratch_full_guo.py"
+    },
+    {
+      "old_path": "scratch_iso4.py",
+      "new_path": "development/verification/m30899-porter-layered-stokes/scratch_iso4.py",
+      "original_git_blob": "b8f70b91f21b1d833462a076039ae1874404cc1a",
+      "current_git_blob": "b8f70b91f21b1d833462a076039ae1874404cc1a",
+      "original_sha256": "daa47721664edba713001f0d7d8cdf02828dfb70ec4dcd289be1bc23057af903",
+      "current_sha256": "daa47721664edba713001f0d7d8cdf02828dfb70ec4dcd289be1bc23057af903",
+      "original_size_bytes": 4553,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/487f2dad8a3f6cba7365310b77c6ce610179f371/scratch_iso4.py"
+    },
+    {
+      "old_path": "scratch_iw.py",
+      "new_path": "development/verification/m30899-porter-layered-stokes/scratch_iw.py",
+      "original_git_blob": "7954842c05af093f826db1d213a0a1ce662dda29",
+      "current_git_blob": "7954842c05af093f826db1d213a0a1ce662dda29",
+      "original_sha256": "bbe87219591b430d1862a81d4ab592665dad2b78365fdde7d3be31de64634e16",
+      "current_sha256": "bbe87219591b430d1862a81d4ab592665dad2b78365fdde7d3be31de64634e16",
+      "original_size_bytes": 1446,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/487f2dad8a3f6cba7365310b77c6ce610179f371/scratch_iw.py"
+    },
+    {
+      "old_path": "scratch_m10.py",
+      "new_path": "development/verification/m30899-porter-layered-stokes/scratch_m10.py",
+      "original_git_blob": "3c8f432a059dafa0cd8a402086e42b937870cbd0",
+      "current_git_blob": "3c8f432a059dafa0cd8a402086e42b937870cbd0",
+      "original_sha256": "be7ce9f8d6f091333d661a7361864f557a412526a1ac01ac74d543a8a0239525",
+      "current_sha256": "be7ce9f8d6f091333d661a7361864f557a412526a1ac01ac74d543a8a0239525",
+      "original_size_bytes": 4512,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/487f2dad8a3f6cba7365310b77c6ce610179f371/scratch_m10.py"
+    },
+    {
+      "old_path": "scratch_psi.py",
+      "new_path": "development/verification/m30899-porter-layered-stokes/scratch_psi.py",
+      "original_git_blob": "3d4b379180abd76650ac002026b23f34d278f338",
+      "current_git_blob": "3d4b379180abd76650ac002026b23f34d278f338",
+      "original_sha256": "c5efa13ec161a1d1833044aefb565bffdc81b7f2328bace0d722b42ae556cd2b",
+      "current_sha256": "c5efa13ec161a1d1833044aefb565bffdc81b7f2328bace0d722b42ae556cd2b",
+      "original_size_bytes": 2477,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/487f2dad8a3f6cba7365310b77c6ce610179f371/scratch_psi.py"
+    },
+    {
+      "old_path": "scratch_sweep.py",
+      "new_path": "development/verification/m30899-porter-layered-stokes/scratch_sweep.py",
+      "original_git_blob": "7ba09576f38b39797175e252c13d8ae5da41e309",
+      "current_git_blob": "7ba09576f38b39797175e252c13d8ae5da41e309",
+      "original_sha256": "34adcefa328b6d3e15388ab3b771ac0e6d40c2b4a2f80f6cd2f586e43f4ace23",
+      "current_sha256": "34adcefa328b6d3e15388ab3b771ac0e6d40c2b4a2f80f6cd2f586e43f4ace23",
+      "original_size_bytes": 4539,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/487f2dad8a3f6cba7365310b77c6ce610179f371/scratch_sweep.py"
+    },
+    {
+      "old_path": "scratch_sweep_guo.py",
+      "new_path": "development/verification/m30899-porter-layered-stokes/scratch_sweep_guo.py",
+      "original_git_blob": "8ff0430353a8fb5004a3a242991814d0d842bd64",
+      "current_git_blob": "8ff0430353a8fb5004a3a242991814d0d842bd64",
+      "original_sha256": "489ef59cb1160c132c2a7152b567ee82d5134e414c73892bdde5fa8a483b865b",
+      "current_sha256": "489ef59cb1160c132c2a7152b567ee82d5134e414c73892bdde5fa8a483b865b",
+      "original_size_bytes": 1343,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/487f2dad8a3f6cba7365310b77c6ce610179f371/scratch_sweep_guo.py"
+    },
+    {
+      "old_path": "scratch_variant.py",
+      "new_path": "development/verification/m30899-porter-layered-stokes/scratch_variant.py",
+      "original_git_blob": "4bd5af669f12eedc4dd29b0b4c9bfd92e18722ad",
+      "current_git_blob": "4bd5af669f12eedc4dd29b0b4c9bfd92e18722ad",
+      "original_sha256": "ebcbcdd2a760766b6e908bd7d9f310c9c550bb9c69b2e3b2ad8c49f569e7e673",
+      "current_sha256": "ebcbcdd2a760766b6e908bd7d9f310c9c550bb9c69b2e3b2ad8c49f569e7e673",
+      "original_size_bytes": 4522,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/487f2dad8a3f6cba7365310b77c6ce610179f371/scratch_variant.py"
+    }
+  ],
+  "lint_repairs": [
+    {
+      "old_path": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/assemble_r2.py",
+      "new_path": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/assemble_r2.py",
+      "original_git_blob": "035b113fb41c6c306096ec4a9f0c56359599518a",
+      "current_git_blob": "4d89a0c05b7775859916701a0b955166aa066003",
+      "original_sha256": "72b2108d6aec1b81370a7020bd8e5b21cbb16a230136642174186bc43718fa7c",
+      "current_sha256": "d8d4582c1fc378d83ce838b885f9ac79d302467d5186bc19c2ab9bb2915c6431",
+      "original_size_bytes": 4818,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/487f2dad8a3f6cba7365310b77c6ce610179f371/benchmarks/LBM-PORTER-B2-LAYERED-STOKES/assemble_r2.py",
+      "check": "format only; equal Python AST"
+    },
+    {
+      "old_path": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/make_figures.py",
+      "new_path": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/make_figures.py",
+      "original_git_blob": "2618e7f258433a3338e3726cb9a78a8dfe58b929",
+      "current_git_blob": "a3e9628b775b73320256cc34e06b5b9c781e53b6",
+      "original_sha256": "4d09d9193843948030fd029656bef3333e25f3b24b6b3f18936309fbaf0cb7a1",
+      "current_sha256": "e86d1fc27f6a21d803741e7ac13b5b1b30a0e3c6b5b357fa45e5c87d18a3b592",
+      "original_size_bytes": 2765,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/487f2dad8a3f6cba7365310b77c6ce610179f371/benchmarks/LBM-PORTER-B2-LAYERED-STOKES/make_figures.py",
+      "check": "format, order imports, and remove two unused bindings from the same still-imported module; remaining AST equals original"
+    },
+    {
+      "old_path": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/run.py",
+      "new_path": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/run.py",
+      "original_git_blob": "708b3811f9d25a0a2ac5cbc5b402ad7ff5b039c2",
+      "current_git_blob": "9054421c4990e05e9b436d2de4c7ea2417b01d70",
+      "original_sha256": "001d90718cbc7c3719e2c1a1591ac640d56457cddb1a55b7619632fdcde2dbda",
+      "current_sha256": "ca6405a1b2dc4381f28bc8f6637cce5ad639a4001a0343c4d8733f926f3ec5ba",
+      "original_size_bytes": 8238,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/487f2dad8a3f6cba7365310b77c6ce610179f371/benchmarks/LBM-PORTER-B2-LAYERED-STOKES/run.py",
+      "check": "format only; equal Python AST"
+    },
+    {
+      "old_path": "tests/test_porter_b2_layered_stokes.py",
+      "new_path": "tests/test_porter_b2_layered_stokes.py",
+      "original_git_blob": "b0e8653fc0977daa4ac06eb72291a975351ddbc6",
+      "current_git_blob": "b75b7054f15bf9fd54148feaaae7ef0064099c64",
+      "original_sha256": "db9be57b622474d28df3091827f244e17ce62509261ffe9c0850d695c20aa74d",
+      "current_sha256": "6f5c79bc01ecbf50e436aa3b6b17b60b585a8d9f9ebb28421079cc05c50d9105",
+      "original_size_bytes": 4618,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/487f2dad8a3f6cba7365310b77c6ce610179f371/tests/test_porter_b2_layered_stokes.py",
+      "check": "format only; equal Python AST"
+    }
+  ],
+  "byte_identical_benchmark_records": [
+    {
+      "old_path": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/case.json",
+      "new_path": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/case.json",
+      "original_git_blob": "6694d09f3ce520281cc5cc199a7f8f6ff7cbe904",
+      "current_git_blob": "6694d09f3ce520281cc5cc199a7f8f6ff7cbe904",
+      "original_sha256": "c5ec5ec919869c803ced2f9667b735b0c1717761750255fb0f37ad758eca22bb",
+      "current_sha256": "c5ec5ec919869c803ced2f9667b735b0c1717761750255fb0f37ad758eca22bb",
+      "original_size_bytes": 4549,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/487f2dad8a3f6cba7365310b77c6ce610179f371/benchmarks/LBM-PORTER-B2-LAYERED-STOKES/case.json"
+    },
+    {
+      "old_path": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/verdict.json",
+      "new_path": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/verdict.json",
+      "original_git_blob": "889825afb9995fdc1764c1f1cd8936457d7e8c97",
+      "current_git_blob": "889825afb9995fdc1764c1f1cd8936457d7e8c97",
+      "original_sha256": "fc86b25197e34da7b30681a410edcc248e506fe617acb18154fd8b64d51634b4",
+      "current_sha256": "fc86b25197e34da7b30681a410edcc248e506fe617acb18154fd8b64d51634b4",
+      "original_size_bytes": 4717,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/487f2dad8a3f6cba7365310b77c6ce610179f371/benchmarks/LBM-PORTER-B2-LAYERED-STOKES/verdict.json"
+    }
+  ],
+  "compatibility": {
+    "historical_entry_index": "development/verification/m30899-porter-layered-stokes/README.md",
+    "maintained_benchmark_index": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/README.md",
+    "precondition": "Historical probes use either src relative to the checkout or the original mission worktree. Their required modules are in canonical tensorlbm and NumPy or PyTorch. These probes remain historical; the runner documented in case.json is the benchmark entry point.",
+    "checked": "All eleven files compile, retain identical Git blobs and SHA-256, and have no reference from another tracked file in the current main snapshot. All moved files map one-to-one."
+  },
+  "unavailable_original_output": "runs/porter_b2_layered_stokes.json",
+  "scientific_acceptance": "not_evaluated"
+}

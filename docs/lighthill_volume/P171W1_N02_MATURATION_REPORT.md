@@ -2,7 +2,7 @@
 
 **节点**: p171w1-n02　**任务号**: 12484　**仓库**: TensorLBM　**分支**: `agent/m12484`　**验证提交**: `5f3e30f546c4b7ad70bf3ad6f997d74a8d4d9e10`
 
-**模块**: `src/tensorlbm/lighthill_volume.py`　**驱动**: `scripts/validate_lighthill_volume_p171w1_n02.py`　**测试**: `tests/test_lighthill_volume_p171w1_n02.py`（5 用例）+ 继承的 37 用例
+**模块**: `src/tensorlbm/lighthill_volume.py`　**驱动**: `development/verification/lighthill_volume_maturation/validate_lighthill_volume_p171w1_n02.py`　**测试**: `tests/test_lighthill_volume_p171w1_n02.py`（5 用例）+ 继承的 37 用例
 
 **证据 JSON**: `artifacts/p171w1_n02/lighthill_volume_criteria.json`　**环境**: Python 3.11.6, NumPy 2.4.6, Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38
 
@@ -76,7 +76,7 @@ $$\frac{\partial G}{\partial n_y}=\nabla_{\mathbf{y}}G\cdot\mathbf{n}=-G'(r)\,(\
 
 ### 2.3 工具链与可复现性
 
-Python + NumPy/SciPy(Hankel) + matplotlib。全部数字由 `scripts/validate_lighthill_volume_p171w1_n02.py` 一次跑出并写 JSON；本报告由 `scripts/gen_lighthill_volume_p171w1_n02_report.py` 从 JSON 注入，零手抄。整脚本耗时 71.16 s（单核）。
+Python + NumPy/SciPy(Hankel) + matplotlib。全部数字由 `development/verification/lighthill_volume_maturation/validate_lighthill_volume_p171w1_n02.py` 一次跑出并写 JSON；本报告由 `development/verification/lighthill_volume_maturation/gen_lighthill_volume_p171w1_n02_report.py` 从 JSON 注入，零手抄。整脚本耗时 71.16 s（单核）。
 
 ## 3. 计算结果
 
@@ -245,7 +245,7 @@ Python + NumPy/SciPy(Hankel) + matplotlib。全部数字由 `scripts/validate_li
 
 ## 7. 审计链
 
-- 验证脚本: `scripts/validate_lighthill_volume_p171w1_n02.py`（本次运行 71.16 s）
+- 验证脚本: `development/verification/lighthill_volume_maturation/validate_lighthill_volume_p171w1_n02.py`（本次运行 71.16 s）
 - 证据 JSON: `artifacts/p171w1_n02/lighthill_volume_criteria.json`（所有数字程序化写入）
 - 测试: `tests/test_lighthill_volume_p171w1_n02.py`（5 用例：符号回归、全局符号相位、分量翻转、单极子、C1 锚）
 - 继承测试: `tests/test_lighthill_volume_maturation.py` + `tests/test_lighthill_volume.py`（37 用例全绿）

@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "main_revision": "0c390c8aeca23f016ab9f93213c746d8e72f24f8",
+  "main_tree": "f9112af2bea9743c9b9c3f9a4e328b8a8b1b7041",
+  "candidate_base_revision": "8031d44a057e8f3f39ce1cec01a0572abc945f73",
+  "canonical_source_tree": "896ffe6432de8b47218ca2728df2b195b8c5a508",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "main_tracked_script_paths": 344,
+  "tracked_script_paths_before": 337,
+  "tracked_script_paths_after": 334,
+  "entries": [
+    {
+      "old_path": "scripts/l2_closed_loop_certify.py",
+      "new_path": "development/verification/suboff-l2-closed-loop/l2_closed_loop_certify.py",
+      "original_git_blob": "19f599a0878f00ff801150584d69eafb450212b3",
+      "original_sha256": "1d78f6718b7c4c1d0b35b1ea27c3f953ab0db689670a82c2af6322e8ea6992cd",
+      "original_size_bytes": 64408,
+      "current_sha256": "c5520d4351369092fe51224f90d8340122ec92a342b307997549345679007f9e",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0c390c8aeca23f016ab9f93213c746d8e72f24f8/scripts/l2_closed_loop_certify.py",
+      "normalized_help_sha256": "c60e783c5b5aeb472014767ac71f0c40715e9d2a43e8ab6d13d167c9b03b63fa",
+      "missing_receipt_behavior": "The original and relocated --verify exit 1 with the same FileNotFoundError and produce no output files."
+    },
+    {
+      "old_path": "scripts/l2_closed_loop_demo.py",
+      "new_path": "development/verification/suboff-l2-closed-loop/l2_closed_loop_demo.py",
+      "original_git_blob": "720ba73cc4fa7aad25995324d5a9c1a490bd6a4e",
+      "original_sha256": "732a72938ad82d120e3635fca7c45548e3fd1dd29ac4b4b52c2115c7662b4838",
+      "original_size_bytes": 36543,
+      "current_sha256": "38e633ff8169b6eec925cffd2fe29f1237c22ad0668dbf648548e697b7fd6f1c",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0c390c8aeca23f016ab9f93213c746d8e72f24f8/scripts/l2_closed_loop_demo.py",
+      "normalized_help_sha256": "eb8b9afc4eb7e3f282762659c1362e8cfac8c946caaab0f2acc864432e4f71ab"
+    },
+    {
+      "old_path": "scripts/l2_closed_loop_multire.py",
+      "new_path": "development/verification/suboff-l2-closed-loop/l2_closed_loop_multire.py",
+      "original_git_blob": "97e6b8212b06f2c678e8b4f8fe305196c4808d9a",
+      "original_sha256": "2eea5431fe92da89ac0ead4029ade3fa8fc20204fd0fe14acff4cda35b60b151",
+      "original_size_bytes": 67051,
+      "current_sha256": "2a0f1173a1200f829e68309bbdfdf3b4d4a140fa17eae491e20a2740182d1676",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0c390c8aeca23f016ab9f93213c746d8e72f24f8/scripts/l2_closed_loop_multire.py",
+      "normalized_help_sha256": "fa3439b93614b20f5c674ecf30500ec2daced1c4324d86475135611d3b78436f",
+      "missing_receipt_behavior": "The original and relocated --verify exit 1 with the same FileNotFoundError and produce no output files."
+    }
+  ],
+  "stable_reports": [
+    {
+      "old_path": "docs/l2_closed_loop_20260908.md",
+      "new_path": "docs/l2_closed_loop_20260908.md",
+      "original_git_blob": "0cbb5db6647b0bf7007e2c553f0f4dc0488b343d",
+      "original_sha256": "e602549abdb70931fcdce264d9601ce992677aa0883cff7c74501a9236994633",
+      "original_size_bytes": 7321,
+      "current_sha256": "ddb8d6cfeff72abe636c58411b830c0ad8a20df814c8af03804fbdd1639bcde1",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0c390c8aeca23f016ab9f93213c746d8e72f24f8/docs/l2_closed_loop_20260908.md"
+    },
+    {
+      "old_path": "docs/l2_loop_certify_20260908.md",
+      "new_path": "docs/l2_loop_certify_20260908.md",
+      "original_git_blob": "0112c3b4f1752af46a0594a690d9adf22804a377",
+      "original_sha256": "08a5ed159459d335d6304819b8e697c06af62b07d36478b020986e9d1076ab7f",
+      "original_size_bytes": 8704,
+      "current_sha256": "93a412460afabbdc14eb4d2e15cb3fdf52357a7c3404335310d3cc627c5da710",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0c390c8aeca23f016ab9f93213c746d8e72f24f8/docs/l2_loop_certify_20260908.md"
+    },
+    {
+      "old_path": "docs/l2_closed_loop_multire_20260908.md",
+      "new_path": "docs/l2_closed_loop_multire_20260908.md",
+      "original_git_blob": "f763a1886b067f1c000fe50c7254e08a981b3f34",
+      "original_sha256": "f0f3a373a4abe7d305b5551fc10c640e07b4841c7015f1d6fb9034a054e7e60f",
+      "original_size_bytes": 8994,
+      "current_sha256": "fef5f91db867280831be078d67a38a63c96122c31b1d22b5aa69b2557d911204",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/0c390c8aeca23f016ab9f93213c746d8e72f24f8/docs/l2_closed_loop_multire_20260908.md"
+    }
+  ],
+  "original_deliveries": [
+    "https://github.com/cxs503/TensorLBM/pull/286",
+    "https://github.com/cxs503/TensorLBM/pull/289",
+    "https://github.com/cxs503/TensorLBM/pull/290"
+  ],
+  "compatibility": {
+    "entry_index": "development/verification/suboff-l2-closed-loop/README.md",
+    "retained_dependency": "scripts/l2_serving_walkthrough.py",
+    "runtime_dependencies": [
+      "Python",
+      "NumPy",
+      "PyTorch",
+      "h5py for claim certification",
+      "canonical src/tensorlbm",
+      "original corpus and checkpoint bundles for full execution"
+    ],
+    "verified": [
+      "All three old and relocated drivers load from outside the checkout with matching CLI help. They resolve the canonical FieldProvider and the retained serving helper. The two dependent drivers import the single-Re helper at its relocated path.",
+      "Reversing only path edits recovers the exact original script and published report bytes. Text emitted by the historical report renderers stays byte-compatible.",
+      "The two offline verify entry points report the same absent original JSON and write no files."
+    ],
+    "historical_report_text": "Generated report strings keep the original source paths for byte-identical report replay. Current commands are indexed in the published reports and the archive README.",
+    "verification_environment": "Python 3.12, h5py 3.16.0, torch 2.15.0+cpu, NumPy 2.5.5"
+  },
+  "unavailable_original_inputs_and_outputs": [
+    "/srv/tensor/shared/runs/b4_fam_20260824/cache_fam.npz",
+    "/srv/tensor/shared/runs/ckpt_bundle_pm20260831/",
+    "/srv/tensor/shared/datasets/scan_suboff_l2loop_truth_20260908/",
+    "/srv/tensor/shared/runs/l2_closed_loop_20260908/closed_loop.json",
+    "/srv/tensor/shared/runs/l2_loop_certify_20260908/certify.json",
+    "/srv/tensor/shared/runs/l2_loop_multire_20260908/multire.json"
+  ],
+  "scientific_acceptance": "not_evaluated"
+}

@@ -3,7 +3,7 @@
 Fast (< 60 s) guards for the three things the report leans on:
 
 1. the OSS oracle port is *upstream-equivalent* (compared against the
-   unmodified ``lbm`` package driven through the numba stand-in);
+   unmodified ``lbm`` package with real Numba);
 2. the port's liquid ledger is conservative on a static column;
 3. the TensorLBM D2Q9 Körner arm runs the shared case, keeps its ledger and
    produces a monotone front, and the pre-declared 15 % gate is wired into
@@ -13,6 +13,7 @@ Fast (< 60 s) guards for the three things the report leans on:
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -37,23 +38,61 @@ def test_port_matches_upstream_snapshot():
     """Port == unmodified upstream (float32 round-off) on a static column."""
     import oss_original as O
 
-    if not (Path(O.OSS_ROOT) / "lbm" / "util.py").exists():
-        pytest.skip(f"OSS snapshot absent ({O.OSS_ROOT}) — port/upstream "
-                    "equivalence not checkable on this host")
+    configured_root = os.environ.get("XVAL_D2Q9_OSS_ROOT")
+    root = Path(configured_root) if configured_root else O.OSS_ROOT
+    try:
+        (root / "lbm" / "util.py").stat()
+    except (FileNotFoundError, PermissionError) as exc:
+        if configured_root:
+            pytest.fail(f"Configured OSS snapshot is unavailable: {exc}")
+        pytest.skip(f"OSS snapshot unavailable ({root}). Set XVAL_D2Q9_OSS_ROOT.")
+
+    from numba.core.registry import CPUDispatcher
+
+    # The historical loader temporarily prioritizes a foreign lbm namespace.
+    # Restore its import state so subsequent tests see their original packages.
+    search_path = sys.path.copy()
+    saved_lbm = {
+        name: sys.modules[name]
+        for name in tuple(sys.modules)
+        if name == "lbm" or name.startswith("lbm.")
+    }
+    try:
+        oss = O.import_oss(root)
+        assert isinstance(oss["streamcollide"].set_equi, CPUDispatcher)
+        _compare_static_column(oss, O)
+    finally:
+        sys.path[:] = search_path
+        for name in tuple(sys.modules):
+            if name == "lbm" or name.startswith("lbm."):
+                del sys.modules[name]
+        sys.modules.update(saved_lbm)
+
+
+def _compare_static_column(oss, oracle):
     import oss_oracle_port as P
 
-    # keep repo ``src/lbm`` from shadowing the OSS ``lbm`` package
-    src_path = str(HERE.parent / "src")
-    while src_path in sys.path:
-        sys.path.remove(src_path)
-    oss = O.import_oss()
     CT = oss["util"].CT
-    fin, fout, equi, fdist, inlet, u, rho, mass, ct = O.make_state(40, 24, 8, 16, oss)
+    fin, fout, equi, fdist, inlet, u, rho, mass, ct = oracle.make_state(40, 24, 8, 16, oss)
     st = P.make_oss_block(nx=40, ny=24, a=8, h0=16)
     for _ in range(5):
-        vel, _ = oss["evolve"](1, fin, fout, equi, fdist, inlet, u, rho, mass, ct,
-                               np.array([1.0]), oss["util"].v, oss["util"].v_inv,
-                               oss["util"].t, np.array([0.0, 0.0]))
+        vel, _ = oss["evolve"](
+            1,
+            fin,
+            fout,
+            equi,
+            fdist,
+            inlet,
+            u,
+            rho,
+            mass,
+            ct,
+            np.array([1.0]),
+            oss["util"].v,
+            oss["util"].v_inv,
+            oss["util"].t,
+            np.array([0.0, 0.0]),
+        )
         u = vel[-1]
         P.step(st, omega=1.0, gravity=(0.0, 0.0), rho_prev_alias=True)
     assert np.isfinite(rho).all()

@@ -20,7 +20,7 @@ giving ``p = 2``, ``f_Richardson = 1`` and
 
 == ``0.061005 %`` at ``Fs = 1.25`` and ``0.048804 %`` at ``Fs = 1.0``.
 
-Files audited: ``scripts/gci_convention_audit.py`` (producer of
+Files audited: ``development/audit/gci_convention/gci_convention_audit.py`` (producer of
 ``artifacts/gci_convention/audit.json``).
 """
 

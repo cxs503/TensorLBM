@@ -1,0 +1,102 @@
+{
+  "batch": "m5759 CHT Markdown renderer handoff",
+  "observed_main_commit": "9d5b5affdf183e251c31e6110cffb17f30e56dd9",
+  "observed_main_tree": "5d177d5f2a7b4c453df81cb7d7fe76d9bc1c867b",
+  "candidate_base_commit": "2d4d3bc3273629b1f16755d150d0618dd3368675",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_roots": [],
+  "entries": [
+    {
+      "old_path": "scripts/cht_report_md.py",
+      "new_path": "development/audit/m5759/cht_report_md.py",
+      "original_size_bytes": 16688,
+      "original_git_blob": "65a0d6ba57af9b5ab309361444bc6dd9e95e7a1c",
+      "original_sha256": "f5b813f34aad7912c0596ac5ec5cf9dcd18276b794e76ac34af77361573fa5f6",
+      "git_mode": "100644",
+      "candidate_sha256": "f5b813f34aad7912c0596ac5ec5cf9dcd18276b794e76ac34af77361573fa5f6",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/9d5b5affdf183e251c31e6110cffb17f30e56dd9/scripts/cht_report_md.py"
+    },
+    {
+      "old_path": "docs/CHT_VERIFICATION_LADDER.md",
+      "new_path": "docs/CHT_VERIFICATION_LADDER.md",
+      "original_size_bytes": 16941,
+      "original_git_blob": "a012b68e1112715698f93580e39584f889958e24",
+      "original_sha256": "03a989acbb482e9d3e8de5568684bdace6e307e936d19efbcbf54e411d6ca552",
+      "git_mode": "100644",
+      "candidate_sha256": "03a989acbb482e9d3e8de5568684bdace6e307e936d19efbcbf54e411d6ca552",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/9d5b5affdf183e251c31e6110cffb17f30e56dd9/docs/CHT_VERIFICATION_LADDER.md"
+    },
+    {
+      "old_path": "development/audit/m5759/cht_publish_report.py",
+      "new_path": "development/audit/m5759/cht_publish_report.py",
+      "original_size_bytes": 15256,
+      "original_git_blob": "564437b442a766dcdf8394576f15d8b7b468643d",
+      "original_sha256": "e73b0e2bd3a1093ac041ece9b0e093b09fa69290a4622bac3b273ad7e3eff4e2",
+      "git_mode": "100644",
+      "candidate_sha256": "e73b0e2bd3a1093ac041ece9b0e093b09fa69290a4622bac3b273ad7e3eff4e2",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/9d5b5affdf183e251c31e6110cffb17f30e56dd9/development/audit/m5759/cht_publish_report.py"
+    }
+  ],
+  "compatibility": {
+    "legacy_command": "python scripts/cht_report_md.py",
+    "archive_command": "python development/audit/m5759/cht_report_md.py",
+    "published_report": "docs/CHT_VERIFICATION_LADDER.md",
+    "working_directory": "Checkout root for the relative default paths. Also verified with absolute script paths from an isolated directory.",
+    "default_artifact_directory": "artifacts/cht",
+    "default_output": "docs/CHT_VERIFICATION_LADDER.md",
+    "runtime": "Python standard library",
+    "local_checks": [
+      "Original Git blob, archive and published report checked by SHA-256. The publisher's bytes also match main.",
+      "Original, compatibility entry and archived entry return identical stdout, empty stderr and exit zero for --help.",
+      "Default and explicit paths fail on the same missing input with exit one and no report output in an isolated directory.",
+      "All three newly added Markdown links resolve in the checkout."
+    ]
+  },
+  "original_inputs_missing": [
+    "artifacts/cht/result.json",
+    "artifacts/cht/gates_verified.json"
+  ],
+  "original_input_revisions_checked": [
+    {
+      "revision": "9d5b5affdf183e251c31e6110cffb17f30e56dd9",
+      "result": "Neither input is present in the Git tree."
+    },
+    {
+      "revision": "979836c76ade55ffcabd9544e2f315376a591940",
+      "result": "Both GitHub Contents requests returned 404 on the pinned agent/m5759 branch head."
+    }
+  ],
+  "retained_scope": {
+    "scripts/": "The published m5759 CLI forwards to the archive. The separate generate_cht_figures.py renderer still depends on an absolute mission output path and requires compatibility verification."
+  },
+  "scientific_acceptance": "not_evaluated",
+  "candidate_remote_head_commit": "246d6aafc8a071a824d7674ee102d0c304b726f3",
+  "candidate_base_tree": "89680233ddc636ec66f83558a21fb1f91ff4d425"
+}

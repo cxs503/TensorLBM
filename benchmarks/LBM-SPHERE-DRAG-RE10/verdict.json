@@ -1,0 +1,27 @@
+{
+  "mission_id": 31021,
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "Cd_Re10": 4.151066
+  },
+  "got": {
+    "Cd_Re10": 4.152308023503348
+  },
+  "rel_error": {
+    "Cd_Re10": 0.000299
+  },
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-SPHERE-DRAG-RE10/run.py --Re 10 --D 40 --method mem --out runs/LBM-SPHERE-DRAG-RE10",
+  "artifacts": [
+    "benchmarks/LBM-SPHERE-DRAG-RE10/case.json",
+    "benchmarks/LBM-SPHERE-DRAG-RE10/run.py",
+    "benchmarks/LBM-SPHERE-DRAG-RE10/make_verdict.py",
+    "runs/LBM-SPHERE-DRAG-RE10/results.json",
+    "runs/LBM-SPHERE-DRAG-RE10/Re10_D40/forces.csv"
+  ],
+  "notes": "ref 核对: spec 原值 41.52 (Re=10) 为 10 倍小数点错位，核对值 4.151066；Schiller-Naumann: Cd=24/Re*(1+0.15*Re^0.687), Clift/Grace/Weber 1978 Ch.2。 got = Ladd(1994) standard MEM（m30460 诊断证实：25% blockage 下 standard Cd=4.15231 (+0.03%)，与 bg_sub 一致；wet_node/pair/galilean 偏置 +21%/+21%/+45% 弃用），末 100 个采样均值（每 10 步一采样）；域=显式 pad=1.5 (4D)，横向 blockage 25%。R1 修正 (m30929)：RE10 案例改用 GeneralSimEngine（BGK + half-way bounce-back + standard MEM），替代上轮 sphere_drag_bfl（TRT/BFL，与 spec 不符）。"
+}

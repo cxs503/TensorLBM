@@ -1,0 +1,10 @@
+{
+  "fw": 0.0,
+  "theta_meas": NaN,
+  "status": "no-liquid",
+  "n_contour": 0,
+  "drift_deg": NaN,
+  "mass_rel_change": NaN,
+  "theta_target": 0.0,
+  "rho_file": "CAL_0.npy"
+}

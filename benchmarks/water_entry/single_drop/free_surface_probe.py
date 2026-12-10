@@ -247,6 +247,30 @@ def _closure_summary(rows, history, contact_step, sc):
     }
 
 
+def _cs_from_cli(request):
+    """Return the explicit SGS coefficient or the historical TL_FS_CS default."""
+    if request is not None:
+        return float(request)
+    return float(os.environ.get("TL_FS_CS") or 0.0)
+
+
+def _read_iface_tau_dose(base_dir=None):
+    """Dose channel for the shared SDAA lane (wrapper passes no new env).
+
+    Priority: env WE_IFACE_DOSE > phase_tau_dose.json next to this module
+    > 0.0 (off).  The JSON file is tarred with the tree by the lane wrapper,
+    so per-arm doses are set by writing the file before each arm run.
+    """
+    env = os.environ.get("WE_IFACE_DOSE")
+    if env not in (None, ""):
+        return float(env)
+    base = Path(base_dir) if base_dir is not None else Path(__file__).resolve().parent
+    cfg = base / "phase_tau_dose.json"
+    if cfg.exists():
+        return float(json.loads(cfg.read_text()).get("iface_tau_dose", 0.0))
+    return 0.0
+
+
 def probe(
     n,
     speed,
@@ -270,7 +294,15 @@ def probe(
     momconv=None,
     cav_closure=False,
     gas_flow=False,
+    iface_tau_dose=None,
+    C_s=None,
 ):
+    C_s = _cs_from_cli(C_s)
+    if iface_tau_dose is None:
+        iface_tau_dose = _read_iface_tau_dose()
+    iface_tau_dose = float(iface_tau_dose)
+    if C_s > 0.0 and iface_tau_dose != 0.0:
+        raise ValueError("BGK Smagorinsky and interface relaxation dose require separate runs")
     diag_cavity = diag_cavity_enabled(diag_cavity)
     diag_budget = bool(diag_budget)
     momconv = momconv_mode(momconv)
@@ -284,6 +316,8 @@ def probe(
     u_limit = float(u_limit)
     nz, side = round((pool_depth + 2) * n) + 2, round(span * n)
     level = round(pool_depth * n) + 0.5
+    if _dca_config(level, sc) is not None:
+        raise ValueError("Dynamic contact angle is unavailable in the current free-surface solver")
     aspect = case["aspect_ratio"]
     gap = gap_fraction * n
     mid = (side - 1) / 2
@@ -519,12 +553,13 @@ def probe(
                     surface_tension=sc["sigma"],
                     rho_gas=1.0,
                     collision="bgk",
+                    C_s=C_s,
                     capacity_redistribution=capacity,
                     simple_mass_exchange=simple,
                     runtime_ledger=runtime_ledger,
                     u_limit=u_limit,
-                    dca=_dca_config(level, sc),
                     gas_nu_ratio=gas_nu_ratio,
+                    iface_tau_dose=iface_tau_dose,
                     momconv=momconv,
                     momconv_state=momconv_state,
                 )
@@ -575,6 +610,8 @@ def probe(
         "impact_speed_m_s": impact_speed,
         "side_view_measurement": silhouette_summary,
         "history": history,
+        "iface_tau_dose": iface_tau_dose,
+        "C_s": C_s,
     }
     if ledger:
         result["mass_ledger_summary"] = _summarize_ledger(runtime_ledger)
@@ -710,6 +747,19 @@ if __name__ == "__main__":
         help="record the momentum/energy budget ledger of the impact "
         "(read only; does not change the trajectory)",
     )
+    parser.add_argument(
+        "--iface-tau-dose",
+        type=float,
+        default=None,
+        help="fill-weighted interface relaxation dose (defaults to WE_IFACE_DOSE, then "
+        "phase_tau_dose.json, then 0.0 to disable)",
+    )
+    parser.add_argument(
+        "--cs",
+        type=float,
+        default=None,
+        help="BGK Smagorinsky coefficient (defaults to TL_FS_CS, then 0.0 to disable)",
+    )
     parser.add_argument("--gap", type=float, default=0.4)
     parser.add_argument(
         "--momconv",
@@ -755,6 +805,8 @@ if __name__ == "__main__":
         args.diag_budget,
         args.momconv,
         args.cav_closure,
+        iface_tau_dose=args.iface_tau_dose,
+        C_s=args.cs,
     )
     for row in result["history"]:
         for key, value in row.items():

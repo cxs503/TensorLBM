@@ -85,11 +85,15 @@ SDF).  All size/centre parameters accept Python floats or graph-connected
 
 from __future__ import annotations
 
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
+import numpy as np
 import torch
 
-__all__ = ["SoftGeometry"]
+from .voxelize import _brute_force_distance, _chamfer_distance
+
+__all__ = ["SoftGeometry", "SampledGeometry", "FunctionalGeometry"]
 
 _KINDS = ("sphere", "ellipsoid", "box")
 
@@ -305,4 +309,420 @@ class SoftGeometry:
         continuous momentum-exchange force derived in the module docstring;
         a boolean mask gives the hard Ladd wet-node force back.
         """
+        return 1.0 - self.fluid_weight(nz, ny, nx, dtype=dtype, device=device)
+
+
+# ---------------------------------------------------------------------------
+# Sampled fields
+# ---------------------------------------------------------------------------
+
+_FIELD_KINDS = ("sdf", "weight")
+# Exact brute-force distance on the doubled grid (see :func:`_face_distance`)
+# while that grid has at most 32^3 points; chamfer beyond.
+_EXACT_MASK_CELLS: int = 16**3
+
+
+def _saturated_sigmoid(ratio: torch.Tensor) -> torch.Tensor:
+    """``sigmoid(ratio)``, exactly 0/1 beyond ``|ratio| = 30`` (same band as above)."""
+    w = torch.sigmoid(ratio)
+    one = torch.ones_like(w)
+    zero = torch.zeros_like(w)
+    return torch.where(ratio > _SATURATION, one, torch.where(ratio < -_SATURATION, zero, w))
+
+
+def _field_weight(
+    kind: str,
+    values: torch.Tensor,
+    epsilon: float | torch.Tensor,
+    dtype: torch.dtype,
+    device: torch.device,
+) -> torch.Tensor:
+    """Fluid weight of a sampled field: logistic in the SDF, complement of an occupancy."""
+    if kind == "sdf":
+        return _saturated_sigmoid(values / _scalar(epsilon, dtype, device))
+    return 1.0 - values
+
+
+def _field_mask(kind: str, values: torch.Tensor) -> torch.Tensor:
+    """``epsilon -> 0`` limit mask of a sampled field (float64 values)."""
+    if kind == "sdf":
+        return values <= 0.0
+    return values >= 0.5
+
+
+def _trilinear(
+    field: torch.Tensor,
+    nz: int,
+    ny: int,
+    nx: int,
+    offset: Sequence[float | torch.Tensor],
+    scale: Sequence[float | torch.Tensor],
+    dtype: torch.dtype,
+    device: torch.device,
+) -> torch.Tensor:
+    """Trilinear resampling of ``field`` (``mz, my, mx``) on the lattice.
+
+    Field index ``u_d = (d - offset_d) * scale_d`` for the node coordinate
+    ``d``; the eight corners are gathered by advanced indexing, so the
+    gradient reaches the samples by scatter-add and the pose (offset, scale)
+    through the interpolation weights.  Outside the field the border sample
+    is replicated.  With ``scale = 1`` and an integer ``offset`` every node
+    sits on a sample and the weights are exactly 0/1: an exact gather.
+    """
+    mz, my, mx = field.shape
+    corners = []
+    for axis, (n, m, shift, zoom) in enumerate(zip((nz, ny, nx), (mz, my, mx), offset, scale)):
+        node = torch.arange(n, dtype=dtype, device=device)
+        u = (node - _scalar(shift, dtype, device)) * _scalar(zoom, dtype, device)
+        base = torch.clamp(torch.floor(u), min=0.0, max=float(m - 2))
+        frac = torch.clamp(u - base, min=0.0, max=1.0)
+        shape = [1, 1, 1]
+        shape[axis] = n
+        corners.append((base.to(torch.long).view(shape), frac.view(shape)))
+    (iz, fz), (iy, fy), (ix, fx) = corners
+    out = torch.zeros((nz, ny, nx), dtype=dtype, device=device)
+    for bz in (0, 1):
+        wz = fz if bz else 1.0 - fz
+        for by in (0, 1):
+            wy = fy if by else 1.0 - fy
+            for bx in (0, 1):
+                wx = fx if bx else 1.0 - fx
+                sample = field[iz + bz, iy + by, ix + bx]
+                out = out + (wz * wy * wx) * sample
+    return out
+
+
+def _face_distance(solid: np.ndarray) -> np.ndarray:
+    """Signed distance from every cell centre to the boundary faces of a mask.
+
+    The faces between a solid cell and a fluid one (the domain border counts
+    as fluid) are represented by their centres.  Cell centres and face centres
+    together form a lattice of half the spacing, so one distance transform of
+    that doubled grid resolves every cell: exact up to ``_EXACT_MASK_CELLS``
+    mask cells, the 3-4-5 chamfer transform beyond (as :func:`sdf_from_mask`).
+    A cell centre is never a face centre: the result stays at least half a
+    cell from zero on either side, negative inside the solid.
+    """
+    padded = np.pad(solid, 1)
+    doubled = tuple(2 * n for n in padded.shape)
+    faces = np.zeros(doubled, dtype=bool)
+    for axis in range(3):
+        face = [slice(0, None, 2)] * 3
+        near = [slice(None)] * 3
+        far = [slice(None)] * 3
+        face[axis] = slice(1, -2, 2)
+        near[axis] = slice(0, -1)
+        far[axis] = slice(1, None)
+        faces[tuple(face)] |= padded[tuple(far)] != padded[tuple(near)]
+    centres = np.argwhere(faces)
+    if centres.shape[0] == 0:
+        raise ValueError("mask has no boundary faces (nothing is solid); the field is undefined")
+    exact = solid.size <= _EXACT_MASK_CELLS
+    distance = _brute_force_distance if exact else _chamfer_distance
+    dist = distance(doubled, centres, 0.5)[2:-2:2, 2:-2:2, 2:-2:2]
+    return np.where(solid, -dist, dist)
+
+
+def _number(value: float | torch.Tensor) -> float:
+    """Numeric value of a float or 0-dim tensor (graph dropped)."""
+    return float(value.item()) if isinstance(value, torch.Tensor) else float(value)
+
+
+def _check_field_kind(kind: str, epsilon: float | torch.Tensor) -> None:
+    if kind not in _FIELD_KINDS:
+        raise ValueError(f"sampled geometry kind must be one of {_FIELD_KINDS}, got {kind!r}")
+    eps = _number(epsilon)
+    if not eps > 0.0:
+        raise ValueError(f"epsilon must be > 0, got {eps!r}")
+
+
+def _check_pose(
+    offset: Sequence[float | torch.Tensor], scale: Sequence[float | torch.Tensor]
+) -> None:
+    if len(offset) != 3 or len(scale) != 3:
+        raise ValueError(
+            f"offset and scale must have three entries (z, y, x), got {len(offset)} and {len(scale)}"
+        )
+    for zoom in scale:
+        value = _number(zoom)
+        if not value > 0.0:
+            raise ValueError(
+                f"scale entries must be > 0 (field indices per lattice unit), got {value!r}"
+            )
+
+
+@dataclass(frozen=True)
+class SampledGeometry:
+    """Soft solid read from a sampled field; the pose is a resampling.
+
+    :class:`SoftGeometry` needs an analytic distance function.  Geometries
+    arrive as fields: a signed distance computed from a voxel mask or an STL,
+    or a voxel occupancy itself.  This class puts such a field on the lattice
+    by trilinear interpolation, so three groups of variables stay in the
+    autograd graph of ``differentiable_step(..., soft=geom)``:
+
+    * ``field`` -- the samples (float tensors with ``requires_grad``).
+      ``kind="sdf"`` reads them as signed distances (negative inside, lattice
+      units at unit scale); ``kind="weight"`` as the solid occupancy in
+      ``[0, 1]``, i.e. the voxel is the design variable.
+    * ``offset`` / ``scale`` -- the pose.  Field index ``u`` of a node at
+      coordinate ``d`` is ``u = (d - offset) * scale`` per axis: ``offset``
+      translates, ``scale`` stretches (field indices per lattice unit).
+    * ``epsilon`` -- the SDF temperature, as in :class:`SoftGeometry`
+      (``kind="sdf"`` only).
+
+    The interpolated value is piecewise linear in the pose: its derivative
+    jumps wherever a node crosses into another field cell.  A finite
+    difference of a pose parameter agrees with autograd only when the whole
+    step stays inside the current cells -- :meth:`pose_margin` gives that
+    bound.  The interface is that of :class:`SoftGeometry`
+    (``fluid_weight``, ``hard_mask``, ``solid_weight``).
+
+    Args:
+        kind: ``"sdf"`` or ``"weight"``.
+        field: ``(mz, my, mx)`` float tensor, at least two samples per axis.
+        offset: Lattice coordinate of field index 0, ``(z, y, x)``; floats or
+            graph-connected 0-dim tensors.
+        scale: Field indices per lattice unit, ``(z, y, x)``; positive floats
+            or 0-dim tensors.
+        epsilon: SDF temperature in lattice units (``kind="sdf"``).
+    """
+
+    kind: str = "sdf"
+    field: torch.Tensor | None = None
+    offset: tuple[float | torch.Tensor, float | torch.Tensor, float | torch.Tensor] = (
+        0.0,
+        0.0,
+        0.0,
+    )
+    scale: tuple[float | torch.Tensor, float | torch.Tensor, float | torch.Tensor] = (
+        1.0,
+        1.0,
+        1.0,
+    )
+    epsilon: float | torch.Tensor = 0.5
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.field, torch.Tensor) or self.field.ndim != 3:
+            raise ValueError(
+                f"field must be a (mz, my, mx) tensor, got "
+                f"{type(self.field).__name__} with {getattr(self.field, 'ndim', '-')} dims"
+            )
+        if not self.field.is_floating_point():
+            raise ValueError(f"field must be a float tensor, got {self.field.dtype}")
+        if min(self.field.shape) < 2:
+            raise ValueError(
+                f"field needs at least two samples per axis for trilinear interpolation, "
+                f"got {tuple(self.field.shape)}"
+            )
+        if not bool(torch.isfinite(self.field.detach()).all()):
+            raise ValueError("field samples must all be finite")
+        _check_field_kind(self.kind, self.epsilon)
+        _check_pose(self.offset, self.scale)
+        if self.kind == "weight":
+            values = self.field.detach()
+            if bool((values < 0).any() or (values > 1).any()):
+                raise ValueError(
+                    "a weight field is a solid occupancy: every sample must be in [0, 1]"
+                )
+
+    @classmethod
+    def from_mask(
+        cls,
+        mask: torch.Tensor | np.ndarray,
+        *,
+        epsilon: float | torch.Tensor = 0.5,
+        offset: Sequence[float | torch.Tensor] = (0.0, 0.0, 0.0),
+        scale: Sequence[float | torch.Tensor] = (1.0, 1.0, 1.0),
+    ) -> SampledGeometry:
+        """SDF geometry of a voxel mask, at unit pose one sample per cell.
+
+        The field is the signed distance to the boundary *faces* of the mask
+        (:func:`_face_distance`), so ``hard_mask`` is the mask itself and no
+        node is closer than half a cell to the surface: at ``epsilon <= 1/64``
+        every node is at least 32 temperatures from the surface, the weight
+        is exactly 0/1 everywhere (in fp32 and fp64 alike) and the soft chain
+        is the hard-mask chain bit for bit.  A starting point for optimising
+        the field samples or the pose of a voxelised body.
+        """
+        solid = np.asarray(torch.as_tensor(mask).detach().cpu().to(torch.bool))
+        if solid.ndim != 3:
+            raise ValueError(f"mask must be 3-D (nz, ny, nx), got shape {solid.shape}")
+        field = torch.as_tensor(_face_distance(solid))
+        return cls(
+            kind="sdf",
+            field=field,
+            offset=(offset[0], offset[1], offset[2]),
+            scale=(scale[0], scale[1], scale[2]),
+            epsilon=epsilon,
+        )
+
+    def values(
+        self,
+        nz: int,
+        ny: int,
+        nx: int,
+        *,
+        dtype: torch.dtype = torch.float64,
+        device: torch.device | None = None,
+    ) -> torch.Tensor:
+        """The field on the lattice, ``(nz, ny, nx)``: trilinear resampling."""
+        dev = torch.device("cpu") if device is None else torch.device(device)
+        return _trilinear(
+            self.field.to(device=dev, dtype=dtype), nz, ny, nx, self.offset, self.scale, dtype, dev
+        )
+
+    def pose_margin(
+        self,
+        nz: int,
+        ny: int,
+        nx: int,
+        *,
+        device: torch.device | None = None,
+    ) -> tuple[float, float]:
+        """Pose perturbations that keep every node on its current linear piece.
+
+        Returns ``(offset, scale)``: the largest change of every offset entry
+        (lattice units) and of every scale entry (absolute) after which no
+        node has reached a kink of the resampling, i.e. the resampled field is
+        still the same linear piece.  The kinks are the field samples, in
+        lattice coordinate ``u = (d - offset) * scale``: ``0, 1, ..., m - 1``
+        per axis (beyond the last sample and before the first the border
+        sample is replicated, so the field is flat there and kinks at the
+        first and last sample).  A finite difference of a pose parameter with
+        a step below these bounds compares like for like with autograd; across
+        them it straddles a kink.  The offset bound is zero when a node sits
+        exactly on a sample (integer offsets at unit scale).  A node at the
+        shift does not move with the scale, so it does not limit the scale
+        bound.  Computed in float64 whatever the dtype of the resampling.
+        """
+        dev = torch.device("cpu") if device is None else torch.device(device)
+        offset_margin, scale_margin, reach = float("inf"), float("inf"), 1.0
+        for n, m, shift, zoom in zip((nz, ny, nx), self.field.shape, self.offset, self.scale):
+            spread = torch.arange(n, dtype=torch.float64, device=dev) - _number(shift)
+            u = spread * _number(zoom)
+            frac = u - torch.floor(u)
+            inside = torch.minimum(frac, 1.0 - frac)
+            outside = torch.where(u < 0.0, -u, u - float(m - 1))
+            distance = torch.where((u >= 0.0) & (u <= float(m - 1)), inside, outside)
+            offset_margin = min(offset_margin, float(distance.min()))
+            moving = spread != 0.0
+            if bool(moving.any()):
+                scale_margin = min(scale_margin, float(distance[moving].min()))
+            reach = max(reach, float(spread.abs().max()))
+        zoom = max(abs(_number(entry)) for entry in self.scale)
+        return offset_margin / zoom, scale_margin / reach
+
+    def fluid_weight(
+        self,
+        nz: int,
+        ny: int,
+        nx: int,
+        *,
+        dtype: torch.dtype = torch.float64,
+        device: torch.device | None = None,
+    ) -> torch.Tensor:
+        """Fluid weight: ``sigmoid(phi / epsilon)`` of an SDF field, ``1 - occupancy`` of a weight field."""
+        values = self.values(nz, ny, nx, dtype=dtype, device=device)
+        return _field_weight(self.kind, values, self.epsilon, dtype, values.device)
+
+    def hard_mask(
+        self,
+        nz: int,
+        ny: int,
+        nx: int,
+        *,
+        device: torch.device | None = None,
+    ) -> torch.Tensor:
+        """Boolean inside-test: ``phi <= 0`` (SDF field), ``occupancy >= 0.5`` (weight field)."""
+        return _field_mask(self.kind, self.values(nz, ny, nx, dtype=torch.float64, device=device))
+
+    def solid_weight(
+        self,
+        nz: int,
+        ny: int,
+        nx: int,
+        *,
+        dtype: torch.dtype = torch.float64,
+        device: torch.device | None = None,
+    ) -> torch.Tensor:
+        """Solid weight ``1 - w``, the mask argument of the soft force."""
+        return 1.0 - self.fluid_weight(nz, ny, nx, dtype=dtype, device=device)
+
+
+@dataclass(frozen=True)
+class FunctionalGeometry:
+    """Soft solid whose field is computed by a callable, graph-connected.
+
+    For geometries that are a function of design parameters on the lattice
+    itself -- the SUBOFF hull family of :mod:`tensorlbm.diff_voxelize` -- no
+    resampling is needed: ``field_fn(nz, ny, nx, dtype=..., device=...)``
+    returns the field and whatever tensors it reads stay in the autograd
+    graph.  Same interface and same ``kind`` semantics as
+    :class:`SampledGeometry`.
+
+    Args:
+        kind: ``"sdf"`` (signed distance, negative inside) or ``"weight"``
+            (solid occupancy in ``[0, 1]``).
+        field_fn: Returns the ``(nz, ny, nx)`` field in the requested dtype
+            on the requested device, built from differentiable operators.
+        epsilon: SDF temperature in lattice units (``kind="sdf"``).
+    """
+
+    kind: str
+    field_fn: Callable[..., torch.Tensor]
+    epsilon: float | torch.Tensor = 0.5
+
+    def __post_init__(self) -> None:
+        _check_field_kind(self.kind, self.epsilon)
+        if not callable(self.field_fn):
+            raise TypeError("field_fn must be callable")
+
+    def values(
+        self,
+        nz: int,
+        ny: int,
+        nx: int,
+        *,
+        dtype: torch.dtype = torch.float64,
+        device: torch.device | None = None,
+    ) -> torch.Tensor:
+        """The field on the lattice, ``(nz, ny, nx)``."""
+        dev = torch.device("cpu") if device is None else torch.device(device)
+        return self.field_fn(nz, ny, nx, dtype=dtype, device=dev)
+
+    def fluid_weight(
+        self,
+        nz: int,
+        ny: int,
+        nx: int,
+        *,
+        dtype: torch.dtype = torch.float64,
+        device: torch.device | None = None,
+    ) -> torch.Tensor:
+        """Fluid weight of the field (see :class:`SampledGeometry.fluid_weight`)."""
+        values = self.values(nz, ny, nx, dtype=dtype, device=device)
+        return _field_weight(self.kind, values, self.epsilon, dtype, values.device)
+
+    def hard_mask(
+        self,
+        nz: int,
+        ny: int,
+        nx: int,
+        *,
+        device: torch.device | None = None,
+    ) -> torch.Tensor:
+        """Boolean inside-test of the field (see :class:`SampledGeometry.hard_mask`)."""
+        return _field_mask(self.kind, self.values(nz, ny, nx, dtype=torch.float64, device=device))
+
+    def solid_weight(
+        self,
+        nz: int,
+        ny: int,
+        nx: int,
+        *,
+        dtype: torch.dtype = torch.float64,
+        device: torch.device | None = None,
+    ) -> torch.Tensor:
+        """Solid weight ``1 - w``, the mask argument of the soft force."""
         return 1.0 - self.fluid_weight(nz, ny, nx, dtype=dtype, device=device)

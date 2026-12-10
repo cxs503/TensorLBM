@@ -23,7 +23,7 @@
 
 **为什么用分布式耦合点而非单极点**：单极点包络（教科书 FCM 点粒子形式）只能把包络中心速度置零，包络其余部分自由滑移，测得反作用力不含阻力信息（实测与驱动力差约 2 个量级）。分布式耦合点是 Maxey & Patel 力/力矩/应力率多极展开的离散类比。
 
-**流程**：`scripts/fcm_suspension_campaign.py --case {drag,settling,lubrication,tg}` → 每工况 JSON（含配置与逐点数字）→ `scripts/fcm_plot_report.py`（图 + 判据台账 `summary.json`）→ 本脚本（六要素报告载荷）。图由 matplotlib 程序化生成。
+**流程**：`scripts/fcm_suspension_campaign.py --case {drag,settling,lubrication,tg}` → 每工况 JSON（含配置与逐点数字）→ [`fcm_plot_report.py`](../development/audit/m9387/fcm_plot_report.py)（图 + 判据台账 `summary.json`）→ [历史报告构建器](../development/audit/m9387/fcm_report_payload.py)（六要素报告载荷）。图由 matplotlib 程序化生成。
 
 ## 3. 计算结果
 
@@ -99,7 +99,7 @@ Re ≲ 1 时周期盒黏性自旋-up 需 ~10^4 步：C_D/SN_H 由 2.05@2000 步�
 - `fig_lubrication.png`
 - `fig_tg_viscosity.png`
 
-图 1 单球 C_D(Re) 与 Stokes/S–N 曲线及精度比；图 2 沉降终端速度三柱对比；图 3 双球润滑 1/h 律与 ±10% 精度带；图 4 mu_eff/mu vs phi 与 Batchelor–Green / Einstein（含逐 seed 标准差）。全部由 `scripts/fcm_plot_report.py` 从 JSON 程序化生成。
+图 1 单球 C_D(Re) 与 Stokes/S–N 曲线及精度比；图 2 沉降终端速度三柱对比；图 3 双球润滑 1/h 律与 ±10% 精度带；图 4 mu_eff/mu vs phi 与 Batchelor–Green / Einstein（含逐 seed 标准差）。全部由 [`fcm_plot_report.py`](../development/audit/m9387/fcm_plot_report.py) 从 JSON 程序化生成。
 
 ## 5. 注意点（踩过的坑 / 局限）
 
@@ -124,6 +124,8 @@ Re ≲ 1 时周期盒黏性自旋-up 需 ~10^4 步：C_D/SN_H 由 2.05@2000 步�
 > 显式回答：**只有无颗粒 TG 基线 <3%（0.14%）**；悬浮有效粘度 3.75% 差一点点；单球阻力（11.7%，动量平衡 0.81 未完全收敛）、自由沉降（≈46%）、双球润滑（>200%）均**不满足** 3%，也不满足本任务 15%/10% 的带门。这是 FCM 高斯包络在本分辨率下的固有限制（有效半径与有效间隙偏差），已在 3.5/5.6 定量标定并给出改进方向；报告不粉饰、不做外推。
 
 ## 附录：工件清单
+
+以下是原报告记录的输出路径。原始逐工况 JSON、汇总、收敛日志及四张图在本次检查的 Git 树中未找到。可在[案例登记](../benchmarks/cross_validation/fcm_particle_suspension_history/benchmark_case.json)核对现存材料和缺口。
 
 - lane `drag`: `artifacts/fcm_suspension/drag_L32_d8_nu0.1_s1.5.json`
 - lane `settling`: `artifacts/fcm_suspension/settling_L32_d8_nu0.1.json`

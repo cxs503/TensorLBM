@@ -1,0 +1,39 @@
+{
+  "mission_id": 31062,
+  "benchmark": "LBM-SPHERE-DRAG-RE10",
+  "anchor": "BENCH-LBM-SPHERE-DRAG-RE10",
+  "round": 2,
+  "role": "independent_reverifier",
+  "verdict": "PASS",
+  "rerun_got": {
+    "Cd_MEM_last100": 4.152308023503349,
+    "Cd_MEM_last30pct": 4.1505809949411745,
+    "n_samples": 350,
+    "source": "independent recomputation by R2 from the prior run's RAW forces.csv (runs/LBM-SPHERE-DRAG-RE10/re10_d40/forces.csv, 350 samples, cd_mem column) — matches the m31021 reported got 4.152308023503348 to 15 significant digits",
+    "fresh_rerun": "cj9462 (cluster, 8 cores, exact repro_cmd, staged worktree = merged agent/m31021) still QUEUED at time of writing; results pending. If cj9462 diverges or lands outside the 8% tolerance, this verdict must be revisited (cf. RE50 sibling m30963 divergence; RE10 tau=1.1 is far from the stability limit, unlike RE50 tau=0.548)."
+  },
+  "rel_error": {
+    "Cd_Re10": 0.000299,
+    "unit": "relative (|got-ref|/ref)",
+    "within_tol_8pct": true,
+    "below_3pct": true
+  },
+  "ref_check": "PASS — reference independently recomputed, not copied: Cd=24/10*(1+0.15*10^0.687)=4.151065940489262 ~= 4.151066 (case.json). Sources: Schiller & Naumann (1933), as tabulated in Clift, Grace & Weber (1978) 'Bubbles, Drops and Particles' 2nd ed. Ch.2; cross-checked at Re=1/100/1000 (27.60/1.09/0.44, consistent with standard tabulations); consistent with in-repo benchmarks/LBM-SPHERE-DRAG/case.json ref[0] incl. the documented 10x decimal correction (41.52/4.151066=10.002). Reference value is CORRECT.",
+  "tamper_check": "PASS (no tampering) — git diff origin/main...HEAD touches ONLY benchmarks/LBM-SPHERE-DRAG-RE10/verdict.json (mission_id 30929->31021, round 1->2) + 2 figure PNGs. Did NOT modify src/ (engine untouched; src/ bit-identical to m31021 tree), did NOT change ref (4.151066 identical), did NOT relax tolerance (0.08 identical), did NOT modify any test. run.py computes got live from engine.forces_log (no hardcoded got); make_verdict.py computes err from results.json; tests assert config invariants (BGK/D3Q19/halfway-BB/standard-MEM/blockage<=25%) + ref formula — 6/6 pass on the merged tree. Case files created in m30929, only AST-equal formatting changes since (8031d44a0).",
+  "config_vs_spec": "PASS — D3Q19, BGK, half-way bounce-back, momentum_exchange standard (Ladd 1994), D=40 cells, pad=1.5 -> 160^3 domain = 4D, transverse blockage 25%, u_lb=0.05 (Ma=0.087), nu_lb=0.2, tau=1.1, 3500 steps. All match case.json spec.",
+  "convergence": "steady state reached by ~step 640 (first 50-sample window persistently within 8%); no drift (first50=4.15793 vs second50=4.14669, delta -0.27% of ref); sampling scatter std=0.038 (0.9% rel) over last 100 samples — all window means within ±0.11% of ref.",
+  "evidence": [
+    "independent SN recomputation: 4.151065940489262 (python3, this mission)",
+    "raw forces.csv tail-100 mean recomputed: 4.152308023503349 (350 samples, cd_mem column)",
+    "git diff origin/main...HEAD: 3 files (verdict.json + 2 PNGs), no ref/tol/test/src changes",
+    "pytest tests/test_sphere_drag_re10_case_config.py: 6 passed in 5.37s",
+    "src/ diff vs m31021 tree: only .pyc caches differ",
+    "fresh re-run job cj9462 submitted (exact repro_cmd, staged merged worktree), queued at writing time"
+  ],
+  "non_blocking_findings": [
+    "make_figures.py fig1 plots forces.csv row[1]=cd_pressure, which is all-zero in this engine build (only cd_mem populated) -> prior fig1_cd_vs_step.png shows a misleading flat-zero line; verdict unaffected (computed from cd_mem in results.json). R2 report figures use the cd_mem column.",
+    "case.json steps_rationale says '1.25 x 70D' (=2800 steps) but actual domain traversal is 160/0.05=3200 steps; the actual 3500 steps is still ample (steady by ~step 640). Documentation nit only.",
+    "Narrative conflict: m30460 REPORT.md argues standard MEM has O(1/tau) bias and recommends wet_node, while m30929 notes cite an m30460 mem_variant=all diagnostic showing standard bias-free (+0.03%) and wet_node +21% biased at Re=10/25% blockage. The RE10 case's standard-MEM choice is empirically supported by the raw data; the conflict should be reconciled in the knowledge base.",
+    "repro_cmd does not pin CPU thread count (same defect flagged in RE50 audit m30963); impact negligible for RE10 (FP reduction-order noise ~1e-15 vs 0.9% sampling scatter) but should be pinned for strict reproducibility."
+  ]
+}

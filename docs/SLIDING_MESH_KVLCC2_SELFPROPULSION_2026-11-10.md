@@ -2,8 +2,8 @@
 
 **节点**：IN62-N02（战役 DAG，物理域：推进/自航） · **仓库**：TensorLBM · **分支**：`agent/m7014`
 **代码**：`src/tensorlbm/sliding_mesh_propulsion.py`（两区滑移网格求解器）、`src/tensorlbm/kvlcc2_selfpropulsion.py`（KVLCC2 案例）
-**驱动**：`scripts/sliding_mesh_kvlcc2_selfpropulsion.py`（集群阶段）、`scripts/in62_n02_runner.py`（可续跑分块执行器）
-**汇总/出图**：`scripts/in62_n02_summary.py` → `criteria.json` + `fig_*.png` + 本文件
+**驱动**：`development/verification/in62_n02_kvlcc2_selfpropulsion/sliding_mesh_kvlcc2_selfpropulsion.py`（集群阶段）、`development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_runner.py`（可续跑分块执行器）
+**汇总/出图**：`development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_summary.py` → `criteria.json` + `fig_*.png` + 本文件
 **测试**：`tests/test_sliding_mesh_propulsion.py`
 
 **机评结论**：5/9 条判据通过（PARTIAL）。未通过项见 §6，均为 honest-FAIL / WITHHELD，不粉饰。
@@ -133,7 +133,7 @@ BEMT 是**独立实现**（叶元 + 动量定理 + 诱导速度迭代），所�
 4. **旋转方向约定**：B4-70 掩模在 ω>0 时把流体推向**上游**（等效涡轮）；推进方向对应 **ω<0**。实测约定，写在 `--omega-sign`（默认 −1）；写错会让 $K_T$ 反号、自航点求解直接无解。
 5. **水池阻塞**：$D/B_{tank}$ ≈ 0.44，阻塞抬高 $K_T$；BEMT 是无界流解，两者比较时需记住这一点。
 6. **船体桨几何分辨率**：KVLCC2 的 D/Lpp = 0.0308，即使 140×44×30 船体格点上桨也只有 ~2 格，等效盘只能复现推力量级，诱导压力场分辨率极低 ⇒ 即使算力充足，t 也只能到 MODEL 级。
-7. **可续跑执行器**：`scripts/in62_n02_runner.py` 把阶段切成 ≤budget 秒的块并 checkpoint，用于在饱和机器上逐步推进同一算例（状态文件 `_state_*.pt`，完成后自动删除）。
+7. **可续跑执行器**：`development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_runner.py` 把阶段切成 ≤budget 秒的块并 checkpoint，用于在饱和机器上逐步推进同一算例（状态文件 `_state_*.pt`，完成后自动删除）。
 
 ## 6 误差判定（逐项回答是否达标）
 
@@ -164,9 +164,9 @@ BEMT 是**独立实现**（叶元 + 动量定理 + 诱导速度迭代），所�
 | 步骤 | 命令 | 产物 |
 |---|---|---|
 | 解析锚测试 | `pytest tests/test_sliding_mesh_propulsion.py` | 9 项断言（穿透/质量/旋转系/TC/载荷单调） |
-| 集群阶段 | `python scripts/sliding_mesh_kvlcc2_selfpropulsion.py {verification,openwater,hull,behindhull,assemble,figures}` | `artifacts/sliding_mesh_kvlcc2/*.json` |
-| 可续跑阶段 | `python scripts/in62_n02_runner.py {openwater,hull,behindhull,modelchain}` | `ow_*.json` / `hull.json` / `behindhull.json` / `model_chain.json` |
-| 汇总 | `python scripts/in62_n02_summary.py` | `criteria.json` + `fig_*.png` + 本文件 |
+| 集群阶段 | `python development/verification/in62_n02_kvlcc2_selfpropulsion/sliding_mesh_kvlcc2_selfpropulsion.py {verification,openwater,hull,behindhull,assemble,figures}` | `artifacts/sliding_mesh_kvlcc2/*.json` |
+| 可续跑阶段 | `python development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_runner.py {openwater,hull,behindhull,modelchain}` | `ow_*.json` / `hull.json` / `behindhull.json` / `model_chain.json` |
+| 汇总 | `python development/verification/in62_n02_kvlcc2_selfpropulsion/in62_n02_summary.py` | `criteria.json` + `fig_*.png` + 本文件 |
 
 集群作业号：cj37/cj39（首轮验证与稳定性探针，已完成）、cj63–cj80（阶段作业，排队未派发；节点 loong64，torch CPU float32，结果与架构无关，仅墙钟不同）。数字出处逐项见 `artifacts/sliding_mesh_kvlcc2/criteria.json` 与各 stage JSON。
 

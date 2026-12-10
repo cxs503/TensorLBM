@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "base_main": "e86a62e51cd2861d699a83b147f486bffd9503e5",
+  "base_main_tree": "9f8932034d841b77de83b99177536c9f74b5a1c2",
+  "source_tree": "e170a34d1eced758a5cf98e4dcdd2c48d6ef0c20",
+  "case_id": "xval:confined_cylinder_bias_law_history",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 395,
+  "tracked_scripts_after": 390,
+  "entries": [
+    {
+      "old_path": "scripts/analyze_p187_w1_n08.py",
+      "new_path": "development/verification/p187_w1_n08_confined_cylinder/analyze_p187_w1_n08.py",
+      "git_mode": "100644",
+      "original_git_blob": "665c8d277fc8264ec6d9e4dffbba2f3c832e261e",
+      "original_size_bytes": 9034,
+      "original_sha256": "fb4a3bb908246794be6d2f6e0c5b892dd15789012e78f6f75d704797aa4f244c",
+      "sha256": "625dea0205633b7e0d38dd5a188e97e1be2d39eb0c018c58810d427bbbe5d5ff",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/e86a62e51cd2861d699a83b147f486bffd9503e5/scripts/analyze_p187_w1_n08.py"
+    },
+    {
+      "old_path": "scripts/finalize_p187_w1_n08.py",
+      "new_path": "development/verification/p187_w1_n08_confined_cylinder/finalize_p187_w1_n08.py",
+      "git_mode": "100644",
+      "original_git_blob": "f0df5e7d974645b8ca541d7cd4b5055357fe7a68",
+      "original_size_bytes": 15569,
+      "original_sha256": "2598d094df1d99540c96b2833f5d8bb2ae3f2272049f786b7a5bd03e3c7815f7",
+      "sha256": "6b9c3a68ecaa108b63735934b4684490fa2fb8594ccf6ea6f6e06845157bdd64",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/e86a62e51cd2861d699a83b147f486bffd9503e5/scripts/finalize_p187_w1_n08.py"
+    },
+    {
+      "old_path": "scripts/make_p187_w1_n08_figures.py",
+      "new_path": "development/verification/p187_w1_n08_confined_cylinder/make_p187_w1_n08_figures.py",
+      "git_mode": "100644",
+      "original_git_blob": "0c101e34002d1beb432bd8a862415be3620db211",
+      "original_size_bytes": 9497,
+      "original_sha256": "70b538fea58b7ba3ac9cc9c9e65cd792be6902c3dd397d48dc11f57677125a64",
+      "sha256": "d0df9113738a54a94141ddac334b0ffd17753c5c0b448c7d669a04dc51f8a8be",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/e86a62e51cd2861d699a83b147f486bffd9503e5/scripts/make_p187_w1_n08_figures.py"
+    },
+    {
+      "old_path": "scripts/run_p187_w1_n08_case.py",
+      "new_path": "development/verification/p187_w1_n08_confined_cylinder/run_p187_w1_n08_case.py",
+      "git_mode": "100644",
+      "original_git_blob": "4edd1d1e105d4831213440f19fee9dd2b69de7ad",
+      "original_size_bytes": 3458,
+      "original_sha256": "8ef8435be5cb2a43f09fd2439fd40e6b8bd6b1b9ceea687ba65445f520683b93",
+      "sha256": "2e342a589d4dbfb8297fdd786af3651af08f7e8c92f89e7a8ccf0b090113450e",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/e86a62e51cd2861d699a83b147f486bffd9503e5/scripts/run_p187_w1_n08_case.py"
+    },
+    {
+      "old_path": "scripts/run_p187_w1_n08_sweep.py",
+      "new_path": "development/verification/p187_w1_n08_confined_cylinder/run_p187_w1_n08_sweep.py",
+      "git_mode": "100644",
+      "original_git_blob": "251c17c40dd6dcadcc38c3f368400e33d9c5c97d",
+      "original_size_bytes": 4118,
+      "original_sha256": "714cd33dc9c024ec434635d805b88a351c4574ce85bb4060b4be58e8593c7caf",
+      "sha256": "3c884e357215ccce0387ea0302ece2571cf8c6ad8e31bfc58f84e681eacea985",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/e86a62e51cd2861d699a83b147f486bffd9503e5/scripts/run_p187_w1_n08_sweep.py"
+    }
+  ],
+  "stable_report": {
+    "old_path": "docs/P187_W1_N08_CONFINED_CYLINDER_BIAS_LAW.md",
+    "new_path": "docs/P187_W1_N08_CONFINED_CYLINDER_BIAS_LAW.md",
+    "git_mode": "100644",
+    "original_git_blob": "10851e79067a5f5585ec06fd07138223e2af8048",
+    "original_size_bytes": 12544,
+    "original_sha256": "69add75ad4987011a15f268cac25ccd353aa19ccdb444690c5459be26d9b03e7",
+    "sha256": "62d32e4e95b3a373d6b9b6bdc99076e7d778de64f4a69fc4e24c67e809a6c9f1",
+    "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/e86a62e51cd2861d699a83b147f486bffd9503e5/docs/P187_W1_N08_CONFINED_CYLINDER_BIAS_LAW.md"
+  },
+  "dependencies": {
+    "solver": "src/tensorlbm/confined_cylinder_law.py",
+    "software_tests": "tests/test_confined_cylinder_law.py",
+    "runtime": [
+      "PyTorch",
+      "NumPy",
+      "SciPy for fitting",
+      "Matplotlib for rendering"
+    ],
+    "sweep_child": "development/verification/p187_w1_n08_confined_cylinder/run_p187_w1_n08_case.py",
+    "run_output": "runs/p187_w1_n08/",
+    "analysis_output": "artifacts/p187_w1_n08/"
+  },
+  "compatibility": {
+    "commands": [
+      "python development/verification/p187_w1_n08_confined_cylinder/analyze_p187_w1_n08.py --help",
+      "python development/verification/p187_w1_n08_confined_cylinder/finalize_p187_w1_n08.py --help",
+      "python development/verification/p187_w1_n08_confined_cylinder/make_p187_w1_n08_figures.py --help",
+      "python development/verification/p187_w1_n08_confined_cylinder/run_p187_w1_n08_case.py --help",
+      "python development/verification/p187_w1_n08_confined_cylinder/run_p187_w1_n08_sweep.py --help"
+    ],
+    "historical_paths": "Use the commit-pinned links for original script or report bytes.",
+    "remaining_root": "scripts/ retains other campaigns and supported entry points."
+  },
+  "missing_original_evidence": [
+    "runs/p187_w1_n08/hd*_D*.json",
+    "runs/p187_w1_n08/hd*_D*.pt",
+    "artifacts/p187_w1_n08/criteria.json",
+    "artifacts/p187_w1_n08/window_table.json",
+    "artifacts/p187_w1_n08/figures/fig1_law_overview.png",
+    "docs/figures/fig1_law_overview.png"
+  ],
+  "scientific_acceptance": "not_evaluated"
+}

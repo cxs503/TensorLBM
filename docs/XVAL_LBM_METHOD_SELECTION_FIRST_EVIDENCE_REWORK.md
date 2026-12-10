@@ -21,14 +21,14 @@
 # 入口冒烟（< 2 min，pytest 也走这条入口）
 python3 benchmarks/xval_method_selection_bench.py --smoke
 # 聚合 + 出图
-python3 xval/benchmark_method_selection/analyze.py
+python3 development/verification/benchmark_method_selection/analyze.py
 # 机器可复核的成熟度证据（L1/L2/L3/L4 全由树派生）
-python3 xval/benchmark_method_selection/maturity_evidence.py
+python3 development/verification/benchmark_method_selection/maturity_evidence.py
 # case-pool 集成调用方（L3）
 PYTHONPATH=src python3 benchmarks/case_pool/run_pool.py --case xval_method_selection --smoke
 ```
 
-单臂：`python3 xval/benchmark_method_selection/run_arm.py --arm A2 --D 10`；工件落 `runs/<arm>_D<D>/{result.json|fail.json,trace.npz}`。
+单臂：`python3 development/verification/benchmark_method_selection/run_arm.py --arm A2 --D 10`；工件落 `runs/<arm>_D<D>/{result.json|fail.json,trace.npz}`。
 
 **臂定义**（只改选型旋钮，BC/测力/后处理全共享）：
 
@@ -60,7 +60,7 @@ PYTHONPATH=src python3 benchmarks/case_pool/run_pool.py --case xval_method_selec
 
 ## ④ 结果图
 
-图见 `xval/benchmark_method_selection/figures/`（fig1 Cl 时程、fig2 KPI vs A1、fig3 分辨率梯级、fig4 涡量场、fig5 gap 梯级）。纯后端/对标任务，图由 `make_report.py` 从 `runs/*/trace.npz` 生成。
+图见 `development/verification/benchmark_method_selection/figures/`（fig1 Cl 时程、fig2 KPI vs A1、fig3 分辨率梯级、fig4 涡量场、fig5 gap 梯级）。纯后端/对标任务，图由 `make_report.py` 从 `runs/*/trace.npz` 生成。
 
 ## ⑤ 收敛性 / 参数敏感性（≥2 点）
 
@@ -77,7 +77,7 @@ PYTHONPATH=src python3 benchmarks/case_pool/run_pool.py --case xval_method_selec
 | 分辨率梯级 not_run | D=14/20 无 KPI 工件 | honest not_run，不作收敛性主张 |
 | 外部原表 WITHHELD | Norberg/Sohankar Re=200 | 不以实验/文献为判据 |
 
-**工件清单**：`xval/benchmark_method_selection/{run_arm.py,analyze.py,make_report.py,oss_crosscheck.py,maturity_evidence.py,maturity_evidence.json,predeclared*.json,summary.json,table.csv,runs/<arm>_D<D>/*,figures/*.png}`；入口 `benchmarks/xval_method_selection_bench.py`；集成 `src/tensorlbm/method_selection.py` + `benchmarks/case_pool/xval_method_selection/run_case.py` + `benchmarks/case_pool/run_pool.py`；测试 `tests/test_xval_benchmark_method_selection.py`（5 passed）。
+**工件清单**：`development/verification/benchmark_method_selection/{run_arm.py,analyze.py,make_report.py,oss_crosscheck.py,maturity_evidence.py,maturity_evidence.json,predeclared*.json,summary.json,table.csv,runs/<arm>_D<D>/*,figures/*.png}`；入口 `benchmarks/xval_method_selection_bench.py`；集成 `src/tensorlbm/method_selection.py` + `benchmarks/case_pool/xval_method_selection/run_case.py` + `benchmarks/case_pool/run_pool.py`；测试 `tests/test_xval_benchmark_method_selection.py`（5 passed）。
 
 ## ⑦ 误差判定（逐项，显式回答）
 

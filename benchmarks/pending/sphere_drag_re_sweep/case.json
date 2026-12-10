@@ -1,0 +1,39 @@
+{
+  "code": "LBM-SPHERE-DRAG-RE-SWEEP",
+  "title": "球体阻力系数 C_D(Re) 系统精度裁决",
+  "physics": "D3Q19 BGK 均匀流绕球，Re 从 Stokes 区 (0.1) 到牛顿区 (1000) 的全范围扫描，力法互裁 (MEM vs Pressure-Friction)，网格收敛性验证。",
+  "params": {
+    "Re": [0.1, 1, 10, 50, 100, 200, 500, 1000],
+    "lattice": "D3Q19",
+    "collision": "BGK",
+    "force_method": "both",
+    "u_lb": 0.05,
+    "domain": "explicit pad=2.0 (blockage ~20%)",
+    "steps": {
+      "Re0.1_D40": 10000,
+      "Re1_D40": 8000,
+      "Re10_D40": 5000,
+      "Re50_D40": 4000,
+      "Re100_D40": 3500,
+      "Re200_D40": 3000,
+      "Re500_D40": 2500,
+      "Re1000_D40": 2000
+    },
+    "grid_study": {
+      "Re": [10, 100, 1000],
+      "D": [10, 20, 40]
+    },
+    "ref": {
+      "Stokes": "Cd = 24/Re (Re < 1)",
+      "CliftGauvin": "Cd = 24/Re * (1 + 0.15*Re^0.687) + 0.42/(1 + 42500*Re^-1.165) (Re >= 0.2)",
+      "SchillerNaumann": "Cd = 24/Re * (1 + 0.15*Re^0.687) (Re < 800)"
+    }
+  },
+  "tolerance": {
+    "Stokes": 0.03,
+    "Transition": 0.05,
+    "Newton": 0.08
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/pending/sphere_drag_re_sweep/run.py --sweep --out runs/sphere_drag_re_sweep",
+  "compute_estimate": "~2-4 hours CPU (128 threads), ~17 cases"
+}

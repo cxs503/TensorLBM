@@ -53,8 +53,8 @@ solver-in-the-loop；XLB, Ataei & Salehipour, CPC 300:109187 (2024) 的 checkpoi
 | `segmented_rollout` | 同上 | `autograd.Function`：forward 在 `no_grad` 下跑 rollout，每 `seg_len` 步存一个边界状态到盘；backward **逆序**逐段从盘取状态重放，重建一段的图即刻反传、释放——峰值激活内存 `O(seg_len)`+3 场，与步数**无关**；代价是多一次前向（Revolve/treeverse 权衡，状态放在盘上） |
 | `peak_rss_gib` | 同上 | `VmHWM`（内核 RSS 高水位）——CPU 上没有 allocator 计数器，这是唯一诚实的进程级峰值，因此**每个测量都在独立子进程**里跑 |
 | `differentiable_step`（复用） | `src/tensorlbm/autograd_path.py` | 被微分的 D3Q19 步（BGK + gather/cat 周期 streaming，纯 torch 算子，无 in-place 破坏图） |
-| 驱动 | `scripts/bench_difflbm3d_envelope.py` | 4 个 stage：`grad`（AD vs FD、AD vs 全图）、`envelope`（三引擎峰值/时间）、`physics`（解析解）、`inversion`（真反演）；输出 JSON（零手抄） |
-| 图 | `scripts/figures_difflbm3d_envelope.py` | `figures/difflbm3d_envelope/*.png` |
+| 驱动 | `development/verification/difflbm3d-envelope/bench_difflbm3d_envelope.py` | 4 个 stage：`grad`（AD vs FD、AD vs 全图）、`envelope`（三引擎峰值/时间）、`physics`（解析解）、`inversion`（真反演）；输出 JSON（零手抄） |
+| 图 | `development/verification/difflbm3d-envelope/figures_difflbm3d_envelope.py` | `figures/difflbm3d_envelope/*.png` |
 
 **关键代码指针**：分段重放 `diff3d_envelope.py::_SegmentedRollout.backward`；memmap 驱逐
 `SegmentStore._evict`；FD 5 点差分 `bench_difflbm3d_envelope.py::stage_grad`。
@@ -133,18 +133,18 @@ solver-in-the-loop；XLB, Ataei & Salehipour, CPC 300:109187 (2024) 的 checkpoi
 
 ```bash
 # 梯度裁判（fp64，秒级）
-python3 scripts/bench_difflbm3d_envelope.py --stage grad --n 32 --steps 8 --dtype float64 \
+python3 development/verification/difflbm3d-envelope/bench_difflbm3d_envelope.py --stage grad --n 32 --steps 8 --dtype float64 \
         --threads 6 --seg-len 1 --out artifacts/difflbm3d_envelope/n32_fp64_grad.json
 # 显存/时间包络（每个引擎单独进程，VmHWM 才有意义）
-python3 scripts/bench_difflbm3d_envelope.py --stage envelope --n 128 --steps 4 --dtype float32 \
+python3 development/verification/difflbm3d-envelope/bench_difflbm3d_envelope.py --stage envelope --n 128 --steps 4 --dtype float32 \
         --threads 6 --engines segmented --out artifacts/difflbm3d_envelope/n128_fp32_env_segmented.json
 # 解析解物理锚点
-python3 scripts/bench_difflbm3d_envelope.py --stage physics --resolutions 32 64 --steps 200 \
+python3 development/verification/difflbm3d-envelope/bench_difflbm3d_envelope.py --stage physics --resolutions 32 64 --steps 200 \
         --dtype float32 --threads 6 --tau 0.55 --amplitude 0.02 --out artifacts/difflbm3d_envelope/physics_n32_n64.json
 # 单元测试（7 passed）
 python3 -m pytest tests/test_diff3d_envelope.py -q
 # 图
-python3 scripts/figures_difflbm3d_envelope.py
+python3 development/verification/difflbm3d-envelope/figures_difflbm3d_envelope.py
 # 256³ 端到端（集群队列，递交指令原文）
 #   cj2473: --stage envelope ×4(plain/step_ckpt/segmented T=4, segmented T=50) + --stage grad n=256 T=50 fp32
 #   cj2474: --stage grad n=256 T=20 fp64 + --stage envelope n=256 T=20 fp64 segmented
@@ -152,7 +152,7 @@ python3 scripts/figures_difflbm3d_envelope.py
 
 **工件**：`artifacts/difflbm3d_envelope/{n32_fp64_grad,n96_fp32_env_segmented,n128_fp32_env_segmented,physics_n32_n64}.json`；
 `figures/difflbm3d_envelope/{envelope_memory_time,physics_anchor}.png`；
-`solver`/驱动/测试：`src/tensorlbm/diff3d_envelope.py`、`scripts/bench_difflbm3d_envelope.py`、
+`solver`/驱动/测试：`src/tensorlbm/diff3d_envelope.py`、`development/verification/difflbm3d-envelope/bench_difflbm3d_envelope.py`、
 `tests/test_diff3d_envelope.py`。
 
 ### fail_stage / failure_reason（256³ 端到端）

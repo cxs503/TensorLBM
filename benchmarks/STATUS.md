@@ -1,6 +1,6 @@
 # Benchmark status (generated 2026-10-05, after the 22-agent marine sweep)
 
-verified: **94** | pending: **64**  (counts machine-refreshed by `benchmarks/status_ledger.py --write`)
+verified: **94** | pending: **65**  (counts machine-refreshed by `benchmarks/status_ledger.py --write`)
 
 These are **directory inventory counts**, not counts of scientifically validated LBM capabilities.
 See [the validation matrix](validation_matrix/STATUS_MATRIX.md) for numeric verdicts and separately admitted LBM benchmark passes. Synthetic, reference-only and correlation-only results cannot supply those passes.
@@ -63,6 +63,7 @@ are re-audited from their cited sources by `validation_matrix/reference_audit.py
 | case | status / blocker |
 |---|---|
 | `aircraft_icing_rg15_ipw2` | RG-15 IPW2 3 official cases: G3 FAIL 3.03e-02 (per-bin closure, warmup-window), G11a FAIL 10.1% (input reconstruction); MCCS D1 area ratio 0.14-0.32x model-class gap; per-bin beta curves empty (library asymmetry) |
+| `sphere_drag_re_sweep` | Historical Re=10 short run failed. [Pending case and evidence](pending/sphere_drag_re_sweep/README.md). |
 | `backward_step` | mode K fix (pre-stream BB + non-eq sponge) kills the acoustic standing wave (drift 4e-2 -> 2e-7/step); near-wall travelling artefact remains -> X1 not plateaued |
 | `blasius_flat_plate` | domain height / exit BC / virtual-LE all REFUTED; residual = leading-edge near-field acceleration + inlet transient (le=100 -> +12.1%) |
 | `bstep_3d` | in progress |
@@ -108,7 +109,7 @@ are re-audited from their cited sources by `validation_matrix/reference_audit.py
 <!-- STATUS_LEDGER:BEGIN -->
 ### verified 机器台账（自动生成，勿手改）
 
-verified 目录 **94** · STATUS.md 人工表已写 note 的 **39** · advertised header verified=94 pending=64
+verified 目录 **94** · STATUS.md 人工表已写 note 的 **39** · advertised header verified=94 pending=65
 
 人工表未覆盖 **55** 个目录（notes 待补；下表由目录扫描生成，覆盖=该目录是否已出现在上方人工表）：
 

@@ -40,8 +40,8 @@ src/tensorlbm/amr_composite2d.py   # 复合网格 D2Q9 BGK 求解器（新增）
   ├─ _crossing_fluxes()             # 界面通量账本（含对角/角点耦合，逐面精确）
   └─ _inject()                      # reflux 修正（局部平衡微扰，质量/动量精确）
 src/tensorlbm/amr_flux_verification.py  # 三案例 + 判据（新增）
-scripts/run_p40n02_amr_case.py          # 单案例运行器（可并行/上集群）
-scripts/assemble_p40n02_report.py       # 汇总数字 + 出图（本报告数字源）
+development/verification/p40_n02_amr_flux/run_p40n02_amr_case.py          # 单案例运行器（可并行/上集群）
+development/verification/p40_n02_amr_flux/assemble_p40n02_report.py       # 汇总数字 + 出图（本报告数字源）
 ```
 
 ### 2.2 reflux 修正（Berger–Colella 1989 通量平均）
@@ -61,6 +61,8 @@ scripts/assemble_p40n02_report.py       # 汇总数字 + 出图（本报告数�
 上一轮把细 patch 的结果整体限制回粗网格、并只在粗网格上量能量，既无界面账本也无通量修正：守恒靠构造，精度受单侧 Filippova–Hänel 交换限制（TG L2 9.78 %、方腔中心线偏差 ~73 %）。本轮改为真正的复合网格（粗格挖洞 + 细 patch + 双向交换 + 通量账本），并把界面格式、reflux、墙边界分层验证。
 
 ## 3. 计算结果
+
+> 归档说明：保留历史报告的指标与图路径。当前 Git 树缺少原始运行 JSON 和图。
 
 ### 3.1 守恒（判据 a / e）
 
@@ -148,7 +150,7 @@ scripts/assemble_p40n02_report.py       # 汇总数字 + 出图（本报告数�
 | 圆柱原始数据 | `artifacts/p40n02/cylinder_amr.json`, `artifacts/p40n02/cylinder_uniform.json` |
 | 求解器 | `src/tensorlbm/amr_composite2d.py` |
 | 验证面 | `src/tensorlbm/amr_flux_verification.py` |
-| 运行/汇总脚本 | `scripts/run_p40n02_amr_case.py`, `scripts/assemble_p40n02_report.py` |
+| 运行/汇总脚本 | `development/verification/p40_n02_amr_flux/run_p40n02_amr_case.py`, `development/verification/p40_n02_amr_flux/assemble_p40n02_report.py` |
 | 测试 | `tests/test_amr_composite2d.py`（23 passed） |
 
-> 本报告由 `scripts/p40n02_report_md.py` 从 `artifacts/p40n02/verification_results.json` 程序化生成，数字零手抄。
+> 本报告由 `development/verification/p40_n02_amr_flux/p40n02_report_md.py` 从 `artifacts/p40n02/verification_results.json` 程序化生成，数字零手抄。

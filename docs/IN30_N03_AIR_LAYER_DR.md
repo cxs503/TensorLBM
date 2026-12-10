@@ -1,7 +1,7 @@
 # IN30-N03 · 船底气层/微气泡减阻：覆盖率-减阻率-净功率收益闭包（LBM 两相）
 
 **模块**：`src/tensorlbm/air_layer_drag/`（新建领域包） ·
-**驱动**：`scripts/air_layer_drag_campaign.py` ·
+**驱动**：`development/verification/in30-n03-air-layer-drag/air_layer_drag_campaign.py` ·
 **数据**：`artifacts/air_layer_drag/results.json`（sha256
 `5bccc0d16d6edbe0…`）·
 **墙钟** 2.8 s · **判据证据等级**：见第 6 节逐条。
@@ -214,7 +214,7 @@ DR 序列：0.3496, 0.3794, 0.3715, 0.3753, 0.364；
 ## 7 复现
 
 ```bash
-python scripts/air_layer_drag_campaign.py --procs 16      # 全量（约 8 min / 16 核）
-python scripts/air_layer_drag_literature_check.py          # 闸 (e)
+python development/verification/in30-n03-air-layer-drag/air_layer_drag_campaign.py --procs 16      # 全量（约 8 min / 16 核）
+python development/verification/in30-n03-air-layer-drag/air_layer_drag_literature_check.py          # 闸 (e)
 pytest tests/test_air_layer_drag.py -q                     # 闸 (a)(b)(c)+经济性
 ```

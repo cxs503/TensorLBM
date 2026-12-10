@@ -88,6 +88,10 @@ figures/*.png        density fields with detected structures, error and converge
 out/                 raw fields (npz, float32) + normal_shock.json produced by the runner
 ```
 
+## Evidence provenance
+
+The six checked-in figures were regenerated from the archived simulation fields. The [replay receipt](../../../docs/architecture/migrations/p19n04-compressible-shock-figures-2026-12-07.json) records input and figure checksums and the replay of 11 of 12 passing gates. FFS-02 remains above its 1° threshold. Scientific acceptance from a fresh simulation remains unevaluated.
+
 ## Reproduce
 
 ```bash

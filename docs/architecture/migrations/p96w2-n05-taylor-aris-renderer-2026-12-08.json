@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "base_main": "04fde4d99f920bd300fa707a30d8f43e1c11ef04",
+  "base_main_tree": "cdc0a6b1f5c8a131f6b71980bd475c9df2a0f852",
+  "pr_head": "8999b2c1b15394d369de2cff7df9948014e9d040",
+  "previous_candidate": "61a754bbdad983df254b8b854550a42cc48614d7",
+  "top_level_directories_on_main": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_on_main": 381,
+  "tracked_scripts_in_previous_candidate": 373,
+  "tracked_scripts_after": 372,
+  "registered_case": "xval:p96w2_n05_taylor_aris_history",
+  "entries": [
+    {
+      "old_path": "scripts/gen_taylor_aris_figures.py",
+      "new_path": "development/verification/p96w2_n05_taylor_aris/gen_taylor_aris_figures.py",
+      "original_size_bytes": 4950,
+      "original_git_blob": "00cb91c87b78bab90f8b4fb47a54461fd9f8281a",
+      "original_sha256": "9fc15f70472e66bdf5fe88e8748e3be346b1abf0c30f193ae30df49ea452ed4a",
+      "git_mode": "100644",
+      "candidate_sha256": "e1972d913df8aace3abf1d2f171c56f8b99dad83af92e0850ad7f82a061f61a0",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04fde4d99f920bd300fa707a30d8f43e1c11ef04/scripts/gen_taylor_aris_figures.py"
+    },
+    {
+      "old_path": "docs/p96w2_n05_taylor_aris_report.md",
+      "new_path": "docs/p96w2_n05_taylor_aris_report.md",
+      "original_size_bytes": 5612,
+      "original_git_blob": "0659746ae8856ecb2525cec954aa0961418962d2",
+      "original_sha256": "2d90bb895203cd7b6b9f34be3dc9149dfb1404b0a319427c339a152e1004a896",
+      "git_mode": "100644",
+      "candidate_sha256": "d872930486acc27f97444f909780e92c1e17cb3c5b06de1afe49ff02f370a189",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04fde4d99f920bd300fa707a30d8f43e1c11ef04/docs/p96w2_n05_taylor_aris_report.md"
+    },
+    {
+      "old_path": "docs/assets/taylor-aris/p96w2_n05/figures.json",
+      "new_path": "docs/assets/taylor-aris/p96w2_n05/figures.json",
+      "original_size_bytes": 312764,
+      "original_git_blob": "b107189d33b9869a463214a3f35c3bf3f5fbd3f4",
+      "original_sha256": "f016fa69f670f67363a3a8cdc9d026c61b2e315f0cba220ba461c9e08dfa4be9",
+      "git_mode": "100644",
+      "candidate_sha256": "f016fa69f670f67363a3a8cdc9d026c61b2e315f0cba220ba461c9e08dfa4be9",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04fde4d99f920bd300fa707a30d8f43e1c11ef04/docs/assets/taylor-aris/p96w2_n05/figures.json"
+    },
+    {
+      "old_path": "docs/architecture/target_repository_layout.md",
+      "new_path": "docs/architecture/target_repository_layout.md",
+      "original_size_bytes": 52131,
+      "original_git_blob": "0d07384f936c99391fcde3f035ab1e785b012c69",
+      "original_sha256": "4a1481dddf560839e8c952392294fd9628f502ceeba24a71b7e5632eba8c9a36",
+      "git_mode": "100644",
+      "candidate_sha256": "3ae173c5f035c7d5172a8ca3fcf0329268d78e77747f0e349bdd79245f748e28",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/04fde4d99f920bd300fa707a30d8f43e1c11ef04/docs/architecture/target_repository_layout.md"
+    }
+  ],
+  "dependencies": {
+    "analysis": [
+      "src/tensorlbm/scalar.py",
+      "tests/test_scalar_taylor_aris.py"
+    ],
+    "renderer_runtime": [
+      "Matplotlib",
+      "NumPy"
+    ],
+    "renderer_required_inputs": [
+      "artifacts/p96w2_n05/c1_D0.0200.json",
+      "artifacts/p96w2_n05/c1_D0.0500.json",
+      "artifacts/p96w2_n05/c1_D0.1000.json",
+      "artifacts/p96w2_n05/c2_calibration.json",
+      "artifacts/p96w2_n05/c3_Pe10.json",
+      "artifacts/p96w2_n05/c4_early_shear.json"
+    ]
+  },
+  "compatibility": {
+    "published_report": "docs/p96w2_n05_taylor_aris_report.md",
+    "published_figure_manifest": "docs/assets/taylor-aris/p96w2_n05/figures.json",
+    "original_figure_manifest_ledger": "docs/architecture/migrations/figures-root-retirement-2026-11-21.json",
+    "entrypoint_from_checkout": "python development/verification/p96w2_n05_taylor_aris/gen_taylor_aris_figures.py",
+    "input_directory": "artifacts/p96w2_n05",
+    "output_directory": "outputs/figures/p96w2_n05",
+    "old_launch_path": "The original tool is available at the commit-pinned URL in entries.",
+    "source_check": "Reversing only the two repository-relative path expressions reproduces the original renderer byte for byte."
+  },
+  "verified_existing_pngs": [
+    {
+      "name": "c1_diffusion_validation",
+      "sha256": "da8cb0a3c3d0c9c86746c6adf281fa8ae51a303d6aa0a07e21846b3c34d9b74b",
+      "dimensions": [
+        1050,
+        701
+      ]
+    },
+    {
+      "name": "c2_numerical_diffusion",
+      "sha256": "14ab9022c797d946ceb15e4155523135444b7898c2af583a5ffb4cb8edecc60c",
+      "dimensions": [
+        1017,
+        701
+      ]
+    },
+    {
+      "name": "c3_taylor_aris",
+      "sha256": "e4b12cae092da7cd0c19fdf3bd69c5437c66345278bf578c86c1deb7f404bff7",
+      "dimensions": [
+        1050,
+        730
+      ]
+    },
+    {
+      "name": "c4_early_shear",
+      "sha256": "1b5aef8a0c18909b1a67123c8003cf76307aced71355211cda366c38b3af73ee",
+      "dimensions": [
+        1049,
+        702
+      ]
+    }
+  ],
+  "renderer_path_check": "Imported before and after in an isolated checkout using real dependencies. Both resolve identical input and output directories. The four original PNGs were decoded and verified without running a simulation.",
+  "original_raw_data_revisions_checked": [
+    "04fde4d99f920bd300fa707a30d8f43e1c11ef04",
+    "8999b2c1b15394d369de2cff7df9948014e9d040",
+    "551bc1e64d7876afe998196c8f074f44304cad6b"
+  ],
+  "missing_original_outputs": [
+    "artifacts/p96w2_n05/c1_D0.0200.json",
+    "artifacts/p96w2_n05/c1_D0.0500.json",
+    "artifacts/p96w2_n05/c1_D0.1000.json",
+    "artifacts/p96w2_n05/c2_calibration.json",
+    "artifacts/p96w2_n05/c3_Pe10.json",
+    "artifacts/p96w2_n05/c4_early_shear.json",
+    "artifacts/p96w2_n05/c2_calibration.csv",
+    "artifacts/p96w2_n05/c2_working_domain.json",
+    "artifacts/p96w2_n05/c5_conservation.json",
+    "artifacts/p96w2_n05/c6_grid_consistency.json",
+    "artifacts/p96w2_n05/c7a_U_zero.json",
+    "artifacts/p96w2_n05/c7b_D_zero.json",
+    "artifacts/p96w2_n05/summary.json"
+  ],
+  "scientific_acceptance": "not_evaluated"
+}

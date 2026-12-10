@@ -3,7 +3,7 @@
 
 This is the *case-pool* integration caller of the method-selection capability:
 it drives the same arm runner that produced the published matrix
-(``xval/benchmark_method_selection/run_arm.py::run_arm``) and routes the
+(``development/verification/benchmark_method_selection/run_arm.py::run_arm``) and routes the
 collision step through the library selection module
 (``tensorlbm.method_selection.select_collision``), so the selection decision and
 the kernel call share one path with the solver.
@@ -27,7 +27,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "src"))
-sys.path.insert(0, str(REPO / "xval" / "benchmark_method_selection"))
+sys.path.insert(0, str(REPO / "development/verification/benchmark_method_selection"))
 
 from tensorlbm.method_selection import select_collision  # noqa: E402
 from run_arm import ARMS, run_arm  # noqa: E402
@@ -35,7 +35,7 @@ from run_arm import ARMS, run_arm  # noqa: E402
 ART = REPO / "artifacts" / "case_xval_method_selection"
 
 #: pool grid: the two recorded selections (A1 MRT+sponge, A2 BGK) at a smoke
-#: resolution.  The full matrix lives in xval/benchmark_method_selection.
+#: resolution.  The full matrix lives in development/verification/benchmark_method_selection.
 POOL_GRID = [
     {"tag": "a1_mrt_sponge_d6", "arm": "A1", "D": 6, "steps": 1200},
     {"tag": "a2_bgk_d6", "arm": "A2", "D": 6, "steps": 1200},

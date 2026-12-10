@@ -113,7 +113,6 @@ QUICK: dict[str, Any] = {
     "eos_anchor": {"n": 64, "steps": 3000},
     "flat": {"ny": 96, "nx": 8, "steps": 3000, "checkpoints": [1500, 3000], "slab_half": 24.0},
     "tau": 1.0,
-    "tau": 1.0,
 }
 
 

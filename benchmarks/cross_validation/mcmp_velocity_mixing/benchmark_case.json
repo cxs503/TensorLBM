@@ -30,7 +30,8 @@
     "development/verification/mcmp_velocity_mixing/artifacts/tables.md"
   ],
   "reference_files": [
-    "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
+    "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py",
+    "development/verification/mcmp_velocity_mixing/reference/analytic.py"
   ],
   "results": [
     "development/verification/mcmp_velocity_mixing/artifacts/result.json",

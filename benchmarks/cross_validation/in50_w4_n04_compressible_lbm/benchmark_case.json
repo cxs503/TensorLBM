@@ -1,0 +1,43 @@
+{
+  "scope": "Historical IN50-W4-N04 NACA0012 and N-wave verification. Three drag gates failed, experimental comparisons were withheld, and current scientific acceptance is unevaluated.",
+  "criteria": {
+    "historical_passed": 17,
+    "historical_total": 20,
+    "historical_failed_gates": [
+      "G4-SPURIOUS-DRAG",
+      "G8-GCI-ma0.3_alpha2-cd",
+      "G8-GCI-ma0.85_alpha0-cd"
+    ],
+    "historical_experimental_comparison": "withheld",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/in50_w4_n04_compressible_lbm/run_in50_w4_n04.py",
+    "development/verification/in50_w4_n04_compressible_lbm/report_in50_w4_n04.py",
+    "tests/test_compressible_lbm.py",
+    "src/tensorlbm/compressible/convergence.py"
+  ],
+  "config": [],
+  "reference_files": [],
+  "documentation": [
+    "docs/IN50_W4_N04_COMPRESSIBLE_LBM.md"
+  ],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/in50-w4-n04-compressible-report-tools-2026-12-08.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The original machine-readable verdict, raw campaign runs and seven original figure files are absent from the inspected main tree.",
+    "missing_original_results": [
+      "artifacts/compressible_lbm/result.json",
+      "artifacts/compressible_lbm/gates_verified.json",
+      "artifacts/compressible_lbm/figures/fig1_cl_cd_vs_alpha.png",
+      "artifacts/compressible_lbm/figures/fig2_lift_slope_vs_ma.png",
+      "artifacts/compressible_lbm/figures/fig3_cp_transonic_grids.png",
+      "artifacts/compressible_lbm/figures/fig4_grid_convergence.png",
+      "artifacts/compressible_lbm/figures/fig5_nwave_signature.png",
+      "artifacts/compressible_lbm/figures/fig6_boom_vs_ackeret.png",
+      "artifacts/compressible_lbm/figures/fig7_mach_field_transonic.png"
+    ]
+  }
+}
