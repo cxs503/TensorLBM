@@ -6,6 +6,11 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P127W2-N04 compressible-flow ledger](migrations/p127w2-n04-compressible-boom-toolchain-2026-12-11.json)
+places the airfoil runner with its case and archives the historical payload builder.
+The published command, report and six figures remain accessible. The original
+raw run files are absent from the inspected main tree.
+
 The [m31196 sphere comparison ledger](migrations/m31196-sphere-cg-intake-2026-12-10.json)
 archives the timing probe and distinguishes the two historical comparison points
 from the four-Reynolds sweep whose output is missing.
