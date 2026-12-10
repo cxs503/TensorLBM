@@ -1,0 +1,71 @@
+{
+  "benchmark": "LBM-SPHERE-DRAG-RE-SWEEP",
+  "anchor": "BENCH-LBM-SPHERE-DRAG-RE-SWEEP",
+  "mission_id": 31081,
+  "status": "HONEST-FAIL",
+  "force_method": "both",
+  "cases": [
+    {
+      "case": "Re10_D40",
+      "Re": 10.0,
+      "D_cells": 40,
+      "lattice": "D3Q19",
+      "collision": "BGK",
+      "force_method": "both",
+      "u_lb": 0.05,
+      "nu_lb": 0.2,
+      "tau": 1.1,
+      "Ma": 0.0866,
+      "domain_lu": [200, 200, 200],
+      "total_cells": 8000000,
+      "blockage_transverse": 0.2,
+      "pad_D": 2.0,
+      "steps_requested": 100,
+      "steps_done": 100,
+      "diverged": false,
+      "setup_s": 0.92,
+      "run_s": 160.29,
+      "ms_per_step": 1602.92,
+      "ref": {
+        "Stokes": 2.4,
+        "SchillerNaumann": 4.151066,
+        "CliftGauvin": 4.151210
+      },
+      "got": {
+        "Cd_MEM": 6.984276,
+        "Cd_PressureFriction": 5.523502,
+        "Cd_MEM_vs_PF_diff_pct": 20.92,
+        "n_samples": 10,
+        "tail_start": 8
+      },
+      "error_pct": {
+        "Cd_MEM_vs_SN": 68.26,
+        "Cd_PF_vs_SN": 33.06
+      },
+      "output_dir": "runs/sphere_drag_re_sweep/local_test/re10_d40"
+    }
+  ],
+  "verdict": {
+    "Stokes_accuracy": "NOT_TESTED",
+    "Transition_accuracy": "FAIL",
+    "Newton_accuracy": "NOT_TESTED",
+    "Force_method_consistency": "FAIL",
+    "Grid_convergence": "NOT_TESTED",
+    "overall": "HONEST-FAIL"
+  },
+  "failures": [
+    "Cd_MEM=6.98 vs ref=4.15 (error=68%, threshold=5%)",
+    "Cd_PF=5.52 vs ref=4.15 (error=33%, threshold=5%)",
+    "MEM vs PF diff=20.9% (threshold=1%)",
+    "Only 100 steps run for Re=10 (insufficient for convergence)",
+    "Full Re sweep (0.1-1000) not completed due to compute time constraints",
+    "Grid convergence study (D=10,20,40) not completed"
+  ],
+  "notes": [
+    "GeneralSimEngine D3Q19+BGK+BounceBack+MEM produces Cd values significantly higher than Schiller-Naumann/Clift-Gauvin",
+    "MEM and Pressure-Friction methods disagree by 20%+, indicating either numerical issues or insufficient convergence",
+    "The cd_pressure_friction key does not exist in force log; using cd_total instead",
+    "Full sweep requires ~8 cases × 2000-10000 steps each, estimated 2-4 hours on 128 cores",
+    "Compute queue was congested; only partial results obtained"
+  ]
+}
