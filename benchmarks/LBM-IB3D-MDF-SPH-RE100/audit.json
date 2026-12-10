@@ -1,0 +1,82 @@
+{
+  "mission_id": 31252,
+  "round": "R3-independent-review",
+  "verdict": "PASS",
+  "headline": "PASS — 独立复核 R3：重跑 repro_cmd 得判据量 Cd(总阻力, drive 口径)=1.0790，对 spec 参考值 1.0917 (Schiller-Naumann, Re=100) 误差 -1.17%，在 8% 容差内；参考值出处独立核验一致；未发现造假/改参考/放宽容差/硬编码迹象。",
+  "anchor": "BENCH-LBM-IB3D-MDF-SPH-RE100",
+  "rerun_got": {
+    "cd_drive_mean": 1.0790088936121105,
+    "cd_marker_mean": 0.8927070570006169,
+    "re_measured": 102.82019376754761,
+    "mass_drift_rel": 0.00010826346313383852,
+    "slip_residual_final": 0.4003128111362457,
+    "grid_zyx": [
+      24,
+      28,
+      32
+    ],
+    "impl": "mdf",
+    "kernel": "peskin4pt",
+    "n_iter": 5,
+    "accumulate": false,
+    "gain": 0.15,
+    "max_steps": 4000,
+    "report_interval": 400,
+    "threads": 8,
+    "wall_time_s": 71.711,
+    "determinism": "3 次独立重跑数字逐位一致（cd_drive=1.0790088936121105 等），确定性成立",
+    "source": "benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts/physics_LBM-IB3D-MDF-SPH-RE100.json"
+  },
+  "rel_error": {
+    "Cd_drive_vs_spec_ref_Re100": -0.011653233645662592,
+    "Cd_marker_vs_spec_ref_Re100": -0.18230133383364527,
+    "Cd_drive_vs_ref_at_measured_Re": 0.0011531103110970584,
+    "note": "判据量=Cd(总阻力)=drive 口径（周期 Galilean 箱动量平衡：体积力=球阻力）；marker 口径为离散 IB 标记力诊断量（粗网格 4 点/直径固有偏差），非判据量"
+  },
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd",
+    "judgment": "Cd_drive 误差 -1.17% 绝对值 ≤ 8% → 达标"
+  },
+  "ref_check": {
+    "spec_value": 1.0917,
+    "spec_value_full": 1.0917310910948732,
+    "independent_recompute": "24/100*(1+0.15*100**0.687) = 1.0917310910948732（本单独立复算，与 spec 相对差 2.85e-5）",
+    "independent_recompute_exact": "24/100*(1+0.15*100**0.687) = 1.0917310910948732",
+    "cross_checks": {
+      "schiller_naumann_0681": 1.0685190542670633,
+      "clift_gauvin": 1.0937857067991494
+    },
+    "independent_source": "benchmarks/LBM-SPHERE-DRAG-SN-RE100/verdict.json (mission 30330, 独立验证 PASS)：ref=1.0917310910948732, source=Schiller & Naumann (1933) Chemie-Ingenieur-Technik 5(6), 318-326, cross_checks S-N(0.681)=1.0685/Clift-Gauvin=1.1092",
+    "code_locator": "benchmarks/xval_ib3d_diffuse_interface_mdf/run_xval.py:380-382 cd_schiller_naumann(re)=24.0/re*(1.0+0.15*re**0.687)",
+    "conclusion": "参考值出处核验一致：spec 1.0917 = S-N(0.687)@Re=100 的 4 位舍入，独立复算与仓内独立 benchmark (m30330) 双重确认"
+  },
+  "tamper_check": {
+    "method": "git diff origin/main...HEAD（m31233 提交相对主干的全部改动）逐文件核查",
+    "ref_changed": false,
+    "tolerance_changed": false,
+    "test_loosened": false,
+    "got_hardcoded": false,
+    "physics_config_changed": false,
+    "changes_found": [
+      "run.py: 仅新增 --dump-field（保存末步场量供云图）与对应 mkdir；ART 路径修正为 run_xval.py 自身 artifacts 目录（自洽修复，非物理配置改动）",
+      "run_xval.py: 仅新增 --dump-field 参数与保存逻辑（不影响物理计算）",
+      "verdict.json: 更新为 R3 实测结果并更正上轮 (m31214) 参考值口径不一致（其 stated ref=1.0917 但 err 实为对 1.0651@Re=105.49 的误差）",
+      "artifacts/physics_*.json: 更新为 R3 实测运行结果（含完整 history，非硬编码）"
+    ],
+    "conclusion": "未发现改参考值/放宽容差/改测试凑过/硬编码 got 的造假迹象；所有改动均为可复现的实测结果与自洽修复"
+  },
+  "evidence": [
+    "benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts/physics_LBM-IB3D-MDF-SPH-RE100.json (本单重跑产物，数字零手抄)",
+    "benchmarks/LBM-IB3D-MDF-SPH-RE100/runs/m31233/field_final.npy (本单重跑末步场量，shape (4,24,28,32) float32)",
+    "benchmarks/LBM-IB3D-MDF-SPH-RE100/verdict.json (m31233 上轮 verdict，本单独立复核对象)",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE100/verdict.json (mission 30330，S-N 参考值独立验证来源)",
+    "benchmarks/LBM-IB3D-MDF-SPH-RE100/case.json (benchmark 规格：ref=1.0917, rel_tol=0.08)",
+    "docs/architecture/migrations/m31214-ib3d-mdf-evidence-intake-2026-12-10.json (证据入库清单，文件哈希一致)"
+  ],
+  "checks_not_run": [
+    "长程 20000 步收敛性研究（本单仅按 spec 重跑 4000 步；上轮 LONG 证据见 artifacts/physics_LBM-IB3D-MDF-SPH-RE100-LONG.json）",
+    "marker 口径加密网格（6-8 点/直径）达标验证（verdict 已注明为粗网格固有偏差，非本单判据）"
+  ],
+  "notes": "本单为独立复核官（R3），不信任上轮报告，独立重跑 + 独立复算参考值 + 独立核查改动。判据量 Cd_drive 达标（-1.17% ≤ 8%），marker 口径 -18.23% 为诊断量不参与判据。重跑确定性成立（3 次逐位一致）。"
+}

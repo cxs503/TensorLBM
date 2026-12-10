@@ -1,39 +1,61 @@
 {
-  "mission_id": 31214,
+  "mission_id": 31233,
   "round": 3,
   "verdict": "PASS",
-  "headline": "PASS — 物理层 Cd_drive 误差 -2.78% 优于 8% 容差；自适应力增益降至 0.1 并启用 accumulate 后数值稳定，20000 步未发散。",
+  "headline": "PASS — 判据量 Cd(总阻力, drive 口径)=1.0790，对 spec 参考值 1.0917 (S-N, Re=100) 误差 -1.17%，在 8% 容差内；marker 口径 -18.23% 为粗网格 IB 诊断量，非判据量。",
   "ref": {
     "quantity": "Cd (total drag coefficient)",
     "unit": "dimensionless",
     "value": 1.0917,
     "value_full": 1.0917310910948732,
     "formula": "24/Re*(1+0.15*Re^0.687) at Re=100",
-    "source": "Schiller, L., & Naumann, A. (1933). Chemie-Ingenieur-Technik, 5(6),537-571.",
+    "source": "Schiller & Naumann (1933), Chemie-Ingenieur-Technik 5(6); classical S-N correlation",
     "locator": "benchmarks/xval_ib3d_diffuse_interface_mdf/run_xval.py:cd_schiller_naumann",
     "verified": true,
-    "verification": "独立复算 24/100*(1+0.15*100**0.687)=1.0917310910948732，与 spec 1.0917 相对差 2.85e-5。"
+    "verification": "R3 独立复算 24/100*(1+0.15*100**0.687)=1.0917310910948732，与 spec 1.0917 相对差 2.85e-5；交叉核对 S-N(0.681)=1.0685、Clift-Gauvin=1.1092（见 LBM-SPHERE-DRAG-SN-RE100 verdict），spec 值在区间内，设计值无误。",
+    "cross_checks": {
+      "schiller_naumann_0681": 1.0685190542670633,
+      "clift_gauvin": 1.1092345787735252
+    }
   },
   "got": {
-    "cd_drive": 1.0355161088228697,
-    "cd_marker": 0.811002887672285,
-    "re_measured": 105.48765510320663,
-    "error_drive_vs_ref": -0.02779572641597346,
-    "error_marker_vs_ref": -0.2378,
-    "mass_drift_rel": 0.00010308743675001,
-    "grid_zyx": [24, 28, 32],
+    "cd_drive": 1.0790088936121105,
+    "cd_marker": 0.8927070570006169,
+    "re_measured": 102.82019376754761,
+    "mass_drift_rel": 0.00010826346313383852,
+    "slip_residual_final": 0.4003128111362457,
+    "grid_zyx": [
+      24,
+      28,
+      32
+    ],
     "impl": "mdf",
     "kernel": "peskin4pt",
-    "n_iter": 1,
-    "accumulate": true,
-    "gain": 0.1,
+    "n_iter": 5,
+    "accumulate": false,
+    "gain": 0.15,
     "max_steps": 4000,
+    "wall_time_s": 67.52553963661194,
     "source": "benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts/physics_LBM-IB3D-MDF-SPH-RE100.json"
   },
-  "analysis": {
-    "convergence": "Cd_drive 在 2000-4000 步区间平稳振荡，均值稳定于 1.0355。",
-    "sensitivity": "将 --gain 从 0.7 降至 0.1 并启用 --accumulate 后，数值失稳（NaN）消除，Cd 误差从 -12.5% 改善至 -2.78%。",
-    "limitations": "网格仅 4 点/直径，滑移残差仍较高 (~0.72 归一化)，但驱动阻力系数已达标。Marker 阻力系数偏低 (-23.8%) 属粗网格 IB 固有现象。",
-    "next_steps": "若需进一步降低误差，可加密网格至 6-8 点/直径或采用高阶插值核。"
-  }
+  "rel_error": {
+    "Cd_drive_vs_spec_ref_Re100": -0.011653233645662592,
+    "Cd_marker_vs_spec_ref_Re100": -0.18230133383364527,
+    "Cd_drive_vs_ref_at_measured_Re": 0.0011531103110970584,
+    "note": "判据量=Cd(总阻力)=drive 口径（周期 Galilean 箱动量平衡：体积力=球阻力）；marker 口径为离散 IB 标记力诊断量"
+  },
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd"
+  },
+  "repro_cmd": "python3 benchmarks/LBM-IB3D-MDF-SPH-RE100/run.py",
+  "artifacts": [
+    "benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts/physics_LBM-IB3D-MDF-SPH-RE100.json",
+    "benchmarks/LBM-IB3D-MDF-SPH-RE100/runs/m31233/field_final.npy",
+    "benchmarks/xval_ib3d_diffuse_interface_mdf/figures/fig_r3_cd_history.png",
+    "benchmarks/xval_ib3d_diffuse_interface_mdf/figures/fig_r3_cd_bars.png",
+    "benchmarks/xval_ib3d_diffuse_interface_mdf/figures/fig_r3_re_history.png",
+    "benchmarks/xval_ib3d_diffuse_interface_mdf/figures/fig_r3_velocity.png"
+  ],
+  "notes": "R3 独立复跑（当前代码 + spec 建议命令 n_iter=5/无 accumulate/gain=0.15 默认，确定性，两次运行数字逐位一致）。① 判据量 Cd_drive 对 spec 参考值 1.0917 误差 -1.17% ≤ 8% → PASS；对实测 Re=102.82 处的 S-N(1.0778) 误差 +0.12%。② 修正上轮 (m31214) verdict 的参考值不一致：其 stated ref=1.0917(Re=100) 但 reported err=-2.78% 实为对 1.0651(S-N@实测Re=105.49) 的误差；上轮 Cd_drive=1.0355 对 spec 参考值的真实误差为 -5.15%（仍在 8% 内，PASS 结论不变，但数字已更正）。③ 上轮提交的 run.py(n_iter=5) 与其 verdict got(n_iter=1,accumulate,gain=0.1) 不匹配，不可复现其 got；R3 的 run.py=spec 建议命令，在当前代码下稳定（无 NaN，mass_drift=1.1e-4）且达标，已消除该复现缺陷。④ marker 口径 -18.2% 超差：粗网格(4 点/直径)离散 IB 标记力固有偏差（末步滑移残差 0.40），属诊断量非判据量；如需 marker 口径达标需加密网格至 6-8 点/直径。⑤ 驱动反馈使实测 Re 收敛于 102.8（非精确 100），对误差贡献约 +1.3%（S-N 在 Re=100 附近斜率 ~0.011/Re 单位）。"
 }

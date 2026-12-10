@@ -486,6 +486,8 @@ def stage_physics(args) -> dict:
 
         if step % args.report_interval == 0:
             rho, ux, uy, uz = macroscopic3d(f)
+            if args.dump_field and step == args.max_steps:
+                np.save(args.dump_field, np.asarray(np.stack([rho, ux, uy, uz])))
             u_fluid = float((ux * fluid).sum() / fluid.sum())
             drive_force = g * float(rho.sum() * 0.0) + g * float((rho * fluid).sum())
             cd_marker = tl.drag_coefficient(
@@ -639,6 +641,8 @@ def main(argv=None) -> int:
     parser.add_argument("--gain", type=float, default=0.15)
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--tag", default="")
+    parser.add_argument("--dump-field", default="",
+                         help="if set, save the final-step (rho,ux,uy,uz) stack as .npy to this path")
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--output", type=Path, help="Physics JSON destination")
     args = parser.parse_args(argv)
