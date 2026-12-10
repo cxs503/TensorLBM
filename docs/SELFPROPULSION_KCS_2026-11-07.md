@@ -1,7 +1,9 @@
 # KCS 船–桨自航因子预测（Fr = 0.26）：体积力等效盘 + 伴流分数/推力减额/相对旋转效率分解
 
 **节点**：IN23-N02（战役 DAG，物理域：推进） · **仓库**：TensorLBM · **分支**：`agent/m5095`
-**日期**：2026-11-07 · **代码**：`src/tensorlbm/selfpropulsion.py` · **驱动**：`scripts/selfpropulsion_kcs.py`
+**日期**：2026-11-07 · **代码**：`src/tensorlbm/selfpropulsion.py` · **驱动**：`development/verification/in23_n02_kcs_selfpropulsion/selfpropulsion_kcs.py`
+[案例索引](../benchmarks/cross_validation/kcs_selfpropulsion_history/README.md) · [原始交付版本](https://github.com/cxs503/TensorLBM/tree/a51376c4fcc4d923150908354d5ad9cf29de0707/scripts)
+
 **证据文件**：`artifacts/selfpropulsion_kcs/selfpropulsion_kcs.json`、`tunnel.json`、`fig_*.png`
 
 ---
@@ -146,10 +148,10 @@ P_E = R_T V,  P_T = T V_A = T V(1−w),  P_D = 2π n Q
 
 ```bash
 export PYTHONPATH=$PWD/src
-python scripts/selfpropulsion_kcs.py tunnel  --out artifacts/selfpropulsion_kcs/tunnel.json \
+python development/verification/in23_n02_kcs_selfpropulsion/selfpropulsion_kcs.py tunnel  --out artifacts/selfpropulsion_kcs/tunnel.json \
        --nz 30 --ny 40 --nx 104 --radius 8 --thrust 0.15 --torque 0.02 --steps 6000
-python scripts/selfpropulsion_kcs.py analyze --out artifacts/selfpropulsion_kcs
-python scripts/selfpropulsion_figures.py
+python development/verification/in23_n02_kcs_selfpropulsion/selfpropulsion_kcs.py analyze --out artifacts/selfpropulsion_kcs
+python development/verification/in23_n02_kcs_selfpropulsion/selfpropulsion_figures.py
 python -m pytest tests/test_selfpropulsion.py -q      # 23 passed
 ```
 

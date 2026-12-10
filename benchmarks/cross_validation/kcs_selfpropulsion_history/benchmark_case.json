@@ -1,0 +1,48 @@
+{
+  "scope": "Historical KCS/KP505 model-scale study. The published report records a reduced power-chain prediction and actuator-disk tunnel evidence. The original raw case bundle is unavailable.",
+  "criteria": {
+    "historical_relative_error_limits": {
+      "wake_fraction": 0.1,
+      "thrust_deduction": 0.15,
+      "eta_H_consistency": 0.05
+    },
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/selfpropulsion.py",
+    "src/tensorlbm/ship_cad.py",
+    "tests/test_selfpropulsion.py",
+    "development/verification/in23_n02_kcs_selfpropulsion/selfpropulsion_docs.py",
+    "development/verification/in23_n02_kcs_selfpropulsion/selfpropulsion_figures.py",
+    "development/verification/in23_n02_kcs_selfpropulsion/selfpropulsion_kcs.py",
+    "development/verification/in23_n02_kcs_selfpropulsion/selfpropulsion_report.py"
+  ],
+  "documentation": [
+    "benchmarks/cross_validation/kcs_selfpropulsion_history/README.md",
+    "docs/SELFPROPULSION_KCS_2026-11-07.md"
+  ],
+  "references": [
+    "SIMMAN 2010 KCS/KP505 measurements and ITTC-57 correlation as cited in the published report."
+  ],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/in23-n02-kcs-selfpropulsion-tools-2026-12-10.json"
+  ],
+  "historical_evidence_gap": {
+    "missing_figures": [
+      "fig_openwater.png",
+      "fig_loading.png",
+      "fig_tunnel.png",
+      "fig_power_chain.png",
+      "fig_selfprop.png"
+    ],
+    "reason": "The historical tunnel, hull, model result and figure bundle do not appear in the original delivery or main trees.",
+    "missing_original_results": [
+      "artifacts/selfpropulsion_kcs/selfpropulsion_kcs.json",
+      "artifacts/selfpropulsion_kcs/tunnel.json",
+      "artifacts/selfpropulsion_kcs/hull_potential.json"
+    ]
+  },
+  "config": [],
+  "reference_files": []
+}
