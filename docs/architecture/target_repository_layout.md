@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m17996 reference availability ledger](migrations/m17996-negative-oss-reference-2026-12-10.json)
+places the historical driver under development and makes the published report and
+original comparison and withheld results accessible through the case registry.
+
 The [m31158 Porter review ledger](migrations/m31158-porter-r3-review-intake-2026-12-10.json)
 retains the original R2 verdict and separates the R3 Guo flux comparison
 from the independent rejection of the Porter capability.

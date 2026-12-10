@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "59305de474279a02f618ad70606c102528164a8b",
+  "baseline_tree": "8f647ddfe484d2d27d0b9808db78466d413e347e",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_roots": [],
+  "scripts_tracked_files_before": 328,
+  "scripts_tracked_files_after": 327,
+  "entries": [
+    {
+      "old_path": "scripts/xval_negative_no_oss_reference.py",
+      "new_path": "development/verification/m17996_negative_oss_reference/xval_negative_no_oss_reference.py",
+      "original_git_blob": "dc817f7bb767d290fe6b6458e04a36be90ee1937",
+      "original_sha256": "2e1f3e4e3602f00f5827d8c756163ca8b190b225cb3b1cb10af1c0663295ca49",
+      "candidate_sha256": "8e61d4a0cd8eb701dafc56069fd7da712803cb21cd90929c24148bd12b7b083f"
+    },
+    {
+      "old_path": "docs/xval_negative_no_oss_reference_report.md",
+      "new_path": "docs/xval_negative_no_oss_reference_report.md",
+      "original_git_blob": "f0f51f1fdf0715defd59b261cf6a714e45693f01",
+      "original_sha256": "54a6d71fa656107d14634cc35a46c557e477d227be50abb4122372d222a9d083",
+      "candidate_sha256": "466941c416945e4d059163a29925036d1ddf2be3b508829b03e3aa608497e8a8"
+    }
+  ],
+  "compatibility": {
+    "historical_command_source": "https://github.com/cxs503/TensorLBM/blob/59305de474279a02f618ad70606c102528164a8b/scripts/xval_negative_no_oss_reference.py",
+    "stable_report": "docs/xval_negative_no_oss_reference_report.md",
+    "runner": "development/verification/m17996_negative_oss_reference/xval_negative_no_oss_reference.py",
+    "default_output_directory": "artifacts/xval_negative_no_oss_reference",
+    "help_output_sha256_before_and_after": "fca38291a115217da6b65f36485f81dc855709c0a7f0e319d6442b305d4ecbfe",
+    "cli_exit_code_before_and_after": 0,
+    "dependencies": [
+      "src/tensorlbm/xval/case_spec.py",
+      "src/tensorlbm/xval/metrics.py",
+      "src/tensorlbm/xval/oss_reference.py",
+      "src/tensorlbm/xval/runners.py",
+      "NumPy, PyTorch and the historical lbmpy installation for full execution"
+    ]
+  },
+  "historical_evidence": {
+    "directory": "docs/board_audit/m18157",
+    "original_git_tree_unchanged": "cda1e1ff4606f18a46dac278e3b3d0f081166a4f",
+    "indexed_tracked_files": 58,
+    "registered_case": "xval:negative_no_oss_reference",
+    "recorded_comparisons": 16,
+    "rechecked_passing_comparisons": 16,
+    "original_limit_pct": 15.0,
+    "largest_recorded_lbmpy_error_pct": 0.1559744837051892,
+    "withheld_capabilities": 6,
+    "missing_individual_cell_records": [
+      "sens_tau_1.00",
+      "sens_u0_0.020"
+    ],
+    "scope": "Offline comparison of stored KPI values with their original thresholds."
+  },
+  "retained_roots": {
+    "scripts": "Other historical and active command consumers remain.",
+    "xval": "Published report URLs and coupled runners remain.",
+    "models": "SUBOFF original-data inference and public default compatibility remain open."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

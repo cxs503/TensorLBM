@@ -15,7 +15,7 @@ Runs the predeclared design of
 
 Usage
 -----
-    python scripts/xval_negative_no_oss_reference.py --out artifacts/xval_negative_no_oss_reference
+    python development/verification/m17996_negative_oss_reference/xval_negative_no_oss_reference.py --out artifacts/xval_negative_no_oss_reference
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ from typing import Any
 
 import numpy as np
 
-_ROOT = Path(__file__).resolve().parents[1]
+_ROOT = Path(__file__).resolve().parents[3]
 if str(_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(_ROOT / "src"))
 
@@ -432,7 +432,7 @@ repo: TensorLBM · mission 17996 · branch `agent/m17996`
    - `XvalReferenceGate`：PASS / FAIL / **WITHHELD** 判定机。规则：参考不可解析 → 一律 WITHHELD 并附 negative-knowledge payload；可解析 → 全部 KPI <15% 才 PASS。**代码里不存在"无参考也能 PASS"的分支**。
    - `negative_knowledge_payloads()`：按 `/tensor/negative-knowledge/register` 的 `RegisterRequest` 形状产出条目（title / hypothesis / failure_kind=`hypothesis_falsified`（平台台账枚举；语义=“该能力可直接对标 OSS”的假设被证伪） / falsification_evidence / keywords / domain_tags / source_artifacts）。
 2. `src/tensorlbm/xval/runners.py`（扩展）：新增 `run_lbmpy()` OSS 适配器，消费**同一个** `TG2DSpec`，写出与 in-house 臂同名同格式的 `k_history_*.csv` / `field_*.csv` / `run_info_*.json`；数组索引在进出适配器时按 pystencils 的 `[ix,iy]` ↔ 我们的 `[iy,ix]` 规则转置，并用 step-0 场比对做**朝向自检**（见 ⑤）。
-3. `scripts/xval_negative_no_oss_reference.py`（新）：按 predeclared 设计跑 {len(records)} 个设计格 × 2 臂，算 KPI，过闸门，出图出表。
+3. `development/verification/m17996_negative_oss_reference/xval_negative_no_oss_reference.py`（新）：按 predeclared 设计跑 {len(records)} 个设计格 × 2 臂，算 KPI，过闸门，出图出表。
 
 判据（动手前写死在 `docs/board_audit/m18157/evidence/predeclared.json`）：owner 带 15%；紧目标 5%；γ_K 拟合窗口固定 K/K0∈[0.2,0.9]；单臂 400 步、sample_every=10、每臂 wall 预算 600 s。
 
@@ -499,7 +499,7 @@ repo: TensorLBM · mission 17996 · branch `agent/m17996`
 **复现命令**
 
 ```
-python scripts/xval_negative_no_oss_reference.py --out artifacts/xval_negative_no_oss_reference
+python development/verification/m17996_negative_oss_reference/xval_negative_no_oss_reference.py --out artifacts/xval_negative_no_oss_reference
 python -m pytest tests/test_xval_oss_reference.py -q
 ```
 """

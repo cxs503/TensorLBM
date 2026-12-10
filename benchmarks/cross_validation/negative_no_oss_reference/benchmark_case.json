@@ -1,0 +1,88 @@
+{
+  "scope": "Historical m17996 D2Q9/SRT Taylor–Green comparisons and negative reference availability, with the m18157 independent audit. Six capability comparisons were withheld and the record does not evaluate the current checkout.",
+  "criteria": {
+    "original_comparison_limit_pct": 15.0,
+    "unresolved_reference": "Withhold when the local probe did not resolve a usable reference for the capability.",
+    "protocol": "docs/board_audit/m18157/evidence/predeclared.json"
+  },
+  "source": [
+    "development/verification/m17996_negative_oss_reference/xval_negative_no_oss_reference.py"
+  ],
+  "config": [
+    "docs/board_audit/m18157/evidence/predeclared.json"
+  ],
+  "documentation": [
+    "benchmarks/cross_validation/negative_no_oss_reference/README.md",
+    "docs/xval_negative_no_oss_reference_report.md",
+    "docs/board_audit/m18157/evidence/REPORT.md",
+    "docs/board_audit/m18157/report_markdown.md"
+  ],
+  "reference_files": [
+    "docs/board_audit/m18157/evidence/oss_reference_probe.json"
+  ],
+  "references": [
+    {
+      "title": "lbmpy 2.0 reference environment recorded by m17996",
+      "source": "docs/board_audit/m18157/evidence/oss_reference_probe.json"
+    }
+  ],
+  "results": [
+    "docs/board_audit/m18157/evidence/summary.json",
+    "docs/board_audit/m18157/verify_output.json",
+    "docs/board_audit/m18157/evidence/cells/conv_n128/cell_result.json",
+    "docs/board_audit/m18157/evidence/cells/conv_n32/cell_result.json",
+    "docs/board_audit/m18157/evidence/cells/main/cell_result.json",
+    "docs/board_audit/m18157/evidence/cells/matched_n128/cell_result.json",
+    "docs/board_audit/m18157/evidence/cells/sens_tau_0.70/cell_result.json",
+    "docs/board_audit/m18157/evidence/cells/sens_u0_0.100/cell_result.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m17996-negative-oss-reference-2026-12-10.json",
+    "docs/board_audit/m18157/evidence.json",
+    "docs/board_audit/m18157/evidence/capability_coverage.json",
+    "docs/board_audit/m18157/evidence/cells/conv_n128/lbmpy/k_history_lbmpy.csv",
+    "docs/board_audit/m18157/evidence/cells/conv_n128/lbmpy/run_info_lbmpy.json",
+    "docs/board_audit/m18157/evidence/cells/conv_n128/tensorlbm/k_history_tensorlbm.csv",
+    "docs/board_audit/m18157/evidence/cells/conv_n128/tensorlbm/run_info_tensorlbm.json",
+    "docs/board_audit/m18157/evidence/cells/conv_n32/lbmpy/k_history_lbmpy.csv",
+    "docs/board_audit/m18157/evidence/cells/conv_n32/lbmpy/run_info_lbmpy.json",
+    "docs/board_audit/m18157/evidence/cells/conv_n32/tensorlbm/k_history_tensorlbm.csv",
+    "docs/board_audit/m18157/evidence/cells/conv_n32/tensorlbm/run_info_tensorlbm.json",
+    "docs/board_audit/m18157/evidence/cells/main/lbmpy/field_lbmpy_0.csv",
+    "docs/board_audit/m18157/evidence/cells/main/lbmpy/field_lbmpy_400.csv",
+    "docs/board_audit/m18157/evidence/cells/main/lbmpy/k_history_lbmpy.csv",
+    "docs/board_audit/m18157/evidence/cells/main/lbmpy/run_info_lbmpy.json",
+    "docs/board_audit/m18157/evidence/cells/main/tensorlbm/field_tensorlbm_0.csv",
+    "docs/board_audit/m18157/evidence/cells/main/tensorlbm/field_tensorlbm_400.csv",
+    "docs/board_audit/m18157/evidence/cells/main/tensorlbm/k_history_tensorlbm.csv",
+    "docs/board_audit/m18157/evidence/cells/main/tensorlbm/run_info_tensorlbm.json",
+    "docs/board_audit/m18157/evidence/cells/matched_n128/lbmpy/k_history_lbmpy.csv",
+    "docs/board_audit/m18157/evidence/cells/matched_n128/lbmpy/run_info_lbmpy.json",
+    "docs/board_audit/m18157/evidence/cells/matched_n128/tensorlbm/k_history_tensorlbm.csv",
+    "docs/board_audit/m18157/evidence/cells/matched_n128/tensorlbm/run_info_tensorlbm.json",
+    "docs/board_audit/m18157/evidence/cells/sens_tau_0.70/lbmpy/field_lbmpy_0.csv",
+    "docs/board_audit/m18157/evidence/cells/sens_tau_0.70/lbmpy/field_lbmpy_400.csv",
+    "docs/board_audit/m18157/evidence/cells/sens_tau_0.70/lbmpy/k_history_lbmpy.csv",
+    "docs/board_audit/m18157/evidence/cells/sens_tau_0.70/lbmpy/run_info_lbmpy.json",
+    "docs/board_audit/m18157/evidence/cells/sens_tau_0.70/tensorlbm/field_tensorlbm_0.csv",
+    "docs/board_audit/m18157/evidence/cells/sens_tau_0.70/tensorlbm/field_tensorlbm_400.csv",
+    "docs/board_audit/m18157/evidence/cells/sens_tau_0.70/tensorlbm/k_history_tensorlbm.csv",
+    "docs/board_audit/m18157/evidence/cells/sens_tau_0.70/tensorlbm/run_info_tensorlbm.json",
+    "docs/board_audit/m18157/evidence/cells/sens_u0_0.100/lbmpy/field_lbmpy_0.csv",
+    "docs/board_audit/m18157/evidence/cells/sens_u0_0.100/lbmpy/field_lbmpy_400.csv",
+    "docs/board_audit/m18157/evidence/cells/sens_u0_0.100/lbmpy/k_history_lbmpy.csv",
+    "docs/board_audit/m18157/evidence/cells/sens_u0_0.100/lbmpy/run_info_lbmpy.json",
+    "docs/board_audit/m18157/evidence/cells/sens_u0_0.100/tensorlbm/field_tensorlbm_0.csv",
+    "docs/board_audit/m18157/evidence/cells/sens_u0_0.100/tensorlbm/field_tensorlbm_400.csv",
+    "docs/board_audit/m18157/evidence/cells/sens_u0_0.100/tensorlbm/k_history_tensorlbm.csv",
+    "docs/board_audit/m18157/evidence/cells/sens_u0_0.100/tensorlbm/run_info_tensorlbm.json",
+    "docs/board_audit/m18157/evidence/manifest.json",
+    "docs/board_audit/m18157/evidence/negative_knowledge_payloads.json",
+    "docs/board_audit/m18157/figures/fig1_decay_and_kpi.png",
+    "docs/board_audit/m18157/figures/fig2_report_vs_audit_and_negctl.png",
+    "docs/board_audit/m18157/gen_figs_and_verdict.py",
+    "docs/board_audit/m18157/insert_verdict.sql",
+    "docs/board_audit/m18157/report_m18157.py",
+    "docs/board_audit/m18157/verify_m17996.py"
+  ]
+}
