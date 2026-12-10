@@ -771,3 +771,7 @@ The published report and probe keep their existing paths.
 The [m30182 wall-shear ledger](migrations/m30182-wall-shear-intake-2026-12-10.json)
 places the private publisher with the historical audit and registers both
 preserved summaries. The raw cluster result and two plots remain unavailable.
+
+The [historical campaign publishers ledger](migrations/historical-platform-publication-2026-12-11.json)
+places four mission-specific publication helpers under development and keeps
+the four published report URLs. The ledger records the original runtime dependencies.

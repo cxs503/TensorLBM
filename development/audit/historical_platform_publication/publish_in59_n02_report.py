@@ -17,7 +17,7 @@ import os
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "maneuvering_kcs_cfd"
 DOC = ROOT / "docs" / "IN59_N02_KCS_MANEUVERING_CFD.md"
 MISSION_ID = 6606
