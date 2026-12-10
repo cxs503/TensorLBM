@@ -56,7 +56,7 @@ from pathlib import Path
 
 import torch
 
-from tensorlbm.d2q9 import OPPOSITE, C, W, equilibrium, macroscopic
+from tensorlbm.d2q9 import OPPOSITE, C, _w_for, equilibrium, macroscopic
 from tensorlbm.solver import stream
 
 # D2Q9 direction groups (see tensorlbm.d2q9.C)
@@ -80,13 +80,9 @@ def _c_dev(device: torch.device) -> torch.Tensor:
     return C.to(device=device, dtype=torch.float32)
 
 
-def _w_dev(device: torch.device) -> torch.Tensor:
-    return W.to(device=device, dtype=torch.float32)
-
-
-def make_state(ny: int, nx: int, device: torch.device) -> torch.Tensor:
+def make_state(ny: int, nx: int, device: torch.device, dtype: torch.dtype = torch.float32) -> torch.Tensor:
     """Rest state: rho = 1, u = 0 (kinematic normalisation: nu = (tau-0.5)/3)."""
-    rho = torch.ones((ny, nx), device=device)
+    rho = torch.ones((ny, nx), device=device, dtype=dtype)
     zero = torch.zeros_like(rho)
     return equilibrium(rho, zero, zero)
 
@@ -99,7 +95,7 @@ def guo_source(
 ) -> torch.Tensor:
     """Guo (2002) discrete force source for a unit-density, x-only body force."""
     c = _c_dev(device)
-    w = _w_dev(device).view(9, 1, 1)
+    w = _w_for(ux.dtype, device).view(9, 1, 1)
     cx = c[:, 0].view(9, 1, 1)
     ux_b = ux.unsqueeze(0)
     cdotu = cx * ux_b  # uy == 0 for this wall-normal family of flows
@@ -120,7 +116,7 @@ def apply_bounce_back(
     the Ladd momentum transfer added.
     """
     c = _c_dev(device)
-    w = _w_dev(device)
+    w = _w_for(f.dtype, device)
     cs2 = 1.0 / 3.0
     ny = f.shape[1]
 
@@ -146,6 +142,7 @@ def run_case(
     checkpoint: int = 1000,
     device: str = "cpu",
     return_field: bool = False,
+    dtype: str = "float32",
 ) -> dict:
     """Run one grid, return metrics, profiles and gate verdicts.
 
@@ -173,7 +170,9 @@ def run_case(
         accel = 4.0 * nu * u_wall / (H * H)
     fluid = slice(1, ny - 1)  # ghost rows are buffers, not fluid mass
 
-    f = make_state(ny, nx, dev)
+    if dtype not in ("float32", "float64"):
+        raise ValueError("dtype must be float32 or float64")
+    f = make_state(ny, nx, dev, getattr(torch, dtype))
     mass0 = float(f[:, fluid, :].sum())
     rho, ux, uy = macroscopic(f)
 
@@ -241,8 +240,16 @@ def run_case(
     bottom_node_rel_err = abs(u_bottom_node - bottom_node_exact) / u_scale
 
     ubar = float(u_num.mean())
-    ubar_exact = g * H * H / (12.0 * nu) + 0.5 * u_wall
+    pressure_mean = g * H * H / (12.0 * nu)
+    wall_mean = 0.5 * u_wall
+    ubar_exact = pressure_mean + wall_mean
     ubar_err = abs(ubar - ubar_exact) / max(abs(ubar_exact), 1e-12)
+
+    # At balanced nonzero drives the continuous mean vanishes to roundoff.
+    # Retain the conventional relative metric for existing archive consumers.
+    balanced = u_wall != 0.0 and abs(ubar_exact) <= math.ulp(max(abs(pressure_mean), abs(wall_mean)))
+    mean_error = abs(ubar - ubar_exact) / abs(u_wall) if balanced else ubar_err
+    mean_limit = 0.005 if balanced else TOL_UBAR
 
     steady_rel = steady / u_scale if math.isfinite(steady) else float("inf")
     finite = bool(torch.isfinite(f).all())
@@ -255,7 +262,7 @@ def run_case(
             "tol": TOL_WALL_UC,
             "ok": moving_wall_uc_err <= TOL_WALL_UC,
         },
-        "mean_velocity": {"value": ubar_err, "tol": TOL_UBAR, "ok": ubar_err <= TOL_UBAR},
+        "mean_velocity": {"value": mean_error, "tol": mean_limit, "ok": mean_error <= mean_limit},
         "mass_drift": {"value": mass_drift, "tol": TOL_MASS, "ok": mass_drift <= TOL_MASS},
         "steady_state": {"value": steady_rel, "tol": TOL_STEADY, "ok": steady_rel <= TOL_STEADY},
         "finite": {"value": finite, "tol": True, "ok": finite},
@@ -264,6 +271,7 @@ def run_case(
     return {
         "case": "couette_poiseuille",
         "params": {
+            "dtype": dtype,
             "ny": ny,
             "nx": nx,
             "tau": tau,
@@ -293,6 +301,7 @@ def run_case(
             "ubar": ubar,
             "ubar_exact": ubar_exact,
             "ubar_rel_err": ubar_err,
+            "mean_error_scale": "wall_speed" if balanced else "reference_mean",
             "mass_drift": mass_drift,
             "steady_change_rel": steady_rel,
             "walltime_s": walltime,
@@ -322,7 +331,8 @@ def _print_summary(res: dict) -> None:
     print(f"profile max |du|      = {m['profile_max_abs']:.3e}  ({m['profile_max_rel']:.4%} of peak)")
     print(f"peak y*/H rel err     = {m['peak_pos_rel_err']:.6f}  (tol {TOL_PEAK_POS})")
     print(f"moving-wall u rel err = {m['moving_wall_uc_rel_err']:.6f}  (tol {TOL_WALL_UC})")
-    print(f"mean velocity rel err = {m['ubar_rel_err']:.6f}  (tol {TOL_UBAR})")
+    mean_check = res["checks"]["mean_velocity"]
+    print(f"mean error / {m['mean_error_scale']} = {mean_check['value']:.6f}  (tol {mean_check['tol']})")
     print(f"fluid mass drift      = {m['mass_drift']:.3e}  (tol {TOL_MASS})")
     print(f"steady change / peak  = {m['steady_change_rel']:.3e}  (tol {TOL_STEADY})")
     print(f"walltime              = {m['walltime_s']:.2f} s")
@@ -349,6 +359,7 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--steps", type=int, default=12000)
         p.add_argument("--checkpoint", type=int, default=1000)
         p.add_argument("--device", default="cpu")
+        p.add_argument("--dtype", choices=("float32", "float64"), default="float32")
 
     p_single = sub.add_parser("single", help="run one grid and write a JSON result")
     p_single.add_argument("out", type=Path)
@@ -367,6 +378,7 @@ def main(argv: list[str] | None = None) -> int:
         steps=args.steps,
         checkpoint=args.checkpoint,
         device=args.device,
+        dtype=args.dtype,
     )
 
     if args.cmd == "single":

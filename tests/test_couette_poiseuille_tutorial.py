@@ -260,3 +260,23 @@ def test_reversed_couette_maximum_is_at_stationary_wall(case):
     result = case.run_case(ny=10, steps=1280, checkpoint=64, accel=0.0, u_wall=-0.02)
     assert result["metrics"]["peak_y_star_exact"] == 0.0
     assert result["metrics"]["peak_y_star_quadratic"] is None
+
+
+def test_double_precision_channel_resolves_subcell_peak(case):
+    result = case.run_case(ny=18, nx=8, steps=5120, checkpoint=256, dtype="float64")
+    assert result["params"]["dtype"] == "float64"
+    assert result["all_ok"]
+    assert result["metrics"]["peak_y_star_quadratic"] / 16 == pytest.approx(0.75, abs=1e-5)
+    assert result["metrics"]["mass_drift"] < 1e-10
+
+
+def test_balanced_drives_check_mean_in_wall_speed_units(case, mixed):
+    h, speed = 16, 0.02
+    zero = case.run_case(ny=h+2, steps=20*h*h, checkpoint=h*h, u_wall=speed,
+                         accel=-6*0.1*speed/h**2, dtype="float64")
+    assert mixed["metrics"]["mean_error_scale"] == "reference_mean"
+    assert zero["metrics"]["mean_error_scale"] == "wall_speed"
+    check = zero["checks"]["mean_velocity"]
+    assert check["tol"] == 0.005
+    assert check["value"] == pytest.approx(abs(zero["metrics"]["ubar"]) / speed)
+    assert zero["all_ok"]
