@@ -782,9 +782,13 @@ def _capacity_redistribution(excess, mass, receivers, demoted_liquid, capture_li
             break
         available = capacity[index] * eligible
         total = available.sum(1)
-        proposed = available * (owed / torch.where(total > 0, total, 1.0))[:, None]
+        # A donor with a subnormal residual capacity must not form
+        # owed / total >> 1. Offer at most the available amount; unowned
+        # deficits stay with the donor and follow the normal retry path.
+        share = torch.minimum(owed, total) / torch.where(total > 0, total, 1.0)
+        proposed = available * share[:, None]
         requests = torch.zeros_like(capacity).scatter_add_(0, index.flatten(), proposed.flatten())
-        scale = (capacity / torch.where(requests > 0, requests, 1.0)).clamp(max=1)
+        scale = torch.minimum(capacity, requests) / torch.where(requests > 0, requests, 1.0)
         accepted = proposed * scale[index]
         used = torch.zeros_like(capacity).scatter_add_(0, index.flatten(), accepted.flatten())
         if float(used.max()) == 0:
@@ -1028,12 +1032,24 @@ def free_surface_step(
     momconv="off",
     momconv_state=None,
     s_e=1.19,
+    subcell_head=False,
+    liquid_acceleration=False,
+    curved_wall_links=None,
 ):
     """One free-surface LBM timestep (full Körner model).
 
     With ``simple_mass_exchange``, use average-fill mass exchange on every
     interface/interface link. With ``capacity_redistribution``, debit only
     locally available mass and defer unowned conversions. Both are opt-in.
+
+    For low-slope waves with vertical gravity, ``subcell_head`` evaluates the
+    ambient boundary pressure at the cell centre using its fractional fill.
+    Pair it with ``liquid_acceleration`` to apply the full body acceleration
+    at every wet kinetic site. Both are opt-in experimental wave closures.
+    The optional ``collision="regularized"`` uses the D3Q19 second-order
+    stress projection with the Guo half-step force transformation.
+    Supply ``curved_wall_links`` only for stationary no-slip intersections.
+    Short links without a wet upstream site retain the existing reflection.
 
     Reference mechanics (Körner et al. 2005; Thürey 2007; waLBerla
     ``free_surface``; Maarten-vd-Sande/lbm):
@@ -1153,6 +1169,8 @@ def free_surface_step(
     active_pre = liquid_pre | iface_pre
     force_weight = torch.where(iface_pre, fill.clamp(0.0, 1.0), torch.ones_like(fill))
     force_weight = torch.where(active_pre, force_weight, torch.zeros_like(force_weight))
+    if liquid_acceleration:
+        force_weight = active_pre.to(fill.dtype)
     # Second-order Guo forcing shifts the equilibrium velocity by F*dt/2rho
     # (Guo et al. 2002).  The legacy ``tau * g`` shift double-counted gravity
     # together with the explicit Guo source below (measured gain 1.5x/1.375x
@@ -1188,7 +1206,7 @@ def free_surface_step(
         from .collision_d3q19_advanced import collide_cumulant_d3q19
 
         f = collide_cumulant_d3q19(f_collide, tau, C_s=C_s if C_s > 0 else 0.1)
-    elif collision == "mrt":
+    elif collision in ("mrt", "regularized"):
         # In moment space Guo forcing is (I - S/2) M Phi. Shifting
         # the collision target by -Phi/2 and adding Phi afterwards applies
         # the proper rate to each mode, including conserved momentum (s=0).
@@ -1220,9 +1238,15 @@ def free_surface_step(
             else:  # vreman
                 nu_t = _vreman_nu_t_3d(ux, uy, uz, C_s)
                 tau_eff = _nu_t_to_tau_eff(tau, nu_t)
+        else:
+            tau_eff = f.new_tensor(tau)
+        if collision == "regularized":
+            from .collision_d3q19_advanced import collide_regularized_stress_d3q19
+            # target=feq-Phi/2, so the full source added below advances
+            # momentum exactly once and reconstructs only the stress modes.
+            f = collide_regularized_stress_d3q19(f_collide, target, tau_eff)
+        elif C_s > 0 or has_force:
             f = _collide_mrt3d_with_tau_eff(f_collide, target, tau_eff, device, s_e=s_e, s_eps=S_EPS_BASE, s_q=S_Q_BASE, s_pi=S_PI_BASE)
-        elif has_force:
-            f = _collide_mrt3d_with_tau_eff(f_collide, target, f.new_tensor(tau), device, s_e=s_e, s_eps=S_EPS_BASE, s_q=S_Q_BASE, s_pi=S_PI_BASE)
         else:
             from .solver3d import collide_mrt3d
 
@@ -1274,7 +1298,7 @@ def free_surface_step(
                 f = f_collide - (f_collide - feq) / tau
 
     if has_force:
-        if collision != "mrt":
+        if collision not in ("mrt", "regularized"):
             weights = (1.0 - 0.5 / tau) * _W.to(device).float()
             force_source = _guo_population_source(
                 c_dev,
@@ -1390,6 +1414,13 @@ def free_surface_step(
     # (enclosed, possibly pressurised gas volume; waLBerla ``BubbleModel``).
     _rho_gas_base = float(bubble_pressure) if bubble_pressure is not None else float(rho_gas)
     rho_g_field = torch.full_like(rho, _rho_gas_base)
+    if subcell_head:
+        if gx != 0 or gy != 0 or gz >= 0:
+            raise ValueError("subcell_head requires gravity in negative z")
+        # A horizontal free surface passes through the cell at (fill - 1/2) dz.
+        # Apply its hydrostatic head at the cell centre in the ABB pressure,
+        # using cs^2=1/3. This closure is for single-valued, low-slope waves.
+        rho_g_field = rho_g_field - 3 * rho_liquid * gz * (fill.clamp(0, 1) - 0.5)
     if surface_tension > 0:
         # Laplace pressure jump inside the ABB gas density (Thürey 2007 §4.2,
         # waLBerla ``computeDeltaRhoLaplacePressure``): Δρ = Δp/cs² with
@@ -1492,6 +1523,20 @@ def free_surface_step(
                 _f_reflect,
             )
         f = torch.where(_fluid_bb, _f_reflect, f)
+    if curved_wall_links is not None:
+        from .bfl_common import bfl_bounce_back_sparse
+        links = curved_wall_links
+        reflected = bfl_bounce_back_sparse(f.contiguous(), f_post.contiguous(), links)
+        # At a contact line the short-link interpolation may need a gas
+        # or solid upstream site. Keep the existing half-way reflection there.
+        wet = active_pre.flatten()
+        valid = wet[links.link_idx] & ((links.link_q >= 0.5) | wet[links.link_up_idx])
+        idx = links.link_idx
+        direction = links.link_out_dir
+        old = f.flatten(1)[direction, idx]
+        view = reflected.flatten(1)
+        view[direction, idx] = torch.where(valid, view[direction, idx], old)
+        f = reflected
     f = bounce_back_cells_3d(f, solid_mask)
     if free_slip_y and y_wall_mask is not None:
         f = free_slip_cells_3d(f, y_wall_mask, axis=1)
