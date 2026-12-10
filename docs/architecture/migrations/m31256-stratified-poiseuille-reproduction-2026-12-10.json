@@ -95,5 +95,23 @@
     "scripts": "314 tracked paths, including documented and CI entry points.",
     "xval": "177 tracked paths, including benchmark runners with unresolved compatibility and original data dependencies.",
     "models": "The published SUBOFF checkpoint stays at its documented path. Original-input inference remains unverified."
+  },
+  "audit_snapshot_refresh": {
+    "failed_ci_job": "https://github.com/cxs503/TensorLBM/actions/runs/48573885981/job/149249250534",
+    "snapshot_week": "2026-W50",
+    "change": "Only the bounded free_energy_multiphase test-path sample changed. The two published SQL snapshots are byte-identical. No grading or scoring fields changed.",
+    "original_sql_commit": "83b7035becb0d1ada3e028e544d6f535676576b8",
+    "paths": {
+      "docs/tensorlbm_maturity_m15617.sql": {
+        "previous_sha256": "a58478abc3e9ccf78c2b0f2662542e5b7404351938dea7d26a032115a9160043",
+        "candidate_sha256": "984633ab9151154967a7ac5dad5371c1945cfc29292fe95e7f541c417023dab1"
+      },
+      "docs/tensorlbm_maturity_m15912.sql": {
+        "previous_sha256": "a58478abc3e9ccf78c2b0f2662542e5b7404351938dea7d26a032115a9160043",
+        "candidate_sha256": "984633ab9151154967a7ac5dad5371c1945cfc29292fe95e7f541c417023dab1"
+      }
+    },
+    "snapshot_content_tests_passed": 4,
+    "upstream_citation_checks": "Not verified locally. OpenLB, waLBerla, Palabos and Lettuce checkouts were absent; the generator returned exit 3 after writing the SQL."
   }
 }
