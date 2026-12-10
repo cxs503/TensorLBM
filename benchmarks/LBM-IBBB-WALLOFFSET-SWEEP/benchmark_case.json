@@ -22,6 +22,11 @@
       "reported_interpolation_rows": 0,
       "threshold_discrepancies": 1,
       "scope": "Historical report and verdict only. No R2 raw benchmark results."
+    },
+    "fresh_r1_output_isolation_replay": {
+      "reference_interpolation_l2_rel": 0.3226083992916288,
+      "verdict": "FAIL",
+      "scope": "12 configurations on the R1 protocol, distinct from R2."
     }
   },
   "source": [
@@ -53,7 +58,10 @@
     "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/n8/results.json",
     "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/n8/table.csv",
     "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/results.json",
-    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/table.csv"
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/table.csv",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/evidence/replays/2026-12-10-output-isolation/results.json",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/evidence/replays/2026-12-10-output-isolation/table.csv",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/evidence/replays/2026-12-10-output-isolation/comparison.json"
   ],
   "evidence": [
     "docs/architecture/migrations/m31116-wall-offset-sweep-intake-2026-12-10.json",

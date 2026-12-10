@@ -14,4 +14,4 @@ The [R1 table](../../artifacts/table.csv) matches two R2 rows to their printed
 precision. The other two have different values. The
 [intake ledger](../../../../docs/architecture/migrations/m31189-wall-offset-r2-intake-2026-12-10.json)
 records the comparison and the original file location. R1 data are retained
-under their own scope. No scientific rerun was performed for this intake.
+under their own scope. The separate R1 output-isolation replay used the same 12-configuration wrapper. R2 was not rerun.

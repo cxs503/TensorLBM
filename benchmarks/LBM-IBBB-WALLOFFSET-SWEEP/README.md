@@ -13,7 +13,8 @@ PYTHONPATH=src python3 benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/run.py
 ```
 
 内部复用 `benchmarks/cross_validation/linear_interpolated_bounce_back/run_xval.py`
-（未另起炉灶），结果落 `artifacts/`，逐量对照落 `comparison.json`。
+（未另起炉灶）。新运行默认把 `results.json`、`table.csv` 和 `comparison.json` 写到
+`outputs/ibb_walloffset_sweep/`，可用 `--out` 指定其他目录。案例目录现存的 `artifacts/` 和 `comparison.json` 保存 R1 历史结果。
 全扫描 12 配置约 2.5 min CPU（本地 <10 min，无需集群）。
 
 ## 参考值（独立复算，零手抄）

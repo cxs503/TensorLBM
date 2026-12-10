@@ -121,5 +121,89 @@
     "stable_report": "docs/m31189/REPORT_LBM_IBBB_WALLOFFSET_SWEEP_R2.md",
     "original_verdict_url": "https://github.com/cxs503/TensorLBM/blob/a948cdc5a31731569d76be954f20529dea8a9daf/benchmarks/cross_validation/linear_interpolated_bounce_back/verdict.json"
   },
-  "scientific_acceptance": "not_evaluated"
+  "scientific_acceptance": "not_evaluated",
+  "r1_output_protection": {
+    "paths": [
+      {
+        "path": "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/run.py",
+        "original_git_blob": "cdc4b7ab0e43b507ffc3aa8016ee6e80997a8c12",
+        "original_sha256": "f6f085efe6530c513984e2f29850390194b5bf76f5a69a6609bf55b34d3a1313",
+        "candidate_sha256": "5f876953eb5d60c6d5ddad6692d142e526f91228480fad195adf23b552156a8f"
+      },
+      {
+        "path": "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/README.md",
+        "original_git_blob": "cfaf2fd9c19f05a3d678596c5cf42626759471ae",
+        "original_sha256": "74899f72f4c705a7b3bb5b634424682d8d0afb6e87228fca31fd6b793d49fecc",
+        "candidate_sha256": "c627950aef5fc6ed3110e6ca3760a982464a542871589c37876399ddaf2790a9"
+      }
+    ],
+    "default_output": "outputs/ibb_walloffset_sweep/",
+    "explicit_output_flag": "--out",
+    "tested_archive_guard": [
+      "case artifacts directory rejected",
+      "case R2 evidence directory rejected"
+    ],
+    "historical_paths_unchanged": [
+      {
+        "path": "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/n16/results.json",
+        "sha256": "ff3afd6ad923ea0ec9d1621a84c92f7d242692d5b999f4c9c5f0b09becc3f433"
+      },
+      {
+        "path": "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/n16/table.csv",
+        "sha256": "2026118e9100a68ca640b9db22772c8bf9272a982467103d87763e7a2a873723"
+      },
+      {
+        "path": "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/n8/results.json",
+        "sha256": "ae9469ae2db11f9d46fffbd17db9aa5ca477cee6e446d0cf9cb6a6f7a344b781"
+      },
+      {
+        "path": "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/n8/table.csv",
+        "sha256": "aecd47928890bb3cb3c5c41b0a19343ed9cb58729c8f8766b33ee8941a6c1ccb"
+      },
+      {
+        "path": "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/results.json",
+        "sha256": "281993263879e3a93e409b45dce2cdbcf8b67d88665bda3fdce7ca4006cbbc59"
+      },
+      {
+        "path": "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/table.csv",
+        "sha256": "24ad12ca1f9d64c783c436db16697f08004867205ce93019b73fcc494ca5e25f"
+      },
+      {
+        "path": "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/comparison.json",
+        "sha256": "e5fcafb1c41c95a812f9a73167fe6f3981ef72316dcf9f01d16b11c72e9e94c2"
+      }
+    ],
+    "replay": {
+      "scope": "R1 12-row allocation, both default and explicit output paths. R2 was not rerun.",
+      "command": "PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/run.py [--out /absolute/scratch/path]",
+      "environment": {
+        "python": "3.12.16",
+        "machine": "x86_64",
+        "torch": "2.15.0+cpu",
+        "numpy": "2.5.5",
+        "omp_threads": 1
+      },
+      "same_results_excluding_time_fields": true,
+      "reported_rows": 12,
+      "interpolation_rows_above_15_percent": 6,
+      "reference_interpolation_l2_rel": 0.3226083992916288,
+      "minimum_interpolation_l2_rel": 0.16624127497783306,
+      "maximum_interpolation_l2_rel": 0.4482491330561604,
+      "actual_verdict": "FAIL",
+      "output_files": [
+        {
+          "path": "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/evidence/replays/2026-12-10-output-isolation/results.json",
+          "sha256": "7454097ecaa578aad68d15035eb2e0d0d4e436361f62f28de468de7bf6742e31"
+        },
+        {
+          "path": "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/evidence/replays/2026-12-10-output-isolation/table.csv",
+          "sha256": "24ad12ca1f9d64c783c436db16697f08004867205ce93019b73fcc494ca5e25f"
+        },
+        {
+          "path": "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/evidence/replays/2026-12-10-output-isolation/comparison.json",
+          "sha256": "1591f8c39cd076d8a7c4650122b57b06975b015b56a9eb74659554d52130ad5d"
+        }
+      ]
+    }
+  }
 }
