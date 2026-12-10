@@ -2,7 +2,7 @@
 """Figures for the KCS self-propulsion study.
 
 Reads the machine-readable evidence produced by
-``scripts/selfpropulsion_kcs.py`` (``selfpropulsion_kcs.json`` and
+``development/verification/in23_n02_kcs_selfpropulsion/selfpropulsion_kcs.py`` (``selfpropulsion_kcs.json`` and
 ``tunnel.json``) and writes publication-style PNG figures.  No number in the
 figures is typed by hand -- everything is read from the evidence files or
 recomputed with the same library calls.

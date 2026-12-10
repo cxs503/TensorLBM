@@ -177,6 +177,11 @@ places all five IN54 and IN62 tools under development. Both published report
 URLs and output directories remain available. The registry records the original
 failed or withheld gates and the missing campaign inputs.
 
+The [IN23 KCS self-propulsion ledger](migrations/in23-n02-kcs-selfpropulsion-tools-2026-12-10.json)
+places the four campaign tools under development and keeps the published study
+at its existing URL. Reduced analysis outputs match before and after the move.
+The original tunnel, hull and figure bundle remains unavailable.
+
 The [P187 confined-cylinder ledger](migrations/p187-confined-cylinder-tools-2026-12-07.json)
 places the complete five-tool campaign under development and retains the
 published report URL. The raw sweep, generated tables and original figure

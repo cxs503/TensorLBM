@@ -17,9 +17,9 @@ copied values); the reference values (SIMMAN 2010 targets) live in
 
 Usage
 -----
-    python scripts/selfpropulsion_kcs.py tunnel  --out artifacts/selfpropulsion_kcs/tunnel.json
-    python scripts/selfpropulsion_kcs.py hull    --out artifacts/selfpropulsion_kcs/hull.json
-    python scripts/selfpropulsion_kcs.py analyze --out artifacts/selfpropulsion_kcs
+    python development/verification/in23_n02_kcs_selfpropulsion/selfpropulsion_kcs.py tunnel  --out artifacts/selfpropulsion_kcs/tunnel.json
+    python development/verification/in23_n02_kcs_selfpropulsion/selfpropulsion_kcs.py hull    --out artifacts/selfpropulsion_kcs/hull.json
+    python development/verification/in23_n02_kcs_selfpropulsion/selfpropulsion_kcs.py analyze --out artifacts/selfpropulsion_kcs
 """
 
 from __future__ import annotations

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "b52b51e330b403a7c3d4f56b15f23b951b06d699",
+  "baseline_tree": "d13c515e3c62e9b13d260d5a894608716e6022ca",
+  "original_delivery_commit": "a51376c4fcc4d923150908354d5ad9cf29de0707",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_paths_before": 327,
+  "scripts_tracked_paths_after": 323,
+  "entries": [
+    {
+      "old_path": "scripts/selfpropulsion_docs.py",
+      "new_path": "development/verification/in23_n02_kcs_selfpropulsion/selfpropulsion_docs.py",
+      "original_blob": "a30f008f0d6e3ad8c05877e6ea0b925e9c681b05",
+      "original_sha256": "e3403d2d0a9e83d578cb7ce801e5e9a3dc4c726528002d6111d43213205eea90",
+      "candidate_sha256": "7f89f97ac18c1859d136b31443a9f210e2fa860bd24b9b851c8649a4bd7a0d36",
+      "original_delivery_sha256": "e3403d2d0a9e83d578cb7ce801e5e9a3dc4c726528002d6111d43213205eea90",
+      "reversed_path_edits_restore_original": true
+    },
+    {
+      "old_path": "scripts/selfpropulsion_figures.py",
+      "new_path": "development/verification/in23_n02_kcs_selfpropulsion/selfpropulsion_figures.py",
+      "original_blob": "f14a6a522e4534f0808668ecdf83c22ebe1fea9e",
+      "original_sha256": "d6e2744514e50e3d7b22c7b602b156542e85ebee4a27a4b5a6cc93ae57bec1a3",
+      "candidate_sha256": "bc37b6f4a2e0741e5b1b1de95b653d0eebc619f7878d503bb4fba23b0e8732d4",
+      "original_delivery_sha256": "d6e2744514e50e3d7b22c7b602b156542e85ebee4a27a4b5a6cc93ae57bec1a3",
+      "reversed_path_edits_restore_original": true
+    },
+    {
+      "old_path": "scripts/selfpropulsion_kcs.py",
+      "new_path": "development/verification/in23_n02_kcs_selfpropulsion/selfpropulsion_kcs.py",
+      "original_blob": "4908b566709f5712766bcc4a16110e4ed44d60c0",
+      "original_sha256": "6c98378899755f44cde7adff3b354eab2d6a276c70395ffe19e0aa26d5c08aaf",
+      "candidate_sha256": "30015db238c3580a7578b7d3471cc8f7eb7c3b92200869a8e49d10a4529367ee",
+      "original_delivery_sha256": "6c98378899755f44cde7adff3b354eab2d6a276c70395ffe19e0aa26d5c08aaf",
+      "reversed_path_edits_restore_original": true
+    },
+    {
+      "old_path": "scripts/selfpropulsion_report.py",
+      "new_path": "development/verification/in23_n02_kcs_selfpropulsion/selfpropulsion_report.py",
+      "original_blob": "78fd87f39341ca8c3572cc6caedcb9f2206c8052",
+      "original_sha256": "af01c3848dd716b4382a95e3c98366db5f92e2cba7dbf37fd1b36b6898772da7",
+      "candidate_sha256": "54448c697c6c4536bbd5814781dd7e52a0c31320c87be105d47b169f52319eb8",
+      "original_delivery_sha256": "af01c3848dd716b4382a95e3c98366db5f92e2cba7dbf37fd1b36b6898772da7",
+      "reversed_path_edits_restore_original": true
+    }
+  ],
+  "published_report": {
+    "path": "docs/SELFPROPULSION_KCS_2026-11-07.md",
+    "original_sha256": "ffcf902452ba3bdf6675ebd8a4d5fafb50f2008292eec716d3f8360cdb4781e6",
+    "candidate_sha256": "f454ed488f70cea31f07ef8eb45f1115971be073ae939090f3a3639a7e6ddbf2",
+    "original_body_recovered_by_reversing_links": true
+  },
+  "compatibility": {
+    "report_url": "https://github.com/cxs503/TensorLBM/blob/main/docs/SELFPROPULSION_KCS_2026-11-07.md",
+    "original_commands_at_revision": "https://github.com/cxs503/TensorLBM/tree/a51376c4fcc4d923150908354d5ad9cf29de0707/scripts",
+    "arguments_unchanged": true,
+    "local_artifact_directory": "artifacts/selfpropulsion_kcs/",
+    "runtime": [
+      "PyTorch",
+      "NumPy",
+      "Matplotlib for figures",
+      "Pillow for the report",
+      "src/tensorlbm"
+    ]
+  },
+  "local_checks": {
+    "static": "Four CLI help outputs match after normalizing the displayed script path and wrapping. Original script bytes recovered by reversing path edits.",
+    "regression": "python -m pytest -q tests/test_selfpropulsion.py, 23 passed on x86 CPU with PyTorch 2.15.0+cpu",
+    "offline_comparison": "Before/after analyze with unavailable tunnel/hull inputs, followed by figure rendering, produced a byte-identical reduced analysis and four byte-identical plots. The report builds the same payload after normalizing its one displayed script path.",
+    "output_sha256": {
+      "fig_loading.png": "f842cd2be10672dbcee99580786481ccc6d863481106240a989686bf71b20a02",
+      "fig_openwater.png": "1bca86ed9d9f168a63a3ce9da37fc09f42026b5bcb0b4dca19c75c215d9ec733",
+      "fig_power_chain.png": "c97655061ff594a8e8e31778b26a5f016303b6d38970cdf00108847f386df0db",
+      "fig_selfprop.png": "82c70cd684139e9910896dbd649b175af2c80e79bab15b06b82825e762495dc9",
+      "selfpropulsion_kcs.json": "24896aadc09766e6c621d254d51ba024abdc3f4511a0d5f1afa92f8ccdae9770"
+    },
+    "normalized_report_sha256": "5ac1cb9ef584aef5a67829f15e346108b17ae170ef09903eac69859d16a2caa4"
+  },
+  "historical_evidence_gap": {
+    "search": [
+      "remote main tree",
+      "original delivery tree"
+    ],
+    "missing_directory": "artifacts/selfpropulsion_kcs/",
+    "scope": "Original run JSON and figure bundle were absent. Driver and report path checks do not re-evaluate the tunnel, hull or scientific criteria."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

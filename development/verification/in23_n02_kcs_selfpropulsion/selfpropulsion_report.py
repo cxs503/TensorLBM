@@ -2,11 +2,11 @@
 """Build the mission report payload (JSON) for the platform API.
 
 All numbers are read from the evidence files written by
-``scripts/selfpropulsion_kcs.py`` (nothing is typed by hand); figures are
+``development/verification/in23_n02_kcs_selfpropulsion/selfpropulsion_kcs.py`` (nothing is typed by hand); figures are
 down-scaled and base64-encoded so that the payload stays well below the API
 size limit.
 
-    python scripts/selfpropulsion_report.py --mission-id 5095 --out /tmp/report.json
+    python development/verification/in23_n02_kcs_selfpropulsion/selfpropulsion_report.py --mission-id 5095 --out /tmp/report.json
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from pathlib import Path
 
 from PIL import Image
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[3]
 ART = REPO / "artifacts" / "selfpropulsion_kcs"
 
 
@@ -61,7 +61,7 @@ def build(mission_id: int) -> dict:
     add("# KCS 船–桨自航因子预测（Fr = 0.26）：体积力等效盘 + w/t/η_R 分解")
     add("")
     add("**节点** IN23-N02 · **仓库** TensorLBM · **分支** `agent/m5095` · **日期** 2026-11-07  ")
-    add("**代码** `src/tensorlbm/selfpropulsion.py` · **驱动** `scripts/selfpropulsion_kcs.py` · "
+    add("**代码** `src/tensorlbm/selfpropulsion.py` · **驱动** `development/verification/in23_n02_kcs_selfpropulsion/selfpropulsion_kcs.py` · "
         "**证据** `artifacts/selfpropulsion_kcs/` · **报告** `docs/SELFPROPULSION_KCS_2026-11-07.md`")
     add("")
     add("## ① 案例介绍")
