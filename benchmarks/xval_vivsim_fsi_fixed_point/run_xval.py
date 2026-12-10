@@ -235,6 +235,8 @@ def tl_run(model, *, dt: float, n_steps: int, variant: str = "explicit",
     am = AddedMassModel1D(m_struct=model["m_s"], m_added=m_a,
                           stiffness=model["k"], damping=model["c"])
     a_scale = model["f0"] / (model["m_s"] + model["m_a"])
+    # Only pass the extension argument when the caller requests a theta split.
+    split = {"theta": theta} if variant == "theta_split" or theta != 0.0 else {}
     res = solve_partitioned_1d(
         am,
         n_steps=n_steps,
@@ -245,8 +247,8 @@ def tl_run(model, *, dt: float, n_steps: int, variant: str = "explicit",
         tol=tol,
         max_iter=max_iter,
         a_init=0.0,
-        theta=theta,
         ref_scale=a_scale,
+        **split,
     )
     wall = None
     x = np.asarray(res.displacement, dtype=float)

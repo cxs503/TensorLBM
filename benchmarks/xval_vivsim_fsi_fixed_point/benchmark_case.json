@@ -20,5 +20,8 @@
   ],
   "results": [
     "benchmarks/xval_vivsim_fsi_fixed_point/artifacts/xval_fsi_fixed_point.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/vivsim-fsi-api-compatibility-2026-12-10.json"
   ]
 }
