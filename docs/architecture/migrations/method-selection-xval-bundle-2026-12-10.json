@@ -419,7 +419,39 @@
         "exact_matches": 15
       }
     },
-    "unchecked": "Cluster launch, database-backed audit and the external Maarten-vd-Sande/lbm checkout. These paths were not replayed."
+    "unchecked": "Cluster launch, database-backed audit and the external Maarten-vd-Sande/lbm checkout. These paths were not replayed.",
+    "updated_paths_in_prior_ledger": [
+      {
+        "path": "benchmarks/case_pool/xval_method_selection/run_case.py",
+        "original_blob": "efe5f6e02d36d81ed8db1378b5869c99bd905ab6",
+        "original_sha256": "f0b30d9f73e064c58376ea5393500c86c8ca08a94824cb768c3765290b2a4e41",
+        "candidate_sha256": "a8dd45070a77c579addc31606b0570ef19212198baaadc894a8bd85e11a24055"
+      },
+      {
+        "path": "docs/XVAL_LBM_BENCHMARK_METHOD_SELECTION.md",
+        "original_blob": "d6079729eb7897a78d1ed752b8ddb759cd08134a",
+        "original_sha256": "16b9bc5271742e354363d1ba07d83aaff0d2e50e7ba04ea22eee2bd7c25d9fa4",
+        "candidate_sha256": "2c226e11bbb4cc2249d001a7cd8e8ce1ec2e8dd32ba0ac65235ad4dbb2b6fec8"
+      },
+      {
+        "path": "docs/XVAL_LBM_METHOD_SELECTION_FIRST_EVIDENCE_REWORK.md",
+        "original_blob": "3504344e8ad9eed09eb533119ca6339bbbfe83c8",
+        "original_sha256": "5216c9323720187b9ccc52e12b35506a6d5ab59255f4a691bd2a65a5ec1a8852",
+        "candidate_sha256": "9ed8f488b72244bc7e42f2ef66ddbd67661a0bd73aa92b5735d306aa223c2493"
+      },
+      {
+        "path": "docs/XVAL_LBM_ROUND2_METHOD_SELECTION.md",
+        "original_blob": "c85036818e9ffc654ea466aefd3bbdce6dfbe162",
+        "original_sha256": "05e259172d0e76bf448075a1fc4bda4a923d24ecbeaadb04041fb54abaa0257f",
+        "candidate_sha256": "935ffca0e1c2eaeab59cde2758990ad6e0c0d3c808c976a11f4a6e0f345cc7ea"
+      },
+      {
+        "path": "xval/DIFF_OSS_VS_TENSORLBM_ROUND2.md",
+        "original_blob": "ba15b145e627e9029aee86bc00259c41a15121d4",
+        "original_sha256": "17d92813b5c7bdad5c4daada4b07c4829d360773844d2a8554ba9cda48d56d2b",
+        "candidate_sha256": "c2f7a4126f5f410d6abdb0a56403f0cdefa3bdd75a5eecaf3a38f10abc87625a"
+      }
+    ]
   },
   "retained_roots": {
     "xval": "Other campaigns and published report URLs remain.",

@@ -945,6 +945,11 @@ class BenchmarkRegistryTests(unittest.TestCase):
         method_handoff = json.loads((ROOT / method_handoff_path).read_text())
         method_paths = {entry["old_path"]: entry for entry in method_handoff["entries"]}
         self.assertEqual(len(method_paths), 38)
+        method_updates = {
+            entry["path"]: entry
+            for entry in method_handoff["compatibility"]["updated_paths_in_prior_ledger"]
+        }
+        self.assertEqual(len(method_updates), 5)
         self.assertEqual(method_handoff["scientific_acceptance"], "not_evaluated")
         self.assertFalse((ROOT / method_handoff["retired_legacy_subdirectory"]).exists())
         handoffs = graph_paths | mpi_round2_paths | nebb_paths | method_paths
@@ -1036,6 +1041,11 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 path = entry["new_path"]
                 expected_sha = entry["candidate_sha256"]
                 self.assertEqual(entry["byte_identical"], expected_sha == entry["original_sha256"])
+            if path in method_updates:
+                entry = method_updates.pop(path)
+                self.assertEqual(entry["original_sha256"], expected_sha)
+                self.assertEqual(entry["original_blob"], original["original_git_blob"])
+                expected_sha = entry["candidate_sha256"]
             if path in moved:
                 entry = moved[path]
                 self.assertEqual(entry["original_sha256"], expected_sha)
@@ -1103,6 +1113,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(raw).hexdigest(), expected_sha, path)
         self.assertFalse(mass_paths)
         self.assertFalse(method_paths)
+        self.assertFalse(method_updates)
         self.assertFalse(graph_paths)
         self.assertFalse(pte_paths)
         self.assertFalse(nebb_paths)
