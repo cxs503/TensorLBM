@@ -6,10 +6,6 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
-The [m31214 MDF sphere evidence audit](migrations/m31214-ib3d-mdf-evidence-intake-2026-12-10.json)
-links the 4000-step records and the separate divergent long run, and keeps
-fresh physics output away from the tracked evidence paths.
-
 The [m31081 sphere-sweep evidence ledger](migrations/m31081-sphere-sweep-evidence-contract-2026-12-10.json)
 places the incomplete sphere-drag diagnostic under pending, repairs the status
 ledger and links the commit-pinned original delivery.
@@ -33,6 +29,10 @@ command, report and default output path.
 The [m30931 sphere-drag ladder ledger](migrations/m30931-sphere-drag-ladder-intake-2026-12-10.json)
 registers its failed Re=10 arm, unscored Re=50 arm and cited Re=100 history as
 one ladder with its original criterion, independent of the single-case runs.
+
+The [m31214 MDF sphere evidence audit](migrations/m31214-ib3d-mdf-evidence-intake-2026-12-10.json)
+links the 4000-step records and the separate divergent long run, and keeps
+fresh physics output away from the tracked evidence paths.
 
 The [m31062 and m30997 evidence intake ledger](migrations/m31062-m30997-concurrent-intake-2026-12-09.json)
 archives the Re=10 sphere audit renderer, preserves its three figure URLs
