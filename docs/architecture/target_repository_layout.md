@@ -6,6 +6,30 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m31116 wall-offset sweep ledger](migrations/m31116-wall-offset-sweep-intake-2026-12-10.json)
+registers the original failed wall-offset comparison from #3357. It reconciles
+the two arms against the stored rows and records the three absent figures.
+
+The [m16921 cavity audit handoff](migrations/m16921-cavity-audit-driver-2026-12-10.json)
+places the historical driver under development and preserves its published
+command, report and default output path.
+
+The [m30931 sphere-drag ladder ledger](migrations/m30931-sphere-drag-ladder-intake-2026-12-10.json)
+registers its failed Re=10 arm, unscored Re=50 arm and cited Re=100 history as
+one ladder with its original criterion, independent of the single-case runs.
+
+The [m31062 and m30997 evidence intake ledger](migrations/m31062-m30997-concurrent-intake-2026-12-09.json)
+archives the Re=10 sphere audit renderer, preserves its three figure URLs
+and records the existing MCMP failure and missing original run data.
+
+The [m31052 and m31022 evidence intake ledger](migrations/m31052-m31022-benchmark-evidence-intake-2026-12-09.json)
+registers two R2 campaign deliveries. It preserves the original verdicts
+and separates the sphere's short diagnostic from the absent full-run output.
+
+The [mission 6319 zig-zag toolchain ledger](migrations/m6319-zigzag-toolchain-2026-12-09.json)
+archives both historical report tools, records a byte-identical payload
+comparison and keeps the published report available.
+
 The [m30991 IBM cylinder ledger](migrations/m30991-ibm-cylinder-placement-2026-12-09.json)
 archives the campaign code and tests, keeps the published report byte-identical,
 and records the unpopulated tables and missing results.
@@ -689,3 +713,9 @@ and records a real audit replay with output isolated from the published receipt.
 
 The [m29988 audit-root handoff ledger](migrations/m29988-mcmp-audit-root-handoff-2026-12-04.json)
 retires the entire audit_m29970 root and links the unchanged historical audit from the MCMP case.
+
+The [m5759 CHT renderer handoff](migrations/m5759-cht-renderer-2026-12-10.json)
+places the original renderer beside the historical publication tool. Its
+published command forwards to development and its report keeps its stable URL.
+The ledger records the two unavailable original inputs and the retained
+`scripts/` root.

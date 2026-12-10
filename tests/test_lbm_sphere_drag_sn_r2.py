@@ -99,8 +99,8 @@ def test_bfl_force_not_systematically_biased():
 
     A = math.pi * R * R
     # Steady (blockage-inflated) reference force: Cd~1.22 for 19.6% blockage.
-    Fx_steady = 0.5 * 1.22 * ulb ** 2 * A
-    Fx_unblocked_theory = 0.5 * 1.087 * ulb ** 2 * A
+    Fx_steady = 0.5 * 1.22 * ulb**2 * A
+    Fx_unblocked_theory = 0.5 * 1.087 * ulb**2 * A
 
     steps = 300
     fx_last = None
@@ -121,14 +121,14 @@ def test_bfl_force_not_systematically_biased():
     # The BFL ledger force must be within a loose band around the steady value.
     # (The naive Ladd MEM settles at ~70-80x the unblocked theory, far outside.)
     assert fx_last > 0.3 * Fx_steady, (
-        f"BFL force too low: {fx_last:.4f} < 0.3*steady={0.3*Fx_steady:.4f}"
+        f"BFL force too low: {fx_last:.4f} < 0.3*steady={0.3 * Fx_steady:.4f}"
     )
     assert fx_last < 3.0 * Fx_steady, (
         f"BFL force too high (systematic bias?): {fx_last:.4f} > "
-        f"3*steady={3.0*Fx_steady:.4f}; naive Ladd MEM settles ~70-80x theory"
+        f"3*steady={3.0 * Fx_steady:.4f}; naive Ladd MEM settles ~70-80x theory"
     )
     # And it must be O(1) x the unblocked theory, not O(10^2) x.
     assert fx_last < 10.0 * Fx_unblocked_theory, (
-        f"BFL force is {fx_last/Fx_unblocked_theory:.1f}x unblocked theory — "
+        f"BFL force is {fx_last / Fx_unblocked_theory:.1f}x unblocked theory — "
         f"systematic bias signature of the R1 naive Ladd MEM kernel"
     )

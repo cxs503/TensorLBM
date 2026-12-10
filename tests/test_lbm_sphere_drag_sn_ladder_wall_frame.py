@@ -54,7 +54,7 @@ def test_run_arm_uses_lab_frame(tmp_path):
     call with ``force_frame="laboratory"`` (the spec's primary) and keep the
     wall frame as ``cd_wall``.
     """
-    mod = _load_run_module()
+    _load_run_module()
     src = RUN_PY.read_text()
     assert 'force_frame="laboratory"' in src, (
         "run.py must call bfl_force_ledger_sparse with force_frame='laboratory' "

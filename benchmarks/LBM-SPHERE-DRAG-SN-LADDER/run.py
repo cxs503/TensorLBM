@@ -371,7 +371,9 @@ def run_arm(
         "cd_ref": cd_ref,
         "cd_ref_cross": cd_ref_cross(re_eff),
         "cd_window": cd_window,
-        "cd_wall_window": sum(e["cd_wall"] for e in win) / len(win) if "cd_wall" in win[0] else None,
+        "cd_wall_window": sum(e["cd_wall"] for e in win) / len(win)
+        if "cd_wall" in win[0]
+        else None,
         "cd_prev_window": cd_prev,
         "drift_pct": drift_pct,
         "stable": stable,
@@ -403,18 +405,32 @@ def run_arm(
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", required=True, help="output JSON path (all arms) or per-arm")
-    ap.add_argument("--arm", type=int, default=None, help="run a single arm: 10/50/100 (default all)")
+    ap.add_argument(
+        "--arm", type=int, default=None, help="run a single arm: 10/50/100 (default all)"
+    )
     ap.add_argument("--steps", type=int, default=None, help="override steps for the arm(s)")
     ap.add_argument("--sample", type=int, default=10, help="force sample interval (spec: 10)")
     ap.add_argument("--window", type=int, default=100, help="scoring window in samples (spec: 100)")
-    ap.add_argument("--flush", type=int, default=1000, help="partial-history flush interval (steps)")
-    ap.add_argument("--smoke", action="store_true", help="tiny 300-step Re=10 pipeline check (NOT a verdict tier)")
+    ap.add_argument(
+        "--flush", type=int, default=1000, help="partial-history flush interval (steps)"
+    )
+    ap.add_argument(
+        "--smoke",
+        action="store_true",
+        help="tiny 300-step Re=10 pipeline check (NOT a verdict tier)",
+    )
     args = ap.parse_args()
 
     if args.smoke:
         meta = run_arm(
-            args.out, re=10.0, d=40, steps=300, domain="ladder",
-            sample=args.sample, window=args.window, flush=100,
+            args.out,
+            re=10.0,
+            d=40,
+            steps=300,
+            domain="ladder",
+            sample=args.sample,
+            window=args.window,
+            flush=100,
         )
         return 0 if meta["diverged"] is False else 1
 
@@ -424,8 +440,14 @@ def main() -> int:
         spec = ARMS[args.arm]
         steps = args.steps or spec["steps"]
         run_arm(
-            args.out, re=float(args.arm), d=spec["D"], steps=steps,
-            domain=spec["domain"], sample=args.sample, window=args.window, flush=args.flush,
+            args.out,
+            re=float(args.arm),
+            d=spec["D"],
+            steps=steps,
+            domain=spec["domain"],
+            sample=args.sample,
+            window=args.window,
+            flush=args.flush,
         )
         return 0
 
@@ -436,8 +458,14 @@ def main() -> int:
         steps = args.steps or spec["steps"]
         per_arm = f"{os.path.abspath(args.out)}.re{re}.json"
         m = run_arm(
-            per_arm, re=float(re), d=spec["D"], steps=steps,
-            domain=spec["domain"], sample=args.sample, window=args.window, flush=args.flush,
+            per_arm,
+            re=float(re),
+            d=spec["D"],
+            steps=steps,
+            domain=spec["domain"],
+            sample=args.sample,
+            window=args.window,
+            flush=args.flush,
         )
         metas.append(m)
     with open(os.path.abspath(args.out), "w") as fh:

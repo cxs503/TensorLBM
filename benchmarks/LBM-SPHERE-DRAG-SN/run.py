@@ -30,19 +30,19 @@ Usage (one-click reproduce, per case.json suggested_command):
     python benchmarks/LBM-SPHERE-DRAG-SN/run.py --D 40 --Re 100 --steps 30000 \
         --device cpu --threads 8
 """
+
 from __future__ import annotations
 
 import argparse
 import functools
 import json
 import math
-import os
 import sys
 import time
 from pathlib import Path
 
-import torch
 import numpy as np
+import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
@@ -69,8 +69,9 @@ def cd_ref_schiller_naumann(re: float) -> float:
     return 24.0 / re * (1.0 + 0.15 * re**0.687)
 
 
-def build_sphere_solid(nx: int, ny: int, nz: int, cx: float, cy: float,
-                       cz: float, r: float, dev: torch.device) -> torch.Tensor:
+def build_sphere_solid(
+    nx: int, ny: int, nz: int, cx: float, cy: float, cz: float, r: float, dev: torch.device
+) -> torch.Tensor:
     """Voxelised sphere mask (cell centre inside radius r)."""
     z = torch.arange(nz, dtype=torch.float32, device=dev) + 0.5
     y = torch.arange(ny, dtype=torch.float32, device=dev) + 0.5
@@ -113,11 +114,13 @@ def run_case(args) -> dict:
 
     # Initial condition: uniform flow (equilibrium) everywhere.
     ones = torch.ones(nz, ny, nx, dtype=torch.float32, device=dev)
-    f = equilibrium3d(ones,
-                      torch.full((nz, ny, nx), u_in, dtype=torch.float32, device=dev),
-                      torch.zeros(nz, ny, nx, dtype=torch.float32, device=dev),
-                      torch.zeros(nz, ny, nx, dtype=torch.float32, device=dev),
-                      device=dev)
+    f = equilibrium3d(
+        ones,
+        torch.full((nz, ny, nx), u_in, dtype=torch.float32, device=dev),
+        torch.zeros(nz, ny, nx, dtype=torch.float32, device=dev),
+        torch.zeros(nz, ny, nx, dtype=torch.float32, device=dev),
+        device=dev,
+    )
     target_mass = float(f.sum().item())
     initial_mass = target_mass
 
@@ -125,7 +128,7 @@ def run_case(args) -> dict:
     far_field_fn = functools.partial(far_field_bc_3d, bc_config=bc_config)
 
     A = math.pi * R * R
-    dpS = 0.5 * u_in ** 2 * A  # dynamic-pressure reference (rho=1)
+    dpS = 0.5 * u_in**2 * A  # dynamic-pressure reference (rho=1)
 
     warmup = int(steps * args.warmup_frac)
     sample = max(1, args.sample)
@@ -137,8 +140,11 @@ def run_case(args) -> dict:
     t0 = time.time()
     print(f"[LBM-SPHERE-DRAG-SN] D={D} Re={Re} tau={tau} nu={nu:.5f} u_in={u_in:.5f}", flush=True)
     print(f"  domain={nx}x{ny}x{nz} (x,y,z)  solid={n_solid}  bfl_links={n_links}", flush=True)
-    print(f"  blockage={math.pi * R * R / (ny * nz) * 100:.2f}%  steps={steps} "
-          f"warmup={warmup} sample={sample}", flush=True)
+    print(
+        f"  blockage={math.pi * R * R / (ny * nz) * 100:.2f}%  steps={steps} "
+        f"warmup={warmup} sample={sample}",
+        flush=True,
+    )
 
     for step in range(1, steps + 1):
         f = collide_bgk3d(f, tau=tau)
@@ -151,11 +157,13 @@ def run_case(args) -> dict:
         del f_pre
 
         if step in sample_set:
-            hist.append({
-                "step": step,
-                "fx": float(force3[0].item()),
-                "cd": float(force3[0].item()) / dpS,
-            })
+            hist.append(
+                {
+                    "step": step,
+                    "fx": float(force3[0].item()),
+                    "cd": float(force3[0].item()) / dpS,
+                }
+            )
 
         if step % 200 == 0:
             f = correct_mass3d(f, target_mass)
@@ -166,16 +174,20 @@ def run_case(args) -> dict:
                 break
             el = time.time() - t0
             last_cd = hist[-1]["cd"] if hist else float("nan")
-            print(f"  step {step}/{steps} ({el:.0f}s, {el/step*1000:.0f} ms/step) "
-                  f"last_cd={last_cd:.4f}", flush=True)
+            print(
+                f"  step {step}/{steps} ({el:.0f}s, {el / step * 1000:.0f} ms/step) "
+                f"last_cd={last_cd:.4f}",
+                flush=True,
+            )
 
     # Observable: window-mean Cd over the last `window_frac` of samples.
     n_win = max(1, int(len(hist) * args.window_frac))
     win = hist[-n_win:]
     cd_window = float(np.mean([e["cd"] for e in win]))
     cd_prev = (
-        float(np.mean([e["cd"] for e in hist[-2 * n_win:-n_win]]))
-        if len(hist) >= 2 * n_win else None
+        float(np.mean([e["cd"] for e in hist[-2 * n_win : -n_win]]))
+        if len(hist) >= 2 * n_win
+        else None
     )
     drift_pct = (cd_window - cd_prev) / cd_prev * 100.0 if cd_prev else None
     cd_ref = cd_ref_schiller_naumann(re_eff)
@@ -215,9 +227,12 @@ def run_case(args) -> dict:
     out_dir = Path(__file__).parent
     with open(out_dir / "results.json", "w") as fh:
         json.dump(result, fh, indent=2)
-    print(f"\nResult: Cd={cd_window:.6f}  Ref={cd_ref:.6f}  "
-          f"rel_err={rel_err*100:+.3f}%  within_{args.tol*100:.0f}%="
-          f"{abs(rel_err) <= args.tol}", flush=True)
+    print(
+        f"\nResult: Cd={cd_window:.6f}  Ref={cd_ref:.6f}  "
+        f"rel_err={rel_err * 100:+.3f}%  within_{args.tol * 100:.0f}%="
+        f"{abs(rel_err) <= args.tol}",
+        flush=True,
+    )
     print(f"Verdict: {'PASS' if abs(rel_err) <= args.tol else 'FAIL'}", flush=True)
     return result
 
@@ -227,16 +242,26 @@ def main() -> None:
     ap.add_argument("--D", type=int, default=40)
     ap.add_argument("--Re", type=int, default=100)
     ap.add_argument("--steps", type=int, default=30000)
-    ap.add_argument("--tau", type=float, default=None,
-                    help="lattice relaxation time (default 0.56, stable)")
+    ap.add_argument(
+        "--tau", type=float, default=None, help="lattice relaxation time (default 0.56, stable)"
+    )
     ap.add_argument("--device", type=str, default="cpu")
     ap.add_argument("--threads", type=int, default=8)
-    ap.add_argument("--lat", type=float, default=3.0,
-                    help="lateral padding in units of D (verified tier: 3 -> 7D box)")
-    ap.add_argument("--up", type=float, default=3.0,
-                    help="upstream padding in units of D (verified tier: 3)")
-    ap.add_argument("--down", type=float, default=4.0,
-                    help="downstream padding in units of D (verified tier: 4)")
+    ap.add_argument(
+        "--lat",
+        type=float,
+        default=3.0,
+        help="lateral padding in units of D (verified tier: 3 -> 7D box)",
+    )
+    ap.add_argument(
+        "--up", type=float, default=3.0, help="upstream padding in units of D (verified tier: 3)"
+    )
+    ap.add_argument(
+        "--down",
+        type=float,
+        default=4.0,
+        help="downstream padding in units of D (verified tier: 4)",
+    )
     ap.add_argument("--warmup_frac", type=float, default=0.5)
     ap.add_argument("--window_frac", type=float, default=0.2)
     ap.add_argument("--sample", type=int, default=50)

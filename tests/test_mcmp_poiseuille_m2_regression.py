@@ -19,17 +19,14 @@ The test is deliberately short (5000 steps) so it stays in the <10 min local
 budget; the full 30000-step verdict is in
 benchmarks/LBM-MCMP-POISEUILLE-M2/verdict.json.
 """
+
 from __future__ import annotations
 
 import math
 import os
 import sys
 
-import pytest
-
-sys.path.insert(
-    0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-)
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 from benchmarks.verified.mcmp_stratified_poiseuille.analytic import (  # noqa: E402
     layer_viscosities,
@@ -66,10 +63,22 @@ def _ref():
 def _run():
     ana, _, _ = _ref()
     rec = run_case(
-        ny=NY, nx=NX, half=HALF, tau_lower=TAU_LOWER, tau_upper=TAU_UPPER,
-        G_x=G_X, steps=STEPS, G_12=G_12, u_eq="self", force_scheme="guo",
-        rho_heavy=RHO_HEAVY, rho_light=RHO_LIGHT, interface_width=3.0,
-        mode="two_phase", wall_mode="mirror", sc_form="standard",
+        ny=NY,
+        nx=NX,
+        half=HALF,
+        tau_lower=TAU_LOWER,
+        tau_upper=TAU_UPPER,
+        G_x=G_X,
+        steps=STEPS,
+        G_12=G_12,
+        u_eq="self",
+        force_scheme="guo",
+        rho_heavy=RHO_HEAVY,
+        rho_light=RHO_LIGHT,
+        interface_width=3.0,
+        mode="two_phase",
+        wall_mode="mirror",
+        sc_form="standard",
     )
     return rec, ana
 

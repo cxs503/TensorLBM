@@ -4,6 +4,7 @@ Builds the paper-level report from the machine-written verdict.json and
 runs/mcmp_poiseuille_M2.json (zero hand-copy) and posts it to the platform
 report API.  Figures are embedded as base64 PNGs.
 """
+
 from __future__ import annotations
 
 import base64
@@ -34,11 +35,13 @@ def _read_figures() -> list[dict]:
             if fname.endswith(".png"):
                 with open(os.path.join(fig_dir, fname), "rb") as f:
                     b64 = base64.b64encode(f.read()).decode("utf-8")
-                figs.append({
-                    "name": fname,
-                    "caption": fname.replace(".png", "").replace("_", " ").title(),
-                    "png_base64": b64,
-                })
+                figs.append(
+                    {
+                        "name": fname,
+                        "caption": fname.replace(".png", "").replace("_", " ").title(),
+                        "png_base64": b64,
+                    }
+                )
     return figs
 
 
@@ -79,14 +82,14 @@ steps=30000.
 ## 3. Results (machine-written, zero hand-copy)
 | Quantity | Reference | Simulated | Rel. Error | Gate | Status |
 |---|---|---|---|---|---|
-| Q_total | 1.024066 | {got['Q_total']:.6f} | {rel['Q_total']*100:.2f}% | <=10% | {'PASS' if v['gates']['Q_total'] else 'FAIL'} |
-| u_interface | 0.047625 | {got['u_interface']:.6f} | {rel['u_interface']*100:.2f}% | <=10% | {'PASS' if v['gates']['u_interface'] else 'FAIL'} |
-| interface_position | 0.500000 | {got['interface_position']:.6f} | {rel['interface_position']*100:.2f}% | <=10% | {'PASS' if v['gates']['interface_position'] else 'FAIL'} |
-| spurious_current | <0.005 | {got['spurious_current']:.6f} | — | <0.005 | {'PASS' if v['gates']['spurious_current'] else 'FAIL'} |
+| Q_total | 1.024066 | {got["Q_total"]:.6f} | {rel["Q_total"] * 100:.2f}% | <=10% | {"PASS" if v["gates"]["Q_total"] else "FAIL"} |
+| u_interface | 0.047625 | {got["u_interface"]:.6f} | {rel["u_interface"] * 100:.2f}% | <=10% | {"PASS" if v["gates"]["u_interface"] else "FAIL"} |
+| interface_position | 0.500000 | {got["interface_position"]:.6f} | {rel["interface_position"] * 100:.2f}% | <=10% | {"PASS" if v["gates"]["interface_position"] else "FAIL"} |
+| spurious_current | <0.005 | {got["spurious_current"]:.6f} | — | <0.005 | {"PASS" if v["gates"]["spurious_current"] else "FAIL"} |
 
-Sanity: finite={v['gates']['finite']}, stratified={v['gates']['stratified']}
-(phi_contrast={got['phi_contrast']:.3f}), steady={got['steady']}.
-u_max_mix={got['u_max_mix']:.6f}, spurious_mix={got['spurious_mix']:.6f}.
+Sanity: finite={v["gates"]["finite"]}, stratified={v["gates"]["stratified"]}
+(phi_contrast={got["phi_contrast"]:.3f}), steady={got["steady"]}.
+u_max_mix={got["u_max_mix"]:.6f}, spurious_mix={got["spurious_mix"]:.6f}.
 
 ## 4. Figures
 - `velocity_profile.png`: mixture x-velocity profile vs the analytic
@@ -97,7 +100,7 @@ u_max_mix={got['u_max_mix']:.6f}, spurious_mix={got['spurious_mix']:.6f}.
 ## 5. Root-cause analysis & sensitivity (this round)
 **Root cause of the spurious-current FAIL**: the SC-MCMP force discretisation
 at G_12=-2.5 drives a parasitic transverse vortex pair at the interface
-(max|u_y,mix| = {got['spurious_mix']:.4f}, ratio {got['spurious_current']:.3f}
+(max|u_y,mix| = {got["spurious_mix"]:.4f}, ratio {got["spurious_current"]:.3f}
 = 32x above the 0.005 gate).  The vortex is the O(h^2) residual of the
 D2Q9 reverse-gather force stencil; it is not a transient (the ratio is
 constant from step 1500 to 30000).
@@ -148,9 +151,9 @@ below the gate is caught as a regression.
         "title": "LBM-MCMP-POISEUILLE-M2 Benchmark R2 (m30997): honest FAIL — spurious-current gate not reachable at ny=33",
         "summary": (
             "SC-MCMP two-layer Poiseuille (M=2) vs Huang-Krafcyk-Luo 2011: "
-            f"Q_total err {rel['Q_total']*100:.2f}% (PASS), u_interface err "
-            f"{rel['u_interface']*100:.2f}% (PASS), ifc_pos err "
-            f"{rel['interface_position']*100:.2f}% (PASS); spurious current "
+            f"Q_total err {rel['Q_total'] * 100:.2f}% (PASS), u_interface err "
+            f"{rel['u_interface'] * 100:.2f}% (PASS), ifc_pos err "
+            f"{rel['interface_position'] * 100:.2f}% (PASS); spurious current "
             f"{got['spurious_current']:.3f} vs 0.005 gate (FAIL). Root cause: "
             "SC-MCMP force discretisation at G_12=-2.5; u_interface and spurious "
             "gates are mutually exclusive at ny=33. Required: ny>=49 + |G_12|<=2.0 "
@@ -158,7 +161,14 @@ below the gate is caught as a regression.
         ),
         "scenario_key": "LBM-MCMP-POISEUILLE-M2",
         "mission_id": 30997,
-        "tags": ["TensorLBM", "benchmark", "multiphase", "poiseuille", "SC-MCMP", "spurious-current"],
+        "tags": [
+            "TensorLBM",
+            "benchmark",
+            "multiphase",
+            "poiseuille",
+            "SC-MCMP",
+            "spurious-current",
+        ],
         "markdown": markdown,
         "figures": _read_figures(),
     }

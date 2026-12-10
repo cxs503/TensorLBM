@@ -249,8 +249,19 @@ def test_sky_dome_reference_points() -> None:
 # ---------------------------------------------------------------------------
 
 
-def test_family_has_six_classes() -> None:
-    assert len(CLOSED_FORM_FAMILY) == 6
+def test_family_registers_all_ten_geometries() -> None:
+    assert set(CLOSED_FORM_FAMILY) == {
+        "parallel_rect",
+        "perp_rect",
+        "coax_disks",
+        "conc_spheres",
+        "diff_disk",
+        "sky_dome",
+        "elem_sphere",
+        "sphere_plane",
+        "elem_infcyl",
+        "cyl_plane",
+    }
     for key, entry in CLOSED_FORM_FAMILY.items():
         assert callable(entry["func"]), key
         assert entry["description"]
@@ -258,7 +269,23 @@ def test_family_has_six_classes() -> None:
 
 def test_catalogue_table_within_tolerance() -> None:
     rows = closed_form_table()
-    assert len(rows) == 7
+    expected_cases = {
+        ("parallel_rect", (1.0, 1.0)),
+        ("perp_rect", (1.0, 1.0)),
+        ("coax_disks", (1.0, 1.0, 1.0)),
+        ("conc_spheres", (2.0, 4.0)),
+        ("diff_disk", (1.0, 1.0)),
+        ("sky_dome", (0.0,)),
+        ("sky_dome", (60.0,)),
+        ("elem_sphere", (1.0, 2.0)),
+        ("elem_sphere", (2.0, 2.5)),
+        ("sphere_plane", (1.0, 1.0)),
+        ("elem_infcyl", (1.0, 2.0)),
+        ("elem_infcyl", (0.4, 2.0)),
+        ("cyl_plane", (1.0, 3.0)),
+    }
+    assert len(rows) == len(expected_cases)
+    assert {(row["class"], tuple(row["args"])) for row in rows} == expected_cases
     for row in rows:
         assert row["rel_error"] < 1e-3, row  # catalogue values are 5-digit
         assert row["rel_error"] < TOL, row

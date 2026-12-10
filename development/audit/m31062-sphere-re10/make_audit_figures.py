@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import csv
 import json
-import sys
 from pathlib import Path
 
 import matplotlib
@@ -25,9 +24,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[3]
 RUNS = REPO / "runs" / "LBM-SPHERE-DRAG-RE10"
-OUT = Path(__file__).resolve().parent / "figures"
+OUT = RUNS / "m31062_figures"
 
 
 def main() -> int:
@@ -65,8 +64,14 @@ def main() -> int:
     re_curve = np.linspace(1, 100, 200)
     cd_curve = 24.0 / re_curve * (1.0 + 0.15 * re_curve**0.687)
     ax.plot(re_curve, cd_curve, lw=1.5, label="Schiller-Naumann (1933)")
-    ax.plot(10.0, got, "o", ms=9, color="tab:red",
-            label=f"R2 re-run got = {got:.5f} (err {(got - ref) / ref * 100:+.3f}%)")
+    ax.plot(
+        10.0,
+        got,
+        "o",
+        ms=9,
+        color="tab:red",
+        label=f"R2 re-run got = {got:.5f} (err {(got - ref) / ref * 100:+.3f}%)",
+    )
     ax.plot(10.0, ref, "s", ms=7, mfc="none", mec="k", label=f"SN ref = {ref:.5f}")
     ax.set_xlabel("Re")
     ax.set_ylabel("Cd")

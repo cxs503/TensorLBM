@@ -9,6 +9,7 @@ reference comparison into this directory.
 Usage (from the repo root):
     PYTHONPATH=src python3 benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/run.py
 """
+
 from __future__ import annotations
 
 import json
@@ -31,9 +32,16 @@ def main() -> int:
     out = HERE / "artifacts"
     out.mkdir(exist_ok=True)
     cmd = [
-        sys.executable, str(XVAL),
-        "--ns", NS, "--deltas", DELTAS, "--arms", ARMS,
-        "--out", str(out),
+        sys.executable,
+        str(XVAL),
+        "--ns",
+        NS,
+        "--deltas",
+        DELTAS,
+        "--arms",
+        ARMS,
+        "--out",
+        str(out),
     ]
     print("+", " ".join(cmd), flush=True)
     r = subprocess.run(cmd, cwd=REPO)
@@ -68,7 +76,7 @@ def main() -> int:
             rel_error["Q"] = abs(got["Q"] - ref["Q"]) / ref["Q"]
             rel_error["Q_cont_trap"] = abs(got["Q_cont_trap"] - ref["Q"]) / ref["Q"]
             # discrete sum of the EXACT profile at the same nodes (quadrature-bias floor)
-            import math
+
             ys = [c["delta"] + j for j in range(8)]
             u_ref_nodes = [g / (2 * NU) * (H**2 / 4 - (y - H / 2) ** 2) for y in ys]
             q_ref_discrete = sum(u_ref_nodes)
@@ -77,9 +85,11 @@ def main() -> int:
                 f"vs continuous ref Q = {ref['Q']:.6f} "
                 f"({(q_ref_discrete - ref['Q']) / ref['Q']:+.2%})"
             )
-            notes.append(f"interp arm l2_rel = {c['l2_rel']:.4f}, max_rel = {c['max_rel']:.4f}, "
-                         f"q_rel_err(vs discrete exact sum) = {c['q_rel_err']:+.4f}, "
-                         f"converged = {c['converged']}, steps = {c['steps']}")
+            notes.append(
+                f"interp arm l2_rel = {c['l2_rel']:.4f}, max_rel = {c['max_rel']:.4f}, "
+                f"q_rel_err(vs discrete exact sum) = {c['q_rel_err']:+.4f}, "
+                f"converged = {c['converged']}, steps = {c['steps']}"
+            )
             break
 
     # primary gate: l2_rel of the interp arm at the reference config
@@ -88,10 +98,15 @@ def main() -> int:
     for c in cases:
         if c["wall"] == "interp" and c["n_fluid"] == 8 and abs(c["delta"] - 0.5) < 1e-12:
             l2 = c["l2_rel"]
-    verdict = "PASS" if (
-        l2 is not None and l2 <= tol
-        and all(v <= tol for k, v in rel_error.items() if k in ("u_max", "Q"))
-    ) else "FAIL"
+    verdict = (
+        "PASS"
+        if (
+            l2 is not None
+            and l2 <= tol
+            and all(v <= tol for k, v in rel_error.items() if k in ("u_max", "Q"))
+        )
+        else "FAIL"
+    )
 
     comparison = {
         "ref": ref,

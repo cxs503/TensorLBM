@@ -47,11 +47,11 @@ Cd=(24/Re)(1+3Re/8)。本案例用 TensorLBM 统一引擎（D3Q19+BGK+half-way b
 
 | 臂 | 独立重跑 Cd | 上轮 Cd | 逐位一致 | ref Oseen | rel_err vs Oseen | 10% 门 |
 |---|---|---|---|---|---|---|
-| Re=0.1 | {g['Cd_Re0.1']:.6f} | {a01['cd_prev_round']:.6f} | {'是' if a01['bit_identical_to_prev'] else '否'} | {a01['ref_oseen']:.4f} | {e['Cd_Re0.1_vs_Oseen']*100:.3f}% | 过 |
-| Re=0.5 | {g['Cd_Re0.5']:.6f} | {a05['cd_prev_round']:.6f} | {'是' if a05['bit_identical_to_prev'] else '否'} | {a05['ref_oseen']:.4f} | {e['Cd_Re0.5_vs_Oseen']*100:.3f}% | 过 |
+| Re=0.1 | {g["Cd_Re0.1"]:.6f} | {a01["cd_prev_round"]:.6f} | {"是" if a01["bit_identical_to_prev"] else "否"} | {a01["ref_oseen"]:.4f} | {e["Cd_Re0.1_vs_Oseen"] * 100:.3f}% | 过 |
+| Re=0.5 | {g["Cd_Re0.5"]:.6f} | {a05["cd_prev_round"]:.6f} | {"是" if a05["bit_identical_to_prev"] else "否"} | {a05["ref_oseen"]:.4f} | {e["Cd_Re0.5_vs_Oseen"] * 100:.3f}% | 过 |
 
-对照 Stokes：Re=0.1 臂低 {e['Cd_Re0.1_vs_Stokes']*100:.3f}%；Re=0.5 臂高
-{e['Cd_Re0.5_vs_Stokes']*100:.3f}%（Oseen 修正方向与量级正确）。
+对照 Stokes：Re=0.1 臂低 {e["Cd_Re0.1_vs_Stokes"] * 100:.3f}%；Re=0.5 臂高
+{e["Cd_Re0.5_vs_Stokes"] * 100:.3f}%（Oseen 修正方向与量级正确）。
 
 ## ④ 结果图
 
@@ -70,23 +70,31 @@ period-2 振荡在 n315 衰减、在 n330 的一次运行中增长至 NaN（1200
 
 ## ⑥ 误差判定
 
-- Re=0.1：|Cd−Oseen|/Oseen = {e['Cd_Re0.1_vs_Oseen']*100:.3f}%（门 10%）→ 过；是否<3%：**否**（5.39%，但规格门为 10%，且该臂对 Stokes 精确解仅 {e['Cd_Re0.1_vs_Stokes']*100:.3f}%，<3% 成立）。
-- Re=0.5：|Cd−Oseen|/Oseen = {e['Cd_Re0.5_vs_Oseen']*100:.3f}%（门 10%）→ 过；是否<3%：**否**（6.75%；残差=Oseen 尾流被 4D 出口截断+阶梯球离散化，上轮已归因，本单复核认可）。
+- Re=0.1：|Cd−Oseen|/Oseen = {e["Cd_Re0.1_vs_Oseen"] * 100:.3f}%（门 10%）→ 过；是否<3%：**否**（5.39%，但规格门为 10%，且该臂对 Stokes 精确解仅 {e["Cd_Re0.1_vs_Stokes"] * 100:.3f}%，<3% 成立）。
+- Re=0.5：|Cd−Oseen|/Oseen = {e["Cd_Re0.5_vs_Oseen"] * 100:.3f}%（门 10%）→ 过；是否<3%：**否**（6.75%；残差=Oseen 尾流被 4D 出口截断+阶梯球离散化，上轮已归因，本单复核认可）。
 - 参考值出处：闭式独立复算 + 仓内 sphere_settling_gcs 独立来源，与规格逐位一致。
 - 造假检查：无（ref/容差未动、测试收紧、无硬编码）。
 """
 
 figs = []
 for f, cap in (
-    ("audit_fig1_cd_vs_re_sm.png", "Cd vs Re：闭式 Stokes/Oseen 参考线 vs 三轮独立运行（Re=0.1 臂重跑发散点以空心灰标，复跑值与上轮逐位一致）"),
-    ("audit_fig2_re01_timeseries_sm.png", "Re=0.1 臂力时程：上轮(n315)与复跑(n330)逐位重合；首次重跑(n330)在 ~1250 步发散——period-2 模式处于稳定性边界"),
+    (
+        "audit_fig1_cd_vs_re_sm.png",
+        "Cd vs Re：闭式 Stokes/Oseen 参考线 vs 三轮独立运行（Re=0.1 臂重跑发散点以空心灰标，复跑值与上轮逐位一致）",
+    ),
+    (
+        "audit_fig2_re01_timeseries_sm.png",
+        "Re=0.1 臂力时程：上轮(n315)与复跑(n330)逐位重合；首次重跑(n330)在 ~1250 步发散——period-2 模式处于稳定性边界",
+    ),
 ):
     p = CASE / "figures" / f
-    figs.append({
-        "name": f.replace("_sm.png", ".png"),
-        "caption": cap[:300],
-        "png_base64": base64.b64encode(p.read_bytes()).decode(),
-    })
+    figs.append(
+        {
+            "name": f.replace("_sm.png", ".png"),
+            "caption": cap[:300],
+            "png_base64": base64.b64encode(p.read_bytes()).decode(),
+        }
+    )
 
 report = {
     "title": "PASS：LBM-SPHERE-CREEP-OSEEN 独立复核 R3——两臂逐位复现，Re=0.1 臂边际稳定性警示",
@@ -99,7 +107,14 @@ report = {
     ),
     "scenario_key": "BENCH-LBM-SPHERE-CREEP-OSEEN",
     "mission_id": 31033,
-    "tags": ["TensorLBM", "benchmark-audit", "creeping-flow", "oseen", "independent-review", "m31033"],
+    "tags": [
+        "TensorLBM",
+        "benchmark-audit",
+        "creeping-flow",
+        "oseen",
+        "independent-review",
+        "m31033",
+    ],
     "markdown": md,
     "figures": figs,
 }

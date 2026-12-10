@@ -1,7 +1,6 @@
+import base64
 import json
 import os
-import base64
-import requests
 
 BENCH_DIR = os.path.dirname(os.path.abspath(__file__))
 FIGURES_DIR = os.path.join(BENCH_DIR, "figures")
@@ -17,14 +16,19 @@ for fname in ["velocity_profile.png", "interface_profile.png"]:
     fpath = os.path.join(FIGURES_DIR, fname)
     if os.path.exists(fpath):
         with open(fpath, "rb") as f:
-            b64 = base64.b64encode(f.read()).decode('utf-8')
-        figures.append({
-            "name": fname,
-            "caption": fname.replace(".png", "").replace("_", " ").title(),
-            "png_base64": b64
-        })
+            b64 = base64.b64encode(f.read()).decode("utf-8")
+        figures.append(
+            {
+                "name": fname,
+                "caption": fname.replace(".png", "").replace("_", " ").title(),
+                "png_base64": b64,
+            }
+        )
 
 # Build report
+figure_lines = chr(10).join(
+    [f"![{f['name']}]({f['png_base64'][:50]}...) {f['caption']}" for f in figures]
+)
 report = {
     "title": "LBM-MCMP-POISEUILLE-M2 Benchmark Verification (R2)",
     "summary": "Verification of SC-MCMP two-layer stratified Poiseuille flow (M=2) against Huang-Krafcyk-Luo (2011) analytic solution. Q_total error 4.74% (PASS), u_interface error 2.35% (PASS), interface position error 3.17% (PASS). Spurious current 0.159 exceeds threshold 0.005 (FAIL). Verdict: FAIL.",
@@ -65,7 +69,7 @@ report = {
 | spurious_current | < 0.005 | 0.159326 | N/A | 0.005 | FAIL |
 
 ## 4. Figures
-{chr(10).join([f'![{f["name"]}]({f["png_base64"][:50]}...) {f["caption"]}' for f in figures])}
+{figure_lines}
 
 ## 5. Notes
 - **Spurious Current**: The spurious current ratio (0.159) significantly exceeds the 0.005 threshold. This is a known artifact of the standard SC-MCMP model with G_12=-2.5 and unequal viscosities. The Huang-Krafcyk-Luo (2011) paper achieves lower spurious currents using a different force formulation not available in this implementation.
@@ -76,7 +80,7 @@ report = {
 **FAIL**: Spurious current 0.159 > 0.005 threshold.
 Other quantities (Q_total, u_interface, interface_position) are within 10% tolerance.
 """,
-    "figures": figures
+    "figures": figures,
 }
 
 # Save report

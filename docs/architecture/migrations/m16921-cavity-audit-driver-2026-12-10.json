@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "batch": "m16921 cavity linear-stability audit driver handoff",
+  "main_commit": "9d5b5affdf183e251c31e6110cffb17f30e56dd9",
+  "main_tree": "5d177d5f2a7b4c453df81cb7d7fe76d9bc1c867b",
+  "draft_base_commit": "0512feff42a04f36456cb8d7b8f49b9f5a1a97a9",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_roots": [],
+  "entries": [
+    {
+      "old_path": "scripts/m16921_cavity_stability_anchor_audit.py",
+      "new_path": "development/audit/m16921/m16921_cavity_stability_anchor_audit.py",
+      "git_mode": "100644",
+      "original_git_blob": "d6c6cf8120eacd083ef7e1e3759d8c0d7882913e",
+      "original_size_bytes": 8359,
+      "original_sha256": "ede2e50339ee94daf6c2e5987985626cce9e82aa126eb43e1254d9898c7a5a1b",
+      "candidate_sha256": "dc57f58174f1f03c54f8f81650c7e2e98255e685414c6e1256c2129611c885a8",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/9d5b5affdf183e251c31e6110cffb17f30e56dd9/scripts/m16921_cavity_stability_anchor_audit.py"
+    },
+    {
+      "old_path": "docs/M16921_CAVITY_STABILITY_ANCHOR_AUDIT.md",
+      "new_path": "docs/M16921_CAVITY_STABILITY_ANCHOR_AUDIT.md",
+      "git_mode": "100644",
+      "original_git_blob": "0fa2320f9531059d78790e77a2052e86caf296a9",
+      "original_size_bytes": 8618,
+      "original_sha256": "eba79beb06d4173a11104157bc569ca8caebe063f6fb0dc59b178b097177c3ff",
+      "candidate_sha256": "eba79beb06d4173a11104157bc569ca8caebe063f6fb0dc59b178b097177c3ff",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/9d5b5affdf183e251c31e6110cffb17f30e56dd9/docs/M16921_CAVITY_STABILITY_ANCHOR_AUDIT.md"
+    }
+  ],
+  "compatibility": {
+    "published_command": "PYTHONPATH=src python scripts/m16921_cavity_stability_anchor_audit.py",
+    "archive_command": "PYTHONPATH=src python development/audit/m16921/m16921_cavity_stability_anchor_audit.py",
+    "retained_report": "docs/M16921_CAVITY_STABILITY_ANCHOR_AUDIT.md",
+    "launcher_sha256": "a67d2e2436acad29817ec8975f7f76958ad2447345f8f8b19df26f687e7330bd",
+    "default_output_directory": "artifacts/",
+    "implementation_dependencies": [
+      "src/tensorlbm/conjugate_thermal/stability.py",
+      "src/tensorlbm/rb_continuum_stability.py"
+    ],
+    "external_dependencies": [
+      "NumPy",
+      "SciPy",
+      "Matplotlib",
+      "PyTorch (thermal package import)"
+    ],
+    "compatibility_limit": "scripts/ retains the published launcher.",
+    "local_checks": [
+      "Reversing the archive depth expression reproduces the original driver byte for byte.",
+      "The published report matches the original byte for byte.",
+      "The original, forwarding and archive commands reached the real driver's main entry with the same canonical module imports, constants and checkout-relative output path. A debugger trace stopped at entry before computation. No outputs were written.",
+      "All four newly added Markdown links resolve."
+    ]
+  },
+  "original_outputs": {
+    "paths": [
+      "artifacts/m16921_cavity_stability_anchor_audit.json",
+      "artifacts/m16921_sigma_vs_ra_configurations.png",
+      "artifacts/m16921_benard_grid_convergence.png"
+    ],
+    "main": "Paths absent from tracked tree.",
+    "historical_agent_head": "09ab2510953a343d9692a010d65471d7a411b6ad",
+    "historical_agent_head_check": "GitHub Contents returned 404 for all three original paths."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

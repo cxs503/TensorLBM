@@ -54,23 +54,56 @@ def main() -> None:
     re_grid = np.linspace(0.05, 0.8, 200)
     fig, ax = plt.subplots(figsize=(6.4, 4.6), dpi=110)
     ax.plot(re_grid, [stokes_cd(r) for r in re_grid], "k--", lw=1.2, label="Stokes  Cd = 24/Re")
-    ax.plot(re_grid, [oseen_cd(r) for r in re_grid], "k-", lw=1.2, label="Oseen  Cd = (24/Re)(1+3Re/8)")
+    ax.plot(
+        re_grid, [oseen_cd(r) for r in re_grid], "k-", lw=1.2, label="Oseen  Cd = (24/Re)(1+3Re/8)"
+    )
 
     for re, mk, col in ((0.1, "o", "tab:blue"), (0.5, "s", "tab:red")):
         pv = prev_by[f"Re{re:g}_D20"]["got"]["Cd_MEM_window_mean"]
         fv = fresh_by[f"Re{re:g}_D20"]["got"]["Cd_MEM_window_mean"]
         rv = retry_by.get(f"Re{re:g}_D20", {}).get("got", {}).get("Cd_MEM_window_mean")
-        ax.plot([re], [pv], mk, ms=9, mfc="none", mew=1.8, color=col,
-                label=f"prev round (n315) Re={re}: {pv:.2f}")
+        ax.plot(
+            [re],
+            [pv],
+            mk,
+            ms=9,
+            mfc="none",
+            mew=1.8,
+            color=col,
+            label=f"prev round (n315) Re={re}: {pv:.2f}",
+        )
         if fresh_by[f"Re{re:g}_D20"]["diverged"]:
-            ax.plot([re], [fv], mk, ms=9, mfc="none", mec="tab:gray", ls="", color="tab:gray",
-                    label=f"rerun (n330) Re={re}: DIVERGED @~1250")
+            ax.plot(
+                [re],
+                [fv],
+                mk,
+                ms=9,
+                mfc="none",
+                mec="tab:gray",
+                ls="",
+                color="tab:gray",
+                label=f"rerun (n330) Re={re}: DIVERGED @~1250",
+            )
             if rv is not None:
-                ax.plot([re], [rv], mk, ms=9, mfc=col, color=col,
-                        label=f"retry (n330) Re={re}: {rv:.2f} (bit-identical)")
+                ax.plot(
+                    [re],
+                    [rv],
+                    mk,
+                    ms=9,
+                    mfc=col,
+                    color=col,
+                    label=f"retry (n330) Re={re}: {rv:.2f} (bit-identical)",
+                )
         else:
-            ax.plot([re], [fv], mk, ms=9, mfc=col, color=col,
-                    label=f"rerun (n330) Re={re}: {fv:.2f} (bit-identical)")
+            ax.plot(
+                [re],
+                [fv],
+                mk,
+                ms=9,
+                mfc=col,
+                color=col,
+                label=f"rerun (n330) Re={re}: {fv:.2f} (bit-identical)",
+            )
     ax.set_xlabel("Re")
     ax.set_ylabel("Cd")
     ax.set_title("Creeping-flow sphere drag: refs vs LBM (D=20, 6000 steps, wet-node MEM)")
@@ -85,9 +118,18 @@ def main() -> None:
     sr, vr = load_csv(CASE / "evidence/audit_r3_m31033/re0.1_d20/forces.csv")
     st, vt = load_csv(CASE / "evidence/audit_r3_m31033_re01_retry/re0.1_d20/forces.csv")
     fig, ax = plt.subplots(figsize=(6.4, 4.6), dpi=110)
-    ax.plot(sp, vp, "-", lw=1.0, color="tab:blue", label="prev round (n315, cj9172): stable to 6000")
-    ax.plot(st, vt, "-", lw=0.8, color="tab:green", alpha=0.8,
-            label="audit retry (n330, cj9455): stable, bit-identical to prev")
+    ax.plot(
+        sp, vp, "-", lw=1.0, color="tab:blue", label="prev round (n315, cj9172): stable to 6000"
+    )
+    ax.plot(
+        st,
+        vt,
+        "-",
+        lw=0.8,
+        color="tab:green",
+        alpha=0.8,
+        label="audit retry (n330, cj9455): stable, bit-identical to prev",
+    )
     ax.plot(sr, vr, "-", lw=1.0, color="tab:red", label="audit rerun (n330, cj9423): NaN at ~1250")
     ax.axhline(oseen_cd(0.1), color="k", ls="--", lw=0.8, label="Oseen 249.0")
     ax.axhline(stokes_cd(0.1), color="k", ls=":", lw=0.8, label="Stokes 240.0")

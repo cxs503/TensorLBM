@@ -23,6 +23,7 @@ Usage:
     PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/run.py \
         --D 16,24,32 --box 8 --out runs/osc_cyl_added_mass_ca1.json
 """
+
 from __future__ import annotations
 
 import argparse
@@ -69,8 +70,8 @@ def morison_ls(
 def cm_from_trace(result: dict, trace: dict) -> dict:
     """C_M (E2 primary, Morison LS) + E1 cross-check from the run_arm trace."""
     t = np.asarray(trace["t"], dtype=float)
-    F_mem = np.asarray(trace["F_mem"], dtype=float)        # E1 Ladd momentum exchange
-    U = np.asarray(trace["U"], dtype=float)                # measured box-mean velocity
+    F_mem = np.asarray(trace["F_mem"], dtype=float)  # E1 Ladd momentum exchange
+    U = np.asarray(trace["U"], dtype=float)  # measured box-mean velocity
     omega = float(trace["omega"])
     a0 = float(trace["a0"])
     T = result["numerics"]["T_steps"]
@@ -139,8 +140,9 @@ def main(argv: list[str] | None = None) -> int:
 
     rows = []
     for name, D in zip(names, Ds):
-        case = ArmCase(name=name, D=D, kc=1.0, beta=100.0, u0=0.04, box=args.box,
-                       transient=1.5, measure=3.0)
+        case = ArmCase(
+            name=name, D=D, kc=1.0, beta=100.0, u0=0.04, box=args.box, transient=1.5, measure=3.0
+        )
         print(f"[run] {name}: D={D} KC={case.kc} beta={case.beta} box={case.box}D", flush=True)
         try:
             result, trace = run_arm(case, threads=args.threads)
@@ -156,10 +158,25 @@ def main(argv: list[str] | None = None) -> int:
             (d / "result.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
             np.savez_compressed(d / "trace.npz", **trace)
         (d / "cm.json").write_text(json.dumps(cm, indent=2, sort_keys=True) + "\n")
-        print(json.dumps({k: cm.get(k) for k in
-                          ("status", "CM_E2_halfway", "CM_E2_area", "CM_E1_halfway",
-                           "err_pct_E2_halfway", "err_pct_E1_halfway",
-                           "pass_E2_halfway", "pass_E1_halfway")}, indent=2), flush=True)
+        print(
+            json.dumps(
+                {
+                    k: cm.get(k)
+                    for k in (
+                        "status",
+                        "CM_E2_halfway",
+                        "CM_E2_area",
+                        "CM_E1_halfway",
+                        "err_pct_E2_halfway",
+                        "err_pct_E1_halfway",
+                        "pass_E2_halfway",
+                        "pass_E1_halfway",
+                    )
+                },
+                indent=2,
+            ),
+            flush=True,
+        )
 
     ok_rows = [r for r in rows if r.get("status") == "ok"]
     if len(ok_rows) < 3:
@@ -183,24 +200,37 @@ def main(argv: list[str] | None = None) -> int:
         "ref": {
             "C_M": REF,
             "source": "Morison, O'Brien, Johnson & Schaaf (1950); Sarpkaya (1986) -- ideal-fluid "
-                       "circular cylindrical body C_a=1, C_M=1+C_a=2",
+            "circular cylindrical body C_a=1, C_M=1+C_a=2",
         },
-        "got": {r["case"]: {"CM_E2_halfway": r.get("CM_E2_halfway"),
-                             "CM_E2_area": r.get("CM_E2_area"),
-                             "CM_E1_halfway": r.get("CM_E1_halfway")} for r in rows},
-        "rel_error": {r["case"]: {"E2_halfway": (abs(r.get("CM_E2_halfway", 0) - REF) / REF
-                                                 if r.get("status") == "ok" else None),
-                                   "E2_area": (abs(r.get("CM_E2_area", 0) - REF) / REF
-                                               if r.get("status") == "ok" else None),
-                                   "E1_halfway": (abs(r.get("CM_E1_halfway", 0) - REF) / REF
-                                                  if r.get("status") == "ok" else None)} for r in rows},
+        "got": {
+            r["case"]: {
+                "CM_E2_halfway": r.get("CM_E2_halfway"),
+                "CM_E2_area": r.get("CM_E2_area"),
+                "CM_E1_halfway": r.get("CM_E1_halfway"),
+            }
+            for r in rows
+        },
+        "rel_error": {
+            r["case"]: {
+                "E2_halfway": (
+                    abs(r.get("CM_E2_halfway", 0) - REF) / REF if r.get("status") == "ok" else None
+                ),
+                "E2_area": (
+                    abs(r.get("CM_E2_area", 0) - REF) / REF if r.get("status") == "ok" else None
+                ),
+                "E1_halfway": (
+                    abs(r.get("CM_E1_halfway", 0) - REF) / REF if r.get("status") == "ok" else None
+                ),
+            }
+            for r in rows
+        },
         "tolerance": {"rel_tol": REL_TOL, "quantity": "C_M (E2, D_halfway)"},
         "pass_rule": "|C_M(E2, D_halfway) - 2.00| / 2.00 <= 15% at the finest resolution AND >=2 of 3 pass",
         "repro_cmd": f"PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/run.py "
-                     f"--D {args.D} --box {args.box} --out {args.out}",
+        f"--D {args.D} --box {args.box} --out {args.out}",
         "artifacts": [str(out_root / n / "result.json") for n in names]
-                     + [str(out_root / n / "cm.json") for n in names]
-                      + [str(out_root / "verdict.json")],
+        + [str(out_root / n / "cm.json") for n in names]
+        + [str(out_root / "verdict.json")],
         "notes": notes,
     }
     (out_root / "verdict.json").write_text(json.dumps(v, indent=2, sort_keys=True) + "\n")

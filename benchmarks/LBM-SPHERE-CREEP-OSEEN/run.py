@@ -302,7 +302,9 @@ def main() -> int:
         if len(uls) == 1 and len(res) > 1:
             uls = uls * len(res)
         if len(ds) != len(res) or len(uls) != len(res):
-            ap.error("--Re, --D and --u-lb must have the same length (or --D/--u-lb may be a single value)")
+            ap.error(
+                "--Re, --D and --u-lb must have the same length (or --D/--u-lb may be a single value)"
+            )
         cases = [(re, d, args.steps, ul) for re, d, ul in zip(res, ds, uls)]
 
     results = []

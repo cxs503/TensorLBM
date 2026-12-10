@@ -86,7 +86,9 @@ def main() -> int:
         # bit-identity of the force histories (strongest reproducibility check)
         prev_csv = CASE / "evidence/fixed_r3" / c["case"].lower() / "forces.csv"
         if c["diverged"]:
-            rerun_csv = CASE / "evidence/audit_r3_m31033_re01_retry" / c["case"].lower() / "forces.csv"
+            rerun_csv = (
+                CASE / "evidence/audit_r3_m31033_re01_retry" / c["case"].lower() / "forces.csv"
+            )
         else:
             rerun_csv = CASE / "evidence/audit_r3_m31033" / c["case"].lower() / "forces.csv"
         per_arm[key] = {
@@ -99,7 +101,9 @@ def main() -> int:
             "rel_err_vs_oseen": rel_error[f"Cd_{key}_vs_Oseen"],
             "rel_err_vs_stokes": rel_error[f"Cd_{key}_vs_Stokes"],
             "oseen_gate_le_0p10": ok,
-            "window_stability_pct": (rc if c["diverged"] else c)["got"]["Cd_MEM_window_stability_pct"],
+            "window_stability_pct": (rc if c["diverged"] else c)["got"][
+                "Cd_MEM_window_stability_pct"
+            ],
             "window_drift_pct": (rc if c["diverged"] else c)["got"]["Cd_MEM_window_drift_pct"],
             "u_lb": c["u_lb"],
             "tau": c["tau"],
@@ -107,7 +111,9 @@ def main() -> int:
             "steps_done": (rc if c["diverged"] else c)["steps_done"],
         }
 
-    verdict = "PASS" if (gates_ok and all(a["steps_done"] >= 6000 for a in per_arm.values())) else "FAIL"
+    verdict = (
+        "PASS" if (gates_ok and all(a["steps_done"] >= 6000 for a in per_arm.values())) else "FAIL"
+    )
 
     audit = {
         "mission_id": 31033,
@@ -185,7 +191,9 @@ def main() -> int:
         },
     }
     OUT.write_text(json.dumps(audit, indent=2) + "\n")
-    print(json.dumps({"verdict": verdict, "rerun_got": rerun_got, "rel_error": rel_error}, indent=2))
+    print(
+        json.dumps({"verdict": verdict, "rerun_got": rerun_got, "rel_error": rel_error}, indent=2)
+    )
     return 0
 
 
