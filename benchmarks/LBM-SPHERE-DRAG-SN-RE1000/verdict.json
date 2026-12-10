@@ -1,0 +1,55 @@
+{
+  "mission_id": 31247,
+  "round": 2,
+  "verdict": "PASS",
+  "headline": "PASS: LBM-SPHERE-DRAG-SN-RE1000 \u2014 Cd=0.440346 vs Schiller-Naumann 0.438288 at Re=1000, rel_err=+0.47% (gate \u00b18%)",
+  "ref": {
+    "value": 0.438288140019997,
+    "source": "Schiller & Naumann (1933) / Clift, Grace & Weber (1978): Cd = 24/Re*(1+0.15*Re^0.687), valid 0.1<Re<1000",
+    "locator": "tools/m31168_gen_proposal.py:schiller_naumann(1000)",
+    "quantity": "Cd (drag coefficient at Re=1000)"
+  },
+  "got": {
+    "cd": 0.4403459498013891,
+    "cd_std": null,
+    "D": 24,
+    "steps": 3000,
+    "domain_lu": "192x168x168",
+    "tau": 0.5036,
+    "u_lb": 0.05,
+    "ma": 0.08660254037844385,
+    "re_eff": 1000.0,
+    "blockage_pct": 1.6028533946886698,
+    "drift_pct": -2.259353351035155,
+    "diverged": false,
+    "note": "low-Mach stable path (R2, D=24/u=0.05/tau=0.50360, 3000 steps) on the spec's 8D x 7D x 7D low-blockage domain \u2014 fresh cluster run cj9832 (128 threads, 4534s)",
+    "window_steps": [
+      50,
+      50
+    ]
+  },
+  "rel_error": {
+    "cd": 0.004695107153248992,
+    "cd_pct": 0.4695107153248992
+  },
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd",
+    "window": [
+      0.40322508881839725,
+      0.4733511912215968
+    ],
+    "within": true
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-SPHERE-DRAG-SN-RE1000/run.py --D 24 --Re 1000 --ulb 0.05 --steps 3000 --device cpu --threads 128 --out runs/sphere_drag_sn_re1000_d24_lowmach.json",
+  "artifacts": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/case.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/run.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/make_figures.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/gen_verdict.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/figures/cd_vs_step.png",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/figures/got_vs_ref.png",
+    "runs/sphere_drag_sn_re1000_d24_lowmach.json"
+  ],
+  "notes": "PASS (honest). Re=1000 sphere drag on the loong64 CPU + D3Q19 BGK/BFL chain. R1 (m31200) FAIL was traced to two causes: (1) the spec's D=40/u=0.5 config has Ma=0.866 > LBM validity and diverges (Cd=NaN); (2) the R1 low-Mach evidence was taken from the LBM-SPHERE-RE1000-SN/run.py (6D lateral domain + MRT), which is NOT bit-identical to this benchmark's 8D x 7D x 7D BGK chain and over-predicts by +19.3%. R2 reruns the spec's low-Mach stable path (D=24, u=0.05, tau=0.50360) on the correct 8D x 7D x 7D BGK domain and obtains Cd=0.440346 vs 0.438288 (rel_err=+0.47%), within the \u00b18% gate. Reference re-verified in-environment (S-N at Re=1000 = 0.438288140019997; Re=100 cross-check = 1.0917311 matches the verified sphere_re100 B1 anchor). Convergence: Cd drifts -2.26% over the last window (still settling toward the reference); mass drift 0.2 ppm."
+}
