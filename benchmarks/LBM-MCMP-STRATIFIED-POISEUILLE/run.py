@@ -45,6 +45,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import sys
 
@@ -126,9 +127,19 @@ def reference_matrix(
     return out
 
 
-
-def run_free_energy(ny, nx, half, G_x, steps, tau_f, A=0.1, kappa=0.223456,
-                    Gamma=0.05, tau_phi=2.0, sample_every=1000):
+def run_free_energy(
+    ny,
+    nx,
+    half,
+    G_x,
+    steps,
+    tau_f,
+    A=0.1,
+    kappa=0.223456,
+    Gamma=0.05,
+    tau_phi=2.0,
+    sample_every=1000,
+):
     """Run the free-energy closed channel (driven or static) and return a record.
 
     This is the migration target (R4 sec.6 / R5): the free-energy binary model with a
@@ -136,12 +147,21 @@ def run_free_energy(ny, nx, half, G_x, steps, tau_f, A=0.1, kappa=0.223456,
     spurious current decays (unlike the Shan-Chen plateau).
     """
     import math
+
     tanh_10_90 = 2.0 * math.atanh(0.8)
     xi_target = 4.645 / tanh_10_90
     kappa = 0.5 * A * xi_target**2
-    cfg = ClosedChannelConfig(ny=ny, nx=nx, A=A, kappa=kappa, Gamma=Gamma,
-                              tau_f=tau_f, tau_phi=tau_phi, G_x=G_x,
-                              dtype=torch.float64)
+    cfg = ClosedChannelConfig(
+        ny=ny,
+        nx=nx,
+        A=A,
+        kappa=kappa,
+        Gamma=Gamma,
+        tau_f=tau_f,
+        tau_phi=tau_phi,
+        G_x=G_x,
+        dtype=torch.float64,
+    )
     ch = FreeEnergyClosedChannel(cfg)
     ch.init_stratified(y0=float(half))
     series = []
@@ -163,20 +183,97 @@ def run_free_energy(ny, nx, half, G_x, steps, tau_f, A=0.1, kappa=0.223456,
                 g = abs(av[j + 1] - av[j])
                 if g > best_g:
                     best_g, best_j = g, j
-        y_int = (best_j + (0.5 - av[best_j]) / (av[best_j + 1] - av[best_j])) if best_j is not None else float("nan")
+        y_int = (
+            (best_j + (0.5 - av[best_j]) / (av[best_j + 1] - av[best_j]))
+            if best_j is not None
+            else float("nan")
+        )
         Q = float(ux.mean(dim=1)[1:-1].sum())
         u_max = float(ux[1:-1].abs().max())
         u_ifc = float(ux.mean(dim=1)[int(half)])
-        series.append(dict(step=step, Q=Q, u_max=u_max, u_ifc=u_ifc,
-                           S_ifc=S_ifc, y_int=y_int, finite=finite))
+        series.append(
+            dict(step=step, Q=Q, u_max=u_max, u_ifc=u_ifc, S_ifc=S_ifc, y_int=y_int, finite=finite)
+        )
         if not finite:
             break
     last = series[-1] if series else {}
     return dict(
-        Q_mix=last.get("Q"), u_max_mix=last.get("u_max"), u_ifc=last.get("u_ifc"),
-        S_ifc=last.get("S_ifc"), y_int=last.get("y_int"), finite=last.get("finite"),
-        steps_total=last.get("step", 0), series=series,
+        Q_mix=last.get("Q"),
+        u_max_mix=last.get("u_max"),
+        u_ifc=last.get("u_ifc"),
+        S_ifc=last.get("S_ifc"),
+        y_int=last.get("y_int"),
+        finite=last.get("finite"),
+        steps_total=last.get("step", 0),
+        series=series,
     )
+
+
+def run_free_energy_case(args) -> int:
+    """Run the separately reported m31256 free-energy configuration."""
+    half = float(args.ny // 2)
+    driven = run_free_energy(args.ny, args.nx, half, args.Gx, args.steps, args.tau_f)
+    static = (
+        run_free_energy(args.ny, args.nx, half, 0.0, args.steps, args.tau_f)
+        if args.static_control
+        else None
+    )
+    ref = reference_matrix(args.ny, half, args.Gx, args.tau_lower, args.tau_upper)[
+        "halfway/component"
+    ]
+    gates = {}
+    for name, observed, expected, tolerance in (
+        ("interface_position", driven["y_int"], half, 0.05),
+        ("u_interface", driven["u_ifc"], ref["u_interface"], 0.10),
+        ("u_max", driven["u_max_mix"], ref["u_max"], 0.10),
+        ("Q_total", driven["Q_mix"], ref["Q_total"], 0.10),
+    ):
+        error = (
+            abs((observed - expected) / expected)
+            if observed is not None and math.isfinite(observed) and expected
+            else None
+        )
+        gates[name] = dict(
+            got=observed,
+            ref=expected,
+            rel_error=error,
+            tol=tolerance,
+            pass_=error is not None and error <= tolerance,
+        )
+    current = static["S_ifc"] if static else None
+    threshold = 0.005 * driven["u_max_mix"]
+    gates["spurious_current_S_ifc"] = dict(
+        got=current,
+        ref=0.0,
+        threshold=threshold,
+        pass_=current is not None and math.isfinite(current) and current < threshold,
+    )
+    arms = (driven, static) if static is not None else (driven,)
+    if args.steps < 20000 or static is None:
+        verdict = "INCOMPLETE"
+    elif not all(arm["finite"] and arm["steps_total"] == args.steps for arm in arms) or not all(
+        gate["pass_"] for gate in gates.values()
+    ):
+        verdict = "FAIL"
+    else:
+        verdict = "PASS"
+
+    record = dict(
+        benchmark="LBM-MCMP-STRATIFIED-POISEUILLE",
+        model="free_energy",
+        case=vars(args),
+        driven=driven,
+        static_control=static,
+        reference=ref,
+        gates=gates,
+        verdict=verdict,
+    )
+    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+    with open(args.out, "w") as output:
+        json.dump(record, output, indent=2)
+        output.write("\n")
+    print(f"VERDICT: {verdict} ({args.out})")
+    return 0 if verdict == "PASS" else 1
 
 
 def main(argv=None) -> int:
@@ -185,6 +282,7 @@ def main(argv=None) -> int:
     ap.add_argument("--nx", type=int, default=NX)
     ap.add_argument("--tau-lower", type=float, default=1.0)
     ap.add_argument("--tau-upper", type=float, default=0.75)
+    ap.add_argument("--tau-f", type=float, help="run the free-energy arm at this relaxation time")
     ap.add_argument("--Gx", type=float, default=5e-5)
     ap.add_argument("--steps", type=int, default=20000)
     ap.add_argument(
@@ -194,6 +292,10 @@ def main(argv=None) -> int:
     )
     ap.add_argument("--out", default="runs/mcmp_stratified_poiseuille.json")
     args = ap.parse_args(argv)
+    if args.tau_f is not None:
+        if args.steps < 1 or not math.isfinite(args.tau_f) or args.tau_f <= 0.5:
+            ap.error("the free-energy arm requires positive steps and finite --tau-f > 0.5")
+        return run_free_energy_case(args)
 
     ny = args.ny
     half = float(ny // 2)  # interface seeded at mid-channel (y_abs = ny//2)
@@ -337,7 +439,7 @@ def main(argv=None) -> int:
             tol=spurious_threshold,
             pass_=spurious_ok,
             note="static-control max|u_ymix| in interface band |alpha-0.5|<0.25; "
-                 "gate S_ifc < 0.005*u_max_driven",
+            "gate S_ifc < 0.005*u_max_driven",
         ),
     )
     verdict = "PASS" if all(g["pass_"] for g in gates.values()) else "FAIL"
