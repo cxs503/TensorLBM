@@ -146,7 +146,10 @@ def run_case(args) -> dict:
     finite = True
     diverged_at = None
     t0 = time.time()
-    print(f"[LBM-SPHERE-DRAG-SN-RE1000] D={D} Re={Re} tau={tau:.5f} nu={nu:.5f} u_in={u_in:.5f} Ma={ma:.3f}", flush=True)
+    print(
+        f"[LBM-SPHERE-DRAG-SN-RE1000] D={D} Re={Re} tau={tau:.5f} nu={nu:.5f} u_in={u_in:.5f} Ma={ma:.3f}",
+        flush=True,
+    )
     print(f"  domain={nx}x{ny}x{nz} (x,y,z)  solid={n_solid}  bfl_links={n_links}", flush=True)
     print(
         f"  blockage={math.pi * R * R / (ny * nz) * 100:.2f}%  steps={steps} "
@@ -214,6 +217,7 @@ def run_case(args) -> dict:
         "u_in": u_in,
         "ma": ma,
         "domain": f"{nx}x{ny}x{nz}",
+        "dtype": str(f.dtype).removeprefix("torch."),
         "blockage_pct": math.pi * R * R / (ny * nz) * 100.0,
         "solid_cells": n_solid,
         "bfl_links": n_links,
@@ -244,7 +248,7 @@ def run_case(args) -> dict:
         f"{abs(rel_err) <= args.tol}",
         flush=True,
     )
-    print(f"Verdict: {'PASS' if abs(rel_err) <= args.tol else 'FAIL'}", flush=True)
+    print(f"Drag tolerance only: {'within' if abs(rel_err) <= args.tol else 'outside'}", flush=True)
     return result
 
 
@@ -260,8 +264,7 @@ def main() -> None:
         "--ulb",
         type=float,
         default=None,
-        help="override inlet velocity (low-Mach variant per spec caveat; "
-        "nu=u*D/Re, tau=0.5+3*nu)",
+        help="override inlet velocity (low-Mach variant per spec caveat; nu=u*D/Re, tau=0.5+3*nu)",
     )
     ap.add_argument("--device", type=str, default="cpu")
     ap.add_argument("--threads", type=int, default=128)
