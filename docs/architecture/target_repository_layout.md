@@ -430,6 +430,11 @@ The [selective MPI ghost exchange R2 ledger](migrations/mpi-ghost-r2-evidence-pl
 records the five original protocol and result files with the registered case.
 The published reports and the CLI entry points retain their paths.
 
+The [IN13 ice suspension rheology ledger](migrations/in13-w4-n02-ice-rheology-tools-2026-12-10.json)
+moves seven byte-identical campaign scripts under development and indexes the
+existing report and its failed criteria. The original run data and figures are
+missing from the delivery and main trees.
+
 ## Second-level placement
 
 The [Shan–Chen Laplace evidence index ledger](migrations/shan-chen-laplace-evidence-index-2026-11-28.json)
