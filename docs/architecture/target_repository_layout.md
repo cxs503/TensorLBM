@@ -26,6 +26,10 @@ The [m31116 wall-offset sweep ledger](migrations/m31116-wall-offset-sweep-intake
 registers the original failed wall-offset comparison from #3357. It reconciles
 the two arms against the stored rows and records the three absent figures.
 
+The [m31189 R2 intake ledger](migrations/m31189-wall-offset-r2-intake-2026-12-10.json)
+preserves its report and verdict and checks the four reported halfway rows.
+It leaves the absent interpolation arm and raw R2 output explicit.
+
 The [m16921 cavity audit handoff](migrations/m16921-cavity-audit-driver-2026-12-10.json)
 places the historical driver under development and preserves its published
 command, report and default output path.

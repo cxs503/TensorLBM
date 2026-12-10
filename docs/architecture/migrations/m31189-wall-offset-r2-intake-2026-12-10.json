@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "source_pr": 3370,
+  "baseline_commit": "a948cdc5a31731569d76be954f20529dea8a9daf",
+  "baseline_tree": "4cfdd70e94842cec8bade1bade7cc46bfa8891d5",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "benchmarks/cross_validation/linear_interpolated_bounce_back/verdict.json",
+      "new_path": "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/evidence/m31189/verdict.json",
+      "original_blob": "b6d8c8cb59eb8ef4679947cad1d7eac0a3f37bdb",
+      "original_sha256": "d2105874ce378fa427497f0d24ac436435a0bf57eb3ed88488ef87d702d7822d",
+      "candidate_sha256": "d2105874ce378fa427497f0d24ac436435a0bf57eb3ed88488ef87d702d7822d",
+      "byte_identical": true
+    }
+  ],
+  "retained_report": {
+    "path": "docs/m31189/REPORT_LBM_IBBB_WALLOFFSET_SWEEP_R2.md",
+    "original_blob": "3c9eef88816538775a063aab505c649c0d5d3938",
+    "sha256": "c8e781abad531dfb99cfd4710962514f3bd51e246cb2895644dcb1278aa99766",
+    "content_unchanged": true
+  },
+  "r1_comparison_table": {
+    "path": "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/table.csv",
+    "git_blob": "188d0d067f4b1d0add1e6b966048faff9aeed674",
+    "sha256": "24ad12ca1f9d64c783c436db16697f08004867205ce93019b73fcc494ca5e25f"
+  },
+  "historical_overall_status": "FAIL",
+  "reported_metrics_limits": {
+    "l2_rel": 0.15,
+    "Q_err": 0.15
+  },
+  "row_reconciliation": [
+    {
+      "n_fluid": 8,
+      "delta": 0.25,
+      "arm": "halfway",
+      "reported_l2_rel": 0.5007,
+      "reported_Q_err": 0.5644,
+      "reported_status": "FAIL",
+      "reported_numbers_below_both_limits": false,
+      "r1_l2_rel": 0.500704,
+      "r1_signed_q_rel_err": 0.564355,
+      "matches_r1_rounded_metrics": true
+    },
+    {
+      "n_fluid": 8,
+      "delta": 0.5,
+      "arm": "halfway",
+      "reported_l2_rel": 0.2598,
+      "reported_Q_err": 0.2824,
+      "reported_status": "FAIL",
+      "reported_numbers_below_both_limits": false,
+      "r1_l2_rel": 0.259788,
+      "r1_signed_q_rel_err": 0.282408,
+      "matches_r1_rounded_metrics": true
+    },
+    {
+      "n_fluid": 8,
+      "delta": 0.9,
+      "arm": "halfway",
+      "reported_l2_rel": 0.1845,
+      "reported_Q_err": 0.2103,
+      "reported_status": "FAIL",
+      "reported_numbers_below_both_limits": false,
+      "r1_l2_rel": 0.021847,
+      "r1_signed_q_rel_err": -0.022971,
+      "matches_r1_rounded_metrics": false
+    },
+    {
+      "n_fluid": 16,
+      "delta": 0.5,
+      "arm": "halfway",
+      "reported_l2_rel": 0.112,
+      "reported_Q_err": 0.125,
+      "reported_status": "FAIL",
+      "reported_numbers_below_both_limits": true,
+      "r1_l2_rel": 0.134828,
+      "r1_signed_q_rel_err": 0.14741,
+      "matches_r1_rounded_metrics": false
+    }
+  ],
+  "r2_protocol_gap": {
+    "declared_rows": 12,
+    "reported_rows": 4,
+    "reported_interpolation_rows": 0,
+    "raw_run_outputs": "absent from the #3370 delivery diff and the R2 report directory",
+    "scope": "Threshold arithmetic on published summaries only. Rounded agreement is insufficient to identify a run. R1 records do not fill missing R2 rows."
+  },
+  "dependencies_and_compatibility": {
+    "runner": "benchmarks/cross_validation/linear_interpolated_bounce_back/run_xval.py",
+    "canonical_solver": "src/tensorlbm/boundary/interpolated_bounce_back.py",
+    "stable_report": "docs/m31189/REPORT_LBM_IBBB_WALLOFFSET_SWEEP_R2.md",
+    "original_verdict_url": "https://github.com/cxs503/TensorLBM/blob/a948cdc5a31731569d76be954f20529dea8a9daf/benchmarks/cross_validation/linear_interpolated_bounce_back/verdict.json"
+  },
+  "scientific_acceptance": "not_evaluated"
+}
