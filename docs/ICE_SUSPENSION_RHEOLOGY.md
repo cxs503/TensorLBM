@@ -1,5 +1,7 @@
 # 冰晶/碎冰悬浮液有效粘度闭合的 LBM 标定（IN13-W4-N02）
 
+[历史案例索引和工具入口](../benchmarks/cross_validation/ice_suspension_rheology_history/README.md)记录本报告所用原始工件的缺口。
+
 ## 1 案例介绍（物理背景 / 几何 / 参数）
 
 海冰初生阶段的 frazil 冰晶是悬浮在过冷海水中的多分散近球形/片状颗粒群体。其体积分数从稀薄（$\phi\sim0.01$）增长到接近堆积（$\phi\gtrsim0.3$），宏观流变由**相对粘度** $\eta_r=\eta_{eff}/\eta_f$ 描述；冰区航行/冰水耦合的 Bingham 与 $\mu(I)$ 内核需要一条可调用的 $\eta_r(\phi)$ 闭合。本节点用 D3Q19 格子 Boltzmann 剪切元胞直接测量硬球群体在简单剪切下的 $\eta_{eff}=\tau_{wall}/\dot\gamma$，标定三条闭式（Einstein / Batchelor / Krieger–Dougherty）的适用域，并把 $\eta_r(\phi)$ 作为 Bingham/$\mu(I)$ 内核的 $\phi$-依赖输入（插值契约）。

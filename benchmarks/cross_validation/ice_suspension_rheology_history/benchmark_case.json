@@ -1,0 +1,53 @@
+{
+  "scope": "Historical IN13-W4-N02 ice-crystal effective-viscosity study with failed Stokes drag, GCI and dilute-regression criteria in the published report.",
+  "criteria": {
+    "original_stokes_drag_max_relative_error": 0.03,
+    "original_grid_gci_max": 0.05,
+    "original_dilute_slope_max_relative_error": 0.03,
+    "original_intercept_max_absolute_error": 0.01,
+    "historical_report": "Partial comparison; named criteria failed.",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/in13_w4_n02_ice_suspension_rheology/ice_eta_campaign.py",
+    "development/verification/in13_w4_n02_ice_suspension_rheology/ice_eta_ensemble.py",
+    "development/verification/in13_w4_n02_ice_suspension_rheology/ice_eta_gate.py",
+    "development/verification/in13_w4_n02_ice_suspension_rheology/ice_eta_gate_drag.py",
+    "development/verification/in13_w4_n02_ice_suspension_rheology/ice_eta_highphi.py",
+    "development/verification/in13_w4_n02_ice_suspension_rheology/ice_eta_merge.py",
+    "development/verification/in13_w4_n02_ice_suspension_rheology/ice_eta_report.py",
+    "src/tensorlbm/ice_suspension_rheology/calibrate.py",
+    "src/tensorlbm/ice_suspension_rheology/closures.py",
+    "src/tensorlbm/ice_suspension_rheology/couette.py",
+    "tests/test_ice_suspension_rheology.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/cross_validation/ice_suspension_rheology_history/README.md",
+    "docs/ICE_SUSPENSION_RHEOLOGY.md"
+  ],
+  "reference_files": [],
+  "references": [
+    "Einstein dilute limit, Batchelor expansion, Krieger–Dougherty fit and the Stokes drag reference as described in the original report."
+  ],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/in13-w4-n02-ice-rheology-tools-2026-12-10.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The report survives but the identified source runs and figure files are absent from both Git trees.",
+    "missing_original_results": [
+      "runs/ice_eta_final/calibration.json",
+      "runs/w5/calibration.json",
+      "runs/e1/ensemble.json",
+      "runs/h1/highphi.json",
+      "runs/g1/drag_gate.json"
+    ],
+    "missing_figures": [
+      "docs/figures/ice_eta_eta_r_vs_phi.png",
+      "docs/figures/ice_eta_dilute.png",
+      "docs/figures/ice_eta_stress_rate.png",
+      "docs/figures/ice_eta_inertial.png"
+    ]
+  }
+}

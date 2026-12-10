@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "mission": "IN13-W4-N02 / m7834",
+  "baseline_commit": "b52b51e330b403a7c3d4f56b15f23b951b06d699",
+  "baseline_tree": "d13c515e3c62e9b13d260d5a894608716e6022ca",
+  "original_delivery_commit": "945f1717ebfb87dc97fc6c9fa22f1b3f4176e2f8",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_paths_before": 327,
+  "scripts_tracked_paths_after": 320,
+  "entries": [
+    {
+      "old_path": "scripts/ice_eta_campaign.py",
+      "new_path": "development/verification/in13_w4_n02_ice_suspension_rheology/ice_eta_campaign.py",
+      "git_mode": "100644",
+      "original_blob": "6d3515d709413172bb3c0353e05c0eb9ecf471b8",
+      "original_sha256": "429db02d07ea36f2b3b48107e6549b59ac284f8bec509e7c18ca90a7168abe84",
+      "candidate_sha256": "429db02d07ea36f2b3b48107e6549b59ac284f8bec509e7c18ca90a7168abe84",
+      "size_bytes": 7197,
+      "byte_identical": true
+    },
+    {
+      "old_path": "scripts/ice_eta_ensemble.py",
+      "new_path": "development/verification/in13_w4_n02_ice_suspension_rheology/ice_eta_ensemble.py",
+      "git_mode": "100644",
+      "original_blob": "b53cc903fd52fdecfcba0ae3d2768039b738d1a4",
+      "original_sha256": "efb027177f6cca5f08a4a5d3f1bcbc51a1f56714390f3d10e21d4a1f15e925c8",
+      "candidate_sha256": "efb027177f6cca5f08a4a5d3f1bcbc51a1f56714390f3d10e21d4a1f15e925c8",
+      "size_bytes": 5458,
+      "byte_identical": true
+    },
+    {
+      "old_path": "scripts/ice_eta_gate.py",
+      "new_path": "development/verification/in13_w4_n02_ice_suspension_rheology/ice_eta_gate.py",
+      "git_mode": "100644",
+      "original_blob": "5d0d30df0feaa4dc62994712b2148e9cd9f9f46a",
+      "original_sha256": "84b262498c846c53ea4953ea03410426d9e029a906c51df4795015ec784847c1",
+      "candidate_sha256": "84b262498c846c53ea4953ea03410426d9e029a906c51df4795015ec784847c1",
+      "size_bytes": 2118,
+      "byte_identical": true
+    },
+    {
+      "old_path": "scripts/ice_eta_gate_drag.py",
+      "new_path": "development/verification/in13_w4_n02_ice_suspension_rheology/ice_eta_gate_drag.py",
+      "git_mode": "100644",
+      "original_blob": "b0b1396ae1684993d8c8b5e64a5ef771346e831b",
+      "original_sha256": "8c858b1dae0c23f01d7cb5efaa0265cf187ec3075b405d002e5a7bed5f8e6dfe",
+      "candidate_sha256": "8c858b1dae0c23f01d7cb5efaa0265cf187ec3075b405d002e5a7bed5f8e6dfe",
+      "size_bytes": 3082,
+      "byte_identical": true
+    },
+    {
+      "old_path": "scripts/ice_eta_highphi.py",
+      "new_path": "development/verification/in13_w4_n02_ice_suspension_rheology/ice_eta_highphi.py",
+      "git_mode": "100644",
+      "original_blob": "04877d2932039ecfcb99faa54c318f223670c090",
+      "original_sha256": "ff9938c786e3a6c3246489d48fa4ce70e70380b253850ea5e0911e792ff0500e",
+      "candidate_sha256": "ff9938c786e3a6c3246489d48fa4ce70e70380b253850ea5e0911e792ff0500e",
+      "size_bytes": 2974,
+      "byte_identical": true
+    },
+    {
+      "old_path": "scripts/ice_eta_merge.py",
+      "new_path": "development/verification/in13_w4_n02_ice_suspension_rheology/ice_eta_merge.py",
+      "git_mode": "100644",
+      "original_blob": "4f5216c4b5817214cf97809ca28a28e6101566f8",
+      "original_sha256": "395975c8ce33f9d5d713b63e26b9f219b00565de34a43670c479d0c174f3911f",
+      "candidate_sha256": "395975c8ce33f9d5d713b63e26b9f219b00565de34a43670c479d0c174f3911f",
+      "size_bytes": 7573,
+      "byte_identical": true
+    },
+    {
+      "old_path": "scripts/ice_eta_report.py",
+      "new_path": "development/verification/in13_w4_n02_ice_suspension_rheology/ice_eta_report.py",
+      "git_mode": "100644",
+      "original_blob": "61b3ed29e9e8f852b36e0dedf7f9eb16e49f1f16",
+      "original_sha256": "8377ed8399dd88b12566556ca9c9508d34a569b611005d77f3c82db63adf77c8",
+      "candidate_sha256": "8377ed8399dd88b12566556ca9c9508d34a569b611005d77f3c82db63adf77c8",
+      "size_bytes": 21911,
+      "byte_identical": true
+    }
+  ],
+  "published_report": {
+    "path": "docs/ICE_SUSPENSION_RHEOLOGY.md",
+    "original_sha256": "009cc5c5f84354665994d849c19a609c75a564def625c7210f134d5b6569fc55",
+    "candidate_sha256": "037660ad4bc0e909f634d9636c9ca692c40a936d931bbcddc7c9c541e9881c85",
+    "only_case_index_link_added": true
+  },
+  "compatibility": {
+    "original_scripts_url": "https://github.com/cxs503/TensorLBM/tree/945f1717ebfb87dc97fc6c9fa22f1b3f4176e2f8/scripts",
+    "canonical_case_driver": "src/tensorlbm/ice_suspension_rheology/case_runner.py",
+    "case_registry": "benchmarks/cross_validation/ice_suspension_rheology_history/benchmark_case.json",
+    "working_directory": "Run relocated scripts from the checkout root to preserve relative inputs and outputs.",
+    "working_data_roots": [
+      "runs/",
+      "docs/ICE_SUSPENSION_RHEOLOGY.md"
+    ],
+    "runtime": [
+      "Python",
+      "NumPy",
+      "PyTorch",
+      "Matplotlib for figure generation",
+      "src/tensorlbm/ice_suspension_rheology"
+    ]
+  },
+  "historical_evidence_gap": {
+    "checked_commits": [
+      "b52b51e330b403a7c3d4f56b15f23b951b06d699",
+      "945f1717ebfb87dc97fc6c9fa22f1b3f4176e2f8"
+    ],
+    "missing_original_paths": [
+      "runs/ice_eta_final/calibration.json",
+      "runs/w5/calibration.json",
+      "runs/e1/ensemble.json",
+      "runs/h1/highphi.json",
+      "runs/g1/drag_gate.json",
+      "docs/figures/ice_eta_eta_r_vs_phi.png",
+      "docs/figures/ice_eta_dilute.png",
+      "docs/figures/ice_eta_stress_rate.png",
+      "docs/figures/ice_eta_inertial.png"
+    ],
+    "published_failed_limits": [
+      "Stokes drag error <= 3%",
+      "grid GCI <= 5%",
+      "dilute slope error <= 3%",
+      "dilute intercept error <= 0.01"
+    ],
+    "scientific_acceptance": "not_evaluated"
+  },
+  "verification": {
+    "byte_identical_script_blobs": 7,
+    "identical_cli_help_outputs": 7,
+    "focused_package_test": "python -m pytest -q tests/test_ice_suspension_rheology.py on x86_64 CPU with PyTorch 2.15.0+cpu",
+    "focused_package_tests_passed": 13,
+    "campaign_replay": "deferred for the directory batch; original raw inputs unavailable"
+  }
+}
