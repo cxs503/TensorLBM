@@ -4,7 +4,7 @@
 Reuses the existing cross-validation harness
 ``benchmarks/cross_validation/linear_interpolated_bounce_back/run_xval.py``
 (no re-implementation) and writes the sweep results plus the per-quantity
-reference comparison into this directory.
+reference comparison outside the archived evidence tree.
 
 Usage (from the repo root):
     PYTHONPATH=src python3 benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/run.py
@@ -12,6 +12,7 @@ Usage (from the repo root):
 
 from __future__ import annotations
 
+import argparse
 import json
 import subprocess
 import sys
@@ -29,8 +30,17 @@ U_MAX_TARGET = 0.02
 
 
 def main() -> int:
-    out = HERE / "artifacts"
-    out.mkdir(exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=REPO / "outputs/ibb_walloffset_sweep",
+        help="Fresh output directory (default: outputs/ibb_walloffset_sweep)",
+    )
+    out = parser.parse_args().out.resolve()
+    if out.is_relative_to(HERE):
+        parser.error("choose an output directory outside the historical case archive")
+    out.mkdir(parents=True, exist_ok=True)
     cmd = [
         sys.executable,
         str(XVAL),
@@ -117,7 +127,7 @@ def main() -> int:
         "verdict": verdict,
         "notes": notes,
     }
-    (HERE / "comparison.json").write_text(json.dumps(comparison, indent=1))
+    (out / "comparison.json").write_text(json.dumps(comparison, indent=1))
     print(json.dumps(comparison, indent=1))
     print(f"VERDICT: {verdict}")
     return 0

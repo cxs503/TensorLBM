@@ -15,7 +15,19 @@
       "max": 0.4482491330561604
     },
     "historical_recorded_verdict": "FAIL",
-    "current_scientific_acceptance": "not_evaluated"
+    "current_scientific_acceptance": "not_evaluated",
+    "historical_r2_delivery": {
+      "verdict": "FAIL",
+      "reported_halfway_rows": 4,
+      "reported_interpolation_rows": 0,
+      "threshold_discrepancies": 1,
+      "scope": "Historical report and verdict only. No R2 raw benchmark results."
+    },
+    "fresh_r1_output_isolation_replay": {
+      "reference_interpolation_l2_rel": 0.3226083992916288,
+      "verdict": "FAIL",
+      "scope": "12 configurations on the R1 protocol, distinct from R2."
+    }
   },
   "source": [
     "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/run.py",
@@ -25,7 +37,9 @@
     "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/case.json"
   ],
   "documentation": [
-    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/README.md"
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/README.md",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/evidence/m31189/README.md",
+    "docs/m31189/REPORT_LBM_IBBB_WALLOFFSET_SWEEP_R2.md"
   ],
   "reference_files": [
     "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/case.json"
@@ -44,9 +58,14 @@
     "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/n8/results.json",
     "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/n8/table.csv",
     "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/results.json",
-    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/table.csv"
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/table.csv",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/evidence/replays/2026-12-10-output-isolation/results.json",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/evidence/replays/2026-12-10-output-isolation/table.csv",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/evidence/replays/2026-12-10-output-isolation/comparison.json"
   ],
   "evidence": [
-    "docs/architecture/migrations/m31116-wall-offset-sweep-intake-2026-12-10.json"
+    "docs/architecture/migrations/m31116-wall-offset-sweep-intake-2026-12-10.json",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/evidence/m31189/verdict.json",
+    "docs/architecture/migrations/m31189-wall-offset-r2-intake-2026-12-10.json"
   ]
 }
