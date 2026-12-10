@@ -7,11 +7,12 @@ sensitivity) and the operator parity, and renders:
   fig_r2_re_history.png   — measured Re vs step (feedback limit cycle)
   fig_r2_cd_bars.png      — Cd by caliber/grid vs Schiller-Naumann reference
 """
+
 from __future__ import annotations
 
 import json
-import math
 from pathlib import Path
+
 import matplotlib
 
 matplotlib.use("Agg")
@@ -28,8 +29,12 @@ REF = 1.0917310910948732  # Schiller-Naumann (0.687) at Re=100, verified
 spec = json.loads((ART / "physics_LBM-IB3D-MDF-SPH-RE100.json").read_text())
 h = spec["history"]
 fig, ax = plt.subplots(figsize=(6.6, 4.4))
-ax.plot([s["step"] for s in h], [s["cd_drive"] for s in h], "o-", lw=1.2, label="Cd (drive closure)")
-ax.plot([s["step"] for s in h], [s["cd_marker"] for s in h], "s--", lw=1.0, label="Cd (marker reaction)")
+ax.plot(
+    [s["step"] for s in h], [s["cd_drive"] for s in h], "o-", lw=1.2, label="Cd (drive closure)"
+)
+ax.plot(
+    [s["step"] for s in h], [s["cd_marker"] for s in h], "s--", lw=1.0, label="Cd (marker reaction)"
+)
 ax.axhline(REF, color="k", ls="--", lw=1, label=f"Schiller–Naumann Re=100: {REF:.4f}")
 ax.axhline(1.08 * REF, color="r", ls=":", lw=1, label="+8% tolerance")
 ax.axhline(0.92 * REF, color="r", ls=":", lw=1, label="-8% tolerance")
@@ -58,9 +63,17 @@ plt.close(fig)
 # ---- 3. Cd bar chart: spec-grid vs finer-grid vs reference
 long = json.loads((ART / "physics_LBM-IB3D-MDF-SPH-RE100-LONG.json").read_text())
 summ = json.loads((ART / "xval_summary.json").read_text())
-finer = [p["results"] for p in summ["physics"].values() if p["parameters"]["grid_zyx"] == [48, 48, 64]]
+finer = [
+    p["results"] for p in summ["physics"].values() if p["parameters"]["grid_zyx"] == [48, 48, 64]
+]
 
-tags = ["spec 4000\n(drive)", "spec 4000\n(marker)", "spec 20000\n(drive, NaN)", "finer 3000\n(drive)", "finer 3000\n(marker)"]
+tags = [
+    "spec 4000\n(drive)",
+    "spec 4000\n(marker)",
+    "spec 20000\n(drive, NaN)",
+    "finer 3000\n(drive)",
+    "finer 3000\n(marker)",
+]
 vals = [
     spec["results"]["cd_drive_mean"],
     spec["results"]["cd_marker_mean"],
@@ -70,6 +83,7 @@ vals = [
 ]
 fig, ax = plt.subplots(figsize=(7, 4.2))
 import numpy as np
+
 x = np.arange(len(tags))
 colors = ["tab:blue", "tab:orange", "tab:gray", "tab:green", "tab:red"]
 ax.bar(x, vals, 0.55, color=colors)

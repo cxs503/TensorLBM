@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m31214 MDF sphere evidence audit](migrations/m31214-ib3d-mdf-evidence-intake-2026-12-10.json)
+links the 4000-step records and the separate divergent long run, and keeps
+fresh physics output away from the tracked evidence paths.
+
 The [m31081 sphere-sweep evidence ledger](migrations/m31081-sphere-sweep-evidence-contract-2026-12-10.json)
 places the incomplete sphere-drag diagnostic under pending, repairs the status
 ledger and links the commit-pinned original delivery.

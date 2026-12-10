@@ -1,0 +1,37 @@
+{
+  "scope": "Separate R3 4000-step drive/marker comparison, earlier 4000-step control, and divergent 20000-step different configuration. Historical drive agreement is scoped to the archived run. Current scientific acceptance is open.",
+  "criteria": {
+    "original_relative_error_limit": 0.08,
+    "r3_drive_historical": "within limit",
+    "r3_marker_historical": "outside limit",
+    "long_run_r3": "no evidence"
+  },
+  "source": [
+    "benchmarks/LBM-IB3D-MDF-SPH-RE100/run.py",
+    "benchmarks/xval_ib3d_diffuse_interface_mdf/run_xval.py",
+    "tests/test_ib3d_mdf_re100.py"
+  ],
+  "config": [
+    "benchmarks/LBM-IB3D-MDF-SPH-RE100/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-IB3D-MDF-SPH-RE100/README.md",
+    "benchmarks/LBM-IB3D-MDF-SPH-RE100/report.json"
+  ],
+  "reference_files": [],
+  "references": [
+    {
+      "title": "Schiller–Naumann drag correlation",
+      "source": "benchmarks/LBM-IB3D-MDF-SPH-RE100/case.json"
+    }
+  ],
+  "results": [
+    "benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts/physics_LBM-IB3D-MDF-SPH-RE100.json",
+    "benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts/physics_LBM-IB3D-MDF-SPH-RE100-LONG.json",
+    "benchmarks/LBM-IB3D-MDF-SPH-RE100/run_artifact_full4000.json"
+  ],
+  "evidence": [
+    "benchmarks/LBM-IB3D-MDF-SPH-RE100/verdict.json",
+    "docs/architecture/migrations/m31214-ib3d-mdf-evidence-intake-2026-12-10.json"
+  ]
+}
