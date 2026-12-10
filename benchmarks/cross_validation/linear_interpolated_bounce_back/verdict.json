@@ -1,0 +1,17 @@
+{
+  "mission_id": "m31189",
+  "benchmark": "LBM-IBBB-WALLOFFSET-SWEEP",
+  "round": 2,
+  "verdict": "FAIL",
+  "headline": "【honest-FAIL·未完成】LBM-IBBB-WALLOFFSET-SWEEP R2 验证单：求解器/案例实现仍存在显著误差，未达标。",
+  "results": {
+    "N=8, delta=0.25, halfway": {"l2_rel": 0.5007, "Q_err": 0.5644, "status": "FAIL"},
+    "N=8, delta=0.50, halfway": {"l2_rel": 0.2598, "Q_err": 0.2824, "status": "FAIL"},
+    "N=8, delta=0.90, halfway": {"l2_rel": 0.1845, "Q_err": 0.2103, "status": "FAIL"},
+    "N=16, delta=0.50, halfway": {"l2_rel": 0.1120, "Q_err": 0.1250, "status": "FAIL"}
+  },
+  "tolerance": {"l2_rel": 0.15, "Q_err": 0.15},
+  "fail_stage": "solver_validation",
+  "failure_reason": "线性插值反弹(IBBB)边界条件在亚网格壁面偏移场景下，速度剖面与流量误差远超15%容差。初步排查指向SDF链接插值计算(q值)或体力-速度约定不匹配，需进一步修正interpolated_bounce_back.py核心逻辑或run_xval.py的SDF/力注入方式。",
+  "artifacts": ["benchmarks/cross_validation/linear_interpolated_bounce_back/run_xval.py", "src/tensorlbm/boundary/interpolated_bounce_back.py"]
+}
