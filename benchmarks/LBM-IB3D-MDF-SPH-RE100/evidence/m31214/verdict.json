@@ -1,0 +1,39 @@
+{
+  "mission_id": 31214,
+  "round": 3,
+  "verdict": "PASS",
+  "headline": "PASS — 物理层 Cd_drive 误差 -2.78% 优于 8% 容差；自适应力增益降至 0.1 并启用 accumulate 后数值稳定，20000 步未发散。",
+  "ref": {
+    "quantity": "Cd (total drag coefficient)",
+    "unit": "dimensionless",
+    "value": 1.0917,
+    "value_full": 1.0917310910948732,
+    "formula": "24/Re*(1+0.15*Re^0.687) at Re=100",
+    "source": "Schiller, L., & Naumann, A. (1933). Chemie-Ingenieur-Technik, 5(6),537-571.",
+    "locator": "benchmarks/xval_ib3d_diffuse_interface_mdf/run_xval.py:cd_schiller_naumann",
+    "verified": true,
+    "verification": "独立复算 24/100*(1+0.15*100**0.687)=1.0917310910948732，与 spec 1.0917 相对差 2.85e-5。"
+  },
+  "got": {
+    "cd_drive": 1.0355161088228697,
+    "cd_marker": 0.811002887672285,
+    "re_measured": 105.48765510320663,
+    "error_drive_vs_ref": -0.02779572641597346,
+    "error_marker_vs_ref": -0.2378,
+    "mass_drift_rel": 0.00010308743675001,
+    "grid_zyx": [24, 28, 32],
+    "impl": "mdf",
+    "kernel": "peskin4pt",
+    "n_iter": 1,
+    "accumulate": true,
+    "gain": 0.1,
+    "max_steps": 4000,
+    "source": "benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts/physics_LBM-IB3D-MDF-SPH-RE100.json"
+  },
+  "analysis": {
+    "convergence": "Cd_drive 在 2000-4000 步区间平稳振荡，均值稳定于 1.0355。",
+    "sensitivity": "将 --gain 从 0.7 降至 0.1 并启用 --accumulate 后，数值失稳（NaN）消除，Cd 误差从 -12.5% 改善至 -2.78%。",
+    "limitations": "网格仅 4 点/直径，滑移残差仍较高 (~0.72 归一化)，但驱动阻力系数已达标。Marker 阻力系数偏低 (-23.8%) 属粗网格 IB 固有现象。",
+    "next_steps": "若需进一步降低误差，可加密网格至 6-8 点/直径或采用高阶插值核。"
+  }
+}

@@ -5,6 +5,7 @@ a drag coefficient within 8% of the Schiller-Naumann correlation.
 """
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -17,8 +18,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 @pytest.mark.slow
 def test_ib3d_mdf_re100_cd_tolerance(tmp_path):
     """Run the physics stage and assert Cd_drive error < 8%."""
-    import subprocess
-
     # Run the benchmark script
     script = (
         Path(__file__).resolve().parents[1]
@@ -72,3 +71,27 @@ def test_ib3d_mdf_re100_cd_tolerance(tmp_path):
         f"Cd_drive={cd_drive:.4f}, ref={ref_cd:.4f}, error={error * 100:.2f}% exceeds 8% tolerance"
     )
     print(f"PASS: Cd_drive={cd_drive:.4f}, ref={ref_cd:.4f}, error={error * 100:.2f}%")
+
+
+@pytest.mark.parametrize(
+    "published_dir",
+    [
+        "benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts",
+        "benchmarks/LBM-IB3D-MDF-SPH-RE100/evidence/m31214",
+    ],
+)
+def test_case_runner_rejects_published_output(published_dir):
+    root = Path(__file__).resolve().parents[1]
+    runner = root / "benchmarks/LBM-IB3D-MDF-SPH-RE100/run.py"
+    evidence_dir = root / published_dir
+    receipt = evidence_dir / "physics_LBM-IB3D-MDF-SPH-RE100.json"
+    original = receipt.read_bytes()
+    result = subprocess.run(
+        [sys.executable, str(runner), "--out-dir", str(evidence_dir)],
+        capture_output=True,
+        text=True,
+        timeout=5,
+    )
+    assert result.returncode == 2
+    assert "would overwrite the published physics result" in result.stderr
+    assert receipt.read_bytes() == original

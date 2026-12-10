@@ -42,6 +42,10 @@ The [m31214 MDF sphere evidence audit](migrations/m31214-ib3d-mdf-evidence-intak
 links the 4000-step records and the separate divergent long run, and keeps
 fresh physics output away from the tracked evidence paths.
 
+The [m31252 MDF evidence ledger](migrations/m31252-mdf-evidence-protection-2026-12-10.json)
+restores the original m31214 evidence beside the case after the shared path
+was reused. It records the separate 4000-step replay and output isolation.
+
 The [m31062 and m30997 evidence intake ledger](migrations/m31062-m30997-concurrent-intake-2026-12-09.json)
 archives the Re=10 sphere audit renderer, preserves its three figure URLs
 and records the existing MCMP failure and missing original run data.

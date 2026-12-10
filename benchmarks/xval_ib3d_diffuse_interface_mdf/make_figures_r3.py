@@ -8,34 +8,50 @@ field dump, and renders:
   fig_r3_re_history.png  — measured Re vs step (drive feedback)
   fig_r3_velocity.png    — final-step |u| and u_x mid-plane contour (field dump)
 """
+
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
-import numpy as np
 import matplotlib
+import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = Path(__file__).resolve().parent
-ART = HERE / "artifacts"
-FIG = HERE / "figures"
-FIG.mkdir(exist_ok=True)
+DEFAULT_OUTPUT_DIR = HERE.parents[1] / "runs" / "ib3d_mdf_sphere_re100"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--run-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
+args = parser.parse_args()
+FIG = args.run_dir / "figures"
 
-REF = 24.0 / 100.0 * (1.0 + 0.15 * 100.0 ** 0.687)  # 1.0917310910948732, verified
+REF = 24.0 / 100.0 * (1.0 + 0.15 * 100.0**0.687)  # 1.0917310910948732, verified
 
-d = json.loads((ART / "physics_LBM-IB3D-MDF-SPH-RE100.json").read_text())
+d = json.loads((args.run_dir / "physics_LBM-IB3D-MDF-SPH-RE100.json").read_text())
 h = d["history"]
 r = d["results"]
+rho, ux, uy, uz = np.load(args.run_dir / "field_final.npy", allow_pickle=False)
+FIG.mkdir(exist_ok=True)
 
 # ---- 1. Cd history
 fig, ax = plt.subplots(figsize=(6.8, 4.4))
-ax.plot([s["step"] for s in h], [s["cd_drive"] for s in h], "o-", lw=1.3,
-        label="Cd (drive closure, total drag)")
-ax.plot([s["step"] for s in h], [s["cd_marker"] for s in h], "s--", lw=1.0,
-        label="Cd (marker reaction, diagnostic)")
+ax.plot(
+    [s["step"] for s in h],
+    [s["cd_drive"] for s in h],
+    "o-",
+    lw=1.3,
+    label="Cd (drive closure, total drag)",
+)
+ax.plot(
+    [s["step"] for s in h],
+    [s["cd_marker"] for s in h],
+    "s--",
+    lw=1.0,
+    label="Cd (marker reaction, diagnostic)",
+)
 ax.axhline(REF, color="k", ls="--", lw=1.2, label=f"Schiller-Naumann Re=100: {REF:.4f}")
 ax.axhline(1.08 * REF, color="r", ls=":", lw=1, label="+8% tolerance")
 ax.axhline(0.92 * REF, color="r", ls=":", lw=1, label="-8% tolerance")
@@ -50,8 +66,11 @@ plt.close(fig)
 
 # ---- 2. Cd bars
 fig, ax = plt.subplots(figsize=(6.0, 4.2))
-labels = [f"Cd drive\n{r['cd_drive_mean']:.4f}", f"Cd marker\n{r['cd_marker_mean']:.4f}",
-          f"S-N ref\n{REF:.4f}"]
+labels = [
+    f"Cd drive\n{r['cd_drive_mean']:.4f}",
+    f"Cd marker\n{r['cd_marker_mean']:.4f}",
+    f"S-N ref\n{REF:.4f}",
+]
 vals = [r["cd_drive_mean"], r["cd_marker_mean"], REF]
 colors = ["tab:blue", "tab:orange", "tab:green"]
 bars = ax.bar(labels, vals, color=colors, width=0.55)
@@ -82,22 +101,20 @@ fig.savefig(FIG / "fig_r3_re_history.png", dpi=100)
 plt.close(fig)
 
 # ---- 4. velocity field (mid-plane y = ny/2)
-field = np.load(HERE.parents[1] / "benchmarks" / "LBM-IB3D-MDF-SPH-RE100" / "runs" / "m31233" / "field_final.npy")
-rho, ux, uy, uz = field
 ny = rho.shape[1]
 ymid = ny // 2
-u_mag = np.sqrt(ux ** 2 + uy ** 2 + uz ** 2)
+u_mag = np.sqrt(ux**2 + uy**2 + uz**2)
 fig, axes = plt.subplots(1, 2, figsize=(11.0, 4.2))
 c0 = axes[0].contourf(
-    np.arange(rho.shape[2]), np.arange(rho.shape[0]),
-    u_mag[:, ymid, :], levels=24, cmap="viridis")
+    np.arange(rho.shape[2]), np.arange(rho.shape[0]), u_mag[:, ymid, :], levels=24, cmap="viridis"
+)
 axes[0].set_xlabel("x (lattice)")
 axes[0].set_ylabel("z (lattice)")
 axes[0].set_title(f"|u| mid-plane y={ymid} (final step)")
 fig.colorbar(c0, ax=axes[0], label=r"$|u|$")
 c1 = axes[1].contourf(
-    np.arange(rho.shape[2]), np.arange(rho.shape[0]),
-    ux[:, ymid, :], levels=24, cmap="RdBu_r")
+    np.arange(rho.shape[2]), np.arange(rho.shape[0]), ux[:, ymid, :], levels=24, cmap="RdBu_r"
+)
 axes[1].set_xlabel("x (lattice)")
 axes[1].set_ylabel("z (lattice)")
 axes[1].set_title(r"$u_x$ mid-plane y=%d (final step)" % ymid)

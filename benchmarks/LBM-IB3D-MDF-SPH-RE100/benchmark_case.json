@@ -1,17 +1,20 @@
 {
-  "scope": "Separate historical observations and two fresh x86 CPU 4000-step comparisons. The R3 replay passes drive drag and fails marker drag. Current whole-case acceptance is open.",
+  "scope": "Separate the m31214 and m31252 measurements and two x86 CPU comparisons. Drive drag lies within the 8% bound for both recorded configurations. Marker drag remains outside that bound. Whole-case acceptance is open.",
   "criteria": {
     "original_relative_error_limit": 0.08,
     "r3_drive_historical": "within limit",
     "r3_marker_historical": "outside limit",
     "long_run_r3": "no evidence",
     "r3_drive_fresh_cpu": "within limit",
-    "r3_marker_fresh_cpu": "outside limit"
+    "r3_marker_fresh_cpu": "outside limit",
+    "m31252_nominal_re_drive_historical": "within limit",
+    "m31252_nominal_re_marker_historical": "outside limit"
   },
   "source": [
     "benchmarks/LBM-IB3D-MDF-SPH-RE100/run.py",
     "benchmarks/xval_ib3d_diffuse_interface_mdf/run_xval.py",
-    "tests/test_ib3d_mdf_re100.py"
+    "tests/test_ib3d_mdf_re100.py",
+    "benchmarks/xval_ib3d_diffuse_interface_mdf/make_figures_r3.py"
   ],
   "config": [
     "benchmarks/LBM-IB3D-MDF-SPH-RE100/case.json"
@@ -23,19 +26,25 @@
   "reference_files": [],
   "references": [
     {
-      "title": "Schiller–Naumann drag correlation",
+      "title": "Schiller\u2013Naumann drag correlation",
       "source": "benchmarks/LBM-IB3D-MDF-SPH-RE100/case.json"
     }
   ],
   "results": [
+    "benchmarks/LBM-IB3D-MDF-SPH-RE100/evidence/m31214/physics_LBM-IB3D-MDF-SPH-RE100.json",
     "benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts/physics_LBM-IB3D-MDF-SPH-RE100.json",
     "benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts/physics_LBM-IB3D-MDF-SPH-RE100-LONG.json",
     "benchmarks/LBM-IB3D-MDF-SPH-RE100/run_artifact_full4000.json",
     "benchmarks/LBM-IB3D-MDF-SPH-RE100/evidence/cpu-x86_64-r3-replay-2026-12-10.json",
-    "benchmarks/LBM-IB3D-MDF-SPH-RE100/evidence/cpu-x86_64-regression-2026-12-10.json"
+    "benchmarks/LBM-IB3D-MDF-SPH-RE100/evidence/cpu-x86_64-regression-2026-12-10.json",
+    "benchmarks/LBM-IB3D-MDF-SPH-RE100/evidence/cpu-x86_64-m31252-replay-2026-12-10.json"
   ],
   "evidence": [
     "benchmarks/LBM-IB3D-MDF-SPH-RE100/verdict.json",
-    "docs/architecture/migrations/m31214-ib3d-mdf-evidence-intake-2026-12-10.json"
+    "docs/architecture/migrations/m31214-ib3d-mdf-evidence-intake-2026-12-10.json",
+    "benchmarks/LBM-IB3D-MDF-SPH-RE100/audit.json",
+    "benchmarks/LBM-IB3D-MDF-SPH-RE100/evidence/m31214/report.json",
+    "benchmarks/LBM-IB3D-MDF-SPH-RE100/evidence/m31214/verdict.json",
+    "docs/architecture/migrations/m31252-mdf-evidence-protection-2026-12-10.json"
   ]
 }

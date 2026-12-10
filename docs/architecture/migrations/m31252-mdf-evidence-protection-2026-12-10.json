@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "source_pr": 3375,
+  "baseline_commit": "4c93d63306fbefdee04bfe77e74e081f49bcc6a2",
+  "baseline_tree": "231181a28cd5dfeb8b1dfd11896b617271c829cb",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "source_commit": "422b8b22f1140a637a4cfddd9c9c609e624957ab",
+      "old_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/report.json",
+      "new_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/evidence/m31214/report.json",
+      "original_blob": "0d45bb829947a9fa263f12b5445b8d998400c8e8",
+      "original_sha256": "6551422f3a1cbb9ecc912b75396f24debce162ded35952eece373c02146a333c",
+      "candidate_sha256": "6551422f3a1cbb9ecc912b75396f24debce162ded35952eece373c02146a333c"
+    },
+    {
+      "source_commit": "422b8b22f1140a637a4cfddd9c9c609e624957ab",
+      "old_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/verdict.json",
+      "new_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/evidence/m31214/verdict.json",
+      "original_blob": "77cc014ef532476f0667b036e437a203066be05e",
+      "original_sha256": "896b3ecc4247b17b46e0b7e8a122db7bcc874ea4e2d69e39159ad0df6ea41b22",
+      "candidate_sha256": "896b3ecc4247b17b46e0b7e8a122db7bcc874ea4e2d69e39159ad0df6ea41b22"
+    },
+    {
+      "source_commit": "422b8b22f1140a637a4cfddd9c9c609e624957ab",
+      "old_path": "benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts/physics_LBM-IB3D-MDF-SPH-RE100.json",
+      "new_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/evidence/m31214/physics_LBM-IB3D-MDF-SPH-RE100.json",
+      "original_blob": "dbdef94fa534399c97bf856e6b4569e195c1d6a0",
+      "original_sha256": "2c0eda2ca6576a682d39f22d8cfbf7ef040772950cd1b90f31540856740bab2c",
+      "candidate_sha256": "2c0eda2ca6576a682d39f22d8cfbf7ef040772950cd1b90f31540856740bab2c"
+    },
+    {
+      "source_commit": "4c93d63306fbefdee04bfe77e74e081f49bcc6a2",
+      "old_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/report.json",
+      "new_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/report.json",
+      "original_blob": "12d9592c294ff5e559d7af7cd8aba4f61a7433b6",
+      "original_sha256": "f4e33984b9934fae75f99085b039de2f9ac84eb1f44b7d9e60f5fa10b9dc7bca",
+      "candidate_sha256": "f4e33984b9934fae75f99085b039de2f9ac84eb1f44b7d9e60f5fa10b9dc7bca"
+    },
+    {
+      "source_commit": "4c93d63306fbefdee04bfe77e74e081f49bcc6a2",
+      "old_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/verdict.json",
+      "new_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/verdict.json",
+      "original_blob": "56bcbb01983660aae7a31b189fbb3404ac92adc9",
+      "original_sha256": "f022a3f76ee15ab6090236305d06c9cab7a2fd282d6e453985eaa3c8da561e35",
+      "candidate_sha256": "f022a3f76ee15ab6090236305d06c9cab7a2fd282d6e453985eaa3c8da561e35"
+    },
+    {
+      "source_commit": "4c93d63306fbefdee04bfe77e74e081f49bcc6a2",
+      "old_path": "benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts/physics_LBM-IB3D-MDF-SPH-RE100.json",
+      "new_path": "benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts/physics_LBM-IB3D-MDF-SPH-RE100.json",
+      "original_blob": "07c6fcca255803e7aef81b4a76218a814dd35d4f",
+      "original_sha256": "c7464c02e6b54a5d90514baf61bf7ae74fae88c40936dbb1135b7a44b883056f",
+      "candidate_sha256": "c7464c02e6b54a5d90514baf61bf7ae74fae88c40936dbb1135b7a44b883056f"
+    },
+    {
+      "source_commit": "4c93d63306fbefdee04bfe77e74e081f49bcc6a2",
+      "old_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/audit.json",
+      "new_path": "benchmarks/LBM-IB3D-MDF-SPH-RE100/audit.json",
+      "original_blob": "659144580279d78f5ee8cc4854f1e0f7c1d7f5ec",
+      "original_sha256": "144eadbd3db8ce37b660085a64428e277f5ed078a294c4f45af02fc21fc5a2dd",
+      "candidate_sha256": "144eadbd3db8ce37b660085a64428e277f5ed078a294c4f45af02fc21fc5a2dd"
+    }
+  ],
+  "compatibility": {
+    "historical_m31214_relative_references": "Resolve against commit 422b8b22f1140a637a4cfddd9c9c609e624957ab. Archived documents retain the original text.",
+    "published_m31252_urls": "The report, verdict, audit and tracked physics JSON remain at their published paths.",
+    "runner": "python benchmarks/LBM-IB3D-MDF-SPH-RE100/run.py",
+    "figure_renderer": "python benchmarks/xval_ib3d_diffuse_interface_mdf/make_figures_r3.py",
+    "output": "runs/ib3d_mdf_sphere_re100"
+  },
+  "fresh_cpu_replay": {
+    "scope": "TensorLBM PyTorch MDF physics only, 4000 steps. No upstream operator parity run.",
+    "raw_json": "benchmarks/LBM-IB3D-MDF-SPH-RE100/evidence/cpu-x86_64-m31252-replay-2026-12-10.json",
+    "raw_json_sha256": "c794b5c5ee14685cd81e70ecfce2c873791db89064a5473e4209613de948c675",
+    "observed": {
+      "cd_drive_mean": 1.0790089467382307,
+      "cd_marker_mean": 0.8927223250102735,
+      "re_measured": 102.82019227743149,
+      "mass_drift_rel": 0.00010844512308930184
+    },
+    "absolute_delta_from_published_m31252": {
+      "cd_drive_mean": 5.312612016972196e-08,
+      "cd_marker_mean": 1.526800965656605e-05,
+      "re_measured": 1.4901161193847656e-06,
+      "mass_drift_rel": 1.8165995546331516e-07
+    },
+    "nominal_re100_reference": 1.0917310910948732,
+    "drive_relative_error": -0.011653184983386189,
+    "marker_relative_error": -0.18228734869593044,
+    "relative_error_limit": 0.08,
+    "drive": "pass",
+    "marker": "fail",
+    "generated_local_outputs": {
+      "field_final.npy": "242b8e6642088c0d3ae9dfb5c3b5622bca0aecd8fcf8e906927f10ab397af2f1",
+      "figures/fig_r3_cd_bars.png": "9606d39b9df94529ae097bd5c736f9e18b701b774cf2d2fd9859315c6c5a611b",
+      "figures/fig_r3_cd_history.png": "85c134fb6b97951a3f36aca2289c97a94e555a8ae62fa34dbd459098338294e4",
+      "figures/fig_r3_re_history.png": "48d66118b1fb97095ee245107ff31f77bb1a02d3a9b2ccaad5fd6fc70d309fec",
+      "figures/fig_r3_velocity.png": "88db0baa07caa44c09af1e8c3fc9cd1ae5f7f82236248d1bb335f3d2dba2d9e1"
+    },
+    "final_field_shape": [
+      4,
+      24,
+      28,
+      32
+    ],
+    "final_field_finite": true,
+    "original_m31252_field_and_pngs_tracked": false,
+    "whole_case_acceptance": "open"
+  }
+}
