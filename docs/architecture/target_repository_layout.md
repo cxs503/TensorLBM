@@ -50,6 +50,10 @@ The [m31252 MDF evidence ledger](migrations/m31252-mdf-evidence-protection-2026-
 restores the original m31214 evidence beside the case after the shared path
 was reused. It records the separate 4000-step replay and output isolation.
 
+The [m31256 stratified Poiseuille ledger](migrations/m31256-stratified-poiseuille-reproduction-2026-12-10.json)
+keeps the published model comparison and records a new 20000-step paired
+replay. The original spurious-current gate still fails.
+
 The [m31062 and m30997 evidence intake ledger](migrations/m31062-m30997-concurrent-intake-2026-12-09.json)
 archives the Re=10 sphere audit renderer, preserves its three figure URLs
 and records the existing MCMP failure and missing original run data.
