@@ -403,7 +403,7 @@ def stage_physics(args) -> dict:
     D = args.diameter
     nx = int(round(args.streamwise * D))
     ny = int(round(args.lateral * D))
-    nz = ny
+    nz = int(round(args.depth * D)) if args.depth is not None else ny
     shape = (nz, ny, nx)
     center = (nx / 2.0, ny / 2.0, nz / 2.0)
     U = args.speed
@@ -627,13 +627,15 @@ def main(argv=None) -> int:
     parser.add_argument("--diameter", type=float, default=8.0)
     parser.add_argument("--re", type=float, default=100.0)
     parser.add_argument("--speed", type=float, default=0.1)
-    parser.add_argument("--lateral", type=float, default=6.0)
-    parser.add_argument("--streamwise", type=float, default=8.0)
+    parser.add_argument("--lateral", type=float, default=3.5)
+    parser.add_argument("--streamwise", type=float, default=4.0)
+    parser.add_argument("--depth", type=float, default=3.0,
+                       help="nz/D ratio (default None -> nz=ny, cubic cross-section)")
     parser.add_argument("--subdivisions", type=int, default=3)
     parser.add_argument("--dtype", default="float32", choices=("float32", "float64"))
     parser.add_argument("--max-steps", type=int, default=4000)
     parser.add_argument("--report-interval", type=int, default=50)
-    parser.add_argument("--gain", type=float, default=0.7)
+    parser.add_argument("--gain", type=float, default=0.15)
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--tag", default="")
     parser.add_argument("--verbose", action="store_true")
