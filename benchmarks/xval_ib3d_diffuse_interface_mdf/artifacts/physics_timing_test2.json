@@ -1,0 +1,117 @@
+{
+  "stage": "physics",
+  "tag": "timing_test2",
+  "environment": {
+    "python": "3.11.6",
+    "machine": "loongarch64",
+    "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+    "cpu": "Loongson-3C6000/D",
+    "torch": "2.7.1",
+    "numpy": "2.4.6",
+    "torch_threads": 8,
+    "jax": "absent (loongarch64 wheel unavailable) -> jaxshim numpy backend",
+    "oss_repo": "https://github.com/haimingz/vivsim",
+    "oss_commit": "fb84b12f02e18f3b9dfdf738d6a1a318d81539f9",
+    "oss_license": "MIT (c) 2024 Haiming Zhu"
+  },
+  "parameters": {
+    "impl": "mdf",
+    "n_iter": 5,
+    "accumulate": false,
+    "kernel": "peskin4pt",
+    "collision": "bgk",
+    "diameter": 8.0,
+    "grid_zyx": [
+      24,
+      28,
+      32
+    ],
+    "domain_streamwise_D": 4.0,
+    "domain_lateral_D": 3.5,
+    "blockage": 2.2857142857142856,
+    "reynolds_target": 100.0,
+    "speed": 0.1,
+    "nu": 0.008,
+    "tau": 0.524,
+    "mach": 0.17320508075688776,
+    "n_markers": 642,
+    "icosphere_subdivisions": 3,
+    "dtype": "float32",
+    "max_steps": 500,
+    "report_interval": 100
+  },
+  "results": {
+    "cd_drive_mean": 1.3961478560688503,
+    "cd_marker_mean": 2.153577268326227,
+    "re_measured": 95.87070842583974,
+    "cd_reference_schiller_naumann": 1.1133848570719362,
+    "error_drive_vs_ref": 0.253966988324725,
+    "error_marker_vs_ref": 0.9342613245072036,
+    "marker_vs_drive_rel": 0.5425137523686634,
+    "mass_drift_rel": 1.2352310417920441e-05,
+    "wall_time_s": 7.737964153289795,
+    "s_per_step": 0.01547592830657959
+  },
+  "history": [
+    {
+      "step": 100,
+      "cd_marker": 1.643246998116803,
+      "cd_drive": 1.1711100754069337,
+      "u_mean": 0.09655177593231201,
+      "re_measured": 96.55177593231201,
+      "g": 1.2913914907438126e-05,
+      "drive_force": 0.27438358950019137,
+      "slip_residual": 0.2417207807302475,
+      "mass": 21504.07421875,
+      "elapsed_s": 1.5514063835144043
+    },
+    {
+      "step": 200,
+      "cd_marker": 1.937507273994695,
+      "cd_drive": 1.233331712863829,
+      "u_mean": 0.0964510440826416,
+      "re_measured": 96.4510440826416,
+      "g": 1.3571130530269417e-05,
+      "drive_force": 0.28835908993990705,
+      "slip_residual": 0.32314229011535645,
+      "mass": 21504.13671875,
+      "elapsed_s": 3.197772741317749
+    },
+    {
+      "step": 300,
+      "cd_marker": 2.0535286930362817,
+      "cd_drive": 1.314862969837952,
+      "u_mean": 0.0958307534456253,
+      "re_measured": 95.8307534456253,
+      "g": 1.4283089797465067e-05,
+      "drive_force": 0.30348006205827804,
+      "slip_residual": 0.31196752190589905,
+      "mass": 21504.216796875,
+      "elapsed_s": 4.77177619934082
+    },
+    {
+      "step": 400,
+      "cd_marker": -0.2905383426717104,
+      "cd_drive": 1.392356677795628,
+      "u_mean": 0.09598149359226227,
+      "re_measured": 95.98149359226227,
+      "g": 1.5171981545706697e-05,
+      "drive_force": 0.32237796798023294,
+      "slip_residual": 0.37269678711891174,
+      "mass": 21504.298828125,
+      "elapsed_s": 6.295664548873901
+    },
+    {
+      "step": 500,
+      "cd_marker": 4.697741454614109,
+      "cd_drive": 1.4812239205729707,
+      "u_mean": 0.09579987823963165,
+      "re_measured": 95.79987823963165,
+      "g": 1.607989628476502e-05,
+      "drive_force": 0.3416571252198333,
+      "slip_residual": 0.24788284301757812,
+      "mass": 21504.33984375,
+      "elapsed_s": 7.737964153289795
+    }
+  ]
+}
