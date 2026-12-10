@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m31116 wall-offset sweep ledger](migrations/m31116-wall-offset-sweep-intake-2026-12-10.json)
+registers the original failed wall-offset comparison from #3357. It reconciles
+the two arms against the stored rows and records the three absent figures.
+
 The [m16921 cavity audit handoff](migrations/m16921-cavity-audit-driver-2026-12-10.json)
 places the historical driver under development and preserves its published
 command, report and default output path.

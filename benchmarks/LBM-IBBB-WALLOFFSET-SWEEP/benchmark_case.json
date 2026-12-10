@@ -1,0 +1,52 @@
+{
+  "scope": "Historical m31116 R1 wall-offset sweep landed via m31149. The twelve configurations consist of six halfway controls and six interpolation cases. The interpolation arm failed in all six cases. The formal case uses the existing linear-interpolation harness. The original verdict remains available.",
+  "criteria": {
+    "primary_metric": "relative L2 velocity-profile error",
+    "primary_error_max": 0.15,
+    "reference_arm": {
+      "wall": "interp",
+      "n_fluid": 8,
+      "delta": 0.5
+    },
+    "recorded_reference_error": 0.3226083992916288,
+    "recorded_interp_errors": {
+      "count": 6,
+      "min": 0.16624127497783306,
+      "max": 0.4482491330561604
+    },
+    "historical_recorded_verdict": "FAIL",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/run.py",
+    "benchmarks/cross_validation/linear_interpolated_bounce_back/run_xval.py"
+  ],
+  "config": [
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/README.md"
+  ],
+  "reference_files": [
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/case.json"
+  ],
+  "references": [
+    {
+      "title": "Exact plane Poiseuille profile and continuous flux",
+      "source": "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/case.json"
+    }
+  ],
+  "results": [
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/verdict.json",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/comparison.json",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/n16/results.json",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/n16/table.csv",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/n8/results.json",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/n8/table.csv",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/results.json",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/table.csv"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m31116-wall-offset-sweep-intake-2026-12-10.json"
+  ]
+}
