@@ -29,17 +29,20 @@
     "docs/architecture/migrations/in23-n02-kcs-selfpropulsion-tools-2026-12-10.json"
   ],
   "historical_evidence_gap": {
-    "missing_raw_outputs": [
-      "artifacts/selfpropulsion_kcs/selfpropulsion_kcs.json",
-      "artifacts/selfpropulsion_kcs/tunnel.json",
-      "artifacts/selfpropulsion_kcs/hull_potential.json"
-    ],
     "missing_figures": [
       "fig_openwater.png",
       "fig_loading.png",
       "fig_tunnel.png",
       "fig_power_chain.png",
       "fig_selfprop.png"
+    ],
+    "reason": "The historical tunnel, hull, model result and figure bundle do not appear in the original delivery or main trees.",
+    "missing_original_results": [
+      "artifacts/selfpropulsion_kcs/selfpropulsion_kcs.json",
+      "artifacts/selfpropulsion_kcs/tunnel.json",
+      "artifacts/selfpropulsion_kcs/hull_potential.json"
     ]
-  }
+  },
+  "config": [],
+  "reference_files": []
 }
