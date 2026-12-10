@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m31158 Porter review ledger](migrations/m31158-porter-r3-review-intake-2026-12-10.json)
+retains the original R2 verdict and separates the R3 Guo flux comparison
+from the independent rejection of the Porter capability.
+
 The [m31116 wall-offset sweep ledger](migrations/m31116-wall-offset-sweep-intake-2026-12-10.json)
 registers the original failed wall-offset comparison from #3357. It reconciles
 the two arms against the stored rows and records the three absent figures.
