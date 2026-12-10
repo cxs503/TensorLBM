@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "4c93d63306fbefdee04bfe77e74e081f49bcc6a2",
+  "baseline_tree": "231181a28cd5dfeb8b1dfd11896b617271c829cb",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_paths_before": 316,
+  "scripts_tracked_paths_after": 314,
+  "entries": [
+    {
+      "old_path": "scripts/dbq_m17855.py",
+      "new_path": "development/audit/m17855/dbq_m17855.py",
+      "original_git_blob": "d2edf694904e2eae4da516c48c22af56dbf20cbc",
+      "original_sha256": "f471995d70bbb0d6199a7f1741ab06096f397b9da274f292923410744cfa3cbf",
+      "candidate_sha256": "f471995d70bbb0d6199a7f1741ab06096f397b9da274f292923410744cfa3cbf",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/4c93d63306fbefdee04bfe77e74e081f49bcc6a2/scripts/dbq_m17855.py"
+    },
+    {
+      "old_path": "scripts/publish_audit_report_m17855.py",
+      "new_path": "development/audit/m17855/publish_audit_report_m17855.py",
+      "original_git_blob": "cdd90492cebe06c1acc2f4bedc4cf8b4b7083cef",
+      "original_sha256": "9179ba8b3513e165a28aef7a255f24c6faacbeac4d57b88f718e16fb3087bf0d",
+      "candidate_sha256": "9179ba8b3513e165a28aef7a255f24c6faacbeac4d57b88f718e16fb3087bf0d",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/4c93d63306fbefdee04bfe77e74e081f49bcc6a2/scripts/publish_audit_report_m17855.py"
+    }
+  ],
+  "active_reference_removed": {
+    "path": "scripts/publish_audit_report_m17855.py",
+    "matches": 2,
+    "matching_lines_sha256": "42effb676ffd68213b1ac4e69484b5c308368da4bfbfbc2003018bde65afdae4"
+  },
+  "compatibility": {
+    "tracked_references": "The DB helper and publisher have no tracked executable consumer. Only their own historical instructions, policy and migration records name the old paths.",
+    "stable_report": "docs/board_audit_m17855.md",
+    "stable_probe": "scripts/audit_m17855_probe.py",
+    "retained_probe_reason": "Published command and repo-relative output path. The original m17790 worktree is absent.",
+    "private_dependencies": [
+      "TensorPlatform workspace environment and database access",
+      "TensorPlatform publication API credentials",
+      "Original m17855 probe JSON and final figure"
+    ]
+  },
+  "validation": {
+    "source_byte_comparison": "passed",
+    "python_compile_without_execution": "passed",
+    "private_operations": "not_executed",
+    "scientific_replay": "not_run"
+  }
+}
