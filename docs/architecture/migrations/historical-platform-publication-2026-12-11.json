@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "83b7035becb0d1ada3e028e544d6f535676576b8",
+  "baseline_tree": "91c29f97fa3a4461916ae8c99317b33901403767",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_paths_before": 314,
+  "scripts_tracked_paths_after_this_batch_including_m30182": 309,
+  "entries": [
+    {
+      "old_path": "scripts/post_in57_n02_report.py",
+      "new_path": "development/audit/historical_platform_publication/post_in57_n02_report.py",
+      "original_git_blob": "2d4e50c7d9e987860a2f93d9cb0dd1b9b095d7f0",
+      "original_sha256": "e4c44f8b447ea0c9acec084356926aeaf53b11d86077e7e028c3c35e84cf5ad4",
+      "candidate_sha256": "e4c44f8b447ea0c9acec084356926aeaf53b11d86077e7e028c3c35e84cf5ad4",
+      "compatibility": "Byte-identical source; run from the repository root as before.",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/83b7035becb0d1ada3e028e544d6f535676576b8/scripts/post_in57_n02_report.py",
+      "published_report": "docs/IN57_N02_BUBBLE_DR.md",
+      "published_report_sha256": "f34b7bd4c620fc63ba71712299c89e6912997a398cd260302c54b90f03525faa"
+    },
+    {
+      "old_path": "scripts/post_p16n7_report.py",
+      "new_path": "development/audit/historical_platform_publication/post_p16n7_report.py",
+      "original_git_blob": "7f03a284bba1d6539c6c2005b679c55328f131a7",
+      "original_sha256": "f913bbf79e1a0140f6b253050a1824d62c876e3cf26cc82c48f40eb235633fd3",
+      "candidate_sha256": "999a5b453164746cf27d2f9ff70099835865fece66e72a19d1a3cad812fcd1b0",
+      "compatibility": "Repository root resolves identically after adjusting path depth.",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/83b7035becb0d1ada3e028e544d6f535676576b8/scripts/post_p16n7_report.py",
+      "published_report": "docs/P16_N7_LNG_WIND_LOAD.md",
+      "published_report_sha256": "4baea92fd9bc0ac70e518668b47e5005c572e11fee0ef5cc5bac0f6a688bc195"
+    },
+    {
+      "old_path": "scripts/publish_in59_n02_report.py",
+      "new_path": "development/audit/historical_platform_publication/publish_in59_n02_report.py",
+      "original_git_blob": "f7d9fa444b75facaead48abcd2715d2c578f7707",
+      "original_sha256": "1d1c762836d63da611d70362e3386df0daf6726692413d47da63af1e084d8892",
+      "candidate_sha256": "24b4e8ceb06bc5f96f87752f2063b2de65446d123de00f9d3c47f20064f906f3",
+      "compatibility": "Repository root resolves identically after adjusting path depth.",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/83b7035becb0d1ada3e028e544d6f535676576b8/scripts/publish_in59_n02_report.py",
+      "published_report": "docs/IN59_N02_KCS_MANEUVERING_CFD.md",
+      "published_report_sha256": "db15ee4f3cd398a4eb15f27a44b5e649f5d1ae8e3eb6e32cb70a0d49b22337ec"
+    },
+    {
+      "old_path": "scripts/publish_p284w3_n02_report.py",
+      "new_path": "development/audit/historical_platform_publication/publish_p284w3_n02_report.py",
+      "original_git_blob": "26f74145962a0bf2b96761534981521306375afd",
+      "original_sha256": "ab3116167e140f664b6dccabc0ff363bd89f28095f1a8d3356b9f4e27e2e969c",
+      "candidate_sha256": "de0c1f45c18a887160b4b3261697e0294a6b7bbc6a4506f0eee641a0719b023e",
+      "compatibility": "Repository root resolves identically after adjusting path depth.",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/83b7035becb0d1ada3e028e544d6f535676576b8/scripts/publish_p284w3_n02_report.py",
+      "published_report": "docs/P284W3_N02_SURFACE_TENSION_V2.md",
+      "published_report_sha256": "0566572146e2973b11f903530c5037949ddc4fc2e6d7944300cd0c74d61cd0d0"
+    }
+  ],
+  "verification": "All four scripts compile without execution. The three adjusted repository-root expressions resolve to the same path. The fourth script retains the repository-root current working directory contract. No tracked active callers contain the original tool names.",
+  "runtime_blocker": "The publication jobs require the original campaign outputs, and the historical API publishers need TensorPlatform credentials. No report was sent.",
+  "retained_roots": {
+    "scripts": "Active and published CLI callers remain.",
+    "xval": "Published report paths and active workflows remain.",
+    "models": "SUBOFF original-input inference remains unverified."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

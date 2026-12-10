@@ -16,7 +16,7 @@ import json
 import os
 import urllib.request
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 ART = os.path.join(ROOT, "artifacts", "p284w3_n02_v2")
 BASE = os.environ["TENSOR_API_BASE"].rstrip("/")
 

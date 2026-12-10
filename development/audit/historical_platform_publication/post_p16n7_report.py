@@ -16,7 +16,7 @@ import urllib.request
 
 from PIL import Image
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 DOC = os.path.join(HERE, "docs", "P16_N7_LNG_WIND_LOAD.md")
 FIGDIR = os.path.join(HERE, "figures", "p16n7")
 BASE = os.environ.get("TENSOR_API_BASE", "http://127.0.0.1:8010/api/v1")
