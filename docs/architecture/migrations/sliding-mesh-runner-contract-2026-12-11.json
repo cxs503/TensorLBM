@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "main_revision": "6cbe6b9cab105ab2755d35a45ec35196ae776f5e",
+  "main_tree": "ac51adaa7baa82c4f1b03d60370fb3cef1cd9c99",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "retained_legacy_root_file_counts": {
+    "models": 1,
+    "scripts": 314,
+    "xval": 177
+  },
+  "entries": [
+    {
+      "old_path": "src/tensorlbm/sliding_mesh.py",
+      "new_path": "src/tensorlbm/sliding_mesh.py",
+      "original_git_blob": "e5a679f7d3b4c7167c7636aa6399dab2614683ff",
+      "original_sha256": "dbc40008baffb223c592b3b955879054b8ef79b97979b61bb9ae70744027f9ef",
+      "candidate_sha256": "67362d022525c9b884e076f77c8953a4f3900d23cec650e6ab5216182ac0b83f",
+      "original_size_bytes": 14936
+    },
+    {
+      "old_path": "tests/test_sliding_mesh_regression.py",
+      "new_path": "tests/test_sliding_mesh_regression.py",
+      "original_git_blob": "84be953a0caef9d1ea2489f7f04cef1c8b44c650",
+      "original_sha256": "40c6718a20dbc89ed21ba693e4f8d7cb32cf0254294de1745ab60be3cc58c638",
+      "candidate_sha256": "66e476e8bfacdf63f8d7e4cf90c2860476b21c8d4b080accceada62b9cc53a8f",
+      "original_size_bytes": 19314
+    }
+  ],
+  "baseline_coverage": {
+    "head": "3e756cf7bb29673090673a7fed3e4a5468d74b03",
+    "url": "https://github.com/cxs503/TensorLBM/actions/runs/48598542898/job/149337944483",
+    "failed": 130,
+    "setup_errors": 12,
+    "passed": 19025,
+    "scope": "Completed hosted job on PR 3380. Not a receipt for the candidate."
+  },
+  "compatibility": {
+    "caller": "app/backend/routers/solver.py, POST /sliding-mesh-rotor",
+    "launch": "run_sliding_mesh_rotor(SlidingMeshConfig(...))",
+    "output": "output_root / run_name, with the original default name sliding_mesh_rotor",
+    "retained_report": "docs/reports/REGRESSION_REPORT_sliding_mesh.md",
+    "baseline_runtime": "Explicit CPU invocation failed before the first step because prepare_run_dir lacked its fourth argument.",
+    "corrections": [
+      "Provide the required run directory arguments and preserve the app job path.",
+      "Call the existing console logging setup and pass the dataclass to save_config_json.",
+      "Use collide_bgk(f, tau) with the existing uniform BGK operator. The density passed to the boundary still comes from the pre-collision field."
+    ],
+    "candidate_runtime": {
+      "steps": 2,
+      "grid": [
+        24,
+        24
+      ],
+      "reynolds": 20.0,
+      "checks": [
+        "unchanged output path",
+        "configuration and metadata",
+        "two finite torque records",
+        "two PNG snapshots"
+      ]
+    }
+  },
+  "format_only_parent_commits": [
+    "20aa7bb98f5f0cc02447266b325ce924222109fc",
+    "ad71ff360293c7add513a5c43f78c204fcb5b681"
+  ],
+  "unavailable_original_evidence": {
+    "m15215": "Metrics and reducer remain absent from the previously audited delivery and main.",
+    "m19475": "The original PR 2476 head and main lack the reducer and result JSON.",
+    "MCMP 2D verification": "Original and corrected delivery branch tips filter the artifact files; the old 9125f8a0 object was not resolvable through GitHub.",
+    "LES p84w3-n05": "The original case JSON remains absent from main."
+  },
+  "scientific_acceptance": "Not evaluated. The short CPU check exercises the existing public runner and output contract."
+}
