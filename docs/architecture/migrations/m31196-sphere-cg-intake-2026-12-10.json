@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "source_pr": 3372,
+  "baseline_commit": "422b8b22f1140a637a4cfddd9c9c609e624957ab",
+  "baseline_tree": "debe438cc696a9c9c975d1f8ac77897135070836",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "docs/m31196_timing_probe.md",
+      "new_path": "development/verification/m31196_sphere_drag_cg/m31196_timing_probe.md",
+      "original_blob": "5e44218f0003d93fdb3cb4c366612802db88c87c",
+      "original_sha256": "0eaac64a7dc00f422019b77c87028a45180cda181381ca0f66a29d262e192c87",
+      "candidate_sha256": "0eaac64a7dc00f422019b77c87028a45180cda181381ca0f66a29d262e192c87",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/m31196_timing_probe.py",
+      "new_path": "development/verification/m31196_sphere_drag_cg/m31196_timing_probe.py",
+      "original_blob": "05cbd54d7def75f30547d10b5c8c258349e7997a",
+      "original_sha256": "2bbfb256f6d36a628f82b3fece03d6533d25fa352eeaeda83a13ad9c552092ad",
+      "candidate_sha256": "2bbfb256f6d36a628f82b3fece03d6533d25fa352eeaeda83a13ad9c552092ad",
+      "byte_identical": true
+    }
+  ],
+  "published_report": {
+    "path": "docs/m31196_report.md",
+    "sha256": "f868c0393c9cc7d7c85fe1443bce5046d87856ec8b8d19c34a3bf1a8072ba68b",
+    "byte_identical": true
+  },
+  "dependencies_and_compatibility": {
+    "runner": "benchmarks/LBM-SPHERE-DRAG-CG/run.py",
+    "library_source": "src/tensorlbm",
+    "timing_probe_at_original_revision": "https://github.com/cxs503/TensorLBM/tree/422b8b22f1140a637a4cfddd9c9c609e624957ab/docs",
+    "default_results": "artifacts/LBM-SPHERE-DRAG-CG/results.json"
+  },
+  "missing_outputs": [
+    "cluster cj9784 full results",
+    "case histories",
+    "fig_cd_vs_re.png"
+  ],
+  "scientific_acceptance": "not_evaluated",
+  "offline_reference_comparison": {
+    "path": "benchmarks/LBM-SPHERE-DRAG-CG/evidence/historical-reference-comparison.json",
+    "sha256": "7478feaee3a6fda24f83463fa077fa6dc8604d920bc0f1e31acd4a32ad432886"
+  },
+  "local_checks": {
+    "case_lookup": "campaign:LBM-SPHERE-DRAG-CG",
+    "regression_test": "tests/benchmarks/test_sphere_drag_cg_gate.py",
+    "real_cli_checks": {
+      "empty_old_verdict": "PASS",
+      "empty_new_verdict": "INCOMPLETE",
+      "two_re_short_runs": "INCOMPLETE",
+      "four_re_short_runs": "FAIL"
+    },
+    "scope": "Two-step runs verify reporting behavior. The missing full campaign was not rerun."
+  },
+  "retained_legacy_roots": {
+    "scripts/": "316 tracked paths including maintained callers in model-matrix-ci.yml",
+    "xval/": "177 tracked paths with exact test consumers and public report links",
+    "models/": "The pinned checkpoint retrieval is documented. Original-input inference is still unverified."
+  }
+}
