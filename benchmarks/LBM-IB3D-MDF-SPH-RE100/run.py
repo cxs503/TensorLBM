@@ -6,14 +6,13 @@ the spec grid (nz,ny,nx)=(24,28,32), D=8, Re=100, kernel=peskin4pt,
 n_iter=5, impl=mdf, max_steps=4000, and prints the drag coefficient against
 the Schiller-Naumann reference (1.0917 at Re=100).
 
-The per-run artifact is written under
-``runs/ib3d_mdf_sphere_re100/``
+The per-run artifact is written to
+``benchmarks/xval_ib3d_diffuse_interface_mdf/artifacts/physics_<tag>.json``
 (every reported number is read back from that JSON, no hand-typing).
 
 Usage:
     python3 benchmarks/LBM-IB3D-MDF-SPH-RE100/run.py
 """
-
 from __future__ import annotations
 
 import json
@@ -25,43 +24,31 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 XVAL = ROOT / "benchmarks" / "xval_ib3d_diffuse_interface_mdf" / "run_xval.py"
 TAG = "LBM-IB3D-MDF-SPH-RE100"
-ART = ROOT / "runs" / "ib3d_mdf_sphere_re100" / f"physics_{TAG}.json"
+# artifact is written by run_xval.py to its own artifacts/ dir (HERE/artifacts)
+ART = XVAL.parent / "artifacts" / f"physics_{TAG}.json"
 
 # spec grid (nz,ny,nx)=(24,28,32) with D=8 -> lateral=28/8, streamwise=32/8, depth=24/8
 CMD = [
-    sys.executable,
-    str(XVAL),
-    "--stage",
-    "physics",
-    "--impl",
-    "mdf",
-    "--kernel",
-    "peskin4pt",
-    "--n-iter",
-    "5",
-    "--diameter",
-    "8",
-    "--lateral",
-    "3.5",
-    "--streamwise",
-    "4.0",
-    "--depth",
-    "3.0",
-    "--max-steps",
-    "4000",
-    "--report-interval",
-    "400",
-    "--threads",
-    "8",
-    "--tag",
-    TAG,
-    "--output",
-    str(ART),
+    sys.executable, str(XVAL),
+    "--stage", "physics",
+    "--impl", "mdf",
+    "--kernel", "peskin4pt",
+    "--n-iter", "5",
+    "--diameter", "8",
+    "--lateral", "3.5",
+    "--streamwise", "4.0",
+    "--depth", "3.0",
+    "--max-steps", "4000",
+    "--report-interval", "400",
+    "--threads", "8",
+    "--tag", TAG,
+    "--dump-field", str(HERE / "runs" / "m31233" / "field_final.npy"),
     "--verbose",
 ]
 
 
 def main() -> int:
+    (HERE / "runs" / "m31233").mkdir(parents=True, exist_ok=True)
     print("[LBM-IB3D-MDF-SPH-RE100] running:", " ".join(CMD), flush=True)
     rc = subprocess.run(CMD).returncode
     if rc != 0:
