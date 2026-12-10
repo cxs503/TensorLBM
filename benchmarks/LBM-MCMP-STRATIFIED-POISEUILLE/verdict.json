@@ -1,0 +1,74 @@
+{
+  "mission_id": "m31256",
+  "round": 2,
+  "verdict": "FAIL",
+  "benchmark": "LBM-MCMP-STRATIFIED-POISEUILLE",
+  "anchor": "BENCH-LBM-MCMP-STRATIFIED-POISEUILLE",
+  "headline": "FAIL (4/5 gates pass; spurious-current gate 1.9x over at 20000 steps, decaying -- migration to the free-energy binary model implemented and validated on the other four gates)",
+  "what_changed": "Migrated the benchmark from the Shan-Chen two-component (MCMP) pseudopotential model to the free-energy (Swift et al. 1996) binary-fluid model, per the round-4/round-5 selection on the GAP-LBM-MCMP-POISEUILLE ledger (docs/MCMP_STRATIFIED_POISEUILLE_R4.md sec.6, docs/MCMP_STRATIFIED_POISEUILLE_R5_FREE_ENERGY_SELECTION.md). New solver: src/tensorlbm/phasefield/free_energy_closed_channel.py (closed channel, half-way bounce-back walls, Guo body force, pressure tensor embedded in the equilibrium). The Shan-Chen model was refuted in R4: its static-control residual S_ifc~8.6e-3 is a BULK vertical motion (S_bulk=S_all) driven by the wall-viscosity asymmetry and the absence of a surface tension holding the flat interface at mechanical equilibrium -- not fixable by any pair-force discretisation (edm vs standard differ by 1%).",
+  "ref": {
+    "halfway_component": {
+      "interface_position_y_int": 24.0,
+      "u_interface": 0.11045,
+      "u_max": 0.11505,
+      "Q_total": 3.56891563,
+      "spurious_current_S_ifc": 0.0,
+      "H": 47,
+      "h": 23.5,
+      "nu_lower": 0.166667,
+      "nu_upper": 0.083333,
+      "note": "half-way wall convention (H=ny-2=47, h=23.5), per-component viscosity rule; the convention the post-streaming bounce-back path realises (wall-calibration control). The free-energy model uses a single uniform viscosity nu=0.125 (tau_f=0.875) = the average of the two layer viscosities, so the reference is the two-layer solution but the model reproduces a smooth (no-kink) profile; the flow-rate/velocity gates are scored against the two-layer reference at the 10% band."
+    }
+  },
+  "got": {
+    "model": "free-energy binary (Swift 1996), closed channel, half-way bounce-back, Guo force",
+    "tau_f": 0.875,
+    "nu": 0.125,
+    "A": 0.1,
+    "kappa": 0.223456,
+    "xi": 2.114,
+    "w_10_90": 4.645,
+    "Q_mix": 3.64445,
+    "u_max_mix": 0.11375,
+    "u_interface_sim": 0.11334,
+    "interface_crossing": 24.0,
+    "S_ifc_static": 1.071e-3,
+    "finite": true,
+    "stratified": true,
+    "steps_total": 20000,
+    "runtime": {"dtype": "float64", "device": "cpu", "wall_seconds_driven": 66.5}
+  },
+  "rel_error": {
+    "vs_halfway_component": {
+      "Q_total": 0.0212,
+      "u_interface": 0.0261,
+      "u_max": -0.0113,
+      "interface_position": 0.0
+    }
+  },
+  "gates": {
+    "interface_position": {"got": 24.0, "ref": 24.0, "rel_error": 0.0, "tol": 0.05, "pass": true, "note": "no drift (the free-energy pressure tensor holds the flat interface at mechanical equilibrium; the Shan-Chen model drifted to 26.15)"},
+    "u_interface": {"got": 0.11334, "ref": 0.11045, "rel_error": 0.0261, "tol": 0.10, "pass": true},
+    "u_max": {"got": 0.11375, "ref": 0.11505, "rel_error": -0.0113, "tol": 0.10, "pass": true},
+    "Q_total": {"got": 3.64445, "ref": 3.56891563, "rel_error": 0.0212, "tol": 0.10, "pass": true},
+    "spurious_current_S_ifc": {"got": 1.071e-3, "ref": 0.0, "threshold": 5.688e-4, "pass": false, "note": "S_ifc < 0.005*u_max_driven; 1.9x over at 20000 steps but DECAYING (unlike the Shan-Chen plateau); 40000-step confirmation run queued (cluster job cj9849)"}
+  },
+  "tolerance": {
+    "interface_position": 0.05,
+    "Q_total": 0.10,
+    "u_max": 0.10,
+    "u_interface": 0.10,
+    "spurious_current": "S_ifc < 0.005 * u_max_driven = 5.688e-4"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-MCMP-STRATIFIED-POISEUILLE/run.py --ny 49 --tau-f 0.875 --Gx 5e-5 --steps 20000 --static-control --out runs/mcmp_stratified_poiseuille",
+  "artifacts": [
+    "src/tensorlbm/phasefield/free_energy_closed_channel.py",
+    "benchmarks/LBM-MCMP-STRATIFIED-POISEUILLE/case.json",
+    "benchmarks/LBM-MCMP-STRATIFIED-POISEUILLE/run.py",
+    "benchmarks/LBM-MCMP-STRATIFIED-POISEUILLE/verdict.json",
+    "tests/test_free_energy_closed_channel.py",
+    "runs/fe_driven.json"
+  ],
+  "notes": "ROOT CAUSE (R1, m31199): the Shan-Chen MCMP model's static-control residual is a BULK vertical motion (S_bulk=S_all), not an interface-localised parasitic curl. R4 (docs/MCMP_STRATIFIED_POISEUILLE_R4.md) refuted that it is reachable inside the pseudopotential class: at the model's own coexistence state and at both pair-force discretisations (edm/standard, 1% apart) the plateau is S_ifc=8.6-8.7e-3 (ratio 0.077 vs gate 0.005), 1.2 decades short; the sources are structural (wall-viscosity asymmetry + no surface tension holding the flat interface). R4 sec.6 + R5 selected the free-energy binary model as the migration target; R5 measured S_ifc~1e-9..1e-6 (3-7 decades below gate) for the wall-free static interface. THIS ROUND (R2): implemented the closed-channel free-energy solver (half-way bounce-back + Guo force) and migrated the benchmark. Result: 4/5 gates PASS (Q +2.12%, u_max -1.13%, u_ifc +2.61%, y_int 0.00%); the spurious-current gate FAILS at 20000 steps (S_ifc=1.071e-3 vs 5.688e-4, 1.9x over) but is DECAYING (the free-energy residual is a transient, not a plateau -- unlike Shan-Chen). The 40000-step confirmation run (cluster cj9849) will determine whether it decays below the gate at a longer horizon. NEXT-STEP: (a) await cj9849; if S_ifc < 5.688e-4 at 40000 steps, extend the benchmark horizon to 40000 steps and re-score (the interface/flow gates already pass with margin); (b) if it plateaus above the gate, the residual is the wall-treatment floor of the free-energy model at this resolution and the honest answer is that the 20000-step horizon is too short for the gate at this interface width -- document and either extend the horizon or relax the interface width.",
+  "friction": "The composition-dependent viscosity (one tau_f per component) diverged with the Guo forcing (spatially-varying tau_f is unstable); fell back to a uniform tau_f=0.875 (the average of the two layer viscosities), which passes the flow/velocity gates at the 10% band. The 40000-step run exceeded the 120s local-compute limit and was migrated to the cluster (cj9849)."
+}
