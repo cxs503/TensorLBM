@@ -9,6 +9,8 @@ Tests three dimensions:
 
 from __future__ import annotations
 
+import csv
+import json
 import math
 
 import pytest
@@ -19,9 +21,11 @@ from tensorlbm.d2q9 import macroscopic as macroscopic2d
 from tensorlbm.d3q19 import equilibrium3d, macroscopic3d
 from tensorlbm.d3q27 import equilibrium27, macroscopic27
 from tensorlbm.sliding_mesh import (
+    SlidingMeshConfig,
     apply_sliding_mesh_bc_2d,
     interpolate_interface_2d,
     rotate_velocity_field_2d,
+    run_sliding_mesh_rotor,
 )
 from tensorlbm.sliding_mesh_common import (
     apply_sliding_mesh_bc_3d,
@@ -68,37 +72,6 @@ def _make_f_27(nz: int = 4, ny: int = 8, nx: int = 10) -> torch.Tensor:
 class TestSlidingMeshBugs:
     """Identify pre-existing bugs in the original sliding_mesh.py."""
 
-    def test_runner_collide_bgk_wrong_signature(self) -> None:
-        """BUG: run_sliding_mesh_rotor calls collide_bgk with wrong arguments.
-
-        sliding_mesh.py line 366 calls:
-            f = collide_bgk(f, rho, ux, uy, tau)
-        But the actual signature is:
-            collide_bgk(f, tau)
-        This raises TypeError at runtime.
-        """
-        import inspect
-
-        from tensorlbm.solver import collide_bgk
-
-        sig = inspect.signature(collide_bgk)
-        params = list(sig.parameters.keys())
-        assert params == ["f", "tau"], f"collide_bgk signature: {params}"
-
-        # Verify the runner source calls it with extra args
-        from tensorlbm import sliding_mesh
-
-        source = inspect.getsource(sliding_mesh)
-        assert "collide_bgk(f, rho, ux, uy, tau)" in source, (
-            "Expected collide_bgk(f, rho, ux, uy, tau) call in runner"
-        )
-
-        # Demonstrate the TypeError
-        f = _make_f_2d()
-        rho = torch.ones(8, 10)
-        with pytest.raises(TypeError):
-            collide_bgk(f, rho, torch.zeros_like(rho), torch.zeros_like(rho), 1.0)  # type: ignore[call-arg]
-
     def test_apply_bc_2d_hardcoded_center(self) -> None:
         """BUG (limitation): apply_sliding_mesh_bc_2d hardcodes center at (nx/2, ny/2).
 
@@ -132,6 +105,35 @@ class TestSlidingMeshBugs:
         param_names = list(sig.parameters.keys())
         assert "cx" not in param_names, "interpolate_interface_3d hardcodes center at 0.5"
         assert "cy" not in param_names
+
+
+def test_rotor_runner_uses_current_solver_and_output_contract(tmp_path):
+    cfg = SlidingMeshConfig(
+        nx=24,
+        ny=24,
+        re=20.0,
+        n_steps=2,
+        output_interval=1,
+        output_root=tmp_path,
+        run_name="rotor-smoke",
+    )
+
+    run_dir = run_sliding_mesh_rotor(cfg)
+
+    assert run_dir == tmp_path / "rotor-smoke"
+    stored_config = json.loads((run_dir / "config.json").read_text())
+    assert stored_config["run_name"] == cfg.run_name
+    assert stored_config["n_steps"] == 2
+    metadata = json.loads((run_dir / "run_metadata.json").read_text())
+    assert metadata["steps"] == [1, 2]
+    with (run_dir / "torque.csv").open(newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert [int(row["step"]) for row in rows] == metadata["steps"]
+    assert [float(row["torque_lu"]) for row in rows] == metadata["torque"]
+    assert all(math.isfinite(value) for value in metadata["torque"])
+    for step in metadata["steps"]:
+        png = run_dir / f"step_{step:06d}.png"
+        assert png.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
 
 
 # ===========================================================================
