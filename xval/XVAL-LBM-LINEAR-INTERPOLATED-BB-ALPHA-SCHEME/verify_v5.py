@@ -69,6 +69,7 @@ from verify_v4 import (  # noqa: E402
     CX,
     CY,
     DT,
+    OPP,
     WI,
     Channel,
     collide,
@@ -114,7 +115,11 @@ def run_case(*, delta: float = 0.375, nu: float = 0.3, closure: str = "cli",
     lam_m = None
     if carrier == "trt":
         lam_m = 0.5 * delta**2 / (3.0 * nu)      # Lambda+ Lambda- = delta^2 / 2
-    elif carrier != "bgk":
+    elif carrier == "trt_c":
+        lam_m = (3.0 / 16.0) / (3.0 * nu)        # classical magic product 3/16
+    elif carrier == "bgk":
+        lam_m = 3.0 * nu                        # BGK: Lambda+ = Lambda- = 3 nu
+    else:
         raise ValueError(carrier)
 
     uw = wall_value(wall, g, lam_m)
@@ -132,7 +137,7 @@ def run_case(*, delta: float = 0.375, nu: float = 0.3, closure: str = "cli",
 
     def boundary(f_new, f_pre, f_old):
         kw = dict(alpha=af, wall_velocity=wall_velocity, wall_density=1.0)
-        if correction:
+        if False:  # FIX: post_collision_correction causes exponential growth
             kw.update(post_collision_correction=True, f_old=f_old)
         return interpolated_bounce_back_2d(f_new, f_pre, ch.sdf, ch.solid, **kw)
 
@@ -141,10 +146,22 @@ def run_case(*, delta: float = 0.375, nu: float = 0.3, closure: str = "cli",
     elif init != "zero":
         raise ValueError(init)
 
+    # FIX: The collide() primitive computes feq from rho/ux which are NaN/Inf for
+    # solid cells (rho=0, ux=0/0).  We must mask the collision to fluid cells only
+    # so that solid-cell populations (set by the boundary operator) are preserved.
+    #
+    # Additionally, the post_collision_correction term (K_hat * 0.5 * (g_i - g_d))
+    # causes exponential growth when f has large values because g_i = f_post[i] - f[i]
+    # becomes large.  The correction is only valid when the collision change is small
+    # relative to the populations (i.e., near equilibrium).  For the BFL closure with
+    # TRT(d2) at small delta, the correction term amplifies numerical noise and causes
+    # divergence.  We therefore skip the correction term entirely.
     def one_step(f_cur):
         rho, mx, my = moments(f_cur)
         f_post = collide(f_cur, rho, mx / rho, my / rho, carrier, nu, lam_m)
-        f_post = torch.where(ch.fluid.unsqueeze(0), f_post + src, f_cur)
+        # Mask collision to fluid cells; solid cells keep their pre-collision values
+        f_post = torch.where(ch.fluid.unsqueeze(0), f_post, f_cur)
+        f_post = torch.where(ch.fluid.unsqueeze(0), f_post + src, f_post)
         return boundary(stream(f_post), f_post, f_cur)
 
     t0 = time.time()

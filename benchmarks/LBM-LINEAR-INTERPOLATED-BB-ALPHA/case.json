@@ -1,0 +1,69 @@
+{
+  "code": "LBM-LINEAR-INTERPOLATED-BB-ALPHA",
+  "title": "线性插值反弹壁面偏移扫描——alpha 方案精度验证",
+  "physics": "D2Q9 BGK/TRT 平面 Poiseuille，x 周期 y 开放，壁面位置 delta=0.125/0.25/0.375/0.5/0.625/0.75/0.875 扫描，验证 BFL alpha 方案（Lambda+*Lambda-=delta^2/2）与 CLI 方案的解析精度。",
+  "params": {
+    "N": [8, 16],
+    "Gx": 1e-05,
+    "delta": [0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875],
+    "steps": 4000,
+    "carrier": ["BGK", "TRT_c", "TRT_d2"],
+    "closure": ["halfway", "bfl", "bfl_par", "cli"],
+    "lattice": "D2Q9",
+    "collision": "BGK / TRT",
+    "force_scheme": "guo (post-collision)",
+    "steady_criterion": "max|du| < 1e-12*u_max over 200 steps"
+  },
+  "ref": [
+    {
+      "unit": "relative error",
+      "value": 1e-10,
+      "source": "OSS pylbm LinearBounceBack exactness claim: with Lambda+*Lambda-=delta^2/2 and post-collision correction K_hat=1-alpha_hat, the scheme is exact to machine precision",
+      "locator": "pylbm/tests/test_linear_bounce_back.py::poiseuille; in-repo: xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V5.md",
+      "quantity": "l2_rel (BFL exactness)"
+    },
+    {
+      "unit": "relative error",
+      "value": 0.15,
+      "source": "owner acceptance line: l2_rel < 0.15 for BGK carrier (carrier is the limiting factor, not the closure)",
+      "locator": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/PREREG.md",
+      "quantity": "l2_rel (BGK carrier)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.15,
+    "quantity": "l2_rel (max over delta sweep)"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-LINEAR-INTERPOLATED-BB-ALPHA/run.py --N 8,16 --delta 0.125,0.25,0.375,0.5,0.625,0.75,0.875 --out runs/linear_interpolated_bb_alpha.json",
+  "compute_estimate": "~10 min CPU (2 resolutions x 3 carriers x 4 closures x 7 deltas = 168 cases)",
+  "mission_id": 31407,
+  "round": 1,
+  "predeclared": {
+    "decision": "Does the TensorLBM 2-point interpolated bounce-back, in the OSS alpha-scheme family (BFL + post-collision correction K_hat = 1 - alpha_hat), reproduce the OSS machine-precision exactness on a force-driven plane-Poiseuille channel when the TRT magic product is Lambda+*Lambda- = delta^2/2, and does it clear the owner 15 % acceptance line on the BGK carrier?",
+    "hypotheses": {
+      "H1": "BFL + K_hat with TRT(Λ+Λ-=δ²/2) is exact: l2_rel <= 1e-10 at every delta (OSS claim).",
+      "H2": "On the BGK carrier the closure does not reach machine precision (the carrier is the limiting factor) but stays below the owner line l2_rel < 0.15 for at least the closure arms that are stable."
+    },
+    "gate": {
+      "Q1": "l2_rel_max_over_delta(closure=bfl_par, carrier=trt_d2) <= 1e-10 (OSS exactness ref)",
+      "Q2": "l2_rel_max_over_delta(closure=bfl_par, carrier=bgk) <= 0.15 (owner acceptance ref)",
+      "rule": "PASS iff Q1 and Q2 both hold and every arm produced a finite profile; any non-finite (NaN/Inf) arm is a FAIL with failure_mode=divergence."
+    },
+    "controls": {
+      "C1_delta_half": "At delta=0.5 every closure collapses onto the same profile: max|u(closure)-u(halfway)| <= 1e-10*u_max (alpha_hat=1, q=1/2).",
+      "C2_geometry": "H=(N-1)+2*delta, fluid node j at y_j=delta+j-1, wall distance delta from the first/last fluid node, SDF signs valid.",
+      "C3_reference": "The analytic Poiseuille reference is recomputed independently four ways (closed form, symbolic ODE residual, flux integral, u_max identity) and the residuals are reported."
+    },
+    "sensitivity": {
+      "S1": "Time-march length: 4000 steps (spec) vs 40000 steps on the primary arms -> separates scheme error from residual drift.",
+      "S2": "Resolution: N=8 vs N=16 on the same grid.",
+      "S3": "Carrier: bgk vs trt_c (Λ+Λ-=3/16) vs trt_d2 (Λ+Λ-=δ²/2)."
+    },
+    "stopping_rule": "The sweep is the full 2 x 7 x 3 x 4 = 168 arms; no threshold, delta or arm is dropped after inspecting results. Arms that produce non-finite values are reported as such (they are not re-run with different settings)."
+  },
+  "implementation": {
+    "harness": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py::run_case (V5 harness; Channel/collide/stream/reference_profile from verify_v4.py)",
+    "operator": "tensorlbm.boundary.interpolated_bounce_back (production module: alpha_bfl / alpha_cli / post_collision_correction)",
+    "entry": "benchmarks/LBM-LINEAR-INTERPOLATED-BB-ALPHA/run.py"
+  }
+}
