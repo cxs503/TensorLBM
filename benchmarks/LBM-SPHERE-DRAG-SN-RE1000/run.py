@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LBM-SPHERE-DRAG-SN-RE1000 benchmark runner (benchmark 专项·验证 R1).
+"""LBM-SPHERE-DRAG-SN-RE1000 benchmark runner (benchmark 专项·验证 R2).
 
 3D smooth-sphere drag at Re=1000 vs Schiller-Naumann / Clift-Grace-Weber
 correlation (upper edge of the 0.1<Re<1000 validity band).
@@ -208,7 +208,7 @@ def run_case(args) -> dict:
 
     result = {
         "case": "LBM-SPHERE-DRAG-SN-RE1000",
-        "round": 1,
+        "round": 2,
         "D": D,
         "Re": Re,
         "re_eff": re_eff,
