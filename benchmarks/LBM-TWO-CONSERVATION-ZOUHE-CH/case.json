@@ -1,0 +1,50 @@
+{
+  "code": "LBM-TWO-CONSERVATION-ZOUHE-CH",
+  "anchor": "BENCH-LBM-TWO-CONSERVATION-ZOUHE-CH",
+  "title": "Two-conservation Zou-He wall + chemical potential driven channel flow — Poiseuille profile and conservation verification",
+  "physics": "D2Q9 BGK + Guo forcing + Zou-He pressure inlet/outlet + chemical potential driven, channel ny x nx = 34 x 48, xi=3, u_max=0.04, verify the stability of the two-conservation closure at the open boundary and the midline Poiseuille profile.",
+  "model": {
+    "collision": "tensorlbm.phasefield.free_energy_channel.FreeEnergyChannel2D",
+    "lattice": "D2Q9",
+    "force_scheme": "guo",
+    "u_eq": "viscous (mixture)",
+    "walls": "half-way bounce-back on rows 1 and ny-2"
+  },
+  "params": {
+    "lattice": "D2Q9",
+    "collision": "BGK",
+    "nx": 48,
+    "ny": 34,
+    "xi": 3.0,
+    "u_max": 0.04,
+    "Gx": 5e-05,
+    "steps": 6000,
+    "bc_inlet": "Zou-He pressure (open)",
+    "bc_walls": "half-way bounce-back",
+    "bc_outlet": "Zou-He pressure (open)",
+    "force_scheme": "guo",
+    "steady_criterion": "profile drift < 1e-6 over 1000 steps"
+  },
+  "ref": [
+    {
+      "unit": "relative error",
+      "value": 0.05,
+      "source": "Analytic two-layer Poiseuille solution with interface velocity/shear-stress continuity; H=32, h=16, G=5e-5, nu_lower=1/6, nu_upper=5/6; independently re-computed in m30788",
+      "locator": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille",
+      "quantity": "Poiseuille profile max_rel_error"
+    },
+    {
+      "unit": "relative drift",
+      "value": 1e-06,
+      "source": "Two-conservation closure: sum f = rho at each node, max relative error of sum f vs rho",
+      "locator": "benchmarks/LBM-TWO-CONSERVATION-ZOUHE-WITH-CHEMICAL-POT/case.json",
+      "quantity": "mass_conservation"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "Poiseuille profile max_rel_error"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-TWO-CONSERVATION-ZOUHE-CH/run.py --ny 34 --nx 48 --xi 3 --u_max 0.04 --out runs/two_conservation_zouhe_ch.json",
+  "compute_estimate": "~5 min CPU (34x48 grid, 6000 steps)"
+}
