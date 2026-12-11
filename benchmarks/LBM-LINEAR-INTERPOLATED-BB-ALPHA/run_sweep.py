@@ -32,8 +32,8 @@ CARRIERS = {
 CLOSURES = {
     'halfway': dict(closure='halfway', correction=False),
     'bfl': dict(closure='bfl', correction=False),
-    'bfl_par': dict(closure='bfl', correction=False),
-    'cli': dict(closure='cli', correction=False),
+    'bfl_par': dict(closure='bfl', correction=True),
+    'cli': dict(closure='cli', correction=True),
 }
 
 DELTA_LIST = [0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875]
@@ -71,20 +71,27 @@ for N in N_LIST:
                 f = torch.where(ch.fluid.unsqueeze(0), f, torch.zeros_like(f))
                 src = torch.where(ch.fluid.unsqueeze(0), 3.0 * WI * CX * g, torch.zeros_like(WI * CX))
                 
-                def boundary(f_new, f_pre, f_old):
+                fprev = None
+                def boundary(f_new, f_pre, f_old, fprev=None):
                     kw = dict(alpha=af, wall_velocity=wall_velocity, wall_density=1.0,
-                              post_collision_correction=False)
+                              post_collision_correction=spec['correction'])
+                    if spec['correction']:
+                        kw['f_old'] = f_old
+                        if fprev is not None:
+                            kw['fprev'] = fprev
                     return interpolated_bounce_back_2d(f_new, f_pre, ch.sdf, ch.solid, **kw)
                 
-                f = boundary(stream(f), f, f)  # init
+                f = boundary(stream(f), f, f, None)  # init
                 
                 for step in range(STEPS):
-                    rho, mx, my = moments(f)
-                    f_post = collide(f, rho, mx / rho, my / rho, carrier, NU, lam_m)
-                    f_post = torch.where(ch.fluid.unsqueeze(0), f_post, f)
+                    f_old = f
+                    rho, mx, my = moments(f_old)
+                    f_post = collide(f_old, rho, mx / rho, my / rho, carrier, NU, lam_m)
+                    f_post = torch.where(ch.fluid.unsqueeze(0), f_post, f_old)
                     f_post = torch.where(ch.fluid.unsqueeze(0), f_post + src, f_post)
                     f_new = stream(f_post)
-                    f = boundary(f_new, f_post, f)
+                    f = boundary(f_new, f_post, f_old, fprev)
+                    fprev = f_old
                     if not torch.isfinite(f).all():
                         break
                 

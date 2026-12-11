@@ -185,6 +185,7 @@ def interpolated_bounce_back(
     alpha: float | Callable[[torch.Tensor], torch.Tensor] | None = None,
     post_collision_correction: bool = False,
     f_old: torch.Tensor | None = None,
+    fprev: torch.Tensor | None = None,
     wall_velocity: torch.Tensor | tuple[float, ...] | None = None,
     wall_density: float | torch.Tensor = 1.0,
     weights: torch.Tensor | None = None,
@@ -225,9 +226,26 @@ def interpolated_bounce_back(
             Requires ``f_old``.
         f_old: pre-collision populations at the same time level as ``f_pre``
             (``f_pre = collision(f_old) + source``); only used when
-            ``post_collision_correction`` is set.  Difference ``f_pre - f_old``
-            is the collision+source change, so a body-force source must be
-            included in ``f_pre`` for its antisymmetric part to enter the term.
+            ``post_collision_correction`` is set.  When ``fprev`` is not
+            given, the correction reads ``f_old`` at the fluid node (the
+            historical convention).
+        fprev: pre-collision populations of the *previous* time step (the
+            populations the previous collision read).  When given together
+            with ``post_collision_correction``, the correction term follows
+            the OSS pylbm ``LinearBounceBack`` convention exactly:
+
+                ``g^-_q = f_pre(q, x_f) - fprev(q, x_f - c_q)``
+                ``g^-_qbar = f_pre(qbar, x_f) - fprev(qbar, x_s)``
+
+            i.e. the post-collision value at the fluid node minus the
+            population the previous collision read at the *streaming source*
+            node (one cell further into the fluid for the outgoing direction,
+            the solid node for the incoming one).  This is the convention
+            under which the parametrized family is exact for the force-driven
+            Poiseuille flow (``Lambda+ Lambda- = delta^2/2``, wall momentum
+            ``Lambda- F``); see ``pylbm/boundary.py`` ``LinearBounceBack.
+            generate`` (``g_out = f_out - fprev[iload[1]]``,
+            ``g_in = f_in - fprev[istore]``).
         wall_velocity: wall velocity for the cut links, in the equilibrium
             (stored-momentum) convention, broadcastable to ``(*spatial, dim)``
             and evaluated at the *fluid* end of each link.  ``None`` keeps the
@@ -263,6 +281,10 @@ def interpolated_bounce_back(
         if f_old.shape != f_pre.shape:
             raise ValueError(
                 f"f_old/f_pre shape mismatch: {tuple(f_old.shape)} vs {tuple(f_pre.shape)}"
+            )
+        if fprev is not None and fprev.shape != f_pre.shape:
+            raise ValueError(
+                f"fprev/f_pre shape mismatch: {tuple(fprev.shape)} vs {tuple(f_pre.shape)}"
             )
 
     dim = len(spatial)
@@ -351,10 +373,24 @@ def interpolated_bounce_back(
             e_minus = 3.0 * w_row[i] * rho_w * (wall_velocity * ci).sum(dim=-1)
             val = val - alpha_q * e_minus
         if post_collision_correction:
-            # antisymmetric part of the collision+source change at the fluid node
+            # antisymmetric part of the population change of the previous
+            # time step.  OSS pylbm convention (exact for the parametrized
+            # family): read the previous pre-collision populations at the
+            # streaming-source nodes -- one cell further into the fluid for
+            # the outgoing direction, the solid node for the incoming one.
+            # When fprev is not supplied, fall back to f_old at the fluid
+            # node (historical convention, not exact).
             assert f_old is not None  # guaranteed by validation above
-            g_i = f_i_pre - f_old[i]
-            g_d = f_d_pre - f_old[d]
+            if fprev is not None:
+                # fprev[i, x_f + c_k] with c_k = -c_i, i.e. the node one cell
+                # further into the fluid: roll(fprev[i], +shift) reads x_f - c_i.
+                g_i = f_i_pre - _roll(fprev[i], shift, dims)
+                # fprev[opp(i), x_s] with x_s = x_f + c_i (the solid node):
+                # roll(fprev[d], -shift) reads x_f + c_i.
+                g_d = f_d_pre - _roll(fprev[d], tuple(-v for v in shift), dims)
+            else:
+                g_i = f_i_pre - f_old[i]
+                g_d = f_d_pre - f_old[d]
             val = val + (1.0 - alpha_hat) * 0.5 * (g_i - g_d)
 
         target = _roll(link, shift, dims)  # solid cell x_s = x_f + c_i
