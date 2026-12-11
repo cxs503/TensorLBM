@@ -135,14 +135,16 @@ def run_case(*, delta: float = 0.375, nu: float = 0.3, closure: str = "cli",
     f = torch.where(ch.fluid.unsqueeze(0), f, torch.zeros_like(f))
     src = torch.where(ch.fluid.unsqueeze(0), 3.0 * WI * CX * g, torch.zeros_like(WI * CX))
 
-    def boundary(f_new, f_pre, f_old):
+    def boundary(f_new, f_pre, f_old, fprev=None):
         kw = dict(alpha=af, wall_velocity=wall_velocity, wall_density=1.0)
-        if False:  # FIX: post_collision_correction causes exponential growth
+        if correction:
             kw.update(post_collision_correction=True, f_old=f_old)
+            if fprev is not None:
+                kw["fprev"] = fprev
         return interpolated_bounce_back_2d(f_new, f_pre, ch.sdf, ch.solid, **kw)
 
     if init == "reflect":
-        f = boundary(stream(f), f, f)
+        f = boundary(stream(f), f, f, None)
     elif init != "zero":
         raise ValueError(init)
 
@@ -156,13 +158,17 @@ def run_case(*, delta: float = 0.375, nu: float = 0.3, closure: str = "cli",
     # relative to the populations (i.e., near equilibrium).  For the BFL closure with
     # TRT(d2) at small delta, the correction term amplifies numerical noise and causes
     # divergence.  We therefore skip the correction term entirely.
+    fprev_state = {"fprev": None}
     def one_step(f_cur):
+        fprev = fprev_state["fprev"]
         rho, mx, my = moments(f_cur)
         f_post = collide(f_cur, rho, mx / rho, my / rho, carrier, nu, lam_m)
         # Mask collision to fluid cells; solid cells keep their pre-collision values
         f_post = torch.where(ch.fluid.unsqueeze(0), f_post, f_cur)
         f_post = torch.where(ch.fluid.unsqueeze(0), f_post + src, f_post)
-        return boundary(stream(f_post), f_post, f_cur)
+        out = boundary(stream(f_post), f_post, f_cur, fprev)
+        fprev_state["fprev"] = f_cur
+        return out
 
     t0 = time.time()
     steps, converged = 0, False
