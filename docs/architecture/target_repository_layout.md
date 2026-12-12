@@ -465,6 +465,9 @@ The [MPI ghost exchange R3 evidence ledger](migrations/mpi-ghost-r3-evidence-pla
 The [selective MPI ghost exchange R2 ledger](migrations/mpi-ghost-r2-evidence-placement-2026-12-04.json)
 records the five original protocol and result files with the registered case.
 The published reports and the CLI entry points retain their paths.
+The [R2 case tools ledger](migrations/mpi-ghost-r2-case-tools-2026-12-12.json)
+records the case-owned commands and verifies offline report replay against
+archived inputs. Generated output stays in an ignored run directory.
 
 The [IN13 ice suspension rheology ledger](migrations/in13-w4-n02-ice-rheology-tools-2026-12-10.json)
 moves seven byte-identical campaign scripts under development and indexes the

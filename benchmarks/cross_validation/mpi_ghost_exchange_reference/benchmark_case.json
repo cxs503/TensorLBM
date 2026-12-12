@@ -11,6 +11,8 @@
     "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/__main__.py",
     "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/make_report.py",
     "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/run_xval.py",
+    "benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/r2/make_artifacts.py",
+    "benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/r2/run_xval.py",
     "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/make_artifacts.py",
     "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py"
   ],
@@ -68,6 +70,9 @@
     "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m29172-r3/test_run_r3.txt",
     "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m29172-r3/r3_n32_r2/figures.json",
     "docs/architecture/migrations/mpi-ghost-r3-evidence-placement-2026-12-02.json",
-    "docs/architecture/migrations/mpi-ghost-r2-evidence-placement-2026-12-04.json"
+    "docs/architecture/migrations/mpi-ghost-r2-evidence-placement-2026-12-04.json",
+    "docs/architecture/migrations/mpi-ghost-r2-case-tools-2026-12-12.json",
+    "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/tool_snapshots/run_xval.py.txt",
+    "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/tool_snapshots/make_artifacts.py.txt"
   ]
 }
