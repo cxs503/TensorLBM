@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "base_main": "31d303865f8cc32fccfff7401a476904d5ae1b9a",
+  "base_tree": "d4a63549834af494802fc1a58ea9465d6a7460d8",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "original": {
+        "path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py",
+        "git_blob": "218c50c75e43bcd9d9423a5c131a5606a4131522",
+        "sha256": "5b541646ab1b51877630c792b51f262838bc66763bba202ccaba15142c20757f",
+        "size_bytes": 14759
+      },
+      "canonical": {
+        "path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/r2/run_xval.py",
+        "git_blob": "9d8143f09a9bbb140e394c7a9ebeb45380c1e80c",
+        "sha256": "c646586d9d6a0e5902daaefd787e8c7adec3287027e685dfdd48bd441f4ceb1b",
+        "size_bytes": 15203
+      },
+      "compatibility_cli": {
+        "path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py",
+        "git_blob": "6ea21dae83f0f1db6bf4fff954a9bd5634224c39",
+        "sha256": "9eb19164c07ba342cca8128c75fe8a9f1b856aba0eabbf833d4b9e45598dd63d",
+        "size_bytes": 441
+      }
+    },
+    {
+      "original": {
+        "path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/make_artifacts.py",
+        "git_blob": "6b341f2f81ab43197f633e898ea66706192e1da8",
+        "sha256": "acb10bfc6005cdf3814dcd78cb778e9281bbc96123791015be71691de22374d0",
+        "size_bytes": 25502
+      },
+      "canonical": {
+        "path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/r2/make_artifacts.py",
+        "git_blob": "be00a96b67b3113ec0fed0929014fa9af5e8ffcc",
+        "sha256": "790d3030de801154108c765c9726ed886a0a990106ecd2ce3bf2059cf13ecf95",
+        "size_bytes": 26430
+      },
+      "compatibility_cli": {
+        "path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/make_artifacts.py",
+        "git_blob": "799ab5e4251f1b91452b0981257b56f8507efcee",
+        "sha256": "6427058202346a7d6301c9a67403c2837114f2a86e1486dd46e2308c25ecc7d6",
+        "size_bytes": 409
+      }
+    }
+  ],
+  "retained_published_paths": [
+    {
+      "path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/REPORT.md",
+      "git_blob": "52d966478d093d49484ae84811559f2801a5bf70",
+      "sha256": "fefe2be30da4ce8a541bc9918fb534765d9234f403ab53b10e6653414fa7990d",
+      "size_bytes": 11496
+    },
+    {
+      "path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/DIFF_OSS_VS_TENSORLBM_R2.md",
+      "git_blob": "ba90a24a2de76ab03c998f5035f045751471df0b",
+      "sha256": "3bd201aa8bc2c3cfcb84fc550d99ad4ca4bc9d5ef891d4a94662a598fd097035",
+      "size_bytes": 6083
+    }
+  ],
+  "tracked_input_dependencies": [
+    {
+      "path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/predeclared.json",
+      "git_blob": "3e51f72004ed3754974f53acb760d6304124e566",
+      "sha256": "3a27204b0bbb3693ea88e35266ad6eeaac46bbde15fa220c82c2b8590e9b4148",
+      "size_bytes": 8102
+    },
+    {
+      "path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/local_runs/local_arms.json",
+      "git_blob": "0c445c0baec1065f13d999fee56d62e3303e916e",
+      "sha256": "5769a289d5f24da19d18c65b07b266928bd41ed0f05156baa880f0abc27ad6d0",
+      "size_bytes": 9753
+    },
+    {
+      "path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/local_runs/local_ladder.json",
+      "git_blob": "12bb84a427fe43089f45738dfd9420f502d8e8c6",
+      "sha256": "1a9951fabf68487bbbd9811ed600f0e33e3a066d2c3bef64336b35ff38fa01c6",
+      "size_bytes": 5683
+    },
+    {
+      "path": "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/table.csv",
+      "git_blob": "20254eeed3f921b51e01a5ab25d841df8af136dd",
+      "sha256": "66866ad8b336fe637f60f7cf274e159bc0c4cd20270054f4cdacb8c02798d004",
+      "size_bytes": 645
+    }
+  ],
+  "compatibility": {
+    "runner": "The legacy command still defaults to its artifacts directory and forwards --out, --only, and --keep-fields. The canonical command defaults to runs/mpi-ghost-exchange-r2/cluster.",
+    "reporter": "Both commands accept the existing --stage values. New reports and figures are isolated under ignored runs/mpi-ghost-exchange-r2 by default. --out selects another output directory. Platform report JSON is report.json under that directory.",
+    "report_input_search": "Read local arm and ladder results from --out, the legacy artifacts directory, or archived case evidence in that order. The cluster input defaults to an existing cluster directory within --out, then the legacy artifacts_cluster directory. --cluster-dir overrides both.",
+    "historical_evidence": "The original reports and registered R2 outputs retain their existing Git paths and bytes."
+  },
+  "local_verification": {
+    "commands": [
+      "python benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/r2/run_xval.py --help",
+      "python xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py --help",
+      "python benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/r2/make_artifacts.py --stage report",
+      "python xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/make_artifacts.py --stage report --out runs/mpi-ghost-exchange-r2-legacy"
+    ],
+    "output_comparison": "Each generated file agreed byte-for-byte with the isolated base-main report stage run over the tracked archived inputs. They are regenerated output fingerprints, independent of historical deliveries.",
+    "generated_files": [
+      {
+        "filename": "REPORT.md",
+        "sha256": "8ed0a6664b4c497ac28f952db4a4a27beeb633cb028f6245155a64b858886048",
+        "size_bytes": 9679
+      },
+      {
+        "filename": "fig1_decay_vs_anchor.png",
+        "sha256": "455c743b6f4bf4e30d6746ee199e2e9cab22bb80f4e9291689174dac3e57558a",
+        "size_bytes": 86431
+      },
+      {
+        "filename": "fig2_error_ladders.png",
+        "sha256": "6fa280e37e644db802ed4739becb24443bbde3cd6e84a97da36e46eeaa3e8e36",
+        "size_bytes": 95311
+      },
+      {
+        "filename": "fig4_exchange_cost.png",
+        "sha256": "351b9ca869a3d4f0cf24b0ffe717dddc623b8042e78cebaabd0cd9bf6910d6a2",
+        "size_bytes": 61785
+      },
+      {
+        "filename": "figures.json",
+        "sha256": "786cd78886152f32a73678f809984dceb29afc8cc48c7eb0cf1e5028d3f304c6",
+        "size_bytes": 325660
+      },
+      {
+        "filename": "report.json",
+        "sha256": "d39e5b85c043f686aa8af90f90095ec4f7d991654d6a01bbc92166d20742e73d",
+        "size_bytes": 336134
+      },
+      {
+        "filename": "report_payload.json",
+        "sha256": "36ac2db1d3677687995585e4f24bc46675dd10b2e3290a1248e13cd832d2a708",
+        "size_bytes": 10563
+      }
+    ],
+    "scope": "No ladder, ablation, native MPI or physics acceptance run was performed. The raw cluster matrix and optional saved fields were absent from the checked-out evidence.",
+    "offline_baseline_revision": "10ba7900fe9df3e7b7dd79a1583a0de99e186d46"
+  },
+  "remaining_root_dependencies": [
+    "xval retains published report URLs, CLI compatibility commands and the original R1 CSV in this cohort. Other active campaigns and publications also retain paths under that root."
+  ]
+}
