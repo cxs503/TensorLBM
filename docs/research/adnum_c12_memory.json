@@ -1,0 +1,50 @@
+[
+  {
+    "cells": 4096,
+    "mode": "analytic",
+    "baseline_kib": 260512,
+    "peak_kib": 273016,
+    "delta_kib": 12504,
+    "output_bytes": 2654208
+  },
+  {
+    "cells": 4096,
+    "mode": "finite_difference",
+    "baseline_kib": 260644,
+    "peak_kib": 293080,
+    "delta_kib": 32436,
+    "output_bytes": 2654208
+  },
+  {
+    "cells": 4096,
+    "mode": "ad",
+    "baseline_kib": 320404,
+    "peak_kib": 345564,
+    "delta_kib": 25160,
+    "output_bytes": 2654208
+  },
+  {
+    "cells": 32768,
+    "mode": "analytic",
+    "baseline_kib": 262556,
+    "peak_kib": 358564,
+    "delta_kib": 96008,
+    "output_bytes": 21233664
+  },
+  {
+    "cells": 32768,
+    "mode": "finite_difference",
+    "baseline_kib": 262672,
+    "peak_kib": 523672,
+    "delta_kib": 261000,
+    "output_bytes": 21233664
+  },
+  {
+    "cells": 32768,
+    "mode": "ad",
+    "baseline_kib": 322204,
+    "peak_kib": 532524,
+    "delta_kib": 210320,
+    "output_bytes": 21233664
+  }
+]

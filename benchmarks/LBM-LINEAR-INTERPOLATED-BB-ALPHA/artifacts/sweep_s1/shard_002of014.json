@@ -1,0 +1,57 @@
+{
+ "rows": [
+  {
+   "N": 8,
+   "delta": 0.125,
+   "carrier": "trt_d2",
+   "closure": "bfl_par",
+   "alpha_closure": "bfl",
+   "post_collision_correction": true,
+   "H": 7.25,
+   "g": 1e-05,
+   "nu": 0.1,
+   "u_max_target": 0.0006570312500000001,
+   "steps": 40000,
+   "converged": false,
+   "fixed_point_drift": NaN,
+   "l2_rel": NaN,
+   "max_rel": NaN,
+   "rho_fluid_mean": NaN,
+   "finite": false,
+   "passes_pylbm_atol_1e-12": false,
+   "passes_owner_15pct": false,
+   "wall_value": "laminus",
+   "u": [
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN
+   ],
+   "u_ref": [
+    4.453125e-05,
+    0.00034453125000000006,
+    0.0005445312500000001,
+    0.00064453125,
+    0.00064453125,
+    0.0005445312500000001,
+    0.00034453125,
+    4.453125e-05
+   ],
+   "y": [
+    0.125,
+    1.125,
+    2.125,
+    3.125,
+    4.125,
+    5.125,
+    6.125,
+    7.125
+   ],
+   "wall_time_s": 247.00375270843506
+  }
+ ]
+}

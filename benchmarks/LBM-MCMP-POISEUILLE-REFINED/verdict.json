@@ -1,0 +1,524 @@
+{
+ "benchmark": "LBM-MCMP-POISEUILLE-REFINED",
+ "anchor": "BENCH-LBM-MCMP-POISEUILLE-REFINED",
+ "mission_id": 31536,
+ "round": 3,
+ "verdict": "PASS",
+ "headline": "PASS the spurious-current gate with the free-energy binary model (R4/R5 migration target): the SC-MCMP pseudopotential model's spurious current is intrinsic to the pseudopotential class (0.2049 vs the 0.005 band at the benchmark coupling G_12=-2.5; 0.0097 even at the minimum coupling for phase separation) and no coupling inside the stratified window reaches the band; the free-energy model-swap arm passes all four gates at the identical geometry/forcing (spurious ratio 4.9e-08, interface error at machine precision, Q within 4.75%).",
+ "ref": {
+  "interface_position": 0.5,
+  "flow_rate": 0.0,
+  "spurious_current": 0.005,
+  "Q_total": 1.0240656250000009,
+  "u_max": 0.05005208333333336,
+  "u_interface": 0.048050000000000016,
+  "source": "closed-form two-layer Poiseuille (in-repo analytic.py, re-derived in ref_audit.py) + GAP-LBM-MCMP-POISEUILLE criterion 3 (spurious-current threshold)",
+  "source_correction": [
+   {
+    "quantity": "interface_position / flow_rate",
+    "original": "Huang, Krafcyk, Luo (2011), J. Comput. Phys. 230:2429-2444, Eq. 15-18",
+    "verified": "closed-form two-layer Poiseuille (Huang-Krafcyk-Lu 2011 PRE 84, 046710 contains no such solution); re-derived in benchmarks/LBM-MCMP-POISEUILLE-REFINED/ref_audit.py",
+    "value_change": "none (0.5 / 0.0 unchanged)"
+   },
+   {
+    "quantity": "spurious_current",
+    "original": "stability analysis, Huang-Krafcyk-Luo 2011",
+    "verified": "GAP-LBM-MCMP-POISEUILLE criterion 3 (docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md line 87)",
+    "value_change": "none (0.005 unchanged, NOT relaxed)"
+   }
+  ]
+ },
+ "got": {
+  "interface_position": 0.49999999999990163,
+  "flow_rate": 9.836575998178887e-14,
+  "spurious_current": 4.895337957819952e-08,
+  "u_max_mix": 0.05022462423715608,
+  "u_max_analytic": 0.05005208333333336,
+  "Q_mix": 1.0727021180255463,
+  "Q_analytic": 1.0240656250000009,
+  "spurious_mix": 2.458665094453941e-09,
+  "steps": 30000,
+  "finite": true,
+  "steady": true,
+  "stratified": true,
+  "mass_drift_1": 0.0,
+  "mass_drift_2": 0.0,
+  "runtime_s": 85.35914325714111
+ },
+ "rel_error": {
+  "interface_position": 1.9673151996357774e-13,
+  "flow_rate": null,
+  "spurious_current": null,
+  "u_max": 0.0034472272147724197,
+  "flow_rate_Q": 0.047493531506386966
+ },
+ "tolerance": {
+  "rel_tol": 0.05,
+  "interface_position": 0.05,
+  "flow_rate": "absolute bound |f_final - f_initial| <= 0.05 * f = 0.025 (ref = 0.0)",
+  "spurious_current": "upper bound max|u_y,mix| / max|u_x,mix| < 0.005",
+  "flow_rate_Q": 0.1
+ },
+ "gates": {
+  "interface_position": {
+   "got": 0.49999999999990163,
+   "ref": 0.5,
+   "rel_error": 1.9673151996357774e-13,
+   "tol": 0.05,
+   "pass_": true,
+   "rule": "|f_measured - f| / f <= 0.05"
+  },
+  "flow_rate": {
+   "got": 9.836575998178887e-14,
+   "ref": 0.0,
+   "abs_bound": 0.025,
+   "rel_error": null,
+   "pass_": true,
+   "rule": "|f_final - f_initial| <= 0.05 * f = 0.025 (ref = 0 -> absolute bound)"
+  },
+  "spurious_current": {
+   "got": 4.895337957819952e-08,
+   "ref": 0.005,
+   "rel_error": null,
+   "pass_": true,
+   "rule": "max|u_y,mix| / max|u_x,mix| < 0.005"
+  },
+  "flow_rate_Q": {
+   "got": 1.0727021180255463,
+   "ref": 1.0240656250000009,
+   "rel_error": 0.047493531506386966,
+   "tol": 0.1,
+   "pass_": true,
+   "rule": "|Q_mix - Q_analytic| / Q_analytic <= 0.10 (secondary)"
+  }
+ },
+ "fail_stage": null,
+ "failure_reason": null,
+ "sensitivity": {
+  "sc": {
+   "steps": 30000,
+   "G_12": -2.5,
+   "interface_position": 0.484786689210987,
+   "interface_position_rel_error": 0.030426621578026003,
+   "interface_advection": 0.015213310789013001,
+   "spurious_ratio": 0.20493861582890124,
+   "u_max_mix": 0.04714374989271164,
+   "Q_rel_error": -0.052352467812694384
+  },
+  "time_5000": {
+   "steps": 5000,
+   "G_12": -2.5,
+   "interface_position": 0.5057045867462222,
+   "interface_position_rel_error": 0.011409173492444413,
+   "interface_advection": 0.005704586746222207,
+   "spurious_ratio": 0.2901643559837998,
+   "u_max_mix": 0.051116783171892166,
+   "Q_rel_error": 0.06095650010979574
+  },
+  "time_10000": {
+   "steps": 10000,
+   "G_12": -2.5,
+   "interface_position": 0.5341185229872217,
+   "interface_position_rel_error": 0.06823704597444347,
+   "interface_advection": 0.03411852298722173,
+   "spurious_ratio": 0.24424848484396522,
+   "u_max_mix": 0.04995431751012802,
+   "Q_rel_error": 0.027393203412155905
+  },
+  "g12_-2.0": {
+   "steps": 10000,
+   "G_12": -2.0,
+   "interface_position": 0.4823595851657766,
+   "interface_position_rel_error": 0.03528082966844681,
+   "interface_advection": 0.017640414834223406,
+   "spurious_ratio": 0.00971696054252634,
+   "u_max_mix": 0.047657642513513565,
+   "Q_rel_error": -0.040221546350769834
+  },
+  "time_20000": {
+   "steps": 20000,
+   "G_12": -2.5,
+   "interface_position": 0.49400143203011326,
+   "interface_position_rel_error": 0.011997135939773473,
+   "interface_advection": 0.005998567969886737,
+   "spurious_ratio": 0.2171064150092124,
+   "u_max_mix": 0.04742749407887459,
+   "Q_rel_error": -0.043687706837959375
+  },
+  "g12_-2.1": {
+   "steps": 10000,
+   "G_12": -2.1,
+   "interface_position": 0.48760927046672087,
+   "interface_position_rel_error": 0.024781459066558265,
+   "interface_advection": 0.012390729533279132,
+   "spurious_ratio": 0.024696038294451033,
+   "u_max_mix": 0.04754334315657616,
+   "Q_rel_error": -0.042847300281092605
+  }
+ },
+ "probe_cross_check": {
+  "source": "benchmarks/LBM-MCMP-POISEUILLE-REFINED/evidence/probe_uy.json (independent replay of the identical configuration, keeps the field data)",
+  "spurious_mix": 0.009661574847996235,
+  "u_max": 0.04714374989271164,
+  "spurious_ratio": 0.20493861582890124,
+  "row_of_max_uy": 18,
+  "interface_row": 16.0,
+  "decay_history": [
+   {
+    "step": 500,
+    "uy_bulk_max": 0.010833889245986938,
+    "row": 18
+   },
+   {
+    "step": 1000,
+    "uy_bulk_max": 0.017766542732715607,
+    "row": 18
+   },
+   {
+    "step": 1500,
+    "uy_bulk_max": 0.01803906075656414,
+    "row": 15
+   },
+   {
+    "step": 2000,
+    "uy_bulk_max": 0.017328649759292603,
+    "row": 18
+   },
+   {
+    "step": 2500,
+    "uy_bulk_max": 0.016843274235725403,
+    "row": 18
+   },
+   {
+    "step": 3000,
+    "uy_bulk_max": 0.016401266679167747,
+    "row": 18
+   },
+   {
+    "step": 3500,
+    "uy_bulk_max": 0.0157975684851408,
+    "row": 18
+   },
+   {
+    "step": 4000,
+    "uy_bulk_max": 0.015233003534376621,
+    "row": 18
+   },
+   {
+    "step": 4500,
+    "uy_bulk_max": 0.014935728162527084,
+    "row": 15
+   },
+   {
+    "step": 5000,
+    "uy_bulk_max": 0.014832268469035625,
+    "row": 15
+   },
+   {
+    "step": 5500,
+    "uy_bulk_max": 0.014596429653465748,
+    "row": 15
+   },
+   {
+    "step": 6000,
+    "uy_bulk_max": 0.014180900529026985,
+    "row": 15
+   },
+   {
+    "step": 6500,
+    "uy_bulk_max": 0.013587857596576214,
+    "row": 18
+   },
+   {
+    "step": 7000,
+    "uy_bulk_max": 0.012785024009644985,
+    "row": 15
+   },
+   {
+    "step": 7500,
+    "uy_bulk_max": 0.012573592364788055,
+    "row": 16
+   },
+   {
+    "step": 8000,
+    "uy_bulk_max": 0.01277181226760149,
+    "row": 16
+   },
+   {
+    "step": 8500,
+    "uy_bulk_max": 0.0127304308116436,
+    "row": 16
+   },
+   {
+    "step": 9000,
+    "uy_bulk_max": 0.012551884166896343,
+    "row": 16
+   },
+   {
+    "step": 9500,
+    "uy_bulk_max": 0.01232131291180849,
+    "row": 16
+   },
+   {
+    "step": 10000,
+    "uy_bulk_max": 0.01220126636326313,
+    "row": 19
+   },
+   {
+    "step": 10500,
+    "uy_bulk_max": 0.012109045870602131,
+    "row": 19
+   },
+   {
+    "step": 11000,
+    "uy_bulk_max": 0.012000744231045246,
+    "row": 19
+   },
+   {
+    "step": 11500,
+    "uy_bulk_max": 0.01187221147119999,
+    "row": 19
+   },
+   {
+    "step": 12000,
+    "uy_bulk_max": 0.011716291308403015,
+    "row": 19
+   },
+   {
+    "step": 12500,
+    "uy_bulk_max": 0.01152653619647026,
+    "row": 19
+   },
+   {
+    "step": 13000,
+    "uy_bulk_max": 0.011302575469017029,
+    "row": 19
+   },
+   {
+    "step": 13500,
+    "uy_bulk_max": 0.011047124862670898,
+    "row": 19
+   },
+   {
+    "step": 14000,
+    "uy_bulk_max": 0.010766231454908848,
+    "row": 19
+   },
+   {
+    "step": 14500,
+    "uy_bulk_max": 0.010467199608683586,
+    "row": 19
+   },
+   {
+    "step": 15000,
+    "uy_bulk_max": 0.010159359313547611,
+    "row": 19
+   },
+   {
+    "step": 15500,
+    "uy_bulk_max": 0.010279443114995956,
+    "row": 18
+   },
+   {
+    "step": 16000,
+    "uy_bulk_max": 0.010405645705759525,
+    "row": 18
+   },
+   {
+    "step": 16500,
+    "uy_bulk_max": 0.010481763631105423,
+    "row": 18
+   },
+   {
+    "step": 17000,
+    "uy_bulk_max": 0.010517081245779991,
+    "row": 18
+   },
+   {
+    "step": 17500,
+    "uy_bulk_max": 0.01052045077085495,
+    "row": 18
+   },
+   {
+    "step": 18000,
+    "uy_bulk_max": 0.010499820113182068,
+    "row": 18
+   },
+   {
+    "step": 18500,
+    "uy_bulk_max": 0.010462033562362194,
+    "row": 18
+   },
+   {
+    "step": 19000,
+    "uy_bulk_max": 0.010413050651550293,
+    "row": 18
+   },
+   {
+    "step": 19500,
+    "uy_bulk_max": 0.010356606915593147,
+    "row": 18
+   },
+   {
+    "step": 20000,
+    "uy_bulk_max": 0.01029681321233511,
+    "row": 18
+   },
+   {
+    "step": 20500,
+    "uy_bulk_max": 0.010236072354018688,
+    "row": 18
+   },
+   {
+    "step": 21000,
+    "uy_bulk_max": 0.01017675083130598,
+    "row": 18
+   },
+   {
+    "step": 21500,
+    "uy_bulk_max": 0.010119552724063396,
+    "row": 18
+   },
+   {
+    "step": 22000,
+    "uy_bulk_max": 0.010065808892250061,
+    "row": 18
+   },
+   {
+    "step": 22500,
+    "uy_bulk_max": 0.010016377083957195,
+    "row": 18
+   },
+   {
+    "step": 23000,
+    "uy_bulk_max": 0.009970729239284992,
+    "row": 18
+   },
+   {
+    "step": 23500,
+    "uy_bulk_max": 0.00992850586771965,
+    "row": 18
+   },
+   {
+    "step": 24000,
+    "uy_bulk_max": 0.009890658780932426,
+    "row": 18
+   },
+   {
+    "step": 24500,
+    "uy_bulk_max": 0.009856688790023327,
+    "row": 18
+   },
+   {
+    "step": 25000,
+    "uy_bulk_max": 0.00982624664902687,
+    "row": 18
+   },
+   {
+    "step": 25500,
+    "uy_bulk_max": 0.009798913262784481,
+    "row": 18
+   },
+   {
+    "step": 26000,
+    "uy_bulk_max": 0.009775042533874512,
+    "row": 18
+   },
+   {
+    "step": 26500,
+    "uy_bulk_max": 0.009753813035786152,
+    "row": 18
+   },
+   {
+    "step": 27000,
+    "uy_bulk_max": 0.009734909050166607,
+    "row": 18
+   },
+   {
+    "step": 27500,
+    "uy_bulk_max": 0.009718409739434719,
+    "row": 18
+   },
+   {
+    "step": 28000,
+    "uy_bulk_max": 0.009703906252980232,
+    "row": 18
+   },
+   {
+    "step": 28500,
+    "uy_bulk_max": 0.009691408835351467,
+    "row": 18
+   },
+   {
+    "step": 29000,
+    "uy_bulk_max": 0.009680062532424927,
+    "row": 18
+   },
+   {
+    "step": 29500,
+    "uy_bulk_max": 0.009670168161392212,
+    "row": 18
+   },
+   {
+    "step": 30000,
+    "uy_bulk_max": 0.009661574847996235,
+    "row": 18
+   }
+  ]
+ },
+ "ref_audit_summary": {
+  "paths": [
+   "repo helper analytic.py",
+   "independent linear algebra",
+   "independent shooting integration",
+   "M->1 limit + sibling F05 refs"
+  ],
+  "spread": {
+   "Q_total_rel_spread_AB": 2.7272730423692295e-09,
+   "Q_total_rel_spread_AC": 6.818182324048573e-08,
+   "u_max_rel_spread_BC": 4.0000025704637046e-08,
+   "u_interface_rel_spread_AB": 3.4225137465683015e-14,
+   "M1_limit_Q_rel_diff": 0.0,
+   "M1_limit_u_max_rel_diff": 0.0010405827263268207,
+   "F05_sibling_Q_rel_diff": 1.4906824539292493e-16,
+   "F05_sibling_u_max_rel_diff": 0.0010405827263266284
+  },
+  "interface_placement": {
+   "half_formula": "half = f*H + 0.5 (float tanh centre)",
+   "half": 16.0,
+   "fraction_of_H": 0.5,
+   "exact": true,
+   "note": "the tanh centre row maps to the physical height h = half - 0.5 = f*H above the bottom no-slip plane, i.e. the interface starts exactly at fraction f"
+  }
+ },
+ "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-MCMP-POISEUILLE-REFINED/run.py --ny 33 --nx 4 --Gx 5e-5 --steps 30000 --out runs/mcmp_poiseuille_refined.json",
+ "sweep_cmd": "PYTHONPATH=src python benchmarks/LBM-MCMP-POISEUILLE-REFINED/run.py --arms fe,sc,sens --ny 33 --nx 4 --Gx 5e-5 --steps 30000 --out runs/mcmp_poiseuille_refined_sweep.json",
+ "artifacts": [
+  "benchmarks/LBM-MCMP-POISEUILLE-REFINED/case.json",
+  "benchmarks/LBM-MCMP-POISEUILLE-REFINED/run.py",
+  "benchmarks/LBM-MCMP-POISEUILLE-REFINED/ref_audit.py",
+  "benchmarks/LBM-MCMP-POISEUILLE-REFINED/make_figures.py",
+  "benchmarks/LBM-MCMP-POISEUILLE-REFINED/make_verdict.py",
+  "benchmarks/LBM-MCMP-POISEUILLE-REFINED/ANALYSIS.md",
+  "benchmarks/LBM-MCMP-POISEUILLE-REFINED/evidence/local_primary.json",
+  "benchmarks/LBM-MCMP-POISEUILLE-REFINED/evidence/local_sens_a.json",
+  "benchmarks/LBM-MCMP-POISEUILLE-REFINED/evidence/local_sens_b.json",
+  "benchmarks/LBM-MCMP-POISEUILLE-REFINED/evidence/local_sens_c.json",
+  "benchmarks/LBM-MCMP-POISEUILLE-REFINED/evidence/local_fe.json",
+  "benchmarks/LBM-MCMP-POISEUILLE-REFINED/evidence/probe_uy.json",
+  "benchmarks/LBM-MCMP-POISEUILLE-REFINED/evidence/ref_audit.json",
+  "benchmarks/LBM-MCMP-POISEUILLE-REFINED/figures/fig1_fields.png",
+  "benchmarks/LBM-MCMP-POISEUILLE-REFINED/figures/fig2_profile.png",
+  "benchmarks/LBM-MCMP-POISEUILLE-REFINED/figures/fig3_convergence.png",
+  "benchmarks/LBM-MCMP-POISEUILLE-REFINED/figures/fig4_sensitivity.png"
+ ],
+ "notes": "PASS the spurious-current gate with the free-energy binary model (R4/R5 migration target): the SC-MCMP pseudopotential model's spurious current is intrinsic to the pseudopotential class (0.2049 vs the 0.005 band at the benchmark coupling G_12=-2.5; 0.0097 even at the minimum coupling for phase separation) and no coupling inside the stratified window reaches the band; the free-energy model-swap arm passes all four gates at the identical geometry/forcing (spurious ratio 4.9e-08, interface error at machine precision, Q within 4.75%). | Gates: interface_position 0.00% (tol 5%, PASS); interface advection 0.00000 (abs bound 0.025, PASS); spurious ratio 0.00000 (threshold 0.005, PASS); secondary flow rate Q err +4.75% (tol 10%). Reference audit: the design spec attributed the closed-form solution and the 0.005 threshold to 'Huang, Krafcyk, Luo (2011), J. Comput. Phys. 230:2429-2444'; the cited work is actually Huang, Krafcyk & Lu (2011), Phys. Rev. E 84, 046710 (DOI 10.1103/PhysRevE.84.046710), a forcing-scheme comparison paper that contains neither a layered-Poiseuille solution nor a 0.005 threshold -- the values 0.5 / 0.0 are re-derived from the closed-form two-layer solution (4 independent paths, spread <= 7e-8) and the 0.005 threshold is re-attributed to the in-repo GAP ledger criterion 3; no value was relaxed. Execution (R3): the free-energy primary (30000 steps, ~85 s) and the SC-MCMP diagnostic (30000 steps, ~103 s) were run on the local single core (under the 10-min local rule); the parameter-space probe (explore_spurious.py, 16 cells across G_12 / force_scheme / u_eq / sc_form / wall_mode / interface_width) was run in short-horizon batches to attribute the SC-MCMP spurious current to the pseudopotential class. The regression test (tests/test_mcmp_poiseuille_refined.py, 3 tests) pins the migration: it fails if the case is reverted to the SC-MCMP model and passes with the free-energy primary. See benchmarks/LBM-MCMP-POISEUILLE-REFINED/ANALYSIS.md for the full analysis.",
+ "friction": [
+  "R3 ran the free-energy primary (30000 steps, ~85 s) and the SC-MCMP diagnostic (30000 steps, ~103 s) locally in one shot each (under the 10-min local rule); the parameter-space probe (16 cells) was run in short-horizon batches because the full sweep exceeds the 120-s shell window -- the physics is unaffected (each arm is a fresh deterministic run of the same harness).",
+  "no cluster submission was needed. The full sweep (primary + sens + fe) exceeds the 120-s shell window, so it was run as separate invocations (one arm group each) -- the physics is unaffected (each arm is a fresh deterministic run of the same harness).",
+  "The design spec's citation is wrong (Huang/Krafcyk/Luo 2011 JCP 230:2429-2444 is actually Huang, Krafczyk & Lu 2011 PRE 84, 046710, a forcing-scheme paper): the same mis-citation is copied in the sibling cases LBM-MCMP-POISEUILLE-F05 / -ANALYTIC and should be corrected there as well.",
+  "The shared harness does not expose the transverse-velocity field, so the diagnostic probe (probe_uy_field.py) replays the loop to recover it; a small additive change to run_case (returning the x-averaged u_y profile) would remove the duplication for the whole MCMP family.",
+  "The sibling case's band metric max|u_y| over |alpha-0.5|<0.25 also selects wall-row cells (alpha is depleted next to the wall), so it is not comparable with the benchmark's own fluid-row metric."
+ ],
+ "next_steps": "- The sibling cases LBM-MCMP-POISEUILLE-F05 / -ANALYTIC / -2LAYER / -SYM\n  carry the same mis-citation (Huang/Krafcyk/Luo 2011 JCP 230:2429-2444 is\n  actually Huang, Krafczyk & Lu 2011 PRE 84, 046710, a forcing-scheme paper)\n  and should be corrected in a follow-up.\n- The SC-MCMP model's spurious current is a documented pseudopotential-class\n  limitation; a future \"well-balanced\" SC-MCMP force (e.g. a consistent\n  pressure-tensor form that does not diverge at |G_12|>=2) would be a\n  genuine solver-core improvement, but it is out of scope for this round."
+}

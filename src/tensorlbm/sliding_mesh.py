@@ -315,9 +315,15 @@ def run_sliding_mesh_rotor(
         cfg = SlidingMeshConfig(**valid_kw)
 
     device = resolve_device(cfg.device)
-    run_dir = prepare_run_dir(cfg.output_root, cfg.run_name or "sliding_mesh_rotor", cfg.overwrite)
-    configure_logging(run_dir)
-    save_config_json(asdict(cfg), run_dir / "config.json")
+    # The app supplies the parent and name of its existing job output path.
+    run_dir = prepare_run_dir(
+        cfg.output_root,
+        subdir="",
+        run_name=cfg.run_name or "sliding_mesh_rotor",
+        overwrite=cfg.overwrite,
+    )
+    configure_logging()
+    save_config_json(cfg, run_dir / "config.json")
 
     logger.info(
         "Sliding-mesh rotor: nx=%d ny=%d Re=%.1f n_steps=%d device=%s",
@@ -391,8 +397,8 @@ def run_sliding_mesh_rotor(
         solid_mask = wall_mask | blade_mask
 
         # Collision
-        rho, ux, uy = macroscopic(f)
-        f = collide_bgk(f, rho, ux, uy, tau)
+        rho, _, _ = macroscopic(f)
+        f = collide_bgk(f, tau)
 
         # Sliding-mesh BC at interface
         f = apply_sliding_mesh_bc_2d(f, interface_mask, theta, omega, rho, tau)

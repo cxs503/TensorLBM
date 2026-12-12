@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "source_pr": 3378,
+  "baseline_commit": "83b7035becb0d1ada3e028e544d6f535676576b8",
+  "baseline_tree": "91c29f97fa3a4461916ae8c99317b33901403767",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "benchmarks/LBM-MCMP-STRATIFIED-POISEUILLE/case.json",
+      "new_path": "benchmarks/LBM-MCMP-STRATIFIED-POISEUILLE/case.json",
+      "original_sha256": "9edf997f25031b775c31564bce6fc1119e57e1a97af0bfd5c71c8e5d4ff6f16f",
+      "candidate_sha256": "9edf997f25031b775c31564bce6fc1119e57e1a97af0bfd5c71c8e5d4ff6f16f"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-STRATIFIED-POISEUILLE/verdict.json",
+      "new_path": "benchmarks/LBM-MCMP-STRATIFIED-POISEUILLE/verdict.json",
+      "original_sha256": "8cd87ab6580bace070daa6775521c4100e704c71d5d5b6152972d2553723f70b",
+      "candidate_sha256": "8cd87ab6580bace070daa6775521c4100e704c71d5d5b6152972d2553723f70b"
+    },
+    {
+      "old_path": "docs/m31256_fe_migration.png",
+      "new_path": "docs/m31256_fe_migration.png",
+      "original_sha256": "ee99bd8b4ea9c53119a58124fa31626f0b65fdd5f0937569abcfbb3808dd2dca",
+      "candidate_sha256": "ee99bd8b4ea9c53119a58124fa31626f0b65fdd5f0937569abcfbb3808dd2dca"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-STRATIFIED-POISEUILLE/run.py",
+      "new_path": "benchmarks/LBM-MCMP-STRATIFIED-POISEUILLE/run.py",
+      "original_sha256": "7ff56ea319e6db6a720a3a695894475750e5f722348a022466fdd5dfeab61488",
+      "candidate_sha256": "d7f6e2722a006c183f9b8421f36b20301d74fdf693cee3625314cb9c3967510a",
+      "compatibility": "Legacy Shan-Chen calls omit --tau-f. Supplying --tau-f selects the existing free-energy kernel, which was previously unreachable from the published CLI."
+    }
+  ],
+  "checks": {
+    "solver_python_ast": "identical after formatting",
+    "free_energy_driver_and_reference_functions_ast": "identical",
+    "local_targeted_tests": 5,
+    "legacy_shan_chen_cli": "8-step driven and static outputs matched all non-timing fields",
+    "published_free_energy_cli_before_fix": "argparse rejected --tau-f"
+  },
+  "fresh_cpu_result": {
+    "path": "benchmarks/LBM-MCMP-STRATIFIED-POISEUILLE/evidence/cpu-free-energy-20000-2026-12-10.json",
+    "sha256": "0952a6e5c12c2744434f7e09e022846db5306185f99fde0962e96380995f9001",
+    "driven_steps": 20000,
+    "static_steps": 20000,
+    "torch": "2.15.0+cpu",
+    "gate_passes": [
+      "interface_position",
+      "u_interface",
+      "u_max",
+      "Q_total"
+    ],
+    "spurious_current": {
+      "got": 0.0010711162536617845,
+      "ref": 0.0,
+      "threshold": 0.0005687749338413927,
+      "pass_": false
+    },
+    "verdict": "FAIL"
+  },
+  "missing_historical_outputs": [
+    "runs/fe_driven.json",
+    "cluster cj9849 confirmation output"
+  ],
+  "scientific_acceptance": "failed_at_published_20000_step_configuration",
+  "retained_roots": {
+    "scripts": "314 tracked paths, including documented and CI entry points.",
+    "xval": "177 tracked paths, including benchmark runners with unresolved compatibility and original data dependencies.",
+    "models": "The published SUBOFF checkpoint stays at its documented path. Original-input inference remains unverified."
+  },
+  "audit_snapshot_refresh": {
+    "failed_ci_job": "https://github.com/cxs503/TensorLBM/actions/runs/48573885981/job/149249250534",
+    "snapshot_week": "2026-W50",
+    "change": "Only the bounded free_energy_multiphase test-path sample changed. The two published SQL snapshots are byte-identical. No grading or scoring fields changed.",
+    "original_sql_commit": "83b7035becb0d1ada3e028e544d6f535676576b8",
+    "paths": {
+      "docs/tensorlbm_maturity_m15617.sql": {
+        "previous_sha256": "a58478abc3e9ccf78c2b0f2662542e5b7404351938dea7d26a032115a9160043",
+        "candidate_sha256": "984633ab9151154967a7ac5dad5371c1945cfc29292fe95e7f541c417023dab1"
+      },
+      "docs/tensorlbm_maturity_m15912.sql": {
+        "previous_sha256": "a58478abc3e9ccf78c2b0f2662542e5b7404351938dea7d26a032115a9160043",
+        "candidate_sha256": "984633ab9151154967a7ac5dad5371c1945cfc29292fe95e7f541c417023dab1"
+      }
+    },
+    "snapshot_content_tests_passed": 4,
+    "upstream_citation_checks": "Not verified locally. OpenLB, waLBerla, Palabos and Lettuce checkouts were absent; the generator returned exit 3 after writing the SQL."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "83b7035becb0d1ada3e028e544d6f535676576b8",
+  "baseline_tree": "91c29f97fa3a4461916ae8c99317b33901403767",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_paths_before": 314,
+  "candidate_scripts_tracked_paths": 313,
+  "entries": [
+    {
+      "old_path": "scripts/post_m30182_report.py",
+      "new_path": "development/audit/m30182/post_m30182_report.py",
+      "original_git_blob": "7123063cb2221f416edac93791bce84676199515",
+      "original_sha256": "5d71d245e568a1c184f974ed9ed6543c89471a41b454ecfeced0d49fc26cb317",
+      "candidate_sha256": "5d71d245e568a1c184f974ed9ed6543c89471a41b454ecfeced0d49fc26cb317",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/83b7035becb0d1ada3e028e544d6f535676576b8/scripts/post_m30182_report.py"
+    }
+  ],
+  "original_artifact_sha256": {
+    "benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/case.json": "855182f13627971e74d2f12e10b5a0b253c9939628cb7e7236e1fa9a206d270c",
+    "benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/verdict.json": "7c99563cd2932e570a7afbc6538842de57527ab9337be0538a4a3d2e609dbd31",
+    "benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/audit.json": "273c7acdd524634de4a6696e3fc89b25118118378503d4c0d36c94719b6d6138",
+    "benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/run.py": "4d2727ec008ca0fa6d3228807dc066745e14a1cac0be46d5208b0b29d4508a1c",
+    "benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/make_figures.py": "81de3a76afc0adca11f38407e4a284fadfb145f6cf0c9a4471255f57ee92d0bf",
+    "benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/make_verdict.py": "72a2f3a10a5f4da4e1e8517aa836ce1d156f1bc26403f5e995e6f879a2333853"
+  },
+  "compatibility": {
+    "active_references_to_old_publisher": [],
+    "publisher_compile_without_execution": "passed",
+    "publisher_private_dependencies": "Original m30182 worktree, TensorPlatform publication credentials, and cj7467 results and figures. Publication was not executed.",
+    "case_runner": "PYTHONPATH=src python benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/run.py --H 8 --H2 16 --Gx 0.001 --tau 0.8 --steps 50000 --out runs/wall_shear_momentum_exchange",
+    "case_runner_help": "passed"
+  },
+  "offline_historical_reference_check": {
+    "formula": "tau_w = Gx * H / 2",
+    "relative_error_limit": 0.05,
+    "rungs": {
+      "8": {
+        "reference_shear": 0.004,
+        "recorded_shear": 0.003999996930360794,
+        "recomputed_abs_relative_error": 7.674098014831543e-07
+      },
+      "16": {
+        "reference_shear": 0.008,
+        "recorded_shear": 0.007999969646334648,
+        "recomputed_abs_relative_error": 3.7942081689834595e-06
+      }
+    },
+    "scope": "Recomputed from the two preserved summaries. No new simulation."
+  },
+  "missing_original_outputs": [
+    "cj7467 results.json",
+    "cj7467 profiles.png",
+    "cj7467 wall_shear.png"
+  ],
+  "scientific_acceptance": "not_evaluated",
+  "retained_roots": {
+    "scripts": "Live CI and public commands remain.",
+    "xval": "Published reports and live workflows remain; original evidence or compatibility is unresolved for several campaigns.",
+    "models": "The SUBOFF checkpoint remains at its published path while original-input inference is unverified."
+  }
+}

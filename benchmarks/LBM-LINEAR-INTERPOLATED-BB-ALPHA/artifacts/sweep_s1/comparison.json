@@ -1,0 +1,174 @@
+{
+ "ref": {
+  "l2_rel (BFL exactness)": {
+   "value": 1e-10,
+   "unit": "relative error",
+   "source": "OSS pylbm LinearBounceBack exactness claim: with Lambda+*Lambda-=delta^2/2 and post-collision correction K_hat=1-alpha_hat, the scheme is exact to machine precision",
+   "locator": "pylbm/tests/test_linear_bounce_back.py::poiseuille (assert atol=1e-12*exact.max()); in-repo: xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V5.md",
+   "semantics": "upper bound (threshold), not a target value"
+  },
+  "l2_rel (BGK carrier)": {
+   "value": 0.15,
+   "unit": "relative error",
+   "source": "owner acceptance line: l2_rel < 0.15 for BGK carrier (carrier is the limiting factor, not the closure)",
+   "locator": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/PREREG.md",
+   "semantics": "upper bound (threshold), not a target value"
+  }
+ },
+ "got": {
+  "Q1_l2_rel_max_over_delta(bfl_par,trt_d2)": null,
+  "Q2_l2_rel_max_over_delta(bfl_par,bgk)": 0.042545190395128,
+  "Q1_l2_rel_max_over_delta_finite_arms_only": 0.053064033046026034,
+  "Q2_l2_rel_max_over_delta_finite_arms_only": 0.042545190395128,
+  "Q1_nonfinite_arm_count": 1,
+  "Q2_nonfinite_arm_count": 0
+ },
+ "rel_error": {
+  "Q1_l2_rel_max_over_delta(bfl_par,trt_d2)": null,
+  "Q2_l2_rel_max_over_delta(bfl_par,bgk)": 0.7163653973658134,
+  "Q1_l2_rel_max_over_delta_finite_arms_only": 530640329.46026033
+ },
+ "tolerance": {
+  "rel_tol": 0.15,
+  "quantity": "l2_rel (max over delta sweep)"
+ },
+ "per_arm_max_over_delta": {
+  "bgk|halfway": {
+   "l2_rel_max_over_delta": null,
+   "l2_rel_max_over_delta_finite_arms": null,
+   "l2_rel_max_over_delta_by_N": {
+    "8": null
+   },
+   "nonfinite_arms": []
+  },
+  "bgk|bfl": {
+   "l2_rel_max_over_delta": null,
+   "l2_rel_max_over_delta_finite_arms": null,
+   "l2_rel_max_over_delta_by_N": {
+    "8": null
+   },
+   "nonfinite_arms": []
+  },
+  "bgk|bfl_par": {
+   "l2_rel_max_over_delta": 0.042545190395128,
+   "l2_rel_max_over_delta_finite_arms": 0.042545190395128,
+   "l2_rel_max_over_delta_by_N": {
+    "8": 0.042545190395128
+   },
+   "nonfinite_arms": []
+  },
+  "bgk|cli": {
+   "l2_rel_max_over_delta": null,
+   "l2_rel_max_over_delta_finite_arms": null,
+   "l2_rel_max_over_delta_by_N": {
+    "8": null
+   },
+   "nonfinite_arms": []
+  },
+  "trt_c|halfway": {
+   "l2_rel_max_over_delta": null,
+   "l2_rel_max_over_delta_finite_arms": null,
+   "l2_rel_max_over_delta_by_N": {
+    "8": null
+   },
+   "nonfinite_arms": []
+  },
+  "trt_c|bfl": {
+   "l2_rel_max_over_delta": null,
+   "l2_rel_max_over_delta_finite_arms": null,
+   "l2_rel_max_over_delta_by_N": {
+    "8": null
+   },
+   "nonfinite_arms": []
+  },
+  "trt_c|bfl_par": {
+   "l2_rel_max_over_delta": null,
+   "l2_rel_max_over_delta_finite_arms": null,
+   "l2_rel_max_over_delta_by_N": {
+    "8": null
+   },
+   "nonfinite_arms": []
+  },
+  "trt_c|cli": {
+   "l2_rel_max_over_delta": null,
+   "l2_rel_max_over_delta_finite_arms": null,
+   "l2_rel_max_over_delta_by_N": {
+    "8": null
+   },
+   "nonfinite_arms": []
+  },
+  "trt_d2|halfway": {
+   "l2_rel_max_over_delta": null,
+   "l2_rel_max_over_delta_finite_arms": null,
+   "l2_rel_max_over_delta_by_N": {
+    "8": null
+   },
+   "nonfinite_arms": []
+  },
+  "trt_d2|bfl": {
+   "l2_rel_max_over_delta": null,
+   "l2_rel_max_over_delta_finite_arms": null,
+   "l2_rel_max_over_delta_by_N": {
+    "8": null
+   },
+   "nonfinite_arms": []
+  },
+  "trt_d2|bfl_par": {
+   "l2_rel_max_over_delta": null,
+   "l2_rel_max_over_delta_finite_arms": 0.053064033046026034,
+   "l2_rel_max_over_delta_by_N": {
+    "8": "Infinity"
+   },
+   "nonfinite_arms": [
+    "N=8,delta=0.125"
+   ]
+  },
+  "trt_d2|cli": {
+   "l2_rel_max_over_delta": null,
+   "l2_rel_max_over_delta_finite_arms": null,
+   "l2_rel_max_over_delta_by_N": {
+    "8": null
+   },
+   "nonfinite_arms": []
+  }
+ },
+ "gate_results": {
+  "Q1_oss_exactness": {
+   "got": null,
+   "finite_arms_max": 0.053064033046026034,
+   "threshold": 1e-10,
+   "pass": false,
+   "nonfinite_arms": [
+    "N=8,delta=0.125"
+   ],
+   "note": "a diverged arm makes the sweep maximum infinite; the value is reported as null in strict JSON"
+  },
+  "Q2_owner_acceptance": {
+   "got": 0.042545190395128,
+   "finite_arms_max": 0.042545190395128,
+   "threshold": 0.15,
+   "pass": true,
+   "nonfinite_arms": []
+  }
+ },
+ "controls": {
+  "C1_delta_half_collapse": {
+   "max_rel_profile_diff": {},
+   "pass": false
+  }
+ },
+ "verdict": "FAIL",
+ "failures": [
+  {
+   "gate": "Q1",
+   "quantity": "l2_rel_max_over_delta(bfl_par,trt_d2)",
+   "got": null,
+   "finite_arms_max": 0.053064033046026034,
+   "threshold": 1e-10,
+   "nonfinite_arms": [
+    "N=8,delta=0.125"
+   ],
+   "failure_mode": "divergence (non-finite profile)"
+  }
+ ]
+}

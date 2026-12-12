@@ -1,0 +1,50 @@
+{
+  "scope": "Historical P127W2-N04 second-attempt NACA0012 airfoil and Ackeret sonic-boom comparison. Includes a runnable Euler driver and archived report figures.",
+  "criteria": {
+    "historical_failed": {
+      "a": "Lift slope error 7.06% versus 2*pi, threshold 5%",
+      "d": "Exact oblique-shock vs Ackeret discrepancy 20.1% at Mach 2 and 10 deg, threshold 10%",
+      "e": "Best reported isentropic spread 5.32%, threshold 1%"
+    },
+    "historical_withheld": [
+      "b: experimental drag comparison",
+      "c: experimental shock location"
+    ],
+    "historical_passed_with_caveats": {
+      "f": "Reported GCI(C_L)=0.48% and GCI(C_D)=4.75%, threshold 5%; nominal order used"
+    },
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/cross_validation/p127w2_n04_compressible_boom/run.py",
+    "scripts/run_p127w2_n04_airfoil_boom.py",
+    "development/verification/p127w2_n04_compressible_boom/publish_p127w2_n04_report.py",
+    "src/tensorlbm/compressible/boom.py",
+    "src/tensorlbm/compressible/kinetic_flux.py",
+    "tests/test_compressible_boom_n04.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/cross_validation/p127w2_n04_compressible_boom/README.md",
+    "docs/P127W2_N04_COMPRESSIBLE_BOOM.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/p127w2-n04-compressible-boom-toolchain-2026-12-11.json",
+    "docs/figures/p127w2_n04_ackeret_validity.png",
+    "docs/figures/p127w2_n04_cp_alpha_sweep.png",
+    "docs/figures/p127w2_n04_grid_convergence.png",
+    "docs/figures/p127w2_n04_lift_curve.png",
+    "docs/figures/p127w2_n04_transonic_field.png",
+    "docs/figures/p127w2_n04_wedge_signature.png"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The original summary, per-case JSON and transonic field NPZ files are absent from the inspected main tree.",
+    "missing_original_results": [
+      "artifacts/p127w2_n04/summary.json",
+      "artifacts/p127w2_n04/case_sweep_a_M0.3_a0.0_p160j64.json",
+      "artifacts/p127w2_n04/field_trans_M0.85_a0.0_p160j64.npz"
+    ]
+  }
+}

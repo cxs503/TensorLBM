@@ -1,0 +1,60 @@
+{
+  "case": "DFG 2D-2 (Sch\u00e4fer & Turek 1996), Re=100, in-channel cylinder",
+  "reference": {
+    "cd_band": [
+      3.22,
+      3.24
+    ],
+    "cd_mid": 3.2300000000000004
+  },
+  "tolerance_pct": 5.0,
+  "rows": [
+    {
+      "D": 20,
+      "n": 14000,
+      "period": 800.3201280512205,
+      "avg": 9604,
+      "cd": 3.4579915413256734,
+      "cd_std": 0.21947657337910362,
+      "cl_amp": 1.2450824975967407,
+      "st": null,
+      "dp": 5.348277169284796,
+      "cd_err_pct": 7.0585616509496285,
+      "cd_inside": false
+    },
+    {
+      "D": 28,
+      "n": 20000,
+      "period": 1120.4481792717088,
+      "avg": 13445,
+      "cd": 3.387435685856806,
+      "cd_std": 0.19112600148988268,
+      "cl_amp": 1.2540231943130493,
+      "st": null,
+      "dp": 5.368577117607823,
+      "cd_err_pct": 4.874169840767974,
+      "cd_inside": false
+    },
+    {
+      "D": 40,
+      "n": 27200,
+      "period": 1600.640256102441,
+      "avg": 19208,
+      "cd": 3.261026814772357,
+      "cd_std": 0.2511297291366833,
+      "cl_amp": 1.10171639919281,
+      "st": null,
+      "dp": 5.165626851718459,
+      "cd_err_pct": 0.9605825006921507,
+      "cd_inside": false
+    }
+  ],
+  "verdict": {
+    "primary_metric": "cd",
+    "finest_D": 40,
+    "finest_cd": 3.261026814772357,
+    "finest_err_pct": 0.9605825006921507,
+    "pass": true
+  },
+  "note": "Numbers recomputed from the committed solver-run series (benchmarks/verified/cylinder/re100_dfg/artifacts) with the proper transient+avg protocol; the loong64 scheduler nodes crash the LBM solver (glibc 'free(): corrupted unsorted chunks'), so no fresh full-series run was possible on this mission."
+}

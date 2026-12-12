@@ -1,0 +1,29 @@
+{
+  "mission_id": 31550,
+  "round": 2,
+  "verdict": "FAIL",
+  "ref": {
+    "C_M": 1.0,
+    "source": "Analytical solution for added-mass coefficient in oscillatory flow past a cylinder (potential flow limit)"
+  },
+  "got": {
+    "C_M_E1_halfway": 1.5121,
+    "C_M_E1_area": 1.6269,
+    "C_M_E2_trac_halfway": 1.7532,
+    "C_M_E2_trac_area": 1.8863,
+    "Re_achieved": 102.33,
+    "KC_achieved": 0.9604,
+    "beta_achieved": 106.55
+  },
+  "rel_error": {
+    "C_M_E1_halfway_vs_ref": 0.5121,
+    "C_M_E1_area_vs_ref": 0.6269
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "C_M (E1 Ladd, D_halfway)"
+  },
+  "pass_rule": "|C_M(E1, D_halfway) - 1.00| / 1.00 <= 5%",
+  "failure_reason": "Simulated in-phase force coefficient C_M = 1.5121 exceeds tolerance (5%) vs analytical reference C_a = 1.0. The bias (~51%) persists across resolution and box-size arms, indicating a systematic issue in the LBM forcing implementation (Guo source applied to fluid nodes only) or momentum exchange boundary condition, rather than discretization error. Further debugging of the force balance and interior node zeroing is required.",
+  "artifacts": ["runs/cyl_harmonic/result.json", "runs/cyl_harmonic/trace.npz"]
+}

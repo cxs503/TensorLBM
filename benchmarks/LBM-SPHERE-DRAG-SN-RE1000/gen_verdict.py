@@ -24,6 +24,7 @@ def main() -> None:
     parser.add_argument("--result", type=Path, required=True)
     parser.add_argument("--mission", type=int, default=31247)
     parser.add_argument("--round", type=int, default=2)
+    parser.add_argument("--job-id", help="optional provenance label for the supplied run")
     parser.add_argument("--spec-diverged", action="store_true", help="record the caller's note")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
@@ -88,7 +89,11 @@ def main() -> None:
         "mission_id": args.mission,
         "round": args.round,
         "verdict": verdict,
-        "source": {"path": str(args.result), "sha256": hashlib.sha256(raw).hexdigest()},
+        "source": {
+            "path": str(args.result),
+            "sha256": hashlib.sha256(raw).hexdigest(),
+            "job_id": args.job_id,
+        },
         "ref": case["ref"][0],
         "got": {"cd": cd if finite_drag else None, "steps": steps, "window_steps": window_steps},
         "tolerance": {"rel_tol": tolerance, "drag_within": within},

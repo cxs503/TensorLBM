@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "main_revision": "6cbe6b9cab105ab2755d35a45ec35196ae776f5e",
+  "main_tree": "ac51adaa7baa82c4f1b03d60370fb3cef1cd9c99",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 314,
+  "tracked_scripts_after": 313,
+  "canonical_source_tree": "7ab4396567f4a21ebd185cf0e3f80e105898152c",
+  "source_delivery": "9d736f13068997656d891b0059cc681ae3b73f6f",
+  "entries": [
+    {
+      "old_path": "scripts/run_p127w2_n04_airfoil_boom.py",
+      "new_path": "benchmarks/cross_validation/p127w2_n04_compressible_boom/run.py",
+      "original_git_blob": "91d89b9b8bdc9975e1708e4b3dd9a3f16ffa68e3",
+      "original_sha256": "2bcf2034da204207c7ca0067811f4c3d9e077336468b53d0c6e44fb969d1566b",
+      "current_sha256": "f87e3dc4d71b4015b5693ff14bf2505fa08de72c9dbbe93b083c0a12f691528a",
+      "original_size_bytes": 23889,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/6cbe6b9cab105ab2755d35a45ec35196ae776f5e/scripts/run_p127w2_n04_airfoil_boom.py",
+      "byte_identical": false
+    },
+    {
+      "old_path": "scripts/publish_p127w2_n04_report.py",
+      "new_path": "development/verification/p127w2_n04_compressible_boom/publish_p127w2_n04_report.py",
+      "original_git_blob": "12fd8e8c9961a82fe2fd65d8aab93e6696fcbf89",
+      "original_sha256": "f63f857428234cbc1ac7d2833be63b0b432e8bf41d799ea960bf58485b556931",
+      "current_sha256": "351f662bd4f099af79364e5a81ff6e9891b1f933c426081c2411d0cf2db357f1",
+      "original_size_bytes": 3006,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/6cbe6b9cab105ab2755d35a45ec35196ae776f5e/scripts/publish_p127w2_n04_report.py",
+      "byte_identical": false
+    }
+  ],
+  "byte_identical_published_assets": {
+    "docs/P127W2_N04_COMPRESSIBLE_BOOM.md": "277cf45c54d4496c0a55ed0e24c9553d24e1ecb73d84ea3025d679dd5dc4719c",
+    "docs/figures/p127w2_n04_ackeret_validity.png": "f0b3f47c989f1ae2cdbf143e451fb053de45608f2b4397322a75caa4163ed132",
+    "docs/figures/p127w2_n04_cp_alpha_sweep.png": "b181e5df2bb4e24a7736be91f6cfdac685348e31df5ae4db4c2b9c4ecc14cb34",
+    "docs/figures/p127w2_n04_grid_convergence.png": "4dfbefa41e2c08d74142482c6fa26fc3e0c501dc7d5d73d25e35647e7ca52236",
+    "docs/figures/p127w2_n04_lift_curve.png": "dabb63bd6f6c1169f651a7cab98d60237c6440e29442e55132f29a262d8d34f5",
+    "docs/figures/p127w2_n04_transonic_field.png": "49da2fe0367749d3cae7edab1d94ffa03d11e2e856b736d0252c0b8d4f7e282f",
+    "docs/figures/p127w2_n04_wedge_signature.png": "c8151d7f1870b1fab1fee56a35825608c87514e9edd708aff3e590d78dd24fd9"
+  },
+  "dependencies": {
+    "runner": [
+      "NumPy",
+      "Matplotlib",
+      "src/tensorlbm/compressible/boom.py",
+      "src/tensorlbm/compressible/kinetic_flux.py"
+    ],
+    "builder": [
+      "Python standard library",
+      "docs/P127W2_N04_COMPRESSIBLE_BOOM.md",
+      "docs/figures/p127w2_n04_ackeret_validity.png",
+      "docs/figures/p127w2_n04_cp_alpha_sweep.png",
+      "docs/figures/p127w2_n04_grid_convergence.png",
+      "docs/figures/p127w2_n04_lift_curve.png",
+      "docs/figures/p127w2_n04_transonic_field.png",
+      "docs/figures/p127w2_n04_wedge_signature.png"
+    ]
+  },
+  "compatibility": {
+    "runner": "The original command delegates to run.py with its original arguments. JSON and fields retain artifacts/p127w2_n04/. Fresh plots go to runs/p127w2_n04/figures/.",
+    "builder": "No tracked live caller of the old builder path. The archived builder retains the /tmp/report.json default and accepts --output for an isolated payload path.",
+    "published_assets": "The published report URL and six figure URLs are unchanged."
+  },
+  "local_checks": {
+    "runner_ast": "Five function ASTs match after isolating the directory creation moved into main.",
+    "runner_help": "Old-path and canonical --help output match, with no artifact or plot directories created.",
+    "offline_payload": {
+      "sha256": "0b9dce4076dd15f9f847277239638b1f29ac114b737c69ab5e190ed8364c4702",
+      "bytes": 462782,
+      "figures": 6,
+      "original_and_archived_payloads_match": true
+    },
+    "targeted_compressible_tests": {
+      "passed": 70,
+      "skipped": 1
+    }
+  },
+  "remaining_root_dependencies": {
+    "scripts": "Active workflow, CLI and published compatibility entries remain, including the original airfoil runner command.",
+    "models": "The published SUBOFF checkpoint remains until compatibility with its original inference corpus is verified.",
+    "xval": "Published report paths and live cross-validation entries remain."
+  },
+  "scientific_acceptance": "Not evaluated in this directory batch."
+}

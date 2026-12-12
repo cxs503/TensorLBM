@@ -41,13 +41,13 @@
     },
     {
       "old_path": "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/REPORT.md",
-      "new_path": "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/REPORT.md",
+      "new_path": "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/evidence/m31247-cj9832/REPORT.md",
       "original_sha256": "2d687af219c7e437e0b4b7a28b838174ab2fa9718b27fb72731e3e9fd23e4077",
       "byte_identical": true
     },
     {
       "old_path": "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/verdict.json",
-      "new_path": "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/verdict.json",
+      "new_path": "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/evidence/m31247-cj9832/verdict.json",
       "original_sha256": "16d05961507c7021b34c1410ecab68d5632b8d937f9b1f71dc4c056aca92d60b",
       "byte_identical": true
     },
@@ -92,5 +92,19 @@
     "cj9832 raw JSON and time history",
     "cj9832 Cd history and comparison plots"
   ],
-  "scientific_acceptance": "not_evaluated"
+  "scientific_acceptance": "not_evaluated",
+  "concurrent_main_receipt": {
+    "source_pr": 3386,
+    "main_revision": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+    "archived_run_id": "cj9832",
+    "published_run_id": "cj10032",
+    "published_verdict_window_steps": [
+      2450,
+      3000
+    ],
+    "published_verdict_original_raw_history_available": false,
+    "published_report_sha256": "85c6f7be010da0123acb4e6691ad43296154000bd6755a21504794233eeedab1",
+    "published_verdict_sha256": "7a80e114fedd925748fa933b3cbb7b113fa9071d6ddad2dd66c710b1c30b2b95",
+    "resolution": "Preserve the earlier and updated historical receipts. Optional --job-id records provenance. Current verdicts go only to an isolated output path."
+  }
 }

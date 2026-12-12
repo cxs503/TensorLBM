@@ -1,0 +1,1550 @@
+{
+ "anchor": "LBM-LINEAR-INTERPOLATED-BB-ALPHA",
+ "generated_at": "2026-12-11T07:31:02",
+ "sources": {
+  "oss_test": {
+   "path": "/root/oss-cache/pylbm/tests/test_linear_bounce_back.py",
+   "sha256": "4ae8f6d360d392cddb7ba8e52020353b2fd298aacd4bfa8d170817b20b801a83",
+   "claim": "parametrized schemes give the exact steady solution of a force-driven Poiseuille flow when the product of the TRT parameters is the one of the scheme",
+   "recipe_lines": {
+    "magic_product": "lam_m = 0.5 * delta**2 / lam_p  ->  Lambda+ Lambda- = delta^2 / 2",
+    "wall_value": "m[qx] = lam_m * force  ->  u_w = Lambda- F",
+    "velocity_convention": "ux = run_to_steady_state(sol, qx) - 0.5 * force",
+    "tolerance": "np.testing.assert_allclose(ux, exact, rtol=0, atol=1e-12 * exact.max())"
+   },
+   "verified": true
+  },
+  "owner_acceptance": {
+   "path": "/root/tp-agent/work/m31407/xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/PREREG.md",
+   "sha256": "cc4444ee015199929aeec0242596d1619a09ca89a5b17f15722b281370756d7b",
+   "matched_lines": [
+    "  `u = momentum - F/2` (OSS convention) \u2014 acceptance `l2_rel < 0.15` (owner)."
+   ],
+   "verified": true
+  },
+  "in_repo_history": {
+   "path": "/root/tp-agent/work/m31407/xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V5.md",
+   "sha256": "899e09971b9b6238800caf9d045bea9875721bfb412612dbc40e44eb1cbb60cc",
+   "note": "V1-V5 campaign: OSS machine-precision exactness not reproduced (best arm 1.6e-02); K_hat correction diverges for q<1/2."
+  }
+ },
+ "geometry": [
+  {
+   "N": 8,
+   "delta": 0.125,
+   "H_expected": 7.25,
+   "H_from_channel": 7.25,
+   "y_first_fluid": 0.125,
+   "y_last_fluid": 7.125,
+   "wall_distance_first_node": 0.125,
+   "sdf_sign_ok": true,
+   "gate_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.25,
+   "H_expected": 7.5,
+   "H_from_channel": 7.5,
+   "y_first_fluid": 0.25,
+   "y_last_fluid": 7.25,
+   "wall_distance_first_node": 0.25,
+   "sdf_sign_ok": true,
+   "gate_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.375,
+   "H_expected": 7.75,
+   "H_from_channel": 7.75,
+   "y_first_fluid": 0.375,
+   "y_last_fluid": 7.375,
+   "wall_distance_first_node": 0.375,
+   "sdf_sign_ok": true,
+   "gate_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.5,
+   "H_expected": 8.0,
+   "H_from_channel": 8.0,
+   "y_first_fluid": 0.5,
+   "y_last_fluid": 7.5,
+   "wall_distance_first_node": 0.5,
+   "sdf_sign_ok": true,
+   "gate_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.625,
+   "H_expected": 8.25,
+   "H_from_channel": 8.25,
+   "y_first_fluid": 0.625,
+   "y_last_fluid": 7.625,
+   "wall_distance_first_node": 0.625,
+   "sdf_sign_ok": true,
+   "gate_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.75,
+   "H_expected": 8.5,
+   "H_from_channel": 8.5,
+   "y_first_fluid": 0.75,
+   "y_last_fluid": 7.75,
+   "wall_distance_first_node": 0.75,
+   "sdf_sign_ok": true,
+   "gate_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.875,
+   "H_expected": 8.75,
+   "H_from_channel": 8.75,
+   "y_first_fluid": 0.875,
+   "y_last_fluid": 7.875,
+   "wall_distance_first_node": 0.875,
+   "sdf_sign_ok": true,
+   "gate_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.125,
+   "H_expected": 15.25,
+   "H_from_channel": 15.25,
+   "y_first_fluid": 0.125,
+   "y_last_fluid": 15.125,
+   "wall_distance_first_node": 0.125,
+   "sdf_sign_ok": true,
+   "gate_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.25,
+   "H_expected": 15.5,
+   "H_from_channel": 15.5,
+   "y_first_fluid": 0.25,
+   "y_last_fluid": 15.25,
+   "wall_distance_first_node": 0.25,
+   "sdf_sign_ok": true,
+   "gate_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.375,
+   "H_expected": 15.75,
+   "H_from_channel": 15.75,
+   "y_first_fluid": 0.375,
+   "y_last_fluid": 15.375,
+   "wall_distance_first_node": 0.375,
+   "sdf_sign_ok": true,
+   "gate_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.5,
+   "H_expected": 16.0,
+   "H_from_channel": 16.0,
+   "y_first_fluid": 0.5,
+   "y_last_fluid": 15.5,
+   "wall_distance_first_node": 0.5,
+   "sdf_sign_ok": true,
+   "gate_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.625,
+   "H_expected": 16.25,
+   "H_from_channel": 16.25,
+   "y_first_fluid": 0.625,
+   "y_last_fluid": 15.625,
+   "wall_distance_first_node": 0.625,
+   "sdf_sign_ok": true,
+   "gate_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.75,
+   "H_expected": 16.5,
+   "H_from_channel": 16.5,
+   "y_first_fluid": 0.75,
+   "y_last_fluid": 15.75,
+   "wall_distance_first_node": 0.75,
+   "sdf_sign_ok": true,
+   "gate_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.875,
+   "H_expected": 16.75,
+   "H_from_channel": 16.75,
+   "y_first_fluid": 0.875,
+   "y_last_fluid": 15.875,
+   "wall_distance_first_node": 0.875,
+   "sdf_sign_ok": true,
+   "gate_ok": true
+  }
+ ],
+ "reference_routes": [
+  {
+   "N": 8,
+   "delta": 0.125,
+   "H": 7.25,
+   "g": 1e-05,
+   "nu": 0.1,
+   "R1_closed_form": {
+    "u_at_nodes": [
+     4.453125e-05,
+     0.00034453125000000006,
+     0.0005445312500000001,
+     0.00064453125,
+     0.00064453125,
+     0.0005445312500000001,
+     0.00034453125,
+     4.453125e-05
+    ],
+    "y_at_nodes": [
+     0.125,
+     1.125,
+     2.125,
+     3.125,
+     4.125,
+     5.125,
+     6.125,
+     7.125
+    ]
+   },
+   "R2_symbolic": {
+    "ode_residual_u2_plus_g_over_nu": 0.0,
+    "bc_u(0)": 0.0,
+    "bc_u(H)": 0.0,
+    "residual_zero": true
+   },
+   "R3_flux": {
+    "Q_closed_form": 0.0031756510416666665,
+    "Q_simpson_independent": 0.0031756510416666673,
+    "Q_discrete_node_sum": 0.00315625,
+    "simpson_rel_dev": 2.7312879362626345e-16,
+    "node_sum_rel_dev": 0.006109311574890193
+   },
+   "R4_identity": {
+    "u_max_closed_form": 0.0006570312500000001,
+    "u_max_closed_form_at_centre": 0.0006570312500000001,
+    "rel_dev_closed_form": 0.0,
+    "u_max_from_nodes": 0.00064453125,
+    "node_sampling_rel_dev": 0.019024970273483995,
+    "note": "the node grid does not contain y=H/2 in general; the node-sampling deviation is a sampling bias, not an inconsistency (the l2 comparison samples both sides at the same nodes)"
+   }
+  },
+  {
+   "N": 8,
+   "delta": 0.25,
+   "H": 7.5,
+   "g": 1e-05,
+   "nu": 0.1,
+   "R1_closed_form": {
+    "u_at_nodes": [
+     9.062500000000001e-05,
+     0.000390625,
+     0.000590625,
+     0.000690625,
+     0.000690625,
+     0.0005906250000000001,
+     0.000390625,
+     9.062500000000001e-05
+    ],
+    "y_at_nodes": [
+     0.25,
+     1.25,
+     2.25,
+     3.25,
+     4.25,
+     5.25,
+     6.25,
+     7.25
+    ]
+   },
+   "R2_symbolic": {
+    "ode_residual_u2_plus_g_over_nu": 0.0,
+    "bc_u(0)": 0.0,
+    "bc_u(H)": 0.0,
+    "residual_zero": true
+   },
+   "R3_flux": {
+    "Q_closed_form": 0.0035156249999999997,
+    "Q_simpson_independent": 0.003515625,
+    "Q_discrete_node_sum": 0.0035250000000000004,
+    "simpson_rel_dev": 1.2335811384723962e-16,
+    "node_sum_rel_dev": 0.0026666666666668665
+   },
+   "R4_identity": {
+    "u_max_closed_form": 0.0007031250000000001,
+    "u_max_closed_form_at_centre": 0.000703125,
+    "rel_dev_closed_form": 1.541976423090495e-16,
+    "u_max_from_nodes": 0.000690625,
+    "node_sampling_rel_dev": 0.017777777777777823,
+    "note": "the node grid does not contain y=H/2 in general; the node-sampling deviation is a sampling bias, not an inconsistency (the l2 comparison samples both sides at the same nodes)"
+   }
+  },
+  {
+   "N": 8,
+   "delta": 0.375,
+   "H": 7.75,
+   "g": 1e-05,
+   "nu": 0.1,
+   "R1_closed_form": {
+    "u_at_nodes": [
+     0.00013828125,
+     0.00043828125000000003,
+     0.00063828125,
+     0.00073828125,
+     0.00073828125,
+     0.00063828125,
+     0.00043828125000000003,
+     0.00013828125
+    ],
+    "y_at_nodes": [
+     0.375,
+     1.375,
+     2.375,
+     3.375,
+     4.375,
+     5.375,
+     6.375,
+     7.375
+    ]
+   },
+   "R2_symbolic": {
+    "ode_residual_u2_plus_g_over_nu": 0.0,
+    "bc_u(0)": 0.0,
+    "bc_u(H)": 0.0,
+    "residual_zero": true
+   },
+   "R3_flux": {
+    "Q_closed_form": 0.003879036458333333,
+    "Q_simpson_independent": 0.003879036458333333,
+    "Q_discrete_node_sum": 0.00390625,
+    "simpson_rel_dev": 0.0,
+    "node_sum_rel_dev": 0.007015541606525583
+   },
+   "R4_identity": {
+    "u_max_closed_form": 0.00075078125,
+    "u_max_closed_form_at_centre": 0.00075078125,
+    "rel_dev_closed_form": 0.0,
+    "u_max_from_nodes": 0.00073828125,
+    "node_sampling_rel_dev": 0.01664932362122793,
+    "note": "the node grid does not contain y=H/2 in general; the node-sampling deviation is a sampling bias, not an inconsistency (the l2 comparison samples both sides at the same nodes)"
+   }
+  },
+  {
+   "N": 8,
+   "delta": 0.5,
+   "H": 8.0,
+   "g": 1e-05,
+   "nu": 0.1,
+   "R1_closed_form": {
+    "u_at_nodes": [
+     0.0001875,
+     0.00048750000000000003,
+     0.0006875,
+     0.0007875,
+     0.0007875000000000001,
+     0.0006875000000000001,
+     0.0004875000000000001,
+     0.0001875
+    ],
+    "y_at_nodes": [
+     0.5,
+     1.5,
+     2.5,
+     3.5,
+     4.5,
+     5.5,
+     6.5,
+     7.5
+    ]
+   },
+   "R2_symbolic": {
+    "ode_residual_u2_plus_g_over_nu": 0.0,
+    "bc_u(0)": 0.0,
+    "bc_u(H)": 0.0,
+    "residual_zero": true
+   },
+   "R3_flux": {
+    "Q_closed_form": 0.004266666666666666,
+    "Q_simpson_independent": 0.004266666666666667,
+    "Q_discrete_node_sum": 0.0043,
+    "simpson_rel_dev": 2.032879073410321e-16,
+    "node_sum_rel_dev": 0.007812500000000158
+   },
+   "R4_identity": {
+    "u_max_closed_form": 0.0008,
+    "u_max_closed_form_at_centre": 0.0008,
+    "rel_dev_closed_form": 0.0,
+    "u_max_from_nodes": 0.0007875000000000001,
+    "node_sampling_rel_dev": 0.015624999999999905,
+    "note": "the node grid does not contain y=H/2 in general; the node-sampling deviation is a sampling bias, not an inconsistency (the l2 comparison samples both sides at the same nodes)"
+   }
+  },
+  {
+   "N": 8,
+   "delta": 0.625,
+   "H": 8.25,
+   "g": 1e-05,
+   "nu": 0.1,
+   "R1_closed_form": {
+    "u_at_nodes": [
+     0.00023828125,
+     0.00053828125,
+     0.0007382812500000001,
+     0.00083828125,
+     0.00083828125,
+     0.0007382812500000001,
+     0.00053828125,
+     0.00023828125000000002
+    ],
+    "y_at_nodes": [
+     0.625,
+     1.625,
+     2.625,
+     3.625,
+     4.625,
+     5.625,
+     6.625,
+     7.625
+    ]
+   },
+   "R2_symbolic": {
+    "ode_residual_u2_plus_g_over_nu": 0.0,
+    "bc_u(0)": 0.0,
+    "bc_u(H)": 0.0,
+    "residual_zero": true
+   },
+   "R3_flux": {
+    "Q_closed_form": 0.004679296875,
+    "Q_simpson_independent": 0.004679296874999999,
+    "Q_discrete_node_sum": 0.00470625,
+    "simpson_rel_dev": 1.85361553489466e-16,
+    "node_sum_rel_dev": 0.005760080140245536
+   },
+   "R4_identity": {
+    "u_max_closed_form": 0.00085078125,
+    "u_max_closed_form_at_centre": 0.00085078125,
+    "rel_dev_closed_form": 0.0,
+    "u_max_from_nodes": 0.00083828125,
+    "node_sampling_rel_dev": 0.014692378328741876,
+    "note": "the node grid does not contain y=H/2 in general; the node-sampling deviation is a sampling bias, not an inconsistency (the l2 comparison samples both sides at the same nodes)"
+   }
+  },
+  {
+   "N": 8,
+   "delta": 0.75,
+   "H": 8.5,
+   "g": 1e-05,
+   "nu": 0.1,
+   "R1_closed_form": {
+    "u_at_nodes": [
+     0.00029062500000000003,
+     0.000590625,
+     0.0007906250000000001,
+     0.000890625,
+     0.000890625,
+     0.000790625,
+     0.000590625,
+     0.00029062500000000003
+    ],
+    "y_at_nodes": [
+     0.75,
+     1.75,
+     2.75,
+     3.75,
+     4.75,
+     5.75,
+     6.75,
+     7.75
+    ]
+   },
+   "R2_symbolic": {
+    "ode_residual_u2_plus_g_over_nu": 0.0,
+    "bc_u(0)": 0.0,
+    "bc_u(H)": 0.0,
+    "residual_zero": true
+   },
+   "R3_flux": {
+    "Q_closed_form": 0.0051177083333333335,
+    "Q_simpson_independent": 0.0051177083333333335,
+    "Q_discrete_node_sum": 0.005125,
+    "simpson_rel_dev": 0.0,
+    "node_sum_rel_dev": 0.0014247913698351438
+   },
+   "R4_identity": {
+    "u_max_closed_form": 0.0009031250000000001,
+    "u_max_closed_form_at_centre": 0.0009031250000000001,
+    "rel_dev_closed_form": 0.0,
+    "u_max_from_nodes": 0.000890625,
+    "node_sampling_rel_dev": 0.013840830449827025,
+    "note": "the node grid does not contain y=H/2 in general; the node-sampling deviation is a sampling bias, not an inconsistency (the l2 comparison samples both sides at the same nodes)"
+   }
+  },
+  {
+   "N": 8,
+   "delta": 0.875,
+   "H": 8.75,
+   "g": 1e-05,
+   "nu": 0.1,
+   "R1_closed_form": {
+    "u_at_nodes": [
+     0.00034453125,
+     0.00064453125,
+     0.00084453125,
+     0.0009445312500000001,
+     0.0009445312500000001,
+     0.00084453125,
+     0.00064453125,
+     0.00034453125
+    ],
+    "y_at_nodes": [
+     0.875,
+     1.875,
+     2.875,
+     3.875,
+     4.875,
+     5.875,
+     6.875,
+     7.875
+    ]
+   },
+   "R2_symbolic": {
+    "ode_residual_u2_plus_g_over_nu": 0.0,
+    "bc_u(0)": 0.0,
+    "bc_u(H)": 0.0,
+    "residual_zero": true
+   },
+   "R3_flux": {
+    "Q_closed_form": 0.005582682291666666,
+    "Q_simpson_independent": 0.005582682291666666,
+    "Q_discrete_node_sum": 0.00555625,
+    "simpson_rel_dev": 0.0,
+    "node_sum_rel_dev": 0.0047346938775508106
+   },
+   "R4_identity": {
+    "u_max_closed_form": 0.00095703125,
+    "u_max_closed_form_at_centre": 0.00095703125,
+    "rel_dev_closed_form": 0.0,
+    "u_max_from_nodes": 0.0009445312500000001,
+    "node_sampling_rel_dev": 0.013061224489795839,
+    "note": "the node grid does not contain y=H/2 in general; the node-sampling deviation is a sampling bias, not an inconsistency (the l2 comparison samples both sides at the same nodes)"
+   }
+  },
+  {
+   "N": 16,
+   "delta": 0.125,
+   "H": 15.25,
+   "g": 1e-05,
+   "nu": 0.1,
+   "R1_closed_form": {
+    "u_at_nodes": [
+     9.453125000000001e-05,
+     0.0007945312500000001,
+     0.0013945312500000002,
+     0.00189453125,
+     0.00229453125,
+     0.00259453125,
+     0.0027945312499999997,
+     0.00289453125,
+     0.0028945312500000004,
+     0.00279453125,
+     0.00259453125,
+     0.00229453125,
+     0.00189453125,
+     0.0013945312500000002,
+     0.0007945312500000001,
+     9.453125000000001e-05
+    ],
+    "y_at_nodes": [
+     0.125,
+     1.125,
+     2.125,
+     3.125,
+     4.125,
+     5.125,
+     6.125,
+     7.125,
+     8.125,
+     9.125,
+     10.125,
+     11.125,
+     12.125,
+     13.125,
+     14.125,
+     15.125
+    ]
+   },
+   "R2_symbolic": {
+    "ode_residual_u2_plus_g_over_nu": 0.0,
+    "bc_u(0)": 0.0,
+    "bc_u(H)": 0.0,
+    "residual_zero": true
+   },
+   "R3_flux": {
+    "Q_closed_form": 0.02955481770833333,
+    "Q_simpson_independent": 0.029554817708333337,
+    "Q_discrete_node_sum": 0.029512500000000004,
+    "simpson_rel_dev": 2.347804670082849e-16,
+    "node_sum_rel_dev": 0.0014318379071373562
+   },
+   "R4_identity": {
+    "u_max_closed_form": 0.00290703125,
+    "u_max_closed_form_at_centre": 0.0029070312500000003,
+    "rel_dev_closed_form": 1.491834217448477e-16,
+    "u_max_from_nodes": 0.0028945312500000004,
+    "node_sampling_rel_dev": 0.004299919376511516,
+    "note": "the node grid does not contain y=H/2 in general; the node-sampling deviation is a sampling bias, not an inconsistency (the l2 comparison samples both sides at the same nodes)"
+   }
+  },
+  {
+   "N": 16,
+   "delta": 0.25,
+   "H": 15.5,
+   "g": 1e-05,
+   "nu": 0.1,
+   "R1_closed_form": {
+    "u_at_nodes": [
+     0.000190625,
+     0.000890625,
+     0.0014906250000000002,
+     0.001990625,
+     0.0023906250000000004,
+     0.0026906250000000003,
+     0.002890625,
+     0.0029906250000000002,
+     0.002990625,
+     0.002890625,
+     0.0026906250000000003,
+     0.0023906250000000004,
+     0.0019906249999999998,
+     0.001490625,
+     0.000890625,
+     0.000190625
+    ],
+    "y_at_nodes": [
+     0.25,
+     1.25,
+     2.25,
+     3.25,
+     4.25,
+     5.25,
+     6.25,
+     7.25,
+     8.25,
+     9.25,
+     10.25,
+     11.25,
+     12.25,
+     13.25,
+     14.25,
+     15.25
+    ]
+   },
+   "R2_symbolic": {
+    "ode_residual_u2_plus_g_over_nu": 0.0,
+    "bc_u(0)": 0.0,
+    "bc_u(H)": 0.0,
+    "residual_zero": true
+   },
+   "R3_flux": {
+    "Q_closed_form": 0.031032291666666663,
+    "Q_simpson_independent": 0.031032291666666666,
+    "Q_discrete_node_sum": 0.03105,
+    "simpson_rel_dev": 1.118011840446937e-16,
+    "node_sum_rel_dev": 0.0005706421402438586
+   },
+   "R4_identity": {
+    "u_max_closed_form": 0.003003125,
+    "u_max_closed_form_at_centre": 0.003003125,
+    "rel_dev_closed_form": 0.0,
+    "u_max_from_nodes": 0.0029906250000000002,
+    "node_sampling_rel_dev": 0.004162330905306946,
+    "note": "the node grid does not contain y=H/2 in general; the node-sampling deviation is a sampling bias, not an inconsistency (the l2 comparison samples both sides at the same nodes)"
+   }
+  },
+  {
+   "N": 16,
+   "delta": 0.375,
+   "H": 15.75,
+   "g": 1e-05,
+   "nu": 0.1,
+   "R1_closed_form": {
+    "u_at_nodes": [
+     0.00028828125,
+     0.00098828125,
+     0.00158828125,
+     0.0020882812500000003,
+     0.00248828125,
+     0.00278828125,
+     0.00298828125,
+     0.00308828125,
+     0.0030882812500000003,
+     0.00298828125,
+     0.00278828125,
+     0.00248828125,
+     0.0020882812500000003,
+     0.0015882812500000003,
+     0.00098828125,
+     0.00028828125
+    ],
+    "y_at_nodes": [
+     0.375,
+     1.375,
+     2.375,
+     3.375,
+     4.375,
+     5.375,
+     6.375,
+     7.375,
+     8.375,
+     9.375,
+     10.375,
+     11.375,
+     12.375,
+     13.375,
+     14.375,
+     15.375
+    ]
+   },
+   "R2_symbolic": {
+    "ode_residual_u2_plus_g_over_nu": 0.0,
+    "bc_u(0)": 0.0,
+    "bc_u(H)": 0.0,
+    "residual_zero": true
+   },
+   "R3_flux": {
+    "Q_closed_form": 0.032558203125,
+    "Q_simpson_independent": 0.032558203125,
+    "Q_discrete_node_sum": 0.0326125,
+    "simpson_rel_dev": 0.0,
+    "node_sum_rel_dev": 0.0016676864749428735
+   },
+   "R4_identity": {
+    "u_max_closed_form": 0.0031007812500000002,
+    "u_max_closed_form_at_centre": 0.0031007812500000002,
+    "rel_dev_closed_form": 0.0,
+    "u_max_from_nodes": 0.0030882812500000003,
+    "node_sampling_rel_dev": 0.004031242126480197,
+    "note": "the node grid does not contain y=H/2 in general; the node-sampling deviation is a sampling bias, not an inconsistency (the l2 comparison samples both sides at the same nodes)"
+   }
+  },
+  {
+   "N": 16,
+   "delta": 0.5,
+   "H": 16.0,
+   "g": 1e-05,
+   "nu": 0.1,
+   "R1_closed_form": {
+    "u_at_nodes": [
+     0.00038750000000000004,
+     0.0010875000000000001,
+     0.0016875,
+     0.0021874999999999998,
+     0.0025875000000000004,
+     0.0028875000000000003,
+     0.0030875000000000004,
+     0.0031875000000000002,
+     0.0031875000000000002,
+     0.0030875,
+     0.0028875000000000003,
+     0.0025875,
+     0.0021875,
+     0.0016875000000000002,
+     0.0010875000000000001,
+     0.00038750000000000004
+    ],
+    "y_at_nodes": [
+     0.5,
+     1.5,
+     2.5,
+     3.5,
+     4.5,
+     5.5,
+     6.5,
+     7.5,
+     8.5,
+     9.5,
+     10.5,
+     11.5,
+     12.5,
+     13.5,
+     14.5,
+     15.5
+    ]
+   },
+   "R2_symbolic": {
+    "ode_residual_u2_plus_g_over_nu": 0.0,
+    "bc_u(0)": 0.0,
+    "bc_u(H)": 0.0,
+    "residual_zero": true
+   },
+   "R3_flux": {
+    "Q_closed_form": 0.03413333333333333,
+    "Q_simpson_independent": 0.034133333333333335,
+    "Q_discrete_node_sum": 0.0342,
+    "simpson_rel_dev": 2.032879073410321e-16,
+    "node_sum_rel_dev": 0.0019531250000001917
+   },
+   "R4_identity": {
+    "u_max_closed_form": 0.0032,
+    "u_max_closed_form_at_centre": 0.0032,
+    "rel_dev_closed_form": 0.0,
+    "u_max_from_nodes": 0.0031875000000000002,
+    "node_sampling_rel_dev": 0.003906249999999976,
+    "note": "the node grid does not contain y=H/2 in general; the node-sampling deviation is a sampling bias, not an inconsistency (the l2 comparison samples both sides at the same nodes)"
+   }
+  },
+  {
+   "N": 16,
+   "delta": 0.625,
+   "H": 16.25,
+   "g": 1e-05,
+   "nu": 0.1,
+   "R1_closed_form": {
+    "u_at_nodes": [
+     0.00048828125,
+     0.00118828125,
+     0.0017882812500000002,
+     0.0022882812500000004,
+     0.00268828125,
+     0.0029882812500000005,
+     0.00318828125,
+     0.0032882812500000004,
+     0.0032882812500000004,
+     0.00318828125,
+     0.00298828125,
+     0.00268828125,
+     0.0022882812500000004,
+     0.00178828125,
+     0.00118828125,
+     0.00048828125
+    ],
+    "y_at_nodes": [
+     0.625,
+     1.625,
+     2.625,
+     3.625,
+     4.625,
+     5.625,
+     6.625,
+     7.625,
+     8.625,
+     9.625,
+     10.625,
+     11.625,
+     12.625,
+     13.625,
+     14.625,
+     15.625
+    ]
+   },
+   "R2_symbolic": {
+    "ode_residual_u2_plus_g_over_nu": 0.0,
+    "bc_u(0)": 0.0,
+    "bc_u(H)": 0.0,
+    "residual_zero": true
+   },
+   "R3_flux": {
+    "Q_closed_form": 0.03575846354166667,
+    "Q_simpson_independent": 0.03575846354166666,
+    "Q_discrete_node_sum": 0.035812500000000004,
+    "simpson_rel_dev": 1.940489947455895e-16,
+    "node_sum_rel_dev": 0.0015111515703232683
+   },
+   "R4_identity": {
+    "u_max_closed_form": 0.00330078125,
+    "u_max_closed_form_at_centre": 0.0033007812500000003,
+    "rel_dev_closed_form": 1.3138734019232622e-16,
+    "u_max_from_nodes": 0.0032882812500000004,
+    "node_sampling_rel_dev": 0.003786982248520556,
+    "note": "the node grid does not contain y=H/2 in general; the node-sampling deviation is a sampling bias, not an inconsistency (the l2 comparison samples both sides at the same nodes)"
+   }
+  },
+  {
+   "N": 16,
+   "delta": 0.75,
+   "H": 16.5,
+   "g": 1e-05,
+   "nu": 0.1,
+   "R1_closed_form": {
+    "u_at_nodes": [
+     0.000590625,
+     0.0012906249999999999,
+     0.0018906250000000002,
+     0.002390625,
+     0.002790625,
+     0.003090625,
+     0.003290625,
+     0.0033906250000000004,
+     0.003390625,
+     0.003290625,
+     0.003090625,
+     0.002790625,
+     0.0023906250000000004,
+     0.0018906250000000002,
+     0.0012906249999999999,
+     0.000590625
+    ],
+    "y_at_nodes": [
+     0.75,
+     1.75,
+     2.75,
+     3.75,
+     4.75,
+     5.75,
+     6.75,
+     7.75,
+     8.75,
+     9.75,
+     10.75,
+     11.75,
+     12.75,
+     13.75,
+     14.75,
+     15.75
+    ]
+   },
+   "R2_symbolic": {
+    "ode_residual_u2_plus_g_over_nu": 0.0,
+    "bc_u(0)": 0.0,
+    "bc_u(H)": 0.0,
+    "residual_zero": true
+   },
+   "R3_flux": {
+    "Q_closed_form": 0.037434375,
+    "Q_simpson_independent": 0.037434375,
+    "Q_discrete_node_sum": 0.037450000000000004,
+    "simpson_rel_dev": 0.0,
+    "node_sum_rel_dev": 0.00041739711161212705
+   },
+   "R4_identity": {
+    "u_max_closed_form": 0.003403125,
+    "u_max_closed_form_at_centre": 0.003403125,
+    "rel_dev_closed_form": 0.0,
+    "u_max_from_nodes": 0.0033906250000000004,
+    "node_sampling_rel_dev": 0.0036730945821853416,
+    "note": "the node grid does not contain y=H/2 in general; the node-sampling deviation is a sampling bias, not an inconsistency (the l2 comparison samples both sides at the same nodes)"
+   }
+  },
+  {
+   "N": 16,
+   "delta": 0.875,
+   "H": 16.75,
+   "g": 1e-05,
+   "nu": 0.1,
+   "R1_closed_form": {
+    "u_at_nodes": [
+     0.0006945312499999999,
+     0.00139453125,
+     0.0019945312499999998,
+     0.0024945312500000002,
+     0.0028945312500000004,
+     0.0031945312500000003,
+     0.0033945312500000004,
+     0.0034945312500000002,
+     0.0034945312500000002,
+     0.0033945312500000004,
+     0.0031945312500000003,
+     0.00289453125,
+     0.0024945312500000002,
+     0.00199453125,
+     0.0013945312500000002,
+     0.00069453125
+    ],
+    "y_at_nodes": [
+     0.875,
+     1.875,
+     2.875,
+     3.875,
+     4.875,
+     5.875,
+     6.875,
+     7.875,
+     8.875,
+     9.875,
+     10.875,
+     11.875,
+     12.875,
+     13.875,
+     14.875,
+     15.875
+    ]
+   },
+   "R2_symbolic": {
+    "ode_residual_u2_plus_g_over_nu": 0.0,
+    "bc_u(0)": 0.0,
+    "bc_u(H)": 0.0,
+    "residual_zero": true
+   },
+   "R3_flux": {
+    "Q_closed_form": 0.03916184895833333,
+    "Q_simpson_independent": 0.03916184895833334,
+    "Q_discrete_node_sum": 0.0391125,
+    "simpson_rel_dev": 3.54370086626397e-16,
+    "node_sum_rel_dev": 0.0012601284067519996
+   },
+   "R4_identity": {
+    "u_max_closed_form": 0.00350703125,
+    "u_max_closed_form_at_centre": 0.00350703125,
+    "rel_dev_closed_form": 0.0,
+    "u_max_from_nodes": 0.0034945312500000002,
+    "node_sampling_rel_dev": 0.0035642682111828696,
+    "note": "the node grid does not contain y=H/2 in general; the node-sampling deviation is a sampling bias, not an inconsistency (the l2 comparison samples both sides at the same nodes)"
+   }
+  }
+ ],
+ "carrier_contract": [
+  {
+   "N": 8,
+   "delta": 0.125,
+   "carrier": "bgk",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.30000000000000004,
+   "Lambda_product": 0.09000000000000002,
+   "target_product": 0.09000000000000002,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.125,
+   "carrier": "trt_c",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.6249999999999999,
+   "Lambda_product": 0.1875,
+   "target_product": 0.1875,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.125,
+   "carrier": "trt_d2",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.026041666666666664,
+   "Lambda_product": 0.0078125,
+   "target_product": 0.0078125,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.25,
+   "carrier": "bgk",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.30000000000000004,
+   "Lambda_product": 0.09000000000000002,
+   "target_product": 0.09000000000000002,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.25,
+   "carrier": "trt_c",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.6249999999999999,
+   "Lambda_product": 0.1875,
+   "target_product": 0.1875,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.25,
+   "carrier": "trt_d2",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.10416666666666666,
+   "Lambda_product": 0.03125,
+   "target_product": 0.03125,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.375,
+   "carrier": "bgk",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.30000000000000004,
+   "Lambda_product": 0.09000000000000002,
+   "target_product": 0.09000000000000002,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.375,
+   "carrier": "trt_c",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.6249999999999999,
+   "Lambda_product": 0.1875,
+   "target_product": 0.1875,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.375,
+   "carrier": "trt_d2",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.23437499999999997,
+   "Lambda_product": 0.0703125,
+   "target_product": 0.0703125,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.5,
+   "carrier": "bgk",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.30000000000000004,
+   "Lambda_product": 0.09000000000000002,
+   "target_product": 0.09000000000000002,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.5,
+   "carrier": "trt_c",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.6249999999999999,
+   "Lambda_product": 0.1875,
+   "target_product": 0.1875,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.5,
+   "carrier": "trt_d2",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.41666666666666663,
+   "Lambda_product": 0.125,
+   "target_product": 0.125,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.625,
+   "carrier": "bgk",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.30000000000000004,
+   "Lambda_product": 0.09000000000000002,
+   "target_product": 0.09000000000000002,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.625,
+   "carrier": "trt_c",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.6249999999999999,
+   "Lambda_product": 0.1875,
+   "target_product": 0.1875,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.625,
+   "carrier": "trt_d2",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.6510416666666665,
+   "Lambda_product": 0.19531249999999997,
+   "target_product": 0.1953125,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.75,
+   "carrier": "bgk",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.30000000000000004,
+   "Lambda_product": 0.09000000000000002,
+   "target_product": 0.09000000000000002,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.75,
+   "carrier": "trt_c",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.6249999999999999,
+   "Lambda_product": 0.1875,
+   "target_product": 0.1875,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.75,
+   "carrier": "trt_d2",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.9374999999999999,
+   "Lambda_product": 0.28125,
+   "target_product": 0.28125,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.875,
+   "carrier": "bgk",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.30000000000000004,
+   "Lambda_product": 0.09000000000000002,
+   "target_product": 0.09000000000000002,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.875,
+   "carrier": "trt_c",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.6249999999999999,
+   "Lambda_product": 0.1875,
+   "target_product": 0.1875,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 8,
+   "delta": 0.875,
+   "carrier": "trt_d2",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 1.2760416666666665,
+   "Lambda_product": 0.3828125,
+   "target_product": 0.3828125,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.125,
+   "carrier": "bgk",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.30000000000000004,
+   "Lambda_product": 0.09000000000000002,
+   "target_product": 0.09000000000000002,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.125,
+   "carrier": "trt_c",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.6249999999999999,
+   "Lambda_product": 0.1875,
+   "target_product": 0.1875,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.125,
+   "carrier": "trt_d2",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.026041666666666664,
+   "Lambda_product": 0.0078125,
+   "target_product": 0.0078125,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.25,
+   "carrier": "bgk",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.30000000000000004,
+   "Lambda_product": 0.09000000000000002,
+   "target_product": 0.09000000000000002,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.25,
+   "carrier": "trt_c",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.6249999999999999,
+   "Lambda_product": 0.1875,
+   "target_product": 0.1875,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.25,
+   "carrier": "trt_d2",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.10416666666666666,
+   "Lambda_product": 0.03125,
+   "target_product": 0.03125,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.375,
+   "carrier": "bgk",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.30000000000000004,
+   "Lambda_product": 0.09000000000000002,
+   "target_product": 0.09000000000000002,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.375,
+   "carrier": "trt_c",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.6249999999999999,
+   "Lambda_product": 0.1875,
+   "target_product": 0.1875,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.375,
+   "carrier": "trt_d2",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.23437499999999997,
+   "Lambda_product": 0.0703125,
+   "target_product": 0.0703125,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.5,
+   "carrier": "bgk",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.30000000000000004,
+   "Lambda_product": 0.09000000000000002,
+   "target_product": 0.09000000000000002,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.5,
+   "carrier": "trt_c",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.6249999999999999,
+   "Lambda_product": 0.1875,
+   "target_product": 0.1875,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.5,
+   "carrier": "trt_d2",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.41666666666666663,
+   "Lambda_product": 0.125,
+   "target_product": 0.125,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.625,
+   "carrier": "bgk",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.30000000000000004,
+   "Lambda_product": 0.09000000000000002,
+   "target_product": 0.09000000000000002,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.625,
+   "carrier": "trt_c",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.6249999999999999,
+   "Lambda_product": 0.1875,
+   "target_product": 0.1875,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.625,
+   "carrier": "trt_d2",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.6510416666666665,
+   "Lambda_product": 0.19531249999999997,
+   "target_product": 0.1953125,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.75,
+   "carrier": "bgk",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.30000000000000004,
+   "Lambda_product": 0.09000000000000002,
+   "target_product": 0.09000000000000002,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.75,
+   "carrier": "trt_c",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.6249999999999999,
+   "Lambda_product": 0.1875,
+   "target_product": 0.1875,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.75,
+   "carrier": "trt_d2",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.9374999999999999,
+   "Lambda_product": 0.28125,
+   "target_product": 0.28125,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.875,
+   "carrier": "bgk",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.30000000000000004,
+   "Lambda_product": 0.09000000000000002,
+   "target_product": 0.09000000000000002,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.875,
+   "carrier": "trt_c",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 0.6249999999999999,
+   "Lambda_product": 0.1875,
+   "target_product": 0.1875,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  },
+  {
+   "N": 16,
+   "delta": 0.875,
+   "carrier": "trt_d2",
+   "Lambda_plus": 0.30000000000000004,
+   "Lambda_minus": 1.2760416666666665,
+   "Lambda_product": 0.3828125,
+   "target_product": 0.3828125,
+   "product_ok": true,
+   "nu_effective": 0.10000000000000002,
+   "nu_reference": 0.1,
+   "nu_ok": true
+  }
+ ],
+ "all_reference_routes_consistent": true
+}

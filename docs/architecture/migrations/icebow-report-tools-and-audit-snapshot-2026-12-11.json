@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "main_revision": "6cbe6b9cab105ab2755d35a45ec35196ae776f5e",
+  "main_tree": "ac51adaa7baa82c4f1b03d60370fb3cef1cd9c99",
+  "previous_draft_head": "f71b544f1ea297965197d81b9dd2126bc9380afe",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_main": 314,
+  "tracked_scripts_previous_draft": 313,
+  "tracked_scripts_candidate": 312,
+  "entries": [
+    {
+      "old_path": "scripts/icebow_lbm_report.py",
+      "new_path": "development/verification/icebow_report_tools/icebow_lbm_report.py",
+      "original_git_blob": "d4ec31146acee614971904d50613b982abd49008",
+      "original_sha256": "2e7bdbe1baeae4784d45c08d73cfe815b361ae0cad10170062a3bb08cb545350",
+      "candidate_sha256": "2e7bdbe1baeae4784d45c08d73cfe815b361ae0cad10170062a3bb08cb545350",
+      "original_size_bytes": 40660,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/6cbe6b9cab105ab2755d35a45ec35196ae776f5e/scripts/icebow_lbm_report.py",
+      "byte_identical": true,
+      "compatibility_command": "scripts/icebow_lbm_report.py"
+    },
+    {
+      "old_path": "scripts/icebow_platform_report.py",
+      "new_path": "development/verification/icebow_report_tools/icebow_platform_report.py",
+      "original_git_blob": "453dce697ae4c05e34ffaa4442f400d9961f45f5",
+      "original_sha256": "0bd5dd31650f8cb0330f0786c5d8d9bca426d027b807a93903d78656b403a28c",
+      "candidate_sha256": "0bd5dd31650f8cb0330f0786c5d8d9bca426d027b807a93903d78656b403a28c",
+      "original_size_bytes": 16855,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/6cbe6b9cab105ab2755d35a45ec35196ae776f5e/scripts/icebow_platform_report.py",
+      "byte_identical": true,
+      "compatibility_command": null
+    },
+    {
+      "old_path": "scripts/icebow_report_assets.py",
+      "new_path": "development/verification/icebow_report_tools/icebow_report_assets.py",
+      "original_git_blob": "08a22cb368f4c386901583dc59f397dad35edafc",
+      "original_sha256": "a898af9b57b75329abc5e38ecc71dd2acb417e3b0174e079779d71ebb3635301",
+      "candidate_sha256": "a898af9b57b75329abc5e38ecc71dd2acb417e3b0174e079779d71ebb3635301",
+      "original_size_bytes": 17381,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/6cbe6b9cab105ab2755d35a45ec35196ae776f5e/scripts/icebow_report_assets.py",
+      "byte_identical": true,
+      "compatibility_command": "scripts/icebow_report_assets.py"
+    },
+    {
+      "old_path": "scripts/publish_icebow_report.py",
+      "new_path": "development/verification/icebow_report_tools/publish_icebow_report.py",
+      "original_git_blob": "8978d144b6ecfed3193f2cad9a307104d1c4b42c",
+      "original_sha256": "98253d75be0df06ec4dcf376e162a7e6ead99cb85c79d1653e17b862f420c604",
+      "candidate_sha256": "98253d75be0df06ec4dcf376e162a7e6ead99cb85c79d1653e17b862f420c604",
+      "original_size_bytes": 3625,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/6cbe6b9cab105ab2755d35a45ec35196ae776f5e/scripts/publish_icebow_report.py",
+      "byte_identical": true,
+      "compatibility_command": "scripts/publish_icebow_report.py"
+    }
+  ],
+  "byte_identical_published_reports": {
+    "docs/icebow_family_geometry_gate.md": "0f448d5f91912a783bf527fa6ddd8b18bba99db24ee9bb630e3260566c86c657",
+    "docs/icebow_bow_resistance_lbm.md": "fc38f0b58c994f186269da5c1d0925b3e9ea796470793c4db81eac5f938df655"
+  },
+  "dependencies": {
+    "r1": [
+      "Python standard library",
+      "artifacts/icebow_family_r1"
+    ],
+    "r2": [
+      "NumPy",
+      "Matplotlib",
+      "artifacts/icebow_lbm_r2"
+    ],
+    "publication": "The archived publisher still accepts --dry-run. Live submission requires authorized platform credentials."
+  },
+  "compatibility": "Both renderer commands and the documented publication command delegate with the same arguments, working directory and exit status. The offline R1 platform payload helper had no tracked caller and is pinned to its prior revision. The two published simulation commands keep their original paths.",
+  "compatibility_verification": "All four old and relocated --help outputs match byte-for-byte; all three public forwarders match their old commands. No original campaign inputs were replaced and no publication was attempted.",
+  "missing_original_campaign_outputs": [
+    "artifacts/icebow_family_r1/acceptance.json",
+    "artifacts/icebow_family_r1/members.json",
+    "artifacts/icebow_family_r1/voxel_study.json",
+    "artifacts/icebow_family_r1/resistance_sensitivity.json",
+    "artifacts/icebow_family_r1/manifest.json",
+    "artifacts/icebow_lbm_r2/report.json",
+    "artifacts/icebow_lbm_r2/figures.json",
+    "artifacts/icebow_lbm_r2/sphere_validation.json",
+    "artifacts/icebow_lbm_r2/sphere_resolution.json"
+  ],
+  "missing_original_lbm_report_figures": [
+    "docs/figures/fig1_drag_history.png",
+    "docs/figures/fig2_ct_vs_alpha.png",
+    "docs/figures/fig3_grid_ladder.png",
+    "docs/figures/fig4_sensitivity_split.png",
+    "docs/figures/fig5_sdf_consistency.png",
+    "docs/figures/fig6_reynolds.png",
+    "docs/figures/fig7_field_slices.png"
+  ],
+  "audit_snapshot_refresh": {
+    "failed_ci_job": "https://github.com/cxs503/TensorLBM/actions/runs/48622710812/job/149425055058",
+    "snapshot_week": "2026-W50",
+    "provenance": "Reused the byte-identical correction independently verified on PR #3380.",
+    "change": "The bounded free_energy_multiphase test path sample includes the closed-channel test introduced on main. No grade, score, or threshold changed.",
+    "paths": {
+      "docs/tensorlbm_maturity_m15617.sql": {
+        "previous_sha256": "a58478abc3e9ccf78c2b0f2662542e5b7404351938dea7d26a032115a9160043",
+        "candidate_sha256": "984633ab9151154967a7ac5dad5371c1945cfc29292fe95e7f541c417023dab1"
+      },
+      "docs/tensorlbm_maturity_m15912.sql": {
+        "previous_sha256": "a58478abc3e9ccf78c2b0f2662542e5b7404351938dea7d26a032115a9160043",
+        "candidate_sha256": "984633ab9151154967a7ac5dad5371c1945cfc29292fe95e7f541c417023dab1"
+      }
+    }
+  },
+  "scientific_acceptance": "Not evaluated. This batch moves report tooling and repairs CI snapshot drift."
+}

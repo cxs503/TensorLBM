@@ -15,7 +15,8 @@
   "documentation": [
     "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/README.md",
     "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/REPORT.md",
-    "docs/m31247/analysis.md"
+    "docs/m31247/analysis.md",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/evidence/m31247-cj9832/REPORT.md"
   ],
   "reference_files": [
     "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/case.json"
@@ -28,7 +29,8 @@
   ],
   "results": [
     "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/verdict.json",
-    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/evidence/cpu-cli-smoke-2026-12-11.json"
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/evidence/cpu-cli-smoke-2026-12-11.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/evidence/m31247-cj9832/verdict.json"
   ],
   "evidence": [
     "docs/architecture/migrations/m31247-sphere-evidence-2026-12-11.json"

@@ -6,6 +6,11 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P127W2-N04 compressible-flow ledger](migrations/p127w2-n04-compressible-boom-toolchain-2026-12-11.json)
+places the airfoil runner with its case and archives the historical payload builder.
+The published command, report and six figures remain accessible. The original
+raw run files are absent from the inspected main tree.
+
 The [m31196 sphere comparison ledger](migrations/m31196-sphere-cg-intake-2026-12-10.json)
 archives the timing probe and distinguishes the two historical comparison points
 from the four-Reynolds sweep whose output is missing.
@@ -49,6 +54,10 @@ fresh physics output away from the tracked evidence paths.
 The [m31252 MDF evidence ledger](migrations/m31252-mdf-evidence-protection-2026-12-10.json)
 restores the original m31214 evidence beside the case after the shared path
 was reused. It records the separate 4000-step replay and output isolation.
+
+The [m31256 stratified Poiseuille ledger](migrations/m31256-stratified-poiseuille-reproduction-2026-12-10.json)
+keeps the published model comparison and records a new 20000-step paired
+replay. The original spurious-current gate still fails.
 
 The [m31062 and m30997 evidence intake ledger](migrations/m31062-m30997-concurrent-intake-2026-12-09.json)
 archives the Re=10 sphere audit renderer, preserves its three figure URLs
@@ -767,3 +776,11 @@ The ledger records the two unavailable original inputs and the retained
 The [m17855 board-audit helper ledger](migrations/m17855-private-audit-helpers-2026-12-10.json)
 archives the private database and publication helpers alongside their verdicts.
 The published report and probe keep their existing paths.
+
+The [m30182 wall-shear ledger](migrations/m30182-wall-shear-intake-2026-12-10.json)
+places the private publisher with the historical audit and registers both
+preserved summaries. The raw cluster result and two plots remain unavailable.
+
+The [historical campaign publishers ledger](migrations/historical-platform-publication-2026-12-11.json)
+places four mission-specific publication helpers under development and keeps
+the four published report URLs. The ledger records the original runtime dependencies.
