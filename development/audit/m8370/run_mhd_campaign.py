@@ -12,7 +12,7 @@ Writes, under ``--outdir`` (default ``artifacts/mhd_hartmann``):
 
 Usage::
 
-    python scripts/run_mhd_campaign.py --outdir artifacts/mhd_hartmann --workers 6
+    python development/audit/m8370/run_mhd_campaign.py --outdir artifacts/mhd_hartmann --workers 6
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ import numpy as np
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("MKL_NUM_THREADS", "1")
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 import matplotlib  # noqa: E402
 
