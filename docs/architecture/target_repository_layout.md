@@ -6,6 +6,8 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [IN28-N03 conjugate heat-transfer ledger](migrations/in28-n03-cht-toolchain-2026-12-13.json) archives the verifier and renderer together, keeps the published report and module guide at their existing paths, and records the missing original output bundle.
+
 The [P127W2-N04 compressible-flow ledger](migrations/p127w2-n04-compressible-boom-toolchain-2026-12-11.json)
 places the airfoil runner with its case and archives the historical payload builder.
 The published command, report and six figures remain accessible. The original
