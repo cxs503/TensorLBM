@@ -1,6 +1,6 @@
 # TensorLBM 不变性合格证 · 成熟化复检（P493-N02）
 
-节点：**P493-N02** · 模块：`src/tensorlbm/invariance/` · 驱动：`scripts/run_invariance_campaign_p493.py` · 本文件由 `scripts/make_invariance_report_p493.py` 从 `artifacts/invariance/P493-N02/report.json` 自动生成（零手抄）。
+节点：**P493-N02** · 模块：`src/tensorlbm/invariance/` · 驱动：`benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py` · 本文件由 `benchmarks/invariance_p493_n02/make_invariance_report_p493.py` 从 `artifacts/invariance/P493-N02/report.json` 自动生成（零手抄）。
 
 证据分级：REAL（真实算法 + 机器判据）· 提交 `5a2ab2219f80` · 主机 `36cb7828dbd5` (loongarch64) · numpy 2.4.6 · 2026-11-10T14:02:21Z
 
@@ -54,8 +54,8 @@
 - 求解器：`tensorlbm.invariance.solver.D2Q9Solver`（纯 NumPy，BGK/TRT(magic=3/16)，Guo 二阶体力，Bouzidi 插值反弹壁面，解析 SDF 求壁距分数 q）。
 - 诊断：`tensorlbm.invariance.diagnostics`（密度门禁、壁面滑移/有效壁面位移 δ、误差沿壁距分带）。
 - 判据：`tensorlbm.invariance.acceptance`（C1…C10，全部由测量量自动裁决）。
-- 驱动：`python scripts/run_invariance_campaign_p493.py --case all --workers N`；每个工件落 JSON + 自身 SHA-256；`--case report` 汇总判据。
-- 图：`python scripts/make_invariance_report_p493.py`（matplotlib，读 report.json）。
+- 驱动：`python benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --case all --workers N`；每个工件落 JSON + 自身 SHA-256；`--case report` 汇总判据。
+- 图：`python benchmarks/invariance_p493_n02/make_invariance_report_p493.py`（matplotlib，读 report.json）。
 
 ## 3. 计算结果
 
@@ -181,14 +181,14 @@
 ## 5. 复现命令
 
 ```bash
-python scripts/run_invariance_campaign_p493.py --case periodic --workers 8
-python scripts/run_invariance_campaign_p493.py --case poiseuille --workers 16
-python scripts/run_invariance_campaign_p493.py --case cylinder --workers 8
-python scripts/run_invariance_campaign_p493.py --case galilean --workers 6
-python scripts/run_invariance_campaign_p493.py --case bulk --workers 4
-python scripts/run_invariance_campaign_p493.py --case repro
-python scripts/run_invariance_campaign_p493.py --case report
-python scripts/make_invariance_report_p493.py
+python benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --case periodic --workers 8
+python benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --case poiseuille --workers 16
+python benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --case cylinder --workers 8
+python benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --case galilean --workers 6
+python benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --case bulk --workers 4
+python benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --case repro
+python benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --case report
+python benchmarks/invariance_p493_n02/make_invariance_report_p493.py
 ```
 
 ## 6. 误差判定（关键量 vs 基准，逐项回答「是否<3%」）

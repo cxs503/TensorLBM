@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "base_main": "a7c19ce002afaf4c339986c8eac56765002fbc88",
+  "base_main_tree": "f5f263b096f2fc700189383b2fdf512312fecaea",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 298,
+  "tracked_scripts_after": 295,
+  "entries": [
+    {
+      "old_path": "scripts/run_invariance_campaign_p493.py",
+      "new_path": "benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py",
+      "original_git_blob": "df64ff14bb91f80d9647f302f27fecb62f14767b",
+      "original_sha256": "0467421f3bd465a8b8eae016cd92b4819472eb8f3425557b7baf424616189c5d",
+      "candidate_git_blob": "1b56bbefc12d80853b3b44193d085571cf9cb40f",
+      "candidate_sha256": "349470e053121459b0d1da156de45e4dac6c98a73d4257dec2b898ec1b912433",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/a7c19ce002afaf4c339986c8eac56765002fbc88/scripts/run_invariance_campaign_p493.py"
+    },
+    {
+      "old_path": "scripts/run_invariance_legacy_p493.py",
+      "new_path": "benchmarks/invariance_p493_n02/run_invariance_legacy_p493.py",
+      "original_git_blob": "1060c75d675ae1101187daf2941804470590fa23",
+      "original_sha256": "e1527d31541316d0772b9256744224a9849558204acdc8e30badc828a51ec03f",
+      "candidate_git_blob": "f8eea59b4f66b240d81524705aee833375f02d60",
+      "candidate_sha256": "f012eabf182e5178c2bc396ca0b6f73fbca85b1343d394056bad64cce61d3cde",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/a7c19ce002afaf4c339986c8eac56765002fbc88/scripts/run_invariance_legacy_p493.py"
+    },
+    {
+      "old_path": "scripts/make_invariance_report_p493.py",
+      "new_path": "benchmarks/invariance_p493_n02/make_invariance_report_p493.py",
+      "original_git_blob": "9227d55160f2a18e9471c4b6096eee3e97c4c28c",
+      "original_sha256": "70dd1b571f40f12ed2a7cce41248d72e2f866e09f1dd092944f80be6e960e376",
+      "candidate_git_blob": "02b8ecc69b4dc41025c44aae3057765163317edb",
+      "candidate_sha256": "752911f406e34c034029a84399a583fade0671482c62287b1b33a70b65448f29",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/a7c19ce002afaf4c339986c8eac56765002fbc88/scripts/make_invariance_report_p493.py"
+    },
+    {
+      "old_path": "docs/P493_N02_INVARIANCE_MATURITY.md",
+      "new_path": "docs/P493_N02_INVARIANCE_MATURITY.md",
+      "original_git_blob": "64e7980abf4f459c64b2ca696e0713ffbc5d0843",
+      "original_sha256": "2d84d346d3c0ca894ae70f773b2c78648994661e662580c5bb2b57c306c30d20",
+      "candidate_git_blob": "a10c50daa1aca3719073b670250e8ae8aa36cb18",
+      "candidate_sha256": "ef07911a5b62360019301968f136795fc124a8c03ff176de5b763775210263fa",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/a7c19ce002afaf4c339986c8eac56765002fbc88/docs/P493_N02_INVARIANCE_MATURITY.md"
+    },
+    {
+      "old_path": "benchmarks/invariance_p493_n02/benchmark_case.json",
+      "new_path": "benchmarks/invariance_p493_n02/benchmark_case.json",
+      "original_git_blob": "9981bfcc45992b7f4c05aab9cede33c6e2004b1e",
+      "original_sha256": "1898de96e538b82347d60f60ff4a7fe4f4dfb3f487111461eb81eb46d0ea23e1",
+      "candidate_git_blob": "be6a85c733fc1378d5b58ee86fb8c10e8a490c7b",
+      "candidate_sha256": "61324f806158f8c87690724454ff226f6a5aaf1e79751316cf809905e102435f",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/a7c19ce002afaf4c339986c8eac56765002fbc88/benchmarks/invariance_p493_n02/benchmark_case.json"
+    },
+    {
+      "old_path": "tests/test_invariance_p493.py",
+      "new_path": "tests/test_invariance_p493.py",
+      "original_git_blob": "b5934692a7caa49df3748ee3c06548217576b96b",
+      "original_sha256": "7da777788d587398eacf3faf2168edf73c9445af8e787a995e7926449fec40ab",
+      "candidate_git_blob": "5a935acd831b7345e142940bc133cfe05e9951a8",
+      "candidate_sha256": "588e78ba48baf29d1057f126470d4d0829349c482a8bf9d47b2e683b33a9fe54",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/a7c19ce002afaf4c339986c8eac56765002fbc88/tests/test_invariance_p493.py"
+    }
+  ],
+  "compatibility": {
+    "stable_report": "docs/P493_N02_INVARIANCE_MATURITY.md",
+    "published_figures": "The five existing docs/figures assets referenced by benchmark_case.json retain their paths and bytes.",
+    "command": "python benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --help",
+    "outputs": [
+      "artifacts/invariance/P493-N02/",
+      "docs/P493_N02_INVARIANCE_MATURITY.md"
+    ],
+    "dependencies": [
+      "Canonical src/tensorlbm/invariance",
+      "NumPy",
+      "Matplotlib for the report"
+    ],
+    "historical_paths": "Old script paths are bound to the base revision in entries. Use the report or case manifest for current paths.",
+    "raw_evidence_gap": "The original per-run JSON and raw numerical histories remain unavailable. The archived publication payload and recovered figures are unchanged."
+  },
+  "scientific_acceptance": "not_evaluated",
+  "static_checks": "Normalized Python ASTs match after reversing the location and command strings, dropping the report renderer's unused math import, and normalizing constant-only f-strings."
+}

@@ -19,8 +19,8 @@ host, timings) and the SHA-256 of the artefact itself.
 
 Usage
 -----
-    python scripts/run_invariance_campaign_p493.py --case all --workers 16
-    python scripts/run_invariance_campaign_p493.py --case report
+    python benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --case all --workers 16
+    python benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --case report
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.invariance import (  # noqa: E402
