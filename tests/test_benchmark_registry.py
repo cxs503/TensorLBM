@@ -922,6 +922,29 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertEqual(len(mpi_round2_paths), 5)
         self.assertEqual(mpi_round2["scientific_acceptance"], "not_evaluated")
         variant = records[mpi_round2["case_id"]]["variants"][0]
+        mpi_tools_path = "docs/architecture/migrations/mpi-ghost-r2-case-tools-2026-12-12.json"
+        mpi_tools = json.loads((ROOT / mpi_tools_path).read_text())
+        self.assertEqual(mpi_tools["scientific_acceptance"], "not_evaluated")
+        self.assertIn(mpi_tools_path, variant["evidence"])
+        mpi_tools_by_path = {row["original"]["path"]: row for row in mpi_tools["entries"]}
+        self.assertEqual(mpi_tools_by_path.keys(), mpi_round2_tools.keys())
+        for path, row in mpi_tools_by_path.items():
+            original = mpi_round2_tools[path]["candidate"]
+            for key in ("git_blob", "sha256", "size_bytes"):
+                self.assertEqual(row["original"][key], original[key])
+            for artifact in (
+                {**original, "path": row["preserved_original"]},
+                row["canonical"],
+                row["compatibility_cli"],
+            ):
+                raw = (ROOT / artifact["path"]).read_bytes()
+                self.assertEqual(len(raw), artifact["size_bytes"], artifact["path"])
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), artifact["sha256"])
+                blob = f"blob {len(raw)}\0".encode() + raw
+                self.assertEqual(hashlib.sha1(blob).hexdigest(), artifact["git_blob"])
+            self.assertIn(row["preserved_original"], variant["evidence"])
+            self.assertIn(row["canonical"]["path"], variant["source"])
+            self.assertIn(row["compatibility_cli"]["path"], variant["source"])
         self.assertIn(mpi_round2_path, variant["evidence"])
         for report in mpi_round2["stable_reports"]:
             self.assertIn(report["path"], variant["documentation"])
@@ -1078,7 +1101,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), report["original_sha256"])
             elif path in mpi_round2_tools:
                 entry = mpi_round2_tools.pop(path)
-                raw = (ROOT / path).read_bytes()
+                raw = (ROOT / mpi_tools_by_path[path]["preserved_original"]).read_bytes()
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), entry["candidate"]["sha256"])
                 for edit in reversed(entry["path_edits"]):
                     after = edit["after"].encode()

@@ -50,7 +50,8 @@
         "git_blob": "6ea21dae83f0f1db6bf4fff954a9bd5634224c39",
         "sha256": "9eb19164c07ba342cca8128c75fe8a9f1b856aba0eabbf833d4b9e45598dd63d",
         "size_bytes": 441
-      }
+      },
+      "preserved_original": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/tool_snapshots/run_xval.py.txt"
     },
     {
       "original": {
@@ -70,7 +71,8 @@
         "git_blob": "799ab5e4251f1b91452b0981257b56f8507efcee",
         "sha256": "6427058202346a7d6301c9a67403c2837114f2a86e1486dd46e2308c25ecc7d6",
         "size_bytes": 409
-      }
+      },
+      "preserved_original": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/tool_snapshots/make_artifacts.py.txt"
     }
   ],
   "retained_published_paths": [
@@ -169,5 +171,6 @@
   },
   "remaining_root_dependencies": [
     "xval retains published report URLs, CLI compatibility commands and the original R1 CSV in this cohort. Other active campaigns and publications also retain paths under that root."
-  ]
+  ],
+  "scientific_acceptance": "not_evaluated"
 }
