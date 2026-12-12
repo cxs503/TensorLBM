@@ -1,0 +1,91 @@
+{
+ "case": "LBM-MCMP-POISEUILLE-REFINED",
+ "mission_id": 31523,
+ "geometry": {
+  "ny": 33,
+  "H_eff": 31.0,
+  "f": 0.5,
+  "h_interface": 15.5
+ },
+ "viscosities": {
+  "nu_lower": 0.16666666666666666,
+  "nu_upper": 0.08333333333333333,
+  "M": 0.5
+ },
+ "path_A_repo_helper": {
+  "source": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille",
+  "Q_total": 1.0240656250000009,
+  "Q_lower": 0.46548437500000006,
+  "Q_upper": 0.5585812500000009,
+  "u_interface_at_row_floor_h": 0.047625000000000015,
+  "stress_jump": 0.0,
+  "note": "the helper's sampled profile is offset by half a cell w.r.t. the physical rows (physical row j sits at height j-0.5); the integrated Q values are exact"
+ },
+ "path_B_linear_algebra": {
+  "Q_total": 1.0240656222070943,
+  "u_max": 0.05005208333333336,
+  "u_interface": 0.048050000000000016
+ },
+ "path_C_shooting": {
+  "Q_total": 1.0240655551773394,
+  "u_max": 0.05005208133124882,
+  "u_interface": 0.04804999999999837
+ },
+ "path_D_single_phase_limit": {
+  "note": "M -> 1 must reduce to the parabola u = G y (H-y) / (2 nu); the M=1 run is compared with the closed form AND with the sibling verified F05 reference values",
+  "Q_total_M1_repo": 0.7447750000000001,
+  "Q_total_parabola_M1": 0.7447750000000001,
+  "u_max_parabola_M1": 0.03603750000000001,
+  "f05_sibling": {
+   "note": "sibling verified case LBM-MCMP-POISEUILLE-F05 (M=1, H=31, G=5e-5, nu=1/6)",
+   "u_max": 0.0360375,
+   "Q_total": 0.744775,
+   "source": "benchmarks/LBM-MCMP-POISEUILLE-F05/ref.json + case.json (verified refs)"
+  }
+ },
+ "spread": {
+  "Q_total_rel_spread_AB": 2.7272730423692295e-09,
+  "Q_total_rel_spread_AC": 6.818182324048573e-08,
+  "u_max_rel_spread_BC": 4.0000025704637046e-08,
+  "u_interface_rel_spread_AB": 3.4225137465683015e-14,
+  "M1_limit_Q_rel_diff": 0.0,
+  "M1_limit_u_max_rel_diff": 0.0010405827263268207,
+  "F05_sibling_Q_rel_diff": 1.4906824539292493e-16,
+  "F05_sibling_u_max_rel_diff": 0.0010405827263266284
+ },
+ "interface_placement": {
+  "half_formula": "half = f*H + 0.5 (float tanh centre)",
+  "half": 16.0,
+  "fraction_of_H": 0.5,
+  "exact": true,
+  "note": "the tanh centre row maps to the physical height h = half - 0.5 = f*H above the bottom no-slip plane, i.e. the interface starts exactly at fraction f"
+ },
+ "bibliography_audit": [
+  {
+   "key": "design_citation",
+   "as_designed": "Huang, Krafcyk, Luo (2011), J. Comput. Phys. 230:2429-2444, Eq. 15-18",
+   "verified": "Huang, Haibo; Krafczyk, Manfred; Lu, Xiyun (2011), 'Forcing term in single-phase and Shan-Chen-type multiphase lattice Boltzmann models', Physical Review E 84, 046710",
+   "doi": "10.1103/PhysRevE.84.046710",
+   "verification": "Crossref REST API record for the DOI (author list, venue, volume, year) + the APS abstract page (journals.aps.org/pre/abstract/10.1103/PhysRevE.84.046710), both retrieved 2026-12-11",
+   "content_check": "The abstract compares five forcing schemes (Shan-Chen, He et al., Guo, Kupershtokh) for single-phase and Shan-Chen-type multiphase LBM and quantifies the resulting surface-tension error vs tau. It contains NO layered-Poiseuille analytical solution and NO 0.005 spurious-current threshold.",
+   "consequence": "The design spec's attribution is corrected (venue/volume/pages and the third author's name: Krafczyk, Lu -- not Krafcyk, Luo). The numeric values 0.5 / 0.0 are re-derived from the closed-form two-layer Poiseuille solution (paths A-D below); the 0.005 threshold is re-attributed to the in-repo GAP ledger criterion 3. NO value is relaxed."
+  },
+  {
+   "key": "threshold_citation",
+   "as_designed": "stability analysis, Huang-Krafcyk-Luo 2011",
+   "verified": "GAP-LBM-MCMP-POISEUILLE criterion 3 (spurious-current gate): S / u_max,mix < 0.005 -- docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md line 87; machine row tensor_case_pool.case_code='MCMP-LAYERED-POISEUILLE' (ref_source='Huang-Krafczyk-Luo 2011 \u89e3\u6790', tol_policy='<5%', linked_anchor='GAP-LBM-MCMP-POISEUILLE', status='pending')",
+   "doi": null,
+   "verification": "repo file read (2026-12-11) + read-only platform DB row query (psql)",
+   "content_check": "the 0.005 U_max criterion is the predeclared acceptance band of the GAP family (an acceptance threshold, not a measured value); it is kept unchanged",
+   "consequence": "attribution corrected; threshold value 0.005 unchanged and NOT relaxed"
+  }
+ ],
+ "ref_values_used": {
+  "interface_position": 0.5,
+  "flow_rate_interface_advection": 0.0,
+  "spurious_current_threshold": 0.005,
+  "Q_total_analytic": 1.0240656250000009,
+  "u_max_analytic": 0.05005208333333336,
+  "u_interface_analytic": 0.048050000000000016
+ }
+}
