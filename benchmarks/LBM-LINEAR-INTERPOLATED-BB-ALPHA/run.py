@@ -165,9 +165,23 @@ def verify_refs(n_list: list[int], deltas: list[float]) -> dict:
     }
 
     # ---- R0: read the sources the refs point to ---------------------------- #
-    oss = Path("/root/oss-cache/pylbm/tests/test_linear_bounce_back.py")
-    if oss.is_file():
+    cache = os.environ.get("PYLBM_CACHE")
+    oss = (Path(cache) if cache is not None else Path.home() / "oss-cache" / "pylbm") / (
+        "tests/test_linear_bounce_back.py"
+    )
+    try:
         txt = oss.read_text()
+    except (FileNotFoundError, PermissionError):
+        if cache is not None:
+            raise
+        out["sources"]["oss_test"] = {
+            "path": str(oss),
+            "available": False,
+            "fallback": "in-repo quotation: "
+            "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/"
+            "run_xval.py docstring + REPORT_V5.md §1",
+        }
+    else:
         out["sources"]["oss_test"] = {
             "path": str(oss),
             "sha256": _sha(oss),
@@ -192,15 +206,6 @@ def verify_refs(n_list: list[int], deltas: list[float]) -> dict:
                 )
             ),
         }
-    else:
-        out["sources"]["oss_test"] = {
-            "path": str(oss),
-            "available": False,
-            "fallback": "in-repo quotation: "
-            "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/"
-            "run_xval.py docstring + REPORT_V5.md §1",
-        }
-
     prereg = REPO / "xval" / "XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME" / "PREREG.md"
     if prereg.is_file():
         txt = prereg.read_text()

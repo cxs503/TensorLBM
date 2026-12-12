@@ -106,7 +106,9 @@ from residual drift), **S2** `N = 8` vs `16`, **S3** carrier.
 
 ## R1 判定（2026-12-11，mission 31407）
 
-**FAIL**（honest-FAIL；详见 `verdict.json`，论文级报告见平台 `/tensor/reports` id 30673）
+**FAIL**（论文级报告见平台 `/tensor/reports` id 30673）。Git 中保留
+[14 臂 S1 结果](artifacts/sweep_s1/results.json)及[对应判定](artifacts/sweep_s1/comparison.json)。
+下列 168 臂统计来自历史报告，完整扫参数据未随之全部入库。
 
 | gate | 量 | 基准 | 实测 | 判定 |
 |---|---|---|---|---|
@@ -134,6 +136,8 @@ from residual drift), **S2** `N = 8` vs `16`, **S3** carrier.
   predeclared decision/gate/controls/sensitivity/stopping rule);
 * `run.py` — one-click driver (sweep + reference verification + comparison +
   figures + verdict);
-* `verdict.json` — R1 verdict (PASS/FAIL + ref/got/rel_error + artifacts);
-* `artifacts/sweep/` — `results.json` (all arms), `table.csv`,
-  `comparison.json`, `reference_recompute.json`, `figures/*.png`.
+* [`verdict.json`](verdict.json) — R3 spot-check verdict (mission 31492), with two arms
+  at `N=8, delta=0.375`. Its Q2 `rel_error` field records the ratio to the owner limit.
+* [`artifacts/sweep_s1/`](artifacts/sweep_s1) — the 14 retained R1 sensitivity arms,
+  comparison, reference recomputation and shards. The tracked `artifacts/sweep/results.json`
+  also contains 14 arms.

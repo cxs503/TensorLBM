@@ -15,7 +15,9 @@ reproduced with ``run.py`` (cluster, 24 shards).
 
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -54,6 +56,12 @@ def test_case_json_matches_driver():
 def test_reference_routes_are_self_consistent():
     """R1..R4 + geometry gate + carrier contract all pass on one configuration."""
     out = bench.verify_refs([8], [0.25])
+    if "PYLBM_CACHE" in os.environ:
+        source = Path(os.environ["PYLBM_CACHE"]) / "tests/test_linear_bounce_back.py"
+        record = out["sources"]["oss_test"]
+        assert Path(record["path"]) == source
+        assert record["sha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
+        assert record["verified"] is True
     assert out["all_reference_routes_consistent"] is True
     r = out["reference_routes"][0]
     assert r["R2_symbolic"]["residual_zero"] is True
@@ -66,22 +74,22 @@ def test_reference_routes_are_self_consistent():
         assert c["nu_ok"] is True
 
 
-def test_verdict_artifact_schema():
-    """The published verdict keeps the schema the platform gate expects."""
-    p = CASE_DIR / "verdict.json"
-    if not p.exists():
-        pytest.skip("verdict not produced yet (run the benchmark first)")
+def strict_json(path: Path) -> dict:
+    def reject(const):
+        raise AssertionError(f"non-strict JSON constant in {path}: {const}")
 
-    # strict JSON: bare NaN / Infinity constants are rejected by the parser
-    def _reject(const):  # pragma: no cover
-        raise AssertionError(f"non-strict JSON constant in verdict.json: {const}")
+    return json.loads(path.read_text(), parse_constant=reject)
 
-    v = json.loads(p.read_text(), parse_constant=_reject)
-    assert v["verdict"] in ("PASS", "FAIL")
-    assert v["mission_id"] == bench.MISSION_ID
-    assert v["round"] == bench.ROUND
-    for key in ("ref", "got", "rel_error", "tolerance", "repro_cmd", "artifacts", "notes"):
-        assert key in v, key
+
+def test_round_one_retained_arms_reproduce_the_sensitivity_comparison():
+    """Reassemble the 14 tracked arms for mission 31407 using the declared gates."""
+    evidence = CASE_DIR / "artifacts" / "sweep_s1"
+    results = strict_json(evidence / "results.json")
+    assert results["mission_id"] == bench.MISSION_ID
+    assert len(results["cases"]) == 14
+    v = strict_json(evidence / "comparison.json")
+    assert v == bench._json_safe(bench.build_comparison(results["cases"]))
+    assert v["verdict"] == "FAIL"
     assert v["tolerance"]["rel_tol"] == bench.TOL_REL
     # the two gates must be evaluated against the two declared references
     assert "Q1_l2_rel_max_over_delta(bfl_par,trt_d2)" in v["got"]
@@ -91,4 +99,21 @@ def test_verdict_artifact_schema():
     # a diverged arm makes the sweep maximum infinite: it is reported as null
     # in strict JSON together with the diverged-arm list (never as Infinity)
     assert v["got"]["Q1_l2_rel_max_over_delta(bfl_par,trt_d2)"] is None
-    assert v["got"]["Q1_nonfinite_arm_count"] >= 0
+    assert v["got"]["Q1_nonfinite_arm_count"] == 1
+
+
+def test_published_round_three_spot_check_keeps_its_separate_scope():
+    v = strict_json(CASE_DIR / "verdict.json")
+    assert (v["mission_id"], v["round"], v["verdict"]) == (31492, 3, "FAIL")
+    for key in ("ref", "got", "rel_error", "tolerance", "repro_cmd", "artifacts", "notes"):
+        assert key in v, key
+    assert v["tolerance"]["rel_tol"] == bench.TOL_REL
+    q1 = "Q1_l2_rel(bfl_par,trt_d2,N=8,d=0.375)"
+    q2 = "Q2_l2_rel(bfl_par,bgk,N=8,d=0.375)"
+    assert v["got"][q1] > bench.REF_EXACTNESS
+    assert v["got"][q2] <= bench.REF_OWNER
+    assert v["rel_error"][q1] == pytest.approx(
+        abs(v["got"][q1] - bench.REF_EXACTNESS) / bench.REF_EXACTNESS
+    )
+    # R3 recorded Q2 as a ratio to the limit under the historical rel_error key.
+    assert v["rel_error"][q2] == pytest.approx(v["got"][q2] / bench.REF_OWNER)
