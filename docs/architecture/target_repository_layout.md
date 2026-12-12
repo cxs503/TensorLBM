@@ -379,6 +379,8 @@ The [Allen–Cahn pressure-evolution placement ledger](migrations/allen-cahn-pre
 
 The [m31561 papers and IBB evidence ledger](migrations/m31561-papers-and-ibb-evidence-2026-12-12.json) relocates the three creeping-sphere tools by case and restores the original IBB V5 receipts at their stable paths. The original creeping-sphere three-grid output is absent.
 
+The [P151-N01 ledger](migrations/p151-n01-d3q27-report-2026-12-13.json) archives the original D3Q27 campaign generator and registers the published report, its missing outputs, and pending production validation.
+
 ## Existing first-level directory disposition
 
 | Existing directory | Target | Constraint or decision |
