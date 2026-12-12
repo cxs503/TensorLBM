@@ -52,3 +52,8 @@ python scripts/analyze_naca0012_polar.py --dir artifacts/naca0012_polar
 ```
 
 <!-- PROVENANCE: artifacts/naca0012_polar/polar_summary.json (re_main=1000, grids=[64, 96, 128], slope_err_pct=-64.784, gci_cl_pct=59.262) -->
+
+## 历史证据与工具位置
+
+[完整历史报告](../../../docs/reports/naca0012_aero_polar.md)保留原判据和缺失证据。[迁移台账](../../../docs/architecture/migrations/naca0012-polar-case-tools-2026-12-12.json)记录案例工具、兼容入口与原始输入缺口。
+渲染器的默认输出位于 `artifacts/naca0012_polar/report-preview/`。

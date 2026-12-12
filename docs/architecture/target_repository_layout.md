@@ -474,6 +474,11 @@ moves seven byte-identical campaign scripts under development and indexes the
 existing report and its failed criteria. The original run data and figures are
 missing from the delivery and main trees.
 
+The [NACA0012 polar tool ledger](migrations/naca0012-polar-case-tools-2026-12-12.json)
+places the six subsonic polar tools with the pending benchmark. The published
+reports and three referenced commands retain their paths. The original case
+grids, summary and figures remain unavailable in Git.
+
 ## Second-level placement
 
 The [Shan–Chen Laplace evidence index ledger](migrations/shan-chen-laplace-evidence-index-2026-11-28.json)

@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "base_main": "703a2410172207162a8139fb779b173b74ac99f4",
+  "base_tree": "b9408e5993b73e6ede4f61f58e1a5271f42952d7",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 303,
+  "tracked_scripts_after": 300,
+  "case_path": "benchmarks/pending/naca0012_aero_polar",
+  "entries": [
+    {
+      "original": {
+        "path": "scripts/_validate_cluster.py",
+        "sha256": "49a2b7845123724c8f950de1c44e124bdbda44cc4bb995e4374aa7c256e00ccb",
+        "git_blob": "58f29fa9f9fb6b46e0538b8a124b38bb4eea182e",
+        "size_bytes": 2957
+      },
+      "canonical": {
+        "path": "benchmarks/pending/naca0012_aero_polar/_validate_cluster.py",
+        "sha256": "1a792f479104bd0af561b08a7b8fd6cd389c4a27837730a7872371da1dc5f81e",
+        "git_blob": "da686c6560c506c82120a2fd2490dd86eb6cbc32",
+        "size_bytes": 3143
+      },
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/703a2410172207162a8139fb779b173b74ac99f4/scripts/_validate_cluster.py"
+    },
+    {
+      "original": {
+        "path": "scripts/analyze_naca0012_polar.py",
+        "sha256": "60d4766bb93819ca6295b8eeb3e4b91c5e79287f22a555df21487ccbf259b051",
+        "git_blob": "fb2d00ee8280dc6fb6f5fef355a61fd172d7b1c5",
+        "size_bytes": 25491
+      },
+      "canonical": {
+        "path": "benchmarks/pending/naca0012_aero_polar/analyze_naca0012_polar.py",
+        "sha256": "2388549d2e01994d994ad261e41f46e24f51173d1ca43ee0cd08bb9620c44004",
+        "git_blob": "1647ab477d26ac80b5b4e75bad223adabbad4372",
+        "size_bytes": 26313
+      },
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/703a2410172207162a8139fb779b173b74ac99f4/scripts/analyze_naca0012_polar.py"
+    },
+    {
+      "original": {
+        "path": "scripts/make_naca0012_report.py",
+        "sha256": "71b6bf44a2492e00db0aeea77bed66202daa1e39ffd66f380159f319fe1893a8",
+        "git_blob": "315d332598bf8022846e4a76c35e3e55283a02b8",
+        "size_bytes": 21223
+      },
+      "canonical": {
+        "path": "benchmarks/pending/naca0012_aero_polar/make_naca0012_report.py",
+        "sha256": "928ad50fba5b3cf0ba0181555beff8670ba9589ed96a67c97364815ffdbfeb86",
+        "git_blob": "2d559fcff52392a12338165db0cf54220373b010",
+        "size_bytes": 24559
+      },
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/703a2410172207162a8139fb779b173b74ac99f4/scripts/make_naca0012_report.py"
+    },
+    {
+      "original": {
+        "path": "scripts/run_naca0012_campaign.py",
+        "sha256": "51fb358df5e52abf5554e9067c41f804abce9b558fd5e98fbaf47cf30092daa9",
+        "git_blob": "fab1ad9026b5793dc03437b983fc2e72cb151529",
+        "size_bytes": 3383
+      },
+      "canonical": {
+        "path": "benchmarks/pending/naca0012_aero_polar/run_naca0012_campaign.py",
+        "sha256": "a5199bf08a145515a01457fcba4e75a493f62a32f6e5f3851621aafeca7c4789",
+        "git_blob": "f16909252e5600310d689d31a5a91efa1e6058df",
+        "size_bytes": 3640
+      },
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/703a2410172207162a8139fb779b173b74ac99f4/scripts/run_naca0012_campaign.py"
+    },
+    {
+      "original": {
+        "path": "scripts/run_naca0012_polar.py",
+        "sha256": "161a83fa574dd343a9af6ba26b25e605c2f612fee3d0c7d409f2af3d178def96",
+        "git_blob": "619c22b6793ddb60cebf2e909eb908f21317923a",
+        "size_bytes": 3383
+      },
+      "canonical": {
+        "path": "benchmarks/pending/naca0012_aero_polar/run_naca0012_polar.py",
+        "sha256": "3ffa7afb06b3538c7b6ee4d8228380f684b34fb43c068f89d8805469d5dbecbc",
+        "git_blob": "a7f6588ab06db2107eb1dec59564428b83b563e2",
+        "size_bytes": 3786
+      },
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/703a2410172207162a8139fb779b173b74ac99f4/scripts/run_naca0012_polar.py"
+    },
+    {
+      "original": {
+        "path": "scripts/run_polar_sweep.py",
+        "sha256": "fda127528370f2b4bfbefedffb77bf8954172b08aed3302c351a02116294f31f",
+        "git_blob": "7c548c0ede4bfef9613b373d1af91e16e0fbd489",
+        "size_bytes": 4844
+      },
+      "canonical": {
+        "path": "benchmarks/pending/naca0012_aero_polar/run_polar_sweep.py",
+        "sha256": "1ffc730ad9bad923c19f69511d997eb2c8d2047820c6e4fe2eec59057c9b73f2",
+        "git_blob": "aef906b5e5b04bb86aecb276e4a7ef3e4b5142c3",
+        "size_bytes": 4914
+      },
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/703a2410172207162a8139fb779b173b74ac99f4/scripts/run_polar_sweep.py"
+    }
+  ],
+  "compatibility_launchers": [
+    {
+      "path": "scripts/run_naca0012_campaign.py",
+      "sha256": "1bb1936caa2d2fcd0a1caca79ac7fbed37c82393aebae1b006a2dea81435b9c8",
+      "git_blob": "6155afae43735539dcd0b71be767a7c4ff4348da",
+      "size_bytes": 361
+    },
+    {
+      "path": "scripts/analyze_naca0012_polar.py",
+      "sha256": "f252cd0f80c89dfacafe8ea57d60fe993bcbd8e0dbb4562ee0d8e4530ad48ef1",
+      "git_blob": "a7cf5aef273420af9dbe9dfb17091f1baf361c7d",
+      "size_bytes": 362
+    },
+    {
+      "path": "scripts/run_polar_sweep.py",
+      "sha256": "f5974e01aee51ce5d63f34680717c19d3dc36edb5279cf4b928b00206636be5f",
+      "git_blob": "7a94a0a320a08786a2bb325529a6abf32903182c",
+      "size_bytes": 355
+    }
+  ],
+  "stable_reports": [
+    {
+      "path": "docs/reports/naca0012_aero_polar.md",
+      "sha256": "158cc65b69cb5548fe671ff9d591a51af657a5f0244dfe2b9d40eb9bea0ac91d",
+      "git_blob": "991f54b0bd06f1d985a9e93fb720e5267e15a930",
+      "size_bytes": 9770
+    }
+  ],
+  "runtime_dependencies": [
+    "PyTorch and the packaged tensorlbm.airfoil_polar and tensorlbm.aero_reference modules.",
+    "Original cluster case grids and results for campaign reproduction, plus Matplotlib for reporting.",
+    "The campaign runner is documented from the repository root and uses the owner-local sweep and validation probe."
+  ],
+  "output_compatibility": "Campaign and analysis outputs remain under artifacts/naca0012_polar/. Reports, payloads and draft case README default to its ignored report-preview directory. Explicit report output options remain available.",
+  "missing_original_inputs_and_evidence": [
+    "artifacts/naca0012_polar/cases/main.json",
+    "artifacts/naca0012_polar/cases/re.json",
+    "artifacts/naca0012_polar/polar_summary.json",
+    "artifacts/naca0012_polar/figures/cl_alpha.png",
+    "artifacts/naca0012_polar/figures/cd_cl2.png",
+    "artifacts/naca0012_polar/figures/cp_profiles.png",
+    "artifacts/naca0012_polar/figures/convergence_and_yplus.png",
+    "artifacts/naca0012_polar/figures/reynolds_study.png"
+  ],
+  "scientific_acceptance": "not_evaluated",
+  "case_guide_original": {
+    "path": "benchmarks/pending/naca0012_aero_polar/README.md",
+    "sha256": "8305df767a3b991b4d10bcd4f3baeb4b03c9b4ffd27b99a3ef42ebafa6bb5fcd",
+    "git_blob": "94d5adf93195124abe66b70e61048aac071f983e",
+    "size_bytes": 2889
+  },
+  "case_guide_current": {
+    "path": "benchmarks/pending/naca0012_aero_polar/README.md",
+    "sha256": "98aa994427a18b0bb8595d9ca806e51be682daf3c44e89d072cc6e06cd4de2bb",
+    "git_blob": "3359fcafb7b00064ac75211266a8c4fe6ae2cc6e",
+    "size_bytes": 3251
+  }
+}
