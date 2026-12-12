@@ -252,7 +252,7 @@ The shock thickness of 2-3 cells is typical for a 2nd-order scheme with artifici
 - **Tests**: `tests/test_shock_standoff.py` (18 tests)
 - **Results**: `artifacts/standoff_results.json`
 - **Figures**: `figures/shock_density_field.png`, `figures/standoff_convergence.png`, `figures/classification_diagram.png`
-- **Script**: `scripts/run_standoff_study.py`, `scripts/make_standoff_figures.py`
+- **Script**: [`run_standoff_study.py`](../development/verification/shock_standoff_w1/run_standoff_study.py), [`make_standoff_figures.py`](../development/verification/shock_standoff_w1/make_standoff_figures.py)
 
 ---
 

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "base_main": "a7c19ce002afaf4c339986c8eac56765002fbc88",
+  "base_main_tree": "f5f263b096f2fc700189383b2fdf512312fecaea",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 298,
+  "tracked_scripts_after": 296,
+  "entries": [
+    {
+      "old_path": "scripts/run_standoff_study.py",
+      "new_path": "development/verification/shock_standoff_w1/run_standoff_study.py",
+      "original_git_blob": "4351cf7a08171a7daaad0f5e9b468946cd63c2f3",
+      "original_sha256": "6421b433053e68e5554d5022b7939daab5c4dc133b5a384e04c527196ff58337",
+      "candidate_git_blob": "b7c58fc73c721688ad32b0588ce4ac00e1cf2c44",
+      "candidate_sha256": "8a12b463f7b89a45d71696231e275e2dcb90f52e40891c31e333c691f0dbf864",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/a7c19ce002afaf4c339986c8eac56765002fbc88/scripts/run_standoff_study.py"
+    },
+    {
+      "old_path": "scripts/make_standoff_figures.py",
+      "new_path": "development/verification/shock_standoff_w1/make_standoff_figures.py",
+      "original_git_blob": "9f5ef069dfcd503cdadd81fca943252f7c4a4d84",
+      "original_sha256": "a260c8719d3ed466705e187f676f6b54deb2e84575ee9e82e880c912d37c15a9",
+      "candidate_git_blob": "2b0412906d75c0d9d8363d9a89f793ab0c308d9e",
+      "candidate_sha256": "846fc4001550ce722fb8a1c4288f64cd977d6dcfb3ed6f72e6cc1a05f6b15453",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/a7c19ce002afaf4c339986c8eac56765002fbc88/scripts/make_standoff_figures.py"
+    },
+    {
+      "old_path": "docs/shock_standoff_report.md",
+      "new_path": "docs/shock_standoff_report.md",
+      "original_git_blob": "12115801ce916807c0510036b8d11a28427d9fb4",
+      "original_sha256": "b582206e39e23b481d66a3a49c9fdeeffb555b61d0393df785ab54b2e327af8c",
+      "candidate_git_blob": "bb0c7c44ca3d688317e173d82b20b38c59bdecfd",
+      "candidate_sha256": "1d5b9701a038ae4d33e2ea968aad7636af1f9b38fdb57608ff5c1e51085f45b5",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/a7c19ce002afaf4c339986c8eac56765002fbc88/docs/shock_standoff_report.md"
+    }
+  ],
+  "compatibility": {
+    "report": "docs/shock_standoff_report.md",
+    "archived_commands": [
+      "python development/verification/shock_standoff_w1/run_standoff_study.py --help",
+      "python development/verification/shock_standoff_w1/make_standoff_figures.py"
+    ],
+    "original_commands": "The immutable original revision is recorded for each script. The stable report links to the relocated source.",
+    "dependencies": [
+      "Canonical tensorlbm.compressible_shock",
+      "NumPy",
+      "Matplotlib for figure production"
+    ],
+    "working_directory": "Use the repository root for the historical relative output paths.",
+    "default_outputs": [
+      "artifacts/standoff_results.json",
+      "figures/"
+    ],
+    "original_campaign_data": "No tracked standoff_results.json at base_main. This exploratory campaign is distinct from the W2 resolvability campaign."
+  },
+  "scientific_acceptance": "not_evaluated"
+}
