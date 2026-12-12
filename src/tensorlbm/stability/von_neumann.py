@@ -221,9 +221,19 @@ def equilibrium_jacobian(rho0: float = 1.0, u0: Sequence[float] = (0.0, 0.0)) ->
 
 
 def collision_jacobian(
-    coll: Collision, rho0: float = 1.0, u0: Sequence[float] = (0.0, 0.0)
+    coll: Collision, rho0: float = 1.0, u0: Sequence[float] = (0.0, 0.0),
+    *, derivative_backend: str = "analytic",
 ) -> np.ndarray:
     """Linearised post-collision map ``P = d f^post / d f`` at ``(rho0, u0)``."""
+    if derivative_backend != "analytic":
+        import torch
+
+        from .collision_linearization import collision_jacobian_batch
+
+        f = torch.tensor(equilibrium(np.array(rho0), np.array(u0[0]), np.array(u0[1])),
+                         dtype=torch.float64)
+        operator = torch.tensor(coll.operator_matrix(), dtype=f.dtype)
+        return collision_jacobian_batch(f, operator, backend=derivative_backend).numpy()
     j_eq = equilibrium_jacobian(rho0, u0)
     return _I9 - coll.operator_matrix() @ (_I9 - j_eq)
 
@@ -239,9 +249,10 @@ def amplification_matrix(
     coll: Collision,
     u0: Sequence[float] = (0.0, 0.0),
     rho0: float = 1.0,
+    *, derivative_backend: str = "analytic",
 ) -> np.ndarray:
     """Complex ``9 x 9`` amplification matrix ``A = diag(exp(-i k.c)) P``."""
-    p = collision_jacobian(coll, rho0, u0)
+    p = collision_jacobian(coll, rho0, u0, derivative_backend=derivative_backend)
     phase = np.exp(-1j * (kx * CX + ky * CY))
     return phase[:, None] * p
 
@@ -384,9 +395,10 @@ def spectrum(
     coll: Collision,
     u0: Sequence[float] = (0.0, 0.0),
     rho0: float = 1.0,
+    *, derivative_backend: str = "analytic",
 ) -> Spectrum:
     """Eigen-decompose the amplification matrix at wave vector ``(kx, ky)``."""
-    a = amplification_matrix(kx, ky, coll, u0, rho0)
+    a = amplification_matrix(kx, ky, coll, u0, rho0, derivative_backend=derivative_backend)
     mu, vecs = np.linalg.eig(a)
     left = np.linalg.inv(vecs)  # rows are left eigenvectors: left @ A = diag(mu) @ left
     labels, shear_index, sound_indices = _labels(left, kx, ky, mu, rho0, u0)
@@ -411,6 +423,7 @@ def lambda_max_grid(
     kys: np.ndarray,
     u0: Sequence[float] = (0.0, 0.0),
     rho0: float = 1.0,
+    *, derivative_backend: str = "analytic",
 ) -> np.ndarray:
     """Batched ``lambda_max(kx, ky)`` over a tensor product wave-vector grid.
 
@@ -418,7 +431,7 @@ def lambda_max_grid(
     stacked 9x9 matrices), so a 40x40 scan costs milliseconds instead of
     thousands of Python-level eigen-decompositions.
     """
-    p_mat = collision_jacobian(coll, rho0, u0)
+    p_mat = collision_jacobian(coll, rho0, u0, derivative_backend=derivative_backend)
     kx = np.asarray(kxs, dtype=float)[:, None, None]  # (nx,1,1)
     ky = np.asarray(kys, dtype=float)[None, :, None]  # (1,ny,1)
     phase = np.exp(-1j * (kx * CX[None, None, :] + ky * CY[None, None, :]))  # (nx,ny,9)
@@ -433,6 +446,7 @@ def spectral_radius(
     n_theta: int = 41,
     theta_max: float = math.pi,
     rho0: float = 1.0,
+    *, derivative_backend: str = "analytic",
 ) -> dict[str, Any]:
     """Scan ``lambda_max(theta)`` over ``theta_x, theta_y in [0, pi]``.
 
@@ -441,7 +455,7 @@ def spectral_radius(
     components, so the first quadrant exhausts the spectrum.
     """
     thetas = np.linspace(0.0, theta_max, n_theta)
-    lam = lambda_max_grid(coll, thetas, thetas, u0, rho0)
+    lam = lambda_max_grid(coll, thetas, thetas, u0, rho0, derivative_backend=derivative_backend)
     i, j = np.unravel_index(int(np.argmax(lam)), lam.shape)
     return {
         "lambda_max": float(lam[i, j]),
@@ -455,9 +469,10 @@ def stability_point(
     coll: Collision,
     u0: Sequence[float] = (0.0, 0.0),
     n_theta: int = 41,
+    *, derivative_backend: str = "analytic",
 ) -> dict[str, Any]:
     """von Neumann verdict at one ``(tau, Ma)`` point."""
-    scan = spectral_radius(coll, u0, n_theta=n_theta)
+    scan = spectral_radius(coll, u0, n_theta=n_theta, derivative_backend=derivative_backend)
     scan.update(
         {
             "stable": scan["lambda_max"] <= 1.0 + STABILITY_TOL,
