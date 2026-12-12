@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "base_main": "703a2410172207162a8139fb779b173b74ac99f4",
+  "base_tree": "b9408e5993b73e6ede4f61f58e1a5271f42952d7",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 303,
+  "tracked_scripts_after": 301,
+  "case_id": "xval:in39_n06_gas_layer",
+  "entries": [
+    {
+      "original": {
+        "path": "scripts/run_gas_layer_in39_n06_campaign.py",
+        "sha256": "3c50e6a380a4bad5c33179baf7e040b0dc8ff9c4a5e05fe6b104382f14e13ba4",
+        "git_blob": "484a6f5f69ba33a91ff4e2713585c957455b56c0",
+        "size_bytes": 850
+      },
+      "current": {
+        "path": "benchmarks/cross_validation/in39_n06_gas_layer/run_campaign.py",
+        "sha256": "43cef6a4e38534e3c4975e8df13d3b36817cc53a24a456ee8ab9aa46f6a470a7",
+        "git_blob": "4c15c50b368df8fb32600b8972af66807d11cf68",
+        "size_bytes": 871
+      },
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/703a2410172207162a8139fb779b173b74ac99f4/scripts/run_gas_layer_in39_n06_campaign.py"
+    },
+    {
+      "original": {
+        "path": "scripts/render_gas_layer_in39_n06_doc.py",
+        "sha256": "55a4dba88a3a1489e4ad9102639b4fdb9f91ae44fc66acc5578a19a6e6e949fe",
+        "git_blob": "6854f855d7bc207f096efe656d80acaff130f460",
+        "size_bytes": 15993
+      },
+      "current": {
+        "path": "benchmarks/cross_validation/in39_n06_gas_layer/render_report.py",
+        "sha256": "ba52a728042fdf1b6f64df18154b0d7870e691b600271a8e746e217e0c1ddb28",
+        "git_blob": "2ead48b205928f28f2ff06884f1d87da25e475f1",
+        "size_bytes": 16644
+      },
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/703a2410172207162a8139fb779b173b74ac99f4/scripts/render_gas_layer_in39_n06_doc.py"
+    },
+    {
+      "original": {
+        "path": "scripts/publish_gas_layer_in39_n06_report.py",
+        "sha256": "e7053154cfe2d009bb51624afe9e4a4098595bb6a6683a0427714e1c9ce3f6df",
+        "git_blob": "77fe6b5f709ad1bf9bcb525f025ecc49e97a7621",
+        "size_bytes": 11975
+      },
+      "current": {
+        "path": "development/audit/in39_n06_gas_layer/publish_gas_layer_in39_n06_report.py",
+        "sha256": "2c2533c0437b9856cb19752e9dc644a231dfd3ce87628fa3b37b6ca355254e0d",
+        "git_blob": "1fd5ab63d8b17aa5cebe6ad7d2c7ebca25fbc04e",
+        "size_bytes": 12184
+      },
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/703a2410172207162a8139fb779b173b74ac99f4/scripts/publish_gas_layer_in39_n06_report.py"
+    }
+  ],
+  "published_report": {
+    "path": "docs/IN39_N06_GAS_LAYER_DR.md",
+    "sha256": "2145e40c2a9fac68137b28621f6719ac566f417054add0ed3c9c0aba853dc69c",
+    "git_blob": "00e37b2ee1d07a7a6d8892046d7c37a2002f1626",
+    "size_bytes": 11190
+  },
+  "compatibility_launcher": {
+    "path": "scripts/render_gas_layer_in39_n06_doc.py",
+    "sha256": "c29e5b54e07142cd4c2c30cdbfbb72bdafd5396e3af7eb1ff4ac8c3a81d27e5a",
+    "git_blob": "e24924965d4e45c3b7b3c8e911b1e9c33b4e571d",
+    "size_bytes": 376
+  },
+  "compatibility": {
+    "run_command": "From checkout root with PYTHONPATH=src, run benchmarks/cross_validation/in39_n06_gas_layer/run_campaign.py.",
+    "report_command": "The old published command forwards both optional positional paths. The default generated Markdown is artifacts/gas_layer_in39_n06/IN39_N06_GAS_LAYER_DR.md.",
+    "campaign_data_path": "artifacts/gas_layer_in39_n06/campaign.json"
+  },
+  "dependencies": [
+    "Packaged tensorlbm.gas_layer.campaign and PyTorch for the runner.",
+    "Original campaign JSON for Markdown rendering. The archive publisher requires the original data, figures and the configured TensorPlatform service."
+  ],
+  "missing_original_outputs": [
+    "artifacts/gas_layer_in39_n06/campaign.json",
+    "artifacts/gas_layer_in39_n06/fig1_single_phase_profile.png",
+    "artifacts/gas_layer_in39_n06/fig2_laplace.png",
+    "artifacts/gas_layer_in39_n06/fig3_dr_vs_theta.png",
+    "artifacts/gas_layer_in39_n06/fig4_dr_vs_cq.png",
+    "artifacts/gas_layer_in39_n06/fig5_net_power_domain.png",
+    "artifacts/gas_layer_in39_n06/fig6_field_snapshot.png"
+  ],
+  "scientific_acceptance": "not_evaluated"
+}

@@ -1,0 +1,43 @@
+{
+  "scope": "Historical IN39-N06 gas-layer and microbubble campaign. The published report records failure of the interface-width gate. The original numerical dataset and figure files are missing from Git.",
+  "criteria": {
+    "historical_interface_width": {
+      "reported_lattice_cells": 2.84,
+      "minimum_lattice_cells": 3,
+      "reported_verdict": "FAIL"
+    },
+    "historical_external_comparison": "Digitized point-by-point comparison withheld. The published report compares against reported literature ranges."
+  },
+  "source": [
+    "benchmarks/cross_validation/in39_n06_gas_layer/run_campaign.py",
+    "benchmarks/cross_validation/in39_n06_gas_layer/render_report.py",
+    "development/audit/in39_n06_gas_layer/publish_gas_layer_in39_n06_report.py",
+    "scripts/render_gas_layer_in39_n06_doc.py",
+    "src/tensorlbm/gas_layer/campaign.py",
+    "tests/test_gas_layer.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/IN39_N06_GAS_LAYER_DR.md"
+  ],
+  "reference_files": [
+    "src/tensorlbm/gas_layer/literature.py"
+  ],
+  "results": [],
+  "evidence": [
+    "docs/IN39_N06_GAS_LAYER_DR.md",
+    "docs/architecture/migrations/in39-n06-gas-layer-tools-2026-12-12.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The report contains a historical gate summary. Original campaign JSON and six figures were not tracked at the published paths.",
+    "missing_original_results": [
+      "artifacts/gas_layer_in39_n06/campaign.json",
+      "artifacts/gas_layer_in39_n06/fig1_single_phase_profile.png",
+      "artifacts/gas_layer_in39_n06/fig2_laplace.png",
+      "artifacts/gas_layer_in39_n06/fig3_dr_vs_theta.png",
+      "artifacts/gas_layer_in39_n06/fig4_dr_vs_cq.png",
+      "artifacts/gas_layer_in39_n06/fig5_net_power_domain.png",
+      "artifacts/gas_layer_in39_n06/fig6_field_snapshot.png"
+    ]
+  }
+}

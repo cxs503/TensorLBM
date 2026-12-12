@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the IN39-N06 gas-layer campaign and print the gate summary.
 
-    PYTHONPATH=src python scripts/run_gas_layer_in39_n06_campaign.py
+    PYTHONPATH=src python benchmarks/cross_validation/in39_n06_gas_layer/run_campaign.py
 
 The lattice work is single-threaded on purpose: the runs are small (40 x 64) and
 thread oversubscription on a shared host is far slower than one thread.
