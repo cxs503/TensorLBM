@@ -1,5 +1,5 @@
 {
-  "scope": "Two-dimensional straight-wall Poiseuille flow. The historical campaign reports that its primary linear-interpolation velocity-profile gate failed. The migration reproduces only the reduced CPU sweep. Full scientific acceptance remains unevaluated. The independently scoped alpha-family V1–V5 follow-ups and m18430 audit are linked here, not counted as a new case; earlier failure and later separate reports stay distinct.",
+  "scope": "Two-dimensional straight-wall Poiseuille flow. The historical campaign reports that its primary linear-interpolation velocity-profile gate failed. The migration reproduces only the reduced CPU sweep. Full scientific acceptance remains unevaluated. The independently scoped alpha-family V1\u2013V5 follow-ups and m18430 audit are linked here, not counted as a new case; earlier failure and later separate reports stay distinct.",
   "source": [
     "benchmarks/cross_validation/linear_interpolated_bounce_back/run_xval.py",
     "src/tensorlbm/boundary/interpolated_bounce_back.py",
@@ -32,7 +32,8 @@
     "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V5.md",
     "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v3/REPORT_V3.md",
     "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v4/summary_v4.md",
-    "docs/AUDIT_m18430_m18339.md"
+    "docs/AUDIT_m18430_m18339.md",
+    "benchmarks/LBM-LINEAR-INTERPOLATED-BB-ALPHA/README.md"
   ],
   "reference_files": [
     "benchmarks/cross_validation/linear_interpolated_bounce_back/evidence/historical/REPORT.md",
@@ -61,7 +62,7 @@
       "primary_l2_relative_strictly_below": 0.15,
       "oss_exactness_h1_strictly_below": 1e-10,
       "v1_reported_status": "FAIL",
-      "later_rounds": "Retain V2–V5 reports and recorded results separately; V1 full artifacts/main/results.json is absent. Historical new rounds do not establish current gate acceptance."
+      "later_rounds": "Retain V2\u2013V5 reports and recorded results separately; V1 full artifacts/main/results.json is absent. Historical new rounds do not establish current gate acceptance."
     }
   },
   "results": [
@@ -87,7 +88,11 @@
     "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v4/results_wrap.json",
     "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_order_a.json",
     "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_stability.json",
-    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_wall.json"
+    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_wall.json",
+    "benchmarks/LBM-LINEAR-INTERPOLATED-BB-ALPHA/artifacts/sweep_s1/results.json",
+    "benchmarks/LBM-LINEAR-INTERPOLATED-BB-ALPHA/artifacts/sweep_s1/comparison.json",
+    "benchmarks/LBM-LINEAR-INTERPOLATED-BB-ALPHA/artifacts/sweep_s1/reference_recompute.json",
+    "benchmarks/LBM-LINEAR-INTERPOLATED-BB-ALPHA/verdict.json"
   ],
   "evidence": [
     "docs/architecture/migrations/linear-interpolated-bounce-back-xval-2026-11-25.json",
@@ -102,6 +107,7 @@
     "docs/IBB_SUBCELL_WALL_POSITION_PROBE_M22892.md",
     "docs/architecture/migrations/legacy-xval-evidence-index-2026-11-28.json",
     "benchmarks/cross_validation/linear_interpolated_bounce_back/evidence/v5-original/verify_v5.py.txt",
-    "docs/architecture/migrations/m31561-papers-and-ibb-evidence-2026-12-12.json"
+    "docs/architecture/migrations/m31561-papers-and-ibb-evidence-2026-12-12.json",
+    "docs/architecture/migrations/ibb-reference-verdict-provenance-2026-12-12.json"
   ]
 }
