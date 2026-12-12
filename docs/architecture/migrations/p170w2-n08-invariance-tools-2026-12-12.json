@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "base_main": "5e94b1dd84df23bcbb78091329dd50a0e92e07e1",
+  "base_main_tree": "fd935e025589395dc82d71fd385b46ff0aa65e12",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 293,
+  "tracked_scripts_after": 290,
+  "entries": [
+    {
+      "original": {
+        "path": "scripts/run_invariance_campaign.py",
+        "sha256": "0dd1e50db17e6fb392440b517bd98f547fd9be0bcb2f8023a837181b91398445",
+        "size_bytes": 14020,
+        "git_blob": "028ea28591758671b0043f24804690bb94baaee2"
+      },
+      "candidate": {
+        "path": "development/audit/m8261/run_invariance_campaign.py",
+        "sha256": "a3ffedbf12ffbfa331b89881264e470563a00ca3134a3cbbc05b87bb5926b6b1",
+        "size_bytes": 14052,
+        "git_blob": "e8aa8165106816e7272eb98a29273d8b27a9f680"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/5e94b1dd84df23bcbb78091329dd50a0e92e07e1/scripts/run_invariance_campaign.py"
+    },
+    {
+      "original": {
+        "path": "scripts/make_invariance_figures.py",
+        "sha256": "237b1a98915b9a47d85c853b5e6fd60f6c9efeb7d7f29ef5978fc581315e04ac",
+        "size_bytes": 12666,
+        "git_blob": "dea5b8a065b844d91526f3e3f3f50d9e73b8d1da"
+      },
+      "candidate": {
+        "path": "development/audit/m8261/make_invariance_figures.py",
+        "sha256": "5e2b1e267aaff5236074a0b07e5d10b8ac9ac7aa3a86ec9d711f08db2d59c889",
+        "size_bytes": 12666,
+        "git_blob": "b9d85fad15833fea1ae4a248c6a456a0f94f3bab"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/5e94b1dd84df23bcbb78091329dd50a0e92e07e1/scripts/make_invariance_figures.py"
+    },
+    {
+      "original": {
+        "path": "scripts/make_invariance_doc.py",
+        "sha256": "4bcfcab23b51a64e27999fc4608e9e1f250c241ea1ba9e2f9049181bd68416ad",
+        "size_bytes": 15384,
+        "git_blob": "07f320632d7275e2856c05cd7dd60616e446794f"
+      },
+      "candidate": {
+        "path": "development/audit/m8261/make_invariance_doc.py",
+        "sha256": "1152d34478f1f712a2711a6d2259def945d08e3e10e03f8463087f6cf57dea03",
+        "size_bytes": 15480,
+        "git_blob": "a13b3dc2d506dbb4f73485246413bba356a70fa0"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/5e94b1dd84df23bcbb78091329dd50a0e92e07e1/scripts/make_invariance_doc.py"
+    },
+    {
+      "original": {
+        "path": "docs/INVARIANCE_CERTIFICATION.md",
+        "sha256": "3a5f80f8dffa956e07a9ea2e1431f941b47f7b15f89846eeb87bdf092bb7d17e",
+        "size_bytes": 11066,
+        "git_blob": "ba7ed7a3398305c7475c4549d11acf3d352c1361"
+      },
+      "candidate": {
+        "path": "docs/INVARIANCE_CERTIFICATION.md",
+        "sha256": "73e77bb752bcd0e23246f991a3d5194eb53da6d4170acd61fb8cf02fc9542462",
+        "size_bytes": 11162,
+        "git_blob": "42f5f6fb1238264d262c9395639646156350e03a"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/5e94b1dd84df23bcbb78091329dd50a0e92e07e1/docs/INVARIANCE_CERTIFICATION.md"
+    },
+    {
+      "original": {
+        "path": "tests/test_invariance.py",
+        "sha256": "f85632a1239ec0531ff5b05e2a76481a86575579266a52c0aa43805563b8c58b",
+        "size_bytes": 8530,
+        "git_blob": "0e4058c6ca36b0f4fc5bd316afe1e3b6fce1a8bd"
+      },
+      "candidate": {
+        "path": "tests/test_invariance.py",
+        "sha256": "4174f9f660b9fdda2a8bf07bf7aaba9e11ec8cb7adec28d4ed7d7c9517c905ee",
+        "size_bytes": 8546,
+        "git_blob": "ab1495b55654d55093e513cee48059b7f62e4b49"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/5e94b1dd84df23bcbb78091329dd50a0e92e07e1/tests/test_invariance.py"
+    },
+    {
+      "original": {
+        "path": "development/audit/m8261/README.md",
+        "sha256": "d4fa36e50aa10ea13adaf060fa72d78c835c83380672410f66d94160a0c7c210",
+        "size_bytes": 662,
+        "git_blob": "9fa14e206529661fc41f69260fc74e517bb5ef13"
+      },
+      "candidate": {
+        "path": "development/audit/m8261/README.md",
+        "sha256": "6e96fca4b6548cfb0f28490b54011c3c9f58e0dd0386f9c0637ce5ecbacebb61",
+        "size_bytes": 1274,
+        "git_blob": "dbad7b275c0ecab6d8e5cc418ea376c8abac7870"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/5e94b1dd84df23bcbb78091329dd50a0e92e07e1/development/audit/m8261/README.md"
+    }
+  ],
+  "dependencies": {
+    "solver": "src/tensorlbm/invariance",
+    "python": [
+      "NumPy",
+      "Matplotlib for figures"
+    ],
+    "published_report": "docs/INVARIANCE_CERTIFICATION.md",
+    "working_directory": "Run from the checkout root as in the published command examples.",
+    "output_locations": [
+      "artifacts/invariance/P170W2-N08/",
+      "figures/",
+      "docs/INVARIANCE_CERTIFICATION.md"
+    ],
+    "missing_originals": [
+      "artifacts/invariance/P170W2-N08/cylinder.json",
+      "artifacts/invariance/P170W2-N08/galilean.json",
+      "artifacts/invariance/P170W2-N08/negative_control.json",
+      "artifacts/invariance/P170W2-N08/poiseuille.json",
+      "artifacts/invariance/P170W2-N08/report.json",
+      "artifacts/invariance/P170W2-N08/reproducibility.json",
+      "figures/fig1_poiseuille_convergence.png",
+      "figures/fig2_cylinder_invariance.png",
+      "figures/fig3_galilean.png",
+      "figures/fig4_fields.png"
+    ],
+    "evidence_scope": "The P493-N02 figures, including its different fig3_galilean.png, must stay separate.",
+    "legacy_commands": "Immutable original paths are recorded in entries. The existing report URL now documents the relocated commands."
+  },
+  "scientific_acceptance": "not_evaluated",
+  "concurrent_lint_repair": {
+    "source_commit": "b3dc9b0d9bb8bf35e4eb63a56aa5138599fadb1d",
+    "feature_pr": 3408,
+    "scope": "Ruff formatting and unused imports only. AST equality was verified after removing those imports from the baseline AST.",
+    "files": [
+      {
+        "path": "benchmarks/LBM-CYLINDER-HARMONIC-FORCE/build_report.py",
+        "original_git_blob": "a906a0747557acc2e7d9427e7fc34bd0f0dbcd38",
+        "original_sha256": "51a7bb08b084e0da77081e83875dca000892e0cfffc6b827f5d24882a53d39b1",
+        "candidate_git_blob": "c955a436892df1dbe1e4fbb9201c3e1a8eda689f",
+        "candidate_sha256": "971ae87f091f365efbd23bc13d21f32ae31c621badde53b278297dfe4404441b",
+        "unused_imports_removed": [
+          "os",
+          "subprocess",
+          "sys"
+        ]
+      },
+      {
+        "path": "benchmarks/LBM-CYLINDER-HARMONIC-FORCE/gen_field_fig.py",
+        "original_git_blob": "94486bfd0f76f3b08510b7acc9c2458516b06f33",
+        "original_sha256": "7f6ca3bef2717fa305ed2ae808d8609b373012c4d99057c77a050dfcf6080a82",
+        "candidate_git_blob": "4f38ffac89391b8f210618f4dbde42b85d22d063",
+        "candidate_sha256": "9c1422bae2d7106fc91c85693655d68786cd339a2ab7f36ae144b83827ba967e",
+        "unused_imports_removed": [
+          "C",
+          "geometry_readout"
+        ]
+      },
+      {
+        "path": "benchmarks/LBM-CYLINDER-HARMONIC-FORCE/gen_figs_r2.py",
+        "original_git_blob": "1c5104bf947c55678cae4e95789b0f5fb0c413c7",
+        "original_sha256": "59bba34f8e6af57122e934f9e8d10198c83b1f69ca2fe76e6cf75aeb0472a884",
+        "candidate_git_blob": "f6fda4b3c89972073d576f10052202580006c652",
+        "candidate_sha256": "c3cb10c5af39fcf2addaa22f32355e7a3321724b50b41d896663246c91c90223",
+        "unused_imports_removed": []
+      },
+      {
+        "path": "benchmarks/LBM-CYLINDER-HARMONIC-FORCE/post_report.py",
+        "original_git_blob": "82cb6aa1ac22c19d4390bac330159698abcd353f",
+        "original_sha256": "7da473206cc1a2f3ef47c437e2cd196da1697f4cd10b030f221e1a190b417cad",
+        "candidate_git_blob": "f3ac774855042744c70fc4d0c7fbf93e5261cce3",
+        "candidate_sha256": "c5aede3265cc06f1e8afdae796068d0a915de6292f965fe01ac00dcf33831770",
+        "unused_imports_removed": []
+      },
+      {
+        "path": "benchmarks/LBM-CYLINDER-HARMONIC-FORCE/run.py",
+        "original_git_blob": "05a21fbb854cc7990b89734adb8ecded3fddede9",
+        "original_sha256": "894fe74f2bf76a1af2d0426b0d152c8db83bafb90da34bb9fe1fe3bdee84109a",
+        "candidate_git_blob": "e38b07c62a0195b31457aba280fa5a869204425a",
+        "candidate_sha256": "da197c668897f531c3a5df577e5e0373bccceec43dfadeab1891be53a98f6f39",
+        "unused_imports_removed": []
+      },
+      {
+        "path": "benchmarks/LBM-CYLINDER-HARMONIC-FORCE/run_arms.py",
+        "original_git_blob": "52e4fe15b1c77901a4153e725e63a694425ac5a2",
+        "original_sha256": "57561caa8fcb9b023a60cba91c0c7c62ba2d3e6db321a0a3ee8281e343b41c1b",
+        "candidate_git_blob": "75ff60922c2c9b053073d7160ebe2cd587631c3f",
+        "candidate_sha256": "d919b6191a5059e5a67f0c5762e5ec4f347021917e33a26dd292f3f00fb047e2",
+        "unused_imports_removed": [
+          "math",
+          "inertia_coefficient"
+        ]
+      },
+      {
+        "path": "tests/test_oscillatory_cylinder_inertia.py",
+        "original_git_blob": "e8819e79d8766b2d7b5d45674d15e5792070ae21",
+        "original_sha256": "0f222a40e80a0b77007090c2801b94c277dd96eb86196a04bf2f08c2a9fece14",
+        "candidate_git_blob": "9ca7f28b1638e1ea02c0661ac8e5825c7e1d5f94",
+        "candidate_sha256": "5ef26138ef8881319c56460208d6a31313e4305babe96ae667daff69ceb4cac8",
+        "unused_imports_removed": []
+      }
+    ],
+    "ruff_0_15_0": {
+      "base_main": {
+        "lint_findings": 3026,
+        "unformatted_files": 2201
+      },
+      "candidate": {
+        "lint_findings": 3019,
+        "unformatted_files": 2194
+      },
+      "limits": {
+        "lint_findings": 3023,
+        "unformatted_files": 2195
+      }
+    },
+    "focused_software_tests": {
+      "command": "python -m pytest -q tests/test_oscillatory_cylinder_inertia.py -k 'not synthetic'",
+      "passed": 12,
+      "deselected": 1
+    }
+  },
+  "compatibility_checks": [
+    "Three relocated modules load from an external working directory with the expected repository root and canonical solver dependency.",
+    "Runner help matches after path and whitespace normalization; a rejected case name preserves its diagnostics and status.",
+    "With the original report JSON absent, the renderer preserves its diagnostic and exit status and does not rewrite the published report."
+  ]
+}

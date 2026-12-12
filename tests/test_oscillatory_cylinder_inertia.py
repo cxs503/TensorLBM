@@ -5,6 +5,7 @@ these tests lock the *machinery*: geometry readings, harmonic orthogonality,
 the coefficient normalisation, the same-mask potential reference, and that the
 arm runs, is stable and produces two mutually consistent force estimators.
 """
+
 from __future__ import annotations
 
 import math
@@ -37,7 +38,7 @@ def test_geometry_readout_matches_circle():
 
 
 def test_harmonic_decompose_recovers_synthetic():
-    omega = 2 * math.pi / 100.0   # T = 100 steps -> integer-period windows
+    omega = 2 * math.pi / 100.0  # T = 100 steps -> integer-period windows
     t = np.arange(1, 401, dtype=float)
     y = 2.0 * np.cos(omega * t) + 0.5 * np.sin(omega * t) + 0.3
     d = harmonic_decompose(t, y, omega, t0=100.0, t1=400.0, nh=2)
@@ -173,7 +174,7 @@ def test_mass_budget_under_body_force():
     # an impulsive start legitimately rings the box acoustically (a few %); the
     # defect signature was ~0.28, i.e. 10x this band
     assert drho < 0.08, f"near-wall density excursion {drho:.4f} (should be O(Ma))"
-    assert abs(mass - mass0) / mass0 < 1e-4, f"fluid mass drifted {abs(mass-mass0)/mass0:.2e}"
+    assert abs(mass - mass0) / mass0 < 1e-4, f"fluid mass drifted {abs(mass - mass0) / mass0:.2e}"
 
 
 def test_stokes_cylinder_coefficients_limits_and_monotonicity():

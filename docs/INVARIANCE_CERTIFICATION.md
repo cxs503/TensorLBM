@@ -1,6 +1,6 @@
 # TensorLBM 不变性合格证（mesh-orientation + Galilean invariance）
 
-节点：**P170W2-N08** · 模块：`src/tensorlbm/invariance/` · 本文件由 `scripts/make_invariance_doc.py` 从工件 JSON 自动生成（零手抄）。
+节点：**P170W2-N08** · 模块：`src/tensorlbm/invariance/` · 本文件由 `development/audit/m8261/make_invariance_doc.py` 从工件 JSON 自动生成（零手抄）。
 
 ## 0. 结论摘要（机器判据）
 
@@ -34,8 +34,8 @@
 - 壁面：Bouzidi et al. (2001) 线性/二次插值反弹（q<1/2 与 q≥1/2 两支），q 由解析 SDF 与 SDF 梯度沿格子方向求交得到；`bounce_back="halfway"` 冻结 q=0.5 退化为经典半步反弹，用作对照/负控。
 - 几何：`tilted_channel`（真 SDF = H/2−|n̂·(r−c)|）、`circle`（SDF=|r−c|−R，外流约定，固体在圆内）。
 - 驱动：斜槽用入口/出口速度 Dirichlet（NEEM）；圆柱用死拍体积流量控制；TG 用解析初场 feq(ρ=1, u_exact+U)。
-- 运行：`python scripts/run_invariance_campaign.py --case all --workers 14`，多进程并行；每个算例落 JSON + 自身 SHA-256；`--case report` 汇总判据。
-- 图表：`python scripts/make_invariance_figures.py`。
+- 运行：`python development/audit/m8261/run_invariance_campaign.py --case all --workers 14`，多进程并行；每个算例落 JSON + 自身 SHA-256；`--case report` 汇总判据。
+- 图表：`python development/audit/m8261/make_invariance_figures.py`。
 
 ## 3. 计算结果
 
@@ -165,4 +165,4 @@
 | report.json | 9fb1c5eb2b67acd0e032c47b2ae9992a… |
 | reproducibility.json | 5dcb6d9c0b69771b4f7ec3e9a4d8acbc… |
 
-- 复现：`python scripts/run_invariance_campaign.py --case all --workers 14` → `--case report` → `python scripts/make_invariance_figures.py` → `python scripts/make_invariance_doc.py`。
+- 复现：`python development/audit/m8261/run_invariance_campaign.py --case all --workers 14` → `--case report` → `python development/audit/m8261/make_invariance_figures.py` → `python development/audit/m8261/make_invariance_doc.py`。

@@ -16,8 +16,8 @@ Every simulation result is written immediately as JSON under
 
 Usage
 -----
-    python scripts/run_invariance_campaign.py --case all --workers 8
-    python scripts/run_invariance_campaign.py --case report
+    python development/audit/m8261/run_invariance_campaign.py --case all --workers 8
+    python development/audit/m8261/run_invariance_campaign.py --case report
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.invariance import (  # noqa: E402

@@ -10,6 +10,7 @@ curves are produced by gen_figs.py).
 
 Output: ``runs/cyl_harmonic_arms/fig_field.png`` + ``field_snapshot.npz``.
 """
+
 from __future__ import annotations
 
 import math
@@ -24,12 +25,11 @@ sys.path.insert(0, str(REPO / "src"))
 
 from tensorlbm.boundary.boundaries import bounce_back_cells, compute_obstacle_forces  # noqa: E402
 from tensorlbm.boussinesq import apply_guo_forcing  # noqa: E402
-from tensorlbm.d2q9 import C, equilibrium, macroscopic  # noqa: E402
+from tensorlbm.d2q9 import equilibrium, macroscopic  # noqa: E402
 from tensorlbm.oscillatory_cylinder_inertia import (  # noqa: E402
     _interior_nodes,
     _surface_normals,
     circle_mask,
-    geometry_readout,
 )
 from tensorlbm.solver import stream  # noqa: E402
 
@@ -82,18 +82,32 @@ def main() -> int:
     ux_n = ux.numpy()
     uy_n = uy.numpy()
     vort = np.zeros_like(ux_n)
-    vort[1:-1, 1:-1] = (uy_n[2:, 1:-1] - uy_n[:-2, 1:-1]) / 2.0 - (ux_n[1:-1, 2:] - ux_n[1:-1, :-2]) / 2.0
+    vort[1:-1, 1:-1] = (uy_n[2:, 1:-1] - uy_n[:-2, 1:-1]) / 2.0 - (
+        ux_n[1:-1, 2:] - ux_n[1:-1, :-2]
+    ) / 2.0
     mask_n = mask.numpy()
 
     out_root = Path("runs/cyl_harmonic_arms")
     out_root.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
         out_root / "field_snapshot.npz",
-        u_mag=u_mag, ux=ux_n, uy=uy_n, vort=vort, mask=mask_n,
-        nx=nx, ny=ny, D=D, box=box, tau=tau, omega=omega, a0=a0, n_steps=n_steps,
+        u_mag=u_mag,
+        ux=ux_n,
+        uy=uy_n,
+        vort=vort,
+        mask=mask_n,
+        nx=nx,
+        ny=ny,
+        D=D,
+        box=box,
+        tau=tau,
+        omega=omega,
+        a0=a0,
+        n_steps=n_steps,
     )
 
     import matplotlib
+
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
