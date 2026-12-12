@@ -3,24 +3,24 @@
 
 Every number in the generated document is read from
 ``artifacts/invariance/P493-N02/report.json`` (written by
-``scripts/run_invariance_campaign_p493.py --case report``), so nothing is
+``benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --case report``), so nothing is
 hand-copied.  Run after the campaign:
 
-    python scripts/make_invariance_report_p493.py
+    python benchmarks/invariance_p493_n02/make_invariance_report_p493.py
 """
 
 from __future__ import annotations
 
 import json
-import math
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / "artifacts" / "invariance" / "P493-N02"
 FIG = ART / "figures"
 DOC = ROOT / "docs" / "P493_N02_INVARIANCE_MATURITY.md"
@@ -327,10 +327,10 @@ def render(report: dict, figs: dict) -> str:
     L = []
     A = L.append
     A("# TensorLBM 不变性合格证 · 成熟化复检（P493-N02）\n")
-    A(f"节点：**P493-N02** · 模块：`src/tensorlbm/invariance/` · 驱动："
-      f"`scripts/run_invariance_campaign_p493.py` · 本文件由 "
-      f"`scripts/make_invariance_report_p493.py` 从 "
-      f"`artifacts/invariance/P493-N02/report.json` 自动生成（零手抄）。\n")
+    A("节点：**P493-N02** · 模块：`src/tensorlbm/invariance/` · 驱动："
+      "`benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py` · 本文件由 "
+      "`benchmarks/invariance_p493_n02/make_invariance_report_p493.py` 从 "
+      "`artifacts/invariance/P493-N02/report.json` 自动生成（零手抄）。\n")
     A(f"证据分级：REAL（真实算法 + 机器判据）· 提交 `{prov.get('commit','?')[:12]}` · "
       f"主机 `{prov.get('host','?')}` ({prov.get('machine','?')}) · "
       f"numpy {prov.get('numpy','?')} · {prov.get('timestamp_utc','?')}\n")
@@ -405,9 +405,9 @@ def render(report: dict, figs: dict) -> str:
       "Bouzidi 插值反弹壁面，解析 SDF 求壁距分数 q）。")
     A("- 诊断：`tensorlbm.invariance.diagnostics`（密度门禁、壁面滑移/有效壁面位移 δ、误差沿壁距分带）。")
     A("- 判据：`tensorlbm.invariance.acceptance`（C1…C10，全部由测量量自动裁决）。")
-    A("- 驱动：`python scripts/run_invariance_campaign_p493.py --case all --workers N`；"
+    A("- 驱动：`python benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --case all --workers N`；"
       "每个工件落 JSON + 自身 SHA-256；`--case report` 汇总判据。")
-    A("- 图：`python scripts/make_invariance_report_p493.py`（matplotlib，读 report.json）。")
+    A("- 图：`python benchmarks/invariance_p493_n02/make_invariance_report_p493.py`（matplotlib，读 report.json）。")
     commands = meas.get("_commands", [])
     if commands:
         A("- 实际执行：")
@@ -500,14 +500,14 @@ def render(report: dict, figs: dict) -> str:
 
     A("## 5. 复现命令\n")
     A("```bash\n"
-      "python scripts/run_invariance_campaign_p493.py --case periodic --workers 8\n"
-      "python scripts/run_invariance_campaign_p493.py --case poiseuille --workers 16\n"
-      "python scripts/run_invariance_campaign_p493.py --case cylinder --workers 8\n"
-      "python scripts/run_invariance_campaign_p493.py --case galilean --workers 6\n"
-      "python scripts/run_invariance_campaign_p493.py --case bulk --workers 4\n"
-      "python scripts/run_invariance_campaign_p493.py --case repro\n"
-      "python scripts/run_invariance_campaign_p493.py --case report\n"
-      "python scripts/make_invariance_report_p493.py\n"
+      "python benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --case periodic --workers 8\n"
+      "python benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --case poiseuille --workers 16\n"
+      "python benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --case cylinder --workers 8\n"
+      "python benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --case galilean --workers 6\n"
+      "python benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --case bulk --workers 4\n"
+      "python benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --case repro\n"
+      "python benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py --case report\n"
+      "python benchmarks/invariance_p493_n02/make_invariance_report_p493.py\n"
       "```\n")
 
     A("## 6. 误差判定（关键量 vs 基准，逐项回答「是否<3%」）\n")

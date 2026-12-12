@@ -13,7 +13,7 @@ These pin the *numerical claims* of the upgraded surface on tiny grids:
   data.
 
 Every simulation here is deliberately small (a few seconds); the production
-sweeps live in ``scripts/run_invariance_campaign_p493.py``.
+sweeps live in ``benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py``.
 """
 
 from __future__ import annotations

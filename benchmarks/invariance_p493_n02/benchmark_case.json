@@ -13,9 +13,9 @@
   },
   "source": [
     "src/tensorlbm/invariance/__init__.py",
-    "scripts/run_invariance_campaign_p493.py",
-    "scripts/run_invariance_legacy_p493.py",
-    "scripts/make_invariance_report_p493.py",
+    "benchmarks/invariance_p493_n02/run_invariance_campaign_p493.py",
+    "benchmarks/invariance_p493_n02/run_invariance_legacy_p493.py",
+    "benchmarks/invariance_p493_n02/make_invariance_report_p493.py",
     "tests/test_invariance_p493.py"
   ],
   "config": [],
@@ -32,6 +32,7 @@
     "docs/figures/fig2_wall_offset.png",
     "docs/figures/fig3_galilean.png",
     "docs/figures/fig4_cylinder.png",
-    "docs/figures/fig5_error_bands.png"
+    "docs/figures/fig5_error_bands.png",
+    "docs/architecture/migrations/p493-n02-invariance-tools-2026-12-12.json"
   ]
 }
