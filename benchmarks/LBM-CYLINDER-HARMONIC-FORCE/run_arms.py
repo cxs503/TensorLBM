@@ -11,10 +11,10 @@ glibc heap-corruption crash observed on cluster node n315 in m31513).
 
 Output: ``runs/cyl_harmonic_arms/summary.json`` (one row per arm, zero-hand-copy).
 """
+
 from __future__ import annotations
 
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -23,7 +23,6 @@ sys.path.insert(0, str(REPO / "src"))
 
 from tensorlbm.oscillatory_cylinder_inertia import (  # noqa: E402
     ArmCase,
-    inertia_coefficient,
     potential_reference,
     run_arm,
     stokes_cylinder_coefficients,
@@ -40,8 +39,14 @@ def run_one(name: str, D: int, box: float, steps_target: int) -> dict:
     measure = max(1, int(round(steps_target / T - transient)))
     n_steps = int(round((transient + measure) * T))
     case = ArmCase(
-        name=name, D=D, kc=1.0, beta=100.0, u0=0.04, box=box,
-        transient=transient, measure=float(measure),
+        name=name,
+        D=D,
+        kc=1.0,
+        beta=100.0,
+        u0=0.04,
+        box=box,
+        transient=transient,
+        measure=float(measure),
     )
     result, trace = run_arm(case, threads=1)
     result["status"] = "ok"
@@ -77,8 +82,12 @@ def run_one(name: str, D: int, box: float, steps_target: int) -> dict:
         "ref_stokes_CI": stokes["C_I_viscous"],
         "ref_combined_area": pot["c_a_area"] * stokes["C_I_viscous"],
         "ref_combined_halfway": pot["c_a_halfway"] * stokes["C_I_viscous"],
-        "rel_err_E1_halfway_vs_combined_area": abs(cm_h - pot["c_a_area"] * stokes["C_I_viscous"]) / (pot["c_a_area"] * stokes["C_I_viscous"]),
-        "rel_err_E1_halfway_vs_combined_halfway": abs(cm_h - pot["c_a_halfway"] * stokes["C_I_viscous"]) / (pot["c_a_halfway"] * stokes["C_I_viscous"]),
+        "rel_err_E1_halfway_vs_combined_area": abs(cm_h - pot["c_a_area"] * stokes["C_I_viscous"])
+        / (pot["c_a_area"] * stokes["C_I_viscous"]),
+        "rel_err_E1_halfway_vs_combined_halfway": abs(
+            cm_h - pot["c_a_halfway"] * stokes["C_I_viscous"]
+        )
+        / (pot["c_a_halfway"] * stokes["C_I_viscous"]),
         "a0_over_nominal": result["achieved"]["a0_over_nominal"],
         "KC_halfway": result["achieved"]["KC_halfway"],
         "beta_halfway": result["achieved"]["beta_halfway"],
@@ -86,7 +95,10 @@ def run_one(name: str, D: int, box: float, steps_target: int) -> dict:
         "U_resid_rel": result["achieved"]["U_resid_rel"],
         "stability_ok": result["stability_ok"],
         "wall_s": result["numerics"]["wall_s"],
-        "trace": {k: (trace[k] if k in ("t", "F_mem", "F_trac", "U") else None) for k in ("t", "F_mem", "F_trac", "U")},
+        "trace": {
+            k: (trace[k] if k in ("t", "F_mem", "F_trac", "U") else None)
+            for k in ("t", "F_mem", "F_trac", "U")
+        },
     }
     return row
 
@@ -96,10 +108,10 @@ def main() -> int:
     out_root.mkdir(parents=True, exist_ok=True)
 
     arms = [
-        ("base_d24_box12", 24, 12.0, 2700),   # headline (case.json config)
+        ("base_d24_box12", 24, 12.0, 2700),  # headline (case.json config)
         ("res16_d16_box12", 16, 12.0, 2700),  # resolution ladder
         ("res32_d32_box12", 32, 12.0, 2700),  # resolution ladder
-        ("box8_d24", 24, 8.0, 2700),          # box-size sensitivity (vs m31052)
+        ("box8_d24", 24, 8.0, 2700),  # box-size sensitivity (vs m31052)
     ]
     rows = []
     for name, D, box, steps in arms:
@@ -108,20 +120,42 @@ def main() -> int:
             row = run_one(name, D, box, steps)
             row["status"] = "ok"
         except Exception as exc:  # honest failure, recorded
-            row = {"name": name, "D_input": D, "box_D": box, "status": "failed",
-                   "failure_reason": repr(exc)}
+            row = {
+                "name": name,
+                "D_input": D,
+                "box_D": box,
+                "status": "failed",
+                "failure_reason": repr(exc),
+            }
         rows.append(row)
         # keep the trace out of the summary (it is large); save per-arm npz
         if row.get("status") == "ok" and row.get("trace"):
             import numpy as np
+
             tr = row.pop("trace")
             np.savez_compressed(out_root / f"{name}_trace.npz", **tr)
         (out_root / f"{name}.json").write_text(
-            json.dumps({k: v for k, v in row.items() if k != "trace"}, indent=2, sort_keys=True) + "\n")
-        print(json.dumps({k: row.get(k) for k in
-                          ("status", "CM_E1_halfway", "CM_E1_area", "CM_E2_trac_halfway",
-                           "rel_err_E1_halfway_vs_1", "rel_err_E1_halfway_vs_combined_area")},
-                         indent=2, default=str), flush=True)
+            json.dumps({k: v for k, v in row.items() if k != "trace"}, indent=2, sort_keys=True)
+            + "\n"
+        )
+        print(
+            json.dumps(
+                {
+                    k: row.get(k)
+                    for k in (
+                        "status",
+                        "CM_E1_halfway",
+                        "CM_E1_area",
+                        "CM_E2_trac_halfway",
+                        "rel_err_E1_halfway_vs_1",
+                        "rel_err_E1_halfway_vs_combined_area",
+                    )
+                },
+                indent=2,
+                default=str,
+            ),
+            flush=True,
+        )
 
     summary = {"mission_id": 31639, "round": 2, "ref": REF, "rel_tol": REL_TOL, "arms": rows}
     (out_root / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")

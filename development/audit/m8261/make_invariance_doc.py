@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "invariance" / "P170W2-N08"
 OUT = ROOT / "docs" / "INVARIANCE_CERTIFICATION.md"
 
@@ -65,7 +65,7 @@ def main() -> int:
     A("# TensorLBM 不变性合格证（mesh-orientation + Galilean invariance）")
     A("")
     A("节点：**P170W2-N08** · 模块：`src/tensorlbm/invariance/` · "
-      "本文件由 `scripts/make_invariance_doc.py` 从工件 JSON 自动生成（零手抄）。")
+      "本文件由 `development/audit/m8261/make_invariance_doc.py` 从工件 JSON 自动生成（零手抄）。")
     A("")
     A("## 0. 结论摘要（机器判据）")
     A("")
@@ -108,9 +108,9 @@ def main() -> int:
       "外流约定，固体在圆内）。")
     A("- 驱动：斜槽用入口/出口速度 Dirichlet（NEEM）；圆柱用死拍体积流量控制；"
       "TG 用解析初场 feq(ρ=1, u_exact+U)。")
-    A("- 运行：`python scripts/run_invariance_campaign.py --case all --workers 14`，"
+    A("- 运行：`python development/audit/m8261/run_invariance_campaign.py --case all --workers 14`，"
       "多进程并行；每个算例落 JSON + 自身 SHA-256；`--case report` 汇总判据。")
-    A("- 图表：`python scripts/make_invariance_figures.py`。")
+    A("- 图表：`python development/audit/m8261/make_invariance_figures.py`。")
     A("")
     A("## 3. 计算结果")
     A("")
@@ -277,9 +277,9 @@ def main() -> int:
     A(table(["文件", "sha256"],
             [[k, v[:32] + "…"] for k, v in report.get("artefact_sha256", {}).items()]))
     A("")
-    A("- 复现：`python scripts/run_invariance_campaign.py --case all --workers 14` → "
-      "`--case report` → `python scripts/make_invariance_figures.py` → "
-      "`python scripts/make_invariance_doc.py`。")
+    A("- 复现：`python development/audit/m8261/run_invariance_campaign.py --case all --workers 14` → "
+      "`--case report` → `python development/audit/m8261/make_invariance_figures.py` → "
+      "`python development/audit/m8261/make_invariance_doc.py`。")
     A("")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(L))

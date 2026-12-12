@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Login to the platform and post the R2 report (mission 31639)."""
+
 import json
 import os
 import sys
