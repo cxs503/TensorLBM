@@ -794,3 +794,8 @@ The [P233W2-N06 curved-wall force ledger](migrations/p233w2-n06-curved-wall-forc
 archives the three historical campaign tools, keeps the published runner and
 report paths, and indexes the missing original run outputs and curved transient
 failure under the registered case.
+
+The [m26963 survey-tool ledger](migrations/m26963-survey-tools-2026-12-12.json)
+puts the multiphase survey toolchain beside its original work card. The public
+report and documented probe command retain their paths. The original run tables
+and figures remain absent from Git.

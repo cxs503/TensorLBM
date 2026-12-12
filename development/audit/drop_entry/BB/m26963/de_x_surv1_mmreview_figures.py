@@ -29,7 +29,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[5]
 ART = ROOT / "artifacts" / "de_x_surv1_mmreview"
 
 CASE_DENSITY_RATIO = 997.0 / 1.17  # protocol.json: water/air density -> 852:1
@@ -60,11 +60,18 @@ def fig1(caps: dict) -> str:
     ax.set_yticks(range(len(fam_order)), fam_order)
     for i in range(len(fam_order)):
         for j in range(len(lattices)):
-            ax.text(j, i, "AVAILABLE" if grid[i, j] else "WITHHELD",
-                    ha="center", va="center", fontsize=8,
-                    color="black" if grid[i, j] else "#8b0000")
-    ax.set_title("Collision capability contract\n"
-                 "(tensorlbm.advanced_collision_contract:53, executed)")
+            ax.text(
+                j,
+                i,
+                "AVAILABLE" if grid[i, j] else "WITHHELD",
+                ha="center",
+                va="center",
+                fontsize=8,
+                color="black" if grid[i, j] else "#8b0000",
+            )
+    ax.set_title(
+        "Collision capability contract\n(tensorlbm.advanced_collision_contract:53, executed)"
+    )
     ax.set_xlabel("lattice")
     fig.tight_layout()
     out = ART / "fig1_capability_matrix.png"
@@ -85,7 +92,7 @@ def fig2(probe: dict) -> str:
         r = probe.get(key, {})
         ratio = r.get("density_ratio")
         if isinstance(ratio, (int, float)) and ratio == ratio:
-            rows.append((label, float(ratio), f"measured (probe)"))
+            rows.append((label, float(ratio), "measured (probe)"))
     pseudo = probe.get("pseudo_coexistence_ratio", {})
     for k, v in pseudo.items():
         if isinstance(v, dict) and isinstance(v.get("CS_ratio"), (int, float)):
@@ -102,8 +109,7 @@ def fig2(probe: dict) -> str:
     ax.set_ylabel("density ratio rho_liquid/rho_gas  (log)")
     ax.set_title("Reachable density ratio vs the water-entry case requirement")
     for b, v in zip(bars, vals):
-        ax.text(b.get_x() + b.get_width() / 2, v * 1.15, f"{v:.1f}",
-                ha="center", fontsize=8)
+        ax.text(b.get_x() + b.get_width() / 2, v * 1.15, f"{v:.1f}", ha="center", fontsize=8)
     ax.grid(axis="y", ls=":", alpha=0.6)
     fig.tight_layout()
     out = ART / "fig2_density_ratio.png"
@@ -125,8 +131,11 @@ def fig3(probe: dict) -> str:
     for key, tag in (("ch_planar_lee_lin", "lee_lin"), ("ch_planar_swift", "swift")):
         r = probe.get(key, {})
         add(f"M1/M4 CH planar ({tag})", r.get("max_physical_speed"), "measured", "#2f855a")
-    for key, tag in (("mcmp_coex_G-0.9", "G=-0.9"), ("mcmp_coex_G-1.5", "G=-1.5"),
-                     ("mcmp_coex_G-2.5", "G=-2.5")):
+    for key, tag in (
+        ("mcmp_coex_G-0.9", "G=-0.9"),
+        ("mcmp_coex_G-1.5", "G=-1.5"),
+        ("mcmp_coex_G-2.5", "G=-2.5"),
+    ):
         r = probe.get(key, {})
         add(f"M6 MCMP coexistence ({tag})", r.get("u_max"), "measured", "#2b6cb0")
     spur = probe.get("mcmp_spurious_G-1.5", {})
@@ -141,14 +150,20 @@ def fig3(probe: dict) -> str:
     fig, ax = plt.subplots(figsize=(7.6, 4.4), dpi=140)
     x = np.arange(len(vals))
     ax.bar(x, vals, color=colors)
-    ax.axhline(PHASEFIELD_GATE, ls="--", color="#c53030",
-               label=f"phase-field gate {PHASEFIELD_GATE:g} (ch_benchmarks.py:249)")
+    ax.axhline(
+        PHASEFIELD_GATE,
+        ls="--",
+        color="#c53030",
+        label=f"phase-field gate {PHASEFIELD_GATE:g} (ch_benchmarks.py:249)",
+    )
     ax.set_yscale("log")
     ax.set_xticks(x)
     ax.set_xticklabels(labels, rotation=30, ha="right", fontsize=8)
     ax.set_ylabel("max |u|  (lattice units, log)")
-    ax.set_title("Parasitic-current level per multiphase family\n"
-                 "(green/blue = measured by this task's probe; purple = repo note)")
+    ax.set_title(
+        "Parasitic-current level per multiphase family\n"
+        "(green/blue = measured by this task's probe; purple = repo note)"
+    )
     for xi, v in zip(x, vals):
         ax.text(xi, v * 1.2, f"{v:.2e}", ha="center", fontsize=7)
     ax.legend(fontsize=8)
@@ -191,8 +206,10 @@ def fig4(caps: dict) -> str:
             v = grid[i, j]
             txt = {1.0: "contract", 0.5: "impl only", 0.0: "none"}[v]
             ax.text(j, i, txt, ha="center", va="center", fontsize=6.5)
-    ax.set_title("Turbulence contract: every combination is fail-closed\n"
-                 "(status = WITHHELD_NO_PHYSICS_VALIDATION / _NO_CONTRACT_TESTS)")
+    ax.set_title(
+        "Turbulence contract: every combination is fail-closed\n"
+        "(status = WITHHELD_NO_PHYSICS_VALIDATION / _NO_CONTRACT_TESTS)"
+    )
     fig.tight_layout()
     out = ART / "fig4_turbulence_contract.png"
     fig.savefig(out)

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "base_main": "569d1e51128a87492fe936eb67b465f4d0e9bd26",
+  "base_main_tree": "8bc3620d63f09eda9357a6d04d8cf4a1fff34a2e",
+  "previous_candidate": "be67db377f154401e7a3b5417445b6da81355740",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_on_main": 307,
+  "tracked_scripts_before_this_batch": 305,
+  "tracked_scripts_after": 303,
+  "entries": {
+    "probe": {
+      "original": {
+        "path": "scripts/de_x_surv1_mmreview_probe.py",
+        "sha256": "1e038f9c03003ac07e3ac2d270f911d8b90b859b9dd7264b3f19733a1b09d308",
+        "git_blob": "a174b4c3467f13552255af4adf81a286d5841178",
+        "bytes": 5325
+      },
+      "archived": {
+        "path": "development/audit/drop_entry/BB/m26963/de_x_surv1_mmreview_probe.py",
+        "sha256": "9eb6206c259e94cc37a48202b1a4082a55bb4eced63e7e31ae7e9ff01b4fd03a",
+        "git_blob": "f5424300f7652c105025a55ed7b0b33e85d68f9f",
+        "bytes": 5325
+      },
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/569d1e51128a87492fe936eb67b465f4d0e9bd26/scripts/de_x_surv1_mmreview_probe.py"
+    },
+    "figures": {
+      "original": {
+        "path": "scripts/de_x_surv1_mmreview_figures.py",
+        "sha256": "5051d194bdb6032303702a38e4d12c873af5f764be8cfe0bd4f3dcd45eb735d3",
+        "git_blob": "300c0f0965e1421ea966fc2069c4912692201053",
+        "bytes": 8948
+      },
+      "archived": {
+        "path": "development/audit/drop_entry/BB/m26963/de_x_surv1_mmreview_figures.py",
+        "sha256": "de17eb79fac67db6a7d7693a979b737869fa3090a798f6631927dcb7f6d3bb68",
+        "git_blob": "9d52df16d8a953c1fb1f4819f6653c291a856b2d",
+        "bytes": 9056
+      },
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/569d1e51128a87492fe936eb67b465f4d0e9bd26/scripts/de_x_surv1_mmreview_figures.py"
+    },
+    "report": {
+      "original": {
+        "path": "scripts/de_x_surv1_mmreview_report.py",
+        "sha256": "6937a7d0d6c4afa4260a5296e99512667de829f3dc000c85cc2c411b9698942d",
+        "git_blob": "5505f72b41774d35b7537d1b164ba5b5caaf39f0",
+        "bytes": 15625
+      },
+      "archived": {
+        "path": "development/audit/drop_entry/BB/m26963/de_x_surv1_mmreview_report.py",
+        "sha256": "1d46bf79af7291019407a7b6754209e12b9a7fd59faff2008cb833d05115083d",
+        "git_blob": "9216ab820cb249617b396bff9d6b86d5daeb8733",
+        "bytes": 15931
+      },
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/569d1e51128a87492fe936eb67b465f4d0e9bd26/scripts/de_x_surv1_mmreview_report.py"
+    }
+  },
+  "published_report": {
+    "path": "docs/drop_entry_bb/X_DE-X-SURV1-MMREVIEW.md",
+    "sha256": "d6331d3067589de338f957af626d335c655b160e78305956c42b330d4b91da2e",
+    "git_blob": "c61d96332eef9574ab7b75e5180b89721508c436",
+    "bytes": 26968
+  },
+  "original_work_card": {
+    "path": "development/audit/drop_entry/BB/m26963/DE-X-SURV1-MMREVIEW.md",
+    "sha256": "d6331d3067589de338f957af626d335c655b160e78305956c42b330d4b91da2e",
+    "git_blob": "c61d96332eef9574ab7b75e5180b89721508c436",
+    "bytes": 26968
+  },
+  "compatibility_probe": {
+    "path": "scripts/de_x_surv1_mmreview_probe.py",
+    "sha256": "6a4b2a79e1ac458717ea46f06d1f2eb79cd55905d991616a2abd41a766a0fc31",
+    "git_blob": "5c73d89d7f7e7eecccaed4cbd88092c82d91ea4b",
+    "bytes": 368
+  },
+  "unchanged_operating_paths": [
+    "benchmarks/water_entry/single_drop/protocol.json",
+    "artifacts/de_x_surv1_mmreview/"
+  ],
+  "missing_original_outputs": [
+    "artifacts/de_x_surv1_mmreview/capability_matrix_dump.json",
+    "artifacts/de_x_surv1_mmreview/probe_results.json",
+    "artifacts/de_x_surv1_mmreview/figures.json"
+  ],
+  "runtime_dependencies": "Probe uses installed NumPy and PyTorch with the repository solver and benchmark entry points. Figure builder also uses Matplotlib. Historical publisher requires the recorded TensorPlatform environment and writes /tmp/report.json.",
+  "scientific_acceptance": "not_evaluated"
+}
