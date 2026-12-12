@@ -100,6 +100,8 @@
     "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v2_rc/partial.json",
     "development/audit/m18430/verdict_m18430.sql",
     "docs/IBB_SUBCELL_WALL_POSITION_PROBE_M22892.md",
-    "docs/architecture/migrations/legacy-xval-evidence-index-2026-11-28.json"
+    "docs/architecture/migrations/legacy-xval-evidence-index-2026-11-28.json",
+    "benchmarks/cross_validation/linear_interpolated_bounce_back/evidence/v5-original/verify_v5.py.txt",
+    "docs/architecture/migrations/m31561-papers-and-ibb-evidence-2026-12-12.json"
   ]
 }

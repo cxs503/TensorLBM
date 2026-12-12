@@ -379,5 +379,13 @@
     "cj10379: runs/LBM-SPHERE-CREEP-OSEEN-convergence/re0.1_d16/results.json",
     "cj10379: runs/LBM-SPHERE-CREEP-OSEEN-convergence/re0.1_d32/results.json"
   ],
-  "scientific_acceptance": "Not evaluated. No campaign was rerun and the previous evidence verdicts are preserved."
+  "scientific_acceptance": "Not evaluated. No campaign was rerun and the previous evidence verdicts are preserved.",
+  "ibb_frozen_driver": {
+    "owner": "xval:linear_interpolated_bounce_back",
+    "active_path": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py",
+    "archive_path": "benchmarks/cross_validation/linear_interpolated_bounce_back/evidence/v5-original/verify_v5.py.txt",
+    "original_git_blob": "e688066214395a7540454e864180a43e21be8dc9",
+    "original_sha256": "18f863dd7afbf94ea7c782a6bac6df0566ca541d542d2cb0d6a61b2d471b3065",
+    "original_size_bytes": 10872
+  }
 }
