@@ -1,4 +1,4 @@
-#!/srv/tensor/operator-a/anaconda3/envs/ftw-env/bin/python
+#!/usr/bin/env python3
 """B31: Isothermal Sod shock tube with the existing D2Q9 lattice BGK (verified).
 
 Physics: the D2Q9 equilibrium enforces the ISOTHERMAL EOS p = rho/3 (cs^2=1/3,
@@ -30,8 +30,9 @@ import json
 import math
 import os
 import sys
+from pathlib import Path
 
-sys.path.insert(0, "/srv/tensor/operator-a/cxs/TensorLBM/src")
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 import numpy as np
 import torch
 

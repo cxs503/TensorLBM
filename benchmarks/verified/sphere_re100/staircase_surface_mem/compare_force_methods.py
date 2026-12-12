@@ -1,4 +1,4 @@
-#!/srv/tensor/operator-a/anaconda3/envs/ftw-env/bin/python
+#!/usr/bin/env python3
 """Sphere Re=100 force-method comparison (G12/G15 fix screening, D=40 fast run).
 
 One simulation, many force measurements:
@@ -22,8 +22,9 @@ import math
 import os
 import sys
 import time
+from pathlib import Path
 
-sys.path.insert(0, "/srv/tensor/operator-a/cxs/TensorLBM/src")
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "src"))
 
 
 from tensorlbm.general_sim import (  # noqa: E402

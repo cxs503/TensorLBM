@@ -1,0 +1,92 @@
+{
+  "base_commit": "2ffff01cf4a39c839787fdae3e68482a4125c20f",
+  "base_tree": "7d61c9b660d224819a0ff4e791150874aa39d567",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "allowed_active_reference_files_before": 19,
+  "allowed_active_reference_files_after": 14,
+  "entrypoints": [
+    {
+      "old_path": "benchmarks/bench_dam_break_quant.py",
+      "new_path": "benchmarks/bench_dam_break_quant.py",
+      "old_source_lookup": "/srv/tensor/operator-b/TensorLBM/src",
+      "new_source_lookup": "src/tensorlbm",
+      "original_git_blob": "f58f2dc2c291e9c77b78fb628c5b19e7ba86f17d",
+      "original_sha256": "a41e23afec5a3d3340d4152acfd715564cd6d6be4a4abc8bf26f6db5f0a131a5",
+      "candidate_sha256": "4f81364900dc3183c11aec77ccc508413ff146f68f64f3f25a02e0a83a3a2d6c",
+      "candidate_git_blob": "7de6936f8b523c6964bbdd8c326b025a26ce0f56"
+    },
+    {
+      "old_path": "benchmarks/general_sim_acceptance_sphere_re100.py",
+      "new_path": "benchmarks/general_sim_acceptance_sphere_re100.py",
+      "old_source_lookup": "/srv/tensor/operator-a/cxs/TensorLBM/src",
+      "new_source_lookup": "src/tensorlbm",
+      "original_git_blob": "471e35d2f57aade8c0be704381db3070d76dc03e",
+      "original_sha256": "5dfafb78f020f512c5d2093f73da95b64d0a76134262fc8f1b6d75d871e449e2",
+      "candidate_sha256": "ad1a77ed1a1e81bd60e72456b65067b8de24eb881e492c750c63e0c64b420eff",
+      "candidate_git_blob": "621d201f0072ec194201367a47a9e8fe9c8d2e3d"
+    },
+    {
+      "old_path": "benchmarks/verified/sod_shock_tube/run.py",
+      "new_path": "benchmarks/verified/sod_shock_tube/run.py",
+      "old_source_lookup": "/srv/tensor/operator-a/cxs/TensorLBM/src",
+      "new_source_lookup": "src/tensorlbm",
+      "original_git_blob": "4b02bbdcf444e8cd54f006020e903e91a1169c33",
+      "original_sha256": "8838ed390371fa1d1d216257ff304b735da1715474d61d611b7e439be66c9541",
+      "candidate_sha256": "2d1dae0ad944b17796c034e9d388b8ff11116daf32107f2037c9ed3d3b5871a0",
+      "candidate_git_blob": "b489610c4dc8413f376c6116c1ff7e23ea22536f"
+    },
+    {
+      "old_path": "benchmarks/verified/sphere_re100/staircase_surface_mem/run.py",
+      "new_path": "benchmarks/verified/sphere_re100/staircase_surface_mem/run.py",
+      "old_source_lookup": "/srv/tensor/operator-a/cxs/TensorLBM/src",
+      "new_source_lookup": "src/tensorlbm",
+      "original_git_blob": "c4bdf1df7ba8f854e82f9e64ddcc455a43ad28d6",
+      "original_sha256": "e640d232e42bfe13ee77a2d94558072674b0f535af23101b8af68b1c5067f177",
+      "candidate_sha256": "d86b55e375c59f380531ab5972c3f03a84f8776ce580d4d26f88fdcecec1ced0",
+      "candidate_git_blob": "5c782a07e7e79b0123fa63db4aececf55da32303"
+    },
+    {
+      "old_path": "benchmarks/verified/sphere_re100/staircase_surface_mem/compare_force_methods.py",
+      "new_path": "benchmarks/verified/sphere_re100/staircase_surface_mem/compare_force_methods.py",
+      "old_source_lookup": "/srv/tensor/operator-a/cxs/TensorLBM/src",
+      "new_source_lookup": "src/tensorlbm",
+      "original_git_blob": "0a3eaf77656fee5fab1cb6fa742229ee485cff33",
+      "original_sha256": "ece0756396f73b06a38e91601dba080cdffb0c49ab7747ce2e5826c117bda39f",
+      "candidate_sha256": "1bae568be40e5c648eea1646b5ff8535488a8171b50f69b3a1586e4d9fc70917",
+      "candidate_git_blob": "5d9def547c5d266b0fe7e0a7f35b9eee6155de23"
+    }
+  ],
+  "dependencies": [
+    "The existing direct Python script paths and arguments are the compatibility entrypoints.",
+    "The historical nested source and src/lbm import shims are untouched.",
+    "Existing sphere output destinations and filesystem requirements are unchanged."
+  ],
+  "verification_scope": "Checkout source resolution and static equivalence. Scientific reruns are deferred."
+}
