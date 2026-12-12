@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "base_main": "5e94b1dd84df23bcbb78091329dd50a0e92e07e1",
+  "base_main_tree": "fd935e025589395dc82d71fd385b46ff0aa65e12",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 293,
+  "tracked_scripts_after": 291,
+  "entries": [
+    {
+      "old_path": "scripts/run_curved_wall_force_scaling.py",
+      "new_path": "development/audit/m5201/run_curved_wall_force_scaling.py",
+      "original_git_blob": "2052b6b1bc55e0347872cc50ee298275912c78d2",
+      "original_sha256": "ffbf707deb921b5e17dc0aebc275173309216c621f7e2028428c1a626cd91a0f",
+      "candidate_git_blob": "4ced43720215411dead1a203b85e09847d8ce332",
+      "candidate_sha256": "f61f9f6d3cbcfe14e98081c87ed4013248ac966752b0746e75bd74b03bca3e22",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/5e94b1dd84df23bcbb78091329dd50a0e92e07e1/scripts/run_curved_wall_force_scaling.py"
+    },
+    {
+      "old_path": "scripts/make_curved_wall_report.py",
+      "new_path": "development/audit/m5201/make_curved_wall_report.py",
+      "original_git_blob": "9a9b739e081eb24bb333524cb6330375fa8278d7",
+      "original_sha256": "43f450f0edb5d00f861dea59ff1369b0f7aaf1fc1889fd707ccb401074fb2d3d",
+      "candidate_git_blob": "7a5bf1577c5da49958eeed0f95255d0bdcda6d52",
+      "candidate_sha256": "cd82cc1b77d5f8bc1be5f0e966301760df1139d6f1394f623aa5a14d6ea4d085",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/5e94b1dd84df23bcbb78091329dd50a0e92e07e1/scripts/make_curved_wall_report.py"
+    },
+    {
+      "old_path": "development/audit/m5201/README.md",
+      "new_path": "development/audit/m5201/README.md",
+      "original_git_blob": "cf5bd2e2ad07260237156bdf4088ab3bd2f063e2",
+      "original_sha256": "678f5c7cdc5d77de6440eb495fcba0d70fd3927991e7adf63fa82a1ce0a791e0",
+      "candidate_git_blob": "e8515d42342dd0df5e683b21516e3d1250562ab5",
+      "candidate_sha256": "3d63d2c1ca9a615686ca151c405c842d68847698b20acc152df786ddcccf34f6",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/5e94b1dd84df23bcbb78091329dd50a0e92e07e1/development/audit/m5201/README.md"
+    },
+    {
+      "old_path": "docs/curved_wall_force_scaling_in19_t1.md",
+      "new_path": "docs/curved_wall_force_scaling_in19_t1.md",
+      "original_git_blob": "025d0d46b48496d7cdaa1f3b499d7e40c2b29468",
+      "original_sha256": "a811cf1a6059f541b6a94a66d7e9d2cea390ddd10f8bcf745fe7045dfa706136",
+      "candidate_git_blob": "025d0d46b48496d7cdaa1f3b499d7e40c2b29468",
+      "candidate_sha256": "a811cf1a6059f541b6a94a66d7e9d2cea390ddd10f8bcf745fe7045dfa706136",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/5e94b1dd84df23bcbb78091329dd50a0e92e07e1/docs/curved_wall_force_scaling_in19_t1.md"
+    }
+  ],
+  "compatibility": {
+    "canonical_source": "src/tensorlbm/curved_wall_force_scaling.py",
+    "environment": [
+      "PyTorch",
+      "NumPy and Matplotlib for rendering"
+    ],
+    "command_paths": [
+      "development/audit/m5201/run_curved_wall_force_scaling.py",
+      "development/audit/m5201/make_curved_wall_report.py"
+    ],
+    "historical_publisher": "development/audit/m5201/post_curved_wall_report.py",
+    "published_report": "docs/curved_wall_force_scaling_in19_t1.md",
+    "original_output_directory": "artifacts/curved_wall_force_scaling/",
+    "missing_originals": [
+      "sweep_results.json",
+      "runs/*.json",
+      "figures/fig_convergence.png",
+      "figures/fig_cd_vs_resolution.png",
+      "figures/fig_force_history.png",
+      "figures/fig_couette.png",
+      "figures/fig_fields.png"
+    ],
+    "scientific_acceptance": "not_evaluated"
+  }
+}
