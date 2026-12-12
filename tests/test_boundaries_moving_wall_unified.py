@@ -49,14 +49,15 @@ from tensorlbm.d2q9 import macroscopic as macro2  # noqa: E402
 DTYPE = torch.float64
 
 
-def _stream_local_2d(f: torch.Tensor) -> torch.Tensor:
-    """D2Q9 stream: periodic in x, no wrap in y, top edge specularly sealed.
+def _stream_local_2d(f: torch.Tensor, *, specular_walls: torch.Tensor | None = None) -> torch.Tensor:
+    """Stream periodically in x and refill incoming y populations at the walls.
 
     Mirrors the audit harness (artifacts/moving_wall_audit_20261108): the
     library ``solver.stream`` wraps both axes, which lets the far wall's
     swapped populations leak into the near wall and shifts the profile by
     ~2.3 cells (harness artefact, not an operator defect).
     """
+    reflected = f[OPP2] if specular_walls is None else specular_reflection(f, specular_walls, axis="y")
     out = torch.empty_like(f)
     for q in range(9):
         cx, cy = int(C2[q, 0]), int(C2[q, 1])
@@ -64,12 +65,12 @@ def _stream_local_2d(f: torch.Tensor) -> torch.Tensor:
         if cy > 0:
             gg = torch.empty_like(g)
             gg[1:, :] = g[:-1, :]
-            gg[0, :] = f[int(OPP2[q]), 0, :]
+            gg[0, :] = reflected[q, 0, :]
             out[q] = gg
         elif cy < 0:
             gg = torch.empty_like(g)
             gg[:-1, :] = g[1:, :]
-            gg[-1, :] = f[int(OPP2[q]), -1, :]
+            gg[-1, :] = reflected[q, -1, :]
             out[q] = gg
         else:
             out[q] = g
@@ -268,21 +269,19 @@ def test_specular_free_slip_channel_relaxes_to_uniform() -> None:
     tau = 1.0
     U0 = 0.02
     amp = 0.004
-    yy = torch.arange(ny, dtype=DTYPE)
+    yy = torch.arange(ny, dtype=DTYPE).unsqueeze(1)
     f = eq2(
         torch.ones((ny, nx), dtype=DTYPE),
-        (U0 + amp * torch.sin(2 * math.pi * yy / ny)).repeat(1, nx),
+        (U0 + amp * torch.sin(2 * math.pi * yy / ny)).expand(ny, nx),
         torch.zeros((ny, nx), dtype=DTYPE),
     )
     top = torch.zeros((ny, nx), dtype=torch.bool)
     top[0, :] = True
     top[-1, :] = True
-    rho0, _, _ = macro2(f)
     f0_mean = float((f * C2[:, 0].view(9, 1, 1)).sum() / f.sum())
     for _ in range(3000):
         f_pre = solver.collide_bgk(f, tau)
-        f = _stream_local_2d(f_pre)
-        f = specular_reflection(f, top, axis="y")
+        f = _stream_local_2d(f_pre, specular_walls=top)
     rho, ux, uy = macro2(f)
     u_mean = float((ux * rho).sum() / rho.sum())
     assert abs(u_mean - f0_mean) <= 1e-10 * abs(f0_mean)
