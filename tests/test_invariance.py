@@ -7,7 +7,7 @@ inclined-wall Poiseuille case, Taylor-Green decay against the analytic rate,
 bitwise reproducibility and the acceptance-criterion logic itself.
 
 Every simulation here is deliberately tiny (a few seconds each); the production
-sweeps live in ``scripts/run_invariance_campaign.py``.
+sweeps live in ``development/audit/m8261/run_invariance_campaign.py``.
 """
 
 from __future__ import annotations

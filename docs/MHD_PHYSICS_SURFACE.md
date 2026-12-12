@@ -66,7 +66,7 @@ equation family, which is why one validated profile serves both.
 
 ## 3. Verification ladder (machine criteria)
 
-`python scripts/run_mhd_campaign.py --outdir artifacts/mhd_hartmann --workers 6`
+`python development/audit/m8370/run_mhd_campaign.py --outdir artifacts/mhd_hartmann --workers 6`
 
 | id | criterion | threshold | where |
 |----|-----------|-----------|-------|

@@ -14,6 +14,7 @@ Reads the arm traces (npz) and the compact summary (json) produced by
 
 All numbers are injected from the JSON/NPZ artifacts (zero hand-copy).
 """
+
 from __future__ import annotations
 
 import json
@@ -28,6 +29,7 @@ ROOT = Path("runs/cyl_harmonic_arms")
 
 def main() -> int:
     import matplotlib
+
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
@@ -70,7 +72,9 @@ def main() -> int:
     axes[1].plot(t_m, F_m, "k-", lw=0.8, label="F_x(t)")
     axes[1].set_xlabel("time [lattice steps]")
     axes[1].set_ylabel("a(t), F_x(t)")
-    axes[1].set_title("phase: in-phase (inertial) component dominates, quadrature (damping) present")
+    axes[1].set_title(
+        "phase: in-phase (inertial) component dominates, quadrature (damping) present"
+    )
     axes[1].legend()
     axes[1].grid(alpha=0.3)
     fig.tight_layout()
@@ -88,12 +92,29 @@ def main() -> int:
     ref_comb_h = base["ref_combined_halfway"]
     ref_comb_a = base["ref_combined_area"]
 
-    labels = ["E1\nD_halfway", "E1\nD_area", "E2 trac\nD_halfway",
-              "task ref\n1.0", "same-mask\npot (half)", "same-mask\npot (area)",
-              "exact Stokes\nβ=100", "combined\nC_a·Γ_re (half)", "combined\nC_a·Γ_re (area)"]
+    labels = [
+        "E1\nD_halfway",
+        "E1\nD_area",
+        "E2 trac\nD_halfway",
+        "task ref\n1.0",
+        "same-mask\npot (half)",
+        "same-mask\npot (area)",
+        "exact Stokes\nβ=100",
+        "combined\nC_a·Γ_re (half)",
+        "combined\nC_a·Γ_re (area)",
+    ]
     vals = [cm_h, cm_a, cm_e2, ref_task, ref_same_h, ref_same_a, ref_stokes, ref_comb_h, ref_comb_a]
-    colors = ["#d62728", "#ff9896", "#9467bd", "#2ca02c", "#8c564b", "#8c564b",
-              "#1f77b4", "#ff7f0e", "#ffbb78"]
+    colors = [
+        "#d62728",
+        "#ff9896",
+        "#9467bd",
+        "#2ca02c",
+        "#8c564b",
+        "#8c564b",
+        "#1f77b4",
+        "#ff7f0e",
+        "#ffbb78",
+    ]
 
     fig, ax = plt.subplots(figsize=(11, 5))
     bars = ax.bar(labels, vals, color=colors, edgecolor="k", linewidth=0.5)
@@ -104,8 +125,14 @@ def main() -> int:
     ax.legend()
     ax.grid(alpha=0.3, axis="y")
     for bar, v in zip(bars, vals):
-        ax.text(bar.get_x() + bar.get_width() / 2, v + 0.02, f"{v:.3f}",
-                ha="center", va="bottom", fontsize=8)
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            v + 0.02,
+            f"{v:.3f}",
+            ha="center",
+            va="bottom",
+            fontsize=8,
+        )
     fig.tight_layout()
     fig.savefig(ROOT / "fig_cm_comparison.png", dpi=150)
     plt.close(fig)

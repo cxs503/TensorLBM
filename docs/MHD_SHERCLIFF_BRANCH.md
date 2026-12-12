@@ -46,9 +46,9 @@
 * **推进器**：定常发展的通道泵 + 理想喷口，`T=ρQ(u_e-U)`（动量通量口）与
   `T=σB0(K-u_mean)AL-D_wall`（Lorentz 体积口）双口互校；电功率 `P_elec=σB0²K(K-u_mean)AL`，
   能量闭合 `P_elec=P_joule+Φ+P_hyd`；理想参考 `F_ideal=σ·E·B·V=σB0²K·V`。
-* **工具链**：`scripts/run_mhd_campaign.py`（Hartmann 阶梯 + 推进器）、
-  `scripts/run_mhd_shercliff.py`（Shercliff 阶梯 + 5 张图）、
-  `scripts/run_mhd_node_acceptance.py`（六判据聚合）、`scripts/build_mhd_node_report.py`（本报告）。
+* **工具链**：`development/audit/m8370/run_mhd_campaign.py`（Hartmann 阶梯 + 推进器）、
+  `development/audit/m8370/run_mhd_shercliff.py`（Shercliff 阶梯 + 5 张图）、
+  `development/audit/m8370/run_mhd_node_acceptance.py`（六判据聚合）、`development/audit/m8370/build_mhd_node_report.py`（本报告）。
   全部产物落 `artifacts/`，本报告的每个数字由上述 JSON 程序化注入。
 
 ## ③ 计算结果

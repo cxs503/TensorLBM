@@ -169,7 +169,7 @@ def main(argv: list[str] | None = None) -> int:
         "tolerance": {"rel_tol": REL_TOL, "quantity": "C_M (E1, D_halfway)"},
         "pass_rule": "|C_M(E1, D_halfway) - 1.00| / 1.00 <= 5%",
         "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-CYLINDER-HARMONIC-FORCE/run.py "
-                     "--Re 100 --steps 2700 --threads 1 --out runs/cyl_harmonic.json",
+        "--Re 100 --steps 2700 --threads 1 --out runs/cyl_harmonic.json",
         "artifacts": [
             str(out_root.parent / (out_root.stem + "_result.json")),
             str(out_root.parent / (out_root.stem + "_trace.npz")),
