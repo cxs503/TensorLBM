@@ -177,7 +177,7 @@ def test_unmasked_cells_untouched() -> None:
     out = bounce_back_moving_wall(f, mask, 0.03)
     assert torch.equal(out[:, 1:, :], f[:, 1:, :])
     corr = 6.0 * W2.view(9, 1, 1) * f.sum(0).unsqueeze(0) * (C2[:, 0].view(9, 1, 1) * 0.03)
-    assert torch.allclose(out[0], f[OPP2] + corr, rtol=0.0, atol=1e-13)
+    assert torch.allclose(out[:, 0, :], (f[OPP2] + corr)[:, 0, :], rtol=0.0, atol=1e-13)
 
 
 # ---------------------------------------------------------------------------
@@ -186,7 +186,7 @@ def test_unmasked_cells_untouched() -> None:
 
 
 def test_stokes_first_problem() -> None:
-    """u(y,t) = U erf(y / sqrt(4 nu t)); H=200, tau=0.8, t=9000 -> <3%."""
+    """u(y,t) = U erfc(y / sqrt(4 nu t)); H=200, tau=0.8, t=9000 -> <3%."""
     ny, nx = 200, 8
     tau = 0.8
     nu = (tau - 0.5) / 3.0
@@ -210,9 +210,10 @@ def test_stokes_first_problem() -> None:
     # closed-domain drift: the sealed top edge cannot absorb the wall-injected
     # momentum, so the profile carries a uniform drift D (documented artefact);
     # the operator is verified through the amplitude C and the shape residual.
-    A = torch.stack([torch.erf(y / delta), torch.ones_like(y)], dim=1)
+    stokes_profile = torch.erfc(y / delta)
+    A = torch.stack([stokes_profile, torch.ones_like(y)], dim=1)
     Cfit, Dfit = torch.linalg.lstsq(A, ux[1:, 0]).solution
-    resid = float((ux[1:, 0] - (Cfit * torch.erf(y / delta) + Dfit)).abs().max()) / U
+    resid = float((ux[1:, 0] - (Cfit * stokes_profile + Dfit)).abs().max()) / U
     amp_err = abs(float(Cfit) - U) / U
     print(f"[stokes1] C={float(Cfit):.6f} (U={U}) D={float(Dfit):.6f} "
           f"amp_err={amp_err:.3%} shape_resid={resid:.3%}")
@@ -338,7 +339,7 @@ def test_couette_oracle_equivalence_and_profile() -> None:
     lin = float((us - (a + b * ys)).abs().max()) / U
     y_at_U = (U - a) / b
     y_at_0 = (-a) / b
-    exact_meas = U * (y_at_U - ys) / (y_at_U - y_at_0)
+    exact_meas = U * (y_at_0 - ys) / (y_at_0 - y_at_U)
     err_meas = float((us - exact_meas).abs().max()) / U
     y_bot, y_top = 0.5, ny - 0.5
     exact_half = U * (y_top - ys) / (y_top - y_bot)
