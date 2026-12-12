@@ -217,6 +217,7 @@ def run_case(args) -> dict:
         "u_in": u_in,
         "ma": ma,
         "domain": f"{nx}x{ny}x{nz}",
+        "dtype": str(f.dtype).removeprefix("torch."),
         "blockage_pct": math.pi * R * R / (ny * nz) * 100.0,
         "solid_cells": n_solid,
         "bfl_links": n_links,
@@ -247,7 +248,7 @@ def run_case(args) -> dict:
         f"{abs(rel_err) <= args.tol}",
         flush=True,
     )
-    print(f"Verdict: {'PASS' if abs(rel_err) <= args.tol else 'FAIL'}", flush=True)
+    print(f"Drag tolerance only: {'within' if abs(rel_err) <= args.tol else 'outside'}", flush=True)
     return result
 
 

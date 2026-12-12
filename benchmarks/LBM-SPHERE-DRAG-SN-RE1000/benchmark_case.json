@@ -1,0 +1,38 @@
+{
+  "scope": "Historical Re=1000 D3Q19 BGK/BFL comparison. Original raw history and plots are missing. The current runner reports float32 while the case specifies float64.",
+  "criteria": {
+    "registered_drag_relative_error_limit": 0.08,
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/run.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/gen_verdict.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/make_figures.py"
+  ],
+  "config": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/README.md",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/REPORT.md",
+    "docs/m31247/analysis.md",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/evidence/m31247-cj9832/REPORT.md"
+  ],
+  "reference_files": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/case.json"
+  ],
+  "references": [
+    {
+      "title": "Schiller–Naumann correlation",
+      "source": "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/case.json"
+    }
+  ],
+  "results": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/verdict.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/evidence/cpu-cli-smoke-2026-12-11.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/evidence/m31247-cj9832/verdict.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m31247-sphere-evidence-2026-12-11.json"
+  ]
+}

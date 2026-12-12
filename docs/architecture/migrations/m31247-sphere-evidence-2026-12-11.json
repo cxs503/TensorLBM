@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "source_pr": 3382,
+  "baseline_commit": "6cbe6b9cab105ab2755d35a45ec35196ae776f5e",
+  "baseline_tree": "ac51adaa7baa82c4f1b03d60370fb3cef1cd9c99",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/case.json",
+      "new_path": "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/case.json",
+      "original_sha256": "accb5d33723252945f234f4a610e8c4220a407494eb653061d683cceb044bb3f",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/REPORT.md",
+      "new_path": "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/evidence/m31247-cj9832/REPORT.md",
+      "original_sha256": "2d687af219c7e437e0b4b7a28b838174ab2fa9718b27fb72731e3e9fd23e4077",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/verdict.json",
+      "new_path": "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/evidence/m31247-cj9832/verdict.json",
+      "original_sha256": "16d05961507c7021b34c1410ecab68d5632b8d937f9b1f71dc4c056aca92d60b",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/m31247/analysis.md",
+      "new_path": "docs/m31247/analysis.md",
+      "original_sha256": "1c9173e15cbafe341a83ca12bb8d973e0a122bf0765067cb24382f05a82ce8cb",
+      "byte_identical": true
+    }
+  ],
+  "historical_comparison": {
+    "ref": 0.438288140019997,
+    "stored_drag": 0.4403459498013891,
+    "recomputed_relative_error": 0.004695107153248992,
+    "historical_window_steps": [
+      50,
+      50
+    ],
+    "window_status": "Reported first sample twice. The original raw history is unavailable."
+  },
+  "verified_cpu_smoke": {
+    "data": "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/evidence/cpu-cli-smoke-2026-12-11.json",
+    "sha256": "b9fa5122165a020f27cdf1c951c4c0b9271ce097935de62bed7dc3e412a6e5a5",
+    "steps": 10,
+    "D": 8,
+    "window_steps": [
+      6,
+      10
+    ],
+    "verdict": "INCOMPLETE",
+    "precision_discrepancy": {
+      "expected": "float64",
+      "observed": "float32"
+    }
+  },
+  "compatibility": {
+    "generator": "Existing --result, --mission, --round and --spec-diverged option accepted. The latter records an annotation. Newly generated files default to runs/sphere_drag_sn_re1000_verdict.",
+    "solver": "No numerical changes. The runner reports its measured population dtype and labels the tolerance as drag-only.",
+    "formatting": "Ruff formatting applied to the delivered benchmark scripts and tests."
+  },
+  "missing_original_outputs": [
+    "cj9832 raw JSON and time history",
+    "cj9832 Cd history and comparison plots"
+  ],
+  "scientific_acceptance": "not_evaluated",
+  "concurrent_main_receipt": {
+    "source_pr": 3386,
+    "main_revision": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+    "archived_run_id": "cj9832",
+    "published_run_id": "cj10032",
+    "published_verdict_window_steps": [
+      2450,
+      3000
+    ],
+    "published_verdict_original_raw_history_available": false,
+    "published_report_sha256": "85c6f7be010da0123acb4e6691ad43296154000bd6755a21504794233eeedab1",
+    "published_verdict_sha256": "7a80e114fedd925748fa933b3cbb7b113fa9071d6ddad2dd66c710b1c30b2b95",
+    "resolution": "Preserve the earlier and updated historical receipts. Optional --job-id records provenance. Current verdicts go only to an isolated output path."
+  }
+}

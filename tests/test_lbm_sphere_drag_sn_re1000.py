@@ -67,3 +67,50 @@ def test_tolerance_gate_is_preserved():
     case = _load_case()
     assert case["tolerance"]["rel_tol"] == 0.08
     assert case["tolerance"]["quantity"] == "Cd"
+
+
+def test_real_short_run_preserves_published_evidence(tmp_path):
+    import subprocess
+    import sys
+
+    original = {name: (CASE_DIR / name).read_bytes() for name in ("verdict.json", "REPORT.md")}
+    raw = tmp_path / "smoke.json"
+    subprocess.run(
+        [
+            sys.executable,
+            str(CASE_DIR / "run.py"),
+            "--D",
+            "8",
+            "--Re",
+            "1000",
+            "--ulb",
+            "0.05",
+            "--steps",
+            "10",
+            "--threads",
+            "1",
+            "--sample",
+            "1",
+            "--window_frac",
+            "0.5",
+            "--out",
+            str(raw),
+        ],
+        check=True,
+        timeout=60,
+    )
+    output = tmp_path / "scored"
+    command = [sys.executable, str(CASE_DIR / "gen_verdict.py"), "--result", str(raw), "--out-dir"]
+    subprocess.run([*command, str(output)], check=True, timeout=30)
+    verdict = json.loads((output / "verdict.json").read_text())
+    assert verdict["verdict"] == "INCOMPLETE"
+    assert verdict["got"]["window_steps"] == [6, 10]
+    assert verdict["drag_matches_window_samples"]
+    assert verdict["configuration_mismatches"]["dtype"] == {
+        "expected": "float64",
+        "observed": "float32",
+    }
+    rejected = subprocess.run([*command, str(CASE_DIR)], capture_output=True, text=True, timeout=30)
+    assert rejected.returncode == 2
+    assert "must protect the published evidence" in rejected.stderr
+    assert {name: (CASE_DIR / name).read_bytes() for name in original} == original
