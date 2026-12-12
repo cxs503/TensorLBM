@@ -483,6 +483,8 @@ places the six subsonic polar tools with the pending benchmark. The published
 reports and three referenced commands retain their paths. The original case
 grids, summary and figures remain unavailable in Git.
 
+The [m7466 Lee/Stefan toolchain ledger](migrations/m7466-lee-stefan-toolchain-2026-12-13.json) archives the historical campaign driver and renderer together, retains the published report URL, and records the missing original outputs.
+
 ## Second-level placement
 
 The [Shan–Chen Laplace evidence index ledger](migrations/shan-chen-laplace-evidence-index-2026-11-28.json)
