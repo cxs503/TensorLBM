@@ -257,14 +257,6 @@
       "candidate_sha256": "63d27aad5ee354dfe1c1eee6ed60cb4f6674ea6a4f702aecc5723e25b7badf57"
     },
     {
-      "old_path": "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/gen_verdict.py",
-      "new_path": "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/gen_verdict.py",
-      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
-      "original_git_blob": "6d3c921b47961578cde00ff0ab0edcfcc5553fc3",
-      "original_sha256": "9854da25b6796e8de52f64f9d9f4cd42c1cf819cce6db0465a2b2a86c774394a",
-      "candidate_sha256": "1ec669f75837719426ca7922380b2d8d1fa7f86aee88af4b6abfc57f6759103e"
-    },
-    {
       "old_path": "benchmarks/LBM-TWO-CONSERVATION-ZOUHE-CH/make_figures.py",
       "new_path": "benchmarks/LBM-TWO-CONSERVATION-ZOUHE-CH/make_figures.py",
       "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
