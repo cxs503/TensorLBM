@@ -1,4 +1,4 @@
-#!/srv/tensor/operator-a/anaconda3/envs/ftw-env/bin/python
+#!/usr/bin/env python3
 """B2: sphere Re=100 D60 网格加密 — 验证 GeneralSimEngine 收敛趋势"""
 
 import json
@@ -6,8 +6,9 @@ import math
 import os
 import sys
 import time
+from pathlib import Path
 
-sys.path.insert(0, "/srv/tensor/operator-a/cxs/TensorLBM/src")
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "src"))
 
 
 from tensorlbm.general_sim import (

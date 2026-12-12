@@ -5,8 +5,9 @@ import json
 import math
 import sys
 import time
+from pathlib import Path
 
-sys.path.insert(0, "/srv/tensor/operator-b/TensorLBM/src")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from tensorlbm.dam_break_3d import _KOSHIZUKA_FRONT, DamBreak3DConfig, run_dam_break_3d
 
 # Reference data

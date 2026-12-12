@@ -1,4 +1,4 @@
-#!/srv/tensor/operator-a/anaconda3/envs/ftw-env/bin/python
+#!/usr/bin/env python3
 """GeneralSimEngine acceptance baseline — 3D sphere Re=100 (D=40 cells).
 
 Validates the unified solver entry (src/tensorlbm/general_sim.py) as a
@@ -24,8 +24,9 @@ import json
 import math
 import sys
 import time
+from pathlib import Path
 
-sys.path.insert(0, "/srv/tensor/operator-a/cxs/TensorLBM/src")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 
 from tensorlbm.general_sim import (
