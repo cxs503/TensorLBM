@@ -23,7 +23,7 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm.curved_wall_force_scaling import (  # noqa: E402
     CD_REFERENCE_RE100,
@@ -34,7 +34,7 @@ from tensorlbm.curved_wall_force_scaling import (  # noqa: E402
     summarise_runs,
 )
 
-ARTIFACT_ROOT = Path(__file__).resolve().parents[1] / "artifacts" / "curved_wall_force_scaling"
+ARTIFACT_ROOT = Path(__file__).resolve().parents[3] / "artifacts" / "curved_wall_force_scaling"
 
 
 def _dump(path: Path, payload: dict) -> None:
