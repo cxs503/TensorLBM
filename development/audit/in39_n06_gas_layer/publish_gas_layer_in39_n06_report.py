@@ -16,7 +16,7 @@ from pathlib import Path
 
 import requests
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "gas_layer_in39_n06"
 API = os.environ.get("TENSOR_API_BASE", "http://127.0.0.1:8010/api/v1")
 USER = os.environ.get("TENSOR_AGENT_USER", "")
@@ -49,8 +49,12 @@ def build() -> dict:
         r["supply_sweep"],
         r["economics"],
     )
-    lit, theo, net, sens = r["literature"], r["theory_comparison"], \
-        eco["net_domain_eta_0.6"], eco["eta_c_sensitivity"]
+    lit, theo, net, sens = (
+        r["literature"],
+        r["theory_comparison"],
+        eco["net_domain_eta_0.6"],
+        eco["eta_c_sensitivity"],
+    )
     plateau = eco["net_domain_plateau_extrapolation"]
 
     md = []
@@ -66,12 +70,16 @@ def build() -> dict:
     md.append("| 参数 | 值 |")
     md.append("|---|---|")
     md.append("| 状态方程 | Peng-Robinson (Yuan & Schaefer 2006), T_r = 0.55 |")
-    md.append(f"| rho_liquid / rho_gas | "
-              f"{r['lattice_parameters']['rho_liquid']:.3f} / "
-              f"{r['lattice_parameters']['rho_gas']:.4f} |")
+    md.append(
+        f"| rho_liquid / rho_gas | "
+        f"{r['lattice_parameters']['rho_liquid']:.3f} / "
+        f"{r['lattice_parameters']['rho_gas']:.4f} |"
+    )
     md.append(f"| 密度比（实测） | {lap['min_density_ratio']:.0f} |")
-    md.append(f"| 格子 | {r['lattice_parameters']['ny']} x {r['lattice_parameters']['nx']}, "
-              f"tau = {r['lattice_parameters']['tau']}, G = {r['lattice_parameters']['G']} |")
+    md.append(
+        f"| 格子 | {r['lattice_parameters']['ny']} x {r['lattice_parameters']['nx']}, "
+        f"tau = {r['lattice_parameters']['tau']}, G = {r['lattice_parameters']['G']} |"
+    )
     md.append(f"| 目标体积流速 | U = {r['lattice_parameters']['U_target']} |")
     md.append("")
     md.append("## 2. 怎么做的")
@@ -92,26 +100,36 @@ def build() -> dict:
     md.append("")
     md.append("| 判据 | 结果 |")
     md.append("|---|---|")
-    md.append(f"| 单相 Cf (Re_tau=180) | {_pct(sp['re180']['cf_rel_error'])} "
-              f"(measured {sp['re180']['cf_measured']:.6f} vs exact "
-              f"{sp['re180']['cf_exact']:.6f}) |")
+    md.append(
+        f"| 单相 Cf (Re_tau=180) | {_pct(sp['re180']['cf_rel_error'])} "
+        f"(measured {sp['re180']['cf_measured']:.6f} vs exact "
+        f"{sp['re180']['cf_exact']:.6f}) |"
+    )
     md.append(f"| 单相剖面 L2 (Re_tau=180) | {_pct(sp['re180']['profile_rel_error'])} |")
-    md.append(f"| Laplace 最差残差 | {_pct(lap['max_rel_error'])} (sigma = "
-              f"{lap['sigma_eff']:.5f}) |")
-    md.append(f"| 密度比 / 界面宽度 | {lap['min_density_ratio']:.0f} / "
-              f"{lap['min_interface_width']:.2f} cells |")
-    md.append(f"| 质量漂移（闭合域，无源） | "
-              f"{r['mass_gate']['closed_no_source']['mass_relative_drift']:.2e} |")
-    md.append(f"| 注气账本误差 | "
-              f"{r['mass_gate']['supplied_gas_ledger']['ledger_relative_error']:.2e} |")
+    md.append(
+        f"| Laplace 最差残差 | {_pct(lap['max_rel_error'])} (sigma = {lap['sigma_eff']:.5f}) |"
+    )
+    md.append(
+        f"| 密度比 / 界面宽度 | {lap['min_density_ratio']:.0f} / "
+        f"{lap['min_interface_width']:.2f} cells |"
+    )
+    md.append(
+        f"| 质量漂移（闭合域，无源） | "
+        f"{r['mass_gate']['closed_no_source']['mass_relative_drift']:.2e} |"
+    )
+    md.append(
+        f"| 注气账本误差 | {r['mass_gate']['supplied_gas_ledger']['ledger_relative_error']:.2e} |"
+    )
     md.append("")
     md.append("DR vs 覆盖率：")
     md.append("")
     md.append("| wall_psi/psi_l | theta | tau_w | DR |")
     md.append("|---|---|---|---|")
     for c in cov["cases"]:
-        md.append(f"| {c['wall_psi_fraction']:.2f} | {c['theta']:.3f} | "
-                  f"{c['wall_shear']:.6f} | {c['drag_reduction']:.3f} |")
+        md.append(
+            f"| {c['wall_psi_fraction']:.2f} | {c['theta']:.3f} | "
+            f"{c['wall_shear']:.6f} | {c['drag_reduction']:.3f} |"
+        )
     md.append("")
     md.append("DR vs C_q：")
     md.append("")
@@ -119,27 +137,39 @@ def build() -> dict:
     md.append("|---|---|---|---|---|---|")
     for c in sup["cases"]:
         b = c["bubbles"]
-        md.append(f"| {c['C_q']:.4f} | {c['theta']:.3f} | {c['drag_reduction']:.3f} | "
-                  f"{int(b['n_bubbles'])} | {b['mean_diameter']:.2f} | "
-                  f"{b['interfacial_area_concentration']:.4f} |")
+        md.append(
+            f"| {c['C_q']:.4f} | {c['theta']:.3f} | {c['drag_reduction']:.3f} | "
+            f"{int(b['n_bubbles'])} | {b['mean_diameter']:.2f} | "
+            f"{b['interfacial_area_concentration']:.4f} |"
+        )
     md.append("")
     md.append("净收益：")
     md.append("")
-    md.append(f"- 压缩机比功 w_c = {eco['compressor_specific_work']:.0f} J/m^3 "
-              f"(draft {eco['assumptions']['draft']} m, L = "
-              f"{eco['assumptions']['plate_length']} m)")
-    md.append(f"- eta_c = 0.6 时正收益面积占比：滞留外推(乐观) "
-              f"{plateau['positive_area_fraction']:.3f}，线性降至零(悲观下界) "
-              f"{net['positive_area_fraction']:.3f}")
-    md.append(f"- eta_c = 0.5/0.6/0.7 正收益面积 "
-              f"{dict(zip(sens['eta_values'], plateau['eta_c_sensitivity_positive_area']))}，"
-              f"单调（效率越低域越小）= {plateau['eta_c_monotone']}")
-    md.append(f"- 8 m/s、DR = {max(c['drag_reduction'] for c in sup['cases']):.2f} 时收支平衡 "
-              f"C_q ≈ {eco['break_even_C_q_eta_0.6']:.2e}")
+    md.append(
+        f"- 压缩机比功 w_c = {eco['compressor_specific_work']:.0f} J/m^3 "
+        f"(draft {eco['assumptions']['draft']} m, L = "
+        f"{eco['assumptions']['plate_length']} m)"
+    )
+    md.append(
+        f"- eta_c = 0.6 时正收益面积占比：滞留外推(乐观) "
+        f"{plateau['positive_area_fraction']:.3f}，线性降至零(悲观下界) "
+        f"{net['positive_area_fraction']:.3f}"
+    )
+    md.append(
+        f"- eta_c = 0.5/0.6/0.7 正收益面积 "
+        f"{dict(zip(sens['eta_values'], plateau['eta_c_sensitivity_positive_area']))}，"
+        f"单调（效率越低域越小）= {plateau['eta_c_monotone']}"
+    )
+    md.append(
+        f"- 8 m/s、DR = {max(c['drag_reduction'] for c in sup['cases']):.2f} 时收支平衡 "
+        f"C_q ≈ {eco['break_even_C_q_eta_0.6']:.2e}"
+    )
     md.append("")
     md.append("## 4. 结果图")
-    md.append("见 figures：单相 u+ 剖面、Laplace Δp–1/R、DR–theta、DR–C_q（含文献带）、"
-              "净功率域、气相场快照。")
+    md.append(
+        "见 figures：单相 u+ 剖面、Laplace Δp–1/R、DR–theta、DR–C_q（含文献带）、"
+        "净功率域、气相场快照。"
+    )
     md.append("")
     md.append("## 5. 注意点")
     md.append(
@@ -157,30 +187,47 @@ def build() -> dict:
     md.append("")
     md.append("## 6. 误差判定")
     md.append("")
-    md.append(f"- Cf vs 解析：{_pct(sp['re180']['cf_rel_error'])} → **"
-              f"{'<3%' if sp['re180']['cf_rel_error'] <= 0.03 else '≥3%'}**")
-    md.append(f"- 剖面 L2 vs 精确层流：{_pct(sp['re180']['profile_rel_error'])} → "
-              f"**{'<3%' if sp['re180']['profile_rel_error'] <= 0.03 else '≥3%'}**")
-    md.append(f"- Laplace：{_pct(lap['max_rel_error'])} → "
-              f"**{'<5%' if lap['max_rel_error'] <= 0.05 else '≥5% (FAIL)'}**")
-    md.append(f"- 质量漂移/账本："
-              f"{r['mass_gate']['closed_no_source']['mass_relative_drift']:.2e} / "
-              f"{r['mass_gate']['supplied_gas_ledger']['ledger_relative_error']:.2e} → "
-              f"**{'≤1e-6' if r['mass_gate']['gate']['closed_drift_le_1e_6'] else '>1e-6 (FAIL)'}**")
-    md.append(f"- 文献带：{lit['n_inside_band']}/{lit['n_points']} 点落在已发表区间，"
-              f"匹配点相对带中心最大偏差 ≤15% → "
-              f"**{g['literature_band']}**")
-    md.append(f"- 分层理论（独立解析）：平均偏差 {_pct(theo['mean_rel_error'])} → "
-              f"**不在 15% 内，如实记为模型局限**")
-    md.append(f"- 界面宽度（10–90%）：{lap['min_interface_width']:.2f} 格点 → "
-              f"**<3 格点，本闸 honest FAIL**（Laplace 定律本身 {_pct(lap['max_rel_error'])} 通过）")
+    md.append(
+        f"- Cf vs 解析：{_pct(sp['re180']['cf_rel_error'])} → **"
+        f"{'<3%' if sp['re180']['cf_rel_error'] <= 0.03 else '≥3%'}**"
+    )
+    md.append(
+        f"- 剖面 L2 vs 精确层流：{_pct(sp['re180']['profile_rel_error'])} → "
+        f"**{'<3%' if sp['re180']['profile_rel_error'] <= 0.03 else '≥3%'}**"
+    )
+    md.append(
+        f"- Laplace：{_pct(lap['max_rel_error'])} → "
+        f"**{'<5%' if lap['max_rel_error'] <= 0.05 else '≥5% (FAIL)'}**"
+    )
+    md.append(
+        f"- 质量漂移/账本："
+        f"{r['mass_gate']['closed_no_source']['mass_relative_drift']:.2e} / "
+        f"{r['mass_gate']['supplied_gas_ledger']['ledger_relative_error']:.2e} → "
+        f"**{'≤1e-6' if r['mass_gate']['gate']['closed_drift_le_1e_6'] else '>1e-6 (FAIL)'}**"
+    )
+    md.append(
+        f"- 文献带：{lit['n_inside_band']}/{lit['n_points']} 点落在已发表区间，"
+        f"匹配点相对带中心最大偏差 ≤15% → "
+        f"**{g['literature_band']}**"
+    )
+    md.append(
+        f"- 分层理论（独立解析）：平均偏差 {_pct(theo['mean_rel_error'])} → "
+        f"**不在 15% 内，如实记为模型局限**"
+    )
+    md.append(
+        f"- 界面宽度（10–90%）：{lap['min_interface_width']:.2f} 格点 → "
+        f"**<3 格点，本闸 honest FAIL**（Laplace 定律本身 {_pct(lap['max_rel_error'])} 通过）"
+    )
     md.append(f"- 闸门总计 {r['gates_passed']}/{r['gates_total']} 通过")
     md.append("")
     md.append("判据数值与产物路径已落 `artifacts/gas_layer_in39_n06/campaign.json`。")
 
     figs = []
     for name, cap in (
-        ("fig1_single_phase_profile.png", "单相闸：u+ vs y+（Re_tau=180），精确层流解与对数律(context)"),
+        (
+            "fig1_single_phase_profile.png",
+            "单相闸：u+ vs y+（Re_tau=180），精确层流解与对数律(context)",
+        ),
         ("fig2_laplace.png", "静态气泡 Laplace 定律：Δp vs 1/R 与拟合 sigma"),
         ("fig3_dr_vs_theta.png", "DR vs 覆盖率 theta（格子 vs 分层精确理论）"),
         ("fig4_dr_vs_cq.png", "DR vs C_q，灰色为已发表 10–40% 区间"),
@@ -202,8 +249,14 @@ def build() -> dict:
         ),
         "scenario_key": "ship_performance/gas_layer_drag_reduction",
         "mission_id": 5554,
-        "tags": ["TensorLBM", "air-lubrication", "multiphase-LBM", "drag-reduction",
-                 "net-power", "IN39-N06"],
+        "tags": [
+            "TensorLBM",
+            "air-lubrication",
+            "multiphase-LBM",
+            "drag-reduction",
+            "net-power",
+            "IN39-N06",
+        ],
         "markdown": "\n".join(md),
         "figures": figs,
     }
@@ -212,14 +265,18 @@ def build() -> dict:
 def main() -> int:
     payload = build()
     size = len(json.dumps(payload))
-    print(f"payload {size/1024:.1f} KB, figures {len(payload['figures'])}")
-    login = requests.post(f"{API}/auth/login", json={"username": USER, "password": PASS},
-                          timeout=20)
+    print(f"payload {size / 1024:.1f} KB, figures {len(payload['figures'])}")
+    login = requests.post(
+        f"{API}/auth/login", json={"username": USER, "password": PASS}, timeout=20
+    )
     login.raise_for_status()
     token = login.json().get("access_token")
-    resp = requests.post(f"{API}/tensor/reports", json=payload,
-                         headers={"Authorization": f"Bearer {token}",
-                                  "Content-Type": "application/json"}, timeout=60)
+    resp = requests.post(
+        f"{API}/tensor/reports",
+        json=payload,
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        timeout=60,
+    )
     print("report status", resp.status_code)
     print(resp.text[:600])
     return 0 if resp.status_code in (200, 201) else 1

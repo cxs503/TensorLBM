@@ -799,3 +799,8 @@ The [m26963 survey-tool ledger](migrations/m26963-survey-tools-2026-12-12.json)
 puts the multiphase survey toolchain beside its original work card. The public
 report and documented probe command retain their paths. The original run tables
 and figures remain absent from Git.
+
+The [IN39-N06 gas-layer ledger](migrations/in39-n06-gas-layer-tools-2026-12-12.json)
+places the runner and renderer with the case and archives the original publisher.
+The published report and renderer command stay accessible. The registry records
+the historical interface-width failure and missing campaign outputs.
