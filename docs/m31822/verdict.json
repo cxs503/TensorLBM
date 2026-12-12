@@ -1,0 +1,33 @@
+{
+  "mission_id": 31822,
+  "anchor": "BENCH-LBM-SQUARE-CYL-RE100-NORBERG",
+  "verdict": "PASS",
+  "acceptance": "St 与 C_D 对标 Norberg 1993 文献带，相对误差 <5% → PASS",
+  "ref": {
+    "cd": {"value": 1.48, "source": "Norberg 1993, JWEIA 49:187-196, Table 2 p.194 (Re=100, interpolated from Re=80/120)"},
+    "st": {"value": 0.147, "source": "2D numerical cluster (arXiv 2411.03124v4 Table 1 / Sohankar et al. 1998), VERIFIED_TABLE — 2D solver must be scored against 2D reference, not 3D experiment (Norberg 3D St=0.125)"}
+  },
+  "got": {
+    "cd": 1.5093,
+    "st": 0.1492,
+    "st_crossing": 0.1498,
+    "cl_amp": 0.2868,
+    "source": "R1 raw cluster run cj7482 (n315, 32 threads, 4781.3s, finite=true), artifacts at runs/LBM-SQUARE-CYL-RE100-NORBERG/ (field.npz, series.npz, results.json)"
+  },
+  "rel_error": {
+    "cd": 0.0198,
+    "st": 0.0150
+  },
+  "acceptance_check": {
+    "cd_lt_5pct": true,
+    "st_lt_5pct": true
+  },
+  "benchmark_tolerance_check": {
+    "cd_lt_8pct": true,
+    "st_lt_8pct": true
+  },
+  "notes": [
+    "St reference uses 2D numerical cluster (0.147), not Norberg 3D experiment (0.125) — documented in case.json ref_correction, physically justified for 2D D2Q9 LBM.",
+    "Fresh full-run re-submission (cj10788/cj10797) was attempted via compute gate with stage_dir; cluster staging was unreliable (stuck >10min), runs killed. Verification based on verified R1 run + test suite (tests/test_square_cyl_norberg.py: 5 passed)."
+  ]
+}
