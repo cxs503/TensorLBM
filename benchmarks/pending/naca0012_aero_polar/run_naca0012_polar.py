@@ -4,7 +4,7 @@
 Runs one (or several) incidence angles of the polar on the requested grid and
 writes one JSON per case.  Designed for cluster submission:
 
-    python scripts/run_naca0012_polar.py --chord 128 --re 1e4 \
+    python benchmarks/pending/naca0012_aero_polar/run_naca0012_polar.py --chord 128 --re 1e4 \
         --alphas 0 2 4 6 --steps 40000 --out artifacts/naca0012_polar
 
 The script is intentionally free of any orchestration logic: it is a pure
@@ -20,7 +20,7 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 import torch  # noqa: E402
 
@@ -56,11 +56,19 @@ def main() -> int:
     for alpha in args.alphas:
         tag = args.tag or f"c{args.chord}_re{args.re:.0e}_a{alpha:+.1f}"
         cfg = AirfoilPolarConfig(
-            chord=args.chord, alpha_deg=alpha, re=args.re, u_in=args.u,
-            upstream_c=args.upstream, downstream_c=args.downstream,
-            halfheight_c=args.halfheight, sponge_c=args.sponge,
-            n_steps=args.steps, wall=args.wall, init=args.init,
-            conv_tol=args.conv_tol, tag=tag,
+            chord=args.chord,
+            alpha_deg=alpha,
+            re=args.re,
+            u_in=args.u,
+            upstream_c=args.upstream,
+            downstream_c=args.downstream,
+            halfheight_c=args.halfheight,
+            sponge_c=args.sponge,
+            n_steps=args.steps,
+            wall=args.wall,
+            init=args.init,
+            conv_tol=args.conv_tol,
+            tag=tag,
         )
         t0 = time.time()
         res = run_polar_case(cfg)
@@ -69,15 +77,28 @@ def main() -> int:
         path = out / f"{tag}.json"
         path.write_text(json.dumps(res, indent=1))
         with log.open("a") as fh:
-            fh.write(json.dumps({
-                "tag": tag, "alpha": alpha, "cl": res["cl"], "cd": res["cd"],
-                "steps": res["steps_run"], "converged": res["converged"],
-                "s_per_step": res["s_per_step"], "diverged": res["diverged"],
-                "elapsed_s": res["elapsed_s"],
-            }) + "\n")
-        print(f"[{tag}] cl={res['cl']:+.4f} cd={res['cd']:.4f} steps={res['steps_run']} "
-              f"conv={res['converged']} {res['s_per_step']:.3f}s/step "
-              f"wall={res['elapsed_s']:.0f}s div={res['diverged']}", flush=True)
+            fh.write(
+                json.dumps(
+                    {
+                        "tag": tag,
+                        "alpha": alpha,
+                        "cl": res["cl"],
+                        "cd": res["cd"],
+                        "steps": res["steps_run"],
+                        "converged": res["converged"],
+                        "s_per_step": res["s_per_step"],
+                        "diverged": res["diverged"],
+                        "elapsed_s": res["elapsed_s"],
+                    }
+                )
+                + "\n"
+            )
+        print(
+            f"[{tag}] cl={res['cl']:+.4f} cd={res['cd']:.4f} steps={res['steps_run']} "
+            f"conv={res['converged']} {res['s_per_step']:.3f}s/step "
+            f"wall={res['elapsed_s']:.0f}s div={res['diverged']}",
+            flush=True,
+        )
     return 0
 
 
