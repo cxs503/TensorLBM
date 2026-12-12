@@ -3316,10 +3316,15 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         followup_path = LEDGER_PATH.parent / "mhd-p315w1-n04-placement-2026-12-02.json"
         followup = json.loads(followup_path.read_text())["report_builder_followup"]
         self.assertEqual(followup["path"], "development/audit/m10860/build_p315w1_n04_report.py")
+        followups = json.loads(
+            (path.parent / "p422w3-n08-mhd-toolchain-2026-12-12.json").read_text()
+        )["prior_ledger_followups"]
+        followups[followup["path"]] = followup
         for row in ledger["entries"] + ledger["consumer_edits"]:
             destination = REPO / row["new_path"]
             original = destination.read_bytes()
-            if row["new_path"] == followup["path"]:
+            followup = followups.get(row["new_path"])
+            if followup:
                 self.assert_fingerprint(destination, followup["current_sha256"],
                                         followup["current_size_bytes"])
                 self.assertEqual(followup["previous_sha256"], row["current_sha256"])

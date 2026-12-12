@@ -13,7 +13,7 @@ Writes, under ``--outdir`` (default ``artifacts/mhd_shercliff``):
 
 Usage::
 
-    python scripts/run_mhd_shercliff.py --outdir artifacts/mhd_shercliff --workers 8
+    python development/audit/m8370/run_mhd_shercliff.py --outdir artifacts/mhd_shercliff --workers 8
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ import numpy as np
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("MKL_NUM_THREADS", "1")
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 import matplotlib  # noqa: E402
 
