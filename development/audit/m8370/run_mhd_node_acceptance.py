@@ -13,7 +13,7 @@ numbers and their evidence paths:
 (f) ``thrust``              thruster thrust vs ``F = sigma |E| B V`` <= 5 %
 
 Nothing is re-derived by hand: every number is read from the artefact JSONs
-written by ``scripts/run_mhd_campaign.py``, ``scripts/run_mhd_shercliff.py`` and
+written by ``development/audit/m8370/run_mhd_campaign.py``, ``development/audit/m8370/run_mhd_shercliff.py`` and
 this script's own thruster re-run (cheap, ``run_lattice=False``).
 
 Output: ``artifacts/mhd_acceptance/node_acceptance.json`` (+ a markdown table).
@@ -26,7 +26,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm.mhd.thruster import (  # noqa: E402
     MHDThrusterConfig,

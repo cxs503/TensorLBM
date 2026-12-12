@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "base_main": "5e94b1dd84df23bcbb78091329dd50a0e92e07e1",
+  "base_main_tree": "fd935e025589395dc82d71fd385b46ff0aa65e12",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 293,
+  "tracked_scripts_after": 290,
+  "entries": [
+    {
+      "original": {
+        "path": "scripts/run_mhd_campaign.py",
+        "size_bytes": 18682,
+        "sha256": "17a43000a4dfd97583cb6b2c6a7eb6502e05d68e00af10289d96062909f98f86",
+        "git_blob": "3f6232e42aaedf7225602500bcf2ebf8b10874fe"
+      },
+      "candidate": {
+        "path": "development/audit/m8370/run_mhd_campaign.py",
+        "size_bytes": 18698,
+        "sha256": "b72499a2e8ddd56339b594d23644c3d8368e14848728cf839c90b164ed576590",
+        "git_blob": "45f2398ac23769291843c2ff51c01585ab28286b"
+      }
+    },
+    {
+      "original": {
+        "path": "scripts/run_mhd_node_acceptance.py",
+        "size_bytes": 11715,
+        "sha256": "8b7a346a612bac95823a7e09fe3d0031988bef9b2693c55f8d85fc9740c05880",
+        "git_blob": "e0968ea4a8de3cf51a383c769431fa442ea983cc"
+      },
+      "candidate": {
+        "path": "development/audit/m8370/run_mhd_node_acceptance.py",
+        "size_bytes": 11747,
+        "sha256": "b6cc35a76c3bda3667f00aaf58ca5fd9a5fde5a7b67d8e7bf3d986a5f5250fc2",
+        "git_blob": "1e36d27b367355b111e1cedda73377cba9961845"
+      }
+    },
+    {
+      "original": {
+        "path": "scripts/run_mhd_shercliff.py",
+        "size_bytes": 15566,
+        "sha256": "79c416a2879d6c9062ecb7a2451c82c0763c2ff05a5085dc630cb2a7d96bd25e",
+        "git_blob": "29ecaf5cc9bb8d2bacddee251e87f0f087f8a21f"
+      },
+      "candidate": {
+        "path": "development/audit/m8370/run_mhd_shercliff.py",
+        "size_bytes": 15582,
+        "sha256": "5b86d646a28f10c872f886fc94963691014a4d48575c9e10d98ae318b9e931ee",
+        "git_blob": "85dcb5a01aac8b931ab7768df20f38149a4541ac"
+      }
+    },
+    {
+      "original": {
+        "path": "docs/MHD_PHYSICS_SURFACE.md",
+        "size_bytes": 8408,
+        "sha256": "109fd6d0ead23f556827df788eca8ab4defab7c68dbcd9690bef1c5163884172",
+        "git_blob": "1ce3f72dd5f4210f827865cf0a4ac6b1cd37adfa"
+      },
+      "candidate": {
+        "path": "docs/MHD_PHYSICS_SURFACE.md",
+        "size_bytes": 8424,
+        "sha256": "c2cf27a003833bf4f9a5214dca8f79fc4986c682f657acd9b70cea89a517f28f",
+        "git_blob": "525fb05c0d8e8abcdb6aefa4b8e9845d9952aa5a"
+      }
+    },
+    {
+      "original": {
+        "path": "docs/MHD_SHERCLIFF_BRANCH.md",
+        "size_bytes": 12025,
+        "sha256": "112dbf7e9ab995ff96372c107fccfda2675bef5bc98f16590f4914f2eb11be04",
+        "git_blob": "f3e80f44588d2ec0a7fd202e98de598925cc4e86"
+      },
+      "candidate": {
+        "path": "docs/MHD_SHERCLIFF_BRANCH.md",
+        "size_bytes": 12089,
+        "sha256": "0d5e8a02cabd4c0a372069d4441ef3624316eb4fa0462176b1fca3beb55530a5",
+        "git_blob": "0adaf2778079e9db7a6ea745a2bc3ec0fc3a0052"
+      }
+    },
+    {
+      "original": {
+        "path": "development/audit/m8370/build_mhd_node_report.py",
+        "size_bytes": 20676,
+        "sha256": "b5182ba63a956407d0bf06df50a5f9e849955d72827634fbb4ca141d08e08dcd",
+        "git_blob": "dd3a0c8976638bd2e1146607bbf1e48fcfda1543"
+      },
+      "candidate": {
+        "path": "development/audit/m8370/build_mhd_node_report.py",
+        "size_bytes": 20772,
+        "sha256": "caa181dfefcdfe65ac675eb9ac62d525cad4b71d073f69df88457ac94e836a31",
+        "git_blob": "5ff340a28965849677d81a734ed2f380ff54443f"
+      }
+    },
+    {
+      "original": {
+        "path": "tests/test_mhd_shercliff.py",
+        "size_bytes": 10567,
+        "sha256": "dcd004068348d08fe030135dcf687c1bf02d551e4eeb940f34133ab3230e5a78",
+        "git_blob": "a5a92f041e2d6957f93c5a8091f18e2da53b3c91"
+      },
+      "candidate": {
+        "path": "tests/test_mhd_shercliff.py",
+        "size_bytes": 10583,
+        "sha256": "9e0537d5d7111f71e8c51df0fd148f5e79e1f1dcdcfca74f712a31b01ad94ed0",
+        "git_blob": "90c51ccab590892b56360a4e255ed64b246d46af"
+      }
+    },
+    {
+      "original": {
+        "path": "development/audit/m8370/README.md",
+        "size_bytes": 630,
+        "sha256": "96ecda5ef9814f297f015b4a72ea66746529a84b3c2ec1bd6f7d63571462a8e6",
+        "git_blob": "7d23d02d5bff4707846a6222b32e700a48ebbb23"
+      },
+      "candidate": {
+        "path": "development/audit/m8370/README.md",
+        "size_bytes": 1171,
+        "sha256": "5391418fb83be8f068cd47044a85c989eb83d3e5732992b778af2f437df60257",
+        "git_blob": "b6773887be8b97367c3c5624320f265336c1b1dc"
+      }
+    }
+  ],
+  "prior_ledger_followups": {
+    "docs/MHD_SHERCLIFF_BRANCH.md": {
+      "previous_sha256": "112dbf7e9ab995ff96372c107fccfda2675bef5bc98f16590f4914f2eb11be04",
+      "previous_size_bytes": 12025,
+      "current_sha256": "0d5e8a02cabd4c0a372069d4441ef3624316eb4fa0462176b1fca3beb55530a5",
+      "current_size_bytes": 12089,
+      "reverse_edits": [
+        {
+          "old": "scripts/run_mhd_campaign.py",
+          "new": "development/audit/m8370/run_mhd_campaign.py",
+          "count": 1
+        },
+        {
+          "old": "scripts/run_mhd_node_acceptance.py",
+          "new": "development/audit/m8370/run_mhd_node_acceptance.py",
+          "count": 1
+        },
+        {
+          "old": "scripts/run_mhd_shercliff.py",
+          "new": "development/audit/m8370/run_mhd_shercliff.py",
+          "count": 1
+        },
+        {
+          "old": "scripts/build_mhd_node_report.py",
+          "new": "development/audit/m8370/build_mhd_node_report.py",
+          "count": 1
+        }
+      ]
+    },
+    "development/audit/m8370/build_mhd_node_report.py": {
+      "previous_sha256": "b5182ba63a956407d0bf06df50a5f9e849955d72827634fbb4ca141d08e08dcd",
+      "previous_size_bytes": 20676,
+      "current_sha256": "caa181dfefcdfe65ac675eb9ac62d525cad4b71d073f69df88457ac94e836a31",
+      "current_size_bytes": 20772,
+      "reverse_edits": [
+        {
+          "old": "scripts/run_mhd_campaign.py",
+          "new": "development/audit/m8370/run_mhd_campaign.py",
+          "count": 1
+        },
+        {
+          "old": "scripts/run_mhd_node_acceptance.py",
+          "new": "development/audit/m8370/run_mhd_node_acceptance.py",
+          "count": 1
+        },
+        {
+          "old": "scripts/run_mhd_shercliff.py",
+          "new": "development/audit/m8370/run_mhd_shercliff.py",
+          "count": 1
+        },
+        {
+          "old": "scripts/build_mhd_node_report.py",
+          "new": "development/audit/m8370/build_mhd_node_report.py",
+          "count": 3
+        }
+      ]
+    }
+  },
+  "compatibility": {
+    "existing_report_paths": [
+      "docs/MHD_PHYSICS_SURFACE.md",
+      "docs/MHD_SHERCLIFF_BRANCH.md"
+    ],
+    "command_paths": [
+      "development/audit/m8370/run_mhd_campaign.py",
+      "development/audit/m8370/run_mhd_node_acceptance.py",
+      "development/audit/m8370/run_mhd_shercliff.py"
+    ],
+    "old_command_revision": "5e94b1dd84df23bcbb78091329dd50a0e92e07e1",
+    "solver": "Canonical src/tensorlbm/mhd",
+    "dependencies": [
+      "NumPy",
+      "PyTorch",
+      "Matplotlib"
+    ],
+    "working_directory": "Repository root",
+    "missing_original_artifact_directories": [
+      "artifacts/mhd_hartmann/",
+      "artifacts/mhd_shercliff/",
+      "artifacts/mhd_acceptance/"
+    ],
+    "scientific_acceptance": "not_evaluated"
+  }
+}

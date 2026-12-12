@@ -9,7 +9,7 @@ Two layers of verification:
   closed form inside the 2 % gate of the campaign node.
 
 The expensive ladder (``Ha`` in {0,1,2,5,10,20} x ``ny`` in {64,128,256}) lives in
-``scripts/run_mhd_shercliff.py``; here only the cheapest configurations are run so
+``development/audit/m8370/run_mhd_shercliff.py``; here only the cheapest configurations are run so
 that the suite stays in the one-minute class.
 """
 
