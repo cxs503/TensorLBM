@@ -592,6 +592,8 @@ The [four historical board-audit case ledger](migrations/board-audit-four-case-d
 
 The [early NEBB and sparse audit archive ledger](migrations/nebb-early-rounds-and-sparse-audits-2026-11-27.json) consolidates exact original audit copies, restores a discoverable archived figure, and archives two internal audit directories without altering formal solver algorithms.
 
+The [m31820 DFG case ledger](migrations/m31820-dfg-evidence-intake-2026-12-13.json) places the replay with the existing confined-cylinder case, keeps the published commands and reports reachable, and separates offline drag recomputation from a fresh solver run.
+
 ## Root files and rollout
 
 The [round-1 two-phase package authority ledger](migrations/round1-two-phase-package-authority-2026-11-28.json)

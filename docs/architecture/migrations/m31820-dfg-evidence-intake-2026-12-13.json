@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "base_main": "c7c7dca2feddf1d96327cce0ad024c26faeac999",
+  "base_main_tree": "1fc10b8aad38ed3ca790f7726f53974360b2d35f",
+  "original_delivery_pr": 3418,
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "existing_case_id": "benchmarks/pending/cylinder_re100_dfg",
+  "source_paths": [
+    {
+      "original": {
+        "path": "docs/m31820/run.py",
+        "sha256": "e1c41d2d3800b2d9c02ee75265adfbe56b27dcc99da9cc0493c6db28511ed1f6",
+        "git_blob": "83739eb93ee7e9caa5eeff371614b7ac4882fc7e",
+        "size_bytes": 10497
+      },
+      "destination": {
+        "path": "benchmarks/verified/cylinder/re100_dfg/recompute_m31820.py",
+        "sha256": "8c13fa8acc295d556c893d94ee027c678d6fd8ed6b8fdeca5221942df5371660",
+        "git_blob": "207362a9011b99dc57a89f6275d4839753651744",
+        "size_bytes": 10829
+      },
+      "compatibility_launcher": {
+        "path": "docs/m31820/run.py",
+        "sha256": "6d5db1fcc0ba4866d242ecd6d5f528c0882eb06f58c3d8d4810be9b2b21db91c",
+        "git_blob": "8c14e0a405fc6e65ebf97bd769f3d611e86e78ca",
+        "size_bytes": 326
+      }
+    },
+    {
+      "original": {
+        "path": "docs/m31820/gen_figs.py",
+        "sha256": "83033fd15c5e8f7fe55190359a82680fdbb6549de6887b5408a0557356cccaf2",
+        "git_blob": "210061a992a04a59dacd9bd62a2e048d2bb2d340",
+        "size_bytes": 5476
+      },
+      "destination": {
+        "path": "development/verification/m31820/gen_figs.py",
+        "sha256": "e8d9b620a8f82daac7500a7754c82389546e48df6845afde94bbea52d1df4d91",
+        "git_blob": "2ac044f119e7d5352d38e0f4550abad4123074f0",
+        "size_bytes": 5836
+      },
+      "compatibility_launcher": {
+        "path": "docs/m31820/gen_figs.py",
+        "sha256": "0fbbebbfce1cb2f39e48b7b64c9ca896d180c6b48d0be186c111ad317f89b101",
+        "git_blob": "8ec1f06b11632febd82cf8764a7b9c6aecb689d2",
+        "size_bytes": 311
+      }
+    }
+  ],
+  "retained_original_assets": [
+    {
+      "path": "docs/m31820/case.json",
+      "sha256": "c838148aeb401e199207cb828cad38371259a8d8f6223cc835e7c0920eb90c45",
+      "git_blob": "3714feb6ea1ed75f7ca258d0f01ab13d300c0be2",
+      "size_bytes": 5406
+    },
+    {
+      "path": "docs/m31820/report.md",
+      "sha256": "27b8eb8a42af4ec5fbb729b4773298b9c4eee3ac85ae55fd0eb85a674fca1390",
+      "git_blob": "9c0a8861ac23fa95d8275ef4d7b94b83a277e963",
+      "size_bytes": 7865
+    },
+    {
+      "path": "docs/m31820/results.json",
+      "sha256": "71e003902491abd2a5af5293ee470100fe54fc0baaa439e55ae267f24a84e215",
+      "git_blob": "5e1eeb7eae98ba8d08ad33920a88e92fe42315fc",
+      "size_bytes": 2922
+    },
+    {
+      "path": "docs/m31820/verdict.json",
+      "sha256": "88b6d6bdf8caf9a60d36ee64213ce2229a4ee0e4acaee6ba962b193b1fd0376a",
+      "git_blob": "0778740058b919f68074b8a7070d213dc9831d82",
+      "size_bytes": 232
+    },
+    {
+      "path": "docs/m31820/fig1_field.png",
+      "sha256": "afa6119fa1805f6c84cc5c0a9c7c9433fc1e6e8695e8b0fe009f1fd14ff5b50f",
+      "git_blob": "cb147c41e2d6bb9f9d21ec4569d3ad5c82054fb3",
+      "size_bytes": 111346
+    },
+    {
+      "path": "docs/m31820/fig2a_series.png",
+      "sha256": "2481a10ce8330526c2dad0c06d9fc68a15492023738b833e13ce9b28ac9bdf12",
+      "git_blob": "88102deee9037ff3c7b63dcac2deb2a8e3bae47a",
+      "size_bytes": 124772
+    },
+    {
+      "path": "docs/m31820/fig2b_convergence.png",
+      "sha256": "7029252232200590addc4bb7a4ac02dfd8cb42bc1af5d844556e96c8f1640dd9",
+      "git_blob": "506959bd0301edb9b4d4e0886e0a1fd94b5be0b1",
+      "size_bytes": 62584
+    },
+    {
+      "path": "docs/m31630/field_D20.npz",
+      "sha256": "c202ce06b928dfcba9d9265fe60465747f020ec945d0e19d249ec47fe64a0a8a",
+      "git_blob": "d69b0a546428993c49039612951bb7ae4db2914e",
+      "size_bytes": 493619
+    },
+    {
+      "path": "docs/m31630/report.md",
+      "sha256": "53242766d84ba2425ace8527d7e3ae32f97e8fa5e85c5b62d14fc8396af9c4a9",
+      "git_blob": "a08b8d520925c28905c629b023ba7f7b4d378787",
+      "size_bytes": 7189
+    },
+    {
+      "path": "docs/m31630/verdict.json",
+      "sha256": "1eb9593ccf0f780accc9c17116874203ef7c05a7ffa4900bc3035a5a0bb2f011",
+      "git_blob": "eeb352c6382ae7967f0fd930dcb16acc36296c21",
+      "size_bytes": 1652
+    },
+    {
+      "path": "benchmarks/verified/cylinder/re100_dfg/artifacts/level_D20_u0833.series.npz",
+      "sha256": "eeb33a294d756cc1e5aa28583a549f8148eb146e3b0f55609de3a02bcd65caa5",
+      "git_blob": "cb744d02218170b0fceb6c6a49274120606bda9a",
+      "size_bytes": 170760
+    },
+    {
+      "path": "benchmarks/verified/cylinder/re100_dfg/artifacts/level_D28_u0833.series.npz",
+      "sha256": "6df4187a39cf359a94f97237fb23ade30f65c2b0b337cf9106e80268f3bfe42b",
+      "git_blob": "0613e1baa38d70dcc7a4e6fddeb495762227da32",
+      "size_bytes": 243464
+    },
+    {
+      "path": "benchmarks/verified/cylinder/re100_dfg/artifacts/level_D40_u0833.series.npz",
+      "sha256": "59c0a113e7c28ef52384ec6a1a4609599df5116c6cafcf51e0f4f3db1f46e7a5",
+      "git_blob": "207fb75367805d89b7046405ba58466feb3060b5",
+      "size_bytes": 330920
+    }
+  ],
+  "compatibility": {
+    "old_cli_paths": [
+      "docs/m31820/run.py",
+      "docs/m31820/gen_figs.py"
+    ],
+    "published_report": "docs/m31820/report.md",
+    "published_contract": "docs/m31820/case.json",
+    "new_cli_paths": [
+      "benchmarks/verified/cylinder/re100_dfg/recompute_m31820.py",
+      "development/verification/m31820/gen_figs.py"
+    ],
+    "runner_explicit_and_default_output": "Writes results and verdict under --out, default runs/LBM-DRIVER-CYLINDER-RESIST. No implicit rewrite of the published JSON.",
+    "renderer_output": "Writes new figures under --out, default runs/LBM-DRIVER-CYLINDER-RESIST/figures.",
+    "dependencies": [
+      "NumPy",
+      "Matplotlib",
+      "PyTorch via TensorLBM and for --run-solver",
+      "src/tensorlbm/validation/cylinder_dfg.py",
+      "tracked D=20/28/40 solver series",
+      "tracked D=20 field snapshot"
+    ]
+  },
+  "archived_series_reanalysis": {
+    "kind": "Offline replay on the original tracked solver-run series.",
+    "new_simulation": false,
+    "protocol": {
+      "transient_periods": 5.0,
+      "avg_periods": 12.0,
+      "u_mean_lb": 0.0833,
+      "error_convention": "value vs band midpoint (cdfg.band_error)"
+    },
+    "scored_verdict": {
+      "primary_metric": "cd",
+      "finest_D": 40,
+      "finest_cd": 3.261026814772357,
+      "finest_err_pct": 0.9605825006921507,
+      "tolerance_pct": 5.0,
+      "preferred_pct": 3.0,
+      "pass": true,
+      "preferred_grade": true,
+      "verdict": "PASS"
+    },
+    "reference_upper": 3.24,
+    "finest_inside_reported_band": false,
+    "full_solver_and_loongarch_acceptance": "not_evaluated"
+  },
+  "retained_roots": {
+    "scripts": "No legacy root script belongs to this delivery.",
+    "xval": "Existing published paths and active compatibility consumers remain.",
+    "models": "Published SUBOFF checkpoint stays until retrieval and original-input inference compatibility are verified."
+  }
+}
