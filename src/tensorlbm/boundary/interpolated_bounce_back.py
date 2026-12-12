@@ -92,11 +92,11 @@ from typing import Callable
 
 import torch
 
-from tensorlbm.d2q9 import C as _C2
 from tensorlbm.d2q9 import OPPOSITE as _OPP2
+from tensorlbm.d2q9 import C as _C2
 from tensorlbm.d2q9 import W as _W2
-from tensorlbm.d3q19 import C as _C3
 from tensorlbm.d3q19 import OPPOSITE as _OPP3
+from tensorlbm.d3q19 import C as _C3
 from tensorlbm.d3q19 import W as _W3
 
 __all__ = [
@@ -263,7 +263,9 @@ def interpolated_bounce_back(
         the inputs are not modified).
     """
     if f_new.shape != f_pre.shape:
-        raise ValueError(f"f_new/f_pre shape mismatch: {tuple(f_new.shape)} vs {tuple(f_pre.shape)}")
+        raise ValueError(
+            f"f_new/f_pre shape mismatch: {tuple(f_new.shape)} vs {tuple(f_pre.shape)}"
+        )
     spatial = tuple(f_new.shape[1:])
     if tuple(sdf.shape) != spatial or tuple(solid.shape) != spatial:
         raise ValueError(

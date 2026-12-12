@@ -66,8 +66,15 @@ def _run_fe() -> tuple[FreeEnergyClosedChannel, list[dict]]:
     xi_target = 4.645 / tanh_10_90
     kappa = 0.5 * 0.1 * xi_target**2
     cfg = ClosedChannelConfig(
-        ny=NY, nx=NX, A=0.1, kappa=kappa, Gamma=0.05,
-        tau_f=0.875, tau_phi=2.0, G_x=GX, dtype=torch.float64,
+        ny=NY,
+        nx=NX,
+        A=0.1,
+        kappa=kappa,
+        Gamma=0.05,
+        tau_f=0.875,
+        tau_phi=2.0,
+        G_x=GX,
+        dtype=torch.float64,
     )
     ch = FreeEnergyClosedChannel(cfg)
     ch.init_stratified(y0=HALF)
@@ -79,15 +86,22 @@ def _run_fe() -> tuple[FreeEnergyClosedChannel, list[dict]]:
             u_max = float(ux[1:-1].abs().max())
             uy_max = float(uy[1:-1].abs().max())
             Q = float(ux.mean(dim=1)[1:-1].sum())
-            series.append(dict(step=step, u_max=u_max, uy_max=uy_max,
-                                ratio=uy_max / u_max if u_max > 1e-30 else float("inf"),
-                                Q=Q))
+            series.append(
+                dict(
+                    step=step,
+                    u_max=u_max,
+                    uy_max=uy_max,
+                    ratio=uy_max / u_max if u_max > 1e-30 else float("inf"),
+                    Q=Q,
+                )
+            )
     return ch, series
 
 
 def _analytic_profile() -> np.ndarray:
     """Closed-form two-layer Poiseuille u_x(y) on the half-way wall convention."""
     from benchmarks.verified.mcmp_stratified_poiseuille.analytic import layered_poiseuille
+
     nu_lo = CS2 * (1.0 - 0.5)
     nu_up = CS2 * (0.75 - 0.5)
     h = HALF - 0.5
@@ -130,13 +144,15 @@ def main() -> int:
     fig, ax = plt.subplots(1, 3, figsize=(12.5, 3.6))
     xs = np.arange(NX, dtype=float)
     Y, X = np.meshgrid(ys, xs, indexing="ij")
-    im0 = ax[0].pcolormesh(X, Y, np.tile(alpha_row, (NX, 1)).T,
-                           cmap="viridis", shading="auto", vmin=0.0, vmax=1.0)
+    im0 = ax[0].pcolormesh(
+        X, Y, np.tile(alpha_row, (NX, 1)).T, cmap="viridis", shading="auto", vmin=0.0, vmax=1.0
+    )
     ax[0].set_title("order parameter $\\alpha(x,y)$\n(free-energy, 30000 steps)")
     fig.colorbar(im0, ax=ax[0], fraction=0.046)
     vmax = float(np.abs(uy_row).max())
-    im1 = ax[1].pcolormesh(X, Y, np.tile(uy_row, (NX, 1)).T,
-                           cmap="RdBu_r", shading="auto", vmin=-vmax, vmax=vmax)
+    im1 = ax[1].pcolormesh(
+        X, Y, np.tile(uy_row, (NX, 1)).T, cmap="RdBu_r", shading="auto", vmin=-vmax, vmax=vmax
+    )
     ax[1].set_title("transverse velocity $u_y(x,y)$\n(spurious current, round-off floor)")
     fig.colorbar(im1, ax=ax[1], fraction=0.046)
     ax[2].plot(ys, uy_row, "o-", color="#1f77b4", label="free-energy $u_y$")
@@ -192,8 +208,12 @@ def main() -> int:
     if g12s:
         ax.semilogy(g12s, gvals, "o-", color="#d62728", label="SC-MCMP diagnostic")
     ax.axhline(GATE, color="k", ls=":", lw=1.5, label=f"gate {GATE}")
-    ax.axhline(series[-1]["ratio"], color="#1f77b4", ls="--",
-               label=f"free-energy primary ({series[-1]['ratio']:.1e})")
+    ax.axhline(
+        series[-1]["ratio"],
+        color="#1f77b4",
+        ls="--",
+        label=f"free-energy primary ({series[-1]['ratio']:.1e})",
+    )
     ax.set_xlabel("$|G_{12}|$")
     ax.set_ylabel("$\\max|u_y|/\\max|u_x|$")
     ax.set_title("spurious-current ratio vs coupling")

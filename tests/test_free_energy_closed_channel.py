@@ -43,7 +43,6 @@ from tensorlbm.phasefield.free_energy_closed_channel import (  # noqa: E402
     FreeEnergyClosedChannel,
 )
 
-
 NY = 49
 NX = 4
 Y0 = float(NY // 2)  # 24.0

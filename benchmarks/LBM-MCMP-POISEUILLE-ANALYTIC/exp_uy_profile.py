@@ -8,6 +8,7 @@ the interface (Shan-Chen flat-interface artifact) or at the walls
 Usage::
     PYTHONPATH=src python3 benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/exp_uy_profile.py
 """
+
 from __future__ import annotations
 
 import os
@@ -50,9 +51,17 @@ def main():
 
     for step in range(1, steps + 1):
         f1, f2 = collide_sc_two_component(
-            f1, f2, G_12=G_12, tau1=TAU_LOWER, tau2=TAU_LOWER, gx=G_X,
-            solid_mask=wall, u_eq="viscous", force_scheme="guo",
-            wall_mode="mirror", sc_form="standard",
+            f1,
+            f2,
+            G_12=G_12,
+            tau1=TAU_LOWER,
+            tau2=TAU_LOWER,
+            gx=G_X,
+            solid_mask=wall,
+            u_eq="viscous",
+            force_scheme="guo",
+            wall_mode="mirror",
+            sc_form="standard",
         )
         f1, f2 = stream(f1), stream(f2)
         f1, f2 = bounce_back_cells(f1, wall), bounce_back_cells(f2, wall)
@@ -68,13 +77,17 @@ def main():
     ux_prof = ux_mix.mean(dim=1)
     al_prof = alpha.mean(dim=1)
     jmax = int(uy_prof[1:-1].abs().argmax().item()) + 1
-    print(f"ny={ny}  max|u_y|={uy_prof[1:-1].abs().max().item():.6f} at row {jmax} "
-          f"(interface ~row {half:.1f}, walls at rows 0 and {ny-1})")
+    print(
+        f"ny={ny}  max|u_y|={uy_prof[1:-1].abs().max().item():.6f} at row {jmax} "
+        f"(interface ~row {half:.1f}, walls at rows 0 and {ny - 1})"
+    )
     print("row  alpha   u_x_mix     u_y_mix")
     for j in range(ny):
         mark = "  <-- max|u_y|" if j == jmax else ""
-        print(f"{j:3d}  {al_prof[j].item():.4f}  {ux_prof[j].item():+.6f}  "
-              f"{uy_prof[j].item():+.7f}{mark}")
+        print(
+            f"{j:3d}  {al_prof[j].item():.4f}  {ux_prof[j].item():+.6f}  "
+            f"{uy_prof[j].item():+.7f}{mark}"
+        )
 
 
 if __name__ == "__main__":

@@ -547,7 +547,10 @@ def main(argv=None) -> int:
         )
 
     if "sc" in arms:
-        print(f"[sc] SC-MCMP diagnostic ny={ny} nx={nx} steps={args.steps} G_12={args.G12}", flush=True)
+        print(
+            f"[sc] SC-MCMP diagnostic ny={ny} nx={nx} steps={args.steps} G_12={args.G12}",
+            flush=True,
+        )
         results["arms"].append(_sc("sc", args.steps, args.G12))
 
     if "sens" in arms:
@@ -569,8 +572,16 @@ def main(argv=None) -> int:
         tau_f = 0.5 + (0.5 * (CS2 * (args.tau_lower - 0.5) + CS2 * (args.tau_upper - 0.5))) / CS2
         print(f"[fe] free-energy model swap, tau_f={tau_f}", flush=True)
         results["arms"].append(
-            fe_arm(ny=ny, nx=nx, half=half, f=args.f, G_x=args.Gx, steps=args.steps,
-                   tau_f=tau_f, tag=args.tag)
+            fe_arm(
+                ny=ny,
+                nx=nx,
+                half=half,
+                f=args.f,
+                G_x=args.Gx,
+                steps=args.steps,
+                tau_f=tau_f,
+                tag=args.tag,
+            )
         )
 
     primary = next((a for a in results["arms"] if a.get("tag") == args.tag), None)

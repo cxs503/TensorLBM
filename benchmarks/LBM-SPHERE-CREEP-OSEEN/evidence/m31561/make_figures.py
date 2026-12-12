@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate report figures for LBM-SPHERE-CREEP-OSEEN T1 rework2.
 
-Reads ``papers/artifacts/lbm-sphere-creep-oseen/results.json`` (the
+Reads ``runs/LBM-SPHERE-CREEP-OSEEN-convergence/postprocess/results.json`` (the
 zero-hand-copy source) and produces:
   1. ``fig_convergence.png`` — Cd vs D (log-log) with Stokes/Oseen refs and
      the Richardson-extrapolated value.
@@ -12,6 +12,7 @@ All numbers are read from results.json (no hand-copy).
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -22,12 +23,15 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-HERE = Path(__file__).resolve().parent
-RESULTS = HERE / "results.json"
+REPO_ROOT = Path(__file__).resolve().parents[4]
+RUN_ROOT = REPO_ROOT / "runs" / "LBM-SPHERE-CREEP-OSEEN-convergence"
 
 
 def main() -> int:
-    with open(RESULTS) as f:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--output-dir", type=Path, default=RUN_ROOT / "postprocess")
+    output_dir = ap.parse_args().output_dir
+    with (output_dir / "results.json").open() as f:
         rep = json.load(f)
 
     figs = []
@@ -47,11 +51,13 @@ def main() -> int:
         ax.axhline(cd_inf, color="tab:purple", ls="-.", label=f"Richardson extrap = {cd_inf:.1f}")
         ax.set_xlabel("Sphere diameter D (cells)")
         ax.set_ylabel("Drag coefficient Cd")
-        ax.set_title(f"{re_key} creeping-flow sphere drag — grid convergence\n(Richardson order p = {p:.2f})")
+        ax.set_title(
+            f"{re_key} creeping-flow sphere drag — grid convergence\n(Richardson order p = {p:.2f})"
+        )
         ax.legend()
         ax.grid(True, which="both", alpha=0.3)
         fig.tight_layout()
-        out1 = HERE / f"fig_convergence_{re_key.replace('Re', 're')}.png"
+        out1 = output_dir / f"fig_convergence_{re_key.replace('Re', 're')}.png"
         fig.savefig(out1, dpi=150)
         figs.append(str(out1))
 
@@ -74,7 +80,7 @@ def main() -> int:
         ax.legend()
         ax.grid(True, alpha=0.3)
         fig.tight_layout()
-        out2 = HERE / f"fig_error_{re_key.replace('Re', 're')}.png"
+        out2 = output_dir / f"fig_error_{re_key.replace('Re', 're')}.png"
         fig.savefig(out2, dpi=150)
         figs.append(str(out2))
 

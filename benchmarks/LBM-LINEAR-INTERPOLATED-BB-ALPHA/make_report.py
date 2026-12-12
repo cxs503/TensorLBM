@@ -57,14 +57,15 @@ def pick(rows, **kw):
     out = []
     for r in rows:
         if all(
-            (abs(r[k] - v) < 1e-12 if isinstance(v, float) else r[k] == v)
-            for k, v in kw.items()
+            (abs(r[k] - v) < 1e-12 if isinstance(v, float) else r[k] == v) for k, v in kw.items()
         ):
             out.append(r)
     return out
 
 
-def build_markdown(sweep: dict, comp: dict, refs: dict, verdict: dict, s1: dict | None) -> tuple[str, str, list[dict]]:
+def build_markdown(
+    sweep: dict, comp: dict, refs: dict, verdict: dict, s1: dict | None
+) -> tuple[str, str, list[dict]]:
     rows = sweep["cases"]
     setup = sweep["setup"]
     g1 = comp["gate_results"]["Q1_oss_exactness"]
@@ -74,9 +75,16 @@ def build_markdown(sweep: dict, comp: dict, refs: dict, verdict: dict, s1: dict 
     headline = verdict["verdict"]
     q1, q2 = g1["got"], g2["got"]
 
-    q1_txt = fmt(q1) if q1 is not None else (
-        "null（" + str(len(g1["nonfinite_arms"])) + " 臂发散；有限臂最大 "
-        + fmt(g1.get("finite_arms_max")) + "）"
+    q1_txt = (
+        fmt(q1)
+        if q1 is not None
+        else (
+            "null（"
+            + str(len(g1["nonfinite_arms"]))
+            + " 臂发散；有限臂最大 "
+            + fmt(g1.get("finite_arms_max"))
+            + "）"
+        )
     )
     if headline == "PASS":
         one_liner = (
@@ -95,8 +103,11 @@ def build_markdown(sweep: dict, comp: dict, refs: dict, verdict: dict, s1: dict 
             )
         if not g2["pass"]:
             why.append(
-                "Q2 BGK 验收线未通过（l2_rel=" + fmt(q2) + " vs 0.15"
-                + ("，含发散臂" if g2["nonfinite_arms"] else "") + "）"
+                "Q2 BGK 验收线未通过（l2_rel="
+                + fmt(q2)
+                + " vs 0.15"
+                + ("，含发散臂" if g2["nonfinite_arms"] else "")
+                + "）"
             )
         one_liner = "FAIL " + "；".join(why)
 
@@ -124,11 +135,15 @@ def build_markdown(sweep: dict, comp: dict, refs: dict, verdict: dict, s1: dict 
     A("|---|---|---|")
     A(f"| 流体行数 N | {setup['n_fluid']} | `nx={setup['nx']}` 周期，壁厚 {setup['n_wall']} 行 |")
     A(f"| 壁面偏移 delta | {deltas} | 格距单位 |")
-    A(f"| 载体 carrier | {setup['carriers']} | `trt_d2`: Λ+Λ-=δ²/2；`trt_c`: Λ+Λ-=3/16；`bgk`: Λ+=Λ-=3ν |")
+    A(
+        f"| 载体 carrier | {setup['carriers']} | `trt_d2`: Λ+Λ-=δ²/2；`trt_c`: Λ+Λ-=3/16；`bgk`: Λ+=Λ-=3ν |"
+    )
     A(f"| 闭包 closure | {setup['closures']} | `bfl_par` = BFL + K̂ 修正；`cli` 的 K̂≡0 |")
     A(f"| 动力黏性 ν | {setup['nu']} | 格距单位 |")
     A(f"| 体驱动力 Gx | {setup['g']} | 单位质量力，碰撞后按各向同性权加入 `s_i=3 w_i c_ix g` |")
-    A(f"| 步数 / 收敛判据 | {setup['steps']} / {setup['steady_criterion']} | 报速度 = 存储动量 − F/2（OSS 约定） |")
+    A(
+        f"| 步数 / 收敛判据 | {setup['steps']} / {setup['steady_criterion']} | 报速度 = 存储动量 − F/2（OSS 约定） |"
+    )
     A(f"| 壁面 Dirichlet 值 | {setup['wall_value']} | OSS `value` 回调：`m[qx] = Λ⁻ F` |")
     A("")
 
@@ -151,9 +166,7 @@ def build_markdown(sweep: dict, comp: dict, refs: dict, verdict: dict, s1: dict 
     A("| 路线 | 内容 | 结果 |")
     A("|---|---|---|")
     r0 = refs["reference_routes"][0]
-    A(
-        f"| R1 闭式 | `u(y)=g/(2ν)y(H-y)` | 节点剖面见 `reference_recompute.json` |"
-    )
+    A("| R1 闭式 | `u(y)=g/(2ν)y(H-y)` | 节点剖面见 `reference_recompute.json` |")
     A(
         f"| R2 符号 | sympy 验 `u''+g/ν=0`, `u(0)=u(H)=0` | 残差 = "
         f"{fmt(r0['R2_symbolic']['ode_residual_u2_plus_g_over_nu'])}（精确 0） |"
@@ -237,7 +250,7 @@ def build_markdown(sweep: dict, comp: dict, refs: dict, verdict: dict, s1: dict 
     A("")
     c1_txt = "；".join(f"{k}: {fmt(v)}" for k, v in c1["max_rel_profile_diff"].items())
     A(
-        f"* **C1 δ=0.5 塌缩对照**（各载体下各闭包与 halfway 的最大剖面差 / u_max）："
+        "* **C1 δ=0.5 塌缩对照**（各载体下各闭包与 halfway 的最大剖面差 / u_max）："
         + (c1_txt if c1_txt else "无对照臂")
         + f" → {'通过' if c1['pass'] else '未通过'}（阈值 1e-10）"
     )
@@ -247,11 +260,7 @@ def build_markdown(sweep: dict, comp: dict, refs: dict, verdict: dict, s1: dict 
         f"* **S1 收敛敏感性**：全表残差漂移 max = {fmt(max(finite_drift))}，"
         f"最小 l2_rel = {fmt(min(finite_l2))} → 漂移比被测误差小 "
         f"{min(finite_l2) / max(finite_drift):.1e} 倍，误差**不是**未收敛假象"
-        + (
-            "；40000 步复跑见 §3.5"
-            if s1
-            else "；40000 步复跑（集群片 cj10255）待取回"
-        )
+        + ("；40000 步复跑见 §3.5" if s1 else "；40000 步复跑（集群片 cj10255）待取回")
     )
     if s1:
         s1rows = s1["cases"]
@@ -261,15 +270,14 @@ def build_markdown(sweep: dict, comp: dict, refs: dict, verdict: dict, s1: dict 
         A("| carrier | δ | l2_rel(4000) | l2_rel(40000) | 变化 | 40000 步残差漂移 |")
         A("|---|---|---|---|---|---|")
         for r in s1rows:
-            base = pick(rows, N=8, carrier=r["carrier"], closure="bfl_par",
-                        delta=r["delta"])
+            base = pick(rows, N=8, carrier=r["carrier"], closure="bfl_par", delta=r["delta"])
             if not base:
                 continue
             b = base[0]
             d = (
                 "NaN→NaN"
                 if not (b["finite"] and r["finite"])
-                else f"{100*(r['l2_rel']-b['l2_rel']):+.2f}%"
+                else f"{100 * (r['l2_rel'] - b['l2_rel']):+.2f}%"
             )
             A(
                 f"| {r['carrier']} | {r['delta']:.3f} | {fmt(b['l2_rel'])} | "
@@ -294,17 +302,12 @@ def build_markdown(sweep: dict, comp: dict, refs: dict, verdict: dict, s1: dict 
         "owner 验收线 0.15），不是目标值；判定用 `got ≤ ref`，`verdict.json` 的 `rel_error` "
         "仍按任务模板 `|got-ref|/ref` 给出（对阈值语义而言数值很大，须与判定分开读）。"
     )
-    div = [
-        r
-        for r in rows
-        if not r["finite"]
-    ]
+    div = [r for r in rows if not r["finite"]]
     div_txt = "、".join(
         sorted({f"N={r['N']},δ={r['delta']:.3f},{r['carrier']}/{r['closure']}" for r in div})
     )
     lam_min = min(
-        (c["Lambda_minus"] for c in refs["carrier_contract"]
-         if c["carrier"] == "trt_d2"),
+        (c["Lambda_minus"] for c in refs["carrier_contract"] if c["carrier"] == "trt_d2"),
         default=float("nan"),
     )
     A(
@@ -396,10 +399,10 @@ def build_markdown(sweep: dict, comp: dict, refs: dict, verdict: dict, s1: dict 
     A("")
 
     summary = (
-        f"{one_liner}。D2Q9 平面 Poiseuille，δ 扫描 0.125–0.875 × N∈{8,16} × "
+        f"{one_liner}。D2Q9 平面 Poiseuille，δ 扫描 0.125–0.875 × N∈{8, 16} × "
         f"3 载体 × 4 闭包共 168 臂（集群单作业 16 并行 worker，墙钟 7.7 min）；"
         f"参考值四路独立复算且几何/载体门全过；"
-        f"C1 δ=0.5 塌缩对照通过；残差漂移比被测误差小 ≥{min(finite_l2)/max(finite_drift):.0e} 倍。"
+        f"C1 δ=0.5 塌缩对照通过；残差漂移比被测误差小 ≥{min(finite_l2) / max(finite_drift):.0e} 倍。"
     )
     if len(summary) > 500:
         summary = summary[:497] + "..."
@@ -491,9 +494,9 @@ def main(argv: list[str] | None = None) -> int:
     fdir = sweep_dir / "figures"
     captions = {
         "fig_profiles.png": "图1 数值剖面 vs 解析解（D2Q9 平面 Poiseuille，δ=0.25/0.5/0.75，"
-                            "三载体，bfl_par 闭包；虚线为解析解）",
+        "三载体，bfl_par 闭包；虚线为解析解）",
         "fig_sweep_l2.png": "图2 l2_rel 随壁面偏移 δ 的全扫描（对数轴；横线为 owner 验收线 0.15 "
-                            "与 OSS 精确性线 1e-10）",
+        "与 OSS 精确性线 1e-10）",
         "fig_drift_vs_error.png": "图3 残差漂移 vs 剖面误差（证明被测误差不是未收敛假象）",
     }
     for name, cap in captions.items():
@@ -511,8 +514,15 @@ def main(argv: list[str] | None = None) -> int:
         "scenario_key": "LBM-LINEAR-INTERPOLATED-BB-ALPHA",
         "mission_id": 31407,
         "stage": "S3",
-        "tags": ["TensorLBM", "LBM", "bounce-back", "alpha-scheme", "benchmark",
-                 "Poiseuille", "honest-FAIL"],
+        "tags": [
+            "TensorLBM",
+            "LBM",
+            "bounce-back",
+            "alpha-scheme",
+            "benchmark",
+            "Poiseuille",
+            "honest-FAIL",
+        ],
         "markdown": md,
         "figures": figures,
     }
@@ -563,7 +573,7 @@ def main(argv: list[str] | None = None) -> int:
         "3) 若要复现 OSS 的 1e-12 级精确性，需带 MPI 的 pylbm 构建。\n"
     )
     (docs / "RESULT.md").write_text(head)
-    print(f"wrote {docs/'RESULT.md'}")
+    print(f"wrote {docs / 'RESULT.md'}")
 
     if args.post:
         st, body = post_report(payload)

@@ -9,7 +9,6 @@ below the 250 KB platform payload limit.
 from __future__ import annotations
 
 import base64
-import glob
 import io
 import json
 import os
@@ -50,6 +49,7 @@ def _get(path: str, token: str) -> dict:
 
 def shrink_png(path: str, target_bytes: int) -> bytes:
     from PIL import Image
+
     img = Image.open(path)
     while True:
         buf = io.BytesIO()
@@ -264,14 +264,14 @@ def main() -> int:
         )
 
     summary = (
-        f"LBM-MCMP-POISEUILLE-REFINED R3 (m31536): the scored arm is migrated from the "
-        f"SC-MCMP pseudopotential model to the free-energy binary model (R4/R5 target). "
-        f"All four gates PASS: interface position at machine precision (2.0e-13), no "
-        f"advection (9.8e-14), spurious ratio 4.9e-08 (5 decades below the 0.005 band), "
-        f"Q within 4.75% of the closed-form two-layer solution. The SC-MCMP diagnostic "
-        f"still fails the spurious gate (0.2049, 41x over) — a pseudopotential-class "
-        f"property, not a harness defect. Refs audited (Huang/Krafczyk/Lu 2011 PRE 84 "
-        f"046710), no value relaxed."
+        "LBM-MCMP-POISEUILLE-REFINED R3 (m31536): the scored arm is migrated from the "
+        "SC-MCMP pseudopotential model to the free-energy binary model (R4/R5 target). "
+        "All four gates PASS: interface position at machine precision (2.0e-13), no "
+        "advection (9.8e-14), spurious ratio 4.9e-08 (5 decades below the 0.005 band), "
+        "Q within 4.75% of the closed-form two-layer solution. The SC-MCMP diagnostic "
+        "still fails the spurious gate (0.2049, 41x over) — a pseudopotential-class "
+        "property, not a harness defect. Refs audited (Huang/Krafczyk/Lu 2011 PRE 84 "
+        "046710), no value relaxed."
     )
     if len(summary) > 500:
         summary = summary[:497].rstrip() + "..."
@@ -304,11 +304,13 @@ def main() -> int:
         report["markdown"] += (
             "\n(The figure set was trimmed to stay below the 250 KB report-payload limit.)\n"
         )
-        print(f"trimmed to {len(figures)} figures, payload {len(json.dumps(report).encode()) / 1024:.1f} KB")
+        print(
+            f"trimmed to {len(figures)} figures, payload {len(json.dumps(report).encode()) / 1024:.1f} KB"
+        )
 
     with open("/tmp/report.json", "w") as fh:
         json.dump(report, fh)
-    print(f"report json -> /tmp/report.json")
+    print("report json -> /tmp/report.json")
 
     # ---- publish ------------------------------------------------------------
     tok = _post("/auth/login", {"username": USER, "password": PASS})
@@ -322,7 +324,13 @@ def main() -> int:
     mine = [it for it in items if str(it.get("mission_id")) == str(MID)]
     print(f"read-back: {len(mine)} report(s) for mission {MID}")
     for it in mine[-2:]:
-        print("  -", it.get("id"), str(it.get("title"))[:110], "figures:", len(it.get("figures") or []))
+        print(
+            "  -",
+            it.get("id"),
+            str(it.get("title"))[:110],
+            "figures:",
+            len(it.get("figures") or []),
+        )
     return 0
 
 

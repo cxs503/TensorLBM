@@ -5,7 +5,8 @@
     "historical_oseen_Re0_1_relative_error": 0.053938715147062305,
     "historical_oseen_Re0_5_relative_error": 0.2913098127443622,
     "historical_oseen_relative_error_limit": 0.1,
-    "current_scientific_acceptance": "not_evaluated"
+    "current_scientific_acceptance": "not_evaluated",
+    "m31561_followup": "Post-processing tools only; original cj10379 three-grid results are absent. No additional verdict recorded."
   },
   "source": [
     "benchmarks/LBM-SPHERE-CREEP-OSEEN/run.py",
@@ -14,7 +15,10 @@
     "benchmarks/LBM-SPHERE-CREEP-OSEEN/make_report.py",
     "benchmarks/LBM-SPHERE-CREEP-OSEEN/make_verdict.py",
     "src/tensorlbm/general_sim.py",
-    "tests/test_lbm_sphere_creep_oseen_case.py"
+    "tests/test_lbm_sphere_creep_oseen_case.py",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/m31561/analyze_convergence.py",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/m31561/make_figures.py",
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/m31561/make_report.py"
   ],
   "config": [
     "benchmarks/LBM-SPHERE-CREEP-OSEEN/case.json"
@@ -51,6 +55,7 @@
     "benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig1_cd_vs_re.png",
     "benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig2_u_lb_sweep.png",
     "benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig3_pad_sweep.png",
-    "benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig4_estimators.png"
+    "benchmarks/LBM-SPHERE-CREEP-OSEEN/figures/fig4_estimators.png",
+    "docs/architecture/migrations/m31561-papers-and-ibb-evidence-2026-12-12.json"
   ]
 }

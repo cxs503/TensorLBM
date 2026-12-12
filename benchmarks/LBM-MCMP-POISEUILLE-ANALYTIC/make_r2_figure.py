@@ -11,6 +11,7 @@ Saves runs/mcmp_analytic_r2_uy_profile.png + .json (zero hand-copying).
 Usage::
     PYTHONPATH=src python3 benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/make_r2_figure.py
 """
+
 from __future__ import annotations
 
 import json
@@ -58,9 +59,17 @@ def main():
 
     for _ in range(steps):
         f1, f2 = collide_sc_two_component(
-            f1, f2, G_12=G_12, tau1=TAU_LOWER, tau2=TAU_LOWER, gx=G_X,
-            solid_mask=wall, u_eq="viscous", force_scheme="guo",
-            wall_mode="mirror", sc_form="standard",
+            f1,
+            f2,
+            G_12=G_12,
+            tau1=TAU_LOWER,
+            tau2=TAU_LOWER,
+            gx=G_X,
+            solid_mask=wall,
+            u_eq="viscous",
+            force_scheme="guo",
+            wall_mode="mirror",
+            sc_form="standard",
         )
         f1, f2 = stream(f1), stream(f2)
         f1, f2 = bounce_back_cells(f1, wall), bounce_back_cells(f2, wall)
@@ -82,10 +91,17 @@ def main():
     )
     os.makedirs(out_dir, exist_ok=True)
     data = dict(
-        tag=f"M{M:g}_H{H}_f{f:g}", steps=steps, ny=ny, half=half,
+        tag=f"M{M:g}_H{H}_f{f:g}",
+        steps=steps,
+        ny=ny,
+        half=half,
         rows=list(range(ny)),
-        alpha=alpha.tolist(), u_x=ux_mix.tolist(), u_y=uy_mix.tolist(),
-        spurious_mix=spurious, u_max_mix=u_max, spurious_ratio=ratio,
+        alpha=alpha.tolist(),
+        u_x=ux_mix.tolist(),
+        u_y=uy_mix.tolist(),
+        spurious_mix=spurious,
+        u_max_mix=u_max,
+        spurious_ratio=ratio,
     )
     with open(os.path.join(out_dir, "mcmp_analytic_r2_uy_profile.json"), "w") as fh:
         json.dump(data, fh, indent=1)
@@ -106,9 +122,7 @@ def main():
     ax2.invert_yaxis()
     ax2.set_xlabel("u_y,mix")
     ax2.set_ylabel("row (y)")
-    ax2.set_title(
-        f"Spurious current: max|u_y|={spurious:.5f}\nratio={ratio:.4f} (gate < 0.005)"
-    )
+    ax2.set_title(f"Spurious current: max|u_y|={spurious:.5f}\nratio={ratio:.4f} (gate < 0.005)")
     ax2.legend(fontsize=8)
     ax2.grid(alpha=0.3)
 

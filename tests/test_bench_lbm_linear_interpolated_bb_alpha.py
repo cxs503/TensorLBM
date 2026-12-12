@@ -38,9 +38,7 @@ def test_case_json_matches_driver():
 
     params = case["params"]
     assert params["N"] == [8, 16]
-    assert params["delta"] == [
-        0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875
-    ]
+    assert params["delta"] == [0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875]
     assert params["steps"] == bench.STEPS
     assert params["Gx"] == bench.GX
     assert [c.lower() for c in params["carrier"]] == list(bench.CARRIERS)
@@ -73,6 +71,7 @@ def test_verdict_artifact_schema():
     p = CASE_DIR / "verdict.json"
     if not p.exists():
         pytest.skip("verdict not produced yet (run the benchmark first)")
+
     # strict JSON: bare NaN / Infinity constants are rejected by the parser
     def _reject(const):  # pragma: no cover
         raise AssertionError(f"non-strict JSON constant in verdict.json: {const}")

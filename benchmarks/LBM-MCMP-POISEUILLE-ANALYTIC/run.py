@@ -73,8 +73,8 @@ NX = 4
 STEPS_DEFAULT = 30000
 
 # Predeclared gates (case.json)
-TOL_IFC = 0.05          # interface_position rel_tol
-TOL_Q = 0.10            # flow rate vs analytic (secondary)
+TOL_IFC = 0.05  # interface_position rel_tol
+TOL_Q = 0.10  # flow rate vs analytic (secondary)
 SPURIOUS_THRESH = 0.005  # spurious current absolute upper bound
 
 

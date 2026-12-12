@@ -79,29 +79,29 @@ ROUND = 1
 # ----------------------------------------------------------------------------- #
 # predeclared benchmark constants (case.json is the machine-readable copy)
 # ----------------------------------------------------------------------------- #
-NU = 0.1                     # kinematic viscosity (lattice units)
-GX = 1e-5                    # body force per unit mass (lattice units)
-STEPS = 4000                 # time-march length mandated by the case spec
-STEADY_TOL = 1e-12           # max|du| < 1e-12 * u_max
-CHECK_EVERY = 200            # ... evaluated over 200 steps
-NX = 2                       # periodic cells in x
-N_WALL = 3                   # solid rows on each side
-WALL_VALUE = "laminus"       # OSS wall Dirichlet value: u_w = Lambda- * F
+NU = 0.1  # kinematic viscosity (lattice units)
+GX = 1e-5  # body force per unit mass (lattice units)
+STEPS = 4000  # time-march length mandated by the case spec
+STEADY_TOL = 1e-12  # max|du| < 1e-12 * u_max
+CHECK_EVERY = 200  # ... evaluated over 200 steps
+NX = 2  # periodic cells in x
+N_WALL = 3  # solid rows on each side
+WALL_VALUE = "laminus"  # OSS wall Dirichlet value: u_w = Lambda- * F
 
-REF_EXACTNESS = 1e-10        # OSS machine-precision exactness (upper bound)
-REF_OWNER = 0.15             # owner acceptance line (upper bound)
-TOL_REL = 0.15               # case tolerance block
+REF_EXACTNESS = 1e-10  # OSS machine-precision exactness (upper bound)
+REF_OWNER = 0.15  # owner acceptance line (upper bound)
+TOL_REL = 0.15  # case tolerance block
 
 CARRIERS = {
     "bgk": "bgk",
     "trt_c": "trt_c",
-    "trt_d2": "trt",          # verify_v5 "trt" == Lambda+ Lambda- = delta^2 / 2
+    "trt_d2": "trt",  # verify_v5 "trt" == Lambda+ Lambda- = delta^2 / 2
 }
 CLOSURES = {
     "halfway": dict(closure="halfway", correction=False),
     "bfl": dict(closure="bfl", correction=False),
     "bfl_par": dict(closure="bfl", correction=True),
-    "cli": dict(closure="cli", correction=True),   # K_hat == 0 identically
+    "cli": dict(closure="cli", correction=True),  # K_hat == 0 identically
 }
 
 DEFAULT_DELTAS = "0.125,0.25,0.375,0.5,0.625,0.75,0.875"
@@ -172,15 +172,15 @@ def verify_refs(n_list: list[int], deltas: list[float]) -> dict:
             "path": str(oss),
             "sha256": _sha(oss),
             "claim": "parametrized schemes give the exact steady solution of a "
-                     "force-driven Poiseuille flow when the product of the TRT "
-                     "parameters is the one of the scheme",
+            "force-driven Poiseuille flow when the product of the TRT "
+            "parameters is the one of the scheme",
             "recipe_lines": {
                 "magic_product": "lam_m = 0.5 * delta**2 / lam_p  ->  "
-                                 "Lambda+ Lambda- = delta^2 / 2",
+                "Lambda+ Lambda- = delta^2 / 2",
                 "wall_value": "m[qx] = lam_m * force  ->  u_w = Lambda- F",
                 "velocity_convention": "ux = run_to_steady_state(sol, qx) - 0.5 * force",
                 "tolerance": "np.testing.assert_allclose(ux, exact, rtol=0, "
-                             "atol=1e-12 * exact.max())",
+                "atol=1e-12 * exact.max())",
             },
             "verified": all(
                 s in txt
@@ -197,8 +197,8 @@ def verify_refs(n_list: list[int], deltas: list[float]) -> dict:
             "path": str(oss),
             "available": False,
             "fallback": "in-repo quotation: "
-                        "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/"
-                        "run_xval.py docstring + REPORT_V5.md §1",
+            "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/"
+            "run_xval.py docstring + REPORT_V5.md §1",
         }
 
     prereg = REPO / "xval" / "XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME" / "PREREG.md"
@@ -217,7 +217,7 @@ def verify_refs(n_list: list[int], deltas: list[float]) -> dict:
             "path": str(report_v5),
             "sha256": _sha(report_v5),
             "note": "V1-V5 campaign: OSS machine-precision exactness not reproduced "
-                    "(best arm 1.6e-02); K_hat correction diverges for q<1/2.",
+            "(best arm 1.6e-02); K_hat correction diverges for q<1/2.",
         }
 
     # ---- R1..R4 + geometry + carrier contract ------------------------------ #
@@ -275,9 +275,7 @@ def verify_refs(n_list: list[int], deltas: list[float]) -> dict:
                         "ode_residual_u2_plus_g_over_nu": ode_residual,
                         "bc_u(0)": bc_low,
                         "bc_u(H)": bc_high,
-                        "residual_zero": ode_residual == 0.0
-                        and bc_low == 0.0
-                        and bc_high == 0.0,
+                        "residual_zero": ode_residual == 0.0 and bc_low == 0.0 and bc_high == 0.0,
                     },
                     "R3_flux": {
                         "Q_closed_form": q_closed,
@@ -296,12 +294,11 @@ def verify_refs(n_list: list[int], deltas: list[float]) -> dict:
                         )
                         / u_max_closed,
                         "u_max_from_nodes": u_max_nodes,
-                        "node_sampling_rel_dev": abs(u_max_nodes - u_max_closed)
-                        / u_max_closed,
+                        "node_sampling_rel_dev": abs(u_max_nodes - u_max_closed) / u_max_closed,
                         "note": "the node grid does not contain y=H/2 in general; the "
-                                "node-sampling deviation is a sampling bias, not an "
-                                "inconsistency (the l2 comparison samples both sides "
-                                "at the same nodes)",
+                        "node-sampling deviation is a sampling bias, not an "
+                        "inconsistency (the l2 comparison samples both sides "
+                        "at the same nodes)",
                     },
                 }
             )
@@ -373,8 +370,9 @@ def verify_refs(n_list: list[int], deltas: list[float]) -> dict:
 # ----------------------------------------------------------------------------- #
 # the sweep
 # ----------------------------------------------------------------------------- #
-def build_arms(ns: list[int], deltas: list[float], carriers: list[str],
-               closures: list[str]) -> list[dict]:
+def build_arms(
+    ns: list[int], deltas: list[float], carriers: list[str], closures: list[str]
+) -> list[dict]:
     arms = []
     for N in ns:
         for delta in deltas:
@@ -417,9 +415,7 @@ def run_arm(arm: dict, *, steps: int = STEPS, nu: float = NU, g: float = GX) -> 
         check_every=CHECK_EVERY,
     )
     finite = bool(
-        _finite(r["l2_rel"])
-        and _finite(r["max_rel"])
-        and all(_finite(v) for v in r["u"])
+        _finite(r["l2_rel"]) and _finite(r["max_rel"]) and all(_finite(v) for v in r["u"])
     )
     out = {
         "N": N,
@@ -450,16 +446,17 @@ def run_arm(arm: dict, *, steps: int = STEPS, nu: float = NU, g: float = GX) -> 
     return out
 
 
-def run_sweep(arms: list[dict], outdir: Path, *, steps: int = STEPS,
-              tag: str = "partial") -> list[dict]:
+def run_sweep(
+    arms: list[dict], outdir: Path, *, steps: int = STEPS, tag: str = "partial"
+) -> list[dict]:
     rows = []
     for i, arm in enumerate(arms):
         r = run_arm(arm, steps=steps)
         rows.append(r)
         print(
-            f"[{i+1}/{len(arms)}] N={r['N']:2d} d={r['delta']:.3f} "
+            f"[{i + 1}/{len(arms)}] N={r['N']:2d} d={r['delta']:.3f} "
             f"{r['carrier']:6s} {r['closure']:8s} "
-            f"l2={100*r['l2_rel']:10.4e}% max={100*r['max_rel']:10.4e}% "
+            f"l2={100 * r['l2_rel']:10.4e}% max={100 * r['max_rel']:10.4e}% "
             f"drift={r['fixed_point_drift']:.2e} finite={int(r['finite'])} "
             f"steps={r['steps']} t={r['wall_time_s']:.1f}s",
             flush=True,
@@ -471,7 +468,9 @@ def run_sweep(arms: list[dict], outdir: Path, *, steps: int = STEPS,
 # ----------------------------------------------------------------------------- #
 # comparison + verdict
 # ----------------------------------------------------------------------------- #
-def _max_over(rows: list[dict], carrier: str, closure: str) -> tuple[float | None, list[str], float | None]:
+def _max_over(
+    rows: list[dict], carrier: str, closure: str
+) -> tuple[float | None, list[str], float | None]:
     """(max over the sweep, diverged arms, max over the finite arms).
 
     A diverged (NaN/Inf) arm makes the sweep maximum infinite; the value is
@@ -502,11 +501,12 @@ def build_comparison(rows: list[dict]) -> dict:
             mx, bad, fin = _max_over(rows, carrier, closure)
             by_n: dict = {}
             for N in sorted({r["N"] for r in rows}):
-                sub = [r for r in rows if r["carrier"] == carrier
-                       and r["closure"] == closure and r["N"] == N]
-                vals = [
-                    float(r["l2_rel"]) if r["finite"] else float("inf") for r in sub
+                sub = [
+                    r
+                    for r in rows
+                    if r["carrier"] == carrier and r["closure"] == closure and r["N"] == N
                 ]
+                vals = [float(r["l2_rel"]) if r["finite"] else float("inf") for r in sub]
                 by_n[str(N)] = max(vals) if vals else None
             matrix[f"{carrier}|{closure}"] = {
                 "l2_rel_max_over_delta": mx,
@@ -523,18 +523,18 @@ def build_comparison(rows: list[dict]) -> dict:
             "value": REF_EXACTNESS,
             "unit": "relative error",
             "source": "OSS pylbm LinearBounceBack exactness claim: with "
-                      "Lambda+*Lambda-=delta^2/2 and post-collision correction "
-                      "K_hat=1-alpha_hat, the scheme is exact to machine precision",
+            "Lambda+*Lambda-=delta^2/2 and post-collision correction "
+            "K_hat=1-alpha_hat, the scheme is exact to machine precision",
             "locator": "pylbm/tests/test_linear_bounce_back.py::poiseuille "
-                       "(assert atol=1e-12*exact.max()); in-repo: "
-                       "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V5.md",
+            "(assert atol=1e-12*exact.max()); in-repo: "
+            "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V5.md",
             "semantics": "upper bound (threshold), not a target value",
         },
         "l2_rel (BGK carrier)": {
             "value": REF_OWNER,
             "unit": "relative error",
             "source": "owner acceptance line: l2_rel < 0.15 for BGK carrier "
-                      "(carrier is the limiting factor, not the closure)",
+            "(carrier is the limiting factor, not the closure)",
             "locator": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/PREREG.md",
             "semantics": "upper bound (threshold), not a target value",
         },
@@ -636,8 +636,10 @@ def build_comparison(rows: list[dict]) -> dict:
                 "threshold": REF_EXACTNESS,
                 "pass": q1_ok,
                 "nonfinite_arms": q1_bad,
-                "note": ("a diverged arm makes the sweep maximum infinite; the "
-                         "value is reported as null in strict JSON"),
+                "note": (
+                    "a diverged arm makes the sweep maximum infinite; the "
+                    "value is reported as null in strict JSON"
+                ),
             },
             "Q2_owner_acceptance": {
                 "got": q2,
@@ -681,8 +683,14 @@ def make_figures(rows: list[dict], outdir: Path) -> list[str]:
                 and r["finite"]
             ]
             for r in sel:
-                ax.plot(r["y"], r["u"], "o-", ms=3, color=color,
-                        label=f"{carrier} bfl_par" if delta == 0.25 else None)
+                ax.plot(
+                    r["y"],
+                    r["u"],
+                    "o-",
+                    ms=3,
+                    color=color,
+                    label=f"{carrier} bfl_par" if delta == 0.25 else None,
+                )
         ref = [
             r
             for r in rows
@@ -692,7 +700,13 @@ def make_figures(rows: list[dict], outdir: Path) -> list[str]:
             and r["carrier"] == "bgk"
         ]
         if ref:
-            ax.plot(ref[0]["y"], ref[0]["u_ref"], "k--", lw=1.2, label="analytic" if delta == 0.25 else None)
+            ax.plot(
+                ref[0]["y"],
+                ref[0]["u_ref"],
+                "k--",
+                lw=1.2,
+                label="analytic" if delta == 0.25 else None,
+            )
         ax.set_title(rf"$\delta={delta}$, N=8")
         ax.set_xlabel("y")
         ax.grid(alpha=0.3)
@@ -707,8 +721,12 @@ def make_figures(rows: list[dict], outdir: Path) -> list[str]:
 
     # fig 2: l2_rel vs delta for every carrier x closure
     fig, ax = plt.subplots(figsize=(7.2, 4.4))
-    styles = {"halfway": ("s", "#888888"), "bfl": ("o", "#1f77b4"),
-              "bfl_par": ("^", "#d62728"), "cli": ("v", "#2ca02c")}
+    styles = {
+        "halfway": ("s", "#888888"),
+        "bfl": ("o", "#1f77b4"),
+        "bfl_par": ("^", "#d62728"),
+        "cli": ("v", "#2ca02c"),
+    }
     for carrier in CARRIERS:
         for closure in CLOSURES:
             xs, ys = [], []
@@ -731,15 +749,26 @@ def make_figures(rows: list[dict], outdir: Path) -> list[str]:
                 else:
                     bad_x.append(delta)
             mk, color = styles[closure]
-            ax.plot(xs, ys, mk + "-", color=color, ms=4, lw=1.0,
-                    label=f"{carrier}/{closure}")
+            ax.plot(xs, ys, mk + "-", color=color, ms=4, lw=1.0, label=f"{carrier}/{closure}")
             if bad_x:
-                ax.plot(bad_x, [1e-12] * len(bad_x), "rx", ms=9, mew=2,
-                        label="diverged (NaN)" if not bad_x else None)
+                ax.plot(
+                    bad_x,
+                    [1e-12] * len(bad_x),
+                    "rx",
+                    ms=9,
+                    mew=2,
+                    label="diverged (NaN)" if not bad_x else None,
+                )
     ax.axhline(REF_OWNER, color="k", ls="--", lw=1.0, label="owner line 0.15")
     ax.axhline(REF_EXACTNESS, color="r", ls=":", lw=1.0, label="OSS exactness 1e-10")
-    ax.text(0.02, 0.02, "x = diverged arm (NaN, plotted at the axis floor)",
-            transform=ax.transAxes, fontsize=6, color="r")
+    ax.text(
+        0.02,
+        0.02,
+        "x = diverged arm (NaN, plotted at the axis floor)",
+        transform=ax.transAxes,
+        fontsize=6,
+        color="r",
+    )
     ax.set_yscale("log")
     ax.set_xlabel(r"$\delta$")
     ax.set_ylabel(r"$l2_{rel}$")
@@ -755,12 +784,25 @@ def make_figures(rows: list[dict], outdir: Path) -> list[str]:
     # fig 3: convergence drift vs measured error (separation of the two)
     fig, ax = plt.subplots(figsize=(7.2, 4.0))
     for carrier in CARRIERS:
-        sel = [r for r in rows if r["carrier"] == carrier and r["closure"] == "bfl_par"
-               and r["N"] == 8 and r["finite"]]
-        ax.plot([r["delta"] for r in sel], [r["fixed_point_drift"] for r in sel],
-                "o-", ms=4, label=f"{carrier}: drift")
-        ax.plot([r["delta"] for r in sel], [r["l2_rel"] for r in sel], "x--", ms=4,
-                label=f"{carrier}: l2_rel")
+        sel = [
+            r
+            for r in rows
+            if r["carrier"] == carrier and r["closure"] == "bfl_par" and r["N"] == 8 and r["finite"]
+        ]
+        ax.plot(
+            [r["delta"] for r in sel],
+            [r["fixed_point_drift"] for r in sel],
+            "o-",
+            ms=4,
+            label=f"{carrier}: drift",
+        )
+        ax.plot(
+            [r["delta"] for r in sel],
+            [r["l2_rel"] for r in sel],
+            "x--",
+            ms=4,
+            label=f"{carrier}: l2_rel",
+        )
     ax.set_yscale("log")
     ax.set_xlabel(r"$\delta$")
     ax.set_ylabel("relative quantity")
@@ -788,8 +830,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default=str(HERE / "artifacts" / "sweep"))
     ap.add_argument("--shard", default=None, help="i/n shard of the arm grid")
     ap.add_argument("--merge", action="store_true", help="merge shards, write verdict")
-    ap.add_argument("--refs-only", action="store_true",
-                    help="only (re)compute the reference verification block")
+    ap.add_argument(
+        "--refs-only", action="store_true", help="only (re)compute the reference verification block"
+    )
     ap.add_argument("--verdict", default=str(HERE / "verdict.json"))
     ap.add_argument("--no-figures", action="store_true")
     args = ap.parse_args(argv)
@@ -819,7 +862,7 @@ def main(argv: list[str] | None = None) -> int:
         (outdir / "reference_recompute.json").write_text(
             json.dumps(verify_refs(ns, deltas), indent=1)
         )
-        print(f"wrote {outdir/'reference_recompute.json'}")
+        print(f"wrote {outdir / 'reference_recompute.json'}")
         return 0
 
     # reference verification (independent, zero hand copy); skipped inside
@@ -838,8 +881,9 @@ def main(argv: list[str] | None = None) -> int:
         arms = [a for k, a in enumerate(arms) if k % n == (i - 1) % n]
         shard_id = f"{i:03d}of{n:03d}"
         print(f"shard {i}/{n}: {len(arms)} arms")
-    rows = run_sweep(arms, outdir, steps=args.steps,
-                     tag=f"partial_{shard_id}" if args.shard else "partial")
+    rows = run_sweep(
+        arms, outdir, steps=args.steps, tag=f"partial_{shard_id}" if args.shard else "partial"
+    )
     shard_file = outdir / f"shard_{shard_id}.json"
     shard_file.write_text(json.dumps({"rows": rows}, indent=1))
     print(f"wrote {shard_file}")
@@ -895,8 +939,10 @@ def finish(rows: list[dict], outdir: Path, args, deltas: list[float], ns: list[i
     }
     (outdir / "results.json").write_text(json.dumps(_json_safe(results), indent=1, allow_nan=False))
 
-    hdr = ("N,delta,carrier,closure,alpha_closure,correction,H,g,l2_rel,max_rel,"
-           "drift,rho_fluid_mean,finite,converged,steps,wall_time_s")
+    hdr = (
+        "N,delta,carrier,closure,alpha_closure,correction,H,g,l2_rel,max_rel,"
+        "drift,rho_fluid_mean,finite,converged,steps,wall_time_s"
+    )
     lines = [hdr]
     for r in rows:
         lines.append(
@@ -909,7 +955,9 @@ def finish(rows: list[dict], outdir: Path, args, deltas: list[float], ns: list[i
     (outdir / "table.csv").write_text("\n".join(lines) + "\n")
 
     comparison = build_comparison(rows)
-    (outdir / "comparison.json").write_text(json.dumps(_json_safe(comparison), indent=1, allow_nan=False))
+    (outdir / "comparison.json").write_text(
+        json.dumps(_json_safe(comparison), indent=1, allow_nan=False)
+    )
 
     figures: list[str] = []
     if not args.no_figures:

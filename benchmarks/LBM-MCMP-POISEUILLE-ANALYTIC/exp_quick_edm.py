@@ -7,6 +7,7 @@ committing to the full 18-cell cluster sweep.
 Usage::
     PYTHONPATH=src python3 benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/exp_quick_edm.py
 """
+
 from __future__ import annotations
 
 import os
@@ -38,13 +39,22 @@ def run_one(sc_form, u_eq, force_scheme):
     half = f * H + 0.5
     tau_upper = compute_tau_upper(TAU_LOWER, M)
     rec = run_case(
-        ny=ny, nx=NX, half=half,
-        tau_lower=TAU_LOWER, tau_upper=tau_upper,
-        G_x=G_X, steps=steps, G_12=G_12,
-        u_eq=u_eq, force_scheme=force_scheme,
-        rho_heavy=RHO_HEAVY, rho_light=RHO_LIGHT,
+        ny=ny,
+        nx=NX,
+        half=half,
+        tau_lower=TAU_LOWER,
+        tau_upper=tau_upper,
+        G_x=G_X,
+        steps=steps,
+        G_12=G_12,
+        u_eq=u_eq,
+        force_scheme=force_scheme,
+        rho_heavy=RHO_HEAVY,
+        rho_light=RHO_LIGHT,
         interface_width=INTERFACE_WIDTH,
-        mode="two_phase", wall_mode="mirror", sc_form=sc_form,
+        mode="two_phase",
+        wall_mode="mirror",
+        sc_form=sc_form,
     )
     if rec.get("interrupted"):
         return dict(tag=f"{sc_form}/{u_eq}/{force_scheme}", interrupted=True)
@@ -61,12 +71,17 @@ def run_one(sc_form, u_eq, force_scheme):
     Q_err = (rec["Q_mix"] - ana["Q_total"]) / ana["Q_total"]
     return dict(
         tag=f"{sc_form}/{u_eq}/{force_scheme}",
-        finite=rec["finite"], steady=rec["steady"], stratified=rec["stratified"],
+        finite=rec["finite"],
+        steady=rec["steady"],
+        stratified=rec["stratified"],
         phi_contrast=rec["phi_contrast"],
-        init_frac=init_frac, fin_frac=fin_frac,
+        init_frac=init_frac,
+        fin_frac=fin_frac,
         ifc_err=abs(fin_frac - f) / f,
         drift=abs(fin_frac - init_frac),
-        u_max_mix=u_max_mix, spurious_mix=spurious_mix, ratio=ratio,
+        u_max_mix=u_max_mix,
+        spurious_mix=spurious_mix,
+        ratio=ratio,
         Q_err=Q_err,
     )
 
@@ -78,20 +93,37 @@ def main():
         r = run_one(sc_form, "viscous", "guo")
         rows.append(r)
         print(f"\n=== {r['tag']} (steps={steps}) ===", flush=True)
-        for k in ("finite", "steady", "stratified", "phi_contrast",
-                  "init_frac", "fin_frac", "ifc_err", "drift",
-                  "u_max_mix", "spurious_mix", "ratio", "Q_err"):
+        for k in (
+            "finite",
+            "steady",
+            "stratified",
+            "phi_contrast",
+            "init_frac",
+            "fin_frac",
+            "ifc_err",
+            "drift",
+            "u_max_mix",
+            "spurious_mix",
+            "ratio",
+            "Q_err",
+        ):
             print(f"  {k:14s} = {r.get(k)}", flush=True)
     print("\n=== GATES (ifc<=0.05, drift<=0.05*f, ratio<0.005, |Q_err|<=0.10) ===")
     for r in rows:
         if r.get("interrupted"):
             print(f"  {r['tag']}: INTERRUPTED")
             continue
-        ok = (r["ifc_err"] <= 0.05 and r["drift"] <= 0.05 * f
-              and r["ratio"] < 0.005 and abs(r["Q_err"]) <= 0.10)
-        print(f"  {r['tag']}: ifc={r['ifc_err']:.4f} drift={r['drift']:.5f} "
-              f"ratio={r['ratio']:.5f} Q={r['Q_err']:+.4f} -> {'PASS' if ok else 'FAIL'}",
-              flush=True)
+        ok = (
+            r["ifc_err"] <= 0.05
+            and r["drift"] <= 0.05 * f
+            and r["ratio"] < 0.005
+            and abs(r["Q_err"]) <= 0.10
+        )
+        print(
+            f"  {r['tag']}: ifc={r['ifc_err']:.4f} drift={r['drift']:.5f} "
+            f"ratio={r['ratio']:.5f} Q={r['Q_err']:+.4f} -> {'PASS' if ok else 'FAIL'}",
+            flush=True,
+        )
 
 
 if __name__ == "__main__":

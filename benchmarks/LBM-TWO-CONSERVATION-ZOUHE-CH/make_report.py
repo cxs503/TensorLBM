@@ -27,9 +27,13 @@ def b64(name: str) -> str:
 def main() -> None:
     cor, cla, imp = load("corrected"), load("classic"), load("impose")
     import torch
+
     from tensorlbm.phasefield.free_energy_channel import ChannelConfig, FreeEnergyChannel2D
+
     torch.set_num_threads(1)
-    _sim = FreeEnergyChannel2D(ChannelConfig(ny=34, nx=48, xi=3.0, u_scale=0.04, dtype=torch.float64))
+    _sim = FreeEnergyChannel2D(
+        ChannelConfig(ny=34, nx=48, xi=3.0, u_scale=0.04, dtype=torch.float64)
+    )
     eq_mu_max = _sim.equilibrate_interface()["mu_max"]
 
     v = json.loads((ROOT / "benchmarks/LBM-TWO-CONSERVATION-ZOUHE-CH/verdict.json").read_text())
@@ -37,36 +41,40 @@ def main() -> None:
 
     h_cor = cor["history"][-1]
     h_cla = cla["history"][-1]
-    q1, q2, q3 = imp["verdict"]["Q1_profile"], imp["verdict"]["Q2_mass_conservation"], imp["verdict"]["Q3_steady"]
+    q1, q2, q3 = (
+        imp["verdict"]["Q1_profile"],
+        imp["verdict"]["Q2_mass_conservation"],
+        imp["verdict"]["Q3_steady"],
+    )
     prof_factor = q1["got"] / q1["ref"]
     drift_factor = q3["got"] / q3["ref"]
 
     md = f"""# LBM-TWO-CONSERVATION-ZOUHE-CH · 验证 R1 —— 两守恒 Zou-He 开边界 + 化学势驱动通道流（honest-FAIL）
 
 **结论（headline）：FAIL** —— 三条开边界路线全部不达标：`corrected`/`classic` 分别在第
-{cor['blowup_step']}/{cla['blowup_step']} 步发散（psi 非有限），`impose` 存活 6000 步但剖面
-max_rel_error={q1['got']:.4f}（{prof_factor:.2f}× 5% 门限）、末 1000 步漂移 {q3['got']:.4f}（{drift_factor:.1e}× 1e-6 门限）、
-|psi| 饱和于 {imp['psi_max']:.3f}（越出 tanh 界面 [-1,1] 界）。仅 Q2 质量闭包
-（{q2['got']:.2e}）通过。
+{cor["blowup_step"]}/{cla["blowup_step"]} 步发散（psi 非有限），`impose` 存活 6000 步但剖面
+max_rel_error={q1["got"]:.4f}（{prof_factor:.2f}× 5% 门限）、末 1000 步漂移 {q3["got"]:.4f}（{drift_factor:.1e}× 1e-6 门限）、
+|psi| 饱和于 {imp["psi_max"]:.3f}（越出 tanh 界面 [-1,1] 界）。仅 Q2 质量闭包
+（{q2["got"]:.2e}）通过。
 
 ## ① 案例介绍（物理背景 / 几何 / 参数）
 
 自由能双分布（Swift–Osborn–Yeomans）D2Q9 LBM：`f` 携带流体质量/动量（Guo 半力约定
 `rho u = sum c_i f_i + F/2`），`g` 携带序参量 `psi` 与化学势扩散通量；化学势
 `mu = a psi(1-psi²) - kappa lap psi`（`a = -2kappa/xi²`, `kappa = 0.75 sigma xi`）经
-Korteweg 力 `F = mu grad psi` 进入动量方程。通道 `ny x nx = {p['ny']} x {p['nx']}`，
-平面界面 `psi = tanh((y-y0)/xi)`（`xi={p['xi']}`），上下壁半程反弹（no-slip 面
-y=0.5 / y=ny-1.5，有效高度 H={p['ny']-2}），左右两端为 Zou-He 开边界。本案例验证
+Korteweg 力 `F = mu grad psi` 进入动量方程。通道 `ny x nx = {p["ny"]} x {p["nx"]}`，
+平面界面 `psi = tanh((y-y0)/xi)`（`xi={p["xi"]}`），上下壁半程反弹（no-slip 面
+y=0.5 / y=ny-1.5，有效高度 H={p["ny"] - 2}），左右两端为 Zou-He 开边界。本案例验证
 **两守恒闭包**（质量与序参量同时守恒的重构）在开边界 x CH 界面耦合下的稳定性与
 中线 Poiseuille 剖面精度。
 
 | 参数 | 值 | 说明 |
 |---|---|---|
-| 格子 / 碰撞 | D2Q9 / BGK | `tau_f={p['tau_f']}`（nu=0.1）, `tau_g={p['tau_g']}` |
-| 网格 | {p['ny']} x {p['nx']} | H = {p['ny']-2}（半程壁约定） |
-| 界面厚 xi | {p['xi']} | `sigma={p['sigma']}`, `gamma={p['gamma']}` |
-| 驱动 | u_max = {p['u_max']} | 入口抛物线剖面（Zou-He 端） |
-| 步数 | {p['steps']} | float64，单线程 CPU |
+| 格子 / 碰撞 | D2Q9 / BGK | `tau_f={p["tau_f"]}`（nu=0.1）, `tau_g={p["tau_g"]}` |
+| 网格 | {p["ny"]} x {p["nx"]} | H = {p["ny"] - 2}（半程壁约定） |
+| 界面厚 xi | {p["xi"]} | `sigma={p["sigma"]}`, `gamma={p["gamma"]}` |
+| 驱动 | u_max = {p["u_max"]} | 入口抛物线剖面（Zou-He 端） |
+| 步数 | {p["steps"]} | float64，单线程 CPU |
 | 壁 | half-way bounce-back | 行 1 与 ny-2 |
 | 开边界 | Zou-He（corrected / classic / impose 三路线） | 见 §② |
 
@@ -99,14 +107,14 @@ mu_max={eq_mu_max:.2e}）→ `init_channel_flow`（解析 Poiseuille 初值 + �
 
 | 路线 | 存活步数 | 发散步 | psi_max(末记录) | 剖面 max_rel_err(单层 ref) | 质量闭包 rel | 末1000步漂移 |
 |---|---|---|---|---|---|---|
-| corrected | {cor['steps_completed']} | {cor['blowup_step']} | {h_cor['psi_max']:.4f} (step {h_cor['step']}) | — | — | — |
-| classic | {cla['steps_completed']} | {cla['blowup_step']} | {h_cla['psi_max']:.4f} (step {h_cla['step']}) | — | — | — |
-| impose | {imp['steps_completed']} | — | {imp['psi_max']:.4f} | {q1['got']:.4f} | {q2['got']:.2e} | {q3['got']:.4f} |
+| corrected | {cor["steps_completed"]} | {cor["blowup_step"]} | {h_cor["psi_max"]:.4f} (step {h_cor["step"]}) | — | — | — |
+| classic | {cla["steps_completed"]} | {cla["blowup_step"]} | {h_cla["psi_max"]:.4f} (step {h_cla["step"]}) | — | — | — |
+| impose | {imp["steps_completed"]} | — | {imp["psi_max"]:.4f} | {q1["got"]:.4f} | {q2["got"]:.2e} | {q3["got"]:.4f} |
 
-impose 补充量：ux_max={imp['ux_max']:.4e}（ref u_max={p['u_max']}），
-max|uy|={imp['max_abs_uy']:.4e}，psi_min={imp['psi_min']:.4f}，
-剖面 L2 rel={imp['profile_l2_rel_single_layer']:.4f}，
-总质量相对变化={imp['mass_total_rel_change']:.2e}。
+impose 补充量：ux_max={imp["ux_max"]:.4e}（ref u_max={p["u_max"]}），
+max|uy|={imp["max_abs_uy"]:.4e}，psi_min={imp["psi_min"]:.4f}，
+剖面 L2 rel={imp["profile_l2_rel_single_layer"]:.4f}，
+总质量相对变化={imp["mass_total_rel_change"]:.2e}。
 （corrected/classic 的剖面误差在发散前无意义，不记录。）
 
 ## ④ 结果图
@@ -123,8 +131,8 @@ max|uy|={imp['max_abs_uy']:.4e}，psi_min={imp['psi_min']:.4f}，
    是 MCMP 案例）。本单按协议以核对值（单层）为准并在 verdict.notes 留痕；两层对照
    值（1.4e+27，壁面近零值放大）仅记录不用于判定。
 2. **Q2 的平凡性**：`rho` 由 `sum f` 定义，逐点恒等式按构造为 0；非平凡陈述是开边界
-   列的闭包残差（入口动量闭包 {q2['got']:.2e}、出口 prescribed rho 残差
-   {imp['outlet_prescribed_rho_residual']:.2e}），本单一并报告。
+   列的闭包残差（入口动量闭包 {q2["got"]:.2e}、出口 prescribed rho 残差
+   {imp["outlet_prescribed_rho_residual"]:.2e}），本单一并报告。
 3. **与 XVAL m18753 的一致性**：B4 探针（200 步）当时即报 corrected 83 步 / classic
    86 步发散；本单 6000 步全量复现同一发散步（83/86），失败模式=开边界序参量闭包 x
    CH 界面耦合，非求解器内核问题（墙壁/周期对照在 m18753 中稳定）。
@@ -137,11 +145,11 @@ max|uy|={imp['max_abs_uy']:.4e}，psi_min={imp['psi_min']:.4f}，
 
 | 量 | got | ref/门限 | 相对偏差 | <3%? |
 |---|---|---|---|---|
-| 剖面 max_rel_error（impose, 单层 ref） | {q1['got']:.4f} | 0.05 | {prof_factor:.2f}× 门限 | **否** |
-| 质量闭包 rel（impose） | {q2['got']:.2e} | 1e-6 | 2.2e-10× 门限 | **是** |
-| 末 1000 步漂移（impose） | {q3['got']:.4f} | 1e-6 | {drift_factor:.1e}× 门限 | **否** |
-| corrected 稳定性 | 发散 @ {cor['blowup_step']} | 6000 步存活 | — | **否** |
-| classic 稳定性 | 发散 @ {cla['blowup_step']} | 6000 步存活 | — | **否** |
+| 剖面 max_rel_error（impose, 单层 ref） | {q1["got"]:.4f} | 0.05 | {prof_factor:.2f}× 门限 | **否** |
+| 质量闭包 rel（impose） | {q2["got"]:.2e} | 1e-6 | 2.2e-10× 门限 | **是** |
+| 末 1000 步漂移（impose） | {q3["got"]:.4f} | 1e-6 | {drift_factor:.1e}× 门限 | **否** |
+| corrected 稳定性 | 发散 @ {cor["blowup_step"]} | 6000 步存活 | — | **否** |
+| classic 稳定性 | 发散 @ {cla["blowup_step"]} | 6000 步存活 | — | **否** |
 
 **总判定：FAIL**（honest-FAIL，未改参考值/未放宽容差/未改测试）。
 """
@@ -158,7 +166,14 @@ max|uy|={imp['max_abs_uy']:.4e}，psi_min={imp['psi_min']:.4f}，
         ),
         "scenario_key": "BENCH-LBM-TWO-CONSERVATION-ZOUHE-CH",
         "mission_id": 31408,
-        "tags": ["TensorLBM", "benchmark", "two-conservation", "zou-he", "cahn-hilliard", "honest-fail"],
+        "tags": [
+            "TensorLBM",
+            "benchmark",
+            "two-conservation",
+            "zou-he",
+            "cahn-hilliard",
+            "honest-fail",
+        ],
         "markdown": md,
         "figures": [
             {

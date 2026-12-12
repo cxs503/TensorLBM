@@ -375,6 +375,8 @@ The [concurrent XVAL evidence ledger](migrations/concurrent-xval-evidence-2026-1
 
 The [Allen–Cahn pressure-evolution placement ledger](migrations/allen-cahn-pressure-evolution-placement-2026-12-02.json) moves all three root XVAL files beside their case and retains the runnable command and report URL.
 
+The [m31561 papers and IBB evidence ledger](migrations/m31561-papers-and-ibb-evidence-2026-12-12.json) relocates the three creeping-sphere tools by case and restores the original IBB V5 receipts at their stable paths. The original creeping-sphere three-grid output is absent.
+
 ## Existing first-level directory disposition
 
 | Existing directory | Target | Constraint or decision |

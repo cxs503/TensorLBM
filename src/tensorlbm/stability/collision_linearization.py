@@ -3,6 +3,7 @@
 Supports fixed collision matrices (BGK/MRT), not state-dependent rates,
 forcing, or boundary operators. The density clamp must be inactive.
 """
+
 from __future__ import annotations
 
 import math
@@ -10,7 +11,7 @@ import math
 import torch
 from torch.func import jacrev, vmap
 
-from ..d2q9 import C, W_EXACT, equilibrium, macroscopic
+from ..d2q9 import W_EXACT, C, equilibrium, macroscopic
 
 
 def collision_map(f: torch.Tensor, operator: torch.Tensor) -> torch.Tensor:
@@ -74,6 +75,7 @@ def collision_jacobian_batch(
         minus = collision_map(flat[:, None, :] - delta, operator)
         jac = ((plus - minus) / (2 * eps[:, None, None])).transpose(-1, -2)
     else:
+
         def one(q):
             return collision_map(q, operator)
 
