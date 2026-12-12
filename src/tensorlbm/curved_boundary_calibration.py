@@ -1344,8 +1344,9 @@ def convergence_order(sizes: Sequence[float], errors: Sequence[float]) -> dict[s
         pairs.append({"size_coarse": s0, "size_fine": s1,
                       "p": math.log(e0 / e1) / math.log(s1 / s0)})
     order_finest = pairs[-1]["p"] if pairs else float("nan")
-    # global least-squares slope over all points
-    xs = [math.log(s) for s, e in pts if e > 0]
+    # Regress on log(h) = -log(size) so the fitted order has the same
+    # convention as the adjacent-pair orders above.
+    xs = [-math.log(s) for s, e in pts if e > 0]
     ys = [math.log(e) for s, e in pts if e > 0]
     order = float("nan")
     if len(xs) >= 2:
