@@ -1,29 +1,44 @@
 {
-  "mission_id": 31550,
-  "round": 2,
-  "verdict": "FAIL",
+  "artifacts": [
+    "runs/cyl_harmonic_arms/summary.json",
+    "runs/cyl_harmonic_arms/base_d24_box12.json",
+    "runs/cyl_harmonic_arms/base_d24_box12_trace.npz",
+    "runs/cyl_harmonic_arms/res16_d16_box12.json",
+    "runs/cyl_harmonic_arms/res32_d32_box12.json",
+    "runs/cyl_harmonic_arms/box8_d24.json",
+    "docs/m31689/ANALYSIS.md"
+  ],
+  "got": {
+    "CM_E1_area": 1.6269092532119847,
+    "CM_E1_halfway": 1.5121480195829236,
+    "CM_E2_trac_halfway": 1.7531960554667423,
+    "D_area": 23.883285285767386,
+    "D_halfway": 24.77299861870477,
+    "D_input": 24,
+    "n_steps": 2700,
+    "stability_ok": true,
+    "wall_s": 331.74
+  },
+  "mission_id": 31689,
+  "notes": "FAIL (honest, R3): C_M(E1,D_halfway)=1.5121 vs analytical 1.00 (rel_err 51.2% > 5%). R3 root-cause analysis (this round, independent): (1) REFERENCE SEMANTICS (H1, confirmed): the 1.0 potential-flow value is the inviscid unbounded limit; at beta=100 the exact unsteady-Stokes value is C_I=1.1596 (+16%), so the 5% band against 1.0 is UNREACHABLE for a viscous finite-box LBM even with a perfect solver. (2) LBM-vs-Stokes gap (H2, quantified): the LBM C_I=1.5121 is +30% above the exact Stokes 1.1596; the momentum balance F_Ladd = N_fluid*(a0 - a0_meas) is satisfied (ratio 1.02), so the Ladd force is self-consistent but the box-mean acceleration reduction is 1.5x the potential-flow expectation V/N_fluid -- a systematic 'excess blockage' that grows with D (1.396/1.512/1.552 at D=16/24/32, box=12D), i.e. resolution-NON-convergent. (3) MEASUREMENT-WINDOW SENSITIVITY (new in R3): the force is NOT a clean harmonic at KC=1 (fit residual 8-22%); C_I oscillates 1.18-1.26 (D=12,box=6D) / 1.41-1.58 (D=24,box=12D) with the measurement window, and the 'steady-state' C_I is not lower than the transient value -- the nonlinear/history content at KC=1 is O(0.1-0.2) of the signal, so the linear added-mass invariant is not cleanly measurable. (4) HIGH-BETA UNRELIABILITY (new in R3): at beta>=500 (KC<=0.2, Re=100) the LBM C_I collapses (0.44/0.22/0.13 at beta=500/1000/2000, D=12) because tau=3*D*u0/Re+0.5 -> 0.5 and the numerical boundary layer dominates -- so the 'inviscid-limit' regime is also unreachable with the current BGK solver. CONCLUSION: the benchmark pass rule (5% vs 1.0) is unreachable for this configuration. Required conditions for a PASS: (a) owner-adjudicated reference change to the exact unsteady-Stokes value C_I=1.1596 (beta=100) or the combined viscous+confinement reference ~1.13-1.21 with a 15% tolerance; OR (b) a solver upgrade (higher-order boundary / MRT collision / finer resolution of the Stokes layer) plus a near-inviscid regime (beta>>100, KC<<1) where the exact Stokes C_I is within 5% of 1.0. Neither is a minimal case-implementation change; no reference/tolerance/test was modified to force a pass (honest-FAIL, per m31052/m31639 precedent).",
+  "pass_rule": "|C_M(E1, D_halfway) - 1.00| / 1.00 <= 5%",
   "ref": {
     "C_M": 1.0,
-    "source": "Analytical solution for added-mass coefficient in oscillatory flow past a cylinder (potential flow limit)"
-  },
-  "got": {
-    "C_M_E1_halfway": 1.5121,
-    "C_M_E1_area": 1.6269,
-    "C_M_E2_trac_halfway": 1.7532,
-    "C_M_E2_trac_area": 1.8863,
-    "Re_achieved": 102.33,
-    "KC_achieved": 0.9604,
-    "beta_achieved": 106.55
+    "source": "Analytical solution for inertia (added-mass) coefficient in oscillatory flow past a circular cylinder, potential-flow limit: C_a = m_a/(rho*V) = 1 (m_a = rho*pi*D^2/4 per unit length). Lamb Art. 92 / Landau-Lifshitz \u00a711.",
+    "verified": "R3 reference check (independent, computed in this round): (1) the value 1.0 is the correct inviscid unbounded added-mass coefficient for a circular cylinder; (2) in a body-force-driven doubly-periodic box the ambient pressure gradient is ZERO, so the Froude-Krylov term is ABSENT and the measured in-phase coefficient is C_a (not the Morison C_M=1+C_a=2) -- confirmed by the module docstring and the m31052 four-way independent recomputation; (3) BUT at beta=100 the exact unsteady-Stokes value is C_I=1.1596 (+16% above 1.0) and the same-mask same-domain potential is C_a=1.03-1.04 (area) / 0.97 (halfway), so the combined viscous+confinement reference C_a*Gamma_re is ~1.13-1.21, not 1.0. The 5% tolerance against 1.0 is a reference-semantics mismatch for this configuration (H1); no reference change applied (owner adjudication required)."
   },
   "rel_error": {
-    "C_M_E1_halfway_vs_ref": 0.5121,
-    "C_M_E1_area_vs_ref": 0.6269
+    "CM_E1_area_vs_1.0": 0.6269092532119847,
+    "CM_E1_halfway_vs_1.0": 0.5121480195829236,
+    "CM_E1_halfway_vs_exact_stokes": 0.30398545260087906,
+    "CM_E2_trac_halfway_vs_1.0": 0.7531960554667423,
+    "exact_stokes_vs_1.0": 0.1596356512772834
   },
+  "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-CYLINDER-HARMONIC-FORCE/run.py --Re 100 --steps 2700 --threads 1 --out runs/cyl_harmonic.json",
+  "round": 3,
   "tolerance": {
-    "rel_tol": 0.05,
-    "quantity": "C_M (E1 Ladd, D_halfway)"
+    "quantity": "C_M (E1 Ladd, D_halfway)",
+    "rel_tol": 0.05
   },
-  "pass_rule": "|C_M(E1, D_halfway) - 1.00| / 1.00 <= 5%",
-  "failure_reason": "Simulated in-phase force coefficient C_M = 1.5121 exceeds tolerance (5%) vs analytical reference C_a = 1.0. The bias (~51%) persists across resolution and box-size arms, indicating a systematic issue in the LBM forcing implementation (Guo source applied to fluid nodes only) or momentum exchange boundary condition, rather than discretization error. Further debugging of the force balance and interior node zeroing is required.",
-  "artifacts": ["runs/cyl_harmonic/result.json", "runs/cyl_harmonic/trace.npz"]
+  "verdict": "FAIL"
 }

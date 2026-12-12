@@ -192,3 +192,59 @@ def test_stokes_cylinder_coefficients_limits_and_monotonicity():
     # tests/test_stokes_layer_thickness.py (an earlier build quoted 1.4525, which is
     # what k = 1/(delta/R) with a sqrt(2)-too-thick delta gives).
     assert abs(rows[1]["Gamma_re"] - 1.2258) < 1e-3
+
+
+def test_reference_semantics_beta100_band_unreachable():
+    """Regression (m31689): the benchmark's 5% band against C_M=1.0 is UNREACHABLE.
+
+    The LBM-CYLINDER-HARMONIC-FORCE pass rule is ``|C_M(E1,D_halfway)-1.00|/1.00 <= 5%``
+    with the reference being the inviscid potential-flow added mass C_a=1 (Lamb
+    Art. 92 / Landau-Lifshitz §11).  At the predeclared regime ``beta=100`` the
+    exact unsteady-Stokes (1851) in-phase coefficient is ``C_I = Re(Gamma)`` with
+
+        Gamma = 1 + 4 K_1((1+i)k) / ((1+i)k K_0((1+i)k)),  k = R sqrt(omega/nu),
+
+    which evaluates to ``C_I = 1.1596`` -- i.e. **+16% above 1.0**, outside the
+    5% band.  A viscous finite-box LBM therefore cannot pass the 5% rule against
+    1.0 even with a perfect solver; the honest verdict is FAIL (reference
+    semantics, H1).  This test locks the reference value so that a future claim
+    of "PASS vs 1.0 at beta=100" is falsified by construction.
+    """
+    from tensorlbm.oscillatory_cylinder_inertia import stokes_cylinder_coefficients
+
+    st = stokes_cylinder_coefficients(100.0)
+    # exact unsteady-Stokes in-phase coefficient at the benchmark regime
+    assert abs(st["C_I_viscous"] - 1.1596) < 1e-3
+    # it is strictly outside the 5% band against the potential-flow reference 1.0
+    assert st["C_I_viscous"] > 1.05, (
+        "if the exact Stokes C_I were <=1.05 the 5% band vs 1.0 would be reachable "
+        "and the reference-semantics FAIL would be invalid"
+    )
+    # and the quadrature (damping) component is positive (viscous, not inviscid)
+    assert st["C_Q_viscous"] > 0.0
+
+
+def test_combined_reference_beta100_outside_five_percent():
+    """Regression (m31689): same-mask potential * exact Stokes is ~1.13-1.21.
+
+    The combined viscous+confinement reference (potential added mass of the
+    staircase mask in the periodic box, times the exact unsteady-Stokes Gamma)
+    is ~1.13-1.21 at D=24/box=12D/beta=100 -- also outside the 5% band against
+    1.0.  This documents that neither the inviscid 1.0 nor a single-effect
+    correction is within the benchmark tolerance for this configuration.
+    """
+    from tensorlbm.oscillatory_cylinder_inertia import (
+        potential_reference,
+        stokes_cylinder_coefficients,
+    )
+
+    pot = potential_reference(288, 288, 24.0)
+    st = stokes_cylinder_coefficients(100.0)
+    comb_area = pot["c_a_area"] * st["C_I_viscous"]
+    comb_half = pot["c_a_halfway"] * st["C_I_viscous"]
+    # both combined references sit above the 5% upper bound (1.05)
+    assert comb_area > 1.05, f"combined area ref {comb_area:.4f} should be >1.05"
+    assert comb_half > 1.05, f"combined half ref {comb_half:.4f} should be >1.05"
+    # and they bracket the LBM measurement direction (LBM C_I=1.51 is above both)
+    assert 1.13 < comb_area < 1.25
+    assert 1.10 < comb_half < 1.20

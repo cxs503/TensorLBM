@@ -140,8 +140,8 @@ def main(argv: list[str] | None = None) -> int:
     np.savez_compressed(out_root.parent / (out_root.stem + "_trace.npz"), **trace)
 
     v = {
-        "mission_id": 31513,
-        "round": 1,
+        "mission_id": 31639,
+        "round": 2,
         "verdict": verdict,
         "ref": {
             "C_M": REF,
@@ -169,7 +169,7 @@ def main(argv: list[str] | None = None) -> int:
         "tolerance": {"rel_tol": REL_TOL, "quantity": "C_M (E1, D_halfway)"},
         "pass_rule": "|C_M(E1, D_halfway) - 1.00| / 1.00 <= 5%",
         "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-CYLINDER-HARMONIC-FORCE/run.py "
-        "--Re 100 --steps 20000 --out runs/cyl_harmonic.json",
+                     "--Re 100 --steps 2700 --threads 1 --out runs/cyl_harmonic.json",
         "artifacts": [
             str(out_root.parent / (out_root.stem + "_result.json")),
             str(out_root.parent / (out_root.stem + "_trace.npz")),
@@ -178,7 +178,16 @@ def main(argv: list[str] | None = None) -> int:
             f"C_M(E1,D_halfway)={cm_h:.4f} vs ref 1.00 (rel_err {100 * rel_err:.1f}%); "
             f"cross-refs: same-mask potential {ref_same_mask:.4f}, exact Stokes(beta=100) "
             f"{ref_stokes:.4f}. E2 traction cross-check {cm_e2_h:.4f}. "
-            f"Quadrature (damping) C_Q={cq_h:.4f}."
+            f"Quadrature (damping) C_Q={cq_h:.4f}. "
+            "R2 reference verification: ref 1.0 is the inviscid potential-flow limit "
+            "(Lamb Art. 92 / Landau-Lifshitz §11); at beta=100 the exact unsteady-Stokes "
+            "value is C_I=1.1596 (+16%), and the same-mask same-domain potential is "
+            f"C_a={ref_same_mask:.4f} (halfway) / {pot['c_a_area']:.4f} (area), so the "
+            "combined viscous+confinement reference C_a*Gamma_re is ~1.13-1.21, not 1.0. "
+            "The 5% tolerance against 1.0 is therefore a reference-semantics mismatch "
+            "(H1, per m31052); the box=12D LBM is additionally +25-34% above the combined "
+            "reference (H2 component), and the error grows with D (1.396/1.512/1.552 at "
+            "D=16/24/32) -- non-convergence, systematic bias."
         ),
     }
     out_root.write_text(json.dumps(v, indent=2, sort_keys=True) + "\n")
