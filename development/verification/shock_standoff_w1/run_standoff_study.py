@@ -5,7 +5,7 @@ This script is designed to run on the cluster (loong64) where the
 larger grids (600x200, 1200x400) can complete in reasonable time.
 
 Usage:
-    python scripts/run_standoff_study.py [--mach 3.0] [--t-end 4.0]
+    python development/verification/shock_standoff_w1/run_standoff_study.py [--mach 3.0] [--t-end 4.0]
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ import time
 
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "src"))
 
 from tensorlbm.compressible_shock.standoff import (
     run_four_grid_study,

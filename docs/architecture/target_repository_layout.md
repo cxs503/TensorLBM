@@ -365,6 +365,8 @@ The [IN30-N03 air-layer drag ledger](migrations/in30-n03-air-layer-drag-toolchai
 
 The [P248-N02 subvoxel-measure ledger](migrations/p248-n02-subvoxel-toolchain-2026-12-09.json) archives the campaign and report tools together, preserves the published report URL, and records the missing original run outputs.
 
+The [first shock stand-off study ledger](migrations/shock-standoff-w1-placement-2026-12-12.json) archives the four-grid driver and plotting tool together. The published report retains its URL and links to both tools.
+
 The [P35-N3 wave probe study driver ledger](migrations/p35-n3-wave-probe-study-driver-2026-12-09.json) archives the historical driver and links the related experiments. It records the original source bytes, the published report URL, and the missing result and figure files.
 
 The [IN130-N03 report-tool ledger](migrations/in130-report-renderers-2026-12-02.json) archives the two offline renderers, updates the historical local launcher, and records the original artifacts needed for a complete replay.
