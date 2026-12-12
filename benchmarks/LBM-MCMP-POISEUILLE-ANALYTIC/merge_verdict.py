@@ -21,11 +21,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import sys
 
 # Predeclared gates (must match run.py / case.json)
-TOL_IFC = 0.05          # interface_position rel_tol
-TOL_Q = 0.10            # flow rate vs analytic (secondary)
+TOL_IFC = 0.05  # interface_position rel_tol
+TOL_Q = 0.10  # flow rate vs analytic (secondary)
 SPURIOUS_THRESH = 0.005  # spurious current absolute upper bound
 
 

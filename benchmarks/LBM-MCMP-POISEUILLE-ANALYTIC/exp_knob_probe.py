@@ -11,6 +11,7 @@ Prints spurious_mix (abs) + ratio + drift for each.
 Usage::
     PYTHONPATH=src python3 benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/exp_knob_probe.py
 """
+
 from __future__ import annotations
 
 import os
@@ -36,13 +37,22 @@ def run_one(tag, sc_form, u_eq, force_scheme, wall_mode):
     ny = H + 2
     half = f * H + 0.5
     rec = run_case(
-        ny=ny, nx=NX, half=half,
-        tau_lower=TAU_LOWER, tau_upper=TAU_LOWER,
-        G_x=G_X, steps=steps, G_12=G_12,
-        u_eq=u_eq, force_scheme=force_scheme,
-        rho_heavy=RHO_HEAVY, rho_light=RHO_LIGHT,
+        ny=ny,
+        nx=NX,
+        half=half,
+        tau_lower=TAU_LOWER,
+        tau_upper=TAU_LOWER,
+        G_x=G_X,
+        steps=steps,
+        G_12=G_12,
+        u_eq=u_eq,
+        force_scheme=force_scheme,
+        rho_heavy=RHO_HEAVY,
+        rho_light=RHO_LIGHT,
         interface_width=INTERFACE_WIDTH,
-        mode="two_phase", wall_mode=wall_mode, sc_form=sc_form,
+        mode="two_phase",
+        wall_mode=wall_mode,
+        sc_form=sc_form,
     )
     if rec.get("interrupted"):
         print(f"{tag:34s} INTERRUPTED", flush=True)
@@ -52,8 +62,11 @@ def run_one(tag, sc_form, u_eq, force_scheme, wall_mode):
     fin_frac = (rec["interface_crossing"] - y_offset) / H_eff
     drift = abs(fin_frac - f)
     ratio = rec["spurious_mix"] / rec["u_max_mix"] if rec["u_max_mix"] > 1e-30 else float("inf")
-    print(f"{tag:34s} spurious={rec['spurious_mix']:.5f} ratio={ratio:.5f} "
-          f"drift={drift:.5f} steady={rec['steady']} strat={rec['stratified']}", flush=True)
+    print(
+        f"{tag:34s} spurious={rec['spurious_mix']:.5f} ratio={ratio:.5f} "
+        f"drift={drift:.5f} steady={rec['steady']} strat={rec['stratified']}",
+        flush=True,
+    )
 
 
 def main():

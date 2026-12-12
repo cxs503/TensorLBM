@@ -83,7 +83,9 @@ def fig_blowup():
         if hist:
             steps = [h["step"] for h in hist]
             l2 = [h["profile_l2_rel"] for h in hist]
-            ax.semilogy(steps, l2, "-.", ms=5, color=c, label=f"{name} (blow-up step {d['blowup_step']})")
+            ax.semilogy(
+                steps, l2, "-.", ms=5, color=c, label=f"{name} (blow-up step {d['blowup_step']})"
+            )
     ax.set_xlabel("step")
     ax.set_ylabel("profile L2 rel error")
     ax.set_title("corrected / classic: no recorded history before blow-up (psi non-finite)")

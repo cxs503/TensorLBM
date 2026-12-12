@@ -15,6 +15,7 @@ without breaking stability or stratification.
 Usage::
     PYTHONPATH=src python3 benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/exp_source_probe.py
 """
+
 from __future__ import annotations
 
 import os
@@ -46,13 +47,22 @@ def run_one(tag, sc_form, u_eq, force_scheme):
     half = f * H + 0.5
     tau_upper = compute_tau_upper(TAU_LOWER, M)
     rec = run_case(
-        ny=ny, nx=NX, half=half,
-        tau_lower=TAU_LOWER, tau_upper=tau_upper,
-        G_x=G_X, steps=steps, G_12=G_12,
-        u_eq=u_eq, force_scheme=force_scheme,
-        rho_heavy=RHO_HEAVY, rho_light=RHO_LIGHT,
+        ny=ny,
+        nx=NX,
+        half=half,
+        tau_lower=TAU_LOWER,
+        tau_upper=tau_upper,
+        G_x=G_X,
+        steps=steps,
+        G_12=G_12,
+        u_eq=u_eq,
+        force_scheme=force_scheme,
+        rho_heavy=RHO_HEAVY,
+        rho_light=RHO_LIGHT,
         interface_width=INTERFACE_WIDTH,
-        mode="two_phase", wall_mode="mirror", sc_form=sc_form,
+        mode="two_phase",
+        wall_mode="mirror",
+        sc_form=sc_form,
     )
     if rec.get("interrupted"):
         print(f"{tag:20s} INTERRUPTED", flush=True)
@@ -69,7 +79,7 @@ def run_one(tag, sc_form, u_eq, force_scheme):
     Q_err = (rec["Q_mix"] - ana["Q_total"]) / ana["Q_total"]
     print(
         f"{tag:20s} fin={rec['finite']} st={rec['steady']} strat={rec['stratified']} "
-        f"spur={spurious_mix:.6f} ratio={ratio:.5f} ifc={abs(fin_frac-f)/f:.4f} "
+        f"spur={spurious_mix:.6f} ratio={ratio:.5f} ifc={abs(fin_frac - f) / f:.4f} "
         f"Q={Q_err:+.4f}",
         flush=True,
     )

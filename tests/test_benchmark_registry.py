@@ -937,8 +937,9 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertEqual(len(nebb_paths), 6)
         self.assertEqual(nebb_handoff["scientific_acceptance"], "not_evaluated")
         pte_placement = json.loads(
-            (ROOT / "docs/architecture/migrations/pressure-tensor-xval-placement-2026-12-07.json")
-            .read_text()
+            (
+                ROOT / "docs/architecture/migrations/pressure-tensor-xval-placement-2026-12-07.json"
+            ).read_text()
         )
         pte_paths = {entry["old_path"]: entry for entry in pte_placement["entries"]}
         method_handoff_path = (
@@ -1367,7 +1368,9 @@ class BenchmarkRegistryTests(unittest.TestCase):
                         entry["original_sha256"], replacements[path]["active_sha256_at_base"]
                     )
                 path = self.frozen_xval_path(
-                    asset, wall, replacements,
+                    asset,
+                    wall,
+                    replacements,
                     registered_path=entry["new_path"] if entry is not None else None,
                 )
             elif entry is not None:
@@ -1827,8 +1830,9 @@ class BenchmarkRegistryTests(unittest.TestCase):
         # Freeze the actual receipt artifacts, not the live numerical source.
         # The original source fingerprints refer to the immutable replay commit.
         placement = json.loads(
-            (ROOT / "docs/architecture/migrations/pressure-tensor-xval-placement-2026-12-07.json")
-            .read_text()
+            (
+                ROOT / "docs/architecture/migrations/pressure-tensor-xval-placement-2026-12-07.json"
+            ).read_text()
         )
         link_change = next(
             row for row in placement["updated_references"] if "/replays/" in row["path"]

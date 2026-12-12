@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the paper-level progress report (markdown) for LBM-SPHERE-CREEP-OSEEN T1 rework2.
 
-Reads ``papers/artifacts/lbm-sphere-creep-oseen/results.json`` (zero-hand-copy)
+Reads ``runs/LBM-SPHERE-CREEP-OSEEN-convergence/postprocess/results.json`` (zero-hand-copy)
 and writes ``report.md`` + ``report.json`` (for POST /tensor/reports).
 
 Six elements:
@@ -15,13 +15,14 @@ Six elements:
 
 from __future__ import annotations
 
+import argparse
 import base64
 import json
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-RESULTS = HERE / "results.json"
+REPO_ROOT = Path(__file__).resolve().parents[4]
+RUN_ROOT = REPO_ROOT / "runs" / "LBM-SPHERE-CREEP-OSEEN-convergence"
 
 
 def b64_png(p: Path) -> str:
@@ -29,12 +30,17 @@ def b64_png(p: Path) -> str:
 
 
 def main() -> int:
-    with open(RESULTS) as f:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--output-dir", type=Path, default=RUN_ROOT / "postprocess")
+    output_dir = ap.parse_args().output_dir
+    with (output_dir / "results.json").open() as f:
         rep = json.load(f)
 
     verdict = rep["verdict"]
     lines = []
-    lines.append("# LBM-SPHERE-CREEP-OSEEN T1 rework2 — Creeping-flow sphere drag grid-convergence scan")
+    lines.append(
+        "# LBM-SPHERE-CREEP-OSEEN T1 rework2 — Creeping-flow sphere drag grid-convergence scan"
+    )
     lines.append("")
     lines.append(f"**Mission**: m31561 · **Job**: {rep['job_id']} · **Anchor**: {rep['anchor']}")
     lines.append(f"**Verdict**: {'PASS' if verdict['pass'] else 'HONEST FAIL'}")
@@ -45,7 +51,9 @@ def main() -> int:
     lines.append("")
     lines.append("Creeping-flow (Stokes/Oseen) drag on a sphere. The exact Stokes limit is")
     lines.append("`Cd = 24/Re` (Re → 0); Oseen's (1913) first-order inertial correction is")
-    lines.append("`Cd = (24/Re)(1 + 3Re/8)`. The LBM solver is validated against these closed forms")
+    lines.append(
+        "`Cd = (24/Re)(1 + 3Re/8)`. The LBM solver is validated against these closed forms"
+    )
     lines.append("where the Schiller-Naumann correlation is used well outside its validated range.")
     lines.append("")
     lines.append("| Parameter | Value |")
@@ -67,7 +75,9 @@ def main() -> int:
     lines.append("anomaly `12 u_lb²/Re` within the weakly-compressible budget; `nu_lb = u_lb D/Re`")
     lines.append("keeps the lattice Reynolds number (the physics) unchanged.")
     lines.append("")
-    lines.append("Grid-convergence model: `Cd(D) = Cd_inf + C·D^(-p)`. Richardson order from 3 grids:")
+    lines.append(
+        "Grid-convergence model: `Cd(D) = Cd_inf + C·D^(-p)`. Richardson order from 3 grids:"
+    )
     lines.append("`p = log[(Cd_coarse − Cd_mid)/(Cd_mid − Cd_fine)] / log(r)`, `r = D_mid/D_fine`.")
     lines.append("")
 
@@ -77,10 +87,14 @@ def main() -> int:
     for re_key, v in rep["per_re"].items():
         lines.append(f"### {re_key}")
         lines.append("")
-        lines.append(f"Reference: Stokes = {v['ref_Stokes']:.4f}, Oseen = {v['ref_Oseen']:.4f}, "
-                     f"Schiller-Naumann = {v['ref_SchillerNaumann']:.4f}")
+        lines.append(
+            f"Reference: Stokes = {v['ref_Stokes']:.4f}, Oseen = {v['ref_Oseen']:.4f}, "
+            f"Schiller-Naumann = {v['ref_SchillerNaumann']:.4f}"
+        )
         lines.append("")
-        lines.append("| D (cells) | Domain | Cells | τ | Cd | err vs Stokes | err vs Oseen | stab % | drift % |")
+        lines.append(
+            "| D (cells) | Domain | Cells | τ | Cd | err vs Stokes | err vs Oseen | stab % | drift % |"
+        )
         lines.append("|---|---|---|---|---|---|---|---|---|")
         for a in v["arms"]:
             dom = "×".join(str(int(x)) for x in a["domain_lu"])
@@ -91,16 +105,20 @@ def main() -> int:
             )
         lines.append("")
         conv = v["convergence"]
-        lines.append(f"Richardson order **p = {conv['order_richardson']:.3f}** "
-                     f"(two-grid: {conv['order_two_grid_coarse_mid']:.3f} / "
-                     f"{conv['order_two_grid_mid_fine']:.3f}); "
-                     f"extrapolated Cd_inf = {conv['Cd_extrapolated']:.4f}")
+        lines.append(
+            f"Richardson order **p = {conv['order_richardson']:.3f}** "
+            f"(two-grid: {conv['order_two_grid_coarse_mid']:.3f} / "
+            f"{conv['order_two_grid_mid_fine']:.3f}); "
+            f"extrapolated Cd_inf = {conv['Cd_extrapolated']:.4f}"
+        )
         lines.append("")
         crit = v["criteria"]
-        lines.append(f"Criteria: C1(≥3 grids converged)={'PASS' if crit['c1_ge3_grids_converged'] else 'FAIL'} · "
-                     f"C2(Stokes ≤15 %)={'PASS' if crit['c2_stokes_err_le_15pct'] else 'FAIL'} · "
-                     f"C2(Oseen ≤15 %)={'PASS' if crit['c2_oseen_err_le_15pct'] else 'FAIL'} · "
-                     f"C3(order ≥1.8)={'PASS' if crit['c3_order_ge_1p8'] else 'FAIL'}")
+        lines.append(
+            f"Criteria: C1(≥3 grids converged)={'PASS' if crit['c1_ge3_grids_converged'] else 'FAIL'} · "
+            f"C2(Stokes ≤15 %)={'PASS' if crit['c2_stokes_err_le_15pct'] else 'FAIL'} · "
+            f"C2(Oseen ≤15 %)={'PASS' if crit['c2_oseen_err_le_15pct'] else 'FAIL'} · "
+            f"C3(order ≥1.8)={'PASS' if crit['c3_order_ge_1p8'] else 'FAIL'}"
+        )
         lines.append("")
 
     # 4. Figures
@@ -110,10 +128,12 @@ def main() -> int:
     for re_key in rep["per_re"]:
         tag = re_key.replace("Re", "re")
         for prefix in ("fig_convergence", "fig_error"):
-            p = HERE / f"{prefix}_{tag}.png"
+            p = output_dir / f"{prefix}_{tag}.png"
             if p.exists():
                 lines.append(f"![{prefix} {re_key}]({p.name})")
-                figures.append({"name": p.name, "caption": f"{prefix} {re_key}", "png_base64": b64_png(p)})
+                figures.append(
+                    {"name": p.name, "caption": f"{prefix} {re_key}", "png_base64": b64_png(p)}
+                )
     lines.append("")
 
     # 5. Caveats
@@ -122,7 +142,9 @@ def main() -> int:
     lines.append("- The wet-node MEM estimator is the exact half-way-BB momentum transfer; the")
     lines.append("  standard Ladd sum form pairs populations from two different steps and only")
     lines.append("  covers the 6 face-adjacent links (pre-fix baseline, known to under-predict).")
-    lines.append("- `u_lb` must be small enough that the density anomaly `12 u_lb²/Re` stays within")
+    lines.append(
+        "- `u_lb` must be small enough that the density anomaly `12 u_lb²/Re` stays within"
+    )
     lines.append("  the weakly-compressible budget; the per-arm value is set accordingly.")
     lines.append("- Confinement (blockage) is controlled by `pad` (domain = (2·pad+1)·D); the")
     lines.append("  transverse blockage is `1/(domain/D)` per arm (see results.json).")
@@ -152,7 +174,7 @@ def main() -> int:
     lines.append("")
 
     md = "\n".join(lines)
-    (HERE / "report.md").write_text(md)
+    (output_dir / "report.md").write_text(md)
 
     report = {
         "title": "LBM-SPHERE-CREEP-OSEEN T1 rework2 — creeping-flow sphere drag grid-convergence scan",
@@ -166,8 +188,8 @@ def main() -> int:
         "markdown": md,
         "figures": figures,
     }
-    (HERE / "report.json").write_text(json.dumps(report, indent=2))
-    print(f"wrote {HERE / 'report.md'} and {HERE / 'report.json'}")
+    (output_dir / "report.json").write_text(json.dumps(report, indent=2))
+    print(f"wrote {output_dir / 'report.md'} and {output_dir / 'report.json'}")
     print(f"verdict: {'PASS' if verdict['pass'] else 'HONEST FAIL'}")
     return 0
 

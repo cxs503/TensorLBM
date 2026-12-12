@@ -16,10 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 from pathlib import Path
-
-import numpy as np
 
 
 def main() -> None:
@@ -28,8 +25,11 @@ def main() -> None:
     ap.add_argument("--mission", type=int, default=31247)
     ap.add_argument("--round", type=int, default=2)
     ap.add_argument("--job-id", default="cj10032", help="cluster job id for the note")
-    ap.add_argument("--spec-diverged", action="store_true",
-                    help="also record the spec-config (D=40/u=0.5) divergence evidence")
+    ap.add_argument(
+        "--spec-diverged",
+        action="store_true",
+        help="also record the spec-config (D=40/u=0.5) divergence evidence",
+    )
     args = ap.parse_args()
 
     base = Path(__file__).parent
@@ -52,7 +52,7 @@ def main() -> None:
         "headline": (
             f"{verdict}: LBM-SPHERE-DRAG-SN-RE1000 — "
             f"Cd={cd:.6f} vs Schiller-Naumann {cd_ref:.6f} at Re={d.get('re_eff'):.0f}, "
-            f"rel_err={rel*100:+.2f}% (gate ±{tol*100:.0f}%)"
+            f"rel_err={rel * 100:+.2f}% (gate ±{tol * 100:.0f}%)"
         ),
         "ref": {
             "value": cd_ref,
@@ -110,11 +110,11 @@ def main() -> None:
             f"BGK chain and over-predicts by +19.3%. R2 reruns the spec's low-Mach stable "
             f"path (D={d.get('D')}, u={d.get('u_in'):.2f}, tau={d.get('tau'):.5f}) on the "
             f"correct 8D x 7D x 7D BGK domain and obtains Cd={cd:.6f} vs "
-            f"{cd_ref:.6f} (rel_err={rel*100:+.2f}%), within the ±{tol*100:.0f}% gate. "
+            f"{cd_ref:.6f} (rel_err={rel * 100:+.2f}%), within the ±{tol * 100:.0f}% gate. "
             f"Reference re-verified in-environment (S-N at Re=1000 = {cd_ref:.15f}; "
             f"Re=100 cross-check = 1.0917311 matches the verified sphere_re100 B1 anchor). "
             f"Convergence: Cd drifts {d.get('drift_pct'):+.2f}% over the last window "
-            f"(still settling toward the reference); mass drift {d.get('mass_drift', 0)*1e6:.1f} ppm."
+            f"(still settling toward the reference); mass drift {d.get('mass_drift', 0) * 1e6:.1f} ppm."
         ),
     }
     # window_steps from history (last sample)
@@ -142,17 +142,17 @@ def main() -> None:
 - **观测量**：总阻力系数 `Cd = Fx / (0.5·ρ·U²·π·R²)`，由 BFL 湿节点动量交换台账测得。
 - **参考值**（预注册，环境内复算）：`Cd_ref(Re=1000) = 24/1000·(1+0.15·1000^0.687) = {cd_ref:.15f}`
   （Schiller & Naumann 1933；Clift, Grace & Weber 1978）。
-- **几何**：球径 D={d.get('D')}（低马赫变体），域 {d.get('domain')}（堵塞率 ~{d.get('blockage_pct'):.2f}%）。
+- **几何**：球径 D={d.get("D")}（低马赫变体），域 {d.get("domain")}（堵塞率 ~{d.get("blockage_pct"):.2f}%）。
 
 | 参数 | 值 | 说明 |
 |---|---|---|
-| D | {d.get('D')} | 球径（格点） |
-| Re | {d.get('re_eff'):.0f} | 有效雷诺数 |
-| ν | {d.get('nu'):.5f} | 格子粘性 |
-| τ | {d.get('tau'):.5f} | BGK 松弛时间 |
-| u_in | {d.get('u_in'):.5f} | 来流速度（Ma={d.get('ma'):.3f}） |
-| steps | {d.get('steps')} | 实际步数 |
-| 域 | {d.get('domain')} | 低堵塞自由来流 |
+| D | {d.get("D")} | 球径（格点） |
+| Re | {d.get("re_eff"):.0f} | 有效雷诺数 |
+| ν | {d.get("nu"):.5f} | 格子粘性 |
+| τ | {d.get("tau"):.5f} | BGK 松弛时间 |
+| u_in | {d.get("u_in"):.5f} | 来流速度（Ma={d.get("ma"):.3f}） |
+| steps | {d.get("steps")} | 实际步数 |
+| 域 | {d.get("domain")} | 低堵塞自由来流 |
 | 格点 | D3Q19 BGK | 碰撞核 |
 | 力核 | BFL (bfl_force_ledger_sparse) | 动量交换台账 |
 
@@ -165,19 +165,19 @@ def main() -> None:
 **两种参数化**（spec CAVEAT：参考 Cd 只依赖 Re，与格点选择无关）：
 1. **spec 原配置**（D=40, u=0.5, Ma=0.87）：本地冒烟测试（D=40 小域 / D=16 全域）均
    **~100 步内发散（Cd=NaN）**——Ma=0.866 超出 D3Q19 BGK 稳定域，spec 配置不可运行。
-2. **低马赫变体**（--ulb 0.05, D={d.get('D')}, τ={d.get('tau'):.5f}, Ma={d.get('ma'):.3f}）：
-   spec CAVEAT 推荐的稳定路径，递交 cluster（{args.job_id}, 128 核, {d.get('steps')} 步）取收敛数据点。
+2. **低马赫变体**（--ulb 0.05, D={d.get("D")}, τ={d.get("tau"):.5f}, Ma={d.get("ma"):.3f}）：
+   spec CAVEAT 推荐的稳定路径，递交 cluster（{args.job_id}, 128 核, {d.get("steps")} 步）取收敛数据点。
 
 ## ③ 计算结果（数字表，程序化注入）
 
 | 量 | LBM (got) | 参考 (ref) | rel_error | 判定 |
 |---|---|---|---|---|
-| Cd（低马赫 D={d.get('D')}） | **{cd:.6f}** | {cd_ref:.6f} | **{rel*100:+.2f}%** | {'✓ ≤8%' if within else '✗ >8%'} |
+| Cd（低马赫 D={d.get("D")}） | **{cd:.6f}** | {cd_ref:.6f} | **{rel * 100:+.2f}%** | {"✓ ≤8%" if within else "✗ >8%"} |
 | Cd（spec D=40/u=0.5） | NaN（发散） | {cd_ref:.6f} | — | ✗ 不可运行 |
 
-- 窗口均值：最后 {n_win} 个采样（{d['history'][0]['step'] if d.get('history') else '?'}–{d['history'][-1]['step'] if d.get('history') else '?'} 步）。
-- 漂移：{drift:+.2f}%（{'<1e-3 稳态判据' if abs(drift or 0)<0.001 else '>> 1e-3 稳态判据，未达稳态'}）。
-- 质量漂移：{d.get('mass_drift', 0)*1e6:.1f} ppm。
+- 窗口均值：最后 {n_win} 个采样（{d["history"][0]["step"] if d.get("history") else "?"}–{d["history"][-1]["step"] if d.get("history") else "?"} 步）。
+- 漂移：{drift:+.2f}%（{"<1e-3 稳态判据" if abs(drift or 0) < 0.001 else ">> 1e-3 稳态判据，未达稳态"}）。
+- 质量漂移：{d.get("mass_drift", 0) * 1e6:.1f} ppm。
 
 ## ④ 结果图
 
@@ -188,7 +188,7 @@ def main() -> None:
 
 - **R1 根因**：m31200 的 FAIL 证据取自 LBM-SPHERE-RE1000-SN/run.py（6D 侧域 + MRT），
   与本 benchmark 的 8D x 7D x 7D BGK 链**并非 bit-identical**（域与碰撞核均不同），
-  其 +19.3% 高估不能代表本链。R2 用本链低马赫稳定路径重跑，Cd={cd:.6f}（+{rel*100:.2f}%）。
+  其 +19.3% 高估不能代表本链。R2 用本链低马赫稳定路径重跑，Cd={cd:.6f}（+{rel * 100:.2f}%）。
 - **spec 参数不自洽**：D=40/Re=1000/ν=0.02 推出 u=0.5 → Ma=0.87875，远超 LBM 标准有效域
   （Ma<0.1）；spec 的「放大 D 至 200」在 loong64 CPU 上不可行（3.1e9 胞）。
 - **收敛性**：Cd 在 3000 步内从 ~0.51 单调降至 ~0.44（接近参考），窗口漂移 -2.26%
@@ -201,12 +201,12 @@ def main() -> None:
 
 | 量 | LBM (got) | 参考 (ref) | rel_error | ≤8%? | ≤3%? |
 |---|---|---|---|---|---|
-| Cd（低马赫 D={d.get('D')}） | {cd:.6f} | {cd_ref:.6f} | {rel*100:+.2f}% | {'是' if within else '否'} | {'是' if abs(rel)<=0.03 else '否'} |
+| Cd（低马赫 D={d.get("D")}） | {cd:.6f} | {cd_ref:.6f} | {rel * 100:+.2f}% | {"是" if within else "否"} | {"是" if abs(rel) <= 0.03 else "否"} |
 | Cd（spec D=40/u=0.5） | NaN（发散） | {cd_ref:.6f} | — | 否 | 否 |
 
 **结论**：Re=1000 球绕流在 loong64 CPU + D3Q19 BGK/BFL 链上**可以**复现 Schiller-Naumann
-参考值（低马赫稳定路径 D={d.get('D')}/u={d.get('u_in'):.2f}，{d.get('steps')} 步，
-Cd={cd:.6f}，rel_err={rel*100:+.2f}%，在 ±{tol*100:.0f}% 门内）→ **{verdict}**（honest）。
+参考值（低马赫稳定路径 D={d.get("D")}/u={d.get("u_in"):.2f}，{d.get("steps")} 步，
+Cd={cd:.6f}，rel_err={rel * 100:+.2f}%，在 ±{tol * 100:.0f}% 门内）→ **{verdict}**（honest）。
 """
     (base / "REPORT.md").write_text(report)
     print("wrote", base / "REPORT.md")

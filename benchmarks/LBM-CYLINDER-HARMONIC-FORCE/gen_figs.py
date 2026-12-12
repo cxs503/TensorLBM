@@ -13,6 +13,7 @@ Usage:
         --trace runs/cyl_harmonic_trace.npz \
         --out-dir runs
 """
+
 from __future__ import annotations
 
 import argparse
@@ -31,6 +32,7 @@ def main() -> int:
     args = ap.parse_args()
 
     import matplotlib
+
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
@@ -61,8 +63,10 @@ def main() -> int:
     axes[1].plot(t_m, F_m, "k-", lw=0.8, label="F_x(t)")
     axes[1].set_xlabel("time [lattice steps]")
     axes[1].set_ylabel("a(t), F_x(t)")
-    axes[1].set_title(f"phase: C_I = {dec['cos'] / (math.pi * result['geometry']['D_halfway']**2 / 4 * a0):.4f} "
-                      f"(in-phase with drive)")
+    axes[1].set_title(
+        f"phase: C_I = {dec['cos'] / (math.pi * result['geometry']['D_halfway'] ** 2 / 4 * a0):.4f} "
+        f"(in-phase with drive)"
+    )
     axes[1].legend()
     axes[1].grid(alpha=0.3)
     fig.tight_layout()
@@ -79,13 +83,21 @@ def main() -> int:
     ref_stokes = None
     # recompute exact Stokes ref
     import sys
+
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
     from tensorlbm.oscillatory_cylinder_inertia import stokes_cylinder_coefficients
+
     beta = result["case"]["beta"]
     ref_stokes = stokes_cylinder_coefficients(beta)["C_I_viscous"]
 
-    labels = ["E1\nD_halfway\n(measured)", "E1\nD_area", "E2 trac\nD_halfway",
-              "task ref\n1.0", "same-mask\npotential", "exact Stokes\n(beta=100)"]
+    labels = [
+        "E1\nD_halfway\n(measured)",
+        "E1\nD_area",
+        "E2 trac\nD_halfway",
+        "task ref\n1.0",
+        "same-mask\npotential",
+        "exact Stokes\n(beta=100)",
+    ]
     vals = [cm_h, cm_a, cm_e2, ref_task, ref_same, ref_stokes]
     colors = ["#d62728", "#ff9896", "#9467bd", "#2ca02c", "#8c564b", "#1f77b4"]
 
@@ -97,8 +109,14 @@ def main() -> int:
     ax.legend()
     ax.grid(alpha=0.3, axis="y")
     for bar, v in zip(bars, vals):
-        ax.text(bar.get_x() + bar.get_width() / 2, v + 0.02, f"{v:.3f}",
-                ha="center", va="bottom", fontsize=9)
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            v + 0.02,
+            f"{v:.3f}",
+            ha="center",
+            va="bottom",
+            fontsize=9,
+        )
     fig.tight_layout()
     fig.savefig(Path(args.out_dir) / "fig_cm_comparison.png", dpi=150)
     plt.close(fig)

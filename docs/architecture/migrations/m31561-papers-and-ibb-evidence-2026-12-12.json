@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "main_revision": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+  "main_tree": "628eef372d0979254f9d5822b68a9662ceb14029",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "papers",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [
+    "papers"
+  ],
+  "source_prs": {
+    "papers_reentry": 3393,
+    "ibb_evidence_removal": 3390
+  },
+  "entries": [
+    {
+      "old_path": "papers/artifacts/lbm-sphere-creep-oseen/analyze_convergence.py",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/m31561/analyze_convergence.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "f6a397f7d41c576af1016aad53ce3d376f98e700",
+      "original_sha256": "eb67ad7e4b6778d9dfe78487cca2d924ae8f6fe2f4125877292f70bf1f553944",
+      "candidate_sha256": "066eddd6a4c9e30ac216c8a2cc7efe23d3a81afdc92f29e90778e5a54832648d"
+    },
+    {
+      "old_path": "papers/artifacts/lbm-sphere-creep-oseen/make_figures.py",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/m31561/make_figures.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "c3bcb80badd5df9f8a0eb862bfa831626dcd0fe0",
+      "original_sha256": "d64b6c195367b73564cfba183afa40981e2a11aa245de594b512029be66e8415",
+      "candidate_sha256": "e6ccefeb3a591fe4a1a7f34fd686235a2c1ab32cca59ba532b3508538a0e9671"
+    },
+    {
+      "old_path": "papers/artifacts/lbm-sphere-creep-oseen/make_report.py",
+      "new_path": "benchmarks/LBM-SPHERE-CREEP-OSEEN/evidence/m31561/make_report.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "d5c53a777b7de24051333604269f037714a689f0",
+      "original_sha256": "462212cbf0d85a69d433b8b59ea0045eaf4519591b3746b62f87c179c9161659",
+      "candidate_sha256": "8c63a73f4217355b8ae8292af09769ff85f750ca229899c4f60515a2bd8e33af"
+    }
+  ],
+  "restored_original_evidence": [
+    {
+      "old_path": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_order_a.json",
+      "new_path": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_order_a.json",
+      "original_commit": "634542b0bcf362159cf7af4a0a43e1a2ebe1a4ef",
+      "original_git_blob": "f94c3ab88038dabb53429ab7a942a19f4edab0db",
+      "original_sha256": "bff996dd42b5a7d41f71543afa6b4ad82d179eab735e5830c6cdebfc03d9de03",
+      "candidate_sha256": "bff996dd42b5a7d41f71543afa6b4ad82d179eab735e5830c6cdebfc03d9de03"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_stability.json",
+      "new_path": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_stability.json",
+      "original_commit": "634542b0bcf362159cf7af4a0a43e1a2ebe1a4ef",
+      "original_git_blob": "2431f1f8c8a4c81f771e82ad8ffcfd7c91905d08",
+      "original_sha256": "d61d33c0942db2733e06129bf5fa24dd478a29997eeb864c8e021ea383c8dc5f",
+      "candidate_sha256": "d61d33c0942db2733e06129bf5fa24dd478a29997eeb864c8e021ea383c8dc5f"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_wall.json",
+      "new_path": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_wall.json",
+      "original_commit": "634542b0bcf362159cf7af4a0a43e1a2ebe1a4ef",
+      "original_git_blob": "eeddba246a88a733305776c58ac77dbd6dd7d132",
+      "original_sha256": "0462cdf5aee7da2ebe07978b0720e95d8831f23750489ff54f80d7167f079291",
+      "candidate_sha256": "0462cdf5aee7da2ebe07978b0720e95d8831f23750489ff54f80d7167f079291"
+    }
+  ],
+  "ibb_output_isolation": {
+    "old_path": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py",
+    "new_path": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py",
+    "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+    "original_git_blob": "42dd2653a8b2ea450145c05de6418d80e9e8e367",
+    "original_sha256": "6a72e6f8ce81f56194bcf577c381364e9b71f557a54ba519ed1595126e26fbe2",
+    "candidate_sha256": "51ac3a38341589994008425e262a34c60b185bf2931390cf8da1c84ca295ad9a"
+  },
+  "github_main_failures": {
+    "governance": "https://github.com/cxs503/TensorLBM/actions/runs/48922104769/job/150463560033",
+    "lint": "https://github.com/cxs503/TensorLBM/actions/runs/48922104775/job/150467946034"
+  },
+  "ruff_scope": "Pinned Ruff 0.15.0 format and safe import and literal cleanups restricted to Python files changed since 6cbe6b9c. Canonical math statements have identical executable ASTs.",
+  "ruff_path_checksums": [
+    {
+      "old_path": "benchmarks/LBM-CYLINDER-HARMONIC-FORCE/gen_figs.py",
+      "new_path": "benchmarks/LBM-CYLINDER-HARMONIC-FORCE/gen_figs.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "533a53bac4f8f50e182275afe1b162edc3e8e482",
+      "original_sha256": "caf616fafd29f63625fd574251c5764113b928a9a4d286344bc4bda8f479642f",
+      "candidate_sha256": "3f193ecbadfcc42a0b2bc140c3cd66ccd507a461f9e2168d5f6e81b2abed0301"
+    },
+    {
+      "old_path": "benchmarks/LBM-CYLINDER-HARMONIC-FORCE/run.py",
+      "new_path": "benchmarks/LBM-CYLINDER-HARMONIC-FORCE/run.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "78cece03df36a3065e4d0649ae7744e60c1e193a",
+      "original_sha256": "930f2c1cfbb5275dfdaf09cbed570bc4db1ed25a55125743ed212223457a7036",
+      "candidate_sha256": "207dc8bf01c11082bef4c87b431a715f61763900727785a21826cc0eefb5b1ce"
+    },
+    {
+      "old_path": "benchmarks/LBM-LINEAR-INTERPOLATED-BB-ALPHA/make_report.py",
+      "new_path": "benchmarks/LBM-LINEAR-INTERPOLATED-BB-ALPHA/make_report.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "53b786a65c81f886707922f4aac10f90feb09e20",
+      "original_sha256": "100b9021525888c1d88073ab60a1c1572631021810d6248e2263eb582c217930",
+      "candidate_sha256": "ddf690714b19e7e68c994d111733e7d554aea19cb634052f332b3728b9052d0f"
+    },
+    {
+      "old_path": "benchmarks/LBM-LINEAR-INTERPOLATED-BB-ALPHA/run.py",
+      "new_path": "benchmarks/LBM-LINEAR-INTERPOLATED-BB-ALPHA/run.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "e596347121ce4a436da484026127a6459126b15b",
+      "original_sha256": "388098ee2bc3359428a67865aff72c5607cd213b16fc434a3de7d6583723280d",
+      "candidate_sha256": "215922aa4baa527b7e97a80133806e2b938b369da20b8e54facb73b406e6101a"
+    },
+    {
+      "old_path": "benchmarks/LBM-LINEAR-INTERPOLATED-BB-ALPHA/run_sweep.py",
+      "new_path": "benchmarks/LBM-LINEAR-INTERPOLATED-BB-ALPHA/run_sweep.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "5b1d1fab2b9e315456ceea7c83b25004b22a7cfb",
+      "original_sha256": "53c8207dae7808b986649378b9fbf5b85b42750a986b491ec6316119d3d6fe48",
+      "candidate_sha256": "3976a9770b34d346bab77e91a34a275ed475e3d72a0f1d51fb08430bb69ad16c"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/exp_edm_probe.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/exp_edm_probe.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "bb9e3c94c69677cc398fac771d131437d7850f49",
+      "original_sha256": "0556e0b1bbb9a77902fb88dd7efe2f38ddf3e19a061e82ba5ecf5870d09a6f41",
+      "candidate_sha256": "bca59803423818c829edfcf28df60cdf9961fa2a4eef568282a2318834641804"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/exp_knob_probe.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/exp_knob_probe.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "63637472076bd91cab8ce4fe3de568397acc9ea8",
+      "original_sha256": "2439353e499c7c6b919041f035de107c49224e63f57c09c3e1abe37d640f545e",
+      "candidate_sha256": "077f5fce24ff444a90aaec451a06f0f52e84871805375b1f582faa0345e2ccde"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/exp_quick_edm.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/exp_quick_edm.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "34954cc8271e01d08726ae101dcec72f8bcc65c8",
+      "original_sha256": "79ac94c88cf9568b2f1eabb20399b9d185bbccbafddeb9c4a2889b02882aaa2b",
+      "candidate_sha256": "845faf57f6407906641f41f7b493a701a437c7ebd87d005e64f2641c2482641b"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/exp_source_probe.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/exp_source_probe.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "28054844d1d4800ff285bc47360c689852ec824a",
+      "original_sha256": "93a9f025dd53cb02afaa90d921af021cf003417b69ad23cafed6ff3adbba521e",
+      "candidate_sha256": "bf619e9860d0b80df846bd40020ec769000606f7a6774b35488f462f17b35f05"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/exp_uy_profile.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/exp_uy_profile.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "ac4d61e52db113ba4242c21f9f6ec91a1ea5d47c",
+      "original_sha256": "4887af24e33987ab286b2462e8deb7526f135aa5a72fe947b6d8349ace130b66",
+      "candidate_sha256": "30351e0a996f2db9ae826b3ace1b041f78b1700fb5aabeb23b85bd48a7909d66"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/make_r2_figure.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/make_r2_figure.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "e901085b6bc526637b42f8b8e2697201e35f5f6d",
+      "original_sha256": "3849fcf72f76698184a8d0704b9daa456a21a056a5aab2ea7e1fd9981f89842c",
+      "candidate_sha256": "6648f702acea9a4bc09822ee91627c8345042c49f3a2c0cf709a65acc41fc11c"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/merge_verdict.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/merge_verdict.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "9cfd946e154d28ce9609beef23291a3e612798e8",
+      "original_sha256": "2f27528e95ad04afc16c673ccf07e67d4fc614cc49beddc8b3acc0e0be86d1a7",
+      "candidate_sha256": "89d0aa35d2d22dc0c189dc79b03eebbb6611d78b9a38e095fdee5b2621d969e1"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/publish_r2_report.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/publish_r2_report.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "07d34233b0bd590c0229a6a72454b47e58e156fb",
+      "original_sha256": "a8432c597b297a5316eaff84b6d08ca9968a354022eee7556ff1b811f488a643",
+      "candidate_sha256": "990ed68a2a991d97e568e5bf1a56290bee36317e1d29e110170ffb9af56aa404"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/run.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-ANALYTIC/run.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "301413adc0da1dad9b455e79441f2920472d8357",
+      "original_sha256": "c1663118c691fcec7527bfca9c4bd3bf3bad56f75fa5ad540894d11db18c839d",
+      "candidate_sha256": "c5cc7708a43fbf2eaddadd84fbcf3143a41687e7efca0a8bd4288329b796c03c"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-REFINED/check_fe_viscosity.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-REFINED/check_fe_viscosity.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "98054d43aca87e8ccdea2f717e9690661e3b77a2",
+      "original_sha256": "29898ec5a70819eed90f28390d87f33c7e8917289174d1723f28ab6529c76e67",
+      "candidate_sha256": "f06a5459662c2dcae8e3c64947bcb763fddadd8746d93a06bb00e382eb7fd2d0"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-REFINED/explore_spurious.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-REFINED/explore_spurious.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "f6b4759ba83e4edb29b525ee9ed3a06db37101a6",
+      "original_sha256": "466e1754d1a565aa96489adfc2a3a7c0eee762f374d6da4c14b6ad8fceb077d6",
+      "candidate_sha256": "b3ded80dad50c69c86f88d890e28839a13888f5e3e790fbb81f623a1026e85a2"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-REFINED/make_figures_r3.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-REFINED/make_figures_r3.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "0dd284c942450ee786278b27ca1f185cb03d7c42",
+      "original_sha256": "50456e04cba6b81cf58562d047b01adf26d844a8765ab09fab94567517afd8c3",
+      "candidate_sha256": "d3488e931df0f56933b885e4be2e8e56c057573eeedb429c190a934533564a32"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-REFINED/publish_report_r3.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-REFINED/publish_report_r3.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "0207d2fc8e4f904e24226e10c1702f1b83d30634",
+      "original_sha256": "f66983ccad6666ebdee16873bd984052e38cd246c40fad85478e54877f249b3f",
+      "candidate_sha256": "361d4c0cb056fb5dad78c3352ae4ab8fa2cc09a14653fc1d09835c6158783164"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-REFINED/run.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-REFINED/run.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "87a30964aa56224d354068dee19308dd8a169753",
+      "original_sha256": "8735830ca17af651fe873b349177734e6431b587274d5893d25819aa58d97610",
+      "candidate_sha256": "63d27aad5ee354dfe1c1eee6ed60cb4f6674ea6a4f702aecc5723e25b7badf57"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/gen_verdict.py",
+      "new_path": "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/gen_verdict.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "6d3c921b47961578cde00ff0ab0edcfcc5553fc3",
+      "original_sha256": "9854da25b6796e8de52f64f9d9f4cd42c1cf819cce6db0465a2b2a86c774394a",
+      "candidate_sha256": "1ec669f75837719426ca7922380b2d8d1fa7f86aee88af4b6abfc57f6759103e"
+    },
+    {
+      "old_path": "benchmarks/LBM-TWO-CONSERVATION-ZOUHE-CH/make_figures.py",
+      "new_path": "benchmarks/LBM-TWO-CONSERVATION-ZOUHE-CH/make_figures.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "8c01ec83b07af13f3efdd2aad967fbf0ff246888",
+      "original_sha256": "fa76799dc81f8632c96f2e5c28bfb1844dfb4a131189cff61b47d79f60d81f07",
+      "candidate_sha256": "67ad18f21655036a59c339a11351ead6d958a12de38ea3e02f1af794a6af7ace"
+    },
+    {
+      "old_path": "benchmarks/LBM-TWO-CONSERVATION-ZOUHE-CH/make_report.py",
+      "new_path": "benchmarks/LBM-TWO-CONSERVATION-ZOUHE-CH/make_report.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "b4ae851f1841b7961a28156fd9e6f7815d85f8dc",
+      "original_sha256": "d2e07d3b038e87d05afb00deab9bcd06af4c9f6a4f18b9a18be59256d0cbbbc6",
+      "candidate_sha256": "469004f0b5b377201bc9ac2f7ef11615d44aec00dac3899c43647565f4e1ddcd"
+    },
+    {
+      "old_path": "benchmarks/LBM-TWO-CONSERVATION-ZOUHE-CH/run.py",
+      "new_path": "benchmarks/LBM-TWO-CONSERVATION-ZOUHE-CH/run.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "0c99d2d9429dbbe5b6d14ef1564423af991b101a",
+      "original_sha256": "2529d23382245a622e4771b887a876c7062446a65ccb8ea141571072875e0022",
+      "candidate_sha256": "667dde4f2d82f0c27d851f34784eb3a3a66b00f8e45cf11ac5fee7efbb22ecd3"
+    },
+    {
+      "old_path": "examples/adnum_c12.py",
+      "new_path": "examples/adnum_c12.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "c2b3a50150c6c852bbf67b9f63eaaab034148822",
+      "original_sha256": "4cb1c4afef7f0daaa600f41574893ebc10ac18d7af68de9d69e1a1674ba588c1",
+      "candidate_sha256": "fe227ee1a7f61ea7624f53ea49434491a6f48b155b12ba6456a8307ad3e34cd4"
+    },
+    {
+      "old_path": "examples/adnum_c12_memory.py",
+      "new_path": "examples/adnum_c12_memory.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "238cfd17e38b6d2e087e6a7fe34cfb55427d9cd8",
+      "original_sha256": "4583a00b268a9400312e67b272eecf3390dca86ec8ee6048ed3a4875c7e6af9a",
+      "candidate_sha256": "89d29cf948d58103a11a023de3e29fec281a6d5c4092fa281dfd5b0b2c297111"
+    },
+    {
+      "old_path": "src/tensorlbm/boundary/interpolated_bounce_back.py",
+      "new_path": "src/tensorlbm/boundary/interpolated_bounce_back.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "60b69f405612f4ac85ba14f00d8826c9e30a2572",
+      "original_sha256": "c179d939cf03f05e91569f6af9c66687145325dbd7909ed1afeaa7625ef29647",
+      "candidate_sha256": "e21c4197b8e0d6b7ffe9c1489455b02021ce38c02f5b218738cf0a6db080f4b8"
+    },
+    {
+      "old_path": "src/tensorlbm/phasefield/free_energy_closed_channel.py",
+      "new_path": "src/tensorlbm/phasefield/free_energy_closed_channel.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "b27b62b3088bd91e9bf3a7adc82d2f0683418d2a",
+      "original_sha256": "15a9d8e1c96b6ac8f07e022db825a42820d3a7eb836cad1466ab338eb77021a0",
+      "candidate_sha256": "62f9f304f07702a3b5abe813c32dce64f196cb4f49926317c35773abe357da56"
+    },
+    {
+      "old_path": "src/tensorlbm/stability/collision_linearization.py",
+      "new_path": "src/tensorlbm/stability/collision_linearization.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "a08598fa21f7b715cd6e9bfdfac027cd067996f7",
+      "original_sha256": "1c6afccb46fdebbfc48c8e2fa74bacdff03fff1ddf5e588a5e34b6e77caced4b",
+      "candidate_sha256": "eb1ffe459c32ee1a2801d106fa3e2c78eeecc311ea5c63d2382e95022d35d639"
+    },
+    {
+      "old_path": "src/tensorlbm/stability/von_neumann.py",
+      "new_path": "src/tensorlbm/stability/von_neumann.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "6b59dedeb4f2de3c4cac2d9b50da081df8b18b60",
+      "original_sha256": "1b9f3fd67cf62cc9b74b9c52c1a979f2f97e505d008372d0c2f71a14969daaf5",
+      "candidate_sha256": "0dbe0e5c6868f6e8f81fb3ed3fb18180f9d33360f521eb56c668bf91d84934c2"
+    },
+    {
+      "old_path": "tests/test_adnum_c12.py",
+      "new_path": "tests/test_adnum_c12.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "e35d674e8aa29535f895f8952b738fa4c65e26f0",
+      "original_sha256": "5ab2880e5b2a6d1ee3b91ff108afab5fdcb8ba302f67089148c9468bc4b29c0f",
+      "candidate_sha256": "25ef627c5bd3a5b723ad514993945c02f1b617ee4e5f452d81b730fef615f69c"
+    },
+    {
+      "old_path": "tests/test_bench_lbm_linear_interpolated_bb_alpha.py",
+      "new_path": "tests/test_bench_lbm_linear_interpolated_bb_alpha.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "25b2d4a96d0914bd292ccec652ad92761e49bcf3",
+      "original_sha256": "c023495b9094b35bf891be2d0f3fa98239bd9e5f56622c33f4d480f18c3ae9de",
+      "candidate_sha256": "0d92deb5705806549e7d09a8e25878871422971eefdf3e0ec141f5b1671d4ee7"
+    },
+    {
+      "old_path": "tests/test_benchmark_registry.py",
+      "new_path": "tests/test_benchmark_registry.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "780c279e2fc167dfbbbcf7aa5a64c4875dca5470",
+      "original_sha256": "f06280942420a93a99663815b58445452d621df2f44f38c4a40bb8ba818fb4ec",
+      "candidate_sha256": "491bc34e04109e5cc86876c2ea61c993e599fbc2f30619961e37e7a42348e2a2"
+    },
+    {
+      "old_path": "tests/test_free_energy_closed_channel.py",
+      "new_path": "tests/test_free_energy_closed_channel.py",
+      "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
+      "original_git_blob": "36741e32a98428b6ff696e95273d4760e4868bbb",
+      "original_sha256": "cd84dd18f99c9ac691bf16cff2982c625da90bfd336cf8034652ec7155996ec5",
+      "candidate_sha256": "27306864f8f2ae14bcf65937fbf52ff0b409f7ac0d1f3b948891ba3adfa0eb6b"
+    }
+  ],
+  "compatibility": {
+    "sphere": "Published sphere case and run.py are preserved. The three old private tool URLs are pinned to main_revision. Post-processing defaults to runs/LBM-SPHERE-CREEP-OSEEN-convergence/postprocess; explicit --output-dir selects an alternative. No tracked caller of the old papers paths was found.",
+    "ibb": "Three original records return at their original paths to preserve evidence lookup and the published V5 report. verify_v5.py accepts --out for fresh results and refuses the historical artifacts_v5 directory.",
+    "retained_roots": "models retains the SUBOFF checkpoint pending original-data inference. xval retains published URLs and cross-validation entry points. scripts retains supported commands and workflow dependencies."
+  },
+  "missing_original_m31561_inputs": [
+    "cj10379: runs/LBM-SPHERE-CREEP-OSEEN-convergence/re0.1_d8/results.json",
+    "cj10379: runs/LBM-SPHERE-CREEP-OSEEN-convergence/re0.1_d16/results.json",
+    "cj10379: runs/LBM-SPHERE-CREEP-OSEEN-convergence/re0.1_d32/results.json"
+  ],
+  "scientific_acceptance": "Not evaluated. No campaign was rerun and the previous evidence verdicts are preserved."
+}

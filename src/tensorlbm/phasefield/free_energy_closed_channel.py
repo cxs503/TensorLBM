@@ -43,6 +43,7 @@ from dataclasses import dataclass, field
 
 import torch
 
+from ..d2q9 import OPPOSITE
 from .free_energy_pressure import (
     W_STD,
     FreeEnergyBinaryParams,
@@ -51,7 +52,6 @@ from .free_energy_pressure import (
     equilibrium_g,
     grad_lap,
 )
-from ..d2q9 import OPPOSITE
 
 #: D2Q9 velocities (same order as free_energy_pressure.CX/CY).
 _CX = (0, 1, 0, -1, 0, 1, -1, -1, 1)

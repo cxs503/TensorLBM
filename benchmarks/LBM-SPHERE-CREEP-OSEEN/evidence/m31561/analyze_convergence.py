@@ -4,7 +4,7 @@
 Reads the per-grid ``results.json`` files produced by
 ``benchmarks/LBM-SPHERE-CREEP-OSEEN/run.py`` (zero-hand-copy: every number in
 the final artifact is read from those files), fits the grid-convergence order,
-and writes ``papers/artifacts/lbm-sphere-creep-oseen/results.json``.
+and writes ``runs/LBM-SPHERE-CREEP-OSEEN-convergence/postprocess/results.json``.
 
 Convergence model:  Cd(D) = Cd_inf + C * D^(-p)
   -> log(Cd - Cd_inf) = log C - p log D
@@ -28,8 +28,8 @@ import math
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-OUT = REPO_ROOT / "papers" / "artifacts" / "lbm-sphere-creep-oseen"
+REPO_ROOT = Path(__file__).resolve().parents[4]
+RUN_ROOT = REPO_ROOT / "runs" / "LBM-SPHERE-CREEP-OSEEN-convergence"
 
 
 def oseen_cd(re: float) -> float:
@@ -58,13 +58,14 @@ def main() -> int:
     import argparse
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out-root", default=str(REPO_ROOT / "runs" / "LBM-SPHERE-CREEP-OSEEN-convergence"))
+    ap.add_argument("--out-root", type=Path, default=RUN_ROOT)
+    ap.add_argument("--output-dir", type=Path, default=RUN_ROOT / "postprocess")
     ap.add_argument("--Re", default="0.1")
     ap.add_argument("--D", default="8,16,32")
     ap.add_argument("--job", default="cj10379")
     args = ap.parse_args()
 
-    out_root = Path(args.out_root)
+    out_root = args.out_root
     res = [float(x) for x in args.Re.split(",")]
     ds = [int(x) for x in args.D.split(",")]
     assert len(ds) >= 3, "need >= 3 grids"
@@ -112,12 +113,24 @@ def main() -> int:
         else:
             p_rich = float("nan")
         # Two-grid orders (assume Cd_inf = 0, i.e. error ~ C/D^p with Cd_inf negligible)
-        p_12 = math.log(abs(cd_co - cd_mid)) / math.log(d_mid / d_co) if cd_co != cd_mid else float("nan")
-        p_23 = math.log(abs(cd_mid - cd_fi)) / math.log(d_fi / d_mid) if cd_mid != cd_fi else float("nan")
+        p_12 = (
+            math.log(abs(cd_co - cd_mid)) / math.log(d_mid / d_co)
+            if cd_co != cd_mid
+            else float("nan")
+        )
+        p_23 = (
+            math.log(abs(cd_mid - cd_fi)) / math.log(d_fi / d_mid)
+            if cd_mid != cd_fi
+            else float("nan")
+        )
 
         # Extrapolated (infinite-grid) Cd via Richardson
         if (cd_mid - cd_fi) != 0:
-            cd_inf = (cd_fi * (r_ratio**p_rich) - cd_mid) / (r_ratio**p_rich - 1.0) if p_rich == p_rich else cd_fi
+            cd_inf = (
+                (cd_fi * (r_ratio**p_rich) - cd_mid) / (r_ratio**p_rich - 1.0)
+                if p_rich == p_rich
+                else cd_fi
+            )
         else:
             cd_inf = cd_fi
 
@@ -192,8 +205,8 @@ def main() -> int:
         },
     }
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    out_path = OUT / "results.json"
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    out_path = args.output_dir / "results.json"
     with open(out_path, "w") as f:
         json.dump(report, f, indent=2)
     print(f"wrote {out_path}")

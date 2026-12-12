@@ -33,11 +33,11 @@ single-threaded (~175 min > 2h cluster limit); the 2700-step run (3
 measurement periods) is representative because the force is periodic after
 the 1.5-period transient.
 """
+
 from __future__ import annotations
 
 import argparse
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -48,7 +48,6 @@ sys.path.insert(0, str(REPO / "src"))
 
 from tensorlbm.oscillatory_cylinder_inertia import (  # noqa: E402
     ArmCase,
-    inertia_coefficient,
     potential_reference,
     run_arm,
     stokes_cylinder_coefficients,
@@ -79,8 +78,13 @@ def build_case(re_target: float, steps_target: int):
     n_steps = int(round((transient + measure) * T))
     case = ArmCase(
         name=f"re{re_target:g}_steps{n_steps}",
-        D=D, kc=kc, beta=beta, u0=u0, box=box,
-        transient=transient, measure=float(measure),
+        D=D,
+        kc=kc,
+        beta=beta,
+        u0=u0,
+        box=box,
+        transient=transient,
+        measure=float(measure),
     )
     return case, n_steps
 
@@ -89,14 +93,21 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--Re", type=float, default=100.0)
     ap.add_argument("--steps", type=int, default=20000)
-    ap.add_argument("--threads", type=int, default=1,
-                   help="WARNING: threads>1 triggers glibc heap corruption on cluster node n315 (m31513)")
+    ap.add_argument(
+        "--threads",
+        type=int,
+        default=1,
+        help="WARNING: threads>1 triggers glibc heap corruption on cluster node n315 (m31513)",
+    )
     ap.add_argument("--out", default="runs/cyl_harmonic.json")
     args = ap.parse_args(argv)
 
     case, n_steps = build_case(args.Re, args.steps)
-    print(f"[run] {case.name}: D={case.D} KC={case.kc} beta={case.beta} "
-          f"box={case.box}D measure={case.measure} periods n_steps={n_steps}", flush=True)
+    print(
+        f"[run] {case.name}: D={case.D} KC={case.kc} beta={case.beta} "
+        f"box={case.box}D measure={case.measure} periods n_steps={n_steps}",
+        flush=True,
+    )
 
     out_root = Path(args.out)
     out_root.parent.mkdir(parents=True, exist_ok=True)
@@ -106,25 +117,26 @@ def main(argv: list[str] | None = None) -> int:
 
     # ---- extract the FFT-based inertia coefficient (E1 Ladd, D_halfway) ----
     kpi = result["kpi"]
-    cm_h = kpi["E1_mem_halfway"]["C_I"]   # primary (E1, D_halfway)
-    cm_a = kpi["E1_mem_area"]["C_I"]      # cross-check (E1, D_area)
+    cm_h = kpi["E1_mem_halfway"]["C_I"]  # primary (E1, D_halfway)
+    cm_a = kpi["E1_mem_area"]["C_I"]  # cross-check (E1, D_area)
     cm_e2_h = kpi["E2_trac_halfway"]["C_I"]  # independent estimator (E2, D_halfway)
-    cq_h = kpi["E1_mem_halfway"]["C_Q"]   # quadrature (damping) component
+    cq_h = kpi["E1_mem_halfway"]["C_Q"]  # quadrature (damping) component
 
     # ---- references (independent, predeclared) ----
     nx = int(round(case.box * case.D))
     pot = potential_reference(nx, nx, case.D)
     stokes = stokes_cylinder_coefficients(case.beta)
-    ref_potential = 1.0                      # task ref (unbounded potential flow)
-    ref_same_mask = pot["c_a_halfway"]       # same-mask, same-domain potential
-    ref_stokes = stokes["C_I_viscous"]       # exact unsteady Stokes at this beta
+    ref_potential = 1.0  # task ref (unbounded potential flow)
+    ref_same_mask = pot["c_a_halfway"]  # same-mask, same-domain potential
+    ref_stokes = stokes["C_I_viscous"]  # exact unsteady Stokes at this beta
 
     rel_err = abs(cm_h - REF) / REF
     verdict = "PASS" if rel_err <= REL_TOL else "FAIL"
 
     # ---- persist ----
     (out_root.parent / (out_root.stem + "_result.json")).write_text(
-        json.dumps(result, indent=2, sort_keys=True, default=str) + "\n")
+        json.dumps(result, indent=2, sort_keys=True, default=str) + "\n"
+    )
     np.savez_compressed(out_root.parent / (out_root.stem + "_trace.npz"), **trace)
 
     v = {
@@ -134,7 +146,7 @@ def main(argv: list[str] | None = None) -> int:
         "ref": {
             "C_M": REF,
             "source": "potential-flow added-mass coefficient C_a=1 (Lamb Art. 92 / "
-                      "Landau-Lifshitz §11); FK term absent in body-force-driven box",
+            "Landau-Lifshitz §11); FK term absent in body-force-driven box",
             "cross_refs": {
                 "same_mask_potential_halfway": ref_same_mask,
                 "exact_unsteady_stokes_beta100": ref_stokes,
@@ -157,13 +169,13 @@ def main(argv: list[str] | None = None) -> int:
         "tolerance": {"rel_tol": REL_TOL, "quantity": "C_M (E1, D_halfway)"},
         "pass_rule": "|C_M(E1, D_halfway) - 1.00| / 1.00 <= 5%",
         "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-CYLINDER-HARMONIC-FORCE/run.py "
-                     "--Re 100 --steps 20000 --out runs/cyl_harmonic.json",
+        "--Re 100 --steps 20000 --out runs/cyl_harmonic.json",
         "artifacts": [
             str(out_root.parent / (out_root.stem + "_result.json")),
             str(out_root.parent / (out_root.stem + "_trace.npz")),
         ],
         "notes": (
-            f"C_M(E1,D_halfway)={cm_h:.4f} vs ref 1.00 (rel_err {100*rel_err:.1f}%); "
+            f"C_M(E1,D_halfway)={cm_h:.4f} vs ref 1.00 (rel_err {100 * rel_err:.1f}%); "
             f"cross-refs: same-mask potential {ref_same_mask:.4f}, exact Stokes(beta=100) "
             f"{ref_stokes:.4f}. E2 traction cross-check {cm_e2_h:.4f}. "
             f"Quadrature (damping) C_Q={cq_h:.4f}."

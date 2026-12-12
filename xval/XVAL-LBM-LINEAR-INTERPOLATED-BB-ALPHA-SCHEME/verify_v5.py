@@ -32,7 +32,7 @@ Parts
 ``--part wall``    Dirichlet-value ablation (zero / F/2 / Lambda- F) x closure x correction
 ``--part family``  full closure x correction x delta x nu grid at the pylbm wall value
 ``--part carrier`` BGK control at the pylbm wall value (expect parametrization to break)
-``--merge``        tables -> ``artifacts_v5/``
+``--merge``        tables -> ``runs/linear-interpolated-bounce-back-v5/``
 
 Usage
 -----
@@ -79,7 +79,8 @@ from verify_v4 import (  # noqa: E402
     stream,
 )
 
-OUT = HERE / "artifacts_v5"
+ARCHIVE = HERE / "artifacts_v5"
+RUNS = HERE.parents[1] / "runs" / "linear-interpolated-bounce-back-v5"
 ALPHAS = {
     "halfway": lambda q: torch.full_like(q, 2.0),   # production half-way operator
     "bfl": alpha_bfl,
@@ -258,11 +259,15 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--part", choices=sorted(PARTS) + ["merge"], required=True)
     ap.add_argument("--key", default=None, help="only this case key (debug)")
+    ap.add_argument("--out", type=Path, default=RUNS, help="directory for fresh outputs")
     args = ap.parse_args()
-    OUT.mkdir(exist_ok=True)
+    out = args.out.resolve()
+    if out == ARCHIVE.resolve():
+        ap.error("use a separate directory for fresh runs; artifacts_v5 contains archived results")
+    out.mkdir(parents=True, exist_ok=True)
 
     if args.part == "merge":
-        merge()
+        merge(out)
         return
 
     cases = PARTS[args.part]()
@@ -274,13 +279,13 @@ def main() -> None:
         print(f"[{i + 1}/{len(cases)}] {c} -> l2={r['l2_rel']:.3e} "
               f"max={r['max_rel']:.3e} steps={r['steps']} "
               f"conv={r['converged']} ({time.time() - t0:.1f}s)", flush=True)
-    (OUT / f"results_{args.part}.json").write_text(json.dumps(res, indent=1))
+    (out / f"results_{args.part}.json").write_text(json.dumps(res, indent=1))
 
 
-def merge() -> None:
+def merge(out: Path) -> None:
     rows: list[dict] = []
     for p in PARTS:
-        fp = OUT / f"results_{p}.json"
+        fp = out / f"results_{p}.json"
         if fp.exists():
             rows += json.loads(fp.read_text())
     if not rows:
@@ -295,12 +300,12 @@ def merge() -> None:
             f"| {r['carrier']} | {r['delta']} | {r['nu']} | {r['l2_rel']:.3e} "
             f"| {r['max_rel']:.3e} | {'PASS' if r['passes_pylbm_atol'] else 'fail'} "
             f"| {'PASS' if r['passes_owner_15pct'] else 'FAIL'} | {r['steps']} |")
-    (OUT / "summary_v5.md").write_text(
+    (out / "summary_v5.md").write_text(
         f"# V5 summary ({len(rows)} arms)\n\nbest l2_rel = {best['l2_rel']:.3e} "
         f"({best['closure']}, corr={best['correction']}, wall={best['wall']}, "
         f"delta={best['delta']}, nu={best['nu']}, carrier={best['carrier']})\n\n"
         + "\n".join(lines) + "\n")
-    print(f"wrote {OUT / 'summary_v5.md'} ({len(rows)} arms, best {best['l2_rel']:.3e})")
+    print(f"wrote {out / 'summary_v5.md'} ({len(rows)} arms, best {best['l2_rel']:.3e})")
 
 
 if __name__ == "__main__":
