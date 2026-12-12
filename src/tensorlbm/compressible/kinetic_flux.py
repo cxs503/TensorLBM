@@ -456,13 +456,6 @@ def build_annulus_mesh(x_loop, y_loop, r_levels, centroid=(0.4, 0.0),
     sx, sy = fx1 - fx0, fy1 - fy0
     ilen = np.hypot(sx, sy)
     inx, iny = sy / ilen, -sx / ilen
-    fmx = 0.5 * (fx0 + fx1) - centroid[0]
-    fmy = 0.5 * (fy0 + fy1) - centroid[1]
-    # one *global* orientation (never per-face sign tests: they flip where the
-    # radius vector is parallel to the face and destroy the metric closure)
-    if float(np.sum(inx * fmx + iny * fmy)) < 0.0:
-        inx = -inx
-        iny = -iny
 
     # j-faces: nodes (i, j)-(i+1, j); normal -> +j
     jx0, jy0 = X, Y
@@ -472,9 +465,16 @@ def build_annulus_mesh(x_loop, y_loop, r_levels, centroid=(0.4, 0.0),
     jnx, jny = gy / jlen, -gx / jlen
     gmx = 0.5 * (jx0 + jx1) - centroid[0]
     gmy = 0.5 * (jy0 + jy1) - centroid[1]
+    # Orient radial faces outward. The two edge families have opposite
+    # boundary orientations around each cell, so their raw rotations need
+    # opposite global signs to close the face vectors. A radial projection
+    # of the circumferential normals can sum to zero on symmetric contours.
     if float(np.sum(jnx * gmx + jny * gmy)) < 0.0:
         jnx = -jnx
         jny = -jny
+    else:
+        inx = -inx
+        iny = -iny
 
     return AnnulusMesh(
         X=X, Y=Y, xc=xc, yc=yc, area=area,
