@@ -1718,8 +1718,20 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         self.assertNotIn('os.path.join(ROOT, "drop_entry"', m26894_generator)
         self.assertIn('os.path.join(ROOT, "docs", "drop_entry_bb"', m26894_generator)
         survey = json.loads(survey_ledger.read_text(encoding="utf-8"))["entries"][0]
+        tools_ledger = json.loads(
+            (LEDGER_PATH.parent / "m26963-survey-tools-2026-12-12.json").read_text()
+        )
+        self.assertEqual(tools_ledger["published_report"]["path"], survey["published_duplicate"])
+        for entry in tools_ledger["entries"].values():
+            archived = entry["archived"]
+            raw = (REPO / archived["path"]).read_bytes()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), archived["sha256"])
+        probe = tools_ledger["compatibility_probe"]
+        launcher = (REPO / probe["path"]).read_bytes()
+        self.assertEqual(hashlib.sha256(launcher).hexdigest(), probe["sha256"])
+        self.assertIn(tools_ledger["entries"]["probe"]["archived"]["path"].encode(), launcher)
         for stage in ("probe", "report"):
-            script = (REPO / f"scripts/de_x_surv1_mmreview_{stage}.py").read_text(
+            script = (REPO / tools_ledger["entries"][stage]["archived"]["path"]).read_text(
                 encoding="utf-8"
             )
             self.assertIn(survey["published_duplicate"], script)

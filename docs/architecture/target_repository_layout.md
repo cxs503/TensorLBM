@@ -789,3 +789,13 @@ preserved summaries. The raw cluster result and two plots remain unavailable.
 The [historical campaign publishers ledger](migrations/historical-platform-publication-2026-12-11.json)
 places four mission-specific publication helpers under development and keeps
 the four published report URLs. The ledger records the original runtime dependencies.
+
+The [P233W2-N06 curved-wall force ledger](migrations/p233w2-n06-curved-wall-force-tools-2026-12-12.json)
+archives the three historical campaign tools, keeps the published runner and
+report paths, and indexes the missing original run outputs and curved transient
+failure under the registered case.
+
+The [m26963 survey-tool ledger](migrations/m26963-survey-tools-2026-12-12.json)
+puts the multiphase survey toolchain beside its original work card. The public
+report and documented probe command retain their paths. The original run tables
+and figures remain absent from Git.

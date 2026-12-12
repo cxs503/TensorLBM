@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "base_main": "569d1e51128a87492fe936eb67b465f4d0e9bd26",
+  "base_tree": "8bc3620d63f09eda9357a6d04d8cf4a1fff34a2e",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 307,
+  "tracked_scripts_after": 305,
+  "case_id": "xval:p233w2_n06_curved_wall_force",
+  "entries": [
+    {
+      "original": {
+        "path": "scripts/make_spherical_force_report.py",
+        "git_blob": "acd243b4a8dfd91fc1f6ea7aab9d9c480599db26",
+        "sha256": "6aeed4fc58234540b4270e3df2c456462cebaa4c17070e958ceaccf442d3cc69",
+        "size_bytes": 17377
+      },
+      "new": {
+        "path": "development/verification/p233w2_n06_curved_wall_force/make_spherical_force_report.py",
+        "git_blob": "b7369c296e50f9b3163b6d3dbb6d10cef05ef4d4",
+        "sha256": "4f1b6f8add83a5b1630a787d011570df404616e77c6c7b1f4e514200195bf2c7",
+        "size_bytes": 17528
+      },
+      "immutable_original_url": "https://github.com/cxs503/TensorLBM/blob/569d1e51128a87492fe936eb67b465f4d0e9bd26/scripts/make_spherical_force_report.py"
+    },
+    {
+      "original": {
+        "path": "scripts/publish_spherical_force_report.py",
+        "git_blob": "fbfc82a0af1b3d79c76ef044242e9dab05dc8be3",
+        "sha256": "97e7284a33b8f1ba0a038481d6d64ca8fab1f838d7e2c6a652826a70f082b53d",
+        "size_bytes": 4147
+      },
+      "new": {
+        "path": "development/verification/p233w2_n06_curved_wall_force/publish_spherical_force_report.py",
+        "git_blob": "002de4c702b6ed665948fa195c4a34dca85961b4",
+        "sha256": "c09af7e8d4380ce17ce164625d3e1ae64f4cbad3ec6d8efe09e17e14035736cb",
+        "size_bytes": 4236
+      },
+      "immutable_original_url": "https://github.com/cxs503/TensorLBM/blob/569d1e51128a87492fe936eb67b465f4d0e9bd26/scripts/publish_spherical_force_report.py"
+    },
+    {
+      "original": {
+        "path": "scripts/run_spherical_force_campaign.py",
+        "git_blob": "f47c5cc6918726ae5e9df66fc9b6c63c65e70aab",
+        "sha256": "58e74b25cf202b74bd99dc373396d7c1251f94fa40e6d64f03be9855c896f662",
+        "size_bytes": 14448
+      },
+      "new": {
+        "path": "development/verification/p233w2_n06_curved_wall_force/run_spherical_force_campaign.py",
+        "git_blob": "8943a1ca3d3e298147d13003d17fa63e317ab0bb",
+        "sha256": "df91392c7c348bf0277af160c25717e557b8da6bae3111835ff2e7b9bde70ae8",
+        "size_bytes": 14700
+      },
+      "immutable_original_url": "https://github.com/cxs503/TensorLBM/blob/569d1e51128a87492fe936eb67b465f4d0e9bd26/scripts/run_spherical_force_campaign.py"
+    }
+  ],
+  "compatibility": {
+    "runner": {
+      "path": "scripts/run_spherical_force_campaign.py",
+      "git_blob": "cdd9f1c90519565db7939b00d145e7229f084317",
+      "sha256": "b380e6b7484e6c80967813df20539c632d1f9fca3f5f57ff4d67cf230bb0714b",
+      "size_bytes": 397
+    },
+    "published_report": {
+      "path": "docs/P233W2_N06_SPHERICAL_FORCE_METHOD.md",
+      "git_blob": "312a3c6fafec7af87cf72f8bf63f3f13d8adcfe4",
+      "sha256": "61d0d82cfb9eda1be2ce1c239955096bef211c27f279808ad9048f0e4487780b",
+      "size_bytes": 7242
+    },
+    "existing_outputs": "The campaign keeps artifacts/spherical_force_method/ and the old runner accepts its original options.",
+    "report_builder": "Writes the generated report under the ignored campaign artifacts directory. It does not rewrite the published report.",
+    "publisher": "Historical tool retains the original published report input and service contract. It was not invoked."
+  },
+  "runtime_dependencies": [
+    "Packaged tensorlbm.spherical_force_method, NumPy and PyTorch for the runner.",
+    "Matplotlib plus original campaign JSON and optional saved field data for report rendering.",
+    "The archived publisher depends on historical TensorPlatform credentials and service configuration."
+  ],
+  "missing_original_results": [
+    "artifacts/spherical_force_method/planar.json",
+    "artifacts/spherical_force_method/summary.json",
+    "artifacts/spherical_force_method/resweep.json",
+    "artifacts/spherical_force_method/grid.json",
+    "artifacts/spherical_force_method/ibm.json",
+    "artifacts/spherical_force_method/domain.json"
+  ],
+  "missing_report_asset": "artifacts/spherical_force_method/figures/planar_channel.png",
+  "static_verification": [
+    "All three tools compile.",
+    "Campaign runner and historical publisher top-level functions retain identical Python ASTs.",
+    "Both current runner paths return the same --help as the pre-migration runner.",
+    "The published report and src tree retain their original bytes."
+  ],
+  "scientific_acceptance": "not_evaluated"
+}

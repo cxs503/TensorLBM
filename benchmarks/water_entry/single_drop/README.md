@@ -78,3 +78,10 @@ cmp "$out/reference.csv" benchmarks/water_entry/single_drop/fig5_experiment.csv
 [m27100 · RR 剂量稳定性](../../../development/audit/drop_entry/cmb5_hydrorr_stability/README.md) 归档了三条接触前触发健康限值的探索轨迹及一条短程对照。正式实验比较使用本页的筛查与验收条件。
 
 [m26991 · CMB2 组合稳定性探索](../../../development/audit/drop_entry/BB/m26991/DE-X-CMB2-COMBSTAB-R2.md) 保存了原始工作卡和计算记录。该记录按历史探索保留。
+
+### Historical multiphase survey
+
+The [m26963 survey](../../../docs/drop_entry_bb/X_DE-X-SURV1-MMREVIEW.md)
+records exploratory implementation and applicability findings. Its original
+output gaps and tool locations are recorded in the
+[migration ledger](../../../docs/architecture/migrations/m26963-survey-tools-2026-12-12.json).

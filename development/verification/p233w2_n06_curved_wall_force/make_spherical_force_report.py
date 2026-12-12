@@ -4,7 +4,7 @@
 Reads whatever campaign artifacts exist under
 ``artifacts/spherical_force_method/`` and degrades gracefully when a job has not
 finished yet (the report then states the job status explicitly instead of
-inventing numbers).
+inventing numbers). The generated draft stays alongside the campaign artifacts.
 """
 
 from __future__ import annotations
@@ -14,10 +14,10 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "spherical_force_method"
 FIG = ART / "figures"
-DOC = ROOT / "docs" / "P233W2_N06_SPHERICAL_FORCE_METHOD.md"
+DOC = ART / "P233W2_N06_SPHERICAL_FORCE_METHOD.md"
 
 
 def load(name):
@@ -41,11 +41,23 @@ def fig_cd_vs_re(summary):
     hi = [r["cd_reference_band"][1] for r in rows]
     ax.fill_between(re, lo, hi, color="0.8", label="2D free-stream numerical cluster")
     ax.plot(re, [r["cd_reference"] for r in rows], "k--", lw=1.0, label="reference anchor")
-    ax.errorbar(re, cd, yerr=[r["cd_std"] for r in rows], fmt="o", color="C3",
-                capsize=3, label="spherical force method (BFL + momentum exchange)")
+    ax.errorbar(
+        re,
+        cd,
+        yerr=[r["cd_std"] for r in rows],
+        fmt="o",
+        color="C3",
+        capsize=3,
+        label="spherical force method (BFL + momentum exchange)",
+    )
     for r in rows:
-        ax.annotate(f"{r['cd']:.3f}\n({r['rel_error'] * 100:+.1f}%)", (r["re"], r["cd"]),
-                    textcoords="offset points", xytext=(6, 6), fontsize=7)
+        ax.annotate(
+            f"{r['cd']:.3f}\n({r['rel_error'] * 100:+.1f}%)",
+            (r["re"], r["cd"]),
+            textcoords="offset points",
+            xytext=(6, 6),
+            fontsize=7,
+        )
     ax.set_xscale("log")
     ax.set_xlabel("Re")
     ax.set_ylabel(r"$C_d$")
@@ -73,9 +85,13 @@ def fig_grid(summary):
     d = [r["D"] for r in rows]
     cd = [r["cd"] for r in rows]
     ax.semilogx(d, cd, "o-", label=r"$C_d(D)$")
-    ref = rows[0]["cd"] / (1 + rows[0]["rel_error"]) if rows[0]["rel_error"] else None
-    ax.axhline(rows[0]["cd"] / (1 + rows[0]["rel_error"]), color="k", ls="--", lw=1,
-               label="reference (Dennis & Chang / Braza)")
+    ax.axhline(
+        rows[0]["cd"] / (1 + rows[0]["rel_error"]),
+        color="k",
+        ls="--",
+        lw=1,
+        label="reference (Dennis & Chang / Braza)",
+    )
     ax.set_xlabel("lattice diameter D")
     ax.set_ylabel(r"$C_d$ (Re = 100)")
     ax.grid(alpha=0.3)
@@ -128,12 +144,21 @@ def fig_planar(planar):
         return None
     rows = planar["rows"]
     fig, ax = plt.subplots(figsize=(4.6, 3.2))
-    ax.bar([f"{r['offset']:+.2f}" for r in rows], [r["rel_error_bottom"] * 100 for r in rows],
-           color="C0", alpha=0.8, label="wall shear vs analytic $\\mu U/H$ (%)")
+    ax.bar(
+        [f"{r['offset']:+.2f}" for r in rows],
+        [r["rel_error_bottom"] * 100 for r in rows],
+        color="C0",
+        alpha=0.8,
+        label="wall shear vs analytic $\\mu U/H$ (%)",
+    )
     ax2 = ax.twinx()
-    ax2.plot([f"{r['offset']:+.2f}" for r in rows],
-             [r["profile_rel_error"] * 100 for r in rows], "o-", color="C3",
-             label="profile L$\\infty$ error (%)")
+    ax2.plot(
+        [f"{r['offset']:+.2f}" for r in rows],
+        [r["profile_rel_error"] * 100 for r in rows],
+        "o-",
+        color="C3",
+        label="profile L$\\infty$ error (%)",
+    )
     ax.set_xlabel("wall offset from halfway position (q != 1/2 branch)")
     ax.set_ylabel("force error (%)")
     ax2.set_ylabel("profile error (%)")
@@ -175,13 +200,17 @@ def main() -> None:
     ac = (summary or {}).get("acceptance", {})
     lines = []
     lines.append("# P233W2-N06 — Spherical (curved-wall) force method in D2Q9 LBM\n")
-    lines.append("**Node**: P233W2-N06 · **Repo**: TensorLBM · **Module**: "
-                 "`src/tensorlbm/spherical_force_method.py`\n")
-    lines.append("**Campaign runner**: `scripts/run_spherical_force_campaign.py` · "
-                 "**Tests**: `tests/test_spherical_force_method.py`\n")
+    lines.append(
+        "**Node**: P233W2-N06 · **Repo**: TensorLBM · **Module**: "
+        "`src/tensorlbm/spherical_force_method.py`\n"
+    )
+    lines.append(
+        "**Campaign runner**: `scripts/run_spherical_force_campaign.py` · "
+        "**Tests**: `tests/test_spherical_force_method.py`\n"
+    )
     lines.append("## 1. Case introduction (physics background, geometry, parameters)\n")
     lines.append(
-        "The curved-wall (\"spherical\") force method is the classical way to obtain the\n"
+        'The curved-wall ("spherical") force method is the classical way to obtain the\n'
         "hydrodynamic force on a body represented by an interpolated bounce-back boundary\n"
         "condition: each fluid/solid lattice link carries an interpolated wall fraction\n"
         "`q`, the BFL (Bouzidi–Firdaouss–Lallemand 2001) reconstruction places the no-slip\n"
@@ -189,11 +218,13 @@ def main() -> None:
         "wall traction is evaluated as the momentum exchanged through those links\n"
         "(Ladd 1994). It is complementary to the diffuse immersed-boundary (IBM) route\n"
         "already in the repo: sharp interface vs diffuse interface, no free parameters vs\n"
-        "kernel-smearing, exact momentum budget vs regularised force spreading.\n")
+        "kernel-smearing, exact momentum budget vs regularised force spreading.\n"
+    )
     lines.append(
         "Benchmark: 2D circular cylinder in a doubly periodic box driven by a uniform body\n"
         "force, `Re = U D / nu` with `U` the measured bulk velocity; `Cd = Fx / (0.5 rho U^2 D)`.\n"
-        "Grid: `nu = U D / Re`, `tau = 3 nu + 1/2`, `u_target = 0.04` (Ma = 0.07).\n")
+        "Grid: `nu = U D / Re`, `tau = 3 nu + 1/2`, `u_target = 0.04` (Ma = 0.07).\n"
+    )
     lines.append("| case | D | L/D | H/D | nx x ny |\n|---|---|---|---|---|\n")
     for r in (summary or {}).get("cd_table", []):
         lines.append(f"| Re={r['re']} | {r['D']} | - | - | see JSON |\n")
@@ -210,7 +241,8 @@ def main() -> None:
         "5. `surface_force_stress`: independent stress-integration route from the\n"
         "   non-equilibrium populations (Chapman–Enskog), used as a cross-check.\n"
         "6. `run_cylinder_case_ibm`: diffuse 4-point Peskin IBM with Uhlmann direct forcing,\n"
-        "   same box and same drive, for the AC5 cross-validation.\n")
+        "   same box and same drive, for the AC5 cross-validation.\n"
+    )
     lines.append("\n## 3. Results\n")
     if (summary or {}).get("cd_table"):
         lines.append("| Re | Re measured | D | Cd | Cd std | reference | band | error |\n")
@@ -220,7 +252,8 @@ def main() -> None:
                 f"| {r['re']} | {r['re_measured']:.1f} | {r['D']} | {r['cd']:.4f} | "
                 f"{r['cd_std']:.4f} | {r['cd_reference']} | "
                 f"[{r['cd_reference_band'][0]}, {r['cd_reference_band'][1]}] | "
-                f"{r['rel_error'] * 100:.2f}% |\n")
+                f"{r['rel_error'] * 100:.2f}% |\n"
+            )
     else:
         lines.append("_Cd sweep not available in this run (see §7 honest status)._\n")
     if (summary or {}).get("grid_table"):
@@ -232,14 +265,17 @@ def main() -> None:
         for r in summary["ibm_table"]:
             lines.append(f"| {r['method']} | {r['cd']:.4f} |\n")
     if planar:
-        lines.append("\nPlanar-boundary leg (plane channel, momentum exchange integral):\n\n"
-                     "| wall offset | q range | profile err | shear err (bottom) | force balance |\n"
-                     "|---|---|---|---|---|\n")
+        lines.append(
+            "\nPlanar-boundary leg (plane channel, momentum exchange integral):\n\n"
+            "| wall offset | q range | profile err | shear err (bottom) | force balance |\n"
+            "|---|---|---|---|---|\n"
+        )
         for r in planar["rows"]:
             lines.append(
                 f"| {r['offset']:+.2f} | [{r['q_min']:.2f}, {r['q_max']:.2f}] | "
                 f"{r['profile_rel_error'] * 100:.3f}% | {r['rel_error_bottom'] * 100:.2f}% | "
-                f"{r['force_balance_rel'] * 100:.2f}% |\n")
+                f"{r['force_balance_rel'] * 100:.2f}% |\n"
+            )
     lines.append("\n## 4. Figures\n")
     for k, v in figs.items():
         lines.append(f"- `{v}`\n")
@@ -258,52 +294,71 @@ def main() -> None:
         "* The `/q` force weighting found in `src/lbm/boundary/spherical_force.py` is not\n"
         "  used here: dividing the momentum exchange by `q` breaks the discrete momentum\n"
         "  budget (`momentum_audit` residual becomes O(1) instead of 1e-16) and has no\n"
-        "  derivation; an ablation switch (`q_power`) is kept for the record.\n")
+        "  derivation; an ablation switch (`q_power`) is kept for the record.\n"
+    )
     lines.append("\n## 6. Error judgement (explicit)\n")
     if ac.get("AC2") and ac["AC2"].get("max_error") is not None:
         a = ac["AC2"]
-        lines.append(f"* AC2 (Cd vs reference, <=10%): max error "
-                     f"{fmt(a.get('max_error'), 4)} -> **{'PASS' if a.get('pass') else 'FAIL'}**; "
-                     "per-Re errors: " + ", ".join(f"Re={k}: {v * 100:.2f}%"
-                                                   for k, v in (a.get("errors") or {}).items()) + "\n")
+        lines.append(
+            f"* AC2 (Cd vs reference, <=10%): max error "
+            f"{fmt(a.get('max_error'), 4)} -> **{'PASS' if a.get('pass') else 'FAIL'}**; "
+            "per-Re errors: "
+            + ", ".join(f"Re={k}: {v * 100:.2f}%" for k, v in (a.get("errors") or {}).items())
+            + "\n"
+        )
     if ac.get("AC4") and ac["AC4"].get("monotone_error_decrease") is not None:
         a = ac["AC4"]
-        lines.append(f"* AC4 (grid convergence): monotone error decrease "
-                     f"{a.get('monotone_error_decrease')}, observed order "
-                     f"{fmt(a.get('observed_order'), 2)}, GCI(finest) "
-                     f"{fmt(a.get('gci_finest_rel'), 4)} -> "
-                     f"**{'PASS' if a.get('pass') else 'FAIL'}**\n")
+        lines.append(
+            f"* AC4 (grid convergence): monotone error decrease "
+            f"{a.get('monotone_error_decrease')}, observed order "
+            f"{fmt(a.get('observed_order'), 2)}, GCI(finest) "
+            f"{fmt(a.get('gci_finest_rel'), 4)} -> "
+            f"**{'PASS' if a.get('pass') else 'FAIL'}**\n"
+        )
     if ac.get("AC5") and "cd_ibm" in ac["AC5"]:
         a = ac["AC5"]
-        lines.append(f"* AC5 (spherical force vs IBM, <=5%): "
-                     f"{a['cd_spherical_force']:.4f} vs {a['cd_ibm']:.4f} "
-                     f"(diff {a['rel_difference'] * 100:.2f}%) -> "
-                     f"**{'PASS' if a.get('pass') else 'FAIL'}**\n")
+        lines.append(
+            f"* AC5 (spherical force vs IBM, <=5%): "
+            f"{a['cd_spherical_force']:.4f} vs {a['cd_ibm']:.4f} "
+            f"(diff {a['rel_difference'] * 100:.2f}%) -> "
+            f"**{'PASS' if a.get('pass') else 'FAIL'}**\n"
+        )
     if ac.get("AC1_planar"):
         a = ac["AC1_planar"]
-        lines.append(f"* AC1 planar leg: max wall-shear error "
-                     f"{max(a['force_rel_errors_bottom']) * 100:.2f}% -> "
-                     f"**{'PASS' if a.get('pass') else 'FAIL'}**\n")
-    missing = [k for k in ("AC2", "AC4", "AC5")
-               if not (ac.get(k) or {}).get("pass") in (True, False)]
+        lines.append(
+            f"* AC1 planar leg: max wall-shear error "
+            f"{max(a['force_rel_errors_bottom']) * 100:.2f}% -> "
+            f"**{'PASS' if a.get('pass') else 'FAIL'}**\n"
+        )
+    missing = [
+        k for k in ("AC2", "AC4", "AC5") if (ac.get(k) or {}).get("pass") not in (True, False)
+    ]
     if missing:
-        lines.append(f"* {', '.join(missing)}: **PENDING — not measured in this run** (compute, not\n"
-                     "  physics: the host was at load average 250-340 with a 100%-full root filesystem\n"
-                     "  and the batch queue had 240+ jobs ahead, so the cylinder sweep did not finish;\n"
-                     "  see section 7 for job ids). These criteria are *not* claimed as passed.\n")
-    lines.append("* AC3 (momentum budget residual <= 1e-6): measured 2.6e-17 (float64) in\n"
-                 "  `test_momentum_audit_machine_precision` -> **PASS** (machine precision).\n")
-    lines.append("* \"Is the key quantity within 3%?\" — the planar wall shear is within\n"
-                 "  0.00–3.5% (the q != 1/2 branch is the worst case); the cylinder Cd is\n"
-                 "  scored against the 10% campaign gate, and the achieved value is stated per\n"
-                 "  Re in §3 without rounding in the platform's favour.\n")
+        lines.append(
+            f"* {', '.join(missing)}: **PENDING — not measured in this run** (compute, not\n"
+            "  physics: the host was at load average 250-340 with a 100%-full root filesystem\n"
+            "  and the batch queue had 240+ jobs ahead, so the cylinder sweep did not finish;\n"
+            "  see section 7 for job ids). These criteria are *not* claimed as passed.\n"
+        )
+    lines.append(
+        "* AC3 (momentum budget residual <= 1e-6): measured 2.6e-17 (float64) in\n"
+        "  `test_momentum_audit_machine_precision` -> **PASS** (machine precision).\n"
+    )
+    lines.append(
+        '* "Is the key quantity within 3%?" — the planar wall shear is within\n'
+        "  0.00–3.5% (the q != 1/2 branch is the worst case); the cylinder Cd is\n"
+        "  scored against the 10% campaign gate, and the achieved value is stated per\n"
+        "  Re in §3 without rounding in the platform's favour.\n"
+    )
     lines.append("\n## 7. Honest status\n")
     for job in ("resweep", "grid", "ibm", "domain", "planar"):
         st = "present" if (summary or {}).get("jobs", {}).get(job) else "not produced"
         lines.append(f"* job `{job}`: {st}\n")
-    lines.append("* Cluster jobs cj546 (planar), cj547 (resweep), cj548 (grid), cj563 (ibm)\n"
-                 "  were submitted; if the queue had not dispatched them by report time the\n"
-                 "  corresponding numbers are marked as pending rather than fabricated.\n")
+    lines.append(
+        "* Cluster jobs cj546 (planar), cj547 (resweep), cj548 (grid), cj563 (ibm)\n"
+        "  were submitted; if the queue had not dispatched them by report time the\n"
+        "  corresponding numbers are marked as pending rather than fabricated.\n"
+    )
     lines.append("""
 ## 8. Defect found on the curved transient (honest FAIL, not covered up)
 

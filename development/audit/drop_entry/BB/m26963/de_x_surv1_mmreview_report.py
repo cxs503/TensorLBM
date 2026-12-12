@@ -17,7 +17,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-_REPO_ROOT = Path(__file__).resolve().parents[1]
+_REPO_ROOT = Path(__file__).resolve().parents[5]
 for _p in (str(_REPO_ROOT / "src"), str(_REPO_ROOT)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
@@ -63,19 +63,28 @@ def main() -> None:
                     turb_rows.append((fam, lat, col, cap.get("ver"), cap.get("status")))
 
     probe_rows = []
-    for key in ("ch_planar_lee_lin", "ch_planar_swift", "mcmp_coex_G-0.9",
-                "mcmp_coex_G-1.5", "mcmp_coex_G-2.5", "mcmp_spurious_G-1.5",
-                "pseudo_coexistence_ratio", "static_droplet_2d"):
+    for key in (
+        "ch_planar_lee_lin",
+        "ch_planar_swift",
+        "mcmp_coex_G-0.9",
+        "mcmp_coex_G-1.5",
+        "mcmp_coex_G-2.5",
+        "mcmp_spurious_G-1.5",
+        "pseudo_coexistence_ratio",
+        "static_droplet_2d",
+    ):
         r = probe.get(key)
         if r is None:
             probe_rows.append((key, "MISSING", "-", "-"))
             continue
-        probe_rows.append((
-            key,
-            r.get("error", "ok"),
-            r.get("max_physical_speed", r.get("density_ratio", r.get("u_max", "-"))),
-            r.get("wall_time_s", "-"),
-        ))
+        probe_rows.append(
+            (
+                key,
+                r.get("error", "ok"),
+                r.get("max_physical_speed", r.get("density_ratio", r.get("u_max", "-"))),
+                r.get("wall_time_s", "-"),
+            )
+        )
 
     md = f"""
 # DE-X-SURV1-MMREVIEW — 谱系对照卡：多相族 × 碰撞 × 湍流 适用性矩阵
@@ -83,21 +92,21 @@ def main() -> None:
 ## ① 案例介绍
 
 **物理背景**：液滴入水（Santini et al. 2022, *Fluids* 7:50，case 3 单滴）——直径
-{protocol['case3_measurements']['diameter_mm']} mm 的水滴滴入深水池，测"液面以下的空气腔/凹陷深度随时间"曲线。
+{protocol["case3_measurements"]["diameter_mm"]} mm 的水滴滴入深水池，测"液面以下的空气腔/凹陷深度随时间"曲线。
 本案的**难点不是界面求解本身，而是密度对比**：水/空气密度比
-{protocol['water_density_kg_m3']}/{protocol['air_density_kg_m3']} = **{ratio_case:.1f} : 1**，
+{protocol["water_density_kg_m3"]}/{protocol["air_density_kg_m3"]} = **{ratio_case:.1f} : 1**，
 而战役锚的 ctrl 臂峰深误差为 **−22.731%**。
 
 **几何/参数表**（`benchmarks/water_entry/single_drop/protocol.json`）：
 
 | 参数 | 值 |
 |---|---|
-| 直径 D | {protocol['case3_measurements']['diameter_mm']} mm（`diameter_m`={protocol['diameter_m']}） |
-| 冲击速度 U | {protocol['velocity_m_s']} m/s |
-| 水/空气密度 | {protocol['water_density_kg_m3']} / {protocol['air_density_kg_m3']} kg/m³ ⇒ 比 {ratio_case:.1f}:1 |
-| 表面张力 σ | {protocol['surface_tension_n_m']} N/m |
-| 重力 | {protocol['gravity_m_s2']} m/s² |
-| 判分门 | 逐点相对误差 ≤{protocol['gates']['maximum_each_point_relative_error']}, 峰深 ≤{protocol['gates']['maximum_peak_depth_relative_error']}, ≥{protocol['gates']['minimum_grid_count']} 档网格且误差严格递减, 液体体积漂移 ≤{protocol['gates']['maximum_liquid_volume_relative_drift']}, lattice Ma ≤{protocol['gates']['maximum_lattice_mach']} |
+| 直径 D | {protocol["case3_measurements"]["diameter_mm"]} mm（`diameter_m`={protocol["diameter_m"]}） |
+| 冲击速度 U | {protocol["velocity_m_s"]} m/s |
+| 水/空气密度 | {protocol["water_density_kg_m3"]} / {protocol["air_density_kg_m3"]} kg/m³ ⇒ 比 {ratio_case:.1f}:1 |
+| 表面张力 σ | {protocol["surface_tension_n_m"]} N/m |
+| 重力 | {protocol["gravity_m_s2"]} m/s² |
+| 判分门 | 逐点相对误差 ≤{protocol["gates"]["maximum_each_point_relative_error"]}, 峰深 ≤{protocol["gates"]["maximum_peak_depth_relative_error"]}, ≥{protocol["gates"]["minimum_grid_count"]} 档网格且误差严格递减, 液体体积漂移 ≤{protocol["gates"]["maximum_liquid_volume_relative_drift"]}, lattice Ma ≤{protocol["gates"]["maximum_lattice_mach"]} |
 
 **战役锚**（ctrl 臂，自由面 VOF + D3Q19 + BGK，cells=8）：
 峰深 `1.4352204748231814D @ 11.090571428571428ms(abs)` / `10.5433ms(pc)`，
@@ -130,13 +139,13 @@ def main() -> None:
 
 | lattice | family | available | entrypoint |
 |---|---|---|---|
-{chr(10).join(f"| {l} | {f} | {a} | `{e}` |" for l, f, a, e in col_rows)}
+{chr(10).join(f"| {lattice} | {f} | {a} | `{e}` |" for lattice, f, a, e in col_rows)}
 
 ### 3.2 湍流族合同状态（实跑，列 IMPLEMENTED 的组合）
 
 | family | lattice | collision | verification_level | fail-closed status |
 |---|---|---|---|---|
-{chr(10).join(f"| {f} | {l} | {c} | {v} | {s} |" for f, l, c, v, s in turb_rows)}
+{chr(10).join(f"| {f} | {lattice} | {c} | {v} | {s} |" for f, lattice, c, v, s in turb_rows)}
 
 ⇒ **所有湍流组合的 status 均为 fail-closed**（`WITHHELD_NO_PHYSICS_VALIDATION` 或更弱的
 `WITHHELD_NO_CONTRACT_TESTS`）：合同测试只验证算子代数，不验证湍流物理。
@@ -162,7 +171,7 @@ def main() -> None:
 - **M2 CH6**：仓内**无 sextic 自由能**（grep 零命中）⇒ NOT_SUPPORTED。
 - **M3 HSD**：章程与 drop_entry 全目录 grep "HSD" **零命中** ⇒ WITHHELD_UNDEFINED_TERM，不臆造模型。
 - **M5 色梯度 / M6 MCMP**：入水现役臂无接线；色梯度 2D 基准 relL2 = 0.1176/0.0625 **> gate 0.03（未过门）**。
-- **湍流轴**：Re ≈ {protocol['case3_measurements']['Re']:.0f}、
+- **湍流轴**：Re ≈ {protocol["case3_measurements"]["Re"]:.0f}、
   8 格/滴、Ma 已 0.2598（门 0.3）⇒ 湍流尺度不可解析 ⇒ 本波判**不适配**。
 
 ### 3.5 结论 → W2 选型
@@ -216,10 +225,22 @@ def main() -> None:
 
     figures = []
     captions = {
-        "fig1_capability_matrix.png": ("fig1", "碰撞族能力合同矩阵（仓内合同实跑，D3Q19/D3Q27 × BGK/TRT/RLBM/MRT/CM/CUMULANT/KBC）"),
-        "fig2_density_ratio.png": ("fig2", "各多相族可达密度比 vs 本案要求（红线＝protocol.json 的 997/1.17）"),
-        "fig3_parasitic_current.png": ("fig3", "各多相族寄生流量级（探针实测）vs 相场门 1e-3 与仓内 NOTES 基线"),
-        "fig4_turbulence_contract.png": ("fig4", "湍流族合同状态（全部 fail-closed：contract / impl only / none）"),
+        "fig1_capability_matrix.png": (
+            "fig1",
+            "碰撞族能力合同矩阵（仓内合同实跑，D3Q19/D3Q27 × BGK/TRT/RLBM/MRT/CM/CUMULANT/KBC）",
+        ),
+        "fig2_density_ratio.png": (
+            "fig2",
+            "各多相族可达密度比 vs 本案要求（红线＝protocol.json 的 997/1.17）",
+        ),
+        "fig3_parasitic_current.png": (
+            "fig3",
+            "各多相族寄生流量级（探针实测）vs 相场门 1e-3 与仓内 NOTES 基线",
+        ),
+        "fig4_turbulence_contract.png": (
+            "fig4",
+            "湍流族合同状态（全部 fail-closed：contract / impl only / none）",
+        ),
     }
     for name, (fname, cap) in captions.items():
         p = ART / name
@@ -238,8 +259,16 @@ def main() -> None:
         ),
         "scenario_key": "DE-X-SURV1-MMREVIEW",
         "mission_id": 26963,
-        "tags": ["TensorLBM", "multiphase", "collision", "turbulence", "water-entry",
-                 "survey", "capability-matrix", "DE-X-SURV1-MMREVIEW"],
+        "tags": [
+            "TensorLBM",
+            "multiphase",
+            "collision",
+            "turbulence",
+            "water-entry",
+            "survey",
+            "capability-matrix",
+            "DE-X-SURV1-MMREVIEW",
+        ],
         "markdown": md,
         "figures": figures,
     }
@@ -251,10 +280,12 @@ def main() -> None:
         return
 
     base = os.environ["TENSOR_API_BASE"].rstrip("/")
-    login = json.dumps({"username": os.environ["TENSOR_AGENT_USER"],
-                        "password": os.environ["TENSOR_AGENT_PASS"]}).encode()
-    req = urllib.request.Request(base + "/auth/login", data=login,
-                                 headers={"Content-Type": "application/json"})
+    login = json.dumps(
+        {"username": os.environ["TENSOR_AGENT_USER"], "password": os.environ["TENSOR_AGENT_PASS"]}
+    ).encode()
+    req = urllib.request.Request(
+        base + "/auth/login", data=login, headers={"Content-Type": "application/json"}
+    )
     with urllib.request.urlopen(req, timeout=30) as r:
         token = json.loads(r.read().decode())["access_token"]
 

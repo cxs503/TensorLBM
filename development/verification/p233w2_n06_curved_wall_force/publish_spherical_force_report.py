@@ -14,7 +14,7 @@ import os
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 DOC = ROOT / "docs" / "P233W2_N06_SPHERICAL_FORCE_METHOD.md"
 FIGS = ROOT / "artifacts" / "spherical_force_method" / "figures"
 
@@ -24,39 +24,47 @@ def post(path: str, payload: dict, token: str | None = None) -> dict:
     headers = {"Content-Type": "application/json"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
-    req = urllib.request.Request(base + path, data=json.dumps(payload).encode(), headers=headers,
-                                method="POST")
+    req = urllib.request.Request(
+        base + path, data=json.dumps(payload).encode(), headers=headers, method="POST"
+    )
     with urllib.request.urlopen(req, timeout=120) as resp:
         return json.loads(resp.read().decode())
 
 
 def main() -> None:
-    tok = post("/auth/login", {
-        "username": os.environ["TENSOR_AGENT_USER"],
-        "password": os.environ["TENSOR_AGENT_PASS"],
-    })["access_token"]
+    tok = post(
+        "/auth/login",
+        {
+            "username": os.environ["TENSOR_AGENT_USER"],
+            "password": os.environ["TENSOR_AGENT_PASS"],
+        },
+    )["access_token"]
 
     figures = []
     captions = {
         "planar_channel.png": "Plane-channel (planar leg) validation: wall-shear force error vs "
-                              "the analytic mu*U/H and velocity-profile error for three wall offsets "
-                              "(q = 1/2 and interpolated branches).",
+        "the analytic mu*U/H and velocity-profile error for three wall offsets "
+        "(q = 1/2 and interpolated branches).",
         "cd_vs_re.png": "Cylinder drag coefficient vs Re: spherical force method compared with the "
-                        "2D free-stream numerical cluster (Dennis & Chang 1970; Braza et al. 1986).",
+        "2D free-stream numerical cluster (Dennis & Chang 1970; Braza et al. 1986).",
         "grid_convergence.png": "Grid convergence of Cd at Re = 100 (three lattice diameters).",
         "field_re100.png": "Velocity magnitude and vorticity field around the cylinder "
-                           "(spherical force method, BFL boundary).",
+        "(spherical force method, BFL boundary).",
     }
     for name, cap in captions.items():
         p = FIGS / name
         if p.exists():
-            figures.append({
-                "name": name,
-                "caption": cap,
-                "png_base64": base64.b64encode(p.read_bytes()).decode(),
-            })
+            figures.append(
+                {
+                    "name": name,
+                    "caption": cap,
+                    "png_base64": base64.b64encode(p.read_bytes()).decode(),
+                }
+            )
 
-    summary = json.loads((ROOT / "artifacts" / "spherical_force_method" / "summary.json").read_text())
+    summary = json.loads(
+        (ROOT / "artifacts" / "spherical_force_method" / "summary.json").read_text()
+    )
     ac = summary.get("acceptance", {})
     headline = {
         "AC1_planar_pass": ac.get("AC1_planar", {}).get("pass"),
@@ -77,8 +85,16 @@ def main() -> None:
         ),
         "scenario_key": "ice/cfd/platform",
         "mission_id": 10684,
-        "tags": ["TensorLBM", "LBM", "spherical-force-method", "BFL", "curved-boundary",
-                 "cylinder-drag", "P233W2-N06", "honest-pending"],
+        "tags": [
+            "TensorLBM",
+            "LBM",
+            "spherical-force-method",
+            "BFL",
+            "curved-boundary",
+            "cylinder-drag",
+            "P233W2-N06",
+            "honest-pending",
+        ],
         "markdown": DOC.read_text(),
         "figures": figures,
         "metadata": {"acceptance": headline, "node": "P233W2-N06", "repo": "TensorLBM"},
