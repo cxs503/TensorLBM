@@ -1,0 +1,11 @@
+{
+  "primary_metric": "cd",
+  "finest_D": 40,
+  "finest_cd": 3.261026814772357,
+  "finest_err_pct": 0.9605825006921507,
+  "tolerance_pct": 5.0,
+  "preferred_pct": 3.0,
+  "pass": true,
+  "preferred_grade": true,
+  "verdict": "PASS"
+}

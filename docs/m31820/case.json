@@ -1,0 +1,81 @@
+{
+  "code": "LBM-DRIVER-CYLINDER-RESIST",
+  "anchor": "BENCH-LBM-DRIVER-CYLINDER-RESIST",
+  "title": "DFG (Schäfer-Turek 1996) 2D-2 driver cylinder in a channel, Re=100: drag coefficient C_D vs literature band 3.22-3.24",
+  "mission_id": 31820,
+  "round": 1,
+  "physics": "Two-dimensional laminar flow past a circular cylinder confined in a finite-height channel (blockage D/H = 0.2439). At Re = U_mean*D/nu = 100 the flow enters unsteady Kármán vortex shedding; the channel confinement roughly doubles the drag relative to the free-stream cylinder (Braza 1986, C_D ~ 1.35), so the reference family is the DFG 2D-2 in-channel band (C_D = 3.22-3.24), NOT the free-stream one. D2Q9 lattice, MRT collision (tensorlbm.solver.collide_mrt), pull streaming, Zou/He parabolic inlet + pressure outlet, half-way bounce-back on channel walls and cylinder, Ladd (1994) momentum-exchange force (post-stream, pre-bounce-back).",
+  "params": {
+    "channel": "x in [0, 2.2], y in [0, 0.41] (m)",
+    "cylinder_centre": "(0.2, 0.2), diameter D = 0.1 (m)",
+    "blockage_D_over_H": 0.2439,
+    "inlet": "parabolic u(0,y) = 4*U_max*y*(H-y)/H^2, U_max = 1.5 -> U_mean = 1.0",
+    "outlet": "p = 0 (Zou/He pressure outlet, rho = 1)",
+    "walls_cylinder": "no-slip, half-way bounce-back",
+    "Re": 100.0,
+    "nu_physical": 0.001,
+    "lattice": "D2Q9",
+    "collision": "MRT (tensorlbm.solver.collide_mrt)",
+    "force": "Ladd (1994) momentum exchange, post-stream pre-bounce-back",
+    "grid_ladder": "D = 20 / 28 / 40 lattice cells across the cylinder diameter",
+    "u_mean_lb": 0.0833,
+    "tau": "0.550 (D=20) / 0.570 (D=28) / 0.600 (D=40)",
+    "steps": "14000 (D=20) / 20000 (D=28) / 27200 (D=40)",
+    "protocol": "transient = 5 shedding periods dropped, averaging window = 12 tail periods (transient/avg split kept separate; mission m16827 defect D3)",
+    "primary_metric": "C_D (tail-window mean on the finest grid D=40)",
+    "secondary_metrics": "C_L amplitude, St, Delta_p/(0.5*rho*U_mean^2)"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 3.23,
+      "band": [3.22, 3.24],
+      "source": "Schäfer, M. & Turek, S. (1996) 'Benchmark computations of laminar flow around a cylinder', in Flow Simulation with High-Performance Computers II, NNFM vol. 48, Vieweg, pp. 547-566, Table 3 (case 2D-2, Re=100).",
+      "locator": "Frozen register: benchmarks/verified/cylinder/re100_dfg/REFERENCE.md; module register: src/tensorlbm/validation/cylinder_dfg.py REFERENCE_BANDS['2D-2']",
+      "quantity": "C_D (drag coefficient, DFG 2D-2 in-channel cylinder, Re=100)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.0,
+      "band": [0.99, 1.01],
+      "source": "Schäfer & Turek 1996, Table 3 (2D-2)",
+      "locator": "Same frozen register",
+      "quantity": "C_L amplitude (secondary, not the scored quantity)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.3,
+      "band": [0.295, 0.305],
+      "source": "Schäfer & Turek 1996, Table 3 (2D-2)",
+      "locator": "Same frozen register",
+      "quantity": "Strouhal number St (secondary)"
+    },
+    {
+      "unit": "dimensionless (Delta_p/(0.5*rho*U_mean^2))",
+      "value": 4.96,
+      "band": [4.92, 5.0],
+      "source": "Schäfer & Turek 1996, Table 3 (2D-2); paper prints Delta_p/rho*U^2 = 2.46-2.50, the 0.5*rho*U^2 normalisation doubles it (mission m15918 unit fix)",
+      "locator": "Same frozen register",
+      "quantity": "Delta_p between probes (0.15,0.2) and (0.25,0.2) (secondary)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "C_D (primary, tail-window mean on finest grid D=40)",
+    "preferred_rel_tol": 0.03
+  },
+  "pass_rule": "|C_D(D=40 tail-window) - 3.23| / 3.23 <= 5% (PASS); <= 3% is the preferred grade. Error convention: value vs band midpoint (cdfg.band_error).",
+  "stability_rule": "a run that produces a non-finite force/momentum or |C_D| > 10 is declared failed and excluded, not tuned",
+  "no_post_hoc_tuning": "geometry convention (D_cells), transient/avg split (5/12 periods), band-midpoint error convention and tolerance are fixed before any run",
+  "suggested_command": "PYTHONPATH=src python docs/m31820/run.py --out runs/LBM-DRIVER-CYLINDER-RESIST",
+  "repro_cmd": "cd <worktree> && PYTHONPATH=src python docs/m31820/run.py --out runs/LBM-DRIVER-CYLINDER-RESIST",
+  "compute_estimate": "default (recompute from committed series): < 1 min CPU; --run-solver full ladder D=20/28/40: ~1 h per level on 4 threads (D=40, 27200 steps, 880x164 grid)",
+  "reuse": "src/tensorlbm/validation/cylinder_dfg.py (CaseConfig, run_case, band_error, shedding_period_steps); committed solver-run series benchmarks/verified/cylinder/re100_dfg/artifacts/level_D*_u0833.series.npz",
+  "evidence": {
+    "source_mission": 31630,
+    "source_verdict": "docs/m31630/verdict.json",
+    "source_report": "docs/m31630/report.md",
+    "committed_series": "benchmarks/verified/cylinder/re100_dfg/artifacts/level_D20_u0833.series.npz, level_D28_u0833.series.npz, level_D40_u0833.series.npz",
+    "infra_note": "loong64 scheduler nodes (n315/n330) crash the LBM solver (glibc 'free(): corrupted unsorted chunks'); the m31630 verdict was recomputed from the committed solver-run series with the proper transient+avg protocol. This benchmark's default mode reproduces that verdict from the same committed series (zero-hand-copy); --run-solver provides the fresh full-series path."
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "case": "DFG 2D-2 (Sch\u00e4fer & Turek 1996), Re=100, in-channel cylinder",
+  "anchor": "BENCH-LBM-DRIVER-CYLINDER-RESIST",
+  "code": "LBM-DRIVER-CYLINDER-RESIST",
+  "mission_id": 31820,
+  "reference": {
+    "cd_band": [
+      3.22,
+      3.24
+    ],
+    "cd_mid": 3.2300000000000004,
+    "source": "Sch\u00e4fer & Turek 1996, NNFM 48, pp. 547-566, Table 3 (2D-2)"
+  },
+  "tolerance_pct": 5.0,
+  "preferred_pct": 3.0,
+  "protocol": {
+    "transient_periods": 5.0,
+    "avg_periods": 12.0,
+    "u_mean_lb": 0.0833,
+    "error_convention": "value vs band midpoint (cdfg.band_error)"
+  },
+  "mode": "committed-series-recompute",
+  "rows": [
+    {
+      "D": 20,
+      "n": 14000,
+      "period": 800.3201280512205,
+      "avg": 9604,
+      "transient_steps_dropped": 4002,
+      "cd": 3.4579915413256734,
+      "cd_std": 0.21947657337910362,
+      "cl_amp": 1.2450824975967407,
+      "st": null,
+      "dp": 5.348277169284796,
+      "cd_err_pct": 7.0585616509496285,
+      "cd_inside": false
+    },
+    {
+      "D": 28,
+      "n": 20000,
+      "period": 1120.4481792717088,
+      "avg": 13445,
+      "transient_steps_dropped": 5602,
+      "cd": 3.387435685856806,
+      "cd_std": 0.19112600148988268,
+      "cl_amp": 1.2540231943130493,
+      "st": null,
+      "dp": 5.368577117607823,
+      "cd_err_pct": 4.874169840767974,
+      "cd_inside": false
+    },
+    {
+      "D": 40,
+      "n": 27200,
+      "period": 1600.640256102441,
+      "avg": 19208,
+      "transient_steps_dropped": 8003,
+      "cd": 3.261026814772357,
+      "cd_std": 0.2511297291366833,
+      "cl_amp": 1.10171639919281,
+      "st": null,
+      "dp": 5.165626851718459,
+      "cd_err_pct": 0.9605825006921507,
+      "cd_inside": false
+    }
+  ],
+  "verdict": {
+    "primary_metric": "cd",
+    "finest_D": 40,
+    "finest_cd": 3.261026814772357,
+    "finest_err_pct": 0.9605825006921507,
+    "tolerance_pct": 5.0,
+    "preferred_pct": 3.0,
+    "pass": true,
+    "preferred_grade": true,
+    "verdict": "PASS"
+  },
+  "environment": {
+    "python": "3.11.6",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+    "machine": "loongarch64",
+    "cpu_count": 128,
+    "git_rev": "ab37d04b2092e98c3e20115e286daec096a1c5e3",
+    "device": "cpu"
+  },
+  "wall_s": 0.0,
+  "repro_cmd": "cd <worktree> && PYTHONPATH=src python docs/m31820/run.py --out runs/LBM-DRIVER-CYLINDER-RESIST",
+  "artifacts": [
+    "docs/m31820/case.json",
+    "docs/m31820/run.py",
+    "docs/m31820/verdict.json",
+    "docs/m31820/results.json"
+  ],
+  "note": "Numbers in the default mode are recomputed from the committed solver-run series (benchmarks/verified/cylinder/re100_dfg/artifacts/level_D*_u0833.series.npz) with the proper transient+avg protocol \u2014 zero hand-copy. The loong64 scheduler nodes crash the LBM solver (glibc 'free(): corrupted unsorted chunks'), so --run-solver is the fresh-run path for a healthy host."
+}
