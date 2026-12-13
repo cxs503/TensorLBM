@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "main_revision": "c1223c602145aa7f1e5cfe852ed95af731928ee2",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 287,
+  "tracked_scripts_after": 284,
+  "canonical_source_tree": "743ed722150a09c7af82264ac925d3fa5d29bc3a",
+  "registered_case_id": "xval:opt_loop_tau_recovery",
+  "entries": [
+    {
+      "old_path": "scripts/gen_opt_loop_figures.py",
+      "new_path": "development/verification/opt_loop_tau_recovery/gen_opt_loop_figures.py",
+      "original_git_blob": "365a3761582fad709016339fbb232d03bbccf307",
+      "original_git_mode": "100644",
+      "original_sha256": "6c9335802a468ef57592a1e971fb1b535a85433787d00607f0f38dadde4f966a",
+      "original_size_bytes": 7472,
+      "byte_identical": true,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/c1223c602145aa7f1e5cfe852ed95af731928ee2/scripts/gen_opt_loop_figures.py"
+    },
+    {
+      "old_path": "scripts/make_opt_loop_figures.py",
+      "new_path": "development/verification/opt_loop_tau_recovery/make_opt_loop_figures.py",
+      "original_git_blob": "c881f289892c7af65527692135484b8fda87935b",
+      "original_git_mode": "100644",
+      "original_sha256": "869a7061e23ce820d34ce4bd82a5311fdf4846968ecb0eec3a3c811f77f5eab5",
+      "original_size_bytes": 4239,
+      "byte_identical": true,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/c1223c602145aa7f1e5cfe852ed95af731928ee2/scripts/make_opt_loop_figures.py"
+    },
+    {
+      "old_path": "scripts/produce_opt_loop_artifact.py",
+      "new_path": "development/verification/opt_loop_tau_recovery/produce_opt_loop_artifact.py",
+      "original_git_blob": "e7fc04838466bf57b584cc5eec43c640ddc8f747",
+      "original_git_mode": "100644",
+      "original_sha256": "3ee58e7c6ce088f7ce425b02e5da85a3284368d99c987a1f4ce1a4d2d90f7231",
+      "original_size_bytes": 4628,
+      "byte_identical": true,
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/c1223c602145aa7f1e5cfe852ed95af731928ee2/scripts/produce_opt_loop_artifact.py"
+    }
+  ],
+  "compatibility": {
+    "updated_references": [
+      "docs/OPT_LOOP_TAU_RECOVERY.md",
+      "docs/opt_loop_tau_recovery_report.md",
+      "docs/m30021/assemble_final.py"
+    ],
+    "canonical_case_runner": "python -m tensorlbm.opt_loop_tau_recovery",
+    "historical_references": [
+      "docs/board_audit/m15449/REPORT.md",
+      "docs/board_audit/m15449/audit_evidence.json",
+      "docs/board_audit/m15449/audit_m15399.py",
+      "docs/m30016/AUDIT.md",
+      "development/audit/m30016/verdict_upsert.sql"
+    ],
+    "historical_reference_scope": "Archived audit inputs and reported original checkout paths remain byte-identical. The old script URLs are pinned above."
+  },
+  "dependencies": {
+    "make_opt_loop_figures.py": "Matplotlib, CPU PyTorch, canonical tensorlbm, campaign-schema JSON. Existing artifact and figure defaults are relative to the invocation directory.",
+    "gen_opt_loop_figures.py": "Matplotlib, NumPy, and an original six-track payload including analytic32. The exact original input is missing.",
+    "produce_opt_loop_artifact.py": "CPU PyTorch and canonical tensorlbm. Writes a reduced n=8 payload and per-seed logs relative to invocation directory. Its output is not a campaign input."
+  },
+  "retained_roots": {
+    "scripts": "Active launchers, entry paths and other cohorts remain.",
+    "models": "Original SUBOFF input corpus and existing retrieval compatibility still require verification.",
+    "xval": "Published links and compatibility runners still require their legacy locations."
+  },
+  "scientific_acceptance": "not_evaluated",
+  "validation": {
+    "renderer_help": "Byte-identical help output before and after the move.",
+    "renderer_replay": {
+      "input": "docs/m30021/artifacts/opt_loop_tau_recovery.json",
+      "input_sha256": "1aece95ebfe3a75af6d8ec3289fecec02c8eba24261fb8efb5a113c0e5d27921",
+      "pre_and_post_output_sha256": "af99652942624392287249d0ef8f235d036bdee0f3c6a040234627f7fb6ad9a8",
+      "purpose": "Placement check in scratch. Panel A executes the renderer's short decay. Panels B and C use the stored payload. No full campaign or scientific acceptance."
+    },
+    "other_tools": "Imported from scratch using the canonical package. Their producers were not executed.",
+    "assembler": "Verified the only difference is the renderer path. Full assembly was not executed because it writes tracked campaign evidence."
+  }
+}

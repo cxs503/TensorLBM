@@ -54,7 +54,7 @@ def main() -> int:
         raise SystemExit("gate FAIL")
 
     # 3. figure
-    sh([sys.executable, "scripts/make_opt_loop_figures.py", "--json", CANON,
+    sh([sys.executable, "development/verification/opt_loop_tau_recovery/make_opt_loop_figures.py", "--json", CANON,
         "--out", REPO / "figures" / "opt_loop_tau_recovery.png"])
 
     # 4. zero-hand-copy probe

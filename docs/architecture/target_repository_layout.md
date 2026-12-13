@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [Taylor–Green tau/Re toolchain ledger](migrations/opt-loop-tau-recovery-toolchain-2026-12-13.json)
+relocates three historical tools, updates the m30021 assembler and preserves
+the published reports and evidence. The missing analytic32 arms stay explicit.
+
 The [P127W2-N04 compressible-flow ledger](migrations/p127w2-n04-compressible-boom-toolchain-2026-12-11.json)
 places the airfoil runner with its case and archives the historical payload builder.
 The published command, report and six figures remain accessible. The original
