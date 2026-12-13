@@ -608,6 +608,10 @@ The [m31820 DFG case ledger](migrations/m31820-dfg-evidence-intake-2026-12-13.js
 
 ## Root files and rollout
 
+The [mission 6558 D3Q27 report-tools ledger](migrations/m6558-d3q27-report-tools-2026-12-13.json)
+archives two report builders, preserves the published report URL and records a
+scratch rendering check and the absent original suite artifact.
+
 The [round-1 two-phase package authority ledger](migrations/round1-two-phase-package-authority-2026-11-28.json)
 records byte-identical relocation into the canonical verification package and
 a compatibility alias for the legacy study. The legacy xval directory remains
