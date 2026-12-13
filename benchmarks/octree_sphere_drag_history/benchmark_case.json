@@ -38,7 +38,9 @@
     "development/verification/octree-sphere-diagnostics/diag_r8_r6_deep.py",
     "development/verification/octree-sphere-diagnostics/diag_reflux_probe.py",
     "development/verification/octree-sphere-diagnostics/diag_shell_rings.py",
-    "development/verification/octree-sphere-diagnostics/diag_stale_tensor.py"
+    "development/verification/octree-sphere-diagnostics/diag_stale_tensor.py",
+    "development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu.py",
+    "development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu_lattice.py"
   ],
   "config": [],
   "documentation": [
@@ -46,7 +48,9 @@
     "docs/octree_integrated_cd_investigation_20260922.md",
     "docs/octree-boundary-design.md",
     "docs/L1_MIDDLE_BLOCK_INTEGRATION_DESIGN.md",
-    "development/verification/octree-sphere-diagnostics/README.md"
+    "development/verification/octree-sphere-diagnostics/README.md",
+    "docs/shell_bfl_force_analytic_validation_20260922.md",
+    "docs/shell_bfl_moving_wall_coefficient_audit_20260922.md"
   ],
   "references": [
     {
@@ -82,6 +86,7 @@
     "docs/architecture/migrations/octree-sphere-diagnostics-2026-12-01.json",
     "development/verification/octree-sphere-diagnostics/compatibility-summary.json",
     "development/verification/octree-sphere-diagnostics/compatibility-receipt.json.gz",
-    "development/verification/octree-sphere-diagnostics/compatibility-probe.py.txt"
+    "development/verification/octree-sphere-diagnostics/compatibility-probe.py.txt",
+    "docs/architecture/migrations/octree-shell-bfl-analytic-tools-2026-12-13.json"
   ]
 }

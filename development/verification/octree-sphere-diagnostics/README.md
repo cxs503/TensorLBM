@@ -53,3 +53,21 @@ accuracy.
 [Actual before/after compatibility summary](compatibility-summary.json), [compressed raw stdout/stderr](compatibility-receipt.json.gz) and [executed probe](compatibility-probe.py.txt) are preserved. All 16 moved scripts had identical source, import checks and actual CLI or geometry output hashes before and after.
 
 **Follow-up (2026-12-01):** [diag_stale_tensor.py](diag_stale_tensor.py) now moves byte-identically after the actual one-step diagnostic passed path parity (only process-specific pointer addresses normalized). Its baseline observed a stale cached tensor, not a newly repaired numerical finding. The earlier receipt remains untouched; see the [follow-up ledger](../../../docs/architecture/migrations/thermal-d12-and-analytic-diagnostics-2026-12-01.json).
+
+## Shell BFL frozen-field diagnostics
+
+These tools evaluate the force chain on prescribed uniform and rotating
+equilibria. Run them from the checkout root:
+
+```bash
+python development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu.py
+python development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu_lattice.py --lattice D3Q19
+python development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu_lattice.py --lattice D3Q27
+```
+
+Each invocation writes `shell_bfl_force_analytic_report.json` in the current
+directory. Run from separate working directories using absolute script paths
+to retain each report. The [analytic-field report](../../../docs/shell_bfl_force_analytic_validation_20260922.md)
+and [moving-wall audit](../../../docs/shell_bfl_moving_wall_coefficient_audit_20260922.md)
+preserve the historical observations. The [follow-up migration ledger](../../../docs/architecture/migrations/octree-shell-bfl-analytic-tools-2026-12-13.json)
+records the old paths, original hashes and actual CPU relocation checks.
