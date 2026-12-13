@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "base_main": "8665c25861dbe8a02e9a88d0465e205076b417b7",
+  "base_main_tree": "cd41b4deeaedad81579d6bc4cbd165b393763507",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_count": {
+    "before": 271,
+    "after": 270
+  },
+  "case_id": "xval:r2_selection_bptt_tgv",
+  "entries": [
+    {
+      "old_path": "scripts/xval_r2_selection_bptt_tgv.py",
+      "new_path": "benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "1e4fc0f3237fc0cd1a39b144babdfbd7da97fff9",
+      "original_sha256": "db0cddf25fbac165fda46cb0cd18b74c8c7e903eade3a55f161a3406916eb176",
+      "original_size_bytes": 20181,
+      "relocated_sha256": "7a3261eaf9d6e0b119cd2929f0a5e7bd647537494ef3132f89d1ec09649e911a",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8665c25861dbe8a02e9a88d0465e205076b417b7/scripts/xval_r2_selection_bptt_tgv.py",
+      "change": "Repository depth and repro command paths only. Reversing those edits reproduces the exact original bytes.",
+      "runtime_dependencies": [
+        "numpy",
+        "torch",
+        "src/tensorlbm/les_graph_unroll"
+      ],
+      "output_path": "artifacts/xval_r2_selection_bptt_tgv"
+    }
+  ],
+  "updated_live_consumers": [
+    "benchmarks/cross_validation/r2_selection_bptt_tgv/README.md",
+    "benchmarks/cross_validation/r2_selection_bptt_tgv/benchmark_case.json",
+    "docs/XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR.md",
+    "tests/test_r2_selection_integration.py",
+    "tests/test_les_graph_unroll_selection.py",
+    "tools/_publish_report_m18237.py",
+    "src/tensorlbm/les_graph_unroll/tgv_anchor.py",
+    "src/tensorlbm/verification/tgv_r2_selection.py"
+  ],
+  "historical_path_citations": [
+    "benchmarks/cross_validation/r2_selection_bptt_tgv/evidence/tgv-anchor-cpu-2026-12-08/benchmark.json",
+    "benchmarks/cross_validation/r2_selection_bptt_tgv/evidence/tgv-anchor-cpu-2026-12-08/provenance.json",
+    "development/audit/m18237/verdict_m18237.sql",
+    "docs/architecture/migrations/r2-selection-anchor-facade-2026-12-04.json"
+  ],
+  "compatibility": {
+    "installed_api": "Existing tensorlbm and tensorlbm.verification entry points retain implementation. Executable ASTs for the two source files are identical after removing their module docstrings.",
+    "published_links": "Report and preregistration paths remain stable. The case README links to the relocated driver; the published report gives its command.",
+    "old_checkout": "Use the pinned Git URL to replay the archival command. The case-local driver is the active stage launcher.",
+    "anchor_run": {
+      "scope": "Existing full analytic anchor stage only",
+      "runtime": {
+        "dtype": "float64",
+        "numpy": "2.5.5",
+        "torch": "2.15.0+cpu"
+      },
+      "threads": {
+        "OMP_NUM_THREADS": 1,
+        "OPENBLAS_NUM_THREADS": 1,
+        "MKL_NUM_THREADS": 1
+      },
+      "runs": {
+        "baseline": {
+          "command": "python scripts/xval_r2_selection_bptt_tgv.py anchor",
+          "exit_code": 0,
+          "benchmark_sha256": "5bcca0c0e4a3a5bcd47dd8eb4e79035fe2323dd68347d6fea88714aaa421db55",
+          "results_sha256": "6842696de92c419897cf3300b7e7b7af5b283aeb12e8ab2f2b9cd4c5cfb97f78",
+          "stdout_stderr_sha256": "4a45ad9fe9bc2d0ae57838058fe76f18a61b89b7c9cbc81abbe345361aa24a71"
+        },
+        "moved": {
+          "command": "python benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py anchor",
+          "exit_code": 0,
+          "benchmark_sha256": "c739787953542dc733b5847eec03503f8ae0126619e79452db6756205eb7919a",
+          "results_sha256": "81785e74b8312e81265f0e3a88e565ff504e9617feea6889fa4df62da6746722",
+          "stdout_stderr_sha256": "4a45ad9fe9bc2d0ae57838058fe76f18a61b89b7c9cbc81abbe345361aa24a71"
+        }
+      },
+      "equal_except": [
+        "benchmark.repro_cmd",
+        "results.anchor.wall_seconds"
+      ],
+      "rows_passed": 8,
+      "threshold": 0.15,
+      "max_relative_error": 0.013949062980165012
+    },
+    "retained_scripts": {
+      "scripts/xval_r2_selection_bptt_tgv_figures.py": "Requires the full closure/objective result JSON; the original bundle remains absent. The anchor replay does not exercise rendering or the full sweep."
+    }
+  },
+  "scientific_acceptance": "The executed anchor passed its existing threshold. The full campaign has not been rerun or scientifically accepted in this batch."
+}

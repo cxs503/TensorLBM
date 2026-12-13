@@ -48,7 +48,7 @@ md = f"""## ① 案例介绍
    （`ke_err/z_err/field_err/spec_err`）。
 2. 预注册（**看数之前**写定）：`docs/XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR-PREREG.md`，
    判据 P1–P5、选型规则、阈值、停止规则、混淆因素全部先定死。
-3. 分阶段驱动 `scripts/xval_r2_selection_bptt_tgv.py`（ref/arm/controls/judge），结果全部落
+3. 分阶段驱动 `benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py`（ref/arm/controls/judge），结果全部落
    `artifacts/xval_r2_selection_bptt_tgv/results.json`；图由 `..._figures.py` 从该 JSON 生成（零手抄）。
 
 ## ③ 计算结果（程序化取自 results.json）

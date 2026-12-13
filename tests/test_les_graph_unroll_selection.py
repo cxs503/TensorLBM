@@ -1,7 +1,7 @@
 """Tests for the objective-selection layer (XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR).
 
 The case is deliberately tiny (16x16, 20 steps) so the suite stays fast; the
-physics of the anchor case lives in ``scripts/xval_r2_selection_bptt_tgv.py``
+physics of the anchor case lives in ``benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py``
 and its ``results.json``.
 """
 

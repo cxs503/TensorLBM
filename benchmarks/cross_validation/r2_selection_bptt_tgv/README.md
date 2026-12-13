@@ -8,8 +8,8 @@ records its historical comparison and deviations.
 
 The installed package exposes `AnchorConfig`, `SelectionCase`,
 `run_tgv_anchor`, and `select_and_judge`. The
-[case driver](../../../scripts/xval_r2_selection_bptt_tgv.py)
-provides the original stage commands. The expected full result bundle,
+[case driver](xval_r2_selection_bptt_tgv.py)
+provides the original stage commands. The publication URL and output directory remain stable. The expected full result bundle,
 reference arrays, and figure manifest are absent from the inspected Git
 tree. The [migration ledger](../../../docs/architecture/migrations/r2-selection-anchor-facade-2026-12-04.json)
 records the original paths and the checksum of each retained asset.
@@ -25,3 +25,5 @@ passed the existing 15% threshold. The greatest relative error was
 [provenance](evidence/tgv-anchor-cpu-2026-12-08/provenance.json) cover the
 analytic anchor. The original closure/objective sweep, reference arrays and
 figure manifest remain evidence gaps for the full campaign.
+
+The [driver placement ledger](../../../docs/architecture/migrations/r2-selection-driver-placement-2026-12-13.json) records the old entry point and the before/after anchor comparison. The figure renderer remains at `scripts/xval_r2_selection_bptt_tgv_figures.py` pending its full-result input.
