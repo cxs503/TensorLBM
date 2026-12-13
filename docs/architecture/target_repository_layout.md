@@ -499,6 +499,8 @@ grids, summary and figures remain unavailable in Git.
 
 The [m7466 Lee/Stefan toolchain ledger](migrations/m7466-lee-stefan-toolchain-2026-12-13.json) archives the historical campaign driver and renderer together, retains the published report URL, and records the missing original outputs.
 
+The [m31979 MCMP evidence ledger](migrations/m31979-mcmp-evidence-repair-2026-12-14.json) restores the earlier verdict, indexes the archived raw run and records offline report validation.
+
 ## Second-level placement
 
 The [MPI Taylor–Green reference audit placement ledger](migrations/mpi-tgv-reference-audit-placement-2026-12-13.json) puts the serial audit CLI in its Benchmark. Published XVAL report links and native MPI entry points remain in place.
