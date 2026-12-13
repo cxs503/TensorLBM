@@ -20,7 +20,7 @@ Predeclared decision rule (fixed before the numbers were seen):
     harmonics, a residual independent of u0^2 to numerics.
 
 Usage:
-  PYTHONPATH=src python scripts/xval_tgv_reference_audit.py --n 16 32 --steps 400 \
+  PYTHONPATH=src python benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/xval_tgv_reference_audit.py --n 16 32 --steps 400 \
       --out xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/audit/reference_audit.json
 """
 
@@ -31,9 +31,10 @@ import json
 import math
 import os
 import sys
+from pathlib import Path
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "src"))
+ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT / "src"))
 
 import torch
 
@@ -58,7 +59,7 @@ def e1_laplacian_eigenvalue(n: int) -> dict:
     for axis in range(3):
         d2 += torch.roll(u, 1, axis) - 2.0 * u + torch.roll(u, -1, axis)
     mask = u.abs() > 1e-8
-    ratio = (d2[mask] / u[mask])
+    ratio = d2[mask] / u[mask]
     k = 2.0 * math.pi / n
     return {
         "n": n,
@@ -182,7 +183,7 @@ def main() -> int:
             print(
                 f"n={n} u0={u0:g} lambda_fit={rec['lambda_fit']:.6f} "
                 f"2nuk2={rec['lambda_2nuk2']:.6f} 3nuk2={rec['lambda_3nuk2']:.6f} "
-                f"dev2={100*rec['rel_dev_vs_2nuk2']:+.1f}% dev3={100*rec['rel_dev_vs_3nuk2']:+.2f}% "
+                f"dev2={100 * rec['rel_dev_vs_2nuk2']:+.1f}% dev3={100 * rec['rel_dev_vs_3nuk2']:+.2f}% "
                 f"relL2(2nuk2)={rec['rel_l2_final_vs_2nuk2']:.4f} relL2(3nuk2)={rec['rel_l2_final_vs_3nuk2']:.4f}",
                 flush=True,
             )

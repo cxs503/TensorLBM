@@ -78,3 +78,13 @@ PYTHONPATH=src python scripts/xval_mpi_ghost_fused.py --only n32_r2 \
 - [R3 原始测试记录](../../benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m29172-r3/test_run_r3.txt)
 
 保留的图件清单是空数组。历史报告提及的场文件和图件未进入当前 Git 树。本目录下的历史运行命令保留其当时配置。重新执行时可把输出写入本地 `artifacts/`，以保留归档证据的原始校验和。
+
+
+## 当前串行参考审计入口
+
+上面的复跑流程记录了 R3 使用的路径。串行参考审计脚本迁移后，使用以下命令，输出位置沿用原约定。
+
+```bash
+PYTHONPATH=src python benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/xval_tgv_reference_audit.py --n 16 32 --steps 400 \
+  --out xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/audit/reference_audit_n16_n32.json
+```

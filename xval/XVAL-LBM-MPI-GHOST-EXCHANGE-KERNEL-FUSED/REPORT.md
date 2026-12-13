@@ -36,7 +36,7 @@
 | 16 | 0.04 | 0.0693 | 0.005871 | 0.003855 | 0.005783 | +52.3% | +1.52% |
 | 16 | 0.004 | 0.0069 | 0.005835 | 0.003855 | 0.005783 | +51.3% | +0.89% |
 
-判据（写死在 `scripts/xval_tgv_reference_audit.py`，开工前定）：接受 `3νk²` 需 `|dev|<8%` 且随 n 收缩、
+判据（写死在 `benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/xval_tgv_reference_audit.py`，开工前定）：接受 `3νk²` 需 `|dev|<8%` 且随 n 收缩、
 `|dev vs 2νk²|>20%` 恒成立。实测 `|dev vs 2νk²|` 最小 51.3%，`|dev vs 3νk²|` 最大 3.67% ⇒
 **判据满足，`2νk²` 被否证**（图 `figs/fig0_reference_audit.png`）。
 
@@ -55,7 +55,7 @@
 **复现命令**
 
 ```bash
-PYTHONPATH=src python scripts/xval_tgv_reference_audit.py --n 16 32 --steps 400 \
+PYTHONPATH=src python benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/xval_tgv_reference_audit.py --n 16 32 --steps 400 \
   --out xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/audit/reference_audit_n16_n32.json
 PYTHONPATH=src python scripts/xval_mpi_ghost_fused.py --only n32_r2 --out /tmp/xval_scratch
 python -m pytest tests/test_xval_mpi_ghost_fused.py tests/test_xval_mpi_ghost_fused_tgv_reference.py -q
@@ -148,5 +148,5 @@ python -m pytest tests/test_xval_mpi_ghost_fused.py tests/test_xval_mpi_ghost_fu
 **工件**：`results_n32_r2.json`、`fields_n32_r2.pt`、`audit/reference_audit_n16_n32.json`、
 `audit/serial_n64_400.json`、`figs/fig0_reference_audit.png`、`figs/fig2_error_vs_analytic.png`、
 `figs/fig3_transport_cost.png`、`figs/fig4_field_identity.png`、`REPORT.md`、`REFERENCE_AUDIT.md`；
-源码 `src/tensorlbm/xval_mpi_ghost_fused/*`、脚本 `scripts/xval_tgv_reference_audit.py`、
+源码 `src/tensorlbm/xval_mpi_ghost_fused/*`、脚本 `benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/xval_tgv_reference_audit.py`、
 `scripts/xval_mpi_ghost_fused.py`、测试 `tests/test_xval_mpi_ghost_fused{,_tgv_reference}.py`。
