@@ -497,6 +497,10 @@ The [m7466 Lee/Stefan toolchain ledger](migrations/m7466-lee-stefan-toolchain-20
 
 ## Second-level placement
 
+The [KPI-QC-RECHECK renderer ledger](migrations/kpi-qc-recheck-renderer-2026-12-13.json)
+archives the audit plotting helper and records its compatible input and output
+paths. The published report and original figure retain their URLs and bytes.
+
 The [Shan–Chen Laplace evidence index ledger](migrations/shan-chen-laplace-evidence-index-2026-11-28.json)
 indexes four distinct historical rounds and audits and documents unrecovered
 original figure hashes. Its legacy XVAL directory remains pending artifact

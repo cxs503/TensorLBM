@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "main_revision": "1bad614d3ae7409f4e591e5ad3f1d5ab740b6942",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 275,
+  "tracked_scripts_after": 274,
+  "canonical_source_tree": "309807353167f7067da308a529f8d50eb28968de",
+  "entries": [
+    {
+      "old_path": "scripts/make_kpi_qc_recheck_figures.py",
+      "new_path": "development/audit/kpi-qc-recheck/make_kpi_qc_recheck_figures.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "dd282d9d11a2f6dac5a26855810ebe27bde417a0",
+      "original_sha256": "f56ec3e24012d3696e019dcbf97db23e703eca9d233e12dc8c5ad2e740f297d6",
+      "original_size_bytes": 4724,
+      "candidate_sha256": "5d4d91d16522788468a524223d49865148816a561ee6089ee600aca9893977c1",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1bad614d3ae7409f4e591e5ad3f1d5ab740b6942/scripts/make_kpi_qc_recheck_figures.py",
+      "change": "Repository root depth and explicit input/output paths only."
+    }
+  ],
+  "published_assets": {
+    "docs/KPI-QC-RECHECK_independent_audit.md": {
+      "sha256": "ddd319b6981828efa8238ce9caa058f00a940f3506e096cc53c00a0d9d12a0c6",
+      "byte_identical": true
+    },
+    "docs/figures/kpi_qc_recheck_gated_gate.png": {
+      "sha256": "2e6c9bed5d48ce12be410814819251f82d55e1bfae0ca0c187a58989e0dd974f",
+      "byte_identical": true
+    }
+  },
+  "compatibility": {
+    "original_default_input": "artifacts/validation_matrix_independent_audit.json",
+    "original_default_output": "docs/figures/kpi_qc_recheck_gated_gate.png",
+    "original_audit_json_present": false,
+    "auditor": "benchmarks/validation_matrix/independent_audit.py",
+    "dependencies": [
+      "Python",
+      "Matplotlib",
+      "Independent audit JSON v1"
+    ],
+    "tracked_old_path_callers": [],
+    "current_recomputed_audit_counts": {
+      "passed": 8,
+      "failed": 3,
+      "pending": 1
+    },
+    "current_recomputed_audit_blocking_findings": 0,
+    "current_recomputed_audit_exit_code": 0,
+    "recomputed_audit_sha256": "d093f9c6a06eb20dd308a987a2e12b1ae7fb32cb4109eb77f15cfe0a393d7c6e",
+    "pre_post_default_and_cli_png_sha256": "7fcbca2e722f661b0cb2dd564591de4d9472a8ec33369b38ac5bfb1c8d774676",
+    "scope": "Current tracked matrix and reference evidence were re-evaluated in scratch. No solver was rerun. The matched comparison figure differs from the historical publication and has not replaced it."
+  },
+  "retained_roots": {
+    "scripts": "Other active launchers and public CLI consumers remain.",
+    "xval": "Published report URLs and legacy runtime entry points remain.",
+    "models": "Original SUBOFF inference inputs and consumption compatibility require verification."
+  },
+  "scientific_acceptance": "not_evaluated"
+}
