@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "campaign": "P96-N2",
+  "mission": "m5611",
+  "source_commit": "1c42b4e1aaf3bdd8472ea2fdb584dd87d3516325",
+  "source_tree": "8f323acbf6860f257636ef7c6ccc565442603036",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_files_under_scripts": {
+    "main": 261,
+    "previous_candidate": 258,
+    "candidate": 256
+  },
+  "entries": [
+    {
+      "old_path": "scripts/run_fsi_partitioned_stability_calibration.py",
+      "new_path": "development/verification/fsi-partitioned-stability-m5611/run_fsi_partitioned_stability_calibration.py",
+      "original_git_blob": "3be5c619fe88c48d0a144dab8d1ae3b05db5a8cb",
+      "original_sha256": "661c34c9222c386f18a0c94b3bdfc3f5397bbd9b6390a0bc3994a355217e8195",
+      "candidate_sha256": "661c34c9222c386f18a0c94b3bdfc3f5397bbd9b6390a0bc3994a355217e8195",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/1c42b4e1aaf3bdd8472ea2fdb584dd87d3516325/scripts/run_fsi_partitioned_stability_calibration.py"
+    },
+    {
+      "old_path": "scripts/make_fsi_partitioned_stability_report.py",
+      "new_path": "development/verification/fsi-partitioned-stability-m5611/make_fsi_partitioned_stability_report.py",
+      "original_git_blob": "f7f4c8b60c8bf67a64cb9a0ab2e7b455b9d3e40e",
+      "original_sha256": "3128e06d10daa8d624120d54b9e2f1974cdca5f3049cdf99229097ca1826d334",
+      "candidate_sha256": "3128e06d10daa8d624120d54b9e2f1974cdca5f3049cdf99229097ca1826d334",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/1c42b4e1aaf3bdd8472ea2fdb584dd87d3516325/scripts/make_fsi_partitioned_stability_report.py"
+    },
+    {
+      "old_path": "docs/fsi_partitioned_stability/REPORT.md",
+      "new_path": "docs/fsi_partitioned_stability/REPORT.md",
+      "original_git_blob": "0948c3f8243cc1ebf017a371e24eb84c930303be",
+      "original_sha256": "e1ab602a60eae9451e1f27bbe9d3bf3ad00923cf68ee8536ce483e65edbc643f",
+      "candidate_sha256": "aa234d519767727235af347800974257cbbfeeb39372f5b743976497c4a7b873",
+      "byte_identical": false,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/1c42b4e1aaf3bdd8472ea2fdb584dd87d3516325/docs/fsi_partitioned_stability/REPORT.md"
+    }
+  ],
+  "retained": [
+    {
+      "old_path": "benchmarks/verified/floating_body_free_decay/result.json",
+      "new_path": "benchmarks/verified/floating_body_free_decay/result.json",
+      "original_git_blob": "45526f1249b2f95ed36fb46b2be2cb5e7eb40452",
+      "original_sha256": "491c979bfba193708bfa48402243d2269a37dcf826ae80d54ef5c3e771b48a10",
+      "candidate_sha256": "491c979bfba193708bfa48402243d2269a37dcf826ae80d54ef5c3e771b48a10",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/1c42b4e1aaf3bdd8472ea2fdb584dd87d3516325/benchmarks/verified/floating_body_free_decay/result.json"
+    },
+    {
+      "old_path": "docs/fsi_partitioned_stability/figs/fig1_rho_dd_anchor.png",
+      "new_path": "docs/fsi_partitioned_stability/figs/fig1_rho_dd_anchor.png",
+      "original_git_blob": "dde003a84674e7f69574fac1c4dc12fbcd0e93f4",
+      "original_sha256": "1a2e29615fd81140eb427fbec3db93444df7ffd1e5cccab6a72f7f30132c314c",
+      "candidate_sha256": "1a2e29615fd81140eb427fbec3db93444df7ffd1e5cccab6a72f7f30132c314c",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/1c42b4e1aaf3bdd8472ea2fdb584dd87d3516325/docs/fsi_partitioned_stability/figs/fig1_rho_dd_anchor.png"
+    },
+    {
+      "old_path": "docs/fsi_partitioned_stability/figs/fig2_subiteration_residuals.png",
+      "new_path": "docs/fsi_partitioned_stability/figs/fig2_subiteration_residuals.png",
+      "original_git_blob": "3514d94274774730fea309e30d58947faddfc16b",
+      "original_sha256": "32fe511053269d74b187a1417b5af52e324e107a1dcecd76a3cd67be8c55e290",
+      "candidate_sha256": "32fe511053269d74b187a1417b5af52e324e107a1dcecd76a3cd67be8c55e290",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/1c42b4e1aaf3bdd8472ea2fdb584dd87d3516325/docs/fsi_partitioned_stability/figs/fig2_subiteration_residuals.png"
+    },
+    {
+      "old_path": "docs/fsi_partitioned_stability/figs/fig3_negative_control.png",
+      "new_path": "docs/fsi_partitioned_stability/figs/fig3_negative_control.png",
+      "original_git_blob": "55b2eb908822970856f73c572c5ac919d557c4bf",
+      "original_sha256": "0db88a0320b1aaacfcf3b3c706d7018b4670472959d95b75cc75cafc6dea92e0",
+      "candidate_sha256": "0db88a0320b1aaacfcf3b3c706d7018b4670472959d95b75cc75cafc6dea92e0",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/1c42b4e1aaf3bdd8472ea2fdb584dd87d3516325/docs/fsi_partitioned_stability/figs/fig3_negative_control.png"
+    },
+    {
+      "old_path": "docs/fsi_partitioned_stability/figs/fig4_stability_map.png",
+      "new_path": "docs/fsi_partitioned_stability/figs/fig4_stability_map.png",
+      "original_git_blob": "94b19fe52bc42ba8d7b53a6fabc1543803826afe",
+      "original_sha256": "588b91f4c39548231f5ba094256e6a4343b175e5f2433ebc5f3a993728c5ff10",
+      "candidate_sha256": "588b91f4c39548231f5ba094256e6a4343b175e5f2433ebc5f3a993728c5ff10",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/1c42b4e1aaf3bdd8472ea2fdb584dd87d3516325/docs/fsi_partitioned_stability/figs/fig4_stability_map.png"
+    },
+    {
+      "old_path": "docs/fsi_partitioned_stability/figs/fig5_verified_decay.png",
+      "new_path": "docs/fsi_partitioned_stability/figs/fig5_verified_decay.png",
+      "original_git_blob": "252d9759147f9f12b47ccd8f91fe009ae1b4c977",
+      "original_sha256": "b1fb8c1b3816a873794f2bc551aa2f93679b04d431f44c93fd7101b7d1f81fcc",
+      "candidate_sha256": "b1fb8c1b3816a873794f2bc551aa2f93679b04d431f44c93fd7101b7d1f81fcc",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/1c42b4e1aaf3bdd8472ea2fdb584dd87d3516325/docs/fsi_partitioned_stability/figs/fig5_verified_decay.png"
+    }
+  ],
+  "compatibility": {
+    "published_report": "docs/fsi_partitioned_stability/REPORT.md",
+    "dependencies": [
+      "Python",
+      "NumPy",
+      "Matplotlib",
+      "canonical src/tensorlbm",
+      "benchmarks/verified/floating_body_free_decay/result.json"
+    ],
+    "reference_scan": "The report and the two mission scripts are the only tracked users of the old paths. The report links to the archived source.",
+    "historical_checkout": "The archived scripts retain their original relative path and output assumptions. Run the original commands at the recorded revision in a separate checkout if the runtime inputs are available.",
+    "reproduction_commands": [
+      "PYTHONPATH=src python3 scripts/run_fsi_partitioned_stability_calibration.py",
+      "PYTHONPATH=src python3 scripts/make_fsi_partitioned_stability_report.py"
+    ],
+    "original_outputs_missing_from_git": [
+      "artifacts/fsi_partitioned_stability/calibration_metrics.json",
+      "artifacts/fsi_partitioned_stability/cost_table.json",
+      "artifacts/fsi_partitioned_stability/figures_manifest.json"
+    ]
+  },
+  "verification": "Byte identity, syntax, report links, figure checksums, and tracked-path inventory. No calibration or renderer execution.",
+  "scientific_acceptance": "not_evaluated"
+}

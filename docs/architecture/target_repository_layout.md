@@ -395,6 +395,8 @@ The [P151-N01 ledger](migrations/p151-n01-d3q27-report-2026-12-13.json) archives
 
 The [historical sloshing and propeller-wake renderer ledger](migrations/historical-sloshing-renderers-2026-12-14.json) archives the original IN144-N07, IN59-N04 and IN100-N01 renderers byte-for-byte and retains all three report URLs. The reports identify construction of illustration series and the absence of the original run outputs.
 
+The [P96-N2 partitioned FSI ledger](migrations/fsi-partitioned-stability-m5611-archive-2026-12-14.json) archives the calibration and publication tools byte-for-byte, preserves the published report and five figures, and records the original output gaps.
+
 ## Existing first-level directory disposition
 
 | Existing directory | Target | Constraint or decision |
