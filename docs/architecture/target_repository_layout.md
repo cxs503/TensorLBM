@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P259W1-N10 rotating-acoustics ledger](migrations/p259w1-n10-rotating-acoustics-renderer-2026-12-13.json)
+archives the historical renderer byte-for-byte, links the existing diagnostics
+from the case registry and records a seven-figure placement comparison.
+
 The [Taylor–Green tau/Re toolchain ledger](migrations/opt-loop-tau-recovery-toolchain-2026-12-13.json)
 relocates three historical tools, updates the m30021 assembler and preserves
 the published reports and evidence. The missing analytic32 arms stay explicit.
