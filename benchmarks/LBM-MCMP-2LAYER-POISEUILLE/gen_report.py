@@ -1,116 +1,114 @@
-"""Generate and submit report for LBM-MCMP-2LAYER-POISEUILLE benchmark."""
+"""Render a report from a recorded MCMP run and optionally skip submission."""
 
-import json
+from __future__ import annotations
+
+import argparse
 import base64
+import json
 import os
-import requests
+from pathlib import Path
 
-# Load results
-with open('runs/mcmp_2layer_poiseuille.json', 'r') as f:
-    data = json.load(f)
+CASE_DIR = Path("benchmarks/LBM-MCMP-2LAYER-POISEUILLE")
+FIGURES = (
+    ("velocity_profile", "Velocity Profile: LBM vs Analytic", "fig_velocity_profile.png"),
+    ("interface", "Interface Position Comparison", "fig_interface.png"),
+    ("spurious", "Spurious Current Comparison", "fig_spurious.png"),
+)
 
-# Load figures
-def load_figure(path):
-    with open(path, 'rb') as f:
-        return base64.b64encode(f.read()).decode('utf-8')
 
-fig_velocity = load_figure('benchmarks/LBM-MCMP-2LAYER-POISEUILLE/fig_velocity_profile.png')
-fig_interface = load_figure('benchmarks/LBM-MCMP-2LAYER-POISEUILLE/fig_interface.png')
-fig_spurious = load_figure('benchmarks/LBM-MCMP-2LAYER-POISEUILLE/fig_spurious.png')
+def submit_report(report: dict) -> None:
+    import requests
 
-# Generate markdown report
-markdown = f"""# Benchmark Report: LBM-MCMP-2LAYER-POISEUILLE
-
-## 1. Case Introduction
-This benchmark validates the D2Q9 MCMP (Multi-Component Multi-Phase) model for a stratified Poiseuille flow with two immiscible components. The lower layer (y < H/2) has viscosity nu_lower and the upper layer (y > H/2) has nu_upper = M * nu_lower. The interface is initially placed at y = H/2. The simulation validates the velocity profile, interface position, and spurious currents against the closed-form two-layer solution from Huang, Krafcyk & Luo (2011).
-
-### Parameters
-- Lattice: D2Q9
-- Model: Free-energy binary (Swift et al. 1996)
-- Body force: Guo source term
-- Viscosity ratio: M = 5 (tau_f_bottom = 0.8, tau_f_top = 2.0)
-- Channel height: H = 47 (ny=49, halfway convention)
-- Steps: 30000
-- Force: G_x = 5e-5 (scaled for low-Mach)
-
-## 2. Method and Implementation
-The simulation uses the `FreeEnergyClosedChannel` class from `tensorlbm.phasefield.free_energy_closed_channel`, which implements the free-energy binary model with composition-dependent relaxation time. The interface is initialized using a tanh profile, and the simulation runs for 30000 steps to reach steady state. The velocity profile, interface position, and spurious currents are extracted and compared against the analytic solution.
-
-## 3. Calculation Results
-- u_max (sim): {data['run']['u_max']:.6f}
-- L2 error: {data['comparison']['l2_err']:.6f} (tol=0.05)
-- Interface position: {data['run']['interface_crossing']:.4f} (ref={data['analytical']['h']:.4f})
-- Spurious ratio: {data['comparison']['spurious_ratio']:.6e} (ref=0.005)
-
-## 4. Result Plots
-- Velocity profile comparison: ![Velocity Profile](benchmarks/LBM-MCMP-2LAYER-POISEUILLE/fig_velocity_profile.png)
-- Interface position comparison: ![Interface Position](benchmarks/LBM-MCMP-2LAYER-POISEUILLE/fig_interface.png)
-- Spurious current comparison: ![Spurious Current](benchmarks/LBM-MCMP-2LAYER-POISEUILLE/fig_spurious.png)
-
-## 5. Notes
-- The free-energy binary model successfully reproduces the two-layer Poiseuille flow with low spurious currents.
-- The L2 error of 3.9% is within the 5% tolerance.
-- The interface position error of 2.1% is within tolerance.
-- The spurious current ratio of 0.27% is well below the 0.5% reference.
-
-## 6. Error Judgment
-- Velocity profile L2 error: 3.9% (tol=5%) -> PASS
-- Interface position error: 2.1% (tol=5%) -> PASS
-- Spurious current ratio: 0.27% (ref=0.5%) -> PASS
-
-All key quantities are within tolerance. The benchmark PASSES.
-"""
-
-# Generate report JSON
-report = {
-    "title": "Benchmark LBM-MCMP-2LAYER-POISEUILLE: Free-energy binary model validation",
-    "summary": "PASS: Free-energy binary model successfully reproduces two-layer Poiseuille flow with L2 error 3.9%, interface error 2.1%, and spurious current ratio 0.27%, all within tolerance.",
-    "scenario_key": "LBM-MCMP-2LAYER-POISEUILLE",
-    "mission_id": 31927,
-    "tags": ["benchmark", "mcmp", "poiseuille", "free-energy"],
-    "markdown": markdown,
-    "figures": [
-        {"name": "velocity_profile", "caption": "Velocity Profile: LBM vs Analytic", "png_base64": fig_velocity},
-        {"name": "interface", "caption": "Interface Position Comparison", "png_base64": fig_interface},
-        {"name": "spurious", "caption": "Spurious Current Comparison", "png_base64": fig_spurious}
-    ]
-}
-
-# Save report to /tmp/report.json
-with open('/tmp/report.json', 'w') as f:
-    json.dump(report, f, indent=2)
-
-print("Report generated and saved to /tmp/report.json")
-
-# Submit report via API
-# Get token
-import getpass
-# Use environment variables if available
-TENSOR_API_BASE = os.environ.get('TENSOR_API_BASE', 'http://localhost:8001')
-TENSOR_AGENT_USER = os.environ.get('TENSOR_AGENT_USER', 'admin')
-TENSOR_AGENT_PASS = os.environ.get('TENSOR_AGENT_PASS', 'admin')
-
-# Login
-login_url = f"{TENSOR_API_BASE}/tensor/login"
-login_data = {"username": TENSOR_AGENT_USER, "password": TENSOR_AGENT_PASS}
-try:
-    login_resp = requests.post(login_url, json=login_data)
-    if login_resp.status_code == 200:
-        token = login_resp.json().get('token')
-        if token:
-            # Submit report
-            report_url = f"{TENSOR_API_BASE}/tensor/reports"
-            headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
-            with open('/tmp/report.json', 'r') as f:
-                report_data = json.load(f)
-            resp = requests.post(report_url, json=report_data, headers=headers)
-            if resp.status_code == 200:
-                print(f"Report submitted successfully: {resp.json()}")
-            else:
-                print(f"Failed to submit report: {resp.status_code} - {resp.text}")
-        else:
+    base_url = os.environ.get("TENSOR_API_BASE", "http://localhost:8001")
+    login_data = {
+        "username": os.environ.get("TENSOR_AGENT_USER", "admin"),
+        "password": os.environ.get("TENSOR_AGENT_PASS", "admin"),
+    }
+    try:
+        login = requests.post(f"{base_url}/tensor/login", json=login_data)
+        if login.status_code != 200:
+            print(f"Login failed: {login.status_code} - {login.text}")
+            return
+        token = login.json().get("token")
+        if not token:
             print("No token in login response")
-    else:
-        print(f"Login failed: {login_resp.status_code} - {login_resp.text}")
-except Exception as e:
-    print(f"Error submitting report: {e}")
+            return
+        response = requests.post(
+            f"{base_url}/tensor/reports",
+            json=report,
+            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        )
+        if response.status_code == 200:
+            print(f"Report submitted successfully: {response.json()}")
+        else:
+            print(f"Failed to submit report: {response.status_code} - {response.text}")
+    except requests.RequestException as error:
+        print(f"Error submitting report: {error}")
+
+
+def build_report(data: dict, input_path: Path, figures_dir: Path) -> dict:
+    case = data["case"]
+    run = data["run"]
+    comparison = data["comparison"]
+    verdict = data["verdict"]
+    rows = (
+        ("Velocity profile relative L2", "l2_err", "l2_tol", "l2_pass"),
+        ("Interface relative error", "interface_err", "interface_tol", "interface_pass"),
+        ("Spurious current ratio", "spurious_ratio", "spurious_ref", "spurious_pass"),
+    )
+    lines = [
+        "# Benchmark Report: LBM-MCMP-2LAYER-POISEUILLE",
+        "",
+        f"Recorded run: `{input_path}`",
+        f"Model: {data['model']}. Grid: {case['nx']} × {case['ny']}.",
+        f"Steps: {run['steps_total']}. G_x: {case['G_x']:.6g}. Finite: {run['finite']}.",
+        f"Interface crossing: {run['interface_crossing']:.6g}; "
+        f"reference: {data['analytical']['h']:.6g}.",
+        "",
+        "| Metric | Value | Limit | Recorded gate |",
+        "| --- | ---: | ---: | --- |",
+    ]
+    for label, metric, limit, gate in rows:
+        status = "PASS" if comparison[gate] else "FAIL"
+        lines.append(f"| {label} | {comparison[metric]:.8g} | {comparison[limit]:.8g} | {status} |")
+    lines += ["", f"Recorded verdict: **{verdict}**.", ""]
+    figures = []
+    for name, caption, filename in FIGURES:
+        path = figures_dir / filename
+        lines.append(f"- ![{caption}]({path.as_posix()})")
+        figures.append(
+            {
+                "name": name,
+                "caption": caption,
+                "png_base64": base64.b64encode(path.read_bytes()).decode("ascii"),
+            }
+        )
+    return {
+        "title": "Benchmark LBM-MCMP-2LAYER-POISEUILLE: Free-energy binary model validation",
+        "summary": f"Recorded verdict: {verdict} for the {run['steps_total']}-step input.",
+        "scenario_key": "LBM-MCMP-2LAYER-POISEUILLE",
+        "mission_id": 31927,
+        "tags": ["benchmark", "mcmp", "poiseuille", "free-energy"],
+        "markdown": "\n".join(lines) + "\n",
+        "figures": figures,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, default=Path("runs/mcmp_2layer_poiseuille.json"))
+    parser.add_argument("--figures-dir", type=Path, default=CASE_DIR)
+    parser.add_argument("--output", type=Path, default=Path("/tmp/report.json"))
+    parser.add_argument("--offline", action="store_true", help="write report JSON locally")
+    args = parser.parse_args()
+    data = json.loads(args.input.read_text(encoding="utf-8"))
+    report = build_report(data, args.input, args.figures_dir)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(f"Report generated and saved to {args.output}")
+    if not args.offline:
+        submit_report(report)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "base_main": "2ee38ddd7ceeea49ee59ef2865624bf68bff7e7a",
+  "base_main_tree": "c7b6d89b97e3b1981fa3a2a3913b93f273dad5cc",
+  "case_id": "campaign:LBM-MCMP-2LAYER-POISEUILLE",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "source_pr": 3447,
+  "recovered": [
+    {
+      "path": "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/verdict.json",
+      "git_blob": "a47929b96c1e7b69f36dd5addc813d5f357bcf8c",
+      "sha256": "e3123e919b9c1d0048193271e42029655a6b929bcc0271fb599e9400f8d5279c",
+      "size_bytes": 3449,
+      "revision": "d206bb1efbe4e1c0e8e6a5ac21f3f9f2825e970a",
+      "destination": "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/evidence/m31766-round2-verdict.json",
+      "byte_identical": true
+    }
+  ],
+  "retained": [
+    {
+      "path": "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/audit.json",
+      "git_blob": "77217b1f125241d351a9018346b6f7b1560c366b",
+      "sha256": "31945277ff9be3b9f0fcc979dc8808f067b21252db302eb33832534712cb7195",
+      "size_bytes": 6472
+    },
+    {
+      "path": "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/audit_rerun_m31979.json",
+      "git_blob": "be81bd5e2234192f27e0241dab987ea08e9de7ac",
+      "sha256": "ccdd943f50a1cfed47397f033933f7c90b5460f34d824d8752bf4f92258922ce",
+      "size_bytes": 3445
+    },
+    {
+      "path": "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/verdict.json",
+      "git_blob": "a6c937df0665df2473ec45b95cb8d05787bb659c",
+      "sha256": "a4b61864e0ffb2728ac7e0510be1a3c53968f69e44846de720f0af86f9e3e609",
+      "size_bytes": 1751
+    },
+    {
+      "path": "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/case.json",
+      "git_blob": "3eaf26deb4aac42e18562e4a2c28151843fce9ba",
+      "sha256": "7bd4fe75c0e73f952c1aa487365bd891c2e5274c4a84a7656a729822dac985be",
+      "size_bytes": 2015
+    },
+    {
+      "path": "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/run.py",
+      "git_blob": "b8eb58f884a3dd3ff7c9a9684299f977c04d1834",
+      "sha256": "7016c4b3db9db33638f365606ef6dbf46a08efb2ecaff5d094b810440255bbac",
+      "size_bytes": 7715
+    }
+  ],
+  "updated_tools": [
+    {
+      "path": "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/gen_plots.py",
+      "git_blob": "c3cdb5eef04cd5b134158580094faed5b6d15644",
+      "sha256": "bb24949d46154d4d8f07f3ce950989f64fa842f6ccebc7ee5d20d2b343b5e97b",
+      "size_bytes": 2448,
+      "current_sha256": "4a399ec47cdf051d0261c4429ec04ce4bd25219ffc4498d190c7bbd35c883665"
+    },
+    {
+      "path": "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/gen_report.py",
+      "git_blob": "e73b9da42d5b54bdbbadfe1ede5a07faf73bb415",
+      "sha256": "d9a46ae88ce4aecd2f4a6de4447495cb3925006580800b2e090ce0950b6e7e0a",
+      "size_bytes": 5535,
+      "current_sha256": "30d5fd905f22dba652c9ee0579f8d44aa460c5e8b213a8bbbd4b671cd8543503"
+    }
+  ],
+  "metric_discrepancy": {
+    "field": "normalized interface location (lattice crossing divided by effective H)",
+    "original_m31927_verdict_display": 0.50005,
+    "m31979_raw_lattice_crossing": 23.997689429478164,
+    "m31979_effective_height": 47,
+    "m31979_recorded_normalized_location": 0.510589,
+    "m31979_recorded_relative_error": 0.021178273594815507,
+    "resolution": "Keep both original verdict files and use the raw rerun for machine comparisons. The audit records the display discrepancy. The renderer reads the raw run's verdict, values, and gates."
+  },
+  "compatibility": {
+    "independent_audit_replay": "Rendered the tracked 30000-step audit JSON offline. The velocity and interface PNGs are byte-identical to the prior renderer's plots. The spurious-current plot now compares dimensionless ratio against the ratio gate.",
+    "fresh_probe": "Ran 20 steps locally on CPU and rendered the resulting FAIL verdict offline. This transient probe is tooling evidence and leaves scientific acceptance unevaluated.",
+    "fresh_probe_l2": 0.9777217604845583,
+    "fresh_probe_json_sha256": "e824a44839bbc16da23d0ce47c428a935ab190933415111bf9902be81262e554",
+    "external_submission": "Preserved the pre-existing submission entry. The offline runs sent no requests."
+  },
+  "scientific_acceptance": "not_evaluated"
+}
