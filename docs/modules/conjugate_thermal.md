@@ -12,8 +12,8 @@ src/tensorlbm/conjugate_thermal/
 ├── stability.py    linearised-Boussinesq eigenvalue problem (Ra_c; not converged, see report)
 └── __init__.py
 
-scripts/run_in28_n03_validation.py    produces artifacts/in28_n03/*.json + fields/*.npz
-scripts/make_in28_n03_report.py       figures + docs/reports/report_in28_n03_conjugate_ht.md
+development/verification/in28_n03_cht/run_in28_n03_validation.py    produces artifacts/in28_n03/*.json + fields/*.npz
+development/verification/in28_n03_cht/make_in28_n03_report.py       figures + docs/reports/report_in28_n03_conjugate_ht.md
 tests/test_conjugate_thermal_ddf.py   31 tests
 ```
 

@@ -782,9 +782,13 @@ def _capacity_redistribution(excess, mass, receivers, demoted_liquid, capture_li
             break
         available = capacity[index] * eligible
         total = available.sum(1)
-        proposed = available * (owed / torch.where(total > 0, total, 1.0))[:, None]
+        # A donor with a subnormal residual capacity must not form
+        # owed / total >> 1. Offer at most the available amount; unowned
+        # deficits stay with the donor and follow the normal retry path.
+        share = torch.minimum(owed, total) / torch.where(total > 0, total, 1.0)
+        proposed = available * share[:, None]
         requests = torch.zeros_like(capacity).scatter_add_(0, index.flatten(), proposed.flatten())
-        scale = (capacity / torch.where(requests > 0, requests, 1.0)).clamp(max=1)
+        scale = torch.minimum(capacity, requests) / torch.where(requests > 0, requests, 1.0)
         accepted = proposed * scale[index]
         used = torch.zeros_like(capacity).scatter_add_(0, index.flatten(), accepted.flatten())
         if float(used.max()) == 0:
@@ -1028,12 +1032,36 @@ def free_surface_step(
     momconv="off",
     momconv_state=None,
     s_e=1.19,
+    subcell_head=False,
+    liquid_acceleration=False,
+    curved_wall_links=None,
+    stabilize_interface_pressure=False,
+    bulk_mass_exchange=False,
+    subcell_history=None,
 ):
     """One free-surface LBM timestep (full Körner model).
 
     With ``simple_mass_exchange``, use average-fill mass exchange on every
-    interface/interface link. With ``capacity_redistribution``, debit only
+    interface/interface link. With ``bulk_mass_exchange``, also account for
+    wet-link mass flux at full liquid cells while keeping their fill at one.
+    This bulk stencil supports link-local walls. BFL needs an additional
+    mass flux for its nonlocal reflection stencil.
+    With ``capacity_redistribution``, debit only
     locally available mass and defer unowned conversions. Both are opt-in.
+
+    For low-slope waves with vertical gravity, ``subcell_head`` evaluates the
+    ambient boundary pressure at the cell centre using its fractional fill.
+    Supply ``subcell_history=(previous_fill, previous_flags)`` at constant dt
+    to extrapolate the free surface to the reconstructed time on persistent
+    interface cells. New interface cells use their current level.
+    Pair it with ``liquid_acceleration`` to apply the full body acceleration
+    at every wet kinetic site. Both are opt-in experimental wave closures.
+    The optional ``collision="regularized"`` uses the D3Q19 second-order
+    stress projection with the Guo half-step force transformation.
+    With ``stabilize_interface_pressure``, restore the target interface pressure
+    after streaming while retaining velocity and non-equilibrium populations.
+    Supply ``curved_wall_links`` only for stationary no-slip intersections.
+    Short links without a wet upstream site retain the existing reflection.
 
     Reference mechanics (Körner et al. 2005; Thürey 2007; waLBerla
     ``free_surface``; Maarten-vd-Sande/lbm):
@@ -1105,6 +1133,10 @@ def free_surface_step(
     # only when callers request diagnostic ownership evidence.
     ownership_flags = None if ownership_ledger is None else flags.clone()
 
+    if subcell_history is not None and not subcell_head:
+        raise ValueError("subcell_history requires subcell_head")
+    if bulk_mass_exchange and curved_wall_links is not None:
+        raise ValueError("bulk_mass_exchange needs reflected-link mass fluxes for interpolated curved walls")
     device = f.device
     _momconv = _momconv_mode(momconv)
     _assert_no_direct_liquid_gas_links(flags)
@@ -1153,6 +1185,8 @@ def free_surface_step(
     active_pre = liquid_pre | iface_pre
     force_weight = torch.where(iface_pre, fill.clamp(0.0, 1.0), torch.ones_like(fill))
     force_weight = torch.where(active_pre, force_weight, torch.zeros_like(force_weight))
+    if liquid_acceleration:
+        force_weight = active_pre.to(fill.dtype)
     # Second-order Guo forcing shifts the equilibrium velocity by F*dt/2rho
     # (Guo et al. 2002).  The legacy ``tau * g`` shift double-counted gravity
     # together with the explicit Guo source below (measured gain 1.5x/1.375x
@@ -1188,7 +1222,7 @@ def free_surface_step(
         from .collision_d3q19_advanced import collide_cumulant_d3q19
 
         f = collide_cumulant_d3q19(f_collide, tau, C_s=C_s if C_s > 0 else 0.1)
-    elif collision == "mrt":
+    elif collision in ("mrt", "regularized"):
         # In moment space Guo forcing is (I - S/2) M Phi. Shifting
         # the collision target by -Phi/2 and adding Phi afterwards applies
         # the proper rate to each mode, including conserved momentum (s=0).
@@ -1220,9 +1254,15 @@ def free_surface_step(
             else:  # vreman
                 nu_t = _vreman_nu_t_3d(ux, uy, uz, C_s)
                 tau_eff = _nu_t_to_tau_eff(tau, nu_t)
+        else:
+            tau_eff = f.new_tensor(tau)
+        if collision == "regularized":
+            from .collision_d3q19_advanced import collide_regularized_stress_d3q19
+            # target=feq-Phi/2, so the full source added below advances
+            # momentum exactly once and reconstructs only the stress modes.
+            f = collide_regularized_stress_d3q19(f_collide, target, tau_eff)
+        elif C_s > 0 or has_force:
             f = _collide_mrt3d_with_tau_eff(f_collide, target, tau_eff, device, s_e=s_e, s_eps=S_EPS_BASE, s_q=S_Q_BASE, s_pi=S_PI_BASE)
-        elif has_force:
-            f = _collide_mrt3d_with_tau_eff(f_collide, target, f.new_tensor(tau), device, s_e=s_e, s_eps=S_EPS_BASE, s_q=S_Q_BASE, s_pi=S_PI_BASE)
         else:
             from .solver3d import collide_mrt3d
 
@@ -1274,7 +1314,7 @@ def free_surface_step(
                 f = f_collide - (f_collide - feq) / tau
 
     if has_force:
-        if collision != "mrt":
+        if collision not in ("mrt", "regularized"):
             weights = (1.0 - 0.5 / tau) * _W.to(device).float()
             force_source = _guo_population_source(
                 c_dev,
@@ -1390,6 +1430,21 @@ def free_surface_step(
     # (enclosed, possibly pressurised gas volume; waLBerla ``BubbleModel``).
     _rho_gas_base = float(bubble_pressure) if bubble_pressure is not None else float(rho_gas)
     rho_g_field = torch.full_like(rho, _rho_gas_base)
+    if subcell_head:
+        if gx != 0 or gy != 0 or gz >= 0:
+            raise ValueError("subcell_head requires gravity in negative z")
+        # A horizontal free surface passes through the cell at (fill - 1/2) dz.
+        # Apply its hydrostatic head at the cell centre in the ABB pressure,
+        # using cs^2=1/3. This closure is for single-valued, low-slope waves.
+        head_fill = fill
+        if subcell_history is not None:
+            old_fill, old_flags = subcell_history
+            if (old_fill.shape != fill.shape or old_flags.shape != flags.shape
+                    or old_fill.device != fill.device or old_flags.device != flags.device
+                    or old_fill.dtype != fill.dtype or old_flags.dtype != flags.dtype):
+                raise ValueError("subcell_history must match the current fill and flag tensors")
+            head_fill = torch.where(iface_abb & (old_flags == INTERFACE), 2*fill-old_fill, fill)
+        rho_g_field = rho_g_field - 3 * rho_liquid * gz * (head_fill.clamp(0, 1) - 0.5)
     if surface_tension > 0:
         # Laplace pressure jump inside the ABB gas density (Thürey 2007 §4.2,
         # waLBerla ``computeDeltaRhoLaplacePressure``): Δρ = Δp/cs² with
@@ -1492,6 +1547,20 @@ def free_surface_step(
                 _f_reflect,
             )
         f = torch.where(_fluid_bb, _f_reflect, f)
+    if curved_wall_links is not None:
+        from .bfl_common import bfl_bounce_back_sparse
+        links = curved_wall_links
+        reflected = bfl_bounce_back_sparse(f.contiguous(), f_post.contiguous(), links)
+        # At a contact line the short-link interpolation may need a gas
+        # or solid upstream site. Keep the existing half-way reflection there.
+        wet = active_pre.flatten()
+        valid = wet[links.link_idx] & ((links.link_q >= 0.5) | wet[links.link_up_idx])
+        idx = links.link_idx
+        direction = links.link_out_dir
+        old = f.flatten(1)[direction, idx]
+        view = reflected.flatten(1)
+        view[direction, idx] = torch.where(valid, view[direction, idx], old)
+        f = reflected
     f = bounce_back_cells_3d(f, solid_mask)
     if free_slip_y and y_wall_mask is not None:
         f = free_slip_cells_3d(f, y_wall_mask, axis=1)
@@ -1556,9 +1625,8 @@ def free_surface_step(
     #   * gas link:  no mass flux (gas is a pressure boundary, not a liquid
     #     mass reservoir).
     # f_in is the pure streamed state (frozen pre-ABB in f_exchange); f_out is
-    # the local post-collision outgoing population.  LIQUID cells are never
-    # debited: their fill is pinned at 1 by definition (waLBerla never touches
-    # the liquid fill; the legacy paired bulk debit is removed).
+    # the local post-collision outgoing population. Full cells keep fill=1.
+    # The optional bulk update advances their tracked mass independently.
     iface_mask = flags == INTERFACE
     # neighbor_flags always computed in anti-bounce-back above (no None check)
     # For pull link q at x, the opposing outgoing population belongs to x
@@ -1590,6 +1658,14 @@ def free_surface_step(
         live_iface = from_iface & ~ii_dead
     mass_delta_interface = torch.where(live_iface, ii_weight * diff, torch.zeros_like(f))
     mass_delta = (mass_delta_liquid + mass_delta_interface).sum(0)
+    bulk_delta = None
+    if bulk_mass_exchange:
+        # A liquid cell exchanges one complete population difference with a
+        # liquid or interface neighbour. This is the opposite contribution of
+        # the reverse directed link, even when one endpoint is an interface.
+        bulk_links = liquid_pre.unsqueeze(0) & ((neighbor_flags == LIQUID) | (neighbor_flags == INTERFACE))
+        bulk_delta = torch.where(bulk_links, diff, 0.).sum(dim=0)
+        mass_delta = mass_delta + bulk_delta
     # The exchange increment is committed as-is (no clamp): over/undershoot is
     # the physical conversion trigger (fill > 1 + kappa / fill < -kappa) and
     # the redistribution/conversion pair below settles it conservatively.
@@ -1614,6 +1690,12 @@ def free_surface_step(
     # LIQUID pinned at 1 and GAS/SOLID at 0.  The interface fill is
     # deliberately unclamped so the conversion gates below read the true
     # over/undershoot (fill > 1 + kappa / fill < -kappa).
+    if stabilize_interface_pressure:
+        # The isothermal equilibrium is linear in density at fixed velocity.
+        # This shifts the pressure moment without relaxing the viscous stress.
+        measured, vx, vy, vz = macroscopic3d(f)
+        delta_rho = torch.where(iface_mask, rho_g_field - measured, 0.0)
+        f = f + equilibrium3d(delta_rho, vx, vy, vz)
     rho_new = f.sum(dim=0).clamp(min=1e-6)
     fill = torch.where(iface_mask, mass / rho_new, fill)
     fill = torch.where(liquid_pre, torch.ones_like(fill), fill)
@@ -1630,7 +1712,7 @@ def free_surface_step(
         mass_ledger["exchange"] = float(mass.sum())
         mass_ledger["exchange_liquid_delta"] = float(mass_delta_liquid.sum())
         mass_ledger["exchange_interface_delta"] = float(mass_delta_interface.sum())
-        mass_ledger["exchange_bulk_debit"] = 0.0
+        mass_ledger["exchange_bulk_debit"] = float(bulk_delta.sum()) if bulk_delta is not None else 0.0
         mass_ledger["exchange_gas_delta"] = 0.0
         mass_ledger["fill_mass_after_exchange"] = float((fill * rho_liquid).sum())
 
@@ -1659,8 +1741,8 @@ def free_surface_step(
                 abb_population_delta=float(abb_delta.sum()),
                 exchange_liquid_credit=float(mass_delta_liquid.sum()),
                 exchange_interface_credit=float(mass_delta_interface.sum()),
-                exchange_bulk_debit=0.0,
-                paired_liquid_interface_debit=paired_liquid_interface_debit,
+                exchange_bulk_debit=float(bulk_delta.sum()) if bulk_delta is not None else 0.0,
+                paired_liquid_interface_debit=paired_liquid_interface_debit or bulk_mass_exchange,
                 conversion_evidence=conversion_evidence,
             )
         if ownership_ledger is not None:
@@ -1670,7 +1752,7 @@ def free_surface_step(
                 flags=ownership_flags,
                 mass_delta_liquid=mass_delta_liquid,
                 liquid_interface_mask=from_liq,
-                paired_liquid_interface_debit=paired_liquid_interface_debit,
+                paired_liquid_interface_debit=paired_liquid_interface_debit or bulk_mass_exchange,
                 conversion_evidence=conversion_evidence,
                 abb_population_delta=float(abb_delta.sum()),
             )
@@ -1912,8 +1994,8 @@ def free_surface_step(
             abb_population_delta=float(abb_delta.sum()),
             exchange_liquid_credit=float(mass_delta_liquid.sum()),
             exchange_interface_credit=float(mass_delta_interface.sum()),
-            exchange_bulk_debit=0.0,
-            paired_liquid_interface_debit=paired_liquid_interface_debit,
+            exchange_bulk_debit=float(bulk_delta.sum()) if bulk_delta is not None else 0.0,
+            paired_liquid_interface_debit=paired_liquid_interface_debit or bulk_mass_exchange,
             conversion_evidence=plan.conversion_evidence,
         )
     if ownership_ledger is not None:
@@ -1923,7 +2005,7 @@ def free_surface_step(
             flags=ownership_flags,
             mass_delta_liquid=mass_delta_liquid,
             liquid_interface_mask=from_liq,
-            paired_liquid_interface_debit=paired_liquid_interface_debit,
+            paired_liquid_interface_debit=paired_liquid_interface_debit or bulk_mass_exchange,
             conversion_evidence=plan.conversion_evidence,
             abb_population_delta=float(abb_delta.sum()),
         )

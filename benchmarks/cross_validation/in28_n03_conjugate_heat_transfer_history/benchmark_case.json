@@ -1,0 +1,34 @@
+{
+  "scope": "Historical IN28-N03 double-distribution-function forced and natural convection and conjugate heat transfer. Its published report records both successful conservation checks and failed original heat-transfer/near-critical targets. The original machine outputs are missing and current scientific acceptance is unevaluated.",
+  "criteria": {
+    "original": "Original thresholds and individual verdicts are preserved in docs/reports/report_in28_n03_conjugate_ht.md, section \u2465."
+  },
+  "source": [
+    "development/verification/in28_n03_cht/run_in28_n03_validation.py",
+    "development/verification/in28_n03_cht/make_in28_n03_report.py",
+    "src/tensorlbm/conjugate_thermal/cases.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/reports/report_in28_n03_conjugate_ht.md",
+    "docs/modules/conjugate_thermal.md",
+    "development/verification/in28_n03_cht/README.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/reports/report_in28_n03_conjugate_ht.md",
+    "docs/M16921_CAVITY_STABILITY_ANCHOR_AUDIT.md",
+    "docs/architecture/migrations/in28-n03-cht-toolchain-2026-12-13.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The original delivery and inspected main tree retain the published numerical report without the generated source JSON and field arrays.",
+    "missing_original_results": [
+      "artifacts/in28_n03/summary.json",
+      "artifacts/in28_n03/case_a_cylinder.json",
+      "artifacts/in28_n03/case_b_cavity.json",
+      "artifacts/in28_n03/case_c_rac.json",
+      "artifacts/in28_n03/case_de_conjugate.json"
+    ]
+  }
+}

@@ -6,14 +6,14 @@ Measures, and writes ``artifacts/allen_cahn_r1_20261108/results.json``:
 * **A1** equilibrium profile is stationary: ``L_inf`` drift of ``tanh(s/W)``.
 * **A2** equilibrium thickness recovery: start at ``2W``, relax to ``W``.
 * **A3** driven travelling wave speed vs the analytic ``v = (3/2) M h xi``.
-* **H1** legacy stepper (git blob ``3c0ab6c1:src/tensorlbm/allen_cahn_lbm.py``)
+* **H1** legacy stepper (git blob ``3c0ab6c1d74ec527986c7ef54aeee846106a2728:src/tensorlbm/allen_cahn_lbm.py``)
   at its own default arguments - stability only.
 * **H2** rewritten stepper at the same default arguments - stability only.
 * **H3** static droplet: residual ``max|u|`` (spurious current) and the
   Young-Laplace pressure jump ``dp`` vs ``sigma/R``, for two density ratios.
 
 Every number in the JSON is produced here; nothing is transcribed by hand.
-Run:  PYTHONPATH=src python3 scripts/allen_cahn_verify_20261108.py
+Run:  PYTHONPATH=src python3 development/audit/m6394/allen_cahn_verify_20261108.py
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ import torch
 
 torch.set_num_threads(1)
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "src"))
 
 from tensorlbm.allen_cahn_lbm import (  # noqa: E402
@@ -147,7 +147,7 @@ def anchor_travelling_wave(mobility: float = 1.0, driving: float = 5.0e-4, steps
 def _legacy_module() -> types.ModuleType:
     """Import the pre-rewrite module text straight from git (no hand copying)."""
     source = subprocess.check_output(
-        ["git", "show", "3c0ab6c1:src/tensorlbm/allen_cahn_lbm.py"], cwd=REPO, text=True
+        ["git", "show", "3c0ab6c1d74ec527986c7ef54aeee846106a2728:src/tensorlbm/allen_cahn_lbm.py"], cwd=REPO, text=True
     )
     module = types.ModuleType("legacy_allen_cahn_lbm")
     module.__dict__["__name__"] = "tensorlbm._legacy_allen_cahn_lbm"

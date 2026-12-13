@@ -1,5 +1,5 @@
 {
-  "scope": "Existing confined DFG 2D-2 Re=100 pending matrix case; m23014 historical hypothesis audit and frozen inputs. No new acceptance.",
+  "scope": "Existing confined DFG 2D-2 Re=100 pending matrix case; m23014 historical hypothesis audit and frozen inputs. No new acceptance. m31820 adds a separate offline replay of the existing solver series with the original 5/12-period protocol and drag-only verdict. The force, pressure and native-run limitations in its report still apply.",
   "criteria": {
     "matrix_id": "cylinder_re100_dfg",
     "matrix_definition": "benchmarks/validation_matrix/BENCHMARK_REF_VS_GOT.json",
@@ -10,12 +10,17 @@
     "benchmarks/verified/cylinder/re100_dfg/make_report.py",
     "development/audit/m23014/analyse_m23014.py",
     "development/audit/m23014/audit_h3_h4.py",
-    "development/audit/m23014/make_doc.py"
+    "development/audit/m23014/make_doc.py",
+    "benchmarks/verified/cylinder/re100_dfg/recompute_m31820.py",
+    "development/verification/m31820/gen_figs.py",
+    "docs/m31820/run.py",
+    "docs/m31820/gen_figs.py"
   ],
   "config": [
     "development/audit/m23014/PREREG.json",
     "development/audit/m23014/DEVIATIONS.json",
-    "benchmarks/verified/cylinder/re100_dfg/artifacts/benchmark.json"
+    "benchmarks/verified/cylinder/re100_dfg/artifacts/benchmark.json",
+    "docs/m31820/case.json"
   ],
   "documentation": [
     "benchmarks/pending/cylinder_re100_dfg/README.md",
@@ -23,7 +28,9 @@
     "development/audit/m23014/README.md",
     "development/audit/m23014/REPORT.md",
     "development/audit/m28104/README.md",
-    "development/audit/m28104/REPORT.md"
+    "development/audit/m28104/REPORT.md",
+    "docs/m31820/report.md",
+    "development/verification/m31820/README.md"
   ],
   "reference_files": [
     "benchmarks/verified/cylinder/re100_dfg/REFERENCE.md"
@@ -82,7 +89,9 @@
     "development/audit/m23014/analysis.json",
     "development/audit/m23014/h3_h4_audit.json",
     "development/audit/m28104/cl_cd_table.json",
-    "development/audit/m28104/root_cause_verdict.json"
+    "development/audit/m28104/root_cause_verdict.json",
+    "docs/m31820/results.json",
+    "docs/m31820/verdict.json"
   ],
   "evidence": [
     "benchmarks/verified/cylinder/re100_dfg/artifacts/benchmark.json",
@@ -103,6 +112,13 @@
     "development/audit/m28104/m28104_dfg_cl_amp.png",
     "development/audit/m28104/reproduce_table.py",
     "development/audit/m28104/root_cause_isolate.py",
-    "development/audit/m28104/make_figs.py"
+    "development/audit/m28104/make_figs.py",
+    "docs/m31820/fig1_field.png",
+    "docs/m31820/fig2a_series.png",
+    "docs/m31820/fig2b_convergence.png",
+    "docs/m31630/field_D20.npz",
+    "docs/m31630/report.md",
+    "docs/m31630/verdict.json",
+    "docs/architecture/migrations/m31820-dfg-evidence-intake-2026-12-13.json"
   ]
 }

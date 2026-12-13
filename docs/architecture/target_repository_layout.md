@@ -6,6 +6,8 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [IN28-N03 conjugate heat-transfer ledger](migrations/in28-n03-cht-toolchain-2026-12-13.json) archives the verifier and renderer together, keeps the published report and module guide at their existing paths, and records the missing original output bundle.
+
 The [P127W2-N04 compressible-flow ledger](migrations/p127w2-n04-compressible-boom-toolchain-2026-12-11.json)
 places the airfoil runner with its case and archives the historical payload builder.
 The published command, report and six figures remain accessible. The original
@@ -379,6 +381,8 @@ The [Allen–Cahn pressure-evolution placement ledger](migrations/allen-cahn-pre
 
 The [m31561 papers and IBB evidence ledger](migrations/m31561-papers-and-ibb-evidence-2026-12-12.json) relocates the three creeping-sphere tools by case and restores the original IBB V5 receipts at their stable paths. The original creeping-sphere three-grid output is absent.
 
+The [m6394 Allen–Cahn R1 ledger](migrations/m6394-allen-cahn-r1-toolchain-2026-12-13.json) archives the verifier and renderer together and registers the report and missing original artifacts. The historical comparison uses the original Git-pinned solver.
+
 The [P151-N01 ledger](migrations/p151-n01-d3q27-report-2026-12-13.json) archives the original D3Q27 campaign generator and registers the published report, its missing outputs, and pending production validation.
 
 ## Existing first-level directory disposition
@@ -484,6 +488,8 @@ The [NACA0012 polar tool ledger](migrations/naca0012-polar-case-tools-2026-12-12
 places the six subsonic polar tools with the pending benchmark. The published
 reports and three referenced commands retain their paths. The original case
 grids, summary and figures remain unavailable in Git.
+
+The [m7466 Lee/Stefan toolchain ledger](migrations/m7466-lee-stefan-toolchain-2026-12-13.json) archives the historical campaign driver and renderer together, retains the published report URL, and records the missing original outputs.
 
 ## Second-level placement
 
@@ -593,6 +599,8 @@ The [Peskin and convolution audit archive ledger](migrations/peskin-and-conv-aud
 The [four historical board-audit case ledger](migrations/board-audit-four-case-discovery-2026-11-29.json) registers preserved phase and geometry evidence from distinct historical rounds, consolidates one byte-identical invalid historical report renderer into its frozen audit copy, and leaves unavailable runtime inputs and scientific acceptance explicit.
 
 The [early NEBB and sparse audit archive ledger](migrations/nebb-early-rounds-and-sparse-audits-2026-11-27.json) consolidates exact original audit copies, restores a discoverable archived figure, and archives two internal audit directories without altering formal solver algorithms.
+
+The [m31820 DFG case ledger](migrations/m31820-dfg-evidence-intake-2026-12-13.json) places the replay with the existing confined-cylinder case, keeps the published commands and reports reachable, and separates offline drag recomputation from a fresh solver run.
 
 ## Root files and rollout
 

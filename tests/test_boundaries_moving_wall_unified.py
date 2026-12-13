@@ -49,14 +49,15 @@ from tensorlbm.d2q9 import macroscopic as macro2  # noqa: E402
 DTYPE = torch.float64
 
 
-def _stream_local_2d(f: torch.Tensor) -> torch.Tensor:
-    """D2Q9 stream: periodic in x, no wrap in y, top edge specularly sealed.
+def _stream_local_2d(f: torch.Tensor, *, specular_walls: torch.Tensor | None = None) -> torch.Tensor:
+    """Stream periodically in x and refill incoming y populations at the walls.
 
     Mirrors the audit harness (artifacts/moving_wall_audit_20261108): the
     library ``solver.stream`` wraps both axes, which lets the far wall's
     swapped populations leak into the near wall and shifts the profile by
     ~2.3 cells (harness artefact, not an operator defect).
     """
+    reflected = f[OPP2] if specular_walls is None else specular_reflection(f, specular_walls, axis="y")
     out = torch.empty_like(f)
     for q in range(9):
         cx, cy = int(C2[q, 0]), int(C2[q, 1])
@@ -64,12 +65,12 @@ def _stream_local_2d(f: torch.Tensor) -> torch.Tensor:
         if cy > 0:
             gg = torch.empty_like(g)
             gg[1:, :] = g[:-1, :]
-            gg[0, :] = f[int(OPP2[q]), 0, :]
+            gg[0, :] = reflected[q, 0, :]
             out[q] = gg
         elif cy < 0:
             gg = torch.empty_like(g)
             gg[:-1, :] = g[1:, :]
-            gg[-1, :] = f[int(OPP2[q]), -1, :]
+            gg[-1, :] = reflected[q, -1, :]
             out[q] = gg
         else:
             out[q] = g
@@ -176,7 +177,7 @@ def test_unmasked_cells_untouched() -> None:
     out = bounce_back_moving_wall(f, mask, 0.03)
     assert torch.equal(out[:, 1:, :], f[:, 1:, :])
     corr = 6.0 * W2.view(9, 1, 1) * f.sum(0).unsqueeze(0) * (C2[:, 0].view(9, 1, 1) * 0.03)
-    assert torch.allclose(out[0], f[OPP2] + corr, rtol=0.0, atol=1e-13)
+    assert torch.allclose(out[:, 0, :], (f[OPP2] + corr)[:, 0, :], rtol=0.0, atol=1e-13)
 
 
 # ---------------------------------------------------------------------------
@@ -185,7 +186,7 @@ def test_unmasked_cells_untouched() -> None:
 
 
 def test_stokes_first_problem() -> None:
-    """u(y,t) = U erf(y / sqrt(4 nu t)); H=200, tau=0.8, t=9000 -> <3%."""
+    """u(y,t) = U erfc(y / sqrt(4 nu t)); H=200, tau=0.8, t=9000 -> <3%."""
     ny, nx = 200, 8
     tau = 0.8
     nu = (tau - 0.5) / 3.0
@@ -209,9 +210,10 @@ def test_stokes_first_problem() -> None:
     # closed-domain drift: the sealed top edge cannot absorb the wall-injected
     # momentum, so the profile carries a uniform drift D (documented artefact);
     # the operator is verified through the amplitude C and the shape residual.
-    A = torch.stack([torch.erf(y / delta), torch.ones_like(y)], dim=1)
+    stokes_profile = torch.erfc(y / delta)
+    A = torch.stack([stokes_profile, torch.ones_like(y)], dim=1)
     Cfit, Dfit = torch.linalg.lstsq(A, ux[1:, 0]).solution
-    resid = float((ux[1:, 0] - (Cfit * torch.erf(y / delta) + Dfit)).abs().max()) / U
+    resid = float((ux[1:, 0] - (Cfit * stokes_profile + Dfit)).abs().max()) / U
     amp_err = abs(float(Cfit) - U) / U
     print(f"[stokes1] C={float(Cfit):.6f} (U={U}) D={float(Dfit):.6f} "
           f"amp_err={amp_err:.3%} shape_resid={resid:.3%}")
@@ -268,21 +270,19 @@ def test_specular_free_slip_channel_relaxes_to_uniform() -> None:
     tau = 1.0
     U0 = 0.02
     amp = 0.004
-    yy = torch.arange(ny, dtype=DTYPE)
+    yy = torch.arange(ny, dtype=DTYPE).unsqueeze(1)
     f = eq2(
         torch.ones((ny, nx), dtype=DTYPE),
-        (U0 + amp * torch.sin(2 * math.pi * yy / ny)).repeat(1, nx),
+        (U0 + amp * torch.sin(2 * math.pi * yy / ny)).expand(ny, nx),
         torch.zeros((ny, nx), dtype=DTYPE),
     )
     top = torch.zeros((ny, nx), dtype=torch.bool)
     top[0, :] = True
     top[-1, :] = True
-    rho0, _, _ = macro2(f)
     f0_mean = float((f * C2[:, 0].view(9, 1, 1)).sum() / f.sum())
     for _ in range(3000):
         f_pre = solver.collide_bgk(f, tau)
-        f = _stream_local_2d(f_pre)
-        f = specular_reflection(f, top, axis="y")
+        f = _stream_local_2d(f_pre, specular_walls=top)
     rho, ux, uy = macro2(f)
     u_mean = float((ux * rho).sum() / rho.sum())
     assert abs(u_mean - f0_mean) <= 1e-10 * abs(f0_mean)
@@ -339,7 +339,7 @@ def test_couette_oracle_equivalence_and_profile() -> None:
     lin = float((us - (a + b * ys)).abs().max()) / U
     y_at_U = (U - a) / b
     y_at_0 = (-a) / b
-    exact_meas = U * (y_at_U - ys) / (y_at_U - y_at_0)
+    exact_meas = U * (y_at_0 - ys) / (y_at_0 - y_at_U)
     err_meas = float((us - exact_meas).abs().max()) / U
     y_bot, y_top = 0.5, ny - 0.5
     exact_half = U * (y_top - ys) / (y_top - y_bot)

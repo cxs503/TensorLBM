@@ -96,6 +96,27 @@ def test_mesh_quality_flags_no_folded_cells():
     assert q["n_folded"] <= 2
 
 
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize("profile", ["naca", "wedge"])
+def test_annulus_face_vectors_close_for_either_contour_winding(reverse, profile):
+    if profile == "naca":
+        x, y = kf.contour_loop(kf.naca0012_half_thickness, n_points=64)
+    else:
+        x, y = ta.diamond_loop(10.0)
+    if reverse:
+        x, y = x[::-1], y[::-1]
+    levels = kf.radial_levels_from_surface(24, 10.0, first_cell=0.006)
+    mesh = kf.build_annulus_mesh(x, y, levels)
+    for circumferential, radial in (
+        (mesh.iface_nx, mesh.jface_nx),
+        (mesh.iface_ny, mesh.jface_ny),
+    ):
+        i_faces = circumferential * mesh.iface_len
+        j_faces = radial * mesh.jface_len
+        net_face_vector = np.roll(i_faces, -1, axis=0) - i_faces + np.diff(j_faces, axis=1)
+        np.testing.assert_allclose(net_face_vector, 0.0, rtol=0.0, atol=2e-14)
+
+
 # ---------------------------------------------------------------------------
 # reference hierarchies
 # ---------------------------------------------------------------------------

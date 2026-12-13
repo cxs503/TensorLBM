@@ -2,7 +2,7 @@
 """Build the figure + report payload for the Allen-Cahn verification (m6394).
 
 Reads artifacts/allen_cahn_r1_20261108/results.json (written by
-scripts/allen_cahn_verify_20261108.py), renders fig1_anchors.png, and writes
+development/audit/m6394/allen_cahn_verify_20261108.py), renders fig1_anchors.png, and writes
 /tmp/report.json with every number injected programmatically (no hand copying).
 """
 
@@ -17,7 +17,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[3]
 ART = REPO / "artifacts" / "allen_cahn_r1_20261108"
 R = json.loads((ART / "results.json").read_text())
 
@@ -70,7 +70,7 @@ A1 网格 4×4×96、M=1.0、4000 步；A2 同网格、初值 W=8、8000 步；A
 相场输运改为显式 AC 更新 `step_allen_cahn_field`，Laplacian/梯度**复用**已被
 `tests/test_phasefield_common_operators.py` 覆盖的 `tensorlbm.phasefield.operators`；界面力由
 `(σ/W)(1−φ²)n̂`（无曲率）改为化学势 Korteweg 力 `μ∇φ`；流体步改为 ρ(φ) 入平衡态 + Guo 力。
-旧实现不从记忆里取数：脚本用 `git show 3c0ab6c1:src/tensorlbm/allen_cahn_lbm.py` 现场取旧 blob 运行。
+旧实现不从记忆里取数：脚本用 `git show 3c0ab6c1d74ec527986c7ef54aeee846106a2728:src/tensorlbm/allen_cahn_lbm.py` 现场取旧 blob 运行。
 全部为 CPU 单线程轻量算例（本机 load15≈125）。
 
 ## 3. 计算结果

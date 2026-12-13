@@ -173,6 +173,9 @@ def refine_bfl_q_with_triangles(
             keys = {
                 tuple(np.floor(origin).astype(np.int64)),
                 tuple(np.floor(destination).astype(np.int64)),
+                # On a mixed-sign diagonal the interior of the link occupies
+                # a third voxel, distinct from both floored endpoint voxels.
+                tuple(np.floor((origin + destination) / 2).astype(np.int64)),
             }
             candidates = sorted(
                 {triangle_index for key in keys for triangle_index in spatial_index.get(key, ())}

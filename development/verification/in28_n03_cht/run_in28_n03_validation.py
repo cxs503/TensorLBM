@@ -7,8 +7,8 @@ JSON per case plus a summary JSON, and renders the six-elements figures into
 
 Usage::
 
-    python scripts/run_in28_n03_validation.py --out artifacts/in28_n03
-    python scripts/run_in28_n03_validation.py --quick      # smoke / CI
+    python development/verification/in28_n03_cht/run_in28_n03_validation.py --out artifacts/in28_n03
+    python development/verification/in28_n03_cht/run_in28_n03_validation.py --quick      # smoke / CI
 
 Every number in the summary is computed here (nothing is typed by hand); the
 report generator reads the same JSON files.
@@ -26,7 +26,7 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 import torch  # noqa: E402
 
