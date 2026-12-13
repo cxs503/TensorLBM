@@ -53,7 +53,7 @@ Allen–Cahn（AC）方程是相场法里与 Cahn–Hilliard 并列的界面演�
 4. **判据先于动手**：A1/A2 阈 1%（厚度、L∞ 漂移 <0.01、界面位移 <0.05 格）；A3 阈 10%（行波渐近解，
    已在测试里写明为何不能当紧等式）；耦合步不设「能跑就算过」的判据，而是设**有限性判据**。
 5. 工具链：CPU 单线程（`torch.set_num_threads(1)`），本机 load15≈125 故全部为轻量算例；
-   结果由 `scripts/allen_cahn_verify_20261108.py` 程序化写入 `artifacts/allen_cahn_r1_20261108/results.json`。
+   结果由 `development/audit/m6394/allen_cahn_verify_20261108.py` 程序化写入 `artifacts/allen_cahn_r1_20261108/results.json`。
 
 ## 3. 计算结果（全部由脚本注入，零手抄）
 
@@ -73,7 +73,7 @@ Allen–Cahn（AC）方程是相场法里与 Cahn–Hilliard 并列的界面演�
 
 ## 4. 结果图
 
-`artifacts/allen_cahn_r1_20261108/fig1_anchors.png`（两联图，由 `scripts/allen_cahn_report_20261108.py`
+`artifacts/allen_cahn_r1_20261108/fig1_anchors.png`（两联图，由 `development/audit/m6394/allen_cahn_report_20261108.py`
 从 results.json 生成）：(a) A1/A2 的厚度随步数演化，两条曲线分别从 W=4（解析剖面）与 W=8（2 倍过厚）
 收敛到 ξ=4；(b) A3 实测速度 vs 解析 3/2·M·h·ξ 的对比柱+误差标注。场量云图**未提供**：本单验证的是
 1-D 相场内核（横向均匀，云图无信息量），耦合液滴算例不收敛，画云图等于展示 NaN。
@@ -116,6 +116,7 @@ Allen–Cahn（AC）方程是相场法里与 Cahn–Hilliard 并列的界面演�
   `free_energy_parameters`、`interface_profile_1d`、`measure_interface_width`、`laplace_pressure_jump`）
 * 测试：`tests/test_allen_cahn_phasefield.py`（7 例，13.65 s，`PYTHONPATH=src python3 -m pytest` 全绿）
 * 工件：`artifacts/allen_cahn_r1_20261108/{results.json, fig1_anchors.png}`
-* 复现：`PYTHONPATH=src python3 scripts/allen_cahn_verify_20261108.py`
+* 复现：`PYTHONPATH=src python3 development/audit/m6394/allen_cahn_verify_20261108.py`
 * 旧实现基线：脚本用 `git show 3c0ab6c1:src/tensorlbm/allen_cahn_lbm.py` 现场取旧 blob 运行，
   不含任何手抄数字。
+* [工具链与历史证据说明](../development/audit/m6394/README.md)记录浅克隆所需的基线提交、输出路径与原始文件缺项。
