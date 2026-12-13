@@ -2,7 +2,7 @@
 
 > 战役节点 p80w2-n01 · TensorLBM · 热多相流·相变传热（蒸发/冷凝）
 > 产物：`src/tensorlbm/phase_change/`、`tests/test_phase_change_lee.py`、
-> `scripts/run_phase_change_lee.py`、`scripts/report_phase_change_lee.py`、
+> `development/verification/m7466_lee_stefan/run_phase_change_lee.py`、`development/verification/m7466_lee_stefan/report_phase_change_lee.py`、
 > `artifacts/phase_change_lee/`（`campaign.json` = 全部原始序列与判据、`results/*.json` = 单算例缓存、`figures/*.png`、`results.md`）
 
 ## 1. 案例与物理背景

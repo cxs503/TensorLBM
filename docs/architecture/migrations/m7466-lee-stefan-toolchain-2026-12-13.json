@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "base_main": "ab37d04b2092e98c3e20115e286daec096a1c5e3",
+  "base_main_tree": "3dab6de2429401d8ba651baf65dd4aa0166193a2",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 287,
+  "tracked_scripts_after": 285,
+  "entries": [
+    {
+      "original": {
+        "path": "scripts/run_phase_change_lee.py",
+        "size_bytes": 15720,
+        "git_blob": "9f61f035dceb354406127f35f5df85499593b441",
+        "sha256": "176649e2914428a476d73ac772c51b92c1806f91e04aecec60ac4c1b1b091d76"
+      },
+      "candidate": {
+        "path": "development/verification/m7466_lee_stefan/run_phase_change_lee.py",
+        "size_bytes": 15788,
+        "git_blob": "7abc5d78edb8ea07e8dd0cc159235fd919e688ba",
+        "sha256": "54d47d24802d6ac9c54cb164936a50198423a1a9978b249a7fb1a7799b19099e"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ab37d04b2092e98c3e20115e286daec096a1c5e3/scripts/run_phase_change_lee.py"
+    },
+    {
+      "original": {
+        "path": "scripts/report_phase_change_lee.py",
+        "size_bytes": 10632,
+        "git_blob": "9339bb0a381eaf756458de9569d2391f35d47bd8",
+        "sha256": "fc6be0c2e01da03947b1281944335086a9a49c56b3b6081d9342ffad52eaf6db"
+      },
+      "candidate": {
+        "path": "development/verification/m7466_lee_stefan/report_phase_change_lee.py",
+        "size_bytes": 10632,
+        "git_blob": "9339bb0a381eaf756458de9569d2391f35d47bd8",
+        "sha256": "fc6be0c2e01da03947b1281944335086a9a49c56b3b6081d9342ffad52eaf6db"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ab37d04b2092e98c3e20115e286daec096a1c5e3/scripts/report_phase_change_lee.py"
+    },
+    {
+      "original": {
+        "path": "docs/phase_change_lee.md",
+        "size_bytes": 7307,
+        "git_blob": "a6d091ffcd0309f8fc14a4ba535c1f0b87454dcd",
+        "sha256": "036cdd647a5bde0369ae443459de9862138408ad258130d4dc3c6f122a194f76"
+      },
+      "candidate": {
+        "path": "docs/phase_change_lee.md",
+        "size_bytes": 7375,
+        "git_blob": "0d725908ba3e59c8cfa4a758cca0165610b8726a",
+        "sha256": "85c992f206c1a32e178dda15100dba21b4fe2aee859d5b73be2514bc0f86369c"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ab37d04b2092e98c3e20115e286daec096a1c5e3/docs/phase_change_lee.md"
+    }
+  ],
+  "compatibility": {
+    "published_report": "docs/phase_change_lee.md",
+    "old_command_revision": "ab37d04b2092e98c3e20115e286daec096a1c5e3",
+    "working_directory": "Repository root with PYTHONPATH=src or the installed package",
+    "dependencies": [
+      "NumPy",
+      "SciPy",
+      "Matplotlib for rendering",
+      "canonical src/tensorlbm/phase_change"
+    ],
+    "commands": [
+      "development/verification/m7466_lee_stefan/run_phase_change_lee.py",
+      "development/verification/m7466_lee_stefan/report_phase_change_lee.py"
+    ],
+    "resume_cache": "artifacts/phase_change_lee/results/",
+    "original_unavailable_outputs": [
+      "artifacts/phase_change_lee/campaign.json",
+      "artifacts/phase_change_lee/results.md",
+      "artifacts/phase_change_lee/figures/fig1_planar_stefan.png",
+      "artifacts/phase_change_lee/figures/fig2_bubble_growth.png",
+      "artifacts/phase_change_lee/figures/fig3_coefficients.png",
+      "artifacts/phase_change_lee/figures/fig4_field_profile.png",
+      "artifacts/phase_change_lee/results/"
+    ],
+    "renderer_platform_payload": "/tmp/report.json",
+    "scientific_acceptance": "not_evaluated"
+  }
+}
