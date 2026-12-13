@@ -205,6 +205,128 @@ def study_recovery(out: Path, nx: int, ny: int, steps: int) -> dict[str, Any]:
     return result
 
 
+class _InsufficientTimedSaves(CheckpointError):
+    """The step budget ended before the second real timer-driven save."""
+
+
+def _measure_timing_arms(
+    out: Path,
+    nx: int,
+    ny: int,
+    steps: int,
+    intervals_s: list[float],
+    reps: int,
+    *,
+    reset_cases: bool,
+) -> tuple[list[dict[str, Any]], list[float]]:
+    rows = []
+    step_times: list[float] = []
+    for interval_s in intervals_s:
+        case = out / "cases" / f"overhead_{interval_s:g}s"
+        ck_times: list[float] = []
+        arm_bases: list[float] = []
+        last = None
+        for rep in range(reps):
+            # A/B order alternates between repetitions so a monotone host drift
+            # (other jobs on the machine) does not load onto the checkpoint arm.
+            ckpt_first = rep % 2 == 1
+
+            def _run_base() -> float:
+                sim0 = taylor_green(nx, ny)
+                t0 = time.perf_counter()
+                sim0.run(steps)
+                return time.perf_counter() - t0
+
+            def _run_ckpt() -> tuple[float, Any]:
+                sim = taylor_green(nx, ny)
+                # A repeated sample or a retried timing study starts a fresh trajectory.
+                sim.enable_checkpointing(
+                    case,
+                    interval_hours=interval_s / 3600.0,
+                    dual_backup=True,
+                    force_restart=reset_cases or rep > 0,
+                )
+                t0 = time.perf_counter()
+                sim.run_with_checkpointing(steps)
+                return time.perf_counter() - t0, sim
+
+            if ckpt_first:
+                t_ck, sim = _run_ckpt()
+                base = _run_base()
+            else:
+                base = _run_base()
+                t_ck, sim = _run_ckpt()
+            arm_bases.append(base)
+            step_times.append(base / steps)
+            ck_times.append(t_ck)
+            last = sim
+            if len(last.checkpoints.receipts) < 2:
+                raise _InsufficientTimedSaves(
+                    f"timing case {case.name}, repetition {rep + 1}: expected two automatic "
+                    f"saves in {steps} steps, recorded {len(last.checkpoints.receipts)}"
+                )
+        receipts = last.checkpoints.receipts
+        measured = sorted(r.elapsed_hours for r in receipts[:-1]) or sorted(
+            r.elapsed_hours for r in receipts
+        )
+        median_h = measured[len(measured) // 2] if measured else float("nan")
+        step_time = sorted(step_times)[len(step_times) // 2]
+        ck_median = sorted(ck_times)[len(ck_times) // 2]
+        base_median = sorted(arm_bases)[len(arm_bases) // 2]
+        rows.append(
+            {
+                "interval_s": interval_s,
+                "interval_hours": interval_s / 3600.0,
+                "reps": reps,
+                "checkpoints": len(receipts),
+                "expected_checkpoints": steps * step_time / interval_s,
+                "base_wall_s_median": base_median,
+                "ckpt_wall_s_median": ck_median,
+                "overhead_pct": (ck_median / base_median - 1.0) * 100.0,
+                "median_measured_interval_hours": median_h,
+                "median_measured_interval_s": median_h * 3600.0,
+                "interval_rel_err_pct": (median_h - interval_s / 3600.0)
+                / (interval_s / 3600.0)
+                * 100.0,
+                "timer_excess_steps": (median_h * 3600.0 - interval_s) / step_time,
+                "step_time_s": step_time,
+                "base_wall_cv_pct": (
+                    statistics.pstdev(arm_bases) / statistics.fmean(arm_bases) * 100.0
+                    if len(arm_bases) > 1
+                    else 0.0
+                ),
+                "checkpoint_bytes": receipts[-1].primary_bytes if receipts else 0,
+                "cases": str(case),
+                "step": last.step_count,
+            }
+        )
+
+    return rows, step_times
+
+
+def _measure_timing_with_retries(
+    out: Path, nx: int, ny: int, steps: int, intervals_s: list[float], reps: int
+) -> tuple[int, list[dict[str, Any]], list[float], list[dict[str, Any]]]:
+    # A slow pilot can underestimate the throughput of the measured arms.
+    # Discard incomplete timing samples and rerun all arms at the larger budget
+    # so every retained baseline and checkpoint repetition uses the same steps.
+    retries = []
+    max_attempts = 3
+    for attempt in range(max_attempts):
+        try:
+            rows, step_times = _measure_timing_arms(
+                out, nx, ny, steps, intervals_s, reps, reset_cases=bool(retries)
+            )
+            return steps, rows, step_times, retries
+        except _InsufficientTimedSaves as exc:
+            if attempt == max_attempts - 1:
+                raise
+            retries.append({"steps": steps, "reason": str(exc)})
+            steps *= 2
+
+    raise AssertionError("timing measurement did not run")
+
+
 def study_overhead(
     out: Path,
     nx: int,
@@ -235,88 +357,9 @@ def study_overhead(
     target_wall_s = 2.5 * max(intervals_s)
     steps = max(steps, math.ceil(steps * target_wall_s / pilot_wall_s))
 
-    rows = []
-    base_times: list[float] = []
-    step_times: list[float] = []
-    for interval_s in intervals_s:
-        case = out / "cases" / f"overhead_{interval_s:g}s"
-        ck_times: list[float] = []
-        arm_bases: list[float] = []
-        last = None
-        for rep in range(reps):
-            # A/B order alternates between repetitions so a monotone host drift
-            # (other jobs on the machine) does not load onto the checkpoint arm.
-            ckpt_first = rep % 2 == 1
-
-            def _run_base() -> float:
-                sim0 = taylor_green(nx, ny)
-                t0 = time.perf_counter()
-                sim0.run(steps)
-                return time.perf_counter() - t0
-
-            def _run_ckpt() -> tuple[float, Any]:
-                sim = taylor_green(nx, ny)
-                # rep > 0 reuses the case directory: force_restart keeps every rep an
-                # independent trajectory from the same initial condition.
-                sim.enable_checkpointing(
-                    case,
-                    interval_hours=interval_s / 3600.0,
-                    dual_backup=True,
-                    force_restart=(rep > 0),
-                )
-                t0 = time.perf_counter()
-                sim.run_with_checkpointing(steps)
-                return time.perf_counter() - t0, sim
-
-            if ckpt_first:
-                t_ck, sim = _run_ckpt()
-                base = _run_base()
-            else:
-                base = _run_base()
-                t_ck, sim = _run_ckpt()
-            base_times.append(base)
-            arm_bases.append(base)
-            step_times.append(base / steps)
-            ck_times.append(t_ck)
-            last = sim
-            if len(last.checkpoints.receipts) < 2:
-                raise CheckpointError(
-                    f"timing case {case.name}, repetition {rep + 1}: expected two automatic "
-                    f"saves in {steps} steps, recorded {len(last.checkpoints.receipts)}"
-                )
-        receipts = last.checkpoints.receipts
-        measured = sorted(r.elapsed_hours for r in receipts[:-1]) or sorted(
-            r.elapsed_hours for r in receipts
-        )
-        median_h = measured[len(measured) // 2] if measured else float("nan")
-        step_time = sorted(step_times)[len(step_times) // 2]
-        ck_median = sorted(ck_times)[len(ck_times) // 2]
-        base_median = sorted(arm_bases)[len(arm_bases) // 2]
-        rows.append(
-            {
-                "interval_s": interval_s,
-                "interval_hours": interval_s / 3600.0,
-                "reps": reps,
-                "checkpoints": len(receipts),
-                "expected_checkpoints": steps * step_time / interval_s,
-                "base_wall_s_median": base_median,
-                "ckpt_wall_s_median": ck_median,
-                "overhead_pct": (ck_median / base_median - 1.0) * 100.0,
-                "median_measured_interval_hours": median_h,
-                "median_measured_interval_s": median_h * 3600.0,
-                "interval_rel_err_pct": (median_h - interval_s / 3600.0) / (interval_s / 3600.0) * 100.0,
-                "timer_excess_steps": (median_h * 3600.0 - interval_s) / step_time,
-                "step_time_s": step_time,
-                "base_wall_cv_pct": (
-                    statistics.pstdev(arm_bases) / statistics.fmean(arm_bases) * 100.0
-                    if len(arm_bases) > 1
-                    else 0.0
-                ),
-                "checkpoint_bytes": receipts[-1].primary_bytes if receipts else 0,
-                "cases": str(case),
-                "step": last.step_count,
-            }
-        )
+    steps, rows, step_times, retries = _measure_timing_with_retries(
+        out, nx, ny, steps, intervals_s, reps
+    )
 
     # automatic (wall-clock) path restart: resume from the newest autosave of the
     # shortest-interval arm and finish the trajectory, compare against continuous.
@@ -362,6 +405,7 @@ def study_overhead(
         "requested_steps": requested_steps,
         "steps": steps,
         "pilot_wall_s": pilot_wall_s,
+        "timing_retries": retries,
         "rows": rows,
         "auto_restart": auto,
         "single_checkpoint_write_s": single_write,

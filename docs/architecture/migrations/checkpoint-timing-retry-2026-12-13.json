@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "base_main": "91dd4d98cce79f52d7710974ab72b3e21a194829",
+  "base_main_tree": "13eaf3e32418c6e5797374c73fa608ab5ae90716",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "benchmarks/xval_job_checkpoint/run_xval.py",
+      "new_path": "benchmarks/xval_job_checkpoint/run_xval.py",
+      "original_git_blob": "88b35e566cf687422b1cf5c1983f45cc322c0ca1",
+      "original_sha256": "9724a6d04520666f6c8919317a75933c8178e38a8144557414d25ae65f685cbf",
+      "current_sha256": "7c6ab5bf4386cfd05b80e61f1eb4db1d23178d1a6578a5d26588e6a855a7f14f",
+      "runtime_dependencies": [
+        "torch",
+        "matplotlib",
+        "tensorlbm.job_checkpoint"
+      ]
+    }
+  ],
+  "ci_failure": {
+    "url": "https://github.com/cxs503/TensorLBM/actions/runs/49079138197/job/150969917851",
+    "scope": "Six setup errors share one subprocess failure: the 2 s timing arm observed one of the two required automatic saves after 10419 steps."
+  },
+  "compatibility": {
+    "change": "On insufficient autosaves only, discard the incomplete timing samples and double the common baseline/checkpoint step budget for a fresh full attempt. At most two retries. Other exceptions are propagated.",
+    "outputs": [
+      "summary.json",
+      "BENCHMARK_REF_VS_GOT.json",
+      "CHECKPOINT_MANIFEST.json",
+      "repro.sh"
+    ],
+    "thresholds": "Existing per-repetition two-save requirement, timer acceptance criteria and all solver/restart checks are unchanged.",
+    "real_short_budget_probe": {
+      "grid": [
+        32,
+        32
+      ],
+      "requested_timing_steps": 180,
+      "actual_timing_steps": 360,
+      "intervals_s": [
+        0.02052528479980538,
+        0.04412936231958156
+      ],
+      "recorded_attempts": [
+        {
+          "steps": 180,
+          "reason": "timing case overhead_0.0441294s, repetition 1: expected two automatic saves in 180 steps, recorded 1"
+        }
+      ],
+      "final_autosaves_by_interval": [
+        6,
+        2
+      ],
+      "receipt_sha256": "46ae4bb4d4763524940abd9d2ff754730b74821fb3ca03c9c0d53d280af6877c"
+    }
+  },
+  "scientific_acceptance": "Checkpoint benchmark software compatibility. No fluid-physics algorithm or new scientific qualification."
+}
