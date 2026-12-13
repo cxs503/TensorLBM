@@ -36,7 +36,6 @@ These tests lock that behaviour in:
 
 from __future__ import annotations
 
-import numpy as np
 import torch
 
 from tensorlbm.boundaries import compute_obstacle_forces
@@ -62,7 +61,9 @@ def test_wet_node_zero_on_free_stream_equilibrium_with_rest_body():
     rho = torch.ones((ny, nx))
     f = equilibrium(rho, torch.full_like(rho, U_IN), torch.zeros_like(rho))
     solid = _circle_mask(nx, ny, 8.0, 8.0, 3.0)
-    f = torch.where(solid.unsqueeze(0), equilibrium(rho, torch.zeros_like(rho), torch.zeros_like(rho)), f)
+    f = torch.where(
+        solid.unsqueeze(0), equilibrium(rho, torch.zeros_like(rho), torch.zeros_like(rho)), f
+    )
 
     fx, fy = momentum_exchange_wet_node_2d(f, solid)
     assert fx == 0.0
@@ -79,7 +80,9 @@ def test_wet_node_agrees_with_pair_estimator_on_cylinder():
 
     rho = torch.ones((ny, nx))
     f = equilibrium(rho, torch.full_like(rho, U_IN), torch.zeros_like(rho))
-    f = torch.where(solid.unsqueeze(0), equilibrium(rho, torch.zeros_like(rho), torch.zeros_like(rho)), f)
+    f = torch.where(
+        solid.unsqueeze(0), equilibrium(rho, torch.zeros_like(rho), torch.zeros_like(rho)), f
+    )
 
     fx_wet = fx_pair = fx_legacy = 0.0
     for _ in range(1500):
@@ -121,7 +124,7 @@ def test_wet_node_reproduces_analytic_poiseuille_wall_shear():
     bottom = torch.zeros((ny, nx), dtype=torch.bool)
     bottom[0:2, :] = True
     top = torch.zeros((ny, nx), dtype=torch.bool)
-    top[ny - 2: ny, :] = True
+    top[ny - 2 : ny, :] = True
     solid = bottom | top
 
     f = equilibrium(rho, torch.zeros_like(rho), torch.zeros_like(rho))

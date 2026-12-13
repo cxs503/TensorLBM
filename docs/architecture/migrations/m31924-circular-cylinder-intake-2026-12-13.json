@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "base_main": "b80a30e1d374a355d09936ec99b8571e8dceac77",
+  "base_main_tree": "4c2b00a72bccad7cb07f732dd21643ae372f3a95",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "entries": [],
+  "intake": {
+    "case_id": "campaign:LBM-CYL-DRAG-RE100",
+    "manifest": "benchmarks/LBM-CYL-DRAG-RE100/benchmark_case.json",
+    "source_pr": 3443
+  },
+  "original_evidence": [
+    {
+      "path": "benchmarks/LBM-CYL-DRAG-RE100/case.json",
+      "original_git_blob": "0189036ca3b280fea1ae31b2182596e6759fe396",
+      "original_sha256": "8953c162fda6aaec9245c15f16a83b310cbeeb3ea90ed8da49347cc3e69bd21a",
+      "current_sha256": "8953c162fda6aaec9245c15f16a83b310cbeeb3ea90ed8da49347cc3e69bd21a"
+    },
+    {
+      "path": "benchmarks/LBM-CYL-DRAG-RE100/verdict.json",
+      "original_git_blob": "a123820350716bf81bdb6a46ea33093f013f7075",
+      "original_sha256": "1aec83961a09b80b055d533fc449b9a9cb060fdda874f27ba9627b4614ffe771",
+      "current_sha256": "1aec83961a09b80b055d533fc449b9a9cb060fdda874f27ba9627b4614ffe771"
+    },
+    {
+      "path": "benchmarks/LBM-CYL-DRAG-RE100/run.py",
+      "original_git_blob": "649b44aeea10d5fa767a0a9383c7d11e4eed9e15",
+      "original_sha256": "57b3754706cd5405c61c3652a27471508fde3b598877793375b7aa6a255667a7",
+      "current_sha256": "57b3754706cd5405c61c3652a27471508fde3b598877793375b7aa6a255667a7"
+    },
+    {
+      "path": "docs/m31924/REPORT.md",
+      "original_git_blob": "d38ef9d4d69299363fccc3f1ea52c0737fb2818f",
+      "original_sha256": "f6eb79f8edf8ac6fc7012607b061b3e28b7fa80245a2e5cd6a722df1d943dfed",
+      "current_sha256": "f6eb79f8edf8ac6fc7012607b061b3e28b7fa80245a2e5cd6a722df1d943dfed"
+    }
+  ],
+  "lint_repair": {
+    "updated_files": [
+      {
+        "path": "benchmarks/LBM-CYL-DRAG-RE100/make_figures.py",
+        "original_git_blob": "f4c74191ff1aca80dd91c908cb3774828c95f1d3",
+        "original_sha256": "0a6558e2dc122da1f4774890d3fec5b5b8c893bd16fbb9a74d4c507a13dce3c5",
+        "current_sha256": "03d08064b1b324a00de3931619508f48d3cd41df1730449e52962896918a2b9d"
+      },
+      {
+        "path": "benchmarks/LBM-CYL-DRAG-RE100/sensitivity.py",
+        "original_git_blob": "3f32a40f69be72753a03cc660ff64ff0b7af5a45",
+        "original_sha256": "acc73244f1d46410c194698e4d342fd0f110e8469a4b87a75c0096b7fba51f62",
+        "current_sha256": "7ea5e2cacfa351c39aeb071d813fd8e4e74ea87339e30c09c193c6c337947607"
+      },
+      {
+        "path": "src/tensorlbm/momentum_exchange.py",
+        "original_git_blob": "3b3786d8dcd8d734b8defaaf696a4a39f0c8bc70",
+        "original_sha256": "108433398af802e427b84f2ce5550d3ed8086b6cdc56a56818a5e8e548b7959b",
+        "current_sha256": "2f91ef3e6fef91568cccd1e16cb1f04139d27fc5fef170cdff8ce01dd8018342"
+      },
+      {
+        "path": "tests/test_cyl_drag_estimator_2d.py",
+        "original_git_blob": "93216d19d1edb32ad6a8ba4ee11a58a14df11ca9",
+        "original_sha256": "1b789dc6bd593f3435c2b811992419cfc17864e99f753d7265fc17d2f52a278c",
+        "current_sha256": "054f03cb99502f9e141d13b18e0cf53c1fd01714bcfb46dcd2d8f9eb5cf78ed6"
+      },
+      {
+        "path": "tests/test_momentum_exchange_2d.py",
+        "original_git_blob": "6e81a26a0bca1381cc7572b29dfcfa014617a0ff",
+        "original_sha256": "f1423cab935a16257fe00f950c3270ac35d001fe131247e1d976d255b11faba1",
+        "current_sha256": "f38b8169c76eac1835424daf9db957ae79975407a1cea576db0c39fe97d94f57"
+      }
+    ],
+    "verified_equivalence": "The figure and sensitivity scripts have identical Python ASTs. The solver module AST is identical after normalizing adjacent imports from the same d2q9 module. Test changes remove an unused import and two unused assignments. All assertion thresholds stay as committed."
+  },
+  "evidence_gaps": {
+    "raw_full_run_and_cluster_logs": "The source PR and main contain the historical report, case and failed verdict. The raw run series, checkpoint and cluster logs needed to isolate the reported loong64 failure are not present.",
+    "root_cause": "The original report attributes the failure to the host. Attribution remains unverified and is not adopted as a current conclusion."
+  },
+  "scientific_acceptance": "not_evaluated",
+  "focused_cpu_regression": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m pytest -q tests/test_cyl_drag_estimator_2d.py tests/test_momentum_exchange_2d.py",
+    "environment": "x86_64, torch 2.15.0+cpu",
+    "base": {
+      "passed": 5,
+      "failed": 2
+    },
+    "candidate": {
+      "passed": 5,
+      "failed": 2
+    },
+    "matching_failures": [
+      {
+        "test": "test_wet_node_agrees_with_pair_estimator_on_cylinder",
+        "relative_error_pct": 31.152,
+        "limit_pct": 5
+      },
+      {
+        "test": "test_wet_node_reproduces_analytic_poiseuille_wall_shear",
+        "relative_error_pct": 27.45,
+        "limit_pct": 5
+      }
+    ]
+  }
+}
