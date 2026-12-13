@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Consolidate all AMR sphere drag validation runs (3 routes + combo + controls)
 into one evidence record with source hashes."""
+
 from __future__ import annotations
 
 import argparse
@@ -32,24 +33,24 @@ def main() -> None:
         sources.append({"path": str(path), "sha256": _sha256_file(path)})
         result = record.get("result", {})
         config = record.get("configuration", {})
-        records.append({
-            "file": path.name,
-            "schema": record.get("schema"),
-            "status": record.get("status"),
-            "case": record.get("case"),
-            "cd_control_volume": result.get("cd_control_volume"),
-            "reference_cd": result.get("reference_cd"),
-            "reference_error_pct": result.get("reference_error_pct"),
-            "cell_saving_fraction": config.get("cell_saving_fraction"),
-            "max_reflux_residual": result.get("max_reflux_residual"),
-            "wall_time_s": result.get("wall_time_s"),
-            "mean_patch_count": result.get("mean_patch_count"),
-            "sphere_solid_covered_fraction": result.get(
-                "sphere_solid_covered_fraction"
-            ),
-            "configuration": config,
-            "sources": sources,
-        })
+        records.append(
+            {
+                "file": path.name,
+                "schema": record.get("schema"),
+                "status": record.get("status"),
+                "case": record.get("case"),
+                "cd_control_volume": result.get("cd_control_volume"),
+                "reference_cd": result.get("reference_cd"),
+                "reference_error_pct": result.get("reference_error_pct"),
+                "cell_saving_fraction": config.get("cell_saving_fraction"),
+                "max_reflux_residual": result.get("max_reflux_residual"),
+                "wall_time_s": result.get("wall_time_s"),
+                "mean_patch_count": result.get("mean_patch_count"),
+                "sphere_solid_covered_fraction": result.get("sphere_solid_covered_fraction"),
+                "configuration": config,
+                "sources": sources,
+            }
+        )
 
     evidence = {
         "schema": "tensorlbm-amr-sphere-all-routes-validation-v1",

@@ -505,6 +505,8 @@ The [MPI Taylor–Green reference audit placement ledger](migrations/mpi-tgv-ref
 
 The [channel DNS assessor placement ledger](migrations/channel3d-dns-assessor-placement-2026-12-13.json) places the assessor in the channel transition Benchmark with format-only edits and updates its two existing launchers.
 
+The [AMR sphere consolidation tool ledger](migrations/amr-sphere-consolidators-placement-2026-12-13.json) places two archival consolidators in their existing Benchmark and records a CPU compatibility replay.
+
 The [Taylor–Green R2 driver placement ledger](migrations/r2-selection-driver-placement-2026-12-13.json) places the staged reproducer in its registered case. The analytic anchor and historical reports retain separate evidence and the figure renderer stays at its existing location.
 
 The [KPI-QC-RECHECK renderer ledger](migrations/kpi-qc-recheck-renderer-2026-12-13.json)

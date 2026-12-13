@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "base_main": "1def1b757f8ecd740fd1fc575b22adc8b44c7d38",
+  "base_main_tree": "35b3b42cb85f657ee5b718d54230a4e1b49fbe76",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_count": {
+    "before": 265,
+    "after": 263
+  },
+  "case_id": "campaign:amr_sphere_route_history",
+  "entries": [
+    {
+      "old_path": "scripts/consolidate_amr_sphere_all_routes.py",
+      "new_path": "benchmarks/amr_sphere_route_history/tools/consolidate_amr_sphere_all_routes.py",
+      "original_git_blob": "63990fbdf21f07d97671740c06aac46e27a17d32",
+      "original_sha256": "30725368372264d04ee4b80c04d24a59e28e3da84acab62c6192bbf4d33245be",
+      "original_size_bytes": 3409,
+      "current_sha256": "d49821eb5df3d8e6d54ebe3acae98b1a5a589acee0b57cb04ef12f5a317f9a2f",
+      "change": "Ruff formatting only. Python AST is identical.",
+      "compatibility_json_sha256": "7251e301afa749d321aab90c6bdfc4ab087b18db8c675e944f59ea331f59fafc"
+    },
+    {
+      "old_path": "scripts/consolidate_amr_sphere_evidence.py",
+      "new_path": "benchmarks/amr_sphere_route_history/tools/consolidate_amr_sphere_evidence.py",
+      "original_git_blob": "7c37e92d3a6b0e197ec8b67731b6c373624cf376",
+      "original_sha256": "3c44d918977b1132753a08280a33872486f3dc35ff03506fccb358042f1cd2ac",
+      "original_size_bytes": 3553,
+      "current_sha256": "d675368c68d73649450ba3a884e42d8b24d327fc447d739d8e7c1bbd978f6dfe",
+      "change": "Ruff formatting only. Python AST is identical.",
+      "compatibility_json_sha256": "4294013ec3a8acec86f977e242bc2bb5674dcbd15f3b4fd14d08245f8289ee0d"
+    }
+  ],
+  "maintained_consumers": [
+    "benchmarks/amr_sphere_route_history/benchmark_case.json",
+    "benchmarks/amr_sphere_route_history/README.md"
+  ],
+  "published_results_sha256": {
+    "docs/evidence/amr-sphere-all-routes-r1.json": "bad08e1ee40338b1aa46665ff2f3ffa4d7a27257097eae4b54e34aea7c307868",
+    "docs/evidence/amr-sphere-drag-validation-r1.json": "e8c73b87c65fb54ad6e4009975b6bea6d66237718fd97d5b10baa8e520d69e0e"
+  },
+  "compatibility": {
+    "input": "benchmarks/amr_sphere_route_history/evidence/cli-compatibility-2026-12-13/cpu-probe.json",
+    "input_sha256": "17c4d7a7a78713480e33fd49e3a135f3749578a9eb5366094c75599d40b161fd",
+    "producer": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python examples/amr_sphere_drag_validate.py --device cpu --nx 42 --ny 32 --nz 32 --radius 3 --steps 12 --warmup-steps 3 --ramp-steps 2 --wall-margin 3 --wake-cells 7 --sponge-width 4 --cv-margin 2 --report-interval 4 --output benchmarks/amr_sphere_route_history/evidence/cli-compatibility-2026-12-13/cpu-probe.json",
+    "description": "Original and relocated tools receive the same real CPU output. Each pair exits zero and produces byte-identical JSON and stdout.",
+    "reflux_max_residual": 9.313225746154785e-10,
+    "probe_drag_coefficient": 15.392789555932287,
+    "scope": "Short transient path-compatibility probe. The consolidators include archived campaign statements. The new input is linked as compatibility evidence."
+  },
+  "scientific_acceptance": "not_evaluated",
+  "original_gpu_raw_run_inputs": "Unavailable. The published aggregate receipts and all original result paths are preserved."
+}

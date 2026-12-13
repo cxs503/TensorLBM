@@ -13,8 +13,8 @@
     "examples/amr_sphere_shell_validate.py",
     "examples/amr_sphere_nested_shell_validate.py",
     "examples/amr_sphere_cellwise_validate.py",
-    "scripts/consolidate_amr_sphere_evidence.py",
-    "scripts/consolidate_amr_sphere_all_routes.py"
+    "benchmarks/amr_sphere_route_history/tools/consolidate_amr_sphere_evidence.py",
+    "benchmarks/amr_sphere_route_history/tools/consolidate_amr_sphere_all_routes.py"
   ],
   "config": [],
   "documentation": [
@@ -38,6 +38,8 @@
     "docs/evidence/amr-sphere-drag-validation-r1.json"
   ],
   "evidence": [
-    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json"
+    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json",
+    "docs/architecture/migrations/amr-sphere-consolidators-placement-2026-12-13.json",
+    "benchmarks/amr_sphere_route_history/evidence/cli-compatibility-2026-12-13/cpu-probe.json"
   ]
 }

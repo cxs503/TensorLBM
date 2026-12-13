@@ -4,6 +4,7 @@
 Reads all outputs/amr-sphere-*.json plus the uniform-grid control, attaches
 source hashes, and writes a single evidence JSON with the key metrics.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -31,18 +32,20 @@ def main() -> None:
         sources = record.setdefault("sources", [])
         sources.append({"path": str(path), "sha256": _sha256_file(path)})
         result = record.get("result", {})
-        records.append({
-            "file": path.name,
-            "status": record.get("status"),
-            "case": record.get("case"),
-            "cd_control_volume": result.get("cd_control_volume"),
-            "reference_cd": result.get("reference_cd"),
-            "reference_error_pct": result.get("reference_error_pct"),
-            "max_reflux_residual": result.get("max_reflux_residual"),
-            "wall_time_s": result.get("wall_time_s"),
-            "configuration": record.get("configuration"),
-            "sources": sources,
-        })
+        records.append(
+            {
+                "file": path.name,
+                "status": record.get("status"),
+                "case": record.get("case"),
+                "cd_control_volume": result.get("cd_control_volume"),
+                "reference_cd": result.get("reference_cd"),
+                "reference_error_pct": result.get("reference_error_pct"),
+                "max_reflux_residual": result.get("max_reflux_residual"),
+                "wall_time_s": result.get("wall_time_s"),
+                "configuration": record.get("configuration"),
+                "sources": sources,
+            }
+        )
 
     evidence = {
         "schema": "tensorlbm-amr-sphere-drag-validation-v1",
