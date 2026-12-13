@@ -38,6 +38,15 @@ Implements five force-measurement strategies for stationary walls:
 All MEM variants return the **force on the wall** (drag-positive convention:
 a positive *x*-component means drag opposing the flow).
 
+2-D (D2Q9)
+---------
+:func:`momentum_exchange_wet_node_2d` and :func:`momentum_exchange_pair_2d`
+are the 2-D counterparts of the wet-node and pair estimators.  They exist
+because the 2-D obstacle helper
+:func:`tensorlbm.boundaries.compute_obstacle_forces` uses the *sum* form over
+all solid nodes (including fictitious solid->solid links), which is biased low
+on curved staircase bodies.
+
 References
 ----------
 Ladd, A. J. C. (1994). "Numerical simulations of particulate suspensions
@@ -722,8 +731,195 @@ def compare_all_methods(
     }
 
 
+
+# ---------------------------------------------------------------------------
+# 1c. Wet-node MEM — 2-D (D2Q9)
+# ---------------------------------------------------------------------------
+def _crossing_mask_full_2d(
+    solid: torch.Tensor,
+    cqx: int,
+    cqy: int,
+) -> torch.Tensor:
+    """Boolean mask of fluid cells whose ``(cqx, cqy)``-neighbour is solid.
+
+    2-D counterpart of :func:`_crossing_mask_full`: ``solid_shifted[y, x] =
+    solid[y + cqy, x + cqx]`` -> True where the neighbour of a fluid cell in
+    direction ``c_q`` is solid (a fluid->solid link in direction q).
+    """
+    solid_shifted = torch.roll(solid, shifts=(-cqy, -cqx), dims=(0, 1))
+    return (~solid) & solid_shifted
+
+
+def fluid_solid_link_index_2d(
+    solid: torch.Tensor,
+) -> dict[int, tuple[torch.Tensor, torch.Tensor]]:
+    """Flat indices of the fluid->solid links of a D2Q9 staircase body.
+
+    For every direction ``i`` (1..8) the function returns
+
+    * ``solid_idx`` — the flat indices of the solid cells whose *upstream*
+      neighbour (the cell the link comes from) is **fluid**; these are the
+      links a momentum exchange can happen on;
+    * ``fluid_idx`` — the flat indices of those upstream (fluid) cells.
+
+    The neighbourhood is treated as **periodic** in both directions because
+    the streaming step of this repository is periodic
+    (:func:`tensorlbm.solver.stream`); the obstacle never touches the domain
+    border in the benchmark, so the wrap-around never contributes a link.
+
+    The index tensors are built with plain index arithmetic (no
+    ``torch.roll``): the loongarch64 cluster nodes abort with a glibc heap
+    error when a hot loop calls ``torch.roll``.
+    """
+    from .d2q9 import C as C2
+
+    ny, nx = solid.shape
+    device = solid.device
+    ys = torch.arange(ny, device=device)
+    xs = torch.arange(nx, device=device)
+    flat_solid = solid.reshape(-1)
+    out: dict[int, tuple[torch.Tensor, torch.Tensor]] = {}
+    for i in range(1, 9):
+        cx = int(C2[i][0].item())
+        cy = int(C2[i][1].item())
+        y0 = (ys - cy) % ny
+        x0 = (xs - cx) % nx
+        shifted = solid[y0][:, x0].reshape(-1)  # upstream-neighbour solidity
+        up_idx = (y0.view(ny, 1) * nx + x0.view(1, nx)).reshape(-1)
+        sel = flat_solid & (~shifted)
+        solid_idx = sel.nonzero().squeeze(1)
+        fluid_idx = up_idx[solid_idx]
+        out[i] = (solid_idx, fluid_idx)
+    return out
+
+
+def momentum_exchange_wet_node_2d(
+    f: torch.Tensor,
+    solid: torch.Tensor,
+    links: str = "full",
+    link_index: dict[int, tuple[torch.Tensor, torch.Tensor]] | None = None,
+) -> tuple[float, float]:
+    """2-D (D2Q9) wet-node momentum exchange over the full fluid->solid link set.
+
+    For every fluid cell ``x_f`` whose neighbour ``x_s = x_f + c_q`` is solid,
+    the population ``f_q(x_s)`` (the one that has just streamed onto the solid
+    node and is about to be bounced back) transfers ``2 c_q f_q(x_s)`` of
+    momentum to the wall:
+
+        F = 2 * sum_links c_q * f_q(x_solid)
+
+    This is the 2-D counterpart of :func:`momentum_exchange_wet_node`, which
+    was validated against the closed-form Stokes drag of a sphere
+    (``benchmarks/LBM-SPHERE-CREEP-OSEEN``: wet-node 240.3 vs the exact 240,
+    while the "standard" Ladd-sum form gives 109.1).
+
+    Relation to ``tensorlbm.boundaries.compute_obstacle_forces``: that helper
+    sums ``2 * c_i * f_i`` over **all** directions at **all** solid nodes, so
+    it also picks up the solid->solid ("interior") links.  On a flat wall those
+    interior terms cancel pairwise; on a curved staircase body they do not,
+    and the two estimators differ by ~30 % for the 2-D cylinder of
+    ``benchmarks/LBM-CYL-DRAG-RE100``.  Which of the two is the physical drag
+    is settled by the independent momentum-budget check
+    (:func:`momentum_exchange_pair_2d`) and by the DFG 2D-2 benchmark.
+
+    Args:
+        f:     Distribution tensor ``(9, ny, nx)`` — post-streaming and
+               **pre-bounce-back**.
+        solid: Boolean solid mask ``(ny, nx)``.
+        links: ``"full"`` (default) — every fluid->solid link, including the
+               diagonal corner links of a staircase boundary.
+        link_index: Optional pre-computed link index (see
+            :func:`fluid_solid_link_index_2d`); recomputed when omitted.
+
+    Returns:
+        ``(fx, fy)`` — force on the wall (drag-positive: +x is downstream).
+    """
+    if links != "full":
+        raise ValueError(f"links must be 'full' for the 2-D estimator, got {links!r}")
+    if int(f.shape[0]) != 9:
+        raise ValueError(f"expected a D2Q9 tensor (9, ny, nx), got {tuple(f.shape)}")
+
+    from .d2q9 import C as C2
+
+    device = f.device
+    c = C2.to(device).float()
+    if link_index is None:
+        link_index = fluid_solid_link_index_2d(solid)
+    flat = f.reshape(9, -1)
+
+    fx = 0.0
+    fy = 0.0
+    for i in range(1, 9):
+        solid_idx, _ = link_index[i]
+        if solid_idx.numel() == 0:
+            continue
+        ci = c[i]
+        contrib = float(flat[i].index_select(0, solid_idx).sum().item())
+        fx = fx + 2.0 * float(ci[0].item()) * contrib
+        fy = fy + 2.0 * float(ci[1].item()) * contrib
+
+    return fx, fy
+
+
+def momentum_exchange_pair_2d(
+    f: torch.Tensor,
+    solid: torch.Tensor,
+    links: str = "full",
+    link_index: dict[int, tuple[torch.Tensor, torch.Tensor]] | None = None,
+) -> tuple[float, float]:
+    """2-D (D2Q9) paired two-population MEM — independent momentum-budget check.
+
+        F = sum_links c_q * ( f_q(x_s) + f_opp_q(x_f) )
+
+    ``f_q(x_s)`` is the population that just crossed the wall link and
+    ``f_opp_q(x_f)`` the one that arrived back at the fluid node after being
+    bounced.  The pairing is the discrete momentum change of the *completed*
+    step, so it measures the momentum the fluid actually hands to the body;
+    it is the estimator to use when the solid cells take part in the
+    collision (the bounce-back then does not reverse the incoming population
+    exactly, and the "doubled" wet-node form is no longer exact).
+
+    Args: as :func:`momentum_exchange_wet_node_2d`.
+    Returns: ``(fx, fy)`` — force on the wall (drag-positive).
+    """
+    if links != "full":
+        raise ValueError(f"links must be 'full' for the 2-D estimator, got {links!r}")
+    if int(f.shape[0]) != 9:
+        raise ValueError(f"expected a D2Q9 tensor (9, ny, nx), got {tuple(f.shape)}")
+
+    from .d2q9 import C as C2, OPPOSITE as OPP2
+
+    device = f.device
+    c = C2.to(device).float()
+    opp = OPP2.to(device)
+    if link_index is None:
+        link_index = fluid_solid_link_index_2d(solid)
+    flat = f.reshape(9, -1)
+
+    fx = 0.0
+    fy = 0.0
+    for i in range(1, 9):
+        solid_idx, fluid_idx = link_index[i]
+        if solid_idx.numel() == 0:
+            continue
+        ci = c[i]
+        opp_i = int(opp[i].item())
+        contrib = float(flat[i].index_select(0, solid_idx).sum().item())
+        contrib += float(flat[opp_i].index_select(0, fluid_idx).sum().item())
+        fx = fx + float(ci[0].item()) * contrib
+        fy = fy + float(ci[1].item()) * contrib
+
+    return fx, fy
+
+
+
 __all__ = [
     "momentum_exchange_standard",
+    "momentum_exchange_wet_node",
+    "momentum_exchange_pair",
+    "momentum_exchange_wet_node_2d",
+    "momentum_exchange_pair_2d",
+    "fluid_solid_link_index_2d",
     "momentum_exchange_galilean",
     "momentum_exchange_background_subtracted",
     "momentum_exchange_bfl",
