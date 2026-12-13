@@ -108,5 +108,40 @@
     "fresh_probe_json_sha256": "e824a44839bbc16da23d0ce47c428a935ab190933415111bf9902be81262e554",
     "external_submission": "Preserved the pre-existing submission entry. The offline runs sent no requests."
   },
-  "scientific_acceptance": "not_evaluated"
+  "scientific_acceptance": "not_evaluated",
+  "concurrent_benchmark_audit_snapshot": {
+    "scope": "Regenerate both current international Benchmark SQL copies. Only the tracked test pointers for interpolated_bfl_wall change. Its partial grade, score rows, numerical evidence and criteria are unchanged.",
+    "source_commit": "029fd73af693dcb28bbb735a5d05f45b4f79fce5",
+    "snapshot_week": "2026-W50",
+    "generator": "python src/tensorlbm/audit/intl_bench.py --repo-root . --out <output-dir> --snapshot-week 2026-W50",
+    "generator_exit_code": 3,
+    "external_citation_check": "Blocked. The pinned OpenLB, waLBerla, Palabos and Lettuce checkouts are absent from this environment.",
+    "entries": [
+      {
+        "published_path": "docs/tensorlbm_maturity_m15617.sql",
+        "original_git_blob": "5ee8b301d6f72e6f2bd41f92db950036227100c2",
+        "original_sha256": "984633ab9151154967a7ac5dad5371c1945cfc29292fe95e7f541c417023dab1",
+        "current_sha256": "dbfbae3fda8bbfecf78a138b922b7f5d04f092201c85f9e944933e5228e6de2e",
+        "immutable_original_url": "https://github.com/cxs503/TensorLBM/blob/029fd73af693dcb28bbb735a5d05f45b4f79fce5/docs/tensorlbm_maturity_m15617.sql"
+      },
+      {
+        "published_path": "docs/tensorlbm_maturity_m15912.sql",
+        "original_git_blob": "5ee8b301d6f72e6f2bd41f92db950036227100c2",
+        "original_sha256": "984633ab9151154967a7ac5dad5371c1945cfc29292fe95e7f541c417023dab1",
+        "current_sha256": "dbfbae3fda8bbfecf78a138b922b7f5d04f092201c85f9e944933e5228e6de2e",
+        "immutable_original_url": "https://github.com/cxs503/TensorLBM/blob/029fd73af693dcb28bbb735a5d05f45b4f79fce5/docs/tensorlbm_maturity_m15912.sql"
+      }
+    ],
+    "tests": {
+      "selection": "tests/test_intl_bench_audit.py -k 'committed_docs_sql or docs_sql_deliverables_are_one_snapshot or run_audit_does_not_mutate'",
+      "main": {
+        "passed": 2,
+        "failed": 2
+      },
+      "refreshed_snapshot": {
+        "passed": 4,
+        "failed": 0
+      }
+    }
+  }
 }
