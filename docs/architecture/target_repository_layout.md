@@ -853,3 +853,5 @@ The [IN39-N06 gas-layer ledger](migrations/in39-n06-gas-layer-tools-2026-12-12.j
 places the runner and renderer with the case and archives the original publisher.
 The published report and renderer command stay accessible. The registry records
 the historical interface-width failure and missing campaign outputs.
+
+The [m31935 added-mass intake ledger](migrations/m31935-added-mass-pbox-intake-2026-12-14.json) registers the failed proxy verdict, records the missing raw output and places the publication helper under development.
