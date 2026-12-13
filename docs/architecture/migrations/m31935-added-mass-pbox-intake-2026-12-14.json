@@ -128,5 +128,25 @@
     "printed_E2": 1.0395,
     "printed_E1": 1.0401
   },
-  "scientific_acceptance": "not_evaluated_at_full_configuration"
+  "scientific_acceptance": "not_evaluated_at_full_configuration",
+  "concurrent_style_regression": {
+    "source_pr": 3451,
+    "source_commit": "1c42b4e1aaf3bdd8472ea2fdb584dd87d3516325",
+    "source_tree": "8f323acbf6860f257636ef7c6ccc565442603036",
+    "scope": "One unused import and formatting in two files. Python ASTs match after removing that unused import.",
+    "paths": [
+      {
+        "path": "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/make_results.py",
+        "original_git_blob": "6cadac900fc7bb7875dc70f368f228062b2f0bf8",
+        "original_sha256": "f41ef682a37e7d405af9a02c6efb2938018b03ecb38b7fccbebc6b8ac1c0fab5",
+        "current_sha256": "a3e4cc45f2c8b670820f42d2e2a1742c474811d3c708cacff8c310b04c0cc214"
+      },
+      {
+        "path": "tests/test_sphere_drag_sn_refined_force.py",
+        "original_git_blob": "0056f194484b6c2a743f0f3722223cd5deef981a",
+        "original_sha256": "a84e0f25ee370e3446cb40945817fa641920c6446a0cac4d299ad6c012d2806f",
+        "current_sha256": "dc343766ed54787cff54f3d137397cc75ddbd88f6ef88f754c83208e8e03117c"
+      }
+    ]
+  }
 }
