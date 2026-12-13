@@ -1,5 +1,7 @@
 # IN59-N04: Free Surface Sloshing Analytical Validation
 
+> Historical evidence note. The [archived renderer](../development/verification/sloshing/in59-n04-historical-renderer/generate_sloshing_validation_figures.py) draws the spectrum from analytical frequencies and constructed peaks. Its separate LBM run wrote a result JSON on the original worker. That JSON and the four original figures are absent from Git. The reported figures and values remain for provenance.
+
 ## 1. Case Introduction
 
 **Physical Background:** Free surface sloshing in a rectangular tank is a canonical problem in marine hydrodynamics. When a partially filled tank undergoes horizontal oscillation, the liquid forms standing waves whose frequency and amplitude depend on the tank geometry, fill level, and excitation.

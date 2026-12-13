@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "source_commit": "2ee38ddd7ceeea49ee59ef2865624bf68bff7e7a",
+  "source_tree": "c7b6d89b97e3b1981fa3a2a3913b93f273dad5cc",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_files_under_scripts": {
+    "before": 261,
+    "after": 259
+  },
+  "entries": [
+    {
+      "campaign": "IN144-N07",
+      "mission": "m7892",
+      "old_path": "scripts/generate_sloshing_figures.py",
+      "new_path": "development/verification/sloshing/in144-n07-historical-renderer/generate_sloshing_figures.py",
+      "original_git_blob": "b8b7287dc6de2868fc2501b6b93bcba93ea59489",
+      "original_sha256": "e263863a4afdb15c0f5c22ff5a3e98e3ae2b9edbb95a707724b8740b26fe336e",
+      "size_bytes": 10929,
+      "immutable_original_url": "https://github.com/cxs503/TensorLBM/blob/2ee38ddd7ceeea49ee59ef2865624bf68bff7e7a/scripts/generate_sloshing_figures.py",
+      "published_report": "docs/IN144_N07_sloshing_report.md",
+      "original_report_git_blob": "0a6b257174ee4b972c447a5d7afc0091faff246b",
+      "original_report_sha256": "5e83309c7ca86ffc4f89a2bfafacfec615b685aad3953c8d2eb4f8a92dc528ec",
+      "dependencies": [
+        "NumPy",
+        "Matplotlib",
+        "PyTorch",
+        "tensorlbm.tank_sloshing"
+      ],
+      "original_outputs_missing_from_git": [
+        "figures/fig1_resonance_frequency.png",
+        "figures/fig2_impact_pressure.png",
+        "figures/fig3_surface_waveform.png"
+      ],
+      "evidence_scope": "The original renderer constructs both impact-pressure series and the purported numerical surface waveform. These illustration values cannot support the published experimental or numerical error claims."
+    },
+    {
+      "campaign": "IN59-N04",
+      "mission": "m6608",
+      "old_path": "scripts/generate_sloshing_validation_figures.py",
+      "new_path": "development/verification/sloshing/in59-n04-historical-renderer/generate_sloshing_validation_figures.py",
+      "original_git_blob": "3888201f6dd7b1b2f9b7b92ee67c83e722e23ee4",
+      "original_sha256": "4d02efa58e4f1593950f262394e10222da955a98acd6781babbb6001e90693f1",
+      "size_bytes": 8536,
+      "immutable_original_url": "https://github.com/cxs503/TensorLBM/blob/2ee38ddd7ceeea49ee59ef2865624bf68bff7e7a/scripts/generate_sloshing_validation_figures.py",
+      "published_report": "docs/sloshing_validation_report.md",
+      "original_report_git_blob": "8ef1490486fb8a0118a93dfac87390d894c47abf",
+      "original_report_sha256": "028a1a6b2e480896e5f0ea4281fed1c11f11afc138ca0499b849bc5250e17d17",
+      "dependencies": [
+        "NumPy",
+        "Matplotlib",
+        "tensorlbm.sloshing_tank"
+      ],
+      "original_outputs_missing_from_git": [
+        "figures/sloshing_analytical_elevation.png",
+        "figures/sloshing_spectrum.png",
+        "figures/sloshing_harmonics.png",
+        "figures/sloshing_pressure.png",
+        "artifacts/sloshing_validation_results.json"
+      ],
+      "evidence_scope": "The spectrum image is built from analytically positioned Gaussian peaks. The separate configured solver run writes a result JSON that is absent from the tracked tree."
+    }
+  ],
+  "compatibility": {
+    "script_content": "Both archived renderers retain their exact bytes and file modes.",
+    "references": "The tracked former invocation occurs only in the IN144-N07 report and is labeled historical there. Both published reports link to the archived source. No CI, test, packaging or runtime caller declares either old path.",
+    "runtime": "Both entry points use hard-coded paths on their original mission workers. The historical commands and outputs are documented by the reports and immutable source revision.",
+    "report_content": "Historical tables and embedded figure targets remain at their original report URLs. The new provenance notes identify the constructed series and missing original outputs."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

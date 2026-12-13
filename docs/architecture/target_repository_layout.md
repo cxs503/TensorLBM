@@ -393,6 +393,8 @@ The [m6394 Allen–Cahn R1 ledger](migrations/m6394-allen-cahn-r1-toolchain-2026
 
 The [P151-N01 ledger](migrations/p151-n01-d3q27-report-2026-12-13.json) archives the original D3Q27 campaign generator and registers the published report, its missing outputs, and pending production validation.
 
+The [historical sloshing renderer ledger](migrations/historical-sloshing-renderers-2026-12-14.json) archives the original IN144-N07 and IN59-N04 renderers byte-for-byte and retains both report URLs. The reports identify construction of illustration series and the absence of the original run outputs.
+
 ## Existing first-level directory disposition
 
 | Existing directory | Target | Constraint or decision |
