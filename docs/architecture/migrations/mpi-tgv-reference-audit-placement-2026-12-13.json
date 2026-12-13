@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "base_main": "86502d383832979f98549874425c9817ae1d5e39",
+  "base_main_tree": "d84f29354c00daaa25bdfcc5cda2addbd631094e",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_count": {
+    "before": 268,
+    "after": 267
+  },
+  "existing_case_id": "xval:mpi_ghost_exchange_reference",
+  "entries": [
+    {
+      "old_path": "scripts/xval_tgv_reference_audit.py",
+      "new_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/xval_tgv_reference_audit.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "0b8ee00807e497b605f66be383701f8fdc5dfa71",
+      "original_sha256": "049d0ddc962a6fd27e73d0c9a79f38bd1540e388738819166052c7fbe982d571",
+      "original_size_bytes": 8268,
+      "current_sha256": "787dd69182b378cb5b68b2f2f4a622b0bf4c4f427c3d498bacffa1258fc9d315",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/86502d383832979f98549874425c9817ae1d5e39/scripts/xval_tgv_reference_audit.py",
+      "change": "Path discovery, usage text and format. Function ASTs are identical.",
+      "runtime_dependencies": [
+        "torch",
+        "src/tensorlbm/xval_mpi_ghost_fused/campaign.py",
+        "src/tensorlbm/xval_mpi_ghost_fused/case.py"
+      ]
+    }
+  ],
+  "updated_consumers": {
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/REPORT.md": "Active command and file references updated. Report URL unchanged.",
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/REPORT_R3.md": "Current command appended. The R3 report and all historical commands are preserved byte-for-byte as the prefix.",
+    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/make_report.py": "Template now writes the relocated audit command and path.",
+    "benchmarks/cross_validation/mpi_ghost_exchange_reference/benchmark_case.json": "Links the relocated CLI and its placement ledger."
+  },
+  "compatibility": {
+    "cpu_probe_args": [
+      "--n",
+      "16",
+      "32",
+      "--steps",
+      "60",
+      "--out",
+      "<scratch>"
+    ],
+    "cpu_probe_output_sha256": "7e0ee095ad39d2bd6fc055a45f460c870508027ad36c2ef20b989345f0a4881c",
+    "cpu_probe_metadata": [
+      {
+        "n": 16,
+        "u0": 0.04,
+        "relative_deviation_3nu_k2": 0.03925922437236479
+      },
+      {
+        "n": 16,
+        "u0": 0.004,
+        "relative_deviation_3nu_k2": 0.03671857114826202
+      },
+      {
+        "n": 32,
+        "u0": 0.04,
+        "relative_deviation_3nu_k2": 0.023087352334186784
+      },
+      {
+        "n": 32,
+        "u0": 0.004,
+        "relative_deviation_3nu_k2": 0.009010677889645543
+      }
+    ],
+    "comparison": "Both CPU commands exited zero. The emitted JSON and all printed results are identical after replacing only the printed destination filename.",
+    "renderer_inputs": [
+      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/results_n32_r2.json",
+      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/audit/reference_audit_n16_n32.json",
+      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/audit/serial_n64_400.json"
+    ],
+    "renderer_scope": "Ran the original and revised template on isolated copies of the tracked input files. The emitted report and payload match after normalizing only the updated audit path. The reference audit and three produced PNGs are byte-identical. The optional field snapshot was unavailable.",
+    "renderer_png_sha256": {
+      "fig0_reference_audit.png": "20bf06f5858a5a4bd6ff1920247aa096270722361c56229781f9b65aa33ec9e8",
+      "fig2_error_vs_analytic.png": "027a5a79abe033fa91fa0c695b2fd92e7a6bf8b8bd02a44f32727eab67a4f52d",
+      "fig3_transport_cost.png": "e9fc2d87d33e43dc277e52762784acea965350e105f587e47f07f0cd8474e9db"
+    }
+  },
+  "retained_roots": {
+    "xval": "The published reports, live MPI entries and tracked campaign evidence stay at existing links.",
+    "scripts": "The related MPI launcher remains in place pending verified multi-rank and figure replay.",
+    "models": "The SUBOFF checkpoint stays at its published path pending original-data inference and consumer compatibility."
+  },
+  "scientific_acceptance": "not_evaluated",
+  "validation_scope": "Short serial CPU compatibility and offline report replay only. No MPI, native matrix or scientific acceptance claim.",
+  "historical_path_updates": [
+    {
+      "path": "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/REPORT.md",
+      "original_sha256": "22a4f2d77b4009099a956b65099d056e56af3ce092abf98e02583affb6962714",
+      "original_git_blob": "90649787e279a1b0453c1787a83a57a6c1e698a8",
+      "current_sha256": "c358a34ddc6c4cf9f6a2eb791c94198e60a6d4d5c5e6ef374240e0e2821960f9",
+      "replacement_count": 3
+    },
+    {
+      "path": "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/make_report.py",
+      "original_sha256": "120938b99633e5498983c165aa1062e3e369bd437b97b0e8bdfec3839e083fcf",
+      "original_git_blob": "82c9902444da6db375844ffb3f4c657843944f4c",
+      "current_sha256": "a0b0158e5799e02eab08fd7eb32eb051d55c942762ad9d106d7b77a74c38fb42",
+      "replacement_count": 3
+    }
+  ],
+  "concurrent_lint_repair": {
+    "pr": 3440,
+    "path": "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/make_verdict.py",
+    "original_sha256": "f42267896a0f1347d87a5cd284cc509e3802080c74282f8bd971f33bf5e0c12e",
+    "current_sha256": "dafa57ec625900a16851b4d8818dae6775cf6379f88ef6b96e314c7d0f4101bb",
+    "comparison": "Ruff formatting preserves the Python AST. Reprocessing the tracked results and case JSON with --mission-id 31934 --mission-tol 0.05 produces identical JSON.",
+    "replayed_output_sha256": "ccc76ed16f1784affa2ff3424275adc3557df1af51f6153672e0101291b4f6ca"
+  }
+}

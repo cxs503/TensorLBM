@@ -948,6 +948,23 @@ class BenchmarkRegistryTests(unittest.TestCase):
             self.assertIn(row["canonical"]["path"], variant["source"])
             self.assertIn(row["compatibility_cli"]["path"], variant["source"])
         self.assertIn(mpi_round2_path, variant["evidence"])
+        mpi_audit_path = (
+            "docs/architecture/migrations/mpi-tgv-reference-audit-placement-2026-12-13.json"
+        )
+        mpi_audit = json.loads((ROOT / mpi_audit_path).read_text())
+        self.assertEqual(mpi_audit["scientific_acceptance"], "not_evaluated")
+        self.assertIn(mpi_audit_path, variant["evidence"])
+        (audit_entry,) = mpi_audit["entries"]
+        old_audit_path = audit_entry["old_path"]
+        new_audit_path = audit_entry["new_path"]
+        self.assertFalse((ROOT / old_audit_path).exists())
+        self.assertIn(new_audit_path, variant["source"])
+        self.assertEqual(
+            hashlib.sha256((ROOT / new_audit_path).read_bytes()).hexdigest(),
+            audit_entry["current_sha256"],
+        )
+        mpi_audit_updates = {row["path"]: row for row in mpi_audit["historical_path_updates"]}
+        self.assertEqual(len(mpi_audit_updates), 2)
         for report in mpi_round2["stable_reports"]:
             self.assertIn(report["path"], variant["documentation"])
             self.assertEqual(
@@ -1109,6 +1126,14 @@ class BenchmarkRegistryTests(unittest.TestCase):
                     after = edit["after"].encode()
                     self.assertEqual(raw.count(after), 1, path)
                     raw = raw.replace(after, edit["before"].encode())
+            elif path in mpi_audit_updates:
+                entry = mpi_audit_updates.pop(path)
+                self.assertEqual(entry["original_sha256"], expected_sha)
+                self.assertEqual(entry["original_git_blob"], original["original_git_blob"])
+                active = (ROOT / path).read_bytes()
+                self.assertEqual(hashlib.sha256(active).hexdigest(), entry["current_sha256"])
+                self.assertEqual(active.count(new_audit_path.encode()), entry["replacement_count"])
+                raw = active.replace(new_audit_path.encode(), old_audit_path.encode())
             elif path in pte_paths:
                 entry = pte_paths.pop(path)
                 self.assertEqual(entry["original_sha256"], expected_sha)
@@ -1147,6 +1172,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertFalse(nebb_paths)
         self.assertFalse(mpi_round2_paths)
         self.assertFalse(mpi_round2_tools)
+        self.assertFalse(mpi_audit_updates)
         self.assertFalse(replacements)
 
     def test_mpi_round3_evidence_retains_exact_assets_and_report_links(self):
