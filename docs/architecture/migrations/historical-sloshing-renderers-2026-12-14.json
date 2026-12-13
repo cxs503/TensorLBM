@@ -33,7 +33,7 @@
   "retired_top_level_directories": [],
   "tracked_files_under_scripts": {
     "before": 261,
-    "after": 259
+    "after": 258
   },
   "entries": [
     {
@@ -86,13 +86,42 @@
         "artifacts/sloshing_validation_results.json"
       ],
       "evidence_scope": "The spectrum image is built from analytically positioned Gaussian peaks. The separate configured solver run writes a result JSON that is absent from the tracked tree."
+    },
+    {
+      "campaign": "IN100-N01",
+      "mission": "m7581",
+      "source_commit": "1c42b4e1aaf3bdd8472ea2fdb584dd87d3516325",
+      "old_path": "scripts/generate_wake_figures.py",
+      "new_path": "development/verification/propeller-wake-m7581/generate_wake_figures.py",
+      "original_git_blob": "33b219cd1205533988241a52a184d35e60ca7c84",
+      "original_sha256": "cc9e75f8b95aaa0f912b97d47c4275a4874939f92fe6b04d2e0a32ac53b7e3b1",
+      "size_bytes": 11222,
+      "immutable_original_url": "https://github.com/cxs503/TensorLBM/blob/1c42b4e1aaf3bdd8472ea2fdb584dd87d3516325/scripts/generate_wake_figures.py",
+      "published_report": "docs/propeller_wake_validation_report.md",
+      "original_report_git_blob": "e8de7b9153ec731d785f47b9b349953d0c9a9d91",
+      "original_report_sha256": "69038b6b43799d93004bb4c6b57a4ec95f3d91aaa3d77f49f12bf9183a23b866",
+      "dependencies": [
+        "NumPy",
+        "Matplotlib",
+        "tensorlbm.propeller_wake_validation.PIVReference"
+      ],
+      "original_outputs_missing_from_git": [
+        "artifacts/propeller_wake_validation/fig01_axial_contours.png",
+        "artifacts/propeller_wake_validation/fig02_piv_comparison.png",
+        "artifacts/propeller_wake_validation/fig03_wake_recovery.png",
+        "artifacts/propeller_wake_validation/fig04_farfield_comparison.png",
+        "artifacts/propeller_wake_validation/results_summary.json"
+      ],
+      "evidence_scope": "The renderer constructs both wake profiles and uses a synthetic PIV reference. No measured PIV or full-solver trace was recovered. The renderer was not run."
     }
   ],
   "compatibility": {
-    "script_content": "Both archived renderers retain their exact bytes and file modes.",
-    "references": "The tracked former invocation occurs only in the IN144-N07 report and is labeled historical there. Both published reports link to the archived source. No CI, test, packaging or runtime caller declares either old path.",
-    "runtime": "Both entry points use hard-coded paths on their original mission workers. The historical commands and outputs are documented by the reports and immutable source revision.",
+    "script_content": "All three archived renderers retain their exact bytes and file modes.",
+    "references": "The published reports link to the archived source. The former IN144-N07 command is retained as historical provenance. No CI, test, packaging or runtime caller uses any of the old paths.",
+    "runtime": "The sloshing renderers refer to original worker paths and the wake renderer uses the original checkout depth to resolve src. Use the recorded Git revisions for the old checkout layout. None of the historical renderers was executed.",
     "report_content": "Historical tables and embedded figure targets remain at their original report URLs. The new provenance notes identify the constructed series and missing original outputs."
   },
-  "scientific_acceptance": "not_evaluated"
+  "scientific_acceptance": "not_evaluated",
+  "current_main_revision": "1c42b4e1aaf3bdd8472ea2fdb584dd87d3516325",
+  "current_main_tree": "8f323acbf6860f257636ef7c6ccc565442603036"
 }
