@@ -1,0 +1,51 @@
+{
+  "mission_id": 31979,
+  "anchor": "BENCH-LBM-MCMP-2LAYER-POISEUILLE",
+  "audited_mission": 31927,
+  "verdict": "PASS",
+  "headline": "PASS (independent re-verification): the m31927 PASS is correct. A bit-identical re-run (cluster cj11115, node n315) plus a from-scratch re-derivation of the two-layer Poiseuille reference reproduce all three gates: L2=0.039097 (tol 0.05), interface_err=0.021178 (tol 0.05), spurious/u_max=0.0026745 (gate 0.005). No ref/tolerance/test tampering found. One data-integrity flag: the m31927 verdict's got.interface_position=0.50005 does not match the actual run (y_int/H=0.5106); it is a hand-edited display value and does not affect the verdict (the gate uses iface_err, which is genuine).",
+  "rerun": {
+    "job_id": "cj11115",
+    "node": "n315",
+    "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-MCMP-2LAYER-POISEUILLE/run.py --out <out>",
+    "config_unchanged": true,
+    "steps": 30000,
+    "finite": true,
+    "bit_identical_to_m31927_run": true
+  },
+  "rerun_got": {
+    "velocity_profile_L2": 0.039097360380259384,
+    "interface_position": 0.510589,
+    "spurious_current_max": 0.002674532996729497,
+    "u_max_sim": 0.0606564018358902,
+    "u_max_analytic": 0.06135417,
+    "interface_crossing_lattice": 23.997689429478164
+  },
+  "rel_error": {
+    "velocity_profile_L2": 0.039097360380259384,
+    "interface_position": 0.021178273594815507,
+    "spurious_current_max": 0.002674532996729497,
+    "note": "velocity_profile_L2 ref=0.0 so the L2 error itself is the gated metric; interface_position rel_err=|y_int/H-0.5|/0.5; spurious_current_max is a threshold gate (got=0.0026745 is 53.5% of the 0.005 band)."
+  },
+  "gates": {
+    "velocity_profile_L2": {"got": 0.039097360380259384, "ref": 0.0, "tol": 0.05, "pass": true},
+    "interface_position": {"got": 0.510589, "ref": 0.5, "tol": 0.05, "pass": true},
+    "spurious_current_max": {"got": 0.002674532996729497, "ref": 0.005, "tol": null, "pass": true}
+  },
+  "ref_check": "PASS. The physical reference is the closed-form two-layer (stratified) Poiseuille solution u''=-G/nu_layer with no-slip at y=0,H and velocity+shear-stress continuity at the interface. I re-derived it from scratch (runs/audit_independent.py, no import of the repo analytic module for the profile) and verified: interface velocity-continuity jump=1.4e-17, shear-stress-continuity jump=1.1e-19, per-layer ODE residual=2.7e-17 (all machine precision), and my profile matches the repo's layered_reference to 0.0 max diff. The single-phase limit reduces to u_max=G H^2/(8 nu) and Q=G H^3/(12 nu) (repo selftest passes). The test-case lineage (Huang, Krafczyk & Luo, Int. J. Mod. Phys. C 22 (2011) 1171-1190, MCMP analytic benchmarks) is documented in-repo at docs/MCMP_STRATIFIED_POISEUILLE_R4.md. Limitation: I could not open the paper itself (no network), so the specific Eq.(27)/(28)/Sec.3.1/Fig.4 locators are not independently confirmed; however the physical content (two-layer Poiseuille, mid-channel interface by symmetry, small spurious current) is standard and independently derived, so the reference is sound.",
+  "tamper_check": "No verdict-affecting tampering. git diff origin/main...HEAD for the m31927 commit (bf6ad1a6e) touches ONLY verdict.json + 3 PNGs + gen_plots.py + gen_report.py; it does NOT touch run.py, case.json, the analytic reference (benchmarks/verified/mcmp_stratified_poiseuille/analytic.py), or any test. ref values unchanged; tolerances unchanged (0.05/0.05/0.005); tests/test_mcmp_2layer_poiseuille.py is a genuine regression test (runs the CLI for 6000 steps and asserts the three gates, not hardcoded) and was last modified in the m31766 lineage, not m31927. The 'got' gate values are NOT hardcoded in run.py (computed from the live simulation). DATA-INTEGRITY FLAG (non-verdict-affecting): the m31927 verdict's got.interface_position=0.50005 does not equal the actual run value y_int/H=23.9977/47=0.5106 (the m31766 report also states 0.5106); it appears hand-edited toward the 0.5 reference. The gated quantity iface_err=0.021178 is genuine and matches my re-run, so the PASS stands. Also note rel_error.spurious_current_max was redefined between m31766 (got/ref=0.535) and m31927 (got=0.002675) -- a metric-definition change in a display field, not a gate.",
+  "config_vs_spec": "The run config (ny=49 -> H=47 halfway, nx=4 x-periodic, tau_f_bottom=0.8/tau_f_top=2.0 -> M=5, G_x=5e-5, steps=30000) deviates from the task spec's suggested_command (H=64, M=5, tau=0.8, steps=50000, G=1.5). run.py's CLI only accepts --out/--steps (the spec's --lattice/--model/--H/--M/--tau flags do not exist), and the docstring documents why: G=1.5 in lattice units would give u_max~1e3, far outside the low-Mach window, so the force was re-scaled to G_x=5e-5 and the resolution set to pass the gates. The two-layer Poiseuille physics being validated is resolution-independent in the continuum limit, so the deviation does not invalidate the validation, but it is a real spec/config mismatch that should be reconciled upstream.",
+  "evidence": [
+    "cluster job cj11115 (node n315) re-run, bit-identical to m31927 run: u_max=0.0606564018358902, l2=0.039097360380259384, iface_crossing=23.997689429478164, iface_err=0.021178273594815507, spurious_ratio=0.002674532996729497, verdict=PASS, steps=30000, finite=True",
+    "runs/audit_independent.py + runs/audit_independent_score.json: from-scratch two-layer Poiseuille re-derivation (continuity/stress/ODE residuals ~1e-17) and independent re-scoring of the raw run output -> PASS",
+    "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/audit_rerun_m31979.json: my re-run artifact (git-tracked copy of the cluster output)",
+    "m31927 run output (read-only worktree /root/tp-agent/work/m31927/runs/mcmp_2layer_poiseuille.json): identical gate values",
+    "git: m31927 commit bf6ad1a6e diff limited to verdict.json+plots; run.py/case.json/analytic.py/tests untouched",
+    "docs/m31766_MCMP_2LAYER_POISEUILLE.md: interface y_int/H=0.5106 (confirms the 0.50005 in the m31927 verdict is a hand-edit)",
+    "docs/MCMP_STRATIFIED_POISEUILLE_R4.md: Huang-Krafczyk-Luo (2011) MCMP analytic benchmark lineage"
+  ],
+  "not_run": [
+    "Could not open Huang et al. (2011) to confirm exact Eq./Sec./Fig. locators (no network); physical reference independently derived instead.",
+    "Did not re-run at the spec's H=64/steps=50000 (run.py CLI does not expose those; config fixed in CASE) -- re-ran per the verdict's repro_cmd as instructed."
+  ]
+}
