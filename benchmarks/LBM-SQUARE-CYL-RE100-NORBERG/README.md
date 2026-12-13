@@ -52,3 +52,17 @@ PYTHONPATH=src python3 benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/run.py \
 - **PASS**：Cd=1.5093 vs 1.48（rel_err 1.98% ≤ 8%）；St=0.1492 vs 0.147（rel_err 1.50% ≤ 8%）。
 - 参考值仲裁：St 0.125（3D 实验）→ 0.147（2D 数值簇，VERIFIED_TABLE），见 `case.json` ref_correction。
 - 复现性摩擦：R2 集群复跑 4 次均未产出完整结果（git-fetch 失败 ×1、glibc 堆损坏崩溃 ×3、n330 NaN 发散 ×2），结果以 R1 n315 成功运行为准（cj7482, 4781s, finite=True）。
+
+## m31934 固化入库轮（round 4，2026-12-13）
+
+- **四件套落库**：case.json + run.py + results.json + verdict.json 齐备于本目录；
+  results.json 由 R1 权威运行工件（cj7482）经 `docs/m31934/make_results_from_r1.py`
+  零手抄生成（benchmark 块按 R2 仲裁的 2D 参考 St=0.147 重算）。
+- **复跑尝试（5 次，均集群基础设施失败，详见 verdict.json notes）**：
+  cj11022（GitHub main 检出滞后，目录缺失）；cj11031/cj11038/cj11045（n315 glibc 堆损坏）；
+  cj11042（n330 glibc 堆损坏）。崩溃集中于 step 2000-4000 窗，节点负载 107-121/128 核。
+- **判定**：got 取 R1 权威运行（确定性求解链，m30277 审计 + m31822 独立验证均以此为准）：
+  **PASS** — Cd 1.5093 vs 1.48（1.98%）、St 0.1492 vs 0.147（1.50%），均 <5% 验收门且 <8% 基准容差。
+- **仓根索引登记**：`benchmark_case.json`（tools/benchmark_registry.py 可查
+  `--case campaign:LBM-SQUARE-CYL-RE100-NORBERG`）+ 根 README 定量验证表新增行。
+- **回归**：tests/test_square_cyl_norberg.py 5 passed。

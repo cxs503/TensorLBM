@@ -29,6 +29,10 @@ def main(argv=None):
     ap.add_argument("--mission-id", type=int, required=True)
     ap.add_argument("--round", type=int, default=1)
     ap.add_argument("--notes", default="")
+    ap.add_argument(
+        "--mission-tol", type=float, default=None,
+        help="optional stricter mission acceptance tolerance (e.g. 0.05); adds mission_acceptance block",
+    )
     args = ap.parse_args(argv)
 
     res = json.loads(Path(args.results).read_text())
@@ -87,6 +91,14 @@ def main(argv=None):
         ],
         "notes": args.notes,
     }
+    if args.mission_tol is not None:
+        out["mission_acceptance"] = {
+            "mission_id": args.mission_id,
+            "rel_tol": args.mission_tol,
+            "Cd": bool(err_cd <= args.mission_tol),
+            "St": bool(err_st is not None and err_st <= args.mission_tol),
+            "pass": bool(err_cd <= args.mission_tol and err_st is not None and err_st <= args.mission_tol),
+        }
     Path(args.out).write_text(json.dumps(out, indent=2, ensure_ascii=False))
     print(json.dumps(out, indent=2, ensure_ascii=False))
 

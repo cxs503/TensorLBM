@@ -1,0 +1,58 @@
+{
+  "scope": "Square cylinder Re=100 free-stream vortex street, Norberg (1993) experimental benchmark. D2Q9 MRT, 40D x 40D domain (blockage 2.5%), 10D downstream viscous sponge, Ladd MEM forces, FFT Strouhal. Scored quantities: Cd (benchmark rel_tol 8% per spec; mission m31934 acceptance 5%) and St (8% per anchor convention, scored against the 2D numerical cluster reference 0.147, not the 3D wind-tunnel value 0.125; documented in case.json ref_correction).",
+  "criteria": {
+    "scored_quantities": ["Cd", "St"],
+    "benchmark_relative_tolerance": 0.08,
+    "mission_m31934_acceptance_tolerance": 0.05,
+    "reference_cd": 1.48,
+    "reference_st_2d_cluster": 0.147,
+    "r1_recorded": {
+      "cd": 1.5093,
+      "st": 0.1492,
+      "cd_rel_error": 0.0198,
+      "st_rel_error": 0.015,
+      "source": "R1 cluster run cj7482 (n315, 32 threads, 4781.3 s, finite=true)"
+    },
+    "current_scientific_acceptance": "see verdict.json (m31934 registration round)"
+  },
+  "source": [
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/run.py",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/make_verdict.py",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/make_figures.py",
+    "tests/test_square_cyl_norberg.py"
+  ],
+  "config": [
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/README.md",
+    "docs/m31822/verification.md",
+    "docs/m31934/report.md"
+  ],
+  "reference_files": [
+    "benchmarks/verified/square_cylinder_re200/reference.json"
+  ],
+  "references": [
+    {
+      "title": "Norberg (1993), Flow around rectangular cylinders: pressure forces and wake frequencies, JWEIA 49:187-196, Table 2 (Re=100: Cd 1.48)",
+      "url": "https://doi.org/10.1016/0167-6105(93)90014-f"
+    },
+    {
+      "title": "Kabilan, Sen and Saha (2024), square cylinder Re=100, isothermal zero-incidence Table 1 (2D numerical cluster: Cd 1.48, St 0.147; VERIFIED_TABLE)",
+      "url": "https://arxiv.org/html/2411.03124v4"
+    },
+    {
+      "title": "Okajima (1982), Numerical studies of vortex shedding from a square cylinder, JFM 132:209-227, Fig. 8 (cross-check Cd 1.488, not scored)",
+      "url": "https://doi.org/10.1017/S0022112083002167"
+    }
+  ],
+  "results": [
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/results.json",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/verdict.json"
+  ],
+  "evidence": [
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/audit.json",
+    "docs/m31822/verdict.json",
+    "docs/m31822/verification.md"
+  ]
+}

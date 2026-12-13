@@ -327,6 +327,7 @@ JUnit reporting on top of the command above.
 | Benchmark | Parameter | TensorLBM | Reference | Error |
 |-----------|-----------|-----------|-----------|-------|
 | 2D cylinder flow (D=16, 20D×14D, 9000 steps, Re=100) | St and Cd | St 0.1705, Cd 1.5445 | St 0.16300, Cd 1.3300 (`docs/CASE-KARMAN-RE100.md`, literature table of arXiv:1504.03949v2) | St +4.60% (pass), Cd +16.13% (honest FAIL against the 8% gate) |
+| Square cylinder Re=100 (D=20, 40D×40D, 60000 steps, D2Q9 MRT) | Cd and St | Cd 1.5093, St 0.1492 | Cd 1.48 (Norberg 1993, JWEIA 49:187-196), St 0.147 (2D numerical cluster, arXiv:2411.03124v4 Table 1) | Cd +1.98%, St +1.50% (both pass the 5% mission gate and the 8% benchmark tolerance; case `benchmarks/LBM-SQUARE-CYL-RE100-NORBERG`) |
 | Sloshing tank | Natural frequency ω₁ | Faltinsen formula | Faltinsen (1978) | < 2% |
 | Near-bed pipeline | Strouhal St (Re=200, e/D=0.5) | measured | Bearman & Zdravkovich (1978) | — |
 | Turbulent channel | Log-law slope κ (Re_τ=100) | ≈ 0.41 | 0.41 (von Kármán) | < 5% |
