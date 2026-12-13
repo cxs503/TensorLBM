@@ -513,6 +513,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
             row["declared_case_ids"],
             [
                 "benchmarks/verified/mcmp_stratified_poiseuille",
+                "campaign:LBM-MCMP-2LAYER-POISEUILLE",
                 "campaign:LBM-MCMP-POISEUILLE",
                 "campaign:LBM-MCMP-POISEUILLE-F05",
                 "campaign:LBM-MCMP-POISEUILLE-M2",
@@ -533,6 +534,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
             {link["case_id"]: link["roles"] for link in row["case_links"]},
             {
                 "benchmarks/verified/mcmp_stratified_poiseuille": ["source"],
+                "campaign:LBM-MCMP-2LAYER-POISEUILLE": ["reference_files"],
                 "campaign:LBM-MCMP-POISEUILLE": ["reference_files"],
                 "campaign:LBM-MCMP-POISEUILLE-F05": ["reference_files"],
                 "campaign:LBM-MCMP-POISEUILLE-M2": ["reference_files"],

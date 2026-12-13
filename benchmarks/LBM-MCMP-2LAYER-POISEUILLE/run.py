@@ -58,16 +58,16 @@ torch.set_grad_enabled(False)
 # kappa=0.1 (interface width xi=sqrt(2 kappa/A)=1.41, ~3 cells 10-90%).
 CASE = dict(
     ny=49,  # H = ny-2 = 47 (halfway no-slip convention)
-    nx=4,   # x-periodic (flow is uniform in x by symmetry)
+    nx=4,  # x-periodic (flow is uniform in x by symmetry)
     y0=24.0,  # interface at the mid-channel (H/2 = 23.5 in halfway coords)
     A=0.1,
     kappa=0.1,  # interface width xi = sqrt(2 kappa / A) = 1.41
     Gamma=0.05,
     tau_phi=2.0,
     tau_f_bottom=0.8,  # lower layer (phi=-1): nu = cs2*(0.8-0.5) = 0.1
-    tau_f_top=2.0,     # upper layer (phi=+1): nu = cs2*(2.0-0.5) = 0.5, M=5
-    G_x=5e-5,          # body force (low-Mach; u_max ~ 0.06)
-    steps=30000,       # steady state (spurious settles < 0.005 by ~6k steps)
+    tau_f_top=2.0,  # upper layer (phi=+1): nu = cs2*(2.0-0.5) = 0.5, M=5
+    G_x=5e-5,  # body force (low-Mach; u_max ~ 0.06)
+    steps=30000,  # steady state (spurious settles < 0.005 by ~6k steps)
     dtype="float64",
 )
 
@@ -197,16 +197,18 @@ def main(argv=None) -> int:
         json.dump(rec, fh, indent=1)
 
     print("\n" + "=" * 70)
-    print(f"model={rec['model']}  finite={rec['run']['finite']}  "
-          f"steps={rec['run']['steps_total']}")
+    print(f"model={rec['model']}  finite={rec['run']['finite']}  steps={rec['run']['steps_total']}")
     print(f"u_max (sim) = {rec['run']['u_max']:.6f}")
-    print(f"L2 error = {rec['comparison']['l2_err']:.6f} "
-          f"(tol={rec['comparison']['l2_tol']})")
-    print(f"Interface = {rec['run']['interface_crossing']:.4f}, "
-          f"ref={rec['analytical']['h']:.4f}, "
-          f"err={rec['comparison']['interface_err']:.6f}")
-    print(f"Spurious ratio = {rec['comparison']['spurious_ratio']:.6e} "
-          f"(ref={rec['comparison']['spurious_ref']})")
+    print(f"L2 error = {rec['comparison']['l2_err']:.6f} (tol={rec['comparison']['l2_tol']})")
+    print(
+        f"Interface = {rec['run']['interface_crossing']:.4f}, "
+        f"ref={rec['analytical']['h']:.4f}, "
+        f"err={rec['comparison']['interface_err']:.6f}"
+    )
+    print(
+        f"Spurious ratio = {rec['comparison']['spurious_ratio']:.6e} "
+        f"(ref={rec['comparison']['spurious_ref']})"
+    )
     print(f"Verdict: {rec['verdict']}")
     print("=" * 70)
     return 0

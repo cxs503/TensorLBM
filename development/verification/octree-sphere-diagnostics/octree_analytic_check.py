@@ -47,7 +47,7 @@ before injection; with the fix the Couette/Poiseuille drifts drop to
 ~1e-5 / ~8.5e-4.
 
 Usage:
-  PYTHONPATH=src .venv/bin/python scripts/octree_analytic_check.py [--steps N]
+  PYTHONPATH=src .venv/bin/python development/verification/octree-sphere-diagnostics/octree_analytic_check.py [--steps N]
 """
 from __future__ import annotations
 

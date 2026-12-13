@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "base_main": "5990093246c0589eafb7216d25ac41d3b6ceb138",
+  "base_main_tree": "0a933488ea8fb1acac1a583f5a4b2fcf527181bd",
+  "origin_pr": 3433,
+  "case_id": "campaign:LBM-MCMP-2LAYER-POISEUILLE",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_paths_before": 268,
+  "scripts_paths_after": 268,
+  "entries": [
+    {
+      "old_path": "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/case.json",
+      "new_path": "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/case.json",
+      "original_git_blob": "3eaf26deb4aac42e18562e4a2c28151843fce9ba",
+      "mode": "100644",
+      "original_sha256": "7bd4fe75c0e73f952c1aa487365bd891c2e5274c4a84a7656a729822dac985be",
+      "current_sha256": "7bd4fe75c0e73f952c1aa487365bd891c2e5274c4a84a7656a729822dac985be",
+      "original_size_bytes": 2015,
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/verdict.json",
+      "new_path": "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/verdict.json",
+      "original_git_blob": "a47929b96c1e7b69f36dd5addc813d5f357bcf8c",
+      "mode": "100644",
+      "original_sha256": "e3123e919b9c1d0048193271e42029655a6b929bcc0271fb599e9400f8d5279c",
+      "current_sha256": "e3123e919b9c1d0048193271e42029655a6b929bcc0271fb599e9400f8d5279c",
+      "original_size_bytes": 3449,
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/run.py",
+      "new_path": "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/run.py",
+      "original_git_blob": "d530ab357d0ab7d3f8517c3c3c9d3c717477b37a",
+      "mode": "100644",
+      "original_sha256": "f20d92b619219586d7fa1271ca2756ab4d966529a1228894945dd52528f4358a",
+      "current_sha256": "7016c4b3db9db33638f365606ef6dbf46a08efb2ecaff5d094b810440255bbac",
+      "original_size_bytes": 7738,
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py",
+      "new_path": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py",
+      "original_git_blob": "fada5d701230a183976cd2dd1d8c0ac39815481c",
+      "mode": "100644",
+      "original_sha256": "f8b27ebef3a1b408fc469dac21ede0c06c6c69883e3854c8c6455da059121069",
+      "current_sha256": "f8b27ebef3a1b408fc469dac21ede0c06c6c69883e3854c8c6455da059121069",
+      "original_size_bytes": 11496,
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/m31766_MCMP_2LAYER_POISEUILLE.md",
+      "new_path": "docs/m31766_MCMP_2LAYER_POISEUILLE.md",
+      "original_git_blob": "1b1c61ec33a2a2b1812f21c5dda9d5fa145b454f",
+      "mode": "100644",
+      "original_sha256": "c8c76b68393d7c973e8dae44f2bad9c225dfdb64669a45b088139f730958e1f1",
+      "current_sha256": "c8c76b68393d7c973e8dae44f2bad9c225dfdb64669a45b088139f730958e1f1",
+      "original_size_bytes": 2341,
+      "byte_identical": true
+    },
+    {
+      "old_path": "tests/test_mcmp_2layer_poiseuille.py",
+      "new_path": "tests/test_mcmp_2layer_poiseuille.py",
+      "original_git_blob": "89a1110d7aec1bd92ada0ba3d820d709b1eb2a4f",
+      "mode": "100644",
+      "original_sha256": "baae0d2984f67d6a314bec76b6d3a0de9a8db3b03ec3d04ffbfd034975a395c5",
+      "current_sha256": "31514807f020b4da44ff86aa894f694b57a31c2b6d5dd26ccd6fa075fbd688b2",
+      "original_size_bytes": 2758,
+      "byte_identical": false
+    }
+  ],
+  "compatibility": {
+    "launcher": "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/run.py",
+    "dependency": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py",
+    "before": "The ordered joint pytest collection stopped with exit 2 because the generic run module was already occupied by the linear bounce-back case.",
+    "after": "Both file orders collect all five tests. The original runtime regression uses its own public CLI via a subprocess and checks the same JSON fields at the same 6000 steps.",
+    "targeted_test_command": "python -m pytest -q tests/test_bench_lbm_linear_interpolated_bb_alpha.py tests/test_mcmp_2layer_poiseuille.py",
+    "collection_test_count_per_order": 5,
+    "targeted_tests_passed": 5,
+    "cpu_cli_probe": {
+      "output_sha256": "81e1712269e54b33cb4bf367ae927d21504950468ab0fc6100551c41361913a9",
+      "case": {
+        "ny": 49,
+        "nx": 4,
+        "y0": 24.0,
+        "A": 0.1,
+        "kappa": 0.1,
+        "Gamma": 0.05,
+        "tau_phi": 2.0,
+        "tau_f_bottom": 0.8,
+        "tau_f_top": 2.0,
+        "G_x": 5e-05,
+        "steps": 6000,
+        "dtype": "float64"
+      },
+      "comparison": {
+        "l2_err": 0.04214030291955743,
+        "l2_ref": 0.0,
+        "l2_tol": 0.05,
+        "l2_pass": true,
+        "interface_err": 0.021177887246209597,
+        "interface_ref": 0.5,
+        "interface_tol": 0.05,
+        "interface_pass": true,
+        "spurious_ratio": 0.004345054015919342,
+        "spurious_ref": 0.005,
+        "spurious_pass": true
+      },
+      "finite": true
+    },
+    "concurrent_lint_repair": "The concurrent intake added two Ruff-unformatted files. Applied Ruff 0.15.0 formatting to the runner and its test. The runner's Python AST is identical to main."
+  },
+  "original_scope": {
+    "round_1": "The tracked specification describes the Shan–Chen protocol with other inputs. The original failed claim remains distinct.",
+    "round_2": "The tracked verdict is the 30000-step free-energy nx=4, ny=49, M=5 run. The referenced runs/mcmp_2layer_poiseuille.json is absent from the tracked tree."
+  },
+  "scientific_acceptance": "Current CPU scope is the actual 6000-step regression. No new 30000-step evidence, original-protocol acceptance, or grid-convergence claim is made."
+}

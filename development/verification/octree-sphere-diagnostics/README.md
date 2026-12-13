@@ -71,3 +71,5 @@ to retain each report. The [analytic-field report](../../../docs/shell_bfl_force
 and [moving-wall audit](../../../docs/shell_bfl_moving_wall_coefficient_audit_20260922.md)
 preserve the historical observations. The [follow-up migration ledger](../../../docs/architecture/migrations/octree-shell-bfl-analytic-tools-2026-12-13.json)
 records the old paths, original hashes and actual CPU relocation checks.
+
+[Octree analytic CLI](octree_analytic_check.py) exercises Couette, Poiseuille and resting-sphere diagnostics. From the checkout root, run `PYTHONPATH=src python development/verification/octree-sphere-diagnostics/octree_analytic_check.py --steps 3`. The [placement ledger](../../../docs/architecture/migrations/octree-analytic-driver-retirement-2026-12-13.json) records the two unchanged reduced CPU outputs and the original path.
