@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "main_revision": "1bad614d3ae7409f4e591e5ad3f1d5ab740b6942",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 275,
+  "tracked_scripts_after": 274,
+  "canonical_source_tree": "309807353167f7067da308a529f8d50eb28968de",
+  "registered_case_id": "xval:p259w1_n10_rotating_acoustics",
+  "entries": [
+    {
+      "old_path": "scripts/gen_rotating_acoustics_figures.py",
+      "new_path": "development/verification/p259w1_n10_rotating_acoustics/gen_rotating_acoustics_figures.py",
+      "original_git_blob": "9fc2e991379df227264efed1a6e4af662a5367c9",
+      "original_sha256": "c8cc5a0e1f65b97419a161c10cefc46f6cc59e1db0162bd78cbad469b53a139d",
+      "original_size_bytes": 12053,
+      "original_git_mode": "100644",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/1bad614d3ae7409f4e591e5ad3f1d5ab740b6942/scripts/gen_rotating_acoustics_figures.py",
+      "byte_identical": true
+    }
+  ],
+  "compatibility": {
+    "old_path_consumers": "The tracked reference scan found no callers of the old path. The script keeps its adjacent figures directory convention.",
+    "requirements": [
+      "NumPy",
+      "Matplotlib",
+      "canonical tensorlbm.acoustics_rotating"
+    ],
+    "unseeded_comparison": "Six figures matched. The BPF plot differed due to the existing unseeded broadband noise in the illustrative harmonic input.",
+    "seeded_comparison": {
+      "numpy_random_seed": 25910,
+      "all_seven_figures_byte_identical": true,
+      "pre_and_post_png_sha256": {
+        "bpf_spectrum.png": "507fbb2c442ce36c0f944f665bdb6ace170482e82b771bc3208892f098cda2c0",
+        "dipole_directivity.png": "73f7d01df27ab17120319830c9591e6aa3aa56c3eb9b99da65ac820cd432c7d9",
+        "doppler_shift.png": "37eaa735dffe3662c65468c32e64b26e103bbe263a219913f0ba5eea00205a3f",
+        "monopole_distance_decay.png": "05ad7658ef5fe8431fe3cf08b239a4842aff2b5c987e70eceee588c0333e5816",
+        "retarded_time_convergence.png": "2a7a1fcbb4e74312b5685c8894829185445804831009bdcd5de3dc132cf6bf3d",
+        "rotating_time_series.png": "831a6c5ae9703d5bede708872ca0deac0c6df894d8f198d460779448c55c9fe2",
+        "u6_scaling.png": "df254c2d68456c975d1906beafc51ef4ed1f3d046d9ac4ee0a7298d8380175ca"
+      }
+    },
+    "run_scope": "Original and relocated byte-identical scripts were executed from separate scratch directories using the same canonical package. The seed was set in the harness only. No generated figure was committed."
+  },
+  "retained_roots": {
+    "scripts": "Active launchers and public entry points remain.",
+    "models": "Original SUBOFF inference payload and published consumers remain to be verified.",
+    "xval": "Published report URLs and legacy command consumers remain."
+  },
+  "historical_evidence_gap": "Original P259W1-N10 result bundle and plotted assets are absent from the inspected Git tree. The new comparison is for placement only.",
+  "scientific_acceptance": "not_evaluated"
+}

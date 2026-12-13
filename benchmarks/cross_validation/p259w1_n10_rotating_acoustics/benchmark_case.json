@@ -1,0 +1,21 @@
+{
+  "scope": "P259W1-N10 rotating-acoustics analytical diagnostics and historical plotting tool. Original campaign output is unavailable in the inspected Git tree.",
+  "campaign": "P259W1-N10",
+  "criteria": {
+    "protocol": "tests/test_acoustics_rotating.py",
+    "original_output": "historical_evidence_gap",
+    "scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/acoustics_rotating.py",
+    "tests/test_acoustics_rotating.py",
+    "development/verification/p259w1_n10_rotating_acoustics/gen_rotating_acoustics_figures.py"
+  ],
+  "documentation": [
+    "development/verification/p259w1_n10_rotating_acoustics/README.md"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/p259w1-n10-rotating-acoustics-renderer-2026-12-13.json"
+  ],
+  "results": []
+}
