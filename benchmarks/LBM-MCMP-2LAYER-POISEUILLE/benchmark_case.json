@@ -1,0 +1,34 @@
+{
+  "scope": "Mission m31766 round 2 is the FreeEnergyClosedChannel viscosity-ratio-5 replay at nx=4, ny=49 and G_x=5e-5. The original case specification describes the round-1 Shan–Chen protocol at different inputs. Preserve both as separate records. The original run output is untracked, and the recorded round-2 verdict does not establish acceptance at the original configuration or on the current main.",
+  "criteria": {
+    "round_2_velocity_profile_relative_l2_max": 0.05,
+    "round_2_interface_position_relative_error_max": 0.05,
+    "round_2_spurious_ratio_max": 0.005
+  },
+  "source": [
+    "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/run.py",
+    "src/tensorlbm/phasefield/free_energy_closed_channel.py",
+    "tests/test_mcmp_2layer_poiseuille.py"
+  ],
+  "config": [
+    "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/case.json"
+  ],
+  "documentation": [
+    "docs/m31766_MCMP_2LAYER_POISEUILLE.md"
+  ],
+  "reference_files": [
+    "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
+  ],
+  "references": [
+    {
+      "title": "Closed-form layered Poiseuille reference used by the runner",
+      "source": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
+    }
+  ],
+  "results": [
+    "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/verdict.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m31766-benchmark-intake-2026-12-13.json"
+  ]
+}

@@ -28,32 +28,36 @@ case.json``); the full 30000-step run (``run.py``) writes the verdict record.
 
 from __future__ import annotations
 
+import json
 import os
+import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-sys.path.insert(
-    0,
-    os.path.join(
-        os.path.dirname(__file__), "..", "benchmarks", "LBM-MCMP-2LAYER-POISEUILLE"
-    ),
-)
-
-from run import run_benchmark  # noqa: E402
+REPO = Path(__file__).resolve().parents[1]
+RUNNER = REPO / "benchmarks" / "LBM-MCMP-2LAYER-POISEUILLE" / "run.py"
 
 
-def test_mcmp_2layer_poiseuille_gates():
-    """The free-energy M=5 two-layer case passes all three benchmark gates."""
-    rec = run_benchmark({"steps": 6000})
+def test_mcmp_2layer_poiseuille_gates(tmp_path):
+    """Exercise the public CLI without importing a shared run module."""
+    output = tmp_path / "mcmp_2layer_poiseuille.json"
+    pythonpath = [str(REPO / "src")]
+    if os.environ.get("PYTHONPATH"):
+        pythonpath.append(os.environ["PYTHONPATH"])
+    subprocess.run(
+        [sys.executable, str(RUNNER), "--steps", "6000", "--out", str(output)],
+        cwd=REPO,
+        env={**os.environ, "PYTHONPATH": os.pathsep.join(pythonpath)},
+        check=True,
+    )
+    rec = json.loads(output.read_text())
     assert rec["run"]["finite"], "simulation diverged (non-finite)"
     assert rec["verdict"] == "PASS", f"verdict={rec['verdict']}"
 
     # velocity profile L2 < 5% (round-1 SC-MCMP arm: 7.4%)
-    assert rec["comparison"]["l2_pass"], (
-        f"L2={rec['comparison']['l2_err']:.4f} > 0.05"
-    )
+    assert rec["comparison"]["l2_pass"], f"L2={rec['comparison']['l2_err']:.4f} > 0.05"
 
     # interface at H/2 within 5% (round-1 SC-MCMP arm: 0.29% -- this gate held)
     assert rec["comparison"]["interface_pass"], (
