@@ -100,6 +100,16 @@
         "size_bytes": 4268
       },
       "current_sha256": "dd4653ea1c424ec183b52bc475edd0f23cd8da6d9a296a4ad8b6ad59b2b6ea4f"
+    },
+    {
+      "path": "tests/test_assess_cylinder_causal_pair.py",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "6efc70ec78f4e4c1a01826f4171a9f11bc5a7c74",
+        "sha256": "925c5d801f6331cc26697a6e0be17118370a5ebadedc779f9989b1c9c289eb4f",
+        "size_bytes": 4030
+      },
+      "current_sha256": "46e4d8330254baf3db922238456296db1136e719e3335ddb25b2f5d908215db4"
     }
   ],
   "serializer_repair": {
@@ -131,5 +141,10 @@
     "comparisons": "Both existing and relocated assessor CLIs used the same raw CPU outputs. The two old/new pairs have byte-identical JSON and stdout and the same exit codes. Both pairs were rejected by the original gates."
   },
   "retained_scope": "Production workstation launchers are updated in place and syntax-checked. Their GPU and scheduler integration still requires the original run environment.",
-  "scientific_acceptance": "not_evaluated"
+  "scientific_acceptance": "not_evaluated",
+  "collection_fix": {
+    "failed_check": "https://github.com/cxs503/TensorLBM/actions/runs/49124405715/job/151112770358",
+    "cause": "The causal-pair test loaded the script via separate path components and still pointed at the retired scripts path.",
+    "scope": "Load the canonical Benchmark tool while preserving the original tests and assertion thresholds."
+  }
 }
