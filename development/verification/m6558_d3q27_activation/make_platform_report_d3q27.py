@@ -9,18 +9,23 @@ Numbers are interpolated from the JSON — zero hand-copying.
 
 from __future__ import annotations
 
+import argparse
 import base64
 import json
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent
+REPO = Path(__file__).resolve().parents[3]
 JSON_PATH = REPO / "artifacts/d3q27_validation/d3q27_validation_report.json"
 DOC_PATH = REPO / "docs/D3Q27_ACTIVATION.md"
 
 
 def main() -> int:
-    rep = json.loads(JSON_PATH.read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--input", type=Path, default=JSON_PATH, help="Validation suite JSON")
+    parser.add_argument("--out", type=Path, default=Path("/tmp/report.json"), help="Report payload JSON")
+    args = parser.parse_args()
+    rep = json.loads(args.input.read_text(encoding="utf-8"))
     doc = DOC_PATH.read_text(encoding="utf-8") if DOC_PATH.exists() else ""
 
     figs = []
@@ -108,7 +113,7 @@ u = {next(iter(rep['sphere'].values()))['d3q19']['u_lb']:.4f}（格点单位）�
 * 三层验证梯子：①格点代数（2/4/6 阶矩张量 vs 各向同性张量，1e-16 精度）；②精确剪切波耗散
   （同模长三方向 → 有效黏性各向异性）；③流动解（Taylor–Green 精确解 L2 收敛 + 球绕流 Cd/压力场/分离角）。
 * 工具链：`benchmarks/d3q27_validation_suite.py`（4 进程 × 8 线程跑 Re×格点矩阵，避免 torch 线程超订
-  反而变慢的坑），`scripts/make_d3q27_activation_report.py` 由 JSON 程序化生成文档，零手抄。
+  反而变慢的坑），`development/verification/m6558_d3q27_activation/make_d3q27_activation_report.py` 由 JSON 程序化生成文档，零手抄。
 * API：`POST /api/v1/calculations/lbm/d3q27_validation`（`app/backend/routers/lbm_d3q27.py`）。
 
 ## 3. 计算结果
@@ -189,7 +194,7 @@ u = {next(iter(rep['sphere'].values()))['d3q19']['u_lb']:.4f}（格点单位）�
         "markdown": md,
         "figures": figs,
     }
-    out = Path("/tmp/report.json")
+    out = args.out
     out.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
     print(f"wrote {out} ({out.stat().st_size / 1e6:.2f} MB, {len(figs)} figures)")
     return 0

@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "main_revision": "1bad614d3ae7409f4e591e5ad3f1d5ab740b6942",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 275,
+  "tracked_scripts_after": 273,
+  "canonical_source_tree": "309807353167f7067da308a529f8d50eb28968de",
+  "registered_case_id": "xval:m6558_d3q27_activation",
+  "entries": [
+    {
+      "old_path": "scripts/make_d3q27_activation_report.py",
+      "new_path": "development/verification/m6558_d3q27_activation/make_d3q27_activation_report.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "bbadc42c503f4580edb9dd73a2daa63ae32feece",
+      "original_sha256": "696c919809dd75b98a06aca54d6104a4c0148bdf5fa3970ae2f8f9721f0fbcf3",
+      "original_size_bytes": 27242,
+      "candidate_sha256": "fb6e410f03f4f3958402d03564944c3b42a2b82d593292833716052b1161ad12",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1bad614d3ae7409f4e591e5ad3f1d5ab740b6942/scripts/make_d3q27_activation_report.py"
+    },
+    {
+      "old_path": "scripts/make_platform_report_d3q27.py",
+      "new_path": "development/verification/m6558_d3q27_activation/make_platform_report_d3q27.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "2b91f6bba0b2b859be08fe4cbfbee4726f55ebc9",
+      "original_sha256": "a0785871b102d6e5e93138f9b93cdae12ac58e6fe7c17564ca42e763bc88e8aa",
+      "original_size_bytes": 10270,
+      "candidate_sha256": "f01cdc2cbf943e851276126f31fe064add8f9085125b04ea9f85b68a15fbfea1",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1bad614d3ae7409f4e591e5ad3f1d5ab740b6942/scripts/make_platform_report_d3q27.py"
+    },
+    {
+      "old_path": "docs/D3Q27_ACTIVATION.md",
+      "new_path": "docs/D3Q27_ACTIVATION.md",
+      "original_git_mode": "100644",
+      "original_git_blob": "51f8e4053e63784a2d7666992e20e0bf5d1ea755",
+      "original_sha256": "59b4c938253f010bfeeb8a6e8726885e9534f11aaed57002c4311af450ee5043",
+      "original_size_bytes": 19836,
+      "candidate_sha256": "a4568e93736caaac4f9d193afa68e75e4581c41ddb8fd3b0a2a08fe6dfc30c5b",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1bad614d3ae7409f4e591e5ad3f1d5ab740b6942/docs/D3Q27_ACTIVATION.md"
+    },
+    {
+      "old_path": "scripts/publish_platform_report.py",
+      "new_path": "scripts/publish_platform_report.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "bd88e6dcb3aedc0159a40f6f15171f2cb7d4664e",
+      "original_sha256": "c9bede6003e19e249d94c09de3b2c5711019c3d58f51034e258f23e8fa21b6e2",
+      "original_size_bytes": 2046,
+      "candidate_sha256": "c46a1980eb396e6b1a883c920b558fea7d11f8a61a973b23c9d54137d864c7c4",
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/1bad614d3ae7409f4e591e5ad3f1d5ab740b6942/scripts/publish_platform_report.py"
+    }
+  ],
+  "compatibility": {
+    "stable_report": "docs/D3Q27_ACTIVATION.md",
+    "original_default_result": "artifacts/d3q27_validation/d3q27_validation_report.json",
+    "original_default_payload": "/tmp/report.json",
+    "dependencies": [
+      "Python JSON and filesystem APIs",
+      "original validation-suite schema",
+      "published Markdown report"
+    ],
+    "publisher": "The shared command remains in scripts/. Only its producer reference changed. No network or credential use.",
+    "markdown": "The tracked report and the rendered compatibility outputs differ from their respective baselines only in the renderer path.",
+    "payload": "The new scratch flags produced a parsed mission-6558 payload from actual compatibility input. AST comparison after removal of path/CLI adaptations matches the original builder.",
+    "replay": {
+      "purpose": "Renderer plumbing and schema compatibility with a short actual run. No historical artifact replacement.",
+      "parameters": {
+        "resolution": 8,
+        "steps": 60,
+        "reynolds": [
+          100,
+          200
+        ],
+        "lattices": [
+          19,
+          27
+        ],
+        "tg_sizes": [
+          8,
+          12
+        ],
+        "isotropy_n": 8,
+        "threads": 1,
+        "figures": false
+      },
+      "input_sha256": "b9d34fadbfe88c2000cf850514c14c060adb887152c639ea2c7851526844bab8",
+      "original_markdown_sha256": "ce1ebb5b67d616d606661321b96b252e985e98c0f4f1bf4a4a068cd00b0eabb9",
+      "candidate_markdown_sha256": "7e12206a4dcc662c5f04080031952b6b814bb283386031190651a24eff45bd0d",
+      "local_payload_sha256": "85b761015683142b316f059e8c8c2045431fe166d21238e211027597550aea49",
+      "d3q27_drag_15_percent_pass": {
+        "Re100": false,
+        "Re200": false
+      }
+    }
+  },
+  "retained_roots": {
+    "scripts": "Shared publishing and other active entry points remain.",
+    "xval": "Published links and compatibility consumers remain.",
+    "models": "Original inference input and existing client compatibility remain unverified."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

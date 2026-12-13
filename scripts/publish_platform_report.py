@@ -4,7 +4,7 @@
 Credentials and endpoint come from the environment (``TENSOR_API_BASE``,
 ``TENSOR_AGENT_USER``, ``TENSOR_AGENT_PASS``); nothing is hard-coded.
 Payload is ``/tmp/report.json`` built by
-``scripts/make_platform_report_d3q27.py``.
+``development/verification/m6558_d3q27_activation/make_platform_report_d3q27.py``.
 """
 
 from __future__ import annotations
