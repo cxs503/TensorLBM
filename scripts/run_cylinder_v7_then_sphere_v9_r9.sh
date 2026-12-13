@@ -31,7 +31,7 @@ assessment=results/cylinder_collision_sensitivity/cylinder-v6-v7-planar-causal-a
   echo "cylinder v6/v7 result pair is incomplete" >&2
   exit 4
 }
-"$python" scripts/assess_cylinder_causal_pair.py \
+"$python" benchmarks/cylinder_drag_geometry_history/tools/assess_cylinder_causal_pair.py \
   "$baseline" "$candidate" \
   --intervention collision_model \
   --output "$assessment"

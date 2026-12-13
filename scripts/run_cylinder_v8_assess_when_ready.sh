@@ -27,6 +27,6 @@ candidate=$result_dir/cylinder-v8-planar-mach003-r9-streamwise-10d-20d-108000.js
 [[ -f $baseline ]] || { echo "missing cylinder v7 result" >&2; exit 4; }
 [[ -f $candidate ]] || { echo "missing cylinder v8 result" >&2; exit 4; }
 
-exec "$python" scripts/assess_cylinder_streamwise_clearance_pair.py \
+exec "$python" benchmarks/cylinder_drag_geometry_history/tools/assess_cylinder_streamwise_clearance_pair.py \
   "$baseline" "$candidate" \
   --output "$result_dir/cylinder-v7-v8-streamwise-clearance-assessment-r1.json"

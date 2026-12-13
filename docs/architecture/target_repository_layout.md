@@ -569,6 +569,8 @@ The [historical wetting and compressed-table production evidence ledger](migrati
 
 The [oracle and Norberg audit ledger](migrations/oracle-and-square-cylinder-audit-docs-2026-11-27.json) archives historical audit records and connects them to the existing cases without changing their criteria or results.
 
+The [cylinder pair-assessor placement ledger](migrations/cylinder-pair-assessors-placement-2026-12-13.json) places the collision and clearance comparison tools in their Benchmark and records the JSON output repair and CPU replay.
+
 The [m28104 concurrent DFG correction ledger](migrations/m28104-dfg-concurrent-path-corrections-2026-11-28.json) archives the new internal mission directory, extends the existing pending case evidence, and records the exact reversible path-only changes introduced by #3086 without replacing the prior provenance.
 
 The [DFG and Cartesian MPI audit ledger](migrations/dfg-and-cartesian-mpi-audits-2026-11-27.json) preserves two mission archives, the original DFG evidence and figures, and records historical-input reanalysis parity without scientific promotion.

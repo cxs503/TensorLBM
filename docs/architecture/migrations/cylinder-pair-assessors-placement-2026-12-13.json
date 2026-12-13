@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "base_main": "1def1b757f8ecd740fd1fc575b22adc8b44c7d38",
+  "base_main_tree": "35b3b42cb85f657ee5b718d54230a4e1b49fbe76",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_count": {
+    "before": 265,
+    "after": 263
+  },
+  "case_id": "campaign:cylinder_drag_geometry_history",
+  "entries": [
+    {
+      "old_path": "scripts/assess_cylinder_causal_pair.py",
+      "new_path": "benchmarks/cylinder_drag_geometry_history/tools/assess_cylinder_causal_pair.py",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "f0e069445716f77ca6825607f9e32d3b422ee189",
+        "sha256": "f5e5b7166b645927a266968d67a08d97be39b9639277b4ac06cb54788e308590",
+        "size_bytes": 8346
+      },
+      "current_sha256": "5229dfaf4965025454faca5b2a4aba8562abd94cec1f8336dfc90d1b063e38fa",
+      "compatibility": {
+        "output_sha256": "280d5e1b900e85f6e10974eb499cc33643b5a5759d3b2d31f786a86b2d16bde5",
+        "status": "rejected",
+        "exit_code": 0
+      }
+    },
+    {
+      "old_path": "scripts/assess_cylinder_streamwise_clearance_pair.py",
+      "new_path": "benchmarks/cylinder_drag_geometry_history/tools/assess_cylinder_streamwise_clearance_pair.py",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "ef6082acf903740ceddf47925139f7f07287afdd",
+        "sha256": "dc7b041e0d8ed483eb21cf1780c0abbdc924475fb481c52a3d8fec01b77a2316",
+        "size_bytes": 1370
+      },
+      "current_sha256": "bcb7b22911a00ffcfe39d33b2cd659035628704f0ad755b26126b18934043a99",
+      "compatibility": {
+        "output_sha256": "03a456ad6759a19a5c0803e53f5f4d6b9b8cb82230fb179aea5c12736098ef51",
+        "status": "rejected",
+        "exit_code": 1
+      }
+    }
+  ],
+  "updated_consumers": [
+    {
+      "path": "scripts/run_cylinder_v7_then_sphere_v9_r9.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "a21dc4e0cecaf763770fb67f8018b89bdf5f0203",
+        "sha256": "433ca5571c4f29cab52cedd197c1e2b5b81475e7cb2bdc02c1d1deb4050e1f11",
+        "size_bytes": 1393
+      },
+      "current_sha256": "c91c9561089b2f1a31e9549ca477cf89312a79a96c98a310fb62be34927b41d5"
+    },
+    {
+      "path": "scripts/run_cylinder_v8_assess_when_ready.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "a8ae7b3fc6f53b1c6d364552a235c269818bbaa3",
+        "sha256": "d1697ce4589e908f832071ef38681a5067caaba70ff1c79ff219b3ddc6888eb3",
+        "size_bytes": 1226
+      },
+      "current_sha256": "aa917fd6000790887096959a5aa24187fe4a0436ab1956619ed816e16220c868"
+    },
+    {
+      "path": "benchmarks/cylinder_drag_geometry_history/benchmark_case.json",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "f1f286baad7f2f1e2410916b7ef29a9371f4c16a",
+        "sha256": "6784bfe447afb70f62380e921f6fa70229b93024d07f14eeaafdfa23030790a1",
+        "size_bytes": 4268
+      },
+      "current_sha256": "dd4653ea1c424ec183b52bc475edd0f23cd8da6d9a296a4ad8b6ad59b2b6ea4f"
+    }
+  ],
+  "serializer_repair": {
+    "path": "src/tensorlbm/cylinder_bfl_control_volume.py",
+    "original": {
+      "git_mode": "100644",
+      "git_blob": "0d6bc63929c1db1b700c2f4213928986c9514e42",
+      "sha256": "dcfebdddb0e20b196400d6f630f347b8fe72ee30a622a8a1d14591741005952d",
+      "size_bytes": 21946
+    },
+    "current_sha256": "b6be1608d5714a03917ec1827c9bf1f76bafe89fe5e900f45f6a18784a9534dc",
+    "cause": "At current main, the real cylinder CLI completes 300 steps and fails writing JSON because BFL force and observer-gate fields contain scalar Torch tensors.",
+    "change": "Convert only the returned artifact fields to float or bool. The force accumulation, acceptance predicates, thresholds and checkpoint values use the original operations.",
+    "test": "tests/test_cylinder_bfl_control_volume.py::test_short_periodic_cylinder_composition_is_finite"
+  },
+  "compatibility": {
+    "inputs": {
+      "benchmarks/cylinder_drag_geometry_history/evidence/cli-compatibility-2026-12-13/baseline.json": "b15b9db8fbc4e70c7aedd88dd649b60fc592394452c1f2a4c815952c563d1abd",
+      "benchmarks/cylinder_drag_geometry_history/evidence/cli-compatibility-2026-12-13/expanded.json": "99104ed64b131bb94c0f2214986ce7b283f2ea2a8034e834b1b0da1aece9279e",
+      "benchmarks/cylinder_drag_geometry_history/evidence/cli-compatibility-2026-12-13/planar.json": "a9868de217b5b0603b7407095b89f6031d614de71699b0ee5a27788e98b8dc33"
+    },
+    "producer": "examples/cylinder_bfl_cv_validate.py",
+    "common_options": "--device cpu --ny 48 --nz 3 --radius 4 --center-x-fraction 0.375 --lattice-speed 0.06 --steps 300 --warmup-steps 100 --ramp-steps 20 --sponge-width 5 --cv-margin 3 --report-interval 100 --statistics-window-steps 200",
+    "specific_options": {
+      "baseline": "--nx 64 --collision-model cumulant_d3q19_cs0",
+      "expanded": "--nx 80 --collision-model cumulant_d3q19_cs0",
+      "planar": "--nx 64 --collision-model planar_cumulant_d2q9"
+    },
+    "comparisons": "Both existing and relocated assessor CLIs used the same raw CPU outputs. The two old/new pairs have byte-identical JSON and stdout and the same exit codes. Both pairs were rejected by the original gates."
+  },
+  "retained_scope": "Production workstation launchers are updated in place and syntax-checked. Their GPU and scheduler integration still requires the original run environment.",
+  "scientific_acceptance": "not_evaluated"
+}

@@ -465,8 +465,8 @@ def run_cylinder_bfl_control_volume(
         },
         "result": {
             "cd_control_volume": cd,
-            "cd_bfl_link": cd_bfl,
-            "observer_difference_pct": observer_difference,
+            "cd_bfl_link": float(cd_bfl),
+            "observer_difference_pct": float(observer_difference),
             "cd_reference": CYLINDER_RE100_CD_REFERENCE,
             "cd_reference_components": {
                 "viscous": CYLINDER_RE100_VISCOUS_CD_REFERENCE,
@@ -505,13 +505,13 @@ def run_cylinder_bfl_control_volume(
             "drag_target_met": reference_error <= 5.0,
             "strouhal_target_met": strouhal_error <= 5.0,
             "stationarity_target_met": stationarity.meets(1.0),
-            "force_observer_target_met": observer_difference <= 1.0,
+            "force_observer_target_met": bool(observer_difference <= 1.0),
             "cycle_target_met": (shedding_cycles >= config.minimum_shedding_cycles),
             "domain_reference_target_met": domain_reference_adequate,
             "planar_extrusion_target": 1.0e-6,
             "planar_extrusion_target_met": (planar_extrusion_target_met),
-            "numerical_quality_admitted": numerical_quality_admitted,
-            "admitted": (
+            "numerical_quality_admitted": bool(numerical_quality_admitted),
+            "admitted": bool(
                 reference_error <= 5.0 and strouhal_error <= 5.0 and numerical_quality_admitted
             ),
         },

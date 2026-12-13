@@ -18,8 +18,8 @@
     "examples/cylinder_bfl_cv_validate.py",
     "examples/cylinder_domain_convergence_assess.py",
     "examples/cylinder_grid_convergence_assess.py",
-    "scripts/assess_cylinder_causal_pair.py",
-    "scripts/assess_cylinder_streamwise_clearance_pair.py"
+    "benchmarks/cylinder_drag_geometry_history/tools/assess_cylinder_causal_pair.py",
+    "benchmarks/cylinder_drag_geometry_history/tools/assess_cylinder_streamwise_clearance_pair.py"
   ],
   "config": [],
   "documentation": [
@@ -80,6 +80,10 @@
     "docs/evidence/cylinder-re100-henderson-reference-admitted-r2.json",
     "docs/evidence/cylinder-re100-reference-provenance-conflict-r1.json",
     "docs/evidence/farfield-vs-channel-cd-comparison.json",
-    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json"
+    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json",
+    "docs/architecture/migrations/cylinder-pair-assessors-placement-2026-12-13.json",
+    "benchmarks/cylinder_drag_geometry_history/evidence/cli-compatibility-2026-12-13/baseline.json",
+    "benchmarks/cylinder_drag_geometry_history/evidence/cli-compatibility-2026-12-13/expanded.json",
+    "benchmarks/cylinder_drag_geometry_history/evidence/cli-compatibility-2026-12-13/planar.json"
   ]
 }
