@@ -17,5 +17,19 @@
   "evidence": [
     "docs/architecture/migrations/p259w1-n10-rotating-acoustics-renderer-2026-12-13.json"
   ],
-  "results": []
+  "results": [],
+  "config": [],
+  "reference_files": [],
+  "historical_evidence_gap": {
+    "reason": "The original generator's seven PNG outputs are absent from the inspected Git tree.",
+    "missing_original_results": [
+      "scripts/figures/bpf_spectrum.png",
+      "scripts/figures/dipole_directivity.png",
+      "scripts/figures/doppler_shift.png",
+      "scripts/figures/monopole_distance_decay.png",
+      "scripts/figures/retarded_time_convergence.png",
+      "scripts/figures/rotating_time_series.png",
+      "scripts/figures/u6_scaling.png"
+    ]
+  }
 }
