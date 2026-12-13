@@ -14,6 +14,7 @@ Panel B: the published headline number for ``ship_resistance_suboff`` before and
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -22,7 +23,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 AUDIT = ROOT / "artifacts" / "validation_matrix_independent_audit.json"
 OUT = ROOT / "docs" / "figures" / "kpi_qc_recheck_gated_gate.png"
 
@@ -32,7 +33,11 @@ INFO_C = "#7a7a7a"
 
 
 def main() -> int:
-    report = json.loads(AUDIT.read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--audit", type=Path, default=AUDIT, help="Independent audit JSON")
+    parser.add_argument("--out", type=Path, default=OUT, help="Output PNG")
+    args = parser.parse_args()
+    report = json.loads(args.audit.read_text(encoding="utf-8"))
     cases = report["cases"]
     labels, ratios, colors, hatches, edges = [], [], [], [], []
     for cid, rec in cases.items():
@@ -108,9 +113,9 @@ def main() -> int:
     ax2.set_ylim(0, 3.7)
 
     fig.tight_layout()
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT, dpi=170)
-    print(f"wrote {OUT}")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(args.out, dpi=170)
+    print(f"wrote {args.out}")
     return 0
 
 
