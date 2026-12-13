@@ -51,9 +51,7 @@ def suite_study1(base: dict) -> dict[str, dict]:
         "h40_u010": _case(base, domain="25x40", u_in=0.1, **common),
         # --- collision model and outlet sponge ---
         "h40_u005_mrt": _case(base, domain="25x40", u_in=0.05, collision="MRT", **common),
-        "h40_u005_sponge": _case(
-            base, domain="25x40", u_in=0.05, sponge_D=8.0, **common
-        ),
+        "h40_u005_sponge": _case(base, domain="25x40", u_in=0.05, sponge_D=8.0, **common),
     }
 
 

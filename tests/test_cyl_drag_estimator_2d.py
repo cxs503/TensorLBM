@@ -119,15 +119,12 @@ def test_case_config_mach_number_below_limit():
     accuracy limit (Ma < 0.3).  The historical Ma = 0.54 config (u_in=0.3125,
     nu=0.1, D=32) is the instability that produced the +189 % Cd."""
     case_path = (
-        Path(__file__).resolve().parent.parent
-        / "benchmarks" / "LBM-CYL-DRAG-RE100" / "case.json"
+        Path(__file__).resolve().parent.parent / "benchmarks" / "LBM-CYL-DRAG-RE100" / "case.json"
     )
     case = json.loads(case_path.read_text())
     p = case["params"]
     u_in = float(p["u_in"])
-    D = int(p["D"])
     re = float(p["Re"])
-    nu = u_in * D / re
     ma = u_in / math.sqrt(1.0 / 3.0)
     assert ma < 0.3, (
         f"lattice Mach number Ma = {ma:.3f} exceeds the LBM accuracy limit "

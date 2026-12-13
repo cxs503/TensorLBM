@@ -731,7 +731,6 @@ def compare_all_methods(
     }
 
 
-
 # ---------------------------------------------------------------------------
 # 1c. Wet-node MEM — 2-D (D2Q9)
 # ---------------------------------------------------------------------------
@@ -887,7 +886,8 @@ def momentum_exchange_pair_2d(
     if int(f.shape[0]) != 9:
         raise ValueError(f"expected a D2Q9 tensor (9, ny, nx), got {tuple(f.shape)}")
 
-    from .d2q9 import C as C2, OPPOSITE as OPP2
+    from .d2q9 import OPPOSITE as OPP2
+    from .d2q9 import C as C2
 
     device = f.device
     c = C2.to(device).float()
@@ -910,7 +910,6 @@ def momentum_exchange_pair_2d(
         fy = fy + float(ci[1].item()) * contrib
 
     return fx, fy
-
 
 
 __all__ = [

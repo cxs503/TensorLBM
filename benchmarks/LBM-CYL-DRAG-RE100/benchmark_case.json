@@ -1,0 +1,38 @@
+{
+  "scope": "Circular-cylinder Re=100 free-stream D2Q9 BGK campaign from m31924. The recorded 96,000-step run did not complete. The historical verdict has no measured full-run Cd_mean or St.",
+  "criteria": {
+    "reference_cd_mean": 1.38,
+    "reference_st": 0.164,
+    "cd_relative_tolerance": 0.08,
+    "st_absolute_tolerance": 0.01,
+    "recorded_status": "FAIL",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-CYL-DRAG-RE100/run.py",
+    "benchmarks/LBM-CYL-DRAG-RE100/make_figures.py",
+    "benchmarks/LBM-CYL-DRAG-RE100/sensitivity.py",
+    "src/tensorlbm/momentum_exchange.py",
+    "tests/test_cyl_drag_estimator_2d.py",
+    "tests/test_momentum_exchange_2d.py"
+  ],
+  "config": [
+    "benchmarks/LBM-CYL-DRAG-RE100/case.json"
+  ],
+  "documentation": [
+    "docs/m31924/REPORT.md"
+  ],
+  "reference_files": [],
+  "references": [
+    {
+      "title": "Roshko (1954), circular-cylinder reference as recorded in the case specification",
+      "source": "benchmarks/LBM-CYL-DRAG-RE100/case.json"
+    }
+  ],
+  "results": [
+    "benchmarks/LBM-CYL-DRAG-RE100/verdict.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m31924-circular-cylinder-intake-2026-12-13.json"
+  ]
+}

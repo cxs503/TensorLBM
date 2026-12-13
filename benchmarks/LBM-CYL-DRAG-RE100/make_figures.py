@@ -8,6 +8,7 @@ Writes: docs/m31924/figs/{field_vort.png, cd_time.png, cl_time.png,
 Usage:  python3 benchmarks/LBM-CYL-DRAG-RE100/make_figures.py \
             --run runs/LBM-CYL-DRAG-RE100 --out docs/m31924/figs
 """
+
 from __future__ import annotations
 
 import argparse
@@ -36,8 +37,11 @@ def fig_field(field, out: Path):
     ux, uy = field["ux"], field["uy"]
     vort = field["vort"]
     x_cyl, y_cyl, D, u_in, radius = (
-        float(field["x_cyl"]), float(field["y_cyl"]), float(field["D"]),
-        float(field["u_in"]), float(field["radius"]),
+        float(field["x_cyl"]),
+        float(field["y_cyl"]),
+        float(field["D"]),
+        float(field["u_in"]),
+        float(field["radius"]),
     )
     # zoom to the cylinder + near wake
     x0, x1 = int(x_cyl - 4 * D), int(x_cyl + 8 * D)
@@ -46,9 +50,13 @@ def fig_field(field, out: Path):
     x1, y1 = min(ux.shape[1], x1), min(ux.shape[0], y1)
     fig, ax = plt.subplots(figsize=(7, 4.2))
     im = ax.pcolormesh(
-        np.arange(x0, x1), np.arange(y0, y1), vort[y0:y1, x0:x1],
-        shading="auto", cmap="RdBu_r",
-        vmin=-max(1e-12, abs(vort).max()), vmax=max(1e-12, abs(vort).max()),
+        np.arange(x0, x1),
+        np.arange(y0, y1),
+        vort[y0:y1, x0:x1],
+        shading="auto",
+        cmap="RdBu_r",
+        vmin=-max(1e-12, abs(vort).max()),
+        vmax=max(1e-12, abs(vort).max()),
     )
     th = np.linspace(0, 2 * np.pi, 128)
     ax.plot(x_cyl + radius * np.cos(th), y_cyl + radius * np.sin(th), "k-", lw=1.2)
@@ -70,17 +78,27 @@ def fig_cd(ser, res, out: Path):
     fig, ax = plt.subplots(figsize=(7, 3.6))
     ax.plot(steps, cd, lw=0.7, color="tab:blue", label="Cd(t) — standard MEM")
     if "cd_pair" in ser:
-        ax.plot(steps, ser["cd_pair"], lw=0.6, color="tab:green",
-                alpha=0.8, label="Cd(t) — pair estimator")
+        ax.plot(
+            steps,
+            ser["cd_pair"],
+            lw=0.6,
+            color="tab:green",
+            alpha=0.8,
+            label="Cd(t) — pair estimator",
+        )
     if "cd_legacy" in ser:
-        ax.plot(steps, ser["cd_legacy"], lw=0.6, color="tab:orange",
-                alpha=0.8, label="Cd(t) — wet-node (diagnostic)")
+        ax.plot(
+            steps,
+            ser["cd_legacy"],
+            lw=0.6,
+            color="tab:orange",
+            alpha=0.8,
+            label="Cd(t) — wet-node (diagnostic)",
+        )
     ax.axvspan(w0, w1, color="grey", alpha=0.18, label="analysis window")
-    ax.axhline(ref, color="r", ls="--", lw=1.2,
-               label=f"Roshko (1954) ref = {ref}")
+    ax.axhline(ref, color="r", ls="--", lw=1.2, label=f"Roshko (1954) ref = {ref}")
     cd_mean = res["benchmark"]["got"]["Cd_mean"]
-    ax.axhline(cd_mean, color="tab:blue", ls=":", lw=1.2,
-               label=f"mean = {cd_mean}")
+    ax.axhline(cd_mean, color="tab:blue", ls=":", lw=1.2, label=f"mean = {cd_mean}")
     ax.set_xlabel("step")
     ax.set_ylabel("$C_D$")
     ax.set_title("Drag coefficient vs time, Re = 100")
@@ -98,8 +116,7 @@ def fig_cl(ser, res, out: Path):
     st = res["benchmark"]["got"]["St"]
     ref_st = res["benchmark"]["ref"]["St"]
     fig, ax = plt.subplots(figsize=(7, 3.6))
-    ax.plot(steps[w0:w1], cl[w0:w1], lw=0.8, color="tab:purple",
-            label="Cl(t) in window")
+    ax.plot(steps[w0:w1], cl[w0:w1], lw=0.8, color="tab:purple", label="Cl(t) in window")
     ax.axhline(0, color="k", lw=0.6)
     ax.set_xlabel("step")
     ax.set_ylabel("$C_L$")
