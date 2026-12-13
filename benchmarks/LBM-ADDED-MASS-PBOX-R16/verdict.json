@@ -1,0 +1,43 @@
+{
+  "mission_id": 31935,
+  "round": 1,
+  "verdict": "FAIL",
+  "ref": {
+    "C_a": 1.0,
+    "source": "exact inviscid potential flow (doublet); Lamb, Hydrodynamics art.92 / Landau-Lifshitz Fluid Mechanics §11",
+    "verified": "same-mask potential added mass C_a=1.0137 (area) / 0.9593 (halfway) from fsi_added_mass.potential_added_mass; analytic unbounded C_a=1.0"
+  },
+  "got": {
+    "CA_E2_halfway": 1.0395,
+    "CA_E2_area": 1.0984,
+    "CA_E1_halfway": 1.0401,
+    "CD_E2_halfway": 0.0,
+    "CD_E1_halfway": 0.0,
+    "D_input": 32,
+    "D_halfway": 33.05,
+    "D_area": 32.15,
+    "KC_halfway": 0.95,
+    "beta_halfway": 10000.0,
+    "Re_halfway": 1015.0,
+    "tau": 0.5002,
+    "n_steps": 2000,
+    "box_size": "128x128",
+    "note": "Full 256x256 box timed out (>120s per 2000 steps); used 128x128 proxy"
+  },
+  "rel_error": {
+    "CA_E2_halfway": 0.0395,
+    "CA_E2_area": 0.0984,
+    "CA_E1_halfway": 0.0401
+  },
+  "tolerance": {
+    "quantity": "C_a",
+    "rel_tol": 0.03
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-ADDED-MASS-PBOX-R16/run.py --R 16 --L 128 --steps 2000 --beta 10000 --threads 4 --out runs/added_mass_pbox_r16_beta10k_test.json",
+  "artifacts": [
+    "runs/added_mass_pbox_r16_beta10k_test.json",
+    "benchmarks/LBM-ADDED-MASS-PBOX-R16/case.json",
+    "benchmarks/LBM-ADDED-MASS-PBOX-R16/run.py"
+  ],
+  "notes": "FAIL: C_a(E2, D_halfway)=1.0395 vs ref C_a=1.0, rel_error=3.95% > 3% tolerance. Error reduced from 31.15% (beta=100) to 3.95% (beta=10000) by increasing beta (reducing viscosity). Remaining error attributed to: (1) staircase geometry error (D_halfway=33.05 vs D_input=32, +3.3%); (2) finite box effects (128x128 box, 4D); (3) numerical viscosity at beta=10000 (tau=0.5002). Full 256x256 box timed out (>120s per 2000 steps); used 128x128 proxy. Next steps: (a) use cluster_queue for full-resolution run; (b) increase resolution to D>32; (c) use cut-cell/IB boundary treatment to reduce geometry error."
+}
