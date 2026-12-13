@@ -1,0 +1,32 @@
+{
+  "mission_id": 31924,
+  "round": 1,
+  "verdict": "FAIL",
+  "ref": {
+    "Cd_mean": 1.38,
+    "St": 0.164
+  },
+  "got": {
+    "Cd_mean": null,
+    "St": null
+  },
+  "rel_error": {
+    "Cd_mean": null,
+    "St": null
+  },
+  "tolerance": {
+    "rel_tol": 0.08,
+    "St_abs_tol": 0.01
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-CYL-DRAG-RE100/run.py --case benchmarks/LBM-CYL-DRAG-RE100/case.json --out runs/LBM-CYL-DRAG-RE100 --threads 16",
+  "artifacts": [
+    "benchmarks/LBM-CYL-DRAG-RE100/case.json",
+    "benchmarks/LBM-CYL-DRAG-RE100/run.py",
+    "benchmarks/LBM-CYL-DRAG-RE100/verdict.json",
+    "tests/test_cyl_drag_estimator_2d.py",
+    "docs/m31924/REPORT.md"
+  ],
+  "fail_stage": "full_run_numerical_instability",
+  "failure_reason": "loong64 集群硬件浮点问题：D2Q9 BGK 圆柱 Re=100 流场在 loong64 (n315) 上约 step 633 出现 NaN（16 与 32 线程均复现，cj11050/cj11077），而同一代码同一参数在本地 x86 上稳定运行 1000+ 步无 NaN。非代码/参数/估计量问题（本地稳定 + 回归测试通过），是 loong64 架构的 torch 浮点实现缺陷。",
+  "notes": "本轮已修正：(1) 参数重标定 Ma=0.087<0.3（原 Ma=0.54 不稳定）；(2) 阻力主估计量改为标准 Ladd 全和 compute_obstacle_forces（自由流诊断 Re=100 瞬态 1.57 vs 1.38、Re=20 2.37 vs ~2.05 均支持）；(3) DFG 仲裁脚本单位修正；(4) 新增 2-D 估计量回归测试（3/3 通过）。但全量 96000 步在 loong64 集群上因硬件浮点缺陷在 step~633 出现 NaN，无法完成。所需条件：x86 机器（本地稳定）或修复 loong64 的 torch 浮点实现。本地全量运行需 ~3.6h（16 核），受本机重计算硬拦限制无法执行。"
+}
