@@ -95,7 +95,7 @@ f_bc_quad = fp_d/(2*safe_q) + (2*safe_q-1)/(2*safe_q)*fp_opp
 Bouzidi 公式（线性支的 `2q / (1−2q)` 是**插值权重**，不是 u_w 修正系数）——因此它不能作为
 动壁系数基准；"它与标准不一致"的判断应属对插值权重的误读。
 
-## 5. CPU 验证（`scripts/validate_shell_bfl_force_analytic_cpu.py`，R=12，D3Q27，float64）
+## 5. CPU 验证（`development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu.py`，R=12，D3Q27，float64）
 
 对 `bfl.py` 打补丁逐变体重跑 case B（刚性旋转 + 共转壁，解析 F=0、Tz=0），以及 case A
 （均匀来流 + 静止壁，冻结场参考）：
@@ -146,7 +146,7 @@ Bouzidi 公式（线性支的 `2q / (1−2q)` 是**插值权重**，不是 u_w �
 ```bash
 cd /root/TensorLBM_feat2
 # 现状（应复现 Tz=-390.9 / -781.8 / -402.3 / -804.6）
-python scripts/validate_shell_bfl_force_analytic_cpu.py --radius 12 --dmax 1 2
+python development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu.py --radius 12 --dmax 1 2
 # 变体扫描（临时改写 bfl.py 后自动还原；脚本在 /tmp，不落仓库）
 python /tmp/variant_run.py      # V1..V5
 python /tmp/v6.py               # V6

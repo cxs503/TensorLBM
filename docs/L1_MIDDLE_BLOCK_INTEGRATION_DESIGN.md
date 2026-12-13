@@ -278,5 +278,5 @@ L1→coarse：restrict box + 界面 reflux → coarse_window_new
 
 ### 8.5 新增长设 gate（建议纳入 §6 验收）
 
-- `scripts/validate_shell_bfl_force_analytic_cpu.py`：**d_max 细化不变性**（d1/d2 力比应 ≈1，现 0.93）
+- `development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu.py`：**d_max 细化不变性**（d1/d2 力比应 ≈1，现 0.93）
   + **共转旋转壁解析零力矩**（Tz 应 ≈0，现状 −390.9 不合格）。任一 d_max 下不满足即 FAIL。

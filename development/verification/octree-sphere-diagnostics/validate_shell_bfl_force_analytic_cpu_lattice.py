@@ -38,8 +38,8 @@ analytically; nothing is tuned, no simulation coupling.
 
 Usage
 -----
-    python scripts/validate_shell_bfl_force_analytic_cpu.py
-        [--radius 12] [--dmax 1 2] [--u-in 0.06] [--omega 0.002 0.004]
+    python development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu_lattice.py
+        [--radius 12] [--dmax 1 2] [--u-in 0.06] [--omega 0.002 0.004] [--lattice D3Q27]
 """
 
 from __future__ import annotations
@@ -52,7 +52,7 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm.d3q27 import W as W27  # noqa: E402
 from tensorlbm.d3q27 import equilibrium27  # noqa: E402

@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "base_main": "0552e87f22ef114d95dbc0a32b2ea94abc89e7c2",
+  "base_main_tree": "63fc033dc0b25c4a30815656775765688bc51c41",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_count": {
+    "before": 271,
+    "after": 269
+  },
+  "existing_case_id": "campaign:octree_sphere_drag_history",
+  "entries": [
+    {
+      "old_path": "scripts/validate_shell_bfl_force_analytic_cpu.py",
+      "new_path": "development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu.py",
+      "git_mode": "100644",
+      "original_git_blob": "a88e85a659a656a90b82edd8434dcc1c6cba7308",
+      "original_sha256": "fc4853225c5f0483a721c23051b2d493eb886e62882b76ceb4652d86d00b5c35",
+      "original_size_bytes": 17393,
+      "relocated_sha256": "7d4f887536e067decfe4092e626adc10b6ff3e3d06399c348535fbf725559451",
+      "change": "Checkout depth for src discovery and the usage example",
+      "runtime_dependencies": [
+        "torch",
+        "tensorlbm.d3q27",
+        "tensorlbm.octree_boundary.bfl",
+        "tensorlbm.octree_boundary.geometry",
+        "tensorlbm.octree_boundary.stepping"
+      ],
+      "updated_documentation": [
+        "docs/L1_MIDDLE_BLOCK_INTEGRATION_DESIGN.md",
+        "docs/octree_integrated_cd_investigation_20260922.md",
+        "docs/shell_bfl_force_analytic_validation_20260922.md",
+        "docs/shell_bfl_moving_wall_coefficient_audit_20260922.md"
+      ],
+      "historical_source_citations": [
+        "src/tensorlbm/octree_boundary/bfl.py",
+        "src/tensorlbm/octree_boundary/force.py"
+      ],
+      "previous_path_retrieval": "https://github.com/cxs503/TensorLBM/blob/0552e87f22ef114d95dbc0a32b2ea94abc89e7c2/scripts/validate_shell_bfl_force_analytic_cpu.py"
+    },
+    {
+      "old_path": "scripts/validate_shell_bfl_force_analytic_cpu_lattice.py",
+      "new_path": "development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu_lattice.py",
+      "git_mode": "100644",
+      "original_git_blob": "8996092166b5243673065ff22bbf6403d027b0c5",
+      "original_sha256": "cd5f90471865f8c2038f41c1d2f9279304e64406b7ae5b1975c786272155edf2",
+      "original_size_bytes": 17883,
+      "relocated_sha256": "0d5c08e78a8bd60d1bd7e0bcdba85f4688ac57c675e46c260061e61e36ff046e",
+      "change": "Checkout depth for src discovery and the usage example",
+      "runtime_dependencies": [
+        "torch",
+        "tensorlbm.d3q27",
+        "tensorlbm.d3q19",
+        "tensorlbm.octree_boundary.bfl",
+        "tensorlbm.octree_boundary.geometry",
+        "tensorlbm.octree_boundary.stepping"
+      ],
+      "updated_documentation": [
+        "docs/octree_integrated_cd_investigation_20260922.md"
+      ],
+      "historical_source_citations": [],
+      "previous_path_retrieval": "https://github.com/cxs503/TensorLBM/blob/0552e87f22ef114d95dbc0a32b2ea94abc89e7c2/scripts/validate_shell_bfl_force_analytic_cpu_lattice.py"
+    }
+  ],
+  "compatibility": {
+    "scope": "Real CPU evaluations on prescribed frozen fields, from separate working directories and with absolute script paths. Package imports use the same checkout's src tree before and after. Each invocation emits its report in the working directory.",
+    "parallelism_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "runs": [
+      {
+        "variant": "fixed",
+        "baseline_command": [
+          "python",
+          "scripts/validate_shell_bfl_force_analytic_cpu.py",
+          "--device",
+          "cpu",
+          "--radius",
+          "8",
+          "--dmax",
+          "1",
+          "2",
+          "--omega",
+          "0.002",
+          "0.004"
+        ],
+        "relocated_command": [
+          "python",
+          "development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu.py",
+          "--device",
+          "cpu",
+          "--radius",
+          "8",
+          "--dmax",
+          "1",
+          "2",
+          "--omega",
+          "0.002",
+          "0.004"
+        ],
+        "baseline_exit": 0,
+        "relocated_exit": 0,
+        "identical_output_sha256": {
+          "stdout.log": "e363c7552425656de613a50492ed82e001b550d48393e54e3175d105caedb6f0",
+          "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "shell_bfl_force_analytic_report.json": "20b0bc5185b8c4e9ba1a265514e58fc76f35d2dfb19c3a0fbc45a992a0c5fa4f"
+        },
+        "diagnostic_ratio_displayed": 1.1518,
+        "diagnostic_verdict": "FAIL"
+      },
+      {
+        "variant": "D3Q19",
+        "baseline_command": [
+          "python",
+          "scripts/validate_shell_bfl_force_analytic_cpu_lattice.py",
+          "--device",
+          "cpu",
+          "--radius",
+          "8",
+          "--dmax",
+          "1",
+          "2",
+          "--omega",
+          "0.002",
+          "0.004",
+          "--lattice",
+          "D3Q19"
+        ],
+        "relocated_command": [
+          "python",
+          "development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu_lattice.py",
+          "--device",
+          "cpu",
+          "--radius",
+          "8",
+          "--dmax",
+          "1",
+          "2",
+          "--omega",
+          "0.002",
+          "0.004",
+          "--lattice",
+          "D3Q19"
+        ],
+        "baseline_exit": 0,
+        "relocated_exit": 0,
+        "identical_output_sha256": {
+          "stdout.log": "afe97ae4b10d0d3aee28a84792186583d35ef5aef14a62f6021e83c94fca1484",
+          "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "shell_bfl_force_analytic_report.json": "9ff243a0078573caafba5f328416d82be7c3f9764d6aed3105e8713190d943f8"
+        },
+        "diagnostic_ratio_displayed": 1.1653,
+        "diagnostic_verdict": "FAIL"
+      },
+      {
+        "variant": "D3Q27",
+        "baseline_command": [
+          "python",
+          "scripts/validate_shell_bfl_force_analytic_cpu_lattice.py",
+          "--device",
+          "cpu",
+          "--radius",
+          "8",
+          "--dmax",
+          "1",
+          "2",
+          "--omega",
+          "0.002",
+          "0.004",
+          "--lattice",
+          "D3Q27"
+        ],
+        "relocated_command": [
+          "python",
+          "development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu_lattice.py",
+          "--device",
+          "cpu",
+          "--radius",
+          "8",
+          "--dmax",
+          "1",
+          "2",
+          "--omega",
+          "0.002",
+          "0.004",
+          "--lattice",
+          "D3Q27"
+        ],
+        "baseline_exit": 0,
+        "relocated_exit": 0,
+        "identical_output_sha256": {
+          "stdout.log": "e363c7552425656de613a50492ed82e001b550d48393e54e3175d105caedb6f0",
+          "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "shell_bfl_force_analytic_report.json": "ad200a4f46b2c8d58440da8e01f84d548b42c09658797abb29cd4a6381aabd65"
+        },
+        "diagnostic_ratio_displayed": 1.1518,
+        "diagnostic_verdict": "FAIL"
+      }
+    ],
+    "old_cli": "Historical diagnostic paths are retired. Use the relocated commands or retrieve the original files at the pinned main commit. No repository runtime consumer was found at either old path.",
+    "runtime": {
+      "python": "3.12.16",
+      "torch": "2.15.0+cpu"
+    },
+    "executed_baseline": "1bad614d3ae7409f4e591e5ad3f1d5ab740b6942",
+    "base_update": "Both original driver blobs and the entire src tree match the executed baseline at the updated base."
+  },
+  "scientific_acceptance": "Deferred. The reduced-radius force-ratio verdicts above are FAIL on both paths. Relocation results establish only migration compatibility. The original standalone JSON for the published historical probe was not tracked at base main; the published observations and existing campaign evidence remain at their recorded paths."
+}

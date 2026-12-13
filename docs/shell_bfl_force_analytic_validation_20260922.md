@@ -70,8 +70,8 @@
 
 ## 3. CPU 小验证（已实现并运行）
 
-新增脚本：`scripts/validate_shell_bfl_force_analytic_cpu.py`
-（输出工件：`shell_bfl_force_analytic_report.json`；运行 `python scripts/validate_shell_bfl_force_analytic_cpu.py --dmax 1 2 --omega 0.002 0.004`，CPU ~60s）
+新增脚本：`development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu.py`
+（输出工件：`shell_bfl_force_analytic_report.json`；运行 `python development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu.py --dmax 1 2 --omega 0.002 0.004`，CPU ~60s）
 
 在**真实 octree 壳层**（`build_octree_shell`, R=12, bl=6, D3Q27）上，只做**单次力链求值**，
 输入**解析写死的冻结流场**，从而把力链与耦合动力学解耦：
@@ -136,7 +136,7 @@
 **能定位，但要点是"复用范式"而非"复用脚本"**（TC 是 D2Q9 直壁，壳层是 D3Q27 贴体）。三条可执行路径：
 
 ### 路径 1（已做，成本最低）：解析场冻结探针 + 细化不变性 —— **直接命中 d_max 权重问题**
-- 保留 `scripts/validate_shell_bfl_force_analytic_cpu.py`，把 `d_max` 当作判定轴：
+- 保留 `development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu.py`，把 `d_max` 当作判定轴：
   **任一 d_max 下，解析场的力/力矩必须细化不变**（plain-BB 已证明记账干净，故偏差只能来自 BFL 项）。
   当前 d1→d2 力 ×3.71、力矩 ×4.12 ⇒ **不合格**。
 - 修复方向（按嫌疑排序）：
@@ -176,7 +176,7 @@
 
 | 文件 | 说明 |
 |---|---|
-| `scripts/validate_shell_bfl_force_analytic_cpu.py` | 新增：壳层 BFL 力链解析场 CPU 验证（A 均匀场 plain-BB 零基准 + d_max 细化不变性；B 刚性旋转共转壁解析零力矩；C 约定间距；含每层力分解与 `2^-2(L-1)` 重标定） |
+| `development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu.py` | 新增：壳层 BFL 力链解析场 CPU 验证（A 均匀场 plain-BB 零基准 + d_max 细化不变性；B 刚性旋转共转壁解析零力矩；C 约定间距；含每层力分解与 `2^-2(L-1)` 重标定） |
 | `shell_bfl_force_analytic_report.json` | 上述脚本输出（逐用例 F/T、plain-BB 参照、理想反射参照、每层 n_links/F、level-rescaled 值） |
 | `_bfl_force_chain_audit.py`（既有） | 复核用：均匀解析场上 single-card vs integrated vs 16-rank 分片，Fx ratio 全 1.0000 |
 
@@ -184,6 +184,6 @@
 
 ```bash
 cd /root/TensorLBM_feat2
-python scripts/validate_shell_bfl_force_analytic_cpu.py --dmax 1 2 --omega 0.002 0.004   # CPU ~60s
+python development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu.py --dmax 1 2 --omega 0.002 0.004   # CPU ~60s
 python _bfl_force_chain_audit.py                                                          # CPU ~1min
 ```

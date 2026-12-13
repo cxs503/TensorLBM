@@ -293,8 +293,8 @@ frozen = torch.where(self.l1_solid_q, before, streamed)   # ← 第二次 freeze
 
 | 文件 | 说明 |
 |---|---|
-| `scripts/validate_shell_bfl_force_analytic_cpu.py` | **壳层 BFL 力链解析场 CPU 验证**（case A 均匀场 plain-BB 零基准 + d_max 细化不变性；case B 刚性旋转共转壁解析零力矩；case C 约定间距；含每层力分解与 `2^-2(L-1)` 重标定）。`--dmax 1 2 --omega 0.002 0.004 [--lattice D3Q19/D3Q27]`，CPU ~60s |
-| `scripts/validate_shell_bfl_force_analytic_cpu_lattice.py` | 同上 driver 的 **lattice 参数化版**（`LATTICE` 全局 + `--lattice`），用于 D3Q19/D3Q27 对拍 |
+| `development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu.py` | **壳层 BFL 力链解析场 CPU 验证**（case A 均匀场 plain-BB 零基准 + d_max 细化不变性；case B 刚性旋转共转壁解析零力矩；case C 约定间距；含每层力分解与 `2^-2(L-1)` 重标定）。`--dmax 1 2 --omega 0.002 0.004 [--lattice D3Q19/D3Q27]`，CPU ~60s |
+| `development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu_lattice.py` | 同上 driver 的 **lattice 参数化版**（`LATTICE` 全局 + `--lattice`），用于 D3Q19/D3Q27 对拍 |
 | `shell_bfl_force_analytic_report.json` | 上述探针输出工件（逐用例 F/T、plain-BB 参照、ideal-reflection 参照、每层 n_links/F、`Fx_shell_over_ideal_reflection`） |
 | `_bfl_force_chain_audit.py` | **分片对拍复核**：均匀解析场上 single-card vs integrated vs 16-rank 分片，Fx ratio 全 **1.0000**（证明记账干净） |
 | `examples/octree_integrated_validate.py` | 集成验证主脚本（本轮的 A/B 试验台）。关键开关：`--l1-block/--no-l1-block`、`--d-max`、`--ghost-from-l1`、`--l1-interface-filter[(-width/-strength)]`、`--coarse-freeze`、`--no-coarse-bb`、`--far-field-yz-extrapolate`、`--blockage-correction {simple,glauert,off}`、`--wake-cells`、`--wall-margin`、`--shell-margin`、`--warmup-steps`、`--report-interval`、`--ny/--nx/--nz`（域扩展）。本轮新增 `[area] wall-link leaf levels` 诊断打印（确认集成 wall 叶 44552 全在 level-2） |
@@ -327,9 +327,9 @@ frozen = torch.where(self.l1_solid_q, before, streamed)   # ← 第二次 freeze
 cd /root/TensorLBM_feat2
 
 # 1) 壳层 BFL 力链解析场探针（d_max 细化不变性 + 共转壁解析零力矩）
-python scripts/validate_shell_bfl_force_analytic_cpu.py --dmax 1 2 --omega 0.002 0.004   # CPU ~60s
-python scripts/validate_shell_bfl_force_analytic_cpu_lattice.py --lattice D3Q19
-python scripts/validate_shell_bfl_force_analytic_cpu_lattice.py --lattice D3Q27
+python development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu.py --dmax 1 2 --omega 0.002 0.004   # CPU ~60s
+python development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu_lattice.py --lattice D3Q19
+python development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu_lattice.py --lattice D3Q27
 
 # 2) 分片对拍（Fx ratio 应全 1.0000）
 python _bfl_force_chain_audit.py                                                          # CPU ~1min
