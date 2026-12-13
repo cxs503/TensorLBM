@@ -383,6 +383,8 @@ The [m31561 papers and IBB evidence ledger](migrations/m31561-papers-and-ibb-evi
 
 The [m6394 Allen–Cahn R1 ledger](migrations/m6394-allen-cahn-r1-toolchain-2026-12-13.json) archives the verifier and renderer together and registers the report and missing original artifacts. The historical comparison uses the original Git-pinned solver.
 
+The [P151-N01 ledger](migrations/p151-n01-d3q27-report-2026-12-13.json) archives the original D3Q27 campaign generator and registers the published report, its missing outputs, and pending production validation.
+
 ## Existing first-level directory disposition
 
 | Existing directory | Target | Constraint or decision |

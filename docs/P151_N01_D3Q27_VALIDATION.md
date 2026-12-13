@@ -156,7 +156,7 @@ The L2 error increases slightly with resolution on coarse grids (16-32). This is
 | Artifact | Path |
 |----------|------|
 | Test file | `tests/test_d3q27_sphere_tg_validation.py` |
-| Report script | `scripts/p151_n01_report.py` |
+| Report script | `development/verification/p151_n01_d3q27/p151_n01_report.py` |
 | Results JSON | `runs/p151_n01_results.json` |
 | Cd comparison figure | `figures/d3q27_cd_comparison.png` |
 | TG convergence figure | `figures/d3q27_tg_convergence.png` |

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "base_main": "37089438d79dc4bf7c699e5afd4724e267f43512",
+  "base_main_tree": "4988bbf05964a5215c1dc0a0cb27e2490526f46c",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 279,
+  "tracked_scripts_after": 278,
+  "entries": [
+    {
+      "original": {
+        "path": "scripts/p151_n01_report.py",
+        "size_bytes": 8609,
+        "sha256": "5bcc9778f4136335cc57e8f2320f36021db9db38283b299d41daa5f6f9b66a8e",
+        "git_blob": "98ef05fd0fbe6a5d641f422a00657b488774725c"
+      },
+      "candidate": {
+        "path": "development/verification/p151_n01_d3q27/p151_n01_report.py",
+        "size_bytes": 8609,
+        "sha256": "5bcc9778f4136335cc57e8f2320f36021db9db38283b299d41daa5f6f9b66a8e",
+        "git_blob": "98ef05fd0fbe6a5d641f422a00657b488774725c"
+      },
+      "byte_identical": true
+    },
+    {
+      "original": {
+        "path": "docs/P151_N01_D3Q27_VALIDATION.md",
+        "size_bytes": 6679,
+        "sha256": "aca819b1189821558fe16f6e950c64fd024a905211fc22fed1184d34ba79ddf2",
+        "git_blob": "6142e79d46846e9374993fce1be1beca284d2dbb"
+      },
+      "candidate": {
+        "path": "docs/P151_N01_D3Q27_VALIDATION.md",
+        "size_bytes": 6711,
+        "sha256": "409abf02908666450e0c7a578a72000b5a165f8595166de2240e99f6dcad826b",
+        "git_blob": "848e212c4dc084e2dd8ada192d35512d5cde37f7"
+      }
+    }
+  ],
+  "compatibility": {
+    "published_report": "docs/P151_N01_D3Q27_VALIDATION.md",
+    "old_command_revision": "123f9d20d7760d89b811e615ea791dadf6b48149",
+    "original_tool_url": "https://github.com/cxs503/TensorLBM/blob/123f9d20d7760d89b811e615ea791dadf6b48149/scripts/p151_n01_report.py",
+    "command": "PYTHONPATH=src python development/verification/p151_n01_d3q27/p151_n01_report.py",
+    "dependencies": [
+      "NumPy",
+      "Matplotlib",
+      "PyTorch",
+      "canonical src/tensorlbm"
+    ],
+    "unchanged_output_paths": [
+      "runs/p151_n01_results.json",
+      "figures/d3q27_cd_comparison.png",
+      "figures/d3q27_tg_convergence.png"
+    ],
+    "unavailable_original_outputs": [
+      "runs/p151_n01_results.json",
+      "figures/d3q27_cd_comparison.png",
+      "figures/d3q27_tg_convergence.png"
+    ],
+    "scientific_acceptance": "not_evaluated"
+  }
+}
