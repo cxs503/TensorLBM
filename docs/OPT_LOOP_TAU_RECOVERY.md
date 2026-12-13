@@ -81,7 +81,7 @@ Taylor–Green 衰减（周期方盒，一个波长横跨 n 个格距，k=2π/n�
 * repro_cmd：
   * 整跑：`PYTHONPATH=$PWD/src python -m tensorlbm.opt_loop_tau_recovery --out artifacts/opt_loop_tau_recovery.json`（≈20 min/核）
   * 分片（HPC 用）：`--shard i 6` 六片并行后 `--merge artifacts/opt_loop_shard_*.json`
-  * 图：`python scripts/make_opt_loop_figures.py`；测试：`python -m pytest tests/test_opt_loop_tau_recovery.py -q`
+  * 图：`python development/verification/opt_loop_tau_recovery/make_opt_loop_figures.py`；测试：`python -m pytest tests/test_opt_loop_tau_recovery.py -q`
 * 工件：`artifacts/opt_loop_tau_recovery.json`、`artifacts/opt_loop_shard_{0..5}.json`、`artifacts/opt_loop_fixed_track.json`、
   `artifacts/logs/shard_*.log`、`figures/opt_loop_tau_recovery.png`。
 

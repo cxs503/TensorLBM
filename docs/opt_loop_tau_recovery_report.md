@@ -108,4 +108,4 @@ $$u_y(x,y,t) = -A u_0 \cos(kx)\sin(ky) e^{-2\nu k^2 t}$$
 - `figures/opt_loop_convergence.png` — 收敛曲线
 - `figures/opt_loop_recovery.png` — τ/Re 恢复柱状图
 - `figures/opt_loop_errors.png` — 相对误差对比图
-- `scripts/gen_opt_loop_figures.py` — 图生成脚本
+- `development/verification/opt_loop_tau_recovery/gen_opt_loop_figures.py` — 图生成脚本
