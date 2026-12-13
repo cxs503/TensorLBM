@@ -6,7 +6,10 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / ("assess_cylinder_causal_pair.py")
+SCRIPT = (
+    Path(__file__).resolve().parents[1]
+    / "benchmarks/cylinder_drag_geometry_history/tools/assess_cylinder_causal_pair.py"
+)
 SPEC = importlib.util.spec_from_file_location("cylinder_pair_assessor", SCRIPT)
 MODULE = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None

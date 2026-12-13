@@ -28,11 +28,11 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     result = assess_cylinder_streamwise_clearance_pair(
-        _load(args.baseline), _load(args.candidate),
+        _load(args.baseline),
+        _load(args.candidate),
     )
     result["sources"] = [
-        {"path": str(path), "sha256": _sha256(path)}
-        for path in (args.baseline, args.candidate)
+        {"path": str(path), "sha256": _sha256(path)} for path in (args.baseline, args.candidate)
     ]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(

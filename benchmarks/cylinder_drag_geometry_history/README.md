@@ -26,3 +26,11 @@ Related registry IDs (not aliases): `benchmarks/case_pool/cylinder_drag_re100`, 
 | [farfield-vs-channel-cd-comparison.json](../../docs/evidence/farfield-vs-channel-cd-comparison.json) | evidence | not declared | not declared |
 
 Original blob and SHA-256: [migration/ownership ledger](../../docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json).
+
+## Pair-assessment tools
+
+The [tools](tools/) compare two compatible cylinder-run JSON artifacts. The
+[placement ledger](../../docs/architecture/migrations/cylinder-pair-assessors-placement-2026-12-13.json)
+records the documented command inputs, original checksums and a
+[short CPU replay](evidence/cli-compatibility-2026-12-13/). The two short-run
+pairs were rejected by the original gates.

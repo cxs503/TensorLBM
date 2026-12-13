@@ -31,9 +31,7 @@ TEMPORAL_FIELDS = (
     "statistics_window_steps_resolved",
 )
 HENDERSON_RE100_CD = (
-    2.5818 / 100.0**0.4369
-    + 1.4114
-    - 0.2668 * 100.0**0.1648 * math.exp(-3.375e-3 * 100.0)
+    2.5818 / 100.0**0.4369 + 1.4114 - 0.2668 * 100.0**0.1648 * math.exp(-3.375e-3 * 100.0)
 )
 
 
@@ -51,10 +49,7 @@ def _load(path: Path) -> dict:
 def _convective_extents(configuration: dict) -> dict[str, float]:
     diameter = 2.0 * float(configuration["radius"])
     speed = float(configuration["lattice_speed"])
-    return {
-        field: float(configuration[field]) * speed / diameter
-        for field in TEMPORAL_FIELDS
-    }
+    return {field: float(configuration[field]) * speed / diameter for field in TEMPORAL_FIELDS}
 
 
 def _case(path: Path, payload: dict) -> dict:
@@ -68,9 +63,7 @@ def _case(path: Path, payload: dict) -> dict:
         "strouhal": float(result["strouhal"]),
         "observer_difference_pct": float(result["observer_difference_pct"]),
         "shedding_cycles_observed": float(result["shedding_cycles_observed"]),
-        "stationarity_range_pct": float(
-            result["drag_stationarity"]["relative_range_pct"]
-        ),
+        "stationarity_range_pct": float(result["drag_stationarity"]["relative_range_pct"]),
     }
     if not all(math.isfinite(value) for value in values.values()):
         raise ValueError(f"non-finite cylinder observable: {path}")
@@ -84,20 +77,12 @@ def _case(path: Path, payload: dict) -> dict:
         "convective_extents": _convective_extents(configuration),
         **values,
         "cd_reference": HENDERSON_RE100_CD,
-        "cd_reference_error_pct": abs(cd - HENDERSON_RE100_CD)
-        / HENDERSON_RE100_CD
-        * 100.0,
-        "numerical_quality_admitted": bool(
-            acceptance["numerical_quality_admitted"]
-        ),
+        "cd_reference_error_pct": abs(cd - HENDERSON_RE100_CD) / HENDERSON_RE100_CD * 100.0,
+        "numerical_quality_admitted": bool(acceptance["numerical_quality_admitted"]),
         "stationarity_target_met": bool(acceptance["stationarity_target_met"]),
-        "force_observer_target_met": bool(
-            acceptance["force_observer_target_met"]
-        ),
+        "force_observer_target_met": bool(acceptance["force_observer_target_met"]),
         "cycle_target_met": bool(acceptance["cycle_target_met"]),
-        "domain_reference_target_met": bool(
-            acceptance["domain_reference_target_met"]
-        ),
+        "domain_reference_target_met": bool(acceptance["domain_reference_target_met"]),
     }
 
 
@@ -127,9 +112,7 @@ def assess(baseline_path: Path, candidate_path: Path, intervention: str) -> dict
     candidate = _case(candidate_path, candidate_payload)
     temporal_relative_errors = {
         field: abs(
-            candidate["convective_extents"][field]
-            / baseline["convective_extents"][field]
-            - 1.0
+            candidate["convective_extents"][field] / baseline["convective_extents"][field] - 1.0
         )
         for field in TEMPORAL_FIELDS
     }
@@ -140,10 +123,7 @@ def assess(baseline_path: Path, candidate_path: Path, intervention: str) -> dict
             raise ValueError("collision_model intervention did not change collision")
         if baseline["lattice_speed"] != candidate["lattice_speed"]:
             raise ValueError("collision_model intervention changed lattice speed")
-        if any(
-            baseline_config[field] != candidate_config[field]
-            for field in TEMPORAL_FIELDS
-        ):
+        if any(baseline_config[field] != candidate_config[field] for field in TEMPORAL_FIELDS):
             raise ValueError("collision_model intervention changed time window")
     else:
         if baseline["collision_model"] != candidate["collision_model"]:
@@ -163,12 +143,8 @@ def assess(baseline_path: Path, candidate_path: Path, intervention: str) -> dict
     causal_quality = temporal_equivalent and all(
         case[field] for case in (baseline, candidate) for field in health_fields
     )
-    cd_change_pct = (
-        candidate["cd_control_volume"] / baseline["cd_control_volume"] - 1.0
-    ) * 100.0
-    strouhal_change_pct = (
-        candidate["strouhal"] / baseline["strouhal"] - 1.0
-    ) * 100.0
+    cd_change_pct = (candidate["cd_control_volume"] / baseline["cd_control_volume"] - 1.0) * 100.0
+    strouhal_change_pct = (candidate["strouhal"] / baseline["strouhal"] - 1.0) * 100.0
     return {
         "schema": "tensorlbm-cylinder-causal-pair-v1",
         "status": "causal_pair_admitted" if causal_quality else "rejected",
@@ -183,8 +159,7 @@ def assess(baseline_path: Path, candidate_path: Path, intervention: str) -> dict
             "cd_change_pct": cd_change_pct,
             "strouhal_change_pct": strouhal_change_pct,
             "cd_reference_error_change_percentage_points": (
-                candidate["cd_reference_error_pct"]
-                - baseline["cd_reference_error_pct"]
+                candidate["cd_reference_error_pct"] - baseline["cd_reference_error_pct"]
             ),
         },
         "acceptance": {
@@ -209,7 +184,8 @@ def main() -> None:
     parser.add_argument("baseline", type=Path)
     parser.add_argument("candidate", type=Path)
     parser.add_argument(
-        "--intervention", choices=("collision_model", "lattice_mach"),
+        "--intervention",
+        choices=("collision_model", "lattice_mach"),
         required=True,
     )
     parser.add_argument("--output", type=Path, required=True)

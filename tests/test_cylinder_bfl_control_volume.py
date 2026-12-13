@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import math
 import os
 import subprocess
@@ -74,6 +75,10 @@ def test_short_periodic_cylinder_composition_is_finite() -> None:
         "ray_parameter_q_equals_t_v2"
     )
     assert artifact["acceptance"]["domain_reference_target_met"] is False
+    assert isinstance(result["cd_bfl_link"], float)
+    assert isinstance(result["observer_difference_pct"], float)
+    assert isinstance(artifact["acceptance"]["force_observer_target_met"], bool)
+    json.dumps(artifact)
 
 
 def test_short_natural_kbc_cylinder_composition_is_finite() -> None:
