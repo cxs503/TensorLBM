@@ -2,12 +2,12 @@
 
 Usage
 -----
-``python scripts/run_phase_change_lee.py --budget 90``
+``python development/verification/m7466_lee_stefan/run_phase_change_lee.py --budget 90``
     run pending tasks until the time budget is exhausted (results are cached
     one JSON per task under ``artifacts/phase_change_lee/results``), then exit.
     Repeat until ``--status`` reports nothing pending.
 
-``python scripts/run_phase_change_lee.py --assemble``
+``python development/verification/m7466_lee_stefan/run_phase_change_lee.py --assemble``
     build ``artifacts/phase_change_lee/campaign.json`` and evaluate the
     acceptance criteria C1..C7 from the cached results.
 

@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "base_main": "ab37d04b2092e98c3e20115e286daec096a1c5e3",
+  "base_main_tree": "3dab6de2429401d8ba651baf65dd4aa0166193a2",
+  "original_delivery": "https://github.com/cxs503/TensorLBM/pull/884",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 287,
+  "tracked_scripts_after": 285,
+  "entries": [
+    {
+      "original": {
+        "path": "scripts/run_in28_n03_validation.py",
+        "size_bytes": 11896,
+        "sha256": "cd24fb45f57bb03f22b57d587694290846b781b78020cbc24e674848befb0f87",
+        "git_blob": "1e806acf23a705a3c786be41cf7ef2a1b652b4d6"
+      },
+      "candidate": {
+        "path": "development/verification/in28_n03_cht/run_in28_n03_validation.py",
+        "size_bytes": 11956,
+        "sha256": "0353f244d5867e1e94950b302350e9594cc168c1ad44fce05ea5f153a5188edd",
+        "git_blob": "b8c6185c1e74cca2cc5d74124f4c3f4ac1ff3046"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/ab37d04b2092e98c3e20115e286daec096a1c5e3/scripts/run_in28_n03_validation.py"
+    },
+    {
+      "original": {
+        "path": "scripts/make_in28_n03_report.py",
+        "size_bytes": 26819,
+        "sha256": "e2267eb6da2b97f961d3d60ad5a4798de6db3e21389b086677972217cf9fdc89",
+        "git_blob": "7f756d8ddab131dba89aef2c798b179a603c2bb7"
+      },
+      "candidate": {
+        "path": "development/verification/in28_n03_cht/make_in28_n03_report.py",
+        "size_bytes": 26849,
+        "sha256": "8daa6ea8db7c9af696a81e098899e9cffd4b74885bdd9fa3f3941b297fb2ce45",
+        "git_blob": "2d66bbf2d77b33b1d6b18d535390c1c458dd63d4"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/ab37d04b2092e98c3e20115e286daec096a1c5e3/scripts/make_in28_n03_report.py"
+    },
+    {
+      "original": {
+        "path": "docs/reports/report_in28_n03_conjugate_ht.md",
+        "size_bytes": 8828,
+        "sha256": "05c86f592eeca66a8ff3de720e09b2300f63d5908f1947251374b04752c2bda3",
+        "git_blob": "cb0927ac11cf21f194711232a0781acddcc27e90"
+      },
+      "candidate": {
+        "path": "docs/reports/report_in28_n03_conjugate_ht.md",
+        "size_bytes": 8858,
+        "sha256": "15a1655c39ae9f86f810e313486fdfef1d6e5759304c97fd966a29b773800377",
+        "git_blob": "81196e39086a7ef65abc1bd5ce8c72bd0f557a62"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/ab37d04b2092e98c3e20115e286daec096a1c5e3/docs/reports/report_in28_n03_conjugate_ht.md"
+    },
+    {
+      "original": {
+        "path": "docs/modules/conjugate_thermal.md",
+        "size_bytes": 3778,
+        "sha256": "9f84d3429be5c46368d7d7197510b6ed55c070994e456900acac3d0964480131",
+        "git_blob": "6f5aeac1f55aeac370a11b8c40c39e7e4e4577b4"
+      },
+      "candidate": {
+        "path": "docs/modules/conjugate_thermal.md",
+        "size_bytes": 3838,
+        "sha256": "f7ad4a91ac4fe4a4d46ef9420d8fbae2b76088f5cacb036a1b1895c8484c6bfa",
+        "git_blob": "72f4b575da8a6b8171ee69735339e2323a74dd2b"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/ab37d04b2092e98c3e20115e286daec096a1c5e3/docs/modules/conjugate_thermal.md"
+    },
+    {
+      "original": {
+        "path": "docs/M16921_CAVITY_STABILITY_ANCHOR_AUDIT.md",
+        "size_bytes": 8618,
+        "sha256": "eba79beb06d4173a11104157bc569ca8caebe063f6fb0dc59b178b097177c3ff",
+        "git_blob": "0fa2320f9531059d78790e77a2052e86caf296a9"
+      },
+      "candidate": {
+        "path": "docs/M16921_CAVITY_STABILITY_ANCHOR_AUDIT.md",
+        "size_bytes": 8618,
+        "sha256": "eba79beb06d4173a11104157bc569ca8caebe063f6fb0dc59b178b097177c3ff",
+        "git_blob": "0fa2320f9531059d78790e77a2052e86caf296a9"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/ab37d04b2092e98c3e20115e286daec096a1c5e3/docs/M16921_CAVITY_STABILITY_ANCHOR_AUDIT.md"
+    }
+  ],
+  "compatibility": {
+    "working_directory": "Repository root",
+    "commands": [
+      "development/verification/in28_n03_cht/run_in28_n03_validation.py",
+      "development/verification/in28_n03_cht/make_in28_n03_report.py"
+    ],
+    "old_commands_available_at": "ab37d04b2092e98c3e20115e286daec096a1c5e3",
+    "dependencies": [
+      "PyTorch",
+      "NumPy",
+      "Matplotlib",
+      "src/tensorlbm/conjugate_thermal"
+    ],
+    "driver_output_root": "artifacts/in28_n03",
+    "renderer_outputs": [
+      "artifacts/in28_n03/figures/",
+      "artifacts/in28_n03/report_payload.json",
+      "docs/reports/report_in28_n03_conjugate_ht.md"
+    ],
+    "published_paths": [
+      "docs/reports/report_in28_n03_conjugate_ht.md",
+      "docs/modules/conjugate_thermal.md",
+      "docs/M16921_CAVITY_STABILITY_ANCHOR_AUDIT.md"
+    ],
+    "original_unavailable_outputs": [
+      "artifacts/in28_n03/summary.json",
+      "artifacts/in28_n03/case_a_cylinder.json",
+      "artifacts/in28_n03/case_b_cavity.json",
+      "artifacts/in28_n03/case_c_rac.json",
+      "artifacts/in28_n03/case_de_conjugate.json",
+      "artifacts/in28_n03/fields/",
+      "artifacts/in28_n03/figures/"
+    ],
+    "historical_audit": "Byte-identical, including its description of the driver at its historical path.",
+    "scientific_acceptance": "not_evaluated"
+  }
+}

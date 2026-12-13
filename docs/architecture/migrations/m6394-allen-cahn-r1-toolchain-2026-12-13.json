@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "base_main": "ab37d04b2092e98c3e20115e286daec096a1c5e3",
+  "base_main_tree": "3dab6de2429401d8ba651baf65dd4aa0166193a2",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 287,
+  "tracked_scripts_after": 285,
+  "entries": [
+    {
+      "original": {
+        "path": "scripts/allen_cahn_verify_20261108.py",
+        "size_bytes": 9278,
+        "sha256": "e8f5e5c8f92bcc29690a0549a01d6235c38b39b317e88853baf268ee277da267",
+        "git_blob": "abbeac793bbe3ebb32fd24f4c411cc2b5bbf75fd"
+      },
+      "candidate": {
+        "path": "development/audit/m6394/allen_cahn_verify_20261108.py",
+        "size_bytes": 9358,
+        "sha256": "55aa3b2a078e477169f270cf0c6bf2cb96b36a4fe8061c828de67bd42f496cae",
+        "git_blob": "a5ad07277e305431466f9c6e39d94b0cbee3f2d5"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/ab37d04b2092e98c3e20115e286daec096a1c5e3/scripts/allen_cahn_verify_20261108.py"
+    },
+    {
+      "original": {
+        "path": "scripts/allen_cahn_report_20261108.py",
+        "size_bytes": 7385,
+        "sha256": "57de672491a62a9a67700ec8c9c1bbe17326a80a4e0788f869b12de5eaadc95f",
+        "git_blob": "e41c26797d080ea1c275ee024f811603a14935a3"
+      },
+      "candidate": {
+        "path": "development/audit/m6394/allen_cahn_report_20261108.py",
+        "size_bytes": 7433,
+        "sha256": "4098940a62226addc980c620c250ca19da56551ec22e3fc1c6e99f2b06bc8681",
+        "git_blob": "ac01316cfa48de5cfb1e161a6c00034d50d81b2a"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/ab37d04b2092e98c3e20115e286daec096a1c5e3/scripts/allen_cahn_report_20261108.py"
+    },
+    {
+      "original": {
+        "path": "docs/allen_cahn_phasefield_r1_20261108.md",
+        "size_bytes": 8900,
+        "sha256": "1f165ad8635244585656826a4ca327604a22a1a286dd59f3ef5b1c7466e84012",
+        "git_blob": "e9daf0dd1182222488992b2d0fa7590c2e4b7e62"
+      },
+      "candidate": {
+        "path": "docs/allen_cahn_phasefield_r1_20261108.md",
+        "size_bytes": 9097,
+        "sha256": "c697173a02cc3a6f9326358c71506613416523b7495712aee68c6370d7ca5be0",
+        "git_blob": "db80aa668f1b80d32392880717e121ab283a4b64"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/ab37d04b2092e98c3e20115e286daec096a1c5e3/docs/allen_cahn_phasefield_r1_20261108.md"
+    },
+    {
+      "original": {
+        "path": "src/tensorlbm/allen_cahn_lbm.py",
+        "size_bytes": 22718,
+        "sha256": "81b587baf50ac71f27730942badb82bba660ab2a8da294f034a6bb88d1fc6de8",
+        "git_blob": "4131b781d6134beadf05e2ce373a02138a58634e"
+      },
+      "candidate": {
+        "path": "src/tensorlbm/allen_cahn_lbm.py",
+        "size_bytes": 22734,
+        "sha256": "c767d141a0a39d6078808716fb9e4b19112397a83dc512149530febc6a5ae3a4",
+        "git_blob": "6c85f540bf6e27f09564d6f94627debfda494981"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/ab37d04b2092e98c3e20115e286daec096a1c5e3/src/tensorlbm/allen_cahn_lbm.py"
+    }
+  ],
+  "compatibility": {
+    "published_report": "docs/allen_cahn_phasefield_r1_20261108.md",
+    "command_paths": [
+      "development/audit/m6394/allen_cahn_verify_20261108.py",
+      "development/audit/m6394/allen_cahn_report_20261108.py"
+    ],
+    "old_command_revision": "ab37d04b2092e98c3e20115e286daec096a1c5e3",
+    "working_directory": "Repository root",
+    "solver": "Canonical source under src/tensorlbm",
+    "dependencies": [
+      "PyTorch",
+      "Matplotlib for rendering",
+      "Git and the historical commit for H1"
+    ],
+    "legacy_solver": {
+      "commit": "3c0ab6c1d74ec527986c7ef54aeee846106a2728",
+      "path": "src/tensorlbm/allen_cahn_lbm.py",
+      "size_bytes": 8463,
+      "sha256": "aad9c7c34b052fc9293be22ac222141c3ce742d697a99628efc1ee05f2a3a781",
+      "git_blob": "c60c921d494c8f6d070fdf018abab9cb167506d8"
+    },
+    "original_delivery": "https://github.com/cxs503/TensorLBM/pull/907",
+    "missing_original_artifacts": [
+      "artifacts/allen_cahn_r1_20261108/results.json",
+      "artifacts/allen_cahn_r1_20261108/fig1_anchors.png"
+    ],
+    "output_paths": [
+      "artifacts/allen_cahn_r1_20261108/results.json",
+      "artifacts/allen_cahn_r1_20261108/fig1_anchors.png",
+      "/tmp/report.json"
+    ],
+    "scientific_acceptance": "not_evaluated"
+  }
+}

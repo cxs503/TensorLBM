@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "main_revision": "c1223c602145aa7f1e5cfe852ed95af731928ee2",
+  "main_revision": "37089438d79dc4bf7c699e5afd4724e267f43512",
   "top_level_directories_before": [
     ".github",
     "app",
@@ -30,9 +30,9 @@
     "xval"
   ],
   "retired_top_level_directories": [],
-  "tracked_scripts_before": 287,
-  "tracked_scripts_after": 284,
-  "canonical_source_tree": "743ed722150a09c7af82264ac925d3fa5d29bc3a",
+  "tracked_scripts_before": 279,
+  "tracked_scripts_after": 276,
+  "canonical_source_tree": "309807353167f7067da308a529f8d50eb28968de",
   "registered_case_id": "xval:opt_loop_tau_recovery",
   "entries": [
     {
@@ -103,5 +103,6 @@
     },
     "other_tools": "Imported from scratch using the canonical package. Their producers were not executed.",
     "assembler": "Verified the only difference is the renderer path. Full assembly was not executed because it writes tracked campaign evidence."
-  }
+  },
+  "source_revision": "c1223c602145aa7f1e5cfe852ed95af731928ee2"
 }

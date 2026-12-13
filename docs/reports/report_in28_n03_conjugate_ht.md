@@ -18,7 +18,7 @@
 - 壁面热流：三点二次单侧拟合在半步壁面处求导（权重 −2,3,−1），纯导热算例给出 Nu=1 到机器精度。
 - 圆柱 Nu：极坐标插值 3 点径向二次拟合（权重 −1.5,2,−0.5）得 Nu(θ)，并给出进出口焓平衡积分校核。
 - CHT：界面温度 T_i=(k_sT_s+k_fT_f)/(k_s+k_f)，两侧半步梯度给出的热流**构造上相同**，因此界面残差为舍入量级；固体板为独立 D2Q5 纯导热格子。
-- 工具链：PyTorch 2.7 CPU（float32 生产 / float64 守恒审计），matplotlib 出图，pytest 门禁。全部结果由 `scripts/run_in28_n03_validation.py` 程序化产出。
+- 工具链：PyTorch 2.7 CPU（float32 生产 / float64 守恒审计），matplotlib 出图，pytest 门禁。全部结果由 `development/verification/in28_n03_cht/run_in28_n03_validation.py` 程序化产出。
 
 ## ③ 计算结果
 ### (b) 自然对流方腔

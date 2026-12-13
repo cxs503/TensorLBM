@@ -88,16 +88,30 @@ def test_nine_point_operators_on_polynomials():
     x = torch.arange(n, dtype=torch.float64).view(1, -1)
     y = torch.arange(n, dtype=torch.float64).view(-1, 1)
     f = torch.sin(2 * math.pi * x / n) * torch.cos(2 * math.pi * y / n)
-    gx, gy, lap = grad_lap(f)
+    _, _, lap = grad_lap(f)
     exact_lap = -2 * (2 * math.pi / n) ** 2 * f
-    # O(h^2) on the interior points only (periodic wrap is exact for this mode)
-    assert float((lap - exact_lap).abs().max()) < 3e-2 * float(exact_lap.abs().max())  # O(h^2) band
+    # This Fourier mode wraps smoothly; the second-order bound covers every cell.
+    assert float((lap - exact_lap).abs().max()) < 3e-2 * float(exact_lap.abs().max())
 
-    lin = 0.3 * x + 0.7 * y
+    slope_x, slope_y = 0.3, 0.7
+    lin = slope_x * x + slope_y * y
     gx, gy, lap = grad_lap(lin)
-    assert float((gx - 0.3).abs().max()) < 1e-12
-    assert float((gy - 0.7).abs().max()) < 1e-12
-    assert float(lap.abs().max()) < 1e-12
+
+    # The periodic extension of an affine field jumps at the seam. Its
+    # centered derivative loses half the jump on both neighboring cells.
+    expected_gx = torch.full_like(lin, slope_x)
+    expected_gx[:, [0, -1]] = slope_x * (1 - n / 2)
+    expected_gy = torch.full_like(lin, slope_y)
+    expected_gy[[0, -1], :] = slope_y * (1 - n / 2)
+    expected_lap = torch.zeros_like(lin)
+    expected_lap[:, 0] += n * slope_x
+    expected_lap[:, -1] -= n * slope_x
+    expected_lap[0, :] += n * slope_y
+    expected_lap[-1, :] -= n * slope_y
+
+    assert float((gx - expected_gx).abs().max()) < 1e-12
+    assert float((gy - expected_gy).abs().max()) < 1e-12
+    assert float((lap - expected_lap).abs().max()) < 1e-12
 
 
 def test_equilibrium_closes_to_pressure_tensor_at_machine_precision():

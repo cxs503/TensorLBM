@@ -23,7 +23,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "in28_n03"
 FIG = ART / "figures"
 MISSION_ID = 5521
@@ -285,7 +285,7 @@ def build_markdown(cav, cyl, conj, rac, summary, figs, cav34=None,
         "- CHT：界面温度 T_i=(k_sT_s+k_fT_f)/(k_s+k_f)，两侧半步梯度给出的热流"
         "**构造上相同**，因此界面残差为舍入量级；固体板为独立 D2Q5 纯导热格子。\n"
         "- 工具链：PyTorch 2.7 CPU（float32 生产 / float64 守恒审计），matplotlib 出图，"
-        "pytest 门禁。全部结果由 `scripts/run_in28_n03_validation.py` 程序化产出。\n"
+        "pytest 门禁。全部结果由 `development/verification/in28_n03_cht/run_in28_n03_validation.py` 程序化产出。\n"
     )
 
     body.append("\n## ③ 计算结果\n")

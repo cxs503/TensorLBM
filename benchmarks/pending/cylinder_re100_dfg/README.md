@@ -10,3 +10,5 @@ This is the existing pending matrix case, not the distinct free-stream cylinder 
 - [Historical m23014 report, provenance, and reanalysis commands](../../../development/audit/m23014/README.md)
 
 The historical study and current matrix are distinct from a new scientific acceptance. Deferred levels in the historical record remain deferred.
+
+The [m31820 DFG replay](../../../development/verification/m31820/README.md) registers the archived three-grid drag calculation and links its original report, verdict, field and figures. Its drag-only verdict and native runtime limitation are retained.

@@ -337,7 +337,7 @@ def allen_cahn_step(
        docstring's claim ("handles high density ratios (1000:1) without spurious
        currents") is therefore **refuted**, not met.  Passing
        ``allow_unverified_hydro=True`` re-enables the run so the failure can be
-       reproduced by ``scripts/allen_cahn_verify_20261108.py``; without it this
+       reproduced by ``development/audit/m6394/allen_cahn_verify_20261108.py``; without it this
        function raises instead of silently returning NaN.
 
     Args:
