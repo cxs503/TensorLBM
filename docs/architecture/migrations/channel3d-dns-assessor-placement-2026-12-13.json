@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "base_main": "47a14cc7c3bc2a907e050d578db27f41e9b71d4d",
+  "base_main_tree": "dc4ca167eda8d6d5b1c22c59ff80bf56b65c73c3",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_count": {
+    "before": 266,
+    "after": 265
+  },
+  "entries": [
+    {
+      "old_path": "scripts/assess_wall_resolved_channel3d_dns.py",
+      "new_path": "benchmarks/channel3d_transition_history/tools/assess_wall_resolved_channel3d_dns.py",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "df669e11e6c02d4b80c33bb017972e7059a0d372",
+        "size_bytes": 10963,
+        "sha256": "b733e6a969b2f229f247ab7690c56ae84c287f02ca61c61dc7e0c5b59c036128"
+      },
+      "byte_identical": false,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/47a14cc7c3bc2a907e050d578db27f41e9b71d4d/scripts/assess_wall_resolved_channel3d_dns.py",
+      "current_sha256": "f43b54c3b07bf1c71437a84a364f24a98a771dd53ebadbaa7b0cad5a7931d3f6",
+      "current_git_blob": "bcfe8b97d2dbd1c7af4f0cb10bfeec6217810dd5",
+      "change": "Ruff formatting only. Original and relocated Python ASTs are identical."
+    }
+  ],
+  "updated_consumers": [
+    {
+      "path": "scripts/run_channel_r3_then_sphere_v9_r15.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "f58353d8b964d2b8b6fdbb368f43050ef9dff272",
+        "size_bytes": 1304,
+        "sha256": "40e75d6c34154502e5982c54a8f1edeffe9c00112deaf6d17b64e93aae96382b"
+      },
+      "current_sha256": "9c893e90e40b2fb6cdc7854210a0fb2832d6f253ed95b73b022bd9deb80571b6"
+    },
+    {
+      "path": "scripts/run_channel_then_mixed_pilot_then_sphere_r15.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "f6ed861710dd9d0859105150a958f2c69f1fe1cf",
+        "size_bytes": 1581,
+        "sha256": "4df6c20118e8e31bf45b4751bff19a769058e1fe457265c9c6f4b6176e328a84"
+      },
+      "current_sha256": "e7e5784cf3aeb13b186a444673b96cf1fe9ab63f72e818891a557b674be785c8"
+    },
+    {
+      "path": "tests/test_assess_wall_resolved_channel3d_dns.py",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "8549a8b8ad040fbb350f22cda1191bba2f22299e",
+        "size_bytes": 2416,
+        "sha256": "39601025b7d3caf34753793ae656b33ba54776369bb8901947f1b53e205f13ea"
+      },
+      "current_sha256": "8593d9a32239e019e4f8c8e8e471d0639d7d3f40baa3cc3d26950aedcae5397d"
+    },
+    {
+      "path": "benchmarks/channel3d_transition_history/benchmark_case.json",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "9786b669b06b9448c26b1e8ae889d658004127a0",
+        "size_bytes": 3067,
+        "sha256": "5271e9f825e33fd3965966ad3a37f206c70794ef2f84951c672eb678c5d4fbb6"
+      },
+      "current_sha256": "bd7d4b191577f9cf2ba79b853ef963a4d3b33e25f9cae675b2384012b2274ad9"
+    }
+  ],
+  "reference_inputs": {
+    "src/tensorlbm/data/mkm1999/chan180.means": {
+      "git_mode": "100644",
+      "git_blob": "ba1920fb3e8585283249e777114603a1ca75b12a",
+      "size_bytes": 7044,
+      "sha256": "f54c86e30a869798f140aa004c1e167cd13a6280e988d2794d72ca2be8b5fc82"
+    },
+    "src/tensorlbm/data/mkm1999/chan180.reystress": {
+      "git_mode": "100644",
+      "git_blob": "a724f7a3d78449f58aee2771cab0a5e0bcaa2dd7",
+      "size_bytes": 7891,
+      "sha256": "61f282379b80192ac8eba087aabdc41e891e854926161db866ca23fbf9111608"
+    }
+  },
+  "replay": {
+    "scope": "Short CPU compatibility probe using a current-solver field and the tracked MKM1999 references. Both assessors used the same files and default thresholds.",
+    "channel_command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python examples/wall_resolved_channel3d_validate.py --device cpu --nx 16 --ny 18 --nz 12 --re-tau 180 --steps 12 --warmup-steps 3 --sample-interval 1 --report-interval 12 --checkpoint-interval 12 --initialization-mode coherent --collision-model cumulant --no-compile-natural-kbc --output /tmp/tensorlbm-channel-assessor-47a14/channel.json --checkpoint /tmp/tensorlbm-channel-assessor-47a14/channel.pt",
+    "assessor_arguments": [
+      "/tmp/tensorlbm-channel-assessor-47a14/channel.json",
+      "src/tensorlbm/data/mkm1999/chan180.means",
+      "--dns-reynolds-stress",
+      "src/tensorlbm/data/mkm1999/chan180.reystress"
+    ],
+    "observed_channel_result_sha256": "a8c05d1b7603076ba2de6231a0419e066b10c39defb0ae40e2315662e89f60bb",
+    "observed_assessment_sha256": "00dea2f5c472f0855be53b7c9aaf29549cda7f8dacdf50124ca23146a8b57d44",
+    "verdict": "rejected",
+    "configuration": {
+      "channel_re_tau": 180.0,
+      "dns_re_tau": 178.12,
+      "re_tau_difference_pct": 1.0554682236694337,
+      "minimum_y_plus": 1.0,
+      "maximum_outer_fraction": 0.8,
+      "maximum_u_plus_rms_error": 1.0,
+      "maximum_reynolds_stress_rms_error": 1.0,
+      "sample_count": 6
+    },
+    "u_plus_rms_error": 1.05916458346481,
+    "comparison": "Original and relocated CLI exited zero. Output JSON and stdout match byte-for-byte."
+  },
+  "remaining_dependencies": {
+    "retained_scripts": [
+      "scripts/run_channel_r3_then_sphere_v9_r15.sh",
+      "scripts/run_channel_then_mixed_pilot_then_sphere_r15.sh"
+    ],
+    "reason": "Both launchers depend on registered workstation process/GPU state, production channel files and the next sphere run. Shell syntax and path resolution are verified. The production chain has not been replayed.",
+    "historical_paths": "The frozen staged-gate test corpus retains historical node IDs."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

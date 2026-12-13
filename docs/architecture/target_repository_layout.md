@@ -503,6 +503,8 @@ The [m7466 Lee/Stefan toolchain ledger](migrations/m7466-lee-stefan-toolchain-20
 
 The [MPI Taylor–Green reference audit placement ledger](migrations/mpi-tgv-reference-audit-placement-2026-12-13.json) puts the serial audit CLI in its Benchmark. Published XVAL report links and native MPI entry points remain in place.
 
+The [channel DNS assessor placement ledger](migrations/channel3d-dns-assessor-placement-2026-12-13.json) places the assessor in the channel transition Benchmark with format-only edits and updates its two existing launchers.
+
 The [Taylor–Green R2 driver placement ledger](migrations/r2-selection-driver-placement-2026-12-13.json) places the staged reproducer in its registered case. The analytic anchor and historical reports retain separate evidence and the figure renderer stays at its existing location.
 
 The [KPI-QC-RECHECK renderer ledger](migrations/kpi-qc-recheck-renderer-2026-12-13.json)

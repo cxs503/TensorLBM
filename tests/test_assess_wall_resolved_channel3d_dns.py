@@ -4,7 +4,10 @@ import importlib.util
 import json
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "assess_wall_resolved_channel3d_dns.py"
+SCRIPT = (
+    Path(__file__).resolve().parents[1]
+    / "benchmarks/channel3d_transition_history/tools/assess_wall_resolved_channel3d_dns.py"
+)
 SPEC = importlib.util.spec_from_file_location("channel3d_dns_assessor", SCRIPT)
 assert SPEC is not None and SPEC.loader is not None
 MODULE = importlib.util.module_from_spec(SPEC)

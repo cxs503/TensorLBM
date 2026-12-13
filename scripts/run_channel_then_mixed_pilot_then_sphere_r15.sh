@@ -26,7 +26,7 @@ python=${TENSORLBM_PYTHON:-/srv/tensor/operator-a/anaconda3/envs/ftw-env/bin/pyt
 export PYTHONPATH="$root/src${PYTHONPATH:+:$PYTHONPATH}"
 channel_result=results/canonical_wall/channel3d-retau180-cumulant-spectral-fullbox-r3-120k.json
 [[ -f $channel_result ]] || { echo "missing channel r3 result" >&2; exit 4; }
-"$python" scripts/assess_wall_resolved_channel3d_dns.py \
+"$python" benchmarks/channel3d_transition_history/tools/assess_wall_resolved_channel3d_dns.py \
   "$channel_result" results/reference/mkm-chan180.means \
   --dns-reynolds-stress results/reference/mkm-chan180.reystress \
   --output results/canonical_wall/channel3d-retau180-cumulant-spectral-fullbox-r3-dns-assessment.json
