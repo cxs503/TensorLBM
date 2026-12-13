@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "source_pr": 3453,
+  "source_commit": "a257db149676a6f78c44d4da7a547d8e3c7a2ca7",
+  "source_tree": "7816505f6108048052a55efa818538b8ffaf7b99",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "case_id": "campaign:LBM-LES-BPTT-TERMINAL-FIELD",
+  "entries": [
+    {
+      "old_path": "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/run.py",
+      "new_path": "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/run.py",
+      "original_git_blob": "18d37118ce5e3e0c417c7f1f3a3163389893c852",
+      "original_sha256": "d6d6bb679640cafc7029241505f52a73f0f8675e0dd407e9f3632916616ac9c5",
+      "current_sha256": "673c187bef1182616f56777aa05179ba04009ca26dfb92efb54ef3724e32e46f",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/case.json",
+      "new_path": "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/case.json",
+      "original_git_blob": "5dc2bed0b85147924b7a88164366a9187a56e390",
+      "original_sha256": "4bb1b42211174aeb6814182da157119b215c884d2d3ab5c7522fdcc02df5d820",
+      "current_sha256": "4bb1b42211174aeb6814182da157119b215c884d2d3ab5c7522fdcc02df5d820",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/verdict.json",
+      "new_path": "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/verdict.json",
+      "original_git_blob": "37eaa0912f482bb1c634d6d157ff901f3bc8fc1f",
+      "original_sha256": "3bdec5d16b120253fbade1ab0ed1fef4534939cd0b8ba59e71ac3c2628a87c2e",
+      "current_sha256": "3bdec5d16b120253fbade1ab0ed1fef4534939cd0b8ba59e71ac3c2628a87c2e",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/audit.json",
+      "new_path": "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/audit.json",
+      "original_git_blob": "c2be4689d840fd4f788fb8f57987f529cb47d510",
+      "original_sha256": "8cc15bf4545a67ae240ae5b8a7cf434c43eb737192452425b099538448ad8265",
+      "current_sha256": "8cc15bf4545a67ae240ae5b8a7cf434c43eb737192452425b099538448ad8265",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/report.json",
+      "new_path": "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/report.json",
+      "original_git_blob": "18fa83fab994d33c56f1ffb1510eaa33c509fff8",
+      "original_sha256": "ab961549114df5da940e97a6716ff9b7f81adbc71a9fceba4cb2be6b7af327d2",
+      "current_sha256": "ab961549114df5da940e97a6716ff9b7f81adbc71a9fceba4cb2be6b7af327d2",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/m32070/report.json",
+      "new_path": "docs/m32070/report.json",
+      "original_git_blob": "9b8eb2ab9ae01f3978913fb683cdff4fb4c4531e",
+      "original_sha256": "b5c3ab8f71936f62b9f410e295cb61d470edaa456bcdcaafb898005bc2456384",
+      "current_sha256": "b5c3ab8f71936f62b9f410e295cb61d470edaa456bcdcaafb898005bc2456384",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/m32070/report_final.json",
+      "new_path": "docs/m32070/report_final.json",
+      "original_git_blob": "162bbb204169cdf8ba0058c58eb99bf603468b15",
+      "original_sha256": "df6db9be74a70c66c35984e2c10a7a292a79df535b470cf0da68e9e854d7cd78",
+      "current_sha256": "df6db9be74a70c66c35984e2c10a7a292a79df535b470cf0da68e9e854d7cd78",
+      "byte_identical": true
+    }
+  ],
+  "dependencies": {
+    "runner": [
+      "Python",
+      "PyTorch",
+      "NumPy",
+      "src/tensorlbm/les_graph_unroll/tgv_anchor.py"
+    ]
+  },
+  "compatibility_entrypoints": {
+    "runner": "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/run.py",
+    "original_repro_command": "PYTHONPATH=src python3 benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/run.py --nx_c 32 --nx_r 128 --Re 500.0 --U0 0.1 --T 200 --out runs/les_bptt_terminal.json",
+    "output_behavior": "The existing --out argument is accepted and echoed in the reproduction command. The runner writes the actual report to runs/report.json and the verdict to verdict.json relative to the case directory.",
+    "published_reports": [
+      "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/report.json",
+      "docs/m32070/report_final.json"
+    ]
+  },
+  "historical_evidence": {
+    "result_scope": "Archived aggregate verdict and audit from M32059 and M32070",
+    "terminal_relative_l2_velocity_field_error": 0.1460430213279303,
+    "strict_upper_limit": 0.15,
+    "selected_theta": 0.08404856117309306,
+    "final_report_embedded_png": {
+      "name": "ke_z_holdout.png",
+      "sha256": "91258877d820e79c6b2e68062ddddc222f644b4b7823c64008cacdd27337aff5"
+    },
+    "preserved_draft": {
+      "path": "docs/m32070/report.json",
+      "figure_status": "Placeholder in the original draft, excluded from evidence"
+    },
+    "missing_original_results": [
+      "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/runs/report.json",
+      "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/runs/verdict.json"
+    ]
+  },
+  "validation": {
+    "runner_edit": "Ruff import cleanup and formatting. All non-import AST nodes match the original runner.",
+    "archive_checks": "Verified matching numerical receipts, missing Git paths, and the final report PNG signature and SHA-256.",
+    "fresh_scientific_replay": "deferred"
+  }
+}

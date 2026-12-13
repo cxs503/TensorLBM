@@ -501,6 +501,8 @@ The [m7466 Lee/Stefan toolchain ledger](migrations/m7466-lee-stefan-toolchain-20
 
 The [m31979 MCMP evidence ledger](migrations/m31979-mcmp-evidence-repair-2026-12-14.json) restores the earlier verdict, indexes the archived raw run and records offline report validation.
 
+The [m32070 terminal-field Benchmark ledger](migrations/m32070-les-bptt-terminal-field-intake-2026-12-14.json) registers the historical verdict and final report and records the missing raw run outputs.
+
 ## Second-level placement
 
 The [MPI Taylor–Green reference audit placement ledger](migrations/mpi-tgv-reference-audit-placement-2026-12-13.json) puts the serial audit CLI in its Benchmark. Published XVAL report links and native MPI entry points remain in place.

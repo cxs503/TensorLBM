@@ -1,0 +1,15 @@
+{
+  "title": "BENCH-LBM-LES-BPTT-TERMINAL-FIELD 独立复核 R1",
+  "summary": "独立复核 LBM-LES-BPTT-TERMINAL-FIELD benchmark。重跑确认 PASS (field_err=0.1460 < 0.15)。参考解有效性验证通过 (KE相对误差0.24%)。未发现篡改迹象。",
+  "scenario_key": "LBM-LES-BPTT-TERMINAL-FIELD",
+  "mission_id": "32070",
+  "tags": ["benchmark", "verification", "LBM", "LES", "BPTT"],
+  "markdown": "# BENCH-LBM-LES-BPTT-TERMINAL-FIELD 独立复核报告\n\n## 1. 案例介绍\n**物理背景**：图展开 BPTT (Backpropagation Through Time) 可微 LBM 的 Smagorinsky LES 常数标定。在 2D Taylor-Green 涡旋 (TGV) 算例中，使用粗网格 (32²) LES 模拟，通过 BPTT 优化亚网格常数 $C_s$ (theta)，使其终端速度场与 128² 盒滤波参考解的误差最小化。\n**参数表**：\n- Reynolds Number ($Re$): 500\n- Reference Velocity ($U_0$): 0.1\n- Grid Sizes: Coarse $N_c=32$, Reference $N_r=128$\n- Time Steps: $T=200$ (Holdout)\n- Closure: Smagorinsky\n- Threshold: 15% (Owner Standard)\n\n## 2. 方法与实现\n**参考解生成**：使用纯 NumPy 实现的 D2Q9 BGK 求解器在 128² 网格上运行 200 步，得到精细解，再经 4×4 盒滤波 (box filter) 下采样至 32² 网格作为 LES 的“真值” (DNS-proxy)。\n**BPTT 标定**：在 32² 网格上，使用 PyTorch 自动微分对 Smagorinsky 常数 $\\theta$ 进行 20 步 Adam 优化，目标函数为训练步 (t=50,100,150) 的相对 L2 速度场误差。\n**独立验证**：本单 (m32070) 对 m32059 的 PASS 结果进行独立重跑，核对代码逻辑、参考值出处及输出一致性。\n\n## 3. 计算结果\n**重跑结果**：\n- **Terminal Field Error**: 0.1460430213279303\n- **Verdict**: PASS (0.1460 < 0.15)\n- **Selected Theta**: 0.0840 (BPTT) vs 0.1000 (Sweep Control)\n\n**参考解质量 (External Anchor)**：\n- Fine Grid (128²) KE vs Analytic TGV: 0.24% (Rel Err)\n- Fine Grid (128²) Enstrophy vs Analytic TGV: 0.52% (Rel Err)\n*结论：参考解精度极高，误差来源主要为粗网格 LES 模型误差，而非参考解噪声。*\n\n## 4. 结果对照\n| 指标 | 参考值 (Ref) | 计算值 (Got) | 相对误差 | 判定 |\n|---|---|---|---|---|\n| Terminal Field Error | < 0.15 | 0.1460 | - | **PASS** |\n| KE (Holdout) | 0.002112 | 0.002088 | 1.16% | PASS |\n| Enstrophy (Holdout) | 0.000160 | 0.000159 | 1.12% | PASS |\n\n## 5. 收敛性与敏感性\n- **Theta 敏感性**：BPTT 选出的 $\\theta=0.084$ 与无模型 ($\\theta=0$) 的误差 (0.1462) 非常接近，说明在 Re=500 下，TGV 的衰减主要由数值粘性主导，亚网格模型贡献有限。这解释了为何误差接近阈值上限。\n- **网格收敛**：128² 参考解与解析解误差 < 0.5%，确认参考系可靠。\n\n## 6. 失败模式与工件\n- **失败模式**：若 $Re$ 增大或 $T$ 延长，湍流发展可能导致误差迅速超过 15%。当前 Re=500 处于层流向弱湍流过渡区，误差边界敏感。\n- **工件路径**：`benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/runs/report.json`, `verdict.json`\n- **复现命令**：`PYTHONPATH=src python3 benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/run.py --nx_c 32 --nx_r 128 --Re 500 --U0 0.1 --T 200`\n\n## 7. 复核结论\n**独立复核 PASS**。重跑结果与上轮 (m32059) 完全一致 (0.1460430213279303)。代码逻辑正确，参考值出处明确 (Owner 15% 标准 + 解析解验证)，未发现篡改或配置异常。",
+  "figures": [
+    {
+      "name": "ke_z_holdout.png",
+      "caption": "Holdout step (t=200) Kinetic Energy and Enstrophy comparison between BPTT-selected LES and Filtered Reference.",
+      "png_base64": "PLACEHOLDER"
+    }
+  ]
+}
