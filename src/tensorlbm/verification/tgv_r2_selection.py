@@ -9,7 +9,7 @@ adds nothing physical of its own — every number comes from the anchor module
 (``src/tensorlbm/les_graph_unroll/selection.py``).
 
 Run the heavyweight XVAL reproduction with
-``python scripts/xval_r2_selection_bptt_tgv.py all``; run the importable,
+``python benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py all``; run the importable,
 platform-sized acceptance check with::
 
     python -m tensorlbm.verification.tgv_r2_selection --quick --out acceptance.json

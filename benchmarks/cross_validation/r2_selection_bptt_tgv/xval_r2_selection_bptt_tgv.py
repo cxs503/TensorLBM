@@ -8,13 +8,13 @@ Prereg:  ``docs/XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR-PREREG.md``
 
 The driver is stage-wise because a single shell call here is capped at ~100 s:
 
-    python3 scripts/xval_r2_selection_bptt_tgv.py ref          # reference + convergence
-    python3 scripts/xval_r2_selection_bptt_tgv.py arm <closure> <objective> <start>
-    python3 scripts/xval_r2_selection_bptt_tgv.py window       # secondary train-window study
-    python3 scripts/xval_r2_selection_bptt_tgv.py judge        # verdict table (+P1..P5)
-    python3 scripts/xval_r2_selection_bptt_tgv.py anchor       # exact-TGV anchor + benchmark.json
+    python3 benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py ref          # reference + convergence
+    python3 benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py arm <closure> <objective> <start>
+    python3 benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py window       # secondary train-window study
+    python3 benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py judge        # verdict table (+P1..P5)
+    python3 benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py anchor       # exact-TGV anchor + benchmark.json
     python3 scripts/xval_r2_selection_bptt_tgv_figures.py
-    python3 scripts/xval_r2_selection_bptt_tgv.py all          # everything (slow)
+    python3 benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py all          # everything (slow)
 
 Every number in the report is read back from
 ``artifacts/xval_r2_selection_bptt_tgv/results.json`` (zero hand-copy).
@@ -33,7 +33,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-_ROOT = Path(__file__).resolve().parents[1]
+_ROOT = Path(__file__).resolve().parents[3]
 if str(_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(_ROOT / "src"))
 
@@ -278,11 +278,11 @@ def write_benchmark(res: dict) -> dict:
     rows = benchmark_rows(res)
     anchor_only = bool(res.get("anchor")) and not res.get("verdict")
     if anchor_only:
-        repro_cmd = "python scripts/xval_r2_selection_bptt_tgv.py anchor"
+        repro_cmd = "python benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py anchor"
         environment = res["anchor"]["environment"]
     else:
         repro_cmd = (
-            "python scripts/xval_r2_selection_bptt_tgv.py all --force && "
+            "python benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py all --force && "
             "python scripts/xval_r2_selection_bptt_tgv_figures.py && "
             "python -m tensorlbm.verification.tgv_r2_selection "
             "--convergence --out artifacts/xval_r2_selection_bptt_tgv/acceptance.json"

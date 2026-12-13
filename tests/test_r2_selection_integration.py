@@ -8,7 +8,7 @@ the capability is only reachable from a script:
 * the verification suite ``tensorlbm.verification.tgv_r2_selection`` runs the
   anchor end-to-end and every ``ref``/``got`` row passes the 15 % bar;
 * the committed benchmark artefact carries a machine-readable row table and a
-  reproducer command (driver: ``scripts/xval_r2_selection_bptt_tgv.py``,
+  reproducer command (driver: ``benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py``,
   implementation: ``src/tensorlbm/les_graph_unroll/selection.py`` and
   ``src/tensorlbm/les_graph_unroll/tgv_anchor.py``).
 """
@@ -33,7 +33,7 @@ IMPL_FILES = (
     "src/tensorlbm/les_graph_unroll/selection.py",
     "src/tensorlbm/les_graph_unroll/tgv_anchor.py",
     "src/tensorlbm/verification/tgv_r2_selection.py",
-    "scripts/xval_r2_selection_bptt_tgv.py",
+    "benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py",
 )
 
 
@@ -77,6 +77,7 @@ def test_committed_benchmark_artifact() -> None:
     run = json.loads((ANCHOR_EVIDENCE / "results.json").read_text())
     assert bench["anchor"] == "XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR"
     assert bench["threshold"] == 0.15
+    # The archived receipt must keep the command actually used for that run.
     assert bench["repro_cmd"] == "python scripts/xval_r2_selection_bptt_tgv.py anchor"
     assert not run["arms"] and not run["verdict"], "the committed run is anchor-only"
     assert bench["environment"] == run["anchor"]["environment"]

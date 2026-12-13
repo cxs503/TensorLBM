@@ -501,6 +501,8 @@ The [m7466 Lee/Stefan toolchain ledger](migrations/m7466-lee-stefan-toolchain-20
 
 ## Second-level placement
 
+The [Taylor–Green R2 driver placement ledger](migrations/r2-selection-driver-placement-2026-12-13.json) places the staged reproducer in its registered case. The analytic anchor and historical reports retain separate evidence and the figure renderer stays at its existing location.
+
 The [KPI-QC-RECHECK renderer ledger](migrations/kpi-qc-recheck-renderer-2026-12-13.json)
 archives the audit plotting helper and records its compatible input and output
 paths. The published report and original figure retain their URLs and bytes.

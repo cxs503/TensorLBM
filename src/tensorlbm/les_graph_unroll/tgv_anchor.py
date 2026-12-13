@@ -30,7 +30,7 @@ Command line entry (writes the same report to disk)::
 
     python -m tensorlbm.les_graph_unroll.tgv_anchor --quick --out anchor.json
 
-The XVAL driver ``scripts/xval_r2_selection_bptt_tgv.py`` is the heavyweight
+The XVAL driver ``benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py`` is the heavyweight
 reproduction (12 arms, 2 closures, 3 objectives, 2 starts); this module is the
 small, importable surface that a solver or platform calls.
 """

@@ -7,7 +7,7 @@
 | repo arm | TensorLBM — `src/tensorlbm/les_graph_unroll/{solver2d,reference2d,selection}.py` |
 | OSS target (round-1 lineage) | `loliverhennigh/Lattice-Boltzmann-fluid-flow-in-Tensorflow` — feature `graph-unroll-bptt-les-parameter`; provenance: `docs/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER.md` §1 (source-line table), round-1 report id 17002 |
 | prereg (written before any number) | `docs/XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR-PREREG.md` |
-| driver | `scripts/xval_r2_selection_bptt_tgv.py` (stages: `ref / arm / controls / judge / all`) |
+| driver | `benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py` (stages: `ref / arm / controls / judge / all`) |
 | figures | `scripts/xval_r2_selection_bptt_tgv_figures.py` |
 | tests | `tests/test_les_graph_unroll_selection.py` (8 passed) |
 | artefacts | `artifacts/xval_r2_selection_bptt_tgv/{results.json, reference.npz, fig1..fig4.png, figures.json}` |
