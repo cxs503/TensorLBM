@@ -40,7 +40,8 @@
     "development/verification/octree-sphere-diagnostics/diag_shell_rings.py",
     "development/verification/octree-sphere-diagnostics/diag_stale_tensor.py",
     "development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu.py",
-    "development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu_lattice.py"
+    "development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu_lattice.py",
+    "development/verification/octree-sphere-diagnostics/octree_analytic_check.py"
   ],
   "config": [],
   "documentation": [
@@ -87,6 +88,7 @@
     "development/verification/octree-sphere-diagnostics/compatibility-summary.json",
     "development/verification/octree-sphere-diagnostics/compatibility-receipt.json.gz",
     "development/verification/octree-sphere-diagnostics/compatibility-probe.py.txt",
-    "docs/architecture/migrations/octree-shell-bfl-analytic-tools-2026-12-13.json"
+    "docs/architecture/migrations/octree-shell-bfl-analytic-tools-2026-12-13.json",
+    "docs/architecture/migrations/octree-analytic-driver-retirement-2026-12-13.json"
   ]
 }

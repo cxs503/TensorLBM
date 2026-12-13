@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "base_main": "1649ae2ec096c547655f27677a06ffc3314c5b58",
+  "base_main_tree": "23c986bc117bdffc68ef659a272ddcc461dd9eec",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_count": {
+    "before": 268,
+    "after": 267
+  },
+  "existing_case_id": "campaign:octree_sphere_drag_history",
+  "entries": [
+    {
+      "old_path": "scripts/octree_analytic_check.py",
+      "new_path": "development/verification/octree-sphere-diagnostics/octree_analytic_check.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "86b5ce6f97602fa68929b86271da500ee8af20c2",
+      "original_sha256": "45e00eed0e33dc9f243d4028441f0d243d709811efa0357bc2295826eecda93d",
+      "original_size_bytes": 14700,
+      "current_sha256": "ef3473468f748689ee993255252ae745cbf2bba6de53824cab21bd1b5e8e5f1c",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/1649ae2ec096c547655f27677a06ffc3314c5b58/scripts/octree_analytic_check.py",
+      "runtime_dependencies": [
+        "torch",
+        "tensorlbm.d3q19",
+        "tensorlbm.octree_boundary",
+        "tensorlbm.refinement",
+        "tensorlbm.solver3d"
+      ],
+      "change": "Usage text only. The old script path in the solver comment remains historical provenance."
+    }
+  ],
+  "compatibility": {
+    "old_and_new_args": [
+      "--steps",
+      "3",
+      "--device",
+      "cpu",
+      "--output",
+      "<scratch-json>"
+    ],
+    "runtime_environment": {
+      "PYTHONPATH": "src plus local runtime dependencies",
+      "OMP_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1
+    },
+    "diagnostic_results": [
+      {
+        "parent_mode": "neq",
+        "argument_override": [],
+        "before_exit": 0,
+        "after_exit": 0,
+        "output_sha256": "91b027f3b11c1db383d99cbfa3c878792e4368ef1e65f0ca13cbada0b353cf9d",
+        "couette_max_ux_drift": 6.0168504195379224e-06,
+        "poiseuille_max_ux_drift": 0.00021961465073570136,
+        "resting_sphere_force_x": 9.473903143468002e-15,
+        "published_thresholds_unchanged": true
+      },
+      {
+        "parent_mode": "equilibrium",
+        "argument_override": [
+          "--no-neq-parent"
+        ],
+        "before_exit": 0,
+        "after_exit": 0,
+        "output_sha256": "59383cb9bdac8e75cb57f713d50ffdd5c57a3c8be2a8710db137ef0527695cce",
+        "couette_max_ux_drift": 0.00022789539523578733,
+        "poiseuille_max_ux_drift": 0.0009311637204714833,
+        "resting_sphere_force_x": 9.473903143468002e-15,
+        "published_thresholds_unchanged": true
+      }
+    ],
+    "scope": "The reduced CPU compatibility runs had byte-identical JSON and stdout apart from the output filename. No change of existing thresholds."
+  },
+  "concurrent_lint_repair": {
+    "pr": 3439,
+    "check": "https://github.com/cxs503/TensorLBM/actions/runs/49094194020/job/151017293720",
+    "scope": "Ruff formatting and import layout only. ASTs normalized solely for import grouping and order match the raw main files.",
+    "paths": {
+      "examples/adnum_c13.py": {
+        "original_git_blob": "a2eaf6017a3925001b6958226285b1763dfc83a1",
+        "original_sha256": "57500cbd2970c9667c999ccd8ee4f74b9d469b280464ab208b03882b8744e53a",
+        "current_sha256": "bf16a32eafadcd20a91ffbdc0b9dd8c4ebbbea3768424a2353d87e342bc5d4aa"
+      },
+      "examples/adnum_c13_diagnostics.py": {
+        "original_git_blob": "c47833951d4f00b28df8f5a0fddb7493bda540bc",
+        "original_sha256": "da3e6708fedf44dc3bff5f619f22e31aface47a1227d0f6a369d24743f380a2f",
+        "current_sha256": "e1e53528b9148817c7b4528b35060dd3181e619cd4de9335ccb803b8acceb663"
+      },
+      "src/tensorlbm/boundary/bfl_linearization.py": {
+        "original_git_blob": "69f3f1a37231f2a20c023552aaac6801bd4d0af2",
+        "original_sha256": "3f3e430282b85543ae6ec6d1fbe749a858f3132af44bfe9cc354000c8364dccb",
+        "current_sha256": "c392f7af77b29f6cd858bf555632805680cc949b05ad8a2d710b1e0e42d5bf7d"
+      },
+      "tests/test_bfl_linearization.py": {
+        "original_git_blob": "6efdcc0d0b6a10f367003994775756ea34bfadc9",
+        "original_sha256": "b772e30a600aafb00e389f5a2418b55e98f74a224b2189b0f6f814638add3cc3",
+        "current_sha256": "d4e373c62b22db4c9326fad2466d3bd44b42f05f04ee5f4f73aaee25cda3a01f"
+      }
+    },
+    "local_bfl_tests_passed": 11
+  },
+  "scientific_acceptance": "Not evaluated beyond the two short relocation compatibility runs. Full octree validation remains outstanding."
+}
