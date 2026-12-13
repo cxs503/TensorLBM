@@ -18,3 +18,18 @@ Related registry IDs (not aliases): `benchmarks/pending/channel_turb_3d`, `bench
 | [channel3d-retau180-natural-kbc-weak-perturbation-rejected-r1.json](../../docs/evidence/channel3d-retau180-natural-kbc-weak-perturbation-rejected-r1.json) | results | relaminarized_reference_rejected | false |
 
 Original blob and SHA-256: [migration/ownership ledger](../../docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json).
+
+## Compare a new channel run with the tracked DNS references
+
+From the repository root, set `channel_result` to the JSON produced by
+`examples/wall_resolved_channel3d_validate.py` and run:
+
+```bash
+python benchmarks/channel3d_transition_history/tools/assess_wall_resolved_channel3d_dns.py \
+  "$channel_result" src/tensorlbm/data/mkm1999/chan180.means \
+  --dns-reynolds-stress src/tensorlbm/data/mkm1999/chan180.reystress \
+  --output runs/channel3d/dns-assessment.json
+```
+
+The [placement ledger](../../docs/architecture/migrations/channel3d-dns-assessor-placement-2026-12-13.json)
+records the original tool hash, launchers and short CPU compatibility run.

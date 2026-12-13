@@ -14,7 +14,7 @@
   },
   "source": [
     "examples/wall_resolved_channel3d_validate.py",
-    "scripts/assess_wall_resolved_channel3d_dns.py"
+    "benchmarks/channel3d_transition_history/tools/assess_wall_resolved_channel3d_dns.py"
   ],
   "config": [],
   "documentation": [
@@ -57,6 +57,7 @@
     "docs/evidence/channel3d-retau180-natural-kbc-weak-perturbation-rejected-r1.json"
   ],
   "evidence": [
-    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json"
+    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json",
+    "docs/architecture/migrations/channel3d-dns-assessor-placement-2026-12-13.json"
   ]
 }

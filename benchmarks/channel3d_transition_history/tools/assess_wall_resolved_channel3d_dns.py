@@ -125,9 +125,7 @@ def assess(
     error = evaluated_u_plus - reference_u_plus
     rms_error = float(torch.sqrt(error.square().mean()).item())
     maximum_error = float(error.abs().max().item())
-    reference_reynolds_difference_pct = (
-        (re_tau - reference_re_tau) / reference_re_tau * 100.0
-    )
+    reference_reynolds_difference_pct = (re_tau - reference_re_tau) / reference_re_tau * 100.0
     profile_target_met = rms_error <= maximum_u_plus_rms_error
     source_physics_admitted = bool(result.get("physical_validation", False))
     stress_assessment = None
@@ -144,9 +142,7 @@ def assess(
         lower_stress = stress[:, 1 : ny // 2]
         upper_stress = stress[:, ny // 2 : ny - 1].flip(1)
         stress_count = min(lower_stress.shape[1], upper_stress.shape[1])
-        symmetric_stress = 0.5 * (
-            lower_stress[:, :stress_count] + upper_stress[:, :stress_count]
-        )
+        symmetric_stress = 0.5 * (lower_stress[:, :stress_count] + upper_stress[:, :stress_count])
         # Global y points in the opposite wall-normal direction at the upper
         # wall, so uv changes sign before wall-oriented symmetrization.
         symmetric_stress[3] = 0.5 * (
@@ -164,14 +160,16 @@ def assess(
         )
         stress_y_plus = sample_y_plus[:stress_count][stress_selected]
         evaluated_stress = symmetric_stress[:, stress_selected]
-        reference_stress = torch.stack([
-            _linear_interpolate(
-                stress_y_plus,
-                dns_stress_y_plus,
-                dns_stress[:, component],
-            )
-            for component in range(4)
-        ])
+        reference_stress = torch.stack(
+            [
+                _linear_interpolate(
+                    stress_y_plus,
+                    dns_stress_y_plus,
+                    dns_stress[:, component],
+                )
+                for component in range(4)
+            ]
+        )
         component_error = evaluated_stress - reference_stress
         component_rms = torch.sqrt(component_error.square().mean(dim=1))
         stress_target_met = bool(
@@ -181,19 +179,14 @@ def assess(
             "component_order": ["uu", "vv", "ww", "uv"],
             "component_rms_error": component_rms.tolist(),
             "maximum_component_rms_error": float(component_rms.max().item()),
-            "maximum_allowed_component_rms_error": (
-                maximum_reynolds_stress_rms_error
-            ),
+            "maximum_allowed_component_rms_error": (maximum_reynolds_stress_rms_error),
             "target_met": stress_target_met,
             "sample_count": int(stress_selected.sum().item()),
         }
     overall = source_physics_admitted and profile_target_met and stress_target_met
     return {
         "schema": "tensorlbm-wall-resolved-channel3d-dns-assessment-v1",
-        "status": (
-            "admitted" if overall
-            else "rejected"
-        ),
+        "status": ("admitted" if overall else "rejected"),
         "physical_validation": overall,
         "sources": {
             "channel_result": str(result_path),
@@ -204,12 +197,10 @@ def assess(
                 "Moser, Kim & Mansour, Physics of Fluids 11, 943-945 (1999)"
             ),
             "dns_reynolds_stress_reference": (
-                str(dns_reynolds_stress_path)
-                if dns_reynolds_stress_path is not None else None
+                str(dns_reynolds_stress_path) if dns_reynolds_stress_path is not None else None
             ),
             "dns_reynolds_stress_reference_sha256": (
-                _sha256(dns_reynolds_stress_path)
-                if dns_reynolds_stress_path is not None else None
+                _sha256(dns_reynolds_stress_path) if dns_reynolds_stress_path is not None else None
             ),
         },
         "configuration": {
@@ -219,9 +210,7 @@ def assess(
             "minimum_y_plus": minimum_y_plus,
             "maximum_outer_fraction": maximum_outer_fraction,
             "maximum_u_plus_rms_error": maximum_u_plus_rms_error,
-            "maximum_reynolds_stress_rms_error": (
-                maximum_reynolds_stress_rms_error
-            ),
+            "maximum_reynolds_stress_rms_error": (maximum_reynolds_stress_rms_error),
             "sample_count": int(selected.sum().item()),
         },
         "profile_error": {
@@ -248,7 +237,9 @@ def main() -> None:
     parser.add_argument("--maximum-outer-fraction", type=float, default=0.8)
     parser.add_argument("--maximum-u-plus-rms-error", type=float, default=1.0)
     parser.add_argument(
-        "--maximum-reynolds-stress-rms-error", type=float, default=1.0,
+        "--maximum-reynolds-stress-rms-error",
+        type=float,
+        default=1.0,
     )
     args = parser.parse_args()
     assessment = assess(
@@ -258,9 +249,7 @@ def main() -> None:
         minimum_y_plus=args.minimum_y_plus,
         maximum_outer_fraction=args.maximum_outer_fraction,
         maximum_u_plus_rms_error=args.maximum_u_plus_rms_error,
-        maximum_reynolds_stress_rms_error=(
-            args.maximum_reynolds_stress_rms_error
-        ),
+        maximum_reynolds_stress_rms_error=(args.maximum_reynolds_stress_rms_error),
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
