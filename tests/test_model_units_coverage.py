@@ -72,7 +72,7 @@ def test_each_dialect_gets_its_own_runner():
             assert cell["cmd"].endswith(f"--unit {cell['unit']}")
             assert "--only" not in cell["cmd"]
         else:
-            assert "tensorlbm.models.ci_unit ci" in cell["cmd"]
+            assert "tensorlbm.models.ci_unit all" in cell["cmd"]
             assert f"--only {cell['unit']}" in cell["cmd"]
             assert "build-and-test" not in cell["cmd"]
 
