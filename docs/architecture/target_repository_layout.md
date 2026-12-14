@@ -503,6 +503,8 @@ The [m31979 MCMP evidence ledger](migrations/m31979-mcmp-evidence-repair-2026-12
 
 The [m32070 terminal-field Benchmark ledger](migrations/m32070-les-bptt-terminal-field-intake-2026-12-14.json) registers the historical verdict and final report and records the missing raw run outputs.
 
+The [m32087 and m32091 papers re-entry ledger](migrations/papers-root-reentry-m32087-m32091-2026-12-14.json) retires the reintroduced `papers/` root. The original reports and CPU scaling result retain their bytes. The ablation driver lives in development, and new scaling outputs stay under `outputs/`.
+
 ## Second-level placement
 
 The [MPI Taylor–Green reference audit placement ledger](migrations/mpi-tgv-reference-audit-placement-2026-12-13.json) puts the serial audit CLI in its Benchmark. Published XVAL report links and native MPI entry points remain in place.
