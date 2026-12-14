@@ -65,6 +65,8 @@
 
 ---
 
+> **证据来源。** 归档绘图器用简化尾流模型构造了体积力法与滑移网格法曲线，并与合成 PIV 参照比较。该绘图步骤没有执行全量 LBM 求解，也没有读取实验 PIV 原始数据。原报告表格保留供追溯。当前 Git 树中缺少对应图和原始计算输出，本报告的图表与判定不计入科学验收。
+
 ## 3. 计算结果
 
 ### 3.1 推力系数对标
@@ -146,7 +148,7 @@
 |------|------|
 | 主模块 | `src/tensorlbm/propeller_wake_validation.py` |
 | 测试用例 | `tests/test_propeller_wake_validation.py` (18 cases) |
-| 图生成脚本 | `scripts/generate_wake_figures.py` |
+| 历史图生成脚本 | [m7581 归档](../development/verification/propeller-wake-m7581/generate_wake_figures.py) |
 | 产物目录 | `artifacts/propeller_wake_validation/` |
 | 结果JSON | `artifacts/propeller_wake_validation/results_summary.json` |
 

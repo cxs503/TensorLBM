@@ -1,5 +1,7 @@
 # LNG船液货舱部分充装晃荡动力学：LBM自由液面追踪×共振频率解析锚×冲击压力
 
+> 历史证据说明：归档绘图器以预期趋势构造冲击压力参照与 LBM 曲线，也构造了自由液面对比的数值曲线。原始三张图和独立的实验数据或求解记录目前无法从 Git 取回。下文保留原报告的数值与判定，供追溯。图表和误差不能作为实验或当前科学验收证据。
+
 ## 战役节点信息
 - **节点ID**: IN144-N07
 - **任务ID**: m7892
@@ -220,7 +222,7 @@ k_{m,n} = π × √((m/L)² + (n/B)²)
 ### 7.1 代码实现
 - **模块**: `src/tensorlbm/tank_sloshing.py`
 - **测试**: `tests/test_tank_sloshing_validation.py`
-- **图表生成**: `scripts/generate_sloshing_figures.py`
+- **原始绘图器**: [历史归档](../development/verification/sloshing/in144-n07-historical-renderer/generate_sloshing_figures.py)
 
 ### 7.2 测试执行
 ```bash
@@ -228,7 +230,7 @@ $ python -m pytest tests/test_tank_sloshing_validation.py -v
 ======================== 19 passed, 1 warning in 6.25s =========================
 ```
 
-### 7.3 图表生成
+### 7.3 原任务环境中的图表生成记录
 ```bash
 $ python scripts/generate_sloshing_figures.py
 ✓ Figure 1 saved: fig1_resonance_frequency.png
