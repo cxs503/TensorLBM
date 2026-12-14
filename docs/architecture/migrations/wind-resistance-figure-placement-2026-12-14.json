@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "source_commit": "d20d5a225cc77bf8ed884cf829a722c9267d6eb6",
+  "source_tree": "5c9598c4ea3a3a7682c1bda737fdc3737cfe2f3f",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 250,
+  "scripts_tracked_files_after": 249,
+  "entries": [
+    {
+      "old_path": "scripts/gen_wind_figures.py",
+      "new_path": "development/verification/wind-resistance-report/gen_wind_figures.py",
+      "original_git_blob": "df943a32066e810207ba0a46a506c9a564ed6060",
+      "original_sha256": "058de0f33ac4a2685914a7d5f01563fba27bc61c936050c0bfa1ac793fc528d1",
+      "current_sha256": "058de0f33ac4a2685914a7d5f01563fba27bc61c936050c0bfa1ac793fc528d1",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/d20d5a225cc77bf8ed884cf829a722c9267d6eb6/scripts/gen_wind_figures.py"
+    }
+  ],
+  "dependencies": [
+    "Python 3.12",
+    "NumPy",
+    "Matplotlib",
+    "PyTorch",
+    "src/tensorlbm/wind_resistance.py"
+  ],
+  "compatibility": {
+    "command": "PYTHONPATH=src python development/verification/wind-resistance-report/gen_wind_figures.py",
+    "output": "Same relative artifacts/ paths in the invoking directory.",
+    "published_report": "docs/wind_resistance_report.md",
+    "reference_scan": "The published report was the only current-tree reference to the old entry outside frozen legacy material. Its report URL is unchanged.",
+    "retained_roots": {
+      "scripts": "Active tools and published launchers remain.",
+      "xval": "Some studies still have live callers, missing run data or published paths that need compatibility checks.",
+      "models": "The published SUBOFF checkpoint remains until original-data inference and external path compatibility can be checked."
+    }
+  },
+  "validation": {
+    "figure_parity": [
+      {
+        "path": "artifacts/coeff_comparison.png",
+        "sha256": "0a586338767c80a5b6f8aaa8945189fdf3ff0ecdad75a9c1ad6139de87633043"
+      },
+      {
+        "path": "artifacts/lbm_vs_empirical.png",
+        "sha256": "1324ecafd446c4018d57e99cc835d57d46947ef2883a43c0ca6b5f82f20e7fd3"
+      },
+      {
+        "path": "artifacts/voyage_assessment.png",
+        "sha256": "1e5eb96f661d83a92eaf739f3f3d61a695c18354388a2ab12bb53edc6cfa5218"
+      }
+    ],
+    "scope": "Original and relocated CLIs ran on the same real checkout code, made three byte-identical figures, and used separate scratch directories.",
+    "original_figure_status": "The original report PNGs are absent from the inspected Git tree. The compatibility outputs are new and are not substitutes for the historical originals.",
+    "current_scientific_acceptance": "not_evaluated"
+  }
+}

@@ -673,6 +673,8 @@ The [incomplete XVAL archive discovery ledger](migrations/xval-incomplete-archiv
 
 The [retained-root real replay ledger](migrations/retained-roots-real-replay-2026-12-01.json) records actual CPU pressure-tensor stages, their full-driver blocker and coupled negative result, plus the strict published checkpoint load; neither retained root is retired while original inputs or compatibility remain unverified.
 
+The [wind-resistance figure placement ledger](migrations/wind-resistance-figure-placement-2026-12-14.json) moves the historical report renderer beside its reproduction instructions. It records three byte-identical before-and-after figures. The original published report URL remains stable.
+
 The [historical device probes ledger](migrations/historical-device-probes-2026-12-14.json) places the dtype probe and memory profiler beside their archived evidence. It records matching CLI help and the memory profiler's before-and-after CPU fallback output.
 
 The [SUBOFF SDAA private profiling cohort ledger](migrations/suboff-feat2-profiling-archive-2026-12-01.json) archives ten byte-identical historical diagnostics as a single dependency group; active launch/progress entries stay in scripts and the original hardware replay is not claimed.
