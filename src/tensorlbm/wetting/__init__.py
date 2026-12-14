@@ -50,6 +50,7 @@ from .wall_order_parameter_2d import (
     relax_to_equilibrium,
     model_surface_tension,
     run_to_equilibrium,
+    static_contact_angle,
     step as wall_order_step,
 )
 
@@ -64,6 +65,7 @@ __all__ = list(__all__) + [
     "relax_to_equilibrium",
     "model_surface_tension",
     "run_to_equilibrium",
+    "static_contact_angle",
     "wall_order_step",
 ]
 
