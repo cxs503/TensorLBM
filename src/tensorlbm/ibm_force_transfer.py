@@ -408,9 +408,21 @@ def direct_forcing_mdf(
     implementation (haimingz/vivsim ``vivsim/ib/mdf.py``) reaches by
     re-interpolating the just-spread force inside the iteration.
 
-    The iteration here is the same Richardson scheme with the 2/0.5 Guo pair:
+    For a nonuniform positive Eulerian density, division and interpolation
+    do not commute. With ``J = interpolate`` and ``S = spread``, the correct
+    frozen-density operator is ``A_rho = J diag(1/rho_grid) S`` and the
+    constraint is ``A_rho f = 2 (u_target - u_int)``. The marker-interpolated
+    density ``rho_m = J rho_grid`` is used only as a diagonal preconditioner:
 
-        ``step = 2 rho (u_target - u_m)``;  ``u_m += 0.5 interp(spread(step))/rho``
+        ``step = 2 alpha rho_m (u_target - u_m)``;
+        ``u_m += 0.5 J(S(step) / rho_grid)``.
+
+    The relaxation ``alpha`` is bounded by the inverse maximum row sum of
+    ``A_rho diag(rho_m)`` (and capped at one). For full-rank marker rows this
+    yields a convergent Richardson iteration; a finite iteration budget or
+    rank-deficient constraints may still leave a residual. This is a
+    frozen-density half-force operator, not a variable-density LBM solver.
+    The implicit unit-density path retains the historical update.
 
     With ``rho = 1`` and a uniform marker spacing this is algebraically the OSS
     scheme with ``ds = 1``; the OSS ``ds`` only preconditions the iteration and
@@ -422,7 +434,8 @@ def direct_forcing_mdf(
         u_grid: ``(d, *shape)`` Eulerian velocity in *array-axis* component order
             (the same order ``stencil.interpolate`` uses).
         u_target: ``(M, d)`` desired marker velocity, same component order.
-        rho_grid: optional ``(*shape,)`` density (defaults to 1).
+        rho_grid: optional finite, strictly positive ``(*shape,)`` Eulerian density
+            (defaults to 1).
         n_mdf: number of sweeps (``>=1``).
         tol: optional early exit on ``max|u_target - u_m|`` below ``tol``.
 
@@ -430,10 +443,19 @@ def direct_forcing_mdf(
         ``(f_marker, f_grid, body_force, body_torque)`` -- same contract as
         :func:`direct_forcing`, so this is a drop-in replacement.
     """
+    relaxation = 1.0
     if rho_grid is None:
-        rho_m = torch.ones(stencil.n_markers, dtype=torch.float64)
+        rho_m = torch.ones(stencil.n_markers, dtype=torch.float64, device=stencil.w.device)
     else:
+        if tuple(rho_grid.shape) != stencil.shape:
+            raise ValueError("density shape must match the Eulerian grid")
+        if not bool((torch.isfinite(rho_grid) & (rho_grid > 0)).all()):
+            raise ValueError("density must be finite and strictly positive")
         rho_m = stencil.interpolate(rho_grid)
+        # A = J diag(1/rho_grid) S; R = diag(J rho_grid).
+        # The maximum row sum of A R bounds its spectral radius.
+        row_bound = stencil.interpolate(stencil.spread(rho_m) / rho_grid)
+        relaxation = 1.0 / max(1.0, float(row_bound.max()))
     rho_row = rho_m.unsqueeze(0)
 
     u_int = stencil.interpolate(u_grid)  # (d, M)
@@ -443,9 +465,14 @@ def direct_forcing_mdf(
         residual = u_target.T - u_m
         if tol > 0.0 and float(residual.abs().max()) < tol:
             break
-        step = 2.0 * rho_row * residual  # (d, M) with dt = 1
+        step = 2.0 * relaxation * rho_row * residual  # (d, M) with dt = 1
         f_m = f_m + step
-        u_m = u_m + 0.5 * stencil.interpolate(stencil.spread(step.T)) / rho_row
+        grid_step = stencil.spread(step.T)
+        if rho_grid is None:
+            u_m = u_m + 0.5 * stencil.interpolate(grid_step) / rho_row
+        else:
+            # Divide on the Eulerian grid before interpolation.
+            u_m = u_m + 0.5 * stencil.interpolate(grid_step / rho_grid)
 
     f_m = f_m.T.contiguous()  # (M, d)
     f_grid = stencil.spread(f_m)
