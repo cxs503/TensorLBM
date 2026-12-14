@@ -3,6 +3,7 @@
 Only the IBM transfer operator is exercised, not a coupled LBM flow. Marker
 forces are integrated lattice impulses, with dx = dt = 1.
 """
+
 from itertools import product
 from math import sqrt
 
@@ -51,8 +52,10 @@ def manufactured_case(dimension, kernel, contrast):
     x = grid[-1]
     rho = torch.where(x >= 6, torch.full_like(x, float(contrast)), torch.ones_like(x))
     u = torch.stack([0.003 * torch.sin(0.2 * x + i) for i in range(dimension)])
-    exact = torch.tensor([[0.012 * (i + 1) * (-1) ** (i + j) / (j + 1)
-                           for j in range(dimension)] for i in range(3)], dtype=DTYPE)
+    exact = torch.tensor(
+        [[0.012 * (i + 1) * (-1) ** (i + j) / (j + 1) for j in range(dimension)] for i in range(3)],
+        dtype=DTYPE,
+    )
     J = _dense_reference(shape, points, kernel)
     A = (J / rho.flatten()) @ J.T
     base = J @ u.reshape(dimension, -1).T
@@ -63,13 +66,15 @@ def manufactured_case(dimension, kernel, contrast):
         stencil, u, target, rho, n_mdf=2000, tol=1e-13
     )
     actual = J @ (u + 0.5 * grid_force / rho).reshape(dimension, -1).T
-    pseudo = base + 0.5 * (J @ grid_force.reshape(dimension, -1).T) / (
-        J @ rho.flatten()
-    ).unsqueeze(1)
+    pseudo = base + 0.5 * (J @ grid_force.reshape(dimension, -1).T) / (J @ rho.flatten()).unsqueeze(
+        1
+    )
     scale = torch.linalg.vector_norm(target - base)
     force_error = torch.linalg.vector_norm(f - ref) / torch.linalg.vector_norm(ref)
     return {
-        "dimension": dimension, "kernel": kernel, "contrast": contrast,
+        "dimension": dimension,
+        "kernel": kernel,
+        "contrast": contrast,
         "relative_slip": float(torch.linalg.vector_norm(actual - target) / scale),
         "relative_marker_density_slip": float(torch.linalg.vector_norm(pseudo - target) / scale),
         "relative_force_error": float(force_error),
@@ -97,8 +102,12 @@ def test_invalid_density_rejected(invalid):
     rho = torch.ones(shape, dtype=DTYPE)
     rho[4, 4] = invalid
     with pytest.raises(ValueError, match="density"):
-        direct_forcing_mdf(stencil, torch.zeros((2, *shape), dtype=DTYPE),
-                           torch.ones((1, 2), dtype=DTYPE) * 0.01, rho)
+        direct_forcing_mdf(
+            stencil,
+            torch.zeros((2, *shape), dtype=DTYPE),
+            torch.ones((1, 2), dtype=DTYPE) * 0.01,
+            rho,
+        )
 
 
 def test_hat_marker_straddles_density_jump():
@@ -111,9 +120,7 @@ def test_hat_marker_straddles_density_jump():
     stencil = build_stencil(points, shape, "hat")
     reference = torch.tensor([[0.02, -0.01]], dtype=DTYPE)
     target = 0.5 * (1.0 + 1.0 / 4.0) / 4.0 * reference
-    force, field, reaction, _ = direct_forcing_mdf(
-        stencil, u, target, rho, n_mdf=2000, tol=1e-13
-    )
+    force, field, reaction, _ = direct_forcing_mdf(stencil, u, target, rho, n_mdf=2000, tol=1e-13)
     actual = 0.25 * (field[:, 4, 5] + field[:, 4, 6] / 4.0)
     torch.testing.assert_close(force, reference, rtol=1e-8, atol=1e-12)
     torch.testing.assert_close(actual, target[0], rtol=1e-8, atol=1e-12)
