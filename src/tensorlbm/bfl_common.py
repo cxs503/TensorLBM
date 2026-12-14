@@ -516,7 +516,8 @@ def compute_q_flat_walls_common(
     dim_size = dims[wall_dim]
 
     for d in range(1, Q):
-        cv = float(c[d, wall_dim].item())
+        # Velocity components are (x, y, z); spatial tensor axes are (z, y, x).
+        cv = float(c[d, 2 - wall_dim].item())
         if cv == 0.0:
             continue
         fluid_idx = dim_size - 2 if cv > 0 else 1
