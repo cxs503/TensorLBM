@@ -41,7 +41,11 @@
       "original_git_mode": "100755",
       "original_sha256": "fe7afa232a17110b790941d37fb00363ad501f51dc3fa533afa1fd02e7f74711",
       "original_url": "https://github.com/cxs503/TensorLBM/blob/eb5fba7776fb41c8051f170a754cb61941db6c28/scripts/assess_nested_startup.py",
-      "byte_identical": true
+      "byte_identical": false,
+      "current_sha256": "952a78a1dec3c2c2d41d3f3d3dbb981f9ff189663c9f711d469d8476252d114e",
+      "current_git_blob": "73af2a92b90e5af9660de58d7a9f3337727eadcb",
+      "python_ast_identical": true,
+      "content_change": "Ruff 0.15.0 formatting on the relocated executable. The original bytes remain at the pinned source URL."
     }
   ],
   "compatibility": {
@@ -93,6 +97,7 @@
       }
     },
     "scope": "Startup CLI compatibility on two short CPU trajectories. No resistance accuracy, time convergence or grid convergence assessment.",
-    "current_scientific_acceptance": "not_evaluated"
+    "current_scientific_acceptance": "not_evaluated",
+    "ruff_on_relocated_script": "ruff check and ruff format --check passed"
   }
 }
