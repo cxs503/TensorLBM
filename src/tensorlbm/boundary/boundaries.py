@@ -283,13 +283,20 @@ def far_field_bc_2d(
     acceleration) so the body sees effectively unbounded flow.  The 3-D
     analogue is :func:`tensorlbm.boundaries3d.far_field_bc_3d`.
     """
-    rho1 = torch.ones((f.shape[1], f.shape[2]), dtype=f.dtype, device=f.device)
-    feq = equilibrium(rho1, torch.full_like(rho1, u_in), torch.zeros_like(rho1))
+    # Free-stream equilibrium is constant per direction (rho=1, ux=u_in,
+    # uy=0 everywhere); precompute it once as a (9,1,1) tensor instead of
+    # materialising a full (9, ny, nx) equilibrium field every step.
+    feq_fs = equilibrium(
+        torch.ones((1, 1), dtype=f.dtype, device=f.device),
+        torch.full((1, 1), u_in, dtype=f.dtype, device=f.device),
+        torch.zeros((1, 1), dtype=f.dtype, device=f.device),
+    )
+    ny, nx = f.shape[1], f.shape[2]
     f = f.clone()
-    f[:, :, 0] = feq[:, :, 0]  # inlet (free stream)
+    f[:, :, 0] = feq_fs[:, 0, 0].view(9, 1).expand(-1, ny)  # inlet (free stream)
     f[:, :, -1] = f[:, :, -2]  # outlet (zero gradient)
-    f[:, 0, :] = feq[:, 0, :]  # bottom lateral
-    f[:, -1, :] = feq[:, -1, :]  # top lateral
+    f[:, 0, :] = feq_fs[:, 0, 0].view(9, 1).expand(-1, nx)  # bottom lateral
+    f[:, -1, :] = feq_fs[:, 0, 0].view(9, 1).expand(-1, nx)  # top lateral
     if obstacle_mask is not None:
         f = bounce_back_cells(f, obstacle_mask)
     return f
