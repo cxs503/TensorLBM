@@ -7,6 +7,8 @@ superseded. Both verdicts are machine-written from the shipped tier archives.
 
 See the [m32086 historical evidence pack](../../../docs/reports/suboff/m32086/README.md)
 for the archived report and its independently rendered figures.
+The [m32173 audit](../../../development/audit/m32173/README.md) traces the E2
+coefficient to the Re = 1,000 with-sail run and records the separate DTRC transcription.
 
 ## Reference (locked pre-run)
 

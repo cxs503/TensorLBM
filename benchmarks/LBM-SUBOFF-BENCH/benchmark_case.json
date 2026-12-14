@@ -34,7 +34,9 @@
     "benchmarks/LBM-SUBOFF-BENCH/figures/fig2_error_bars.png",
     "benchmarks/LBM-SUBOFF-BENCH/figures/fig3_field_midplane.png",
     "benchmarks/LBM-SUBOFF-BENCH/figures/fig4_geometry_and_reference.png",
-    "benchmarks/LBM-SUBOFF-BENCH/figures/fig5_decomposition.png"
+    "benchmarks/LBM-SUBOFF-BENCH/figures/fig5_decomposition.png",
+    "development/audit/m32173/dtrc_anchor_binding.json",
+    "docs/architecture/migrations/m32173-papers-root-retirement-2026-12-14.json"
   ],
   "criteria": {
     "M1": "Absolute total-resistance coefficient error at most 5% at at least two of three declared anchors.",

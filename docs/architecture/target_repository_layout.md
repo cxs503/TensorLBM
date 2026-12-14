@@ -511,6 +511,8 @@ The [m32087 and m32091 papers re-entry ledger](migrations/papers-root-reentry-m3
 
 The [m32090 and m32092 papers follow-up ledger](migrations/papers-root-followup-m32090-m32092-2026-12-14.json) maps the seven additional files that arrived during review. Core-path results are indexed as case evidence, and the historical renderers write separate reports under `outputs/`.
 
+The [m32173 papers re-entry ledger](migrations/m32173-papers-root-retirement-2026-12-14.json) retires the W84 SUBOFF anchor audit root. The preserved record and offline reproduction live in development. The audit's primary DTRC reference remains unavailable.
+
 The [m32086 papers re-entry ledger](migrations/m32086-papers-root-retirement-2026-12-14.json) preserves the original report and archive marker, moves the renderer to development, and records which report figures were regenerated and which run inputs are missing.
 
 The [knowledge-base probe ledger](migrations/knowledge-base-probe-and-token-cache-2026-12-14.json) archives the historical probe and records removal of its tracked credential cache. The layout check rejects new tracked copies.
