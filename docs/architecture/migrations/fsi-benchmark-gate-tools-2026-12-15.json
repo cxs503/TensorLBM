@@ -120,5 +120,60 @@
     "numpy": "2.5.5",
     "help_stdout_stderr_report_json_and_exit_status_match": true,
     "scope": "Two reduced genuine CPU histories exercised both evaluator entry points, default KPI configuration and the observable-run manifest. Both gates preserved the rejection. Original acoustic campaign logs are not tracked on this source commit. Full physics acceptance was not evaluated."
+  },
+  "main_promotion": {
+    "base_commit": "a9bbdc36c6194abdd24e43de14a76b4d6aac844a",
+    "base_tree": "b81a4c2b95c7cf237f25e91d79c95019a8bf0859",
+    "already_in_main_prs": [
+      3483,
+      3484
+    ],
+    "feature_branch_only_prs": [
+      {
+        "number": 3486,
+        "feature_merge": "2b8bdf04ec9347dd7f851a3316f09d60a9b87ca9"
+      },
+      {
+        "number": 3487,
+        "feature_merge": "6fb861c0bf8078b23b950635fc4f41b428fbbe79"
+      }
+    ],
+    "top_level_directories_before": [
+      ".github",
+      "app",
+      "benchmarks",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "tools",
+      "xval"
+    ],
+    "top_level_directories_after": [
+      ".github",
+      "app",
+      "benchmarks",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "tools",
+      "xval"
+    ],
+    "scripts_tracked_files_before": 243,
+    "scripts_tracked_files_after": 241,
+    "xval_tracked_files_before": 177,
+    "xval_tracked_files_after": 177,
+    "root_disposition": {
+      "scripts": "Other tools and public entry points remain.",
+      "xval": "Live commands, workflow references and stable report paths remain.",
+      "models": "The published checkpoint URL and original-data inference contract remain."
+    }
   }
 }
