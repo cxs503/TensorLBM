@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 """Generate report figures for W84 DTRC anchor binding verification.
 All numbers read directly from dtrc_anchor_binding.json (zero hand-copy)."""
-import json, os
+import argparse, json, os
+from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT = "/root/tp-agent/work/m32173"
-OUT = os.path.join(ROOT, "papers/data/w84-2026-12-14/lbm-suboff-tau")
-d = json.load(open(os.path.join(OUT, "dtrc_anchor_binding.json")))
+HERE = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--input", type=Path, default=HERE / "dtrc_anchor_binding.json")
+parser.add_argument("--out", type=Path, default=HERE.parents[2] / "outputs/suboff-m32173/figures")
+args = parser.parse_args()
+OUT = args.out
+d = json.loads(args.input.read_text(encoding="utf-8"))
+OUT.mkdir(parents=True, exist_ok=True)
 
 # DTRC anchor points (T14 AFF-1 bare hull)
 t14 = d["anchor_file"]["anchor_points_T14_AFF1_bare_hull"]

@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "source_pr": 3474,
+  "source_commit": "0e902e45119fdd8c3a5793101f01351c4357c2ae",
+  "source_tree": "1686fd0e81220457398dbb44933a40bd5da65465",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "papers",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [
+    "papers"
+  ],
+  "entries": [
+    {
+      "old_path": "papers/data/w84-2026-12-14/lbm-suboff-tau/build_anchor_binding.py",
+      "new_path": "development/audit/m32173/build_anchor_binding.py",
+      "original_git_blob": "14d1ffafad5a504ae8d4dffc84e0cdb98b14b538",
+      "original_sha256": "5f00c8725ef471317c1fdac02e66ca5c9768aa802a8dd8f2d6d150e8ddd7e7b9",
+      "current_sha256": "c4dd13982ee01b0216bddf711c0e2b1bb7c5fdb81586e931507255c465e7b7a7",
+      "byte_identical": false,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0e902e45119fdd8c3a5793101f01351c4357c2ae/papers/data/w84-2026-12-14/lbm-suboff-tau/build_anchor_binding.py"
+    },
+    {
+      "old_path": "papers/data/w84-2026-12-14/lbm-suboff-tau/dtrc_anchor_binding.json",
+      "new_path": "development/audit/m32173/dtrc_anchor_binding.json",
+      "original_git_blob": "ec2aaa2d4f44aaef656986f96f14d3367355f19c",
+      "original_sha256": "61d78e7d9afae08cbadefc7700f4f63e43876b67dd23ec5e586ca44e65d47931",
+      "current_sha256": "61d78e7d9afae08cbadefc7700f4f63e43876b67dd23ec5e586ca44e65d47931",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0e902e45119fdd8c3a5793101f01351c4357c2ae/papers/data/w84-2026-12-14/lbm-suboff-tau/dtrc_anchor_binding.json"
+    },
+    {
+      "old_path": "papers/data/w84-2026-12-14/lbm-suboff-tau/make_figs.py",
+      "new_path": "development/audit/m32173/make_figs.py",
+      "original_git_blob": "c2cce0c78de27f1aa317113b0dfcbba5f805dc79",
+      "original_sha256": "331ec6f02c0e04e9d22f179df96e2c821974dca0f428296b86ebf68f9f563050",
+      "current_sha256": "e12f8be3259d643632590d7a36a03aef78bb2b08724272f9a8c469932884d936",
+      "byte_identical": false,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0e902e45119fdd8c3a5793101f01351c4357c2ae/papers/data/w84-2026-12-14/lbm-suboff-tau/make_figs.py"
+    },
+    {
+      "old_path": "papers/data/w84-2026-12-14/lbm-suboff-tau/post_report.py",
+      "new_path": "development/audit/m32173/post_report.py",
+      "original_git_blob": "48f56484a982c1ab3886290926299d7347ef8f1b",
+      "original_sha256": "24d8ce4387c22862322af8a7c8143743d2d5b6010def415dbe141283789377eb",
+      "current_sha256": "24d8ce4387c22862322af8a7c8143743d2d5b6010def415dbe141283789377eb",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/0e902e45119fdd8c3a5793101f01351c4357c2ae/papers/data/w84-2026-12-14/lbm-suboff-tau/post_report.py"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/e2_verdict.json",
+      "sha256": "12dd4838baebe0efe363fe5e9028d8dc234fdd04782c541926aa8490206dcf8a"
+    },
+    {
+      "path": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench1_cumulant_sdaa20.json",
+      "sha256": "da9e646d0f4530773d1844f432172c4ed12ba53cb321509d7564c93c7886d0e2"
+    },
+    {
+      "path": "benchmarks/anchors/dtrc-suboff-1989.json",
+      "sha256": "5afa2ff694bfe521b020689e16a36797df3b9b02336112971bb7c63ae2ce1b73"
+    },
+    {
+      "path": "benchmarks/anchors/evidence/suboff_w31/w31_suboff_transcription_verdict.json",
+      "sha256": "2a0256ad7718fdcbb085b837ae5ffb36c630c689a212ae4ea172cc9f05d547de"
+    },
+    {
+      "path": "benchmarks/anchors/evidence/suboff_w28/anchor_landing.json",
+      "sha256": "f45fc75eee8b096b3807ab0474ad82b1d93fddb4cf9e88de2f476fcddb26f89f"
+    },
+    {
+      "path": "docs/suboff_experimental_resistance_validation_2026-08-01.md",
+      "sha256": "98e94e20e5e92d4d0fd422e0c3f174e8a88476e8a24622ddc2fadf65976b09b3"
+    },
+    {
+      "path": "benchmarks/pending/suboff_highre_resistance/refs_lock.md",
+      "sha256": "dec02641bb3f77f425c5d8848f732fade095b92f44c2f66a8973b6635b6058ec"
+    }
+  ],
+  "compatibility": {
+    "builder": "Checkout-relative inputs, Python standard library and configurable --out. Default writes to ignored outputs/suboff-m32173/.",
+    "figures": "Reads archived JSON by default, with --input and --out available. Uses NumPy and Matplotlib.",
+    "publisher": "Original bytes preserved. Its original environment, service access, and publication materials are required. No network publication was run.",
+    "public_navigation": "The existing SUBOFF sail-resistance README links the audit. The bare-hull case registry links the binding as provenance evidence.",
+    "retained_roots": {
+      "scripts": "Maintained commands and compatibility launchers remain.",
+      "xval": "Published reports, active compatibility launchers and campaign outputs remain.",
+      "models": "The published SUBOFF checkpoint retains live consumers."
+    }
+  },
+  "verification": {
+    "json_replay": "Seven actual checkout inputs. All eight comparison rows and all JSON fields match the archived record after omitting generated_utc.",
+    "figure_replay": "The original renderer with only its test output location redirected produced two PNGs byte-identical to the relocated renderer.",
+    "scientific_acceptance": "Not evaluated. No solver ran. The primary DTRC document remains unavailable in the audit evidence."
+  }
+}

@@ -2,7 +2,7 @@
 """W84 m32173 - DTRC SUBOFF external anchor quantitative binding verification.
 
 Reads every number DIRECTLY from in-repo artifacts (zero hand-copy, criterion 4).
-Builds papers/data/w84-2026-12-14/lbm-suboff-tau/dtrc_anchor_binding.json.
+Writes a fresh copy to the ignored outputs directory by default.
 
 Honesty contract:
   - DTRC primary documents (DTRC SHD-1298-01 / CRDKNSWC HD-1298-11 ADA359226)
@@ -11,9 +11,13 @@ Honesty contract:
   - The r3 manuscript "DTRC anchor" C_T=0.0423958 is an INTERNAL LBM value
     (e2_verdict L128, with_sail, Re=1000 laminar), NOT a DTRC value.
 """
-import json, hashlib, datetime, os
+import argparse, json, hashlib, datetime, os
+from pathlib import Path
 
-ROOT = "/root/tp-agent/work/m32173"
+ROOT = Path(__file__).resolve().parents[3]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--out", type=Path, default=ROOT / "outputs/suboff-m32173/dtrc_anchor_binding.json")
+args = parser.parse_args()
 
 def load(rel):
     with open(os.path.join(ROOT, rel)) as f:
@@ -301,7 +305,8 @@ out = {
     },
 }
 
-target = os.path.join(ROOT, "papers/data/w84-2026-12-14/lbm-suboff-tau/dtrc_anchor_binding.json")
+target = args.out
+target.parent.mkdir(parents=True, exist_ok=True)
 with open(target, "w") as f:
     json.dump(out, f, indent=1, ensure_ascii=False)
 print("WROTE", target)
