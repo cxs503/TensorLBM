@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "source_commit": "be4adeb1c3aa820724be6a47a6315fa7db108303",
+  "source_tree": "c21766e5de6c1725c064bdc56540a3a9e37d8fb2",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 249,
+  "scripts_tracked_files_after": 248,
+  "entries": [
+    {
+      "old_path": "scripts/repro_leaf_force_cadence_oversample.py",
+      "new_path": "development/verification/octree-sphere-diagnostics/repro_leaf_force_cadence_oversample.py",
+      "original_git_blob": "606c33ec7d40b693bcce18cbf345a38de54078b4",
+      "original_sha256": "2b932f8ae7e9c8c1370d00af0092806ff3c1efc6d61b4db037301cecd7f2cc20",
+      "current_sha256": "2b932f8ae7e9c8c1370d00af0092806ff3c1efc6d61b4db037301cecd7f2cc20",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/be4adeb1c3aa820724be6a47a6315fa7db108303/scripts/repro_leaf_force_cadence_oversample.py",
+      "original_pull_request": "https://github.com/cxs503/TensorLBM/pull/356"
+    }
+  ],
+  "dependencies": [
+    "PyTorch CPU",
+    "checkout src/tensorlbm",
+    "Git for provenance"
+  ],
+  "compatibility": {
+    "command": "PYTHONPATH=src python development/verification/octree-sphere-diagnostics/repro_leaf_force_cadence_oversample.py --out outputs/octree-cadence/current.json",
+    "flags_preserved": [
+      "--out",
+      "--compare",
+      "--compare-out"
+    ],
+    "reference_scan": "No tracked external invocation of the old path. The historical usage text remains part of the unmodified source. The archive README documents the current invocation.",
+    "retained_roots": {
+      "scripts": "Active commands and published compatibility launchers remain.",
+      "xval": "Active callers and retained scientific evidence remain.",
+      "models": "Original-data inference and historical public checkpoint paths are still open."
+    },
+    "setup": "mkdir -p outputs/octree-cadence"
+  },
+  "validation": {
+    "python_compilation": "pass",
+    "help_sha256": "b67d47832f88ea278496ff6d3903c24be7a984dc661d826850152381b769a300",
+    "help_byte_identical": true,
+    "current_scientific_acceptance": "not_evaluated",
+    "registry_lookup": {
+      "case_id": "campaign:octree_sphere_drag_history",
+      "script_role": "source",
+      "ledger_role": "evidence"
+    },
+    "reduced_cpu_path_comparison": {
+      "method": "Load the pinned original and relocated script by file path. Set HOST_SHAPE=(20,20,20), CENTER=(10,10,10), RADIUS=3, BL=2 and DYNAMIC_ROOT_STEPS=4 on both modules. Call run_case(d_max=1, cadence=cadence, channel='dynamic', device=torch.device('cpu')) for P and S with PYTHONPATH=src and one OMP and MKL thread.",
+      "python": "3.12.16",
+      "torch": "2.15.0+cpu",
+      "architecture": "x86_64",
+      "leaf_cells": 9520,
+      "wall_links": 2592,
+      "case_results": [
+        {
+          "cadence": "P",
+          "stock_over_truth": 0.5,
+          "corrected_over_truth": 1.0
+        },
+        {
+          "cadence": "S",
+          "stock_over_truth": 0.9999999999999999,
+          "corrected_over_truth": 0.9999999999999999
+        }
+      ],
+      "comparison": "Both ordered result arrays match exactly after removing wall_seconds and serializing with json.dumps(sort_keys=True, separators=(',', ':'), allow_nan=False).",
+      "normalized_sha256": "b7af92ea508c90f70998f22989469a16e6c6e37e2b6310568e09ce62b69054d9",
+      "rejected_input": "The exploratory (12,12,12) block with the same radius and BL hit DOMAIN_OUT on the original script because the shell was too near the outer boundary. The recorded result uses a fully embedded shell."
+    }
+  }
+}

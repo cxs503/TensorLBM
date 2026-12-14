@@ -73,3 +73,19 @@ preserve the historical observations. The [follow-up migration ledger](../../../
 records the old paths, original hashes and actual CPU relocation checks.
 
 [Octree analytic CLI](octree_analytic_check.py) exercises Couette, Poiseuille and resting-sphere diagnostics. From the checkout root, run `PYTHONPATH=src python development/verification/octree-sphere-diagnostics/octree_analytic_check.py --steps 3`. The [placement ledger](../../../docs/architecture/migrations/octree-analytic-driver-retirement-2026-12-13.json) records the two unchanged reduced CPU outputs and the original path.
+
+## Leaf force and cadence diagnostic
+
+The [historical CPU diagnostic](repro_leaf_force_cadence_oversample.py) compares
+leaf force ledgers for the root-step and host-step conventions. It uses
+prescribed equilibrium and dynamic fields on the real octree stepper. Run it
+from a checkout with PyTorch available:
+
+```bash
+mkdir -p outputs/octree-cadence
+PYTHONPATH=src python development/verification/octree-sphere-diagnostics/repro_leaf_force_cadence_oversample.py --out outputs/octree-cadence/current.json
+```
+
+The [migration ledger](../../../docs/architecture/migrations/octree-cadence-reproducer-placement-2026-12-14.json)
+pins the original path, hash and reproduction scope. The relocation keeps
+the original CLI and source. Its output is a cadence diagnostic.
