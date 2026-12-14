@@ -1,0 +1,73 @@
+{
+  "mission_id": 32212,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "mu_eff_ref_2d": 1.10,
+    "mu_eff_ref_3d_design": 1.125,
+    "quantity": "mu_eff/mu0 (dimensionless)",
+    "source": "Einstein (1906) Ann. Phys. 324(13):591-696, Eq. 10 (3D [eta]=5/2); 2D Einstein / 稀悬浮圆盘粘度 [eta]=2 (2D)",
+    "ref_correction": {
+      "original_value": 1.125,
+      "corrected_value": 1.10,
+      "reason": "设计值 1.125 = 1 + 2.5*0.05 是 3D 球 Einstein 值 ([eta]=5/2)。本案例为 2D D2Q9 圆盘悬浮，2D Einstein 固有粘度 [eta]=2（2D 圆盘稀悬浮粘度），故 mu_eff/mu0 = 1 + 2*0.05 = 1.10。两值均报告；verdict 以 2D 核对值 1.10 判分（rel_tol 0.1），3D 设计值 1.125 作诊断交叉核对（二者差 2.2%，在容差内）。"
+    }
+  },
+  "got": {
+    "mu_eff": 1.078616698918201,
+    "phi": 0.05,
+    "phi_lattice": 0.05010986328125,
+    "n_particles": 10,
+    "radius": 5.106461189138338,
+    "domain": [128, 128],
+    "lattice": "D2Q9",
+    "collision": "BGK",
+    "steps": 30000,
+    "n_warmup": 10000,
+    "n_samples": 200,
+    "nu": 0.16556156111857862,
+    "tau": 0.9966846833557359,
+    "gamma_dot": 0.00015873015873015873,
+    "pure_tau_err_pct": 1.3911982676972912e-09,
+    "susp_profile_r2": 0.9998367736762113
+  },
+  "rel_error": {
+    "mu_eff_rel_err_2d": 0.019439364619817434,
+    "mu_eff_rel_err_3d": 0.04122960096159922
+  },
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "mu_eff_rel_err",
+    "pass_criterion": "rel_error <= 0.1 for all reported quantities"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/run.py --phi 0.05 --Re_p 0.1 --N 10 --domain 128,128 --steps 30000 --seed 1 --out runs/LBM-SUSPENSION-VISCOSITY-EINSTEIN",
+  "artifacts": [
+    "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/case.json",
+    "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/run.py",
+    "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/verdict.json",
+    "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/make_figures.py",
+    "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/fig_eta_r.png",
+    "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/fig_setup.png",
+    "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/fig_stress.png",
+    "runs/LBM-SUSPENSION-VISCOSITY-EINSTEIN/results.json",
+    "runs/LBM-SUSPENSION-VISCOSITY-EINSTEIN/grid64/results.json",
+    "runs/LBM-SUSPENSION-VISCOSITY-EINSTEIN/seed2/results.json"
+  ],
+  "notes": "PASS：2D D2Q9 Couette 剪切元胞（10 个力自由圆盘，phi=0.05，Re_p=0.1，128x128，30000 步）测得 mu_eff/mu0 = 1.0786，对 2D Einstein 核对值 1.10 的 rel_error = 1.94%（<10%），对 3D 设计值 1.125 的 rel_error = 4.12%（<10%）。纯流体对照 tau 与解析值 nu*gamma_dot 偏差 1.4e-9%（应力测量自洽）；悬浮剖面 R2=0.99984（近线性）。BC 按 'periodic_xy, Lees-Edwards' 实现为移动壁 Couette 剪切元胞（x 周期、y 双壁 ±u_wall，标准等价于体相剪切粘度测量）；粒子为力自由刚体（平动+半涡量转动），满足 Einstein [eta] 成立条件。参考值修正（1.125→1.10）见 ref.ref_correction。",
+  "sensitivity": {
+    "grid64_seed1": {
+      "path": "runs/LBM-SUSPENSION-VISCOSITY-EINSTEIN/grid64/results.json",
+      "eta_r": 1.081529336314219,
+      "rel_error_2d": 0.016791512441619028,
+      "rel_error_3d": 0.038640589942916304,
+      "note": "64x64 / N=4 / 5000 步网格敏感性：eta_r 与官方 128x128 结果（1.0786）差 0.3%，均 PASS"
+    },
+    "grid64_seed2": {
+      "path": "runs/LBM-SUSPENSION-VISCOSITY-EINSTEIN/seed2/results.json",
+      "eta_r": 1.132515791968261,
+      "rel_error_2d": 0.02955981088023707,
+      "rel_error_3d": 0.006680703971787549,
+      "note": "64x64 / N=4 / 5000 步、不同粒子构型（seed=2）敏感性：eta_r 1.1325，rel_error 2.96%（vs 2D）<10%，仍 PASS；构型散布 ~5%（小尺度 N=4 阻塞较高，官方 128x128/N=10 更稳）"
+    }
+  }
+}
