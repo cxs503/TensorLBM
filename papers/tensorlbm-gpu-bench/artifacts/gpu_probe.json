@@ -1,0 +1,36 @@
+{
+  "probe_purpose": "Establish CUDA availability across the whole reachable compute fabric before any GPU performance claim (mission m32090).",
+  "probed_at_utc": "2026-12-14T00:08Z..00:20Z",
+  "hosts": [
+    {
+      "host": "local-agent-host",
+      "arch": "loongarch64",
+      "torch": "2.7.1",
+      "cuda_available": false,
+      "cuda_device_count": 0,
+      "nvidia_smi": "command not found",
+      "dev_nvidia": "absent",
+      "evidence": "measured in-mission: `nvidia-smi` (not found), `torch.cuda.is_available()` -> False, `torch.cuda.device_count()` -> 0"
+    },
+    {
+      "host": "n315 (10.71.14.59, cluster node, 128 cores loong64)",
+      "arch": "loongarch64",
+      "torch": "2.7.1",
+      "cuda_available": false,
+      "cuda_device_count": 0,
+      "nvidia_smi": "command not found",
+      "dev_nvidia": "absent",
+      "evidence": "cluster job cj11281 (succeeded, rc=0, node n315, 2026-12-14): output_tail = 'bash: line 1: nvidia-smi: command not found / cuda False 0 / ls: cannot access /dev/nvidia*'"
+    },
+    {
+      "host": "n330 (10.71.14.74, cluster node, 128 cores loong64)",
+      "arch": "loongarch64",
+      "cuda_available": false,
+      "cuda_device_count": 0,
+      "nvidia_smi": "not probed in-mission",
+      "dev_nvidia": "not probed in-mission",
+      "evidence": "not re-probed in this mission (queue congestion); cited from docs/audits/m18379_T2_CORE_PATH_VERIFICATION.md section 4 (2026-11-13): 'cluster nodes loong64 also have no GPU'. Same machine class as n315 (nodes.json: both 128-core loong64)."
+    }
+  ],
+  "conclusion": "No CUDA device exists on the local agent host or on either cluster node (n315 probed in-mission, n330 per m18379 audit). All GPU-only performance claims (Triton GLUPS, multi-GPU weak scaling, FP16 GPU bandwidth) are therefore WITHHELD, not measured. The T2 GPU core path module itself is backend-generic and was measured on the loong64 CPU fabric via the eager and torch.compile backends."
+}
