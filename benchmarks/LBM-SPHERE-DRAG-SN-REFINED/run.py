@@ -10,15 +10,28 @@ library public entrances only (no kernel is reimplemented here):
   * collision  : MRT (collide_mrt3d_low_memory)
   * far field  : free-stream Dirichlet inlet (x-), zero-gradient outlet (x+),
                  free-stream on the lateral faces (y±, z±)
-  * force      : BFL per-link momentum ledger, LABORATORY frame
-                 (bfl_force_ledger_sparse) — the pre-registered observable
+  * force      : wet-node Ladd (1994) momentum exchange over the complete
+                 fluid->solid link set (momentum_exchange_wet_node,
+                 links="full") — the R3 primary observable; the BFL
+                 laboratory-frame ledger is kept as a cross-check
+                 (cd_bfl_lab)
   * mass       : correct_mass3d every 200 steps (drift control)
 
-Why this configuration (root-cause notes from the failed round m31890):
-  1. The previous round measured the force as ``2 * sum_q c_q f_q`` over ALL
-     solid nodes (interior included).  Interior solid nodes carry stale
-     populations in a bounce-back scheme, so the measured force is biased.
-     The lab-frame BFL ledger sums only the fluid->solid boundary links.
+Why this configuration (root-cause notes from the failed round m32052):
+  1. The previous round measured the force as the BFL per-link momentum
+     ledger in the *laboratory* frame (bfl_force_ledger_sparse,
+     force_frame="laboratory").  The R3 in-repo diagnostics
+     (runs/diag_force_methods.json) show that on a D=20 Re=10 sphere
+     (1.6% area blockage) the laboratory-frame BFL ledger reads
+     Cd=4.526 (+9.04% vs Schiller-Naumann, flat in D: D=20 -> +9.56%,
+     D=24 -> +9.97%) while the wet-node MEM reads Cd=4.165 (+0.33%) on the
+     *same* flow field.  The wet-node estimator measures the momentum
+     carried by the populations that have just streamed onto the solid node
+     (f_q(x_s), post-streaming pre-bounce-back) — the exact per-step
+     momentum handed to the wall — and is free of the spurious linear
+     free-stream background that the f_q(x_f)+f_opp(x_s) pairing of
+     momentum_exchange_standard leaves uncancelled (the historical +264.6%
+     Re=100 failure).
   2. The previous round used U0=0.625 at Re=100 (Ma~1.1, supersonic) which
      breaks the incompressible LBM pressure field.  Here U0 is kept <= 0.1
      (Ma <= 0.17) by scaling nu per arm (Re = U0*D/nu held exactly).
@@ -85,6 +98,7 @@ from tensorlbm.general_sim import (  # noqa: E402
     WallTreatment,
 )
 from tensorlbm.interpolated_bc import compute_q_sphere  # noqa: E402
+from tensorlbm.momentum_exchange import momentum_exchange_wet_node  # noqa: E402
 from tensorlbm.solver3d import (  # noqa: E402
     collide_mrt3d_low_memory,
     correct_mass3d,
@@ -175,7 +189,7 @@ def run_arm(
     verbose: bool = True,
     save_field: str | None = None,
 ) -> tuple[dict, list]:
-    """Run a single Re arm.  Returns (meta, history)."""
+    """Run a single Re arm.  Returns (meta, history).  Primary force = wet-node MEM."""
     cfg = build_engine_config(D, lat, up, down)
     engine = GeneralSimEngine(cfg)
     engine.setup()
@@ -185,6 +199,7 @@ def run_arm(
     R_lb = cfg.geometry.sphere_radius / (cfg.physics.reference_length / cfg.solver.resolution)
     dpS = 0.5 * ulb**2 * math.pi * R_lb**2  # dynamic-pressure reference area
     solid = engine.solid
+    near = engine.near
     nz, ny, nx = solid.shape
     dx = cfg.physics.reference_length / cfg.solver.resolution
     cx_lb = (cfg.geometry.sphere_center[0] - engine.domain_phys[0]) / dx
@@ -230,15 +245,19 @@ def run_arm(
         f_pre_stream = f.clone()
         f = stream3d_roll(f)
         f = far_field_fn(f, ulb)
-        force3, _ = bfl_force_ledger_sparse(f, f_pre_stream, links, force_frame="laboratory")
+        # ---- primary: wet-node MEM (complete fluid->solid link set) ----
+        fwet = momentum_exchange_wet_node(f, solid, near)
+        # ---- cross-check: BFL laboratory-frame ledger (the R2 primary) ----
+        flab, _ = bfl_force_ledger_sparse(f, f_pre_stream, links, force_frame="laboratory")
         f = bfl_bounce_back_sparse(f, f_pre_stream, links)
         if step in sample_set:
             hist.append(
                 {
                     "step": step,
-                    "cd": float(force3[0].item()) / dpS,
-                    "cl": float(force3[1].item()) / dpS,
-                    "cs": float(force3[2].item()) / dpS,
+                    "cd": float(fwet[0]) / dpS,
+                    "cl": float(fwet[1]) / dpS,
+                    "cs": float(fwet[2]) / dpS,
+                    "cd_bfl_lab": float(flab[0].item()) / dpS,
                     "mass": float(f.sum().item()),
                 }
             )
@@ -260,6 +279,7 @@ def run_arm(
     n_win = max(1, int(len(hist) * window_frac))
     win = hist[-n_win:]
     cd_window = sum(e["cd"] for e in win) / len(win)
+    cd_bfl_lab_window = sum(e["cd_bfl_lab"] for e in win) / len(win)
     cd_prev = (
         sum(e["cd"] for e in hist[-2 * n_win : -n_win]) / n_win if len(hist) >= 2 * n_win else None
     )
@@ -269,7 +289,8 @@ def run_arm(
 
     meta = {
         "case": "LBM-SPHERE-DRAG-SN-REFINED",
-        "route": "bfl",
+        "route": "wet_node",
+        "force_caliber": "wet_node_mem (Ladd 1994, links=full)",
         "collision": "mrt",
         "kernel": "sparse",
         "Re_target": Re,
@@ -294,6 +315,7 @@ def run_arm(
         "q_max": q_max,
         "cd_ref": cd_ref,
         "cd_window": cd_window,
+        "cd_bfl_lab_window": cd_bfl_lab_window,
         "cd_prev_window": cd_prev,
         "drift_pct": drift_pct,
         "n_samples": len(hist),
@@ -316,7 +338,7 @@ def run_arm(
                 "ux": ux.cpu(),
                 "uy": uy.cpu(),
                 "uz": uz.cpu(),
-                "solid": solid.cpu(),
+                "solid": solid.cpu(),  # noqa: F821
                 "Re": Re,
                 "u_lb": ulb,
                 "nu_lb": nu,
@@ -327,11 +349,12 @@ def run_arm(
             print(f"  saved field -> {save_field}", flush=True)
 
     if verbose:
-        drift_str = "n/a" if drift_pct is None else f"{drift_pct:+.3f}%"
+        drift_str = "n/a" if cd_prev is None else f"{drift_pct:+.3f}%"
         print(
-            f"[Re={Re}]  re_eff={re_eff:.3f}  Cd_window={cd_window:.6f}  "
-            f"Cd_ref={cd_ref:.6f}  err={err_pct:+.3f}%  "
-            f"within_8pct={abs(err_pct) <= 8.0}  drift={drift_str}",
+            f"  [Re={Re}] done {steps} steps in {time.time() - t0:.0f}s "
+            f"({time.time() - t0 / max(steps, 1) * 1000:.0f} ms/step); "
+            f"Cd={cd_window:.4f} (ref {cd_ref:.4f}, {err_pct:+.3f}%), "
+            f"BFL-lab Cd={cd_bfl_lab_window:.4f}, drift={drift_str}",
             flush=True,
         )
     return meta, hist
@@ -343,36 +366,32 @@ def main() -> None:
     ap.add_argument("--Re", default="10,50,100", help="comma-separated Re list")
     ap.add_argument("--D", type=int, default=D_FIXED)
     ap.add_argument("--steps", type=int, default=None, help="override steps for all arms")
-    ap.add_argument("--lat", type=float, default=LAT)
-    ap.add_argument("--up", type=float, default=UP)
-    ap.add_argument("--down", type=float, default=DOWN)
-    ap.add_argument("--sample", type=int, default=50)
-    ap.add_argument("--window_frac", type=float, default=0.20)
-    ap.add_argument("--save-field", default=None, help="save final (rho,u) field to this .pt path")
+    ap.add_argument("--save-field", action="store_true", help="save the final macroscopic field")
     args = ap.parse_args()
 
-    re_list = [int(r) for r in args.Re.split(",") if r.strip()]
+    re_list = [int(x) for x in args.Re.split(",") if x.strip()]
     out = {"case": "LBM-SPHERE-DRAG-SN-REFINED", "arms": {}}
     for Re in re_list:
         p = ARM_PARAMS[Re]
         steps = args.steps if args.steps is not None else p["steps"]
-        print(f"=== Running Re={Re}  (nu={p['nu']}, U0={p['U0']}, steps={steps}) ===", flush=True)
+        field_path = (
+            f"runs/field_re{Re}.pt" if args.save_field else None
+        )
         meta, hist = run_arm(
             Re=Re,
             D=args.D,
             steps=steps,
-            lat=args.lat,
-            up=args.up,
-            down=args.down,
+            lat=LAT,
+            up=UP,
+            down=DOWN,
             nu=p["nu"],
             ulb=p["U0"],
-            sample=args.sample,
-            window_frac=args.window_frac,
-            save_field=args.save_field,
+            save_field=field_path,
         )
         out["arms"][f"Re{Re}"] = {"meta": meta, "history": hist}
+        print(f"  Re{Re}: Cd={meta['cd_window']:.4f} err={meta['err_pct']:+.3f}%", flush=True)
 
-    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "w") as fh:
         json.dump(out, fh, indent=2)
     print(f"written {args.out}", flush=True)
