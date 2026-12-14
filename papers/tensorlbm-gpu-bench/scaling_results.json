@@ -1,0 +1,78 @@
+{
+  "generated": "2026-12-14T00:11:32Z",
+  "environment": {
+    "torch": "2.7.1",
+    "cuda_available": false,
+    "cuda_device_count": 0,
+    "platform": "linux",
+    "wall_clock_s": 18.29819307848811
+  },
+  "strong_scaling": [
+    {
+      "cells": 9216,
+      "steps": 200,
+      "elapsed_s": 9.80612301081419,
+      "mlups": 0.1879641931849437,
+      "device": "cpu",
+      "backend": "eager",
+      "scaling_type": "strong",
+      "nx": 64,
+      "ny": 18,
+      "nz": 8,
+      "world_size": 1,
+      "efficiency": 1.0
+    },
+    {
+      "scaling_type": "strong",
+      "nx": 64,
+      "ny": 18,
+      "nz": 8,
+      "world_size": 2,
+      "status": "SKIPPED",
+      "reason": "CUDA not available"
+    },
+    {
+      "scaling_type": "strong",
+      "nx": 64,
+      "ny": 18,
+      "nz": 8,
+      "world_size": 4,
+      "status": "SKIPPED",
+      "reason": "CUDA not available"
+    }
+  ],
+  "weak_scaling": [
+    {
+      "cells": 2304,
+      "steps": 200,
+      "elapsed_s": 8.423649000003934,
+      "mlups": 0.05470313399807907,
+      "device": "cpu",
+      "backend": "eager",
+      "scaling_type": "weak",
+      "nx": 16,
+      "ny": 18,
+      "nz": 8,
+      "world_size": 1,
+      "efficiency": 1.0
+    },
+    {
+      "scaling_type": "weak",
+      "nx": 32,
+      "ny": 18,
+      "nz": 8,
+      "world_size": 2,
+      "status": "SKIPPED",
+      "reason": "CUDA not available"
+    },
+    {
+      "scaling_type": "weak",
+      "nx": 64,
+      "ny": 18,
+      "nz": 8,
+      "world_size": 4,
+      "status": "SKIPPED",
+      "reason": "CUDA not available"
+    }
+  ]
+}
