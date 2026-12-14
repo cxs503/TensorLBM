@@ -144,6 +144,15 @@ class RepositoryLayoutTests(unittest.TestCase):
         self.assertEqual(self.check([f"{archive}/old.log"]), [])
         self.assertIn("generated-file:", self.check([f"{archive}/new.log"])[0])
 
+    def test_credential_cache_is_rejected_at_any_depth(self):
+        for name in ("scripts/.tok", "development/audit/old_probe/.tok"):
+            with self.subTest(name=name):
+                self.write(name, "")
+                self.assertEqual(
+                    self.check([name]),
+                    [f"credential-cache: {name} — keep authentication material outside Git"],
+                )
+
     def test_generated_directory_boundaries(self):
         for name in [
             "outputs/a.json",

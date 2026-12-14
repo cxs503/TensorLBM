@@ -38,6 +38,9 @@ outputs/
 /*.npy
 /log_*.txt
 
+# Local credential cache from the retired knowledge-base probe.
+.tok
+
 # Archived experiment scripts (ad-hoc debug / benchmark workers)
 /_*.py
 /test_*.py
