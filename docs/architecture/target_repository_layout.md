@@ -841,6 +841,8 @@ published command forwards to development and its report keeps its stable URL.
 The ledger records the two unavailable original inputs and the retained
 `scripts/` root.
 
+The [historical CHT figure and compressible timing ledger](migrations/historical-cht-and-compressible-timing-tools-2026-12-14.json) archives two verification helpers and records CLI compatibility and three byte-identical analytic figures.
+
 The [m17855 board-audit helper ledger](migrations/m17855-private-audit-helpers-2026-12-10.json)
 archives the private database and publication helpers alongside their verdicts.
 The published report and probe keep their existing paths.

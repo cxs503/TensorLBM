@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "source_commit": "8c3e1418c689956f61b3949000b6b1515043baaf",
+  "source_tree": "7d2ca4d833e6d65abb04b974bc321d1bb20fcc23",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 256,
+  "scripts_tracked_files_after": 254,
+  "entries": [
+    {
+      "old_path": "scripts/generate_cht_figures.py",
+      "new_path": "development/audit/m5759/generate_cht_figures.py",
+      "original_git_blob": "154bbec102d3a4fe45fe9436785c022391e22cf1",
+      "original_sha256": "2d03b1ad775716a46a525539ba656f5ad077d4345a99793007abe951c5d87361",
+      "current_sha256": "c8570b7c0ddfb617d0260a14db965f2eda8d5dd4534f715e61d335cc13fbbbad",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8c3e1418c689956f61b3949000b6b1515043baaf/scripts/generate_cht_figures.py",
+      "compatibility_command": "PYTHONPATH=src python development/audit/m5759/generate_cht_figures.py --help",
+      "runtime_dependencies": [
+        "Python",
+        "NumPy",
+        "PyTorch",
+        "Matplotlib",
+        "tensorlbm.cht_validation"
+      ],
+      "output": "outputs/cht-verification/figures"
+    },
+    {
+      "old_path": "scripts/bench_torch_backend.py",
+      "new_path": "development/verification/compressible-shock-timing/bench_torch_backend.py",
+      "original_git_blob": "3385a13c1cf71fb6dd3535dc19993898cf694c54",
+      "original_sha256": "da290c5a6ee076729170e474ac695149f6bbfba1ed07695ce9c0272488a4494b",
+      "current_sha256": "d230b19a8a5730110b99fcb6c0f5b8a862250513ff0dc1f337fff16f191f4b65",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8c3e1418c689956f61b3949000b6b1515043baaf/scripts/bench_torch_backend.py",
+      "compatibility_command": "python development/verification/compressible-shock-timing/bench_torch_backend.py --help",
+      "runtime_dependencies": [
+        "Python",
+        "NumPy",
+        "PyTorch",
+        "tensorlbm.compressible_shock"
+      ],
+      "output": "stdout or explicit --out"
+    }
+  ],
+  "compatibility": {
+    "published_cht_report": "docs/CHT_VERIFICATION_LADDER.md",
+    "retained_entry": "scripts/cht_report_md.py",
+    "reason": "Published Markdown renderer command and report URL remain stable. The archive contains the figure generator and the historical timing probe."
+  },
+  "validation": {
+    "static": "Existing numerical and figure function ASTs are identical. Both relocated CLI help calls pass.",
+    "analytic_png_parity": "Original and relocated generators produced byte-identical composite-wall, Graetz and Churchill-Chu figures.",
+    "scientific_replay": "The solver-powered erf figure and the timing benchmark were not run."
+  }
+}
