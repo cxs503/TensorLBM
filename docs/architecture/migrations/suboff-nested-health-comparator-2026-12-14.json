@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "source_commit": "1f401fff6e76c96010c829450045145277332f32",
+  "source_tree": "075353f19d2ebe21f1f3b186bb4cdf9306ab6d20",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 248,
+  "scripts_tracked_files_after": 247,
+  "entries": [
+    {
+      "old_path": "scripts/compare_nested_health_logs.py",
+      "new_path": "benchmarks/suboff_nested_amr_history/compare_nested_health_logs.py",
+      "original_git_blob": "c2333922d32ae3835d80ea6119df0e9846f27516",
+      "original_git_mode": "100755",
+      "original_sha256": "7a91628bf701e4c38f4e1a1de69946e085efcd6d3e0239d4825398c103e241cb",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/1f401fff6e76c96010c829450045145277332f32/scripts/compare_nested_health_logs.py"
+    }
+  ],
+  "compatibility": {
+    "new_command": "PYTHONPATH=src python benchmarks/suboff_nested_amr_history/compare_nested_health_logs.py baseline.log candidate.log --output outputs/nested-health.json",
+    "dependencies": [
+      "Python",
+      "canonical tensorlbm package",
+      "two nested health logs with overlapping root steps"
+    ],
+    "reference_scan": "The source commit contains no tracked call or document reference to the old path or basename.",
+    "retained_roots": {
+      "scripts": "Active and published commands remain.",
+      "xval": "Active case launchers and historical reports remain.",
+      "models": "The published checkpoint and example require original-data end-to-end verification."
+    }
+  },
+  "validation": {
+    "python_compilation": "pass",
+    "cli_help_and_stdout_and_output_match": true,
+    "help_sha256": "a997612fa3554cf8f0aee4df09130baef7a786cddec06148d41871a4a63602ac",
+    "comparison_json_sha256": "cf6557e2f1835826cdce5d161fef33d4c5bb2a57cb6b726211177f385c4b7a39",
+    "python": "3.12.16",
+    "torch": "2.15.0+cpu",
+    "producer_baseline_command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -u examples/suboff_nested_static_amr_smoke.py --device cpu --hull-type bare_hull --nx 80 --ny 40 --nz 40 --hull-length 24 --center-x-fraction 0.35 --outer-wall-margin 4 --outer-wake-cells 8 --inner-wall-margin 3 --inner-wake-cells 0 --cv-margin 2 --steps 2 --report-interval 1 --surface-force-interval 1 --health-interval 1 --resolved-reynolds 2000 --sponge-width 3 --aux-cv-margins 1,3",
+    "producer_candidate_additional_flag": "--disable-wall-stress",
+    "producer_outcome": "Both CPU runs emitted a real step-1 health record and then exited 1 with KeyError: 'force_frame' in force reporting. The comparison CLI processed the existing records and exited 0 from both locations. Subsequent producer steps remain unverified.",
+    "raw_health_line_sha256": {
+      "baseline": "5455fb3db054aa852c0e6ad3c91b7a4a388b96117ef5087b6ed35259a6c86aa1",
+      "candidate": "2854952625196eae08d42fc599dd8d2bac33833c45d246599a9b04bcf1a7c07c"
+    },
+    "aligned_root_steps": [
+      1
+    ],
+    "baseline_maximum_lattice_speed": 0.11171187460422516,
+    "candidate_maximum_lattice_speed": 0.1117609441280365,
+    "current_scientific_acceptance": "not_evaluated"
+  }
+}

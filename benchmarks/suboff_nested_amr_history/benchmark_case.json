@@ -61,6 +61,7 @@
     "current_acceptance": "not_evaluated"
   },
   "source": [
+    "benchmarks/suboff_nested_amr_history/compare_nested_health_logs.py",
     "examples/suboff_nested_static_amr_smoke.py",
     "examples/suboff_nested_convergence_assess.py",
     "examples/suboff_static_amr_resistance.py",
@@ -353,6 +354,7 @@
     "docs/evidence/suboff-v9-l120-single-grid-rejected-r1.json"
   ],
   "evidence": [
+    "docs/architecture/migrations/suboff-nested-health-comparator-2026-12-14.json",
     "docs/evidence/grid-quality-lattice-unit-correction-r1.json",
     "docs/evidence/suboff-nested-v19-sgs-audit-step900-r1.json",
     "docs/evidence/suboff-nested-v20-equivalent-l90-12k-wall-audit-r1.json",

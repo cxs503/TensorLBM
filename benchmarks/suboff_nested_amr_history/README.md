@@ -6,6 +6,15 @@ Nested/SUBOFF four-level geometry, allocation, SGS, wall exchange, startup, popu
 
 Current related source paths are present in this checkout; they are **not** asserted to be the exact source of every historical run. External/raw run or checkpoint retrieval is not verified. The original record is the authority for its own conditions, thresholds, units, observations and status. Missing status fields are left undeclared.
 
+The [health log comparator](compare_nested_health_logs.py) aligns real records at
+common root steps. Run from the checkout root:
+
+```bash
+PYTHONPATH=src python benchmarks/suboff_nested_amr_history/compare_nested_health_logs.py baseline.log candidate.log --output outputs/nested-health.json
+```
+
+The [placement ledger](../../docs/architecture/migrations/suboff-nested-health-comparator-2026-12-14.json) records the original CLI and the CPU log comparison.
+
 Related registry IDs (not aliases): `benchmarks/pending/suboff_hybrid`, `benchmarks/pending/suboff_highre_resistance`.
 
 | Original record | Registry role | Recorded status | Recorded physical validation |
