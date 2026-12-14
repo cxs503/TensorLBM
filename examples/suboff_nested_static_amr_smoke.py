@@ -1999,9 +1999,19 @@ def run(args: argparse.Namespace) -> dict:
         ]
         link_force_aggregate = None
         if link_force_samples:
+            relative_component_errors = []
+            for sample in link_force_samples:
+                total_force_norm = math.hypot(*sample["total_force"])
+                relative_component_errors.append(
+                    sample["maximum_component_closure_error"] / total_force_norm
+                    if total_force_norm > 0.0
+                    else 0.0
+                )
             link_force_aggregate = {
                 "scope": "diagnostic_population_impulse_not_pressure_shear",
-                "force_frame": link_force_samples[0]["force_frame"],
+                # The decomposition describes the laboratory-frame impulse.
+                # The separate force returned during wall activation may use the wall frame.
+                "force_frame": "laboratory",
                 "samples": len(link_force_samples),
                 "minimum_active_links": min(item["active_links"] for item in link_force_samples),
                 "maximum_active_links": max(item["active_links"] for item in link_force_samples),
@@ -2078,9 +2088,7 @@ def run(args: argparse.Namespace) -> dict:
                 "maximum_relative_closure_error": max(
                     item["maximum_relative_closure_error"] for item in link_force_samples
                 ),
-                "maximum_relative_component_closure_error": max(
-                    item["maximum_relative_component_closure_error"] for item in link_force_samples
-                ),
+                "maximum_relative_component_closure_error": max(relative_component_errors),
             }
         record = {
             "step": current_step,
