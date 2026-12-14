@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "source_pr": 3492,
+  "base_main": "53cf0773ace4100f26807253c8d405759dc5a636",
+  "base_main_tree": "40c5d0265a589046f30a286ea6a55752774a7b9f",
+  "prior_governance_head": "c03d9b878fc5a207de3bbdda94840a9e5ee63e59",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_on_main": 243,
+  "scripts_tracked_files_on_candidate": 241,
+  "entries": [
+    {
+      "old_path": "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/audit.json",
+      "new_path": "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/audit.json",
+      "original_mode": "100644",
+      "original_git_blob": "db8921b9dbb24925847e636c1daf6d4c8d6cce99",
+      "original_sha256": "46a7828d0f5983c3102c61b4d64ed3d6c5966862b3d91591bd47b495c1cf5e02",
+      "current_sha256": "46a7828d0f5983c3102c61b4d64ed3d6c5966862b3d91591bd47b495c1cf5e02",
+      "bytes_preserved": true
+    },
+    {
+      "old_path": "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/case.json",
+      "new_path": "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/case.json",
+      "original_mode": "100644",
+      "original_git_blob": "05d447df9d61e7af3e32123c3436e4ff39b148ca",
+      "original_sha256": "f65ec7e63ae05008028d480048eb7179b5b95dc79e2b16e7ed961448cad17804",
+      "current_sha256": "f65ec7e63ae05008028d480048eb7179b5b95dc79e2b16e7ed961448cad17804",
+      "bytes_preserved": true
+    },
+    {
+      "old_path": "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/make_figures.py",
+      "new_path": "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/make_figures.py",
+      "original_mode": "100644",
+      "original_git_blob": "6f40c237f35d647d9d4cd3823200494cf44fbc51",
+      "original_sha256": "65575a633fbbd2a4883167ea2f29f2ae50fbcbcf1711726b93cce791f27c5e0f",
+      "current_sha256": "3c18908250657cc42b3255a0ebf9224282b34ed567a25404bdf60f7856520cff",
+      "bytes_preserved": false
+    },
+    {
+      "old_path": "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/run.py",
+      "new_path": "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/run.py",
+      "original_mode": "100644",
+      "original_git_blob": "c2cf4544c9ddc07ef92c7e217fcf686c9c2d95b4",
+      "original_sha256": "21402ae79514672daab4df5adbd94570ac5ce5668955d548949ebfbb0eaa8572",
+      "current_sha256": "fa8d0471cf43dd6a81d13c5329081b9ea62ada63b16b441ced21b37353567be6",
+      "bytes_preserved": false
+    },
+    {
+      "old_path": "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/verdict.json",
+      "new_path": "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/verdict.json",
+      "original_mode": "100644",
+      "original_git_blob": "72f4cd955d0fb58bd5a7c63dcae46747d9acfa07",
+      "original_sha256": "e5152605e8c0344b96eaf947cacc855718877ea646124f5daf27173120d25b83",
+      "current_sha256": "e5152605e8c0344b96eaf947cacc855718877ea646124f5daf27173120d25b83",
+      "bytes_preserved": true
+    },
+    {
+      "old_path": "docs/m32261/LBM-SUSPENSION-VISCOSITY-EINSTEIN-audit.md",
+      "new_path": "docs/m32261/LBM-SUSPENSION-VISCOSITY-EINSTEIN-audit.md",
+      "original_mode": "100644",
+      "original_git_blob": "655570f469aa8e44419b7658685ff6bd5baa8b11",
+      "original_sha256": "ec8c267ae47b4a72db762019ccf27871fb2bbeda979c2aac78183ff3bac57563",
+      "current_sha256": "ec8c267ae47b4a72db762019ccf27871fb2bbeda979c2aac78183ff3bac57563",
+      "bytes_preserved": true
+    }
+  ],
+  "compatibility": {
+    "retained_entry_points": [
+      "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/run.py",
+      "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/make_figures.py",
+      "docs/m32261/LBM-SUSPENSION-VISCOSITY-EINSTEIN-audit.md"
+    ],
+    "tracked_dependencies": [
+      "src/tensorlbm/d2q9.py",
+      "src/tensorlbm/solver.py"
+    ],
+    "runtime_dependencies": [
+      "PyTorch",
+      "NumPy",
+      "Matplotlib for the renderer"
+    ],
+    "format_repair": "ASTs match after normalizing import order and two removed unused imports.",
+    "renderer": "Original input is missing. Syntax checked only. No replacement figures were created."
+  },
+  "historical_evidence": {
+    "case_id": "campaign:LBM-SUSPENSION-VISCOSITY-EINSTEIN",
+    "recorded_original_verdict": "PASS",
+    "recorded_review_verdict": "PASS",
+    "reported_eta_r": 1.078616698918201,
+    "reported_relative_errors": {
+      "mu_eff_rel_err_2d": 0.019439364619817434,
+      "mu_eff_rel_err_3d": 0.04122960096159922
+    },
+    "original_payloads_unavailable": [
+      "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/fig_eta_r.png",
+      "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/fig_setup.png",
+      "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/fig_stress.png",
+      "runs/LBM-SUSPENSION-VISCOSITY-EINSTEIN/results.json",
+      "runs/LBM-SUSPENSION-VISCOSITY-EINSTEIN/grid64/results.json",
+      "runs/LBM-SUSPENSION-VISCOSITY-EINSTEIN/seed2/results.json",
+      "runs/LBM-SUSPENSION-VISCOSITY-EINSTEIN-rerun/results.json",
+      "runs/LBM-SUSPENSION-VISCOSITY-EINSTEIN-rerun/stdout.txt",
+      "original m32212 report"
+    ],
+    "search_scope": "Actual main and #3492 Git trees and visible #3492 Actions artifact inventories. Original ref agent/m32212 and short object 1b787d759 did not resolve.",
+    "claim_scope": "The two summary JSONs agree. The underlying historical replay cannot be independently verified from these files. Literature attribution is retained as originally reported."
+  },
+  "placement_probe": {
+    "command": "PYTHONPATH=src:. OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TORCH_DEVICE_BACKEND_AUTOLOAD=0 python benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/run.py --smoke --out <scratch>",
+    "device": "CPU",
+    "grid": [
+      32,
+      32
+    ],
+    "particles": 1,
+    "steps": 300,
+    "original_result_sha256": {
+      "before": "071629058d6cafc0111efdca0b42c5ca4dc70461d9bbcb16388bc0f7b4d81b6a",
+      "after": "2f8b5c1e56f4ea67e88c86012831db866a58166976cda6cf787bd8d2d31018b6"
+    },
+    "timing_observations_seconds": {
+      "before": {
+        "pure": 0.1,
+        "susp": 0.2
+      },
+      "after": {
+        "pure": 0.1,
+        "susp": 0.1
+      }
+    },
+    "matching_result_except_elapsed_s": true,
+    "matching_result_stdout": true,
+    "viscosity_ratio": 1.14660904093004,
+    "scope": "Short runner compatibility probe. The 30,000-step historical campaign was not rerun."
+  },
+  "scientific_acceptance": "not_evaluated"
+}
