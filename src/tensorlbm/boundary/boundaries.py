@@ -3,6 +3,7 @@ from __future__ import annotations
 import torch
 
 from tensorlbm.d2q9 import OPPOSITE, C, W, equilibrium, macroscopic
+
 from ..input_contract import check_positive_scalar
 
 
@@ -637,7 +638,6 @@ def nscbc_outlet_2d(
     return f_new
 
 
-
 def nonequilibrium_extrapolation_outlet_2d(f: torch.Tensor) -> torch.Tensor:
     """Non-equilibrium extrapolation (NEE) outflow boundary, D2Q9.
 
@@ -890,6 +890,4 @@ def apply_antibb_channel_boundaries(
     u_wall = torch.zeros((ny, nx, 2), dtype=f_streamed.dtype, device=f_streamed.device)
     u_wall[0, :, 0] = u_wall_bottom
     u_wall[-1, :, 0] = u_wall_top
-    return apply_antibb_wetnode(
-        f_post, f_streamed, wet, normals, u_wall, rho_w, closure=closure
-    )
+    return apply_antibb_wetnode(f_post, f_streamed, wet, normals, u_wall, rho_w, closure=closure)

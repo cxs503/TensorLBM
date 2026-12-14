@@ -5,6 +5,7 @@ Reads the per-arm result JSONs + the verdict JSON, embeds the PNG figures as
 base64, and writes /tmp/report_32119.json for submission.  Zero hand-copy:
 every number in the markdown is injected from the JSONs.
 """
+
 from __future__ import annotations
 
 import base64
@@ -56,7 +57,9 @@ def main() -> None:
         re = meta["re_eff"]
         ax.plot(step_ := steps, cd, label=f"{name} (Re={re:.0f})", lw=1.5)
         ax.axhline(cd_ref(re), color="k", ls="--", lw=1, alpha=0.6)
-        ax.text(steps[-1], cd_ref(re), f"  S-N {cd_ref(re):.3f}", va="bottom", ha="left", fontsize=8)
+        ax.text(
+            steps[-1], cd_ref(re), f"  S-N {cd_ref(re):.3f}", va="bottom", ha="left", fontsize=8
+        )
     ax.set_xlabel("lattice step")
     ax.set_ylabel("$C_D$ (wet-node MEM)")
     ax.set_title("LBM-SPHERE-DRAG-SN-REFINED — $C_D$ convergence vs Schiller-Naumann")
@@ -77,8 +80,13 @@ def main() -> None:
         re = meta["re_eff"]
         cd = meta["cd_window"]
         ax.plot(re, cd, "o", ms=8, label=f"{name}: $C_D$={cd:.3f}")
-        ax.annotate(f"{meta['err_pct']:+.1f}%", (re, cd), textcoords="offset points",
-                    xytext=(8, -10), fontsize=8)
+        ax.annotate(
+            f"{meta['err_pct']:+.1f}%",
+            (re, cd),
+            textcoords="offset points",
+            xytext=(8, -10),
+            fontsize=8,
+        )
     ax.set_xscale("log")
     ax.set_xlabel("Re")
     ax.set_ylabel("$C_D$")
@@ -180,15 +188,23 @@ Re100 否（+3.82%，在 8% 容差内）。三臂均 ≤ 8% 容差（PASS）。
         "tags": ["TensorLBM", "benchmark", "sphere-drag", "schiller-naumann", "R3"],
         "markdown": md,
         "figures": [
-            {"name": "fig_cd_history.png", "caption": "C_D 随步收敛 vs Schiller-Naumann 参考线",
-             "png_base64": b64(figdir / "fig_cd_history.png")},
-            {"name": "fig_cd_ladder.png", "caption": "C_D vs Re 阶梯 vs Schiller-Naumann 关联",
-             "png_base64": b64(figdir / "fig_cd_ladder.png")},
+            {
+                "name": "fig_cd_history.png",
+                "caption": "C_D 随步收敛 vs Schiller-Naumann 参考线",
+                "png_base64": b64(figdir / "fig_cd_history.png"),
+            },
+            {
+                "name": "fig_cd_ladder.png",
+                "caption": "C_D vs Re 阶梯 vs Schiller-Naumann 关联",
+                "png_base64": b64(figdir / "fig_cd_ladder.png"),
+            },
         ],
     }
     with open("/tmp/report_32119.json", "w") as fh:
         json.dump(report, fh)
-    print(f"report written /tmp/report_32119.json ({len(md)} chars md, {len(report['figures'])} figs)")
+    print(
+        f"report written /tmp/report_32119.json ({len(md)} chars md, {len(report['figures'])} figs)"
+    )
 
 
 if __name__ == "__main__":

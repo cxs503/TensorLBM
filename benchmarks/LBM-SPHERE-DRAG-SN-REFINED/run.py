@@ -374,9 +374,7 @@ def main() -> None:
     for Re in re_list:
         p = ARM_PARAMS[Re]
         steps = args.steps if args.steps is not None else p["steps"]
-        field_path = (
-            f"runs/field_re{Re}.pt" if args.save_field else None
-        )
+        field_path = f"runs/field_re{Re}.pt" if args.save_field else None
         meta, hist = run_arm(
             Re=Re,
             D=args.D,

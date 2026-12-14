@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "source_commit": "eb5fba7776fb41c8051f170a754cb61941db6c28",
+  "source_tree": "99707dafb6e81a0c22e35db711daf6a58951b996",
+  "candidate_parent": "0eeb0bb4ef5aa363cc0e794731251737beb0f6bc",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 247,
+  "scripts_tracked_files_on_candidate_parent": 246,
+  "scripts_tracked_files_after": 243,
+  "entries": [
+    {
+      "old_path": "scripts/inspect_nested_suboff_checkpoint.py",
+      "new_path": "benchmarks/suboff_nested_amr_history/inspect_nested_suboff_checkpoint.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "42d4a3733ed9e2f9709a6cc6528628aac33b553d",
+      "original_sha256": "59abd4579f3c48f0786c7a20b65d2412347e110a2c272bc171af4a7838ba1af2",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/eb5fba7776fb41c8051f170a754cb61941db6c28/scripts/inspect_nested_suboff_checkpoint.py",
+      "candidate_git_blob": "480c6ae6dc999bcdd07ba9301bedc0d4c59e1db8",
+      "candidate_sha256": "a5f2c41d1096f106d4b5270f4948516d1bc23f698d7719e515867e00ac7384fa",
+      "ast_equal_after_normalizing_checkout_root_lookup_and_top_level_import_order": true,
+      "commands": {
+        "active": "python benchmarks/suboff_nested_amr_history/inspect_nested_suboff_checkpoint.py nested.pt --output outputs/inspect_nested_suboff_checkpoint.json"
+      },
+      "dependencies": [
+        "Python",
+        "PyTorch",
+        "tensorlbm.population_health",
+        "A matching nested.pt checkpoint"
+      ],
+      "help_sha256": "52dd02b3150bf9b9ff9ed2f7c34106bf4b53ff28f28174c07ff2df0f5700192c",
+      "report_sha256": "68bb09b5ffb67b33584a18214dd6fce3022f30af85328a6edf909dfb93c6369e",
+      "report_schema": "tensorlbm-nested-suboff-checkpoint-health-v1"
+    },
+    {
+      "old_path": "scripts/inspect_nested_suboff_wall_checkpoint.py",
+      "new_path": "benchmarks/suboff_nested_amr_history/inspect_nested_suboff_wall_checkpoint.py",
+      "original_git_mode": "100755",
+      "original_git_blob": "443bf9e33b46de1f9239c45828cc9a92c69ee878",
+      "original_sha256": "f5fe5c7084e897674bddd365d566d22a6744d9c0418fb522dfb5d234ee2803ab",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/eb5fba7776fb41c8051f170a754cb61941db6c28/scripts/inspect_nested_suboff_wall_checkpoint.py",
+      "candidate_git_blob": "3ba0ce083643d5fb917d8fb4446d7368ba217496",
+      "candidate_sha256": "2937419770e93529cba957d28080e298adadf1c07cc937a20a63d182807ed631",
+      "ast_equal_after_normalizing_checkout_root_lookup_and_top_level_import_order": true,
+      "commands": {
+        "active": "python benchmarks/suboff_nested_amr_history/inspect_nested_suboff_wall_checkpoint.py nested.pt --output outputs/inspect_nested_suboff_wall_checkpoint.json"
+      },
+      "dependencies": [
+        "Python",
+        "PyTorch",
+        "examples/suboff_experimental_resistance.py and tensorlbm wall, force and AMR diagnostics",
+        "A matching nested.pt checkpoint"
+      ],
+      "help_sha256": "462f0c2579f60cf3214c34795a71bfb3f9590cf42a347f00cfc737778a551742",
+      "report_sha256": "6213cd7209a1799e9dcb3bcc678fee24790d77e5090e9ac9648169782baa0982",
+      "report_schema": "tensorlbm-nested-suboff-wall-checkpoint-audit-v3"
+    },
+    {
+      "old_path": "scripts/inspect_suboff_surface_pressure_checkpoint.py",
+      "new_path": "benchmarks/suboff_nested_amr_history/inspect_suboff_surface_pressure_checkpoint.py",
+      "original_git_mode": "100755",
+      "original_git_blob": "64593b9dc09ea9550219c5dd55b59989e6a09b4e",
+      "original_sha256": "6a864dfb4368a884321b99ad6ababa3deae45b3e355459e3bf19bf39e19067d3",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/eb5fba7776fb41c8051f170a754cb61941db6c28/scripts/inspect_suboff_surface_pressure_checkpoint.py",
+      "candidate_git_blob": "524750f8098b866498a933088e741cbb90b6d69e",
+      "candidate_sha256": "477c4748c98fd5dbaa96898ec9212d83b6f64f351020a94cc683d06ce1c18928",
+      "ast_equal_after_normalizing_checkout_root_lookup_and_top_level_import_order": true,
+      "commands": {
+        "active": "PYTHONPATH=src python benchmarks/suboff_nested_amr_history/inspect_suboff_surface_pressure_checkpoint.py static-v8.pt --output outputs/surface.json"
+      },
+      "dependencies": [
+        "Python",
+        "PyTorch",
+        "tensorlbm surface-pressure, CAD and AMR diagnostics",
+        "A matching static-v8.pt checkpoint"
+      ],
+      "help_sha256": "d44e71aa71f9f865211e399334f918f09fc7d0e6bc1511936bb49986484af9ff",
+      "report_sha256": "a990b58c0bc9455d276a3732df790abea77ee115aa3e42c89212dd7f09f1ca33",
+      "report_schema": "tensorlbm-suboff-surface-pressure-checkpoint-audit-v1"
+    }
+  ],
+  "compatibility": {
+    "live_references_updated": [
+      "benchmarks/suboff_nested_amr_history/benchmark_case.json",
+      "tests/test_inspect_nested_suboff_checkpoint.py"
+    ],
+    "historical_references_retained": [
+      "docs/evidence/suboff-surface-pressure-observer-candidates-rejected-r1.json",
+      "development/verification/gitlab_ci_staged_gates/data/corpus_markers.json"
+    ],
+    "legacy_paths": "The pinned source URLs preserve the original commands and bytes. The case README documents the active commands. The updated case record and test contain the only tracked active references to the previous paths.",
+    "retained_top_level_directories": {
+      "scripts": "Other active and published commands remain.",
+      "models": "The published checkpoint requires an original-data example replay.",
+      "xval": "Live launchers, reports and published paths require compatibility checks."
+    }
+  },
+  "validation": {
+    "python": "3.12.16",
+    "torch": "2.15.0+cpu",
+    "nested_amr": {
+      "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TORCH_DEVICE_BACKEND_AUTOLOAD=0 python examples/suboff_nested_static_amr_smoke.py --device cpu --hull-type bare_hull --nx 80 --ny 40 --nz 40 --hull-length 24 --center-x-fraction 0.35 --cv-margin 2 --aux-cv-margins 1,3 --steps 2 --report-interval 1 --surface-force-interval 1 --resolved-reynolds 2000 --sponge-width 3 --checkpoint-interval 1 --outer-wall-margin 4 --outer-wake-cells 8 --inner-wall-margin 3 --inner-wake-cells 0 --health-interval 1 --checkpoint nested.pt --output nested-run.json",
+      "producer_exit_code": 0,
+      "checkpoint_step": 2,
+      "checkpoint_sha256": "36be0ffcca751c9ea73130400f52d7132bb562abb0d4d33d63f908672feb2f7d"
+    },
+    "static_amr": {
+      "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TORCH_DEVICE_BACKEND_AUTOLOAD=0 python examples/suboff_static_amr_resistance.py --device cpu --hull-type bare_hull --nx 80 --ny 40 --nz 40 --hull-length 24 --center-x-fraction 0.35 --cv-margin 2 --aux-cv-margins 1,3 --steps 2 --report-interval 1 --surface-force-interval 1 --resolved-reynolds 2000 --sponge-width 3 --checkpoint-interval 1 --wall-margin 4 --wake-cells 8 --warmup-steps 0 --checkpoint static-v8.pt --output static-run.json",
+      "producer_exit_code": 1,
+      "producer_outcome": "Both steps completed and wrote the v8 checkpoint. Final JSON rendering raised TypeError: Object of type Tensor is not JSON serializable. Both inspector locations consumed that checkpoint successfully.",
+      "checkpoint_step": 2,
+      "checkpoint_sha256": "24a49ac13e6faaac1bdd59dbc4dfada3f93ea2e5427041f58d687cc329a27951"
+    },
+    "before_after": "All three command help texts, stdout reports and output files matched byte for byte. Checkpoint SHA-256 values stayed the same. Both nested commands ran from an unrelated working directory with PYTHONPATH unset.",
+    "current_scientific_acceptance": "not_evaluated",
+    "static_amr_report_repair": {
+      "change": "Final JSON encoding converts zero-dimensional PyTorch values to their original Python scalar types. The solver and report computations are unchanged.",
+      "producer_exit_code": 0,
+      "baseline_checkpoint_state_matches": true,
+      "baseline_step_output_matches": true,
+      "pressure_inspector_report_matches_except_checkpoint_path": true,
+      "final_report_status": "single_grid_rejected",
+      "final_report_sha256": "b9a3f0b0ee0d1eb880ac1418c3614107ecd73ac5864823d5dc5555c3cd7cb0d2",
+      "bfl_force_check_passed": false
+    }
+  },
+  "concurrent_main_update": {
+    "pr": 3485,
+    "base_commit": "38631ebf89babbb3ad8f0a4409f3d65ff4297461",
+    "base_tree": "ecb50575e4933a6b629031db32803ae2a1a871b3",
+    "top_level_directories": [
+      ".github",
+      "app",
+      "benchmarks",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "tools",
+      "xval"
+    ],
+    "scripts_tracked_files": 247,
+    "format_repair": [
+      {
+        "path": "benchmarks/LBM-ROTCYL-RE200-MAGNUS/build_report.py",
+        "original_sha256": "86d99c7ae3cbfe147bb82d90eb76ef0b7d2fa18c01614e57b17e040ecd2fbc06",
+        "candidate_sha256": "db8b6dc28008daa080fb31f6444d80f716282b496d235a308885d7900fa36f16",
+        "python_ast_identical": true
+      },
+      {
+        "path": "benchmarks/LBM-ROTCYL-RE200-MAGNUS/make_figures.py",
+        "original_sha256": "dc15b45b07f4408b15e20e93879ce7e2951a5fbd16f32ab2405e30f1353f3b6b",
+        "candidate_sha256": "ed28f77740a8b50d7d98b5155e34c39b6c3584c487d2ab9db0ec7bc3c7f9f82a",
+        "python_ast_identical": true
+      },
+      {
+        "path": "benchmarks/LBM-ROTCYL-RE200-MAGNUS/merge_verdict.py",
+        "original_sha256": "ab25e880535666b05006dc59c1892737bca84f462b726c274c6435822806e153",
+        "candidate_sha256": "533d8dee57fedab12adbf292ccacc547f91a2d10a651a7c77408180a4597cf3d",
+        "python_ast_identical": true
+      },
+      {
+        "path": "benchmarks/LBM-ROTCYL-RE200-MAGNUS/run.py",
+        "original_sha256": "185fe7aeb03d004d7eea2ade9e66eb6d21eb13de979ca5d827b07556e4227b65",
+        "candidate_sha256": "b19d9af2334be9da06dfd889520bfe493daa659821461cf33bf3edc090ffc839",
+        "python_ast_identical": true
+      }
+    ],
+    "validation": "Four new unformatted files increased the candidate count to 2199 against a cap of 2195. Ruff 0.15.0 formatting restored the ceiling. All four Python ASTs match the corresponding originals. The merged main solver tree is byte-identical to main."
+  }
+}

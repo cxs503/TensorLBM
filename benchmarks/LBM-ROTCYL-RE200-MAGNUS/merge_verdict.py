@@ -83,13 +83,9 @@ def main(argv=None) -> None:
         gates["rms_over_mean"][f"alpha{alpha:g}"] = fine["rms_over_mean"]
         # gates
         if alpha >= 2:
-            verdict_pass[f"gate_steady_alpha{alpha:g}"] = bool(
-                fine["rms_over_mean"] < 0.05
-            )
+            verdict_pass[f"gate_steady_alpha{alpha:g}"] = bool(fine["rms_over_mean"] < 0.05)
         else:
-            verdict_pass[f"gate_shed_alpha{alpha:g}"] = bool(
-                fine["rms_over_mean"] > 0.05
-            )
+            verdict_pass[f"gate_shed_alpha{alpha:g}"] = bool(fine["rms_over_mean"] > 0.05)
         verdict_pass[f"two_grid_span_alpha{alpha:g}"] = bool(span < 0.05)
 
     overall = all(verdict_pass.values())

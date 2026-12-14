@@ -22,9 +22,14 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--verdict", default="runs/LBM-ROTCYL-RE200-MAGNUS/verdict.json")
     ap.add_argument("--case", default="benchmarks/LBM-ROTCYL-RE200-MAGNUS/case.json")
-    ap.add_argument("--figs", nargs="*",
-                    default=["runs/LBM-ROTCYL-RE200-MAGNUS/figures/fig1_vorticity_alpha1.png",
-                             "runs/LBM-ROTCYL-RE200-MAGNUS/figures/fig2_cl_timeseries.png"])
+    ap.add_argument(
+        "--figs",
+        nargs="*",
+        default=[
+            "runs/LBM-ROTCYL-RE200-MAGNUS/figures/fig1_vorticity_alpha1.png",
+            "runs/LBM-ROTCYL-RE200-MAGNUS/figures/fig2_cl_timeseries.png",
+        ],
+    )
     ap.add_argument("--out", default="/tmp/report_32190.json")
     args = ap.parse_args(argv)
 
@@ -41,7 +46,7 @@ def main(argv=None) -> None:
     # ---- six-element markdown ----
     md = f"""# LBM-ROTCYL-RE200-MAGNUS — 旋转圆柱 Re=200 马格努斯升力验证（R1）
 
-**Verdict: {v}**（首词）— 结论：{('PASS：Cl 与 Mittal & Kumar(2003) 参考值误差 ≤10%' if v=='PASS' else 'FAIL：Cl 幅值显著偏离参考（见误差表），且存在生态摩擦（loong64 节点多线程内存损坏）')}
+**Verdict: {v}**（首词）— 结论：{("PASS：Cl 与 Mittal & Kumar(2003) 参考值误差 ≤10%" if v == "PASS" else "FAIL：Cl 幅值显著偏离参考（见误差表），且存在生态摩擦（loong64 节点多线程内存损坏）")}
 
 ## ① 案例介绍（物理背景 / 几何 / 参数表）
 
@@ -57,7 +62,7 @@ def main(argv=None) -> None:
 | u_in | 0.05 |
 | nx × ny | 600 × 180 |
 | D（细/粗） | 32 / 24（radius 16 / 12） |
-| 堵塞比 D/ny | {case['params']['diameter_note']} |
+| 堵塞比 D/ny | {case["params"]["diameter_note"]} |
 | τ（细/粗） | 0.524 / 0.518 |
 | 碰撞 | MRT（τ<0.60 自动选） |
 | 步数 / 预热 | 26000 / 6000 |
@@ -88,15 +93,15 @@ def main(argv=None) -> None:
 
 | 量 | 参考 | 实测（细网格 D=32） | 相对误差 | 判定 |
 |---|---|---|---|---|
-| Cl_mean(α=1) | {ref.get('Cl_mean_alpha1','—')} | {got.get('Cl_mean_alpha1','—')} | {err.get('Cl_mean_alpha1','—')*100:.1f}% | {'✓' if err.get('Cl_mean_alpha1',1)<=tol else '✗'} |
-| Cl_mean(α=2) | {ref.get('Cl_mean_alpha2','—')} | {got.get('Cl_mean_alpha2','—')} | {err.get('Cl_mean_alpha2','—')*100:.1f}% | {'✓' if err.get('Cl_mean_alpha2',1)<=tol else '✗'} |
+| Cl_mean(α=1) | {ref.get("Cl_mean_alpha1", "—")} | {got.get("Cl_mean_alpha1", "—")} | {err.get("Cl_mean_alpha1", "—") * 100:.1f}% | {"✓" if err.get("Cl_mean_alpha1", 1) <= tol else "✗"} |
+| Cl_mean(α=2) | {ref.get("Cl_mean_alpha2", "—")} | {got.get("Cl_mean_alpha2", "—")} | {err.get("Cl_mean_alpha2", "—") * 100:.1f}% | {"✓" if err.get("Cl_mean_alpha2", 1) <= tol else "✗"} |
 
 | 门（gate） | 判据 | 实测 | 判定 |
 |---|---|---|---|
-| 两网格跨度(α=1) | <5% | {gates.get('two_grid_span_pct',{}).get('alpha1','—')}% | {'✓' if float(gates.get('two_grid_span_pct',{}).get('alpha1',99))<5 else '✗'} |
-| 两网格跨度(α=2) | <5% | {gates.get('two_grid_span_pct',{}).get('alpha2','—')}% | {'✓' if float(gates.get('two_grid_span_pct',{}).get('alpha2',99))<5 else '✗'} |
-| rms/mean(α=1) 脱落存在 | >0.05 | {gates.get('rms_over_mean',{}).get('alpha1','—')} | {'✓' if float(gates.get('rms_over_mean',{}).get('alpha1',0))>0.05 else '✗'} |
-| rms/mean(α=2) 脱落抑制 | <0.05 | {gates.get('rms_over_mean',{}).get('alpha2','—')} | {'✓' if float(gates.get('rms_over_mean',{}).get('alpha2',1))<0.05 else '✗'} |
+| 两网格跨度(α=1) | <5% | {gates.get("two_grid_span_pct", {}).get("alpha1", "—")}% | {"✓" if float(gates.get("two_grid_span_pct", {}).get("alpha1", 99)) < 5 else "✗"} |
+| 两网格跨度(α=2) | <5% | {gates.get("two_grid_span_pct", {}).get("alpha2", "—")}% | {"✓" if float(gates.get("two_grid_span_pct", {}).get("alpha2", 99)) < 5 else "✗"} |
+| rms/mean(α=1) 脱落存在 | >0.05 | {gates.get("rms_over_mean", {}).get("alpha1", "—")} | {"✓" if float(gates.get("rms_over_mean", {}).get("alpha1", 0)) > 0.05 else "✗"} |
+| rms/mean(α=2) 脱落抑制 | <0.05 | {gates.get("rms_over_mean", {}).get("alpha2", "—")} | {"✓" if float(gates.get("rms_over_mean", {}).get("alpha2", 1)) < 0.05 else "✗"} |
 
 ## ④ 结果图
 
@@ -120,8 +125,8 @@ def main(argv=None) -> None:
 
 ## ⑥ 误差判定（关键量 vs 基准，逐项）
 
-- Cl_mean(α=1)：误差 {err.get('Cl_mean_alpha1','—')*100:.1f}%（容差 {tol*100:.0f}%）→ **{'否' if err.get('Cl_mean_alpha1',1)<=tol else '是'} <{tol*100:.0f}%**。
-- Cl_mean(α=2)：误差 {err.get('Cl_mean_alpha2','—')*100:.1f}%（容差 {tol*100:.0f}%）→ **{'否' if err.get('Cl_mean_alpha2',1)<=tol else '是'} <{tol*100:.0f}%**。
+- Cl_mean(α=1)：误差 {err.get("Cl_mean_alpha1", "—") * 100:.1f}%（容差 {tol * 100:.0f}%）→ **{"否" if err.get("Cl_mean_alpha1", 1) <= tol else "是"} <{tol * 100:.0f}%**。
+- Cl_mean(α=2)：误差 {err.get("Cl_mean_alpha2", "—") * 100:.1f}%（容差 {tol * 100:.0f}%）→ **{"否" if err.get("Cl_mean_alpha2", 1) <= tol else "是"} <{tol * 100:.0f}%**。
 - 无基准的量（rms/mean 门、两网格跨度）为**绝对判据**（非对标），已逐项列出。
 - **「是否<3%」**：本案例参考值 `REF_ROT_ALPHA1_CL=2.1` / `REF_ROT_ALPHA2_CL=4.2`
   仅 2 位有效数字（注册精度 ~5%），故 <3% 不是可判定的对标判据；本单按
@@ -144,10 +149,10 @@ def main(argv=None) -> None:
     report = {
         "title": f"LBM-ROTCYL-RE200-MAGNUS 旋转圆柱 Re=200 马格努斯升力验证 — {v}",
         "summary": (
-            f"{v}：Cl_mean(α=1)={got.get('Cl_mean_alpha1','—')} vs 2.1 "
-            f"(err {err.get('Cl_mean_alpha1','—')*100:.1f}%)；"
-            f"Cl_mean(α=2)={got.get('Cl_mean_alpha2','—')} vs 4.2 "
-            f"(err {err.get('Cl_mean_alpha2','—')*100:.1f}%)。"
+            f"{v}：Cl_mean(α=1)={got.get('Cl_mean_alpha1', '—')} vs 2.1 "
+            f"(err {err.get('Cl_mean_alpha1', '—') * 100:.1f}%)；"
+            f"Cl_mean(α=2)={got.get('Cl_mean_alpha2', '—')} vs 4.2 "
+            f"(err {err.get('Cl_mean_alpha2', '—') * 100:.1f}%)。"
             f"loong64 节点多线程内存损坏（生态摩擦）已记录。"
         ),
         "scenario_key": "LBM-ROTCYL-RE200-MAGNUS",

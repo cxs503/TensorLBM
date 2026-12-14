@@ -67,8 +67,13 @@ def main():
     fig, ax = plt.subplots(figsize=(8, 4))
     vmax = max(1e-12, np.abs(vort[y0:y1, x0:x1]).max())
     im = ax.pcolormesh(
-        np.arange(x0, x1), np.arange(y0, y1), vort[y0:y1, x0:x1],
-        shading="auto", cmap="RdBu_r", vmin=-vmax, vmax=vmax,
+        np.arange(x0, x1),
+        np.arange(y0, y1),
+        vort[y0:y1, x0:x1],
+        shading="auto",
+        cmap="RdBu_r",
+        vmin=-vmax,
+        vmax=vmax,
     )
     ax.add_patch(plt.Circle((x_cyl, y_cyl), D / 2, color="k", zorder=5))
     ax.set_xlabel("x (lattice)")

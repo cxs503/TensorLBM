@@ -89,21 +89,19 @@ def run_case(
     nu = u_in * diameter / re
     tau = 3.0 * nu + 0.5
 
-    cfg = (
-        RotatingCylinderConfig(
-            nx=nx,
-            ny=ny,
-            u_in=u_in,
-            re=re,
-            radius=radius,
-            spin_ratio=-alpha,  # clockwise -> positive (upward) lift
-            n_steps=steps,
-            output_interval=max(1000, steps // 20),
-            output_root=out_dir / "sim",
-            run_name=f"alpha{alpha:g}_r{radius:g}",
-            overwrite=True,
-            device="cpu",
-        )
+    cfg = RotatingCylinderConfig(
+        nx=nx,
+        ny=ny,
+        u_in=u_in,
+        re=re,
+        radius=radius,
+        spin_ratio=-alpha,  # clockwise -> positive (upward) lift
+        n_steps=steps,
+        output_interval=max(1000, steps // 20),
+        output_root=out_dir / "sim",
+        run_name=f"alpha{alpha:g}_r{radius:g}",
+        overwrite=True,
+        device="cpu",
     )
     t0 = time.perf_counter()
     run_dir = run_rotating_cylinder(cfg)
@@ -274,9 +272,7 @@ def main(argv=None) -> None:
                 if len(by_alpha[a]) > 1
             },
             "rms_over_mean": {
-                f"alpha{a:g}": sorted(by_alpha[a], key=lambda r: -r["D"])[0][
-                    "rms_over_mean"
-                ]
+                f"alpha{a:g}": sorted(by_alpha[a], key=lambda r: -r["D"])[0]["rms_over_mean"]
                 for a in by_alpha
             },
         },

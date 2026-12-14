@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Assess a nested LBM result as startup evidence, never force validation."""
+
 from __future__ import annotations
 
 import argparse

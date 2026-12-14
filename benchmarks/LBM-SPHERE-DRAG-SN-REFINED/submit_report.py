@@ -5,12 +5,13 @@ Reads the report JSON (with base64-embedded figures) and POSTs it to
 $TENSOR_API_BASE/tensor/reports.  Zero hand-copy: the report body is built
 by build_report.py from the result JSONs.
 """
+
 from __future__ import annotations
 
 import json
 import os
-import urllib.request
 import sys
+import urllib.request
 
 API = os.environ.get("TENSOR_API_BASE", "http://127.0.0.1:8010/api/v1")
 USER = os.environ.get("TENSOR_AGENT_USER", "eco_admin")

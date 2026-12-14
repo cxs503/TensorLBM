@@ -12,7 +12,7 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 for source in (ROOT / "src", ROOT / "examples"):
     if str(source) not in sys.path:
         sys.path.insert(0, str(source))
@@ -23,16 +23,22 @@ from suboff_experimental_resistance import (  # noqa: E402
     force_scale_newton,
 )
 
+from tensorlbm.d3q19 import macroscopic3d  # noqa: E402
 from tensorlbm.drag_pressure import (  # noqa: E402
     SurfaceMesh,
     drag_pressure_integration,
     get_near_wall_3d,
     integrate_bfl_projected_pressure,
 )
-from tensorlbm.d3q19 import macroscopic3d  # noqa: E402
 from tensorlbm.interpolated_bc_suboff import (  # noqa: E402
     compute_q_suboff,
     refine_q_suboff_appendages,
+)
+from tensorlbm.pressure_gradient_wall_model import (  # noqa: E402
+    solve_pressure_gradient_equilibrium_wall_shear,
+)
+from tensorlbm.spalding_wall_model import (  # noqa: E402
+    sample_wall_exchange_velocity,
 )
 from tensorlbm.static_block_amr import BoxRegion  # noqa: E402
 from tensorlbm.suboff_cad import SuboffConfig, build_suboff_mask  # noqa: E402
@@ -45,12 +51,6 @@ from tensorlbm.suboff_static_amr import (  # noqa: E402
     plan_suboff_static_amr,
 )
 from tensorlbm.surface_area_weights import bfl_surface_area_weights  # noqa: E402
-from tensorlbm.spalding_wall_model import (  # noqa: E402
-    sample_wall_exchange_velocity,
-)
-from tensorlbm.pressure_gradient_wall_model import (  # noqa: E402
-    solve_pressure_gradient_equilibrium_wall_shear,
-)
 from tensorlbm.two_point_wall_diagnostics import (  # noqa: E402
     estimate_two_point_log_slope_friction_velocity,
     summarize_two_point_log_slope,
@@ -367,27 +367,23 @@ def inspect_checkpoint(
         dense_tangent_x = torch.full_like(dense_speed, torch.nan)
         dense_speed[samples.boundary] = speed
         dense_distance[samples.boundary] = samples.y2
-        dense_tangent_x[samples.boundary] = (
-            tangent_x / speed.clamp_min(torch.finfo(speed.dtype).tiny)
+        dense_tangent_x[samples.boundary] = tangent_x / speed.clamp_min(
+            torch.finfo(speed.dtype).tiny
         )
         return dense_speed, dense_distance, dense_tangent_x
 
-    inner_speed, inner_distance, inner_tangent_x = (
-        dense_tangential_speed_and_distance(
-            inner_samples,
-        )
+    inner_speed, inner_distance, inner_tangent_x = dense_tangential_speed_and_distance(
+        inner_samples,
     )
     outer_speed, outer_distance, _ = dense_tangential_speed_and_distance(
         outer_samples,
     )
     common_exchange = inner_samples.boundary & outer_samples.boundary
-    two_point_u_tau, two_point_valid = (
-        estimate_two_point_log_slope_friction_velocity(
-            inner_speed[common_exchange],
-            outer_speed[common_exchange],
-            inner_distance[common_exchange],
-            outer_distance[common_exchange],
-        )
+    two_point_u_tau, two_point_valid = estimate_two_point_log_slope_friction_velocity(
+        inner_speed[common_exchange],
+        outer_speed[common_exchange],
+        inner_distance[common_exchange],
+        outer_distance[common_exchange],
     )
     two_point_summary = summarize_two_point_log_slope(
         two_point_u_tau,
@@ -400,10 +396,9 @@ def inspect_checkpoint(
         * common_tangent_x[two_point_valid]
         * common_area[two_point_valid]
     ).sum()
-    two_point_area_coverage_fraction = (
-        common_area[two_point_valid].sum()
-        / common_area.sum().clamp_min(torch.finfo(common_area.dtype).tiny)
-    )
+    two_point_area_coverage_fraction = common_area[
+        two_point_valid
+    ].sum() / common_area.sum().clamp_min(torch.finfo(common_area.dtype).tiny)
     two_point_diagnostic = {
         "scope": "diagnostic_only_not_a_force_correction",
         "inner_requested_distance_cells": exchange_distance,
@@ -431,9 +426,7 @@ def inspect_checkpoint(
         speed_mps=point.speed_mps,
         lattice_speed=float(configuration["lattice_speed"]),
     )
-    two_point_diagnostic["covered_shear_force_x_n"] = (
-        float(two_point_shear_x_lu.item()) * scale
-    )
+    two_point_diagnostic["covered_shear_force_x_n"] = float(two_point_shear_x_lu.item()) * scale
 
     # Evaluate the pressure-gradient ODE candidate on the same frozen field.
     # This is a sensitivity observer only: it neither changes populations nor
@@ -451,19 +444,22 @@ def inspect_checkpoint(
         + inner_samples.velocity_y * inner_samples.normal_y
         + inner_samples.velocity_z * inner_samples.normal_z
     )
-    tangent = torch.stack((
-        inner_samples.velocity_x - normal_velocity * inner_samples.normal_x,
-        inner_samples.velocity_y - normal_velocity * inner_samples.normal_y,
-        inner_samples.velocity_z - normal_velocity * inner_samples.normal_z,
-    ), dim=1)
+    tangent = torch.stack(
+        (
+            inner_samples.velocity_x - normal_velocity * inner_samples.normal_x,
+            inner_samples.velocity_y - normal_velocity * inner_samples.normal_y,
+            inner_samples.velocity_z - normal_velocity * inner_samples.normal_z,
+        ),
+        dim=1,
+    )
     candidate_speed = torch.linalg.vector_norm(tangent, dim=1)
     tangent_direction = tangent / candidate_speed[:, None].clamp_min(
         torch.finfo(candidate_speed.dtype).tiny,
     )
     active_density = density[inner_samples.boundary]
-    signed_pressure_acceleration = (
-        pressure_gradient_samples.vector * tangent_direction
-    ).sum(dim=1) / active_density.clamp_min(
+    signed_pressure_acceleration = (pressure_gradient_samples.vector * tangent_direction).sum(
+        dim=1
+    ) / active_density.clamp_min(
         torch.finfo(active_density.dtype).tiny,
     )
     signed_pressure_acceleration = torch.where(
@@ -492,35 +488,32 @@ def inspect_checkpoint(
             inner_samples.y2,
             signed_pressure_acceleration,
             wall_nu,
-            pressure_gradient_magnitude_acceleration=(
-                pressure_acceleration_magnitude
-            ),
+            pressure_gradient_magnitude_acceleration=(pressure_acceleration_magnitude),
             eddy_viscosity_model=eddy_viscosity_model,
         )
         attached_area_fraction = float(
-            (candidate_area * candidate.attached).sum().div(
+            (candidate_area * candidate.attached)
+            .sum()
+            .div(
                 total_candidate_area,
-            ).item(),
+            )
+            .item(),
         )
         separated_area_fraction = float(
-            (candidate_area * candidate.separated).sum().div(
+            (candidate_area * candidate.separated)
+            .sum()
+            .div(
                 total_candidate_area,
-            ).item(),
+            )
+            .item(),
         )
         candidate_shear_x_lu = (
-            candidate.shear_stress_over_density
-            * candidate_tangent_x
-            * candidate_area
+            candidate.shear_stress_over_density * candidate_tangent_x * candidate_area
         ).sum()
-        attached_friction_velocity = candidate.friction_velocity[
-            candidate.attached
-        ]
+        attached_friction_velocity = candidate.friction_velocity[candidate.attached]
         candidate_diagnostic[eddy_viscosity_model] = {
             "scope": "diagnostic_only_not_a_force_correction",
-            "scheme": (
-                "attached_pressure_gradient_equilibrium_ode_"
-                f"{eddy_viscosity_model}_v1"
-            ),
+            "scheme": (f"attached_pressure_gradient_equilibrium_ode_{eddy_viscosity_model}_v1"),
             "requested_nodes": int(candidate_speed.numel()),
             "finite_gradient_nodes": pressure_gradient_samples.valid_nodes,
             "attached_nodes": int(candidate.attached.sum().item()),
@@ -528,23 +521,24 @@ def inspect_checkpoint(
             "attached_area_fraction": attached_area_fraction,
             "separated_area_fraction": separated_area_fraction,
             "unresolved_area_fraction": max(
-                0.0, 1.0 - attached_area_fraction - separated_area_fraction,
+                0.0,
+                1.0 - attached_area_fraction - separated_area_fraction,
             ),
             "attached_shear_force_x_lu": float(candidate_shear_x_lu.item()),
-            "attached_shear_force_x_n": (
-                float(candidate_shear_x_lu.item()) * scale
-            ),
+            "attached_shear_force_x_n": (float(candidate_shear_x_lu.item()) * scale),
             "shear_force_vs_production_wall_law_ratio": (
                 float(candidate_shear_x_lu.item())
                 / max(abs(float(diagnostics.shear_force[0])), 1.0e-30)
             ),
             "maximum_attached_speed_residual_lu": (
                 float(candidate.residual[candidate.attached].abs().max().item())
-                if bool(candidate.attached.any()) else None
+                if bool(candidate.attached.any())
+                else None
             ),
             "mean_attached_friction_velocity_lu": (
                 float(attached_friction_velocity.mean().item())
-                if attached_friction_velocity.numel() else None
+                if attached_friction_velocity.numel()
+                else None
             ),
             "reverse_shear_force_modelled": False,
         }
@@ -555,9 +549,7 @@ def inspect_checkpoint(
         float(latest_record["wall_shear_n"]) if isinstance(latest_record, dict) else None
     )
     latest_bfl_pressure = (
-        float(latest_record["bfl_pressure_n"])
-        if isinstance(latest_record, dict)
-        else None
+        float(latest_record["bfl_pressure_n"]) if isinstance(latest_record, dict) else None
     )
     unit_area = near.to(device=target, dtype=area_weight.dtype)
     area_policies = {
@@ -597,18 +589,12 @@ def inspect_checkpoint(
                     )[0]
                     * scale
                 )
-                total_n = (
-                    pressure_n + latest_wall_shear
-                    if latest_wall_shear is not None
-                    else None
-                )
+                total_n = pressure_n + latest_wall_shear if latest_wall_shear is not None else None
                 policy_observers[f"{pressure_reference}:{reconstruction}"] = {
                     "pressure_resistance_n": pressure_n,
                     "pressure_plus_wall_shear_n": total_n,
                     "total_vs_control_volume_difference_pct": (
-                        abs(total_n - latest_cv)
-                        / max(abs(latest_cv), 1.0e-30)
-                        * 100.0
+                        abs(total_n - latest_cv) / max(abs(latest_cv), 1.0e-30) * 100.0
                         if total_n is not None and latest_cv is not None
                         else None
                     ),
@@ -617,28 +603,22 @@ def inspect_checkpoint(
     pressure_lu = (finest.sum(dim=0) - 1.0) / 3.0
     projected_pressure_observers = {}
     for reconstruction in ("local", "linear", "quadratic"):
-        projected_force_lu, projected_diagnostics = (
-            integrate_bfl_projected_pressure(
-                pressure_lu,
-                bfl_mask,
-                bfl_q,
-                solid=solid,
-                reconstruction=reconstruction,
-            )
+        projected_force_lu, projected_diagnostics = integrate_bfl_projected_pressure(
+            pressure_lu,
+            bfl_mask,
+            bfl_q,
+            solid=solid,
+            reconstruction=reconstruction,
         )
         projected_pressure_n = projected_force_lu[0] * scale
         projected_total_n = (
-            projected_pressure_n + latest_wall_shear
-            if latest_wall_shear is not None
-            else None
+            projected_pressure_n + latest_wall_shear if latest_wall_shear is not None else None
         )
         projected_pressure_observers[reconstruction] = {
             "pressure_resistance_n": projected_pressure_n,
             "pressure_plus_wall_shear_n": projected_total_n,
             "total_vs_control_volume_difference_pct": (
-                abs(projected_total_n - latest_cv)
-                / max(abs(latest_cv), 1.0e-30)
-                * 100.0
+                abs(projected_total_n - latest_cv) / max(abs(latest_cv), 1.0e-30) * 100.0
                 if projected_total_n is not None and latest_cv is not None
                 else None
             ),

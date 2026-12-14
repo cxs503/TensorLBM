@@ -12,11 +12,11 @@ Schiller-Naumann reference family, and emits:
 Every number on the axes is read from the JSONs / the closed-form reference;
 no hand-copied constants.
 """
+
 from __future__ import annotations
 
 import argparse
 import json
-import math
 from pathlib import Path
 
 import matplotlib
@@ -61,8 +61,13 @@ def main() -> None:
         ax.plot(steps, cd, label=f"{name} (Re={re:.0f})", lw=1.5)
         ax.axhline(cd_ref(re), color="k", ls="--", lw=1, alpha=0.6)
         ax.text(
-            steps[-1], cd_ref(re), f"  S-N {cd_ref(re):.3f}",
-            va="bottom", ha="left", fontsize=8, color="k",
+            steps[-1],
+            cd_ref(re),
+            f"  S-N {cd_ref(re):.3f}",
+            va="bottom",
+            ha="left",
+            fontsize=8,
+            color="k",
         )
     ax.set_xlabel("lattice step")
     ax.set_ylabel("$C_D$ (wet-node MEM)")
@@ -86,7 +91,10 @@ def main() -> None:
         ax.plot(re, cd, "o", ms=8, label=f"{name}: $C_D$={cd:.3f}")
         ax.annotate(
             f"{meta['err_pct']:+.1f}%",
-            (re, cd), textcoords="offset points", xytext=(8, -10), fontsize=8,
+            (re, cd),
+            textcoords="offset points",
+            xytext=(8, -10),
+            fontsize=8,
         )
     ax.set_xscale("log")
     ax.set_xlabel("Re")
@@ -115,8 +123,7 @@ def main() -> None:
         umag = np.sqrt(ux[zc] ** 2 + uy[zc] ** 2 + uz[zc] ** 2) / u_lb
         umag = np.where(solid[zc] > 0, np.nan, umag)
         fig, ax = plt.subplots(figsize=(9, 4))
-        im = ax.imshow(umag.T, origin="lower", aspect="auto", cmap="viridis",
-                       vmin=0, vmax=1.6)
+        im = ax.imshow(umag.T, origin="lower", aspect="auto", cmap="viridis", vmin=0, vmax=1.6)
         cb = fig.colorbar(im, ax=ax, label="$|\\mathbf{u}|/U_0$")
         ax.set_xlabel("x (lattice)")
         ax.set_ylabel("y (lattice)")

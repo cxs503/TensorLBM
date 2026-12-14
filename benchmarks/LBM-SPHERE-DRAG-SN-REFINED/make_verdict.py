@@ -5,6 +5,7 @@ Zero hand-copy: every number is read from the per-arm result JSONs (written
 by run.py) and the pre-registered Schiller-Naumann reference family.  The
 verdict is PASS iff every arm's |rel_error| <= 0.08.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -23,14 +24,20 @@ def main() -> None:
     ap.add_argument("--out", default="verdict.json", help="output verdict JSON")
     ap.add_argument("--mission-id", type=int, default=32119)
     ap.add_argument("--round", type=int, default=3)
-    ap.add_argument("--repro-cmd", default="PYTHONPATH=src python3 benchmarks/LBM-SPHERE-DRAG-SN-REFINED/run.sh")
-    ap.add_argument("--artifacts", nargs="+", default=[
-        "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/case.json",
-        "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/run.py",
-        "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/make_results.py",
-        "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/make_figures.py",
-        "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/verdict.json",
-    ])
+    ap.add_argument(
+        "--repro-cmd", default="PYTHONPATH=src python3 benchmarks/LBM-SPHERE-DRAG-SN-REFINED/run.sh"
+    )
+    ap.add_argument(
+        "--artifacts",
+        nargs="+",
+        default=[
+            "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/case.json",
+            "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/run.py",
+            "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/make_results.py",
+            "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/make_figures.py",
+            "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/verdict.json",
+        ],
+    )
     args = ap.parse_args()
 
     arms = {}
@@ -86,18 +93,27 @@ def main() -> None:
         "round": args.round,
         "verdict": "PASS" if all_pass else "FAIL",
         "headline": (
-            "PASS — all three Re arms within 8% of Schiller-Naumann "
-            "(Re10/Re50/Re100)" if all_pass else
-            "FAIL — at least one Re arm exceeds the 8% tolerance"
+            "PASS — all three Re arms within 8% of Schiller-Naumann (Re10/Re50/Re100)"
+            if all_pass
+            else "FAIL — at least one Re arm exceeds the 8% tolerance"
         ),
-        "ref": {k: {"quantity": "Cd", "unit": "dimensionless", "value": v,
-                    "source": "Schiller & Naumann (1933); Clift, Grace & Weber (1978) Table 10.1; "
-                               "Cd=24/Re*(1+0.15*Re^0.687) independently recomputed this mission"}
-                for k, v in ref.items()},
+        "ref": {
+            k: {
+                "quantity": "Cd",
+                "unit": "dimensionless",
+                "value": v,
+                "source": "Schiller & Naumann (1933); Clift, Grace & Weber (1978) Table 10.1; "
+                "Cd=24/Re*(1+0.15*Re^0.687) independently recomputed this mission",
+            }
+            for k, v in ref.items()
+        },
         "got": got,
         "rel_error": rel_error,
         "rel_error_pct": rel_error_pct,
-        "tolerance": {"rel_tol": tol, "quantity": "Cd vs Schiller-Naumann (max relative error over the Re ladder)"},
+        "tolerance": {
+            "rel_tol": tol,
+            "quantity": "Cd vs Schiller-Naumann (max relative error over the Re ladder)",
+        },
         "repro_cmd": args.repro_cmd,
         "artifacts": args.artifacts,
         "notes": (

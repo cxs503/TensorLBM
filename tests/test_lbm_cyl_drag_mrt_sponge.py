@@ -35,10 +35,6 @@ from tensorlbm.boundary.boundaries import (
     make_sponge_strength,
 )
 from tensorlbm.d2q9 import equilibrium
-from tensorlbm.momentum_exchange import (
-    fluid_solid_link_index_2d,
-    momentum_exchange_wet_node_2d,
-)
 from tensorlbm.solver import collide_mrt, stream
 
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
@@ -57,7 +53,6 @@ def _run_mrt_sponge_short(nx, ny, cx, cy, r, u_in, nu, steps, sponge_d):
     step."""
     tau = 0.5 + 3.0 * nu
     mask = _cylinder_mask(nx, ny, cx, cy, r)
-    link_index = fluid_solid_link_index_2d(mask)
     # downstream viscous sponge (same construction as the benchmark runner);
     # the sponge is placed at the outlet, downstream of the cylinder
     width = int(sponge_d * r * 2.0)  # sponge_d in diameters
