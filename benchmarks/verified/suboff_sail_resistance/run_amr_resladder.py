@@ -50,7 +50,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import platform
 import sys
 import time
@@ -182,7 +181,9 @@ def assemble(git_commit: str | None = None) -> dict:
     # C2: sign or magnitude changes across the ladder
     signs = {("neg" if r["D_QW"] < 0 else "pos") for r in rows if r["D_QW"] is not None}
     mags = [abs(r["D_QW"]) for r in rows if r["D_QW"] is not None]
-    c2 = (len(signs) >= 2) or (len(mags) >= 2 and (max(mags) - min(mags)) / max(1e-30, max(mags)) > 0.25)
+    c2 = (len(signs) >= 2) or (
+        len(mags) >= 2 and (max(mags) - min(mags)) / max(1e-30, max(mags)) > 0.25
+    )
     # C3: most-negative rung within 15% of historical
     c3 = False
     c3_detail = None
@@ -244,8 +245,14 @@ def assemble(git_commit: str | None = None) -> dict:
         },
         "results": rows,
         "evaluation": {
-            "C1_reproduction": {"status": "PASS" if c1 else "FAIL", "negative_rungs": [r["rung"] for r in neg]},
-            "C2_resolution_sensitivity": {"status": "PASS" if c2 else "FAIL", "signs_seen": sorted(signs)},
+            "C1_reproduction": {
+                "status": "PASS" if c1 else "FAIL",
+                "negative_rungs": [r["rung"] for r in neg],
+            },
+            "C2_resolution_sensitivity": {
+                "status": "PASS" if c2 else "FAIL",
+                "signs_seen": sorted(signs),
+            },
             "C3_magnitude": {"status": "PASS" if c3 else "FAIL", "detail": c3_detail},
         },
         "verdict": verdict,

@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "source_pr": 3450,
+  "source_commit": "765e37931227d4e12c5ac9d655efd55b4b72f10c",
+  "source_tree": "c97529ad47ce2a0a120926b176c3a1cc9b98e95f",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "removed_root_files_by_relocation": [
+    "submit_report.sh"
+  ],
+  "case_id": "campaign:LBM-ADDED-MASS-PBOX-R16",
+  "entries": [
+    {
+      "old_path": "submit_report.sh",
+      "new_path": "development/audit/m31935/tools/submit_report.sh",
+      "original_git_blob": "dd386cb100912237d5f96c4db099b98421223d6b",
+      "original_sha256": "2f3cedc3e0bd36b8ede5c83569936592ff96939617e03361dcea0172b866a0b9",
+      "current_sha256": "2c99018a4edef05f784b93f142214fc6e93b59525356976e9b590ee9b6cef60b",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/LBM-ADDED-MASS-PBOX-R16/run.py",
+      "new_path": "benchmarks/LBM-ADDED-MASS-PBOX-R16/run.py",
+      "original_git_blob": "602ca01f8ed9f8df743fa3aac8aaf6f4230ff665",
+      "original_sha256": "79ad4dff7d9f1d25e916905fba7c875c986f4bbeacbe1854560e6732ee015be1",
+      "current_sha256": "3dea1c8452a61fb4eb717b1a2b261bb40c3892c7eb29afcfac0231a4d509c0dc",
+      "byte_identical": false
+    },
+    {
+      "old_path": "tests/test_ca_extraction_high_beta.py",
+      "new_path": "tests/test_ca_extraction_high_beta.py",
+      "original_git_blob": "36402ba77873557c1e48f335ca0c560f42933fd5",
+      "original_sha256": "899283c0bb57cf4972f6ff5489f074c7d0de10c184ba020d2e9dcfdd6810cec8",
+      "current_sha256": "ca3886df54ee21928f5c1629be5b6fb6a657abca19b3923a539a7f30ade2fd28",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/LBM-ADDED-MASS-PBOX-R16/case.json",
+      "new_path": "benchmarks/LBM-ADDED-MASS-PBOX-R16/case.json",
+      "original_git_blob": "294883639197a12da05aa6bf786f6d8f6f28562e",
+      "original_sha256": "95e3cba121f4e990ccc42c1b034429286cfb0be0a06ac8e9f57b2d8ff50a9c67",
+      "current_sha256": "95e3cba121f4e990ccc42c1b034429286cfb0be0a06ac8e9f57b2d8ff50a9c67",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/LBM-ADDED-MASS-PBOX-R16/verdict.json",
+      "new_path": "benchmarks/LBM-ADDED-MASS-PBOX-R16/verdict.json",
+      "original_git_blob": "6f52eb3d0e45dddfe3e5d8a76c340bd1fe0e1f65",
+      "original_sha256": "4b825fd4100fa279f182e8dc9b688719664b5b076bef429f98de2208242f2903",
+      "current_sha256": "4b825fd4100fa279f182e8dc9b688719664b5b076bef429f98de2208242f2903",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/report_31935.json",
+      "new_path": "docs/report_31935.json",
+      "original_git_blob": "79f287b83206ec36de7b0f0c58fc35e8f7dbbc79",
+      "original_sha256": "3f16de87b1a1b759bf6a6da20a599c9e98bdfef66d4d25287221ca8fef29dee0",
+      "current_sha256": "3f16de87b1a1b759bf6a6da20a599c9e98bdfef66d4d25287221ca8fef29dee0",
+      "byte_identical": true
+    }
+  ],
+  "dependencies": {
+    "runner": [
+      "NumPy",
+      "tensorlbm.oscillatory_cylinder_inertia"
+    ],
+    "archived_publisher": [
+      "Bash",
+      "curl",
+      "TENSOR_REPORT_TOKEN",
+      "TensorPlatform reports endpoint"
+    ]
+  },
+  "compatibility": {
+    "publisher": "development/audit/m31935/tools/submit_report.sh",
+    "publisher_change": "Read a bearer token from the environment and submit the unchanged, repository-relative payload. The proposed tree omits the source script's inline credentials and token logging.",
+    "tracked_callers_of_old_publisher": [],
+    "publisher_validation": [
+      "bash -n",
+      "--help",
+      "missing token rejected before network access"
+    ],
+    "runtime_submission": "not_run",
+    "case_command": "PYTHONPATH=src python3 benchmarks/LBM-ADDED-MASS-PBOX-R16/run.py --R 16 --L 128 --steps 2000 --beta 10000 --threads 4 --out runs/added_mass_pbox_r16_beta10k_test.json",
+    "missing_raw_results": [
+      "runs/added_mass_pbox_r16_beta10k_test.json"
+    ],
+    "code_verification": "Formatting, a redundant f-string prefix, and an unused test import. Normalized Python ASTs match."
+  },
+  "fresh_proxy_regression": {
+    "command": "PYTHONPATH=src python -m pytest -q -s tests/test_ca_extraction_high_beta.py",
+    "exit_code": 0,
+    "passed": 1,
+    "cpu": true,
+    "box": [
+      128,
+      128
+    ],
+    "steps": 2000,
+    "relative_tolerance": 0.05,
+    "printed_E2": 1.0395,
+    "printed_E1": 1.0401
+  },
+  "scientific_acceptance": "not_evaluated_at_full_configuration",
+  "concurrent_style_regression": {
+    "source_pr": 3451,
+    "source_commit": "1c42b4e1aaf3bdd8472ea2fdb584dd87d3516325",
+    "source_tree": "8f323acbf6860f257636ef7c6ccc565442603036",
+    "scope": "One unused import and formatting in two files. Python ASTs match after removing that unused import.",
+    "paths": [
+      {
+        "path": "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/make_results.py",
+        "original_git_blob": "6cadac900fc7bb7875dc70f368f228062b2f0bf8",
+        "original_sha256": "f41ef682a37e7d405af9a02c6efb2938018b03ecb38b7fccbebc6b8ac1c0fab5",
+        "current_sha256": "a3e4cc45f2c8b670820f42d2e2a1742c474811d3c708cacff8c310b04c0cc214"
+      },
+      {
+        "path": "tests/test_sphere_drag_sn_refined_force.py",
+        "original_git_blob": "0056f194484b6c2a743f0f3722223cd5deef981a",
+        "original_sha256": "a84e0f25ee370e3446cb40945817fa641920c6446a0cac4d299ad6c012d2806f",
+        "current_sha256": "dc343766ed54787cff54f3d137397cc75ddbd88f6ef88f754c83208e8e03117c"
+      }
+    ]
+  }
+}

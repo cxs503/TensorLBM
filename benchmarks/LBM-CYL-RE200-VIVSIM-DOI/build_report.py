@@ -4,6 +4,7 @@
 从 runs 目录的 run JSON 与 figures 目录的 png 程序化生成
 /tmp/report_32057.json（title/summary/scenario_key/mission_id/tags/markdown/figures）。
 """
+
 import base64
 import json
 from pathlib import Path
@@ -26,12 +27,18 @@ def b64(p):
 
 
 figs = [
-    {"name": "force_timeseries_vs_ref.png",
-     "caption": "Cd(t) 与 Cl(t) 时程（480×320 格，24000 步，4 线程，n330）vs vivsim DOI 参考线（红虚线）与 ±15% 门限（红点线）。横轴为无量纲时间 t·U0/D。",
-     "png_base64": b64("benchmarks/LBM-CYL-RE200-VIVSIM-DOI/figures/force_timeseries_vs_ref.png")},
-    {"name": "vorticity_step2400.png",
-     "caption": "涡量场云图（step 2400，t·U0/D=15，本地 x86 可视化跑，与集群 4 线程跑位级一致）：已发展的 Kármán 涡街，圆柱轮廓以黑圈标出。",
-     "png_base64": b64("benchmarks/LBM-CYL-RE200-VIVSIM-DOI/figures/vorticity_step2400.png")},
+    {
+        "name": "force_timeseries_vs_ref.png",
+        "caption": "Cd(t) 与 Cl(t) 时程（480×320 格，24000 步，4 线程，n330）vs vivsim DOI 参考线（红虚线）与 ±15% 门限（红点线）。横轴为无量纲时间 t·U0/D。",
+        "png_base64": b64(
+            "benchmarks/LBM-CYL-RE200-VIVSIM-DOI/figures/force_timeseries_vs_ref.png"
+        ),
+    },
+    {
+        "name": "vorticity_step2400.png",
+        "caption": "涡量场云图（step 2400，t·U0/D=15，本地 x86 可视化跑，与集群 4 线程跑位级一致）：已发展的 Kármán 涡街，圆柱轮廓以黑圈标出。",
+        "png_base64": b64("benchmarks/LBM-CYL-RE200-VIVSIM-DOI/figures/vorticity_step2400.png"),
+    },
 ]
 
 md = f"""# PASS Cd_mean 误差 {rel_cd:.2f}%、Cl_peak 误差 {rel_cl:.2f}%，均 ≤15% 门限（4 线程位级可复现跑；32 线程默认配置 step 500 NaN，稳定性边际）
@@ -79,10 +86,10 @@ m17747 交付；该链在 verified 目录 cylinder re200 上验证过 Cd 误差 
 | Cd_mean（后一半窗） | {cd:.4f} | 窗=样本 1200-2400（步 12010-24000） |
 | Cl_peak（后一半窗 max|Cl|） | {cl:.4f} | 同上 |
 | Cl 谐波幅值（本仓口径） | {cl_harm:.4f} | 主频最小二乘幅值 |
-| Cl 逐周期中位半分峰峰 | {ours['cl_amp_period_median']:.4f} | IQR={ours['cl_amp_period_iqr']:.2e}（极稳） |
+| Cl 逐周期中位半分峰峰 | {ours["cl_amp_period_median"]:.4f} | IQR={ours["cl_amp_period_iqr"]:.2e}（极稳） |
 | St（FFT 主频） | {st:.4f} | 诊断量，文献 0.197 |
-| Cd 前半窗均值 | {ours['cd_half1']:.4f} | 时间漂移证据（见 ⑤） |
-| 运行 | {rt['steps_done']} 步，{rt['wall_s']:.0f} s，nan_at={rt['nan_at']} | n330，4 线程 |
+| Cd 前半窗均值 | {ours["cd_half1"]:.4f} | 时间漂移证据（见 ⑤） |
+| 运行 | {rt["steps_done"]} 步，{rt["wall_s"]:.0f} s，nan_at={rt["nan_at"]} | n330，4 线程 |
 
 ## ④ 结果图
 
@@ -94,9 +101,9 @@ m17747 交付；该链在 verified 目录 cylinder re200 上验证过 Cd 误差 
    本链在 tau=0.524、D=16、10% 播种下不可稳健复现；换线程数=换归约顺序=换落边侧。
    适用范围：该结论限于本链（MRT+固体冻结+Ladd MEM）与 tau 0.52-0.55 区间。
 2. **max|Cl| 口径单样本敏感**（m17747 单测钉住：同一毛刺让 max 口径抬高 2.6 倍）。
-   本单谐波幅值 {cl_harm:.4f}（{rel_harm:.2f}%）与逐周期中位 {ours['cl_amp_period_median']:.4f} 相互印证，
+   本单谐波幅值 {cl_harm:.4f}（{rel_harm:.2f}%）与逐周期中位 {ours["cl_amp_period_median"]:.4f} 相互印证，
    峰值非毛刺，是真实的粗分辨率偏高。
-3. **Cd 时间漂移**：前半窗 {ours['cd_half1']:.4f} → 后半窗 {cd:.4f}，150 D/U0 窗在 D=16 下未完全时间收敛；
+3. **Cd 时间漂移**：前半窗 {ours["cd_half1"]:.4f} → 后半窗 {cd:.4f}，150 D/U0 窗在 D=16 下未完全时间收敛；
    FROZEN 更细档（D48/64，40D×40D 域，u=0.08）给 1.3386/1.3177（对 1.389 为 -3.6%/-5.1%），
    提示本单 +9.37% 含分辨率贡献（D=16 仅 16 格跨直径）。
 4. **参考值自带不确定度**：1.389/0.718 是三篇 DOI 的未说明方式平均，对标目标本身有未量化不确定度。
@@ -124,10 +131,19 @@ report = {
     "summary": f"PASS：Cd_mean={cd:.4f} vs 1.389（{rel_cd:.2f}%）、Cl_peak={cl:.4f} vs 0.718（{rel_cl:.2f}%），均 ≤15% 门限；St={st:.4f}（{rel_st:.2f}%）。4 线程位级可复现（n330 与本地 x86 逐位一致）；32 线程默认配置 step 500 NaN（稳定性边际，tau=0.524）。参考值已对照仓内钉住 OSS 副本核对无误。",
     "scenario_key": "LBM-CYL-RE200-VIVSIM-DOI",
     "mission_id": 32057,
-    "tags": ["benchmark", "TensorLBM", "cylinder", "Re200", "vortex-shedding", "vivsim", "cross-validation", "PASS"],
+    "tags": [
+        "benchmark",
+        "TensorLBM",
+        "cylinder",
+        "Re200",
+        "vortex-shedding",
+        "vivsim",
+        "cross-validation",
+        "PASS",
+    ],
     "markdown": md,
     "figures": figs,
 }
 Path("/tmp/report_32057.json").write_text(json.dumps(report, ensure_ascii=False))
-print("report built, size KB:", len(Path('/tmp/report_32057.json').read_bytes()) // 1024)
+print("report built, size KB:", len(Path("/tmp/report_32057.json").read_bytes()) // 1024)
 print(f"rel_cd={rel_cd:.4f} rel_cl={rel_cl:.4f} rel_st={rel_st:.4f} rel_harm={rel_harm:.4f}")

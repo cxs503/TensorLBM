@@ -505,6 +505,12 @@ The [m7466 Lee/Stefan toolchain ledger](migrations/m7466-lee-stefan-toolchain-20
 
 The [m31979 MCMP evidence ledger](migrations/m31979-mcmp-evidence-repair-2026-12-14.json) restores the earlier verdict, indexes the archived raw run and records offline report validation.
 
+The [m32070 terminal-field Benchmark ledger](migrations/m32070-les-bptt-terminal-field-intake-2026-12-14.json) registers the historical verdict and final report and records the missing raw run outputs.
+
+The [m32087 and m32091 papers re-entry ledger](migrations/papers-root-reentry-m32087-m32091-2026-12-14.json) retires the reintroduced `papers/` root. The original reports and CPU scaling result retain their bytes. The ablation driver lives in development, and new scaling outputs stay under `outputs/`.
+
+The [m32090 and m32092 papers follow-up ledger](migrations/papers-root-followup-m32090-m32092-2026-12-14.json) maps the seven additional files that arrived during review. Core-path results are indexed as case evidence, and the historical renderers write separate reports under `outputs/`.
+
 ## Second-level placement
 
 The [MPI Taylor–Green reference audit placement ledger](migrations/mpi-tgv-reference-audit-placement-2026-12-13.json) puts the serial audit CLI in its Benchmark. Published XVAL report links and native MPI entry points remain in place.
@@ -859,3 +865,5 @@ The [IN39-N06 gas-layer ledger](migrations/in39-n06-gas-layer-tools-2026-12-12.j
 places the runner and renderer with the case and archives the original publisher.
 The published report and renderer command stay accessible. The registry records
 the historical interface-width failure and missing campaign outputs.
+
+The [m31935 added-mass intake ledger](migrations/m31935-added-mass-pbox-intake-2026-12-14.json) registers the failed proxy verdict, records the missing raw output and places the publication helper under development.

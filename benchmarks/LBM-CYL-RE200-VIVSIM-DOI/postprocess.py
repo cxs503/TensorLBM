@@ -42,11 +42,14 @@ def main() -> int:
     ap.add_argument("--series", required=True)
     ap.add_argument("--field", default="")
     ap.add_argument("--figdir", default=str(HERE / "figures"))
-    ap.add_argument("--repro-cmd", default=(
-        "PYTHONPATH=src python3 benchmarks/LBM-CYL-RE200-VIVSIM-DOI/run.py "
-        "--D 16 --u 0.1 --threads 4 --out runs/vivsim_re200_t4.json "
-        "--series runs/vivsim_re200_t4.npz"
-    ))
+    ap.add_argument(
+        "--repro-cmd",
+        default=(
+            "PYTHONPATH=src python3 benchmarks/LBM-CYL-RE200-VIVSIM-DOI/run.py "
+            "--D 16 --u 0.1 --threads 4 --out runs/vivsim_re200_t4.json "
+            "--series runs/vivsim_re200_t4.npz"
+        ),
+    )
     a = ap.parse_args()
 
     run = json.loads(Path(a.run).read_text())
@@ -72,11 +75,11 @@ def main() -> int:
             "Cd_mean": CD_REF,
             "Cl_peak": CL_REF,
             "source": "haimingz/vivsim @ fb84b12 examples/2d/flow_pass_cylinder.py:83-84 "
-                      "(CD_REF/CL_REF, 'averaged from' 3 DOIs: 10.1016/j.ijmecsci.2024.108961, "
-                      "10.1016/j.camwa.2014.05.013, 10.1017/S0022112086003014); "
-                      "caliber :197-198 (second half of force record)",
+            "(CD_REF/CL_REF, 'averaged from' 3 DOIs: 10.1016/j.ijmecsci.2024.108961, "
+            "10.1016/j.camwa.2014.05.013, 10.1017/S0022112086003014); "
+            "caliber :197-198 (second half of force record)",
             "verified_against": "docs/board_audit/m17747/evidence/oss_flow_pass_cylinder.py:83-84 "
-                                "(仓内钉住 OSS 副本，逐行核对一致，无需修正)",
+            "(仓内钉住 OSS 副本，逐行核对一致，无需修正)",
         },
         "got": {
             "Cd_mean": got_cd,
@@ -112,6 +115,7 @@ def main() -> int:
     figdir = Path(a.figdir)
     figdir.mkdir(parents=True, exist_ok=True)
     import matplotlib
+
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
@@ -121,25 +125,24 @@ def main() -> int:
 
     fig, axes = plt.subplots(2, 1, figsize=(8, 7), sharex=True)
     axes[0].plot(t_phys, cd, lw=1.0, color="tab:blue")
-    axes[0].axhline(CD_REF, color="tab:red", ls="--", lw=1.2,
-                    label=f"CD_REF = {CD_REF} (vivsim DOI refs)")
+    axes[0].axhline(
+        CD_REF, color="tab:red", ls="--", lw=1.2, label=f"CD_REF = {CD_REF} (vivsim DOI refs)"
+    )
     axes[0].axhline(CD_REF * (1 + TOL), color="tab:red", ls=":", lw=0.8)
-    axes[0].axhline(CD_REF * (1 - TOL), color="tab:red", ls=":", lw=0.8,
-                    label="±15% gate")
+    axes[0].axhline(CD_REF * (1 - TOL), color="tab:red", ls=":", lw=0.8, label="±15% gate")
     axes[0].set_ylabel("Cd(t)")
     axes[0].set_title(
         f"2D cylinder Re=200, D=16, u=0.1, 30D×20D, MRT+sponge "
-        f"(4 threads, {run['runtime']['steps_done']} steps)")
+        f"(4 threads, {run['runtime']['steps_done']} steps)"
+    )
     axes[0].legend(loc="upper right", fontsize=8)
     axes[0].grid(alpha=0.3)
 
     axes[1].plot(t_phys, cl, lw=1.0, color="tab:green")
-    axes[1].axhline(CL_REF, color="tab:red", ls="--", lw=1.2,
-                    label=f"CL_REF = {CL_REF}")
+    axes[1].axhline(CL_REF, color="tab:red", ls="--", lw=1.2, label=f"CL_REF = {CL_REF}")
     axes[1].axhline(-CL_REF, color="tab:red", ls="--", lw=1.2)
     axes[1].axhline(CL_REF * (1 + TOL), color="tab:red", ls=":", lw=0.8)
-    axes[1].axhline(-CL_REF * (1 + TOL), color="tab:red", ls=":", lw=0.8,
-                    label="±15% gate on |Cl|")
+    axes[1].axhline(-CL_REF * (1 + TOL), color="tab:red", ls=":", lw=0.8, label="±15% gate on |Cl|")
     axes[1].set_ylabel("Cl(t)")
     axes[1].set_xlabel("t·U0/D")
     axes[1].legend(loc="upper right", fontsize=8)
@@ -153,13 +156,20 @@ def main() -> int:
         om = fz["vorticity"]
         step = int(fz["step"])
         fig2, ax = plt.subplots(figsize=(8, 5.5))
-        im = ax.pcolormesh(om.T, shading="auto", cmap="RdBu_r",
-                           vmin=-float(np.abs(om).max()), vmax=float(np.abs(om).max()))
+        im = ax.pcolormesh(
+            om.T,
+            shading="auto",
+            cmap="RdBu_r",
+            vmin=-float(np.abs(om).max()),
+            vmax=float(np.abs(om).max()),
+        )
         ax.add_patch(plt.Circle((10 * 16, 160), 8, fill=False, color="k", lw=1.2))
         ax.set_xlabel("x (lattice)")
         ax.set_ylabel("y (lattice)")
-        ax.set_title(f"Vorticity snapshot, step {step} (local x86 viz run, "
-                     f"bit-identical to 4-thread cluster run)")
+        ax.set_title(
+            f"Vorticity snapshot, step {step} (local x86 viz run, "
+            f"bit-identical to 4-thread cluster run)"
+        )
         fig2.colorbar(im, ax=ax, label="ω (lattice units)")
         fig2.tight_layout()
         fig2.savefig(figdir / "vorticity_step1200.png", dpi=140)

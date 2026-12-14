@@ -29,7 +29,10 @@ def main() -> None:
     # ---- Fig 1: D_QW vs resolution ladder --------------------------------- #
     ok = [r for r in rows if r["D_QW"] is not None]
     ok.sort(key=lambda r: r["coarse_grid"][0])
-    labels = [f"{r['rung']}\n{r['coarse_grid'][0]}x{r['coarse_grid'][1]}x{r['coarse_grid'][2]}" for r in ok]
+    labels = [
+        f"{r['rung']}\n{r['coarse_grid'][0]}x{r['coarse_grid'][1]}x{r['coarse_grid'][2]}"
+        for r in ok
+    ]
     dqw = [r["D_QW"] for r in ok]
     diverged = [r["status"] != "ok" for r in ok]
 
@@ -79,7 +82,15 @@ def main() -> None:
         rows_ = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
         steps = [x["step"] for x in rows_]
         vals = [x["D_QW"] for x in rows_]
-        ax.plot(steps, vals, marker="o", ms=3, lw=1.0, color=cmap(i / max(1, len(ok) - 1)), label=r["rung"])
+        ax.plot(
+            steps,
+            vals,
+            marker="o",
+            ms=3,
+            lw=1.0,
+            color=cmap(i / max(1, len(ok) - 1)),
+            label=r["rung"],
+        )
     ax.axhline(0.0, color="k", lw=0.8)
     ax.axhline(hist, color="r", ls="--", lw=1.2, label="historical -3.20e-3")
     ax.set_xlabel("coarse step")
@@ -99,8 +110,14 @@ def main() -> None:
     ax.axhline(1.15, color="g", ls=":", lw=1.0)
     ax.annotate("15% band around |historical|", (len(ok) - 2.6, 1.15), fontsize=8, color="g")
     for i, r in enumerate(ok):
-        ax.annotate(f"{ratio[i]*100:.0f}%", (i, ratio[i]), textcoords="offset points",
-                    xytext=(0, 6), ha="center", fontsize=8)
+        ax.annotate(
+            f"{ratio[i] * 100:.0f}%",
+            (i, ratio[i]),
+            textcoords="offset points",
+            xytext=(0, 6),
+            ha="center",
+            fontsize=8,
+        )
     ax.set_xticks(range(len(ok)))
     ax.set_xticklabels([r["rung"] for r in ok], fontsize=8)
     ax.set_ylabel(r"$|D_{QW}|/|D_{QW}^{\mathrm{hist}}|$")

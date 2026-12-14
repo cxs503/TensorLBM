@@ -20,7 +20,7 @@ figures, and make_evidence_pack.py injects the numbers into the markdown.
 
 Repro::
 
-    OMP_NUM_THREADS=1 TL_THREADS=1 python papers/tensorlbm-gpu-bench/pareto_sweep.py
+    OMP_NUM_THREADS=1 TL_THREADS=1 python development/verification/tensorlbm_gpu_bench/pareto_sweep.py
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO_ROOT = HERE.parents[1]
+REPO_ROOT = HERE.parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 import torch  # noqa: E402
@@ -43,9 +43,9 @@ from tensorlbm.gpu_core_path import (  # noqa: E402
     run_taylor_green_case,
 )
 
-OUT = HERE
-FIG = HERE / "figs"
-FIG.mkdir(exist_ok=True)
+OUT = REPO_ROOT / "outputs/tensorlbm-gpu-bench"
+FIG = OUT / "figs"
+ARCHIVED_POINTS = REPO_ROOT / "benchmarks/t2_gpu_core_path/evidence/m32092/pareto_points.jsonl"
 
 # fixed step budget for all channel cases (steady_tol early-stops when reached)
 CHANNEL_STEPS = 1500
@@ -57,40 +57,52 @@ def sweep_channel(nys=(18, 34, 66), precs=("FP64FP64", "FP32FP32", "FP32FP16")) 
         for prec in precs:
             lossy = prec == "FP32FP16"
             cfg = GPUCorePathConfig(
-                ny=ny, tau=0.8, steps=CHANNEL_STEPS, init="parabolic",
-                precision=prec, backend="eager", allow_lossy_store=lossy,
+                ny=ny,
+                tau=0.8,
+                steps=CHANNEL_STEPS,
+                init="parabolic",
+                precision=prec,
+                backend="eager",
+                allow_lossy_store=lossy,
                 label=f"ch_ny{ny}_{prec}",
             )
             t0 = time.perf_counter()
-            row = run_channel_case(cfg, check_every=100, steady_tol=0.0)  # fixed budget, no early stop
+            row = run_channel_case(
+                cfg, check_every=100, steady_tol=0.0
+            )  # fixed budget, no early stop
             wall = time.perf_counter() - t0
             cells = cfg.nx * cfg.ny * cfg.nz
-            rows.append({
-                "case": "channel",
-                "ny": ny,
-                "H": ny - 2,
-                "precision": prec,
-                "lossy_store": lossy,
-                "tau": 0.8,
-                "cells": cells,
-                "steps": row["steps"],
-                "steady_at_step": row["steady_at_step"],
-                "u_max_err_pct": 100.0 * row["u_max_rel_err"],
-                "profile_l2_pct": 100.0 * row["profile_rel_l2"],
-                "mass_drift": row["mass_drift"],
-                "mlups": row["mlups"],
-                "elapsed_s": row["elapsed_s"],
-                "wall_s": wall,
-                "cell_steps": cells * row["steps"],
-                "u_max_ref": row["u_max_ref"],
-                "u_max_got": row["u_max_got"],
-                "y": row["y"],
-                "u_got": row["u_got"],
-                "u_ref": row["u_ref"],
-            })
-            print(f"channel ny={ny} {prec}: err {rows[-1]['u_max_err_pct']:.3f}% "
-                  f"mlups {rows[-1]['mlups']:.3f} wall {wall:.1f}s "
-                  f"steps {row['steps']} steady@{row['steady_at_step']}", flush=True)
+            rows.append(
+                {
+                    "case": "channel",
+                    "ny": ny,
+                    "H": ny - 2,
+                    "precision": prec,
+                    "lossy_store": lossy,
+                    "tau": 0.8,
+                    "cells": cells,
+                    "steps": row["steps"],
+                    "steady_at_step": row["steady_at_step"],
+                    "u_max_err_pct": 100.0 * row["u_max_rel_err"],
+                    "profile_l2_pct": 100.0 * row["profile_rel_l2"],
+                    "mass_drift": row["mass_drift"],
+                    "mlups": row["mlups"],
+                    "elapsed_s": row["elapsed_s"],
+                    "wall_s": wall,
+                    "cell_steps": cells * row["steps"],
+                    "u_max_ref": row["u_max_ref"],
+                    "u_max_got": row["u_max_got"],
+                    "y": row["y"],
+                    "u_got": row["u_got"],
+                    "u_ref": row["u_ref"],
+                }
+            )
+            print(
+                f"channel ny={ny} {prec}: err {rows[-1]['u_max_err_pct']:.3f}% "
+                f"mlups {rows[-1]['mlups']:.3f} wall {wall:.1f}s "
+                f"steps {row['steps']} steady@{row['steady_at_step']}",
+                flush=True,
+            )
     return rows
 
 
@@ -99,32 +111,44 @@ def sweep_taylor_green() -> list[dict]:
     for nx in (32, 64):
         for tau in (0.6, 0.9):
             cfg = GPUCorePathConfig(
-                nx=nx, ny=nx, nz=8, tau=tau, init="taylor_green", tg_u0=0.02,
-                steps=600, precision="FP32FP32", backend="eager",
+                nx=nx,
+                ny=nx,
+                nz=8,
+                tau=tau,
+                init="taylor_green",
+                tg_u0=0.02,
+                steps=600,
+                precision="FP32FP32",
+                backend="eager",
                 label=f"tg_nx{nx}_tau{tau}",
             )
             t0 = time.perf_counter()
             row = run_taylor_green_case(cfg, samples=4)
             wall = time.perf_counter() - t0
             cells = cfg.nx * cfg.ny * cfg.nz
-            rows.append({
-                "case": "taylor_green",
-                "nx": nx,
-                "tau": tau,
-                "nu": cfg.nu,
-                "precision": "FP32FP32",
-                "cells": cells,
-                "steps": row["steps"],
-                "ke0_err_pct": 100.0 * row["ke0_rel_err"],
-                "max_ke_err_pct": 100.0 * row["max_rel_err"],
-                "mlups": row["mlups"],
-                "elapsed_s": row["elapsed_s"],
-                "wall_s": wall,
-                "cell_steps": cells * row["steps"],
-                "samples": row["samples"],
-            })
-            print(f"tg nx={nx} tau={tau}: max KE err {rows[-1]['max_ke_err_pct']:.3f}% "
-                  f"mlups {rows[-1]['mlups']:.3f} wall {wall:.1f}s", flush=True)
+            rows.append(
+                {
+                    "case": "taylor_green",
+                    "nx": nx,
+                    "tau": tau,
+                    "nu": cfg.nu,
+                    "precision": "FP32FP32",
+                    "cells": cells,
+                    "steps": row["steps"],
+                    "ke0_err_pct": 100.0 * row["ke0_rel_err"],
+                    "max_ke_err_pct": 100.0 * row["max_rel_err"],
+                    "mlups": row["mlups"],
+                    "elapsed_s": row["elapsed_s"],
+                    "wall_s": wall,
+                    "cell_steps": cells * row["steps"],
+                    "samples": row["samples"],
+                }
+            )
+            print(
+                f"tg nx={nx} tau={tau}: max KE err {rows[-1]['max_ke_err_pct']:.3f}% "
+                f"mlups {rows[-1]['mlups']:.3f} wall {wall:.1f}s",
+                flush=True,
+            )
     return rows
 
 
@@ -149,6 +173,7 @@ def pareto(points: list[dict], err_key: str, cost_key: str) -> list[int]:
 
 def figures(channel: list[dict], tg: list[dict], front_ch: list[int]) -> list[str]:
     import matplotlib
+
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
@@ -158,19 +183,33 @@ def figures(channel: list[dict], tg: list[dict], front_ch: list[int]) -> list[st
     fig, ax = plt.subplots(figsize=(5.6, 4.2))
     for i, r in enumerate(channel):
         on = i in front_ch
-        ax.scatter(r["u_max_err_pct"], r["wall_s"],
-                   s=90 if on else 40,
-                   color="tab:red" if on else "0.6",
-                   edgecolor="k", zorder=3 if on else 2,
-                   label="Pareto-optimal" if on and i == front_ch[0] else None)
-        ax.annotate(f"ny{r['ny']}/{r['precision'][:2]}",
-                    (r["u_max_err_pct"], r["wall_s"]),
-                    textcoords="offset points", xytext=(4, 4), fontsize=6.5)
+        ax.scatter(
+            r["u_max_err_pct"],
+            r["wall_s"],
+            s=90 if on else 40,
+            color="tab:red" if on else "0.6",
+            edgecolor="k",
+            zorder=3 if on else 2,
+            label="Pareto-optimal" if on and i == front_ch[0] else None,
+        )
+        ax.annotate(
+            f"ny{r['ny']}/{r['precision'][:2]}",
+            (r["u_max_err_pct"], r["wall_s"]),
+            textcoords="offset points",
+            xytext=(4, 4),
+            fontsize=6.5,
+        )
     # connect the frontier in cost order
     f = [channel[i] for i in sorted(front_ch, key=lambda i: channel[i]["wall_s"])]
     if len(f) > 1:
-        ax.plot([p["u_max_err_pct"] for p in f], [p["wall_s"] for p in f],
-                "r-", lw=1.2, alpha=0.6, zorder=1)
+        ax.plot(
+            [p["u_max_err_pct"] for p in f],
+            [p["wall_s"] for p in f],
+            "r-",
+            lw=1.2,
+            alpha=0.6,
+            zorder=1,
+        )
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlabel("u_max error vs analytic (%)")
@@ -205,10 +244,20 @@ def figures(channel: list[dict], tg: list[dict], front_ch: list[int]) -> list[st
     fig, ax = plt.subplots(figsize=(5.2, 4.0))
     for r in tg:
         steps = [s["step"] for s in r["samples"]]
-        ax.semilogy(steps, [s["ke_ref"] for s in r["samples"]], "k--", lw=1.0,
-                    label=f"exact (nx={r['nx']}, tau={r['tau']})")
-        ax.semilogy(steps, [s["ke_got"] for s in r["samples"]], "o-", ms=3,
-                    label=f"core path (nx={r['nx']}, tau={r['tau']})")
+        ax.semilogy(
+            steps,
+            [s["ke_ref"] for s in r["samples"]],
+            "k--",
+            lw=1.0,
+            label=f"exact (nx={r['nx']}, tau={r['tau']})",
+        )
+        ax.semilogy(
+            steps,
+            [s["ke_got"] for s in r["samples"]],
+            "o-",
+            ms=3,
+            label=f"core path (nx={r['nx']}, tau={r['tau']})",
+        )
     ax.set_xlabel("step")
     ax.set_ylabel("mean kinetic energy")
     ax.set_title("Taylor-Green decay vs exact solution (FP32)")
@@ -246,15 +295,19 @@ def figures(channel: list[dict], tg: list[dict], front_ch: list[int]) -> list[st
 
 def main() -> int:
     import argparse
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--case", choices=["channel", "tg", "merge"], default="channel")
     ap.add_argument("--ny", default="", help="comma list, e.g. 18 or 66")
     ap.add_argument("--prec", default="", help="comma list, e.g. FP64FP64,FP32FP32")
     args = ap.parse_args()
+    OUT.mkdir(parents=True, exist_ok=True)
     t_start = time.perf_counter()
 
     if args.case == "merge":
-        pts = [json.loads(l) for l in (OUT / "pareto_points.jsonl").read_text().splitlines() if l.strip()]
+        points = OUT / "pareto_points.jsonl"
+        source = points if points.is_file() else ARCHIVED_POINTS
+        pts = [json.loads(line) for line in source.read_text().splitlines() if line.strip()]
         ch = [r for r in pts if r["case"] == "channel"]
         tg = [r for r in pts if r["case"] == "taylor_green"]
     elif args.case == "channel":
@@ -273,7 +326,10 @@ def main() -> int:
                 f.write(json.dumps(r) + "\n")
 
     if args.case != "merge":
-        print(f"chunk done: {len(ch) + len(tg)} points, {time.perf_counter() - t_start:.1f}s", flush=True)
+        print(
+            f"chunk done: {len(ch) + len(tg)} points, {time.perf_counter() - t_start:.1f}s",
+            flush=True,
+        )
         return 0
 
     # ---- merge: frontier + figures + payload ----
@@ -283,14 +339,14 @@ def main() -> int:
     front_mlups = pareto(ch, "u_max_err_pct", "inv_mlups") if ch else []
 
     payload = {
-        "generated_by": "papers/tensorlbm-gpu-bench/pareto_sweep.py",
+        "generated_by": "development/verification/tensorlbm_gpu_bench/pareto_sweep.py",
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "design": {
             "case_a": "channel Poiseuille, analytic parabola reference, tau=0.8, "
-                      "init=parabolic, eager, fixed 1500-step budget (no early stop)",
+            "init=parabolic, eager, fixed 1500-step budget (no early stop)",
             "case_b": "Taylor-Green 2D-in-3D, exact KE decay reference, FP32FP32, eager, 600 steps",
             "axes": "accuracy = u_max_rel_err / max KE rel_err (percent); "
-                    "efficiency = MLUPS and wall-clock cost (s)",
+            "efficiency = MLUPS and wall-clock cost (s)",
             "frontier_rule": "non-dominated under (minimize error, minimize cost)",
         },
         "channel": ch,
@@ -305,12 +361,19 @@ def main() -> int:
             "wall_clock_s": time.perf_counter() - t_start,
         },
     }
+    FIG.mkdir(exist_ok=True)
     payload["figures"] = figures(ch, tg, front_ch)
     out = OUT / "pareto.json"
     out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(f"wrote {out.relative_to(REPO_ROOT)}", flush=True)
-    print("frontier (wall):", [f"ny{ch[i]['ny']}/{ch[i]['precision']}" for i in front_ch], flush=True)
-    print("frontier (mlups):", [f"ny{ch[i]['ny']}/{ch[i]['precision']}" for i in front_mlups], flush=True)
+    print(
+        "frontier (wall):", [f"ny{ch[i]['ny']}/{ch[i]['precision']}" for i in front_ch], flush=True
+    )
+    print(
+        "frontier (mlups):",
+        [f"ny{ch[i]['ny']}/{ch[i]['precision']}" for i in front_mlups],
+        flush=True,
+    )
     return 0
 
 

@@ -75,8 +75,9 @@ WALL_Y = -0.5
 WALL_Y_SENSITIVITY = (-1.0, -0.5, 0.0)
 
 
-def equilibrate(cfg: WallOrderWettingConfig, radius: float, iters: int,
-                omega: float, check_every: int = 2000) -> tuple[torch.Tensor, dict]:
+def equilibrate(
+    cfg: WallOrderWettingConfig, radius: float, iters: int, omega: float, check_every: int = 2000
+) -> tuple[torch.Tensor, dict]:
     """Mass-conserving Allen-Cahn descent to the static free-energy minimum.
 
     ``psi <- psi - omega (mu - <mu>)`` with the wall ghost rows in the chemical
@@ -91,7 +92,7 @@ def equilibrate(cfg: WallOrderWettingConfig, radius: float, iters: int,
     for _ in range(iters // check_every):
         for _ in range(check_every):
             _gx, _gy, lap = grad_laplacian(psi, cfg.psi_wall, cfg.psi_wall_top_value)
-            mu = cfg.a * psi * (psi ** 2 - 1.0) - cfg.kappa * lap
+            mu = cfg.a * psi * (psi**2 - 1.0) - cfg.kappa * lap
             psi = psi - omega * (mu - mu.mean())
         drift = float((psi - prev).abs().max())
         prev = psi.clone()
@@ -109,28 +110,45 @@ def equilibrate(cfg: WallOrderWettingConfig, radius: float, iters: int,
 FIELDS: dict[str, "torch.Tensor"] = {}
 
 
-def run_arm(psi_w: float, xi: float, ny: int, nx: int, radius: float, steps: int,
-            sigma: float, omega: float, psi_top: float) -> dict:
-    cfg = WallOrderWettingConfig(ny=ny, nx=nx, psi_wall=psi_w, psi_wall_top=psi_top,
-                                 interface_width=xi, surface_tension=sigma)
+def run_arm(
+    psi_w: float,
+    xi: float,
+    ny: int,
+    nx: int,
+    radius: float,
+    steps: int,
+    sigma: float,
+    omega: float,
+    psi_top: float,
+) -> dict:
+    cfg = WallOrderWettingConfig(
+        ny=ny,
+        nx=nx,
+        psi_wall=psi_w,
+        psi_wall_top=psi_top,
+        interface_width=xi,
+        surface_tension=sigma,
+    )
     t0 = time.time()
     psi, info = equilibrate(cfg, radius, steps, omega)
     FIELDS[f"{psi_w:+.2f}"] = psi.detach().to(torch.float32).cpu()
     theta_ref = math.degrees(analytic_contact_angle(psi_w))
 
-    meas = contact_angle_from_field(psi, wall_y=WALL_Y, psi_wall=psi_w,
-                                    interface_width=xi, centre_x=nx / 2.0)
+    meas = contact_angle_from_field(
+        psi, wall_y=WALL_Y, psi_wall=psi_w, interface_width=xi, centre_x=nx / 2.0
+    )
     sens = {}
     for wy in WALL_Y_SENSITIVITY:
-        m = contact_angle_from_field(psi, wall_y=wy, psi_wall=psi_w,
-                                     interface_width=xi, centre_x=nx / 2.0)
+        m = contact_angle_from_field(
+            psi, wall_y=wy, psi_wall=psi_w, interface_width=xi, centre_x=nx / 2.0
+        )
         sens[f"{wy:+.1f}"] = {
             "theta_circle_deg": m["theta_circle_deg"],
             "theta_cap_deg": m["theta_cap_deg"],
         }
 
-    theta = meas["theta_circle_deg"]           # primary (geometric tangent)
-    theta_cap = meas["theta_cap_deg"]          # cross-check (sharp-cap inversion)
+    theta = meas["theta_circle_deg"]  # primary (geometric tangent)
+    theta_cap = meas["theta_cap_deg"]  # cross-check (sharp-cap inversion)
     theta_mean = 0.5 * (theta + theta_cap) if math.isfinite(theta_cap) else float("nan")
     rel = abs(theta - theta_ref) / theta_ref if theta_ref > 0 else float("nan")
     rel_cap = abs(theta_cap - theta_ref) / theta_ref if theta_ref > 0 else float("nan")
@@ -143,16 +161,26 @@ def run_arm(psi_w: float, xi: float, ny: int, nx: int, radius: float, steps: int
         "theta_mean_deg": theta_mean,
         "rel_error": rel,
         "rel_error_cap_crosscheck": rel_cap,
-        "rel_error_mean_crosscheck": (abs(theta_mean - theta_ref) / theta_ref
-                                      if theta_ref > 0 else float("nan")),
+        "rel_error_mean_crosscheck": (
+            abs(theta_mean - theta_ref) / theta_ref if theta_ref > 0 else float("nan")
+        ),
         "in_validated_window": abs(psi_w) <= CASE["tolerance"]["extra"]["window_abs_psi_max"],
         "measurement": {k: v for k, v in meas.items()},
         "wall_plane_sensitivity": sens,
         "solver": info,
         "elapsed_s": time.time() - t0,
-        "params": {"xi": xi, "sigma": sigma, "a": cfg.a, "kappa": cfg.kappa,
-                   "omega": omega, "ny": ny, "nx": nx, "radius": radius,
-                   "psi_wall_top": psi_top, "steps": steps},
+        "params": {
+            "xi": xi,
+            "sigma": sigma,
+            "a": cfg.a,
+            "kappa": cfg.kappa,
+            "omega": omega,
+            "ny": ny,
+            "nx": nx,
+            "radius": radius,
+            "psi_wall_top": psi_top,
+            "steps": steps,
+        },
     }
 
 
@@ -165,19 +193,26 @@ def main() -> None:
     ap.add_argument("--radius", type=float, default=float(CASE["params"]["drop_radius"]))
     ap.add_argument("--sigma", type=float, default=float(CASE["params"]["surface_tension"]))
     ap.add_argument("--omega", type=float, default=float(CASE["params"]["descent_omega"]))
-    ap.add_argument("--psi_wall_top", type=float,
-                    default=float(CASE["params"]["psi_wall_top"]))
+    ap.add_argument("--psi_wall_top", type=float, default=float(CASE["params"]["psi_wall_top"]))
     ap.add_argument("--out", type=str, default=str(HERE))
-    ap.add_argument("--no-save-fields", dest="save_fields", action="store_false",
-                    default=True,
-                    help="do not write fields_psi.pt (level-set fields of every arm)")
+    ap.add_argument(
+        "--no-save-fields",
+        dest="save_fields",
+        action="store_false",
+        default=True,
+        help="do not write fields_psi.pt (level-set fields of every arm)",
+    )
     # `--psi_w -0.5,-0.35,...` (the form in case.json) looks like an option to
     # argparse; fold the value into `--psi_w=...` so the documented command works
     # verbatim.
     argv = sys.argv[1:]
     for i, tok in enumerate(argv):
-        if tok == "--psi_w" and i + 1 < len(argv) and argv[i + 1].startswith("-") \
-                and not argv[i + 1].startswith("--"):
+        if (
+            tok == "--psi_w"
+            and i + 1 < len(argv)
+            and argv[i + 1].startswith("-")
+            and not argv[i + 1].startswith("--")
+        ):
             argv[i] = "--psi_w=" + argv[i + 1]
             del argv[i + 1]
             break
@@ -192,12 +227,24 @@ def main() -> None:
     arms = []
     for psi_w in psi_ws:
         print(f"equilibrating psi_w={psi_w:+.2f} ...", flush=True)
-        arm = run_arm(psi_w, args.xi, ny, nx, args.radius, args.steps, args.sigma,
-                      args.omega, args.psi_wall_top)
+        arm = run_arm(
+            psi_w,
+            args.xi,
+            ny,
+            nx,
+            args.radius,
+            args.steps,
+            args.sigma,
+            args.omega,
+            args.psi_wall_top,
+        )
         arms.append(arm)
-        print(f"  ref={arm['theta_ref_deg']:.3f}  circle={arm['theta_circle_deg']:.3f}"
-              f"  cap={arm['theta_cap_deg']:.3f}  rel_err={arm['rel_error']:.4f}"
-              f"  drift={arm['solver']['drift']:.2e}  ({arm['elapsed_s']:.0f}s)", flush=True)
+        print(
+            f"  ref={arm['theta_ref_deg']:.3f}  circle={arm['theta_circle_deg']:.3f}"
+            f"  cap={arm['theta_cap_deg']:.3f}  rel_err={arm['rel_error']:.4f}"
+            f"  drift={arm['solver']['drift']:.2e}  ({arm['elapsed_s']:.0f}s)",
+            flush=True,
+        )
 
     tol = float(CASE["tolerance"]["rel_tol"])
     window = [a for a in arms if a["in_validated_window"]]
@@ -213,13 +260,19 @@ def main() -> None:
         "case": CASE["code"],
         "mission_id": MISSION_ID,
         "config": {
-            "xi": args.xi, "box": [ny, nx], "radius": args.radius, "steps": args.steps,
-            "sigma": args.sigma, "omega": args.omega, "psi_wall_top": args.psi_wall_top,
+            "xi": args.xi,
+            "box": [ny, nx],
+            "radius": args.radius,
+            "steps": args.steps,
+            "sigma": args.sigma,
+            "omega": args.omega,
+            "psi_wall_top": args.psi_wall_top,
             "wall_plane_primary": WALL_Y,
             "integrator": "mass-conserving Allen-Cahn descent (same free energy / wall ghost rows)",
             "measurement_primary": "psi=0 level-set circle fit, cos(theta)=(y_wall-y_c)/R",
             "measurement_crosscheck": "Laplace cap inversion on the net cap area",
-            "dtype": "float64", "threads": THREADS,
+            "dtype": "float64",
+            "threads": THREADS,
         },
         "arms": arms,
     }
@@ -233,31 +286,40 @@ def main() -> None:
         "round": 2,
         "verdict": verdict_word,
         "case": CASE["code"],
-        "headline": (f"{verdict_word} — static contact angle theta(psi_w) vs analytic Young law, "
-                     f"{len(window)} window points (|psi_w|<=0.5) + psi_w=+0.7 diagnostic; "
-                     f"max rel_error {max(abs(a['rel_error']) for a in window):.3f} "
-                     f"(tolerance {tol}); all-six-points status {all_ok}"),
+        "headline": (
+            f"{verdict_word} — static contact angle theta(psi_w) vs analytic Young law, "
+            f"{len(window)} window points (|psi_w|<=0.5) + psi_w=+0.7 diagnostic; "
+            f"max rel_error {max(abs(a['rel_error']) for a in window):.3f} "
+            f"(tolerance {tol}); all-six-points status {all_ok}"
+        ),
         "ref": {str(a["psi_w"]): a["theta_ref_deg"] for a in arms},
         "got": {str(a["psi_w"]): a["theta_meas_deg"] for a in arms},
         "got_cap_crosscheck": {str(a["psi_w"]): a["theta_cap_deg"] for a in arms},
         "got_mean_of_estimators": {str(a["psi_w"]): a["theta_mean_deg"] for a in arms},
-        "rel_error_mean_crosscheck": {str(a["psi_w"]): a["rel_error_mean_crosscheck"] for a in arms},
+        "rel_error_mean_crosscheck": {
+            str(a["psi_w"]): a["rel_error_mean_crosscheck"] for a in arms
+        },
         "rel_error": {str(a["psi_w"]): a["rel_error"] for a in arms},
         "rel_error_cap_crosscheck": {str(a["psi_w"]): a["rel_error_cap_crosscheck"] for a in arms},
         "pass_window": {str(a["psi_w"]): bool(a["rel_error"] <= tol) for a in window},
         "pass_all_six_points": bool(all_ok),
         "tolerance": CASE["tolerance"],
-        "repro_cmd": (f"PYTHONPATH=src python3 benchmarks/LBM-CONTACT-ANGLE-WALL-ORDER/run.py "
-                      f"--psi_w {args.psi_w} --xi {args.xi} --box {args.box} "
-                      f"--steps {args.steps} --sigma {args.sigma} --omega {args.omega}"),
+        "repro_cmd": (
+            f"PYTHONPATH=src python3 benchmarks/LBM-CONTACT-ANGLE-WALL-ORDER/run.py "
+            f"--psi_w {args.psi_w} --xi {args.xi} --box {args.box} "
+            f"--steps {args.steps} --sigma {args.sigma} --omega {args.omega}"
+        ),
         "solver": {str(a["psi_w"]): a["solver"] for a in arms},
         "wall_plane_sensitivity": {str(a["psi_w"]): a["wall_plane_sensitivity"] for a in arms},
         "artifacts": ["results.json", "verdict.json", "docs/m32096/report.md"],
-        "compute": {"total_wall_seconds": total_elapsed, "threads": THREADS,
-                    "where": "8 threads; this run was submitted through the compute gate "
-                             "(cluster_queue), see provenance below",
-                    "provenance": "generated on the compute-gate node; the local worktree "
-                                  "shell has a 120 s wall-clock cap"},
+        "compute": {
+            "total_wall_seconds": total_elapsed,
+            "threads": THREADS,
+            "where": "8 threads; this run was submitted through the compute gate "
+            "(cluster_queue), see provenance below",
+            "provenance": "generated on the compute-gate node; the local worktree "
+            "shell has a 120 s wall-clock cap",
+        },
         "notes": (
             "Integrator: the D2Q9 free-energy LBM step of the same module cannot hold a static "
             "drop (spurious cs^2 grad(psi) diffusion in the g closure; measured psi_max 1.00 -> "
@@ -276,9 +338,11 @@ def main() -> None:
     for a in arms:
         flag = "PASS" if a["rel_error"] <= tol else "FAIL"
         win = "window" if a["in_validated_window"] else "diagnostic(out-of-window)"
-        print(f"  psi_w={a['psi_w']:+.2f} [{win:>26}] ref={a['theta_ref_deg']:7.3f}"
-              f" got={a['theta_meas_deg']:7.3f} cap={a['theta_cap_deg']:7.3f}"
-              f" rel={a['rel_error']:6.3f} {flag}")
+        print(
+            f"  psi_w={a['psi_w']:+.2f} [{win:>26}] ref={a['theta_ref_deg']:7.3f}"
+            f" got={a['theta_meas_deg']:7.3f} cap={a['theta_cap_deg']:7.3f}"
+            f" rel={a['rel_error']:6.3f} {flag}"
+        )
 
 
 if __name__ == "__main__":

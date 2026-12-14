@@ -47,10 +47,12 @@ from .wall_order_parameter_2d import (
     initialise_drop_on_wall,
     interface_points,
     macroscopics,
-    relax_to_equilibrium,
     model_surface_tension,
+    relax_to_equilibrium,
     run_to_equilibrium,
     static_contact_angle,
+)
+from .wall_order_parameter_2d import (
     step as wall_order_step,
 )
 
@@ -72,10 +74,16 @@ __all__ = list(__all__) + [
 from . import two_impl_contact_angle as two_impl
 from .two_impl_contact_angle import (
     ARMS as CONTACT_ANGLE_ARMS,
+)
+from .two_impl_contact_angle import (
     measure_contact_angle as measure_contact_angle_two_impl,
+)
+from .two_impl_contact_angle import (
     psi_wall_from_angle,
-    run_arm as run_contact_angle_arm,
     wall_ghost_rows,
+)
+from .two_impl_contact_angle import (
+    run_arm as run_contact_angle_arm,
 )
 
 __all__ = list(__all__) + [

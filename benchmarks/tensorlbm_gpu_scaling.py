@@ -15,14 +15,13 @@ Usage
 # Force CPU mode (no CUDA):
     python benchmarks/tensorlbm_gpu_scaling.py --cpu
 
-Artifacts are written to papers/tensorlbm-gpu-bench/
+Run output is written to outputs/tensorlbm-gpu-bench/.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 import time
 from pathlib import Path
@@ -36,13 +35,12 @@ if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from tensorlbm.gpu_core_path import (  # noqa: E402
+    DistributedGPUCorePathSolver,
     GPUCorePathConfig,
     GPUCorePathSolver,
-    DistributedGPUCorePathSolver,
-    run_channel_case,
 )
 
-OUT = REPO_ROOT / "papers" / "tensorlbm-gpu-bench"
+OUT = REPO_ROOT / "outputs" / "tensorlbm-gpu-bench"
 
 
 def run_single_gpu_scaling(cfg: GPUCorePathConfig, steps: int) -> dict:
@@ -85,12 +83,19 @@ def run_distributed_scaling(
 
     # Initialize distributed
     if not torch.distributed.is_initialized():
-        torch.distributed.init_process_group(backend="nccl", init_method="env://",
-                                             rank=0, world_size=1)  # dummy for single rank
+        torch.distributed.init_process_group(
+            backend="nccl", init_method="env://", rank=0, world_size=1
+        )  # dummy for single rank
 
     cfg = GPUCorePathConfig(
-        nx=global_nx, ny=ny, nz=nz, tau=tau, steps=steps,
-        init="parabolic", precision="FP64FP64", backend="eager",
+        nx=global_nx,
+        ny=ny,
+        nz=nz,
+        tau=tau,
+        steps=steps,
+        init="parabolic",
+        precision="FP64FP64",
+        backend="eager",
         label=f"scaling_nx{global_nx}_ny{ny}_ws{world_size}",
     )
 
@@ -126,9 +131,17 @@ def test_strong_scaling(quick: bool = False) -> list[dict]:
     steps = 200 if quick else 500
 
     # Single GPU baseline
-    cfg = GPUCorePathConfig(nx=nx_base, ny=ny, nz=nz, tau=0.8, steps=steps,
-                            init="parabolic", precision="FP64FP64", backend="eager",
-                            label="strong_nx64_ny18")
+    cfg = GPUCorePathConfig(
+        nx=nx_base,
+        ny=ny,
+        nz=nz,
+        tau=0.8,
+        steps=steps,
+        init="parabolic",
+        precision="FP64FP64",
+        backend="eager",
+        label="strong_nx64_ny18",
+    )
     base = run_single_gpu_scaling(cfg, steps)
     base["scaling_type"] = "strong"
     base["nx"] = nx_base
@@ -152,23 +165,27 @@ def test_strong_scaling(quick: bool = False) -> list[dict]:
             res["nz"] = nz
             if res["status"] == "OK":
                 res["efficiency"] = res["mlups"] / base["mlups"] if base["mlups"] > 0 else 0.0
-                print(f"Strong scaling (ws={ws}): {res['mlups']:.2f} MLUPS, "
-                      f"efficiency={res['efficiency']:.2%}")
+                print(
+                    f"Strong scaling (ws={ws}): {res['mlups']:.2f} MLUPS, "
+                    f"efficiency={res['efficiency']:.2%}"
+                )
             else:
                 print(f"Strong scaling (ws={ws}): {res['status']} - {res.get('reason', '')}")
             results.append(res)
     else:
         print("Multi-GPU strong scaling skipped: no CUDA")
         for ws in [2, 4]:
-            results.append({
-                "scaling_type": "strong",
-                "nx": nx_base,
-                "ny": ny,
-                "nz": nz,
-                "world_size": ws,
-                "status": "SKIPPED",
-                "reason": "CUDA not available",
-            })
+            results.append(
+                {
+                    "scaling_type": "strong",
+                    "nx": nx_base,
+                    "ny": ny,
+                    "nz": nz,
+                    "world_size": ws,
+                    "status": "SKIPPED",
+                    "reason": "CUDA not available",
+                }
+            )
 
     return results
 
@@ -186,9 +203,17 @@ def test_weak_scaling(quick: bool = False) -> list[dict]:
 
     # Single rank baseline
     nx_base = nx_per_rank
-    cfg = GPUCorePathConfig(nx=nx_base, ny=ny, nz=nz, tau=0.8, steps=steps,
-                            init="parabolic", precision="FP64FP64", backend="eager",
-                            label="weak_nx16_ny18")
+    cfg = GPUCorePathConfig(
+        nx=nx_base,
+        ny=ny,
+        nz=nz,
+        tau=0.8,
+        steps=steps,
+        init="parabolic",
+        precision="FP64FP64",
+        backend="eager",
+        label="weak_nx16_ny18",
+    )
     base = run_single_gpu_scaling(cfg, steps)
     base["scaling_type"] = "weak"
     base["nx"] = nx_base
@@ -213,30 +238,39 @@ def test_weak_scaling(quick: bool = False) -> list[dict]:
             res["nz"] = nz
             if res["status"] == "OK":
                 res["efficiency"] = res["mlups"] / base["mlups"] if base["mlups"] > 0 else 0.0
-                print(f"Weak scaling (ws={ws}): {res['mlups']:.2f} MLUPS, "
-                      f"efficiency={res['efficiency']:.2%}")
+                print(
+                    f"Weak scaling (ws={ws}): {res['mlups']:.2f} MLUPS, "
+                    f"efficiency={res['efficiency']:.2%}"
+                )
             else:
                 print(f"Weak scaling (ws={ws}): {res['status']} - {res.get('reason', '')}")
             results.append(res)
     else:
         print("Multi-GPU weak scaling skipped: no CUDA")
         for ws in [2, 4]:
-            results.append({
-                "scaling_type": "weak",
-                "nx": nx_per_rank * ws,
-                "ny": ny,
-                "nz": nz,
-                "world_size": ws,
-                "status": "SKIPPED",
-                "reason": "CUDA not available",
-            })
+            results.append(
+                {
+                    "scaling_type": "weak",
+                    "nx": nx_per_rank * ws,
+                    "ny": ny,
+                    "nz": nz,
+                    "world_size": ws,
+                    "status": "SKIPPED",
+                    "reason": "CUDA not available",
+                }
+            )
 
     return results
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="TensorLBM GPU weak/strong scaling benchmark")
-    ap.add_argument("--quick", action="store_true", help="CI scale (shorter runs)")
+    run_size = ap.add_mutually_exclusive_group()
+    run_size.add_argument("--quick", action="store_true", help="CI scale (shorter runs)")
+    run_size.add_argument(
+        "--full", dest="quick", action="store_false", help="Use the default full run size"
+    )
+    ap.set_defaults(quick=False)
     ap.add_argument("--cpu", action="store_true", help="Force CPU mode (no CUDA)")
     ap.add_argument("--strong", action="store_true", help="Run strong scaling only")
     ap.add_argument("--weak", action="store_true", help="Run weak scaling only")

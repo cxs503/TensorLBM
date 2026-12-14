@@ -1,30 +1,42 @@
 """Exploration 4: save converged field + compare many angle estimators."""
-import math, sys
+
+import math
+import sys
+
 import numpy as np
 import torch
 
 sys.path.insert(0, "/root/tp-agent/work/m32096/src")
 from tensorlbm.wetting.wall_order_parameter_2d import (
-    WallOrderWettingConfig, grad_laplacian, initialise_drop_on_wall,
-    analytic_contact_angle, interface_points, _circle_fit,
+    WallOrderWettingConfig,
+    _circle_fit,
+    analytic_contact_angle,
+    grad_laplacian,
+    initialise_drop_on_wall,
+    interface_points,
 )
 
 torch.set_num_threads(8)
 
 
-def converge(pw, top=-1.0, ny=56, nx=80, xi=3.0, sigma=0.01, omega=2.0,
-             iters=30000, radius=16.0, cy=None):
-    cfg = WallOrderWettingConfig(ny=ny, nx=nx, psi_wall=pw, psi_wall_top=top,
-                                 interface_width=xi, surface_tension=sigma)
-    psi = initialise_drop_on_wall(cfg, radius=radius,
-                                 centre_y=radius + 0.5 if cy is None else cy)["g"].sum(0)
-    prev = psi.clone(); drift = float("nan")
+def converge(
+    pw, top=-1.0, ny=56, nx=80, xi=3.0, sigma=0.01, omega=2.0, iters=30000, radius=16.0, cy=None
+):
+    cfg = WallOrderWettingConfig(
+        ny=ny, nx=nx, psi_wall=pw, psi_wall_top=top, interface_width=xi, surface_tension=sigma
+    )
+    psi = initialise_drop_on_wall(cfg, radius=radius, centre_y=radius + 0.5 if cy is None else cy)[
+        "g"
+    ].sum(0)
+    prev = psi.clone()
+    drift = float("nan")
     for it in range(1, iters + 1):
         gx, gy, lap = grad_laplacian(psi, cfg.psi_wall, cfg.psi_wall_top_value)
-        mu = cfg.a * psi * (psi ** 2 - 1.0) - cfg.kappa * lap
+        mu = cfg.a * psi * (psi**2 - 1.0) - cfg.kappa * lap
         psi = psi - omega * (mu - mu.mean())
         if it % 2000 == 0:
-            drift = float((psi - prev).abs().max()); prev = psi.clone()
+            drift = float((psi - prev).abs().max())
+            prev = psi.clone()
     return psi, drift
 
 
@@ -34,7 +46,7 @@ def apex_of(psi, j, levels=(0.0,)):
     for lev in levels:
         cr = None
         for i in range(psi.shape[0] - 1, 1, -1):
-            a, b = float(col[i]), float(col[i - 1])   # scan downward
+            a, b = float(col[i]), float(col[i - 1])  # scan downward
             if (a - lev) * (b - lev) <= 0 and a != b:
                 cr = (i - 1) + (lev - b) / (a - b)
                 break
@@ -57,7 +69,7 @@ def measure_all(psi, xi, wall_planes=(-1.0, -0.5, 0.0)):
             th = math.degrees(math.acos(max(-1.0, min(1.0, (wp - yc) / R))))
             # fit residual
             rr = np.sqrt((y[m] - yc) ** 2 + (x[m] - xc) ** 2)
-            res[f"circ@{wp}|thr{thr/xi:.1f}xi"] = (th, R, yc, float(np.abs(rr - R).max()))
+            res[f"circ@{wp}|thr{thr / xi:.1f}xi"] = (th, R, yc, float(np.abs(rr - R).max()))
     # area / film
     w = (psi + 1.0) * 0.5
     edge = 6
@@ -73,16 +85,20 @@ def measure_all(psi, xi, wall_planes=(-1.0, -0.5, 0.0)):
             if a is None:
                 continue
             h = a - wp
-            target = area / h ** 2
+            target = area / h**2
+
             def f(th, t=target):
                 return (th - math.sin(th) * math.cos(th)) / (1 - math.cos(th)) ** 2 - t
+
             lo, hi = 1e-6, math.pi - 1e-6
             if not (f(lo) > 0 >= f(hi)):
                 continue
             for _ in range(200):
                 mid = 0.5 * (lo + hi)
-                if f(mid) > 0: lo = mid
-                else: hi = mid
+                if f(mid) > 0:
+                    lo = mid
+                else:
+                    hi = mid
             res[f"cap@{wp}|lev{lev}"] = math.degrees(0.5 * (lo + hi))
     # geometric: base radius + apex height (spherical cap)
     for wp in (-1.0, -0.5, 0.0):

@@ -39,8 +39,17 @@ from tensorlbm.wetting.wall_order_parameter_2d import (  # noqa: E402
 )
 
 THREADS = 8
-BASE = dict(ny=56, nx=80, radius=16.0, interface_width=3.0, surface_tension=0.05,
-            psi_wall_top=-1.0, iterations=30000, omega=2.0, wall_y=-0.5)
+BASE = dict(
+    ny=56,
+    nx=80,
+    radius=16.0,
+    interface_width=3.0,
+    surface_tension=0.05,
+    psi_wall_top=-1.0,
+    iterations=30000,
+    omega=2.0,
+    wall_y=-0.5,
+)
 
 
 def one(tag: str, psi_w: float, **over) -> dict:
@@ -59,13 +68,28 @@ def one(tag: str, psi_w: float, **over) -> dict:
         "rel_error_cap": res["rel_error_cap_crosscheck"],
         "drift": res["drift"],
         "mass_drift_rel": res["mass_drift_rel"],
-        "params": {k: kw[k] for k in ("ny", "nx", "radius", "interface_width",
-                                      "surface_tension", "iterations", "omega")},
-        "a": res["a"], "kappa": res["kappa"],
+        "params": {
+            k: kw[k]
+            for k in (
+                "ny",
+                "nx",
+                "radius",
+                "interface_width",
+                "surface_tension",
+                "iterations",
+                "omega",
+            )
+        },
+        "a": res["a"],
+        "kappa": res["kappa"],
         "wall_seconds": time.time() - t0,
     }
-    print(json.dumps({k: row[k] for k in ("tag", "theta_circle_deg", "theta_cap_deg",
-                                         "rel_error", "drift")}), flush=True)
+    print(
+        json.dumps(
+            {k: row[k] for k in ("tag", "theta_circle_deg", "theta_cap_deg", "rel_error", "drift")}
+        ),
+        flush=True,
+    )
     return row
 
 
@@ -89,9 +113,13 @@ def main() -> None:
     rows.append(one("sigma0.01_psi0", 0.0, surface_tension=0.01))
     rows.append(one("sigma0.01_psi0.5", 0.5, surface_tension=0.01))
 
-    out = {"case": "LBM-CONTACT-ANGLE-WALL-ORDER", "mission_id": "m32096",
-           "base_config": BASE, "rows": rows,
-           "total_wall_seconds": sum(r["wall_seconds"] for r in rows)}
+    out = {
+        "case": "LBM-CONTACT-ANGLE-WALL-ORDER",
+        "mission_id": "m32096",
+        "base_config": BASE,
+        "rows": rows,
+        "total_wall_seconds": sum(r["wall_seconds"] for r in rows),
+    }
     (HERE / "sensitivity.json").write_text(json.dumps(out, indent=2))
     print("wrote", HERE / "sensitivity.json", flush=True)
 

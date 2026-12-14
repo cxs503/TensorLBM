@@ -1,0 +1,28 @@
+{
+  "scope": "Archived CPU/eager Pareto data and a separate T2 benchmark output with its CUDA availability probe. No current scientific acceptance is asserted.",
+  "criteria": {
+    "protocol": "Historical channel and Taylor–Green core-path comparisons with per-row measured metrics and recorded execution scope."
+  },
+  "source": [
+    "benchmarks/t2_gpu_core_path/bench.py",
+    "src/tensorlbm/gpu_core_path.py",
+    "development/verification/tensorlbm_gpu_bench/gen_evidence_pack.py",
+    "development/verification/tensorlbm_gpu_bench/make_evidence_pack.py",
+    "development/verification/tensorlbm_gpu_bench/pareto_sweep.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/t2_gpu_core_path/README.md",
+    "development/verification/tensorlbm_gpu_bench/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/t2_gpu_core_path/evidence/m32090/bench_full.json",
+    "benchmarks/t2_gpu_core_path/evidence/m32092/pareto.json",
+    "benchmarks/t2_gpu_core_path/evidence/m32092/pareto_points.jsonl"
+  ],
+  "evidence": [
+    "benchmarks/t2_gpu_core_path/evidence/m32090/gpu_probe.json",
+    "docs/architecture/migrations/papers-root-followup-m32090-m32092-2026-12-14.json"
+  ]
+}

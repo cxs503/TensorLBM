@@ -1,0 +1,35 @@
+{
+  "scope": "Historical CPU baselines for the weak and strong scaling configurations. The archived run had no CUDA devices. Multi-GPU measurements remain unavailable.",
+  "criteria": {
+    "strong_scaling": "Fixed total grid of 64 × 18 × 8 with 1, 2, and 4 ranks.",
+    "weak_scaling": "Fixed grid per rank of 16 × 18 × 8 with 1, 2, and 4 ranks.",
+    "recorded_metrics": [
+      "elapsed_s",
+      "mlups",
+      "efficiency"
+    ],
+    "measured_ranks": [
+      1
+    ],
+    "skipped_ranks": [
+      2,
+      4
+    ]
+  },
+  "source": [
+    "benchmarks/tensorlbm_gpu_scaling.py",
+    "src/tensorlbm/gpu_core_path.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/tensorlbm_gpu_scaling/README.md",
+    "docs/reports/tensorlbm-gpu-bench/evidence_pack.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/tensorlbm_gpu_scaling/evidence/scaling_results.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/papers-root-reentry-m32087-m32091-2026-12-14.json"
+  ]
+}

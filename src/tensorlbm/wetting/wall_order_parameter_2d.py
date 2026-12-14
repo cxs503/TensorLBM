@@ -66,8 +66,8 @@ Pooley & Furtado 2008).
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
-from typing import Dict, List, Sequence, Tuple
+from dataclasses import dataclass
+from typing import Dict, List, Tuple
 
 import torch
 
@@ -315,7 +315,9 @@ def _order_parameter_equilibrium(
     """
     w = torch.tensor(W, dtype=psi.dtype).view(9, 1, 1)
     if cfg.closure == "zero_second_moment":
-        c_sq = torch.tensor([EX[i] ** 2 + EY[i] ** 2 for i in range(9)], dtype=psi.dtype).view(9, 1, 1)
+        c_sq = torch.tensor([EX[i] ** 2 + EY[i] ** 2 for i in range(9)], dtype=psi.dtype).view(
+            9, 1, 1
+        )
         shape_i = w * (2.0 - 0.5 * c_sq / CS2)  # sums to 1, second moment zero
     else:
         shape_i = w
@@ -333,7 +335,9 @@ def _order_parameter_equilibrium(
             extra = w * mu_term.unsqueeze(0)
             extra[0] = -(1.0 - W[0]) * mu_term
         elif cfg.closure in ("isotropic", "zero_second_moment"):
-            c_sq = torch.tensor([EX[i] ** 2 + EY[i] ** 2 for i in range(9)], dtype=psi.dtype).view(9, 1, 1)
+            c_sq = torch.tensor([EX[i] ** 2 + EY[i] ** 2 for i in range(9)], dtype=psi.dtype).view(
+                9, 1, 1
+            )
             extra = w * mu_term.unsqueeze(0) * (c_sq / CS2 - 2.0)
         else:  # pragma: no cover - guarded by the config dataclass
             raise ValueError("unknown closure %r" % (cfg.closure,))
@@ -395,8 +399,11 @@ def step(state: Dict[str, torch.Tensor], cfg: WallOrderWettingConfig) -> Dict[st
     force_i = (
         (1.0 - 0.5 / cfg.tau_f)
         * w
-        * (3.0 * ((ex - ux.unsqueeze(0)) * fx.unsqueeze(0) + (ey - uy.unsqueeze(0)) * fy.unsqueeze(0))
-           + 9.0 * cu * (ex * fx.unsqueeze(0) + ey * fy.unsqueeze(0)))
+        * (
+            3.0
+            * ((ex - ux.unsqueeze(0)) * fx.unsqueeze(0) + (ey - uy.unsqueeze(0)) * fy.unsqueeze(0))
+            + 9.0 * cu * (ex * fx.unsqueeze(0) + ey * fy.unsqueeze(0))
+        )
     )
     f_post = f - (f - feq) / cfg.tau_f + force_i
 
@@ -434,7 +441,9 @@ def relax_to_equilibrium(
     ``psi_wall`` (lower) / ``psi_wall_top`` (upper) and enter both the isotropic
     gradient and the isotropic Laplacian of ``psi``.
     """
-    psi = initialise_drop_on_wall(cfg, radius=radius, centre_y=centre_y, centre_x=centre_x)["g"].sum(dim=0)
+    psi = initialise_drop_on_wall(cfg, radius=radius, centre_y=centre_y, centre_x=centre_x)[
+        "g"
+    ].sum(dim=0)
     psi_prev_check = psi.clone()
     mass0 = float(psi.sum())
     converged = False
@@ -484,7 +493,9 @@ def interface_points(psi: torch.Tensor, level: float = 0.0) -> Tuple[torch.Tenso
     for i, j in ij.tolist():
         t = dev[i, j] / (dev[i, j] - dev[i + 1, j])
         pts.append((float(i + t), float(j)))
-    out = torch.tensor(pts, dtype=torch.float64) if pts else torch.zeros((0, 2), dtype=torch.float64)
+    out = (
+        torch.tensor(pts, dtype=torch.float64) if pts else torch.zeros((0, 2), dtype=torch.float64)
+    )
     return out
 
 
@@ -717,25 +728,32 @@ def static_contact_angle(
     ``cos(theta) = (3 psi_w - psi_w^3)/2`` (:func:`young_cos_theta`).
     """
     cfg = WallOrderWettingConfig(
-        ny=ny, nx=nx, psi_wall=psi_wall, psi_wall_top=psi_wall_top,
-        interface_width=interface_width, surface_tension=surface_tension,
-        mobility=0.1, dtype=dtype,
+        ny=ny,
+        nx=nx,
+        psi_wall=psi_wall,
+        psi_wall_top=psi_wall_top,
+        interface_width=interface_width,
+        surface_tension=surface_tension,
+        mobility=0.1,
+        dtype=dtype,
     )
-    psi = initialise_drop_on_wall(cfg, radius=radius, centre_y=radius + 0.5,
-                                  centre_x=centre_x)["g"].sum(dim=0)
+    psi = initialise_drop_on_wall(cfg, radius=radius, centre_y=radius + 0.5, centre_x=centre_x)[
+        "g"
+    ].sum(dim=0)
     mass0 = float(psi.sum())
     prev = psi.clone()
     drift = float("inf")
     for _ in range(max(1, int(iterations) // int(check_every))):
         for _ in range(int(check_every)):
             _gx, _gy, lap = grad_laplacian(psi, cfg.psi_wall, cfg.psi_wall_top_value)
-            mu = cfg.a * psi * (psi ** 2 - 1.0) - cfg.kappa * lap
+            mu = cfg.a * psi * (psi**2 - 1.0) - cfg.kappa * lap
             psi = psi - omega * (mu - mu.mean())
         drift = float((psi - prev).abs().max())
         prev = psi.clone()
 
-    meas = contact_angle_from_field(psi, wall_y=wall_y, psi_wall=psi_wall,
-                                   centre_x=centre_x, interface_width=interface_width)
+    meas = contact_angle_from_field(
+        psi, wall_y=wall_y, psi_wall=psi_wall, centre_x=centre_x, interface_width=interface_width
+    )
     theta_ref = math.degrees(analytic_contact_angle(psi_wall))
     theta = meas["theta_circle_deg"]
     out: Dict[str, float] = {
@@ -745,8 +763,9 @@ def static_contact_angle(
         "theta_cap_deg": meas["theta_cap_deg"],
         "theta_young_deg": theta_ref,
         "rel_error": abs(theta - theta_ref) / theta_ref if theta_ref > 0.0 else float("nan"),
-        "rel_error_cap_crosscheck": (abs(meas["theta_cap_deg"] - theta_ref) / theta_ref
-                                     if theta_ref > 0.0 else float("nan")),
+        "rel_error_cap_crosscheck": (
+            abs(meas["theta_cap_deg"] - theta_ref) / theta_ref if theta_ref > 0.0 else float("nan")
+        ),
         "iterations": float(iterations),
         "omega": float(omega),
         "drift": drift,

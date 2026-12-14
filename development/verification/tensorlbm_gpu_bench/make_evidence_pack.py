@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generate papers/tensorlbm-gpu-bench/evidence_pack.md from pareto.json.
+"""Generate outputs/tensorlbm-gpu-bench/pareto-evidence-pack.md from pareto.json.
 
 Every number in the markdown is injected from the machine-readable artifact
 (pareto.json); nothing is hand-typed.  Re-run after any sweep to refresh.
 
 Repro::
 
-    python papers/tensorlbm-gpu-bench/make_evidence_pack.py
+    python development/verification/tensorlbm_gpu_bench/make_evidence_pack.py
 """
 
 from __future__ import annotations
@@ -14,8 +14,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-d = json.loads((HERE / "pareto.json").read_text())
+REPO_ROOT = Path(__file__).resolve().parents[3]
+OUTPUT_DIR = REPO_ROOT / "outputs/tensorlbm-gpu-bench"
+archive = REPO_ROOT / "benchmarks/t2_gpu_core_path/evidence/m32092/pareto.json"
+current = OUTPUT_DIR / "pareto.json"
+source = current if current.is_file() else archive
+d = json.loads(source.read_text())
 ch = d["channel"]
 tg = d["taylor_green"]
 env = d["environment"]
@@ -32,8 +36,10 @@ def f3(x: float) -> str:
 
 
 # ---- channel table ----
-ch_lines = ["| # | ny (H) | precision | u_max err % | profile L2 % | MLUPS | wall s | steps | on frontier (wall) |",
-            "|---|--------|-----------|-------------|--------------|-------|--------|-------|--------------------|"]
+ch_lines = [
+    "| # | ny (H) | precision | u_max err % | profile L2 % | MLUPS | wall s | steps | on frontier (wall) |",
+    "|---|--------|-----------|-------------|--------------|-------|--------|-------|--------------------|",
+]
 for i, r in enumerate(ch):
     on = "★" if i in fw else ""
     ch_lines.append(
@@ -43,8 +49,10 @@ for i, r in enumerate(ch):
 ch_table = "\n".join(ch_lines)
 
 # ---- TG table ----
-tg_lines = ["| nx | τ | ν | max KE err % | MLUPS | wall s | <3% |",
-            "|----|---|---|--------------|-------|--------|-----|"]
+tg_lines = [
+    "| nx | τ | ν | max KE err % | MLUPS | wall s | <3% |",
+    "|----|---|---|--------------|-------|--------|-----|",
+]
 for r in tg:
     ok = "yes" if r["max_ke_err_pct"] < 3.0 else "**no**"
     tg_lines.append(
@@ -75,14 +83,16 @@ ch_max = max(r["u_max_err_pct"] for r in ch)
 ch_max_l2 = max(r["profile_l2_pct"] for r in ch)
 tg_max = max(r["max_ke_err_pct"] for r in tg)
 tg_over = [r for r in tg if r["max_ke_err_pct"] >= 3.0]
-tg_over_s = ", ".join(f"nx{r['nx']}/τ{r['tau']}={f3(r['max_ke_err_pct'])}%" for r in tg_over) or "none"
+tg_over_s = (
+    ", ".join(f"nx{r['nx']}/τ{r['tau']}={f3(r['max_ke_err_pct'])}%" for r in tg_over) or "none"
+)
 
 md = f"""# TensorLBM 精度-效率 Pareto 前沿证据包
 
-> 工件：`papers/tensorlbm-gpu-bench/evidence_pack.md`
-> 机器可读源：`papers/tensorlbm-gpu-bench/pareto.json`（本文件所有数字由
+> 工件：`outputs/tensorlbm-gpu-bench/pareto-evidence-pack.md`
+> 机器可读源：`{source.relative_to(REPO_ROOT)}`（本文件所有数字由
 > `make_evidence_pack.py` 从该 JSON 注入，零手抄）
-> 生成时间：{d['generated_at']} · torch {env['torch']} · CUDA {env['cuda_available']} · 线程 {env['threads']}
+> 生成时间：{d["generated_at"]} · torch {env["torch"]} · CUDA {env["cuda_available"]} · 线程 {env["threads"]}
 
 ## 1. 案例介绍（物理背景 / 几何 / 参数）
 
@@ -110,7 +120,7 @@ solid-free，half-way bounce-back 仅作用于两个 y 壁面）。本证据包�
    主前沿在 **(误差, 墙钟成本)** 平面；次前沿在 **(误差, 1/MLUPS)** 平面作对照。
 3. **落盘**：全部数字写入 `pareto.json`；`make_evidence_pack.py` 注入本文件；
    图由 matplotlib 生成于 `figs/`。
-4. **工具链**：PyTorch {env['torch']}（CPU，无 CUDA），单线程（OMP=TL=1），
+4. **工具链**：PyTorch {env["torch"]}（CPU，无 CUDA），单线程（OMP=TL=1），
    复现命令见 §5。
 
 **为何主前沿用墙钟成本而非 MLUPS**：本核心路径的 MLUPS 近似只随精度档变化
@@ -148,16 +158,16 @@ solid-free，half-way bounce-back 仅作用于两个 y 壁面）。本证据包�
 - **精度档权衡**：ny=34 下各档误差 + 吞吐（红线=3% 验收线）：`figs/precision_tiers.png`
 
 **前沿读法**：主前沿（误差-墙钟）非支配集 = **{{ {fw_names} }}**，构成一条单调
-权衡曲线——从 ny18/FP32（{f3(ch[1]['u_max_err_pct'])}% @ {ch[1]['wall_s']:.1f}s）到
-ny66/FP32（{f3(ch[7]['u_max_err_pct'])}% @ {ch[7]['wall_s']:.1f}s），**花约 3× 成本换约
+权衡曲线——从 ny18/FP32（{f3(ch[1]["u_max_err_pct"])}% @ {ch[1]["wall_s"]:.1f}s）到
+ny66/FP32（{f3(ch[7]["u_max_err_pct"])}% @ {ch[7]["wall_s"]:.1f}s），**花约 3× 成本换约
 200× 精度**。次前沿（误差-1/MLUPS）= {{ {fm_names} }}，如 §2 所述退化，仅作对照。
 
 ## 5. 注意点（坑 / 局限 / 适用范围）
 
-- **FP16 在 ny=18 的异常低误差（{f3(ch[2]['u_max_err_pct'])}%）是单次实现伪影**：
+- **FP16 在 ny=18 的异常低误差（{f3(ch[2]["u_max_err_pct"])}%）是单次实现伪影**：
   FP16 存储舍入（间距 ~3e-5）与低马赫算例每步动量增量同量级，在粗网格上阻尼了
   慢瞬态，使单次实现恰好更接近解析解。在 ny=34/66 上 FP16 明确劣化
-  （{f3(ch[5]['u_max_err_pct'])}% / {f3(ch[8]['u_max_err_pct'])}%，比 FP32 差 4–100×）。
+  （{f3(ch[5]["u_max_err_pct"])}% / {f3(ch[8]["u_max_err_pct"])}%，比 FP32 差 4–100×）。
   结论：**FP16 档只可作筛选/带宽受限场景，不可作生产精度档**；ny=18 的 FP16 点
   虽在主前沿上，应视为待多实现复核的伪影，不作为“FP16 更准”的证据。
 - **1500 步固定预算下所有臂 steady@None**（u_max 仍在 1e-5 级漂移）：误差含少量
@@ -170,9 +180,9 @@ ny66/FP32（{f3(ch[7]['u_max_err_pct'])}% @ {ch[7]['wall_s']:.1f}s），**花约
 - **solid-free 边界**：核心路径遇 solid mask 抛错，方腔 Re=100 vs Ghia 等含固壁
   算例 **NOT_SUPPORTED**，不在本前沿内。
 - **复现**（本机 CPU，分块各 <110s）：
-  `OMP_NUM_THREADS=1 TL_THREADS=1 python papers/tensorlbm-gpu-bench/pareto_sweep.py --case channel --ny 18`
+  `OMP_NUM_THREADS=1 TL_THREADS=1 python development/verification/tensorlbm_gpu_bench/pareto_sweep.py --case channel --ny 18`
   （`--ny 34/66`、`--prec ...` 分块），`--case tg`，最后 `--case merge` 出前沿+图，
-  再 `python papers/tensorlbm-gpu-bench/make_evidence_pack.py` 刷新本文件。
+  再 `python development/verification/tensorlbm_gpu_bench/make_evidence_pack.py` 刷新本文件。
 
 ## 6. 误差判定（关键量 vs 基准，逐项，显式回答是否 <3%）
 
@@ -185,15 +195,16 @@ ny66/FP32（{f3(ch[7]['u_max_err_pct'])}% @ {ch[7]['wall_s']:.1f}s），**花约
 | Taylor–Green 最大 KE 误差（4 点） | 精确衰减 | {f3(tg_max)}% | **部分**：超线点 = {tg_over_s} |
 
 - 算例 A 全部 9 点 u_max 与 L2 误差均 <3%（最大 {f3(ch_max)}%），**通过**。
-- 算例 B 4 点中 3 点 <3%；**nx32/τ0.9 = {f3(max(r['max_ke_err_pct'] for r in tg))}% 略超 3%**，
+- 算例 B 4 点中 3 点 <3%；**nx32/τ0.9 = {f3(max(r["max_ke_err_pct"] for r in tg))}% 略超 3%**，
   原因是 τ=0.9（ν 大、衰减慢）在 600 步预算内未充分发展，属步数预算不足而非精度档
-  缺陷（同分辨率 τ=0.6 仅 {f3(next(r['max_ke_err_pct'] for r in tg if r['nx']==32 and r['tau']==0.6))}%）。
+  缺陷（同分辨率 τ=0.6 仅 {f3(next(r["max_ke_err_pct"] for r in tg if r["nx"] == 32 and r["tau"] == 0.6))}%）。
   最细分辨率 nx=64 两点均 <0.35%，**通过**。
 - **总判定**：精度-效率 Pareto 前沿**清晰**——主前沿 4 点单调、FP32 全分辨率支配
   FP64、FP16 明确劣化（除已标注的 ny=18 伪影）。**honest 说明**：GPU/Triton/多卡
   侧为 WITHHELD，本前沿仅限 CPU/eager。
 """
 
-out = HERE / "evidence_pack.md"
+out = OUTPUT_DIR / "pareto-evidence-pack.md"
+out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(md, encoding="utf-8")
 print(f"wrote {out} ({len(md)} chars)")

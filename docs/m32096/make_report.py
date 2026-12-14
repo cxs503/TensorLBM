@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import base64
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -35,9 +34,16 @@ MISSION = "m32096"
 
 def lbm_defect() -> dict:
     """psi_max of a static drop under the free-energy LBM step (the defect)."""
-    cfg = WallOrderWettingConfig(ny=40, nx=56, psi_wall=0.0, psi_wall_top=-1.0,
-                                 interface_width=3.0, surface_tension=0.05,
-                                 tau_g=0.7, mobility=0.1)
+    cfg = WallOrderWettingConfig(
+        ny=40,
+        nx=56,
+        psi_wall=0.0,
+        psi_wall_top=-1.0,
+        interface_width=3.0,
+        surface_tension=0.05,
+        tau_g=0.7,
+        mobility=0.1,
+    )
     st = initialise_drop_on_wall(cfg, radius=12.0, centre_y=12.5)
     psi0 = st["g"].sum(0)
     marks = {0: float(psi0.max())}
@@ -50,50 +56,70 @@ def lbm_defect() -> dict:
     return {
         "psi_max_by_step": marks,
         "mass_drift_rel_at_3000": abs(float(psi3.sum()) - mass0) / abs(mass0),
-        "config": {"ny": 40, "nx": 56, "xi": 3.0, "sigma": 0.05, "tau_g": 0.7,
-                   "mobility": 0.1, "closure": "isotropic (default)"},
+        "config": {
+            "ny": 40,
+            "nx": 56,
+            "xi": 3.0,
+            "sigma": 0.05,
+            "tau_g": 0.7,
+            "mobility": 0.1,
+            "closure": "isotropic (default)",
+        },
     }
 
 
 def load() -> tuple[dict, dict, dict]:
-    return (json.loads((CASE / "results.json").read_text()),
-            json.loads((CASE / "verdict.json").read_text()),
-            json.loads((CASE / "sensitivity.json").read_text()))
+    return (
+        json.loads((CASE / "results.json").read_text()),
+        json.loads((CASE / "verdict.json").read_text()),
+        json.loads((CASE / "sensitivity.json").read_text()),
+    )
 
 
 def table_main(results: dict) -> str:
-    rows = ["| psi_w | 窗口 | theta_ref (deg) | theta 圆拟合 (deg) | rel | theta 球冠反演 (deg) | rel | 均值 rel | layer_fraction | 判定 |",
-            "|---|---|---|---|---|---|---|---|---|---|"]
+    rows = [
+        "| psi_w | 窗口 | theta_ref (deg) | theta 圆拟合 (deg) | rel | theta 球冠反演 (deg) | rel | 均值 rel | layer_fraction | 判定 |",
+        "|---|---|---|---|---|---|---|---|---|---|",
+    ]
     for a in results["arms"]:
         win = "窗内" if a["in_validated_window"] else "窗外诊断"
         ok = "PASS" if a["rel_error"] <= 0.15 else "FAIL"
         ok = ok if a["in_validated_window"] else "—"
         rows.append(
             f"| {a['psi_w']:+.2f} | {win} | {a['theta_ref_deg']:.3f} | {a['theta_meas_deg']:.3f} | "
-            f"{a['rel_error']*100:.2f}% | {a['theta_cap_deg']:.3f} | "
-            f"{a['rel_error_cap_crosscheck']*100:.2f}% | {a['rel_error_mean_crosscheck']*100:.2f}% | "
-            f"{a['measurement']['layer_fraction']:.3f} | {ok} |")
+            f"{a['rel_error'] * 100:.2f}% | {a['theta_cap_deg']:.3f} | "
+            f"{a['rel_error_cap_crosscheck'] * 100:.2f}% | {a['rel_error_mean_crosscheck'] * 100:.2f}% | "
+            f"{a['measurement']['layer_fraction']:.3f} | {ok} |"
+        )
     return "\n".join(rows)
 
 
 def table_sens(sens: dict) -> str:
-    rows = ["| 变体 | psi_w | xi | box | R | 迭代 | theta 圆拟合 | rel | theta 球冠 | rel | drift |",
-            "|---|---|---|---|---|---|---|---|---|---|---|"]
+    rows = [
+        "| 变体 | psi_w | xi | box | R | 迭代 | theta 圆拟合 | rel | theta 球冠 | rel | drift |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
     for r in sens["rows"]:
         p = r["params"]
-        rows.append(f"| {r['tag']} | {r['psi_w']:+.2f} | {p['interface_width']:g} | "
-                    f"{p['ny']}x{p['nx']} | {p['radius']:g} | {p['iterations']} | "
-                    f"{r['theta_circle_deg']:.2f} | {r['rel_error']*100:.2f}% | "
-                    f"{r['theta_cap_deg']:.2f} | {r['rel_error_cap']*100:.2f}% | {r['drift']:.1e} |")
+        rows.append(
+            f"| {r['tag']} | {r['psi_w']:+.2f} | {p['interface_width']:g} | "
+            f"{p['ny']}x{p['nx']} | {p['radius']:g} | {p['iterations']} | "
+            f"{r['theta_circle_deg']:.2f} | {r['rel_error'] * 100:.2f}% | "
+            f"{r['theta_cap_deg']:.2f} | {r['rel_error_cap'] * 100:.2f}% | {r['drift']:.1e} |"
+        )
     return "\n".join(rows)
 
 
 def table_wall_plane(verdict: dict) -> str:
-    rows = ["| psi_w | 壁面 y=-1（ghost 行） | 壁面 y=-1/2（halfway BB，主判据） | 壁面 y=0（首流体行） |",
-            "|---|---|---|---|"]
+    rows = [
+        "| psi_w | 壁面 y=-1（ghost 行） | 壁面 y=-1/2（halfway BB，主判据） | 壁面 y=0（首流体行） |",
+        "|---|---|---|---|",
+    ]
     for k, v in verdict["wall_plane_sensitivity"].items():
-        rows.append(f"| {float(k):+.2f} | {v['-1.0']['theta_circle_deg']:.2f} | "
-                    f"{v['-0.5']['theta_circle_deg']:.2f} | {v['+0.0']['theta_circle_deg']:.2f} |")
+        rows.append(
+            f"| {float(k):+.2f} | {v['-1.0']['theta_circle_deg']:.2f} | "
+            f"{v['-0.5']['theta_circle_deg']:.2f} | {v['+0.0']['theta_circle_deg']:.2f} |"
+        )
     return "\n".join(rows)
 
 
@@ -116,18 +142,23 @@ def main() -> None:
     def _by_tag(tag):
         return [q for q in sens["rows"] if q["tag"] == tag][0]
 
-    XI_LADDER = " / ".join(f"{_by_tag(t)['theta_circle_deg']:.2f}" for t in
-                           ("xi2_psi0", "iters30000_psi0", "xi4_psi0"))
-    ITER_LADDER = " / ".join(f"{q['theta_circle_deg']:.2f}" for q in sens["rows"]
-                             if q["tag"].startswith("iters") and q["psi_w"] == 0.0)
+    XI_LADDER = " / ".join(
+        f"{_by_tag(t)['theta_circle_deg']:.2f}" for t in ("xi2_psi0", "iters30000_psi0", "xi4_psi0")
+    )
+    ITER_LADDER = " / ".join(
+        f"{q['theta_circle_deg']:.2f}"
+        for q in sens["rows"]
+        if q["tag"].startswith("iters") and q["psi_w"] == 0.0
+    )
     total = sum(a["elapsed_s"] for a in arms)
     d = defect["psi_max_by_step"]
 
+    psi_wall_labels = ", ".join(f"{a['psi_w']:+.2f}" for a in arms)
     md = f"""# {MISSION} · LBM-CONTACT-ANGLE-WALL-ORDER R2：壁序参量润湿静态接触角 vs 解析 Young 律
 
-**结论：{verdict['verdict']}** —— 窗内 {len(window)} 点（|psi_w|<=0.5）主判据最大相对误差 {max_rel*100:.2f}%
-（容差 15%）；theta 球冠反演交叉校验最大 {max_rel_cap*100:.2f}%；两估计量均值最大 {max_rel_mean*100:.2f}%。
-窗外诊断行 psi_w=+0.7 如实 FAIL（{out_arm['rel_error']*100:.1f}%，该点壁吸附层占满全部液体面积，已无球冠）。
+**结论：{verdict["verdict"]}** —— 窗内 {len(window)} 点（|psi_w|<=0.5）主判据最大相对误差 {max_rel * 100:.2f}%
+（容差 15%）；theta 球冠反演交叉校验最大 {max_rel_cap * 100:.2f}%；两估计量均值最大 {max_rel_mean * 100:.2f}%。
+窗外诊断行 psi_w=+0.7 如实 FAIL（{out_arm["rel_error"] * 100:.1f}%，该点壁吸附层占满全部液体面积，已无球冠）。
 
 ## 1. 案例介绍
 
@@ -144,20 +175,20 @@ gamma_sg - gamma_sl = (2 kappa/xi)(psi_w - psi_w^3/3)，与 sigma = 4 kappa/(3 x
 的同一约定一致。参考值不在本单重新拟合，直接取 case.json 的解析值。）
 
 **几何与参数**：2D 56x80（y 向上，底部壁面，上壁完全非润湿 psi_wall_top=-1），初始液滴半径
-R=16 圆心在 (nx/2, R+0.5)，x 方向周期；xi=3，sigma={results['config']['sigma']}，
-a={arms[0]['params']['a']:.6g}，kappa={arms[0]['params']['kappa']:.6g}，下降系数 omega={results['config']['omega']}，
-迭代 steps={results['config']['steps']}。psi_w 扫描 = {[a['psi_w'] for a in arms]}。
+R=16 圆心在 (nx/2, R+0.5)，x 方向周期；xi=3，sigma={results["config"]["sigma"]}，
+a={arms[0]["params"]["a"]:.6g}，kappa={arms[0]["params"]["kappa"]:.6g}，下降系数 omega={results["config"]["omega"]}，
+迭代 steps={results["config"]["steps"]}。psi_w 扫描 = {[a["psi_w"] for a in arms]}。
 
 | 参数 | 值 |
 |---|---|
-| xi (界面宽度) | {results['config']['xi']} |
-| box (ny x nx) | {results['config']['box'][0]} x {results['config']['box'][1]} |
-| drop_radius | {results['config']['radius']} |
-| steps (下降迭代) | {results['config']['steps']} |
-| sigma / a / kappa | {results['config']['sigma']} / {arms[0]['params']['a']:.6g} / {arms[0]['params']['kappa']:.6g} |
-| psi_wall_top | {results['config']['psi_wall_top']} |
-| 主判据壁面 | y = {results['config']['wall_plane_primary']}（halfway bounce-back 平面） |
-| psi_w 扫描 | {', '.join(f'{a["psi_w"]:+.2f}' for a in arms)} |
+| xi (界面宽度) | {results["config"]["xi"]} |
+| box (ny x nx) | {results["config"]["box"][0]} x {results["config"]["box"][1]} |
+| drop_radius | {results["config"]["radius"]} |
+| steps (下降迭代) | {results["config"]["steps"]} |
+| sigma / a / kappa | {results["config"]["sigma"]} / {arms[0]["params"]["a"]:.6g} / {arms[0]["params"]["kappa"]:.6g} |
+| psi_wall_top | {results["config"]["psi_wall_top"]} |
+| 主判据壁面 | y = {results["config"]["wall_plane_primary"]}（halfway bounce-back 平面） |
+| psi_w 扫描 | {psi_wall_labels} |
 
 ## 2. 方法与实现
 
@@ -174,8 +205,8 @@ a={arms[0]['params']['a']:.6g}，kappa={arms[0]['params']['kappa']:.6g}，下降
    两个估计量在窗内把解析值夹在中间（见 §4）。
 4. **不改的东西**：参考值、容差（rel_tol=0.15）、判据窗口（|psi_w|<=0.5，case.json 预声明）一律未改。
 5. **工具链**：torch 2.7 CPU float64，8 线程；`cluster_queue` 递交（本机 <8 核限制），作业
-   cj11315（案例，{total:.0f} s）与 cj11316（敏感性，{sens['total_wall_seconds']:.0f} s）。
-   复现：`{verdict['repro_cmd']}` 与 `PYTHONPATH=src python3 benchmarks/LBM-CONTACT-ANGLE-WALL-ORDER/sensitivity.py`。
+   cj11315（案例，{total:.0f} s）与 cj11316（敏感性，{sens["total_wall_seconds"]:.0f} s）。
+   复现：`{verdict["repro_cmd"]}` 与 `PYTHONPATH=src python3 benchmarks/LBM-CONTACT-ANGLE-WALL-ORDER/sensitivity.py`。
 
 ## 3. 计算结果
 
@@ -189,10 +220,10 @@ theta_ref 出自解析 Young 律；theta 圆拟合为主判据；theta 球冠反
 
 ![fields](fig1_contact_angle_fields.png)
 *图 1：六个 psi_w 的序参量场（云图）+ psi=0 等值线（黑线）+ 壁面（灰线）。psi_w 增大时液滴变扁、
-壁面吸附层变厚；psi_w=+0.7 时液滴已被吸附层吞没（layer_fraction = {out_arm['measurement']['layer_fraction']:.2f}）。*
+壁面吸附层变厚；psi_w=+0.7 时液滴已被吸附层吞没（layer_fraction = {out_arm["measurement"]["layer_fraction"]:.2f}）。*
 
 ![vs Young](fig2_contact_angle_vs_psiw.png)
-*图 2：实测接触角 vs 解析 Young 律（灰带 = ±15% 验收带）。圆拟合（实心圆）系统偏高 +{((max_rel+min(a['rel_error'] for a in window))/2)*100:.1f}%，
+*图 2：实测接触角 vs 解析 Young 律（灰带 = ±15% 验收带）。圆拟合（实心圆）系统偏高 +{((max_rel + min(a["rel_error"] for a in window)) / 2) * 100:.1f}%，
 球冠反演（空心方）偏低，两者把解析曲线夹在中间。*
 
 ![convergence](fig3_convergence.png)
@@ -202,14 +233,14 @@ theta_ref 出自解析 Young 律；theta 圆拟合为主判据；theta 球冠反
 
 | 量 | 最大相对误差（窗内 5 点） | 是否 <3% |
 |---|---|---|
-| theta 圆拟合（主判据） | {max_rel*100:.2f}% | 否 |
-| theta 球冠反演（交叉校验） | {max_rel_cap*100:.2f}% | {'是' if max_rel_cap < 0.03 else '否'} |
-| 两估计量均值（案例预声明的组合） | {max_rel_mean*100:.2f}% | {'是' if max_rel_mean < 0.03 else '否'} |
+| theta 圆拟合（主判据） | {max_rel * 100:.2f}% | 否 |
+| theta 球冠反演（交叉校验） | {max_rel_cap * 100:.2f}% | {"是" if max_rel_cap < 0.03 else "否"} |
+| 两估计量均值（案例预声明的组合） | {max_rel_mean * 100:.2f}% | {"是" if max_rel_mean < 0.03 else "否"} |
 
-**显式回答**：主判据（圆拟合）**未达 <3%**（{max_rel*100:.2f}%），仍满足 15% 验收；球冠反演交叉校验
-{max_rel_cap*100:.2f}%{'（<3%）' if max_rel_cap < 0.03 else ''}；两者均值 {max_rel_mean*100:.2f}%{'（<3%）' if max_rel_mean < 0.03 else ''}。
-圆拟合的残差是**系统性偏高**，随 xi 增大、随液滴半径增大而减小（见 §5 表：xi=2 时 {_by_tag('xi2_psi0')['rel_error']*100:.2f}%，
-xi=4 时 {_by_tag('xi4_psi0')['rel_error']*100:.2f}%；box 112x160/R=32 时 {_by_tag('box112x160_psi0')['rel_error']*100:.2f}%），
+**显式回答**：主判据（圆拟合）**未达 <3%**（{max_rel * 100:.2f}%），仍满足 15% 验收；球冠反演交叉校验
+{max_rel_cap * 100:.2f}%{"（<3%）" if max_rel_cap < 0.03 else ""}；两者均值 {max_rel_mean * 100:.2f}%{"（<3%）" if max_rel_mean < 0.03 else ""}。
+圆拟合的残差是**系统性偏高**，随 xi 增大、随液滴半径增大而减小（见 §5 表：xi=2 时 {_by_tag("xi2_psi0")["rel_error"] * 100:.2f}%，
+xi=4 时 {_by_tag("xi4_psi0")["rel_error"] * 100:.2f}%；box 112x160/R=32 时 {_by_tag("box112x160_psi0")["rel_error"] * 100:.2f}%），
 即有限界面宽度 xi/R 的一阶偏差，不是随机误差，也不是被调出来的。
 
 **壁面位置约定敏感性**（同一场，只改 y_wall）：
@@ -241,8 +272,8 @@ bounce-back 平面 y=-1/2（动量的真实固面），并在 case.json 与本�
 **（b）收敛性（第一点）**：迭代数 15000 / 30000 / 60000 的 psi_w=0 结果完全相同
 （{ITER_LADDER} 度），
 drift 从 1e-9 降到 1e-16；psi_w=+0.5 在 15000 与 30000 迭代也是
-{[r['theta_circle_deg'] for r in sens['rows'] if r['tag']=='iters15000_psi0.5'][0]:.3f} 与
-{[r['theta_circle_deg'] for r in sens['rows'] if r['tag']=='iters30000_psi0.5'][0]:.3f} 度，
+{[r["theta_circle_deg"] for r in sens["rows"] if r["tag"] == "iters15000_psi0.5"][0]:.3f} 与
+{[r["theta_circle_deg"] for r in sens["rows"] if r["tag"] == "iters30000_psi0.5"][0]:.3f} 度，
 说明 30000 迭代（案例规定）已收敛，判据不是"被截断"。
 
 **（c）敏感性（第二点及更多）**：见下表（sensitivity.json 注入）。
@@ -251,11 +282,11 @@ drift 从 1e-9 降到 1e-16；psi_w=+0.5 在 15000 与 30000 迭代也是
 
 - **xi 敏感性**：psi_w=0 时 xi=2/3/4 -> {XI_LADDER} 度（误差单调随 xi 增），与"有限界面宽度一阶偏差"一致。
 - **分辨率敏感性**：box 加倍 + R 加倍（xi/R 减半）把 psi_w=0 的误差从
-  {_by_tag('iters30000_psi0')['rel_error']*100:.2f}% 降到
-  {_by_tag('box112x160_psi0')['rel_error']*100:.2f}%，说明残差随分辨率收敛向 0。
-- **sigma 不变性**：sigma=0.05 与 0.01 结果相同（{_by_tag('sigma0.01_psi0')['theta_circle_deg']:.3f} vs {_by_tag('iters30000_psi0')['theta_circle_deg']:.3f} 度），符合"静态平衡在 (a,kappa) 等比缩放下不变"——也证明 sigma 的选择没有参与凑数。
-- **窗外行 psi_w=+0.7**：layer_fraction = {out_arm['measurement']['layer_fraction']:.2f}（吸附层面积 = 全部液体面积），
-  已无球冠；圆拟合 {out_arm['theta_meas_deg']:.2f} 度、球冠反演 {out_arm['theta_cap_deg']:.2f} 度 vs 解析 {out_arm['theta_ref_deg']:.2f} 度，
+  {_by_tag("iters30000_psi0")["rel_error"] * 100:.2f}% 降到
+  {_by_tag("box112x160_psi0")["rel_error"] * 100:.2f}%，说明残差随分辨率收敛向 0。
+- **sigma 不变性**：sigma=0.05 与 0.01 结果相同（{_by_tag("sigma0.01_psi0")["theta_circle_deg"]:.3f} vs {_by_tag("iters30000_psi0")["theta_circle_deg"]:.3f} 度），符合"静态平衡在 (a,kappa) 等比缩放下不变"——也证明 sigma 的选择没有参与凑数。
+- **窗外行 psi_w=+0.7**：layer_fraction = {out_arm["measurement"]["layer_fraction"]:.2f}（吸附层面积 = 全部液体面积），
+  已无球冠；圆拟合 {out_arm["theta_meas_deg"]:.2f} 度、球冠反演 {out_arm["theta_cap_deg"]:.2f} 度 vs 解析 {out_arm["theta_ref_deg"]:.2f} 度，
   如实记为诊断行 FAIL，不参与验收（case.json 预声明）。
 
 **（d）局限**：（i）解析锚与模型共用同一自由能，属一致性检验，不是独立实验；独立臂是同一 repo 的
@@ -289,24 +320,40 @@ api-sync 孤儿快照，与 agent/m32058 无共同祖先（`git merge` 报 unrel
     # figures for the API payload (base64, kept small)
     figs = []
     for name, cap in (
-        ("fig1_contact_angle_fields.png",
-         "六个壁序参量 psi_w 的序参量场云图 + psi=0 等值线 + 壁面；psi_w>=0.7 时液滴被吸附层吞没"),
-        ("fig2_contact_angle_vs_psiw.png",
-         "实测接触角 vs 解析 Young 律：圆拟合与球冠反演把解析曲线夹在中间，灰带为 ±15% 验收带"),
-        ("fig3_convergence.png",
-         "收敛性与敏感性：(a) LBM 伪扩散 vs 下降 drift；(b) xi 敏感性；(c) 迭代/分辨率/sigma"),
+        (
+            "fig1_contact_angle_fields.png",
+            "六个壁序参量 psi_w 的序参量场云图 + psi=0 等值线 + 壁面；psi_w>=0.7 时液滴被吸附层吞没",
+        ),
+        (
+            "fig2_contact_angle_vs_psiw.png",
+            "实测接触角 vs 解析 Young 律：圆拟合与球冠反演把解析曲线夹在中间，灰带为 ±15% 验收带",
+        ),
+        (
+            "fig3_convergence.png",
+            "收敛性与敏感性：(a) LBM 伪扩散 vs 下降 drift；(b) xi 敏感性；(c) 迭代/分辨率/sigma",
+        ),
     ):
         figs.append({"name": name, "caption": cap, "png_base64": b64(HERE / name)})
 
     payload = {
         "title": f"{MISSION} LBM-CONTACT-ANGLE-WALL-ORDER R2: 壁序参量润湿静态接触角 vs 解析 Young 律 -> {verdict['verdict']}",
-        "summary": (f"窗内 5 点主判据最大误差 {max_rel*100:.2f}%（容差 15%），球冠反演 {max_rel_cap*100:.2f}%，"
-                    f"均值 {max_rel_mean*100:.2f}%；根因=LBM g 方程伪扩散 + 上壁 psi_w 约定 + 锐界面球冠后处理，"
-                    f"修正为同定点的质量守恒下降 + 等值线圆拟合 + 非润湿上壁；新增库函数 static_contact_angle 与回归测试"),
+        "summary": (
+            f"窗内 5 点主判据最大误差 {max_rel * 100:.2f}%（容差 15%），球冠反演 {max_rel_cap * 100:.2f}%，"
+            f"均值 {max_rel_mean * 100:.2f}%；根因=LBM g 方程伪扩散 + 上壁 psi_w 约定 + 锐界面球冠后处理，"
+            f"修正为同定点的质量守恒下降 + 等值线圆拟合 + 非润湿上壁；新增库函数 static_contact_angle 与回归测试"
+        ),
         "scenario_key": "benchmark.solver_fix",
         "mission_id": MISSION,
-        "tags": ["TensorLBM", "benchmark", "wetting", "contact-angle", "Young-law",
-                 "Cahn-Hilliard", "wall-order-parameter", MISSION],
+        "tags": [
+            "TensorLBM",
+            "benchmark",
+            "wetting",
+            "contact-angle",
+            "Young-law",
+            "Cahn-Hilliard",
+            "wall-order-parameter",
+            MISSION,
+        ],
         "markdown": md,
         "figures": figs,
     }

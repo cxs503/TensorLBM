@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -30,7 +31,6 @@ from tensorlbm.wetting.wall_order_parameter_2d import (  # noqa: E402
     WallOrderWettingConfig,
     analytic_contact_angle,
     initialise_drop_on_wall,
-    interface_points,
     step,
 )
 
@@ -39,19 +39,27 @@ plt.rcParams.update({"figure.dpi": 130, "font.size": 8})
 
 def fig1(results: dict, fields: dict) -> Path:
     arms = results["arms"]
-    n = len(arms)
+    _n = len(arms)
     fig, axes = plt.subplots(2, 3, figsize=(9.0, 4.6), constrained_layout=True)
     for ax, arm in zip(axes.ravel(), arms):
         psi = fields[f"{arm['psi_w']:+.2f}"].numpy()
         ny, nx = psi.shape
-        im = ax.imshow(psi, origin="lower", cmap="RdBu_r", vmin=-1.0, vmax=1.0,
-                       extent=(-0.5, nx - 0.5, -0.5, ny - 0.5))
-        ax.contour(np.arange(nx), np.arange(ny), psi, levels=[0.0],
-                   colors="k", linewidths=0.8)
+        im = ax.imshow(
+            psi,
+            origin="lower",
+            cmap="RdBu_r",
+            vmin=-1.0,
+            vmax=1.0,
+            extent=(-0.5, nx - 0.5, -0.5, ny - 0.5),
+        )
+        ax.contour(np.arange(nx), np.arange(ny), psi, levels=[0.0], colors="k", linewidths=0.8)
         ax.plot([-0.5, nx - 0.5], [-0.5, -0.5], color="0.3", lw=1.2)
-        ax.set_title(f"$\\psi_w$={arm['psi_w']:+.2f}  "
-                     f"$\\theta$={arm['theta_meas_deg']:.1f}° "
-                     f"(ref {arm['theta_ref_deg']:.1f}°)", fontsize=7)
+        ax.set_title(
+            f"$\\psi_w$={arm['psi_w']:+.2f}  "
+            f"$\\theta$={arm['theta_meas_deg']:.1f}° "
+            f"(ref {arm['theta_ref_deg']:.1f}°)",
+            fontsize=7,
+        )
         ax.set_xlabel("x [lattice]")
         ax.set_ylabel("y [lattice]")
     cb = fig.colorbar(im, ax=axes, shrink=0.85)
@@ -66,17 +74,26 @@ def fig2(results: dict) -> Path:
     arms = results["arms"]
     fig, ax = plt.subplots(figsize=(5.0, 3.6), constrained_layout=True)
     pw = np.array([a["psi_w"] for a in arms])
-    ref = np.array([a["theta_ref_deg"] for a in arms])
+    _ref = np.array([a["theta_ref_deg"] for a in arms])
     circ = np.array([a["theta_meas_deg"] for a in arms])
     cap = np.array([a["theta_cap_deg"] for a in arms])
     mean = np.array([a["theta_mean_deg"] for a in arms])
     fine = np.linspace(-0.85, 0.85, 200)
-    ax.plot(fine, [math.degrees(analytic_contact_angle(v)) for v in fine], "k-", lw=1.2,
-            label="analytic Young law $\\cos\\theta=(3\\psi_w-\\psi_w^3)/2$")
-    ax.fill_between(fine,
-                    [math.degrees(analytic_contact_angle(v)) * 0.85 for v in fine],
-                    [math.degrees(analytic_contact_angle(v)) * 1.15 for v in fine],
-                    color="0.8", alpha=0.6, label="±15 % acceptance band")
+    ax.plot(
+        fine,
+        [math.degrees(analytic_contact_angle(v)) for v in fine],
+        "k-",
+        lw=1.2,
+        label="analytic Young law $\\cos\\theta=(3\\psi_w-\\psi_w^3)/2$",
+    )
+    ax.fill_between(
+        fine,
+        [math.degrees(analytic_contact_angle(v)) * 0.85 for v in fine],
+        [math.degrees(analytic_contact_angle(v)) * 1.15 for v in fine],
+        color="0.8",
+        alpha=0.6,
+        label="±15 % acceptance band",
+    )
     ax.plot(pw, circ, "o", ms=5, label="circle fit of $\\psi=0$ level set (primary)")
     ax.plot(pw, cap, "s", ms=4, mfc="none", label="Laplace cap inversion (cross-check)")
     ax.plot(pw, mean, "^", ms=4, mfc="none", color="0.4", label="mean of both")
@@ -96,9 +113,16 @@ def fig2(results: dict) -> Path:
 
 def _lbm_dissolution(n_steps: int = 6000, every: int = 250):
     """psi_max of a static drop under the free-energy LBM step (the defect)."""
-    cfg = WallOrderWettingConfig(ny=40, nx=56, psi_wall=0.0, psi_wall_top=-1.0,
-                                 interface_width=3.0, surface_tension=0.05,
-                                 tau_g=0.7, mobility=0.1)
+    cfg = WallOrderWettingConfig(
+        ny=40,
+        nx=56,
+        psi_wall=0.0,
+        psi_wall_top=-1.0,
+        interface_width=3.0,
+        surface_tension=0.05,
+        tau_g=0.7,
+        mobility=0.1,
+    )
     st = initialise_drop_on_wall(cfg, radius=12.0, centre_y=12.5)
     xs, ys = [0], [float(st["g"].sum(0).max())]
     for k in range(1, n_steps + 1):
@@ -141,10 +165,13 @@ def fig3(results: dict, sens: dict, lbm_curve) -> Path:
 
     ax = axes[2]
     labels, errs_c, errs_cap = [], [], []
-    for tag, lab in (("iters15000_psi0", "15k it., 56×80"), ("iters30000_psi0", "30k it., 56×80"),
-                     ("iters60000_psi0", "60k it., 56×80"),
-                     ("box112x160_psi0", "60k it., 112×160, R=32"),
-                     ("sigma0.01_psi0", "σ=0.01, 56×80")):
+    for tag, lab in (
+        ("iters15000_psi0", "15k it., 56×80"),
+        ("iters30000_psi0", "30k it., 56×80"),
+        ("iters60000_psi0", "60k it., 56×80"),
+        ("box112x160_psi0", "60k it., 112×160, R=32"),
+        ("sigma0.01_psi0", "σ=0.01, 56×80"),
+    ):
         r = [q for q in rows if q["tag"] == tag]
         if not r:
             continue

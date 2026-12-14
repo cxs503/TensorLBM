@@ -7,6 +7,7 @@ Usage:
     python3 make_results.py --in runs/sn_refined_re10.json runs/sn_refined_re50.json runs/sn_refined_re100.json \
         --out runs/sphere_drag_sn_refined.json
 """
+
 from __future__ import annotations
 
 import argparse

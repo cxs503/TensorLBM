@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "source_commit": "43355b9fbb4de512be52a3a27becc073d4041926",
+  "source_tree": "0aba0c983845e2dadfc790b14eb6335ea2c23b2c",
+  "source_prs": [
+    3454,
+    3455
+  ],
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "papers",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [
+    "papers"
+  ],
+  "entries": [
+    {
+      "old_path": "papers/lbm-suboff-tau/evidence_pack.md",
+      "new_path": "docs/reports/suboff/m32087/evidence_pack.md",
+      "original_git_blob": "49d073b3b8b5aa02c64abe60e49455af7152c9e4",
+      "original_sha256": "44327cb47fa4b25562e700f60a508c47a56adda6de68b20f9ee31f5cf98407fc",
+      "current_sha256": "44327cb47fa4b25562e700f60a508c47a56adda6de68b20f9ee31f5cf98407fc",
+      "original_size_bytes": 3663,
+      "byte_identical": true
+    },
+    {
+      "old_path": "papers/tensorlbm-gpu-bench/evidence_pack.md",
+      "new_path": "docs/reports/tensorlbm-gpu-bench/evidence_pack.md",
+      "original_git_blob": "83dfa5da04261e784d14e15956edccb057ebfb8e",
+      "original_sha256": "20fd5dd4532d3287f82ba56aaaa2bb7d954472cd562cad69ad2a4924a8c3ba56",
+      "current_sha256": "20fd5dd4532d3287f82ba56aaaa2bb7d954472cd562cad69ad2a4924a8c3ba56",
+      "original_size_bytes": 5030,
+      "byte_identical": true
+    },
+    {
+      "old_path": "papers/tensorlbm-gpu-bench/scaling_results.json",
+      "new_path": "benchmarks/tensorlbm_gpu_scaling/evidence/scaling_results.json",
+      "original_git_blob": "eab31d918d8881e593df5c09a38fcb549069d94e",
+      "original_sha256": "89122a4f86271d6e25e00e4908a858fd4b91372755b02089e781ebc8e190b158",
+      "current_sha256": "89122a4f86271d6e25e00e4908a858fd4b91372755b02089e781ebc8e190b158",
+      "original_size_bytes": 1571,
+      "byte_identical": true
+    },
+    {
+      "old_path": "run_suboff_uniform.py",
+      "new_path": "development/audit/m32087/run_suboff_uniform.py",
+      "original_git_blob": "351815e74af592d9edfa3eea2963e5726d36d73d",
+      "original_sha256": "76f46deaa944e6b02786e3acfb83b4c629eb48a7952d945a980534f310a4994d",
+      "current_sha256": "c2d7b0940aa37a347a526e260b5c64b4b3b1aa248fc23d250cfcb69a39638bf8",
+      "original_size_bytes": 3527,
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/tensorlbm_gpu_scaling.py",
+      "new_path": "benchmarks/tensorlbm_gpu_scaling.py",
+      "original_git_blob": "50956f248dba7343142b28c97ae33df745b69e81",
+      "original_sha256": "d859f9ba7369ffa64426c239d624240332056329127b4886e8b31234f9c0a917",
+      "current_sha256": "504c5eca9a31a91195f84bb87b969e908018855a649fcb8113d6f7f60272eb73",
+      "original_size_bytes": 9429,
+      "byte_identical": false
+    }
+  ],
+  "dependencies": {
+    "historical_ablation": [
+      "Python",
+      "NumPy",
+      "PyTorch",
+      "src/tensorlbm"
+    ],
+    "scaling_runner": [
+      "Python",
+      "PyTorch",
+      "src/tensorlbm/gpu_core_path.py",
+      "CUDA and NCCL for distributed runs"
+    ]
+  },
+  "compatibility": {
+    "historical_ablation_entry": "development/audit/m32087/run_suboff_uniform.py",
+    "historical_ablation_source_setup": "Run with the installed package or PYTHONPATH=src in the checkout.",
+    "scaling_entry": "benchmarks/tensorlbm_gpu_scaling.py",
+    "scaling_full_flag": "--full selects the default full run size.",
+    "scaling_output": "outputs/tensorlbm-gpu-bench/scaling_results.json",
+    "old_file_urls_base": "https://github.com/cxs503/TensorLBM/blob/43355b9fbb4de512be52a3a27becc073d4041926/"
+  },
+  "evidence": {
+    "missing_original_ablation_output": "runs/suboff_uniform_no_amr.json",
+    "scaling_environment": {
+      "torch": "2.7.1",
+      "cuda_available": false,
+      "cuda_device_count": 0,
+      "platform": "linux",
+      "wall_clock_s": 18.29819307848811
+    },
+    "scaling_multi_gpu_recorded": false,
+    "fresh_scientific_replay": "deferred"
+  },
+  "source_changes": "Historical driver source bootstrap now uses normal package import. Scaling runner writes to ignored output storage and accepts the documented --full flag. Numerical function ASTs match the originals. Both reports and the archived result JSON are byte-identical."
+}

@@ -49,8 +49,15 @@ WALL_Y = -0.5
 ACCEPT_REL = 0.15  # benchmark acceptance (case.json tolerance.rel_tol)
 
 
-def _synthetic_cap(theta_deg: float, *, xi: float = 2.5, radius: float = 14.0,
-                   film: float = 2.0, ny: int = 50, nx: int = 80) -> torch.Tensor:
+def _synthetic_cap(
+    theta_deg: float,
+    *,
+    xi: float = 2.5,
+    radius: float = 14.0,
+    film: float = 2.0,
+    ny: int = 50,
+    nx: int = 80,
+) -> torch.Tensor:
     """Exact diffuse cap of known angle on a wall, plus a wall adsorption layer.
 
     ``psi = tanh(s/xi)`` with ``s = max(R - r, y_film - y)``: the ``psi = 0``
@@ -59,7 +66,7 @@ def _synthetic_cap(theta_deg: float, *, xi: float = 2.5, radius: float = 14.0,
     are known analytically.
     """
     th = math.radians(theta_deg)
-    yc = WALL_Y - radius * math.cos(th)          # cap centre (below wall: wetting)
+    yc = WALL_Y - radius * math.cos(th)  # cap centre (below wall: wetting)
     xc = nx / 2.0
     y = torch.arange(ny, dtype=torch.float64).view(ny, 1)
     x = torch.arange(nx, dtype=torch.float64).view(1, nx)
@@ -74,8 +81,9 @@ def _synthetic_cap(theta_deg: float, *, xi: float = 2.5, radius: float = 14.0,
 def test_circle_fit_recovers_known_contact_angle_on_synthetic_cap(theta_deg):
     """The primary estimator is exact on a known diffuse cap (independent of the solver)."""
     psi = _synthetic_cap(theta_deg)
-    m = contact_angle_from_field(psi, wall_y=WALL_Y, psi_wall=0.0,
-                                 interface_width=2.5, centre_x=psi.shape[1] / 2.0)
+    m = contact_angle_from_field(
+        psi, wall_y=WALL_Y, psi_wall=0.0, interface_width=2.5, centre_x=psi.shape[1] / 2.0
+    )
     assert m["theta_circle_deg"] == pytest.approx(theta_deg, abs=0.5)
 
 
@@ -88,8 +96,9 @@ def test_area_inversion_is_contaminated_by_the_wall_layer():
     the 15 % acceptance band, which is why it is only a cross-check.
     """
     psi = _synthetic_cap(60.0)
-    m = contact_angle_from_field(psi, wall_y=WALL_Y, psi_wall=0.0,
-                                 interface_width=2.5, centre_x=psi.shape[1] / 2.0)
+    m = contact_angle_from_field(
+        psi, wall_y=WALL_Y, psi_wall=0.0, interface_width=2.5, centre_x=psi.shape[1] / 2.0
+    )
     raw_angle = math.degrees(theta_from_cap_area(m["excess_area"], m["apex_height"]))
     assert abs(raw_angle - 60.0) / 60.0 > ACCEPT_REL
     # ... while the circle fit on the very same field is within the band
@@ -101,8 +110,9 @@ def test_area_inversion_is_contaminated_by_the_wall_layer():
 def test_young_law_and_free_energy_parameters():
     """Analytic Young law of the model free energy, and kappa = 3 sigma xi / 4."""
     for psi_w in (-0.9, -0.5, -0.35, 0.0, 0.35, 0.5, 0.9):
-        assert young_cos_theta(psi_w) == pytest.approx((3.0 * psi_w - psi_w ** 3) / 2.0, rel=0.0,
-                                                      abs=1e-15)
+        assert young_cos_theta(psi_w) == pytest.approx(
+            (3.0 * psi_w - psi_w**3) / 2.0, rel=0.0, abs=1e-15
+        )
     assert math.degrees(analytic_contact_angle(0.0)) == pytest.approx(90.0, abs=1e-12)
     cfg = WallOrderWettingConfig(interface_width=3.0, surface_tension=0.05)
     assert cfg.kappa == pytest.approx(3.0 * 0.05 * 3.0 / 4.0, rel=1e-15)
@@ -118,9 +128,17 @@ def test_static_contact_angle_matches_young_law(psi_w):
     spurious-diffusion LBM step and inverted the film-contaminated area
     (measured rel. errors 4 % ... 244 %, verdict FAIL).
     """
-    res = static_contact_angle(psi_w, ny=40, nx=56, radius=12.0, interface_width=XI,
-                               surface_tension=0.01, iterations=8000, omega=8.0,
-                               wall_y=WALL_Y)
+    res = static_contact_angle(
+        psi_w,
+        ny=40,
+        nx=56,
+        radius=12.0,
+        interface_width=XI,
+        surface_tension=0.01,
+        iterations=8000,
+        omega=8.0,
+        wall_y=WALL_Y,
+    )
     theta_ref = math.degrees(analytic_contact_angle(psi_w))
     assert res["theta_young_deg"] == pytest.approx(theta_ref, rel=1e-12)
     assert res["rel_error"] <= ACCEPT_REL, res
@@ -139,9 +157,16 @@ def test_free_energy_lbm_step_cannot_hold_a_static_drop():
     a static drop loses its interior in a few hundred steps.  Guard so that a
     future fix of the closure is noticed (the assertion then has to be flipped).
     """
-    cfg = WallOrderWettingConfig(ny=40, nx=56, psi_wall=0.0, psi_wall_top=-1.0,
-                                 interface_width=XI, surface_tension=0.05,
-                                 tau_g=0.7, mobility=0.1)
+    cfg = WallOrderWettingConfig(
+        ny=40,
+        nx=56,
+        psi_wall=0.0,
+        psi_wall_top=-1.0,
+        interface_width=XI,
+        surface_tension=0.05,
+        tau_g=0.7,
+        mobility=0.1,
+    )
     state = initialise_drop_on_wall(cfg, radius=12.0, centre_y=12.5)
     from tensorlbm.wetting.wall_order_parameter_2d import step
 

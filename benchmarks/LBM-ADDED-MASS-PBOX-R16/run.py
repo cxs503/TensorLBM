@@ -54,7 +54,9 @@ def harmonic_fit(y: np.ndarray, omega: float, t: np.ndarray, nh: int = 2) -> np.
     return coef
 
 
-def morison_ls(F: np.ndarray, U: np.ndarray, dU: np.ndarray, D_h: float, rho: float = 1.0) -> tuple[float, float]:
+def morison_ls(
+    F: np.ndarray, U: np.ndarray, dU: np.ndarray, D_h: float, rho: float = 1.0
+) -> tuple[float, float]:
     """Morison least-squares F = C_a rho V dU/dt + 0.5 C_D rho D U|U| -> (C_a, C_D).
 
     In a body-force-driven box the Froude-Krylov term is absent, so the
@@ -84,11 +86,11 @@ def ca_from_trace(result: dict, trace: dict) -> dict:
 
     sl = slice(i0, None)
     sl_m = slice(i0, len(t) - 1)  # drop last sample (central difference is NaN there)
-    
+
     # Safety check: ensure we have enough samples
     if len(t[sl]) < 10:
         raise ValueError(f"Not enough measurement samples: {len(t[sl])}")
-    
+
     coef = harmonic_fit(U[sl], omega, t[sl], nh=2)
     u_cos, u_sin = coef[1], coef[2]
     dU = -omega * u_cos * np.sin(omega * t[sl_m]) + omega * u_sin * np.cos(omega * t[sl_m])
@@ -98,7 +100,7 @@ def ca_from_trace(result: dict, trace: dict) -> dict:
     # ---- E2 fluid momentum budget (primary): F_cyl = sum_fluid a(t) - dP/dt ----
     a_ext = a0 * np.cos(omega * t[sl_m]) * n_fluid
     P = U_meas * n_fluid
-    
+
     # Safe gradient calculation with fallback
     try:
         dP = np.gradient(P, t[sl_m])
@@ -109,7 +111,7 @@ def ca_from_trace(result: dict, trace: dict) -> dict:
         dU = dU[:-1]
         U_meas = U_meas[:-1]
         F_mem_meas = F_mem_meas[:-1]
-    
+
     F2 = a_ext - dP
     ca_e2_h, cd_e2_h = morison_ls(F2, U_meas, dU, D_h)
     ca_e2_a, _ = morison_ls(F2, U_meas, dU, D_a)
@@ -168,9 +170,11 @@ def main() -> int:
         measure=measure,
     )
 
-    print(f"[run] D={D} box={box:.1f}D ({args.L}x{args.L}) KC={args.kc} beta={args.beta} "
-          f"u0={args.u0} T={T:.0f} steps={args.steps} (transient={transient}, measure={measure:.2f})",
-          flush=True)
+    print(
+        f"[run] D={D} box={box:.1f}D ({args.L}x{args.L}) KC={args.kc} beta={args.beta} "
+        f"u0={args.u0} T={T:.0f} steps={args.steps} (transient={transient}, measure={measure:.2f})",
+        flush=True,
+    )
 
     result, trace = run_arm(case, threads=args.threads)
     result["status"] = "ok"
@@ -184,16 +188,24 @@ def main() -> int:
     print(f"[done] wrote {out}", flush=True)
 
     # Print summary
-    print(f"\n=== C_a extraction summary ===")
+    print("\n=== C_a extraction summary ===")
     print(f"Reference: C_a = {REF_CA} (inviscid, Lamb art.92)")
-    print(f"Tolerance: {REL_TOL*100:.1f}%")
-    print(f"D_input = {ca['D_input']}, D_halfway = {ca['D_halfway']:.2f}, D_area = {ca['D_area']:.2f}")
-    print(f"C_a (E2, D_halfway) = {ca['CA_E2_halfway']:.4f}  err = {ca['err_pct_E2_halfway']:+.2f}%  "
-          f"{'PASS' if ca['pass_E2_halfway'] else 'FAIL'}")
-    print(f"C_a (E2, D_area)    = {ca['CA_E2_area']:.4f}  err = {ca['err_pct_E2_area']:+.2f}%  "
-          f"{'PASS' if ca['pass_E2_area'] else 'FAIL'}")
-    print(f"C_a (E1, D_halfway) = {ca['CA_E1_halfway']:.4f}  err = {ca['err_pct_E1_halfway']:+.2f}%  "
-          f"{'PASS' if ca['pass_E1_halfway'] else 'FAIL'}")
+    print(f"Tolerance: {REL_TOL * 100:.1f}%")
+    print(
+        f"D_input = {ca['D_input']}, D_halfway = {ca['D_halfway']:.2f}, D_area = {ca['D_area']:.2f}"
+    )
+    print(
+        f"C_a (E2, D_halfway) = {ca['CA_E2_halfway']:.4f}  err = {ca['err_pct_E2_halfway']:+.2f}%  "
+        f"{'PASS' if ca['pass_E2_halfway'] else 'FAIL'}"
+    )
+    print(
+        f"C_a (E2, D_area)    = {ca['CA_E2_area']:.4f}  err = {ca['err_pct_E2_area']:+.2f}%  "
+        f"{'PASS' if ca['pass_E2_area'] else 'FAIL'}"
+    )
+    print(
+        f"C_a (E1, D_halfway) = {ca['CA_E1_halfway']:.4f}  err = {ca['err_pct_E1_halfway']:+.2f}%  "
+        f"{'PASS' if ca['pass_E1_halfway'] else 'FAIL'}"
+    )
 
     return 0
 

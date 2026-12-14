@@ -35,14 +35,16 @@ import torch
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO_ROOT / "src"))
 
-from tensorlbm.d3q19 import C, W, equilibrium3d  # noqa: E402
+from tensorlbm.d3q19 import C, equilibrium3d  # noqa: E402
 from tensorlbm.momentum_exchange import momentum_exchange_wet_node  # noqa: E402
 
 
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
-def _sphere_mask(nx: int, ny: int, nz: int, cx: float, cy: float, cz: float, r: float) -> torch.Tensor:
+def _sphere_mask(
+    nx: int, ny: int, nz: int, cx: float, cy: float, cz: float, r: float
+) -> torch.Tensor:
     """Boolean solid mask (nz, ny, nx): True inside the analytic sphere."""
     x = torch.arange(nx, dtype=torch.float64)
     y = torch.arange(ny, dtype=torch.float64)
