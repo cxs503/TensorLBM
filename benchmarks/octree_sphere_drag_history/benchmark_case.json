@@ -41,7 +41,8 @@
     "development/verification/octree-sphere-diagnostics/diag_stale_tensor.py",
     "development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu.py",
     "development/verification/octree-sphere-diagnostics/validate_shell_bfl_force_analytic_cpu_lattice.py",
-    "development/verification/octree-sphere-diagnostics/octree_analytic_check.py"
+    "development/verification/octree-sphere-diagnostics/octree_analytic_check.py",
+    "development/verification/octree-sphere-diagnostics/repro_leaf_force_cadence_oversample.py"
   ],
   "config": [],
   "documentation": [
@@ -84,6 +85,7 @@
     "docs/evidence/octree-r10-current-geometry-4k-rejected-r1.json"
   ],
   "evidence": [
+    "docs/architecture/migrations/octree-cadence-reproducer-placement-2026-12-14.json",
     "docs/architecture/migrations/octree-sphere-diagnostics-2026-12-01.json",
     "development/verification/octree-sphere-diagnostics/compatibility-summary.json",
     "development/verification/octree-sphere-diagnostics/compatibility-receipt.json.gz",
