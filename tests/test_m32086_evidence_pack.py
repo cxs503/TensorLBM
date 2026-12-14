@@ -6,19 +6,16 @@ Verifies:
      (zero hand-copy check).
   3. The error judgment is consistent (L128 err < 15% and < 3%).
 """
+
 from __future__ import annotations
 
 import json
-import re
 import subprocess
 import sys
 from pathlib import Path
 
-import pytest
-
 REPO = Path(__file__).resolve().parents[1]
-BUILD = REPO / "papers/lbm-suboff-tau/build_evidence_pack.py"
-OUT = REPO / "papers/lbm-suboff-tau/evidence_pack.md"
+BUILD = REPO / "development/audit/m32086/build_evidence_pack.py"
 E2 = REPO / "benchmarks/verified/suboff_sail_resistance/e2_verdict.json"
 REPRO = REPO / "benchmarks/verified/suboff_sail_resistance/amr_negative_drag_repro.json"
 
@@ -28,7 +25,9 @@ def _build(tmp_path: Path) -> Path:
     out = tmp_path / "evidence_pack.md"
     r = subprocess.run(
         [sys.executable, str(BUILD), "--out", str(out)],
-        capture_output=True, text=True, timeout=300,
+        capture_output=True,
+        text=True,
+        timeout=300,
     )
     assert r.returncode == 0, f"build failed: {r.stderr[-2000:]}"
     return out
@@ -67,7 +66,6 @@ def test_error_judgment_consistent(tmp_path):
 def test_negative_drag_verdict(tmp_path):
     out = _build(tmp_path)
     repro = json.loads(REPRO.read_text())
-    verdict = repro["verdict"]
     text = out.read_text()
     # the verdict must appear in the pack
     assert "FALSIFIED" in text, "FALSIFIED verdict not found in pack"

@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "source_pr": 3464,
+  "source_commit": "fc23c990f9ac91ea8ac3896e6682054b59684318",
+  "source_tree": "c20370599eca69584a9f0176f5db367e0fec8bdf",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "papers",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [
+    "papers"
+  ],
+  "entries": [
+    {
+      "old_path": "papers/lbm-suboff-tau/artifacts/cloud_L32/.keep",
+      "new_path": "development/audit/m32086/artifacts/cloud_L32/.keep",
+      "original_git_blob": "48cdce85287243a96a9e7d47855104acbcb79837",
+      "original_sha256": "2f73349cfc4630255319c6c8dfc1b46a8996ace9d14d8e07563b165915918ec2",
+      "current_sha256": "2f73349cfc4630255319c6c8dfc1b46a8996ace9d14d8e07563b165915918ec2",
+      "byte_identical": true
+    },
+    {
+      "old_path": "papers/lbm-suboff-tau/build_evidence_pack.py",
+      "new_path": "development/audit/m32086/build_evidence_pack.py",
+      "original_git_blob": "6121e1c592a820b569e9dea023cc1588ddf3667c",
+      "original_sha256": "b4de4fbafe66420148e26bca5cabf327a9e28e7adf8df210aa20ed5a1976342c",
+      "current_sha256": "406f305c30d80271ecc3f5db1b2fbe644d36b59f1a6f19f95384cd5140daa613",
+      "byte_identical": false
+    },
+    {
+      "old_path": "papers/lbm-suboff-tau/evidence_pack.md",
+      "new_path": "docs/reports/suboff/m32086/evidence_pack.md",
+      "original_git_blob": "85fb8e44a3c1e37ca87a1c402882c590710872f7",
+      "original_sha256": "3796e0222ac96c944f6b5c6db3a121f1b8323d1da90720a077cd0f056addd3cc",
+      "current_sha256": "3796e0222ac96c944f6b5c6db3a121f1b8323d1da90720a077cd0f056addd3cc",
+      "byte_identical": true
+    },
+    {
+      "old_path": "tests/test_m32086_evidence_pack.py",
+      "new_path": "tests/test_m32086_evidence_pack.py",
+      "original_git_blob": "7467cff47ed422e70ed069c44123439204ec5ef0",
+      "original_sha256": "00949126d0ffb68566ee91600826c37bafe57e5dbf3fe6b60fc50eaac2151217",
+      "current_sha256": "d771addbb43ced2fe9b278d2b942a5cd27902d8896e52945862e2cd626618c95",
+      "byte_identical": false
+    }
+  ],
+  "renderer_inputs": [
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/e2_verdict.json",
+      "source_git_blob": "b95af0641e8940c543aea5f0ac839a43c04015e2",
+      "sha256": "12dd4838baebe0efe363fe5e9028d8dc234fdd04782c541926aa8490206dcf8a"
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/result.json",
+      "source_git_blob": "1ff411f1f10add47b22118807f9c8c3967894186",
+      "sha256": "1026ba7ec8441b127083a7bec5a9a336678a9552bc1a8071109b328410400173"
+    },
+    {
+      "path": "benchmarks/verified/suboff_sail_resistance/amr_negative_drag_repro.json",
+      "source_git_blob": "709c5ba541210701a730bb37378ed3088557238e",
+      "sha256": "e51dceb36dff79f0447e43382b1b83fb3e96bd0de7cb6b51968da852c460c411"
+    }
+  ],
+  "regenerated_figures": [
+    {
+      "path": "docs/reports/suboff/m32086/figures/fig1_grid_ladder.png",
+      "sha256": "8e5ecbe9d43c44ea63c098bb169de0f43d25ef3706ca4cae4884e4500aa5f565",
+      "provenance": "Regenerated offline from tracked inputs. Original PNG is absent."
+    },
+    {
+      "path": "docs/reports/suboff/m32086/figures/fig2_negative_drag.png",
+      "sha256": "525ccfb2d92c708469bcfac211d29f59c2981b84ea3486063757320372add7d2",
+      "provenance": "Regenerated offline from tracked inputs. Original PNG is absent."
+    }
+  ],
+  "dependencies": [
+    "Python",
+    "NumPy",
+    "Matplotlib",
+    "tracked JSON inputs"
+  ],
+  "compatibility": {
+    "renderer": "development/audit/m32086/build_evidence_pack.py",
+    "output": "outputs/m32086/evidence_pack.md",
+    "original_report_url": "https://github.com/cxs503/TensorLBM/blob/fc23c990f9ac91ea8ac3896e6682054b59684318/papers/lbm-suboff-tau/evidence_pack.md"
+  },
+  "missing_original_outputs": [
+    "runs/m32086_tau_evidence/cloud_L32/fields_L32.npz",
+    "runs/m32086_tau_evidence/cloud_L32/summary_L32.json"
+  ],
+  "scientific_acceptance": "Not evaluated. Archived inputs were rendered offline without running a simulation."
+}
