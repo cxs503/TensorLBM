@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "source_commit": "eb5fba7776fb41c8051f170a754cb61941db6c28",
+  "source_tree": "99707dafb6e81a0c22e35db711daf6a58951b996",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 247,
+  "scripts_tracked_files_after": 246,
+  "entries": [
+    {
+      "old_path": "scripts/assess_nested_startup.py",
+      "new_path": "benchmarks/suboff_nested_amr_history/assess_nested_startup.py",
+      "original_git_blob": "bcccc9b930811cbed6b3460d67aef596be6406af",
+      "original_git_mode": "100755",
+      "original_sha256": "fe7afa232a17110b790941d37fb00363ad501f51dc3fa533afa1fd02e7f74711",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/eb5fba7776fb41c8051f170a754cb61941db6c28/scripts/assess_nested_startup.py",
+      "byte_identical": false,
+      "current_sha256": "952a78a1dec3c2c2d41d3f3d3dbb981f9ff189663c9f711d469d8476252d114e",
+      "current_git_blob": "73af2a92b90e5af9660de58d7a9f3337727eadcb",
+      "python_ast_identical": true,
+      "content_change": "Ruff 0.15.0 formatting on the relocated executable. The original bytes remain at the pinned source URL."
+    }
+  ],
+  "compatibility": {
+    "new_command": "PYTHONPATH=src python benchmarks/suboff_nested_amr_history/assess_nested_startup.py result.json --output outputs/startup-assessment.json",
+    "dependencies": [
+      "Python",
+      "canonical tensorlbm.nested_startup_stability",
+      "a nested AMR result JSON with population health"
+    ],
+    "trackable_callers": "The owning case record was the only tracked reference to the old script.",
+    "retained_top_level_directories": {
+      "scripts": "Active and published commands still require the legacy root.",
+      "models": "The released SUBOFF checkpoint and the original-data example require end-to-end verification.",
+      "xval": "Live case entry points and published reports still have consumers."
+    }
+  },
+  "validation": {
+    "toolchain": {
+      "python": "3.12.16",
+      "torch": "2.15.0+cpu"
+    },
+    "producer_command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python examples/suboff_nested_static_amr_smoke.py --device cpu --hull-type bare_hull --nx 80 --ny 40 --nz 40 --hull-length 24 --center-x-fraction 0.35 --outer-wall-margin 4 --outer-wake-cells 8 --inner-wall-margin 3 --inner-wake-cells 0 --cv-margin 2 --steps 2 --report-interval 1 --surface-force-interval 1 --health-interval 1 --resolved-reynolds 2000 --sponge-width 3 --aux-cv-margins 1,3",
+    "producer_output_argument": "--output <arm>.json",
+    "producer_steps_completed": 2,
+    "cli_help_stdout_and_json_byte_identical": true,
+    "help_sha256": "361163d194d76add15c59dcea7262197af62c2253b9ba1aeef659f32e353960c",
+    "arms": {
+      "wall_stress_enabled": {
+        "additional_producer_arguments": [],
+        "raw_result_sha256": "a160c89b066c92d9352ba81210c7b9414cda887540a6110ca804dec2ff273e69",
+        "assessment_sha256": "4140c882a69c40a054e957c823574defb4df98bcfd7b407b0c75fb2691a48828",
+        "status": "startup_stability_pass",
+        "health_snapshots": 2,
+        "maximum_lattice_speed": 0.138922780752182,
+        "minimum_population": 0.01045712549239397,
+        "maximum_reflux_residual": 2.3283064365386963e-10
+      },
+      "wall_stress_disabled": {
+        "additional_producer_arguments": [
+          "--disable-wall-stress"
+        ],
+        "raw_result_sha256": "6cbb1784353ab492ec62fbe7312dc3576a9a2d8363efbc8600546d16d23c8214",
+        "assessment_sha256": "148c6c3a2ed1ff33913fbb9c75fcef5ca7ebd92dd783ee9532bcf125302c5192",
+        "status": "startup_stability_pass",
+        "health_snapshots": 2,
+        "maximum_lattice_speed": 0.13901963829994202,
+        "minimum_population": 0.010447008535265923,
+        "maximum_reflux_residual": 3.4924596548080444e-10
+      }
+    },
+    "scope": "Startup CLI compatibility on two short CPU trajectories. No resistance accuracy, time convergence or grid convergence assessment.",
+    "current_scientific_acceptance": "not_evaluated",
+    "ruff_on_relocated_script": "ruff check and ruff format --check passed"
+  }
+}

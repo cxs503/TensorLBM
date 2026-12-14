@@ -8,7 +8,12 @@ import torch
 
 from tensorlbm.d3q19 import equilibrium3d
 
-SCRIPT = Path(__file__).parents[1] / "scripts" / "inspect_nested_suboff_checkpoint.py"
+SCRIPT = (
+    Path(__file__).parents[1]
+    / "benchmarks"
+    / "suboff_nested_amr_history"
+    / "inspect_nested_suboff_checkpoint.py"
+)
 SPEC = importlib.util.spec_from_file_location("inspect_nested_suboff_checkpoint", SCRIPT)
 assert SPEC is not None and SPEC.loader is not None
 MODULE = importlib.util.module_from_spec(SPEC)

@@ -108,11 +108,16 @@ def field_snapshot(
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cases", nargs="*",
-                    default=["runs/LBM-ROTCYL-RE200-MAGNUS/case_a1_r16.json",
-                             "runs/LBM-ROTCYL-RE200-MAGNUS/case_a1_r12.json",
-                             "runs/LBM-ROTCYL-RE200-MAGNUS/case_a2_r16.json",
-                             "runs/LBM-ROTCYL-RE200-MAGNUS/case_a2_r12.json"])
+    ap.add_argument(
+        "--cases",
+        nargs="*",
+        default=[
+            "runs/LBM-ROTCYL-RE200-MAGNUS/case_a1_r16.json",
+            "runs/LBM-ROTCYL-RE200-MAGNUS/case_a1_r12.json",
+            "runs/LBM-ROTCYL-RE200-MAGNUS/case_a2_r16.json",
+            "runs/LBM-ROTCYL-RE200-MAGNUS/case_a2_r12.json",
+        ],
+    )
     ap.add_argument("--out", default="runs/LBM-ROTCYL-RE200-MAGNUS/figures")
     ap.add_argument("--nx", type=int, default=600)
     ap.add_argument("--ny", type=int, default=180)
@@ -158,7 +163,7 @@ def main(argv=None) -> None:
     ax.set_xlabel("x (lattice)")
     ax.set_ylabel("y (lattice)")
     ax.set_title(
-        f"Vorticity field, rotating cylinder Re=200, $\\alpha$=1, D={2*args.radius:g} "
+        f"Vorticity field, rotating cylinder Re=200, $\\alpha$=1, D={2 * args.radius:g} "
         f"(CW, $\\tau$={snap['tau']:.3f}, {args.snap_steps} steps)"
     )
     cb = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.02)
@@ -198,16 +203,14 @@ def main(argv=None) -> None:
             cl = forces[:, 1]
             warmup = 6000
             win = (steps_arr >= warmup) & (steps_arr <= 26000)
-            label = f"$\\alpha$={alpha:g} (D={2*radius:g})"
+            label = f"$\\alpha$={alpha:g} (D={2 * radius:g})"
             ax.plot(steps_arr[win], cl[win], lw=0.8, label=label)
             plotted += 1
     for qty, val in ref_lines.items():
         if "alpha1" in qty:
-            ax.axhline(val, color="tab:red", ls="--", lw=1.2,
-                        label=f"ref $\\alpha$=1: Cl={val:g}")
+            ax.axhline(val, color="tab:red", ls="--", lw=1.2, label=f"ref $\\alpha$=1: Cl={val:g}")
         elif "alpha2" in qty:
-            ax.axhline(val, color="tab:blue", ls="--", lw=1.2,
-                        label=f"ref $\\alpha$=2: Cl={val:g}")
+            ax.axhline(val, color="tab:blue", ls="--", lw=1.2, label=f"ref $\\alpha$=2: Cl={val:g}")
     ax.set_xlabel("step")
     ax.set_ylabel(r"$C_l$")
     ax.set_title("Lift coefficient, post-warmup window (cluster run)")
