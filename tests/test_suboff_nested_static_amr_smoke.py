@@ -580,6 +580,10 @@ def test_health_cadence_records_both_interface_ledgers(tmp_path: Path) -> None:
     args.health_interval = 1
     result = MODULE.run(args)
 
+    decomposition = result["result"]["steps"][0]["bfl_link_force_decomposition"]
+    assert decomposition["force_frame"] == "laboratory"
+    assert 0.0 <= decomposition["maximum_relative_component_closure_error"] < 1.0e-4
+
     health = result["result"]["population_health"][0]
     assert health["collision_resolved_reynolds"] == 2000.0
     assert len(health["collision_tau_by_level"]) == 3
