@@ -67,9 +67,9 @@
     "examples/suboff_static_amr_resistance.py",
     "examples/suboff_static_amr_resistance_v5.py",
     "benchmarks/suboff_nested_amr_history/assess_nested_startup.py",
-    "scripts/inspect_nested_suboff_checkpoint.py",
-    "scripts/inspect_nested_suboff_wall_checkpoint.py",
-    "scripts/inspect_suboff_surface_pressure_checkpoint.py"
+    "benchmarks/suboff_nested_amr_history/inspect_nested_suboff_checkpoint.py",
+    "benchmarks/suboff_nested_amr_history/inspect_nested_suboff_wall_checkpoint.py",
+    "benchmarks/suboff_nested_amr_history/inspect_suboff_surface_pressure_checkpoint.py"
   ],
   "config": [],
   "documentation": [

@@ -401,6 +401,8 @@ The [nested health comparator ledger](migrations/suboff-nested-health-comparator
 
 The [nested AMR startup assessor ledger](migrations/suboff-nested-startup-assessor-2026-12-14.json) places the original CLI with the registered case and records byte-identical assessments from two short CPU runs.
 
+The [SUBOFF checkpoint inspector ledger](migrations/suboff-checkpoint-inspectors-2026-12-15.json) places three diagnostic CLIs with the owning case and records their output on fresh CPU checkpoints.
+
 ## Existing first-level directory disposition
 
 | Existing directory | Target | Constraint or decision |
