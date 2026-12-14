@@ -150,5 +150,52 @@
       "final_report_sha256": "b9a3f0b0ee0d1eb880ac1418c3614107ecd73ac5864823d5dc5555c3cd7cb0d2",
       "bfl_force_check_passed": false
     }
+  },
+  "concurrent_main_update": {
+    "pr": 3485,
+    "base_commit": "38631ebf89babbb3ad8f0a4409f3d65ff4297461",
+    "base_tree": "ecb50575e4933a6b629031db32803ae2a1a871b3",
+    "top_level_directories": [
+      ".github",
+      "app",
+      "benchmarks",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "tools",
+      "xval"
+    ],
+    "scripts_tracked_files": 247,
+    "format_repair": [
+      {
+        "path": "benchmarks/LBM-ROTCYL-RE200-MAGNUS/build_report.py",
+        "original_sha256": "86d99c7ae3cbfe147bb82d90eb76ef0b7d2fa18c01614e57b17e040ecd2fbc06",
+        "candidate_sha256": "db8b6dc28008daa080fb31f6444d80f716282b496d235a308885d7900fa36f16",
+        "python_ast_identical": true
+      },
+      {
+        "path": "benchmarks/LBM-ROTCYL-RE200-MAGNUS/make_figures.py",
+        "original_sha256": "dc15b45b07f4408b15e20e93879ce7e2951a5fbd16f32ab2405e30f1353f3b6b",
+        "candidate_sha256": "ed28f77740a8b50d7d98b5155e34c39b6c3584c487d2ab9db0ec7bc3c7f9f82a",
+        "python_ast_identical": true
+      },
+      {
+        "path": "benchmarks/LBM-ROTCYL-RE200-MAGNUS/merge_verdict.py",
+        "original_sha256": "ab25e880535666b05006dc59c1892737bca84f462b726c274c6435822806e153",
+        "candidate_sha256": "533d8dee57fedab12adbf292ccacc547f91a2d10a651a7c77408180a4597cf3d",
+        "python_ast_identical": true
+      },
+      {
+        "path": "benchmarks/LBM-ROTCYL-RE200-MAGNUS/run.py",
+        "original_sha256": "185fe7aeb03d004d7eea2ade9e66eb6d21eb13de979ca5d827b07556e4227b65",
+        "candidate_sha256": "b19d9af2334be9da06dfd889520bfe493daa659821461cf33bf3edc090ffc839",
+        "python_ast_identical": true
+      }
+    ],
+    "validation": "Four new unformatted files increased the candidate count to 2199 against a cap of 2195. Ruff 0.15.0 formatting restored the ceiling. All four Python ASTs match the corresponding originals. The merged main solver tree is byte-identical to main."
   }
 }
