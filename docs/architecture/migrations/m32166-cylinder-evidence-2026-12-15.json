@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "base_main": "7e7a7764600659169e6bb8eae98bad49c7b769f0",
+  "base_main_tree": "719fb4b1ba536da48b25327b7f36378963ce9ab7",
+  "prior_main": "f67054aca2a1ecaefb859fc441aefe09ead8bea1",
+  "prior_governance_head": "15c9acdb92822584fc2a36c10c3bd23083e59264",
+  "source_pr": 3490,
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "benchmarks/LBM-CYL-DRAG-RE100/case.json",
+      "new_path": "benchmarks/LBM-CYL-DRAG-RE100/evidence/m31924/case.json",
+      "original_mode": "100644",
+      "original_git_blob": "0189036ca3b280fea1ae31b2182596e6759fe396",
+      "original_sha256": "8953c162fda6aaec9245c15f16a83b310cbeeb3ea90ed8da49347cc3e69bd21a",
+      "current_sha256": "8953c162fda6aaec9245c15f16a83b310cbeeb3ea90ed8da49347cc3e69bd21a",
+      "bytes_preserved": true
+    },
+    {
+      "old_path": "benchmarks/LBM-CYL-DRAG-RE100/verdict.json",
+      "new_path": "benchmarks/LBM-CYL-DRAG-RE100/evidence/m31924/verdict.json",
+      "original_mode": "100644",
+      "original_git_blob": "a123820350716bf81bdb6a46ea33093f013f7075",
+      "original_sha256": "1aec83961a09b80b055d533fc449b9a9cb060fdda874f27ba9627b4614ffe771",
+      "current_sha256": "1aec83961a09b80b055d533fc449b9a9cb060fdda874f27ba9627b4614ffe771",
+      "bytes_preserved": true
+    }
+  ],
+  "earlier_bgk_runner": {
+    "old_path": "benchmarks/LBM-CYL-DRAG-RE100/run.py",
+    "new_path": "benchmarks/LBM-CYL-DRAG-RE100/run.py",
+    "original_mode": "100644",
+    "original_git_blob": "649b44aeea10d5fa767a0a9383c7d11e4eed9e15",
+    "original_sha256": "57b3754706cd5405c61c3652a27471508fde3b598877793375b7aa6a255667a7",
+    "current_sha256": "c1e051a488c740ccc58f0052501f7e73c8a07b9e9977cf1c1459cfffda50ddaa",
+    "bytes_preserved": false,
+    "pinned_source": "https://github.com/cxs503/TensorLBM/blob/f67054aca2a1ecaefb859fc441aefe09ead8bea1/benchmarks/LBM-CYL-DRAG-RE100/run.py"
+  },
+  "m32166_assets": [
+    {
+      "old_path": "benchmarks/LBM-CYL-DRAG-RE100/case.json",
+      "new_path": "benchmarks/LBM-CYL-DRAG-RE100/case.json",
+      "original_mode": "100644",
+      "original_git_blob": "b2fd8eba6bf6ef18b02d80ac134be1a443d317ec",
+      "original_sha256": "df92b04446b1c30764935aa8180fc14b74938490e2e8a5eb4390572bf264591a",
+      "current_sha256": "df92b04446b1c30764935aa8180fc14b74938490e2e8a5eb4390572bf264591a",
+      "bytes_preserved": true
+    },
+    {
+      "old_path": "benchmarks/LBM-CYL-DRAG-RE100/verdict.json",
+      "new_path": "benchmarks/LBM-CYL-DRAG-RE100/verdict.json",
+      "original_mode": "100644",
+      "original_git_blob": "4ada3b7079f5f64ae23e3bdc04c8bb6149548859",
+      "original_sha256": "3cf7f68dfc930e4643bc881ea38367be85e8de795cd25a483626a0fa2c1dd1a0",
+      "current_sha256": "3cf7f68dfc930e4643bc881ea38367be85e8de795cd25a483626a0fa2c1dd1a0",
+      "bytes_preserved": true
+    },
+    {
+      "old_path": "benchmarks/LBM-CYL-DRAG-RE100/run.py",
+      "new_path": "benchmarks/LBM-CYL-DRAG-RE100/run.py",
+      "original_mode": "100644",
+      "original_git_blob": "2abe3f80819a8480ef114589bc71ee6fc41921cd",
+      "original_sha256": "c1e051a488c740ccc58f0052501f7e73c8a07b9e9977cf1c1459cfffda50ddaa",
+      "current_sha256": "c1e051a488c740ccc58f0052501f7e73c8a07b9e9977cf1c1459cfffda50ddaa",
+      "bytes_preserved": true
+    },
+    {
+      "old_path": "docs/m32166/PROGRESS.md",
+      "new_path": "docs/m32166/PROGRESS.md",
+      "original_mode": "100644",
+      "original_git_blob": "7a18b4293f260247a895f809b1a24b0ccfd65786",
+      "original_sha256": "db4e0de1b2c0952f5595cc62514544858f8ec730228b5d3a4bfeee15d54a8abe",
+      "current_sha256": "db4e0de1b2c0952f5595cc62514544858f8ec730228b5d3a4bfeee15d54a8abe",
+      "bytes_preserved": true
+    },
+    {
+      "old_path": "docs/m32166/REPORT.md",
+      "new_path": "docs/m32166/REPORT.md",
+      "original_mode": "100644",
+      "original_git_blob": "93ff3517f692c0bd5aecf8b6aaad7cf3d4f98e64",
+      "original_sha256": "89dc5f47bd8ceb4b59319629a19a3a60a1aef7307e6656d8a79082d119450c2e",
+      "current_sha256": "89dc5f47bd8ceb4b59319629a19a3a60a1aef7307e6656d8a79082d119450c2e",
+      "bytes_preserved": true
+    },
+    {
+      "old_path": "docs/m32166/analyze.py",
+      "new_path": "docs/m32166/analyze.py",
+      "original_mode": "100644",
+      "original_git_blob": "d572ab7884f60a5a8f6ae3b280b90a5b3e627829",
+      "original_sha256": "1c9e989be4589fbd3f15f9ac40cc2ade174e4c2f58e9809a04a64dc90209470b",
+      "current_sha256": "1c9e989be4589fbd3f15f9ac40cc2ade174e4c2f58e9809a04a64dc90209470b",
+      "bytes_preserved": true
+    },
+    {
+      "old_path": "docs/m32166/figs/cd_cl_time.png",
+      "new_path": "docs/m32166/figs/cd_cl_time.png",
+      "original_mode": "100644",
+      "original_git_blob": "1e2276648b1273e7c73013a26dc9a5e33b63edac",
+      "original_sha256": "5acccfb45ba5ba1c9aa0951a777a401ee09e173e36ec81057d43ad52a4961976",
+      "current_sha256": "5acccfb45ba5ba1c9aa0951a777a401ee09e173e36ec81057d43ad52a4961976",
+      "bytes_preserved": true
+    },
+    {
+      "old_path": "docs/m32166/figs/field_vort.png",
+      "new_path": "docs/m32166/figs/field_vort.png",
+      "original_mode": "100644",
+      "original_git_blob": "cbff008e40ded17a71b98f92d8a80f7cd48164b9",
+      "original_sha256": "a4941e4e1bf0bf205f16221305f29a32423af1a285fa34ee9093697f9b79ca9e",
+      "current_sha256": "a4941e4e1bf0bf205f16221305f29a32423af1a285fa34ee9093697f9b79ca9e",
+      "bytes_preserved": true
+    },
+    {
+      "old_path": "docs/m32166/figs/st_fft.png",
+      "new_path": "docs/m32166/figs/st_fft.png",
+      "original_mode": "100644",
+      "original_git_blob": "cb8fea4e14cdf8baaa45669148a8ef116b2bdd5d",
+      "original_sha256": "cdc5c572da2f0042cc0c842337c12fa6536f050bee9a89324779d4233ec9541d",
+      "current_sha256": "cdc5c572da2f0042cc0c842337c12fa6536f050bee9a89324779d4233ec9541d",
+      "bytes_preserved": true
+    },
+    {
+      "old_path": "docs/m32166/make_prelim_figs.py",
+      "new_path": "docs/m32166/make_prelim_figs.py",
+      "original_mode": "100644",
+      "original_git_blob": "c8a69e362d3e57f947950e6a47987b9cd8a4bbf0",
+      "original_sha256": "319e4d411d42532817ebc8db0901cbe2ac506eaf442700a6d89ecee0c7f9e0f1",
+      "current_sha256": "57471810e712b415e5e067260660f2f9eede20fc55e440f6dbdde7742405dbfd",
+      "bytes_preserved": false
+    },
+    {
+      "old_path": "docs/m32166/summary.json",
+      "new_path": "docs/m32166/summary.json",
+      "original_mode": "100644",
+      "original_git_blob": "4273288e9c16d230cd13db1dd6a0f71a8ae44524",
+      "original_sha256": "aeb87e7405c95a4155a6150faa456d50bce85da9573525ec8861b62fa03e47e1",
+      "current_sha256": "aeb87e7405c95a4155a6150faa456d50bce85da9573525ec8861b62fa03e47e1",
+      "bytes_preserved": true
+    }
+  ],
+  "format_and_test_cleanup": [
+    {
+      "old_path": "src/tensorlbm/boundary/boundaries.py",
+      "new_path": "src/tensorlbm/boundary/boundaries.py",
+      "original_mode": "100644",
+      "original_git_blob": "6c82e72b0e4f3719c93194196429337cb3ae64e0",
+      "original_sha256": "85bff84278a3677be865bc3ee5dcb8d99ac757734fde6fd1d71a27572286e971",
+      "current_sha256": "1e39e4a0ef992c8bef7657dd66441c270a349c09a9728d9bd1a23ce350228a9d",
+      "bytes_preserved": false
+    },
+    {
+      "old_path": "docs/m32166/make_prelim_figs.py",
+      "new_path": "docs/m32166/make_prelim_figs.py",
+      "original_mode": "100644",
+      "original_git_blob": "c8a69e362d3e57f947950e6a47987b9cd8a4bbf0",
+      "original_sha256": "319e4d411d42532817ebc8db0901cbe2ac506eaf442700a6d89ecee0c7f9e0f1",
+      "current_sha256": "57471810e712b415e5e067260660f2f9eede20fc55e440f6dbdde7742405dbfd",
+      "bytes_preserved": false
+    },
+    {
+      "old_path": "tests/test_lbm_cyl_drag_mrt_sponge.py",
+      "new_path": "tests/test_lbm_cyl_drag_mrt_sponge.py",
+      "original_mode": "100644",
+      "original_git_blob": "7ffc473ae74c9aa77dfa305253e4e38ff841e241",
+      "original_sha256": "22ee3ce0e8bf1df370633871175a912971cd509f89b8a0530b6fd319c0e6c8ad",
+      "current_sha256": "c2f6de94a4724c0f372c82a910fed5f37f28a3c5732930f7f32315d5d68e5ba4",
+      "bytes_preserved": false
+    }
+  ],
+  "compatibility": {
+    "public_case_and_report_paths": "Existing case, report, figures and tool paths are retained.",
+    "solver_source": "The touched canonical boundary module has an AST identical to the actual main module.",
+    "test_cleanup": "Remove an unused import, an unused link index and its sole function import. Test assertions are unchanged.",
+    "remaining_legacy_roots": {
+      "models": "Retain the published SUBOFF checkpoint while original-data inference and public consumer compatibility are outstanding.",
+      "scripts": "Retain remaining workflow and replay callers pending their per-command compatibility checks.",
+      "xval": "Retain campaigns until original dependencies and outputs are accounted for."
+    }
+  },
+  "case_id": "campaign:LBM-CYL-DRAG-RE100",
+  "m32166_historical_evidence": {
+    "verdict_scope": "Archived PASS covers the historical analysis window only.",
+    "analysis_window": [
+      48000,
+      84000
+    ],
+    "reported_cd_mean": 1.4132,
+    "reported_st": 0.1678,
+    "completed_recorded_steps": 84000,
+    "target_steps": 96000,
+    "reported_nonfinite_guard_step": 85000,
+    "missing_original_payloads": [
+      "runs/LBM-CYL-DRAG-RE100/checkpoint.npz",
+      "runs/LBM-CYL-DRAG-RE100/series.npz",
+      "runs/LBM-CYL-DRAG-RE100-test/checkpoint.npz",
+      "Original loong64 job logs and earlier R2 force trace"
+    ],
+    "root_cause": "The historical host attribution remains unverified.",
+    "field_vort.png": "The report attributes this plot to the preceding short run."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

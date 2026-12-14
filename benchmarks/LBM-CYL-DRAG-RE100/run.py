@@ -240,6 +240,8 @@ def run(
             rate = (step - start_step) / max(time.time() - t0, 1e-9)
             eta = (steps - step) / max(rate, 1e-9)
             print(f"[step {step}/{steps}] {rate:.1f} steps/s, ETA {eta / 60:.1f} min", flush=True)
+        if step % 1000 == 0 and not bool(torch.isfinite(f).all().item()):
+            raise RuntimeError(f"non-finite populations at step {step} (D={D})")
     elapsed = time.time() - t0
     if not bool(torch.isfinite(f).all().item()):
         raise RuntimeError(f"D={D}: non-finite populations after {steps} steps")

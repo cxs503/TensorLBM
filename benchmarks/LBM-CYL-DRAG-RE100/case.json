@@ -7,10 +7,10 @@
     "Re": 100,
     "u_in": 0.05,
     "nu_lb": 0.016,
-    "model": "D2Q9 BGK, cylinder no-slip (bounce-back), free-stream inlet, zero-gradient outlet",
+    "model": "D2Q9 MRT (s_e=1.64/s_eps=1.54/s_q=1.7), cylinder no-slip (bounce-back), free-stream inlet, zero-gradient outlet, downstream viscous sponge (5D)",
     "steps": 96000,
     "domain": "40x20",
-    "domain_note": "40D x 20D；圆柱中心距入口 10D，横向居中；自由流侧面（far_field_bc_2d）",
+    "domain_note": "40D x 20D；圆柱中心距入口 10D，横向居中；自由流侧面（far_field_bc_2d）；出口下游 5D 黏性海绵（sponge_D=5, alpha=10）吸收尾流",
     "metrics": ["Cd_mean", "St"],
     "warmup_steps": 48000,
     "avg_periods": 12.0,
@@ -19,9 +19,10 @@
     "seed_st": 0.164,
     "seed_amp": 0.1,
     "seed_periods": 2.0,
-    "collision": "BGK",
+    "collision": "mrt",
     "lattice": "D2Q9",
-    "sponge_D": 0.0
+    "sponge_D": 5.0,
+    "sponge_alpha": 10.0
   },
   "ref": [
     {

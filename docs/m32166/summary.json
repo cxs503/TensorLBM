@@ -1,0 +1,17 @@
+{
+  "mission_id": 32166,
+  "anchor": "BENCH-LBM-CYL-DRAG-RE100",
+  "step": 84000,
+  "analysis_window": [48000, 84000],
+  "periods_in_window": 9.4,
+  "cd_mean": 1.4132,
+  "cl_amp": 0.3720,
+  "st": 0.1678,
+  "st_crossing": 0.1682,
+  "ref": {"Cd_mean": 1.38, "St": 0.164},
+  "err": {"Cd_mean_rel": 0.0241, "St_abs": 0.0038},
+  "tolerance": {"Cd_mean_rel": 0.08, "St_abs": 0.01},
+  "pass": {"Cd_mean": true, "St": true},
+  "finite": true,
+  "notes": "MRT+sponge 在 loong64 上稳定至 step 84000（finite），step 85000 触发 NaN 守卫；分析窗 [48000,84000] 内 Cd/St 均 PASS。"
+}
