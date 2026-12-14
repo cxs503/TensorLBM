@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "source_commit": "53a69f435e5a4c5d7dc4c6b943fe105190c79afe",
+  "source_tree": "cf5dbd8854bc88cf33b4d53e7ac877f10b32d177",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 252,
+  "scripts_tracked_files_after": 250,
+  "entries": [
+    {
+      "old_path": "scripts/dtype_probe.py",
+      "new_path": "development/verification/device-dtype/m306/dtype_probe.py",
+      "original_git_blob": "551ea9bfab5d3e8081e75f125944828c3e4d2417",
+      "original_sha256": "433469b1076026d391aadbbd9e4ee760b8e0720791d63963e509f4bb0f1c2d20",
+      "current_sha256": "e6573aada347edfafd785123a4e9902fc722b06d547765ab25145521e92776dd",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/53a69f435e5a4c5d7dc4c6b943fe105190c79afe/scripts/dtype_probe.py",
+      "dependencies": [
+        "PyTorch",
+        "NumPy",
+        "Matplotlib",
+        "torch_sdaa for the documented SDAA device"
+      ],
+      "output": "outputs/device-dtype/; --out and --plot-dir remain available"
+    },
+    {
+      "old_path": "scripts/mem_profile.py",
+      "new_path": "development/verification/sdaa-hardware/memory/mem_profile.py",
+      "original_git_blob": "88f69a705233fc89d4200004f613f35622977321",
+      "original_sha256": "e35beb976691c8767f88084a3bd790bfcdf138398e4eed5744ca090ebbaa8f9c",
+      "current_sha256": "607ed48b081d77048114537dbfefa337699aa62d47600feb0240b17269f1f3fa",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/53a69f435e5a4c5d7dc4c6b943fe105190c79afe/scripts/mem_profile.py",
+      "dependencies": [
+        "PyTorch",
+        "psutil for RSS",
+        "Matplotlib",
+        "optional accelerator backends and power interfaces"
+      ],
+      "output": "outputs/sdaa/hardware/memory/"
+    }
+  ],
+  "compatibility": {
+    "documentation": [
+      "development/verification/device-dtype/m306/README.md",
+      "development/verification/sdaa-hardware/README.md"
+    ],
+    "change": "Both tools still resolve the same repository root and write to the same ignored output roots. The dtype command reference and repository bootstrap are the only executable-file edits.",
+    "retained_roots": {
+      "scripts": "Contains maintained commands and compatibility launchers.",
+      "xval": "Contains published report paths, compatibility launchers and retained campaign outputs.",
+      "models": "Contains the published SUBOFF checkpoint with live consumers."
+    }
+  },
+  "validation": {
+    "dtype": "Old and new --help output matched byte for byte on CPU.",
+    "memory": "Executed both commands on CPU. Both report CPU, the same float32 schema, warm-up/repeat counts and the 512/1024/2048/4096 grid ladder. All four matrix multiplication rows succeed. Both commands write the JSON and the curve under the ignored memory output directory. Accelerator power is unavailable in this environment.",
+    "static": "Only root lookup and dtype usage text differ. Both parse successfully. Ruff 0.15.0 reports the same existing findings before and after.",
+    "scientific_replay": "No new SDAA precision, speedup, accelerator-memory or power qualification."
+  }
+}

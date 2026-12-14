@@ -5,7 +5,7 @@
 判据：仅当对解析解误差 <= 0.1% 且相对 fp32 加速 >= 1.3x 的 dtype 才进推荐清单。
 
 用法:
-    python scripts/dtype_probe.py [--device sdaa:0] [--n-tg 64] [--H-couette 40]
+    python development/verification/device-dtype/m306/dtype_probe.py [--device sdaa:0] [--n-tg 64] [--H-couette 40]
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ import numpy as np
 import torch
 
 # ── repo bootstrap ──────────────────────────────────────────────────────
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(REPO / "benchmarks"))
 
