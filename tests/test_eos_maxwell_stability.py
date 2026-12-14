@@ -38,6 +38,8 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -356,6 +358,25 @@ def test_results_artefact_matches_tree_code_hashes():
 # ---------------------------------------------------------------------------
 # 9. criterion artefact + merge tool contract
 # ---------------------------------------------------------------------------
+
+
+def test_report_renderer_rejects_archived_partial_input_before_writing(tmp_path):
+    partial = _BENCH.parents[1] / "development/audit/m18429/m18366_out_results_copy.json"
+    output = tmp_path / "report"
+    output.mkdir()
+    previous = output / "RESULTS.md"
+    previous.write_text((_BENCH / "RESULTS.md").read_text(), encoding="utf-8")
+    original = previous.read_bytes()
+    proc = subprocess.run(
+        [sys.executable, str(_BENCH / "plot_figures.py"), "--results", str(partial),
+         "--out", str(output)],
+        capture_output=True,
+        text=True,
+    )
+    assert proc.returncode == 2, proc.stderr
+    assert "has no campaign verdict" in proc.stderr
+    assert list(output.iterdir()) == [previous]
+    assert previous.read_bytes() == original
 
 
 def test_criterion_artefact_matches_the_artefact_it_describes():

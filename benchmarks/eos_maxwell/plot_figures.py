@@ -641,7 +641,12 @@ def main(argv=None) -> int:
     ap.add_argument("--results", default=str(_HERE / "out" / "results.json"))
     ap.add_argument("--out", default=str(_HERE))
     args = ap.parse_args(argv)
-    res = _load(Path(args.results))
+    results = Path(args.results)
+    res = _load(results)
+    if "verdict" not in res:
+        ap.error(f"{results} has no campaign verdict; supply completed or merged results")
+    md = results_markdown(res)
+    crit = criterion_markdown(res)
     out = Path(args.out)
     (out / "figures").mkdir(parents=True, exist_ok=True)
     figs = [
@@ -651,9 +656,7 @@ def main(argv=None) -> int:
         fig_ratio_maintenance(res, out / "figures"),
         fig_tau_lever(res, out / "figures"),
     ]
-    md = results_markdown(res)
     (out / "RESULTS.md").write_text(md, encoding="utf-8")
-    crit = criterion_markdown(res)
     (out / "CRITERION.md").write_text(crit, encoding="utf-8")
     for f in figs:
         print("wrote", f)

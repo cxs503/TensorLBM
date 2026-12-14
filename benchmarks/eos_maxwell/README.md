@@ -215,6 +215,11 @@ GAP-LBM-MCMP-POISEUILLE 的判据 D1–D4，含决策表），两份文件里的
 
 ## 10. 复现
 
+仓库跟踪的 [m18366 快照](out/results.json) 记录于 2026-11-13，只有一条平面界面对照，
+缺少全战役裁定和 τ 扫描。[RESULTS.md](RESULTS.md) 和 [CRITERION.md](CRITERION.md)
+来自 2026-11-10 的另一份全战役产物。该产物的原始 JSON 尚未在 Git 中找回。
+生成器拒绝未含裁定的输入。复现时用独立输出目录，并用 `--results` 指定完整产物。
+
 ```bash
 # 全战役（单进程 CPU 约 2 h；本战役拆 6 个进程并行跑，见下面的拆分写法）
 cd benchmarks/eos_maxwell
@@ -228,7 +233,7 @@ python run.py --mode pilot --out /tmp/eosmax_pilot --device cpu --steps 2000
 #   job B: --mode tau,robust,threads
 python merge_runs.py --out out/results.json /path/jobA/out/results.json /path/jobB/out/results.json
 # 图件 + 生成 RESULTS.md / CRITERION.md
-python plot_figures.py            # 读 out/results.json，写 figures/*.png、RESULTS.md、CRITERION.md
+python plot_figures.py --results out/results.json --out ../../outputs/eos-maxwell/report
 # 门（pytest）
 cd ../.. && python -m pytest tests/test_eos_maxwell_stability.py -q
 ```

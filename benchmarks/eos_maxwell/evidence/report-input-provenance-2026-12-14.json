@@ -1,0 +1,71 @@
+{
+  "source_commit": "4fa82998c14af10d968c48b756b5aafeff9c6839",
+  "top_level_directories_before_and_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "historical_campaign": {
+    "reported_generated_utc": "2026-11-10T05:02:05.402384+00:00",
+    "reports": [
+      {
+        "path": "benchmarks/eos_maxwell/RESULTS.md",
+        "git_blob": "803fa869a56f369dd2e37eba725498e929f3b208",
+        "sha256": "d5d2b2a95861843bfb3514e42cec7e4161da8b4f90b1dbc68344c786392f2ec6"
+      },
+      {
+        "path": "benchmarks/eos_maxwell/CRITERION.md",
+        "git_blob": "5083ca3e07797a2edfbf6007a8f894731c755557",
+        "sha256": "5efa4afdfd5402d86e7a6f68b31db8ececb5d0e109c803e8901decd3008d397e"
+      }
+    ],
+    "full_json": "Not found in the inspected Git trees"
+  },
+  "tracked_partial": {
+    "source": {
+      "path": "benchmarks/eos_maxwell/out/results.json",
+      "git_blob": "54cda3f0ee6198699664ba73664b79d9dc4b1777",
+      "sha256": "9a3ae43c3f0aa420f27ab1de986c5788724d7de6067064a7164fa137af88c0e9"
+    },
+    "audit_copy": {
+      "path": "development/audit/m18429/m18366_out_results_copy.json",
+      "git_blob": "54cda3f0ee6198699664ba73664b79d9dc4b1777",
+      "sha256": "9a3ae43c3f0aa420f27ab1de986c5788724d7de6067064a7164fa137af88c0e9"
+    },
+    "generated_utc": "2026-11-13T13:57:01.862525+00:00",
+    "controls": 1,
+    "tiers": 0,
+    "tau_runs": 0,
+    "has_campaign_verdict": false
+  },
+  "inspected_branch_heads": [
+    {
+      "ref": "agent/m18225",
+      "commit": "0c44ee94bc2cfac5b9370f890e614d00b7142fc4",
+      "result": "No tracked campaign results JSON in the case tree."
+    },
+    {
+      "ref": "agent/m18366",
+      "commit": "0395e5477813c2686400676cb4b933d76b92316e",
+      "result": "Same single-control snapshot."
+    },
+    {
+      "ref": "agent/m18429",
+      "commit": "8a85b422911e97c38cceb5d62ad46aaef551e38d",
+      "result": "Same snapshot and a separate pilot replay."
+    }
+  ],
+  "renderer_compatibility": "The options and rendering routines are unchanged. Before this change the original partial input wrote five PNG files then raised KeyError for verdict. The revised command rejects that input before writing.",
+  "full_report_traceability_gate": "failing: missing full historical JSON",
+  "criterion_report_gate": "failing: the partial snapshot has no tau arms",
+  "current_scientific_acceptance": "not_evaluated"
+}
