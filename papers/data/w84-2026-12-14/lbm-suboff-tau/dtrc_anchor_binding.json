@@ -1,0 +1,346 @@
+{
+ "schema": "w84-dtrc-anchor-binding/v1",
+ "task_key": "paper-exp-lbm-suboff-tau-19",
+ "mission_id": 32173,
+ "repo": "TensorLBM",
+ "generated_utc": "2026-12-14T09:35:01.149734+00:00",
+ "git_commit": "4fa82998c14af10d968c48b756b5aafeff9c6839",
+ "branch": "agent/m32173",
+ "title": "W84 - DTRC SUBOFF external anchor quantitative binding verification",
+ "headline_finding": {
+  "r3_claimed_dtrc_anchor": 0.04239577341027158,
+  "r3_claimed_anchor_is": "INTERNAL LBM value (e2_verdict L128 cd_tot_window, with_sail, Re=1000 laminar) - NOT a DTRC measurement",
+  "actual_dtrc_bare_hull_anchor": 0.0031420662705313055,
+  "actual_dtrc_anchor_provenance": "T14-P1 (AFF-1 bare hull), CRDKNSWC/HD-1298-11 Table 14 p.23, Re=1.1647e7 turbulent, via in-repo transcription (grade C)",
+  "ratio_r3_over_actual": 13.49295965138975,
+  "verdict": "FAIL-FABRICATE confirmed: the r3 manuscript mislabelled an internal LBM Re=1000 laminar value as a 'DTRC anchor'; the true DTRC bare-hull anchor is 13.49x smaller and in a different flow-regime domain"
+ },
+ "anchor_file": {
+  "primary_documents": [
+   {
+    "doc_id": "DTRC-SHD-1298-01",
+    "citation": "P. E. Groves, T. T. Huang, S. S. Chang (1989). Geometric Characteristics of DARPA SUBOFF Models. DTRC Report SHD-1298-01.",
+    "role": "hull geometry / offset tables (L_max, D_max, wetted area)",
+    "acquisition_status": "WITHHELD",
+    "what_is_missing": "the primary geometry report itself (offset tables + Table 1 principal particulars) and its sha256"
+   },
+   {
+    "doc_id": "CRDKNSWC-HD-1298-11",
+    "citation": "H.-L. Liu, T. T. Huang (1998). Summary of DARPA Suboff Experimental Program Data. CRDKNSWC/HD-1298-11 (DTIC ADA359226).",
+    "role": "AFF-1 bare-hull tow-tank resistance table (Table 14)",
+    "acquisition_status": "WITHHELD",
+    "what_is_missing": "the primary report PDF (Table 14, report p.23) and its sha256 — the two in-repo transcriptions disagree by ~17%, so the primary is the only thing that can adjudicate"
+   }
+  ],
+  "primary_acquisition_status": "WITHHELD",
+  "primary_acquisition_evidence": {
+   "dtic_mil": "DNS resolution failure (gaierror) - verified 2026-12-14 via python socket.create_connection",
+   "doi_10.21236_ADA359226": "resolves to dtic.mil - unreachable in this environment",
+   "consequence": "the primary report PDF (Table 14, report p.23) cannot be read; anchor grade stays C/TRANSCRIBED-SECONDARY"
+  },
+  "verbatim_quotes": [
+   {
+    "family": "T14 (AFF-1 bare hull)",
+    "registry_path": "docs/suboff_experimental_resistance_validation_2026-08-01.md",
+    "sha256": "98e94e20e5e92d4d0fd422e0c3f174e8a88476e8a24622ddc2fadf65976b09b3",
+    "cited_primary": "H.-L. Liu and T. T. Huang, Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, report p.23, DOI 10.21236/ADA359226",
+    "verbatim_quote": "| AFF-1 裸艇 | 5.92 / 10.00 / 11.84 / 13.92 / 16.00 / 17.99 | 87.40 / 242.2 / 332.9 / 451.5 / 576.9 / 697.0 |",
+    "speed_unit": "knot",
+    "force_unit": "N",
+    "note": "AFF-1 bare-hull row of Table 14; 6 speeds 5.92-17.99 kn, forces 87.40-697.0 N"
+   },
+   {
+    "family": "S1 (AFF-8 full appendages, per W31 arbitration)",
+    "registry_path": "benchmarks/pending/suboff_highre_resistance/refs_lock.md",
+    "sha256": "dec02641bb3f77f425c5d8848f732fade095b92f44c2f66a8973b6635b6058ec",
+    "cited_primary": "Le & Ngoc Hoa, CFD Letters 16(10) 2024, 126-139, Table 3 EFD column (open access); cites Liu & Huang 1998 CRDKNSWC/HD-1298-11 as ref [24]",
+    "verbatim_quote": "| 3.050 | 102.30 | / | 5.144 | 283.80 | / | 6.100 | 389.20 | / | 7.160 | 526.60 | / | 8.230 | 675.60 |",
+    "speed_unit": "m/s",
+    "force_unit": "N",
+    "note": "EFD (experimental) column; W31 adjudicated this as AFF-8 (full appendages), NOT AFF-1 bare hull"
+   }
+  ],
+  "anchor_points_T14_AFF1_bare_hull": [
+   {
+    "id": "T14-P1",
+    "speed_kn": 5.92,
+    "resistance_n": 87.4,
+    "Re": 11647265.09120281,
+    "C_T": 0.0031420662705313055
+   },
+   {
+    "id": "T14-P2",
+    "speed_kn": 10.0,
+    "resistance_n": 242.2,
+    "Re": 19674434.275680423,
+    "C_T": 0.0030515568154928377
+   },
+   {
+    "id": "T14-P3",
+    "speed_kn": 11.84,
+    "resistance_n": 332.9,
+    "Re": 23294530.18240562,
+    "C_T": 0.002991973287928694
+   },
+   {
+    "id": "T14-P4",
+    "speed_kn": 13.92,
+    "resistance_n": 451.5,
+    "Re": 27386812.511747144,
+    "C_T": 0.002935800942613005
+   },
+   {
+    "id": "T14-P5",
+    "speed_kn": 16.0,
+    "resistance_n": 576.9,
+    "Re": 31479094.841088675,
+    "C_T": 0.002839277854784622
+   },
+   {
+    "id": "T14-P6",
+    "speed_kn": 17.99,
+    "resistance_n": 697.0,
+    "Re": 35394307.26194908,
+    "C_T": 0.0027134246929704847
+   }
+  ],
+  "anchor_points_S1_AFF8_full_appendages": [
+   {
+    "id": "S1-P1",
+    "speed_kn": 5.9287308239575145,
+    "resistance_n": 102.3,
+    "Re": 11664442.493415276,
+    "C_T": 0.0036669035696661042
+   },
+   {
+    "id": "S1-P2",
+    "speed_kn": 9.999144707684414,
+    "resistance_n": 283.8,
+    "Re": 19672751.53643547,
+    "C_T": 0.0035763005174137756
+   },
+   {
+    "id": "S1-P3",
+    "speed_kn": 11.857461647915029,
+    "resistance_n": 389.2,
+    "Re": 23328884.98683055,
+    "C_T": 0.003487680521295327
+   },
+   {
+    "id": "S1-P4",
+    "speed_kn": 13.91793859001174,
+    "resistance_n": 526.6,
+    "Re": 27382756.80421422,
+    "C_T": 0.0034251401320700733
+   },
+   {
+    "id": "S1-P5",
+    "speed_kn": 15.997853993826345,
+    "resistance_n": 675.6,
+    "Re": 31474872.695346795,
+    "C_T": 0.003325933064983669
+   }
+  ],
+  "w31_arbitration": {
+   "conflict": "T14 (AFF-1) vs S1 (AFF-8) disagree by ~17% (> 15% gate)",
+   "resolution": "configuration mismatch (SCALE_REFERENCE_BODY): bare hull AFF-1 vs full appendages AFF-8",
+   "conversion_factor_AFF8_over_AFF1": 1.1704805491990846,
+   "post_conversion_rel_diff_pct": 0.0,
+   "consequence": "the two families are mutually consistent once configuration is accounted for; T14 AFF-1 is the correct bare-hull anchor",
+   "source_sha256": "2a0256ad7718fdcbb085b837ae5ffb36c630c689a212ae4ea172cc9f05d547de"
+  },
+  "sha256": {
+   "e2_verdict.json": "12dd4838baebe0efe363fe5e9028d8dc234fdd04782c541926aa8490206dcf8a",
+   "suboff_bench1_cumulant_sdaa20.json": "da9e646d0f4530773d1844f432172c4ed12ba53cb321509d7564c93c7886d0e2",
+   "dtrc-suboff-1989.json": "5afa2ff694bfe521b020689e16a36797df3b9b02336112971bb7c63ae2ce1b73",
+   "w31_suboff_transcription_verdict.json": "2a0256ad7718fdcbb085b837ae5ffb36c630c689a212ae4ea172cc9f05d547de",
+   "anchor_landing.json (w28)": "f45fc75eee8b096b3807ab0474ad82b1d93fddb4cf9e88de2f476fcddb26f89f",
+   "suboff_experimental_resistance_validation_2026-08-01.md": "98e94e20e5e92d4d0fd422e0c3f174e8a88476e8a24622ddc2fadf65976b09b3",
+   "refs_lock.md": "dec02641bb3f77f425c5d8848f732fade095b92f44c2f66a8973b6635b6058ec"
+  }
+ },
+ "comparison_table": [
+  {
+   "row": "HEADLINE (fabrication finding)",
+   "platform_value": 0.04239577341027158,
+   "platform_value_provenance": "e2_verdict.json tiers.L128.cd_tot_window (INTERNAL LBM, with_sail, Re=1000 laminar) - mislabelled as 'DTRC anchor' in r3 manuscript",
+   "anchor_value": 0.0031420662705313055,
+   "anchor_value_provenance": "T14-P1 (AFF-1 bare hull), CRDKNSWC/HD-1298-11 Table 14 p.23, via in-repo transcription (grade C)",
+   "Re_platform": 1000.0,
+   "Re_anchor": 11647265.09120281,
+   "flow_regime_platform": "laminar (Re=1000)",
+   "flow_regime_anchor": "turbulent (Re~1.16e7)",
+   "relative_diff_pct": 1249.2959651389751,
+   "ratio_platform_over_anchor": 13.49295965138975,
+   "comparability": "NOT COMPARABLE - different flow-regime domains (laminar Re=1000 vs turbulent Re~1e7); the 13.49x gap is a flow-regime + configuration (with_sail vs bare) difference, NOT a simulation error. The platform value is an INTERNAL LBM result, not a DTRC measurement."
+  },
+  {
+   "row": "e2_verdict.json L96",
+   "platform_value": 0.0385703619256417,
+   "platform_value_provenance": "benchmarks/verified/suboff_sail_resistance/e2_verdict.json (hull=with_sail, Re=1000 laminar)",
+   "anchor_value": 0.0031420662705313055,
+   "anchor_value_provenance": "T14-P1 (AFF-1 bare hull), CRDKNSWC/HD-1298-11 Table 14 p.23, via in-repo transcription (grade C)",
+   "Re_platform": 1000.0,
+   "Re_anchor": 11647265.09120281,
+   "flow_regime_platform": "laminar (Re=1000)",
+   "flow_regime_anchor": "turbulent (Re~1.16e7)",
+   "relative_diff_pct": 1127.5476901102938,
+   "ratio_platform_over_anchor": 12.27547690110294,
+   "comparability": "NOT COMPARABLE - platform is laminar Re=1000 (with_sail or bare LBM), anchor is turbulent Re~1e7 bare-hull tow-tank; direct ratio is physically meaningless as an error metric"
+  },
+  {
+   "row": "e2_verdict.json L112",
+   "platform_value": 0.04076867077371583,
+   "platform_value_provenance": "benchmarks/verified/suboff_sail_resistance/e2_verdict.json (hull=with_sail, Re=1000 laminar)",
+   "anchor_value": 0.0031420662705313055,
+   "anchor_value_provenance": "T14-P1 (AFF-1 bare hull), CRDKNSWC/HD-1298-11 Table 14 p.23, via in-repo transcription (grade C)",
+   "Re_platform": 1000.0,
+   "Re_anchor": 11647265.09120281,
+   "flow_regime_platform": "laminar (Re=1000)",
+   "flow_regime_anchor": "turbulent (Re~1.16e7)",
+   "relative_diff_pct": 1197.5114865041367,
+   "ratio_platform_over_anchor": 12.975114865041366,
+   "comparability": "NOT COMPARABLE - platform is laminar Re=1000 (with_sail or bare LBM), anchor is turbulent Re~1e7 bare-hull tow-tank; direct ratio is physically meaningless as an error metric"
+  },
+  {
+   "row": "e2_verdict.json L128",
+   "platform_value": 0.04239577341027158,
+   "platform_value_provenance": "benchmarks/verified/suboff_sail_resistance/e2_verdict.json (hull=with_sail, Re=1000 laminar)",
+   "anchor_value": 0.0031420662705313055,
+   "anchor_value_provenance": "T14-P1 (AFF-1 bare hull), CRDKNSWC/HD-1298-11 Table 14 p.23, via in-repo transcription (grade C)",
+   "Re_platform": 1000.0,
+   "Re_anchor": 11647265.09120281,
+   "flow_regime_platform": "laminar (Re=1000)",
+   "flow_regime_anchor": "turbulent (Re~1.16e7)",
+   "relative_diff_pct": 1249.2959651389751,
+   "ratio_platform_over_anchor": 13.49295965138975,
+   "comparability": "NOT COMPARABLE - platform is laminar Re=1000 (with_sail or bare LBM), anchor is turbulent Re~1e7 bare-hull tow-tank; direct ratio is physically meaningless as an error metric"
+  },
+  {
+   "row": "anchor_landing.json (ladders[1] B_formal_mix50_with_sail) L96",
+   "platform_value": 0.042648661292759835,
+   "platform_value_provenance": "benchmarks/anchors/evidence/suboff_w28/anchor_landing.json (ladders[1] B_formal_mix50_with_sail) (hull=with_sail, Re=1000 laminar)",
+   "anchor_value": 0.0031420662705313055,
+   "anchor_value_provenance": "T14-P1 (AFF-1 bare hull), CRDKNSWC/HD-1298-11 Table 14 p.23, via in-repo transcription (grade C)",
+   "Re_platform": 1000.0,
+   "Re_anchor": 11647265.09120281,
+   "flow_regime_platform": "laminar (Re=1000)",
+   "flow_regime_anchor": "turbulent (Re~1.16e7)",
+   "relative_diff_pct": 1257.3444230871742,
+   "ratio_platform_over_anchor": 13.573444230871742,
+   "comparability": "NOT COMPARABLE - platform is laminar Re=1000 (with_sail or bare LBM), anchor is turbulent Re~1e7 bare-hull tow-tank; direct ratio is physically meaningless as an error metric"
+  },
+  {
+   "row": "anchor_landing.json (ladders[1] B_formal_mix50_with_sail) L112",
+   "platform_value": 0.04448487172275888,
+   "platform_value_provenance": "benchmarks/anchors/evidence/suboff_w28/anchor_landing.json (ladders[1] B_formal_mix50_with_sail) (hull=with_sail, Re=1000 laminar)",
+   "anchor_value": 0.0031420662705313055,
+   "anchor_value_provenance": "T14-P1 (AFF-1 bare hull), CRDKNSWC/HD-1298-11 Table 14 p.23, via in-repo transcription (grade C)",
+   "Re_platform": 1000.0,
+   "Re_anchor": 11647265.09120281,
+   "flow_regime_platform": "laminar (Re=1000)",
+   "flow_regime_anchor": "turbulent (Re~1.16e7)",
+   "relative_diff_pct": 1315.7840062118341,
+   "ratio_platform_over_anchor": 14.157840062118341,
+   "comparability": "NOT COMPARABLE - platform is laminar Re=1000 (with_sail or bare LBM), anchor is turbulent Re~1e7 bare-hull tow-tank; direct ratio is physically meaningless as an error metric"
+  },
+  {
+   "row": "anchor_landing.json (ladders[1] B_formal_mix50_with_sail) L128",
+   "platform_value": 0.045862176545034064,
+   "platform_value_provenance": "benchmarks/anchors/evidence/suboff_w28/anchor_landing.json (ladders[1] B_formal_mix50_with_sail) (hull=with_sail, Re=1000 laminar)",
+   "anchor_value": 0.0031420662705313055,
+   "anchor_value_provenance": "T14-P1 (AFF-1 bare hull), CRDKNSWC/HD-1298-11 Table 14 p.23, via in-repo transcription (grade C)",
+   "Re_platform": 1000.0,
+   "Re_anchor": 11647265.09120281,
+   "flow_regime_platform": "laminar (Re=1000)",
+   "flow_regime_anchor": "turbulent (Re~1.16e7)",
+   "relative_diff_pct": 1359.6183719982148,
+   "ratio_platform_over_anchor": 14.596183719982148,
+   "comparability": "NOT COMPARABLE - platform is laminar Re=1000 (with_sail or bare LBM), anchor is turbulent Re~1e7 bare-hull tow-tank; direct ratio is physically meaningless as an error metric"
+  },
+  {
+   "row": "suboff_bench1_cumulant_sdaa20.json 4L+Cumulant",
+   "platform_value": 0.04178593600446055,
+   "platform_value_provenance": "benchmarks/tournament_suboff/evidence/sdaa/suboff_bench1_cumulant_sdaa20.json (hull=bare (from_suboff normal method), Re=1000 laminar)",
+   "anchor_value": 0.0031420662705313055,
+   "anchor_value_provenance": "T14-P1 (AFF-1 bare hull), CRDKNSWC/HD-1298-11 Table 14 p.23, via in-repo transcription (grade C)",
+   "Re_platform": 1000,
+   "Re_anchor": 11647265.09120281,
+   "flow_regime_platform": "laminar (Re=1000)",
+   "flow_regime_anchor": "turbulent (Re~1.16e7)",
+   "relative_diff_pct": 1229.8871636273536,
+   "ratio_platform_over_anchor": 13.298871636273537,
+   "comparability": "NOT COMPARABLE - platform is laminar Re=1000 (with_sail or bare LBM), anchor is turbulent Re~1e7 bare-hull tow-tank; direct ratio is physically meaningless as an error metric"
+  }
+ ],
+ "withheld_declaration": {
+  "declaration": "HONEST WITHHELD",
+  "what_is_withheld": [
+   "DTRC primary report PDF (CRDKNSWC/HD-1298-11, ADA359226, Table 14 p.23) - dtic.mil unreachable",
+   "DTRC geometry report (SHD-1298-01, 1989) - not in repo, not fetchable",
+   "Physical decomposition of the 17% appendage drag increase (friction vs form/interference) - WITHHELD per W31"
+  ],
+  "why": "dtic.mil DNS-unreachable in this sandbox (verified via socket test); DOI 10.21236/ADA359226 resolves to dtic.mil",
+  "what_this_does_not_prove": [
+   "the physical correctness of Table 14 (primary still unread)",
+   "that the in-repo transcription is an independent measurement (it is second-hand, grade C)"
+  ],
+  "refused_labels": [
+   "A",
+   "B",
+   "PRIMARY-VERIFIED",
+   "PRIMARY-OBTAINED"
+  ]
+ },
+ "reanchor_plan": {
+  "trigger": "DTRC primary unobtainable in this environment",
+  "alternative_external_anchor": "SIMMAN 2008 KCS (container ship model, model scale)",
+  "kcs_status": "WITHHELD - not yet transcribed",
+  "kcs_why_withheld": "KCS measured C_T and Re are in the SIMMAN 2008 workshop proceedings, not on arxiv and not fetchable from reachable hosts in this environment (mdpi 403, dtic DNS-fail); in-repo KCS data is self-propulsion (wake/thrust/eta_H), NOT resistance C_T",
+  "kcs_plan": [
+   "1. Acquire the SIMMAN 2008 workshop proceedings (KCS test case) from a reachable public source",
+   "2. Transcribe KCS measured total resistance R_T and speed V verbatim (with page/DOI)",
+   "3. Compute C_T = R_T/(0.5*rho*V^2*S_wetted) and Re = L*V/nu using KCS principal particulars (L=7.026 m, B=0.807 m, T=0.368 m, Cb=0.632)",
+   "4. Register as a new anchor family with verbatim quote + locator + sha256",
+   "5. Re-run the comparison table against the KCS anchor"
+  ],
+  "no_silent_reanchor": "This plan is DECLARED, not executed; the DTRC anchor is NOT silently replaced. Any re-anchor requires a new mission with primary acquisition."
+ },
+ "criteria": [
+  {
+   "id": "C1_anchor_traceable",
+   "statement": "anchor values 100% traceable to DTRC public documents (verbatim quote + source, machine-checkable)",
+   "pass": false,
+   "honest_status": "PARTIAL - anchor values are traceable to in-repo documents (with sha256, machine-checkable), which are second-hand transcriptions of the DTRC primary; the DTRC primary itself is WITHHELD (unobtainable). NOT 100% traceable to the DTRC primary document."
+  },
+  {
+   "id": "C2_comparison_table_complete",
+   "statement": "comparison table complete (6 columns: platform/anchor/Re/flow-regime/rel-diff/comparability)",
+   "pass": true,
+   "honest_status": "PASS - all 6 columns present for every row"
+  },
+  {
+   "id": "C3_withheld_or_reanchor",
+   "statement": "if anchor unobtainable, honest WITHHELD declaration + re-anchor plan on disk (no silent re-anchor)",
+   "pass": true,
+   "honest_status": "PASS - honest WITHHELD declared + KCS re-anchor plan on disk (KCS values themselves WITHHELD, not yet transcribed)"
+  },
+  {
+   "id": "C4_zero_handcopy",
+   "statement": "criterion numbers zero hand-copy (direct read from artifacts)",
+   "pass": true,
+   "honest_status": "PASS - every number read directly from in-repo JSON/MD artifacts via this script"
+  }
+ ],
+ "claim_boundary": {
+  "may_be_cited_as_published_experimental_benchmark": false,
+  "may_be_cited_as": "quantitative binding verification showing the r3 'DTRC anchor' is an internal LBM value; the true DTRC bare-hull anchor is WITHHELD at primary level (grade C second-hand transcription)",
+  "refused_labels": [
+   "A",
+   "B",
+   "PRIMARY-VERIFIED",
+   "PRIMARY-OBTAINED",
+   "DTRC-ANCHORED"
+  ]
+ }
+}
