@@ -126,5 +126,59 @@
     "run_fixed_candidate_exit": 0,
     "run_fixed_json_sha256": "6396392b98987059321aa2e5efbc89a39ac3bdc5d07c9cc7e82ac4abe2c75e20",
     "current_scientific_acceptance": "not_evaluated"
+  },
+  "concurrent_m32119_intake": {
+    "source_commit": "f67054aca2a1ecaefb859fc441aefe09ead8bea1",
+    "source_tree": "09950796147f32622b4bf79f8b0849690f799f2f",
+    "retired_top_level_directories": [],
+    "format_and_import_cleanup": [
+      {
+        "path": "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/build_report.py",
+        "original_git_blob": "99d6cc7549320a11408747b39695c05f3ac16eac",
+        "original_sha256": "c4617b0275c638addbca242d2b43f239bbcd7836e0b1dd847cbd92d14d49d31b",
+        "candidate_sha256": "9751c49a3f3ae61da57b97327e86e0cac674b2a7d021c369a80709858245daa0",
+        "non_import_ast_unchanged": true
+      },
+      {
+        "path": "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/make_figures.py",
+        "original_git_blob": "e6ce43c4999af97da31a9387bb7fe3a7932baa20",
+        "original_sha256": "fe3ca9f576c372897fad0d5bebc87e0d6ec453ed4dbd222ef28af044608e9c40",
+        "candidate_sha256": "4b7c4bea3ab5ef15dc33800300891e7286b63de04161513363001e760a8d25dc",
+        "non_import_ast_unchanged": true
+      },
+      {
+        "path": "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/make_verdict.py",
+        "original_git_blob": "493b1b9caf852e07a9ac1c5cc2c32558ebc27137",
+        "original_sha256": "8962f90c5f3cccf9fe50f500629161cf6819dc3ba4ffc1d41af5c2c98396f424",
+        "candidate_sha256": "03431667cb3956fbfbf2056f9103a3cfae1c9fee332aec443fd8a16f111a906f",
+        "non_import_ast_unchanged": true
+      },
+      {
+        "path": "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/run.py",
+        "original_git_blob": "4ff9fbc6a0a4d35609bba9f677b13647c3c8eb5e",
+        "original_sha256": "619738c911de1560692ac0001fe40e895cd4af5165696c4b3e2ebdec011d52b9",
+        "candidate_sha256": "215e652085e94d5b3f3d9902a5451c21cb8fc3dd4a7719b5d7e0d821fc6db80d",
+        "non_import_ast_unchanged": true
+      },
+      {
+        "path": "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/submit_report.py",
+        "original_git_blob": "0b86b440886ccd588ec624e0f171f857abd7ed14",
+        "original_sha256": "b92b9b7e61d75d0a0c98129e1bb40235cc08242d9a1423d9d2051de4c8d0adc7",
+        "candidate_sha256": "97e8568144fe459985fa249bc9c356b57710fb93489714d6634582c92083e252",
+        "non_import_ast_unchanged": true
+      }
+    ],
+    "preserved_reports_and_evidence": [
+      "REPORT_R2.md",
+      "REPORT_R3.md",
+      "verdict.json",
+      "evidence/diag_force_methods.json"
+    ],
+    "missing_original_runs": [
+      "runs/sn_refined_re10.json",
+      "runs/sn_refined_re50.json",
+      "runs/sn_refined_re100.json"
+    ],
+    "current_scientific_acceptance": "not_evaluated"
   }
 }
