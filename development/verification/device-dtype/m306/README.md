@@ -10,7 +10,13 @@ required at most 0.1% error and at least 1.3× speedup against fp32. See the
 - [Couette profiles](couette_profile_comparison.png)
 - [Taylor–Green energy decay](tg_energy_decay.png)
 
-The existing checkout command is `python scripts/dtype_probe.py --device sdaa:0`.
+Run from the checkout root with PyTorch, NumPy and Matplotlib. For SDAA,
+install the `torch_sdaa` backend and use:
+
+```bash
+python development/verification/device-dtype/m306/dtype_probe.py --device sdaa:0
+```
+
 New output defaults to `outputs/device-dtype/`; `--out` and `--plot-dir` still
 take explicit paths. The [migration record](../../../../docs/architecture/migrations/device-dtype-m306-2026-11-22.json)
 pins the original Git files and hashes. These are historical device comparison

@@ -27,7 +27,7 @@ from datetime import datetime, timezone
 # ---------------------------------------------------------------------------
 # 0. 路径 & 常量
 # ---------------------------------------------------------------------------
-WORK_DIR = Path(__file__).resolve().parent.parent
+WORK_DIR = Path(__file__).resolve().parents[4]
 ARTIFACTS = WORK_DIR / "outputs/sdaa/hardware/memory"
 ARTIFACTS.mkdir(parents=True, exist_ok=True)
 
