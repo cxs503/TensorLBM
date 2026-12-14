@@ -1,0 +1,57 @@
+{
+  "code": "LBM-ROTCYL-RE200-MAGNUS",
+  "title": "Rotating cylinder at Re=200: Magnus lift at spin ratio 1 and 2 and shedding suppression, vs Mittal & Kumar (2003)",
+  "physics": "Uniform stream past a 2D circular cylinder that also rotates about its own axis with spin ratio alpha = Omega a / U. The wall injects tangential momentum through a moving bounce-back / momentum-exchange boundary, so the mean lift coefficient Cl is non-zero and grows with alpha, vortex shedding at alpha=1 turns into a steady flow at alpha=2, and the mean lift signal at alpha=2 loses its periodic component. This is the only mechanism in the repo that combines translation with BODY rotation; every existing rotating case rotates the frame (taylor_couette, rotating_ekman, rotating_taylor_column, rotating_duct, rotating_interior) rather than a solid boundary.",
+  "params": {
+    "Re": 200,
+    "nu": 0.008,
+    "nx": 600,
+    "ny": 180,
+    "tau": 0.524,
+    "u_in": 0.05,
+    "gates": "two-grid span of Cl_mean < 5%; alpha=2: rms(Cl)/mean(Cl) < 0.05; alpha=1: rms(Cl)/mean(Cl) > 0.05 (shedding still present)",
+    "steps": 26000,
+    "radius": [16, 12],
+    "lattice": "D2Q9",
+    "collision": "MRT (BGK is unstable at tau ~ 0.52 with a moving wall on coarse grids, cf. benchmarks/bench_accuracy.py benchmark 3)",
+    "inlet_outlet": "parabolic free-stream inlet at 10D, zero-gradient/convective outlet, far-field lateral BCs",
+    "warmup_steps": 6000,
+    "diameter_note": "D = 32 (fine tier) / 24 (coarse tier); blockage D/ny = 0.178 / 0.171; cylinder centre 10D from the inlet",
+    "spin_ratio_alpha": [1.0, 2.0],
+    "measured_quantities": [
+      "Cl_mean over the post-warmup window at alpha = 1 and alpha = 2 (momentum-exchange lift on the rotating wall)",
+      "rms(Cl)/mean(Cl) at alpha = 1 (unsteady branch) and alpha = 2 (steady branch)",
+      "two-grid span of Cl_mean between the D=32 and D=24 tiers"
+    ],
+    "shedding_period_note": "T = D/(St U) = 32/(0.2*0.05) = 3200 steps at the fine tier, so steps - warmup = 20000 = 6.25 periods for the alpha=1 average"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 2.1,
+      "source": "Mittal, S. & Kumar, B. (2003) Flow past a rotating cylinder, J. Fluid Mech. 476:303-334 - Re=200, alpha=1, time-averaged lift; registered in-repo as the constant REF_ROT_ALPHA1_CL in benchmarks/bench_accuracy.py:59",
+      "locator": "in-repo registration benchmarks/bench_accuracy.py:59 (`REF_ROT_ALPHA1_CL = 2.1  # alpha = 1.0 (time-averaged, unsteady)`). The registration carries 2 significant digits, so the tolerance of this case cannot be tighter than that precision: 10% is declared (the in-repo coarse-grid self-check uses 35%)",
+      "quantity": "Cl_mean_alpha1"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 4.2,
+      "source": "Mittal & Kumar (2003) J. Fluid Mech. 476:303-334 - Re=200, alpha=2, steady lift; registered in-repo as REF_ROT_ALPHA2_CL in benchmarks/bench_accuracy.py:60",
+      "locator": "in-repo registration benchmarks/bench_accuracy.py:60 (`REF_ROT_ALPHA2_CL = 4.2  # alpha = 2.0 (steady state)`)",
+      "quantity": "Cl_mean_alpha2"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.0,
+      "source": "Mittal & Kumar (2003): for alpha >= ~2 the vortex shedding at Re=200 is fully suppressed and the lift signal becomes steady",
+      "locator": "same paper, shedding-suppression conclusion; scored as the absolute gate rms(Cl)/mean(Cl) < 0.05",
+      "quantity": "Cl_fluctuation_alpha2"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "Cl_mean"
+  },
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-ROTCYL-RE200-MAGNUS/run.py --re 200 --alpha 1,2 --radius 16,12 --u-in 0.05 --steps 26000 --collision mrt --out runs/LBM-ROTCYL-RE200-MAGNUS/results.json",
+  "compute_estimate": "4 runs (2 alphas x 2 grids) x 600x180 x 26000 steps: submit via cluster_queue (one job per alpha, ~20-25 min each on 8 cores); a single alpha=2 run fits locally in ~8 min"
+}

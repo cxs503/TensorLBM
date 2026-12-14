@@ -818,6 +818,8 @@ _LAZY_ATTRS: dict[str, tuple[str, str]] = {
     ),
     "momentum_exchange_standard": ("momentum_exchange", "momentum_exchange_standard"),
     "momentum_exchange_stress": ("momentum_exchange", "momentum_exchange_stress"),
+    "compute_boundary_mask": ("rotating_cylinder", "compute_boundary_mask"),
+    "link_based_force": ("rotating_cylinder", "link_based_force"),
     "moving_wall_bounce_back": ("rotating_cylinder", "moving_wall_bounce_back"),
     "moving_wall_bounce_back_3d": ("propeller_benchmark", "moving_wall_bounce_back_3d"),
     "naca4_surface": ("airfoil_benchmark", "naca4_surface"),
@@ -2054,6 +2056,8 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
     )
     from .rotating_cylinder import (
         RotatingCylinderConfig,
+        compute_boundary_mask,
+        link_based_force,
         moving_wall_bounce_back,
         rotating_wall_velocity,
         run_rotating_cylinder,
@@ -2590,6 +2594,8 @@ __all__ = [
     "run_cylinder_flow",
     "compute_vorticity",
     "RotatingCylinderConfig",
+    "compute_boundary_mask",
+    "link_based_force",
     "run_rotating_cylinder",
     "rotating_wall_velocity",
     "moving_wall_bounce_back",

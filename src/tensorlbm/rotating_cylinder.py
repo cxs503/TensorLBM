@@ -137,11 +137,86 @@ def rotating_wall_velocity(
     return ux_w, uy_w
 
 
+def compute_boundary_mask(obstacle: torch.Tensor) -> torch.Tensor:
+    """Solid cells with at least one fluid neighbour (8-neighbour stencil).
+
+    The Ladd momentum-exchange force and the moving-wall correction are only
+    physically meaningful on the *surface* of the obstacle — the solid cells
+    that share a link with a fluid cell.  Interior solid cells (fully
+    surrounded by other solid cells) carry no fluid-solid link; applying the
+    moving-wall momentum source there injects a spurious, non-cancelling
+    momentum that inflates the measured force and can destabilise the flow
+    at high spin ratio (the ``alpha = 2`` branch of the Re=200 Magnus
+    benchmark diverges to NaN with the all-cell correction).
+
+    Returns a boolean mask of the same shape as *obstacle*.
+    """
+    fluid = ~obstacle
+    boundary = torch.zeros_like(obstacle)
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            if dy == 0 and dx == 0:
+                continue
+            shifted = torch.roll(fluid, shifts=(dy, dx), dims=(0, 1))
+            boundary |= obstacle & shifted
+    return boundary
+
+
+def link_based_force(
+    f: torch.Tensor,
+    obstacle: torch.Tensor,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Ladd (1994) momentum-exchange force on a moving obstacle — link-based.
+
+    The standard :func:`tensorlbm.boundary.boundaries.compute_obstacle_forces`
+    sums ``2 Σ c_i f_i`` over *all* solid cells (the full obstacle mask).  For
+    a *stationary* obstacle the interior contributions cancel by symmetry, so
+    the full-mask sum is the accepted Ladd force.  For a *rotating*
+    (moving-wall) obstacle the interior cells carry the injected wall
+    momentum and contribute a spurious, non-cancelling force — the measured
+    ``Cl`` of the Re=200 Magnus benchmark is inflated ~35% by it.
+
+    This variant is the physically correct momentum exchange at the
+    solid-fluid interface: it counts only the *links* whose source cell (the
+    cell that streamed into the solid in direction ``i``) is a fluid cell::
+
+        F = 2 Σ_{x_s ∈ solid} Σ_{i : x_s − c_i ∈ fluid} c_i f_i(x_s)
+
+    Args:
+        f:        Distribution tensor of shape ``(9, ny, nx)`` *after*
+                  streaming (before the bounce-back).
+        obstacle: Boolean solid mask of shape ``(ny, nx)``.
+
+    Returns:
+        Tuple ``(fx, fy)`` — scalar x and y force components.
+    """
+    device = f.device
+    ny, nx = obstacle.shape
+    c = C.to(device).to(f.dtype)
+    fluid = ~obstacle
+    # Pad the fluid mask by one cell so the source lookup never wraps around
+    # the domain boundary (the cylinder is interior, but the helper is safe).
+    fluid_pad = torch.nn.functional.pad(fluid.to(f.dtype), (1, 1, 1, 1))
+    fx = torch.zeros((), dtype=f.dtype, device=device)
+    fy = torch.zeros((), dtype=f.dtype, device=device)
+    for i in range(9):
+        cxi = int(c[i, 0])
+        cyi = int(c[i, 1])
+        # Source cell for direction i at (y, x) is (y − cyi, x − cxi);
+        # in padded coordinates (y − cyi + 1, x − cxi + 1).
+        src = fluid_pad[1 - cyi : 1 - cyi + ny, 1 - cxi : 1 - cxi + nx]
+        link = obstacle & (src > 0)
+        fx += 2.0 * cxi * (f[i] * link).sum()
+        fy += 2.0 * cyi * (f[i] * link).sum()
+    return fx, fy
+
+
 def moving_wall_bounce_back(
     f: torch.Tensor,
     mask: torch.Tensor,
     ux_w: torch.Tensor,
     uy_w: torch.Tensor,
+    boundary_mask: torch.Tensor | None = None,
 ) -> torch.Tensor:
     """Ladd (1994) moving-wall bounce-back for D2Q9.
 
@@ -157,11 +232,24 @@ def moving_wall_bounce_back(
     incompressibility hypothesis at low Mach number). The formula reduces to
     the standard bounce-back when ``u_w = 0``.
 
+    The bounce-back itself is applied on *every* solid cell (so the interior
+    stays "solid" and does not leak into the fluid).  The moving-wall
+    momentum-source correction, however, is only physically meaningful on the
+    *surface* cells — the solid cells that share a link with a fluid cell.
+    Applying it to interior cells injects a spurious rigid-body momentum
+    inside the obstacle (the ``alpha = 2`` Re=200 Magnus branch diverges to
+    NaN with the all-cell correction).  Pass ``boundary_mask`` (see
+    :func:`compute_boundary_mask`) to restrict the correction to the surface;
+    ``None`` keeps the historical all-cell behaviour for backward
+    compatibility.
+
     Args:
-        f:    Distribution tensor of shape ``(9, ny, nx)``.
-        mask: Boolean obstacle mask of shape ``(ny, nx)``.
-        ux_w: Wall x-velocity field of shape ``(ny, nx)``.
-        uy_w: Wall y-velocity field of shape ``(ny, nx)``.
+        f:             Distribution tensor of shape ``(9, ny, nx)``.
+        mask:          Boolean obstacle mask of shape ``(ny, nx)``.
+        ux_w:          Wall x-velocity field of shape ``(ny, nx)``.
+        uy_w:          Wall y-velocity field of shape ``(ny, nx)``.
+        boundary_mask: Optional boolean mask of the *surface* solid cells
+                       (defaults to ``mask`` — all solid cells).
 
     Returns:
         Updated distribution tensor.
@@ -188,7 +276,9 @@ def moving_wall_bounce_back(
     cu_w = cx * ux_w.unsqueeze(0) + cy * uy_w.unsqueeze(0)
     correction = 2.0 * w_view * rho.unsqueeze(0) * cu_w * 3.0  # 1/c_s^2 = 3
 
-    return torch.where(mask.unsqueeze(0), f_bb + correction, f_bb)
+    if boundary_mask is None:
+        boundary_mask = mask
+    return torch.where(boundary_mask.unsqueeze(0), f_bb + correction, f_bb)
 
 
 def run_rotating_cylinder(config: RotatingCylinderConfig) -> Path:
@@ -208,6 +298,9 @@ def run_rotating_cylinder(config: RotatingCylinderConfig) -> Path:
     cx_obs, cy_obs = config.nx * 0.25, config.ny * 0.5
     obstacle = cylinder_mask(config.nx, config.ny, cx_obs, cy_obs, config.radius, device=device)
     wall_mask = make_channel_wall_mask(config.ny, config.nx, obstacle, device=device)
+    # Surface cells only: the Ladd force and the moving-wall correction are
+    # physically meaningful on the solid-fluid interface, not on the interior.
+    boundary = compute_boundary_mask(obstacle)
 
     ux_w, uy_w = rotating_wall_velocity(obstacle, cx_obs, cy_obs, config.omega)
 
@@ -226,7 +319,8 @@ def run_rotating_cylinder(config: RotatingCylinderConfig) -> Path:
     cl_series: list[float] = []
 
     logger.info(
-        "Rotating cylinder device=%s NX=%s NY=%s tau=%.4f alpha=%.3f omega=%.5f steps=%s",
+        "Rotating cylinder device=%s NX=%s NY=%s tau=%.4f alpha=%.3f omega=%.5f steps=%s "
+        "boundary_cells=%d/%d",
         device,
         config.nx,
         config.ny,
@@ -234,6 +328,8 @@ def run_rotating_cylinder(config: RotatingCylinderConfig) -> Path:
         config.spin_ratio,
         config.omega,
         config.n_steps,
+        int(boundary.sum().item()),
+        int(obstacle.sum().item()),
     )
 
     _collide_fn = collide_mrt if config.tau < 0.60 else collide_bgk
@@ -241,7 +337,9 @@ def run_rotating_cylinder(config: RotatingCylinderConfig) -> Path:
     for step in range(1, config.n_steps + 1):
         f = _collide_fn(f, tau=config.tau)
         f = stream(f)
-        fx, fy = compute_obstacle_forces(f, obstacle)
+        # Link-based Ladd momentum exchange: only the fluid-solid links
+        # contribute (the interior cells' spurious wall momentum is excluded).
+        fx, fy = link_based_force(f, obstacle)
         # Standard channel BC for inlet/outlet/walls (without obstacle), then
         # moving-wall bounce-back on the rotating cylinder surface.
         f = apply_simple_channel_boundaries(
@@ -250,7 +348,7 @@ def run_rotating_cylinder(config: RotatingCylinderConfig) -> Path:
             wall_mask=wall_mask,
             obstacle_mask=torch.zeros_like(obstacle),  # skip obstacle here
         )
-        f = moving_wall_bounce_back(f, obstacle, ux_w, uy_w)
+        f = moving_wall_bounce_back(f, obstacle, ux_w, uy_w, boundary_mask=boundary)
 
         cd = float(fx.item()) / dyn_pressure if dyn_pressure != 0.0 else float("nan")
         cl = float(fy.item()) / dyn_pressure if dyn_pressure != 0.0 else float("nan")
@@ -320,6 +418,8 @@ def run_rotating_cylinder(config: RotatingCylinderConfig) -> Path:
 
 __all__ = [
     "RotatingCylinderConfig",
+    "compute_boundary_mask",
+    "link_based_force",
     "moving_wall_bounce_back",
     "rotating_wall_velocity",
     "run_rotating_cylinder",
