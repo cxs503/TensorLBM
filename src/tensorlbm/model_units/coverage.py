@@ -207,7 +207,7 @@ def cell_command(kind: str, unit_id: str, *, python: str = "python") -> str:
         )
     if kind == JSON_KIND:
         return (
-            f"PYTHONPATH=src {python} -m tensorlbm.models.ci_unit ci "
+            f"PYTHONPATH=src {python} -m tensorlbm.models.ci_unit all "
             f"--only {unit_id} --out artifacts/model_units"
         )
     raise CoverageError(f"unsupported manifest kind {kind!r}")
