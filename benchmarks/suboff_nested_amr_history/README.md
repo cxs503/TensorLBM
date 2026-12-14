@@ -15,6 +15,15 @@ PYTHONPATH=src python benchmarks/suboff_nested_amr_history/compare_nested_health
 
 The [placement ledger](../../docs/architecture/migrations/suboff-nested-health-comparator-2026-12-14.json) records the original CLI and the CPU log comparison.
 
+The [startup assessor](assess_nested_startup.py) reads a nested AMR result JSON.
+From the checkout root, run:
+
+```bash
+PYTHONPATH=src python benchmarks/suboff_nested_amr_history/assess_nested_startup.py result.json --output outputs/startup-assessment.json
+```
+
+The [assessor migration ledger](../../docs/architecture/migrations/suboff-nested-startup-assessor-2026-12-14.json) records the two CPU placement checks.
+
 Related registry IDs (not aliases): `benchmarks/pending/suboff_hybrid`, `benchmarks/pending/suboff_highre_resistance`.
 
 | Original record | Registry role | Recorded status | Recorded physical validation |
