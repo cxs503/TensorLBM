@@ -6,6 +6,8 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [FSI gate tools ledger](migrations/fsi-benchmark-gate-tools-2026-12-15.json) places the shared evaluator under `tools/` and the FSI KPI evaluator with its case, with matching outputs on two short CPU runs.
+
 The [P259W1-N10 rotating-acoustics ledger](migrations/p259w1-n10-rotating-acoustics-renderer-2026-12-13.json)
 archives the historical renderer byte-for-byte, links the existing diagnostics
 from the case registry and records a seven-figure placement comparison.
