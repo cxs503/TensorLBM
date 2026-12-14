@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "source_commit": "05a52bc4c3b5c2abe91f9bc612ee1a4784a12cf4",
+  "source_tree": "e9f74ed79559bae1d6f6d2aea9bcf9e41dc31a6b",
+  "source_prs": [
+    3457,
+    3458,
+    3459,
+    3460
+  ],
+  "earlier_papers_migration": "docs/architecture/migrations/papers-root-reentry-m32087-m32091-2026-12-14.json",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "papers",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [
+    "papers"
+  ],
+  "entries": [
+    {
+      "old_path": "papers/tensorlbm-gpu-bench/artifacts/bench_full.json",
+      "new_path": "benchmarks/t2_gpu_core_path/evidence/m32090/bench_full.json",
+      "original_git_blob": "0b550b6c9225179f33895a273a9e5bf518c5558c",
+      "original_sha256": "ff9218d36adf09a830cc4d6c5b7d98327ac16e614f6f8b62ed26ae02d5910972",
+      "current_sha256": "ff9218d36adf09a830cc4d6c5b7d98327ac16e614f6f8b62ed26ae02d5910972",
+      "byte_identical": true
+    },
+    {
+      "old_path": "papers/tensorlbm-gpu-bench/artifacts/gpu_probe.json",
+      "new_path": "benchmarks/t2_gpu_core_path/evidence/m32090/gpu_probe.json",
+      "original_git_blob": "ab076df82aacabc8e834b6ca5c06322953a24958",
+      "original_sha256": "5fc1572dcd241fc0df480ebc3300723067178d01a7929ce4e5bb9bbc73fe85a8",
+      "current_sha256": "5fc1572dcd241fc0df480ebc3300723067178d01a7929ce4e5bb9bbc73fe85a8",
+      "byte_identical": true
+    },
+    {
+      "old_path": "papers/tensorlbm-gpu-bench/pareto.json",
+      "new_path": "benchmarks/t2_gpu_core_path/evidence/m32092/pareto.json",
+      "original_git_blob": "4450f550f0960210e20476d50f1856db9704819c",
+      "original_sha256": "4330b70c915d78aeb51bde1aefd8443b25723a71323883e4031a937176d4dc1c",
+      "current_sha256": "4330b70c915d78aeb51bde1aefd8443b25723a71323883e4031a937176d4dc1c",
+      "byte_identical": true
+    },
+    {
+      "old_path": "papers/tensorlbm-gpu-bench/pareto_points.jsonl",
+      "new_path": "benchmarks/t2_gpu_core_path/evidence/m32092/pareto_points.jsonl",
+      "original_git_blob": "f22909504fdbfbef8799ed347e02a1e74f37a823",
+      "original_sha256": "c1c8d1b7d3a3d9c290dd49ec9fd8b88c7b3fbbad2a01f358fdf174fa63db0712",
+      "current_sha256": "c1c8d1b7d3a3d9c290dd49ec9fd8b88c7b3fbbad2a01f358fdf174fa63db0712",
+      "byte_identical": true
+    },
+    {
+      "old_path": "papers/tensorlbm-gpu-bench/gen_evidence_pack.py",
+      "new_path": "development/verification/tensorlbm_gpu_bench/gen_evidence_pack.py",
+      "original_git_blob": "e9af5051ae8870eb973711591c87b96a24181093",
+      "original_sha256": "f83f3698f5b1385b0b4df29de9e5ab673c03e738e96137d94bd895607ce78832",
+      "current_sha256": "d4f2b9649f70bd6a04850a971a4e6ff6c09d22dca792f7bb80b7e8ebb8c8f926",
+      "byte_identical": false
+    },
+    {
+      "old_path": "papers/tensorlbm-gpu-bench/make_evidence_pack.py",
+      "new_path": "development/verification/tensorlbm_gpu_bench/make_evidence_pack.py",
+      "original_git_blob": "71e8089a8f6c684ba8c945cbe63802d27cd930c6",
+      "original_sha256": "550469890dc86274480e0d60e02443a2c1657c7f0e673253221076d5fcd23cf5",
+      "current_sha256": "721b0c040c79c0108e8ffdd5a9dcf84b174c2e011171acb5020b706dbf658ad2",
+      "byte_identical": false
+    },
+    {
+      "old_path": "papers/tensorlbm-gpu-bench/pareto_sweep.py",
+      "new_path": "development/verification/tensorlbm_gpu_bench/pareto_sweep.py",
+      "original_git_blob": "1567d2bf03f71c55201cf8ad358c0d14fc8c1ae3",
+      "original_sha256": "0b5d4dd2dfab04498f696dafbc52ab12bf69a3fc1859519739c9b75dd2e3e4bb",
+      "current_sha256": "b1d583140206d65b11428e8dd9d294c50a945d7404a6c10d633ea5d2ab4ec925",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/LBM-CONTACT-ANGLE-WALL-ORDER/run.py",
+      "new_path": "benchmarks/LBM-CONTACT-ANGLE-WALL-ORDER/run.py",
+      "original_git_blob": "fd33a0b4d90f22ca6e537d6e5d2cc72671831250",
+      "original_sha256": "9e355798800f124f35bfb1def381673f6343044f412f093e217e7fd94929ba3d",
+      "current_sha256": "7ddfc492000e4f2436f5a06d8873bd78ccdb88e68a99fe6a22ec448a1eea0928",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/LBM-CONTACT-ANGLE-WALL-ORDER/sensitivity.py",
+      "new_path": "benchmarks/LBM-CONTACT-ANGLE-WALL-ORDER/sensitivity.py",
+      "original_git_blob": "f2d76f43c538fe3d7185075f4b93ed64309c2ab2",
+      "original_sha256": "06a72d7d6d8bdf4725583089ae5175951f604be9d36c2d9444cfcfce94f78c8b",
+      "current_sha256": "5c7e44bde824dd51b7480dec66c172b16c6ef01240c1bdee388ff8fbb306b588",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/LBM-CYL-RE200-VIVSIM-DOI/build_report.py",
+      "new_path": "benchmarks/LBM-CYL-RE200-VIVSIM-DOI/build_report.py",
+      "original_git_blob": "6fbbda8144cafbbabdc8ad68ec7d5e755f56ac24",
+      "original_sha256": "5449ccb6813ad9a230cd2ef19d91186533d1df3e48495fa7551f0fb5d8007e55",
+      "current_sha256": "ede2adba2d6121385c56a7f835b42e61bc5695b53a0a5d0fd071ea565a4cdff9",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/LBM-CYL-RE200-VIVSIM-DOI/postprocess.py",
+      "new_path": "benchmarks/LBM-CYL-RE200-VIVSIM-DOI/postprocess.py",
+      "original_git_blob": "7c3ca1ec535b2f64e265a1f344ee4c73cf733048",
+      "original_sha256": "126ffba286635d366895b676379e2450cecb5220d2fc1d2ba7c9c700f56ec7a9",
+      "current_sha256": "b536ffac9c4df843256991343bad378d7303fc9a2d000adb6f1b016bd91330c8",
+      "byte_identical": false
+    },
+    {
+      "old_path": "benchmarks/cross_validation/vivsim_cylinder_re200/xval_vivsim_cylinder_re200.py",
+      "new_path": "benchmarks/cross_validation/vivsim_cylinder_re200/xval_vivsim_cylinder_re200.py",
+      "original_git_blob": "945e7ab97ffed58cbb1dd43b7063265313edb48a",
+      "original_sha256": "5af285c4aaa01bcfcec1da1c55e7f4eb77618d1be059a5ec2dd2191f4bb4ab4d",
+      "current_sha256": "ef9711fb1803dd3bb40eed7e9be0b365abfa8712dad578c3c7db81a8ec7b11ab",
+      "byte_identical": false
+    },
+    {
+      "old_path": "docs/m32096/exploration/exp2.py",
+      "new_path": "docs/m32096/exploration/exp2.py",
+      "original_git_blob": "70c87bedf74dc185930a118f62795b1768146a1c",
+      "original_sha256": "5be7dc779dddc6b05b55c6e22d5af5e849d7eec50df928a883cd34d96ee6c141",
+      "current_sha256": "a68376e6821616bc1e50d8ed0c44f16097b2943baf4a9c338b8b979502df4b67",
+      "byte_identical": false
+    },
+    {
+      "old_path": "docs/m32096/exploration/exp3.py",
+      "new_path": "docs/m32096/exploration/exp3.py",
+      "original_git_blob": "c38546bf77bcc49d8aea5ad998430dce3698f6b6",
+      "original_sha256": "e2dc35c3239d1094d79690921e809d2feee5fe8303e4120e1d88438496044ca4",
+      "current_sha256": "051717f17789dd727a52ea069cf6cdd73ef5d47656993d8f00c1c1a4b42c3dd7",
+      "byte_identical": false
+    },
+    {
+      "old_path": "docs/m32096/exploration/exp4.py",
+      "new_path": "docs/m32096/exploration/exp4.py",
+      "original_git_blob": "62ecc5a73124c532725f396d05adfe39cf2df911",
+      "original_sha256": "161b259160001b8404d88a9a0a141ca66ac5a0b7d6c6b53b8e19c2dfd737cee1",
+      "current_sha256": "d773ba1aa3c7f2f70fde41d868e3246859f2fa0d10ad21f3cdb5727e5f6d693a",
+      "byte_identical": false
+    },
+    {
+      "old_path": "docs/m32096/make_figures.py",
+      "new_path": "docs/m32096/make_figures.py",
+      "original_git_blob": "6c127f352cf172179e4677cf760a2133934918fa",
+      "original_sha256": "33314269cdd7336bd5d536e40c1ee9759f92218a1eab70506694820cab7ee912",
+      "current_sha256": "cf0ca97c6088d471829c6ca172e7f9002cc39434f66a93f04e89b209e4ca6826",
+      "byte_identical": false
+    },
+    {
+      "old_path": "docs/m32096/make_report.py",
+      "new_path": "docs/m32096/make_report.py",
+      "original_git_blob": "fe7146e25a4f1738137696cfcac0b043c54b67d7",
+      "original_sha256": "c9609aad2b455f4705f5dd505c8bd6dd27cd168ffea9d1cd18f5666a80c64af0",
+      "current_sha256": "ebc25249f2aef17a555ce1cfc5cfc3bfed74f028f6adfade82acbbee733f7980",
+      "byte_identical": false
+    },
+    {
+      "old_path": "src/tensorlbm/wetting/__init__.py",
+      "new_path": "src/tensorlbm/wetting/__init__.py",
+      "original_git_blob": "9c84b9e8906d6eed8d1b901ca7d3c33b442be0f9",
+      "original_sha256": "86a66cc804d17d8bfcbbc01200fec67d1cff1cd5096c4d31d6102488184c6bef",
+      "current_sha256": "4ff089812e04ef35c3bf8b89f660723a0af0241ca0f4b6140dfa828f42a6e3f1",
+      "byte_identical": false
+    },
+    {
+      "old_path": "src/tensorlbm/wetting/wall_order_parameter_2d.py",
+      "new_path": "src/tensorlbm/wetting/wall_order_parameter_2d.py",
+      "original_git_blob": "1bd254be1b46af39feed1a107e9298b28f66d187",
+      "original_sha256": "2c763c62129b70bd30c9e0c2d97c5c1bfa8d0dab5eb41aa40bb86dae866920a3",
+      "current_sha256": "856b49ba4558ec5a7062385b74bc0f37fe007ffccee600b981e3d334f123e769",
+      "byte_identical": false
+    },
+    {
+      "old_path": "tests/test_contact_angle_wall_order_young_law.py",
+      "new_path": "tests/test_contact_angle_wall_order_young_law.py",
+      "original_git_blob": "cb7b9fe2213e8050db2b8addb9791fb5aece115b",
+      "original_sha256": "e6dd8409bdd0a3b7a5d555904dce9fb9d51a11addc15002d99ff1542e0c0436a",
+      "current_sha256": "2b530b516e83862de43e4eefdf3b4d82cb258b3344a17706ef0d35ba77b65190",
+      "byte_identical": false
+    }
+  ],
+  "dependencies": {
+    "renderers": [
+      "Python",
+      "checked-in JSON"
+    ],
+    "pareto_driver": [
+      "Python",
+      "PyTorch",
+      "Matplotlib",
+      "src/tensorlbm"
+    ]
+  },
+  "compatibility": {
+    "old_file_urls_base": "https://github.com/cxs503/TensorLBM/blob/05a52bc4c3b5c2abe91f9bc612ee1a4784a12cf4/",
+    "case_id": "campaign:t2_gpu_core_path",
+    "archived_tool_index": "development/verification/tensorlbm_gpu_bench/README.md",
+    "new_output_root": "outputs/tensorlbm-gpu-bench"
+  },
+  "scope": "Archive the new papers re-entry assets and fix Ruff debt introduced by the four concurrent merges. Result bytes are preserved. Solver changes in upstream PRs are retained with import and formatting cleanup only.",
+  "result_scope": "Archived CPU/eager Pareto data and a separate T2 benchmark output with its CUDA availability probe. No current scientific acceptance is asserted."
+}

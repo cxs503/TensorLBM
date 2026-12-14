@@ -211,6 +211,7 @@ def run_case(
     progress_every: int = 2000,
     threads: int = 32,
     dtype: str = "float32",
+    dump_field: str = "",
 ):
     if threads:
         torch.set_num_threads(threads)
@@ -289,6 +290,27 @@ def run_case(
             cds.append(float(fx.item()) / dyn_p)
             cls.append(float(fy.item()) / dyn_p)
 
+        if dump_field and step == n_steps:
+            # visualization-only snapshot (additive, default off): vorticity +
+            # velocity at the requested step, for report contour figures.
+            rho_f = f.sum(0).clamp(min=1e-12)
+            u_f = (f * cx_w).sum(0) / rho_f
+            v_f = (f * cy_w).sum(0) / rho_f
+            om = (
+                torch.roll(v_f, -1, 1)
+                - torch.roll(v_f, 1, 1)
+                - torch.roll(u_f, -1, 0)
+                + torch.roll(u_f, 1, 0)
+            ) / 2.0
+            np.savez_compressed(
+                dump_field,
+                step=step,
+                vorticity=om.cpu().numpy(),
+                u=u_f.cpu().numpy(),
+                v=v_f.cpu().numpy(),
+            )
+            print(f"[xval] field snapshot saved to {dump_field}", flush=True)
+
         if step % 500 == 0 and torch.isnan(f).any():
             nan_at = step
             print(f"[xval] *** NaN at step {step} ***", flush=True)
@@ -321,7 +343,12 @@ def run_case(
         "case": "xval_vivsim_cylinder_re200",
         "anchor": "XVAL-LBM-CONTINUOUS-ERROR-PRINT-VS-DOI-REFS",
         "oss": "haimingz/vivsim @ fb84b12 examples/2d/flow_pass_cylinder.py",
-        "refs": {"CD_REF": CD_REF, "CL_REF": CL_REF, "source": VIVSIM_SRC, "dois": list(CD_REFS_DOI)},
+        "refs": {
+            "CD_REF": CD_REF,
+            "CL_REF": CL_REF,
+            "source": VIVSIM_SRC,
+            "dois": list(CD_REFS_DOI),
+        },
         "setup": {
             "D": D,
             "u_in": u_in,
@@ -336,10 +363,19 @@ def run_case(
             "blockage": 1.0 / ny_D,
             "n_steps": n_steps,
             "conv_lengths": n_steps * u_in / D,
-            "sponge": {"x0": x0, "width": nx - x0, "alpha": alpha, "power": power,
-                       "tau_max": float(tau_field.max())},
-            "seed": {"st_seed": st_seed, "amp": seed_amp, "cols": seed_cols,
-                     "n_seed_steps": n_seed},
+            "sponge": {
+                "x0": x0,
+                "width": nx - x0,
+                "alpha": alpha,
+                "power": power,
+                "tau_max": float(tau_field.max()),
+            },
+            "seed": {
+                "st_seed": st_seed,
+                "amp": seed_amp,
+                "cols": seed_cols,
+                "n_seed_steps": n_seed,
+            },
             "collision": "MRT (s_e=1.64,s_eps=1.54,s_q=1.7)",
             "bc": "far_field_bc_2d (inlet u_in / outlet zero-grad / top-bottom far field)",
             "wall": "solid freeze + half-way bounce-back + Ladd MEM",
@@ -347,8 +383,12 @@ def run_case(
             "dtype": dtype,
             "torch_threads": torch.get_num_threads(),
         },
-        "runtime": {"wall_s": wall, "steps_done": steps_done, "nan_at": nan_at,
-                    "mlups": (steps_done * nx * ny) / max(wall, 1e-9) / 1e6},
+        "runtime": {
+            "wall_s": wall,
+            "steps_done": steps_done,
+            "nan_at": nan_at,
+            "mlups": (steps_done * nx * ny) / max(wall, 1e-9) / 1e6,
+        },
         "vivsim": vivsim_calibers(cd, cl),
         "ours": ours_calibers(t, cd, cl, u_in, D),
         "units": "lattice; Cd=2Fx/(rho*u^2*D), Cl=2Fy/(rho*u^2*D)",
@@ -373,12 +413,25 @@ def main() -> int:
     ap.add_argument("--out", default="xval_vivsim_cylinder_re200.json")
     ap.add_argument("--series", default="")
     ap.add_argument("--strict", action="store_true", help="exit 1 when the gate fails")
+    ap.add_argument(
+        "--dump-field",
+        default="",
+        help="save vorticity/u/v snapshot (npz) at the final step (visualization only)",
+    )
     a = ap.parse_args()
 
     res, t, cd, cl = run_case(
-        D=a.D, u_in=a.u, re=a.re, conv_lengths=a.conv_lengths,
-        n_steps=(a.steps or None), sponge_d=a.sponge_d, alpha=a.alpha,
-        st_seed=a.st_seed, threads=a.threads, dtype=a.dtype,
+        D=a.D,
+        u_in=a.u,
+        re=a.re,
+        conv_lengths=a.conv_lengths,
+        n_steps=(a.steps or None),
+        sponge_d=a.sponge_d,
+        alpha=a.alpha,
+        st_seed=a.st_seed,
+        threads=a.threads,
+        dtype=a.dtype,
+        dump_field=a.dump_field,
     )
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -391,7 +444,12 @@ def main() -> int:
             w.writerow(["step", "cd", "cl"])
             w.writerows(zip(t.tolist(), cd.tolist(), cl.tolist(), strict=False))
     v = res["verdict"]
-    print(json.dumps({k: res[k] for k in ("setup", "runtime", "vivsim", "ours", "verdict")}, indent=2), flush=True)
+    print(
+        json.dumps(
+            {k: res[k] for k in ("setup", "runtime", "vivsim", "ours", "verdict")}, indent=2
+        ),
+        flush=True,
+    )
     print(
         f"[xval] GATE: Cd {res['vivsim']['cd_mean_last_half']:.4f} vs {CD_REF} "
         f"({v['err_pct_cd_mean']:+.2f}%) | Cl_peak {res['vivsim']['cl_peak_last_half']:.4f} "

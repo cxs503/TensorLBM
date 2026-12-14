@@ -66,8 +66,8 @@ Pooley & Furtado 2008).
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
-from typing import Dict, List, Sequence, Tuple
+from dataclasses import dataclass
+from typing import Dict, List, Tuple
 
 import torch
 
@@ -87,6 +87,7 @@ __all__ = [
     "model_surface_tension",
     "relax_to_equilibrium",
     "run_to_equilibrium",
+    "static_contact_angle",
     "step",
 ]
 
@@ -292,15 +293,31 @@ def _order_parameter_equilibrium(
     ``w_i Gamma mu / cs^2`` on all moving directions (its second moment is the
     same as the isotropic one, so the diffusivity is nominally identical).
 
-    ``cfg.closure = "isotropic"`` uses the standard free-energy closure
-    ``w_i (Gamma mu / cs^2) (c_i^2 / cs^2 - D)`` (Pooley & Furtado 2008), which
-    additionally cancels the spurious ``psi``-diffusion carried by the
-    advection part of the equilibrium.  The flat-interface steadiness test in
-    the xval harness measures the difference.
+    ``cfg.closure = "isotropic"`` uses the free-energy closure
+    ``w_i (Gamma mu / cs^2) (c_i^2 / cs^2 - D)`` (Pooley & Furtado 2008).
+
+    Measured limitation (m32096, ``docs/m32096/report.md`` section 5): this
+    closure does **not** cancel the spurious ``psi`` diffusion carried by the
+    advection part.  In D2Q9 the advection part contributes
+    ``sum_i c_ia c_ib g_i^eq = (psi/3) delta_ab`` and the mobility term adds
+    ``(2/3) (Gamma mu / cs^2) delta_ab``, so the ``g`` equation contains a
+    diffusion ``cs^2 grad(psi)`` (= 1/3 here) on top of the intended
+    ``Gamma grad(mu)`` flux.  Consequence, measured on a static drop
+    (``ny=56, nx=80, xi=3, psi_w=0, tau_g=0.7``): ``psi_max`` 1.00 -> 0.88 in
+    300 steps and -> -0.13 in 3000 steps, i.e. the drop dissolves on a diffusive
+    time scale.  The counter-term closure that removes that diffusion
+    (``K = (3/2) Gamma mu - psi/2``) makes the explicit BGK scheme blow up (NaN
+    within 3000 steps at every ``mobility`` tested), so the LBM time step of
+    this module must not be used to hold a static interface.  Static contact
+    angles are therefore obtained with :func:`relax_to_equilibrium` /
+    :func:`static_contact_angle` (same free energy, same wall ghosts, same
+    stencils, fixed point ``mu = const`` = the LBM's fixed point).
     """
     w = torch.tensor(W, dtype=psi.dtype).view(9, 1, 1)
     if cfg.closure == "zero_second_moment":
-        c_sq = torch.tensor([EX[i] ** 2 + EY[i] ** 2 for i in range(9)], dtype=psi.dtype).view(9, 1, 1)
+        c_sq = torch.tensor([EX[i] ** 2 + EY[i] ** 2 for i in range(9)], dtype=psi.dtype).view(
+            9, 1, 1
+        )
         shape_i = w * (2.0 - 0.5 * c_sq / CS2)  # sums to 1, second moment zero
     else:
         shape_i = w
@@ -318,7 +335,9 @@ def _order_parameter_equilibrium(
             extra = w * mu_term.unsqueeze(0)
             extra[0] = -(1.0 - W[0]) * mu_term
         elif cfg.closure in ("isotropic", "zero_second_moment"):
-            c_sq = torch.tensor([EX[i] ** 2 + EY[i] ** 2 for i in range(9)], dtype=psi.dtype).view(9, 1, 1)
+            c_sq = torch.tensor([EX[i] ** 2 + EY[i] ** 2 for i in range(9)], dtype=psi.dtype).view(
+                9, 1, 1
+            )
             extra = w * mu_term.unsqueeze(0) * (c_sq / CS2 - 2.0)
         else:  # pragma: no cover - guarded by the config dataclass
             raise ValueError("unknown closure %r" % (cfg.closure,))
@@ -380,8 +399,11 @@ def step(state: Dict[str, torch.Tensor], cfg: WallOrderWettingConfig) -> Dict[st
     force_i = (
         (1.0 - 0.5 / cfg.tau_f)
         * w
-        * (3.0 * ((ex - ux.unsqueeze(0)) * fx.unsqueeze(0) + (ey - uy.unsqueeze(0)) * fy.unsqueeze(0))
-           + 9.0 * cu * (ex * fx.unsqueeze(0) + ey * fy.unsqueeze(0)))
+        * (
+            3.0
+            * ((ex - ux.unsqueeze(0)) * fx.unsqueeze(0) + (ey - uy.unsqueeze(0)) * fy.unsqueeze(0))
+            + 9.0 * cu * (ex * fx.unsqueeze(0) + ey * fy.unsqueeze(0))
+        )
     )
     f_post = f - (f - feq) / cfg.tau_f + force_i
 
@@ -419,7 +441,9 @@ def relax_to_equilibrium(
     ``psi_wall`` (lower) / ``psi_wall_top`` (upper) and enter both the isotropic
     gradient and the isotropic Laplacian of ``psi``.
     """
-    psi = initialise_drop_on_wall(cfg, radius=radius, centre_y=centre_y, centre_x=centre_x)["g"].sum(dim=0)
+    psi = initialise_drop_on_wall(cfg, radius=radius, centre_y=centre_y, centre_x=centre_x)[
+        "g"
+    ].sum(dim=0)
     psi_prev_check = psi.clone()
     mass0 = float(psi.sum())
     converged = False
@@ -469,7 +493,9 @@ def interface_points(psi: torch.Tensor, level: float = 0.0) -> Tuple[torch.Tenso
     for i, j in ij.tolist():
         t = dev[i, j] / (dev[i, j] - dev[i + 1, j])
         pts.append((float(i + t), float(j)))
-    out = torch.tensor(pts, dtype=torch.float64) if pts else torch.zeros((0, 2), dtype=torch.float64)
+    out = (
+        torch.tensor(pts, dtype=torch.float64) if pts else torch.zeros((0, 2), dtype=torch.float64)
+    )
     return out
 
 
@@ -544,12 +570,22 @@ def contact_angle_from_field(
 ) -> Dict[str, float]:
     """Measure the static contact angle of a cap resting on the lower wall.
 
-    Primary estimator ``theta_cap_area``: inversion of the Laplace-cap relation
-    from the *conserved* excess area ``A = sum (psi + 1)/2`` and the apex height
-    ``h`` above the wall plane (see :func:`theta_from_cap_area`).  This is the
-    estimator used for the wetting law: it needs neither the contour to reach
-    the wall (a precursor film can form for wetting walls) nor a circle fit of
-    a shallow arc.
+    Estimator ``theta_cap_area``: inversion of the Laplace-cap relation from the
+    total conserved excess area ``A = sum (psi + 1)/2`` and the apex height
+    ``h`` above the wall plane (see :func:`theta_from_cap_area`).
+
+    Measured limitation (m32096): ``A`` also contains the equilibrium wall
+    adsorption layer (``layer_area_per_column`` per column), and on wetting
+    walls a large part of the liquid area lives in that layer, so the sharp-cap
+    assumption behind the inversion fails -- the estimator is biased high by
+    +7 deg at ``psi_w=0`` and +17 deg at ``psi_w=+0.5`` (measured against the
+    ``psi = 0`` level-set circle fit on the same fields, see
+    ``docs/m32096/report.md`` section 5).  Subtracting the far-field layer
+    column-wise does *not* repair it (it over-subtracts under the drop
+    footprint), therefore ``theta_cap_area`` is reported as a **cross-check
+    only** and :func:`static_contact_angle` uses the circle fit as the primary
+    estimator.  ``cap_measurable`` flags the cases where the inversion is
+    meaningless altogether.
 
     Secondary estimator ``theta_circle``: algebraic circle fit of the level-set
     points more than 1.5 interface widths above the wall, then
@@ -653,6 +689,97 @@ def _solve_cap_area(area: float, radius: float) -> float:
 # ---------------------------------------------------------------------------
 # driver
 # ---------------------------------------------------------------------------
+def static_contact_angle(
+    psi_wall: float,
+    *,
+    ny: int = 56,
+    nx: int = 80,
+    radius: float = 16.0,
+    interface_width: float = 3.0,
+    surface_tension: float = 0.05,
+    psi_wall_top: float = -1.0,
+    iterations: int = 30000,
+    omega: float = 2.0,
+    wall_y: float = -0.5,
+    check_every: int = 2000,
+    centre_x: "float | None" = None,
+    dtype: torch.dtype = torch.float64,
+) -> Dict[str, float]:
+    """Static contact angle of a drop on a wall-order-parameter wetting wall.
+
+    Equilibrates the free energy with the mass-conserving Allen-Cahn descent
+    (:func:`relax_to_equilibrium`, run in place here so that the convergence
+    drift and the mass balance can be reported) and measures the angle with
+    :func:`contact_angle_from_field`.
+
+    The upper wall defaults to ``psi_wall_top = -1`` (completely non-wetting) so
+    that no adsorption layer forms there: with ``psi_wall_top = psi_wall`` a
+    wetting wall drains part of the drop into the upper film and the cap area --
+    hence the measurand -- depends on the box height.
+
+    Returns a dict with the primary angle (``theta_circle_deg``, ``psi = 0``
+    level-set circle fit against the wall plane ``y = -1/2``: the half-way
+    bounce-back plane, i.e. the physical solid surface), the cross-check
+    ``theta_cap_deg`` (Laplace cap inversion, see the limitation documented in
+    :func:`contact_angle_from_field`), the analytic Young angle, the relative
+    error and the solver diagnostics (``drift``, ``mass_drift_rel``).
+
+    Reference: Young's law of the same free energy,
+    ``cos(theta) = (3 psi_w - psi_w^3)/2`` (:func:`young_cos_theta`).
+    """
+    cfg = WallOrderWettingConfig(
+        ny=ny,
+        nx=nx,
+        psi_wall=psi_wall,
+        psi_wall_top=psi_wall_top,
+        interface_width=interface_width,
+        surface_tension=surface_tension,
+        mobility=0.1,
+        dtype=dtype,
+    )
+    psi = initialise_drop_on_wall(cfg, radius=radius, centre_y=radius + 0.5, centre_x=centre_x)[
+        "g"
+    ].sum(dim=0)
+    mass0 = float(psi.sum())
+    prev = psi.clone()
+    drift = float("inf")
+    for _ in range(max(1, int(iterations) // int(check_every))):
+        for _ in range(int(check_every)):
+            _gx, _gy, lap = grad_laplacian(psi, cfg.psi_wall, cfg.psi_wall_top_value)
+            mu = cfg.a * psi * (psi**2 - 1.0) - cfg.kappa * lap
+            psi = psi - omega * (mu - mu.mean())
+        drift = float((psi - prev).abs().max())
+        prev = psi.clone()
+
+    meas = contact_angle_from_field(
+        psi, wall_y=wall_y, psi_wall=psi_wall, centre_x=centre_x, interface_width=interface_width
+    )
+    theta_ref = math.degrees(analytic_contact_angle(psi_wall))
+    theta = meas["theta_circle_deg"]
+    out: Dict[str, float] = {
+        "psi_wall": float(psi_wall),
+        "psi_wall_top": float(psi_wall_top),
+        "theta_circle_deg": theta,
+        "theta_cap_deg": meas["theta_cap_deg"],
+        "theta_young_deg": theta_ref,
+        "rel_error": abs(theta - theta_ref) / theta_ref if theta_ref > 0.0 else float("nan"),
+        "rel_error_cap_crosscheck": (
+            abs(meas["theta_cap_deg"] - theta_ref) / theta_ref if theta_ref > 0.0 else float("nan")
+        ),
+        "iterations": float(iterations),
+        "omega": float(omega),
+        "drift": drift,
+        "mass_drift_rel": abs(float(psi.sum()) - mass0) / max(abs(mass0), 1e-30),
+        "wall_y": float(wall_y),
+        "a": cfg.a,
+        "kappa": cfg.kappa,
+        "psi_max": float(psi.max()),
+        "psi_min": float(psi.min()),
+    }
+    out.update({k: v for k, v in meas.items() if k not in out})
+    return out
+
+
 def run_to_equilibrium(
     cfg: WallOrderWettingConfig,
     radius: float,
