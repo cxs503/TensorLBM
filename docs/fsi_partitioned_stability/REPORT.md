@@ -2,6 +2,8 @@
 
 **仓库**: TensorLBM · **分支**: agent/m5611 · **机器**: Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38 (loongarch64), python 3.11.6, numpy 2.4.6
 
+> **归档与复现。** 两个 P96-N2 工作脚本已归档。原复现命令和依赖见[迁移台账](../architecture/migrations/fsi-partitioned-stability-m5611-archive-2026-12-14.json)。当前 Git 可核验原报告和五张图。原定标指标、计时和图件清单 JSON 未检入，本次没有执行求解或重新生成报告。
+
 ## ① 案例介绍
 
 **物理背景.** 分区（交错）流固耦合在不可压缩流体中受*附加质量不稳定性*支配：当流体附加质量超过结构惯性时，显式/交错耦合会指数发散，这是浮体（轻质）耐波与操纵耦合、水下结构响应计算的经典数值障碍。TensorLBM 现有 FSI 面（`tensorlbm.fsi`、`fsi_common`、`ibm_common`）只提供单向/双向**显式**耦合，且没有任何关于「何时稳定」的可证伪判据。本节点为其建立可机器裁决的稳定性边界。
@@ -24,7 +26,7 @@
 - 显式/弱耦合（任务书给定式）：$\rho_{dd}(\omega)=|1-\omega c\rho_f/\rho_s|=|1-\omega\chi|$，发散条件 $\omega\chi>2$ ⇒ 临界密度比 $(\rho_s/\rho_f)_{crit}=c\omega/2$；
 - 子迭代环路（残差松弛）：$\rho_{sub}(\omega)=|1-\omega(1+\chi)|$（多出的 `+1` 来自残差松弛的恒等项），临界密度比 $c\omega/(2-\omega)$，最优松弛 $\omega^\ast=1/(1+\chi)$。
 
-**数值实现.** 模块 `src/tensorlbm/fsi_partitioned_stability.py`：① `simulate_explicit_piston` 逐步推进显式格式并**测量**误差序列增长率（无解析捷径）；② `solve_piston_step_subiterations` 执行真实子迭代环路（fixed/Aitken/IQN-ILS）；③ `estimate_critical_density_ratio` 用实际跑流二分定位发散阈值；④ `HeavingBodyLBM` + `run_lbm_fsi_decay` 用 D2Q9 LBM 复现同一耦合物理（显式=滞后一步界面力；子迭代=隐式附加质量）；⑤ `structural_free_decay_frequency` 复用 verified 基准的结构子解器。校准脚本 `scripts/run_fsi_partitioned_stability_calibration.py` 只输出实跑数字，报告/图表全部由 `scripts/make_fsi_partitioned_stability_report.py` 程序化注入。
+**数值实现.** 模块 `src/tensorlbm/fsi_partitioned_stability.py`：① `simulate_explicit_piston` 逐步推进显式格式并**测量**误差序列增长率（无解析捷径）；② `solve_piston_step_subiterations` 执行真实子迭代环路（fixed/Aitken/IQN-ILS）；③ `estimate_critical_density_ratio` 用实际跑流二分定位发散阈值；④ `HeavingBodyLBM` + `run_lbm_fsi_decay` 用 D2Q9 LBM 复现同一耦合物理（显式=滞后一步界面力；子迭代=隐式附加质量）；⑤ `structural_free_decay_frequency` 复用 verified 基准的结构子解器。校准脚本 [历史定标脚本](../../development/verification/fsi-partitioned-stability-m5611/run_fsi_partitioned_stability_calibration.py) 只输出实跑数字，报告/图表全部由 [历史报告生成器](../../development/verification/fsi-partitioned-stability-m5611/make_fsi_partitioned_stability_report.py) 程序化注入。
 
 **工具链.** numpy 2.4.6（LBM/线性代数）、matplotlib（图）、pytest（45 条用例）、loongarch64 单机；全流程 wall time 73 s（定标）+ 5.4 s（测试）。
 

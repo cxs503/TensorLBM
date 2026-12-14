@@ -1,0 +1,169 @@
+{
+  "task": "m32085-amr-chain-negative-drag-resolution-ladder",
+  "case": "suboff_sail_resistance / AMR chain negative-drag resolution ladder",
+  "research_question": "How does the AMR-chain D_QW depend on coarse-grid resolution at the production point (tau=0.50036, u_lb=0.05)?",
+  "generated_utc": "2026-12-14T01:41:40Z",
+  "script": {
+    "path": "benchmarks/verified/suboff_sail_resistance/run_amr_resladder.py",
+    "runner": "benchmarks/verified/suboff_sail_resistance/run_amr_resladder.sh",
+    "base_driver": "benchmarks/verified/suboff_sail_resistance/run_amr_negative_drag_repro.py"
+  },
+  "environment": {
+    "python": "3.11.6",
+    "torch": "2.7.1",
+    "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+    "device": "cpu",
+    "git_commit": "m32085"
+  },
+  "protocol": {
+    "tau": 0.50036,
+    "u_lb": 0.05,
+    "aspect_ratio": [
+      8.0,
+      3.0,
+      3.0
+    ],
+    "hull_span_fraction": 0.5833333333333334,
+    "steps": 1200,
+    "cadence": 100,
+    "window": "last 25% of anchor samples",
+    "amr": "2:1 static block AMR, reflux=True, BFL bounce-back on fine CAD hull, non-equilibrium far field on coarse"
+  },
+  "historical_record": {
+    "source": "docs/reports/m292_delivery_report.md lines 14-27, task #275, terminal verdict #278",
+    "D_QW": -0.0032,
+    "tau": 0.50036
+  },
+  "criteria_predeclared": {
+    "C1_reproduction": ">=1 rung with D_QW < 0",
+    "C2_resolution_sensitivity": "sign or magnitude changes across the ladder",
+    "C3_magnitude": "most-negative rung within 15% of historical -3.20e-3"
+  },
+  "results": [
+    {
+      "rung": "L64",
+      "coarse_grid": [
+        64,
+        24,
+        24
+      ],
+      "hull_len_coarse": 37.333333333333336,
+      "fine_grid": [
+        24,
+        24,
+        100
+      ],
+      "tau_coarse": 0.50036,
+      "u_lb": 0.05,
+      "reynolds_coarse": 15555.555555554392,
+      "steps_completed": 200,
+      "flow_passes": 0.044642857142857144,
+      "status": "diverged",
+      "D_QW": 0.00021982192993164062,
+      "mem_bgsub_fx": 15.645365254692734,
+      "ct": 7.008128964552431,
+      "rho_fwd": 1.0002193450927734,
+      "rho_aft": 0.9999995231628418,
+      "window_drift_D_QW_pct": 0.0,
+      "wall_time_s": 42.93159341812134
+    },
+    {
+      "rung": "L96",
+      "coarse_grid": [
+        96,
+        36,
+        36
+      ],
+      "hull_len_coarse": 56.0,
+      "fine_grid": [
+        28,
+        28,
+        140
+      ],
+      "tau_coarse": 0.50036,
+      "u_lb": 0.05,
+      "reynolds_coarse": 23333.33333333159,
+      "steps_completed": 800,
+      "flow_passes": 0.11904761904761904,
+      "status": "diverged",
+      "D_QW": 0.00026026368141174316,
+      "mem_bgsub_fx": 24.94827027138325,
+      "ct": 5.174529759845711,
+      "rho_fwd": 1.0000962018966675,
+      "rho_aft": 0.9998359382152557,
+      "window_drift_D_QW_pct": 35.18575851393189,
+      "wall_time_s": 230.83431220054626
+    },
+    {
+      "rung": "L128",
+      "coarse_grid": [
+        128,
+        48,
+        48
+      ],
+      "hull_len_coarse": 74.66666666666667,
+      "fine_grid": [
+        32,
+        32,
+        176
+      ],
+      "tau_coarse": 0.50036,
+      "u_lb": 0.05,
+      "reynolds_coarse": 31111.111111108785,
+      "steps_completed": 1200,
+      "flow_passes": 0.13392857142857142,
+      "status": "ok",
+      "D_QW": 0.0003184676170349121,
+      "mem_bgsub_fx": 51.108237101510156,
+      "ct": 6.060753183402292,
+      "rho_fwd": 0.9999755620956421,
+      "rho_aft": 0.9996570944786072,
+      "window_drift_D_QW_pct": 2.3515077672860243,
+      "wall_time_s": 473.3142604827881
+    },
+    {
+      "rung": "L160",
+      "coarse_grid": [
+        160,
+        60,
+        60
+      ],
+      "hull_len_coarse": 93.33333333333334,
+      "fine_grid": [
+        36,
+        36,
+        212
+      ],
+      "tau_coarse": 0.50036,
+      "u_lb": 0.05,
+      "reynolds_coarse": 38888.88888888598,
+      "steps_completed": 1200,
+      "flow_passes": 0.10714285714285714,
+      "status": "ok",
+      "D_QW": 0.00031139453252156574,
+      "mem_bgsub_fx": 84.79423665391907,
+      "ct": 6.3282033470876655,
+      "rho_fwd": 0.9999653299649557,
+      "rho_aft": 0.9996539354324341,
+      "window_drift_D_QW_pct": 11.01964346542523,
+      "wall_time_s": 855.1984658241272
+    }
+  ],
+  "evaluation": {
+    "C1_reproduction": {
+      "status": "FAIL",
+      "negative_rungs": []
+    },
+    "C2_resolution_sensitivity": {
+      "status": "PASS",
+      "signs_seen": [
+        "pos"
+      ]
+    },
+    "C3_magnitude": {
+      "status": "FAIL",
+      "detail": null
+    }
+  },
+  "verdict": "NOT_REPRODUCED: no rung shows negative D_QW at the production point"
+}
