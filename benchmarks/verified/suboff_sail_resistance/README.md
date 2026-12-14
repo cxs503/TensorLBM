@@ -5,6 +5,9 @@ area, ladder {96,112,128} — **PASS under frozen erratum E2** (primary friction
 estimator `standard`); the formal `mix50` verdict **FAIL is co-archived**, not
 superseded. Both verdicts are machine-written from the shipped tier archives.
 
+See the [m32086 historical evidence pack](../../../docs/reports/suboff/m32086/README.md)
+for the archived report and its independently rendered figures.
+
 ## Reference (locked pre-run)
 
 Cf_ref = 0.041995047327036086 — Blasius 1.328/sqrt(Re), Re=1000; normalization
