@@ -1,5 +1,5 @@
 {
-  "scope": "EOS-Maxwell construction and static-droplet stability probe across 10, 100 and 1000 density ratios. Historical records include failed numerical tiers.",
+  "scope": "EOS-Maxwell construction and static-droplet stability probe across 10, 100 and 1000 density ratios. The 2026-11-10 report records failed tiers. The tracked 2026-11-13 input is a separate single-control snapshot. The original full report payload is missing.",
   "criteria": {
     "protocol": "benchmarks/eos_maxwell/CRITERION.md",
     "scope": "Maxwell equilibrium, density-ratio error, spurious Mach, hold time, mass drift and clamp checks"
@@ -15,6 +15,7 @@
   "documentation": [
     "benchmarks/eos_maxwell/README.md",
     "benchmarks/eos_maxwell/evidence/m18366/REPORT.md",
+    "benchmarks/eos_maxwell/RESULTS.md",
     "docs/XVAL-LBM-PENG-ROBINSON-PSEUDOPOTENTIAL.md",
     "docs/audit_m18221/AUDIT_M18221.md",
     "development/verification/peng-robinson-pseudopotential/REPORT.md"
@@ -29,6 +30,7 @@
     "benchmarks/eos_maxwell/evidence/m18366/results.json"
   ],
   "evidence": [
+    "benchmarks/eos_maxwell/evidence/report-input-provenance-2026-12-14.json",
     "development/verification/peng-robinson-pseudopotential/artifacts/results.json",
     "development/verification/peng-robinson-pseudopotential/artifacts/cells.jsonl",
     "development/verification/peng-robinson-pseudopotential/artifacts/pilot.json",
