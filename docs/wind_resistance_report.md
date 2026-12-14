@@ -151,7 +151,7 @@ Wind rose integration (12 directional bins, North Atlantic statistics) to comput
 |------|-------------|
 | `src/tensorlbm/wind_resistance.py` | Main wind resistance engine module |
 | `tests/test_wind_resistance.py` | 50 pytest test cases |
-| `scripts/gen_wind_figures.py` | Figure generation script |
+| [Archived figure generator](../development/verification/wind-resistance-report/gen_wind_figures.py) | Figure generation script |
 | `artifacts/coeff_comparison.png` | Coefficient comparison plot |
 | `artifacts/lbm_vs_empirical.png` | LBM vs empirical comparison |
 | `artifacts/voyage_assessment.png` | Voyage assessment visualization |
