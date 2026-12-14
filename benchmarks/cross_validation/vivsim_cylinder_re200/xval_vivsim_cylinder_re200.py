@@ -211,6 +211,7 @@ def run_case(
     progress_every: int = 2000,
     threads: int = 32,
     dtype: str = "float32",
+    dump_field: str = "",
 ):
     if threads:
         torch.set_num_threads(threads)
@@ -288,6 +289,25 @@ def run_case(
             ts.append(step)
             cds.append(float(fx.item()) / dyn_p)
             cls.append(float(fy.item()) / dyn_p)
+
+        if dump_field and step == n_steps:
+            # visualization-only snapshot (additive, default off): vorticity +
+            # velocity at the requested step, for report contour figures.
+            rho_f = f.sum(0).clamp(min=1e-12)
+            u_f = (f * cx_w).sum(0) / rho_f
+            v_f = (f * cy_w).sum(0) / rho_f
+            om = (
+                torch.roll(v_f, -1, 1) - torch.roll(v_f, 1, 1)
+                - torch.roll(u_f, -1, 0) + torch.roll(u_f, 1, 0)
+            ) / 2.0
+            np.savez_compressed(
+                dump_field,
+                step=step,
+                vorticity=om.cpu().numpy(),
+                u=u_f.cpu().numpy(),
+                v=v_f.cpu().numpy(),
+            )
+            print(f"[xval] field snapshot saved to {dump_field}", flush=True)
 
         if step % 500 == 0 and torch.isnan(f).any():
             nan_at = step
@@ -373,12 +393,15 @@ def main() -> int:
     ap.add_argument("--out", default="xval_vivsim_cylinder_re200.json")
     ap.add_argument("--series", default="")
     ap.add_argument("--strict", action="store_true", help="exit 1 when the gate fails")
+    ap.add_argument("--dump-field", default="",
+                    help="save vorticity/u/v snapshot (npz) at the final step (visualization only)")
     a = ap.parse_args()
 
     res, t, cd, cl = run_case(
         D=a.D, u_in=a.u, re=a.re, conv_lengths=a.conv_lengths,
         n_steps=(a.steps or None), sponge_d=a.sponge_d, alpha=a.alpha,
         st_seed=a.st_seed, threads=a.threads, dtype=a.dtype,
+        dump_field=a.dump_field,
     )
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
