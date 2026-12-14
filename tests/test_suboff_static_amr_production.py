@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -92,7 +93,10 @@ def test_static_amr_checkpoint_resumes_complete_evidence_ledger(
     resumed_args, _ = _arguments(tmp_path, steps=6, resume=True)
     resumed = module.run(resumed_args)
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    report = json.loads(Path(resumed_args.output).read_text(encoding="utf-8"))
 
+    assert type(report["result"]["mean_bfl_pressure_n_diagnostic"]) is float
+    assert type(report["acceptance"]["bfl_vs_control_volume_diagnostic_target_met"]) is bool
     assert first["schema"] == "tensorlbm-suboff-static-amr-v8"
     assert resumed["configuration"]["resumed_from_step"] == 4
     assert resumed["result"]["finite"] is True

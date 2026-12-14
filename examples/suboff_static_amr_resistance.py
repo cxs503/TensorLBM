@@ -106,6 +106,12 @@ def _sponge(
     return (strength * field).unsqueeze(0)
 
 
+def _report_json_default(value: object) -> object:
+    if isinstance(value, torch.Tensor) and value.ndim == 0:
+        return value.item()
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
+
+
 def run(args: argparse.Namespace) -> dict:
     if not 0 <= args.warmup_steps < args.steps:
         raise ValueError("warmup-steps must lie in [0, steps)")
@@ -1210,7 +1216,10 @@ def run(args: argparse.Namespace) -> dict:
     }
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(result, indent=2), encoding="utf-8")
+    output.write_text(
+        json.dumps(result, indent=2, default=_report_json_default),
+        encoding="utf-8",
+    )
     if checkpoint is not None:
         save_checkpoint(args.steps)
     print(f"wrote {output}; peak={peak_gib} GiB", flush=True)

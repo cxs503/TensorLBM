@@ -139,6 +139,16 @@
       "checkpoint_sha256": "24a49ac13e6faaac1bdd59dbc4dfada3f93ea2e5427041f58d687cc329a27951"
     },
     "before_after": "All three command help texts, stdout reports and output files matched byte for byte. Checkpoint SHA-256 values stayed the same. Both nested commands ran from an unrelated working directory with PYTHONPATH unset.",
-    "current_scientific_acceptance": "not_evaluated"
+    "current_scientific_acceptance": "not_evaluated",
+    "static_amr_report_repair": {
+      "change": "Final JSON encoding converts zero-dimensional PyTorch values to their original Python scalar types. The solver and report computations are unchanged.",
+      "producer_exit_code": 0,
+      "baseline_checkpoint_state_matches": true,
+      "baseline_step_output_matches": true,
+      "pressure_inspector_report_matches_except_checkpoint_path": true,
+      "final_report_status": "single_grid_rejected",
+      "final_report_sha256": "b9a3f0b0ee0d1eb880ac1418c3614107ecd73ac5864823d5dc5555c3cd7cb0d2",
+      "bfl_force_check_passed": false
+    }
   }
 }
