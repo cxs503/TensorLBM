@@ -92,7 +92,7 @@ def test_checked_in_campaign_spec_reports_rossiter_eight_of_eight_and_tail_edge_
 
 
 def test_cli_dispatches_acoustic_status_manifest(tmp_path, monkeypatch):
-    script = Path(__file__).parents[1] / "scripts" / "evaluate_benchmark_gate.py"
+    script = Path(__file__).parents[1] / "tools" / "evaluate_benchmark_gate.py"
     spec = importlib.util.spec_from_file_location("evaluate_benchmark_gate", script)
     assert spec and spec.loader
     module = importlib.util.module_from_spec(spec)

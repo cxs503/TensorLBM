@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "source_commit": "38631ebf89babbb3ad8f0a4409f3d65ff4297461",
+  "source_tree": "ecb50575e4933a6b629031db32803ae2a1a871b3",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 247,
+  "scripts_tracked_files_after": 245,
+  "entries": [
+    {
+      "old_path": "scripts/evaluate_benchmark_gate.py",
+      "new_path": "tools/evaluate_benchmark_gate.py",
+      "original_git_blob": "08bc3d63f1649ea764b7ee6f145e2bdf84e308dd",
+      "original_git_mode": "100644",
+      "original_sha256": "55a8d503d3b969aa94d48f31cc7cefe83165f338a262d7c5e649fc99947e8f81",
+      "new_git_blob": "699881def0a030a0446689bc94f0c930438e6897",
+      "new_sha256": "2aa4a17b8e7c8e86d458884a962597f549a8bd7fb81c1a1e9ecd5dbafb0cf96b",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/38631ebf89babbb3ad8f0a4409f3d65ff4297461/scripts/evaluate_benchmark_gate.py",
+      "unchanged_ast_after_normalizing_case_config_path": true,
+      "before_after_digest": {
+        "help": "a62abceed9996c8d888a80c2a158275eb5f262526192f1434458c9a1c0b2d541",
+        "out": "ccea1f0cb911493d54987e82daeee7b4701ca1e06fea7ac171bf364033d4d916",
+        "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "json": "ccea1f0cb911493d54987e82daeee7b4701ca1e06fea7ac171bf364033d4d916",
+        "exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "matching_exit_code": 1
+    },
+    {
+      "old_path": "scripts/evaluate_fsi_kpis.py",
+      "new_path": "benchmarks/fsi_channel_validation/evaluate_fsi_kpis.py",
+      "original_git_blob": "9fb18f0a31f1d9491eafcdb2c951cac68c950706",
+      "original_git_mode": "100644",
+      "original_sha256": "7e206db806cfac36f20b670a598daa995891d7a7a69e8f45f80df5a0da6d1e2d",
+      "new_git_blob": "0707ea2cb555b4c6e275ad0c9c6a8407fd607193",
+      "new_sha256": "c294f58514df5b31cb955d74f239d6fdf032cc970ae98a7a2c074006a786f73a",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/38631ebf89babbb3ad8f0a4409f3d65ff4297461/scripts/evaluate_fsi_kpis.py",
+      "unchanged_ast_after_normalizing_case_config_path": true,
+      "before_after_digest": {
+        "help": "7834e0efe28eb0b68061688f5c6b2ba7f37c53949000b02ccb21cde68c2053f8",
+        "out": "3bfe39942545e44a38060679c8d9c59bc2811509f2d2d1eefbf0ebe7f78abd5e",
+        "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "json": "3bfe39942545e44a38060679c8d9c59bc2811509f2d2d1eefbf0ebe7f78abd5e",
+        "exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "matching_exit_code": 1
+    }
+  ],
+  "compatibility": {
+    "new_entry_points": "The FSI case README contains both active commands. CLI argument contracts and Python file modes are preserved.",
+    "dependency_paths": [
+      "src/tensorlbm/regression_gate.py",
+      "benchmarks/fsi_channel_validation/config/fsi_kpi_baselines.json",
+      "NumPy for the FSI KPI evaluator"
+    ],
+    "live_consumers_updated": [
+      "benchmarks/fsi_channel_validation/README.md",
+      "tests/test_acoustic_campaign_regression_gate.py",
+      "tests/test_marine_resistance_gate_runtime_chain.py",
+      "tests/test_suboff_resistance_runtime_chain.py"
+    ],
+    "historical_reference_preserved": "development/archived/council/session-001/r1-proposal-models.md",
+    "retained_roots": {
+      "scripts": "Other tools and public entry points remain.",
+      "xval": "Live commands, workflow references and stable report paths remain.",
+      "models": "The published checkpoint URL and original-data inference contract remain."
+    }
+  },
+  "validation": {
+    "fsi_input_commands": {
+      "flag_flapping": {
+        "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TORCH_DEVICE_BACKEND_AUTOLOAD=0 MPLBACKEND=Agg python examples/benchmark_flag_flapping.py --device cpu --steps 36 --output-interval 8 --max-wall-seconds 100 --output-dir <artifacts>/flag_flapping",
+        "sha256": {
+          "flag_flapping_data.csv": "184077008fec2b835b7c9068064bfb0713ab5c03820ea62b8032787861b8f70c",
+          "progress.csv": "bb1a203422c4cbe8cef5f10d9c39f11271642495690a4dcb9099e2f3e9ddf8db",
+          "run_status.json": "712948512e623aead3736ce4f4f3aa64184e9d32032a1cf69949db0b15849731"
+        },
+        "steps_completed": 36,
+        "observed_physics_pass": false
+      },
+      "turek_hron": {
+        "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TORCH_DEVICE_BACKEND_AUTOLOAD=0 MPLBACKEND=Agg python examples/benchmark_turek_hron.py --device cpu --steps 36 --output-interval 8 --max-wall-seconds 100 --output-dir <artifacts>/turek_hron",
+        "sha256": {
+          "turek_hron_fsi2_data.csv": "446328310c812a51659f1f9abd4c89006d0dab239a567e296950b9f4bad7c6a0",
+          "progress.csv": "4884d4d2b6ebe9e6939052c9c2067553500ae51fd7745d969e25966bf513fdf8",
+          "run_status.json": "3e51ee87376065f776c6487565f0f8e1e2f2c1744944e32dd4e33151982dfa43"
+        },
+        "steps_completed": 36,
+        "observed_physics_pass": false
+      }
+    },
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "help_stdout_stderr_report_json_and_exit_status_match": true,
+    "scope": "Two reduced genuine CPU histories exercised both evaluator entry points, default KPI configuration and the observable-run manifest. Both gates preserved the rejection. Original acoustic campaign logs are not tracked on this source commit. Full physics acceptance was not evaluated."
+  }
+}

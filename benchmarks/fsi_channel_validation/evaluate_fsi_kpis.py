@@ -1,4 +1,5 @@
 """Evaluate completed FSI histories against explicit physical KPI acceptance rules."""
+
 from __future__ import annotations
 
 import argparse
@@ -31,7 +32,9 @@ def _dominant_frequency(signal: np.ndarray) -> float:
     return float(np.fft.rfftfreq(spectrum.size * 2 - 2)[int(np.argmax(spectrum))])
 
 
-def evaluate_case(case: str, history: dict[str, np.ndarray], rules: dict[str, Any]) -> dict[str, Any]:
+def evaluate_case(
+    case: str, history: dict[str, np.ndarray], rules: dict[str, Any]
+) -> dict[str, Any]:
     finite = all(np.isfinite(values).all() for values in history.values())
     n = len(history["step"])
     steady_tip = history["tip_y"][n // 2 :]
@@ -64,8 +67,7 @@ def main() -> int:
     parser.add_argument(
         "--baseline",
         type=Path,
-        default=Path(__file__).resolve().parents[1]
-        / "benchmarks/fsi_channel_validation/config/fsi_kpi_baselines.json",
+        default=Path(__file__).resolve().parent / "config" / "fsi_kpi_baselines.json",
     )
     parser.add_argument("--artifacts", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
@@ -73,7 +75,9 @@ def main() -> int:
     rules = json.loads(args.baseline.read_text(encoding="utf-8"))["cases"]
     report: dict[str, Any] = {"cases": []}
     for case, case_rules in rules.items():
-        report["cases"].append(evaluate_case(case, _load_history(args.artifacts / case_rules["csv"]), case_rules))
+        report["cases"].append(
+            evaluate_case(case, _load_history(args.artifacts / case_rules["csv"]), case_rules)
+        )
     report["pass"] = all(case["pass"] for case in report["cases"])
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
