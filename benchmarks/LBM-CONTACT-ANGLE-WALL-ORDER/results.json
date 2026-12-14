@@ -1,0 +1,396 @@
+{
+  "case": "LBM-CONTACT-ANGLE-WALL-ORDER",
+  "mission_id": "m32096",
+  "config": {
+    "xi": 3.0,
+    "box": [
+      56,
+      80
+    ],
+    "radius": 16.0,
+    "steps": 30000,
+    "sigma": 0.05,
+    "omega": 2.0,
+    "psi_wall_top": -1.0,
+    "wall_plane_primary": -0.5,
+    "integrator": "mass-conserving Allen-Cahn descent (same free energy / wall ghost rows)",
+    "measurement_primary": "psi=0 level-set circle fit, cos(theta)=(y_wall-y_c)/R",
+    "measurement_crosscheck": "Laplace cap inversion on the net cap area",
+    "dtype": "float64",
+    "threads": 8
+  },
+  "arms": [
+    {
+      "psi_w": -0.5,
+      "theta_ref_deg": 133.43253655778977,
+      "theta_meas_deg": 143.17698040480266,
+      "theta_circle_deg": 143.17698040480266,
+      "theta_cap_deg": 133.23048930013158,
+      "theta_mean_deg": 138.2037348524671,
+      "rel_error": 0.0730289935153302,
+      "rel_error_cap_crosscheck": 0.0015142278103263582,
+      "rel_error_mean_crosscheck": 0.03575738285250181,
+      "in_validated_window": true,
+      "measurement": {
+        "theta_cap": 2.3253107023303716,
+        "theta_cap_deg": 133.23048930013158,
+        "theta_circle": 2.49890972112721,
+        "theta_circle_deg": 143.17698040480266,
+        "apex_height": 28.68512070297261,
+        "excess_area": 818.5905404799051,
+        "R_curv": 15.929262719412074,
+        "centre_y": 12.2512256767919,
+        "n_points": 118.0,
+        "layer_area_per_column": 1.2218318855724248,
+        "cap_excess_area": 720.8439896341112,
+        "layer_fraction": 0.11940835620759715,
+        "cap_measurable": true
+      },
+      "wall_plane_sensitivity": {
+        "-1.0": {
+          "theta_circle_deg": 146.292285687672,
+          "theta_cap_deg": 137.38750701808019
+        },
+        "-0.5": {
+          "theta_circle_deg": 143.17698040480275,
+          "theta_cap_deg": 133.23048930013158
+        },
+        "+0.0": {
+          "theta_circle_deg": 140.27330554461395,
+          "theta_cap_deg": 129.20526705258027
+        }
+      },
+      "solver": {
+        "iterations": 30000,
+        "drift": 9.22525944524466e-15,
+        "mass": -2842.81891904019,
+        "mass_drift_rel": 3.2632560223766475e-14,
+        "psi_min": -0.984591062403893,
+        "psi_max": 1.0293886425949603
+      },
+      "elapsed_s": 24.48704171180725,
+      "params": {
+        "xi": 3.0,
+        "sigma": 0.05,
+        "a": 0.025000000000000005,
+        "kappa": 0.11250000000000002,
+        "omega": 2.0,
+        "ny": 56,
+        "nx": 80,
+        "radius": 16.0,
+        "psi_wall_top": -1.0,
+        "steps": 30000
+      }
+    },
+    {
+      "psi_w": -0.35,
+      "theta_ref_deg": 120.23597432336298,
+      "theta_meas_deg": 126.83984047058304,
+      "theta_circle_deg": 126.83984047058304,
+      "theta_cap_deg": 118.64475821333164,
+      "theta_mean_deg": 122.74229934195733,
+      "rel_error": 0.05492421202875275,
+      "rel_error_cap_crosscheck": 0.013234109998991803,
+      "rel_error_mean_crosscheck": 0.020845051014880416,
+      "in_validated_window": true,
+      "measurement": {
+        "theta_cap": 2.070741671055222,
+        "theta_cap_deg": 118.64475821333164,
+        "theta_circle": 2.213772838916028,
+        "theta_circle_deg": 126.83984047058304,
+        "apex_height": 26.815537716222096,
+        "excess_area": 818.5905404799097,
+        "R_curv": 16.760548461983294,
+        "centre_y": 9.549293671396072,
+        "n_points": 105.0,
+        "layer_area_per_column": 1.3042415920238244,
+        "cap_excess_area": 714.2512131180038,
+        "layer_fraction": 0.127462170892832,
+        "cap_measurable": true
+      },
+      "wall_plane_sensitivity": {
+        "-1.0": {
+          "theta_circle_deg": 129.00676897981873,
+          "theta_cap_deg": 122.43593660086559
+        },
+        "-0.5": {
+          "theta_circle_deg": 126.83984047058304,
+          "theta_cap_deg": 118.64475821333164
+        },
+        "+0.0": {
+          "theta_circle_deg": 124.73267447373341,
+          "theta_cap_deg": 114.91153031496205
+        }
+      },
+      "solver": {
+        "iterations": 30000,
+        "drift": 1.1386724896311762e-14,
+        "mass": -2842.818919040181,
+        "mass_drift_rel": 2.943328961359329e-14,
+        "psi_min": -0.9853714870185212,
+        "psi_max": 1.0277629123903125
+      },
+      "elapsed_s": 24.48353147506714,
+      "params": {
+        "xi": 3.0,
+        "sigma": 0.05,
+        "a": 0.025000000000000005,
+        "kappa": 0.11250000000000002,
+        "omega": 2.0,
+        "ny": 56,
+        "nx": 80,
+        "radius": 16.0,
+        "psi_wall_top": -1.0,
+        "steps": 30000
+      }
+    },
+    {
+      "psi_w": 0.0,
+      "theta_ref_deg": 90.0,
+      "theta_meas_deg": 94.22859130765437,
+      "theta_circle_deg": 94.22859130765437,
+      "theta_cap_deg": 88.15799701006152,
+      "theta_mean_deg": 91.19329415885795,
+      "rel_error": 0.04698434786282633,
+      "rel_error_cap_crosscheck": 0.02046669988820532,
+      "rel_error_mean_crosscheck": 0.013258823987310582,
+      "in_validated_window": true,
+      "measurement": {
+        "theta_cap": 1.5386473097888902,
+        "theta_cap_deg": 88.15799701006152,
+        "theta_circle": 1.6445991678346779,
+        "theta_circle_deg": 94.22859130765437,
+        "apex_height": 22.560921113200603,
+        "excess_area": 818.590540479933,
+        "R_curv": 21.00254660030491,
+        "centre_y": 1.0486408428001162,
+        "n_points": 89.0,
+        "layer_area_per_column": 1.5087693857829383,
+        "cap_excess_area": 697.888989617298,
+        "layer_fraction": 0.1474504589215858,
+        "cap_measurable": true
+      },
+      "wall_plane_sensitivity": {
+        "-1.0": {
+          "theta_circle_deg": 95.59767400703434,
+          "theta_cap_deg": 91.61030777549594
+        },
+        "-0.5": {
+          "theta_circle_deg": 94.22859130765437,
+          "theta_cap_deg": 88.15799701006152
+        },
+        "+0.0": {
+          "theta_circle_deg": 92.86192371524213,
+          "theta_cap_deg": 84.73910851553966
+        }
+      },
+      "solver": {
+        "iterations": 30000,
+        "drift": 2.220446049250313e-16,
+        "mass": -2842.8189190401345,
+        "mass_drift_rel": 1.3117009501710054e-14,
+        "psi_min": -0.9883698309068866,
+        "psi_max": 1.0210265497034559
+      },
+      "elapsed_s": 24.55597758293152,
+      "params": {
+        "xi": 3.0,
+        "sigma": 0.05,
+        "a": 0.025000000000000005,
+        "kappa": 0.11250000000000002,
+        "omega": 2.0,
+        "ny": 56,
+        "nx": 80,
+        "radius": 16.0,
+        "psi_wall_top": -1.0,
+        "steps": 30000
+      }
+    },
+    {
+      "psi_w": 0.35,
+      "theta_ref_deg": 59.76402567663701,
+      "theta_meas_deg": 63.43436968230988,
+      "theta_circle_deg": 63.43436968230988,
+      "theta_cap_deg": 59.877083406616364,
+      "theta_mean_deg": 61.65572654446312,
+      "rel_error": 0.06141393529163949,
+      "rel_error_cap_crosscheck": 0.0018917355164638704,
+      "rel_error_mean_crosscheck": 0.031652835404051685,
+      "in_validated_window": true,
+      "measurement": {
+        "theta_cap": 1.0450522519367182,
+        "theta_cap_deg": 59.877083406616364,
+        "theta_circle": 1.1071386098835767,
+        "theta_circle_deg": 63.43436968230988,
+        "apex_height": 18.23380758908982,
+        "excess_area": 818.5905404799926,
+        "R_curv": 32.95441337427521,
+        "centre_y": -15.237959625879785,
+        "n_points": 114.0,
+        "layer_area_per_column": 1.936912113516585,
+        "cap_excess_area": 663.6375713986658,
+        "layer_fraction": 0.1892924012907208,
+        "cap_measurable": true
+      },
+      "wall_plane_sensitivity": {
+        "-1.0": {
+          "theta_circle_deg": 64.40226092263131,
+          "theta_cap_deg": 62.97311097795951
+        },
+        "-0.5": {
+          "theta_circle_deg": 63.43436968230988,
+          "theta_cap_deg": 59.877083406616364
+        },
+        "+0.0": {
+          "theta_circle_deg": 62.45823205576777,
+          "theta_cap_deg": 56.83490018156056
+        }
+      },
+      "solver": {
+        "iterations": 30000,
+        "drift": 2.220446049250313e-16,
+        "mass": -2842.818919040015,
+        "mass_drift_rel": 2.895339902206731e-14,
+        "psi_min": -0.9925917579076617,
+        "psi_max": 1.0092101785260919
+      },
+      "elapsed_s": 24.379834175109863,
+      "params": {
+        "xi": 3.0,
+        "sigma": 0.05,
+        "a": 0.025000000000000005,
+        "kappa": 0.11250000000000002,
+        "omega": 2.0,
+        "ny": 56,
+        "nx": 80,
+        "radius": 16.0,
+        "psi_wall_top": -1.0,
+        "steps": 30000
+      }
+    },
+    {
+      "psi_w": 0.5,
+      "theta_ref_deg": 46.56746344221023,
+      "theta_meas_deg": 49.00527125095625,
+      "theta_circle_deg": 49.00527125095625,
+      "theta_cap_deg": 47.077638893210306,
+      "theta_mean_deg": 48.04145507208328,
+      "rel_error": 0.05235002356895198,
+      "rel_error_cap_crosscheck": 0.010955620368569051,
+      "rel_error_mean_crosscheck": 0.03165282196876059,
+      "in_validated_window": true,
+      "measurement": {
+        "theta_cap": 0.821659802751459,
+        "theta_cap_deg": 47.077638893210306,
+        "theta_circle": 0.8553033341621069,
+        "theta_circle_deg": 49.00527125095625,
+        "apex_height": 16.05946368849683,
+        "excess_area": 818.5905404799809,
+        "R_curv": 46.58984368728372,
+        "centre_y": -31.062452571139502,
+        "n_points": 108.0,
+        "layer_area_per_column": 2.810296892855137,
+        "cap_excess_area": 593.76678905157,
+        "layer_fraction": 0.274647385121975,
+        "cap_measurable": true
+      },
+      "wall_plane_sensitivity": {
+        "-1.0": {
+          "theta_circle_deg": 49.81500484373831,
+          "theta_cap_deg": 49.91825264070831
+        },
+        "-0.5": {
+          "theta_circle_deg": 49.00527125095625,
+          "theta_cap_deg": 47.077638893210306
+        },
+        "+0.0": {
+          "theta_circle_deg": 48.185466437392364,
+          "theta_cap_deg": 44.303346482944775
+        }
+      },
+      "solver": {
+        "iterations": 30000,
+        "drift": 4.51465254069916e-13,
+        "mass": -2842.818919040038,
+        "mass_drift_rel": 2.0795258966125693e-14,
+        "psi_min": -0.9947222909085714,
+        "psi_max": 1.0007060783865884
+      },
+      "elapsed_s": 45.982192516326904,
+      "params": {
+        "xi": 3.0,
+        "sigma": 0.05,
+        "a": 0.025000000000000005,
+        "kappa": 0.11250000000000002,
+        "omega": 2.0,
+        "ny": 56,
+        "nx": 80,
+        "radius": 16.0,
+        "psi_wall_top": -1.0,
+        "steps": 30000
+      }
+    },
+    {
+      "psi_w": 0.7,
+      "theta_ref_deg": 28.53805465583203,
+      "theta_meas_deg": 41.00467795322175,
+      "theta_circle_deg": 41.00467795322175,
+      "theta_cap_deg": 20.091450136903223,
+      "theta_mean_deg": 30.54806404506249,
+      "rel_error": 0.43684208498921084,
+      "rel_error_cap_crosscheck": 0.2959768849276719,
+      "rel_error_mean_crosscheck": 0.07043260003076954,
+      "in_validated_window": false,
+      "measurement": {
+        "theta_cap": 0.3506619563892267,
+        "theta_cap_deg": 20.091450136903223,
+        "theta_circle": 0.7156666390036489,
+        "theta_circle_deg": 41.00467795322175,
+        "apex_height": 10.396373785957104,
+        "excess_area": 818.5905404800897,
+        "R_curv": 60.90864220945462,
+        "centre_y": -46.46507310639439,
+        "n_points": 80.0,
+        "layer_area_per_column": 10.23238175600112,
+        "cap_excess_area": 1.1368683772161603e-13,
+        "layer_fraction": 0.9999999999999999,
+        "cap_measurable": false
+      },
+      "wall_plane_sensitivity": {
+        "-1.0": {
+          "theta_circle_deg": 41.71646393363744,
+          "theta_cap_deg": 22.05202601866406
+        },
+        "-0.5": {
+          "theta_circle_deg": 41.00467795322175,
+          "theta_cap_deg": 20.091450136903223
+        },
+        "+0.0": {
+          "theta_circle_deg": 40.282572293461016,
+          "theta_cap_deg": 18.21860513919514
+        }
+      },
+      "solver": {
+        "iterations": 30000,
+        "drift": 6.146472220081023e-14,
+        "mass": -2842.8189190398207,
+        "mass_drift_rel": 9.725782654926478e-14,
+        "psi_min": -0.9997465145241442,
+        "psi_max": 0.9540676328050395
+      },
+      "elapsed_s": 36.143741607666016,
+      "params": {
+        "xi": 3.0,
+        "sigma": 0.05,
+        "a": 0.025000000000000005,
+        "kappa": 0.11250000000000002,
+        "omega": 2.0,
+        "ny": 56,
+        "nx": 80,
+        "radius": 16.0,
+        "psi_wall_top": -1.0,
+        "steps": 30000
+      }
+    }
+  ]
+}
