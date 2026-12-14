@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "source_commit": "3da8789c27117a39f71150d407585bf5d423d35e",
+  "source_tree": "a484830f0316ccedc554af16a71bfcbe0a018952",
+  "candidate_parent": "eae71e377cb7f3a6f928dcb92a902847acacca52",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "displaced_loose_root_files": [
+    "fix_bc.py"
+  ],
+  "entries": [
+    {
+      "old_path": "fix_bc.py",
+      "new_path": "development/verification/inclined-poiseuille-bfl/m32222_fix_bc.py.txt",
+      "original_git_mode": "100644",
+      "original_git_blob": "6ca601809743139043c9668008251f8b16bd572a",
+      "original_sha256": "42fc87b19c628a13b7dffe1ec11c37a733a2bc5f5fe6b2565296053b34a5cff4",
+      "candidate_sha256": "42fc87b19c628a13b7dffe1ec11c37a733a2bc5f5fe6b2565296053b34a5cff4",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3da8789c27117a39f71150d407585bf5d423d35e/fix_bc.py"
+    },
+    {
+      "old_path": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/case.json",
+      "new_path": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/case.json",
+      "original_git_mode": "100644",
+      "original_git_blob": "c6187ed1d05b5f341c448190660bbb8b72806069",
+      "original_sha256": "7861380ddda6f71bec9f6a5b871cdc963870b1bab5d07295be4e954d414ba0c2",
+      "candidate_sha256": "7861380ddda6f71bec9f6a5b871cdc963870b1bab5d07295be4e954d414ba0c2",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3da8789c27117a39f71150d407585bf5d423d35e/benchmarks/LBM-INCLINED-POISEUILLE-BFL/case.json"
+    },
+    {
+      "old_path": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/verdict.json",
+      "new_path": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/verdict.json",
+      "original_git_mode": "100644",
+      "original_git_blob": "5c535563b07c4b1c1b3c0f866f8756327f0913f6",
+      "original_sha256": "3cc1db7eab661c6981a6283c6faf1ff2132f71ab218b95c7ee09e11e6786d98a",
+      "candidate_sha256": "3cc1db7eab661c6981a6283c6faf1ff2132f71ab218b95c7ee09e11e6786d98a",
+      "byte_identical": true,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3da8789c27117a39f71150d407585bf5d423d35e/benchmarks/LBM-INCLINED-POISEUILLE-BFL/verdict.json"
+    },
+    {
+      "old_path": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/run.py",
+      "new_path": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/run.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "127f644fa18acf64e25b1037335962f0109357d9",
+      "original_sha256": "9e9bf1efb76daeb1584471c874d890267ade4e104c421ce83e6d3870544f31d8",
+      "candidate_sha256": "f471ead5c1a7189e30c1f02e2535c2f2c8f8ab54f80ac1aa4265c604ac8f987e",
+      "byte_identical": false,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3da8789c27117a39f71150d407585bf5d423d35e/benchmarks/LBM-INCLINED-POISEUILLE-BFL/run.py"
+    },
+    {
+      "old_path": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/run_fixed.py",
+      "new_path": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/run_fixed.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "e3b0a68b3415daa41974fabb639b00334d937859",
+      "original_sha256": "680b8d3efb9ed8052c35617c48a2a2e115565c532b9a6bfd62d9e6d4cb1603c4",
+      "candidate_sha256": "d3205679ff8b9e3fc172731fb24c6afd9b77747ff3cc407e3c7c60a1fbe6c820",
+      "byte_identical": false,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3da8789c27117a39f71150d407585bf5d423d35e/benchmarks/LBM-INCLINED-POISEUILLE-BFL/run_fixed.py"
+    },
+    {
+      "old_path": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/debug.py",
+      "new_path": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/debug.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "415bacb0371395e9e1d7a3261e220f95da9f3136",
+      "original_sha256": "5c0513a4bcfd8543dd9b302cb0c37c2b06502ab445dd7511496f85b4a27ce39b",
+      "candidate_sha256": "b754c9612249fe9319e5a788a73209b606ef5c6be193b4e925323c35caaa118c",
+      "byte_identical": false,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3da8789c27117a39f71150d407585bf5d423d35e/benchmarks/LBM-INCLINED-POISEUILLE-BFL/debug.py"
+    }
+  ],
+  "compatibility": {
+    "active_case_location": "benchmarks/LBM-INCLINED-POISEUILLE-BFL",
+    "updated_active_consumers": [],
+    "historical_patch_scope": "The patch tries string replacement in the original case run.py relative to the repository root. It is archived as source text and was not run. No exact tracked consumer invokes it.",
+    "runtime_dependencies": [
+      "Python",
+      "NumPy",
+      "PyTorch",
+      "src/tensorlbm/aa_fused_push_pull.py"
+    ],
+    "retained_roots": {
+      "scripts": "Active tools and published entry points remain.",
+      "xval": "Live workflows and stable reports remain.",
+      "models": "Published checkpoint and validation requiring original snapshots remain."
+    }
+  },
+  "validation": {
+    "scope": "Repository placement and two-step CPU command compatibility. The original m32222 FAIL is retained.",
+    "archived_patch_parsed_without_execution": true,
+    "python_non_import_asts_unchanged": true,
+    "run_command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TORCH_DEVICE_BACKEND_AUTOLOAD=0 python benchmarks/LBM-INCLINED-POISEUILLE-BFL/run.py --nx 16 --ny 12 --H 4 --steps 2 --arm staircase --out <scratch>/run.json",
+    "run_json_sha256": "4bc20c23b8d5f76d08a8954cb9d10ea25bcb08b8da71674cf6d1b39a61f8ef90",
+    "run_before_after_help_stdout_json_match": true,
+    "run_fixed_command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TORCH_DEVICE_BACKEND_AUTOLOAD=0 python benchmarks/LBM-INCLINED-POISEUILLE-BFL/run_fixed.py --nx 16 --ny 12 --H 4 --steps 2 --arm staircase --out <scratch>/run_fixed.json",
+    "run_fixed_before_after_help_stdout_match": true,
+    "run_fixed_previous_exit": "1 at JSON output because pathlib.Path was not imported",
+    "run_fixed_candidate_exit": 0,
+    "run_fixed_json_sha256": "6396392b98987059321aa2e5efbc89a39ac3bdc5d07c9cc7e82ac4abe2c75e20",
+    "current_scientific_acceptance": "not_evaluated"
+  }
+}

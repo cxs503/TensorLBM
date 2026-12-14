@@ -403,6 +403,8 @@ The [nested AMR startup assessor ledger](migrations/suboff-nested-startup-assess
 
 The [SUBOFF checkpoint inspector ledger](migrations/suboff-checkpoint-inspectors-2026-12-15.json) places three diagnostic CLIs with the owning case and records their output on fresh CPU checkpoints.
 
+The [m32222 inclined Poiseuille ledger](migrations/m32222-inclined-poiseuille-root-file-2026-12-15.json) archives the loose root development patch and links the unchanged failed benchmark verdict and case protocol from the registry.
+
 ## Existing first-level directory disposition
 
 | Existing directory | Target | Constraint or decision |
