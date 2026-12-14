@@ -421,6 +421,8 @@ def check_files(repo: Path, names: list[str], policy: dict) -> list[str]:
         if name in RETIRED_FILES:
             failures.append(f"retired-file: {name} — use the mapped path")
         parts = PurePosixPath(name).parts
+        if parts[-1] == ".tok":
+            failures.append(f"credential-cache: {name} — keep authentication material outside Git")
         if tuple(parts[:2]) in RETIRED_SECOND_LEVEL_DIRECTORIES:
             failures.append(
                 f"retired-directory: {'/'.join(parts[:2])}/ — "

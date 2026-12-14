@@ -513,6 +513,8 @@ The [m32090 and m32092 papers follow-up ledger](migrations/papers-root-followup-
 
 The [m32086 papers re-entry ledger](migrations/m32086-papers-root-retirement-2026-12-14.json) preserves the original report and archive marker, moves the renderer to development, and records which report figures were regenerated and which run inputs are missing.
 
+The [knowledge-base probe ledger](migrations/knowledge-base-probe-and-token-cache-2026-12-14.json) archives the historical probe and records removal of its tracked credential cache. The layout check rejects new tracked copies.
+
 ## Second-level placement
 
 The [MPI Taylor–Green reference audit placement ledger](migrations/mpi-tgv-reference-audit-placement-2026-12-13.json) puts the serial audit CLI in its Benchmark. Published XVAL report links and native MPI entry points remain in place.

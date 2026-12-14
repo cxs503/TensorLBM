@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "source_commit": "8c3e1418c689956f61b3949000b6b1515043baaf",
+  "source_tree": "7d2ca4d833e6d65abb04b974bc321d1bb20fcc23",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "scripts/_kb_probe.py",
+      "new_path": "development/audit/knowledge_base_probe/probe.py",
+      "original_git_blob": "7433bba6ea073b1407fca4ad8c72aac30006acad",
+      "original_sha256": "c7a2e5536352667f76c9baa694d62f35f37f85e6074835bfed483220f2e85e21",
+      "current_sha256": "c1b09176e87a278fac8869e05fc32bd8ada5bfcd0ee5c088bed1aa72859760ac"
+    }
+  ],
+  "removed_credential_cache": {
+    "path": "scripts/.tok",
+    "original_sha256": "069bbd9eed322510bd63ca57126acb3b0e1b7c987001686646423eb5c89bbc55",
+    "tracked_copy_removed": true,
+    "historical_exposure": true
+  },
+  "dependencies": [
+    "Python standard library",
+    "TensorPlatform API at TENSOR_API_BASE",
+    "TENSOR_AGENT_USER",
+    "TENSOR_AGENT_PASS"
+  ],
+  "compatibility": {
+    "archived_command": "python development/audit/knowledge_base_probe/probe.py",
+    "published_reports": "Existing report text and paths remain available."
+  },
+  "checks": {
+    "scope": "Static and direct CLI missing-credentials verification. No service authentication or solver run is required."
+  }
+}
