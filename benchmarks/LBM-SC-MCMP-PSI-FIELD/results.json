@@ -1,0 +1,40 @@
+{
+  "benchmark": "LBM-SC-MCMP-PSI-FIELD",
+  "generated_utc": "2026-12-15T02:10:59Z",
+  "config": {
+    "G_12": -1.2,
+    "rhoL": 5.0,
+    "rhoV": 1.0,
+    "n": 128,
+    "steps": 10000,
+    "device": "cpu",
+    "threads": 8
+  },
+  "reference": {
+    "rho_l": 5.0,
+    "rho_v": 1.0,
+    "density_ratio": 5.0,
+    "source": "spec (G=1.2, rhoL=5.0, rhoV=1.0)"
+  },
+  "runs": [
+    {
+      "G_12": -1.2,
+      "n": 128,
+      "R_init": 20.0,
+      "R_eq": 20.0,
+      "rho_in": NaN,
+      "rho_out": 1.4585535526275635,
+      "density_ratio": NaN,
+      "psi_L2_err": 1.0702481269836426,
+      "psi_rel_err": 0.2140496253967285,
+      "max_u": 0.03612520545721054,
+      "converged": false,
+      "step": 10000,
+      "dt_s": 63.23010401055217
+    }
+  ],
+  "errors": {
+    "psi_profile_L2_err": 0.2140496253967285,
+    "density_ratio_err": NaN
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "mission_id": 32290,
+  "round": 1,
+  "verdict": "FAIL",
+  "ref": {
+    "psi_profile_L2_err": 0.0,
+    "density_ratio": 5.0,
+    "source": "spec (G=1.2, rhoL=5.0, rhoV=1.0); m18359 audit 'G=1.2 case' = two-component MCMP hand-typed ratio=9.1, NEVER RUN (placeholder)",
+    "note": "Reference is a placeholder: per the m18359 audit (recorded in sibling benchmark LBM-SHAN-CHEN-PSI/case.json), the 'G=1.2' entry belongs to the two-component MCMP model with a hand-typed ratio=9.1 that was never executed. No independent, verified reference exists for the MCMP model at G_12=-1.2."
+  },
+  "got": {
+    "psi_profile_L2_err": 0.2140496253967285,
+    "density_ratio": null,
+    "rho_in": null,
+    "rho_out": 1.4585535526275635,
+    "converged": false,
+    "step": 10000,
+    "max_u": 0.03612520545721054,
+    "note": "Spec case (w=16, high density, G_12=-1.2) relaxes to a UNIFORM mixed state (total density ~1.46 everywhere, std=0.102; no cells above the 3.0 in/out threshold), i.e. NO phase separation. rho_in undefined (NaN) because no 'inside' exists."
+  },
+  "rel_error": {
+    "psi_profile_L2_err": 0.2140496253967285,
+    "density_ratio_err": null
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "psi_profile_L2_err"
+  },
+  "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-SC-MCMP-PSI-FIELD/run.py --G -1.2 --rhoL 5.0 --rhoV 1.0 --domain 128,128 --steps 10000 --mission-id 32290",
+  "artifacts": ["results.json", "verdict.json", "fig_field.png", "fig_profile.png", "fig_gsweep.png"],
+  "notes": "FAIL (honest). Root-cause analysis (m32290, R1):\n\n(1) FIXED - case IC bug (m32213): the round-1 IC was exactly symmetric under component exchange (rho1_in=rho2_in=rhoL/2, rho1_out=rho2_out=rhoV/2). That state is an EXACT INVARIANT of the MCMP dynamics: when psi1==psi2 pointwise the pair forces are identical (F1==F2) and the components evolve in lock-step, so no phase separation can ever develop from it, for ANY G_12. Reproduced: symmetric IC -> rho1=rho2=1.2746 everywhere, zero contrast. Fix: broken-symmetry IC (droplet=comp1-rich total rhoL, bath=comp2-rich total rhoV) via make_ic(); regression test tests/test_mcmp_psi_field_ic.py (fails pre-fix, passes post-fix).\n\n(2) Model separates by COMPOSITION, not total density: the two-component Shan-Chen model demixes into a comp1-rich and a comp2-rich phase, but the TOTAL density stays ~uniform. Measured at 128^2, G_12=-1.2, broken-sym IC, narrow interface (w=2): rho1 in/out=1.295/0.115 (compositional contrast 1.18) yet rho_tot in/out=1.356/1.283 (ratio 1.06, ~uniform). Hence the benchmark's psi=rho_tot can NEVER form the 5.0/1.0 step the reference demands - a single-component (liquid-vapor) reference is being applied to a multi-component (compositional) model.\n\n(3) Spec case (w=16) does not even reach the compositional separation: the wide interface (w=16, chosen in round 1 to avoid divergence with u_eq='self') leaves the field uniform (std=0.102) at 128^2 after 10000 steps. A narrow interface (w=2) with u_eq='mixture' does separate compositionally, but see (2): the total density still stays ~uniform.\n\n(4) Reference is a placeholder: the m18359 'G=1.2' reference (our model, two-component MCMP) is a hand-typed ratio=9.1 that was NEVER run (per the m18359 audit recorded in sibling benchmark LBM-SHAN-CHEN-PSI). No independent, verified reference exists for the MCMP model at G_12=-1.2, so the case cannot meaningfully PASS.\n\nEXCLUDED THIS ROUND: (a) the symmetric-IC bug (fixed + regression-tested); (b) confirmed the model separates by composition, not total density (evidence: 128^2 w=2 run, rho_tot ratio 1.06); (c) confirmed the spec case (w=16) stays uniform; (d) confirmed the reference is a never-run placeholder (evidence: m18359 audit in sibling benchmark).\n\nNEXT-ROUND SUGGESTIONS: to make this benchmark passable it needs BOTH (i) a well-posed 'psi' quantity for the two-component model (the compositional field rho1 or the pair psi1/psi2, NOT the total density) AND (ii) a real, independent reference for the two-component coexistence (e.g. a thermodynamic common-tangent computation of the model free energy, or a high-fidelity converged run at the chosen G) - the m18359 hand-typed value cannot serve. Also: use a narrow interface (w~2) with u_eq='mixture' (the spec's w=16 + u_eq='self' either stays uniform or diverges). Step count: ran 10000 (local limit); the field is already at the uniform mixed state, so the spec's 100000 steps would give the same result."
+}
