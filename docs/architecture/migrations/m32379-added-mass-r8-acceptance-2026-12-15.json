@@ -1,0 +1,102 @@
+{
+  "main_revision": "c4c2237603d3e742394a98ca7a8249a00f7febb3",
+  "main_tree": "11fb03a23980b40c3900a2d6f68716b943869436",
+  "source_prs": [
+    3509,
+    3513
+  ],
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "specification_and_alternative": [
+    {
+      "previous_path": "benchmarks/LBM-ADDED-MASS-PBOX-R8/case.json",
+      "archived_alternative_path": "benchmarks/LBM-ADDED-MASS-PBOX-R8/evidence/m32365/case.json",
+      "alternative_git_blob": "34213d8fd2634d2f2201b561470767730dcf51b3",
+      "alternative_sha256": "eca7fbf587d6e96dc07c51f0e3a3a31c6b37bd1c3e61d46b94fec0de908fd189",
+      "restored_from": "575bf0d129d65fb6cf1969c5cdf44e5de9a0513e",
+      "restored_sha256": "b2956cbe88db2a1c45dd64fcabd6cc34835451d0242bd6d2192fafe3a7f21e38"
+    },
+    {
+      "previous_path": "benchmarks/LBM-ADDED-MASS-PBOX-R8/verdict.json",
+      "archived_alternative_path": "benchmarks/LBM-ADDED-MASS-PBOX-R8/evidence/m32365/verdict.json",
+      "alternative_git_blob": "34545e53efdc5b59f14617456212ea86e01490be",
+      "alternative_sha256": "1422a492c6e69a082dd1145bc76d58b4abacfe4a45307425e20d4f73d4e0b883",
+      "restored_from": "575bf0d129d65fb6cf1969c5cdf44e5de9a0513e",
+      "restored_sha256": "4d7d73d985a468465da053b9a83362346114a32e695ce50db851e28d3980ff3d"
+    }
+  ],
+  "preserved_assets": [
+    {
+      "path": "benchmarks/LBM-ADDED-MASS-PBOX-R8/audit.json",
+      "sha256": "2cb659a0c82dab81b2c287fe7253fa848e45c090f79808cdd954e4b5dc25d64e"
+    },
+    {
+      "path": "benchmarks/LBM-ADDED-MASS-PBOX-R8/run.py",
+      "sha256": "061d9569f727974d20d645f3fba931e2ffa933bc961f226ce024e5b1a687abac"
+    },
+    {
+      "path": "docs/m32379/AUDIT-LBM-ADDED-MASS-PBOX-R8-R2.md",
+      "sha256": "a48b86386ca7f889f69134a2afae054a2d24b369b997342648f9d9afb97bb809"
+    },
+    {
+      "path": "docs/m32379/fig_audit_ca.png",
+      "sha256": "31477b787a32984945898a5b65d01ed64673279445b7403d3f43886fbe39aa88"
+    },
+    {
+      "path": "src/tensorlbm/oscillatory_cylinder_inertia.py",
+      "sha256": "8ee13dfee9ab3a67f8d0de2c6b0e8b272c6755f012b965f7d0eee823a0ace00f"
+    }
+  ],
+  "missing_original_audit_output": "runs/added_mass_r8.json",
+  "cpu_replay": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 TORCH_DEVICE_BACKEND_AUTOLOAD=0 python benchmarks/LBM-ADDED-MASS-PBOX-R8/run.py --R 8 --L 128 --steps 5000 --threads 4 --out <scratch>/result.json",
+    "environment": {
+      "machine": "x86_64",
+      "python": "3.12.16",
+      "torch": "2.15.0+cpu"
+    },
+    "process_exit_code": 0,
+    "output_path": "benchmarks/LBM-ADDED-MASS-PBOX-R8/evidence/main-c4c22376/result.json",
+    "output_sha256": "b10f966fc3088e0075a7f583d497dc2ee259b2494d19ba33a10281c19bca96d0",
+    "reference": 1.0,
+    "relative_tolerance": 0.15,
+    "CA_E2_halfway": 1.2779743451671417,
+    "relative_error": 0.2779743451671417,
+    "specification_verdict": "FAIL",
+    "absolute_difference_from_published_audit": 1.7763568394002505e-15,
+    "scope": "Full declared CPU run at the original grid and time horizon. The result does not validate a different physical reference or geometry."
+  },
+  "concurrent_renderer_format_repair": {
+    "path": "benchmarks/LBM-ADDED-MASS-PBOX-R8/gen_figs.py",
+    "old_sha256": "3fae369cbab2a75a3735dfe294566c4045445435706c7440dc0cee2810eac2dd",
+    "new_sha256": "53518fb7380bd43e0eae2ee44ab721dfe605c3e6a23622a6dd9f33346bedac8d",
+    "equivalent_ast": true
+  }
+}

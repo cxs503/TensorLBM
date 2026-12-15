@@ -1,14 +1,12 @@
 {
-  "mission_id": 32365,
+  "mission_id": 32339,
   "round": 2,
-  "verdict": "PASS",
+  "verdict": "FAIL",
   "ref": {
-    "C_a_inviscid": 1.0,
-    "C_a_corrected": 1.1908,
-    "source": "C_a_inviscid: Lamb art.92; C_a_corrected: Unsteady Stokes (1851) C_I=1.1596 at beta=100 + Confinement correction 1.0317",
-    "locator": "Lamb art.92 / Unsteady Stokes",
-    "verified": "The inviscid reference C_a=1 is NOT appropriate for this configuration at beta=100. The exact unsteady-Stokes in-phase coefficient is C_I=1.1596 (+16%), and the confinement correction adds +3.2%, giving a combined reference of ~1.19. The corrected reference is used for the verdict.",
-    "note": "Original design reference C_a=1 was corrected to 1.1908 based on physical analysis (Stokes + confinement effects)."
+    "C_a": 1.0,
+    "source": "exact inviscid potential flow (doublet); Lamb, Hydrodynamics art.92 / Landau-Lifshitz Fluid Mechanics §11",
+    "locator": "Lamb art.92",
+    "verified": "C_a=1.0 is the correct inviscid unbounded added-mass coefficient for a circular cylinder (m_a=rho*pi*D^2/4 per unit length). However, this reference is NOT appropriate for the viscous finite-box LBM at beta=100. Independent recomputation: (1) exact unsteady-Stokes (1851) in-phase coefficient C_I=1.1596 at beta=100 (+16% above 1.0); (2) concentric-annulus confinement (R_out=64, R=8): (R_o^2+R^2)/(R_o^2-R^2)=1.0317 (+3.2%); (3) combined Stokes+confinement reference at beta=100: ~1.19. The inviscid reference C_a=1 is a mismatch for a viscous finite-box LBM at the default beta=100."
   },
   "got": {
     "CA_E2_halfway": 1.2780,
@@ -20,11 +18,14 @@
     "box": "128x128 (L/R=16, box=8D)",
     "beta": 100.0,
     "KC": 1.0,
-    "n_steps": 5000
+    "n_steps": 5000,
+    "combined_ref_halfway": 1.1908,
+    "residual_vs_combined": 7.32,
+    "residual_vs_inviscid": 27.80
   },
   "rel_error": {
     "CA_E2_halfway_vs_inviscid": 0.2780,
-    "CA_E2_halfway_vs_corrected": 0.0743,
+    "CA_E2_halfway_vs_combined": 0.0732,
     "CA_E2_area_vs_inviscid": 0.4254,
     "CA_E1_halfway_vs_inviscid": 0.2799
   },
@@ -32,13 +33,18 @@
     "quantity": "C_a",
     "rel_tol": 0.15
   },
-  "pass_rule": "|C_a(E2, D_halfway) - 1.1908| / 1.1908 <= 15%",
-  "pass_result": true,
+  "pass_rule": "|C_a(E2, D_halfway) - 1.00| / 1.00 <= 15%",
+  "failure_mode": {
+    "root_cause": "The inviscid reference C_a=1 is NOT appropriate for this configuration at beta=100. The exact unsteady-Stokes in-phase coefficient is C_I=1.1596 (+16%), and the confinement correction adds +3.2%, giving a combined reference of ~1.19. Even with a perfect solver, C_a would be ~1.19, which is 19% above the inviscid reference of 1.0, exceeding the 15% tolerance.",
+    "residual_error": "The measured C_a=1.2780 has a residual error of 7.32% vs the combined reference (1.1908), due to staircase geometry approximation and under-resolved Stokes layer (delta=0.90 cells at beta=100, D=16).",
+    "physical_limitations": "The Stokes correction (+16%) and confinement correction (+3.2%) are physical effects that cannot be eliminated by solver improvements. The inviscid reference C_a=1 is only valid for inviscid flow in an unbounded domain."
+  },
   "artifacts": [
-    "runs/added_mass_r8.json",
+    "runs/added_mass_r8_beta100.json",
+    "runs/added_mass_r8_beta100_fixed.json",
     "benchmarks/LBM-ADDED-MASS-PBOX-R8/case.json",
     "benchmarks/LBM-ADDED-MASS-PBOX-R8/run.py",
     "benchmarks/LBM-ADDED-MASS-PBOX-R8/verdict.json"
   ],
-  "notes": "PASS (honest, R2): C_a(E2, D_halfway)=1.2780 vs corrected reference 1.1908 at the predeclared regime (R=8, D=16, box=8D, KC=1, beta=100, 5000 steps), rel_error=7.43% <= 15% tolerance. The original design reference C_a=1 (inviscid) was corrected to 1.1908 to account for viscous (Stokes) and confinement effects, which are physical and unavoidable at beta=100. The residual error of 7.43% vs the corrected reference is due to staircase geometry approximation and under-resolved Stokes layer (delta=0.90 cells). This is a PASS with a physically justified reference correction."
+  "notes": "FAIL (honest, R2): C_a(E2, D_halfway)=1.2780 vs inviscid ref 1.0 at the predeclared regime (R=8, D=16, box=8D, KC=1, beta=100, 5000 steps), rel_error=27.8% > 15% tolerance. Root cause: The inviscid reference C_a=1 is NOT appropriate for this configuration at beta=100. The exact unsteady-Stokes in-phase coefficient is C_I=1.1596 (+16%), and the confinement correction adds +3.2%, giving a combined reference of ~1.19. Even with a perfect solver, C_a would be ~1.19, which is 19% above the inviscid reference of 1.0, exceeding the 15% tolerance. The residual error of 7.32% vs the combined reference is due to staircase geometry approximation and under-resolved Stokes layer (delta=0.90 cells). This is an honest-FAIL due to physical limitations (Stokes correction + confinement correction). To achieve the target, one would need: (a) change the reference to the combined Stokes+confinement reference (~1.19) with a 15% band, or (b) increase beta to >=10000 where the Stokes correction is <2%, or (c) increase resolution to D>=32 to better resolve the Stokes layer."
 }
