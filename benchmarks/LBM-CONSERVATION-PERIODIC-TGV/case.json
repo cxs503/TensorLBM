@@ -1,0 +1,37 @@
+{
+  "code": "LBM-CONSERVATION-PERIODIC-TGV",
+  "title": "D2Q9 BGK Taylor-Green vortex decay in a periodic box: total mass and momentum conservation to machine precision",
+  "physics": "Taylor-Green vortex decay (Re=100) in a doubly-periodic box with D2Q9 BGK; verify that the periodic LBM scheme conserves total mass and total momentum (zero mean for TGV) to machine precision — a fundamental conservation property independent of solution accuracy.",
+  "params": {
+    "N": 64,
+    "Ma": 0.173,
+    "Re": 100,
+    "U0": 0.1,
+    "steps": 1000,
+    "domain": "doubly periodic (no walls)",
+    "lattice": "D2Q9",
+    "collision": "BGK"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless (machine-precision target)",
+      "value": 0.0,
+      "source": "fundamental property of the periodic LBM scheme: sum of populations = rho is conserved by collision and streaming in a closed periodic domain (mass conservation)",
+      "locator": "Kruger et al. (2017), The Lattice Boltzmann Method, §3.5 (mass conservation)",
+      "quantity": "total_mass_drift (relative)"
+    },
+    {
+      "unit": "dimensionless (TGV has zero mean momentum)",
+      "value": 0.0,
+      "source": "Taylor-Green vortex has zero mean momentum by construction; any drift is a scheme error",
+      "locator": "Taylor & Green (1937), Proc. R. Soc. A 158, 499",
+      "quantity": "total_momentum (relative to initial)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 1e-10,
+    "quantity": "total_mass_drift (relative)"
+  },
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-CONSERVATION-PERIODIC-TGV/run.py --N 64 --Re 100 --steps 1000 --out runs/conservation_tgv.json",
+  "compute_estimate": "~5 min CPU (2D 64x64, 1000 steps)"
+}

@@ -1,0 +1,29 @@
+{
+  "mission_id": "m32334",
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "total_mass_drift_rel": 0.0,
+    "total_momentum_drift_abs": 0.0
+  },
+  "got": {
+    "total_mass_drift_rel": 8.01581023779363e-14,
+    "total_momentum_drift_abs": 6.708149254174359e-14
+  },
+  "rel_error": {
+    "total_mass_drift_rel": 8.01581023779363e-14,
+    "total_momentum_drift_abs": 6.708149254174359e-14
+  },
+  "tolerance": {
+    "rel_tol": 1e-10
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-CONSERVATION-PERIODIC-TGV/run.py --N 64 --Re 100 --steps 1000 --out runs/conservation_tgv.json",
+  "artifacts": [
+    "benchmarks/LBM-CONSERVATION-PERIODIC-TGV/case.json",
+    "benchmarks/LBM-CONSERVATION-PERIODIC-TGV/run.py",
+    "runs/conservation_tgv.json",
+    "tests/test_lattice.py",
+    "tests/test_simulation.py"
+  ],
+  "notes": "R1 FAIL root cause: the D2Q9 weights were stored as float32; when promoted to float64 they sum to 1 + 7.45e-9 instead of exactly 1, injecting ~7.45e-9/tau of mass per collision step (1.08e-5 relative drift over 1000 steps). The standard D2Q9 BGK equilibrium DOES conserve mass exactly (sum f_i^eq = rho); the R1 note attributing the drift to the 'second-order equilibrium approximation' was incorrect. Fix: store D2Q9.w at float64 (exact rationals 4/9, 1/9, 1/36 sum to exactly 1 in float64); also build the TGV initial-condition grid in float64 so the zero-mean-momentum property holds to machine precision. R2 result: mass drift 8.02e-14, momentum drift 6.71e-14, both < 1e-10 (PASS). Regression tests: tests/test_lattice.py::test_equilibrium_conserves_mass_machine_precision_f64 (old weights fail at 7.45e-9, new pass at 3.3e-16) and tests/test_simulation.py::TestLBMSimulationConservationTGV (100-step TGV drift < 1e-10)."
+}
