@@ -757,7 +757,7 @@ The [octree analytic driver placement ledger](migrations/octree-analytic-driver-
 
 The [historical engineering evidence ownership ledger](migrations/engineering-evidence-ownership-2026-12-01.json) associates 140 previously unassigned original evidence assets with eleven distinct archive-only case scopes, and explicitly classifies one CI process record as non-benchmark. Original published paths, raw verdicts and bytes remain unchanged; a separate real CPU checkpoint/restart software replay is recorded without scientific promotion.
 
-The [thermal D12 and analytic diagnostic migration](migrations/thermal-d12-and-analytic-diagnostics-2026-12-01.json) removes seven scripts from the legacy root, preserves original repair/diagnostic objects, records actual short thermal/geometry compatibility and the byte-identical analytic vortex output, and retains the incomplete thermal and octree paths. No numerical algorithm or scientific criterion changed.
+The [thermal D12 and analytic diagnostic migration](migrations/thermal-d12-and-analytic-diagnostics-2026-12-01.json) removes seven scripts from the legacy root, preserves original repair/diagnostic objects, records actual short thermal/geometry compatibility and the byte-identical analytic vortex output, and records incomplete thermal and octree runs. The [D12 archive follow-up](migrations/thermal-d12-tool-archive-completion-2026-12-15.json) places both remaining D12 tools with their historical repair bundle.
 
 The [case-path compatibility probe ledger](migrations/case-path-compatibility-probes-2026-12-01.json)
 moves three remaining scripts, updates active consumers, preserves original blobs,

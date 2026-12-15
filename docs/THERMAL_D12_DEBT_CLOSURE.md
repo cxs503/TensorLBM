@@ -2,7 +2,7 @@
 
 `锚点=NEW: 审计 D12 热对流（RB/DHC）真测试失败无总账锚点` · 仓库 TensorLBM · 任务 m16100 · 2026-11-12
 证据分级：本节所有数字来自 `artifacts/thermal_rb_debt/*.json`（脚本 `development/verification/thermal-d12-repair/diag_rb_spinup.py`、
-`development/verification/thermal-d12-repair/diag_dhc_spinup.py`、`scripts/diag_thermal_invariance.py` 生成），零手抄。
+`development/verification/thermal-d12-repair/diag_dhc_spinup.py`、`development/verification/thermal-d12-repair/diag_thermal_invariance.py` 生成），零手抄。
 
 ---
 
@@ -64,7 +64,7 @@ DHC Ra=1e4 (nx=48) → **Nu = 2.086**（de Vahl Davis 2.243，−7.0%，门 10%�
      纯参数级、毫秒级、判据 `|Ra_eff−Ra|/Ra < 1e-12`，ΔT ∈ {0.5,1,2,4}——这是缺陷回归守卫；
    - `test_dT_must_be_positive`：ΔT ≤ 0 必须抛（负控，防静默 NaN）；
    - 原 spread 测试保留但移到收敛采样（`slow`），作为物理层的一致性证据。
-6. **复验**：见 §3/§4 的表；`scripts/diag_thermal_invariance.py` 在修复后跑 ΔT=1/2 对照。
+6. **复验**：见 §3/§4 的表；`development/verification/thermal-d12-repair/diag_thermal_invariance.py` 在修复后跑 ΔT=1/2 对照。
 
 ## 3. 计算结果（程序化注入，零手抄）
 
@@ -104,7 +104,7 @@ RB 两个 ΔT 的 Nu 相对差 **2.7e-6**；修复前同一对照是 base=0.9519
 
 ## 4. 图
 
-`figures/thermal_d12/thermal_d12_spinup.png`（`scripts/plot_thermal_d12.py` 从上述 json 生成，
+`figures/thermal_d12/thermal_d12_spinup.png`（`development/verification/thermal-d12-repair/plot_thermal_d12.py` 从上述 json 生成，
 无手写数字）：
 
 * 左：RB 的 Nu 与 u_max 随步数自启动曲线，叠加参考值 2.70、2D RB 文献带 2.2–2.45、导热极限 1，

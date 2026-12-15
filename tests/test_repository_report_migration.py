@@ -350,8 +350,27 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                     ast.dump(ast.parse(original.read_bytes()), include_attributes=False),
                     ast.dump(ast.parse(destination.read_bytes()), include_attributes=False),
                 )
+        followup_path = path.parent / "thermal-d12-tool-archive-completion-2026-12-15.json"
+        followup = json.loads(followup_path.read_text())
+        moved_later = {entry["original"]["path"]: entry for entry in followup["entries"]}
+        self.assertEqual(set(moved_later), {
+            "scripts/diag_thermal_invariance.py",
+            "scripts/plot_thermal_d12.py",
+        })
         for retained in ledger["retained_paths"]:
-            self.assertTrue((REPO / retained).is_file())
+            if retained not in moved_later:
+                self.assertTrue((REPO / retained).is_file())
+                continue
+            entry = moved_later[retained]
+            original = entry["original"]
+            candidate = entry["candidate"]
+            self.assertFalse((REPO / retained).exists())
+            self.assert_fingerprint(REPO / candidate["path"], original["sha256"], original["size_bytes"])
+            self.assertEqual(candidate["git_blob"], original["git_blob"])
+            tracked_blob = subprocess.check_output(
+                ["git", "ls-files", "-s", "--", candidate["path"]], cwd=REPO, text=True,
+            ).split()[1]
+            self.assertEqual(tracked_blob, original["git_blob"])
         for missing in ledger["missing_original_thermal_inputs"]:
             self.assertFalse(subprocess.check_output(
                 ["git", "ls-files", "--", missing], cwd=REPO, text=True
