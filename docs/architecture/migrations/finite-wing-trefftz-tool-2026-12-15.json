@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "base_main": "ef4bc5fec0f8ff7b9a05c3cff306dbb500cfc632",
+  "base_main_tree": "94313d0603dea4b364f25a82a9d55530ce111df0",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 241,
+  "scripts_tracked_files_after": 240,
+  "entries": [
+    {
+      "old_path": "scripts/finite_wing_trefftz_study.py",
+      "new_path": "development/verification/finite_wing_trefftz/finite_wing_trefftz_study.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "57cdbef9a58d180742784f7ec011584a2bd34433",
+      "original_sha256": "4ed60897ecd521f0b2ca8ea806b43f9fb76106b1971e410530abb949b8955e67",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ef4bc5fec0f8ff7b9a05c3cff306dbb500cfc632/scripts/finite_wing_trefftz_study.py",
+      "current_git_blob": "160a70adae3bf95d5f452738bb9c440397014aad",
+      "current_sha256": "d47c9dbcfd34c9b92a431ee568834de185de4fd95b9cf7b1603a3ea009f46901",
+      "runtime_dependencies": [
+        "Python",
+        "NumPy",
+        "Matplotlib",
+        "src/tensorlbm/finite_wing_induced_drag.py"
+      ]
+    }
+  ],
+  "compatibility": {
+    "active_command": "python development/verification/finite_wing_trefftz/finite_wing_trefftz_study.py --out DIR",
+    "former_command": "python scripts/finite_wing_trefftz_study.py --out DIR",
+    "former_command_availability": "Available from the pinned original checkout.",
+    "report_path": "docs/finite_wing_trefftz_ledger_r1.md",
+    "report_original_sha256": "31cf6b8b55825fbb43a7ff76dec62f04bdeef33fbd9814f6a55bd76ad92017ff",
+    "report_current_sha256": "8afcb15380276b5f73c14fddbb556aa1e1030d3e8dd1500a76f04bd9f182defb",
+    "report_change": "Update the script path in the heading and reproduction recipe.",
+    "report_output": "Runner regenerates the report in the checkout's docs directory.",
+    "preexisting_missing_report_figures": [
+      "artifacts/finite_wing_trefftz_20261110/fig1_spanwise_loading.png",
+      "artifacts/finite_wing_trefftz_20261110/fig2_trefftz_ledger.png",
+      "artifacts/finite_wing_trefftz_20261110/fig3_tip_vortex.png",
+      "artifacts/finite_wing_trefftz_20261110/fig4_ar_scaling.png"
+    ]
+  },
+  "verification": {
+    "byte_comparison": "The candidate differs only in repository-root discovery and three textual invocations.",
+    "equivalent_help_sha256": "da254469bf944f791675607d2735cc1ce37028e971d68643a248c64ed2a48c49",
+    "cli_environment": "Both help commands ran outside the checkout with PYTHONPATH unset.",
+    "focused_tests": "18 passed in tests/test_finite_wing_induced_drag.py",
+    "scientific_acceptance": "Not evaluated at the candidate revision."
+  }
+}
