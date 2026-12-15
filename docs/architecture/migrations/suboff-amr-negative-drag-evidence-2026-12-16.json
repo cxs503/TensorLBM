@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "b65ae760f482c5348180321e8535b2b9e85007bd",
+  "baseline_tree": "b871057c4d0e3cbb56e24b9c0063cf7a0f490e9c",
+  "first_main_intake_commit": "ef4bc5fec0f8ff7b9a05c3cff306dbb500cfc632",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "evidence_relocated": [],
+  "published_report": {
+    "path": "docs/reports/suboff/m32086/evidence_pack.md",
+    "git_blob": "85fb8e44a3c1e37ca87a1c402882c590710872f7",
+    "sha256": "3796e0222ac96c944f6b5c6db3a121f1b8323d1da90720a077cd0f056addd3cc"
+  },
+  "campaign_driver": {
+    "path": "benchmarks/verified/suboff_sail_resistance/run_amr_negative_drag_repro.py",
+    "git_blob": "5d1220bdb98fa85876e47de42a1dafc120a7f2ca",
+    "sha256": "c05099b2d23093ea6107d8403752b12e0e531ec60f2ebcbb6047827b4989910b"
+  },
+  "archived_summary": {
+    "path": "benchmarks/verified/suboff_sail_resistance/amr_negative_drag_repro.json",
+    "git_blob": "709c5ba541210701a730bb37378ed3088557238e",
+    "sha256": "e51dceb36dff79f0447e43382b1b83fb3e96bd0de7cb6b51968da852c460c411"
+  },
+  "recorded_environment_commit": "5473f210acab839c2e3c872a0e0d98bddbd066c6",
+  "arms": [
+    {
+      "arm": "replay_tau_0.50036",
+      "protocol": "replay",
+      "re_target": null,
+      "steps_in_archived_campaign_plan": 900,
+      "steps_planned_in_arm_record": 300,
+      "steps_completed_in_arm_record": 300,
+      "sample_steps": [
+        100,
+        200,
+        300
+      ],
+      "result": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_0.50036/result.json",
+        "git_blob": "51194ca99686c15d662fea35ef6cace4ddca067b",
+        "sha256": "3259908816995c3f7eeb945eb782f8c055813d037a96d0af819611cc461cd4ac"
+      },
+      "samples": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_0.50036/anchor_samples.jsonl",
+        "git_blob": "1fca25e2b22edcae2599418091533cc180afbc3a",
+        "sha256": "d2ff1b8da981503cb211ead22fd7b7f5c262245a6b99d3a977908fe0c8036720"
+      },
+      "samples_at_environment_commit": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_0.50036/anchor_samples.jsonl",
+        "git_blob": "2e77f76de7a3285f90066e766fb3a7cfc422cddd",
+        "sha256": "da7d614c491b79edfcfeed8d6c5bede41ebce4ca494493df66d0915e61df480a",
+        "valid_prefix_sample_steps": [
+          100,
+          200,
+          300,
+          400,
+          500
+        ],
+        "unparsed_non_whitespace_tail": false
+      }
+    },
+    {
+      "arm": "replay_tau_1.00000",
+      "protocol": "replay",
+      "re_target": null,
+      "steps_in_archived_campaign_plan": 900,
+      "steps_planned_in_arm_record": 300,
+      "steps_completed_in_arm_record": 300,
+      "sample_steps": [
+        100,
+        200,
+        300
+      ],
+      "result": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.00000/result.json",
+        "git_blob": "03a3846b38a20e365dfbe915684e84ec9ffef327",
+        "sha256": "a2322e88e4be057ae1a8138b7829ea96a99933293c918fbec8c5c320d49f2e45"
+      },
+      "samples": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.00000/anchor_samples.jsonl",
+        "git_blob": "9fd47bd2e0ca4be4e36f411346819e5f86056cee",
+        "sha256": "4430fa25e14d04a1b1b090924e3e93a5dcb39776dfe2c54b7599325ba5181eb6"
+      },
+      "samples_at_environment_commit": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.00000/anchor_samples.jsonl",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "valid_prefix_sample_steps": [],
+        "unparsed_non_whitespace_tail": false
+      }
+    },
+    {
+      "arm": "replay_tau_1.50000",
+      "protocol": "replay",
+      "re_target": null,
+      "steps_in_archived_campaign_plan": 900,
+      "steps_planned_in_arm_record": 300,
+      "steps_completed_in_arm_record": 300,
+      "sample_steps": [
+        100,
+        200,
+        300
+      ],
+      "result": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.50000/result.json",
+        "git_blob": "9a74aafb8f640b0cb522e0494f10233212eb40af",
+        "sha256": "406051b3f76cd27da5c91bbdd003daf129bfaabb3624d2a64fc67775590a3f4f"
+      },
+      "samples": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.50000/anchor_samples.jsonl",
+        "git_blob": "fc763e0f67907e9489ece32d9868ad378345c6b8",
+        "sha256": "ef5abbe65f312fedcae299de844e839ed3ea7481fb4f0b5f5b38db6bac15aa09"
+      },
+      "samples_at_environment_commit": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_1.50000/anchor_samples.jsonl",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "valid_prefix_sample_steps": [],
+        "unparsed_non_whitespace_tail": false
+      }
+    },
+    {
+      "arm": "replay_tau_4.00000",
+      "protocol": "replay",
+      "re_target": null,
+      "steps_in_archived_campaign_plan": 900,
+      "steps_planned_in_arm_record": 300,
+      "steps_completed_in_arm_record": 300,
+      "sample_steps": [
+        100,
+        200,
+        300
+      ],
+      "result": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_4.00000/result.json",
+        "git_blob": "691e36ebd69030e9c8b562d52ff3635b607e413c",
+        "sha256": "3a893e5b53d13b6788637e2cfb06a8a07c5dd48639e6d573502b9ec52934e41d"
+      },
+      "samples": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_4.00000/anchor_samples.jsonl",
+        "git_blob": "f4f19950016b7e73682b4dd956d8e79aa2ec4cc1",
+        "sha256": "72281590ae0042bffb795a0d21dc3349b3976a029cbb6c5f9c8e53f81d30ef1f"
+      },
+      "samples_at_environment_commit": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/replay_tau_4.00000/anchor_samples.jsonl",
+        "git_blob": "7b7cd29af7cff9fa635686784189cefd2c6b94f4",
+        "sha256": "a9cb33624ded9cf21c104d76b561d0272e513b8944d554ae867793816ca7f224",
+        "valid_prefix_sample_steps": [
+          100
+        ],
+        "unparsed_non_whitespace_tail": false
+      }
+    },
+    {
+      "arm": "matched_u_0.050",
+      "protocol": "matched",
+      "re_target": 1200.0,
+      "steps_in_archived_campaign_plan": 900,
+      "steps_planned_in_arm_record": 300,
+      "steps_completed_in_arm_record": 300,
+      "sample_steps": [
+        100,
+        200,
+        300
+      ],
+      "result": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.050/result.json",
+        "git_blob": "81e90b846bbab49375b2a0b054068363c968c1c1",
+        "sha256": "be19f925595e0acb6e00083b883b4cb3c68f8460e7428f7a58f5e8d58a91711f"
+      },
+      "samples": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.050/anchor_samples.jsonl",
+        "git_blob": "43777f834103a5b8103e2bdbb4a2856bee84b7d6",
+        "sha256": "a9416fa01265c39f30f93a492dbc217a0230ae7089cd576d4f1cbca12274906b"
+      },
+      "samples_at_environment_commit": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.050/anchor_samples.jsonl",
+        "git_blob": "5b6001b494cc0a3c70bef95aebdc0a5d6d0b3785",
+        "sha256": "745aa4fec31ace45cef11910ab1dccbe466013ebbdd19e28e1b230a1fdf7fda5",
+        "valid_prefix_sample_steps": [
+          100
+        ],
+        "unparsed_non_whitespace_tail": true
+      }
+    },
+    {
+      "arm": "matched_u_0.065",
+      "protocol": "matched",
+      "re_target": 1200.0,
+      "steps_in_archived_campaign_plan": 900,
+      "steps_planned_in_arm_record": 300,
+      "steps_completed_in_arm_record": 300,
+      "sample_steps": [
+        100,
+        200,
+        300
+      ],
+      "result": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.065/result.json",
+        "git_blob": "4473d901ed104855e869f7fcfb48f82f8971874a",
+        "sha256": "c0ce9c621e35e2c1549e536784e27af4a70b7ac00fe142b29c7a9f531532645b"
+      },
+      "samples": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.065/anchor_samples.jsonl",
+        "git_blob": "3719446a09ff7faefe7c451b80fb51d9da34dd76",
+        "sha256": "bbd51f9985384a02b03c9e6493c31185425692f12cccee59f10619ea98c318cd"
+      },
+      "samples_at_environment_commit": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.065/anchor_samples.jsonl",
+        "git_blob": "4209ac8dac4701028b2d85bf0880824f96a05b6b",
+        "sha256": "7deb78ed75c2bf868fcd835019e99cd0c74f6da631e62c69791b5012c60b588b",
+        "valid_prefix_sample_steps": [
+          100,
+          200
+        ],
+        "unparsed_non_whitespace_tail": true
+      }
+    },
+    {
+      "arm": "matched_u_0.080",
+      "protocol": "matched",
+      "re_target": 1200.0,
+      "steps_in_archived_campaign_plan": 900,
+      "steps_planned_in_arm_record": 300,
+      "steps_completed_in_arm_record": 300,
+      "sample_steps": [
+        100,
+        200,
+        300
+      ],
+      "result": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.080/result.json",
+        "git_blob": "c2bd04f7182ab93b4c4cb4ead4a5e8b6e137c148",
+        "sha256": "8b626729194169838f54f340e7dbcc15f0e6253a59d91f9d83bb3390cdaaa0d0"
+      },
+      "samples": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.080/anchor_samples.jsonl",
+        "git_blob": "1cf97e6c01d882a61f20eca9d50d5e9de9227d10",
+        "sha256": "9f6144e304fe63fd617edaffbdef3b62df8707bf7100edb5a09eb08ca3e8c160"
+      },
+      "samples_at_environment_commit": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_u_0.080/anchor_samples.jsonl",
+        "git_blob": "24ef36163c3e3ceba66bb48f5bb4b1c02fc62e98",
+        "sha256": "0135c076b4dbe8c3279065d83498ca0a5c51f505878bd9f999254e79a2296088",
+        "valid_prefix_sample_steps": [
+          100,
+          200,
+          300,
+          400
+        ],
+        "unparsed_non_whitespace_tail": false
+      }
+    },
+    {
+      "arm": "matched_re120_u0.050",
+      "protocol": "matched",
+      "re_target": 120.0,
+      "steps_in_archived_campaign_plan": 900,
+      "steps_planned_in_arm_record": 300,
+      "steps_completed_in_arm_record": 300,
+      "sample_steps": [
+        100,
+        200,
+        300
+      ],
+      "result": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.050/result.json",
+        "git_blob": "e542dabdf9e717dbe00c862e06e24bac4e7c9660",
+        "sha256": "c6eba7f4c1a1ad7259e652f495a2f763f3fd9af905cabb45d2f618770db4dcc2"
+      },
+      "samples": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.050/anchor_samples.jsonl",
+        "git_blob": "6c98ecb2137debd7e29a68a603287301a7a979da",
+        "sha256": "a6f01bc5e8d4b218b38a5377ca07f3b734f2d179c27925c741ef1d90f5c6a961"
+      },
+      "samples_at_environment_commit": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.050/anchor_samples.jsonl",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "valid_prefix_sample_steps": [],
+        "unparsed_non_whitespace_tail": false
+      }
+    },
+    {
+      "arm": "matched_re120_u0.060",
+      "protocol": "matched",
+      "re_target": 120.0,
+      "steps_in_archived_campaign_plan": 900,
+      "steps_planned_in_arm_record": 300,
+      "steps_completed_in_arm_record": 300,
+      "sample_steps": [
+        100,
+        200,
+        300
+      ],
+      "result": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.060/result.json",
+        "git_blob": "d3327ab42cdf15ee4e3a5ae7522c1af2a7b6a454",
+        "sha256": "35b9231c0b38ff25d5f180b6e936f122ab953d5cabf176a93f9af3c4e829994a"
+      },
+      "samples": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.060/anchor_samples.jsonl",
+        "git_blob": "02ad9f8abd36f0628ef9aee0d53b78ba887638f4",
+        "sha256": "d886ab7599d6720e7cf64554c20fc02a9fef95421a2c071823f6a3f89cf979cc"
+      },
+      "samples_at_environment_commit": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.060/anchor_samples.jsonl",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "valid_prefix_sample_steps": [],
+        "unparsed_non_whitespace_tail": false
+      }
+    },
+    {
+      "arm": "matched_re120_u0.070",
+      "protocol": "matched",
+      "re_target": 120.0,
+      "steps_in_archived_campaign_plan": 900,
+      "steps_planned_in_arm_record": 300,
+      "steps_completed_in_arm_record": 300,
+      "sample_steps": [
+        100,
+        200,
+        300
+      ],
+      "result": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.070/result.json",
+        "git_blob": "190ba5ca1c02b0b90f33567ee3da36e2ef6d17b5",
+        "sha256": "8a8b7cdc9106b8e161b5519182d21f0f1adc4dfda3da1247460f1c3c05080a8d"
+      },
+      "samples": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.070/anchor_samples.jsonl",
+        "git_blob": "2e3dd4115f97d4d0759aa16e12637665759031c6",
+        "sha256": "0f7191286d7ec87754b10270bfef8929fd25277593a9e0c6a394d75091c8b877"
+      },
+      "samples_at_environment_commit": {
+        "path": "benchmarks/verified/suboff_sail_resistance/amr_arms/matched_re120_u0.070/anchor_samples.jsonl",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "valid_prefix_sample_steps": [],
+        "unparsed_non_whitespace_tail": false
+      }
+    }
+  ],
+  "dependencies": [
+    "benchmarks/verified/suboff_sail_resistance/run_amr_negative_drag_repro.sh",
+    "benchmarks/verified/suboff_sail_resistance/tau_anchor_probe.py",
+    "benchmarks/verified/suboff_sail_resistance/gen_amr_negative_drag_report.py",
+    "development/audit/m32086/build_evidence_pack.py"
+  ],
+  "reconciliation": {
+    "campaign_default_steps_per_arm": 900,
+    "recorded_steps_per_arm": 300,
+    "recorded_samples_per_arm": 3,
+    "recorded_flow_pass_range": [
+      0.044642857142857144,
+      0.07142857142857142
+    ],
+    "result_records_match_assembled_summary": true,
+    "all_sample_windows_recomputed_identically": true,
+    "verdict_recomputed_identically": true,
+    "r1_recorded_status": "FAIL",
+    "r1_recorded_measured_D_QW": 0.0001900196075439453,
+    "r1_historical_D_QW": -0.0032,
+    "f2_recorded_status": "FALSIFIED",
+    "f2_recorded_matched_positive_arms": 6,
+    "f2_recorded_eligible_arms": 6,
+    "f2_required_positive_arms": 3
+  },
+  "verification": {
+    "command": "PYTHONPATH=src:. python -m pytest -q tests/test_amr_negative_drag_repro.py tests/test_m32086_evidence_pack.py",
+    "environment": "Python 3.12.16, PyTorch 2.15.0+cpu, pytest 9.2.0",
+    "baseline_targeted_failures": 2,
+    "candidate_focused_passes": 19,
+    "scientific_rerun": "deferred",
+    "limits": [
+      "The archived run command is unavailable. The CLI can accept an explicit step override for a single arm.",
+      "The commit named in the summary environment contains different precursor sample streams, including empty and malformed files and valid prefixes of at most 500 steps. It has no complete 900-step evidence. Its blobs remain accessible through that revision.",
+      "The recomputation checks archived scoring only. The two Reynolds-matched bands contain three runs each; the new checks do not infer convergence or a current scientific verdict."
+    ]
+  }
+}

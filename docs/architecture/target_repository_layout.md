@@ -545,6 +545,10 @@ The [m32173 papers re-entry ledger](migrations/m32173-papers-root-retirement-202
 
 The [m32086 papers re-entry ledger](migrations/m32086-papers-root-retirement-2026-12-14.json) preserves the original report and archive marker, moves the renderer to development, and records which report figures were regenerated and which run inputs are missing.
 
+The [SUBOFF AMR negative-drag evidence audit](migrations/suboff-amr-negative-drag-evidence-2026-12-16.json)
+traces the published report to the recorded 300-step runs and fixes two stale
+regression tests against the archived plan and matched-arm roster.
+
 The [knowledge-base probe ledger](migrations/knowledge-base-probe-and-token-cache-2026-12-14.json) archives the historical probe and records removal of its tracked credential cache. The layout check rejects new tracked copies.
 
 ## Second-level placement

@@ -12,6 +12,7 @@ Run:  PYTHONPATH=src python -m pytest tests/test_amr_negative_drag_repro.py -q
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -28,6 +29,11 @@ def repro():
     sys.modules["amr_negative_drag_repro"] = module
     spec.loader.exec_module(module)
     return module
+
+
+@pytest.fixture(scope="module")
+def archived_campaign(repro):
+    return json.loads(repro.ARTIFACT.read_text(encoding="utf-8"))
 
 
 # --------------------------------------------------------------------------- #
@@ -65,10 +71,27 @@ def test_replay_arms_hold_speed_and_walk_the_ladder(repro):
     assert all(a["steps"] > 0 for a in replay)
 
 
-def test_step_budget_respects_floor_and_cap(repro):
-    assert repro._steps_for(1e-3) == repro.MAX_STEPS
-    assert repro._steps_for(1.0) == repro.MIN_STEPS
-    assert repro._steps_for(0.05, viscous_floor=True) == repro.MIN_STEPS
+def test_uniform_step_budget_matches_archived_plan(repro, archived_campaign):
+    planned_arms = archived_campaign["arm_design"]["arms"]
+    assert len(planned_arms) == 10
+    assert repro.arm_definitions() == planned_arms
+    assert {arm["steps"] for arm in planned_arms} == {900}
+    assert archived_campaign["resource_limits"]["uniform_steps_per_arm"] == 900
+
+
+def test_archived_verdict_replays_from_recorded_300_step_arms(repro, archived_campaign):
+    results = repro.load_arm_results(repro.AMR_ARMS_DIR)
+    assert results == archived_campaign["results"]
+    assert set(results) == {arm["arm"] for arm in repro.arm_definitions()}
+    for name, result in results.items():
+        samples = repro.AMR_ARMS_DIR / name / "anchor_samples.jsonl"
+        assert repro._sha256(samples) == result["samples_sha256"]
+        rows = [json.loads(line) for line in samples.read_text(encoding="utf-8").splitlines()]
+        assert [row["step"] for row in rows] == [100, 200, 300]
+        assert (result["steps_planned"], result["steps_completed"]) == (300, 300)
+        assert repro._window_stats(rows) == result["window"]
+
+    assert repro.evaluate(results) == archived_campaign["evaluation"]
 
 
 def test_matched_re_infeasibility_flags_the_historical_ladder(repro):
@@ -181,14 +204,19 @@ def test_missing_arms_are_reported_not_guessed(repro):
 def test_usable_arms_require_ok_status_and_re_match(repro):
     anchor = repro.HISTORICAL_LADDER[0]["D_QW"]
     results = _all_results(repro, prod_D_QW=anchor)
+    # Exercise the eligibility guards in the original Re=1200 band. The
+    # predeclared Re=120 amendment adds a second, independently valid band.
+    matched = [a for a in repro.arm_definitions() if a.get("re_target") == repro.RE_MATCH]
+    matched_names = {arm["arm"] for arm in matched}
+    results = {name: row for name, row in results.items() if name in matched_names}
+    assert len(matched) == repro.FALSIFY_MIN_ARMS == 3
     # break two matched arms: one not Re-matched, one diverged
-    matched = [a for a in repro.arm_definitions() if a["protocol"] == "matched"]
     results[matched[0]["arm"]] = _fake_result(matched[0], D_QW=1e-4, re_matched=False)
     results[matched[1]["arm"]] = _fake_result(matched[1], D_QW=1e-4, status="diverged")
     ev = repro.evaluate(results)
     f2 = ev["F2_falsification"]
     assert f2["usable_matched_arms"] == 1
-    assert f2["status"] != "FALSIFIED"
+    assert f2["status"] == "INCONCLUSIVE"
 
 
 def test_conclusion_text_reports_both_branches(repro):

@@ -104,3 +104,9 @@ orders of magnitude across its four rungs.
 This block is append-only: the E2 drag verdict above is untouched by it, and no
 3 % drag-accuracy band is claimed here (this experiment is a sign / attribution
 test, not a drag-accuracy claim).
+
+The [AMR evidence audit](../../../docs/architecture/migrations/suboff-amr-negative-drag-evidence-2026-12-16.json)
+records the distinction between the 900-step campaign plan and the ten archived
+300-step runs. Each recorded arm has three samples at steps 100, 200 and 300.
+Scoring those samples reproduces the historical R1 failure and F2 result for
+the shorter runs. The archive does not contain a completed 900-step run.
