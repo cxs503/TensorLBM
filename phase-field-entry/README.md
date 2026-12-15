@@ -23,6 +23,35 @@
 | `results/` | 各算例的原始日志、摘要与图 |
 | `paper/` | 论文稿（中英各一版） |
 
+
+## 重构：并入 `tensorlbm` 包结构（torch）
+
+本目录的 numpy 单文件实现保留为**参考实现**与历史日志；可维护版本已按
+`tensorlbm` 的包约定重构为 `src/tensorlbm/modelh_entry/`（torch、dataclass 配置、
+`run_*` 形式的 benchmark、pytest 用例），设计说明与证据记录见 `docs/modelh_entry.md`。
+
+| numpy 脚本 | 重构后 |
+|---|---|
+| `cylinder_entry_mh.py`（`ModelH`） | `modelh_entry/solver.py`（`ModelH2D`）、`config.py`（`CaseConfig` 等）、`poisson.py`、`operators.py` |
+| `mh_piston_gf.py` | `modelh_entry/benchmarks.py::piston_case`（`cli piston`） |
+| `mh_entry_closure.py` | `modelh_entry/benchmarks.py::closure_case`（`cli closure`） |
+| `bench_laplace.py`（B1/B2） | `laplace_case` / `hydrostatic_case`（`cli laplace` / `cli hydrostatic`） |
+| `mh_run.py::hydrostatic` | `benchmarks.py::hydrostatic_pressure` |
+
+重测口径：同一算例、同一参数、同一初始条件，比较重构前后的输出量。
+
+```bash
+python -m pytest -q tests/test_modelh_entry.py
+python -m tensorlbm.modelh_entry.cli laplace
+python -m tensorlbm.modelh_entry.cli piston --rows 6 --speed 0.06 --steps 4000
+python -m tensorlbm.modelh_entry.cli closure --v0 0.20 --steps 11500
+```
+
+Laplace 三个工况比值与 numpy 版逐位相同（1.066394 / 1.034020 / 1.015090，相对差 < 1e-11）；
+活塞 `V=121.218/119.418/115.818`、`M_g=61.500`（漂移 0.0000%）、`u_bulk=-0.060` 同样逐位相同；
+闭合基准（Fr=4）`t_p=397.5`、`h_p=48.0 格（2.40 d）`、闭合时 `V=92.3 / p=1.124 p0`、+150 后 `V=65.1 / p=1.515 p0`、
+`M_g=1327.50`（漂移 -0.0025%）也逐位相同。
+
 ## 物理与算法要点
 
 - 相场 \(\phi\)：\(+1\) 液、\(-1\) 气；自由能给出 \(\beta = 3\sigma/4\eta\)、\(\kappa = 3\sigma\eta/2\)，化学势

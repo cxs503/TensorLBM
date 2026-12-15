@@ -1,0 +1,315 @@
+"""Reference cases for the Model H entry solver.
+
+Each function runs one documented benchmark and returns a frozen result object
+holding the numbers the case is supposed to prove.  The cases are the ones the
+solver was developed against; they are regression anchors, not illustrations.
+
+B1  ``laplace_case``          static droplet: ``dp -> sigma / R`` (Laplace law)
+B2  ``hydrostatic_case``      hydrostatic balance with a free surface, spurious currents
+B4  ``piston_case``           moving-wall compression of an enclosed gas pocket
+B5  ``closure_case``          water entry: cavity closure depth/time scaling
+
+The gas benchmarks check the property this solver exists for: the gas pressure
+is a *local* field ``p_g = cg2 * rho_g`` and never a total-mass-over-total-volume
+diagnostic, yet it still satisfies the isothermal relation ``p V = const`` on a
+closed pocket because compression genuinely shrinks cells.
+"""
+
+from __future__ import annotations
+
+import json
+import time
+from dataclasses import asdict, dataclass, field
+from typing import List, Optional
+
+import torch
+
+from .config import BodyConfig, CaseConfig, FluidConfig, GasEOSConfig, NumericsConfig
+from .operators import connected_components
+from .solver import ModelH2D
+
+
+def hydrostatic_pressure(s: ModelH2D) -> torch.Tensor:
+    """Initial pressure with ``grad p = rho g``, integrated from the top wall.
+
+    Starting from a uniform pressure launches an acoustic transient that has
+    nothing to do with the physics being measured.
+    """
+    rho = s.rho_g + 0.5 * (s.phi + 1.0) * (s.rho_l - s.rho_g)
+    col = rho.mean(dim=1)
+    p = torch.zeros_like(col)
+    for j in range(s.ny - 2, -1, -1):
+        p[j] = p[j + 1] + 0.5 * (col[j] + col[j + 1]) * s.g_acc
+    return p.reshape(-1, 1).expand(s.ny, s.nx).clone()
+
+
+# ---------------------------------------------------------------------------- B1
+@dataclass(frozen=True)
+class LaplaceResult:
+    radius: float
+    eta: float
+    dp: float
+    reference: float
+    ratio: float
+    max_speed: float
+
+
+def laplace_case(radius: float, eta: float, steps: int = 400, sigma: float = 0.02,
+                 dt: float = 0.02, nx: Optional[int] = None,
+                 ny: Optional[int] = None) -> LaplaceResult:
+    """Static droplet in a periodic-like box; measures ``dp / (sigma/R)``."""
+    nx = nx or int(6 * radius + 40)
+    ny = ny or nx
+    case = CaseConfig(nx=nx, ny=ny,
+                      fluid=FluidConfig(rho_l=1.0, rho_g=1.0, nu_l=0.1, nu_g=0.1,
+                                        sigma=sigma, eta=eta, mobility=0.05),
+                      body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6),
+                      numerics=NumericsConfig(dt=dt, gravity=0.0))
+    s = ModelH2D(case)
+    cx, cy = nx / 2.0, ny / 2.0
+    s.phi = torch.tanh((torch.hypot(s.X - cx, s.Y - cy) - radius) / eta)
+    s.p = torch.zeros_like(s.p)
+    for _ in range(steps):
+        s.step()
+    r = torch.hypot(s.X - cx, s.Y - cy)
+    pin = float(s.p[r < radius - 3 * eta - 1].mean())
+    pout = float(s.p[r > radius + 3 * eta + 2].mean())
+    dp = abs(pin - pout)
+    ref = sigma / radius
+    return LaplaceResult(radius, eta, dp, ref, dp / ref, s.max_speed())
+
+
+# ---------------------------------------------------------------------------- B2
+@dataclass(frozen=True)
+class HydrostaticResult:
+    steps: List[int]
+    max_speed: List[float]
+    rms_speed: List[float]
+    gas_volume: List[float]
+
+
+def hydrostatic_case(steps: int = 1200, every: int = 200) -> HydrostaticResult:
+    """Flat interface under gravity with a compressible gas on top."""
+    nx, ny = 80, 160
+    case = CaseConfig(nx=nx, ny=ny,
+                      fluid=FluidConfig(rho_l=1.0, rho_g=0.5, nu_l=0.05, nu_g=0.05,
+                                        sigma=0.02, eta=3.0, mobility=0.02),
+                      body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6),
+                      gas=GasEOSConfig(enabled=True),
+                      numerics=NumericsConfig(dt=0.05, gravity=1e-3))
+    s = ModelH2D(case)
+    s.phi = torch.ones((ny, nx), dtype=s.dtype, device=s.device)
+    s.phi[:30, :] = -1.0
+    y = s.Y[27:33, :]
+    s.phi[27:33, :] = torch.tanh((y - 30.0) / s.fluid.eta)
+    s.enable_gas_eos()
+    s.p = s.pg0 + 1e-3 * (ny - s.Y)
+    rec_steps, umax, urms, vgas = [], [], [], []
+    for k in range(1, steps + 1):
+        s.step()
+        if k % every == 0:
+            # staggered velocities are not the same shape: interpolate to centres
+            uc = 0.5 * (s.ux[:, :-1] + s.ux[:, 1:])
+            vc = 0.5 * (s.uy[:-1, :] + s.uy[1:, :])
+            u = torch.sqrt(uc ** 2 + vc ** 2)
+            rec_steps.append(k)
+            umax.append(float(u.max()))
+            urms.append(float(torch.sqrt((u ** 2).mean())))
+            vgas.append(s.gas_volume())
+    return HydrostaticResult(rec_steps, umax, urms, vgas)
+
+
+# ---------------------------------------------------------------------------- B4
+@dataclass(frozen=True)
+class PistonPoint:
+    t: float
+    lid: float
+    gas_volume: float
+    geometric_volume: float
+    rho_g: float
+    p_eos: float
+    p_isothermal: float
+    ratio: float
+    bulk_speed: float
+    gas_mass: float
+
+
+@dataclass(frozen=True)
+class PistonResult:
+    points: List[PistonPoint]
+    v0: float
+    p0: float
+    mg0: float
+    mass_drift_percent: float
+    field: List[float] = field(default_factory=list)
+
+
+def piston_case(rows: int = 6, lid_velocity: float = 0.06, steps: int = 4000,
+                every: int = 200) -> PistonResult:
+    """Compress an enclosed gas pocket with a moving plate.
+
+    Acceptance: ``V`` follows the plate geometry, ``p_EOS = cg2 rho_g`` rises,
+    ``p V / (p0 V0) -> 1`` and the total gas mass does not drift.  Everything is
+    evaluated cell by cell; the isothermal ratio is used only as a check.
+    """
+    nx, ny = int(rows), 100
+    y_interface, y_lid = 20.0, 70.0
+    case = CaseConfig(nx=nx, ny=ny,
+                      fluid=FluidConfig(rho_l=1.0, rho_g=0.5, nu_l=0.02, nu_g=0.02,
+                                        sigma=0.0, eta=3.0, mobility=0.0),
+                      body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6,
+                                      lid=(y_lid, -lid_velocity)),
+                      gas=GasEOSConfig(enabled=True, couple=True, dirichlet=True, relax=0.3),
+                      numerics=NumericsConfig(dt=0.05, gravity=0.0, solid_bc=1,
+                                              no_prepcorr=True, phi_fix=True,
+                                              phi_fix_mode="normal"))
+    s = ModelH2D(case)
+    s.phi = torch.tanh((s.Y - y_interface) / s.fluid.eta)
+    # the EOS must be initialised from the *final* initial phi, not the
+    # constructor default, otherwise the gas inventory starts at zero
+    s.enable_gas_eos()
+    s.p = torch.full_like(s.p, s.pg0)
+    s.uy = torch.where(
+        torch.arange(s.uy.shape[0], device=s.device).reshape(-1, 1) >= y_interface,
+        torch.full_like(s.uy, -lid_velocity), torch.zeros_like(s.uy))
+
+    v_ref = float(torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0).sum())
+
+    def snap() -> PistonPoint:
+        fg = torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0)
+        core = fg > 0.7
+        v = float(fg.sum())
+        uc = 0.5 * (s.uy[1:, :] + s.uy[:-1, :])
+        pg = s.gas_pressure_volume_average()
+        return PistonPoint(t=round(s.t * s.dt, 2), lid=round(s.lid_y, 2), gas_volume=round(v, 3),
+                           geometric_volume=round(_v0 - nx * lid_velocity * s.t * s.dt, 3),
+                           rho_g=round(float(s.rho_g[core].mean()), 6) if bool(core.any()) else float("nan"),
+                           p_eos=round(float(s.pg[core].mean()), 6) if bool(core.any()) else float("nan"),
+                           p_isothermal=round(pg, 6), ratio=float("nan"),
+                           bulk_speed=round(float(uc[45, nx // 2]), 5),
+                           gas_mass=round(float(s.mg.sum()), 4))
+
+    _v0 = v_ref
+    hist = [snap()]
+    v_init, p_init, m_init = hist[0].gas_volume, hist[0].p_eos, hist[0].gas_mass
+    for k in range(1, steps + 1):
+        s.step()
+        if k % every == 0:
+            h = hist[-1]
+            point = snap()
+            ratio = point.p_eos / (p_init * v_init / point.gas_volume)
+            point = PistonPoint(**{**asdict(point), "ratio": round(ratio, 4)})
+            hist.append(point)
+            if point.p_eos == point.p_eos and point.gas_volume <= 0.05 * v_init:
+                break
+    return PistonResult(hist, v_init, p_init, m_init,
+                        100.0 * (hist[-1].gas_mass - m_init) / m_init)
+
+
+# ---------------------------------------------------------------------------- B5
+@dataclass(frozen=True)
+class ClosureResult:
+    v0: float
+    fr: float
+    we: float
+    bo: float
+    diameter: float
+    t_close: Optional[float]
+    h_close: Optional[float]
+    h_over_d: Optional[float]
+    pocket_volume: Optional[float]
+    pocket_pressure_ratio: Optional[float]
+    hp_prediction: float
+    tp_prediction: float
+    trace: List[dict] = field(default_factory=list)
+
+
+def closure_case(v0: float = 0.20, max_steps: int = 12000, every: int = 25,
+                 nu: float = 0.004, sigma: float = 0.008, rho_g: float = 0.5,
+                 tail: float = 150.0, verbose: bool = False) -> ClosureResult:
+    """Water entry of a sharp disk; measures cavity closure depth and time.
+
+    Literature scaling (deep-seal regime, ``Fr = U^2/(gD)``)::
+
+        h_p / d = 0.623 Fr^(1/2)          (arXiv:2510.27622 eq. 4.7)
+        t_p     = 2.03 sqrt(d / (2 g))    (Duclaux 2007; JFM 2019)
+
+    Closure is detected as the first pure gas parcel that is larger than 12
+    cells and does not touch the bottom rows, i.e. the cavity has been cut off
+    from the atmosphere.
+    """
+    case = CaseConfig(nx=90, ny=140,
+                      fluid=FluidConfig(rho_l=1.0, rho_g=rho_g, nu_l=nu, nu_g=nu,
+                                        sigma=sigma, eta=4.0, mobility=0.02),
+                      body=BodyConfig(radius=10.0, depth=110.0, y_start=1e6,
+                                      rho_solid=3.0, pen=1.0, sharp=True),
+                      gas=GasEOSConfig(enabled=True, couple=True, dirichlet=True, relax=0.3),
+                      # no_prepcorr is a zero-gravity shortcut; with a
+                      # hydrostatic head it must stay off (see NumericsConfig)
+                      numerics=NumericsConfig(dt=0.05, gravity=5e-4, solid_bc=1,
+                                              no_prepcorr=False, fsmooth=True,
+                                              phi_fix=True, phi_fix_mode="normal"))
+    s = ModelH2D(case)
+    d = 2.0 * s.R
+    s.cy = s.depth + s.R + 4.0
+    s.refresh_body()
+    s.vy = -v0
+    s.p = hydrostatic_pressure(s)
+    s.phi0 = float(s.liquid_volume())
+    fr = v0 * v0 / (s.g_acc * d)
+    we = v0 * v0 * d / sigma
+    bo = we / fr
+
+    trace = []
+    closed = None
+    t_close = None
+    for k in range(1, max_steps + 1):
+        s.step()
+        if k % every:
+            continue
+        fg = torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0)
+        lab = connected_components(fg > 0.5)
+        best = None
+        for i in range(1, int(lab.max().item()) + 1):
+            m = lab == i
+            if int(m.sum()) < 12:
+                continue
+            if bool(m[-3:, :].any()):
+                continue
+            ys = torch.nonzero(m)[:, 0]
+            vol = float(fg[m].sum())
+            cand = (vol, float(ys.max()), float(s.pg[m].mean()))
+            if best is None or cand[0] > best[0]:
+                best = cand
+        rec = dict(t=round(k * s.dt, 1), cy=round(s.cy, 2), vy=round(s.vy, 4))
+        if best is not None:
+            vol, ytop, pp = best
+            rec.update(Vp=round(vol, 1), hp=round(s.depth - ytop, 1),
+                       pp=round(pp, 6), pp0=round(pp / s.pg0, 3),
+                       Mg=round(float(s.mg.sum()), 2), drift=round(s.mass_drift(), 4))
+            if closed is None:
+                closed, t_close = rec, k
+                closed.update(pocket_volume=vol, pocket_pressure=pp, t_close=round(k * s.dt, 1))
+        trace.append(rec)
+        if verbose and (len(trace) % 20 == 0 or "Vp" in rec):
+            print("t=%6.1f cy=%7.2f vy=%+.4f %s" % (
+                rec["t"], rec["cy"], rec["vy"],
+                "" if "Vp" not in rec else "h_p=%.1f V=%.1f p=%.3f p0"
+                % (rec["hp"], rec["Vp"], rec["pp0"])), flush=True)
+        if closed is not None and (k - t_close) * s.dt >= tail:
+            break
+    return ClosureResult(
+        v0=v0, fr=fr, we=we, bo=bo, diameter=d,
+        t_close=None if closed is None else closed["t_close"],
+        h_close=None if closed is None else closed["hp"],
+        h_over_d=None if closed is None else closed["hp"] / d,
+        pocket_volume=None if closed is None else closed["pocket_volume"],
+        pocket_pressure_ratio=None if closed is None else closed["pp0"],
+        hp_prediction=0.623 * float(fr) ** 0.5 * d,
+        tp_prediction=2.03 * float(d / (2 * s.g_acc)) ** 0.5,
+        trace=trace)
+
+
+def dump(obj, path: str) -> None:
+    with open(path, "w") as fh:
+        json.dump(asdict(obj), fh, indent=1)
