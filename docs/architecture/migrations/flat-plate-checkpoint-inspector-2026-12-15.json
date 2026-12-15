@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "base_main": "136d644a5ced14a320496ce6e61afd0cff8d953d",
+  "base_main_tree": "909ab16ecf9a33b1ca6f9d961fe85a397033d145",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 241,
+  "scripts_tracked_files_after": 240,
+  "entries": [
+    {
+      "old_path": "scripts/inspect_flat_plate_wall_checkpoint.py",
+      "new_path": "benchmarks/flat_plate_wall_model_history/inspect_flat_plate_wall_checkpoint.py",
+      "original_git_mode": "100755",
+      "original_git_blob": "c75d8b60174f5b0094ea4faa9e79f289f304278c",
+      "original_sha256": "1b993db5777a01d8d37a417ac29dbc37ffd7d7dc38525d94ae352978b0df8f85",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/136d644a5ced14a320496ce6e61afd0cff8d953d/scripts/inspect_flat_plate_wall_checkpoint.py",
+      "candidate_git_blob": "b02ebf8dd61f6ac7a6678a48c3f9ef816c1714fa",
+      "candidate_sha256": "9e2c2ca6b20905bb18eb7a94c2c3e7256aa8fdfc5a9ced7dd8dffd44b2c6ba9f",
+      "change": "Adjust the checkout-root lookup for the new directory depth.",
+      "runtime_dependencies": [
+        "Python",
+        "PyTorch",
+        "Canonical tensorlbm wall, pressure-gradient and D3Q19 diagnostics",
+        "A matching flat-plate checkpoint"
+      ]
+    }
+  ],
+  "compatibility": {
+    "active_command": "python benchmarks/flat_plate_wall_model_history/inspect_flat_plate_wall_checkpoint.py flat.ckpt",
+    "former_command": "python scripts/inspect_flat_plate_wall_checkpoint.py flat.ckpt",
+    "former_command_availability": "Available from the pinned checkout above.",
+    "updated_consumers": [
+      "benchmarks/flat_plate_wall_model_history/benchmark_case.json",
+      "tests/test_inspect_flat_plate_wall_checkpoint.py"
+    ],
+    "historical_snapshot": "The archived GitLab corpus records the unchanged pytest node ID, not a script invocation.",
+    "published_evidence_paths": "The case continues to link the original reports and evidence at their existing paths."
+  },
+  "verification": {
+    "checkpoint": "Small CPU checkpoint produced with the real tensorlbm D3Q19 equilibrium function.",
+    "checkpoint_sha256": "ead1c4b931c7b80bb7b8a0d34afd8f78fe29173d1396258c319eac87d1b15c1f",
+    "equivalent_help_sha256": "c2e1ddada2f1e984d998e66de469651b9bc772fc0a6de07d06b1531867a3a852",
+    "equivalent_report_sha256": "cda2dc32ccb13018d9e26979da31aed5b41d0ee1f479bf9d69b4069d2a5fba92",
+    "report_schema": "tensorlbm-flat-plate-wall-checkpoint-audit-v1",
+    "report_status": "diagnostic_only",
+    "checkout_test": "Moved CLI invoked outside the checkout with PYTHONPATH unset.",
+    "checkpoint_bytes_unchanged": true,
+    "focused_test_result": "19 passed across the checkpoint inspector and the archived GitLab gate corpus.",
+    "scientific_replay": "Pending matching original V4/V5 run checkpoints. The small equilibrium checkpoint tests CLI compatibility."
+  }
+}
