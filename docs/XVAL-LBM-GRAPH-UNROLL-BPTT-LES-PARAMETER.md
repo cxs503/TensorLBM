@@ -11,8 +11,8 @@ re-implementation in TensorLBM.
 | OSS target | `loliverhennigh/Lattice-Boltzmann-fluid-flow-in-Tensorflow`, feature tag `graph-unroll-bptt-les-parameter` (OSS inventory id 14, report 9555; `oss_solutions` ids 37 & 39) |
 | OSS source refs (zero transcription) | `LatFlow/Domain.py:134-140, 192-196, 244-253` (graph_unroll / `Unroll()`), `LatFlow/Domain.py:122-128` + `90-96` (tau from field + scalar `Sc`), `LatFlow/Domain.py:57` (`Sc = 0.17` default) |
 | code | `src/tensorlbm/les_graph_unroll/` (solver2d, reference2d, calibrate) |
-| driver | `scripts/xval_graph_unroll_bptt_les.py` (stage-chunked, reproducible) |
-| figures | `scripts/xval_graph_unroll_bptt_les_figures.py` |
+| driver | `benchmarks/cross_validation/graph_unroll_bptt_les/xval_graph_unroll_bptt_les.py` (stage-chunked, reproducible) |
+| figures | `benchmarks/cross_validation/graph_unroll_bptt_les/xval_graph_unroll_bptt_les_figures.py` |
 | tests | `tests/test_les_graph_unroll_bptt.py` (6 passed) |
 | artefacts | `artifacts/xval_graph_unroll_bptt_les/{results.json, oss_source_notes.json, fig1..fig4}.png` |
 | claim level | REAL — every number below is emitted by the driver into `results.json` |
@@ -105,9 +105,9 @@ compares it with `Cs²|S|`.
 **same physical** viscosity (`τ` per grid from `ν_lat = ν/Δx²`), so grid
 refinement changes only the discretisation, never the problem.
 
-Reproduce: `python3 scripts/xval_graph_unroll_bptt_les.py all` (or one stage at
+Reproduce: `python3 benchmarks/cross_validation/graph_unroll_bptt_les/xval_graph_unroll_bptt_les.py all` (or one stage at
 a time: `closure | twin tgv 0.17 | phys tgv | convergence tgv | twin_start |
-oss_diff`), then `python3 scripts/xval_graph_unroll_bptt_les_figures.py`.
+oss_diff`), then `python3 benchmarks/cross_validation/graph_unroll_bptt_les/xval_graph_unroll_bptt_les_figures.py`.
 
 ## 3. Results (programmatic, from `results.json`)
 

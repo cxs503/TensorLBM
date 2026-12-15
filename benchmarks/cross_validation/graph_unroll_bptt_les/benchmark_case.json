@@ -1,0 +1,36 @@
+{
+  "scope": "Historical m17843 graph-unroll BPTT LES calibration and held-out flow comparison. The audit and published report cover this earlier experiment. The separate m18115 cross-validation bundle uses a different run and protocol.",
+  "criteria": {
+    "historical_protocol": "docs/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER.md",
+    "historical_audit": "docs/board_audit/m17966/AUDIT.md",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/cross_validation/graph_unroll_bptt_les/xval_graph_unroll_bptt_les.py",
+    "benchmarks/cross_validation/graph_unroll_bptt_les/xval_graph_unroll_bptt_les_figures.py",
+    "src/tensorlbm/les_graph_unroll/calibrate.py",
+    "src/tensorlbm/les_graph_unroll/reference2d.py",
+    "src/tensorlbm/les_graph_unroll/solver2d.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/board_audit/m17966/AUDIT.md",
+    "docs/architecture/migrations/graph-unroll-r1-r2-tools-2026-12-15.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The original m17843 results, OSS-source notes and figure files are absent from main and the original mission ref. The separate m18115 raw results do not satisfy this experiment's evidence contract.",
+    "missing_original_results": [
+      "artifacts/xval_graph_unroll_bptt_les/results.json",
+      "artifacts/xval_graph_unroll_bptt_les/oss_source_notes.json",
+      "artifacts/xval_graph_unroll_bptt_les/fig1_twin_loss.png",
+      "artifacts/xval_graph_unroll_bptt_les/fig2_ke_dns.png",
+      "artifacts/xval_graph_unroll_bptt_les/fig3_identifiability.png",
+      "artifacts/xval_graph_unroll_bptt_les/fig4_gradient.png"
+    ]
+  }
+}

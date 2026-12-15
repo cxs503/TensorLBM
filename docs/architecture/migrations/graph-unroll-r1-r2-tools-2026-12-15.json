@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "base_main": "b65ae760f482c5348180321e8535b2b9e85007bd",
+  "base_main_tree": "b871057c4d0e3cbb56e24b9c0063cf7a0f490e9c",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 229,
+  "tracked_scripts_after": 226,
+  "entries": [
+    {
+      "original": {
+        "path": "scripts/xval_graph_unroll_bptt_les_figures.py",
+        "size_bytes": 5955,
+        "sha256": "68c2d790c30e224ba634148682643270157f6833ad6b92ac88425797ccb846c6",
+        "git_blob": "130b897611b1850816685e6e34adafa4b820fff9"
+      },
+      "candidate": {
+        "path": "benchmarks/cross_validation/graph_unroll_bptt_les/xval_graph_unroll_bptt_les_figures.py",
+        "size_bytes": 6469,
+        "sha256": "82d6cf5e55355340ed2ab7773ad513d8fbedf6739cf011491e2cc4bafe2f59b3",
+        "git_blob": "9db952203dc37dc5a5d06721af4ab70e0cd0a1da"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/b65ae760f482c5348180321e8535b2b9e85007bd/scripts/xval_graph_unroll_bptt_les_figures.py"
+    },
+    {
+      "original": {
+        "path": "scripts/xval_graph_unroll_bptt_les.py",
+        "size_bytes": 19124,
+        "sha256": "f357e4bf81b136f2a1db9148c943c62c11de2346f2968a3cfeb5b29147d95e49",
+        "git_blob": "ca5013184b564754b8e06bbbe53fb1b961bd049c"
+      },
+      "candidate": {
+        "path": "benchmarks/cross_validation/graph_unroll_bptt_les/xval_graph_unroll_bptt_les.py",
+        "size_bytes": 19179,
+        "sha256": "2130463f91d5d716da2213d306696c714a195e41d34af33f2c79095f5ebf8b78",
+        "git_blob": "1a52c0b38c851b40b08981c5f5f0a6950c863e1e"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/b65ae760f482c5348180321e8535b2b9e85007bd/scripts/xval_graph_unroll_bptt_les.py"
+    },
+    {
+      "original": {
+        "path": "scripts/xval_r2_selection_bptt_tgv_figures.py",
+        "size_bytes": 6390,
+        "sha256": "0317db436b9c5911ae0909f4ba3f2ca48fc98a19ac4994f8b6a405204fc39322",
+        "git_blob": "f8f9b92de71954520e879614087d36571f9a3998"
+      },
+      "candidate": {
+        "path": "benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv_figures.py",
+        "size_bytes": 6712,
+        "sha256": "f3c3c130d0d366f9fbd1ab85c41a58fa411d9e55f95bb24a07e7b250a1cbd7fd",
+        "git_blob": "730fcc754c01c2cf21def6b7692eab3092b61fde"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/b65ae760f482c5348180321e8535b2b9e85007bd/scripts/xval_r2_selection_bptt_tgv_figures.py"
+    }
+  ],
+  "cases": [
+    {
+      "manifest": "benchmarks/cross_validation/graph_unroll_bptt_les/benchmark_case.json",
+      "original_mission_revision": "a9299bec8dc2037903a1bf8b2ad3ac05c3f36811",
+      "documentation": [
+        "docs/XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER.md"
+      ],
+      "missing_original_results": [
+        "artifacts/xval_graph_unroll_bptt_les/results.json",
+        "artifacts/xval_graph_unroll_bptt_les/oss_source_notes.json",
+        "artifacts/xval_graph_unroll_bptt_les/fig1_twin_loss.png",
+        "artifacts/xval_graph_unroll_bptt_les/fig2_ke_dns.png",
+        "artifacts/xval_graph_unroll_bptt_les/fig3_identifiability.png",
+        "artifacts/xval_graph_unroll_bptt_les/fig4_gradient.png"
+      ]
+    },
+    {
+      "manifest": "benchmarks/cross_validation/r2_selection_bptt_tgv/benchmark_case.json",
+      "original_mission_revision": "4714b0f441563c264bbb776e95ae8046dd7bcd95",
+      "documentation": [
+        "benchmarks/cross_validation/r2_selection_bptt_tgv/README.md",
+        "docs/XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR.md",
+        "docs/XVAL-LBM-R2-SELECTION-BPTT-TGV-ANCHOR-PREREG.md"
+      ],
+      "missing_original_results": [
+        "artifacts/xval_r2_selection_bptt_tgv/benchmark.json",
+        "artifacts/xval_r2_selection_bptt_tgv/results.json",
+        "artifacts/xval_r2_selection_bptt_tgv/reference.npz",
+        "artifacts/xval_r2_selection_bptt_tgv/figures.json"
+      ]
+    }
+  ],
+  "compatibility": {
+    "historical_audit": "docs/board_audit/m17966/AUDIT.md remains at its original URL with the original scripts/ line citations.",
+    "runtime_paths": [
+      "artifacts/xval_graph_unroll_bptt_les",
+      "artifacts/xval_r2_selection_bptt_tgv"
+    ],
+    "dependencies": [
+      "Python 3",
+      "NumPy",
+      "PyTorch",
+      "Matplotlib",
+      "src/tensorlbm/les_graph_unroll"
+    ],
+    "source_verification": "AST comparison against the original files permits only repository path adjustments and removal of one unused import. Ruff formatting is required when moving into the benchmark lint scope.",
+    "reference_scan": "Updated the published report commands, maintained case README, R2 command receipt and package documentation. Historical audit citations are preserved."
+  },
+  "remaining_root_dependencies": {
+    "models": "Published SUBOFF checkpoint URL and original inference inputs need a verified compatible path.",
+    "xval": "Published reports, historical source references and active replay commands require per-campaign verification."
+  },
+  "full_scientific_replay": "not_run"
+}

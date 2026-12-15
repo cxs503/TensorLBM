@@ -27,7 +27,7 @@ Entry points:
   top-level package as ``tensorlbm.run_tgv_anchor``.
 
 The cross-validation run and its artefacts live in
-``scripts/xval_graph_unroll_bptt_les.py`` and
+``benchmarks/cross_validation/graph_unroll_bptt_les/xval_graph_unroll_bptt_les.py`` and
 ``artifacts/xval_graph_unroll_bptt_les/``.
 """
 

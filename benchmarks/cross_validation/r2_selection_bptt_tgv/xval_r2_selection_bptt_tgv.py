@@ -13,7 +13,7 @@ The driver is stage-wise because a single shell call here is capped at ~100 s:
     python3 benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py window       # secondary train-window study
     python3 benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py judge        # verdict table (+P1..P5)
     python3 benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py anchor       # exact-TGV anchor + benchmark.json
-    python3 scripts/xval_r2_selection_bptt_tgv_figures.py
+    python3 benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv_figures.py
     python3 benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py all          # everything (slow)
 
 Every number in the report is read back from
@@ -283,7 +283,7 @@ def write_benchmark(res: dict) -> dict:
     else:
         repro_cmd = (
             "python benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py all --force && "
-            "python scripts/xval_r2_selection_bptt_tgv_figures.py && "
+            "python benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv_figures.py && "
             "python -m tensorlbm.verification.tgv_r2_selection "
             "--convergence --out artifacts/xval_r2_selection_bptt_tgv/acceptance.json"
         )

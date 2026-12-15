@@ -551,7 +551,7 @@ The [channel DNS assessor placement ledger](migrations/channel3d-dns-assessor-pl
 
 The [AMR sphere consolidation tool ledger](migrations/amr-sphere-consolidators-placement-2026-12-13.json) places two archival consolidators in their existing Benchmark and records a CPU compatibility replay.
 
-The [Taylor–Green R2 driver placement ledger](migrations/r2-selection-driver-placement-2026-12-13.json) places the staged reproducer in its registered case. The analytic anchor and historical reports retain separate evidence and the figure renderer stays at its existing location.
+The [Taylor–Green R2 driver placement ledger](migrations/r2-selection-driver-placement-2026-12-13.json) places the staged reproducer in its registered case. The analytic anchor and historical reports retain separate evidence. The [m17843/m18237 placement ledger](migrations/graph-unroll-r1-r2-tools-2026-12-15.json) maps the remaining runner and renderers to their respective cases, with both original result gaps recorded.
 
 The [KPI-QC-RECHECK renderer ledger](migrations/kpi-qc-recheck-renderer-2026-12-13.json)
 archives the audit plotting helper and records its compatible input and output

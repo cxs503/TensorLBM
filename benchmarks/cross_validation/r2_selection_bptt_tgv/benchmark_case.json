@@ -16,7 +16,8 @@
     "src/tensorlbm/les_graph_unroll/selection.py",
     "src/tensorlbm/les_graph_unroll/tgv_anchor.py",
     "src/tensorlbm/verification/tgv_r2_selection.py",
-    "benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py"
+    "benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv.py",
+    "benchmarks/cross_validation/r2_selection_bptt_tgv/xval_r2_selection_bptt_tgv_figures.py"
   ],
   "config": [],
   "documentation": [
@@ -31,7 +32,8 @@
     "docs/architecture/migrations/r2-selection-driver-placement-2026-12-13.json",
     "benchmarks/cross_validation/r2_selection_bptt_tgv/evidence/tgv-anchor-cpu-2026-12-08/benchmark.json",
     "benchmarks/cross_validation/r2_selection_bptt_tgv/evidence/tgv-anchor-cpu-2026-12-08/results.json",
-    "benchmarks/cross_validation/r2_selection_bptt_tgv/evidence/tgv-anchor-cpu-2026-12-08/provenance.json"
+    "benchmarks/cross_validation/r2_selection_bptt_tgv/evidence/tgv-anchor-cpu-2026-12-08/provenance.json",
+    "docs/architecture/migrations/graph-unroll-r1-r2-tools-2026-12-15.json"
   ],
   "historical_evidence_gap": {
     "reason": "The full historical benchmark JSON, result JSON, reference arrays and figure manifest are absent from the inspected Git tree. The report is tracked as historical documentation.",
