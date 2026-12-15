@@ -12,7 +12,6 @@ import base64
 import io
 import json
 import os
-import sys
 from pathlib import Path
 
 import requests
@@ -110,9 +109,9 @@ C_a 由 Morison 最二乘分解提取：**E2 流体动量预算**（主，F_cyl=
 
 | β | C_a(E2,halfway) | 误差 vs 1.0 | C_a(E1,halfway) | 稳定性 |
 |---|---|---|---|---|
-| 100 | {ca['beta100']:.4f} | +{100*(ca['beta100']-1):.1f}% | {ca_e1['beta100']:.4f} | 稳定 |
-| 1000 | {ca['beta1000']:.4f} | +{100*(ca['beta1000']-1):.1f}% | {ca_e1['beta1000']:.4f} | 稳定 |
-| 3000 | {ca['beta3000']:.4f} | +{100*(ca['beta3000']-1):.1f}% | {ca_e1['beta3000']:.4f} | 稳定 |
+| 100 | {ca["beta100"]:.4f} | +{100 * (ca["beta100"] - 1):.1f}% | {ca_e1["beta100"]:.4f} | 稳定 |
+| 1000 | {ca["beta1000"]:.4f} | +{100 * (ca["beta1000"] - 1):.1f}% | {ca_e1["beta1000"]:.4f} | 稳定 |
+| 3000 | {ca["beta3000"]:.4f} | +{100 * (ca["beta3000"] - 1):.1f}% | {ca_e1["beta3000"]:.4f} | 稳定 |
 | 4000 | NaN | — | NaN | 失稳（tau→0.5） |
 
 几何：D_input=16, D_halfway=17.19, D_area=16.27；同 mask 势流参考 C_a=1.045（面积）/0.937（halfway）。
@@ -135,9 +134,9 @@ C_a 由 Morison 最二乘分解提取：**E2 流体动量预算**（主，F_cyl=
 
 | 量 | 实测 | 基准 | 相对误差 | ≤15%? |
 |---|---|---|---|---|
-| C_a(E2,halfway) β=100 | {ca['beta100']:.4f} | 1.0 | {100*(ca['beta100']-1):.1f}% | ✗ |
-| C_a(E2,halfway) β=1000 | {ca['beta1000']:.4f} | 1.0 | {100*(ca['beta1000']-1):.1f}% | ✗ |
-| C_a(E2,halfway) β=3000 | {ca['beta3000']:.4f} | 1.0 | {100*(ca['beta3000']-1):.1f}% | ✗ |
+| C_a(E2,halfway) β=100 | {ca["beta100"]:.4f} | 1.0 | {100 * (ca["beta100"] - 1):.1f}% | ✗ |
+| C_a(E2,halfway) β=1000 | {ca["beta1000"]:.4f} | 1.0 | {100 * (ca["beta1000"] - 1):.1f}% | ✗ |
+| C_a(E2,halfway) β=3000 | {ca["beta3000"]:.4f} | 1.0 | {100 * (ca["beta3000"] - 1):.1f}% | ✗ |
 
 **结论：FAIL（诚实）**。最佳可达 β=3000 仍 +17.6% > 15%。失败模式=参考语义（H1）+ LBM-vs-Stokes 间隙（H2，+13%）+ 高 β 失稳。
 下一步建议：①参考值改为 β 依赖的精确 Stokes C_I 或组合参考 ~1.10-1.21（15% 带）；②求解器升级（高阶边界/MRT/更细 Stokes 层）+ 更高分辨率 D>32（R16 族在 D=32, β=10000 达 +3.95%）。
@@ -155,7 +154,13 @@ payload = {
     ),
     "scenario_key": "benchmark-verification",
     "mission_id": 32329,
-    "tags": ["TensorLBM", "added-mass", "oscillatory-cylinder", "benchmark", "LBM-ADDED-MASS-PBOX-R8"],
+    "tags": [
+        "TensorLBM",
+        "added-mass",
+        "oscillatory-cylinder",
+        "benchmark",
+        "LBM-ADDED-MASS-PBOX-R8",
+    ],
     "markdown": markdown,
     "figures": figs,
 }
@@ -169,8 +174,10 @@ for f in payload["figures"]:
     assert len(f["caption"]) <= 300, len(f["caption"])
     assert len(f["png_base64"]) < 100 * 1024, len(f["png_base64"])
 total = sum(len(f["png_base64"]) for f in payload["figures"])
-print(f"[payload] summary={len(payload['summary'])}B markdown={len(payload['markdown'])}B "
-      f"figs_total={total/1024:.0f}KB")
+print(
+    f"[payload] summary={len(payload['summary'])}B markdown={len(payload['markdown'])}B "
+    f"figs_total={total / 1024:.0f}KB"
+)
 
 out = Path("/tmp/m32329_report.json")
 out.write_text(json.dumps(payload))

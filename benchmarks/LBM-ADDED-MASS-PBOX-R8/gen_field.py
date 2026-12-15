@@ -30,7 +30,6 @@ from tensorlbm.oscillatory_cylinder_inertia import (  # noqa: E402
     ArmCase,
     _interior_nodes,
     circle_mask,
-    geometry_readout,
 )
 from tensorlbm.solver import stream  # noqa: E402
 
@@ -40,8 +39,9 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 def main() -> int:
     torch.set_num_threads(4)
-    case = ArmCase(name="pbox_r8", D=16, kc=1.0, beta=1000.0, u0=0.04, box=8.0,
-                   transient=1.5, measure=3.0)
+    case = ArmCase(
+        name="pbox_r8", D=16, kc=1.0, beta=1000.0, u0=0.04, box=8.0, transient=1.5, measure=3.0
+    )
     D = case.D
     nx = ny = int(round(case.box * D))
     T = case.kc * D / case.u0
@@ -83,9 +83,7 @@ def main() -> int:
         extent=[0, nx, 0, ny],
         vmax=float(umag.max()),
     )
-    ax.contour(
-        np.arange(nx), np.arange(ny), mask_n.T, levels=[0.5], colors="k", linewidths=1.5
-    )
+    ax.contour(np.arange(nx), np.arange(ny), mask_n.T, levels=[0.5], colors="k", linewidths=1.5)
     cb = fig.colorbar(im, ax=ax, label="$|\\mathbf{u}|$ (lattice units)")
     ax.set_xlabel("$x$ [cells]")
     ax.set_ylabel("$y$ [cells]")

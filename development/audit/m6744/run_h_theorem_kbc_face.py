@@ -13,7 +13,7 @@ Produces
 
 Usage
 -----
-    PYTHONPATH=src python scripts/run_h_theorem_kbc_face.py [--quick]
+    PYTHONPATH=src python development/audit/m6744/run_h_theorem_kbc_face.py [--quick]
 
 ``--quick`` shrinks the step counts (smoke test, ~1 min) without changing the
 criteria structure.
@@ -307,7 +307,7 @@ def _markdown(cases: dict[str, dict], sweep: list[dict], sweep3d: list[dict], vi
     L: list[str] = []
     L.append("# P67-N02 · KBC 碰撞算子 H 定理验证面\n")
     L.append(
-        "本文件由 `scripts/run_h_theorem_kbc_face.py` 程序化生成，所有数字取自 "
+        "本文件由 `development/audit/m6744/run_h_theorem_kbc_face.py` 程序化生成，所有数字取自 "
         "`artifacts/h_theorem_kbc/campaign.json`，无手抄。\n"
     )
     L.append("## 1. 判据与结论\n")

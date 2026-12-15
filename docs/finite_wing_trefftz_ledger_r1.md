@@ -1,6 +1,6 @@
 # 有限翼展诱导阻力 Trefftz 账本验证（P218-N08）
 
-**仓库**: TensorLBM ｜ **模块**: `src/tensorlbm/finite_wing_induced_drag.py` ｜ **研究脚本**: `scripts/finite_wing_trefftz_study.py` ｜ **指标**: `artifacts/finite_wing_trefftz_20261110/metrics.json`
+**仓库**: TensorLBM ｜ **模块**: `src/tensorlbm/finite_wing_induced_drag.py` ｜ **研究脚本**: `development/verification/finite_wing_trefftz/finite_wing_trefftz_study.py` ｜ **指标**: `artifacts/finite_wing_trefftz_20261110/metrics.json`
 
 ## 1 案例介绍
 
@@ -89,5 +89,5 @@ C3 收敛序列（椭圆翼 AR=8，尾涡片丝数 → far/near 比值）：50: 
 
 ```bash
 python -m pytest tests/test_finite_wing_induced_drag.py -q     # 18 passed
-python scripts/finite_wing_trefftz_study.py                    # 指标 + 图 + 本报告
+python development/verification/finite_wing_trefftz/finite_wing_trefftz_study.py                    # 指标 + 图 + 本报告
 ```

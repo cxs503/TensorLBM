@@ -28,7 +28,7 @@
 
 ## 2. 怎么做的
 
-新增模块 `src/tensorlbm/h_theorem.py`（验证面，不改热路径）+ 用例 `tests/test_h_theorem_kbc.py`（33 项）+ 战役驱动 `scripts/run_h_theorem_kbc_face.py`：
+新增模块 `src/tensorlbm/h_theorem.py`（验证面，不改热路径）+ 用例 `tests/test_h_theorem_kbc.py`（33 项）+ 战役驱动 `development/audit/m6744/run_h_theorem_kbc_face.py`：
 
 1. **格点注册表**：D2Q9 / D3Q19 / D3Q27 的速度、精确双精度权重、维数统一封装；宏观量、二阶矩、Hermite 张量基全部按维数泛化（原有 `entropic_kbc` 只有 3D）。
 2. **泛函层**：`H`、`H_rel`、`H2`，以及 `entropy_scale = sum|f ln(f/w)|`（熵求和的 L1 量级 —— 浮点容差的正确参考：H 本身会穿过 0，用 |H| 归一化会误判）。
@@ -163,7 +163,7 @@
 ## 7. 复现
 
 ```bash
-PYTHONPATH=src H_THM_THREADS=4 python scripts/run_h_theorem_kbc_face.py
+PYTHONPATH=src H_THM_THREADS=4 python development/audit/m6744/run_h_theorem_kbc_face.py
 PYTHONPATH=src python -m pytest tests/test_h_theorem_kbc.py -q
 ```
 

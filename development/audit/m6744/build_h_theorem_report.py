@@ -2,7 +2,7 @@
 """Build the paper-grade report for node P67-N02 from the campaign artefacts.
 
 Reads ``artifacts/h_theorem_kbc/campaign.json`` (produced by
-``scripts/run_h_theorem_kbc_face.py``) and emits
+``development/audit/m6744/run_h_theorem_kbc_face.py``) and emits
 
 * ``docs/P67_N02_h_theorem_kbc.md`` -- report with programmatic number injection
   (zero hand copying) and the six required sections;
@@ -11,7 +11,7 @@ Reads ``artifacts/h_theorem_kbc/campaign.json`` (produced by
 
 Usage::
 
-    python scripts/build_h_theorem_report.py [--out /tmp/report.json]
+    python development/audit/m6744/build_h_theorem_report.py [--out /tmp/report.json]
 """
 
 from __future__ import annotations
@@ -116,7 +116,7 @@ def _report(data: dict[str, Any]) -> str:  # noqa: C901
     w("")
     w("新增模块 `src/tensorlbm/h_theorem.py`（验证面，不改热路径）+ 用例 "
        "`tests/test_h_theorem_kbc.py`（33 项）+ 战役驱动 "
-       "`scripts/run_h_theorem_kbc_face.py`：")
+       "`development/audit/m6744/run_h_theorem_kbc_face.py`：")
     w("")
     w("1. **格点注册表**：D2Q9 / D3Q19 / D3Q27 的速度、精确双精度权重、维数统一封装；"
        "宏观量、二阶矩、Hermite 张量基全部按维数泛化（原有 `entropic_kbc` 只有 3D）。")
@@ -310,7 +310,7 @@ def _report(data: dict[str, Any]) -> str:  # noqa: C901
     w("## 7. 复现")
     w("")
     w("```bash")
-    w("PYTHONPATH=src H_THM_THREADS=4 python scripts/run_h_theorem_kbc_face.py")
+    w("PYTHONPATH=src H_THM_THREADS=4 python development/audit/m6744/run_h_theorem_kbc_face.py")
     w("PYTHONPATH=src python -m pytest tests/test_h_theorem_kbc.py -q")
     w("```")
     w("")
