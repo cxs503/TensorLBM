@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "base_main": "f3941c3cf5673bd8ce7d499d56d783d5998f1def",
+  "base_main_tree": "be2583741c4750624231c14eb0b8ce38a3c7677c",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 231,
+  "tracked_scripts_after": 229,
+  "entries": [
+    {
+      "original": {
+        "path": "scripts/publish_m24427_report.py",
+        "size_bytes": 11811,
+        "sha256": "e6ea28228e344cce533f8a4eb3361f2ba362e9253869f4110aa3058029e9b9c0",
+        "git_blob": "b203063532bdc8d936e710a474025364ad555436"
+      },
+      "candidate": {
+        "path": "development/verification/m24427_ootc_report/publish_m24427_report.py",
+        "size_bytes": 11807,
+        "sha256": "95d5bbed2c5307ea59fe77ee21092aac69c8e0866535581932b4a5d0568d9288",
+        "git_blob": "cbd9a204a14eb89c3c90f83142f627caa21d35c5"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/f3941c3cf5673bd8ce7d499d56d783d5998f1def/scripts/publish_m24427_report.py"
+    },
+    {
+      "original": {
+        "path": "scripts/make_fullscale_inversion_figs.py",
+        "size_bytes": 6596,
+        "sha256": "e639261f97bf575d64c580e7a56614501abdb22e51404fe0303ddac454902701",
+        "git_blob": "fc1aace4108b60c0b8f6b782a09412c8f3cf49c6"
+      },
+      "candidate": {
+        "path": "development/verification/m24427_ootc_report/make_fullscale_inversion_figs.py",
+        "size_bytes": 6611,
+        "sha256": "61a713922bc0139fa6bfce675387e4b9934e7d22d0f8e67b0a122a006233e487",
+        "git_blob": "418a25d59645ea7462b7cc5ed2c605c2eb4e0869"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/f3941c3cf5673bd8ce7d499d56d783d5998f1def/scripts/make_fullscale_inversion_figs.py"
+    },
+    {
+      "original": {
+        "path": "docs/GAP_PP_3_ADJOINT_OOTC_FULLSCALE_INVERSION.md",
+        "size_bytes": 5827,
+        "sha256": "52f4936cefebd514f5017c8589e3ecb7df2b99cb6e9311dc5ebee7c82d8b5a79",
+        "git_blob": "eeb1bd8a66773f669d6bc5a2840011c7f0587467"
+      },
+      "candidate": {
+        "path": "docs/GAP_PP_3_ADJOINT_OOTC_FULLSCALE_INVERSION.md",
+        "size_bytes": 5827,
+        "sha256": "52f4936cefebd514f5017c8589e3ecb7df2b99cb6e9311dc5ebee7c82d8b5a79",
+        "git_blob": "eeb1bd8a66773f669d6bc5a2840011c7f0587467"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/f3941c3cf5673bd8ce7d499d56d783d5998f1def/docs/GAP_PP_3_ADJOINT_OOTC_FULLSCALE_INVERSION.md"
+    }
+  ],
+  "compatibility": {
+    "commands": [
+      "development/verification/m24427_ootc_report/publish_m24427_report.py",
+      "development/verification/m24427_ootc_report/make_fullscale_inversion_figs.py"
+    ],
+    "old_commands_available_at": "f3941c3cf5673bd8ce7d499d56d783d5998f1def",
+    "published_report": "docs/GAP_PP_3_ADJOINT_OOTC_FULLSCALE_INVERSION.md",
+    "repository_relative_output": "artifacts/adjoint_ootc_acceptance/figures",
+    "dependencies": [
+      "Python 3",
+      "NumPy",
+      "Matplotlib",
+      "artifacts/adjoint_ootc_acceptance/results.json",
+      "artifacts/adjoint_ootc_acceptance/inversion_fullscale.json",
+      "artifacts/adjoint_ootc_acceptance/field_snapshot_fullscale.npz"
+    ],
+    "publication": "The historical publisher can POST to the report service and rewrite the Markdown. Only --help was exercised during migration.",
+    "reference_scan": "The publisher was the renderer's only tracked caller. The verification and inversion drivers retain their documented commands."
+  },
+  "evidence": {
+    "missions": [
+      "m24427",
+      "cj5053",
+      "cj5054"
+    ],
+    "historical_source_ref_checked": "a1c98ecbd5368aca47427e657d3c0d80cfa2e5cb",
+    "missing_original_run_inputs_on_main_and_historical_ref": [
+      "artifacts/adjoint_ootc_acceptance/results.json",
+      "artifacts/adjoint_ootc_acceptance/inversion_fullscale.json",
+      "artifacts/adjoint_ootc_acceptance/field_snapshot_fullscale.npz"
+    ],
+    "scientific_rerun": "not_run"
+  },
+  "deferred_top_level_directories": {
+    "models": "SUBOFF checkpoint URL and consumers require a compatible replacement.",
+    "xval": "Cross-validation callers, published paths and original evidence still need verification."
+  }
+}

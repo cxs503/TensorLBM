@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m24427 OOTC report toolchain ledger](migrations/m24427-ootc-report-toolchain-2026-12-15.json)
+archives the historical publisher and figure renderer together, preserves the published report URL,
+and records the missing original cluster run inputs.
+
 The [FSI gate tools ledger](migrations/fsi-benchmark-gate-tools-2026-12-15.json) places the shared evaluator under `tools/` and the FSI KPI evaluator with its case, with matching outputs on two short CPU runs.
 
 The [P259W1-N10 rotating-acoustics ledger](migrations/p259w1-n10-rotating-acoustics-renderer-2026-12-13.json)
