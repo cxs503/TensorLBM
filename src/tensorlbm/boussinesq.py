@@ -32,7 +32,7 @@ from typing import Any
 
 import torch
 
-from .d2q9 import C, W, equilibrium, macroscopic
+from .d2q9 import C, W, _w_for, equilibrium, macroscopic
 from .scalar_transport import (
     C5,
     W5,
@@ -126,7 +126,7 @@ def apply_guo_forcing(
     f_post = f - (f - feq) / tau
 
     c = C.to(device)
-    w = W.to(device=device, dtype=f.dtype).view(9, 1, 1)
+    w = _w_for(f.dtype, device).view(9, 1, 1)
     cx = c[:, 0].view(9, 1, 1)
     cy = c[:, 1].view(9, 1, 1)
 
