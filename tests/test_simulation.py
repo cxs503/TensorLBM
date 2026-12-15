@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 import pytest
 import torch
 
@@ -134,3 +136,49 @@ class TestLBMSimulationRun:
         sim.run(steps=20)
         mass_final = float(sim.f.sum().item())
         assert abs(mass_initial - mass_final) < 1e-3
+
+
+class TestLBMSimulationConservationTGV:
+    """Regression (m32334): a short Taylor-Green run must conserve total mass
+    and momentum to machine precision (relative drift < 1e-10).
+
+    The D2Q9 weights were stored as float32; when promoted to float64 they sum
+    to 1 + 7.45e-9 instead of exactly 1, which injects ~7.45e-9/τ of mass per
+    collision step (LBM-CONSERVATION-PERIODIC-TGV R1 FAIL: 1.08e-5 drift over
+    1000 steps).  With float64 weights the drift is at the float64 rounding
+    level (~1e-13), well inside the 1e-10 machine-precision target.
+    """
+
+    def _tgv_setup(self, n: int = 64) -> tuple[LBMSimulation, float, torch.Tensor]:
+        from tensorlbm.lattice import equilibrium
+
+        sim = LBMSimulation(nx=n, ny=n, tau=0.692, device="cpu")
+        sim.f = sim.f.to(dtype=torch.float64)
+        x = torch.linspace(0, 1, n, dtype=torch.float64)
+        y = torch.linspace(0, 1, n, dtype=torch.float64)
+        xx, yy = torch.meshgrid(x, y, indexing="ij")
+        rho0 = torch.ones((n, n), dtype=torch.float64)
+        u0 = torch.zeros((n, n, 2), dtype=torch.float64)
+        u0[..., 0] = -0.1 * torch.sin(math.pi * xx) * torch.cos(math.pi * yy)
+        u0[..., 1] = 0.1 * torch.cos(math.pi * xx) * torch.sin(math.pi * yy)
+        sim.f = equilibrium(rho0, u0)
+        rho_i, u_i = sim.macroscopic()
+        mass_init = float(rho_i.sum())
+        mom_init = torch.tensor(
+            [float((rho_i * u_i[..., 0]).sum()), float((rho_i * u_i[..., 1]).sum())]
+        )
+        return sim, mass_init, mom_init
+
+    def test_tgv_conserves_mass_momentum_machine_precision(self) -> None:
+        sim, mass_init, mom_init = self._tgv_setup()
+        for _ in range(100):
+            sim.step()
+        rho_f, u_f = sim.macroscopic()
+        mass_f = float(rho_f.sum())
+        mom_f = torch.tensor(
+            [float((rho_f * u_f[..., 0]).sum()), float((rho_f * u_f[..., 1]).sum())]
+        )
+        mass_drift = abs(mass_f - mass_init) / abs(mass_init)
+        mom_drift = (mom_f - mom_init).norm().item()
+        assert mass_drift < 1e-10, f"mass drift {mass_drift:.3e} > 1e-10"
+        assert mom_drift < 1e-10, f"momentum drift {mom_drift:.3e} > 1e-10"

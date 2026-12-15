@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 import pytest
 import torch
 
@@ -38,6 +40,30 @@ class TestEquilibrium:
         f = equilibrium(rho, u)
         rho_out = f.sum(dim=-1)
         assert torch.allclose(rho_out, rho, atol=1e-5)
+
+    def test_equilibrium_conserves_mass_machine_precision_f64(self) -> None:
+        """Regression (m32334): D2Q9 equilibrium must conserve mass to machine
+        precision in float64.
+
+        The D2Q9 weights were stored as float32; when promoted to float64 they
+        sum to 1 + 7.45e-9 instead of exactly 1, which injects ~7.45e-9/τ of
+        mass per collision step and produced a 1.08e-5 relative mass drift over
+        1000 Taylor-Green steps (LBM-CONSERVATION-PERIODIC-TGV R1 FAIL).
+        """
+        ny, nx = 64, 64
+        rho = torch.ones((ny, nx), dtype=torch.float64)
+        # TGV-like velocity field (nonzero, zero-mean).
+        x = torch.linspace(0, 1, nx, dtype=torch.float64)
+        y = torch.linspace(0, 1, ny, dtype=torch.float64)
+        xx, yy = torch.meshgrid(x, y, indexing="ij")
+        u = torch.zeros((ny, nx, 2), dtype=torch.float64)
+        u[..., 0] = -0.1 * torch.sin(math.pi * xx) * torch.cos(math.pi * yy)
+        u[..., 1] = 0.1 * torch.cos(math.pi * xx) * torch.sin(math.pi * yy)
+        f = equilibrium(rho, u)
+        rho_out = f.sum(dim=-1)
+        # Per-cell mass error must be at machine-precision level (<< 1e-9),
+        # not the float32 weight-sum error (~7.45e-9).
+        assert torch.allclose(rho_out, rho, atol=1e-12)
 
     def test_finite_values(self) -> None:
         rho = torch.ones((6, 8))
