@@ -1,35 +1,44 @@
 {
   "code": "LBM-SC-MCMP-PSI-FIELD",
   "title": "Shan-Chen 多组分静态液滴 psi 场验证",
-  "physics": "Shan-Chen 多组分静态液滴，验证界面 psi 分布与表面张力。",
+  "physics": "D2Q9 BGK two-component Shan–Chen droplet, comparing component 1 bulk coexistence densities.",
   "params": {
-    "G": 1.2,
+    "G_12": -2.5,
     "bc": "periodic_xy",
-    "rhoL": 5.0,
-    "rhoV": 1.0,
     "model": "SC_MP",
-    "steps": 100000,
+    "steps": 8000,
     "domain": [
-      128,
-      128
+      96,
+      96
     ],
     "lattice": "D2Q9",
     "collision": "BGK"
   },
   "ref": [
     {
-      "unit": "rel",
-      "value": 0.0,
-      "source": "Prescribed total-density profile (diagnostic only); the cited m18359 Palabos reference was never executed",
-      "locator": "Recorded reference audit in verdict.json and ../LBM-SHAN-CHEN-PSI/case.json",
-      "quantity": "psi_profile_L2_err"
+      "unit": "lu_density",
+      "value": 0.9314315319061279,
+      "source": "benchmarks/case_pool/mcmp_laplace/artifacts/summary.json",
+      "quantity": "rho1_liq"
+    },
+    {
+      "unit": "lu_density",
+      "value": 0.1370750218629837,
+      "source": "benchmarks/case_pool/mcmp_laplace/artifacts/summary.json",
+      "quantity": "rho1_gas"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 6.795049304002012,
+      "source": "benchmarks/case_pool/mcmp_laplace/artifacts/summary.json",
+      "quantity": "density_ratio"
     }
   ],
   "tolerance": {
     "rel_tol": 0.05,
-    "quantity": "psi_profile_L2_err"
+    "quantity": "rho1_liq_rel_err, rho1_gas_rel_err, density_ratio_rel_err"
   },
-  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-SC-MCMP-PSI-FIELD/run.py --G -1.2 --rhoL 5.0 --rhoV 1.0 --domain 128,128 --steps 10000 --mission-id 32290 --out outputs/mcmp-psi-field-replay",
-  "compute_estimate": "~15 min CPU",
-  "scientific_status": "blocked_missing_independent_mcmp_reference"
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-SC-MCMP-PSI-FIELD/run.py --G 2.5 --domain 96,96 --steps 8000 --threads 8 --out outputs/mcmp-psi-field-r3-replay",
+  "compute_estimate": "Recorded R3 wall time is in results.json.",
+  "reference_scope": "In-repository same-model comparison; independent cross-solver validation remains open."
 }

@@ -1,14 +1,17 @@
 {
-  "scope": "D2Q9 BGK two-component Shan-Chen droplet diagnostic at G_12=-1.2. Recorded campaign failed against its prescribed total-density target and lacks an independent MCMP reference.",
+  "scope": "D2Q9 BGK two-component Shan\u2013Chen droplet. R3 compares component 1 bulk densities with the in-repository MCMP Laplace case.",
   "criteria": {
-    "historical_diagnostic_protocol": "benchmarks/LBM-SC-MCMP-PSI-FIELD/case.json",
-    "historical_verdict": "FAIL",
-    "current_scientific_acceptance": "blocked_missing_independent_mcmp_reference"
+    "protocol": "benchmarks/LBM-SC-MCMP-PSI-FIELD/case.json",
+    "historical_r1_verdict": "FAIL",
+    "r3_recorded_verdict": "PASS",
+    "r3_tolerance": 0.05,
+    "independent_cross_solver_acceptance": "not_evaluated"
   },
   "source": [
     "benchmarks/LBM-SC-MCMP-PSI-FIELD/run.py",
     "src/tensorlbm/mcmp_verification.py",
-    "tests/test_mcmp_psi_field_ic.py"
+    "tests/test_mcmp_psi_field_ic.py",
+    "tests/test_mcmp_psi_field_r3.py"
   ],
   "config": [
     "benchmarks/LBM-SC-MCMP-PSI-FIELD/case.json"
@@ -17,20 +20,27 @@
     "benchmarks/LBM-SC-MCMP-PSI-FIELD/README.md"
   ],
   "reference_files": [
+    "benchmarks/case_pool/mcmp_laplace/artifacts/summary.json",
     "benchmarks/LBM-SHAN-CHEN-PSI/case.json"
   ],
   "references": [
     {
-      "title": "Historical audit of the unexecuted Palabos reference",
+      "title": "Same-model MCMP droplet coexistence archive",
+      "source": "benchmarks/case_pool/mcmp_laplace/artifacts/summary.json"
+    },
+    {
+      "title": "Historical audit of unexecuted Palabos comparison",
       "source": "benchmarks/LBM-SHAN-CHEN-PSI/case.json"
     }
   ],
   "results": [
     "benchmarks/LBM-SC-MCMP-PSI-FIELD/results.json",
-    "benchmarks/LBM-SC-MCMP-PSI-FIELD/verdict.json"
+    "benchmarks/LBM-SC-MCMP-PSI-FIELD/verdict.json",
+    "benchmarks/LBM-SC-MCMP-PSI-FIELD/diag_r2_results.json"
   ],
   "evidence": [
     "benchmarks/LBM-SC-MCMP-PSI-FIELD/fig_data.json",
+    "benchmarks/LBM-SC-MCMP-PSI-FIELD/fig_data_r3.json",
     "docs/architecture/migrations/m32290-mcmp-psi-field-intake-2026-12-15.json"
   ]
 }

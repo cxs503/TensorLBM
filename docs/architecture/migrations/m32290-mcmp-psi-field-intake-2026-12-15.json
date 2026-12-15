@@ -85,5 +85,137 @@
     "candidate_cli": "The updated command ran one real CPU step at G_12=-1.2 and wrote both JSON files to isolated scratch output.",
     "historical_verdict": "FAIL",
     "scientific_replay": "The 10000-step scientific configuration was not rerun. An independent two-component reference is missing."
+  },
+  "round1_candidate": "79cfad410dfaa7d7c99f6e8ca8a01280213d545f",
+  "r3_reconciliation": {
+    "base_main": "1e9f0c50c8d29fd4d87406b696b78b624428837f",
+    "base_main_tree": "fa0d72504288f77b9ead728d8455ec487cbcbaf0",
+    "top_level_directories": [
+      ".github",
+      "app",
+      "benchmarks",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "tools",
+      "xval"
+    ],
+    "retired_top_level_directories": [],
+    "tracked_evidence": [
+      {
+        "path": "benchmarks/LBM-SC-MCMP-PSI-FIELD/results.json",
+        "git_blob": "1f50d85732de9fbca45d8444ef375a715e0b67db",
+        "sha256": "9a35771c976bad45c90ac1a7576044445172027b55289eeb48e80870651d678f"
+      },
+      {
+        "path": "benchmarks/LBM-SC-MCMP-PSI-FIELD/verdict.json",
+        "git_blob": "d1d4f9f0fd480251f3688ed106eb4926fc4d143d",
+        "sha256": "aad8421a76c86f145608b47d99390b6a22ea0f7cde29bf5ae4ae2024d4360b0f"
+      },
+      {
+        "path": "benchmarks/LBM-SC-MCMP-PSI-FIELD/diag_r2_results.json",
+        "git_blob": "a687df937559092e820c6198390e3c5319684b1e",
+        "sha256": "aadd8398488e0025677d6c28fd3f47ff8c0b2eb8952b81e9129f03e9c0024ab1"
+      },
+      {
+        "path": "benchmarks/LBM-SC-MCMP-PSI-FIELD/fig_data.json",
+        "git_blob": "427e2b77dc8eb523a12f0a0d7ef0c08770a707e5",
+        "sha256": "aed72ae8c75b4613ecbac25f0348bea311d0001fada6c8c3d0fcb8a18f787d12"
+      },
+      {
+        "path": "benchmarks/LBM-SC-MCMP-PSI-FIELD/fig_data_r3.json",
+        "git_blob": "d62b4aa2317002f51513c37a5df4c8aa1cde6de8",
+        "sha256": "99d604d1f8b71f4aea06ffd7257477ecc0c3547cb21f224bdefce5ad87fc588f"
+      }
+    ],
+    "changed_tracked_files": [
+      {
+        "path": "benchmarks/LBM-SC-MCMP-PSI-FIELD/case.json",
+        "git_blob": "aa9fd52a6d2c188c9dfcb32d475e7d1467c27eda",
+        "sha256": "063a6d83990619f5eb6a740efab22ffb061d62da35595f237533a0c86dc47531",
+        "candidate_sha256": "fd94cf25bdad589e22c18ab6e42e9d1c77ca62a738d4f142fc795dcc422aa31f"
+      },
+      {
+        "path": "benchmarks/LBM-SC-MCMP-PSI-FIELD/make_figures_r2.py",
+        "git_blob": "09ef101876e582c26851c866267c4da587676a5e",
+        "sha256": "1079c2dea11185be1b1ac09a42a21fb4a4aee37d1a221c8fe275673caa23fa73",
+        "candidate_sha256": "a38a688bb0d7c1453486d0afd15f4465d500912933fc2777b84b86583c28b24c"
+      },
+      {
+        "path": "benchmarks/LBM-SC-MCMP-PSI-FIELD/make_figures_r3.py",
+        "git_blob": "04c912ef1ca093df61e2c196f3449c3321cb54f2",
+        "sha256": "425ae499ac677743171a7668f7d028e8f0ea2c67999160b7d197a013d0767484",
+        "candidate_sha256": "c5e9314dcad5cfa6db25334310fc480bb579c5d5a7a97084f74f194b5ff5f7ba"
+      },
+      {
+        "path": "benchmarks/LBM-SC-MCMP-PSI-FIELD/post_report_r2.py",
+        "git_blob": "347f95c25a9f1d286d4fc9e58a865f19336d3f2b",
+        "sha256": "d7a2fc343331ea2958f332d6e6073d796902faa60bcae6f5d525a14cf252c398",
+        "candidate_sha256": "866c3f9152cc971bc799291fe496a7b58036403295e5af15a46f44442dcfb529"
+      },
+      {
+        "path": "benchmarks/LBM-SC-MCMP-PSI-FIELD/post_report_r3.py",
+        "git_blob": "e8f57f520dd1c99f03e2df6b7b275dd78d3917cd",
+        "sha256": "c1fb4dd85667d432eaabcb2c992cba1cef38e1da2779d92d34a170e733d88d07",
+        "candidate_sha256": "46682552991c4667e5fe501479ee6dc476fec00c30e6bb1a15bfd0a4cd4802a4"
+      },
+      {
+        "path": "benchmarks/LBM-SC-MCMP-PSI-FIELD/run.py",
+        "git_blob": "951614db26d96baf0d93502cda8ab9f63d8acb70",
+        "sha256": "b66d13700481f45abbff9adae8319ca608b6800e82875342b47cabd605114cf7",
+        "candidate_sha256": "a2b4a1bafcc51ce8c3ba75b911c29980eb7a04ed7b4f457ab704c5725bd74727"
+      },
+      {
+        "path": "tests/test_mcmp_psi_field_ic.py",
+        "git_blob": "710e937822dfb45b55cb579840f0dc61e65bf3dc",
+        "sha256": "4c447097141d8c86cd66ed68e681d93b061eb2ef2696ecabf0b29eabd571a6e9",
+        "candidate_sha256": "2cb42575b6eb9f1dff5e4ada9cd77f1c9288dfca25cc2c88b0a0d4dffd02e296"
+      },
+      {
+        "path": "tests/test_mcmp_psi_field_r3.py",
+        "git_blob": "568b6ba35df2a631c348192cc984117a806452ac",
+        "sha256": "a88186805c09c397db1c3c4a99b62724b25d4560c3ce0a8c4813061073560193",
+        "candidate_sha256": "841bcad6ee1fe28931e06358419697ef6ce2581d9ded19056b00f345943a33aa"
+      }
+    ],
+    "missing_r3_pngs": [
+      "benchmarks/LBM-SC-MCMP-PSI-FIELD/fig_field_r3.png",
+      "benchmarks/LBM-SC-MCMP-PSI-FIELD/fig_profile_r3.png"
+    ],
+    "ci_import_regression": {
+      "past_run": "https://github.com/cxs503/TensorLBM/actions/runs/49458691306/job/152250075167",
+      "cause": "Importing the case runner disabled PyTorch gradients in the importing process.",
+      "fix": "Scope no-grad to the standalone command invocations. Imports leave the caller's grad mode intact.",
+      "verification": "60 tests passed with benchmark imports before the model-zoo and MRT automatic differentiation tests."
+    },
+    "new_r3_cpu_replay": {
+      "command": "PYTHONPATH=src python benchmarks/LBM-SC-MCMP-PSI-FIELD/run.py --G 2.5 --domain 96,96 --steps 8000 --threads 8 --out outputs/mcmp-psi-field-r3-replay",
+      "scored_observables": {
+        "rho1_in": 0.8974291086196899,
+        "rho1_out": 0.13707561790943146,
+        "density_ratio": 6.546963802217831,
+        "converged": true,
+        "step": 3250
+      },
+      "errors": {
+        "rho1_liq_rel_err": 0.03650555314232677,
+        "rho1_gas_rel_err": 4.348322835576108e-06,
+        "density_ratio_rel_err": 0.03650974270901442
+      },
+      "scored_observables_and_errors_match_record": true,
+      "other_numerical_deltas": {
+        "rho2_in": 2.9802322387695312e-08,
+        "rho2_out": 0.0,
+        "max_u": 1.7695128917694092e-08
+      },
+      "recorded_threshold": 0.05,
+      "results_sha256": "997ac05293fcfad6c606f4bf528a985ea0dfe59a0155e0df7eeece9d96a7a314",
+      "verdict": "PASS",
+      "scope": "Same-model R3 reference comparison. Independent cross-solver acceptance remains open."
+    }
   }
 }
