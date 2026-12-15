@@ -18,7 +18,7 @@ Two endpoints expose the four-closure verification surface built in
 
 Sizing: the endpoint caps the work it accepts (``resolution <= 32``,
 ``tgv_steps <= 4000``); production-scale campaigns belong to
-``scripts/run_sgs_les_campaign.py``.
+``benchmarks/les_sgs_verification/run_sgs_les_campaign.py``.
 """
 
 from __future__ import annotations
@@ -174,7 +174,7 @@ def get_sgs_verification_report() -> dict:
             status_code=404,
             detail=(
                 "campaign artefact missing: run "
-                "`python scripts/run_sgs_les_campaign.py --arm assemble`"
+                "`python benchmarks/les_sgs_verification/run_sgs_les_campaign.py --arm assemble`"
             ),
         )
     return json.loads(_REPORT.read_text())

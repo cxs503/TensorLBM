@@ -7,9 +7,9 @@
  "deliverables": {
   "module": "src/tensorlbm/turbulence/sgs_verification.py",
   "kernel": "src/tensorlbm/turbulence/sgs_lbm.c + sgs_lbm_kernel.py",
-  "campaign": "scripts/run_sgs_les_campaign.py",
-  "figures": "scripts/make_sgs_les_figures.py",
-  "report_generator": "scripts/make_sgs_les_report.py",
+  "campaign": "benchmarks/les_sgs_verification/run_sgs_les_campaign.py",
+  "figures": "benchmarks/les_sgs_verification/make_sgs_les_figures.py",
+  "report_generator": "benchmarks/les_sgs_verification/make_sgs_les_report.py",
   "tests": "tests/test_sgs_four_model_verification.py",
   "api": "app/backend/routers/sgs_les.py (POST /api/v1/calculations/les/sgs_verification, GET .../sgs_verification/report)",
   "artefacts": "runs/sgs_les/*.json",
@@ -162,5 +162,5 @@
   "stokes_decay": "figures/stokes_decay.png",
   "tgv_dissipation": "figures/tgv_dissipation.png"
  },
- "generated_by": "scripts/make_sgs_les_report.py (programmatic, no hand-typed numbers)"
+ "generated_by": "benchmarks/les_sgs_verification/make_sgs_les_report.py (programmatic, no hand-typed numbers)"
 }

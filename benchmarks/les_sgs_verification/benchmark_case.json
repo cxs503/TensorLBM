@@ -1,0 +1,29 @@
+{
+  "scope": "P465W1-N05 compared four SGS closures in CBC decaying isotropic turbulence, Taylor–Green vortex and laminar controls. The published report and capability record preserve the original mixed gates. The campaign has no current scientific acceptance.",
+  "criteria": {
+    "historical": "docs/P465W1_N05_LBM_LES_SGS.md",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/les_sgs_verification/run_sgs_les_campaign.py",
+    "benchmarks/les_sgs_verification/make_sgs_les_figures.py",
+    "benchmarks/les_sgs_verification/make_sgs_les_report.py"
+  ],
+  "documentation": [
+    "docs/P465W1_N05_LBM_LES_SGS.md"
+  ],
+  "evidence": [
+    "docs/figures/cbc_spectra_n64.png",
+    "docs/figures/dit_decay_n64.png",
+    "docs/figures/tgv_dissipation.png",
+    "docs/figures/laminar_degeneracy.png",
+    "docs/figures/stokes_decay.png",
+    "docs/figures/delta_scaling.png",
+    "docs/figures/dit_grid_convergence.png"
+  ],
+  "config": [],
+  "reference_files": [],
+  "results": [
+    "docs/capabilities/P465W1_N05_LBM_LES_SGS.json"
+  ]
+}

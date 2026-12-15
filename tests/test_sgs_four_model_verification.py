@@ -11,7 +11,7 @@ Three layers, all machine-checkable:
    Taylor-Green initial condition and the pseudo-spectral DNS reference;
 
 ``C. campaign gates``      the acceptance table produced by
-   ``scripts/run_sgs_les_campaign.py`` (criteria a-i of the node contract) is
+   ``benchmarks/les_sgs_verification/run_sgs_les_campaign.py`` (criteria a-i of the node contract) is
    re-checked here when ``runs/sgs_les/report.json`` is present, so a
    regression in any campaign arm shows up as a test failure rather than as a
    silent report edit.
