@@ -152,6 +152,8 @@ def simulate(
     fixed_steps: int | None = None,
 ) -> dict:
     """Run one channel case to (machine) steady state and score the profile."""
+    if max_steps <= 0 or chunk <= 0:
+        raise ValueError("max_steps and chunk must be positive")
     ny = H + 4
     cfg = ChannelConfig(
         nx=4, ny=ny, tau=tau, force=force, steps=0, skip=1,
@@ -176,7 +178,6 @@ def simulate(
     n_acc = 0
     rho_acc = 0.0
     umax_prev = None
-    steady = False
     step = 0
     hist: list[dict] = []
     while step < max_steps:
@@ -201,8 +202,7 @@ def simulate(
             if step >= fixed_steps:
                 break
         else:
-            if rel <= tol:
-                steady = True
+            if len(hist) >= 2 and rel <= tol:
                 prof_acc += prof
                 rho_acc += rho_mean
                 n_acc += 1
@@ -213,8 +213,9 @@ def simulate(
                 rho_acc = 0.0
                 n_acc = 0
     elapsed = time.time() - t0
-    prof_mean = prof_acc / max(n_acc, 1)
-    rho_mean = rho_acc / max(n_acc, 1)
+    prof_mean = prof_acc / n_acc if n_acc else prof.copy()
+    if n_acc:
+        rho_mean = rho_acc / n_acc
     umax_ana = float(u_ana.max())
     curv = np.diff(prof_mean, 2)
     curv_res = float(np.max(np.abs(nu * curv + force)) / force)
@@ -228,7 +229,7 @@ def simulate(
         "forcing": forcing,
         "legacy_guo": bool(legacy),
         "steps": step,
-        "steady": bool(steady) if fixed_steps is None else None,
+        "steady": (n_acc >= 2) if fixed_steps is None else None,
         "steady_rel_change": float(hist[-1]["steady_rel_change"]),
         "elapsed_s": round(elapsed, 2),
         "u_mean_ana": float(force / (12.0 * nu) * n_fluid ** 2),
@@ -253,6 +254,9 @@ def simulate(
         and abs(out["amp_err"]) <= THRESHOLDS["amp_err"]
         and out["curv_res"] <= THRESHOLDS["curv_res"]
         and abs(out["mass_drift"]) <= THRESHOLDS["mass_drift"]
+        and len(hist) >= 2
+        and out["steady_rel_change"] <= THRESHOLDS["steady_rel_change"]
+        and (fixed_steps is not None or out["steady"])
     )
     return out
 
