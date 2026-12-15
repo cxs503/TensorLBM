@@ -32,7 +32,7 @@ from typing import Any
 
 import torch
 
-from .d2q9 import C, W, _w_for, equilibrium, macroscopic
+from .d2q9 import C, _w_for, equilibrium, macroscopic
 from .scalar_transport import (
     C5,
     W5,
