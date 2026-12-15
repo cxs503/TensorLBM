@@ -55,6 +55,8 @@ The [m16921 cavity audit handoff](migrations/m16921-cavity-audit-driver-2026-12-
 places the historical driver under development and preserves its published
 command, report and default output path.
 
+The [m32276 sphere-drag evidence ledger](migrations/m32276-sphere-drag-evidence-2026-12-15.json) archives the superseded m32119 R3 files, indexes the later result and review, and records the unavailable arm histories and the failures under single-estimator scoring.
+
 The [m30931 sphere-drag ladder ledger](migrations/m30931-sphere-drag-ladder-intake-2026-12-10.json)
 registers its failed Re=10 arm, unscored Re=50 arm and cited Re=100 history as
 one ladder with its original criterion, independent of the single-case runs.

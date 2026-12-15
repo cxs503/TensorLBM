@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "base_main": "136d644a5ced14a320496ce6e61afd0cff8d953d",
+  "base_main_tree": "909ab16ecf9a33b1ca6f9d961fe85a397033d145",
+  "source_pr": 3494,
+  "case_id": "campaign:LBM-SPHERE-DRAG-SN-REFINED",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/REPORT_R3.md",
+      "new_path": "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/evidence/m32119/REPORT_R3.md",
+      "source_commit": "ceffd24a0c96ce4acc0d7eeacb37ef0d64424a18",
+      "original_mode": "100644",
+      "original_git_blob": "bc61b5d5d29190a4317c9d4e754df20b669e2010",
+      "original_sha256": "e221565808e26cddef217612e4c9f613d803a4e36420f63cf9a7af4bbe17db95",
+      "current_sha256": "e221565808e26cddef217612e4c9f613d803a4e36420f63cf9a7af4bbe17db95",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ceffd24a0c96ce4acc0d7eeacb37ef0d64424a18/benchmarks/LBM-SPHERE-DRAG-SN-REFINED/REPORT_R3.md"
+    },
+    {
+      "old_path": "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/verdict.json",
+      "new_path": "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/evidence/m32119/verdict.json",
+      "source_commit": "ceffd24a0c96ce4acc0d7eeacb37ef0d64424a18",
+      "original_mode": "100644",
+      "original_git_blob": "2ed2aa0e0cef62feafec5b3e3b3412cb2ea7c845",
+      "original_sha256": "0de0a53ed8c990a1fc3ad95988778c7e038cba26e6b30fac4f3c6a64ec1b16e4",
+      "current_sha256": "0de0a53ed8c990a1fc3ad95988778c7e038cba26e6b30fac4f3c6a64ec1b16e4",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ceffd24a0c96ce4acc0d7eeacb37ef0d64424a18/benchmarks/LBM-SPHERE-DRAG-SN-REFINED/verdict.json"
+    }
+  ],
+  "current_assets": [
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/REPORT_R3.md",
+      "git_mode": "100644",
+      "git_blob": "9aaa1b4dceadacc21e5052bc2c3ff19d7b6500bb",
+      "sha256": "1d94b690f8521c0f31f13d1b63f18be798ca7aeef7aef378c952f24b9646f5f2"
+    },
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/REPORT_R3_AUDIT.md",
+      "git_mode": "100644",
+      "git_blob": "797295a35c4e509dce4c982031d00f3e46f564b1",
+      "sha256": "0eba603751389a1010c6b95d5d6aa2e5c82f866344754dfec45900ae375bbf51"
+    },
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/audit.json",
+      "git_mode": "100644",
+      "git_blob": "9f8bd010c9713df47154f723ffd0f6f597c55906",
+      "sha256": "ac352aa793c6f7e7a227c063c6354f778e99cfd1e67d2f5905513b678e057568"
+    },
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/verdict.json",
+      "git_mode": "100644",
+      "git_blob": "09b0356cf3dde7af1d3798625c1911e65c115982",
+      "sha256": "8c56d2985c555fd838a73d6b8a30fe3308dabb856e8d8854b4ef9e2f7d1bdf4d"
+    }
+  ],
+  "dependencies": {
+    "case_runner": "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/run.py",
+    "shell_entry": "bash benchmarks/LBM-SPHERE-DRAG-SN-REFINED/run.sh",
+    "input_specification": "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/case.json",
+    "verdict_tool": "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/make_verdict.py",
+    "note": "Execute run.sh with Bash. The original text in the preserved verdict is unchanged. Its renderer needs the original per-arm histories."
+  },
+  "archived_summary_recalculation": {
+    "relative_tolerance": 0.08,
+    "arms": {
+      "Re10": {
+        "reference_cd": 4.151065940489262,
+        "recorded_mixed_primary": "wet_node",
+        "mixed_primary_relative_error": 0.0033195314321604807,
+        "wet_node_relative_error": 0.0033195314321604807,
+        "bfl_lab_relative_error": 0.09040343216425782
+      },
+      "Re50": {
+        "reference_cd": 1.5380955536986358,
+        "recorded_mixed_primary": "wet_node",
+        "mixed_primary_relative_error": -0.07635793728157325,
+        "wet_node_relative_error": -0.07635793728157325,
+        "bfl_lab_relative_error": 0.06812785477368306
+      },
+      "Re100": {
+        "reference_cd": 1.0917310910948732,
+        "recorded_mixed_primary": "bfl_lab",
+        "mixed_primary_relative_error": 0.038181034934904656,
+        "wet_node_relative_error": -0.20470699365309955,
+        "bfl_lab_relative_error": 0.038181034934904656
+      }
+    },
+    "passes_by_observable_scope": {
+      "mixed_primary_relative_error": true,
+      "wet_node_relative_error": false,
+      "bfl_lab_relative_error": false
+    },
+    "scope": "Arithmetic recomputation from the preserved audit summaries only. Both single-estimator ladders fail. The per-arm estimator selection differs from the preregistered protocol. The archive preserves the original authors' recorded verdicts."
+  },
+  "evidence_gaps": {
+    "unavailable_original_run_payloads": [
+      "runs/sn_refined_re10.json",
+      "runs/sn_refined_re50.json",
+      "runs/sn_refined_re100.json",
+      "runs/audit_m32276_re10.json",
+      "runs/audit_m32276_re50.json",
+      "runs/audit_m32276_re100.json"
+    ],
+    "scope": "The named runs are absent from the checked Git tree. The visible Actions artifacts for #3494 contained package, diagnostics and model-unit evidence, without these named sphere runs."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

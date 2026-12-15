@@ -1,27 +1,36 @@
 {
-  "scope": "m32119 R3 recorded sphere-drag ladder and its R2 failure history. The published R3 verdict is archival evidence. The three full numerical run payloads are absent from the tracked tree.",
+  "scope": "Sphere drag ladder with the earlier R2 failure and distinct R3 records from m32119, m32258 and m32276. The published R3 PASS results are historical and use a per-arm estimator selection. Both single-estimator ladders fail when recomputed from the archived review summaries.",
   "criteria": {
     "protocol": "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/case.json",
     "recorded_r3_relative_tolerance": 0.08,
-    "current_scientific_acceptance": "not_evaluated"
+    "current_scientific_acceptance": "not_evaluated",
+    "historical_mixed_observable": "Wet-node at Re10 and Re50, BFL lab-frame at Re100"
   },
   "source": [
     "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/run.py",
-    "tests/test_lbm_sphere_drag_sn_refined_wet_node.py"
+    "tests/test_lbm_sphere_drag_sn_refined_wet_node.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/run.sh",
+    "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/make_verdict.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/build_report.py"
   ],
   "config": [
     "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/case.json"
   ],
   "documentation": [
     "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/REPORT_R2.md",
-    "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/REPORT_R3.md"
+    "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/REPORT_R3.md",
+    "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/evidence/m32119/REPORT_R3.md",
+    "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/REPORT_R3_AUDIT.md"
   ],
   "reference_files": [],
   "results": [
-    "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/verdict.json"
+    "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/verdict.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/evidence/m32119/verdict.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/audit.json"
   ],
   "evidence": [
     "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/evidence/diag_force_methods.json",
-    "docs/architecture/migrations/m32222-inclined-poiseuille-root-file-2026-12-15.json"
+    "docs/architecture/migrations/m32222-inclined-poiseuille-root-file-2026-12-15.json",
+    "docs/architecture/migrations/m32276-sphere-drag-evidence-2026-12-15.json"
   ]
 }
