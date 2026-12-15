@@ -12,7 +12,7 @@ volume.
 ## Why it belongs here
 
 `TensorLBM` owns lattice-Boltzmann numerical methods **and their solver-local
-verification**. The phase-field free-surface work in `phase-field-entry/` produced
+verification**. The [NumPy phase-field study](../development/verification/phase-field-entry/README.md) produced
 a set of quantitative benchmarks (Laplace law, hydrostatic balance, enclosed-gas
 compression, cavity closure depth and time) plus a long list of failure modes
 measured at 10:1 density ratio: dilute `phi`, interface-band drift, gas inventory
@@ -24,9 +24,9 @@ It is explicitly **not** an LBM method. `div u = 0` is enforced exactly by a MAC
 projection, which is what makes the gas-compression and closure benchmarks
 meaningful; the LBM modules are compared against it, not the other way round.
 
-Contracts affected: none outside this package. `phase-field-entry/` keeps the
-numpy implementation and the historical logs; this package is the maintained
-implementation and re-runs the same cases.
+The [research archive](../development/verification/phase-field-entry/README.md) contains
+the NumPy implementation and historical logs. The maintained implementation and
+benchmark commands live in `tensorlbm.modelh_entry`.
 
 ## Public surface
 
@@ -114,7 +114,7 @@ incremental ghost-fluid projection is for.
 `2.6e-11`; the gas volume is flat (`2430.5 -> 2430.9`).  The numpy reference gives
 the same numbers step by step for the first five steps (`2.506e-6, 1.594e-6,
 1.080e-7, 6.953e-8, 1.307e-8`).  Note: an older record in
-`phase-field-entry/results/bench_hydro.json` reports `1e-2` here; that file predates
+[the archived hydrostatic JSON](../development/verification/phase-field-entry/results/bench_hydro.json) reports `1e-2` here; that file predates
 the pressure-gradient fix and does not describe the current code.
 
 ### B5 Cavity closure, `v0 = 0.20` (`Fr = 4`, `We = 100`, `Bo = 25`, `D = 20`)
@@ -132,7 +132,7 @@ Literature scaling: `h_p/d = 0.623 Fr^0.5 = 1.25` (`h_p = 24.9` cells) and
 | gas inventory `M_g` | 1327.50 (drift -0.0025%) | 1327.50 (-0.0025%) |
 
 The full `h_p(t)` and `p_g(t)` traces agree to the last printed digit
-(`phase-field-entry/results/refactor_regression.png`).  The measured closure is
+in the [recorded comparison](../development/verification/phase-field-entry/results/refactor_regression.png).  The measured closure is
 later (397.5 vs 287) and shallower (2.40 d vs 1.25 d) than the 3D Rayleigh-Besant
 scaling; this is expected in 2D and is the reason the paper reports a 2D exponent
 `h_p/D = 1.62 Fr^0.25` instead of claiming agreement with 3D experiments.
