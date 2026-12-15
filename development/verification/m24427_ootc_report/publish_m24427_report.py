@@ -6,7 +6,7 @@ Reads evidence (in-repo, produced by cluster jobs cj5053/cj5054):
   artifacts/adjoint_ootc_acceptance/inversion_fullscale.json   (cj5054)
   artifacts/adjoint_ootc_acceptance/field_snapshot_fullscale.npz
 
-Generates figures via scripts/make_fullscale_inversion_figs.py, then POSTs
+Generates figures via the sibling make_fullscale_inversion_figs.py, then POSTs
 the report (every number injected programmatically from the JSON -- zero
 hand copying).
 """
@@ -21,7 +21,7 @@ import subprocess
 import sys
 import urllib.request
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 ART = os.path.join(HERE, "artifacts", "adjoint_ootc_acceptance")
 FIG = os.path.join(ART, "figures")
 MISSION = 24427
@@ -218,8 +218,7 @@ def main() -> None:
     a = ap.parse_args()
     # figures first (needs both JSONs + npz)
     subprocess.run([sys.executable,
-                    os.path.join(HERE, "scripts",
-                                 "make_fullscale_inversion_figs.py")],
+                    os.path.join(os.path.dirname(__file__), "make_fullscale_inversion_figs.py")],
                    check=True)
     res = _load("results.json")
     inv_res = _load("inversion_fullscale.json")
