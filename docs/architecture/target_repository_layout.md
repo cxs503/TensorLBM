@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [round-1 interface tool ledger](migrations/m15659-interface3d-report-tools-2026-12-16.json)
+archives the load-exchange gate driver and report publisher together, keeps
+the published audit and tables accessible and records the offline comparison.
+
 The [P465W1-N05 SGS verification ledger](migrations/p465w1-n05-sgs-les-campaign-2026-12-15.json)
 places the campaign and its report tools in the benchmark registry, with seven original
 figures at their published URLs and the missing original run inputs recorded.

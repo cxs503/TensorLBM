@@ -1,5 +1,7 @@
 # Board audit — m15904 auditing mission **m15659** (`GAP-LBM-T5-ICE-COUPLING`, TensorLBM)
 
+> Current checkout paths and the pinned historical commands are listed in the [round-1 migration ledger](architecture/migrations/m15659-interface3d-report-tools-2026-12-16.json). The paths and line numbers below describe the original audit. Fresh tables and dry-run reports are written under `runs/three_way_interface3d/`.
+
 * **Audited mission**: m15659 · repo TensorLBM · status `succeeded`, `accepted=true`, PR **#1842** merged (merge commit `79126b06`)
 * **Mission branch head**: `77045799` — "T5 ice coupling round 1: 3-D LBM-FEM-DEM load-exchange interface + invariant gates" (15 files, +2611)
 * **Auditor**: m15904 (board-audit), worktree `/srv/tensor/agent/work/m15904` on `agent/m15904`, based on main `53046bcc`

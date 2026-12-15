@@ -1,5 +1,7 @@
 # GAP-LBM-T5-ICE-COUPLING — round-1 dependency audit
 
+> Current checkout paths and the pinned historical commands are listed in the [round-1 migration ledger](architecture/migrations/m15659-interface3d-report-tools-2026-12-16.json). The paths and line numbers below describe the original audit. Fresh tables and dry-run reports are written under `runs/three_way_interface3d/`.
+
 * **Node**: `GAP-LBM-T5-ICE-COUPLING` (T5: LBM hydrodynamics + FEM structure + DEM ice failure, three-dimensional)
 * **Mission**: m15659 · **Repo**: TensorLBM · **Branch**: `agent/m15659`
 * **Round**: 1 of 2. Scope per the node contract: *dependency audit + coupling-interface design only*; a P1 periodic single-phase prototype does **not** count as validation.
