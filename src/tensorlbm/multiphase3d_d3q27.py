@@ -120,7 +120,8 @@ def _sc_neighbor_weighted_sum_27(
     device = psi.device
     nz, ny, nx = psi.shape[-3], psi.shape[-2], psi.shape[-1]
     c = _c_on_27(device)  # (27, 3)  int64
-    w = _w_on_27(device)  # (27,)    float32
+    # Preserve quadrature precision for FP64 density fields; FP32 remains unchanged.
+    w = W_EXACT64.to(device=device, dtype=psi.dtype)  # (27,)
 
     # Build and cache gather index tensors (one-time cost per unique shape/device)
     cache_key = (nz, ny, nx, device.type, device.index)
