@@ -37,8 +37,9 @@ def main() -> int:
         ny = r["case"]["ny"]
         y = list(range(ny))
         ax.plot(r["analytic_profile"], y, "k-", lw=1.6, label="analytic (Huang 2011)")
-        ax.plot(r["u_profile_mix"], y, "o", ms=3.2, mfc="none", mec="tab:red",
-                label="SC-MCMP solver")
+        ax.plot(
+            r["u_profile_mix"], y, "o", ms=3.2, mfc="none", mec="tab:red", label="SC-MCMP solver"
+        )
         ax.set_xlabel(r"$u_{mix}$ (lattice)")
         ax.set_ylabel("row $y$")
         ax.set_title(f"ny={ny}: Q err {r['rel_error']['Q_total']:.2%}")
@@ -57,8 +58,9 @@ def main() -> int:
         ny = r["case"]["ny"]
         y = list(range(ny))
         ax.plot(r["alpha_profile"], y, "-", color="tab:blue", lw=1.6, label=r"$\alpha_1$ (heavy)")
-        ax.axhline(r["case"]["h"], color="k", ls="--", lw=1.0,
-                    label=f"analytic h={r['case']['h']:.0f}")
+        ax.axhline(
+            r["case"]["h"], color="k", ls="--", lw=1.0, label=f"analytic h={r['case']['h']:.0f}"
+        )
         ax.set_xlabel(r"$\alpha_1$")
         ax.set_ylabel("row $y$")
         ax.set_title(f"ny={ny}: ifc err {r['rel_error']['interface_position']:.2%}")
@@ -78,8 +80,9 @@ def main() -> int:
         hist = r["history"]
         steps_h = [h["step"] for h in hist]
         q_h = [h["Q1"] + h["Q2"] for h in hist]
-        ax.plot(steps_h, q_h, marker="o", ms=3,
-                label=f"ny={ny} (final Q_mix={r['got']['Q_total']:.4f})")
+        ax.plot(
+            steps_h, q_h, marker="o", ms=3, label=f"ny={ny} (final Q_mix={r['got']['Q_total']:.4f})"
+        )
     ax.set_xlabel("step")
     ax.set_ylabel(r"$Q_1+Q_2$ (lattice)")
     ax.set_title("Flow-rate convergence to steady state")

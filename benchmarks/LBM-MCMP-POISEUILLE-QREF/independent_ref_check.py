@@ -17,6 +17,7 @@ Unknowns (b_lo, b_up):
   velocity continuity :  b_lo*h + b_up*(H-h) = (a_up-a_lo) h^2 - a_up H^2
   stress continuity   :  nu_lo b_lo - nu_up b_up = 0
 """
+
 import json
 import os
 
@@ -28,8 +29,8 @@ TAU_LO, TAU_UP = 1.0, 0.75
 CS2 = 1.0 / 3.0
 
 # mixture-rule layer viscosities (density-weighted, co-moving continuum limit)
-nu1 = CS2 * (TAU_LO - 0.5)   # component filling lower layer
-nu2 = CS2 * (TAU_UP - 0.5)   # component filling upper layer
+nu1 = CS2 * (TAU_LO - 0.5)  # component filling lower layer
+nu2 = CS2 * (TAU_UP - 0.5)  # component filling upper layer
 nu_lo = RHO_H * nu1 + RHO_L * nu2
 nu_up = RHO_L * nu1 + RHO_H * nu2
 
@@ -73,8 +74,10 @@ for ny in (25, 33):
         "stress_jump": sj,
         "match": bool(rel < 1e-9),
     }
-    print("ny=%d: independent Q=%.10f  design Q=%.10f  rel_diff=%.2e  stress_jump=%.2e"
-          % (ny, Q, d, rel, sj))
+    print(
+        "ny=%d: independent Q=%.10f  design Q=%.10f  rel_diff=%.2e  stress_jump=%.2e"
+        % (ny, Q, d, rel, sj)
+    )
 out["all_match"] = all(g["match"] for g in out["grids"].values())
 print("ALL MATCH" if out["all_match"] else "MISMATCH")
 here = os.path.dirname(os.path.abspath(__file__))

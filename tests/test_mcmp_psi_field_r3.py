@@ -34,6 +34,7 @@ code (high-density IC) and passes on the post-fix code (coexistence IC).
 ``test_reference_is_mcmp_laplace`` checks that the fix uses the verified
 reference.
 """
+
 from __future__ import annotations
 
 import importlib.util
@@ -82,6 +83,7 @@ def test_u_eq_is_self():
     run = _load_run_module()
     # The run_mcmp_droplet function must use u_eq="self"
     import inspect
+
     src = inspect.getsource(run.run_mcmp_droplet)
     assert 'u_eq="self"' in src, "run_mcmp_droplet must use u_eq='self'"
     assert 'u_eq="mixture"' not in src, "run_mcmp_droplet must NOT use u_eq='mixture'"
@@ -100,5 +102,9 @@ def test_reference_is_mcmp_laplace():
     assert abs(run.RHO1_GAS_REF - 0.1371) < 0.01, f"RHO1_GAS_REF={run.RHO1_GAS_REF} must be ~0.1371"
     assert abs(run.RATIO_REF - 6.795) < 0.1, f"RATIO_REF={run.RATIO_REF} must be ~6.795"
     # The reference must NOT be the invalid Palabos reference (5.0/1.0 step)
-    assert abs(run.RHO1_LIQ_REF - 5.0) > 1.0, "RHO1_LIQ_REF must NOT be 5.0 (invalid Palabos reference)"
-    assert abs(run.RHO1_GAS_REF - 1.0) > 0.5, "RHO1_GAS_REF must NOT be 1.0 (invalid Palabos reference)"
+    assert abs(run.RHO1_LIQ_REF - 5.0) > 1.0, (
+        "RHO1_LIQ_REF must NOT be 5.0 (invalid Palabos reference)"
+    )
+    assert abs(run.RHO1_GAS_REF - 1.0) > 0.5, (
+        "RHO1_GAS_REF must NOT be 1.0 (invalid Palabos reference)"
+    )

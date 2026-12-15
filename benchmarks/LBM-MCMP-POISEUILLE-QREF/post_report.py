@@ -5,6 +5,7 @@ Usage::
 
     python3 benchmarks/LBM-MCMP-POISEUILLE-QREF/post_report.py
 """
+
 import base64
 import json
 import os
@@ -31,7 +32,7 @@ def fig(name, caption):
 
 md = f"""# LBM-MCMP-POISEUILLE-QREF R1：双组分 SC-MCMP 分层 Poiseuille 流，混合规则流量两网格验证（{V}）
 
-**结论：{V}** —— Q_total 相对误差 ny=25 为 {r25['rel_error']['Q_total']:.2%}、ny=33 为 {r33['rel_error']['Q_total']:.2%}，均在预声明 10% 验收门内；界面位置误差 {r25['rel_error']['interface_position']:.2%} / {r33['rel_error']['interface_position']:.2%}（10% 门内）；伪横向流比 {r25['got']['spurious_ratio']:.3f} / {r33['got']['spurious_ratio']:.3f}（规格声明为诊断量，不作验收门）。
+**结论：{V}** —— Q_total 相对误差 ny=25 为 {r25["rel_error"]["Q_total"]:.2%}、ny=33 为 {r33["rel_error"]["Q_total"]:.2%}，均在预声明 10% 验收门内；界面位置误差 {r25["rel_error"]["interface_position"]:.2%} / {r33["rel_error"]["interface_position"]:.2%}（10% 门内）；伪横向流比 {r25["got"]["spurious_ratio"]:.3f} / {r33["got"]["spurious_ratio"]:.3f}（规格声明为诊断量，不作验收门）。
 
 ## ① 案例介绍（物理背景 / 几何 / 参数）
 
@@ -55,7 +56,7 @@ md = f"""# LBM-MCMP-POISEUILLE-QREF R1：双组分 SC-MCMP 分层 Poiseuille 流
 
 ## ② 怎么做的（方法 / 流程 / 关键设置）
 
-1. **第 0 步核参考值**：在本工作树用仓内闭式解独立复算（混合规则粘度：下层 nu 为 0.7 乘 nu(tau=1.0) 加 0.3 乘 nu(tau=0.75)，上层权重对调；nu(tau) 为 cs^2 乘 (tau 减 1/2)，cs^2 为 1/3）。复算值 ny=25 为 {r25['ref']['Q_total']:.10f}（设计值 0.4628850679）、ny=33 为 {r33['ref']['Q_total']:.10f}（设计值 1.09720905），与设计参考值逐位一致，无需修正；闭式解自洽性 stress_jump 小于 1.7e-15。
+1. **第 0 步核参考值**：在本工作树用仓内闭式解独立复算（混合规则粘度：下层 nu 为 0.7 乘 nu(tau=1.0) 加 0.3 乘 nu(tau=0.75)，上层权重对调；nu(tau) 为 cs^2 乘 (tau 减 1/2)，cs^2 为 1/3）。复算值 ny=25 为 {r25["ref"]["Q_total"]:.10f}（设计值 0.4628850679）、ny=33 为 {r33["ref"]["Q_total"]:.10f}（设计值 1.09720905），与设计参考值逐位一致，无需修正；闭式解自洽性 stress_jump 小于 1.7e-15。
 2. **求解**：复用 TensorLBM 现有 harness（mcmp_stratified_poiseuille 验证基准目录的 run_case，同一 collision/streaming/bounce-back/Guo 力路径），不另起炉灶。
 3. **模型偏差（相对规格 model 行）**：u_eq 取 self 而非规格所写 viscous——仓内先例 m30997（同 G_12=-2.5、不等 tau 配置）证明 viscous 在 |G_12| 大于等于 2 时发散（m8802 稳定性告诫）；sc_form 取 standard（EDM 与 pressure_tensor 在该配置发散，m30997 证据）。wall_mode=mirror 与 force_scheme=guo 按规格。
 4. **调度**：本机 shell 硬上限 120 秒，计算递交集群队列（作业 cj11881，节点 m22，4 核，墙钟 2.3 分钟；首次递交 cj11874 因节点无 python 别名 rc=127，改 python3 重递交成功）。
@@ -65,11 +66,11 @@ md = f"""# LBM-MCMP-POISEUILLE-QREF R1：双组分 SC-MCMP 分层 Poiseuille 流
 
 | 量 | ny=25 got | ny=25 ref | ny=25 误差 | ny=33 got | ny=33 ref | ny=33 误差 | 诊断 spurious |
 |---|---|---|---|---|---|---|---|
-| Q_total | {r25['got']['Q_total']:.9f} | {r25['ref']['Q_total']:.9f} | {r25['rel_error']['Q_total']:.4%} | {r33['got']['Q_total']:.9f} | {r33['ref']['Q_total']:.9f} | {r33['rel_error']['Q_total']:.4%} | {r25['got']['spurious_ratio']:.4f} / {r33['got']['spurious_ratio']:.4f} |
-| interface_position | {r25['got']['interface_position']:.4f} | {r25['ref']['interface_position']:.4f} | {r25['rel_error']['interface_position']:.4%} | {r33['got']['interface_position']:.4f} | {r33['ref']['interface_position']:.4f} | {r33['rel_error']['interface_position']:.4%} | — |
+| Q_total | {r25["got"]["Q_total"]:.9f} | {r25["ref"]["Q_total"]:.9f} | {r25["rel_error"]["Q_total"]:.4%} | {r33["got"]["Q_total"]:.9f} | {r33["ref"]["Q_total"]:.9f} | {r33["rel_error"]["Q_total"]:.4%} | {r25["got"]["spurious_ratio"]:.4f} / {r33["got"]["spurious_ratio"]:.4f} |
+| interface_position | {r25["got"]["interface_position"]:.4f} | {r25["ref"]["interface_position"]:.4f} | {r25["rel_error"]["interface_position"]:.4%} | {r33["got"]["interface_position"]:.4f} | {r33["ref"]["interface_position"]:.4f} | {r33["rel_error"]["interface_position"]:.4%} | — |
 
 - 两网格均达稳态（steady 为真），phi_contrast 为 1.0（分层保持），质量漂移小于 1.3%。
-- 求解墙钟：ny=25 为 {r25['runtime']:.1f} 秒，ny=33 为 {r33['runtime']:.1f} 秒（节点 m22）。
+- 求解墙钟：ny=25 为 {r25["runtime"]:.1f} 秒，ny=33 为 {r33["runtime"]:.1f} 秒（节点 m22）。
 - 独立复算核对：由存储的速度剖面重新求和与存储的 Q_total 相对差约 4e-8（float32 累加伪差，可忽略）。
 - 验收门 8 项全部为真（finite、stratified、Q_total、interface_position 各两网格）。
 
@@ -79,7 +80,7 @@ md = f"""# LBM-MCMP-POISEUILLE-QREF R1：双组分 SC-MCMP 分层 Poiseuille 流
 
 ## ⑤ 注意点（坑 / 局限 / 适用范围）
 
-- **伪横向流**：spurious_ratio 为 {r25['got']['spurious_ratio']:.3f}（ny=25）与 {r33['got']['spurious_ratio']:.3f}（ny=33），是 G_12=-2.5 下 SC-MCMP 力离散化的已知伪影（先例 m30997 在 ny=33 测得 0.159，本单复现同值）；规格将其声明为诊断量而非验收门，故不影响本单判定。若需压到 0.005 以下，需更细网格（ny 大于等于 49）配合 |G_12| 小于等于 2.0，或换用自由能二元 LBM（m30997 台账：S_ifc/u_max 为 7.8e-5）。
+- **伪横向流**：spurious_ratio 为 {r25["got"]["spurious_ratio"]:.3f}（ny=25）与 {r33["got"]["spurious_ratio"]:.3f}（ny=33），是 G_12=-2.5 下 SC-MCMP 力离散化的已知伪影（先例 m30997 在 ny=33 测得 0.159，本单复现同值）；规格将其声明为诊断量而非验收门，故不影响本单判定。若需压到 0.005 以下，需更细网格（ny 大于等于 49）配合 |G_12| 小于等于 2.0，或换用自由能二元 LBM（m30997 台账：S_ifc/u_max 为 7.8e-5）。
 - **壁面约定**：规格采用 cell-centre 约定（H 为 ny 减 1，h 为 ny//2）；仓内壁面标定（m30997）表明该求解路径的有效无滑移面更接近 half-way（H 为 ny 减 2）。约定差异是残差误差的组成部分之一，被 10% 验收门吸收；若未来收紧门限，应先做壁面标定再定参考。
 - **u_eq 偏差**：见②第 3 条；规格 model 行的 viscous 在本配置不可用（发散），已在 verdict.notes 记录。
 - **float32**：剖面求和与存储 Q_total 的相对差约 4e-8，为累加精度伪差。
@@ -90,11 +91,11 @@ md = f"""# LBM-MCMP-POISEUILLE-QREF R1：双组分 SC-MCMP 分层 Poiseuille 流
 
 | 量 | 基准 | got ny=25 | 误差 | 小于 3%？ | got ny=33 | 误差 | 小于 3%？ |
 |---|---|---|---|---|---|---|---|
-| Q_total | {r25['ref']['Q_total']:.10f} / {r33['ref']['Q_total']:.10f} | {r25['got']['Q_total']:.9f} | {r25['rel_error']['Q_total']:.2%} | 否（{r25['rel_error']['Q_total']:.2%} 大于 3%） | {r33['got']['Q_total']:.9f} | {r33['rel_error']['Q_total']:.2%} | 是 |
-| interface_position | 0.5 | {r25['got']['interface_position']:.4f} | {r25['rel_error']['interface_position']:.2%} | 否 | {r33['got']['interface_position']:.4f} | {r33['rel_error']['interface_position']:.2%} | 否（{r33['rel_error']['interface_position']:.2%} 略大于 3%） |
-| spurious_ratio | 0.005（阈值，诊断） | {r25['got']['spurious_ratio']:.4f} | 超阈值 | 诊断量，不作判定 | {r33['got']['spurious_ratio']:.4f} | 超阈值 | 诊断量，不作判定 |
+| Q_total | {r25["ref"]["Q_total"]:.10f} / {r33["ref"]["Q_total"]:.10f} | {r25["got"]["Q_total"]:.9f} | {r25["rel_error"]["Q_total"]:.2%} | 否（{r25["rel_error"]["Q_total"]:.2%} 大于 3%） | {r33["got"]["Q_total"]:.9f} | {r33["rel_error"]["Q_total"]:.2%} | 是 |
+| interface_position | 0.5 | {r25["got"]["interface_position"]:.4f} | {r25["rel_error"]["interface_position"]:.2%} | 否 | {r33["got"]["interface_position"]:.4f} | {r33["rel_error"]["interface_position"]:.2%} | 否（{r33["rel_error"]["interface_position"]:.2%} 略大于 3%） |
+| spurious_ratio | 0.005（阈值，诊断） | {r25["got"]["spurious_ratio"]:.4f} | 超阈值 | 诊断量，不作判定 | {r33["got"]["spurious_ratio"]:.4f} | 超阈值 | 诊断量，不作判定 |
 
-**判定**：规格验收门为 err_Q_mix 相对容差 10%（主门，两网格）加 interface_position 10% 门加健全性门——全部满足，**{V}**。ny=25 的 Q_total 误差 {r25['rel_error']['Q_total']:.2%} 未达 3% 但满足预声明 10% 门；ny=33 的 Q_total 误差 {r33['rel_error']['Q_total']:.2%} 小于 3%。
+**判定**：规格验收门为 err_Q_mix 相对容差 10%（主门，两网格）加 interface_position 10% 门加健全性门——全部满足，**{V}**。ny=25 的 Q_total 误差 {r25["rel_error"]["Q_total"]:.2%} 未达 3% 但满足预声明 10% 门；ny=33 的 Q_total 误差 {r33["rel_error"]["Q_total"]:.2%} 小于 3%。
 
 ## 工件
 
@@ -104,8 +105,14 @@ md = f"""# LBM-MCMP-POISEUILLE-QREF R1：双组分 SC-MCMP 分层 Poiseuille 流
 """
 
 figures = [
-    fig("fig1_profiles.png", "混合速度剖面：求解器（红圈）vs Huang 2011 闭式解（黑线），ny=25 与 ny=33；标题为 Q_total 相对误差。"),
-    fig("fig2_interface.png", "相分数剖面（界面位置）：求解器 alpha_1 剖面与解析界面 h（虚线）；标题为 interface_position 相对误差。"),
+    fig(
+        "fig1_profiles.png",
+        "混合速度剖面：求解器（红圈）vs Huang 2011 闭式解（黑线），ny=25 与 ny=33；标题为 Q_total 相对误差。",
+    ),
+    fig(
+        "fig2_interface.png",
+        "相分数剖面（界面位置）：求解器 alpha_1 剖面与解析界面 h（虚线）；标题为 interface_position 相对误差。",
+    ),
     fig("fig3_convergence.png", "流量 Q1+Q2 随步数收敛至稳态（两网格）；标注各网格最终 Q_mix 值。"),
 ]
 
@@ -123,8 +130,11 @@ with open("/tmp/report_m32328.json", "w") as fh:
     json.dump(payload, fh, ensure_ascii=False)
 print("payload bytes:", os.path.getsize("/tmp/report_m32328.json"))
 
-req = urllib.request.Request(BASE + "/auth/login", data=json.dumps({"username": user, "password": pwd}).encode(),
-                             headers={"Content-Type": "application/json"})
+req = urllib.request.Request(
+    BASE + "/auth/login",
+    data=json.dumps({"username": user, "password": pwd}).encode(),
+    headers={"Content-Type": "application/json"},
+)
 with urllib.request.urlopen(req, timeout=10) as r:
     tok = json.loads(r.read().decode())["access_token"]
 

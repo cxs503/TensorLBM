@@ -5,11 +5,11 @@ Generates:
 1. fig_field_r3.png: rho1 field (compositional pseudopotential) at convergence.
 2. fig_profile_r3.png: radial profile of rho1 vs the mcmp_laplace reference.
 """
+
 from __future__ import annotations
 
 import json
 import sys
-import time
 from pathlib import Path
 
 import matplotlib
@@ -22,7 +22,6 @@ import torch  # noqa: E402
 _REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(_REPO / "src"))
 
-torch.set_grad_enabled(False)
 
 from tensorlbm.mcmp_verification import simulate_static_droplet  # noqa: E402
 
@@ -131,4 +130,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    with torch.no_grad():
+        main()

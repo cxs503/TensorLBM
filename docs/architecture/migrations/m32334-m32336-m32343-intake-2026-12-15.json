@@ -1,0 +1,142 @@
+{
+  "main_revision": "41d4ba8e6bf1a8beeca25119f48086bf02d8c633",
+  "main_tree": "3db7b4797cb4200bf414d4130be2d19b7b9b3424",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "source_prs": [
+    3506,
+    3507,
+    3508
+  ],
+  "format_repairs": [
+    {
+      "old_path": "benchmarks/LBM-CONSERVATION-PERIODIC-TGV/run.py",
+      "new_path": "benchmarks/LBM-CONSERVATION-PERIODIC-TGV/run.py",
+      "old_git_blob": "6008634e4a4649dd5735f2274179a809a0cbb355",
+      "old_sha256": "8a8b6c9a141a573beddb93b2ff0bf137e5faed7fe039e2a0d5ee182785b577ce",
+      "new_sha256": "1afedee5e095e426face754bb9d73670ed31daf630aed2e26353187020d5fc29",
+      "python_ast": "identical"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-QREF/independent_ref_check.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-QREF/independent_ref_check.py",
+      "old_git_blob": "2492f1d6e86321f2c74a79a6eb86f36754d861cc",
+      "old_sha256": "097cede22046dd32d9674f6cbc025c2bacc5e858f59a2713336b91d19b0c1b7c",
+      "new_sha256": "da3d8e08e395c532045612bf3ac7681d144e32bbd462e64c23b6f9cc4fc0c974",
+      "python_ast": "identical"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-QREF/make_figures.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-QREF/make_figures.py",
+      "old_git_blob": "437efa9a335a2ed371b7c286ee97deacc7c49d53",
+      "old_sha256": "2955c988e572d7f7b98ce55a159c16c9579de815d3f232d49780fcc91e943dc9",
+      "new_sha256": "4a90de6c3733f7ec4b37169a5225a75c6a563614711b42d25f05bc1c1f2dfdff",
+      "python_ast": "identical"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-QREF/post_r1_report.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-QREF/post_r1_report.py",
+      "old_git_blob": "1ac23d1fb8db370be961aab6be59753bc4e4c40b",
+      "old_sha256": "5774be586dcf94f09e4366424195e4e607b174ade1cd8e03ba221c08417cb98c",
+      "new_sha256": "a9dcd7da7c8de7c618bcb6d9f3d45bb905062d729fab1615312ef4d18e26dece",
+      "python_ast": "identical"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-QREF/post_report.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-QREF/post_report.py",
+      "old_git_blob": "7205152f409983094cd4a0c65c8c15da677d7838",
+      "old_sha256": "ed9ccfcc4f4f941ba7ed4551d8d4f096d915bb6eed865123cd9adc146c69eff7",
+      "new_sha256": "7902b93e6dc99912aeb0251c00d7b654eb98c3bf680ea78028b73bc6efc22d47",
+      "python_ast": "identical"
+    },
+    {
+      "old_path": "benchmarks/LBM-MCMP-POISEUILLE-QREF/run.py",
+      "new_path": "benchmarks/LBM-MCMP-POISEUILLE-QREF/run.py",
+      "old_git_blob": "6219f17275f2eb7f28e0efb3a6f235a82f9fabec",
+      "old_sha256": "0a52a17bb8a5ddbd69c850cb1c1397ea92302396d09fe081912ecbecc758457c",
+      "new_sha256": "60426af1b59cc4147c1196a274564c141b1e460269f888f537ca29987e5cc65a",
+      "python_ast": "identical after removing the unused standard-library math import"
+    }
+  ],
+  "unchanged_evidence": [
+    {
+      "path": "benchmarks/LBM-CONSERVATION-PERIODIC-TGV/audit.json",
+      "sha256": "7715e55dd0987347ebf0208c9594eae649f5d9ec8d26a041f20702701bd04629"
+    },
+    {
+      "path": "benchmarks/LBM-CONSERVATION-PERIODIC-TGV/case.json",
+      "sha256": "02ea487c187581cc4602d4333f778349aebb4b5843835a1cea343a24f990a506"
+    },
+    {
+      "path": "benchmarks/LBM-CONSERVATION-PERIODIC-TGV/verdict.json",
+      "sha256": "82b3a221ba69dec3dbc804e8ed44d93592c6dc84982402d3a4fe05f2ad35f449"
+    },
+    {
+      "path": "benchmarks/LBM-MCMP-POISEUILLE-QREF/audit.json",
+      "sha256": "6af1c3d92b623cefcd4e43a905a9c463a689ec07203da0f97ff8443a7b1cd337"
+    },
+    {
+      "path": "benchmarks/LBM-MCMP-POISEUILLE-QREF/case.json",
+      "sha256": "718aec3b7fc8a42683990eafccbe7ac5243997c2c38ad57c9c16cd5684e2f15e"
+    },
+    {
+      "path": "benchmarks/LBM-MCMP-POISEUILLE-QREF/independent_ref_check.json",
+      "sha256": "0442c3c246ac39dd43afcf2e64b204e340da429bd0e208ee47a5520cb4542ede"
+    },
+    {
+      "path": "benchmarks/LBM-MCMP-POISEUILLE-QREF/verdict.json",
+      "sha256": "dbd8e05ab951b8f7ffd2e1770e52bfb5404b37207f233ddc0626086cdde08699"
+    },
+    {
+      "path": "docs/m32334/conservation_tgv.png",
+      "sha256": "6e1f2a68167a78ae508a52a833ba55ce0d3bd9cf7a018689fdfd45196ac36de9"
+    },
+    {
+      "path": "docs/m32343/conservation_tgv_audit.png",
+      "sha256": "5e338afc2dda967fa9bed0364134bd6793bdf02b23a94bb0df196a4e55796a98"
+    },
+    {
+      "path": "docs/m32343/report_payload.json",
+      "sha256": "e7be498b218c558dacc5dc803da532fd454b9c18534c221a8c5ea0795e2175ba"
+    }
+  ],
+  "retained_entry_points": [
+    "benchmarks/LBM-CONSERVATION-PERIODIC-TGV/run.py",
+    "benchmarks/LBM-MCMP-POISEUILLE-QREF/run.py",
+    "benchmarks/LBM-MCMP-POISEUILLE-QREF/independent_ref_check.py"
+  ],
+  "missing_original_paths": [
+    "runs/conservation_tgv.json",
+    "runs/mcmp_poiseuille_qref.json",
+    "runs/mcmp_poiseuille_qref_r1.json",
+    "benchmarks/LBM-MCMP-POISEUILLE-QREF/figures",
+    "benchmarks/LBM-MCMP-POISEUILLE-QREF/figures_r1"
+  ],
+  "current_scientific_acceptance": "not_evaluated"
+}

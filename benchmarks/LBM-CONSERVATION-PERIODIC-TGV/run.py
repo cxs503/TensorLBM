@@ -21,7 +21,9 @@ import torch
 from tensorlbm import LBMSimulation
 
 
-def tgv_initial_condition(nx: int, ny: int, u0: float, device: torch.device) -> tuple[torch.Tensor, torch.Tensor]:
+def tgv_initial_condition(
+    nx: int, ny: int, u0: float, device: torch.device
+) -> tuple[torch.Tensor, torch.Tensor]:
     """Taylor-Green vortex initial condition.
 
     Args:
@@ -76,6 +78,7 @@ def main() -> None:
     # Set TGV initial condition
     rho0, u0 = tgv_initial_condition(args.N, args.N, args.U0, sim.f.device)
     from tensorlbm.lattice import equilibrium
+
     sim.f = equilibrium(rho0, u0)
 
     # Compute initial mass and momentum
@@ -96,7 +99,7 @@ def main() -> None:
             mass = float(rho.sum())
             mom_x = float((rho * u[..., 0]).sum())
             mom_y = float((rho * u[..., 1]).sum())
-            print(f"Step {k+1}: mass={mass:.15f}, mom=({mom_x:.15e}, {mom_y:.15e})")
+            print(f"Step {k + 1}: mass={mass:.15f}, mom=({mom_x:.15e}, {mom_y:.15e})")
 
     # Final mass and momentum
     rho_final, u_final = sim.macroscopic()

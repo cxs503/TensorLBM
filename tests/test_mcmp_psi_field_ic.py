@@ -18,6 +18,7 @@ the pre-fix code (no ``make_ic`` / symmetric IC) and passes on the post-fix
 code.  ``test_symmetric_ic_is_invariant`` demonstrates the underlying physics
 with a short run at a coupling above the phase-separation threshold.
 """
+
 from __future__ import annotations
 
 import importlib.util
@@ -34,6 +35,14 @@ def _load_run_module():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+def test_runner_import_preserves_grad_mode():
+    import torch
+
+    with torch.enable_grad():
+        _load_run_module()
+        assert torch.is_grad_enabled()
 
 
 def test_make_ic_breaks_component_symmetry():
@@ -70,16 +79,20 @@ def test_symmetric_ic_is_invariant():
         return abs(r1_in - r1_out)
 
     common = dict(
-        G_12=-2.5, n=48, radius_init=14.0, steps=2500, tau1=1.0, tau2=1.0,
-        u_eq="mixture", interface_width=4.0, stop_tol=1e-3, check_every=500,
+        G_12=-2.5,
+        n=48,
+        radius_init=14.0,
+        steps=2500,
+        tau1=1.0,
+        tau2=1.0,
+        u_eq="mixture",
+        interface_width=4.0,
+        stop_tol=1e-3,
+        check_every=500,
         device="cpu",
     )
-    sym = simulate_static_droplet(
-        rho1_in=0.5, rho2_in=0.5, rho1_out=0.5, rho2_out=0.5, **common
-    )
-    brk = simulate_static_droplet(
-        rho1_in=0.9, rho2_in=0.1, rho1_out=0.1, rho2_out=0.9, **common
-    )
+    sym = simulate_static_droplet(rho1_in=0.5, rho2_in=0.5, rho1_out=0.5, rho2_out=0.5, **common)
+    brk = simulate_static_droplet(rho1_in=0.9, rho2_in=0.1, rho1_out=0.1, rho2_out=0.9, **common)
     assert contrast(brk) > 0.2, (
         f"broken-symmetry IC must phase-separate, got contrast={contrast(brk):.3f}"
     )

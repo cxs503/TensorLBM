@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Post the R3 report for m32316 (LBM-SC-MCMP-PSI-FIELD)."""
+
 from __future__ import annotations
 
 import base64
 import json
 import os
-import sys
-import time
 from pathlib import Path
 
 import requests
@@ -75,11 +74,11 @@ markdown = f"""# LBM-SC-MCMP-PSI-FIELD R3: Shan-Chen Multi-Component Static Drop
 
 | Quantity | Computed | Reference | Rel. Error | <3%? | <5%? |
 |----------|----------|-----------|------------|------|------|
-| rho1_liq | {got['rho1_liq']:.6f} | {ref['rho1_liq']:.6f} | {err['rho1_liq_rel_err']*100:.2f}% | NO | YES |
-| rho1_gas | {got['rho1_gas']:.6f} | {ref['rho1_gas']:.6f} | {err['rho1_gas_rel_err']*100:.4f}% | YES | YES |
-| density_ratio | {got['density_ratio']:.6f} | {ref['density_ratio']:.6f} | {err['density_ratio_rel_err']*100:.2f}% | NO | YES |
+| rho1_liq | {got["rho1_liq"]:.6f} | {ref["rho1_liq"]:.6f} | {err["rho1_liq_rel_err"] * 100:.2f}% | NO | YES |
+| rho1_gas | {got["rho1_gas"]:.6f} | {ref["rho1_gas"]:.6f} | {err["rho1_gas_rel_err"] * 100:.4f}% | YES | YES |
+| density_ratio | {got["density_ratio"]:.6f} | {ref["density_ratio"]:.6f} | {err["density_ratio_rel_err"] * 100:.2f}% | NO | YES |
 
-**Convergence**: converged=True at step {got['step']}, max_u={got['max_u']:.6f}.
+**Convergence**: converged=True at step {got["step"]}, max_u={got["max_u"]:.6f}.
 
 ## 4. Result Figures
 
@@ -112,9 +111,9 @@ The radial profile of rho1 shows a smooth tanh-like transition from the liquid v
 
 | Quantity | Rel. Error | <3%? | <5% (tolerance)? |
 |----------|------------|------|------------------|
-| rho1_liq | {err['rho1_liq_rel_err']*100:.2f}% | NO | YES |
-| rho1_gas | {err['rho1_gas_rel_err']*100:.4f}% | YES | YES |
-| density_ratio | {err['density_ratio_rel_err']*100:.2f}% | NO | YES |
+| rho1_liq | {err["rho1_liq_rel_err"] * 100:.2f}% | NO | YES |
+| rho1_gas | {err["rho1_gas_rel_err"] * 100:.4f}% | YES | YES |
+| density_ratio | {err["density_ratio_rel_err"] * 100:.2f}% | NO | YES |
 
 **Verdict**: PASS (all quantities within 5% tolerance).
 
@@ -124,7 +123,7 @@ The radial profile of rho1 shows a smooth tanh-like transition from the liquid v
 # Build the report payload
 report = {
     "title": "LBM-SC-MCMP-PSI-FIELD R3: Shan-Chen Multi-Component Static Droplet Psi Field Validation (PASS)",
-    "summary": f"R3 fix for the two-component MCMP static droplet benchmark. Corrected four issues: (1) validation quantity (compositional field rho1, not total density); (2) IC (coexistence values, not high-density 5.0/1.0); (3) reference (verified mcmp_laplace droplet coexistence, not invalid Palabos placeholder); (4) u_eq ('self', not 'mixture'). Results: rho1_liq err=3.7%, rho1_gas err=0.0004%, density_ratio err=3.7%. All within 5% tolerance. Verdict: PASS.",
+    "summary": "R3 fix for the two-component MCMP static droplet benchmark. Corrected four issues: (1) validation quantity (compositional field rho1, not total density); (2) IC (coexistence values, not high-density 5.0/1.0); (3) reference (verified mcmp_laplace droplet coexistence, not invalid Palabos placeholder); (4) u_eq ('self', not 'mixture'). Results: rho1_liq err=3.7%, rho1_gas err=0.0004%, density_ratio err=3.7%. All within 5% tolerance. Verdict: PASS.",
     "scenario_key": "LBM-SC-MCMP-PSI-FIELD",
     "mission_id": 32316,
     "tags": ["benchmark", "LBM", "Shan-Chen", "MCMP", "two-component", "coexistence", "R3-fix"],

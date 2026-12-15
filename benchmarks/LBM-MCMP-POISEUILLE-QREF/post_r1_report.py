@@ -3,6 +3,7 @@
 Zero hand-copy: every number is injected from runs/mcmp_poiseuille_qref_r1.json
 and independent_ref_check.json. Figures are base64-embedded from figures_r1/.
 """
+
 import base64
 import json
 import os
@@ -31,9 +32,11 @@ def row(r):
     ny = r["case"]["ny"]
     eQ = r["rel_error"]["Q_total"]
     eI = r["rel_error"]["interface_position"]
-    return (f"| ny={ny} | {r['ref']['Q_total']:.9f} | {r['got']['Q_total']:.9f} | "
-            f"{eQ*100:.2f}% | {r['ref']['interface_position']:.3f} | {r['got']['interface_position']:.4f} | "
-            f"{eI*100:.2f}% | {r['got']['spurious_ratio']:.4f} | {r['steady']} |")
+    return (
+        f"| ny={ny} | {r['ref']['Q_total']:.9f} | {r['got']['Q_total']:.9f} | "
+        f"{eQ * 100:.2f}% | {r['ref']['interface_position']:.3f} | {r['got']['interface_position']:.4f} | "
+        f"{eI * 100:.2f}% | {r['got']['spurious_ratio']:.4f} | {r['steady']} |"
+    )
 
 
 md = f"""# PASS — 独立复核 R1：LBM-MCMP-POISEUILLE-QREF（两相 SC-MCMP 分层 Poiseuille，双网格）
@@ -125,9 +128,11 @@ md = f"""# PASS — 独立复核 R1：LBM-MCMP-POISEUILLE-QREF（两相 SC-MCMP 
 
 report = {
     "title": "PASS — 独立复核 R1：LBM-MCMP-POISEUILLE-QREF 两相 SC-MCMP 分层 Poiseuille 双网格",
-    "summary": ("独立复核 m32328 的 PASS：参考值独立重推(2x2解,匹配<1e-10)、重跑独立复算"
-                "(err_Q 6.45%/2.25% 双网格≤10%)、造假核查(仅benchmark目录改动)全过，判 PASS。"
-                "关键发现：前两次重跑为假成功(rc=1/127)，改 python3 后 cj11899 才真正执行。"),
+    "summary": (
+        "独立复核 m32328 的 PASS：参考值独立重推(2x2解,匹配<1e-10)、重跑独立复算"
+        "(err_Q 6.45%/2.25% 双网格≤10%)、造假核查(仅benchmark目录改动)全过，判 PASS。"
+        "关键发现：前两次重跑为假成功(rc=1/127)，改 python3 后 cj11899 才真正执行。"
+    ),
     "scenario_key": "BENCH-LBM-MCMP-POISEUILLE-QREF",
     "mission_id": 32336,
     "tags": ["benchmark", "independent-review", "TensorLBM", "MCMP", "poiseuille", "R1"],
@@ -142,15 +147,20 @@ report = {
 api = os.environ.get("TENSOR_API_BASE", "http://127.0.0.1:8010/api/v1")
 user = os.environ.get("TENSOR_AGENT_USER", "")
 pw = os.environ.get("TENSOR_AGENT_PASS", "")
-req = urllib.request.Request(api + "/login",
+req = urllib.request.Request(
+    api + "/login",
     data=json.dumps({"username": user, "password": pw}).encode(),
-    headers={"Content-Type": "application/json"})
+    headers={"Content-Type": "application/json"},
+)
 with urllib.request.urlopen(req, timeout=15) as r:
     tok = json.load(r)["access_token"]
 
 payload = json.dumps(report).encode()
-req2 = urllib.request.Request(api + "/tensor/reports", data=payload,
-    headers={"Content-Type": "application/json", "Authorization": "Bearer " + tok})
+req2 = urllib.request.Request(
+    api + "/tensor/reports",
+    data=payload,
+    headers={"Content-Type": "application/json", "Authorization": "Bearer " + tok},
+)
 try:
     with urllib.request.urlopen(req2, timeout=60) as r:
         body = r.read().decode()

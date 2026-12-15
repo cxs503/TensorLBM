@@ -74,18 +74,15 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import sys
 import time
 from pathlib import Path
 
-import numpy as np
 import torch
 
 _REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(_REPO / "src"))
 
-torch.set_grad_enabled(False)
 
 from tensorlbm.mcmp_verification import simulate_static_droplet  # noqa: E402
 
@@ -303,10 +300,17 @@ def main() -> None:
     (out / "verdict.json").write_text(json.dumps(verdict, indent=2))
 
     print(f"  Verdict: {verdict['verdict']}")
-    print(f"  rho1_liq: {result['rho1_in']:.6f} (ref={RHO1_LIQ_REF:.6f}, err={rho1_liq_rel_err:.6f})")
-    print(f"  rho1_gas: {result['rho1_out']:.6f} (ref={RHO1_GAS_REF:.6f}, err={rho1_gas_rel_err:.6f})")
-    print(f"  density_ratio: {result['density_ratio']:.6f} (ref={RATIO_REF:.6f}, err={density_ratio_rel_err:.6f})")
+    print(
+        f"  rho1_liq: {result['rho1_in']:.6f} (ref={RHO1_LIQ_REF:.6f}, err={rho1_liq_rel_err:.6f})"
+    )
+    print(
+        f"  rho1_gas: {result['rho1_out']:.6f} (ref={RHO1_GAS_REF:.6f}, err={rho1_gas_rel_err:.6f})"
+    )
+    print(
+        f"  density_ratio: {result['density_ratio']:.6f} (ref={RATIO_REF:.6f}, err={density_ratio_rel_err:.6f})"
+    )
 
 
 if __name__ == "__main__":
-    main()
+    with torch.no_grad():
+        main()
