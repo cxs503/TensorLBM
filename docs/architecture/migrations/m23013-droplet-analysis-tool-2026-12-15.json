@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "base_main": "136d644a5ced14a320496ce6e61afd0cff8d953d",
+  "base_main_tree": "909ab16ecf9a33b1ca6f9d961fe85a397033d145",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 241,
+  "scripts_tracked_files_after": 240,
+  "entries": [
+    {
+      "old_path": "scripts/analyze_droplet_impact.py",
+      "new_path": "development/audit/m23013/analyze_droplet_impact.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "78ae4e70d56cb625e2dcdafb42e414bcc3ea8403",
+      "original_sha256": "80ff3a9b461fcbd7d7b24fcb61be8d1acdd07dbe3b311c6658524da02073e98c",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/136d644a5ced14a320496ce6e61afd0cff8d953d/scripts/analyze_droplet_impact.py",
+      "candidate_git_blob": "f0cff7aec7b413e0e32fb9ff42163de009c95bc9",
+      "candidate_sha256": "4010c2bca7d9b6eff82183edb13763bb3c52a484c7ec931aa105a27650a2b861",
+      "runtime_dependencies": [
+        "Python",
+        "NumPy",
+        "Matplotlib",
+        "history.csv",
+        "run_metadata.json"
+      ]
+    }
+  ],
+  "compatibility": {
+    "active_command": "python /path/to/TensorLBM/development/audit/m23013/analyze_droplet_impact.py /path/to/run_directory",
+    "output_directory_relative_to_working_directory": "docs/m23013",
+    "metadata_keys": {
+      "density_ratio_actual": "buoyancy_density_ratio",
+      "elapsed_seconds_including_plotting": "elapsed_seconds_including_contours"
+    },
+    "original_key_precedence": true,
+    "historical_reports": [
+      "docs/m23013/REPORT.md",
+      "docs/m29529/VERDICT_m23013.md"
+    ],
+    "audit_path_mentions": [
+      "docs/m29529/insert_verdict.py",
+      "docs/m29529/verify_output.json"
+    ]
+  },
+  "verification": {
+    "archived_inputs_sha256": {
+      "docs/audits/entry_20261118/histories/default/history.csv": "0e0ed5109c2cbe9b7966b6a48efe301dfc4a08f2b48281f196261a4faa610f43",
+      "docs/audits/entry_20261118/histories/default/run_metadata.json": "1af77cc293a850f004469a48bf0ddf4ac840f0f6ef60af867e9cb0f0aa9083c8",
+      "docs/audits/entry_20261118/histories/default_zero/history.csv": "70a83e60c004204fe2226c5f4852c4d17be25db5344ad2c6a635deec7f9aca66",
+      "docs/audits/entry_20261118/histories/default_zero/run_metadata.json": "258b0ef3659e42167ae10756350c2d4c2ef3944bb17c5b1ab7adda769bf98a53"
+    },
+    "original_executable_on_these_inputs": "Wrote the plot, then exited with KeyError: density_ratio_actual.",
+    "plot_sha256_both_paths": "6cef6187f0c622f1c59e585342d7bddf625fda20909e23352e5a9b3121e510e3",
+    "candidate_analysis_summary_sha256": "77f44ca79abfd3461b79fda7b7c3865c97e9b6ea2135edc4496720d655eeb309",
+    "summary_values": "All 18 outputs checked against the two tracked CSV final rows and metadata records.",
+    "scope": "Postprocessing compatibility on existing measured histories. Scientific acceptance pending."
+  }
+}
