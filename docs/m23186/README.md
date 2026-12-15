@@ -7,8 +7,8 @@
 | 注册表模块（微服务式自注册 + 双模式 dump CLI） | `src/tensorlbm/registry.py` | `@capability(...)` import 时自注册；`REGISTRY` 单例；`--static` AST 模式不 import 包、免 torch；stdout 单 JSON：`{source_commit, capabilities, problems, summary}` |
 | 全仓诚实盘点（25 项） | 18 个模块内的 `@capability` 装饰器 | 碰撞 15 / 多相 3 / 声学 1 / 结冰 1 / AMR 1 / backend 1 / 力采样 1 / 可微标定 1 / 自由面 1 |
 | 一致性审计（虚标 diff + 逐条处置） | `development/audit/historical_report_tools/m23186_capability_registry_audit.py` → `docs/m23186/registry_audit.{md,json}` | 接线/测试/证据/文档四类虚标，逐行给处置（改码 / 改文 / 在案） |
-| 碰撞族误差带复现 | `scripts/m23186_collision_family_verification.py` → `docs/m23186/collision_family_verification.json` | D3Q19 Poiseuille 解析剖面 + MRT 反 mock 探针 |
-| 平台同步 | `scripts/m23186_capability_sync.py` → `docs/m23186/capability_sync_receipt.json` | `POST /api/v1/tensor/capabilities/sync`：`upserted=25, tombstoned=1` |
+| 碰撞族误差带复现 | `benchmarks/d3q19_collision_family/m23186_collision_family_verification.py` → `docs/m23186/collision_family_verification.json` | D3Q19 Poiseuille 解析剖面 + MRT 反 mock 探针 |
+| 平台同步 | `development/audit/historical_report_tools/m23186_capability_sync.py` → `docs/m23186/capability_sync_receipt.json` | `POST /api/v1/tensor/capabilities/sync`：`upserted=25, tombstoned=1` |
 | 契约测试 | `tests/test_capability_registry.py`（10 项） | 含「免 torch 静态模式」「静态↔import 逐字段一致」「伪 mature 被本地拦」|
 
 ## 2. 注册表纪律（与平台 422 门同构）
@@ -43,12 +43,13 @@
 PYTHONPATH=src python src/tensorlbm/registry.py --static --strict      # 25 caps, 0 error
 PYTHONPATH=src python src/tensorlbm/registry.py --parity               # static↔import parity ok=True
 PYTHONPATH=src python development/audit/historical_report_tools/m23186_capability_registry_audit.py      # findings 4, open 0
-PYTHONPATH=src python scripts/m23186_collision_family_verification.py  # 4 族误差 + 反 mock
-PYTHONPATH=src python scripts/m23186_capability_sync.py                # upserted=25 tombstoned=1
+PYTHONPATH=src python benchmarks/d3q19_collision_family/m23186_collision_family_verification.py --out artifacts/m23186/collision_family_verification.json
 PYTHONPATH=src python -m pytest tests/test_capability_registry.py -q   # 10 passed
 ```
 
 `test_static_mode_runs_without_importing_the_package` 用「假 torch 包直接 raise ImportError」证明静态模式**真的**不 import 包/不需要 torch（99 上 `capability_sync` 守护按此契约调用：`python <repo>/src/tensorlbm/registry.py --static`，不能用 `-m`，`-m` 会先执行包 `__init__`）。
+
+平台同步客户端和一次性装饰器写入工具已归档。历史回执保留在原路径。[同步客户端](../../development/audit/historical_report_tools/m23186_capability_sync.py) 会发起远端写入，[装饰器工具](../../development/audit/historical_report_tools/m23186_apply_capability_decorators.py) 会改写源码。两者均不属于本地复验命令。
 
 ## 6. 注意点 / 局限
 

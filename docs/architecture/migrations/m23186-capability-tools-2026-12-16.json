@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "base_main": "b65ae760f482c5348180321e8535b2b9e85007bd",
+  "base_main_tree": "b871057c4d0e3cbb56e24b9c0063cf7a0f490e9c",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 229,
+  "tracked_scripts_after": 226,
+  "entries": [
+    {
+      "original": {
+        "path": "scripts/m23186_collision_family_verification.py",
+        "size_bytes": 5561,
+        "sha256": "5abfed4ceb9e8c96ad3b402a5f9f1dd78cc357fc2d9275500fa44041a1c538fd",
+        "git_blob": "25f6427809cecfeadb8a6442feaef667d5b3aab2"
+      },
+      "candidate": {
+        "path": "benchmarks/d3q19_collision_family/m23186_collision_family_verification.py",
+        "size_bytes": 5565,
+        "sha256": "f8aafcf51b131c4a1a6fc38d057ee544b5507a62c4c85355e24a81708ba8ab29",
+        "git_blob": "c708428324157638468d52acc97280e8623baf60"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/b65ae760f482c5348180321e8535b2b9e85007bd/scripts/m23186_collision_family_verification.py"
+    },
+    {
+      "original": {
+        "path": "scripts/m23186_capability_sync.py",
+        "size_bytes": 2734,
+        "sha256": "5cf6ec1b8d541dd383208939c3b1ed5b1f91d01df5d5f1a17987ffaef0c0340b",
+        "git_blob": "14421235e6830e783dba7274c9a27870712080c5"
+      },
+      "candidate": {
+        "path": "development/audit/historical_report_tools/m23186_capability_sync.py",
+        "size_bytes": 2734,
+        "sha256": "a5134be4b595c7096f486e231537a938afff794c695d2ad0aca49ec8e50b216d",
+        "git_blob": "abd00e9e2d0a6894149a03ea14564c9ae00a3777"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/b65ae760f482c5348180321e8535b2b9e85007bd/scripts/m23186_capability_sync.py"
+    },
+    {
+      "original": {
+        "path": "scripts/m23186_apply_capability_decorators.py",
+        "size_bytes": 15155,
+        "sha256": "53ee77b8f6b3bc4574757217ed9544a9f0618bd0fa45130c870343ecd1d0bb05",
+        "git_blob": "1bcc7ec8232c62be0bcec496d27085c1f5b97632"
+      },
+      "candidate": {
+        "path": "development/audit/historical_report_tools/m23186_apply_capability_decorators.py",
+        "size_bytes": 15189,
+        "sha256": "2b12671a062d4a541656c34f832a88ce03d086e6427db756cb94fc06a0f24c6c",
+        "git_blob": "c16c743a74dc489a21f3c2948ba090246189379e"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/b65ae760f482c5348180321e8535b2b9e85007bd/scripts/m23186_apply_capability_decorators.py"
+    }
+  ],
+  "published_report": "docs/m23186/README.md",
+  "retained_historical_evidence": [
+    {
+      "path": "docs/m23186/collision_family_verification.json",
+      "size_bytes": 3779,
+      "sha256": "4f30a05a53c65964fbbb3feca84689a265fe7eacf91c65a72aea7acf721f9a90",
+      "git_blob": "4f306f2e7a88f2a4c210d7052806c69034587b03"
+    },
+    {
+      "path": "docs/m23186/capability_sync_receipt.json",
+      "size_bytes": 648,
+      "sha256": "2700665a7d88886b10b5308289b9ac681d16bc57a5662809f35b9b8477e32e55",
+      "git_blob": "4615d9ca3897512f608ea7b5a1d1a89279f1874d"
+    },
+    {
+      "path": "docs/m23186/registry_audit.json",
+      "size_bytes": 16724,
+      "sha256": "0ca0f9bc86df26379885b51c28c1caac913817d8af27ab3cda7b49e92950ad01",
+      "git_blob": "aa13ba4ee9b644f62521b9e2ef2445440027d44e"
+    },
+    {
+      "path": "docs/m23186/report_payload.md",
+      "size_bytes": 4143,
+      "sha256": "052cd92335cf244ec5c13cbd4c491347586f40469d8850d6d7464429456558d2",
+      "git_blob": "4b77a335998ab097b23f0a87e288afcdadc98a26"
+    }
+  ],
+  "compatibility": {
+    "formal_runner": "benchmarks/d3q19_collision_family/m23186_collision_family_verification.py",
+    "runtime_dependencies": [
+      "Python",
+      "PyTorch",
+      "tensorlbm from src/"
+    ],
+    "cli_flags": [
+      "--steps",
+      "--out"
+    ],
+    "retained_default_output": "docs/m23186/collision_family_verification.json",
+    "current_callers_updated": [
+      "docs/m23186/README.md",
+      "src/tensorlbm/solver3d.py"
+    ],
+    "archive_side_effects": "The historical mutator can write src/. The historical sync client writes the receipt and makes a platform POST. Neither is run for this migration.",
+    "historical_snapshot_paths": "Old command text in the tracked original audit, receipt and payload remains as historical provenance. Original tools are linked at base_main.",
+    "path_verification": "All three ASTs are identical after allowing only the location strings. The formal runner also received the required Ruff formatting for its new benchmark location."
+  },
+  "scientific_acceptance": "not_evaluated",
+  "published_report_transition": {
+    "path": "docs/m23186/README.md",
+    "original_sha256": "eef67b5e10d719b2c3b8bf1f035fc40171b39b4e51eba6b289a593a96e940a12",
+    "candidate_sha256": "587f5483aa15095a77baa7115765f797c015d9828c1cf7623909304a37043b7c",
+    "candidate_size_bytes": 7909,
+    "replacements": [
+      {
+        "old": "| 全仓诚实盘点（25 项） | 18 个模块内的 `@capability` 装饰器 | 碰撞 15 / 多相 3 / 声学 1 / 结冰 1 / AMR 1 / backend 1 / 力采样 1 / 可微标定 1 / 自由面 1 |\n| 一致性审计（虚标 diff + 逐条处置） | `development/audit/historical_report_tools/m23186_capability_registry_audit.py` → `docs/m23186/registry_audit.{md,json}` | 接线/测试/证据/文档四类虚标，逐行给处置（改码 / 改文 / 在案） |\n| 碰撞族误差带复现 | `scripts/m23186_collision_family_verification.py` → `docs/m23186/collision_family_verification.json` | D3Q19 Poiseuille 解析剖面 + MRT 反 mock 探针 |\n| 平台同步 | `scripts/m23186_capability_sync.py` → `docs/m23186/capability_sync_receipt.json` | `POST /api/v1/tensor/capabilities/sync`：`upserted=25, tombstoned=1` |\n| 契约测试 | `tests/test_capability_registry.py`（10 项） | 含「免 torch 静态模式」「静态↔import 逐字段一致」「伪 mature 被本地拦」|\n\n",
+        "new": "| 全仓诚实盘点（25 项） | 18 个模块内的 `@capability` 装饰器 | 碰撞 15 / 多相 3 / 声学 1 / 结冰 1 / AMR 1 / backend 1 / 力采样 1 / 可微标定 1 / 自由面 1 |\n| 一致性审计（虚标 diff + 逐条处置） | `development/audit/historical_report_tools/m23186_capability_registry_audit.py` → `docs/m23186/registry_audit.{md,json}` | 接线/测试/证据/文档四类虚标，逐行给处置（改码 / 改文 / 在案） |\n| 碰撞族误差带复现 | `benchmarks/d3q19_collision_family/m23186_collision_family_verification.py` → `docs/m23186/collision_family_verification.json` | D3Q19 Poiseuille 解析剖面 + MRT 反 mock 探针 |\n| 平台同步 | `development/audit/historical_report_tools/m23186_capability_sync.py` → `docs/m23186/capability_sync_receipt.json` | `POST /api/v1/tensor/capabilities/sync`：`upserted=25, tombstoned=1` |\n| 契约测试 | `tests/test_capability_registry.py`（10 项） | 含「免 torch 静态模式」「静态↔import 逐字段一致」「伪 mature 被本地拦」|\n\n"
+      },
+      {
+        "old": "PYTHONPATH=src python src/tensorlbm/registry.py --parity               # static↔import parity ok=True\nPYTHONPATH=src python development/audit/historical_report_tools/m23186_capability_registry_audit.py      # findings 4, open 0\nPYTHONPATH=src python scripts/m23186_collision_family_verification.py  # 4 族误差 + 反 mock\nPYTHONPATH=src python scripts/m23186_capability_sync.py                # upserted=25 tombstoned=1\nPYTHONPATH=src python -m pytest tests/test_capability_registry.py -q   # 10 passed\n```\n\n`test_static_mode_runs_without_importing_the_package` 用「假 torch 包直接 raise ImportError」证明静态模式**真的**不 import 包/不需要 torch（99 上 `capability_sync` 守护按此契约调用：`python <repo>/src/tensorlbm/registry.py --static`，不能用 `-m`，`-m` 会先执行包 `__init__`）。\n\n## 6. 注意点 / 局限\n",
+        "new": "PYTHONPATH=src python src/tensorlbm/registry.py --parity               # static↔import parity ok=True\nPYTHONPATH=src python development/audit/historical_report_tools/m23186_capability_registry_audit.py      # findings 4, open 0\nPYTHONPATH=src python benchmarks/d3q19_collision_family/m23186_collision_family_verification.py --out artifacts/m23186/collision_family_verification.json\nPYTHONPATH=src python -m pytest tests/test_capability_registry.py -q   # 10 passed\n```\n\n`test_static_mode_runs_without_importing_the_package` 用「假 torch 包直接 raise ImportError」证明静态模式**真的**不 import 包/不需要 torch（99 上 `capability_sync` 守护按此契约调用：`python <repo>/src/tensorlbm/registry.py --static`，不能用 `-m`，`-m` 会先执行包 `__init__`）。\n\n平台同步客户端和一次性装饰器写入工具已归档。历史回执保留在原路径。[同步客户端](../../development/audit/historical_report_tools/m23186_capability_sync.py) 会发起远端写入，[装饰器工具](../../development/audit/historical_report_tools/m23186_apply_capability_decorators.py) 会改写源码。两者均不属于本地复验命令。\n\n## 6. 注意点 / 局限\n"
+      }
+    ]
+  }
+}

@@ -17,7 +17,7 @@ Two measurements that the registry rows for the D3Q19 collision family cite:
 
 Usage::
 
-    PYTHONPATH=src python scripts/m23186_collision_family_verification.py
+    PYTHONPATH=src python benchmarks/d3q19_collision_family/m23186_collision_family_verification.py
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ from pathlib import Path
 
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.d3q19 import C, W  # noqa: E402
@@ -51,8 +51,9 @@ COLLIDE = {
 }
 
 
-def _no_dynamics_and_bounce(f: torch.Tensor, f_pre: torch.Tensor,
-                            solid: torch.Tensor) -> torch.Tensor:
+def _no_dynamics_and_bounce(
+    f: torch.Tensor, f_pre: torch.Tensor, solid: torch.Tensor
+) -> torch.Tensor:
     """NoDynamics (solid nodes keep the *pre-collision* state) + half-way bounce-back.
 
     Vectorised exactly like the pytest harness: solid nodes are overwritten with
@@ -65,8 +66,9 @@ def _no_dynamics_and_bounce(f: torch.Tensor, f_pre: torch.Tensor,
     return bounce_back_cells_3d(f, solid)
 
 
-def poiseuille(collision: str = "bgk", *, ny: int = 10, steps: int = 200,
-               tau: float = 1.0, u_max: float = 0.05) -> dict:
+def poiseuille(
+    collision: str = "bgk", *, ny: int = 10, steps: int = 200, tau: float = 1.0, u_max: float = 0.05
+) -> dict:
     d = torch.device("cpu")
     nx, nz = 24, 2
     nu = (tau - 0.5) / 3.0
@@ -95,10 +97,16 @@ def poiseuille(collision: str = "bgk", *, ny: int = 10, steps: int = 200,
     u_exact = g_force / (2 * nu) * (y - 0.5) * (height + 0.5 - y)
     err_pct = float(abs(u - u_exact).max() / max(u_exact.max(), 1e-12)) * 100.0
     return {
-        "collision": collision, "ny": ny, "steps": steps, "tau": tau,
-        "nu": nu, "body_force": g_force,
-        "u_profile_numeric": u.tolist(), "u_profile_exact": u_exact.tolist(),
-        "y": y.tolist(), "max_error_pct": err_pct,
+        "collision": collision,
+        "ny": ny,
+        "steps": steps,
+        "tau": tau,
+        "nu": nu,
+        "body_force": g_force,
+        "u_profile_numeric": u.tolist(),
+        "u_profile_exact": u_exact.tolist(),
+        "y": y.tolist(),
+        "max_error_pct": err_pct,
     }
 
 
@@ -117,20 +125,21 @@ def anti_mock_probe(seed: int = 7) -> dict:
         "mrt_vs_bgk_max_rel": mrt_vs_bgk,
         "mrt_se_sensitivity_max_rel": mrt_s_e,
         "verdict": "not an alias of BGK"
-        if (mrt_vs_bgk > 0 or mrt_s_e > 0) else "SUSPECT: MRT is a BGK alias",
+        if (mrt_vs_bgk > 0 or mrt_s_e > 0)
+        else "SUSPECT: MRT is a BGK alias",
     }
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--steps", type=int, default=200)
-    ap.add_argument("--out", default=str(ROOT / "docs" / "m23186"
-                                         / "collision_family_verification.json"))
+    ap.add_argument(
+        "--out", default=str(ROOT / "docs" / "m23186" / "collision_family_verification.json")
+    )
     args = ap.parse_args()
     result = {
         "case": "D3Q19 plane Poiseuille (Guo body force, half-way bounce-back)",
-        "protocol": {"nx": 24, "nz": 2, "ny": 10, "tau": 1.0, "u_max": 0.05,
-                     "steps": args.steps},
+        "protocol": {"nx": 24, "nz": 2, "ny": 10, "tau": 1.0, "u_max": 0.05, "steps": args.steps},
         "families": [],
         "anti_mock": anti_mock_probe(),
     }

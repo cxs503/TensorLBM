@@ -1,6 +1,6 @@
 """Insert ``@capability`` decorations into the modules that own the code.
 
-Run once from the repository root:  python scripts/m23186_apply_capability_decorators.py
+Run once from the repository root:  python development/audit/historical_report_tools/m23186_apply_capability_decorators.py
 Idempotent: a target that already carries the decorator is skipped.
 """
 from __future__ import annotations
@@ -10,7 +10,7 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / "src" / "tensorlbm"
 
 IMPORT_LINE = "from .registry import capability"

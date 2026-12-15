@@ -3424,10 +3424,25 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                     if r["verification"] == path.relative_to(REPO).as_posix()}
         self.assertEqual(rows, {r["old_path"]: r["new_path"] for r in ledger["entries"]})
         self.assertEqual(len(rows), 5)
+        successor = json.loads(
+            path.with_name("m23186-capability-tools-2026-12-16.json").read_text()
+        )["published_report_transition"]
         for row in ledger["entries"] + ledger["consumer_edits"]:
             target = REPO / row["new_path"]
-            self.assert_fingerprint(target, row["current_sha256"], row["current_size_bytes"])
-            original = target.read_bytes()
+            if row["new_path"] == successor["path"]:
+                self.assert_fingerprint(
+                    target, successor["candidate_sha256"], successor["candidate_size_bytes"]
+                )
+                self.assertEqual(successor["original_sha256"], row["current_sha256"])
+                original = target.read_bytes()
+                for edit in reversed(successor["replacements"]):
+                    self.assertEqual(original.count(edit["new"].encode()), 1)
+                    original = original.replace(edit["new"].encode(), edit["old"].encode(), 1)
+                self.assertEqual(hashlib.sha256(original).hexdigest(), row["current_sha256"])
+                self.assertEqual(len(original), row["current_size_bytes"])
+            else:
+                self.assert_fingerprint(target, row["current_sha256"], row["current_size_bytes"])
+                original = target.read_bytes()
             for edit in reversed(row["path_only_replacements"]):
                 original = original.replace(edit["new"].encode(), edit["old"].encode())
             self.assertEqual(hashlib.sha256(original).hexdigest(), row["original_sha256"])
