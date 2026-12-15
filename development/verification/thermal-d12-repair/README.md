@@ -15,9 +15,14 @@ These four scripts retain their original Git modes, objects and bytes.
 The original long-run files artifacts/thermal_rb_debt/base_dT1.json,
 dhc_nx48_dT1_before.json, post_fix_invariance.json and
 figures/thermal_d12/thermal_d12_spinup.png are not tracked in actual main or the candidate tree.
-No replacement was invented. [Full invariance diagnostic](../../../scripts/diag_thermal_invariance.py)
-and [offline plot generator](../../../scripts/plot_thermal_d12.py) remain at original paths:
-full time stepping deferred and original plotting inputs unavailable.
+The [full invariance diagnostic](diag_thermal_invariance.py) and the
+[offline plot generator](plot_thermal_d12.py) now live with the other D12 tools.
+Run both from the repository root. The invariance diagnostic writes
+`artifacts/thermal_rb_debt/post_fix_invariance.json` and requires that directory.
+The plot generator reads the original spin-up JSON files in that directory.
+The 12000-step runs and figure reproduction remain unevaluated in this migration.
+The [follow-up ledger](../../../docs/architecture/migrations/thermal-d12-tool-archive-completion-2026-12-15.json)
+records the original tool bytes and paths.
 
 [Migration runtime receipt](migration-runtime-receipt.json.gz) and
 [exact ledger](../../../docs/architecture/migrations/thermal-d12-and-analytic-diagnostics-2026-12-01.json).

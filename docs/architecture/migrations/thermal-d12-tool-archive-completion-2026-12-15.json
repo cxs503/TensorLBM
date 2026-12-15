@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "base_main": "b65ae760f482c5348180321e8535b2b9e85007bd",
+  "base_main_tree": "b871057c4d0e3cbb56e24b9c0063cf7a0f490e9c",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 229,
+  "tracked_scripts_after": 227,
+  "entries": [
+    {
+      "original": {
+        "path": "scripts/diag_thermal_invariance.py",
+        "size_bytes": 1893,
+        "sha256": "4aa6dd1fae1ed922afd3d54a3c444afb235a4d42e536c8d7d4a040e003e58e50",
+        "git_blob": "c42cbaa658bec46658ee249e9bfccb981b9fd257"
+      },
+      "candidate": {
+        "path": "development/verification/thermal-d12-repair/diag_thermal_invariance.py",
+        "size_bytes": 1893,
+        "sha256": "4aa6dd1fae1ed922afd3d54a3c444afb235a4d42e536c8d7d4a040e003e58e50",
+        "git_blob": "c42cbaa658bec46658ee249e9bfccb981b9fd257"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/b65ae760f482c5348180321e8535b2b9e85007bd/scripts/diag_thermal_invariance.py"
+    },
+    {
+      "original": {
+        "path": "scripts/plot_thermal_d12.py",
+        "size_bytes": 2290,
+        "sha256": "c9a4b2d67ca1ce44968e0ff2a048ca17e55d7243fae82807028c4ecba3048442",
+        "git_blob": "ca5eda0c06131b4d1c6a2c1bf7a18ddca085812e"
+      },
+      "candidate": {
+        "path": "development/verification/thermal-d12-repair/plot_thermal_d12.py",
+        "size_bytes": 2290,
+        "sha256": "c9a4b2d67ca1ce44968e0ff2a048ca17e55d7243fae82807028c4ecba3048442",
+        "git_blob": "ca5eda0c06131b4d1c6a2c1bf7a18ddca085812e"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/b65ae760f482c5348180321e8535b2b9e85007bd/scripts/plot_thermal_d12.py"
+    }
+  ],
+  "published_report": {
+    "before": {
+      "path": "docs/THERMAL_D12_DEBT_CLOSURE.md",
+      "size_bytes": 11857,
+      "sha256": "bac850496810c64cacb04a83fc7473e9f9b6a40a06c52c572bd192980419733d",
+      "git_blob": "03c0df2545b586d86448c17bbdfc83ee2dac647f"
+    },
+    "after": {
+      "path": "docs/THERMAL_D12_DEBT_CLOSURE.md",
+      "size_bytes": 11965,
+      "sha256": "f05b2f4021d41cac7317eab7dd75383c981eb6dc9aade4ab077f1d16ac4cb303",
+      "git_blob": "5c595cce8e754be159b38c0570aeffeb9cb59fab"
+    },
+    "change": "Reproduction paths only"
+  },
+  "compatibility": {
+    "working_directory": "Repository root",
+    "dependencies": [
+      "Python 3",
+      "Matplotlib (plot generator)",
+      "PyTorch via tensorlbm.thermal_verification (invariance diagnostic)"
+    ],
+    "artifact_dir": "artifacts/thermal_rb_debt",
+    "figure_output": "figures/thermal_d12/thermal_d12_spinup.png",
+    "reference_scan": "Updated both tracked documentation consumers. No maintained Python, build, or CI callers use the old paths.",
+    "retained_roots": {
+      "models": "Public SUBOFF checkpoint and original inference data still require verified compatibility.",
+      "xval": "Published reports and active replay paths remain under review."
+    }
+  },
+  "missing_original_artifacts": [
+    "artifacts/thermal_rb_debt/base_dT1.json",
+    "artifacts/thermal_rb_debt/dhc_nx48_dT1_before.json",
+    "artifacts/thermal_rb_debt/post_fix_invariance.json",
+    "figures/thermal_d12/thermal_d12_spinup.png"
+  ],
+  "scientific_acceptance": "not_evaluated"
+}
