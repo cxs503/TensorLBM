@@ -40,3 +40,9 @@ pytest -q tests/test_d3q19_d3q27_mrt_consistency.py
 ## 2026-12-06 复核
 
 固定 `ed570a51` 的碰撞源码后，两种全局默认 dtype 下各通过 29 项 MRT 组件检查。当前指纹和原始测量见 [复核数据](verification/mrt_component_consistency_2026-12-06.json)。作用范围限于 CPU 碰撞组件。
+
+## 2026-12-16 路径迁移复核
+
+能力注册表中的证据路径迁入案例目录后，D3Q19 的完整函数源码指纹发生变化。
+对比迁移前后的源码和 CPU 输出，16 组输入与碰撞结果逐字节一致。
+本次源码指纹、输入和输出校验和值见 [迁移复核台账](architecture/migrations/mrt-source-lock-m23186-2026-12-16.json)。
