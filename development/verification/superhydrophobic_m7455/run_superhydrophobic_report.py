@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
-"""Generate report and figures - analytical heavy, minimal LBM."""
+"""Rebuild the historical m7455 report and its analytical figures."""
 
-import sys, os, json
+import argparse
+import json
+import sys
+from pathlib import Path
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+REPO = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO / "src"))
 
 from tensorlbm.superhydrophobic.philip1972 import (
-    philip_slip_length, philip_slip_length_dimensionless, philip_slip_length_lattice,
+    philip_slip_length, philip_slip_length_dimensionless,
 )
 from tensorlbm.superhydrophobic.drag_reduction import (
     theoretical_drag_reduction_couette, theoretical_drag_reduction_poiseuille,
 )
 
 
-def fig1():
+def fig1(output_dir: Path):
     phi = np.linspace(0.001, 0.999, 200)
     bev = philip_slip_length_dimensionless(phi)
     fig, ax = plt.subplots(figsize=(8, 5))
@@ -30,11 +34,11 @@ def fig1():
     ax.set_ylabel(r'$b_{\rm eff}/a$', fontsize=12)
     ax.set_title('Philip (1972): Effective Slip Length', fontsize=13)
     ax.legend(fontsize=11); ax.grid(True, alpha=0.3); ax.set_xlim(0,1)
-    fig.tight_layout(); fig.savefig('/tmp/fig1_philip.png', dpi=150); plt.close(fig)
+    fig.tight_layout(); fig.savefig(output_dir / "fig1_philip.png", dpi=150); plt.close(fig)
     print("Fig1 done")
 
 
-def fig2_analytical_profiles():
+def fig2_analytical_profiles(output_dir: Path):
     """Show analytical Couette profiles for different slip lengths."""
     H = 32.0
     u_lid = 0.05
@@ -53,11 +57,11 @@ def fig2_analytical_profiles():
     ax.set_ylabel('$y / H$', fontsize=12)
     ax.set_title('Couette Flow with Navier Slip at Bottom Wall', fontsize=13)
     ax.legend(fontsize=10); ax.grid(True, alpha=0.3)
-    fig.tight_layout(); fig.savefig('/tmp/fig2_couette_profiles.png', dpi=150); plt.close(fig)
+    fig.tight_layout(); fig.savefig(output_dir / "fig2_couette_profiles.png", dpi=150); plt.close(fig)
     print("Fig2 done")
 
 
-def fig3():
+def fig3(output_dir: Path):
     phi_values = np.linspace(0.01, 0.99, 100)
     period = 16.0
     b_vals = [philip_slip_length(p*period, (1-p)*period) for p in phi_values]
@@ -68,11 +72,11 @@ def fig3():
     ax.set_ylabel('$b_{eff}$ (lu)', fontsize=12)
     ax.set_title('Effective Slip Length vs Gas Fraction (period=16 lu)', fontsize=13)
     ax.legend(fontsize=11); ax.grid(True, alpha=0.3)
-    fig.tight_layout(); fig.savefig('/tmp/fig3_slip_vs_phi.png', dpi=150); plt.close(fig)
+    fig.tight_layout(); fig.savefig(output_dir / "fig3_slip_vs_phi.png", dpi=150); plt.close(fig)
     print("Fig3 done")
 
 
-def fig4():
+def fig4(output_dir: Path):
     phi_values = np.linspace(0.01, 0.95, 50)
     H = 32.0
     dr_c = [theoretical_drag_reduction_couette(philip_slip_length(p*16,(1-p)*16), H) for p in phi_values]
@@ -84,19 +88,23 @@ def fig4():
     ax.set_xlabel('φ', fontsize=12); ax.set_ylabel('DR (%)', fontsize=12)
     ax.set_title('Drag Reduction from Philip(1972) Slip Length', fontsize=13)
     ax.legend(fontsize=11); ax.grid(True, alpha=0.3); ax.set_xlim(0,1); ax.set_ylim(0,None)
-    fig.tight_layout(); fig.savefig('/tmp/fig4_drag_reduction.png', dpi=150); plt.close(fig)
+    fig.tight_layout(); fig.savefig(output_dir / "fig4_drag_reduction.png", dpi=150); plt.close(fig)
     print("Fig4 done")
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out-dir", type=Path, default=REPO / "outputs" / "m7455")
+    output_dir = parser.parse_args().out_dir
+    output_dir.mkdir(parents=True, exist_ok=True)
     print("=" * 60)
     print("Superhydrophobic Slip: Report Generation")
     print("=" * 60)
 
-    fig1()
-    fig2_analytical_profiles()
-    fig3()
-    fig4()
+    fig1(output_dir)
+    fig2_analytical_profiles(output_dir)
+    fig3(output_dir)
+    fig4(output_dir)
 
     # Report
     b_half = philip_slip_length_dimensionless(0.5)
@@ -130,9 +138,8 @@ def main():
         },
     }
 
-    report_path = os.path.join(os.path.dirname(__file__), "..", "runs", "m7455_superhydrophobic_report.json")
-    os.makedirs(os.path.dirname(report_path), exist_ok=True)
-    with open(report_path, "w") as f:
+    report_path = output_dir / "m7455_superhydrophobic_report.json"
+    with report_path.open("w", encoding="utf-8") as f:
         json.dump(report, f, indent=2, default=str)
     print(f"\nReport: {report_path}")
 
