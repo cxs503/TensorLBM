@@ -1058,7 +1058,8 @@ def _guo_correction_3d(ux, uy, uz, Fx, Fy, Fz, s_nu_field, device):
     """Guo forcing correction for a single component (3D)."""
     cs2 = 1.0 / 3.0
     cs4 = cs2 * cs2
-    w_v = _w_on_3d(device).view(19, 1, 1, 1)
+    # Do not promote already rounded FP32 quadrature weights in FP64 runs.
+    w_v = W_EXACT64.to(device=device, dtype=ux.dtype).view(19, 1, 1, 1)
     c = _c_on_3d(device)
     cx = c[:, 0].float().view(19, 1, 1, 1)
     cy = c[:, 1].float().view(19, 1, 1, 1)
