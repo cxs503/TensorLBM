@@ -5,6 +5,7 @@ This tool intentionally reports numerical closure separately from agreement
 with the towing-tank value.  A force observer can close perfectly while the
 flow is still spatially or temporally unconverged.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -14,7 +15,7 @@ from pathlib import Path
 
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 for module_root in (ROOT / "src", ROOT / "examples"):
     if str(module_root) not in sys.path:
         sys.path.insert(0, str(module_root))
@@ -92,9 +93,7 @@ def _difference_report(
         "rms_residual_n": float(residual.square().mean().sqrt()),
         "maximum_absolute_residual_n": float(residual.abs().max()),
         "mean_difference_pct": (
-            abs(comparison_mean - reference_mean)
-            / max(abs(reference_mean), 1.0e-30)
-            * 100.0
+            abs(comparison_mean - reference_mean) / max(abs(reference_mean), 1.0e-30) * 100.0
         ),
     }
 
@@ -131,7 +130,8 @@ def audit_checkpoint(state: dict) -> dict:
         raise ValueError(f"checkpoint configuration is missing {missing}")
 
     point = experimental_point(
-        configuration["hull_type"], configuration["speed_knots"],
+        configuration["hull_type"],
+        configuration["speed_knots"],
     )
     scale = force_scale_newton(
         rho_water=configuration["rho_water"],
@@ -170,7 +170,9 @@ def audit_checkpoint(state: dict) -> dict:
         grouped = _group_sample_means(samples.detach().cpu().to(torch.float64))
         primary_for_aux, auxiliary_values = _aligned_values(primary, grouped)
         auxiliary[str(margin)] = _difference_report(
-            primary_for_aux, auxiliary_values, scale=scale,
+            primary_for_aux,
+            auxiliary_values,
+            scale=scale,
         )
 
     current_mean = float(force_history.mean())
@@ -182,7 +184,8 @@ def audit_checkpoint(state: dict) -> dict:
     wall_refinement_plan = None
     exchange_distance = configuration.get("stress_exchange_distance")
     physical_viscosity = configuration.get("nu_water")
-    if exchange_distance is not None and physical_viscosity is not None:
+    # The producer writes zero when the wall exchange distance is disabled.
+    if exchange_distance not in (None, 0.0) and physical_viscosity is not None:
         physical_reynolds = point.speed_mps * MODEL_LENGTH_M / physical_viscosity
         finest_length_cells = 2.0 * configuration["hull_length"]
         wall_exchange_prior = estimate_exchange_yplus(
@@ -220,16 +223,24 @@ def audit_checkpoint(state: dict) -> dict:
         },
         "wall_model_applicability": {
             "minimum_observed_y_plus": _finite_history_reduction(
-                state, "wall_y_plus_min_history", "min",
+                state,
+                "wall_y_plus_min_history",
+                "min",
             ),
             "mean_observed_y_plus": _finite_history_reduction(
-                state, "wall_y_plus_mean_history", "mean",
+                state,
+                "wall_y_plus_mean_history",
+                "mean",
             ),
             "maximum_observed_y_plus": _finite_history_reduction(
-                state, "wall_y_plus_max_history", "max",
+                state,
+                "wall_y_plus_max_history",
+                "max",
             ),
             "maximum_rejected_sample_fraction": _finite_history_reduction(
-                state, "wall_rejected_fraction_history", "max",
+                state,
+                "wall_rejected_fraction_history",
+                "max",
             ),
             "ittc_exchange_y_plus_prior": wall_exchange_prior,
             "minimum_sample_refinement_plan": wall_refinement_plan,
@@ -251,13 +262,19 @@ def audit_checkpoint(state: dict) -> dict:
         "observer_closure": {
             "history_cv_vs_bfl": history_closure,
             "sampled_cv_vs_bfl": _difference_report(
-                primary_values, bfl_values, scale=scale,
+                primary_values,
+                bfl_values,
+                scale=scale,
             ),
             "source_corrected_cv_vs_bfl": _difference_report(
-                corrected_values, corrected_bfl_values, scale=scale,
+                corrected_values,
+                corrected_bfl_values,
+                scale=scale,
             ),
             "surface_vs_cv": _difference_report(
-                surface_cv_values, surface_values, scale=scale,
+                surface_cv_values,
+                surface_values,
+                scale=scale,
             ),
             "numerical_momentum_source": {
                 "samples": source_values.numel(),
@@ -273,11 +290,7 @@ def audit_checkpoint(state: dict) -> dict:
         "partial_physical_result": {
             "mean_resistance_n": current_mean,
             "experimental_resistance_n": point.resistance_n,
-            "error_pct": (
-                abs(current_mean - point.resistance_n)
-                / point.resistance_n
-                * 100.0
-            ),
+            "error_pct": (abs(current_mean - point.resistance_n) / point.resistance_n * 100.0),
             "force_stationarity": stationarity.to_dict(),
             "admission_warning": (
                 "This is an in-progress checkpoint diagnostic, not a "

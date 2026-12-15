@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "base_main": "ceffd24a0c96ce4acc0d7eeacb37ef0d64424a18",
+  "base_main_tree": "410601ad12beb14201dba4c3f446eb1ac47b984d",
+  "case_id": "campaign:suboff_nested_amr_history",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 241,
+  "scripts_tracked_files_after": 238,
+  "entries": [
+    {
+      "old_path": "scripts/inspect_nested_gradient_sgs_checkpoint.py",
+      "new_path": "benchmarks/suboff_nested_amr_history/inspect_nested_gradient_sgs_checkpoint.py",
+      "original_git_blob": "11f79cca5cc38dbee30a527260c9546a73d3f55b",
+      "original_mode": "100755",
+      "original_sha256": "d2d9d89467779b579ac0fb6ce5d6be9edc376a467b158ab99097c5c3910e15c3",
+      "current_sha256": "86728f4d078a9f4b235675982e3a323b7cbd202a54f7b6094e5e1053a9d78191",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ceffd24a0c96ce4acc0d7eeacb37ef0d64424a18/scripts/inspect_nested_gradient_sgs_checkpoint.py",
+      "validation": {
+        "help_sha256": "b00aaaf656266d521aa5d6d2b1aeff909348a47930697cc2ed5e9bb4ecc648dc",
+        "checkpoints": {
+          "cumulant_wale": {
+            "checkpoint_sha256": "3ae612208a2bdcb932ed1b4f8a70f1a7f32ae1ba5e4837a7c9445c4b7dff8276",
+            "report_sha256": "e8423c052e3de1204922c740755aa9df6edf779683e86e50282d54f338fd3977",
+            "stdout_sha256": "d6e70090f4a6b1ae94bc5592c7cf85ac2e469f69b6e909cce6406ccfbbefd6cf",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema": "tensorlbm-nested-gradient-sgs-checkpoint-audit-v1"
+          },
+          "cumulant_vreman": {
+            "checkpoint_sha256": "2ad20a15808fe616ab925fb33723d0cb7ade839f55be219b38488beb19693a7d",
+            "report_sha256": "0d0f8200f3f4cb3add41c345dd0081022e5df8a9119663c4866e56d1c924890e",
+            "stdout_sha256": "fc5f379e015ad451e9a8ac43b4c8c6c1cb7b7bd780f2de0d09bd3fa028a5dde1",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema": "tensorlbm-nested-gradient-sgs-checkpoint-audit-v1"
+          }
+        }
+      }
+    },
+    {
+      "old_path": "scripts/inspect_nested_smagorinsky_checkpoint.py",
+      "new_path": "benchmarks/suboff_nested_amr_history/inspect_nested_smagorinsky_checkpoint.py",
+      "original_git_blob": "a77d8a0bf3f83bbfbb96b14a7a948faec9b7c420",
+      "original_mode": "100644",
+      "original_sha256": "5a05381ce093346317a64f71f4a31aaf0a60d345f846551c2b757ad048752c8d",
+      "current_sha256": "7f9e5564977ef4f82fef402f599fcee71ee0e1a6e9d14c100dee8e6a2cb9aefd",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ceffd24a0c96ce4acc0d7eeacb37ef0d64424a18/scripts/inspect_nested_smagorinsky_checkpoint.py",
+      "validation": {
+        "help_sha256": "9af5f53d15a35a80f17144f0b3cdcd4934910f4381d09bdd6c3fe451f53a3809",
+        "checkpoints": {
+          "cumulant_smagorinsky": {
+            "checkpoint_sha256": "9bf1b121504a257b7752479948698cbc39f98f8605ceec8dca544f616b3a170e",
+            "report_sha256": "8b2e9f3c51cb5df16fc6bce4f652c17d7f7733df2436e63c6c84ade2168ad3d6",
+            "stdout_sha256": "64d910ab1997e1c69249121b0759e6a3a47d19cd144550172f8acdcb510b9238",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema": "tensorlbm-nested-smagorinsky-checkpoint-audit-v1"
+          }
+        }
+      }
+    },
+    {
+      "old_path": "scripts/inspect_suboff_checkpoint.py",
+      "new_path": "benchmarks/suboff_nested_amr_history/inspect_suboff_checkpoint.py",
+      "original_git_blob": "bd186b0a2c7ddb5ae40c2efa3c9e20f471ceacdd",
+      "original_mode": "100644",
+      "original_sha256": "21c34dbcc0e56e1d681c274a8717d43604f6d51d80b81f3bab1d894fc91bf535",
+      "current_sha256": "38c541c79d99972cf69e309f1efe1967c60847a8a052d318f8a66e07efdd941b",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ceffd24a0c96ce4acc0d7eeacb37ef0d64424a18/scripts/inspect_suboff_checkpoint.py",
+      "validation": {
+        "help_sha256": "2b50d5925fe133a4d678ea75d09c4b669d7dd4be052e4929bca5d85d5696d190",
+        "checkpoints": {
+          "static-v8-explicit": {
+            "checkpoint_sha256": "b2a946acbdf010317709208a7a426a19a70f72cd35a1986c87109c0b16466d96",
+            "report_sha256": "13c8aaa96ee2aa9364bccf8a818b0996c0c805559a862173faaf6851d68154c3",
+            "stdout_sha256": "13c8aaa96ee2aa9364bccf8a818b0996c0c805559a862173faaf6851d68154c3",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema": "tensorlbm-suboff-static-amr-checkpoint-v8"
+          }
+        },
+        "default_exchange_distance": {
+          "checkpoint_sha256": "dc84a5fa07375b439d7d4b7f297d8b1583f1f77b3eacacfd5ce6fe78a2458727",
+          "report_sha256": "11efbc68bb7c4c5467da6660a34a201f7c0b05243c8f87ee602edd31a9fd65a3",
+          "original_exit": 1,
+          "original_error": "Reynolds number, length and exchange distance must be positive",
+          "current_exit": 0,
+          "wall_exchange_prior": null,
+          "wall_refinement_plan": null
+        }
+      }
+    }
+  ],
+  "compatibility": {
+    "dependencies": [
+      "PyTorch",
+      "src/tensorlbm/cumulant.py",
+      "src/tensorlbm/force_convergence.py",
+      "src/tensorlbm/yplus_guide.py",
+      "examples/suboff_experimental_resistance.py"
+    ],
+    "consumer_paths_updated": [
+      "benchmarks/suboff_nested_amr_history/README.md",
+      "benchmarks/suboff_nested_amr_history/benchmark_case.json",
+      "docs/suboff-cfd-development-log-2026-08-01.md",
+      "tests/test_inspect_suboff_checkpoint.py"
+    ],
+    "historical_reference": "The development log retains its existing public URL. The ledger pins each original script to the exact original main commit.",
+    "retained_roots": {
+      "scripts": "Other benchmark, replay and maintained workflow commands still have active dependencies.",
+      "xval": "Retained campaigns include published reports and legacy entry points.",
+      "models": "Retain the published checkpoint while original-data inference and public URL compatibility are outstanding."
+    }
+  },
+  "validation": {
+    "checkpoint_producers": [
+      "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TORCH_DEVICE_BACKEND_AUTOLOAD=0 python examples/suboff_nested_static_amr_smoke.py --device cpu --hull-type bare_hull --nx 80 --ny 40 --nz 40 --hull-length 24 --center-x-fraction 0.35 --cv-margin 2 --aux-cv-margins 1,3 --steps 2 --report-interval 1 --surface-force-interval 1 --resolved-reynolds 2000 --sponge-width 3 --checkpoint-interval 1 --outer-wall-margin 4 --outer-wake-cells 8 --inner-wall-margin 3 --inner-wake-cells 0 --health-interval 1 --collision-model <cumulant_smagorinsky|cumulant_wale|cumulant_vreman> --checkpoint <model>.pt --output <model>-run.json",
+      "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TORCH_DEVICE_BACKEND_AUTOLOAD=0 python examples/suboff_static_amr_resistance.py --device cpu --hull-type bare_hull --nx 80 --ny 40 --nz 40 --hull-length 24 --center-x-fraction 0.35 --cv-margin 2 --aux-cv-margins 1,3 --steps 2 --report-interval 1 --surface-force-interval 1 --resolved-reynolds 2000 --sponge-width 3 --checkpoint-interval 1 --wall-margin 4 --wake-cells 8 --warmup-steps 0 --checkpoint static-v8.pt --output static-run.json",
+      "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TORCH_DEVICE_BACKEND_AUTOLOAD=0 python examples/suboff_static_amr_resistance.py --device cpu --hull-type bare_hull --nx 80 --ny 40 --nz 40 --hull-length 24 --center-x-fraction 0.35 --cv-margin 2 --aux-cv-margins 1,3 --steps 2 --report-interval 1 --surface-force-interval 1 --resolved-reynolds 2000 --sponge-width 3 --checkpoint-interval 1 --wall-margin 4 --wake-cells 8 --warmup-steps 0 --stress-exchange-distance 2.109375 --checkpoint static-v8-explicit.pt --output static-explicit-run.json"
+    ],
+    "confirmed_behavior": "Four fresh CPU checkpoints produced byte-identical CLI help, stdout, stderr and JSON at both locations. The separate static checkpoint written with default zero exchange distance reproduced the original abort. The relocated inspector now preserves its other diagnostics and leaves the unused wall-exchange prior and plan null.",
+    "source_scope": "After normalizing formatting, the only Python AST changes in the inspectors are the static path depth and the zero-distance report guard. The producer, collision and force algorithms are unchanged.",
+    "historical_checkpoint_scope": "Original long-run inputs remain unrecovered. Fresh two-step checkpoints establish command and diagnostic compatibility only."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

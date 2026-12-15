@@ -407,6 +407,8 @@ The [m32261 suspension-viscosity evidence ledger](migrations/m32261-suspension-v
 
 The [m32166 circular-cylinder evidence ledger](migrations/m32166-cylinder-evidence-2026-12-15.json) preserves the overwritten m31924 config and failed verdict byte-for-byte, registers the m32166 partial-window result, and names the missing original run data. The published report and figure paths remain available.
 
+The [SUBOFF SGS and force-inspector ledger](migrations/suboff-sgs-force-inspectors-2026-12-15.json) places three further checkpoint readers with the owning benchmark and records four before-and-after CLI comparisons and the repair for the static producer's disabled exchange-distance setting.
+
 The [SUBOFF checkpoint inspector ledger](migrations/suboff-checkpoint-inspectors-2026-12-15.json) places three diagnostic CLIs with the owning case and records their output on fresh CPU checkpoints.
 
 The [m32222 inclined Poiseuille ledger](migrations/m32222-inclined-poiseuille-root-file-2026-12-15.json) archives the loose root development patch and links the unchanged failed benchmark verdict and case protocol from the registry.

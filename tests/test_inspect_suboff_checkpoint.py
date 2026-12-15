@@ -6,7 +6,10 @@ from pathlib import Path
 import pytest
 import torch
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "inspect_suboff_checkpoint.py"
+SCRIPT = (
+    Path(__file__).resolve().parents[1]
+    / "benchmarks/suboff_nested_amr_history/inspect_suboff_checkpoint.py"
+)
 SPEC = importlib.util.spec_from_file_location("inspect_suboff_checkpoint", SCRIPT)
 assert SPEC is not None and SPEC.loader is not None
 MODULE = importlib.util.module_from_spec(SPEC)

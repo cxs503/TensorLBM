@@ -69,7 +69,10 @@
     "benchmarks/suboff_nested_amr_history/assess_nested_startup.py",
     "benchmarks/suboff_nested_amr_history/inspect_nested_suboff_checkpoint.py",
     "benchmarks/suboff_nested_amr_history/inspect_nested_suboff_wall_checkpoint.py",
-    "benchmarks/suboff_nested_amr_history/inspect_suboff_surface_pressure_checkpoint.py"
+    "benchmarks/suboff_nested_amr_history/inspect_suboff_surface_pressure_checkpoint.py",
+    "benchmarks/suboff_nested_amr_history/inspect_nested_gradient_sgs_checkpoint.py",
+    "benchmarks/suboff_nested_amr_history/inspect_nested_smagorinsky_checkpoint.py",
+    "benchmarks/suboff_nested_amr_history/inspect_suboff_checkpoint.py"
   ],
   "config": [],
   "documentation": [
@@ -378,6 +381,7 @@
     "docs/evidence/suboff-nested-wall-exchange-scaling-r1.json",
     "docs/evidence/suboff-wall-exchange-yplus-policy-r1.json",
     "docs/evidence/wall-traction-source-moment-audit-r1.json",
-    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json"
+    "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json",
+    "docs/architecture/migrations/suboff-sgs-force-inspectors-2026-12-15.json"
   ]
 }
