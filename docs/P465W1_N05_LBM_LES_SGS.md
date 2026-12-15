@@ -209,14 +209,14 @@ No quantity in this node reaches the 3% standard: the DIT spectra carry the 3-si
 ## 7. Reproducing
 
 ```bash
-python scripts/run_sgs_les_campaign.py --arm laminar
-python scripts/run_sgs_les_campaign.py --arm controls
-python scripts/run_sgs_les_campaign.py --arm dns --sizes 96,128
-python scripts/run_sgs_les_campaign.py --arm dit --workers 4
-python scripts/run_sgs_les_campaign.py --arm tgv --workers 4
-python scripts/run_sgs_les_campaign.py --arm assemble
-python scripts/make_sgs_les_figures.py
-python scripts/make_sgs_les_report.py
+python benchmarks/les_sgs_verification/run_sgs_les_campaign.py --arm laminar
+python benchmarks/les_sgs_verification/run_sgs_les_campaign.py --arm controls
+python benchmarks/les_sgs_verification/run_sgs_les_campaign.py --arm dns --sizes 96,128
+python benchmarks/les_sgs_verification/run_sgs_les_campaign.py --arm dit --workers 4
+python benchmarks/les_sgs_verification/run_sgs_les_campaign.py --arm tgv --workers 4
+python benchmarks/les_sgs_verification/run_sgs_les_campaign.py --arm assemble
+python benchmarks/les_sgs_verification/make_sgs_les_figures.py
+python benchmarks/les_sgs_verification/make_sgs_les_report.py
 python -m pytest tests/test_sgs_four_model_verification.py -q
 ```
 

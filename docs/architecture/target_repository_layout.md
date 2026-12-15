@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P465W1-N05 SGS verification ledger](migrations/p465w1-n05-sgs-les-campaign-2026-12-15.json)
+places the campaign and its report tools in the benchmark registry, with seven original
+figures at their published URLs and the missing original run inputs recorded.
+
 The [m24427 OOTC report toolchain ledger](migrations/m24427-ootc-report-toolchain-2026-12-15.json)
 archives the historical publisher and figure renderer together, preserves the published report URL,
 and records the missing original cluster run inputs.

@@ -13,8 +13,8 @@ Arms
 
 Usage
 -----
-    python scripts/run_sgs_les_campaign.py --arm dit --workers 4
-    python scripts/run_sgs_les_campaign.py --arm assemble
+    python benchmarks/les_sgs_verification/run_sgs_les_campaign.py --arm dit --workers 4
+    python benchmarks/les_sgs_verification/run_sgs_les_campaign.py --arm assemble
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ import time
 from multiprocessing import Pool
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
 import numpy as np  # noqa: E402
@@ -125,8 +125,10 @@ def job_controls(_: int) -> str:
     out = {"n": n, "steps": steps, "tau": sv.sig(cfg["tau"]), "cases": {}}
     for model in ("smagorinsky", "wale", "vreman"):
         u = run(model, 0.0)
-        out["cases"][model] = {"max_abs_velocity_diff": sv.sig(float(np.abs(u - ref).max())),
-                               "const": 0.0}
+        out["cases"][model] = {
+            "max_abs_velocity_diff": sv.sig(float(np.abs(u - ref).max())),
+            "const": 0.0,
+        }
     out["max_abs_velocity_diff"] = max(c["max_abs_velocity_diff"] for c in out["cases"].values())
     _save("sgs_off_identity", out)
     return "controls"
@@ -151,8 +153,11 @@ def assemble() -> dict:
 
     grid_conv = {}
     for model in sv.SGS_MODELS:
-        rs = [json.loads((OUT / f"dit_{model}_n{n}.json").read_text())
-              for n in (32, 64, 128) if (OUT / f"dit_{model}_n{n}.json").exists()]
+        rs = [
+            json.loads((OUT / f"dit_{model}_n{n}.json").read_text())
+            for n in (32, 64, 128)
+            if (OUT / f"dit_{model}_n{n}.json").exists()
+        ]
         if len(rs) >= 2:
             grid_conv[model] = sv.grid_convergence_spectra(rs, station=98.0)
 
@@ -174,16 +179,21 @@ def assemble() -> dict:
         ks = sorted(dns)
         a, b = dns[ks[-2]], dns[ks[-1]]
         dns_conv = {
-            "cases": [{"n": dns[k]["n"], "eps_max": dns[k]["eps_max"],
-                       "t_peak": dns[k]["t_peak"]} for k in ks],
+            "cases": [
+                {"n": dns[k]["n"], "eps_max": dns[k]["eps_max"], "t_peak": dns[k]["t_peak"]}
+                for k in ks
+            ],
             "rel_change_eps_max": sv.sig(abs(b["eps_max"] - a["eps_max"]) / a["eps_max"]),
             "rel_change_t_peak": sv.sig(abs(b["t_peak"] - a["t_peak"]) / a["t_peak"]),
         }
     dns_ref = dns[max(dns)] if dns else {"eps_max": float("nan"), "t_peak": float("nan"), "n": 0}
 
     deg = json.loads((OUT / "laminar_degeneracy.json").read_text())
-    stokes = {m: json.loads((OUT / f"stokes_{m}.json").read_text())
-              for m in sv.SGS_MODELS + ("none",) if (OUT / f"stokes_{m}.json").exists()}
+    stokes = {
+        m: json.loads((OUT / f"stokes_{m}.json").read_text())
+        for m in sv.SGS_MODELS + ("none",)
+        if (OUT / f"stokes_{m}.json").exists()
+    }
     sgs_off = json.loads((OUT / "sgs_off_identity.json").read_text())
 
     # nu_t/nu vs grid: only runs that reached the end of the window can be used
@@ -203,9 +213,11 @@ def assemble() -> dict:
         ys = np.log(np.array([max(p[1], 1e-300) for p in pts], dtype=float))
         slope = float(np.polyfit(xs, ys, 1)[0])
         delta_scaling["fitted_exponent"] = sv.sig(slope)
-        delta_scaling["note"] = ("nu_t = (Cs Delta)^2 |S| with Delta = dx, so a "
-                                 "grid-refined run at fixed physical flow must "
-                                 "show nu_t/nu ~ n^-2 (Delta -> 0 limit)")
+        delta_scaling["note"] = (
+            "nu_t = (Cs Delta)^2 |S| with Delta = dx, so a "
+            "grid-refined run at fixed physical flow must "
+            "show nu_t/nu ~ n^-2 (Delta -> 0 limit)"
+        )
 
     # per-model, per-grid TGV entries keyed by name for the gate table
     tgv_by_model = {}
@@ -234,24 +246,53 @@ def assemble() -> dict:
         "re_case": RE_CASE,
         "tgv": {"t_end": TGV_T_END, "amplitude_lat": TGV_AMP},
         "dns": {"t_end": DNS_T_END, "dt": DNS_DT, "cases": list(dns)},
-        "dit_setup": next((json.loads((OUT / f"dit_{sv.SGS_MODELS[0]}_n{n}.json")
-                                      .read_text())["config"]
-                           for n in (64,) if (OUT / f"dit_{sv.SGS_MODELS[0]}_n{n}.json").exists()),
-                          {}),
+        "dit_setup": next(
+            (
+                json.loads((OUT / f"dit_{sv.SGS_MODELS[0]}_n{n}.json").read_text())["config"]
+                for n in (64,)
+                if (OUT / f"dit_{sv.SGS_MODELS[0]}_n{n}.json").exists()
+            ),
+            {},
+        ),
         "dit_metrics": {f"{m}:n{n}": v for (m, n), v in dit_metrics.items()},
         "grid_convergence": {m: v for m, v in grid_conv.items()},
         "tgv_dns": {k: dns_ref.get(k) for k in ("n", "re", "eps_max", "t_peak", "eps_initial")},
         "tgv_dns_convergence": dns_conv,
-        "tgv_les": {f"{m}:n{n}": {k: r.get(k) for k in
-                                  ("model", "n", "eps_max", "t_peak", "eps_sgs_max",
-                                   "eps_sgs_fraction_at_peak", "tau", "nu_lat", "nsteps",
-                                   "completed_steps", "blew_up_at_step")}
-                    for (m, n), r in primary.items()},
+        "tgv_les": {
+            f"{m}:n{n}": {
+                k: r.get(k)
+                for k in (
+                    "model",
+                    "n",
+                    "eps_max",
+                    "t_peak",
+                    "eps_sgs_max",
+                    "eps_sgs_fraction_at_peak",
+                    "tau",
+                    "nu_lat",
+                    "nsteps",
+                    "completed_steps",
+                    "blew_up_at_step",
+                )
+            }
+            for (m, n), r in primary.items()
+        },
         "laminar_degeneracy": deg,
-        "stokes": {k: {kk: v[kk] for kk in ("nu_molecular", "nu_effective", "nu_eff_over_nu",
-                                            "nut_over_nu_mean", "amplitude_ratio_final",
-                                            "decay_exact_ratio", "t_final")}
-                   for k, v in stokes.items()},
+        "stokes": {
+            k: {
+                kk: v[kk]
+                for kk in (
+                    "nu_molecular",
+                    "nu_effective",
+                    "nu_eff_over_nu",
+                    "nut_over_nu_mean",
+                    "amplitude_ratio_final",
+                    "decay_exact_ratio",
+                    "t_final",
+                )
+            }
+            for k, v in stokes.items()
+        },
         "sgs_off_identity": sgs_off,
         "delta_scaling": delta_scaling,
         "acceptance": crit,
@@ -259,7 +300,9 @@ def assemble() -> dict:
     _save("report", report)
     print(json.dumps(crit["summary"], indent=1))
     for k, v in crit["criteria"].items():
-        print(f"{k:32s} {v['verdict']:9s} measured={v['measured']} ref={v['reference']} tol={v['tolerance']}")
+        print(
+            f"{k:32s} {v['verdict']:9s} measured={v['measured']} ref={v['reference']} tol={v['tolerance']}"
+        )
     return report
 
 
@@ -270,8 +313,9 @@ def main() -> int:
     # interpreter, which is also what the C kernel expects.
     mp.set_start_method("spawn", force=True)
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", required=True,
-                    choices=["dit", "tgv", "dns", "laminar", "controls", "assemble"])
+    ap.add_argument(
+        "--arm", required=True, choices=["dit", "tgv", "dns", "laminar", "controls", "assemble"]
+    )
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--models", default=",".join(sv.SGS_MODELS))
     ap.add_argument("--sizes", default="")

@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "base_main": "b65ae760f482c5348180321e8535b2b9e85007bd",
+  "base_main_tree": "b871057c4d0e3cbb56e24b9c0063cf7a0f490e9c",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 229,
+  "tracked_scripts_after": 226,
+  "entries": [
+    {
+      "original": {
+        "path": "scripts/run_sgs_les_campaign.py",
+        "size_bytes": 12506,
+        "sha256": "6fcf3fe9ba6e582381d5ca3b47c61abf80c2560c07f59d0e1eba7287ca1c26b0",
+        "git_blob": "adaeb6ec3d73ef0938a4e864fff97e1284d62690"
+      },
+      "candidate": {
+        "path": "benchmarks/les_sgs_verification/run_sgs_les_campaign.py",
+        "size_bytes": 12957,
+        "sha256": "8061bf83fb20876388b65171e95ab96f5e430f90ec29eb4428c3d929bae598f8",
+        "git_blob": "be1030a9c2a1742d2ebac7cbc5fac224ff313b54"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/b65ae760f482c5348180321e8535b2b9e85007bd/scripts/run_sgs_les_campaign.py"
+    },
+    {
+      "original": {
+        "path": "scripts/make_sgs_les_figures.py",
+        "size_bytes": 9923,
+        "sha256": "5399e899f6bd153a0a6e5b1eb31a21014051e09f7cdc8c3c8c4548a94b9aa14b",
+        "git_blob": "705a9738bd91c4bdfd3cc206d5813425c2ff4a5b"
+      },
+      "candidate": {
+        "path": "benchmarks/les_sgs_verification/make_sgs_les_figures.py",
+        "size_bytes": 10239,
+        "sha256": "317a52bd5438d7d089a1b3ab00a36125b34b33d559d8942eefa6d88688493c91",
+        "git_blob": "e8124097fa74edfcfdf5a15b1c899eda60b06ac9"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/b65ae760f482c5348180321e8535b2b9e85007bd/scripts/make_sgs_les_figures.py"
+    },
+    {
+      "original": {
+        "path": "scripts/make_sgs_les_report.py",
+        "size_bytes": 25061,
+        "sha256": "2d5c86945d95005523add2a7e6487e90467369d6aca5789db408a85060abd946",
+        "git_blob": "4ab9494ffdeddb3989c6877b3a95bb121caef4f1"
+      },
+      "candidate": {
+        "path": "benchmarks/les_sgs_verification/make_sgs_les_report.py",
+        "size_bytes": 26923,
+        "sha256": "c8e468ab23da2a0c3f8213cf0b65d75ee3e45164d14c616b1c16436692516570",
+        "git_blob": "1d20d464153db80b1b0de974c9bd377a44c309f6"
+      },
+      "immutable_old_url": "https://github.com/cxs503/TensorLBM/blob/b65ae760f482c5348180321e8535b2b9e85007bd/scripts/make_sgs_les_report.py"
+    }
+  ],
+  "compatibility": {
+    "case_registry": "benchmarks/les_sgs_verification/benchmark_case.json",
+    "published_report": "docs/P465W1_N05_LBM_LES_SGS.md",
+    "updated_path_consumers": [
+      "docs/P465W1_N05_LBM_LES_SGS.md",
+      "docs/capabilities/P465W1_N05_LBM_LES_SGS.json",
+      "app/backend/routers/sgs_les.py",
+      "tests/test_sgs_four_model_verification.py"
+    ],
+    "publication": "Report and figure URLs are retained. The report generator updates the same tracked report and capability record when invoked.",
+    "runtime_input_locations": [
+      "runs/sgs_les",
+      "artifacts/sgs_les"
+    ],
+    "output_location": "runs/sgs_les",
+    "dependencies": [
+      "Python 3",
+      "NumPy",
+      "Matplotlib",
+      "PyTorch",
+      "tensorlbm.turbulence.sgs_verification",
+      "tensorlbm.turbulence.spectral_dit",
+      "src/tensorlbm/turbulence/sgs_lbm.c"
+    ],
+    "source_verification": "AST comparison against the originals confirms only repository-root and command strings changed. Ruff formatting and removal of one unused import accompany entry into the benchmark lint scope."
+  },
+  "historical_evidence": {
+    "source_revision": "87f741f538f4ffa78292c04e7faa57e439d3639e",
+    "unchanged_figures": [
+      {
+        "path": "docs/figures/cbc_spectra_n64.png",
+        "size_bytes": 121136,
+        "sha256": "84a2d88e7fd6e7dc9337f94368f68fc24ac628b8dd1697bcf18eecd78c84968a",
+        "git_blob": "36d2cd9a516fcfecbb77cab2fac807f8291e2dc4"
+      },
+      {
+        "path": "docs/figures/dit_decay_n64.png",
+        "size_bytes": 86145,
+        "sha256": "51e77a778c6a8f42404475661da3fa6b1fe2f6eed107e03315fda74b4eec88d9",
+        "git_blob": "650dff542fac2dbf0428b6c080e4dd2be15a01f3"
+      },
+      {
+        "path": "docs/figures/tgv_dissipation.png",
+        "size_bytes": 136905,
+        "sha256": "9c6d140cfc18c10960d7342f032f9370d76ffa0fb4e8b471e8669e752c922111",
+        "git_blob": "703dd9bfc31f2908a453ba8beee28d74cb694c1d"
+      },
+      {
+        "path": "docs/figures/laminar_degeneracy.png",
+        "size_bytes": 46966,
+        "sha256": "731cb5df255e562cf633cb8179fa76a93663a55cdabd2bbdac72b4639a3d92c0",
+        "git_blob": "eb7c6602ce6a06ec541b1f7f7ae16059e55a0e01"
+      },
+      {
+        "path": "docs/figures/stokes_decay.png",
+        "size_bytes": 70523,
+        "sha256": "adb810db43d991ee413069fa1b74762de6477d27609aaa2779e50b1eee39be66",
+        "git_blob": "b2e4e929e7fa95720751c4f8a2cfcc0a61dff5b5"
+      },
+      {
+        "path": "docs/figures/delta_scaling.png",
+        "size_bytes": 57790,
+        "sha256": "bdf9a9acd93f884a9595935b15c0052bfe74ef944db210f3e6fd29153782ea47",
+        "git_blob": "9490a1bad21ca7fb18e72b272903441e71e626c4"
+      },
+      {
+        "path": "docs/figures/dit_grid_convergence.png",
+        "size_bytes": 67661,
+        "sha256": "568aaa2326a13a124654b9035f17f98611498a2167a7defa3806725e7915df59",
+        "git_blob": "54a75299bd0df679f3223791c64a6f44b8899fdf"
+      }
+    ],
+    "missing_original_run_inputs": [
+      "runs/sgs_les/report.json",
+      "runs/sgs_les/<per-arm JSON>",
+      "artifacts/sgs_les/report.json"
+    ],
+    "full_scientific_replay": "not_run"
+  },
+  "remaining_root_dependencies": {
+    "models": "Public SUBOFF checkpoint URL and original inference-input compatibility.",
+    "xval": "Active replay commands and published historical report URLs still require per-campaign retirement."
+  }
+}

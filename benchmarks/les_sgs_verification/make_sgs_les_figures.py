@@ -3,7 +3,7 @@
 
 Reads the campaign artefacts in ``runs/sgs_les`` and writes PNGs into
 ``runs/sgs_les/figures``.  Nothing is hand-typed: every curve comes from a JSON
-produced by ``scripts/run_sgs_les_campaign.py``.
+produced by ``benchmarks/les_sgs_verification/run_sgs_les_campaign.py``.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
 import matplotlib
@@ -60,8 +60,9 @@ def fig_cbc_spectra() -> str | None:
         ax.loglog(k_ref, e_ref, "ko", ms=4, label=f"CBC 1971 (tU0/M={st:g})")
         for model, res in got:
             entry = next(s for s in res["stations"] if abs(s["station"] - st) < 1e-9)
-            ax.loglog(entry["k1"], entry["E11"], "-", lw=1.3, color=COLORS[model],
-                      label=LABELS[model])
+            ax.loglog(
+                entry["k1"], entry["E11"], "-", lw=1.3, color=COLORS[model], label=LABELS[model]
+            )
         ax.set_xlabel(r"$k_1$ [1/m]")
         ax.set_ylabel(r"$E_{11}(k_1)$ [m$^3$/s$^2$]")
         ax.set_title(f"station tU0/M = {st:g}")
@@ -89,10 +90,15 @@ def fig_dit_decay() -> str | None:
     tk_cbc = 1.5 * np.asarray(ed["u1_sq"])
     for model, ts in curves:
         axes[0].plot(ts["t_star"], ts["tke"], "-", color=COLORS[model], label=LABELS[model])
-        axes[1].semilogy(ts["t_star"], ts["nut_over_nu"], "-", color=COLORS[model],
-                         label=LABELS[model])
-    axes[0].semilogy(t_cbc / (sd.CBC_PHYSICAL["M"] / sd.CBC_PHYSICAL["U0"]), tk_cbc, "ko",
-                     label="CBC 1971 (spectral integral)")
+        axes[1].semilogy(
+            ts["t_star"], ts["nut_over_nu"], "-", color=COLORS[model], label=LABELS[model]
+        )
+    axes[0].semilogy(
+        t_cbc / (sd.CBC_PHYSICAL["M"] / sd.CBC_PHYSICAL["U0"]),
+        tk_cbc,
+        "ko",
+        label="CBC 1971 (spectral integral)",
+    )
     axes[0].set_xlabel(r"$tU_0/M$")
     axes[0].set_ylabel(r"$k$ [m$^2$/s$^2$]")
     axes[0].set_ylim(1e-3, 3e-1)
@@ -125,8 +131,14 @@ def fig_grid_convergence() -> str | None:
             k = np.asarray(entry["k3"])
             e = np.asarray(entry["E3"])
             eta = r["config"]["eta_ref"]
-            axes[0].loglog(k * eta, e, ls, color=COLORS[model], lw=1.1,
-                           label=f"{model} n={n}" if model == "wale" else None)
+            axes[0].loglog(
+                k * eta,
+                e,
+                ls,
+                color=COLORS[model],
+                lw=1.1,
+                label=f"{model} n={n}" if model == "wale" else None,
+            )
             axes[1].loglog(k * eta, e, ls, color=COLORS[model], lw=1.1)
     if not any_data:
         plt.close(fig)
@@ -159,13 +171,24 @@ def fig_tgv() -> str | None:
     if not dns or not les:
         return None
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
-    axes[0].plot(dns["t"], dns["eps"], "k-", lw=2.0,
-                 label=f"spectral DNS {dns['n']}$^3$ (Re={dns['re']:.0f})")
+    axes[0].plot(
+        dns["t"],
+        dns["eps"],
+        "k-",
+        lw=2.0,
+        label=f"spectral DNS {dns['n']}$^3$ (Re={dns['re']:.0f})",
+    )
     for model, r in les:
-        axes[0].plot(r["t"], r["eps"], "-", color=COLORS[model],
-                     label=f"{LABELS[model]} n={r['n']}")
-        axes[1].plot(r["t"], np.asarray(r["eps_sgs"]) / np.maximum(np.asarray(r["eps"]), 1e-30),
-                     "-", color=COLORS[model], label=LABELS[model])
+        axes[0].plot(
+            r["t"], r["eps"], "-", color=COLORS[model], label=f"{LABELS[model]} n={r['n']}"
+        )
+        axes[1].plot(
+            r["t"],
+            np.asarray(r["eps_sgs"]) / np.maximum(np.asarray(r["eps"]), 1e-30),
+            "-",
+            color=COLORS[model],
+            label=LABELS[model],
+        )
     axes[0].plot(dns["t"], dns["eps"], "k.", ms=2)
     axes[0].set_xlabel(r"$t$")
     axes[0].set_ylabel(r"$\varepsilon(t)$")
@@ -195,8 +218,13 @@ def fig_laminar() -> str | None:
     floor = 1e-20
     for i, model in enumerate(models):
         vals = [max(deg["fields"][f]["models"][model]["nut_max"], floor) for f in fields]
-        ax.bar(np.arange(len(fields)) + i * width, vals, width,
-               color=COLORS[model], label=LABELS[model])
+        ax.bar(
+            np.arange(len(fields)) + i * width,
+            vals,
+            width,
+            color=COLORS[model],
+            label=LABELS[model],
+        )
     ax.set_yscale("log")
     ax.axhline(1e-9, color="k", ls="--", lw=1.0, label="gate 1e-9")
     ax.set_xticks(np.arange(len(fields)) + 0.4 - width / 2)
@@ -230,8 +258,9 @@ def fig_stokes() -> str | None:
         k = r0["k"]
         t = np.asarray(r0["t"])
         a0 = r0["amplitude"][0]
-        ax.semilogy(t, a0 * np.exp(-nu * k ** 2 * t), "k--", lw=1.0,
-                    label=r"exact $A e^{-\nu k^2 t}$")
+        ax.semilogy(
+            t, a0 * np.exp(-nu * k**2 * t), "k--", lw=1.0, label=r"exact $A e^{-\nu k^2 t}$"
+        )
     ax.set_xlabel("LBM step")
     ax.set_ylabel("shear-wave amplitude")
     ax.set_title("laminar Stokes shear wave: no spurious SGS viscosity")
@@ -271,8 +300,15 @@ def fig_delta_scaling() -> str | None:
 def main() -> int:
     FIGS.mkdir(parents=True, exist_ok=True)
     made = {}
-    for fn in (fig_cbc_spectra, fig_dit_decay, fig_grid_convergence, fig_tgv,
-               fig_laminar, fig_stokes, fig_delta_scaling):
+    for fn in (
+        fig_cbc_spectra,
+        fig_dit_decay,
+        fig_grid_convergence,
+        fig_tgv,
+        fig_laminar,
+        fig_stokes,
+        fig_delta_scaling,
+    ):
         p = fn()
         if p:
             made[fn.__name__] = p
