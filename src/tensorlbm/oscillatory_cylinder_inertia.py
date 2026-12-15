@@ -360,6 +360,7 @@ def run_arm(case: ArmCase, threads: int = 4, dtype: torch.dtype = torch.float64)
     f_mem: list[float] = []
     f_trac: list[float] = []
     u_mean: list[float] = []
+    rho_sum: list[float] = []
     t0 = __import__("time").time()
     for step in range(1, n_steps + 1):
         t = float(step)
@@ -377,7 +378,9 @@ def run_arm(case: ArmCase, threads: int = 4, dtype: torch.dtype = torch.float64)
         ts.append(t)
         f_mem.append(float(fx))
         f_trac.append(ftx)
-        u_mean.append(float((rho * ux)[fluid].sum()) / float(rho[fluid].sum()))
+        rs = float(rho[fluid].sum())
+        u_mean.append(float((rho * ux)[fluid].sum()) / rs)
+        rho_sum.append(rs)
     wall = __import__("time").time() - t0
 
     t_meas = float(measure_start)
@@ -432,8 +435,8 @@ def run_arm(case: ArmCase, threads: int = 4, dtype: torch.dtype = torch.float64)
         "estimator_spread_pct": abs(kpi["E1_mem_area"]["C_I"] - kpi["E2_trac_area"]["C_I"]),
         "stability_ok": bool(all(math.isfinite(v) for v in f_mem + f_trac)),
     }
-    trace = {"t": ts, "F_mem": f_mem, "F_trac": f_trac, "U": u_mean, "omega": omega,
-             "a0": a0, "A_solid": geo["n_solid"]}
+    trace = {"t": ts, "F_mem": f_mem, "F_trac": f_trac, "U": u_mean, "rho_sum": rho_sum,
+             "omega": omega, "a0": a0, "A_solid": geo["n_solid"]}
     return result, trace
 
 
