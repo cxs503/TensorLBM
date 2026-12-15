@@ -2,13 +2,13 @@
 """Build and post the paper-grade report for GAP-LBM-T5-ICE-COUPLING round 1.
 
 Every number in the report body is read from ``runs/three_way_interface3d/gates.json``
-(written by ``scripts/three_way_interface3d_gates.py``) — nothing is transcribed by hand.
+(written by ``development/verification/three_way_interface3d_r1/three_way_interface3d_gates.py``) — nothing is transcribed by hand.
 Figures are embedded as base64 PNGs produced by the gate driver.
 
 Run::
 
-    PYTHONPATH=src python scripts/three_way_interface3d_report.py            # build + post
-    PYTHONPATH=src python scripts/three_way_interface3d_report.py --dry-run   # build only
+    PYTHONPATH=src python development/verification/three_way_interface3d_r1/three_way_interface3d_report.py            # build + post
+    PYTHONPATH=src python development/verification/three_way_interface3d_r1/three_way_interface3d_report.py --dry-run   # build only
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ import json
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 GATES = ROOT / "runs" / "three_way_interface3d" / "gates.json"
 
 
@@ -97,7 +97,7 @@ T1 多相在负知识账本中仍为 L1（MCMP 分层 Poiseuille 伪流未能达
     `staggered_spectral_radius` / `march_one_dof`（闭式 3×3 递推谱半径 + 时间推进双路对照）。
 - **结构腿**：复用 `src/tensorlbm/beam_fem.py`（Hermite Euler–Bernoulli，静力/特征值），
   不新写求解器，避免"造一个没人验证过的 FEM"。
-- **门禁驱动**：`scripts/three_way_interface3d_gates.py`（8 门，写 JSON/CSV/5 图/生成表）。
+- **门禁驱动**：`development/verification/three_way_interface3d_r1/three_way_interface3d_gates.py`（8 门，写 JSON/CSV/5 图/生成表）。
 - **单测**：`tests/test_three_way_interface3d.py`（14 条不变量测试，{res['meta']['runtime_s']:.1f}s 级）。
 
 关键量均为程序化注入（`runs/three_way_interface3d/gates.json`），本报告正文由脚本读取生成。
@@ -188,12 +188,12 @@ T1 多相在负知识账本中仍为 L1（MCMP 分层 Poiseuille 伪流未能达
 
 ```bash
 # {g['meta']['repro_cmd']}
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python scripts/three_way_interface3d_gates.py
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python development/verification/three_way_interface3d_r1/three_way_interface3d_gates.py
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python -m pytest tests/test_three_way_interface3d.py -q
 ```
 
 - 工件：`runs/three_way_interface3d/gates.json`、`gates.csv`、`figures/*.png`（5 张）、
-  `docs/generated/GAP-LBM-T5-ICE-COUPLING_gate_tables.md`（生成表，零手抄）。
+  `runs/three_way_interface3d/GAP-LBM-T5-ICE-COUPLING_gate_tables.md`（生成表，零手抄）。
 - 已识别失败模式与缓解：附加质量失稳（守卫 + 松弛界）、接口力矩丢失（一致投影，
   对照测得 O(h)）、虚假接口做功（转置算子 + 账本）、时钟漂移（`CouplingClock.check`）、
   补片/边界外 marker 夹取（记录为边界局限）、积分欠分辨（多分辨率 + 观测阶）。
@@ -259,12 +259,12 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python -m pytest tests/t
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--out", default="/tmp/report.json")
+    ap.add_argument("--out", type=Path, default=GATES.with_name("report.json"))
     args = ap.parse_args()
 
     res = json.loads(GATES.read_text())
     payload = build(res)
-    Path(args.out).write_text(json.dumps(payload))
+    args.out.write_text(json.dumps(payload))
     print(f"built {args.out}: {len(payload['markdown'])} chars markdown, "
           f"{len(payload['figures'])} figures, gates={res['summary']['all_pass']}")
     if args.dry_run:

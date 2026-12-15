@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [round-1 interface tool ledger](migrations/m15659-interface3d-report-tools-2026-12-16.json)
+archives the load-exchange gate driver and report publisher together, keeps
+the published audit and tables accessible and records the offline comparison.
+
 The [P465W1-N05 SGS verification ledger](migrations/p465w1-n05-sgs-les-campaign-2026-12-15.json)
 places the campaign and its report tools in the benchmark registry, with seven original
 figures at their published URLs and the missing original run inputs recorded.
@@ -454,7 +458,7 @@ record. The case retains its published paths and lists the missing raw runs.
 | `models/` | Split by role | The [model-unit input ledger](migrations/model-unit-inputs-2026-11-23.json) maps regression units to `benchmarks/model_units/`. Retain the published SUBOFF checkpoint at its existing path until its retrieval and runtime compatibility are verified for retirement. |
 | `notebooks/` | `examples/notebooks/` | Quickstart and its Colab entry. |
 | `papers/` | `docs/`, `benchmarks/` or `development/` | Retired by the [papers migration ledger](migrations/papers-root-retirement-2026-11-22.json): 35 tracked assets moved to SUBOFF benchmark evidence or published report ownership; active path consumers were updated and unresolved external evidence gaps remain explicit. |
-| `phase-field-entry/` | `development/verification/phase-field-entry/` | Preserve the complete Model H research snapshot and its internal layout. The [retirement ledger](migrations/phase-field-entry-root-retirement-2026-12-16.json) records the original tree, pinned links and legacy host dependencies. |
+| `phase-field-entry/` | `development/verification/phase-field-entry/` | Preserve the complete NumPy Model H snapshot and its internal layout. The [retirement ledger](migrations/phase-field-entry-root-retirement-2026-12-16.json) pins the former tree, and the [maintained solver guide](../modelh_entry.md) links to the preserved reference evidence. |
 | `raw/` | Retire | The [diagnostic duplicate ledger](migrations/drop-entry-raw-root-retirement-2026-11-23.json) maps the four byte-identical files back to their benchmark owners. |
 | `references/` | `benchmarks/air_layer_drag/reference/` | Air-layer reference JSON shared by the campaign and literature checker. The [script data ledger](migrations/scripts-data-retirement-2026-11-23.json) records the retirement of `scripts/data/`. |
 | `regression_rules/` | `tests/fixtures/regression_rules/` | Preserve the machine-readable contracts. |
@@ -707,6 +711,10 @@ The [historical report/audit helper ledger](migrations/historical-report-audit-t
 The [MRT source fingerprint follow-up](migrations/mrt-source-lock-m23186-2026-12-16.json)
 records the evidence-path change and the CPU comparison used to update the
 D3Q19 source fingerprint after the m23186 migration.
+
+The [m7455 superhydrophobic report ledger](migrations/m7455-superhydrophobic-report-2026-12-16.json)
+archives the renderer under development, restores the four analytical figure
+links at the published report URL and records matching regenerated outputs.
 
 The [incomplete XVAL archive discovery ledger](migrations/xval-incomplete-archive-discovery-2026-12-01.json) links the last unassociated XVAL files to explicitly incomplete historical case records or the existing layered-Poiseuille case. Missing raw evidence and compatibility blockers remain; none of the historical audit extracts are registered as measured results.
 

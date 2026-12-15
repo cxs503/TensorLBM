@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "base_commit": "b789262a138d5d2df3bcc805d0564d5abeba1c97",
-  "base_tree": "295aa5999fffe7969c80549aa82d3a54208a79d3",
+  "base_commit": "521d7ed940c1115bc68789d49f4a8a39ba41ada0",
+  "base_tree": "2b70388dbe929a9988c628c7b44c58394dd8f422",
   "main_top_level_directories": [
     ".github",
     "app",
@@ -34,7 +34,7 @@
   "retired_top_level_directories": [
     "phase-field-entry"
   ],
-  "original_and_candidate_study_tree": "ae943f7a9d3bb3b92fe61bc6eb463e8d664e7612",
+  "original_and_candidate_study_tree": "3f3ede0aa8bf8e464e70987e5dbfae0db28d987d",
   "entries": [
     {
       "old_path": "phase-field-entry/.gitignore",
@@ -47,10 +47,10 @@
     {
       "old_path": "phase-field-entry/README.md",
       "new_path": "development/verification/phase-field-entry/README.md",
-      "git_blob": "1d5d69bc427045f89b5f0ab129a0d56ce7ee6551",
+      "git_blob": "607b3522f98e81900b2d02d28322f0e64920775a",
       "mode": "100644",
-      "sha256": "fecac32f219a49e8d554c046d9e6d77cf3912af35e6ec8a22a22563af733a0fc",
-      "bytes": 5608
+      "sha256": "4f7b7c091519cba56ec20bb4fa0211f399321ac0dca251c695813da94540bbbc",
+      "bytes": 7270
     },
     {
       "old_path": "phase-field-entry/bench_dambreak.py",
@@ -645,6 +645,14 @@
       "bytes": 3515
     },
     {
+      "old_path": "phase-field-entry/results/refactor_regression.png",
+      "new_path": "development/verification/phase-field-entry/results/refactor_regression.png",
+      "git_blob": "530b56ddb26e54319abf83d7543337630ad47043",
+      "mode": "100644",
+      "sha256": "f6cef9d803ddca0b9bc4c05210b53dee1aefdf3e74d38e95a33d85a6f5098fea",
+      "bytes": 85754
+    },
+    {
       "old_path": "phase-field-entry/results/slam1d.json",
       "new_path": "development/verification/phase-field-entry/results/slam1d.json",
       "git_blob": "d392bee9664613fa351299f3a80cf1eba6ab4455",
@@ -683,13 +691,13 @@
     ".json": 15,
     ".log": 10,
     ".md": 1,
-    ".png": 11,
+    ".png": 12,
     ".py": 21,
     ".txt": 19
   },
   "compatibility": {
-    "former_tree_pinned_url": "https://github.com/cxs503/TensorLBM/tree/b789262a138d5d2df3bcc805d0564d5abeba1c97/phase-field-entry",
-    "former_readme_pinned_url": "https://github.com/cxs503/TensorLBM/blob/b789262a138d5d2df3bcc805d0564d5abeba1c97/phase-field-entry/README.md",
+    "former_tree_pinned_url": "https://github.com/cxs503/TensorLBM/tree/521d7ed940c1115bc68789d49f4a8a39ba41ada0/phase-field-entry",
+    "former_readme_pinned_url": "https://github.com/cxs503/TensorLBM/blob/521d7ed940c1115bc68789d49f4a8a39ba41ada0/phase-field-entry/README.md",
     "current_historical_study": "development/verification/phase-field-entry/README.md",
     "working_directory": "development/verification/phase-field-entry",
     "dependency_file": "development/verification/phase-field-entry/requirements.txt",
@@ -707,8 +715,29 @@
   },
   "verification": {
     "byte_and_mode_equivalence": "Identical Git subtree and SHA-256 for every tracked file. Python syntax, JSON decoding, DOCX archive integrity and PNG signatures were checked.",
-    "tracked_consumer_scan": "git grep -n phase-field-entry HEAD -- ':!phase-field-entry' exited 1 with no matches. The study's working-directory-relative paths were preserved. External consumers of the old branch-tip URL were not independently enumerated.",
-    "archive_scope": "The snapshot contains experimental Model H solvers, work notes, numerical claims and manuscripts. It is separate from the installable solver and formal benchmark registry. The original manuscripts and recorded evidence retain their bytes.",
+    "tracked_consumer_scan": "The maintained Model H guide now links to the archived README, hydrostatic JSON and refactor comparison image. Two source/test docstrings mention the original study by name and contain no filesystem lookup. External consumers of the former branch-tip URL were not independently enumerated.",
+    "archive_scope": "The NumPy research snapshot contains experimental solvers, work notes, recorded numerical claims and manuscripts. The maintained counterpart stays at src/tensorlbm/modelh_entry. The relocation changes neither solver implementation nor recorded evidence.",
     "scientific_rerun": "Deferred. The original absolute host paths and the untracked generated mh_results inputs remain unresolved. Use a disposable copy for future reruns."
+  },
+  "concurrent_update": {
+    "initial_pr_head": "b31966deef83667e2826153b5daec060af9aff00",
+    "modelh_port_commit": "bb5ef487467b6ac7dc17d35cc960f9de1c13e457",
+    "preserved_new_files": [
+      "phase-field-entry/results/refactor_regression.png"
+    ],
+    "preserved_updated_files": [
+      "phase-field-entry/README.md"
+    ],
+    "published_guide": {
+      "path": "docs/modelh_entry.md",
+      "base_sha256": "a6f0283d55faa9d1087fdf879dc8288d121c270ab81d9ef968d0fbcefd96d041",
+      "candidate_sha256": "890886545f20a3fb789aebef12a14bf3df7f4f7af649b49466dcf6e0acd249b7",
+      "validated_archive_links": [
+        "../development/verification/phase-field-entry/README.md",
+        "../development/verification/phase-field-entry/README.md",
+        "../development/verification/phase-field-entry/results/bench_hydro.json",
+        "../development/verification/phase-field-entry/results/refactor_regression.png"
+      ]
+    }
   }
 }
