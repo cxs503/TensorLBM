@@ -1,5 +1,5 @@
 {
-  "mission_id": "m32334",
+  "mission_id": "m32340",
   "round": 2,
   "verdict": "PASS",
   "ref": {
@@ -25,5 +25,5 @@
     "tests/test_lattice.py",
     "tests/test_simulation.py"
   ],
-  "notes": "R1 FAIL root cause: the D2Q9 weights were stored as float32; when promoted to float64 they sum to 1 + 7.45e-9 instead of exactly 1, injecting ~7.45e-9/tau of mass per collision step (1.08e-5 relative drift over 1000 steps). The standard D2Q9 BGK equilibrium DOES conserve mass exactly (sum f_i^eq = rho); the R1 note attributing the drift to the 'second-order equilibrium approximation' was incorrect. Fix: store D2Q9.w at float64 (exact rationals 4/9, 1/9, 1/36 sum to exactly 1 in float64); also build the TGV initial-condition grid in float64 so the zero-mean-momentum property holds to machine precision. R2 result: mass drift 8.02e-14, momentum drift 6.71e-14, both < 1e-10 (PASS). Regression tests: tests/test_lattice.py::test_equilibrium_conserves_mass_machine_precision_f64 (old weights fail at 7.45e-9, new pass at 3.3e-16) and tests/test_simulation.py::TestLBMSimulationConservationTGV (100-step TGV drift < 1e-10)."
+  "notes": "R2 independent verification (m32340, re-run on merged agent/m32334 worktree): D2Q9 BGK Taylor-Green vortex decay in a doubly-periodic 64x64 box (Re=100, U0=0.1, tau=0.692, 1000 steps, float64). Ref values are the fundamental conservation targets: (a) total mass drift = 0 (periodic LBM conserves sum of populations exactly — collision preserves sum f_i when sum f_i^eq = rho, and periodic streaming is a pure permutation; Kruger et al. 2017 §3.5); (b) total momentum drift = 0 (TGV has zero mean momentum by construction; Taylor & Green 1937). Got: mass drift 8.02e-14, momentum drift 6.71e-14 — both at float64 rounding level, 4 orders below the 1e-10 machine-precision tolerance -> PASS. Independent checks: float64 D2Q9 weights sum to exactly 1.0 (float32 store sums to 1 + 7.45e-9, the R1 FAIL root cause); per-cell equilibrium mass error 3.3e-16; streaming preserves total mass exactly. Regression: tests/test_lattice.py + tests/test_simulation.py (35 passed, 1 skipped)."
 }
