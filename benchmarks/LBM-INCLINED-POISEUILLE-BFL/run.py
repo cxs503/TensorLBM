@@ -111,8 +111,12 @@ def validate_geometry(nx: int, ny: int, m: float, H: float) -> dict:
             f"H*sqrt(1+m^2) = {vert_sep:.6g} >= ny = {ny}; the band overlaps "
             f"itself on the torus. Increase ny (keeping m*nx = k*ny)."
         )
-    return {"closure_ratio": float(ratio), "closure_k": int(k),
-            "vertical_separation": float(vert_sep), "fit_margin": float(ny - vert_sep)}
+    return {
+        "closure_ratio": float(ratio),
+        "closure_k": int(k),
+        "vertical_separation": float(vert_sep),
+        "fit_margin": float(ny - vert_sep),
+    }
 
 
 def setup_channel(nx: int, ny: int, m: float, H: float):
@@ -183,9 +187,7 @@ def run_arm(
         f_pre = collide_bgk(f, tau) + src
         f_st = stream(f_pre)
         if arm == "bfl":
-            return interpolated_bounce_back_2d(
-                f_st, f_pre, sdf, solid, wall_velocity=wall_velocity
-            )
+            return interpolated_bounce_back_2d(f_st, f_pre, sdf, solid, wall_velocity=wall_velocity)
         return bounce_back_cells(f_st, solid)
 
     # physical velocity along the wall tangent: u_t = (sum f c / rho - F/2) . t
@@ -251,9 +253,7 @@ def run_arm(
     # stationarity: relative change of u_max over the tracked window
     if len(u_max_hist) >= 2:
         u_max_arr = torch.tensor(u_max_hist, dtype=DT)
-        stationarity_rel = float(
-            (u_max_arr.max() - u_max_arr.min()) / u_max_arr.mean()
-        )
+        stationarity_rel = float((u_max_arr.max() - u_max_arr.min()) / u_max_arr.mean())
     else:
         stationarity_rel = 0.0
 
@@ -291,12 +291,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--G", type=float, default=1e-5)
     p.add_argument("--steps", type=int, default=40000)
     p.add_argument("--arm", type=str, default="bfl,staircase")
-    p.add_argument("--track", type=int, default=2000,
-                   help="track u_max over the last N steps for stationarity")
-    p.add_argument("--out", type=str,
-                   default="runs/LBM-INCLINED-POISEUILLE-BFL/results.json")
-    p.add_argument("--test", action="store_true",
-                   help="quick smoke test (small valid grid, few steps)")
+    p.add_argument(
+        "--track", type=int, default=2000, help="track u_max over the last N steps for stationarity"
+    )
+    p.add_argument("--out", type=str, default="runs/LBM-INCLINED-POISEUILLE-BFL/results.json")
+    p.add_argument(
+        "--test", action="store_true", help="quick smoke test (small valid grid, few steps)"
+    )
     args = p.parse_args(argv)
 
     if args.test:
@@ -319,8 +320,15 @@ def main(argv: list[str] | None = None) -> int:
         for arm in arms:
             print(f"Running H={H:g}, arm={arm} ...", flush=True)
             r = run_arm(
-                args.nx, args.ny, args.slope, H, args.tau, args.G,
-                args.steps, arm, track_from=args.steps - args.track,
+                args.nx,
+                args.ny,
+                args.slope,
+                H,
+                args.tau,
+                args.G,
+                args.steps,
+                arm,
+                track_from=args.steps - args.track,
             )
             key = f"H{int(H)}_{arm}"
             results[key] = r

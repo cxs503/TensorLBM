@@ -20,11 +20,12 @@ class TestEquilibrium:
         f = equilibrium(rho, u)
         assert f.shape == (ny, nx, 9)
 
-    def test_dtype_matches_input(self) -> None:
-        rho = torch.ones((4, 5), dtype=torch.float64)
-        u = torch.zeros((4, 5, 2), dtype=torch.float64)
+    @pytest.mark.parametrize("dtype", [torch.float32, torch.float64])
+    def test_dtype_matches_input(self, dtype: torch.dtype) -> None:
+        rho = torch.ones((4, 5), dtype=dtype)
+        u = torch.zeros((4, 5, 2), dtype=dtype)
         f = equilibrium(rho, u)
-        assert f.dtype == torch.float64
+        assert f.dtype == dtype
 
     def test_weights_sum_to_one_per_cell(self) -> None:
         """f summed over the 9 directions at zero velocity must equal rho."""

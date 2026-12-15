@@ -1,0 +1,109 @@
+{
+  "main_revision": "575bf0d129d65fb6cf1969c5cdf44e5de9a0513e",
+  "main_tree": "b78cbd1b4094b528d8b1932ee8d12800e7328259",
+  "source_prs": [
+    3499,
+    3511
+  ],
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "archived_r1": [
+    {
+      "from": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/verdict.json",
+      "to": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/evidence/m32222/verdict.json",
+      "prior_revision": "b00fab2295bcd9d029c31935a5f382f212a88bff",
+      "original_git_blob": "5c535563b07c4b1c1b3c0f866f8756327f0913f6",
+      "sha256": "3cc1db7eab661c6981a6283c6faf1ff2132f71ab218b95c7ee09e11e6786d98a",
+      "byte_identical": true
+    },
+    {
+      "from": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/run.py",
+      "to": "development/verification/inclined-poiseuille-bfl/m32222_run.py.txt",
+      "prior_revision": "b00fab2295bcd9d029c31935a5f382f212a88bff",
+      "original_git_blob": "9b42e9b1862831c1727638a35773232d5b8ab98e",
+      "sha256": "f471ead5c1a7189e30c1f02e2535c2f2c8f8ab54f80ac1aa4265c604ac8f987e",
+      "byte_identical": true
+    }
+  ],
+  "preserved_r2_assets": [
+    {
+      "path": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/case.json",
+      "sha256": "7861380ddda6f71bec9f6a5b871cdc963870b1bab5d07295be4e954d414ba0c2"
+    },
+    {
+      "path": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/REPORT_R2.md",
+      "sha256": "21c2dd27a7dc87127a6f581718098032c79f3d20cf2d5284b0ea2bd57d0439ef"
+    },
+    {
+      "path": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/verdict.json",
+      "sha256": "58a486ac66dbd0306106f9ad520764a5de003a464afbd5b66991d7822aa8c9b1"
+    }
+  ],
+  "static_repairs": [
+    {
+      "path": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/run.py",
+      "original_git_blob": "a36db9e4ce2389ed57ad848b11b7ab2c851413aa",
+      "before_sha256": "97eed409e57d57066187b2805941a50eba8fbdc5f3f9994f80da383d2f26df32",
+      "after_sha256": "c26b3f7c6d87518d0dc0ac2ee3cf8d6a1307877e3872c3b8eb265a67c78178dc"
+    },
+    {
+      "path": "tests/test_bench_lbm_inclined_poiseuille_bfl_geometry.py",
+      "original_git_blob": "bb6ede168df41f87310a1e201fab1a7955017594",
+      "before_sha256": "d7e9dfa6dc7476e953d395524fb7076f22d01062d175b5acbdd240f6b6a0d28e",
+      "after_sha256": "8a7e42e1bbd272542332612be2f829f8838fd12c6166ba9efcc039404b577e75"
+    }
+  ],
+  "missing_original_r2_paths": [
+    "runs/LBM-INCLINED-POISEUILLE-BFL/results_bfl_long.json",
+    "runs/LBM-INCLINED-POISEUILLE-BFL/results_med.json",
+    "runs/LBM-INCLINED-POISEUILLE-BFL/results_m0.json"
+  ],
+  "dependencies": [
+    "tensorlbm.solver",
+    "tensorlbm.boundary",
+    "PyTorch"
+  ],
+  "retained_compatibility": {
+    "case": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/case.json",
+    "entry": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/run.py",
+    "r2_report": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/REPORT_R2.md",
+    "r2_verdict": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/verdict.json",
+    "historical_r2_command": "The current #3511 geometry check rejects this recorded nonclosing grid."
+  },
+  "validation_scope": "Preserved Git bytes and AST parity after lint cleanup; current scientific acceptance not evaluated.",
+  "concurrent_ci_regression": {
+    "source_pr": 3506,
+    "first_observed_job": "https://github.com/cxs503/TensorLBM/actions/runs/49492922377/job/152363766143",
+    "failed_test": "tests/test_constants.py::TestD2Q9Weights::test_w_dtype",
+    "cause": "The test expected float32 storage after the already merged FP64 quadrature change.",
+    "repair": "Check FP64 storage and verify the equilibrium respects both float32 and float64 input dtypes.",
+    "solver_sha256_unchanged": "57fc5c322ac505620b16197312959f8cd865b9a8bf295fffffd4757d7b13b644"
+  }
+}

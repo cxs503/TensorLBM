@@ -415,6 +415,10 @@ The [SUBOFF checkpoint inspector ledger](migrations/suboff-checkpoint-inspectors
 
 The [m32222 inclined Poiseuille ledger](migrations/m32222-inclined-poiseuille-root-file-2026-12-15.json) archives the loose root development patch and links the unchanged failed benchmark verdict and case protocol from the registry.
 
+The [inclined Poiseuille R2 intake](migrations/inclined-poiseuille-r2-intake-2026-12-15.json)
+preserves the original R1 runner and verdict beside the separate failed R2
+record. The case retains its published paths and lists the missing raw runs.
+
 ## Existing first-level directory disposition
 
 | Existing directory | Target | Constraint or decision |
