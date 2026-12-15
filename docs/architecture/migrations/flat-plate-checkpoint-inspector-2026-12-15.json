@@ -41,9 +41,9 @@
       "original_git_blob": "c75d8b60174f5b0094ea4faa9e79f289f304278c",
       "original_sha256": "1b993db5777a01d8d37a417ac29dbc37ffd7d7dc38525d94ae352978b0df8f85",
       "original_url": "https://github.com/cxs503/TensorLBM/blob/136d644a5ced14a320496ce6e61afd0cff8d953d/scripts/inspect_flat_plate_wall_checkpoint.py",
-      "candidate_git_blob": "b02ebf8dd61f6ac7a6678a48c3f9ef816c1714fa",
-      "candidate_sha256": "9e2c2ca6b20905bb18eb7a94c2c3e7256aa8fdfc5a9ced7dd8dffd44b2c6ba9f",
-      "change": "Adjust the checkout-root lookup for the new directory depth.",
+      "candidate_git_blob": "968e64ee271899fad363cb0947a4bb786258cce7",
+      "candidate_sha256": "f93b1746c2da74f1d883dac21b7d8cb5a9831a1602d3e45b8aceadeaa47e1baf",
+      "change": "Adjust the checkout-root lookup and format the relocated file for the benchmark Ruff scope.",
       "runtime_dependencies": [
         "Python",
         "PyTorch",
@@ -73,6 +73,8 @@
     "checkout_test": "Moved CLI invoked outside the checkout with PYTHONPATH unset.",
     "checkpoint_bytes_unchanged": true,
     "focused_test_result": "19 passed across the checkpoint inspector and the archived GitLab gate corpus.",
-    "scientific_replay": "Pending matching original V4/V5 run checkpoints. The small equilibrium checkpoint tests CLI compatibility."
+    "scientific_replay": "Pending matching original V4/V5 run checkpoints. The small equilibrium checkpoint tests CLI compatibility.",
+    "ast_equal_after_checkout_root_normalization": true,
+    "original_pr_head_lint_job": "https://github.com/cxs503/TensorLBM/actions/runs/49442684532/job/152195841892"
   }
 }
