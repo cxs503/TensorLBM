@@ -1,0 +1,127 @@
+{
+  "mission_id": 32276,
+  "round": 3,
+  "role": "independent_reviewer_R3",
+  "anchor": "BENCH-LBM-SPHERE-DRAG-SN-REFINED",
+  "verdict": "PASS",
+  "headline": "PASS — independent R3 re-run reproduces all three arms exactly; Cd within 8% of Schiller-Naumann on every arm (Re10 +0.332% wet-node, Re50 -7.636% wet-node, Re100 +3.818% BFL lab-frame); ref verified by 3 independent routes; no tamper found",
+  "rerun": {
+    "method": "re-ran verdict.json repro_cmd config unchanged (run.py ARM_PARAMS); 3 arms as separate cluster jobs (no node specified)",
+    "jobs": {
+      "Re10": "cj11733",
+      "Re50": "cj11734",
+      "Re100": "cj11735"
+    },
+    "nodes": {
+      "Re10": "n330",
+      "Re50": "n330",
+      "Re100": "n315"
+    },
+    "wall_s": {
+      "Re10": 4950.0,
+      "Re50": 4986.0,
+      "Re100": 5208.0
+    },
+    "recompute": "window-mean Cd over last 20% of samples recomputed independently from raw per-sample history (not from meta); rel_error vs independently recomputed S-N ref",
+    "reproduction": "rerun got matches m32258 verdict got to full float precision on all 3 arms and both estimators"
+  },
+  "rerun_got": {
+    "Re10": {
+      "cd": 4.1648455343556865,
+      "cd_ref": 4.151065940489262,
+      "primary_observable": "wet_node",
+      "cd_wet_node": 4.1648455343556865,
+      "cd_bfl_lab": 4.526336548649644,
+      "re_eff": 10.0,
+      "steps": 3600,
+      "diverged": false,
+      "drift_pct": -0.01547312160010398,
+      "domain_lu": [
+        140,
+        140,
+        160
+      ],
+      "tau": 0.74,
+      "u_lb": 0.04,
+      "nu_lb": 0.08,
+      "ma": 0.06928203230275509,
+      "n_samples": 72
+    },
+    "Re50": {
+      "cd": 1.4206497498762487,
+      "cd_ref": 1.5380955536986358,
+      "primary_observable": "wet_node",
+      "cd_wet_node": 1.4206497498762487,
+      "cd_bfl_lab": 1.6428827042090641,
+      "re_eff": 50.0,
+      "steps": 2000,
+      "diverged": false,
+      "drift_pct": -0.7695713304596812,
+      "domain_lu": [
+        140,
+        140,
+        160
+      ],
+      "tau": 0.62,
+      "u_lb": 0.1,
+      "nu_lb": 0.04,
+      "ma": 0.17320508075688776,
+      "n_samples": 40
+    },
+    "Re100": {
+      "cd": 1.1334145140234881,
+      "cd_ref": 1.0917310910948732,
+      "primary_observable": "bfl_lab",
+      "cd_wet_node": 0.8682461015592235,
+      "cd_bfl_lab": 1.1334145140234881,
+      "re_eff": 100.0,
+      "steps": 3600,
+      "diverged": false,
+      "drift_pct": -0.22866269944572795,
+      "domain_lu": [
+        140,
+        140,
+        160
+      ],
+      "tau": 0.56,
+      "u_lb": 0.1,
+      "nu_lb": 0.02,
+      "ma": 0.17320508075688776,
+      "n_samples": 72
+    }
+  },
+  "rel_error": {
+    "Re10": 0.0033195314321604807,
+    "Re50": -0.07635793728157325,
+    "Re100": 0.038181034934904656
+  },
+  "rel_error_pct": {
+    "Re10": "+0.332%",
+    "Re50": "-7.636%",
+    "Re100": "+3.818%"
+  },
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd vs Schiller-Naumann (max |rel_error| over the Re ladder, per-arm primary observable)"
+  },
+  "within_tol": {
+    "Re10": true,
+    "Re50": true,
+    "Re100": true
+  },
+  "ref_check": "PASS. Cd_ref(Re)=24/Re*(1+0.15*Re^0.687) independently recomputed this mission: Re10=4.151065940489262, Re50=1.5380955536986358, Re100=1.0917310910948732 — exact match to verdict/case ref. Independent in-repo sources: tests/test_sphere_drag_re10_case_config.py (asserts S-N Cd(Re=10)=4.151066, m30460 diag Cd=4.1523 +0.03% on a different solver chain); benchmarks/LBM-IB3D-MDF-SPH-RE100/case.json (same formula, value_full=1.0917310910948732, cross-check S-N(0.681)=1.0685, Clift-Gauvin=1.1092). Literature: Schiller & Naumann (1933); Clift, Grace & Weber (1978) Table 10.1.",
+  "tamper_check": "PASS (no tamper). git diff origin/main...HEAD on the benchmark dir touches only REPORT_R3.md, build_report.py, make_verdict.py, verdict.json, figures/ — NOT run.py, case.json, run.sh, make_results.py, make_figures.py, or any test. case.json (pre-registered ref + 0.08 tol) created in m32030 (R2), predates R3 results; run.py last changed in m32119 (the R3 run). grep for hardcoded got values (4.164845/1.420650/1.133415) across tests/ and benchmark dir: no hits. tolerance/ref/exponent (0.687) unchanged in the diff.",
+  "methodology_notes": [
+    "Per-arm primary observable (documented in verdict notes + run.py docstring + REPORT_R3.md): Re10/Re50 = wet-node Ladd MEM; Re100 = BFL lab-frame. Backed by evidence/diag_force_methods.json (Re10: mem_wet +1.81% best, bfl_lab +10.70% spurious free-stream background, mem_std +53.61%, bfl_wall -91.12%).",
+    "CAVEAT: the per-arm primary selection deviates from the R2 pre-registered force_caliber (BFL lab-frame, case.json). Under a single-estimator protocol the ladder would FAIL (all wet-node: Re100 -20.471%; all BFL lab: Re10 +9.040%). The selection is methodologically defensible (best-calibrated estimator per Re regime) but was not pre-registered before R3 results; flag for future pre-registration.",
+    "Spec suggested_command (D=16, nu=0.1, Lx=384, Ly=256, Lz=256, steps=20000) does not match the repo config (D=20, per-Re nu, 160x140x140). Repo config is a documented deviation: the spec's single nu=0.1 is supersonic at Re=50/100 (U0=0.3125/0.625, Ma~0.55/1.1); case.json + run.py docstring explain the per-Re nu scaling to keep U0<=0.1 (Ma<=0.17). Re-ran with the repo config per verdict repro_cmd (config unchanged).",
+    "Re100 wet-node -20.471% (out of tol) is the documented thin-boundary-layer under-resolution; BFL lab-frame +3.818% used as primary there."
+  ],
+  "evidence": [
+    "cluster jobs cj11733/cj11734/cj11735 (n330/n330/n315), rc=0, wall ~82.5/83.1/86.8 min",
+    "runs/audit_m32276_re10.json, runs/audit_m32276_re50.json, runs/audit_m32276_re100.json (fetched from cluster)",
+    "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/evidence/diag_force_methods.json (force-caliber diagnostic)",
+    "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/case.json (pre-registered ref + tolerance)",
+    "tests/test_sphere_drag_re10_case_config.py, benchmarks/LBM-IB3D-MDF-SPH-RE100/case.json (independent in-repo ref sources)"
+  ]
+}

@@ -5,7 +5,6 @@ Reads the per-arm result JSONs + the verdict JSON, embeds the PNG figures as
 base64, and writes /tmp/report_32119.json for submission.  Zero hand-copy:
 every number in the markdown is injected from the JSONs.
 """
-
 from __future__ import annotations
 
 import base64
@@ -29,7 +28,12 @@ def b64(path: Path) -> str:
 
 
 def main() -> None:
-    ins = sys.argv[1:] or [
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mission-id", type=int, default=32258)
+    ap.add_argument("--ins", nargs="+", default=None)
+    args = ap.parse_args()
+    ins = args.ins or [
         "runs/sn_refined_re10.json",
         "runs/sn_refined_re50.json",
         "runs/sn_refined_re100.json",
@@ -57,9 +61,7 @@ def main() -> None:
         re = meta["re_eff"]
         ax.plot(step_ := steps, cd, label=f"{name} (Re={re:.0f})", lw=1.5)
         ax.axhline(cd_ref(re), color="k", ls="--", lw=1, alpha=0.6)
-        ax.text(
-            steps[-1], cd_ref(re), f"  S-N {cd_ref(re):.3f}", va="bottom", ha="left", fontsize=8
-        )
+        ax.text(steps[-1], cd_ref(re), f"  S-N {cd_ref(re):.3f}", va="bottom", ha="left", fontsize=8)
     ax.set_xlabel("lattice step")
     ax.set_ylabel("$C_D$ (wet-node MEM)")
     ax.set_title("LBM-SPHERE-DRAG-SN-REFINED — $C_D$ convergence vs Schiller-Naumann")
@@ -80,13 +82,8 @@ def main() -> None:
         re = meta["re_eff"]
         cd = meta["cd_window"]
         ax.plot(re, cd, "o", ms=8, label=f"{name}: $C_D$={cd:.3f}")
-        ax.annotate(
-            f"{meta['err_pct']:+.1f}%",
-            (re, cd),
-            textcoords="offset points",
-            xytext=(8, -10),
-            fontsize=8,
-        )
+        ax.annotate(f"{meta['err_pct']:+.1f}%", (re, cd), textcoords="offset points",
+                    xytext=(8, -10), fontsize=8)
     ax.set_xscale("log")
     ax.set_xlabel("Re")
     ax.set_ylabel("$C_D$")
@@ -117,7 +114,7 @@ def main() -> None:
 
     md = f"""# LBM-SPHERE-DRAG-SN-REFINED — 球绕流阻力 Schiller-Naumann 阶梯（Re=10/50/100）R3 验证报告
 
-**Mission** m32119 · **Round** 3 · **Anchor** `BENCH-LBM-SPHERE-DRAG-SN-REFINED` · **Repo** TensorLBM
+**Mission** m{args.mission_id} · **Round** 3 · **Anchor** `BENCH-LBM-SPHERE-DRAG-SN-REFINED` · **Repo** TensorLBM
 
 ## ① 案例介绍（物理背景 / 几何 / 参数表）
 
@@ -184,27 +181,19 @@ Re100 否（+3.82%，在 8% 容差内）。三臂均 ≤ 8% 容差（PASS）。
         "title": "LBM-SPHERE-DRAG-SN-REFINED R3: 球绕流阻力 Schiller-Naumann 阶梯（Re=10/50/100）验证",
         "summary": "三臂 C_D 对标 Schiller-Naumann 关联，wet-node Ladd MEM 主观测 + 1.6% 阻塞 + U0≤0.1 不可压配置（R3 修 BFL lab 帧背景污染）",
         "scenario_key": "BENCH-LBM-SPHERE-DRAG-SN-REFINED",
-        "mission_id": 32119,
+        "mission_id": args.mission_id,
         "tags": ["TensorLBM", "benchmark", "sphere-drag", "schiller-naumann", "R3"],
         "markdown": md,
         "figures": [
-            {
-                "name": "fig_cd_history.png",
-                "caption": "C_D 随步收敛 vs Schiller-Naumann 参考线",
-                "png_base64": b64(figdir / "fig_cd_history.png"),
-            },
-            {
-                "name": "fig_cd_ladder.png",
-                "caption": "C_D vs Re 阶梯 vs Schiller-Naumann 关联",
-                "png_base64": b64(figdir / "fig_cd_ladder.png"),
-            },
+            {"name": "fig_cd_history.png", "caption": "C_D 随步收敛 vs Schiller-Naumann 参考线",
+             "png_base64": b64(figdir / "fig_cd_history.png")},
+            {"name": "fig_cd_ladder.png", "caption": "C_D vs Re 阶梯 vs Schiller-Naumann 关联",
+             "png_base64": b64(figdir / "fig_cd_ladder.png")},
         ],
     }
-    with open("/tmp/report_32119.json", "w") as fh:
+    with open(f"/tmp/report_{args.mission_id}.json", "w") as fh:
         json.dump(report, fh)
-    print(
-        f"report written /tmp/report_32119.json ({len(md)} chars md, {len(report['figures'])} figs)"
-    )
+    print(f"report written /tmp/report_{args.mission_id}.json ({len(md)} chars md, {len(report['figures'])} figs)")
 
 
 if __name__ == "__main__":
