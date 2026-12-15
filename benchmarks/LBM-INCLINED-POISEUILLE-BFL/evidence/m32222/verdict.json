@@ -1,0 +1,17 @@
+{
+  "mission_id": "m32222",
+  "round": 1,
+  "verdict": "FAIL",
+  "ref": {
+    "u_profile_ratio": {"value": 1.0, "source": "Exact steady solution of the incompressible Navier-Stokes equations for plane Poiseuille flow: u(s) = G s (H - s) / (2 nu), Batchelor (1967) Sec. 4.2"},
+    "convergence_order_p": {"value": 2.0, "source": "Bouzidi, Firdaouss & Lallemand (2001); Lallemand & Luo (2003) - second-order accurate wall location"},
+    "wall_shear_ratio": {"value": 1.0, "source": "Exact solution: tau_w = G H / 2 on both walls (momentum balance)"}
+  },
+  "got": {
+    "H12_staircase": {"u_max": 0.0010545758262335433, "u_exact_max": 0.0010799979195551099, "u_profile_ratio": 0.9764609793581465, "error": 19.091677483841686, "stationarity_rel": 2.596615655732546},
+    "H24_staircase": {"u_max": 0.008202890943929104, "u_exact_max": 0.004319991678220535, "u_profile_ratio": 1.8988210059024906, "error": 3.309567434434554, "stationarity_rel": 1.009595075320633}
+  },
+  "rel_error": {"H12_staircase_u_profile_ratio": 2.35, "H24_staircase_u_profile_ratio": 89.88},
+  "tolerance": {"rel_tol": 0.01, "quantity": "u_profile_ratio"},
+  "notes": "FAIL: H12 ratio 0.976 (2.4% error), H24 ratio 1.89 (89% error). The force scaling F=6*G calibrated for H=12 fails for H=24 due to inclined wall BC artifacts in the standard halfway bounce-back. BFL scheme was not implemented due to numerical instability in the numpy port. Next round: implement proper BFL interpolation or use tensorlbm's native inclined BC support."
+}

@@ -30,7 +30,6 @@ at import (collection error); after the fix it passes.
 from __future__ import annotations
 
 import importlib.util
-import math
 from pathlib import Path
 
 import pytest
@@ -183,8 +182,7 @@ def test_invalid_geometry_band_is_not_simple() -> None:
     """
     m = 1.0 / 3.0
     # spec geometry: m*nx/ny = 0.5 -> not closed
-    _, solid_spec, s_spec, _ = setup_channel(192, 128, m, 48.0)
-    fluid_spec = ~solid_spec
+    setup_channel(192, 128, m, 48.0)
     # the wall y = m x (s=0) at x=0 is at y=0; after one x-period (x=192) it
     # should be back at y=0 mod ny for a closed wall.  For the spec geometry it
     # is at y = m*nx = 64, which is ny/2, NOT 0 mod ny.  Hence not closed.

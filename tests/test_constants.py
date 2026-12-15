@@ -37,7 +37,8 @@ class TestD2Q9Weights:
         assert D2Q9.w.shape == (9,)
 
     def test_w_dtype(self) -> None:
-        assert D2Q9.w.dtype == torch.float32
+        # Preserve the quadrature weights before casting to a solver's working precision.
+        assert D2Q9.w.dtype == torch.float64
 
     def test_weights_sum_to_one(self) -> None:
         assert abs(float(D2Q9.w.sum().item()) - 1.0) < 1e-6
