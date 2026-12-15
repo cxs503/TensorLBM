@@ -699,6 +699,10 @@ The [IN62-N04 renderer ledger](migrations/in62-n04-report-renderer-2026-12-15.js
 archives the microbubble campaign renderer, preserves the published report and
 records the absent original JSON inputs.
 
+The [m5113 and IN38-N04 renderer ledger](migrations/m5113-in38-n04-report-renderers-2026-12-15.json)
+places two report renderers under development, preserves the published reports
+and records the original inputs and hardware checks still needed.
+
 The [finite-wing Trefftz ledger](migrations/finite-wing-trefftz-tool-2026-12-15.json) places the one-off diagnostic under development and records its unchanged CLI and stable published report path.
 
 The [retained-root real replay ledger](migrations/retained-roots-real-replay-2026-12-01.json) records actual CPU pressure-tensor stages, their full-driver blocker and coupled negative result, plus the strict published checkpoint load; neither retained root is retired while original inputs or compatibility remain unverified.

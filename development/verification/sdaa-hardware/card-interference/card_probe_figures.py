@@ -10,7 +10,7 @@ Figures (figures/):
   card_probe_wake.png     : cylinder Re=100 vorticity + streamwise velocity
 
 Usage:
-    python scripts/card_probe_figures.py
+    python development/verification/sdaa-hardware/card-interference/card_probe_figures.py
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[4]
 ART = REPO_ROOT / "artifacts"
 FIGS = REPO_ROOT / "figures"
 

@@ -1,0 +1,148 @@
+{
+  "base_main": "c4c2237603d3e742394a98ca7a8249a00f7febb3",
+  "base_main_tree": "11fb03a23980b40c3900a2d6f68716b943869436",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 233,
+  "scripts_tracked_files_after": 231,
+  "entries": [
+    {
+      "old_path": "scripts/card_probe_figures.py",
+      "new_path": "development/verification/sdaa-hardware/card-interference/card_probe_figures.py",
+      "original_git_blob": "3cfa23abf414e9f801038141a74a5cb44dba779f",
+      "original_sha256": "1cc6f251681882b54f5ff691508bf8dc21be5228715da1444489c921fb58accb",
+      "new_sha256": "e500cdfa32c2c3aa5e2b672659241da7645c5b7417cfa28a46857b1cebd2fe4c",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/c4c2237603d3e742394a98ca7a8249a00f7febb3/scripts/card_probe_figures.py",
+      "path_only_edits": [
+        {
+          "before": "REPO_ROOT = Path(__file__).resolve().parent.parent",
+          "after": "REPO_ROOT = Path(__file__).resolve().parents[4]"
+        },
+        {
+          "before": "scripts/card_probe_figures.py",
+          "after": "development/verification/sdaa-hardware/card-interference/card_probe_figures.py"
+        }
+      ],
+      "published_report": {
+        "path": "docs/card_probe_report.md",
+        "sha256": "2541b2ce64fff57e3caf79846d79081e024babad93b04fcb25ac9e68635c4c75",
+        "byte_identical": true
+      },
+      "runtime_dependencies": [
+        "Python",
+        "NumPy",
+        "Matplotlib"
+      ],
+      "retained_campaign_entrypoints": [
+        "scripts/card_interference_probe.py",
+        "scripts/card_probe_field_snapshot.py"
+      ],
+      "missing_original_inputs": [
+        "artifacts/card_interference_probe.json",
+        "artifacts/card_probe_field.npz",
+        "artifacts/card_probe_field_ny384.npz"
+      ],
+      "output_paths": [
+        "docs/card_probe_report.md",
+        "figures/card_probe_speedup.png",
+        "figures/card_probe_bandwidth.png",
+        "figures/card_probe_wake.png",
+        "figures/card_probe_cd.png"
+      ],
+      "tracked_external_callers": [],
+      "validation": {
+        "imported_without_main": true,
+        "matching_path_globals": [
+          "REPO_ROOT",
+          "ART",
+          "FIGS"
+        ],
+        "links_resolve": true,
+        "rendering": "not_run; original inputs absent",
+        "scientific_replay": "not_run"
+      }
+    },
+    {
+      "old_path": "scripts/make_ship_wind_report.py",
+      "new_path": "development/verification/in38_n04_ship_wind/make_ship_wind_report.py",
+      "original_git_blob": "9178add6fa303fd67c910a872d2599d9e39027e3",
+      "original_sha256": "ad34e199e060282d469792c051fb6f21b46cc22ee07f7c5cf60117f09d8ea1c1",
+      "new_sha256": "d39d5fdb3f33edeeb784d6d850694fd08c1ffbdb43e0d9b8b3811d60bbb8b48f",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/c4c2237603d3e742394a98ca7a8249a00f7febb3/scripts/make_ship_wind_report.py",
+      "path_only_edits": [
+        {
+          "before": "HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))",
+          "after": "HERE = os.path.abspath(os.path.join(os.path.dirname(__file__), \"..\", \"..\", \"..\"))"
+        },
+        {
+          "before": "scripts/make_ship_wind_report.py",
+          "after": "development/verification/in38_n04_ship_wind/make_ship_wind_report.py"
+        }
+      ],
+      "published_report": {
+        "path": "docs/IN38_N04_SHIP_WIND_HYBRID.md",
+        "sha256": "4428d944fc615ef2d6879c5718e305342feb94cf4732ef6a87f1a5f3eff8cd8d",
+        "byte_identical": true
+      },
+      "runtime_dependencies": [
+        "Python",
+        "Pillow",
+        "tensorlbm.ship_wind_aero"
+      ],
+      "retained_campaign_entrypoints": [
+        "scripts/run_ship_wind_campaign.py",
+        "scripts/run_ship_wind_batch.py",
+        "scripts/build_ship_wind_database.py"
+      ],
+      "missing_original_inputs": [
+        "artifacts/in38_n04/wind_database.json",
+        "artifacts/in38_n04/acceptance.json",
+        "figures/in38_n04"
+      ],
+      "output_paths": [
+        "docs/IN38_N04_SHIP_WIND_HYBRID.md",
+        "/tmp/report.json"
+      ],
+      "tracked_external_callers": [],
+      "validation": {
+        "imported_without_main": true,
+        "matching_path_globals": [
+          "HERE",
+          "ART",
+          "DOC"
+        ],
+        "links_resolve": true,
+        "rendering": "not_run; original inputs absent",
+        "scientific_replay": "not_run"
+      }
+    }
+  ],
+  "hardware_blocker": "The torch_sdaa module and original m5113 timing and field artifacts are absent. Timing and snapshot entry points remain in place."
+}
