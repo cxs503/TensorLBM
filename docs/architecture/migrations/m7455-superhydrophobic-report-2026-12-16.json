@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "base_commit": "2f4f783f46802658d2b0d0dec28cb1296d7765ab",
+  "base_tree": "6570d63da42825cc413396078c4b273317ff027f",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 218,
+  "tracked_scripts_after": 217,
+  "entries": [
+    {
+      "old_path": "scripts/run_superhydrophobic_report.py",
+      "new_path": "development/verification/superhydrophobic_m7455/run_superhydrophobic_report.py",
+      "original_git_blob": "7a959eb7a3a470547ce980092afbf01ba2f24f18",
+      "original_sha256": "fe247d096dc0684ccf6c65eb97c1210d8ff7b73ee093056c74f581f59fd8ae89",
+      "candidate_sha256": "eba77b1b3a9f19951fff559345780e2a49e95ea0f6e9ac55b70a01d96e084e88",
+      "changes": "Use checkout-relative source lookup and a selectable output directory. The renderer uses the original analytical expressions and JSON payload."
+    }
+  ],
+  "published_report": {
+    "path": "docs/superhydrophobic_slip_report.md",
+    "original_git_blob": "906a6aafdcf195b7fd21254d4a69731942d8d655",
+    "original_sha256": "af2aee7f57534bc63e80145c3be8bd11b1a5689c0fee57c9154dad0559514616",
+    "candidate_sha256": "74294531189d59946c4b9f0c9c5aaca3a87ba4a33cf185b496f851c1178ab6aa",
+    "compatibility": "The published relative path and sections are retained. Figure URLs now resolve to regenerated assets tracked with the report."
+  },
+  "compatibility": {
+    "pinned_former_renderer_url": "https://github.com/cxs503/TensorLBM/blob/2f4f783f46802658d2b0d0dec28cb1296d7765ab/scripts/run_superhydrophobic_report.py",
+    "current_command": "python development/verification/superhydrophobic_m7455/run_superhydrophobic_report.py [--out-dir DIR]",
+    "default_generated_directory": "outputs/m7455/",
+    "dependencies": [
+      "Python",
+      "NumPy",
+      "Matplotlib Agg",
+      "src/tensorlbm/superhydrophobic"
+    ]
+  },
+  "offline_comparison": {
+    "environment": "Python 3.12.16, Matplotlib 3.11.2, Agg backend, single-threaded CPU",
+    "original_renderer_outputs_compared_byte_for_byte": 5,
+    "figures": [
+      {
+        "former_report_link": "/tmp/fig1_philip.png",
+        "new_path": "docs/assets/superhydrophobic-m7455/fig1_philip.png",
+        "sha256": "9911e9b88380d946a8d496e8be1b76cb16324c4ed77e452ebaf40f3a93060649",
+        "bytes": 51034
+      },
+      {
+        "former_report_link": "/tmp/fig2_couette_profiles.png",
+        "new_path": "docs/assets/superhydrophobic-m7455/fig2_couette_profiles.png",
+        "sha256": "44cb9bcf180e76ad61d93bf329d3d8631dc2bdb6889e406b5a233983fe3a98df",
+        "bytes": 100806
+      },
+      {
+        "former_report_link": "/tmp/fig3_slip_vs_phi.png",
+        "new_path": "docs/assets/superhydrophobic-m7455/fig3_slip_vs_phi.png",
+        "sha256": "927750b0fc813b4ad4a32a8932bc980372a4ab54d72bbeae13a944b12052d540",
+        "bytes": 43727
+      },
+      {
+        "former_report_link": "/tmp/fig4_drag_reduction.png",
+        "new_path": "docs/assets/superhydrophobic-m7455/fig4_drag_reduction.png",
+        "sha256": "8b7a06febc79b3fb9c4129631a4f02badbc41bb3652eb3785758d0dd8595a864",
+        "bytes": 56628
+      }
+    ],
+    "generated_json": {
+      "former_output": "runs/m7455_superhydrophobic_report.json",
+      "new_default": "outputs/m7455/m7455_superhydrophobic_report.json",
+      "sha256": "650b71edfdddb4d9ca37bb36a5d4b3e6ec9c98cf3c5e8e2fe844c253a3fa784d"
+    },
+    "limits": [
+      "The four PNG files and report JSON are newly rendered from the original code. No original image or report JSON blob was tracked at the old temporary paths.",
+      "The JSON verdict and pytest counts are historical literals. This offline placement check did not run the solvers.",
+      "The published results table and its prose give different normalized slip values at gas fraction 0.5. Both are preserved for a separate scientific audit."
+    ]
+  }
+}

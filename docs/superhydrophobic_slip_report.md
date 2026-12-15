@@ -91,20 +91,22 @@ All 24 tests pass:
 
 ## 4. Figures
 
+The four analytical figures below were regenerated from the archived renderer. The migration ledger records their checksums and the comparison with the original renderer.
+
 ### Figure 1: Philip(1972) Effective Slip Length Curve
-![Philip curve](/tmp/fig1_philip.png)
+![Philip curve](assets/superhydrophobic-m7455/fig1_philip.png)
 *b_eff/a vs φ showing logarithmic divergence as φ→1*
 
 ### Figure 2: Couette Velocity Profiles with Slip
-![Couette profiles](/tmp/fig2_couette_profiles.png)
+![Couette profiles](assets/superhydrophobic-m7455/fig2_couette_profiles.png)
 *Velocity profiles for different slip lengths showing wall slip velocity*
 
 ### Figure 3: Slip Length vs Gas Fraction
-![Slip vs phi](/tmp/fig3_slip_vs_phi.png)
+![Slip vs phi](assets/superhydrophobic-m7455/fig3_slip_vs_phi.png)
 *b_eff(φ) for period=16 lu*
 
 ### Figure 4: Theoretical Drag Reduction
-![Drag reduction](/tmp/fig4_drag_reduction.png)
+![Drag reduction](assets/superhydrophobic-m7455/fig4_drag_reduction.png)
 *DR vs φ for Couette and Poiseuille configurations*
 
 ---
@@ -155,5 +157,13 @@ All 24 tests pass:
 - `src/tensorlbm/superhydrophobic/navier_slip_equivalent.py` - Navier slip path
 - `src/tensorlbm/superhydrophobic/drag_reduction.py` - DR quantification
 - `tests/test_superhydrophobic_slip.py` - 24 pytest tests (all pass)
-- `scripts/run_superhydrophobic_report.py` - Report generation
-- `runs/m7455_superhydrophobic_report.json` - Machine-readable results
+- [Archived renderer](../development/verification/superhydrophobic_m7455/run_superhydrophobic_report.py)
+- [Migration ledger](architecture/migrations/m7455-superhydrophobic-report-2026-12-16.json)
+
+Run the renderer from the repository root to rebuild the historical JSON and figures under `outputs/m7455/`.
+
+```bash
+python development/verification/superhydrophobic_m7455/run_superhydrophobic_report.py
+```
+
+The JSON includes the 2026-11-08 report's fixed verdict text. The renderer computes the analytical plots and values. It does not execute the LBM tests or issue a current scientific verdict.
