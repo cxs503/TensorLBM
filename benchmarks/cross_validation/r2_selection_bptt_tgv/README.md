@@ -26,4 +26,4 @@ passed the existing 15% threshold. The greatest relative error was
 analytic anchor. The original closure/objective sweep, reference arrays and
 figure manifest remain evidence gaps for the full campaign.
 
-The [driver placement ledger](../../../docs/architecture/migrations/r2-selection-driver-placement-2026-12-13.json) records the old entry point and the before/after anchor comparison. The figure renderer remains at `scripts/xval_r2_selection_bptt_tgv_figures.py` pending its full-result input.
+The [driver placement ledger](../../../docs/architecture/migrations/r2-selection-driver-placement-2026-12-13.json) records the old entry point and the before/after anchor comparison. The [companion renderer](xval_r2_selection_bptt_tgv_figures.py) reads the full historical results schema. The staged analytic anchor export is indexed separately.

@@ -64,7 +64,6 @@ into ``artifacts/xval_graph_unroll_bptt_les/results.json`` (zero transcription).
 from __future__ import annotations
 
 import json
-import math
 import platform
 import subprocess
 import sys
@@ -74,7 +73,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm.les_graph_unroll import reference2d as ref
 from tensorlbm.les_graph_unroll.calibrate import (
@@ -90,7 +89,7 @@ from tensorlbm.les_graph_unroll.calibrate import (
 )
 from tensorlbm.les_graph_unroll.solver2d import macroscopic, unroll
 
-OUT = Path(__file__).resolve().parents[1] / "artifacts" / "xval_graph_unroll_bptt_les"
+OUT = Path(__file__).resolve().parents[3] / "artifacts" / "xval_graph_unroll_bptt_les"
 
 CASE = dict(u0=0.1, re=500.0, length=1.0, nx_coarse=32, nx_ref=128, nx_conv=256)
 T_STEPS = 200
@@ -106,8 +105,7 @@ GOLDEN_ITERS = 25
 
 
 def _t(ux, uy):
-    return (torch.as_tensor(ux, dtype=torch.float64),
-            torch.as_tensor(uy, dtype=torch.float64))
+    return (torch.as_tensor(ux, dtype=torch.float64), torch.as_tensor(uy, dtype=torch.float64))
 
 
 def initial_field(kind: str, nx: int):
@@ -130,8 +128,9 @@ def twin_reference(kind: str, cs_truth: float) -> dict:
     f = torch.as_tensor(f0, dtype=torch.float64)
     snaps = {}
     with torch.no_grad():
-        _, states = unroll(f, T_STEPS, tau_coarse(), cs_truth, "smagorinsky",
-                           snapshots=LOSS_SNAPSHOTS)
+        _, states = unroll(
+            f, T_STEPS, tau_coarse(), cs_truth, "smagorinsky", snapshots=LOSS_SNAPSHOTS
+        )
         for k, fs in states.items():
             _, ux, uy = macroscopic(fs)
             snaps[int(k)] = (ux.clone(), uy.clone())
@@ -140,9 +139,12 @@ def twin_reference(kind: str, cs_truth: float) -> dict:
 
 def twin_problem(kind: str, cs_truth: float) -> CalibProblem:
     f0, _, _ = initial_field(kind, CASE["nx_coarse"])
-    return CalibProblem(f0=torch.as_tensor(f0, dtype=torch.float64),
-                        ref_snapshots=twin_reference(kind, cs_truth),
-                        tau0=tau_coarse(), n_steps=T_STEPS)
+    return CalibProblem(
+        f0=torch.as_tensor(f0, dtype=torch.float64),
+        ref_snapshots=twin_reference(kind, cs_truth),
+        tau0=tau_coarse(),
+        n_steps=T_STEPS,
+    )
 
 
 # --------------------------------------------------------------------------- #
@@ -163,14 +165,16 @@ def dns_problem(kind: str, run: dict, nx_coarse: int, steps: int, snaps) -> Cali
     for k in snaps:
         rx, ry = run["snaps"][k]
         refs[int(k)] = _t(ref.box_filter(rx, ratio), ref.box_filter(ry, ratio))
-    return CalibProblem(f0=torch.as_tensor(f0, dtype=torch.float64),
-                        ref_snapshots=refs, tau0=tau_coarse(),
-                        n_steps=int(steps))
+    return CalibProblem(
+        f0=torch.as_tensor(f0, dtype=torch.float64),
+        ref_snapshots=refs,
+        tau0=tau_coarse(),
+        n_steps=int(steps),
+    )
 
 
 def ke_curve(prob: CalibProblem, cs: float, snaps) -> dict:
-    _, states = unroll(prob.f0, prob.n_steps, prob.tau0, cs, prob.closure,
-                       snapshots=tuple(snaps))
+    _, states = unroll(prob.f0, prob.n_steps, prob.tau0, cs, prob.closure, snapshots=tuple(snaps))
     out = {}
     for k, f in states.items():
         _, ux, uy = macroscopic(f)
@@ -199,11 +203,18 @@ def starmap(prob: CalibProblem, snaps=KE_SNAPSHOTS):
 # ``results.json``.  ``all`` reproduces the full run in one command.
 # --------------------------------------------------------------------------- #
 STAGE_SPECS = (
-    ("closure",), ("twin", "tgv", "0.17"), ("twin", "tgv", "0.3"),
-    ("twin", "fourier", "0.17"), ("phys", "tgv"), ("phys", "fourier"),
-    ("horizon", "tgv"), ("horizon", "fourier"),
-    ("convergence", "tgv"), ("convergence", "fourier"),
-    ("twin_start",), ("oss_diff",),
+    ("closure",),
+    ("twin", "tgv", "0.17"),
+    ("twin", "tgv", "0.3"),
+    ("twin", "fourier", "0.17"),
+    ("phys", "tgv"),
+    ("phys", "fourier"),
+    ("horizon", "tgv"),
+    ("horizon", "fourier"),
+    ("convergence", "tgv"),
+    ("convergence", "fourier"),
+    ("twin_start",),
+    ("oss_diff",),
 )
 
 
@@ -214,22 +225,29 @@ def _load() -> dict:
     return {
         "mission": "17843",
         "anchor": "XVAL-LBM-GRAPH-UNROLL-BPTT-LES-PARAMETER",
-        "protocol": dict(CASE=CASE, T_STEPS=T_STEPS,
-                         loss_snapshots=list(LOSS_SNAPSHOTS),
-                         ke_snapshots=list(KE_SNAPSHOTS),
-                         cs_upstream=CS_UPSTREAM, cs_truths=list(CS_TRUTHS),
-                         cs_init=CS_INIT, sweep_grid=list(SWEEP),
-                         bptt_iters=BPTT_ITERS, bptt_lr=BPTT_LR,
-                         golden_iters=GOLDEN_ITERS),
+        "protocol": dict(
+            CASE=CASE,
+            T_STEPS=T_STEPS,
+            loss_snapshots=list(LOSS_SNAPSHOTS),
+            ke_snapshots=list(KE_SNAPSHOTS),
+            cs_upstream=CS_UPSTREAM,
+            cs_truths=list(CS_TRUTHS),
+            cs_init=CS_INIT,
+            sweep_grid=list(SWEEP),
+            bptt_iters=BPTT_ITERS,
+            bptt_lr=BPTT_LR,
+            golden_iters=GOLDEN_ITERS,
+        ),
         "environment": {
             "python": sys.version.split()[0],
             "torch": torch.__version__,
             "numpy": np.__version__,
             "platform": platform.platform(),
             "torch_threads": torch.get_num_threads(),
-            "git_head": subprocess.run(["git", "rev-parse", "--short", "HEAD"],
-                                       capture_output=True, text=True).stdout.strip(),
-            "command": "python3 scripts/xval_graph_unroll_bptt_les.py <stage ...>",
+            "git_head": subprocess.run(
+                ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True
+            ).stdout.strip(),
+            "command": "python3 benchmarks/cross_validation/graph_unroll_bptt_les/xval_graph_unroll_bptt_les.py <stage ...>",
         },
         "closure_check": {},
         "stage1_twin": {},
@@ -245,12 +263,12 @@ def _save(results: dict) -> None:
 
 
 def stage_closure(results: dict) -> None:
-    checks = {f"literature_cs_{cs:g}": measure_eddy_viscosity(cs)
-              for cs in (0.1, 0.17, 0.3, 0.5)}
+    checks = {f"literature_cs_{cs:g}": measure_eddy_viscosity(cs) for cs in (0.1, 0.17, 0.3, 0.5)}
     checks["oss_proxy_cs_0.17"] = measure_eddy_viscosity(0.17, closure="oss_proxy")
     for row in checks.values():
         row["ratio_measured_over_analytic"] = (
-            row["nu_t_measured"] / row["nu_t_predicted"] if row["nu_t_predicted"] else None)
+            row["nu_t_measured"] / row["nu_t_predicted"] if row["nu_t_predicted"] else None
+        )
         row["err_pct"] = err_pct(row["nu_t_measured"], row["nu_t_predicted"])
     results["closure_check"] = checks
 
@@ -260,13 +278,20 @@ def stage_twin(results: dict, kind: str, cs_truth: float) -> str:
     grad_rows = []
     # Probe points are kept strictly away from the twin optimum (at the optimum
     # J = 0 exactly, so a relative gradient error there would be 0/0).
-    for cs in sorted({0.05, round(0.5 * cs_truth, 3), round(0.8 * cs_truth, 3),
-                      round(1.3 * cs_truth, 3)}):
+    for cs in sorted(
+        {0.05, round(0.5 * cs_truth, 3), round(0.8 * cs_truth, 3), round(1.3 * cs_truth, 3)}
+    ):
         g_ad = autograd_gradient(prob, cs)
         g_fd = fd_gradient(prob, cs, h=1e-3)
-        grad_rows.append({"cs": cs, "autograd": g_ad, "finite_difference": g_fd,
-                          "abs_diff": abs(g_ad - g_fd),
-                          "rel_err_pct": err_pct(g_ad, g_fd)})
+        grad_rows.append(
+            {
+                "cs": cs,
+                "autograd": g_ad,
+                "finite_difference": g_fd,
+                "abs_diff": abs(g_ad - g_fd),
+                "rel_err_pct": err_pct(g_ad, g_fd),
+            }
+        )
     bptt, golden, sweep = starmap(prob)
     results["stage1_twin"].setdefault(kind, {})[f"cs_truth_{cs_truth:g}"] = {
         "x1_gradient": grad_rows,
@@ -279,17 +304,23 @@ def stage_twin(results: dict, kind: str, cs_truth: float) -> str:
         "x3_golden_recovery_err_pct": err_pct(golden["cs"], cs_truth),
         "sweep_argmin": min(sweep, key=lambda r: r[1])[0],
     }
-    return (f"twin {kind} truth={cs_truth}: bptt={bptt['cs']:.4f} golden={golden['cs']:.4f} "
-            f"recovery_err={err_pct(bptt['cs'], cs_truth):.2f}% "
-            f"grad_err={[round(r['rel_err_pct'], 4) for r in grad_rows]}")
+    return (
+        f"twin {kind} truth={cs_truth}: bptt={bptt['cs']:.4f} golden={golden['cs']:.4f} "
+        f"recovery_err={err_pct(bptt['cs'], cs_truth):.2f}% "
+        f"grad_err={[round(r['rel_err_pct'], 4) for r in grad_rows]}"
+    )
 
 
 def stage_phys(results: dict, kind: str) -> str:
     run = dns_reference(kind, CASE["nx_ref"], T_STEPS, KE_SNAPSHOTS)
     prob = dns_problem(kind, run, CASE["nx_coarse"], T_STEPS, LOSS_SNAPSHOTS)
     bptt, golden, sweep = starmap(prob)
-    arms = {"no_model": 0.0, "upstream_0.17": CS_UPSTREAM,
-            "bptt": bptt["cs"], "golden": golden["cs"]}
+    arms = {
+        "no_model": 0.0,
+        "upstream_0.17": CS_UPSTREAM,
+        "bptt": bptt["cs"],
+        "golden": golden["cs"],
+    }
     acc, ke_arms = {}, {}
     for name, cs in arms.items():
         acc[name] = {str(k): v for k, v in snapshot_errors(prob, cs=cs).items()}
@@ -297,32 +328,36 @@ def stage_phys(results: dict, kind: str) -> str:
     ke_ref = {str(k): v for k, v in ref_ke(run, KE_SNAPSHOTS).items()}
     term = str(max(LOSS_SNAPSHOTS))
     f0_ref, ux0, uy0 = initial_field(kind, CASE["nx_ref"])
-    ke0 = 0.5 * float(np.mean(ux0 ** 2 + uy0 ** 2))
+    ke0 = 0.5 * float(np.mean(ux0**2 + uy0**2))
     terminal_err = {n: acc[n][term] * 100.0 for n in arms}
     results["stage2_physical"][kind] = {
         "reference": {"nx": run["nx"], "tau": run["tau"], "seconds": run["seconds"]},
         "coarse_tau0": tau_coarse(),
         "field_err_pct": {n: {k: v * 100.0 for k, v in acc[n].items()} for n in arms},
         "terminal_field_err_pct": terminal_err,
-        "terminal_reduction_vs_no_model_pct": 100.0 * (
-            1.0 - acc["bptt"][term] / acc["no_model"][term]),
+        "terminal_reduction_vs_no_model_pct": 100.0
+        * (1.0 - acc["bptt"][term] / acc["no_model"][term]),
         "ke_ref": ke_ref,
         "ke_arms": ke_arms,
         "ke0": ke0,
         "ke_terminal_err_pct": {n: err_pct(ke_arms[n][term], ke_ref[term]) for n in arms},
-        "ke_decay_err_pct": {n: err_pct(ke0 - ke_arms[n][term], ke0 - ke_ref[term])
-                             for n in arms},
+        "ke_decay_err_pct": {n: err_pct(ke0 - ke_arms[n][term], ke0 - ke_ref[term]) for n in arms},
         "bptt": {k: v for k, v in bptt.items() if k != "history"},
         "bptt_history": bptt["history"],
         "golden": golden,
         "sweep": sweep,
         "x2_rel_diff_bptt_vs_golden_pct": err_pct(bptt["cs"], golden["cs"]),
-        "sweep_range": {"min": min(v for _, v in sweep), "max": max(v for _, v in sweep),
-                        "loss_at_cs0": dict(sweep)[0.0],
-                        "argmin_cs": min(sweep, key=lambda r: r[1])[0]},
+        "sweep_range": {
+            "min": min(v for _, v in sweep),
+            "max": max(v for _, v in sweep),
+            "loss_at_cs0": dict(sweep)[0.0],
+            "argmin_cs": min(sweep, key=lambda r: r[1])[0],
+        },
     }
-    return (f"phys {kind}: bptt={bptt['cs']:.4f} golden={golden['cs']:.4f} "
-            f"term_err_pct={ {k: round(v, 2) for k, v in terminal_err.items()} }")
+    return (
+        f"phys {kind}: bptt={bptt['cs']:.4f} golden={golden['cs']:.4f} "
+        f"term_err_pct={ {k: round(v, 2) for k, v in terminal_err.items()} }"
+    )
 
 
 def stage_horizon(results: dict, kind: str) -> str:
@@ -347,7 +382,8 @@ def stage_convergence(results: dict, kind: str) -> str:
     results["sensitivity"].setdefault(kind, {})["reference_convergence"] = {
         "ke_128": {str(k): v for k, v in k128.items()},
         "ke_256": {str(k): v for k, v in k256.items()},
-        "ke_rel_err_pct_at_T": e, "tau_256": conv["tau"],
+        "ke_rel_err_pct_at_T": e,
+        "tau_256": conv["tau"],
         "seconds_256": conv["seconds"],
     }
     return f"convergence {kind}: 128 vs 256 KE rel err {e:.2f}%"
@@ -369,8 +405,13 @@ def stage_oss_diff(results: dict) -> str:
     run = dns_reference("tgv", CASE["nx_ref"], T_STEPS, LOSS_SNAPSHOTS)
     p_lit = dns_problem("tgv", run, CASE["nx_coarse"], T_STEPS, LOSS_SNAPSHOTS)
     p_tmp = dns_problem("tgv", run, CASE["nx_coarse"], T_STEPS, LOSS_SNAPSHOTS)
-    p_oss = CalibProblem(f0=p_tmp.f0, ref_snapshots=p_tmp.ref_snapshots,
-                         tau0=p_tmp.tau0, n_steps=p_tmp.n_steps, closure="oss_proxy")
+    p_oss = CalibProblem(
+        f0=p_tmp.f0,
+        ref_snapshots=p_tmp.ref_snapshots,
+        tau0=p_tmp.tau0,
+        n_steps=p_tmp.n_steps,
+        closure="oss_proxy",
+    )
     lit = measure_eddy_viscosity(0.17)
     oss_cl = measure_eddy_viscosity(0.17, closure="oss_proxy")
     results["oss_closure_difference"] = {
@@ -378,8 +419,8 @@ def stage_oss_diff(results: dict) -> str:
         "loss_oss_proxy_at_cs_0.17": float(field_loss(p_oss, CS_UPSTREAM)),
         "golden_literature": golden_minimize(p_lit, 0.005, 0.6, iters=GOLDEN_ITERS),
         "golden_oss_proxy": golden_minimize(p_oss, 0.005, 0.6, iters=GOLDEN_ITERS),
-        "eddy_viscosity_ratio_oss_over_literature_at_cs_0.17":
-            oss_cl["nu_t_measured"] / lit["nu_t_measured"],
+        "eddy_viscosity_ratio_oss_over_literature_at_cs_0.17": oss_cl["nu_t_measured"]
+        / lit["nu_t_measured"],
     }
     g_lit = results["oss_closure_difference"]["golden_literature"]["cs"]
     g_oss = results["oss_closure_difference"]["golden_oss_proxy"]["cs"]
@@ -417,8 +458,9 @@ def main(argv) -> int:
         _save(results)
         print(f"[{time.time() - t0:7.1f}s] {msg}", flush=True)
     results["runtime_seconds"] = results.get("runtime_seconds", 0.0) + (time.time() - t0)
-    results["stages_done"] = sorted({st[0] + ("_" + "_".join(st[1:]) if len(st) > 1 else "")
-                                     for st in stages})
+    results["stages_done"] = sorted(
+        {st[0] + ("_" + "_".join(st[1:]) if len(st) > 1 else "") for st in stages}
+    )
     _save(results)
     print(f"wrote {OUT / 'results.json'}")
     return 0

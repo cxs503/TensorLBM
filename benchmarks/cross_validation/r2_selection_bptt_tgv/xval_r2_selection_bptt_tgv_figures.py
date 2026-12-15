@@ -13,7 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / "artifacts" / "xval_r2_selection_bptt_tgv"
 RES = json.loads((ART / "results.json").read_text())
 FIG = {}
@@ -45,7 +45,10 @@ def fig_loss_curves():
     out = ART / "fig1_objective_landscapes.png"
     fig.savefig(out, dpi=150)
     plt.close(fig)
-    return out, "Training loss vs the sub-grid constant for both closures and all three objectives; vertical dashed lines are the BPTT-selected constants."
+    return (
+        out,
+        "Training loss vs the sub-grid constant for both closures and all three objectives; vertical dashed lines are the BPTT-selected constants.",
+    )
 
 
 def fig_ke_curves():
@@ -53,16 +56,33 @@ def fig_ke_curves():
     fig, ax = plt.subplots(figsize=(6.4, 4.4))
     for c in ("smagorinsky", "oss_proxy"):
         g = RES["curves"][c]["grid"]
-        ax.semilogx([max(p["theta"], 1e-3) for p in g], [p["ke_err"] * 100 for p in g],
-                    "-o", ms=3, color=CB[c], label=f"{c}: held-out $|\\Delta K|/K$")
+        ax.semilogx(
+            [max(p["theta"], 1e-3) for p in g],
+            [p["ke_err"] * 100 for p in g],
+            "-o",
+            ms=3,
+            color=CB[c],
+            label=f"{c}: held-out $|\\Delta K|/K$",
+        )
     v = RES["verdict"]
     ax.axhline(15.0, color="k", ls=":", lw=1.2, label="owner bar 15 %")
-    ax.axhline(v["no_model"]["ke_err"] * 100, color="0.4", ls="--", lw=1,
-               label="no sub-grid model")
-    ax.plot([0.17], [v["oss_as_shipped"]["ke_err"] * 100], "s", color="crimson", ms=8,
-            label="OSS as shipped ($S_c=0.17$)")
-    ax.plot([max(v["selected_theta"], 1e-3)], [v["selected_ke_err"] * 100], "*",
-            color="green", ms=14, label="selected combo")
+    ax.axhline(v["no_model"]["ke_err"] * 100, color="0.4", ls="--", lw=1, label="no sub-grid model")
+    ax.plot(
+        [0.17],
+        [v["oss_as_shipped"]["ke_err"] * 100],
+        "s",
+        color="crimson",
+        ms=8,
+        label="OSS as shipped ($S_c=0.17$)",
+    )
+    ax.plot(
+        [max(v["selected_theta"], 1e-3)],
+        [v["selected_ke_err"] * 100],
+        "*",
+        color="green",
+        ms=14,
+        label="selected combo",
+    )
     ax.set_xlabel(r"sub-grid constant $\theta$")
     ax.set_ylabel("held-out KE error at t = 200  [%]")
     ax.set_title("Selection judge: energy integral (held-out snapshot)")
@@ -72,7 +92,10 @@ def fig_ke_curves():
     out = ART / "fig2_holdout_ke_vs_theta.png"
     fig.savefig(out, dpi=150)
     plt.close(fig)
-    return out, "Held-out kinetic-energy error at t=200 vs the sub-grid constant for both closures, with the no-model baseline, the owner's 15 % bar and the as-shipped OSS constant."
+    return (
+        out,
+        "Held-out kinetic-energy error at t=200 vs the sub-grid constant for both closures, with the no-model baseline, the owner's 15 % bar and the as-shipped OSS constant.",
+    )
 
 
 def fig_bptt_trajectories():
@@ -84,10 +107,15 @@ def fig_bptt_trajectories():
                 continue
             h = a["bptt"]["history"]
             ys = [max(p[0], 1e-4) for p in h]
-            ax.semilogy(range(1, len(ys) + 1), ys, LS[a["objective"]],
-                        color=CB[c], alpha=0.85 if a["theta_init"] == 0.02 else 0.55,
-                        lw=1.6 if a["theta_init"] == 0.02 else 1.0,
-                        label=f"{a['objective']} from {a['theta_init']:g}")
+            ax.semilogy(
+                range(1, len(ys) + 1),
+                ys,
+                LS[a["objective"]],
+                color=CB[c],
+                alpha=0.85 if a["theta_init"] == 0.02 else 0.55,
+                lw=1.6 if a["theta_init"] == 0.02 else 1.0,
+                label=f"{a['objective']} from {a['theta_init']:g}",
+            )
         ax.axhline(1e-3, color="k", ls=":", lw=1, label="lower clamp")
         ax.set_xlabel("Adam step (BPTT)")
         ax.set_ylabel(r"$\theta$")
@@ -98,7 +126,10 @@ def fig_bptt_trajectories():
     out = ART / "fig3_bptt_trajectories.png"
     fig.savefig(out, dpi=150)
     plt.close(fig)
-    return out, "BPTT trajectories of the sub-grid constant for all 12 arms (solid: start 0.02, faded: start 0.17); the integral objectives pin the constant to the lower clamp."
+    return (
+        out,
+        "BPTT trajectories of the sub-grid constant for all 12 arms (solid: start 0.02, faded: start 0.17); the integral objectives pin the constant to the lower clamp.",
+    )
 
 
 def fig_verdict_bars():
@@ -112,8 +143,13 @@ def fig_verdict_bars():
     fig, ax = plt.subplots(figsize=(9.5, 4.2))
     ax.bar(x - 0.2, ke, 0.4, label=r"$|\Delta K|/K$ @ t=200")
     ax.bar(x + 0.2, ze, 0.4, label=r"$|\Delta Z|/Z$ @ t=200")
-    ax.axhline(RES["verdict"]["no_model"]["ke_err"] * 100, color="0.3", ls="--", lw=1,
-               label="no-model $|\\Delta K|/K$")
+    ax.axhline(
+        RES["verdict"]["no_model"]["ke_err"] * 100,
+        color="0.3",
+        ls="--",
+        lw=1,
+        label="no-model $|\\Delta K|/K$",
+    )
     ax.axhline(15.0, color="k", ls=":", lw=1.2, label="owner bar 15 %")
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontsize=7)
@@ -125,7 +161,10 @@ def fig_verdict_bars():
     out = ART / "fig4_holdout_metrics.png"
     fig.savefig(out, dpi=150)
     plt.close(fig)
-    return out, "Held-out energy and enstrophy errors of the six (closure, objective) selections; every selection is far inside the 15 % bar, and the no-model baseline is the best of all."
+    return (
+        out,
+        "Held-out energy and enstrophy errors of the six (closure, objective) selections; every selection is far inside the 15 % bar, and the no-model baseline is the best of all.",
+    )
 
 
 def main():
