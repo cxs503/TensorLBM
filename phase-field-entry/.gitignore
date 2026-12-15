@@ -1,0 +1,5 @@
+mh_results/
+__pycache__/
+*.pyc
+*.npz
+.DS_Store
