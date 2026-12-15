@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "base_commit": "3e7e7bff2b18d2b8847ef9c7916b62bd9efe0793",
+  "base_tree": "3b351101537c306dfe43283696b847f3d7b6e7e6",
+  "comparison_commit_before_placement": "b65ae760f482c5348180321e8535b2b9e85007bd",
+  "placement_merge_commit": "3312dbd9617f1cb7586d54a5aea1feb85233153b",
+  "placement_pr": 3521,
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "evidence_entrypoint_old": "scripts/m23186_collision_family_verification.py",
+  "evidence_entrypoint_current": "benchmarks/d3q19_collision_family/m23186_collision_family_verification.py",
+  "compatibility": "The former script remains accessible at the pinned pre-placement commit. The registered case owns the current command. The public MRT audit keeps its existing URL.",
+  "published_audit_at_base": {
+    "path": "docs/d3q19-d3q27-mrt-consistency-audit.md",
+    "git_blob": "5165ab56dce8f4fa4cce50ec7479613bb3571732",
+    "sha256": "f209321585ae1ade5a61d6b5a917b66f987a32d138067b488196853ad9a61d23"
+  },
+  "historical_receipt": {
+    "path": "docs/verification/mrt_component_consistency_2026-12-06.json",
+    "git_blob": "ac1ab56ebe70a28d3e3290322737cdb62a629c1f",
+    "sha256": "c4af64c031336340ce27b513fb9f7985a8b2aba10bfbb3ebb76d1413e426b91a"
+  },
+  "source_file_before": {
+    "path": "src/tensorlbm/solver3d.py",
+    "git_blob": "61e1d94a90482826c02d79416e72d6d9877e42ca",
+    "sha256": "f480afae97cef5d7629d13c57bfa035535d6aa2d901b0219c72660a142b6001b"
+  },
+  "source_file_at_base": {
+    "path": "src/tensorlbm/solver3d.py",
+    "git_blob": "b9dc3e18dc84bc188dc36037cc28e1612d533c61",
+    "sha256": "51e7c32a6ff578115165e3a40a2152ed6251f71d5d736b06f888a02ff01ba03b"
+  },
+  "source_comparison": "All differences in solver3d.py are the five exact evidence-path replacements inside four capability decorators. The decorator registers metadata and returns the original callable.",
+  "inspect_getsource_sha256": {
+    "D3Q19_before": "6d2f7b0ed6a3e5d661f3e3339b4c863ad6d2a7ca38d41c9781992f699446cd45",
+    "D3Q19_after": "5ac997bde6b41bf4d8d0d39e548b9473a08b028aa9b5b23bd87e7dad2731f9d6",
+    "D3Q27_both": "3a61afdc9424eb08bffb9f0c273f6bb122f632e6b9d75d42f3156a08e36eb8a8"
+  },
+  "ci_regression": {
+    "job_url": "https://github.com/cxs503/TensorLBM/actions/runs/49608592429/job/152771342851",
+    "node": "tests/test_d3q19_d3q27_mrt_consistency.py::test_mrt_evidence_is_bound_to_the_direct_collision_source[d3q19]",
+    "reproduced_locally_on_base": true
+  },
+  "verification": {
+    "environment": "x86_64, Python 3.12.16, PyTorch 2.15.0+cpu, one thread for OpenMP, MKL and OpenBLAS",
+    "pytest": "tests/test_d3q19_d3q27_mrt_consistency.py tests/test_d3q27_composition_evidence.py",
+    "passed_with_torch_default_float32": 29,
+    "passed_with_torch_default_float64": 29,
+    "comparison": {
+      "method": "In separate processes import each Git source tree and reuse the existing pytest module's _case_state and CASES. Compare SHA-256 of contiguous little-endian CPU input and collision output bytes before and after the path change.",
+      "seed": 2718,
+      "shape": [
+        2,
+        3,
+        4
+      ],
+      "tau": 0.8,
+      "inputs": [
+        "equilibrium",
+        "perturbed"
+      ],
+      "matched_cases": 16,
+      "hashes_shared_by_both_revisions": {
+        "D3Q19/torch.float32/torch.float32/equilibrium": {
+          "input_sha256": "763737f1f2e5a10c21a6589c54c5252108e82e95062fb1fe95043c35953d73db",
+          "output_sha256": "7277498393381d2af6cfcaf99f9393ffcba91f3ade00fbd288fe34e4330a79da"
+        },
+        "D3Q19/torch.float32/torch.float32/perturbed": {
+          "input_sha256": "65323f448d54d0bb1ab25c72b41f28cb7686cadf225e2f1e1f42076d24e62134",
+          "output_sha256": "33144a25bc365e89ee99fd89f46852a682edf9fe6dc31a5657987c573feab68b"
+        },
+        "D3Q19/torch.float32/torch.float64/equilibrium": {
+          "input_sha256": "5085aaa4ef18a3069b518ecd0ca98250626273627bb8c0de7d1c15419f5e1e77",
+          "output_sha256": "487be2340ed8c290a2161bb5c41f4af88dee7b66fb8463d45400982fa7c17838"
+        },
+        "D3Q19/torch.float32/torch.float64/perturbed": {
+          "input_sha256": "1c09f7dc99490b319eeb0291c567ba1862e5cbb4d77923c25cc0754291ca14e2",
+          "output_sha256": "2b223fef8e7539607f031ab97ff77f80fbb814605026f66acf87da9786470cce"
+        },
+        "D3Q27/torch.float32/torch.float32/equilibrium": {
+          "input_sha256": "9f39d61db46c639120d3ca56b1fcfa9ae3188b0ce23e8616c749d2919555cc36",
+          "output_sha256": "fa2f72a4dfd33fea8a19e28fcc7ad816c0238f3f0c3b6e78d21332bcd2a6c553"
+        },
+        "D3Q27/torch.float32/torch.float32/perturbed": {
+          "input_sha256": "af4446ee4fd700a76302ffcb6b18b9a38624ebbeb78f725bcde36545628e26d3",
+          "output_sha256": "6326532f649cd9d9396e6366db1b0b4eed935665d9f080bdaa0dac83c27d0d5e"
+        },
+        "D3Q27/torch.float32/torch.float64/equilibrium": {
+          "input_sha256": "b50ed1dee46797a6d65ff173da68fc91115de239b4013c0dfb2bc5f1953286ed",
+          "output_sha256": "46dbf2e36cb86bc5fb0e25f73e0e423dacdb78c72d2a44212936d9e8178f2525"
+        },
+        "D3Q27/torch.float32/torch.float64/perturbed": {
+          "input_sha256": "51f7fca4878ec3a22278506b9364b08eada0b51d99bb03769992ae51542f7fb6",
+          "output_sha256": "63066dd390258bf7b9bff06d1ae9819c28e8fa2a2b186b19a95bb37baf5662eb"
+        },
+        "D3Q19/torch.float64/torch.float32/equilibrium": {
+          "input_sha256": "763737f1f2e5a10c21a6589c54c5252108e82e95062fb1fe95043c35953d73db",
+          "output_sha256": "7277498393381d2af6cfcaf99f9393ffcba91f3ade00fbd288fe34e4330a79da"
+        },
+        "D3Q19/torch.float64/torch.float32/perturbed": {
+          "input_sha256": "65323f448d54d0bb1ab25c72b41f28cb7686cadf225e2f1e1f42076d24e62134",
+          "output_sha256": "33144a25bc365e89ee99fd89f46852a682edf9fe6dc31a5657987c573feab68b"
+        },
+        "D3Q19/torch.float64/torch.float64/equilibrium": {
+          "input_sha256": "5085aaa4ef18a3069b518ecd0ca98250626273627bb8c0de7d1c15419f5e1e77",
+          "output_sha256": "487be2340ed8c290a2161bb5c41f4af88dee7b66fb8463d45400982fa7c17838"
+        },
+        "D3Q19/torch.float64/torch.float64/perturbed": {
+          "input_sha256": "1c09f7dc99490b319eeb0291c567ba1862e5cbb4d77923c25cc0754291ca14e2",
+          "output_sha256": "2b223fef8e7539607f031ab97ff77f80fbb814605026f66acf87da9786470cce"
+        },
+        "D3Q27/torch.float64/torch.float32/equilibrium": {
+          "input_sha256": "9f39d61db46c639120d3ca56b1fcfa9ae3188b0ce23e8616c749d2919555cc36",
+          "output_sha256": "fa2f72a4dfd33fea8a19e28fcc7ad816c0238f3f0c3b6e78d21332bcd2a6c553"
+        },
+        "D3Q27/torch.float64/torch.float32/perturbed": {
+          "input_sha256": "af4446ee4fd700a76302ffcb6b18b9a38624ebbeb78f725bcde36545628e26d3",
+          "output_sha256": "6326532f649cd9d9396e6366db1b0b4eed935665d9f080bdaa0dac83c27d0d5e"
+        },
+        "D3Q27/torch.float64/torch.float64/equilibrium": {
+          "input_sha256": "b50ed1dee46797a6d65ff173da68fc91115de239b4013c0dfb2bc5f1953286ed",
+          "output_sha256": "46dbf2e36cb86bc5fb0e25f73e0e423dacdb78c72d2a44212936d9e8178f2525"
+        },
+        "D3Q27/torch.float64/torch.float64/perturbed": {
+          "input_sha256": "51f7fca4878ec3a22278506b9364b08eada0b51d99bb03769992ae51542f7fb6",
+          "output_sha256": "63066dd390258bf7b9bff06d1ae9819c28e8fa2a2b186b19a95bb37baf5662eb"
+        }
+      }
+    },
+    "scientific_scope": "CPU collision component checks. Scientific benchmark reruns are deferred."
+  }
+}

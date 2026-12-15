@@ -27,8 +27,9 @@ CASES = (
 
 # Direct callable-source fingerprints, intentionally updated only after a new
 # consistency audit.  They bind this evidence to the collision implementation.
+# The 2026-12-16 audit records the D3Q19 capability evidence path relocation.
 SOURCE_SHA256 = {
-    "D3Q19": "6d2f7b0ed6a3e5d661f3e3339b4c863ad6d2a7ca38d41c9781992f699446cd45",
+    "D3Q19": "5ac997bde6b41bf4d8d0d39e548b9473a08b028aa9b5b23bd87e7dad2731f9d6",
     "D3Q27": "3a61afdc9424eb08bffb9f0c273f6bb122f632e6b9d75d42f3156a08e36eb8a8",
 }
 

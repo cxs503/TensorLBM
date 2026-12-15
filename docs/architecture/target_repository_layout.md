@@ -703,6 +703,10 @@ The [boundary-gradient report-tools ledger](migrations/diff-boundary-report-tool
 
 The [historical report/audit helper ledger](migrations/historical-report-audit-tools-handoff-2026-12-01.json) moves five historical report tools, preserves published paths and checks the local offline audit separately from unavailable historical inputs and untested external publication. The [m23186 follow-up](migrations/m23186-capability-tools-2026-12-16.json) keeps the live registry evidence path with its benchmark and archives the two historical mutation and publication tools.
 
+The [MRT source fingerprint follow-up](migrations/mrt-source-lock-m23186-2026-12-16.json)
+records the evidence-path change and the CPU comparison used to update the
+D3Q19 source fingerprint after the m23186 migration.
+
 The [incomplete XVAL archive discovery ledger](migrations/xval-incomplete-archive-discovery-2026-12-01.json) links the last unassociated XVAL files to explicitly incomplete historical case records or the existing layered-Poiseuille case. Missing raw evidence and compatibility blockers remain; none of the historical audit extracts are registered as measured results.
 
 The [P67-N02 H-theorem driver ledger](migrations/p67-n02-h-theorem-driver-2026-12-15.json) places the historical campaign driver alongside its report builder and preserves the published report path.
