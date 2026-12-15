@@ -8,7 +8,12 @@ import torch
 
 from tensorlbm.d3q19 import equilibrium3d
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "inspect_flat_plate_wall_checkpoint.py"
+SCRIPT = (
+    Path(__file__).resolve().parents[1]
+    / "benchmarks"
+    / "flat_plate_wall_model_history"
+    / "inspect_flat_plate_wall_checkpoint.py"
+)
 SPEC = importlib.util.spec_from_file_location("inspect_flat_plate_wall_checkpoint", SCRIPT)
 assert SPEC is not None and SPEC.loader is not None
 MODULE = importlib.util.module_from_spec(SPEC)

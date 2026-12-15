@@ -15,7 +15,7 @@
   "source": [
     "examples/flat_plate_wall_model_validate.py",
     "examples/flat_plate_convergence_assess.py",
-    "scripts/inspect_flat_plate_wall_checkpoint.py",
+    "benchmarks/flat_plate_wall_model_history/inspect_flat_plate_wall_checkpoint.py",
     "src/tensorlbm/flat_plate_wall_model.py"
   ],
   "config": [],

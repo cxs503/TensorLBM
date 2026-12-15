@@ -11,7 +11,7 @@ from pathlib import Path
 
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
@@ -112,9 +112,7 @@ def inspect_checkpoint(
         pressure_gradient_periodic_axes=(0,),
     )
     density, velocity_x, velocity_y, velocity_z = macroscopic3d(populations)
-    requested_exchange_distance = (
-        float(exchange_distance) if exchange_distance is not None else 0.5
-    )
+    requested_exchange_distance = float(exchange_distance) if exchange_distance is not None else 0.5
     samples = sample_wall_exchange_velocity(
         (velocity_x, velocity_y, velocity_z),
         bfl_mask,
@@ -129,11 +127,14 @@ def inspect_checkpoint(
         + samples.velocity_y * samples.normal_y
         + samples.velocity_z * samples.normal_z
     )
-    tangent = torch.stack((
-        samples.velocity_x - normal_velocity * samples.normal_x,
-        samples.velocity_y - normal_velocity * samples.normal_y,
-        samples.velocity_z - normal_velocity * samples.normal_z,
-    ), dim=1)
+    tangent = torch.stack(
+        (
+            samples.velocity_x - normal_velocity * samples.normal_x,
+            samples.velocity_y - normal_velocity * samples.normal_y,
+            samples.velocity_z - normal_velocity * samples.normal_z,
+        ),
+        dim=1,
+    )
     speed = torch.linalg.vector_norm(tangent, dim=1)
     tangent_direction = tangent / speed[:, None].clamp_min(
         torch.finfo(speed.dtype).tiny,
@@ -149,9 +150,7 @@ def inspect_checkpoint(
     density_floor = active_density.clamp_min(
         torch.finfo(active_density.dtype).tiny,
     )
-    signed_acceleration = (
-        gradient.vector * tangent_direction
-    ).sum(dim=1) / density_floor
+    signed_acceleration = (gradient.vector * tangent_direction).sum(dim=1) / density_floor
     magnitude_acceleration = gradient.magnitude / density_floor
     signed_acceleration = torch.where(
         gradient.valid,
@@ -164,15 +163,11 @@ def inspect_checkpoint(
         torch.full_like(magnitude_acceleration, torch.nan),
     )
     indices = samples.boundary.nonzero(as_tuple=False)
-    central = (
-        (indices[:, 2] >= x0 + 0.1 * plate_length)
-        & (indices[:, 2] < x1 - 0.1 * plate_length)
-    )
+    central = (indices[:, 2] >= x0 + 0.1 * plate_length) & (indices[:, 2] < x1 - 0.1 * plate_length)
     central_production_shear_x = sum(
         float(item["signed_shear_x_sum_lu"])
         for item in (diagnostics.wall_shear_axial_profile or [])
-        if item["normalized_x_lower"] >= 0.1
-        and item["normalized_x_upper"] <= 0.9
+        if item["normalized_x_lower"] >= 0.1 and item["normalized_x_upper"] <= 0.9
     )
     candidate_audit = {
         "production_reference": {
@@ -190,9 +185,7 @@ def inspect_checkpoint(
             pressure_gradient_magnitude_acceleration=magnitude_acceleration,
             eddy_viscosity_model=model,
         )
-        shear_x = (
-            candidate.shear_stress_over_density * tangent_direction[:, 0]
-        )
+        shear_x = candidate.shear_stress_over_density * tangent_direction[:, 0]
         central_area = central.sum().clamp_min(1)
         candidate_audit[model] = {
             "scope": "diagnostic_only_not_a_force_correction",
@@ -215,16 +208,15 @@ def inspect_checkpoint(
                 shear_x[central].sum().item(),
             ),
             "shear_force_vs_production_wall_law_ratio": (
-                float(shear_x.sum().item())
-                / max(abs(float(diagnostics.shear_force[0])), 1.0e-30)
+                float(shear_x.sum().item()) / max(abs(float(diagnostics.shear_force[0])), 1.0e-30)
             ),
             "central_10_90_shear_vs_production_wall_law_ratio": (
-                float(shear_x[central].sum().item())
-                / max(abs(central_production_shear_x), 1.0e-30)
+                float(shear_x[central].sum().item()) / max(abs(central_production_shear_x), 1.0e-30)
             ),
             "maximum_attached_speed_residual_lu": (
                 float(candidate.residual[candidate.attached].abs().max().item())
-                if bool(candidate.attached.any()) else None
+                if bool(candidate.attached.any())
+                else None
             ),
         }
     return {

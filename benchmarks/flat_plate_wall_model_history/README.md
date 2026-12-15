@@ -6,6 +6,14 @@ Historical flat-plate V4/V5 wall source, same-configuration L256/L384/L512 frict
 
 Current related source paths are present in this checkout; they are **not** asserted to be the exact source of every historical run. External/raw run or checkpoint retrieval is not verified. The original record is the authority for its own conditions, thresholds, units, observations and status. Missing status fields are left undeclared.
 
+For a matching checkpoint, run the [read-only inspector](inspect_flat_plate_wall_checkpoint.py) from the checkout root.
+
+```bash
+python benchmarks/flat_plate_wall_model_history/inspect_flat_plate_wall_checkpoint.py flat.ckpt
+```
+
+The [migration ledger](../../docs/architecture/migrations/flat-plate-checkpoint-inspector-2026-12-15.json) pins the former command and records the checkout test.
+
 Related registry IDs (not aliases): `benchmarks/pending/blasius_flat_plate`.
 
 | Original record | Registry role | Recorded status | Recorded physical validation |
