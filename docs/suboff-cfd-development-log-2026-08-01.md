@@ -1568,7 +1568,7 @@ validation.  Primary acceptance remains the Liu & Huang AFF-1/AFF-8 tow data.
      The negative result is therefore deterministic rather than a GPU anomaly.
      GPU1 now supplies the `C_s=0.20` upper sensitivity point.
 174. SGS dissipation can now be audited directly from any nested checkpoint.
-     `scripts/inspect_nested_smagorinsky_checkpoint.py` reads the collision tau
+     The [Smagorinsky inspector](../benchmarks/suboff_nested_amr_history/inspect_nested_smagorinsky_checkpoint.py) reads the collision tau
      chain recorded at the latest health sample and evaluates each hierarchy
      level in bounded-memory chunks.  It reports min/mean/max `tau_eff`, mean
      and maximum eddy viscosity, and their ratios to molecular viscosity.

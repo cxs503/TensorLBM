@@ -38,6 +38,20 @@ PYTHONPATH=src python benchmarks/suboff_nested_amr_history/inspect_suboff_surfac
 The [checkpoint inspector migration ledger](../../docs/architecture/migrations/suboff-checkpoint-inspectors-2026-12-15.json)
 records the original paths, both checkpoint schemas and the CPU command comparisons.
 
+The [gradient SGS inspector](inspect_nested_gradient_sgs_checkpoint.py) reads WALE
+or Vreman checkpoints. The [Smagorinsky inspector](inspect_nested_smagorinsky_checkpoint.py)
+reads the matching nested checkpoint. The [static force observer](inspect_suboff_checkpoint.py)
+reports closure and partial resistance from a static AMR checkpoint.
+
+```bash
+PYTHONPATH=src python benchmarks/suboff_nested_amr_history/inspect_nested_gradient_sgs_checkpoint.py wale.pt --output outputs/nested-gradient-sgs.json
+PYTHONPATH=src python benchmarks/suboff_nested_amr_history/inspect_nested_smagorinsky_checkpoint.py smagorinsky.pt --output outputs/nested-smagorinsky.json
+python benchmarks/suboff_nested_amr_history/inspect_suboff_checkpoint.py static-v8.pt --output outputs/static-force.json
+```
+
+The [SGS and force-inspector migration ledger](../../docs/architecture/migrations/suboff-sgs-force-inspectors-2026-12-15.json)
+records the original commands and CPU checkpoint comparisons.
+
 Related registry IDs (not aliases): `benchmarks/pending/suboff_hybrid`, `benchmarks/pending/suboff_highre_resistance`.
 
 | Original record | Registry role | Recorded status | Recorded physical validation |
