@@ -367,6 +367,8 @@ def stability_boundary(records: Iterable[dict[str, Any]], axis: str = "G_12") ->
 
     Cases are ordered by ``|axis value|`` because phase separation strengthens
     (and the numerical margin shrinks) with the magnitude of the coupling.
+    Named records use their original names in ``states``. Unnamed records
+    also support an axis-qualified lookup (for example, ``G_12=-2.5``).
     """
     rs = sorted(records, key=lambda r: abs(float(r[axis])))
     last_stable, first_unstable = None, None
@@ -383,11 +385,19 @@ def stability_boundary(records: Iterable[dict[str, Any]], axis: str = "G_12") ->
         boundary = 0.5 * (last_stable + first_unstable)
     elif last_stable is not None:
         boundary = last_stable  # window open beyond the scanned range
+    states = {
+        r.get("name", str(r[axis])): (r.get("classification") or classify(r))["state"]
+        for r in rs
+    }
+    for record in rs:
+        if "name" not in record:
+            value = str(record[axis])
+            states.setdefault(f"{axis}={value}", states[value])
     return {
         "axis": axis,
         "last_stable": last_stable,
         "first_unstable": first_unstable,
         "boundary_estimate": boundary,
         "boundary_kind": "interval" if (last_stable is not None and first_unstable is not None) else "open",
-        "states": {r.get("name", str(r[axis])): (r.get("classification") or classify(r))["state"] for r in rs},
+        "states": states,
     }

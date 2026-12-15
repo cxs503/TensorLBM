@@ -123,5 +123,6 @@ def test_stability_boundary_orders_by_magnitude():
     b = stability_boundary(records)
     assert b["last_stable"] == -2.0 and b["first_unstable"] == -2.5
     assert b["boundary_estimate"] == -2.25 and b["boundary_kind"] == "interval"
-    assert b["states"]["G_12=-2.5"] == "diverged"  # falls back to classify() when absent
+    assert b["states"]["G_12=-2.5"] == "diverged"
+    assert b["states"]["-2.5"] == "diverged"  # legacy unqualified lookup
     assert DEFAULT_CRITERIA["u_burst"] == 0.30
