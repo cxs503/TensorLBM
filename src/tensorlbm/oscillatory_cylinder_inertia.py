@@ -41,6 +41,7 @@ Usage
     python -m tensorlbm.oscillatory_cylinder_inertia --list
     python -m tensorlbm.oscillatory_cylinder_inertia --case base --out runs/x
 """
+
 from __future__ import annotations
 
 import argparse
@@ -76,13 +77,13 @@ class ArmCase:
     """Predeclared arm configuration (lattice units)."""
 
     name: str
-    D: int = 24            # obstacle reference diameter [cells]
-    kc: float = 1.0        # Keulegan-Carpenter number (nominal, from a0/omega)
-    beta: float = 100.0    # Stokes number D^2/(nu T)
-    u0: float = 0.04       # nominal far-field velocity amplitude
-    box: float = 12.0      # box side / D (doubly periodic)
+    D: int = 24  # obstacle reference diameter [cells]
+    kc: float = 1.0  # Keulegan-Carpenter number (nominal, from a0/omega)
+    beta: float = 100.0  # Stokes number D^2/(nu T)
+    u0: float = 0.04  # nominal far-field velocity amplitude
+    box: float = 12.0  # box side / D (doubly periodic)
     transient: float = 1.5  # periods discarded
-    measure: float = 3.0    # periods kept (integer -> orthogonal harmonics)
+    measure: float = 3.0  # periods kept (integer -> orthogonal harmonics)
 
 
 CASES: dict[str, ArmCase] = {
@@ -183,9 +184,15 @@ def _surface_normals(mask: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, to
     return nx_s / norm.clamp(min=1e-30), ny_s / norm.clamp(min=1e-30), face
 
 
-def _traction_force(f: torch.Tensor, mask: torch.Tensor, tau: float,
-                    normals: tuple[torch.Tensor, torch.Tensor, torch.Tensor],
-                    rho: torch.Tensor, ux: torch.Tensor, uy: torch.Tensor) -> tuple[float, float]:
+def _traction_force(
+    f: torch.Tensor,
+    mask: torch.Tensor,
+    tau: float,
+    normals: tuple[torch.Tensor, torch.Tensor, torch.Tensor],
+    rho: torch.Tensor,
+    ux: torch.Tensor,
+    uy: torch.Tensor,
+) -> tuple[float, float]:
     """Force on the solid from the pressure and viscous traction at the wall."""
     nxu, nyu, face = normals
     feq = equilibrium(rho, ux, uy)
@@ -207,8 +214,9 @@ def _traction_force(f: torch.Tensor, mask: torch.Tensor, tau: float,
 # --------------------------------------------------------------------------- #
 # harmonic analysis
 # --------------------------------------------------------------------------- #
-def harmonic_decompose(t: Any, y: Any, omega: float, t0: float | None = None,
-                       nh: int = 1, t1: float | None = None) -> dict[str, Any]:
+def harmonic_decompose(
+    t: Any, y: Any, omega: float, t0: float | None = None, nh: int = 1, t1: float | None = None
+) -> dict[str, Any]:
     """Least-squares harmonic decomposition ``y = dc + sum_k [c_k cos + s_k sin]``.
 
     ``t0`` selects the start of the measurement window (default: window start at
@@ -242,8 +250,10 @@ def harmonic_decompose(t: Any, y: Any, omega: float, t0: float | None = None,
         "resid_rms": resid,
         "resid_rel": float(resid / (np.std(yy) + 1e-300)),
         "n_samples": int(tt.size),
-        "harmonics": [{"k": k, "cos": float(coef[2 * k - 1]), "sin": float(coef[2 * k])}
-                      for k in range(1, nh + 1)],
+        "harmonics": [
+            {"k": k, "cos": float(coef[2 * k - 1]), "sin": float(coef[2 * k])}
+            for k in range(1, nh + 1)
+        ],
     }
 
 
@@ -311,8 +321,8 @@ def stokes_cylinder_coefficients(beta: float) -> dict[str, float]:
     """
     from scipy.special import kv
 
-    delta_over_R = 2.0 / math.sqrt(math.pi * beta)   # = sqrt(2 nu/omega)/R
-    k = math.sqrt(math.pi * beta / 2.0)              # = R sqrt(omega/nu) = sqrt(2)/delta_over_R
+    delta_over_R = 2.0 / math.sqrt(math.pi * beta)  # = sqrt(2 nu/omega)/R
+    k = math.sqrt(math.pi * beta / 2.0)  # = R sqrt(omega/nu) = sqrt(2)/delta_over_R
     arg = complex(1.0, 1.0) * k
     gamma = 1.0 + 4.0 * kv(1, arg) / (arg * kv(0, arg))
     return {
@@ -329,7 +339,9 @@ def stokes_cylinder_coefficients(beta: float) -> dict[str, float]:
 # --------------------------------------------------------------------------- #
 # arm
 # --------------------------------------------------------------------------- #
-def run_arm(case: ArmCase, threads: int = 4, dtype: torch.dtype = torch.float64) -> tuple[dict, dict]:
+def run_arm(
+    case: ArmCase, threads: int = 4, dtype: torch.dtype = torch.float64
+) -> tuple[dict, dict]:
     """Run one arm case; returns (result dict, trace dict)."""
     torch.set_num_threads(int(threads))
     D = case.D
@@ -408,10 +420,19 @@ def run_arm(case: ArmCase, threads: int = 4, dtype: torch.dtype = torch.float64)
         "case": asdict(case),
         "geometry": geo,
         "numerics": {
-            "nx": nx, "ny": ny, "n_fluid": int(fluid.sum()), "nu": nu, "tau": tau,
-            "T_steps": T, "omega": omega, "a0": a0, "n_steps": n_steps,
-            "measure_start_step": measure_start, "Ma": case.u0 * math.sqrt(3.0),
-            "wall_s": round(wall, 2), "dtype": str(dtype).split(".")[-1],
+            "nx": nx,
+            "ny": ny,
+            "n_fluid": int(fluid.sum()),
+            "nu": nu,
+            "tau": tau,
+            "T_steps": T,
+            "omega": omega,
+            "a0": a0,
+            "n_steps": n_steps,
+            "measure_start_step": measure_start,
+            "Ma": case.u0 * math.sqrt(3.0),
+            "wall_s": round(wall, 2),
+            "dtype": str(dtype).split(".")[-1],
         },
         "achieved": {
             "U_amp_box_mean": dec_u["amp"],
@@ -435,8 +456,16 @@ def run_arm(case: ArmCase, threads: int = 4, dtype: torch.dtype = torch.float64)
         "estimator_spread_pct": abs(kpi["E1_mem_area"]["C_I"] - kpi["E2_trac_area"]["C_I"]),
         "stability_ok": bool(all(math.isfinite(v) for v in f_mem + f_trac)),
     }
-    trace = {"t": ts, "F_mem": f_mem, "F_trac": f_trac, "U": u_mean, "rho_sum": rho_sum,
-             "omega": omega, "a0": a0, "A_solid": geo["n_solid"]}
+    trace = {
+        "t": ts,
+        "F_mem": f_mem,
+        "F_trac": f_trac,
+        "U": u_mean,
+        "rho_sum": rho_sum,
+        "omega": omega,
+        "a0": a0,
+        "A_solid": geo["n_solid"],
+    }
     return result, trace
 
 
@@ -472,9 +501,17 @@ def main(argv: list[str] | None = None) -> int:
         (d / "result.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
         if trace:
             np.savez_compressed(d / "trace.npz", **trace)
-        print(json.dumps({k: result.get(k) for k in
-                          ("status", "achieved", "err_inphase_pct_area",
-                           "estimator_spread_pct")}, indent=2, default=str), flush=True)
+        print(
+            json.dumps(
+                {
+                    k: result.get(k)
+                    for k in ("status", "achieved", "err_inphase_pct_area", "estimator_spread_pct")
+                },
+                indent=2,
+                default=str,
+            ),
+            flush=True,
+        )
     return 0
 
 

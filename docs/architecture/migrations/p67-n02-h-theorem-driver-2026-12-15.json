@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "base_main": "1e9f0c50c8d29fd4d87406b696b78b624428837f",
+  "base_main_tree": "fa0d72504288f77b9ead728d8455ec487cbcbaf0",
+  "candidate_parent": "d014f87adef896c6c4eebd8ad2998461bc68cd99",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_on_main": 241,
+  "scripts_tracked_files_on_candidate_parent": 240,
+  "scripts_tracked_files_after": 239,
+  "entries": [
+    {
+      "old_path": "scripts/run_h_theorem_kbc_face.py",
+      "new_path": "development/audit/m6744/run_h_theorem_kbc_face.py",
+      "original_git_mode": "100644",
+      "original_git_blob": "a0e78d35beeaf3d4536938539b260fec513338a8",
+      "original_sha256": "96f008ffe31722da3c88b6ff52e58a777dfa2b93fb2c4786bc945350700339ad",
+      "current_sha256": "1dca9904a6943ab60208d2cdb190c3101ec08562ac32caaa981b9d51fef9c921",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/1e9f0c50c8d29fd4d87406b696b78b624428837f/scripts/run_h_theorem_kbc_face.py",
+      "runtime_dependencies": [
+        "Python",
+        "PyTorch",
+        "Matplotlib",
+        "tensorlbm.h_theorem"
+      ]
+    }
+  ],
+  "prior_ledger_followups": {
+    "docs/P67_N02_h_theorem_kbc.md": {
+      "path": "docs/P67_N02_h_theorem_kbc.md",
+      "previous_sha256": "db7083ffa6260d12e20cffa23b18a83c2fbc0c3a17e9db8b59140697f6da29e8",
+      "previous_size_bytes": 12949,
+      "current_sha256": "a1f9cba207ca1e14f4e5b0561e32593eaba053a12fa08986bbba887d0bef11a4",
+      "current_size_bytes": 12981,
+      "reverse_edits": [
+        {
+          "old": "scripts/run_h_theorem_kbc_face.py",
+          "new": "development/audit/m6744/run_h_theorem_kbc_face.py",
+          "count": 2
+        }
+      ]
+    },
+    "development/audit/m6744/build_h_theorem_report.py": {
+      "path": "development/audit/m6744/build_h_theorem_report.py",
+      "previous_sha256": "febe189df7c66dc6400d0b832f988336f73eaca749182e794548ce04bee88a28",
+      "previous_size_bytes": 20649,
+      "current_sha256": "c84bf22b324e7ed22c62b91a44598220ed0fc5103c17fa8da187b97916d18d55",
+      "current_size_bytes": 20713,
+      "reverse_edits": [
+        {
+          "old": "scripts/run_h_theorem_kbc_face.py",
+          "new": "development/audit/m6744/run_h_theorem_kbc_face.py",
+          "count": 3
+        },
+        {
+          "old": "python scripts/build_h_theorem_report.py",
+          "new": "python development/audit/m6744/build_h_theorem_report.py",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "compatibility": {
+    "active_command": "PYTHONPATH=src python development/audit/m6744/run_h_theorem_kbc_face.py",
+    "old_command_availability": "The original path is pinned at the main commit above.",
+    "published_report_path": "docs/P67_N02_h_theorem_kbc.md",
+    "output_paths": [
+      "artifacts/h_theorem_kbc/campaign.json",
+      "artifacts/h_theorem_kbc/fig*.png",
+      "docs/P67_N02_h_theorem_kbc.md"
+    ],
+    "original_campaign_artifacts_in_git": false,
+    "driver_help_sha256": "fb5840bd1df7da97e4164c08ad597098ea1d4c9dedc8ae7d6562f57109d9a48a",
+    "renderer_help_sha256": "a9fe8980b02fdcc5fe97c5f8bd75fe384e3b347b06ab766cf006436e53d3fdb1",
+    "both_help_outputs_match_original": true,
+    "science_current_acceptance": "not_evaluated",
+    "full_scientific_replay_performed": false
+  }
+}

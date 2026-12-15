@@ -3320,6 +3320,11 @@ class RepositoryReportMigrationTests(unittest.TestCase):
             (path.parent / "p422w3-n08-mhd-toolchain-2026-12-12.json").read_text()
         )["prior_ledger_followups"]
         followups[followup["path"]] = followup
+        followups.update(
+            json.loads((path.parent / "p67-n02-h-theorem-driver-2026-12-15.json").read_text())[
+                "prior_ledger_followups"
+            ]
+        )
         for row in ledger["entries"] + ledger["consumer_edits"]:
             destination = REPO / row["new_path"]
             original = destination.read_bytes()
@@ -3339,7 +3344,8 @@ class RepositoryReportMigrationTests(unittest.TestCase):
             ).split()[:2]
             self.assertEqual(mode, row["git_mode"])
             if row["byte_identical"]:
-                self.assertEqual(blob, row["original_git_blob"])
+                if not followup:
+                    self.assertEqual(blob, row["original_git_blob"])
             else:
                 edit = row["path_only_edit"]
                 self.assertEqual(original.count(edit["new"].encode()), 1)

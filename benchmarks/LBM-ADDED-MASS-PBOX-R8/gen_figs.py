@@ -10,7 +10,6 @@ Fig 2: E2 fluid-momentum-budget force F_cyl(t) and measured box-mean U(t) for
 from __future__ import annotations
 
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -52,7 +51,13 @@ def main() -> int:
         label=f"±{REL_TOL * 100:.0f}% tolerance band",
     )
     ax.plot(
-        betas, ca_e2_h, "o-", color="tab:red", lw=1.6, ms=7, label="E2 fluid-momentum budget (primary)"
+        betas,
+        ca_e2_h,
+        "o-",
+        color="tab:red",
+        lw=1.6,
+        ms=7,
+        label="E2 fluid-momentum budget (primary)",
     )
     ax.plot(
         betas,
@@ -79,9 +84,11 @@ def main() -> int:
 
     # ---- Fig 2: force trace (beta=1000) ----
     r = json.loads(Path("runs/added_mass_r8_beta1000.json").read_text())
-    trace = np.load("runs/added_mass_r8_beta1000_trace.npz") if Path(
-        "runs/added_mass_r8_beta1000_trace.npz"
-    ).exists() else None
+    trace = (
+        np.load("runs/added_mass_r8_beta1000_trace.npz")
+        if Path("runs/added_mass_r8_beta1000_trace.npz").exists()
+        else None
+    )
     # run.py does not save the trace; recompute from the result's harmonic data
     # (the trace arrays are not persisted by the CLI, so we show the harmonic fit)
     omega = r["numerics"]["omega"]

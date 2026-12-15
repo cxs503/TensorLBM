@@ -1,0 +1,112 @@
+{
+  "base_main": "1a63db66bc744616dfdae672469e4325d58011f0",
+  "base_main_tree": "bbf9f5549ed88d40867040980284eb5003d703af",
+  "tested_stack_base": "50b0f79d57b29700919fa95dd39ea5cf595f4f34",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_on_main": 236,
+  "scripts_tracked_files_on_candidate": 233,
+  "source": {
+    "old_path": "scripts/report_in62_n04.py",
+    "new_path": "development/verification/in62_n04_microbubble_drag/report_in62_n04.py",
+    "original_git_blob": "b045d649e2f93a4e95115d527b3f9fd574ed15ab",
+    "original_sha256": "7cb54aa8bc7cf8913d810a168508822f224baad5b70da357ff993170878a4bb4",
+    "new_sha256": "adf7173ca862f87e06e7895016410d2c0011244ed0d645bddcf354b75743a8e2",
+    "original_url": "https://github.com/cxs503/TensorLBM/blob/e53858517afc1bcbde566954ffdc556b5b1d9b06/scripts/report_in62_n04.py",
+    "path_only_edit": "repository root moves from parents[1] to parents[3]"
+  },
+  "published_report": {
+    "path": "docs/IN62_N04_MICROBUBBLE_DR.md",
+    "sha256": "2836dedde51f67b2689df0407602b16b0f3446aae122f897576337db48c4a706",
+    "byte_identical": true
+  },
+  "dependencies": {
+    "tracked_callers": [],
+    "python": [
+      "json",
+      "pathlib"
+    ],
+    "missing_original_inputs": [
+      "artifacts/microbubble_in62_n04/result.json",
+      "artifacts/microbubble_in62_n04/figures.json"
+    ],
+    "output_paths": [
+      "docs/IN62_N04_MICROBUBBLE_DR.md",
+      "/tmp/report_in62_n04.json"
+    ],
+    "canonical_campaign": "src/tensorlbm/microbubble/campaign.py"
+  },
+  "verification": {
+    "repository_and_artifact_roots_match": true,
+    "original_bytes_recoverable_by_reversing_path_edit": true,
+    "python_compile": "passed",
+    "renderer_main": "not_run; original inputs absent from main",
+    "scientific_replay": "not_run"
+  },
+  "original_inspected_main": "e53858517afc1bcbde566954ffdc556b5b1d9b06",
+  "promotion_of_existing_feature_merge": {
+    "pr": 3501,
+    "merge_commit": "13480ef6c9d2f2906286da84da3289345aacc50f",
+    "scope": "Trefftz and P67-N02 drivers, previously absent from main"
+  },
+  "concurrent_static_gate_repairs": {
+    "pr": 3509,
+    "changes": [
+      {
+        "path": "benchmarks/LBM-ADDED-MASS-PBOX-R8/gen_field.py",
+        "original_git_blob": "cc72bab91f29202c69016415696df6385fdf9a4e",
+        "original_sha256": "7483ed7896fd2fc42d1ef8a3476bddb499c4840ef2d4d87cca370db88ee66cf0",
+        "updated_sha256": "4ca182cb394f1963af2eb7146b210a1a8e2bf967a11ad01411695cbcc2902de9",
+        "unused_import_removed": "geometry_readout"
+      },
+      {
+        "path": "benchmarks/LBM-ADDED-MASS-PBOX-R8/gen_figs.py",
+        "original_git_blob": "cbfabdc86275128a7fe5d3ba7beba839ea5f3ca3",
+        "original_sha256": "ffa9d2ea5097abce07e11bbbbdc38792d0e052daed482f7998d359285927ab99",
+        "updated_sha256": "802cfb1f2553e6cfc284e0d2c8373f0726f53ad2f63b67c6c8a21b1e68490f37",
+        "unused_import_removed": "math"
+      },
+      {
+        "path": "benchmarks/LBM-ADDED-MASS-PBOX-R8/post_report.py",
+        "original_git_blob": "5afcd30e36ca73ec16ecc2ebc4d77158994603da",
+        "original_sha256": "5aabf59817fe7f97c71312683e6dcfe1c007fb3c62fae5ddb3df2b02adacbe1a",
+        "updated_sha256": "d173d84bdf790039f3150d84ebd89c231fd9b90e6fa76cbb38817f38bbaa371e",
+        "unused_import_removed": "sys"
+      },
+      {
+        "path": "src/tensorlbm/oscillatory_cylinder_inertia.py",
+        "original_git_blob": "b08da959a4cccba0354b254d459e393e4caa109c",
+        "original_sha256": "9a85b0f0f95ace3ce7f9d2543a8dea34f585206714b29ac3ac2014a6f8e59136",
+        "updated_sha256": "8ee13dfee9ab3a67f8d0de2c6b0e8b272c6755f012b965f7d0eee823a0ace00f",
+        "unused_import_removed": null
+      }
+    ]
+  }
+}

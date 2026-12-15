@@ -8,7 +8,7 @@ paper-grade markdown report.
 
 Usage
 -----
-    python scripts/finite_wing_trefftz_study.py [--out DIR]
+    python development/verification/finite_wing_trefftz/finite_wing_trefftz_study.py [--out DIR]
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.finite_wing_induced_drag import (  # noqa: E402
@@ -193,7 +193,7 @@ def write_markdown(metrics, summary, out: Path, docs_dir: Path):
     A("# 有限翼展诱导阻力 Trefftz 账本验证（P218-N08）")
     A("")
     A("**仓库**: TensorLBM ｜ **模块**: `src/tensorlbm/finite_wing_induced_drag.py` ｜ "
-      "**研究脚本**: `scripts/finite_wing_trefftz_study.py` ｜ "
+      "**研究脚本**: `development/verification/finite_wing_trefftz/finite_wing_trefftz_study.py` ｜ "
       "**指标**: `artifacts/finite_wing_trefftz_20261110/metrics.json`")
     A("")
     A("## 1 案例介绍")
@@ -337,7 +337,7 @@ def write_markdown(metrics, summary, out: Path, docs_dir: Path):
     A("")
     A("```bash")
     A("python -m pytest tests/test_finite_wing_induced_drag.py -q     # 18 passed")
-    A("python scripts/finite_wing_trefftz_study.py                    # 指标 + 图 + 本报告")
+    A("python development/verification/finite_wing_trefftz/finite_wing_trefftz_study.py                    # 指标 + 图 + 本报告")
     A("```")
     text = "\n".join(lines).replace("%%", "%") + "\n"
     out_doc = docs_dir / "finite_wing_trefftz_ledger_r1.md"
