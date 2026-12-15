@@ -72,6 +72,14 @@ def generate_analysis_summary(runs: list[tuple[str, Path]]) -> dict:
     for label, run_dir in runs:
         history, metadata = load_run(run_dir)
         final = history[-1]
+        derived = metadata["derived"]
+        # The later entry audit renamed its buoyancy ratio and contour timing fields.
+        ratio_key = "density_ratio_actual" if "density_ratio_actual" in derived else "buoyancy_density_ratio"
+        elapsed_key = (
+            "elapsed_seconds_including_plotting"
+            if "elapsed_seconds_including_plotting" in derived
+            else "elapsed_seconds_including_contours"
+        )
         summary[label] = {
             "n_steps": int(final["step"]),
             "final_mass_drift": float(final["relative_phase_mass_drift"]),
@@ -80,8 +88,8 @@ def generate_analysis_summary(runs: list[tuple[str, Path]]) -> dict:
             "final_ke": float(final["kinetic_energy_proxy"]),
             "phi_min": float(final["phi_min"]),
             "phi_max": float(final["phi_max"]),
-            "density_ratio": metadata["derived"]["density_ratio_actual"],
-            "elapsed_seconds": metadata["derived"]["elapsed_seconds_including_plotting"],
+            "density_ratio": derived[ratio_key],
+            "elapsed_seconds": derived[elapsed_key],
         }
     return summary
 
