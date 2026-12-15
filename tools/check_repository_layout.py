@@ -38,6 +38,7 @@ RETIRED_ROOT_DIRECTORIES = {
     "frontend-vue",
     "notebooks",
     "papers",
+    "phase-field-entry",
     "raw",
     "references",
     "regression_rules",

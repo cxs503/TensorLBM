@@ -1,0 +1,714 @@
+{
+  "schema_version": 1,
+  "base_commit": "b789262a138d5d2df3bcc805d0564d5abeba1c97",
+  "base_tree": "295aa5999fffe7969c80549aa82d3a54208a79d3",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "phase-field-entry",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [
+    "phase-field-entry"
+  ],
+  "original_and_candidate_study_tree": "ae943f7a9d3bb3b92fe61bc6eb463e8d664e7612",
+  "entries": [
+    {
+      "old_path": "phase-field-entry/.gitignore",
+      "new_path": "development/verification/phase-field-entry/.gitignore",
+      "git_blob": "463228ffe7a568e6e5f2a4c56fdaac2d99c60420",
+      "mode": "100644",
+      "sha256": "48a87e75aeefd2e07d1361b1c57973c535ad2f95c74ccfe78c70059483300045",
+      "bytes": 47
+    },
+    {
+      "old_path": "phase-field-entry/README.md",
+      "new_path": "development/verification/phase-field-entry/README.md",
+      "git_blob": "1d5d69bc427045f89b5f0ab129a0d56ce7ee6551",
+      "mode": "100644",
+      "sha256": "fecac32f219a49e8d554c046d9e6d77cf3912af35e6ec8a22a22563af733a0fc",
+      "bytes": 5608
+    },
+    {
+      "old_path": "phase-field-entry/bench_dambreak.py",
+      "new_path": "development/verification/phase-field-entry/bench_dambreak.py",
+      "git_blob": "bc16a0f46292f5c3ac1f1a785781a35ca3f50b96",
+      "mode": "100644",
+      "sha256": "4675e61e6d19b465261889066cf50ebfe7d8f33dbd7d428f0bf87e4924d565ce",
+      "bytes": 2192
+    },
+    {
+      "old_path": "phase-field-entry/bench_droplet.py",
+      "new_path": "development/verification/phase-field-entry/bench_droplet.py",
+      "git_blob": "2b932a83686040119e7e7a3626049a7e806d0482",
+      "mode": "100644",
+      "sha256": "ade4ad904ddf0247e1b151640677b20d002705932fe499b0e6dc1b93c77da32c",
+      "bytes": 2723
+    },
+    {
+      "old_path": "phase-field-entry/bench_hydro.py",
+      "new_path": "development/verification/phase-field-entry/bench_hydro.py",
+      "git_blob": "92678495a3d56c236537d9d398e0ac2cd838cd1f",
+      "mode": "100644",
+      "sha256": "4453bb927f3fc2dbdc3b4be8ff59101ef310820ea22ddfe7bce7462ef8413d88",
+      "bytes": 2305
+    },
+    {
+      "old_path": "phase-field-entry/bench_laplace.py",
+      "new_path": "development/verification/phase-field-entry/bench_laplace.py",
+      "git_blob": "ccbb8b53c125bdd1c81f85ab9c0cc6b0b90e4c0c",
+      "mode": "100644",
+      "sha256": "7532fb2cc6654b98bc91047fc1d8932fe54a8eb7cfc38445a3052b94c690a358",
+      "bytes": 2813
+    },
+    {
+      "old_path": "phase-field-entry/cylinder_entry_mh.py",
+      "new_path": "development/verification/phase-field-entry/cylinder_entry_mh.py",
+      "git_blob": "98bbe427a44a4ee04c27cc4753f1a2e158ac8e37",
+      "mode": "100644",
+      "sha256": "da7ca129ad487b5db7f77074f71d5b7bd0d3eba2cf06c212d750c824f54c3de6",
+      "bytes": 45957
+    },
+    {
+      "old_path": "phase-field-entry/cylinder_lbm.py",
+      "new_path": "development/verification/phase-field-entry/cylinder_lbm.py",
+      "git_blob": "22b33c4fefd5c5411cc7994f54331a2dba79fc56",
+      "mode": "100644",
+      "sha256": "09b98d1045872dc29e44884e460bca188bc1bca82db5f11c574b14803025f93c",
+      "bytes": 16979
+    },
+    {
+      "old_path": "phase-field-entry/gas_lbm.py",
+      "new_path": "development/verification/phase-field-entry/gas_lbm.py",
+      "git_blob": "264e67f9581610ef28335a74f2cc8af91e0758aa",
+      "mode": "100644",
+      "sha256": "03c68db3a2751074cdef2b08aa47c8116c80aff1151cfb153aaa90b9997dd0fb",
+      "bytes": 5155
+    },
+    {
+      "old_path": "phase-field-entry/make_paper_jcp.py",
+      "new_path": "development/verification/phase-field-entry/make_paper_jcp.py",
+      "git_blob": "7f6d757ebbb246123f85e7788043ef38e6fca6db",
+      "mode": "100644",
+      "sha256": "0a7d5199ac0d92a48b927f173b15b6c2f6243c7a11d9b80523f5fcb397b5fa24",
+      "bytes": 60628
+    },
+    {
+      "old_path": "phase-field-entry/mh_bubble.py",
+      "new_path": "development/verification/phase-field-entry/mh_bubble.py",
+      "git_blob": "46905ea5b5e349cfd73a5cb7ee872883e432d8ae",
+      "mode": "100644",
+      "sha256": "edae7a9603e2e8c407090853a32d1766754c00c3574386fdf59a2a3fa7f8a9ba",
+      "bytes": 5848
+    },
+    {
+      "old_path": "phase-field-entry/mh_bubble_cloud.py",
+      "new_path": "development/verification/phase-field-entry/mh_bubble_cloud.py",
+      "git_blob": "8f6b1de83b9b76a7bc8aad73919a7694624fb814",
+      "mode": "100644",
+      "sha256": "2f1f91be5708f8209e736de788cd7e7af73ae5191d0c2e550805c3f4e918af91",
+      "bytes": 3747
+    },
+    {
+      "old_path": "phase-field-entry/mh_entry_case.py",
+      "new_path": "development/verification/phase-field-entry/mh_entry_case.py",
+      "git_blob": "804171471d06a4779a2a24604975f5e4afe5b249",
+      "mode": "100644",
+      "sha256": "d4ca895f600fca01419d170549e958f47397e3e59260ea44feec3a6829c5a522",
+      "bytes": 3391
+    },
+    {
+      "old_path": "phase-field-entry/mh_entry_closure.py",
+      "new_path": "development/verification/phase-field-entry/mh_entry_closure.py",
+      "git_blob": "77f885d54145fd2603b4fbfa751fa0860f2a41fb",
+      "mode": "100644",
+      "sha256": "f04e1942b44bf5b0fc4cd8015e94534f3b7b6380c7f71a881d82e8c38fa9870b",
+      "bytes": 3310
+    },
+    {
+      "old_path": "phase-field-entry/mh_entry_cloud.py",
+      "new_path": "development/verification/phase-field-entry/mh_entry_cloud.py",
+      "git_blob": "54bb48d566e0fa52152e2cf7be3ff6b498a448bf",
+      "mode": "100644",
+      "sha256": "28adee361919ea2420ee7c457c03d8b83beb67ab41333b33df25fc15d367970b",
+      "bytes": 4383
+    },
+    {
+      "old_path": "phase-field-entry/mh_entry_gas.py",
+      "new_path": "development/verification/phase-field-entry/mh_entry_gas.py",
+      "git_blob": "6de4be719024ad656aaa853dc50399888b1313c0",
+      "mode": "100644",
+      "sha256": "0b092f3dcc216059d9aed71058007d895dcf9b9e5dc2d8716abb36ab84daa390",
+      "bytes": 2764
+    },
+    {
+      "old_path": "phase-field-entry/mh_entry_gas2.py",
+      "new_path": "development/verification/phase-field-entry/mh_entry_gas2.py",
+      "git_blob": "4e984af0a3576a07077827faeb809635645a104a",
+      "mode": "100644",
+      "sha256": "8f94f4aab7a753341d8f5c153b84cef7f5953430e142ac18c4b9e7c0871c07d8",
+      "bytes": 2857
+    },
+    {
+      "old_path": "phase-field-entry/mh_piston_gf.py",
+      "new_path": "development/verification/phase-field-entry/mh_piston_gf.py",
+      "git_blob": "a650baed509cecc81659b55857389868c2137892",
+      "mode": "100644",
+      "sha256": "cfaa4be9acfbae9047f8e3b897d5ff969a49f8a1518fbb71e5de6b8fc6cd39af",
+      "bytes": 3850
+    },
+    {
+      "old_path": "phase-field-entry/mh_piston_plot.py",
+      "new_path": "development/verification/phase-field-entry/mh_piston_plot.py",
+      "git_blob": "e7549ca7656d7dc687187a627cd5c9a2cb446eea",
+      "mode": "100644",
+      "sha256": "b0d2a07fa63e9baf12ee1d97cd4fc8c977b3658dd9b8e2a0d7c80826101c4b82",
+      "bytes": 4738
+    },
+    {
+      "old_path": "phase-field-entry/mh_run.py",
+      "new_path": "development/verification/phase-field-entry/mh_run.py",
+      "git_blob": "b73fe03c01c31753d74f9761b6b2bff792915801",
+      "mode": "100644",
+      "sha256": "c996f0f2b6e431738807acde4da2e3a07a6aa8263376bb903f8708d13f14b19d",
+      "bytes": 5241
+    },
+    {
+      "old_path": "phase-field-entry/paper/JCP_manuscript_air-pocket_solver.docx",
+      "new_path": "development/verification/phase-field-entry/paper/JCP_manuscript_air-pocket_solver.docx",
+      "git_blob": "f6828189ff727a613d898b2dc2e29538170bc5ba",
+      "mode": "100644",
+      "sha256": "260f4b3dd7f229941110ab6a401948124ae8c330e4dca8cedac74c1d8d5db0e1",
+      "bytes": 1226349
+    },
+    {
+      "old_path": "phase-field-entry/paper/气囊压缩相场求解器_论文稿.docx",
+      "new_path": "development/verification/phase-field-entry/paper/气囊压缩相场求解器_论文稿.docx",
+      "git_blob": "55dd303f93e51de5eced75acf65aa10b6b8dd284",
+      "mode": "100644",
+      "sha256": "d01a2db310d2ec29badd3f215e91d67668b181b9022bcd382e5e8b7325264ac6",
+      "bytes": 403983
+    },
+    {
+      "old_path": "phase-field-entry/plot_entry_case.py",
+      "new_path": "development/verification/phase-field-entry/plot_entry_case.py",
+      "git_blob": "964341567603fd7df1d9e970ae489318e4a03f80",
+      "mode": "100644",
+      "sha256": "d38ca638df1b289b298def83b16c82eae666e1f43b721d4334d06c46136eaa33",
+      "bytes": 2309
+    },
+    {
+      "old_path": "phase-field-entry/plot_entry_cloud.py",
+      "new_path": "development/verification/phase-field-entry/plot_entry_cloud.py",
+      "git_blob": "d4cabc16ed878cf20f791de44ea273aa6a62df6f",
+      "mode": "100644",
+      "sha256": "9b3c7dc571bda9f2ce3e81248cc540938a5142b2066489cc6bed55f471d88ffa",
+      "bytes": 3111
+    },
+    {
+      "old_path": "phase-field-entry/requirements.txt",
+      "new_path": "development/verification/phase-field-entry/requirements.txt",
+      "git_blob": "58e68b17bcdfe6a57e2f0636e256283ab9ef3edc",
+      "mode": "100644",
+      "sha256": "91f0589d6fc3248754b00a8b689406cd8b4d094aa7a5e1fcd6f74f5c97db33e2",
+      "bytes": 57
+    },
+    {
+      "old_path": "phase-field-entry/results/SUMMARY_closure_bench.txt",
+      "new_path": "development/verification/phase-field-entry/results/SUMMARY_closure_bench.txt",
+      "git_blob": "6dddfa619c70983e629f0a93816b115304e1d157",
+      "mode": "100644",
+      "sha256": "efabf14f36a3be11550c81252e1e263eabf228b3feeb0e55c213298fed4c32fb",
+      "bytes": 1481
+    },
+    {
+      "old_path": "phase-field-entry/results/SUMMARY_collapse_test.txt",
+      "new_path": "development/verification/phase-field-entry/results/SUMMARY_collapse_test.txt",
+      "git_blob": "db8ace4e28e90ea069d148c0b3bbe8d74479d1f3",
+      "mode": "100644",
+      "sha256": "6d1506e96685504af02598033291eea38a9b5dda937cc809f0e07eaa07f4c209",
+      "bytes": 1939
+    },
+    {
+      "old_path": "phase-field-entry/results/SUMMARY_entry_diagnosis.txt",
+      "new_path": "development/verification/phase-field-entry/results/SUMMARY_entry_diagnosis.txt",
+      "git_blob": "a034c626c91417067683232c5399488dc1d79f37",
+      "mode": "100644",
+      "sha256": "357f8e8c761389cfc568a36bb3e2a98827df71597f3707a351a84cc455c9cf28",
+      "bytes": 2585
+    },
+    {
+      "old_path": "phase-field-entry/results/SUMMARY_entry_fix.txt",
+      "new_path": "development/verification/phase-field-entry/results/SUMMARY_entry_fix.txt",
+      "git_blob": "0e4b887da4f294b369ceaf0993f4e530ae565cbd",
+      "mode": "100644",
+      "sha256": "ee03f56b119d7612f8adb85bf362c4477c2ed6940c79a0d8f422301eae1d79b1",
+      "bytes": 2653
+    },
+    {
+      "old_path": "phase-field-entry/results/SUMMARY_eos_cg_ok.txt",
+      "new_path": "development/verification/phase-field-entry/results/SUMMARY_eos_cg_ok.txt",
+      "git_blob": "773d1f95e19b3d72395957a3a3ca33d0252cf90d",
+      "mode": "100644",
+      "sha256": "5eec3bd14f4061f42c707096ad35c767984126e7ac4df40f1c1005ac014e349c",
+      "bytes": 3324
+    },
+    {
+      "old_path": "phase-field-entry/results/SUMMARY_eos_coupling.txt",
+      "new_path": "development/verification/phase-field-entry/results/SUMMARY_eos_coupling.txt",
+      "git_blob": "39e030f84f77b2947c77eea6a64cd2ad2ee8cfe2",
+      "mode": "100644",
+      "sha256": "07dc3c10e7a6802842b155f827ba0d38aae2535bc7fe3360d52868c444dd400a",
+      "bytes": 3141
+    },
+    {
+      "old_path": "phase-field-entry/results/SUMMARY_gas_relax.txt",
+      "new_path": "development/verification/phase-field-entry/results/SUMMARY_gas_relax.txt",
+      "git_blob": "5adf2319389a91aa036da78283f26a38179c9be7",
+      "mode": "100644",
+      "sha256": "de276e18c37168ebeb48a5d77569fecacfbac2f8a5a9198952c51664a9d65744",
+      "bytes": 3226
+    },
+    {
+      "old_path": "phase-field-entry/results/SUMMARY_gf_wallbc.txt",
+      "new_path": "development/verification/phase-field-entry/results/SUMMARY_gf_wallbc.txt",
+      "git_blob": "309aae2865947e3aaecd587d91d2a2e0047b9382",
+      "mode": "100644",
+      "sha256": "04e4abac1cd9cda0639da5e704475eb31269bcc79d3e4e9168cf56ee3370f073",
+      "bytes": 2912
+    },
+    {
+      "old_path": "phase-field-entry/results/SUMMARY_mh_bubble.txt",
+      "new_path": "development/verification/phase-field-entry/results/SUMMARY_mh_bubble.txt",
+      "git_blob": "00cad7b7e80719a79c0daed939bc88e3cb688015",
+      "mode": "100644",
+      "sha256": "309c9abf47a56801982b1f4d23bbc906fb59da42dff66befb35dbd4605e8d195",
+      "bytes": 3115
+    },
+    {
+      "old_path": "phase-field-entry/results/SUMMARY_phi_fix_eos.txt",
+      "new_path": "development/verification/phase-field-entry/results/SUMMARY_phi_fix_eos.txt",
+      "git_blob": "225b4c5d232fa22c5d2daea3041874c7e360762c",
+      "mode": "100644",
+      "sha256": "93d86cdb6bbf2dfc6ce77636d40127d3d6ad71b3f38bc2b02ac0c1ef824898c0",
+      "bytes": 4426
+    },
+    {
+      "old_path": "phase-field-entry/results/SUMMARY_piston.txt",
+      "new_path": "development/verification/phase-field-entry/results/SUMMARY_piston.txt",
+      "git_blob": "e0bfe1c8cf455ab7d676c21bff908500558d933a",
+      "mode": "100644",
+      "sha256": "cac2f91019477c453f39f01f103752859dcca0ea7e8751fdd434220fb252d193",
+      "bytes": 2716
+    },
+    {
+      "old_path": "phase-field-entry/results/SUMMARY_piston_ok.txt",
+      "new_path": "development/verification/phase-field-entry/results/SUMMARY_piston_ok.txt",
+      "git_blob": "13b1352e27d6ec64d24de2fe9305fe48f61f0255",
+      "mode": "100644",
+      "sha256": "2472bcc8e4ab9bf16360456fe41e1df961f4d260aa5f1ef12be9a5440bc5829d",
+      "bytes": 2988
+    },
+    {
+      "old_path": "phase-field-entry/results/SUMMARY_piston_profile.txt",
+      "new_path": "development/verification/phase-field-entry/results/SUMMARY_piston_profile.txt",
+      "git_blob": "9d7c65b6650342a492d16e1aa8f8a9535a87d485",
+      "mode": "100644",
+      "sha256": "dac22c6226b2dc75b6a944cc64453d41e21b6016576d1ddd143212152c6af673",
+      "bytes": 2546
+    },
+    {
+      "old_path": "phase-field-entry/results/SUMMARY_piston_pv.txt",
+      "new_path": "development/verification/phase-field-entry/results/SUMMARY_piston_pv.txt",
+      "git_blob": "8c5bcc7e2436339834933b5f54b1d8fe82b1415a",
+      "mode": "100644",
+      "sha256": "0a22049904c2521b56674cfed3cc6f00f77c1120441ccd685b3c0534ea9a99f1",
+      "bytes": 2813
+    },
+    {
+      "old_path": "phase-field-entry/results/SUMMARY_verify3.txt",
+      "new_path": "development/verification/phase-field-entry/results/SUMMARY_verify3.txt",
+      "git_blob": "6e402d0ad17dc8116035b165afba767af6034292",
+      "mode": "100644",
+      "sha256": "af295d26b08b09b62e399292bdd0a812af369a453696017bd0a354ac60fa48d8",
+      "bytes": 2178
+    },
+    {
+      "old_path": "phase-field-entry/results/SUMMARY_wallbc_round2.txt",
+      "new_path": "development/verification/phase-field-entry/results/SUMMARY_wallbc_round2.txt",
+      "git_blob": "000156811de74b2581c6c082139c9c117b3b4e51",
+      "mode": "100644",
+      "sha256": "5d2812ac67e6d8f0461a0ad50f985e8c8dd582a01f5c836db8d67bb86420a5ab",
+      "bytes": 3207
+    },
+    {
+      "old_path": "phase-field-entry/results/SUMMARY_why_no_compress.txt",
+      "new_path": "development/verification/phase-field-entry/results/SUMMARY_why_no_compress.txt",
+      "git_blob": "139f5e0941e210591023126e6c2be4c4b439a35e",
+      "mode": "100644",
+      "sha256": "846bd53f4ddf534d17a98583bac88f9131e40248793947202b1d6e3d79ea3d3b",
+      "bytes": 2669
+    },
+    {
+      "old_path": "phase-field-entry/results/bench_hydro.json",
+      "new_path": "development/verification/phase-field-entry/results/bench_hydro.json",
+      "git_blob": "b501de33fec4d0cf1ee26f088b0c264c315584a0",
+      "mode": "100644",
+      "sha256": "aafc4e38eccab02fbaab09df89603d038ef074e356ba47f4925bea7da34412fc",
+      "bytes": 682
+    },
+    {
+      "old_path": "phase-field-entry/results/bench_hydro.png",
+      "new_path": "development/verification/phase-field-entry/results/bench_hydro.png",
+      "git_blob": "b9437d7afecd50ed9ec1af025205e609fa9e0060",
+      "mode": "100644",
+      "sha256": "6540fcd966141448683704ccce392e9d533151b852505ebeecb220b85bfc4b69",
+      "bytes": 114175
+    },
+    {
+      "old_path": "phase-field-entry/results/bench_laplace.json",
+      "new_path": "development/verification/phase-field-entry/results/bench_laplace.json",
+      "git_blob": "d45489b2072f556871b4148b31d634b5ad4a92d4",
+      "mode": "100644",
+      "sha256": "01f7d373d30caa64d999127c9e5ce50844bf7e4b967ba09eb32172727a6f7e81",
+      "bytes": 442
+    },
+    {
+      "old_path": "phase-field-entry/results/bench_laplace.png",
+      "new_path": "development/verification/phase-field-entry/results/bench_laplace.png",
+      "git_blob": "060c6147ed94ff7c7ba82ea996acc78277919505",
+      "mode": "100644",
+      "sha256": "20f678a3b43e694e5fab6e4190942b470c8719f945eab2e4a1bbf4477840fc04",
+      "bytes": 54201
+    },
+    {
+      "old_path": "phase-field-entry/results/closure_bench.json",
+      "new_path": "development/verification/phase-field-entry/results/closure_bench.json",
+      "git_blob": "2ec22d07e7d1c1b6911b065a079788074927713e",
+      "mode": "100644",
+      "sha256": "2d63433715322e6fa8baf0dc430612497c244f7e0593d0c491e6fc156e94e180",
+      "bytes": 193
+    },
+    {
+      "old_path": "phase-field-entry/results/closure_bench.png",
+      "new_path": "development/verification/phase-field-entry/results/closure_bench.png",
+      "git_blob": "58b8b5dd66452b1e0bbc11513d7a6770b2c90478",
+      "mode": "100644",
+      "sha256": "d274b54514e121de9ebe787a3bbdcc3b0499f3b895809273792c4028951689b6",
+      "bytes": 80231
+    },
+    {
+      "old_path": "phase-field-entry/results/cloud.png",
+      "new_path": "development/verification/phase-field-entry/results/cloud.png",
+      "git_blob": "de9cf1f68fd065b59729af7256cce6dbf3158b5e",
+      "mode": "100644",
+      "sha256": "1f590e9f1cd8859012738d807e8a3135a5d892e044ec0f51a42b5de36ec8484b",
+      "bytes": 431474
+    },
+    {
+      "old_path": "phase-field-entry/results/cloud_early.png",
+      "new_path": "development/verification/phase-field-entry/results/cloud_early.png",
+      "git_blob": "b3f78019bd644e6d411c27aa5cb2ae98931be022",
+      "mode": "100644",
+      "sha256": "3a185874ab886aea1fc0b9f89704a68399fe8aa4361bf5687df4ad487a3adbaa",
+      "bytes": 267339
+    },
+    {
+      "old_path": "phase-field-entry/results/collapse.json",
+      "new_path": "development/verification/phase-field-entry/results/collapse.json",
+      "git_blob": "e7ee5f171b139378d02116eef61ed3d5aad53727",
+      "mode": "100644",
+      "sha256": "7f6aed6aba58c73b496d2a39c635b463dbbd75e1fd5929eb977e9090098d4224",
+      "bytes": 4342
+    },
+    {
+      "old_path": "phase-field-entry/results/collapse.png",
+      "new_path": "development/verification/phase-field-entry/results/collapse.png",
+      "git_blob": "01370addd0d408a6788a8ec1f065d8dc5d427947",
+      "mode": "100644",
+      "sha256": "917789601986743bbfa9ae392f9a220992e9e45b54f6adf6d3699b16bad266eb",
+      "bytes": 93620
+    },
+    {
+      "old_path": "phase-field-entry/results/curves.png",
+      "new_path": "development/verification/phase-field-entry/results/curves.png",
+      "git_blob": "572d1dd404b71d5881f3f09dd4d44f91cf0fcc2e",
+      "mode": "100644",
+      "sha256": "2f736d87e96a2881f2895681af93075625905d1b0e151decd1c39779523099e4",
+      "bytes": 91463
+    },
+    {
+      "old_path": "phase-field-entry/results/dambreak_120.json",
+      "new_path": "development/verification/phase-field-entry/results/dambreak_120.json",
+      "git_blob": "873596d84089896488925a6570ff03d663c8dc5e",
+      "mode": "100644",
+      "sha256": "7c2c2f6041327a4c687c21ed42192cca136047f8bc77467aaff1cb62b3001ebc",
+      "bytes": 10122
+    },
+    {
+      "old_path": "phase-field-entry/results/dambreak_120.log",
+      "new_path": "development/verification/phase-field-entry/results/dambreak_120.log",
+      "git_blob": "d67f02d2490e9f2dc8afb8e4044e1cc4a109b267",
+      "mode": "100644",
+      "sha256": "2813bfbdc4273fe8a2fcd364c283ece24390f37172127498d13312b18600838c",
+      "bytes": 424
+    },
+    {
+      "old_path": "phase-field-entry/results/dambreak_nx120_frames.png",
+      "new_path": "development/verification/phase-field-entry/results/dambreak_nx120_frames.png",
+      "git_blob": "50db23146e64a7cd82b3dd4191a918c27064b450",
+      "mode": "100644",
+      "sha256": "97f9181b8d1a2ce44f0a5e030fe38aa4f104282325d1cb71da7b483c9a431f5f",
+      "bytes": 43314
+    },
+    {
+      "old_path": "phase-field-entry/results/droplet.json",
+      "new_path": "development/verification/phase-field-entry/results/droplet.json",
+      "git_blob": "c125d11fa2cd1b31147fea5bad11669bb5f3fda0",
+      "mode": "100644",
+      "sha256": "360658bc5c497b655d891411cf1d2d77cb0b5b70182e4ae51004b1bb86eeac3d",
+      "bytes": 5535
+    },
+    {
+      "old_path": "phase-field-entry/results/droplet_frames.png",
+      "new_path": "development/verification/phase-field-entry/results/droplet_frames.png",
+      "git_blob": "1dc38d22c00838add34824b3d140cde09f3a8af6",
+      "mode": "100644",
+      "sha256": "d1661925335767dd2d46db568737690c9800890742d9b8b5e3bc88531b8482cb",
+      "bytes": 46190
+    },
+    {
+      "old_path": "phase-field-entry/results/entry_bench.log",
+      "new_path": "development/verification/phase-field-entry/results/entry_bench.log",
+      "git_blob": "f83e6e2b785b07fd47a82a6cb7cf1d83b18a1d92",
+      "mode": "100644",
+      "sha256": "fa925e80f3e1d8e7cca4a947991ae35bac909cbaad1ade6cd5ddb3bbaa0ffd8a",
+      "bytes": 6816
+    },
+    {
+      "old_path": "phase-field-entry/results/entry_bench2.log",
+      "new_path": "development/verification/phase-field-entry/results/entry_bench2.log",
+      "git_blob": "3f402266de0fa5d8044b870382a4d09b6c48537b",
+      "mode": "100644",
+      "sha256": "25337f0f5877e115359a030f37f8cac46463bec638f07f66789c19bc2ba384a3",
+      "bytes": 15807
+    },
+    {
+      "old_path": "phase-field-entry/results/entry_cloud.log",
+      "new_path": "development/verification/phase-field-entry/results/entry_cloud.log",
+      "git_blob": "9cfce3de4889616ad34fae3fa804643b43d1388c",
+      "mode": "100644",
+      "sha256": "3849722ffea417584ed41b9139d4fa5798c28ac5e4f56689c5e0b146e6084ea6",
+      "bytes": 3436
+    },
+    {
+      "old_path": "phase-field-entry/results/entry_cloud2.log",
+      "new_path": "development/verification/phase-field-entry/results/entry_cloud2.log",
+      "git_blob": "1ad238226403ea0215bf340d71e4dbf3b8254eae",
+      "mode": "100644",
+      "sha256": "08421d887cee17cf86f55f8d0f35223d5601cbc02edd84ef4706d0c866b2a07d",
+      "bytes": 3436
+    },
+    {
+      "old_path": "phase-field-entry/results/entry_gas.log",
+      "new_path": "development/verification/phase-field-entry/results/entry_gas.log",
+      "git_blob": "d0d51cdd46dbb418347b6577db0f3d8f9cca704f",
+      "mode": "100644",
+      "sha256": "9de470596a1cbd1d63b96dacfca7bb461853d198867d22f5eeaf044084d29491",
+      "bytes": 1096
+    },
+    {
+      "old_path": "phase-field-entry/results/entry_gas2.log",
+      "new_path": "development/verification/phase-field-entry/results/entry_gas2.log",
+      "git_blob": "29b24ec86c8141f25ce1aecbb0f42a582617c91a",
+      "mode": "100644",
+      "sha256": "ac57840a7a25f3abf60079dfdab89f83da847f317f294b07c82b28fe1c5fe9a1",
+      "bytes": 1089
+    },
+    {
+      "old_path": "phase-field-entry/results/laplace.json",
+      "new_path": "development/verification/phase-field-entry/results/laplace.json",
+      "git_blob": "1af15c2f8c718a8eb5ee2adc9633e0a1769094fc",
+      "mode": "100644",
+      "sha256": "906e22bbc60cf90ad292a58094228a0e50f9a1d80c38191d2ee00608d4c516a7",
+      "bytes": 426
+    },
+    {
+      "old_path": "phase-field-entry/results/laplace_check.png",
+      "new_path": "development/verification/phase-field-entry/results/laplace_check.png",
+      "git_blob": "c6ffa4f7777d58c0f9ba7f908b54c262231a318b",
+      "mode": "100644",
+      "sha256": "f9b713b0d9cbd3c389bd0d84a4ea3b7ec68b5a5e821c397853247fb1c5feea20",
+      "bytes": 90995
+    },
+    {
+      "old_path": "phase-field-entry/results/pg2_nx12_U060.log",
+      "new_path": "development/verification/phase-field-entry/results/pg2_nx12_U060.log",
+      "git_blob": "aae6c758bc6be86b756bdadb3e8653e6fdc81ea7",
+      "mode": "100644",
+      "sha256": "9a47f4f74bb9d777b06f7d586576ee912ad55972c0ed8ec0f06d2f74f49c8599",
+      "bytes": 2012
+    },
+    {
+      "old_path": "phase-field-entry/results/pg2_nx6_U030.log",
+      "new_path": "development/verification/phase-field-entry/results/pg2_nx6_U030.log",
+      "git_blob": "89b4741d054d33595c5ca29728615d355d34651d",
+      "mode": "100644",
+      "sha256": "41d7a970838a52560b7f750a2a1e2e0e8bfe3cac73ad38494ed40ba9c657dab6",
+      "bytes": 2010
+    },
+    {
+      "old_path": "phase-field-entry/results/pg2_nx6_U060.log",
+      "new_path": "development/verification/phase-field-entry/results/pg2_nx6_U060.log",
+      "git_blob": "550ceb87d2f5a6992d4919711710bbffb4ae38e5",
+      "mode": "100644",
+      "sha256": "4b7102218b98b1399c9feab956f128f937fbb0382401359f714fd22c2dd25e0d",
+      "bytes": 2010
+    },
+    {
+      "old_path": "phase-field-entry/results/piston.json",
+      "new_path": "development/verification/phase-field-entry/results/piston.json",
+      "git_blob": "9ef5cccd649d8d3db2fbf15762f73a3bb718b48a",
+      "mode": "100644",
+      "sha256": "9bfd1507c28ca1c47a4ce9799ac99cde60db5f1f7e090941022d7c72f3622b1b",
+      "bytes": 3048
+    },
+    {
+      "old_path": "phase-field-entry/results/piston_cloud.json",
+      "new_path": "development/verification/phase-field-entry/results/piston_cloud.json",
+      "git_blob": "0d0ad07d40735b882549c7721b775a4d41816e35",
+      "mode": "100644",
+      "sha256": "5f37ca98c7dc0f8175bd466b41b7021edd99dead4f5bcb13b608cb32af871fde",
+      "bytes": 61
+    },
+    {
+      "old_path": "phase-field-entry/results/piston_cloud.png",
+      "new_path": "development/verification/phase-field-entry/results/piston_cloud.png",
+      "git_blob": "a37719e8efb5dd338efd630295acee231acaddd0",
+      "mode": "100644",
+      "sha256": "3ccb9f62e7c6f437c857f50cddf40821ff057b4c664ad320b845ae962005a3c6",
+      "bytes": 217475
+    },
+    {
+      "old_path": "phase-field-entry/results/piston_gf.json",
+      "new_path": "development/verification/phase-field-entry/results/piston_gf.json",
+      "git_blob": "313f49c8bdfe54879ded026a91c7b454b37bb05e",
+      "mode": "100644",
+      "sha256": "513c92b2d168e928519258e7da8a674a9dcd7a2432198881e39ea9f7398c8899",
+      "bytes": 3163
+    },
+    {
+      "old_path": "phase-field-entry/results/piston_gf_nx12_U0.060.json",
+      "new_path": "development/verification/phase-field-entry/results/piston_gf_nx12_U0.060.json",
+      "git_blob": "99742d60d2480010b758fe5afed185025467d21d",
+      "mode": "100644",
+      "sha256": "11b9b542921c6fddb106fbc1f4022b6d2b89e679f09b3777bdaac1563d604c9c",
+      "bytes": 3559
+    },
+    {
+      "old_path": "phase-field-entry/results/piston_gf_nx6_U0.030.json",
+      "new_path": "development/verification/phase-field-entry/results/piston_gf_nx6_U0.030.json",
+      "git_blob": "9b0da5075b8135b5b9e9a70e34c3ac77bd35dd44",
+      "mode": "100644",
+      "sha256": "a1266c8f70476c12cc14ebc3b86ad21a70e5d035567602a31fe360bb6db1ff2a",
+      "bytes": 3522
+    },
+    {
+      "old_path": "phase-field-entry/results/piston_gf_nx6_U0.060.json",
+      "new_path": "development/verification/phase-field-entry/results/piston_gf_nx6_U0.060.json",
+      "git_blob": "5186fa9d28fd851f36c6ac5bf52da4976436c449",
+      "mode": "100644",
+      "sha256": "207d3c11986649cea4ba9dcac67646980c994eee61ef7e03fc2d14478e1f56dd",
+      "bytes": 3515
+    },
+    {
+      "old_path": "phase-field-entry/results/slam1d.json",
+      "new_path": "development/verification/phase-field-entry/results/slam1d.json",
+      "git_blob": "d392bee9664613fa351299f3a80cf1eba6ab4455",
+      "mode": "100644",
+      "sha256": "b05cb5ccf1c5d8f1b196eb74e24b2153e0c46a78e80ecbad7b6690ca4fbb6ea3",
+      "bytes": 1004
+    },
+    {
+      "old_path": "phase-field-entry/results/slam_slam.json",
+      "new_path": "development/verification/phase-field-entry/results/slam_slam.json",
+      "git_blob": "efcdd943692020d65391648fbb2a585b30c46e14",
+      "mode": "100644",
+      "sha256": "55222557578a0c9fce2c2d69c248cf36ae38187c7c8fff56a85178d55d25736a",
+      "bytes": 222
+    },
+    {
+      "old_path": "phase-field-entry/results/summary.txt",
+      "new_path": "development/verification/phase-field-entry/results/summary.txt",
+      "git_blob": "2d24623a803cb7fad0d8d0c56378e336449fd89f",
+      "mode": "100644",
+      "sha256": "3db0d1b04a80facf48524ac88612406aed6d2d3993ea3ba743fa93561d6d751c",
+      "bytes": 4232
+    },
+    {
+      "old_path": "phase-field-entry/verify_mh.py",
+      "new_path": "development/verification/phase-field-entry/verify_mh.py",
+      "git_blob": "466eb9fabd07eda42e425cca8d452e3eeeae4be0",
+      "mode": "100644",
+      "sha256": "c6fa548659fcba933f4dbc338bda467abc828cfbba986e9a3b42cd025c49d502",
+      "bytes": 2905
+    }
+  ],
+  "counts_by_file_type": {
+    ".docx": 2,
+    ".gitignore": 1,
+    ".json": 15,
+    ".log": 10,
+    ".md": 1,
+    ".png": 11,
+    ".py": 21,
+    ".txt": 19
+  },
+  "compatibility": {
+    "former_tree_pinned_url": "https://github.com/cxs503/TensorLBM/tree/b789262a138d5d2df3bcc805d0564d5abeba1c97/phase-field-entry",
+    "former_readme_pinned_url": "https://github.com/cxs503/TensorLBM/blob/b789262a138d5d2df3bcc805d0564d5abeba1c97/phase-field-entry/README.md",
+    "current_historical_study": "development/verification/phase-field-entry/README.md",
+    "working_directory": "development/verification/phase-field-entry",
+    "dependency_file": "development/verification/phase-field-entry/requirements.txt",
+    "requires_original_host_paths_for_some_commands": [
+      "development/verification/phase-field-entry/bench_laplace.py",
+      "development/verification/phase-field-entry/make_paper_jcp.py",
+      "development/verification/phase-field-entry/mh_bubble_cloud.py",
+      "development/verification/phase-field-entry/mh_piston_gf.py",
+      "development/verification/phase-field-entry/mh_piston_plot.py"
+    ],
+    "output_directories": [
+      "mh_results/",
+      "Paper generator uses its original absolute output and figure paths"
+    ]
+  },
+  "verification": {
+    "byte_and_mode_equivalence": "Identical Git subtree and SHA-256 for every tracked file. Python syntax, JSON decoding, DOCX archive integrity and PNG signatures were checked.",
+    "tracked_consumer_scan": "git grep -n phase-field-entry HEAD -- ':!phase-field-entry' exited 1 with no matches. The study's working-directory-relative paths were preserved. External consumers of the old branch-tip URL were not independently enumerated.",
+    "archive_scope": "The snapshot contains experimental Model H solvers, work notes, numerical claims and manuscripts. It is separate from the installable solver and formal benchmark registry. The original manuscripts and recorded evidence retain their bytes.",
+    "scientific_rerun": "Deferred. The original absolute host paths and the untracked generated mh_results inputs remain unresolved. Use a disposable copy for future reruns."
+  }
+}
