@@ -6,6 +6,8 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [FSI gate tools ledger](migrations/fsi-benchmark-gate-tools-2026-12-15.json) places the shared evaluator under `tools/` and the FSI KPI evaluator with its case, with matching outputs on two short CPU runs.
+
 The [P259W1-N10 rotating-acoustics ledger](migrations/p259w1-n10-rotating-acoustics-renderer-2026-12-13.json)
 archives the historical renderer byte-for-byte, links the existing diagnostics
 from the case registry and records a seven-figure placement comparison.
@@ -400,6 +402,8 @@ The [P96-N2 partitioned FSI ledger](migrations/fsi-partitioned-stability-m5611-a
 The [nested health comparator ledger](migrations/suboff-nested-health-comparator-2026-12-14.json) places the original CLI beside the registered SUBOFF nested AMR history and records an actual CPU log comparison.
 
 The [nested AMR startup assessor ledger](migrations/suboff-nested-startup-assessor-2026-12-14.json) places the original CLI with the registered case and records byte-identical assessments from two short CPU runs.
+
+The [m32261 suspension-viscosity evidence ledger](migrations/m32261-suspension-viscosity-intake-2026-12-15.json) registers the two original result summaries, records the unavailable run data and figures, and verifies short-run CLI compatibility after formatting. The published reviewer report keeps its URL.
 
 The [m32166 circular-cylinder evidence ledger](migrations/m32166-cylinder-evidence-2026-12-15.json) preserves the overwritten m31924 config and failed verdict byte-for-byte, registers the m32166 partial-window result, and names the missing original run data. The published report and figure paths remain available.
 

@@ -67,7 +67,7 @@ def _run_gate(
     completed = subprocess.run(
         [
             sys.executable,
-            "scripts/evaluate_benchmark_gate.py",
+            "tools/evaluate_benchmark_gate.py",
             "--artifacts",
             str(tmp_path),
             "--manifest",

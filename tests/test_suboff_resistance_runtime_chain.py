@@ -318,7 +318,7 @@ def test_gate_cli_reports_withheld_evidence_as_failure(tmp_path, monkeypatch):
     completed = subprocess.run(
         [
             "python",
-            "scripts/evaluate_benchmark_gate.py",
+            "tools/evaluate_benchmark_gate.py",
             "--artifacts",
             str(tmp_path),
             "--manifest",

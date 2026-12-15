@@ -71,8 +71,8 @@ import torch
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from tensorlbm.d2q9 import C, W, OPPOSITE, equilibrium, macroscopic  # noqa: E402
-from tensorlbm.solver import collide_bgk, stream  # noqa: E402
+from tensorlbm.d2q9 import OPPOSITE, C, W, equilibrium, macroscopic  # noqa: E402
+from tensorlbm.solver import stream  # noqa: E402
 
 CS2 = 1.0 / 3.0
 DEVICE = torch.device("cpu")
@@ -80,8 +80,8 @@ DEVICE = torch.device("cpu")
 # ---------------------------------------------------------------------------
 # Reference closures (independent of the simulation)
 # ---------------------------------------------------------------------------
-EINSTEIN_INTRINSIC_3D = 2.5   # [eta] for 3-D spheres (Einstein 1906)
-EINSTEIN_INTRINSIC_2D = 2.0   # [eta] for 2-D disks (2-D Einstein)
+EINSTEIN_INTRINSIC_3D = 2.5  # [eta] for 3-D spheres (Einstein 1906)
+EINSTEIN_INTRINSIC_2D = 2.0  # [eta] for 2-D disks (2-D Einstein)
 
 
 def einstein_3d(phi: float) -> float:
@@ -98,8 +98,13 @@ def einstein_2d(phi: float) -> float:
 # Particle placement
 # ---------------------------------------------------------------------------
 def place_particles(
-    nx: int, ny: int, phi: float, n_particles: int, seed: int,
-    wall_margin: int = 15, min_gap: float = 2.0,
+    nx: int,
+    ny: int,
+    phi: float,
+    n_particles: int,
+    seed: int,
+    wall_margin: int = 15,
+    min_gap: float = 2.0,
 ) -> list[tuple[float, float, float]]:
     """Place ``n_particles`` equal disks (area fraction ``phi``) in the box.
 
@@ -119,7 +124,7 @@ def place_particles(
             xc = rng.uniform(0.0, float(nx))
             yc = rng.uniform(lo, hi)
             ok = True
-            for (x0, y0, r0) in particles:
+            for x0, y0, r0 in particles:
                 dx = (xc - x0 + nx / 2.0) % nx - nx / 2.0
                 dy = yc - y0
                 if math.hypot(dx, dy) < 2.0 * r + min_gap:
@@ -183,9 +188,10 @@ class ShearCell2D:
         usy = np.zeros((self.ny, self.nx))
         usx[0, :] = -self.u_wall
         usx[-1, :] = +self.u_wall
-        for (xc, yc, r) in self.particles:
+        for xc, yc, r in self.particles:
             yy, xx = np.meshgrid(
-                np.arange(self.ny, dtype=float), np.arange(self.nx, dtype=float),
+                np.arange(self.ny, dtype=float),
+                np.arange(self.nx, dtype=float),
                 indexing="ij",
             )
             dx = (xx - xc + self.nx / 2.0) % self.nx - self.nx / 2.0
@@ -195,8 +201,8 @@ class ShearCell2D:
             # force-free rigid-body velocity: translation + half-vorticity rotation
             u_cx = self.gamma_dot * (yc - self.y_mid)
             om = -0.5 * self.gamma_dot
-            usx[mask] = (u_cx - om * dy)[mask]   # = u_cx + gamma_dot/2 * dy
-            usy[mask] = (om * dx)[mask]          # = -gamma_dot/2 * dx
+            usx[mask] = (u_cx - om * dy)[mask]  # = u_cx + gamma_dot/2 * dy
+            usy[mask] = (om * dx)[mask]  # = -gamma_dot/2 * dx
 
         self.solid_np = solid
         self.wall_np = wall
@@ -241,7 +247,8 @@ class ShearCell2D:
 
         self._cxcy = torch.as_tensor(
             C.cpu().numpy()[:, 0] * C.cpu().numpy()[:, 1],
-            device=DEVICE, dtype=self.dtype,
+            device=DEVICE,
+            dtype=self.dtype,
         )
         self.f = self.initial_state()
 
@@ -323,7 +330,7 @@ class ShearCell2D:
         return {
             "tau_rows": rows_np,
             "tau_near": near,
-            "tau_mid": float(np.mean(rows_np[self.ny // 2 - 2:self.ny // 2 + 2])),
+            "tau_mid": float(np.mean(rows_np[self.ny // 2 - 2 : self.ny // 2 + 2])),
             "f_wall": f_wall,
             "f_particle": f_sph,
         }
@@ -351,8 +358,7 @@ class ShearCell2D:
         }
 
     # ------------------------------------------------------------------
-    def run(self, n_steps: int, n_warmup: int = 0, sample_every: int = 20,
-            band=None) -> dict:
+    def run(self, n_steps: int, n_warmup: int = 0, sample_every: int = 20, band=None) -> dict:
         """Run the cell and time-average the stress diagnostics."""
         if band is None:
             band = (1, max(2, int(self.ny // 2 - 20)))
@@ -385,7 +391,8 @@ class ShearCell2D:
             "nu": self.nu,
             "u_wall": self.u_wall,
             "tau": self.tau,
-            "nx": self.nx, "ny": self.ny,
+            "nx": self.nx,
+            "ny": self.ny,
             "band": list(band),
             "n_links": self.n_links,
             "profile_r2": prof["r2"],
@@ -414,7 +421,9 @@ def run_case(
     out_dir: Path | None = None,
 ) -> dict:
     """Run the pure-fluid control and the suspension case; return measurements."""
-    out_dir = Path(out_dir) if out_dir else Path(REPO_ROOT) / "runs" / "LBM-SUSPENSION-VISCOSITY-EINSTEIN"
+    out_dir = (
+        Path(out_dir) if out_dir else Path(REPO_ROOT) / "runs" / "LBM-SUSPENSION-VISCOSITY-EINSTEIN"
+    )
     out_dir.mkdir(parents=True, exist_ok=True)
 
     particles = place_particles(nx, ny, phi, n_particles, seed, wall_margin=wall_margin)
@@ -455,7 +464,8 @@ def run_case(
         "n_particles": n_particles,
         "radius": r,
         "diameter": d,
-        "nx": nx, "ny": ny,
+        "nx": nx,
+        "ny": ny,
         "u_wall": u_wall,
         "nu": nu,
         "tau": susp.tau,
@@ -524,8 +534,11 @@ def main() -> int:
     ap.add_argument("--seed", default=1, type=int)
     ap.add_argument("--u-wall", default=0.01, type=float)
     ap.add_argument("--out", default=str(REPO_ROOT / "runs" / "LBM-SUSPENSION-VISCOSITY-EINSTEIN"))
-    ap.add_argument("--save-field", action="store_true",
-                    help="dump final macroscopic field + stress profile (report figures)")
+    ap.add_argument(
+        "--save-field",
+        action="store_true",
+        help="dump final macroscopic field + stress profile (report figures)",
+    )
     ap.add_argument("--smoke", action="store_true")
     args = ap.parse_args()
 
@@ -534,9 +547,15 @@ def main() -> int:
         nx, ny, args.steps, args.N = 32, 32, 300, 1
     out = Path(args.out)
     r = run_case(
-        phi=args.phi, re_p=args.Re_p, n_particles=args.N,
-        nx=nx, ny=ny, n_steps=args.steps, seed=args.seed,
-        u_wall=args.u_wall, out_dir=out,
+        phi=args.phi,
+        re_p=args.Re_p,
+        n_particles=args.N,
+        nx=nx,
+        ny=ny,
+        n_steps=args.steps,
+        seed=args.seed,
+        u_wall=args.u_wall,
+        out_dir=out,
     )
     if args.save_field:
         # re-instantiate the suspension cell (same seed) and dump its final field
@@ -568,8 +587,8 @@ def main() -> int:
     )
     print(
         f"eta_r={r['eta_r']:.4f}  (2D ref {r['ref']['einstein_2d']:.4f}, "
-        f"rel_err {r['rel_error_2d']*100:.2f}%; "
-        f"3D ref {r['ref']['einstein_3d']:.4f}, rel_err {r['rel_error_3d']*100:.2f}%)",
+        f"rel_err {r['rel_error_2d'] * 100:.2f}%; "
+        f"3D ref {r['ref']['einstein_3d']:.4f}, rel_err {r['rel_error_3d'] * 100:.2f}%)",
         flush=True,
     )
     return 0

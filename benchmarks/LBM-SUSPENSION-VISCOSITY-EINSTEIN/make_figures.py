@@ -18,7 +18,6 @@ All numbers are injected from the JSON artefacts (no hand-typed values).
 from __future__ import annotations
 
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -50,12 +49,28 @@ def main() -> int:
     fig, ax = plt.subplots(figsize=(6, 4))
     xs = np.array([0.0, 1.0, 2.0])
     ax.bar([0], [eta_r], width=0.5, color="#4C72B0", label=f"measured  {eta_r:.4f}")
-    ax.axhline(ref2, color="#C44E52", ls="--", lw=1.5,
-               label=f"2-D Einstein ref  {ref2:.4f} (rel_err {rel2*100:.2f}%)")
-    ax.axhline(ref3, color="#55A868", ls=":", lw=1.5,
-               label=f"3-D design ref  {ref3:.4f} (rel_err {rel3*100:.2f}%)")
-    ax.fill_between([-0.3, 0.8], ref2 * (1 - 0.1), ref2 * (1 + 0.1),
-                    color="#C44E52", alpha=0.15, label="±10 % tolerance band")
+    ax.axhline(
+        ref2,
+        color="#C44E52",
+        ls="--",
+        lw=1.5,
+        label=f"2-D Einstein ref  {ref2:.4f} (rel_err {rel2 * 100:.2f}%)",
+    )
+    ax.axhline(
+        ref3,
+        color="#55A868",
+        ls=":",
+        lw=1.5,
+        label=f"3-D design ref  {ref3:.4f} (rel_err {rel3 * 100:.2f}%)",
+    )
+    ax.fill_between(
+        [-0.3, 0.8],
+        ref2 * (1 - 0.1),
+        ref2 * (1 + 0.1),
+        color="#C44E52",
+        alpha=0.15,
+        label="±10 % tolerance band",
+    )
     ax.set_ylim(0.95, 1.25)
     ax.set_xticks([0])
     ax.set_xticklabels(["mu_eff/mu0"])
@@ -69,13 +84,14 @@ def main() -> int:
     # ---- Figure 2: particle configuration (schematic) ----------------------
     # Re-derive the disk positions from the same seed / placement routine.
     from run import place_particles  # noqa: E402
+
     nx, ny = official["nx"], official["ny"]
     phi = official["phi_target"]
     n = official["n_particles"]
     seed = official["seed"]
     ps = place_particles(nx, ny, phi, n, seed, wall_margin=15)
     fig, ax = plt.subplots(figsize=(6, 6))
-    for (xc, yc, r) in ps:
+    for xc, yc, r in ps:
         circ = plt.Circle((xc, yc), r, color="#C44E52", alpha=0.6, lw=1)
         ax.add_patch(circ)
     ax.axhline(0.5, color="k", lw=2)
@@ -85,8 +101,7 @@ def main() -> int:
     ax.set_aspect("equal")
     ax.set_xlabel("x (lattice)")
     ax.set_ylabel("y (lattice)")
-    ax.set_title(f"Couette cell {nx}x{ny}: {n} force-free disks, "
-                 f"phi={phi:.2f}, r={ps[0][2]:.2f}")
+    ax.set_title(f"Couette cell {nx}x{ny}: {n} force-free disks, phi={phi:.2f}, r={ps[0][2]:.2f}")
     fig.tight_layout()
     fig.savefig(OUT / "fig_setup.png", dpi=150)
     plt.close(fig)
@@ -98,10 +113,18 @@ def main() -> int:
     # pure-fluid analytic line and the suspension's elevated level.
     tau_pure = official["pure"]["tau_corrected"]
     tau_susp = official["susp"]["tau_corrected"]
-    ax.plot(y, np.full_like(y, tau_pure, dtype=float), color="#4C72B0",
-            label=f"pure control  tau={tau_pure:.3e}")
-    ax.plot(y, np.full_like(y, tau_susp, dtype=float), color="#C44E52",
-            label=f"suspension  tau={tau_susp:.3e}")
+    ax.plot(
+        y,
+        np.full_like(y, tau_pure, dtype=float),
+        color="#4C72B0",
+        label=f"pure control  tau={tau_pure:.3e}",
+    )
+    ax.plot(
+        y,
+        np.full_like(y, tau_susp, dtype=float),
+        color="#C44E52",
+        label=f"suspension  tau={tau_susp:.3e}",
+    )
     ax.axvspan(0, 8, color="gray", alpha=0.2)
     ax.axvspan(ny - 8, ny, color="gray", alpha=0.2)
     ax.set_xlabel("y (lattice)")
