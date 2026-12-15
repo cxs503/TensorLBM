@@ -1,5 +1,7 @@
 # GAP-LBM-T5-ICE-COUPLING — 3-D coupling-interface design (round 1)
 
+> Current checkout paths and the pinned historical commands are listed in the [round-1 migration ledger](architecture/migrations/m15659-interface3d-report-tools-2026-12-16.json). The paths and line numbers below describe the original audit. Fresh tables and dry-run reports are written under `runs/three_way_interface3d/`.
+
 * Companion to `docs/GAP-LBM-T5-ICE-COUPLING_dependency_audit.md`.
 * Reference implementation: `src/tensorlbm/three_way/interface3d.py`.
 * Gates: `scripts/three_way_interface3d_gates.py` → `runs/three_way_interface3d/gates.json` (mirrored to the tracked `artifacts/three_way_interface3d/`);

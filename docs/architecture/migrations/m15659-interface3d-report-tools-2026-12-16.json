@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "base_commit": "2f4f783f46802658d2b0d0dec28cb1296d7765ab",
+  "base_tree": "6570d63da42825cc413396078c4b273317ff027f",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "tracked_scripts_before": 218,
+  "tracked_scripts_after": 216,
+  "source_pr": 1842,
+  "source_pr_head": "0c9e372cf051730d015e8739b6bb5d8384d39ada",
+  "entries": [
+    {
+      "original_git_blob": "db9620de2ce4c43448b5d58227af0ab5f500e99c",
+      "original_sha256": "247e8dd7a729f1c1c58645597a1b639e748395bc5b576acb210285737e2f08f5",
+      "old_path": "scripts/three_way_interface3d_gates.py",
+      "new_path": "development/verification/three_way_interface3d_r1/three_way_interface3d_gates.py",
+      "candidate_sha256": "cf988d32891944945f402064b432d02509404ec772d861d18ac87b98ba43a360"
+    },
+    {
+      "original_git_blob": "29ed714f1138e1bfc33d2388ea568d26db2ff571",
+      "original_sha256": "938ab0444d54afeb0cb6f32e33968fc6a715c2a374527f0d0631bb233d4eed3e",
+      "old_path": "scripts/three_way_interface3d_report.py",
+      "new_path": "development/verification/three_way_interface3d_r1/three_way_interface3d_report.py",
+      "candidate_sha256": "377ae4e1c938499ff4ccf5610492e54c6f1e3482db0a1d400b15f2647007c64d"
+    }
+  ],
+  "published_documents_retained": [
+    {
+      "path": "docs/audit_m15904_GAP-LBM-T5-ICE-COUPLING.md",
+      "original_git_blob": "34517e2ac730b74dac173b08578c5b7d15c4f435",
+      "original_sha256": "9040611d6aad09be38c31fc554cf1dedf83a2cc9b294c1215a51c5fff44bae61"
+    },
+    {
+      "path": "docs/GAP-LBM-T5-ICE-COUPLING_dependency_audit.md",
+      "original_git_blob": "1d5546ed4e055346c28d8ee21bfcf46c534b7d3a",
+      "original_sha256": "e264ff7c1fb7256c6fbf7fea0f8661d4361a8ade7187972bb9396e16403d70df"
+    },
+    {
+      "path": "docs/GAP-LBM-T5-ICE-COUPLING_coupling_interface_design.md",
+      "original_git_blob": "c4b8c3d03ab50ad4dde798c066c39c8a7a93f092",
+      "original_sha256": "b5c78e84b4706d3d9f543caa98da40392cc09f40840b52befad2a83ac9f64937"
+    },
+    {
+      "path": "docs/generated/GAP-LBM-T5-ICE-COUPLING_gate_tables.md",
+      "original_git_blob": "53b24fe1ef622a3ac345f8246a56026a704011ad",
+      "original_sha256": "ddcf22247bd7aea4e4dcaa81413ddf7f47754579af38f7203da881232b2d8d62"
+    }
+  ],
+  "compatibility": {
+    "pinned_source_directory": "https://github.com/cxs503/TensorLBM/tree/2f4f783f46802658d2b0d0dec28cb1296d7765ab/scripts",
+    "gate_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python development/verification/three_way_interface3d_r1/three_way_interface3d_gates.py",
+    "report_command": "PYTHONPATH=src python development/verification/three_way_interface3d_r1/three_way_interface3d_report.py --dry-run",
+    "default_output": "runs/three_way_interface3d/",
+    "dependencies": [
+      "src/tensorlbm/three_way/interface3d.py",
+      "src/tensorlbm/beam_fem.py",
+      "PyTorch",
+      "Matplotlib",
+      "NumPy"
+    ],
+    "historical_publisher": "Requires requests and an authorized TensorPlatform instance for posting. The dry run uses the existing gate outputs without invoking that path."
+  },
+  "comparison": {
+    "method": "Original and migrated commands ran in isolated checkout-shaped directories sharing the same canonical source at the base commit.",
+    "same_gates": {
+      "I1": true,
+      "I2": true,
+      "I3": true,
+      "I4": true,
+      "I5": true,
+      "I6": true,
+      "I7": true,
+      "clock": true
+    },
+    "byte_identical_output_sha256": {
+      "gates.csv": "4b229a22f2fa48699f8781b84bd4f7da45f2f0df20732bd5ba9d07e76ab094ab",
+      "figures/i1_surface_quadrature.png": "b422a0cc1d4854ab00397757e35effd8fa558c3cbb846c03ce86b0f428912f87",
+      "figures/i4_moment_conservation.png": "20c52ca365ff77f48891697e2f6ba4ae36f71c087ad3bb5f4d1527afa85e5dea",
+      "figures/i5_added_mass.png": "e18cdab3f751d497a0e0ebc53ef51d40af33e91bb1e94a3ed78e479511100dec",
+      "figures/i6_beam_deflection.png": "f03fd07a3e2b73606467c63e6c58eef7cf126eafbdb51ab71d229ef37baee53e",
+      "figures/i7_ledger.png": "8de32b163a46ca27cd89e4bde1dd83d5e74e230aa0f707ecbcacc08a1838aa86"
+    },
+    "normalized_gate_json_sha256": "de02c1ec7c03113bde2000c27f71d78531220d57b3f97311ca6d82ad50e9b5fa",
+    "normalized_table_sha256": "cd84edbf1fbadc1dff55bcd666fb6312b740b4d118cd4fad790cdd985373e646",
+    "normalized_dry_run_payload_sha256": "bb240cd4c06fbcc270a6ac65bd75538b37784e6fa980fa7e95725a320ae0d17b",
+    "normalized_fields": [
+      "wall-clock runtime",
+      "gate script path in metadata and reports",
+      "new output table path"
+    ],
+    "original_output_availability": "No matching round-1 gates bundle was tracked under artifacts/ or runs/ on the inspected #1842 head or current main.",
+    "scope": "Component-level path compatibility comparison. Production ice-coupling performance and platform posting were outside the run."
+  }
+}
