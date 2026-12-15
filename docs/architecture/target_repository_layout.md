@@ -685,6 +685,8 @@ The [historical report/audit helper ledger](migrations/historical-report-audit-t
 
 The [incomplete XVAL archive discovery ledger](migrations/xval-incomplete-archive-discovery-2026-12-01.json) links the last unassociated XVAL files to explicitly incomplete historical case records or the existing layered-Poiseuille case. Missing raw evidence and compatibility blockers remain; none of the historical audit extracts are registered as measured results.
 
+The [P67-N02 H-theorem driver ledger](migrations/p67-n02-h-theorem-driver-2026-12-15.json) places the historical campaign driver alongside its report builder and preserves the published report path.
+
 The [finite-wing Trefftz ledger](migrations/finite-wing-trefftz-tool-2026-12-15.json) places the one-off diagnostic under development and records its unchanged CLI and stable published report path.
 
 The [retained-root real replay ledger](migrations/retained-roots-real-replay-2026-12-01.json) records actual CPU pressure-tensor stages, their full-driver blocker and coupled negative result, plus the strict published checkpoint load; neither retained root is retired while original inputs or compatibility remain unverified.

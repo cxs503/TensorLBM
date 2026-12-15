@@ -8,7 +8,7 @@ shipped :mod:`tensorlbm.entropic_kbc` implementation.
 
 These tests are deliberately the *fast* subset of the campaign that is archived
 in ``artifacts/h_theorem_kbc/campaign.json`` (produced by
-``scripts/run_h_theorem_kbc_face.py``); the long runs live there.
+``development/audit/m6744/run_h_theorem_kbc_face.py``); the long runs live there.
 """
 
 from __future__ import annotations
