@@ -911,3 +911,7 @@ The published report and renderer command stay accessible. The registry records
 the historical interface-width failure and missing campaign outputs.
 
 The [m31935 added-mass intake ledger](migrations/m31935-added-mass-pbox-intake-2026-12-14.json) registers the failed proxy verdict, records the missing raw output and places the publication helper under development.
+
+The [R8 added-mass ledger](migrations/m32379-added-mass-r8-acceptance-2026-12-15.json)
+records the original specification, the archived alternative reference and a
+new CPU replay against the declared criterion.

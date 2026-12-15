@@ -44,8 +44,16 @@ def main() -> int:
     ca_e1_h = np.array(ca_e1_h)
 
     fig, ax = plt.subplots(figsize=(6.4, 4.4))
-    ax.axhline(REF_INVISCID, color="k", ls="--", lw=1.4, label="inviscid ref $C_a$=1.0 (Lamb art.92)")
-    ax.axhline(REF_CORRECTED, color="r", ls="-.", lw=1.4, label=f"corrected ref $C_a$={REF_CORRECTED} (Stokes+Confinement)")
+    ax.axhline(
+        REF_INVISCID, color="k", ls="--", lw=1.4, label="inviscid ref $C_a$=1.0 (Lamb art.92)"
+    )
+    ax.axhline(
+        REF_CORRECTED,
+        color="r",
+        ls="-.",
+        lw=1.4,
+        label=f"corrected ref $C_a$={REF_CORRECTED} (Stokes+Confinement)",
+    )
     ax.axhspan(
         REF_CORRECTED * (1 - REL_TOL),
         REF_CORRECTED * (1 + REL_TOL),
