@@ -5,7 +5,7 @@ All numbers are injected from ``artifacts/in38_n04/*.json`` (nothing is
 hand-copied); the figures come from ``figures/in38_n04/*.png`` and are embedded
 as base64 in the ``/tensor/reports`` payload.
 
-    python3 scripts/make_ship_wind_report.py            # writes docs + /tmp/report.json
+    python3 development/verification/in38_n04_ship_wind/make_ship_wind_report.py            # writes docs + /tmp/report.json
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import json
 import os
 import sys
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 if os.path.join(HERE, "src") not in sys.path:
     sys.path.insert(0, os.path.join(HERE, "src"))
 
