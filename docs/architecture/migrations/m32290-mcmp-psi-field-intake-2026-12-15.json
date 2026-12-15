@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "base_main": "ef4bc5fec0f8ff7b9a05c3cff306dbb500cfc632",
+  "base_main_tree": "94313d0603dea4b364f25a82a9d55530ce111df0",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "updated_files": [
+    {
+      "path": "benchmarks/LBM-SC-MCMP-PSI-FIELD/run.py",
+      "git_blob": "e25deb8c27a1f10b5cf8305170ac19af31cb4da2",
+      "sha256": "2baa4180f379665f8d5cd9b6f9c62ce3084f4d7bf9a73996fb8cb5ff53810724",
+      "pinned_url": "https://github.com/cxs503/TensorLBM/blob/ef4bc5fec0f8ff7b9a05c3cff306dbb500cfc632/benchmarks/LBM-SC-MCMP-PSI-FIELD/run.py",
+      "current_sha256": "8afade08167d169a8975b72bef02c68caafa6ca3ca6f19a702ab520da869bed1"
+    },
+    {
+      "path": "tests/test_mcmp_psi_field_ic.py",
+      "git_blob": "773c9afc7b79dd1fe214b4f25a519198fe160152",
+      "sha256": "11126689447f9a4d770995dcb937b19217fe4cbafb9c1a87c7d16242b368bbaf",
+      "pinned_url": "https://github.com/cxs503/TensorLBM/blob/ef4bc5fec0f8ff7b9a05c3cff306dbb500cfc632/tests/test_mcmp_psi_field_ic.py",
+      "current_sha256": "bcf6722b9d925d63cf739b37cd00e0459a4f135237bfcbde5b418a78406e790b"
+    },
+    {
+      "path": "benchmarks/LBM-SC-MCMP-PSI-FIELD/case.json",
+      "git_blob": "aa9fd52a6d2c188c9dfcb32d475e7d1467c27eda",
+      "sha256": "063a6d83990619f5eb6a740efab22ffb061d62da35595f237533a0c86dc47531",
+      "pinned_url": "https://github.com/cxs503/TensorLBM/blob/ef4bc5fec0f8ff7b9a05c3cff306dbb500cfc632/benchmarks/LBM-SC-MCMP-PSI-FIELD/case.json",
+      "current_sha256": "57141532506d790caccc69d926a1f6dba20d8b51179f4f15968b91e35d478010"
+    }
+  ],
+  "original_evidence": [
+    {
+      "path": "benchmarks/LBM-SC-MCMP-PSI-FIELD/results.json",
+      "git_blob": "157e0b2810bf3827e9392f4a21c5dbcf4fe9211e",
+      "sha256": "bf2a76c0c927af53afc6e03237e96a5ef2b1a69d80051950b4bf5b3403e53c68",
+      "pinned_url": "https://github.com/cxs503/TensorLBM/blob/ef4bc5fec0f8ff7b9a05c3cff306dbb500cfc632/benchmarks/LBM-SC-MCMP-PSI-FIELD/results.json"
+    },
+    {
+      "path": "benchmarks/LBM-SC-MCMP-PSI-FIELD/verdict.json",
+      "git_blob": "93b862b13b0ce8890fe7928c75693f6491db9e3d",
+      "sha256": "1f958e69d1d1a127df6f04516c1c45931ee9b630a3422c18ae41fae3997874be",
+      "pinned_url": "https://github.com/cxs503/TensorLBM/blob/ef4bc5fec0f8ff7b9a05c3cff306dbb500cfc632/benchmarks/LBM-SC-MCMP-PSI-FIELD/verdict.json"
+    },
+    {
+      "path": "benchmarks/LBM-SC-MCMP-PSI-FIELD/fig_data.json",
+      "git_blob": "427e2b77dc8eb523a12f0a0d7ef0c08770a707e5",
+      "sha256": "aed72ae8c75b4613ecbac25f0348bea311d0001fada6c8c3d0fcb8a18f787d12",
+      "pinned_url": "https://github.com/cxs503/TensorLBM/blob/ef4bc5fec0f8ff7b9a05c3cff306dbb500cfc632/benchmarks/LBM-SC-MCMP-PSI-FIELD/fig_data.json"
+    }
+  ],
+  "missing_named_pngs": [
+    "benchmarks/LBM-SC-MCMP-PSI-FIELD/fig_field.png",
+    "benchmarks/LBM-SC-MCMP-PSI-FIELD/fig_profile.png",
+    "benchmarks/LBM-SC-MCMP-PSI-FIELD/fig_gsweep.png"
+  ],
+  "verification": {
+    "python_ast": "Runner and test ASTs equal after removing the updated runner module docstring.",
+    "prior_cli": "The original case recipe supplied --model sc_mp, rejected by argparse with exit 2.",
+    "candidate_cli": "The updated command ran one real CPU step at G_12=-1.2 and wrote both JSON files to isolated scratch output.",
+    "historical_verdict": "FAIL",
+    "scientific_replay": "The 10000-step scientific configuration was not rerun. An independent two-component reference is missing."
+  }
+}

@@ -9,7 +9,10 @@
     "rhoV": 1.0,
     "model": "SC_MP",
     "steps": 100000,
-    "domain": [128, 128],
+    "domain": [
+      128,
+      128
+    ],
     "lattice": "D2Q9",
     "collision": "BGK"
   },
@@ -17,8 +20,8 @@
     {
       "unit": "rel",
       "value": 0.0,
-      "source": "Palabos reference psi_exp profiles (m18359 audit)",
-      "locator": "G=1.2 case",
+      "source": "Prescribed total-density profile (diagnostic only); the cited m18359 Palabos reference was never executed",
+      "locator": "Recorded reference audit in verdict.json and ../LBM-SHAN-CHEN-PSI/case.json",
       "quantity": "psi_profile_L2_err"
     }
   ],
@@ -26,6 +29,7 @@
     "rel_tol": 0.05,
     "quantity": "psi_profile_L2_err"
   },
-  "suggested_command": "python benchmarks/LBM-SC-MCMP-PSI-FIELD/run.py --model sc_mp --G 1.2 --rhoL 5.0 --rhoV 1.0 --domain 128,128 --steps 100000",
-  "compute_estimate": "~15 min CPU"
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-SC-MCMP-PSI-FIELD/run.py --G -1.2 --rhoL 5.0 --rhoV 1.0 --domain 128,128 --steps 10000 --mission-id 32290 --out outputs/mcmp-psi-field-replay",
+  "compute_estimate": "~15 min CPU",
+  "scientific_status": "blocked_missing_independent_mcmp_reference"
 }
