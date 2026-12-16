@@ -145,7 +145,7 @@ class PistonResult:
 
 
 def piston_case(rows: int = 6, lid_velocity: float = 0.06, steps: int = 4000,
-                every: int = 200) -> PistonResult:
+                every: int = 200, relax: float = 0.3) -> PistonResult:
     """Compress an enclosed gas pocket with a moving plate.
 
     Acceptance: ``V`` follows the plate geometry, ``p_EOS = cg2 rho_g`` rises,
@@ -159,7 +159,7 @@ def piston_case(rows: int = 6, lid_velocity: float = 0.06, steps: int = 4000,
                                         sigma=0.0, eta=3.0, mobility=0.0),
                       body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6,
                                       lid=(y_lid, -lid_velocity)),
-                      gas=GasEOSConfig(enabled=True, couple=True, dirichlet=True, relax=0.3),
+                      gas=GasEOSConfig(enabled=True, couple=True, dirichlet=True, relax=relax),
                       numerics=NumericsConfig(dt=0.05, gravity=0.0, solid_bc=1,
                                               no_prepcorr=True, phi_fix=True,
                                               phi_fix_mode="normal"))
