@@ -429,7 +429,11 @@ class ModelH2D:
         ucy = 0.5 * (self.uy[:-1, :] + self.uy[1:, :])
 
         def div_tau(uc, vc, mc):
-            p1 = pad_y(uc)
+            # No-slip ghost: mirror the *negative* of the boundary value, not the
+            # value itself.  With replicate the wall-adjacent du/dy is half of
+            # the true one, which halves the wall shear stress and lets the first
+            # fluid cell run fast (22% profile error in the Poiseuille check).
+            p1 = torch.cat([-uc[:1, :], uc, -uc[-1:, :]], dim=0)
             dudy = 0.5 * (p1[2:, :] - p1[:-2, :])
             p2 = pad_x(vc)
             dvdx = 0.5 * (p2[:, 2:] - p2[:, :-2])
