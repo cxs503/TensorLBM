@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "base_commit": "51385be4b55df8d8db52204a683a35c7b44d7b10",
+  "observed_main": "c5a05b7435606149f7914958ad16e61f374372e1",
+  "top_level_directory_changes": {
+    "added": [],
+    "retired": []
+  },
+  "case": "benchmarks/verified/poiseuille_2d_bodyforce",
+  "maintained_regression": {
+    "original": {
+      "path": "development/legacy/TensorLBM/tests/test_poiseuille_2d_bodyforce.py",
+      "original_git_blob": "250adfbe36a7cdbea478aac91a3ec684b50fa83c",
+      "original_sha256": "7ec431a5dc1770d8f893cab1b646509cf7656cde2cee8a67549fa0d4e26920aa"
+    },
+    "published_source_revision": "https://github.com/cxs503/TensorLBM/blob/51385be4b55df8d8db52204a683a35c7b44d7b10/development/legacy/TensorLBM/tests/test_poiseuille_2d_bodyforce.py",
+    "path": "tests/test_poiseuille_2d_bodyforce.py",
+    "sha256": "3eecbdc32f9c3112e6d0e4d9b9468d3aaedfa943fcc2b58748841d4d910ef30c",
+    "changes_from_original": "Formatting and removal of an unused pytest import. ASTs otherwise identical."
+  },
+  "solver": {
+    "historical": {
+      "path": "development/legacy/TensorLBM/src/tensorlbm/ice_hydro/lbm_channel.py",
+      "original_git_blob": "b6bf1f3823ce8476fa176e851a3a307c7573411e",
+      "original_sha256": "e1dd9fb22fde1e0a0725a8183b36b52e9e3cdaf764f9f42259649fe1b7f19236"
+    },
+    "canonical_path": "src/tensorlbm/ice_hydro/lbm_channel.py",
+    "canonical_sha256": "e1dd9fb22fde1e0a0725a8183b36b52e9e3cdaf764f9f42259649fe1b7f19236",
+    "historical_tree": "f482f80c56e861d7a5c038d1b6647394edaa1ba2"
+  },
+  "updated_reproduction_paths": [
+    {
+      "path": "benchmarks/verified/poiseuille_2d_bodyforce/README.md",
+      "original_git_blob": "e2f58c857cc3f958e4a52ec2afb4112ffee37dc3",
+      "original_sha256": "7b2518f3b493b4b6a9b390ea2e4d906df108263052ace32229f74ab242b2f500"
+    },
+    {
+      "path": "benchmarks/verified/poiseuille_2d_bodyforce/report.md",
+      "original_git_blob": "ae8ba1fe0b18f9fcbbb04cad327295791dbe4bcf",
+      "original_sha256": "0254553b99c5c52b22e94d54c99cc247a71244f7316d7cd9f63b68b470d469cb"
+    },
+    {
+      "path": "benchmarks/verified/poiseuille_2d_bodyforce/make_doc.py",
+      "original_git_blob": "86efb9f825ca33af90146be7f4462d18faf3efac",
+      "original_sha256": "616b00d9cdc71e9cb19f361cda4b1d63ee9f9642ee4865df4e21efa6499eed02"
+    },
+    {
+      "path": "benchmarks/verified/poiseuille_2d_bodyforce/make_report.py",
+      "original_git_blob": "0a1e9cf4687ce706ffb408e90d5583bd61dbf7d0",
+      "original_sha256": "2e534cfea4f6f6bc1e78ab0167c91c618aa4f939be4cc01247cdc8d15946b954"
+    },
+    {
+      "path": "docs/benchmarks/tutorials/poiseuille_2d_bodyforce.md",
+      "original_git_blob": "e0fcd212e50f3589407f486800d0b6b5356bd56c",
+      "original_sha256": "094f36b8e0e9cebff7778809d068f9be8cbdc3b79ee6565c7587a69e2d9c1f4a"
+    }
+  ],
+  "verification": {
+    "old_command": "PYTHONPATH=development/legacy/TensorLBM/src python -m pytest -q development/legacy/TensorLBM/tests/test_poiseuille_2d_bodyforce.py",
+    "old_command_passed": 5,
+    "canonical_original_test_passed": 5,
+    "maintained_command": "PYTHONPATH=src python -m pytest -q tests/test_poiseuille_2d_bodyforce.py",
+    "maintained_command_passed": 5,
+    "cpu_case_command": "PYTHONPATH=src python benchmarks/verified/poiseuille_2d_bodyforce/run.py res --H 32",
+    "cpu_reference_case": {
+      "H": 32,
+      "steps": 11000,
+      "eps_inf": 0.0008993143875631826,
+      "eps_2": 0.0012302117216409962,
+      "amp_err": -0.0008992882487329767,
+      "curv_res": 3.3853521656974916e-08,
+      "mass_drift": -6.907807659217724e-13,
+      "pass": true
+    },
+    "report_rendering": "Tutorial and report rendered from the tracked case data and figures in a scratch tree. Publishing disabled with POST_REPORT=0.",
+    "scope": "Confirmed the H=32 reference configuration and regression tests. The full resolution and sensitivity campaigns were not repeated."
+  }
+}

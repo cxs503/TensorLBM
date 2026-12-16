@@ -710,6 +710,10 @@ The [mission 6558 D3Q27 report-tools ledger](migrations/m6558-d3q27-report-tools
 archives two report builders, preserves the published report URL and records a
 scratch rendering check and the absent original suite artifact.
 
+The [B14 Poiseuille source authority ledger](migrations/poiseuille-2d-bodyforce-source-authority-2026-12-17.json)
+records the canonical solver and maintained regression command, the frozen old
+command and a fresh CPU repeat of the reference configuration.
+
 The [round-1 two-phase package authority ledger](migrations/round1-two-phase-package-authority-2026-11-28.json)
 records byte-identical relocation into the canonical verification package and
 a compatibility alias for the legacy study. The legacy xval directory remains
