@@ -80,3 +80,9 @@ sizes, D, speed at fixed Re, the pressure and shear contributions and
 independent references. An accurate derivative of this discrete trajectory
 may still be inaccurate for an unbounded continuum sphere. This experiment
 does not establish accuracy for arbitrary bodies, high-Re drag or GPU cost.
+
+### External surfaces
+
+The optional [R33c surface driver](SURFACE.md) accepts cut link positions
+or moving surface markers and their directional derivatives. It reuses
+the box and TRT update above. The original CLI remains unchanged.

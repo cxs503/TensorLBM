@@ -98,13 +98,16 @@ template <class T> struct Domain : Grid {
     std::vector<int> solid;
     int low = 0;
     double gap = 1;
-    Domain(int d, int up, int down, int width, double speed, T viscosity, T radius)
+    Domain(int d, int up, int down, int width, double speed, T viscosity, T radius,
+           bool build_sphere = true)
         : Grid(d, up, down, width), omega(1 / (.5 + 3 * viscosity)), r(radius), u(speed) {
         for (int q = 0; q < 19; q++) {
             double s = 3 * cx[q] * u;
             a[q].assign(n, w(q) * (s + .5 * s * s - 1.5 * u * u));
             b[q].resize(n);
         }
+        if (!build_sphere)
+            return;
         for (int k = 1; k <= m; k++)
             for (int j = 1; j <= m; j++)
                 for (int i = 1; i <= nx; i++) {
@@ -292,6 +295,7 @@ int run(int d, int up, int down, int width, double u, T nu, T r, int steps, int 
     return 0;
 }
 } // namespace open_sphere
+#ifndef ADNUM_OPEN_SPHERE_NO_MAIN
 int main(int argc, char **argv) {
     using namespace open_sphere;
     if (argc != 12 && argc != 13)
@@ -319,3 +323,4 @@ int main(int argc, char **argv) {
         return 2;
     }
 }
+#endif
