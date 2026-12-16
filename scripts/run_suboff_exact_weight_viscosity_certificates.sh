@@ -24,7 +24,7 @@ export PYTHONPATH="$root/src${PYTHONPATH:+:$PYTHONPATH}"
 export OMP_NUM_THREADS=2
 export MKL_NUM_THREADS=2
 
-"$python" scripts/assess_collision_viscosity_schedule.py \
+"$python" tools/assess_collision_viscosity_schedule.py \
   --collision-model natural_kbc \
   --taus 0.5000081,0.5000162,0.5000324,0.5000648 \
   --wavelength-cells 16 --transverse-cells 3 --amplitude 0.02 \
@@ -33,7 +33,7 @@ export MKL_NUM_THREADS=2
   --device cpu --dtype float32 --natural-kbc-compute-dtype float64 \
   --output results/collision-viscosity-natural-kbc-suboff-re2m-mixed-exactweights-r2.json
 
-exec "$python" scripts/assess_collision_viscosity_schedule.py \
+exec "$python" tools/assess_collision_viscosity_schedule.py \
   --collision-model natural_kbc \
   --taus 0.50000405,0.5000081,0.5000162,0.5000324 \
   --wavelength-cells 16 --transverse-cells 3 --amplitude 0.02 \

@@ -14,7 +14,7 @@
     "src/tensorlbm/collision_matrix_cross_validation.py",
     "src/tensorlbm/collision_viscosity_audit.py",
     "examples/collision_viscosity_audit.py",
-    "scripts/assess_collision_viscosity_schedule.py"
+    "tools/assess_collision_viscosity_schedule.py"
   ],
   "config": [],
   "documentation": [

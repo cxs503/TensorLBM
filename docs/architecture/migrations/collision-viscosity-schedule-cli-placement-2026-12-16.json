@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "base_commit": "90bbd3311aeed04098f2d8d6b30bab24b508190e",
+  "base_tree": "c8d8bc3b77a5cb127f3cd5ac3efd501a6cbca09c",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "scripts/assess_collision_viscosity_schedule.py",
+      "new_path": "tools/assess_collision_viscosity_schedule.py",
+      "mode": "100644",
+      "git_blob": "6262196f837f585bf32283c64120017b2a5d61cf",
+      "bytes": 5618,
+      "sha256": "4aff4eacb99d43cc73efbc0156c23771147c5c9ec4380fb35157bb6c7ff44bd5",
+      "candidate_sha256": "4aff4eacb99d43cc73efbc0156c23771147c5c9ec4380fb35157bb6c7ff44bd5"
+    }
+  ],
+  "compatibility": {
+    "pinned_original_cli": "https://github.com/cxs503/TensorLBM/blob/90bbd3311aeed04098f2d8d6b30bab24b508190e/scripts/assess_collision_viscosity_schedule.py",
+    "runtime_dependencies": [
+      "Python",
+      "PyTorch",
+      "tensorlbm.collision_viscosity_audit",
+      "tensorlbm.d3q19"
+    ],
+    "launchers": [
+      {
+        "path": "scripts/run_suboff_exact_weight_viscosity_certificates.sh",
+        "original_sha256": "3b91345702c6ad8139e7ad17c1a42970c1713e7dd888b25f623259f9c99eb7f1",
+        "candidate_sha256": "d3b299b8f2c3d06e5321db87f1152a94a22407eedbd3ab869fb2d13f540f3d4a",
+        "command_references_updated": 2
+      },
+      {
+        "path": "scripts/run_suboff_high_re_viscosity_frontier.sh",
+        "original_sha256": "8fa30c7c378729ee618606517873b5ead28df191484da20bd16c45d78fb365d0",
+        "candidate_sha256": "6be2376d0cbe209602968b97128d765e9b9344cecbaf78bccc5e0db0b9ad7229",
+        "command_references_updated": 2
+      }
+    ],
+    "source_records": [
+      "benchmarks/collision_viscosity_precision_history/benchmark_case.json",
+      "benchmarks/suboff_highre_precision_history/benchmark_case.json"
+    ],
+    "test_entry": "tests/test_assess_collision_viscosity_schedule.py",
+    "historical_provenance": "Historical maturity SQL and frozen test-corpus receipts retain the original path. No current tracked consumer depends on the old executable location.",
+    "external_consumers": "External callers of the old unpinned path could not be enumerated. Use the new path for current checkouts or the pinned original revision."
+  },
+  "deferred_roots": {
+    "models": "Retains the published SUBOFF checkpoint while original-data inference and public compatibility remain unverified.",
+    "scripts": "Retains the two scheduled SUBOFF launchers and unrelated active entries. The original scheduled runtime and full high-Re executions were outside this path check.",
+    "xval": "Retains public reports and remaining workflow compatibility entry points."
+  },
+  "verification": {
+    "reduced_cli_arguments": "--collision-model natural_kbc --taus 0.68,0.8 --wavelength-cells 24 --transverse-cells 3 --amplitude 0.01 --steps 120 --fit-start-step 15 --maximum-relative-error-pct 2 --dtype float64",
+    "reduced_cli_result": "Both actual CPU runs emitted byte-identical JSON and stdout.",
+    "json_sha256": "5478d68c5886f0ccc99e1c2d35d95b0ceca2b15f0d35f1a451695e92d6d5e78a",
+    "status": "admitted",
+    "physical_validation": false,
+    "recovered_kinematic_viscosities": [
+      0.060148695841399515,
+      0.1000955751063059
+    ],
+    "targeted_tests": "Two tests passed for recovered viscosity and invalid schedule validation. The existing test that substitutes the audit implementation was deselected.",
+    "launchers": "Each passed bash -n and returned its documented usage error without a PID. Their only edits replace the CLI path.",
+    "scientific_replay": "The reduced run establishes path compatibility. The original scheduled full high-Re runs and resistance validation were not replayed."
+  }
+}

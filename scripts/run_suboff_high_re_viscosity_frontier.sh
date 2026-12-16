@@ -24,7 +24,7 @@ export PYTHONPATH="$root/src${PYTHONPATH:+:$PYTHONPATH}"
 export OMP_NUM_THREADS=2
 export MKL_NUM_THREADS=2
 
-"$python" scripts/assess_collision_viscosity_schedule.py \
+"$python" tools/assess_collision_viscosity_schedule.py \
   --collision-model natural_kbc \
   --taus 0.500002025,0.50000405,0.5000081,0.5000162 \
   --wavelength-cells 16 --transverse-cells 3 --amplitude 0.02 \
@@ -35,7 +35,7 @@ export MKL_NUM_THREADS=2
 
 # The target follows the experiment's 5.92 kn, 4.356 m, nu=1.004e-6
 # Reynolds number (13,213,381.413), rather than a rounded display value.
-exec "$python" scripts/assess_collision_viscosity_schedule.py \
+exec "$python" tools/assess_collision_viscosity_schedule.py \
   --collision-model natural_kbc \
   --taus 0.5000012260298475,0.5000024520596952,0.5000049041193902,0.5000098082387806 \
   --wavelength-cells 16 --transverse-cells 3 --amplitude 0.02 \
