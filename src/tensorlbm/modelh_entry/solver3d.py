@@ -207,16 +207,25 @@ class ModelH3D:
 
     def advance_phi(self, uxf: torch.Tensor, uyf: torch.Tensor, uzf: torch.Tensor) -> torch.Tensor:
         phi, dt = self.phi, self.dt
-        p_pred = phi - dt * mac_divergence(phi, uxf, uyf, uzf, reverse=False)
-        p_corr = p_pred - dt * mac_divergence(p_pred, uxf, uyf, uzf, reverse=True)
+        # Advection: SSP-RK3 with a WENO5 face flux, i.e. third order in time and
+        # fifth in space.  The previous MacCormack pair was second order and, worse,
+        # ended with ``clamp(phi_new, min(phi, p_pred), max(phi, p_pred))``, which
+        # pulls the high-order update back towards the first-order predictor and
+        # therefore undoes most of the WENO5 sharpening.  Measured band growth on
+        # the R=4 bubble: MacCormack + clamp 8->15 cells, RK3 without the clamp
+        # (see results/3D_ALGO_AUDIT.txt, section K).
         divu = cell_divergence(uxf, uyf, uzf)
-        if bool((divu != 0.0).any()):
-            corr = dt * phi * divu
-            p_pred = p_pred + corr
-            p_corr = p_corr + corr
-        phi_new = 0.5 * (phi + p_corr)
-        phi_new = torch.clamp(phi_new, min=torch.minimum(phi, p_pred),
-                              max=torch.maximum(phi, p_pred))
+
+        def rhs(p):
+            d = mac_divergence(p, uxf, uyf, uzf, reverse=False)
+            return -(d - p * divu)
+
+        k1 = rhs(phi)
+        p1 = phi + dt * k1
+        k2 = rhs(p1)
+        p2 = 0.75 * phi + 0.25 * (p1 + dt * k2)
+        k3 = rhs(p2)
+        phi_new = (1.0 / 3.0) * phi + (2.0 / 3.0) * (p2 + dt * k3)
         mu = self.mu_of(phi_new)
         phi_new = phi_new + dt * self.M * lap_center(mu)
         if self.compress > 0.0:
