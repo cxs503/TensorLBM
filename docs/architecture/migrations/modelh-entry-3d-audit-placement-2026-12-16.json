@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "base_commit": "f66670d700eaecaca45cca1feab84841bef082e1",
-  "base_tree": "1f01cee72eb84b769d712b9291b3469e0f53fcb3",
+  "base_commit": "b930eca0fc2f14eff7b04455ea34ad676cba4a58",
+  "base_tree": "f97be0d44e757bdee87fadf068f1de3305b4c12f",
   "main_top_level_directories": [
     ".github",
     "app",
@@ -62,7 +62,13 @@
   },
   "verification": {
     "asset_integrity": "The complete root on the base contained one file. It is preserved with the same Git blob, mode and SHA-256. The archive also retains the 67 earlier evidence files.",
-    "source_integrity": "The four concurrently affected Python files use scoped Ruff formatting and import cleanup. The three solver modules have the same parsed bodies after excluding top-level imports. The two removed imports were unused. The surface-energy test selects the NumPy trapezoidal integration API available at runtime. Its integrand, mesh and tolerance are unchanged.",
+    "source_integrity": "Scoped Ruff formatting and imports were reconciled on the concurrent main update. Parsed solver and benchmark bodies match current main after excluding top-level imports and normalizing the name of an unused benchmark local. The assignment to that local still evaluates the original expression. The surface-energy test selects the available NumPy trapezoidal integration API and retains its integrand, mesh and tolerance.",
     "scientific_replay": "This batch covers placement and static governance. The report retains historical observations and verdicts. The cited historical runs were not replayed for this migration."
+  },
+  "reconciliation": {
+    "prior_reviewed_base": "f66670d700eaecaca45cca1feab84841bef082e1",
+    "previous_pr_head": "6c3123b177212e9f5343140402c91cde723f5d7d",
+    "concurrent_main_update": "b930eca0fc2f14eff7b04455ea34ad676cba4a58",
+    "method": "Preserve current main as a merge parent. Reapply only the audit relocation, document indexing, scoped lint cleanup and NumPy test compatibility. Preserve the GPU runbook and current Model H implementation."
   }
 }

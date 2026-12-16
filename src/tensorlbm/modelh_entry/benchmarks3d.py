@@ -4,6 +4,7 @@ V1  ``laplace_case3d``   static droplet: ``dp -> 2 sigma / R`` (Laplace, 3-D)
 V2  ``hydrostatic_case3d``  hydrostatic balance with a free surface, spurious currents
 V3  ``piston_case3d``    moving-plate compression of an enclosed gas pocket
 V4  ``bubble_rise3d``    buoyant bubble: gas inventory, liquid volume and rise history
+V5  ``closure_case3d``   sphere water entry: cavity pinch-off depth vs Froude number
 
 V1 is the case that actually discriminates: the 2-D solver returned
 ``dp -> sigma/R``, and a 3-D code that forgot the extra principal curvature
@@ -54,6 +55,8 @@ def laplace_case3d(
     dt: float = 0.02,
     n: Optional[int] = None,
     grid: Optional[Tuple[int, int, int]] = None,
+    device: str = "cpu",
+    dtype: str = "float64",
 ) -> Laplace3DResult:
     """Static droplet in a closed box; measures ``dp / (2 sigma / R)``.
 
@@ -67,6 +70,8 @@ def laplace_case3d(
         nx=grid[2],
         ny=grid[1],
         nz=grid[0],
+        device=device,
+        dtype=dtype,
         fluid=FluidConfig(
             rho_l=1.0, rho_g=1.0, nu_l=0.1, nu_g=0.1, sigma=sigma, eta=eta, mobility=0.05
         ),
@@ -81,7 +86,12 @@ def laplace_case3d(
     for _ in range(steps):
         s.step()
     r = torch.sqrt((s.X - cx) ** 2 + (s.Y - cy) ** 2 + (s.Z - cz) ** 2)
-    pin = float(s.p[r < radius - 3 * eta - 1].mean())
+    # The interior sample must stay non-empty for small R/eta; a fixed
+    # ``radius - 3*eta - 1`` band silently produced NaN whenever radius < 3*eta+2.
+    r_in = radius - 1.5 * eta
+    if r_in <= 1.0:
+        r_in = max(0.5 * radius, 0.5)
+    pin = float(s.p[r < r_in].mean())
     pout = float(s.p[r > radius + 3 * eta + 2].mean())
     dp = abs(pin - pout)
     ref = 2.0 * sigma / radius
@@ -100,6 +110,8 @@ class Hydrostatic3DResult:
 def hydrostatic_case3d(
     steps: int = 600,
     every: int = 100,
+    device: str = "cpu",
+    dtype: str = "float64",
     grid: Tuple[int, int, int] = (32, 24, 24),
     interface: int = 12,
 ) -> Hydrostatic3DResult:
@@ -109,6 +121,8 @@ def hydrostatic_case3d(
         nx=nx,
         ny=ny,
         nz=nz,
+        device=device,
+        dtype=dtype,
         fluid=FluidConfig(
             rho_l=1.0, rho_g=0.5, nu_l=0.05, nu_g=0.05, sigma=0.02, eta=3.0, mobility=0.02
         ),
@@ -167,6 +181,8 @@ def piston_case3d(
     side: int = 6,
     lid_velocity: float = 0.06,
     steps: int = 2000,
+    device: str = "cpu",
+    dtype: str = "float64",
     every: int = 200,
     nz: int = 100,
     z_interface: float = 20.0,
@@ -183,6 +199,8 @@ def piston_case3d(
         nx=side,
         ny=side,
         nz=nz,
+        device=device,
+        dtype=dtype,
         fluid=FluidConfig(
             rho_l=1.0, rho_g=0.5, nu_l=0.02, nu_g=0.02, sigma=0.0, eta=3.0, mobility=0.0
         ),
@@ -278,6 +296,8 @@ def bubble_rise3d(
     gravity: float = 5e-4,
     dt: float = 0.05,
     keep_slices: bool = True,
+    device: str = "cpu",
+    dtype: str = "float64",
 ) -> BubbleRise3DResult:
     """Single buoyant bubble in a liquid column; records rise, volume and inventory.
 
@@ -292,6 +312,8 @@ def bubble_rise3d(
         nx=nx,
         ny=ny,
         nz=nz,
+        device=device,
+        dtype=dtype,
         fluid=FluidConfig(
             rho_l=1.0, rho_g=rho_g, nu_l=nu, nu_g=nu, sigma=sigma, eta=3.0, mobility=0.02
         ),
@@ -325,6 +347,7 @@ def bubble_rise3d(
     s.p = torch.zeros_like(s.p)
     s.phi0 = float(s.liquid_volume())
     mg0 = s.gas_mass()
+    _initial_gas_volume = s.gas_volume()
 
     pts: List[BubblePoint3D] = []
     slices: List[list] = []
@@ -350,6 +373,205 @@ def bubble_rise3d(
     return BubbleRise3DResult(
         radius, dt, pts, s.mass_drift(), 100.0 * (s.gas_mass() - mg0) / mg0, slices
     )
+
+
+# ---------------------------------------------------------------------------- V5
+@dataclass(frozen=True)
+class ClosurePoint3D:
+    t: float
+    z_tip: float
+    depth: float
+    segments: int
+    sphere_z: float
+    sphere_vz: float
+
+
+@dataclass(frozen=True)
+class Closure3DResult:
+    froude: float
+    radius: float
+    dt: float
+    depth_max: float
+    pinch_off_t: Optional[float]
+    points: List[ClosurePoint3D]
+    liquid_drift_percent: float
+    gas_drift_percent: float
+    slices: List[list] = field(default_factory=list)
+
+
+def _runs(mask: torch.Tensor, ok: torch.Tensor, max_gap: int) -> List[Tuple[int, int]]:
+    """1-D runs of ``mask`` over the observed points ``ok``.
+
+    Solid cells are skipped rather than counted as empty: a sphere sitting on the
+    axis must not split one cavity into two.  A gap of solid cells longer than
+    ``max_gap`` does start a new run, because there the axial line leaves the
+    body and re-enters the liquid rather than a cavity.
+    """
+    n = int(mask.numel())
+    runs: List[Tuple[int, int]] = []
+    start = None
+    last = None
+    gap = 0
+    for i in range(n):
+        if not bool(ok[i]):
+            if start is not None:
+                gap += 1
+                if gap > max_gap:
+                    runs.append((start, last))
+                    start = None
+                    last = None
+                    gap = 0
+            continue
+        gap = 0
+        if bool(mask[i]):
+            if start is None:
+                start = i
+            last = i
+        else:
+            if start is not None:
+                runs.append((start, last))
+                start = None
+                last = None
+    if start is not None:
+        runs.append((start, last))
+    return runs
+
+
+def closure_case3d(
+    froude: float = 3.0,
+    radius: float = 4.0,
+    dt: float = 0.02,
+    steps: int = 2000,
+    every: int = 25,
+    grid: Tuple[int, int, int] = (96, 48, 48),
+    rho_g: float = 0.5,
+    nu: float = 0.02,
+    sigma: float = 0.02,
+    rho_solid: float = 3.0,
+    eta: float = 2.0,
+    device: str = "cpu",
+    dtype: str = "float64",
+    keep_slices: bool = True,
+) -> Closure3DResult:
+    """Sphere impact on a free surface; tracks the axial cavity and its pinch-off.
+
+    Scaling target (sphere entry, deep pool): ``z_c / D = 0.623 Fr**0.5`` with
+    ``Fr = U^2 / (g D)`` and ``D = 2R``.  The 2-D axisymmetric solver gave
+    ``1.62 Fr**0.25``; the exponent is the thing this case is built to test.
+
+    ``depth`` is measured downwards from the initial free surface to the lowest
+    point of the *connected* gas column on the axis (x = cx, y = cy).  Pinch-off
+    is the first frame where that column splits into two runs, i.e. the
+    atmosphere and the entrained cavity become disconnected.  ``max_gap`` for
+    the run detector is ``2R + 2`` so that the sphere itself never splits a run.
+
+    The default grid is sized for a GPU.  On CPU only small ``grid`` values are
+    practical; that regime is a smoke test of the bookkeeping, not a measurement
+    of the exponent.
+    """
+    nz, ny, nx = grid
+    g = 1.0
+    u0 = (froude * g * 2.0 * radius) ** 0.5
+    z_if = 0.62 * nz
+    case = CaseConfig3D(
+        nx=nx,
+        ny=ny,
+        nz=nz,
+        dtype=dtype,
+        device=device,
+        fluid=FluidConfig(
+            rho_l=1.0, rho_g=rho_g, nu_l=nu, nu_g=nu, sigma=sigma, eta=eta, mobility=0.02
+        ),
+        body=BodyConfig3D(
+            radius=radius, depth=z_if, z_start=z_if + 2.0 * radius, rho_solid=rho_solid, pen=1.0
+        ),
+        gas=GasEOSConfig(enabled=True, couple=True, dirichlet=False, relax=0.3),
+        numerics=NumericsConfig(
+            dt=dt,
+            gravity=g,
+            solid_bc=1,
+            phi_fix=True,
+            phi_fix_mode="normal",
+            pressure_iters=20,
+            dirichlet_iters=20,
+        ),
+    )
+    s = ModelH3D(case)
+    # Gravity in this solver points towards decreasing z, so the pool must sit on
+    # the small-z side and the atmosphere on the large-z side.  (``bubble_rise3d``
+    # uses the opposite sign, which leaves the denser phase on top -- that is a
+    # statically inverted column and is deliberately not copied here.)
+    fg_free = 0.5 * (1.0 + torch.tanh((s.Z - z_if) / eta))
+    s.phi = 1.0 - 2.0 * fg_free
+    s.enable_gas_eos()
+    s.p = torch.zeros_like(s.p)
+    s.phi0 = float(s.liquid_volume())
+    s.vz = -u0
+    mg0 = s.gas_mass()
+
+    cx, cy = nx // 2, ny // 2
+    pts: List[ClosurePoint3D] = []
+    slices: List[list] = []
+    depth_max = 0.0
+    pinch_t: Optional[float] = None
+    max_gap = int(round(2.0 * radius)) + 2
+
+    for k in range(1, steps + 1):
+        s.step()
+        if k % every:
+            continue
+        fg = torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0)
+        col = fg[:, cy, cx]
+        # Only look below the sphere: the cavity trails behind it, and the sphere
+        # itself blocks the axial line, which would otherwise cut the atmosphere
+        # into a fake second run.
+        r_bot = float(s.cz) - radius - 1.0
+        zz = torch.arange(nz, device=col.device, dtype=col.dtype)
+        zone = zz <= r_bot
+        ok = (s.chi[:, cy, cx] < 0.5) & zone
+        runs = _runs(col > 0.5, ok, max_gap)
+        z_tip = float(nz)
+        closed = None
+        if runs:
+            a, b = min(runs, key=lambda r: r[0])
+            z_tip = float(a)
+            # Pinch-off: liquid now separates the cavity from the free surface.
+            hi = int(min(float(z_if) - 1.0, float(nz) - 1.0))
+            if b + 3 <= hi:
+                neck = col[b + 1 : hi + 1]
+                nok = ok[b + 1 : hi + 1]
+                closed = bool(((neck < 0.5) & nok).sum() >= 3)
+        depth = z_if - z_tip
+        if depth > depth_max:
+            depth_max = depth
+        if pinch_t is None and closed:
+            pinch_t = round(k * dt, 3)
+        pts.append(
+            ClosurePoint3D(
+                t=round(k * dt, 2),
+                z_tip=round(z_tip, 2),
+                depth=round(depth, 3),
+                segments=len(runs),
+                sphere_z=round(s.cz, 3),
+                sphere_vz=round(s.vz, 4),
+            )
+        )
+        if keep_slices:
+            slices.append(fg[:, cy, :].tolist())
+        if not bool(torch.isfinite(s.phi).all()):
+            break
+    res = Closure3DResult(
+        froude=froude,
+        radius=radius,
+        dt=dt,
+        depth_max=round(depth_max, 4),
+        pinch_off_t=pinch_t,
+        points=pts,
+        liquid_drift_percent=s.mass_drift(),
+        gas_drift_percent=100.0 * (s.gas_mass() - mg0) / mg0,
+        slices=slices,
+    )
+    return res
 
 
 def dump(obj, path: str) -> None:
