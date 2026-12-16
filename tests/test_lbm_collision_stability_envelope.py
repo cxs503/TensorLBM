@@ -285,13 +285,12 @@ def test_canonical_json_rounds_and_rejects_non_finite() -> None:
         cs.canonical_json({"a": float("nan")})
 
 
-@pytest.mark.parametrize("path", [
-    "development/legacy/TensorLBM/artifacts/p482_n05/stability_envelope.json",
-])
-def test_campaign_artefact_verifies_if_present(path: str) -> None:
-    p = pathlib.Path(__file__).resolve().parents[1] / path
-    if not p.exists():  # pragma: no cover - the campaign run may not have happened yet
-        pytest.skip("campaign envelope artefact not present")
+def test_recorded_campaign_envelope_integrity() -> None:
+    p = (
+        pathlib.Path(__file__).resolve().parents[1]
+        / "benchmarks/cross_validation/p482_collision_stability_envelope/evidence"
+        / "stability_envelope.json"
+    )
     result = ev.verify_envelope(p)
     assert result["intact"] is True
     data = json.loads(p.read_text(encoding="utf-8"))

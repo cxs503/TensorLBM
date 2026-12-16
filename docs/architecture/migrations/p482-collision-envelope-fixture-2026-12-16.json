@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "base_commit": "90bbd3311aeed04098f2d8d6b30bab24b508190e",
+  "base_tree": "c8d8bc3b77a5cb127f3cd5ac3efd501a6cbca09c",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "development/legacy/TensorLBM/artifacts/p482_n05/stability_envelope.json",
+      "new_path": "benchmarks/cross_validation/p482_collision_stability_envelope/evidence/stability_envelope.json",
+      "git_blob": "21090d4ce0f800b4efb57347518a8a86efa65f83",
+      "sha256": "85571724b6306408b39e88e6ac52a0c9c4e3bcc3b9573c51179e5f1de515861d",
+      "candidate_sha256": "85571724b6306408b39e88e6ac52a0c9c4e3bcc3b9573c51179e5f1de515861d",
+      "bytes": 86941,
+      "mode": "100644",
+      "original_retained": true
+    }
+  ],
+  "compatibility": {
+    "registry": "benchmarks/cross_validation/p482_collision_stability_envelope/benchmark_case.json",
+    "stable_guide": "docs/P482_N05_collision_stability_envelope.md",
+    "original_archive_tree": "f482f80c56e861d7a5c038d1b6647394edaa1ba2",
+    "test": "tests/test_lbm_collision_stability_envelope.py",
+    "dependency": "src/tensorlbm/stability/envelope.py",
+    "previous_runner_ledger": "docs/architecture/migrations/p482-collision-envelope-runner-2026-12-16.json"
+  },
+  "source_authority": {
+    "before_explicit_references": 12,
+    "after_explicit_references": 11,
+    "scope": "One active test now reads its case-local evidence. The original frozen tree, published paths and solver implementation are retained."
+  },
+  "verification": {
+    "scope": "Verify the same recorded digest and campaign assertions through the new fixture path. The test fails on a missing tracked asset.",
+    "fresh_scientific_acceptance": "not_evaluated",
+    "unavailable_original_asset": "development/legacy/TensorLBM/artifacts/p482_n05/stability_envelope.png",
+    "stored_and_derived_digest": "42e9b8bc1b8ff4c9bdfe50ed038f24575fa0d87bd683efabe8cf5e269479a747",
+    "recorded_cases_per_tier": 1225,
+    "digest_result": "Original and case-local paths returned the same persisted and rederived digest.",
+    "lookup_case_id": "xval:p482_collision_stability_envelope"
+  }
+}
