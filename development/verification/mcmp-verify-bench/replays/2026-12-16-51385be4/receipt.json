@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "source_commit": "51385be4b55df8d8db52204a683a35c7b44d7b10",
+  "command": "PYTHONPATH=src OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TORCH_DEVICE_BACKEND_AUTOLOAD=0 python benchmarks/mcmp_verify_bench.py --out outputs/governance/mcmp-51385be4-full --jobs 4",
+  "device": "CPU",
+  "environment": {
+    "version": "0.3.0",
+    "torch": "2.15.0+cpu"
+  },
+  "protocol": {
+    "quick": false,
+    "n_laplace": 96,
+    "steps_laplace": 12000,
+    "steps_coex": 12000,
+    "steps_spurious": 12000
+  },
+  "elapsed_seconds": 96.4,
+  "files": [
+    {
+      "path": "hero_fields.npz",
+      "bytes": 108693,
+      "sha256": "cfc44547ee60aac08987d4d8e4991d503d71a38380f687db536d70a32b9f8075"
+    },
+    {
+      "path": "results.json",
+      "bytes": 33052,
+      "sha256": "8b289b9f27970cf5cd0852d072f84fb5d6dc5046f97f809e7c073bd7ac97537d"
+    },
+    {
+      "path": "stdout.log",
+      "bytes": 1761,
+      "sha256": "237ad4e37432d2c4f427caf322e75447534f3a2497f1785c1375d6f333a1202e"
+    }
+  ],
+  "checks_on_these_results": [
+    "tests/benchmarks/test_mcmp_verify_bench.py::test_acceptance_numbers_in_results_json",
+    "tests/benchmarks/test_mcmp_verify_bench.py::test_committed_sigmas_carry_the_2d_factor"
+  ],
+  "open_evidence": [
+    "Original OSS consumption-chain JSON",
+    "Source JSON used to render the historical published report"
+  ],
+  "historical_refs_checked": [
+    "578519364ffab74f741962e8e5d5279f839735a1",
+    "478ad8d9ca4dcad187fdb5521255c90ca30e0221"
+  ]
+}
