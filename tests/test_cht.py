@@ -253,13 +253,14 @@ def test_graetz_lbm_kernel_matches_library():
     """The NumPy D2Q5 mirror used by ``graetz_lbm`` is the library kernel."""
     import torch
 
-    from tensorlbm.thermal import W5, collide_thermal_bgk, temperature_equilibrium
+    from tensorlbm.graetz import _D2Q5_WEIGHTS
+    from tensorlbm.thermal import collide_thermal_bgk, temperature_equilibrium
 
     rng = np.random.default_rng(0)
     T = rng.random((6, 9))
     ux = 0.05 * rng.random((6, 9))
     uy = 0.05 * rng.random((6, 9))
-    w = np.asarray(W5, dtype=np.float64)
+    w = np.asarray(_D2Q5_WEIGHTS, dtype=np.float64)
     c = np.array([[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]], dtype=np.float64)
     cu = c[:, 0].reshape(5, 1, 1) * ux[None] + c[:, 1].reshape(5, 1, 1) * uy[None]
     geq_np = w.reshape(5, 1, 1) * T[None] * (1.0 + 3.0 * cu)
