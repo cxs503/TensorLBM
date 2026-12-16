@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "base_commit": "1dae30b4bf8ddca25f28b5d75da4c795263e04ee",
+  "base_tree": "64e7b377cd58e59ae9f242f0022329bf7012c4af",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "benchmarks/pending/dit_turbulence/run.py",
+      "new_path": "benchmarks/pending/dit_turbulence/run.py",
+      "mode": "100644",
+      "original_git_blob": "8dfe178d0f0ad8e97258dada64e8233bb4c04a13",
+      "original_sha256": "0df4124100c8a790927dcc91f1c6f5df5c10e7403fa8326bdcc685cce59dabed",
+      "original_bytes": 26574,
+      "current_sha256": "fb15aeba90cdcae6ee31c7c1822fdf33dee8febe5e2be4291a206b987cfb235f",
+      "current_bytes": 25652,
+      "imported_solver": "src/tensorlbm/__init__.py",
+      "imported_thermal": "src/tensorlbm/thermal.py",
+      "old_default_output": "benchmarks/pending/dit_turbulence",
+      "current_default_output": "outputs/dit_turbulence/fixed-coefficient"
+    },
+    {
+      "old_path": "benchmarks/pending/dit_turbulence/run_formal_dsmag.py",
+      "new_path": "benchmarks/pending/dit_turbulence/run_formal_dsmag.py",
+      "mode": "100644",
+      "original_git_blob": "5e3425d937dab91f5ae3afc245a64240aeb5c969",
+      "original_sha256": "7513fb2b23017087f174bc288d38b8b581cc86c7abb7e64105228e9aa046f154",
+      "original_bytes": 17198,
+      "current_sha256": "8114483a66985813513dde0b18c2899f4ebc2130dceb64e49829b6250c20a666",
+      "current_bytes": 16343,
+      "imported_solver": "src/tensorlbm/__init__.py",
+      "imported_thermal": "src/tensorlbm/thermal.py",
+      "old_default_output": "benchmarks/pending/dit_turbulence",
+      "current_default_output": "outputs/dit_turbulence/dynamic-smagorinsky"
+    }
+  ],
+  "source_authority": {
+    "removed_exact_host_path_exceptions": [
+      "benchmarks/pending/dit_turbulence/run.py",
+      "benchmarks/pending/dit_turbulence/run_formal_dsmag.py"
+    ],
+    "historical_tree": "f482f80c56e861d7a5c038d1b6647394edaa1ba2",
+    "removed_runtime_injection": "Both scripts used to install an in-memory thermal substitute with incomplete routines. Both now load the actual thermal module.",
+    "runtime_dependency_fix": "NumPy 2 provides trapezoid in place of trapz. Both drivers use either version of the same trapezoidal integration interface.",
+    "supported_entrypoints": "Both script paths remain executable using python3 from any directory. Explicit --out remains supported. The default destinations are separate ignored output trees to protect tracked evidence.",
+    "dependencies": [
+      "Python",
+      "NumPy",
+      "PyTorch",
+      "src/tensorlbm"
+    ],
+    "historical_report": "docs/reports/report_dit_turbulence.md"
+  },
+  "verification": {
+    "environment": {
+      "python": "3.12.16",
+      "numpy": "2.5.5",
+      "backend": "CPU, one thread, x86_64"
+    },
+    "reproduction_arguments": [
+      "--n",
+      "16",
+      "--steps",
+      "40",
+      "--record-every",
+      "4",
+      "--device",
+      "cpu",
+      "--threads",
+      "1",
+      "--tau",
+      "0.56",
+      "--out",
+      "<disposable-directory>"
+    ],
+    "isolated_invocation": "python -I, started outside the checkout, with no injected module.",
+    "functions_unchanged": "Python function ASTs match the originals after accounting for the removed thermal substitute, output default and trapezoid API name.",
+    "cpu_compatibility": [
+      {
+        "entry": "benchmarks/pending/dit_turbulence/run.py",
+        "repeats": 2,
+        "exit_codes": [
+          0,
+          0
+        ],
+        "saved_frames": 11,
+        "mass_drift": 1.0728836059570312e-06,
+        "energy_initial": 0.002400000113993883,
+        "energy_step_40": 0.0002591963857412338,
+        "same_finite_arrays_in_both_runs": {
+          "times": "f3e3fdf0aefde65186c9da9da4484cae71d5bb3e4bedaa594174981016c152cc",
+          "energies": "071da5421e4defc6757f5a71d8d3fa37eeb7e4cb1ab29beeacf7d49ab56d8f3b",
+          "spectra": "d7976feb904ea42690145c751316c9ba90161339db89a2be1926ba327f4cf0af",
+          "urms": "36fdad162cb85beccf40247b40dd4589a26fb535113cd38a60ec5b053235dcb0",
+          "umax": "f87988429f1829e38d3e46e95a0ce5980ad5b559d844ac1d6f73a8cc81c33aa6"
+        },
+        "reported_gate_verified": false
+      },
+      {
+        "entry": "benchmarks/pending/dit_turbulence/run_formal_dsmag.py",
+        "repeats": 2,
+        "exit_codes": [
+          0,
+          0
+        ],
+        "saved_frames": 11,
+        "mass_drift": 1.0728836059570312e-06,
+        "energy_initial": 0.000800000037997961,
+        "energy_step_40": 9.073178080143407e-05,
+        "same_finite_arrays_in_both_runs": {
+          "times": "17f076101ae12ebee5cd40b535bf350afb28f6fe143a5afa504cee868b09f6ff",
+          "energies": "2d23a847df8be5c361f8558e81ceb1e113913500fd8f60a2f999e1da5b5ffbcd",
+          "u_rms": "82ac668cd76a15ecf072abdc2b212cf2e954af008d54bef1c471202820011da6",
+          "u_max": "ce9c904d2fdd7eef281dd3213d87d5ebbcd8721a7620633f839e1484e93902ff",
+          "spectra": "ac1242af943e6eaeb3cef42bb63397878f309d13b266f75e81760eaac4056694"
+        },
+        "reported_gate_verified": false
+      }
+    ],
+    "scientific_limit": "One grid of 16 cubed and 40 steps only. Both drivers report false on their published acceptance gates. The full grid ladder remains pending."
+  }
+}

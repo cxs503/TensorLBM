@@ -1,4 +1,4 @@
-#!/srv/tensor/operator-a/anaconda3/envs/ftw-env/bin/python
+#!/usr/bin/env python3
 """DIT: 3D 衰减各向同性湍流 benchmark（D3Q19 周期域 + LES/Smagorinsky）。
 
 物理问题
@@ -32,48 +32,19 @@ benchmarks/verified/dit_turbulence/；否则记录未达标（LES 模型/分辨�
 
 from __future__ import annotations
 
-import sys as _sys
-import types as _types
-
-
-def _install_thermal_shim() -> None:
-    """tensorlbm/__init__ → dg_lbm → physics → thermal 导入链被另一 agent 的
-    thermal.py WIP 重写（未提交）破坏（旧 API C_D2Q5/collide_thermal_bgk 等已删）。
-    注入兼容 shim（本 benchmark 不使用 thermal 功能，仅需包可导入）。"""
-    if "tensorlbm.thermal" in _sys.modules:
-        return
-    import numpy as _np
-
-    m = _types.ModuleType("tensorlbm.thermal")
-    m.C_D2Q5 = _np.array([[0, 1, 0, -1, 0], [0, 0, 1, 0, -1]], dtype=_np.float64).T
-    m.W_D2Q5 = _np.array([2.0 / 6, 1.0 / 6, 1.0 / 6, 1.0 / 6, 1.0 / 6])
-
-    def _stub(*a, **k):  # noqa: ANN002, ANN003
-        raise NotImplementedError("thermal shim stub (WIP rewrite by another agent)")
-
-    for _n in (
-        "apply_buoyancy_force",
-        "collide_thermal_bgk",
-        "equilibrium_thermal",
-        "macroscopic_thermal",
-        "stream_thermal",
-    ):
-        setattr(m, _n, _stub)
-    _sys.modules["tensorlbm.thermal"] = m
-
-
-_install_thermal_shim()
-
 import argparse
 import json
 import math
 import os
+import sys
 import time
+from pathlib import Path
 
 import numpy as np
 import torch
 
-_sys.path.insert(0, "/srv/tensor/operator-a/cxs/TensorLBM/src")
+REPO_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from tensorlbm.d3q19 import equilibrium3d, macroscopic3d  # noqa: E402
 from tensorlbm.solver3d import stream3d  # noqa: E402
@@ -85,8 +56,9 @@ from tensorlbm.turbulence import (  # noqa: E402
     collide_wale_mrt3d,
 )
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_OUT = REPO_ROOT / "outputs" / "dit_turbulence" / "fixed-coefficient"
 KOLMOGOROV_SLOPE = -5.0 / 3.0
+_TRAPEZOID = getattr(np, "trapezoid", None) or getattr(np, "trapz")
 
 
 # ---------------------------------------------------------------------------
@@ -294,9 +266,9 @@ def run_case(
     # 积分尺度 / Taylor 尺度（t=0 谱，物理模式 k_phys=2π·k_mode/N）
     k_phys = 2.0 * np.pi * np.arange(kmax + 1) / n
     kk = k_phys[1:]
-    L_int = float(np.pi / (2.0 * E[0]) * np.trapz(spec_arr[0][1:] / kk, kk))
+    L_int = float(np.pi / (2.0 * E[0]) * _TRAPEZOID(spec_arr[0][1:] / kk, kk))
     re_L = u_rms * L_int / nu
-    e2 = float(np.trapz(kk**2 * spec_arr[0][1:], kk))
+    e2 = float(_TRAPEZOID(kk**2 * spec_arr[0][1:], kk))
     lam = float(np.sqrt(u_rms**2 / (2.0 * e2))) if e2 > 0 else float("nan")
     re_lam = u_rms * lam / nu
     tau_L = L_int / u_rms  # 大涡翻转时间（晶格步）
@@ -497,7 +469,7 @@ def main() -> None:
     )
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--threads", type=int, default=32)
-    ap.add_argument("--out", default=HERE)
+    ap.add_argument("--out", default=str(DEFAULT_OUT))
     ap.add_argument("--kmin", type=int, default=0, help="0 = auto (2·m0+2)")
     ap.add_argument("--kmax", type=int, default=0, help="0 = auto (0.34·N/2)")
     ap.add_argument("--t-dev-mult", type=float, default=3.0, help="发展期起点 = t_dev_mult·τ_L")

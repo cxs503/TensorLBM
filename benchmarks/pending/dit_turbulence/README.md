@@ -75,6 +75,14 @@ E(k)∝k⁴·exp(-2(k/m0)²)（m0=3, u_rms=0.04），无外力自由衰减。双
 
 ## 文件与复现
 
+从仓库根目录可直接运行两个驱动。它们使用当前 checkout 的 `src/tensorlbm`。
+默认产物分别写入忽略的 `outputs/dit_turbulence/fixed-coefficient/` 和
+`outputs/dit_turbulence/dynamic-smagorinsky/`，也可用 `--out` 指定目录。
+
+- [固定系数及其他已登记碰撞入口](run.py)
+- [动态 Smagorinsky 入口](run_formal_dsmag.py)
+- [源码入口迁移与短程 CPU 核验](../../../docs/architecture/migrations/dit-canonical-source-entrypoints-2026-12-16.json)
+
 - `run.py` 探针驱动；`case_N{64,128,256}.json` + `data_N*.npz` = 第二轮原始档；
   `cs_scan_20260820/` = 第三轮完整产物（含 C_s 单调表与两档判定）；
   `result.json` = 第二轮合并正式判定 + 全部窗口敏感性表。
