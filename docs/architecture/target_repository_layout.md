@@ -24,6 +24,10 @@ The [Section M migration ledger](migrations/modelh-entry-section-m-results-retir
 records the A–M report and preserves both audit snapshots.
 The [current Model H audit ledger](migrations/modelh-entry-audit-current-placement-2026-12-16.json)
 records the subsequent root retirement and the stable path for future audit sections.
+The [Sections Q–R intake ledger](migrations/modelh-entry-section-qr-results-retirement-2026-12-17.json)
+records the restored root, the byte-identical A–R report and the preserved
+A–P and A–Q snapshots.
+
 The [Section P intake ledger](migrations/modelh-entry-section-p-results-retirement-2026-12-16.json)
 records the next append at that path and the pinned A–O snapshot.
 

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "base_commit": "db939e2a1ac1771a60c202fe3a800a53b0f4ab94",
+  "base_tree": "864cbdc0b4c87a0f189b11c8487c8362a42c8749",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "results",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [
+    "results"
+  ],
+  "entries": [
+    {
+      "old_path": "results/3D_ALGO_AUDIT.txt",
+      "new_path": "development/verification/modelh-entry-validation/evidence/algorithm_audit_current.txt",
+      "mode": "100644",
+      "git_blob": "bdaf7ad0ec39910e7f7640d74008ca82584eaa73",
+      "bytes": 33235,
+      "sha256": "1fb7438146e60eeec624e99eba57fb05e3285efb3d3e447eac3be14fb50af838",
+      "candidate_sha256": "1fb7438146e60eeec624e99eba57fb05e3285efb3d3e447eac3be14fb50af838",
+      "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/db939e2a1ac1771a60c202fe3a800a53b0f4ab94/results/3D_ALGO_AUDIT.txt"
+    }
+  ],
+  "prior_archive": {
+    "previous_ledger": "docs/architecture/migrations/modelh-entry-section-p-results-retirement-2026-12-16.json",
+    "previous_entry_count": 70,
+    "previous_current_audit": {
+      "path": "development/verification/modelh-entry-validation/evidence/algorithm_audit_current.txt",
+      "git_blob": "c6a0bf516444d12710d5798dafd42abd6e70784d",
+      "sha256": "8ff3fba59084f92ffc96d29078a22549469ced4bd9954647a4def170d76a3b91",
+      "bytes": 27736,
+      "pinned_url": "https://github.com/cxs503/TensorLBM/blob/db939e2a1ac1771a60c202fe3a800a53b0f4ab94/development/verification/modelh-entry-validation/evidence/algorithm_audit_current.txt",
+      "relationship_to_new_audit": "exact byte prefix"
+    },
+    "original_section_q_snapshot": {
+      "git_blob": "82c267f13d4185f47afe33f8ed73cb953ff8ee4c",
+      "sha256": "f75c3c28fed685362edacf4903083db5b980f4fbff16d6da31d4271fef828cce",
+      "bytes": 31293,
+      "pinned_url": "https://github.com/cxs503/TensorLBM/blob/e0b5a77cfce56018d8c9359576ae2cb41f48d70b/results/3D_ALGO_AUDIT.txt",
+      "relationship_to_new_audit": "exact byte prefix"
+    }
+  },
+  "dependencies_and_compatibility": {
+    "stable_guide": "docs/modelh_entry.md",
+    "stable_runbook": "docs/GPU_RUNBOOK.md",
+    "stable_archive_index": "development/verification/modelh-entry-validation/README.md",
+    "current_audit": "development/verification/modelh-entry-validation/evidence/algorithm_audit_current.txt",
+    "external_consumers": "The pinned URL preserves the former path. Follow the current report link from the guide for future additions.",
+    "runtime_dependencies": "No runtime caller uses the former path. Section Q records observations from the original runs."
+  },
+  "verification": {
+    "source_change": "Formatting, ordered imports, explicit existing alias and unused local names. No solver equations changed.",
+    "scientific_replay": "The audit preserves the original Section Q and R observations. Scientific replay is separate."
+  }
+}

@@ -361,3 +361,78 @@ J. 修正 beta/kappa 之后：气泡重测 + WENO5 上线
    P6. 待办（如实）：closure / dambreak / bubble 三个算例尚未用 density 重跑，
        当前结果仍是 mass 版产生的。GPU 阶段应先用 P2 的同一组指标
        （spread、ratio、质量漂移）在 closure 上重测一次再定稿。
+--- Q. 周期 x 边界 + 通道驱动（Bretherton 的前置） ---
+   Q0. 目的：二维水气驱替的标准件是 Bretherton/Taylor 气泡（平面通道），
+       需要一个沿通道供流的驱动。原 solver 四面全刚壁，没有入口/出口，
+       因此先补"x 周期 + 定流量"，并用 Poiseuille 流做硬验证。
+   Q1. 改动（operators.py）
+       - 模块级开关 _PERIODIC_X + set_periodic_x()，由 ModelH2D 构造时从
+         NumericsConfig.periodic_x 设置（算子是无状态函数，只能这样传）。
+       - pad_edge / pad_x / _rep_pad(axis=1) 在周期时用 wrap 而不是 replicate。
+       - face_avg(axis=1)：面 0 与面 nx 是同一物理面，取同一个平均值。
+       - mac_flux(axis=1)：周期时 nx+1 个面全部填值（原实现把首尾面留 0 =
+         刚壁零通量），WENO5 窗口用 wrap 后 f[0] 与 f[nx] 自动相等，
+         div 因此严格闭合。
+       - upwind_x：周期时不清零两端差分。
+   Q2. 改动（poisson.py）
+       - 新增 poisson_periodic_x：x 用 FFT（特征值 -4sin^2(pi k/nx)），
+         y 仍用 DCT-II（Neumann）。_apply_variable 的 x 邻居改 wrap，
+         CG 路径自动继承。solve_pressure 在周期时选这个基求解器。
+       - 单测：p = cos(pi ky y/ny)cos(2pi kx x/nx) 四组模，反解相对误差
+         1e-15 ~ 5e-15（机器精度）。
+   Q3. 改动（solver.py）
+       - 尾部的 ux[:,0]=ux[:,-1]=0 改为周期同步 wt=0.5*(ux0+uxN)；
+         chi_x 首尾不再强制设 1（否则周期面被当作墙）。
+       - ax_f 与 ux 的首尾面参与动量更新（否则边界面速度永远滞后）。
+       - gpx[:,0] 用 wrap 差分。
+       - 新增 NumericsConfig.body_force_x 与 flux_target。
+   Q4. 发现一个格式事实：本 solver 的 y 壁是 free-slip，不是 no-slip。
+       压力 Poisson 的 Neumann 边条件给出 du/dy=0，所以均匀体力驱动下
+       永远得到均匀流（无剖面）。要做 Poiseuille/Bretherton 必须在
+       通道壁放 chi=1 走 Brinkman 罚，才有真正的 no-slip。
+   Q5. 周期通道不能用体积力直接驱动：均匀加速度对应的线性压力坡在
+       周期 Poisson 里没有 k=0 表示（被去掉），实测 u 会无界线性累积
+       （gx=1e-4 时 umax 每 1000 步 +0.01，正是 gx*t）。
+       解法：钉住平均速度 flux_target，由粘性从壁面向内建立剖面。
+   Q6. Poiseuille 验证（32x34，Um=0.1，nu=0.2，chi 上下各 1 行，dt=0.1）
+       用解析剖面做初值，4000 步后：
+         中心 umax = 0.15012 vs 解析 0.14984（+0.19%）
+         div u 全程 0.0e+00（投影到机器精度）
+         但近壁 3 格偏差大：y=1 处 0.0622 vs 抛物 0.0176，
+         整体 Linf 22%。
+       结论：周期边界与投影本身是对的（中心 0.2%、div 机器零）；
+       近壁 22% 不是周期边界的问题，是 y 向 no-slip 只通过 Brinkman 罚
+       加二阶中心差实现，壁面切应力被低估。这是下一步要修的，
+       但它不影响 Bretherton 的主判据（膜厚在壁面附近，需要这一项准，
+       所以必须先修）。
+   Q7. 回归：pytest tensorlbm/tests -q -> 21 passed in 120 s。
+   Q8. 待办：修复近壁 no-slip 精度（候选：壁面用单侧差分的 ghost 值、
+       或把 chi 过渡层加宽到 2 格并检查 pen/dt 的渐近），然后搭
+       Bretherton 算例（长气泡 + 定流量 + 膜厚测量 + 与
+       2t/H = 0.643(3Ca)^{2/3} 对照）。
+--- R. 近壁 no-slip 诊断：试了三件事，只有第三件给出了机理 ---
+   R1. 反镜像 ghost（div_tau 里 dudy 的 pad_y 用 -u_boundary 而不是 replicate）。
+       动机：replicate 给 dudy[0] = 0.5*(u1-u0) = 0.5 u1，而真实壁面
+       du/dy 约等于 u1，正好差 2 倍，壁面剪应力被低估一半。
+       实测：Linf 15.99% -> 15.96%，**没有改善**。
+       说明主导误差不在 dudy 的 ghost 值，而在别处。改动保留（它更接近
+       no-slip 的正确形式），但不解决问题。
+   R2. 加厚固体壁（chi 设 1/2/3 行，通道按名义宽度归一化）：
+       wall=1  umax=0.15010  Linf=15.96%
+       wall=2  umax=0.15999  Linf=18.39%
+       wall=3  umax=0.17003  Linf=21.30%
+       **越厚越差**，而且 umax 单调抬高 +6.7%/+13%/+20%。
+   R3. 机理：umax 随壁厚线性抬高，说明有效通道比名义通道窄 ——
+       Brinkman 罚（pen=1, lam=pen/dt=10, 固体格内 u 只被压到 1/11，
+       再靠 solid_bc 的 where 强制成 0）把一个"软"边界推进了流体内部。
+       等效滑移长度约 1 格，且随壁厚变化。这不是 ghost 值能修的，
+       是 Brinkman 掩膜 + rhx=1e30 这套组合的固有属性。
+   R4. 因此"壁面在哪一格"存在约 1 格的不确定性。对绝对量的验证
+       （直接比 Poiseuille 绝对值）这条路不可靠。
+       对 Bretherton 的正确做法是**网格收敛**：膜厚 2t/H 是相对量，
+       在 3 个网格上跑，看它是否随 h->0 收敛到 0.643(3Ca)^{2/3}。
+       壁面那一格的不确定性会以 O(h) 的形式进入，网格收敛能把它暴露出来，
+       而单网格的绝对比对不能。
+   R5. 回归：21 passed（含 ghost 改动）。
+   R6. 下一步：搭 Bretherton 算例（长气泡 + 定流量 + Lagrangian 跟气泡），
+       先做 R/eta 与网格两组扫描，看膜厚是否收敛到封闭解。
