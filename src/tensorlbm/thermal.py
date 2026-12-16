@@ -31,7 +31,8 @@ from typing import Any
 
 import torch
 
-from .d2q9 import OPPOSITE, C, W, _w_for, equilibrium, macroscopic
+from .d2q9 import OPPOSITE, C, _w_for, equilibrium, macroscopic
+from .d2q9 import W as W  # Preserve the existing module attribute.
 from .solver import stream
 
 CS2 = 1.0 / 3.0
