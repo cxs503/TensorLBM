@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "source_commit": "51385be4b55df8d8db52204a683a35c7b44d7b10",
+  "backend": "CPU",
+  "threads": 8,
+  "command": "PYTHONPATH=src OMP_NUM_THREADS=8 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TORCH_DEVICE_BACKEND_AUTOLOAD=0 python benchmarks/p84w3_n05_les_channel/run_campaign.py --case 10:12000:3000:forward_gradient:0.16 --no-van-driest --threads 8 --outdir outputs/governance/p84w3-51385be4-full",
+  "prior_published_report": "docs/p84w3_n05_les_channel.md",
+  "unavailable_original": "artifacts/p84w3_n05_les_channel/case_re180_h10_forward_gradient_cs0.16.json",
+  "sample_count": 450,
+  "eddy_turnovers_averaged": 9.0,
+  "wall_clock_seconds": 51.567134618759155,
+  "criteria": {
+    "1_mean_profile_log_region": {
+      "status": "FAIL",
+      "metric": 0.580732249516022
+    },
+    "2_reynolds_stress_peak": {
+      "status": "FAIL",
+      "metric": 23.491999999999997
+    },
+    "3_energy_spectrum_slope": {
+      "status": "FAIL",
+      "metric": {
+        "slope": -3.928520121368737,
+        "r2": 0.9720410750843228
+      }
+    },
+    "4_friction_velocity": {
+      "status": "FAIL",
+      "metric": 0.29839772129152864
+    }
+  },
+  "files": [
+    {
+      "path": "case_re180_h10_forward_gradient_cs0.16.json",
+      "sha256": "49f05bd436d83c577451b7460ac12b859c087c8342c4996d6c3760555302a64c",
+      "bytes": 39639
+    },
+    {
+      "path": "stdout.log",
+      "sha256": "d68e252b311019afbf3853ba0f081ed3506b1fa140fd863222e3a1d450a7796d",
+      "bytes": 2659
+    }
+  ]
+}
