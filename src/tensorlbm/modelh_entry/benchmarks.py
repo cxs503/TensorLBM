@@ -18,6 +18,8 @@ closed pocket because compression genuinely shrinks cells.
 from __future__ import annotations
 
 import json
+import time
+import math
 from dataclasses import asdict, dataclass, field
 from typing import List, Optional
 
@@ -53,27 +55,17 @@ class LaplaceResult:
     max_speed: float
 
 
-def laplace_case(
-    radius: float,
-    eta: float,
-    steps: int = 400,
-    sigma: float = 0.02,
-    dt: float = 0.02,
-    nx: Optional[int] = None,
-    ny: Optional[int] = None,
-) -> LaplaceResult:
+def laplace_case(radius: float, eta: float, steps: int = 400, sigma: float = 0.02,
+                 dt: float = 0.02, nx: Optional[int] = None,
+                 ny: Optional[int] = None) -> LaplaceResult:
     """Static droplet in a periodic-like box; measures ``dp / (sigma/R)``."""
     nx = nx or int(6 * radius + 40)
     ny = ny or nx
-    case = CaseConfig(
-        nx=nx,
-        ny=ny,
-        fluid=FluidConfig(
-            rho_l=1.0, rho_g=1.0, nu_l=0.1, nu_g=0.1, sigma=sigma, eta=eta, mobility=0.05
-        ),
-        body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6),
-        numerics=NumericsConfig(dt=dt, gravity=0.0),
-    )
+    case = CaseConfig(nx=nx, ny=ny,
+                      fluid=FluidConfig(rho_l=1.0, rho_g=1.0, nu_l=0.1, nu_g=0.1,
+                                        sigma=sigma, eta=eta, mobility=0.05),
+                      body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6),
+                      numerics=NumericsConfig(dt=dt, gravity=0.0))
     s = ModelH2D(case)
     cx, cy = nx / 2.0, ny / 2.0
     s.phi = torch.tanh((torch.hypot(s.X - cx, s.Y - cy) - radius) / eta)
@@ -100,16 +92,12 @@ class HydrostaticResult:
 def hydrostatic_case(steps: int = 1200, every: int = 200) -> HydrostaticResult:
     """Flat interface under gravity with a compressible gas on top."""
     nx, ny = 80, 160
-    case = CaseConfig(
-        nx=nx,
-        ny=ny,
-        fluid=FluidConfig(
-            rho_l=1.0, rho_g=0.5, nu_l=0.05, nu_g=0.05, sigma=0.02, eta=3.0, mobility=0.02
-        ),
-        body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6),
-        gas=GasEOSConfig(enabled=True),
-        numerics=NumericsConfig(dt=0.05, gravity=1e-3),
-    )
+    case = CaseConfig(nx=nx, ny=ny,
+                      fluid=FluidConfig(rho_l=1.0, rho_g=0.5, nu_l=0.05, nu_g=0.05,
+                                        sigma=0.02, eta=3.0, mobility=0.02),
+                      body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6),
+                      gas=GasEOSConfig(enabled=True),
+                      numerics=NumericsConfig(dt=0.05, gravity=1e-3))
     s = ModelH2D(case)
     s.phi = torch.ones((ny, nx), dtype=s.dtype, device=s.device)
     s.phi[:30, :] = -1.0
@@ -124,10 +112,10 @@ def hydrostatic_case(steps: int = 1200, every: int = 200) -> HydrostaticResult:
             # staggered velocities are not the same shape: interpolate to centres
             uc = 0.5 * (s.ux[:, :-1] + s.ux[:, 1:])
             vc = 0.5 * (s.uy[:-1, :] + s.uy[1:, :])
-            u = torch.sqrt(uc**2 + vc**2)
+            u = torch.sqrt(uc ** 2 + vc ** 2)
             rec_steps.append(k)
             umax.append(float(u.max()))
-            urms.append(float(torch.sqrt((u**2).mean())))
+            urms.append(float(torch.sqrt((u ** 2).mean())))
             vgas.append(s.gas_volume())
     return HydrostaticResult(rec_steps, umax, urms, vgas)
 
@@ -157,14 +145,9 @@ class PistonResult:
     field: List[float] = field(default_factory=list)
 
 
-def piston_case(
-    rows: int = 6,
-    lid_velocity: float = 0.06,
-    steps: int = 4000,
-    every: int = 200,
-    relax: float = 0.3,
-    transport: str = "mass",
-) -> PistonResult:
+def piston_case(rows: int = 6, lid_velocity: float = 0.06, steps: int = 4000,
+                every: int = 200, relax: float = 0.3,
+                transport: str = "mass") -> PistonResult:
     """Compress an enclosed gas pocket with a moving plate.
 
     Acceptance: ``V`` follows the plate geometry, ``p_EOS = cg2 rho_g`` rises,
@@ -173,20 +156,16 @@ def piston_case(
     """
     nx, ny = int(rows), 100
     y_interface, y_lid = 20.0, 70.0
-    case = CaseConfig(
-        nx=nx,
-        ny=ny,
-        fluid=FluidConfig(
-            rho_l=1.0, rho_g=0.5, nu_l=0.02, nu_g=0.02, sigma=0.0, eta=3.0, mobility=0.0
-        ),
-        body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6, lid=(y_lid, -lid_velocity)),
-        gas=GasEOSConfig(
-            enabled=True, couple=True, dirichlet=True, relax=relax, transport=transport
-        ),
-        numerics=NumericsConfig(
-            dt=0.05, gravity=0.0, solid_bc=1, no_prepcorr=True, phi_fix=True, phi_fix_mode="normal"
-        ),
-    )
+    case = CaseConfig(nx=nx, ny=ny,
+                      fluid=FluidConfig(rho_l=1.0, rho_g=0.5, nu_l=0.02, nu_g=0.02,
+                                        sigma=0.0, eta=3.0, mobility=0.0),
+                      body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6,
+                                      lid=(y_lid, -lid_velocity)),
+                      gas=GasEOSConfig(enabled=True, couple=True, dirichlet=True,
+                                       relax=relax, transport=transport),
+                      numerics=NumericsConfig(dt=0.05, gravity=0.0, solid_bc=1,
+                                              no_prepcorr=True, phi_fix=True,
+                                              phi_fix_mode="normal"))
     s = ModelH2D(case)
     s.phi = torch.tanh((s.Y - y_interface) / s.fluid.eta)
     # the EOS must be initialised from the *final* initial phi, not the
@@ -195,9 +174,7 @@ def piston_case(
     s.p = torch.full_like(s.p, s.pg0)
     s.uy = torch.where(
         torch.arange(s.uy.shape[0], device=s.device).reshape(-1, 1) >= y_interface,
-        torch.full_like(s.uy, -lid_velocity),
-        torch.zeros_like(s.uy),
-    )
+        torch.full_like(s.uy, -lid_velocity), torch.zeros_like(s.uy))
 
     v_ref = float(torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0).sum())
 
@@ -207,18 +184,13 @@ def piston_case(
         v = float(fg.sum())
         uc = 0.5 * (s.uy[1:, :] + s.uy[:-1, :])
         pg = s.gas_pressure_volume_average()
-        return PistonPoint(
-            t=round(s.t * s.dt, 2),
-            lid=round(s.lid_y, 2),
-            gas_volume=round(v, 3),
-            geometric_volume=round(_v0 - nx * lid_velocity * s.t * s.dt, 3),
-            rho_g=round(float(s.rho_g[core].mean()), 6) if bool(core.any()) else float("nan"),
-            p_eos=round(float(s.pg[core].mean()), 6) if bool(core.any()) else float("nan"),
-            p_isothermal=round(pg, 6),
-            ratio=float("nan"),
-            bulk_speed=round(float(uc[45, nx // 2]), 5),
-            gas_mass=round(float(s.mg.sum()), 4),
-        )
+        return PistonPoint(t=round(s.t * s.dt, 2), lid=round(s.lid_y, 2), gas_volume=round(v, 3),
+                           geometric_volume=round(_v0 - nx * lid_velocity * s.t * s.dt, 3),
+                           rho_g=round(float(s.rho_g[core].mean()), 6) if bool(core.any()) else float("nan"),
+                           p_eos=round(float(s.pg[core].mean()), 6) if bool(core.any()) else float("nan"),
+                           p_isothermal=round(pg, 6), ratio=float("nan"),
+                           bulk_speed=round(float(uc[45, nx // 2]), 5),
+                           gas_mass=round(float(s.mg.sum()), 4))
 
     _v0 = v_ref
     hist = [snap()]
@@ -226,14 +198,15 @@ def piston_case(
     for k in range(1, steps + 1):
         s.step()
         if k % every == 0:
-            _h = hist[-1]
+            h = hist[-1]
             point = snap()
             ratio = point.p_eos / (p_init * v_init / point.gas_volume)
             point = PistonPoint(**{**asdict(point), "ratio": round(ratio, 4)})
             hist.append(point)
             if point.p_eos == point.p_eos and point.gas_volume <= 0.05 * v_init:
                 break
-    return PistonResult(hist, v_init, p_init, m_init, 100.0 * (hist[-1].gas_mass - m_init) / m_init)
+    return PistonResult(hist, v_init, p_init, m_init,
+                        100.0 * (hist[-1].gas_mass - m_init) / m_init)
 
 
 # ---------------------------------------------------------------------------- B5
@@ -254,21 +227,11 @@ class ClosureResult:
     trace: List[dict] = field(default_factory=list)
 
 
-def closure_case(
-    v0: float = 0.20,
-    max_steps: int = 12000,
-    every: int = 25,
-    nu: float = 0.004,
-    sigma: float = 0.008,
-    rho_g: float = 0.5,
-    tail: float = 150.0,
-    verbose: bool = False,
-    adv_order: int = 5,
-    eta: float = 4.0,
-    dt: float = 0.05,
-    snap_dir: Optional[str] = None,
-    snap_every: int = 100,
-) -> ClosureResult:
+def closure_case(v0: float = 0.20, max_steps: int = 12000, every: int = 25,
+                 nu: float = 0.004, sigma: float = 0.008, rho_g: float = 0.5,
+                 tail: float = 150.0, verbose: bool = False,
+                 adv_order: int = 5, eta: float = 4.0, dt: float = 0.05,
+                 snap_dir: Optional[str] = None, snap_every: int = 100) -> ClosureResult:
     """Water entry of a sharp disk; measures cavity closure depth and time.
 
     Literature scaling (deep-seal regime, ``Fr = U^2/(gD)``)::
@@ -280,27 +243,18 @@ def closure_case(
     cells and does not touch the bottom rows, i.e. the cavity has been cut off
     from the atmosphere.
     """
-    case = CaseConfig(
-        nx=90,
-        ny=140,
-        fluid=FluidConfig(
-            rho_l=1.0, rho_g=rho_g, nu_l=nu, nu_g=nu, sigma=sigma, eta=eta, mobility=0.02
-        ),
-        body=BodyConfig(radius=10.0, depth=110.0, y_start=1e6, rho_solid=3.0, pen=1.0, sharp=True),
-        gas=GasEOSConfig(enabled=True, couple=True, dirichlet=True, relax=0.3),
-        # no_prepcorr is a zero-gravity shortcut; with a
-        # hydrostatic head it must stay off (see NumericsConfig)
-        numerics=NumericsConfig(
-            dt=dt,
-            gravity=5e-4,
-            solid_bc=1,
-            no_prepcorr=False,
-            fsmooth=True,
-            phi_fix=True,
-            phi_fix_mode="normal",
-            adv_order=adv_order,
-        ),
-    )
+    case = CaseConfig(nx=90, ny=140,
+                      fluid=FluidConfig(rho_l=1.0, rho_g=rho_g, nu_l=nu, nu_g=nu,
+                                        sigma=sigma, eta=eta, mobility=0.02),
+                      body=BodyConfig(radius=10.0, depth=110.0, y_start=1e6,
+                                      rho_solid=3.0, pen=1.0, sharp=True),
+                      gas=GasEOSConfig(enabled=True, couple=True, dirichlet=True, relax=0.3),
+                      # no_prepcorr is a zero-gravity shortcut; with a
+                      # hydrostatic head it must stay off (see NumericsConfig)
+                      numerics=NumericsConfig(dt=dt, gravity=5e-4, solid_bc=1,
+                                              no_prepcorr=False, fsmooth=True,
+                                              phi_fix=True, phi_fix_mode="normal",
+                                              adv_order=adv_order))
     s = ModelH2D(case)
     d = 2.0 * s.R
     s.cy = s.depth + s.R + 4.0
@@ -336,47 +290,25 @@ def closure_case(
         rec = dict(t=round(k * s.dt, 1), cy=round(s.cy, 2), vy=round(s.vy, 4))
         if best is not None:
             vol, ytop, pp = best
-            rec.update(
-                Vp=round(vol, 1),
-                hp=round(s.depth - ytop, 1),
-                pp=round(pp, 6),
-                pp0=round(pp / s.pg0, 3),
-                Mg=round(float(s.mg.sum()), 2),
-                drift=round(s.mass_drift(), 4),
-            )
+            rec.update(Vp=round(vol, 1), hp=round(s.depth - ytop, 1),
+                       pp=round(pp, 6), pp0=round(pp / s.pg0, 3),
+                       Mg=round(float(s.mg.sum()), 2), drift=round(s.mass_drift(), 4))
             if closed is None:
                 closed, t_close = rec, k
                 closed.update(pocket_volume=vol, pocket_pressure=pp, t_close=round(k * s.dt, 1))
         if snap_dir is not None and k % snap_every == 0:
-            _save_frame(
-                fg,
-                k * s.dt,
-                None if "hp" not in rec else rec["hp"] / d,
-                out=snap_dir,
-                tag="f_%05d" % k,
-            )
+            _save_frame(fg, k * s.dt, None if "hp" not in rec else rec["hp"] / d,
+                        out=snap_dir, tag="f_%05d" % k)
         trace.append(rec)
         if verbose and (len(trace) % 20 == 0 or "Vp" in rec):
-            print(
-                "t=%6.1f cy=%7.2f vy=%+.4f %s"
-                % (
-                    rec["t"],
-                    rec["cy"],
-                    rec["vy"],
-                    ""
-                    if "Vp" not in rec
-                    else "h_p=%.1f V=%.1f p=%.3f p0" % (rec["hp"], rec["Vp"], rec["pp0"]),
-                ),
-                flush=True,
-            )
+            print("t=%6.1f cy=%7.2f vy=%+.4f %s" % (
+                rec["t"], rec["cy"], rec["vy"],
+                "" if "Vp" not in rec else "h_p=%.1f V=%.1f p=%.3f p0"
+                % (rec["hp"], rec["Vp"], rec["pp0"])), flush=True)
         if closed is not None and (k - t_close) * s.dt >= tail:
             break
     return ClosureResult(
-        v0=v0,
-        fr=fr,
-        we=we,
-        bo=bo,
-        diameter=d,
+        v0=v0, fr=fr, we=we, bo=bo, diameter=d,
         t_close=None if closed is None else closed["t_close"],
         h_close=None if closed is None else closed["hp"],
         h_over_d=None if closed is None else closed["hp"] / d,
@@ -384,8 +316,7 @@ def closure_case(
         pocket_pressure_ratio=None if closed is None else closed["pp0"],
         hp_prediction=0.623 * float(fr) ** 0.5 * d,
         tp_prediction=2.03 * float(d / (2 * s.g_acc)) ** 0.5,
-        trace=trace,
-    )
+        trace=trace)
 
 
 def _save_frame(fg, t: float, h_over_d, out: str, tag: str) -> None:
@@ -393,15 +324,13 @@ def _save_frame(fg, t: float, h_over_d, out: str, tag: str) -> None:
     import os
 
     import matplotlib
-
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
     os.makedirs(out, exist_ok=True)
     fig, ax = plt.subplots(figsize=(3.4, 5.2), dpi=110)
-    ax.imshow(
-        fg.numpy(), origin="lower", cmap="Blues_r", vmin=0.0, vmax=1.0, interpolation="nearest"
-    )
+    ax.imshow(fg.numpy(), origin="lower", cmap="Blues_r", vmin=0.0, vmax=1.0,
+              interpolation="nearest")
     title = "t = %.0f" % t
     if h_over_d is not None:
         title += "   h/d = %.2f" % h_over_d
@@ -434,23 +363,12 @@ class DamBreakResult:
     liquid_drift_percent: float
 
 
-def dambreak_case(
-    nx: int = 120,
-    ny: int = 60,
-    a: float = 20.0,
-    h: float = 40.0,
-    steps: int = 6000,
-    every: int = 100,
-    dt: float = 0.05,
-    eta: float = 3.0,
-    sigma: float = 0.02,
-    nu: float = 0.001,
-    rho_g: float = 0.5,
-    gravity: float = 1e-3,
-    adv_order: int = 5,
-    snap_dir: Optional[str] = None,
-    snap_every: int = 150,
-) -> DamBreakResult:
+def dambreak_case(nx: int = 120, ny: int = 60, a: float = 20.0, h: float = 40.0,
+                  steps: int = 6000, every: int = 100, dt: float = 0.05,
+                  eta: float = 3.0, sigma: float = 0.02, nu: float = 0.001,
+                  rho_g: float = 0.5, gravity: float = 1e-3,
+                  adv_order: int = 5, snap_dir: Optional[str] = None,
+                  snap_every: int = 150) -> DamBreakResult:
     """Collapse of a rectangular column (Martin & Moyce configuration).
 
     A column ``a`` wide and ``h`` tall is released into a dry bed; the run reports
@@ -466,31 +384,21 @@ def dambreak_case(
     remembered table is not a benchmark.  Whoever runs this against the paper
     should load the digitised points, not compare to a remembered constant.
     """
-    case = CaseConfig(
-        nx=nx,
-        ny=ny,
-        fluid=FluidConfig(
-            rho_l=1.0, rho_g=rho_g, nu_l=nu, nu_g=nu, sigma=sigma, eta=eta, mobility=0.02
-        ),
-        body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6),
-        gas=GasEOSConfig(enabled=True, couple=True, dirichlet=True, relax=0.3),
-        numerics=NumericsConfig(
-            dt=dt,
-            gravity=gravity,
-            solid_bc=1,
-            no_prepcorr=False,
-            phi_fix=True,
-            phi_fix_mode="normal",
-            adv_order=adv_order,
-        ),
-    )
+    case = CaseConfig(nx=nx, ny=ny,
+                      fluid=FluidConfig(rho_l=1.0, rho_g=rho_g, nu_l=nu, nu_g=nu,
+                                        sigma=sigma, eta=eta, mobility=0.02),
+                      body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6),
+                      gas=GasEOSConfig(enabled=True, couple=True, dirichlet=True, relax=0.3),
+                      numerics=NumericsConfig(dt=dt, gravity=gravity, solid_bc=1,
+                                              no_prepcorr=False, phi_fix=True,
+                                              phi_fix_mode="normal", adv_order=adv_order))
     s = ModelH2D(case)
     d = torch.minimum(a - s.X, h - s.Y)
     s.phi = torch.tanh(d / eta)
     s.enable_gas_eos()
     s.p = hydrostatic_pressure(s)
     s.phi0 = float(s.liquid_volume())
-    _vg0 = float(torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0).sum())
+    vg0 = float(torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0).sum())
     mg0 = float(s.mg.sum())
     scale = (2.0 * gravity / a) ** 0.5
 
@@ -511,21 +419,155 @@ def dambreak_case(
         idx = torch.nonzero(row > 0.0).flatten()
         front = float(s.X[2, idx[-1]]) if idx.numel() else 0.0
         vg = torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0)
-        pts.append(
-            DamPoint(
-                t=round(k * dt, 2),
-                tau=round(k * dt * scale, 3),
-                front=round(front, 3),
-                x_star=round(front / a, 3),
-                gas_volume=round(float(vg.sum()), 2),
-                gas_drift_percent=round(100.0 * (float(s.mg.sum()) / mg0 - 1.0), 4),
-            )
-        )
+        pts.append(DamPoint(t=round(k * dt, 2), tau=round(k * dt * scale, 3),
+                            front=round(front, 3), x_star=round(front / a, 3),
+                            gas_volume=round(float(vg.sum()), 2),
+                            gas_drift_percent=round(100.0 * (float(s.mg.sum()) / mg0 - 1.0), 4)))
         if not bool(torch.isfinite(s.phi).all()):
             break
-    return DamBreakResult(nx=nx, ny=ny, a=a, h=h, points=pts, liquid_drift_percent=s.mass_drift())
+    return DamBreakResult(nx=nx, ny=ny, a=a, h=h, points=pts,
+                          liquid_drift_percent=s.mass_drift())
 
 
 def dump(obj, path: str) -> None:
     with open(path, "w") as fh:
         json.dump(asdict(obj), fh, indent=1)
+
+
+# ---------------------------------------------------------------------------- B8
+@dataclass(frozen=True)
+class BrethertonPoint:
+    t: float
+    ub: float
+    ca: float
+    film_lo: float
+    film_hi: float
+    two_t_over_h: float
+    theory: float
+    ratio: float
+    bubble_len: float
+
+
+@dataclass(frozen=True)
+class BrethertonResult:
+    points: List[BrethertonPoint]
+    h: float
+    wall: int
+    final: BrethertonPoint
+
+
+def bretherton_case(nx: Optional[int] = None, ny: int = 28, wall: int = 2,
+                    eta: float = 2.0, sigma: float = 0.05, mu: float = 0.05,
+                    rho_g: float = 0.5, u_mean: float = 0.05,
+                    bubble_len_frac: float = 0.45, bubble_wid_frac: float = 0.90,
+                    dt: float = 0.2, steps: int = 6000, every: int = 500,
+                    verbose: bool = True) -> BrethertonResult:
+    """Bretherton / Taylor bubble driven down a plane channel.
+
+    A long gas bubble almost fills a no-slip channel; liquid can only pass
+    through the film, so the bubble runs faster than the mean flow and the film
+    thickness obeys ``2t/H = 0.643 (3Ca)^{2/3}`` at small ``Ca`` (Bretherton
+    1961), with the Aussillous-Quere extension
+    ``0.643(3Ca)^{2/3} / (1 + 0.643*2.5*(3Ca)^{2/3})`` outside the
+    ``Ca < 3e-3`` asymptote.
+
+    x is periodic and the mean velocity is pinned (a periodic Poisson cannot
+    carry the linear pressure ramp of a body force).  The bubble is free to
+    translate; its speed is measured by an unwrapped centroid track.
+    """
+    nx = 10 * (ny - 2 * wall) if nx is None else int(nx)
+    H = float(ny - 2 * wall)
+    case = CaseConfig(nx=nx, ny=ny,
+                      fluid=FluidConfig(rho_l=1.0, rho_g=rho_g,
+                                        nu_l=mu, nu_g=mu,
+                                        sigma=sigma, eta=eta, mobility=1e-4),
+                      body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6),
+                      numerics=NumericsConfig(dt=dt, gravity=0.0, solid_bc=1,
+                                              no_prepcorr=False, phi_fix=True,
+                                              adv_order=5, periodic_x=True,
+                                              flux_target=u_mean))
+    s = ModelH2D(case)
+    s.chi[:wall, :] = 1.0
+    s.chi[-wall:, :] = 1.0
+    s.solid = s.chi > 0.5
+
+    xc, yc = 0.5 * nx, 0.5 * ny
+    a = 0.5 * bubble_len_frac * nx
+    b = 0.5 * bubble_wid_frac * H
+    rr = torch.sqrt(((s.X - xc) / a) ** 2 + ((s.Y - yc) / b) ** 2)
+    s.phi = torch.tanh((rr - 1.0) * b / eta)
+    # phi_fix conserves liquid volume against ``phi0``, which was captured in the
+    # constructor from an all-liquid field.  Without this line the bubble is
+    # refilled within a few steps and the film measurement sees no gas at all.
+    s.phi0 = float(s.liquid_volume())
+
+    span = slice(wall, ny - wall)
+    fluid_cols = torch.ones(nx, dtype=torch.bool, device=s.device)
+
+    import numpy as np
+
+    def state(t, ub):
+        phi = s.phi.detach().cpu().numpy()
+        bub = phi[wall:ny - wall, :] < 0.0
+        counts = bub.sum(axis=0)
+        has = counts > 0
+        if not has.any():
+            return BrethertonPoint(t=round(t, 2), ub=round(ub, 5), ca=0.0,
+                                   film_lo=float("nan"), film_hi=float("nan"),
+                                   two_t_over_h=float("nan"), theory=0.0,
+                                   ratio=float("nan"), bubble_len=0.0)
+        yy = np.arange(wall, ny - wall).reshape(-1, 1).repeat(nx, axis=1)
+        lo_all = np.where(bub, yy, 10 ** 6).min(axis=0)
+        hi_all = np.where(bub, yy, -10 ** 6).max(axis=0)
+        lo = lo_all - wall
+        hi = (ny - 1 - wall) - hi_all
+        xcol = np.arange(nx)
+        win = np.abs(((xcol - xc + 0.5 * nx) % nx) - 0.5 * nx) < 0.25 * nx
+        mid = has & win
+        if mid.sum() < 4:
+            mid = has
+        fl = float(lo[mid].mean())
+        fh = float(hi[mid].mean())
+        two_t = 0.5 * (fl + fh) * 2.0
+        ca = mu * max(ub, 0.0) / sigma
+        base = 0.643 * (3.0 * ca) ** (2.0 / 3.0) if ca > 0 else 0.0
+        th = base / (1.0 + 0.643 * 2.5 * (3.0 * ca) ** (2.0 / 3.0)) if ca > 0 else 0.0
+        return BrethertonPoint(t=round(t, 2), ub=round(ub, 5), ca=round(ca, 5),
+                               film_lo=round(fl, 3), film_hi=round(fh, 3),
+                               two_t_over_h=round(two_t / H, 4), theory=round(th, 4),
+                               ratio=round((two_t / H) / th, 3) if th > 0 else float("nan"),
+                               bubble_len=round(float(has.sum()), 1))
+
+    pts = []
+    xcm_prev = None
+    xcm_unwrapped = 0.0
+    t = 0.0
+    p0 = state(0.0, 0.0)
+    pts.append(p0)
+    for k in range(1, steps + 1):
+        s.step()
+        t += s.dt
+        bub = s.phi < 0.0
+        m = bub[span, :].to(s.dtype)
+        w = float(m.sum())
+        if w > 0:
+            xcm = float((m.sum(dim=0) * torch.arange(nx, dtype=s.dtype, device=s.device)).sum()) / w
+            if xcm_prev is not None:
+                d = xcm - xcm_prev
+                if d > 0.5 * nx:
+                    d -= nx
+                elif d < -0.5 * nx:
+                    d += nx
+                xcm_unwrapped += d
+            xcm_prev = xcm
+            ub = xcm_unwrapped / (t - 0.0) if t > 0 else 0.0
+        else:
+            ub = 0.0
+        if k % every == 0:
+            pt = state(t, ub)
+            pts.append(pt)
+            if verbose:
+                print("t=%7.1f Ub=%+.4f Ca=%.4f film=%.2f/%.2f 2t/H=%.4f theory=%.4f ratio=%.3f" % (
+                    pt.t, pt.ub, pt.ca, pt.film_lo, pt.film_hi, pt.two_t_over_h, pt.theory, pt.ratio),
+                    flush=True)
+    return BrethertonResult(pts, H, wall, pts[-1])
