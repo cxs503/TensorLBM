@@ -25,7 +25,6 @@ import torch
 
 from tensorlbm.thermal import (
     C5,
-    W5,
     temperature_collision,
     temperature_equilibrium,
     temperature_stream,
@@ -34,7 +33,8 @@ from tensorlbm.thermal import (
 torch.set_num_threads(1)
 
 _C5NP = C5.numpy().astype(np.float64)
-_W5NP = W5.double().numpy().astype(np.float64)
+# Independent quadrature for the float64 modal reference.
+_W5NP = np.array([2, 1, 1, 1, 1], dtype=np.float64) / 6.0
 
 
 # ── 闭式参考：D2Q5 BGK + 周期 streaming 的模态放大因子 ──────────────────────
