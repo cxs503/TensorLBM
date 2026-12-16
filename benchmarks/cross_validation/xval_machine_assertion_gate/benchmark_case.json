@@ -29,6 +29,7 @@
   "evidence": [
     "benchmarks/cross_validation/xval_machine_assertion_gate/artifacts/provenance.json",
     "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py",
-    "docs/architecture/migrations/xval-machine-assertion-gate-2026-12-03.json"
+    "docs/architecture/migrations/xval-machine-assertion-gate-2026-12-03.json",
+    "docs/architecture/migrations/xval-gate-output-authority-2026-12-16.json"
   ]
 }

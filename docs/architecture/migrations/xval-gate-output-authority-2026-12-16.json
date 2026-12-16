@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "base_commit": "1dae30b4bf8ddca25f28b5d75da4c795263e04ee",
+  "base_tree": "64e7b377cd58e59ae9f242f0022329bf7012c4af",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "benchmarks/cross_validation/xval_machine_assertion_gate/run_xval.py",
+      "new_path": "benchmarks/cross_validation/xval_machine_assertion_gate/run_xval.py",
+      "mode": "100644",
+      "original_git_blob": "ab2899dbaf8b2af5f4e0c98214b30e4d3f2d7323",
+      "original_sha256": "eef9b550a9ed080ad84da76fe0feb034647aa62ebc5e23c85d6e9e42b56ef196",
+      "original_bytes": 15593,
+      "candidate_sha256": "88c90040c7754223f99678c79ffe3083010d9b1f6007139606f6c84890042058"
+    },
+    {
+      "old_path": "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py",
+      "new_path": "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py",
+      "mode": "100644",
+      "original_git_blob": "271f439748b3b15d353bb7d69e74f3bd86f63d20",
+      "original_sha256": "173863ee1336fe48e0d2125705c7e5449884b7ca0e13d48c8f4fd237cba9c38e",
+      "original_bytes": 356,
+      "candidate_sha256": "9bc70833c1c43f0350dc250bff5a1e2417c6dcabf3a9e3b3607fe7c9d8b8708d"
+    },
+    {
+      "old_path": "benchmarks/cross_validation/xval_machine_assertion_gate/README.md",
+      "new_path": "benchmarks/cross_validation/xval_machine_assertion_gate/README.md",
+      "mode": "100644",
+      "original_git_blob": "f9cd47b9fc6a109119931e89d72d706d36f9fdff",
+      "original_sha256": "cb587fd7a4297a53b15aa5b4f824f09f868767889851cdc9279e845f6f4eda41",
+      "original_bytes": 1137,
+      "candidate_sha256": "dfbad7aeeea9551ba9dc9bfab2cf32ee5a2cecc14611b491d9509a53be971d8c"
+    }
+  ],
+  "dependencies": [
+    "NumPy",
+    "PyTorch",
+    "Matplotlib",
+    "src/tensorlbm/verification/xval"
+  ],
+  "compatibility": {
+    "maintained_entry": "benchmarks/cross_validation/xval_machine_assertion_gate/run_xval.py",
+    "maintained_default": "outputs/xval_machine_assertion_gate",
+    "legacy_entry": "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py",
+    "legacy_default": "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/artifacts",
+    "legacy_guide": "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/README.md",
+    "explicit_ci_output": "artifacts/ci/xval_gate",
+    "retained_root_reason": "The historical guide URL and forwarding command remain available. Only the legacy command uses the old default location."
+  },
+  "verification": {
+    "invocation": "python -I from outside the checkout, one CPU thread, --only poiseuille_2d_H16 --no-sensitivity",
+    "runs": [
+      "original with explicit temporary output",
+      "maintained with new default",
+      "legacy with historical default",
+      "legacy with explicit --out override"
+    ],
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "normalized_results_equal": "Same result JSON after removing the elapsed_s field.",
+    "case": "poiseuille_2d_H16",
+    "parameters": {
+      "H": 16,
+      "tau": 0.8,
+      "force": 1e-05,
+      "steps": 5000,
+      "bc": "no_slip",
+      "forcing": "guo"
+    },
+    "metrics": {
+      "eps_inf": 0.003607843111901292,
+      "eps_L2": 0.0049209117769905926,
+      "mass_drift": 3.0808688933348094e-13
+    },
+    "thresholds": {
+      "eps_inf": 0.02,
+      "eps_L2": 0.02,
+      "mass_drift": 1e-08
+    },
+    "state_hash": "c8acf2cc9ab91154a3f58051cd54e86abcfda532b1ea3ab33094f7338651188d",
+    "generated_artifact_sha256": {
+      "kpi.csv": "e7cffa8de4e2d51542bc97f4528e4649b36b5e44e38009ce32ebb7e861fe6d3c",
+      "sensitivity.json": "da66ab35f2286541ebb1538eb4673676c8c49d4fa888e0ece2eecda59ab9d519",
+      "figures/poiseuille_profile_H16.png": "fb19cbfe547f68c2c02d55a66455e5430e32e2476d3085852c496dc2f6760e51"
+    },
+    "scope": "One real Poiseuille case checked for output compatibility. The full fast and cavity modes were not replayed."
+  }
+}
