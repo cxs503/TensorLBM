@@ -65,33 +65,17 @@ from typing import Optional
 import torch
 
 from .config import BodyConfig, CaseConfig, FluidConfig, GasEOSConfig, NumericsConfig
-from .operators import (
-    cell_divergence,
-    connected_components,
-    extrapolate_into_mask,
-    face_avg,
-    face_diff,
-    grad_center,
-    lap_center,
-    mac_divergence,
-    pad_edge,
-    pad_x,
-    pad_y,
-    upwind_x,
-    upwind_y,
-)
+from .operators import (cell_divergence, connected_components, extrapolate_into_mask,
+                        face_avg, face_diff, grad_center, lap_center, mac_divergence,
+                        pad_edge, pad_x, pad_y, upwind_x, upwind_y)
 from .poisson import solve_pressure, solve_pressure_dirichlet
 
 
 class ModelH2D:
     """Stateful two-phase Model H solver.  One instance = one run."""
 
-    def __init__(
-        self,
-        case: CaseConfig,
-        phi: Optional[torch.Tensor] = None,
-        pressure: Optional[torch.Tensor] = None,
-    ):
+    def __init__(self, case: CaseConfig, phi: Optional[torch.Tensor] = None,
+                 pressure: Optional[torch.Tensor] = None):
         self.case = case
         self.fluid: FluidConfig = case.fluid
         self.body: BodyConfig = case.body
@@ -120,12 +104,10 @@ class ModelH2D:
         self.X = xx.expand(self.ny, self.nx).clone()
 
         eta = self.fluid.eta
-        self.phi = torch.tanh((self.Y - self.depth) / eta) * -1.0 if phi is None else phi.clone()
-        self.p = (
-            torch.zeros((self.ny, self.nx), dtype=self.dtype, device=self.device)
-            if pressure is None
-            else pressure.clone()
-        )
+        self.phi = (torch.tanh((self.Y - self.depth) / eta) * -1.0 if phi is None
+                    else phi.clone())
+        self.p = (torch.zeros((self.ny, self.nx), dtype=self.dtype, device=self.device)
+                  if pressure is None else pressure.clone())
         self.ux = torch.zeros((self.ny, self.nx + 1), dtype=self.dtype, device=self.device)
         self.uy = torch.zeros((self.ny + 1, self.nx), dtype=self.dtype, device=self.device)
         self.chi = torch.zeros((self.ny, self.nx), dtype=self.dtype, device=self.device)
@@ -148,6 +130,7 @@ class ModelH2D:
         self.eos_couple = self.gas_cfg.couple
         self.gf_dirichlet = self.gas_cfg.dirichlet
         self.gas_relax = self.gas_cfg.relax
+        self.gas_transport = self.gas_cfg.transport
         self.eos_refresh_in_phi = self.gas_cfg.refresh_in_phi
         self.solid_bc = self.num.solid_bc
         self.no_prepcorr = self.num.no_prepcorr
@@ -223,14 +206,13 @@ class ModelH2D:
         nx_, ny_ = gx / gm, gy / gm
         pnx = pad_edge(nx_)
         pny = pad_edge(ny_)
-        divn = 0.5 * (pnx[1:-1, 2:] - pnx[1:-1, :-2]) + 0.5 * (pny[2:, 1:-1] - pny[:-2, 1:-1])
+        divn = (0.5 * (pnx[1:-1, 2:] - pnx[1:-1, :-2])
+                + 0.5 * (pny[2:, 1:-1] - pny[:-2, 1:-1]))
         kap = -divn
         for _ in range(int(self.ksmooth)):
             ap = pad_edge(kap)
-            kap = (
-                0.25 * (ap[1:-1, 2:] + ap[1:-1, :-2] + ap[2:, 1:-1] + ap[:-2, 1:-1])
-                + 0.5 * ap[1:-1, 1:-1]
-            )
+            kap = (0.25 * (ap[1:-1, 2:] + ap[1:-1, :-2] + ap[2:, 1:-1] + ap[:-2, 1:-1])
+                   + 0.5 * ap[1:-1, 1:-1])
         c = self.csf_sign * 0.5 * self.fluid.sigma * kap
         return c * gx, c * gy
 
@@ -301,18 +283,16 @@ class ModelH2D:
                 phi_new = phi_new + (d / den) * gm
                 phi_new = torch.clamp(phi_new, -1.05, 1.05)
         else:
-            w = torch.where(
-                phi_new.abs() < 0.999, 1.0 - phi_new * phi_new, torch.zeros_like(phi_new)
-            ) * (1.0 - self.chi)
+            w = torch.where(phi_new.abs() < 0.999, 1.0 - phi_new * phi_new,
+                            torch.zeros_like(phi_new)) * (1.0 - self.chi)
             sw = float(w.sum())
             if sw > 1e-9:
                 phi_new = phi_new + (2.0 * d / sw) * w
         return phi_new
 
     # ------------------------------------------------------------------ gas phase
-    def enable_gas_eos(
-        self, cg2: Optional[float] = None, rho_g0: Optional[float] = None
-    ) -> "ModelH2D":
+    def enable_gas_eos(self, cg2: Optional[float] = None,
+                       rho_g0: Optional[float] = None) -> "ModelH2D":
         """Turn on the local gas equation of state ``p_g = cg2 * rho_g``."""
         self.rho_g0 = float(self.case.rho_g0 if rho_g0 is None else rho_g0)
         self.cg2 = float(self.case.cg2 if cg2 is None else cg2)
@@ -331,75 +311,108 @@ class ModelH2D:
             return torch.cat([a.narrow(axis, 1, n - 1), a.narrow(axis, n - 1, 1)], axis)
         return torch.cat([a.narrow(axis, 0, 1), a.narrow(axis, 0, n - 1)], axis)
 
-    def advect_gas(
-        self, uxf: torch.Tensor, uyf: torch.Tensor, phi_new: Optional[torch.Tensor] = None
-    ) -> None:
-        """Conservatively transport gas mass, then read ``rho_g`` and ``p_g`` off it.
-
-        ``phi_new`` must be the *new* order parameter: refreshing ``rho_g`` with
-        the old one makes the later liquid-volume correction treat compression
-        as leakage and the gas can never compress.
-        """
+    def _advect_mass(self, uxf, uyf, fg):
+        """Transport the gas *mass* and read ``rho = mg/fg`` off it (legacy)."""
         mg = self.mg
         p_pred = mg - self.dt * mac_divergence(mg, uxf, uyf, reverse=False)
         p_corr = p_pred - self.dt * mac_divergence(p_pred, uxf, uyf, reverse=True)
         mg_new = 0.5 * (mg + p_corr)
-        mg_new = torch.clamp(mg_new, min=torch.minimum(mg, p_pred), max=torch.maximum(mg, p_pred))
+        mg_new = torch.clamp(mg_new, min=torch.minimum(mg, p_pred),
+                             max=torch.maximum(mg, p_pred))
         mg_new = torch.clamp(mg_new, min=0.0)
         tot_old = float(mg.sum())
         tot_new = float(mg_new.sum())
         if tot_old > 1e-12 and tot_new > 1e-12:
             mg_new = mg_new * (tot_old / tot_new)
         self.mg = mg_new
+        rg = torch.where(fg > 0.02, self.mg / torch.clamp(fg, min=0.02),
+                         torch.full_like(fg, self.rho_g0))
+        self.rho_g = torch.clamp(rg, 0.05 * self.rho_g0, 200.0 * self.rho_g0)
 
+    def _advect_density(self, uxf, uyf, fg):
+        """Transport the *density* field itself: ``drho/dt + div(rho u) = 0``.
+
+        ``mg`` transport followed by ``rho = mg/fg`` divides by a noisy volume
+        fraction: with ``fg`` as low as 0.02 in the interface band a small
+        error in ``fg`` becomes a O(1) error in ``rho``.  Audit O measured the
+        in-pocket pressure spread reaching 189% with ``relax=0`` for exactly
+        this reason.  Here the density is advected directly, so its error is
+        not amplified by ``fg``; the mass is recovered once from ``rho*fg``
+        instead of the other way round.  Total mass is still conserved by the
+        final rescale, which moves the whole field rather than dividing cell
+        by cell.
+        """
+        rho = self.rho_g
+        p_pred = rho - self.dt * mac_divergence(rho, uxf, uyf, reverse=False)
+        p_corr = p_pred - self.dt * mac_divergence(p_pred, uxf, uyf, reverse=True)
+        rn = 0.5 * (rho + p_corr)
+        rn = torch.clamp(rn, min=torch.minimum(rho, p_pred),
+                         max=torch.maximum(rho, p_pred))
+        rn = torch.where(fg > 0.02, rn, torch.full_like(fg, self.rho_g0))
+        rn = torch.clamp(rn, 0.05 * self.rho_g0, 200.0 * self.rho_g0)
+        tot_old = float(self.mg.sum())
+        tot_new = float((rn * fg).sum())
+        if tot_old > 1e-12 and tot_new > 1e-12:
+            rn = rn * (tot_old / tot_new)
+        self.rho_g = rn
+        self.mg = rn * fg
+
+    def _relax_parcels(self, fg):
+        """Quasi-static relaxation of ``rho`` inside each connected gas parcel."""
+        a = float(self.gas_relax)
+        rg = self.rho_g
+        core = torch.clamp((fg - 0.5) * 2.0, 0.0, 1.0)
+        band = fg > 0.02
+        if float(core.sum()) <= 1e-9:
+            return
+        lab = connected_components(core > 0.5)
+        rgn = rg.clone()
+        nlab = int(lab.max().item())
+        for i in range(1, nlab + 1):
+            seed = lab == i
+            m = seed
+            for _ in range(4):
+                m = (m | self._shift_bool(m, 0, +1) | self._shift_bool(m, 0, -1)
+                     | self._shift_bool(m, 1, +1) | self._shift_bool(m, 1, -1)) & band
+            if float((self.mg * m).sum()) <= 0.0:
+                m = seed
+            vg = float((fg * m).sum())
+            if vg < 1e-9:
+                continue
+            mgc = float((self.mg * m).sum())
+            rgn = torch.where(m, rgn + a * (mgc / vg - rgn), rgn)
+            sv = float((rgn * fg * m).sum())
+            if sv > 1e-30:
+                rgn = torch.where(m, rgn * (mgc / sv), rgn)
+        self.mg = torch.where(band, rgn * fg, self.mg)
+
+    def advect_gas(self, uxf: torch.Tensor, uyf: torch.Tensor,
+                   phi_new: Optional[torch.Tensor] = None) -> None:
+        """Advance the gas state, then read ``rho_g`` and ``p_g`` off it.
+
+        ``phi_new`` must be the *new* order parameter: refreshing ``rho_g`` with
+        the old one makes the later liquid-volume correction treat compression
+        as leakage and the gas can never compress.
+        """
         ph = self.phi if phi_new is None else phi_new
         fg = torch.clamp((1.0 - ph) * 0.5, 0.0, 1.0)
-        rg = torch.where(
-            fg > 0.02, self.mg / torch.clamp(fg, min=0.02), torch.full_like(fg, self.rho_g0)
-        )
-        rg = torch.clamp(rg, 0.05 * self.rho_g0, 200.0 * self.rho_g0)
-
-        a = float(self.gas_relax)
-        if a > 0.0:
-            # Label the parcel on the dense core (two pockets separated by a thin
-            # liquid film must stay separate) but relax over the whole diffuse
-            # interface band.  Relaxing only fg>0.75 lets the band hoard gas mass
-            # and the core pressure then lags the isothermal value by 10-20%.
-            core = torch.clamp((fg - 0.5) * 2.0, 0.0, 1.0)
-            band = fg > 0.02
-            if float(core.sum()) > 1e-9:
-                lab = connected_components(core > 0.5)
-                rgn = rg.clone()
-                nlab = int(lab.max().item())
-                for i in range(1, nlab + 1):
-                    seed = lab == i
-                    m = seed
-                    for _ in range(4):
-                        m = (
-                            m
-                            | self._shift_bool(m, 0, +1)
-                            | self._shift_bool(m, 0, -1)
-                            | self._shift_bool(m, 1, +1)
-                            | self._shift_bool(m, 1, -1)
-                        ) & band
-                    if float((self.mg * m).sum()) <= 0.0:
-                        m = seed
-                    vg = float((fg * m).sum())
-                    if vg < 1e-9:
-                        continue
-                    mgc = float((self.mg * m).sum())
-                    rgn = torch.where(m, rgn + a * (mgc / vg - rgn), rgn)
-                    s = float((rgn * fg * m).sum())
-                    if s > 1e-30:
-                        rgn = torch.where(m, rgn * (mgc / s), rgn)
-                self.mg = torch.where(fg > 0.02, rgn * fg, self.mg)
-        self.rho_g = rg
-        self.pg = self.cg2 * rg
+        if self.gas_transport == "density":
+            self._advect_density(uxf, uyf, fg)
+        else:
+            self._advect_mass(uxf, uyf, fg)
+        if self.gas_relax > 0.0:
+            self._relax_parcels(fg)
+            # rho and p must be re-read from the *relaxed* mass.  Assigning the
+            # pre-relaxation field here made the relaxation lag one full step.
+            rg = torch.where(fg > 0.02, self.mg / torch.clamp(fg, min=0.02),
+                             torch.full_like(fg, self.rho_g0))
+            self.rho_g = torch.clamp(rg, 0.05 * self.rho_g0, 200.0 * self.rho_g0)
+        self.pg = self.cg2 * self.rho_g
 
     # ------------------------------------------------------------------ one step
     def step(self) -> None:
         dt = self.dt
-        _nx = self.nx
+        nx = self.nx
 
         rho = self.rho_g + 0.5 * (self.phi + 1.0) * (self.rho_l - self.rho_g)
         rho = torch.clamp(rho, min=1e-3)
@@ -514,7 +527,8 @@ class ModelH2D:
         beta_eos = None
         if self.gas_eos and self.eos_couple:
             fg_ = torch.clamp((1.0 - self.phi) * 0.5, 0.0, 1.0)
-            beta_eos = fg_ / (torch.clamp(self.rho_g, min=1e-3) * max(self.cg2, 1e-9) * dt * dt)
+            beta_eos = fg_ / (torch.clamp(self.rho_g, min=1e-3)
+                              * max(self.cg2, 1e-9) * dt * dt)
 
         self.gf_res = None
         if self.gas_eos and self.eos_couple and self.gf_dirichlet:
@@ -525,15 +539,8 @@ class ModelH2D:
             if bool(gas.any()) and bool(liq.any()):
                 pgas_dir = torch.where(gas, self.pg - self.p, torch.zeros_like(self.pg))
                 p_inc, res = solve_pressure_dirichlet(
-                    div,
-                    rhx_s,
-                    rhy_s,
-                    liq,
-                    pgas_dir,
-                    p0=None,
-                    iters=self.num.dirichlet_iters,
-                    tol=self.num.dirichlet_tol,
-                )
+                    div, rhx_s, rhy_s, liq, pgas_dir, p0=None,
+                    iters=self.num.dirichlet_iters, tol=self.num.dirichlet_tol)
                 self.gf_res = res
                 dp = p_inc
                 self.p = self.p + p_inc
