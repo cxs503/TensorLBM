@@ -29,14 +29,6 @@
       "matches": 1,
       "matching_lines_sha256": "d011fa9544d89c8c29a73b60cc4477ae83c10b2c7d427df5763c40328e426b41"
     },
-    "benchmarks/verified/poiseuille_2d_bodyforce/make_doc.py": {
-      "matches": 3,
-      "matching_lines_sha256": "8dbca156fcf3ce1016929377e0852a838e63d61e9312b96ce57042e953112f6b"
-    },
-    "benchmarks/verified/poiseuille_2d_bodyforce/make_report.py": {
-      "matches": 2,
-      "matching_lines_sha256": "b69f982df68a09846d1837bb8fe1064742ece3c93bac880ed71c75104f612c00"
-    },
     "benchmarks/xval_huang2007_contact_angle_inversion/run_xval.py": {
       "matches": 1,
       "matching_lines_sha256": "31914315ce0d9e7dc2fd2e4a4bf1891f218bb73d45fb58e95466ef10e0bc4b45"
