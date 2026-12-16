@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "base_commit": "b89af12aa646a579ebff2157460e4f9fc945425f",
+  "base_tree": "f00b30fdacea8b596e77c4df42dea7e018c7088a",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "results",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [
+    "results"
+  ],
+  "entries": [
+    {
+      "old_path": "results/3D_ALGO_AUDIT.txt",
+      "new_path": "development/verification/modelh-entry-validation/evidence/algorithm_audit_current.txt",
+      "mode": "100644",
+      "git_blob": "fe4c13d6d786e89978a087e0ca8bbd68ed1b9298",
+      "bytes": 24949,
+      "sha256": "4385179023a69f74e1a1e5172dcc87f59900e32e28798a88fe1f0ecee1756887",
+      "candidate_sha256": "4385179023a69f74e1a1e5172dcc87f59900e32e28798a88fe1f0ecee1756887",
+      "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/b89af12aa646a579ebff2157460e4f9fc945425f/results/3D_ALGO_AUDIT.txt"
+    }
+  ],
+  "intermediate_snapshots": [
+    {
+      "source_commit": "5f12dab59d21b8ce893c64f2044c7ba7f524626a",
+      "git_blob": "41767ad514bf5d6d2a09fc37ab50e558155f3a3a",
+      "bytes": 19569,
+      "sha256": "5409f7891940df54b01683159ecb639083ae9a10d6da0ee5dc1a896cccdb071d",
+      "pinned_url": "https://github.com/cxs503/TensorLBM/blob/5f12dab59d21b8ce893c64f2044c7ba7f524626a/results/3D_ALGO_AUDIT.txt",
+      "relationship_to_candidate": "byte-for-byte prefix"
+    },
+    {
+      "source_commit": "6f60143274eaf003a0e7b124ca64f9c7944537bd",
+      "git_blob": "1911151c4ab97fe1e50c7a4bc36ac1c6135f3f51",
+      "bytes": 21842,
+      "sha256": "36f22e402dbc5b6877fd040d8605953f55aea5c55c2fd6509ad97d9a07c62f24",
+      "pinned_url": "https://github.com/cxs503/TensorLBM/blob/6f60143274eaf003a0e7b124ca64f9c7944537bd/results/3D_ALGO_AUDIT.txt",
+      "relationship_to_candidate": "byte-for-byte prefix"
+    }
+  ],
+  "prior_archive": {
+    "previous_ledger": "docs/architecture/migrations/modelh-entry-section-m-results-retirement-2026-12-16.json",
+    "previous_evidence_tree": "6b17fdc48234e6a6113ae6792c343a3e35ac89f2",
+    "previous_entry_count": 69,
+    "candidate_entry_count": 70,
+    "preserved_audits": [
+      {
+        "path": "development/verification/modelh-entry-validation/evidence/3D_ALGO_AUDIT.txt",
+        "git_blob": "01adde0bfccd7f5d7444efdd54e70ee1ac74ddac",
+        "bytes": 15841,
+        "sha256": "9c4a9e575adc3c8382049ea3d0b4279ad48467e1b759f5fa4f40ec56cfa6fdb7",
+        "is_byte_prefix_of_current": true
+      },
+      {
+        "path": "development/verification/modelh-entry-validation/evidence/3D_ALGO_AUDIT_sections_A-M.txt",
+        "git_blob": "3145cc8b2718970fc8925cc5364963c4926c4bfd",
+        "bytes": 18704,
+        "sha256": "9dd8eb13704da7d48035b49b03340ec9780ae200774de1d27655e8d45294f882",
+        "is_byte_prefix_of_current": false
+      }
+    ]
+  },
+  "dependencies_and_compatibility": {
+    "stable_guide": "docs/modelh_entry.md",
+    "stable_runbook": "docs/GPU_RUNBOOK.md",
+    "archive_index": "development/verification/modelh-entry-validation/README.md",
+    "repository_instructions": "AGENTS.md",
+    "runtime_dependencies": "The moved text report has no runtime dependency.",
+    "tracked_consumers": "The old path occurs only in provenance URLs and migration records.",
+    "external_consumers": "The archive index links to the original file at its exact commit. Consumers of the former main path could not be enumerated.",
+    "future_audit_updates": "development/verification/modelh-entry-validation/evidence/algorithm_audit_current.txt"
+  },
+  "verification": {
+    "asset_scope": "This archive preserves both earlier audited files and identifies the intermediate M5 and N snapshots by commit and hash. The A–M snapshot is not assumed to be a prefix of the new report.",
+    "scientific_replay": "The audit records prior computations. The M5, N and O scientific campaigns are outside this directory migration's test scope."
+  }
+}
