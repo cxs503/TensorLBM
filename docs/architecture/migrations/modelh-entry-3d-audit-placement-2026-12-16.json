@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "base_commit": "f66670d700eaecaca45cca1feab84841bef082e1",
+  "base_tree": "1f01cee72eb84b769d712b9291b3469e0f53fcb3",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "results",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [
+    "results"
+  ],
+  "entries": [
+    {
+      "old_path": "results/3D_ALGO_AUDIT.txt",
+      "new_path": "development/verification/modelh-entry-validation/evidence/3D_ALGO_AUDIT.txt",
+      "mode": "100644",
+      "git_blob": "bf8bf3aa61b512c69d72b69477ca89c8e1670244",
+      "bytes": 12417,
+      "sha256": "16669c82105c12e3739aa3a5d2ab0317eeb49defab337eb2133f42f9c088f03c",
+      "candidate_sha256": "16669c82105c12e3739aa3a5d2ab0317eeb49defab337eb2133f42f9c088f03c"
+    }
+  ],
+  "prior_archive": {
+    "ledger": "docs/architecture/migrations/modelh-entry-results-retirement-2026-12-16.json",
+    "entry_count": 67,
+    "previous_evidence_tree": "25a22139f528d0507dee70430b5a852cc7fcfbb3"
+  },
+  "dependencies_and_compatibility": {
+    "stable_guide": "docs/modelh_entry.md",
+    "archive_index": "development/verification/modelh-entry-validation/README.md",
+    "pinned_original_audit": "https://github.com/cxs503/TensorLBM/blob/00a8454d8e774a87b25be2609fed7c07ad60dbe9/results/3D_ALGO_AUDIT.txt",
+    "tracked_consumers": [
+      "src/tensorlbm/modelh_entry/solver3d.py (comment only)"
+    ],
+    "external_consumers": "External links to the old main branch path could not be enumerated. The archive index provides the original commit-pinned URL.",
+    "runtime_dependencies": "The moved text report has no runtime dependency. It cites historical Linux and PyTorch 2.4.1 CPU runs and raw logs under /tmp. The cited raw logs are unavailable in the tracked evidence."
+  },
+  "verification": {
+    "asset_integrity": "The complete root on the base contained one file. It is preserved with the same Git blob, mode and SHA-256. The archive also retains the 67 earlier evidence files.",
+    "source_integrity": "The four concurrently affected Python files use scoped Ruff formatting and import cleanup. Their parsed bodies match the base after excluding top-level imports. The two removed imports were unused.",
+    "scientific_replay": "This batch covers placement and static governance. The report retains historical observations and verdicts. The cited historical runs were not replayed for this migration."
+  }
+}

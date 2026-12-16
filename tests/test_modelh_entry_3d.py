@@ -18,10 +18,14 @@ import torch
 
 from tensorlbm.modelh_entry.config import FluidConfig, GasEOSConfig, NumericsConfig
 from tensorlbm.modelh_entry.config3d import BodyConfig3D, CaseConfig3D
-from tensorlbm.modelh_entry.operators3d import lap_center
-from tensorlbm.modelh_entry.operators3d import cell_divergence, mac_divergence
-from tensorlbm.modelh_entry.poisson3d import (apply_variable, cg_helmholtz3, dctn3,
-                                              idctn3, solve_pressure3)
+from tensorlbm.modelh_entry.operators3d import cell_divergence, lap_center
+from tensorlbm.modelh_entry.poisson3d import (
+    apply_variable,
+    cg_helmholtz3,
+    dctn3,
+    idctn3,
+    solve_pressure3,
+)
 from tensorlbm.modelh_entry.solver3d import ModelH3D
 
 
@@ -120,8 +124,9 @@ def test_bubble3d_inventory_and_local_pressure():
     """A closed buoyant pocket: liquid and gas inventories stay put."""
     from tensorlbm.modelh_entry import benchmarks3d
 
-    r = benchmarks3d.bubble_rise3d(radius=3.5, steps=60, every=30,
-                                   grid=(24, 16, 16), keep_slices=False)
+    r = benchmarks3d.bubble_rise3d(
+        radius=3.5, steps=60, every=30, grid=(24, 16, 16), keep_slices=False
+    )
     assert abs(r.liquid_drift_percent) < 1e-2
     assert abs(r.gas_drift_percent) < 1e-2
     assert all(p.p_ratio == p.p_ratio for p in r.points)
@@ -130,9 +135,9 @@ def test_bubble3d_inventory_and_local_pressure():
 def test_bubble3d_rises_under_gravity():
     from tensorlbm.modelh_entry import benchmarks3d
 
-    r = benchmarks3d.bubble_rise3d(radius=3.0, steps=300, every=60,
-                                   grid=(32, 16, 16), gravity=5e-3,
-                                   keep_slices=False)
+    r = benchmarks3d.bubble_rise3d(
+        radius=3.0, steps=300, every=60, grid=(32, 16, 16), gravity=5e-3, keep_slices=False
+    )
     if len(r.points) >= 2:
         assert r.points[-1].zc > r.points[0].zc + 1e-3
 
@@ -142,14 +147,17 @@ def test_gas_relaxation_covers_interface_band():
     the core then lags the isothermal value.  Both must agree to a few percent.
     """
     nz, ny, nx = 40, 12, 12
-    case = CaseConfig3D(nx=nx, ny=ny, nz=nz,
-                        fluid=FluidConfig(1.0, 0.5, 0.02, 0.02, 0.0, 3.0, 0.0),
-                        body=BodyConfig3D(radius=0.0, depth=2 * nz, z_start=1e6,
-                                          lid=(28.0, -0.06)),
-                        gas=GasEOSConfig(enabled=True, couple=True, dirichlet=True, relax=0.3),
-                        numerics=NumericsConfig(dt=0.05, gravity=0.0, solid_bc=1,
-                                                no_prepcorr=True, phi_fix=True,
-                                                phi_fix_mode="normal"))
+    case = CaseConfig3D(
+        nx=nx,
+        ny=ny,
+        nz=nz,
+        fluid=FluidConfig(1.0, 0.5, 0.02, 0.02, 0.0, 3.0, 0.0),
+        body=BodyConfig3D(radius=0.0, depth=2 * nz, z_start=1e6, lid=(28.0, -0.06)),
+        gas=GasEOSConfig(enabled=True, couple=True, dirichlet=True, relax=0.3),
+        numerics=NumericsConfig(
+            dt=0.05, gravity=0.0, solid_bc=1, no_prepcorr=True, phi_fix=True, phi_fix_mode="normal"
+        ),
+    )
     s = ModelH3D(case)
     s.phi = torch.tanh((s.Z - 10.0) / s.fluid.eta)
     s.enable_gas_eos()
@@ -187,8 +195,12 @@ def test_chemical_potential_is_the_discrete_energy_gradient():
     ex = phi[:, :, 1:] - phi[:, :, :-1]
     ey = phi[:, 1:, :] - phi[:, :-1, :]
     ez = phi[1:, :, :] - phi[:-1, :, :]
-    F = (b * (phi * phi - 1.0) ** 2).sum() + 0.5 * k * (ex**2).sum() \
-        + 0.5 * k * (ey**2).sum() + 0.5 * k * (ez**2).sum()
+    F = (
+        (b * (phi * phi - 1.0) ** 2).sum()
+        + 0.5 * k * (ex**2).sum()
+        + 0.5 * k * (ey**2).sum()
+        + 0.5 * k * (ez**2).sum()
+    )
     mu_ad = torch.autograd.grad(F, phi)[0]
     mu_hand = 4.0 * b * phi * (phi * phi - 1.0) - k * lap_center(phi)
     assert float((mu_ad - mu_hand).abs().max()) < 1e-9

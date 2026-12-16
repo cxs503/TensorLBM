@@ -13,11 +13,15 @@ maps the original paths and records checksums.
 | 3-D Laplace law | [Scan JSON](evidence/laplace3d_scan.json), [convergence plot](evidence/laplace3d_scan.png), [field slices](evidence/laplace3d_slices.png) |
 | 3-D piston compression | [Recorded trace](evidence/piston3d_side6.json), [field slices](evidence/piston3d_slices.png) |
 | 3-D buoyant pocket | [Recorded trace](evidence/bubble3d.json), [field slices](evidence/bubble3d_slices.png) |
+| 3-D algorithm audit, sections A–K | [Recorded CPU observations and criteria](evidence/3D_ALGO_AUDIT.txt), [original commit-pinned path](https://github.com/cxs503/TensorLBM/blob/00a8454d8e774a87b25be2609fed7c07ad60dbe9/results/3D_ALGO_AUDIT.txt) |
 | 3-D parameters and limits | [Validation summary](evidence/3D_summary.txt) |
 | Historical phase-field study | [NumPy archive](../phase-field-entry/README.md), [earlier logs and results](evidence/) |
 
 The buoyant-pocket record covers finite-time rise and inventory. The terminal
-rise speed remains unvalidated, as documented in the guide.
+rise speed remains unvalidated, as documented in the guide. The algorithm audit
+is a later development record. The raw /tmp logs it cites are absent from the
+tracked evidence. See the [audit placement ledger](../../../docs/architecture/migrations/modelh-entry-3d-audit-placement-2026-12-16.json)
+for the source revision and checksum.
 
 From the repository root, install TensorLBM with PyTorch, SciPy and Matplotlib.
 Render the recorded Laplace scan without running the solver:
