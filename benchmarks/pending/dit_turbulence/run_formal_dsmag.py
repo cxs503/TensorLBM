@@ -1,4 +1,4 @@
-#!/srv/tensor/shared/venvs/tensorlbm/bin/python
+#!/usr/bin/env python3
 """DIT benchmark — Dynamic Smagorinsky (dsmag) formal run.
 
 晋级路径 ①：换耗散自适应模型（dynamic Smagorinsky, Germano-Lilly 1991/1992）。
@@ -13,59 +13,27 @@
 
 from __future__ import annotations
 
-import sys as _sys
-import types as _types
-
-
-def _install_thermal_shim() -> None:
-    """tensorlbm.thermal WIP 兼容 shim（本 benchmark 不使用 thermal）。"""
-    if "tensorlbm.thermal" in _sys.modules:
-        return
-    import numpy as _np
-
-    m = _types.ModuleType("tensorlbm.thermal")
-    m.C_D2Q5 = _np.array([[0, 1, 0, -1, 0], [0, 0, 1, 0, -1]], dtype=_np.float64).T
-    m.W_D2Q5 = _np.array([2.0 / 6, 1.0 / 6, 1.0 / 6, 1.0 / 6, 1.0 / 6])
-
-    def _stub(*a, **k):
-        raise NotImplementedError("thermal shim stub")
-
-    for _n in (
-        "apply_buoyancy_force",
-        "collide_thermal_bgk",
-        "equilibrium_thermal",
-        "macroscopic_thermal",
-        "stream_thermal",
-    ):
-        setattr(m, _n, _stub)
-    _sys.modules["tensorlbm.thermal"] = m
-
-
-_install_thermal_shim()
-
 import argparse
 import json
 import math
 import os
+import sys
 import time
+from pathlib import Path
 
 import numpy as np
 import torch
 
-# Use the worktree src path
-WORKTREE_SRC = os.path.normpath(
-    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "src")
-)
-if not os.path.isdir(WORKTREE_SRC):
-    WORKTREE_SRC = "/srv/tensor/shared/tensor_eco/agent_work/m167/TensorLBM/src"
-_sys.path.insert(0, WORKTREE_SRC)
+REPO_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from tensorlbm.d3q19 import equilibrium3d, macroscopic3d
-from tensorlbm.solver3d import stream3d
-from tensorlbm.turbulence import collide_dynamic_smagorinsky_bgk3d
+from tensorlbm.d3q19 import equilibrium3d, macroscopic3d  # noqa: E402
+from tensorlbm.solver3d import stream3d  # noqa: E402
+from tensorlbm.turbulence import collide_dynamic_smagorinsky_bgk3d  # noqa: E402
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_OUT = REPO_ROOT / "outputs" / "dit_turbulence" / "dynamic-smagorinsky"
 KOLMOGOROV_SLOPE = -5.0 / 3.0
+_TRAPEZOID = getattr(np, "trapezoid", None) or getattr(np, "trapz")
 
 
 # ---------------------------------------------------------------------------
@@ -226,7 +194,7 @@ def run_case(
     mass_end = float(f.sum().item())
     k_phys = 2.0 * np.pi * np.arange(kmax + 1) / n
     kk = k_phys[1:]
-    L_int = float(np.pi / (2.0 * E[0]) * np.trapezoid(spec_arr[0][1:] / kk, kk))
+    L_int = float(np.pi / (2.0 * E[0]) * _TRAPEZOID(spec_arr[0][1:] / kk, kk))
     re_L = u_rms * L_int / nu
     tau_L = L_int / u_rms if u_rms > 0 else float("inf")
 
@@ -343,7 +311,7 @@ def main():
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--threads", type=int, default=32)
-    ap.add_argument("--out", default=HERE)
+    ap.add_argument("--out", default=str(DEFAULT_OUT))
     ap.add_argument("--kmin", type=int, default=0)
     ap.add_argument("--kmax", type=int, default=0)
     ap.add_argument("--t-dev-mult", type=float, default=3.0)

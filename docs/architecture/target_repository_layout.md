@@ -493,6 +493,8 @@ The [geometry verification ledger](migrations/geometry-xval-2026-11-26.json)
 records the archived [fill-gradient normal](../../development/verification/fill_gradient_normal/README.md)
 and [EDT geometry tagging](../../development/verification/edt_two_segment_geometry_tag_compression/README.md) studies.
 
+The [DIT source-entrypoint ledger](migrations/dit-canonical-source-entrypoints-2026-12-16.json) records the two canonical imports, the removal of their temporary thermal substitutions, and the real CPU path checks. The historical DIT verdict stays with the pending case.
+
 The [portable benchmark source-entrypoint ledger](migrations/portable-benchmark-source-entrypoints-2026-11-28.json) replaces eight fixed workstation source paths with the canonical checkout source for existing case runners. The actual CLI contract is checked separately from scientific acceptance.
 
 The [canonical benchmark source lookup ledger](migrations/canonical-benchmark-source-lookups-2026-12-12.json) records five direct runners now resolving the checkout's canonical source from their own locations.
