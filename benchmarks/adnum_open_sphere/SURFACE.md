@@ -44,6 +44,25 @@ Cd = Fx / (0.5 pi a^2 U^2). Evolve a new flow for each changed geometry.
 - joint supplies da=1 and dnu=nu/a. This preserves nominal Re.
 - nu supplies da=0 and dnu=1. Use an all-zero geometry tangent for a pure
   viscosity direction. Each active mode propagates all supplied tangents.
+- shape (R35) supplies da=0 and dnu=0 with tangent propagation enabled.
+  Use this mode for an independently deformed boundary at fixed reference
+  area and viscosity. Supply derivatives of the coordinates in IBM1 or
+  of the doubled link fractions in CUT1 with respect to the design parameter.
+  Both the nominal lattice box and reference radius stay fixed. A zero
+  geometry tangent must give a zero force and coefficient tangent. As in
+  other modes, derivatives across changes of the cut topology are invalid.
+
+For example, with the marker and executable from the run section above,
+
+```sh
+"$out/solver" 6 3 .009 24 1 shape "$out/marker.txt"
+```
+
+For the same marker payload, the r and shape force derivatives agree.
+The shape coefficient derivative exceeds the r derivative by 2 Cd / a
+because only r differentiates the reference area. Marker motion tangent
+to a smooth surface can still affect a finite set of discrete constraints.
+Check this effect separately from finite differences of the same program.
 
 ## Surface packet v1
 
