@@ -263,8 +263,8 @@ int main(int argc, char **argv) {
         if (mode == "off")
             simulate(d, r, nu, n, k, in);
         else {
-            check(mode == "r" || mode == "joint" || mode == "nu", "seed");
-            simulate(d, Jet(r, mode == "nu" ? 0 : 1),
+            check(mode == "r" || mode == "joint" || mode == "nu" || mode == "shape", "seed");
+            simulate(d, Jet(r, mode == "r" || mode == "joint" ? 1 : 0),
                      Jet(nu, mode == "nu" ? 1 : (mode == "joint" ? nu / r : 0)), n, k, in);
         }
     } catch (const std::exception &e) {

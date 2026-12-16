@@ -142,6 +142,27 @@ class SurfaceTests(unittest.TestCase):
         )
         self.assertLess(a[:, 10].max(), 1e-12)
 
+    def test_shape_only(self):
+        # Move the surface without seeding either the reference area or viscosity.
+        a = self.run_case(marker(), mode="shape")
+        h = 1e-6
+        b = self.run_case(marker(h))
+        c = self.run_case(marker(-h))
+        np.testing.assert_allclose(
+            a[:, [2, 4]], (b[:, [1, 3]] - c[:, [1, 3]]) / (2 * h), rtol=2e-5, atol=1e-7
+        )
+        radius = self.run_case(marker(), mode="r")
+        np.testing.assert_allclose(a[:, 2] - radius[:, 2], 2 * a[:, 1] / 3, atol=1e-12)
+        np.testing.assert_allclose(a[:, 4], radius[:, 4], atol=1e-12)
+
+    def test_fixed_surface_has_zero_shape_seed(self):
+        frozen = "IBM1 3 1e-5\n" + "".join(f"{x} 0 {y} 0 {z} 0\n" for x, y, z in POINTS)
+        for packet in (frozen, single()):
+            with self.subTest(packet=packet[:4]):
+                z = self.run_case(packet, mode="shape")
+                self.assertTrue((z[:, [2, 4]] == 0).all())
+        self.run_case(frozen, mode="unsupported", invalid=True)
+
     def test_joint_tangent(self):
         a = self.run_case(marker(), mode="joint")
         h = 1e-6
