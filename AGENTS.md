@@ -11,3 +11,7 @@ Before making changes, read the [Tensor ecosystem vision](https://github.com/cxs
 - Include runnable tests/examples and quantitative evidence appropriate to the change. Report exact commands, results, failures, untested paths, assumptions, and limitations.
 - Distinguish implementation, unit tests, integration tests, benchmarks, domain validation, and production deployment evidence. Never claim more than the evidence establishes.
 - Keep changes scoped, reviewable, and reversible. Do not optimize for PR count, code volume, or workflow completion alone.
+
+## Model H evidence
+
+Append Model H algorithm audit updates to the [current report](development/verification/modelh-entry-validation/evidence/algorithm_audit_current.txt). Keep generated run output under `outputs/` and submit audit updates through a PR so the repository layout check runs before merge.
