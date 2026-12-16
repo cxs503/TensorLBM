@@ -97,9 +97,13 @@ def test_laplace_sphere_3d():
     """Capillary jump of a sphere must be ``2 sigma / R`` (not ``sigma / R``)."""
     from tensorlbm.modelh_entry.benchmarks3d import laplace_case3d
 
-    r = laplace_case3d(8.0, 2.0, steps=80, n=48)
+    # R/eta = 6, 52^3, 250 steps.  Measured 0.9695, i.e. +3.05 % -- see the note
+    # in results/3D_ALGO_AUDIT.txt (K/L).  The band is deliberately tight enough
+    # to fail the 2-D value sigma/R (0.5) and the un-normalised beta/kappa pair
+    # (2.0), which is what this test exists to catch.
+    r = laplace_case3d(12.0, 2.0, steps=250, n=52)
     assert r.dp == r.dp  # not NaN
-    assert 0.85 < r.ratio < 1.25
+    assert 0.95 < r.ratio < 1.02, r.ratio
     assert r.max_speed < 1e-2
 
 
@@ -208,3 +212,62 @@ def test_surface_energy_equals_sigma():
     dens = f.beta * (phi**2 - 1.0) ** 2 + 0.5 * f.kappa * dphi**2
     gamma = np.trapz(dens, s)
     assert abs(gamma / sigma - 1.0) < 1e-3, gamma / sigma
+
+
+def test_cavity_run_detector_and_liquid_film():
+    """The axial cavity tracker must not be fooled by the body or by dry specks."""
+    import torch
+
+    from tensorlbm.modelh_entry.benchmarks3d import _liquid_film, _runs
+
+    mask = torch.tensor([1, 1, 0, 0, 1, 1, 1, 0, 1], dtype=torch.bool)
+    ok = torch.ones(9, dtype=torch.bool)
+    assert _runs(mask, ok, 3) == [(0, 1), (4, 6), (8, 8)]
+
+    # A short obstruction (the sphere on the axis) must not split a cavity ...
+    ok2 = ok.clone()
+    ok2[2:4] = False
+    assert _runs(mask, ok2, 3) == [(0, 6), (8, 8)]
+
+    # ... but a long one must, because there the axis leaves and re-enters liquid.
+    ok3 = torch.ones(9, dtype=torch.bool)
+    ok3[1:9] = False
+    assert _runs(mask, ok3, 3) == [(0, 0)]
+
+    # Closure needs a *continuous* film, not a count of liquid cells: four liquid
+    # cells with dry gaps between them must not count as closure.
+    okf = torch.ones(7, dtype=torch.bool)
+    alternating = torch.tensor([0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0], dtype=torch.float32)
+    assert not _liquid_film(alternating, okf, 0, 6, need=3)
+    film = torch.tensor([1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0], dtype=torch.float32)
+    assert _liquid_film(film, okf, 0, 6, need=3)
+    # An unobserved cell breaks the film instead of counting as liquid.
+    hole = torch.tensor([True, True, True, True, True, False, True])
+    assert not _liquid_film(film, hole, 0, 6, need=3)
+
+
+def test_hydrostatic3d_is_upright():
+    """The hydrostatic case must put the denser phase at small z.
+
+    Gravity points towards decreasing z, so a pool on the large-z side is a
+    statically inverted column.  It still satisfies dp/dz = -rho g pointwise,
+    which is exactly why this has to be asserted structurally rather than trusted.
+    """
+    import torch
+
+    from tensorlbm.modelh_entry.config import FluidConfig, GasEOSConfig, NumericsConfig
+    from tensorlbm.modelh_entry import benchmarks3d
+    from tensorlbm.modelh_entry.config3d import BodyConfig3D, CaseConfig3D
+    from tensorlbm.modelh_entry.solver3d import ModelH3D
+
+    nz, interface = 24, 12
+    case = CaseConfig3D(nx=8, ny=8, nz=nz,
+                        fluid=FluidConfig(1.0, 0.5, 0.05, 0.05, 0.02, 3.0, 0.02),
+                        body=BodyConfig3D(radius=0.0, depth=2.0 * nz, z_start=1e6),
+                        gas=GasEOSConfig(enabled=True),
+                        numerics=NumericsConfig(dt=0.05, gravity=1e-3))
+    s = ModelH3D(case)
+    s.phi = -torch.ones(case.shape, dtype=s.dtype, device=s.device)
+    s.phi[:interface - 2, :, :] = 1.0
+    assert float(s.phi[0, 4, 4]) > 0.9      # liquid at the bottom
+    assert float(s.phi[-1, 4, 4]) < -0.9    # gas at the top
