@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "base_commit": "c5a05b7435606149f7914958ad16e61f374372e1",
+  "base_tree": "f03119a21bad89b5e8dc697090f64632f2b18d31",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "results",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [
+    "results"
+  ],
+  "entries": [
+    {
+      "old_path": "results/3D_ALGO_AUDIT.txt",
+      "new_path": "development/verification/modelh-entry-validation/evidence/algorithm_audit_current.txt",
+      "mode": "100644",
+      "git_blob": "c6a0bf516444d12710d5798dafd42abd6e70784d",
+      "bytes": 27736,
+      "sha256": "8ff3fba59084f92ffc96d29078a22549469ced4bd9954647a4def170d76a3b91",
+      "candidate_sha256": "8ff3fba59084f92ffc96d29078a22549469ced4bd9954647a4def170d76a3b91",
+      "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/c5a05b7435606149f7914958ad16e61f374372e1/results/3D_ALGO_AUDIT.txt"
+    }
+  ],
+  "prior_archive": {
+    "previous_ledger": "docs/architecture/migrations/modelh-entry-audit-current-placement-2026-12-16.json",
+    "previous_evidence_tree": "bc4f49245db69187d1106654caff9a1d8db962bb",
+    "previous_entry_count": 70,
+    "candidate_entry_count": 70,
+    "unchanged_sibling_count": 69,
+    "previous_current_audit": {
+      "path": "development/verification/modelh-entry-validation/evidence/algorithm_audit_current.txt",
+      "git_blob": "fe4c13d6d786e89978a087e0ca8bbd68ed1b9298",
+      "bytes": 24949,
+      "sha256": "4385179023a69f74e1a1e5172dcc87f59900e32e28798a88fe1f0ecee1756887",
+      "pinned_url": "https://github.com/cxs503/TensorLBM/blob/3836702320825a38af73e4c168b0111c7aad0a4b/development/verification/modelh-entry-validation/evidence/algorithm_audit_current.txt",
+      "relationship_to_new_audit": "exact byte prefix"
+    }
+  },
+  "dependencies_and_compatibility": {
+    "stable_guide": "docs/modelh_entry.md",
+    "stable_runbook": "docs/GPU_RUNBOOK.md",
+    "stable_archive_index": "development/verification/modelh-entry-validation/README.md",
+    "current_audit": "development/verification/modelh-entry-validation/evidence/algorithm_audit_current.txt",
+    "tracked_consumers": "The old path is referenced only in historical links and migration records.",
+    "runtime_dependencies": "The moved audit is a text report. It cites original logs under /tmp which are unavailable in the Git tree.",
+    "external_consumers": "The exact former path remains accessible at the pinned original commit."
+  },
+  "verification": {
+    "source_change": "Scoped Ruff cleanup retains evaluated unused expressions and checks AST equivalence against the concurrent revision.",
+    "scientific_replay": "The archived text preserves the historical CPU observations. This directory migration does not replay the Section P campaign."
+  }
+}

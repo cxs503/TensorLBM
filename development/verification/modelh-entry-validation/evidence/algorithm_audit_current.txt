@@ -327,3 +327,37 @@ J. 修正 beta/kappa 之后：气泡重测 + WENO5 上线
        只在初始化时与 mg 建立一次关系，之后不再做 mg/fg 的除法；
        压缩性由 eos_couple 的 beta_eos 项承担（它已经在投影里让气相吸收散度）。
        这条路径完全不碰体积统计，且能通过 O3 的 core_spread 指标直接验收。
+--- P. 密度输运版实现与验收（GasEOSConfig.transport="density"） ---
+   P0. 改动（solver.py）：advect_gas 拆成 _advect_mass / _advect_density /
+       _relax_parcels 三个，两条输运共用同一套松弛与 rho->pg 出口。
+       _advect_density 走 d rho/dt + div(rho u) = 0 的守恒 MacCormack，
+       之后由 mg = rho * fg 反算质量并做一次全局重标定（只动总量，
+       不做逐格除法）。config.GasEOSConfig 新增 transport 字段。
+       **默认改为 "density"**；"mass" 保留为 legacy 以便任何算例 A/B。
+   P1. 同时修掉一个顺序问题：原 advect_gas 在松弛之后仍然写
+       self.rho_g = rg（松弛**前**的密度），rho 与 pg 比 mg 滞后一整步。
+       现在松弛后从 mg 重读 rho。这一条会改变 relax>0 的所有历史结果
+       （活塞 ratio 从 0.9966~0.9987 变到 1.0000 量级，见 P2）。
+   P2. 三组 A/B（活塞 rows=6，lid=0.06，1400 步到 t=70，同一初始化）
+       组别                  spread(t=70)  ratio 区间        质量漂移
+       mass   + relax=0.3    0.52%        0.9966 ~ 0.9987   ~1e-14
+       density+ relax=0.0    150.5%       0.9464 ~ 1.0019   ~8e-15
+       density+ relax=0.3    0.46%        1.0000 ~ 1.0007   ~6e-15
+   P3. 结论一：密度输运确实修正了 mass 版那个 -0.3% 的系统性偏低
+       （0.9970 -> 1.0000），且全局质量守恒到 1e-15，两条都更好。
+       机理：rho = mg/fg 的除法把 fg 在界面带的离散误差按 1/fg 放大；
+       直接输运 rho 后，rho 的误差只来自它自己的通量。
+   P4. 结论二（重要，推翻我上一轮的预期）：**去掉 relax 仍然不通**。
+       density + relax=0 的 core_spread 从 5% 涨到 150%，ratio 掉到 0.946。
+       所以"按气团体积平均"不是数值偷懒，而是低 Mach 下
+       "气团内部必须等压"这条物理约束的必要实现：
+       本格式的 dt 是按流动尺度选的，声波在该 dt 内已往返多次，
+       逐格密度根本不可能靠一次显式输运达到等压平衡态。
+       换句话说，不依赖体积统计不是"换一种输运"能拿到的，
+       要么把 p 做成气团级的隐式未知量（局部全耦合），
+       要么对 rho 做声学伪时间子迭代直到气团内均匀。
+       现有 relax 正是该约束的一次 Jacobi 近似，不是绕过物理的后门。
+   P5. 回归：pytest tensorlbm/tests -q -> 21 passed in 140 s（density 为默认）。
+   P6. 待办（如实）：closure / dambreak / bubble 三个算例尚未用 density 重跑，
+       当前结果仍是 mass 版产生的。GPU 阶段应先用 P2 的同一组指标
+       （spread、ratio、质量漂移）在 closure 上重测一次再定稿。
