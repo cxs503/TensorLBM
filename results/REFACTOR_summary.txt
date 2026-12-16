@@ -1,0 +1,60 @@
+重构与重测记录：tensorlbm.modelh_entry（2026-12-16）
+====================================================
+
+做了什么
+--------
+把 numpy 单文件版 Model H 两相求解器（cylinder_entry_mh.py）按 tensorlbm 的包约定重构为
+src/tensorlbm/modelh_entry/，torch 实现（float64/CPU），共 7 个模块 + 1 个 pytest 文件 + 1 份设计文档。
+
+  config.py      CaseConfig/FluidConfig/BodyConfig/GasEOSConfig/NumericsConfig（frozen dataclass，
+                 非法组合在构造期报错：no_prepcorr 与重力同开、未知 phi_fix_mode/force_mode）
+  operators.py   MAC 算子：中心 Laplacian/梯度、面平均、MAC 通量、散度、固体外插、连通域标记
+  poisson.py     DCT 常系数 Poisson（Neumann，β 定绝对压力水平）、变系数缺陷校正、CG Helmholtz、
+                 ghost-fluid Dirichlet（解增量 dp）
+  solver.py      ModelH2D：气相 EOS p_g=cg2*rho_g 逐格本地、保守气体质量输运、按连通气团松弛、
+                 solid_bc、动壁、界面法向守恒修正、受力积分
+  benchmarks.py  laplace_case / hydrostatic_case / piston_case / closure_case
+  cli.py         python -m tensorlbm.modelh_entry.cli {laplace,hydrostatic,piston,closure}
+
+重测（同参数、同初始条件，重构前后逐位对照）
+--------------------------------------------
+环境：Python 3.12 / torch 2.4.1+cpu / float64 / CPU 2 核
+
+B1 Laplace（静态液滴，Δp/(σ/R)）
+  R=16 η=4 : numpy 1.066394  torch 1.066394
+  R=16 η=3 : numpy 1.034020  torch 1.034020
+  R=16 η=2 : numpy 1.015090  torch 1.015090        （相对差 < 1e-11）
+
+B2 静水平衡（气液分层，g=1e-3）
+  |u|max：t=1 2.506e-6 → k=1200 2.68e-10；rms 2.6e-11；气量 2430.5 → 2430.9（不漂）
+  前 5 步 numpy 与 torch 完全同值（2.506e-6/1.594e-6/1.080e-7/6.953e-8/1.307e-8）
+
+B4 活塞压缩（V0=123，U=0.06，nx=6）
+  t     V(numpy/torch)   几何     rho_g     p_EOS     pV/(p0V0)
+  5     121.218 / 121.218 121.20  0.501519  0.083586  0.988
+  10    119.418 / 119.418 119.40  0.504098  0.084016  0.979
+  20    115.818 / 115.818 115.80  0.507296  0.084549  0.956
+  Mg = 61.500 全程不变（漂移 0.0000%），液柱速度 u_bulk = -0.0600 = 活塞速度
+
+B5 闭合深度/时间（v0=0.20，Fr=4，We=100，Bo=25，D=20）
+  numpy : t_p=397.5  h_p=48.0(2.40d)  V=92.3  p=1.124 p0  → +150 后 V=65.1 p=1.515 p0
+  torch : t_p=397.5  h_p=48.0(2.40d)  V=92.3  p=1.124 p0  → +150 后 V=65.1 p=1.515 p0
+  Mg=1327.50（漂移 -0.0025%），h_p(t)、p_g(t) 曲线逐点重合
+  文献标度 0.623 Fr^0.5 = 1.25 d、t_p=287：二维实测 2.40 d / 397.5，与 3D 幂律不符是维度效应
+
+运行成本
+--------
+闭合算例 90x140、11500 步：torch 约 35 min（0.19 s/步），与 numpy 同量级。
+pytest tests/test_modelh_entry.py：8 passed / 14.5 s（unit + physics + regression）。
+
+产物
+----
+src/tensorlbm/modelh_entry/*.py
+tests/test_modelh_entry.py
+docs/modelh_entry.md
+results/closure_fr02_torch.json, piston_nx6_torch.json, hydrostatic_torch.json
+results/refactor_regression.png
+
+GitHub
+------
+https://github.com/cxs503/tensorlbm  commit bb5ef48（父 b789262）

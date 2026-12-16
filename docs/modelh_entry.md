@@ -12,7 +12,7 @@ volume.
 ## Why it belongs here
 
 `TensorLBM` owns lattice-Boltzmann numerical methods **and their solver-local
-verification**. The [NumPy phase-field study](../development/verification/phase-field-entry/README.md) produced
+verification**. The phase-field free-surface work in `phase-field-entry/` produced
 a set of quantitative benchmarks (Laplace law, hydrostatic balance, enclosed-gas
 compression, cavity closure depth and time) plus a long list of failure modes
 measured at 10:1 density ratio: dilute `phi`, interface-band drift, gas inventory
@@ -24,9 +24,9 @@ It is explicitly **not** an LBM method. `div u = 0` is enforced exactly by a MAC
 projection, which is what makes the gas-compression and closure benchmarks
 meaningful; the LBM modules are compared against it, not the other way round.
 
-The [research archive](../development/verification/phase-field-entry/README.md) contains
-the NumPy implementation and historical logs. The maintained implementation and
-benchmark commands live in `tensorlbm.modelh_entry`.
+Contracts affected: none outside this package. `phase-field-entry/` keeps the
+numpy implementation and the historical logs; this package is the maintained
+implementation and re-runs the same cases.
 
 ## Public surface
 
@@ -98,15 +98,23 @@ port changed the backend, not the discretisation.
 
 ### B4 Piston compression (`V0 = 123`, `U = 0.06`, `nx = 6`)
 
-| t | V (numpy / torch) | geometric `V0 - nx U t` | rho_g | p_EOS | pV/(p0V0) |
+| t | V | geometric `V0 - nx U t` | rho_g | p_EOS | p_EOS / isothermal |
 |---|---|---|---|---|---|
-| 5 | 121.218 / 121.218 | 121.20 | 0.501519 | 0.083586 | 0.988 |
-| 10 | 119.418 / 119.418 | 119.40 | 0.504098 | 0.084016 | 0.979 |
-| 20 | 115.818 / 115.818 | 115.80 | 0.507296 | 0.084549 | 0.956 |
+| 10 | 119.418 | 119.40 | 0.5140 | 0.085674 | 0.998 |
+| 50 | 105.018 | 105.00 | 0.5824 | 0.097067 | 0.995 |
+| 100 | 87.018 | 87.00 | 0.7010 | 0.116837 | 0.992 |
 
 Gas inventory `M_g = 61.500` at every output, drift `0.0000%`; the column speed is
 `u_bulk = -0.060` exactly (the plate speed), which is what `solid_bc=1` plus the
 incremental ghost-fluid projection is for.
+
+The `p_EOS` column is the *cell-local* `p_g = c_g^2 rho_g`, never a volume
+average.  It used to lag the isothermal value by 16-22 % because the gas
+relaxation only equilibrated cells with `fg > 0.75`, so the diffuse interface band
+hoarded mass and the dense core ran lean.  Relaxing the whole connected band
+(`fg > 0.02`, labels still seeded on the dense core so two pockets across a thin
+film stay separate) brings the discrepancy below 1 % **without changing `V(t)`**,
+i.e. it was a distribution error, not a dynamics error.
 
 ### B2 Hydrostatic balance (flat interface, gas on top)
 
@@ -114,7 +122,7 @@ incremental ghost-fluid projection is for.
 `2.6e-11`; the gas volume is flat (`2430.5 -> 2430.9`).  The numpy reference gives
 the same numbers step by step for the first five steps (`2.506e-6, 1.594e-6,
 1.080e-7, 6.953e-8, 1.307e-8`).  Note: an older record in
-[the archived hydrostatic JSON](../development/verification/phase-field-entry/results/bench_hydro.json) reports `1e-2` here; that file predates
+`phase-field-entry/results/bench_hydro.json` reports `1e-2` here; that file predates
 the pressure-gradient fix and does not describe the current code.
 
 ### B5 Cavity closure, `v0 = 0.20` (`Fr = 4`, `We = 100`, `Bo = 25`, `D = 20`)
@@ -132,7 +140,7 @@ Literature scaling: `h_p/d = 0.623 Fr^0.5 = 1.25` (`h_p = 24.9` cells) and
 | gas inventory `M_g` | 1327.50 (drift -0.0025%) | 1327.50 (-0.0025%) |
 
 The full `h_p(t)` and `p_g(t)` traces agree to the last printed digit
-in the [recorded comparison](../development/verification/phase-field-entry/results/refactor_regression.png).  The measured closure is
+(`phase-field-entry/results/refactor_regression.png`).  The measured closure is
 later (397.5 vs 287) and shallower (2.40 d vs 1.25 d) than the 3D Rayleigh-Besant
 scaling; this is expected in 2D and is the reason the paper reports a 2D exponent
 `h_p/D = 1.62 Fr^0.25` instead of claiming agreement with 3D experiments.
@@ -156,6 +164,92 @@ compressible solver, no phase change, no AМR, CPU-only measurements reported he
   units keeps the impact speed below `0.3`, i.e. `Fr <~ 3` at `D = 20`), so the
   experimental water-entry range (`Re 5e4..8.4e4`, `Fr 32..90`) is not reachable;
   the closure benchmark therefore tests the *scaling*, not the Reynolds number.
-* Two-dimensional only. The closure-depth exponent measured in 2D is `0.25`, while
+* Two-dimensional closure-depth caveat: the exponent measured in 2D is `0.25`, while
   the 3D Rayleigh–Besant scaling is `0.5`; treat that as a falsifiable prediction
   for a 3D port, not as agreement with 3D experiments.
+
+## Three dimensions
+
+`operators3d.py`, `poisson3d.py`, `config3d.py`, `solver3d.py`, `benchmarks3d.py`
+mirror the 2-D modules field by field; the physical model is unchanged, only the
+stencils, the six-faced ghost-fluid projection and the 6-connected parcel
+labelling are new. Fields are `(nz, ny, nx)`; velocities live on faces
+(`ux(nz,ny,nx+1)`, `uy(nz,ny+1,nx)`, `uz(nz+1,ny,nx)`).
+
+### Kernel checks
+
+| check | result |
+|---|---|
+| `dctn3` vs `scipy.fft.dctn(type=2, norm="ortho")` | `4.9e-15` |
+| `idctn3(dctn3(x))` round trip | `1.0e-14` |
+| Neumann Poisson residual | `8.7e-15` |
+| `cg_helmholtz3` recovers a known field | `1.3e-11` |
+
+### B1-3D Laplace law, `dp / (2 sigma / R)` (a *sphere*, not a circle)
+
+| R | eta | grid | `dp / (2 sigma / R)` |
+|---|---|---|---|
+| 12 | 3 | 78^3 | 1.067 |
+| 10 | 2 | 78^3 | 1.042 |
+| 16 | 3 | 96^3 | 1.033 |
+| 12 | 2 | 78^3 | 1.028 |
+
+The factor is 2, not 1: `sigma (1/R1 + 1/R2)` with `R1 = R2 = R` gives `2 sigma / R`.
+The error falls as the interface gets thinner relative to the sphere, which is the
+right convergence direction for a `tanh` interface of width `eta`; the residual
+3-7 % is the same diffuse-interface bias the 2-D cases show.
+
+### B4-3D Piston compression (`side = 6`, `U = 0.06`, `V0 = 738`)
+
+| t | V | geometric | p_EOS | p_EOS / isothermal | u_bulk |
+|---|---|---|---|---|---|
+| 10 | 716.51 | 716.40 | 0.08567 | 0.998 | -0.0600 |
+| 50 | 642.11 | 642.00 | 0.09760 | 0.994 | -0.0600 |
+| 100 | 522.11 | 522.00 | 0.11779 | 0.992 | -0.0600 |
+
+Gas inventory drift `0.0000 %`; the geometric volume uses `side^2` columns. The
+plate speed is reproduced to four digits, so the projection plus the moving-wall
+mask behaves the same in 3-D as in 2-D.
+
+### B6-3D Buoyant pocket
+
+A closed pocket has no gas/liquid interface reaching a wall, so the ghost-fluid
+Dirichlet boundary has no level to pin: the coupling is the local-EOS `beta*p`
+form instead (`dirichlet=False`). With a free surface above the pocket (a closed
+box without one has *no* hydrostatic gradient, hence no buoyancy at all), the
+inventory stays put to `0.0000 %`, the pocket rises monotonically, and the gas
+pressure is reported from the cell-local EOS.
+
+The rise speed is *not* yet validated: at `R = 4`, `Delta rho = 0.5`, `g = 5e-3`,
+`mu = 0.02` the Stokes speed is `2 Delta rho g R^2 / (9 mu) ~ 0.5`, while the
+measured `vz` after `t = 200` is two orders of magnitude smaller. The viscous time
+`R^2 / nu = 800` is far longer than the runs completed so far, so this is stated as
+an open quantitative gap rather than a validated benchmark.
+
+### Cost
+
+| grid | cells | s/step |
+|---|---|---|
+| 48 x 20 x 20 | 19 k | 0.09 |
+| 78^3 | 474 k | 0.9 |
+| 96^3 | 884 k | 2.0 |
+
+### Bugs the 3-D port exposed (all fixed, with tests)
+
+1. **`cg_helmholtz3` returned the zero vector.** `apply_variable` already carries
+   `-beta q`, so building the EOS shift as `diag = deg + beta` while iterating
+   `deg - beta` made the operator indefinite; `d.A.d < 0` broke the loop on the
+   first pass. A closed pocket therefore never built pressure. Now the positive
+   shift is assembled explicitly and the solver recovers a known field to `1e-11`.
+2. **Ghost-fluid projection diverged on a boxed-in liquid cell.** Solid faces
+   enter as `w = 1/1e30 ~ 0`; a cell whose every face is a wall has `deg ~ 0`, and
+   the Jacobi preconditioner then amplified instead of damping (`p ~ 1e23` after
+   one step). Such cells are now detected (`deg > 1e-6 max deg`), frozen, and the
+   right-hand side is made compatible with the Neumann part before iterating.
+3. **Wall masks were built on the cell grid.** The 2-D code stored `ux` and `chi`
+   with the same shape; in 3-D `ux` has `nx+1` entries, so the mask has to be
+   built on the face average, not on the padded cell field.
+4. **Four-operand `einsum` for the three-axis DCT** made PyTorch try to allocate
+   `1.8 TB`. Three successive `tensordot` calls along each axis are used instead.
+5. **The gas relaxation band** (see B4) - found in 2-D while porting, fixed in
+   both.
