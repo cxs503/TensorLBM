@@ -19,6 +19,15 @@ does **not** form at the grid sizes that fit on a 4 GB CPU box (sphere diameter
 4 cells). Treat its output as diagnostics, not as a measurement, until it has
 been rerun with `radius >= 10` cells on a large grid.
 
+Two defects in the tracker were found in review and are fixed: the search region
+was below the sphere (in front of it) instead of above it (behind, on the way to
+the free surface), and closure was decided from a *count* of liquid cells on the
+axis instead of a continuous liquid film. Both now have unit tests.
+
+`hydrostatic_case3d` was also inverted (denser phase on top). It now puts liquid
+at small `z`. Measured parasitic current on the corrected layout: `9.4e-13`
+after 100 steps falling to `8.5e-13` after 400, against a `1e-9` target.
+
 ## 1. Setup
 
 ```bash
@@ -72,7 +81,7 @@ currently pass on CPU.
 
 | Criterion | Measurement | Pass |
 |---|---|---|
-| Laplace | `dp / (2 sigma / R)` vs `R/eta` | monotone to 1.00 +/- 0.03 at `R/eta >= 6` |
+| Laplace | `dp / (2 sigma / R)` vs `R/eta` | **currently 0.9695 at `R/eta=6`, 0.9657 at `R/eta=8`** — 3.0-3.4 % short, target not met, see below |
 | Hydrostatic | `dp/dz` in the gas and in the liquid | `-rho_g g` and `-rho_l g` separately, `max|u| < 1e-9` |
 | Interface sharpness | `max|grad phi|` vs time | stays near `1/eta`, no decay |
 | Volume conservation | liquid volume, gas inventory | relative drift `< 1e-4` |
@@ -81,6 +90,20 @@ currently pass on CPU.
 A criterion set that only checks the pictures will pass a wrong solver. The
 Laplace one is the discriminator: a 3-D code that forgot the second principal
 curvature returns `sigma/R` instead of `2 sigma/R` and looks fine everywhere.
+
+**Open item, P1.** The ratio sits at 0.9695 rather than 1.00, and it does *not*
+improve with `R/eta` (6 -> 8) nor with time (250 -> 400 steps), nor when the
+far-field sample is changed from "everything beyond `R+3eta+2`" to a 5-cell
+annulus. So it is neither under-resolution nor a sampling artefact. A static
+sphere with no gravity has an exact answer, so this is a locatable bug, and the
+first thing to print on the GPU box is
+
+```
+int(mu * |grad phi|) dV / (2 sigma * A)
+```
+
+over the interface band. Do **not** add an empirical correction factor before
+that number has been produced: a 3 % fudge would hide the real source.
 
 ## 4. Known limits (physics, not compute)
 
@@ -95,9 +118,10 @@ curvature returns `sigma/R` instead of `2 sigma/R` and looks fine everywhere.
   `dt * sigma / (rho * eta^3)` small, and prefer `force_mode="kort"` (chemical
   potential form), which is the calibrated one.
 - **Gravity orientation.** Gravity points towards decreasing `z`, so the pool
-  belongs on the small-`z` side. `bubble_rise3d` places it the other way round
-  (denser phase on top); it still equilibrates but it is a statically inverted
-  column. `closure_case3d` uses the physically upright arrangement.
+  belongs on the small-`z` side. `hydrostatic_case3d` and `closure_case3d` now do
+  this. `bubble_rise3d` still places the denser phase on top; it equilibrates but
+  it is a statically inverted column, kept only because its inventory checks were
+  already recorded against that layout.
 
 ## 5. Grid sizing
 

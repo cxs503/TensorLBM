@@ -13,7 +13,7 @@ maps the original paths and records checksums.
 | 3-D Laplace law | [Scan JSON](evidence/laplace3d_scan.json), [convergence plot](evidence/laplace3d_scan.png), [field slices](evidence/laplace3d_slices.png) |
 | 3-D piston compression | [Recorded trace](evidence/piston3d_side6.json), [field slices](evidence/piston3d_slices.png) |
 | 3-D buoyant pocket | [Recorded trace](evidence/bubble3d.json), [field slices](evidence/bubble3d_slices.png) |
-| 3-D algorithm audit, sections A–K | [Recorded CPU observations and criteria](evidence/3D_ALGO_AUDIT.txt), [original commit-pinned path](https://github.com/cxs503/TensorLBM/blob/00a8454d8e774a87b25be2609fed7c07ad60dbe9/results/3D_ALGO_AUDIT.txt) |
+| 3-D algorithm audit, sections A–L | [Recorded CPU observations and criteria](evidence/3D_ALGO_AUDIT.txt), [latest report at its original path](https://github.com/cxs503/TensorLBM/blob/0dcb1f48656496ae786d33f0f8c8577cbea190db/results/3D_ALGO_AUDIT.txt), [earlier A–K version](https://github.com/cxs503/TensorLBM/blob/00a8454d8e774a87b25be2609fed7c07ad60dbe9/results/3D_ALGO_AUDIT.txt) |
 | 3-D parameters and limits | [Validation summary](evidence/3D_summary.txt) |
 | Historical phase-field study | [NumPy archive](../phase-field-entry/README.md), [earlier logs and results](evidence/) |
 

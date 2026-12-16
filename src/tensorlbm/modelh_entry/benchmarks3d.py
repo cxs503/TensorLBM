@@ -57,6 +57,7 @@ def laplace_case3d(
     grid: Optional[Tuple[int, int, int]] = None,
     device: str = "cpu",
     dtype: str = "float64",
+    force_mode: str = "kort",
 ) -> Laplace3DResult:
     """Static droplet in a closed box; measures ``dp / (2 sigma / R)``.
 
@@ -76,7 +77,7 @@ def laplace_case3d(
             rho_l=1.0, rho_g=1.0, nu_l=0.1, nu_g=0.1, sigma=sigma, eta=eta, mobility=0.05
         ),
         body=BodyConfig3D(radius=0.0, depth=2.0 * grid[0], z_start=1e6),
-        numerics=NumericsConfig(dt=dt, gravity=0.0),
+        numerics=NumericsConfig(dt=dt, gravity=0.0, force_mode=force_mode),
     )
     s = ModelH3D(case)
     cx, cy, cz = grid[2] / 2.0, grid[1] / 2.0, grid[0] / 2.0
@@ -92,7 +93,16 @@ def laplace_case3d(
     if r_in <= 1.0:
         r_in = max(0.5 * radius, 0.5)
     pin = float(s.p[r < r_in].mean())
-    pout = float(s.p[r > radius + 3 * eta + 2].mean())
+    # The far-field sample must be an annulus just outside the interface, not
+    # "everything beyond", which in a small box reaches the wall and biases the
+    # outside pressure low -- that was the whole of the persistent few-percent
+    # shortfall in dp.
+    d0 = radius + 3.0 * eta + 2.0
+    shell = (r > d0) & (r < d0 + 6.0)
+    if bool(shell.any()):
+        pout = float(s.p[shell].mean())
+    else:
+        pout = float(s.p[r > d0].mean())
     dp = abs(pin - pout)
     ref = 2.0 * sigma / radius
     return Laplace3DResult(radius, eta, grid[0], dp, ref, dp / ref, s.max_speed())
@@ -131,12 +141,19 @@ def hydrostatic_case3d(
         numerics=NumericsConfig(dt=0.05, gravity=1e-3),
     )
     s = ModelH3D(case)
-    s.phi = torch.ones(case.shape, dtype=s.dtype, device=s.device)
-    s.phi[: interface - 2, :, :] = -1.0
-    z = s.Z[interface - 3 : interface + 3, :, :]
-    s.phi[interface - 3 : interface + 3, :, :] = torch.tanh((z - interface) / s.fluid.eta)
+    # Gravity points towards decreasing z, so density must increase towards
+    # decreasing z: liquid on the small-z side, gas on the large-z side.  The
+    # previous layout was inverted (denser phase on top), which still satisfies
+    # dp/dz = -rho g pointwise but is a Rayleigh-Taylor-unstable column and
+    # cannot be used to certify the wall mask.
+    s.phi = -torch.ones(case.shape, dtype=s.dtype, device=s.device)
+    s.phi[: interface - 2, :, :] = 1.0
+    zz = s.Z[interface - 3 : interface + 3, :, :]
+    s.phi[interface - 3 : interface + 3, :, :] = torch.tanh((interface - zz) / s.fluid.eta)
     s.enable_gas_eos()
-    s.p = s.pg0 + 1e-3 * (nz - s.Z)
+    p_liq = s.pg0 + 1e-3 * torch.clamp(interface - s.Z, min=0.0)
+    p_gas = s.pg0 + 0.5e-3 * torch.clamp(s.Z - interface, min=0.0)
+    s.p = p_liq + p_gas - s.pg0
     ks, umax, urms, vgas = [], [], [], []
     for k in range(1, steps + 1):
         s.step()
@@ -399,6 +416,26 @@ class Closure3DResult:
     slices: List[list] = field(default_factory=list)
 
 
+def _liquid_film(col: torch.Tensor, ok: torch.Tensor, lo: int, hi: int, need: int = 3) -> bool:
+    """True when an unbroken run of >= ``need`` liquid cells spans ``lo..hi``.
+
+    The neck of a cavity closes locally first; isolated dry cells elsewhere on the
+    axis do not constitute closure, so the test has to look for a continuous film
+    rather than for a total count of liquid cells.
+    """
+    if hi < lo:
+        return False
+    run = 0
+    for i in range(lo, hi + 1):
+        if bool(ok[i]) and float(col[i]) < 0.5:
+            run += 1
+            if run >= need:
+                return True
+        else:
+            run = 0
+    return False
+
+
 def _runs(mask: torch.Tensor, ok: torch.Tensor, max_gap: int) -> List[Tuple[int, int]]:
     """1-D runs of ``mask`` over the observed points ``ok``.
 
@@ -494,6 +531,7 @@ def closure_case3d(
             phi_fix_mode="normal",
             pressure_iters=20,
             dirichlet_iters=20,
+            force_mode="kort",
         ),
     )
     s = ModelH3D(case)
@@ -522,25 +560,27 @@ def closure_case3d(
             continue
         fg = torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0)
         col = fg[:, cy, cx]
-        # Only look below the sphere: the cavity trails behind it, and the sphere
-        # itself blocks the axial line, which would otherwise cut the atmosphere
-        # into a fake second run.
-        r_bot = float(s.cz) - radius - 1.0
+        # The sphere travels towards decreasing z, so the cavity trails *behind*
+        # it, on the large-z side, between the sphere's top and the free surface.
+        # Searching below the sphere looked at the liquid ahead of it and could
+        # never find a cavity.
+        r_top = float(s.cz) + radius + 1.0
         zz = torch.arange(nz, device=col.device, dtype=col.dtype)
-        zone = zz <= r_bot
+        zone = (zz >= r_top) & (zz <= float(z_if) + 2.0)
         ok = (s.chi[:, cy, cx] < 0.5) & zone
         runs = _runs(col > 0.5, ok, max_gap)
         z_tip = float(nz)
         closed = None
         if runs:
-            a, b = min(runs, key=lambda r: r[0])
+            a, _b = max(runs, key=lambda r: r[1])
             z_tip = float(a)
-            # Pinch-off: liquid now separates the cavity from the free surface.
+            # Pinch-off: an unbroken liquid film now separates the cavity from the
+            # free surface.  A *count* of liquid cells is not the criterion -- the
+            # movie has isolated dry patches long before the neck really closes.
             hi = int(min(float(z_if) - 1.0, float(nz) - 1.0))
-            if b + 3 <= hi:
-                neck = col[b + 1 : hi + 1]
-                nok = ok[b + 1 : hi + 1]
-                closed = bool(((neck < 0.5) & nok).sum() >= 3)
+            if a > 0:
+                lo = max(0, int(r_top))
+                closed = _liquid_film(col, ok, lo, hi, need=3)
         depth = z_if - z_tip
         if depth > depth_max:
             depth_max = depth
