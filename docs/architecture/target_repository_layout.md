@@ -720,6 +720,8 @@ The [m7455 superhydrophobic report ledger](migrations/m7455-superhydrophobic-rep
 archives the renderer under development, restores the four analytical figure
 links at the published report URL and records matching regenerated outputs.
 
+The [XVAL gate output ledger](migrations/xval-gate-output-authority-2026-12-16.json) places new default output for the maintained gate under `outputs/` and records real compatibility checks for the retained historical command.
+
 The [incomplete XVAL archive discovery ledger](migrations/xval-incomplete-archive-discovery-2026-12-01.json) links the last unassociated XVAL files to explicitly incomplete historical case records or the existing layered-Poiseuille case. Missing raw evidence and compatibility blockers remain; none of the historical audit extracts are registered as measured results.
 
 The [P67-N02 H-theorem driver ledger](migrations/p67-n02-h-theorem-driver-2026-12-15.json) places the historical campaign driver alongside its report builder and preserves the published report path.

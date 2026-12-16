@@ -22,7 +22,7 @@ a hard failure, never a pass (fail-closed semantics, see
 Usage
 -----
     PYTHONPATH=src python3 benchmarks/cross_validation/xval_machine_assertion_gate/run_xval.py \
-        --cases fast --out xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/artifacts
+        --cases fast --out outputs/xval_machine_assertion_gate
 
 ``--cases fast`` (default) runs the five non-diverging cases (~2.5 min
 single-threaded).  ``--cases all`` additionally runs the Ghia (1982)
@@ -266,7 +266,7 @@ def main(argv: List[str] | None = None) -> int:
     )
     ap.add_argument(
         "--out",
-        default=os.path.join(REPO_ROOT, "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS", "artifacts"),
+        default=os.path.join(REPO_ROOT, "outputs", "xval_machine_assertion_gate"),
         help="artifact output directory",
     )
     ap.add_argument(
