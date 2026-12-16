@@ -152,7 +152,11 @@ template <class T> struct Immersed : Domain<T> {
                 }
     }
     Immersed(int d, double u, T nu, T radius, std::istream &in)
+#ifdef ADNUM_WIDE
+        : D(d, 6, 12, 12, u, nu, radius, false) {
+#else
         : D(d, 4, 8, 8, u, nu, radius, false) {
+#endif
         std::string tag;
         int n;
         check(bool(in >> tag >> n >> penalty) && n > 0, "surface header");
@@ -161,7 +165,8 @@ template <class T> struct Immersed : Domain<T> {
             check(n <= 100000 && penalty == 0, "cut header");
             cut(in, n);
         } else {
-            check(tag == "IBM1" && n <= 512 && penalty > 0 && penalty <= .1, "marker header");
+            check(tag == "IBM1" && n <= (d > 24 ? 768 : 512) && penalty > 0 && penalty <= .1,
+                  "marker header");
             prepare(in, n);
         }
         std::string extra;
@@ -254,7 +259,14 @@ int main(int argc, char **argv) {
             return 2;
         int d = std::stoi(argv[1]), n = std::stoi(argv[4]), k = std::stoi(argv[5]);
         double r = std::stod(argv[2]), nu = std::stod(argv[3]);
-        check(d >= 6 && d <= 24 && d % 2 == 0 && r > .41 * d && r < .59 * d && nu > .001 &&
+        // D32 uses 21,753,608 padded sites in the large box. Limit the extension
+        // to unseeded runs. Retain the earlier diameter bound in default builds.
+#ifdef ADNUM_WIDE
+        const int dmax = std::string(argv[6]) == "off" ? 32 : 24;
+#else
+        const int dmax = 24;
+#endif
+        check(d >= 6 && d <= dmax && d % 2 == 0 && r > .41 * d && r < .59 * d && nu > .001 &&
                   nu < .5 && n > 0 && n <= 20000 && k > 0 && n % k == 0,
               "arguments");
         std::string mode = argv[6];
