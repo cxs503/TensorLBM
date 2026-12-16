@@ -1,0 +1,69 @@
+3-D Model H port — validation record
+====================================
+
+Commit: https://github.com/cxs503/tensorlbm/commit/96790fb82d97f78e051a8b1d153514b760f3ec0e
+Parent: bb5ef48 (2-D torch refactor)
+
+Modules (mirror the 2-D package, same physics, new stencils)
+  operators3d.py   fields (nz,ny,nx); ux(nz,ny,nx+1), uy(nz,ny+1,nx), uz(nz+1,ny,nx);
+                   7-point Laplacian, 3-component gradient, face_avg/face_diff(axis),
+                   upwind(axis), mac_flux/mac_divergence(axis), 6-neighbour
+                   extrapolation, 6-connected parcel labelling
+  poisson3d.py     dctn3/idctn3, poisson_neumann3, apply_variable (6 faces),
+                   cg_helmholtz3, solve_pressure3, solve_pressure_dirichlet3
+  config3d.py      BodyConfig3D(radius, depth, z_start, rho_solid, pen, sharp, lid)
+                   CaseConfig3D(...) with the no_prepcorr/gravity guard
+  solver3d.py      ModelH3D: CSF/kort force, 6 stress components, MAC face momentum,
+                   6-face solid_bc, ghost-fluid incremental pressure, penalty force,
+                   moving plate, force integral with 4/3 pi R^3, phi_fix, per-parcel
+                   gas relaxation
+  benchmarks3d.py  laplace_case3d, hydrostatic_case3d, piston_case3d, bubble_rise3d
+
+Kernel checks
+  dctn3 vs scipy.fft.dctn(type=2, norm="ortho")      4.9e-15
+  idctn3(dctn3(x)) vs x                              1.0e-14
+  Neumann Poisson residual                           8.7e-15
+  cg_helmholtz3 recovers a known field               1.3e-11
+  MAC divergence / face gradient adjoint identity    < 1e-10 (test)
+
+B1-3D  Laplace law for a sphere: dp / (2 sigma / R)
+  R=12 eta=3 78^3   1.0671     dp=0.0035570  ref=0.0033333
+  R=12 eta=2 78^3   1.0276     dp=0.0034253  ref=0.0033333
+  R=10 eta=2 78^3   1.0419     dp=0.0041676  ref=0.0040000
+  R=16 eta=3 96^3   1.0330     dp=0.0025826  ref=0.0025000
+  (factor 2 because R1 = R2 = R; error falls as eta/R decreases)
+
+B4-3D  Piston compression, side=6, U=0.06, V0=738 (3600 columns)
+   t       V        geometric   p_EOS     p_EOS/iso   u_bulk    Mg
+   10   716.51      716.40     0.085670     0.998     -0.0600   1846.50
+   50   642.11      642.00     0.097600     0.994     -0.0600   1846.50
+  100   522.11      522.00     0.117790     0.992     -0.0600   1846.50
+  gas inventory drift 0.0000 %; plate speed reproduced to 4 digits.
+  (2-D version with the same band relaxation: p_EOS/iso 0.998 -> 0.992 over the
+   same compression, was 0.78-0.84 before the fix, V(t) unchanged.)
+
+B6-3D  Buoyant pocket, R=4, 40x20x20, g=5e-3, free surface above
+  liquid drift 0.0000 %, gas drift 0.0000 %
+  zc: 13.331 (t=2.5) -> 13.624 (t=45);  vz: 0.0100 -> 0.0148, monotone
+  Stokes reference 2 drho g R^2/(9 mu) = 0.5, viscous time R^2/nu = 800
+  => direction, acceleration and inventories established; terminal speed open.
+
+Bugs found and fixed during the port
+  1. cg_helmholtz3 returned the zero vector: apply_variable already carries
+     -beta*q, so the EOS shift was assembled with the wrong sign, d.A.d < 0 and
+     the loop broke immediately. A closed pocket then never built pressure.
+  2. Ghost-fluid projection diverged (p ~ 1e23 in one step) when a liquid cell
+     was boxed in by solid faces (deg ~ 0): such cells are now detected, frozen,
+     and the right-hand side is made compatible before iterating.
+  3. Wall masks were built on the cell grid; ux has nx+1 entries, so they must be
+     built on the face average.
+  4. Four-operand einsum for the three-axis DCT tried to allocate 1.8 TB; three
+     successive tensordot calls are used instead.
+  5. Gas relaxation only equilibrated fg > 0.75, so the interface band hoarded
+     mass and the core pressure lagged isothermal by 16-22 %. Relaxing the whole
+     connected band (labels still seeded on the dense core) fixes it in 2-D and
+     3-D without touching V(t).
+
+Tests: 17 passed (8 two-dimensional + 9 three-dimensional) in 329 s.
+
+Cost on 2 CPU cores: 48x20x20 0.09 s/step, 78^3 ~0.9 s/step, 96^3 ~2.0 s/step.
