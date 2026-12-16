@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "base_commit": "51385be4b55df8d8db52204a683a35c7b44d7b10",
+  "observed_main": "c5a05b7435606149f7914958ad16e61f374372e1",
+  "top_level_directory_changes": {
+    "added": [],
+    "retired": []
+  },
+  "case": "benchmarks/verified/permeability3d",
+  "runner": {
+    "path": "benchmarks/verified/permeability3d/run.py",
+    "original_git_blob": "43fb76f39342061169ddc53838704d8dc8f5247d",
+    "original_sha256": "d630dcc96e41a285cc5551ac157bdbff5e460c260021065fdc6d65a1b0d87214",
+    "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/51385be4b55df8d8db52204a683a35c7b44d7b10/benchmarks/verified/permeability3d/run.py",
+    "maintained_import": "tensorlbm from an installed package or PYTHONPATH=src",
+    "historical_solver_commit": "cf5709db3c2bba273c64807e721071de110627d1",
+    "function_ast_comparison": "Identical before and after"
+  },
+  "updated_reproduction_instructions": {
+    "path": "benchmarks/verified/permeability3d/README.md",
+    "original_git_blob": "f0b95ad3a44bd16570edc1bb5c2bcde282f1531d",
+    "original_sha256": "e5c75033d8d169c2c58267f9005e740e5c3a5b72c728c2936b37f848cbf16d86"
+  },
+  "verification": {
+    "compatibility_cpu": {
+      "command": "PYTHONPATH=src python benchmarks/verified/permeability3d/run.py case --phi 0.343 --n 24 --force-scale 10 --max-steps 8000 --device cpu --tag compatibility --out-dir outputs/permeability3d-compatibility",
+      "steps_run": 8000,
+      "steady_detected": true,
+      "K_sim": 13.576707701783793,
+      "K_table": 15.402,
+      "relative_error": 0.1344429252149535,
+      "maximum_mass_drift": 7.791871276863205e-05,
+      "scope": "N=24 is outside the preregistered grid ladder. This run verifies the entry point and recorded source provenance."
+    },
+    "archived_cases": {
+      "command": "python benchmarks/verified/permeability3d/verify.py benchmarks/verified/permeability3d",
+      "checks": 54,
+      "failures_before": 6,
+      "failures_after": 6,
+      "unresolved": [
+        "No formal case artifacts for the dilute fractions 0.125 and 0.216 in the tracked archive. The N=64 files are also absent at both #372 and #378 heads.",
+        "Both aggregate verdicts in result.json differ from recomputation over the available archive.",
+        "Both preregistration note hashes differ from the historical chain.",
+        "The legacy --smoke mode can terminate with an empty measurement window. Its sampling and termination rules are unchanged."
+      ]
+    }
+  }
+}

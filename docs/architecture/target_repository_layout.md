@@ -671,6 +671,10 @@ The [IBM force campaign ledger](migrations/ibm-force-campaign-tools-2026-11-24.j
 locates the archived sphere and curved-boundary force runners beside their
 verification index and keeps the published report paths stable.
 
+The [3-D permeability source authority ledger](migrations/permeability3d-source-authority-2026-12-17.json) records the
+canonical runner, an actual CPU compatibility run, and the outstanding gaps in
+the original campaign archive.
+
 The [KPI, AA pattern and sparse permeability audit ledger](migrations/kpi-aa-sparse-audit-docs-2026-11-27.json) archives three historical audit folders, links the two identifiable cases and records missing original artifacts without changing numerical acceptance.
 
 The [Blasius development-runner ledger](migrations/blasius-dev-runner-retirement-2026-11-22.json)
