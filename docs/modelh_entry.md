@@ -220,11 +220,13 @@ box without one has *no* hydrostatic gradient, hence no buoyancy at all), the
 inventory stays put to `0.0000 %`, the pocket rises monotonically, and the gas
 pressure is reported from the cell-local EOS.
 
-The rise speed is *not* yet validated: at `R = 4`, `Delta rho = 0.5`, `g = 5e-3`,
-`mu = 0.02` the Stokes speed is `2 Delta rho g R^2 / (9 mu) ~ 0.5`, while the
-measured `vz` after `t = 200` is two orders of magnitude smaller. The viscous time
-`R^2 / nu = 800` is far longer than the runs completed so far, so this is stated as
-an open quantitative gap rather than a validated benchmark.
+The rise speed is *not* yet validated. At `R = 4`, `Delta rho = 0.5`, `g = 5e-3`,
+`mu = 0.02` the Stokes speed is `2 Delta rho g R^2 / (9 mu) ~ 0.5`; the measured
+`vz` grows from `0.010` to `0.015` between `t = 12` and `t = 45` (still
+accelerating), i.e. 30x below Stokes at the longest run completed. The viscous time
+`R^2 / nu = 800` is far longer than the 45 time units simulated, so what is
+established is the direction, the monotone acceleration and the exact inventory;
+the terminal speed is an open quantitative gap, not a validated benchmark.
 
 ### Cost
 
