@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 
-def full_domain(steps, exterior=False, product=None):
+def full_domain(steps, exterior=False, product=None, return_rule=None):
     """Small independent full-box reference, without midplane reflection.
 
     In the short test the force stencil cannot see any outer boundary.
@@ -92,6 +92,8 @@ def full_domain(steps, exterior=False, product=None):
                 (2 * f[j, wet] + 2 * (h * h - 1) * f[other, wet] - h * (h - 1) * incoming)
                 / (h * (1 + h)),
             )
+            if return_rule is not None:
+                back = return_rule(h, f[j, wet], near, far, f[other, wet], incoming)
             force += c[0] * np.sum(f[j, wet] + back)
             g[other, wet] = back
         forces.append(force)

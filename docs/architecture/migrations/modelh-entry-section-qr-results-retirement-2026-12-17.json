@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "base_commit": "db939e2a1ac1771a60c202fe3a800a53b0f4ab94",
-  "base_tree": "864cbdc0b4c87a0f189b11c8487c8362a42c8749",
+  "base_commit": "72feea697b96efc1064bd2de0cf72b0c1ce5c0fc",
+  "base_tree": "672429f33c584a4bcfb02da7a6a0a586128561d9",
   "main_top_level_directories": [
     ".github",
     "app",
@@ -75,6 +75,7 @@
   },
   "verification": {
     "source_change": "Formatting, ordered imports, explicit existing alias and unused local names. No solver equations changed.",
-    "scientific_replay": "The audit preserves the original Section Q and R observations. Scientific replay is separate."
+    "scientific_replay": "The audit preserves the original Section Q and R observations. Scientific replay is separate.",
+    "report_source_revision": "db939e2a1ac1771a60c202fe3a800a53b0f4ab94"
   }
 }
