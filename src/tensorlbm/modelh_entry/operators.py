@@ -24,46 +24,30 @@ def pad_edge(a: torch.Tensor) -> torch.Tensor:
     input, so the pad is built with clamped index selects.
     """
     ny, nx = a.shape
-    iy = torch.cat(
-        [
-            torch.zeros(1, dtype=torch.long, device=a.device),
-            torch.arange(ny, device=a.device),
-            torch.full((1,), ny - 1, dtype=torch.long, device=a.device),
-        ]
-    )
-    ix = torch.cat(
-        [
-            torch.zeros(1, dtype=torch.long, device=a.device),
-            torch.arange(nx, device=a.device),
-            torch.full((1,), nx - 1, dtype=torch.long, device=a.device),
-        ]
-    )
+    iy = torch.cat([torch.zeros(1, dtype=torch.long, device=a.device),
+                    torch.arange(ny, device=a.device),
+                    torch.full((1,), ny - 1, dtype=torch.long, device=a.device)])
+    ix = torch.cat([torch.zeros(1, dtype=torch.long, device=a.device),
+                    torch.arange(nx, device=a.device),
+                    torch.full((1,), nx - 1, dtype=torch.long, device=a.device)])
     return a.index_select(0, iy).index_select(1, ix)
 
 
 def pad_y(a: torch.Tensor) -> torch.Tensor:
     """Replicate pad in y only (``(ny, nx) -> (ny+2, nx)``)."""
     ny = a.shape[0]
-    iy = torch.cat(
-        [
-            torch.zeros(1, dtype=torch.long, device=a.device),
-            torch.arange(ny, device=a.device),
-            torch.full((1,), ny - 1, dtype=torch.long, device=a.device),
-        ]
-    )
+    iy = torch.cat([torch.zeros(1, dtype=torch.long, device=a.device),
+                    torch.arange(ny, device=a.device),
+                    torch.full((1,), ny - 1, dtype=torch.long, device=a.device)])
     return a.index_select(0, iy)
 
 
 def pad_x(a: torch.Tensor) -> torch.Tensor:
     """Replicate pad in x only (``(ny, nx) -> (ny, nx+2)``)."""
     nx = a.shape[1]
-    ix = torch.cat(
-        [
-            torch.zeros(1, dtype=torch.long, device=a.device),
-            torch.arange(nx, device=a.device),
-            torch.full((1,), nx - 1, dtype=torch.long, device=a.device),
-        ]
-    )
+    ix = torch.cat([torch.zeros(1, dtype=torch.long, device=a.device),
+                    torch.arange(nx, device=a.device),
+                    torch.full((1,), nx - 1, dtype=torch.long, device=a.device)])
     return a.index_select(1, ix)
 
 
@@ -153,33 +137,75 @@ def upwind_y(a: torch.Tensor, u: torch.Tensor) -> torch.Tensor:
     return u * torch.where(u > 0, dm, dp)
 
 
-def mac_flux(ph: torch.Tensor, u: torch.Tensor, axis: int, reverse: bool = False) -> torch.Tensor:
-    """Face flux ``phi u``.
+def _rep_pad(a: torch.Tensor, axis: int, k: int = 3) -> torch.Tensor:
+    """Replicate-pad ``k`` cells on both sides of ``axis``."""
+    n = a.shape[axis]
+    lo = a.narrow(axis, 0, 1)
+    hi = a.narrow(axis, n - 1, 1)
+    return torch.cat([lo] * k + [a] + [hi] * k, dim=axis)
 
-    ``reverse=True`` takes the downwind value; that is the MacCormack corrector
-    of :meth:`ModelH2D.advance_phi`, not an error.
+
+def _weno5_left(ph: torch.Tensor, axis: int) -> torch.Tensor:
+    """Fifth-order WENO reconstruction of each face value from the left."""
+    n = ph.shape[axis]
+    p = _rep_pad(ph, axis, 3)
+    v1 = p.narrow(axis, 0, n + 1)
+    v2 = p.narrow(axis, 1, n + 1)
+    v3 = p.narrow(axis, 2, n + 1)
+    v4 = p.narrow(axis, 3, n + 1)
+    v5 = p.narrow(axis, 4, n + 1)
+    q0 = (2.0 * v1 - 7.0 * v2 + 11.0 * v3) / 6.0
+    q1 = (-v2 + 5.0 * v3 + 2.0 * v4) / 6.0
+    q2 = (2.0 * v3 + 5.0 * v4 - v5) / 6.0
+    b0 = (13.0 / 12.0) * (v1 - 2.0 * v2 + v3) ** 2 + 0.25 * (v1 - 4.0 * v2 + 3.0 * v3) ** 2
+    b1 = (13.0 / 12.0) * (v2 - 2.0 * v3 + v4) ** 2 + 0.25 * (v2 - v4) ** 2
+    b2 = (13.0 / 12.0) * (v3 - 2.0 * v4 + v5) ** 2 + 0.25 * (3.0 * v3 - 4.0 * v4 + v5) ** 2
+    eps = 1e-6
+    a0 = 0.1 / (eps + b0) ** 2
+    a1 = 0.6 / (eps + b1) ** 2
+    a2 = 0.3 / (eps + b2) ** 2
+    return (a0 * q0 + a1 * q1 + a2 * q2) / (a0 + a1 + a2)
+
+
+def weno5_faces(ph: torch.Tensor, axis: int):
+    """``(left, right)`` face values of ``ph`` along ``axis``, both ``n+1`` long."""
+    left = _weno5_left(ph, axis)
+    flip = torch.flip(ph, [axis])
+    right = torch.flip(_weno5_left(flip, axis), [axis])
+    return left, right
+
+
+def mac_flux(ph: torch.Tensor, u: torch.Tensor, axis: int, reverse: bool = False,
+             order: int = 5) -> torch.Tensor:
+    """Face flux ``phi u`` along ``axis``.
+
+    ``order=1`` is the old first-order upwind value, and the only path in which
+    ``reverse`` (the downwind value) still means anything -- it existed for the
+    MacCormack corrector.  ``order=5`` reconstructs the upwind value with WENO5,
+    which removes the ``u dx (1-|C|)/2`` numerical diffusion of the first-order
+    flux without any anti-diffusion term.
     """
-    if axis == 1:
-        f = torch.zeros((ph.shape[0], ph.shape[1] + 1), dtype=ph.dtype, device=ph.device)
-        ul = u[:, 1:-1]
-        lo, hi = ph[:, :-1], ph[:, 1:]
+    n = u.shape[axis]
+    shape = list(ph.shape)
+    shape[axis] = n
+    f = torch.zeros(shape, dtype=ph.dtype, device=ph.device)
+    ul = u.narrow(axis, 1, n - 2)
+    lo = ph.narrow(axis, 0, n - 2)
+    hi = ph.narrow(axis, 1, n - 2)
+    if order <= 1:
         up = torch.where(ul > 0, hi, lo) if reverse else torch.where(ul > 0, lo, hi)
-        f[:, 1:-1] = ul * up
-        return f
-    f = torch.zeros((ph.shape[0] + 1, ph.shape[1]), dtype=ph.dtype, device=ph.device)
-    ul = u[1:-1, :]
-    lo, hi = ph[:-1, :], ph[1:, :]
-    up = torch.where(ul > 0, hi, lo) if reverse else torch.where(ul > 0, lo, hi)
-    f[1:-1, :] = ul * up
+    else:
+        fl, fr = weno5_faces(ph, axis)
+        up = torch.where(ul > 0, fl.narrow(axis, 1, n - 2), fr.narrow(axis, 1, n - 2))
+    f.narrow(axis, 1, n - 2).copy_(ul * up)
     return f
 
 
-def mac_divergence(
-    ph: torch.Tensor, uxf: torch.Tensor, uyf: torch.Tensor, reverse: bool = False
-) -> torch.Tensor:
+def mac_divergence(ph: torch.Tensor, uxf: torch.Tensor, uyf: torch.Tensor,
+                   reverse: bool = False, order: int = 5) -> torch.Tensor:
     """Conservative ``div(phi u)`` on the MAC cell."""
-    fx = mac_flux(ph, uxf, 1, reverse)
-    fy = mac_flux(ph, uyf, 0, reverse)
+    fx = mac_flux(ph, uxf, 1, reverse, order)
+    fy = mac_flux(ph, uyf, 0, reverse, order)
     return (fx[:, 1:] - fx[:, :-1]) + (fy[1:, :] - fy[:-1, :])
 
 
@@ -188,7 +214,8 @@ def cell_divergence(ux: torch.Tensor, uy: torch.Tensor) -> torch.Tensor:
     return (ux[:, 1:] - ux[:, :-1]) + (uy[1:, :] - uy[:-1, :])
 
 
-def extrapolate_into_mask(field: torch.Tensor, mask: torch.Tensor, sweeps: int = 4) -> torch.Tensor:
+def extrapolate_into_mask(field: torch.Tensor, mask: torch.Tensor,
+                          sweeps: int = 4) -> torch.Tensor:
     """Copy ``field`` from the fluid side into ``mask`` by repeated neighbour means.
 
     Used for ``phi`` inside solids and for the pressure used in the body-force
@@ -205,8 +232,8 @@ def extrapolate_into_mask(field: torch.Tensor, mask: torch.Tensor, sweeps: int =
             q = pad_edge(out * w)
             r = pad_edge(w)
             ny, nx = out.shape
-            num = num + q[1 + dy : 1 + dy + ny, 1 + dx : 1 + dx + nx]
-            den = den + r[1 + dy : 1 + dy + ny, 1 + dx : 1 + dx + nx]
+            num = num + q[1 + dy:1 + dy + ny, 1 + dx:1 + dx + nx]
+            den = den + r[1 + dy:1 + dy + ny, 1 + dx:1 + dx + nx]
         ok = mask & (den > 0)
         out = torch.where(ok, num / torch.clamp(den, min=1e-9), out)
         w = torch.where(ok, torch.zeros_like(w), w)
