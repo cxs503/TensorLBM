@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "base_commit": "995c0f6aa8b152d3cde2f9223b1cf42dcbf185e4",
+  "base_tree": "2ec78de28db3ee5fdc01ed39bd431a1950e5f962",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_before": 214,
+  "scripts_tracked_after": 213,
+  "entry": {
+    "original": {
+      "path": "scripts/emit_xval_report.py",
+      "git_mode": "100644",
+      "git_blob": "56c1476f458d13e0e62372b79dbb427a12894add",
+      "sha256": "254aa1a35b324097c31b43551f6770423bea09ff88713c23328edbb13ac8060b",
+      "bytes": 13217
+    },
+    "new_path": "development/audit/m17995/emit_xval_report.py",
+    "current_sha256": "024dddcfc17ad30c31dd6f8d075817bbf464bbc8c6a644483cc2ed80cac4b4d6",
+    "current_bytes": 13382
+  },
+  "retained_files": [
+    {
+      "path": "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/results.json",
+      "git_mode": "100644",
+      "git_blob": "5dbac403f8731410f2d059e5bacb9391e297aad8",
+      "sha256": "f392d74e4866221283ea3fe396aaf5334583df5e609453c8c1b19b3d6eaf7ace",
+      "bytes": 6436
+    },
+    {
+      "path": "docs/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED.md",
+      "git_mode": "100644",
+      "git_blob": "b09a9d1a02182925fae8c575234bd24909bedad6",
+      "sha256": "050e38ee716202ccb0a071218b2ee3ddeb3d27963ab67ef304e6a964364720b2",
+      "bytes": 6020
+    },
+    {
+      "path": "scripts/aggregate_xval_partial.py",
+      "git_mode": "100644",
+      "git_blob": "b7505178d303df678c9bdf44db71c43cafda4b10",
+      "sha256": "0a427f10e2ca301edbc825f66b25810d2f1d68add0e66528adc666c08f566db9",
+      "bytes": 4596
+    }
+  ],
+  "compatibility": {
+    "published_report": "docs/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED.md",
+    "pinned_original_runner": "https://github.com/cxs503/TensorLBM/blob/995c0f6aa8b152d3cde2f9223b1cf42dcbf185e4/scripts/emit_xval_report.py",
+    "replay": "python development/audit/m17995/emit_xval_report.py --dry-run",
+    "explicit_output": "--out <directory>",
+    "default_output": "outputs/historical/m17995/",
+    "dependencies": [
+      "Python standard library",
+      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/results.json"
+    ],
+    "retained_reducer_inputs_missing": [
+      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/decomposed_*.pt",
+      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/fields_*.pt"
+    ],
+    "missing_original_figure_inputs": [
+      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/figs/fig1_tgv_decay.png",
+      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/figs/fig2_error_vs_analytic.png",
+      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/figs/fig3_transport_cost.png",
+      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/figs/fig4_field_identity.png"
+    ],
+    "reference_scan": "Only the published report generator attribution and self references use the original script path. No call sites were found on this base."
+  },
+  "verification": {
+    "offline_pair": "Both exact original and relocated commands used --dry-run and the same tracked results JSON. No external publication or authentication was invoked.",
+    "standard_output_identical": true,
+    "generated_payload_sha256": "d81d5f8b9cdd3c0f2a608ff356dd29f95719bc2d3e70ee87c7fd24ca99e15d81",
+    "rendered_markdown_sha256_after_normalizing_generator_path": "050e38ee716202ccb0a071218b2ee3ddeb3d27963ab67ef304e6a964364720b2",
+    "figures_read": 0,
+    "published_report_keeps_original_bytes": true,
+    "mpi_or_scientific_rerun": "not_performed"
+  }
+}
