@@ -172,7 +172,6 @@ def _d2q9_d2q5():
     from .d2q9 import equilibrium, macroscopic
     from .solver import stream
     from .thermal import (
-        W5,
         buoyancy_force,
         collide_bgk_force,
         pre_streaming_bounce_back,
@@ -185,7 +184,6 @@ def _d2q9_d2q5():
         "equilibrium": equilibrium,
         "macroscopic": macroscopic,
         "stream": stream,
-        "W5": W5,
         "buoyancy_force": buoyancy_force,
         "collide_bgk_force": collide_bgk_force,
         "pre_streaming_bounce_back": pre_streaming_bounce_back,
@@ -207,8 +205,9 @@ def wall_mask(ny: int, nx: int, device=None):
 
 def temperature_boundaries(g, t_hot: float, t_cold: float):
     """Bottom hot / top cold anti-bounce-back Dirichlet rows (half-way walls)."""
-    L = _d2q9_d2q5()
-    w = L["W5"].to(g.device)
+    from .thermal import _w5_for
+
+    w = _w5_for(g.dtype, g.device)
     g = g.clone()
     g[3, 0, :] = -g[4, 0, :] + 2.0 * w[3] * t_hot  # bottom, wall at y = -1/2
     g[4, -1, :] = -g[3, -1, :] + 2.0 * w[4] * t_cold  # top, wall at y = ny - 1/2

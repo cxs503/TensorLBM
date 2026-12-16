@@ -61,6 +61,9 @@ __all__ = [
 
 NU_TUBE_DEVELOPED = 3.6568
 
+# D2Q5 quadrature evaluated at the precision of the NumPy solver.
+_D2Q5_WEIGHTS = (1.0 / 3.0, 1.0 / 6.0, 1.0 / 6.0, 1.0 / 6.0, 1.0 / 6.0)
+
 
 # ===========================================================================
 # exact series solution (Graetz / Shah-London)
@@ -334,7 +337,7 @@ def graetz_lbm(
 
     The solver is a NumPy mirror of the library's D2Q5 kernels
     (:func:`tensorlbm.thermal.temperature_equilibrium` /
-    ``collide_thermal_bgk``, weights :data:`tensorlbm.thermal.W5`,
+    ``collide_thermal_bgk``, native FP64 D2Q5 weights,
     ``alpha = c_s^2 (tau - 1/2) = (tau - 1/2)/3``); the mirror is checked
     element-wise against the torch kernels in ``tests/test_cht.py``
     (``test_graetz_lbm_kernel_matches_library``), so the two cannot drift.  The
@@ -354,9 +357,7 @@ def graetz_lbm(
     requested axial stations in the same ``x* = alpha x/(u_m D²)``
     parameterisation as :func:`graetz_exact`.
     """
-    from .thermal import W5 as _W5
-
-    w = np.asarray(_W5, dtype=np.float64)  # (5,)
+    w = np.asarray(_D2Q5_WEIGHTS, dtype=np.float64)
     wb = w.reshape(5, 1, 1)
     c = np.array([[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]], dtype=np.float64)
 
