@@ -34,7 +34,7 @@ struct Cell{
     std::vector<std::pair<int,int>> halo;
     std::vector<Edge> edges;
     State u,v,du,dv;
-    Cell(int side,double radius,double load):l(side),p(side+2),n(p*p*p),drive(load){
+    Cell(int side,double radius,double load,double dx=0,double dy=0,double dz=0):l(side),p(side+2),n(p*p*p),drive(load){
         for(auto s:{&u,&v,&du,&dv})for(auto &k:*s)k.assign(n,0.);
         Dual R(radius,1);
         for(int k=0;k<p;k++)for(int j=0;j<p;j++)for(int i=0;i<p;i++){
@@ -42,7 +42,7 @@ struct Cell{
             auto wrap=[&](int h){return (h+l-1)%l+1;};
             int src=wrap(i)+p*(wrap(j)+p*wrap(k));
             if(src!=b){halo.emplace_back(b,src);continue;}
-            double X=i-.5-.5*l,Y=j-.5-.5*l,Z=k-.5-.5*l;
+            double X=i-.5-.5*l-dx,Y=j-.5-.5*l-dy,Z=k-.5-.5*l-dz;
             Dual r=X*X+Y*Y+Z*Z-R*R;
             if(r.v<=0){solid.push_back(b);continue;}
             for(int a=1;a<19;a++){
@@ -108,13 +108,18 @@ struct Cell{
 }
 int main(int argc,char** argv){
     using namespace sphere;
-    if(argc!=6)return 2;
+    if(argc!=6&&argc!=9)return 2;
+    double shift[3]={};
+    if(argc==9)for(int j=0;j<3;j++){
+        shift[j]=std::stod(argv[6+j]);
+        if(!(std::abs(shift[j])<=.5))return 2;
+    }
     int l=std::stoi(argv[1]),steps=std::stoi(argv[3]),ad=std::stoi(argv[4]);
     double r=std::stod(argv[2]),load=std::stod(argv[5]);
     if(l<12||l>64||!(r>1&&r<.3*l)||steps<=0||steps>100*l*l||
         !(std::abs(load)<=.01)||(ad!=0&&ad!=1))return 2;
     int N=l*l*l;
-    Cell m(l,r,load/N);
+    Cell m(l,r,load/N,shift[0],shift[1],shift[2]);
     int nf=N-int(m.solid.size()),lower=0;
     double gap=1;
     for(auto L:m.edges){lower+=L.h.v<1;gap=std::min(gap,std::abs(L.h.v-1));}
