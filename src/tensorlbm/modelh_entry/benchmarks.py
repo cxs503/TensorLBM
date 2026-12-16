@@ -339,6 +339,93 @@ def _save_frame(fg, t: float, h_over_d, out: str, tag: str) -> None:
     plt.close(fig)
 
 
+# ---------------------------------------------------------------------------- V5 (2-D)
+@dataclass(frozen=True)
+class DamPoint:
+    t: float
+    tau: float
+    front: float
+    x_star: float
+    gas_volume: float
+    gas_drift_percent: float
+
+
+@dataclass(frozen=True)
+class DamBreakResult:
+    nx: int
+    ny: int
+    a: float
+    h: float
+    points: List[DamPoint]
+    liquid_drift_percent: float
+
+
+def dambreak_case(nx: int = 120, ny: int = 60, a: float = 20.0, h: float = 40.0,
+                  steps: int = 6000, every: int = 100, dt: float = 0.05,
+                  eta: float = 3.0, sigma: float = 0.02, nu: float = 0.001,
+                  rho_g: float = 0.5, gravity: float = 1e-3,
+                  adv_order: int = 5, snap_dir: Optional[str] = None,
+                  snap_every: int = 150) -> DamBreakResult:
+    """Collapse of a rectangular column (Martin & Moyce configuration).
+
+    A column ``a`` wide and ``h`` tall is released into a dry bed; the run reports
+    the leading-edge position in the classical non-dimensionalisation
+    ``tau = t sqrt(2g/a)``, ``X* = x_front / a``.
+
+    Reported here, because they are checkable without an experiment:
+      * monotone front, no reversal;
+      * gas inventory constant;
+      * the 1-D wave speed ``X*/tau`` settling to a plateau rather than drifting.
+
+    The Martin & Moyce measurements themselves are not embedded as a table -- a
+    remembered table is not a benchmark.  Whoever runs this against the paper
+    should load the digitised points, not compare to a remembered constant.
+    """
+    case = CaseConfig(nx=nx, ny=ny,
+                      fluid=FluidConfig(rho_l=1.0, rho_g=rho_g, nu_l=nu, nu_g=nu,
+                                        sigma=sigma, eta=eta, mobility=0.02),
+                      body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6),
+                      gas=GasEOSConfig(enabled=True, couple=True, dirichlet=True, relax=0.3),
+                      numerics=NumericsConfig(dt=dt, gravity=gravity, solid_bc=1,
+                                              no_prepcorr=False, phi_fix=True,
+                                              phi_fix_mode="normal", adv_order=adv_order))
+    s = ModelH2D(case)
+    d = torch.minimum(a - s.X, h - s.Y)
+    s.phi = torch.tanh(d / eta)
+    s.enable_gas_eos()
+    s.p = hydrostatic_pressure(s)
+    s.phi0 = float(s.liquid_volume())
+    vg0 = float(torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0).sum())
+    mg0 = float(s.mg.sum())
+    scale = (2.0 * gravity / a) ** 0.5
+
+    pts: List[DamPoint] = []
+    for k in range(1, steps + 1):
+        s.step()
+        if snap_dir is not None and k % snap_every == 0:
+            # Snapshots are independent of ``every``: the movie needs many frames,
+            # the diagnostics only a few.
+            vgs = torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0)
+            rows_ = s.phi[2, :]
+            idx_ = torch.nonzero(rows_ > 0.0).flatten()
+            fr_ = float(s.X[2, idx_[-1]]) if idx_.numel() else 0.0
+            _save_frame(vgs, k * dt, fr_ / a, out=snap_dir, tag="d_%05d" % k)
+        if k % every:
+            continue
+        row = s.phi[2, :]
+        idx = torch.nonzero(row > 0.0).flatten()
+        front = float(s.X[2, idx[-1]]) if idx.numel() else 0.0
+        vg = torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0)
+        pts.append(DamPoint(t=round(k * dt, 2), tau=round(k * dt * scale, 3),
+                            front=round(front, 3), x_star=round(front / a, 3),
+                            gas_volume=round(float(vg.sum()), 2),
+                            gas_drift_percent=round(100.0 * (float(s.mg.sum()) / mg0 - 1.0), 4)))
+        if not bool(torch.isfinite(s.phi).all()):
+            break
+    return DamBreakResult(nx=nx, ny=ny, a=a, h=h, points=pts,
+                          liquid_drift_percent=s.mass_drift())
+
+
 def dump(obj, path: str) -> None:
     with open(path, "w") as fh:
         json.dump(asdict(obj), fh, indent=1)
