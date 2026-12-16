@@ -40,6 +40,15 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 # with one). Pin to a single thread for the solver-backed tests.
 torch.set_num_threads(1)
 ARTIFACTS = REPO_ROOT / "artifacts" / "mcmp_verify_bench"
+REPLAY_RESULTS = (
+    REPO_ROOT
+    / "development"
+    / "verification"
+    / "mcmp-verify-bench"
+    / "replays"
+    / "2026-12-16-51385be4"
+    / "results.json"
+)
 DOC = REPO_ROOT / "docs" / "MCMP_VERIFY_BENCH.md"
 
 
@@ -302,8 +311,8 @@ def test_report_is_rendered_from_json(tmp_path):
 
 
 def test_acceptance_numbers_in_results_json():
-    """The committed (full-protocol) results must satisfy the mission criteria."""
-    res = json.loads((ARTIFACTS / "results.json").read_text())
+    """The versioned full-protocol replay must satisfy the mission criteria."""
+    res = json.loads(REPLAY_RESULTS.read_text())
     assert res["protocol"]["quick"] is False, "acceptance numbers require a full run"
     lap = res["laplace"]
     assert len(lap["levels"]) >= 3, "at least three surface-tension levels are required"
@@ -418,8 +427,8 @@ def test_factor_scaling_leaves_the_acceptance_metric_invariant():
 
 
 def test_committed_sigmas_carry_the_2d_factor():
-    """Every committed case sigma must equal ``dp * R`` (2D), never ``dp R/2``."""
-    res = json.loads((ARTIFACTS / "results.json").read_text())
+    """Every replay case sigma must equal ``dp * R`` (2D), never ``dp R/2``."""
+    res = json.loads(REPLAY_RESULTS.read_text())
     lap = res["laplace"]
     assert lap["protocol"]["laplace_dims"] == 2, "the protocol must pin the dimension"
     for case in lap["cases"]:
