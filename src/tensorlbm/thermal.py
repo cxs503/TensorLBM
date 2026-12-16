@@ -64,7 +64,13 @@ def _normalized_weights_fp32(values: Sequence[float]) -> torch.Tensor:
 
 
 W5 = _normalized_weights_fp32([1.0 / 3.0, 1.0 / 6.0, 1.0 / 6.0, 1.0 / 6.0, 1.0 / 6.0])
+_W5_FP64 = torch.tensor([1.0 / 3.0, 1.0 / 6.0, 1.0 / 6.0, 1.0 / 6.0, 1.0 / 6.0], dtype=torch.float64)
 OPPOSITE5 = torch.tensor([0, 2, 1, 4, 3], dtype=torch.int64)
+
+
+def _w5_for(dtype: torch.dtype, device: torch.device) -> torch.Tensor:
+    """Use native FP64 weights without changing historical FP32/lower-precision behavior."""
+    return (_W5_FP64 if dtype == torch.float64 else W5).to(device=device)
 
 # physics 命名空间兼容别名（与 thermal3d 的 C_D3Q7 / W_D3Q7 同构）
 C_D2Q5 = C5
@@ -78,7 +84,7 @@ def temperature_equilibrium(T: torch.Tensor, ux: torch.Tensor, uy: torch.Tensor)
     """D2Q5 温度平衡分布 g_eq = w_i·T·(1 + 3·c_i·u)（advection-diffusion 一阶展开）。"""
     device = T.device
     c = C5.to(device)
-    w = W5.to(device).view(5, 1, 1)
+    w = _w5_for(T.dtype, device).view(5, 1, 1)
     cu = c[:, 0].view(5, 1, 1) * ux + c[:, 1].view(5, 1, 1) * uy
     return w * T.unsqueeze(0) * (1.0 + 3.0 * cu)
 
@@ -156,7 +162,7 @@ def apply_temperature_boundaries(g: torch.Tensor, t_hot: float, t_cold: float) -
       范围内，不参与能量账目。
     - 纯扩散 u=0 时全场均匀温度保持不动（tests/test_thermal.py 自洽测试）。
     """
-    w = W5.to(device=g.device, dtype=g.dtype)
+    w = _w5_for(g.dtype, g.device).to(dtype=g.dtype)
     w1, w2 = float(w[1]), float(w[2])
     # 非平衡修正项（取自 BC 前输入场：第一流体列未被任何壁规则修改）
     T1 = g[:, :, 1].sum(dim=0)  # 第一流体列温度
