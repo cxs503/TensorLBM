@@ -1,0 +1,25 @@
+[    0.0s] coexistence: 3 planar slab runs at n=96
+[   29.0s]   G=-2.5: rho1_liq=0.8822 rho1_gas=0.1369 flat_dp=1.97e-06 umax=0.0087
+[   29.0s]   G=-2.75: rho1_liq=0.9278 rho1_gas=0.0936 flat_dp=2.09e-07 umax=0.0150
+[   29.0s]   G=-3.0: rho1_liq=0.9566 rho1_gas=0.0662 flat_dp=-2.09e-07 umax=0.0211
+[   29.0s] laplace: 3 levels x 3 radii at n=96
+[   62.8s]   G=-2.5: sigma_origin=0.18938 max_rel_err=1.664% pass=True guards=[]
+[   62.8s]   G=-2.75: sigma_origin=0.20571 max_rel_err=1.079% pass=True guards=[]
+[   62.8s]   G=-3.0: sigma_origin=0.21282 max_rel_err=1.309% pass=True guards=[]
+[   62.8s] spurious currents: 9 runs
+[   85.5s]   n=48 G=-2.5: |u|max=1.0303e-02 Ca_sp=0.0097 w=2.6 guards=[]
+[   85.5s]   n=64 G=-2.5: |u|max=9.7480e-03 Ca_sp=0.0095 w=2.66 guards=[]
+[   85.5s]   n=96 G=-2.5: |u|max=9.3238e-03 Ca_sp=0.01 w=2.71 guards=[]
+[   85.5s]   n=48 G=-2.75: |u|max=1.7744e-02 Ca_sp=0.0147 w=2.13 guards=[]
+[   85.5s]   n=64 G=-2.75: |u|max=1.6374e-02 Ca_sp=0.0137 w=2.16 guards=[]
+[   85.5s]   n=96 G=-2.75: |u|max=1.5688e-02 Ca_sp=0.0132 w=2.2 guards=[]
+[   85.5s]   n=48 G=-3.0: |u|max=2.5725e-02 Ca_sp=0.0204 w=1.83 guards=[]
+[   85.5s]   n=64 G=-3.0: |u|max=2.3915e-02 Ca_sp=0.0191 w=1.85 guards=[]
+[   85.5s]   n=96 G=-3.0: |u|max=2.2793e-02 Ca_sp=0.0183 w=1.91 guards=[]
+[   85.5s] contact angle: analytic caps
+[   85.8s] interface thickness: analytic tanh profiles
+[   85.9s] guardrail map: out-of-window couplings
+[   96.4s]   G=-2.2: radius=None guards=['centre_not_liquid', 'no_crossing', 'not_converged']
+[   96.4s]   G=-2.3: radius=None guards=['centre_not_liquid', 'no_crossing']
+[   96.4s]   G=-3.5: radius=None guards=['non_finite_field', 'insufficient_profile']
+[   96.4s] wrote outputs/governance/mcmp-51385be4-full/results.json
