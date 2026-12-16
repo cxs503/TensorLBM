@@ -41,7 +41,12 @@ def test_planar_lift_round_trip_and_conserved_moments() -> None:
     d3_momentum = torch.einsum("qa,qzyx->azyx", c3, d3)
     torch.testing.assert_close(d3.sum(dim=0), d2.sum(dim=0))
     torch.testing.assert_close(d3_momentum[:2], d2_momentum)
-    assert torch.count_nonzero(d3_momentum[2]) == 0
+    # Check mirrored populations exactly. Mixing unrelated modes in einsum
+    # can leave a rounding residual even when every z contribution cancels.
+    z_plus = [5, 11, 12, 15, 16]
+    z_minus = [6, 13, 14, 17, 18]
+    assert torch.equal(C3[z_plus] * C3.new_tensor([1, 1, -1]), C3[z_minus])
+    assert torch.equal(d3[z_plus], d3[z_minus])
 
 
 @pytest.mark.parametrize("tau", (0.53, 0.68, 1.1))
