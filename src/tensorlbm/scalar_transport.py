@@ -310,7 +310,8 @@ def stream_scalar(
         raise ValueError("x_mode/y_mode must be 'periodic' or 'open'")
     ny, nx = g.shape[1], g.shape[2]
     device, dtype = g.device, g.dtype
-    key = (ny, nx, device.type, device.index, x_mode, y_mode)
+    # The cached mask uses g.dtype; otherwise a warm FP64 cache promotes FP32 output.
+    key = (ny, nx, device.type, device.index, dtype, x_mode, y_mode)
     if key not in _STREAM_CACHE:
         cx = _vec(CX_D2Q5, torch.long, device)
         cy = _vec(CY_D2Q5, torch.long, device)
