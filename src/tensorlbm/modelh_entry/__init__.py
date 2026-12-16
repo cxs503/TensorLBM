@@ -16,10 +16,20 @@ Public surface
     Reference cases returning frozen result objects.
 """
 
-from .benchmarks import (ClosureResult, HydrostaticResult, LaplaceResult, PistonPoint,
-                         PistonResult, closure_case, dump, hydrostatic_case,
-                         hydrostatic_pressure, laplace_case, piston_case)
-from .config import (BodyConfig, CaseConfig, FluidConfig, GasEOSConfig, NumericsConfig)
+from .benchmarks import (
+    ClosureResult,
+    HydrostaticResult,
+    LaplaceResult,
+    PistonPoint,
+    PistonResult,
+    closure_case,
+    dump,
+    hydrostatic_case,
+    hydrostatic_pressure,
+    laplace_case,
+    piston_case,
+)
+from .config import BodyConfig, CaseConfig, FluidConfig, GasEOSConfig, NumericsConfig
 from .solver import ModelH2D
 
 __all__ = [

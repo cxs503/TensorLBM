@@ -24,30 +24,46 @@ def pad_edge(a: torch.Tensor) -> torch.Tensor:
     input, so the pad is built with clamped index selects.
     """
     ny, nx = a.shape
-    iy = torch.cat([torch.zeros(1, dtype=torch.long, device=a.device),
-                    torch.arange(ny, device=a.device),
-                    torch.full((1,), ny - 1, dtype=torch.long, device=a.device)])
-    ix = torch.cat([torch.zeros(1, dtype=torch.long, device=a.device),
-                    torch.arange(nx, device=a.device),
-                    torch.full((1,), nx - 1, dtype=torch.long, device=a.device)])
+    iy = torch.cat(
+        [
+            torch.zeros(1, dtype=torch.long, device=a.device),
+            torch.arange(ny, device=a.device),
+            torch.full((1,), ny - 1, dtype=torch.long, device=a.device),
+        ]
+    )
+    ix = torch.cat(
+        [
+            torch.zeros(1, dtype=torch.long, device=a.device),
+            torch.arange(nx, device=a.device),
+            torch.full((1,), nx - 1, dtype=torch.long, device=a.device),
+        ]
+    )
     return a.index_select(0, iy).index_select(1, ix)
 
 
 def pad_y(a: torch.Tensor) -> torch.Tensor:
     """Replicate pad in y only (``(ny, nx) -> (ny+2, nx)``)."""
     ny = a.shape[0]
-    iy = torch.cat([torch.zeros(1, dtype=torch.long, device=a.device),
-                    torch.arange(ny, device=a.device),
-                    torch.full((1,), ny - 1, dtype=torch.long, device=a.device)])
+    iy = torch.cat(
+        [
+            torch.zeros(1, dtype=torch.long, device=a.device),
+            torch.arange(ny, device=a.device),
+            torch.full((1,), ny - 1, dtype=torch.long, device=a.device),
+        ]
+    )
     return a.index_select(0, iy)
 
 
 def pad_x(a: torch.Tensor) -> torch.Tensor:
     """Replicate pad in x only (``(ny, nx) -> (ny, nx+2)``)."""
     nx = a.shape[1]
-    ix = torch.cat([torch.zeros(1, dtype=torch.long, device=a.device),
-                    torch.arange(nx, device=a.device),
-                    torch.full((1,), nx - 1, dtype=torch.long, device=a.device)])
+    ix = torch.cat(
+        [
+            torch.zeros(1, dtype=torch.long, device=a.device),
+            torch.arange(nx, device=a.device),
+            torch.full((1,), nx - 1, dtype=torch.long, device=a.device),
+        ]
+    )
     return a.index_select(1, ix)
 
 
@@ -158,8 +174,9 @@ def mac_flux(ph: torch.Tensor, u: torch.Tensor, axis: int, reverse: bool = False
     return f
 
 
-def mac_divergence(ph: torch.Tensor, uxf: torch.Tensor, uyf: torch.Tensor,
-                   reverse: bool = False) -> torch.Tensor:
+def mac_divergence(
+    ph: torch.Tensor, uxf: torch.Tensor, uyf: torch.Tensor, reverse: bool = False
+) -> torch.Tensor:
     """Conservative ``div(phi u)`` on the MAC cell."""
     fx = mac_flux(ph, uxf, 1, reverse)
     fy = mac_flux(ph, uyf, 0, reverse)
@@ -171,8 +188,7 @@ def cell_divergence(ux: torch.Tensor, uy: torch.Tensor) -> torch.Tensor:
     return (ux[:, 1:] - ux[:, :-1]) + (uy[1:, :] - uy[:-1, :])
 
 
-def extrapolate_into_mask(field: torch.Tensor, mask: torch.Tensor,
-                          sweeps: int = 4) -> torch.Tensor:
+def extrapolate_into_mask(field: torch.Tensor, mask: torch.Tensor, sweeps: int = 4) -> torch.Tensor:
     """Copy ``field`` from the fluid side into ``mask`` by repeated neighbour means.
 
     Used for ``phi`` inside solids and for the pressure used in the body-force
@@ -189,8 +205,8 @@ def extrapolate_into_mask(field: torch.Tensor, mask: torch.Tensor,
             q = pad_edge(out * w)
             r = pad_edge(w)
             ny, nx = out.shape
-            num = num + q[1 + dy:1 + dy + ny, 1 + dx:1 + dx + nx]
-            den = den + r[1 + dy:1 + dy + ny, 1 + dx:1 + dx + nx]
+            num = num + q[1 + dy : 1 + dy + ny, 1 + dx : 1 + dx + nx]
+            den = den + r[1 + dy : 1 + dy + ny, 1 + dx : 1 + dx + nx]
         ok = mask & (den > 0)
         out = torch.where(ok, num / torch.clamp(den, min=1e-9), out)
         w = torch.where(ok, torch.zeros_like(w), w)

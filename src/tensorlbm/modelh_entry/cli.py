@@ -42,28 +42,49 @@ def _cmd_piston(args) -> None:
     r = piston_case(rows=args.rows, lid_velocity=args.speed, steps=args.steps)
     print("      t    lid   V_gas    rho_g    p_EOS  p0V0/V  ratio  u_bulk     Mg", flush=True)
     for p in r.points:
-        print("%7.1f %6.2f %7.2f %8.5f %8.5f %8.5f %6.3f %8.4f %8.2f"
-              % (p.t, p.lid, p.gas_volume, p.rho_g, p.p_eos,
-                 r.p0 * r.v0 / p.gas_volume, p.ratio, p.bulk_speed, p.gas_mass), flush=True)
-    print("V/V0=%.3f  p/p0=%.3f  gas mass drift %.4f%%"
-          % (r.points[-1].gas_volume / r.v0, r.points[-1].p_eos / r.p0,
-             r.mass_drift_percent), flush=True)
+        print(
+            "%7.1f %6.2f %7.2f %8.5f %8.5f %8.5f %6.3f %8.4f %8.2f"
+            % (
+                p.t,
+                p.lid,
+                p.gas_volume,
+                p.rho_g,
+                p.p_eos,
+                r.p0 * r.v0 / p.gas_volume,
+                p.ratio,
+                p.bulk_speed,
+                p.gas_mass,
+            ),
+            flush=True,
+        )
+    print(
+        "V/V0=%.3f  p/p0=%.3f  gas mass drift %.4f%%"
+        % (r.points[-1].gas_volume / r.v0, r.points[-1].p_eos / r.p0, r.mass_drift_percent),
+        flush=True,
+    )
     if args.out:
         dump(r, args.out)
 
 
 def _cmd_closure(args) -> None:
     r = closure_case(v0=args.v0, max_steps=args.steps, verbose=True)
-    print("V0=%.2f  Fr=%.2f We=%.1f Bo=%.1f  D=%.0f"
-          % (r.v0, r.fr, r.we, r.bo, r.diameter), flush=True)
-    print("prediction: h_p/d=%.2f (h_p=%.1f)  t_p=%.0f"
-          % (r.hp_prediction / r.diameter, r.hp_prediction, r.tp_prediction), flush=True)
+    print(
+        "V0=%.2f  Fr=%.2f We=%.1f Bo=%.1f  D=%.0f" % (r.v0, r.fr, r.we, r.bo, r.diameter),
+        flush=True,
+    )
+    print(
+        "prediction: h_p/d=%.2f (h_p=%.1f)  t_p=%.0f"
+        % (r.hp_prediction / r.diameter, r.hp_prediction, r.tp_prediction),
+        flush=True,
+    )
     if r.t_close is None:
         print("no closure detected in %d steps" % args.steps, flush=True)
     else:
-        print("closure: t=%.1f  h_p=%.1f (%.2f d)  V=%.1f  p=%.3f p0"
-              % (r.t_close, r.h_close, r.h_over_d, r.pocket_volume,
-                 r.pocket_pressure_ratio), flush=True)
+        print(
+            "closure: t=%.1f  h_p=%.1f (%.2f d)  V=%.1f  p=%.3f p0"
+            % (r.t_close, r.h_close, r.h_over_d, r.pocket_volume, r.pocket_pressure_ratio),
+            flush=True,
+        )
     for rec in r.trace[-8:]:
         print(rec, flush=True)
     if args.out:

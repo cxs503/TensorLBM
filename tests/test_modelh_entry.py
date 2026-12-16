@@ -13,13 +13,19 @@ digit the solver is meaningful at (``1e-9`` relative for the Laplace ratio).
 
 from __future__ import annotations
 
-import math
-
 import pytest
 import torch
 
-from tensorlbm.modelh_entry import (BodyConfig, CaseConfig, FluidConfig, GasEOSConfig,
-                                    ModelH2D, NumericsConfig, laplace_case, piston_case)
+from tensorlbm.modelh_entry import (
+    BodyConfig,
+    CaseConfig,
+    FluidConfig,
+    GasEOSConfig,
+    ModelH2D,
+    NumericsConfig,
+    laplace_case,
+    piston_case,
+)
 from tensorlbm.modelh_entry.operators import cell_divergence, connected_components
 from tensorlbm.modelh_entry.poisson import _apply_variable, dctn2, idctn2, poisson_neumann
 
@@ -28,8 +34,11 @@ def test_dct_matches_scipy():
     """The projection's spectral solve must be the same operator as scipy's DCT."""
     scipy_fft = pytest.importorskip("scipy.fft")
     x = torch.randn(9, 13, dtype=torch.float64)
-    assert torch.allclose(dctn2(x), torch.as_tensor(scipy_fft.dctn(x.numpy(), type=2, norm="ortho"),
-                                                   dtype=torch.float64), atol=1e-12)
+    assert torch.allclose(
+        dctn2(x),
+        torch.as_tensor(scipy_fft.dctn(x.numpy(), type=2, norm="ortho"), dtype=torch.float64),
+        atol=1e-12,
+    )
     assert torch.allclose(idctn2(dctn2(x)), x, atol=1e-12)
 
 
@@ -58,10 +67,13 @@ def test_laplace_law():
 
 def test_projection_is_divergence_free():
     """After a step of single-phase flow the discrete divergence is machine zero."""
-    case = CaseConfig(nx=32, ny=32,
-                      fluid=FluidConfig(rho_l=1.0, rho_g=1.0, nu_l=0.05, nu_g=0.05),
-                      body=BodyConfig(radius=0.0, depth=64.0, y_start=1e6),
-                      numerics=NumericsConfig(dt=0.02, gravity=0.0))
+    case = CaseConfig(
+        nx=32,
+        ny=32,
+        fluid=FluidConfig(rho_l=1.0, rho_g=1.0, nu_l=0.05, nu_g=0.05),
+        body=BodyConfig(radius=0.0, depth=64.0, y_start=1e6),
+        numerics=NumericsConfig(dt=0.02, gravity=0.0),
+    )
     s = ModelH2D(case)
     s.uy[-2, :] = -0.01
     s.step()
@@ -99,13 +111,16 @@ def test_connected_components_labels():
 
 
 def _piston_solver(rows: int = 4) -> ModelH2D:
-    case = CaseConfig(nx=rows, ny=60,
-                      fluid=FluidConfig(rho_l=1.0, rho_g=0.5, nu_l=0.02, nu_g=0.02,
-                                        sigma=0.0, eta=3.0, mobility=0.0),
-                      body=BodyConfig(radius=0.0, depth=120.0, y_start=1e6, lid=(40.0, -0.05)),
-                      gas=GasEOSConfig(enabled=True, couple=True, dirichlet=True, relax=0.3),
-                      numerics=NumericsConfig(dt=0.05, gravity=0.0, solid_bc=1,
-                                              no_prepcorr=True))
+    case = CaseConfig(
+        nx=rows,
+        ny=60,
+        fluid=FluidConfig(
+            rho_l=1.0, rho_g=0.5, nu_l=0.02, nu_g=0.02, sigma=0.0, eta=3.0, mobility=0.0
+        ),
+        body=BodyConfig(radius=0.0, depth=120.0, y_start=1e6, lid=(40.0, -0.05)),
+        gas=GasEOSConfig(enabled=True, couple=True, dirichlet=True, relax=0.3),
+        numerics=NumericsConfig(dt=0.05, gravity=0.0, solid_bc=1, no_prepcorr=True),
+    )
     s = ModelH2D(case)
     s.phi = torch.tanh((s.Y - 20.0) / s.fluid.eta)
     s.enable_gas_eos()
