@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [collision viscosity schedule CLI ledger](migrations/collision-viscosity-schedule-cli-placement-2026-12-16.json)
+places the shared audit under tools and records both registered campaigns and
+the two retained SUBOFF launchers.
+
 The [P482-N05 runner ledger](migrations/p482-collision-envelope-runner-2026-12-16.json)
 places the staged collision-stability runner with its registered case and records
 assembly compatibility using the original cached planes and measurements.

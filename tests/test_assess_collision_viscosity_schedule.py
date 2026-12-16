@@ -6,9 +6,7 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = (
-    Path(__file__).resolve().parents[1] / "scripts" / ("assess_collision_viscosity_schedule.py")
-)
+SCRIPT = Path(__file__).resolve().parents[1] / "tools" / "assess_collision_viscosity_schedule.py"
 SPEC = importlib.util.spec_from_file_location("viscosity_schedule", SCRIPT)
 MODULE = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None

@@ -14,3 +14,7 @@ Current related source paths are present in this checkout; they are **not** asse
 | [collision-viscosity-high-re-limit-r1.json](../../docs/evidence/collision-viscosity-high-re-limit-r1.json) | results | not declared | not declared |
 
 Original blob and SHA-256: [migration/ownership ledger](../../docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json).
+
+The shared [viscosity schedule CLI](../../tools/assess_collision_viscosity_schedule.py) runs the tracked
+operator audit. The [placement ledger](../../docs/architecture/migrations/collision-viscosity-schedule-cli-placement-2026-12-16.json) records the path
+change and the reduced CPU compatibility run.

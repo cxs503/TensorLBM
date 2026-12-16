@@ -21,3 +21,7 @@ Related registry IDs (not aliases): `benchmarks/pending/suboff_highre_resistance
 | [suboff-v37-native-float32-re1m-rejected-r1.json](../../docs/evidence/suboff-v37-native-float32-re1m-rejected-r1.json) | results | numerically_healthy_physical_reynolds_rejected | false |
 
 Original blob and SHA-256: [migration/ownership ledger](../../docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json).
+
+The shared [viscosity schedule CLI](../../tools/assess_collision_viscosity_schedule.py) runs the tracked
+operator audit. The [placement ledger](../../docs/architecture/migrations/collision-viscosity-schedule-cli-placement-2026-12-16.json) records the path
+change and the reduced CPU compatibility run.

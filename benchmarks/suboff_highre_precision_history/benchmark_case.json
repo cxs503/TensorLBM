@@ -16,7 +16,7 @@
     "current_acceptance": "not_evaluated"
   },
   "source": [
-    "scripts/assess_collision_viscosity_schedule.py",
+    "tools/assess_collision_viscosity_schedule.py",
     "scripts/assess_suboff_mixed_precision_pilot.py",
     "scripts/assess_suboff_resolved_reynolds_sensitivity.py",
     "scripts/benchmark_natural_kbc_compile.py",
