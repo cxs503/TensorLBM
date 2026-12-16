@@ -218,5 +218,6 @@ def test_surface_energy_equals_sigma():
     phi = np.tanh(s / eta)
     dphi = (1.0 - phi**2) / eta
     dens = f.beta * (phi**2 - 1.0) ** 2 + 0.5 * f.kappa * dphi**2
-    gamma = np.trapz(dens, s)
+    trapezoid = getattr(np, "trapezoid", None) or np.trapz
+    gamma = trapezoid(dens, s)
     assert abs(gamma / sigma - 1.0) < 1e-3, gamma / sigma

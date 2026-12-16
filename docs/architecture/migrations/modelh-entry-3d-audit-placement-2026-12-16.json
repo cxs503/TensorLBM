@@ -62,7 +62,7 @@
   },
   "verification": {
     "asset_integrity": "The complete root on the base contained one file. It is preserved with the same Git blob, mode and SHA-256. The archive also retains the 67 earlier evidence files.",
-    "source_integrity": "The four concurrently affected Python files use scoped Ruff formatting and import cleanup. Their parsed bodies match the base after excluding top-level imports. The two removed imports were unused.",
+    "source_integrity": "The four concurrently affected Python files use scoped Ruff formatting and import cleanup. The three solver modules have the same parsed bodies after excluding top-level imports. The two removed imports were unused. The surface-energy test selects the NumPy trapezoidal integration API available at runtime. Its integrand, mesh and tolerance are unchanged.",
     "scientific_replay": "This batch covers placement and static governance. The report retains historical observations and verdicts. The cited historical runs were not replayed for this migration."
   }
 }
