@@ -6,8 +6,8 @@
 *Module*: `tensorlbm.stability.collision_stability` (models, prediction, measurement)
 + `tensorlbm.stability.envelope` (campaign, envelope, gate)
 *Tests*: `tests/test_lbm_collision_stability_envelope.py`
-*Artefacts*: `development/legacy/TensorLBM/artifacts/p482_n05/` (envelope JSON, plane CSV, figure, manifest)
-*Runner*: `scripts/run_p482_n05_stability_envelope.py` (staged, resumable)
+*Artefacts*: `development/legacy/TensorLBM/artifacts/p482_n05/` (envelope JSON, plane CSV, manifest; original figure unavailable)
+*Runner*: [P482-N05 benchmark entry](../benchmarks/cross_validation/p482_collision_stability_envelope/README.md) (staged, resumable)
 
 ## 0 Executive summary
 
@@ -127,7 +127,7 @@ outside the stable region.
 
 四联图：左上 BGK 平面 `lambda_max-1` 热图与稳定边界；右上 `Ma=0.5` 处各档 `lambda_max(tau)` 曲线（含两个 MRT 反例 foil）；左下 `tau_crit(Ma)` 预测 vs 实测；右下同一波矢下预测 vs 实测放大因子散点（互换律）。
 
-![stability envelope](figure)
+原图未收入当前归档。可下载[原始平面数据](../development/legacy/TensorLBM/artifacts/p482_n05/stability_planes.csv)及[测量记录](../development/legacy/TensorLBM/artifacts/p482_n05/measurements.json)。
 
 ## 5 注意点（坑 / 局限）
 
@@ -168,7 +168,7 @@ outside the stable region.
 - 复现命令：
 
 ```bash
-PYTHONPATH=src python scripts/run_p482_n05_stability_envelope.py --stage all \
+PYTHONPATH=src python benchmarks/cross_validation/p482_collision_stability_envelope/run.py --stage all \
     --out outputs/p482_n05
 PYTHONPATH=src python -m pytest tests/test_lbm_collision_stability_envelope.py -q
 PYTHONPATH=src python development/audit/p482-n05/p482_n05_write_docs.py

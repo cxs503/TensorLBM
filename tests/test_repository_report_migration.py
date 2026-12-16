@@ -2449,10 +2449,21 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                         if row["verification"] == path.relative_to(REPO).as_posix()}
         self.assertEqual(manifest, {row["old_path"]: row["new_path"] for row in ledger["entries"]})
         self.assertEqual(len(manifest), 2)
+        followup_path = path.with_name("p482-collision-envelope-runner-2026-12-16.json")
+        followup = json.loads(followup_path.read_text())["consumer_edits"]
         for row in ledger["entries"] + ledger["consumer_edits"]:
             dest = REPO / row["new_path"]
-            self.assert_fingerprint(dest, row["current_sha256"], row["current_size_bytes"])
             original = dest.read_bytes()
+            if edit := followup.get(row["new_path"]):
+                self.assert_fingerprint(dest, edit["current_sha256"], edit["current_size_bytes"])
+                for change in reversed(edit["reversible_edits"]):
+                    before, after = change["old"].encode(), change["new"].encode()
+                    self.assertEqual(original.count(after), change["count"])
+                    original = original.replace(after, before)
+                self.assertEqual(hashlib.sha256(original).hexdigest(), edit["original_sha256"])
+                self.assertEqual(len(original), edit["original_size_bytes"])
+            self.assertEqual(hashlib.sha256(original).hexdigest(), row["current_sha256"])
+            self.assertEqual(len(original), row["current_size_bytes"])
             for edit in reversed(row["path_only_edits"]):
                 old, new = edit["old"].encode(), edit["new"].encode()
                 self.assertEqual(original.count(new), edit["count"])

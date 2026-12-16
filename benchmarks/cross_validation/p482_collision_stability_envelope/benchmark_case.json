@@ -1,0 +1,37 @@
+{
+  "scope": "P482-N05 D2Q9 BGK/MRT collision stability. The archive contains the original scan planes, measurement and negative-control bundle, digest and CSV. The original PNG is missing. The current placement check reassembles recorded inputs.",
+  "criteria": {
+    "historical": "M1 compares the calculated and measured onset boundaries. M2 requires at least 900 cases per tier. M3 checks negative controls and MRT foils. M4 checks the recorded digest and recomputation.",
+    "current_scientific_acceptance": "not_evaluated",
+    "missing_original_figure": "development/legacy/TensorLBM/artifacts/p482_n05/stability_envelope.png"
+  },
+  "source": [
+    "benchmarks/cross_validation/p482_collision_stability_envelope/run.py",
+    "src/tensorlbm/stability/collision_stability.py",
+    "src/tensorlbm/stability/envelope.py",
+    "tests/test_lbm_collision_stability_envelope.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/cross_validation/p482_collision_stability_envelope/README.md",
+    "docs/P482_N05_collision_stability_envelope.md",
+    "development/audit/p482-n05/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "development/legacy/TensorLBM/artifacts/p482_n05/stability_envelope.json",
+    "development/legacy/TensorLBM/artifacts/p482_n05/stability_planes.csv"
+  ],
+  "evidence": [
+    "development/legacy/TensorLBM/artifacts/p482_n05/MANIFEST.json",
+    "development/legacy/TensorLBM/artifacts/p482_n05/measurements.json",
+    "development/legacy/TensorLBM/artifacts/p482_n05/planes/bgk_canonical.json",
+    "development/legacy/TensorLBM/artifacts/p482_n05/planes/mrt_a_canonical.json",
+    "development/legacy/TensorLBM/artifacts/p482_n05/planes/mrt_a_oracle.json",
+    "development/legacy/TensorLBM/artifacts/p482_n05/planes/mrt_b_canonical.json",
+    "development/legacy/TensorLBM/artifacts/p482_n05/planes/mrt_b_oracle.json",
+    "development/legacy/TensorLBM/artifacts/p482_n05/planes/mrt_foil_mismatched_canonical.json",
+    "development/legacy/TensorLBM/artifacts/p482_n05/planes/mrt_foil_s4_under_relaxed_canonical.json",
+    "docs/architecture/migrations/p482-collision-envelope-runner-2026-12-16.json"
+  ]
+}

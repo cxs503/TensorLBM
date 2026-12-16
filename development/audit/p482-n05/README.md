@@ -16,4 +16,4 @@ Run the offline renderer from checkout root:
 PYTHONPATH=src python development/audit/p482-n05/p482_n05_write_docs.py
 ```
 
-The separately maintained campaign runner stays in its existing location; this migration does not run it or change its scientific acceptance.
+The [benchmark entry](../../../benchmarks/cross_validation/p482_collision_stability_envelope/README.md) provides the staged campaign runner and indexes the original evidence.

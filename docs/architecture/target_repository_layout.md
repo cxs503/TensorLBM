@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P482-N05 runner ledger](migrations/p482-collision-envelope-runner-2026-12-16.json)
+places the staged collision-stability runner with its registered case and records
+assembly compatibility using the original cached planes and measurements.
+
 The [Model H evidence migration ledger](migrations/modelh-entry-results-retirement-2026-12-16.json)
 records retirement of the reintroduced `results/` root, the full evidence inventory
 and the figure tool now located with its validation archive.

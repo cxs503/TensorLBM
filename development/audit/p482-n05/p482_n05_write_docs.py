@@ -28,7 +28,7 @@ HEADER = """# P482-N05 — Collision-operator stability domain: predicted vs mea
 + `tensorlbm.stability.envelope` (campaign, envelope, gate)
 *Tests*: `tests/test_lbm_collision_stability_envelope.py`
 *Artefacts*: `development/legacy/TensorLBM/artifacts/p482_n05/` (envelope JSON, plane CSV, figure, manifest)
-*Runner*: `scripts/run_p482_n05_stability_envelope.py` (staged, resumable)
+*Runner*: `benchmarks/cross_validation/p482_collision_stability_envelope/run.py` (staged, resumable)
 
 ## 0 Executive summary
 
@@ -71,7 +71,7 @@ AUDIT = """
 - 复现命令：
 
 ```bash
-PYTHONPATH=src python scripts/run_p482_n05_stability_envelope.py --stage all \\
+PYTHONPATH=src python benchmarks/cross_validation/p482_collision_stability_envelope/run.py --stage all \\
     --out outputs/p482_n05
 PYTHONPATH=src python -m pytest tests/test_lbm_collision_stability_envelope.py -q
 PYTHONPATH=src python development/audit/p482-n05/p482_n05_write_docs.py
