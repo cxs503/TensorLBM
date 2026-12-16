@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "base_commit": "15fc0d76d47d845525bdd77beb96ab3ad3e6e57e",
+  "base_tree": "a86bd3666e3e1173c08007f29919774f8debd13e",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "scripts/run_von_neumann_campaign.py",
+      "new_path": "development/verification/p153w2-n05-von-neumann/run_von_neumann_campaign.py",
+      "mode": "100644",
+      "git_blob": "95aa2837161bcb750009d46ee60fe8d54cf9323f",
+      "sha256": "9d5b6a2652b7b6ae2107fe6da1c8dc01679c3d5f4dae0926a7034e02d2d6a596",
+      "candidate_sha256": "e652824350cfd0011dda50a33c6e2d165f076b2433207f56532ec5f99146a0b0",
+      "bytes": 15771
+    }
+  ],
+  "compatibility": {
+    "retained_report": "docs/P153W2_N05_von_neumann_report.md",
+    "original_report_sha256": "3e4c8845239672ac89ac22df9d4a13e4f783282e884426fc40c29461cf583265",
+    "original_report": "https://github.com/cxs503/TensorLBM/blob/15fc0d76d47d845525bdd77beb96ab3ad3e6e57e/docs/P153W2_N05_von_neumann_report.md",
+    "original_driver": "https://github.com/cxs503/TensorLBM/blob/15fc0d76d47d845525bdd77beb96ab3ad3e6e57e/scripts/run_von_neumann_campaign.py",
+    "index": "development/verification/p153w2-n05-von-neumann/README.md",
+    "dependencies": [
+      "NumPy",
+      "Matplotlib",
+      "src/tensorlbm/stability/von_neumann_full.py"
+    ],
+    "output_directory": "artifacts/p153w2_n05/",
+    "runtime_change": "Resolve the existing canonical import and ignored output directories from the new file location. All scientific function bodies are AST-identical.",
+    "historical_missing_outputs": [
+      "artifacts/p153w2_n05/dispersion_d2q9.png",
+      "artifacts/p153w2_n05/dispersion_d3q19.png",
+      "artifacts/p153w2_n05/isotropy_d2q9.png",
+      "artifacts/p153w2_n05/trt_lambda_d2q9.png",
+      "artifacts/p153w2_n05/trt_lambda_d3q19.png",
+      "artifacts/p153w2_n05/acceptance_report.json"
+    ]
+  },
+  "remaining_roots": {
+    "models": "Original SUBOFF inference and published path compatibility remain open.",
+    "scripts": "Active scheduled and public entrypoints remain.",
+    "xval": "Public links and workflow entrypoints remain."
+  },
+  "verification": {
+    "method": "Import each real script at its recorded location and run plot_isotropy() using current canonical source. Run on x86-64 with NumPy 2.3.5 and Matplotlib 3.10.8.",
+    "output_sha256": "0b8c90e35c24f8ba51869a8b6042035c456922768d9dbc51f1b88c987cc2394a",
+    "output_bytes": 42694,
+    "matched_default_output": "artifacts/p153w2_n05/isotropy_d2q9.png",
+    "scientific_acceptance": "The checked plot establishes placement and runtime compatibility. The original full campaign and missing historical assets were not revalidated."
+  }
+}
