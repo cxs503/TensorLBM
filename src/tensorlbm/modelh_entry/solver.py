@@ -65,33 +65,17 @@ from typing import Optional
 import torch
 
 from .config import BodyConfig, CaseConfig, FluidConfig, GasEOSConfig, NumericsConfig
-from .operators import (
-    cell_divergence,
-    connected_components,
-    extrapolate_into_mask,
-    face_avg,
-    face_diff,
-    grad_center,
-    lap_center,
-    mac_divergence,
-    pad_edge,
-    pad_x,
-    pad_y,
-    upwind_x,
-    upwind_y,
-)
+from .operators import (cell_divergence, connected_components, extrapolate_into_mask,
+                        face_avg, face_diff, grad_center, lap_center, mac_divergence,
+                        pad_edge, pad_x, pad_y, set_periodic_x, upwind_x, upwind_y)
 from .poisson import solve_pressure, solve_pressure_dirichlet
 
 
 class ModelH2D:
     """Stateful two-phase Model H solver.  One instance = one run."""
 
-    def __init__(
-        self,
-        case: CaseConfig,
-        phi: Optional[torch.Tensor] = None,
-        pressure: Optional[torch.Tensor] = None,
-    ):
+    def __init__(self, case: CaseConfig, phi: Optional[torch.Tensor] = None,
+                 pressure: Optional[torch.Tensor] = None):
         self.case = case
         self.fluid: FluidConfig = case.fluid
         self.body: BodyConfig = case.body
@@ -112,6 +96,10 @@ class ModelH2D:
         self.rho_l, self.rho_g = self.fluid.rho_l, self.fluid.rho_g
         self.pen = self.body.pen
         self.g_acc = self.num.gravity
+        self.periodic_x = bool(getattr(self.num, "periodic_x", False))
+        self.bfx = float(getattr(self.num, "body_force_x", 0.0))
+        self.flux_target = getattr(self.num, "flux_target", None)
+        set_periodic_x(self.periodic_x)
         self.rho_solid = self.body.rho_solid
 
         yy = torch.arange(self.ny, dtype=self.dtype, device=self.device).reshape(-1, 1)
@@ -120,12 +108,10 @@ class ModelH2D:
         self.X = xx.expand(self.ny, self.nx).clone()
 
         eta = self.fluid.eta
-        self.phi = torch.tanh((self.Y - self.depth) / eta) * -1.0 if phi is None else phi.clone()
-        self.p = (
-            torch.zeros((self.ny, self.nx), dtype=self.dtype, device=self.device)
-            if pressure is None
-            else pressure.clone()
-        )
+        self.phi = (torch.tanh((self.Y - self.depth) / eta) * -1.0 if phi is None
+                    else phi.clone())
+        self.p = (torch.zeros((self.ny, self.nx), dtype=self.dtype, device=self.device)
+                  if pressure is None else pressure.clone())
         self.ux = torch.zeros((self.ny, self.nx + 1), dtype=self.dtype, device=self.device)
         self.uy = torch.zeros((self.ny + 1, self.nx), dtype=self.dtype, device=self.device)
         self.chi = torch.zeros((self.ny, self.nx), dtype=self.dtype, device=self.device)
@@ -224,14 +210,13 @@ class ModelH2D:
         nx_, ny_ = gx / gm, gy / gm
         pnx = pad_edge(nx_)
         pny = pad_edge(ny_)
-        divn = 0.5 * (pnx[1:-1, 2:] - pnx[1:-1, :-2]) + 0.5 * (pny[2:, 1:-1] - pny[:-2, 1:-1])
+        divn = (0.5 * (pnx[1:-1, 2:] - pnx[1:-1, :-2])
+                + 0.5 * (pny[2:, 1:-1] - pny[:-2, 1:-1]))
         kap = -divn
         for _ in range(int(self.ksmooth)):
             ap = pad_edge(kap)
-            kap = (
-                0.25 * (ap[1:-1, 2:] + ap[1:-1, :-2] + ap[2:, 1:-1] + ap[:-2, 1:-1])
-                + 0.5 * ap[1:-1, 1:-1]
-            )
+            kap = (0.25 * (ap[1:-1, 2:] + ap[1:-1, :-2] + ap[2:, 1:-1] + ap[:-2, 1:-1])
+                   + 0.5 * ap[1:-1, 1:-1])
         c = self.csf_sign * 0.5 * self.fluid.sigma * kap
         return c * gx, c * gy
 
@@ -302,18 +287,16 @@ class ModelH2D:
                 phi_new = phi_new + (d / den) * gm
                 phi_new = torch.clamp(phi_new, -1.05, 1.05)
         else:
-            w = torch.where(
-                phi_new.abs() < 0.999, 1.0 - phi_new * phi_new, torch.zeros_like(phi_new)
-            ) * (1.0 - self.chi)
+            w = torch.where(phi_new.abs() < 0.999, 1.0 - phi_new * phi_new,
+                            torch.zeros_like(phi_new)) * (1.0 - self.chi)
             sw = float(w.sum())
             if sw > 1e-9:
                 phi_new = phi_new + (2.0 * d / sw) * w
         return phi_new
 
     # ------------------------------------------------------------------ gas phase
-    def enable_gas_eos(
-        self, cg2: Optional[float] = None, rho_g0: Optional[float] = None
-    ) -> "ModelH2D":
+    def enable_gas_eos(self, cg2: Optional[float] = None,
+                       rho_g0: Optional[float] = None) -> "ModelH2D":
         """Turn on the local gas equation of state ``p_g = cg2 * rho_g``."""
         self.rho_g0 = float(self.case.rho_g0 if rho_g0 is None else rho_g0)
         self.cg2 = float(self.case.cg2 if cg2 is None else cg2)
@@ -338,16 +321,16 @@ class ModelH2D:
         p_pred = mg - self.dt * mac_divergence(mg, uxf, uyf, reverse=False)
         p_corr = p_pred - self.dt * mac_divergence(p_pred, uxf, uyf, reverse=True)
         mg_new = 0.5 * (mg + p_corr)
-        mg_new = torch.clamp(mg_new, min=torch.minimum(mg, p_pred), max=torch.maximum(mg, p_pred))
+        mg_new = torch.clamp(mg_new, min=torch.minimum(mg, p_pred),
+                             max=torch.maximum(mg, p_pred))
         mg_new = torch.clamp(mg_new, min=0.0)
         tot_old = float(mg.sum())
         tot_new = float(mg_new.sum())
         if tot_old > 1e-12 and tot_new > 1e-12:
             mg_new = mg_new * (tot_old / tot_new)
         self.mg = mg_new
-        rg = torch.where(
-            fg > 0.02, self.mg / torch.clamp(fg, min=0.02), torch.full_like(fg, self.rho_g0)
-        )
+        rg = torch.where(fg > 0.02, self.mg / torch.clamp(fg, min=0.02),
+                         torch.full_like(fg, self.rho_g0))
         self.rho_g = torch.clamp(rg, 0.05 * self.rho_g0, 200.0 * self.rho_g0)
 
     def _advect_density(self, uxf, uyf, fg):
@@ -367,7 +350,8 @@ class ModelH2D:
         p_pred = rho - self.dt * mac_divergence(rho, uxf, uyf, reverse=False)
         p_corr = p_pred - self.dt * mac_divergence(p_pred, uxf, uyf, reverse=True)
         rn = 0.5 * (rho + p_corr)
-        rn = torch.clamp(rn, min=torch.minimum(rho, p_pred), max=torch.maximum(rho, p_pred))
+        rn = torch.clamp(rn, min=torch.minimum(rho, p_pred),
+                         max=torch.maximum(rho, p_pred))
         rn = torch.where(fg > 0.02, rn, torch.full_like(fg, self.rho_g0))
         rn = torch.clamp(rn, 0.05 * self.rho_g0, 200.0 * self.rho_g0)
         tot_old = float(self.mg.sum())
@@ -392,13 +376,8 @@ class ModelH2D:
             seed = lab == i
             m = seed
             for _ in range(4):
-                m = (
-                    m
-                    | self._shift_bool(m, 0, +1)
-                    | self._shift_bool(m, 0, -1)
-                    | self._shift_bool(m, 1, +1)
-                    | self._shift_bool(m, 1, -1)
-                ) & band
+                m = (m | self._shift_bool(m, 0, +1) | self._shift_bool(m, 0, -1)
+                     | self._shift_bool(m, 1, +1) | self._shift_bool(m, 1, -1)) & band
             if float((self.mg * m).sum()) <= 0.0:
                 m = seed
             vg = float((fg * m).sum())
@@ -411,9 +390,8 @@ class ModelH2D:
                 rgn = torch.where(m, rgn * (mgc / sv), rgn)
         self.mg = torch.where(band, rgn * fg, self.mg)
 
-    def advect_gas(
-        self, uxf: torch.Tensor, uyf: torch.Tensor, phi_new: Optional[torch.Tensor] = None
-    ) -> None:
+    def advect_gas(self, uxf: torch.Tensor, uyf: torch.Tensor,
+                   phi_new: Optional[torch.Tensor] = None) -> None:
         """Advance the gas state, then read ``rho_g`` and ``p_g`` off it.
 
         ``phi_new`` must be the *new* order parameter: refreshing ``rho_g`` with
@@ -430,16 +408,15 @@ class ModelH2D:
             self._relax_parcels(fg)
             # rho and p must be re-read from the *relaxed* mass.  Assigning the
             # pre-relaxation field here made the relaxation lag one full step.
-            rg = torch.where(
-                fg > 0.02, self.mg / torch.clamp(fg, min=0.02), torch.full_like(fg, self.rho_g0)
-            )
+            rg = torch.where(fg > 0.02, self.mg / torch.clamp(fg, min=0.02),
+                             torch.full_like(fg, self.rho_g0))
             self.rho_g = torch.clamp(rg, 0.05 * self.rho_g0, 200.0 * self.rho_g0)
         self.pg = self.cg2 * self.rho_g
 
     # ------------------------------------------------------------------ one step
     def step(self) -> None:
         dt = self.dt
-        _nx = self.nx
+        nx = self.nx
 
         rho = self.rho_g + 0.5 * (self.phi + 1.0) * (self.rho_l - self.rho_g)
         rho = torch.clamp(rho, min=1e-3)
@@ -484,20 +461,32 @@ class ModelH2D:
         visx, visy = div_tau(ucx, ucy, muv)
 
         ax = -(upwind_x(ucx, ucx) + upwind_y(ucx, ucy)) + visx / rho + fsx / rho
+        if self.bfx != 0.0:
+            ax = ax + self.bfx
         ay = -(upwind_x(ucy, ucx) + upwind_y(ucy, ucy)) + visy / rho + fsy / rho - self.g_acc
 
         ux = self.ux.clone()
         uy = self.uy.clone()
         ax_f = torch.zeros_like(ux)
         ax_f[:, 1:-1] = 0.5 * (ax[:, :-1] + ax[:, 1:])
+        if self.periodic_x:
+            w0 = 0.5 * (ax[:, -1] + ax[:, 0])
+            ax_f[:, 0] = w0
+            ax_f[:, -1] = w0
         ay_f = torch.zeros_like(uy)
         ay_f[1:-1, :] = 0.5 * (ay[:-1, :] + ay[1:, :])
 
         ux[:, 1:-1] = ux[:, 1:-1] + dt * ax_f[:, 1:-1]
+        if self.periodic_x:
+            ux[:, 0] = ux[:, 0] + dt * ax_f[:, 0]
+            ux[:, -1] = ux[:, -1] + dt * ax_f[:, -1]
         uy[1:-1, :] = uy[1:-1, :] + dt * ay_f[1:-1, :]
 
         gpx = torch.zeros_like(ux)
         gpx[:, 1:-1] = self.p[:, 1:] - self.p[:, :-1]
+        if self.periodic_x:
+            gpx[:, 0] = self.p[:, 0] - self.p[:, -1]
+            gpx[:, -1] = gpx[:, 0]
         gpy = torch.zeros_like(uy)
         gpy[1:-1, :] = self.p[1:, :] - self.p[:-1, :]
         remove_old_grad = not (self.no_prepcorr and abs(self.g_acc) < 1e-14)
@@ -505,15 +494,21 @@ class ModelH2D:
             ux = ux - dt * gpx / rhx
             uy = uy - dt * gpy / rhy
 
-        ux[:, 0] = 0.0
-        ux[:, -1] = 0.0
+        if self.periodic_x:
+            wl = 0.5 * (ux[:, 0] + ux[:, -1])
+            ux[:, 0] = wl
+            ux[:, -1] = wl
+        else:
+            ux[:, 0] = 0.0
+            ux[:, -1] = 0.0
         uy[0, :] = 0.0
         uy[-1, :] = 0.0
 
         chi_x = face_avg(self.chi, 1)
         chi_y = face_avg(self.chi, 0)
-        chi_x[:, 0] = 1.0
-        chi_x[:, -1] = 1.0
+        if not self.periodic_x:
+            chi_x[:, 0] = 1.0
+            chi_x[:, -1] = 1.0
         chi_y[0, :] = 1.0
         chi_y[-1, :] = 1.0
         Ux = face_avg(self.ubx_c(), 1)
@@ -554,7 +549,8 @@ class ModelH2D:
         beta_eos = None
         if self.gas_eos and self.eos_couple:
             fg_ = torch.clamp((1.0 - self.phi) * 0.5, 0.0, 1.0)
-            beta_eos = fg_ / (torch.clamp(self.rho_g, min=1e-3) * max(self.cg2, 1e-9) * dt * dt)
+            beta_eos = fg_ / (torch.clamp(self.rho_g, min=1e-3)
+                              * max(self.cg2, 1e-9) * dt * dt)
 
         self.gf_res = None
         if self.gas_eos and self.eos_couple and self.gf_dirichlet:
@@ -565,15 +561,8 @@ class ModelH2D:
             if bool(gas.any()) and bool(liq.any()):
                 pgas_dir = torch.where(gas, self.pg - self.p, torch.zeros_like(self.pg))
                 p_inc, res = solve_pressure_dirichlet(
-                    div,
-                    rhx_s,
-                    rhy_s,
-                    liq,
-                    pgas_dir,
-                    p0=None,
-                    iters=self.num.dirichlet_iters,
-                    tol=self.num.dirichlet_tol,
-                )
+                    div, rhx_s, rhy_s, liq, pgas_dir, p0=None,
+                    iters=self.num.dirichlet_iters, tol=self.num.dirichlet_tol)
                 self.gf_res = res
                 dp = p_inc
                 self.p = self.p + p_inc
@@ -585,11 +574,18 @@ class ModelH2D:
             self.p = self.p + dp
 
         gpx[:, 1:-1] = dp[:, 1:] - dp[:, :-1]
+        if self.periodic_x:
+            gpx[:, 0] = dp[:, 0] - dp[:, -1]
         gpy[1:-1, :] = dp[1:, :] - dp[:-1, :]
         ux = ux - dt * gpx / rhx
         uy = uy - dt * gpy / rhy
-        ux[:, 0] = 0.0
-        ux[:, -1] = 0.0
+        if self.periodic_x:
+            wl = 0.5 * (ux[:, 0] + ux[:, -1])
+            ux[:, 0] = wl
+            ux[:, -1] = wl
+        else:
+            ux[:, 0] = 0.0
+            ux[:, -1] = 0.0
         uy[0, :] = 0.0
         uy[-1, :] = 0.0
 
@@ -604,10 +600,24 @@ class ModelH2D:
         if self._wall_x is not None:
             ux = torch.where(self._wall_x, self._Uwall_x, ux)
             uy = torch.where(self._wall_y, self._Uwall_y, uy)
-        ux[:, 0] = 0.0
-        ux[:, -1] = 0.0
+        if self.periodic_x:
+            wl = 0.5 * (ux[:, 0] + ux[:, -1])
+            ux[:, 0] = wl
+            ux[:, -1] = wl
+        else:
+            ux[:, 0] = 0.0
+            ux[:, -1] = 0.0
         uy[0, :] = 0.0
         uy[-1, :] = 0.0
+        if self.flux_target is not None:
+            # A periodic channel driven by a body force needs the linear pressure
+            # ramp, which a periodic Poisson cannot represent (the k=0 mode is
+            # removed).  Pinning the mean velocity supplies exactly that ramp.
+            uc = 0.5 * (ux[:, :-1] + ux[:, 1:])
+            ux = ux - (float(uc.mean()) - float(self.flux_target))
+            wl = 0.5 * (ux[:, 0] + ux[:, -1])
+            ux[:, 0] = wl
+            ux[:, -1] = wl
         self.ux, self.uy = ux, uy
 
         if self.lid_on:

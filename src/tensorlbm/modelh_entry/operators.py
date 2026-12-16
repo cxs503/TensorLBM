@@ -16,6 +16,18 @@ from __future__ import annotations
 import torch
 import torch.nn.functional as F
 
+#: When true, the *x* direction is treated as periodic and every x-boundary
+#: pad wraps instead of replicating.  Kept as a module flag because the
+#: operators are stateless functions; :class:`ModelH2D` sets it once at
+#: construction from ``NumericsConfig.periodic_x``.  Only one periodic solver
+#: may exist per process.
+_PERIODIC_X = False
+
+
+def set_periodic_x(flag: bool) -> None:
+    global _PERIODIC_X
+    _PERIODIC_X = bool(flag)
+
 
 def pad_edge(a: torch.Tensor) -> torch.Tensor:
     """One-cell edge (replicate) pad of a ``(ny, nx)`` field.
@@ -24,46 +36,40 @@ def pad_edge(a: torch.Tensor) -> torch.Tensor:
     input, so the pad is built with clamped index selects.
     """
     ny, nx = a.shape
-    iy = torch.cat(
-        [
-            torch.zeros(1, dtype=torch.long, device=a.device),
-            torch.arange(ny, device=a.device),
-            torch.full((1,), ny - 1, dtype=torch.long, device=a.device),
-        ]
-    )
-    ix = torch.cat(
-        [
-            torch.zeros(1, dtype=torch.long, device=a.device),
-            torch.arange(nx, device=a.device),
-            torch.full((1,), nx - 1, dtype=torch.long, device=a.device),
-        ]
-    )
+    iy = torch.cat([torch.zeros(1, dtype=torch.long, device=a.device),
+                    torch.arange(ny, device=a.device),
+                    torch.full((1,), ny - 1, dtype=torch.long, device=a.device)])
+    if _PERIODIC_X:
+        ix = torch.cat([torch.full((1,), nx - 1, dtype=torch.long, device=a.device),
+                        torch.arange(nx, device=a.device),
+                        torch.zeros(1, dtype=torch.long, device=a.device)])
+    else:
+        ix = torch.cat([torch.zeros(1, dtype=torch.long, device=a.device),
+                        torch.arange(nx, device=a.device),
+                        torch.full((1,), nx - 1, dtype=torch.long, device=a.device)])
     return a.index_select(0, iy).index_select(1, ix)
 
 
 def pad_y(a: torch.Tensor) -> torch.Tensor:
     """Replicate pad in y only (``(ny, nx) -> (ny+2, nx)``)."""
     ny = a.shape[0]
-    iy = torch.cat(
-        [
-            torch.zeros(1, dtype=torch.long, device=a.device),
-            torch.arange(ny, device=a.device),
-            torch.full((1,), ny - 1, dtype=torch.long, device=a.device),
-        ]
-    )
+    iy = torch.cat([torch.zeros(1, dtype=torch.long, device=a.device),
+                    torch.arange(ny, device=a.device),
+                    torch.full((1,), ny - 1, dtype=torch.long, device=a.device)])
     return a.index_select(0, iy)
 
 
 def pad_x(a: torch.Tensor) -> torch.Tensor:
     """Replicate pad in x only (``(ny, nx) -> (ny, nx+2)``)."""
     nx = a.shape[1]
-    ix = torch.cat(
-        [
-            torch.zeros(1, dtype=torch.long, device=a.device),
-            torch.arange(nx, device=a.device),
-            torch.full((1,), nx - 1, dtype=torch.long, device=a.device),
-        ]
-    )
+    if _PERIODIC_X:
+        ix = torch.cat([torch.full((1,), nx - 1, dtype=torch.long, device=a.device),
+                        torch.arange(nx, device=a.device),
+                        torch.zeros(1, dtype=torch.long, device=a.device)])
+    else:
+        ix = torch.cat([torch.zeros(1, dtype=torch.long, device=a.device),
+                        torch.arange(nx, device=a.device),
+                        torch.full((1,), nx - 1, dtype=torch.long, device=a.device)])
     return a.index_select(1, ix)
 
 
@@ -91,8 +97,14 @@ def face_avg(a: torch.Tensor, axis: int) -> torch.Tensor:
         ny, nx = a.shape
         f = torch.zeros((ny, nx + 1), dtype=a.dtype, device=a.device)
         f[:, 1:-1] = 0.5 * (a[:, :-1] + a[:, 1:])
-        f[:, 0] = a[:, 0]
-        f[:, -1] = a[:, -1]
+        if _PERIODIC_X:
+            # faces 0 and nx are the same physical face
+            w = 0.5 * (a[:, -1] + a[:, 0])
+            f[:, 0] = w
+            f[:, -1] = w
+        else:
+            f[:, 0] = a[:, 0]
+            f[:, -1] = a[:, -1]
         return f
     ny, nx = a.shape
     f = torch.zeros((ny + 1, nx), dtype=a.dtype, device=a.device)
@@ -136,10 +148,11 @@ def upwind_x(a: torch.Tensor, u: torch.Tensor) -> torch.Tensor:
     """``u * da/dx`` with first-order upwinding; boundary fluxes set to zero."""
     dm = a - torch.roll(a, 1, dims=1)
     dm = dm.clone()
-    dm[:, 0] = 0.0
     dp = torch.roll(a, -1, dims=1) - a
     dp = dp.clone()
-    dp[:, -1] = 0.0
+    if not _PERIODIC_X:
+        dm[:, 0] = 0.0
+        dp[:, -1] = 0.0
     return u * torch.where(u > 0, dm, dp)
 
 
@@ -156,6 +169,8 @@ def upwind_y(a: torch.Tensor, u: torch.Tensor) -> torch.Tensor:
 def _rep_pad(a: torch.Tensor, axis: int, k: int = 3) -> torch.Tensor:
     """Replicate-pad ``k`` cells on both sides of ``axis``."""
     n = a.shape[axis]
+    if axis == 1 and _PERIODIC_X:
+        return torch.cat([a.narrow(axis, n - k, k), a, a.narrow(axis, 0, k)], dim=axis)
     lo = a.narrow(axis, 0, 1)
     hi = a.narrow(axis, n - 1, 1)
     return torch.cat([lo] * k + [a] + [hi] * k, dim=axis)
@@ -191,9 +206,8 @@ def weno5_faces(ph: torch.Tensor, axis: int):
     return left, right
 
 
-def mac_flux(
-    ph: torch.Tensor, u: torch.Tensor, axis: int, reverse: bool = False, order: int = 5
-) -> torch.Tensor:
+def mac_flux(ph: torch.Tensor, u: torch.Tensor, axis: int, reverse: bool = False,
+             order: int = 5) -> torch.Tensor:
     """Face flux ``phi u`` along ``axis``.
 
     ``order=1`` is the old first-order upwind value, and the only path in which
@@ -203,6 +217,17 @@ def mac_flux(
     flux without any anti-diffusion term.
     """
     n = u.shape[axis]
+    if _PERIODIC_X and axis == 1:
+        # All n faces are live; face 0 and face n are the same physical face and
+        # come out equal because the WENO window wraps.
+        fl, fr = weno5_faces(ph, axis) if order > 1 else (None, None)
+        if order <= 1:
+            lo = ph
+            hi = torch.cat([ph[:, 1:], ph[:, :1]], dim=1)
+            up = torch.where(u > 0, lo, hi) if not reverse else torch.where(u > 0, hi, lo)
+        else:
+            up = torch.where(u > 0, fl, fr)
+        return u * up
     shape = list(ph.shape)
     shape[axis] = n
     f = torch.zeros(shape, dtype=ph.dtype, device=ph.device)
@@ -218,9 +243,8 @@ def mac_flux(
     return f
 
 
-def mac_divergence(
-    ph: torch.Tensor, uxf: torch.Tensor, uyf: torch.Tensor, reverse: bool = False, order: int = 5
-) -> torch.Tensor:
+def mac_divergence(ph: torch.Tensor, uxf: torch.Tensor, uyf: torch.Tensor,
+                   reverse: bool = False, order: int = 5) -> torch.Tensor:
     """Conservative ``div(phi u)`` on the MAC cell."""
     fx = mac_flux(ph, uxf, 1, reverse, order)
     fy = mac_flux(ph, uyf, 0, reverse, order)
@@ -232,7 +256,8 @@ def cell_divergence(ux: torch.Tensor, uy: torch.Tensor) -> torch.Tensor:
     return (ux[:, 1:] - ux[:, :-1]) + (uy[1:, :] - uy[:-1, :])
 
 
-def extrapolate_into_mask(field: torch.Tensor, mask: torch.Tensor, sweeps: int = 4) -> torch.Tensor:
+def extrapolate_into_mask(field: torch.Tensor, mask: torch.Tensor,
+                          sweeps: int = 4) -> torch.Tensor:
     """Copy ``field`` from the fluid side into ``mask`` by repeated neighbour means.
 
     Used for ``phi`` inside solids and for the pressure used in the body-force
@@ -249,8 +274,8 @@ def extrapolate_into_mask(field: torch.Tensor, mask: torch.Tensor, sweeps: int =
             q = pad_edge(out * w)
             r = pad_edge(w)
             ny, nx = out.shape
-            num = num + q[1 + dy : 1 + dy + ny, 1 + dx : 1 + dx + nx]
-            den = den + r[1 + dy : 1 + dy + ny, 1 + dx : 1 + dx + nx]
+            num = num + q[1 + dy:1 + dy + ny, 1 + dx:1 + dx + nx]
+            den = den + r[1 + dy:1 + dy + ny, 1 + dx:1 + dx + nx]
         ok = mask & (den > 0)
         out = torch.where(ok, num / torch.clamp(den, min=1e-9), out)
         w = torch.where(ok, torch.zeros_like(w), w)
