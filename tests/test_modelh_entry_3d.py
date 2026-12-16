@@ -1,0 +1,174 @@
+"""Regression tests for the three-dimensional Model H solver.
+
+Run with::
+
+    PYTHONPATH=src python -m pytest tests/test_modelh_entry_3d.py -q
+
+Everything here is a *property* test: the DCT/Poisson kernels are checked against
+SciPy, the projection against a discrete divergence, and the capillary jump
+against the analytic ``2 sigma / R`` for a sphere.  Wall-clock is kept near a
+minute by using small grids; the production runs live in ``cli.py``.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+import torch
+
+from tensorlbm.modelh_entry.config import FluidConfig, GasEOSConfig, NumericsConfig
+from tensorlbm.modelh_entry.config3d import BodyConfig3D, CaseConfig3D
+from tensorlbm.modelh_entry.operators3d import cell_divergence
+from tensorlbm.modelh_entry.poisson3d import (
+    apply_variable,
+    cg_helmholtz3,
+    dctn3,
+    idctn3,
+    solve_pressure3,
+)
+from tensorlbm.modelh_entry.solver3d import ModelH3D
+
+
+def test_dctn3_matches_scipy():
+    scipy_fft = pytest.importorskip("scipy.fft")
+    a = torch.randn(7, 9, 11, dtype=torch.float64)
+    ref = scipy_fft.dctn(a.numpy(), type=2, norm="ortho")
+    err = np.abs(dctn3(a).numpy() - ref).max()
+    assert err < 1e-12
+    back = idctn3(dctn3(a))
+    assert float((back - a).abs().max()) < 1e-12
+
+
+def test_poisson3_residual_and_zero_mean():
+    nz, ny, nx = 12, 10, 8
+    gen = torch.Generator().manual_seed(0)
+    rhs = torch.randn(nz, ny, nx, generator=gen, dtype=torch.float64)
+    rhs = rhs - rhs.mean()
+    ax = torch.ones(nz, ny, nx + 1, dtype=torch.float64)
+    ay = torch.ones(nz, ny + 1, nx, dtype=torch.float64)
+    az = torch.ones(nz + 1, ny, nx, dtype=torch.float64)
+    p = solve_pressure3(rhs, ax, ay, az, iters=40)
+    assert float((apply_variable(p, ax, ay, az) - rhs).abs().max()) < 1e-8
+    assert abs(float(p.mean())) < 1e-8
+
+
+def test_cg_helmholtz3_solves_positive_shift():
+    nz, ny, nx = 10, 8, 8
+    ax = torch.ones(nz, ny, nx + 1, dtype=torch.float64)
+    ay = torch.ones(nz, ny + 1, nx, dtype=torch.float64)
+    az = torch.ones(nz + 1, ny, nx, dtype=torch.float64)
+    beta = torch.zeros(nz, ny, nx, dtype=torch.float64)
+    beta[3:6, 3:5, 3:5] = 50.0
+    u = torch.randn(nz, ny, nx, dtype=torch.float64)
+    aop = lambda q: -apply_variable(q, ax, ay, az, None) + beta * q
+    rhs = -aop(u)
+    sol = cg_helmholtz3(rhs, ax, ay, az, beta, iters=400, tol=1e-12)
+    assert float((sol - u).abs().max()) < 1e-8
+
+
+def test_divergence_and_gradient_are_adjoint():
+    """The MAC divergence and the face gradient must be discrete adjoints.
+
+    That is the property the projection relies on: if the two stencils differ by
+    even a boundary term, kinetic energy is created or destroyed at every step.
+    """
+    nz, ny, nx = 8, 6, 6
+    gen = torch.Generator().manual_seed(1)
+    p = torch.randn(nz, ny, nx, generator=gen, dtype=torch.float64)
+    ux = torch.randn(nz, ny, nx + 1, generator=gen, dtype=torch.float64)
+    uy = torch.randn(nz, ny + 1, nx, generator=gen, dtype=torch.float64)
+    uz = torch.randn(nz + 1, ny, nx, generator=gen, dtype=torch.float64)
+    ux[:, :, 0] = 0.0
+    ux[:, :, -1] = 0.0
+    uy[:, 0, :] = 0.0
+    uy[:, -1, :] = 0.0
+    uz[0, :, :] = 0.0
+    uz[-1, :, :] = 0.0
+
+    gx = torch.zeros_like(ux)
+    gy = torch.zeros_like(uy)
+    gz = torch.zeros_like(uz)
+    gx[:, :, 1:-1] = p[:, :, 1:] - p[:, :, :-1]
+    gy[:, 1:-1, :] = p[:, 1:, :] - p[:, :-1, :]
+    gz[1:-1, :, :] = p[1:, :, :] - p[:-1, :, :]
+
+    lhs = float((cell_divergence(ux, uy, uz) * p).sum())
+    rhs = -(float((ux * gx).sum()) + float((uy * gy).sum()) + float((uz * gz).sum()))
+    assert abs(lhs - rhs) < 1e-10 * max(1.0, abs(lhs))
+
+
+def test_laplace_sphere_3d():
+    """Capillary jump of a sphere must be ``2 sigma / R`` (not ``sigma / R``)."""
+    from tensorlbm.modelh_entry.benchmarks3d import laplace_case3d
+
+    r = laplace_case3d(8.0, 2.0, steps=80, n=48)
+    assert r.dp == r.dp  # not NaN
+    assert 0.85 < r.ratio < 1.25
+    assert r.max_speed < 1e-2
+
+
+def test_piston3d_mass_and_geometry():
+    """Plate-driven compression: gas inventory constant, ``V`` follows the plate."""
+    from tensorlbm.modelh_entry.benchmarks3d import piston_case3d
+
+    r = piston_case3d(side=4, lid_velocity=0.06, steps=200, every=100)
+    last = r.points[-1]
+    assert abs(r.mass_drift_percent) < 1e-3
+    assert abs(last.gas_volume - last.geometric_volume) < 1.0
+    assert abs(last.bulk_speed + 0.06) < 5e-3
+    # the cell-local EOS pressure must track the isothermal value
+    assert 0.95 < last.ratio < 1.05
+
+
+def test_bubble3d_inventory_and_local_pressure():
+    """A closed buoyant pocket: liquid and gas inventories stay put."""
+    from tensorlbm.modelh_entry import benchmarks3d
+
+    r = benchmarks3d.bubble_rise3d(
+        radius=3.5, steps=60, every=30, grid=(24, 16, 16), keep_slices=False
+    )
+    assert abs(r.liquid_drift_percent) < 1e-2
+    assert abs(r.gas_drift_percent) < 1e-2
+    assert all(p.p_ratio == p.p_ratio for p in r.points)
+
+
+def test_bubble3d_rises_under_gravity():
+    from tensorlbm.modelh_entry import benchmarks3d
+
+    r = benchmarks3d.bubble_rise3d(
+        radius=3.0, steps=300, every=60, grid=(32, 16, 16), gravity=5e-3, keep_slices=False
+    )
+    if len(r.points) >= 2:
+        assert r.points[-1].zc > r.points[0].zc + 1e-3
+
+
+def test_gas_relaxation_covers_interface_band():
+    """Relaxing only the dense core makes the band hoard mass; the pressure of
+    the core then lags the isothermal value.  Both must agree to a few percent.
+    """
+    nz, ny, nx = 40, 12, 12
+    case = CaseConfig3D(
+        nx=nx,
+        ny=ny,
+        nz=nz,
+        fluid=FluidConfig(1.0, 0.5, 0.02, 0.02, 0.0, 3.0, 0.0),
+        body=BodyConfig3D(radius=0.0, depth=2 * nz, z_start=1e6, lid=(28.0, -0.06)),
+        gas=GasEOSConfig(enabled=True, couple=True, dirichlet=True, relax=0.3),
+        numerics=NumericsConfig(
+            dt=0.05, gravity=0.0, solid_bc=1, no_prepcorr=True, phi_fix=True, phi_fix_mode="normal"
+        ),
+    )
+    s = ModelH3D(case)
+    s.phi = torch.tanh((s.Z - 10.0) / s.fluid.eta)
+    s.enable_gas_eos()
+    s.p = torch.full_like(s.p, s.pg0)
+    zz = torch.arange(s.uz.shape[0]).reshape(-1, 1, 1)
+    s.uz = torch.where(zz >= 10, torch.full_like(s.uz, -0.06), torch.zeros_like(s.uz))
+    p0 = float(s.pg[0, 0, 0])
+    for _ in range(120):
+        s.step()
+    fg = torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0)
+    v = float(fg.sum())
+    core = float(s.pg[fg > 0.7].mean())
+    iso = p0 * (float(s.mg.sum()) / 0.5) / v
+    assert abs(core / iso - 1.0) < 0.05

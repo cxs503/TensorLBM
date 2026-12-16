@@ -316,6 +316,13 @@ class ModelH2D:
         self.pg = torch.full_like(self.phi, self.pg0)
         return self
 
+    @staticmethod
+    def _shift_bool(a, axis, step):
+        n = a.shape[axis]
+        if step > 0:
+            return torch.cat([a.narrow(axis, 1, n - 1), a.narrow(axis, n - 1, 1)], axis)
+        return torch.cat([a.narrow(axis, 0, 1), a.narrow(axis, 0, n - 1)], axis)
+
     def advect_gas(
         self, uxf: torch.Tensor, uyf: torch.Tensor, phi_new: Optional[torch.Tensor] = None
     ) -> None:
@@ -346,13 +353,29 @@ class ModelH2D:
 
         a = float(self.gas_relax)
         if a > 0.0:
+            # Label the parcel on the dense core (two pockets separated by a thin
+            # liquid film must stay separate) but relax over the whole diffuse
+            # interface band.  Relaxing only fg>0.75 lets the band hoard gas mass
+            # and the core pressure then lags the isothermal value by 10-20%.
             core = torch.clamp((fg - 0.5) * 2.0, 0.0, 1.0)
+            band = fg > 0.02
             if float(core.sum()) > 1e-9:
                 lab = connected_components(core > 0.5)
                 rgn = rg.clone()
                 nlab = int(lab.max().item())
                 for i in range(1, nlab + 1):
-                    m = lab == i
+                    seed = lab == i
+                    m = seed
+                    for _ in range(4):
+                        m = (
+                            m
+                            | self._shift_bool(m, 0, +1)
+                            | self._shift_bool(m, 0, -1)
+                            | self._shift_bool(m, 1, +1)
+                            | self._shift_bool(m, 1, -1)
+                        ) & band
+                    if float((self.mg * m).sum()) <= 0.0:
+                        m = seed
                     vg = float((fg * m).sum())
                     if vg < 1e-9:
                         continue
