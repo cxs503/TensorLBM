@@ -44,6 +44,22 @@ from .operators3d import (cell_divergence, connected_components, extrapolate_int
 from .poisson3d import solve_pressure3, solve_pressure_dirichlet3
 
 
+
+def _host(*vals):
+    """Read several scalar reductions with a single device-to-host sync.
+
+    ``float(t.sum())`` inside ``step`` costs a full synchronisation per call, which
+    on a GPU is 30-100 us each.  Batching the reductions into one ``stack`` +
+    ``tolist`` keeps the semantics identical (these values are needed on the host
+    for a Python-level branch) at one sync per group instead of one per value.
+    """
+    if len(vals) == 1:
+        v = vals[0]
+        return [float(v)] if v.dim() == 0 else [float(v.sum())]
+    flat = [v if v.dim() == 0 else v.reshape(()) for v in vals]
+    return torch.stack(flat).tolist()
+
+
 class ModelH3D:
     """Stateful 3-D two-phase Model H solver.  One instance = one run."""
 
@@ -110,6 +126,7 @@ class ModelH3D:
         self.solid_bc = self.num.solid_bc
         self.no_prepcorr = self.num.no_prepcorr
         self.phi_fix = self.num.phi_fix
+        self._phi_body: Optional[float] = None
         self.compress = float(getattr(self.num, "compress", 0.0) or 0.0)
         self.compress_smooth = float(getattr(self.num, "compress_smooth", 0.25) or 0.0)
         self.kappa_band = float(getattr(self.num, "kappa_band", 0.0) or 0.0)
@@ -236,9 +253,28 @@ class ModelH3D:
             self.advect_gas(uxf, uyf, uzf, phi_new)
         if self.phi_fix:
             phi_new = self._conservative_liquid_fix(phi_new)
+
+        if self.R > 0 or self.lid_on:
+            # A moving body is not a phase.  Applied last, so that neither the
+            # advection nor the liquid-volume fix can inject fluid into the body:
+            # the interior keeps the value it was born with -- liquid for a body
+            # immersed at t=0, air for a body that starts in the atmosphere, where
+            # leaving it alone would erase the trailing cavity and silently turn a
+            # light sphere into a liquid one.
+            m = self.sphere if self.R > 0 else (self.chi > 0.5)
+            if self._phi_body is None:
+                self._phi_body = float(phi_new[m].mean()) if bool(m.any()) else 0.0
+            _body_mask = m
+        else:
+            _body_mask = None
         m_sol = self.solid | (self.chi > 0.5)
         if bool(m_sol.any()):
             phi_new = extrapolate_into_mask(phi_new, m_sol, sweeps=1)
+        if _body_mask is not None:
+            # ... and last of all, because the extrapolation above pushes the
+            # surrounding phase back into the body.
+            phi_new = torch.where(_body_mask,
+                                  torch.full_like(phi_new, self._phi_body), phi_new)
         return phi_new
 
     def _compress_interface(self, phi_new: torch.Tensor, uxf: torch.Tensor,
@@ -282,9 +318,13 @@ class ModelH3D:
         else:
             chi_frac = self.chi
         fl = 1.0 - chi_frac
-        m_new = float((0.5 * (phi_new + 1.0) * fl).sum())
+        m_new_t = (0.5 * (phi_new + 1.0) * fl).sum()
         if self.Vliq_ref is None:
-            self.Vliq_ref = float((0.5 * (self.phi + 1.0) * fl).sum())
+            ref_t = (0.5 * (self.phi + 1.0) * fl).sum()
+            m_new, vref = _host(m_new_t, ref_t)       # one sync
+            self.Vliq_ref = vref
+        else:
+            m_new = _host(m_new_t)[0]
         d = self.Vliq_ref - m_new
         if self.phi_fix_mode == "normal":
             gx, gy, gz = grad_center(phi_new)
@@ -329,8 +369,7 @@ class ModelH3D:
         mg_new = torch.clamp(mg_new, min=torch.minimum(mg, p_pred),
                              max=torch.maximum(mg, p_pred))
         mg_new = torch.clamp(mg_new, min=0.0)
-        tot_old = float(mg.sum())
-        tot_new = float(mg_new.sum())
+        tot_old, tot_new = _host(mg.sum(), mg_new.sum())   # one sync
         if tot_old > 1e-12 and tot_new > 1e-12:
             mg_new = mg_new * (tot_old / tot_new)
         self.mg = mg_new
@@ -362,12 +401,13 @@ class ModelH3D:
                         for ax in (0, 1, 2):
                             mm = mm | self._shift_bool(mm, ax, +1) | self._shift_bool(mm, ax, -1)
                         m = mm & band
-                    if float((self.mg * m).sum()) <= 0.0:
+                    mgm, vg = _host((self.mg * m).sum(), (fg * m).sum())  # one sync
+                    if mgm <= 0.0:
                         m = seed
-                    vg = float((fg * m).sum())
+                        mgm, vg = _host((self.mg * m).sum(), (fg * m).sum())
                     if vg < 1e-9:
                         continue
-                    mgc = float((self.mg * m).sum())
+                    mgc = mgm
                     rgn = torch.where(m, rgn + a * (mgc / vg - rgn), rgn)
                     s = float((rgn * fg * m).sum())
                     if s > 1e-30:
@@ -595,9 +635,9 @@ class ModelH3D:
             gpxc[:, :, 1:-1] = 0.5 * (pex[:, :, 2:] - pex[:, :, :-2])
             gpyc[:, 1:-1, :] = 0.5 * (pex[:, 2:, :] - pex[:, :-2, :])
             gpzc[1:-1, :, :] = 0.5 * (pex[2:, :, :] - pex[:-2, :, :])
-            self.fx = float(-gpxc[bm].sum() + visx[bm].sum())
-            self.fy = float(-gpyc[bm].sum() + visy[bm].sum())
-            self.fz = float(-gpzc[bm].sum() + visz[bm].sum())
+            self.fx, self.fy, self.fz = _host(-gpxc[bm].sum() + visx[bm].sum(),
+                                              -gpyc[bm].sum() + visy[bm].sum(),
+                                              -gpzc[bm].sum() + visz[bm].sum())  # one sync
             vol = 4.0 / 3.0 * 3.141592653589793 * self.R ** 3
             m = self.rho_solid * vol
             self.vz += (self.fz - m * self.g_acc) / m * dt
