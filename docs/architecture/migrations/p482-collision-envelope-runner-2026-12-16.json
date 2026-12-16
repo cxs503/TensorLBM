@@ -84,5 +84,48 @@
     "both_generated_png_sha256": "f17f6d9a8d46c27cc5ec899520997c66501882633a55caba1ae942be4e915fbf",
     "missing_original_png_expected_sha256": "326e268c95f38b85b6f343e4499e05075b883bd0d8b93235f4d9cde9fd0b77fc",
     "fresh_full_scientific_acceptance": "not_evaluated"
+  },
+  "consumer_edits": {
+    "development/audit/p482-n05/p482_n05_write_docs.py": {
+      "original_sha256": "2e2ae98ea7eb862b5eb3e9737ada5efc51f05fcaa6d2aa7996e17262e611faca",
+      "original_size_bytes": 5191,
+      "current_sha256": "c3c2c42dcdf2ada477124e2c831d8caec28c834a11203c384a4d865b39d78d77",
+      "current_size_bytes": 5243,
+      "reversible_edits": [
+        {
+          "old": "scripts/run_p482_n05_stability_envelope.py",
+          "new": "benchmarks/cross_validation/p482_collision_stability_envelope/run.py",
+          "count": 2
+        }
+      ]
+    },
+    "docs/P482_N05_collision_stability_envelope.md": {
+      "original_sha256": "b140d9d1ac4b7a7ae1dc944bf1d329491307b2f34fbba232f552201e343ce3ef",
+      "original_size_bytes": 16176,
+      "current_sha256": "d3e948e4e52a9bcf083550f330f373ef57a37ba8aa6cfe2024423009110ec99e",
+      "current_size_bytes": 16474,
+      "reversible_edits": [
+        {
+          "old": "*Runner*: `scripts/run_p482_n05_stability_envelope.py` (staged, resumable)",
+          "new": "*Runner*: [P482-N05 benchmark entry](../benchmarks/cross_validation/p482_collision_stability_envelope/README.md) (staged, resumable)",
+          "count": 1
+        },
+        {
+          "old": "PYTHONPATH=src python scripts/run_p482_n05_stability_envelope.py",
+          "new": "PYTHONPATH=src python benchmarks/cross_validation/p482_collision_stability_envelope/run.py",
+          "count": 1
+        },
+        {
+          "old": "(envelope JSON, plane CSV, figure, manifest)",
+          "new": "(envelope JSON, plane CSV, manifest; original figure unavailable)",
+          "count": 1
+        },
+        {
+          "old": "![stability envelope](figure)",
+          "new": "原图未收入当前归档。可下载[原始平面数据](../development/legacy/TensorLBM/artifacts/p482_n05/stability_planes.csv)及[测量记录](../development/legacy/TensorLBM/artifacts/p482_n05/measurements.json)。",
+          "count": 1
+        }
+      ]
+    }
   }
 }
