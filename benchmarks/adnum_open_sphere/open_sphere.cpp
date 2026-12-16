@@ -93,6 +93,12 @@ template <class T> struct Domain : Grid {
     T get(Sample v) const { return a[v.dir][v.index]; }
     State a, b;
     T omega, r;
+#ifdef ADNUM_TRT_16
+    // Research ablations. Default builds retain the original odd rate of one.
+    static_assert(ADNUM_TRT_16 == 0 || ADNUM_TRT_16 == 2 || ADNUM_TRT_16 == 3,
+                  "ADNUM_TRT_16 must be 0 (BGK), 2 or 3");
+    T odd_rate;
+#endif
     double u;
     std::vector<Link> wall;
     std::vector<int> solid;
@@ -101,6 +107,12 @@ template <class T> struct Domain : Grid {
     Domain(int d, int up, int down, int width, double speed, T viscosity, T radius,
            bool build_sphere = true)
         : Grid(d, up, down, width), omega(1 / (.5 + 3 * viscosity)), r(radius), u(speed) {
+#ifdef ADNUM_TRT_16
+        if constexpr (ADNUM_TRT_16 == 0)
+            odd_rate = omega;
+        else
+            odd_rate = 1 / (.5 + (ADNUM_TRT_16 / 16.) / (3 * viscosity));
+#endif
         for (int q = 0; q < 19; q++) {
             double s = 3 * cx[q] * u;
             a[q].assign(n, w(q) * (s + .5 * s * s - 1.5 * u * u));
@@ -186,8 +198,15 @@ template <class T> struct Domain : Grid {
     template <int q> inline void pair(int i, T even, T base, T xu, T yu, T zu) {
         T s = 3 * (cx[q] * xu + cy[q] * yu + cz[q] * zu);
         T eq = (1 - omega) * even * .5 + omega * w(q) * (base + .5 * s * s);
+#ifdef ADNUM_TRT_16
+        T old_odd = .5 * (a[q][i - jump[q]] - a[q + 1][i + jump[q]]);
+        T odd = (1 - odd_rate) * old_odd + odd_rate * w(q) * s;
+        b[q][i] = eq + odd;
+        b[q + 1][i] = eq - odd;
+#else
         b[q][i] = eq + w(q) * s;
         b[q + 1][i] = eq - w(q) * s;
+#endif
     }
     template <int... j> inline void cell(int i, std::integer_sequence<int, j...>) {
         T f[] = {a[2 * j + 1][i - jump[2 * j + 1]]...};

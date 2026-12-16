@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 
-def full_domain(steps, exterior=False):
+def full_domain(steps, exterior=False, product=None):
     """Small independent full-box reference, without midplane reflection.
 
     In the short test the force stencil cannot see any outer boundary.
@@ -97,7 +97,13 @@ def full_domain(steps, exterior=False):
         forces.append(force)
         g[:, solid] = 0
         eq = equilibrium(g.sum(0), directions.T @ g)
-        f = eq + (1 - omega) * 0.5 * ((g - eq) + (g - eq)[::-1])
+        if product is None:
+            f = eq + (1 - omega) * 0.5 * ((g - eq) + (g - eq)[::-1])
+        else:
+            # Independent TRT update with even and odd parts of f-f_eq.
+            odd = omega if product == 0 else 1 / (0.5 + product / (3 * viscosity))
+            neq = g - eq
+            f = g - 0.5 * (omega + odd) * neq - 0.5 * (omega - odd) * neq[::-1]
     return forces
 
 
