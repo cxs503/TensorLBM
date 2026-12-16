@@ -19,7 +19,7 @@
   ],
   "reference_files": [],
   "results": [
-    "development/legacy/TensorLBM/artifacts/p482_n05/stability_envelope.json",
+    "benchmarks/cross_validation/p482_collision_stability_envelope/evidence/stability_envelope.json",
     "development/legacy/TensorLBM/artifacts/p482_n05/stability_planes.csv"
   ],
   "evidence": [
@@ -32,6 +32,8 @@
     "development/legacy/TensorLBM/artifacts/p482_n05/planes/mrt_b_oracle.json",
     "development/legacy/TensorLBM/artifacts/p482_n05/planes/mrt_foil_mismatched_canonical.json",
     "development/legacy/TensorLBM/artifacts/p482_n05/planes/mrt_foil_s4_under_relaxed_canonical.json",
-    "docs/architecture/migrations/p482-collision-envelope-runner-2026-12-16.json"
+    "docs/architecture/migrations/p482-collision-envelope-runner-2026-12-16.json",
+    "development/legacy/TensorLBM/artifacts/p482_n05/stability_envelope.json",
+    "docs/architecture/migrations/p482-collision-envelope-fixture-2026-12-16.json"
   ]
 }

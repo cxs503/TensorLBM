@@ -45,10 +45,6 @@
       "matches": 2,
       "matching_lines_sha256": "1e779bbd7a3daeffd8fd1accb7ac9b883fcc81db47c3b62f9f54f554fbc7b0c0"
     },
-    "tests/test_lbm_collision_stability_envelope.py": {
-      "matches": 1,
-      "matching_lines_sha256": "36928c422e468e79e9a2699b76acff31d17fc7bfec7bdc0d0c1330fc35ab22b9"
-    },
     "tests/test_triton_obstacle_wall_parity.py": {
       "matches": 1,
       "matching_lines_sha256": "2aef46ca98735517aff2fc66c3fc956a0345bc0a2573a85f9591aad6dd32c3a6"

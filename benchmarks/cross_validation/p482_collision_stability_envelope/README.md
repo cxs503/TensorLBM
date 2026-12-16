@@ -17,7 +17,9 @@ directory. Use a separate ignored output directory for each run, as the
 full and `--quick` scans use different resolutions.
 
 Use the [historical manifest](../../../development/legacy/TensorLBM/artifacts/p482_n05/MANIFEST.json)
-to find the archived evidence. The [migration ledger](../../../docs/architecture/migrations/p482-collision-envelope-runner-2026-12-16.json)
+to find the archived evidence. The [recorded envelope](evidence/stability_envelope.json)
+is checked by the regression suite from this case. The [fixture ledger](../../../docs/architecture/migrations/p482-collision-envelope-fixture-2026-12-16.json)
+records its original Git blob and checksum. The [migration ledger](../../../docs/architecture/migrations/p482-collision-envelope-runner-2026-12-16.json)
 records the previous runner path and the replay of the archived inputs.
 The original figure is unavailable. The cached-input assembly checks
 compatibility of the relocated runner. The full current scientific re-run
