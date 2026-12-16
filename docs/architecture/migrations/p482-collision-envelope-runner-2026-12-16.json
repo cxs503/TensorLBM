@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "base_commit": "1dae30b4bf8ddca25f28b5d75da4c795263e04ee",
+  "base_tree": "64e7b377cd58e59ae9f242f0022329bf7012c4af",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_before": 215,
+  "scripts_tracked_after": 214,
+  "entries": [
+    {
+      "old_path": "scripts/run_p482_n05_stability_envelope.py",
+      "new_path": "benchmarks/cross_validation/p482_collision_stability_envelope/run.py",
+      "git_mode": "100644",
+      "original_git_blob": "f1a0d3a38f1232ead6d55cbf6a59e07f8a625369",
+      "original_sha256": "84aa56901e3004d6e13e87e4da90b6d8cdaf982b2e0f5c39df092e51abffcd55",
+      "original_size_bytes": 6227,
+      "candidate_sha256": "2b652efcc279c848a4d70fccdf3a24732d21967eec5c5087e680e008a597f370",
+      "candidate_size_bytes": 6954,
+      "path_changes": [
+        "Repository root lookup depth",
+        "Embedded invocation path"
+      ]
+    }
+  ],
+  "compatibility": {
+    "stable_report": "docs/P482_N05_collision_stability_envelope.md",
+    "registry_record": "benchmarks/cross_validation/p482_collision_stability_envelope/benchmark_case.json",
+    "invalid_report_figure_placeholder": "Replaced with links to the original scan CSV and measurements. The manifest still records the absent original PNG.",
+    "historical_report_tools": "development/audit/p482-n05/README.md",
+    "original_command_source": "https://github.com/cxs503/TensorLBM/blob/1dae30b4bf8ddca25f28b5d75da4c795263e04ee/scripts/run_p482_n05_stability_envelope.py",
+    "canonical_command": "PYTHONPATH=src python benchmarks/cross_validation/p482_collision_stability_envelope/run.py --stage all --out outputs/p482_n05",
+    "dependencies": [
+      "tensorlbm.stability and installed TensorLBM dependencies",
+      "NumPy",
+      "PyTorch for measured runs",
+      "Matplotlib for figures"
+    ],
+    "tracked_consumer_audit": "The published report and its historical renderer referenced the previous command. The known consumers now point to the canonical benchmark runner. External command consumers cannot be enumerated.",
+    "other_roots": "models/, scripts/ and xval/ still have recorded compatibility dependencies."
+  },
+  "verification": {
+    "command_help": "Identical after normalizing the script paths and argparse line wrapping.",
+    "real_input_sha256": {
+      "development/legacy/TensorLBM/artifacts/p482_n05/measurements.json": "581721f65dcdb7a065757a19b24052c41c880929676af030ff4b458f8be7bdcc",
+      "development/legacy/TensorLBM/artifacts/p482_n05/planes/bgk_canonical.json": "270c425f4f69a1f8e659bd50d62ddd574d6e5f16804b05f738e6cb7b6b847aac",
+      "development/legacy/TensorLBM/artifacts/p482_n05/planes/mrt_a_canonical.json": "2c18b660087eba027571b71d2d42ec85bad9d3f9220afcd164a54922b7b50966",
+      "development/legacy/TensorLBM/artifacts/p482_n05/planes/mrt_a_oracle.json": "bf6e4cb759943c8ab83041babf8d59bbfc0179b81c0371e75edb9e9de59570ee",
+      "development/legacy/TensorLBM/artifacts/p482_n05/planes/mrt_b_canonical.json": "82310137addc379e1fd3b2a394893969776e4c98a564f64f4668a4cc2940489f",
+      "development/legacy/TensorLBM/artifacts/p482_n05/planes/mrt_b_oracle.json": "52fb4fde1894ac5f9bb59af244d982f6a034f79fe5b9a85e2626741af38028ba",
+      "development/legacy/TensorLBM/artifacts/p482_n05/planes/mrt_foil_mismatched_canonical.json": "e1273b43843f186cfa264ccb7a1a2dd4a28190d7b0d0586ff50d4da358710c92",
+      "development/legacy/TensorLBM/artifacts/p482_n05/planes/mrt_foil_s4_under_relaxed_canonical.json": "49b9a281c27545eac69400a3f80167e14c990494db3619fd284097ab2973b075"
+    },
+    "offline_assembly": "Both runners assembled disposable copies of all seven original scan planes and the original measurement bundle. The CLI rechecks two deterministic spectral subsamples, and no complete scan or measurement ladder was run.",
+    "original_archive_digest_intact": "42e9b8bc1b8ff4c9bdfe50ed038f24575fa0d87bd683efabe8cf5e269479a747",
+    "normalized_envelope_equal": "Original archived envelope and both fresh assemblies match after removing runtime_seconds and its dependent digest. Both generated envelopes separately pass their own digest verification.",
+    "original_and_both_generated_csv_sha256": "72b1829e79a73ff59e347e6266b9eb747af6570cd492e4feba844d03731c1ea2",
+    "both_generated_png_sha256": "f17f6d9a8d46c27cc5ec899520997c66501882633a55caba1ae942be4e915fbf",
+    "missing_original_png_expected_sha256": "326e268c95f38b85b6f343e4499e05075b883bd0d8b93235f4d9cde9fd0b77fc",
+    "fresh_full_scientific_acceptance": "not_evaluated"
+  }
+}
