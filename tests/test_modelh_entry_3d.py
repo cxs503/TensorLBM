@@ -102,7 +102,7 @@ def test_laplace_sphere_3d():
     from tensorlbm.modelh_entry.benchmarks3d import laplace_case3d
 
     # R/eta = 6, 52^3, 250 steps.  Measured 0.9695, i.e. +3.05 % -- see the note
-    # in results/3D_ALGO_AUDIT.txt (K/L).  The band is deliberately tight enough
+    # in sections K/L of the archived Model H algorithm audit. The band is tight enough
     # to fail the 2-D value sigma/R (0.5) and the un-normalised beta/kappa pair
     # (2.0), which is what this test exists to catch.
     r = laplace_case3d(12.0, 2.0, steps=250, n=52)

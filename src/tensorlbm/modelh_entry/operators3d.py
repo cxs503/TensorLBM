@@ -15,9 +15,13 @@ import torch
 
 
 def _edge_index(n: int, device) -> torch.Tensor:
-    return torch.cat([torch.zeros(1, dtype=torch.long, device=device),
-                      torch.arange(n, device=device),
-                      torch.full((1,), n - 1, dtype=torch.long, device=device)])
+    return torch.cat(
+        [
+            torch.zeros(1, dtype=torch.long, device=device),
+            torch.arange(n, device=device),
+            torch.full((1,), n - 1, dtype=torch.long, device=device),
+        ]
+    )
 
 
 def pad_z(a: torch.Tensor) -> torch.Tensor:
@@ -40,10 +44,15 @@ def pad_edge(a: torch.Tensor) -> torch.Tensor:
 def lap_center(a: torch.Tensor) -> torch.Tensor:
     """Seven-point Laplacian with homogeneous Neumann boundaries."""
     p = pad_edge(a)
-    return (p[1:-1, 1:-1, 2:] + p[1:-1, 1:-1, :-2]
-            + p[1:-1, 2:, 1:-1] + p[1:-1, :-2, 1:-1]
-            + p[2:, 1:-1, 1:-1] + p[:-2, 1:-1, 1:-1]
-            - 6.0 * p[1:-1, 1:-1, 1:-1])
+    return (
+        p[1:-1, 1:-1, 2:]
+        + p[1:-1, 1:-1, :-2]
+        + p[1:-1, 2:, 1:-1]
+        + p[1:-1, :-2, 1:-1]
+        + p[2:, 1:-1, 1:-1]
+        + p[:-2, 1:-1, 1:-1]
+        - 6.0 * p[1:-1, 1:-1, 1:-1]
+    )
 
 
 def grad_center(a: torch.Tensor):
@@ -132,8 +141,9 @@ def weno5_faces(ph: torch.Tensor, axis: int):
     return left, right
 
 
-def mac_flux(ph: torch.Tensor, u: torch.Tensor, axis: int, reverse: bool = False,
-             order: int = 5) -> torch.Tensor:
+def mac_flux(
+    ph: torch.Tensor, u: torch.Tensor, axis: int, reverse: bool = False, order: int = 5
+) -> torch.Tensor:
     """Face flux ``phi u`` along ``axis``.
 
     ``order=1`` is the old first-order upwind value (kept for comparisons);
@@ -158,22 +168,26 @@ def mac_flux(ph: torch.Tensor, u: torch.Tensor, axis: int, reverse: bool = False
     return f
 
 
-def mac_divergence(ph: torch.Tensor, uxf: torch.Tensor, uyf: torch.Tensor,
-                   uzf: torch.Tensor, reverse: bool = False,
-                   order: int = 5) -> torch.Tensor:
+def mac_divergence(
+    ph: torch.Tensor,
+    uxf: torch.Tensor,
+    uyf: torch.Tensor,
+    uzf: torch.Tensor,
+    reverse: bool = False,
+    order: int = 5,
+) -> torch.Tensor:
     """Conservative ``div(phi u)`` on a MAC cell."""
     fx = mac_flux(ph, uxf, 2, reverse, order)
     fy = mac_flux(ph, uyf, 1, reverse, order)
     fz = mac_flux(ph, uzf, 0, reverse, order)
-    return (face_diff(fx, 2) + face_diff(fy, 1) + face_diff(fz, 0))
+    return face_diff(fx, 2) + face_diff(fy, 1) + face_diff(fz, 0)
 
 
 def cell_divergence(ux: torch.Tensor, uy: torch.Tensor, uz: torch.Tensor) -> torch.Tensor:
     return face_diff(ux, 2) + face_diff(uy, 1) + face_diff(uz, 0)
 
 
-def extrapolate_into_mask(field: torch.Tensor, mask: torch.Tensor,
-                          sweeps: int = 4) -> torch.Tensor:
+def extrapolate_into_mask(field: torch.Tensor, mask: torch.Tensor, sweeps: int = 4) -> torch.Tensor:
     """Copy ``field`` from the fluid side into ``mask`` by neighbour means."""
     out = field.clone()
     w = (~mask).to(field.dtype)
@@ -206,8 +220,9 @@ def connected_components(mask: torch.Tensor) -> torch.Tensor:
     the per-parcel gas relaxation and by the pocket diagnostics.
     """
     nz, ny, nx = mask.shape
-    idx = torch.arange(1, nz * ny * nx + 1, dtype=torch.int64,
-                       device=mask.device).reshape(nz, ny, nx)
+    idx = torch.arange(1, nz * ny * nx + 1, dtype=torch.int64, device=mask.device).reshape(
+        nz, ny, nx
+    )
     lab = torch.where(mask, idx, torch.zeros_like(idx))
     for _ in range(nz + ny + nx):
         prev = lab

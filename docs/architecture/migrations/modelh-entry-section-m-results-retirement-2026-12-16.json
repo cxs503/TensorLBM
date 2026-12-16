@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "base_commit": "24180fd5463f2bc3fa3aa133e8a88c3830f30fc5",
+  "base_tree": "ac0071ca6519f6e2a26e491a5683dfd720f92aa3",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "results",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [
+    "results"
+  ],
+  "entries": [
+    {
+      "old_path": "results/3D_ALGO_AUDIT.txt",
+      "new_path": "development/verification/modelh-entry-validation/evidence/3D_ALGO_AUDIT_sections_A-M.txt",
+      "mode": "100644",
+      "git_blob": "3145cc8b2718970fc8925cc5364963c4926c4bfd",
+      "bytes": 18704,
+      "sha256": "9dd8eb13704da7d48035b49b03340ec9780ae200774de1d27655e8d45294f882",
+      "candidate_sha256": "9dd8eb13704da7d48035b49b03340ec9780ae200774de1d27655e8d45294f882"
+    }
+  ],
+  "prior_archive": {
+    "ledger": "docs/architecture/migrations/modelh-entry-3d-audit-placement-2026-12-16.json",
+    "previous_evidence_tree": "ff6a7bf39367b64f88f3b02359d189c495b32d97",
+    "previous_entry_count": 68,
+    "candidate_entry_count": 69,
+    "prior_audit_path": "development/verification/modelh-entry-validation/evidence/3D_ALGO_AUDIT.txt",
+    "prior_audit_blob": "01adde0bfccd7f5d7444efdd54e70ee1ac74ddac",
+    "prior_audit_sha256": "9c4a9e575adc3c8382049ea3d0b4279ad48467e1b759f5fa4f40ec56cfa6fdb7"
+  },
+  "dependencies_and_compatibility": {
+    "stable_guide": "docs/modelh_entry.md",
+    "stable_runbook": "docs/GPU_RUNBOOK.md",
+    "archive_index": "development/verification/modelh-entry-validation/README.md",
+    "pinned_original_audit": "https://github.com/cxs503/TensorLBM/blob/ed9c406c5ac7340565bbd08b3304cd02d3307b0e/results/3D_ALGO_AUDIT.txt",
+    "tracked_consumers": [
+      "src/tensorlbm/modelh_entry/solver3d.py (comment only)",
+      "tests/test_modelh_entry_3d.py (comment only)"
+    ],
+    "external_consumers": "The archive provides the report at its commit-pinned original URL. Consumers of the old path on main could not be enumerated.",
+    "runtime_dependencies": "The report is a text artifact with no runtime dependency."
+  },
+  "verification": {
+    "asset_integrity": "Sections A–L are a byte-for-byte prefix of the complete A–M report. Both snapshots are preserved, along with the other 67 archived evidence files.",
+    "scientific_replay": "Scientific observations in the report describe the original run. Section M is not rerun by this placement batch."
+  },
+  "root_reintroduced_by": "ed9c406c5ac7340565bbd08b3304cd02d3307b0e"
+}
