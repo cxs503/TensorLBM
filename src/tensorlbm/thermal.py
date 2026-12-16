@@ -213,7 +213,7 @@ def apply_buoyancy_force(
     rho, _, _ = macroscopic(f)
     F_y = -rho * beta * (T - T_ref) * g_y
     c = C.to(f.device)
-    w = W.to(f.device).view(9, 1, 1)
+    w = _w_for(f.dtype, f.device).view(9, 1, 1)
     cy = c[:, 1].view(9, 1, 1)
     return f + w * 3.0 * cy * F_y.unsqueeze(0)
 
