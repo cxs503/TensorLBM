@@ -13,6 +13,9 @@ assembly compatibility using the original cached planes and measurements.
 The [Model H evidence migration ledger](migrations/modelh-entry-results-retirement-2026-12-16.json)
 records retirement of the reintroduced `results/` root, the full evidence inventory
 and the figure tool now located with its validation archive.
+The [3-D audit placement ledger](migrations/modelh-entry-3d-audit-placement-2026-12-16.json)
+records the subsequent removal of the reintroduced root and locates the A–L
+algorithm audit beside the original validation records.
 
 The [round-1 interface tool ledger](migrations/m15659-interface3d-report-tools-2026-12-16.json)
 archives the load-exchange gate driver and report publisher together, keeps

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "base_commit": "0dcb1f48656496ae786d33f0f8c8577cbea190db",
+  "base_tree": "1401a8844ce06a1e7bbd0b427e60e80635f67da9",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "results",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools",
+    "xval"
+  ],
+  "retired_top_level_directories": [
+    "results"
+  ],
+  "entries": [
+    {
+      "old_path": "results/3D_ALGO_AUDIT.txt",
+      "new_path": "development/verification/modelh-entry-validation/evidence/3D_ALGO_AUDIT.txt",
+      "mode": "100644",
+      "git_blob": "01adde0bfccd7f5d7444efdd54e70ee1ac74ddac",
+      "bytes": 15841,
+      "sha256": "9c4a9e575adc3c8382049ea3d0b4279ad48467e1b759f5fa4f40ec56cfa6fdb7",
+      "candidate_sha256": "9c4a9e575adc3c8382049ea3d0b4279ad48467e1b759f5fa4f40ec56cfa6fdb7"
+    }
+  ],
+  "prior_archive": {
+    "ledger": "docs/architecture/migrations/modelh-entry-results-retirement-2026-12-16.json",
+    "entry_count": 67,
+    "previous_evidence_tree": "25a22139f528d0507dee70430b5a852cc7fcfbb3"
+  },
+  "dependencies_and_compatibility": {
+    "stable_guide": "docs/modelh_entry.md",
+    "archive_index": "development/verification/modelh-entry-validation/README.md",
+    "pinned_original_audit": "https://github.com/cxs503/TensorLBM/blob/00a8454d8e774a87b25be2609fed7c07ad60dbe9/results/3D_ALGO_AUDIT.txt",
+    "tracked_consumers": [
+      "src/tensorlbm/modelh_entry/solver3d.py (comment only)"
+    ],
+    "external_consumers": "External links to the old main branch path could not be enumerated. The archive index provides the original commit-pinned URL.",
+    "runtime_dependencies": "The moved text report has no runtime dependency. It cites historical Linux and PyTorch 2.4.1 CPU runs and raw logs under /tmp. The cited raw logs are unavailable in the tracked evidence.",
+    "pinned_latest_unmoved_audit": "https://github.com/cxs503/TensorLBM/blob/0dcb1f48656496ae786d33f0f8c8577cbea190db/results/3D_ALGO_AUDIT.txt"
+  },
+  "verification": {
+    "asset_integrity": "The complete root on the base contained one file. It is preserved with the same Git blob, mode and SHA-256. The archive also retains the 67 earlier evidence files. Section L appended on current main is included verbatim. The complete earlier A\u2013K report is a byte-for-byte prefix.",
+    "source_integrity": "Scoped Ruff formatting and imports were reconciled on the concurrent main update. Parsed solver and benchmark bodies match current main after excluding top-level imports and normalizing the name of an unused benchmark local. The assignment to that local still evaluates the original expression. The surface-energy test selects the available NumPy trapezoidal integration API and retains its integrand, mesh and tolerance.",
+    "scientific_replay": "This batch covers placement and static governance. The report retains historical observations and verdicts. The cited historical runs were not replayed for this migration."
+  },
+  "reconciliation": {
+    "prior_reviewed_base": "f66670d700eaecaca45cca1feab84841bef082e1",
+    "previous_pr_head": "eaad5c4db723e314740e52526a785d4ba939f979",
+    "method": "Preserve current main as a merge parent. Reapply only the audit relocation, document indexing, scoped lint cleanup and NumPy test compatibility. Preserve the GPU runbook and current Model H implementation.",
+    "concurrent_main_updates": [
+      "b930eca0fc2f14eff7b04455ea34ad676cba4a58",
+      "0dcb1f48656496ae786d33f0f8c8577cbea190db"
+    ]
+  }
+}
