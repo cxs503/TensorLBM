@@ -171,6 +171,28 @@ template <class T> struct Domain : Grid {
             }
         }
     }
+#if defined(ADNUM_RETURN)
+    // Opt-in research controls for a stationary wall. h = twice the cut fraction.
+    static_assert(ADNUM_RETURN == 1 || ADNUM_RETURN == 2, "ADNUM_RETURN must be 1 or 2");
+    static T smooth_return(T h, T sent, T near, T far, T rev, T reverse) {
+        if constexpr (ADNUM_RETURN == 1) {
+            // Lagrange interpolation at h-1 on (-1,0,h).
+            return sent + (1 - h) / (1 + h) * (near - rev);
+        } else {
+            // Do not evaluate the rational branch near zero.
+            if (val(h) >= 1.25)
+                return 2 * sent / (h * (1 + h)) + 2 * (h - 1) * rev / h -
+                       (h - 1) * reverse / (h + 1);
+            T left = .5 * h * (1 + h) * sent + (1 - h * h) * near - .5 * h * (1 - h) * far;
+            if (val(h) <= .75)
+                return left;
+            T right = 2 * sent / (h * (1 + h)) + 2 * (h - 1) * rev / h -
+                      (h - 1) * reverse / (h + 1);
+            T t = 2 * (h - .75);
+            return left + t * t * (3 - 2 * t) * (right - left);
+        }
+    }
+#endif
     T boundary(bool quad) {
         for (auto &f : a)
             for (int i : solid)
@@ -182,10 +204,14 @@ template <class T> struct Domain : Grid {
             T sent = a[q][i];
             T back;
             if (quad) {
+#if defined(ADNUM_RETURN)
+                back = smooth_return(h, sent, get(near), get(far), a[o][i], get(reverse));
+#else
                 back = val(h) < 1 ? .5 * h * (1 + h) * sent + (1 - h * h) * get(near) -
                                         .5 * h * (1 - h) * get(far)
                                   : 2 * sent / (h * (1 + h)) + 2 * (h - 1) * a[o][i] / h -
                                         (h - 1) * get(reverse) / (h + 1);
+#endif
             } else {
                 back = val(h) < 1 ? h * sent + (1 - h) * get(near) : (sent + (h - 1) * a[o][i]) / h;
             }

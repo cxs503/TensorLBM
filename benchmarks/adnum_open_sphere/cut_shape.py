@@ -73,8 +73,10 @@ class Cuts:
             min_incidence=self.min_incidence,
         )
 
-    def packet(self, active=True):
-        if active:
+    def packet(self, active=True, *, rule="bfl"):
+        """The caller must select the matching compiled return rule."""
+        check(rule in ("bfl", "central", "smooth"), "wall rule")
+        if active and rule == "bfl":
             check(np.min(abs(self.q - 0.5)) > 1.0e-12, "ambiguous half-link derivative")
         rows = [f"CUT1 {len(self.solid)} 0"]
         rows.extend(" ".join(map(str, s)) for s in self.solid)
@@ -84,11 +86,14 @@ class Cuts:
         return "\n".join(rows) + "\n"
 
 
-def stencil_status(left, center, right):
+def stencil_status(left, center, right, *, rule="bfl"):
     """Necessary checks for a centered tangent. No certification between samples."""
+    check(rule in ("bfl", "central", "smooth"), "wall rule")
     sig = [v.signature() for v in (left, center, right)]
     if any(s[:2] != sig[1][:2] for s in sig):
         return "topology"
+    if rule != "bfl":
+        return "local"
     if any(s[2] != sig[1][2] for s in sig) or any(
         np.min(abs(v.q - 0.5)) <= 1.0e-12 for v in (left, center, right)
     ):
@@ -152,7 +157,7 @@ def cuts(field, d):
     return Cuts(solid, links, q, dq, float(np.max(abs(v))), float(np.min(-slope / normal)))
 
 
-def local_stencil(sample, trial_steps):
+def local_stencil(sample, trial_steps, *, rule="bfl"):
     """Reduce the difference interval using geometry only, never a target force."""
     center = sample(0.0)
     trials = []
@@ -161,7 +166,7 @@ def local_stencil(sample, trial_steps):
         check(0 < h < previous and np.isfinite(h), "probe order")
         previous = h
         left, right = sample(-h), sample(h)
-        state = stencil_status(left, center, right)
+        state = stencil_status(left, center, right, rule=rule)
         trials.append((h, state))
         if state == "local":
             return left, center, right, trials
@@ -178,3 +183,29 @@ def two_grid(coarse_d, fine_d, coarse, fine, order):
     )
     ratio = (coarse_d / fine_d) ** order
     return (b - ratio * a) / (1.0 - ratio)
+
+
+def event_balance(width, outer, inner, slope_left, slope_right, change_outer, change_inner):
+    """Predict a finite change through one resolved occupancy event, not a derivative.
+
+    For [event-width,event+width], supply AD at the two half-interval
+    midpoints. Each change is the measured value at +offset minus that
+    at -offset. Two nested offsets estimate the jump by a linear intercept.
+    The caller must isolate the event and check both side signatures.
+    """
+    scale = np.asarray([width, outer, inner], dtype=float)
+    check(scale.shape == (3,) and np.isfinite(scale).all(), "event scales")
+    check(0 < inner <= outer / 2 and outer < width / 2, "nested event probes")
+    values = [
+        np.asarray(x, dtype=float) for x in (slope_left, slope_right, change_outer, change_inner)
+    ]
+    check(
+        all(x.shape == values[0].shape and x.size and np.isfinite(x).all() for x in values),
+        "event samples",
+    )
+    left, right, a, b = values
+    integral = width * (left + right)
+    jump = b + (b - a) * (inner / (outer - inner))
+    predicted = integral + jump
+    check(np.isfinite(predicted).all(), "event change")
+    return integral, jump, predicted
