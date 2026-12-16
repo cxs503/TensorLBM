@@ -31,7 +31,7 @@ from typing import Any
 
 import torch
 
-from .d2q9 import OPPOSITE, C, W, equilibrium, macroscopic
+from .d2q9 import OPPOSITE, C, W, _w_for, equilibrium, macroscopic
 from .solver import stream
 
 CS2 = 1.0 / 3.0
@@ -237,7 +237,7 @@ def collide_bgk_force(f: torch.Tensor, tau: float, F: torch.Tensor) -> torch.Ten
     f_new = f - (f - feq) / tau
 
     c = C.to(f.device)
-    w = W.to(f.device).view(9, 1, 1)
+    w = _w_for(f.dtype, f.device).view(9, 1, 1)
     cx = c[:, 0].view(9, 1, 1)
     cy = c[:, 1].view(9, 1, 1)
     fxv = fx.unsqueeze(0)
