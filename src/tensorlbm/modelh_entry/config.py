@@ -55,13 +55,37 @@ class FluidConfig:
 
     @property
     def beta(self) -> float:
-        """Double-well coefficient fixing the tanh profile width to ``eta``."""
-        return 3.0 * self.sigma / (4.0 * self.eta)
+        """Double-well coefficient; ``beta`` and ``kappa`` together fix the profile.
+
+        with ``phi = tanh(s/eta)`` and
+        ``F = beta (phi^2 - 1)^2 + kappa |grad phi|^2 / 2`` the equilibrium
+        profile width is ``delta = sqrt(kappa / (2 beta))`` and the surface energy
+        is ``gamma = int F ds``.  Integrating the tanh profile numerically gives
+
+        ==================  ==================  =========
+        beta                kappa               gamma/sigma
+        ==================  ==================  =========
+        3 sigma/(4 eta)     3 sigma eta/2       2.00   <- old pair
+        3 sigma/(4 eta)     3 sigma eta/4       1.50
+        3 sigma/(8 eta)     3 sigma eta/2       1.50
+        3 sigma/(8 eta)     3 sigma eta/4       1.00   <- correct
+        ==================  ==================  =========
+
+        The old pair therefore carried **twice** the surface tension it claimed.
+        The CSF force uses ``sigma`` and the geometric curvature directly and is
+        blind to this; only the chemical-potential form ``mu grad(phi)``, which is
+        built from ``beta`` and ``kappa``, exposes it (Laplace jump 1.94x).
+        """
+        return 3.0 * self.sigma / (8.0 * self.eta)
 
     @property
     def kappa(self) -> float:
-        """Gradient coefficient; ``sqrt(kappa/A)`` is the capillary width."""
-        return 3.0 * self.sigma * self.eta / 2.0
+        """Gradient coefficient; see :attr:`beta` for the normalisation table.
+
+        Kept in the ratio ``kappa / beta = 2 eta^2`` so that the equilibrium
+        width stays ``delta = sqrt(kappa / (2 beta)) = eta``.
+        """
+        return 3.0 * self.sigma * self.eta / 4.0
 
     @property
     def mu_l(self) -> float:
@@ -86,7 +110,7 @@ class BodyConfig:
 
     @property
     def area(self) -> float:
-        return 3.141592653589793 * self.radius**2
+        return 3.141592653589793 * self.radius ** 2
 
 
 @dataclass(frozen=True)
@@ -94,12 +118,12 @@ class GasEOSConfig:
     """Gas equation of state and how it is coupled to the projection."""
 
     enabled: bool = False
-    rho_ref: Optional[float] = None  # defaults to FluidConfig.rho_g
-    cg2: Optional[float] = None  # defaults to rho_ref / 3
-    couple: bool = False  # add beta_eos * dp to the Poisson operator
-    dirichlet: bool = False  # ghost-fluid: p = p_g on the gas side
-    relax: float = 0.0  # per-parcel quasi-static relaxation rate
-    refresh_in_phi: bool = True  # advect gas inside advance_phi
+    rho_ref: Optional[float] = None   # defaults to FluidConfig.rho_g
+    cg2: Optional[float] = None       # defaults to rho_ref / 3
+    couple: bool = False              # add beta_eos * dp to the Poisson operator
+    dirichlet: bool = False           # ghost-fluid: p = p_g on the gas side
+    relax: float = 0.0                # per-parcel quasi-static relaxation rate
+    refresh_in_phi: bool = True       # advect gas inside advance_phi
 
 
 @dataclass(frozen=True)
@@ -110,13 +134,16 @@ class NumericsConfig:
     solid_bc: int = 0
     no_prepcorr: bool = False
     phi_fix: bool = True
-    phi_fix_mode: str = "normal"  # {"normal", "band"}
-    force_mode: str = "csf"  # {"csf", "kort"}
+    phi_fix_mode: str = "normal"      # {"normal", "band"}
+    force_mode: str = "csf"           # {"csf", "kort"}
     fsmooth: bool = False
     ksmooth: int = 0
     mask_div: bool = True
     pen_before: bool = False
     csf_sign: float = 1.0
+    compress: float = 0.0             # interface-compression (anti-diffusion) strength
+    compress_smooth: float = 0.25     # band smoothing weight that damps the sawtooth mode
+    kappa_band: float = 0.0           # zero the curvature where |grad phi| is below this
     pressure_iters: int = 8
     dirichlet_iters: int = 600
     dirichlet_tol: float = 1e-10
@@ -164,8 +191,8 @@ class CaseConfig:
         """Re, Fr, We, Bo for a body of diameter ``2*radius`` moving at ``speed``."""
         d = 2.0 * self.body.radius
         g = self.numerics.gravity
-        fr = speed**2 / (g * d) if g > 0 else float("inf")
-        we = speed**2 * d / self.fluid.sigma if self.fluid.sigma > 0 else float("inf")
+        fr = speed ** 2 / (g * d) if g > 0 else float("inf")
+        we = speed ** 2 * d / self.fluid.sigma if self.fluid.sigma > 0 else float("inf")
         re = speed * d / self.fluid.nu_l if self.fluid.nu_l > 0 else float("inf")
         bo = we / fr if fr not in (0.0, float("inf")) else float("inf")
         return {"Re": re, "Fr": fr, "We": we, "Bo": bo}

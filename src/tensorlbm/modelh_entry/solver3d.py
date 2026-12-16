@@ -38,32 +38,17 @@ import torch
 
 from .config import FluidConfig, GasEOSConfig, NumericsConfig
 from .config3d import BodyConfig3D, CaseConfig3D
-from .operators3d import (
-    cell_divergence,
-    connected_components,
-    extrapolate_into_mask,
-    face_avg,
-    grad_center,
-    lap_center,
-    mac_divergence,
-    pad_edge,
-    pad_x,
-    pad_y,
-    pad_z,
-    upwind,
-)
+from .operators3d import (cell_divergence, connected_components, extrapolate_into_mask,
+                          face_avg, face_diff, grad_center, lap_center, mac_divergence,
+                          pad_edge, pad_x, pad_y, pad_z, upwind)
 from .poisson3d import solve_pressure3, solve_pressure_dirichlet3
 
 
 class ModelH3D:
     """Stateful 3-D two-phase Model H solver.  One instance = one run."""
 
-    def __init__(
-        self,
-        case: CaseConfig3D,
-        phi: Optional[torch.Tensor] = None,
-        pressure: Optional[torch.Tensor] = None,
-    ):
+    def __init__(self, case: CaseConfig3D, phi: Optional[torch.Tensor] = None,
+                 pressure: Optional[torch.Tensor] = None):
         self.case = case
         self.fluid: FluidConfig = case.fluid
         self.body: BodyConfig3D = case.body
@@ -96,12 +81,9 @@ class ModelH3D:
         self.X = xx.expand(shape).clone()
 
         eta = self.fluid.eta
-        self.phi = -torch.tanh((self.Z - self.depth) / eta) if phi is None else phi.clone()
-        self.p = (
-            torch.zeros(shape, dtype=self.dtype, device=self.device)
-            if pressure is None
-            else pressure.clone()
-        )
+        self.phi = (-torch.tanh((self.Z - self.depth) / eta) if phi is None else phi.clone())
+        self.p = (torch.zeros(shape, dtype=self.dtype, device=self.device)
+                  if pressure is None else pressure.clone())
         self.ux = torch.zeros((self.nz, self.ny, self.nx + 1), dtype=self.dtype, device=self.device)
         self.uy = torch.zeros((self.nz, self.ny + 1, self.nx), dtype=self.dtype, device=self.device)
         self.uz = torch.zeros((self.nz + 1, self.ny, self.nx), dtype=self.dtype, device=self.device)
@@ -128,6 +110,9 @@ class ModelH3D:
         self.solid_bc = self.num.solid_bc
         self.no_prepcorr = self.num.no_prepcorr
         self.phi_fix = self.num.phi_fix
+        self.compress = float(getattr(self.num, "compress", 0.0) or 0.0)
+        self.compress_smooth = float(getattr(self.num, "compress_smooth", 0.25) or 0.0)
+        self.kappa_band = float(getattr(self.num, "kappa_band", 0.0) or 0.0)
         self.phi_fix_mode = self.num.phi_fix_mode
         self.force_mode = self.num.force_mode
         self.fsmooth = self.num.fsmooth
@@ -168,9 +153,8 @@ class ModelH3D:
             self.sphere.zero_()
             self.chi.zero_()
         else:
-            r = torch.sqrt(
-                (self.X - self.cx) ** 2 + (self.Y - self.cy) ** 2 + (self.Z - self.cz) ** 2
-            )
+            r = torch.sqrt((self.X - self.cx) ** 2 + (self.Y - self.cy) ** 2
+                           + (self.Z - self.cz) ** 2)
             self.sphere = r < self.R
             if self.sharp_body:
                 self.chi = (r < self.R).to(self.dtype)
@@ -201,26 +185,23 @@ class ModelH3D:
         gm = torch.sqrt(gx * gx + gy * gy + gz * gz) + 1e-12
         nx_, ny_, nz_ = gx / gm, gy / gm, gz / gm
         pnx, pny, pnz = pad_edge(nx_), pad_edge(ny_), pad_edge(nz_)
-        divn = (
-            0.5 * (pnx[1:-1, 1:-1, 2:] - pnx[1:-1, 1:-1, :-2])
-            + 0.5 * (pny[1:-1, 2:, 1:-1] - pny[1:-1, :-2, 1:-1])
-            + 0.5 * (pnz[2:, 1:-1, 1:-1] - pnz[:-2, 1:-1, 1:-1])
-        )
+        divn = (0.5 * (pnx[1:-1, 1:-1, 2:] - pnx[1:-1, 1:-1, :-2])
+                + 0.5 * (pny[1:-1, 2:, 1:-1] - pny[1:-1, :-2, 1:-1])
+                + 0.5 * (pnz[2:, 1:-1, 1:-1] - pnz[:-2, 1:-1, 1:-1]))
         kap = -divn
+        if self.kappa_band > 0.0:
+            # A curvature is only defined where the interface is resolved.  In the
+            # bulk |grad phi| -> 0 and the unit normal is pure round-off, so
+            # div(n) is an unbounded grid-scale quantity; multiplying it by
+            # grad phi hides the force but not the feedback through lap(mu) once
+            # the advection stops smoothing the field.  Zero it outside the band.
+            kap = torch.where(gm > self.kappa_band, kap, torch.zeros_like(kap))
         for _ in range(int(self.ksmooth)):
             ap = pad_edge(kap)
-            kap = (
-                0.25
-                * (
-                    ap[1:-1, 1:-1, 2:]
-                    + ap[1:-1, 1:-1, :-2]
-                    + ap[1:-1, 2:, 1:-1]
-                    + ap[1:-1, :-2, 1:-1]
-                    + ap[2:, 1:-1, 1:-1]
-                    + ap[:-2, 1:-1, 1:-1]
-                )
-                + 0.5 * ap[1:-1, 1:-1, 1:-1]
-            )
+            kap = (0.25 * (ap[1:-1, 1:-1, 2:] + ap[1:-1, 1:-1, :-2]
+                           + ap[1:-1, 2:, 1:-1] + ap[1:-1, :-2, 1:-1]
+                           + ap[2:, 1:-1, 1:-1] + ap[:-2, 1:-1, 1:-1])
+                   + 0.5 * ap[1:-1, 1:-1, 1:-1])
         c = self.csf_sign * 0.5 * self.fluid.sigma * kap
         return c * gx, c * gy, c * gz
 
@@ -234,11 +215,12 @@ class ModelH3D:
             p_pred = p_pred + corr
             p_corr = p_corr + corr
         phi_new = 0.5 * (phi + p_corr)
-        phi_new = torch.clamp(
-            phi_new, min=torch.minimum(phi, p_pred), max=torch.maximum(phi, p_pred)
-        )
+        phi_new = torch.clamp(phi_new, min=torch.minimum(phi, p_pred),
+                              max=torch.maximum(phi, p_pred))
         mu = self.mu_of(phi_new)
         phi_new = phi_new + dt * self.M * lap_center(mu)
+        if self.compress > 0.0:
+            phi_new = self._compress_interface(phi_new, uxf, uyf, uzf)
         phi_new = torch.clamp(phi_new, -1.05, 1.05)
 
         if self.gas_eos and self.eos_refresh_in_phi:
@@ -248,6 +230,40 @@ class ModelH3D:
         m_sol = self.solid | (self.chi > 0.5)
         if bool(m_sol.any()):
             phi_new = extrapolate_into_mask(phi_new, m_sol, sweeps=1)
+        return phi_new
+
+    def _compress_interface(self, phi_new: torch.Tensor, uxf: torch.Tensor,
+                            uyf: torch.Tensor, uzf: torch.Tensor) -> torch.Tensor:
+        """Interface sharpening, node-local tanh steepening -- EXPERIMENTAL.
+
+        Motivation: the second-order advection of ``phi`` diffuses the tanh
+        profile (band 9 -> 18 cells, core ``phi_min`` -1.00 -> -0.94 in 120 time
+        units), which corrupts the curvature and therefore the capillary force.
+
+        Method: with ``phi = tanh(psi)`` the map ``phi -> tanh(k atanh(phi))``,
+        ``k = 1 + c dt > 1``, leaves the ``phi = 0.5`` level set exactly in place,
+        keeps ``phi`` bounded and narrows the band by ``1/k``.  It needs no flux
+        and no division by ``|grad phi|``.
+
+        Status: NOT stable in 3-D.  Every variant tried (divergence form with
+        limiter, this node-local form, with ``force_mode='kort'``, with
+        ``ksmooth=2/4``) drives ``u_max`` from 0.1 to ~5 within 10-20 steps, while
+        ``max|dphi|`` stays at 0.003-0.018.  Sharpeners of any kind excite a
+        grid-scale mode that the capillary force amplifies, so interface
+        sharpening has to be fixed together with the force operator (curvature
+        from a height function / ghost-fluid pressure jump), not on its own.
+        Keep ``compress = 0`` (the default) until then.
+        """
+        # Note the 1-1e-4 threshold: clamping the argument at 0.98 would jump phi
+        # by 0.016 in one step at nodes sitting just outside it, and that jump is
+        # what blew the velocity up.  tanh is continuous at +-1, so the clamp has
+        # to sit where atanh is still smooth, i.e. effectively at +-1.
+        band = phi_new.abs() < 1.0 - 1e-4
+        if bool(band.any()):
+            k = 1.0 + self.compress * self.dt
+            a = torch.atanh(phi_new[band].clamp(-(1.0 - 1e-4), 1.0 - 1e-4))
+            phi_new = phi_new.clone()
+            phi_new[band] = torch.tanh(k * a)
         return phi_new
 
     def _conservative_liquid_fix(self, phi_new: torch.Tensor) -> torch.Tensor:
@@ -268,18 +284,16 @@ class ModelH3D:
             if den > 1e-12:
                 phi_new = torch.clamp(phi_new + (d / den) * gm, -1.05, 1.05)
         else:
-            w = torch.where(
-                phi_new.abs() < 0.999, 1.0 - phi_new * phi_new, torch.zeros_like(phi_new)
-            ) * (1.0 - self.chi)
+            w = torch.where(phi_new.abs() < 0.999, 1.0 - phi_new * phi_new,
+                            torch.zeros_like(phi_new)) * (1.0 - self.chi)
             sw = float(w.sum())
             if sw > 1e-9:
                 phi_new = phi_new + (2.0 * d / sw) * w
         return phi_new
 
     # ------------------------------------------------------------------ gas phase
-    def enable_gas_eos(
-        self, cg2: Optional[float] = None, rho_g0: Optional[float] = None
-    ) -> "ModelH3D":
+    def enable_gas_eos(self, cg2: Optional[float] = None,
+                       rho_g0: Optional[float] = None) -> "ModelH3D":
         self.rho_g0 = float(self.case.rho_g0 if rho_g0 is None else rho_g0)
         self.cg2 = float(self.case.cg2 if cg2 is None else cg2)
         self.gas_eos = True
@@ -297,18 +311,14 @@ class ModelH3D:
             return torch.cat([a.narrow(axis, 1, n - 1), a.narrow(axis, n - 1, 1)], axis)
         return torch.cat([a.narrow(axis, 0, 1), a.narrow(axis, 0, n - 1)], axis)
 
-    def advect_gas(
-        self,
-        uxf: torch.Tensor,
-        uyf: torch.Tensor,
-        uzf: torch.Tensor,
-        phi_new: Optional[torch.Tensor] = None,
-    ) -> None:
+    def advect_gas(self, uxf: torch.Tensor, uyf: torch.Tensor, uzf: torch.Tensor,
+                   phi_new: Optional[torch.Tensor] = None) -> None:
         mg = self.mg
         p_pred = mg - self.dt * mac_divergence(mg, uxf, uyf, uzf, reverse=False)
         p_corr = p_pred - self.dt * mac_divergence(p_pred, uxf, uyf, uzf, reverse=True)
         mg_new = 0.5 * (mg + p_corr)
-        mg_new = torch.clamp(mg_new, min=torch.minimum(mg, p_pred), max=torch.maximum(mg, p_pred))
+        mg_new = torch.clamp(mg_new, min=torch.minimum(mg, p_pred),
+                             max=torch.maximum(mg, p_pred))
         mg_new = torch.clamp(mg_new, min=0.0)
         tot_old = float(mg.sum())
         tot_new = float(mg_new.sum())
@@ -318,9 +328,8 @@ class ModelH3D:
 
         ph = self.phi if phi_new is None else phi_new
         fg = torch.clamp((1.0 - ph) * 0.5, 0.0, 1.0)
-        rg = torch.where(
-            fg > 0.02, self.mg / torch.clamp(fg, min=0.02), torch.full_like(fg, self.rho_g0)
-        )
+        rg = torch.where(fg > 0.02, self.mg / torch.clamp(fg, min=0.02),
+                         torch.full_like(fg, self.rho_g0))
         rg = torch.clamp(rg, 0.05 * self.rho_g0, 200.0 * self.rho_g0)
 
         a = float(self.gas_relax)
@@ -425,22 +434,10 @@ class ModelH3D:
 
         visx, visy, visz = div_tau(ucx, ucy, ucz, muv)
 
-        ax = (
-            -(upwind(ucx, ucx, 2) + upwind(ucx, ucy, 1) + upwind(ucx, ucz, 0))
-            + visx / rho
-            + fsx / rho
-        )
-        ay = (
-            -(upwind(ucy, ucx, 2) + upwind(ucy, ucy, 1) + upwind(ucy, ucz, 0))
-            + visy / rho
-            + fsy / rho
-        )
-        az = (
-            -(upwind(ucz, ucx, 2) + upwind(ucz, ucy, 1) + upwind(ucz, ucz, 0))
-            + visz / rho
-            + fsz / rho
-            - self.g_acc
-        )
+        ax = -(upwind(ucx, ucx, 2) + upwind(ucx, ucy, 1) + upwind(ucx, ucz, 0)) + visx / rho + fsx / rho
+        ay = -(upwind(ucy, ucx, 2) + upwind(ucy, ucy, 1) + upwind(ucy, ucz, 0)) + visy / rho + fsy / rho
+        az = (-(upwind(ucz, ucx, 2) + upwind(ucz, ucy, 1) + upwind(ucz, ucz, 0))
+              + visz / rho + fsz / rho - self.g_acc)
 
         ux, uy, uz = self.ux.clone(), self.uy.clone(), self.uz.clone()
         ax_f = torch.zeros_like(ux)
@@ -480,7 +477,6 @@ class ModelH3D:
 
         rhx_s, rhy_s, rhz_s = rhx, rhy, rhz
         if self.solid_bc:
-
             def _shift(a, axis, step):
                 n = a.shape[axis]
                 if step > 0:
@@ -494,26 +490,17 @@ class ModelH3D:
             mx = (cL > 0.5) | (cR > 0.5)
             my = (cs > 0.5) | (cn > 0.5)
             mz = (cd > 0.5) | (cu > 0.5)
-            ubx, uby, ubz = (
-                face_avg(self.ubx_c(), 2),
-                face_avg(self.uby_c(), 1),
-                face_avg(self.ubz_c(), 0),
-            )
-            uxw = torch.where(
-                cR > 0.5,
-                torch.cat([ubx[:, :, 1:], ubx[:, :, -1:]], dim=2),
-                torch.cat([ubx[:, :, :1], ubx[:, :, :-1]], dim=2),
-            )
-            uyw = torch.where(
-                cn > 0.5,
-                torch.cat([uby[:, 1:, :], uby[:, -1:, :]], dim=1),
-                torch.cat([uby[:, :1, :], uby[:, :-1, :]], dim=1),
-            )
-            uzw = torch.where(
-                cu > 0.5,
-                torch.cat([ubz[1:, :, :], ubz[-1:, :, :]], dim=0),
-                torch.cat([ubz[:1, :, :], ubz[:-1, :, :]], dim=0),
-            )
+            ubx, uby, ubz = (face_avg(self.ubx_c(), 2), face_avg(self.uby_c(), 1),
+                             face_avg(self.ubz_c(), 0))
+            uxw = torch.where(cR > 0.5,
+                              torch.cat([ubx[:, :, 1:], ubx[:, :, -1:]], dim=2),
+                              torch.cat([ubx[:, :, :1], ubx[:, :, :-1]], dim=2))
+            uyw = torch.where(cn > 0.5,
+                              torch.cat([uby[:, 1:, :], uby[:, -1:, :]], dim=1),
+                              torch.cat([uby[:, :1, :], uby[:, :-1, :]], dim=1))
+            uzw = torch.where(cu > 0.5,
+                              torch.cat([ubz[1:, :, :], ubz[-1:, :, :]], dim=0),
+                              torch.cat([ubz[:1, :, :], ubz[:-1, :, :]], dim=0))
             self._wall = (mx, my, mz)
             self._Uwall = (uxw, uyw, uzw)
             if int(self.solid_bc) == 1:
@@ -545,26 +532,18 @@ class ModelH3D:
             if bool(gas.any()) and bool(liq.any()):
                 pgas_dir = torch.where(gas, self.pg - self.p, torch.zeros_like(self.pg))
                 p_inc, res = solve_pressure_dirichlet3(
-                    div,
-                    rhx_s,
-                    rhy_s,
-                    rhz_s,
-                    liq,
-                    pgas_dir,
-                    p0=None,
-                    iters=self.num.dirichlet_iters,
-                    tol=self.num.dirichlet_tol,
-                )
+                    div, rhx_s, rhy_s, rhz_s, liq, pgas_dir, p0=None,
+                    iters=self.num.dirichlet_iters, tol=self.num.dirichlet_tol)
                 self.gf_res = res
                 dp = p_inc
                 self.p = self.p + p_inc
             else:
-                dp = solve_pressure3(
-                    div, rhx, rhy, rhz, iters=self.num.pressure_iters, beta=beta_eos
-                )
+                dp = solve_pressure3(div, rhx, rhy, rhz, iters=self.num.pressure_iters,
+                                     beta=beta_eos)
                 self.p = self.p + dp
         else:
-            dp = solve_pressure3(div, rhx, rhy, rhz, iters=self.num.pressure_iters, beta=beta_eos)
+            dp = solve_pressure3(div, rhx, rhy, rhz, iters=self.num.pressure_iters,
+                                 beta=beta_eos)
             self.p = self.p + dp
 
         gpx[:, :, 1:-1] = dp[:, :, 1:] - dp[:, :, :-1]
@@ -610,7 +589,7 @@ class ModelH3D:
             self.fx = float(-gpxc[bm].sum() + visx[bm].sum())
             self.fy = float(-gpyc[bm].sum() + visy[bm].sum())
             self.fz = float(-gpzc[bm].sum() + visz[bm].sum())
-            vol = 4.0 / 3.0 * 3.141592653589793 * self.R**3
+            vol = 4.0 / 3.0 * 3.141592653589793 * self.R ** 3
             m = self.rho_solid * vol
             self.vz += (self.fz - m * self.g_acc) / m * dt
             self.cz += self.vz * dt
@@ -653,6 +632,5 @@ class ModelH3D:
         return self.cg2 * float(self.mg.sum()) / v if v > 0 else float("nan")
 
     def max_speed(self) -> float:
-        return max(
-            float(self.ux.abs().max()), float(self.uy.abs().max()), float(self.uz.abs().max())
-        )
+        return max(float(self.ux.abs().max()), float(self.uy.abs().max()),
+                   float(self.uz.abs().max()))
