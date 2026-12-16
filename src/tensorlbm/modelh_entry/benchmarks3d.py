@@ -46,9 +46,15 @@ class Laplace3DResult:
     max_speed: float
 
 
-def laplace_case3d(radius: float, eta: float, steps: int = 300, sigma: float = 0.02,
-                   dt: float = 0.02, n: Optional[int] = None,
-                   grid: Optional[Tuple[int, int, int]] = None) -> Laplace3DResult:
+def laplace_case3d(
+    radius: float,
+    eta: float,
+    steps: int = 300,
+    sigma: float = 0.02,
+    dt: float = 0.02,
+    n: Optional[int] = None,
+    grid: Optional[Tuple[int, int, int]] = None,
+) -> Laplace3DResult:
     """Static droplet in a closed box; measures ``dp / (2 sigma / R)``.
 
     Uniform density and viscosity on both sides, so the only pressure jump is the
@@ -57,11 +63,16 @@ def laplace_case3d(radius: float, eta: float, steps: int = 300, sigma: float = 0
     if grid is None:
         n = n or int(6 * radius + 30)
         grid = (n, n, n)
-    case = CaseConfig3D(nx=grid[2], ny=grid[1], nz=grid[0],
-                        fluid=FluidConfig(rho_l=1.0, rho_g=1.0, nu_l=0.1, nu_g=0.1,
-                                          sigma=sigma, eta=eta, mobility=0.05),
-                        body=BodyConfig3D(radius=0.0, depth=2.0 * grid[0], z_start=1e6),
-                        numerics=NumericsConfig(dt=dt, gravity=0.0))
+    case = CaseConfig3D(
+        nx=grid[2],
+        ny=grid[1],
+        nz=grid[0],
+        fluid=FluidConfig(
+            rho_l=1.0, rho_g=1.0, nu_l=0.1, nu_g=0.1, sigma=sigma, eta=eta, mobility=0.05
+        ),
+        body=BodyConfig3D(radius=0.0, depth=2.0 * grid[0], z_start=1e6),
+        numerics=NumericsConfig(dt=dt, gravity=0.0),
+    )
     s = ModelH3D(case)
     cx, cy, cz = grid[2] / 2.0, grid[1] / 2.0, grid[0] / 2.0
     r = torch.sqrt((s.X - cx) ** 2 + (s.Y - cy) ** 2 + (s.Z - cz) ** 2)
@@ -86,22 +97,30 @@ class Hydrostatic3DResult:
     gas_volume: List[float]
 
 
-def hydrostatic_case3d(steps: int = 600, every: int = 100,
-                       grid: Tuple[int, int, int] = (32, 24, 24),
-                       interface: int = 12) -> Hydrostatic3DResult:
+def hydrostatic_case3d(
+    steps: int = 600,
+    every: int = 100,
+    grid: Tuple[int, int, int] = (32, 24, 24),
+    interface: int = 12,
+) -> Hydrostatic3DResult:
     """Flat interface under gravity with a compressible gas on top."""
     nz, ny, nx = grid
-    case = CaseConfig3D(nx=nx, ny=ny, nz=nz,
-                        fluid=FluidConfig(rho_l=1.0, rho_g=0.5, nu_l=0.05, nu_g=0.05,
-                                          sigma=0.02, eta=3.0, mobility=0.02),
-                        body=BodyConfig3D(radius=0.0, depth=2.0 * nz, z_start=1e6),
-                        gas=GasEOSConfig(enabled=True),
-                        numerics=NumericsConfig(dt=0.05, gravity=1e-3))
+    case = CaseConfig3D(
+        nx=nx,
+        ny=ny,
+        nz=nz,
+        fluid=FluidConfig(
+            rho_l=1.0, rho_g=0.5, nu_l=0.05, nu_g=0.05, sigma=0.02, eta=3.0, mobility=0.02
+        ),
+        body=BodyConfig3D(radius=0.0, depth=2.0 * nz, z_start=1e6),
+        gas=GasEOSConfig(enabled=True),
+        numerics=NumericsConfig(dt=0.05, gravity=1e-3),
+    )
     s = ModelH3D(case)
     s.phi = torch.ones(case.shape, dtype=s.dtype, device=s.device)
-    s.phi[:interface - 2, :, :] = -1.0
-    z = s.Z[interface - 3:interface + 3, :, :]
-    s.phi[interface - 3:interface + 3, :, :] = torch.tanh((z - interface) / s.fluid.eta)
+    s.phi[: interface - 2, :, :] = -1.0
+    z = s.Z[interface - 3 : interface + 3, :, :]
+    s.phi[interface - 3 : interface + 3, :, :] = torch.tanh((z - interface) / s.fluid.eta)
     s.enable_gas_eos()
     s.p = s.pg0 + 1e-3 * (nz - s.Z)
     ks, umax, urms, vgas = [], [], [], []
@@ -111,10 +130,10 @@ def hydrostatic_case3d(steps: int = 600, every: int = 100,
             ucx = 0.5 * (s.ux[:, :, :-1] + s.ux[:, :, 1:])
             ucy = 0.5 * (s.uy[:, :-1, :] + s.uy[:, 1:, :])
             ucz = 0.5 * (s.uz[:-1, :, :] + s.uz[1:, :, :])
-            u = torch.sqrt(ucx ** 2 + ucy ** 2 + ucz ** 2)
+            u = torch.sqrt(ucx**2 + ucy**2 + ucz**2)
             ks.append(k)
             umax.append(float(u.max()))
-            urms.append(float(torch.sqrt((u ** 2).mean())))
+            urms.append(float(torch.sqrt((u**2).mean())))
             vgas.append(s.gas_volume())
     return Hydrostatic3DResult(ks, umax, urms, vgas)
 
@@ -144,9 +163,15 @@ class Piston3DResult:
     mass_drift_percent: float
 
 
-def piston_case3d(side: int = 6, lid_velocity: float = 0.06, steps: int = 2000,
-                  every: int = 200, nz: int = 100, z_interface: float = 20.0,
-                  z_lid: float = 70.0) -> Piston3DResult:
+def piston_case3d(
+    side: int = 6,
+    lid_velocity: float = 0.06,
+    steps: int = 2000,
+    every: int = 200,
+    nz: int = 100,
+    z_interface: float = 20.0,
+    z_lid: float = 70.0,
+) -> Piston3DResult:
     """Compress an enclosed gas pocket with a moving plate in ``z``.
 
     Acceptance is the same as in 2-D but on ``side**2`` columns: the volume
@@ -154,22 +179,27 @@ def piston_case3d(side: int = 6, lid_velocity: float = 0.06, steps: int = 2000,
     constant, and ``p V / (p0 V0)`` stays near one.  Nothing here is a volume
     diagnostic: the pressure is the cell-local EOS field.
     """
-    case = CaseConfig3D(nx=side, ny=side, nz=nz,
-                        fluid=FluidConfig(rho_l=1.0, rho_g=0.5, nu_l=0.02, nu_g=0.02,
-                                          sigma=0.0, eta=3.0, mobility=0.0),
-                        body=BodyConfig3D(radius=0.0, depth=2.0 * nz, z_start=1e6,
-                                          lid=(z_lid, -lid_velocity)),
-                        gas=GasEOSConfig(enabled=True, couple=True, dirichlet=True, relax=0.3),
-                        numerics=NumericsConfig(dt=0.05, gravity=0.0, solid_bc=1,
-                                                no_prepcorr=True, phi_fix=True,
-                                                phi_fix_mode="normal"))
+    case = CaseConfig3D(
+        nx=side,
+        ny=side,
+        nz=nz,
+        fluid=FluidConfig(
+            rho_l=1.0, rho_g=0.5, nu_l=0.02, nu_g=0.02, sigma=0.0, eta=3.0, mobility=0.0
+        ),
+        body=BodyConfig3D(radius=0.0, depth=2.0 * nz, z_start=1e6, lid=(z_lid, -lid_velocity)),
+        gas=GasEOSConfig(enabled=True, couple=True, dirichlet=True, relax=0.3),
+        numerics=NumericsConfig(
+            dt=0.05, gravity=0.0, solid_bc=1, no_prepcorr=True, phi_fix=True, phi_fix_mode="normal"
+        ),
+    )
     s = ModelH3D(case)
     s.phi = torch.tanh((s.Z - z_interface) / s.fluid.eta)
     s.enable_gas_eos()
     s.p = torch.full_like(s.p, s.pg0)
     zz = torch.arange(s.uz.shape[0], device=s.device).reshape(-1, 1, 1)
-    s.uz = torch.where(zz >= z_interface, torch.full_like(s.uz, -lid_velocity),
-                       torch.zeros_like(s.uz))
+    s.uz = torch.where(
+        zz >= z_interface, torch.full_like(s.uz, -lid_velocity), torch.zeros_like(s.uz)
+    )
     columns = side * side
     v_ref = float(torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0).sum())
 
@@ -179,7 +209,9 @@ def piston_case3d(side: int = 6, lid_velocity: float = 0.06, steps: int = 2000,
         v = float(fg.sum())
         ucz = 0.5 * (s.uz[:-1, :, :] + s.uz[1:, :, :])
         return PistonPoint3D(
-            t=round(s.t * s.dt, 2), lid=round(s.lid_z, 2), gas_volume=round(v, 3),
+            t=round(s.t * s.dt, 2),
+            lid=round(s.lid_z, 2),
+            gas_volume=round(v, 3),
             geometric_volume=round(v_ref - columns * lid_velocity * s.t * s.dt, 3),
             rho_g=round(float(s.rho_g[core].mean()), 6) if bool(core.any()) else float("nan"),
             p_eos=round(float(s.pg[core].mean()), 6) if bool(core.any()) else float("nan"),
@@ -187,7 +219,8 @@ def piston_case3d(side: int = 6, lid_velocity: float = 0.06, steps: int = 2000,
             ratio=float("nan"),
             ratio_iso=float("nan"),
             bulk_speed=round(float(ucz[45, side // 2, side // 2]), 5),
-            gas_mass=round(float(s.mg.sum()), 4))
+            gas_mass=round(float(s.mg.sum()), 4),
+        )
 
     hist = [snap()]
     v_init = hist[0].gas_volume
@@ -197,13 +230,20 @@ def piston_case3d(side: int = 6, lid_velocity: float = 0.06, steps: int = 2000,
         if k % every == 0:
             p = snap()
             isothermal = p_init * v_init / p.gas_volume
-            hist.append(PistonPoint3D(**{**asdict(p),
-                                         "ratio": round(p.p_eos / isothermal, 4),
-                                         "ratio_iso": round(p.p_iso / (p_iso0 * v_init / p.gas_volume), 4)}))
+            hist.append(
+                PistonPoint3D(
+                    **{
+                        **asdict(p),
+                        "ratio": round(p.p_eos / isothermal, 4),
+                        "ratio_iso": round(p.p_iso / (p_iso0 * v_init / p.gas_volume), 4),
+                    }
+                )
+            )
             if p.gas_volume <= 0.05 * v_init:
                 break
-    return Piston3DResult(hist, v_init, p_init, m_init,
-                          100.0 * (hist[-1].gas_mass - m_init) / m_init)
+    return Piston3DResult(
+        hist, v_init, p_init, m_init, 100.0 * (hist[-1].gas_mass - m_init) / m_init
+    )
 
 
 # ---------------------------------------------------------------------------- V4
@@ -227,11 +267,18 @@ class BubbleRise3DResult:
     slices: List[list] = field(default_factory=list)
 
 
-def bubble_rise3d(radius: float = 6.0, steps: int = 1200, every: int = 100,
-                  grid: Tuple[int, int, int] = (64, 24, 24),
-                  rho_g: float = 0.5, nu: float = 0.02, sigma: float = 0.01,
-                  gravity: float = 5e-4, dt: float = 0.05,
-                  keep_slices: bool = True) -> BubbleRise3DResult:
+def bubble_rise3d(
+    radius: float = 6.0,
+    steps: int = 1200,
+    every: int = 100,
+    grid: Tuple[int, int, int] = (64, 24, 24),
+    rho_g: float = 0.5,
+    nu: float = 0.02,
+    sigma: float = 0.01,
+    gravity: float = 5e-4,
+    dt: float = 0.05,
+    keep_slices: bool = True,
+) -> BubbleRise3DResult:
     """Single buoyant bubble in a liquid column; records rise, volume and inventory.
 
     This case does not have a closed-form reference.  What it establishes is
@@ -241,19 +288,29 @@ def bubble_rise3d(radius: float = 6.0, steps: int = 1200, every: int = 100,
     EOS rather than through any volume average.
     """
     nz, ny, nx = grid
-    case = CaseConfig3D(nx=nx, ny=ny, nz=nz,
-                        fluid=FluidConfig(rho_l=1.0, rho_g=rho_g, nu_l=nu, nu_g=nu,
-                                          sigma=sigma, eta=3.0, mobility=0.02),
-                        body=BodyConfig3D(radius=0.0, depth=nz / 2.0, z_start=1e6),
-                        # A *closed* pocket is coupled through the local EOS
-                        # (``beta*p``), not through the ghost-fluid Dirichlet
-                        # boundary: Dirichlet needs a gas/liquid interface that
-                        # reaches a wall to set the pressure level, and a bubble
-                        # floating in the middle has none.
-                        gas=GasEOSConfig(enabled=True, couple=True, dirichlet=False, relax=0.3),
-                        numerics=NumericsConfig(dt=dt, gravity=gravity, solid_bc=1,
-                                                phi_fix=True, phi_fix_mode="normal",
-                                                pressure_iters=20))
+    case = CaseConfig3D(
+        nx=nx,
+        ny=ny,
+        nz=nz,
+        fluid=FluidConfig(
+            rho_l=1.0, rho_g=rho_g, nu_l=nu, nu_g=nu, sigma=sigma, eta=3.0, mobility=0.02
+        ),
+        body=BodyConfig3D(radius=0.0, depth=nz / 2.0, z_start=1e6),
+        # A *closed* pocket is coupled through the local EOS
+        # (``beta*p``), not through the ghost-fluid Dirichlet
+        # boundary: Dirichlet needs a gas/liquid interface that
+        # reaches a wall to set the pressure level, and a bubble
+        # floating in the middle has none.
+        gas=GasEOSConfig(enabled=True, couple=True, dirichlet=False, relax=0.3),
+        numerics=NumericsConfig(
+            dt=dt,
+            gravity=gravity,
+            solid_bc=1,
+            phi_fix=True,
+            phi_fix_mode="normal",
+            pressure_iters=20,
+        ),
+    )
     s = ModelH3D(case)
     cx, cy, cz = nx / 2.0, ny / 2.0, nz / 3.0
     r = torch.sqrt((s.X - cx) ** 2 + (s.Y - cy) ** 2 + (s.Z - cz) ** 2)
@@ -268,7 +325,6 @@ def bubble_rise3d(radius: float = 6.0, steps: int = 1200, every: int = 100,
     s.p = torch.zeros_like(s.p)
     s.phi0 = float(s.liquid_volume())
     mg0 = s.gas_mass()
-    v0 = s.gas_volume()
 
     pts: List[BubblePoint3D] = []
     slices: List[list] = []
@@ -279,14 +335,21 @@ def bubble_rise3d(radius: float = 6.0, steps: int = 1200, every: int = 100,
         fg = torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0)
         vol = float(fg.sum())
         zc = float((fg * s.Z).sum() / max(vol, 1e-12))
-        pts.append(BubblePoint3D(t=round(k * dt, 1), zc=round(zc, 3),
-                                 vz=round((zc - pts[-1].zc) / (every * dt), 4) if pts else 0.0,
-                                 volume=round(vol, 2), gas_mass=round(s.gas_mass(), 3),
-                                 p_ratio=round(s.gas_pressure_volume_average() / s.pg0, 4)))
+        pts.append(
+            BubblePoint3D(
+                t=round(k * dt, 1),
+                zc=round(zc, 3),
+                vz=round((zc - pts[-1].zc) / (every * dt), 4) if pts else 0.0,
+                volume=round(vol, 2),
+                gas_mass=round(s.gas_mass(), 3),
+                p_ratio=round(s.gas_pressure_volume_average() / s.pg0, 4),
+            )
+        )
         if keep_slices:
             slices.append(fg[:, ny // 2, :].tolist())
-    return BubbleRise3DResult(radius, dt, pts, s.mass_drift(),
-                              100.0 * (s.gas_mass() - mg0) / mg0, slices)
+    return BubbleRise3DResult(
+        radius, dt, pts, s.mass_drift(), 100.0 * (s.gas_mass() - mg0) / mg0, slices
+    )
 
 
 def dump(obj, path: str) -> None:

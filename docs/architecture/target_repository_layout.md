@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [Model H evidence migration ledger](migrations/modelh-entry-results-retirement-2026-12-16.json)
+records retirement of the reintroduced `results/` root, the full evidence inventory
+and the figure tool now located with its validation archive.
+
 The [round-1 interface tool ledger](migrations/m15659-interface3d-report-tools-2026-12-16.json)
 archives the load-exchange gate driver and report publisher together, keeps
 the published audit and tables accessible and records the offline comparison.

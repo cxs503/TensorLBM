@@ -1,0 +1,32 @@
+# Model H entry validation records
+
+The [Model H guide](../../../docs/modelh_entry.md) describes the maintained
+reference solver in `src/tensorlbm/modelh_entry` and the scope of its benchmark
+comparisons. This archive preserves the evidence delivered by
+[`4f7229a7`](https://github.com/cxs503/TensorLBM/tree/4f7229a7c0f67afeb31c1834b8233fd65494aac3/results).
+The [migration ledger](../../../docs/architecture/migrations/modelh-entry-results-retirement-2026-12-16.json)
+maps the original paths and records checksums.
+
+| Record | Evidence |
+| --- | --- |
+| 2-D port and parity study | [Summary](evidence/REFACTOR_summary.txt), [hydrostatic JSON](evidence/hydrostatic_torch.json), [piston JSON](evidence/piston_nx6_torch.json), [closure JSON](evidence/closure_fr02_torch.json) |
+| 3-D Laplace law | [Scan JSON](evidence/laplace3d_scan.json), [convergence plot](evidence/laplace3d_scan.png), [field slices](evidence/laplace3d_slices.png) |
+| 3-D piston compression | [Recorded trace](evidence/piston3d_side6.json), [field slices](evidence/piston3d_slices.png) |
+| 3-D buoyant pocket | [Recorded trace](evidence/bubble3d.json), [field slices](evidence/bubble3d_slices.png) |
+| 3-D parameters and limits | [Validation summary](evidence/3D_summary.txt) |
+| Historical phase-field study | [NumPy archive](../phase-field-entry/README.md), [earlier logs and results](evidence/) |
+
+The buoyant-pocket record covers finite-time rise and inventory. The terminal
+rise speed remains unvalidated, as documented in the guide.
+
+From the repository root, install TensorLBM with PyTorch, SciPy and Matplotlib.
+Render the recorded Laplace scan without running the solver:
+
+```bash
+python development/verification/modelh-entry-validation/plot_modelh_entry_3d.py scan
+```
+
+The renderer writes under the ignored `outputs/modelh_entry_3d/` by default.
+Use `--output-dir` to select a different output location. The `lap` and `pis`
+stages run their respective solver cases before rendering. The `all` stage runs
+both cases and renders the archived scan.

@@ -31,7 +31,7 @@ class BodyConfig3D:
 
     @property
     def volume(self) -> float:
-        return 4.0 / 3.0 * 3.141592653589793 * self.radius ** 3
+        return 4.0 / 3.0 * 3.141592653589793 * self.radius**3
 
 
 @dataclass(frozen=True)
@@ -50,8 +50,7 @@ class CaseConfig3D:
 
     def __post_init__(self) -> None:
         if self.numerics.no_prepcorr and abs(self.numerics.gravity) > 1e-14:
-            raise ValueError(
-                "no_prepcorr=True is only valid at zero gravity (see NumericsConfig)")
+            raise ValueError("no_prepcorr=True is only valid at zero gravity (see NumericsConfig)")
         if self.numerics.phi_fix_mode not in ("normal", "band"):
             raise ValueError(f"unknown phi_fix_mode {self.numerics.phi_fix_mode!r}")
         if self.numerics.force_mode not in ("csf", "kort"):
@@ -77,8 +76,8 @@ class CaseConfig3D:
     def dimensionless(self, speed: float) -> dict:
         d = 2.0 * self.body.radius
         g = self.numerics.gravity
-        fr = speed ** 2 / (g * d) if g > 0 else float("inf")
-        we = speed ** 2 * d / self.fluid.sigma if self.fluid.sigma > 0 else float("inf")
+        fr = speed**2 / (g * d) if g > 0 else float("inf")
+        we = speed**2 * d / self.fluid.sigma if self.fluid.sigma > 0 else float("inf")
         re = speed * d / self.fluid.nu_l if self.fluid.nu_l > 0 else float("inf")
         bo = we / fr if fr not in (0.0, float("inf")) else float("inf")
         return {"Re": re, "Fr": fr, "We": we, "Bo": bo}
