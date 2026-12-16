@@ -103,7 +103,7 @@ def stencil_status(left, center, right, *, rule="bfl"):
 
 def cuts(field, d):
     """Find all fluid-to-solid links in the symmetric box for a near-sphere."""
-    check(isinstance(d, (int, np.integer)) and 6 <= d <= 24 and d % 2 == 0, "grid")
+    check(isinstance(d, (int, np.integer)) and 6 <= d <= 32 and d % 2 == 0, "grid")
     b = int(np.floor(0.8 * d + 0.5))
     z, y, x = np.indices((b, b, 2 * b))
     idx = np.stack((x.ravel() - b, y.ravel(), z.ravel()), axis=1)

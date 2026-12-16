@@ -18,6 +18,8 @@ closed pocket because compression genuinely shrinks cells.
 from __future__ import annotations
 
 import json
+import math as math
+import time as time
 from dataclasses import asdict, dataclass, field
 from typing import List, Optional
 
@@ -529,3 +531,185 @@ def dambreak_case(
 def dump(obj, path: str) -> None:
     with open(path, "w") as fh:
         json.dump(asdict(obj), fh, indent=1)
+
+
+# ---------------------------------------------------------------------------- B8
+@dataclass(frozen=True)
+class BrethertonPoint:
+    t: float
+    ub: float
+    ca: float
+    film_lo: float
+    film_hi: float
+    two_t_over_h: float
+    theory: float
+    ratio: float
+    bubble_len: float
+
+
+@dataclass(frozen=True)
+class BrethertonResult:
+    points: List[BrethertonPoint]
+    h: float
+    wall: int
+    final: BrethertonPoint
+
+
+def bretherton_case(
+    nx: Optional[int] = None,
+    ny: int = 28,
+    wall: int = 2,
+    eta: float = 2.0,
+    sigma: float = 0.05,
+    mu: float = 0.05,
+    rho_g: float = 0.5,
+    u_mean: float = 0.05,
+    bubble_len_frac: float = 0.45,
+    bubble_wid_frac: float = 0.90,
+    dt: float = 0.2,
+    steps: int = 6000,
+    every: int = 500,
+    verbose: bool = True,
+) -> BrethertonResult:
+    """Bretherton / Taylor bubble driven down a plane channel.
+
+    A long gas bubble almost fills a no-slip channel; liquid can only pass
+    through the film, so the bubble runs faster than the mean flow and the film
+    thickness obeys ``2t/H = 0.643 (3Ca)^{2/3}`` at small ``Ca`` (Bretherton
+    1961), with the Aussillous-Quere extension
+    ``0.643(3Ca)^{2/3} / (1 + 0.643*2.5*(3Ca)^{2/3})`` outside the
+    ``Ca < 3e-3`` asymptote.
+
+    x is periodic and the mean velocity is pinned (a periodic Poisson cannot
+    carry the linear pressure ramp of a body force).  The bubble is free to
+    translate; its speed is measured by an unwrapped centroid track.
+    """
+    nx = 10 * (ny - 2 * wall) if nx is None else int(nx)
+    H = float(ny - 2 * wall)
+    case = CaseConfig(
+        nx=nx,
+        ny=ny,
+        fluid=FluidConfig(
+            rho_l=1.0, rho_g=rho_g, nu_l=mu, nu_g=mu, sigma=sigma, eta=eta, mobility=1e-4
+        ),
+        body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6),
+        numerics=NumericsConfig(
+            dt=dt,
+            gravity=0.0,
+            solid_bc=1,
+            no_prepcorr=False,
+            phi_fix=True,
+            adv_order=5,
+            periodic_x=True,
+            flux_target=u_mean,
+        ),
+    )
+    s = ModelH2D(case)
+    s.chi[:wall, :] = 1.0
+    s.chi[-wall:, :] = 1.0
+    s.solid = s.chi > 0.5
+
+    xc, yc = 0.5 * nx, 0.5 * ny
+    a = 0.5 * bubble_len_frac * nx
+    b = 0.5 * bubble_wid_frac * H
+    rr = torch.sqrt(((s.X - xc) / a) ** 2 + ((s.Y - yc) / b) ** 2)
+    s.phi = torch.tanh((rr - 1.0) * b / eta)
+    # phi_fix conserves liquid volume against ``phi0``, which was captured in the
+    # constructor from an all-liquid field.  Without this line the bubble is
+    # refilled within a few steps and the film measurement sees no gas at all.
+    s.phi0 = float(s.liquid_volume())
+
+    span = slice(wall, ny - wall)
+    _fluid_cols = torch.ones(nx, dtype=torch.bool, device=s.device)
+
+    import numpy as np
+
+    def state(t, ub):
+        phi = s.phi.detach().cpu().numpy()
+        bub = phi[wall : ny - wall, :] < 0.0
+        counts = bub.sum(axis=0)
+        has = counts > 0
+        if not has.any():
+            return BrethertonPoint(
+                t=round(t, 2),
+                ub=round(ub, 5),
+                ca=0.0,
+                film_lo=float("nan"),
+                film_hi=float("nan"),
+                two_t_over_h=float("nan"),
+                theory=0.0,
+                ratio=float("nan"),
+                bubble_len=0.0,
+            )
+        yy = np.arange(wall, ny - wall).reshape(-1, 1).repeat(nx, axis=1)
+        lo_all = np.where(bub, yy, 10**6).min(axis=0)
+        hi_all = np.where(bub, yy, -(10**6)).max(axis=0)
+        lo = lo_all - wall
+        hi = (ny - 1 - wall) - hi_all
+        xcol = np.arange(nx)
+        win = np.abs(((xcol - xc + 0.5 * nx) % nx) - 0.5 * nx) < 0.25 * nx
+        mid = has & win
+        if mid.sum() < 4:
+            mid = has
+        fl = float(lo[mid].mean())
+        fh = float(hi[mid].mean())
+        two_t = 0.5 * (fl + fh) * 2.0
+        ca = mu * max(ub, 0.0) / sigma
+        base = 0.643 * (3.0 * ca) ** (2.0 / 3.0) if ca > 0 else 0.0
+        th = base / (1.0 + 0.643 * 2.5 * (3.0 * ca) ** (2.0 / 3.0)) if ca > 0 else 0.0
+        return BrethertonPoint(
+            t=round(t, 2),
+            ub=round(ub, 5),
+            ca=round(ca, 5),
+            film_lo=round(fl, 3),
+            film_hi=round(fh, 3),
+            two_t_over_h=round(two_t / H, 4),
+            theory=round(th, 4),
+            ratio=round((two_t / H) / th, 3) if th > 0 else float("nan"),
+            bubble_len=round(float(has.sum()), 1),
+        )
+
+    pts = []
+    xcm_prev = None
+    xcm_unwrapped = 0.0
+    t = 0.0
+    p0 = state(0.0, 0.0)
+    pts.append(p0)
+    for k in range(1, steps + 1):
+        s.step()
+        t += s.dt
+        bub = s.phi < 0.0
+        m = bub[span, :].to(s.dtype)
+        w = float(m.sum())
+        if w > 0:
+            xcm = float((m.sum(dim=0) * torch.arange(nx, dtype=s.dtype, device=s.device)).sum()) / w
+            if xcm_prev is not None:
+                d = xcm - xcm_prev
+                if d > 0.5 * nx:
+                    d -= nx
+                elif d < -0.5 * nx:
+                    d += nx
+                xcm_unwrapped += d
+            xcm_prev = xcm
+            ub = xcm_unwrapped / (t - 0.0) if t > 0 else 0.0
+        else:
+            ub = 0.0
+        if k % every == 0:
+            pt = state(t, ub)
+            pts.append(pt)
+            if verbose:
+                print(
+                    "t=%7.1f Ub=%+.4f Ca=%.4f film=%.2f/%.2f 2t/H=%.4f theory=%.4f ratio=%.3f"
+                    % (
+                        pt.t,
+                        pt.ub,
+                        pt.ca,
+                        pt.film_lo,
+                        pt.film_hi,
+                        pt.two_t_over_h,
+                        pt.theory,
+                        pt.ratio,
+                    ),
+                    flush=True,
+                )
+    return BrethertonResult(pts, H, wall, pts[-1])

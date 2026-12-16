@@ -436,3 +436,23 @@ J. 修正 beta/kappa 之后：气泡重测 + WENO5 上线
    R5. 回归：21 passed（含 ghost 改动）。
    R6. 下一步：搭 Bretherton 算例（长气泡 + 定流量 + Lagrangian 跟气泡），
        先做 R/eta 与网格两组扫描，看膜厚是否收敛到封闭解。
+--- S. Bretherton 算例：框架已写，但周期通道里的界面 9 步发散 ---
+   S1. benchmarks.bretherton_case 已实现：周期 x 通道、上下 no-slip 壁（chi）、
+       定流量驱动、椭圆长气泡初始化、膜厚测量（气泡中段的上下间隙）、
+       气泡质心位移测 Ub、按 Bretherton/Aussillous-Quere 给 theory 与 ratio。
+       参数：ny/wall 定 H，nx 默认 10H，eta、sigma、mu、rho_g、u_mean、dt 可调。
+   S2. 修掉一个真 bug：ModelH2D 构造时 phi0 = liquid_volume()，是"全液"的值。
+       之后把 phi 改成含气泡再开 phi_fix，液量守恒会把气泡在几步内填平。
+       必须在设完 phi 之后重设 s.phi0。这一条对任何"先改 phi 再跑"的算例都成立。
+   S3. 阻塞：周期通道里有界面时 9 步内 phi 与 ux 出现 NaN。四组对照全部 9 步：
+       rho_g=1.0/U=0.05、rho_g=0.5/U=0.05、rho_g=0.5/U=0.01、nu=0.2 版
+       —— 与密度比、驱动速度、粘性都无关，是结构性问题。
+       同为周期通道、无界面时（单相 Poiseuille）能稳跑 4000 步。
+       所以问题出在"周期 x 压力求解 + 变密度界面"这一组合，不在周期边界本身。
+   S4. 疑点（未验证）：solve_pressure 的变系数缺陷修正对周期基求解器的收敛性。
+       单相时 rhx 均匀，一次 DCT/FFT 就精确；有界面时 rhx 在 nx+1 个面上跳变，
+       iters=8 的缺陷修正可能不足以收敛，dp 每步残留 -> self.p 累积 -> 炸。
+       下一步应直接打印周期通道带界面时 solve_pressure 的残差随迭代的下降曲线，
+       与 Neumann 版逐项对比，而不是继续调参数。
+   S5. 影响：Bretherton 的膜厚数据这一轮没有拿到。框架保留，标注 framework only。
+   S6. 回归：pytest 见下（benchmarks.py 只新增函数，未改既有签名）。

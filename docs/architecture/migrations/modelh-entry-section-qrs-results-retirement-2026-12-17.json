@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "base_commit": "72feea697b96efc1064bd2de0cf72b0c1ce5c0fc",
-  "base_tree": "672429f33c584a4bcfb02da7a6a0a586128561d9",
+  "base_commit": "ac96fffa8841d74537e3c8c592a4040f0060de61",
+  "base_tree": "944b5eee3bb42ae85b30afdeecdc77afd077e9b5",
   "main_top_level_directories": [
     ".github",
     "app",
@@ -39,11 +39,11 @@
       "old_path": "results/3D_ALGO_AUDIT.txt",
       "new_path": "development/verification/modelh-entry-validation/evidence/algorithm_audit_current.txt",
       "mode": "100644",
-      "git_blob": "bdaf7ad0ec39910e7f7640d74008ca82584eaa73",
-      "bytes": 33235,
-      "sha256": "1fb7438146e60eeec624e99eba57fb05e3285efb3d3e447eac3be14fb50af838",
-      "candidate_sha256": "1fb7438146e60eeec624e99eba57fb05e3285efb3d3e447eac3be14fb50af838",
-      "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/db939e2a1ac1771a60c202fe3a800a53b0f4ab94/results/3D_ALGO_AUDIT.txt"
+      "git_blob": "d9336eb8bf54a822f16cba391eaa5afa19e6277e",
+      "bytes": 35137,
+      "sha256": "104f9e42d5b00144a3786024ec866afa395fe4eeae4bfb49745f830433f263e5",
+      "candidate_sha256": "104f9e42d5b00144a3786024ec866afa395fe4eeae4bfb49745f830433f263e5",
+      "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/ac96fffa8841d74537e3c8c592a4040f0060de61/results/3D_ALGO_AUDIT.txt"
     }
   ],
   "prior_archive": {
@@ -63,6 +63,13 @@
       "bytes": 31293,
       "pinned_url": "https://github.com/cxs503/TensorLBM/blob/e0b5a77cfce56018d8c9359576ae2cb41f48d70b/results/3D_ALGO_AUDIT.txt",
       "relationship_to_new_audit": "exact byte prefix"
+    },
+    "original_section_r_snapshot": {
+      "git_blob": "bdaf7ad0ec39910e7f7640d74008ca82584eaa73",
+      "bytes": 33235,
+      "sha256": "1fb7438146e60eeec624e99eba57fb05e3285efb3d3e447eac3be14fb50af838",
+      "pinned_url": "https://github.com/cxs503/TensorLBM/blob/db939e2a1ac1771a60c202fe3a800a53b0f4ab94/results/3D_ALGO_AUDIT.txt",
+      "relationship_to_new_audit": "exact byte prefix"
     }
   },
   "dependencies_and_compatibility": {
@@ -75,7 +82,7 @@
   },
   "verification": {
     "source_change": "Formatting, ordered imports, explicit existing alias and unused local names. No solver equations changed.",
-    "scientific_replay": "The audit preserves the original Section Q and R observations. Scientific replay is separate.",
-    "report_source_revision": "db939e2a1ac1771a60c202fe3a800a53b0f4ab94"
+    "scientific_replay": "Sections Q\u2013S are archived observations. The Section S interface instability remains open and was not rerun in this directory migration.",
+    "report_source_revision": "db95ee78df64eeab33e6021b9c0064920210aff6"
   }
 }
