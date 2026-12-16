@@ -23,7 +23,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 # Ensure src is on path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "src"))
 
 from tensorlbm.stability.von_neumann_full import (
     CS,
@@ -38,7 +39,7 @@ from tensorlbm.stability.von_neumann_full import (
     _lambda_max_grid_nonconserved,
 )
 
-OUTDIR = Path(__file__).resolve().parents[1] / "artifacts" / "p153w2_n05"
+OUTDIR = ROOT / "artifacts" / "p153w2_n05"
 OUTDIR.mkdir(parents=True, exist_ok=True)
 
 

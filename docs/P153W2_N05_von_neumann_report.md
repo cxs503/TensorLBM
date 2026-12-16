@@ -54,7 +54,7 @@ TRT 的 τ₋ = 1/2 + Λ/(τ₊ − 1/2)，最优 Λ = 3/16 消除 Poiseuille �
 
 - 核心模块：`src/tensorlbm/stability/von_neumann_full.py`
 - 测试套件：`tests/test_von_neumann_full.py`（34 项测试）
-- 战役脚本：`scripts/run_von_neumann_campaign.py`
+- 战役脚本：[P153W2-N05 复跑入口](../development/verification/p153w2-n05-von-neumann/README.md)
 - 数值库：NumPy（特征值求解）、Matplotlib（绘图）
 
 ## 3. 计算结果
@@ -124,19 +124,19 @@ TRT 的 τ₋ = 1/2 + Λ/(τ₊ − 1/2)，最优 Λ = 3/16 消除 Poiseuille �
 ## 4. 结果图
 
 ### 图1：色散关系（D2Q9）
-![dispersion_d2q9](artifacts/p153w2_n05/dispersion_d2q9.png)
+历史图未随仓库归档。复跑输出路径为 `artifacts/p153w2_n05/dispersion_d2q9.png`。
 
 ### 图2：色散关系（D3Q19）
-![dispersion_d3q19](artifacts/p153w2_n05/dispersion_d3q19.png)
+历史图未随仓库归档。复跑输出路径为 `artifacts/p153w2_n05/dispersion_d3q19.png`。
 
 ### 图3：D2Q9 各向同性
-![isotropy](artifacts/p153w2_n05/isotropy_d2q9.png)
+历史图未随仓库归档。复跑输出路径为 `artifacts/p153w2_n05/isotropy_d2q9.png`。
 
 ### 图4：TRT Λ 比较（D2Q9）
-![trt_d2q9](artifacts/p153w2_n05/trt_lambda_d2q9.png)
+历史图未随仓库归档。复跑输出路径为 `artifacts/p153w2_n05/trt_lambda_d2q9.png`。
 
 ### 图5：TRT Λ 比较（D3Q19）
-![trt_d3q19](artifacts/p153w2_n05/trt_lambda_d3q19.png)
+历史图未随仓库归档。复跑输出路径为 `artifacts/p153w2_n05/trt_lambda_d3q19.png`。
 
 ## 5. 注意点（踩过的坑/局限/适用范围）
 
@@ -175,7 +175,7 @@ D3Q19 MRT 的剪切应力矩（索引 9-13）必须全部设为 1/τ，此前实
 |---|---|
 | `src/tensorlbm/stability/von_neumann_full.py` | 核心分析模块（BGK/TRT/MRT, D2Q9/D3Q19） |
 | `tests/test_von_neumann_full.py` | 34 项测试用例 |
-| `scripts/run_von_neumann_campaign.py` | 战役脚本 |
+| [`run_von_neumann_campaign.py`](../development/verification/p153w2-n05-von-neumann/run_von_neumann_campaign.py) | 战役脚本 |
 | `artifacts/p153w2_n05/dispersion_d2q9.png` | D2Q9 色散关系图 |
 | `artifacts/p153w2_n05/dispersion_d3q19.png` | D3Q19 色散关系图 |
 | `artifacts/p153w2_n05/isotropy_d2q9.png` | D2Q9 各向同性图 |
