@@ -247,6 +247,13 @@ template <class T> struct Domain : Grid {
     }
     T advance(bool quad) {
         T F = boundary(quad);
+#ifdef ADNUM_PARALLEL
+#ifndef _OPENMP
+#error "ADNUM_PARALLEL needs -fopenmp"
+#endif
+        // Boundary and force accumulation stay ordered. Pull streams have one writer per cell.
+#pragma omp parallel for schedule(static)
+#endif
         for (int k = 1; k <= m; k++)
             for (int j = 1; j <= m; j++) {
                 int begin = at(1, j, k);
