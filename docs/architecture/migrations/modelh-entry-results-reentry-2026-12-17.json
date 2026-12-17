@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "base_commit": "daf250938e72b495cc257d5aeeef78c63eac07a4",
-  "base_tree": "12b379f9b2ba4287cfa07b88b5474ebeec7af953",
+  "base_commit": "038c0c340d26e092651cb6fd83a3eeb89793f6ce",
+  "base_tree": "8a4cf19eaebb5fab7b340e52081797e7df85aaf0",
   "main_top_level_directories": [
     ".github",
     "app",
@@ -39,11 +39,31 @@
       "old_path": "results/3D_ALGO_AUDIT.txt",
       "new_path": "development/verification/modelh-entry-validation/evidence/algorithm_audit_current.txt",
       "mode": "100644",
-      "git_blob": "1cccd19c736039a8454f2553a7cf018cbefcec41",
-      "bytes": 39320,
-      "sha256": "a78759af5b1ec40aa7bebacf29f644b11ec411a042cd16dfe6e3b1d9940b20d5",
-      "candidate_sha256": "a78759af5b1ec40aa7bebacf29f644b11ec411a042cd16dfe6e3b1d9940b20d5",
-      "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/daf250938e72b495cc257d5aeeef78c63eac07a4/results/3D_ALGO_AUDIT.txt"
+      "git_blob": "63668e155f745a4fd0049b3b8afc0981be9aac1a",
+      "bytes": 44590,
+      "sha256": "57351f6ba981e0932b1ce8a205bf3ba3c5555418a8de8bb24115aff5ba55f496",
+      "candidate_sha256": "57351f6ba981e0932b1ce8a205bf3ba3c5555418a8de8bb24115aff5ba55f496",
+      "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/038c0c340d26e092651cb6fd83a3eeb89793f6ce/results/3D_ALGO_AUDIT.txt"
+    },
+    {
+      "old_path": "results/branch/cloud.png",
+      "new_path": "development/verification/modelh-entry-validation/evidence/two-branch/cloud.png",
+      "mode": "100644",
+      "git_blob": "810a2ca8bacf7f92921826ad6d9868e10dad9876",
+      "bytes": 218745,
+      "sha256": "b96a347330fa8b7bbdfdba9c380305c053016050fbbeedf136cf9c4685b60dd8",
+      "candidate_sha256": "b96a347330fa8b7bbdfdba9c380305c053016050fbbeedf136cf9c4685b60dd8",
+      "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/038c0c340d26e092651cb6fd83a3eeb89793f6ce/results/branch/cloud.png"
+    },
+    {
+      "old_path": "results/branch/curves.png",
+      "new_path": "development/verification/modelh-entry-validation/evidence/two-branch/curves.png",
+      "mode": "100644",
+      "git_blob": "70d2dd81b447cacc7044ebee6b20e9a0af92a5ae",
+      "bytes": 80943,
+      "sha256": "5d9b8b968ca7c3c645db6de9e56679f3bae0e39c35f857f3f89187de2018a6a8",
+      "candidate_sha256": "5d9b8b968ca7c3c645db6de9e56679f3bae0e39c35f857f3f89187de2018a6a8",
+      "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/038c0c340d26e092651cb6fd83a3eeb89793f6ce/results/branch/curves.png"
     },
     {
       "old_path": "results/breth/cloud.png",
@@ -53,7 +73,7 @@
       "bytes": 48974,
       "sha256": "95009b3de197ed6cdd5528b73a1d09c7b3ca3e7a0cc2a9a03545384ebfc07ff0",
       "candidate_sha256": "95009b3de197ed6cdd5528b73a1d09c7b3ca3e7a0cc2a9a03545384ebfc07ff0",
-      "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/daf250938e72b495cc257d5aeeef78c63eac07a4/results/breth/cloud.png"
+      "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/038c0c340d26e092651cb6fd83a3eeb89793f6ce/results/breth/cloud.png"
     },
     {
       "old_path": "results/breth/film.png",
@@ -63,7 +83,27 @@
       "bytes": 28698,
       "sha256": "683078e72b1e15f80c131344015e7327db14499d10d4a4842d2359a3242e8055",
       "candidate_sha256": "683078e72b1e15f80c131344015e7327db14499d10d4a4842d2359a3242e8055",
-      "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/daf250938e72b495cc257d5aeeef78c63eac07a4/results/breth/film.png"
+      "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/038c0c340d26e092651cb6fd83a3eeb89793f6ce/results/breth/film.png"
+    },
+    {
+      "old_path": "results/pipe/cloud.png",
+      "new_path": "development/verification/modelh-entry-validation/evidence/piston-pipe/cloud.png",
+      "mode": "100644",
+      "git_blob": "6747901ea87cfc514894276ae76d5180ff320ff7",
+      "bytes": 17922,
+      "sha256": "e46f37089ec72941758aaffd9af1a8571d42aad7c1faba195dba8ec36a27ffdd",
+      "candidate_sha256": "e46f37089ec72941758aaffd9af1a8571d42aad7c1faba195dba8ec36a27ffdd",
+      "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/038c0c340d26e092651cb6fd83a3eeb89793f6ce/results/pipe/cloud.png"
+    },
+    {
+      "old_path": "results/pipe/curves.png",
+      "new_path": "development/verification/modelh-entry-validation/evidence/piston-pipe/curves.png",
+      "mode": "100644",
+      "git_blob": "cb4ad5f1671f381affa43136c43f8cf9a01b04ae",
+      "bytes": 82661,
+      "sha256": "3d51f6ee5be333857a39bc0097149508b5895cd99fb7b9c7b0690872b60c5216",
+      "candidate_sha256": "3d51f6ee5be333857a39bc0097149508b5895cd99fb7b9c7b0690872b60c5216",
+      "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/038c0c340d26e092651cb6fd83a3eeb89793f6ce/results/pipe/curves.png"
     }
   ],
   "prior_archive": {
@@ -97,6 +137,13 @@
       "bytes": 35137,
       "pinned_url": "https://github.com/cxs503/TensorLBM/blob/ac96fffa8841d74537e3c8c592a4040f0060de61/results/3D_ALGO_AUDIT.txt",
       "relationship_to_new_audit": "exact byte prefix"
+    },
+    "original_section_u_snapshot": {
+      "git_blob": "1cccd19c736039a8454f2553a7cf018cbefcec41",
+      "sha256": "a78759af5b1ec40aa7bebacf29f644b11ec411a042cd16dfe6e3b1d9940b20d5",
+      "bytes": 39320,
+      "pinned_url": "https://github.com/cxs503/TensorLBM/blob/daf250938e72b495cc257d5aeeef78c63eac07a4/results/3D_ALGO_AUDIT.txt",
+      "relationship_to_new_audit": "exact byte prefix"
     }
   },
   "dependencies_and_compatibility": {
@@ -105,11 +152,11 @@
     "stable_archive_index": "development/verification/modelh-entry-validation/README.md",
     "current_audit": "development/verification/modelh-entry-validation/evidence/algorithm_audit_current.txt",
     "external_consumers": "The pinned URL preserves the former path. Follow the current report link from the guide for future additions.",
-    "runtime_dependencies": "The report records the original result paths as provenance. The archive index links both relocated figures and each original path remains accessible at the pinned base."
+    "runtime_dependencies": "The report retains original paths as provenance. The archive index links the six current figures and the ledger pins each original URL."
   },
   "verification": {
-    "source_change": "Formatting, ordered imports, explicit existing alias and unused local names. No solver equations changed.",
-    "scientific_replay": "Sections Q\u2013U and the two figures preserve recorded observations. The reported Bretherton film-thickness comparison was outside the asymptotic regime and did not converge across the reported grids. This migration did not rerun the campaign.",
-    "report_source_revision": "daf250938e72b495cc257d5aeeef78c63eac07a4"
+    "source_change": "Ruff formatting, import ordering, a missing postponed Tuple annotation import, explicit existing aliases, and unused bindings without removing their expressions.",
+    "scientific_replay": "Sections Q\u2013W and diagnostic figures archive the original evidence. The pipe and branch observations were not rerun. The two-branch case used zero surface tension and did not establish snap-off trapping.",
+    "report_source_revision": "038c0c340d26e092651cb6fd83a3eeb89793f6ce"
   }
 }

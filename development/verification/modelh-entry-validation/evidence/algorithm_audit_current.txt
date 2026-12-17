@@ -508,3 +508,65 @@ J. 修正 beta/kappa 之后：气泡重测 + WENO5 上线
        results/breth/cloud.png（Ca=0.02，t=120/240/360/480 的 phi 纵剖，周期展开）。
    U7. 下一步（GPU 上才做）：Ca=3e-3、H/Delta>=100、nx=20H 以上、Re<1；
        届时跑 H、2H、4H 三档看 2t/H 是否单调趋近 0.643(3Ca)^(2/3)。
+--- V. 活塞驱动 + 可压缩气腔：孔隙尺度水气驱替 ---
+   V1. 为什么换这个算例：Bretherton 那条线在代码里把气体设成不可压（GasEOSConfig
+       .enabled=False），物理上正确但对"气体压缩"这条链一格都没覆盖。多孔介质水气
+       驱替里的死端气腔恰好相反：气被液体活塞挤压、只能靠自身压缩让出体积，压缩
+       效应是主导。文献口径（两个独立来源）：
+         - arXiv:2112.12898 / ORA "Dynamics of compression-driven gas-liquid
+           displacement in a capillary tube"：封闭端气腔 + 恒流量注液，给出压缩数
+           C_hat = 32 mu Q V_i /(pi^2 R^6 p_atm)，以及 l_hat(t_hat) 的隐式解析解；
+           C_hat>1 时 breakout 延迟并伴随超压。
+         - Phys. Rev. Research "Compressibility control on gas-liquid-grain
+           displacement dynamics"：压缩等效于降低毛细数，Ca_C = Ca(1+C)^{-1}，
+           模式按 finger -> cavity -> channel 转变。
+       后者的 grain packing 需要大网格，归 GPU；本机做孔隙尺度单管单元。
+   V2. 新增 BodyConfig.lid_x = (x0, vx)：x 向运动固体活塞（此前只有 y 向 lid）。
+       refresh_body 的 lid_x 分支把 X<=x0 设成固体，ubx_c 在活塞区返回 vx，
+       step 尾部推进 lidx0。冒烟：chi 面积、ubx、lidx0 推进都对。
+   V3. 新增 benchmarks.piston_pipe_case：200x20 通道，上下 2 行 no-slip 壁 +
+       右端封闭壁（在 refresh_body 之上再包一层），左端运动活塞，界面右侧为气腔，
+       气体走 GasEOSConfig(enabled=True, couple=True, transport="density")。
+   V4. 四条独立守恒（900 步实测）：
+         (1) 总气量 sum(mg) 漂移 8.58e-16（机器零，封闭腔无通量）
+         (2) 等温 EOS：p_g V_g/(p0 V0) = 1.0000（5 位）
+         (3) 体积记账：V_g = V0 - A*dx_front，与活塞推进一致
+         (4) 力学：p_inlet = 0.50009 vs p_gas = 0.50003，差 6e-5，
+             与 Poiseuille 估计 12 mu U L/H^2 = 2e-6~1e-4 同量级
+       p_g 在 900 步内只升 0.5%，因为活塞只走 0.9 格、气腔缩 1.1%——量级自洽。
+   V5. 关键算法发现：dirichlet=True（ghost-fluid 路径）在长液段上把液相压力解到
+       p_inlet=25.1、p_max=47，而气相只有 0.083，虚高约 300 倍；gf_res 却收敛到
+       6.7e-11 < tol=1e-10，所以从残差上看不出来。同一构型把 dirichlet 关掉走
+       beta/cg_helmholtz 路径，p_inlet 立刻回到 0.5002 = p_g0。
+       结论：GF 路径的 pg - p 增量写法在长液段（L/H~6）上把压力参考面错位，
+       表现是整段液体的常模抬高。凡"封闭气腔 + 长液柱"都应走 beta 路径。
+       cg2 不能乱调：cg2=6 时 CG 出现 nan。
+   V6. 交付：results/pipe/curves.png（pV 等温、p_gas vs p_inlet、质量漂移）、
+       results/pipe/cloud.png（t=9/21/39 的 phi 纵剖）。
+   V7. 未做：压缩数 C_hat 扫描与 breakout 延迟/超压的文献定量对照（需把活塞推到
+       气腔长度量级，本机 200 格通道跑到 breakout 要万级步数）；grain packing
+       多孔介质网络与 finger/cavity/channel 模式图，归 GPU。
+--- W. 双分支水驱气原型：一个通、一个死胡同 ---
+   W1. two_branch_case 几何（160x44，壁 chi=1，活塞在左）：
+         x<12, y 8..36        入口竖井
+         12<=x<120, y 8..18   支 A（"通"），末端接 120<=x<150, y 6..38 的大端腔
+         12<=x<80,  y 28..36  支 B（死胡同），x=80 封闭
+       初始 x<20 是水，其余是气；气体走 GasEOSConfig(couple=True, dirichlet=False)（beta 路径）。
+       Va0=1960, Vb0=480。
+   W2. 3600 步（t=180，活塞推进 3.6 格）实测：
+         总气量漂移 -5.41e-14（机器零）
+         pA = pB = 0.51161，两者逐位相同 —— 连通气腔静压平衡，同时说明两支的
+           压力解没有被壁面或界面污染（这条是最好的求解器健康检查）
+         dV_A = 44.9（占 A 的 2.3%）、dV_B = 35.9（占 B 的 7.5%）
+         液体体积分数：A 0.059、B 0.176 —— 水在短支里推进得远得多
+   W3. 分流机制（与最初预期的 ΔV∝V 不同，实测否定）：
+       连通气腔里气体可以自由迁移，所以两支压力必然相等，体积比不等于分流比。
+       水走哪支由**粘性阻力**定：B 支 68 格、A 支 108 格，短支阻力小，水先占短支，
+       把气赶进 A。所以"等温等压 ⇒ dV/V 相同"这个直觉在这里是错的（气体迁移项）。
+   W4. 关键物理限制（必须说清）：本算例 sigma=0，没有毛细力，因此
+       死胡同里的气可以毫无阻力地穿过界面被推到 A 的端腔，B 最终会被水填满，
+       形不成 trapped ganglion。"死胡同截留"（snap-off）需要 sigma>0 与
+       界面越过狭窄管口时的 Laplace 阻力，这是下一步。
+       现在的结论只能到"分流方向正确 + 守恒 + 压力平衡"，不能宣称"截留"。
+   W5. 交付：results/branch/curves.png（分流、液体分数、两支压力）、
+       results/branch/cloud.png（t=40/80/130/180 的 phi 全场，可直接看水的两路走向）。

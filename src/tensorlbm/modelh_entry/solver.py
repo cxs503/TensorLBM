@@ -140,6 +140,9 @@ class ModelH2D:
 
         self.lid_on = self.body.lid is not None
         self.lid_y = float(self.body.lid[0]) if self.lid_on else 0.0
+        self.lidx_on = getattr(self.body, "lid_x", None) is not None
+        self.lidx0 = float(self.body.lid_x[0]) if self.lidx_on else 0.0
+        self.vx = float(self.body.lid_x[1]) if self.lidx_on else 0.0
         if self.lid_on:
             self.vy = float(self.body.lid[1])
         self._lid_area = None
@@ -190,6 +193,13 @@ class ModelH2D:
         return self
 
     def refresh_body(self) -> None:
+        if self.lidx_on:
+            self.circle = torch.zeros_like(self.chi, dtype=torch.bool)
+            self.chi = (self.X <= self.lidx0).to(self.dtype)
+            self.solid = self.chi > 0.5
+            self.Ubx.zero_()
+            self.Uby.zero_()
+            return
         if self.lid_on:
             self.circle = torch.zeros_like(self.chi, dtype=torch.bool)
             self.chi = (self.Y >= self.lid_y).to(self.dtype)
@@ -213,7 +223,10 @@ class ModelH2D:
         self.Uby.zero_()
 
     def ubx_c(self) -> torch.Tensor:
-        return torch.zeros((self.ny, self.nx), dtype=self.dtype, device=self.device)
+        a = torch.zeros((self.ny, self.nx), dtype=self.dtype, device=self.device)
+        if self.lidx_on:
+            a = torch.where(self.X <= self.lidx0, torch.full_like(a, self.vx), a)
+        return a
 
     def uby_c(self) -> torch.Tensor:
         a = torch.zeros((self.ny, self.nx), dtype=self.dtype, device=self.device)
@@ -671,7 +684,10 @@ class ModelH2D:
             ux[:, -1] = wl
         self.ux, self.uy = ux, uy
 
-        if self.lid_on:
+        if self.lidx_on:
+            self.lidx0 += self.vx * dt
+            self.refresh_body()
+        elif self.lid_on:
             self.lid_y += self.vy * dt
             self.refresh_body()
             a_new = float(self.chi.sum())
