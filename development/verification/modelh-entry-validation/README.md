@@ -26,6 +26,8 @@ is a later development record. The raw /tmp logs it cites are absent from the
 tracked evidence. See the [audit placement ledger](../../../docs/architecture/migrations/modelh-entry-3d-audit-placement-2026-12-16.json)
 for the source revision and checksum.
 
+**Complete audit snapshot through section AC (2026-12-17):** [Exact A–AC report](evidence/algorithm_audit_A-AC_2026-12-17.txt). This is a byte-preserving archive of the report retrieved from commit `12fda756e404d30b3601e0c6c04fc304d5f26ab8`, not a fresh scientific replay. Older A–L and A–P snapshots remain unchanged. See the [A–AC placement ledger](../../../docs/architecture/migrations/modelh-entry-audit-A-AC-placement-2026-12-17.json).
+
 Add future Model H algorithm audit sections to the [current report](evidence/algorithm_audit_current.txt). Keep generated run output under `outputs/`.
 
 From the repository root, install TensorLBM with PyTorch, SciPy and Matplotlib.
