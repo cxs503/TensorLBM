@@ -1,0 +1,129 @@
+{
+  "case": "closure",
+  "froude": 4.0,
+  "radius": 10.0,
+  "steps": 3000,
+  "grid": [
+    128,
+    64,
+    64
+  ],
+  "rho_g": 0.5,
+  "nu": 0.02,
+  "sigma": 0.02,
+  "rho_solid": 3.0,
+  "eta": 2.0,
+  "device": "cuda",
+  "dtype": "float32",
+  "depth_max": 12.36,
+  "pinch_off_t": null,
+  "liquid_drift_percent": -100.0,
+  "gas_drift_percent": NaN,
+  "time_s": 95.5,
+  "points": [
+    {
+      "t": 0.5,
+      "z_tip": 128.0,
+      "depth": -48.64,
+      "segments": 0,
+      "sphere_z": 94.759,
+      "sphere_vz": -9.441
+    },
+    {
+      "t": 1.0,
+      "z_tip": 128.0,
+      "depth": -48.64,
+      "segments": 0,
+      "sphere_z": 89.909,
+      "sphere_vz": -9.9374
+    },
+    {
+      "t": 1.5,
+      "z_tip": 128.0,
+      "depth": -48.64,
+      "segments": 0,
+      "sphere_z": 84.812,
+      "sphere_vz": -10.4302
+    },
+    {
+      "t": 2.0,
+      "z_tip": 128.0,
+      "depth": -48.64,
+      "segments": 0,
+      "sphere_z": 79.631,
+      "sphere_vz": -9.9431
+    },
+    {
+      "t": 2.5,
+      "z_tip": 128.0,
+      "depth": -48.64,
+      "segments": 0,
+      "sphere_z": 75.142,
+      "sphere_vz": -8.0053
+    },
+    {
+      "t": 3.0,
+      "z_tip": 128.0,
+      "depth": -48.64,
+      "segments": 0,
+      "sphere_z": 71.651,
+      "sphere_vz": -6.1083
+    },
+    {
+      "t": 3.5,
+      "z_tip": 80.0,
+      "depth": -0.64,
+      "segments": 1,
+      "sphere_z": 68.954,
+      "sphere_vz": -4.8557
+    },
+    {
+      "t": 4.0,
+      "z_tip": 78.0,
+      "depth": 1.36,
+      "segments": 1,
+      "sphere_z": 66.682,
+      "sphere_vz": -4.3847
+    },
+    {
+      "t": 4.5,
+      "z_tip": 76.0,
+      "depth": 3.36,
+      "segments": 1,
+      "sphere_z": 64.454,
+      "sphere_vz": -4.6383
+    },
+    {
+      "t": 5.0,
+      "z_tip": 73.0,
+      "depth": 6.36,
+      "segments": 1,
+      "sphere_z": 61.92,
+      "sphere_vz": -5.5273
+    },
+    {
+      "t": 5.5,
+      "z_tip": 70.0,
+      "depth": 9.36,
+      "segments": 1,
+      "sphere_z": 58.912,
+      "sphere_vz": -6.4052
+    },
+    {
+      "t": 6.0,
+      "z_tip": 67.0,
+      "depth": 12.36,
+      "segments": 1,
+      "sphere_z": 55.597,
+      "sphere_vz": -6.7405
+    },
+    {
+      "t": 6.5,
+      "z_tip": 128.0,
+      "depth": -48.64,
+      "segments": 0,
+      "sphere_z": NaN,
+      "sphere_vz": NaN
+    }
+  ]
+}
