@@ -442,25 +442,59 @@ class ModelH2D:
         ucy = 0.5 * (self.uy[:-1, :] + self.uy[1:, :])
 
         def div_tau(uc, vc, mc):
-            # No-slip ghost: mirror the *negative* of the boundary value, not the
-            # value itself.  With replicate the wall-adjacent du/dy is half of
-            # the true one, which halves the wall shear stress and lets the first
-            # fluid cell run fast (22% profile error in the Poiseuille check).
-            p1 = torch.cat([-uc[:1, :], uc, -uc[-1:, :]], dim=0)
-            dudy = 0.5 * (p1[2:, :] - p1[:-2, :])
-            p2 = pad_x(vc)
-            dvdx = 0.5 * (p2[:, 2:] - p2[:, :-2])
-            txx = 2.0 * mc * face_diff(self.ux, 1)
-            tyy = 2.0 * mc * face_diff(self.uy, 0)
-            txy = mc * (dudy + dvdx)
-            q = pad_x(txx)
-            fx = 0.5 * (q[:, 2:] - q[:, :-2])
-            q = pad_y(txy)
-            fx = fx + 0.5 * (q[2:, :] - q[:-2, :])
-            q = pad_x(txy)
-            fy = 0.5 * (q[:, 2:] - q[:, :-2])
-            q = pad_y(tyy)
-            fy = fy + 0.5 * (q[2:, :] - q[:-2, :])
+            """Divergence of the viscous stress, **compact in the normal direction**.
+
+            The previous version nested two centre differences (``dudy`` over
+            2*dy, then ``d(txy)/dy`` over another 2*dy).  The composition is a
+            wide (4*dy) Laplacian whose null space contains the checkerboard
+            mode, so odd and even rows decouple: the steady channel flow came
+            out as a staircase (adjacent rows bitwise identical) with a factor
+            two error on the wall row.
+
+            Here every normal derivative is taken between *adjacent* rows, so
+            the normal-direction operator is the ordinary 3-point Laplacian:
+              * ``txx``/``tyy`` at centres, then averaged to their own faces and
+                differenced there (compact, both directions);
+              * ``txy`` at y-faces from ``uxc[j]-uxc[j-1]`` with the mirrored
+                ghost ``uxc[-1] = -uxc[0]``, i.e. no-slip exactly at the wall;
+              * ``txy`` at x-faces from a compact ``dv/dx`` and the face-averaged
+                ``du/dy``.
+            """
+            ny, nx = self.ny, self.nx
+            mux = face_avg(mc, 1)          # (ny, nx+1) viscosity on x-faces
+            muy = face_avg(mc, 0)          # (ny+1, nx) viscosity on y-faces
+
+            # ---- normal stresses at centres -> own faces -> compact difference
+            txx_c = 2.0 * mc * face_diff(self.ux, 1)      # (ny, nx)
+            tyy_c = 2.0 * mc * face_diff(self.uy, 0)      # (ny, nx)
+            txx_x = face_avg(txx_c, 1)                    # (ny, nx+1)
+            tyy_y = face_avg(tyy_c, 0)                    # (ny+1, nx)
+
+            uxc = 0.5 * (self.ux[:, :-1] + self.ux[:, 1:])   # (ny, nx)
+            uyc = 0.5 * (self.uy[:-1, :] + self.uy[1:, :])   # (ny, nx)
+
+            # ---- txy on y-faces (ny+1, nx), compact in y
+            du_y = torch.empty((ny + 1, nx), dtype=self.dtype, device=self.device)
+            du_y[0] = 2.0 * uxc[0]                  # uxc[0] - (-uxc[0])
+            du_y[1:ny] = uxc[1:] - uxc[:-1]
+            du_y[ny] = -2.0 * uxc[ny - 1]           # (-uxc[-1]) - uxc[-1]
+            q = pad_x(uyc)
+            dvdx_x = q[:, 1:] - q[:, :-1]           # (ny, nx+1) dv/dx on x-faces
+            dv_y = torch.empty_like(du_y)
+            dv_y[0] = 0.5 * (dvdx_x[0, :-1] + dvdx_x[0, 1:])
+            dv_y[1:ny] = 0.25 * (dvdx_x[:-1, :-1] + dvdx_x[:-1, 1:]
+                                 + dvdx_x[1:, :-1] + dvdx_x[1:, 1:])
+            dv_y[ny] = 0.5 * (dvdx_x[ny - 1, :-1] + dvdx_x[ny - 1, 1:])
+            txy_y = muy * (du_y + dv_y)             # (ny+1, nx)
+
+            # ---- txy on x-faces (ny, nx+1)
+            p1 = torch.cat([-uxc[:1, :], uxc, -uxc[-1:, :]], dim=0)
+            dudy_c = 0.5 * (p1[2:, :] - p1[:-2, :])          # (ny, nx)
+            dudy_x = face_avg(dudy_c, 1)                     # (ny, nx+1)
+            txy_x = mux * (dudy_x + dvdx_x)                  # (ny, nx+1)
+
+            fx = (txx_x[:, 1:] - txx_x[:, :-1]) + (txy_y[1:, :] - txy_y[:-1, :])
+            fy = (txy_x[:, 1:] - txy_x[:, :-1]) + (tyy_y[1:, :] - tyy_y[:-1, :])
             return fx, fy
 
         if self.force_mode == "kort":

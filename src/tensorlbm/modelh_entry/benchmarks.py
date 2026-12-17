@@ -95,6 +95,56 @@ def laplace_case(radius: float, eta: float, steps: int = 400, sigma: float = 0.0
                          radius_eff=r_eff, ratio_eff=dp * r_eff / sigma)
 
 
+# ---------------------------------------------------------------- B1b Poiseuille
+@dataclass(frozen=True)
+class PoiseuilleResult:
+    ny: int
+    linferr: float            # max |u-u_exact| / u_max
+    wall_ratio: float         # u(wall row) / u_exact
+    centre_ratio: float
+    profile: List[float]
+    exact: List[float]
+
+
+def poiseuille_case(ny: int = 32, nx: int = 8, nu: float = 2.0,
+                    body_force: float = 1e-3, dt: float = 0.2,
+                    steps: Optional[int] = None) -> PoiseuilleResult:
+    """Plane channel driven by a constant body force, periodic in x.
+
+    Walls are no-slip at the two y-faces ``y = 0`` and ``y = ny`` (unit
+    spacing), so the exact solution at the cell centres ``y = j + 1/2`` is
+
+        u(y) = body_force / (2 nu) * y * (ny - y).
+
+    This is the case that exposes the viscous-operator stencil: a wide
+    (4*dy) Laplacian decouples odd and even rows and produces a staircase
+    profile with ~100% error on the wall row, while the compact MAC operator
+    is second-order (see results/3D_ALGO_AUDIT.txt AB).
+    """
+    steps = steps or int(4.0 * ny * ny / nu / dt) + 200
+    case = CaseConfig(nx=nx, ny=ny,
+                      fluid=FluidConfig(rho_l=1.0, rho_g=1.0, nu_l=nu, nu_g=nu,
+                                        sigma=0.02, eta=3.0, mobility=0.02),
+                      body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6),
+                      numerics=NumericsConfig(dt=dt, gravity=0.0,
+                                              periodic_x=True,
+                                              body_force_x=body_force))
+    s = ModelH2D(case)
+    s.phi = torch.ones_like(s.phi)
+    s.p = torch.zeros_like(s.p)
+    for _ in range(steps):
+        s.step()
+    uc = 0.5 * (s.ux[:, :-1] + s.ux[:, 1:])[:, nx // 2]
+    y = torch.arange(ny, dtype=s.dtype, device=s.device) + 0.5
+    ex = body_force / (2.0 * nu) * y * (ny - y)
+    err = float(((uc - ex).abs() / ex.abs().max()).max())
+    return PoiseuilleResult(ny=ny, linferr=err,
+                            wall_ratio=float(uc[0] / ex[0]),
+                            centre_ratio=float(uc[ny // 2] / ex[ny // 2]),
+                            profile=[float(v) for v in uc],
+                            exact=[float(v) for v in ex])
+
+
 # ---------------------------------------------------------------------------- B2
 @dataclass(frozen=True)
 class HydrostaticResult:
