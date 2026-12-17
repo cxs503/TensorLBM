@@ -23,6 +23,7 @@ import math
 from dataclasses import asdict, dataclass, field
 from typing import List, Optional
 
+import math
 import torch
 
 from .config import BodyConfig, CaseConfig, FluidConfig, GasEOSConfig, NumericsConfig
@@ -53,19 +54,30 @@ class LaplaceResult:
     reference: float
     ratio: float
     max_speed: float
+    # radius reconstructed from the enclosed gas volume and the jump measured
+    # against *that* radius: the physically correct reference for a diffuse
+    # interface, whose phi=0.5 contour does not sit exactly at ``radius``.
+    radius_eff: float = float("nan")
+    ratio_eff: float = float("nan")
 
 
 def laplace_case(radius: float, eta: float, steps: int = 400, sigma: float = 0.02,
                  dt: float = 0.02, nx: Optional[int] = None,
-                 ny: Optional[int] = None) -> LaplaceResult:
-    """Static droplet in a periodic-like box; measures ``dp / (sigma/R)``."""
+                 ny: Optional[int] = None, force_mode: str = "kort") -> LaplaceResult:
+    """Static droplet in a periodic-like box; measures ``dp / (sigma/R)``.
+
+    ``force_mode="kort"`` (default, matching the 3D benchmark) exercises the
+    ``mu grad(phi)`` path built from ``beta``/``kappa``; ``"csf"`` uses the
+    geometric curvature and is blind to them.
+    """
     nx = nx or int(6 * radius + 40)
     ny = ny or nx
     case = CaseConfig(nx=nx, ny=ny,
                       fluid=FluidConfig(rho_l=1.0, rho_g=1.0, nu_l=0.1, nu_g=0.1,
                                         sigma=sigma, eta=eta, mobility=0.05),
                       body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6),
-                      numerics=NumericsConfig(dt=dt, gravity=0.0))
+                      numerics=NumericsConfig(dt=dt, gravity=0.0,
+                                              force_mode=force_mode))
     s = ModelH2D(case)
     cx, cy = nx / 2.0, ny / 2.0
     s.phi = torch.tanh((torch.hypot(s.X - cx, s.Y - cy) - radius) / eta)
@@ -77,7 +89,10 @@ def laplace_case(radius: float, eta: float, steps: int = 400, sigma: float = 0.0
     pout = float(s.p[r > radius + 3 * eta + 2].mean())
     dp = abs(pin - pout)
     ref = sigma / radius
-    return LaplaceResult(radius, eta, dp, ref, dp / ref, s.max_speed())
+    fg = torch.clamp((1.0 - s.phi.detach()) * 0.5, 0.0, 1.0)
+    r_eff = float(torch.sqrt(fg.sum() / math.pi))
+    return LaplaceResult(radius, eta, dp, ref, dp / ref, s.max_speed(),
+                         radius_eff=r_eff, ratio_eff=dp * r_eff / sigma)
 
 
 # ---------------------------------------------------------------------------- B2

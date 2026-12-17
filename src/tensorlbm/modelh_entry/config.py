@@ -41,6 +41,25 @@ from dataclasses import dataclass, field
 from typing import Optional, Tuple
 
 
+# Discrete interface-energy calibration.
+#
+# ``gamma = 8 beta delta / 3`` is the *continuum* surface tension.  On a finite
+# lattice the same profile measured as
+#     E = sum[ beta (phi^2-1)^2 + kappa/2 |grad phi|^2 ]
+# with a centre-difference gradient returns slightly less than sigma*A.  The
+# measured deficit is
+#     d(eta) = 1 - E_discrete / (sigma A) = {0.0305, 0.0142, 0.0081}
+# for eta = {2, 3, 4}, i.e. d ~ 0.128 / eta^2 (second-order scheme).
+# Scaling both beta and kappa by the same factor keeps
+# delta = sqrt(kappa/(2 beta)) = eta exactly, because gamma ~ sqrt(beta kappa)
+# so gamma -> cal * gamma.  With this factor the discrete interface energy
+# equals the requested ``sigma`` and the discrete Laplace jump lands within
+# 1% for R/eta >= 6 (results/3D_ALGO_AUDIT.txt AA).
+def _discrete_sigma_cal(eta: float) -> float:
+    d = min(0.128 / (eta * eta), 0.05)
+    return 1.0 / (1.0 - d)
+
+
 @dataclass(frozen=True)
 class FluidConfig:
     """Bulk fluid properties.  ``nu_*`` are **kinematic** viscosities."""
@@ -76,7 +95,7 @@ class FluidConfig:
         blind to this; only the chemical-potential form ``mu grad(phi)``, which is
         built from ``beta`` and ``kappa``, exposes it (Laplace jump 1.94x).
         """
-        return 3.0 * self.sigma / (8.0 * self.eta)
+        return _discrete_sigma_cal(self.eta) * 3.0 * self.sigma / (8.0 * self.eta)
 
     @property
     def kappa(self) -> float:
@@ -85,7 +104,7 @@ class FluidConfig:
         Kept in the ratio ``kappa / beta = 2 eta^2`` so that the equilibrium
         width stays ``delta = sqrt(kappa / (2 beta)) = eta``.
         """
-        return 3.0 * self.sigma * self.eta / 4.0
+        return _discrete_sigma_cal(self.eta) * 3.0 * self.sigma * self.eta / 4.0
 
     @property
     def mu_l(self) -> float:
