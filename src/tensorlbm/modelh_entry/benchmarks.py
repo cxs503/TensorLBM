@@ -146,6 +146,136 @@ class PistonResult:
 
 
 @dataclass
+class BranchPoint:
+    """One sample of the two-branch water-into-gas split."""
+
+    t: float
+    x_piston: float
+    v_a: float
+    v_b: float
+    dv_a: float
+    dv_b: float
+    p_a: float
+    p_b: float
+    mg_a: float
+    mg_b: float
+    front_a: float
+    front_b: float
+
+
+@dataclass
+class BranchResult:
+    points: List[BranchPoint]
+    v_a0: float
+    v_b0: float
+    p0: float
+    final: BranchPoint
+
+
+def two_branch_case(nx: int = 160, ny: int = 44, v_piston: float = 0.02,
+                    steps: int = 1000, every: int = 100, eta: float = 2.0,
+                    rho_g: float = 0.5, nu: float = 0.02, dt: float = 0.05,
+                    cg2: float = 1.0, verbose: bool = True) -> BranchResult:
+    """Water pushed into a gas-filled pore network with one open and one dead branch.
+
+    Geometry (all lengths in cells, walls are ``chi = 1``)::
+
+        x<12            inlet shaft, y in [8,36)
+        12<=x<120       branch A (the "through" one), y in [8,18)
+        120<=x<150      large end reservoir of A, y in [6,38)
+        12<=x<80        branch B (the dead end), y in [28,36)  -- closed at x=80
+
+    Water occupies ``x < 20`` at t = 0, the rest is gas.  A plate at the far left
+    advances at ``v_piston``.  Because both branches are sealed, gas can only be
+    compressed, and the split is set entirely by the *compressibility stiffness*
+    of each branch, ``V_branch / p0``:
+
+        isothermal, equal pressure in a connected network  =>  dV/V is the same
+        in both branches  =>  dv_a/dv_b = V_a/V_b.
+
+    That ratio is the quantitative acceptance target; the qualitative target is
+    that the dead end stops taking liquid once its pressure has caught up.
+    """
+    yy = torch.arange(ny).reshape(-1, 1)
+    xx = torch.arange(nx).reshape(1, -1)
+    X, Y = xx.expand(ny, nx), yy.expand(ny, nx)
+
+    inlet = (X < 12) & (Y >= 8) & (Y < 36)
+    chA = (X >= 12) & (X < 120) & (Y >= 8) & (Y < 18)
+    capA = (X >= 120) & (X < 150) & (Y >= 6) & (Y < 38)
+    chB = (X >= 12) & (X < 80) & (Y >= 28) & (Y < 36)
+    fluid = inlet | chA | capA | chB
+    branchA = chA | capA
+    branchB = chB
+
+    case = CaseConfig(nx=nx, ny=ny,
+                      fluid=FluidConfig(rho_l=1.0, rho_g=rho_g, nu_l=nu, nu_g=nu,
+                                        sigma=0.0, eta=eta, mobility=0.0),
+                      body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6,
+                                      lid_x=(4.0, v_piston)),
+                      gas=GasEOSConfig(enabled=True, couple=True, dirichlet=False,
+                                       relax=0.3, transport="density"),
+                      numerics=NumericsConfig(dt=dt, gravity=0.0, solid_bc=1,
+                                              no_prepcorr=True, phi_fix=True,
+                                              phi_fix_mode="normal", adv_order=5))
+    s = ModelH2D(case)
+
+    def _refresh() -> None:
+        plate = s.X <= s.lidx0
+        s.chi = ((~fluid) | plate).to(s.dtype)
+        s.solid = s.chi > 0.5
+
+    s.refresh_body = _refresh
+    s.refresh_body()
+
+    s.phi = torch.where(fluid & (s.X < 20), torch.ones_like(s.phi),
+                        -torch.ones_like(s.phi))
+    s.phi0 = float(s.liquid_volume())
+    s.enable_gas_eos(cg2=cg2)
+    s.p = torch.full_like(s.p, s.pg0)
+    s.uy = torch.zeros_like(s.uy)
+
+    def vols():
+        fg = torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0) * fluid.to(s.dtype)
+        return fg
+
+    fg = vols()
+    v_a0, v_b0 = float(fg[branchA].sum()), float(fg[branchB].sum())
+    p0 = float(s.pg0)
+
+    def measure() -> BranchPoint:
+        fg = vols()
+        ca = fg[branchA] > 0.5
+        cb = fg[branchB] > 0.5
+        xa = torch.nonzero(branchA & (s.X < 119))[0]
+        fa = float(ca.sum()) / float(branchA.sum())
+        fb = float(cb.sum()) / float(branchB.sum())
+        pa = float(s.pg[branchA & (fg > 0.7)].mean()) if bool((branchA & (fg > 0.7)).any()) else float("nan")
+        pb = float(s.pg[branchB & (fg > 0.7)].mean()) if bool((branchB & (fg > 0.7)).any()) else float("nan")
+        return BranchPoint(t=round(s.t * s.dt, 3), x_piston=round(s.lidx0, 2),
+                           v_a=round(float(fg[branchA].sum()), 3),
+                           v_b=round(float(fg[branchB].sum()), 3),
+                           dv_a=round(v_a0 - float(fg[branchA].sum()), 3),
+                           dv_b=round(v_b0 - float(fg[branchB].sum()), 3),
+                           p_a=round(pa, 6), p_b=round(pb, 6),
+                           mg_a=round(float(s.mg[branchA].sum()), 5),
+                           mg_b=round(float(s.mg[branchB].sum()), 5),
+                           front_a=round(float(ca.to(torch.float32).mean()), 4),
+                           front_b=round(float(cb.to(torch.float32).mean()), 4))
+
+    hist = [measure()]
+    for k in range(1, steps + 1):
+        s.step()
+        if k % every == 0:
+            pt = measure()
+            hist.append(pt)
+            if verbose and (k % (every * 3) == 0):
+                print("t=%6.2f xp=%5.2f dVa=%7.2f dVb=%6.2f pA=%.5f pB=%.5f" %
+                      (pt.t, pt.x_piston, pt.dv_a, pt.dv_b, pt.p_a, pt.p_b), flush=True)
+    return BranchResult(hist, v_a0, v_b0, p0, hist[-1])
+
+
+@dataclass
 class PipePoint:
     """One sample of the piston-driven, dead-end gas displacement."""
 
