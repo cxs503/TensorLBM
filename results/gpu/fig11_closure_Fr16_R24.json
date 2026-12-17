@@ -1,0 +1,81 @@
+{
+  "case": "closure",
+  "froude": 16.0,
+  "radius": 24.0,
+  "steps": 3000,
+  "grid": [
+    128,
+    64,
+    64
+  ],
+  "rho_g": 0.5,
+  "nu": 0.02,
+  "sigma": 0.02,
+  "rho_solid": 3.0,
+  "eta": 2.0,
+  "device": "cuda",
+  "dtype": "float32",
+  "depth_max": 0.0,
+  "pinch_off_t": null,
+  "liquid_drift_percent": -100.0,
+  "gas_drift_percent": NaN,
+  "time_s": 23.5,
+  "points": [
+    {
+      "t": 0.5,
+      "z_tip": 128.0,
+      "depth": -48.64,
+      "segments": 0,
+      "sphere_z": 113.374,
+      "sphere_vz": -28.2093
+    },
+    {
+      "t": 1.0,
+      "z_tip": 128.0,
+      "depth": -48.64,
+      "segments": 0,
+      "sphere_z": 99.141,
+      "sphere_vz": -28.7052
+    },
+    {
+      "t": 1.5,
+      "z_tip": 128.0,
+      "depth": -48.64,
+      "segments": 0,
+      "sphere_z": 85.02,
+      "sphere_vz": -26.805
+    },
+    {
+      "t": 2.0,
+      "z_tip": 128.0,
+      "depth": -48.64,
+      "segments": 0,
+      "sphere_z": 73.058,
+      "sphere_vz": -21.1565
+    },
+    {
+      "t": 2.5,
+      "z_tip": 128.0,
+      "depth": -48.64,
+      "segments": 0,
+      "sphere_z": 63.755,
+      "sphere_vz": -16.6681
+    },
+    {
+      "t": 3.0,
+      "z_tip": 128.0,
+      "depth": -48.64,
+      "segments": 0,
+      "sphere_z": 56.037,
+      "sphere_vz": -14.5951
+    },
+    {
+      "t": 3.5,
+      "z_tip": 128.0,
+      "depth": -48.64,
+      "segments": 0,
+      "sphere_z": NaN,
+      "sphere_vz": NaN
+    }
+  ]
+}
