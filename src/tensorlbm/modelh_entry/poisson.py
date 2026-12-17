@@ -32,7 +32,7 @@ from typing import Optional, Tuple
 import torch
 import torch.fft
 
-from .operators import _PERIODIC_X
+from . import operators as _ops
 from .operators import face_diff as face_diff
 
 _CMAT_CACHE: dict = {}
@@ -134,7 +134,7 @@ def _apply_variable(
     q: torch.Tensor, ax: torch.Tensor, ay: torch.Tensor, beta: Optional[torch.Tensor] = None
 ) -> torch.Tensor:
     """``sum_faces w (q_nb - q) - beta*q`` with edge (Neumann) boundaries."""
-    if _PERIODIC_X:
+    if _ops._PERIODIC_X:
         qe = torch.cat([q[:, 1:], q[:, :1]], dim=1)
         qw = torch.cat([q[:, -1:], q[:, :-1]], dim=1)
     else:
@@ -212,7 +212,7 @@ def solve_pressure(
         r = rhs - _apply_variable(p, ax, ay, beta)
         if float(r.abs().max()) < tol:
             break
-        base = poisson_periodic_x if _PERIODIC_X else poisson_neumann
+        base = poisson_periodic_x if _ops._PERIODIC_X else poisson_neumann
         p = p + base(r, alpha=inv_avg, beta=bm)
     return p
 

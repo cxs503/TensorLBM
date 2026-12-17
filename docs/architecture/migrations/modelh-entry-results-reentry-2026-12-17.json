@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "base_commit": "ac96fffa8841d74537e3c8c592a4040f0060de61",
-  "base_tree": "944b5eee3bb42ae85b30afdeecdc77afd077e9b5",
+  "base_commit": "daf250938e72b495cc257d5aeeef78c63eac07a4",
+  "base_tree": "12b379f9b2ba4287cfa07b88b5474ebeec7af953",
   "main_top_level_directories": [
     ".github",
     "app",
@@ -39,11 +39,31 @@
       "old_path": "results/3D_ALGO_AUDIT.txt",
       "new_path": "development/verification/modelh-entry-validation/evidence/algorithm_audit_current.txt",
       "mode": "100644",
-      "git_blob": "d9336eb8bf54a822f16cba391eaa5afa19e6277e",
-      "bytes": 35137,
-      "sha256": "104f9e42d5b00144a3786024ec866afa395fe4eeae4bfb49745f830433f263e5",
-      "candidate_sha256": "104f9e42d5b00144a3786024ec866afa395fe4eeae4bfb49745f830433f263e5",
-      "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/ac96fffa8841d74537e3c8c592a4040f0060de61/results/3D_ALGO_AUDIT.txt"
+      "git_blob": "1cccd19c736039a8454f2553a7cf018cbefcec41",
+      "bytes": 39320,
+      "sha256": "a78759af5b1ec40aa7bebacf29f644b11ec411a042cd16dfe6e3b1d9940b20d5",
+      "candidate_sha256": "a78759af5b1ec40aa7bebacf29f644b11ec411a042cd16dfe6e3b1d9940b20d5",
+      "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/daf250938e72b495cc257d5aeeef78c63eac07a4/results/3D_ALGO_AUDIT.txt"
+    },
+    {
+      "old_path": "results/breth/cloud.png",
+      "new_path": "development/verification/modelh-entry-validation/evidence/bretherton/cloud.png",
+      "mode": "100644",
+      "git_blob": "3b68db9b57aad358934e24c5f59052ddfbcd985d",
+      "bytes": 48974,
+      "sha256": "95009b3de197ed6cdd5528b73a1d09c7b3ca3e7a0cc2a9a03545384ebfc07ff0",
+      "candidate_sha256": "95009b3de197ed6cdd5528b73a1d09c7b3ca3e7a0cc2a9a03545384ebfc07ff0",
+      "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/daf250938e72b495cc257d5aeeef78c63eac07a4/results/breth/cloud.png"
+    },
+    {
+      "old_path": "results/breth/film.png",
+      "new_path": "development/verification/modelh-entry-validation/evidence/bretherton/film.png",
+      "mode": "100644",
+      "git_blob": "fc472b98870111ace2a633629f5ab9a7d0cfd04b",
+      "bytes": 28698,
+      "sha256": "683078e72b1e15f80c131344015e7327db14499d10d4a4842d2359a3242e8055",
+      "candidate_sha256": "683078e72b1e15f80c131344015e7327db14499d10d4a4842d2359a3242e8055",
+      "pinned_original_url": "https://github.com/cxs503/TensorLBM/blob/daf250938e72b495cc257d5aeeef78c63eac07a4/results/breth/film.png"
     }
   ],
   "prior_archive": {
@@ -70,6 +90,13 @@
       "sha256": "1fb7438146e60eeec624e99eba57fb05e3285efb3d3e447eac3be14fb50af838",
       "pinned_url": "https://github.com/cxs503/TensorLBM/blob/db939e2a1ac1771a60c202fe3a800a53b0f4ab94/results/3D_ALGO_AUDIT.txt",
       "relationship_to_new_audit": "exact byte prefix"
+    },
+    "original_section_s_snapshot": {
+      "git_blob": "d9336eb8bf54a822f16cba391eaa5afa19e6277e",
+      "sha256": "104f9e42d5b00144a3786024ec866afa395fe4eeae4bfb49745f830433f263e5",
+      "bytes": 35137,
+      "pinned_url": "https://github.com/cxs503/TensorLBM/blob/ac96fffa8841d74537e3c8c592a4040f0060de61/results/3D_ALGO_AUDIT.txt",
+      "relationship_to_new_audit": "exact byte prefix"
     }
   },
   "dependencies_and_compatibility": {
@@ -78,11 +105,11 @@
     "stable_archive_index": "development/verification/modelh-entry-validation/README.md",
     "current_audit": "development/verification/modelh-entry-validation/evidence/algorithm_audit_current.txt",
     "external_consumers": "The pinned URL preserves the former path. Follow the current report link from the guide for future additions.",
-    "runtime_dependencies": "No runtime caller uses the former path. Section Q records observations from the original runs."
+    "runtime_dependencies": "The report records the original result paths as provenance. The archive index links both relocated figures and each original path remains accessible at the pinned base."
   },
   "verification": {
     "source_change": "Formatting, ordered imports, explicit existing alias and unused local names. No solver equations changed.",
-    "scientific_replay": "Sections Q\u2013S are archived observations. The Section S interface instability remains open and was not rerun in this directory migration.",
-    "report_source_revision": "db95ee78df64eeab33e6021b9c0064920210aff6"
+    "scientific_replay": "Sections Q\u2013U and the two figures preserve recorded observations. The reported Bretherton film-thickness comparison was outside the asymptotic regime and did not converge across the reported grids. This migration did not rerun the campaign.",
+    "report_source_revision": "daf250938e72b495cc257d5aeeef78c63eac07a4"
   }
 }
