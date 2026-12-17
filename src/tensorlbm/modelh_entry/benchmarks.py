@@ -197,6 +197,8 @@ def two_branch_case(
     nu: float = 0.02,
     dt: float = 0.05,
     cg2: float = 1.0,
+    sigma: float = 0.0,
+    force_mode: str = "csf",
     verbose: bool = True,
 ) -> BranchResult:
     """Water pushed into a gas-filled pore network with one open and one dead branch.
@@ -235,7 +237,7 @@ def two_branch_case(
         nx=nx,
         ny=ny,
         fluid=FluidConfig(
-            rho_l=1.0, rho_g=rho_g, nu_l=nu, nu_g=nu, sigma=0.0, eta=eta, mobility=0.0
+            rho_l=1.0, rho_g=rho_g, nu_l=nu, nu_g=nu, sigma=sigma, eta=eta, mobility=0.0
         ),
         body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6, lid_x=(4.0, v_piston)),
         gas=GasEOSConfig(
@@ -249,6 +251,7 @@ def two_branch_case(
             phi_fix=True,
             phi_fix_mode="normal",
             adv_order=5,
+            force_mode=force_mode,
         ),
     )
     s = ModelH2D(case)
