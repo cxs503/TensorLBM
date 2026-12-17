@@ -11,8 +11,9 @@ pressure included), U = (1-phi)*<ux>_fluid, mu = rho*nu, so
     err   = |k_sim/k_ref - 1|   (nominal geometry primary; phi_actual and
     recalibration channels are diagnostic only, never verdict-bearing).
 
-All physics kernels are library calls from the pinned read-only worktree
-(cf5709db; NOTES section 4):
+The original campaign used a pinned read-only checkout at cf5709db (NOTES
+section 4). New runs use the imported TensorLBM package and record its source
+path. These library kernels are used in both cases:
     collide            -> tensorlbm.solver3d.collide_bgk3d
     stream (periodic)  -> tensorlbm.solver3d.stream3d
     bounce-back        -> tensorlbm.boundaries3d.bounce_back_cells_3d
@@ -41,26 +42,17 @@ import argparse
 import json
 import math
 import subprocess
-import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-WORKTREE_SRC = "/srv/tensor/shared/tensor_eco/agent_work/m102/TensorLBM/src"
-sys.path.insert(0, WORKTREE_SRC)
+import torch
 
-import tensorlbm  # noqa: E402
-
-assert tensorlbm.__file__.startswith(WORKTREE_SRC), (
-    f"tensorlbm imported from {tensorlbm.__file__}, expected prefix {WORKTREE_SRC}"
-)
-
-import torch  # noqa: E402
-
-from tensorlbm.boundaries3d import bounce_back_cells_3d  # noqa: E402
-from tensorlbm.d3q19 import W_EXACT64, equilibrium3d, macroscopic3d  # noqa: E402
-from tensorlbm.d3q19 import C as D3Q19_C  # noqa: E402
-from tensorlbm.solver3d import collide_bgk3d, stream3d  # noqa: E402
+import tensorlbm
+from tensorlbm.boundaries3d import bounce_back_cells_3d
+from tensorlbm.d3q19 import W_EXACT64, equilibrium3d, macroscopic3d
+from tensorlbm.d3q19 import C as D3Q19_C
+from tensorlbm.solver3d import collide_bgk3d, stream3d
 
 # --------------------------------------------------------------------------
 # Registered constants (NOTES.md sections 2-3; must match preregistration)

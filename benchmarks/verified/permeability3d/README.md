@@ -72,21 +72,23 @@ D3Q19 BGK，τ=1.0（ν=1/6 精确），全周期单胞；球 mask 由 `make_sph
 
 ## 6. 运行命令
 
+从仓库根目录运行。以下命令将新结果写到 `outputs/`，保留本目录中归档的工件。
+
 ```bash
-# 单档运行（φ=0.343, N=64, fs=10）
-/srv/tensor/shared/venvs/tensorlbm/bin/python run.py case --phi 0.343 --N 64 --fs 10
-
-# 四档全跑（φ=0.343, N=64/96/128/160）
-for N in 64 96 128 160; do
-  /srv/tensor/shared/venvs/tensorlbm/bin/python run.py case --phi 0.343 --N $N --fs 10
+export PYTHONPATH=src
+case_dir=benchmarks/verified/permeability3d
+run_dir=outputs/permeability3d-phi0343
+for n in 64 96 128 160; do
+  python "$case_dir/run.py" case --phi 0.343 --n "$n" --force-scale 10 --device cuda --out-dir "$run_dir"
 done
+python "$case_dir/run.py" report --out-dir "$run_dir"
 
-# 生成 result.json（聚合所有 case_*.json）
-/srv/tensor/shared/venvs/tensorlbm/bin/python run.py report
-
-# 独立验算（零 run.py 导入）
-/srv/tensor/shared/venvs/tensorlbm/bin/python verify.py
+# 独立验算当前归档工件
+python "$case_dir/verify.py" "$case_dir"
 ```
+
+当前归档验算仍报告六处缺口，包括稀释档原始工件缺失、总判决口径差异和预注册文件校验和不符。
+上文历史记录的四档结果及其适用范围保留原样。
 
 ## 7. 审计溯源
 
