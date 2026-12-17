@@ -107,6 +107,7 @@ class BodyConfig:
     pen: float = 1.0
     sharp: bool = False
     lid: Optional[Tuple[float, float]] = None  # (y0, vy): plate at Y >= y0
+    lid_x: Optional[Tuple[float, float]] = None  # (x0, vx): plate at X <= x0, moves +x
 
     @property
     def area(self) -> float:

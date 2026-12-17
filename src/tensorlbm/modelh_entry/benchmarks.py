@@ -145,6 +145,135 @@ class PistonResult:
     field: List[float] = field(default_factory=list)
 
 
+@dataclass
+class PipePoint:
+    """One sample of the piston-driven, dead-end gas displacement."""
+
+    t: float
+    x_piston: float
+    x_front: float
+    p_gas: float
+    pv_ratio: float          # p_g V_g / (p_g0 V_g0), isothermal check
+    v_gas: float
+    v_gas_book: float        # V0 - A*(dx_piston - dx_front), volume bookkeeping
+    gas_mass: float
+    p_inlet: float
+    front_speed: float
+
+
+@dataclass
+class PipeResult:
+    points: List[PipePoint]
+    v0: float
+    p0: float
+    m0: float
+    grid: Tuple[int, int]
+    final: PipePoint
+
+
+def piston_pipe_case(nx: int = 200, ny: int = 20, wall: int = 2, x_piston0: float = 4.0,
+                     front0: float = 0.60, v_piston: float = 0.02, steps: int = 3000,
+                     every: int = 100, eta: float = 2.0, rho_g: float = 0.5,
+                     nu: float = 0.02, dt: float = 0.05, relax: float = 0.3,
+                     transport: str = "density", cg2: float = 1.0,
+                     verbose: bool = True) -> PipeResult:
+    """Piston-driven displacement of a compressible gas pocket in a dead-end channel.
+
+    A solid plate at ``x <= x_piston0`` advances with ``v_piston``; the right end is
+    a closed wall, so the gas trapped ahead of the liquid front can only be
+    compressed.  This is the pore-scale unit of water-gas displacement in porous
+    media: ``piston-like`` (compact) invasion of a dead-end gas cluster.
+
+    Four independent bookkeeping identities are checked per sample:
+      (1) total gas mass ``sum(mg)`` constant (no flux through any wall),
+      (2) volume accounting ``V_g = V0 - A*(dx_piston - dx_front)``,
+      (3) isothermal EOS ``p_g V_g / (p_g0 V_g0) -> 1``,
+      (4) inlet excess pressure ``p_inlet - p_gas`` balances the viscous drop of the
+          liquid slug that is being squeezed out.
+    """
+    A = float(ny - 2 * wall)
+    x_wall = float(nx - wall - 1)
+    x_if = front0 * nx
+    case = CaseConfig(nx=nx, ny=ny,
+                      fluid=FluidConfig(rho_l=1.0, rho_g=rho_g, nu_l=nu, nu_g=nu,
+                                        sigma=0.0, eta=eta, mobility=0.0),
+                      body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6,
+                                      lid_x=(x_piston0, v_piston)),
+                      # NOTE: the ghost-fluid/Dirichlet pressure path mis-places the
+                      # reference level on a long liquid slug (measured inlet ~25 vs
+                      # p_gas 0.083).  The beta/CG path is well posed here.
+                      gas=GasEOSConfig(enabled=True, couple=True, dirichlet=False,
+                                       relax=relax, transport=transport),
+                      numerics=NumericsConfig(dt=dt, gravity=0.0, solid_bc=1,
+                                              no_prepcorr=True, phi_fix=True,
+                                              phi_fix_mode="normal", adv_order=5))
+    s = ModelH2D(case)
+
+    # side walls and the closed downstream end, layered on top of the moving plate
+    _orig = s.refresh_body
+
+    def _refresh() -> None:
+        _orig()
+        s.chi[:wall, :] = 1.0
+        s.chi[-wall:, :] = 1.0
+        s.chi[:, nx - wall:] = 1.0
+        s.solid = s.chi > 0.5
+
+    s.refresh_body = _refresh
+    s.refresh_body()
+
+    s.phi = -torch.tanh((s.X - x_if) / eta)   # liquid left of the front, gas right
+    # phi_fix conserves liquid volume against phi0, captured in the constructor
+    # from an all-liquid field; refresh it or the gas pocket is refilled.
+    s.phi0 = float(s.liquid_volume())
+    s.enable_gas_eos(cg2=cg2)
+    s.p = torch.full_like(s.p, s.pg0)
+    s.uy = torch.zeros_like(s.uy)
+
+    fg0 = torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0) * (1.0 - s.chi)
+    v0 = float(fg0.sum())
+    p0 = float(s.pg0)
+    m0 = float(s.mg.sum())
+
+    def measure() -> PipePoint:
+        fg = torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0) * (1.0 - s.chi)
+        cols = (fg[wall:ny - wall, :] > 0.5).to(torch.float32).mean(dim=0)
+        gas_cols = cols > 0.5
+        if bool(gas_cols.any()):
+            x_front = float(torch.nonzero(gas_cols)[0].item())
+        else:
+            x_front = float(nx - wall)
+        v = float(fg.sum())
+        core = fg > 0.7
+        pg = float(s.gas_pressure_volume_average())
+        pcell = float(s.pg[core].mean()) if bool(core.any()) else pg
+        liq = (fg < 0.05) & (~s.solid) & (s.X > 0.05 * nx) & (s.X < 0.5 * nx)
+        p_in = float(s.p[liq].mean()) if bool(liq.any()) else float("nan")
+        dxp = s.lidx0 - x_piston0
+        return PipePoint(t=round(s.t * s.dt, 3), x_piston=round(s.lidx0, 2),
+                         x_front=round(x_front, 2), p_gas=round(pcell, 6),
+                         pv_ratio=round(pcell * v / (p0 * v0), 4) if v > 0 else float("nan"),
+                         v_gas=round(v, 3),
+                         v_gas_book=round(v0 - A * (dxp - (x_front - x_if)), 3),
+                         gas_mass=round(float(s.mg.sum()), 5),
+                         p_inlet=round(p_in, 6),
+                         front_speed=float("nan"))
+
+    hist = [measure()]
+    for k in range(1, steps + 1):
+        s.step()
+        if k % every == 0:
+            pt = measure()
+            prev = hist[-1]
+            sp = (pt.x_front - prev.x_front) / (every * dt)
+            hist.append(PipePoint(**{**asdict(pt), "front_speed": round(sp, 5)}))
+            if verbose and (k % (every * 5) == 0):
+                print("t=%7.2f xf=%6.2f Vg=%8.2f/pv=%.4f mg=%.4f pin=%.5f pg=%.5f" %
+                      (pt.t, pt.x_front, pt.v_gas, pt.pv_ratio, pt.gas_mass,
+                       pt.p_inlet, pt.p_gas), flush=True)
+    return PipeResult(hist, v0, p0, m0, (nx, ny), hist[-1])
+
+
 def piston_case(rows: int = 6, lid_velocity: float = 0.06, steps: int = 4000,
                 every: int = 200, relax: float = 0.3,
                 transport: str = "mass") -> PistonResult:
