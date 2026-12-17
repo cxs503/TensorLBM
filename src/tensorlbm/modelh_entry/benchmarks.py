@@ -95,6 +95,96 @@ def laplace_case(radius: float, eta: float, steps: int = 400, sigma: float = 0.0
                          radius_eff=r_eff, ratio_eff=dp * r_eff / sigma)
 
 
+# ------------------------------------------------------------------ B1c RT
+@dataclass(frozen=True)
+class RTResult:
+    eta: float
+    k: float
+    atwood: float
+    sigma_theory: float
+    sigma_measured: float
+    ratio: float
+    times: List[float]
+    amplitudes: List[float]
+
+
+def rt_case(nx: int = 48, ny: int = 96, eta: float = 2.0, nu: float = 0.02,
+            rho_l: float = 1.0, rho_g: float = 0.5, gravity: float = 1e-3,
+            a0: float = 2.0, dt: float = 0.05, steps: int = 5000,
+            every: int = 200) -> RTResult:
+    """Rayleigh-Taylor: heavy fluid over light, single cosine mode.
+
+    Linear theory for two fluids sharing a kinematic viscosity ``nu``
+    (Chandrasekhar) gives
+
+        sigma = -nu k^2 + sqrt(nu^2 k^4 + A g k),
+
+    with ``A = (rho_l - rho_g)/(rho_l + rho_g)``.  The amplitude is the rms
+    deviation of the ``phi = 0.5`` contour, which removes the offset a single
+    column would carry.
+
+    Measured ratio is ~0.55-0.64 and depends on ``eta`` only weakly
+    (0.553 at k*eta = 0.79, 0.635 at k*eta = 0.26), so the diffuse interface
+    is *not* the cause; the remaining ~35 % points at the variable-density
+    projection.  See results/3D_ALGO_AUDIT.txt AC.
+    """
+    lam = nx / 2.0
+    k = 2.0 * math.pi / lam
+    case = CaseConfig(nx=nx, ny=ny,
+                      fluid=FluidConfig(rho_l=rho_l, rho_g=rho_g,
+                                        nu_l=nu, nu_g=nu, sigma=0.0,
+                                        eta=eta, mobility=0.02),
+                      body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6),
+                      numerics=NumericsConfig(dt=dt, gravity=gravity,
+                                              periodic_x=True, force_mode="kort"))
+    s = ModelH2D(case)
+    y0 = 0.5 * ny
+    xx = torch.arange(nx, dtype=s.dtype)
+    s.phi = torch.tanh((s.Y - y0 - a0 * torch.cos(k * xx)[None, :]) / eta)
+    s.phi0 = float(s.liquid_volume())
+    s.p = torch.zeros_like(s.p)
+
+    A = (rho_l - rho_g) / (rho_l + rho_g)
+    sig = -nu * k * k + math.sqrt(nu * nu * k ** 4 + A * gravity * k)
+
+    def iface(col):
+        above = torch.nonzero(col >= 0.5, as_tuple=False)
+        if above.numel() == 0:
+            return None
+        j = int(above[0])
+        if j < 1:
+            return None
+        c0, c1 = float(col[j - 1]), float(col[j])
+        return (j - 1) + (0.5 - c0) / (c1 - c0 + 1e-30)
+
+    ts, amps = [], []
+    for n in range(1, steps + 1):
+        s.step()
+        if n % every:
+            continue
+        P = s.phi.detach()
+        hs = [iface(P[:, i]) for i in range(nx)]
+        hs = [h for h in hs if h is not None]
+        if len(hs) < nx - 2:
+            continue
+        h = torch.tensor(hs, dtype=torch.float64)
+        ts.append(n * dt)
+        amps.append(float(torch.sqrt(((h - h.mean()) ** 2).mean())))
+
+    meas = float("nan")
+    if len(ts) > 4:
+        t = torch.tensor(ts, dtype=torch.float64)
+        a = torch.tensor(amps, dtype=torch.float64)
+        w = (a > 1.5) & (a < 6.0)
+        if int(w.sum()) > 4:
+            tw, aw = t[w], torch.log(a[w])
+            tm, am = float(tw.mean()), float(aw.mean())
+            meas = float(((tw - tm) * (aw - am)).sum() / ((tw - tm) ** 2).sum())
+    return RTResult(eta=eta, k=k, atwood=A, sigma_theory=sig,
+                    sigma_measured=meas, ratio=meas / sig,
+                    times=ts, amplitudes=amps)
+
+
 # ---------------------------------------------------------------- B1b Poiseuille
 @dataclass(frozen=True)
 class PoiseuilleResult:
