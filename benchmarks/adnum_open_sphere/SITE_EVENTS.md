@@ -29,6 +29,33 @@ The derivative of the kernel argument is (tᵢ′−1)/h. The rule differentiate
 
 For piecewise smooth C, exact integration gives a correction Σ K((b−a)/h) [C(b+)−C(b−)] / h over all jumps. Limit values at b need not be queried. With a single centered event this identity gives an independent check against nested direct perturbations. Finite quadrature can introduce additional discrepancies. Refine the rule and compare with centered differences of the **same averaged objective**. A small width can amplify sensitivity to a grid jump. Choose width in physical design units, report it and vary it separately.
 
+## Event-detection contract and known blind spots
+
+`scan_sites` is a **sampled sign-change detector**, not a complete root-isolation
+algorithm. It only brackets a site when the sampled signs at adjacent panel
+endpoints differ. The bisection iteration count refines an existing bracket; it
+does not improve the initial event-discovery resolution.
+
+Consequences that must remain explicit in any scientific use:
+
+- An even-multiplicity root (a tangency) has no sign change and can be missed
+  even when it lies inside a panel.
+- Two or more crossings inside one panel can be missed when the endpoint signs
+  agree. Increasing `panels` may reveal them, but no finite panel count proves
+  completeness for an unrestricted callback.
+- A root exactly at the start, stop, or any sampled panel point is rejected
+  with `ValueError("zero on panel")`; it is not returned as an event.
+- A close pair may be unresolved at one panelization and resolved at a finer
+  one. Report the panel count and a panel-refinement study with every event
+  list used in a derivative calculation.
+
+The regression tests record these behaviors, including the tangency miss and
+sample-point rejection. They are limitation tests, not evidence that the
+detector is complete. A caller requiring guaranteed event isolation must add
+problem-specific derivative/interval bounds or a certified root-isolation
+method; this generic callback API has neither. Do not silently interpret an
+empty event list as proof that the path has no topology changes.
+
 ## Runnable example
 
 Run in this directory with Python and NumPy. A unit jump superimposed on a decreasing ramp reverses the sign of the derivative near the jump.

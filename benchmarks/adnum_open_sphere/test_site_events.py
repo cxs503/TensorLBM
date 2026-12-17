@@ -47,6 +47,27 @@ class Events(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scan_sites(fun, p, -1.0, 1.0, 4)
 
+    def test_tangency_and_sampled_endpoint_limits(self):
+        pts = [[0, 0, 0]]
+
+        # A tangency has no sign change. The scanner is intentionally a
+        # sign-change detector, so it cannot certify that no event exists.
+        tangent = lambda p, t: (t - 0.123) ** 2
+        self.assertEqual(scan_sites(tangent, pts, 0.0, 1.0, panels=4), [])
+
+        # A root exactly on a sampled endpoint or interior panel is rejected
+        # as ambiguous rather than returned as a zero-width bracket.
+        for root, start, stop, panels in [
+            (0.0, 0.0, 1.0, 4),
+            (1.0, 0.0, 1.0, 4),
+            (0.25, 0.0, 1.0, 4),
+        ]:
+            def at_root(p, t, root=root):
+                return t - root
+
+            with self.assertRaises(ValueError):
+                scan_sites(at_root, pts, start, stop, panels=panels)
+
     def test_two_jumps(self):
         a, w = 0.03, 0.4
         x = [-0.09, 0.13]
