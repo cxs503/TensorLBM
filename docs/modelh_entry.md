@@ -12,7 +12,7 @@ volume.
 ## Why it belongs here
 
 `TensorLBM` owns lattice-Boltzmann numerical methods **and their solver-local
-verification**. The [NumPy phase-field study](../development/verification/phase-field-entry/README.md) produced
+verification**. The phase-field free-surface work in `phase-field-entry/` produced
 a set of quantitative benchmarks (Laplace law, hydrostatic balance, enclosed-gas
 compression, cavity closure depth and time) plus a long list of failure modes
 measured at 10:1 density ratio: dilute `phi`, interface-band drift, gas inventory
@@ -24,9 +24,9 @@ It is explicitly **not** an LBM method. `div u = 0` is enforced exactly by a MAC
 projection, which is what makes the gas-compression and closure benchmarks
 meaningful; the LBM modules are compared against it, not the other way round.
 
-The [research archive](../development/verification/phase-field-entry/README.md) contains
-the NumPy implementation and historical logs. The installed package contains
-the maintained implementation and reruns the same cases.
+Contracts affected: none outside this package. `phase-field-entry/` keeps the
+numpy implementation and the historical logs; this package is the maintained
+implementation and re-runs the same cases.
 
 ## Public surface
 
@@ -74,9 +74,62 @@ are `float64` / `cpu`, which is what the regression table below was produced wit
   head every step (measured `p -> 1.4e8`). `CaseConfig` raises instead of relying
   on a runtime guard.
 
+## Decisions added in the second verification pass
+
+These were added after the JCP verification set was rebuilt; each one is stated
+with the measurement that motivated it.
+
+* **Interface coefficients are calibrated (raise, never lower, the energy).**
+  `beta = cal(eta) * 3 sigma / (8 eta)`, `kappa = cal(eta) * 3 sigma eta / 4`,
+  `cal(eta) = 1 / (1 - min(0.128/eta^2, 0.05))`. The uncalibrated pair gives a
+  lattice interface energy of only 0.95-0.97 sigma, so the measured Laplace jump
+  is 3 % low before any other error. Calibrating scales both coefficients by the
+  same factor, which leaves the interface width `eta` unchanged and restores the
+  energy. Applied in `_discrete_sigma_cal`.
+* **WENO5 reconstruction + RK3 for `phi` and for the gas density.** MacCormack
+  with a clip is second order and loses liquid every step at a moving contact
+  line; WENO5 with SSP-RK3 removes the loss and keeps the front sharp. `adv_order`
+  is kept as a switch (`1` = MacCormack, `5` = WENO5) so the A/B comparison in the
+  paper stays reproducible, but `5` is the default.
+* **Compact MAC viscous operator.** `div_tau` is assembled from face-centred
+  gradients between adjacent cells only. The nested centred-difference form has a
+  four-cell-wide Laplacian whose null space contains the checkerboard mode, which
+  shows up as decoupled odd/even grid lines and a wall shear that stalls near a
+  third of the analytic value regardless of resolution. With the compact form the
+  Poiseuille wall-cell ratio is 1.0323 / 1.0213 / 1.0159 / 1.0105 at 16 / 24 / 32 /
+  48 cells across, and `Linf / u_max` falls 0.00392 / 0.00174 / 0.00098 / 0.00043.
+* **The gas volume fraction is masked by the solid fraction.** `fg` must be
+  multiplied by `1 - (chi > 0.5)` in both `advect_gas` and `enable_gas_eos`. The
+  phase field inside an immersed body is extrapolated and reaches -1, so an
+  unmasked `fg` makes every body part of the gas parcel: mass flows into the
+  solid, the parcel volume is inflated, and the equation of state reports a
+  pressure that is far too high. In the cylinder array this gave `p = 1.36`
+  (a factor 2.7 in pressure) for a 0.8 % volume change, while the total inventory
+  was unchanged — so a mass check alone cannot catch it.
+* **`lid_x=(u, v)` for a body-force-free piston**, and `snap_dir` / `snap_every`
+  on the benchmark cases so cloud pictures can be replotted without re-running.
+* **Spectral (DCT) Poisson solver is retained for Neumann/Dirichlet boxes and
+  periodic-in-x channels**; the `porous` case is Neumann on all four sides.
+
 ## Evidence
 
 Environment: Python 3.12, torch 2.4.1+cpu, float64, CPU, 2 cores.
+
+, torch 2.4.1+cpu, float64, CPU, 2 cores.
+
+Current numbers (re-run, `tools/paper_figures.py`):
+
+| Case | Setting | Measured |
+|---|---|---|
+| Laplace, `kort` | eta=2, R/eta=6/8/12, R_eff | 1.0057 / 0.9962 / 0.9894 |
+| Laplace, `kort` | eta=3, R/eta=6/8/12, R_eff | 1.0135 / 1.0042 / 0.9976 |
+| Poiseuille | 16/24/32/48 cells | Linf/u_max 3.9e-3 / 1.7e-3 / 9.8e-4 / 4.3e-4 |
+| Hydrostatic | 1200 steps | max speed 2.0e-10, monotone decay |
+| Piston | V 123 -> 79.8, 2400 steps | mass drift 0, pV/(p0V0) = 0.9967 |
+| Two-branch, sigma=0 | 1800 steps, t=90 | pA-pB = 5e-5, dV 0.76 % / 2.49 % |
+| Two-branch, sigma=0.02 | same | pA-pB = 1.3 %, capillary menisci |
+| Porous | 4000 steps, porosity 0.759 | displaced 27.9 %, mass drift -3.2e-5 |
+| Dam break | 120x60, 6000 steps | liquid drift -1.3e-3 |
 
 ```bash
 python -m pytest -q tests/test_modelh_entry.py          # 8 passed
@@ -122,7 +175,7 @@ i.e. it was a distribution error, not a dynamics error.
 `2.6e-11`; the gas volume is flat (`2430.5 -> 2430.9`).  The numpy reference gives
 the same numbers step by step for the first five steps (`2.506e-6, 1.594e-6,
 1.080e-7, 6.953e-8, 1.307e-8`).  Note: an older record in
-[the archived hydrostatic JSON](../development/verification/phase-field-entry/results/bench_hydro.json) reports `1e-2` here; that file predates
+`phase-field-entry/results/bench_hydro.json` reports `1e-2` here; that file predates
 the pressure-gradient fix and does not describe the current code.
 
 ### B5 Cavity closure, `v0 = 0.20` (`Fr = 4`, `We = 100`, `Bo = 25`, `D = 20`)
@@ -140,7 +193,7 @@ Literature scaling: `h_p/d = 0.623 Fr^0.5 = 1.25` (`h_p = 24.9` cells) and
 | gas inventory `M_g` | 1327.50 (drift -0.0025%) | 1327.50 (-0.0025%) |
 
 The full `h_p(t)` and `p_g(t)` traces agree to the last printed digit
-([recorded comparison](../development/verification/phase-field-entry/results/refactor_regression.png)).  The measured closure is
+(`phase-field-entry/results/refactor_regression.png`).  The measured closure is
 later (397.5 vs 287) and shallower (2.40 d vs 1.25 d) than the 3D Rayleigh-Besant
 scaling; this is expected in 2D and is the reason the paper reports a 2D exponent
 `h_p/D = 1.62 Fr^0.25` instead of claiming agreement with 3D experiments.
@@ -169,9 +222,6 @@ compressible solver, no phase change, no AМR, CPU-only measurements reported he
   for a 3D port, not as agreement with 3D experiments.
 
 ## Three dimensions
-
-The [3-D validation archive](../development/verification/modelh-entry-validation/README.md)
-indexes the recorded values, original JSON, figures and figure regeneration command.
 
 `operators3d.py`, `poisson3d.py`, `config3d.py`, `solver3d.py`, `benchmarks3d.py`
 mirror the 2-D modules field by field; the physical model is unchanged, only the

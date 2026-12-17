@@ -23,7 +23,10 @@ import math
 from dataclasses import asdict, dataclass, field
 from typing import List, Optional
 
+import os
 import math
+
+import numpy as np
 import torch
 
 from .config import BodyConfig, CaseConfig, FluidConfig, GasEOSConfig, NumericsConfig
@@ -331,7 +334,9 @@ def two_branch_case(nx: int = 160, ny: int = 44, v_piston: float = 0.02,
                     steps: int = 1000, every: int = 100, eta: float = 2.0,
                     rho_g: float = 0.5, nu: float = 0.02, dt: float = 0.05,
                     cg2: float = 1.0, sigma: float = 0.0,
-                    force_mode: str = "csf", verbose: bool = True) -> BranchResult:
+                    force_mode: str = "csf", verbose: bool = True,
+                    snap_dir: Optional[str] = None,
+                    snap_every: Optional[int] = None) -> BranchResult:
     """Water pushed into a gas-filled pore network with one open and one dead branch.
 
     Geometry (all lengths in cells, walls are ``chi = 1``)::
@@ -421,6 +426,10 @@ def two_branch_case(nx: int = 160, ny: int = 44, v_piston: float = 0.02,
                            front_b=round(float(cb.to(torch.float32).mean()), 4))
 
     hist = [measure()]
+    if snap_dir:
+        os.makedirs(snap_dir, exist_ok=True)
+        np.save(os.path.join(snap_dir, "phi_%05d.npy" % 0),
+                s.phi.detach().cpu().numpy())
     for k in range(1, steps + 1):
         s.step()
         if k % every == 0:
@@ -429,6 +438,9 @@ def two_branch_case(nx: int = 160, ny: int = 44, v_piston: float = 0.02,
             if verbose and (k % (every * 3) == 0):
                 print("t=%6.2f xp=%5.2f dVa=%7.2f dVb=%6.2f pA=%.5f pB=%.5f" %
                       (pt.t, pt.x_piston, pt.dv_a, pt.dv_b, pt.p_a, pt.p_b), flush=True)
+        if snap_dir and snap_every and (k % snap_every == 0):
+            np.save(os.path.join(snap_dir, "phi_%05d.npy" % k),
+                    s.phi.detach().cpu().numpy())
     return BranchResult(hist, v_a0, v_b0, p0, hist[-1])
 
 
@@ -987,3 +999,147 @@ def bretherton_case(nx: Optional[int] = None, ny: int = 28, wall: int = 2,
                     pt.t, pt.ub, pt.ca, pt.film_lo, pt.film_hi, pt.two_t_over_h, pt.theory, pt.ratio),
                     flush=True)
     return BrethertonResult(pts, H, wall, pts[-1])
+
+
+@dataclass
+class PorousResult:
+    """Piston-driven displacement of a compressible gas through a cylinder array."""
+
+    nx: int
+    ny: int
+    porosity: float
+    v0: float
+    v1: float
+    displaced_frac: float
+    gas_mass: float
+    gas_mass_drift: float
+    bins: List[float]              # residual gas fraction: upstream / middle / downstream
+    p_mean: float
+    points: List[dict] = field(default_factory=list)
+
+
+def porous_case(nx: int = 130, ny: int = 64, radius: float = 4.5,
+                ncol: int = 6, nrow: int = 5, x0: float = 22.0, dx: float = 18.0,
+                y0: float = 8.0, dy: float = 12.0, v_piston: float = 0.15,
+                steps: int = 4000, every: int = 200, eta: float = 2.0,
+                rho_g: float = 0.5, nu: float = 0.02, dt: float = 0.05,
+                cg2: float = 1.0, sigma: float = 0.0, force_mode: str = "csf",
+                adv_order: int = 5, snap_dir: Optional[str] = None,
+                snap_every: Optional[int] = None,
+                verbose: bool = True) -> PorousResult:
+    """Piston-driven displacement of gas through a regular array of cylinders.
+
+    The array is ``ncol`` columns of ``nrow`` cylinders of radius ``radius``,
+    staggered by ``dy / 2`` on alternate columns.  Water enters from a plate at
+    ``x <= 2`` moving at ``v_piston``; the far end is closed, so the gas is
+    compressed as well as displaced.
+
+    Note on bookkeeping: the solid cells are initialised to ``phi = +1``.  If they
+    are left at the gas value they are counted as gas, compressed with it, and the
+    gas inventory appears to leak by ~1e-4.  The phase value inside any mask must
+    therefore be fixed before any inventory is formed.
+    """
+    yy = torch.arange(ny).reshape(-1, 1).to(torch.float64)
+    xx = torch.arange(nx).reshape(1, -1).to(torch.float64)
+
+    solid = torch.zeros((ny, nx), dtype=torch.bool)
+    for k in range(ncol):
+        cx = x0 + dx * k
+        off = 0.0 if k % 2 == 0 else 0.5 * dy
+        for j in range(nrow):
+            cy = y0 + dy * j + off
+            solid |= ((xx - cx) ** 2 + (yy - cy) ** 2) <= radius ** 2
+    fluid = ~solid
+
+    case = CaseConfig(nx=nx, ny=ny,
+                      fluid=FluidConfig(rho_l=1.0, rho_g=rho_g, nu_l=nu, nu_g=nu,
+                                        sigma=sigma, eta=eta, mobility=0.0),
+                      body=BodyConfig(radius=0.0, depth=2.0 * ny, y_start=1e6,
+                                      lid_x=(2.0, v_piston)),
+                      gas=GasEOSConfig(enabled=True, couple=True, dirichlet=False,
+                                       relax=0.3, transport="density"),
+                      numerics=NumericsConfig(dt=dt, gravity=0.0, solid_bc=1,
+                                              no_prepcorr=True, phi_fix=True,
+                                              phi_fix_mode="normal",
+                                              adv_order=adv_order,
+                                              force_mode=force_mode))
+    s = ModelH2D(case)
+
+    def _refresh() -> None:
+        plate = s.X <= s.lidx0
+        s.chi = (solid | plate).to(s.dtype)
+        s.solid = s.chi > 0.5
+
+    s.refresh_body = _refresh
+    s.refresh_body()
+
+    # tanh profile, not a step: a hard step through a curved region diverges
+    phi_f = torch.tanh((12.0 - s.X) * 2.0 / eta)
+    s.phi = torch.where(solid, torch.ones_like(s.phi), phi_f)
+    s.phi0 = float(s.liquid_volume())
+    s.enable_gas_eos(cg2=cg2)
+    s.p = torch.full_like(s.p, s.pg0)
+    s.uy = torch.zeros_like(s.uy)
+
+    fluidf = fluid.to(torch.float64)
+
+    def fgas() -> torch.Tensor:
+        return torch.clamp((1.0 - s.phi) * 0.5, 0.0, 1.0) * fluidf
+
+    def pmean(fg: torch.Tensor) -> float:
+        m = fluid & (fg > 0.5)
+        return float(s.pg[m].mean()) if bool(m.any()) else float("nan")
+
+    fg = fgas()
+    v0 = float(fg.sum())
+    mg0 = float(s.mg[fluid].sum())
+    porosity = float(fluidf.mean())
+
+    xs = s.X
+    up = fluid & (xs < x0 + 2.0 * dx)
+    mid = fluid & (xs >= x0 + 2.0 * dx) & (xs < x0 + 5.0 * dx)
+    down = fluid & (xs >= x0 + 5.0 * dx)
+
+    hist: List[dict] = []
+
+    def measure() -> dict:
+        fg2 = fgas()
+        vg = float(fg2.sum())
+        pm = pmean(fg2)
+        d = dict(t=round(s.t * s.dt, 3), x_piston=round(s.lidx0, 3),
+                 v_gas=round(vg, 3), p_gas=round(pm, 6),
+                 gas_mass=round(float(s.mg[fluid].sum()), 6),
+                 pv_ratio=round(pm * vg / (float(s.pg0) * v0), 6))
+        return d
+
+    hist.append(measure())
+    if snap_dir:
+        os.makedirs(snap_dir, exist_ok=True)
+        np.save(os.path.join(snap_dir, "phi_%05d.npy" % 0),
+                s.phi.detach().cpu().numpy())
+    for k in range(1, steps + 1):
+        s.step()
+        if k % every == 0:
+            d = measure()
+            hist.append(d)
+            if verbose:
+                print("t=%6.2f xp=%5.2f Vg=%7.2f p=%.5f pV=%.5f mg=%.9f" %
+                      (d["t"], d["x_piston"], d["v_gas"], d["p_gas"],
+                       d["pv_ratio"], d["gas_mass"]), flush=True)
+        if snap_dir and snap_every and (k % snap_every == 0):
+            np.save(os.path.join(snap_dir, "phi_%05d.npy" % k),
+                    s.phi.detach().cpu().numpy())
+
+    fg = fgas()
+    v1 = float(fg.sum())
+    tot = max(v1, 1e-30)
+    bins = [round(float(fg[up].sum()) / tot, 4),
+            round(float(fg[mid].sum()) / tot, 4),
+            round(float(fg[down].sum()) / tot, 4)]
+    return PorousResult(nx=nx, ny=ny, porosity=round(porosity, 4),
+                        v0=round(v0, 3), v1=round(v1, 3),
+                        displaced_frac=round(1.0 - v1 / v0, 4),
+                        gas_mass=round(float(s.mg[fluid].sum()), 6),
+                        gas_mass_drift=round(float(s.mg[fluid].sum()) - mg0, 9),
+                        bins=bins, p_mean=round(pmean(fg), 6),
+                        points=hist)

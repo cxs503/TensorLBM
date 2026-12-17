@@ -315,7 +315,11 @@ class ModelH2D:
         self.cg2 = float(self.case.cg2 if cg2 is None else cg2)
         self.gas_eos = True
         self.pg0 = self.cg2 * self.rho_g0
-        fg = torch.clamp((1.0 - self.phi) * 0.5, 0.0, 1.0)
+        # the inventory must count gas cells only: phi is extrapolated into the
+        # solid mask (and is -1 there when the body sits in gas), so an unmasked
+        # fg puts a spurious 0.5*rho_g0 of mass into every solid cell.  Audit AD.
+        solid = (self.chi > 0.5).to(self.phi.dtype)
+        fg = torch.clamp((1.0 - self.phi) * 0.5, 0.0, 1.0) * (1.0 - solid)
         self.mg = self.rho_g0 * fg
         self.rho_g = torch.full_like(self.phi, self.rho_g0)
         self.pg = torch.full_like(self.phi, self.pg0)
@@ -412,7 +416,14 @@ class ModelH2D:
         as leakage and the gas can never compress.
         """
         ph = self.phi if phi_new is None else phi_new
-        fg = torch.clamp((1.0 - ph) * 0.5, 0.0, 1.0)
+        # The gas volume fraction must exclude the solid mask.  ``phi`` inside
+        # an immersed body is *extrapolated* from the surrounding fluid (see
+        # ``step``), so in a body surrounded by gas phi reaches -1 there and an
+        # unmasked fg < 1.0 makes the relaxation treat the body interior as part
+        # of the gas parcel: mass then flows into the solid, the parcel volume
+        # is inflated, and the pocket pressure comes out wrong.  Audit AD.
+        solid = (self.chi > 0.5).to(ph.dtype)
+        fg = torch.clamp((1.0 - ph) * 0.5, 0.0, 1.0) * (1.0 - solid)
         if self.gas_transport == "density":
             self._advect_density(uxf, uyf, fg)
         else:
