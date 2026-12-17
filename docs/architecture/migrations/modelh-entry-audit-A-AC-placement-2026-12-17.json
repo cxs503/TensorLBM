@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "source_commit": "12fda756e404d30b3601e0c6c04fc304d5f26ab8",
+  "source_path": "results/3D_ALGO_AUDIT.txt",
+  "source_git_blob": "0f06dfb0e6145d433462ead151e7821e10a1d322",
+  "destination_path": "development/verification/modelh-entry-validation/evidence/algorithm_audit_A-AC_2026-12-17.txt",
+  "destination_git_blob": "must be verified from branch after write",
+  "bytes": 63753,
+  "sha256": null,
+  "checksum_note": "SHA-256 was not computed by the connected GitHub runtime. Exact Git blob equality is the required post-write check; do not treat null as checksum completion.",
+  "compatibility": {
+    "older_A_L_A_P_snapshots": "retained unchanged",
+    "archive_index": "development/verification/modelh-entry-validation/README.md",
+    "future_work": "continue in algorithm_audit_current.txt"
+  },
+  "verification": {
+    "source_retrieved_from_commit": "12fda756e404d30b3601e0c6c04fc304d5f26ab8",
+    "content_copied_without_transformation": true,
+    "scientific_replay": false
+  }
+}
