@@ -456,3 +456,55 @@ J. 修正 beta/kappa 之后：气泡重测 + WENO5 上线
        与 Neumann 版逐项对比，而不是继续调参数。
    S5. 影响：Bretherton 的膜厚数据这一轮没有拿到。框架保留，标注 framework only。
    S6. 回归：pytest 见下（benchmarks.py 只新增函数，未改既有签名）。
+--- T. 周期通道发散的根因（已修，本轮唯一实质突破）---
+   T1. 根因：poisson.py 顶部写的是
+           from .operators import face_diff, _PERIODIC_X
+       _PERIODIC_X 是模块级 bool，这样写是**值绑定**。ModelH2D 构造时调
+       operators.set_periodic_x(True)，改的是 operators 模块的全局变量，
+       poisson 里那个名字仍停在 False。
+       后果：对流、面重构、mac_divergence 全是周期的；压力求解的基
+       （poisson_periodic_x / poisson_neumann）和 _apply_variable 的 x 邻居
+       却仍是 Neumann 壁。混合边条件。
+       单相 Poiseuille 看不出来，因为 1/rho 均匀，缺陷修正第一步就精确，
+       且解在 x 上均匀、x 向 Neumann 无害 —— 这正是"单相能稳跑 4000 步"的原因。
+       一旦有界面，1/rho 在 nx+1 个面上跳变，缺陷修正要把 x 向壁解当成周期解
+       来修正，每轮放大，9 步到 1e32。
+       修法：改为 from . import operators as _ops，运行时读 _ops._PERIODIC_X。
+   T2. 同时修掉两个被 T1 遮住的真 bug：
+       (a) 投影段 gpx[:, -1] 从未赋值（只有 gpx[:,0] 用 wrap 差分，gpx[:,1:-1] 覆盖
+           1..nx-1）。周期面 nx 拿了陈旧梯度，ux[:,0] 与 ux[:,nx] 撕裂。
+           已在 gpx[:,0] 之后补 gpx[:,-1] = gpx[:,0]。
+       (b) solid_bc 的 ghost 构造 cR = cat([chi, chi[:,-1:]])、cL = cat([chi[:,:1], chi])
+           是非周期形式。周期时面 0 的左邻应是 cell nx-1、面 nx 的右邻应是 cell 0，
+           原写法让 mx[:,0] 与 mx[:,-1] 分别等于 solid[0] 与 solid[nx-1]，两个"同一面"
+           的固体掩膜可以不同。已按周期 wrap 重写（列数仍 nx+1）。
+   T3. 修后四组对照全部 1500 步无发散，气泡完好（phi<0 格数 729~739）：
+       rho_g=1.0/U=0.05、rho_g=0.5/U=0.05、rho_g=0.5/U=0.01、nu=0.2 版，umax 0.05~0.11。
+       修前同样的四组全部 blowup@9。
+   T4. 回归：pytest 21 项通过。
+
+--- U. Bretherton 膜厚：拿到数了，但不收敛，不能当定量验证 ---
+   U1. 构型：nx=160, ny=20, wall=2（H=16），eta=2, sigma=0.05, mu=0.05,
+       dt=0.2, flux_target=u_mean, 长气泡 len=0.45nx、宽 0.75H，2400~3000 步。
+   U2. 膜厚用 bretherton_case 的中段测量（气泡中段 ±0.25nx 窗口）。
+       理论按 2t/H = 0.643(3Ca)^(2/3)，Ca = mu*u_mean/sigma（用平均流，不是气泡速度）。
+       H=16, u_mean=0.05 -> Ca=0.050, 理论 0.1815, 实测 0.2064, +13.7%
+       H=24, u_mean=0.05 -> Ca=0.050, 理论 0.1815, 实测 0.2458, +35.4%
+   U3. 不收敛，且是往坏的方向（越细越厚），所以这组数不能进论文。
+       物理原因（已确认）：Ca=0.05 远在 Bretherton 适用范围（Ca<3e-3）之外，
+       Re=rho*U*H/mu=16 也远非 Stokes 极限。膜厚 1.5~3 格，曲率由 3 点差分给出，
+       相对误差就在这个量级。
+   U4. 分辨率下限已实测到：固定 H=16，把 Ca 从 0.05 降到 0.02（理论 2t/H 0.1815->0.0985），
+       实测 2t/H 卡在 0.1875 不变 —— 膜厚被钉在约 2 格的量化下限，绝对测不到更薄。
+       这一条是决定性的：本机 H<=40 的网格做不了 Bretherton 定量，
+       与 Basilisk 需要 H/Delta=100~200 的文献口径一致。
+   U5. 运动学自洽性检验（独立于 Bretherton 渐近式，可以当正确性证据）：
+       长气泡在通道里的速度关系 U_d/U_f = 1/(1-2t/H)。
+       H=16: 1/(1-0.2064)=1.260 vs 实测 Ub/Uf=1.399  (+11%)
+       H=24: 1/(1-0.2458)=1.326 vs 实测 1.333       (+0.5%)
+       H=24 上这条关系精确到 0.5%，说明"定流量驱动 + 长气泡 + 上下膜"这整套
+       构型本身是物理自洽的，剩下的偏差在膜厚测量精度，不在驱动或边界。
+   U6. 交付物：results/breth/film.png（2t/H 随 t，两个 Ca）、
+       results/breth/cloud.png（Ca=0.02，t=120/240/360/480 的 phi 纵剖，周期展开）。
+   U7. 下一步（GPU 上才做）：Ca=3e-3、H/Delta>=100、nx=20H 以上、Re<1；
+       届时跑 H、2H、4H 三档看 2t/H 是否单调趋近 0.643(3Ca)^(2/3)。

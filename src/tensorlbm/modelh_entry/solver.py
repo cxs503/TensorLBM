@@ -520,16 +520,28 @@ class ModelH2D:
 
         rhx_s, rhy_s = rhx, rhy
         if self.solid_bc:
-            cR = torch.cat([self.chi, self.chi[:, -1:]], dim=1)
-            cL = torch.cat([self.chi[:, :1], self.chi], dim=1)
+            if self.periodic_x:
+                # face 0 and face nx are the same physical face: its right
+                # neighbour is cell 0, its left neighbour is cell nx-1.
+                cR = torch.cat([self.chi, self.chi[:, :1]], dim=1)
+                cL = torch.cat([self.chi[:, -1:], self.chi[:, :-1],
+                                self.chi[:, -1:]], dim=1)
+            else:
+                cR = torch.cat([self.chi, self.chi[:, -1:]], dim=1)
+                cL = torch.cat([self.chi[:, :1], self.chi], dim=1)
             mx = (cL > 0.5) | (cR > 0.5)
             cN = torch.cat([self.chi, self.chi[-1:, :]], dim=0)
             cS = torch.cat([self.chi[:1, :], self.chi], dim=0)
             my_ = (cS > 0.5) | (cN > 0.5)
             ubx_c = self.ubx_c()
             uby_c = self.uby_c()
-            ubx_r = torch.cat([ubx_c, ubx_c[:, -1:]], dim=1)
-            ubx_l = torch.cat([ubx_c[:, :1], ubx_c], dim=1)
+            if self.periodic_x:
+                ubx_r = torch.cat([ubx_c, ubx_c[:, :1]], dim=1)
+                ubx_l = torch.cat([ubx_c[:, -1:], ubx_c[:, :-1],
+                                   ubx_c[:, -1:]], dim=1)
+            else:
+                ubx_r = torch.cat([ubx_c, ubx_c[:, -1:]], dim=1)
+                ubx_l = torch.cat([ubx_c[:, :1], ubx_c], dim=1)
             ux_wall = torch.where(cR > 0.5, ubx_r, ubx_l)
             uby_n = torch.cat([uby_c, uby_c[-1:, :]], dim=0)
             uby_s = torch.cat([uby_c[:1, :], uby_c], dim=0)
@@ -580,6 +592,9 @@ class ModelH2D:
         gpx[:, 1:-1] = dp[:, 1:] - dp[:, :-1]
         if self.periodic_x:
             gpx[:, 0] = dp[:, 0] - dp[:, -1]
+            # wrap face nx must carry the *same* increment as face 0, otherwise
+            # ux[:,0] and ux[:,nx] drift apart and the periodic face tears open.
+            gpx[:, -1] = gpx[:, 0]
         gpy[1:-1, :] = dp[1:, :] - dp[:-1, :]
         ux = ux - dt * gpx / rhx
         uy = uy - dt * gpy / rhy
