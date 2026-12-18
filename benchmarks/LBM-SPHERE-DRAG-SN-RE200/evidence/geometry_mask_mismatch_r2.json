@@ -1,0 +1,26 @@
+{
+ "D16": {
+  "old_cell_centred": {
+   "links": 4530,
+   "mismatched": 1098,
+   "pct": 24.23841059602649
+  },
+  "new_node_centred": {
+   "links": 4530,
+   "mismatched": 0,
+   "pct": 0.0
+  }
+ },
+ "D24": {
+  "old_cell_centred": {
+   "links": 10242,
+   "mismatched": 2655,
+   "pct": 25.922671353251317
+  },
+  "new_node_centred": {
+   "links": 10242,
+   "mismatched": 0,
+   "pct": 0.0
+  }
+ }
+}

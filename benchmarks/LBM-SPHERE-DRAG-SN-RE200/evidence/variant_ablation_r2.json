@@ -1,0 +1,95 @@
+{
+ "source": "cluster job logs, 4-arm ablation at D=16/Re=200/u=0.05/tau=0.518/BGK/4000 steps, 32 threads",
+ "note": "off=0.5 is the R1 cell-centred mask (bug); nodyn=0 is the R1 collided-solid behaviour (bug).",
+ "ref_cd": 0.8056146866904639,
+ "arms": {
+  "off0.5_nodyn0": {
+   "job_id": "cj12682",
+   "D": 16,
+   "offset": 0.5,
+   "nodynamics": 0,
+   "collision": "bgk",
+   "steps": 4000,
+   "Cd": 0.52332,
+   "Cd_prev_window": 0.5385,
+   "rel_error_pct": -35.04,
+   "wall_s": 2084,
+   "progress_cd": {
+    "500": 0.5931,
+    "1000": 0.5713,
+    "1500": 0.5543,
+    "2000": 0.5386,
+    "2500": 0.5347,
+    "3000": 0.5257,
+    "3500": 0.5265,
+    "4000": 0.5202
+   }
+  },
+  "off0.0_nodyn0": {
+   "job_id": "cj12683",
+   "D": 16,
+   "offset": 0.0,
+   "nodynamics": 0,
+   "collision": "bgk",
+   "steps": 4000,
+   "Cd": 0.82223,
+   "Cd_prev_window": 0.84149,
+   "rel_error_pct": 2.06,
+   "wall_s": 2224,
+   "progress_cd": {
+    "500": 0.9374,
+    "1000": 0.8873,
+    "1500": 0.8622,
+    "2000": 0.8413,
+    "2500": 0.8361,
+    "3000": 0.8249,
+    "3500": 0.826,
+    "4000": 0.8181
+   }
+  },
+  "off0.0_nodyn1": {
+   "job_id": "cj12684",
+   "D": 16,
+   "offset": 0.0,
+   "nodynamics": 1,
+   "collision": "bgk",
+   "steps": 4000,
+   "Cd": 0.82224,
+   "Cd_prev_window": 0.84152,
+   "rel_error_pct": 2.06,
+   "wall_s": 2888,
+   "progress_cd": {
+    "500": 0.9374,
+    "1000": 0.8874,
+    "1500": 0.8623,
+    "2000": 0.8412,
+    "2500": 0.8363,
+    "3000": 0.825,
+    "3500": 0.8262,
+    "4000": 0.8181
+   }
+  },
+  "off0.5_nodyn1": {
+   "job_id": "cj12685",
+   "D": 16,
+   "offset": 0.5,
+   "nodynamics": 1,
+   "collision": "bgk",
+   "steps": 4000,
+   "Cd": 0.80377,
+   "Cd_prev_window": 0.82706,
+   "rel_error_pct": -0.23,
+   "wall_s": 2991,
+   "progress_cd": {
+    "500": 0.917,
+    "1000": 0.8754,
+    "1500": 0.849,
+    "2000": 0.8274,
+    "2500": 0.8199,
+    "3000": 0.8079,
+    "3500": 0.8067,
+    "4000": 0.7983
+   }
+  }
+ }
+}
