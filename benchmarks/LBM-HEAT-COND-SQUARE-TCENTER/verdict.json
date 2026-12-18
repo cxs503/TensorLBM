@@ -1,0 +1,53 @@
+{
+  "mission_id": "m32955",
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "T_center": 0.25,
+    "source": "exact by 4-fold symmetry + superposition: the four rotated one-hot-side problems sum to the all-sides-T=1 problem (solution T=1 everywhere), and by symmetry each has the same centre value, so 4*T_center = 1",
+    "locator": "physical centre (0.5, 0.5) of the unit square"
+  },
+  "got": {
+    "T_center_N33": 0.2499999884,
+    "T_center_N65": 0.2499992259,
+    "T_center_N129": 0.2499935257
+  },
+  "rel_error": {
+    "N33": 4.622993e-08,
+    "N65": 3.096432e-06,
+    "N129": 2.589724e-05
+  },
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "T_center"
+  },
+  "grid_convergence": {
+    "N33": {"T_center": 0.2499999884, "rel_error": 4.622993620e-08, "steps": 8874},
+    "N65": {"T_center": 0.2499992259, "rel_error": 3.096432e-06, "steps": 26987},
+    "N129": {"T_center": 0.2499935257, "rel_error": 2.589724e-05, "steps": 91100},
+    "note": "All odd-N grids place the centre node at the physical centre (0.5,0.5) and give T_center = 0.25 to <0.003% — far inside the 2% tolerance. The residual (4.6e-8 -> 2.6e-5) is the LBM convergence floor at the dT<1e-9 stop; the L2 field error decreases with N (6.2e-3 @N=33 -> 3.8e-3 @N=65)."
+  },
+  "root_cause_round1": {
+    "summary": "Round-1 FAIL (2.68% at N=64) was a MEASUREMENT-POINT ARTIFACT, not a solver error. With even N the 'centre' node (N//2,N//2) sits at physical (N/2)/(N-1) != (0.5,0.5): N=64 -> (0.5079,0.5079), where the exact solution is 0.24338, not 0.25. The LBM matches the exact solution at that node to 0.031% (N=64) / 0.083% (N=32) — the solver is accurate. Fix: use odd N so the centre node is at the physical centre.",
+    "even_N_exact_at_node": {
+      "N32": {"node_phys": [0.516129, 0.516129], "exact": 0.23654630, "lbm": 0.2363509238, "lbm_vs_exact": 0.000826},
+      "N64": {"node_phys": [0.507937, 0.507937], "exact": 0.24337693, "lbm": 0.2433010638, "lbm_vs_exact": 0.000312}
+    }
+  },
+  "repro_cmd": "PYTHONPATH=src --dtype float64 python3 benchmarks/LBM-HEAT-COND-SQUARE-TCENTER/run.py --N 65 --tau 0.8 --out runs/lbm_heat_cond_square_tcenter",
+  "artifacts": [
+    "runs/lbm_heat_cond_square_tcenter/results.json",
+    "runs/lbm_heat_cond_square_tcenter/T_history.json",
+    "runs/lbm_heat_cond_square_tcenter/verdict.json",
+    "runs/lbm_heat_cond_square_tcenter_N33/results.json",
+    "runs/lbm_heat_cond_square_tcenter_N33/T_history.json",
+    "runs/lbm_heat_cond_square_tcenter_N33/verdict.json",
+    "runs/lbm_heat_cond_square_tcenter_N129/results.json",
+    "runs/lbm_heat_cond_square_tcenter_N129/T_history.json",
+    "runs/lbm_heat_cond_square_tcenter_N129/verdict.json",
+    "benchmarks/LBM-HEAT-COND-SQUARE-TCENTER/run.py",
+    "benchmarks/LBM-HEAT-COND-SQUARE-TCENTER/case.json",
+    "tests/test_heat_cond_square_tcenter.py"
+  ],
+  "notes": "PASS: all odd-N grids (N=33/65/129) give T_center = 0.25 to <0.003% (rel_tol 2%). Round-2 fix: (1) grid must be ODD so the centre node is at the physical centre (0.5,0.5) — round-1's even-N 'centre' node was off-centre and its 2.68% 'error' was a measurement artifact (LBM matches exact@node to <0.1%); (2) float64 recommended — the 1e-9 steady criterion is below the fp32 precision floor (~1e-8), so N=65 in fp32 cannot reach it (dT plateaus at 1.49e-8). Reference 0.25 and tolerance 2% unchanged."
+}
