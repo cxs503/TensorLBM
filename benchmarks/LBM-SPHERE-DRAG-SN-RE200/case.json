@@ -1,0 +1,36 @@
+{
+  "code": "LBM-SPHERE-DRAG-SN-RE200",
+  "title": "Sphere drag Re=200 — Schiller-Naumann correlation (subcritical regime)",
+  "physics": "D3Q19 BGK steady incompressible flow past a fixed sphere at Re=200; Cd measured via BFL interpolated smooth wall + wet-node Ladd momentum exchange, compared against Schiller-Naumann correlation Cd=24/Re*(1+0.15*Re^0.687) valid for 0.1<Re<1000.",
+  "params": {
+    "D": 40,
+    "Re": 200,
+    "tau": 0.53,
+    "u_in": 0.05,
+    "wall": "BFL (interpolated smooth wall)",
+    "nu_lb": 0.01,
+    "steps": 20000,
+    "domain": "8D x 7D x 7D (320x280x280, blockage ~1.6%, far-field BC)",
+    "lattice": "D3Q19",
+    "collision": "BGK",
+    "warmup_frac": 0.5,
+    "force_method": "momentum_exchange_wet_node",
+    "sample_window_frac": 0.3
+  },
+  "param_note": "Lattice params are self-consistent: tau=0.53 -> nu=(tau-0.5)/3=0.01, u_in=0.05, D=40 -> Re=u*D/nu=200, Ma=u/cs=0.0866 (low Mach, within LBM validity). Domain 8D x 7D x 7D (lat=3, up=3, down=4 in units of D) gives ~1.6% blockage, matching the verified LBM-SPHERE-DRAG-SN-RE100/RE1000 tiers. Force kernel = repo-verified BFL sparse momentum-exchange ledger (bfl_force_ledger_sparse), same as the verified Re=100/Re=1000 tiers.",
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 0.8056146866904639,
+      "source": "Clift, R., Grace, J. R., & Weber, M. E. (1978). Bubbles, Drops, and Particles. Academic Press. p. 93, Table 3.2 (Schiller-Naumann correlation). Cd = 24/Re*(1+0.15*Re^0.687) at Re=200 = 0.806.",
+      "locator": "p. 93, Eq. 3.18 (Schiller-Naumann); computed in-environment: 24/200*(1+0.15*200^0.687) = 0.8056146866904639",
+      "quantity": "Cd"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-SPHERE-DRAG-SN-RE200/run.py --D 40 --Re 200 --steps 20000 --device cpu --threads 128 --out runs/sphere_drag_sn_re200.json",
+  "compute_estimate": "~45 min CPU (128 threads, loongarch64)"
+}

@@ -1,0 +1,107 @@
+{
+  "mission_id": 33017,
+  "round": 2,
+  "verdict": "PASS",
+  "headline": "PASS: LBM-SPHERE-DRAG-SN-RE200 \u2014 Cd=0.833213 at D=24 vs Schiller-Naumann 0.805615, rel_err=+3.43% (gate \u00b18%)",
+  "ref": {
+    "unit": "dimensionless",
+    "value": 0.8056146866904639,
+    "source": "Clift, R., Grace, J. R., & Weber, M. E. (1978). Bubbles, Drops, and Particles. Academic Press. p. 93, Table 3.2 (Schiller-Naumann correlation). Cd = 24/Re*(1+0.15*Re^0.687) at Re=200 = 0.806.",
+    "locator": "p. 93, Eq. 3.18 (Schiller-Naumann); computed in-environment: 24/200*(1+0.15*200^0.687) = 0.8056146866904639",
+    "quantity": "Cd"
+  },
+  "got": {
+    "cd": 0.8332133714611372,
+    "cd_std": null,
+    "D": 24,
+    "steps": 3000,
+    "domain_lu": "192x168x168",
+    "tau": 0.518,
+    "u_lb": 0.05,
+    "ma": 0.08660254037844385,
+    "re_eff": 200.0,
+    "blockage_pct": 1.6028533946886698,
+    "drift_pct": -3.4499829982711816,
+    "diverged": false,
+    "n_window": 18,
+    "sim_time_s": 4613.374043941498
+  },
+  "rel_error": {
+    "cd": 0.034257921592828845,
+    "cd_pct": 3.4257921592828846
+  },
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd",
+    "within": true
+  },
+  "repro_cmd": "mkdir -p runs && PYTHONPATH=src python3 benchmarks/LBM-SPHERE-DRAG-SN-RE200/run.py --D 24 --Re 200 --steps 3000 --device cpu --threads 64 --ulb 0.05 --out runs/sphere_drag_sn_re200_d24_r2.json",
+  "arms": {
+    "D24_3000": {
+      "job_source": null,
+      "D": 24,
+      "steps": 3000,
+      "domain_lu": "192x168x168",
+      "tau": 0.518,
+      "u_lb": 0.05,
+      "ma": 0.08660254037844385,
+      "re_eff": 200.0,
+      "blockage_pct": 1.6028533946886698,
+      "Cd": 0.8332133714611372,
+      "Cd_prev_window": 0.862986250376546,
+      "drift_pct": -3.4499829982711816,
+      "rel_error_pct": 3.4257921592828846,
+      "diverged": false,
+      "sim_time_s": 4613.374043941498
+    },
+    "D16_8000": {
+      "job_source": null,
+      "D": 16,
+      "steps": 8000,
+      "domain_lu": "128x112x112",
+      "tau": 0.512,
+      "u_lb": 0.05,
+      "ma": 0.08660254037844385,
+      "re_eff": 200.0,
+      "blockage_pct": 1.6028533946886698,
+      "Cd": 0.8132126785398346,
+      "Cd_prev_window": 0.8173381444197685,
+      "drift_pct": -0.5047440778458446,
+      "rel_error_pct": 0.9431297585429991,
+      "diverged": false,
+      "sim_time_s": 4782.378229379654
+    },
+    "D12_4000": {
+      "job_source": null,
+      "D": 12,
+      "steps": 4000,
+      "domain_lu": "96x84x84",
+      "tau": 0.509,
+      "u_lb": 0.05,
+      "ma": 0.08660254037844385,
+      "re_eff": 200.0,
+      "blockage_pct": 1.6028533946886698,
+      "Cd": 0.8458669293235088,
+      "Cd_prev_window": 0.8555697330333377,
+      "drift_pct": -1.1340751472622308,
+      "rel_error_pct": 4.996463358731046,
+      "diverged": false,
+      "sim_time_s": 1151.4813418388367
+    }
+  },
+  "artifacts": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE200/case.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE200/run.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE200/diag_variants.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE200/finalize_r2.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE200/make_figures.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE200/gen_verdict.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE200/evidence/variant_ablation_r2.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE200/evidence/geometry_mask_mismatch_r2.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE200/figures/cd_vs_step.png",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE200/figures/got_vs_ref.png",
+    "tests/test_lbm_sphere_drag_sn_re200.py",
+    "runs/sphere_drag_sn_re200_d24_r2.json"
+  ],
+  "notes": "round 2 PASS \u2014 root cause of R1 FAIL located by a 4-arm ablation (D=16/4000 steps): the voxel solid mask was cell-centred (arange+0.5) while compute_q_sphere defines the BFL interpolated wall on node coordinates, so 24-26% of BFL links pointed into nodes the mask called fluid, and solid cells were collided (no NoDynamics restore). Fix: node-centred mask (d^2<=R^2, exactly compute_q_sphere's test -> 0 mismatched links) + NoDynamics restore (verified sphere_re100 ordering). Judged arm D=24/3000 steps (same resolution/steps as R1): Cd=0.833213 vs S-N 0.805615, rel_err=+3.43% (R1 was -28.81%); D=16/8000 steps ladder arm: Cd=0.813213, +0.94%, drift -0.50%; D=12/4000 steps: +5.00% (under-converged). Spec tier D=40/20000 steps is not feasible on the CPU cluster (measured ~40-60h vs the 7200 s job cap; case.json compute_estimate ~45 min is 50x optimistic). Reference value and tolerance unchanged."
+}
