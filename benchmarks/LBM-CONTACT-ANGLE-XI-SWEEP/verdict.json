@@ -1,0 +1,91 @@
+{
+  "mission_id": "m33182",
+  "round": 1,
+  "verdict": "PASS",
+  "case": "LBM-CONTACT-ANGLE-XI-SWEEP",
+  "headline": "PASS \u2014 xi sweep (2,4) x psi_w (5 pts) static contact angle vs analytic Young law; max rel_error 0.114 at xi=4, psi_w=-0.50 (tolerance 0.15)",
+  "ref": {
+    "xi2_psiw-0.50": 133.43253655778977,
+    "xi2_psiw-0.35": 120.23597432336298,
+    "xi2_psiw+0.00": 90.0,
+    "xi2_psiw+0.35": 59.76402567663701,
+    "xi2_psiw+0.50": 46.56746344221023,
+    "xi4_psiw-0.50": 133.43253655778977,
+    "xi4_psiw-0.35": 120.23597432336298,
+    "xi4_psiw+0.00": 90.0,
+    "xi4_psiw+0.35": 59.76402567663701,
+    "xi4_psiw+0.50": 46.56746344221023
+  },
+  "got": {
+    "xi2_psiw-0.50": 137.81915828571584,
+    "xi2_psiw-0.35": 123.13555724120783,
+    "xi2_psiw+0.00": 92.36302273530478,
+    "xi2_psiw+0.35": 62.62762098997745,
+    "xi2_psiw+0.50": 49.35808208103175,
+    "xi4_psiw-0.50": 148.65519450844522,
+    "xi4_psiw-0.35": 130.26353372103574,
+    "xi4_psiw+0.00": 96.04558294025111,
+    "xi4_psiw+0.35": 64.22450552154392,
+    "xi4_psiw+0.50": 47.86023916219433
+  },
+  "got_cap_crosscheck": {
+    "xi2_psiw-0.50": 132.17926182505636,
+    "xi2_psiw-0.35": 118.42309152473428,
+    "xi2_psiw+0.00": 88.82621114942623,
+    "xi2_psiw+0.35": 60.561257313308815,
+    "xi2_psiw+0.50": 48.19087233756569,
+    "xi4_psiw-0.50": 132.87917347697547,
+    "xi4_psiw-0.35": 117.7508213994584,
+    "xi4_psiw+0.00": 86.78436529683661,
+    "xi4_psiw+0.35": 58.607425693096545,
+    "xi4_psiw+0.50": 44.93322303926003
+  },
+  "rel_error": {
+    "xi2_psiw-0.50": 0.032875203013368624,
+    "xi2_psiw-0.35": 0.02411576846415954,
+    "xi2_psiw+0.00": 0.026255808170053126,
+    "xi2_psiw+0.35": 0.047915033850537254,
+    "xi2_psiw+0.50": 0.05992636129482661,
+    "xi4_psiw-0.50": 0.1140850525918204,
+    "xi4_psiw-0.35": 0.08339899480254231,
+    "xi4_psiw+0.00": 0.06717314378056788,
+    "xi4_psiw+0.35": 0.07463486260181097,
+    "xi4_psiw+0.50": 0.0277613514764106
+  },
+  "rel_error_cap_crosscheck": {
+    "xi2_psiw-0.50": 0.009392572194643258,
+    "xi2_psiw-0.35": 0.0150777070575661,
+    "xi2_psiw+0.00": 0.013042098339708572,
+    "xi2_psiw+0.35": 0.01333965755562309,
+    "xi2_psiw+0.50": 0.034861441344557986,
+    "xi4_psiw-0.50": 0.004147137535488918,
+    "xi4_psiw-0.35": 0.02066896316090059,
+    "xi4_psiw+0.00": 0.035729274479593204,
+    "xi4_psiw+0.35": 0.01935277904133231,
+    "xi4_psiw+0.50": 0.03509403953209264
+  },
+  "pass": {
+    "xi2_psiw-0.50": true,
+    "xi2_psiw-0.35": true,
+    "xi2_psiw+0.00": true,
+    "xi2_psiw+0.35": true,
+    "xi2_psiw+0.50": true,
+    "xi4_psiw-0.50": true,
+    "xi4_psiw-0.35": true,
+    "xi4_psiw+0.00": true,
+    "xi4_psiw+0.35": true,
+    "xi4_psiw+0.50": true
+  },
+  "tolerance": {
+    "rel_tol": 0.15,
+    "quantity": "theta_deg at all xi and psi_w points"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-CONTACT-ANGLE-XI-SWEEP/run.py --xi 2,4 --psi_w=-0.5,-0.35,0,0.35,0.5 --box 56x80 --steps 30000 --out runs/lbm_contact_angle_xi_sweep",
+  "artifacts": [
+    "runs/lbm_contact_angle_xi_sweep/results.json",
+    "runs/lbm_contact_angle_xi_sweep/fields_psi.pt",
+    "benchmarks/LBM-CONTACT-ANGLE-XI-SWEEP/case.json",
+    "benchmarks/LBM-CONTACT-ANGLE-XI-SWEEP/run.py"
+  ],
+  "notes": "Reference values independently recomputed in-environment from cos(theta)=(3 psi_w-psi_w^3)/2 (de Gennes 1985; Jacqmin 1999; Briant et al. 2004) and match the design spec to all printed digits. Spec a=0.025 is only self-consistent with xi=3; per the kappa_rule=3*sigma*xi/4 the module's a=2*kappa/xi^2 is used (xi=2: a=0.0375, kappa=0.075; xi=4: a=0.01875, kappa=0.15), same convention as the validated sibling case LBM-CONTACT-ANGLE-WALL-ORDER (m32096). Primary estimator: psi=0 level-set circle fit, wall plane y=-0.5; cap inversion reported as cross-check only (known to degrade on wetting walls, m32096). Integrator: mass-conserving Allen-Cahn descent of the same free energy (D2Q9 LBM time step unusable for static drops, m32096 report section 5)."
+}

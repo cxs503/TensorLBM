@@ -1,0 +1,62 @@
+{
+  "code": "LBM-CONTACT-ANGLE-XI-SWEEP",
+  "title": "壁面序参量静态接触角——xi=2/4 界面厚度鲁棒性扫描",
+  "physics": "漫散界面液滴静止在壁面序参量 ghost 墙上，扫描界面厚度 xi=2/4 与 psi_w，比较 emergent 接触角与 Young 定律。",
+  "params": {
+    "a": 0.025,
+    "a_note": "设计单 a=0.025 仅与 xi=3 自洽（a=2kappa/xi^2）。本扫描按 kappa_rule=3*sigma*xi/4 定 kappa，a 取模块自洽值 a=2*kappa/xi^2（xi=2: a=0.0375, kappa=0.075；xi=4: a=0.01875, kappa=0.15），与已验证的 m32096 同族案例同一约定；固定 a=0.025 会使实际界面宽度 sqrt(2kappa/a) 偏离标称 xi。",
+    "xi": [2.0, 4.0],
+    "box": "56x80",
+    "psi_w": [-0.5, -0.35, 0.0, 0.35, 0.5],
+    "steps": 30000,
+    "kappa_rule": "3*sigma*xi/4",
+    "drop_radius": 16.0,
+    "measurement": "psi=0 level-set circle fit; wall plane y=-0.5; cap inversion cross-check",
+    "psi_wall_top": -1.0,
+    "descent_omega": 2.0,
+    "surface_tension": 0.05
+  },
+  "ref": [
+    {
+      "unit": "deg",
+      "value": 133.43253655778977,
+      "source": "Young law for the wall-order-parameter free energy: cos(theta)=(3 psi_w-psi_w^3)/2; de Gennes (1985), Jacqmin (1999), Briant et al. (2004).",
+      "locator": "Independently recomputed in-environment: arccos((3*(-0.5)-(-0.5)^3)/2) in degrees.",
+      "quantity": "theta_deg(psi_w=-0.5)"
+    },
+    {
+      "unit": "deg",
+      "value": 120.23597432336298,
+      "source": "Young law for the wall-order-parameter free energy: cos(theta)=(3 psi_w-psi_w^3)/2; de Gennes (1985), Jacqmin (1999), Briant et al. (2004).",
+      "locator": "Independently recomputed in-environment: arccos((3*(-0.35)-(-0.35)^3)/2) in degrees.",
+      "quantity": "theta_deg(psi_w=-0.35)"
+    },
+    {
+      "unit": "deg",
+      "value": 90.0,
+      "source": "Young law for the wall-order-parameter free energy: cos(theta)=(3 psi_w-psi_w^3)/2; de Gennes (1985), Jacqmin (1999), Briant et al. (2004).",
+      "locator": "Independently recomputed in-environment: arccos((3*(0)-(0)^3)/2) in degrees.",
+      "quantity": "theta_deg(psi_w=0)"
+    },
+    {
+      "unit": "deg",
+      "value": 59.76402567663701,
+      "source": "Young law for the wall-order-parameter free energy: cos(theta)=(3 psi_w-psi_w^3)/2; de Gennes (1985), Jacqmin (1999), Briant et al. (2004).",
+      "locator": "Independently recomputed in-environment: arccos((3*(0.35)-(0.35)^3)/2) in degrees.",
+      "quantity": "theta_deg(psi_w=0.35)"
+    },
+    {
+      "unit": "deg",
+      "value": 46.56746344221023,
+      "source": "Young law for the wall-order-parameter free energy: cos(theta)=(3 psi_w-psi_w^3)/2; de Gennes (1985), Jacqmin (1999), Briant et al. (2004).",
+      "locator": "Independently recomputed in-environment: arccos((3*(0.5)-(0.5)^3)/2) in degrees.",
+      "quantity": "theta_deg(psi_w=0.5)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.15,
+    "quantity": "theta_deg at all xi and psi_w points"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-CONTACT-ANGLE-XI-SWEEP/run.py --xi 2,4 --psi_w=-0.5,-0.35,0,0.35,0.5 --box 56x80 --steps 30000 --out runs/lbm_contact_angle_xi_sweep",
+  "compute_estimate": "~8 min CPU (2 xi x 5 psi_w, 56x80, 30000 descent steps)"
+}
