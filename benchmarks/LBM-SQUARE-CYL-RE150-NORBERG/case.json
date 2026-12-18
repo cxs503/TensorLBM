@@ -1,0 +1,55 @@
+{
+  "code": "LBM-SQUARE-CYL-RE150-NORBERG",
+  "title": "方柱绕流 Re=150 涡脱落——Cd 与 St 的已核对数值簇对标",
+  "physics": "二维 D2Q9 MRT 方柱自由来流涡脱落，Re=150、阻塞比 5%；同时验收平均阻力系数 Cd 与 Strouhal 数 St。",
+  "params": {
+    "D": 16,
+    "Re": 150,
+    "tau": 0.516,
+    "u_in": 0.05,
+    "nu_lb": 0.005333333333333333,
+    "steps": 40000,
+    "domain": "40D x 20D，入口/侧向远场 Dirichlet，出口零梯度，下游 10D 海绵层",
+    "lattice": "D2Q9",
+    "periods": 20,
+    "seed_st": 0.16,
+    "threads": 8,
+    "blockage": 0.05,
+    "collision": "MRT",
+    "warmup_frac": 0.45,
+    "seed_periods": 2.0,
+    "seed_amp_frac": 0.1
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.41,
+      "source": "arXiv 2411.03124v4 Table 1 (alpha=0), Present column; cross-check Sohankar et al. (1998) and Yoon et al. values 1.41/1.40.",
+      "locator": "Table 1, Re=150, alpha=0 deg; pinned and machine-audited in benchmarks/verified/square_cylinder_re200/reference.json (VERIFIED_TABLE).",
+      "quantity": "Cd"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.159,
+      "source": "arXiv 2411.03124v4 Table 1 (alpha=0), Present column; Sohankar et al. (1998) gives 0.162.",
+      "locator": "Table 1, Re=150, alpha=0 deg; pinned and machine-audited in benchmarks/verified/square_cylinder_re200/reference.json (VERIFIED_TABLE).",
+      "quantity": "St"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "Cd (primary) and St (secondary)",
+    "per_quantity": {
+      "Cd": 0.1,
+      "St": 0.08
+    }
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-SQUARE-CYL-RE150-NORBERG/run.py --D 16 --re 150 --u-in 0.05 --periods 20 --blockage 20 --out runs/lbm_square_cyl_re150_norberg",
+  "compute_estimate": "~15 min CPU (2D 640x320, 40000 steps, 8 threads)",
+  "reference_audit": {
+    "checked": "2026-12-18 (mission m33167)",
+    "method": "对照仓内已钉扎机审参考 benchmarks/verified/square_cylinder_re200/reference.json（VERIFIED_TABLE 级，arXiv 2411.03124v4 Table 1 全文 sha256 钉扎 + audit_reference.py 机审）",
+    "result": "任务规格 ref 与钉扎值逐项一致：Cd 1.41 / St 0.159（Re=150, alpha=0, Present 列；Sohankar 1.41/0.162, Yoon 1.40 交叉核对）。无需修正。",
+    "original_to_checked": "无变更（原值=核对值）"
+  }
+}
