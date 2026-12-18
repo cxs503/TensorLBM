@@ -1,0 +1,47 @@
+{
+  "mission_id": 33167,
+  "round": 1,
+  "verdict": "PASS",
+  "headline": "PASS — Cd 1.4766 vs ref 1.41 (rel 4.7% ≤ 10%), St 0.1595 vs ref 0.159 (rel 0.3% ≤ 8%)",
+  "ref": {
+    "Cd": {
+      "quantity": "Cd",
+      "unit": "dimensionless",
+      "value": 1.41,
+      "source": "arXiv 2411.03124v4 Table 1 (alpha=0), Present column; cross-check Sohankar et al. (1998) and Yoon et al. values 1.41/1.40.",
+      "locator": "Table 1, Re=150, alpha=0 deg; pinned and machine-audited in benchmarks/verified/square_cylinder_re200/reference.json (VERIFIED_TABLE)."
+    },
+    "St": {
+      "quantity": "St",
+      "unit": "dimensionless",
+      "value": 0.159,
+      "source": "arXiv 2411.03124v4 Table 1 (alpha=0), Present column; Sohankar et al. (1998) gives 0.162.",
+      "locator": "Table 1, Re=150, alpha=0 deg; pinned and machine-audited in benchmarks/verified/square_cylinder_re200/reference.json (VERIFIED_TABLE)."
+    }
+  },
+  "got": {
+    "Cd": 1.4766,
+    "St": 0.1595,
+    "st_crossing": 0.1593
+  },
+  "rel_error": {
+    "Cd": 0.04723404255319149,
+    "St": 0.0031446540880503172
+  },
+  "tolerance": {
+    "Cd": 0.1,
+    "St": 0.08
+  },
+  "within_tol": {
+    "Cd": true,
+    "St": true
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-SQUARE-CYL-RE150-NORBERG/run.py --D 16 --re 150 --u-in 0.05 --periods 20 --blockage 20 --out runs/lbm_square_cyl_re150_norberg",
+  "artifacts": [
+    "runs/lbm_square_cyl_re150_norberg/results.json",
+    "runs/lbm_square_cyl_re150_norberg/case_D16.json",
+    "runs/lbm_square_cyl_re150_norberg/series_D16.npz",
+    "runs/lbm_square_cyl_re150_norberg/field_D16.npz"
+  ],
+  "notes": "Reference values cross-checked 2026-12-18 against the pinned machine-audited reference benchmarks/verified/square_cylinder_re200/reference.json (VERIFIED_TABLE, arXiv 2411.03124v4 Table 1, Re=150, alpha=0): task-spec values 1.41/0.159 match the pinned values exactly, no correction applied. Solver chain = verified benchmarks/verified/square_cylinder/run.py (D2Q9 MRT, far_field_bc_2d, 10D sponge, Ladd forces, FFT St), 640x320 grid, 40000 steps = 20 shedding periods, 8 threads, eager mode, wall 1143.7 s."
+}
