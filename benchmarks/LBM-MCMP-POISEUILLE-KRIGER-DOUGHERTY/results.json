@@ -1,0 +1,72 @@
+{
+  "benchmark": "LBM-MCMP-POISEUILLE-KRIGER-DOUGHERTY",
+  "anchor": "BENCH-LBM-MCMP-POISEUILLE-KRIGER-DOUGHERTY",
+  "ny": 64,
+  "nx": 4,
+  "steps": 30000,
+  "G_x": 5e-05,
+  "G_12": -2.5,
+  "tau_lower": 1.0,
+  "tau_upper": 1.0,
+  "rho_heavy": 0.7,
+  "rho_light": 0.3,
+  "wall_mode": "mirror",
+  "force_scheme": "guo",
+  "H_halfway": 62.0,
+  "nu_0": 0.16666666666666666,
+  "Q_analytic_single_phase": 5.958200000000001,
+  "cells": {
+    "0.3": {
+      "eta_r": 1.0091957365385729,
+      "nu_eff": 0.16819928942309545,
+      "Q_mix": 5.903909206390381,
+      "Q_error_vs_analytic": -0.009111945488506553,
+      "steady": true,
+      "stratified": true,
+      "phi_contrast": 1.0,
+      "interface_position_error": 0.06922693538042554,
+      "spurious_mix": 0.01106856856495142,
+      "u_max_mix": 0.14505097270011902,
+      "runtime_s": 111.25616931915283
+    },
+    "0.5": {
+      "eta_r": 0.9447121299129622,
+      "nu_eff": 0.15745202165216035,
+      "Q_mix": 6.306894779205322,
+      "Q_error_vs_analytic": 0.05852351032280246,
+      "steady": true,
+      "stratified": true,
+      "phi_contrast": 1.0,
+      "interface_position_error": 0.012996620816994153,
+      "spurious_mix": 0.012014410458505154,
+      "u_max_mix": 0.14917343854904175,
+      "runtime_s": 105.04294085502625
+    },
+    "0.7": {
+      "eta_r": 1.0091968776665545,
+      "nu_eff": 0.1681994796110924,
+      "Q_mix": 5.903902530670166,
+      "Q_error_vs_analytic": -0.009113065914174514,
+      "steady": true,
+      "stratified": true,
+      "phi_contrast": 1.0,
+      "interface_position_error": 0.009329462083051014,
+      "spurious_mix": 0.011068453080952168,
+      "u_max_mix": 0.14505095779895782,
+      "runtime_s": 110.09490847587585
+    }
+  },
+  "comparison_at_phi_0p3": {
+    "eta_r_measured": 1.0091957365385729,
+    "eta_r_KD_standard": 2.7511970117959152,
+    "eta_r_design_formula": 3.011764705882353,
+    "eta_r_design_claimed": 3.57,
+    "eta_r_einstein": 1.75,
+    "rel_error_KD_standard": 0.6331794007438987,
+    "rel_error_design_formula": 0.664915478102427,
+    "rel_error_design_claimed": 0.7173121186166462,
+    "rel_error_einstein": 0.4233167219779584,
+    "rel_tol": 0.1
+  },
+  "verdict": "FAIL"
+}
