@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """R1 audit figures: field evolution + sigma^2(t) vs analytic & independent FD."""
+
 import base64
 import json
 import sys
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -13,9 +15,13 @@ import torch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from run import make_blob, run_case, _variance_along  # noqa: E402
+from run import make_blob  # noqa: E402
+
 from tensorlbm.scalar_transport import (  # noqa: E402
-    scalar_collision, scalar_equilibrium, scalar_macroscopic, scalar_stream,
+    scalar_collision,
+    scalar_equilibrium,
+    scalar_macroscopic,
+    scalar_stream,
     tau_from_diffusivity,
 )
 
@@ -43,7 +49,8 @@ for ax, t in zip(axes, (0, 500, 1000, 1500)):
     f = snap[t].numpy()
     im = ax.pcolormesh(xx, yy, f, cmap="viridis", shading="auto")
     ax.set_title(f"t = {t} steps")
-    ax.set_xlabel("x"); ax.set_ylabel("y")
+    ax.set_xlabel("x")
+    ax.set_ylabel("y")
     ax.set_aspect("equal")
     fig.colorbar(im, ax=ax, fraction=0.046)
 fig.suptitle("Passive scalar blob, D2Q5 BGK LBM, u=0, periodic L=128, nu_s=0.05 (R1 rerun)")
@@ -59,14 +66,23 @@ fd = json.load(open("runs/lbm_scalar_diffusion_gaussian/ref_check_fd.json"))
 
 fig, ax = plt.subplots(figsize=(7.2, 4.6))
 ax.plot(t, vx, "o-", ms=4, lw=1.2, label="LBM D2Q5 BGK (R1 rerun)")
-ax.plot(t, sigma0**2 + 2*nu*t, "k--", lw=1.5,
-        label="analytic heat kernel: $\\sigma_0^2 + 2\\nu_s t$")
-ax.plot(t, sigma0**2 + fd["slope_x_per_lattice_step"]*t, "g:", lw=1.5,
-        label="independent FTCS FD (slope %.6f)" % fd["slope_x_per_lattice_step"])
+ax.plot(
+    t,
+    sigma0**2 + 2 * nu * t,
+    "k--",
+    lw=1.5,
+    label="analytic heat kernel: $\\sigma_0^2 + 2\\nu_s t$",
+)
+ax.plot(
+    t,
+    sigma0**2 + fd["slope_x_per_lattice_step"] * t,
+    "g:",
+    lw=1.5,
+    label="independent FTCS FD (slope %.6f)" % fd["slope_x_per_lattice_step"],
+)
 ax.set_xlabel("t (lattice steps)")
 ax.set_ylabel(r"$\sigma_x^2$ (cell$^2$)")
-ax.set_title(r"Second-moment growth: slope LBM = %.6f vs ref $2\nu_s$ = 0.100000"
-             % res["slope_x"])
+ax.set_title(r"Second-moment growth: slope LBM = %.6f vs ref $2\nu_s$ = 0.100000" % res["slope_x"])
 ax.legend(fontsize=9)
 ax.grid(alpha=0.3)
 fig.tight_layout()

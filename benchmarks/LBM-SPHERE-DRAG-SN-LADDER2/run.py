@@ -60,7 +60,6 @@ import argparse
 import functools
 import json
 import math
-import os
 import sys
 import time
 from pathlib import Path
@@ -129,8 +128,13 @@ def cd_ref_cross(re: float) -> dict:
 #        "bfl" = BFL per-link momentum ledger (custom sparse loop).
 ARMS = {
     10: {
-        "D": 40, "u_lb": 0.05, "tau": None, "force": "mem",
-        "steps": 3500, "domain": "4D", "pad": 1.5,
+        "D": 40,
+        "u_lb": 0.05,
+        "tau": None,
+        "force": "mem",
+        "steps": 3500,
+        "domain": "4D",
+        "pad": 1.5,
     },
     50: {
         # REFINED verified config (m32258): MRT + wet-node MEM, D=20,
@@ -140,25 +144,51 @@ ARMS = {
         # mem_variant="wet_node" — the custom loop over-predicts the
         # drag at Re=50 (Cd=1.97, +28%) due to a different initial
         # condition / boundary condition.
-        "D": 20, "u_lb": 0.10, "tau": 0.62, "force": "wet_node",
+        "D": 20,
+        "u_lb": 0.10,
+        "tau": 0.62,
+        "force": "wet_node",
         "collision": "mrt",
         # pad=(x-,x+,y-,y+,z-,z+) -> 8D x 7D x 7D (160x140x140), exactly the
         # verified REFINED domain (m32258: Cd=1.4206, -7.636%).
-        "steps": 2000, "domain": "8Dx7Dx7D",
+        "steps": 2000,
+        "domain": "8Dx7Dx7D",
         "pad": (3.0, 4.0, 3.0, 3.0, 3.0, 3.0),
     },
     100: {
-        "D": 40, "u_lb": 0.05, "tau": 0.56, "force": "bfl",
-        "steps": 12000, "domain": "8Dx7Dx7D", "up": 3.0, "down": 4.0, "lat": 3.0,
+        "D": 40,
+        "u_lb": 0.05,
+        "tau": 0.56,
+        "force": "bfl",
+        "steps": 12000,
+        "domain": "8Dx7Dx7D",
+        "up": 3.0,
+        "down": 4.0,
+        "lat": 3.0,
     },
     500: {
         # MRT (less dissipative than BGK) + more steps for time-convergence.
-        "D": 24, "u_lb": 0.05, "tau": 0.5072, "force": "bfl", "collision": "bgk",
-        "steps": 4000, "domain": "8Dx7Dx7D", "up": 3.0, "down": 4.0, "lat": 3.0,
+        "D": 24,
+        "u_lb": 0.05,
+        "tau": 0.5072,
+        "force": "bfl",
+        "collision": "bgk",
+        "steps": 4000,
+        "domain": "8Dx7Dx7D",
+        "up": 3.0,
+        "down": 4.0,
+        "lat": 3.0,
     },
     1000: {
-        "D": 24, "u_lb": 0.05, "tau": 0.5036, "force": "bfl",
-        "steps": 3000, "domain": "8Dx7Dx7D", "up": 3.0, "down": 4.0, "lat": 3.0,
+        "D": 24,
+        "u_lb": 0.05,
+        "tau": 0.5036,
+        "force": "bfl",
+        "steps": 3000,
+        "domain": "8Dx7Dx7D",
+        "up": 3.0,
+        "down": 4.0,
+        "lat": 3.0,
     },
 }
 
@@ -531,18 +561,22 @@ def run_engine_arm(
 # --------------------------------------------------------------------------- #
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--re", type=str, default="10,50,100,500,1000",
-                    help="comma-separated Re arms to run")
+    ap.add_argument(
+        "--re", type=str, default="10,50,100,500,1000", help="comma-separated Re arms to run"
+    )
     ap.add_argument("--device", type=str, default="cpu")
     ap.add_argument("--threads", type=int, default=128)
     ap.add_argument("--out", type=str, default="runs/sphere_ladder2.json")
     ap.add_argument("--sample", type=int, default=None)
     ap.add_argument("--window_frac", type=float, default=0.2)
     ap.add_argument("--tol", type=float, default=0.08)
-    ap.add_argument("--smoke", action="store_true",
-                    help="tiny pipeline check (NOT a verdict tier)")
-    ap.add_argument("--steps", type=int, default=None,
-                    help="override the per-arm step count (timing/diagnostics)")
+    ap.add_argument("--smoke", action="store_true", help="tiny pipeline check (NOT a verdict tier)")
+    ap.add_argument(
+        "--steps",
+        type=int,
+        default=None,
+        help="override the per-arm step count (timing/diagnostics)",
+    )
     args = ap.parse_args()
 
     re_list = [int(x) for x in args.re.split(",") if x.strip()]
@@ -561,24 +595,48 @@ def main() -> None:
             arm = dict(arm)
             arm["steps"] = args.steps
         tag = f"re{re}"
-        out_path = str(Path("benchmarks/LBM-SPHERE-DRAG-SN-LADDER2/" + args.out.split("/")[-1]).with_suffix("")) + f"_{tag}.json"
+        out_path = (
+            str(
+                Path(
+                    "benchmarks/LBM-SPHERE-DRAG-SN-LADDER2/" + args.out.split("/")[-1]
+                ).with_suffix("")
+            )
+            + f"_{tag}.json"
+        )
         if arm["force"] == "bfl":
             rec = run_bfl_arm(
                 out_path,
-                re=re, d=arm["D"], steps=arm["steps"], tau=arm["tau"],
-                u_lb=arm["u_lb"], up=arm["up"], down=arm["down"], lat=arm["lat"],
-                sample=args.sample or 50, window_frac=args.window_frac,
-                tol=args.tol, threads=args.threads, device=args.device,
+                re=re,
+                d=arm["D"],
+                steps=arm["steps"],
+                tau=arm["tau"],
+                u_lb=arm["u_lb"],
+                up=arm["up"],
+                down=arm["down"],
+                lat=arm["lat"],
+                sample=args.sample or 50,
+                window_frac=args.window_frac,
+                tol=args.tol,
+                threads=args.threads,
+                device=args.device,
                 collision=arm.get("collision", "bgk"),
                 force_method=arm.get("force_method", "bfl"),
             )
         else:
             rec = run_engine_arm(
                 out_path,
-                re=re, d=arm["D"], steps=arm["steps"], force=arm["force"],
-                tau=arm["tau"], u_lb=arm["u_lb"], pad=arm["pad"],
-                sample=args.sample or 10, window_frac=args.window_frac,
-                tol=args.tol, threads=args.threads, device=args.device,
+                re=re,
+                d=arm["D"],
+                steps=arm["steps"],
+                force=arm["force"],
+                tau=arm["tau"],
+                u_lb=arm["u_lb"],
+                pad=arm["pad"],
+                sample=args.sample or 10,
+                window_frac=args.window_frac,
+                tol=args.tol,
+                threads=args.threads,
+                device=args.device,
                 collision=arm.get("collision", "bgk"),
             )
         results[f"Re{re}"] = rec

@@ -37,7 +37,9 @@ def main(argv=None) -> int:
         "per_cell_L2": {f"M{c['M']:g}_H{c['H']}": c["l2_err"] for c in cells},
         "per_cell_Q_error": {f"M{c['M']:g}_H{c['H']}": c["Q_error"] for c in cells},
         "per_cell_spurious_ratio": {f"M{c['M']:g}_H{c['H']}": c["spurious_ratio"] for c in cells},
-        "per_cell_interface_error": {f"M{c['M']:g}_H{c['H']}": c["interface_position_error"] for c in cells},
+        "per_cell_interface_error": {
+            f"M{c['M']:g}_H{c['H']}": c["interface_position_error"] for c in cells
+        },
         "all_finite": d["all_finite"],
         "all_stratified": d["all_stratified"],
         "all_steady": all(c["steady"] for c in cells),

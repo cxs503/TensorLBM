@@ -44,11 +44,15 @@ def main() -> None:
         )
     else:
         parts = []
-        parts.append(f"Cd {got['Cd']:.4f} vs ref {ref['Cd']} (rel {rel['Cd']:.1%}, tol {tol['Cd']:.0%}, {'ok' if ok_cd else 'OVER'})")
+        parts.append(
+            f"Cd {got['Cd']:.4f} vs ref {ref['Cd']} (rel {rel['Cd']:.1%}, tol {tol['Cd']:.0%}, {'ok' if ok_cd else 'OVER'})"
+        )
         if rel["St"] is None:
             parts.append("St unmeasured (spectrum unresolved)")
         else:
-            parts.append(f"St {got['St']:.4f} vs ref {ref['St']} (rel {rel['St']:.1%}, tol {tol['St']:.0%}, {'ok' if ok_st else 'OVER'})")
+            parts.append(
+                f"St {got['St']:.4f} vs ref {ref['St']} (rel {rel['St']:.1%}, tol {tol['St']:.0%}, {'ok' if ok_st else 'OVER'})"
+            )
         headline = "FAIL — " + "; ".join(parts)
 
     verdict_doc = {

@@ -1,11 +1,16 @@
 {
   "schema_version": 1,
-  "source_main_commit": "57c6bae6d4aa203a3466f4662a7106509bf7b182",
-  "source_main_tree": "dacbae4dc4130154beeb6daf2c60e38f843903b6",
+  "source_main_commit": "388354d8e6ce5f7eb8bd553d418d317794b4e506",
+  "source_main_tree": "778abe301a6bed2dd0da8875659ac6e99ea16548",
   "absorbed_concurrent_main_commits": [
     "2391cbb028e2409fb7bd9495e562373865cf2223",
     "0ab580b4de77194d928126df5e0de19b39b2623c",
     "9c224e8d676a3b1ea30a71511b3b1bc08f272390"
+  ],
+  "observed_empty_main_merge_commits": [
+    "fa9bef37ac5cd2db8267167d5f78ad7edbfcb6cf",
+    "be1c1911c1705052c7f7de043aac3ae0b447befd",
+    "388354d8e6ce5f7eb8bd553d418d317794b4e506"
   ],
   "main_top_level_directories": [
     ".github", "app", "benchmarks", "cj12454", "development", "docs",
@@ -133,6 +138,13 @@
     "byte_preserving_moves": true,
     "scientific_replay": false,
     "scientific_acceptance": "not_evaluated",
+    "lint_regression_repair": {
+      "ruff_version": "0.15.0",
+      "ruff_check_findings": {"baseline": 3023, "candidate": 3021},
+      "ruff_format_unformatted_files": {"baseline": 2195, "candidate": 2193},
+      "invalid_syntax_findings": {"baseline": 0, "candidate": 0},
+      "scope": "mechanical formatting and Ruff safe fixes only; no numerical algorithm change"
+    },
     "main_governance_failure_run": 50318812548,
     "main_governance_failure_job": 155215883823
   }

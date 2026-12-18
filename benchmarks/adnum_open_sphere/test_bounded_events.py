@@ -20,6 +20,7 @@ class Bounds(unittest.TestCase):
 
     def test_multiple_root_and_flat_endpoint(self):
         for n, v in [(2, 0.231), (1, 0.0), (3, 0.21)]:
+
             def level(i, t, n=n, v=v):
                 return (t - v) ** n, n * (t - v) ** (n - 1)
 
@@ -46,17 +47,17 @@ class Bounds(unittest.TestCase):
     def test_affine_traces(self):
         self.assertAlmostEqual(trace_jump((4.4, -4), (7.3, 3), 0.1), 3)
         for h in (0.2, 0.1, 0.05):
-            j = trace_jump((h*h, -2*h), (3 + 2*h*h, 4*h), h)
+            j = trace_jump((h * h, -2 * h), (3 + 2 * h * h, 4 * h), h)
             self.assertAlmostEqual((j - 3) / h**2, -1)
 
     def test_multiple_signed_events(self):
         def f(x):
-            return 2*x*x + 4*(x > -0.3) - 2*(x > 0.5), 4*x
+            return 2 * x * x + 4 * (x > -0.3) - 2 * (x > 0.5), 4 * x
 
         for a, b in ((-1, 2), (2, -1)):
             d = increment(f, a, b, [-0.3, 0.5], 1e-4)
             self.assertAlmostEqual(d["total"], f(b)[0] - f(a)[0])
-            self.assertAlmostEqual(d["smooth"], 2*(b*b - a*a))
+            self.assertAlmostEqual(d["smooth"], 2 * (b * b - a * a))
             self.assertEqual(len(d["jumps"]), 2)
 
     def test_reject_overlaps(self):

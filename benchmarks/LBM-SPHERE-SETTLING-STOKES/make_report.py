@@ -8,6 +8,7 @@ Usage:
         --verdict <bench>/verdict.json --bench <bench dir> \
         --out-md <report.md> --out-json /tmp/report.json
 """
+
 from __future__ import annotations
 
 import argparse
@@ -49,8 +50,8 @@ def main() -> int:
 
     md = f"""# LBM-SPHERE-SETTLING-STOKES — Stokes 沉降球终速验证（R1）
 
-**判定：{v['verdict']}** — 规格参数自相矛盾（声称 Re=0.5，实际 Re={re_meas:.1f}），
-流动不在 Stokes 区，终速误差 {rel_u*100:.1f}% > 5% 容差。参考值 0.001389 为算术错误
+**判定：{v["verdict"]}** — 规格参数自相矛盾（声称 Re=0.5，实际 Re={re_meas:.1f}），
+流动不在 Stokes 区，终速误差 {rel_u * 100:.1f}% > 5% 容差。参考值 0.001389 为算术错误
 （正确值 {u_stokes:.6f}）。求解器本身在 Stokes 区已被仓内既有基准验证（+0.72%）。
 
 ## ① 案例介绍（物理背景 / 几何 / 参数）
@@ -84,11 +85,11 @@ wet-node 动量交换测力）。球系参考系：来流速度取 Stokes 预测
 | U_term（规格值） | {u_spec:.6f} | **算术错误**（漏 Δρ·D²=80 倍） |
 | Re（U_stokes 处） | {re_meas:.2f} | ρ·U·D/ν（规格声称 0.5） |
 | Cd（实测，Re={re_meas:.0f}） | {cd_meas:.4f} | wet-node MEM，末 30% 窗 |
-| F_g（净重力） | {v['got']['F_g_net_gravity']:.6f} | Δρ·V·g |
-| F_d（实测阻力） | {v['got']['F_d_measured']:.6f} | Cd·0.5ρU²A |
+| F_g（净重力） | {v["got"]["F_g_net_gravity"]:.6f} | Δρ·V·g |
+| F_d（实测阻力） | {v["got"]["F_d_measured"]:.6f} | Cd·0.5ρU²A |
 | F_d/F_g | {fd_fg:.3f} | >>1：U_stokes 处阻力已超净重力 |
 | U_term（实测估计，二次标度） | {u_got:.6f} | U_stokes·√(F_g/F_d) |
-| 步数 / 发散 | {case['steps_done']} / {case['diverged']} | 60³ 域 |
+| 步数 / 发散 | {case["steps_done"]} / {case["diverged"]} | 60³ 域 |
 
 ## ④ 结果图
 
@@ -115,11 +116,11 @@ wet-node 动量交换测力）。球系参考系：来流速度取 Stokes 预测
 
 | 关键量 | 参考 | 实测 | 相对误差 | <3%? | <5%(容差)? |
 |---|---|---|---|---|---|
-| U_term | {u_stokes:.6f}（修正） | {u_got:.6f} | {rel_u*100:.1f}% | **否** | **否** |
-| U_term | {u_spec:.6f}（规格错误值） | {u_got:.6f} | {rel['U_term_vs_spec_value']*100:.1f}% | 否 | 否 |
+| U_term | {u_stokes:.6f}（修正） | {u_got:.6f} | {rel_u * 100:.1f}% | **否** | **否** |
+| U_term | {u_spec:.6f}（规格错误值） | {u_got:.6f} | {rel["U_term_vs_spec_value"] * 100:.1f}% | 否 | 否 |
 | Cd（Re=111） | ~1.25（标准曲线） | {cd_meas:.2f} | <5% | 是（诊断项，非评分） | — |
 
-**结论：FAIL。** 不满足 5% 容差（误差 {rel_u*100:.1f}%）。根因是规格参数自相矛盾
+**结论：FAIL。** 不满足 5% 容差（误差 {rel_u * 100:.1f}%）。根因是规格参数自相矛盾
 （Re=111 非 0.5），非求解器缺陷。**下一步建议**：以 g=2.25e-6（或调 D/ν）重发规格，
 使 Stokes 终速处 Re=0.5，再验证；或直接复用既有 `sphere_settling_gcs` 基准。
 """
@@ -130,8 +131,15 @@ wet-node 动量交换测力）。球系参考系：来流速度取 Stokes 预测
     figs = []
     for name, cap in [
         ("fig1_velocity_field.png", "末态速度场中截面（球系参考系，Re=111）"),
-        ("fig2_cd_comparison.png", "Cd–Re：实测点(Re=111,Cd=%.2f)在过渡区，规格声称Stokes区(Re=0.5)与参数矛盾" % cd_meas),
-        ("fig3_uterm_comparison.png", "终速对照：实测%.5f vs Stokes修正参考%.5f（误差%.1f%%）" % (u_got, u_stokes, rel_u * 100)),
+        (
+            "fig2_cd_comparison.png",
+            "Cd–Re：实测点(Re=111,Cd=%.2f)在过渡区，规格声称Stokes区(Re=0.5)与参数矛盾" % cd_meas,
+        ),
+        (
+            "fig3_uterm_comparison.png",
+            "终速对照：实测%.5f vs Stokes修正参考%.5f（误差%.1f%%）"
+            % (u_got, u_stokes, rel_u * 100),
+        ),
     ]:
         fp = bench / "figures" / name
         if fp.exists():
@@ -144,12 +152,19 @@ wet-node 动量交换测力）。球系参考系：来流速度取 Stokes 预测
             f"核对发现规格参考值 U_term=0.001389 为算术错误（正确 {u_stokes:.6f}，漏 Δρ·D²=80 倍），"
             f"且规格声称 Re=0.5 但参数在 Stokes 终速处实际 Re={re_meas:.1f}（g 偏大222倍）。"
             f"流动在过渡区，实测 Cd={cd_meas:.2f}（与标准球阻力曲线一致，验证模拟正确），"
-            f"终速估计 {u_got:.6f} vs 修正 Stokes 参考 {u_stokes:.6f}，误差 {rel_u*100:.1f}% > 5% 容差 → FAIL。"
+            f"终速估计 {u_got:.6f} vs 修正 Stokes 参考 {u_stokes:.6f}，误差 {rel_u * 100:.1f}% > 5% 容差 → FAIL。"
             f"求解器在 Stokes 区已被仓内既有基准 sphere_settling_gcs 验证（+0.72%），失败源于规格参数非求解器。"
         ),
         "scenario_key": "BENCH-LBM-SPHERE-SETTLING-STOKES",
         "mission_id": 32954,
-        "tags": ["benchmark", "TensorLBM", "stokes", "settling-sphere", "honest-fail", "spec-inconsistency"],
+        "tags": [
+            "benchmark",
+            "TensorLBM",
+            "stokes",
+            "settling-sphere",
+            "honest-fail",
+            "spec-inconsistency",
+        ],
         "markdown": md,
         "figures": figs,
     }

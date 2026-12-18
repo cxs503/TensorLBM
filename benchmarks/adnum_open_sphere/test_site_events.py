@@ -62,6 +62,7 @@ class Events(unittest.TestCase):
             (1.0, 0.0, 1.0, 4),
             (0.25, 0.0, 1.0, 4),
         ]:
+
             def at_root(p, t, root=root):
                 return t - root
 

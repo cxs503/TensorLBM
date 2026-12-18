@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Generate the C_M-vs-D convergence figure and force/velocity trace figure for LBM-OSC-CYL-INERTIA-CM3."""
+
 from __future__ import annotations
 
 import json
@@ -12,7 +13,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2] / "runs" / "osc_cyl_inertia_cm3.json"
-OUT = Path(__file__).resolve().parents[2] / "runs" / "osc_cyl_inertia_cm3.json" / "fig_cm_ladder.png"
+OUT = (
+    Path(__file__).resolve().parents[2] / "runs" / "osc_cyl_inertia_cm3.json" / "fig_cm_ladder.png"
+)
 
 
 def main() -> int:
@@ -44,8 +47,13 @@ def main() -> int:
     tp = t / T
     ax.plot(tp, tr["F_mem"], lw=1.0, label="F_ladd (momentum exchange)")
     ax.plot(tp, tr["U"] / 0.04, lw=1.0, ls="--", label="U(t)/u0")
-    ax.axvline(res["numerics"]["measure_start_step"] / T, color="k", ls=":", lw=1.0,
-               label="fit window start")
+    ax.axvline(
+        res["numerics"]["measure_start_step"] / T,
+        color="k",
+        ls=":",
+        lw=1.0,
+        label="fit window start",
+    )
     ax.set_xlabel("t / T_period")
     ax.set_ylabel("F [lattice]  /  U/u0")
     ax.set_title("D=32 force & box-mean velocity traces (5.5 periods)")

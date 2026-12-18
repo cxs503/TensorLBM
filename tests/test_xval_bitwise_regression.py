@@ -25,6 +25,7 @@ class TestBitwiseReproducibility:
     def test_compute_state_hash_deterministic(self):
         """Same array → same hash."""
         from tensorlbm.verification.xval.bitwise_refdata import compute_state_hash
+
         arr = np.random.RandomState(42).randn(9, 33, 33).astype(np.float64)
         h1 = compute_state_hash(arr)
         h2 = compute_state_hash(arr)
@@ -33,6 +34,7 @@ class TestBitwiseReproducibility:
     def test_compute_state_hash_different_for_different_arrays(self):
         """Different arrays → different hashes."""
         from tensorlbm.verification.xval.bitwise_refdata import compute_state_hash
+
         arr1 = np.zeros((9, 10, 10), dtype=np.float64)
         arr2 = np.ones((9, 10, 10), dtype=np.float64)
         assert compute_state_hash(arr1) != compute_state_hash(arr2)
@@ -40,6 +42,7 @@ class TestBitwiseReproducibility:
     def test_compute_state_hash_dtype_sensitive(self):
         """float32 vs float64 of same values → different hashes."""
         from tensorlbm.verification.xval.bitwise_refdata import compute_state_hash
+
         arr64 = np.ones((5, 5), dtype=np.float64)
         arr32 = arr64.astype(np.float32)
         assert compute_state_hash(arr64) != compute_state_hash(arr32)
@@ -47,7 +50,8 @@ class TestBitwiseReproducibility:
     def test_verify_bitwise_reproducibility_passes_for_deterministic_fn(self):
         """A deterministic function should pass bitwise repro check."""
         from tensorlbm.verification.xval.bitwise_refdata import (
-            BitwiseReproConfig, verify_bitwise_reproducibility,
+            BitwiseReproConfig,
+            verify_bitwise_reproducibility,
         )
 
         def deterministic_run(config, **kwargs):
@@ -64,7 +68,7 @@ class TestBitwiseReproducibility:
     def test_verify_bitwise_reproducibility_fails_for_nondeterministic_fn(self):
         """A non-deterministic function should fail bitwise repro check."""
         from tensorlbm.verification.xval.bitwise_refdata import (
-            BitwiseReproConfig, compute_state_hash,
+            compute_state_hash,
         )
 
         np.random.seed(42)
@@ -187,9 +191,7 @@ class TestBenchmark:
         """BenchmarkResult.summary() should produce a readable string."""
         from tensorlbm.verification.xval.benchmark import BenchmarkResult
 
-        result = BenchmarkResult(
-            label="test", times=[0.1, 0.2, 0.15], n_steps=100, mlups=5.0
-        )
+        result = BenchmarkResult(label="test", times=[0.1, 0.2, 0.15], n_steps=100, mlups=5.0)
         result.compute_stats()
         s = result.summary()
         assert "test" in s
@@ -265,7 +267,7 @@ class TestXValRegistry:
 
     def test_print_summary(self):
         """print_summary should produce a readable table."""
-        from tensorlbm.verification.xval.registry import XValResult, XValRegistry
+        from tensorlbm.verification.xval.registry import XValRegistry, XValResult
 
         results = [
             XValResult(case_name="case_a", passed=True, metrics={"eps": 0.01}),
@@ -287,6 +289,7 @@ class TestPoiseuille2D:
     def test_poiseuille_runs(self):
         """Poiseuille case should run without errors."""
         from tensorlbm.verification.xval.cases import POISEUILLE_2D_CASE
+
         result = POISEUILLE_2D_CASE.run_fn()
         assert "f" in result
         assert "scalars" in result
@@ -296,6 +299,7 @@ class TestPoiseuille2D:
     def test_poiseuille_within_15pct(self):
         """Poiseuille case should be within 15% of analytical solution."""
         from tensorlbm.verification.xval.cases import POISEUILLE_2D_CASE
+
         result = POISEUILLE_2D_CASE.run_fn()
         eps_inf = result["scalars"]["eps_inf"]
         eps_L2 = result["scalars"]["eps_L2"]
@@ -305,6 +309,7 @@ class TestPoiseuille2D:
     def test_poiseuille_within_2pct(self):
         """Poiseuille case should be within 2% (tight gate)."""
         from tensorlbm.verification.xval.cases import POISEUILLE_2D_CASE
+
         result = POISEUILLE_2D_CASE.run_fn()
         eps_inf = result["scalars"]["eps_inf"]
         eps_L2 = result["scalars"]["eps_L2"]
@@ -314,6 +319,7 @@ class TestPoiseuille2D:
     def test_poiseuille_mass_conserved(self):
         """Guo forcing should conserve mass."""
         from tensorlbm.verification.xval.cases import POISEUILLE_2D_CASE
+
         result = POISEUILLE_2D_CASE.run_fn()
         mass_drift = result["scalars"]["mass_drift"]
         assert mass_drift < 1e-8, f"mass_drift={mass_drift:.2e} > 1e-8"
@@ -340,8 +346,8 @@ class TestLidCavityRe100:
 
     def test_cavity_runs(self):
         """Cavity case should run without errors (coarse grid)."""
-        from tensorlbm.verification.lid_driven_cavity.solver import CavityConfig, CavitySolver
         from tensorlbm.verification.lid_driven_cavity.reference_data import get_ghia_reference
+        from tensorlbm.verification.lid_driven_cavity.solver import CavityConfig, CavitySolver
         from tensorlbm.verification.lid_driven_cavity.verification import compute_errors
 
         cfg = CavityConfig(n=33, re=100, max_steps=3000, u_lid=0.1)
@@ -360,8 +366,8 @@ class TestLidCavityRe100:
 
     def test_cavity_within_15pct_coarse(self):
         """Cavity Re=100 on coarse grid should be within 15% of Ghia."""
-        from tensorlbm.verification.lid_driven_cavity.solver import CavityConfig, CavitySolver
         from tensorlbm.verification.lid_driven_cavity.reference_data import get_ghia_reference
+        from tensorlbm.verification.lid_driven_cavity.solver import CavityConfig, CavitySolver
         from tensorlbm.verification.lid_driven_cavity.verification import compute_errors
 
         cfg = CavityConfig(n=33, re=100, max_steps=5000, u_lid=0.1)
@@ -378,8 +384,8 @@ class TestLidCavityRe100:
 
     def test_cavity_bitwise_reproducible(self):
         """Cavity case should be bitwise reproducible (coarse grid, few steps)."""
-        from tensorlbm.verification.xval.bitwise_refdata import compute_state_hash
         from tensorlbm.verification.lid_driven_cavity.solver import CavityConfig, CavitySolver
+        from tensorlbm.verification.xval.bitwise_refdata import compute_state_hash
 
         def run_cavity():
             cfg = CavityConfig(n=33, re=100, max_steps=500, u_lid=0.1)
@@ -459,7 +465,9 @@ class TestConvergence:
     def test_poiseuille_second_order_convergence(self):
         """Half-way bounce-back should give second-order convergence."""
         from tensorlbm.ice_hydro.lbm_channel import (
-            CX, CY, WT, ChannelConfig, D2Q9Channel,
+            CX,
+            ChannelConfig,
+            D2Q9Channel,
         )
 
         G = 1.0e-5
@@ -468,9 +476,16 @@ class TestConvergence:
         def run_poiseuille(H, steps):
             ny = H + 4
             cfg = ChannelConfig(
-                nx=4, ny=ny, tau=TAU, force=G, steps=0, skip=1,
-                cover_amplitude=0.0, cover_depth=float(ny - 3),
-                bc="no_slip", forcing="guo",
+                nx=4,
+                ny=ny,
+                tau=TAU,
+                force=G,
+                steps=0,
+                skip=1,
+                cover_amplitude=0.0,
+                cover_depth=float(ny - 3),
+                bc="no_slip",
+                forcing="guo",
             )
             ch = D2Q9Channel(cfg)
             rows = np.where(ch.fluid[0, :])[0]

@@ -28,9 +28,7 @@ import pytest
 
 # Repo root: tests/ -> repo root (2 levels up)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RUN_PY = os.path.join(
-    ROOT, "benchmarks", "LBM-MCMP-POISEUILLE-KRIGER-DOUGHERTY", "run.py"
-)
+RUN_PY = os.path.join(ROOT, "benchmarks", "LBM-MCMP-POISEUILLE-KRIGER-DOUGHERTY", "run.py")
 
 
 def _run_benchmark(f: float, steps: int, tau_heavy: float | None, out_path: str) -> dict:
@@ -38,11 +36,16 @@ def _run_benchmark(f: float, steps: int, tau_heavy: float | None, out_path: str)
     cmd = [
         sys.executable,
         RUN_PY,
-        "--ny", "32",
-        "--f", f"{f:g}",
-        "--steps", str(steps),
-        "--threads", "4",
-        "--out", out_path,
+        "--ny",
+        "32",
+        "--f",
+        f"{f:g}",
+        "--steps",
+        str(steps),
+        "--threads",
+        "4",
+        "--out",
+        out_path,
     ]
     if tau_heavy is not None:
         cmd.extend(["--tau-heavy", f"{tau_heavy:g}"])

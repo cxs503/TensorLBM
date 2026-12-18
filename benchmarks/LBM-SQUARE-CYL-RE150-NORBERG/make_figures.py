@@ -16,8 +16,8 @@ import argparse
 import json
 from pathlib import Path
 
-import numpy as np
 import matplotlib
+import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -50,13 +50,19 @@ def main() -> None:
     ax[0].plot(t, cd, lw=0.6, color="tab:blue")
     ax[0].axvline(w0 / (u_in * D), color="gray", ls="--", lw=0.8, label="analysis window start")
     ax[0].axhline(ref_cd, color="red", ls=":", lw=1.2, label=f"ref Cd = {ref_cd}")
-    ax[0].axhline(res["got"]["Cd"], color="tab:blue", ls="-", lw=1.0, label=f"mean Cd = {res['got']['Cd']:.4f}")
+    ax[0].axhline(
+        res["got"]["Cd"],
+        color="tab:blue",
+        ls="-",
+        lw=1.0,
+        label=f"mean Cd = {res['got']['Cd']:.4f}",
+    )
     ax[0].set_ylabel("Cd(t)")
     ax[0].legend(fontsize=8)
     ax[1].plot(t, cl, lw=0.6, color="tab:green")
     ax[1].axvline(w0 / (u_in * D), color="gray", ls="--", lw=0.8)
     ax[1].set_ylabel("Cl(t)")
-    ax[1].set_xlabel(f"t (in D/u$_{{in}}$)")
+    ax[1].set_xlabel("t (in D/u$_{in}$)")
     st_got = res["got"]["St"]
     st_txt = f"St = {st_got:.4f} (ref {ref_st})" if st_got is not None else "St unresolved"
     fig.suptitle(
@@ -75,13 +81,19 @@ def main() -> None:
     vort = dvdx - dudy
     fig, ax = plt.subplots(figsize=(9, 5))
     cs = ax.contourf(
-        np.arange(vort.shape[1]), np.arange(vort.shape[0]), vort,
+        np.arange(vort.shape[1]),
+        np.arange(vort.shape[0]),
+        vort,
         levels=np.linspace(-np.abs(vort).max(), np.abs(vort).max(), 41),
         cmap="RdBu_r",
     )
     ax.contour(
-        np.arange(vort.shape[1]), np.arange(vort.shape[0]), vort,
-        levels=[0], colors="k", linewidths=0.5,
+        np.arange(vort.shape[1]),
+        np.arange(vort.shape[0]),
+        vort,
+        levels=[0],
+        colors="k",
+        linewidths=0.5,
     )
     ax.imshow(mask, origin="lower", aspect="auto", cmap="gray", alpha=0.9)
     fig.colorbar(cs, ax=ax, label="vorticity (lattice units)")
@@ -106,8 +118,15 @@ def main() -> None:
         ok = rel <= tol
         ax.text(i + 0.2, g, f"{g:.3f}\n({rel:.1%})", ha="center", va="bottom", fontsize=9)
         ax.text(i - 0.2, r, f"{r:.3f}", ha="center", va="bottom", fontsize=9)
-        ax.text(i, max(r, g) * 1.18, "PASS" if ok else "FAIL", ha="center",
-                color="green" if ok else "red", fontsize=11, weight="bold")
+        ax.text(
+            i,
+            max(r, g) * 1.18,
+            "PASS" if ok else "FAIL",
+            ha="center",
+            color="green" if ok else "red",
+            fontsize=11,
+            weight="bold",
+        )
         ax.axhline(r * (1 + tol), color="green", ls=":", lw=0.8)
         ax.axhline(r * (1 - tol), color="green", ls=":", lw=0.8)
     ax.set_xticks(x, names)

@@ -12,6 +12,7 @@ Usage:
         --result runs/osc_cyl_inertia_m32958/result.json \
         --out runs/osc_cyl_inertia_m32958/
 """
+
 from __future__ import annotations
 
 import argparse
@@ -29,6 +30,7 @@ def main() -> int:
     args = ap.parse_args()
 
     import matplotlib
+
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 

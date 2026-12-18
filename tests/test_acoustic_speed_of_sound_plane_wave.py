@@ -25,6 +25,7 @@ This test fails on the round-1 measurement (2-D pulse cross-correlation,
 -4.13%) and passes on the corrected plane-wave phase-velocity measurement
 (+0.28% <= 1%).
 """
+
 from __future__ import annotations
 
 import importlib.util
@@ -37,8 +38,12 @@ CS = 1.0 / math.sqrt(3.0)
 
 
 def _load_run_module():
-    p = (Path(__file__).resolve().parents[1]
-         / "benchmarks" / "LBM-ACOUSTIC-SPEED-OF-SOUND" / "run.py")
+    p = (
+        Path(__file__).resolve().parents[1]
+        / "benchmarks"
+        / "LBM-ACOUSTIC-SPEED-OF-SOUND"
+        / "run.py"
+    )
     spec = importlib.util.spec_from_file_location("lbm_aos_run", p)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -51,12 +56,12 @@ def test_plane_wave_phase_velocity_recovers_cs():
     run = _load_run_module()
     # lambda = L = 256 is the k -> 0 limit (smallest dispersion correction,
     # exact value +0.205% at tau=5); n_steps=120 -> ~1.7 rad phase drift.
-    ph = run.phase_velocity_check(L=256, tau=5.0, amp=1e-6, lam=256.0,
-                                  n_steps=120, threads=2)
+    ph = run.phase_velocity_check(L=256, tau=5.0, amp=1e-6, lam=256.0, n_steps=120, threads=2)
     assert math.isfinite(ph["c_phase"])
     assert abs(ph["c_phase"] - CS) / CS <= 0.01, (
         f"plane-wave phase velocity {ph['c_phase']:.6f} deviates "
-        f"{ph['err_pct']:+.4f}% from c_s={CS:.6f} (> 1%)")
+        f"{ph['err_pct']:+.4f}% from c_s={CS:.6f} (> 1%)"
+    )
 
 
 @pytest.mark.slow
@@ -66,11 +71,13 @@ def test_old_2d_pulse_measurement_is_biased():
     + Green's-function tail, not c_s).  Kept as a guard so a future 'fix'
     cannot silently re-introduce the biased gate as the primary quantity."""
     run = _load_run_module()
-    sim = run.run_d2q9_pulse(L=256, tau=5.0, amp=1e-4, sigma=20.0,
-                             r1=60.0, r2=100.0, n_steps=200, threads=2)
+    sim = run.run_d2q9_pulse(
+        L=256, tau=5.0, amp=1e-4, sigma=20.0, r1=60.0, r2=100.0, n_steps=200, threads=2
+    )
     meas = run.measure_speed(sim)
     # The biased 2-D pulse reading must NOT be within 1% of c_s -- if it ever
     # is, the physical setup changed and this guard needs revisiting.
     assert abs(meas["c_cc"] - CS) / CS > 0.01, (
         "2-D pulse cross-correlation unexpectedly within 1% of c_s; "
-        "revisit the measurement-bias assumption")
+        "revisit the measurement-bias assumption"
+    )

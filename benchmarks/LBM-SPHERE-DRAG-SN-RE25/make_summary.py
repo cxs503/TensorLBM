@@ -77,14 +77,19 @@ def main() -> None:
     ref["spec_vs_recomputed_rel"] = (ref["spec_value"] - ref["schiller_naumann_0687"]) / ref[
         "schiller_naumann_0687"
     ]
-    ref["family_spread_rel"] = (max(ref[k] for k in ref if k.startswith(("s", "c")) and "spec" not in k)
-                                - min(ref[k] for k in ref if k.startswith(("s", "c")) and "spec" not in k)) / ref["schiller_naumann_0687"]
+    ref["family_spread_rel"] = (
+        max(ref[k] for k in ref if k.startswith(("s", "c")) and "spec" not in k)
+        - min(ref[k] for k in ref if k.startswith(("s", "c")) and "spec" not in k)
+    ) / ref["schiller_naumann_0687"]
 
     # --- tamper check: files touched vs origin/main
     try:
         diff = subprocess.run(
             ["git", "diff", "--name-status", "origin/main..HEAD"],
-            cwd=os.path.join(here, "..", ".."), capture_output=True, text=True, timeout=60
+            cwd=os.path.join(here, "..", ".."),
+            capture_output=True,
+            text=True,
+            timeout=60,
         ).stdout.splitlines()
     except Exception as exc:  # pragma: no cover
         diff = [f"<git diff failed: {exc}>"]
@@ -105,7 +110,9 @@ def main() -> None:
             "re_eff_from_raw": main_row["re_eff"],
             "tau_check": 0.5 + 3 * (main_row["tau"] - 0.5) / 3,
             "domain_lu": main_row["domain_lu"],
-            "blockage": math.pi * (main_row["D"] / 2.0) ** 2 / (main_row["domain_lu"][0] * main_row["domain_lu"][1]),
+            "blockage": math.pi
+            * (main_row["D"] / 2.0) ** 2
+            / (main_row["domain_lu"][0] * main_row["domain_lu"][1]),
             "convective_times": main_row["steps"] / (main_row["D"] / main_row["u_lb"]),
             "mass_drift_ppm": main_row["mass_drift_ppm"],
             "cl_mean_window": main_row["cl_mean"],
@@ -132,7 +139,9 @@ def main() -> None:
             f"{r['cl_mean']:+.2e} | {r['wall_s']:.0f}s |"
         )
     lines.append("")
-    lines.append("参考值 Cd_ref(Re=25) = %s（Schiller–Naumann 0.687）" % ref["schiller_naumann_0687"])
+    lines.append(
+        "参考值 Cd_ref(Re=25) = %s（Schiller–Naumann 0.687）" % ref["schiller_naumann_0687"]
+    )
     out = "\n".join(lines)
     with open(args.out_tables, "w") as fh:
         fh.write(out + "\n")

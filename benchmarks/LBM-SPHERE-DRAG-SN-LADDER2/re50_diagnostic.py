@@ -19,7 +19,6 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import os
 import sys
 import time
 from pathlib import Path
@@ -111,7 +110,9 @@ def main() -> None:
     setup_info = engine.setup()
     t_setup = time.time() - t0
     t0 = time.time()
-    run_info = engine.run_steps(steps=steps) if hasattr(engine, "run_steps") else engine.run(steps=steps)
+    run_info = (
+        engine.run_steps(steps=steps) if hasattr(engine, "run_steps") else engine.run(steps=steps)
+    )
     t_run = time.time() - t0
     log = engine.forces_log
 

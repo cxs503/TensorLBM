@@ -33,7 +33,6 @@ import pytest
 
 import tensorlbm
 
-
 MODULES = sorted(m.name for m in pkgutil.iter_modules(tensorlbm.__path__))
 
 
@@ -65,7 +64,6 @@ def test_drag_monitor_reexport():
 @pytest.mark.unit
 def test_cad_namespace_imports():
     from tensorlbm import cad
-
     from tensorlbm.propeller_cad import build_propeller_mask  # noqa: F401
 
     for stale in ("optimal_advance_ratio", "propeller_design", "propeller_disk_mask"):
@@ -99,4 +97,6 @@ def test_legacy_d2q5_names_are_adapters():
     # legacy streaming drops the mass-budget tuple
     streamed = st.scalar_stream(g)
     assert isinstance(streamed, torch.Tensor) and streamed.shape == g.shape
-    assert st.scalar_diffusivity(1.5) == pytest.approx(st.tau_from_diffusivity(1.0) * 3.0 / 3.0 if False else st.CS2_D2Q5 * 1.0)
+    assert st.scalar_diffusivity(1.5) == pytest.approx(
+        st.tau_from_diffusivity(1.0) * 3.0 / 3.0 if False else st.CS2_D2Q5 * 1.0
+    )

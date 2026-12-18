@@ -25,9 +25,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
+from tensorlbm.acoustic_pulse_2d import CS, exact_pulse_radial  # noqa: E402
 from tensorlbm.d2q9 import equilibrium, macroscopic  # noqa: E402
 from tensorlbm.solver import collide_bgk, stream  # noqa: E402
-from tensorlbm.acoustic_pulse_2d import exact_pulse_radial, CS  # noqa: E402
 
 L, tau, amp, sigma, r1, r2, steps = 256, 5.0, 1e-4, 20.0, 60.0, 100.0, 200
 OUT = Path(__file__).resolve().parent / "figures"
@@ -70,14 +70,23 @@ def main() -> None:
 
     # ---- Fig 1: field snapshots ----
     fig, axes = plt.subplots(1, 4, figsize=(16, 4))
-    for ax, (st, p) in zip(axes, [(0, fields[0]), (50, fields[50]), (100, fields[100]), (150, fields[150])]):
+    for ax, (st, p) in zip(
+        axes, [(0, fields[0]), (50, fields[50]), (100, fields[100]), (150, fields[150])]
+    ):
         im = ax.imshow(p, origin="lower", cmap="RdBu_r", vmin=-1.2e-5, vmax=1.2e-5)
         ax.set_title(f"t = {st}")
-        ax.plot([px1 := int(round(L / 2 + r1)), int(round(L / 2 + r2))], [L // 2, L // 2], "k.", markersize=6)
+        ax.plot(
+            [px1 := int(round(L / 2 + r1)), int(round(L / 2 + r2))],
+            [L // 2, L // 2],
+            "k.",
+            markersize=6,
+        )
         ax.set_xlabel("x")
         ax.set_ylabel("y")
-    fig.suptitle("D2Q9 acoustic pulse: p = c_s^2 (rho-1) field (L=256, tau=5, sigma=20, amp=1e-4)",
-                 fontsize=11)
+    fig.suptitle(
+        "D2Q9 acoustic pulse: p = c_s^2 (rho-1) field (L=256, tau=5, sigma=20, amp=1e-4)",
+        fontsize=11,
+    )
     fig.colorbar(im, ax=axes, shrink=0.8)
     fig.tight_layout()
     fig.savefig(OUT / "fig_field.png", dpi=120)
@@ -103,7 +112,12 @@ def main() -> None:
 
     # ---- Fig 3: measured c_s vs reference ----
     fig, ax = plt.subplots(figsize=(7, 5))
-    labels = ["c_cc (D2Q9 pulse)", "c_peak (D2Q9 pulse)", "c_phase (lambda=256)", "c_cc (D3Q19 pulse)"]
+    labels = [
+        "c_cc (D2Q9 pulse)",
+        "c_peak (D2Q9 pulse)",
+        "c_phase (lambda=256)",
+        "c_cc (D3Q19 pulse)",
+    ]
     vals = [0.553486, 0.563380, 0.578982, 0.609313]
     errs = [100 * (v - CS) / CS for v in vals]
     colors = ["#d62728", "#d62728", "#2ca02c", "#d62728"]
@@ -112,8 +126,13 @@ def main() -> None:
     ax.axhline(1.0, color="k", ls="--", lw=0.8, label="+1% tol")
     ax.axhline(-1.0, color="k", ls="--", lw=0.8, label="-1% tol")
     for b, v in zip(bars, vals):
-        ax.text(b.get_x() + b.get_width() / 2, b.get_height() + (0.2 if b.get_height() > 0 else -0.5),
-                f"{v:.4f}", ha="center", fontsize=8)
+        ax.text(
+            b.get_x() + b.get_width() / 2,
+            b.get_height() + (0.2 if b.get_height() > 0 else -0.5),
+            f"{v:.4f}",
+            ha="center",
+            fontsize=8,
+        )
     ax.set_ylabel("rel error vs c_s = 1/sqrt(3) (%)")
     ax.set_title("Measured c_s vs exact lattice speed of sound")
     ax.legend(fontsize=8)

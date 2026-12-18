@@ -98,7 +98,11 @@ def main() -> None:
     }
     (CASE_DIR / "verdict.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     print(f"{verdict}: {CASE_DIR / 'verdict.json'}")
-    print(f"  Cd={cd:.6f}  Cd_ref={cd_ref:.6f}  rel_err={rel_err * 100:+.2f}%" if finite else "  no finite Cd")
+    print(
+        f"  Cd={cd:.6f}  Cd_ref={cd_ref:.6f}  rel_err={rel_err * 100:+.2f}%"
+        if finite
+        else "  no finite Cd"
+    )
 
 
 if __name__ == "__main__":

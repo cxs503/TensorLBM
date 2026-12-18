@@ -33,10 +33,20 @@ def main() -> None:
     fig, ax = plt.subplots(figsize=(7.2, 4.4))
     ax.plot(steps, cds, lw=0.9, color="#1f77b4", label=f"Cd(t) via BFL ledger (D={meta['D']})")
     ax.axhline(ref, color="k", ls="--", lw=1.2, label=f"Schiller-Naumann Cd={ref:.4f}")
-    ax.axhspan(ref * (1 - tol), ref * (1 + tol), color="green", alpha=0.10,
-               label=f"±{tol * 100:.0f}% tolerance band")
-    ax.axhline(meta["cd_window"], color="#d62728", ls=":", lw=1.4,
-               label=f"window mean Cd={meta['cd_window']:.4f}")
+    ax.axhspan(
+        ref * (1 - tol),
+        ref * (1 + tol),
+        color="green",
+        alpha=0.10,
+        label=f"±{tol * 100:.0f}% tolerance band",
+    )
+    ax.axhline(
+        meta["cd_window"],
+        color="#d62728",
+        ls=":",
+        lw=1.4,
+        label=f"window mean Cd={meta['cd_window']:.4f}",
+    )
     ax.set_xlabel("step (lattice units)")
     ax.set_ylabel("Cd  =  Fx / (½ ρ U² π R²)")
     ax.set_ylim(0, min(max(cds) * 1.05, ref * 4.0) if max(cds) > 6 * ref else max(cds) * 1.05)
@@ -59,8 +69,13 @@ def main() -> None:
     ax.plot(steps[cut:], cds[cut:], lw=0.9, color="#1f77b4", label="Cd(t) tail")
     ax.axhline(ref, color="k", ls="--", lw=1.2, label=f"S-N Cd={ref:.4f}")
     ax.axhspan(ref * (1 - tol), ref * (1 + tol), color="green", alpha=0.10)
-    ax.axhline(meta["cd_window"], color="#d62728", ls=":", lw=1.3,
-               label=f"window mean {meta['cd_window']:.4f} ({meta['err_pct']:+.2f}%)")
+    ax.axhline(
+        meta["cd_window"],
+        color="#d62728",
+        ls=":",
+        lw=1.3,
+        label=f"window mean {meta['cd_window']:.4f} ({meta['err_pct']:+.2f}%)",
+    )
     ax.set_xlabel("step (lattice units)")
     ax.set_ylabel("Cd")
     ax.set_title("Cd convergence tail (last 40% of samples)")

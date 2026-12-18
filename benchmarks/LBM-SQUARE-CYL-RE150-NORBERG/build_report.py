@@ -50,7 +50,7 @@ def main() -> None:
             return "n/a"
         return "是" if abs(x - r) / abs(r) < 0.03 else "否"
 
-    md = f"""# LBM-SQUARE-CYL-RE150-NORBERG — 方柱绕流 Re=150 涡脱落：Cd/St 对标已核对数值簇（{vd['verdict']}）
+    md = f"""# LBM-SQUARE-CYL-RE150-NORBERG — 方柱绕流 Re=150 涡脱落：Cd/St 对标已核对数值簇（{vd["verdict"]}）
 
 **mission m33167 · round 1 · 仓 TensorLBM · 分支 agent/m33167**
 
@@ -62,19 +62,19 @@ Re≈47 起，Re≳160 出现展向三维失稳，Re=150 仍为 2D 稳定涡脱�
 
 | 参数 | 值 | 说明 |
 |---|---|---|
-| D | {p['D']} 格 | 方柱边长（half-way BB 精确边长） |
-| Re | {p['Re']:.0f} | U·D/ν |
-| u_in | {p['u_in']} | 来流速度（格/步） |
-| ν_lb | {p['nu_lb']:.6f} | 格子运动粘度 |
-| τ | {p['tau']:.4f} | 3ν+0.5 |
-| 网格 | {p['nx']}×{p['ny']} | 域 {p['domain_x_d']:.0f}D × {p['domain_y_d']:.0f}D |
-| 阻塞比 | 1/{p['domain_y_d']:.0f} = {1/p['domain_y_d']:.0%} | 侧向远场 Dirichlet 表示 |
-| 步数 | {p['steps_effective']} | = {p['periods']:.0f} 个 St_seed 周期 |
+| D | {p["D"]} 格 | 方柱边长（half-way BB 精确边长） |
+| Re | {p["Re"]:.0f} | U·D/ν |
+| u_in | {p["u_in"]} | 来流速度（格/步） |
+| ν_lb | {p["nu_lb"]:.6f} | 格子运动粘度 |
+| τ | {p["tau"]:.4f} | 3ν+0.5 |
+| 网格 | {p["nx"]}×{p["ny"]} | 域 {p["domain_x_d"]:.0f}D × {p["domain_y_d"]:.0f}D |
+| 阻塞比 | 1/{p["domain_y_d"]:.0f} = {1 / p["domain_y_d"]:.0%} | 侧向远场 Dirichlet 表示 |
+| 步数 | {p["steps_effective"]} | = {p["periods"]:.0f} 个 St_seed 周期 |
 | 晶格/碰撞 | D2Q9 / MRT | 库 collide_mrt |
-| 海绵层 | 下游 {p['sponge_d']:.0f}D | τ_eff=τ(1+10σ)，σ 二次渐变 |
-| 播种 | St_seed={p['st_seed']}，2 周期，10% 振幅 | 入口 uy 正弦扰动 |
-| 统计窗 | 后 {1-p['warmup_frac']:.0%}（warmup_frac={p['warmup_frac']}） | 约 {p['steps_effective']*(1-p['warmup_frac'])/ (p['st_seed']*p['u_in']/p['D']):.0f} 个周期 |
-| 线程/设备 | {p['threads']} / {p['device']} | eager 模式 |
+| 海绵层 | 下游 {p["sponge_d"]:.0f}D | τ_eff=τ(1+10σ)，σ 二次渐变 |
+| 播种 | St_seed={p["st_seed"]}，2 周期，10% 振幅 | 入口 uy 正弦扰动 |
+| 统计窗 | 后 {1 - p["warmup_frac"]:.0%}（warmup_frac={p["warmup_frac"]}） | 约 {p["steps_effective"] * (1 - p["warmup_frac"]) / (p["st_seed"] * p["u_in"] / p["D"]):.0f} 个周期 |
+| 线程/设备 | {p["threads"]} / {p["device"]} | eager 模式 |
 
 **参考值出处（VERIFIED_TABLE 级）**：arXiv 2411.03124v4 Table 1（Re=150, α=0,
 Present 列）Cd=1.41、St=0.159；Sohankar et al. 1998 给 1.41/0.162、Yoon et al. 给
@@ -108,12 +108,12 @@ benchmarks/verified/square_cylinder_re200/reference.json。本单开工前对照
 
 | 量 | got | ref | rel_error | 容差 | 判定 |
 |---|---|---|---|---|---|
-| Cd | {got['Cd']:.4f} | {ref_cd} | {pct(rel['Cd'])} | ≤{tol['Cd']:.0%} | {'✅' if rel['Cd'] <= tol['Cd'] else '❌'} |
-| St | {got['St'] if got['St'] is not None else 'n/a'} | {ref_st} | {pct(rel['St'])} | ≤{tol['St']:.0%} | {'✅' if rel['St'] is not None and rel['St'] <= tol['St'] else '❌'} |
-| St（零穿越交叉核对） | {got.get('st_crossing')} | — | — | — | 一致性检查 |
+| Cd | {got["Cd"]:.4f} | {ref_cd} | {pct(rel["Cd"])} | ≤{tol["Cd"]:.0%} | {"✅" if rel["Cd"] <= tol["Cd"] else "❌"} |
+| St | {got["St"] if got["St"] is not None else "n/a"} | {ref_st} | {pct(rel["St"])} | ≤{tol["St"]:.0%} | {"✅" if rel["St"] is not None and rel["St"] <= tol["St"] else "❌"} |
+| St（零穿越交叉核对） | {got.get("st_crossing")} | — | — | — | 一致性检查 |
 
-- 运行墙钟：{res['elapsed_s']} s（集群 m22，{p['threads']} 线程，eager）
-- 数值有限性：finite={res['finite']}
+- 运行墙钟：{res["elapsed_s"]} s（集群 m22，{p["threads"]} 线程，eager）
+- 数值有限性：finite={res["finite"]}
 - 升力幅值 cl_amp 见 results.json（涡脱已充分发展）
 
 ## ④ 结果图
@@ -140,10 +140,10 @@ benchmarks/verified/square_cylinder_re200/reference.json。本单开工前对照
 
 | 量 | 误差 | 是否 <3% | 是否 ≤ 本单容差 |
 |---|---|---|---|
-| Cd | {pct(rel['Cd'])} | {ok3(got['Cd'], ref_cd)} | {'是' if rel['Cd'] <= tol['Cd'] else '否'}（容差 {tol['Cd']:.0%}） |
-| St | {pct(rel['St'])} | {ok3(got['St'], ref_st)} | {'是' if rel['St'] is not None and rel['St'] <= tol['St'] else '否'}（容差 {tol['St']:.0%}） |
+| Cd | {pct(rel["Cd"])} | {ok3(got["Cd"], ref_cd)} | {"是" if rel["Cd"] <= tol["Cd"] else "否"}（容差 {tol["Cd"]:.0%}） |
+| St | {pct(rel["St"])} | {ok3(got["St"], ref_st)} | {"是" if rel["St"] is not None and rel["St"] <= tol["St"] else "否"}（容差 {tol["St"]:.0%}） |
 
-**总判定：{vd['verdict']}** — {vd['headline']}
+**总判定：{vd["verdict"]}** — {vd["headline"]}
 """
 
     figures = []
@@ -161,7 +161,15 @@ benchmarks/verified/square_cylinder_re200/reference.json。本单开工前对照
         "summary": vd["headline"],
         "scenario_key": "LBM-SQUARE-CYL-RE150-NORBERG",
         "mission_id": 33167,
-        "tags": ["TensorLBM", "benchmark", "square-cylinder", "vortex-shedding", "Re150", "MRT", vd["verdict"]],
+        "tags": [
+            "TensorLBM",
+            "benchmark",
+            "square-cylinder",
+            "vortex-shedding",
+            "Re150",
+            "MRT",
+            vd["verdict"],
+        ],
         "markdown": md,
         "figures": figures,
     }

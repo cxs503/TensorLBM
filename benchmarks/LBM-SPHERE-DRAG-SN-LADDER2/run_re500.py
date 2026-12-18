@@ -48,10 +48,19 @@ def main() -> None:
 
     rec = run_bfl_arm(
         args.out,
-        re=500, d=D, steps=args.steps, tau=tau, u_lb=u_lb,
-        up=3.0, down=4.0, lat=3.0,
-        sample=args.sample, window_frac=args.window_frac,
-        tol=0.08, threads=args.threads, device=args.device,
+        re=500,
+        d=D,
+        steps=args.steps,
+        tau=tau,
+        u_lb=u_lb,
+        up=3.0,
+        down=4.0,
+        lat=3.0,
+        sample=args.sample,
+        window_frac=args.window_frac,
+        tol=0.08,
+        threads=args.threads,
+        device=args.device,
         collision="bgk",
         force_method="wet_mem",
     )

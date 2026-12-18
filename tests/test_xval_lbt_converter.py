@@ -9,30 +9,27 @@ These tests verify:
 """
 
 import json
-import math
-import pytest
-from pathlib import Path
 
-from tensorlbm.units.bridge import LatticeBridge, bootstrap_bridge
-from tensorlbm.units.anchors import ANCHORS, U_LB, build_case, evaluate
-from tensorlbm.xval.converter import LbtStyleConverter
-from tensorlbm.xval.case_schema import CaseSchema, Physics, Discretisation, bootstrap_from_schema
+import pytest
+
+from tensorlbm.units.anchors import ANCHORS
+from tensorlbm.units.bridge import bootstrap_bridge
+from tensorlbm.xval.case_schema import CaseSchema, Discretisation, Physics, bootstrap_from_schema
 from tensorlbm.xval.xval_benchmark import (
     XVAL_CASES,
-    _make_bridge,
-    _make_lbt_converter,
-    _compare_derived_quantities,
-    _compare_roundtrip,
-    _validate_schema_roundtrip,
     _anchor_xval,
     _check_case_viability,
+    _compare_derived_quantities,
+    _make_bridge,
+    _make_lbt_converter,
+    _validate_schema_roundtrip,
     run_xval,
 )
-
 
 # ---------------------------------------------------------------------------
 # LbtStyleConverter tests
 # ---------------------------------------------------------------------------
+
 
 class TestLbtStyleConverter:
     """Test the LbtStyleConverter against LatticeBridge."""
@@ -49,7 +46,9 @@ class TestLbtStyleConverter:
 
     def test_dx_matches(self, bridge_and_lbt):
         bridge, lbt = bridge_and_lbt
-        assert lbt.physical_length / lbt.equivalent_lbm_length == pytest.approx(bridge.dx, rel=1e-15)
+        assert lbt.physical_length / lbt.equivalent_lbm_length == pytest.approx(
+            bridge.dx, rel=1e-15
+        )
 
     def test_dt_matches(self, bridge_and_lbt):
         bridge, lbt = bridge_and_lbt
@@ -97,7 +96,8 @@ class TestLbtStyleConverter:
     def test_reynolds_invariant(self, bridge_and_lbt, water_channel):
         bridge, lbt = bridge_and_lbt
         re_bridge = bridge.reynolds_lattice(
-            water_channel["u_lb"], float(water_channel["nx"]),
+            water_channel["u_lb"],
+            float(water_channel["nx"]),
             bridge.viscosity_to_lattice(water_channel["nu"]),
         )
         re_lbt = lbt.reynolds(water_channel["u_ref"], water_channel["L"], water_channel["nu"])
@@ -136,14 +136,13 @@ class TestLbtStyleConverter:
             lbt = _make_lbt_converter(case, bridge)
             derived = _compare_derived_quantities(bridge, lbt, case)
             for qty, vals in derived.items():
-                assert vals["rel_diff"] < 1e-12, (
-                    f"{name}/{qty}: rel_diff={vals['rel_diff']:.2e}"
-                )
+                assert vals["rel_diff"] < 1e-12, f"{name}/{qty}: rel_diff={vals['rel_diff']:.2e}"
 
 
 # ---------------------------------------------------------------------------
 # CaseSchema tests
 # ---------------------------------------------------------------------------
+
 
 class TestCaseSchema:
     """Test the CaseSchema JSON roundtrip and bootstrap."""
@@ -212,6 +211,7 @@ class TestCaseSchema:
 # Anchor cross-validation tests
 # ---------------------------------------------------------------------------
 
+
 class TestAnchorXval:
     """Test that anchor dimensionalisation matches between converters."""
 
@@ -228,6 +228,7 @@ class TestAnchorXval:
         """Anchor simulation errors should be within predeclared tolerances."""
         result = _anchor_xval(anchor_name, grid=32)
         from tensorlbm.units.anchors import TOLERANCES
+
         assert result["anchor_sim_error"] <= TOLERANCES[anchor_name], (
             f"{anchor_name}: sim_error={result['anchor_sim_error']:.2e} "
             f"> tolerance={TOLERANCES[anchor_name]}"
@@ -237,6 +238,7 @@ class TestAnchorXval:
 # ---------------------------------------------------------------------------
 # Full benchmark test
 # ---------------------------------------------------------------------------
+
 
 class TestFullXval:
     """Test the full cross-validation benchmark."""

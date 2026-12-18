@@ -48,7 +48,7 @@ def build_payload() -> dict:
     got = V["got"]
     md = f"""# LBM-SPHERE-DRAG-SN-RE25 — 球绕流 Re=25 阻力系数 benchmark 验证（round 1，mission 33043）
 
-**判定：{V['verdict']}** — {V['headline']}
+**判定：{V["verdict"]}** — {V["headline"]}
 
 ## ① 案例介绍
 
@@ -59,22 +59,22 @@ Cd（无量纲），定义为 Fx 除以 ½ρU²πR²，在 BFL 逐链动量账�
 | 参数 | 值 | 校验 |
 |---|---|---|
 | 格子 / 碰撞 | D3Q19 / BGK | 库入口 collide_bgk3d |
-| 壁面 | BFL 插值光滑壁（sub-cell q） | {got['bfl_links']} 条壁面链 |
+| 壁面 | BFL 插值光滑壁（sub-cell q） | {got["bfl_links"]} 条壁面链 |
 | 力法 | wet-node 动量交换（BFL 逐链账本，实验室系） | bfl_force_ledger_sparse |
-| D（格） | {got['D']} | spec 单档 |
-| τ（无量纲） | {got['tau']:.2f} | ν_lb 由 (τ−0.5)/3 得 {got['nu_lb']:.4f}（格²/步） |
-| u_in（格/步） | {got['u_lb']} | Ma 约 0.0217，近不可压 |
-| Re（无量纲） | 25 | u_in·D/ν_lb 复算 {got['re_eff']:.3f} |
-| 域（格） | {got['domain_lu'][2]}×{got['domain_lu'][1]}×{got['domain_lu'][0]}（侧 3D、上游 3D、下游 4D） | 堵塞率 {got['blockage'] * 100:.3f}%（面积比） |
+| D（格） | {got["D"]} | spec 单档 |
+| τ（无量纲） | {got["tau"]:.2f} | ν_lb 由 (τ−0.5)/3 得 {got["nu_lb"]:.4f}（格²/步） |
+| u_in（格/步） | {got["u_lb"]} | Ma 约 0.0217，近不可压 |
+| Re（无量纲） | 25 | u_in·D/ν_lb 复算 {got["re_eff"]:.3f} |
+| 域（格） | {got["domain_lu"][2]}×{got["domain_lu"][1]}×{got["domain_lu"][0]}（侧 3D、上游 3D、下游 4D） | 堵塞率 {got["blockage"] * 100:.3f}%（面积比） |
 | 步数 | 20000（spec 档）→ 40000（收敛臂） | 20000 步约 6.25 个 D/U 对流时间 |
 | 容差 | 相对误差 ≤ 8%（Cd） | 另加稳定性门：末窗漂移 ≤ 0.5% |
 
 参考值（预注册，来源 Schiller & Naumann 1933, Chemie-Ingenieur-Technik 5(6):318-326, Eq. (1)）：
-Cd_ref {ref['value']:.7f}（无量纲），由闭式 24/Re·(1+0.15·Re^0.687) 在 Re 25 复算；
-两条独立交叉闭式：S-N 指数 0.681 得 {ref['cross_checks']['schiller_naumann_exp0681']:.7f}，
-Clift–Gauvin (1972) 复合式得 {ref['cross_checks']['clift_gauvin_1972_composite']:.7f}，
-族内散布 {ref['family_spread_rel'] * 100:.1f}%。spec 入表值 {ref['spec_value']} 即该闭式四舍五入
-（相对差 {ref['spec_vs_recomputed_rel']:.2e}），参考值无需修正。
+Cd_ref {ref["value"]:.7f}（无量纲），由闭式 24/Re·(1+0.15·Re^0.687) 在 Re 25 复算；
+两条独立交叉闭式：S-N 指数 0.681 得 {ref["cross_checks"]["schiller_naumann_exp0681"]:.7f}，
+Clift–Gauvin (1972) 复合式得 {ref["cross_checks"]["clift_gauvin_1972_composite"]:.7f}，
+族内散布 {ref["family_spread_rel"] * 100:.1f}%。spec 入表值 {ref["spec_value"]} 即该闭式四舍五入
+（相对差 {ref["spec_vs_recomputed_rel"]:.2e}），参考值无需修正。
 
 ## ② 怎么做的
 
@@ -99,9 +99,9 @@ Clift–Gauvin (1972) 复合式得 {ref['cross_checks']['clift_gauvin_1972_compo
 
 {arm_table}
 
-参考值 Cd_ref {ref['value']:.7f}（无量纲，S-N 1933）。判定臂为 40000 步稳态臂：
-Cd {got['Cd']:.6f}（无量纲），相对误差 {got['rel_error_pct']:+.2f}%，末窗漂移 {got['drift_pct']:+.3f}%，
-未过 8% 容差 → {V['verdict']}。
+参考值 Cd_ref {ref["value"]:.7f}（无量纲，S-N 1933）。判定臂为 40000 步稳态臂：
+Cd {got["Cd"]:.6f}（无量纲），相对误差 {got["rel_error_pct"]:+.2f}%，末窗漂移 {got["drift_pct"]:+.3f}%，
+未过 8% 容差 → {V["verdict"]}。
 
 Cd 收敛史（2000 步分块均值，自 40000 步臂原始力史）：10–2000 步 4.7327（+108.1%），
 2010–4000 步 1.9457（−14.5%），8010–10000 步 2.3145（+1.8%），16010–18000 步 2.4488（+7.7%），
@@ -145,11 +145,11 @@ Cd 收敛史（2000 步分块均值，自 40000 步臂原始力史）：10–200
 
 | 量 | 参考（S-N 1933） | 判据臂（40000 步稳态） | 相对误差 | ≤8% 容差 | <3% 严门 |
 |---|---|---|---|---|---|
-| Cd（无量纲） | {ref['value']:.7f} | {got['Cd']:.6f} | {got['rel_error_pct']:+.2f}% | 否 | 否 |
+| Cd（无量纲） | {ref["value"]:.7f} | {got["Cd"]:.6f} | {got["rel_error_pct"]:+.2f}% | 否 | 否 |
 
-- 逐项回答「是否 <3%」：**否**（Cd 相对误差 {got['rel_error_pct']:+.2f}%，既不过 8% 容差，更不过 3% 严门）。
+- 逐项回答「是否 <3%」：**否**（Cd 相对误差 {got["rel_error_pct"]:+.2f}%，既不过 8% 容差，更不过 3% 严门）。
 - spec 档 20000 步读数 +7.58% 属未稳态瞬态，不作判据；参考值三闭式复算一致、容差与参考值均未改动。
-- 结论 {V['verdict']}，fail_stage 为 {V['fail_stage']}；失败模式为有限域截断（域放大 1D 误差降到 +6.78%）。
+- 结论 {V["verdict"]}，fail_stage 为 {V["fail_stage"]}；失败模式为有限域截断（域放大 1D 误差降到 +6.78%）。
 - 下一步：① Re 25 档升级域形（侧 8D–10D 以上）或加有限域修正后再对标；② 同域做 BGK 与 MRT 碰撞对照、
    以及 BFL 账本与压力加切应力体积分的力法对照，分离剩余约 5–6% 残差；③ 该档最小步数由 20000
    提到 32000 以上（10 个对流时间以上），避免窗均值仍处瞬态。
@@ -157,13 +157,20 @@ Cd 收敛史（2000 步分块均值，自 40000 步臂原始力史）：10–200
 
     figs = []
     for fn, cap in [
-        ("curve_cd_convergence.png", "图1 Cd(t) 收敛史 + S-N 参考线 + ±8% 容差带 + 末窗均值（40000 步臂）+ 对流时间横轴"),
+        (
+            "curve_cd_convergence.png",
+            "图1 Cd(t) 收敛史 + S-N 参考线 + ±8% 容差带 + 末窗均值（40000 步臂）+ 对流时间横轴",
+        ),
         ("curve_cd_tail.png", "图2 末 40% 采样尾部：20000 步仍在爬升、32000 步后平台"),
         ("bar_sensitivity_arms.png", "图3 各臂相对误差（虚线 ±8% 容差）"),
     ]:
         p = os.path.join(BENCH, "figures", "rpt", fn)
         figs.append(
-            {"name": fn, "caption": cap, "png_base64": base64.b64encode(open(p, "rb").read()).decode()}
+            {
+                "name": fn,
+                "caption": cap,
+                "png_base64": base64.b64encode(open(p, "rb").read()).decode(),
+            }
         )
 
     return {
@@ -194,7 +201,10 @@ def main() -> None:
     req = urllib.request.Request(
         base + "/auth/login",
         data=json.dumps(
-            {"username": os.environ["TENSOR_AGENT_USER"], "password": os.environ["TENSOR_AGENT_PASS"]}
+            {
+                "username": os.environ["TENSOR_AGENT_USER"],
+                "password": os.environ["TENSOR_AGENT_PASS"],
+            }
         ).encode(),
         headers={"Content-Type": "application/json"},
     )

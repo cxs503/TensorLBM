@@ -17,9 +17,8 @@ import importlib
 import math
 
 import pytest
-import torch
 
-from tensorlbm.model_matrix import model_names, get_model
+from tensorlbm.model_matrix import get_model, model_names
 from tensorlbm.model_matrix import mutation as mut
 from tensorlbm.model_matrix.cases import CASES, Grid, run_case, run_shear_decay
 from tensorlbm.model_matrix.registry import bulk_viscosity, nu_from_tau
@@ -110,9 +109,7 @@ def test_negative_control_wrong_bulk_reference_fails():
 
 def test_mutation_nu_scale_is_detected():
     """A 5 % shear-viscosity defect must turn the gate red."""
-    rec = mut.probe(
-        ["d3q19/bgk"], kinds=["nu_scale"], sweep={"nu_scale": (0.05,)}, grid=SMALL
-    )
+    rec = mut.probe(["d3q19/bgk"], kinds=["nu_scale"], sweep={"nu_scale": (0.05,)}, grid=SMALL)
     rows = [r for r in rec["records"] if r["kind"] == "nu_scale"]
     assert rows and rows[0]["detected"] is True
     assert "shear_decay" in rows[0]["detected_by"]

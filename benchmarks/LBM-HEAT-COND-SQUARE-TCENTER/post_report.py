@@ -91,9 +91,9 @@ TensorLBM 热 LBM（DDF：D2Q9 速度 + D2Q5 温度），BGK 碰撞 + 周期 str
 
 | 网格 | T_center (LBM) | 相对误差 vs 0.25 | 步数 | 稳态 |
 |---|---|---|---|---|
-| N=33 | {r33['T_center']:.10f} | {r33['rel_error']:.2e} | {r33['steps_run']} | {r33['steady_steps']} |
-| N=65 | {r65['T_center']:.10f} | {r65['rel_error']:.2e} | {r65['steps_run']} | {r65['steady_steps']} |
-| N=129 | {r129['T_center']:.10f} | {r129['rel_error']:.2e} | {r129['steps_run']} | {r129['steady_steps']} |
+| N=33 | {r33["T_center"]:.10f} | {r33["rel_error"]:.2e} | {r33["steps_run"]} | {r33["steady_steps"]} |
+| N=65 | {r65["T_center"]:.10f} | {r65["rel_error"]:.2e} | {r65["steps_run"]} | {r65["steady_steps"]} |
+| N=129 | {r129["T_center"]:.10f} | {r129["rel_error"]:.2e} | {r129["steps_run"]} | {r129["steady_steps"]} |
 
 **round-1 误差溯源**（偶数 N 的"中心"节点不在物理中心）：
 
@@ -121,9 +121,9 @@ TensorLBM 热 LBM（DDF：D2Q9 速度 + D2Q5 温度），BGK 碰撞 + 周期 str
 
 | 量 | 参考值 | 计算值 | 相对误差 | <3%? |
 |---|---|---|---|---|
-| T_center (N=65) | 0.25 | {r65['T_center']:.8f} | {r65['rel_error']*100:.4f}% | ✓ |
-| T_center (N=33) | 0.25 | {r33['T_center']:.8f} | {r33['rel_error']*100:.4f}% | ✓ |
-| T_center (N=129) | 0.25 | {r129['T_center']:.8f} | {r129['rel_error']*100:.4f}% | ✓ |
+| T_center (N=65) | 0.25 | {r65["T_center"]:.8f} | {r65["rel_error"] * 100:.4f}% | ✓ |
+| T_center (N=33) | 0.25 | {r33["T_center"]:.8f} | {r33["rel_error"] * 100:.4f}% | ✓ |
+| T_center (N=129) | 0.25 | {r129["T_center"]:.8f} | {r129["rel_error"] * 100:.4f}% | ✓ |
 
 **结论：PASS**。全部奇数网格 T_center 误差 <0.003% << 2% 容差（也 <3% 报告门槛）。
 参考值 0.25 经四重对称性+叠加原理独立验证正确；未改参考值/容差/测试。

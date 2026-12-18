@@ -30,7 +30,6 @@ nu_lower=0.36667, nu_upper=0.63333); REPORT.md section 2 (wall calibration).
 from __future__ import annotations
 
 import json
-import math
 import os
 import sys
 
@@ -89,8 +88,15 @@ def _solve_mixture_momentum_q(nu_profile: np.ndarray, y: np.ndarray) -> float:
     return float(np.sum(u) * dy)
 
 
-def _solve_viscous_coupled(nu1: float, nu2: float, tau1: float, tau2: float,
-                           rho1: np.ndarray, rho2: np.ndarray, y: np.ndarray) -> float:
+def _solve_viscous_coupled(
+    nu1: float,
+    nu2: float,
+    tau1: float,
+    tau2: float,
+    rho1: np.ndarray,
+    rho2: np.ndarray,
+    y: np.ndarray,
+) -> float:
     """Q_mix of the coupled 'viscous' two-component system.
 
     nu_sigma u_sigma'' + G + (u_visc - u_sigma)/tau_sigma = 0,
@@ -184,7 +190,9 @@ def test_viscous_coupling_bias_exceeds_5pct_at_m5():
     # use the model's steady-state alpha profile (sharp interface, rows 15-16)
     alpha = np.zeros_like(y)
     alpha[y < 15.0] = 1.0
-    alpha[(y >= 15.0) & (y < 16.0)] = 0.5 * (1 - np.tanh((y[(y >= 15.0) & (y < 16.0)] - 15.5) / 0.5))
+    alpha[(y >= 15.0) & (y < 16.0)] = 0.5 * (
+        1 - np.tanh((y[(y >= 15.0) & (y < 16.0)] - 15.5) / 0.5)
+    )
     alpha[y >= 16.0] = 0.0
     rho1 = RHO_HEAVY * alpha + RHO_LIGHT * (1 - alpha)
     rho2 = RHO_LIGHT * alpha + RHO_HEAVY * (1 - alpha)

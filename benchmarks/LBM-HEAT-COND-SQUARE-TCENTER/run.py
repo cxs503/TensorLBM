@@ -23,7 +23,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 import time
 from pathlib import Path
@@ -125,11 +124,13 @@ def run_heat_conduction(
         T_prev = T.clone()
 
         if step % report_every == 0 or step == steps_max:
-            T_history.append({
-                "step": step,
-                "max_dT": dT,
-                "T_center": T[ny // 2, nx // 2].item(),
-            })
+            T_history.append(
+                {
+                    "step": step,
+                    "max_dT": dT,
+                    "T_center": T[ny // 2, nx // 2].item(),
+                }
+            )
 
         # ── Steady-ststate check ──
         if dT < STEADY_THRESHOLD:
@@ -175,18 +176,27 @@ def main():
     parser.add_argument("--N", type=int, default=DEFAULT_N, help="Grid size (Nx=Ny); must be odd")
     parser.add_argument("--tau", type=float, default=DEFAULT_TAU_T, help="Thermal relaxation time")
     parser.add_argument("--steps", type=int, default=DEFAULT_STEPS, help="Max steps")
-    parser.add_argument("--out", type=str, default="runs/lbm_heat_cond_square_tcenter", help="Output directory")
+    parser.add_argument(
+        "--out", type=str, default="runs/lbm_heat_cond_square_tcenter", help="Output directory"
+    )
     parser.add_argument("--device", type=str, default="cpu", help="Compute device")
-    parser.add_argument("--dtype", type=str, default=DEFAULT_DTYPE, choices=["float32", "float64"],
-                        help="Compute dtype (float64 recommended: 1e-9 steady criterion is below the fp32 floor)")
+    parser.add_argument(
+        "--dtype",
+        type=str,
+        default=DEFAULT_DTYPE,
+        choices=["float32", "float64"],
+        help="Compute dtype (float64 recommended: 1e-9 steady criterion is below the fp32 floor)",
+    )
     args = parser.parse_args()
 
     if args.N % 2 == 0:
-        print(f"WARNING: N={args.N} is EVEN — the 'centre' node ({args.N//2},{args.N//2}) "
-              f"is at physical ({args.N/2/(args.N-1):.4f},{args.N/2/(args.N-1):.4f}), NOT (0.5,0.5). "
-              f"The exact solution there is not 0.25. Use odd N (e.g. 65) for a valid T_center check.")
+        print(
+            f"WARNING: N={args.N} is EVEN — the 'centre' node ({args.N // 2},{args.N // 2}) "
+            f"is at physical ({args.N / 2 / (args.N - 1):.4f},{args.N / 2 / (args.N - 1):.4f}), NOT (0.5,0.5). "
+            f"The exact solution there is not 0.25. Use odd N (e.g. 65) for a valid T_center check."
+        )
 
-    print(f"=== LBM-HEAT-COND-SQUARE-TCENTER ===")
+    print("=== LBM-HEAT-COND-SQUARE-TCENTER ===")
     print(f"Grid: {args.N}x{args.N}, tau_T={args.tau}, dtype={args.dtype}, device={args.device}")
     print(f"Reference T_center = {T_CENTER_REF}, tol = {REL_TOL}")
     print()
