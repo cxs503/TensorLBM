@@ -1,0 +1,29 @@
+{
+  "code": "LBM-DHC-RA1E5-UMAX",
+  "title": "de Vahl Davis 方腔自然对流 Ra=1e5 Pr=0.71 中心线最大水平速度 u_max 对标",
+  "physics": "D2Q9 水力 + D2Q5 热（Pr=0.71），Boussinesq 浮力 Guo 源，方腔 Ra=1e5 Pr=0.71，对标 de Vahl Davis 1983 Table 1 中心线最大水平速度（扩散尺度 u*H/alpha）。",
+  "params": {
+    "grid": "N=64 (primary) + N=128 (convergence check)",
+    "steps": "300000 (N=64) / 600000 (N=128)",
+    "extract": "u_max = max|u_x| on vertical centre-line, diffusion-scaled u*H/alpha",
+    "forcing": "Boussinesq buoyancy via Guo source",
+    "lattice": "D2Q9 hydraulic + D2Q5 thermal (Pr=0.71 exact via alpha=nu/Pr)",
+    "boundary": "no-slip isothermal vertical walls (half-way), adiabatic top/bottom",
+    "precision": "fp64"
+  },
+  "ref": [
+    {
+      "unit": "diffusion-scaled velocity (u*H/alpha)",
+      "value": 34.72,
+      "source": "de Vahl Davis, G. (1983) Int. J. Numer. Methods Fluids 3(3):249-264, Table 1 p.257 (Ra=1e5, Pr=0.71). Cross-checked in-repo: src/tensorlbm/conjugate_thermal/cases.py:41 (DE_VAHL_DAVIS).",
+      "locator": "de Vahl Davis 1983 Table 1 p.257; docs/REPORT_CASE_RAYLEIGH_BENARD_RA1E5.md line 25",
+      "quantity": "u_max (max horizontal velocity on vertical centre-line, diffusion scale u*H/alpha)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "u_max (diffusion-scaled)"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-DHC-RA1E5-UMAX/run.py --N 64 --steps 300000 --out runs/dhc_ra1e5_umax.json",
+  "compute_estimate": "~20 min CPU (2D 64x64, 300000 steps; N=128 convergence check ~80 min, submit to cluster queue)"
+}

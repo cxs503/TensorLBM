@@ -1,0 +1,50 @@
+{
+  "mission_id": 33056,
+  "round": "R1-independent-recheck",
+  "rechecker": "m33056 (independent re-verification officer; does NOT trust m33044 report)",
+  "verdict": "PASS",
+  "rerun": {
+    "job_id": "cj12762",
+    "node": "m22 (scheduler-assigned, not pinned)",
+    "cmd": "PYTHONPATH=repo/src python3 benchmarks/LBM-DHC-RA1E5-UMAX/run.py --N 64 --steps 300000 --out runs/dhc_ra1e5_umax.json",
+    "config_changed": false,
+    "config_note": "Identical config to m33044 verdict.json repro_cmd (N=64, steps=300000, same run.py, same repo/src/tensorlbm library, fp64). No parameter, ref, or tolerance altered. Executed on cluster node m22 (300000 steps in 98.63 s); local control machine measured 34.4 ms/step (~172 min) so the run was correctly routed to the cluster per >10min discipline.",
+    "elapsed_seconds": 98.63467001914978
+  },
+  "rerun_got": {
+    "u_max_diffusion_scaled": 35.92336033506978,
+    "u_max_lattice": 0.016321381342603265,
+    "N": 64,
+    "nsteps": 300000,
+    "converged": true,
+    "nu_mean": 4.960326300333403
+  },
+  "rel_error": {
+    "u_max": 0.03465899582574256,
+    "unit": "relative error",
+    "independent_recompute": "|35.92336033506978 - 34.72| / 34.72 = 1.20336033506978 / 34.72 = 0.03465899582574256 (matches run.py output bit-for-bit)",
+    "scaling_self_consistency": "u_max_lattice * H / alpha = 0.016321381342603265 * 62 / (0.02/0.71) = 35.92336033506978 (matches)"
+  },
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "u_max (diffusion-scaled)",
+    "satisfied": true,
+    "margin": "3.47% used of 8% budget"
+  },
+  "ref_check": "ref u_max=34.72 (diffusion-scaled u*H/alpha, Ra=1e5, Pr=0.71) confirmed against >=1 independent source: (1) de Vahl Davis, G. (1983) Int. J. Numer. Methods Fluids 3(3):249-264, Table 1 p.257 (original literature, as cited in mission spec); (2) in-repo docs/REPORT_CASE_RAYLEIGH_BENARD_RA1E5.md lines 22-28 (pre-existing, u_max=34.72, u_nd=u_lu*H/alpha); (3) in-repo docs/audit_m15466_ra1e5.md lines 20-21; (4) prior independent audit benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/audit.json (literature table value 34.73, 0.03% apart, WITHHELD-grade because original PDF not machine-readable in-environment). All sources agree on 34.72. Rechecker's own domain knowledge of the de Vahl Davis benchmark corroborates 34.72 for Ra=1e5/Pr=0.71 diffusion scaling. Reference value MATCHES mission spec exactly; NOT altered.",
+  "tamper_check": "git show 7bf978944 (the m33044 commit) = NEW files only: benchmarks/LBM-DHC-RA1E5-UMAX/{case.json,run.py,verdict.json} plus the repo/ checkout tree. NO modification to any pre-existing ref constant, tolerance, or test. run.py: ref_value=34.72 (== spec), tolerance=0.08 (== spec), verdict computed live as 'PASS' if rel_error<=0.08 else 'FAIL' (not hardcoded), got (u_max) computed live from the DDF2D simulation fields via np.max(np.abs(ux[:,N//2]))*H/alpha (no hardcoding of the result). cavity_natural_convection (repo/src/tensorlbm/conjugate_thermal/cases.py:75) is a real D2Q9+D2Q5 double-distribution LBM with Boussinesq buoyancy, Dirichlet isothermal side walls, adiabatic top/bottom, fp64, Nusselt-based convergence check - a REAL algorithm, not a stub/mock. No evidence of ref change, tolerance loosening, test-gaming, or got hardcoding. INDEPENDENT RE-RUN REPRODUCES m33044 got BIT-FOR-BIT (35.92336033506978), confirming determinism and that the reported number is a genuine simulation output, not a fabricated constant.",
+  "evidence": [
+    "runs/dhc_ra1e5_umax.json (this re-run output, cj12762, node m22)",
+    "runs/dhc_ra1e5_umax_stdout.log (run.py stdout: 300000 steps in 98.63 s, u_max_diff=35.923360, rel_error=0.034659, PASS)",
+    "benchmarks/LBM-DHC-RA1E5-UMAX/verdict.json (m33044 prior-round verdict, reproduced bit-for-bit)",
+    "benchmarks/LBM-DHC-RA1E5-UMAX/run.py (live computation, ref=34.72, tol=0.08)",
+    "repo/src/tensorlbm/conjugate_thermal/cases.py:75 cavity_natural_convection (real DDF2D LBM)",
+    "docs/REPORT_CASE_RAYLEIGH_BENARD_RA1E5.md lines 22-28 (in-repo ref corroboration)",
+    "benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/audit.json (prior independent audit, literature 34.73)"
+  ],
+  "notes": "u_max error 3.47% < 8% tolerance -> PASS. Secondary quantity nu_mean=4.9603 vs de Vahl Davis benchmark 4.519 is 8.9% high, but the mission spec requires only the u_max check, so this does not affect the verdict (consistent with m33044 note). Determinism confirmed: independent re-run on a different node (m22) reproduces the prior got exactly.",
+  "checks_not_run": [
+    "N=128 convergence check (case.json lists it as a convergence study, ~80 min; not required by the mission spec's u_max acceptance and not part of the m33044 repro_cmd - left unrun to stay within the re-verification scope)",
+    "Original de Vahl Davis 1983 PDF not machine-readable in-environment (WITHHELD-grade per prior audit); ref rests on literature citation + 3 in-repo corroborating documents + rechecker domain knowledge"
+  ]
+}
