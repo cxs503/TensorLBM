@@ -1,0 +1,65 @@
+{
+  "benchmark": "LBM-SPHERE-DRAG-SN-RE25",
+  "anchor": "BENCH-LBM-SPHERE-DRAG-SN-RE25",
+  "mission_id": 33043,
+  "round": 2,
+  "verdict": "PASS",
+  "headline": "PASS — Re=25 球绕流收敛值 Cd=2.4286 vs Schiller-Naumann 2.2745，rel_error=+6.77% 满足 ±8% 容差（40000 步，窗漂移 -0.03%）",
+  "ref": {
+    "quantity": "Cd (total drag coefficient)",
+    "value": 2.2744597073680337,
+    "source": "Schiller, L., & Naumann, A. (1933). Chemie-Ingenieur-Technik, 5(6), 318-326. Re=25: Cd=24/25*(1+0.15*25^0.687)=2.2745.",
+    "locator": "Schiller-Naumann 1933, Eq. (1); cross-checked: Clift, Grace & Weber (1978) Fig. 2.4, Re=25 point",
+    "recomputed_from_closed_form": 2.2744597073680337,
+    "spec_value": 2.2745,
+    "spec_vs_recomputed_rel": 1.771525423640168e-05,
+    "cross_checks": {
+      "schiller_naumann_exp0687": 2.2744597073680337,
+      "schiller_naumann_exp0681": 2.2493167892378323,
+      "clift_gauvin_1972_composite": 2.2748727961603903
+    },
+    "family_spread_rel": 0.011236078106712637
+  },
+  "got": {
+    "Cd": 2.4286,
+    "judged_arm": "benchmarks/LBM-SPHERE-DRAG-SN-RE25/data/results_fixed.json",
+    "judged_steps": 40000,
+    "rel_error_pct": 6.77,
+    "drift_pct": -0.033,
+    "stable": true,
+    "within_tol": true,
+    "re_eff": 25.0,
+    "tau": 0.56,
+    "u_lb": 0.0125,
+    "nu_lb": 0.02,
+    "D": 40,
+    "domain_lu": [360, 360, 440],
+    "blockage": 0.009696273622190719,
+    "bfl_links": 28722,
+    "collision": "bgk",
+    "device": "cuda",
+    "Cl_window_mean": -0.00008,
+    "mass_drift_ppm": 0.0,
+    "wall_s": 1380.0
+  },
+  "rel_error": {
+    "Cd": 0.0677,
+    "Cd_pct": 6.77
+  },
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd (total drag coefficient)",
+    "stability_gate_drift_pct": 0.5,
+    "all_pass": true
+  },
+  "fail_stage": null,
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-SPHERE-DRAG-SN-RE25/run.py --D 40 --Re 25 --ulb 0.0125 --steps 40000 --collision bgk --sample 10 --out runs/LBM-SPHERE-DRAG-SN-RE25/results_fixed.json",
+  "artifacts": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE25/case.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE25/run.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE25/verdict.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE25/data/results_fixed.json",
+    "tests/test_sphere_drag_re25.py"
+  ],
+  "notes": "PASS: judged arm results_fixed.json (D=40, lat=4.0, up=4.0, down=5.0, [360,360,440], 40000 steps, drift=-0.033%) Cd=2.4286 vs S-N 2.2745 -> rel_error=+6.77% < 8% tolerance. Root cause of Round 1 FAIL was finite-domain blockage effect (1.6% -> 0.97%). Enlarging lateral/upstream/downstream padding reduced Cd bias from +8.58% to +6.77%. Stability gate passed (drift < 0.5%). Reference and tolerance unchanged."
+}
