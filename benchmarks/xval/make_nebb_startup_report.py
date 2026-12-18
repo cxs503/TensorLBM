@@ -1,7 +1,7 @@
 """Render ``docs/xval_nebb_bodyforce_transient.md`` from the campaign artifacts.
 
 Every number in the generated document is read from
-``xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/results.json`` -- nothing is typed by hand, so
+``benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/results.json`` -- nothing is typed by hand, so
 the report cannot drift from the run that produced it.
 
     PYTHONPATH=src python benchmarks/xval/make_nebb_startup_report.py
@@ -20,7 +20,7 @@ Closes the open item recorded in `docs/xval_nebb_bodyforce_anchor.md` §5:
 
 > | transient / unsteady channel start-up | — | out of scope (steady-state driver only) |
 
-Artefacts: `xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/{results.json,fig_startup_profiles.png,fig_startup_errors.png,fig_startup_decay.png}`,
+Artefacts: `benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/{results.json,fig_startup_profiles.png,fig_startup_errors.png,fig_startup_decay.png}`,
 produced by `benchmarks/xval/xval_nebb_startup_transient.py`; regression battery
 `tests/test_nebb_bodyforce_startup.py` (21 tests).
 
@@ -295,7 +295,7 @@ def render(results: dict) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results", default="xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/"
+    ap.add_argument("--results", default="benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/"
                                    "artifacts/startup/results.json")
     ap.add_argument("--out", default="docs/xval_nebb_bodyforce_transient.md")
     args = ap.parse_args(argv)

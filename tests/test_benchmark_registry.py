@@ -19,6 +19,27 @@ class BenchmarkRegistryTests(unittest.TestCase):
         )
         return json.loads(result)["cases"]
 
+    def before_xval_root_retirement(self, path):
+        """Return bytes as recorded by ledgers that predate root retirement."""
+        data = (ROOT / path).read_bytes()
+        receipt = json.loads(
+            (
+                ROOT
+                / "docs/architecture/migrations/xval-root-retirement-2026-12-19.json"
+            ).read_text()
+        )
+        for edit in receipt["file_specific_path_rewrites"]:
+            if edit["path"] == str(path):
+                data = data.replace(
+                    edit["new_path"].encode(), edit["old_path"].encode()
+                )
+        edits = receipt["path_edits"] + receipt["content_path_rewrites"]
+        for edit in reversed(edits):
+            data = data.replace(
+                edit["new_path"].encode(), edit["old_path"].encode()
+            )
+        return data
+
     def test_published_manuals_and_archive_verdicts(self):
         records = self.registry("--json")
         self.assertEqual(len({row["id"] for row in records}), len(records))
@@ -796,7 +817,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 self.assertEqual(port_move["destination_sha256"], row["sha256"])
                 asset_path = port_move["destination"]
                 self.assertIn(asset_path, registered[0]["variants"][0]["source"])
-            data = (ROOT / asset_path).read_bytes()
+            data = self.before_xval_root_retirement(asset_path)
             self.assertEqual(len(data), row["size_bytes"])
             self.assertEqual(hashlib.sha256(data).hexdigest(), row["sha256"])
             self.assertEqual(
@@ -941,7 +962,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 row["canonical"],
                 row["compatibility_cli"],
             ):
-                raw = (ROOT / artifact["path"]).read_bytes()
+                raw = self.before_xval_root_retirement(artifact["path"])
                 self.assertEqual(len(raw), artifact["size_bytes"], artifact["path"])
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), artifact["sha256"])
                 blob = f"blob {len(raw)}\0".encode() + raw
@@ -962,7 +983,9 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertFalse((ROOT / old_audit_path).exists())
         self.assertIn(new_audit_path, variant["source"])
         self.assertEqual(
-            hashlib.sha256((ROOT / new_audit_path).read_bytes()).hexdigest(),
+            hashlib.sha256(
+                self.before_xval_root_retirement(new_audit_path)
+            ).hexdigest(),
             audit_entry["current_sha256"],
         )
         mpi_audit_updates = {row["path"]: row for row in mpi_audit["historical_path_updates"]}
@@ -970,7 +993,9 @@ class BenchmarkRegistryTests(unittest.TestCase):
         for report in mpi_round2["stable_reports"]:
             self.assertIn(report["path"], variant["documentation"])
             self.assertEqual(
-                hashlib.sha256((ROOT / report["path"]).read_bytes()).hexdigest(),
+                hashlib.sha256(
+                    self.before_xval_root_retirement(report["path"])
+                ).hexdigest(),
                 report["sha256"],
             )
         self.assertFalse((ROOT / graph_handoff["retired_legacy_directory"]).exists())
@@ -1109,20 +1134,22 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 entry = nebb_paths.pop(path)
                 self.assertEqual(entry["original_sha256"], expected_sha)
                 self.assertEqual(entry["original_git_blob"], original["original_git_blob"])
-                raw = (ROOT / entry["new_path"]).read_bytes()
+                raw = self.before_xval_root_retirement(entry["new_path"])
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), entry["candidate_sha256"])
                 for edit in reversed(entry["path_edits"]):
                     self.assertEqual(raw.count(edit["relocated"].encode()), 1)
                     raw = raw.replace(edit["relocated"].encode(), edit["original"].encode())
             elif path == nebb_handoff["published_report"]["path"]:
                 report = nebb_handoff["published_report"]
-                published = (ROOT / path).read_bytes()
+                published = self.before_xval_root_retirement(path)
                 self.assertEqual(hashlib.sha256(published).hexdigest(), report["candidate_sha256"])
                 raw = published[: report["original_size_bytes"]]
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), report["original_sha256"])
             elif path in mpi_round2_tools:
                 entry = mpi_round2_tools.pop(path)
-                raw = (ROOT / mpi_tools_by_path[path]["preserved_original"]).read_bytes()
+                raw = self.before_xval_root_retirement(
+                    mpi_tools_by_path[path]["preserved_original"]
+                )
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), entry["candidate"]["sha256"])
                 for edit in reversed(entry["path_edits"]):
                     after = edit["after"].encode()
@@ -1132,7 +1159,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 entry = mpi_audit_updates.pop(path)
                 self.assertEqual(entry["original_sha256"], expected_sha)
                 self.assertEqual(entry["original_git_blob"], original["original_git_blob"])
-                active = (ROOT / path).read_bytes()
+                active = self.before_xval_root_retirement(path)
                 self.assertEqual(hashlib.sha256(active).hexdigest(), entry["current_sha256"])
                 self.assertEqual(active.count(new_audit_path.encode()), entry["replacement_count"])
                 raw = active.replace(new_audit_path.encode(), old_audit_path.encode())
@@ -1142,7 +1169,9 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 self.assertEqual(entry["original_git_blob"], original["original_git_blob"])
                 current = entry["new_path"]
                 self.assertEqual(
-                    hashlib.sha256((ROOT / current).read_bytes()).hexdigest(),
+                    hashlib.sha256(
+                        self.before_xval_root_retirement(current)
+                    ).hexdigest(),
                     entry["current_sha256"],
                     current,
                 )
@@ -1150,7 +1179,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
             elif path in graph_paths:
                 entry = graph_paths.pop(path)
                 path = entry["new_path"]
-                raw = (ROOT / path).read_bytes()
+                raw = self.before_xval_root_retirement(path)
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), entry["candidate_sha256"], path)
                 self.assertEqual(len(raw), entry["candidate_size_bytes"], path)
                 for edit in reversed(entry["path_edits"]):
@@ -1164,7 +1193,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
                     path,
                 )
             else:
-                raw = (ROOT / path).read_bytes()
+                raw = self.before_xval_root_retirement(path)
             self.assertEqual(hashlib.sha256(raw).hexdigest(), expected_sha, path)
         self.assertFalse(mass_paths)
         self.assertFalse(method_paths)
@@ -1188,7 +1217,8 @@ class BenchmarkRegistryTests(unittest.TestCase):
         report = ledger["stable_report"]
         self.assertIn(report["path"], variant["documentation"])
         report_path = ROOT / report["path"]
-        report_bytes = report_path.read_bytes()
+        current_report_bytes = report_path.read_bytes()
+        report_bytes = self.before_xval_root_retirement(report["path"])
         original = report_bytes[: report["original"]["size_bytes"]]
         self.assertEqual(hashlib.sha256(original).hexdigest(), report["original"]["sha256"])
         self.assertEqual(len(ledger["entries"]), 4)
@@ -1205,7 +1235,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 self.assertEqual(json.loads(raw), [])
             else:
                 target = os.path.relpath(ROOT / row["new_path"], report_path.parent)
-                self.assertIn(f"]({target})", report_bytes.decode())
+                self.assertIn(f"]({target})", current_report_bytes.decode())
 
     def test_contact_angle_case_retains_all_archived_round_dependencies(self):
         (record,) = self.registry("--case", "xval:contact_angle_geodesic")
@@ -1257,10 +1287,10 @@ class BenchmarkRegistryTests(unittest.TestCase):
         by_id = {record["id"]: record for record in self.registry("--json")}
         mapping = {
             "development/verification/wall_order_parameter_wetting/historical_campaign": "xval:wall_order_parameter_wetting",
-            "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR": "xval:single_component_poiseuille_force_anchor",
-            "xval/XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING": "xval:pluggable_pseudopotential_guo_forcing",
+            "benchmarks/cross_validation/single_component_poiseuille_force_anchor/xval_history/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR": "xval:single_component_poiseuille_force_anchor",
+            "benchmarks/cross_validation/pluggable_pseudopotential_guo_forcing/xval_history/XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING": "xval:pluggable_pseudopotential_guo_forcing",
             "development/verification/pointwise_reference_regression/historical_campaign": "xval:pointwise_reference_regression",
-            "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME": "xval:linear_interpolated_bounce_back",
+            "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME": "xval:linear_interpolated_bounce_back",
         }
         fields = ("source", "config", "documentation", "reference_files", "results", "evidence")
         for path, owner in mapping.items():
@@ -1397,7 +1427,9 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 self.assertIn(entry["new_path"], registered)
                 if entry["old_path"] != entry["new_path"]:
                     self.assertNotIn(entry["old_path"], registered)
-                digest = hashlib.sha256((ROOT / entry["new_path"]).read_bytes()).hexdigest()
+                digest = hashlib.sha256(
+                    self.before_xval_root_retirement(entry["new_path"])
+                ).hexdigest()
                 expected_digest = entry["sha256"]
                 if update := shared_import_updates.get(entry["new_path"]):
                     self.assertEqual(update["original_sha256"], expected_digest)
@@ -1447,7 +1479,11 @@ class BenchmarkRegistryTests(unittest.TestCase):
             if update := shared_import_updates.get(path):
                 self.assertEqual(update["original_sha256"], expected)
                 expected = update["sha256"]
-            self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), expected, path)
+            self.assertEqual(
+                hashlib.sha256(self.before_xval_root_retirement(path)).hexdigest(),
+                expected,
+                path,
+            )
         self.assertFalse(relocated)
         self.assertFalse(replacements)
 
@@ -1649,7 +1685,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertEqual(fresh["fresh_run_count"], 21)
         self.assertFalse(fresh["all_declared_thresholds_pass"])
         for row in fresh["unchanged_original_assets"] + fresh["fresh_evidence"]:
-            data = (ROOT / row["path"]).read_bytes()
+            data = self.before_xval_root_retirement(row["path"])
             self.assertEqual(hashlib.sha256(data).hexdigest(), row["sha256"])
             self.assertEqual(len(data), row["size_bytes"])
         self.assertIn(str(fresh_ledger_path.relative_to(ROOT)), layer_variant["evidence"])
@@ -1826,7 +1862,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
             data = (ROOT / path).read_bytes()
             self.assertEqual(hashlib.sha256(data).hexdigest(), row["original_sha256"], path)
             self.assertEqual(len(data), row["size_bytes"], row["path"])
-        shim = "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/two_phase_only.py"
+        shim = "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/two_phase_only.py"
         self.assertEqual(
             assets[shim]["case_links"],
             [{"case_id": ledger["retained_existing_case_id"], "roles": ["evidence"]}],

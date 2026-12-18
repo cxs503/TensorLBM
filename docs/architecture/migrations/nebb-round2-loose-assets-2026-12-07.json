@@ -145,14 +145,14 @@
     }
   ],
   "published_report": {
-    "path": "xval/REPORT_XVAL_NEBB_BODYFORCE_R2.md",
+    "path": "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/REPORT_XVAL_NEBB_BODYFORCE_R2.md",
     "original_sha256": "42ecb00c7848caa0af10bcfef007e13861009959ecee7065c8316255642dc4c3",
     "candidate_sha256": "009c28f777e4247e606c8eb3092f4650015fc5d18c72f0a634337e0671bccfd9",
     "original_size_bytes": 6544,
     "original_bytes_preserved_as_prefix": true,
-    "immutable_original_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/xval/REPORT_XVAL_NEBB_BODYFORCE_R2.md"
+    "immutable_original_url": "https://github.com/cxs503/TensorLBM/blob/04e6c7bd042f15a5719c12b842a4a94622f49784/benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/REPORT_XVAL_NEBB_BODYFORCE_R2.md"
   },
-  "retained_later_report": "xval/REPORT_XVAL_NEBB_BODYFORCE_R3.md",
+  "retained_later_report": "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/REPORT_XVAL_NEBB_BODYFORCE_R3.md",
   "dependencies": {
     "canonical_solver": {
       "path": "src/tensorlbm/gpu_core_path.py",

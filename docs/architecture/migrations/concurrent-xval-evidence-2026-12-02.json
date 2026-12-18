@@ -32,7 +32,7 @@
   ],
   "archive_entries": [
     {
-      "active_path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/README.md",
+      "active_path": "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/README.md",
       "archive_path": "development/verification/nebb_bodyforce_pre_r8/artifacts/README.md",
       "owner": "xval:nebb_steady_followup_rounds",
       "prior_ledger": "remaining-xval-rounds-index-2026-11-28.json",
@@ -43,7 +43,7 @@
       "active_sha256_at_base": "802acda01d71fc226e72f68bef0290b31b55d59dea81178613396498ef0910cd"
     },
     {
-      "active_path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/corepath/result.json",
+      "active_path": "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/corepath/result.json",
       "archive_path": "development/verification/nebb_bodyforce_pre_r8/artifacts/corepath/result.json",
       "owner": "xval:nebb_steady_followup_rounds",
       "prior_ledger": "remaining-xval-rounds-index-2026-11-28.json",
@@ -54,7 +54,7 @@
       "active_sha256_at_base": "0cac6af97f90d217a011700a89275673870a787cabeeb9d55150360d7cfcb12e"
     },
     {
-      "active_path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/evidence.json",
+      "active_path": "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/evidence.json",
       "archive_path": "development/verification/nebb_bodyforce_pre_r8/artifacts/evidence.json",
       "owner": "xval:nebb_steady_followup_rounds",
       "prior_ledger": "remaining-xval-rounds-index-2026-11-28.json",
@@ -65,7 +65,7 @@
       "active_sha256_at_base": "b459424208e759914a0e342e53086715e86a0faedfe6b5e617f5f6a0d5260ada"
     },
     {
-      "active_path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_convergence.svg",
+      "active_path": "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_convergence.svg",
       "archive_path": "development/verification/nebb_bodyforce_pre_r8/artifacts/fig_convergence.svg",
       "owner": "xval:nebb_steady_followup_rounds",
       "prior_ledger": "remaining-xval-rounds-index-2026-11-28.json",
@@ -76,7 +76,7 @@
       "active_sha256_at_base": "d4d754e422a34d08b61666cfa564722560599af2a494eb92379e4232e074835d"
     },
     {
-      "active_path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_cross_arm.svg",
+      "active_path": "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_cross_arm.svg",
       "archive_path": "development/verification/nebb_bodyforce_pre_r8/artifacts/fig_cross_arm.svg",
       "owner": "xval:nebb_steady_followup_rounds",
       "prior_ledger": "remaining-xval-rounds-index-2026-11-28.json",
@@ -87,7 +87,7 @@
       "active_sha256_at_base": "d73ea9723ea03fd1fe19ca03641c15bbf8fb265bb34811eda7188320de3d45a6"
     },
     {
-      "active_path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_field.svg",
+      "active_path": "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_field.svg",
       "archive_path": "development/verification/nebb_bodyforce_pre_r8/artifacts/fig_field.svg",
       "owner": "xval:nebb_steady_followup_rounds",
       "prior_ledger": "remaining-xval-rounds-index-2026-11-28.json",
@@ -98,7 +98,7 @@
       "active_sha256_at_base": "f1691cce32b8a5a4c59028d97d79baa1c7b9e8b4d365ed4d32c2691fd0088ebd"
     },
     {
-      "active_path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_profile.svg",
+      "active_path": "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/fig_profile.svg",
       "archive_path": "development/verification/nebb_bodyforce_pre_r8/artifacts/fig_profile.svg",
       "owner": "xval:nebb_steady_followup_rounds",
       "prior_ledger": "remaining-xval-rounds-index-2026-11-28.json",
@@ -109,7 +109,7 @@
       "active_sha256_at_base": "dcd7c5e3ee690dadcc8521cf8847779281b8224450824c571b06203ba565e3c1"
     },
     {
-      "active_path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/r4_invariants.json",
+      "active_path": "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/r4_invariants.json",
       "archive_path": "development/verification/nebb_bodyforce_pre_r8/artifacts/r4_invariants.json",
       "owner": "xval:nebb_steady_followup_rounds",
       "prior_ledger": "remaining-xval-rounds-index-2026-11-28.json",
@@ -120,7 +120,7 @@
       "active_sha256_at_base": "fb93f3cb1b2af6892f83fd53113ab2c5fe5c8d03d1c4c1d0305a9ef9d4152228"
     },
     {
-      "active_path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/results.json",
+      "active_path": "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/results.json",
       "archive_path": "development/verification/nebb_bodyforce_pre_r8/artifacts/results.json",
       "owner": "xval:nebb_steady_followup_rounds",
       "prior_ledger": "remaining-xval-rounds-index-2026-11-28.json",
@@ -131,7 +131,7 @@
       "active_sha256_at_base": "e83ccd369e8719940be9465d74fc5ddc49dbe83883383c178eb961a447d4c226"
     },
     {
-      "active_path": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/repro_all.sh",
+      "active_path": "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/repro_all.sh",
       "archive_path": "development/verification/nebb_bodyforce_pre_r8/repro_all.sh",
       "owner": "xval:nebb_steady_followup_rounds",
       "prior_ledger": "remaining-xval-rounds-index-2026-11-28.json",
@@ -166,21 +166,21 @@
   ],
   "newly_associated_xval_paths": {
     "xval:nebb_steady_followup_rounds": [
-      "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/REPORT_R8.md",
-      "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/gate_check.json",
-      "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/run_provenance.json",
-      "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/gate_check.py",
-      "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/insert_verdict_m29164.py",
-      "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/make_provenance.py",
-      "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/make_report_r8.py",
-      "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/post_report_m29164.py"
+      "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/REPORT_R8.md",
+      "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/gate_check.json",
+      "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/run_provenance.json",
+      "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/gate_check.py",
+      "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/insert_verdict_m29164.py",
+      "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/make_provenance.py",
+      "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/make_report_r8.py",
+      "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/post_report_m29164.py"
     ],
     "xval:nebb_startup_transient": [
-      "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/results.json",
-      "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/figures.json",
-      "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_decay.svg",
-      "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_profiles.svg",
-      "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_errors.svg"
+      "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/results.json",
+      "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/figures.json",
+      "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_decay.svg",
+      "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_profiles.svg",
+      "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_errors.svg"
     ],
     "xval:allen_cahn_pressure_evolution_history": [
       "xval/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD/predeclared_m29176.json",
@@ -216,67 +216,67 @@
   },
   "scientific_acceptance": "not_evaluated",
   "associated_asset_fingerprints_at_base": {
-    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/REPORT_R8.md": {
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/REPORT_R8.md": {
       "sha256": "d9258dfaadf25a5a1c5c1e431d593b2b16c10d190c7d3d586a2eaa8d98147634",
       "git_blob": "1ca472f7dddc96f8faec096afe83a01cb5057bdf",
       "size_bytes": 16964
     },
-    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/gate_check.json": {
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/gate_check.json": {
       "sha256": "bada5abe2a4c3cacc3fa1eb3446a163cef31cae7036535897b7dbab550ebc81e",
       "git_blob": "b8251544623a187937cc4b46ca4c8efca6ac161a",
       "size_bytes": 748
     },
-    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/run_provenance.json": {
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/run_provenance.json": {
       "sha256": "8d7d77fdc5591a044e3174449be459d6e14e1228346b2bc20199c43058bb53d7",
       "git_blob": "e7589d93bf18416dd7895c8f30739164dc552970",
       "size_bytes": 2112
     },
-    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/gate_check.py": {
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/gate_check.py": {
       "sha256": "a0b3a7f16d08b53e726244e09d9abb870217247178944cdab9dbaeb0e0b6ae50",
       "git_blob": "81f3f460070df1a5c2ee2f73a9c4873093bd5e49",
       "size_bytes": 3160
     },
-    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/insert_verdict_m29164.py": {
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/insert_verdict_m29164.py": {
       "sha256": "f6aaffd0c27ff65f3c9d5c29f9b0ef224c91dc9bd84035b22a26916acc18f826",
       "git_blob": "c166bba33fc6cb701311ab69539ae8b8cba8a141",
       "size_bytes": 8136
     },
-    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/make_provenance.py": {
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/make_provenance.py": {
       "sha256": "666a54623488c40ad7e779f329c93a86a20212d827a2c61aae2f91db7d99b328",
       "git_blob": "9d7cd77873eeb70079cf1130b0dea2f823fc0d66",
       "size_bytes": 2887
     },
-    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/make_report_r8.py": {
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/make_report_r8.py": {
       "sha256": "a42a9d5b5dfb9fd48538ee0855ba917ae45c451a5b6aad8a39f2aac15831d42e",
       "git_blob": "09f8d6d92f8c13f7fa323c87a0b7c3cef71fdd11",
       "size_bytes": 21345
     },
-    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/post_report_m29164.py": {
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/post_report_m29164.py": {
       "sha256": "842612f0de4e8320727d90ecbea3e51801d7fd7713da6f6f6dd73cbcd2dd9f21",
       "git_blob": "d2c474ef60db0b8b73a8107a58de925535952b7d",
       "size_bytes": 6226
     },
-    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/results.json": {
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/results.json": {
       "sha256": "64d80a1dc0d1125ac721edd6c69a3d3d22a6b0a0ca80e4e6aadaf6a578f2b11a",
       "git_blob": "8bfe6151eb86847c2b9b202cce603f04c8038037",
       "size_bytes": 140267
     },
-    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/figures.json": {
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/figures.json": {
       "sha256": "650043c5d3f03566d7cede92f4bb13e05277e669fea4f4b5fb28c14bad192680",
       "git_blob": "5aadd1e3bde6515bb348451d68c1f4ecfb6ccfeb",
       "size_bytes": 606
     },
-    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_decay.svg": {
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_decay.svg": {
       "sha256": "5b641e6224bdb5d8a81f722984e467c959c425b184ba27b52a52c2501a86f4df",
       "git_blob": "c880dca2148a09f041feb600a6e402fdd9f29e09",
       "size_bytes": 104387
     },
-    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_profiles.svg": {
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_profiles.svg": {
       "sha256": "c92c705652ab3f48fb723a29358155751253df8fb58392f9017ca3f451aab2b4",
       "git_blob": "2badea9879ab5ed9f6af2f97da20b7ea42f7c3c8",
       "size_bytes": 107043
     },
-    "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_errors.svg": {
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/fig_startup_errors.svg": {
       "sha256": "ec9c6d0597166d37405f3efb9d95aeedd68aea8f579f89f587d799abfe57250f",
       "git_blob": "a8fd657dcc143e293568c30b10b197303ca61d0d",
       "size_bytes": 119640

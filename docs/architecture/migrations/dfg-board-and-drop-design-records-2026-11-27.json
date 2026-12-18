@@ -136,7 +136,7 @@
   },
   "deferred": [
     {
-      "directory": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY",
+      "directory": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY",
       "disposition": "retain entire directory; do not change analysis or synthesize missing raw evidence",
       "baseline": "actual main; CPU torch 2.15.0; all three runner --help commands exit 0; 15 oscillatory-cylinder and spin-up regression tests passed; R1/R2/R3 offline plot commands run in disposable snapshot, R1/R2 reanalysis complete; R3 analysis fails before relocation",
       "failed_entry": "r3/analyze_r3.py",
@@ -144,7 +144,7 @@
       "missing": "r3/runs/ raw results are not tracked; original reports also cite missing figures. No replacement derived plot or data committed. The earlier audit references a different untracked external worktree."
     },
     {
-      "directory": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S",
+      "directory": "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S",
       "disposition": "retain; strict evidence and live platform compatibility not complete",
       "baseline": "32 passed, 6 skipped, 2 xfailed on actual main, genuine CPU runtime; not a green scientific result",
       "missing": "r6 campaign raw artifact, R7 unexecuted cells, historic transient raw files (dated replay only), original corepath PNG; one live-solve test disabled by existing opt-in. P1 and P4 historical strict expected failures retained."

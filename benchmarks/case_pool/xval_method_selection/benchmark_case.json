@@ -29,7 +29,7 @@
     "development/verification/benchmark_method_selection/predeclared_v3.json"
   ],
   "documentation": [
-    "xval/DIFF_OSS_VS_TENSORLBM_ROUND2.md",
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/DIFF_OSS_VS_TENSORLBM_ROUND2.md",
     "docs/XVAL_LBM_BENCHMARK_METHOD_SELECTION.md",
     "docs/XVAL_LBM_ROUND2_METHOD_SELECTION.md",
     "docs/XVAL_LBM_METHOD_SELECTION_FIRST_EVIDENCE_REWORK.md",

@@ -1,8 +1,8 @@
 # Oscillating-cylinder mass analogue, historical rounds
 
-The [round 1 report](../../../xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/REPORT.md),
-[round 2 report](../../../xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/REPORT2.md)
-and [round 3 report](../../../xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/REPORT3.md)
+The [round 1 report](../../../benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/REPORT.md),
+[round 2 report](../../../benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/REPORT2.md)
+and [round 3 report](../../../benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/REPORT3.md)
 retain their published paths. The [archived working bundle](../../../development/verification/mass_analogue_inventory_rounds/)
 contains the tracked observations, analysis tools and reference inputs. The
 [round 3 audit](../../../docs/m29650/verdict_m23214.md) records the separate

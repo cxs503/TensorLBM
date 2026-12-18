@@ -4,7 +4,7 @@ Anchor
 ------
 ``XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY`` (OSS row ``oss_solutions`` 274,
 ``lssfau/walberla`` / ``GAP-LBM-MCMP-POISEUILLE``).  Round 1 of this anchor
-(``xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/``) validated a *frozen* phase
+(``benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/``) validated a *frozen* phase
 indicator and declared the resulting gap in its own report: *"Nothing here
 validates interface dynamics, coalescence or any flow with a non-zero normal
 velocity at the interface."*  The OSS row's borrowable piece is a phase-field

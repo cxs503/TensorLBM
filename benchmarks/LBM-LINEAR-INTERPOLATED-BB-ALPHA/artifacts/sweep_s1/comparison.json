@@ -4,14 +4,14 @@
    "value": 1e-10,
    "unit": "relative error",
    "source": "OSS pylbm LinearBounceBack exactness claim: with Lambda+*Lambda-=delta^2/2 and post-collision correction K_hat=1-alpha_hat, the scheme is exact to machine precision",
-   "locator": "pylbm/tests/test_linear_bounce_back.py::poiseuille (assert atol=1e-12*exact.max()); in-repo: xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V5.md",
+   "locator": "pylbm/tests/test_linear_bounce_back.py::poiseuille (assert atol=1e-12*exact.max()); in-repo: benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V5.md",
    "semantics": "upper bound (threshold), not a target value"
   },
   "l2_rel (BGK carrier)": {
    "value": 0.15,
    "unit": "relative error",
    "source": "owner acceptance line: l2_rel < 0.15 for BGK carrier (carrier is the limiting factor, not the closure)",
-   "locator": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/PREREG.md",
+   "locator": "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/PREREG.md",
    "semantics": "upper bound (threshold), not a target value"
   }
  },

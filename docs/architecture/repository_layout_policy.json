@@ -444,7 +444,6 @@
     "scripts",
     "src",
     "tests",
-    "tools",
-    "xval"
+    "tools"
   ]
 }

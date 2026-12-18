@@ -4,7 +4,7 @@
   "mission": 23124,
   "status": "predeclared",
   "written_before_any_measurement": true,
-  "round1_artifacts_stay_byte_frozen": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/{predeclared.json,posthoc_addendum.json,results.json,REPORT.md} are NOT modified by round 3. No round-1 threshold is relaxed, no round-1 FAIL is re-scored.",
+  "round1_artifacts_stay_byte_frozen": "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/{predeclared.json,posthoc_addendum.json,results.json,REPORT.md} are NOT modified by round 3. No round-1 threshold is relaxed, no round-1 FAIL is re-scored.",
   "gap_being_closed": "Round 1 declared, verbatim in its REPORT.md section 5: 'The phase indicator is frozen. ... Nothing here validates interface dynamics, coalescence or any flow with a non-zero normal velocity at the interface.' The OSS row's borrowable piece is a phase-field (Allen-Cahn) layered initialisation plus the variable-density equilibrium assembly, so the frozen indicator is a *simplification* of the OSS route, not the OSS route. Round 3 replaces the frozen indicator by an Allen-Cahn-evolved phase field (M2P-E) and measures what the simplification cost.",
   "alternatives": [
     "P1 frozen indicator (round-1 model M2P) - kept as the control arm at identical settings",

@@ -7,7 +7,7 @@
   "post_migration_root_count": 22,
   "new_outputs": {
     "examples/ibb_subcell_probe.py": "outputs/ibb_subcell.json",
-    "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/make_report_v3.py": "outputs/xval/linear-interpolated-bb-alpha-scheme/report_v3.json"
+    "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/make_report_v3.py": "outputs/xval/linear-interpolated-bb-alpha-scheme/report_v3.json"
   },
   "entries": [
     {

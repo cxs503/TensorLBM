@@ -1,7 +1,7 @@
 """Acceptance tests for the alpha-family linear interpolated bounce-back.
 
 Anchor ``XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME``.  The driver used here is
-the clean-room verifier ``xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v2.py``
+the clean-room verifier ``benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v2.py``
 (force-driven plane Poiseuille, d2Q9 TRT, ``Lambda+ Lambda- = delta^2/2``), so the
 assertions are made against the analytic solution of Bouzidi et al. (2001), not
 against a previously stored number.
@@ -86,7 +86,7 @@ def test_solid_node_collision_trap_is_documented() -> None:
     """The operator writes into solid cells; a collision there destroys the value.
 
     Demonstrated end-to-end (converged arms) by
-    ``xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v2_rc``
+    ``benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v2_rc``
     (``backend=prod`` vs ``backend=prod_collide``); here only the invariant that
     makes the trap possible is pinned: the operator output lives in solid cells.
     """

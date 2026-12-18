@@ -2,7 +2,7 @@
 
 **Anchor** `XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY` — OSS row `oss_solutions` 274
 (`lssfau/walberla` / `GAP-LBM-MCMP-POISEUILLE` / tag `no-mcmp-two-phase-only`).
-Full study `xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/REPORT.md`; numbers
+Full study `benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/REPORT.md`; numbers
 `results.json` (rendered, not hand-typed); driver `run_xval.py`; model
 `two_phase_only.py`; tests `tests/test_xval_no_mcmp_two_phase_only.py`.
 

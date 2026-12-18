@@ -74,7 +74,7 @@ it.  Note that this term is **not** a wall-normal-only correction: it is
 ``3 w_q rho_w c_qx u_wx`` for a wall moving in x, which is non-zero on the
 *diagonal* cut links just as much as on the axis link, so a wall-aligned channel
 with a sliding wall needs it too (measured: leaving it out puts an O(1) slip
-error on the wall value; see ``xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/
+error on the wall value; see ``benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/
 REPORT_V3.md``).  It is zero only for a wall at rest, which is why the historical
 two-branch operator could ignore it.
 

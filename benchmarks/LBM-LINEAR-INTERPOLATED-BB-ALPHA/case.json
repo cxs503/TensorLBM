@@ -19,14 +19,14 @@
       "unit": "relative error",
       "value": 1e-10,
       "source": "OSS pylbm LinearBounceBack exactness claim: with Lambda+*Lambda-=delta^2/2 and post-collision correction K_hat=1-alpha_hat, the scheme is exact to machine precision",
-      "locator": "pylbm/tests/test_linear_bounce_back.py::poiseuille; in-repo: xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V5.md",
+      "locator": "pylbm/tests/test_linear_bounce_back.py::poiseuille; in-repo: benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V5.md",
       "quantity": "l2_rel (BFL exactness)"
     },
     {
       "unit": "relative error",
       "value": 0.15,
       "source": "owner acceptance line: l2_rel < 0.15 for BGK carrier (carrier is the limiting factor, not the closure)",
-      "locator": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/PREREG.md",
+      "locator": "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/PREREG.md",
       "quantity": "l2_rel (BGK carrier)"
     }
   ],
@@ -62,7 +62,7 @@
     "stopping_rule": "The sweep is the full 2 x 7 x 3 x 4 = 168 arms; no threshold, delta or arm is dropped after inspecting results. Arms that produce non-finite values are reported as such (they are not re-run with different settings)."
   },
   "implementation": {
-    "harness": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py::run_case (V5 harness; Channel/collide/stream/reference_profile from verify_v4.py)",
+    "harness": "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py::run_case (V5 harness; Channel/collide/stream/reference_profile from verify_v4.py)",
     "operator": "tensorlbm.boundary.interpolated_bounce_back (production module: alpha_bfl / alpha_cli / post_collision_correction)",
     "entry": "benchmarks/LBM-LINEAR-INTERPOLATED-BB-ALPHA/run.py"
   }

@@ -203,7 +203,7 @@ honest failure, and the tests - a *ready-to-execute* round 2, not a concluded on
 
 ## 7 Repo vs OSS difference list + porting trade-offs
 
-Full table: `xval/DIFF_OSS_VS_TENSORLBM_ROUND2.md`. Summary:
+Full table: `benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/DIFF_OSS_VS_TENSORLBM_ROUND2.md`. Summary:
 
 | dimension | OSS (`Maarten-vd-Sande/lbm`) | TensorLBM (recorded selection) | porting verdict |
 |---|---|---|---|

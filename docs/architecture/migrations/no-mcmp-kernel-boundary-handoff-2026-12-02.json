@@ -34,7 +34,7 @@
   "registered_case_id": "xval:no_mcmp_kernel_boundary",
   "entries": [
     {
-      "old_path": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/run_kernel_boundary.py",
+      "old_path": "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/run_kernel_boundary.py",
       "new_path": "benchmarks/cross_validation/no_mcmp_kernel_boundary/run_kernel_boundary.py",
       "original_git_blob": "acc1505495616c108c748aac5d09c4eda7bf7826",
       "original_size_bytes": 13897,
@@ -43,7 +43,7 @@
       "byte_identical": false
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G1.json",
+      "old_path": "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G1.json",
       "new_path": "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/gates_G1.json",
       "original_git_blob": "826fa2129abd0dca5410ff9a7bdc71397dfdc8ef",
       "original_size_bytes": 1214,
@@ -52,7 +52,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G2.json",
+      "old_path": "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G2.json",
       "new_path": "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/gates_G2.json",
       "original_git_blob": "78d7eb25bf725888ac692e4b0783fb967ca0bfa4",
       "original_size_bytes": 268,
@@ -61,7 +61,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G3.json",
+      "old_path": "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G3.json",
       "new_path": "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/gates_G3.json",
       "original_git_blob": "b571aaa26176531c873400baf140c2dab6e2fcc0",
       "original_size_bytes": 1789,
@@ -70,7 +70,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G4.json",
+      "old_path": "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G4.json",
       "new_path": "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/gates_G4.json",
       "original_git_blob": "20fd3befefb0e8534547892fae05aac0c199b5bc",
       "original_size_bytes": 671,
@@ -79,7 +79,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G5.json",
+      "old_path": "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G5.json",
       "new_path": "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/gates_G5.json",
       "original_git_blob": "979b7ea03aeac33c86e1123c4fd66b3dbeec7ddd",
       "original_size_bytes": 1333,
@@ -88,7 +88,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G6.json",
+      "old_path": "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/gates_G6.json",
       "new_path": "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/gates_G6.json",
       "original_git_blob": "a0a93dc1bce7de8fd9bcf06c2049c55fcdd466cf",
       "original_size_bytes": 2868,
@@ -97,7 +97,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/results.json",
+      "old_path": "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/artifacts/kernel_boundary/results.json",
       "new_path": "benchmarks/cross_validation/no_mcmp_kernel_boundary/evidence/results.json",
       "original_git_blob": "980072c08a3a8b45887cb9a7994d92a7f2eca212",
       "original_size_bytes": 8669,

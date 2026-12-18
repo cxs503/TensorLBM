@@ -41,20 +41,20 @@
   ],
   "documentation": [
     "benchmarks/cross_validation/single_component_poiseuille_force_anchor/README.md",
-    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/REPORT.md",
-    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/CITATIONS.md"
+    "benchmarks/cross_validation/single_component_poiseuille_force_anchor/xval_history/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/REPORT.md",
+    "benchmarks/cross_validation/single_component_poiseuille_force_anchor/xval_history/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/CITATIONS.md"
   ],
   "reference_files": [
-    "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/CITATIONS.md"
+    "benchmarks/cross_validation/single_component_poiseuille_force_anchor/xval_history/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/CITATIONS.md"
   ],
   "references": [
     {
       "title": "FluidX3D reference provenance",
-      "source": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/CITATIONS.md"
+      "source": "benchmarks/cross_validation/single_component_poiseuille_force_anchor/xval_history/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/CITATIONS.md"
     },
     {
       "title": "Analytic plane Poiseuille reference",
-      "source": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/REPORT.md",
+      "source": "benchmarks/cross_validation/single_component_poiseuille_force_anchor/xval_history/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/REPORT.md",
       "section": "1"
     }
   ],

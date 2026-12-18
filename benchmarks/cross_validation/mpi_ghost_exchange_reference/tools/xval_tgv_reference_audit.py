@@ -21,7 +21,7 @@ Predeclared decision rule (fixed before the numbers were seen):
 
 Usage:
   PYTHONPATH=src python benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/xval_tgv_reference_audit.py --n 16 32 --steps 400 \
-      --out xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/audit/reference_audit.json
+      --out benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/audit/reference_audit.json
 """
 
 from __future__ import annotations

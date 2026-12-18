@@ -21,7 +21,7 @@ This module is the machine-enforced contract:
 * a solver-health arm for the external experimental anchor (Ghia et al. 1982,
   lid-driven cavity Re=100) that asserts the state stays finite.  That arm is
   marked ``xfail(strict=True)`` because the shipped cavity solver diverges
-  (see ``xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/README.md``); strict xfail
+  (see ``benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/README.md``); strict xfail
   means the gate turns red the moment it starts passing, forcing the case to
   be re-registered with its real error instead of silently staying trusted.
 
@@ -179,7 +179,7 @@ def test_lid_cavity_re100_state_stays_finite():
     pytest.xfail(
         "known defect: CavitySolver diverges (NaN) within ~40 steps for n=33 "
         "and n=65; Ghia accuracy claim therefore unverifiable -- see "
-        "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/README.md"
+        "benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/README.md"
     )
     from tensorlbm.verification.lid_driven_cavity.solver import CavityConfig, CavitySolver
 

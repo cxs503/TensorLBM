@@ -175,8 +175,8 @@
   },
   "retained_roots": {
     "xval": {
-      "candidate": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV",
-      "probe": "OMP_NUM_THREADS=1 GLOO_SOCKET_IFNAME=lo python xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py --only R2-product-n32-r4 --out <scratch>",
+      "candidate": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV",
+      "probe": "OMP_NUM_THREADS=1 GLOO_SOCKET_IFNAME=lo python benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py --only R2-product-n32-r4 --out <scratch>",
       "result": "Blocked before distributed time marching: ProcessGroupGloo socket initialization returned Operation not permitted. Retain all nine campaign paths.",
       "log_sha256": "3a2aacce247f66aadaae17ff223dca4e44eee90b094a21f060fb2296b7fdae65"
     },

@@ -14,7 +14,7 @@ the *schema* and the *numbers*, so the bundle cannot rot silently:
   path resolves inside the checkout** -- m29164: the transient (start-up)
   campaign used to be written to the git-ignored ``artifacts/...`` tree, so
   the judge resolved it to "missing" and downgraded the whole bundle to L1;
-  the campaign now writes into the tracked ``xval/<NODE>/artifacts/startup``
+  the campaign now writes into the tracked ``benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/<NODE>/artifacts/startup``
   tree and the dated replay keeps the record of the pre-move location;
 * implementation files are non-placeholder (>=40 code lines, no TODO /
   NotImplementedError / bare ``pass`` bodies);
@@ -82,7 +82,7 @@ def test_judge_keys_are_plain_paths_that_exist(ev, replay):
         "artifacts/xval_nebb_startup/figures.json",
     }
     # the transient campaign now lives in the tracked tree
-    startup = f"xval/{NODE}/artifacts/startup"
+    startup = f"benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/{NODE}/artifacts/startup"
     assert f"{startup}/results.json" in ev["run_artifacts"]
     assert f"{startup}/figures.json" in ev["run_artifacts"]
     recorded = {item["path"]: item for item in ev["run_artifacts_detail"]}
@@ -202,7 +202,7 @@ def test_transient_rows_recompute_from_series(ev):
     sample times, and ``decay_rate_theory`` from ``pi^2 nu / H^2``; the LBM arm
     itself is not re-integrated (that is the ``--no-rerun``-off path of the
     builder) so the test stays fast.  The campaign rows come from the tracked
-    ``xval/<NODE>/artifacts/startup/results.json`` (m29164), i.e. from the
+    ``benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/<NODE>/artifacts/startup/results.json`` (m29164), i.e. from the
     same artifact the judge resolves.
     """
     sys.path.insert(0, str(REPO / "src"))

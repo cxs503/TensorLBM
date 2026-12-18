@@ -15,7 +15,7 @@ for the two first-order-equivalent forcings (velocity_shift, edm).
 
 The test is deliberately small (128 x 4, a few thousand steps) so it runs in
 a couple of seconds; the production sweep lives in
-``xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/verify_r1/``.
+``benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/verify_r1/``.
 """
 
 from __future__ import annotations

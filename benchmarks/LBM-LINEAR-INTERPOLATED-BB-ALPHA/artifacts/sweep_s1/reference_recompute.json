@@ -15,7 +15,7 @@
    "verified": true
   },
   "owner_acceptance": {
-   "path": "/root/tp-agent/work/m31407/xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/PREREG.md",
+   "path": "/root/tp-agent/work/m31407/benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/PREREG.md",
    "sha256": "cc4444ee015199929aeec0242596d1619a09ca89a5b17f15722b281370756d7b",
    "matched_lines": [
     "  `u = momentum - F/2` (OSS convention) \u2014 acceptance `l2_rel < 0.15` (owner)."
@@ -23,7 +23,7 @@
    "verified": true
   },
   "in_repo_history": {
-   "path": "/root/tp-agent/work/m31407/xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V5.md",
+   "path": "/root/tp-agent/work/m31407/benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V5.md",
    "sha256": "899e09971b9b6238800caf9d045bea9875721bfb412612dbc40e44eb1cbb60cc",
    "note": "V1-V5 campaign: OSS machine-precision exactness not reproduced (best arm 1.6e-02); K_hat correction diverges for q<1/2."
   }

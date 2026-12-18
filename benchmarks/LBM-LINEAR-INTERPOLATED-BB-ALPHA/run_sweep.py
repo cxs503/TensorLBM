@@ -9,7 +9,7 @@ import time
 import torch
 
 sys.path.insert(0, "src")
-sys.path.insert(0, "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME")
+sys.path.insert(0, "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME")
 
 from verify_v4 import Channel, collide, equilibrium, moments, reference_profile, stream
 

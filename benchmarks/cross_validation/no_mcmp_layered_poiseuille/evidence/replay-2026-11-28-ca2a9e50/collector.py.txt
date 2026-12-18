@@ -2,7 +2,7 @@ import concurrent.futures as cf
 import json, os, platform, pathlib, sys, datetime, subprocess
 root=pathlib.Path.cwd()
 out=pathlib.Path('/tmp/tlbm-1622-matrix')
-case=root/'xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY'
+case=root/'benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY'
 sys.path.insert(0,str(case))
 import run_xval
 import torch

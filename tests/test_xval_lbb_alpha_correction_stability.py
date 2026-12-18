@@ -2,7 +2,7 @@
 
 Anchor ``XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME`` (mission m23306).
 
-Two behaviours measured in ``xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V5.md``
+Two behaviours measured in ``benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V5.md``
 §3.2 are pinned here on a force-driven plane Poiseuille channel driven through the
 *production* operator:
 

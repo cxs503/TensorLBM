@@ -46,7 +46,7 @@ External anchors used by the gate (recorded per case in `results.json`):
   contract (every case anchored, every threshold ≤ 15 %), assertion semantics
   (NaN/±inf must fail), a real analytic-anchor run (Poiseuille < 2 %), and a
   strict-xfail health arm for the diverging cavity.
-* **Entry** — `xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py` (this
+* **Entry** — `benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py` (this
   directory): executes the cases, writes `results.json` / `kpi.csv` /
   `sensitivity.json` / `provenance.json` + figures, exits 0 iff all pass.
 * **CI** — `.github/workflows/ci.yml` step "Run anchor xval gate" runs the
@@ -149,8 +149,8 @@ amplitude err 0.039 %, phase err 0.087 %; pipe R=10.5 → R=16.5 amplitude err
 * **Reproduction**:
 
 ```bash
-PYTHONPATH=src python3 xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py \
-    --cases fast --out xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/artifacts
+PYTHONPATH=src python3 benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py \
+    --cases fast --out benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/artifacts
 # exit 0 iff all 5 cases pass; ~2.5 min single-threaded
 make xval-gate   # equivalent
 ```

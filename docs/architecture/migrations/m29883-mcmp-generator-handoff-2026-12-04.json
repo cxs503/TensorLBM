@@ -55,7 +55,7 @@
     "scripts": "Active scripts and published entry points need further ownership and compatibility review.",
     "models": "The published checkpoint has a recorded strict-load receipt. The original inference channel data and retrieval compatibility remain open.",
     "xval_r2_selective_ghost": {
-      "command": "OMP_NUM_THREADS=1 GLOO_SOCKET_IFNAME=lo python xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py --only R2-product-n32-r4 --out <scratch>",
+      "command": "OMP_NUM_THREADS=1 GLOO_SOCKET_IFNAME=lo python benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py --only R2-product-n32-r4 --out <scratch>",
       "status": "blocked_before_time_marching",
       "reason": "Gloo TCP device creation returned Operation not permitted.",
       "log_sha256": "409960192b59679cd7f65adf02f575e6c16f096b452c9e47b09c9adac9d2424a"

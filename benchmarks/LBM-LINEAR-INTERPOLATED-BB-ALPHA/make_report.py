@@ -151,7 +151,7 @@ def build_markdown(
     A("")
     A(
         "**不另起炉灶**：时间推进、通道几何、碰撞与参考剖面直接复用仓内 V5 试验台 "
-        "`xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py`（其 `Channel`/"
+        "`benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py`（其 `Channel`/"
         "`collide`/`stream`/`reference_profile` 来自 `verify_v4.py`）；壁面算子为**生产模块** "
         "`tensorlbm.boundary.interpolated_bounce_back`（`alpha_bfl`/`alpha_cli`/"
         "`post_collision_correction`）。本单只新增：扫描网格、参考值独立复算、对照与判定、图。"

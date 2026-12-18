@@ -59,9 +59,22 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         for old_path in ledger["retired_top_level_directories"] + ledger["retired_root_files"]:
             self.assertFalse((REPO / old_path).exists(), old_path)
         roots = sorted(
-            path.name for path in REPO.iterdir() if path.is_dir() and path.name != ".git"
+            {name.split("/", 1)[0] for name in subprocess.check_output(
+                ["git", "-c", "core.quotepath=false", "ls-files", "-z"],
+                cwd=REPO,
+                text=True,
+            ).split("\0") if "/" in name}
         )
-        self.assertEqual(roots, ledger["candidate_top_level_directories"])
+        later = json.loads(
+            (LEDGER_PATH.parent / "xval-root-retirement-2026-12-19.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        expected_roots = sorted(
+            set(ledger["candidate_top_level_directories"])
+            - set(later["retired_top_level_directories"])
+        )
+        self.assertEqual(roots, expected_roots)
 
         candidate_tree = subprocess.check_output(["git", "write-tree"], cwd=REPO, text=True).strip()
         for row in ledger["tree_moves"]:
@@ -111,6 +124,119 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         }
         self.assertEqual(rows, expected)
         self.assertFalse(ledger["verification"]["source_or_algorithm_change"])
+        self.assertFalse(ledger["verification"]["scientific_replay"])
+        self.assertEqual(ledger["verification"]["scientific_acceptance"], "not_evaluated")
+
+    def test_xval_root_retirement_preserves_assets_and_rewrites_only_paths(self):
+        path = LEDGER_PATH.parent / "xval-root-retirement-2026-12-19.json"
+        ledger = json.loads(path.read_text(encoding="utf-8"))
+        source = ledger["source_main_commit"]
+
+        self.assertEqual(
+            subprocess.check_output(["git", "rev-parse", f"{source}^{{tree}}"], cwd=REPO, text=True).strip(),
+            ledger["source_main_tree"],
+        )
+        self.assertEqual(
+            subprocess.check_output(["git", "rev-parse", f"{source}:xval"], cwd=REPO, text=True).strip(),
+            ledger["source_xval_tree"],
+        )
+        self.assertFalse((REPO / "xval").exists())
+        roots = sorted(
+            {name.split("/", 1)[0] for name in subprocess.check_output(
+                ["git", "-c", "core.quotepath=false", "ls-files", "-z"],
+                cwd=REPO,
+                text=True,
+            ).split("\0") if "/" in name}
+        )
+        self.assertEqual(roots, ledger["candidate_top_level_directories"])
+
+        reverse_edits = sorted(
+            (
+                (item["new_path"], item["old_path"])
+                for item in ledger["path_edits"] + ledger["content_path_rewrites"]
+            ),
+            key=lambda item: len(item[0]),
+            reverse=True,
+        )
+        self.assertEqual(len(ledger["entries"]), 177)
+        self.assertEqual(sum(item["source_bytes"] for item in ledger["entries"]), 3223902)
+        for item in ledger["entries"]:
+            self.assertFalse((REPO / item["old_path"]).exists(), item["old_path"])
+            current = (REPO / item["new_path"]).read_bytes()
+            original = subprocess.check_output(
+                ["git", "show", f"{source}:{item['old_path']}"], cwd=REPO
+            )
+            self.assertEqual(len(original), item["source_bytes"])
+            self.assertEqual(hashlib.sha256(original).hexdigest(), item["source_sha256"])
+            self.assertEqual(len(current), item["current_bytes"])
+            self.assertEqual(hashlib.sha256(current).hexdigest(), item["current_sha256"])
+            self.assertEqual(
+                subprocess.check_output(
+                    ["git", "rev-parse", f"{source}:{item['old_path']}"], cwd=REPO, text=True
+                ).strip(),
+                item["source_git_blob"],
+            )
+            if item["byte_identical"]:
+                self.assertEqual(current, original)
+            else:
+                normalized = current.decode("utf-8")
+                for edit in ledger["file_specific_path_rewrites"]:
+                    if edit["path"] != item["new_path"]:
+                        continue
+                    self.assertEqual(normalized.count(edit["new_path"]), edit["count"])
+                    normalized = normalized.replace(edit["new_path"], edit["old_path"])
+                for new, old in reverse_edits:
+                    normalized = normalized.replace(new, old)
+                self.assertEqual(normalized.encode("utf-8"), original, item["new_path"])
+
+        missing = set()
+        newly_broken = []
+        for item in ledger["entries"]:
+            current_path = REPO / item["new_path"]
+            if current_path.suffix.lower() != ".md":
+                continue
+            for target in re.findall(
+                r"!?\[[^\]]*\]\(([^)]+)\)", current_path.read_text(errors="replace")
+            ):
+                local = target.strip().split("#", 1)[0].split(" ", 1)[0].strip("<>")
+                if not local or urlsplit(local).scheme:
+                    continue
+                if (current_path.parent / local).exists():
+                    continue
+                missing.add((item["new_path"], target))
+                old_target = os.path.normpath(
+                    os.path.join(os.path.dirname(item["old_path"]), local)
+                )
+                if subprocess.run(
+                    ["git", "cat-file", "-e", f"{source}:{old_target}"],
+                    cwd=REPO,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    check=False,
+                ).returncode == 0:
+                    newly_broken.append((item["new_path"], target))
+        link_receipt = ledger["verification"]["markdown_links"]
+        self.assertFalse(newly_broken)
+        self.assertEqual(link_receipt["newly_broken"], 0)
+        self.assertEqual(
+            missing,
+            {tuple(item) for item in link_receipt["preexisting_missing_asset_links"]},
+        )
+        self.assertEqual(len(missing), link_receipt["preexisting_missing_assets"])
+
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            rows = {
+                row["old_path"].rstrip("/"): row["new_path"].rstrip("/")
+                for row in csv.DictReader(stream)
+                if row["verification"] == path.relative_to(REPO).as_posix()
+            }
+        expected = {
+            item["old_path"].rstrip("/"): item["new_path"].rstrip("/")
+            for item in ledger["campaign_moves"]
+        }
+        self.assertEqual(rows, expected)
+        self.assertFalse(ledger["verification"]["source_or_algorithm_change"])
+        self.assertFalse(ledger["verification"]["numeric_result_change"])
         self.assertFalse(ledger["verification"]["scientific_replay"])
         self.assertEqual(ledger["verification"]["scientific_acceptance"], "not_evaluated")
 

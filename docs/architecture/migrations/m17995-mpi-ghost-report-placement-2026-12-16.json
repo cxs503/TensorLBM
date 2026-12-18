@@ -47,7 +47,7 @@
   },
   "retained_files": [
     {
-      "path": "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/results.json",
+      "path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/results.json",
       "git_mode": "100644",
       "git_blob": "5dbac403f8731410f2d059e5bacb9391e297aad8",
       "sha256": "f392d74e4866221283ea3fe396aaf5334583df5e609453c8c1b19b3d6eaf7ace",
@@ -76,17 +76,17 @@
     "default_output": "outputs/historical/m17995/",
     "dependencies": [
       "Python standard library",
-      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/results.json"
+      "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/results.json"
     ],
     "retained_reducer_inputs_missing": [
-      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/decomposed_*.pt",
-      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/fields_*.pt"
+      "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/decomposed_*.pt",
+      "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/fields_*.pt"
     ],
     "missing_original_figure_inputs": [
-      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/figs/fig1_tgv_decay.png",
-      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/figs/fig2_error_vs_analytic.png",
-      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/figs/fig3_transport_cost.png",
-      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/figs/fig4_field_identity.png"
+      "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/figs/fig1_tgv_decay.png",
+      "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/figs/fig2_error_vs_analytic.png",
+      "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/figs/fig3_transport_cost.png",
+      "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/figs/fig4_field_identity.png"
     ],
     "reference_scan": "Only the published report generator attribution and self references use the original script path. No call sites were found on this base."
   },

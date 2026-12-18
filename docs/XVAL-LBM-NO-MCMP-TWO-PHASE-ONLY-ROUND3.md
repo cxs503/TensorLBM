@@ -4,7 +4,7 @@ _Anchor_ `XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY` (OSS row `oss_solutions` 274, `lssfau
 
 _Mission_ 23124 - round 3 closes the gap that round 1 declared in its own limitations section.
 
-Every number below is rendered from [the archived run JSON](../benchmarks/cross_validation/no_mcmp_phase_field_round3/evidence/results_round3.json); every threshold is read from `docs/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY-ROUND3-predeclared.json`, which was written before the first run. Round-1 artifacts (`xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/*`) are untouched by this round.
+Every number below is rendered from [the archived run JSON](../benchmarks/cross_validation/no_mcmp_phase_field_round3/evidence/results_round3.json); every threshold is read from `docs/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY-ROUND3-predeclared.json`, which was written before the first run. Round-1 artifacts (`benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/*`) are untouched by this round.
 
 ## 1. Case: what the downgrade actually simplifies
 
@@ -34,7 +34,7 @@ Geometry and parameters (identical to round 1 so the arms are comparable):
 
 1. **The advection term is verified first, without the LBM in the loop.** The velocity field is the solenoidal linear shear `u_x = gamma (y - y_c)`, `u_y = 0`, the relaxation is switched off (`M = 0`), and the initial interface `y_int(x)` is periodic in `x`. The exact solution of `dphi/dt + div(phi u) = 0` then carries the interface along the characteristic, `phi(x,y,t) = phi0((x - gamma (y-y_c) t) mod Lx, y)`, so the measured error is the discretisation error of the advection term alone and the observed order is a property of the scheme, not of the reference.
 2. **The coupled arm is run twice through the same code path**, once with `evolve=False` (round-1 frozen indicator - the control) and once with `evolve=True` (Allen-Cahn indicator), at identical `ny`, force, viscosity ratio, width and stopping rule. The difference between the two arms is therefore exactly the cost of unfreezing the interface.
-3. **The reference is the same 4x4 solved two-layer Stokes problem as round 1** (`xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/two_phase_only.py`, imported, not re-implemented), whose wall/continuity/stress residuals are reported per arm.
+3. **The reference is the same 4x4 solved two-layer Stokes problem as round 1** (`benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/two_phase_only.py`, imported, not re-implemented), whose wall/continuity/stress residuals are reported per arm.
 
 ## 3. Results
 

@@ -36,7 +36,7 @@ is exactly the class of verification debt this case closes:
       does not use the lattice solver at all).
 
 All gates are pure functions returning JSON-friendly dicts so the driver
-(``xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/run_xval.py``) and the regression tests
+(``benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/run_xval.py``) and the regression tests
 (``tests/test_xval_no_mcmp_two_phase.py``) execute exactly the same code.
 
 Conventions (this library, D2Q9, lattice units, ``cs2 = 1/3``)

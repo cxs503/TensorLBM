@@ -1,4 +1,4 @@
-"""Tests for xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION.
+"""Tests for benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION.
 
 Guards the *cross-validation* itself (not the physics benchmark, which lives in
 ``benchmarks/verified/laplace_droplet``):

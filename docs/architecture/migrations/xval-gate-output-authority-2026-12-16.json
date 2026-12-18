@@ -42,8 +42,8 @@
       "candidate_sha256": "88c90040c7754223f99678c79ffe3083010d9b1f6007139606f6c84890042058"
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py",
-      "new_path": "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py",
+      "old_path": "benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py",
+      "new_path": "benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py",
       "mode": "100644",
       "original_git_blob": "271f439748b3b15d353bb7d69e74f3bd86f63d20",
       "original_sha256": "173863ee1336fe48e0d2125705c7e5449884b7ca0e13d48c8f4fd237cba9c38e",
@@ -69,9 +69,9 @@
   "compatibility": {
     "maintained_entry": "benchmarks/cross_validation/xval_machine_assertion_gate/run_xval.py",
     "maintained_default": "outputs/xval_machine_assertion_gate",
-    "legacy_entry": "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py",
-    "legacy_default": "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/artifacts",
-    "legacy_guide": "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/README.md",
+    "legacy_entry": "benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py",
+    "legacy_default": "benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/artifacts",
+    "legacy_guide": "benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/README.md",
     "explicit_ci_output": "artifacts/ci/xval_gate",
     "retained_root_reason": "The historical guide URL and forwarding command remain available. Only the legacy command uses the old default location."
   },

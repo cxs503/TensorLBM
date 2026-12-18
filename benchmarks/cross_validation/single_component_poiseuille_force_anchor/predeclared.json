@@ -119,7 +119,7 @@
     "repo_modules_used": "tensorlbm.channel_kernel_numpy (D3Q19, equilibrium/macroscopic/collide/stream/bounce_back_walls/apply_body_force/step), tensorlbm.boundary.wall_model.guo_body_force_d3q19 (cited, cross-checked)",
     "oss_source": "ProjectPhysX/FluidX3D, master branch, files fetched through the GitHub contents API on 2026-11-13: src/kernel.cpp (203478 B), src/lbm.cpp (83381 B), src/defines.hpp (7226 B); default configuration #define SRT, D2Q9 disabled in defines.hpp, #define VOLUME_FORCE required for the volume-force block",
     "runtime": "python3 + numpy + matplotlib, float64, CPU, single process",
-    "artifacts": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/{oss_src_cache/,results.json,figures/*.png,REPORT.md}"
+    "artifacts": "benchmarks/cross_validation/single_component_poiseuille_force_anchor/xval_history/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR/{oss_src_cache/,results.json,figures/*.png,REPORT.md}"
   },
 
   "analysis": "For every arm x (ny, tau, u_target) report the predeclared metrics against the closed-form reference; report the 2x2 factorial main effects (forcing effect at fixed path, path effect at fixed forcing) and their interaction; report convergence order from the ny sweep and the Ma^2 scaling from the force sweep; every pass/fail is decided by the predeclared thresholds above, and no threshold is changed after the results are seen. Errors > 15 % are reported as unacceptable per the owner standard.",

@@ -34,35 +34,35 @@
   "case_id": "xval:mpi_ghost_exchange_reference",
   "entries": [
     {
-      "old_path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/artifacts/local_arms.json",
+      "old_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/artifacts/local_arms.json",
       "new_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/local_runs/local_arms.json",
       "size_bytes": 9753,
       "sha256": "5769a289d5f24da19d18c65b07b266928bd41ed0f05156baa880f0abc27ad6d0",
       "git_blob": "0c445c0baec1065f13d999fee56d62e3303e916e"
     },
     {
-      "old_path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/artifacts/local_ladder.json",
+      "old_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/artifacts/local_ladder.json",
       "new_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/local_runs/local_ladder.json",
       "size_bytes": 5683,
       "sha256": "1a9951fabf68487bbbd9811ed600f0e33e3a066d2c3bef64336b35ff38fa01c6",
       "git_blob": "12bb84a427fe43089f45738dfd9420f502d8e8c6"
     },
     {
-      "old_path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/figures.json",
+      "old_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/figures.json",
       "new_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/figures.json",
       "size_bytes": 387399,
       "sha256": "51a40f5e8de96826d5117eb3cc8abbbd7bdc92ba0adade45621fbbf93e65e6eb",
       "git_blob": "a8c6fe87c971aa1821e8c32a0083e7ab4be6bc0a"
     },
     {
-      "old_path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/report_payload.json",
+      "old_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/report_payload.json",
       "new_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/report_payload.json",
       "size_bytes": 10563,
       "sha256": "36ac2db1d3677687995585e4f24bc46675dd10b2e3290a1248e13cd832d2a708",
       "git_blob": "d8304cfc1ea5799b6fc2fe8312b02ee40e2ec116"
     },
     {
-      "old_path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/predeclared.json",
+      "old_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/predeclared.json",
       "new_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/predeclared.json",
       "size_bytes": 8102,
       "sha256": "3a27204b0bbb3693ea88e35266ad6eeaac46bbde15fa220c82c2b8590e9b4148",
@@ -71,13 +71,13 @@
   ],
   "stable_reports": [
     {
-      "path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/REPORT.md",
+      "path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/REPORT.md",
       "size_bytes": 11496,
       "sha256": "fefe2be30da4ce8a541bc9918fb534765d9234f403ab53b10e6653414fa7990d",
       "git_blob": "52d966478d093d49484ae84811559f2801a5bf70"
     },
     {
-      "path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/DIFF_OSS_VS_TENSORLBM_R2.md",
+      "path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/DIFF_OSS_VS_TENSORLBM_R2.md",
       "size_bytes": 6083,
       "sha256": "3bd201aa8bc2c3cfcb84fc550d99ad4ca4bc9d5ef891d4a94662a598fd097035",
       "git_blob": "ba90a24a2de76ab03c998f5035f045751471df0b"
@@ -86,7 +86,7 @@
   "compatibility": {
     "entry_points": [
       {
-        "path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py",
+        "path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py",
         "original": {
           "size_bytes": 14673,
           "sha256": "5f655f90d7e14945b8712594d820036ac6f491f98c7d5370bcce6006051dc23c",
@@ -105,7 +105,7 @@
         ]
       },
       {
-        "path": "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/make_artifacts.py",
+        "path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/make_artifacts.py",
         "original": {
           "size_bytes": 25208,
           "sha256": "8b7d67298796acccf367741672d9cbd9f1ae74d92424ae5d01629cc13298bcef",

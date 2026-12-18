@@ -19,7 +19,7 @@ pinned independently of the anchor.
 
 Usage
 -----
-    python xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py --out artifacts
+    python benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py --out artifacts
     python .../run_xval.py --only R2-lin-u001 --only R2-product-n32-r4
 
 ``--out`` receives ``results.json``, ``table.csv``, ``gates.json`` and (optionally,

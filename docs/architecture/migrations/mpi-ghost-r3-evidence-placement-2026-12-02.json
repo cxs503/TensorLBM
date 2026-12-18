@@ -34,7 +34,7 @@
   "case_id": "xval:mpi_ghost_exchange_reference",
   "entries": [
     {
-      "old_path": "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/artifacts/test_run_r3.txt",
+      "old_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/artifacts/test_run_r3.txt",
       "new_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m29172-r3/test_run_r3.txt",
       "size_bytes": 281,
       "sha256": "c4d1688aa8d993d72f5a70e5b2face9b3b8b8b5eabfd439d17cefe953a73864a",
@@ -42,7 +42,7 @@
       "git_blob": "b66fe58ca16812e6d7413a31217ba76604e50127"
     },
     {
-      "old_path": "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/artifacts/r3_n32_r2/figures.json",
+      "old_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/artifacts/r3_n32_r2/figures.json",
       "new_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m29172-r3/r3_n32_r2/figures.json",
       "size_bytes": 2,
       "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
@@ -50,7 +50,7 @@
       "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
     },
     {
-      "old_path": "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/artifacts/r3_n32_r2/results.json",
+      "old_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/artifacts/r3_n32_r2/results.json",
       "new_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m29172-r3/r3_n32_r2/results.json",
       "size_bytes": 7240,
       "sha256": "e5b46f46618a4b4902fa695fc9e9ca928b02402096d7554bf281768e02944653",
@@ -58,7 +58,7 @@
       "git_blob": "fe8e06380a544f73362cba5ad7115be5234fecb7"
     },
     {
-      "old_path": "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/artifacts/r3_n32_r2/table.csv",
+      "old_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/artifacts/r3_n32_r2/table.csv",
       "new_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m29172-r3/r3_n32_r2/table.csv",
       "size_bytes": 638,
       "sha256": "4a90655f4bad9eb0adf8ca100b920564df67bd3004f60e50cd2aec85ea857671",
@@ -67,7 +67,7 @@
     }
   ],
   "stable_report": {
-    "path": "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/REPORT_R3.md",
+    "path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/REPORT_R3.md",
     "original": {
       "size_bytes": 5626,
       "sha256": "85148bf4949617ecb88511270d81c0227a015265cf1440ef0bc47f4bcbfe0819",
@@ -81,7 +81,7 @@
     "dependencies": [
       "PyTorch distributed Gloo",
       "src/tensorlbm/xval_mpi_ghost_fused",
-      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/predeclared.json"
+      "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/predeclared.json"
     ],
     "tracked_figure_index": "empty array",
     "missing_original_output": [
