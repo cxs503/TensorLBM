@@ -24,7 +24,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
 import statistics
 
@@ -129,9 +128,7 @@ def main() -> None:
             f"spec 档 20000 步值 {spec['Cd']:.4f}（{spec['rel_error_pct']:+.2f}%）未稳态（漂移 {spec['drift_pct']:+.2f}%），不作判据"
         )
     else:
-        headline = (
-            f"FAIL — 稳定性门未通过：Cd={judged['Cd']:.4f} vacillating，窗漂移 {judged['drift_pct']:+.2f}%"
-        )
+        headline = f"FAIL — 稳定性门未通过：Cd={judged['Cd']:.4f} vacillating，窗漂移 {judged['drift_pct']:+.2f}%"
 
     # --- notes composed from the arms (zero hand-copy)
     spec_stable = spec["stable"]
@@ -139,7 +136,7 @@ def main() -> None:
     if verdict == "PASS":
         parts.append(
             f"PASS: judged arm {os.path.basename(judged['file'])} Cd={judged['Cd']:.6f} "
-            f"vs S-N {ref_sn:.6f}, rel_error={judged['rel_error_pct']:+.2f}% <= {tol*100:.0f}%, "
+            f"vs S-N {ref_sn:.6f}, rel_error={judged['rel_error_pct']:+.2f}% <= {tol * 100:.0f}%, "
             f"drift={judged['drift_pct']:+.3f}% <= {STABILITY_GATE_PCT}%"
         )
     else:
@@ -147,7 +144,7 @@ def main() -> None:
             f"FAIL: judged arm {os.path.basename(judged['file'])} (D={judged['D']}, "
             f"{judged['domain_lu']}, {judged['steps']} steps, drift={judged['drift_pct']:+.3f}%) "
             f"Cd={judged['Cd']:.6f} vs S-N {ref_sn:.6f} -> rel_error={judged['rel_error_pct']:+.2f}% "
-            f"> {tol*100:.0f}% tolerance (fail_stage=accuracy_gate_rel_tol_8pct)"
+            f"> {tol * 100:.0f}% tolerance (fail_stage=accuracy_gate_rel_tol_8pct)"
         )
         if not spec_stable:
             parts.append(
@@ -164,9 +161,9 @@ def main() -> None:
         )
     parts.append(
         "reference verified independently (S-N 0.687 / S-N 0.681 / Clift-Gauvin composite agree "
-        f"within {spread*100:.1f}%); tolerance and reference unchanged; parameters self-consistent "
+        f"within {spread * 100:.1f}%); tolerance and reference unchanged; parameters self-consistent "
         f"(Re_eff={judged['re_eff']:.3f}, tau={judged['tau']}, domain={judged['domain_lu']}, "
-        f"blockage={judged['blockage']*100:.3f}%)"
+        f"blockage={judged['blockage'] * 100:.3f}%)"
     )
     parts.append(
         "failure mode: at Re=25 the Stokeslet 1/r velocity disturbance is truncated by the "

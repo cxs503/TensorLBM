@@ -55,7 +55,6 @@ import argparse
 import json
 import os
 import sys
-import time
 
 import torch
 
@@ -74,8 +73,8 @@ RHO_HEAVY = 0.7
 RHO_LIGHT = 0.3
 # FIX: heavy phase (particles, bottom) has higher viscosity than light phase
 # (continuous phase, top).  tau_lower = heavy phase, tau_upper = light phase.
-TAU_LOWER = 1.0   # heavy phase (particles) viscosity -- calibrated
-TAU_UPPER = 1.0   # light phase (continuous phase) viscosity
+TAU_LOWER = 1.0  # heavy phase (particles) viscosity -- calibrated
+TAU_UPPER = 1.0  # light phase (continuous phase) viscosity
 FORCE_SCHEME = "guo"
 WALL_MODE = "mirror"
 NX = 4
@@ -207,8 +206,12 @@ def main(argv=None) -> int:
     ap.add_argument("--steps", type=int, default=STEPS_DEFAULT)
     ap.add_argument("--out", default="runs/mcmp_kd_sweep.json")
     ap.add_argument("--threads", type=int, default=0, help="torch threads (0=auto)")
-    ap.add_argument("--tau-heavy", type=float, default=None,
-                    help="heavy-phase (particles) relaxation time (default: TAU_LOWER=1.0)")
+    ap.add_argument(
+        "--tau-heavy",
+        type=float,
+        default=None,
+        help="heavy-phase (particles) relaxation time (default: TAU_LOWER=1.0)",
+    )
     args = ap.parse_args(argv)
     if args.threads > 0:
         torch.set_num_threads(args.threads)
@@ -238,10 +241,14 @@ def main(argv=None) -> int:
         rel_error["eta_r_KD"] = abs(eta_r_got - KD_ETA_R_REF) / abs(KD_ETA_R_REF)
         # Secondary: design's formula
         got["eta_r_design_formula"] = eta_r_got
-        rel_error["eta_r_design_formula"] = abs(eta_r_got - DESIGN_FORMULA_REF) / abs(DESIGN_FORMULA_REF)
+        rel_error["eta_r_design_formula"] = abs(eta_r_got - DESIGN_FORMULA_REF) / abs(
+            DESIGN_FORMULA_REF
+        )
         # Tertiary: design's claimed value
         got["eta_r_design_claimed"] = eta_r_got
-        rel_error["eta_r_design_claimed"] = abs(eta_r_got - DESIGN_CLAIMED_REF) / abs(DESIGN_CLAIMED_REF)
+        rel_error["eta_r_design_claimed"] = abs(eta_r_got - DESIGN_CLAIMED_REF) / abs(
+            DESIGN_CLAIMED_REF
+        )
         # Einstein cross-check
         got["eta_r_einstein"] = eta_r_got
         rel_error["eta_r_einstein"] = abs(eta_r_got - EINSTEIN_ETA_R_REF) / abs(EINSTEIN_ETA_R_REF)
@@ -279,10 +286,18 @@ def main(argv=None) -> int:
     print(f"VERDICT: {verdict}")
     if ref_cell is not None:
         print(f"  eta_r (measured at phi=0.3) = {ref_cell['eta_r']:.6f}")
-        print(f"  K-D (standard)       = {KD_ETA_R_REF:.6f}  rel_err={rel_error.get('eta_r_KD', float('nan')) * 100:.2f}%")
-        print(f"  Design formula       = {DESIGN_FORMULA_REF:.6f}  rel_err={rel_error.get('eta_r_design_formula', float('nan')) * 100:.2f}%")
-        print(f"  Design claimed       = {DESIGN_CLAIMED_REF:.6f}  rel_err={rel_error.get('eta_r_design_claimed', float('nan')) * 100:.2f}%")
-        print(f"  Einstein             = {EINSTEIN_ETA_R_REF:.6f}  rel_err={rel_error.get('eta_r_einstein', float('nan')) * 100:.2f}%")
+        print(
+            f"  K-D (standard)       = {KD_ETA_R_REF:.6f}  rel_err={rel_error.get('eta_r_KD', float('nan')) * 100:.2f}%"
+        )
+        print(
+            f"  Design formula       = {DESIGN_FORMULA_REF:.6f}  rel_err={rel_error.get('eta_r_design_formula', float('nan')) * 100:.2f}%"
+        )
+        print(
+            f"  Design claimed       = {DESIGN_CLAIMED_REF:.6f}  rel_err={rel_error.get('eta_r_design_claimed', float('nan')) * 100:.2f}%"
+        )
+        print(
+            f"  Einstein             = {EINSTEIN_ETA_R_REF:.6f}  rel_err={rel_error.get('eta_r_einstein', float('nan')) * 100:.2f}%"
+        )
     print(f"  tolerance: {rel_tol * 100:.0f}%")
     print("=" * 70)
     return 0 if verdict == "PASS" else 1

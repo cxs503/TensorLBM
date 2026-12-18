@@ -9,15 +9,16 @@ scalar field at several times, then produces:
 
 Zero hand-copying: every number is produced by the lattice update.
 """
+
 from __future__ import annotations
 
 import sys
 from pathlib import Path
 
+import matplotlib
 import numpy as np
 import torch
 
-import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
@@ -46,7 +47,7 @@ def main() -> None:
     uy = torch.zeros((L, L), device=dev, dtype=dtype)
     x = torch.arange(L, device=dev, dtype=torch.float64)
     xx, yy = torch.meshgrid(x, x, indexing="ij")
-    c0 = torch.exp(-0.5 * ((xx - L / 2) ** 2 + (yy - L / 2) ** 2) / SIGMA0 ** 2)
+    c0 = torch.exp(-0.5 * ((xx - L / 2) ** 2 + (yy - L / 2) ** 2) / SIGMA0**2)
     c0 = c0 / c0.sum()
     g = scalar_equilibrium(c0, ux, uy)
 
@@ -81,14 +82,16 @@ def main() -> None:
     fig, axes = plt.subplots(2, 3, figsize=(12, 8))
     for ax, tc in zip(axes.ravel(), CAPTURE):
         f = fields[tc]
-        im = ax.pcolormesh(np.arange(L + 1), np.arange(L + 1), f.T,
-                           shading="auto", cmap="viridis")
+        im = ax.pcolormesh(np.arange(L + 1), np.arange(L + 1), f.T, shading="auto", cmap="viridis")
         sig = float(np.sqrt(varx_of(torch.tensor(f))))
         ax.set_title(f"t = {tc}   sigma_x = {sig:.2f} cells")
-        ax.set_xlabel("x"); ax.set_ylabel("y")
+        ax.set_xlabel("x")
+        ax.set_ylabel("y")
         fig.colorbar(im, ax=ax, label="C")
-    fig.suptitle(f"Passive-scalar Gaussian blob diffusing (u=0, periodic L={L}, "
-                 f"nu_s={NU}, tau={TAU:.2f})", fontsize=13)
+    fig.suptitle(
+        f"Passive-scalar Gaussian blob diffusing (u=0, periodic L={L}, nu_s={NU}, tau={TAU:.2f})",
+        fontsize=13,
+    )
     fig.tight_layout(rect=[0, 0, 1, 0.96])
     fig.savefig(FIGDIR / "fig1_field_evolution.png", dpi=110)
     plt.close(fig)
@@ -97,14 +100,28 @@ def main() -> None:
     tline = np.linspace(0, N_STEPS, 100)
     fig, ax = plt.subplots(figsize=(8, 5.5))
     ax.plot(t, vx, "o", color="tab:blue", ms=5, label="LBM  $\\sigma^2_x(t)$ (D2Q5 BGK)")
-    ax.plot(tline, SIGMA0 ** 2 + 2 * NU * tline, "-", color="tab:red", lw=2,
-            label=f"heat kernel  $\\sigma_0^2 + 2\\,\\nu_s t$  (slope {2*NU:.2f})")
-    ax.plot(tline, intercept + slope * tline, "--", color="tab:green", lw=1.5,
-            label=f"linear fit  slope = {slope:.5f}")
+    ax.plot(
+        tline,
+        SIGMA0**2 + 2 * NU * tline,
+        "-",
+        color="tab:red",
+        lw=2,
+        label=f"heat kernel  $\\sigma_0^2 + 2\\,\\nu_s t$  (slope {2 * NU:.2f})",
+    )
+    ax.plot(
+        tline,
+        intercept + slope * tline,
+        "--",
+        color="tab:green",
+        lw=1.5,
+        label=f"linear fit  slope = {slope:.5f}",
+    )
     ax.set_xlabel("t (lattice steps)")
     ax.set_ylabel(r"$\sigma_x^2(t)=\langle(x-\langle x\rangle)^2\rangle$  (cell$^2$)")
-    ax.set_title(f"Second-moment growth vs exact heat kernel  "
-                 f"(rel. err. = {abs(slope-2*NU)/(2*NU)*100:.3f}%)")
+    ax.set_title(
+        f"Second-moment growth vs exact heat kernel  "
+        f"(rel. err. = {abs(slope - 2 * NU) / (2 * NU) * 100:.3f}%)"
+    )
     ax.legend(fontsize=9)
     ax.grid(alpha=0.3)
     fig.tight_layout()
@@ -112,8 +129,7 @@ def main() -> None:
     plt.close(fig)
 
     print("figures written to", FIGDIR)
-    print("slope =", slope, " ref =", 2 * NU,
-          " rel_err =", abs(slope - 2 * NU) / (2 * NU))
+    print("slope =", slope, " ref =", 2 * NU, " rel_err =", abs(slope - 2 * NU) / (2 * NU))
 
 
 if __name__ == "__main__":

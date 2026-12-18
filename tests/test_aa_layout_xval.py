@@ -25,7 +25,6 @@ from tensorlbm.aa_layout import (
     TL_TO_SLOT,
     AaLayout,
     AaPopulation,
-    equilibrium_d2q9,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,8 +82,12 @@ def test_write_then_read_opposite_parity_is_identity():
             for n in (0, 1):
                 for d in range(D2Q9_OFF):
                     for p in range(2):
-                        assert layout.index_write(0, x, y, 0, n, d, p) == layout.index_read(1, x, y, 0, n, d, p)
-                        assert layout.index_write(1, x, y, 0, n, d, p) == layout.index_read(0, x, y, 0, n, d, p)
+                        assert layout.index_write(0, x, y, 0, n, d, p) == layout.index_read(
+                            1, x, y, 0, n, d, p
+                        )
+                        assert layout.index_write(1, x, y, 0, n, d, p) == layout.index_read(
+                            0, x, y, 0, n, d, p
+                        )
 
 
 def test_npop_stacking_has_no_crosstalk():

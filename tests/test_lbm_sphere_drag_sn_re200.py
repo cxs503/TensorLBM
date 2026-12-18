@@ -33,16 +33,11 @@ import torch
 
 from tensorlbm.bfl_common import bfl_boundary_link_indices
 from tensorlbm.boundaries3d import bounce_back_cells_3d, far_field_bc_3d
-from tensorlbm.d3q19 import C, equilibrium3d
+from tensorlbm.d3q19 import C
 from tensorlbm.interpolated_bc import compute_q_sphere
 from tensorlbm.solver3d import collide_bgk3d, stream3d_roll
 
-RUN_PY = (
-    Path(__file__).resolve().parents[1]
-    / "benchmarks"
-    / "LBM-SPHERE-DRAG-SN-RE200"
-    / "run.py"
-)
+RUN_PY = Path(__file__).resolve().parents[1] / "benchmarks" / "LBM-SPHERE-DRAG-SN-RE200" / "run.py"
 
 
 def _load_runner():
@@ -129,9 +124,7 @@ def test_solid_cells_do_not_collide():
     f_bad = collide_bgk3d(f, tau=tau)
     f_bad = bounce_back_cells_3d(f_bad, solid)
     f_bad = stream3d_roll(f_bad)
-    bad_diff = (
-        (f_bad.reshape(19, -1)[:, solid_idx] - expect).abs().max().item()
-    )
+    bad_diff = (f_bad.reshape(19, -1)[:, solid_idx] - expect).abs().max().item()
 
     assert bad_diff > 1e-2, "test is not discriminating (collision inside solid is invisible)"
     assert math.isclose(err, 0.0, abs_tol=1e-6), (

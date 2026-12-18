@@ -5,9 +5,15 @@ Fig 1: mixture velocity profile u_mix(y) -- model vs verified ref vs design ref.
 Fig 2: convergence of the total component flow Q1+Q2 vs step (30k run history).
 All numbers read from runs/mcmp_poiseuille_m5.json (zero hand-copy).
 """
+
 from __future__ import annotations
-import base64, json, os
+
+import base64
+import json
+import os
+
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -30,9 +36,11 @@ ax.axhline(15.5, color="gray", ls=":", lw=1)
 ax.text(0.0004, 15.7, "interface h=15.5 (model: 15.546)", fontsize=8, color="gray")
 ax.set_xlabel("u_mix (lattice units)")
 ax.set_ylabel("y (row)")
-ax.set_title("LBM-MCMP-POISEUILLE-M5: mixture velocity profile\n"
-             f"Q_mix={d['got']['Q_total']:.5f}  (verified ref {d['ref_verified']['Q_total']:.5f}, "
-             f"err {100*d['rel_error_vs_verified']['Q_total']:+.2f}%)")
+ax.set_title(
+    "LBM-MCMP-POISEUILLE-M5: mixture velocity profile\n"
+    f"Q_mix={d['got']['Q_total']:.5f}  (verified ref {d['ref_verified']['Q_total']:.5f}, "
+    f"err {100 * d['rel_error_vs_verified']['Q_total']:+.2f}%)"
+)
 ax.invert_yaxis()
 ax.legend(fontsize=8, loc="lower right")
 ax.grid(alpha=0.3)
@@ -49,8 +57,9 @@ fig, ax = plt.subplots(figsize=(7, 4.5), dpi=110)
 ax.plot(steps, q, "b.-", lw=1.6, ms=5)
 ax.set_xlabel("step")
 ax.set_ylabel("Q1+Q2 (sum of component flows)")
-ax.set_title("Convergence: Q1+Q2 flat from ~step 22500\n"
-             "(Q_mix identical to all digits at 30k and 60k steps)")
+ax.set_title(
+    "Convergence: Q1+Q2 flat from ~step 22500\n(Q_mix identical to all digits at 30k and 60k steps)"
+)
 ax.grid(alpha=0.3)
 fig.tight_layout()
 p2 = os.path.join(HERE, "fig2_convergence.png")

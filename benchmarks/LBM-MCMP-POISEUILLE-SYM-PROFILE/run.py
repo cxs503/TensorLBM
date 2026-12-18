@@ -68,7 +68,6 @@ import torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 from benchmarks.verified.mcmp_stratified_poiseuille.analytic import (  # noqa: E402
-    CS2,
     compute_tau_upper,
     layer_viscosities,
     layered_reference,
@@ -213,7 +212,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--M", default="1,3,5", help="viscosity ratios, comma-separated")
     ap.add_argument("--H", default="32,64", help="channel heights (H = ny-2), comma-separated")
-    ap.add_argument("--f", default="0.5", help="interface positions (fraction of H), comma-separated")
+    ap.add_argument(
+        "--f", default="0.5", help="interface positions (fraction of H), comma-separated"
+    )
     ap.add_argument("--steps", type=int, default=STEPS_DEFAULT)
     ap.add_argument("--out", default="runs/mcmp_sym_profile.json")
     ap.add_argument("--shard", type=int, default=0, help="shard index (0-based)")
@@ -262,8 +263,10 @@ def main(argv=None) -> int:
         json.dump(summary, fh, indent=1)
 
     print("=" * 70)
-    print(f"max L2 error = {max_l2:.6f} (tol={TOL_L2})  finite={all_finite} "
-          f"stratified={all_stratified}  cells={len(done)}/{len(cells)}")
+    print(
+        f"max L2 error = {max_l2:.6f} (tol={TOL_L2})  finite={all_finite} "
+        f"stratified={all_stratified}  cells={len(done)}/{len(cells)}"
+    )
     print(f"Verdict: {verdict}")
     print("=" * 70)
     return 0

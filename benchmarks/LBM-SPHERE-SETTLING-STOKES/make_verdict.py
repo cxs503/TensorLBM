@@ -9,6 +9,7 @@ inconsistent (which makes the benchmark unpassable regardless of the solver).
 Usage:
     python3 make_verdict.py --results <out>/results.json --out verdict.json
 """
+
 from __future__ import annotations
 
 import argparse
@@ -21,7 +22,10 @@ HERE = Path(__file__).resolve().parent
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results", default=str(HERE.parent.parent / "runs" / "LBM-SPHERE-SETTLING-STOKES" / "results.json"))
+    ap.add_argument(
+        "--results",
+        default=str(HERE.parent.parent / "runs" / "LBM-SPHERE-SETTLING-STOKES" / "results.json"),
+    )
     ap.add_argument("--out", default=str(HERE / "verdict.json"))
     args = ap.parse_args()
 
@@ -66,7 +70,9 @@ def main() -> int:
     rel_err_U = abs(U_term_got - U_stokes) / U_stokes if math.isfinite(U_term_got) else float("nan")
 
     # Also report the error vs the (wrong) spec value, for completeness.
-    rel_err_U_spec = abs(U_term_got - 0.001389) / 0.001389 if math.isfinite(U_term_got) else float("nan")
+    rel_err_U_spec = (
+        abs(U_term_got - 0.001389) / 0.001389 if math.isfinite(U_term_got) else float("nan")
+    )
 
     tol = case_json["tolerance"]["rel_tol"]
     pass_U = math.isfinite(rel_err_U) and rel_err_U <= tol
@@ -86,15 +92,13 @@ def main() -> int:
             f"params (D={D}, nu={nu}, drho={drho}, g={g}) give Re={Re_at_stokes:.2f} "
             f"at the Stokes terminal velocity U={U_stokes:.6f}. The flow is NOT in "
             f"the Stokes regime, so the simulation cannot match Stokes law within "
-            f"the {tol*100:.0f}% tolerance. Additionally the spec reference value "
+            f"the {tol * 100:.0f}% tolerance. Additionally the spec reference value "
             f"U_term=0.001389 is an arithmetic error (correct value {U_stokes:.6f}, "
             f"factor 80 = drho*D^2 omitted)."
         )
     elif not pass_U:
         fail_stage = "U_term_accuracy"
-        failure_reason = (
-            f"U_term error {rel_err_U*100:.1f}% > {tol*100:.0f}% tolerance."
-        )
+        failure_reason = f"U_term error {rel_err_U * 100:.1f}% > {tol * 100:.0f}% tolerance."
     else:
         fail_stage = None
         failure_reason = None
@@ -156,7 +160,7 @@ def main() -> int:
             f"measured drag at U_stokes is F_d/F_g={F_d_over_F_g:.3f} "
             "(>>1 means drag exceeds net gravity at U_stokes, so U_term < "
             f"U_stokes). Estimated U_term={U_term_got:.6f} vs corrected Stokes "
-            f"{U_stokes:.6f} (rel err {rel_err_U*100:.1f}% > 5%). The repo already "
+            f"{U_stokes:.6f} (rel err {rel_err_U * 100:.1f}% > 5%). The repo already "
             "has a working Stokes-settling benchmark "
             "(benchmarks/pending/sphere_settling_gcs, Re 0.02-0.20, matches "
             "Stokes +0.72%), confirming the solver is capable in the Stokes "
@@ -168,8 +172,10 @@ def main() -> int:
     }
     Path(args.out).write_text(json.dumps(out, indent=2) + "\n")
     print(f"verdict -> {args.out}")
-    print(f"  verdict={verdict}  U_term_got={U_term_got:.6f}  "
-          f"U_stokes={U_stokes:.6f}  rel_err={rel_err_U*100:.1f}%")
+    print(
+        f"  verdict={verdict}  U_term_got={U_term_got:.6f}  "
+        f"U_stokes={U_stokes:.6f}  rel_err={rel_err_U * 100:.1f}%"
+    )
     return 0
 
 

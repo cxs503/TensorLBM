@@ -160,8 +160,17 @@ def run_case(
     save_field: bool = False,
 ) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
-    cfg = build_config(D_cells, steps, out_dir, nu_lb=nu_lb, u_lb=u_lb,
-                       rho_f=rho_f, rho_s=rho_s, g_lb=g_lb, pad=pad)
+    cfg = build_config(
+        D_cells,
+        steps,
+        out_dir,
+        nu_lb=nu_lb,
+        u_lb=u_lb,
+        rho_f=rho_f,
+        rho_s=rho_s,
+        g_lb=g_lb,
+        pad=pad,
+    )
     drho = rho_s - rho_f
     mu = rho_f * nu_lb
     U_stokes = stokes_u_term(drho, g_lb, D_cells, mu)
@@ -169,7 +178,7 @@ def run_case(
 
     # Net gravity (buoyancy-corrected) in lattice units: F_g = drho * V * g
     R = D_cells / 2.0
-    V_sphere = (4.0 / 3.0) * math.pi * R ** 3
+    V_sphere = (4.0 / 3.0) * math.pi * R**3
     F_g = drho * V_sphere * g_lb
 
     engine = GeneralSimEngine(cfg)
@@ -183,36 +192,47 @@ def run_case(
 
     if save_field:
         from tensorlbm.d3q19 import macroscopic3d
+
         rho, ux, uy, uz = macroscopic3d(engine.f)
         np.savez_compressed(
             str(out_dir / "final_field.npz"),
-            rho=rho.cpu().numpy(), ux=ux.cpu().numpy(),
-            uy=uy.cpu().numpy(), uz=uz.cpu().numpy(),
+            rho=rho.cpu().numpy(),
+            ux=ux.cpu().numpy(),
+            uy=uy.cpu().numpy(),
+            uz=uz.cpu().numpy(),
         )
 
     # Drag from the force log (momentum exchange)
     log = engine.forces_log
+
     def _col(key):
         return np.array([e.get(key, float("nan")) for e in log], dtype=float)
+
     cd_tot = _col("cd_total")
     cd_mem = _col("cd_mem")  # wet_node variant (mem_variant="wet_node")
     # prefer MEM wet-node if finite, else pressure+friction total
     n = cd_tot.size
-    tail_tot = cd_tot[-max(10, n // 3):] if n else np.array([float("nan")])
-    tail_mem = cd_mem[-max(10, n // 3):] if cd_mem.size else np.array([float("nan")])
-    Cd_mem = float(np.nanmean(tail_mem)) if np.isfinite(np.nanmean(tail_mem)) else float(np.nanmean(tail_tot))
+    tail_tot = cd_tot[-max(10, n // 3) :] if n else np.array([float("nan")])
+    tail_mem = cd_mem[-max(10, n // 3) :] if cd_mem.size else np.array([float("nan")])
+    Cd_mem = (
+        float(np.nanmean(tail_mem))
+        if np.isfinite(np.nanmean(tail_mem))
+        else float(np.nanmean(tail_tot))
+    )
     Cd_src = "mem_wet_node" if np.isfinite(np.nanmean(tail_mem)) else "cd_total"
 
     # Drag force from Cd: F_d = 0.5 * rho * Cd * U^2 * A, A = pi R^2
     A = math.pi * R * R
     u_used = setup_info.get("u_lb", u_lb)
-    F_d = 0.5 * rho_f * Cd_mem * u_used ** 2 * A
+    F_d = 0.5 * rho_f * Cd_mem * u_used**2 * A
 
     # Effective terminal velocity: where F_d(U) = F_g.
     # Stokes (linear) scaling: U_term = F_g / (3*pi*mu*D).
     # Inertial (quadratic) scaling: U_term = sqrt(2*F_g/(rho*Cd*A)).
     U_term_stokes_scaling = F_g / (3.0 * math.pi * mu * D_cells)
-    U_term_quad_scaling = math.sqrt(2.0 * F_g / (rho_f * Cd_mem * A)) if Cd_mem > 0 else float("nan")
+    U_term_quad_scaling = (
+        math.sqrt(2.0 * F_g / (rho_f * Cd_mem * A)) if Cd_mem > 0 else float("nan")
+    )
 
     got = {
         "U_stokes_prediction": U_stokes,
@@ -280,10 +300,16 @@ def main() -> int:
 
     print(f"=== LBM-SPHERE-SETTLING-STOKES D={D} steps={steps} ===", flush=True)
     rec = run_case(
-        D, steps, out_root / f"d{D}",
-        nu_lb=args.nu, u_lb=args.u_lb,
-        rho_f=args.rho_f, rho_s=args.rho_s, g_lb=args.g,
-        pad=pad, save_field=args.save_field,
+        D,
+        steps,
+        out_root / f"d{D}",
+        nu_lb=args.nu,
+        u_lb=args.u_lb,
+        rho_f=args.rho_f,
+        rho_s=args.rho_s,
+        g_lb=args.g,
+        pad=pad,
+        save_field=args.save_field,
     )
     g = rec["got"]
     print(

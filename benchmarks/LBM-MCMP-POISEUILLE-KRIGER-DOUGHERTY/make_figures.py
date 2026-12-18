@@ -47,13 +47,20 @@ def main():
     eta_meas = [cells[f]["eta_r"] for f in phi_meas]
     ax.plot(phi_meas, eta_meas, "ro", ms=10, zorder=5, label="MCMP measured (this work)")
     for f, e in zip(phi_meas, eta_meas):
-        ax.annotate(f"phi={f:g}\neta_r={e:.3f}", (f, e), textcoords="offset points",
-                    xytext=(10, 12), fontsize=9)
+        ax.annotate(
+            f"phi={f:g}\neta_r={e:.3f}",
+            (f, e),
+            textcoords="offset points",
+            xytext=(10, 12),
+            fontsize=9,
+        )
 
     ax.set_xlabel("Heavy-phase volume fraction phi")
     ax.set_ylabel("Relative viscosity  eta_r = nu_eff / nu_0")
-    ax.set_title("SC-MCMP stratified channel: measured eta_r vs K-D / Einstein prediction\n"
-                 "No concentration dependence: both phases share tau = 1.0 (nu = 1/6)")
+    ax.set_title(
+        "SC-MCMP stratified channel: measured eta_r vs K-D / Einstein prediction\n"
+        "No concentration dependence: both phases share tau = 1.0 (nu = 1/6)"
+    )
     ax.set_xlim(0, 0.65)
     ax.set_ylim(0.8, 4.0)
     ax.legend(loc="upper left", fontsize=9)
@@ -70,19 +77,26 @@ def main():
     ny = c["ny"]
     y_meas = np.arange(ny) - 0.5  # half-way wall convention
     u_meas = np.array(c["u_profile_mix"])
-    u_ana = np.where((y_meas >= 0) & (y_meas <= H),
-                     G_X * y_meas * (H - y_meas) / (2.0 * nu), 0.0)
+    u_ana = np.where((y_meas >= 0) & (y_meas <= H), G_X * y_meas * (H - y_meas) / (2.0 * nu), 0.0)
     Q_ana = G_X * H**3 / (12.0 * nu)
 
     fig, ax = plt.subplots(figsize=(5.5, 4))
     ax.plot(u_ana, y_meas, "b-", lw=2, label=f"Analytic single-phase Poiseuille (Q={Q_ana:.4f})")
-    ax.plot(u_meas, y_meas, "ro", ms=4, alpha=0.7,
-            label=f"MCMP measured at phi=0.3 (Q={c['Q_mix']:.4f})")
+    ax.plot(
+        u_meas,
+        y_meas,
+        "ro",
+        ms=4,
+        alpha=0.7,
+        label=f"MCMP measured at phi=0.3 (Q={c['Q_mix']:.4f})",
+    )
     err = (c["Q_mix"] - Q_ana) / Q_ana
     ax.set_xlabel("u_x (lattice units)")
     ax.set_ylabel("y (lattice rows, half-way convention)")
-    ax.set_title(f"Velocity profile at phi=0.3: Q error = {err * 100:+.2f}%\n"
-                 f"Flow is single-phase-equivalent (nu_eff = {c['nu_eff']:.5f} vs nu_0 = {nu:.5f})")
+    ax.set_title(
+        f"Velocity profile at phi=0.3: Q error = {err * 100:+.2f}%\n"
+        f"Flow is single-phase-equivalent (nu_eff = {c['nu_eff']:.5f} vs nu_0 = {nu:.5f})"
+    )
     ax.legend(fontsize=9)
     ax.grid(alpha=0.3)
     fig.tight_layout()
@@ -97,13 +111,20 @@ def main():
         ax.plot(a, y_meas, "k-", lw=2)
         ax.axvline(0.5, color="r", ls="--", lw=1, label="alpha = 0.5 (interface)")
         target_h = 0.3 * H  # physical interface position (half-way convention)
-        ax.axhline(c["interface_crossing"], color="g", ls=":", lw=1.5,
-                   label=f"measured crossing y={c['interface_crossing']:.2f} (target h={target_h:.2f})")
+        ax.axhline(
+            c["interface_crossing"],
+            color="g",
+            ls=":",
+            lw=1.5,
+            label=f"measured crossing y={c['interface_crossing']:.2f} (target h={target_h:.2f})",
+        )
         ax.set_xlabel("alpha (heavy-phase fraction)")
         ax.set_ylabel("y (lattice rows)")
-        ax.set_title(f"Heavy-phase fraction profile at phi=0.3\n"
-                     f"phi_contrast={c['phi_contrast']:.3f} (stratified), "
-                     f"interface error={c['interface_position_error'] * 100:.2f}%")
+        ax.set_title(
+            f"Heavy-phase fraction profile at phi=0.3\n"
+            f"phi_contrast={c['phi_contrast']:.3f} (stratified), "
+            f"interface error={c['interface_position_error'] * 100:.2f}%"
+        )
         ax.legend(fontsize=9)
         ax.grid(alpha=0.3)
         fig.tight_layout()

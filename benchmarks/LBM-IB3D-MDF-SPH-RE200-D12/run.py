@@ -52,8 +52,9 @@ def main() -> int:
     parser.add_argument("--report-interval", type=int, default=100)
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--gain", type=float, default=0.15)
-    parser.add_argument("--out", type=Path, default=DEFAULT_OUTPUT_DIR,
-                        help="output directory (alias --out-dir)")
+    parser.add_argument(
+        "--out", type=Path, default=DEFAULT_OUTPUT_DIR, help="output directory (alias --out-dir)"
+    )
     parser.add_argument("--out-dir", type=Path, default=None)
     args = parser.parse_args()
     out_dir = args.out_dir or args.out
@@ -63,23 +64,40 @@ def main() -> int:
     command = [
         sys.executable,
         str(XVAL),
-        "--stage", args.stage,
-        "--impl", args.impl,
-        "--kernel", args.kernel,
-        "--n-iter", str(args.n_iter),
-        "--diameter", str(args.diameter),
-        "--re", str(args.re),
-        "--speed", str(args.speed),
-        "--lateral", str(args.lateral),
-        "--streamwise", str(args.streamwise),
-        "--depth", str(args.depth),
-        "--max-steps", str(args.max_steps),
-        "--report-interval", str(args.report_interval),
-        "--threads", str(args.threads),
-        "--gain", str(args.gain),
-        "--tag", TAG,
-        "--output", str(artifact),
-        "--dump-field", str(out_dir / "field_final.npy"),
+        "--stage",
+        args.stage,
+        "--impl",
+        args.impl,
+        "--kernel",
+        args.kernel,
+        "--n-iter",
+        str(args.n_iter),
+        "--diameter",
+        str(args.diameter),
+        "--re",
+        str(args.re),
+        "--speed",
+        str(args.speed),
+        "--lateral",
+        str(args.lateral),
+        "--streamwise",
+        str(args.streamwise),
+        "--depth",
+        str(args.depth),
+        "--max-steps",
+        str(args.max_steps),
+        "--report-interval",
+        str(args.report_interval),
+        "--threads",
+        str(args.threads),
+        "--gain",
+        str(args.gain),
+        "--tag",
+        TAG,
+        "--output",
+        str(artifact),
+        "--dump-field",
+        str(out_dir / "field_final.npy"),
         "--verbose",
     ]
     print(f"[{TAG}] running:", " ".join(command), flush=True)

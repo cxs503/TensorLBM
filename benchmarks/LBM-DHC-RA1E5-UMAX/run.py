@@ -17,7 +17,7 @@ import torch
 # Ensure src is in path
 # The benchmark is in benchmarks/LBM-DHC-RA1E5-UMAX/
 # The repo root is two levels up: benchmarks/ -> repo/
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'repo', 'src'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "repo", "src"))
 
 from tensorlbm.conjugate_thermal.cases import cavity_natural_convection
 
@@ -43,9 +43,9 @@ def run_benchmark(N, nsteps, out_path):
     print(f"Simulation completed in {elapsed:.2f}s")
 
     # Extract fields
-    ux = result['fields']['ux']  # shape (N, N)
-    H = result['H']  # H = N - 2
-    alpha = result['alpha']
+    ux = result["fields"]["ux"]  # shape (N, N)
+    H = result["H"]  # H = N - 2
+    alpha = result["alpha"]
 
     # Compute max |u_x| on vertical center-line
     # Center line index
@@ -80,13 +80,13 @@ def run_benchmark(N, nsteps, out_path):
         "tolerance": 0.08,
         "verdict": "PASS" if rel_error <= 0.08 else "FAIL",
         "elapsed_seconds": elapsed,
-        "converged": result.get('converged', False),
-        "nu_mean": result.get('nu_mean', None),
+        "converged": result.get("converged", False),
+        "nu_mean": result.get("nu_mean", None),
     }
 
     # Save results
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, 'w') as f:
+    with open(out_path, "w") as f:
         json.dump(output, f, indent=2)
 
     print(f"Results saved to {out_path}")
@@ -97,7 +97,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run LBM-DHC-RA1E5-UMAX benchmark")
     parser.add_argument("--N", type=int, default=64, help="Grid size")
     parser.add_argument("--steps", type=int, default=300000, help="Number of steps")
-    parser.add_argument("--out", type=str, default="runs/dhc_ra1e5_umax.json", help="Output file path")
+    parser.add_argument(
+        "--out", type=str, default="runs/dhc_ra1e5_umax.json", help="Output file path"
+    )
     args = parser.parse_args()
 
     run_benchmark(args.N, args.steps, args.out)

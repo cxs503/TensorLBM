@@ -12,8 +12,6 @@ registers, and writes:
 from __future__ import annotations
 
 import json
-import math
-import sys
 from pathlib import Path
 
 import matplotlib
@@ -33,8 +31,10 @@ def cd_ref(re: float) -> float:
 def load_arm(re: int) -> dict | None:
     # R2 naming (r2_re{N}) takes precedence over R1 (sphere_ladder2_re{N}).
     for name in [
-        f"r2_re{re}.json", f"r2_re{re}_re{re}.json",
-        f"sphere_ladder2_re{re}.json", f"sphere_ladder2_re{re}_re{re}.json",
+        f"r2_re{re}.json",
+        f"r2_re{re}_re{re}.json",
+        f"sphere_ladder2_re{re}.json",
+        f"sphere_ladder2_re{re}_re{re}.json",
     ]:
         p = RUNS / name
         if p.exists():
@@ -67,8 +67,9 @@ def main() -> None:
     xs = list(refs.keys())
     ax.plot(xs, [refs[r] for r in xs], "k--", lw=1.5, label="Schiller-Naumann ref")
     if got:
-        ax.plot(list(got.keys()), [got[r] for r in got], "ro-", lw=1.5, ms=6,
-                label="LBM got (this run)")
+        ax.plot(
+            list(got.keys()), [got[r] for r in got], "ro-", lw=1.5, ms=6, label="LBM got (this run)"
+        )
     ax.set_xscale("log")
     ax.set_xlabel("Re")
     ax.set_ylabel("Cd (drag coefficient)")
@@ -98,8 +99,7 @@ def main() -> None:
             ax.axhline(got[re], color="r", ls=":", lw=1.2, label=f"window-mean {got[re]:.4f}")
         ax.set_xlabel("step")
         ax.set_ylabel("Cd")
-        ax.set_title(f"Re={re} — Cd convergence (D={rec.get('D')}, "
-                      f"steps={rec.get('steps')})")
+        ax.set_title(f"Re={re} — Cd convergence (D={rec.get('D')}, steps={rec.get('steps')})")
         ax.legend()
         ax.grid(True, alpha=0.3)
         fig.tight_layout()

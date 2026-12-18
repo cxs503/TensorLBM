@@ -320,9 +320,7 @@ def run_case(
         ey = torch.tensor([0.0, 0, 1, 0, -1, 1, 1, -1, -1]).view(9, 1, 1)
         ux = ((f * ex).sum(0) / rho).cpu().numpy()
         uy = ((f * ey).sum(0) / rho).cpu().numpy()
-        np.savez_compressed(
-            field_dump_path, ux=ux, uy=uy, mask=mask.cpu().numpy(), D=D, u_in=u_in
-        )
+        np.savez_compressed(field_dump_path, ux=ux, uy=uy, mask=mask.cpu().numpy(), D=D, u_in=u_in)
 
     result = {
         "case": (

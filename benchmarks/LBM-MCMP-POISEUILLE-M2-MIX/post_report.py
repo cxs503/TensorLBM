@@ -1,4 +1,5 @@
 """Build and post the m33168 progress report (all numbers from the run JSON)."""
+
 from __future__ import annotations
 
 import base64
@@ -11,12 +12,12 @@ REC = json.load(open(os.path.join(ROOT, "runs", "lbm_mcmp_poiseuille_m2_mix.json
 VERDICT = json.load(open(os.path.join(HERE, "verdict.json")))
 
 FIGS = [
-    ("fig1_profiles.png",
-     "混合速度剖面 vs 双层 Poiseuille 解析解（ny=25/33；实线=验证半程约定参考，虚线=设计格心约定参考）"),
-    ("fig2_interface.png",
-     "重相分数 alpha 剖面：界面保持平坦、位于中高度附近（ny=25/33）"),
-    ("fig3_convergence.png",
-     "总流量收敛：两网格均达稳态（末 3 采样点相对变化 <1e-3）"),
+    (
+        "fig1_profiles.png",
+        "混合速度剖面 vs 双层 Poiseuille 解析解（ny=25/33；实线=验证半程约定参考，虚线=设计格心约定参考）",
+    ),
+    ("fig2_interface.png", "重相分数 alpha 剖面：界面保持平坦、位于中高度附近（ny=25/33）"),
+    ("fig3_convergence.png", "总流量收敛：两网格均达稳态（末 3 采样点相对变化 <1e-3）"),
 ]
 
 
@@ -147,9 +148,7 @@ figures/）；runs/lbm_mcmp_poiseuille_m2_mix.json；集群作业 cj13025。
         "mission_id": 33168,
         "tags": ["TensorLBM", "benchmark", "MCMP", "Poiseuille", "honest-FAIL", "m33168"],
         "markdown": md,
-        "figures": [
-            {"name": n, "caption": c, "png_base64": fig_b64(n)} for n, c in FIGS
-        ],
+        "figures": [{"name": n, "caption": c, "png_base64": fig_b64(n)} for n, c in FIGS],
     }
     payload = json.dumps(report, ensure_ascii=False)
     print(f"payload bytes: {len(payload.encode('utf-8'))}")

@@ -23,11 +23,11 @@ Usage:
     PYTHONPATH=src python3 benchmarks/LBM-OSCILLATORY-CYLINDER-INERTIA/run.py \
         --box 20 --periods 5 --out runs/osc_cyl_inertia_m32958
 """
+
 from __future__ import annotations
 
 import argparse
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -45,7 +45,9 @@ def main() -> int:
     ap.add_argument("--out", default="runs/osc_cyl_inertia_m32958")
     ap.add_argument("--threads", type=int, default=128)
     ap.add_argument("--D", type=int, default=20, help="cylinder diameter [cells]")
-    ap.add_argument("--box", type=float, default=20.0, help="box side / D (20=400x400 reduced, 40=800x800 full)")
+    ap.add_argument(
+        "--box", type=float, default=20.0, help="box side / D (20=400x400 reduced, 40=800x800 full)"
+    )
     ap.add_argument("--periods", type=float, default=5.0, help="total periods (5=reduced, 10=full)")
     ap.add_argument("--warmup-frac", type=float, default=0.5, help="fraction of periods for warmup")
     ap.add_argument("--kc", type=float, default=10.0)
@@ -73,9 +75,14 @@ def main() -> int:
     nx = int(case.box * case.D)
     T = case.kc * case.D / case.u0
     total_steps = int((case.transient + case.measure) * T)
-    print(f"[run] {case.name}: D={case.D} KC={case.kc} beta={case.beta} box={case.box}D", flush=True)
-    print(f"       nx=ny={nx}, T={T:.0f} steps, total={total_steps} steps "
-          f"({case.transient:.1f} warmup + {case.measure:.1f} measure periods)", flush=True)
+    print(
+        f"[run] {case.name}: D={case.D} KC={case.kc} beta={case.beta} box={case.box}D", flush=True
+    )
+    print(
+        f"       nx=ny={nx}, T={T:.0f} steps, total={total_steps} steps "
+        f"({case.transient:.1f} warmup + {case.measure:.1f} measure periods)",
+        flush=True,
+    )
 
     try:
         result, trace = run_arm(case, threads=args.threads)
@@ -89,6 +96,7 @@ def main() -> int:
 
     if trace:
         import numpy as np
+
         np.savez_compressed(out_root / "trace.npz", **trace)
 
     # Extract KPI and compare against reference
@@ -123,8 +131,8 @@ def main() -> int:
             "ref": {
                 "C_a": REF_CA,
                 "source": "Potential-flow added mass of circular cylinder (C_a=1.0); "
-                          "Froude-Krylov term absent in body-force-driven periodic box",
-                "note": "Spec's C_M=2.0 corrected to C_a=1.0 (see case.json param_audit)"
+                "Froude-Krylov term absent in body-force-driven periodic box",
+                "note": "Spec's C_M=2.0 corrected to C_a=1.0 (see case.json param_audit)",
             },
             "got": {
                 "C_a_E1_halfway": ca_e1_hw,
@@ -151,11 +159,13 @@ def main() -> int:
         notes = []
         if ca_e1_hw is not None and ca_pot_area is not None:
             err_vs_pot = abs(ca_e1_hw - ca_pot_area) / ca_pot_area
-            notes.append(f"E1_halfway vs same-mask potential ref: {err_vs_pot*100:.1f}%")
+            notes.append(f"E1_halfway vs same-mask potential ref: {err_vs_pot * 100:.1f}%")
         if ca_e1_hw is not None and ca_e2_hw is not None:
             est_spread = abs(ca_e1_hw - ca_e2_hw) / ca_e1_hw
-            notes.append(f"E1 vs E2 estimator spread: {est_spread*100:.1f}%")
-        notes.append("KC=10 is outside linear-response regime; first-harmonic C_a is not a clean added-mass measurement")
+            notes.append(f"E1 vs E2 estimator spread: {est_spread * 100:.1f}%")
+        notes.append(
+            "KC=10 is outside linear-response regime; first-harmonic C_a is not a clean added-mass measurement"
+        )
         if args.box < 40:
             notes.append(f"Reduced domain: box/D={args.box} (spec: 40); finite-box effect larger")
         if args.periods < 10:
@@ -164,17 +174,29 @@ def main() -> int:
 
         (out_root / "verdict.json").write_text(json.dumps(verdict, indent=2, sort_keys=True) + "\n")
 
-        print(json.dumps({
-            "status": result["status"],
-            "C_a_E1_halfway": ca_e1_hw,
-            "C_a_E1_area": ca_e1_ar,
-            "C_a_E2_halfway": ca_e2_hw,
-            "C_a_potential_area": ca_pot_area,
-            "rel_error_vs_1.0": rel_err,
-            "verdict": verdict["verdict"],
-        }, indent=2), flush=True)
+        print(
+            json.dumps(
+                {
+                    "status": result["status"],
+                    "C_a_E1_halfway": ca_e1_hw,
+                    "C_a_E1_area": ca_e1_ar,
+                    "C_a_E2_halfway": ca_e2_hw,
+                    "C_a_potential_area": ca_pot_area,
+                    "rel_error_vs_1.0": rel_err,
+                    "verdict": verdict["verdict"],
+                },
+                indent=2,
+            ),
+            flush=True,
+        )
     else:
-        print(json.dumps({"status": result["status"], "failure_reason": result.get("failure_reason")}, indent=2), flush=True)
+        print(
+            json.dumps(
+                {"status": result["status"], "failure_reason": result.get("failure_reason")},
+                indent=2,
+            ),
+            flush=True,
+        )
 
     return 0
 

@@ -40,7 +40,7 @@ def fig_profiles(d, out_dir):
         ax.plot(y, c["u_profile_ref"], "k-", lw=1.6, label="analytic (HKL 2011)")
         ax.plot(y, c["u_profile_sim"], "r.", ms=3.5, label="SC-MCMP sim")
         ax.axhline(0.0, color="0.8", lw=0.8)
-        ax.set_title(f"M={c['M']:g}, H={c['H']}  (L2={c['l2_err']*100:.2f}%)", fontsize=10)
+        ax.set_title(f"M={c['M']:g}, H={c['H']}  (L2={c['l2_err'] * 100:.2f}%)", fontsize=10)
         ax.set_xlabel("y (lattice units, half-way)")
         ax.set_ylabel(r"$u_x$ (lattice units)")
         if c["M"] == 1:
@@ -70,7 +70,9 @@ def fig_convergence(d, out_dir):
     ax = axes[0]
     for M in Ms:
         pts = [(H, by[(M, H)]["l2_err"] * 100) for H in Hs if (M, H) in by]
-        ax.plot([p[0] for p in pts], [p[1] for p in pts], "o-", color=colors.get(M), label=f"M={M:g}")
+        ax.plot(
+            [p[0] for p in pts], [p[1] for p in pts], "o-", color=colors.get(M), label=f"M={M:g}"
+        )
     ax.axhline(5.0, color="k", ls="--", lw=1.0, label="tol 5%")
     ax.set_xlabel("H (channel height)")
     ax.set_ylabel("velocity-profile L2 error (%)")
@@ -150,7 +152,11 @@ def main(argv=None) -> int:
     with open(args.inp) as fh:
         d = json.load(fh)
     os.makedirs(args.out_dir, exist_ok=True)
-    for p in (fig_profiles(d, args.out_dir), fig_convergence(d, args.out_dir), fig_diagnostics(d, args.out_dir)):
+    for p in (
+        fig_profiles(d, args.out_dir),
+        fig_convergence(d, args.out_dir),
+        fig_diagnostics(d, args.out_dir),
+    ):
         print("wrote", p)
     return 0
 

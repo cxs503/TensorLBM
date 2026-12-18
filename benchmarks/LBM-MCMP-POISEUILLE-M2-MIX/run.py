@@ -111,8 +111,9 @@ ROUND = 1
 BENCH_DIR = _HERE
 
 
-def reference_block(ny: int, tau_lower: float, tau_upper: float,
-                    rho_heavy: float, rho_light: float, G_x: float) -> dict:
+def reference_block(
+    ny: int, tau_lower: float, tau_upper: float, rho_heavy: float, rho_light: float, G_x: float
+) -> dict:
     """Closed-form references under both wall conventions, mixture rule.
 
     ``design``  = cell-centre (H=ny-1, h=ny//2) -- the spec's pinned values.
@@ -213,8 +214,12 @@ def main(argv=None) -> int:
     ap.add_argument("--rho-light", type=float, default=RHO_LIGHT_DEFAULT)
     ap.add_argument("--G12", type=float, default=G_12_DEFAULT)
     ap.add_argument("--Gx", type=float, default=G_X_DEFAULT)
-    ap.add_argument("--arms", type=str, default="sc",
-                    help="arm selector; only 'sc' (Shan-Chen MCMP) is in scope for this case")
+    ap.add_argument(
+        "--arms",
+        type=str,
+        default="sc",
+        help="arm selector; only 'sc' (Shan-Chen MCMP) is in scope for this case",
+    )
     ap.add_argument("--out", default="runs/lbm_mcmp_poiseuille_m2_mix.json")
     args = ap.parse_args(argv)
     if args.arms != "sc":
@@ -252,8 +257,9 @@ def main(argv=None) -> int:
         half = ny // 2
         steps = STEPS_BY_NY.get(ny, 20000)
         print(f"=== grid ny={ny}: half={half} steps={steps} ===", flush=True)
-        ref = reference_block(ny, args.tau_lower, args.tau_upper,
-                              args.rho_heavy, args.rho_light, args.Gx)
+        ref = reference_block(
+            ny, args.tau_lower, args.tau_upper, args.rho_heavy, args.rho_light, args.Gx
+        )
         print(
             f"ref design(cellcentre): Q={ref['design_cellcentre']['Q_total']:.9f} "
             f"u_ifc={ref['design_cellcentre']['u_interface']:.9f} "
@@ -326,10 +332,10 @@ def main(argv=None) -> int:
                 "value": hw[q],
                 "value_design_cellcentre": cc[q],
                 "source": "Exact two-layer Poiseuille, mixture viscosity rule; "
-                          "verified half-way convention (C1 wall calibration)",
+                "verified half-way convention (C1 wall calibration)",
                 "locator": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::"
-                           f"layered_poiseuille(ny={ny},h={hw['h']},H={hw['H']},G_x={args.Gx},"
-                           f"nu_lower={hw['nu_lower']},nu_upper={hw['nu_upper']})",
+                f"layered_poiseuille(ny={ny},h={hw['h']},H={hw['H']},G_x={args.Gx},"
+                f"nu_lower={hw['nu_lower']},nu_upper={hw['nu_upper']})",
             }
             got_doc[f"{q}(ny={ny})"] = g["got"][q]
             err_doc[f"{q}(ny={ny})"] = g["rel_error"][q]
@@ -352,16 +358,19 @@ def main(argv=None) -> int:
         rel_error=err_doc,
         tolerance=dict(
             rel_tol=0.1,
-            per_quantity={"Q_total": TOL_Q, "u_interface": TOL_U_IFC,
-                          "interface_position": TOL_IFC_POS},
+            per_quantity={
+                "Q_total": TOL_Q,
+                "u_interface": TOL_U_IFC,
+                "interface_position": TOL_IFC_POS,
+            },
             absolute={"spurious_current_ratio": SPOURIOUS_THRESHOLD},
             sanity="finite AND stratified(phi_contrast>0.5) AND steady, both grids",
         ),
         gates={f"ny={ny}": results["grids"][str(ny)]["gates"] for ny in nys},
         repro_cmd="PYTHONPATH=src python3 benchmarks/LBM-MCMP-POISEUILLE-M2-MIX/run.py "
-                  "--ny 25,33 --nx 4 --tau-lower 1.0 --tau-upper 1.5 --rho-heavy 0.7 "
-                  "--rho-light 0.3 --G12 -2.5 --Gx 5e-5 --arms sc "
-                  "--out runs/lbm_mcmp_poiseuille_m2_mix.json",
+        "--ny 25,33 --nx 4 --tau-lower 1.0 --tau-upper 1.5 --rho-heavy 0.7 "
+        "--rho-light 0.3 --G12 -2.5 --Gx 5e-5 --arms sc "
+        "--out runs/lbm_mcmp_poiseuille_m2_mix.json",
         artifacts=[
             "benchmarks/LBM-MCMP-POISEUILLE-M2-MIX/case.json",
             "benchmarks/LBM-MCMP-POISEUILLE-M2-MIX/run.py",
@@ -374,8 +383,11 @@ def main(argv=None) -> int:
         json.dump(verdict_doc, fh, indent=1)
         fh.write("\n")
 
-    print(f"VERDICT: {verdict} (results: {out_path}; verdict: "
-          f"benchmarks/LBM-MCMP-POISEUILLE-M2-MIX/verdict.json)", flush=True)
+    print(
+        f"VERDICT: {verdict} (results: {out_path}; verdict: "
+        f"benchmarks/LBM-MCMP-POISEUILLE-M2-MIX/verdict.json)",
+        flush=True,
+    )
     return 0 if verdict == "PASS" else 1
 
 

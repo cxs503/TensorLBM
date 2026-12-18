@@ -30,7 +30,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import sys
 import time
 from pathlib import Path
@@ -42,7 +41,6 @@ sys.path.insert(0, str(REPO / "benchmarks"))
 sys.path.insert(0, str(REPO / "benchmarks" / "verified" / "square_cylinder"))
 
 import torch  # noqa: E402
-
 from run import run_case  # noqa: E402  (benchmarks/verified/square_cylinder/run.py)
 
 # 参考值与容差：唯一来源 = case.json（任务规格，已对照钉扎机审参考核对一致）。
@@ -52,7 +50,9 @@ TOL = CASE["tolerance"]["per_quantity"]
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="square cylinder Re=150 vortex shedding (Norberg anchor)")
+    ap = argparse.ArgumentParser(
+        description="square cylinder Re=150 vortex shedding (Norberg anchor)"
+    )
     ap.add_argument("--D", type=int, default=16)
     ap.add_argument("--re", type=float, default=150.0)
     ap.add_argument("--u-in", type=float, default=0.05)
@@ -139,7 +139,9 @@ def main() -> None:
             "Cd": rel_cd <= TOL["Cd"],
             "St": (rel_st <= TOL["St"]) if rel_st is not None else False,
         },
-        "verdict": "PASS" if (rel_cd <= TOL["Cd"] and rel_st is not None and rel_st <= TOL["St"]) else "FAIL",
+        "verdict": "PASS"
+        if (rel_cd <= TOL["Cd"] and rel_st is not None and rel_st <= TOL["St"])
+        else "FAIL",
         "finite": res.get("finite", False),
         "elapsed_s": round(wall, 1),
         "solver_result": res,

@@ -9,7 +9,6 @@ Usage:
 """
 
 import json
-import math
 import os
 import sys
 
@@ -31,7 +30,9 @@ def cd_ref(re: float) -> float:
 @pytest.fixture(scope="module")
 def result_meta():
     """Load the result JSON produced by run.py."""
-    assert os.path.exists(RESULTS_FILE), f"Results file not found: {RESULTS_FILE}. Run run.py first."
+    assert os.path.exists(RESULTS_FILE), (
+        f"Results file not found: {RESULTS_FILE}. Run run.py first."
+    )
     with open(RESULTS_FILE, "r") as f:
         data = json.load(f)
     return data["meta"]
@@ -51,7 +52,11 @@ def test_cd_within_tolerance(result_meta, case_params):
     cd_ref_val = cd_ref(re_eff)
     rel_err = abs(cd_window - cd_ref_val) / cd_ref_val
 
-    tol = case_params.get("tolerance", {}).get("rel_tol", 0.08) if isinstance(case_params.get("tolerance"), dict) else 0.08
+    tol = (
+        case_params.get("tolerance", {}).get("rel_tol", 0.08)
+        if isinstance(case_params.get("tolerance"), dict)
+        else 0.08
+    )
     # Fallback to hardcoded 0.08 if structure differs
     if isinstance(case_params.get("tolerance"), (int, float)):
         tol = case_params["tolerance"]

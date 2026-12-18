@@ -28,6 +28,11 @@ for the source revision and checksum.
 
 **Complete audit snapshot through section AC (2026-12-17):** [Exact A–AC report](evidence/algorithm_audit_A-AC_2026-12-17.txt). This is a byte-preserving archive of the report retrieved from commit `12fda756e404d30b3601e0c6c04fc304d5f26ab8`, not a fresh scientific replay. Older A–L and A–P snapshots remain unchanged. See the [A–AC placement ledger](../../../docs/architecture/migrations/modelh-entry-audit-A-AC-placement-2026-12-17.json).
 
+The [concurrent root recovery ledger](../../../docs/architecture/migrations/concurrent-root-recovery-2026-12-18.json)
+places the later diagnostic figures and the JCP working draft under this archive.
+The [publication draft](publication-draft/README.md) is development material,
+not a stable manual or current scientific acceptance record.
+
 Add future Model H algorithm audit sections to the [current report](evidence/algorithm_audit_current.txt). Keep generated run output under `outputs/`.
 
 From the repository root, install TensorLBM with PyTorch, SciPy and Matplotlib.

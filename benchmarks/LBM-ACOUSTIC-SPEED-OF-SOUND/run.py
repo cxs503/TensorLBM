@@ -48,9 +48,9 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # <repo>
 
+from tensorlbm.acoustic_pulse_2d import travel_time_speed  # noqa: E402
 from tensorlbm.d2q9 import equilibrium, macroscopic  # noqa: E402
 from tensorlbm.solver import collide_bgk, stream  # noqa: E402
-from tensorlbm.acoustic_pulse_2d import travel_time_speed  # noqa: E402
 
 CS = 1.0 / math.sqrt(3.0)  # lattice speed of sound, LU/step
 CS2 = CS * CS
@@ -137,7 +137,6 @@ def run_d2q9_pulse(
         "max_speed": float(np.max(np.hypot(ux_f.numpy(), uy_f.numpy()))),
         "finite": bool(torch.isfinite(rho_f).all()),
     }
-
 
 
 def run_d3q19_pulse(
@@ -272,21 +271,24 @@ def acoustic_eigenmode_init(
     with eigenvalue lambda = exp(-i omega).
     """
     import numpy as _np
+
     # D2Q9 in the SAME direction order as tensorlbm.d2q9.C
-    E = _np.array([[0,0],[1,0],[0,1],[-1,0],[0,-1],[1,1],[-1,1],[-1,-1],[1,-1]], float)
-    W = _np.array([4/9,1/9,1/9,1/9,1/9,1/36,1/36,1/36,1/36])
+    E = _np.array(
+        [[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [-1, -1], [1, -1]], float
+    )
+    W = _np.array([4 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 36, 1 / 36, 1 / 36, 1 / 36])
     EIJ = E @ E.T
-    kvec = _np.zeros(2); kvec[axis] = k
+    kvec = _np.zeros(2)
+    kvec[axis] = k
     phase = _np.exp(-1j * (E @ kvec))
     A = _np.zeros((9, 9), dtype=complex)
     for i in range(9):
-        A[i, i] = phase[i] * (1 - 1/tau)
-        A[i, :] += phase[i] * (1/tau) * W[i] * (1.0 + 3.0 * EIJ[i, :])
+        A[i, i] = phase[i] * (1 - 1 / tau)
+        A[i, :] += phase[i] * (1 / tau) * W[i] * (1.0 + 3.0 * EIJ[i, :])
     vals, vecs = _np.linalg.eig(A)
     oms = [1j * _np.log(v) for v in vals]
     # right-going acoustic mode: real omega closest to +c_s k, weakly damped
-    idx = min(range(9), key=lambda j: (abs(oms[j].real - CS*k)
-                                       if abs(oms[j].imag) < 0.05 else 1e9))
+    idx = min(range(9), key=lambda j: abs(oms[j].real - CS * k) if abs(oms[j].imag) < 0.05 else 1e9)
     v = vecs[:, idx]
     v = v * (amp / v.sum())  # -> sum_i v_i = amp (real): rho = 1 + amp cos(k x)
     x = _np.arange(L, dtype=float)
@@ -370,8 +372,13 @@ def main() -> None:
     # ---- D2Q9 primary ----
 
     sim = run_d2q9_pulse(
-        L=args.L, tau=args.tau, amp=args.amp, sigma=args.sigma,
-        r1=args.r1, r2=args.r2, n_steps=args.steps,
+        L=args.L,
+        tau=args.tau,
+        amp=args.amp,
+        sigma=args.sigma,
+        r1=args.r1,
+        r2=args.r2,
+        n_steps=args.steps,
     )
     meas = measure_speed(sim)
 
@@ -383,8 +390,13 @@ def main() -> None:
     if args.d3q19:
         L3 = 64
         sim3 = run_d3q19_pulse(
-            L=L3, tau=args.tau, amp=args.amp, sigma=8.0,
-            r1=20.0, r2=30.0, n_steps=80,
+            L=L3,
+            tau=args.tau,
+            amp=args.amp,
+            sigma=8.0,
+            r1=20.0,
+            r2=30.0,
+            n_steps=80,
         )
         d3 = measure_speed(sim3)
         d3 = {**d3, "L": L3, "sigma": 8.0, "r1": 20.0, "r2": 30.0, "n_steps": 80}
@@ -414,23 +426,39 @@ def main() -> None:
         json.dump(result, fh, indent=2, allow_nan=True)
 
     # Console summary
-    print(f"D2Q9  L={args.L} tau={args.tau} sigma={args.sigma} "
-          f"r1={args.r1} r2={args.r2} steps={args.steps}  wall={sim['wall_s']:.2f}s")
-    print(f"  c_s (cross-corr) = {meas['c_cc']:.6f}  err = {meas['err_cc_pct']:+.4f}%  "
-          f"(lag {meas['lag_samples']:.2f} samples, dt {meas['dt_cc']:.2f})")
-    print(f"  c_s (peak-arriv) = {meas['c_peak']:.6f}  err = {meas['err_peak_pct']:+.4f}%  "
-          f"(t1={meas['t_peak1']:.1f}, t2={meas['t_peak2']:.1f})")
-    print(f"  max_speed = {sim['max_speed']:.3e}  (Ma = {sim['max_speed']/CS:.2e})  finite={sim['finite']}")
-    print(f"  phase velocity (lambda={ph['lam']:.0f}) = {ph['c_phase']:.6f}  err = {ph['err_pct']:+.4f}%")
+    print(
+        f"D2Q9  L={args.L} tau={args.tau} sigma={args.sigma} "
+        f"r1={args.r1} r2={args.r2} steps={args.steps}  wall={sim['wall_s']:.2f}s"
+    )
+    print(
+        f"  c_s (cross-corr) = {meas['c_cc']:.6f}  err = {meas['err_cc_pct']:+.4f}%  "
+        f"(lag {meas['lag_samples']:.2f} samples, dt {meas['dt_cc']:.2f})"
+    )
+    print(
+        f"  c_s (peak-arriv) = {meas['c_peak']:.6f}  err = {meas['err_peak_pct']:+.4f}%  "
+        f"(t1={meas['t_peak1']:.1f}, t2={meas['t_peak2']:.1f})"
+    )
+    print(
+        f"  max_speed = {sim['max_speed']:.3e}  (Ma = {sim['max_speed'] / CS:.2e})  finite={sim['finite']}"
+    )
+    print(
+        f"  phase velocity (lambda={ph['lam']:.0f}) = {ph['c_phase']:.6f}  err = {ph['err_pct']:+.4f}%"
+    )
     if d3 is not None:
-        print(f"D3Q19 L={d3['L']} tau={args.tau} sigma={d3['sigma']} "
-              f"r1={d3['r1']} r2={d3['r2']} steps={d3['n_steps']}  wall={sim3['wall_s']:.2f}s")
+        print(
+            f"D3Q19 L={d3['L']} tau={args.tau} sigma={d3['sigma']} "
+            f"r1={d3['r1']} r2={d3['r2']} steps={d3['n_steps']}  wall={sim3['wall_s']:.2f}s"
+        )
         print(f"  c_s (cross-corr) = {d3['c_cc']:.6f}  err = {d3['err_cc_pct']:+.4f}%")
         print(f"  c_s (peak-arriv) = {d3['c_peak']:.6f}  err = {d3['err_peak_pct']:+.4f}%")
-    print(f"  [secondary 2D pulse, known-biased] c_cc err={meas['err_cc_pct']:+.4f}%  "
-          f"c_peak err={meas['err_peak_pct']:+.4f}%")
-    print(f"verdict: {'PASS' if result['verdict']['pass'] else 'FAIL'} "
-          f"(plane-wave phase velocity {abs(ph['err_pct']):.4f}% <= 1.0%)")
+    print(
+        f"  [secondary 2D pulse, known-biased] c_cc err={meas['err_cc_pct']:+.4f}%  "
+        f"c_peak err={meas['err_peak_pct']:+.4f}%"
+    )
+    print(
+        f"verdict: {'PASS' if result['verdict']['pass'] else 'FAIL'} "
+        f"(plane-wave phase velocity {abs(ph['err_pct']):.4f}% <= 1.0%)"
+    )
     print(f"wrote {out_path}")
 
 

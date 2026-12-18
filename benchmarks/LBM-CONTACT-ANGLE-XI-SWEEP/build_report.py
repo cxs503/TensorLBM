@@ -22,9 +22,11 @@ arms = results["arms"]
 cfg = results["config"]
 tol = 0.15
 
+
 def fig(name: str, caption: str) -> dict:
     b = (ART / name).read_bytes()
     return {"name": name, "caption": caption, "png_base64": base64.b64encode(b).decode()}
+
 
 # ---- results table (programmatic) -------------------------------------------
 rows = []
@@ -54,7 +56,7 @@ n_lt3 = sum(1 for a in arms if a["rel_error"] < 0.03)
 
 md = f"""# LBM-CONTACT-ANGLE-XI-SWEEP：壁面序参量静态接触角的界面厚度鲁棒性扫描（m33182, R1）
 
-**判定：{verdict['verdict']}** — {verdict['headline']}
+**判定：{verdict["verdict"]}** — {verdict["headline"]}
 
 ## ① 案例介绍（物理背景 / 几何 / 参数）
 
@@ -107,7 +109,7 @@ Briant, Wagner & Yeomans, Phys. Rev. E 69 (2004) 031602）。
 {results_table}
 
 10/10 点通过预声明验收（rel_error ≤ 0.15）；最大误差 {max_rel:.4f}
-（xi={worst['xi']:g}, psi_w={worst['psi_w']:+.2f}）。
+（xi={worst["xi"]:g}, psi_w={worst["psi_w"]:+.2f}）。
 
 ## ④ 结果图
 

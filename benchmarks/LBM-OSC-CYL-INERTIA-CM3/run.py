@@ -71,9 +71,9 @@ def morison_ls(
 def cm_from_trace(result: dict, trace: dict) -> dict:
     """C_M from Ladd momentum exchange (primary) + budget/traction cross-checks."""
     t = np.asarray(trace["t"], dtype=float)
-    F_mem = np.asarray(trace["F_mem"], dtype=float)    # Ladd momentum exchange
+    F_mem = np.asarray(trace["F_mem"], dtype=float)  # Ladd momentum exchange
     F_trac = np.asarray(trace["F_trac"], dtype=float)  # surface traction cross-check
-    U = np.asarray(trace["U"], dtype=float)            # measured box-mean velocity
+    U = np.asarray(trace["U"], dtype=float)  # measured box-mean velocity
     omega = float(trace["omega"])
     a0 = float(trace["a0"])
     i0 = result["numerics"]["measure_start_step"]
@@ -153,8 +153,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--measure", type=float, default=4.0, help="periods kept in the fit")
     ap.add_argument("--out", default="runs/osc_cyl_inertia_cm3.json")
     ap.add_argument("--threads", type=int, default=8)
-    ap.add_argument("--assemble", action="store_true",
-                    help="do not run; assemble verdict.json from existing res*/cm.json in --out")
+    ap.add_argument(
+        "--assemble",
+        action="store_true",
+        help="do not run; assemble verdict.json from existing res*/cm.json in --out",
+    )
     args = ap.parse_args(argv)
     out_root = Path(args.out)
     out_root.mkdir(parents=True, exist_ok=True)
@@ -170,13 +173,22 @@ def main(argv: list[str] | None = None) -> int:
                 rows.append(json.loads(f.read_text()))
             else:
                 rows.append({"case": name, "status": "missing"})
-    for name, D in ([] if args.assemble else zip(names, Ds)):
+    for name, D in [] if args.assemble else zip(names, Ds):
         case = ArmCase(
-            name=name, D=D, kc=args.kc, beta=args.beta, u0=args.u0,
-            box=args.box, transient=args.transient, measure=args.measure,
+            name=name,
+            D=D,
+            kc=args.kc,
+            beta=args.beta,
+            u0=args.u0,
+            box=args.box,
+            transient=args.transient,
+            measure=args.measure,
         )
-        print(f"[run] {name}: D={D} KC={case.kc} beta={case.beta} box={case.box:g}D "
-              f"periods={case.transient + case.measure:g}", flush=True)
+        print(
+            f"[run] {name}: D={D} KC={case.kc} beta={case.beta} box={case.box:g}D "
+            f"periods={case.transient + case.measure:g}",
+            flush=True,
+        )
         try:
             result, trace = run_arm(case, threads=args.threads)
             cm = cm_from_trace(result, trace)
@@ -191,11 +203,24 @@ def main(argv: list[str] | None = None) -> int:
             (d / "result.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
             np.savez_compressed(d / "trace.npz", **trace)
         (d / "cm.json").write_text(json.dumps(cm, indent=2, sort_keys=True) + "\n")
-        print(json.dumps(
-            {k: cm.get(k) for k in (
-                "status", "CM_ladd_halfway", "CM_ladd_area", "CM_budget_halfway",
-                "CM_trac_halfway", "err_pct_ladd_halfway", "pass_ladd_halfway")},
-            indent=2), flush=True)
+        print(
+            json.dumps(
+                {
+                    k: cm.get(k)
+                    for k in (
+                        "status",
+                        "CM_ladd_halfway",
+                        "CM_ladd_area",
+                        "CM_budget_halfway",
+                        "CM_trac_halfway",
+                        "err_pct_ladd_halfway",
+                        "pass_ladd_halfway",
+                    )
+                },
+                indent=2,
+            ),
+            flush=True,
+        )
 
     ok_rows = [r for r in rows if r.get("status") == "ok"]
     if len(ok_rows) < len(Ds):
@@ -213,8 +238,14 @@ def main(argv: list[str] | None = None) -> int:
         if verdict == "PASS":
             convergence = ""
             if len(ok_rows) >= 2:
-                conv = 100*abs(ok_rows[-1]['CM_ladd_halfway']-ok_rows[-2]['CM_ladd_halfway'])/ok_rows[-1]['CM_ladd_halfway']
-                convergence = f" D{ok_rows[-1]['D_input']}->D{ok_rows[-2]['D_input']} change {conv:.2f}%."
+                conv = (
+                    100
+                    * abs(ok_rows[-1]["CM_ladd_halfway"] - ok_rows[-2]["CM_ladd_halfway"])
+                    / ok_rows[-1]["CM_ladd_halfway"]
+                )
+                convergence = (
+                    f" D{ok_rows[-1]['D_input']}->D{ok_rows[-2]['D_input']} change {conv:.2f}%."
+                )
             notes = (
                 f"PASS: C_M(Ladd momentum exchange, D_halfway) = {ladder_s}; "
                 f"all {n_pass}/{len(Ds)} resolutions pass the 15% rule vs ref 2.00.{convergence} "
@@ -228,7 +259,7 @@ def main(argv: list[str] | None = None) -> int:
             notes = (
                 f"FAIL: C_M(Ladd momentum exchange, D_halfway) = {ladder_s}; "
                 f"rel_error vs ref 2.00 = "
-                + "/".join(f"{r['rel_err_ladd_halfway']*100:.1f}%" for r in ok_rows)
+                + "/".join(f"{r['rel_err_ladd_halfway'] * 100:.1f}%" for r in ok_rows)
                 + f" ({n_pass}/{len(Ds)} pass the 15% rule). "
                 f"finest C_M={finest['CM_ladd_halfway']:.4f} (err={finest['err_pct_ladd_halfway']:+.1f}%). "
                 f"Independent momentum-budget cross-check C_M={finest['CM_budget_halfway']:.4f}; "
@@ -244,31 +275,40 @@ def main(argv: list[str] | None = None) -> int:
         "ref": {
             "C_M": REF,
             "source": "Morison, O'Brien, Johnson & Schaaf (1950); Sarpkaya (1986) -- ideal-fluid "
-                      "circular cylinder C_a=1, C_M=1+C_a=2",
+            "circular cylinder C_a=1, C_M=1+C_a=2",
         },
-        "got": {r["case"]: {
-            "CM_ladd_halfway": r.get("CM_ladd_halfway"),
-            "CM_ladd_area": r.get("CM_ladd_area"),
-            "CM_budget_halfway": r.get("CM_budget_halfway"),
-            "CM_trac_halfway": r.get("CM_trac_halfway"),
-            "D_halfway": r.get("D_halfway"),
-            "D_area": r.get("D_area"),
-        } for r in rows},
-        "rel_error": {r["case"]: {
-            "ladd_halfway": r.get("rel_err_ladd_halfway"),
-            "ladd_area": r.get("rel_err_ladd_area"),
-            "budget_halfway": r.get("rel_err_budget_halfway"),
-            "trac_halfway": r.get("rel_err_trac_halfway"),
-        } for r in rows},
-        "tolerance": {"rel_tol": REL_TOL, "quantity": "C_M (E2=Ladd momentum exchange, D_halfway, finest resolution)"},
+        "got": {
+            r["case"]: {
+                "CM_ladd_halfway": r.get("CM_ladd_halfway"),
+                "CM_ladd_area": r.get("CM_ladd_area"),
+                "CM_budget_halfway": r.get("CM_budget_halfway"),
+                "CM_trac_halfway": r.get("CM_trac_halfway"),
+                "D_halfway": r.get("D_halfway"),
+                "D_area": r.get("D_area"),
+            }
+            for r in rows
+        },
+        "rel_error": {
+            r["case"]: {
+                "ladd_halfway": r.get("rel_err_ladd_halfway"),
+                "ladd_area": r.get("rel_err_ladd_area"),
+                "budget_halfway": r.get("rel_err_budget_halfway"),
+                "trac_halfway": r.get("rel_err_trac_halfway"),
+            }
+            for r in rows
+        },
+        "tolerance": {
+            "rel_tol": REL_TOL,
+            "quantity": "C_M (E2=Ladd momentum exchange, D_halfway, finest resolution)",
+        },
         "pass_rule": "|C_M(E2)-2.00|/2.00 <= 15% at finest resolution AND >= 2 of 3 resolutions pass",
         "pass_count": n_pass,
         "repro_cmd": f"PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-INERTIA-CM3/run.py "
-                     f"--D {args.D} --box {args.box:g} --kc {args.kc:g} --beta {args.beta:g} "
-                     f"--measure {args.measure:g} --out {args.out}",
+        f"--D {args.D} --box {args.box:g} --kc {args.kc:g} --beta {args.beta:g} "
+        f"--measure {args.measure:g} --out {args.out}",
         "artifacts": [str(out_root / n / "result.json") for n in names]
-                     + [str(out_root / n / "cm.json") for n in names]
-                     + [str(out_root / "verdict.json")],
+        + [str(out_root / n / "cm.json") for n in names]
+        + [str(out_root / "verdict.json")],
         "notes": notes,
     }
     (out_root / "verdict.json").write_text(json.dumps(v, indent=2, sort_keys=True) + "\n")

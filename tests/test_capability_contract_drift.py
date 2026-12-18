@@ -24,8 +24,8 @@ auditor honest in three ways:
 from __future__ import annotations
 
 import dataclasses
-from dataclasses import dataclass
 import json
+from dataclasses import dataclass
 
 import pytest
 
@@ -119,11 +119,7 @@ def test_all_reported_statuses_are_withheld() -> None:
     """
     claims = collect_claims()
     assert claims
-    exempt = {
-        name
-        for name, policy in CONTRACT_POLICIES.items()
-        if not policy.fail_closed
-    }
+    exempt = {name for name, policy in CONTRACT_POLICIES.items() if not policy.fail_closed}
     for name in exempt:
         assert CONTRACT_POLICIES[name].reason, f"{name} exempt without a reason"
     for claim in claims:
@@ -204,9 +200,7 @@ def test_detects_non_fail_closed_status() -> None:
 def test_detects_evidence_on_implemented_only_entry() -> None:
     claim = _real_claim("sixdof", ("cummins",))
     assert claim.verification_level == "IMPLEMENTED_ONLY"
-    mismatched = dataclasses.replace(
-        claim, test_evidence="test_sixdof_common.py: shape"
-    )
+    mismatched = dataclasses.replace(claim, test_evidence="test_sixdof_common.py: shape")
     local = audit_claims([mismatched], root=_tests_root())
     assert "EVIDENCE_LEVEL_MISMATCH" in _codes(local.errors)
 
@@ -229,9 +223,7 @@ def test_detects_contract_matrix_that_yields_nothing(monkeypatch) -> None:
         "lattice": {"mode": {"note": "no capability record here"}}
     }
     monkeypatch.setitem(sys.modules, "tensorlbm._empty_contract_probe", probe)
-    ghost_report = audit_contracts(
-        {"ghost": ("tensorlbm._empty_contract_probe", "empty_matrix")}
-    )
+    ghost_report = audit_contracts({"ghost": ("tensorlbm._empty_contract_probe", "empty_matrix")})
     assert "CONTRACT_EMPTY" in _codes(ghost_report.errors)
     assert ghost_report.claims == []
 
@@ -240,9 +232,7 @@ def test_evidence_resolution_is_relative_to_tests_root(tmp_path) -> None:
     refs, missing = resolve_test_evidence("test_ibm_common.py: shape", tmp_path)
     assert refs == []
     assert missing == ["test_ibm_common.py"]
-    refs, missing = resolve_test_evidence(
-        "test_ibm_common.py: shape", _tests_root()
-    )
+    refs, missing = resolve_test_evidence("test_ibm_common.py: shape", _tests_root())
     assert missing == []
     assert refs and refs[0].file.is_file()
 
@@ -302,6 +292,7 @@ def test_cli_contract_table_covers_all_audited_modules() -> None:
         assert module.startswith("tensorlbm."), name
         assert factory.endswith("_matrix"), name
 
+
 # --------------------------------------------------------------------------- #
 # 5. Coverage of the 2026-11-08 extension (sequence matrices, tiers, policy)
 # ---------------------------------------------------------------------------
@@ -331,34 +322,42 @@ def test_sequence_valued_matrix_is_traversed() -> None:
 
 def test_entrypoint_tier_does_not_demand_evidence() -> None:
     """A contract with no evidence field must not be failed for having none."""
-    claim = Claim("synthetic", ("a",), "tensorlbm.ibm_common", None, None, "WITHHELD_X",
-                  evidence_field=False)
+    claim = Claim(
+        "synthetic", ("a",), "tensorlbm.ibm_common", None, None, "WITHHELD_X", evidence_field=False
+    )
     local = audit_claims([claim], root=_tests_root())
     assert local.ok, [i.code for i in local.errors]
     assert claim.tier == "entrypoint"
 
 
 def test_entrypoint_tier_still_requires_a_resolvable_target() -> None:
-    claim = Claim("synthetic", ("a",), "tensorlbm.ibm_common.gone_forever", None, None,
-                  "WITHHELD_X", evidence_field=False)
+    claim = Claim(
+        "synthetic",
+        ("a",),
+        "tensorlbm.ibm_common.gone_forever",
+        None,
+        None,
+        "WITHHELD_X",
+        evidence_field=False,
+    )
     local = audit_claims([claim], root=_tests_root())
     assert "ENTRYPOINT_UNRESOLVED" in _codes(local.errors)
 
 
 def test_module_entrypoint_is_accepted() -> None:
     """``amr`` points at a module, not at one callable — that is legitimate."""
-    claim = Claim("synthetic", ("a",), "tensorlbm.amr_common", None, None, "WITHHELD_X",
-                  evidence_field=False)
+    claim = Claim(
+        "synthetic", ("a",), "tensorlbm.amr_common", None, None, "WITHHELD_X", evidence_field=False
+    )
     assert audit_claims([claim], root=_tests_root()).ok
 
 
 def test_analytic_verified_needs_evidence() -> None:
     """``ANALYTIC_VERIFIED`` is accepted *because* it still cites a test file."""
-    without = Claim("synthetic", ("a",), "tensorlbm.ibm_common",
-                    None, "ANALYTIC_VERIFIED", "WITHHELD_X")
-    assert "EVIDENCE_MISSING" in _codes(
-        audit_claims([without], root=_tests_root()).errors
+    without = Claim(
+        "synthetic", ("a",), "tensorlbm.ibm_common", None, "ANALYTIC_VERIFIED", "WITHHELD_X"
     )
+    assert "EVIDENCE_MISSING" in _codes(audit_claims([without], root=_tests_root()).errors)
     with_evidence = dataclasses.replace(
         without, test_evidence="test_ibm_common.py: analytic benchmark"
     )
@@ -368,7 +367,12 @@ def test_analytic_verified_needs_evidence() -> None:
 def test_declared_policy_exemption_is_reported() -> None:
     """An exemption from the fail-closed invariant must be visible in the report."""
     claim = Claim(
-        "synthetic", ("a",), "tensorlbm.ibm_common", None, None, "AVAILABLE",
+        "synthetic",
+        ("a",),
+        "tensorlbm.ibm_common",
+        None,
+        None,
+        "AVAILABLE",
         evidence_field=False,
     )
     strict = audit_claims([claim], root=_tests_root())

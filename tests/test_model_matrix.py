@@ -32,15 +32,13 @@ from tensorlbm.model_matrix import (
     guard_one,
     model_names,
     nu_from_tau,
-    registry,
     resolve_collide_fn,
     run_case,
     run_matrix,
     summarize,
 )
-from tensorlbm.model_matrix.cases import run_shear_decay
 from tensorlbm.model_matrix import coverage as cov
-
+from tensorlbm.model_matrix.cases import run_shear_decay
 
 # --------------------------------------------------------------------------- #
 #  Registry integrity
@@ -137,7 +135,9 @@ def test_feq_is_a_collisional_fixed_point(name):
     assert res.metrics["max_abs_velocity_error"] < 1e-12
 
 
-@pytest.mark.parametrize("name", ["d3q19/bgk", "d3q19/mrt", "d3q19/rlbm", "d3q27/kbc", "d3q27/cascaded"])
+@pytest.mark.parametrize(
+    "name", ["d3q19/bgk", "d3q19/mrt", "d3q19/rlbm", "d3q27/kbc", "d3q27/cascaded"]
+)
 def test_shear_viscosity_matches_analytic_within_3pct(name):
     res = run_case("shear_decay", get_model(name), Grid(16, 16, 1), 0.6)
     assert res.status == "PASS", res

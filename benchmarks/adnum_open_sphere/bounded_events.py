@@ -3,6 +3,7 @@
 An exclusion is conditional on valid derivative bounds and evaluation errors.
 Do not use the output as a proof for a general neural implicit surface.
 """
+
 from dataclasses import dataclass
 
 import numpy as np
@@ -30,7 +31,12 @@ def isolate(level, curvature, start, stop, *, depth=22, guard=1e-12, budget=1000
         raise ValueError("curvature")
     if not np.isfinite([start, stop, guard]).all() or start >= stop or guard < 0:
         raise ValueError("interval or guard")
-    if not isinstance(depth, int) or not 0 <= depth <= 48 or not isinstance(budget, int) or budget < len(m):
+    if (
+        not isinstance(depth, int)
+        or not 0 <= depth <= 48
+        or not isinstance(budget, int)
+        or budget < len(m)
+    ):
         raise ValueError("limits")
 
     def evaluate(i, a):

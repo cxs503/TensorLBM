@@ -4,6 +4,7 @@
 All numbers are read from the physics JSON artifact (zero hand-typing).
 Figures are embedded as base64 PNGs (compressed to stay under the 250KB trap).
 """
+
 from __future__ import annotations
 
 import base64
@@ -14,7 +15,13 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-PHY = HERE / "evidence" / "m33192" / "runs_lbm_ib3d_mdf_sph_re200_d12" / "physics_LBM-IB3D-MDF-SPH-RE200-D12.json"
+PHY = (
+    HERE
+    / "evidence"
+    / "m33192"
+    / "runs_lbm_ib3d_mdf_sph_re200_d12"
+    / "physics_LBM-IB3D-MDF-SPH-RE200-D12.json"
+)
 FIG = HERE / "figures"
 REF = 0.8056146866904639
 TOL = 0.08
@@ -33,7 +40,7 @@ wall = r["wall_time_s"]
 sps = r["s_per_step"]
 ed = (cd_drive - REF) / REF
 em = (cd_marker - REF) / REF
-sn_meas = 24.0 / re_meas * (1.0 + 0.15 * re_meas ** 0.687)
+sn_meas = 24.0 / re_meas * (1.0 + 0.15 * re_meas**0.687)
 ed_meas = (cd_drive - sn_meas) / sn_meas
 drive_ok = abs(ed) <= TOL
 marker_ok = abs(em) <= TOL
@@ -50,8 +57,10 @@ def b64(name: str) -> str:
     """Compress via PIL (resize to max width 720 + quantize to 256-color palette
     PNG) to stay under the 250KB report payload trap, then base64-encode.
     The API requires a PNG container (JPEG is rejected). Source PNGs untouched."""
-    from PIL import Image
     import io
+
+    from PIL import Image
+
     im = Image.open(FIG / name).convert("RGB")
     w, h = im.size
     if w > 720:
@@ -63,18 +72,26 @@ def b64(name: str) -> str:
 
 
 figures = [
-    {"name": "fig_cd_history.png",
-     "caption": "Cd 历史（R2 复现，后半段均值判据）：drive 口径（蓝）收敛于 0.898，marker 口径（红）全程在 -5.3..+6.0 振荡不收敛；绿带为 S-N 参考 0.8056 ±8%。",
-     "png_base64": b64("fig_cd_history.png")},
-    {"name": "fig_slip_residual.png",
-     "caption": "MDF 末次迭代滑移残差：全程 O(0.2-0.5)，远大于来流 U=0.05，说明标记处无滑移条件未被强制，marker 口径力不可信。",
-     "png_base64": b64("fig_slip_residual.png")},
-    {"name": "fig_velocity_midplane.png",
-     "caption": "末步速度模 |u| 中面切片（z=18）：球绕流尾迹可见，3-4 点/直径分辨率下边界层细节欠分辨。",
-     "png_base64": b64("fig_velocity_midplane.png")},
-    {"name": "fig_mdf_stability.png",
-     "caption": "R2 新增根因图：MDF 算子 A=ds·KKᵀ 最小特征值 vs 球径 D（左）与标记间距（右）。spec D=12（标记间距 0.90 格）min eig=-0.0038<0 → 谱半径>1 不稳定；D≥20（间距≥1.5 格）转正 → 稳定。",
-     "png_base64": b64("fig_mdf_stability.png")},
+    {
+        "name": "fig_cd_history.png",
+        "caption": "Cd 历史（R2 复现，后半段均值判据）：drive 口径（蓝）收敛于 0.898，marker 口径（红）全程在 -5.3..+6.0 振荡不收敛；绿带为 S-N 参考 0.8056 ±8%。",
+        "png_base64": b64("fig_cd_history.png"),
+    },
+    {
+        "name": "fig_slip_residual.png",
+        "caption": "MDF 末次迭代滑移残差：全程 O(0.2-0.5)，远大于来流 U=0.05，说明标记处无滑移条件未被强制，marker 口径力不可信。",
+        "png_base64": b64("fig_slip_residual.png"),
+    },
+    {
+        "name": "fig_velocity_midplane.png",
+        "caption": "末步速度模 |u| 中面切片（z=18）：球绕流尾迹可见，3-4 点/直径分辨率下边界层细节欠分辨。",
+        "png_base64": b64("fig_velocity_midplane.png"),
+    },
+    {
+        "name": "fig_mdf_stability.png",
+        "caption": "R2 新增根因图：MDF 算子 A=ds·KKᵀ 最小特征值 vs 球径 D（左）与标记间距（右）。spec D=12（标记间距 0.90 格）min eig=-0.0038<0 → 谱半径>1 不稳定；D≥20（间距≥1.5 格）转正 → 稳定。",
+        "png_base64": b64("fig_mdf_stability.png"),
+    },
 ]
 
 md = f"""# LBM-IB3D-MDF-SPH-RE200-D12 — 3D 漫散界面 MDF 球绕流 Re=200 双口径阻力验收（R2, {verdict}）
@@ -88,15 +105,15 @@ Re=200、球径 D=12（格点）、周期 Galilean 盒（均匀体力驱动）�
 
 | 参数 | 值 |
 |---|---|
-| Re（目标） | {p['reynolds_target']:.0f} |
-| 球径 D | {p['diameter']:.0f} |
-| 网格 (nz,ny,nx) | {p['grid_zyx'][0]}x{p['grid_zyx'][1]}x{p['grid_zyx'][2]}（= {p['grid_zyx'][0]/p['diameter']:.1f}/{p['grid_zyx'][1]/p['diameter']:.1f}/{p['grid_zyx'][2]/p['diameter']:.1f} 点/直径） |
-| 域 (streamwise x lateral x depth) | {p['domain_streamwise_D']:.1f} x {p['domain_lateral_D']:.1f} x {p['grid_zyx'][0]/p['diameter']:.1f} D |
-| 阻塞比 D/ny | {p['diameter']/p['grid_zyx'][1]*100:.1f}% |
-| impl / kernel / n_iter | {p['impl']} / {p['kernel']} / {p['n_iter']}（accumulate={p['accumulate']}） |
-| tau / nu / U | {p['tau']:.3f} / {p['nu']:.5f} / {p['speed']:.3f} |
-| dtype / 标记数 | {p['dtype']} / {p['n_markers']}（icosphere subdiv=3） |
-| max_steps / report_interval | {p['max_steps']} / 100 |
+| Re（目标） | {p["reynolds_target"]:.0f} |
+| 球径 D | {p["diameter"]:.0f} |
+| 网格 (nz,ny,nx) | {p["grid_zyx"][0]}x{p["grid_zyx"][1]}x{p["grid_zyx"][2]}（= {p["grid_zyx"][0] / p["diameter"]:.1f}/{p["grid_zyx"][1] / p["diameter"]:.1f}/{p["grid_zyx"][2] / p["diameter"]:.1f} 点/直径） |
+| 域 (streamwise x lateral x depth) | {p["domain_streamwise_D"]:.1f} x {p["domain_lateral_D"]:.1f} x {p["grid_zyx"][0] / p["diameter"]:.1f} D |
+| 阻塞比 D/ny | {p["diameter"] / p["grid_zyx"][1] * 100:.1f}% |
+| impl / kernel / n_iter | {p["impl"]} / {p["kernel"]} / {p["n_iter"]}（accumulate={p["accumulate"]}） |
+| tau / nu / U | {p["tau"]:.3f} / {p["nu"]:.5f} / {p["speed"]:.3f} |
+| dtype / 标记数 | {p["dtype"]} / {p["n_markers"]}（icosphere subdiv=3） |
+| max_steps / report_interval | {p["max_steps"]} / 100 |
 | gain（drive 反馈） | 0.15 |
 
 **参考值**：Cd_ref = 24/Re·(1+0.15·Re^0.687) @ Re=200 = **{REF:.16f}**
@@ -118,10 +135,10 @@ Re=200、球径 D=12（格点）、周期 Galilean 盒（均匀体力驱动）�
 
 | 量 | got | ref | rel_error | ≤8% |
 |---|---|---|---|---|
-| Cd_drive | {cd_drive:.6f} | {REF:.6f} | {ed*100:+.2f}% | {'✅' if drive_ok else '❌'} |
-| Cd_marker | {cd_marker:.6f} | {REF:.6f} | {em*100:+.2f}% | {'✅' if marker_ok else '❌'} |
-| Re（实测，drive 反馈收敛） | {re_meas:.2f} | 200 | {(re_meas-200)/200*100:+.2f}% | — |
-| Cd_drive vs S-N@实测Re({sn_meas:.4f}) | {cd_drive:.6f} | {sn_meas:.6f} | {ed_meas*100:+.2f}% | ❌ |
+| Cd_drive | {cd_drive:.6f} | {REF:.6f} | {ed * 100:+.2f}% | {"✅" if drive_ok else "❌"} |
+| Cd_marker | {cd_marker:.6f} | {REF:.6f} | {em * 100:+.2f}% | {"✅" if marker_ok else "❌"} |
+| Re（实测，drive 反馈收敛） | {re_meas:.2f} | 200 | {(re_meas - 200) / 200 * 100:+.2f}% | — |
+| Cd_drive vs S-N@实测Re({sn_meas:.4f}) | {cd_drive:.6f} | {sn_meas:.6f} | {ed_meas * 100:+.2f}% | ❌ |
 | mass_drift_rel | {mass_drift:.2e} | — | — | 健康 |
 | 滑移残差（末步 / 区间） | {slips[-1]:.3f} / [{slip_min:.2f},{slip_max:.2f}] | <<U=0.05 | — | ❌ |
 | marker Cd 振荡区间 | [{cdm_min:.2f},{cdm_max:.2f}] | — | — | 不收敛 |
@@ -157,8 +174,8 @@ Re=200、球径 D=12（格点）、周期 Galilean 盒（均匀体力驱动）�
 
 ## ⑥ 误差判定（逐项 + 是否 <3%）
 
-- **Cd_drive**：{ed*100:+.2f}%（vs spec ref）/ {ed_meas*100:+.2f}%（vs S-N@实测Re）。**是否 <3%：否**（亦超 8% 容差）。
-- **Cd_marker**：{em*100:+.2f}%。**是否 <3%：否**（超 8% 容差，且振荡不收敛）。
+- **Cd_drive**：{ed * 100:+.2f}%（vs spec ref）/ {ed_meas * 100:+.2f}%（vs S-N@实测Re）。**是否 <3%：否**（亦超 8% 容差）。
+- **Cd_marker**：{em * 100:+.2f}%。**是否 <3%：否**（超 8% 容差，且振荡不收敛）。
 - 双口径均不达标 → **{verdict}**。未改参考值、未放宽容差、未改测试凑过（honest-FAIL）。
 - 参考值核对：S-N(Re=200)=0.8056146866904639 与 spec 逐位一致（独立复算 rel 差 0.0），设计值无误。
 
@@ -172,13 +189,24 @@ Re=200、球径 D=12（格点）、周期 Galilean 盒（均匀体力驱动）�
 
 report = {
     "title": f"LBM-IB3D-MDF-SPH-RE200-D12 3D漫散界面MDF球绕流Re=200双口径阻力验收 — R2 {verdict}",
-    "summary": (f"{verdict}（R2 根因锁定）：Cd_drive={cd_drive:.4f}({ed*100:+.2f}%)、Cd_marker={cd_marker:.4f}({em*100:+.2f}%) "
-                f"vs S-N(Re=200)={REF:.4f}，双口径均超8%容差；根因=边界层欠分辨（δ≈0.85格）+ "
-                f"MDF算子不稳定（A=ds·KKᵀ 负特征值 -0.0038，谱半径1.0038>1）+ 周期盒28.6%阻塞效应；"
-                f"新增回归测试锁定标记间距≥2格稳定阈值。"),
+    "summary": (
+        f"{verdict}（R2 根因锁定）：Cd_drive={cd_drive:.4f}({ed * 100:+.2f}%)、Cd_marker={cd_marker:.4f}({em * 100:+.2f}%) "
+        f"vs S-N(Re=200)={REF:.4f}，双口径均超8%容差；根因=边界层欠分辨（δ≈0.85格）+ "
+        f"MDF算子不稳定（A=ds·KKᵀ 负特征值 -0.0038，谱半径1.0038>1）+ 周期盒28.6%阻塞效应；"
+        f"新增回归测试锁定标记间距≥2格稳定阈值。"
+    ),
     "scenario_key": "LBM-IB3D-MDF-SPH-RE200-D12",
     "mission_id": MID,
-    "tags": ["TensorLBM", "IB-LBM", "MDF", "sphere-drag", "benchmark", "honest-FAIL", "Re200", "resolution-stability"],
+    "tags": [
+        "TensorLBM",
+        "IB-LBM",
+        "MDF",
+        "sphere-drag",
+        "benchmark",
+        "honest-FAIL",
+        "Re200",
+        "resolution-stability",
+    ],
     "markdown": md,
     "figures": figures,
 }
@@ -195,8 +223,7 @@ req = urllib.request.Request(
     base + "/tensor/reports",
     data=out.read_bytes(),
     method="POST",
-    headers={"Content-Type": "application/json",
-             "Authorization": "Bearer " + tok},
+    headers={"Content-Type": "application/json", "Authorization": "Bearer " + tok},
 )
 try:
     with urllib.request.urlopen(req, timeout=60) as resp:

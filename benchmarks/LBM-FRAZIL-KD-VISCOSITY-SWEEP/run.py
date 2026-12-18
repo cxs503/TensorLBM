@@ -83,12 +83,16 @@ def _independent_ref(formula: str, phi: float, phi_max: float, intrinsic: float)
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--phi", default=",".join(map(str, DEFAULT_PHI)),
-                    help="comma-separated concentrations")
+    ap.add_argument(
+        "--phi", default=",".join(map(str, DEFAULT_PHI)), help="comma-separated concentrations"
+    )
     ap.add_argument("--phi-max", type=float, default=PHI_MAX)
     ap.add_argument("--intrinsic", type=float, default=INTRINSIC)
-    ap.add_argument("--out", default="runs/lbm_frazil_kd_viscosity_sweep",
-                    help="output directory (results.json) or .json file path")
+    ap.add_argument(
+        "--out",
+        default="runs/lbm_frazil_kd_viscosity_sweep",
+        help="output directory (results.json) or .json file path",
+    )
     args = ap.parse_args()
 
     case = _load_case()
@@ -116,20 +120,24 @@ def main() -> int:
         else:
             design_dev = None
         rel_err = abs(got - ref_indep) / abs(ref_indep)
-        sweep.append({
-            "phi": phi,
-            "got": got,
-            "ref_design": ref_design["value"] if ref_design else None,
-            "ref_independent": ref_indep,
-            "design_vs_independent_rel_dev": design_dev,
-            "rel_error": rel_err,
-            "pass": rel_err <= rel_tol,
-        })
+        sweep.append(
+            {
+                "phi": phi,
+                "got": got,
+                "ref_design": ref_design["value"] if ref_design else None,
+                "ref_independent": ref_indep,
+                "design_vs_independent_rel_dev": design_dev,
+                "rel_error": rel_err,
+                "pass": rel_err <= rel_tol,
+            }
+        )
 
     # --- Einstein (1906) dilute-limit check ----------------------------------
     einstein = None
     if case["params"].get("include_einstein_limit_check"):
-        slope = (relative_viscosity_krieger_dougherty(EINSTEIN_EPS, phi_max, intrinsic) - 1.0) / EINSTEIN_EPS
+        slope = (
+            relative_viscosity_krieger_dougherty(EINSTEIN_EPS, phi_max, intrinsic) - 1.0
+        ) / EINSTEIN_EPS
         slope_err = abs(slope - intrinsic) / intrinsic
         phi_lo = min(phi_list)
         kd_lo = relative_viscosity_krieger_dougherty(phi_lo, phi_max, intrinsic)
@@ -145,13 +153,19 @@ def main() -> int:
                 "mu_kd": kd_lo,
                 "mu_einstein_linear": einstein_lo,
                 "rel_dev": abs(kd_lo - einstein_lo) / einstein_lo,
-                "note": ("informational only: the dilute law 1+[eta]*phi is valid for "
-                         "phi ~< 0.05, so a few-percent deviation at the lowest sweep "
-                         "point is expected and is not a gate"),
+                "note": (
+                    "informational only: the dilute law 1+[eta]*phi is valid for "
+                    "phi ~< 0.05, so a few-percent deviation at the lowest sweep "
+                    "point is expected and is not a gate"
+                ),
             },
         }
 
-    verdict = "PASS" if all(s["pass"] for s in sweep) and (einstein is None or einstein["pass"]) else "FAIL"
+    verdict = (
+        "PASS"
+        if all(s["pass"] for s in sweep) and (einstein is None or einstein["pass"])
+        else "FAIL"
+    )
 
     # --- outputs --------------------------------------------------------------
     out = Path(args.out)
@@ -172,9 +186,11 @@ def main() -> int:
             "dtype": case["params"]["dtype"],
             "mu_water": case["params"]["mu_water"],
             "shear_rate": case["params"]["shear_rate"],
-            "note": ("K-D relative viscosity is a Newtonian closure (shear-rate independent); "
-                     "mu_water and shear_rate are context parameters, the checked quantity is "
-                     "the dimensionless mu_r"),
+            "note": (
+                "K-D relative viscosity is a Newtonian closure (shear-rate independent); "
+                "mu_water and shear_rate are context parameters, the checked quantity is "
+                "the dimensionless mu_r"
+            ),
         },
         "sweep": sweep,
         "einstein_limit_check": einstein,
@@ -197,18 +213,23 @@ def main() -> int:
             f"mu_r(phi={s['phi']})": {
                 "value": s["ref_independent"],
                 "design_value": s["ref_design"],
-                "source": ("Krieger & Dougherty (1959), Trans. Soc. Rheol. 3:137; "
-                           "mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; "
-                           "independently recomputed in-environment from the case-spec formula"),
-            } for s in sweep
+                "source": (
+                    "Krieger & Dougherty (1959), Trans. Soc. Rheol. 3:137; "
+                    "mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; "
+                    "independently recomputed in-environment from the case-spec formula"
+                ),
+            }
+            for s in sweep
         },
         "got": got_block,
         "rel_error": err_block,
         "einstein_limit_check": einstein,
         "tolerance": case["tolerance"],
-        "repro_cmd": ("PYTHONPATH=src python3 benchmarks/LBM-FRAZIL-KD-VISCOSITY-SWEEP/run.py "
-                      f"--phi {','.join(map(str, phi_list))} --phi-max {phi_max} "
-                      f"--intrinsic {intrinsic} --out {args.out}"),
+        "repro_cmd": (
+            "PYTHONPATH=src python3 benchmarks/LBM-FRAZIL-KD-VISCOSITY-SWEEP/run.py "
+            f"--phi {','.join(map(str, phi_list))} --phi-max {phi_max} "
+            f"--intrinsic {intrinsic} --out {args.out}"
+        ),
         "artifacts": [
             str(results_path),
             str(HERE / "verdict.json"),
@@ -227,8 +248,16 @@ def main() -> int:
     with open(HERE / "verdict.json", "w", encoding="utf-8") as f:
         json.dump(verdict_doc, f, indent=2, ensure_ascii=False)
 
-    print(json.dumps({"verdict": verdict, "results": str(results_path),
-                      "max_rel_error": max(s["rel_error"] for s in sweep)}, indent=2))
+    print(
+        json.dumps(
+            {
+                "verdict": verdict,
+                "results": str(results_path),
+                "max_rel_error": max(s["rel_error"] for s in sweep),
+            },
+            indent=2,
+        )
+    )
     return 0 if verdict == "PASS" else 1
 
 

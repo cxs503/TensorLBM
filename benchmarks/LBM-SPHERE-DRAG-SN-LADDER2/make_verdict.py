@@ -66,8 +66,7 @@ def w8a_cd(run: dict) -> float:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--re100-source", choices=["register", "fresh"],
-                    default="register")
+    ap.add_argument("--re100-source", choices=["register", "fresh"], default="register")
     args = ap.parse_args()
 
     re_list = [10, 50, 100, 500, 1000]
@@ -90,19 +89,20 @@ def main() -> None:
                 "steps": 12000,
                 "diverged": False,
                 "force": "BFL momentum-exchange (MRT, W8-A verified tier)",
-                "source": ("in-repo verified register "
-                           "benchmarks/verified/sphere_re100/w8a (mesh-converged "
-                           "D40+D60, span 0.23%); config unchanged from R1; the R2 "
-                           "initial-condition change (solid cells at rest) is "
-                           "negligible for the BFL force (solid cells are reset by "
-                           "bounce-back before the first force measurement)"),
+                "source": (
+                    "in-repo verified register "
+                    "benchmarks/verified/sphere_re100/w8a (mesh-converged "
+                    "D40+D60, span 0.23%); config unchanged from R1; the R2 "
+                    "initial-condition change (solid cells at rest) is "
+                    "negligible for the BFL force (solid cells are reset by "
+                    "bounce-back before the first force measurement)"
+                ),
             }
             continue
         rec = load_arm(re)
         if rec is None:
             print(f"[WARN] no result for Re={re}", file=sys.stderr)
-            got[re] = {"cd": None, "cd_ref": refs[re], "rel_error": None,
-                       "status": "NOT RUN"}
+            got[re] = {"cd": None, "cd_ref": refs[re], "rel_error": None, "status": "NOT RUN"}
             continue
         cd = float(rec.get("Cd", float("nan")))
         got[re] = {
@@ -125,23 +125,27 @@ def main() -> None:
 
     # Verdict: PASS iff all five arms within tol and none diverged.
     all_within = all(
-        g.get("rel_error") is not None and abs(g["rel_error"]) <= TOL
-        for g in got.values()
+        g.get("rel_error") is not None and abs(g["rel_error"]) <= TOL for g in got.values()
     )
     none_diverged = all(not g.get("diverged", False) for g in got.values())
     verdict = "PASS" if (all_within and none_diverged) else "FAIL"
 
     # Headline.
     if verdict == "PASS":
-        errs = {f"Re{re}": f"{got[re]['rel_error']*100:+.2f}%" for re in re_list}
-        headline = (f"PASS — all five Re arms within 8% of Schiller-Naumann "
-                    f"({', '.join(errs.values())}); max |err| = "
-                    f"{max(abs(g['rel_error']) for g in got.values())*100:.2f}%")
+        errs = {f"Re{re}": f"{got[re]['rel_error'] * 100:+.2f}%" for re in re_list}
+        headline = (
+            f"PASS — all five Re arms within 8% of Schiller-Naumann "
+            f"({', '.join(errs.values())}); max |err| = "
+            f"{max(abs(g['rel_error']) for g in got.values()) * 100:.2f}%"
+        )
     else:
-        bad = [f"Re{re}" for re in re_list
-               if got[re].get("rel_error") is None
-               or abs(got[re]["rel_error"]) > TOL
-               or got[re].get("diverged")]
+        bad = [
+            f"Re{re}"
+            for re in re_list
+            if got[re].get("rel_error") is None
+            or abs(got[re]["rel_error"]) > TOL
+            or got[re].get("diverged")
+        ]
         headline = f"FAIL — arms outside 8% or diverged: {', '.join(bad)}"
 
     verdict_obj = {
@@ -154,28 +158,38 @@ def main() -> None:
                 "quantity": "Cd",
                 "unit": "dimensionless",
                 "value": refs[re],
-                "source": (f"Schiller & Naumann (1933) Eq.(1): "
-                           f"24/{re}*(1+0.15*{re}^0.687)"),
-            } for re in re_list
+                "source": (f"Schiller & Naumann (1933) Eq.(1): 24/{re}*(1+0.15*{re}^0.687)"),
+            }
+            for re in re_list
         },
         "got": got,
         "rel_error": {f"Re{re}": got[re].get("rel_error") for re in re_list},
         "rel_error_pct": {
-            f"Re{re}": (f"{got[re]['rel_error']*100:+.2f}%"
-                        if got[re].get("rel_error") is not None else None)
+            f"Re{re}": (
+                f"{got[re]['rel_error'] * 100:+.2f}%"
+                if got[re].get("rel_error") is not None
+                else None
+            )
             for re in re_list
         },
         "tolerance": {
             "rel_tol": TOL,
             "quantity": "Cd vs Schiller-Naumann (max relative error over the Re ladder)",
-            **{f"Re{re}_within": (
-                abs(got[re]["rel_error"]) <= TOL
-                if got[re].get("rel_error") is not None else None) for re in re_list},
+            **{
+                f"Re{re}_within": (
+                    abs(got[re]["rel_error"]) <= TOL
+                    if got[re].get("rel_error") is not None
+                    else None
+                )
+                for re in re_list
+            },
         },
-        "repro_cmd": ("PYTHONPATH=src python3 "
-                      "benchmarks/LBM-SPHERE-DRAG-SN-LADDER2/run.py "
-                      "--re 10,50,100,500,1000 --device cpu --threads 128 "
-                      "--out runs/sphere_ladder2.json"),
+        "repro_cmd": (
+            "PYTHONPATH=src python3 "
+            "benchmarks/LBM-SPHERE-DRAG-SN-LADDER2/run.py "
+            "--re 10,50,100,500,1000 --device cpu --threads 128 "
+            "--out runs/sphere_ladder2.json"
+        ),
     }
 
     out = CASE / "verdict.json"
@@ -185,9 +199,11 @@ def main() -> None:
     for re in re_list:
         g = got[re]
         err = g.get("rel_error")
-        print(f"  Re{re}: Cd={g.get('cd')}  ref={refs[re]:.6f}  "
-              f"err={err*100:+.3f}%" if err is not None else
-              f"  Re{re}: {g.get('status', 'n/a')}")
+        print(
+            f"  Re{re}: Cd={g.get('cd')}  ref={refs[re]:.6f}  err={err * 100:+.3f}%"
+            if err is not None
+            else f"  Re{re}: {g.get('status', 'n/a')}"
+        )
 
 
 if __name__ == "__main__":

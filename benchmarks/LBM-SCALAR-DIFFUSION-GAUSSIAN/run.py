@@ -26,6 +26,7 @@ anchored to ``nu_s = 0.05`` (slope = 2*nu_s), so by default this runner sets
 the lattice diffusivity to ``nu_s`` (``tau = 3*nu_s + 1/2 = 0.65``).  Pass
 ``--tau`` explicitly to override (e.g. the spec's literal ``--tau 0.8``).
 """
+
 from __future__ import annotations
 
 import argparse
@@ -52,7 +53,7 @@ def make_blob(L: int, sigma0: float, device: torch.device, dtype: torch.dtype) -
     """Compact 2-D Gaussian blob centred in the periodic domain, mass = 1."""
     x = torch.arange(L, device=device, dtype=torch.float64)
     xx, yy = torch.meshgrid(x, x, indexing="ij")
-    c0 = torch.exp(-0.5 * ((xx - L / 2.0) ** 2 + (yy - L / 2.0) ** 2) / (sigma0 ** 2))
+    c0 = torch.exp(-0.5 * ((xx - L / 2.0) ** 2 + (yy - L / 2.0) ** 2) / (sigma0**2))
     c0 = c0 / c0.sum()  # normalise total mass to 1
     return c0.to(dtype)
 
@@ -134,8 +135,9 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--L", type=int, default=128)
     ap.add_argument("--nu", type=float, default=0.05, help="scalar diffusivity nu_s")
-    ap.add_argument("--tau", type=float, default=None,
-                    help="relaxation time; default = 3*nu + 0.5 (matches nu)")
+    ap.add_argument(
+        "--tau", type=float, default=None, help="relaxation time; default = 3*nu + 0.5 (matches nu)"
+    )
     ap.add_argument("--sigma0", type=float, default=2.0)
     ap.add_argument("--n-steps", type=int, default=4000)
     ap.add_argument("--sample-every", type=int, default=200)
@@ -147,8 +149,7 @@ def main() -> None:
     ref_slope = 2.0 * args.nu  # heat-kernel slope of the x-variance
 
     t0 = time.time()
-    res = run_case(args.L, args.nu, tau, args.sigma0, args.n_steps,
-                   args.sample_every, args.device)
+    res = run_case(args.L, args.nu, tau, args.sigma0, args.n_steps, args.sample_every, args.device)
     res["wall_s"] = round(time.time() - t0, 2)
 
     rel_err = abs(res["slope_x"] - ref_slope) / ref_slope
@@ -161,16 +162,21 @@ def main() -> None:
     with open(out / "results.json", "w") as f:
         json.dump(res, f, indent=2)
 
-    print(json.dumps({
-        "slope_x": res["slope_x"],
-        "slope_y": res["slope_y"],
-        "ref_slope": ref_slope,
-        "rel_error": rel_err,
-        "pass": res["pass"],
-        "mass_rel_error": res["mass_rel_error"],
-        "wall_s": res["wall_s"],
-        "out": str(out),
-    }, indent=2))
+    print(
+        json.dumps(
+            {
+                "slope_x": res["slope_x"],
+                "slope_y": res["slope_y"],
+                "ref_slope": ref_slope,
+                "rel_error": rel_err,
+                "pass": res["pass"],
+                "mass_rel_error": res["mass_rel_error"],
+                "wall_s": res["wall_s"],
+                "out": str(out),
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

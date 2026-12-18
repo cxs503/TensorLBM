@@ -6,6 +6,13 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [concurrent root recovery ledger](migrations/concurrent-root-recovery-2026-12-18.json)
+retires the `cj12454/`, `paper/` and `results/` directories reintroduced by
+concurrent merges, places the m32931 and m33183 platform-reporting helpers under
+development and records the complete nested-checkout tree plus every Model H
+publication artifact. The move preserves bytes and does not rerun or promote
+any scientific result.
+
 The [collision viscosity schedule CLI ledger](migrations/collision-viscosity-schedule-cli-placement-2026-12-16.json)
 places the shared audit under tools and records both registered campaigns and
 the two retained SUBOFF launchers.

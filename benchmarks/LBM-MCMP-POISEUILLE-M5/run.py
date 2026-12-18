@@ -46,8 +46,9 @@ from benchmarks.verified.mcmp_stratified_poiseuille.analytic import (  # noqa: E
 from benchmarks.verified.mcmp_stratified_poiseuille.run_sweep import run_case  # noqa: E402
 
 
-def compute_refs(ny: int, G_x: float, tau_lower: float, tau_upper: float,
-                 rho_heavy: float, rho_light: float) -> dict:
+def compute_refs(
+    ny: int, G_x: float, tau_lower: float, tau_upper: float, rho_heavy: float, rho_light: float
+) -> dict:
     """Both reference conventions, computed from the closed-form solution."""
     half = ny // 2
     nu_l_c, nu_u_c = layer_viscosities(tau_lower, tau_upper, rho_heavy, rho_light, "component")
@@ -58,17 +59,25 @@ def compute_refs(ny: int, G_x: float, tau_lower: float, tau_upper: float,
     hw = layered_poiseuille(ny, half - 0.5, G_x, nu_l_m, nu_u_m, H=float(ny - 2))
     return {
         "design_cellcentre_component": {
-            "H": ny - 1, "h": half,
-            "nu_lower": nu_l_c, "nu_upper": nu_u_c,
-            "Q_total": cc["Q_total"], "u_interface": cc["u_interface"],
-            "Q_lower": cc["Q_lower"], "Q_upper": cc["Q_upper"],
+            "H": ny - 1,
+            "h": half,
+            "nu_lower": nu_l_c,
+            "nu_upper": nu_u_c,
+            "Q_total": cc["Q_total"],
+            "u_interface": cc["u_interface"],
+            "Q_lower": cc["Q_lower"],
+            "Q_upper": cc["Q_upper"],
             "profile": cc["profile"],
         },
         "verified_halfway_mixture": {
-            "H": ny - 2, "h": half - 0.5,
-            "nu_lower": nu_l_m, "nu_upper": nu_u_m,
-            "Q_total": hw["Q_total"], "u_interface": hw["u_interface"],
-            "Q_lower": hw["Q_lower"], "Q_upper": hw["Q_upper"],
+            "H": ny - 2,
+            "h": half - 0.5,
+            "nu_lower": nu_l_m,
+            "nu_upper": nu_u_m,
+            "Q_total": hw["Q_total"],
+            "u_interface": hw["u_interface"],
+            "Q_lower": hw["Q_lower"],
+            "Q_upper": hw["Q_upper"],
             "profile": hw["profile"],
         },
     }
@@ -98,12 +107,20 @@ def main() -> int:
     refs = compute_refs(ny, args.Gx, args.tau_lower, tau_upper, args.rho_heavy, args.rho_light)
 
     rec = run_case(
-        ny=ny, nx=nx, half=half,
-        tau_lower=args.tau_lower, tau_upper=tau_upper,
-        G_x=args.Gx, steps=args.steps, G_12=args.G12,
-        u_eq=args.u_eq, force_scheme=args.force_scheme,
-        rho_heavy=args.rho_heavy, rho_light=args.rho_light,
-        interface_width=3.0, mode="two_phase",
+        ny=ny,
+        nx=nx,
+        half=half,
+        tau_lower=args.tau_lower,
+        tau_upper=tau_upper,
+        G_x=args.Gx,
+        steps=args.steps,
+        G_12=args.G12,
+        u_eq=args.u_eq,
+        force_scheme=args.force_scheme,
+        rho_heavy=args.rho_heavy,
+        rho_light=args.rho_light,
+        interface_width=3.0,
+        mode="two_phase",
     )
 
     # ---- model quantities -------------------------------------------------
@@ -129,11 +146,19 @@ def main() -> int:
         "mission_id": 33046,
         "round": 1,
         "config": {
-            "M": args.M, "ny": ny, "nx": nx, "half": half,
-            "tau_lower": args.tau_lower, "tau_upper": tau_upper,
-            "G_x": args.Gx, "G_12": args.G12, "steps": args.steps,
-            "u_eq": args.u_eq, "force_scheme": args.force_scheme,
-            "rho_heavy": args.rho_heavy, "rho_light": args.rho_light,
+            "M": args.M,
+            "ny": ny,
+            "nx": nx,
+            "half": half,
+            "tau_lower": args.tau_lower,
+            "tau_upper": tau_upper,
+            "G_x": args.Gx,
+            "G_12": args.G12,
+            "steps": args.steps,
+            "u_eq": args.u_eq,
+            "force_scheme": args.force_scheme,
+            "rho_heavy": args.rho_heavy,
+            "rho_light": args.rho_light,
         },
         "runtime": rec["runtime"],
         "finite": rec["finite"],
@@ -149,8 +174,12 @@ def main() -> int:
             "mass_drift_1": rec["mass_drift_1"],
             "mass_drift_2": rec["mass_drift_2"],
         },
-        "ref_design": {k: design[k] for k in ("H", "h", "nu_lower", "nu_upper", "Q_total", "u_interface")},
-        "ref_verified": {k: verified[k] for k in ("H", "h", "nu_lower", "nu_upper", "Q_total", "u_interface")},
+        "ref_design": {
+            k: design[k] for k in ("H", "h", "nu_lower", "nu_upper", "Q_total", "u_interface")
+        },
+        "ref_verified": {
+            k: verified[k] for k in ("H", "h", "nu_lower", "nu_upper", "Q_total", "u_interface")
+        },
         "rel_error_vs_design": {
             "Q_total": relerr(Q_mix, design["Q_total"]),
             "u_interface": relerr(u_ifc_model, design["u_interface"]),
@@ -169,17 +198,27 @@ def main() -> int:
     with open(args.out, "w") as f:
         json.dump(out, f, indent=2)
 
-    print(json.dumps({
-        "finite": out["finite"], "steady": out["steady"], "stratified": out["stratified"],
-        "phi_contrast": out["phi_contrast"], "interface_crossing": y_int,
-        "Q_mix": Q_mix, "u_ifc_model": u_ifc_model,
-        "ref_design_Q": design["Q_total"], "ref_verified_Q": verified["Q_total"],
-        "relerr_Q_design": out["rel_error_vs_design"]["Q_total"],
-        "relerr_Q_verified": out["rel_error_vs_verified"]["Q_total"],
-        "relerr_uifc_design": out["rel_error_vs_design"]["u_interface"],
-        "relerr_uifc_verified": out["rel_error_vs_verified"]["u_interface"],
-        "out": args.out,
-    }, indent=2))
+    print(
+        json.dumps(
+            {
+                "finite": out["finite"],
+                "steady": out["steady"],
+                "stratified": out["stratified"],
+                "phi_contrast": out["phi_contrast"],
+                "interface_crossing": y_int,
+                "Q_mix": Q_mix,
+                "u_ifc_model": u_ifc_model,
+                "ref_design_Q": design["Q_total"],
+                "ref_verified_Q": verified["Q_total"],
+                "relerr_Q_design": out["rel_error_vs_design"]["Q_total"],
+                "relerr_Q_verified": out["rel_error_vs_verified"]["Q_total"],
+                "relerr_uifc_design": out["rel_error_vs_design"]["u_interface"],
+                "relerr_uifc_verified": out["rel_error_vs_verified"]["u_interface"],
+                "out": args.out,
+            },
+            indent=2,
+        )
+    )
     return 0
 
 
