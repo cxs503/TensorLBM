@@ -1,0 +1,47 @@
+{
+  "benchmark": "LBM-SPHERE-DRAG-SN-LADDER2",
+  "anchor": "BENCH-LBM-SPHERE-DRAG-SN-LADDER2",
+  "mission_id": 32542,
+  "round": 1,
+  "smoke": true,
+  "arms": {
+    "Re500": {
+      "case": "LBM-SPHERE-DRAG-SN-LADDER2",
+      "arm": "Re500",
+      "force": "bfl",
+      "collision": "bgk",
+      "D": 8,
+      "Re": 500,
+      "re_eff": 333.33333333332894,
+      "tau": 0.5036,
+      "nu": 0.001200000000000016,
+      "u_lb": 0.05,
+      "ma": 0.08660254037844385,
+      "domain": "40x40x40",
+      "dtype": "float32",
+      "blockage_pct": 3.1415926535897936,
+      "solid_cells": 280,
+      "bfl_links": 1098,
+      "steps": 50,
+      "diverged": false,
+      "n_samples": 1,
+      "n_window": 1,
+      "Fx_avg": -0.056038856506347656,
+      "Cd": -0.891886101820265,
+      "Cd_prev_window": null,
+      "drift_pct": null,
+      "Cd_ref": 0.6563074901403492,
+      "rel_error": -2.3589454870148416,
+      "within_tol": false,
+      "mass_drift": 6.457520319521524e-05,
+      "sim_time_s": 10.213136434555054,
+      "history": [
+        {
+          "step": 50,
+          "fx": -0.056038856506347656,
+          "cd": -0.891886101820265
+        }
+      ]
+    }
+  }
+}
