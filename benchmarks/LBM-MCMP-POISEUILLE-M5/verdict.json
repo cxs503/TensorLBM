@@ -1,0 +1,91 @@
+{
+  "mission_id": 33053,
+  "round": 2,
+  "case": "LBM-MCMP-POISEUILLE-M5",
+  "verdict": "FAIL",
+  "headline": "FAIL (honest): the 'viscous' u_eq coupling does not enforce co-motion at M=5; Q_mix=0.270327 is +6.84% above the verified stress-continuous single-fluid reference (0.253010), exceeding the 5% tolerance. Root cause is a physical-model limitation of the two-component 'viscous' coupling (no co-moving solution for unequal component viscosities), not a reference error and not a tunable bug.",
+  "ref": {
+    "used": "verified_halfway_mixture",
+    "Q_total": 0.25300968899521525,
+    "u_interface": 0.012136363636363633,
+    "H": 31,
+    "h": 15.5,
+    "nu_lower": 0.36666666666666664,
+    "nu_upper": 0.6333333333333333,
+    "source": "closed-form two-layer Poiseuille (benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille) at the measured half-way wall convention (H=ny-2=31, h=half-0.5=15.5) with the density-weighted mixture viscosity (spec.json primary rule). Verified to be the stress-continuous single-fluid solution: (nu_mix u')'=-G reproduces it to <1% for any interface width (R2 test test_single_fluid_reference_is_stress_continuous_solution)."
+  },
+  "ref_design_as_delivered": {
+    "Q_total": 0.32768,
+    "u_interface": 0.0128,
+    "H": 32,
+    "h": 16,
+    "note": "ticket design reference used the cell-centre wall convention (H=ny-1=32) and the per-component viscosity rule; superseded by the repo-verified half-way + mixture convention (see R1 notes)"
+  },
+  "got": {
+    "Q_total": 0.270327091217041,
+    "u_interface": 0.012596775057892655,
+    "interface_crossing": 15.546269100330766,
+    "u_max_mix": 0.013224764727056026,
+    "Q1": 0.2724843919277191,
+    "Q2": 0.2639550566673279,
+    "phi_contrast": 1.0,
+    "stratified": true,
+    "steady": true,
+    "finite": true,
+    "steps": 30000,
+    "steady_confirmed_at_60k": true
+  },
+  "rel_error": {
+    "vs_verified": {
+      "Q_total": 0.06844560890374936,
+      "u_interface": 0.03793652162411423,
+      "interface_position": 0.002985519355770411
+    },
+    "vs_design": {
+      "Q_total": -0.17502718744799514,
+      "u_interface": -0.015876948602136225
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "Q_total (flow rate)"
+  },
+  "gate": {
+    "Q_total_vs_verified": "FAIL (+6.84% > 5%)",
+    "u_interface_vs_verified": "PASS (+3.79% < 5%)",
+    "interface_position": "PASS (+0.30% < 5%)",
+    "stratified": "PASS (phi_contrast=1.0 > 0.5)",
+    "steady": "PASS (Q_mix identical at 30k and 60k steps)"
+  },
+  "root_cause": {
+    "summary": "The 'viscous' u_eq coupling (u_visc=(rho1/tau1 u1 + rho2/tau2 u2)/(rho1/tau1+rho2/tau2)) does NOT enforce co-motion of the two components. The two component momentum equations (nu_sigma u_sigma'' + G + (u_visc-u_sigma)/tau_sigma = 0) have NO co-moving solution when nu_1 != nu_2 (co-motion would require u''=-G/nu_1 AND u''=-G/nu_2 simultaneously). The components therefore carry different velocities (Q1=0.2725 vs Q2=0.2640, 3.1% apart) and Q_mix is biased above the stress-continuous single-fluid mixture-viscosity solution.",
+    "evidence": [
+      "The correct single-fluid mixture-momentum equation (nu_mix u')'=-G reproduces the verified reference to <1% for any interface width (0.2529-0.2536) -- the reference is NOT a diffuse-interface artefact.",
+      "The model's Q_mix=0.27033 is close to the wrong equation u''=-G/nu_mix (Q=0.2707 for a sharp step), i.e. the model is NOT solving the stress-continuous mixture equation.",
+      "Solving the coupled 'viscous' system with the actual density profile gives Qmix=0.262653 (+3.8% above the single-fluid ref); the model is +2.9% above that (residual: SC interaction G_12=-2.5 + discrete/Guo effects).",
+      "At M=0.5 (tau_upper=0.75) the same bias is small (+0.85857% vs single-fluid), which is why the M=0.5-calibrated 'halfway+mixture' reference works there but not at M=5."
+    ],
+    "fix_attempts": [
+      {"config": "u_eq=mixture", "Q_mix": 0.200518, "note": "-20.8% vs ref; net-momentum source for unequal tau"},
+      {"config": "u_eq=self", "Q_mix": 0.465785, "note": "+84% vs ref; components decoupled"},
+      {"config": "G_12=-1.5", "Q_mix": 0.289891, "note": "interface moves to 26.9 (not at half)"},
+      {"config": "G_12=-3.0", "Q_mix": "diverged", "note": "unstable"},
+      {"config": "force=shift", "Q_mix": 0.252832, "note": "not stratified (phi=0.217)"},
+      {"config": "interface_width 1/5", "Q_mix": "~0.274", "note": "no effect on steady state (SC sharpens interface)"}
+    ]
+  },
+  "required_condition_for_pass": [
+    "A velocity coupling that enforces co-motion while conserving total momentum (e.g. a stabilized mixture coupling with the net-momentum source (1/tau2-1/tau1)*rho1*rho2*(u1-u2)/(rho1+rho2) cancelled), OR",
+    "A reference that accounts for the per-component velocity split: Q_mix = integral of the coupled two-component 'viscous' system, not the single-fluid mixture-viscosity solution."
+  ],
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-MCMP-POISEUILLE-M5/run.py --M 5 --ny 33 --steps 30000 --out runs/mcmp_poiseuille_m5.json",
+  "artifacts": [
+    "benchmarks/LBM-MCMP-POISEUILLE-M5/case.json",
+    "benchmarks/LBM-MCMP-POISEUILLE-M5/run.py",
+    "benchmarks/LBM-MCMP-POISEUILLE-M5/verdict.json",
+    "runs/mcmp_poiseuille_m5_r2.json",
+    "docs/m33053/root_cause_analysis.md",
+    "tests/test_mcmp_poiseuille_m5_viscous_bias.py"
+  ],
+  "notes": "R2 (m33053): reproduced the R1 FAIL and traced the root cause to the 'viscous' u_eq coupling's failure to enforce co-motion (no co-moving solution for unequal component viscosities). The verified reference is confirmed correct (stress-continuous single-fluid solution, reproduced to <1%). No coupling choice in the current solver reaches <5% at M=5 while preserving stratification -> honest-FAIL with the required condition for a future solver fix."
+}
