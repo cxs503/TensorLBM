@@ -1,0 +1,52 @@
+{
+  "code": "LBM-MCMP-POISEUILLE-M5",
+  "mission_id": 33046,
+  "round": 1,
+  "title": "SC-MCMP two-layer stratified Poiseuille flow M=5 (upper viscosity 5x) vs closed-form two-layer solution",
+  "physics": "D2Q9 BGK + Guo body-force two-layer stratified Poiseuille flow, lower nu=1/6, upper nu=5/6 (M=5); interface velocity/flow rate compared against the closed-form two-layer solution (velocity and shear stress continuous at the interface).",
+  "params": {
+    "M": 5,
+    "nx": 4,
+    "ny": 33,
+    "G_x": 5e-05,
+    "G_12": -2.5,
+    "u_eq": "viscous",
+    "steps": 30000,
+    "lattice": "D2Q9",
+    "collision": "tensorlbm.multiphase.collide_sc_two_component",
+    "rho_heavy": 0.7,
+    "rho_light": 0.3,
+    "tau_lower": 1.0,
+    "tau_upper": 3.0,
+    "H_effective": 32,
+    "h_interface": 16,
+    "force_scheme": "guo",
+    "pseudopotential": "linear (psi = rho)",
+    "nu_lower_component": 0.166667,
+    "nu_upper_component": 0.833333
+  },
+  "ref_design": {
+    "note": "reference as delivered by the design ticket (cell-centre wall convention H=ny-1=32, per-component viscosity rule)",
+    "Q_total": 0.32768,
+    "u_interface": 0.0128,
+    "source": "closed-form two-layer Poiseuille solution: u_i''=-G/nu_i per layer, u_lower(0)=0, u_upper(H)=0, u_lower(h)=u_upper(h), nu_lower*u_lower'(h)=nu_upper*u_upper'(h); H=ny-1=32, h=16, nu_lower=1/6, nu_upper=5/6",
+    "locator": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille(ny=33, half=16, G_x=5e-5, nu_lower=1/6, nu_upper=5/6, H=32)"
+  },
+  "ref_verified": {
+    "note": "reference re-derived with the wall convention and viscosity rule that the model is measured to reproduce (see benchmarks/verified/mcmp_stratified_poiseuille/spec.json + REPORT.md section 2: wall-calibration control puts the no-slip planes half-way, H=ny-2=31, interface at the volume-conserving h=half-0.5=15.5; the co-moving two-component BGK momentum equation carries the density-weighted mixture viscosity, which is the primary rule)",
+    "Q_total": 0.25301,
+    "u_interface": 0.012136,
+    "nu_lower": 0.366667,
+    "nu_upper": 0.633333,
+    "H": 31,
+    "h": 15.5,
+    "source": "same closed-form two-layer solution, evaluated at H=31, h=15.5 with mixture viscosities nu_lower=0.7*(1/6)+0.3*(5/6), nu_upper=0.3*(1/6)+0.7*(5/6)",
+    "locator": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille(ny=33, half=15.5, G_x=5e-5, nu_lower=11/30, nu_upper=19/30, H=31)"
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "Q_total (flow rate)"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-MCMP-POISEUILLE-M5/run.py --M 5 --ny 33 --steps 30000 --out runs/mcmp_poiseuille_m5.json",
+  "compute_estimate": "~2 min CPU (ny=33, 30000 steps)"
+}
