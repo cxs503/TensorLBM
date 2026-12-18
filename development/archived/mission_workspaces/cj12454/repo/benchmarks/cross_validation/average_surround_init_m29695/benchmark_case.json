@@ -1,0 +1,32 @@
+{
+  "scope": "Historical m29695 follow-up on free-surface cell birth initialization, separate from the frozen experiment-root snapshot. The m29695 JSON and tables are original tracked output bytes. The figure and full run log are absent from the merged delivery.",
+  "criteria": {
+    "historical_operator": "Owner threshold: average-surround population relative L-infinity error < 0.15 against the OSS literal reference.",
+    "historical_system": "The tracked experiment also records finite runs, inventory drift and front position.",
+    "source": "docs/m29695/REPORT.md"
+  },
+  "source": [
+    "development/experiments/xval_average_surround_init/run_xval.py",
+    "development/experiments/xval_average_surround_init/make_tables.py",
+    "src/tensorlbm/free_surface_init_modes.py",
+    "src/tensorlbm/free_surface_lbm_2d.py"
+  ],
+  "config": [
+    "tests/test_free_surface_init_modes_xval.py"
+  ],
+  "documentation": [
+    "docs/m29695/REPORT.md",
+    "docs/XVAL_AVERAGE_SURROUND_INIT.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "development/verification/free-surface-init/m29695/xval_results.json",
+    "development/verification/free-surface-init/m29695/xval_tables.md"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/average-surround-m29695-evidence-handoff-2026-12-03.json",
+    "development/verification/free-surface-init/m29695/patch_init_mode.py",
+    "development/experiments/xval_average_surround_init/artifacts/xval_results.json",
+    "development/experiments/xval_average_surround_init/artifacts/xval_tables.md"
+  ]
+}

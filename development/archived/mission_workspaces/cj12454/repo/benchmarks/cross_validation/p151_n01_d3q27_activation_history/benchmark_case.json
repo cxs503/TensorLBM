@@ -1,0 +1,31 @@
+{
+  "scope": "Historical P151-N01 D3Q27 activation and compact-grid comparisons. Machine-readable original campaign results and figures are absent from the inspected tree. Production-grid drag and convergence acceptance were left pending by the report.",
+  "criteria": {
+    "historical": "Criteria and limitations in the published report. No current acceptance."
+  },
+  "source": [
+    "development/verification/p151_n01_d3q27/p151_n01_report.py",
+    "src/tensorlbm/d3q27.py",
+    "src/tensorlbm/boundary/boundaries_d3q27.py",
+    "tests/test_d3q27_sphere_tg_validation.py"
+  ],
+  "config": [],
+  "reference_files": [],
+  "results": [],
+  "documentation": [
+    "docs/P151_N01_D3Q27_VALIDATION.md",
+    "development/verification/p151_n01_d3q27/README.md"
+  ],
+  "evidence": [
+    "docs/P151_N01_D3Q27_VALIDATION.md",
+    "docs/architecture/migrations/p151-n01-d3q27-report-2026-12-13.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "Original generated JSON and figures are absent from the inspected Git tree.",
+    "missing_original_results": [
+      "runs/p151_n01_results.json",
+      "figures/d3q27_cd_comparison.png",
+      "figures/d3q27_tg_convergence.png"
+    ]
+  }
+}

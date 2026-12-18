@@ -30,10 +30,11 @@ import math
 from typing import Optional, Tuple
 
 import torch
+
 import torch.fft
 
 from . import operators as _ops
-from .operators import face_diff as face_diff
+from .operators import face_diff
 
 _CMAT_CACHE: dict = {}
 
@@ -107,9 +108,8 @@ def poisson_periodic_x(rhs: torch.Tensor, alpha: float = 1.0, beta: float = 0.0)
     if fixed:
         lam = lam.clone()
         lam[0, 0] = 1.0
-    spec = torch.fft.fft(
-        rhs.to(torch.complex128 if rhs.dtype == torch.float64 else torch.complex64), dim=1
-    )
+    spec = torch.fft.fft(rhs.to(torch.complex128 if rhs.dtype == torch.float64
+                               else torch.complex64), dim=1)
     coef = dct_y(spec)
     out = idct_y(coef / lam.to(coef.dtype))
     out = torch.fft.ifft(out, dim=1).real.to(rhs.dtype)
@@ -130,9 +130,8 @@ def poisson_neumann(rhs: torch.Tensor, alpha: float = 1.0, beta: float = 0.0) ->
     return idctn2(dctn2(rhs) / lam)
 
 
-def _apply_variable(
-    q: torch.Tensor, ax: torch.Tensor, ay: torch.Tensor, beta: Optional[torch.Tensor] = None
-) -> torch.Tensor:
+def _apply_variable(q: torch.Tensor, ax: torch.Tensor, ay: torch.Tensor,
+                    beta: Optional[torch.Tensor] = None) -> torch.Tensor:
     """``sum_faces w (q_nb - q) - beta*q`` with edge (Neumann) boundaries."""
     if _ops._PERIODIC_X:
         qe = torch.cat([q[:, 1:], q[:, :1]], dim=1)
@@ -142,22 +141,15 @@ def _apply_variable(
         qw = torch.cat([q[:, :1], q[:, :-1]], dim=1)
     qn = torch.cat([q[1:, :], q[-1:, :]], dim=0)
     qs = torch.cat([q[:1, :], q[:-1, :]], dim=0)
-    out = (
-        ax[:, 1:] * (qe - q) + ax[:, :-1] * (qw - q) + ay[1:, :] * (qn - q) + ay[:-1, :] * (qs - q)
-    )
+    out = (ax[:, 1:] * (qe - q) + ax[:, :-1] * (qw - q)
+           + ay[1:, :] * (qn - q) + ay[:-1, :] * (qs - q))
     if beta is not None:
         out = out - beta * q
     return out
 
 
-def cg_helmholtz(
-    rhs: torch.Tensor,
-    ax: torch.Tensor,
-    ay: torch.Tensor,
-    beta: torch.Tensor,
-    iters: int = 200,
-    tol: float = 1e-9,
-) -> torch.Tensor:
+def cg_helmholtz(rhs: torch.Tensor, ax: torch.Tensor, ay: torch.Tensor,
+                 beta: torch.Tensor, iters: int = 200, tol: float = 1e-9) -> torch.Tensor:
     """Jacobi-preconditioned CG on ``-div(1/rho grad p) + beta*p = -rhs``.
 
     The operator is symmetric positive definite for ``beta > 0``, so the zero
@@ -188,15 +180,9 @@ def cg_helmholtz(
     return x
 
 
-def solve_pressure(
-    rhs: torch.Tensor,
-    rhx: torch.Tensor,
-    rhy: torch.Tensor,
-    p0: Optional[torch.Tensor] = None,
-    iters: int = 8,
-    tol: float = 1e-12,
-    beta: Optional[torch.Tensor] = None,
-) -> torch.Tensor:
+def solve_pressure(rhs: torch.Tensor, rhx: torch.Tensor, rhy: torch.Tensor,
+                   p0: Optional[torch.Tensor] = None, iters: int = 8,
+                   tol: float = 1e-12, beta: Optional[torch.Tensor] = None) -> torch.Tensor:
     """``div((1/rho) grad p) = rhs``, Neumann boundaries, optional compressibility."""
     ax = 1.0 / rhx
     ay = 1.0 / rhy
@@ -206,8 +192,8 @@ def solve_pressure(
     if beta is not None and float(beta.max()) > 1e3 * inv_avg:
         return cg_helmholtz(rhs, ax, ay, beta, iters=max(iters, 120))
     bm = 0.0 if beta is None else float(beta.mean())
-    _nx = rhs.shape[1]
-    _ny = rhs.shape[0]
+    nx = rhs.shape[1]
+    ny = rhs.shape[0]
     for _ in range(int(iters)):
         r = rhs - _apply_variable(p, ax, ay, beta)
         if float(r.abs().max()) < tol:
@@ -217,16 +203,11 @@ def solve_pressure(
     return p
 
 
-def solve_pressure_dirichlet(
-    rhs: torch.Tensor,
-    rhx: torch.Tensor,
-    rhy: torch.Tensor,
-    liq: torch.Tensor,
-    pgas: torch.Tensor,
-    p0: Optional[torch.Tensor] = None,
-    iters: int = 600,
-    tol: float = 1e-10,
-) -> Tuple[torch.Tensor, float]:
+def solve_pressure_dirichlet(rhs: torch.Tensor, rhx: torch.Tensor, rhy: torch.Tensor,
+                             liq: torch.Tensor, pgas: torch.Tensor,
+                             p0: Optional[torch.Tensor] = None,
+                             iters: int = 600,
+                             tol: float = 1e-10) -> Tuple[torch.Tensor, float]:
     """Ghost-fluid projection: Poisson only in the liquid, ``p = p_gas`` across the interface.
 
     Returns ``(p, relative_residual)``.  ``p`` equals ``pgas`` in gas cells.
@@ -242,9 +223,11 @@ def solve_pressure_dirichlet(
     liq = liq.to(torch.bool)
     gas = ~liq
     wx = torch.zeros((ny, nx + 1), dtype=rhs.dtype, device=rhs.device)
-    wx[:, 1:-1] = torch.where(liq[:, :-1] | liq[:, 1:], ax[:, 1:-1], torch.zeros_like(ax[:, 1:-1]))
+    wx[:, 1:-1] = torch.where(liq[:, :-1] | liq[:, 1:], ax[:, 1:-1],
+                              torch.zeros_like(ax[:, 1:-1]))
     wy = torch.zeros((ny + 1, nx), dtype=rhs.dtype, device=rhs.device)
-    wy[1:-1, :] = torch.where(liq[:-1, :] | liq[1:, :], ay[1:-1, :], torch.zeros_like(ay[1:-1, :]))
+    wy[1:-1, :] = torch.where(liq[:-1, :] | liq[1:, :], ay[1:-1, :],
+                              torch.zeros_like(ay[1:-1, :]))
 
     zc = torch.zeros_like(rhs)
     wxe = wx[:, 1:-1]
@@ -255,12 +238,9 @@ def solve_pressure_dirichlet(
     # y direction: face j couples S=j-1 and N=j
     w_sn = wye * torch.where(liq[:-1, :] & gas[1:, :], pgas[1:, :], zc[:-1, :])
     w_ns = wye * torch.where(gas[:-1, :] & liq[1:, :], pgas[:-1, :], zc[1:, :])
-    bgas = (
-        torch.nn.functional.pad(w_we, (0, 1))
-        + torch.nn.functional.pad(w_ew, (1, 0))
-        + torch.nn.functional.pad(w_sn, (0, 0, 0, 1))
-        + torch.nn.functional.pad(w_ns, (0, 0, 1, 0))
-    )
+    bgas = (torch.nn.functional.pad(w_we, (0, 1)) + torch.nn.functional.pad(w_ew, (1, 0))
+            + torch.nn.functional.pad(w_sn, (0, 0, 0, 1))
+            + torch.nn.functional.pad(w_ns, (0, 0, 1, 0)))
 
     def apply(q: torch.Tensor) -> torch.Tensor:
         qf = torch.where(liq, q, torch.zeros_like(q))
@@ -268,20 +248,13 @@ def solve_pressure_dirichlet(
         qw = torch.cat([torch.zeros((ny, 1), dtype=q.dtype, device=q.device), qf[:, :-1]], dim=1)
         qn = torch.cat([qf[1:, :], torch.zeros((1, nx), dtype=q.dtype, device=q.device)], dim=0)
         qs = torch.cat([torch.zeros((1, nx), dtype=q.dtype, device=q.device), qf[:-1, :]], dim=0)
-        r = (
-            wx[:, 1:] * (qf - qe)
-            + wx[:, :-1] * (qf - qw)
-            + wy[1:, :] * (qf - qn)
-            + wy[:-1, :] * (qf - qs)
-        )
+        r = (wx[:, 1:] * (qf - qe) + wx[:, :-1] * (qf - qw)
+             + wy[1:, :] * (qf - qn) + wy[:-1, :] * (qf - qs))
         return r * liq
 
     b = ((-rhs + bgas) * liq).reshape(-1)
-    diag = torch.where(
-        liq,
-        torch.clamp(wx[:, 1:] + wx[:, :-1] + wy[1:, :] + wy[:-1, :], min=1e-12),
-        torch.ones_like(rhs),
-    ).reshape(-1)
+    diag = torch.where(liq, torch.clamp(wx[:, 1:] + wx[:, :-1] + wy[1:, :] + wy[:-1, :], min=1e-12),
+                       torch.ones_like(rhs)).reshape(-1)
     if p0 is None:
         x = torch.zeros(ny * nx, dtype=rhs.dtype, device=rhs.device)
     else:

@@ -1,0 +1,33 @@
+{
+  "scope": "Historical P170W2B-N03 and P171W1-N02 Lighthill volume-quadrupole checks. Both original reports and all four case tools are tracked; the original machine-written outputs are unavailable.",
+  "criteria": {
+    "operator_anchor_max_relative_error": 0.02,
+    "surface_volume_max_abs_delta_spl_db": 3,
+    "surface_volume_min_r_over_wavelength": 2,
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/lighthill_volume.py",
+    "development/verification/lighthill_volume_maturation/gen_lighthill_volume_maturation_report.py",
+    "development/verification/lighthill_volume_maturation/gen_lighthill_volume_p171w1_n02_report.py",
+    "development/verification/lighthill_volume_maturation/validate_lighthill_volume_maturation.py",
+    "development/verification/lighthill_volume_maturation/validate_lighthill_volume_p171w1_n02.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/lighthill_volume/MATURATION_REPORT.md",
+    "docs/lighthill_volume/P171W1_N02_MATURATION_REPORT.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/lighthill-volume-toolchain-2026-12-07.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The published reports are tracked, while the original machine-written outputs are absent from main and the cited source revisions.",
+    "missing_original_results": [
+      "artifacts/m9740/lighthill_volume_maturation_results.json",
+      "artifacts/p171w1_n02/lighthill_volume_criteria.json"
+    ]
+  }
+}

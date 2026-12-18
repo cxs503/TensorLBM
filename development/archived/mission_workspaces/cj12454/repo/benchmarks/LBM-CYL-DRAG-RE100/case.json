@@ -1,0 +1,54 @@
+{
+  "code": "LBM-CYL-DRAG-RE100",
+  "title": "二维圆形圆柱 Re=100 自由流：平均阻力系数与 Strouhal 数 vs Roshko(1954)",
+  "physics": "二维不可压圆形圆柱绕流（Re=100，亚临界涡街）：平均阻力系数 C_D,mean 与 Strouhal 数 St 对标 Roshko(1954) 经典参考。",
+  "params": {
+    "D": 32,
+    "Re": 100,
+    "u_in": 0.05,
+    "nu_lb": 0.016,
+    "model": "D2Q9 MRT (s_e=1.64/s_eps=1.54/s_q=1.7), cylinder no-slip (bounce-back), free-stream inlet, zero-gradient outlet, downstream viscous sponge (5D)",
+    "steps": 96000,
+    "domain": "40x20",
+    "domain_note": "40D x 20D；圆柱中心距入口 10D，横向居中；自由流侧面（far_field_bc_2d）；出口下游 5D 黏性海绵（sponge_D=5, alpha=10）吸收尾流",
+    "metrics": ["Cd_mean", "St"],
+    "warmup_steps": 48000,
+    "avg_periods": 12.0,
+    "cyl_x_D": 10.0,
+    "threads": 16,
+    "seed_st": 0.164,
+    "seed_amp": 0.1,
+    "seed_periods": 2.0,
+    "collision": "mrt",
+    "lattice": "D2Q9",
+    "sponge_D": 5.0,
+    "sponge_alpha": 10.0
+  },
+  "ref": [
+    {
+      "quantity": "Cd_mean",
+      "unit": "dimensionless",
+      "value": 1.38,
+      "source": "Roshko, A. (1954) An examination of the flow around circular cylinders of various diameters, J. Fluids Eng. 76(1):37-44",
+      "locator": "Re=100 data point",
+      "scored": true
+    },
+    {
+      "quantity": "St",
+      "unit": "dimensionless",
+      "value": 0.164,
+      "source": "Roshko, A. (1954) J. Fluids Eng. 76(1):37-44",
+      "locator": "Re=100 data point",
+      "scored": true
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd_mean",
+    "extra": {
+      "St_abs_tol": 0.01
+    }
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-CYL-DRAG-RE100/run.py --case benchmarks/LBM-CYL-DRAG-RE100/case.json --out runs/LBM-CYL-DRAG-RE100",
+  "compute_estimate": "~3-6 h CPU (1280x640 格点 x 96000 步, 16 线程) — 建议递交集群队列"
+}

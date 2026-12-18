@@ -1,0 +1,42 @@
+{
+  "scope": "Historical same-chain differentiable lid-wall study; distinct from external reference inversion. Fresh abbreviated equiv/fdcheck replay only.",
+  "criteria": {
+    "historical_tau_relative_error_threshold_pct": 2.0,
+    "historical_ad_fd_threshold": 0.0001,
+    "historical_same_chain_report_only": true,
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/lid_wall_diff_anchor_history/run_gap_pp2_lid_wall_diff.py",
+    "src/tensorlbm/diff_lid_cavity.py",
+    "src/tensorlbm/lid_driven_cavity.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/cross_validation/lid_wall_diff_same_chain_history/README.md",
+    "docs/GAP_PP_2_LID_WALL_DIFF.md"
+  ],
+  "reference_files": [
+    "benchmarks/anchors/data/ghia1982_re100_tableI.csv",
+    "benchmarks/anchors/data/ghia1982_re100_tableII.csv"
+  ],
+  "references": [
+    "Ghia, Ghia & Shin (1982), J. Comput. Phys. 48:387–411; original report documents metric convention."
+  ],
+  "results": [],
+  "historical_evidence_gap": {
+    "reason": "Original full-run JSON assets not tracked in source revision. Fresh abbreviated relocation outputs are evidence, not replacement results.",
+    "missing_original_results": [
+      "artifacts/gap_pp2_lid_wall_diff/steady_n65.json",
+      "artifacts/gap_pp2_lid_wall_diff/fdcheck_n32_t600.json",
+      "artifacts/gap_pp2_lid_wall_diff/equiv_prod_vs_diff_n65_t4000.json",
+      "artifacts/gap_pp2_lid_wall_diff/invert_rf_n65_t4000.json"
+    ]
+  },
+  "evidence": [
+    "benchmarks/cross_validation/lid_wall_diff_same_chain_history/evidence/migration-replay-2026-12-01/lid-equiv.json",
+    "benchmarks/cross_validation/lid_wall_diff_same_chain_history/evidence/migration-replay-2026-12-01/lid-fdcheck.json",
+    "docs/architecture/migrations/reference-assessors-and-ghia-anchor-handoff-2026-12-01.json",
+    "development/verification/pressure-gradient-wall-reference-history/migration-path-replay.json.gz"
+  ]
+}

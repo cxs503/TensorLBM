@@ -1,0 +1,23 @@
+{
+  "scope": "Historical m23186 D3Q19 collision-family registry evidence. The channel profile comparison and the MRT distinction probe are recorded separately. Placement makes the existing evidence discoverable without issuing a current scientific verdict.",
+  "criteria": {
+    "historical_protocol": "docs/m23186/README.md",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/d3q19_collision_family/m23186_collision_family_verification.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/m23186/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/m23186/collision_family_verification.json"
+  ],
+  "evidence": [
+    "docs/m23186/registry_audit.json",
+    "docs/m23186/capability_sync_receipt.json",
+    "docs/architecture/migrations/m23186-capability-tools-2026-12-16.json"
+  ]
+}

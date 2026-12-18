@@ -1,0 +1,36 @@
+{
+  "code": "LBM-ADDED-MASS-PBOX-R16",
+  "title": "周期盒振荡圆柱附加质量（R=16, L/R=16）：C_a vs 无界解析 C_a=1",
+  "physics": "双周期盒内圆柱受谐波体力驱动振荡：由力-加速度响应提取附加质量系数 C_a，对标无界理想势流解析值 C_a=1（大盒+高分辨下周期镜像污染 <3%）。",
+  "params": {
+    "R": 16,
+    "box": "256 x 256 (doubly periodic)",
+    "drive": "harmonic body force, omega chosen so Re_osc small (inertia-dominated)",
+    "model": "D2Q9 BGK + Guo harmonic body force, halfway bounce-back + Ladd momentum exchange",
+    "steps": 5000,
+    "extract": "C_a from in-phase force component vs acceleration",
+    "L_over_R": 16
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.0,
+      "source": "exact inviscid potential flow (doublet); Lamb, Hydrodynamics art.92 / Landau-Lifshitz Fluid Mechanics §11",
+      "locator": "Lamb art.92",
+      "quantity": "C_a (added-mass coefficient)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 2.0,
+      "source": "Morison, O'Brien, Johnson & Schaaf (1950); Sarpkaya (1986)",
+      "locator": "C_M=1+C_a",
+      "quantity": "C_M = 1 + C_a (Morison inertia coefficient)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.03,
+    "quantity": "C_a"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-ADDED-MASS-PBOX-R16/run.py --R 16 --L 256 --steps 5000",
+  "compute_estimate": "~15 min CPU (2D 256x256, 5000 steps)"
+}

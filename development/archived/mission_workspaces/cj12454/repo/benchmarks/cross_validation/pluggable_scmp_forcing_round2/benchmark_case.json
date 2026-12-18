@@ -1,0 +1,21 @@
+{
+  "scope": "Historical m29502 follow-up with two tracked R10 arms; earlier m18371 archive and separate GUO forcing case retain their scopes. No fresh simulation or acceptance.",
+  "criteria": {
+    "reference": "Use the original report's threshold and distinctions between liquid, vapour and unavailable ladder results."
+  },
+  "source": [
+    "development/verification/pluggable-scmp-forcing/m29502/run_xval.py"
+  ],
+  "config": [],
+  "documentation": [
+    "development/verification/pluggable-scmp-forcing/m29502/REPORT.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "development/verification/pluggable-scmp-forcing/m29502/evidence/edm_R10_tau1.0.json",
+    "development/verification/pluggable-scmp-forcing/m29502/evidence/guo_R10_tau1.0.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/concurrent-scmp-mcmp-and-fused-evidence-2026-12-03.json"
+  ]
+}

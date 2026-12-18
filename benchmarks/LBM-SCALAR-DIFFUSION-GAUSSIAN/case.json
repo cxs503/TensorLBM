@@ -1,0 +1,33 @@
+{
+  "code": "LBM-SCALAR-DIFFUSION-GAUSSIAN",
+  "title": "Transient passive-scalar diffusion of a compact blob: width growth d(sigma^2)/dt vs the exact heat-kernel slope 2*nu_s",
+  "physics": "A compact scalar blob in a quiescent (u=0) periodic 2-D field diffuses under the scalar advection-diffusion equation; with u=0 this is the heat equation dC/dt = nu_s * laplacian(C), whose second moment grows linearly in time per the heat kernel. Tests the transient (initial-condition-driven) diffusion operator, distinct from the steady boundary-driven conduction case.",
+  "params": {
+    "nu_s": 0.05,
+    "tau_s_spec": 0.8,
+    "tau_s_used": 0.65,
+    "tau_note": "SPEC INCONSISTENCY: the design spec lists both nu_s=0.05 and tau_s=0.8. Under the repo LBM convention D=(tau-1/2)/3 (tensorlbm.scalar_transport.scalar_diffusivity), tau_s=0.8 implies D=0.1, which is inconsistent with nu_s=0.05. The reference value 0.1 is explicitly anchored to nu_s=0.05 (slope=2*nu_s), so this benchmark sets the lattice diffusivity to nu_s=0.05, i.e. tau=3*nu_s+1/2=0.65, to match the reference. See verdict.notes.",
+    "domain": "periodic, L=128",
+    "L": 128,
+    "initial": "Gaussian blob, sigma0 = 2 cells << domain",
+    "sigma0": 2.0,
+    "lattice": "D2Q5 passive scalar, BGK, u=0 (momentum D2Q9 not needed for a quiescent field)",
+    "n_steps": 4000,
+    "sample_every": 200,
+    "measurement": "sigma^2(t) = <(x-<x>)^2> at several times; linear-fit slope = d(sigma^2)/dt"
+  },
+  "ref": [
+    {
+      "unit": "cell^2/step (for nu_s = 0.05)",
+      "value": 0.1,
+      "source": "exact heat equation: for u_t = nu_s * laplacian(u), the second moment obeys d<x^2>/dt = 2*nu_s per diffusing dimension, so the isotropic width variance grows as 2*nu_s*t and the slope is 2*nu_s = 0.1. Heat kernel / fundamental solution of the heat equation (Carslaw & Jaeger, Conduction of Heat in Solids) - closed form, no literature table.",
+      "quantity": "diffusion_slope_dsigma2_dt"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "diffusion_slope_dsigma2_dt"
+  },
+  "suggested_command": "python benchmarks/LBM-SCALAR-DIFFUSION-GAUSSIAN/run.py --L 128 --nu 0.05 --out runs/lbm_scalar_diffusion_gaussian",
+  "compute_estimate": "~1-2 min CPU (128x128 D2Q5, 4000 steps)"
+}

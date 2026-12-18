@@ -1,0 +1,53 @@
+{
+  "code": "LBM-MCMP-2LAYER-POISEUILLE",
+  "title": "MCMP two-component stratified Poiseuille flow vs Huang-Krafcyk-Luo analytic solution",
+  "physics": "D2Q9 MCMP model with Guo forcing drives a stratified Poiseuille flow with two immiscible components. The lower layer (y < H/2) has viscosity nu_lower and the upper layer (y > H/2) has nu_upper = M * nu_lower. The interface is initially placed at y = H/2. The simulation validates the velocity profile, interface position, and spurious currents against the closed-form two-layer solution from Huang, Krafcyk & Luo (2011).",
+  "params": {
+    "G": 1.5,
+    "H": 64,
+    "M": 5,
+    "W": 64,
+    "tau_lower": 0.8,
+    "tau_upper": 2.0,
+    "rho1": 1.0,
+    "rho2": 1.0,
+    "force": "guo",
+    "model": "mcmp",
+    "steps": 50000,
+    "u_max_expected": 0.01,
+    "bc_wall": "halfway_bounce_back",
+    "lattice": "D2Q9",
+    "bc_inlet": "zou_he_pressure",
+    "bc_outlet": "zou_he_pressure",
+    "collision": "BGK",
+    "interface_width": 2.0
+  },
+  "ref": [
+    {
+      "unit": "rel_err",
+      "value": 0.0,
+      "source": "Huang, Krafcyk & Luo, Int. J. Mod. Phys. C 22 (2011) 11, 1171-1190, Eq. (28)",
+      "locator": "Sec. 3.1, Table 1",
+      "quantity": "velocity_profile_L2"
+    },
+    {
+      "unit": "H (normalized)",
+      "value": 0.5,
+      "source": "Huang et al. (2011), analytic symmetry",
+      "locator": "Eq. (27)",
+      "quantity": "interface_position"
+    },
+    {
+      "unit": "U_max",
+      "value": 0.005,
+      "source": "Huang et al. (2011), Sec. 3.1",
+      "locator": "Fig. 4 & text",
+      "quantity": "spurious_current_max"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "velocity_profile_L2"
+  },
+  "design_notes": "Reference value for velocity_profile_L2 is 0.0 (perfect match expected), but LBM discretization will introduce non-zero error. The tolerance rel_tol=0.05 allows up to 5% relative error. Interface position should be at 0.5 (normalized) due to symmetry. Spurious current max reference is 0.005."
+}

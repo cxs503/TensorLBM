@@ -1,0 +1,85 @@
+{
+  "mission_id": 31408,
+  "round": 1,
+  "verdict": "FAIL",
+  "ref": {
+    "poiseuille_profile_max_rel_error": {
+      "value": 0.05,
+      "unit": "relative error",
+      "source_spec": "Analytic two-layer Poiseuille solution with interface velocity/shear-stress continuity; H=32, h=16, G=5e-5, nu_lower=1/6, nu_upper=5/6; independently re-computed in m30788",
+      "locator_spec": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille",
+      "source_verified": "Single-layer Poiseuille profile u(y)=u_max*(1-((y-y_c)/(H/2))^2), H=ny-2=32, y_c=16.5, u_max=0.04 (continuum limit of the two-layer solution at equal viscosities; this case is single-component free-energy flow, not two-component MCMP)",
+      "locator_verified": "benchmarks/LBM-TWO-CONSERVATION-ZOUHE-CH/run.py::single_layer_poiseuille (tensorlbm.phasefield.free_energy_channel.poiseuille_profile)"
+    },
+    "mass_conservation": {
+      "value": 1e-06,
+      "unit": "relative drift",
+      "source": "Two-conservation closure: sum f = rho at each node, max relative error of sum f vs rho",
+      "locator": "benchmarks/LBM-TWO-CONSERVATION-ZOUHE-WITH-CHEMICAL-POT/case.json"
+    },
+    "steady_criterion": {
+      "value": 1e-06,
+      "unit": "relative drift",
+      "source": "case.json params.steady_criterion: profile drift < 1e-6 over 1000 steps"
+    }
+  },
+  "got": {
+    "corrected": {
+      "stable": false,
+      "blowup_step": 83,
+      "psi_max_at_step80": 3.77639718424627,
+      "profile_max_rel_error": null,
+      "mass_conservation": null
+    },
+    "classic": {
+      "stable": false,
+      "blowup_step": 86,
+      "psi_max_at_step80": 5.080850479930549,
+      "profile_max_rel_error": null,
+      "mass_conservation": null
+    },
+    "impose": {
+      "stable": true,
+      "steps_completed": 6000,
+      "profile_max_rel_error_single_layer": 0.4226975354732774,
+      "profile_max_rel_error_two_layer_spec": 1.4207052837962313e+27,
+      "profile_l2_rel_single_layer": 0.0857216870060097,
+      "mass_conservation": 2.220446049250313e-16,
+      "steady_drift_last_1000": 0.034554916027865146,
+      "psi_max": 1.638571815796146,
+      "psi_min": -1.6321082039035966,
+      "ux_max": 0.04632011958206895,
+      "max_abs_uy": 0.008960176388655481
+    }
+  },
+  "rel_error": {
+    "corrected": "N/A (blow-up at step 83, psi non-finite)",
+    "classic": "N/A (blow-up at step 86, psi non-finite)",
+    "impose": {
+      "profile_max_rel_error_single_layer": 0.4226975354732774,
+      "profile_max_rel_error_two_layer_spec": 1.4207052837962313e+27,
+      "mass_conservation": 2.220446049250313e-16,
+      "steady_drift_last_1000": 0.034554916027865146
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "Poiseuille profile max_rel_error",
+    "mass_tol": 1e-06,
+    "steady_drift_tol": 1e-06
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-TWO-CONSERVATION-ZOUHE-CH/run.py --ny 34 --nx 48 --xi 3 --u_max 0.04 --steps 6000 --bc_mode <corrected|classic|impose> --out runs/two_conservation_zouhe_ch_<mode>.json",
+  "artifacts": [
+    "benchmarks/LBM-TWO-CONSERVATION-ZOUHE-CH/case.json",
+    "benchmarks/LBM-TWO-CONSERVATION-ZOUHE-CH/run.py",
+    "benchmarks/LBM-TWO-CONSERVATION-ZOUHE-CH/make_figures.py",
+    "benchmarks/LBM-TWO-CONSERVATION-ZOUHE-CH/verdict.json",
+    "benchmarks/LBM-TWO-CONSERVATION-ZOUHE-CH/figures/fig_profile.png",
+    "benchmarks/LBM-TWO-CONSERVATION-ZOUHE-CH/figures/fig_evolution.png",
+    "benchmarks/LBM-TWO-CONSERVATION-ZOUHE-CH/figures/fig_blowup.png",
+    "runs/two_conservation_zouhe_ch_corrected.json",
+    "runs/two_conservation_zouhe_ch_classic.json",
+    "runs/two_conservation_zouhe_ch_impose.json"
+  ],
+  "notes": "FAIL (honest). All three open-boundary routes of the two-conservation Zou-He closure fail the predeclared criteria on the 34x48, xi=3, u_max=0.04, 6000-step channel: (1) corrected (force-consistent, flux-consistent psi): psi grows 1.0->3.78 by step 80, non-finite at step 83; (2) classic (half-force dropped): psi grows 1.0->5.08 by step 80, non-finite at step 86; (3) impose (upstream ebinan92 deficit-split): survives 6000 steps but profile max_rel_error=0.4227 (8.5x the 5% gate), steady drift over last 1000 steps=0.0346 (3.5e4x the 1e-6 gate), |psi| saturates at 1.64 (out of the [-1,1] range of the tanh interface). Only Q2 (mass closure, 2.2e-16) passes, and only for impose. Reference verification (step 0): the spec ref block points at the two-layer stratified Poiseuille solution (H=32, h=16, G=5e-5, nu_lower=1/6, nu_upper=5/6, m30788) which belongs to the two-component MCMP case; this case is single-component free-energy flow, so the verified reference is the single-layer Poiseuille profile (H=32, y_c=16.5, u_max=0.04) -- the continuum equal-viscosity limit of the same analytic family. The verdict is FAIL under either reference (two-layer comparison is 1.4e+27 due to near-zero wall values, recorded for transparency). Failure mode: open-boundary order-parameter closure x CH interface coupling -- identical to the XVAL m18753 B4 probe (83/86-step blow-up reproduced exactly). Next steps (not this mission): outlet psi closure via back-pressure/zero-gradient with corner-point completion, or a different open-boundary scheme; solver fix is out of scope per mission rules."
+}

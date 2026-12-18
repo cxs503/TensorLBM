@@ -1,0 +1,57 @@
+{
+  "mission_id": "m32913",
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "quantity": "c_s",
+    "value": 0.5773502691896257,
+    "unit": "lattice units (cell/step)",
+    "source": "exact LBM theory: for the standard BGK equilibrium the second moment gives c_s^2 = 1/3 (D2Q9 and D3Q19), so c_s = 1/sqrt(3)",
+    "locator": "He & Luo (1997) J. Stat. Phys. 88:927-944; Lallemand, Liotier & Rival (1998)"
+  },
+  "got": {
+    "c_phase_d2q9": 0.578532381579032,
+    "c_phase_exact_dispersion_d2q9": 0.5785323815937604,
+    "c_cc_d2q9": 0.553486083192191,
+    "c_peak_d2q9": 0.5633802816901409,
+    "c_cc_d3q19": 0.6093133643772908,
+    "c_peak_d3q19": 0.625
+  },
+  "rel_error": {
+    "c_phase_d2q9": 0.0020474787187080648,
+    "c_phase_exact_dispersion_d2q9": 0.0020474787442184722,
+    "c_cc_d2q9": 0.041333982628831,
+    "c_peak_d2q9": 0.02419672813021006,
+    "c_cc_d3q19": 0.05536170483219594,
+    "c_peak_d3q19": 0.08253175473054817
+  },
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "c_s"
+  },
+  "gate": {
+    "quantity": "c_phase_d2q9",
+    "measurement": "plane-wave phase velocity at lambda = L = 256 (the k -> 0 limit), the definition of the lattice speed of sound",
+    "rel_error": 0.0020474787187080648,
+    "rel_tol": 0.01,
+    "pass": true
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-ACOUSTIC-SPEED-OF-SOUND/run.py --L 256 --tau 5.0 --amp 1e-4 --d3q19 --out runs/lbm_acoustic_speed_of_sound.json",
+  "artifacts": [
+    "benchmarks/LBM-ACOUSTIC-SPEED-OF-SOUND/case.json",
+    "benchmarks/LBM-ACOUSTIC-SPEED-OF-SOUND/run.py",
+    "benchmarks/LBM-ACOUSTIC-SPEED-OF-SOUND/verdict.json",
+    "benchmarks/LBM-ACOUSTIC-SPEED-OF-SOUND/README.md",
+    "benchmarks/LBM-ACOUSTIC-SPEED-OF-SOUND/gen_figures.py",
+    "benchmarks/LBM-ACOUSTIC-SPEED-OF-SOUND/figures/fig_cs.png",
+    "benchmarks/LBM-ACOUSTIC-SPEED-OF-SOUND/figures/fig_dispersion.png",
+    "benchmarks/LBM-ACOUSTIC-SPEED-OF-SOUND/figures/fig_field.png",
+    "benchmarks/LBM-ACOUSTIC-SPEED-OF-SOUND/figures/fig_phase.png",
+    "benchmarks/LBM-ACOUSTIC-SPEED-OF-SOUND/figures/fig_probes.png",
+    "tests/test_acoustic_speed_of_sound_plane_wave.py",
+    "runs/lbm_acoustic_speed_of_sound.json",
+    "runs/dispersion_d2q9.py"
+  ],
+  "notes": "PASS (independent re-verification, mission m32913). Reference value re-checked: c_s = 1/sqrt(3) = 0.5773502691896258 (matches the machine-registered ref 0.5773502691896257 to 16 digits; c_s^2 = 1/3 exactly). The benchmark was re-run from scratch in this worktree (PYTHONPATH=src, fp64 CPU, periodic L=256, tau=5.0, amp=1e-4, D2Q9 primary + D3Q19 cross-check) and reproduced the round-2 numbers to full precision: the primary gate (plane-wave phase velocity at lambda=256, the k->0 limit, initialised on the exact acoustic eigenmode of the linearised BGK operator) reads c_phase = 0.578532381579032, rel_error = +0.2047% <= 1% -> PASS. Two independent referees confirm: (1) the exact dispersion relation of the linearised D2Q9 BGK operator (runs/dispersion_d2q9.py, no LBM code path) has k->0 limit c_s = 1/sqrt(3) to <1e-5 and at lambda=256, tau=5 gives +0.20475%, matching the LBM measurement to 1.5e-11; (2) the regression test tests/test_acoustic_speed_of_sound_plane_wave.py passes (2/2). The +0.2047% residual is the genuine finite-wavelength LBM dispersion (the k->0 limit is exactly c_s), well within the 1% tolerance. The 2-D Gaussian pulse readings (D2Q9 c_cc -4.13%, c_peak -2.42%; D3Q19 c_cc +5.54%, c_peak +8.25%) are retained as documented secondary diagnostics of the known-biased method (finite 2-D pulse travels at group velocity; 2-D Green's function tail), NOT the gate. Reference value and tolerance unchanged. No solver defect found; the round-1 FAIL was a measurement-method bias, fixed in the case implementation (round 2).",
+  "friction": "none new: TensorLBM kernels (tensorlbm.d2q9 / tensorlbm.solver / tensorlbm.d3q19 / tensorlbm.solvers3d / tensorlbm.acoustic_pulse_2d) all present and importable. Full repro (D2Q9 + D3Q19 + phase-velocity + figures) ran in ~41 s wall in the foreground (well under the 10-min local threshold and the ~3 min estimate); no cluster submission needed."
+}

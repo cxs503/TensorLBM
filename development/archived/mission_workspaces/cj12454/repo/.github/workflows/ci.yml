@@ -1,0 +1,327 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  schedule:
+    # Nightly full run (03:00 UTC) so the slow campaigns keep a cadence even
+    # when no one pushes for a while.
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Explicit bash enables pipefail: tee must never hide pytest failures.
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  # A new push to the same ref supersedes in-flight runs; main is never
+  # cancelled so the nightly/slow signal stays intact.
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  TORCH_DEVICE_BACKEND_AUTOLOAD: "0"
+
+jobs:
+# Portable gates (layout, AST architecture, wheel metadata) use GitHub-hosted Linux.
+# Generic numerical and platform suites run on hosted x86-64 Linux.
+# Hosted results do not certify LoongArch compatibility.
+  # Run the static gates once on hosted Linux so they can report separately
+  # from the native solver and platform tests.
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package with dev extras
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev]" "ruff==0.15.0"
+      # Debt ratchet rather than a zero-tolerance gate: `ruff check` over the
+      # four core trees reports the legacy backlog (~3.0k findings accumulated
+      # across the merged mission history), so a hard `ruff check` step was red
+      # for reasons unrelated to the diff under review.  The ratchet pins the
+      # measured counts in tools/lint_baseline.json and fails only when a
+      # change makes a count worse; the baseline may only move down
+      # (`--update` refuses to raise it).  Unparsable committed sources
+      # (`invalid-syntax`) are pinned at 0, not merely capped.
+      - name: Lint + format ratchet (ruff)
+        run: python tools/lint_ratchet.py --check
+      # The gate is intentionally scoped to the four core modules: with the
+      # default --follow-imports=normal mypy also *reports* on every module
+      # those four import (1500+ strict findings across backends/ai/, i.e. the
+      # same signal as the advisory full run below), so the gate could never
+      # go green and stopped being a "core" gate.  --follow-imports=silent
+      # keeps full checking of the four files *and* uses the real annotations
+      # of their dependencies, while the whole-package signal stays advisory.
+      - name: Type check (mypy core gate)
+        run: mypy --follow-imports=silent src/tensorlbm/d2q9.py src/tensorlbm/d3q19.py src/tensorlbm/solver.py src/tensorlbm/utils.py --ignore-missing-imports
+      - name: Type check (mypy full advisory)
+        run: mypy src/tensorlbm --ignore-missing-imports
+        continue-on-error: true
+      - name: Check docs-implementation consistency
+        run: python tools/check_platform_docs_consistency.py
+
+  test:
+    runs-on: ubuntu-24.04
+    # Full runs include campaigns with a 30-minute per-test cap. Preserve the
+    # fast-run budget and allow full runs time to report failures and diagnostics.
+    timeout-minutes: ${{ (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref != 'refs/heads/main')) && 180 || 300 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the historical F2 forcing audit source
+        shell: bash
+        run: |
+          revision=d5d4a42130e84778e93da80d4def221586afe0ca
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$revision"
+          git cat-file -e "$revision:src/tensorlbm/native/rough_channel3d.c"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package with dev and fused extras
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev,fused]"
+      - name: Install the pinned pylbm reference with Open MPI
+        shell: bash
+        run: |
+          revision=f9f5d1647ccc10aa2fc7a93690cc56450432ee24
+          reference_dir="$RUNNER_TEMP/pylbm-reference"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libopenmpi-dev
+          git init -q "$reference_dir"
+          git -C "$reference_dir" fetch --depth=1 https://github.com/pylbm/pylbm.git "$revision"
+          git -C "$reference_dir" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$reference_dir" rev-parse HEAD)" = "$revision"
+          python -m pip install "$reference_dir" "mpi4py==4.1.2"
+          echo "PYLBM_CACHE=$reference_dir" >> "$GITHUB_ENV"
+      - name: Install the pinned D2Q9 free-surface oracle
+        run: |
+          revision=573a01c4d2e6321f3634ff271adca4ce91872e6f
+          reference_dir="$RUNNER_TEMP/d2q9-fs-oracle"
+          git init -q "$reference_dir"
+          git -C "$reference_dir" fetch --depth=1 https://github.com/Maarten-vd-Sande/lbm.git "$revision"
+          git -C "$reference_dir" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$reference_dir" rev-parse HEAD)" = "$revision"
+          python -m pip install "numba==0.68.1"
+          echo "XVAL_D2Q9_OSS_ROOT=$reference_dir" >> "$GITHUB_ENV"
+      - name: Record test environment
+        if: always()
+        run: |
+          mkdir -p artifacts/ci
+          {
+            python -VV
+            uname -a
+            python -m pip freeze --all
+          } 2>&1 | tee artifacts/ci/environment.txt
+      # Pull requests and feature-branch pushes get the fast signal; pushes to main, the nightly cron and
+      # manual dispatches run the slow simulation campaigns too.  --timeout
+      # activates pytest-timeout (already a dev extra, previously unused) so a
+      # hung solver fails the job instead of burning the 6h runner limit.
+      - name: Select test scope
+        id: scope
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ] || {
+            [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" != "refs/heads/main" ];
+          }; then
+            echo 'args=-m "not slow" --timeout=600' >> "$GITHUB_OUTPUT"
+            echo "scope=fast (slow campaigns deselected)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'args=--timeout=1800' >> "$GITHUB_OUTPUT"
+            echo "scope=full (including slow campaigns)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Build the native Palabos Taylor–Green reference
+        run: |
+          mkdir -p artifacts/ci
+          {
+            revision=4127697e90169bbef982295f1d1c933cf6e90caa
+            source_dir="$RUNNER_TEMP/palabos-source"
+            build_dir="$RUNNER_TEMP/palabos-build"
+            binary_dir="$RUNNER_TEMP/palabos-bin"
+            git init -q "$source_dir"
+            git -C "$source_dir" fetch --depth=1 https://gitlab.com/unigespc/palabos.git "$revision"
+            git -C "$source_dir" checkout -q --detach "$revision"
+            git -C "$source_dir" rev-parse HEAD
+            g++ --version
+            PLB_ROOT="$source_dir" PLB_BUILD="$build_dir" PLB_JOBS=4 \
+              bash benchmarks/xval_taylor_green/palabos/build.sh "$binary_dir"
+            sha256sum "$binary_dir/tg2d_palabos"
+            echo "XVAL_PALABOS_BIN=$binary_dir/tg2d_palabos" >> "$GITHUB_ENV"
+          } 2>&1 | tee artifacts/ci/palabos_build.log
+      # Record the benchmark checks before coverage, which can exhaust the
+      # job budget on full runs. Each check still fails the job on a bad result.
+      - name: Check canonical Poiseuille and cavity solvers
+        if: ${{ !cancelled() && steps.scope.outcome == 'success' }}
+        env:
+          PYTHONPATH: src
+        run: |
+          mkdir -p artifacts/ci
+          python -m pytest -q --timeout=900 -o timeout_func_only=false \
+            tests/test_xval_poiseuille_force_anchor.py tests/test_cavity_solver_bc_invariants.py \
+            2>&1 | tee artifacts/ci/xval_canonical.log
+      - name: Replay historical cross-validation assertions
+        if: ${{ !cancelled() && steps.scope.outcome == 'success' }}
+        working-directory: development/legacy/TensorLBM
+        env:
+          PYTHONPATH: src
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/artifacts/ci"
+          python -m pytest -q tests/test_xval_assert_gate.py --timeout=900 -o timeout_func_only=false \
+            2>&1 | tee "$GITHUB_WORKSPACE/artifacts/ci/xval_assert_gate.log"
+      - name: Run anchor xval gate (machine-asserted, writes artifacts)
+        if: ${{ !cancelled() && steps.scope.outcome == 'success' }}
+        env:
+          PYTHONPATH: src
+        run: |
+          # anchor XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS: real solver runs vs
+          # analytic/experimental anchors; exit 0 iff every case passes
+          # (fail-closed on non-finite metrics). ~2.5 min single-threaded.
+          python benchmarks/cross_validation/xval_machine_assertion_gate/run_xval.py --cases fast \
+            --out artifacts/ci/xval_gate
+      - name: Upload cross-validation diagnostics
+        if: ${{ !cancelled() && steps.scope.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: xval-diagnostics-py312
+          path: |
+            artifacts/ci/xval_canonical.log
+            artifacts/ci/xval_assert_gate.log
+            artifacts/ci/xval_gate/
+          if-no-files-found: warn
+      - name: Run tests with coverage
+        if: ${{ !cancelled() && steps.scope.outcome == 'success' }}
+        run: |
+          python -m pytest -q ${{ steps.scope.outputs.args }} -o timeout_func_only=false \
+            --cov=tensorlbm --cov-report=term-missing --cov-report=xml \
+            --durations=30 --junitxml=artifacts/ci/junit.xml \
+            2>&1 | tee artifacts/ci/pytest.log
+      - name: Upload test diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-diagnostics-py312
+          path: artifacts/ci/
+          if-no-files-found: warn
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml-py312
+          path: coverage.xml
+
+  # The FastAPI platform has its own dependency set and test suite under
+  # app/. Keep it separate from the numerical library matrix so failures have
+  # an unambiguous owner and app dependencies do not leak into the solver job.
+  platform-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install solver and platform test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev]" -r app/requirements.txt
+      - name: Record test environment
+        if: always()
+        run: |
+          mkdir -p artifacts/ci
+          {
+            python -VV
+            uname -a
+            python -m pip freeze --all
+          } 2>&1 | tee artifacts/ci/environment.txt
+      - name: Run fast platform tests
+        run: |
+          PYTHONPATH=src python -m pytest -q app/tests --timeout=600 -o timeout_func_only=false \
+            --durations=30 --junitxml=artifacts/ci/junit.xml \
+            2>&1 | tee artifacts/ci/pytest.log
+      - name: Upload platform diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: platform-test-diagnostics-py3.12
+          path: artifacts/ci/
+          if-no-files-found: warn
+
+  # File placement is a separate, dependency-free gate. Historical files are
+  # grandfathered by exact path; new root clutter and raw outputs are rejected.
+  repository-layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check repository structure and benchmark assets
+        run: bash tools/check_repository_governance.sh
+
+  # Structural audit has an independent signal: it must run even when
+  # the repository-wide Ruff gate is already red for unrelated legacy findings.
+  architecture-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test AST import graph scanner
+        run: python tests/test_audit_import_graph.py
+      - name: Generate import graph reports
+        run: |
+          mkdir -p artifacts/architecture
+          python tools/audit_import_graph.py \
+            --root src/tensorlbm=tensorlbm \
+            --root app/backend=app.backend \
+            --root tests=tests \
+            --root app/tests=app.tests \
+            --json-out artifacts/architecture/import-audit.json \
+            --markdown-out artifacts/architecture/import-audit.md
+      - name: Publish architecture audit summary
+        if: always()
+        run: |
+          if [ -f artifacts/architecture/import-audit.md ]; then
+            cat artifacts/architecture/import-audit.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Architecture audit report was not generated." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload architecture audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: tensorlbm-import-graph-audit
+          path: artifacts/architecture/
+          if-no-files-found: error
+
+  package-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: python -m pip install --upgrade pip build
+      - name: Build sdist and wheel
+        run: python -m build
+      - name: Verify wheel runtime reference and native source payloads
+        run: python tools/check_wheel_package_data.py dist/*.whl
+      - name: Smoke-check wheel installs cleanly
+        run: |
+          # Only verify metadata — torch is not installed in this job
+          pip install dist/*.whl --force-reinstall --no-deps
+          python -c "
+          import importlib.metadata
+          distribution = importlib.metadata.distribution('tensorlbm')
+          v = distribution.version
+          print('tensorlbm', v, 'installed OK')
+          assert v, 'empty version'
+          namespaces = distribution.read_text('top_level.txt')
+          assert namespaces and set(namespaces.split()) == {'tensorlbm', 'lbm'}, namespaces
+          "
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/

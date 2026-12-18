@@ -1,0 +1,31 @@
+{
+  "mission_id": 33044,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "quantity": "u_max (max horizontal velocity on vertical centre-line, diffusion scale u*H/alpha)",
+    "value": 34.72,
+    "unit": "diffusion-scaled velocity (u*H/alpha)",
+    "source": "de Vahl Davis, G. (1983) Int. J. Numer. Methods Fluids 3(3):249-264, Table 1 p.257 (Ra=1e5, Pr=0.71)."
+  },
+  "got": {
+    "u_max_diffusion_scaled": 35.92336033506978,
+    "N": 64,
+    "nsteps": 300000,
+    "converged": true,
+    "nu_mean": 4.960326300333403
+  },
+  "rel_error": {
+    "u_max": 0.03465899582574256,
+    "unit": "relative error"
+  },
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "u_max (diffusion-scaled)"
+  },
+  "repro_cmd": "cd /root/tp-agent/work/m33044 && PYTHONPATH=repo/src python3 benchmarks/LBM-DHC-RA1E5-UMAX/run.py --N 64 --steps 300000 --out runs/dhc_ra1e5_umax.json",
+  "artifacts": [
+    "runs/dhc_ra1e5_umax.json"
+  ],
+  "notes": "N=64 primary run. u_max error 3.47% < 8% tolerance. PASS. Nu_mean 4.96 vs benchmark 4.519 (8.9% high), but spec only requires u_max check."
+}

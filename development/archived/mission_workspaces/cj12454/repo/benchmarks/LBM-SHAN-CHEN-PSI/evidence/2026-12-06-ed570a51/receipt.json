@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "source_commit": "ed570a516e51ec8b805d725ad69a09bce47d3dd8",
+  "command": "PYTHONPATH=src python benchmarks/LBM-SHAN-CHEN-PSI/run.py --G 5.0 --R 15,20,25 --device cpu --out <isolated-output>",
+  "comparison_basis": "Existing in-repository laplace_droplet coexistence densities and analytic psi_exp evaluated on those densities. Archived Palabos placeholders were not measured references.",
+  "fresh_runner_verdict": "PASS",
+  "max_density_relative_error": 0.007618107144396458,
+  "max_density_ratio_relative_error": 0.003685597066518115,
+  "max_absolute_delta_from_published_values": {
+    "psi_in": 1.1920928955078125e-07,
+    "psi_out": 1.4901161193847656e-08,
+    "rho_in": 2.384185791015625e-07,
+    "rho_out": 1.4901161193847656e-08,
+    "density_ratio": 7.492155482680118e-07,
+    "psi_self_max_abs": 0.0
+  },
+  "bitwise_match_to_published_values": false,
+  "independent_oss_comparison": "not_run",
+  "scientific_acceptance": "scope_limited_in_repository_replay",
+  "originals": {
+    "benchmarks/LBM-SHAN-CHEN-PSI/case.json": "672385f36a1471042d0001712d6de61e55ccf4561ead88d2fc71f07bc1d506a1",
+    "benchmarks/LBM-SHAN-CHEN-PSI/run.py": "d86e705c8109fc24bb35d73e2e9df79e30ee0c424d04dc3d5419e2632b3c62b4",
+    "benchmarks/LBM-SHAN-CHEN-PSI/results.json": "dbdaec5cdaca0c964f916f4d84e007794d1ec9712ca0639c2f8f14aa51f0a60b",
+    "benchmarks/LBM-SHAN-CHEN-PSI/verdict.json": "7d7e10c01c381506073fdc9a78b14f7bf3ef03fa4362f3287334b29d9d32a3f9",
+    "benchmarks/LBM-SHAN-CHEN-PSI/audit.json": "ca1aaa644453c0d2d66c5b5a76e13a483198405836919f90b5623599b5d27357",
+    "docs/m30454/report.json": "cba0d01b039e0f4446fcead90c9dc8f4b0fa6ef7a4202bd2d25f1dd4de81350a"
+  },
+  "outputs": {
+    "benchmarks/LBM-SHAN-CHEN-PSI/evidence/2026-12-06-ed570a51/results.json": "dd7ebc96339a77d67a19a5debfe130ef8f3866ef8eb2aa1ceb9c968026b9e02c",
+    "benchmarks/LBM-SHAN-CHEN-PSI/evidence/2026-12-06-ed570a51/verdict.json": "3828c88f5d55c61d80af143f5ec0ed440cf5fc02e293d49d7cb00c63be9acf5f"
+  }
+}

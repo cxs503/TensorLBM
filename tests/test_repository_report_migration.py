@@ -49,6 +49,63 @@ class RepositoryReportMigrationTests(unittest.TestCase):
     def setUpClass(cls):
         cls.ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8"))
 
+    def test_concurrent_root_recovery_preserves_trees_and_files(self):
+        path = LEDGER_PATH.parent / "concurrent-root-recovery-2026-12-18.json"
+        ledger = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(ledger["source_main_commit"], "57c6bae6d4aa203a3466f4662a7106509bf7b182")
+
+        for old_path in ledger["retired_top_level_directories"] + ledger["retired_root_files"]:
+            self.assertFalse((REPO / old_path).exists(), old_path)
+        roots = sorted(path.name for path in REPO.iterdir() if path.is_dir() and path.name != ".git")
+        self.assertEqual(roots, ledger["candidate_top_level_directories"])
+
+        candidate_tree = subprocess.check_output(["git", "write-tree"], cwd=REPO, text=True).strip()
+        for row in ledger["tree_moves"]:
+            self.assertFalse((REPO / row["old_path"]).exists())
+            self.assertEqual(
+                subprocess.check_output(
+                    ["git", "rev-parse", f"{candidate_tree}:{row['new_path']}"], cwd=REPO, text=True
+                ).strip(),
+                row["git_tree"],
+            )
+            files = [item for item in (REPO / row["new_path"]).rglob("*") if item.is_file()]
+            self.assertEqual(len(files), row["file_count"])
+            self.assertEqual(sum(item.stat().st_size for item in files), row["bytes"])
+
+        for row in ledger["file_moves"]:
+            self.assertFalse((REPO / row["old_path"]).exists())
+            target = REPO / row["new_path"]
+            self.assert_fingerprint(target, row["sha256"], row["bytes"])
+            self.assertEqual(
+                subprocess.check_output(["git", "hash-object", target], cwd=REPO, text=True).strip(),
+                row["git_blob"],
+            )
+
+        for row in ledger["deduplicated_files"]:
+            self.assertFalse((REPO / row["old_path"]).exists())
+            target = REPO / row["canonical_path"]
+            self.assert_fingerprint(target, row["sha256"], row["bytes"])
+            self.assertEqual(
+                subprocess.check_output(["git", "hash-object", target], cwd=REPO, text=True).strip(),
+                row["git_blob"],
+            )
+
+        with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            rows = {
+                row["old_path"].rstrip("/"): row["new_path"].rstrip("/")
+                for row in csv.DictReader(stream)
+                if row["verification"] == path.relative_to(REPO).as_posix()
+            }
+        expected = {
+            row["old_path"].rstrip("/"): row.get("new_path", row.get("canonical_path")).rstrip("/")
+            for group in (ledger["tree_moves"], ledger["file_moves"])
+            for row in group
+        }
+        self.assertEqual(rows, expected)
+        self.assertFalse(ledger["verification"]["source_or_algorithm_change"])
+        self.assertFalse(ledger["verification"]["scientific_replay"])
+        self.assertEqual(ledger["verification"]["scientific_acceptance"], "not_evaluated")
+
     def test_offline_dam_break_and_figure_handoff_preserves_original_result(self):
         import gzip
 

@@ -206,6 +206,7 @@ def run_case(
     warmup_frac: float = 0.5,
     out_path: str | None = None,
     series_path: str | None = None,
+    field_dump_path: str | None = None,
     # --- geometry / reference overrides (defaults = Re=100 40D case, bit-identical) ---
     domain_x_d: float = DOMAIN_D,
     domain_y_d: float = DOMAIN_D,
@@ -310,6 +311,18 @@ def run_case(
 
     if series_path:
         np.savez(series_path, cd=cd_series, cl=cl_series, warmup_from=w0)
+
+    if field_dump_path:
+        # Post-processing only (no numerics touched): final velocity field +
+        # mask, for report figures (vorticity/speed contours).
+        rho = f.sum(0)
+        ex = torch.tensor([0.0, 1, 0, -1, 0, 1, -1, -1, 1]).view(9, 1, 1)
+        ey = torch.tensor([0.0, 0, 1, 0, -1, 1, 1, -1, -1]).view(9, 1, 1)
+        ux = ((f * ex).sum(0) / rho).cpu().numpy()
+        uy = ((f * ey).sum(0) / rho).cpu().numpy()
+        np.savez_compressed(
+            field_dump_path, ux=ux, uy=uy, mask=mask.cpu().numpy(), D=D, u_in=u_in
+        )
 
     result = {
         "case": (

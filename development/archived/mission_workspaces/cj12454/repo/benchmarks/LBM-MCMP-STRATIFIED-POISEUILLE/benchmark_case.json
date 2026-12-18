@@ -1,0 +1,38 @@
+{
+  "scope": "The original Shan–Chen two-layer protocol and a separately identified free-energy replay using uniform viscosity. The 20,000-step free-energy condition fails the spurious-current criterion.",
+  "criteria": {
+    "interface_relative_error": 0.05,
+    "velocity_and_flux_relative_error": 0.1,
+    "static_spurious_current_multiplier": 0.005
+  },
+  "source": [
+    "benchmarks/LBM-MCMP-STRATIFIED-POISEUILLE/run.py",
+    "src/tensorlbm/phasefield/free_energy_closed_channel.py",
+    "tests/benchmarks/test_stratified_poiseuille_cli.py"
+  ],
+  "config": [
+    "benchmarks/LBM-MCMP-STRATIFIED-POISEUILLE/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-MCMP-STRATIFIED-POISEUILLE/README.md",
+    "docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md",
+    "docs/MCMP_STRATIFIED_POISEUILLE_R5_FREE_ENERGY_SELECTION.md"
+  ],
+  "reference_files": [
+    "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
+  ],
+  "references": [
+    {
+      "title": "Closed-form two-layer Poiseuille",
+      "source": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
+    }
+  ],
+  "results": [
+    "benchmarks/LBM-MCMP-STRATIFIED-POISEUILLE/evidence/cpu-free-energy-20000-2026-12-10.json",
+    "benchmarks/LBM-MCMP-STRATIFIED-POISEUILLE/verdict.json"
+  ],
+  "evidence": [
+    "docs/m31256_fe_migration.png",
+    "docs/architecture/migrations/m31256-stratified-poiseuille-reproduction-2026-12-10.json"
+  ]
+}

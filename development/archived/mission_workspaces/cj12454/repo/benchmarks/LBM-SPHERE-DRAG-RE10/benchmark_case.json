@@ -1,0 +1,34 @@
+{
+  "scope": "Re=10 sphere drag with standard momentum exchange. The recorded R2 audit reduced the prior force samples and confirmed the historical verdict. The prior raw run and a completed fresh cj9462 result are absent from the Git tree. The three published plots are report assets.",
+  "criteria": {
+    "reference_Cd": 4.151066,
+    "relative_tolerance": 0.08,
+    "historical_recorded_verdict": "PASS",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-SPHERE-DRAG-RE10/run.py",
+    "benchmarks/LBM-SPHERE-DRAG-RE10/make_verdict.py",
+    "benchmarks/LBM-SPHERE-DRAG-RE10/make_figures.py",
+    "development/audit/m31062-sphere-re10/make_audit_figures.py",
+    "tests/test_sphere_drag_re10_case_config.py"
+  ],
+  "config": [
+    "benchmarks/LBM-SPHERE-DRAG-RE10/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-SPHERE-DRAG-RE10/README.md",
+    "development/audit/m31062-sphere-re10/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/LBM-SPHERE-DRAG-RE10/verdict.json"
+  ],
+  "evidence": [
+    "benchmarks/LBM-SPHERE-DRAG-RE10/audit.json",
+    "docs/31062/figures/fig1_cd_vs_step.png",
+    "docs/31062/figures/fig2_cd_vs_re.png",
+    "docs/31062/figures/fig3_windows.png",
+    "docs/architecture/migrations/m31062-m30997-concurrent-intake-2026-12-09.json"
+  ]
+}

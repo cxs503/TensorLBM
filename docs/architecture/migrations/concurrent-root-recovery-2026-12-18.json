@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "source_main_commit": "57c6bae6d4aa203a3466f4662a7106509bf7b182",
+  "source_main_tree": "dacbae4dc4130154beeb6daf2c60e38f843903b6",
+  "absorbed_concurrent_main_commits": [
+    "2391cbb028e2409fb7bd9495e562373865cf2223",
+    "0ab580b4de77194d928126df5e0de19b39b2623c"
+  ],
+  "main_top_level_directories": [
+    ".github", "app", "benchmarks", "cj12454", "development", "docs",
+    "examples", "models", "paper", "results", "scripts", "src", "tests",
+    "tools", "xval"
+  ],
+  "candidate_top_level_directories": [
+    ".github", "app", "benchmarks", "development", "docs", "examples",
+    "models", "scripts", "src", "tests", "tools", "xval"
+  ],
+  "retired_top_level_directories": ["cj12454", "paper", "results"],
+  "retired_root_files": [
+    "debug_login.py", "find_login.py", "get_token.py", "submit_report.sh", "write_report.py"
+  ],
+  "tree_moves": [
+    {
+      "old_path": "cj12454",
+      "new_path": "development/archived/mission_workspaces/cj12454",
+      "git_tree": "88fe13268d60a65df4ee3bebd6870143f229e1b9",
+      "repo_git_tree": "0adaae183b653064525a8aac255af6530a5bc2f0",
+      "file_count": 1997,
+      "bytes": 38895384,
+      "content_manifest_sha256": "cdaf7780371b90e07c8024514166bdbd9231138ee1284d5ef95ea780fe78191c"
+    },
+    {
+      "old_path": "results/branch",
+      "new_path": "development/verification/modelh-entry-validation/evidence/two-branch",
+      "git_tree": "1654a67e47df5a2bd2040c21271cd7242235b25d",
+      "file_count": 4, "bytes": 614802,
+      "content_manifest_sha256": "971ae92de8efc6fba325ea375909449554e846e1f2c7664698477732138d94a5"
+    },
+    {
+      "old_path": "results/breth",
+      "new_path": "development/verification/modelh-entry-validation/evidence/bretherton",
+      "git_tree": "1058330a87b8cfaaf640309382bfb224c918d4fb",
+      "file_count": 2, "bytes": 77672,
+      "content_manifest_sha256": "2c7f37eb9f9f319f498112cbd3e0294c75c9df639b5dc2092596b5d0a89248d0"
+    },
+    {
+      "old_path": "results/pipe",
+      "new_path": "development/verification/modelh-entry-validation/evidence/piston-pipe",
+      "git_tree": "24797ed72e39058bd3e93b171641b0a6850e7083",
+      "file_count": 2, "bytes": 100583,
+      "content_manifest_sha256": "f5d1d546494976cd3292e2d1732ce9e92a5c355cb466c6525bcf63c6ab47821f"
+    },
+    {
+      "old_path": "results/porous",
+      "new_path": "development/verification/modelh-entry-validation/evidence/porous-cylinder-array",
+      "git_tree": "b7c19d58617056ae065dc82746b6a254e5913dbc",
+      "file_count": 1, "bytes": 395111,
+      "content_manifest_sha256": "d5000697d328de5aa531b655b66b1760066db2ba31da18b3198eebc4b5192b16"
+    },
+    {
+      "old_path": "results/bigbub",
+      "new_path": "development/verification/modelh-entry-validation/evidence/big-bubble-wall",
+      "git_tree": "5d6109929d2645e6a78bfaef43bbc6a4e72fe011",
+      "file_count": 1, "bytes": 386208,
+      "content_manifest_sha256": "c3d9f166c07b754d720d06e66d23ab7613567192e44da32d88413fe0fa1da23f"
+    },
+    {
+      "old_path": "results/paper",
+      "new_path": "development/verification/modelh-entry-validation/publication-draft/artifacts",
+      "git_tree": "78e727068e71ac29b0239185d98d4135a02c7b51",
+      "file_count": 17, "bytes": 735725,
+      "content_manifest_sha256": "b5a0414f48225a81a0b6c77cc46e922472f722db951f9eaa9e3a66d10f1a55eb"
+    }
+  ],
+  "file_moves": [
+    {
+      "old_path": "paper/TensorLBM_JCP_manuscript.docx",
+      "new_path": "development/verification/modelh-entry-validation/publication-draft/TensorLBM_JCP_manuscript.docx",
+      "git_blob": "e9b20ad3ebc06e395ee887c9f6753197c39f8309", "bytes": 558377,
+      "sha256": "0768963efd9be5523e6f33921755160fe80c8da6560f3acd3a04c3d0c1113288"
+    },
+    {
+      "old_path": "debug_login.py",
+      "new_path": "development/audit/m32931-platform-reporting/debug_login.py",
+      "git_blob": "92e519e0e54ab61ec5596cc61ca43b67808b91c6", "bytes": 404,
+      "sha256": "3240ed2e44d2e87c43aa9fe50c2a9aedd77bb898b721b618a9d33cafb493b8d0"
+    },
+    {
+      "old_path": "find_login.py",
+      "new_path": "development/audit/m32931-platform-reporting/find_login.py",
+      "git_blob": "1240dfa3c3ea3eef3bd9c8ca3c27110b6e2ff905", "bytes": 613,
+      "sha256": "a9279c306075fe94807c11bade56485ca6b62a4305635c0f7aa583990227c79a"
+    },
+    {
+      "old_path": "get_token.py",
+      "new_path": "development/audit/m32931-platform-reporting/get_token.py",
+      "git_blob": "5f53c4acfca5243ac754e2238680364287a2006b", "bytes": 401,
+      "sha256": "99bc998a007b258ef5e9944e2c296c0a4d08956af472b536cc93d2025fb5ca19"
+    },
+    {
+      "old_path": "write_report.py",
+      "new_path": "development/audit/m32931-platform-reporting/write_report.py",
+      "git_blob": "566d6e8cb2f7edd75df6f13cd0c9c9c369f36541", "bytes": 4696,
+      "sha256": "79083e24cc0216b650f1a1fdd8db2f9becc973ca0df3567cd3392cecd126b64e"
+    },
+    {
+      "old_path": "submit_report.sh",
+      "new_path": "development/audit/m33183-platform-reporting/submit_report.sh",
+      "git_blob": "be2ba3a93399cbc86b5421a25ffe550db80f002e", "bytes": 530,
+      "sha256": "5d92abb7d58118fa006c4dc1ecca7c6b6174aa8872c2db0e7751f860694c0f6d"
+    }
+  ],
+  "deduplicated_files": [
+    {
+      "old_path": "results/3D_ALGO_AUDIT.txt",
+      "canonical_path": "development/verification/modelh-entry-validation/evidence/algorithm_audit_A-AC_2026-12-17.txt",
+      "git_blob": "0f06dfb0e6145d433462ead151e7821e10a1d322", "bytes": 63753,
+      "sha256": "6a16230c021c89320a17d248a08e4bc7b312da043525b50a78573591dc16f293",
+      "byte_identical": true
+    }
+  ],
+  "dependencies_and_compatibility": {
+    "modelh_guide": "docs/modelh_entry.md",
+    "archive_index": "development/verification/modelh-entry-validation/README.md",
+    "former_paths": "Commit-pinned URLs at source_main_commit preserve historical lookup.",
+    "nested_checkout": "Historical cj12454 snapshot only; excluded from canonical source and recorded in repository_layout_policy.json.",
+    "m32931_helpers": "Historical, host-bound service probes; no maintained TensorLBM caller was found.",
+    "publication_draft": "Development-only draft; not a stable manual or an acceptance artifact."
+  },
+  "verification": {
+    "source_or_algorithm_change": false,
+    "byte_preserving_moves": true,
+    "scientific_replay": false,
+    "scientific_acceptance": "not_evaluated",
+    "main_governance_failure_run": 50318812548,
+    "main_governance_failure_job": 155215883823
+  }
+}

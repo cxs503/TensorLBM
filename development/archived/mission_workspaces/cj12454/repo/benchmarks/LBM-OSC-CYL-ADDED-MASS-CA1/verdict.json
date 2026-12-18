@@ -1,0 +1,62 @@
+{
+  "artifacts": [
+    "runs/osc_cyl_added_mass_ca1_r2.json/res16/result.json",
+    "runs/osc_cyl_added_mass_ca1_r2.json/res24/result.json",
+    "runs/osc_cyl_added_mass_ca1_r2.json/res32/result.json",
+    "runs/osc_cyl_added_mass_ca1_r2.json/res16/cm.json",
+    "runs/osc_cyl_added_mass_ca1_r2.json/res24/cm.json",
+    "runs/osc_cyl_added_mass_ca1_r2.json/res32/cm.json",
+    "runs/osc_cyl_added_mass_ca1_r2.json/verdict.json",
+    "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/results.json"
+  ],
+  "got": {
+    "res16": {
+      "CM_E1_halfway": 1.2804346359717667,
+      "CM_E2_area": 1.4259529425502606,
+      "CM_E2_halfway": 1.2784405691829939
+    },
+    "res24": {
+      "CM_E1_halfway": 1.3031507822126398,
+      "CM_E2_area": 1.4005131831478652,
+      "CM_E2_halfway": 1.3017217967847423
+    },
+    "res32": {
+      "CM_E1_halfway": 1.3002785347254329,
+      "CM_E2_area": 1.3728122344113136,
+      "CM_E2_halfway": 1.2992115784871625
+    }
+  },
+  "mission_id": 31052,
+  "notes": "R2 independent review (mission 31052): FAIL confirmed against the predeclared reference C_M=2.0. C_M(E2,D_halfway)=1.278/1.302/1.299 at D=16/24/32 (box=8D, KC=1, beta=100), rel_error 36.1%/34.9%/35.0%, 0/3 pass. D=16 independently re-run on this branch is bit-equivalent to the R1 verdict (CM_E2_halfway=1.2784405691829934 vs 1.2784405691829939), confirming a deterministic, reproducible solver. Four-way independent reference recomputation (R2, before solver): (1) Morison/Sarpkaya C_M=1+C_a=2; (2) same-mask same-domain potential added mass C_a=1.02-1.08 (fsi_added_mass.potential_added_mass); (3) exact unsteady Stokes C_I=1.1596 at beta=100 (stokes_cylinder_coefficients); (4) Froude-Krylov decomposition: in a body-force-driven doubly-periodic box the ambient pressure gradient is ZERO, so the Froude-Krylov term rho*V*dU/dt is ABSENT and the measured in-phase coefficient is the added mass C_a~1.0 (inviscid) / C_I~1.16 (viscous Stokes at beta=100), NOT the Morison C_M=1+C_a=2. The predeclared reference 2.0 is therefore a MISMATCH for this configuration (H1 reference-semantics), not a solver defect: against the physically correct viscous reference C_I=1.1596 the measured values are +10.2%/+12.3%/+12.0%, inside the 15% band. No independent evidence of an implementation bias (H2); the residual +10-12% is attributed to the under-resolved Stokes layer (delta=1.35 cells at D=24) + staircase geometry (D_halfway 7.4% above D_input) + Morison fit residual (O(0.5) of signal at KC=1). Reference-semantics change (2.0 -> C_a/C_I) requires owner adjudication and was NOT applied in this round.",
+  "pass_count": 0,
+  "pass_rule": "|C_M(E2, D_halfway) - 2.00| / 2.00 <= 15% at the finest resolution AND >=2 of 3 pass",
+  "ref": {
+    "C_M": 2.0,
+    "source": "Morison, O'Brien, Johnson & Schaaf (1950); Sarpkaya (1986) -- ideal-fluid circular cylindrical body C_a=1, C_M=1+C_a=2",
+    "verified": "four-way independent recomputation (R2): (1) Morison/Sarpkaya C_M=1+C_a=2; (2) same-mask potential added mass C_a=1.02-1.08; (3) exact unsteady Stokes C_I=1.1596 at beta=100; (4) Froude-Krylov decomposition: FK term ABSENT in body-force-driven box -> invariant is C_a, not C_M. Value 2.0 is correct as a Morison value but is a MISMATCH for this configuration."
+  },
+  "rel_error": {
+    "res16": {
+      "E1_halfway": 0.3597826820141167,
+      "E2_area": 0.2870235287248697,
+      "E2_halfway": 0.36077971540850307
+    },
+    "res24": {
+      "E1_halfway": 0.3484246088936801,
+      "E2_area": 0.2997434084260674,
+      "E2_halfway": 0.34913910160762884
+    },
+    "res32": {
+      "E1_halfway": 0.34986073263728357,
+      "E2_area": 0.3135938827943432,
+      "E2_halfway": 0.35039421075641874
+    }
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1/run.py --D 16,24,32 --box 8.0 --out runs/osc_cyl_added_mass_ca1_r2.json",
+  "round": 2,
+  "tolerance": {
+    "quantity": "C_M (E2, D_halfway)",
+    "rel_tol": 0.15
+  },
+  "verdict": "FAIL"
+}

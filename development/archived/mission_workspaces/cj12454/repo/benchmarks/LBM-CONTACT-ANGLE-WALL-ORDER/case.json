@@ -1,0 +1,83 @@
+{
+  "code": "LBM-CONTACT-ANGLE-WALL-ORDER",
+  "title": "漫散界面壁序参量润湿：静态接触角 theta(psi_w) vs 解析 Young 律（6 点 psi_w 扫描，xi=3）",
+  "physics": "漫散界面（Cahn-Hilliard 自由能）壁序参量 ghost 层润湿：静态接触角 theta 由壁序参量 psi_w 决定，对标解析 Young 律 cos(theta)=(3 psi_w - psi_w^3)/2（同自由能两壁润湿体相能量差推导）。",
+  "params": {
+    "xi": 3,
+    "box": "56x80",
+    "model": "wall-order-parameter ghost 层（y=-1 与 y=ny 两行，分别为 psi_w 与 psi_wall_top）；自由能 a(psi^2-1)^2/4 + (kappa/2)|grad psi|^2，kappa = 3 sigma xi/4；静态平衡由质量守恒 Allen-Cahn 下降 psi <- psi - omega(mu-<mu>) 求得（与 Cahn-Hilliard 同一自由能、同一 ghost 层、同一各向同性 9 点梯度/拉普拉斯算子）",
+    "integrator_note": "D2Q9 free-energy LBM 时间推进不可用于本测点：其 g 方程闭合携带 cs^2 grad(psi) 伪扩散，静态液滴数千步内被溶解（实测 3000 步 psi_max 1.00 -> -0.13）；下降的定点 mu=const 与 LBM 相同，故静态接触角为同一物理量。见 docs/m32096/report.md §5",
+    "steps": 30000,
+    "descent_omega": 2.0,
+    "surface_tension": 0.05,
+    "free_energy_note": "sigma 只定动力学/压强尺度；静态平衡在 (a,kappa) 等比缩放不变（实测 sigma=0.05 与 0.01 同角）",
+    "a": 0.025,
+    "kappa": 0.1125,
+    "psi_wall_top": -1.0,
+    "psi_wall_top_note": "上壁取 -1（完全非润湿）避免上壁吸附层抽走液滴面积；m32058 直接把上壁也设为 psi_w",
+    "measure": "主判据：psi=0 等值线圆拟合（取壁面上方 >1.5xi 的点），cos(theta)=(y_wall-y_c)/R，壁面取 y=-1/2（halfway bounce-back 平面即真实固面）；交叉校验：净球冠面积/顶点高度 Laplace 反演 A/h^2=(th-sin th cos th)/(1-cos th)^2（扣掉远场壁面吸附层；湿壁下该式退化，仅作校验）",
+    "drop_radius": 16,
+    "psi_w_sweep": [
+      -0.5,
+      -0.35,
+      0.0,
+      0.35,
+      0.5,
+      0.7
+    ]
+  },
+  "ref": [
+    {
+      "unit": "deg",
+      "value": 133.432537,
+      "source": "analytic Young law cos(theta)=(3 psi_w - psi_w^3)/2; de Gennes, Rev. Mod. Phys. 57 (1985) 827; Jacqmin, J. Comput. Phys. 155 (1999) 96; Briant, Wagner & Yeomans, Phys. Rev. E 69 (2004) 031602; 本单独立重推",
+      "locator": "derived: arccos((3(-0.5)-(-0.5)^3)/2)=arccos(-0.6875)",
+      "quantity": "theta_deg (contact angle) at psi_w=-0.5"
+    },
+    {
+      "unit": "deg",
+      "value": 120.235974,
+      "source": "same analytic Young law; 本单独立重推",
+      "locator": "derived: arccos((3(-0.35)-(-0.35)^3)/2)=arccos(-0.5035625)",
+      "quantity": "theta_deg (contact angle) at psi_w=-0.35"
+    },
+    {
+      "unit": "deg",
+      "value": 90.0,
+      "source": "same analytic Young law (neutral wall must give 90 deg, predeclared control)",
+      "locator": "derived: arccos(0)",
+      "quantity": "theta_deg (contact angle) at psi_w=0.0 (neutral wall)"
+    },
+    {
+      "unit": "deg",
+      "value": 59.764026,
+      "source": "same analytic Young law; 本单独立重推",
+      "locator": "derived: arccos((3(0.35)-(0.35)^3)/2)=arccos(0.5035625)",
+      "quantity": "theta_deg (contact angle) at psi_w=0.35"
+    },
+    {
+      "unit": "deg",
+      "value": 46.567463,
+      "source": "same analytic Young law; 本单独立重推",
+      "locator": "derived: arccos((3(0.5)-(0.5)^3)/2)=arccos(0.6875)",
+      "quantity": "theta_deg (contact angle) at psi_w=0.5"
+    },
+    {
+      "unit": "deg",
+      "value": 28.538055,
+      "source": "same analytic Young law; 本单独立重推；历史 summary 该点 29.5% 越门（validated_window abs_psi_max=0.5）",
+      "locator": "derived: arccos((3(0.7)-(0.7)^3)/2)=arccos(0.8785)",
+      "quantity": "theta_deg (contact angle) at psi_w=0.7 (out-of-window, 壁吸附层 >99% 液滴面积)"
+    }
+  ],
+  "tolerance": {
+    "extra": {
+      "validated_window": "abs(psi_w)<=0.5（窗内 5 点判验收；psi_w=+0.7 为窗外诊断行，不参与验收：该点壁吸附层面积 > 99% 液滴面积，已无球冠）",
+      "window_abs_psi_max": 0.5
+    },
+    "rel_tol": 0.15,
+    "quantity": "theta_deg"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-CONTACT-ANGLE-WALL-ORDER/run.py --psi_w -0.5,-0.35,0,0.35,0.5,0.7 --xi 3 --box 56x80 --steps 30000",
+  "compute_estimate": "~4 min CPU (2D 56x80, 6 arms x 30000 descent iterations, 8 threads)"
+}

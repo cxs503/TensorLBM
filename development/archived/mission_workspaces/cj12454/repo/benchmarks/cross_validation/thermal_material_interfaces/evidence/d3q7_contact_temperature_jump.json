@@ -1,0 +1,37 @@
+{
+  "source_commit": "042dca78249d83305bd4a370a1c40f7493f85e47",
+  "regression_command": "PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q tests/test_thermal_common.py -o junit_family=legacy --junitxml=/tmp/lbm_contact_jumps.xml",
+  "regression": {
+    "tests": 360,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reference": "Two slabs in series: q=(T_left-T_right)/(L_left/k_left+R+L_right/k_right), contact drop=R*q. At insulation q=0 and the steady jump equals the imposed wall temperature difference. Three grid sizes, capacity pairs and wall treatments, two flux directions, 32 streaming steps per case.",
+  "resistance_m2_K_per_W": {
+    "0.0": {
+      "cases": 54,
+      "max_jump_error_K": 0,
+      "max_temperature_error_K": 1.3322676295501878e-15,
+      "max_flux_error_W_m2": 6.115108419635362e-13
+    },
+    "0.35": {
+      "cases": 54,
+      "max_jump_error_K": 8.881784197001252e-16,
+      "max_temperature_error_K": 8.881784197001252e-16,
+      "max_flux_error_W_m2": 7.247535904753022e-13
+    },
+    "inf": {
+      "cases": 54,
+      "max_jump_error_K": 0,
+      "max_temperature_error_K": 0,
+      "max_flux_error_W_m2": 0
+    },
+    "1e-18": {
+      "cases": 54,
+      "max_jump_error_K": 2.1454859580473807e-31,
+      "max_temperature_error_K": 1.3322676295501878e-15,
+      "max_flux_error_W_m2": 6.115108419635362e-13
+    }
+  }
+}

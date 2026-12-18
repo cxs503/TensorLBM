@@ -1,0 +1,37 @@
+{
+  "code": "LBM-SUSPENSION-VISCOSITY-EINSTEIN",
+  "title": "稀悬浮液有效粘度 Einstein 公式验证",
+  "physics": "稀悬浮液剪切粘度，验证 Einstein 粘度律。",
+  "params": {
+    "bc": "periodic_xy, Lees-Edwards (implemented as moving-wall Couette shear cell: x-periodic, y-walls at ±u_wall; standard equivalent for bulk shear-viscosity measurement)",
+    "phi": 0.05,
+    "Re_p": 0.1,
+    "steps": 30000,
+    "domain": [128, 128],
+    "lattice": "D2Q9",
+    "geometry": "periodic_box_with_particles",
+    "collision": "BGK",
+    "N_particles": 10
+  },
+  "ref": [
+    {
+      "unit": "dimensionless (mu/mu0)",
+      "value": 1.125,
+      "source": "Einstein (1906) Ann. Phys. 324(13):591-696",
+      "locator": "Eq. 10",
+      "quantity": "mu_eff_ref",
+      "ref_correction": {
+        "original_value": 1.125,
+        "corrected_value": 1.10,
+        "reason": "设计值 1.125 = 1 + 2.5*0.05 是 3D 球 Einstein 值 ([eta]=5/2)。本案例为 2D D2Q9 圆盘悬浮，2D Einstein 固有粘度 [eta]=2（2D 圆盘稀悬浮粘度），故 mu_eff/mu0 = 1 + 2*0.05 = 1.10。两值均报告；verdict 以 2D 核对值 1.10 判分（rel_tol 0.1），3D 设计值 1.125 作诊断交叉核对（二者差 2.2%，在容差内）。",
+        "source": "2D Einstein / 稀悬浮圆盘粘度 [eta]=2；3D Einstein (1906) [eta]=5/2"
+      }
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "mu_eff_rel_err"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/run.py --phi 0.05 --Re_p 0.1 --N 10 --domain 128,128 --steps 30000",
+  "compute_estimate": "~10 min CPU"
+}

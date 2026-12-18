@@ -81,11 +81,12 @@ currently pass on CPU.
 
 | Criterion | Measurement | Pass |
 |---|---|---|
-| Laplace | `dp / (2 sigma / R)` vs `R/eta` | **currently 0.9695 at `R/eta=6`, 0.9657 at `R/eta=8`** — 3.0-3.4 % short, target not met, see below |
+| Laplace | `dp / (2 sigma / R)` vs `R/eta` | **passes**: 0.6 % / 0.4 % / 1.0 % at `R/eta` = 6 / 8 / 12 (reported against the `phi=0.5` contour radius `radius_eff`). Needs the discreteness calibration `_discrete_sigma_cal` in `FluidConfig`; `R/eta=4` is resolution limited, do not use it as a gate. See audit AA. |
 | Hydrostatic | `dp/dz` in the gas and in the liquid | `-rho_g g` and `-rho_l g` separately, `max|u| < 1e-9` |
 | Interface sharpness | `max|grad phi|` vs time | stays near `1/eta`, no decay |
 | Volume conservation | liquid volume, gas inventory | relative drift `< 1e-4` |
 | Spurious currents | `max|u|` at rest | `< 1e-4` |
+| Wall shear | `poiseuille_case`, `Linf/u_max` | `< 2 %`; now 0.10 % at `ny=32`, 0.04 % at `ny=48`, second order. A wide-stencil viscous operator shows up here as a staircase profile. See audit AB. |
 
 A criterion set that only checks the pictures will pass a wrong solver. The
 Laplace one is the discriminator: a 3-D code that forgot the second principal

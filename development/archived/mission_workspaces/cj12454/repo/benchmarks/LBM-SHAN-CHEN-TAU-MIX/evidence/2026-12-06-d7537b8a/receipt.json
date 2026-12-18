@@ -1,0 +1,64 @@
+{
+  "source_commit": "d7537b8a6d4823f42a52e2e4f0bae3a53684fe86",
+  "source_tree": "fb1746da82c017acc1b1b449367923aa54416782",
+  "scope": "FP64 single-collision BGK and TRT momentum probe over 8 arms and 5 seeds.",
+  "runtime": {
+    "python": "3.12.16",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "arch": "x86_64",
+    "omp_num_threads": 1,
+    "mkl_num_threads": 1
+  },
+  "commands": [
+    "PYTHONPATH=src python benchmarks/LBM-SHAN-CHEN-TAU-MIX/run.py --out results.json",
+    "PYTHONPATH=src python benchmarks/LBM-SHAN-CHEN-TAU-MIX/independent_check.py",
+    "PYTHONPATH=src python benchmarks/LBM-SHAN-CHEN-TAU-MIX/independent_check_trt.py"
+  ],
+  "source_sha256": {
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/run.py": "e9722b17b3f7d73fa9ca63d63527484caa03bfe0bef87d0c532f3234b87b4e8d",
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/independent_check.py": "996c7eea3d2fca12e291afec30c8bf33db0eb034ccf0c7fc7a5759e78a8c9ba2",
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/independent_check_trt.py": "196971f5eab7dadae21ec72c769f02d62c38670adeb8ee62cdefaabc5bfe3189",
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/case.json": "b859265d8416775d94bdf7e1087da57475ba5e290bb29ce113807e2d9a5c9cbd",
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/verdict.json": "26348bfaceb825f6ea5c2e3f81bb80de44be1fec51f7ba25c856b04f49cc3246",
+    "src/tensorlbm/d2q9.py": "fec682581dfc3c0c205ff33622a579177b3b18b43f7729f3704b5d12f6cad746",
+    "src/tensorlbm/mcmp_tau_mixed.py": "0024577ba85e7012d08f0a50a5b3ea4e6bbd203fef20574354fb9c6249d32b99",
+    "src/tensorlbm/multiphase.py": "5ecb47c69e9e1109b6a3d1840c5763a32d2ed2a75e0f273634e832dc3fe9f65d"
+  },
+  "outputs_sha256": {
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/evidence/2026-12-06-d7537b8a/independent-bgk.json": "be7bf7521613f1545681fcfa37d4332704b0dfedbdf9110b269f0ea2beae9a38",
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/evidence/2026-12-06-d7537b8a/independent-trt.json": "b2672f448ef24843102dd60407ece56be9e6755da064a96da41259a5641315b7",
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/evidence/2026-12-06-d7537b8a/results.json": "8f6fe691ff97f715e8a246637140dba1b9bd2cbf0dc466b4c64cc595522cc333"
+  },
+  "declared_tolerance": 0.03,
+  "cases": 40,
+  "historical_comparison": {
+    "per_case_values_identical": true,
+    "aggregate_maxima_identical": true,
+    "arm_means_differing_by_one_ulp": [
+      {
+        "arm": "BGK/viscosity_weighted/dr10",
+        "field": "mean_rel_dev",
+        "historical": 1.3539751490228382e-15,
+        "fresh": 1.3539751490228384e-15
+      },
+      {
+        "arm": "TRT/common/dr10",
+        "field": "mean_rel_dev",
+        "historical": 1.3489526903306227e-15,
+        "fresh": 1.3489526903306225e-15
+      }
+    ],
+    "wall_clock_time_compared": false
+  },
+  "observed": {
+    "worst_rel_dev_velocity_field": 2.6492866508136334e-15,
+    "worst_mass_flux_drift": 7.753765530905641e-16
+  },
+  "verdict": "PASS",
+  "limitations": [
+    "The independent checks retranscribe the reference locally. The external OSS code was not executed.",
+    "Multi-step validation and FP32 coverage were not run.",
+    "The original docs/m30431 report and figures are absent from the source tree. The m30464 audit report is tracked separately."
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "code": "LBM-MCMP-STRATIFIED-POISEUILLE",
+  "anchor": "BENCH-LBM-MCMP-STRATIFIED-POISEUILLE",
+  "title": "MCMP two-component stratified Poiseuille: interface position, layer flow rates and max velocity vs the closed-form two-layer solution (spurious-current static control)",
+  "physics": "Two immiscible components (viscosity ratio 2) stratified in a body-force-driven 2D channel; steady co-moving Poiseuille with continuous velocity and shear stress at the interface",
+  "domain": "multiphase/lattice-boltzmann/two-component",
+  "model": {
+    "collision": "tensorlbm.multiphase.collide_sc_two_component",
+    "lattice": "D2Q9",
+    "force_scheme": "guo",
+    "u_eq": "viscous",
+    "pseudopotential": "linear (psi = rho)",
+    "walls": "post-streaming bounce-back on rows 0 and ny-1; SC wall treatment = mirror (neutral wetting, no artificial O(|G_12| rho^2) wall force)",
+    "G_12": -2.5,
+    "rho_heavy": 0.7,
+    "rho_light": 0.3,
+    "interface_width": 3.0,
+    "wall_convention_note": "the repo's own wall-calibration control experiment (docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md sec.13 C1) measured that the post-streaming bounce-back path places the no-slip planes at the HALF-WAY position (H = ny-2); the design reference below uses H = ny-1 (cell-centre) and is reported for transparency only"
+  },
+  "params": {
+    "H": 48,
+    "nx": 4,
+    "ny": 49,
+    "G_x": 5e-05,
+    "wall": "halfway bounce-back (H=ny-1 wall-plane convention)",
+    "lattice": "D2Q9 BGK two-component MCMP (Shan-Chen 1993/1994)",
+    "nu_lower": 0.166667,
+    "nu_upper": 0.083333,
+    "precision": "float64",
+    "tau_lower": 1.0,
+    "tau_upper": 0.75,
+    "interface_h": 24.0,
+    "steps_driven": 20000,
+    "steps_static_control": 20000
+  },
+  "ref": [
+    {
+      "unit": "lattice cells from bottom wall plane",
+      "value": 24.0,
+      "source": "initial condition (interface seeded at mid-channel); Huang, Krafczyk & Lu (2011) MCMP analytic benchmark family",
+      "locator": "computed in-environment (tools/m31168_gen_proposal.py); benchmarks/verified/mcmp_stratified_poiseuille/analytic.py",
+      "quantity": "interface_position_y_int (driven, must stay at init)"
+    },
+    {
+      "unit": "lattice cells / step",
+      "value": 0.1152,
+      "source": "closed-form two-layer Poiseuille, u_l(h)=u_u(h) (computed, not transcribed)",
+      "locator": "tools/m31168_gen_proposal.py:two_layer_poiseuille",
+      "quantity": "u_interface (velocity at y=h, continuity value)"
+    },
+    {
+      "unit": "lattice cells / step",
+      "value": 0.11999999999999997,
+      "source": "closed-form two-layer Poiseuille (computed)",
+      "locator": "tools/m31168_gen_proposal.py:two_layer_poiseuille",
+      "quantity": "u_max (peak streamwise velocity, upper/less-viscous layer)"
+    },
+    {
+      "unit": "lattice cells^2 / step",
+      "value": 3.801599999974064,
+      "source": "closed-form two-layer Poiseuille (computed)",
+      "locator": "tools/m31168_gen_proposal.py:two_layer_poiseuille",
+      "quantity": "Q_total (cross-section flow rate, integral u dy)"
+    },
+    {
+      "unit": "lattice cells / step",
+      "value": 0.0,
+      "source": "static control: no body force -> no streamwise or cross-stream motion in exact solution",
+      "locator": "case setup (G_x=0 arm); criterion 3 of GAP-LBM-MCMP-POISEUILLE",
+      "quantity": "spurious_current_S_ifc (static control G=0, max|u_y,mix| in interface band |alpha-0.5|<0.25)"
+    }
+  ],
+  "tolerance": {
+    "note": "ledger tolerances: |dy_int|<5%, |dQ_mix|<10%, S_ifc<0.005*u_max; u_max/Q_total scored at 10% (same band as Q)",
+    "rel_tol": 0.05,
+    "quantity": "interface_position (5%), Q_total (10%), spurious_current S_ifc < 0.005*u_max (static control)"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-MCMP-STRATIFIED-POISEUILLE/run.py --ny 49 --tau-lower 1.0 --tau-upper 0.75 --Gx 5e-5 --steps 20000 --static-control --out runs/mcmp_stratified_poiseuille",
+  "compute_estimate": "~15 min CPU (2 arms x 20000 steps, 4x49 D2Q9, fp64)"
+}

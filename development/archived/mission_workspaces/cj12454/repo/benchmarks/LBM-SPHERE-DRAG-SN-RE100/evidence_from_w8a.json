@@ -1,0 +1,45 @@
+{
+  "source_main": "5ab067a3e0db75b863b7fbb3c06f7932555b6ea8",
+  "source_pr": 3309,
+  "derivation": "python benchmarks/LBM-SPHERE-DRAG-SN-RE100/plot_figs.py --measured-only",
+  "inputs": [
+    {
+      "path": "benchmarks/verified/sphere_re100/w8a/result.json",
+      "sha256": "192e28056a7a8c3cb84ab0b08e3cfa190e780e855b607e9aa8d898db07168a00",
+      "size_bytes": 2926
+    },
+    {
+      "path": "benchmarks/verified/sphere_re100/w8a/t1_d40big_12k.json",
+      "sha256": "2373d5162952ac5fe272016df8a575811766561711cce63407de4ddbadc72d58",
+      "size_bytes": 32355
+    },
+    {
+      "path": "benchmarks/verified/sphere_re100/w8a/t2_d60big_24k.json",
+      "sha256": "78d3eb6e839df50256bfe2dec445bb5397872384272664ab4180104442e9bf86",
+      "size_bytes": 60927
+    }
+  ],
+  "outputs": [
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-RE100/figures/curve_cd_convergence.png",
+      "sha256": "8214ee46845c9843abf252eb282edb1ebd94cd326b0e375dd3cd5a1af384be7c",
+      "width": 1500,
+      "height": 900
+    },
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-RE100/figures/curve_error_tiers.png",
+      "sha256": "7e427e3faed5594bd267d8581f8623abbd104bb0ee7bfce42fe616c566d77d00",
+      "width": 1200,
+      "height": 750
+    }
+  ],
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "second_render_byte_identical": true,
+  "original_published_figures_recovered": false,
+  "scientific_replay": "not_evaluated",
+  "unresolved": "The actual midplane field is unavailable. The previous report's D=40 and D=60 fresh loong64 runs crashed; historical W8-A records supply both regenerated charts."
+}

@@ -1,0 +1,64 @@
+{
+  "code": "LBM-SPHERE-SETTLING-STOKES",
+  "anchor": "BENCH-LBM-SPHERE-SETTLING-STOKES",
+  "title": "Stokes settling sphere — terminal velocity vs Stokes law (Re->0)",
+  "mission_id": 32977,
+  "round": 2,
+  "physics": "D3Q19 BGK gravity-driven sphere settling in quiescent fluid at Re<1 (Stokes regime); terminal velocity U_term compared against Stokes law U=drho*g*D^2/(18*mu), verifying the low-Re drag limit Cd=24/Re.",
+  "params": {
+    "D": 20,
+    "Re": 0.5,
+    "tau": 0.56,
+    "g_lb": 2.25e-06,
+    "nu_lb": 0.02,
+    "steps": 50000,
+    "domain": "8D x 8D x 8D (160x160x160, periodic lateral, free-slip top/bottom)",
+    "lattice": "D3Q19",
+    "u_in_lb": 0.0005,
+    "collision": "BGK",
+    "rho_fluid": 1.0,
+    "rho_sphere": 1.2,
+    "warmup_frac": 0.6,
+    "force_scheme": "guo",
+    "sample_window_frac": 0.3
+  },
+  "ref_spec": [
+    {
+      "quantity": "U_term (terminal velocity)",
+      "unit": "lattice units",
+      "value": 0.0005,
+      "source": "Stokes (1851). U_term = drho*g*D^2/(18*mu) = (0.2)*2.25e-6*400/(18*0.02) = 0.0005."
+    },
+    {
+      "quantity": "Cd (drag coefficient at Re=0.5)",
+      "unit": "dimensionless",
+      "value": 48.0,
+      "source": "Stokes law: Cd = 24/Re = 24/0.5 = 48.0"
+    }
+  ],
+  "ref_verified": [
+    {
+      "quantity": "U_term (terminal velocity)",
+      "unit": "lattice units",
+      "value": 0.0005,
+      "source": "Stokes (1851), re-computed: U_term = drho*g*D^2/(18*mu) = (1.2-1.0)*2.25e-6*20^2/(18*0.02) = 0.00018/0.36 = 0.0005."
+    },
+    {
+      "quantity": "Cd (drag coefficient at Re=0.5)",
+      "unit": "dimensionless",
+      "value": 48.0,
+      "source": "Stokes law: Cd = 24/Re = 24/0.5 = 48.0. At U_term=0.0005, Re = rho*U*D/nu = 1.0*0.0005*20/0.02 = 0.5. Consistent."
+    }
+  ],
+  "consistency_findings": {
+    "round1_issue": "Spec g_lb=0.0005 gave Re=111.11 at U_stokes, not in Stokes regime. Spec U_term=0.001389 was an arithmetic error (correct 0.111111).",
+    "fix_applied": "Changed g_lb to 2.25e-6 so that U_stokes=0.0005 and Re=0.5. Flow is now firmly in Stokes regime (Re<<1).",
+    "consequence": "The flow at the corrected parameters is in the Stokes regime (Re=0.5). A settling simulation at these parameters should match Stokes law within 5% tolerance."
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "U_term"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-SPHERE-SETTLING-STOKES/run.py --D 20 --Re 0.5 --steps 50000 --device cpu --threads 128 --g 2.25e-6",
+  "compute_estimate": "~30 min CPU (128 threads, loongarch64)"
+}

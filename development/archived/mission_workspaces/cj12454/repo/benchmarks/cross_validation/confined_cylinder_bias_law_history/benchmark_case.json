@@ -1,0 +1,44 @@
+{
+  "scope": "Historical P187-W1-N08 confined-cylinder forced-convection study. The coarse-grid data support only a partial assessment. Raw time series, checkpoints, generated tables and the original figure are missing from the tracked tree.",
+  "criteria": {
+    "historical_recorded_verdict": "PARTIAL",
+    "historical_criteria": {
+      "C1": "FAIL",
+      "C2": "FAIL",
+      "C3": "WITHHELD",
+      "C4": "WITHHELD",
+      "C5": "PASS",
+      "C6": "PASS"
+    },
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/confined_cylinder_law.py",
+    "tests/test_confined_cylinder_law.py",
+    "development/verification/p187_w1_n08_confined_cylinder/run_p187_w1_n08_case.py",
+    "development/verification/p187_w1_n08_confined_cylinder/run_p187_w1_n08_sweep.py",
+    "development/verification/p187_w1_n08_confined_cylinder/analyze_p187_w1_n08.py",
+    "development/verification/p187_w1_n08_confined_cylinder/finalize_p187_w1_n08.py",
+    "development/verification/p187_w1_n08_confined_cylinder/make_p187_w1_n08_figures.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/P187_W1_N08_CONFINED_CYLINDER_BIAS_LAW.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/p187-confined-cylinder-tools-2026-12-07.json"
+  ],
+  "references": [
+    "Churchill–Bernstein (1977) cylinder forced-convection correlation as cited in the preserved report."
+  ],
+  "historical_evidence_gap": {
+    "reason": "The published historical report is tracked. Original per-cell results, checkpoints, generated tables and figure are missing.",
+    "missing_original_results": [
+      "artifacts/p187_w1_n08/criteria.json",
+      "artifacts/p187_w1_n08/window_table.json",
+      "artifacts/p187_w1_n08/figures/fig1_law_overview.png"
+    ]
+  }
+}

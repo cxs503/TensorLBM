@@ -1,0 +1,36 @@
+{
+  "run_path": "benchmarks/LBM-SPHERE-RE1000-SN/evidence/r3_D24_3k.json",
+  "diverged": false,
+  "steps": 3000,
+  "D": 24,
+  "domain_lu": [
+    192,
+    144,
+    144
+  ],
+  "tau": 0.5036,
+  "u_lb": 0.05,
+  "re_eff": 999.9999999999868,
+  "cd_ref": 0.438288140019997,
+  "cd_mean": 0.5228799319720691,
+  "cd_prev": 0.5333191593701875,
+  "drift_pct": -1.9574071575539154,
+  "cd_std": 0.0044561795635532425,
+  "rel_err": 0.19300497601466593,
+  "rel_err_pct": 19.300497601466592,
+  "gate_window": [
+    0.40322508881839725,
+    0.4733511912215968
+  ],
+  "in_gate": false,
+  "steady_criterion_met": false,
+  "t_shed_steps": 2400.0,
+  "n_shedding_periods_after_dev": 0.25,
+  "wall_s": 3471.086817741394,
+  "mass_drift_ppm": -0.0627933785135878,
+  "window_steps": [
+    2425,
+    3000
+  ],
+  "verdict": "FAIL"
+}

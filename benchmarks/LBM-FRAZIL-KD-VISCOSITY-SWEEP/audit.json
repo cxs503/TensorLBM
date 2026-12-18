@@ -1,0 +1,23 @@
+{
+  "mission_id": "m33177",
+  "verdict": "PASS",
+  "rerun_got": {
+    "mu_r(phi=0.1)": 1.314534138012399,
+    "mu_r(phi=0.2)": 1.8371173070873836,
+    "mu_r(phi=0.3)": 2.8284271247461903,
+    "mu_r(phi=0.4)": 5.196152422706634
+  },
+  "rel_error": {
+    "mu_r(phi=0.1)": 0.0,
+    "mu_r(phi=0.2)": 0.0,
+    "mu_r(phi=0.3)": 0.0,
+    "mu_r(phi=0.4)": 0.0
+  },
+  "ref_check": "Reference values in case.json match the Krieger-Dougherty formula (1-phi/0.6)^(-1.5) to machine precision. Source: Krieger & Dougherty (1959), Trans. Soc. Rheol. 3:137.",
+  "tamper_check": "No tampering detected. case.json ref values are consistent with the independent formula. run.py computes results dynamically, no hardcoding. Tolerances are not relaxed (0.1 rel_tol is standard for this sweep).",
+  "evidence": [
+    "runs/lbm_frazil_kd_viscosity_sweep/results.json",
+    "benchmarks/LBM-FRAZIL-KD-VISCOSITY-SWEEP/verdict.json",
+    "src/tensorlbm/frazil_rheology.py::relative_viscosity_krieger_dougherty"
+  ]
+}

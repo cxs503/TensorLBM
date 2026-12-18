@@ -1,0 +1,34 @@
+{
+  "scope": "Mission m30877 symmetric two-layer Shan–Chen Poiseuille campaign. The recorded 12-cell failure is discoverable separately from the F05 and M=2 campaigns. Original run outputs are unavailable.",
+  "criteria": {
+    "historical_recorded_verdict": "FAIL",
+    "historical_origin": "Results from round 2 (cj8881, node n330), identical after reverting well_balanced form",
+    "historical_cells": 12,
+    "historical_spurious_passed_cells": 0,
+    "historical_max_spurious_ratio": 0.7003854178242914,
+    "spurious_current_ratio_limit": 0.005,
+    "historical_failed_aggregate_gates": [
+      "flow_rate_Q",
+      "spurious_current",
+      "interface_position"
+    ],
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-MCMP-POISEUILLE-SYM/run.py",
+    "benchmarks/verified/mcmp_stratified_poiseuille/run_sweep.py"
+  ],
+  "config": [
+    "benchmarks/LBM-MCMP-POISEUILLE-SYM/case.json"
+  ],
+  "reference_files": [
+    "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
+  ],
+  "results": [
+    "benchmarks/LBM-MCMP-POISEUILLE-SYM/verdict.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m30877-mcmp-symmetric-poiseuille-evidence-intake-2026-12-09.json"
+  ],
+  "documentation": []
+}

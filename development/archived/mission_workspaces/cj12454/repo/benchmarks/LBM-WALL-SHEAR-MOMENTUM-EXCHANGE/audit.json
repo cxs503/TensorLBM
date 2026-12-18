@@ -1,0 +1,36 @@
+{
+  "mission_id": 30182,
+  "round": "R1-independent-review",
+  "anchor": "BENCH-LBM-WALL-SHEAR-MOMENTUM-EXCHANGE",
+  "verdict": "PASS",
+  "rerun_got": {
+    "tau_w_H8": 0.003999996930360794,
+    "tau_w_H16": 0.007999969646334648,
+    "tau_w_H8_bottom": 0.003999996930360794,
+    "tau_w_H8_top": 0.003999996930360794,
+    "tau_w_H16_bottom": 0.007999949157238007,
+    "tau_w_H16_top": 0.00799999013543129
+  },
+  "rel_error": {
+    "tau_w_H8": 7.67409801503971e-07,
+    "tau_w_H16": 3.794208169004276e-06
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "wall_shear_stress_tau_w",
+    "H8_ok": true,
+    "H16_ok": true
+  },
+  "ref_check": "Independent re-derivation of the analytic reference: steady plane Poiseuille under uniform body force Gx satisfies nu*u''(y)+Gx=0 with u(0)=u(H)=0, giving u(y)=Gx/(2*nu)*y*(H-y) and tau(y)=nu*du/dy=Gx*(y-H/2); hence wall shear tau_w=Gx*H/2 (nu cancels, independent of tau). With Gx=0.001: H=8 -> 0.004, H=16 -> 0.008. This matches the case.json/verdict.json ref values exactly. The derivation is standard and is independently documented in the reused harness benchmarks/verified/couette_poiseuille/run.py (same physics family); the Guo et al. 2002 (Phys Rev E 65, 046308) forcing-scheme citation is a real, well-known LBM reference (multiple in-repo citations). Reference source: CONFIRMED.",
+  "tamper_check": "git diff origin/main HEAD shows only 5 new files (benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/{case.json,run.py,make_figures.py,make_verdict.py,verdict.json}), all additions, no modification of existing files. case.json ref values (0.004/0.008) and rel_tol (0.05) match the task spec exactly; no tolerance widening. make_verdict.py reads got from the live simulation results.json (no hardcoded got); run.py computes tau_w from the link-table momentum exchange (no hardcoded result). Independent rerun (cluster cj7467, node n315, 4 cores, rc=0) reproduced bit-identical got values to the m30179 run (H8 0.003999996930360794, H16 0.007999969646334648), confirming reproducibility and no tampering. Tamper check: CLEAN.",
+  "evidence": [
+    "Independent rerun: run_compute cj7467 (node n315, 4 cores, rc=0), cmd=PYTHONPATH=src python benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/run.py --H 8 --H2 16 --Gx 0.001 --tau 0.8 --steps 50000 --out runs/wall_shear_momentum_exchange",
+    "Rerun results: runs/wall_shear_momentum_exchange/results.json (H8 tau_w_got=0.003999996930360794, H16 tau_w_got=0.007999969646334648)",
+    "Rerun stdout: H=8 rel_err=0.0001% steady_drift=0.0 profile_L2=1.969e-02; H=16 rel_err=0.0004% steady_drift=0.0 profile_L2=4.937e-03",
+    "Previous run (m30179) results.json: bit-identical got values (H8 0.003999996930360794, H16 0.007999969646334648)",
+    "Reference derivation: tau_w=Gx*H/2 = 0.001*8/2=0.004 (H8), 0.001*16/2=0.008 (H16), independent of nu",
+    "Steady-state: profile drift over last 1000 steps = 0.0 for both H (< 1e-6 spec)",
+    "Bottom/top wall-shear symmetry: H8 diff=0.0, H16 diff=4.098e-08 (symmetric extraction confirmed)"
+  ],
+  "notes": "PASS: both H rungs within 0.0004% of the analytic tau_w=Gx*H/2 (tol 5%). Independent rerun on a separate cluster node reproduced the m30179 results bit-for-bit. The wall-shear extraction (Ladd-1994 link-table momentum exchange, sum 2*c_i*f_i over wall links / wall length) is physically correct and matches the global momentum balance. Secondary diagnostics: velocity-profile L2 rel err H8=1.97%, H16=0.49% (coarse-grid lattice effect, does not affect the momentum-balance wall shear). Design-value note: spec lists nu_lb=0.016667 but tau=0.8 gives nu=0.1; the reference tau_w=Gx*H/2 is independent of nu, so this does not affect the verdict."
+}

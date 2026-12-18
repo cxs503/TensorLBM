@@ -1,0 +1,51 @@
+{
+  "code": "LBM-FRAZIL-KD-VISCOSITY-SWEEP",
+  "title": "Frazil 悬浮液 Krieger-Dougherty 粘度律四档独立校验",
+  "physics": "对 frazil 悬浮液有效粘度闭式在 phi=0.1/0.2/0.3/0.4 的预测，与独立转写的 Krieger-Dougherty 公式及 W9-1215 物理根逐点比较。",
+  "params": {
+    "phi": [0.1, 0.2, 0.3, 0.4],
+    "dtype": "float64",
+    "phi_max": 0.6,
+    "mu_water": 1.0,
+    "shear_rate": 1.0,
+    "independent_formula": "(1-phi/phi_max)**(-intrinsic_viscosity*phi_max)",
+    "intrinsic_viscosity": 2.5,
+    "include_einstein_limit_check": true
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.314534138012399,
+      "source": "Krieger & Dougherty (1959), Trans. Soc. Rheol. 3:137; mu_r=(1-phi/phi_max)^(-[eta] phi_max), phi_max=0.60, [eta]=2.5; W9-1215 physical root documented in docs/frazil_rheology_lbm.md.",
+      "locator": "Independently recomputed in-environment at phi=0.1; repo entry src/tensorlbm/frazil_rheology.py::relative_viscosity_krieger_dougherty.",
+      "quantity": "mu_r(phi=0.1)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.8371173070873836,
+      "source": "Krieger & Dougherty (1959), Trans. Soc. Rheol. 3:137; mu_r=(1-phi/phi_max)^(-[eta] phi_max), phi_max=0.60, [eta]=2.5; W9-1215 physical root documented in docs/frazil_rheology_lbm.md.",
+      "locator": "Independently recomputed in-environment at phi=0.2; repo entry src/tensorlbm/frazil_rheology.py::relative_viscosity_krieger_dougherty.",
+      "quantity": "mu_r(phi=0.2)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 2.8284271247461903,
+      "source": "Krieger & Dougherty (1959), Trans. Soc. Rheol. 3:137; mu_r=(1-phi/phi_max)^(-[eta] phi_max), phi_max=0.60, [eta]=2.5; W9-1215 physical root documented in docs/frazil_rheology_lbm.md.",
+      "locator": "Independently recomputed in-environment at phi=0.3; repo entry src/tensorlbm/frazil_rheology.py::relative_viscosity_krieger_dougherty.",
+      "quantity": "mu_r(phi=0.3)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 5.196152422706634,
+      "source": "Krieger & Dougherty (1959), Trans. Soc. Rheol. 3:137; mu_r=(1-phi/phi_max)^(-[eta] phi_max), phi_max=0.60, [eta]=2.5; W9-1215 physical root documented in docs/frazil_rheology_lbm.md.",
+      "locator": "Independently recomputed in-environment at phi=0.4; repo entry src/tensorlbm/frazil_rheology.py::relative_viscosity_krieger_dougherty.",
+      "quantity": "mu_r(phi=0.4)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "mu_r at all four volume fractions"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-FRAZIL-KD-VISCOSITY-SWEEP/run.py --phi 0.1,0.2,0.3,0.4 --phi-max 0.6 --intrinsic 2.5 --out runs/lbm_frazil_kd_viscosity_sweep",
+  "compute_estimate": "~1 min CPU (scalar/vector closure evaluation, no LBM run)"
+}

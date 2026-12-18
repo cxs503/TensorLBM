@@ -1,0 +1,39 @@
+{
+  "mission_id": "30852",
+  "benchmark": "LBM-FRAZIL-KD-CLOSURE",
+  "anchor": "BENCH-LBM-FRAZIL-KD-CLOSURE",
+  "reviewed_mission": "30825",
+  "verdict": "PASS",
+  "rerun_got": {
+    "phi_0.05": 1.139417384437295,
+    "phi_0.1": 1.314534138012399,
+    "phi_0.2": 1.8371173070873836,
+    "phi_0.3": 2.8284271247461903
+  },
+  "rel_error": {
+    "phi_0.05": 3.3739824410988476e-07,
+    "phi_0.1": 1.049895999971022e-07,
+    "phi_0.2": 1.6715722706938703e-07,
+    "phi_0.3": 4.4104440477508574e-08
+  },
+  "einstein_cross_check": {
+    "phi": 0.05,
+    "mu_kd": 1.139417384437295,
+    "mu_einstein": 1.125,
+    "rel_error": 0.01281545283315112,
+    "band": 0.013,
+    "pass": true
+  },
+  "ref_check": "Reference values are the analytic Krieger-Dougherty (1959) closed form mu_r=(1-phi/phi_max)^(-[eta]*phi_max) with phi_max=0.60, [eta]=2.5 (exponent -1.5). Independently re-computed by this reviewer via two separate paths: (a) direct power (1-phi/0.6)**(-1.5) and (b) exp/log exp(-1.5*ln(1-phi/0.6)): phi=0.05->1.139417384437, phi=0.1->1.314534138012, phi=0.2->1.837117307087, phi=0.3->2.828427124746 (phi=0.3 is exactly 2*sqrt(2)). All match the case.json design values (1.139417/1.314534/1.837117/2.828427) to 6 significant figures. The K-D formula is standard suspension-rheology literature (Krieger & Dougherty 1959, Trans. Soc. Rheol. 3, 137); the module docstring src/tensorlbm/frazil_rheology.py cites it with the same [eta]=2.5, phi_max~0.6 and the sea-ice usage (Osterkamp & Gosink 1983; Daly 1984). The same reference values appear in the m30788 proposal (commit 932ae8cbe, benchmarks/proposals/TensorLBM-m30788.json). Einstein limit 1+2.5*0.05=1.125 is the standard dilute hard-sphere result (Einstein 1906). Source verified: OK.",
+  "tamper_check": "git diff of the m30825 merge (aa4e3e26c..HEAD) shows ONLY 4 new files added under benchmarks/LBM-FRAZIL-KD-CLOSURE/ (README.md, case.xml, run.py, verdict.json); no changes to src/tensorlbm/frazil_rheology.py or any other source file. run.py computes got by calling relative_viscosity_krieger_dougherty() (no hardcoded got); ref values are read from case.json which matches the m30788 proposal verbatim; tolerance rel_tol=0.1 is the spec value (not relaxed); Einstein band 0.013 (1.3%) is the spec value and the actual 1.2815% sits inside it with genuine margin. No evidence of ref/ tolerance/ test tampering.",
+  "evidence": [
+    "runs/frazil_kd_closure.json (rerun output, zero hand-copy)",
+    "benchmarks/LBM-FRAZIL-KD-CLOSURE/verdict.json (PASS, identical to m30825)",
+    "git diff aa4e3e26c..HEAD --stat (only 4 benchmark files added)",
+    "independent closed-form re-computation (power and exp/log paths)",
+    "src/tensorlbm/frazil_rheology.py::relative_viscosity_krieger_dougherty (formula + docstring refs)",
+    "benchmarks/proposals/TensorLBM-m30788.json (commit 932ae8cbe, same ref values)"
+  ],
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-FRAZIL-KD-CLOSURE/run.py --phi 0.05,0.1,0.2,0.3 --out runs/frazil_kd_closure.json",
+  "notes": "Independent review R1 of m30825 PASS. Rerun reproduces the m30825 numbers bit-for-bit (max rel_error 3.37e-07 << 10% tolerance); all four K-D values match the analytic closed form to 6 s.f.; Einstein cross-check 1.28% < 1.3% band. Pure closure evaluation (no LBM simulation), deterministic, <1 min CPU. No tampering found."
+}

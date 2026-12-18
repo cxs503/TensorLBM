@@ -1,0 +1,15 @@
+case,category,metric,ref,got,rel_err,threshold,passed
+poiseuille_2d_H16,analytical,eps_inf,0.0,0.003607843111901292,0.0036078431,0.02,1
+poiseuille_2d_H16,analytical,eps_L2,0.0,0.004920911776990592,0.0049209118,0.02,1
+poiseuille_2d_H16,analytical,mass_drift,0.0,3.0808688933348094e-13,3.0808689e-13,1e-08,1
+womersley_alpha5,analytical,amplitude_rel_pct,0.0,0.0003862871004502999,0.0003862871,0.15,1
+womersley_alpha5,analytical,phase_rel_pct,0.0,0.0008713895701648167,0.00087138957,0.15,1
+two_component_sc_layered_poiseuille,analytical,eps_inf,0.0,0.09970136054860455,0.099701361,0.15,1
+two_component_sc_layered_poiseuille,analytical,eps_l2_rel,0.0,0.07919596850584418,0.079195969,0.15,1
+two_component_sc_layered_poiseuille,analytical,u_peak_err,0.0,0.041133956013767084,0.041133956,0.15,1
+two_component_sc_layered_poiseuille,analytical,Q_err,0.0,0.030576594925939324,0.030576595,0.15,1
+poiseuille_2d_H16_bitwise,benchmark,eps_inf,0.0,0.003607843111901292,0.0036078431,0.02,1
+poiseuille_2d_H16_bitwise,benchmark,eps_L2,0.0,0.004920911776990592,0.0049209118,0.02,1
+poiseuille_2d_H16_bitwise,benchmark,mass_drift,0.0,3.0808688933348094e-13,3.0808689e-13,1e-08,1
+lid_cavity_re100_n33_bitwise,benchmark,l2_u,0.0,0.024736057291973465,0.024736057,0.15,1
+lid_cavity_re100_n33_bitwise,benchmark,l2_v,0.0,0.058742409375683584,0.058742409,0.15,1

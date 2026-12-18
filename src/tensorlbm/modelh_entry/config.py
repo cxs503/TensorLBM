@@ -41,6 +41,25 @@ from dataclasses import dataclass, field
 from typing import Optional, Tuple
 
 
+# Discrete interface-energy calibration.
+#
+# ``gamma = 8 beta delta / 3`` is the *continuum* surface tension.  On a finite
+# lattice the same profile measured as
+#     E = sum[ beta (phi^2-1)^2 + kappa/2 |grad phi|^2 ]
+# with a centre-difference gradient returns slightly less than sigma*A.  The
+# measured deficit is
+#     d(eta) = 1 - E_discrete / (sigma A) = {0.0305, 0.0142, 0.0081}
+# for eta = {2, 3, 4}, i.e. d ~ 0.128 / eta^2 (second-order scheme).
+# Scaling both beta and kappa by the same factor keeps
+# delta = sqrt(kappa/(2 beta)) = eta exactly, because gamma ~ sqrt(beta kappa)
+# so gamma -> cal * gamma.  With this factor the discrete interface energy
+# equals the requested ``sigma`` and the discrete Laplace jump lands within
+# 1% for R/eta >= 6 (results/3D_ALGO_AUDIT.txt AA).
+def _discrete_sigma_cal(eta: float) -> float:
+    d = min(0.128 / (eta * eta), 0.05)
+    return 1.0 / (1.0 - d)
+
+
 @dataclass(frozen=True)
 class FluidConfig:
     """Bulk fluid properties.  ``nu_*`` are **kinematic** viscosities."""
@@ -76,7 +95,7 @@ class FluidConfig:
         blind to this; only the chemical-potential form ``mu grad(phi)``, which is
         built from ``beta`` and ``kappa``, exposes it (Laplace jump 1.94x).
         """
-        return 3.0 * self.sigma / (8.0 * self.eta)
+        return _discrete_sigma_cal(self.eta) * 3.0 * self.sigma / (8.0 * self.eta)
 
     @property
     def kappa(self) -> float:
@@ -85,7 +104,7 @@ class FluidConfig:
         Kept in the ratio ``kappa / beta = 2 eta^2`` so that the equilibrium
         width stays ``delta = sqrt(kappa / (2 beta)) = eta``.
         """
-        return 3.0 * self.sigma * self.eta / 4.0
+        return _discrete_sigma_cal(self.eta) * 3.0 * self.sigma * self.eta / 4.0
 
     @property
     def mu_l(self) -> float:
@@ -111,7 +130,7 @@ class BodyConfig:
 
     @property
     def area(self) -> float:
-        return 3.141592653589793 * self.radius**2
+        return 3.141592653589793 * self.radius ** 2
 
 
 @dataclass(frozen=True)
@@ -119,13 +138,13 @@ class GasEOSConfig:
     """Gas equation of state and how it is coupled to the projection."""
 
     enabled: bool = False
-    rho_ref: Optional[float] = None  # defaults to FluidConfig.rho_g
-    cg2: Optional[float] = None  # defaults to rho_ref / 3
-    couple: bool = False  # add beta_eos * dp to the Poisson operator
-    dirichlet: bool = False  # ghost-fluid: p = p_g on the gas side
-    relax: float = 0.0  # per-parcel quasi-static relaxation rate
-    transport: str = "density"  # "density": transport rho itself; "mass": legacy mg then rho=mg/fg
-    refresh_in_phi: bool = True  # advect gas inside advance_phi
+    rho_ref: Optional[float] = None   # defaults to FluidConfig.rho_g
+    cg2: Optional[float] = None       # defaults to rho_ref / 3
+    couple: bool = False              # add beta_eos * dp to the Poisson operator
+    dirichlet: bool = False           # ghost-fluid: p = p_g on the gas side
+    relax: float = 0.0                # per-parcel quasi-static relaxation rate
+    transport: str = "density"        # "density": transport rho itself; "mass": legacy mg then rho=mg/fg
+    refresh_in_phi: bool = True       # advect gas inside advance_phi
 
 
 @dataclass(frozen=True)
@@ -136,21 +155,21 @@ class NumericsConfig:
     solid_bc: int = 0
     no_prepcorr: bool = False
     phi_fix: bool = True
-    phi_fix_mode: str = "normal"  # {"normal", "band"}
-    force_mode: str = "csf"  # {"csf", "kort"}
+    phi_fix_mode: str = "normal"      # {"normal", "band"}
+    force_mode: str = "csf"           # {"csf", "kort"}
     adv_order: int = 5
-    periodic_x: bool = False  # periodic in x (channel flows); y stays walled
-    body_force_x: float = 0.0  # uniform acceleration in +x
+    periodic_x: bool = False          # periodic in x (channel flows); y stays walled
+    body_force_x: float = 0.0         # uniform acceleration in +x
     flux_target: Optional[float] = None  # pin the mean x-velocity (periodic channel drive)
-    # 5 = WENO5 face reconstruction, 1 = old upwind
+                # 5 = WENO5 face reconstruction, 1 = old upwind
     fsmooth: bool = False
     ksmooth: int = 0
     mask_div: bool = True
     pen_before: bool = False
     csf_sign: float = 1.0
-    compress: float = 0.0  # interface-compression (anti-diffusion) strength
-    compress_smooth: float = 0.25  # band smoothing weight that damps the sawtooth mode
-    kappa_band: float = 0.0  # zero the curvature where |grad phi| is below this
+    compress: float = 0.0             # interface-compression (anti-diffusion) strength
+    compress_smooth: float = 0.25     # band smoothing weight that damps the sawtooth mode
+    kappa_band: float = 0.0           # zero the curvature where |grad phi| is below this
     pressure_iters: int = 8
     dirichlet_iters: int = 600
     dirichlet_tol: float = 1e-10
@@ -198,8 +217,8 @@ class CaseConfig:
         """Re, Fr, We, Bo for a body of diameter ``2*radius`` moving at ``speed``."""
         d = 2.0 * self.body.radius
         g = self.numerics.gravity
-        fr = speed**2 / (g * d) if g > 0 else float("inf")
-        we = speed**2 * d / self.fluid.sigma if self.fluid.sigma > 0 else float("inf")
+        fr = speed ** 2 / (g * d) if g > 0 else float("inf")
+        we = speed ** 2 * d / self.fluid.sigma if self.fluid.sigma > 0 else float("inf")
         re = speed * d / self.fluid.nu_l if self.fluid.nu_l > 0 else float("inf")
         bo = we / fr if fr not in (0.0, float("inf")) else float("inf")
         return {"Re": re, "Fr": fr, "We": we, "Bo": bo}

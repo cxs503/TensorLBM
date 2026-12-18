@@ -1,0 +1,40 @@
+{
+  "code": "LBM-LES-BPTT-TERMINAL-FIELD",
+  "title": "图展开 BPTT LES 物理终端场：粗网格 LES 终端相对 L2 速度场误差 vs 128² 盒滤波参考（Re=500, U0=0.1, Ma=0.173）",
+  "physics": "图展开/BPTT 可微 LBM 的 Smagorinsky LES 常数标定：粗网格（32²）LES 终端速度场对标 128² 参考解的 4×4 盒滤波场，终端相对 L2 误差须 <15%（owner 精度标准）。",
+  "params": {
+   "Ma": 0.173,
+   "Re": 500,
+   "U0": 0.1,
+   "nu": "U0*L/Re = 2.0e-4",
+   "init": "2D Taylor-Green 6-mode 解析螺线场（无随机种子）",
+   "loss": "J(Cs)=(1/K) sum_k ||u_LES(t_k)-u_ref_bar(t_k)||^2 / ||u_ref_bar(t_k)||^2",
+   "nx_c": 32,
+   "nx_r": 128,
+   "model": "D2Q9 BGK 可微（torch, graph_unroll），src/tensorlbm/les_graph_unroll/solver2d.py",
+   "domain": "2π x 2π 周期（torus）",
+   "filter": "4x4 box average",
+   "unroll_T": 200,
+   "snapshots": [
+    50,
+    100,
+    150,
+    200
+   ]
+  },
+  "ref": [
+   {
+    "unit": "dimensionless (fraction, threshold)",
+    "value": 0.15,
+    "source": "box-filtered 128^2 BGK 参考解（DNS-proxy，自洽参考）；owner 15% 精度标准；m17966 board audit 登记 GRAPH-UNROLL-BPTT-LES-PHYSICAL-TERMINAL-FIELD <15%",
+    "locator": "docs/board_audit/m17966/AUDIT.md (GRAPH-UNROLL-BPTT-LES-PHYSICAL-TERMINAL-FIELD, <15%)",
+    "quantity": "terminal_relative_L2_velocity_field_error (LES vs 4x4 box-filtered 128^2 reference)"
+   }
+  ],
+  "tolerance": {
+   "rel_tol": 0.15,
+   "quantity": "terminal_relative_L2_velocity_field_error"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/run.py --nx_c 32 --nx_r 128 --Re 500 --U0 0.1 --T 200 --out runs/les_bptt_terminal.json",
+  "compute_estimate": "~15 min CPU (128^2 参考 + 32^2 粗网格, 200 unroll 步)"
+}

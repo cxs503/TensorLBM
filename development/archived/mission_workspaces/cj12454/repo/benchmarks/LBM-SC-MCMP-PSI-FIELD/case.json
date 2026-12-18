@@ -1,0 +1,44 @@
+{
+  "code": "LBM-SC-MCMP-PSI-FIELD",
+  "title": "Shan-Chen 多组分静态液滴 psi 场验证",
+  "physics": "D2Q9 BGK two-component Shan–Chen droplet, comparing component 1 bulk coexistence densities.",
+  "params": {
+    "G_12": -2.5,
+    "bc": "periodic_xy",
+    "model": "SC_MP",
+    "steps": 8000,
+    "domain": [
+      96,
+      96
+    ],
+    "lattice": "D2Q9",
+    "collision": "BGK"
+  },
+  "ref": [
+    {
+      "unit": "lu_density",
+      "value": 0.9314315319061279,
+      "source": "benchmarks/case_pool/mcmp_laplace/artifacts/summary.json",
+      "quantity": "rho1_liq"
+    },
+    {
+      "unit": "lu_density",
+      "value": 0.1370750218629837,
+      "source": "benchmarks/case_pool/mcmp_laplace/artifacts/summary.json",
+      "quantity": "rho1_gas"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 6.795049304002012,
+      "source": "benchmarks/case_pool/mcmp_laplace/artifacts/summary.json",
+      "quantity": "density_ratio"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "rho1_liq_rel_err, rho1_gas_rel_err, density_ratio_rel_err"
+  },
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-SC-MCMP-PSI-FIELD/run.py --G 2.5 --domain 96,96 --steps 8000 --threads 8 --out outputs/mcmp-psi-field-r3-replay",
+  "compute_estimate": "Recorded R3 wall time is in results.json.",
+  "reference_scope": "In-repository same-model comparison; independent cross-solver validation remains open."
+}

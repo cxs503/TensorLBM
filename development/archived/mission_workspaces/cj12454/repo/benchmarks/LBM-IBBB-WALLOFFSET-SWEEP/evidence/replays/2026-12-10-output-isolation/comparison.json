@@ -1,0 +1,26 @@
+{
+ "ref": {
+  "u_max": 0.02,
+  "Q": 0.10666666666666667
+ },
+ "got": {
+  "u_max": 0.0244000007207251,
+  "Q": 0.14520000429014504,
+  "Q_cont_trap": 0.14050000415119432
+ },
+ "rel_error": {
+  "u_max": 0.22000003603625493,
+  "Q": 0.36125004022010965,
+  "Q_cont_trap": 0.31718753891744667
+ },
+ "tolerance": {
+  "rel_tol": 0.15,
+  "quantity": "l2_rel"
+ },
+ "l2_rel_interp_N8_d05": 0.3226083992916288,
+ "verdict": "FAIL",
+ "notes": [
+  "quadrature bias: discrete sum of exact profile = 0.107500 vs continuous ref Q = 0.106667 (+0.78%)",
+  "interp arm l2_rel = 0.3226, max_rel = 0.2394, q_rel_err(vs discrete exact sum) = +0.3507, converged = True, steps = 1800"
+ ]
+}

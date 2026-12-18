@@ -1,0 +1,28 @@
+{
+  "scope": "Mission 6558 historical D3Q27 activation report. Distinct from the P151-N01 campaign. The original machine-readable suite artifact is absent and current scientific acceptance is unevaluated.",
+  "criteria": {
+    "historical": "Criteria recorded in docs/D3Q27_ACTIVATION.md"
+  },
+  "source": [
+    "benchmarks/d3q27_validation_suite.py",
+    "src/tensorlbm/d3q27_validation.py",
+    "development/verification/m6558_d3q27_activation/make_d3q27_activation_report.py",
+    "development/verification/m6558_d3q27_activation/make_platform_report_d3q27.py"
+  ],
+  "config": [],
+  "reference_files": [],
+  "results": [],
+  "documentation": [
+    "docs/D3Q27_ACTIVATION.md",
+    "development/verification/m6558_d3q27_activation/README.md"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m6558-d3q27-report-tools-2026-12-13.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The report's original machine-readable suite input is absent from the inspected Git tree.",
+    "missing_original_results": [
+      "artifacts/d3q27_validation/d3q27_validation_report.json"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "mission_id": 33169,
+  "round": 1,
+  "verdict": "PASS",
+  "benchmark": "LBM-FRAZIL-KD-VISCOSITY-SWEEP",
+  "anchor": "BENCH-LBM-FRAZIL-KD-VISCOSITY-SWEEP",
+  "ref": {
+    "mu_r(phi=0.1)": {
+      "value": 1.314534138012399,
+      "design_value": 1.314534138012399,
+      "source": "Krieger & Dougherty (1959), Trans. Soc. Rheol. 3:137; mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; independently recomputed in-environment from the case-spec formula"
+    },
+    "mu_r(phi=0.2)": {
+      "value": 1.8371173070873836,
+      "design_value": 1.8371173070873836,
+      "source": "Krieger & Dougherty (1959), Trans. Soc. Rheol. 3:137; mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; independently recomputed in-environment from the case-spec formula"
+    },
+    "mu_r(phi=0.3)": {
+      "value": 2.8284271247461903,
+      "design_value": 2.8284271247461903,
+      "source": "Krieger & Dougherty (1959), Trans. Soc. Rheol. 3:137; mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; independently recomputed in-environment from the case-spec formula"
+    },
+    "mu_r(phi=0.4)": {
+      "value": 5.196152422706634,
+      "design_value": 5.196152422706634,
+      "source": "Krieger & Dougherty (1959), Trans. Soc. Rheol. 3:137; mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; independently recomputed in-environment from the case-spec formula"
+    }
+  },
+  "got": {
+    "0.1": 1.314534138012399,
+    "0.2": 1.8371173070873836,
+    "0.3": 2.8284271247461903,
+    "0.4": 5.196152422706634
+  },
+  "rel_error": {
+    "0.1": 0.0,
+    "0.2": 0.0,
+    "0.3": 0.0,
+    "0.4": 0.0
+  },
+  "einstein_limit_check": {
+    "slope_at_zero": 2.5000052084056534,
+    "expected": 2.5,
+    "rel_error": 2.0833622613736225e-06,
+    "tolerance": 0.001,
+    "pass": true,
+    "dilute_crosscheck": {
+      "phi": 0.1,
+      "mu_kd": 1.314534138012399,
+      "mu_einstein_linear": 1.25,
+      "rel_dev": 0.05162731040991915,
+      "note": "informational only: the dilute law 1+[eta]*phi is valid for phi ~< 0.05, so a few-percent deviation at the lowest sweep point is expected and is not a gate"
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "mu_r at all four volume fractions"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-FRAZIL-KD-VISCOSITY-SWEEP/run.py --phi 0.1,0.2,0.3,0.4 --phi-max 0.6 --intrinsic 2.5 --out runs/lbm_frazil_kd_viscosity_sweep",
+  "artifacts": [
+    "runs/lbm_frazil_kd_viscosity_sweep/results.json",
+    "/root/tp-agent/work/m33177/benchmarks/LBM-FRAZIL-KD-VISCOSITY-SWEEP/verdict.json"
+  ],
+  "notes": "Pure closure evaluation (no LBM simulation): verifies tensorlbm.frazil_rheology.relative_viscosity_krieger_dougherty against the analytic Krieger-Dougherty (1959) closed form at phi=0.1/0.2/0.3/0.4 (phi_max=0.60, [eta]=2.5, float64). Step-0 reference check: all four design values match the in-environment recomputation to machine precision, no correction needed. Einstein (1906) dilute limit: K-D slope at phi=0 equals [eta]=2.5 within 1e-3 relative (gate); K-D at phi=0.1 sits 5.16% above the linear limit 1+2.5*phi, expected for phi>0.05 (informational, not a gate)."
+}

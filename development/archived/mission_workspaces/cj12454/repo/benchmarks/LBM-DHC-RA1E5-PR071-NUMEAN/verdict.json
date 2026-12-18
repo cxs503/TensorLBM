@@ -1,0 +1,72 @@
+{
+  "mission_id": 29723,
+  "round": 1,
+  "verdict": "PASS",
+  "code": "LBM-DHC-RA1E5-PR071-NUMEAN",
+  "title": "Side-heated square-cavity natural convection at Ra=1e5, Pr=0.71 vs de Vahl Davis 1983 benchmark (Nu_mean primary, u_max/v_max secondary)",
+  "ref": {
+    "nu": 4.519,
+    "u_max": 34.72,
+    "v_max": 68.6,
+    "u_max_unit": "u*H/alpha (diffusion-scaled)",
+    "v_max_unit": "u*H/alpha (diffusion-scaled)",
+    "source": "de Vahl Davis, G. (1983) Int. J. Numer. Methods Fluids 3(3):249-264, Table 1 p.257 (Ra=1e5, Pr=0.71); cross-checked in-repo src/tensorlbm/conjugate_thermal/cases.py:41 (DE_VAHL_DAVIS=4.519) and docs/audit_m15466_ra1e5.md"
+  },
+  "got": {
+    "N64": {
+      "nu": 3.9958071688691934,
+      "u_max": 35.62030283685736,
+      "v_max": 64.98134732672986,
+      "steps_run": 33000,
+      "steady_triggered": true,
+      "t_stop": 23000,
+      "dtype": "float64",
+      "tau": 0.6,
+      "tau_T": 0.6408450704225352,
+      "correct_mass": true
+    },
+    "N128": {
+      "nu": 4.274601978927612,
+      "u_max": 34.62331324516162,
+      "v_max": 66.79369728813731,
+      "steps_run": 74000,
+      "steady_triggered": true,
+      "t_stop": 64000,
+      "dtype": "float64",
+      "tau": 0.6,
+      "tau_T": 0.6408450704225352,
+      "correct_mass": false
+    }
+  },
+  "rel_error": {
+    "N64": {
+      "nu": 0.11577624056888841,
+      "u_max": 0.025930381245891816,
+      "v_max": 0.05275003896895239
+    },
+    "N128": {
+      "nu": 0.054082323760209716,
+      "u_max": 0.0027847567637782344,
+      "v_max": 0.026330943321613485
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.15,
+    "quantity": "Nu_mean (primary); u_max/v_max secondary at 8%",
+    "all_within": true
+  },
+  "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/run.py --N 64 --steps 300000 --out benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/out/dhc_ra1e5_N64.json --threads 16 && PYTHONPATH=src python benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/run.py --N 128 --steps 600000 --out benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/out/dhc_ra1e5_N128.json --threads 4 --no-correct-mass",
+  "artifacts": [
+    "benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/case.json",
+    "benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/run.py",
+    "benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/README.md",
+    "benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/gen_figures.py",
+    "benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/out/dhc_ra1e5_N64.npz",
+    "benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/out/dhc_ra1e5_N128.npz",
+    "benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/figures/fig1_temperature_field.png",
+    "benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/figures/fig2_nu_convergence.png",
+    "benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/figures/fig3_ref_vs_got.png"
+  ],
+  "notes": "PASS: all three quantities within tolerance on both grids. N=64 (primary): Nu rel_err 11.58% (<15%), u_max 2.59% (<8%), v_max 5.28% (<8%). N=128 (convergence check): Nu 5.41%, u_max 0.28%, v_max 2.63% \u2014 error decreases with grid refinement (11.58%->5.41% for Nu), confirming convergence. DESIGN PARAM CORRECTION: design claimed tau_T=1.0 -> Pr=0.71 exact which is inconsistent (tau_T=1.0 with tau=0.8 gives Pr=0.6, not 0.71); correct tau_T for Pr=0.71 with tau=0.8 is 0.922535. This run used the verified value tau=0.6, tau_T=0.640845 (from existing thermal_cavity benchmark / m15466 script), Pr=0.71 exact. N=128 first attempt (8 threads, correct_mass) crashed with glibc free(): corrupted unsorted chunks (memory error); re-run with 4 threads + no-correct-mass succeeded \u2014 noted as ecosystem friction. Steady-state criterion (Nu drift <1e-4/1000 steps x3 windows) triggered at 23k (N=64) / 64k (N=128) steps; final drift ~1e-6 (N=64) / ~2e-5 (N=128).",
+  "friction": "N=128 fp64 run with 8 threads + correct_mass crashed with glibc memory corruption (free(): corrupted unsorted chunks); mitigated by 4 threads + no-correct-mass. Design compute_estimate (~25 min) underestimated actual (~2.5h wall for both grids on cluster)."
+}

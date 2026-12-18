@@ -1,0 +1,75 @@
+{
+  "source_commit": "04e6c7bd042f15a5719c12b842a4a94622f49784",
+  "historical_mission_head": "1067d331e27c75c8a6760a3ba67a63955f03354e",
+  "source_sha256": {
+    "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/make_figures.py": "33d031ca86c56b14a17b638ea717d75aa68f48a585d0026c5bab2d074421c0d0",
+    "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/run_xval.py": "dae794673f6313c70c2c74101704c4932216f505f9a1ecd91047148b7d950d37",
+    "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/ref_sc.py": "7c55cff0c084b08c3dcc4b968eb604513b3c920a78e40b973d47f9c1c18686d3",
+    "src/tensorlbm/d2q9.py": "fec682581dfc3c0c205ff33622a579177b3b18b43f7729f3704b5d12f6cad746",
+    "src/tensorlbm/multiphase.py": "5ecb47c69e9e1109b6a3d1840c5763a32d2ed2a75e0f273634e832dc3fe9f65d",
+    "src/tensorlbm/solver.py": "fb2713840187739ebcc28bf49bb38a2dff4d69c9bb1b794392c03b736a40b967"
+  },
+  "command": "PYTHONPATH=src python xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/make_figures.py",
+  "execution_note": "Run from a disposable export of the case so the renderer can write a fresh field summary without replacing the tracked historical field summary.",
+  "runtime": {
+    "python": "3.12.16",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "architecture": "x86_64"
+  },
+  "scope": "Three figures rendered from the unchanged historical result; one field figure produced by a fresh R20, L80, 5000-step CPU run.",
+  "historical_result": {
+    "path": "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/artifacts/result.json",
+    "sha256": "03720580b4317a2d1a5fd18e130e9492da783cbceefa979a2ac8a879e947f9fb"
+  },
+  "historical_field_summary": {
+    "path": "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/artifacts/field_snapshot_R20.json",
+    "sha256": "6aff6bbd8f6adac0fe4adc03c8067b817dbbffab4d9e3cc13710c3fc8c6c8440"
+  },
+  "original_figure_manifest": {
+    "path": "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/artifacts/figures/PROVENANCE.json",
+    "sha256": "5259dc3eca93cf1633adcf00e3e53bb7f6449d3020b033cd3775467f890bd95f"
+  },
+  "replayed_field_summary": {
+    "path": "benchmarks/cross_validation/shan_chen_laplace_calibration/evidence/m20921-r20-replayed-field-2026-12-07.json",
+    "sha256": "b2298deaece560a7ce9344f1dc6b1bf8d53e08b50005966a6ec80eca2d3effa6"
+  },
+  "fresh_minus_historical_field_summary": {
+    "R_eq": 0.0,
+    "dp": 7.450580596923828e-09,
+    "p_in": 7.450580596923828e-09,
+    "p_out": 0.0,
+    "rho_in": 0.0,
+    "rho_out": 0.0,
+    "u_max": -1.1324882507324219e-06
+  },
+  "figures": {
+    "fig1_droplet_field.png": {
+      "sha256": "130d6c5c1e7e2d98c10d1a4275f275c87e1981089502c2c559c7b57d3f1ad1f8",
+      "bytes": 155987,
+      "path": "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/artifacts/figures/fig1_droplet_field.png",
+      "original_sha256": "7afdf08a58a2cf8d7bf52f32b259edfb875eff3b3cbc8e04b4707e6bfa7bbb57"
+    },
+    "fig2_laplace_fit.png": {
+      "sha256": "cf6dec19ff04e45e7bea29841acd3ccbda72fff7da403b34d4237162d9dc6a3b",
+      "bytes": 98179,
+      "path": "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/artifacts/figures/fig2_laplace_fit.png",
+      "original_sha256": "c5443a1e609f7e7122c56ca32350fb6f861e932c4317ef6e2588be9e13a24950"
+    },
+    "fig3_sigma_vs_R.png": {
+      "sha256": "df70c485fa667fe57ee5c962183269d11e6ed13c676f8cc15befd3416f8683be",
+      "bytes": 54606,
+      "path": "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/artifacts/figures/fig3_sigma_vs_R.png",
+      "original_sha256": "54d4c0d30784c3cd00c09cd60b51a9f07d82da096f9a32c28abf5ce0aa69a540"
+    },
+    "fig4_sensitivity.png": {
+      "sha256": "9d1ea4fcc2566e2d9e04ffe24cdccdb328d419d5762caee36393fadd44ddbb34",
+      "bytes": 89092,
+      "path": "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/artifacts/figures/fig4_sensitivity.png",
+      "original_sha256": "ebbc7b63e4ac26b476ed27ad93431fc26ff7f950492d272f8ada0c43c7e28402"
+    }
+  },
+  "original_pngs_recovered": false,
+  "full_scientific_acceptance": "not_evaluated"
+}

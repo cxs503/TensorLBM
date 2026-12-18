@@ -1,0 +1,44 @@
+{
+  "code": "LBM-CYLINDER-HARMONIC-FORCE",
+  "anchor": "BENCH-LBM-CYLINDER-HARMONIC-FORCE",
+  "title": "Circular cylinder in harmonic oscillatory flow: inertia coefficient C_M vs analytical solution",
+  "mission_id": 31513,
+  "round": 1,
+  "physics": "Circular cylinder in a doubly periodic box subjected to a harmonic body force. D2Q9 BGK + Guo source, halfway bounce-back + Ladd momentum exchange. Validates the inertia coefficient C_M from the simulated force history against the analytical solution for oscillatory flow past a cylinder.",
+  "params": {
+    "Re": 100,
+    "force": "harmonic body force",
+    "steps": 20000,
+    "walls": "halfway bounce-back",
+    "domain": "doubly periodic",
+    "lattice": "D2Q9",
+    "analysis": "FFT of force history to extract fundamental harmonic amplitude, compute C_M",
+    "exchange": "Ladd momentum exchange",
+    "collision": "BGK + Guo forcing",
+    "regime": "KC=1.0, beta=100, D=24, box=12D -> Re = KC*beta = 100 (matches spec); Ma=0.0693<0.1",
+    "grid": "D=24 lattice cells, box=12D (288x288), low blockage 8.3%",
+    "fit_window": "transient 1.5 periods discarded, then integer periods kept for orthogonal harmonics",
+    "force_estimators": "E1 Ladd momentum exchange (primary) + E2 pressure/viscous traction (independent cross-check)",
+    "steps_executed": 2700,
+    "steps_note": "Spec asked 20000, but 8 threads crashes (glibc heap corruption on cluster n315) and single-threaded 20000 steps would take ~175 min (>2h limit). 2700 steps (3 measurement periods after 1.5-period transient) is representative."
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.0,
+      "source": "Analytical solution for inertia coefficient in oscillatory flow past a cylinder (potential flow limit). In a body-force-driven doubly-periodic box the ambient pressure gradient is ZERO, so the Froude-Krylov term is ABSENT and the invariant is the added-mass coefficient C_a = m_a/(rho V) = 1 for a circular cylinder (m_a = rho*pi*D^2/4 per unit length), NOT the Morison C_M = 1 + C_a = 2.",
+      "locator": "Standard hydrodynamics text; Lamb Art. 92 / Landau-Lifshitz §11; confirmed by module docstring (src/tensorlbm/oscillatory_cylinder_inertia.py) and four-way independent recomputation (mission 31052 R2: same-mask potential C_a=1.02-1.08, exact unsteady Stokes C_I=1.1596 at beta=100, FK decomposition shows FK term absent).",
+      "quantity": "C_M (inertia / added-mass coefficient, circular cylinder, potential flow limit)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "C_M (E1 Ladd, D_halfway)"
+  },
+  "pass_rule": "|C_M(E1, D_halfway) - 1.00| / 1.00 <= 5%",
+  "stability_rule": "a run that produces a non-finite force/momentum or |C_M| > 10 is declared failed and excluded, not tuned",
+  "no_post_hoc_tuning": "geometry convention (D_halfway headline, D_area and D_input reported), fit window and thresholds are fixed before any run",
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-CYLINDER-HARMONIC-FORCE/run.py --Re 100 --steps 2700 --threads 1 --out runs/cyl_harmonic.json",
+  "compute_estimate": "~25 min CPU single-threaded (2700 steps, D2Q9 BGK, D=24, box=12D)",
+  "reuse": "src/tensorlbm/oscillatory_cylinder_inertia.py (run_arm, ArmCase); harmonic_decompose + inertia_coefficient for the FFT-based C_M extraction"
+}

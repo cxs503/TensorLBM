@@ -1,0 +1,31 @@
+{
+  "scope": "m31022 Re=100 sphere drag follow-up. The tracked 300-step D=20 diagnostic used a 100×80×80 domain and is separate from the higher-blockage diagnostic described in the report and the earlier RE100 campaign. The D=40, 12,000-step cj9418 result is absent. The tracked plot series were transcribed into make_figures.py. Their original raw histories are absent.",
+  "criteria": {
+    "reference_Cd": 1.087,
+    "relative_tolerance": 0.08,
+    "historical_recorded_verdict": "FAIL",
+    "formal_run_result_available": false,
+    "diagnostic_scope": "300 steps, D=20; the reported runner reference is recorded in results.json",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-SPHERE-DRAG-SN/run.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN/make_figures.py",
+    "tests/test_lbm_sphere_drag_sn_r2.py"
+  ],
+  "config": [
+    "benchmarks/LBM-SPHERE-DRAG-SN/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-SPHERE-DRAG-SN/REPORT_R2.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/LBM-SPHERE-DRAG-SN/verdict.json"
+  ],
+  "evidence": [
+    "benchmarks/LBM-SPHERE-DRAG-SN/results.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN/figures/fig_data.json",
+    "docs/architecture/migrations/m31052-m31022-benchmark-evidence-intake-2026-12-09.json"
+  ]
+}

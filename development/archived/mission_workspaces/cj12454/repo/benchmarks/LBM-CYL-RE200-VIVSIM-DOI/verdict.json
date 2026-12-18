@@ -1,0 +1,40 @@
+{
+  "mission_id": 32057,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "Cd_mean": 1.389,
+    "Cl_peak": 0.718,
+    "source": "haimingz/vivsim @ fb84b12 examples/2d/flow_pass_cylinder.py:83-84 (CD_REF/CL_REF, 'averaged from' 3 DOIs: 10.1016/j.ijmecsci.2024.108961, 10.1016/j.camwa.2014.05.013, 10.1017/S0022112086003014); caliber :197-198 (second half of force record)",
+    "verified_against": "docs/board_audit/m17747/evidence/oss_flow_pass_cylinder.py:83-84 (仓内钉住 OSS 副本，逐行核对一致，无需修正)"
+  },
+  "got": {
+    "Cd_mean": 1.5191687314460673,
+    "Cl_peak": 0.82322359085083,
+    "caliber": "cd_mean = mean(cd[TM//2:]), cl_peak = max(|cl[TM//2:]|) (vivsim 口径)",
+    "window": [
+      1200,
+      2400
+    ],
+    "steps_done": 24000,
+    "nan_at": null
+  },
+  "rel_error": {
+    "Cd_mean": 0.09371398952200671,
+    "Cl_peak": 0.14655096218778552
+  },
+  "tolerance": {
+    "Cd_mean_rel_tol": 0.15,
+    "Cl_peak_rel_tol": 0.15
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-CYL-RE200-VIVSIM-DOI/run.py --D 16 --u 0.1 --threads 4 --out runs/vivsim_re200_t4.json --series runs/vivsim_re200_t4.npz",
+  "artifacts": [
+    "runs/vivsim_re200_t4.json",
+    "runs/vivsim_re200_t4.npz",
+    "runs/vivsim_re200_t4.csv",
+    "runs/vivsim_re200.json (32 线程默认跑，NaN@500，honest 记录)",
+    "runs/diag_D16_u010_t4.json (集群 4 线程 1200 步诊断，与本地 x86 位级一致)",
+    "runs/field_step1200_local.npz (本地 x86 场快照，可视化用)"
+  ],
+  "notes": "PASS：Cd_mean=1.5192 vs 1.389（rel 9.37%≤15%），Cl_peak=0.8232 vs 0.718（rel 14.66%≤15%），St=0.1922 vs 0.197（-2.45%，诊断量）。参考值已对照仓内钉住 OSS 副本逐行核对（1.389/0.718，flow_pass_cylinder.py:83-84，口径 :197-198），无需修正。关键 caveat（如实记录）：(1) 规格 suggested_command 的默认 32 线程配置在 n330 上 step 500 即 NaN（cj11204，力记录自 step 10 起 NaN）；同配置 4 线程在 n330 与本地 x86 位级一致且稳定跑满 24000 步（cj11212 诊断 + cj11226 全量）——本链在 D=16/u=0.1（τ=0.524）处于稳定性边际，归约顺序（线程数）决定落边哪侧，与 m17747 否证结论（低 D+10% 播种组合致失稳）一致。(2) Cl_peak 14.66% 贴近 15% 门限；谐波幅值口径 0.8215（14.42%）与逐周期中位 0.8219（14.47%）相互印证，非单点毛刺。max|Cl| 口径本身单样本敏感（m17747 单测钉住）。(3) Cd 前半窗 1.3309 → 后半窗 1.5192 仍在漂移，150 D/U0 窗在 D=16 分辨率下时间未完全收敛；FROZEN 更细档（D48/64，40D×40D 域）给 1.3386/1.3177（-3.6%/-5.1%），提示 +9.4% 含分辨率贡献。(4) 参考值本身是三篇 DOI 的未说明方式平均（OSS 局限），对标目标自带未量化不确定度。下一步建议：D≥36（u=0.1 → τ≥0.554）或降播种幅值 10%→2-5% 以脱离稳定性边际；对齐 vivsim 全配置（D=60, u=0.05）需 GPU。"
+}

@@ -1,0 +1,36 @@
+{
+  "code": "LBM-OSC-CYL-INERTIA-CM3",
+  "title": "Circular cylinder Morison inertia coefficient C_M in harmonic oscillatory flow vs exact ideal-fluid value C_M=2 (doubly-periodic box, D2Q9, KC=1.0)",
+  "anchor": "BENCH-LBM-OSC-CYL-INERTIA-CM3",
+  "physics": "Fixed circular cylinder in a doubly-periodic D2Q9 box driven by a uniform harmonic body force (Guo 2nd-order source); the in-phase (inertial) force coefficient C_M from the Morison least-squares decomposition is compared with the exact ideal-fluid value C_M=1+C_a=2 (C_a=1 for a circular cylinder, m_a=rho*pi*D^2/4 per unit length); KC=1.0 ensures inertia-dominated regime (drag basis <1% of force energy)",
+  "params": {
+    "KC": 1.0,
+    "beta": 100.0,
+    "u0": 0.04,
+    "box": "doubly-periodic, box = 8 D (low blockage; ideal-fluid C_a=1 reference assumes unbounded flow)",
+    "wall": "halfway bounce-back",
+    "lattice": "D2Q9 BGK + Guo 2nd-order harmonic body force (tensorlbm.boussinesq.apply_guo_forcing)",
+    "periods": "transient 1.5 + measure 4.0 full oscillation periods (>= 4 periods used in the Morison least-squares decomposition)",
+    "D_ladder": [16, 24, 32],
+    "pass_rule": "|C_M(E2)-2.00|/2.00 <= 15% at finest resolution AND >= 2 of 3 resolutions pass",
+    "precision": "float64",
+    "force_read": "Ladd momentum exchange (area-weighted D_area and halfway D_halfway) primary + fluid momentum budget and surface traction as cross-checks",
+    "force_scheme": "Guo 2nd-order harmonic body force"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 2.0,
+      "source": "Morison, J. R., O'Brien, M. P., Johnson, J. W. & Schaaf, S. A. (1950) U.S. Navy Hydrodynamics Laboratory Report 1105; Sarpkaya, T. (1986) J. Fluids Struct. 1(1):1-25. C_M = 1 + C_a = 2 for a circular cylinder (C_a=1 from Lamb art. 92 / Landau-Lifshitz §11)",
+      "locator": "Morison 1950; Sarpkaya 1986 (classic inviscid potential-flow result, no numerical transcription); repo predeclared: benchmarks/case_pool/oscillatory_cylinder_inertia/historical_survey/predeclared.json::reference value=2.0",
+      "quantity": "C_M (Morison inertia coefficient, circular cylinder, ideal fluid)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.15,
+    "quantity": "C_M (E2, D_halfway, finest resolution)"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-INERTIA-CM3/run.py --D 16,24,32 --box 8 --out runs/osc_cyl_inertia_cm3.json",
+  "compute_estimate": "~20 min CPU (three resolutions x 5.5 periods, D2Q9)",
+  "reuse": "src/tensorlbm/oscillatory_cylinder_inertia.py (ArmCase, run_arm); Morison least-squares post-processing on the Ladd momentum-exchange trace with measured box-mean U(t)"
+}
