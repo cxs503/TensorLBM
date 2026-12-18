@@ -1,0 +1,43 @@
+{
+  "code": "LBM-MCMP-POISEUILLE-KRIGER-DOUGHERTY",
+  "anchor": "BENCH-LBM-MCMP-POISEUILLE-KRIGER-DOUGHERTY",
+  "title": "SC-MCMP suspension viscosity — Krieger-Dougherty formula vs Einstein limit",
+  "physics": "D2Q9 BGK Shan-Chen two-component MCMP stratified channel flow with varying volume fraction φ; effective viscosity measured from flow rate vs pressure drop, compared against Krieger-Dougherty equation.",
+  "params": {
+    "nx": 4,
+    "ny": 64,
+    "G_x": 5e-05,
+    "G_12": -2.5,
+    "steps": 30000,
+    "lattice": "D2Q9",
+    "collision": "BGK",
+    "rho_heavy": 0.7,
+    "rho_light": 0.3,
+    "tau_lower": 1.0,
+    "wall_mode": "mirror",
+    "force_scheme": "guo",
+    "interface_fraction": [0.5, 0.3, 0.7]
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 2.5,
+      "source": "Einstein, A. (1906). Eine neue Bestimmung der Moleküldimensionen. Annalen der Physik, 34(2):289-306. [η]=2.5 for rigid spheres (Einstein limit).",
+      "locator": "Einstein (1906), Eq. (7); also Batchelor (1977) p. 9",
+      "quantity": "[η] (intrinsic viscosity at φ=0.3)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 3.57,
+      "source": "Krieger, I. M. & Dougherty, T. J. (1959). A mechanism for non-Newtonian flow in suspensions of rigid spheres. Transactions of the Society of Rheology, 3:137-152. [η] = [η]_0·φ_m/(1-φ/φ_m) = 2.5·0.64/(1-0.3/0.64) = 3.57.",
+      "locator": "Krieger & Dougherty (1959), Eq. (14); computed in-environment: 2.5*0.64/(1-0.3/0.64) = 3.57",
+      "quantity": "[η] (intrinsic viscosity at φ=0.3, K-D prediction)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "[η] (intrinsic viscosity)"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-MCMP-POISEUILLE-KRIGER-DOUGHERTY/run.py --ny 64 --f 0.5,0.3,0.7 --steps 30000 --device cpu --threads 128",
+  "compute_estimate": "~10 min CPU (128 threads, loongarch64)"
+}
