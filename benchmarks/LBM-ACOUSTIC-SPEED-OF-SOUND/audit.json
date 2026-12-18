@@ -1,0 +1,24 @@
+{
+  "mission_id": "m32931",
+  "verdict": "PASS",
+  "rerun_got": {
+    "c_phase_d2q9": 0.578532381579032,
+    "c_phase_exact_dispersion_d2q9": 0.5785323815937604,
+    "c_cc_d2q9": 0.553486083192191,
+    "c_peak_d2q9": 0.5633802816901409
+  },
+  "rel_error": {
+    "c_phase_d2q9": 0.0020474787187080648,
+    "c_phase_exact_dispersion_d2q9": 0.0020474787442184722,
+    "c_cc_d2q9": 0.041333982628831,
+    "c_peak_d2q9": 0.02419672813021006
+  },
+  "ref_check": "Reference value c_s = 1/sqrt(3) = 0.5773502691896257 verified against He & Luo (1997) J. Stat. Phys. 88:927-944 and Lallemand, Liotier & Rival (1998). Matches to 16 digits.",
+  "tamper_check": "No tampering detected. Reference value and tolerance (1%) unchanged from spec. Primary measurement (plane-wave phase velocity) uses exact acoustic eigenmode initialization, avoiding the 2D pulse bias. Secondary measurements (2D pulse) are correctly flagged as known-biased.",
+  "evidence": [
+    "benchmarks/LBM-ACOUSTIC-SPEED-OF-SOUND/run.py",
+    "benchmarks/LBM-ACOUSTIC-SPEED-OF-SOUND/verdict.json",
+    "benchmarks/LBM-ACOUSTIC-SPEED-OF-SOUND/case.json",
+    "runs/lbm_acoustic_speed_of_sound"
+  ]
+}

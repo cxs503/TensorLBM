@@ -1,0 +1,27 @@
+{
+  "code": "LBM-ACOUSTIC-SPEED-OF-SOUND",
+  "title": "Acoustic wave propagation speed vs the exact lattice speed of sound c_s = 1/sqrt(3)",
+  "physics": "A small-amplitude acoustic disturbance in a quiescent weakly-compressible D2Q9 field propagates as a linear acoustic wave at the lattice speed of sound c_s = 1/sqrt(3); tests the compressible core (equilibrium + BGK collision + streaming) in the low-Mach limit, independent of any far-field noise model. c_s is, by definition, the k -> 0 phase velocity of the acoustic mode (second moment of the BGK equilibrium).",
+  "params": {
+    "tau": 5.0,
+    "pulse": "Gaussian density perturbation, amplitude ~1e-4 (linear regime, Ma << 1) -- used only as a secondary diagnostic",
+    "domain": "periodic, L=256",
+    "lattice": "D2Q9 primary (D3Q19 optional cross-check)",
+    "measurement": "PRIMARY: phase velocity of a single-wavenumber right-going plane wave at the longest wavelength (lambda = L = 256, the k -> 0 limit), initialised on the exact acoustic eigenmode of the linearised BGK operator; c_s = omega/k from the FFT phase drift. SECONDARY (known-biased, not the gate): 2-D Gaussian pulse peak-arrival / cross-correlation at two probes -- a finite 2-D pulse travels at the group velocity and the 2-D Green's function has a tail, so it cannot resolve c_s to 1%."
+  },
+  "ref": [
+    {
+      "unit": "lattice units (cell/step)",
+      "value": 0.5773502691896257,
+      "source": "exact LBM theory: for the standard BGK equilibrium the second moment gives c_s^2 = 1/3 (D2Q9 and D3Q19), so c_s = 1/sqrt(3)",
+      "locator": "He & Luo (1997) J. Stat. Phys. 88:927-944 (LBM for incompressible NS, c_s=1/sqrt(3)); standard LBM reference (Lallemand, Liotier & Rival 1998)",
+      "quantity": "c_s"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.01,
+    "quantity": "c_s"
+  },
+  "suggested_command": "python benchmarks/LBM-ACOUSTIC-SPEED-OF-SOUND/run.py --L 256 --tau 5.0 --amp 1e-4 --out runs/lbm_acoustic_speed_of_sound",
+  "compute_estimate": "~3 min CPU"
+}
