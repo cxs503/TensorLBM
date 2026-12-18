@@ -1,0 +1,1108 @@
+{
+ "schema": "lbm-suboff-bench/results/v1",
+ "generated_utc": "2026-12-06T09:17:33.176161+00:00",
+ "case_id": "LBM-SUBOFF-BENCH",
+ "mission_id": 30437,
+ "anchor_slug": "LBM-SUBOFF-BENCH",
+ "hull_configuration": {
+  "code": "S0",
+  "name": "bare hull",
+  "experimental_configuration": "AFF-1 / configuration 1 (Liu & Huang 1998, Table 14)",
+  "note": "S0 = configuration 1 = bare hull, no sail, no stern appendages. Distinct from AFF-8 (configuration 8, full appendages) which the 2026-10-10 high-Re campaign used.",
+  "solver_hull_type": "BARE_HULL",
+  "solver_mesh_source": "suboff"
+ },
+ "conventions": {
+  "rho_kg_m3": 1000.0,
+  "nu_m2_s": 1.139e-06,
+  "kn_to_ms": 0.514444,
+  "WSA_m2": 5.998,
+  "L_max_m": 4.356,
+  "C_T_definition": "C_T = R_T / (0.5 rho V^2 S_wetted)"
+ },
+ "reference_recomputation": {
+  "paths": {
+   "P1": {
+    "points": {
+     "5.92": {
+      "V_ms": 3.04550848,
+      "RT_N": 87.4,
+      "Re": 11647265.09120281,
+      "CT": 0.0031420662705313055,
+      "source": "src/tensorlbm/suboff_reference_data.py::Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+     },
+     "10.00": {
+      "V_ms": 5.14444,
+      "RT_N": 242.2,
+      "Re": 19674434.275680423,
+      "CT": 0.0030515568154928377,
+      "source": "src/tensorlbm/suboff_reference_data.py::Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+     },
+     "11.84": {
+      "V_ms": 6.09101696,
+      "RT_N": 332.9,
+      "Re": 23294530.18240562,
+      "CT": 0.002991973287928694,
+      "source": "src/tensorlbm/suboff_reference_data.py::Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+     },
+     "13.92": {
+      "V_ms": 7.16106048,
+      "RT_N": 451.5,
+      "Re": 27386812.511747144,
+      "CT": 0.002935800942613005,
+      "source": "src/tensorlbm/suboff_reference_data.py::Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+     },
+     "16.00": {
+      "V_ms": 8.231104,
+      "RT_N": 576.9,
+      "Re": 31479094.841088675,
+      "CT": 0.002839277854784622,
+      "source": "src/tensorlbm/suboff_reference_data.py::Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+     },
+     "17.99": {
+      "V_ms": 9.25484756,
+      "RT_N": 697.0,
+      "Re": 35394307.26194908,
+      "CT": 0.0027134246929704847,
+      "source": "src/tensorlbm/suboff_reference_data.py::Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+     }
+    },
+    "source": "src/tensorlbm/suboff_reference_data.py::Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+   },
+   "P2": {
+    "points": {
+     "5.92": {
+      "V_ms": 3.04550848,
+      "RT_N": 87.4,
+      "Re": 11647265.09120281,
+      "CT": 0.0031420662705313055,
+      "source": "docs/suboff_experimental_resistance_validation_2026-08-01.md (Table 14 transcription, line 23)"
+     },
+     "10.00": {
+      "V_ms": 5.14444,
+      "RT_N": 242.2,
+      "Re": 19674434.275680423,
+      "CT": 0.0030515568154928377,
+      "source": "docs/suboff_experimental_resistance_validation_2026-08-01.md (Table 14 transcription, line 23)"
+     },
+     "11.84": {
+      "V_ms": 6.09101696,
+      "RT_N": 332.9,
+      "Re": 23294530.18240562,
+      "CT": 0.002991973287928694,
+      "source": "docs/suboff_experimental_resistance_validation_2026-08-01.md (Table 14 transcription, line 23)"
+     },
+     "13.92": {
+      "V_ms": 7.16106048,
+      "RT_N": 451.5,
+      "Re": 27386812.511747144,
+      "CT": 0.002935800942613005,
+      "source": "docs/suboff_experimental_resistance_validation_2026-08-01.md (Table 14 transcription, line 23)"
+     },
+     "16.00": {
+      "V_ms": 8.231104,
+      "RT_N": 576.9,
+      "Re": 31479094.841088675,
+      "CT": 0.002839277854784622,
+      "source": "docs/suboff_experimental_resistance_validation_2026-08-01.md (Table 14 transcription, line 23)"
+     },
+     "17.99": {
+      "V_ms": 9.25484756,
+      "RT_N": 697.0,
+      "Re": 35394307.26194908,
+      "CT": 0.0027134246929704847,
+      "source": "docs/suboff_experimental_resistance_validation_2026-08-01.md (Table 14 transcription, line 23)"
+     }
+    },
+    "source": "docs/suboff_experimental_resistance_validation_2026-08-01.md (Table 14 transcription, line 23)"
+   },
+   "P3": {
+    "points": {
+     "5.92": {
+      "V_ms": 3.04550848,
+      "RT_N": 87.4,
+      "Re": 11647265.09120281,
+      "CT": 0.0031420662705313055,
+      "CF_ITTC57": 0.00292208264136114,
+      "configuration": 1,
+      "hull_type": "AFF-1 bare hull",
+      "source": "benchmarks/anchors/lbm-suboff-tau.json :: anchor_points/AFF1-P1"
+     },
+     "10.00": {
+      "V_ms": 5.14444,
+      "RT_N": 242.2,
+      "Re": 19674434.275680423,
+      "CT": 0.0030515568154928377,
+      "CF_ITTC57": 0.0026761436818346076,
+      "configuration": 1,
+      "hull_type": "AFF-1 bare hull",
+      "source": "benchmarks/anchors/lbm-suboff-tau.json :: anchor_points/AFF1-P2"
+     },
+     "11.84": {
+      "V_ms": 6.09101696,
+      "RT_N": 332.9,
+      "Re": 23294530.18240562,
+      "CT": 0.002991973287928694,
+      "CF_ITTC57": 0.0026034963544291252,
+      "configuration": 1,
+      "hull_type": "AFF-1 bare hull",
+      "source": "benchmarks/anchors/lbm-suboff-tau.json :: anchor_points/AFF1-P3"
+     },
+     "13.92": {
+      "V_ms": 7.16106048,
+      "RT_N": 451.5,
+      "Re": 27386812.511747144,
+      "CT": 0.0029358009426130047,
+      "CF_ITTC57": 0.002536623993604796,
+      "configuration": 1,
+      "hull_type": "AFF-1 bare hull",
+      "source": "benchmarks/anchors/lbm-suboff-tau.json :: anchor_points/AFF1-P4"
+     },
+     "16.00": {
+      "V_ms": 8.231104,
+      "RT_N": 576.9,
+      "Re": 31479094.841088675,
+      "CT": 0.002839277854784621,
+      "CF_ITTC57": 0.002481122913231741,
+      "configuration": 1,
+      "hull_type": "AFF-1 bare hull",
+      "source": "benchmarks/anchors/lbm-suboff-tau.json :: anchor_points/AFF1-P5"
+     },
+     "17.99": {
+      "V_ms": 9.25484756,
+      "RT_N": 697.0,
+      "Re": 35394307.26194908,
+      "CT": 0.0027134246929704847,
+      "CF_ITTC57": 0.002435803421370228,
+      "configuration": 1,
+      "hull_type": "AFF-1 bare hull",
+      "source": "benchmarks/anchors/lbm-suboff-tau.json :: anchor_points/AFF1-P6"
+     }
+    },
+    "source": "benchmarks/anchors/lbm-suboff-tau.json :: anchor_points/AFF1-P1"
+   },
+   "P4": {
+    "points": {
+     "5.92": {
+      "V_ms": 3.04550848,
+      "RT_N": 87.35091884497764,
+      "RT_N_measured": 87.4,
+      "Re": 11647265.09120281,
+      "CT": 0.003140301782639835,
+      "aff8_speed_mismatch_pct": 0.1474801344174799,
+      "appendage_ratio_mean": 1.1711382244479032,
+      "appendage_ratio_min": 1.1663344407530454,
+      "appendage_ratio_max": 1.1780487804878048,
+      "source": "refs_lock.json AFF-8 anchor (V=3.05 m/s, RT=102.3 N) / appendage ratio from benchmarks/anchors/evidence/suboff_w31/w31_suboff_transcription_verdict.json"
+     },
+     "10.00": {
+      "V_ms": 5.14444,
+      "RT_N": 242.32835550542185,
+      "RT_N_measured": 242.2,
+      "Re": 19674434.275680423,
+      "CT": 0.0030531740083804353,
+      "aff8_speed_mismatch_pct": 0.008552923155877374,
+      "appendage_ratio_mean": 1.1711382244479032,
+      "appendage_ratio_min": 1.1663344407530454,
+      "appendage_ratio_max": 1.1780487804878048,
+      "source": "refs_lock.json AFF-8 anchor (V=5.144 m/s, RT=283.8 N) / appendage ratio from benchmarks/anchors/evidence/suboff_w31/w31_suboff_transcription_verdict.json"
+     },
+     "11.84": {
+      "V_ms": 6.09101696,
+      "RT_N": 332.32627189115635,
+      "RT_N_measured": 332.9,
+      "Re": 23294530.18240562,
+      "CT": 0.00298681684702694,
+      "aff8_speed_mismatch_pct": 0.1474801344174799,
+      "appendage_ratio_mean": 1.1711382244479032,
+      "appendage_ratio_min": 1.1663344407530454,
+      "appendage_ratio_max": 1.1780487804878048,
+      "source": "refs_lock.json AFF-8 anchor (V=6.1 m/s, RT=389.2 N) / appendage ratio from benchmarks/anchors/evidence/suboff_w31/w31_suboff_transcription_verdict.json"
+     },
+     "13.92": {
+      "V_ms": 7.16106048,
+      "RT_N": 449.64803385889763,
+      "RT_N_measured": 451.5,
+      "Re": 27386812.511747144,
+      "CT": 0.0029237588519314198,
+      "aff8_speed_mismatch_pct": 0.014808979800706645,
+      "appendage_ratio_mean": 1.1711382244479032,
+      "appendage_ratio_min": 1.1663344407530454,
+      "appendage_ratio_max": 1.1780487804878048,
+      "source": "refs_lock.json AFF-8 anchor (V=7.16 m/s, RT=526.6 N) / appendage ratio from benchmarks/anchors/evidence/suboff_w31/w31_suboff_transcription_verdict.json"
+     },
+     "16.00": {
+      "V_ms": 8.231104,
+      "RT_N": 576.8746898501163,
+      "RT_N_measured": 576.9,
+      "Re": 31479094.841088675,
+      "CT": 0.0028391532880519712,
+      "aff8_speed_mismatch_pct": 0.013412538585343739,
+      "appendage_ratio_mean": 1.1711382244479032,
+      "appendage_ratio_min": 1.1663344407530454,
+      "appendage_ratio_max": 1.1780487804878048,
+      "source": "refs_lock.json AFF-8 anchor (V=8.23 m/s, RT=675.6 N) / appendage ratio from benchmarks/anchors/evidence/suboff_w31/w31_suboff_transcription_verdict.json"
+     },
+     "17.99": {
+      "V_ms": 9.25484756,
+      "RT_N": 576.8746898501163,
+      "RT_N_measured": 697.0,
+      "Re": 35394307.26194908,
+      "CT": 0.0022457762240875112,
+      "aff8_speed_mismatch_pct": 11.07362982864733,
+      "appendage_ratio_mean": 1.1711382244479032,
+      "appendage_ratio_min": 1.1663344407530454,
+      "appendage_ratio_max": 1.1780487804878048,
+      "source": "refs_lock.json AFF-8 anchor (V=8.23 m/s, RT=675.6 N) / appendage ratio from benchmarks/anchors/evidence/suboff_w31/w31_suboff_transcription_verdict.json"
+     }
+    },
+    "source": "refs_lock.json AFF-8 anchor (V=3.05 m/s, RT=102.3 N) / appendage ratio from benchmarks/anchors/evidence/suboff_w31/w31_suboff_transcription_verdict.json"
+   }
+  },
+  "G2_spread_rows": [
+   {
+    "anchor": "A1",
+    "speed_kn": 5.92,
+    "CT_by_path": {
+     "P1": 0.0031420662705313055,
+     "P2": 0.0031420662705313055,
+     "P3": 0.0031420662705313055,
+     "P4": 0.003140301782639835
+    },
+    "max_rel_spread_pct": 0.05615692794321407,
+    "max_rel_spread_vs_P1_pct": {
+     "P1": 0.0,
+     "P2": 0.0,
+     "P3": 0.0,
+     "P4": -0.05615692794321407
+    }
+   },
+   {
+    "anchor": "A3",
+    "speed_kn": 11.84,
+    "CT_by_path": {
+     "P1": 0.002991973287928694,
+     "P2": 0.002991973287928694,
+     "P3": 0.002991973287928694,
+     "P4": 0.00298681684702694
+    },
+    "max_rel_spread_pct": 0.17234247787431728,
+    "max_rel_spread_vs_P1_pct": {
+     "P1": 0.0,
+     "P2": 0.0,
+     "P3": 0.0,
+     "P4": -0.17234247787431728
+    }
+   },
+   {
+    "anchor": "A5",
+    "speed_kn": 16.0,
+    "CT_by_path": {
+     "P1": 0.002839277854784622,
+     "P2": 0.002839277854784622,
+     "P3": 0.002839277854784621,
+     "P4": 0.0028391532880519712
+    },
+    "max_rel_spread_pct": 0.0043872681372376324,
+    "max_rel_spread_vs_P1_pct": {
+     "P1": 0.0,
+     "P2": 0.0,
+     "P3": -3.054867407664118e-14,
+     "P4": -0.0043872681372376324
+    }
+   }
+  ],
+  "G2_max_spread_pct": 0.17234247787431728,
+  "G2_pass": true,
+  "G2_threshold_pct": 1.0
+ },
+ "geometry_gate": {
+  "gate": "G1",
+  "r_over_l": 0.058343057176196034,
+  "rows": {
+   "Cb": {
+    "analytic": 0.7928292606058428,
+    "experimental": 0.8,
+    "dev_pct": -0.8963424242696555,
+    "band_pct": 3.0,
+    "pass": true
+   },
+   "L_over_D": {
+    "analytic": 8.574803149606298,
+    "experimental": 8.57,
+    "dev_pct": 0.056046086421212456,
+    "band_pct": 1.0,
+    "pass": true
+   },
+   "WSA_m2": {
+    "analytic": 5.991554683620843,
+    "experimental": 5.998,
+    "dev_pct": -0.10745775890558364,
+    "band_pct": 1.0,
+    "pass": true
+   },
+   "displacement_m3": {
+    "analytic": 0.6999787358719874,
+    "experimental": 0.708,
+    "dev_pct": -1.1329469107362313,
+    "band_pct": 3.0,
+    "pass": true
+   }
+  },
+  "pass": true,
+  "sources": {
+   "analytic_hull": "src/tensorlbm/suboff_cad.py (SuboffConfig.r_over_l, suboff_radius_profile)",
+   "analytic_wsa": "src/tensorlbm/suboff_wallmodel_les_runner.py::analytic_bare_hull_area",
+   "experimental": "benchmarks/pending/suboff_highre_resistance/refs_lock.json::S1_Table1_verbatim",
+   "nominal_Cb_and_LD": "benchmarks/anchors/dtrc-suboff-1989.json::criteria[C4_geometry_gate]"
+  }
+ },
+ "solver_runs": [
+  {
+   "run_id": "S0-A1",
+   "role": "primary",
+   "variant": null,
+   "anchor": "A1",
+   "grid": "G1",
+   "grid_shape": [
+    80,
+    40,
+    40
+   ],
+   "speed_kn": 5.92,
+   "V_ms": 3.04550848,
+   "Re_anchor": 11647265.09120281,
+   "Re_resolved": 100000.0,
+   "steps": 1200,
+   "warmup_steps": 0,
+   "wall_clock_s": 107.26829743385315,
+   "Ct_sim_cv": 0.07815020425913304,
+   "Ct_sim_cv_post_warmup": 0.08798992992151564,
+   "Ct_sim_wall_traction": 0.06685161858052562,
+   "Ct_sim_wall_traction_post_warmup": 0.041265824073152664,
+   "Ct_fric_sim": 0.0031879555594616182,
+   "Ct_fric_sim_post_warmup": 0.0030749631893483144,
+   "averaging_window": {
+    "n_samples_total": 1200,
+    "n_samples_post_warmup": 600,
+    "n_samples_pre_warmup": 600,
+    "warmup_steps": 600,
+    "window_start_steps": 600,
+    "runner_mean_covers": "whole series (documented as post-warmup - defect)"
+   },
+   "stationarity_post_warmup": {
+    "sample_count": 600,
+    "mean": 0.08798992992151565,
+    "linear_trend_pct": 17.887122208880594,
+    "half_mean_drift_pct": 22.365572222092737,
+    "relative_range_pct": 121.2390847786258,
+    "standard_error_pct": 13.784371496140457,
+    "confidence95_half_width_pct": 32.600038588372186,
+    "dominant_period_steps": 2.0
+   },
+   "runner_vs_recomputed_mean_pct": -11.182786111046275,
+   "reference_area_lu2": 505.2237614158821,
+   "observer_difference_pct": 279.26426914068145,
+   "max_limited_fraction": 0.0069375,
+   "finite": true,
+   "diverged_at_step": null,
+   "stationarity": {
+    "sample_count": 300,
+    "mean": 0.08001983764131024,
+    "linear_trend_pct": 26.308941524671653,
+    "half_mean_drift_pct": 25.070517505494212,
+    "relative_range_pct": 342.0159540037266,
+    "standard_error_pct": 49.30408306166002,
+    "confidence95_half_width_pct": 116.60415644082596,
+    "dominant_period_steps": 2.0
+   },
+   "y_plus": {
+    "y_plus_min": 5.885012626647949,
+    "y_plus_mean": 5519.162679036458,
+    "y_plus_max": 15064.630859375,
+    "maximum_rejected_fraction": 0.0
+   },
+   "blockage": {
+    "beta": 0.11668611435239207,
+    "factor_simple": 1.2816513073053089,
+    "D_hull_lu": 4.667444574095683,
+    "domain_width_lu": 40.0,
+    "hull_length_lu": 40.0
+   },
+   "source_file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+   "Ct_sim_primary": 0.08798992992151564,
+   "Ct_sim_primary_definition": "control-volume observer, mean over the post-warmup samples (independent recomputation from the raw ct_time_series)",
+   "CT_ref_S0": 0.0031420662705313055,
+   "CT_ref_S0_source": "src/tensorlbm/suboff_reference_data.py::Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+   "RT_ref_N": 87.4,
+   "CF_ITTC57_at_anchor": 0.00292208264136114,
+   "err_pct_M1": 2700.3842804574915,
+   "err_pct_M1_blockage_corrected": 2084.9814099166656,
+   "M1_pass_5pct": false,
+   "M1_hard_gate_15pct": false,
+   "M1_strict_3pct": false,
+   "friction_share_sim": 0.034946762568069875,
+   "friction_share_ref": 0.9299875908941387,
+   "one_plus_k_LBM": 28.614953904590834,
+   "one_plus_k_ref": 1.0752831648415304,
+   "CT_hybrid_M4": 0.08361526008795404,
+   "err_pct_M4_hybrid": 2561.1552045277253,
+   "fric_over_ITTC_anchor": 1.0523190363691977
+  },
+  {
+   "run_id": "S0-A3",
+   "role": "primary",
+   "variant": null,
+   "anchor": "A3",
+   "grid": "G1",
+   "grid_shape": [
+    80,
+    40,
+    40
+   ],
+   "speed_kn": 11.84,
+   "V_ms": 6.09101696,
+   "Re_anchor": 23294530.18240562,
+   "Re_resolved": 100000.0,
+   "steps": 1200,
+   "warmup_steps": 0,
+   "wall_clock_s": 97.77261662483215,
+   "Ct_sim_cv": 0.07492496150260548,
+   "Ct_sim_cv_post_warmup": 0.08563190567904623,
+   "Ct_sim_wall_traction": 0.031176293070720326,
+   "Ct_sim_wall_traction_post_warmup": 0.020891524289600647,
+   "Ct_fric_sim": 0.002865612373242941,
+   "Ct_fric_sim_post_warmup": 0.002759003273200398,
+   "averaging_window": {
+    "n_samples_total": 1200,
+    "n_samples_post_warmup": 600,
+    "n_samples_pre_warmup": 600,
+    "warmup_steps": 600,
+    "window_start_steps": 600,
+    "runner_mean_covers": "whole series (documented as post-warmup - defect)"
+   },
+   "stationarity_post_warmup": {
+    "sample_count": 600,
+    "mean": 0.08563190567904631,
+    "linear_trend_pct": 66.55725332691219,
+    "half_mean_drift_pct": 25.00690389063899,
+    "relative_range_pct": 115.22732884624301,
+    "standard_error_pct": 15.861958154646599,
+    "confidence95_half_width_pct": 37.51353103573921,
+    "dominant_period_steps": 2.0066889632107023
+   },
+   "runner_vs_recomputed_mean_pct": -12.503451945319362,
+   "reference_area_lu2": 505.2237614158821,
+   "observer_difference_pct": 290.96864099040744,
+   "max_limited_fraction": 0.0054609375,
+   "finite": true,
+   "diverged_at_step": null,
+   "stationarity": {
+    "sample_count": 300,
+    "mean": 0.07637430598114316,
+    "linear_trend_pct": 174.78570509303415,
+    "half_mean_drift_pct": 123.14758877306178,
+    "relative_range_pct": 162.10300370792646,
+    "standard_error_pct": 24.08706474808226,
+    "confidence95_half_width_pct": 56.96590812921455,
+    "dominant_period_steps": 2.0134228187919465
+   },
+   "y_plus": {
+    "y_plus_min": 10.117176055908203,
+    "y_plus_mean": 10526.6611328125,
+    "y_plus_max": 25823.328125,
+    "maximum_rejected_fraction": 0.0
+   },
+   "blockage": {
+    "beta": 0.11668611435239207,
+    "factor_simple": 1.2816513073053089,
+    "D_hull_lu": 4.667444574095683,
+    "domain_width_lu": 40.0,
+    "hull_length_lu": 40.0
+   },
+   "source_file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+   "Ct_sim_primary": 0.08563190567904623,
+   "Ct_sim_primary_definition": "control-volume observer, mean over the post-warmup samples (independent recomputation from the raw ct_time_series)",
+   "CT_ref_S0": 0.002991973287928694,
+   "CT_ref_S0_source": "src/tensorlbm/suboff_reference_data.py::Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+   "RT_ref_N": 332.9,
+   "CF_ITTC57_at_anchor": 0.0026034963544291252,
+   "err_pct_M1": 2762.0544850628708,
+   "err_pct_M1_blockage_corrected": 2133.0991813057044,
+   "M1_pass_5pct": false,
+   "M1_hard_gate_15pct": false,
+   "M1_strict_3pct": false,
+   "friction_share_sim": 0.03221933753922651,
+   "friction_share_ref": 0.8701602935203654,
+   "one_plus_k_LBM": 31.037261358416092,
+   "one_plus_k_ref": 1.1492135500165703,
+   "CT_hybrid_M4": 0.08080539679810025,
+   "err_pct_M4_hybrid": 2600.7392453707644,
+   "fric_over_ITTC_anchor": 1.0597300313122087
+  },
+  {
+   "run_id": "S0-A5",
+   "role": "primary",
+   "variant": null,
+   "anchor": "A5",
+   "grid": "G1",
+   "grid_shape": [
+    80,
+    40,
+    40
+   ],
+   "speed_kn": 16.0,
+   "V_ms": 8.231104,
+   "Re_anchor": 31479094.841088675,
+   "Re_resolved": 100000.0,
+   "steps": 1200,
+   "warmup_steps": 0,
+   "wall_clock_s": 100.66307401657104,
+   "Ct_sim_cv": 0.035875263147258175,
+   "Ct_sim_cv_post_warmup": 0.0657192001533202,
+   "Ct_sim_wall_traction": 0.01172570502728306,
+   "Ct_sim_wall_traction_post_warmup": 0.004132169314735436,
+   "Ct_fric_sim": 0.0025314065641701983,
+   "Ct_fric_sim_post_warmup": 0.0027375358616862416,
+   "averaging_window": {
+    "n_samples_total": 1200,
+    "n_samples_post_warmup": 600,
+    "n_samples_pre_warmup": 600,
+    "warmup_steps": 600,
+    "window_start_steps": 600,
+    "runner_mean_covers": "whole series (documented as post-warmup - defect)"
+   },
+   "stationarity_post_warmup": {
+    "sample_count": 600,
+    "mean": 0.06571920015332022,
+    "linear_trend_pct": 170.20365867718044,
+    "half_mean_drift_pct": 90.8225813352487,
+    "relative_range_pct": 188.74936932026668,
+    "standard_error_pct": 26.236823208052733,
+    "confidence95_half_width_pct": 62.05008688704472,
+    "dominant_period_steps": 2.0134228187919465
+   },
+   "runner_vs_recomputed_mean_pct": -45.411290667624286,
+   "reference_area_lu2": 505.2237614158821,
+   "observer_difference_pct": 340.8964236606653,
+   "max_limited_fraction": 7.8125e-06,
+   "finite": true,
+   "diverged_at_step": null,
+   "stationarity": {
+    "sample_count": 300,
+    "mean": 0.09548458464931109,
+    "linear_trend_pct": 15.623024972731237,
+    "half_mean_drift_pct": 8.824264847759187,
+    "relative_range_pct": 16.332163152974182,
+    "standard_error_pct": 1.9805165254339407,
+    "confidence95_half_width_pct": 4.68392158265127,
+    "dominant_period_steps": 2.0134228187919465
+   },
+   "y_plus": {
+    "y_plus_min": 8.889209747314453,
+    "y_plus_mean": 13410.455322265625,
+    "y_plus_max": 16762.486328125,
+    "maximum_rejected_fraction": 0.0
+   },
+   "blockage": {
+    "beta": 0.11668611435239207,
+    "factor_simple": 1.2816513073053089,
+    "D_hull_lu": 4.667444574095683,
+    "domain_width_lu": 40.0,
+    "hull_length_lu": 40.0
+   },
+   "source_file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+   "Ct_sim_primary": 0.0657192001533202,
+   "Ct_sim_primary_definition": "control-volume observer, mean over the post-warmup samples (independent recomputation from the raw ct_time_series)",
+   "CT_ref_S0": 0.002839277854784622,
+   "CT_ref_S0_source": "src/tensorlbm/suboff_reference_data.py::Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+   "RT_ref_N": 576.9,
+   "CF_ITTC57_at_anchor": 0.002481122913231741,
+   "err_pct_M1": 2214.6449031951274,
+   "err_pct_M1_blockage_corrected": 1705.9864566921115,
+   "M1_pass_5pct": false,
+   "M1_hard_gate_15pct": false,
+   "M1_strict_3pct": false,
+   "friction_share_sim": 0.04165503924727755,
+   "friction_share_ref": 0.8738570298960582,
+   "one_plus_k_LBM": 24.006699263051516,
+   "one_plus_k_ref": 1.1443519543682632,
+   "CT_hybrid_M4": 0.05956357161262067,
+   "err_pct_M4_hybrid": 1997.8422915618087,
+   "fric_over_ITTC_anchor": 1.1033455243539363
+  },
+  {
+   "run_id": "S0-A1-G0",
+   "role": "diagnostic",
+   "variant": "coarse grid G0 (probe of H3: is the deviation a grid artefact?)",
+   "anchor": "A1",
+   "grid": "G0",
+   "grid_shape": [
+    60,
+    30,
+    30
+   ],
+   "speed_kn": 5.92,
+   "V_ms": 3.04550848,
+   "Re_anchor": 11647265.09120281,
+   "Re_resolved": 100000.0,
+   "steps": 1200,
+   "warmup_steps": 0,
+   "wall_clock_s": 76.712331533432,
+   "Ct_sim_cv": 0.11180782894106057,
+   "Ct_sim_cv_post_warmup": 0.09302989085006451,
+   "Ct_sim_wall_traction": -0.11682817696486363,
+   "Ct_sim_wall_traction_post_warmup": -0.06613867669663948,
+   "Ct_fric_sim": 0.004667553150790324,
+   "Ct_fric_sim_post_warmup": 0.0040102622512928204,
+   "averaging_window": {
+    "n_samples_total": 1200,
+    "n_samples_post_warmup": 600,
+    "n_samples_pre_warmup": 600,
+    "warmup_steps": 600,
+    "window_start_steps": 600,
+    "runner_mean_covers": "whole series (documented as post-warmup - defect)"
+   },
+   "stationarity_post_warmup": {
+    "sample_count": 600,
+    "mean": 0.09302989085006458,
+    "linear_trend_pct": 44.901696681825925,
+    "half_mean_drift_pct": 18.53598751228334,
+    "relative_range_pct": 191.21693496230955,
+    "standard_error_pct": 24.601768859264023,
+    "confidence95_half_width_pct": 58.18318335215942,
+    "dominant_period_steps": 2.0
+   },
+   "runner_vs_recomputed_mean_pct": 20.184843730774993,
+   "reference_area_lu2": 284.1883657964337,
+   "observer_difference_pct": 337.8412544713993,
+   "max_limited_fraction": 0.022314814814814815,
+   "finite": true,
+   "diverged_at_step": null,
+   "stationarity": {
+    "sample_count": 400,
+    "mean": 0.11180782894106053,
+    "linear_trend_pct": 110.36964288380788,
+    "half_mean_drift_pct": 73.35383973894284,
+    "relative_range_pct": 181.49666680111622,
+    "standard_error_pct": 22.573255806622537,
+    "confidence95_half_width_pct": 53.385749982662304,
+    "dominant_period_steps": 2.0
+   },
+   "y_plus": {
+    "y_plus_min": 10.722296714782715,
+    "y_plus_mean": 7692.3642578125,
+    "y_plus_max": 23145.720703125,
+    "maximum_rejected_fraction": 0.0
+   },
+   "blockage": {
+    "beta": 0.11668611435239207,
+    "factor_simple": 1.2816513073053089,
+    "D_hull_lu": 3.500583430571762,
+    "domain_width_lu": 30.0,
+    "hull_length_lu": 30.0
+   },
+   "source_file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+   "Ct_sim_primary": 0.09302989085006451,
+   "Ct_sim_primary_definition": "control-volume observer, mean over the post-warmup samples (independent recomputation from the raw ct_time_series)",
+   "CT_ref_S0": 0.0031420662705313055,
+   "CT_ref_S0_source": "src/tensorlbm/suboff_reference_data.py::Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+   "RT_ref_N": 87.4,
+   "CF_ITTC57_at_anchor": 0.00292208264136114,
+   "err_pct_M1": 2860.787037580009,
+   "err_pct_M1_blockage_corrected": 2210.134605804061,
+   "M1_pass_5pct": false,
+   "M1_hard_gate_15pct": false,
+   "M1_strict_3pct": false,
+   "friction_share_sim": 0.04310724450656538,
+   "friction_share_ref": 0.9299875908941387,
+   "one_plus_k_LBM": 23.197956896727568,
+   "one_plus_k_ref": 1.0752831648415304,
+   "CT_hybrid_M4": 0.06778634716297156,
+   "err_pct_M4_hybrid": 2057.381204805374,
+   "fric_over_ITTC_anchor": 1.3723986428476895
+  }
+ ],
+ "affordability": {
+  "measured_throughput_cell_steps_per_s": 1570992.01496658,
+  "measured_on_run": "S0-A3",
+  "recommended_grid": "400x200x200 with hull length 200 lu (>= 24 cells across the diameter, campaign grid)",
+  "recommended_flow_throughs": 5,
+  "recommended_steps": 33333.333333333336,
+  "estimated_wall_clock_h_on_this_cluster": 94.30229226932114,
+  "estimated_core_hours_8_threads": 754.4183381545691,
+  "note": "throughput measured on the 8-thread cluster job; the recommended configuration is affordable only with a GPU or a much faster kernel - this is why the verdict of this case is declared for the affordable configuration"
+ },
+ "primary_runs": [
+  {
+   "run_id": "S0-A1",
+   "role": "primary",
+   "variant": null,
+   "anchor": "A1",
+   "grid": "G1",
+   "grid_shape": [
+    80,
+    40,
+    40
+   ],
+   "speed_kn": 5.92,
+   "V_ms": 3.04550848,
+   "Re_anchor": 11647265.09120281,
+   "Re_resolved": 100000.0,
+   "steps": 1200,
+   "warmup_steps": 0,
+   "wall_clock_s": 107.26829743385315,
+   "Ct_sim_cv": 0.07815020425913304,
+   "Ct_sim_cv_post_warmup": 0.08798992992151564,
+   "Ct_sim_wall_traction": 0.06685161858052562,
+   "Ct_sim_wall_traction_post_warmup": 0.041265824073152664,
+   "Ct_fric_sim": 0.0031879555594616182,
+   "Ct_fric_sim_post_warmup": 0.0030749631893483144,
+   "averaging_window": {
+    "n_samples_total": 1200,
+    "n_samples_post_warmup": 600,
+    "n_samples_pre_warmup": 600,
+    "warmup_steps": 600,
+    "window_start_steps": 600,
+    "runner_mean_covers": "whole series (documented as post-warmup - defect)"
+   },
+   "stationarity_post_warmup": {
+    "sample_count": 600,
+    "mean": 0.08798992992151565,
+    "linear_trend_pct": 17.887122208880594,
+    "half_mean_drift_pct": 22.365572222092737,
+    "relative_range_pct": 121.2390847786258,
+    "standard_error_pct": 13.784371496140457,
+    "confidence95_half_width_pct": 32.600038588372186,
+    "dominant_period_steps": 2.0
+   },
+   "runner_vs_recomputed_mean_pct": -11.182786111046275,
+   "reference_area_lu2": 505.2237614158821,
+   "observer_difference_pct": 279.26426914068145,
+   "max_limited_fraction": 0.0069375,
+   "finite": true,
+   "diverged_at_step": null,
+   "stationarity": {
+    "sample_count": 300,
+    "mean": 0.08001983764131024,
+    "linear_trend_pct": 26.308941524671653,
+    "half_mean_drift_pct": 25.070517505494212,
+    "relative_range_pct": 342.0159540037266,
+    "standard_error_pct": 49.30408306166002,
+    "confidence95_half_width_pct": 116.60415644082596,
+    "dominant_period_steps": 2.0
+   },
+   "y_plus": {
+    "y_plus_min": 5.885012626647949,
+    "y_plus_mean": 5519.162679036458,
+    "y_plus_max": 15064.630859375,
+    "maximum_rejected_fraction": 0.0
+   },
+   "blockage": {
+    "beta": 0.11668611435239207,
+    "factor_simple": 1.2816513073053089,
+    "D_hull_lu": 4.667444574095683,
+    "domain_width_lu": 40.0,
+    "hull_length_lu": 40.0
+   },
+   "source_file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+   "Ct_sim_primary": 0.08798992992151564,
+   "Ct_sim_primary_definition": "control-volume observer, mean over the post-warmup samples (independent recomputation from the raw ct_time_series)",
+   "CT_ref_S0": 0.0031420662705313055,
+   "CT_ref_S0_source": "src/tensorlbm/suboff_reference_data.py::Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+   "RT_ref_N": 87.4,
+   "CF_ITTC57_at_anchor": 0.00292208264136114,
+   "err_pct_M1": 2700.3842804574915,
+   "err_pct_M1_blockage_corrected": 2084.9814099166656,
+   "M1_pass_5pct": false,
+   "M1_hard_gate_15pct": false,
+   "M1_strict_3pct": false,
+   "friction_share_sim": 0.034946762568069875,
+   "friction_share_ref": 0.9299875908941387,
+   "one_plus_k_LBM": 28.614953904590834,
+   "one_plus_k_ref": 1.0752831648415304,
+   "CT_hybrid_M4": 0.08361526008795404,
+   "err_pct_M4_hybrid": 2561.1552045277253,
+   "fric_over_ITTC_anchor": 1.0523190363691977
+  },
+  {
+   "run_id": "S0-A3",
+   "role": "primary",
+   "variant": null,
+   "anchor": "A3",
+   "grid": "G1",
+   "grid_shape": [
+    80,
+    40,
+    40
+   ],
+   "speed_kn": 11.84,
+   "V_ms": 6.09101696,
+   "Re_anchor": 23294530.18240562,
+   "Re_resolved": 100000.0,
+   "steps": 1200,
+   "warmup_steps": 0,
+   "wall_clock_s": 97.77261662483215,
+   "Ct_sim_cv": 0.07492496150260548,
+   "Ct_sim_cv_post_warmup": 0.08563190567904623,
+   "Ct_sim_wall_traction": 0.031176293070720326,
+   "Ct_sim_wall_traction_post_warmup": 0.020891524289600647,
+   "Ct_fric_sim": 0.002865612373242941,
+   "Ct_fric_sim_post_warmup": 0.002759003273200398,
+   "averaging_window": {
+    "n_samples_total": 1200,
+    "n_samples_post_warmup": 600,
+    "n_samples_pre_warmup": 600,
+    "warmup_steps": 600,
+    "window_start_steps": 600,
+    "runner_mean_covers": "whole series (documented as post-warmup - defect)"
+   },
+   "stationarity_post_warmup": {
+    "sample_count": 600,
+    "mean": 0.08563190567904631,
+    "linear_trend_pct": 66.55725332691219,
+    "half_mean_drift_pct": 25.00690389063899,
+    "relative_range_pct": 115.22732884624301,
+    "standard_error_pct": 15.861958154646599,
+    "confidence95_half_width_pct": 37.51353103573921,
+    "dominant_period_steps": 2.0066889632107023
+   },
+   "runner_vs_recomputed_mean_pct": -12.503451945319362,
+   "reference_area_lu2": 505.2237614158821,
+   "observer_difference_pct": 290.96864099040744,
+   "max_limited_fraction": 0.0054609375,
+   "finite": true,
+   "diverged_at_step": null,
+   "stationarity": {
+    "sample_count": 300,
+    "mean": 0.07637430598114316,
+    "linear_trend_pct": 174.78570509303415,
+    "half_mean_drift_pct": 123.14758877306178,
+    "relative_range_pct": 162.10300370792646,
+    "standard_error_pct": 24.08706474808226,
+    "confidence95_half_width_pct": 56.96590812921455,
+    "dominant_period_steps": 2.0134228187919465
+   },
+   "y_plus": {
+    "y_plus_min": 10.117176055908203,
+    "y_plus_mean": 10526.6611328125,
+    "y_plus_max": 25823.328125,
+    "maximum_rejected_fraction": 0.0
+   },
+   "blockage": {
+    "beta": 0.11668611435239207,
+    "factor_simple": 1.2816513073053089,
+    "D_hull_lu": 4.667444574095683,
+    "domain_width_lu": 40.0,
+    "hull_length_lu": 40.0
+   },
+   "source_file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+   "Ct_sim_primary": 0.08563190567904623,
+   "Ct_sim_primary_definition": "control-volume observer, mean over the post-warmup samples (independent recomputation from the raw ct_time_series)",
+   "CT_ref_S0": 0.002991973287928694,
+   "CT_ref_S0_source": "src/tensorlbm/suboff_reference_data.py::Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+   "RT_ref_N": 332.9,
+   "CF_ITTC57_at_anchor": 0.0026034963544291252,
+   "err_pct_M1": 2762.0544850628708,
+   "err_pct_M1_blockage_corrected": 2133.0991813057044,
+   "M1_pass_5pct": false,
+   "M1_hard_gate_15pct": false,
+   "M1_strict_3pct": false,
+   "friction_share_sim": 0.03221933753922651,
+   "friction_share_ref": 0.8701602935203654,
+   "one_plus_k_LBM": 31.037261358416092,
+   "one_plus_k_ref": 1.1492135500165703,
+   "CT_hybrid_M4": 0.08080539679810025,
+   "err_pct_M4_hybrid": 2600.7392453707644,
+   "fric_over_ITTC_anchor": 1.0597300313122087
+  },
+  {
+   "run_id": "S0-A5",
+   "role": "primary",
+   "variant": null,
+   "anchor": "A5",
+   "grid": "G1",
+   "grid_shape": [
+    80,
+    40,
+    40
+   ],
+   "speed_kn": 16.0,
+   "V_ms": 8.231104,
+   "Re_anchor": 31479094.841088675,
+   "Re_resolved": 100000.0,
+   "steps": 1200,
+   "warmup_steps": 0,
+   "wall_clock_s": 100.66307401657104,
+   "Ct_sim_cv": 0.035875263147258175,
+   "Ct_sim_cv_post_warmup": 0.0657192001533202,
+   "Ct_sim_wall_traction": 0.01172570502728306,
+   "Ct_sim_wall_traction_post_warmup": 0.004132169314735436,
+   "Ct_fric_sim": 0.0025314065641701983,
+   "Ct_fric_sim_post_warmup": 0.0027375358616862416,
+   "averaging_window": {
+    "n_samples_total": 1200,
+    "n_samples_post_warmup": 600,
+    "n_samples_pre_warmup": 600,
+    "warmup_steps": 600,
+    "window_start_steps": 600,
+    "runner_mean_covers": "whole series (documented as post-warmup - defect)"
+   },
+   "stationarity_post_warmup": {
+    "sample_count": 600,
+    "mean": 0.06571920015332022,
+    "linear_trend_pct": 170.20365867718044,
+    "half_mean_drift_pct": 90.8225813352487,
+    "relative_range_pct": 188.74936932026668,
+    "standard_error_pct": 26.236823208052733,
+    "confidence95_half_width_pct": 62.05008688704472,
+    "dominant_period_steps": 2.0134228187919465
+   },
+   "runner_vs_recomputed_mean_pct": -45.411290667624286,
+   "reference_area_lu2": 505.2237614158821,
+   "observer_difference_pct": 340.8964236606653,
+   "max_limited_fraction": 7.8125e-06,
+   "finite": true,
+   "diverged_at_step": null,
+   "stationarity": {
+    "sample_count": 300,
+    "mean": 0.09548458464931109,
+    "linear_trend_pct": 15.623024972731237,
+    "half_mean_drift_pct": 8.824264847759187,
+    "relative_range_pct": 16.332163152974182,
+    "standard_error_pct": 1.9805165254339407,
+    "confidence95_half_width_pct": 4.68392158265127,
+    "dominant_period_steps": 2.0134228187919465
+   },
+   "y_plus": {
+    "y_plus_min": 8.889209747314453,
+    "y_plus_mean": 13410.455322265625,
+    "y_plus_max": 16762.486328125,
+    "maximum_rejected_fraction": 0.0
+   },
+   "blockage": {
+    "beta": 0.11668611435239207,
+    "factor_simple": 1.2816513073053089,
+    "D_hull_lu": 4.667444574095683,
+    "domain_width_lu": 40.0,
+    "hull_length_lu": 40.0
+   },
+   "source_file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+   "Ct_sim_primary": 0.0657192001533202,
+   "Ct_sim_primary_definition": "control-volume observer, mean over the post-warmup samples (independent recomputation from the raw ct_time_series)",
+   "CT_ref_S0": 0.002839277854784622,
+   "CT_ref_S0_source": "src/tensorlbm/suboff_reference_data.py::Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+   "RT_ref_N": 576.9,
+   "CF_ITTC57_at_anchor": 0.002481122913231741,
+   "err_pct_M1": 2214.6449031951274,
+   "err_pct_M1_blockage_corrected": 1705.9864566921115,
+   "M1_pass_5pct": false,
+   "M1_hard_gate_15pct": false,
+   "M1_strict_3pct": false,
+   "friction_share_sim": 0.04165503924727755,
+   "friction_share_ref": 0.8738570298960582,
+   "one_plus_k_LBM": 24.006699263051516,
+   "one_plus_k_ref": 1.1443519543682632,
+   "CT_hybrid_M4": 0.05956357161262067,
+   "err_pct_M4_hybrid": 1997.8422915618087,
+   "fric_over_ITTC_anchor": 1.1033455243539363
+  }
+ ],
+ "diagnostic_runs": [
+  {
+   "run_id": "S0-A1-G0",
+   "role": "diagnostic",
+   "variant": "coarse grid G0 (probe of H3: is the deviation a grid artefact?)",
+   "anchor": "A1",
+   "grid": "G0",
+   "grid_shape": [
+    60,
+    30,
+    30
+   ],
+   "speed_kn": 5.92,
+   "V_ms": 3.04550848,
+   "Re_anchor": 11647265.09120281,
+   "Re_resolved": 100000.0,
+   "steps": 1200,
+   "warmup_steps": 0,
+   "wall_clock_s": 76.712331533432,
+   "Ct_sim_cv": 0.11180782894106057,
+   "Ct_sim_cv_post_warmup": 0.09302989085006451,
+   "Ct_sim_wall_traction": -0.11682817696486363,
+   "Ct_sim_wall_traction_post_warmup": -0.06613867669663948,
+   "Ct_fric_sim": 0.004667553150790324,
+   "Ct_fric_sim_post_warmup": 0.0040102622512928204,
+   "averaging_window": {
+    "n_samples_total": 1200,
+    "n_samples_post_warmup": 600,
+    "n_samples_pre_warmup": 600,
+    "warmup_steps": 600,
+    "window_start_steps": 600,
+    "runner_mean_covers": "whole series (documented as post-warmup - defect)"
+   },
+   "stationarity_post_warmup": {
+    "sample_count": 600,
+    "mean": 0.09302989085006458,
+    "linear_trend_pct": 44.901696681825925,
+    "half_mean_drift_pct": 18.53598751228334,
+    "relative_range_pct": 191.21693496230955,
+    "standard_error_pct": 24.601768859264023,
+    "confidence95_half_width_pct": 58.18318335215942,
+    "dominant_period_steps": 2.0
+   },
+   "runner_vs_recomputed_mean_pct": 20.184843730774993,
+   "reference_area_lu2": 284.1883657964337,
+   "observer_difference_pct": 337.8412544713993,
+   "max_limited_fraction": 0.022314814814814815,
+   "finite": true,
+   "diverged_at_step": null,
+   "stationarity": {
+    "sample_count": 400,
+    "mean": 0.11180782894106053,
+    "linear_trend_pct": 110.36964288380788,
+    "half_mean_drift_pct": 73.35383973894284,
+    "relative_range_pct": 181.49666680111622,
+    "standard_error_pct": 22.573255806622537,
+    "confidence95_half_width_pct": 53.385749982662304,
+    "dominant_period_steps": 2.0
+   },
+   "y_plus": {
+    "y_plus_min": 10.722296714782715,
+    "y_plus_mean": 7692.3642578125,
+    "y_plus_max": 23145.720703125,
+    "maximum_rejected_fraction": 0.0
+   },
+   "blockage": {
+    "beta": 0.11668611435239207,
+    "factor_simple": 1.2816513073053089,
+    "D_hull_lu": 3.500583430571762,
+    "domain_width_lu": 30.0,
+    "hull_length_lu": 30.0
+   },
+   "source_file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+   "Ct_sim_primary": 0.09302989085006451,
+   "Ct_sim_primary_definition": "control-volume observer, mean over the post-warmup samples (independent recomputation from the raw ct_time_series)",
+   "CT_ref_S0": 0.0031420662705313055,
+   "CT_ref_S0_source": "src/tensorlbm/suboff_reference_data.py::Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+   "RT_ref_N": 87.4,
+   "CF_ITTC57_at_anchor": 0.00292208264136114,
+   "err_pct_M1": 2860.787037580009,
+   "err_pct_M1_blockage_corrected": 2210.134605804061,
+   "M1_pass_5pct": false,
+   "M1_hard_gate_15pct": false,
+   "M1_strict_3pct": false,
+   "friction_share_sim": 0.04310724450656538,
+   "friction_share_ref": 0.9299875908941387,
+   "one_plus_k_LBM": 23.197956896727568,
+   "one_plus_k_ref": 1.0752831648415304,
+   "CT_hybrid_M4": 0.06778634716297156,
+   "err_pct_M4_hybrid": 2057.381204805374,
+   "fric_over_ITTC_anchor": 1.3723986428476895
+  }
+ ],
+ "n_solver_runs": 4,
+ "notes": [
+  "The runner's own 'reference_error_pct' field uses its built-in ct_reference = 0.003667, which is the AFF-8 (full hull) anchor-1 value; it is NOT used here. Every error in this file is computed against the AFF-1 (bare hull) reference recomputed in this file."
+ ]
+}

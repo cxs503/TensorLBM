@@ -1,0 +1,30 @@
+{
+  "mission_id": 31351,
+  "verdict": "PASS",
+  "rerun_got": {
+    "cd": 0.4403459498013891,
+    "cd_std": null,
+    "D": 24,
+    "steps": 3000,
+    "domain_lu": "192x168x168",
+    "tau": 0.5036,
+    "u_lb": 0.05,
+    "ma": 0.08660254037844385,
+    "re_eff": 1000.0,
+    "blockage_pct": 1.6028533946886698,
+    "drift_pct": -2.259353351035155,
+    "diverged": false,
+    "note": "R2 independent re-verification (cj10140, 128 threads, 4986s) on agent/m31351 branch"
+  },
+  "rel_error": {
+    "cd": 0.004695107153248992,
+    "cd_pct": 0.4695107153248992
+  },
+  "ref_check": "Schiller & Naumann (1933) / Clift, Grace & Weber (1978): Cd = 24/Re*(1+0.15*Re^0.687) at Re=1000 = 0.438288140019997. Verified in-environment via tools/m31168_gen_proposal.py:schiller_naumann(1000).",
+  "tamper_check": "git diff main...HEAD shows no modification of ref value, tolerance, or test logic. Result matches m31324 bit-for-bit (Cd=0.440346, rel_err=+0.47%).",
+  "evidence": [
+    "runs/sphere_drag_sn_re1000_d24_lowmach_m31351.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/audit.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/REPORT.md"
+  ]
+}

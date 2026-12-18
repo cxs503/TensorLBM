@@ -1,0 +1,39 @@
+{
+  "scope": "Historical Ghia external-reference inversion with rejected historical 2% criterion; actual 400-step migration path replay is not a reconverged inversion.",
+  "criteria": {
+    "historical_tau_relative_error_threshold_pct": 2.0,
+    "historical_external_inversion_verdict": "rejected",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/lid_wall_diff_anchor_history/verify_gap_pp2_ghia_anchor_inversion.py",
+    "src/tensorlbm/diff_lid_cavity.py",
+    "src/tensorlbm/lid_driven_cavity.py",
+    "tests/test_ghia_anchor_inversion.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/cross_validation/ghia_external_anchor_inversion_history/README.md",
+    "docs/GAP_PP_2_LID_WALL_DIFF_ANCHOR_INVERSION.md"
+  ],
+  "reference_files": [
+    "benchmarks/anchors/data/ghia1982_re100_tableI.csv",
+    "benchmarks/anchors/data/ghia1982_re100_tableII.csv"
+  ],
+  "references": [
+    "Ghia, Ghia & Shin (1982), J. Comput. Phys. 48:387–411; original report documents metric convention."
+  ],
+  "results": [],
+  "historical_evidence_gap": {
+    "reason": "Original full-run JSON assets not tracked in source revision. Fresh abbreviated relocation outputs are evidence, not replacement results.",
+    "missing_original_results": [
+      "artifacts/gap_pp2_ghia_anchor/summary.json"
+    ]
+  },
+  "evidence": [
+    "benchmarks/cross_validation/ghia_external_anchor_inversion_history/evidence/migration-replay-2026-12-01/ghia-manifest.json",
+    "benchmarks/cross_validation/ghia_external_anchor_inversion_history/evidence/migration-replay-2026-12-01/n65_u0.1_Re40.json",
+    "docs/architecture/migrations/reference-assessors-and-ghia-anchor-handoff-2026-12-01.json",
+    "development/verification/pressure-gradient-wall-reference-history/migration-path-replay.json.gz"
+  ]
+}

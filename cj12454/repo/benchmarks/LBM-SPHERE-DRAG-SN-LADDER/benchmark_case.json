@@ -1,0 +1,26 @@
+{
+  "scope": "Historical m30931 R2 sphere drag ladder. The original Re=10 arm failed in the confined 4D box. Re=50 was not scored. Re=100 cites an older result at a different domain size. Keep this ladder separate from the standard-MEM Re=10 case and from the Re=100 follow-up.",
+  "criteria": {
+    "drag_relative_error_max": 0.08,
+    "historical_recorded_verdict": "FAIL",
+    "historical_re10_relative_error": 0.21073213253027226,
+    "historical_re50_status": "not_scored",
+    "historical_re100_status": "reported_prior_record",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-LADDER/run.py",
+    "tests/test_lbm_sphere_drag_sn_ladder_wall_frame.py"
+  ],
+  "config": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-LADDER/case.json"
+  ],
+  "documentation": [],
+  "reference_files": [],
+  "results": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-LADDER/verdict.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m30931-sphere-drag-ladder-intake-2026-12-10.json"
+  ]
+}

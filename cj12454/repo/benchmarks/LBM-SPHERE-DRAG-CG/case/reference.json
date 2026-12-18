@@ -1,0 +1,35 @@
+{
+  "code": "LBM-SPHERE-DRAG-CG",
+  "title": "Sphere drag C_D(Re) vs the Clift-Gauvin correlation",
+  "anchor": "CAP-SPHERE-RESISTANCE",
+  "physics": "D3Q19 + MRT + BFL interpolated smooth wall + wet-node momentum-exchange ledger; uniform free stream past a sphere at Re = 10/50/100/200 (sub-critical, steady axisymmetric wake).",
+  "reference": {
+    "correlation": "Clift-Gauvin (Clift, Grace & Weber 1978, Ch. 2): Cd = 24/Re (1 + 0.1315 Re^(0.82 - 0.05 log10 Re))",
+    "values": {
+      "10": 4.258391,
+      "50": 1.599431,
+      "100": 1.109235,
+      "200": 0.781020
+    },
+    "cgw_table_1978": {
+      "10": 4.11,
+      "50": 1.57,
+      "100": 1.09,
+      "200": 0.80
+    },
+    "note": "The Clift-Gauvin formula is the repo's established cross-reference form (benchmarks/verified/sphere_re100/result.json -> cross_references.clift_gauvin = 1.1092345787735252 at Re=100). It sits within ~3.6% of the Clift-Grace-Weber (1978) Table 5.2 measurement compilation."
+  },
+  "tolerance": {
+    "rel_tol_pct": 5.0,
+    "quantity": "Cd (total drag coefficient) vs Clift-Gauvin, max over the Re sweep"
+  },
+  "config": {
+    "lattice": "D3Q19",
+    "collision": "MRT (collide_mrt3d_low_memory)",
+    "wall": "BFL Bouzidi-Firdaouss-Lallemand interpolated bounce-back",
+    "force": "bfl_force_ledger_sparse (wet-node momentum exchange, laboratory frame)",
+    "domain": "lat=3.0D, up=3.0D, down=4.0D (blockage ~1.6%)",
+    "u_lb": 0.05,
+    "nu_lb_rule": "nu_lb = u_lb * D / Re (tau = 0.5 + 3 nu_lb)"
+  }
+}

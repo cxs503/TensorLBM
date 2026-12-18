@@ -1,0 +1,72 @@
+{
+ "mission_id": 32336,
+ "round": 1,
+ "role": "independent_reviewer",
+ "benchmark": "LBM-MCMP-POISEUILLE-QREF",
+ "anchor": "BENCH-LBM-MCMP-POISEUILLE-QREF",
+ "reviewed_mission": 32328,
+ "verdict": "PASS",
+ "rerun": {
+  "job_id": "cj11899",
+  "node": "m22",
+  "rc": 0,
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-MCMP-POISEUILLE-QREF/run.py --out runs/mcmp_poiseuille_qref_r1.json",
+  "note": "config unchanged from m32328 (u_eq=self, sc_form=standard, wall_mode=mirror, force_scheme=guo, G_12=-2.5, tau 1.0/0.75, rho 0.7/0.3, ny 25/33, steps 20000/30000). Two earlier rerun attempts (cj11892, cj11895) were fake-successes: the queue status showed rc=0 but the job logs recorded rc=1 (cd permission denied) and rc=127 (python: command not found); the benchmark did not actually run. cj11899 used python3 and genuinely executed (job log rc=0, real stdout)."
+ },
+ "rerun_got": {
+  "ny25": {
+   "Q_total": 0.4330265522003174,
+   "interface_position": 0.48074442934554823,
+   "spurious_ratio": 0.3157214128606786,
+   "steady": true,
+   "phi_contrast": 1.0,
+   "mass_drift_1": 0.0006523,
+   "mass_drift_2": 0.007652,
+   "runtime_s": 35.9
+  },
+  "ny33": {
+   "Q_total": 1.0725622177124023,
+   "interface_position": 0.4846253612927261,
+   "spurious_ratio": 0.15931348031184503,
+   "steady": true,
+   "phi_contrast": 1.0,
+   "mass_drift_1": 0.01264,
+   "mass_drift_2": 0.01161,
+   "runtime_s": 53.3
+  }
+ },
+ "rel_error": {
+  "ny25": {
+   "Q_total": 0.06450524708037948,
+   "interface_position": 0.03851114130890354
+  },
+  "ny33": {
+   "Q_total": 0.022463205226419758,
+   "interface_position": 0.030749277414547804
+  },
+  "note": "errors recomputed independently by the reviewer from the raw ref/got values in runs/mcmp_poiseuille_qref_r1.json (not copied from the file's rel_error block); they match the file to all printed digits."
+ },
+ "gates": {
+  "ny25::finite": true,
+  "ny25::stratified": true,
+  "ny25::Q_total": true,
+  "ny25::interface_position": true,
+  "ny33::finite": true,
+  "ny33::stratified": true,
+  "ny33::Q_total": true,
+  "ny33::interface_position": true
+ },
+ "ref_check": "PASS. Reference values independently re-derived WITHOUT importing the repo analytic.py: the two-layer Poiseuille ODEs (u''=-G/nu per layer, no-slip at wall-cell centres H=ny-1, velocity + shear-stress continuity at h=ny//2) were solved as a 2x2 linear system for (b_lo,b_up) with numpy (independent_ref_check.py). Result: ny=25 Q_total=0.4628850679 (design 0.4628850679, rel_diff 5.8e-11), ny=33 Q_total=1.0972090498 (design 1.09720905, rel_diff 2.1e-10); interface stress_jump ~1e-15. Mixture-rule viscosities nu_lower=0.141667, nu_upper=0.108333 (nu=cs^2(tau-1/2), cs^2=1/3, density-weighted 0.7/0.3). The in-repo closed form (analytic.py) also passes its own selftest. Source chain: Huang, Krafcyk & Luo (2011) two-layer Poiseuille setup -> in-repo closed form -> independent numpy re-derivation, all agree to <1e-10. No reference correction needed; no reference tampering.",
+ "tamper_check": "PASS. git diff <base 30fef32ec>..HEAD touches ONLY benchmarks/LBM-MCMP-POISEUILLE-QREF/ (8 new files: case.json, run.py, verdict.json, make_figures.py, post_report.py, 3 figures). No changes to src/, tests/, or any other benchmark. Reference values in case.json/verdict.json equal the independently re-derived closed form (no ref edit). Tolerance rel_tol=0.1 unchanged (matches the spec's <10% acceptance). No hard-coded 'got' values in run.py (all measured from the harness record rec). No test edits to force a pass.",
+ "caveats": [
+  "spurious_ratio (0.316 ny25 / 0.159 ny33) far exceeds the 0.005 diagnostic threshold; per spec it is diagnostic-only and NOT an acceptance gate (known SC-MCMP artifact at G_12=-2.5, m30997 evidence).",
+  "Full-profile L2 relative error is ~0.17 on both grids (larger than the 10% flow-rate tolerance) because the simulated interface is diffuse (interface_width=3.0) vs the sharp analytic interface; the declared acceptance quantity is the mixture-rule flow rate err_Q_mix, which is within tolerance on both grids.",
+  "Model deviations from the spec model line (u_eq='self' not 'viscous'; sc_form='standard') are pre-declared in case.json model_notes with m8802/m30997 stability evidence; 'viscous' diverges for |G_12|>=2 with unequal tau."
+ ],
+ "evidence": [
+  "runs/mcmp_poiseuille_qref_r1.json (independent rerun artifact, cj11899)",
+  "benchmarks/LBM-MCMP-POISEUILLE-QREF/independent_ref_check.py + independent_ref_check.json (reviewer's own 2x2-solve reference re-derivation)",
+  "job logs /root/tp-agent/cluster/jobs/cj11892.log (rc=1), cj11895.log (rc=127), cj11899.log (rc=0, real stdout)",
+  "git diff 30fef32ec..HEAD --stat (tamper check: benchmark dir only)"
+ ]
+}

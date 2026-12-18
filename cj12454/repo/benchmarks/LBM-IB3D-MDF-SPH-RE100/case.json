@@ -1,0 +1,44 @@
+{
+  "code": "LBM-IB3D-MDF-SPH-RE100",
+  "title": "3D diffuse-interface multiple-direct-forcing (MDF) sphere, Re=100 drag vs Schiller-Naumann",
+  "physics": "3D diffuse-interface IB-LBM multiple-direct-forcing (MDF) sphere at Re=100 in a periodic Galilean box driven by a uniform body force; validate the drag coefficient and cross-check operator-level parity against the vendored haimingz/vivsim.",
+  "anchor": "BENCH-LBM-IB3D-MDF-SPH-RE100",
+  "params": {
+    "Re": 100,
+    "box": "periodic Galilean",
+    "grid_zyx": [24, 28, 32],
+    "diameter": 8.0,
+    "lateral_D": 3.5,
+    "streamwise_D": 4.0,
+    "depth_D": 3.0,
+    "method": "3D diffuse-interface multiple-direct-forcing (IB-LBM)",
+    "impl": "mdf",
+    "n_iter": 5,
+    "kernels": ["peskin4pt", "cosine4pt", "peskin3pt"],
+    "calibers": ["drive", "marker"],
+    "icosphere_subdivisions": 3,
+    "dtype": "float32",
+    "max_steps": 4000,
+    "report_interval": 400,
+    "threads": 8
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.0917,
+      "value_full": 1.0917310910948732,
+      "source": "Schiller & Naumann (1933) correlation Cd=24/Re*(1+0.15*Re^0.687) at Re=100",
+      "locator": "run_xval.py:cd_schiller_naumann",
+      "quantity": "Cd",
+      "verified": true,
+      "verification": "independent recompute 24/100*(1+0.15*100**0.687)=1.0917310910948732; matches spec 1.0917 to rel 2.8e-5; cross-check S-N(0.681)=1.0685, Clift-Gauvin=1.1092 (see LBM-SPHERE-DRAG-SN-RE100 verdict)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd"
+  },
+  "suggested_command": "python benchmarks/xval_ib3d_diffuse_interface_mdf/run_xval.py --stage physics --impl mdf --kernel peskin4pt --n-iter 5",
+  "compute_estimate": "~20 min CPU (24x28x32 3D, single coupled IB-LBM run); measured 62.7 s on 8-thread loongarch64 for 4000 steps",
+  "notes": "Spec grid (nz,ny,nx)=(24,28,32) matches the operator-stage geometry (D=8, center (16,14,12), r=4). The physics stage originally forced nz=ny; a backward-compatible --depth flag was added to run_xval.py to realize the spec's non-cubic grid (depth_D=3.0 -> nz=24). Blockage D/ny=28.6% is high; see verdict notes."
+}

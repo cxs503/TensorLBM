@@ -1,0 +1,33 @@
+{
+  "scope": "Historical R1 and R2 inclined Poiseuille failures and the retained campaign runners. Current scientific acceptance remains unevaluated.",
+  "criteria": {
+    "protocol": "benchmarks/LBM-INCLINED-POISEUILLE-BFL/case.json",
+    "recorded_verdict": "FAIL",
+    "r1_recorded_verdict": "FAIL",
+    "r2_recorded_verdict": "FAIL",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-INCLINED-POISEUILLE-BFL/run.py",
+    "benchmarks/LBM-INCLINED-POISEUILLE-BFL/run_fixed.py",
+    "benchmarks/LBM-INCLINED-POISEUILLE-BFL/debug.py"
+  ],
+  "config": [
+    "benchmarks/LBM-INCLINED-POISEUILLE-BFL/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-INCLINED-POISEUILLE-BFL/README.md",
+    "benchmarks/LBM-INCLINED-POISEUILLE-BFL/REPORT_R2.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/LBM-INCLINED-POISEUILLE-BFL/evidence/m32222/verdict.json",
+    "benchmarks/LBM-INCLINED-POISEUILLE-BFL/verdict.json"
+  ],
+  "evidence": [
+    "development/verification/inclined-poiseuille-bfl/m32222_fix_bc.py.txt",
+    "development/verification/inclined-poiseuille-bfl/m32222_run.py.txt",
+    "docs/architecture/migrations/m32222-inclined-poiseuille-root-file-2026-12-15.json",
+    "docs/architecture/migrations/inclined-poiseuille-r2-intake-2026-12-15.json"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "The original case specification describes a Shan\u2013Chen protocol at different inputs. The m31766 and m31927 verdicts record free-energy runs. The m31979 archived rerun at nx=4, ny=49 and G_x=5e-5 provides the raw measured profile and gate values. The original m31766 and m31927 raw run outputs remain untracked.",
+  "criteria": {
+    "round_2_velocity_profile_relative_l2_max": 0.05,
+    "round_2_interface_position_relative_error_max": 0.05,
+    "round_2_spurious_ratio_max": 0.005
+  },
+  "source": [
+    "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/run.py",
+    "src/tensorlbm/phasefield/free_energy_closed_channel.py",
+    "tests/test_mcmp_2layer_poiseuille.py",
+    "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/gen_plots.py",
+    "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/gen_report.py"
+  ],
+  "config": [
+    "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/case.json"
+  ],
+  "documentation": [
+    "docs/m31766_MCMP_2LAYER_POISEUILLE.md"
+  ],
+  "reference_files": [
+    "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
+  ],
+  "references": [
+    {
+      "title": "Closed-form layered Poiseuille reference used by the runner",
+      "source": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
+    }
+  ],
+  "results": [
+    "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/audit_rerun_m31979.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m31766-benchmark-intake-2026-12-13.json",
+    "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/evidence/m31766-round2-verdict.json",
+    "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/verdict.json",
+    "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/audit.json",
+    "docs/architecture/migrations/m31979-mcmp-evidence-repair-2026-12-14.json"
+  ]
+}

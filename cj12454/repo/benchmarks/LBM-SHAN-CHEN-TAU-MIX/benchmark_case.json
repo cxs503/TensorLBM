@@ -1,0 +1,34 @@
+{
+  "scope": "Shan–Chen mixed relaxation times, FP64 D2Q9 BGK and TRT single-collision velocity and momentum probes.",
+  "source": [
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/run.py",
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/independent_check.py",
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/independent_check_trt.py",
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/make_figures.py"
+  ],
+  "config": [
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/README.md",
+    "docs/m30464/audit_report.md",
+    "docs/XVAL-LBM-SHAN-CHEN-MCMP-TAU-MIXED-VELOCITY.md"
+  ],
+  "reference_files": [
+    "benchmarks/case_pool/oscillatory_cylinder_inertia/historical_survey/data/oss_solutions_dump.csv"
+  ],
+  "results": [
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/verdict.json",
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/evidence/2026-12-06-d7537b8a/results.json"
+  ],
+  "evidence": [
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/audit.json",
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/evidence/2026-12-06-d7537b8a/independent-bgk.json",
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/evidence/2026-12-06-d7537b8a/independent-trt.json",
+    "benchmarks/LBM-SHAN-CHEN-TAU-MIX/evidence/2026-12-06-d7537b8a/receipt.json"
+  ],
+  "criteria": {
+    "velocity_field": "Maximum relative deviation at or below 0.03 across all eight arms and five seeds.",
+    "mass_flux": "Maximum relative drift of total momentum at or below 0.03 over the same matrix."
+  }
+}

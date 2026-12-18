@@ -1,0 +1,25 @@
+{
+  "scope": "Offline arithmetic on two previous deliveries. No cj9784 outputs and no current scientific acceptance.",
+  "clift_gauvin_recomputed": {
+    "10": 4.258390576302238,
+    "50": 1.5994312847642171,
+    "100": 1.1092345787735252,
+    "200": 0.7810200661405857
+  },
+  "historical_comparisons": [
+    {
+      "Re": 10,
+      "path": "benchmarks/LBM-SPHERE-DRAG-RE10/audit.json",
+      "cd": 4.152308023503349,
+      "historical_error_vs_cg_pct": -2.491141920828821,
+      "original_sha256": "96bc0f981d01e0dadf4b385a5dd0f2b32e164d236077186d3c45bc3b9b048348"
+    },
+    {
+      "Re": 100,
+      "path": "benchmarks/verified/sphere_re100/result.json",
+      "cd": 1.1219804015117896,
+      "historical_error_vs_cg_pct": 1.149064677767031,
+      "original_sha256": "b4c13e0f862f41072a022fae6beb96d581337b72c3b929a2d25db28bdae52b08"
+    }
+  ]
+}

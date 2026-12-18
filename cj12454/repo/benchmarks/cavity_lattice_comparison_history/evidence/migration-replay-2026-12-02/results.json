@@ -1,0 +1,42 @@
+{
+  "config": {
+    "nx": 16,
+    "ny": 16,
+    "nz": 2,
+    "u_lid": 0.06,
+    "tau": 0.8,
+    "n_steps": 2000
+  },
+  "d3q27": {
+    "u_l2_error": 0.4751859610442963,
+    "v_l2_error": 0.09983611099668735,
+    "u_max_error": 1.0185445547103882,
+    "v_max_error": 0.1614250662657618,
+    "elapsed_s": 2.7572851181030273
+  },
+  "d3q19": {
+    "u_l2_error": 0.4690697619731345,
+    "v_l2_error": 0.1091916108510424,
+    "u_max_error": 0.9999998807907104,
+    "v_max_error": 0.2319453426930308,
+    "elapsed_s": 2.675153970718384
+  },
+  "figures": [
+    {
+      "name": "cavity_u_profile",
+      "caption": "u/u_lid along vertical centreline",
+      "path": "artifacts/cavity_3d_comparison/cavity_u_profile.png"
+    },
+    {
+      "name": "cavity_v_profile",
+      "caption": "v/u_lid along horizontal centreline",
+      "path": "artifacts/cavity_3d_comparison/cavity_v_profile.png"
+    },
+    {
+      "name": "cavity_error_comparison",
+      "caption": "Error comparison bar chart",
+      "path": "artifacts/cavity_3d_comparison/cavity_error_comparison.png"
+    }
+  ],
+  "note": "Coarse grid (16\u00d716\u00d72) with \u03c4=0.8 (Re\u22483.2) used for rapid validation. Errors vs Ghia Re=400 reference are expected to be large due to grid resolution and Re mismatch. The key result is that D3Q27 and D3Q19 produce comparable results, validating the D3Q27 implementation."
+}

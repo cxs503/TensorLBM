@@ -1,0 +1,33 @@
+{
+  "mission_id": 29896,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "tau_w_H8": 4e-05,
+    "tau_w_H16": 8e-05,
+    "source": "analytic tau_w=g*H/2 (momentum balance, steady plane Poiseuille), g=1e-5; independently re-derived in-environment, not transcribed"
+  },
+  "got": {
+    "tau_w_H8": 3.997981548309326e-05,
+    "tau_w_H16": 7.995031774044037e-05,
+    "tau_w_H8_bottom": 3.997981548309326e-05,
+    "tau_w_H8_top": 3.997981548309326e-05,
+    "tau_w_H16_bottom": 7.994845509529114e-05,
+    "tau_w_H16_top": 7.99521803855896e-05
+  },
+  "rel_error": {
+    "tau_w_H8": 0.0005046129226685388,
+    "tau_w_H16": 0.0006210282444954736
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "tau_w (both H rungs)"
+  },
+  "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-WALL-SHEAR-POISEUILLE/run.py --H 8 --H2 16 --g 1e-5 --steps 20000 --out runs/wall_shear_poiseuille",
+  "artifacts": [
+    "benchmarks/LBM-WALL-SHEAR-POISEUILLE/case.json",
+    "benchmarks/LBM-WALL-SHEAR-POISEUILLE/run.py",
+    "runs/wall_shear_poiseuille/results.json"
+  ],
+  "notes": "PASS: both H rungs within 0.07% of the analytic tau_w=g*H/2 (tol 5%). Wall shear extracted by the Ladd-1994 link-table momentum exchange (sum 2*c_i*f_i over wall links / wall length), reusing the verified couette_poiseuille D2Q9 BGK+Guo+half-way-bounce-back harness. Steady state confirmed (profile drift over last 1000 steps: H8=1.49e-8, H16=1.86e-9, both < 1e-6). Bottom/top wall shear symmetric to <0.01% (H16), confirming the extraction. Secondary: velocity-profile L2 rel err H8=2.05%, H16=0.51% (coarse-grid lattice effect; does not affect the momentum-balance wall shear)."
+}

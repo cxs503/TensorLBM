@@ -1,0 +1,39 @@
+{
+  "anchor": "CASE-LBM-SQUARE-CYL-NORBERG",
+  "case": "2D incompressible laminar flow past a square cylinder (side D) in a channel, Re = U*D/nu = 200, blockage D/H = 1/20",
+  "problem": "Mean drag coefficient Cd and Strouhal number St = f_shed*D/U from vortex shedding behind a square cylinder",
+  "geometry": {
+    "obstacle": "square, side D = 20 lattice cells, centred at (8D, H/2)",
+    "channel_height_H": "20 D (blockage D/H = 1/20, matching the Norberg 1993 test-section blockage)",
+    "inlet": "uniform Dirichlet velocity u_in",
+    "outlet": "zero-gradient",
+    "walls_and_obstacle": "no-slip (half-way bounce-back)"
+  },
+  "dimensionless": {
+    "Re": 200.0,
+    "u_in": 0.1,
+    "nu_lb": 0.01,
+    "cd_normalisation": "Cd = mean(Fx) / (0.5 * rho * u_in^2 * D), rho = 1, D in lattice units",
+    "st_definition": "St = f_shed * D / u_in, f_shed = Hann-windowed FFT peak of the lift signal"
+  },
+  "ref": {
+    "st": 0.13,
+    "cd": 1.5,
+    "source": "Norberg, C. (1993). Flow around rectangular cylinders: pressure forces and wake frequencies. Journal of Wind Engineering and Industrial Aerodynamics 49(1-3):187-196. DOI:10.1016/0167-6105(93)90014-f. Square-cylinder data at Re = 200.",
+    "provenance": "WITHHELD: bibliographic metadata (title/journal/volume/pages/author) verified via Crossref for the DOI, but the full text is closed (Unpaywall is_oa=false) and the original table could NOT be machine-read in this environment. The numeric values are SECONDARY (carried from round-1 m16247, attributed to 'Table 2 p.194-195') and are used only as the anchor's own scoring constants, not upgraded to REAL."
+  },
+  "tolerance": {
+    "st": 0.08,
+    "cd": 0.10
+  },
+  "sensitivity_bracket": {
+    "note": "Discussion-only bracket (NOT a scored reference): 2D low-blockage numerics at Re=200 cluster around St 0.15-0.16 / Cd 1.4-1.5, systematically ABOVE the experimental St 0.13-0.14. Context, not a verified anchor.",
+    "st": [0.13, 0.16],
+    "cd": [1.40, 1.55]
+  },
+  "provenance": {
+    "anchor": "CASE-LBM-SQUARE-CYL-NORBERG",
+    "ledger": "feature_ledger (tensorplatform): ref Norberg 1993, tolerance <8% St / <10% Cd, Re=200, blockage 1/20",
+    "prior_round": "benchmarks/pending/square_cylinder_norberg/ (m16321) — authoritative in-environment investigation; reference values and sensitivity bracket carried from its refs/norberg1993.json"
+  }
+}

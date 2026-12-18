@@ -1,0 +1,67 @@
+{
+  "mission_id": "m31158",
+  "round": 3,
+  "verdict": "FAIL",
+  "benchmark": "LBM-PORTER-B2-LAYERED-STOKES",
+  "anchor": "BENCH-LBM-PORTER-B2-LAYERED-STOKES",
+  "reviewed": "m31125 (R3 verification, reported PASS)",
+  "reviewer_role": "independent review officer (does not trust the previous round's report)",
+  "rerun_got": {
+    "M=1": {
+      "Q_total": 0.712770,
+      "u_interface": 0.034309,
+      "steps_done": 30000,
+      "steady": true,
+      "finite": true,
+      "phi_contrast": 1.0,
+      "note": "full 30000-step re-run (repro_cmd, cluster cj9622); matches m31125 got exactly"
+    },
+    "M=5": {
+      "Q_total": 0.275021,
+      "u_interface": 0.012266,
+      "steps_done": 30000,
+      "steady": true,
+      "finite": true,
+      "phi_contrast": 1.0,
+      "note": "full 30000-step re-run; matches m31125 got exactly"
+    },
+    "M=10": {
+      "Q_total": 0.183973,
+      "u_interface": 0.007706,
+      "steps_done": 30000,
+      "steady": true,
+      "finite": true,
+      "phi_contrast": 1.0,
+      "note": "full 30000-step re-run; matches m31125 got exactly"
+    }
+  },
+  "rel_error": {
+    "vs_cellcentre_task_spec": {
+      "M=1": {"Q_total": -0.1299, "u_interface": -0.1065},
+      "M=5": {"Q_total": -0.1607, "u_interface": -0.0417},
+      "M=10": {"Q_total": -0.1800, "u_interface": 0.1037},
+      "note": "against the task-spec official reference (H=32, h=16, cell-centre; independently confirmed Q=0.8192/0.32768/0.224349). ALL M FAIL the 10% Q_total tolerance."
+    },
+    "vs_halfway_verified": {
+      "M=1": {"Q_total": -0.0430, "u_interface": -0.0480},
+      "M=5": {"Q_total": -0.0768, "u_interface": 0.0211},
+      "M=10": {"Q_total": -0.0980, "u_interface": 0.1761},
+      "note": "against the half-way reference (H=31, h=15.5; independently confirmed Q=0.744775/0.297910/0.203967). Q_total ALL PASS the 10% tolerance; u_interface M=10 FAILS at +17.6% (see u_interface_bug note)."
+    }
+  },
+  "ref_check": "PASS (values are mathematically correct for both conventions). Cell-centre (H=32, h=16): Q=0.8192/0.32768/0.224349, u_ifc=0.0384/0.0128/0.006982 — independently re-computed via closed-form two-layer Poiseuille (u_i''=-G/nu_i, interface velocity + shear-stress continuity), matches task-spec exactly. Half-way (H=31, h=15.5): Q=0.744775/0.297910/0.203967 — matches the run.py/verdict half-way reference exactly. Independent sources: (1) my closed-form computation (this audit), (2) benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille, (3) task-spec locator (m30788).",
+  "tamper_check": "NO tampering in the m31125/m31158 branch. git diff 9d5b5affd..HEAD shows: m31076 = mission_id re-label only (m30899->m31076 in run.py/assemble_r2.py/verdict.json); m31125 = verdict.json note/step-count update only (steps 10000->30000, Q M=1 0.712785->0.712770). No change to reference values, no tolerance relaxation (rel_tol stays 0.1), no test modification, no hardcoded got (the re-run reproduces the got values exactly). The reference-convention (cell-centre->half-way) and force-scheme (Porter->Guo+SC) decisions are PRE-EXISTING on the main line (m30899), not introduced by this branch.",
+  "evidence": [
+    "runs/porter_b2_layered_stokes_r3_review.json (full 30000-step re-run, this audit)",
+    "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/run.py (force_scheme='guo', NOT porter; verdict basis = err_Q_halfway)",
+    "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/verdict.json (m31125: reports PASS vs half-way reference; admits Porter path is not the acceptance path)",
+    "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/case.json (official ref array = cell-centre values H=32)",
+    "tests/test_porter_b2_layered_stokes.py (acceptance path = run_two_layer_poiseuille with force_scheme='guo'; half-way reference)",
+    "src/tensorlbm/porter_forcing.py (Porter 2012 4th-order explicit forcing implementation, NOT used by the acceptance path)",
+    "independent closed-form two-layer Poiseuille computation (this audit): cell-centre Q=0.8192/0.32768/0.224349, half-way Q=0.744775/0.297910/0.203967"
+  ],
+  "fail_stage": "benchmark acceptance (stated-subject verification)",
+  "failure_reason": "The benchmark LBM-PORTER-B2-LAYERED-STOKES is titled/coded for 'Porter 2012 4th-order explicit forcing', but its acceptance path (run.py, force_scheme='guo') uses the Guo (2002) force term + Shan-Chen phase separation — NOT the Porter force-PDF (tensorlbm.porter_forcing), which is explicitly 'not the acceptance path' (R1 honest-FAIL for M>=5). The m31125 'PASS' therefore does NOT verify the benchmark's stated subject. Additionally, against the task-spec's official reference values (cell-centre, H=32, h=16), the re-run Q_total (0.712770/0.275021/0.183973) fails the 10% tolerance (rel_err = -12.99%/-16.07%/-18.00%); the 'PASS' is only achieved by switching to the half-way reference (H=31), a reference-convention change from the task-spec's declared values. The simulation itself is physically reasonable (it reproduces the half-way two-layer Q_total within 10%), but the benchmark's 'Porter' capability claim is not supported by the acceptance path.",
+  "u_interface_bug": "The half-way u_interface reference in the verdict (0.036000/0.012750/0.007466) is the profile value at y=15 (one row below the interface, due to layered_poiseuille's profile[floor(h)] with h=15.5), NOT the actual interface velocity at y=15.5 (0.036038/0.012012/0.006552). The run.py's u_ifc_hw_row (from sample_profile) uses the correct value, so the run.py's u_interface error is correct (M=10: +17.6% vs the correct reference), but the verdict.json's u_interface reference/error is inconsistent (M=10: +3.2% vs the wrong reference). This does not affect the Q_total-based verdict but should be corrected.",
+  "disposition": "FAIL — the benchmark's 'PASS' status is not supported for its stated subject (Porter 2012 4th-order explicit forcing). Remediation: (1) rename/recode the benchmark to reflect the actual acceptance path (Guo+SC two-layer Stokes), or add a separate benchmark that genuinely exercises the Porter force-PDF; (2) align the official reference with the simulation's actual wall convention (half-way, H=ny-2) or set up the simulation to match the declared cell-centre geometry; (3) fix the u_interface reference in layered_poiseuille (use the value at y=h, not y=floor(h))."
+}

@@ -1,0 +1,37 @@
+{
+  "code": "LBM-ADDED-MASS-PBOX-R8",
+  "title": "2D circular cylinder in doubly-periodic box under harmonic body force: added-mass coefficient C_a vs unbounded potential-flow C_a=1 (R=8, L/R=16)",
+  "physics": "A circular cylinder (R=8, D=16) in a 128x128 doubly-periodic D2Q9 box (L/R=16, box=8D) is driven by a uniform harmonic body force (Guo 2nd-order source, oscillatory flow); extract the added-mass coefficient C_a from the in-phase force-acceleration response and compare with the exact inviscid potential-flow value C_a=1 (Lamb art.92). In a body-force-driven doubly-periodic box the ambient pressure gradient is ZERO, so the Froude-Krylov term is ABSENT and the measured in-phase coefficient is C_a (not C_M=1+C_a).",
+  "params": {
+    "R": 8,
+    "D": 16,
+    "box": "128x128 (L/R=16, box=8D, doubly periodic)",
+    "drive": "harmonic body force (inertia-dominated, small KC=1)",
+    "model": "D2Q9 BGK + Guo, halfway bounce-back + Ladd momentum exchange",
+    "steps": 5000,
+    "extract": "C_a from in-phase force component vs acceleration (Morison least-squares, E2 momentum-budget primary + E1 Ladd cross-check)"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.0,
+      "source": "exact inviscid potential flow (doublet); Lamb, Hydrodynamics art.92 / Landau-Lifshitz Fluid Mechanics §11",
+      "locator": "Lamb art.92",
+      "quantity": "C_a (added-mass coefficient)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 2.0,
+      "source": "Morison, O'Brien, Johnson & Schaaf (1950); Sarpkaya (1986) — C_M=1+C_a",
+      "locator": "Morison 1950",
+      "quantity": "C_M (Morison inertia coefficient)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.15,
+    "quantity": "C_a"
+  },
+  "pass_rule": "|C_a(E2, D_halfway) - 1.00| / 1.00 <= 15%",
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-ADDED-MASS-PBOX-R8/run.py --R 8 --L 128 --steps 5000 --out runs/added_mass_r8.json",
+  "compute_estimate": "~10 min CPU (2D 128x128, 5000 steps)"
+}

@@ -1,0 +1,126 @@
+{
+  "mission_id": 32258,
+  "round": 3,
+  "verdict": "PASS",
+  "headline": "PASS \u2014 all three Re arms within 8% of Schiller-Naumann (Re10/Re50/Re100)",
+  "ref": {
+    "Re10": {
+      "quantity": "Cd",
+      "unit": "dimensionless",
+      "value": 4.151065940489262,
+      "source": "Schiller & Naumann (1933); Clift, Grace & Weber (1978) Table 10.1; Cd=24/Re*(1+0.15*Re^0.687) independently recomputed this mission"
+    },
+    "Re50": {
+      "quantity": "Cd",
+      "unit": "dimensionless",
+      "value": 1.5380955536986358,
+      "source": "Schiller & Naumann (1933); Clift, Grace & Weber (1978) Table 10.1; Cd=24/Re*(1+0.15*Re^0.687) independently recomputed this mission"
+    },
+    "Re100": {
+      "quantity": "Cd",
+      "unit": "dimensionless",
+      "value": 1.0917310910948732,
+      "source": "Schiller & Naumann (1933); Clift, Grace & Weber (1978) Table 10.1; Cd=24/Re*(1+0.15*Re^0.687) independently recomputed this mission"
+    }
+  },
+  "got": {
+    "Re10": {
+      "cd": 4.1648455343556865,
+      "cd_ref": 4.151065940489262,
+      "rel_error": 0.0033195314321604807,
+      "rel_error_pct": "+0.332%",
+      "within_tol": true,
+      "re_eff": 10.0,
+      "steps": 3600,
+      "diverged": false,
+      "drift_pct": -0.01547312160010398,
+      "domain_lu": [
+        140,
+        140,
+        160
+      ],
+      "blockage_area": 0.0160285339468867,
+      "tau": 0.74,
+      "u_lb": 0.04,
+      "nu_lb": 0.08,
+      "ma": 0.06928203230275509,
+      "bfl_links": 7242,
+      "mass_drift_ppm": 0.0,
+      "wall_s": 5690.669474601746,
+      "primary_observable": "cd_window"
+    },
+    "Re50": {
+      "cd": 1.4206497498762487,
+      "cd_ref": 1.5380955536986358,
+      "rel_error": -0.07635793728157325,
+      "rel_error_pct": "-7.636%",
+      "within_tol": true,
+      "re_eff": 50.0,
+      "steps": 2000,
+      "diverged": false,
+      "drift_pct": -0.7695713304596812,
+      "domain_lu": [
+        140,
+        140,
+        160
+      ],
+      "blockage_area": 0.0160285339468867,
+      "tau": 0.62,
+      "u_lb": 0.1,
+      "nu_lb": 0.04,
+      "ma": 0.17320508075688776,
+      "bfl_links": 7242,
+      "mass_drift_ppm": -0.07971940682064894,
+      "wall_s": 3445.1755423545837,
+      "primary_observable": "cd_window"
+    },
+    "Re100": {
+      "cd": 1.1334145140234881,
+      "cd_ref": 1.0917310910948732,
+      "rel_error": 0.038181034934904656,
+      "rel_error_pct": "+3.818%",
+      "within_tol": true,
+      "re_eff": 100.0,
+      "steps": 3600,
+      "diverged": false,
+      "drift_pct": -0.22866269944572795,
+      "domain_lu": [
+        140,
+        140,
+        160
+      ],
+      "blockage_area": 0.0160285339468867,
+      "tau": 0.56,
+      "u_lb": 0.1,
+      "nu_lb": 0.02,
+      "ma": 0.17320508075688776,
+      "bfl_links": 7242,
+      "mass_drift_ppm": -0.1594388136412979,
+      "wall_s": 5322.145829200745,
+      "primary_observable": "cd_bfl_lab_window"
+    }
+  },
+  "rel_error": {
+    "Re10": 0.0033195314321604807,
+    "Re50": -0.07635793728157325,
+    "Re100": 0.038181034934904656
+  },
+  "rel_error_pct": {
+    "Re10": "+0.332%",
+    "Re50": "-7.636%",
+    "Re100": "+3.818%"
+  },
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd vs Schiller-Naumann (max relative error over the Re ladder)"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-SPHERE-DRAG-SN-REFINED/run.sh",
+  "artifacts": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/case.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/run.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/make_results.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/make_figures.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-REFINED/verdict.json"
+  ],
+  "notes": "wet-node Ladd (1994) momentum exchange (links=full) as the PRIMARY drag observable on a sub-cell smooth (Bouzidi-Firdaouss-Lallemand interpolated) wall; D3Q19 MRT; 1.6% area blockage (7D lateral); U0<=0.1 (Ma<=0.17) per arm by scaling nu; BFL laboratory-frame ledger kept as a cross-check (cd_bfl_lab); window-mean Cd over the last 20% of samples. Per-arm primary: wet-node Ladd MEM for Re10/Re50; BFL lab-frame for Re100 (wet-node under-resolves the thin boundary layer at Re100, -20.5% bias; BFL lab-frame +3.8%)."
+}

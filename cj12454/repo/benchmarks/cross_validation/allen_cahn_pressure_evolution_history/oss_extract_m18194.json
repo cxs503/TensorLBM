@@ -1,0 +1,212 @@
+{
+ "model": "models/multiphase/d2q9_pf_pressureEvolution",
+ "files": {
+  "Dynamics.c.Rt": {
+   "sha256": "66251f644c0704e0a1411ea490199daa9ae9ade31090424e7f2fa30910ba0de7",
+   "bytes": 13556
+  },
+  "Dynamics.R": {
+   "sha256": "d758a77e262801cc8ee98703cbd35bc6c687be072ad0d5506db5ca2a87664823",
+   "bytes": 5937
+  }
+ },
+ "license_note": "GPL-3.0; reference-only, no source text transcribed",
+ "items": {
+  "setting_W": {
+   "line": 62,
+   "text": "AddSetting(name=\"W\", default=4,    comment='Anti-diffusivity coeff')"
+  },
+  "setting_M": {
+   "line": 63,
+   "text": "AddSetting(name=\"M\", default=0.05, comment='Mobility')"
+  },
+  "setting_sigma": {
+   "line": 64,
+   "text": "AddSetting(name=\"sigma\", \t\t   comment='surface tension')"
+  },
+  "setting_Viscosity_l": {
+   "line": 68,
+   "text": "AddSetting(name=\"Viscosity_l\", omega_l='1.0/(3*Viscosity_l)', default=0.16666666, comment='kinematic viscosity')"
+  },
+  "setting_omega_l": {
+   "line": 66,
+   "text": "AddSetting(name=\"omega_l\", comment='one over relaxation time (low density fluid)')"
+  },
+  "setting_Density_h": {
+   "line": 57,
+   "text": "AddSetting(name=\"Density_h\", comment='High density')"
+  },
+  "stage_order": {
+   "line": 45,
+   "text": "AddAction(\"Iteration\", c(\"BaseIter\", \"calcPhase\"))"
+  },
+  "mrt": {
+   "line": 314,
+   "text": "M = matrix(c(...), 9, 9)  [moment rows, printed column-major]",
+   "numbers": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    -4,
+    -1,
+    -1,
+    -1,
+    -1,
+    2,
+    2,
+    2,
+    2,
+    4,
+    -2,
+    -2,
+    -2,
+    -2,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    -1,
+    0,
+    1,
+    -1,
+    -1,
+    1,
+    0,
+    -2,
+    0,
+    2,
+    0,
+    1,
+    -1,
+    -1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    -1,
+    1,
+    1,
+    -1,
+    -1,
+    0,
+    0,
+    -2,
+    0,
+    2,
+    1,
+    1,
+    -1,
+    -1,
+    0,
+    1,
+    -1,
+    1,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    -1,
+    1,
+    -1
+   ],
+   "order": "column-major (R `matrix()` fills columns)"
+  },
+  "mrt_relax": {
+   "line": 337,
+   "text": "S[7] *= 1.0/(tau+0.5);; S[8] *= 1.0/(tau+0.5);",
+   "indices": [
+    7,
+    8
+   ]
+  },
+  "csq": {
+   "line": 37,
+   "text": "c_sq = 1/3."
+  },
+  "gbar_eq": {
+   "line": 305,
+   "text": "g_bar_eq =  G[i]*rho/3.0 + w[i] * (pressure-rho/3.0)"
+  },
+  "interface_pre": {
+   "line": 306,
+   "text": "interfaceterms =  0.5*( (G[i]-w[i])*(rho_h-rho_l)/3.0 + mu*G[i]) * (GCPhi[i] - (u[0]*GPhi[0] + u[1]*GPhi[1]) )"
+  },
+  "interface_post": {
+   "line": 347,
+   "text": "interfaceterms =  ((G[i]-w[i])*(rho_h-rho_l)/3.0 + mu*G[i]) * (GMPhi[i] - (u[0]*GPhi[0] + u[1]*GPhi[1]) )"
+  },
+  "body_pre": {
+   "line": 307,
+   "text": "bodyforceterms =  0.5*G[i]*( (ex[i]-u[0])*F_b[0] + (ey[i]-u[1])*F_b[1] )"
+  },
+  "body_post": {
+   "line": 348,
+   "text": "bodyforceterms =  G[i]*( (ex[i]-u[0])*F_b[0] + (ey[i]-u[1])*F_b[1] )"
+  },
+  "velocity": {
+   "line": 263,
+   "text": "u.x = (3.0/rho) * (u.x + (0.5/3.0)*(mu*grad.x+Fb_x));"
+  },
+  "pressure": {
+   "line": 267,
+   "text": "real_t   p = <?R C(sum(f)) ?> + (Density_h-Density_l)*(grad.x*u.x + grad.y*u.y)/6.0;"
+  },
+  "mu": {
+   "line": 120,
+   "text": "mu = 4.0*(12.0*sigma/W) *(pf-PhaseField_l)*(pf-PhaseField_h)*(pf-pfavg) - (1.5*sigma*W) * lpPhi;"
+  },
+  "laplace": {
+   "line": 116,
+   "text": "real_t lpPhi = (PhaseF(1,1)+PhaseF(-1,1)+PhaseF(1,-1)+PhaseF(-1,-1) +\n\t\t\t\t4.0*(PhaseF(1,0)+PhaseF(-1,0)+PhaseF(0,1)+PhaseF(0,-1) ) -\n\t\t\t\t\t20.0*PhaseF(0,0))/6.0;"
+  },
+  "grad": {
+   "line": 155,
+   "text": "gradPhi.x = (PhaseF(1,0) - PhaseF(-1,0))/3.0 + (PhaseF(1,1) - PhaseF(-1,-1) + PhaseF(1,-1) - PhaseF(-1,1))/12.0;\n\tgradPhi.y = (PhaseF(0,1) - PhaseF(0,-1))/3.0 + (PhaseF(1,1) - PhaseF(-1,-1) + PhaseF(-1,1) - PhaseF(1,-1))/12.0;"
+  },
+  "Rc": {
+   "line": 196,
+   "text": "Rc[1] = 0.5*(PhaseF(1,0)  -PhaseF(-1,0)) ;\n\tRc[2] = 0.5*(PhaseF(0,1)  -PhaseF(0,-1)) ;\n\tRc[3] = 0.5*(PhaseF(-1,0) -PhaseF(1,0))  ;\n\tRc[4] = 0.5*(PhaseF(0,-1) -PhaseF(0,1))  ;\n\tRc[5] = 0.5*(PhaseF(1,1)  -PhaseF(-1,-1));\n\tRc[6] = 0.5*(PhaseF(-1,1) -PhaseF(1,-1)) ;\n\tRc[7] = 0.5*(PhaseF(-1,-1)-PhaseF(1,1))  ;\n\tRc[8] = 0.5*(PhaseF(1,-1) -PhaseF(-1,1)) ;"
+  },
+  "Rm": {
+   "line": 290,
+   "text": "Rm[1] = 0.25*(-PhaseF(2,0)  +5.0*PhaseF(1,0)  -3.0*PhaseF(0,0)-PhaseF(-1,0)) ;\n\tRm[2] = 0.25*(-PhaseF(0,2)  +5.0*PhaseF(0,1)  -3.0*PhaseF(0,0)-PhaseF(0,-1)) ;\n\tRm[3] = 0.25*(-PhaseF(-2,0) +5.0*PhaseF(-1,0) -3.0*PhaseF(0,0)-PhaseF(1,0))  ;\n\tRm[4] = 0.25*(-PhaseF(0,-2) +5.0*PhaseF(0,-1) -3.0*PhaseF(0,0)-PhaseF(0,1))  ;\n\tRm[5] = 0.25*(-PhaseF(2,2)  +5.0*PhaseF(1,1)  -3.0*PhaseF(0,0)-PhaseF(-1,-1)); \n\tRm[6] = 0.25*(-PhaseF(-2,2) +5.0*PhaseF(-1,1) -3.0*PhaseF(0,0)-PhaseF(1,-1)) ;\n\tRm[7] = 0.25*(-PhaseF(-2,-2)+5.0*PhaseF(-1,-1)-3.0*PhaseF(0,0)-PhaseF(1,1))  ;\n\tRm[8] = 0.25*(-PhaseF(2,-2) +5.0*PhaseF(1,-1) -3.0*PhaseF(0,0)-PhaseF(-1,1)) ;"
+  },
+  "Heq": {
+   "line": 41,
+   "text": "Heq = function( pf, n, u ) {\n          wi*((u%*%t(U))*( 1/ c_sq)+((u%*%t(U))*(u%*%t(U)))*(1/(c_sq*c_sq*2))-sum(u*u)*(1/(c_sq*2))+1)*pf+theta*wi*n%*%t(U)\n        }"
+  },
+  "theta": {
+   "line": 182,
+   "text": "real_t theta = (3.0*M) * (1.0-4.0*(pf-pfavg)*(pf-pfavg))/W;"
+  },
+  "omega_phi": {
+   "line": 357,
+   "text": "real_t omega_ph =  1.0/( 3.0 * M + 0.5);"
+  },
+  "init_profile": {
+   "line": 171,
+   "text": "PhaseF = 0.5 * (PhaseField_h + PhaseField_l)\n                   - 0.5 * (PhaseField_h - PhaseField_l) * BubbleType * tanh(2.0*(Ri - Radius)/W);\n        }"
+  },
+  "collision_phase": {
+   "line": 364,
+   "text": "C( h, h - omega_ph * ( h - Heq(pf,n,u) ) )"
+  }
+ }
+}

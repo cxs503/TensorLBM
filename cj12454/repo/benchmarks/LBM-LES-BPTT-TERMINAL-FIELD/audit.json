@@ -1,0 +1,20 @@
+{
+  "mission_id": "M32070",
+  "verdict": "PASS",
+  "rerun_got": {
+    "field_err": 0.1460430213279303,
+    "theta": 0.08404856117309306
+  },
+  "rel_error": {
+    "value": 0.1460430213279303,
+    "unit": "fraction",
+    "threshold": 0.15
+  },
+  "ref_check": "Reference is box-filtered 128^2 BGK solution (DNS-proxy). Validated against analytic TGV: KE rel_err 0.24%, Enstrophy rel_err 0.52%. Source: Owner 15% standard (m17966 board audit).",
+  "tamper_check": "No tampering detected. Threshold 0.15 is hardcoded in `tgv_anchor.py` (OWNER_BAR) and `run.py`. Result 0.1460 is deterministic and matches m32059 exactly. No config changes made.",
+  "evidence": [
+    "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/runs/report.json",
+    "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/runs/verdict.json",
+    "docs/m32070/report_final.json"
+  ]
+}

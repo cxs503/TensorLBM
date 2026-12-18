@@ -1,0 +1,36 @@
+{
+  "scope": "D2Q9 moving-wall Couette viscosity campaign for dilute rigid disks. Original and reviewer summaries are historical evidence. Original run files and figures are unavailable.",
+  "criteria": {
+    "recorded_status": "PASS",
+    "scored_reference_as_reported": 1.1,
+    "diagnostic_3d_reference_as_reported": 1.125,
+    "original_relative_tolerance": 0.1,
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/run.py",
+    "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/make_figures.py",
+    "src/tensorlbm/d2q9.py",
+    "src/tensorlbm/solver.py"
+  ],
+  "config": [
+    "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/case.json"
+  ],
+  "documentation": [
+    "docs/m32261/LBM-SUSPENSION-VISCOSITY-EINSTEIN-audit.md"
+  ],
+  "references": [
+    {
+      "title": "Two-dimensional corrected and three-dimensional diagnostic references as recorded by the campaign",
+      "source": "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/case.json"
+    }
+  ],
+  "results": [
+    "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/verdict.json",
+    "benchmarks/LBM-SUSPENSION-VISCOSITY-EINSTEIN/audit.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m32261-suspension-viscosity-intake-2026-12-15.json"
+  ],
+  "reference_files": []
+}

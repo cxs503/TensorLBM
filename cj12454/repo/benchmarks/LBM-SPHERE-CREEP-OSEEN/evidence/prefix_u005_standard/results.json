@@ -1,0 +1,102 @@
+{
+  "benchmark": "LBM-SPHERE-CREEP-OSEEN",
+  "anchor": "BENCH-LBM-SPHERE-CREEP-OSEEN",
+  "smoke": false,
+  "force_method": "momentum_exchange",
+  "mem_variant": "standard",
+  "u_lb": 0.05,
+  "cases": [
+    {
+      "case": "Re0.1_D20",
+      "Re": 0.1,
+      "D_cells": 20,
+      "lattice": "D3Q19",
+      "collision": "BGK",
+      "force_method": "momentum_exchange",
+      "mem_variant": "standard",
+      "u_lb": 0.05,
+      "u_lb_requested": 0.05,
+      "nu_lb": 10.0,
+      "tau": 30.499999999999993,
+      "Ma": 0.08660254037844385,
+      "domain_lu": [
+        80,
+        80,
+        80
+      ],
+      "total_cells": 512000,
+      "blockage_transverse": 0.25,
+      "pad_D": 1.5,
+      "steps_requested": 1200,
+      "steps_done": 1200,
+      "diverged": false,
+      "setup_s": 0.09,
+      "run_s": 261.61,
+      "ms_per_step": 218.01,
+      "ref": {
+        "Cd_Oseen": 249.00000000000003,
+        "Cd_Stokes": 240.0,
+        "Cd_SchillerNaumann": 247.4012061455429
+      },
+      "got": {
+        "Cd_MEM_window_mean": 33.99320713404776,
+        "Cd_MEM_alt_estimators": {},
+        "Cd_MEM_window_std": 0.06281825377907078,
+        "Cd_MEM_window_stability_pct": 0.18479649046162439,
+        "Cd_MEM_window_drift_pct": 0.09527843228954287,
+        "Cd_MEM_last100": 33.99320713404776,
+        "Cl_window_mean": 0.025970848565792265,
+        "n_samples": 12,
+        "first_sample_step": 100,
+        "last_sample_step": 1200
+      },
+      "output_dir": "/tmp/bg_prefix/re0.1_d20"
+    },
+    {
+      "case": "Re0.5_D20",
+      "Re": 0.5,
+      "D_cells": 20,
+      "lattice": "D3Q19",
+      "collision": "BGK",
+      "force_method": "momentum_exchange",
+      "mem_variant": "standard",
+      "u_lb": 0.05,
+      "u_lb_requested": 0.05,
+      "nu_lb": 2.0,
+      "tau": 6.499999999999998,
+      "Ma": 0.08660254037844385,
+      "domain_lu": [
+        80,
+        80,
+        80
+      ],
+      "total_cells": 512000,
+      "blockage_transverse": 0.25,
+      "pad_D": 1.5,
+      "steps_requested": 1200,
+      "steps_done": 1200,
+      "diverged": false,
+      "setup_s": 0.08,
+      "run_s": 237.3,
+      "ms_per_step": 197.749,
+      "ref": {
+        "Cd_Oseen": 57.0,
+        "Cd_Stokes": 48.0,
+        "Cd_SchillerNaumann": 52.47223781442398
+      },
+      "got": {
+        "Cd_MEM_window_mean": 21.66694586542373,
+        "Cd_MEM_alt_estimators": {},
+        "Cd_MEM_window_std": 0.3243883957233647,
+        "Cd_MEM_window_stability_pct": 1.4971579185095305,
+        "Cd_MEM_window_drift_pct": 1.2114454463902695,
+        "Cd_MEM_last100": 21.66694586542373,
+        "Cl_window_mean": -0.033298780490036636,
+        "n_samples": 12,
+        "first_sample_step": 100,
+        "last_sample_step": 1200
+      },
+      "output_dir": "/tmp/bg_prefix/re0.5_d20"
+    }
+  ]
+}

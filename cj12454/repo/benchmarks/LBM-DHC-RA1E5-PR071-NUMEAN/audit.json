@@ -1,0 +1,75 @@
+{
+  "mission_id": 29816,
+  "round": "R1-independent-review",
+  "code": "LBM-DHC-RA1E5-PR071-NUMEAN",
+  "title": "Side-heated square-cavity natural convection at Ra=1e5, Pr=0.71 vs de Vahl Davis 1983 benchmark (Nu_mean primary, u_max/v_max secondary)",
+  "verdict": "PASS",
+  "reviewed_mission": 29723,
+  "reviewed_verdict": "PASS",
+  "rerun_got": {
+    "N64": {
+      "nu": 3.9958071688691934,
+      "u_max_nd": 35.62030283685736,
+      "v_max_nd": 64.98134732672986,
+      "steps_run": 33000,
+      "t_stop": 23000,
+      "steady_triggered": true,
+      "last_drift": 7.974026412504998e-07,
+      "post_trigger_nu_move": -7.24165927001863e-06,
+      "dtype": "float64",
+      "tau": 0.6,
+      "tau_T": 0.6408450704225352,
+      "pr": 0.71,
+      "correct_mass": true,
+      "elapsed_s": 158.2
+    },
+    "N128": {
+      "nu": 4.274601978927612,
+      "u_max_nd": 34.62331324516162,
+      "v_max_nd": 66.79369728813731,
+      "steps_run": 74000,
+      "t_stop": 64000,
+      "steady_triggered": true,
+      "last_drift": 2.0447813019686123e-05,
+      "post_trigger_nu_move": 0.00023642861564621143,
+      "dtype": "float64",
+      "tau": 0.6,
+      "tau_T": 0.6408450704225352,
+      "pr": 0.71,
+      "correct_mass": false,
+      "elapsed_s": 834.9
+    }
+  },
+  "rel_error": {
+    "N64": {
+      "nu": 0.11577624056888841,
+      "u_max": 0.025930381245891816,
+      "v_max": 0.05275003896895239
+    },
+    "N128": {
+      "nu": 0.054082323760209716,
+      "u_max": 0.0027847567637782344,
+      "v_max": 0.026330943321613485
+    }
+  },
+  "tolerance_check": {
+    "spec": "Nu_mean primary rel_tol=0.15 (15%); u_max/v_max secondary at 8%",
+    "N64": {"nu": "11.58% < 15% PASS", "u_max": "2.59% < 8% PASS", "v_max": "5.28% < 8% PASS"},
+    "N128": {"nu": "5.41% < 15% PASS", "u_max": "0.28% < 8% PASS", "v_max": "2.63% < 8% PASS"},
+    "all_within": true
+  },
+  "ref_check": "Nu_mean=4.519 confirmed in 4 independent pre-existing main-branch library sources: src/tensorlbm/conjugate_thermal/cases.py:41 (DE_VAHL_DAVIS), src/tensorlbm/heat_convection_benchmarks.py:70/76, src/tensorlbm/rb_convection_validation.py:93, src/tensorlbm/thermal_verification.py:64 (all present on origin/main, NOT added by m29723). u_max=34.72 / v_max=68.60 from de Vahl Davis 1983 Table 1 p.257; literature values 34.73/68.59 (0.03%/0.015% apart, WITHHELD-grade: original PDF not machine-readable in-environment); cross-checked in docs/audit_m15466_ra1e5.md lines 20-21 and docs/REPORT_CASE_RAYLEIGH_BENARD_RA1E5.md lines 22-28. Reference values match the mission spec exactly (4.519/34.72/68.6).",
+  "tamper_check": "git diff origin/main..HEAD = 13 new files only (benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/{README.md,case.json,run.py,verdict.json,gen_figures.py,report.md,out/*,figures/*}); NO modification to any pre-existing ref constant, tolerance, or test. run.py REF={nu:4.519,u_max:34.72,v_max:68.60} matches spec verbatim; tolerance rel_tol=0.15/8% matches spec; got values are computed live from the simulation via driver.observables() (no hardcoding); design-parameter correction (tau_T=1.0->Pr=0.6 inconsistency, corrected to verified tau=0.6/tau_T=0.640845 giving Pr=0.71 exact) is documented in case.json design_notes and is a legitimate fix, not a tolerance/ref loosening.",
+  "reproducibility": "Independent re-run (cluster job cj7174, node n330, rc=0, 16 cores, ~19.5 min wall) via exact repro_cmd produced BIT-IDENTICAL results to the reviewed run (N64 nu=3.9958071688691934, N128 nu=4.274601978927612 — all 9 observables match to full fp64 precision), confirming deterministic fp64 reproduction.",
+  "convergence": "Grid-refinement convergence confirmed: Nu rel_err 11.58% (N=64) -> 5.41% (N=128); u_max 2.59% -> 0.28%; v_max 5.28% -> 2.63%. All three quantities move monotonically toward the de Vahl Davis reference with refinement. Steady-state criterion (Nu drift <1e-4/1000 steps x3 windows) triggered at 23k/64k steps with final drift ~1e-6/~2e-5.",
+  "physical_checks": "Field physicality: T in [0,1] with hot wall=1.0/cold wall=0.0 (mean exactly 1.0/0.0); rho mean=1.0; u_max_nd = u_max_lu * H/alpha (diffusion scale) verified exactly (1341.9 for N=64, 2705.1 for N=128); Pr = nu/alpha = 0.71 exact.",
+  "evidence": [
+    "cluster job cj7174 (node n330, rc=0, 16 cores, ~19.5 min) — independent re-run of exact repro_cmd",
+    "re-run out JSONs bit-identical to reviewed out JSONs (all 9 observables, full fp64)",
+    "independent rel_error computation matches verdict.json rel_error to full precision",
+    "Nu=4.519 in 4 pre-existing main-branch library files (cases.py:41, heat_convection_benchmarks.py:70/76, rb_convection_validation.py:93, thermal_verification.py:64)",
+    "git diff origin/main..HEAD = 13 new files only, no ref/tolerance/test modification",
+    "field npz physicality + diffusion-scale + Pr=0.71 exact checks"
+  ],
+  "notes": "PASS: independent review confirms the m29723 PASS verdict. All three quantities within tolerance on both grids; convergence with refinement confirmed; reference values verified against 4 independent in-repo sources; no tampering found; re-run bit-reproducible. Ecosystem friction (from reviewed run): N=128 fp64 with 8 threads + correct_mass crashed (glibc free(): corrupted unsorted chunks), mitigated by 4 threads + no-correct-mass; compute_estimate (~25 min) underestimated actual (~19.5 min wall on cluster)."
+}

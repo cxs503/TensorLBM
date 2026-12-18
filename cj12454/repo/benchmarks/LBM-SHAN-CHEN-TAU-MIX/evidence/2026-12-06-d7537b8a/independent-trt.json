@@ -1,0 +1,5 @@
+{
+ "independent_trt_worst_rel_dev": 2.0456389344620048e-15,
+ "independent_trt_worst_mass_drift": 7.753765530905641e-16,
+ "n_cases": 20
+}

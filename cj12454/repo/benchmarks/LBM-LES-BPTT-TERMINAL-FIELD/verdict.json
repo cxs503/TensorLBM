@@ -1,0 +1,28 @@
+{
+  "mission_id": "M32059",
+  "round": 1,
+  "verdict": "PASS",
+  "quantity": "terminal_relative_L2_velocity_field_error",
+  "ref": {
+    "value": 0.15,
+    "unit": "threshold (fraction)",
+    "source": "owner 15% precision standard"
+  },
+  "got": {
+    "value": 0.1460430213279303,
+    "unit": "fraction"
+  },
+  "rel_error": {
+    "value": 0.1460430213279303,
+    "unit": "fraction"
+  },
+  "tolerance": {
+    "rel_tol": 0.15,
+    "quantity": "terminal_relative_L2_velocity_field_error"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/run.py --nx_c 32 --nx_r 128 --Re 500.0 --U0 0.1 --T 200 --out runs/les_bptt_terminal.json",
+  "artifacts": [
+    "/root/tp-agent/work/m32070/benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/runs/report.json"
+  ],
+  "notes": "BPTT selected theta=0.0840. Field error 0.1460 vs threshold 0.15. PASS."
+}

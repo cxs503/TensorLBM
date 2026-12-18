@@ -1,0 +1,48 @@
+{
+  "code": "LBM-POISEUILLE-FORCE-CORRECTED",
+  "anchor": "BENCH-LBM-POISEUILLE-FORCE-CORRECTED",
+  "title": "Poiseuille 力修正——Guo 源项与间接寻址壁面",
+  "physics": "D2Q9 BGK + Guo 力项驱动平面 Poiseuille，半程反弹壁面，间接寻址 link table 测壁面剪切应力和速度剖面。",
+  "domain": "single-phase/lattice-boltzmann/channel-flow",
+  "model": {
+    "lattice": "D2Q9 BGK + Guo forcing",
+    "collision": "tensorlbm.d2q9.equilibrium + BGK single relaxation",
+    "streaming": "tensorlbm.solver.stream (periodic gather)",
+    "boundary": "no-slip wall planes at rows 0 and ny-1 via the indirect-addressing link table (half-way bounce-back), reusing benchmarks/verified/couette_poiseuille/run.py",
+    "extraction": "velocity profile u(y) vs analytic u(y)=Gx/(2*nu)*y*(H-y); wall shear tau_w = (sum over wall links of 2*x_i*f_i) / (rho * wall_length)"
+  },
+  "params": {
+    "H": 32,
+    "ny": "H + 2 (half-way bounce-back: wall planes at y=0.5 and y=ny-1.5, so H = ny-2)",
+    "nx": 8,
+    "Gx": 0.001,
+    "x": "periodic",
+    "tau": 0.8,
+    "nu_lb": 0.016667,
+    "nu_effective": "(tau-0.5)/3 = 0.1 (D2Q9 BGK standard relation; spec nu_lb=0.016667 is not self-consistent with tau=0.8, see verdict.notes)",
+    "steps": 50000,
+    "steady_criterion": "profile drift < 1e-6 over 1000 steps"
+  },
+  "ref": [
+    {
+      "unit": "fraction",
+      "value": 0.03,
+      "source": "Guo, Z., Zheng, C., & Shi, B. (2002). Discrete lattice effects on the forcing term in the lattice Boltzmann method. Physical Review E, 65(4), 046308. DOI:10.1103/PhysRevE.65.046308. Eq. (2.13): steady plane Poiseuille u(y) = Gx/(2*nu) * y * (H-y).",
+      "locator": "Eq. (2.13), Fig. 1",
+      "quantity": "velocity_profile_max_rel_err"
+    },
+    {
+      "unit": "lattice units",
+      "value": 0.016,
+      "source": "Analytical: tau_w = mu * du/dy|_wall = nu * Gx/nu * H/2 = Gx*H/2 = 0.001*32/2 = 0.016 (per wall); total shear = 2*0.016 = 0.032",
+      "locator": "Derived from Guo et al. 2002 Eq. (2.13)",
+      "quantity": "wall_shear_stress"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.03,
+    "quantity": "velocity_profile_max_rel_err"
+  },
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-POISEUILLE-FORCE-CORRECTED/run.py --H 32 --Gx 0.001 --tau 0.8 --steps 50000 --device cpu",
+  "compute_estimate": "~10 min CPU (8 threads)"
+}

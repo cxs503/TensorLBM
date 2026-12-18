@@ -1,0 +1,40 @@
+{
+  "scope": "Historical backend equivalence ladder with L0/L2 strict precision checks and an L1 comparison against the MKM-1999 DNS. Numerical evidence spans several backends. The source tree retains the report and tools while the original result bundle and figures are absent.",
+  "criteria": {
+    "historical_l1_golden_vs_dns_relative_l2": 0.31098,
+    "historical_fp32_strict_conservation": "FAIL",
+    "historical_shipped_weight_negative_control": "FAIL",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/hetero_equivalence.py",
+    "tests/test_hetero_equivalence.py",
+    "development/verification/p106w3a2_n01_backend_equivalence/l1_advance.sh",
+    "development/verification/p106w3a2_n01_backend_equivalence/make_p106w3a2_n01_figures.py",
+    "development/verification/p106w3a2_n01_backend_equivalence/render_p106w3a2_n01_report.py",
+    "development/verification/p106w3a2_n01_backend_equivalence/run_p106w3a2_n01_equivalence.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/P106W3A2_N01_BACKEND_EQUIVALENCE_LADDER.md"
+  ],
+  "reference_files": [],
+  "references": [
+    "Moser, Kim and Mansour (1999) channel DNS profiles as cited in the report."
+  ],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/p106-backend-equivalence-toolchain-2026-12-07.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The historical report is tracked, and the original raw records, checkpoints and plots are absent.",
+    "missing_original_results": [
+      "artifacts/p106w3a2_n01/inventory.json",
+      "artifacts/p106w3a2_n01/l0.json",
+      "artifacts/p106w3a2_n01/l0/golden_cpu_fp64_serial.npz",
+      "figures/p106w3a2_n01/fig1_l0_ladder.png",
+      "figures/p106w3a2_n01/fig2_l1_profiles.png",
+      "figures/p106w3a2_n01/fig3_pareto.png"
+    ]
+  }
+}

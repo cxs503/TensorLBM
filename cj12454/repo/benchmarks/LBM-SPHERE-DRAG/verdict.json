@@ -1,0 +1,46 @@
+{
+  "mission_id": 30460,
+  "round": 1,
+  "verdict": "FAIL",
+  "ref": {
+    "Cd_Re10": 4.151066,
+    "Cd_Re50": 1.538096,
+    "Cd_Re100": 1.091731
+  },
+  "got": {
+    "Cd_Re10": 4.152308023503348,
+    "Cd_Re50": null,
+    "Cd_Re100": null
+  },
+  "rel_error": {
+    "Cd_Re10": 0.000299,
+    "Cd_Re50": null,
+    "Cd_Re100": null
+  },
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-SPHERE-DRAG/run.py --Re 10,50,100 --D 40,60,80 --method mem --out runs/LBM-SPHERE-DRAG",
+  "artifacts": [
+    "benchmarks/LBM-SPHERE-DRAG/case.json",
+    "benchmarks/LBM-SPHERE-DRAG/run.py",
+    "benchmarks/LBM-SPHERE-DRAG/make_verdict.py",
+    "benchmarks/LBM-SPHERE-DRAG/merge_results.py",
+    "tests/test_sphere_drag_case_config.py",
+    "runs/LBM-SPHERE-DRAG/results.json",
+    "runs/LBM-SPHERE-DRAG/diag_all/cj8180/repo/runs/LBM-SPHERE-DRAG/diag_all/re10_d40/forces.csv",
+    "runs/LBM-SPHERE-DRAG/j2b/cj8260/repo/runs/LBM-SPHERE-DRAG/j2b/re50_d60/forces.csv",
+    "runs/LBM-SPHERE-DRAG/j3b/cj8261/repo/runs/LBM-SPHERE-DRAG/j3b/re100_d80/forces.csv"
+  ],
+  "notes": "Re=50: NOT CONVERGED (n_samples=150 < 200; 2h cluster timeout caps steps at ~1769; needs ~4800+ steps for transient decay) Re=100: NOT CONVERGED (n_samples=60 < 200; 2h cluster timeout caps steps at ~635; needs ~6400+ steps for transient decay) R1 修正 (m30460)：显式 pad=1.5 (blockage 33%->25%) 消除 Stokes 区壁面效应。诊断运行 (mem_variant=all) 证实 standard MEM 在 25% blockage 下 Cd=4.15231 (+0.03% vs ref 4.151066)，与 bg_sub 一致；wet_node/pair/galilean 变体偏置更大 (+21%/+21%/+45%)，弃用。Re=50/100 因 2h 集群超时无法收敛（需 4800/6400+ 步），honest-FAIL。 ref 核对: spec 原值 41.52 (Re=10) 为 10 倍小数点错位，核对值 4.151066；spec 原值 24.0 为 Stokes 极限 (Re->0)，不对应任一案例 Re，弃用。Schiller-Naumann: Cd=24/Re*(1+0.15*Re^0.687), Clift/Grace/Weber 1978 Ch.2。",
+  "fail_stage": "cluster_timeout_2h",
+  "failure_reason": "Re=10 PASS (+0.03%)；Re=50/100 因 2h 集群超时无法收敛（需 4800/6400+ 步，超时上限 ~1769/635 步）",
+  "cluster_jobs": {
+    "cj8152": "Re=10 D=40 pad=1.5 wet_node, succeeded 82.9min (superseded by diagnostic)",
+    "cj8180": "Re=10 D=40 pad=1.5 mem_variant=all (diagnostic), succeeded 103.2min",
+    "cj8206": "Re=50 D=60 pad=1.5 standard 5250 steps, FAILED at 120.2min (2h timeout)",
+    "cj8260": "Re=50 D=60 pad=1.5 standard 1500 steps, succeeded 101.9min (NOT converged)",
+    "cj8261": "Re=100 D=80 pad=1.5 standard 600 steps, succeeded 91.1min (NOT converged)"
+  }
+}

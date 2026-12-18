@@ -1,0 +1,62 @@
+{
+  "scope": "Historical P218-N06 rarefied planar slip-flow ladder, with the published report, postprocessing tools and maintained solver. The original machine-written results and figures were not recovered.",
+  "criteria": {
+    "current_scientific_acceptance": "not_evaluated",
+    "historical_reported_verdicts": {
+      "C1": "FAIL",
+      "C2": "PASS",
+      "C3": "PASS",
+      "C4": "PASS",
+      "C5": "FAIL"
+    },
+    "historical_failed_gates": {
+      "C1": {
+        "observed_absolute_relative_error_percent": [
+          13.69,
+          8.37
+        ],
+        "limit_percent": 5
+      },
+      "C5": {
+        "observed_absolute_relative_error_percent": 47.27,
+        "limit_percent": 15,
+        "Kn": 1
+      }
+    }
+  },
+  "source": [
+    "src/tensorlbm/rarefied/knudsen.py",
+    "src/tensorlbm/rarefied/bgk_slab.py",
+    "src/tensorlbm/rarefied/dsmc_slab.py",
+    "src/tensorlbm/rarefied/ladder.py",
+    "development/verification/p218_n06_rarefied_slip/rarefied_ladder_figures.py",
+    "development/verification/p218_n06_rarefied_slip/rarefied_ladder_report.py",
+    "tests/test_rarefied_ladder.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/P218-N06_rarefied_slip_ladder.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/p218-n06-rarefied-slip-toolchain-2026-12-08.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "Neither current main, the current draft base, nor the imported historical snapshot contains the original ladder JSON or photographs. The available report records the original measurements.",
+    "missing_original_results": [
+      "artifacts/P218-N06/ladder.json",
+      "artifacts/P218-N06/figures/fig1_couette_profiles.png",
+      "artifacts/P218-N06/figures/fig2_slip_length.png",
+      "artifacts/P218-N06/figures/fig3_flow_rate.png",
+      "artifacts/P218-N06/figures/fig4_knudsen_layer.png",
+      "artifacts/P218-N06/figures/fig5_fm_degeneration.png",
+      "runs/P218-N06_ladder/ladder.json",
+      "runs/P218-N06_ladder/figures/fig1_couette_profiles.png",
+      "runs/P218-N06_ladder/figures/fig2_slip_length.png",
+      "runs/P218-N06_ladder/figures/fig3_flow_rate.png",
+      "runs/P218-N06_ladder/figures/fig4_knudsen_layer.png",
+      "runs/P218-N06_ladder/figures/fig5_fm_degeneration.png"
+    ]
+  }
+}

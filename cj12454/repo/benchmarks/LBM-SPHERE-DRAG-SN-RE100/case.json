@@ -1,0 +1,61 @@
+{
+  "code": "LBM-SPHERE-DRAG-SN-RE100",
+  "title": "球绕流 Re=100 阻力系数——Schiller-Naumann 关联对标",
+  "mission_id": 30330,
+  "round": 3,
+  "physics": "D3Q19 BGK + BFL 光滑壁面 + wet-node Ladd MEM 力估计，球 Re=100（D=40/D=60 两档），对标 Schiller-Naumann 关联 Cd=24/Re*(1+0.15*Re^0.687)。",
+  "params": {
+    "D": [40, 60],
+    "Re": 100,
+    "tau": 0.55,
+    "u_in": 0.02,
+    "nu_lb": 0.002,
+    "steps": 16000,
+    "domain": "80x80x80",
+    "extrap": "none",
+    "lattice": "D3Q19",
+    "collision": "BGK",
+    "domain_note": "2D x 2D x 2D (40D each direction), far-field BC, BFL interpolated smooth wall",
+    "mem_variant": "bg_sub",
+    "force_method": "momentum_exchange_wet_node"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.09,
+      "source": "Schiller, L., & Naumann, A. (1933). Über die grundlegende Berechnung der durch Strömungswiderstand charakterisierten Strömung. Chemie-Ingenieur-Technik, 5(6), 318-326. Re=100: Cd=24/100*(1+0.15*100^0.687)=1.09.",
+      "locator": "Schiller-Naumann 1933, Eq. (1); cross-checked: Clift, Grace & Weber (1978) Fig. 2.4, Re=100 point",
+      "quantity": "Cd (total drag coefficient)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd (total drag coefficient)"
+  },
+  "param_audit": {
+    "reference_verified": {
+      "value": 1.0917310910948732,
+      "formula": "24/100*(1+0.15*100^0.687)",
+      "status": "OK — 与 spec 的 1.09 一致（四舍五入）",
+      "cross_checks": {
+        "schiller_naumann_0681": 1.0685190542670633,
+        "clift_gauvin": 1.1092345787735252
+      }
+    },
+    "param_inconsistencies": [
+      {
+        "field": "tau/nu_lb/u_in",
+        "issue": "tau=0.55 → nu_lb=(tau-0.5)/3=0.01667，与 spec 的 nu_lb=0.002 矛盾；且 Re=u_in*D/nu_lb：0.02*40/0.002=400（非 100），0.02*40/0.01667=48（非 100）",
+        "correction": "以 Re=100 为锚：u_lb=0.05, D=40→tau=0.56 (nu=0.02), D=60→tau=0.59 (nu=0.03)，即仓内已验证 W8-A 配置（re_eff=100.0）",
+        "source": "benchmarks/verified/sphere_re100/w8a/result.json"
+      },
+      {
+        "field": "domain",
+        "issue": "80x80x80 = 2D×2D×2D，球心距壁仅 1D（0.5D 到表面），堵塞率 πR²/(ny·nz)=19.6%，远场 BC 过近",
+        "correction": "采用仓内已验证大域 lat3.0/up3.0/down4.0（D=40: 280×280×320，堵塞 1.6%；D=60: 420×420×480）",
+        "source": "benchmarks/verified/sphere_re100/w8a/result.json"
+      }
+    ],
+    "note": "设计值有误以核对值为准（任务流程第 0 步）；本 case.json 保留机器入表原值，verdict.notes 记录原值→核对值"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "scope": "D2Q9 SC-MCMP stratified Poiseuille flow with 25 and 33 wall-normal nodes.",
+  "criteria": {
+    "relative_mixture_flow_rate_error_max": 0.1,
+    "relative_interface_position_error_max": 0.1,
+    "spurious_velocity_diagnostic_target": 0.005,
+    "equilibrium_used": "self"
+  },
+  "source": [
+    "benchmarks/LBM-MCMP-POISEUILLE-QREF/run.py",
+    "benchmarks/LBM-MCMP-POISEUILLE-QREF/independent_ref_check.py",
+    "benchmarks/verified/mcmp_stratified_poiseuille/run_sweep.py"
+  ],
+  "config": [
+    "benchmarks/LBM-MCMP-POISEUILLE-QREF/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-MCMP-POISEUILLE-QREF/README.md"
+  ],
+  "reference_files": [
+    "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py",
+    "benchmarks/LBM-MCMP-POISEUILLE-QREF/independent_ref_check.json",
+    "docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md"
+  ],
+  "results": [
+    "benchmarks/LBM-MCMP-POISEUILLE-QREF/verdict.json",
+    "benchmarks/LBM-MCMP-POISEUILLE-QREF/audit.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m32334-m32336-m32343-intake-2026-12-15.json"
+  ]
+}

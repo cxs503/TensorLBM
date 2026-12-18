@@ -1,0 +1,33 @@
+{
+  "scope": "Historical coarse D3Q27/D3Q19 comparison, with driver-declared Reynolds number mismatch against Ghia Re=400; actual new path replay not formal scientific acceptance.",
+  "criteria": {
+    "historical_scope": "coarse-lattice comparison only; no new acceptance",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/cavity-lattice-comparison-history/generate_cavity_artifacts.py",
+    "src/tensorlbm/lid_driven_cavity_3d.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/cavity_lattice_comparison_history/README.md"
+  ],
+  "reference_files": [],
+  "references": [
+    "Ghia Re=400 data embedded in original driver; coarse comparison conditions differ."
+  ],
+  "results": [
+    "benchmarks/cavity_lattice_comparison_history/evidence/migration-replay-2026-12-02/results.json"
+  ],
+  "evidence": [
+    "benchmarks/cavity_lattice_comparison_history/evidence/migration-replay-2026-12-02/cavity_error_comparison.png",
+    "benchmarks/cavity_lattice_comparison_history/evidence/migration-replay-2026-12-02/cavity_u_profile.png",
+    "benchmarks/cavity_lattice_comparison_history/evidence/migration-replay-2026-12-02/cavity_v_profile.png",
+    "docs/architecture/migrations/offline-dam-break-and-figure-handoff-2026-12-02.json",
+    "development/verification/dam-break-mm-reference-history/migration-path-replay.json.gz"
+  ],
+  "missing_original_artifacts": [
+    "artifacts/cavity_3d_comparison/results.json"
+  ],
+  "fresh_output_provenance": "actual path replay, not historical artifact recovery"
+}

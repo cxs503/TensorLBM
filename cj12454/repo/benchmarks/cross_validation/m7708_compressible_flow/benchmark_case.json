@@ -1,0 +1,40 @@
+{
+  "scope": "Historical m7708 compressible-flow report and renderer. The report retains its published URL.",
+  "criteria": {
+    "historical_partial_criteria": [
+      "drag divergence",
+      "shock position",
+      "grid convergence"
+    ],
+    "historical_test_record": {
+      "passed": 26,
+      "total": 38
+    },
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/m7708_compressible_flow/generate_m7708_figures.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/m7708_verification_report.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/compressible-report-renderers-2026-12-09.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The historical bundle and referenced PNGs are absent from the tracked tree. The analytic renderer compatibility probe is recorded separately.",
+    "missing_original_results": [
+      "artifacts/m7708/figures.json"
+    ],
+    "missing_original_figures": [
+      "artifacts/m7708/naca0012_geometry.png",
+      "artifacts/m7708/lift_curve_slope.png",
+      "artifacts/m7708/oblique_shock_theta_beta_M.png",
+      "artifacts/m7708/ackeret_sonic_boom.png",
+      "artifacts/m7708/verification_summary.png"
+    ]
+  }
+}

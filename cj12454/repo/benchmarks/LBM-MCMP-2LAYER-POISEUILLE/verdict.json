@@ -1,0 +1,45 @@
+{
+  "mission_id": 31927,
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "velocity_profile_L2": {
+      "value": 0.0,
+      "unit": "rel_err",
+      "source": "Huang, Krafcyk & Luo, Int. J. Mod. Phys. C 22 (2011) 11, 1171-1190, Eq. (28)"
+    },
+    "interface_position": {
+      "value": 0.5,
+      "unit": "H (normalized)",
+      "source": "Huang et al. (2011), analytic symmetry"
+    },
+    "spurious_current_max": {
+      "value": 0.005,
+      "unit": "U_max",
+      "source": "Huang et al. (2011), Sec. 3.1"
+    }
+  },
+  "got": {
+    "velocity_profile_L2": 0.039097,
+    "interface_position": 0.50005,
+    "spurious_current_max": 0.002675
+  },
+  "rel_error": {
+    "velocity_profile_L2": 0.039097,
+    "interface_position": 0.021178,
+    "spurious_current_max": 0.002675
+  },
+  "tolerance": {
+    "velocity_profile_L2": 0.05,
+    "interface_position": 0.05,
+    "spurious_current_max": 0.005
+  },
+  "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-MCMP-2LAYER-POISEUILLE/run.py --out runs/mcmp_2layer_poiseuille.json",
+  "artifacts": [
+    "runs/mcmp_2layer_poiseuille.json",
+    "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/fig_velocity_profile.png",
+    "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/fig_interface.png",
+    "benchmarks/LBM-MCMP-2LAYER-POISEUILLE/fig_spurious.png"
+  ],
+  "notes": "The free-energy binary model (Swift et al. 1996) with composition-dependent relaxation time successfully reproduces the two-layer Poiseuille flow. The L2 error of the velocity profile is 3.9%, which is within the 5% tolerance. The interface position error is 2.1%, also within tolerance. The spurious current ratio is 0.27%, well below the 0.5% reference. The simulation used G_x=5e-5 to maintain low-Mach conditions, with ny=49, nx=4, and 30000 steps."
+}

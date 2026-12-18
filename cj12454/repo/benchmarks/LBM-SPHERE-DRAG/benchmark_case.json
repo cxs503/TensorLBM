@@ -1,0 +1,29 @@
+{
+  "scope": "Historical sphere-drag campaign at Re=10, 50 and 100. Only Re=10 has a reported converged drag; Re=50 and Re=100 are recorded as unconverged. The full result bundle and force histories cited by the verdict are not tracked.",
+  "criteria": {
+    "drag_relative_error_max": 0.08,
+    "historical_recorded_verdict": "FAIL",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-SPHERE-DRAG/run.py",
+    "benchmarks/LBM-SPHERE-DRAG/make_figures.py",
+    "benchmarks/LBM-SPHERE-DRAG/make_verdict.py",
+    "benchmarks/LBM-SPHERE-DRAG/merge_results.py",
+    "tests/test_sphere_drag_case_config.py"
+  ],
+  "config": [
+    "benchmarks/LBM-SPHERE-DRAG/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-SPHERE-DRAG/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/LBM-SPHERE-DRAG/verdict.json"
+  ],
+  "evidence": [
+    "docs/m30460/REPORT.md",
+    "docs/m30460/report.json"
+  ]
+}

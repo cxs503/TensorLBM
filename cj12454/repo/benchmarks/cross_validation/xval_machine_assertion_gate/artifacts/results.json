@@ -1,0 +1,218 @@
+{
+  "anchor": "XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS",
+  "cases_mode": "fast",
+  "owner_standard": 0.15,
+  "all_passed": true,
+  "results": [
+    {
+      "case": "poiseuille_2d_H16",
+      "category": "analytical",
+      "external_anchor": "Poiseuille flow: u(y) = g/(2\u03bd) y(H-y); Guo forcing: Guo et al. (2002) Phys. Rev. E 65, 046308",
+      "params": {
+        "H": 16,
+        "tau": 0.8,
+        "force": 1e-05,
+        "steps": 5000,
+        "bc": "no_slip",
+        "forcing": "guo"
+      },
+      "passed": true,
+      "metrics": {
+        "eps_inf": 0.003607843111901292,
+        "eps_L2": 0.004920911776990592,
+        "mass_drift": 3.0808688933348094e-13
+      },
+      "thresholds": {
+        "eps_inf": 0.02,
+        "eps_L2": 0.02,
+        "mass_drift": 1e-08
+      },
+      "details": {
+        "eps_inf": {
+          "ref": 0.0,
+          "new": 0.003607843111901292,
+          "rel_err": 0.003607843111901292
+        },
+        "eps_L2": {
+          "ref": 0.0,
+          "new": 0.004920911776990592,
+          "rel_err": 0.004920911776990592
+        },
+        "mass_drift": {
+          "ref": 0.0,
+          "new": 3.0808688933348094e-13,
+          "rel_err": 3.0808688933348094e-13
+        }
+      },
+      "state_hash": "c8acf2cc9ab91154a3f58051cd54e86abcfda532b1ea3ab33094f7338651188d",
+      "elapsed_s": 3.46
+    },
+    {
+      "case": "womersley_alpha5",
+      "category": "analytical",
+      "external_anchor": "Womersley, J.R. (1955). J. Physiol. 127:553; Sexl (1930) parallel-plate oscillatory flow",
+      "params": {
+        "alpha": 5.0,
+        "H": 59,
+        "tau": 0.8,
+        "u_peak": 0.03,
+        "measure_periods": 4
+      },
+      "passed": true,
+      "metrics": {
+        "amplitude_rel_pct": 0.0003862871004502999,
+        "phase_rel_pct": 0.0008713895701648167
+      },
+      "thresholds": {
+        "amplitude_rel_pct": 0.15,
+        "phase_rel_pct": 0.15
+      },
+      "details": {
+        "amplitude_rel_pct": {
+          "ref": 0.0,
+          "new": 0.0003862871004502999,
+          "rel_err": 0.0003862871004502999
+        },
+        "phase_rel_pct": {
+          "ref": 0.0,
+          "new": 0.0008713895701648167,
+          "rel_err": 0.0008713895701648167
+        }
+      },
+      "state_hash": "90a29ac343f80d0e0ec9fc78828908075301c3426680851ba92f92b6c9c308e6",
+      "elapsed_s": 85.56
+    },
+    {
+      "case": "two_component_sc_layered_poiseuille",
+      "category": "analytical",
+      "external_anchor": "Shan & Chen (1993) PRE 47:1815; Martys & Chen (1996) PRE 53:743; Kupershtokh (2004) EDM forcing; exact layered Poiseuille solution",
+      "params": {
+        "ny": 24,
+        "nx": 1,
+        "tau_a": 0.8,
+        "tau_b": 1.0,
+        "G": 2.5,
+        "g_x": 5e-05,
+        "steps": 3000,
+        "nu_ratio": 1.67
+      },
+      "passed": true,
+      "metrics": {
+        "eps_inf": 0.09970136054860455,
+        "eps_l2_rel": 0.07919596850584418,
+        "u_peak_err": 0.041133956013767084,
+        "Q_err": 0.030576594925939324
+      },
+      "thresholds": {
+        "eps_inf": 0.15,
+        "eps_l2_rel": 0.15,
+        "u_peak_err": 0.15,
+        "Q_err": 0.15
+      },
+      "details": {
+        "eps_inf": {
+          "ref": 0.0,
+          "new": 0.09970136054860455,
+          "rel_err": 0.09970136054860455
+        },
+        "eps_l2_rel": {
+          "ref": 0.0,
+          "new": 0.07919596850584418,
+          "rel_err": 0.07919596850584418
+        },
+        "u_peak_err": {
+          "ref": 0.0,
+          "new": 0.041133956013767084,
+          "rel_err": 0.041133956013767084
+        },
+        "Q_err": {
+          "ref": 0.0,
+          "new": 0.030576594925939324,
+          "rel_err": 0.030576594925939324
+        }
+      },
+      "state_hash": "bdb15263987dde47e69324c44f1e3ab6f41ede154d94257b631d5176787793d1",
+      "elapsed_s": 17.74
+    },
+    {
+      "case": "poiseuille_2d_H16_bitwise",
+      "category": "benchmark",
+      "external_anchor": "joconnor22/LIFE bitwise-refdata-regression-plus-benchmark-cases; Poiseuille flow: u(y) = g/(2\u03bd) y(H-y); Guo et al. (2002) Phys. Rev. E 65, 046308",
+      "params": {
+        "H": 16,
+        "tau": 0.8,
+        "force": 1e-05,
+        "steps": 5000,
+        "bc": "no_slip",
+        "forcing": "guo",
+        "criterion": "bitwise (SHA-256 of f)"
+      },
+      "passed": true,
+      "metrics": {
+        "eps_inf": 0.003607843111901292,
+        "eps_L2": 0.004920911776990592,
+        "mass_drift": 3.0808688933348094e-13
+      },
+      "thresholds": {
+        "eps_inf": 0.02,
+        "eps_L2": 0.02,
+        "mass_drift": 1e-08
+      },
+      "details": {
+        "eps_inf": {
+          "ref": 0.0,
+          "new": 0.003607843111901292,
+          "rel_err": 0.003607843111901292
+        },
+        "eps_L2": {
+          "ref": 0.0,
+          "new": 0.004920911776990592,
+          "rel_err": 0.004920911776990592
+        },
+        "mass_drift": {
+          "ref": 0.0,
+          "new": 3.0808688933348094e-13,
+          "rel_err": 3.0808688933348094e-13
+        }
+      },
+      "state_hash": "c8acf2cc9ab91154a3f58051cd54e86abcfda532b1ea3ab33094f7338651188d",
+      "elapsed_s": 3.43
+    },
+    {
+      "case": "lid_cavity_re100_n33_bitwise",
+      "category": "benchmark",
+      "external_anchor": "joconnor22/LIFE bitwise-refdata-regression-plus-benchmark-cases; Ghia, U., Ghia, K.N., & Shin, C.T. (1982). J. Comp. Phys. 48(3), 387-411",
+      "params": {
+        "Re": 100,
+        "n": 33,
+        "u_lid": 0.1,
+        "max_steps": 3000,
+        "bc": "Zou-He lid + bounce-back walls",
+        "criterion": "bitwise (SHA-256 of f)"
+      },
+      "passed": true,
+      "metrics": {
+        "l2_u": 0.024736057291973465,
+        "l2_v": 0.058742409375683584
+      },
+      "thresholds": {
+        "l2_u": 0.15,
+        "l2_v": 0.15
+      },
+      "details": {
+        "l2_u": {
+          "ref": 0.0,
+          "new": 0.024736057291973465,
+          "rel_err": 0.024736057291973465
+        },
+        "l2_v": {
+          "ref": 0.0,
+          "new": 0.058742409375683584,
+          "rel_err": 0.058742409375683584
+        }
+      },
+      "state_hash": "7607231ca05f94a9a10dd278894341b420f79764a0f025844d3b6f04a0214ceb",
+      "elapsed_s": 10.38
+    }
+  ]
+}

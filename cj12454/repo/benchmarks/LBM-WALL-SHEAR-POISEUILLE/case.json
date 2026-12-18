@@ -1,0 +1,47 @@
+{
+  "code": "LBM-WALL-SHEAR-POISEUILLE",
+  "anchor": "BENCH-LBM-WALL-SHEAR-POISEUILLE",
+  "title": "Single-component forced plane Poiseuille: wall shear stress via link-table momentum exchange vs analytic tau_w=gH/2",
+  "physics": "A single-component D2Q9 BGK+Guo plane channel (height H, x-periodic) driven by a uniform body force g; the wall shear stress tau_w measured by summing 2*c_i*f_i over the wall links in the indirect-addressing link table is compared with the analytic steady Poiseuille wall shear tau_w = g*H/2.",
+  "domain": "single-phase/lattice-boltzmann/channel-flow",
+  "model": {
+    "lattice": "D2Q9 BGK + Guo forcing",
+    "collision": "tensorlbm.d2q9.equilibrium + BGK single relaxation",
+    "streaming": "tensorlbm.solver.stream (periodic gather)",
+    "boundary": "no-slip wall planes at rows 0 and ny-1 via the indirect-addressing link table (half-way bounce-back), reusing benchmarks/verified/couette_poiseuille/run.py",
+    "extraction": "tau_w = (sum over wall links of 2*c_i*f_i) / (rho * wall_length); report tau_w for H=8 and H=16"
+  },
+  "params": {
+    "H": [8, 16],
+    "ny": "H + 2 (half-way bounce-back: wall planes at y=0.5 and y=ny-1.5, so H = ny-2)",
+    "nx": 8,
+    "g": 1e-05,
+    "x": "periodic",
+    "tau": 0.8,
+    "nu": 0.1,
+    "steps": 20000,
+    "steady_criterion": "profile drift < 1e-6 over 1000 steps"
+  },
+  "ref": [
+    {
+      "unit": "lattice units (rho*u^2)",
+      "value": 4e-05,
+      "source": "steady plane Poiseuille under uniform body force g: momentum balance gives a linear shear-stress profile tau(y)=g*(y-H/2), so the wall shear is tau_w=g*H/2. With g=1e-5, H=8: tau_w=1e-5*8/2=4e-5. Verified in-environment (independently re-derived, not transcribed).",
+      "locator": "analytic tau_w=g*H/2 with g=1e-5, H=8 -> 4.0e-05 (recomputed, not transcribed)",
+      "quantity": "tau_w (wall shear stress, H=8)"
+    },
+    {
+      "unit": "lattice units (rho*u^2)",
+      "value": 8e-05,
+      "source": "same analytic momentum balance tau_w=g*H/2. With g=1e-5, H=16: tau_w=1e-5*16/2=8e-5. Verified in-environment (independently re-derived, not transcribed).",
+      "locator": "analytic tau_w=g*H/2 with g=1e-5, H=16 -> 8.0e-05 (recomputed, not transcribed)",
+      "quantity": "tau_w (wall shear stress, H=16)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "tau_w (both H rungs)"
+  },
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-WALL-SHEAR-POISEUILLE/run.py --H 8 --H2 16 --g 1e-5 --steps 20000 --out runs/wall_shear_poiseuille",
+  "compute_estimate": "~5 min CPU (2D channel, H=8/16, short steady-state run)"
+}

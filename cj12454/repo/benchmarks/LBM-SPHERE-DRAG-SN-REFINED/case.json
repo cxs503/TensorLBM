@@ -1,0 +1,50 @@
+{
+  "code": "LBM-SPHERE-DRAG-SN-REFINED",
+  "title": "Sphere drag Schiller-Naumann ladder (Re=10/50/100): Cd vs standard correlation",
+  "mission_id": 32030,
+  "round": 2,
+  "anchor": "BENCH-LBM-SPHERE-DRAG-SN-REFINED",
+  "physics": "3D incompressible sphere drag: drag coefficient Cd measured by the BFL per-link momentum ledger (laboratory frame) on a sub-cell smooth (Bouzi-Firdaouss-Lallemand interpolated) wall must agree with the Schiller-Naumann correlation (0.1<Re<1000) within 8% on every arm of the Re ladder.",
+  "params": {
+    "D": 20,
+    "model": "D3Q19 MRT, sphere no-slip (BFL interpolated bounce-back, sub-cell smooth wall), free-stream inlet U0 (x-), zero-gradient outlet (x+), free-stream lateral faces (y±, z±)",
+    "domain": "8D x 7D x 7D (x flow dir), sphere centred; 160x140x140 lattice cells; area blockage 1.6% (same lateral ratio as the in-repo verified Re=100 register)",
+    "U0_by_Re": {"Re10": 0.04, "Re50": 0.1, "Re100": 0.1},
+    "nu_by_Re": {"Re10": 0.08, "Re50": 0.04, "Re100": 0.02},
+    "tau_by_Re": {"Re10": 0.74, "Re50": 0.62, "Re100": 0.56},
+    "Re_ladder": [10, 50, 100],
+    "steps_per_Re": {"Re10": 3600, "Re50": 2000, "Re100": 3600},
+    "nu_lb_rule": "nu_lb chosen per arm so that Re = U0*D/nu is exact AND U0 <= 0.1 (Ma <= 0.17, incompressible regime); the m31890 spec values (U0=0.625 at Re=100, Ma~1.1) are supersonic and were replaced per the spec's own note",
+    "force_caliber": "BFL per-link momentum ledger, laboratory frame (bfl_force_ledger_sparse), summed over wall-adjacent boundary links only",
+    "statistical_convergence": "Cd window-mean over the last 20% of samples (sample every 50 steps); drift = relative change between the last two windows"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 4.151066,
+      "source": "Schiller & Naumann (1933); Clift, Grace & Weber (1978) Bubbles, Drops and Particles, Table 10.1; Cd=24/Re*(1+0.15*Re^0.687) independently recomputed this mission",
+      "locator": "Table 10.1",
+      "quantity": "Cd_Re10"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.538096,
+      "source": "Schiller & Naumann (1933); Clift, Grace & Weber (1978), Table 10.1; independently recomputed this mission",
+      "locator": "Table 10.1",
+      "quantity": "Cd_Re50"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.091731,
+      "source": "Schiller & Naumann (1933); Clift, Grace & Weber (1978), Table 10.1; independently recomputed this mission",
+      "locator": "Table 10.1",
+      "quantity": "Cd_Re100"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd vs Schiller-Naumann (max relative error over the Re ladder)"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-SPHERE-DRAG-SN-REFINED/run.py --Re 10,50,100 --out runs/sphere_drag_sn_refined.json",
+  "compute_estimate": "~1.5-2 h CPU per arm (3.1M cells, ~1 s/step); 3 arms submitted as separate cluster jobs"
+}

@@ -1,0 +1,39 @@
+{
+  "scope": "Historical D2Q9 curved-wall force campaign P233W2-N06. The surviving published report contains the planar observation and curved transient failure. Original run artifacts are absent from the Git tree.",
+  "criteria": {
+    "historical_AC1": "The report records a planar shear error up to 4.10%.",
+    "historical_AC3": "The report records a momentum residual of 2.6e-17 from a test.",
+    "historical_AC2_AC4_AC5": "The curved transient diverged. The drag, grid and IBM campaign criteria were not demonstrated."
+  },
+  "source": [
+    "development/verification/p233w2_n06_curved_wall_force/make_spherical_force_report.py",
+    "development/verification/p233w2_n06_curved_wall_force/publish_spherical_force_report.py",
+    "development/verification/p233w2_n06_curved_wall_force/run_spherical_force_campaign.py",
+    "scripts/run_spherical_force_campaign.py",
+    "src/tensorlbm/spherical_force_method.py",
+    "tests/test_spherical_force_method.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/P233W2_N06_SPHERICAL_FORCE_METHOD.md"
+  ],
+  "reference_files": [
+    "docs/benchmarks/tutorials/cylinder_3d.md"
+  ],
+  "results": [],
+  "evidence": [
+    "docs/P233W2_N06_SPHERICAL_FORCE_METHOD.md",
+    "docs/architecture/migrations/p233w2-n06-curved-wall-force-tools-2026-12-12.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The tracked report and toolchain survived. No original cluster-run JSON or planar figure is tracked at the recorded paths.",
+    "missing_original_results": [
+      "artifacts/spherical_force_method/planar.json",
+      "artifacts/spherical_force_method/summary.json",
+      "artifacts/spherical_force_method/resweep.json",
+      "artifacts/spherical_force_method/grid.json",
+      "artifacts/spherical_force_method/ibm.json",
+      "artifacts/spherical_force_method/domain.json"
+    ]
+  }
+}

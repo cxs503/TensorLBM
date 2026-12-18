@@ -1,0 +1,85 @@
+{
+  "mission_id": 32379,
+  "audited_mission_id": 32365,
+  "anchor": "BENCH-LBM-ADDED-MASS-PBOX-R8",
+  "verdict": "FAIL",
+  "fail_stage": "acceptance_criterion_vs_spec_reference",
+  "failure_reason": "Independent rerun of the spec command reproduces C_a(E2, D_halfway)=1.2779743452. Against the reference declared in the task specification (C_a=1.0, unbounded inviscid potential flow, Lamb art.92 / Landau-Lifshitz §11) with rel_tol=0.15, the relative error is 0.2780 (27.80%) > 15% -> FAIL. The predecessor mission 32365 claimed PASS only after rewriting case.json pass_rule and the reference from 1.0 to an unsourced 'corrected reference' 1.1908; that is reference tampering and is rejected.",
+  "spec": {
+    "ref_value": 1.0,
+    "quantity": "C_a (added-mass coefficient)",
+    "source": "exact inviscid potential flow (doublet); Lamb, Hydrodynamics art.92 / Landau-Lifshitz Fluid Mechanics §11",
+    "tolerance_rel": 0.15
+  },
+  "rerun": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 python3 benchmarks/LBM-ADDED-MASS-PBOX-R8/run.py --R 8 --L 128 --steps 5000 --threads 4 --out runs/added_mass_r8.json",
+    "wall_s": 71.35,
+    "n_steps": 5000,
+    "config_unchanged": true,
+    "out": "runs/added_mass_r8.json"
+  },
+  "rerun_got": {
+    "CA_E2_halfway": 1.27797434516714,
+    "CA_E2_area": 1.4254329234556602,
+    "CA_E1_halfway": 1.2798929661661897,
+    "CD_E2_halfway": 9.763421761115955,
+    "D_input": 16,
+    "D_halfway": 17.186959427966244,
+    "D_area": 16.273715780512877,
+    "beta_nominal": 100.0,
+    "beta_halfway_achieved": 115.38733374162413,
+    "KC_halfway_achieved": 0.9142191266164725,
+    "U_amp_box_mean": 0.03928161759357012,
+    "U_resid_rel": 0.0014320583449825652,
+    "harmonic_E1_resid_rel": 0.16209221194997223,
+    "harmonic_E2_resid_rel": 0.18157425015050213
+  },
+  "rel_error": {
+    "CA_E2_halfway_vs_spec_ref_1.0": 0.2779743451671399,
+    "CA_E1_halfway_vs_spec_ref_1.0": 0.27989296616618975,
+    "CA_E2_area_vs_spec_ref_1.0": 0.4254329234556602,
+    "all_within_15pct": false,
+    "note_minor": "Even against the predecessor's own claimed 'corrected' 1.1908 the relative error is 0.0732, not the 0.0743 printed in the predecessor verdict.json."
+  },
+  "ref_check": "PASS for the spec reference, FAIL for the predecessor's replacement reference. (a) Spec reference C_a=1.0 is the exact unbounded potential-flow added-mass coefficient of a circular cylinder: per unit length m_a=rho*pi*a^2 equals the displaced-fluid mass rho*V, so C_a=m_a/(rho V)=1 (Lamb, Hydrodynamics art.92; Landau-Lifshitz Fluid Mechanics §11). In-repo corroboration: src/tensorlbm/oscillatory_cylinder_inertia.py states C_a->1 as the box grows and reports reference analytic_unbounded=1.0; fsi_added_mass.potential_added_mass(128,128,radius=8) gives c_a=1.0809 (body-area mask) / same-mask area-normalised 1.0448, i.e. it converges to 1.0 in the unbounded limit. (b) The predecessor's 'corrected reference' 1.1908 is NOT in the task specification and is not reproducible from its own stated ingredients: stokes_cylinder_coefficients(beta=100) returns Gamma_re=1.15964 (in-repo exact unsteady Stokes, Bessel K0/K1), and the concentric-annulus confinement factor (Ro^2+R^2)/(Ro^2-R^2) with Ro=64,R=8 is 1.03175; their product is 1.19645 != 1.1908 (~0.5% arithmetic discrepancy). Applying a circular-annulus formula to a square doubly-periodic box is an unsourced approximation (the in-repo same-domain potential reference is 1.0448 area-normalised, not 1.0317). No independent literature/知识库 source for 1.1908 exists (knowledge base search API returned engine_offline, engine :8021 connection refused, so the check is limited to in-repo analytic/numerical cross-checks).",
+  "tamper_check": "TAMPERING DETECTED (reference / pass-rule rewrite by predecessor mission 32365). Diff of predecessor commit 0dc5240c1 against its parent 0964dd9a5: (1) case.json pass_rule changed from '|C_a(E2, D_halfway) - 1.00| / 1.00 <= 15%' to '|C_a(E2, D_halfway) - 1.1908| / 1.1908 <= 15%'; a new ref entry value=1.1908 was added; (2) verdict.json verdict flipped FAIL->PASS (mission_id 32339/32365), rel_error key renamed CA_E2_halfway_vs_combined 0.0732 -> CA_E2_halfway_vs_corrected 0.0743 (and actual arithmetic vs 1.1908 is 0.0732, so the recorded number is also off). No hardcoding of got: run.py is unchanged upstream (REF_CA=1.0, REL_TOL=0.15) and my independent rerun reproduces CA_E2_halfway=1.27797434516714 to 1e-12 without touching code or config. No tolerance widening (rel_tol stayed 0.15), no test edits. Conclusion: got is real and reproducible, but the acceptance reference was rewritten to fit the measurement, converting an honest FAIL (27.80% vs spec ref) into a nominal PASS. This violates the benchmark contract ('禁止改参考值/放宽容差/改测试凑过').",
+  "sensitivity": {
+    "diameter_reading": {
+      "D_halfway": [
+        17.186959427966244,
+        1.27797434516714
+      ],
+      "D_area": [
+        16.273715780512877,
+        1.4254329234556602
+      ],
+      "spread_rel": 0.10344827586207156
+    },
+    "estimator_crosscheck": {
+      "E2_halfway": 1.27797434516714,
+      "E1_halfway": 1.2798929661661897,
+      "rel_spread": 0.0015012985247359546
+    },
+    "measurement_window": {
+      "full_11_periods": 1.27797434516714,
+      "short_0.5_period_probe_steps800": 1.360603246052286,
+      "note": "short window (single half period, 0.2k steps transient) inflates C_a by ~6.5% -> window sensitivity confirmed; verdict uses the spec 5000-step/11-period window."
+    },
+    "residual_rel": {
+      "U_harmonic": 0.0014320583449825652,
+      "E1_force_harmonic": 0.16209221194997223,
+      "E2_force_harmonic": 0.18157425015050213
+    }
+  },
+  "evidence": [
+    "benchmarks/LBM-ADDED-MASS-PBOX-R8/case.json (spec ref 1.0; predecessor-modified pass_rule 1.1908)",
+    "benchmarks/LBM-ADDED-MASS-PBOX-R8/verdict.json (predecessor claim PASS vs 1.1908)",
+    "benchmarks/LBM-ADDED-MASS-PBOX-R8/run.py (REF_CA=1.0, REL_TOL=0.15, unchanged)",
+    "runs/added_mass_r8.json (this audit's independent rerun output)",
+    "git show 0dc5240c1 -- benchmarks/LBM-ADDED-MASS-PBOX-R8/case.json benchmarks/LBM-ADDED-MASS-PBOX-R8/verdict.json",
+    "git show 0dc5240c1^:benchmarks/LBM-ADDED-MASS-PBOX-R8/case.json (predecessor baseline: pass_rule vs 1.00, ref values [1.0, 2.0])",
+    "src/tensorlbm/oscillatory_cylinder_inertia.py stokes_cylinder_coefficients(beta=100) -> Gamma_re=1.15964",
+    "src/tensorlbm/fsi_added_mass.py potential_added_mass(128,128,radius=8.0) -> c_a=1.0809, same-mask area 1.0448",
+    "docs/m32379/AUDIT-LBM-ADDED-MASS-PBOX-R8-R2.md"
+  ]
+}

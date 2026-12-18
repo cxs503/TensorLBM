@@ -1,0 +1,33 @@
+{
+  "scope": "D2Q9 periodic-box oscillatory cylinder added mass at R=8, L=128, beta=100 and KC=1. The archived reference-change claim is retained with its audit.",
+  "criteria": {
+    "protocol": "benchmarks/LBM-ADDED-MASS-PBOX-R8/case.json",
+    "primary_quantity": "C_a (E2, halfway diameter)",
+    "reference": 1.0,
+    "relative_tolerance": 0.15,
+    "recorded_specification_verdict": "FAIL"
+  },
+  "source": [
+    "benchmarks/LBM-ADDED-MASS-PBOX-R8/run.py",
+    "src/tensorlbm/oscillatory_cylinder_inertia.py"
+  ],
+  "config": [
+    "benchmarks/LBM-ADDED-MASS-PBOX-R8/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-ADDED-MASS-PBOX-R8/README.md",
+    "docs/m32379/AUDIT-LBM-ADDED-MASS-PBOX-R8-R2.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/LBM-ADDED-MASS-PBOX-R8/verdict.json",
+    "benchmarks/LBM-ADDED-MASS-PBOX-R8/audit.json",
+    "benchmarks/LBM-ADDED-MASS-PBOX-R8/evidence/main-c4c22376/result.json"
+  ],
+  "evidence": [
+    "benchmarks/LBM-ADDED-MASS-PBOX-R8/evidence/m32365/case.json",
+    "benchmarks/LBM-ADDED-MASS-PBOX-R8/evidence/m32365/verdict.json",
+    "docs/m32379/fig_audit_ca.png",
+    "docs/architecture/migrations/m32379-added-mass-r8-acceptance-2026-12-15.json"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+ "nu_lower": 0.14166666666666666,
+ "nu_upper": 0.10833333333333332,
+ "grids": {
+  "ny25": {
+   "independent_Q_total": 0.46288506787330314,
+   "design_Q_total": 0.4628850679,
+   "rel_diff": 5.767493658947291e-11,
+   "stress_jump": 2.202285662861181e-15,
+   "match": true
+  },
+  "ny33": {
+   "independent_Q_total": 1.0972090497737559,
+   "design_Q_total": 1.09720905,
+   "rel_diff": 2.0619966134801606e-10,
+   "stress_jump": 4.446922973085067e-15,
+   "match": true
+  }
+ },
+ "all_match": true
+}

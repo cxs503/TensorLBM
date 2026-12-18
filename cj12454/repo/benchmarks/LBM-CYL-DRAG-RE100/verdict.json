@@ -1,0 +1,48 @@
+{
+  "mission_id": 32263,
+  "round": 3,
+  "verdict": "PASS",
+  "ref": {
+    "Cd_mean": 1.38,
+    "St": 0.164
+  },
+  "got": {
+    "Cd_mean": 1.4126,
+    "St": 0.1666
+  },
+  "rel_error": {
+    "Cd_mean": 0.0236,
+    "St": 0.0026
+  },
+  "tolerance": {
+    "rel_tol": 0.08,
+    "St_abs_tol": 0.01
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-CYL-DRAG-RE100/run.py --case benchmarks/LBM-CYL-DRAG-RE100/case.json --out runs/LBM-CYL-DRAG-RE100 --threads 128",
+  "artifacts": [
+    "benchmarks/LBM-CYL-DRAG-RE100/case.json",
+    "benchmarks/LBM-CYL-DRAG-RE100/run.py",
+    "benchmarks/LBM-CYL-DRAG-RE100/verdict.json",
+    "runs/LBM-CYL-DRAG-RE100/results.json",
+    "runs/LBM-CYL-DRAG-RE100/series.npz",
+    "runs/LBM-CYL-DRAG-RE100/field.npz",
+    "docs/m32263/REPORT.md",
+    "docs/m32263/summary.json",
+    "docs/m32263/figs/cd_cl_time.png",
+    "docs/m32263/figs/st_fft.png",
+    "docs/m32263/figs/field_vort.png"
+  ],
+  "analysis": {
+    "window": [
+      44000,
+      64000
+    ],
+    "periods_in_window": 5.2,
+    "steps_completed": 64000,
+    "steps_target": 96000,
+    "cl_amp": 0.3638,
+    "st_crossing": 0.1682,
+    "finite": true
+  },
+  "notes": "R3 \u72ec\u7acb\u9a8c\u8bc1\uff08m32263\uff09\uff1aD2Q9 MRT\uff08s_e=1.64/s_eps=1.54/s_q=1.7\uff09+ \u51fa\u53e3\u4e0b\u6e38 5D \u9ecf\u6027\u6d77\u7ef5\uff08sponge_D=5, alpha=10\uff09\uff0cu_in=0.05\uff08Ma=0.087\uff09\uff0cRe=100\uff0c40D\u00d720D \uff081280\u00d7640\uff09\uff0c\u76ee\u6807 96000 \u6b65\uff08=150\u00b7D/u_in\uff09\u3002\u53c2\u8003\u503c\u6838\u5bf9\uff1aRoshko(1954) Cd=1.38 / St=0.164 \u4e0e Sch\u00e4fer-Turek(1996) Cd=1.3796 / St=0.164 \u4e00\u81f4\uff0c\u65e0\u9700\u4fee\u6b63\u3002\u8bbe\u8ba1\u53c2\u6570\u4fee\u6b63\uff1a\u539f\u65b9\u6848 U0=0.3125\uff08Ma=0.54\uff09\u8d85\u51fa LBM \u53ef\u538b\u7f29\u6027\u9650\uff08R1 \u5df2\u8bc1 Cd \u81a8\u80c0\uff09\uff0c\u6309\u6838\u5bf9\u503c\u6539\u7528 u_in=0.05\uff08Ma=0.087\uff09\uff0c\u7269\u7406\u65f6\u95f4 150\u00b7D/U \u4e0d\u53d8\u3002"
+}

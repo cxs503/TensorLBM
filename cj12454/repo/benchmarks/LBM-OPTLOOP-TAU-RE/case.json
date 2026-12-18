@@ -1,0 +1,34 @@
+{
+  "case_code": "LBM-OPTLOOP-TAU-RE",
+  "anchor": "GAP-PP-4-opt-loop",
+  "mission_id": 30021,
+  "repo": "TensorLBM",
+  "title": "Taylor-Green decay: tau/Re recovery through the differentiable LBM step chain (JOUR-DIFFLBM section 4 inverse experiment)",
+  "reference": {
+    "source": "exact incompressible Navier-Stokes solution u_x = A u0 sin(kx)cos(ky) exp(-2 nu k^2 t), u_y = -A u0 cos(kx)sin(ky) exp(-2 nu k^2 t); Taylor & Green (1937) Proc. R. Soc. A 158:499; decay rate 2 nu k^2 per Pope, Turbulent Flows, ch. 9",
+    "lattice_link": "same mode is the BGK-LBM decay mode with nu = (tau - 1/2)/3 in lattice units, so the decay rate identifies tau and hence Re = u0 L / nu (L = n lattice units)",
+    "ref_values": {
+      "tau_true": 0.55,
+      "nu_true": 0.016666666666666666,
+      "u0": 0.05,
+      "re_true_n16": 48.0,
+      "re_true_n32": 96.0
+    }
+  },
+  "metric": "relative error of recovered Reynolds number vs the set value, per (track, seed): rel_err_pct = 100*(nu_hat - nu_true)/nu_true (equivalently (re_true - re_hat)/re_true); worst case over the gated tracks",
+  "tolerance": "abs(rel_err_pct) < 3.0 on every gated track and seed (control arm analytic16_fixed excluded from the gate, kept as the documented bias evidence)",
+  "gated_tracks": ["analytic16", "analytic32", "twin16", "twin16_noise0.2", "twin16_noise1.0"],
+  "control_arms": ["analytic16_fixed"],
+  "seeds": [0, 1, 2],
+  "entry": "benchmarks/LBM-OPTLOOP-TAU-RE/run.py",
+  "impl_module": "src/tensorlbm/opt_loop_tau_recovery.py",
+  "repro_cmd": "PYTHONPATH=$PWD/src python3 benchmarks/LBM-OPTLOOP-TAU-RE/run.py --out outputs/opt_loop_tau_recovery/results.json",
+  "quick_cmd": "PYTHONPATH=$PWD/src python3 benchmarks/LBM-OPTLOOP-TAU-RE/run.py --quick --out outputs/opt_loop_tau_recovery/smoke/results.json",
+  "artifacts": {
+    "results": "benchmarks/LBM-OPTLOOP-TAU-RE/results.json",
+    "verdict": "benchmarks/LBM-OPTLOOP-TAU-RE/verdict.json",
+    "canonical_run": "docs/m30021/artifacts/opt_loop_tau_recovery.json",
+    "convergence_dir": "docs/m30021/artifacts/convergence",
+    "figure": "docs/m30021/opt_loop_tau_recovery.png"
+  }
+}

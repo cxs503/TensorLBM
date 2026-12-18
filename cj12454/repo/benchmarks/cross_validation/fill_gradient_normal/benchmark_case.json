@@ -1,0 +1,50 @@
+{
+  "scope": "Archived delivery and independent audit m17878 only. The audit identified a degenerate comparison metric, no active caller and withheld higher acceptance. Separate copies of recorded results retain their provenance; no current scientific replay or verdict.",
+  "criteria": {
+    "source": "Original preregistration and audit; historical 15% criterion with metric-degeneracy qualification; no new threshold."
+  },
+  "source": [
+    "development/verification/fill_gradient_normal/run_xval.py",
+    "development/verification/fill_gradient_normal/make_figures.py",
+    "development/verification/fill_gradient_normal/make_report.py"
+  ],
+  "config": [
+    "development/verification/fill_gradient_normal/predeclared.json",
+    "docs/board_audit/m17878/refs/xval/predeclared.json"
+  ],
+  "documentation": [
+    "development/verification/fill_gradient_normal/README.md",
+    "development/verification/fill_gradient_normal/REPORT.md",
+    "docs/board_audit/m17878/AUDIT_REPORT.md",
+    "benchmarks/cross_validation/fill_gradient_normal/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "development/verification/fill_gradient_normal/results.json",
+    "docs/board_audit/m17878/refs/xval/results.json"
+  ],
+  "evidence": [
+    "development/verification/fill_gradient_normal/figures_b64.json",
+    "development/verification/fill_gradient_normal/publish_report.py",
+    "docs/architecture/migrations/geometry-xval-2026-11-26.json",
+    "docs/board_audit/m17878/artifacts/verify_m17757.json",
+    "docs/board_audit/m17878/figures/fig1_kpi_informative_vs_degenerate.png",
+    "docs/board_audit/m17878/figures/fig2_sign_flip_and_degeneracy.png",
+    "docs/board_audit/m17878/figures_b64.json",
+    "docs/board_audit/m17878/insert_verdict.py",
+    "docs/board_audit/m17878/make_figures.py",
+    "docs/board_audit/m17878/publish_report.py",
+    "docs/board_audit/m17878/refs/SOURCE_COMMIT.txt",
+    "docs/board_audit/m17878/refs/src/free_surface_lbm_642_652.txt",
+    "docs/board_audit/m17878/refs/xval/REPORT.md",
+    "docs/board_audit/m17878/refs/xval/figures/fig1_circle_normals.png",
+    "docs/board_audit/m17878/refs/xval/figures/fig2_convergence.png",
+    "docs/board_audit/m17878/refs/xval/figures/fig3_sphere_normals.png",
+    "docs/board_audit/m17878/refs/xval/make_figures.py",
+    "docs/board_audit/m17878/refs/xval/make_report.py",
+    "docs/board_audit/m17878/refs/xval/run_xval.py",
+    "docs/board_audit/m17878/refs/xval/run_xval_arms_excerpt.txt",
+    "docs/board_audit/m17878/verify_m17757.py",
+    "docs/architecture/migrations/board-audit-four-case-discovery-2026-11-29.json"
+  ]
+}

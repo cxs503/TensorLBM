@@ -1,0 +1,49 @@
+{
+  "code": "LBM-SHAN-CHEN-TAU-MIX",
+  "anchor": "BENCH-LBM-SHAN-CHEN-TAU-MIX",
+  "title": "Shan-Chen 混合粘度速度加权验证",
+  "physics": "D2Q9 BGK/TRT 多相流混合速度方案，验证速度加权一致性 vs 解析混合粘度",
+  "domain": "multiphase/lattice-boltzmann/two-component/tau-mixed-velocity",
+  "model": {
+    "collision": "tensorlbm.multiphase.collide_sc_two_component (BGK) / TRT two-component (benchmark helper)",
+    "lattice": "D2Q9",
+    "force_scheme": "shift",
+    "u_eq": "viscous (viscosity_weighted) | mixture (common)",
+    "pseudopotential": "linear (psi = rho), G_12 = 0 (ideal co-moving mixture)"
+  },
+  "params": {
+    "model": "Shan-Chen",
+    "lattice": "D2Q9",
+    "collision": ["BGK", "TRT"],
+    "tau_mixing": ["common", "viscosity_weighted"],
+    "density_ratio": [2, 10],
+    "tau_common": 1.0,
+    "tau_visc": [1.0, 0.7],
+    "lambda_trt": 0.1875,
+    "seeds": [0, 1, 2, 3, 4],
+    "ny": 8,
+    "nx": 6
+  },
+  "ref": [
+    {
+      "unit": "LBM_units",
+      "value": 0.0,
+      "source": "OSS formula + analytic mixture-viscosity",
+      "locator": "Theoretical derivation: vel_mix = Σ(Vel·Rho/τ)/Σ(Rho/τ) (oss_solutions id=35, loliverhennigh/Lattice-Boltzmann-fluid-flow-in-Tensorflow Domain.py:151-153); ν_eff = Σρ_kν_k/ρ with ν_k = c_s²(τ_k − ½) (mcmp_tau_mixed.py)",
+      "quantity": "velocity_field (max relative deviation of collision-imposed mixed velocity vs reference formula)"
+    },
+    {
+      "unit": "LBM_units",
+      "value": 0.0,
+      "source": "OSS formula",
+      "locator": "Conservation check: total momentum Σ(ρ1u1 + ρ2u2) invariant under the τ-mixed collision (weighted relaxation terms sum to zero)",
+      "quantity": "mass_flux (relative drift of total momentum over one collision step)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.03,
+    "quantity": "velocity_field"
+  },
+  "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-SHAN-CHEN-TAU-MIX/run.py --out runs/lbm_shan_chen_tau_mix.json",
+  "compute_estimate": "~10 min CPU (8-case parameter sweep, 5 seeds each, single-step momentum probes)"
+}

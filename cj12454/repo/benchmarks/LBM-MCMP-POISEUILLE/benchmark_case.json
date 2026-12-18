@@ -1,0 +1,32 @@
+{
+  "scope": "Historical Shan–Chen multi-component stratified Poiseuille campaign with an analytic two-layer reference. The off-centre H=32 local run failed the interface-position gate. The verdict mixes 30000-step key cells with shorter probes and records a submitted cluster sweep. The complete per-cell result bundle is absent from the tracked tree.",
+  "criteria": {
+    "interface_position_relative_error_max": 0.05,
+    "historical_recorded_verdict": "FAIL",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-MCMP-POISEUILLE/run.py",
+    "benchmarks/LBM-MCMP-POISEUILLE/make_verdict.py",
+    "benchmarks/verified/mcmp_stratified_poiseuille/run_sweep.py",
+    "tests/test_mcmp_poiseuille_interface_fix.py"
+  ],
+  "config": [
+    "benchmarks/LBM-MCMP-POISEUILLE/case.json"
+  ],
+  "documentation": [
+    "docs/m30524/ANALYSIS.md",
+    "docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md"
+  ],
+  "reference_files": [
+    "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
+  ],
+  "results": [
+    "benchmarks/LBM-MCMP-POISEUILLE/verdict.json",
+    "docs/m30524/key_cells_local.json",
+    "docs/m30524/key_cell_f025_h32.json"
+  ],
+  "evidence": [
+    "docs/m30524/figures/r2_summary.png"
+  ]
+}
