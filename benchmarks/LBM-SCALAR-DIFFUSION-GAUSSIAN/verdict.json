@@ -1,0 +1,35 @@
+{
+  "mission_id": 32833,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "diffusion_slope_dsigma2_dt": 0.1,
+    "unit": "cell^2/step",
+    "source": "exact heat equation d<x^2>/dt = 2*nu_s per dimension; slope = 2*nu_s = 0.1 for nu_s=0.05 (heat kernel, Carslaw & Jaeger)"
+  },
+  "got": {
+    "diffusion_slope_dsigma2_dt": 0.10003341776562696,
+    "slope_y": 0.10003342034375691,
+    "slope_total_xy": 0.20006683810938386,
+    "sigma0_sq": 4.0000000320623155,
+    "sigma2_end": 154.15153004820743,
+    "mass_rel_error": 6.604194641113281e-05
+  },
+  "rel_error": {
+    "diffusion_slope_dsigma2_dt": 0.0003341776562695853
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "diffusion_slope_dsigma2_dt"
+  },
+  "repro_cmd": "python benchmarks/LBM-SCALAR-DIFFUSION-GAUSSIAN/run.py --L 128 --nu 0.05 --n-steps 1500 --sample-every 100 --out runs/lbm_scalar_diffusion_gaussian",
+  "artifacts": [
+    "benchmarks/LBM-SCALAR-DIFFUSION-GAUSSIAN/case.json",
+    "benchmarks/LBM-SCALAR-DIFFUSION-GAUSSIAN/run.py",
+    "benchmarks/LBM-SCALAR-DIFFUSION-GAUSSIAN/make_figures.py",
+    "benchmarks/LBM-SCALAR-DIFFUSION-GAUSSIAN/figures/fig1_field_evolution.png",
+    "benchmarks/LBM-SCALAR-DIFFUSION-GAUSSIAN/figures/fig2_sigma2_vs_time.png",
+    "runs/lbm_scalar_diffusion_gaussian/results.json"
+  ],
+  "notes": "PASS: measured d(sigma_x^2)/dt = 0.100033 vs exact heat-kernel 2*nu_s = 0.1 (rel_error 0.033% <= 5%). Isotropic (slope_y identical to 1e-7). Mass conserved to 6.6e-5 (float32). SPEC INCONSISTENCY (design value checked, ref kept): the design spec lists both nu_s=0.05 and tau_s=0.8; under the repo LBM convention D=(tau-1/2)/3 (tensorlbm.scalar_transport.scalar_diffusivity) these are mutually inconsistent (tau_s=0.8 => D=0.1). The reference 0.1 is explicitly anchored to nu_s=0.05 (slope=2*nu_s), so the lattice diffusivity was set to nu_s=0.05 => tau=3*nu_s+1/2=0.65 to match the reference; the reference value 0.1 itself is correct and was NOT changed. (If one instead followed the spec's literal suggested_command --tau 0.8, the lattice would diffuse at D=0.1 and the slope would be ~0.2, i.e. 2x the reference - that is the spec bug, not a solver defect.) SENSITIVITY: (1) resolution - L=64 gives slope 0.100202 (0.20% err) vs L=128 0.100033 (0.033%): slope is resolution-robust; (2) linearity - slope is constant across the time window (first half 0.100126, second half 0.100000, last-3 0.099999) and max linear-fit residual is 0.117 cell^2 vs 150.2 total growth (0.08%), confirming true heat-kernel (linear-in-time) second-moment growth. Reuses tensorlbm.scalar_transport D2Q5 BGK scalar LBM (u=0, periodic roll streaming); no new solver."
+}

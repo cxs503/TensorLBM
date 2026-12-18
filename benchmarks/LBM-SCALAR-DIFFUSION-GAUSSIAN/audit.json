@@ -1,0 +1,32 @@
+{
+  "mission_id": 32840,
+  "round": 1,
+  "role": "independent reviewer (R1 re-audit of m32833)",
+  "verdict": "PASS",
+  "rerun_got": {
+    "diffusion_slope_dsigma2_dt": 0.10003341776562696,
+    "slope_y": 0.10003342034375691,
+    "slope_total_xy": 0.20006683810938386,
+    "sigma0_sq": 4.0000000320623155,
+    "sigma2_end": 154.15153004820743,
+    "mass_rel_error": 6.604194641113281e-05,
+    "wall_s": 79.41,
+    "repro_cmd": "python benchmarks/LBM-SCALAR-DIFFUSION-GAUSSIAN/run.py --L 128 --nu 0.05 --n-steps 1500 --sample-every 100 --out runs/lbm_scalar_diffusion_gaussian",
+    "note": "rerun executed verbatim from m32833 verdict.json repro_cmd, zero config change; bit-identical to m32833 reported got (slope_x 0.10003341776562696, slope_y 0.10003342034375691, mass_rel_error 6.604194641113281e-05) -> deterministic reproduction confirmed"
+  },
+  "rel_error": {
+    "diffusion_slope_dsigma2_dt": 0.0003341776562695853,
+    "tolerance": 0.05,
+    "within_tolerance": true
+  },
+  "ref_check": "PASS. Reference slope = 2*nu_s = 0.1 cell^2/step for nu_s=0.05. (1) Analytic: for u_t = nu*lap(u) with periodic BCs, d<x^2>/dt = 2*nu*mass/mass = 2*nu (Carslaw & Jaeger, Conduction of Heat in Solids; closed form, no table). (2) Independent numerical cross-check with a different method (explicit FTCS finite differences, same L=128 periodic domain, same Gaussian IC sigma0=2, same physical time 1500 lattice steps, no LBM code): slope_x = slope_y = 0.09999995752, rel_error 4.2e-7 vs 0.1 (runs/lbm_scalar_diffusion_gaussian/ref_check_fd.json, script benchmarks/LBM-SCALAR-DIFFUSION-GAUSSIAN/ref_check_fd.py). Reference value confirmed by two independent routes; not altered.",
+  "tamper_check": "PASS. git show --stat 786a15472 (the m32833 benchmark commit): 6 files, 365 insertions, 0 deletions, all under benchmarks/LBM-SCALAR-DIFFUSION-GAUSSIAN/ (case.json, run.py, make_figures.py, verdict.json, 2 figures). No changes to tensorlbm solver source, no ref value change, no tolerance relaxation, no test edits. run.py computes ref_slope = 2*args.nu at runtime from the CLI nu (not hardcoded 0.1), and pass = rel_err <= 0.05 matches the spec tolerance. got values are computed from the simulated field (mass-weighted variance + np.polyfit), not hardcoded. Large main-vs-HEAD file count is due to main having diverged (force-sync lineage), not this branch.",
+  "spec_consistency_note": "m32833 documented a spec inconsistency (nu_s=0.05 vs tau_s=0.8 mutually inconsistent under D=(tau-1/2)/3). Reviewer concurs: reference 0.1 is anchored to nu_s=0.05, and the run uses tau=0.65 => D_lattice=0.05 exactly (verified in results.json: D_lattice=0.05000000000000001). The spec's literal --tau 0.8 would give D=0.1 and slope ~0.2 (2x ref) - that is a spec bug, correctly documented, not a solver defect. Reference value itself is correct.",
+  "evidence": [
+    "runs/lbm_scalar_diffusion_gaussian/results.json (this rerun, verbatim repro_cmd)",
+    "runs/lbm_scalar_diffusion_gaussian/ref_check_fd.json (independent FTCS reference check)",
+    "benchmarks/LBM-SCALAR-DIFFUSION-GAUSSIAN/ref_check_fd.py (independent FD script)",
+    "benchmarks/LBM-SCALAR-DIFFUSION-GAUSSIAN/verdict.json (m32833, rerun matches bit-for-bit)",
+    "git show --stat 786a15472 (tamper check: additive-only commit)"
+  ]
+}
