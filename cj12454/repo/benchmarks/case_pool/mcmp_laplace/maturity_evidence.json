@@ -1,0 +1,473 @@
+{
+  "case": "CASE-MCMP-LAPLACE",
+  "anchor": "TensorLBM / benchmarks/case_pool/mcmp_laplace",
+  "mission_id": 29970,
+  "levels": {
+    "L1": {
+      "tests": [
+        {
+          "path": "tests/benchmarks/test_case_mcmp_laplace_report.py",
+          "exists": true,
+          "sha256": "03aecc754b7655541a65866d22a0ecc74cca0a235c411bd699764c59033446d0",
+          "bytes": 6234,
+          "lines": 160,
+          "n_functions": 12,
+          "placeholders": [],
+          "non_placeholder": true
+        },
+        {
+          "path": "tests/test_mcmp_laplace_anchor_gate.py",
+          "exists": true,
+          "sha256": "7a84fa5f31af83dd0cbc9091e0d8571826c3ab1b5971de88a67a940e85b3b251",
+          "bytes": 3644,
+          "lines": 105,
+          "n_functions": 6,
+          "placeholders": [],
+          "non_placeholder": true
+        },
+        {
+          "path": "tests/test_scmc_closed_virial.py",
+          "exists": true,
+          "sha256": "471ae57e4dbaf69d6267a30605070d33575ad2a85b5d95eac073a6b94ca91e3f",
+          "bytes": 3549,
+          "lines": 98,
+          "n_functions": 4,
+          "placeholders": [],
+          "non_placeholder": true
+        }
+      ]
+    },
+    "L2": {
+      "impl_files": [
+        {
+          "path": "src/tensorlbm/mcmp_verification.py",
+          "exists": true,
+          "sha256": "0e0c55b0c820cb00e169459444010c4a185be45153940e2214279a037e4b0ac5",
+          "bytes": 66183,
+          "lines": 1681,
+          "n_functions": 29,
+          "placeholders": [],
+          "non_placeholder": true
+        },
+        {
+          "path": "src/tensorlbm/scmc_pressure_tensor.py",
+          "exists": true,
+          "sha256": "f627757b0e1ae7a6a97bc971c0fdca63548c0f93e49ad3b605d2a36589755d1f",
+          "bytes": 19107,
+          "lines": 480,
+          "n_functions": 16,
+          "placeholders": [],
+          "non_placeholder": true
+        },
+        {
+          "path": "benchmarks/case_pool/mcmp_laplace/run_case.py",
+          "exists": true,
+          "sha256": "ab79a3c20857c2227d6f7f455e6c21a9835a6eeb59ab65f95ca53fc91837d1fc",
+          "bytes": 30107,
+          "lines": 759,
+          "n_functions": 13,
+          "placeholders": [],
+          "non_placeholder": true
+        }
+      ],
+      "entry": "PYTHONPATH=src python3 benchmarks/case_pool/mcmp_laplace/run_case.py",
+      "entry_file": {
+        "path": "benchmarks/case_pool/mcmp_laplace/run_case.py",
+        "exists": true,
+        "sha256": "ab79a3c20857c2227d6f7f455e6c21a9835a6eeb59ab65f95ca53fc91837d1fc",
+        "bytes": 30107,
+        "lines": 759,
+        "n_functions": 13,
+        "placeholders": [],
+        "non_placeholder": true
+      },
+      "run_artifacts": [
+        {
+          "path": "benchmarks/case_pool/mcmp_laplace/artifacts/hero_fields.npz",
+          "exists": true,
+          "sha256": "1d87e092a661472bc8c081f998cf535fe22dfc16978a1c7ae24256cd2b814a8d",
+          "bytes": 110738
+        },
+        {
+          "path": "benchmarks/case_pool/mcmp_laplace/artifacts/hero_profile.json",
+          "exists": true,
+          "sha256": "3587b63d3c81b63baff382fa1b128c26b3386c764920d085c02b3ce223ccf1d2",
+          "bytes": 1471,
+          "kind": "aux",
+          "tol_family_pass": null
+        },
+        {
+          "path": "benchmarks/case_pool/mcmp_laplace/artifacts/round3_closed_virial.json",
+          "exists": true,
+          "sha256": "5295137a858a1232bd1279c183332755475bc49ab81e8a65059702ea1127f47d",
+          "bytes": 2961,
+          "kind": "aux",
+          "tol_family_pass": null
+        },
+        {
+          "path": "benchmarks/case_pool/mcmp_laplace/artifacts/summary.json",
+          "exists": true,
+          "sha256": "24c59267f5d6363bc61a78ec947968cbc8d7114e2ed8b2f11de48980737cdf8a",
+          "bytes": 95083,
+          "kind": "summary",
+          "tol_family_pass": true
+        }
+      ]
+    },
+    "L3": {
+      "integration_callers": [
+        {
+          "path": "src/tensorlbm/mcmp_verification.py",
+          "claimed_role": "library solver: simulate_static_droplet / measure_laplace / estimate_coexistence expose the two-component Shan-Chen Laplace capability to the solver",
+          "exists": true,
+          "call_lines": [
+            {
+              "line": 88,
+              "text": "\"measure_laplace\","
+            },
+            {
+              "line": 91,
+              "text": "\"simulate_static_droplet\","
+            },
+            {
+              "line": 255,
+              "text": "def simulate_static_droplet("
+            },
+            {
+              "line": 472,
+              "text": "def measure_laplace(run: dict[str, Any], *, box: int = 4, dims: int = 2) -> dict[str, Any]:"
+            },
+            {
+              "line": 630,
+              "text": "run = simulate_static_droplet("
+            },
+            {
+              "line": 801,
+              "text": "**kwargs: Forwarded to :func:`simulate_static_droplet`"
+            },
+            {
+              "line": 815,
+              "text": "run = simulate_static_droplet("
+            },
+            {
+              "line": 827,
+              "text": "case = measure_laplace(run, dims=dims)"
+            },
+            {
+              "line": 986,
+              "text": "* ``sigma``, ``dp``, ``radius`` from :func:`measure_laplace`, so the"
+            },
+            {
+              "line": 992,
+              "text": "run = simulate_static_droplet("
+            },
+            {
+              "line": 999,
+              "text": "case = measure_laplace(run)"
+            }
+          ],
+          "is_real_caller": true
+        },
+        {
+          "path": "benchmarks/case_pool/run_pool.py",
+          "claimed_role": "case-pool driver discovers/executes the mcmp_laplace case (run_case.py)",
+          "exists": true,
+          "call_lines": [
+            {
+              "line": 5,
+              "text": "``run_case.py`` with a ``main()``.  This driver discovers those entries and runs"
+            },
+            {
+              "line": 28,
+              "text": "#: ``case_pool.<case>.run_case`` needs this on ``sys.path``; the documented"
+            },
+            {
+              "line": 37,
+              "text": "\"\"\"Return the names of pool cases (sub-packages with a run_case.py).\"\"\""
+            },
+            {
+              "line": 40,
+              "text": "if d.is_dir() and (d / \"run_case.py\").is_file():"
+            },
+            {
+              "line": 55,
+              "text": "def run_case(name: str, extra: list[str]) -> int:"
+            },
+            {
+              "line": 56,
+              "text": "\"\"\"Run one pool case by importing its run_case.main (in-process)."
+            },
+            {
+              "line": 62,
+              "text": "mod = importlib.import_module(f\"case_pool.{name}.run_case\")"
+            },
+            {
+              "line": 71,
+              "text": "sys.argv = [f\"{name}.run_case\"]"
+            },
+            {
+              "line": 92,
+              "text": "return run_case(args.case, extra)"
+            },
+            {
+              "line": 98,
+              "text": "rc |= run_case(name, extra)"
+            }
+          ],
+          "is_real_caller": true
+        }
+      ]
+    },
+    "L4": {
+      "benchmark": {
+        "tolerance_pct": 5.0,
+        "rows": [
+          {
+            "metric": "Laplace sigma_i=dp_i*R_i vs sigma_fit @G=-2.5, R=11.5",
+            "ref": 0.18776519916716153,
+            "got": 0.184563339400657,
+            "rel_error_pct": 1.7052466488499798,
+            "within_5pct": true,
+            "ref_source": "through-origin least-squares fit of dp*R vs R (Laplace law)",
+            "got_source": "artifacts/summary.json (run_case.py measured droplet)"
+          },
+          {
+            "metric": "Laplace sigma_i=dp_i*R_i vs sigma_fit @G=-2.5, R=15.7",
+            "ref": 0.18776519916716153,
+            "got": 0.18946721331569596,
+            "rel_error_pct": 0.9064587879350161,
+            "within_5pct": true,
+            "ref_source": "through-origin least-squares fit of dp*R vs R (Laplace law)",
+            "got_source": "artifacts/summary.json (run_case.py measured droplet)"
+          },
+          {
+            "metric": "Laplace sigma_i=dp_i*R_i vs sigma_fit @G=-2.5, R=19.7",
+            "ref": 0.18776519916716153,
+            "got": 0.19114298060020105,
+            "rel_error_pct": 1.7989390195956283,
+            "within_5pct": true,
+            "ref_source": "through-origin least-squares fit of dp*R vs R (Laplace law)",
+            "got_source": "artifacts/summary.json (run_case.py measured droplet)"
+          },
+          {
+            "metric": "Laplace sigma_i=dp_i*R_i vs sigma_fit @G=-2.5, R=23.6",
+            "ref": 0.18776519916716153,
+            "got": 0.19253251455207318,
+            "rel_error_pct": 2.5389770873714816,
+            "within_5pct": true,
+            "ref_source": "through-origin least-squares fit of dp*R vs R (Laplace law)",
+            "got_source": "artifacts/summary.json (run_case.py measured droplet)"
+          },
+          {
+            "metric": "Laplace max_rel_err_law @G=-2.5",
+            "ref": 0.18776519916716153,
+            "got": 0.18776519916716153,
+            "rel_error_pct": 2.5389770873714816,
+            "within_5pct": true,
+            "ref_source": "Laplace law Delta p = sigma / R (2D circular droplet)",
+            "got_source": "artifacts/summary.json (run_case.py)"
+          },
+          {
+            "metric": "Laplace sigma_i=dp_i*R_i vs sigma_fit @G=-2.75, R=11.6",
+            "ref": 0.2043469459086715,
+            "got": 0.20233220613293754,
+            "rel_error_pct": 0.9859407326960475,
+            "within_5pct": true,
+            "ref_source": "through-origin least-squares fit of dp*R vs R (Laplace law)",
+            "got_source": "artifacts/summary.json (run_case.py measured droplet)"
+          },
+          {
+            "metric": "Laplace sigma_i=dp_i*R_i vs sigma_fit @G=-2.75, R=15.7",
+            "ref": 0.2043469459086715,
+            "got": 0.2049424016632278,
+            "rel_error_pct": 0.29139449670189765,
+            "within_5pct": true,
+            "ref_source": "through-origin least-squares fit of dp*R vs R (Laplace law)",
+            "got_source": "artifacts/summary.json (run_case.py measured droplet)"
+          },
+          {
+            "metric": "Laplace sigma_i=dp_i*R_i vs sigma_fit @G=-2.75, R=19.7",
+            "ref": 0.2043469459086715,
+            "got": 0.20671805444847555,
+            "rel_error_pct": 1.1603347088259215,
+            "within_5pct": true,
+            "ref_source": "through-origin least-squares fit of dp*R vs R (Laplace law)",
+            "got_source": "artifacts/summary.json (run_case.py measured droplet)"
+          },
+          {
+            "metric": "Laplace sigma_i=dp_i*R_i vs sigma_fit @G=-2.75, R=23.6",
+            "ref": 0.2043469459086715,
+            "got": 0.20792671277286112,
+            "rel_error_pct": 1.7518083513660747,
+            "within_5pct": true,
+            "ref_source": "through-origin least-squares fit of dp*R vs R (Laplace law)",
+            "got_source": "artifacts/summary.json (run_case.py measured droplet)"
+          },
+          {
+            "metric": "Laplace max_rel_err_law @G=-2.75",
+            "ref": 0.2043469459086715,
+            "got": 0.2043469459086715,
+            "rel_error_pct": 1.7518083513660747,
+            "within_5pct": true,
+            "ref_source": "Laplace law Delta p = sigma / R (2D circular droplet)",
+            "got_source": "artifacts/summary.json (run_case.py)"
+          },
+          {
+            "metric": "Laplace sigma_i=dp_i*R_i vs sigma_fit @G=-3.0, R=11.7",
+            "ref": 0.2118786258897789,
+            "got": 0.20990720822621628,
+            "rel_error_pct": 0.9304466910164705,
+            "within_5pct": true,
+            "ref_source": "through-origin least-squares fit of dp*R vs R (Laplace law)",
+            "got_source": "artifacts/summary.json (run_case.py measured droplet)"
+          },
+          {
+            "metric": "Laplace sigma_i=dp_i*R_i vs sigma_fit @G=-3.0, R=15.7",
+            "ref": 0.2118786258897789,
+            "got": 0.2123962264623049,
+            "rel_error_pct": 0.244291074832278,
+            "within_5pct": true,
+            "ref_source": "through-origin least-squares fit of dp*R vs R (Laplace law)",
+            "got_source": "artifacts/summary.json (run_case.py measured droplet)"
+          },
+          {
+            "metric": "Laplace sigma_i=dp_i*R_i vs sigma_fit @G=-3.0, R=19.7",
+            "ref": 0.2118786258897789,
+            "got": 0.21409097276510616,
+            "rel_error_pct": 1.0441576473495429,
+            "within_5pct": true,
+            "ref_source": "through-origin least-squares fit of dp*R vs R (Laplace law)",
+            "got_source": "artifacts/summary.json (run_case.py measured droplet)"
+          },
+          {
+            "metric": "Laplace sigma_i=dp_i*R_i vs sigma_fit @G=-3.0, R=23.6",
+            "ref": 0.2118786258897789,
+            "got": 0.2156086348344932,
+            "rel_error_pct": 1.7604460709758671,
+            "within_5pct": true,
+            "ref_source": "through-origin least-squares fit of dp*R vs R (Laplace law)",
+            "got_source": "artifacts/summary.json (run_case.py measured droplet)"
+          },
+          {
+            "metric": "Laplace max_rel_err_law @G=-3.0",
+            "ref": 0.2118786258897789,
+            "got": 0.2118786258897789,
+            "rel_error_pct": 1.7604460709758671,
+            "within_5pct": true,
+            "ref_source": "Laplace law Delta p = sigma / R (2D circular droplet)",
+            "got_source": "artifacts/summary.json (run_case.py)"
+          },
+          {
+            "metric": "absolute sigma anchor @G=-2.5, R=11.5",
+            "ref": 0.5963746309280396,
+            "got": 0.184563339400657,
+            "rel_error_pct": -69.05244961318165,
+            "within_5pct": false,
+            "ref_source": "flat-interface EOS-profile integral (independent of droplet)",
+            "got_source": "artifacts/summary.json (run_case.py)"
+          },
+          {
+            "metric": "absolute sigma anchor @G=-2.5, R=15.7",
+            "ref": 0.5963746309280396,
+            "got": 0.18946721331569596,
+            "rel_error_pct": -68.23016884188058,
+            "within_5pct": false,
+            "ref_source": "flat-interface EOS-profile integral (independent of droplet)",
+            "got_source": "artifacts/summary.json (run_case.py)"
+          },
+          {
+            "metric": "absolute sigma anchor @G=-2.5, R=19.7",
+            "ref": 0.5963746309280396,
+            "got": 0.19114298060020105,
+            "rel_error_pct": -67.94917645930768,
+            "within_5pct": false,
+            "ref_source": "flat-interface EOS-profile integral (independent of droplet)",
+            "got_source": "artifacts/summary.json (run_case.py)"
+          },
+          {
+            "metric": "absolute sigma anchor @G=-2.5, R=23.6",
+            "ref": 0.5963746309280396,
+            "got": 0.19253251455207318,
+            "rel_error_pct": -67.7161796348603,
+            "within_5pct": false,
+            "ref_source": "flat-interface EOS-profile integral (independent of droplet)",
+            "got_source": "artifacts/summary.json (run_case.py)"
+          },
+          {
+            "metric": "absolute sigma anchor @G=-2.75, R=11.6",
+            "ref": 0.6449272036552429,
+            "got": 0.20233220613293754,
+            "rel_error_pct": -68.6271248931379,
+            "within_5pct": false,
+            "ref_source": "flat-interface EOS-profile integral (independent of droplet)",
+            "got_source": "artifacts/summary.json (run_case.py)"
+          },
+          {
+            "metric": "absolute sigma anchor @G=-2.75, R=15.7",
+            "ref": 0.6449272036552429,
+            "got": 0.2049424016632278,
+            "rel_error_pct": -68.22239773703463,
+            "within_5pct": false,
+            "ref_source": "flat-interface EOS-profile integral (independent of droplet)",
+            "got_source": "artifacts/summary.json (run_case.py)"
+          },
+          {
+            "metric": "absolute sigma anchor @G=-2.75, R=19.7",
+            "ref": 0.6449272036552429,
+            "got": 0.20671805444847555,
+            "rel_error_pct": -67.94707165756644,
+            "within_5pct": false,
+            "ref_source": "flat-interface EOS-profile integral (independent of droplet)",
+            "got_source": "artifacts/summary.json (run_case.py)"
+          },
+          {
+            "metric": "absolute sigma anchor @G=-2.75, R=23.6",
+            "ref": 0.6449272036552429,
+            "got": 0.20792671277286112,
+            "rel_error_pct": -67.7596616184899,
+            "within_5pct": false,
+            "ref_source": "flat-interface EOS-profile integral (independent of droplet)",
+            "got_source": "artifacts/summary.json (run_case.py)"
+          },
+          {
+            "metric": "absolute sigma anchor @G=-3.0, R=11.7",
+            "ref": 0.6670554280281067,
+            "got": 0.20990720822621628,
+            "rel_error_pct": -68.53226892302993,
+            "within_5pct": false,
+            "ref_source": "flat-interface EOS-profile integral (independent of droplet)",
+            "got_source": "artifacts/summary.json (run_case.py)"
+          },
+          {
+            "metric": "absolute sigma anchor @G=-3.0, R=15.7",
+            "ref": 0.6670554280281067,
+            "got": 0.2123962264623049,
+            "rel_error_pct": -68.15913377840687,
+            "within_5pct": false,
+            "ref_source": "flat-interface EOS-profile integral (independent of droplet)",
+            "got_source": "artifacts/summary.json (run_case.py)"
+          },
+          {
+            "metric": "absolute sigma anchor @G=-3.0, R=19.7",
+            "ref": 0.6670554280281067,
+            "got": 0.21409097276510616,
+            "rel_error_pct": -67.9050699882641,
+            "within_5pct": false,
+            "ref_source": "flat-interface EOS-profile integral (independent of droplet)",
+            "got_source": "artifacts/summary.json (run_case.py)"
+          },
+          {
+            "metric": "absolute sigma anchor @G=-3.0, R=23.6",
+            "ref": 0.6670554280281067,
+            "got": 0.2156086348344932,
+            "rel_error_pct": -67.67755335237173,
+            "within_5pct": false,
+            "ref_source": "flat-interface EOS-profile integral (independent of droplet)",
+            "got_source": "artifacts/summary.json (run_case.py)"
+          }
+        ]
+      },
+      "repro_cmd": "python benchmarks/case_pool/mcmp_laplace/run_case.py --jobs 8 && python benchmarks/case_pool/mcmp_laplace/make_report.py"
+    }
+  }
+}

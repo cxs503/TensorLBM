@@ -1,0 +1,55 @@
+{
+  "mission_id": 30963,
+  "benchmark": "LBM-SPHERE-DRAG-SN-RE50",
+  "anchor": "BENCH-LBM-SPHERE-DRAG-SN-RE50",
+  "round": 3,
+  "role": "independent_reverifier",
+  "verdict": "FAIL",
+  "rerun_got": {
+    "source_job": "cj9267 (cluster n330, 16 cores, OMP_NUM_THREADS=16)",
+    "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-SPHERE-DRAG-SN-RE50/run.py --out runs/LBM-SPHERE-DRAG-SN-RE50/results.json --D 40 --steps 20000 --tau 0.548 --ulb 0.02",
+    "steps_requested": 20000,
+    "steps_completed": 2736,
+    "diverged": true,
+    "divergence_criterion": "torch.isfinite(f).all() failed at step 2736 (population NaN/Inf)",
+    "Cd_window_last20pct": 0.8284512391949027,
+    "Cd_prev_window": 0.8430022053386508,
+    "drift_pct": -1.7260887399342753,
+    "n_samples": 273,
+    "re_eff": 49.99999999999996,
+    "domain_lu": [200, 200, 200],
+    "blockage": 0.031415926535897934,
+    "cd_ref": 1.5380955536986367,
+    "trajectory_note": "Cd: 23.34(step10) -> 0.069(step110) -> 1.189(step310) -> slow decay to 0.823(step2730); NOT converging to 1.538, trending toward ~0.8",
+    "run_s": 6683.68,
+    "ms_per_step": 2442.865
+  },
+  "rel_error": {
+    "Cd": -46.13785618177374,
+    "unit": "percent",
+    "within_tol_8pct": false
+  },
+  "ref_check": "PASS — reference independently recomputed (not copied from prior round): Cd=24/50*(1+0.15*50^0.687)=1.5380955536986358 ~= 1.538096. Source: Schiller & Naumann (1933) Chemie-Ingenieur-Technik 5(6):318-326 Eq.(1); cross-check in-repo benchmarks/LBM-SPHERE-DRAG/verdict.json (m30460) ref.Cd_Re50=1.538096 matches. Reference value is CORRECT.",
+  "tamper_check": "PASS (no tampering) — git diff origin/main...HEAD touches ONLY benchmarks/LBM-SPHERE-DRAG-SN-RE50/{case.json,run.py,verdict.json} (+299/-14). Did NOT modify src/ (engine untouched), did NOT change ref (1.538096 identical before/after), did NOT relax tolerance (0.08 identical), did NOT modify any test. run.py cd_ref() computes Schiller-Naumann live (not hardcoded got); got comes from engine forces_log window mean. No 'change ref / relax tol / edit test / hardcode got' signs.",
+  "why_fail": "Independent rerun of the EXACT repro_cmd does NOT reproduce the m30917 PASS (Cd=1.512, -1.69%, 20000 steps). The rerun DIVERGED at step 2736 (population NaN/Inf) and the last finite Cd window mean is 0.828 (-46.1% vs ref). The m30917 PASS is not independently reproducible.",
+  "reproducibility_defect": "The repro_cmd does NOT pin the CPU thread count. LBM streaming/collision floating-point reduction order is thread-count dependent, so the trajectory (and whether it diverges) depends on an uncontrolled variable. m30917's run (thread count unknown) converged to 1.512; this rerun (16 threads) diverged at 2736. A benchmark whose pass/fail flips with thread count is not a valid acceptance gate.",
+  "config_deviations_noted": [
+    "force_method: spec suggested_command uses '--method mem'; actual run.py uses PRESSURE_FRICTION (round1 wet-node MEM gave Cd=70.48, ~45x, attributed to a GeneralSimEngine wall momentum-exchange bug). Deviation from spec, direction reasonable (avoids known bug), but the spec's suggested command was never actually validated.",
+    "domain: spec says 80x80x80 (2D padding, blockage~19.6%); run.py default 'spec' tag uses 5D padding -> 200^3 (blockage 3.14%). Larger domain = lower blockage = closer to unbounded ref, but differs from spec literal.",
+    "wall: case.json says BFL (interpolated smooth wall); run.py actually sets WallTreatment.BOUNCE_BACK. Doc/impl mismatch.",
+    "thread count: NOT pinned in repro_cmd (root cause of non-reproducibility)."
+  ],
+  "evidence": [
+    "runs/LBM-SPHERE-DRAG-SN-RE50/results_rerun_cj9267.json (independent rerun meta, cluster cj9267)",
+    "runs/LBM-SPHERE-DRAG-SN-RE50/results_rerun_cj9267_history.json (273-sample Cd/Cl/force history)",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE50/verdict.json (m30917 round-2 PASS claim, NOT reproduced)",
+    "git diff origin/main...HEAD (tamper check: benchmark dir only)",
+    "docs/m30963/report.md (full six-section report)"
+  ],
+  "fail_stage": "independent_rerun_divergence",
+  "failure_reason": "Independent rerun of the exact repro_cmd diverged at step 2736/20000 (population NaN/Inf); last finite Cd=0.828 (-46.1% vs ref 1.538). m30917 PASS (Cd=1.512) not reproduced. Root cause candidate: thread-count-dependent non-determinism (repro_cmd does not pin OMP_NUM_THREADS) and/or marginal numerical instability of the 200^3 D3Q19 BGK + bounce-back + PRESSURE_FRICTION setup at Re=50.",
+  "checks_not_run": [
+    "Full 20000-step rerun at a DIFFERENT pinned thread count (e.g. 1 or 32) to isolate non-determinism vs real instability — a 1-thread 20000-step run is ~13h, infeasible in-window; a 2800-step 32-thread characterization diagnostic (cj9324) was submitted and is pending at audit-write time.",
+    "Rerun of the spec's literal suggested_command (benchmarks/LBM-SPHERE-DRAG/run.py --method mem) — that path is the round-1 known-bug MEM path (Cd=70.48), not the m30917 config."
+  ]
+}

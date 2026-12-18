@@ -1,0 +1,22 @@
+{
+  "mission_id": 32291,
+  "verdict": "PASS",
+  "rerun_got": {
+    "Cd_mean": 1.4126,
+    "St": 0.1666
+  },
+  "rel_error": {
+    "Cd_mean": 0.0236,
+    "St": 0.0026
+  },
+  "ref_check": "Roshko(1954) Cd=1.38/St=0.164 与 Schäfer-Turek(1996) Cd=1.3796/St=0.164 一致，无需修正。",
+  "tamper_check": "git diff main...HEAD 未检出 ref/容差/测试逻辑篡改；got 值来自 runs/LBM-CYL-DRAG-RE100/results.json 程序化输出，非硬编码。",
+  "evidence": [
+    "benchmarks/LBM-CYL-DRAG-RE100/case.json",
+    "benchmarks/LBM-CYL-DRAG-RE100/run.py",
+    "benchmarks/LBM-CYL-DRAG-RE100/verdict.json (m32263)",
+    "runs/LBM-CYL-DRAG-RE100/results.json",
+    "docs/m32263/REPORT.md",
+    "docs/m32263/summary.json"
+  ]
+}

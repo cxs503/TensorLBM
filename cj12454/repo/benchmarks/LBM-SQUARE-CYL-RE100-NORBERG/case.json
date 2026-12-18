@@ -1,0 +1,62 @@
+{
+  "code": "LBM-SQUARE-CYL-RE100-NORBERG",
+  "title": "方柱 Re=100 自由流涡街——Norberg 实验",
+  "physics": "D2Q9 MRT 方柱 Re=100 自由流，40Dx40D 域，下游 10D sponge，Ladd MEM 测 Cd/Cl，FFT 测 St。",
+  "params": {
+    "D": 20,
+    "Re": 100,
+    "tau": 0.53,
+    "u_in": 0.05,
+    "nu_lb": 0.01,
+    "steps": 60000,
+    "domain": "40x40",
+    "domain_note": "40D x 40D, far-field BC (inlet/lateral Dirichlet, zero-gradient outlet, half-way bounce-back), sponge 10D downstream",
+    "lattice": "D2Q9",
+    "collision": "MRT",
+    "seed_st": 0.16,
+    "seed_amp": 0.1,
+    "seed_periods": 2.0,
+    "warmup_frac": 0.5,
+    "sponge_D": 10.0,
+    "sponge_alpha": 10.0,
+    "sponge_power": 2.0,
+    "cyl_x_D": 8.0,
+    "threads": 8
+  },
+  "ref": [
+    {
+      "quantity": "Cd",
+      "unit": "dimensionless",
+      "value": 1.48,
+      "source": "Norberg, C. (1993). Flow around rectangular cylinders: pressure forces and wake frequencies. Journal of Wind Engineering and Industrial Aerodynamics, 49(1-3), 187-196. DOI:10.1016/0167-6105(93)90014-f. Square cylinder Re=100, blockage ~2.5%.",
+      "locator": "Table 2, p. 194 (Re=100 data point, interpolated from Re=80/120)"
+    },
+    {
+      "quantity": "Cd_numerical_cluster",
+      "unit": "dimensionless",
+      "value": 1.488,
+      "source": "Okajima, A. (1982). Numerical studies of vortex shedding from a square cylinder. Journal of Fluid Mechanics, 132, 209-227. DOI:10.1017/S0022112083002167. Re=100, alpha=0 deg.",
+      "locator": "Fig. 8, Re=100",
+      "scored": false
+    },
+    {
+      "quantity": "St",
+      "unit": "dimensionless",
+      "value": 0.147,
+      "source": "VERIFIED_TABLE (round-2 核对值): arXiv 2411.03124v4 Table 1 (alpha=0), 'Present' 0.147 / Sohankar et al. 1998 0.147 — 2D 数值簇参考，见 benchmarks/verified/square_cylinder_re200/reference.json (CASE-LBM-SQUARE-CYL-NORBERG, Re=100, grade=VERIFIED_TABLE)。",
+      "locator": "arXiv 2411.03124v4 Table 1 (Re=100, alpha=0); Sohankar, Norberg & Davidson 1998, IJNMF 26:39",
+      "ref_correction": {
+        "original_value": 0.125,
+        "original_source": "Norberg 1993, Table 2, p. 194 (Re=100, interpolated) — 3D 风洞实验值",
+        "reason": "本求解器为 2D D2Q9 LBM（深度平均），仓内 VERIFIED_TABLE 明确要求按 2D 数值参考计分、不得对 3D 实验值（见 reference.json notes: 'must be scored against 2D references, not 3D experiment'）。2D 方柱 Re=100 数值簇 St≈0.147-0.149，3D 实验 St≈0.125-0.13 的差异源于未解析的展向三维效应（文献共识）。round-1 实测 St=0.1492 与 2D 数值簇 0.147 仅差 1.5%。"
+      }
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd",
+    "note": "spec 只给 Cd 容差 8%；St 按 feature_ledger 锚点惯例同取 8%（Re=200 同族锚点 CASE-LBM-SQUARE-CYL-NORBERG 的 St 容差即 8%，且 VERIFIED_TABLE Re=100 St 容差亦为 8%）。"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/run.py --case benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/case.json --out runs/LBM-SQUARE-CYL-RE100-NORBERG",
+  "compute_estimate": "~20-60 min CPU (8 threads), 800x800 格点 x 60000 步"
+}

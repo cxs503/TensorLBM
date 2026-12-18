@@ -1,0 +1,44 @@
+{
+  "code": "LBM-CYL-RE200-VIVSIM-DOI",
+  "mission_id": 32057,
+  "round": 1,
+  "title": "2D 自由来流圆柱 Re=200 涡街：平均阻力 Cd_mean 与升力峰值 Cl_peak vs vivsim DOI 参考（Braza 1986 等三篇）",
+  "physics": "2D 不可压圆柱绕流（Re=200，亚临界 Von Kármán 涡街）：时均阻力系数 Cd_mean 与升力峰值幅值 Cl_peak 对标 haimingz/vivsim 源码内嵌的 DOI 参考值（30D×20D 域、圆柱在 10D、150 D/U0 时长）。",
+  "params": {
+    "D": 16,
+    "Re": 200,
+    "U0": 0.1,
+    "model": "D2Q9 MRT + far-field BC + 下游 sponge + 固体冻结/半步反弹 + Ladd 动量交换测力（复用 benchmarks/verified/cylinder/re200 已验证链）",
+    "nu_lb": "U0*D/Re",
+    "steps": "150 D/U0 = 24000",
+    "domain": "30D x 20D (480x320), cylinder centre (10D, 10D)",
+    "caliber": "cd_mean = mean(cd[TM//2:]), cl_peak = max(|cl[TM//2:]|)（vivsim 口径，对齐 OSS 源码 207-208 行）"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.389,
+      "source": "haimingz/vivsim @ fb84b12f examples/2d/flow_pass_cylinder.py:78-85 (CD_REF, 'averaged from' 3 DOIs: 10.1016/j.ijmecsci.2024.108961 / 10.1016/j.camwa.2014.05.013 / 10.1017/S0022112086003014)",
+      "locator": "examples/2d/flow_pass_cylinder.py:78-85 (also benchmarks/cross_validation/vivsim_cylinder_re200/benchmark_case.json::criteria.mean_drag.reference)",
+      "quantity": "Cd_mean (mean drag coefficient, second half of force record)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.718,
+      "source": "haimingz/vivsim @ fb84b12f examples/2d/flow_pass_cylinder.py:78-85 (CL_REF, same 3 DOIs)",
+      "locator": "examples/2d/flow_pass_cylinder.py:78-85 (also benchmarks/cross_validation/vivsim_cylinder_re200/benchmark_case.json::criteria.peak_lift.reference)",
+      "quantity": "Cl_peak (maximum absolute lift coefficient, second half of force record)"
+    }
+  ],
+  "tolerance": {
+    "quantity": "Cd_mean",
+    "rel_tol": 0.15,
+    "extra": {
+      "Cl_peak_rel_tol": 0.15
+    }
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-CYL-RE200-VIVSIM-DOI/run.py --D 16 --u 0.1 --out runs/vivsim_re200.json --series runs/vivsim_re200.npz",
+  "compute_estimate": "~30 min CPU (2D 480x320, 24000 steps; 超时走 cluster_queue)",
+  "reused_chain": "benchmarks/cross_validation/vivsim_cylinder_re200/xval_vivsim_cylinder_re200.py (m17747 移植链：MRT+sponge+far-field+固体冻结+Ladd MEM)",
+  "ref_verification": "参考值已对照仓内钉住的 OSS 源码 docs/board_audit/m17747/evidence/oss_flow_pass_cylinder.py:83-84 逐行核对：CD_REF=1.389 / CL_REF=0.718，口径 :197-198，与设计值一致，无需修正。"
+}

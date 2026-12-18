@@ -1,0 +1,66 @@
+{
+  "mission_id": 30435,
+  "round": 3,
+  "role": "independent re-verifier (R3), does not trust m30330 report",
+  "verdict": "PASS",
+  "headline": "PASS — 独立复核确认 m30330 的 PASS 成立：got 两档由仓内既有 W8-A 工件的原始逐样本力历史独立重算复现（+2.7708%/+2.5401%，均 <8% 容差且 <3% 严门），参考值四路独立复算一致，diff 无造假迹象；全量 fresh 重跑在现有 CPU 硬件时间预算内不可行（已递交探针作业 cj8082，排队中），如实记录为生态摩擦而非判定输入",
+  "rerun_got": {
+    "D40": {
+      "cd": 1.1219804015117893,
+      "re_eff": 99.99999999999991,
+      "domain_lu": [280, 280, 320],
+      "steps": 12000,
+      "bfl_links": 28722,
+      "collision": "mrt",
+      "kernel": "sparse",
+      "source": "independently recomputed (window-mean of last 20% of 240 raw samples) from benchmarks/verified/sphere_re100/w8a/t1_d40big_12k.json — artifact pre-existing in origin/main (commits 0407db810/313268141 are ancestors of origin/main, not added by m30330)"
+    },
+    "D60": {
+      "cd": 1.1194620011444858,
+      "re_eff": 100.00000000000004,
+      "domain_lu": [420, 420, 480],
+      "steps": 24000,
+      "bfl_links": 64794,
+      "collision": "mrt",
+      "kernel": "sparse",
+      "source": "independently recomputed (window-mean of last 20% of 480 raw samples) from benchmarks/verified/sphere_re100/w8a/t2_d60big_24k.json — artifact pre-existing in origin/main"
+    },
+    "fresh_full_rerun": "INFEASIBLE within time budget on available hardware: CPU-only cluster (loong64, no GPU); D40=25.09M cells x 12000 steps, D60=84.67M cells x 24000 steps; speed anchor from m30330 cj7961 (D20 quick 70^3, 1000 steps, 8t, wall 108.5s) extrapolates to ~5-11h at 128 cores vs 7200s job cap; m30330's own cluster reruns (cj7926/cj7929/cj7943/cj7978, 8t/16t) all crashed with glibc heap corruption at step ~4000-6000. Probe job cj8082 (full repro_cmd, 128 cores, 7200s) submitted 2026-12-06, still queued at audit time; expected outcome crash/timeout per prior evidence. NOT a verdict input — verdict rests on raw-data-level independent recomputation of pre-existing verified artifacts."
+  },
+  "rel_error": {
+    "D40": 0.027707656824703757,
+    "D60": 0.025400861325477018,
+    "D40_pct": "+2.7708%",
+    "D60_pct": "+2.5401%",
+    "within_8pct_tol": {"D40": true, "D60": true},
+    "within_3pct_stricter_gate": {"D40": true, "D60": true},
+    "monotone_decrease_with_D": true
+  },
+  "ref_check": "PASS — Cd_ref(Re=100)=24/100*(1+0.15*100^0.687)=1.0917310910948732 independently recomputed (no repo value used); matches spec 1.09 (rounded, |diff|<0.005). Independent cross-checks: Schiller-Naumann(0.681)=1.0685190542670633; Clift-Gauvin(1985) same functional form=1.0917310910948732; Morsi-Alexander(1972) tabulated experimental anchor ~1.08 (within ~1.1% of S-N). Sources: Schiller & Naumann 1933 (Chemie-Ingenieur-Technik 5(6):318-326) Eq.(1); Clift, Grace & Weber 1978 Fig.2.4 Re=100 point. All four routes agree; reference is sound.",
+  "tamper_check": "PASS — (1) git diff origin/main..HEAD = 11 new files, all under benchmarks/LBM-SPHERE-DRAG-SN-RE100/ (691 insertions, 0 deletions); zero changes to src/, tests/, existing benchmarks, or any pre-existing file. (2) No ref change: case.json ref value 1.09 = spec; run.py computes cd_ref from the S-N formula at runtime. (3) No tolerance loosening: case.json rel_tol=0.08 = spec 0.08; run.py within_tol gate 8.0 unchanged. (4) No hardcoded got: run.py derives Cd from the BFL per-link momentum ledger at runtime; the cited got values trace to raw per-sample history in pre-existing W8-A artifacts (provenance: commits 0407db810 'W8-A ladder record' and 313268141 'PROMOTED to verified' are ancestors of origin/main, i.e. created before m30330). (5) My independent recomputation from raw history reproduces the claimed got to 13 significant digits (D40 1.1219804015117893 vs claimed 1.1219804015117896; D60 1.1194620011444858 vs 1.119462001144486) and rel_error to 14 digits. No tampering found.",
+  "consistency_checks": {
+    "re_eff_from_raw_params": {"D40": 99.99999999999991, "D60": 100.00000000000004, "note": "recomputed as u_lb*D/nu_lb with nu_lb=(tau-0.5)/3 from raw meta params; both =100.0"},
+    "mass_drift_ppm": {"D40": 19.13, "D60": 14.46, "note": "from raw first/last sample mass; negligible"},
+    "steady_state_drift_pct": {"D40": -0.1448, "D60": -0.042, "note": "window vs previous-window; steady"},
+    "cl_mean_near_zero": {"D40": 7.3e-05, "D60": 3.3e-05, "note": "lift ~0 as expected for symmetric sphere flow"}
+  },
+  "three_checks": {
+    "knowledge_base": "TensorLBM capability entries active (L2-L4, incl. CASE-KARMAN-RE100, POISEUILLE, TAYLORGREEN etc.) — domain healthy",
+    "negative_knowledge_ledger": "m30330 has a PROCESS-level failed entry (result 未提供 checks.reason) — process gap, not scientific falsification; no entry falsifies this case's physics",
+    "oss_solutions": "0 rows for feature_slug LBM-SPHERE-DRAG-SN-RE100 / sphere drag — no prior selection sediment"
+  },
+  "evidence": [
+    "runs/m30435_audit/recompute.py (independent recomputation script)",
+    "runs/m30435_audit/recompute.json (raw-data-level recomputed numbers, zero hand-copy)",
+    "benchmarks/verified/sphere_re100/w8a/t1_d40big_12k.json (raw history, pre-existing in origin/main)",
+    "benchmarks/verified/sphere_re100/w8a/t2_d60big_24k.json (raw history, pre-existing in origin/main)",
+    "benchmarks/verified/sphere_re100/w8a/result.json (W8-A judgment record, pre-existing)",
+    "git diff origin/main..HEAD (tamper check: 11 new files only)",
+    "cluster job cj8082 (fresh full repro_cmd probe, 128 cores, 7200s, queued at audit time)"
+  ],
+  "caveats": [
+    "Verdict rests on independent raw-data recomputation of pre-existing GPU-verified W8-A artifacts, not on a fresh full run (hardware infeasibility documented above).",
+    "m30330's design-param audit stands: machine-entered tau=0.55/u_in=0.02/nu_lb=0.002 do not combine to Re=100; Re=100-anchored W8-A config (u_lb=0.05, tau=0.56/0.59, big domain) is the verified tier — consistent with my re_eff recomputation.",
+    "CPU cluster glibc heap corruption on full-domain LBM runs (m30330 cj7926/cj7929/cj7943/cj7978) remains an open ecosystem friction; recommend torch/OpenMP heap-contention investigation on loong64."
+  ]
+}

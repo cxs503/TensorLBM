@@ -1,0 +1,32 @@
+{
+  "scope": "Historical m17515 subject result and separate m17582 audit rerun. The original reported production-default variant exceeded the audit criterion, despite the comparison variant passing. Original subject runner and modules named by the audit are absent at their recorded paths; no current runner or reproduction is claimed. No fresh scientific acceptance. The source field points only to the independent historical audit script, not the missing subject solver.",
+  "criteria": {
+    "source": "Original audit states author criterion (15%) with machine referee absent, plus a separate 3% target. No threshold changes."
+  },
+  "source": [
+    "docs/board_audit/m17582/audit.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/board_audit/m17582/AUDIT_m17582.md",
+    "benchmarks/cross_validation/allen_cahn_csf_force_chain_history/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/board_audit/m17582/subject/result.json",
+    "docs/board_audit/m17582/repro/xval_allen_cahn_force_chain.json",
+    "docs/board_audit/m17582/repro/xval_allen_cahn_force_chain.csv"
+  ],
+  "evidence": [
+    "docs/board_audit/m17582/audit.json",
+    "docs/board_audit/m17582/figures/audit_force_rel_l2_vs_criterion.png",
+    "docs/board_audit/m17582/figures/audit_sigma_recovery_anchor.png",
+    "docs/board_audit/m17582/insert_verdict.py",
+    "docs/board_audit/m17582/post_report.py",
+    "docs/board_audit/m17582/render.py",
+    "docs/board_audit/m17582/report_payload.json",
+    "docs/board_audit/m17582/subject/subject_fig_force_chain_droplet.png",
+    "docs/board_audit/m17582/verdict_m17582.sql",
+    "docs/architecture/migrations/board-audit-four-case-discovery-2026-11-29.json"
+  ]
+}

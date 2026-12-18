@@ -1,0 +1,56 @@
+{
+  "benchmark": "LBM-SPHERE-CREEP-OSEEN",
+  "anchor": "BENCH-LBM-SPHERE-CREEP-OSEEN",
+  "smoke": false,
+  "force_method": "momentum_exchange",
+  "mem_variant": "wet_node",
+  "u_lb": 0.01,
+  "cases": [
+    {
+      "case": "Re0.5_D20",
+      "Re": 0.5,
+      "D_cells": 20,
+      "lattice": "D3Q19",
+      "collision": "BGK",
+      "force_method": "momentum_exchange",
+      "mem_variant": "wet_node",
+      "u_lb": 0.01,
+      "u_lb_requested": 0.01,
+      "nu_lb": 0.4,
+      "tau": 1.6999999999999997,
+      "Ma": 0.01732050807568877,
+      "domain_lu": [
+        80,
+        80,
+        80
+      ],
+      "total_cells": 512000,
+      "blockage_transverse": 0.25,
+      "pad_D": 1.5,
+      "steps_requested": 6000,
+      "steps_done": 6000,
+      "diverged": false,
+      "setup_s": 0.15,
+      "run_s": 1393.43,
+      "ms_per_step": 232.238,
+      "ref": {
+        "Cd_Oseen": 57.0,
+        "Cd_Stokes": 48.0,
+        "Cd_SchillerNaumann": 52.47223781442398
+      },
+      "got": {
+        "Cd_MEM_window_mean": 73.60465932642865,
+        "Cd_MEM_alt_estimators": {},
+        "Cd_MEM_window_std": 0.10545229536796524,
+        "Cd_MEM_window_stability_pct": 0.14326850546280745,
+        "Cd_MEM_window_drift_pct": 0.009922451464117766,
+        "Cd_MEM_last100": 73.60465932642865,
+        "Cl_window_mean": -0.08837961222033387,
+        "n_samples": 60,
+        "first_sample_step": 100,
+        "last_sample_step": 6000
+      },
+      "output_dir": "/tmp/bg_re05/re0.5_d20"
+    }
+  ]
+}

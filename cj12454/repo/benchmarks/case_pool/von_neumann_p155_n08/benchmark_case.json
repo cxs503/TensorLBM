@@ -1,0 +1,24 @@
+{
+  "scope": "P155-N08 D2Q9 BGK/MRT stability and dispersion. The published R1 report preserves historical values. The tracked replay measures path compatibility using the reduced CPU protocol and the supplemental unstable-branch check. Full original measured assets are missing.",
+  "criteria": {
+    "protocol": "C1 through C5 as implemented by tensorlbm.stability.campaign",
+    "quick_c1": "10 of 10 points met the numerical tolerance, below the existing 24-point minimum for C1."
+  },
+  "source": [
+    "development/verification/von_neumann_p155_n08/run_lbm_von_neumann_stability_campaign.py",
+    "development/verification/von_neumann_p155_n08/summarize_lbm_von_neumann_campaign.py",
+    "src/tensorlbm/stability/campaign.py",
+    "tests/test_lbm_von_neumann_stability.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/lbm_von_neumann_stability_r1.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "development/verification/von_neumann_p155_n08/quick-path-replay.json.gz"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/von-neumann-p155-n08-handoff-2026-12-02.json"
+  ]
+}

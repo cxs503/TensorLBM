@@ -1,0 +1,37 @@
+{
+  "code": "LBM-CH-DISPERSION-SINGLE-MODE",
+  "title": "Cahn-Hilliard linear dispersion: single-mode decay frequency and critical wavenumber vs analytic omega(k)",
+  "physics": "A single Fourier mode (wavenumber k) of the Cahn-Hilliard free-energy equation in a periodic box (N=64); the simulated exponential decay frequency omega_sim is compared with the continuum linear dispersion relation omega = Gamma*(tau_g-1/2)*k^2*(A-kappa*k^2), and the simulated critical wavenumber (where omega=0) with the analytic k_c=sqrt(A/kappa).",
+  "params": {
+    "A": 0.075,
+    "N": 64,
+    "mode": "single Fourier mode psi(x,t)=psi0*exp(i*k.x - omega*t); sweep k over {k_c/4, k_c/2, 3*k_c/4, k_c} and fit omega_sim(k) by log-decay of the mode amplitude",
+    "kappa": 0.0375,
+    "scheme": "Cahn-Hilliard free-energy collision (repo CH core)",
+    "lattice": "D2Q9 (z-invariant single mode, 2D reduction of the 3D core)",
+    "extraction": "omega_sim from the slope of ln|psi_k(t)| vs t in the linear regime; k_c_sim from the zero crossing of the fitted omega(k); compare omega_sim(k)/omega_analytic(k) (prefactor-free ratio, so Gamma and tau_g cancel) and k_c_sim vs k_c_analytic",
+    "k_c_analytic": 1.4142
+  },
+  "ref": [
+    {
+      "unit": "1/lattice cell",
+      "value": 1.4142,
+      "source": "continuum Cahn-Hilliard linear dispersion relation omega=Gamma*(tau_g-1/2)*k^2*(A-kappa*k^2); the zero of omega is k_c=sqrt(A/kappa)=sqrt(0.075/0.0375)=sqrt(2)=1.4142. Verified in-environment: A-kappa*k_c^2 = 0.075-0.0375*2 = 0.0 (machine zero).",
+      "locator": "analytic, A=0.075, kappa=0.0375 -> k_c=sqrt(2)=1.4142 (recomputed, not transcribed)",
+      "quantity": "k_c (critical wavenumber where the linear decay frequency omega=0)"
+    },
+    {
+      "unit": "dimensionless ratio",
+      "value": 1.0,
+      "source": "same continuum dispersion relation; at k=k_c/2=sqrt(2)/2, omega=Gamma*(tau_g-1/2)*(k_c^2/4)*(A-kappa*k_c^2/4); the ratio omega_sim/omega_analytic is independent of Gamma and tau_g, so the reference is the exact value 1.0 (any deviation is lattice-discretisation error).",
+      "locator": "analytic dispersion relation evaluated at k=k_c/2; ratio normalisation removes the Gamma*(tau_g-1/2) prefactor",
+      "quantity": "omega(k)/omega_analytic(k) (prefactor-free decay-frequency ratio at k=k_c/2)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "k_c_sim vs k_c_analytic (and omega ratio)"
+  },
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-CH-DISPERSION-SINGLE-MODE/run.py --N 64 --A 0.075 --kappa 0.0375 --out runs/ch_dispersion_single_mode",
+  "compute_estimate": "~5 min CPU (N=64 periodic box, single mode, short linear-regime run)"
+}

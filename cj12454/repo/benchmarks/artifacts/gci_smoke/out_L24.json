@@ -1,0 +1,109 @@
+{
+ "tier": 24,
+ "artifact_kind": "gci_v4_tier_raw",
+ "protocol_reference": "gci_v4_prereg.md (frozen before any tier was run)",
+ "hull_type": "bare_hull",
+ "anchor": {
+  "case": "DARPA SUBOFF AFF-1 bare hull, tow-tank resistance",
+  "source": "H.-L. Liu and T. T. Huang, Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, report p.23, DOI 10.21236/ADA359226",
+  "verbatim_row": "| AFF-1 \u88f8\u8247 | 5.92 / 10.00 / 11.84 / 13.92 / 16.00 / 17.99 | 87.40 / 242.2 / 332.9 / 451.5 / 576.9 / 697.0 |",
+  "V_knots": 5.92,
+  "RT_N": 87.4,
+  "rho": 1000.0,
+  "nu": 1.139e-06,
+  "L_max_m": 4.356,
+  "R_max_m": 0.254,
+  "S_wetted_m2": 5.998,
+  "kn_to_ms": 0.514444,
+  "V_ms": 3.04550848,
+  "S_m2": 5.998,
+  "CT": 0.0031420662705313055,
+  "Re": 11647265.09120281,
+  "formula": "CT = RT / (0.5*rho*V^2*S); Re = V*L_max/nu"
+ },
+ "setup": {
+  "domain_lu": [
+   144,
+   51,
+   51
+  ],
+  "total_cells": 374544,
+  "obstacle_cells": 84,
+  "near_wall_cells": 176,
+  "domain_padding": [
+   1.0,
+   4.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "lattice": "D3Q19",
+  "collision": "mrt",
+  "subgrid_model": "none",
+  "friction_formula": "standard",
+  "p0_method": "near_wall",
+  "pressure_extrap": "none",
+  "mass_correction_interval": 200,
+  "force_sample_interval": 10,
+  "steps": 20,
+  "steps_requested": 20,
+  "u_lb": 0.05,
+  "nu_lb": 1.0302847841132776e-07,
+  "tau": 0.5000003090854352,
+  "Re_config": 11647265.09120281,
+  "Re_from_lattice_pair": 11647265.09120281,
+  "Re_anchor": 11647265.09120281,
+  "Re_rel_dev_pct": 0.0,
+  "L_cells": 24.0,
+  "R_lb": 1.3994490358126723,
+  "L_over_D": 8.574803149606298,
+  "S_analytic_lb2": 181.88055410971756,
+  "S_cyl_proxy_lb2": 211.03194287915568,
+  "S_analytic_over_proxy": 0.8618626717277051,
+  "cells_per_diameter": 2.7988980716253447
+ },
+ "result": {
+  "ct": 0.020335515704495266,
+  "ct_pressure": 0.020330495827338844,
+  "ct_friction": 5.019877156422629e-06,
+  "ct_std_window": 0.005080575366687397,
+  "ct_err_vs_anchor_pct": 547.2019987362216,
+  "window_samples": 2,
+  "window_drift_pct_q3_vs_q2": null,
+  "last_quarter_mean_ct": 0.020335515704495266,
+  "prev_quarter_mean_ct": null
+ },
+ "run": {
+  "device": "cpu",
+  "torch": "2.7.1",
+  "torch_threads": 4,
+  "elapsed_s_this_job": 0.7123978137969971,
+  "resumed_from_step": 17,
+  "compile_mode": "eager",
+  "diverged": false,
+  "status": "completed",
+  "host": "ec6ae0b42a0c",
+  "python": "3.11.6"
+ },
+ "provenance": {
+  "script": "benchmarks/verified/suboff_sail_resistance/gci_v4_resume.py",
+  "script_sha256": "b31a86cb14bd615c58bbfd15784035fecd2be9a2e193084c11d11714b2f0294e",
+  "invocation": "python3 gci_v4_resume.py --resolution 24 --steps 20 --device cpu --threads 4 --ckpt-dir ../../artifacts/gci_smoke/L24 --wall-budget-s 60.0",
+  "engine": "src/tensorlbm/general_sim.py::GeneralSimEngine (via benchmarks/verified/suboff_sail_resistance/run.py::SuboffAppendageEngine)",
+  "raw_series": [
+   {
+    "step": 10,
+    "ct_p": 0.02392296186383038,
+    "ct_f": 5.063134778879321e-06,
+    "ct": 0.023928024998609257
+   },
+   {
+    "step": 20,
+    "ct_p": 0.01673802979084731,
+    "ct_f": 4.976619533965937e-06,
+    "ct": 0.01674300641038128
+   }
+  ]
+ }
+}

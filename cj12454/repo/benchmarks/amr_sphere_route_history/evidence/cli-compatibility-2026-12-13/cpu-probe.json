@@ -1,0 +1,83 @@
+{
+  "schema": "tensorlbm-sphere-amr-cv-v1",
+  "status": "measured_candidate",
+  "physical_validation": false,
+  "case": "AMR sphere Re=100.0: coarse [32, 32, 42] + 2:1 fine block [15, 35, 10, 23, 10, 23] effective radius 6.0",
+  "configuration": {
+    "coarse_shape_zyx": [
+      32,
+      32,
+      42
+    ],
+    "fine_shape_zyx": [
+      26,
+      26,
+      40
+    ],
+    "fine_box": [
+      15,
+      35,
+      10,
+      23,
+      10,
+      23
+    ],
+    "radius_coarse": 3.0,
+    "radius_fine": 6.0,
+    "reynolds": 100.0,
+    "lattice_speed": 0.06,
+    "tau_coarse": 0.5108,
+    "tau_fine": 0.5216000000000001,
+    "steps": 12,
+    "warmup_steps": 3,
+    "far_field_mode": "non_equilibrium_extrapolation",
+    "reflux": true,
+    "ghost_interpolation": "injection"
+  },
+  "result": {
+    "cd_control_volume": 15.392789555932287,
+    "reference_cd": 1.0917310910948732,
+    "reference_error_pct": 1309.943316764497,
+    "mean_force_lu": 3.1335902732486525,
+    "dynamic_area_lu2": 0.20357520395261858,
+    "stationarity": {
+      "sample_count": 12,
+      "block_size": 1,
+      "block_count": 12,
+      "mean": 15.392789555932287,
+      "block_means": [
+        36.98651649344199,
+        30.477279943388034,
+        26.097405684331257,
+        21.632774975292477,
+        18.368066974559248,
+        14.39034426715523,
+        11.406165789498203,
+        7.905487505745691,
+        6.491632802855374,
+        4.712064169572787,
+        3.52206070581925,
+        2.72367535952791
+      ],
+      "relative_range_pct": 222.5902004923428,
+      "half_mean_drift_pct": 120.39327634660452,
+      "linear_trend_pct": 219.69908022539624,
+      "standard_error_pct": 21.33707493940675,
+      "confidence95_half_width_pct": 46.96290194163426,
+      "autocorrelation_zero_crossing_lag": 5,
+      "integrated_autocorrelation_time_steps": 4.098969533622563,
+      "effective_sample_count": 2.927565062771938,
+      "autocorrelation_standard_error_pct": 41.35975402584695,
+      "dominant_period_steps": 6.0,
+      "dominant_period_power_fraction": 0.3881715441715881,
+      "finite": true,
+      "sufficiently_sampled": true
+    },
+    "max_reflux_residual": 9.313225746154785e-10,
+    "max_reflux_correction": 0.012148535810410976,
+    "wall_time_s": 1.5141961574554443
+  },
+  "artifacts": {
+    "output": "/tmp/tensorlbm-amr-probe-1def/probe.json"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "code": "LBM-SPHERE-RE1000-SN",
+  "title": "3D smooth-sphere drag at Re=1000 vs Schiller-Naumann correlation (subcritical vortex-street wake)",
+  "mission_id": 29893,
+  "round": 1,
+  "physics": "Steady-in-the-mean 3D incompressible flow past a smooth sphere at Re=U*D/nu=1000 (edge of the Schiller-Naumann validity window, subcritical regime with a fully developed vortex street); time-averaged drag coefficient C_D = F_D/(0.5*rho*U^2*pi*D^2/4) compared with the standard sphere-drag correlation.",
+  "params": {
+    "Re": 1000,
+    "rho": 1.0,
+    "domain": "D40 minimum (40D x 40D x 40D), inlet at 10-20D upstream, outlet >= 20D downstream to contain the Re=1000 wake",
+    "scheme": "BGK or MRT (repo-verified sphere chain, same as benchmarks/verified/sphere_re100)",
+    "lattice": "D3Q19",
+    "boundary": "half-way bounce-back / BFL interpolated wall on the sphere; far-field inlet/outlet",
+    "geometry": "smooth sphere, diameter D (staircase or sub-cell smoothed wall, repo convention)",
+    "force_estimator": "Ladd momentum exchange (repo convention)",
+    "steady_criterion": "time-average over >= 5 shedding periods after wake development, drift < 1e-3"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 0.4383,
+      "source": "Schiller, L. & Naumann, A. (1935) Z. Ver. Deutsch. Ing.-Ges. 77:318-320, C_D = 24/Re*(1+0.15*Re^0.687), stated validity Re<1000; value evaluated in-environment at Re=1000 (24/1000*(1+0.15*1000^0.687)=0.4383). Cross-check: same formula at Re=100 gives 1.0917, matching the repo-verified B1 anchor Cd=1.09.",
+      "locator": "formula C_D=24/Re*(1+0.15*Re^0.687) evaluated at Re=1000 -> 0.4383 (recomputed, not transcribed)",
+      "quantity": "C_D (time-averaged drag coefficient, sphere, Re=1000)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "C_D"
+  },
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-SPHERE-RE1000-SN/run.py --Re 1000 --D 40 --steps 40000 --out runs/sphere_re1000_sn",
+  "compute_estimate": "~30 min CPU (D40 3D, single core; cluster_queue recommended for the D60 twin)"
+}

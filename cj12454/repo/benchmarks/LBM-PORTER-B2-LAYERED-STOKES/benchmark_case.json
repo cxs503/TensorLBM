@@ -1,0 +1,62 @@
+{
+  "scope": "Porter layered Stokes case history. The retained m30899 R2 and m31125 R3 passes apply to Guo forcing with Shan–Chen phase separation against the half-way flux reference. The independent m31158 review rejected the stated Porter capability and the cell-centre flux comparison. The three tracked records have distinct scopes. Raw R3 outputs are unavailable.",
+  "criteria": {
+    "historical_reference": "half-way (H=ny-2=31, h=15.5)",
+    "historical_gate": "|rel_error| <= 0.1 for Q_total against the verified (half-way) reference, ALL M must pass",
+    "historical_recorded_Q_total_errors": {
+      "M=1": -0.043,
+      "M=5": -0.0768,
+      "M=10": -0.098
+    },
+    "historical_recorded_verdict": "PASS",
+    "current_acceptance": "not_evaluated",
+    "round_three_retained_records": {
+      "m31125": "PASS for Guo+Shan–Chen half-way flux only",
+      "m31158": "FAIL for the stated Porter scope and official cell-centre flux reference",
+      "cell_centre_flux_relative_error": {
+        "M=1": -0.12991943359375002,
+        "M=5": -0.16070251464843754,
+        "M=10": -0.17996960093425862
+      },
+      "half_way_flux_relative_error": {
+        "M=1": -0.0429727098788224,
+        "M=5": -0.07683192910610581,
+        "M=10": -0.09802566101379151
+      }
+    }
+  },
+  "source": [
+    "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/run.py",
+    "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/assemble_r2.py",
+    "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/make_figures.py"
+  ],
+  "config": [
+    "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/README.md"
+  ],
+  "reference_files": [
+    "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
+  ],
+  "references": [
+    {
+      "title": "Analytic two-layer Poiseuille reference",
+      "source": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py"
+    },
+    {
+      "title": "Original round-two measured comparison",
+      "source": "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/evidence/m30899-r2-verdict.json"
+    }
+  ],
+  "results": [
+    "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/evidence/m30899-r2-verdict.json",
+    "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/verdict.json",
+    "benchmarks/LBM-PORTER-B2-LAYERED-STOKES/audit.json"
+  ],
+  "evidence": [
+    "development/verification/m30899-porter-layered-stokes/README.md",
+    "docs/architecture/migrations/m30899-porter-root-repair-2026-12-09.json",
+    "docs/architecture/migrations/m31158-porter-r3-review-intake-2026-12-10.json"
+  ]
+}

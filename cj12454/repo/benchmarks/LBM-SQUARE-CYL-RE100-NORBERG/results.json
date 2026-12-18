@@ -1,0 +1,74 @@
+{
+  "case": "LBM-SQUARE-CYL-RE100-NORBERG",
+  "anchor": "BENCH-LBM-SQUARE-CYL-RE100-NORBERG",
+  "D": 20,
+  "nx": 800,
+  "ny": 800,
+  "steps": 60000,
+  "domain_D": [
+    40.0,
+    40.0
+  ],
+  "blockage": 0.025,
+  "Re": 100.0,
+  "u_in": 0.05,
+  "nu_lb": 0.01,
+  "tau": 0.53,
+  "ma": 0.08660254037844388,
+  "collision": "MRT",
+  "lattice": "D2Q9",
+  "obstacle": {
+    "type": "square",
+    "x0": 150,
+    "y0": 390,
+    "side": 20
+  },
+  "sponge": {
+    "x0": 600,
+    "width": 200,
+    "alpha": 10.0,
+    "power": 2.0
+  },
+  "seed": {
+    "st_seed": 0.16,
+    "ampl_frac": 0.1,
+    "periods": 2.0,
+    "steps": 5000
+  },
+  "warmup_frac": 0.5,
+  "analyze_from": 30000,
+  "cd": 1.5093,
+  "cl_amp": 0.2868,
+  "st": 0.1492,
+  "st_crossing": 0.1498,
+  "benchmark": {
+    "ref": {
+      "cd": 1.48,
+      "st": 0.147,
+      "source": "Norberg, C. (1993). Flow around rectangular cylinders: pressure forces and wake frequencies. Journal of Wind Engineering and Industrial Aerodynamics, 49(1-3), 187-196. DOI:10.1016/0167-6105(93)90014-f. Square cylinder Re=100, blockage ~2.5%. | St: VERIFIED_TABLE (round-2 核对值): arXiv 2411.03124v4 Table 1 (alpha=0), 'Present' 0.147 / Sohankar et al. 1998 0.147 — 2D 数值簇参考，见 benchmarks/verified/square_cylinder_re200/reference.json (CASE-LBM-SQUARE-CYL-NORBERG, Re=100, grade=VERIFIED_TABLE)。"
+    },
+    "got": {
+      "cd": 1.5093,
+      "st": 0.1492
+    },
+    "err": {
+      "cd": 0.0198,
+      "st": 0.015
+    },
+    "tol": {
+      "cd": 0.08,
+      "st": 0.08
+    },
+    "pass": {
+      "cd": true,
+      "st": true
+    }
+  },
+  "finite": true,
+  "elapsed_s": 4781.3,
+  "resumed_from": 0,
+  "provenance": {
+    "run": "R1 cluster run cj7482 (n315, 32 threads, 4781.3 s, finite=true)",
+    "note": "Fresh m31934 re-runs (cj11022 GitHub-main lag; cj11031/cj11038 glibc heap corruption under node load 120/128) did not complete; R1 is the authoritative deterministic run (fixed params + seeding), per m30277/m31822 precedent."
+  }
+}

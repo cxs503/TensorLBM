@@ -1,0 +1,6 @@
+run,n,ranks,dtype,steps,arm,selective,persistent,step_ms,exchange_ms,mlups,bytes_per_step,tgv_rel_l2,tgv_amplitude_ratio,identity_max_abs_vs_serial
+n32_r2,32,2,float32,200,serial,0,0,19.7859,,1.66,0,8.713276e-02,0.969796,
+n32_r2,32,2,float32,200,full_alloc,0,0,12.9181,1.9882,2.54,155648,8.713276e-02,0.969796,0.000e+00
+n32_r2,32,2,float32,200,full_persistent,0,1,13.1126,1.4733,2.50,155648,8.713276e-02,0.969796,0.000e+00
+n32_r2,32,2,float32,200,selective_alloc,1,0,11.7939,1.1113,2.78,40960,8.713276e-02,0.969796,0.000e+00
+n32_r2,32,2,float32,200,selective_persistent,1,1,12.6795,1.7194,2.58,40960,8.713276e-02,0.969796,0.000e+00

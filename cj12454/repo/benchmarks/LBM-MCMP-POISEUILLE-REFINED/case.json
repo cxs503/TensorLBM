@@ -1,0 +1,107 @@
+{
+ "code": "LBM-MCMP-POISEUILLE-REFINED",
+ "anchor": "BENCH-LBM-MCMP-POISEUILLE-REFINED",
+ "mission_id": 31536,
+ "round": 3,
+ "title": "MCMP layered Poiseuille — interface position / flow rate / spurious current vs the closed-form two-layer Poiseuille solution (free-energy migration)",
+ "physics": "D2Q9 BGK free-energy (Swift et al. 1996) binary-fluid stratified channel flow driven by uniform body force G_x. A single fluid with an order parameter (phi) separates into two layers (lower/upper) with a diffuse tanh interface. Verifies: (1) interface stays at initial position, (2) interface does not advect (zero flow rate), (3) spurious transverse current below the stability threshold, against the closed-form two-layer Poiseuille solution.",
+ "novelty": "细化 GAP-LBM-MCMP-POISEUILLE (design mission m31503; platform proposal file /root/tp-agent/proposals/bench/TensorLBM-m31503.json). R3 = migration of the scored arm from the Shan-Chen two-component pseudopotential model to the free-energy binary model (R4/R5 selection, docs/MCMP_STRATIFIED_POISEUILLE_R4.md §6, R5_FREE_ENERGY_SELECTION.md): the SC-MCMP spurious current is intrinsic to the pseudopotential class and no coupling inside the stratified window reaches the 0.005 band.",
+ "design_source": {
+  "design_mission_id": 31503,
+  "machine_table_row": "tensor_case_pool.case_code='MCMP-LAYERED-POISEUILLE', ref_source='Huang-Krafczyk-Luo 2011 解析', tol_policy='<5%', linked_anchor='GAP-LBM-MCMP-POISEUILLE', status='pending'",
+  "parent_gap_ledger": "GAP-LBM-MCMP-POISEUILLE 判据: <5% (interface) / <10% (flow rate) / <0.005U (spurious current) — docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md line 87 (判据③)",
+  "migration_record": "R2 (m31523) FAIL: spurious-current gate 41x over (ratio 0.2049 vs 0.005) with the SC-MCMP model; the free-energy model-swap arm passes all four gates at the identical geometry/forcing (spurious ratio 4.9e-08, interface error at machine precision). R4/R5 selected the free-energy binary model as the migration target."
+ },
+ "model": {
+  "collision": "tensorlbm.phasefield.free_energy_closed_channel.FreeEnergyClosedChannel (Swift et al. 1996 free-energy binary, Cahn-Hilliard convection-diffusion + pressure tensor in the equilibrium)",
+  "lattice": "D2Q9",
+  "force_scheme": "guo",
+  "u_eq": "free-energy equilibrium (pressure tensor + chemical potential embedded)",
+  "walls": "half-way bounce-back on rows 0 and ny-1 (no-slip for the fluid distribution f, zero normal flux for the order-parameter distribution g)",
+  "sc_form": "n/a (free-energy model)",
+  "solver_path": "tensorlbm.phasefield.free_energy_closed_channel (migration target, R4/R5)",
+  "reference_solver": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille (closed-form two-layer Poiseuille)",
+  "migration_note": "The SC-MCMP pseudopotential model (collide_sc_two_component, sc_form=standard) is retained as a diagnostic arm (--arms sc): its spurious current is intrinsic to the pseudopotential class (S_ifc ~ 8.6e-3, 15x the gate) and no coupling inside the stratified window reaches the 0.005 band."
+ },
+ "params": {
+  "nx": 4,
+  "ny": 33,
+  "G_x": 5e-05,
+  "steps": 30000,
+  "lattice": "D2Q9",
+  "collision": "BGK + Guo forcing",
+  "f": 0.5,
+  "H_effective": 31,
+  "half": 16.0,
+  "wall_convention": "half-way bounce-back: no-slip planes at y=0.5 and y=ny-1.5, effective height H = ny-2 = 31 (repo wall-calibration control)",
+  "free_energy": {
+   "A": 0.1,
+   "kappa": 0.223456,
+   "Gamma": 0.05,
+   "tau_f": 0.875,
+   "tau_phi": 2.0,
+   "dtype": "float64",
+   "xi": 2.114,
+   "w_10_90": 4.645
+  },
+  "G_12": -2.5,
+  "u_eq": "viscous",
+  "sc_form": "standard",
+  "rho_heavy": 0.7,
+  "rho_light": 0.3,
+  "tau_lower": 1.0,
+  "tau_upper": 0.75,
+  "interface_width": 3.0,
+  "wall_mode": "mirror",
+  "M_convention": "M = nu_upper / nu_lower; tau_upper = 0.5 + M*(tau_lower - 0.5)",
+  "M_implied": 0.5,
+  "nu_lower": 0.16666666666666666,
+  "nu_upper": 0.08333333333333333
+ },
+ "ref": [
+  {
+   "quantity": "interface_position",
+   "value": 0.5,
+   "unit": "H (fraction of effective height)",
+   "source": "Steady stratified (two-layer) Poiseuille: the closed-form two-layer solution keeps the interface flat and at its initial height (continuity of u and of the shear stress nu du/dy at the interface); independent re-derivation in benchmarks/LBM-MCMP-POISEUILLE-REFINED/ref_audit.py",
+   "locator": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille (stress_jump ~ 0 by construction) + benchmarks/LBM-MCMP-POISEUILLE-REFINED/ref_audit.py",
+   "attribution_correction": "The design spec attributes this to 'Huang, Krafcyk, Luo (2011) Eq. 15-18'. The verified paper (Huang, Krafcyk & Lu 2011, Phys. Rev. E 84, 046710, DOI 10.1103/PhysRevE.84.046710, 'Forcing term in single-phase and Shan-Chen-type multiphase lattice Boltzmann models') contains NO layered-Poiseuille analytical solution (abstract retrieved 2026-12-11 from journals.aps.org). The numeric value 0.5 is unchanged; only the attribution is corrected."
+  },
+  {
+   "quantity": "flow_rate",
+   "value": 0.0,
+   "unit": "H (fraction of effective height) — interface advection rate",
+   "source": "Steady stratified Poiseuille: the interface does not migrate (the closed-form solution is steady with a fixed interface); the interface advection rate is therefore exactly zero",
+   "locator": "benchmarks/LBM-MCMP-POISEUILLE-REFINED/ref_audit.py (advection of the analytic two-layer solution) + benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille",
+   "attribution_correction": "Same source correction as interface_position (value 0.0 unchanged).",
+   "metric_note": "ref = 0 makes the relative error undefined; the predeclared absolute bound |f_final - f_initial| <= rel_tol * f = 0.025 is used (identical convention to the sibling cases LBM-MCMP-POISEUILLE-ANALYTIC / -F05 / -2LAYER)."
+  },
+  {
+   "quantity": "spurious_current",
+   "value": 0.005,
+   "unit": "U_max (ratio max|u_y,mix|/max|u_x,mix|)",
+   "source": "GAP-LBM-MCMP-POISEUILLE criterion ③ (spurious-current gate): S/u_max,mix < 0.005, i.e. the transverse parasitic current must stay below 0.5 % of the driven peak velocity for the MCMP model to be considered well balanced",
+   "locator": "docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md line 87 (判据③); machine row tensor_case_pool.case_code='MCMP-LAYERED-POISEUILLE'",
+   "attribution_correction": "The design spec attributes the 0.005 threshold to 'stability analysis, Huang-Krafcyk-Luo 2011'. The verified 2011 paper contains no such threshold (abstract retrieved 2026-12-11). The threshold is the in-repo GAP ledger criterion; the VALUE is unchanged (0.005) and is NOT relaxed."
+  }
+ ],
+ "tolerance": {
+  "rel_tol": 0.05,
+  "quantity": "interface_position",
+  "secondary": {
+   "flow_rate_Q": 0.1,
+   "u_max": 0.05,
+   "u_interface": 0.05
+  }
+ },
+ "gates": {
+  "interface_position": "|f_measured - f| / f <= 0.05   (f = 0.5, primary)",
+  "flow_rate": "|f_final - f_initial| <= 0.05 * f = 0.025   (interface advection; ref = 0.0, absolute bound)",
+  "spurious_current": "max|u_y,mix| / max|u_x,mix| < 0.005   (absolute upper bound, not a relative error)",
+  "flow_rate_Q": "|Q_mix - Q_analytic| / Q_analytic <= 0.10   (secondary, closed-form two-layer Poiseuille)"
+ },
+ "verdict_rule": "PASS iff every gate above passes; otherwise honest FAIL with fail_stage + failure_reason.",
+ "suggested_command": "PYTHONPATH=src python benchmarks/LBM-MCMP-POISEUILLE-REFINED/run.py --ny 33 --nx 4 --Gx 5e-5 --steps 30000 --out runs/mcmp_poiseuille_refined.json",
+ "sweep_command": "PYTHONPATH=src python benchmarks/LBM-MCMP-POISEUILLE-REFINED/run.py --arms fe,sc,sens --ny 33 --nx 4 --Gx 5e-5 --steps 30000 --out runs/mcmp_poiseuille_refined_sweep.json",
+ "compute_estimate": "~1.5 min CPU for the primary (free-energy) arm (nx=4 x ny=33, 30000 steps, D2Q9 BGK, float64, 1 core); full sweep (primary + SC diagnostic + sensitivity) ~5 min CPU -> cluster queue"
+}

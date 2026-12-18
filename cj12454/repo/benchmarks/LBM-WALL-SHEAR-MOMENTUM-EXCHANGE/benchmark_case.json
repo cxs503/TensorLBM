@@ -1,0 +1,35 @@
+{
+  "scope": "Historical stationary halfway-wall shear measurement for a force-driven D2Q9 channel, with an independent cluster review. The original raw result and plots are unavailable.",
+  "criteria": {
+    "wall_shear_relative_error_limit": 0.05,
+    "profile_drift_limit": 1e-06
+  },
+  "source": [
+    "benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/run.py",
+    "benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/make_figures.py",
+    "benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/make_verdict.py"
+  ],
+  "config": [
+    "benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/README.md"
+  ],
+  "reference_files": [
+    "benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/case.json"
+  ],
+  "references": [
+    {
+      "title": "Steady plane Poiseuille momentum balance",
+      "source": "benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/case.json"
+    }
+  ],
+  "results": [
+    "benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/verdict.json",
+    "benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/audit.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m30182-wall-shear-intake-2026-12-10.json",
+    "development/audit/m30182/post_m30182_report.py"
+  ]
+}

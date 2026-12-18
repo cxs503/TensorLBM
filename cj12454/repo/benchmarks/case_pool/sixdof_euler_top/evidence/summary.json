@@ -1,0 +1,113 @@
+{
+  "case": "CASE-SIXDOF-EULER-TOP",
+  "convergence": {
+    "finest": {
+      "axial_rel_drift": 0.0,
+      "dt": 0.005,
+      "energy_drift": 0.0023053754795329625,
+      "n_steps": 2400,
+      "period_rel_err": 2.08367968376146e-06,
+      "rel_inf": 0.002167442356476257,
+      "rel_l2": 0.0012478881662304716
+    },
+    "observed_order": 1.009698751299261,
+    "rows": [
+      {
+        "axial_rel_drift": 0.0,
+        "dt": 0.04,
+        "energy_drift": 0.019444545639655215,
+        "n_steps": 300,
+        "period_rel_err": 0.00013332632867047134,
+        "rel_inf": 0.017737128686198866,
+        "rel_l2": 0.010189478581296166
+      },
+      {
+        "axial_rel_drift": 0.0,
+        "dt": 0.02,
+        "energy_drift": 0.009432207648739624,
+        "n_steps": 600,
+        "period_rel_err": 3.331612207497836e-05,
+        "rel_inf": 0.0087547360021909,
+        "rel_l2": 0.005035476366513386
+      },
+      {
+        "axial_rel_drift": 0.0,
+        "dt": 0.01,
+        "energy_drift": 0.0046455479297658865,
+        "n_steps": 1200,
+        "period_rel_err": 8.330446634635963e-06,
+        "rel_inf": 0.004349024974644011,
+        "rel_l2": 0.0025030719765695934
+      },
+      {
+        "axial_rel_drift": 0.0,
+        "dt": 0.005,
+        "energy_drift": 0.0023053754795329625,
+        "n_steps": 2400,
+        "period_rel_err": 2.08367968376146e-06,
+        "rel_inf": 0.002167442356476257,
+        "rel_l2": 0.0012478881662304716
+      }
+    ]
+  },
+  "dzhanibekov": {
+    "band": [
+      0.002,
+      0.01
+    ],
+    "fit": {
+      "n_samples": 937.0,
+      "rate": 0.6235370295635287,
+      "t_first": 3.128,
+      "t_last": 5.0
+    },
+    "inertia": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "linear_rate": 0.5773502691896257,
+    "rel_err": 0.07999781560460895,
+    "spin": 1.0
+  },
+  "falsification_5pct_reference_shift": {
+    "amplitude_rel_err": 0.00791943681165419,
+    "axial_rel_drift": 0.0,
+    "period_got": 12.5667892770966,
+    "period_ref": 12.566370614359172,
+    "period_rel_err": 3.331612207497836e-05,
+    "rel_inf": 0.17989912892041696,
+    "rel_l2": 0.09996315345175333
+  },
+  "library_path": "tensorlbm.sixdof_common.rigid_body_step -> tensorlbm.sixdof.step_sixdof",
+  "module": "tensorlbm.sixdof_rotation_validation",
+  "symmetric_top": {
+    "dt": 0.02,
+    "inertia": [
+      2.0,
+      2.0,
+      1.0
+    ],
+    "invariant_drift": {
+      "energy_rel": 0.009432207648739624,
+      "momentum_body_rel": 0.008150610994847166,
+      "momentum_world_rel": 0.008150610994847356,
+      "quat_norm_dev": 2.220446049250313e-16
+    },
+    "metrics": {
+      "amplitude_rel_err": 0.00791943681165419,
+      "axial_rel_drift": 0.0,
+      "period_got": 12.5667892770966,
+      "period_ref": 12.566370614359172,
+      "period_rel_err": 3.331612207497836e-05,
+      "rel_inf": 0.0087547360021909,
+      "rel_l2": 0.005035476366513386
+    },
+    "omega0": [
+      0.3,
+      0.0,
+      1.0
+    ],
+    "t_end": 12.0
+  }
+}

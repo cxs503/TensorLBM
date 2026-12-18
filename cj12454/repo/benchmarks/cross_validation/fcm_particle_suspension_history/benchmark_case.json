@@ -1,0 +1,48 @@
+{
+  "scope": "Historical P167W2-N01 (m9387) particle suspension verification. The report records single-sphere drag, free settling, two-sphere lubrication and effective viscosity in a Taylor–Green flow.",
+  "criteria": {
+    "current_scientific_acceptance": "not_evaluated",
+    "reported_relative_error_gate_percent": {
+      "drag": 15,
+      "settling": 15,
+      "lubrication": 10,
+      "effective_viscosity": 15,
+      "unladen_taylor_green": 3
+    },
+    "historical_reported_relative_error_percent": {
+      "drag_at_reynolds_10": 11.715,
+      "settling": 46.178,
+      "lubrication": 224.422,
+      "effective_viscosity": 3.755,
+      "unladen_taylor_green": 0.142
+    },
+    "historical_outcome": "The report records failed settling and lubrication gates. Only the unladen Taylor–Green baseline met 3%. The recorded drag result had not fully converged and the report flags inconsistent effective radii across regimes."
+  },
+  "source": [
+    "src/tensorlbm/fcm.py",
+    "src/tensorlbm/particle_suspension.py",
+    "development/audit/m9387/fcm_suspension_campaign.py",
+    "development/audit/m9387/fcm_plot_report.py",
+    "development/audit/m9387/fcm_report_payload.py"
+  ],
+  "config": [],
+  "documentation": ["docs/FCM_PARTICLE_SUSPENSION.md"],
+  "reference_files": [],
+  "results": [],
+  "evidence": ["docs/architecture/migrations/fcm-particle-suspension-toolchain-2026-12-07.json"],
+  "historical_evidence_gap": {
+    "reason": "The tracked report transcribes the measurements. The cited original outputs are absent from main, the previous candidate and the imported historical Git snapshot.",
+    "missing_original_results": [
+      "artifacts/fcm_suspension/drag_L32_d8_nu0.1_s1.5.json",
+      "artifacts/fcm_suspension/settling_L32_d8_nu0.1.json",
+      "artifacts/fcm_suspension/lubrication_d16_nu0.1.json",
+      "artifacts/fcm_suspension/tg_L32_d8_nu0.1.json",
+      "artifacts/fcm_suspension/summary.json",
+      "artifacts/fcm_suspension/drag_transient_convergence.log",
+      "artifacts/fcm_suspension/fig_drag_cd.png",
+      "artifacts/fcm_suspension/fig_settling.png",
+      "artifacts/fcm_suspension/fig_lubrication.png",
+      "artifacts/fcm_suspension/fig_tg_viscosity.png"
+    ]
+  }
+}

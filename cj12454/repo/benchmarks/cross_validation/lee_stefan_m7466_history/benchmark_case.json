@@ -1,0 +1,34 @@
+{
+  "scope": "Historical m7466 Lee-model planar Stefan and two-dimensional bubble-growth verification. The original campaign JSON, per-case cache and figures are absent from the inspected Git tree. The original report records a failed bubble interface saturation gate and an unavailable independent energy check. Current scientific acceptance is unevaluated.",
+  "criteria": {
+    "source": "Original C1\u2013C7 criteria and historical outcomes are defined in docs/phase_change_lee.md."
+  },
+  "source": [
+    "development/verification/m7466_lee_stefan/run_phase_change_lee.py",
+    "development/verification/m7466_lee_stefan/report_phase_change_lee.py",
+    "src/tensorlbm/phase_change/lee_model.py",
+    "src/tensorlbm/phase_change/stefan_anchors.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/phase_change_lee.md",
+    "development/verification/m7466_lee_stefan/README.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/phase_change_lee.md",
+    "docs/architecture/migrations/m7466-lee-stefan-toolchain-2026-12-13.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "Main contains the original report and tools, while the machine-readable result and generated figures were outside the tracked Git tree.",
+    "missing_original_results": [
+      "artifacts/phase_change_lee/campaign.json",
+      "artifacts/phase_change_lee/results.md",
+      "artifacts/phase_change_lee/figures/fig1_planar_stefan.png",
+      "artifacts/phase_change_lee/figures/fig2_bubble_growth.png",
+      "artifacts/phase_change_lee/figures/fig3_coefficients.png",
+      "artifacts/phase_change_lee/figures/fig4_field_profile.png"
+    ]
+  }
+}

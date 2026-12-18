@@ -1,0 +1,93 @@
+{
+  "scope": "Postprocessing replay of the nine historical compact cluster summaries. No new solver execution.",
+  "all_pass": false,
+  "criteria": {
+    "C1_mass_conservation": {
+      "max_mass_drift": 0.0,
+      "max_alpha_integral_drift": 0.000608,
+      "threshold": 0.01,
+      "pass": true
+    },
+    "C2_momentum_consistency": {
+      "worst_u_tau_spread": 1.4413248649611206,
+      "worst_u_tau_spread_flux_matched": 0.01390124896431093,
+      "flux_matched_cases": [
+        "reference",
+        "single_d5",
+        "zero_gas"
+      ],
+      "worst_momentum_exchange_offset": 0.207546142538248,
+      "estimators": [
+        "wall_gradient(quadratic fit)",
+        "reynolds_identity A-B",
+        "force_balance gx*int rho dy"
+      ],
+      "threshold": 0.02,
+      "pass": false
+    },
+    "C3_mechanism_closure": {
+      "worst_relative_closure_error": 1.2973668615461191,
+      "evaluated_on": "flux-matched two-phase cases only",
+      "threshold": 0.03,
+      "pass": false
+    },
+    "C4_negative_control_zero_gas": {
+      "DR_at_zero_gas": 0.0,
+      "threshold": 0.005,
+      "void_path": [
+        [
+          0.05952,
+          -0.09417040358744393
+        ],
+        [
+          0.118974,
+          -0.3139013452914799
+        ],
+        [
+          0.238026,
+          -0.8340807174887893
+        ]
+      ],
+      "monotone_in_void_fraction": true,
+      "pass": true
+    },
+    "C5_size_saturation": {
+      "d_plus_vs_DR": [
+        [
+          5,
+          -0.004484304932735414
+        ],
+        [
+          10,
+          -0.04932735426008967
+        ],
+        [
+          20,
+          -0.26905829596412556
+        ],
+        [
+          40,
+          -1.2690582959641257
+        ]
+      ],
+      "peak_at_d_plus": 5,
+      "later_d_plus": [
+        [
+          10,
+          -0.04932735426008967
+        ],
+        [
+          20,
+          -0.26905829596412556
+        ],
+        [
+          40,
+          -1.2690582959641257
+        ]
+      ],
+      "saturation_or_decay": true,
+      "all_runs_finite": true,
+      "pass": true
+    }
+  }
+}

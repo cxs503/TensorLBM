@@ -1,0 +1,46 @@
+{
+  "mission_id": 31116,
+  "round": 1,
+  "verdict": "FAIL",
+  "anchor": "LBM-IBBB-WALLOFFSET-SWEEP",
+  "reference_config": {
+    "wall": "interp",
+    "n_fluid": 8,
+    "delta": 0.5,
+    "H": 8.0,
+    "g": 0.00025,
+    "nu": 0.1,
+    "tau": 0.8
+  },
+  "ref": {
+    "u_max": 0.02,
+    "Q": 0.106667
+  },
+  "got": {
+    "u_max": 0.0244,
+    "Q_discrete_sum": 0.1452,
+    "Q_trapezoid": 0.1405
+  },
+  "rel_error": {
+    "u_max": 0.22,
+    "Q_discrete_sum": 0.36125,
+    "Q_trapezoid": 0.317188,
+    "l2_rel": 0.322608,
+    "max_rel": 0.239365
+  },
+  "tolerance": {
+    "rel_tol": 0.15,
+    "quantity": "l2_rel"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/run.py",
+  "artifacts": [
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/case.json",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/run.py",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/comparison.json",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/results.json",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/table.csv",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/n8/results.json",
+    "benchmarks/LBM-IBBB-WALLOFFSET-SWEEP/artifacts/n16/results.json"
+  ],
+  "notes": "FAIL: interp(Bouzidi) arm l2_rel=32.26% > 15% tol at the reference config (N=8, delta=0.5); u_max rel_err=22.0%, Q rel_err=36.1% (discrete sum) / 31.7% (trapezoid). All 12 sweep configs of the interp arm exceed 15% (l2_rel 18.8%-44.8%). Root-cause diagnosis (not a solver fix, per task scope): BOTH arms carry a spurious constant effective-width offset of ~+0.7 cells (a uniform Couette-like offset in the velocity profile, effective channel wider than the true H). Evidence: (1) the halfway CONTROL arm at delta=0.5, where the wall sits exactly on the half-way face and the geometric offset is 0 by construction, still shows l2_rel=25.98% with delta_eff=+0.7142 (expected ~0); (2) the same simple force term (3*w*c*F) gives only 0.26% profile error in the in-repo lbmconfig_poiseuille benchmark, so the forcing is not the cause; (3) the wrap-floor purge is not the cause (purge on/off give identical profiles). The halfway arm's delta_eff follows ~1.71-2*delta, i.e. the documented (1-2*delta) geometric offset PLUS a constant +0.71; the interp arm's delta_eff is a large roughly-constant +1.0..+1.4 instead of the expected ~0, so the Bouzidi 2-point closure does not remove the offset in this harness. The constant offset is common to both arms, so it is a harness/boundary-setup issue (solid-row full-cell bounce-back + sub-grid SDF geometry in run_xval.py), not a defect specific to the interpolated_bounce_back_2d operator. Reference values verified independently (zero hand-copy): u_max=g*H^2/(8*nu)=0.02 by construction; Q=g*H^3/(12*nu)=0.106667 at N=8, delta=0.5 (H=8.0, g=2.5e-4, nu=0.1); discrete node-sum of the exact profile is 0.1075 (+0.78% quadrature bias vs the continuous ref). Next step (out of scope here): reconcile the solid-row full-cell bounce-back no-slip position against the lbmconfig fluid-row wall buffer in a dedicated solver-audit mission before re-running this benchmark."
+}

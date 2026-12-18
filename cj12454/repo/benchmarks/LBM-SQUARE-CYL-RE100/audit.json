@@ -1,0 +1,38 @@
+{
+  "mission_id": 30694,
+  "round": 3,
+  "role": "independent_reviewer_R2",
+  "verdict": "PASS",
+  "scored_quantity": "Cd_mean",
+  "rerun_got": {
+    "Cd_mean": 1.4649,
+    "Cd_mean_unrounded": 1.464888,
+    "St_fft": 0.1528,
+    "St_fft_unrounded": 0.152773,
+    "St_crossing": 0.152,
+    "Cl_amp": 0.2422
+  },
+  "rel_error": {
+    "Cd_mean_vs_ref_1.48": 0.010211,
+    "St_vs_spec_3D_0.135": 0.13165,
+    "St_vs_2D_ref_0.147": 0.039271
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "Cd_mean"
+  },
+  "ref_check": "PASS. Spec Cd_mean=1.48 (Norberg 2003, Table 1, Re=100, blockage 2.5%) verified against two independent in-repo sources: (1) benchmarks/verified/square_cylinder_re200/reference.json row re=100 metric=cd ref=1.48 grade=VERIFIED_TABLE (verbatim from arXiv 2411.03124v4 Table 1 alpha=0: Present 1.48 / Sohankar et al. 1998 1.46 / Yoon et al. 1.44); (2) benchmarks/verified/square_cylinder/refspec.py REF_CD=1.48 (documented basis: cluster 1.44-1.52, median 1.488 -> centre 1.48). Spec St=0.135 is the Norberg 2003 3D wind-tunnel value; the 2D numerical reference is 0.147 (both VERIFIED_TABLE sources agree: Present 0.147 / Sohankar 1998 0.147; refspec.py REF_ST=0.147). St is NOT the scored quantity (tolerance scoped to Cd_mean), so the 13.17% gap vs the 3D spec is reported, not scored; against the appropriate 2D reference the gap is 3.93%. Sources match the spec value; no correction needed.",
+  "tamper_check": "PASS. git diff origin/main...HEAD (the m30667 chain on top of main) touches only 4 files: benchmarks/LBM-SQUARE-CYL-RE100/make_figures.py (DPI parameterisation, cosmetic), benchmarks/LBM-SQUARE-CYL-RE100/verdict.json (added mission_id/ref_check/notes; ref values 1.48/0.135, tolerance 0.05 on Cd_mean, and got values 1.4649/0.1528 all unchanged), docs/m30667/build_report.py and docs/m30667/report.md (new report files). No ref change, no tolerance loosening, no got hardcoding: run.py computes every reported quantity from the live LBM field (read in full), and my independent recomputation from the raw series.npz reproduces the reported numbers (cd 1.464888, st 0.152773). case.json and run.py are unchanged on top of main (they arrived via the m30627 merge already in main). No tampering detected.",
+  "rerun_method": "Full 7000-step re-run in this worktree with the unmodified case.json (D=8, 320x320, Re=100, tau=0.53, u_in=0.125, blockage 2.5%, 40D x 40D, BGK D2Q9, 8 threads), executed via the built-in checkpoint/resume in three chunks (0->2000->4000->7000) to fit the 120s local shell window; checkpoint integrity verified (loadable npz, correct step and force-history length) after each chunk. got values recomputed independently from runs/LBM-SQUARE-CYL-RE100/series.npz (Hann-windowed FFT + parabolic peak for St; mean over analysis window for Cd), not read from results.json.",
+  "evidence": [
+    "runs/LBM-SQUARE-CYL-RE100/results.json (this round's re-run, 7000 steps, resumed_from=4000, finite=true)",
+    "runs/LBM-SQUARE-CYL-RE100/series.npz (raw Cd/Cl time series; source of the independent recomputation)",
+    "runs/LBM-SQUARE-CYL-RE100/field.npz (final velocity/vorticity field)",
+    "runs/LBM-SQUARE-CYL-RE100/figures/fig_cd_series.png, fig_cl_spectrum.png, fig_velocity_field.png, fig_convergence.png",
+    "benchmarks/verified/square_cylinder_re200/reference.json (VERIFIED_TABLE Re=100 rows: cd 1.48, st 0.147)",
+    "benchmarks/verified/square_cylinder/refspec.py (REF_CD=1.48, REF_ST=0.147, documented cluster basis)",
+    "tests/test_square_cyl_re100_pipeline.py: 2 passed (this round, 5.73s)",
+    "/root/tp-agent/work/m30627/runs/conv_D12/results.json (D=12 convergence point cd=1.495, read-only, partial run step 6000/12000)"
+  ],
+  "notes": "PASS on the scored quantity Cd_mean: independently re-run got 1.4649 vs ref 1.48, rel_err 1.021% <= 5% (and < 3%). The re-run reproduces the m30667/m30627 numbers exactly (Cd 1.4649, St 0.1528, st_crossing 0.152, cl_amp 0.2422) - deterministic pipeline. St=0.1528 is 13.17% above the 3D experimental spec 0.135 but only 3.93% above the 2D numerical reference 0.147; the residual is a 2D/3D effect, and St is not the scored quantity. Convergence (D=4 point inherited from m30667 verdict notes citing the R1 run; D=8 independently reproduced this round; D=12 from the m30627 worktree artifact): Cd rises 1.307 -> 1.4649 -> 1.495, approaching the reference from below. Friction: local shell 120s cap forced checkpoint/resume chunking; one corrupted 0-byte checkpoint (killed mid-write) required a clean restart of the run; knowledge_base search (port 8021) unreachable from this worktree (curl rejected by security policy), so the three-checks relied on in-repo verified tables instead."
+}

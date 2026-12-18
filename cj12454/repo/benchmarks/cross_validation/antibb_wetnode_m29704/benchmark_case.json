@@ -1,0 +1,38 @@
+{
+  "scope": "m29704 Round 2 ABB/Inamuro wet-node Poiseuille and Couette verification and m29720 follow-up audit. The earlier scalar ABB/Inamuro campaign has a separate case ID. The delivery and audit report historical values; the original complete run is unavailable in the tracked trees.",
+  "criteria": {
+    "historical_profile": "Relative velocity-profile L2 error below 0.15 for Poiseuille and Couette at ny=17, 33, and 65.",
+    "historical_cross_check": "The audit reports relative peak-velocity checks against the same 0.15 threshold. The separate linear-closure sensitivity exceeds the threshold.",
+    "source": "docs/m29720/audit_m29704_abb_inamuro_wetnode.md"
+  },
+  "source": [
+    "scripts/run_antibb_wetnode_verification.py",
+    "src/tensorlbm/boundary/antibb_wetnode.py",
+    "src/tensorlbm/boundary/antibb_channel_benchmark.py",
+    "src/tensorlbm/boundary/antibb_channel_driver.py"
+  ],
+  "config": [
+    "tests/test_antibb_wetnode.py",
+    "tests/test_antibb_channel_driver.py"
+  ],
+  "documentation": [
+    "docs/xval_abb_inamuro_wetnode_r2_report.md",
+    "docs/m29720/audit_m29704_abb_inamuro_wetnode.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/antibb-wetnode-m29704-evidence-handoff-2026-12-03.json",
+    "development/verification/antibb-wetnode/m29704/make_antibb_report_figures.py",
+    "development/verification/antibb-wetnode/m29704/register_antibb_benchmark.py"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The cj7105 result and figures are cited in the reports. The four original files are absent from main and both delivery/audit PR heads.",
+    "missing_original_results": [
+      "artifacts/antibb_wetnode_verification.json",
+      "artifacts/antibb_wetnode_verification.png",
+      "artifacts/fig_profiles.png",
+      "artifacts/fig_convergence.png"
+    ]
+  }
+}

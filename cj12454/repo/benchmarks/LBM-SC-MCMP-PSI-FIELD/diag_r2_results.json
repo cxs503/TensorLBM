@@ -1,0 +1,52 @@
+{
+  "benchmark": "LBM-SC-MCMP-PSI-FIELD",
+  "round": 2,
+  "mission_id": 32306,
+  "generated_utc": "2026-12-15T04:30:46Z",
+  "config": {
+    "device": "cpu",
+    "threads": 8,
+    "ic": {
+      "rho1_in": 4.9,
+      "rho2_in": 0.1,
+      "rho1_out": 0.1,
+      "rho2_out": 0.9
+    },
+    "u_eq": "mixture",
+    "tau": 1.0
+  },
+  "reference": {
+    "spec_psi_tot_L2": 0.0,
+    "spec_rhoL": 5.0,
+    "spec_rhoV": 1.0,
+    "spec_ratio": 5.0,
+    "source": "spec (G=1.2, rhoL=5.0, rhoV=1.0); m18359 D1 = placeholder (Palabos never run)"
+  },
+  "runs": [
+    {
+      "tag": "spec_w16",
+      "G_12": -1.2,
+      "n": 128,
+      "w": 16.0,
+      "steps": 5000,
+      "converged": false,
+      "dt_s": 40.11033122986555,
+      "rho1_in": 1.450668454170227,
+      "rho1_out": 0.06783024966716766,
+      "rho2_in": 0.05911684408783913,
+      "rho2_out": 1.4001295566558838,
+      "rho_tot_in": 1.5097852982580662,
+      "rho_tot_out": 1.4679598063230515,
+      "rho_tot_ratio": 1.0284922596346688,
+      "comp_contrast": 1.3828382045030594,
+      "comp_ratio": 21.386747966997444,
+      "psi_tot_L2": 1.067839503288269,
+      "psi_tot_rel": 0.2135679006576538,
+      "psi_r1_L2": 0.7873089909553528,
+      "psi_r1_rel": 0.5427215217178541,
+      "max_u": 0.03629305958747864,
+      "rho_tot_std": 0.10317600518465042,
+      "rho1_std": 0.6547449827194214
+    }
+  ]
+}

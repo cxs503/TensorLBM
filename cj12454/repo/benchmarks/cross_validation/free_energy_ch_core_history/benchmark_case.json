@@ -1,0 +1,42 @@
+{
+  "scope": "Historical delivery m17762 and audit m17880. Audit withheld L4/L5 and records incomplete analytical agreement, absent report and invalid renderer. The old renderer has a byte-identical audit copy; it is preserved as non-executable historical evidence, not a maintained entry point. The current numerical runner and test are retained unchanged; the historical external input is not available in this checkout. No current replay or verdict.",
+  "criteria": {
+    "source": "Original board audit; historical criterion <15% and unresolved report defects, without promotion."
+  },
+  "source": [
+    "scripts/xval_m17762_free_energy_ch_core.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/board_audit/m17880/AUDIT.md",
+    "benchmarks/cross_validation/free_energy_ch_core_history/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/board_audit/m17880/refs/artifacts/xval_free_energy_ch_core.json"
+  ],
+  "evidence": [
+    "docs/board_audit/m17880/artifacts/fig_audit_dispersion.png",
+    "docs/board_audit/m17880/artifacts/landing_checks.json",
+    "docs/board_audit/m17880/artifacts/manifest.json",
+    "docs/board_audit/m17880/artifacts/pytest_rerun.json",
+    "docs/board_audit/m17880/artifacts/ref_vs_got.json",
+    "docs/board_audit/m17880/artifacts/regression_rerun.json",
+    "docs/board_audit/m17880/artifacts/render_script_syntax_check.json",
+    "docs/board_audit/m17880/artifacts/repro_compare.json",
+    "docs/board_audit/m17880/build_evidence.py",
+    "docs/board_audit/m17880/make_figures.py",
+    "docs/board_audit/m17880/publish_report.py",
+    "docs/board_audit/m17880/refs/artifacts/fig1_ch_dispersion.png",
+    "docs/board_audit/m17880/refs/artifacts/fig2_mode_history.png",
+    "docs/board_audit/m17880/refs/artifacts/fig3_operator_convergence.png",
+    "docs/board_audit/m17880/refs/scripts/render_xval_m17762_report.py",
+    "docs/board_audit/m17880/refs/scripts/xval_m17762_free_energy_ch_core.py",
+    "docs/board_audit/m17880/refs/src/tensorlbm/multiphase3d.patch",
+    "docs/board_audit/m17880/refs/src/tensorlbm/multiphase3d.py",
+    "docs/board_audit/m17880/refs/tests/test_xval_m17762_free_energy_ch.py",
+    "docs/board_audit/m17880/verdict_m17880.sql",
+    "tests/test_xval_m17762_free_energy_ch.py",
+    "docs/architecture/migrations/board-audit-four-case-discovery-2026-11-29.json"
+  ]
+}

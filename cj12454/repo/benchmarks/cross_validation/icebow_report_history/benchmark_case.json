@@ -1,0 +1,43 @@
+{
+  "scope": "Historical icebow R1 geometry and R2 resistance campaigns. Both reports keep their published URLs.",
+  "criteria": {
+    "r1_historical_lbm_resistance": "NOT_RUN_IN_THIS_NODE",
+    "r2_historical_sphere_drag": "FAIL, -24.22% against a 15% absolute error limit",
+    "r2_historical_finest_grid_gci_pct": 5.77,
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "scripts/run_icebow_family.py",
+    "scripts/run_icebow_lbm_campaign.py",
+    "src/tensorlbm/icebow_cad.py",
+    "src/tensorlbm/icebow_lbm.py",
+    "development/verification/icebow_report_tools/icebow_lbm_report.py",
+    "development/verification/icebow_report_tools/icebow_platform_report.py",
+    "development/verification/icebow_report_tools/icebow_report_assets.py",
+    "development/verification/icebow_report_tools/publish_icebow_report.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/icebow_family_geometry_gate.md",
+    "docs/icebow_bow_resistance_lbm.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/icebow-report-tools-and-audit-snapshot-2026-12-11.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The tracked reports contain historical findings. Original campaign JSON and the seven figures linked from the R2 report are absent from the inspected main tree.",
+    "missing_original_results": [
+      "artifacts/icebow_family_r1/acceptance.json",
+      "artifacts/icebow_family_r1/members.json",
+      "artifacts/icebow_family_r1/voxel_study.json",
+      "artifacts/icebow_family_r1/resistance_sensitivity.json",
+      "artifacts/icebow_family_r1/manifest.json",
+      "artifacts/icebow_lbm_r2/report.json",
+      "artifacts/icebow_lbm_r2/figures.json",
+      "artifacts/icebow_lbm_r2/sphere_validation.json",
+      "artifacts/icebow_lbm_r2/sphere_resolution.json"
+    ]
+  }
+}

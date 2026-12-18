@@ -1,0 +1,36 @@
+{
+  "scope": "Independent m29206 audit of the two-layer phase-field Poiseuille Round 2 campaign. Three partial cluster replay receipts are tracked. The full original m23120 payload is unavailable. Round 1 is a separate case. The m29466 follow-up documents cj6995 and the proposed quantitative judge; its numerical evidence is not present in the tracked checkout.",
+  "criteria": {
+    "metric": "Relative L2 streamwise velocity error on the physical fluid rows.",
+    "historical_gate": "Use the source audit for case-specific comparisons, convergence and retained failures.",
+    "m29466_proposed_gate": "At H=66, both the uniform arm and the 3:1 viscosity-contrast arm require relative L2 error below 15%. The original registration marks the row open."
+  },
+  "source": [
+    "development/audit/m29206/audit_m29206_contrast_probe.py",
+    "development/audit/m29206/audit_m29206_r2wall_probe.py",
+    "scripts/xval_phasefield_mcmp_poiseuille_r2.py"
+  ],
+  "config": [
+    "docs/m29206/evidence_m23120.json"
+  ],
+  "documentation": [
+    "docs/m29206/audit_m23120_phasefield_mcmp_poiseuille_r2.md",
+    "docs/m29466/REPORT_m29466_phasefield_mcmp_poiseuille_r2.md",
+    "docs/m29466/oss_solutions_XVAL-LBM-PHASEFIELD-MCMP-POISEUILLE.md"
+  ],
+  "reference_files": [
+    "benchmarks/phasefield_mcmp_poiseuille/reference/round1.py"
+  ],
+  "results": [
+    "docs/m29206/evidence_runs/cj6942_armD_results.json",
+    "docs/m29206/evidence_runs/cj6944_wall_ladder_results.json",
+    "docs/m29206/evidence_runs/cj6948_contrast_results.json"
+  ],
+  "evidence": [
+    "docs/m29206/figs/fig1_wall_defect_binding_audit_repro.png",
+    "docs/m29206/figs/fig2_wall_convergence_ladder_audit.png",
+    "docs/architecture/migrations/phasefield-poiseuille-m29206-probes-2026-12-03.json",
+    "docs/m29206/verdict_m29206.sql",
+    "docs/m29466/benchmark_registration.sql"
+  ]
+}

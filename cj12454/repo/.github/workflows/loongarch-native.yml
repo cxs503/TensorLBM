@@ -1,0 +1,126 @@
+name: LoongArch native CI
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 0"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  TORCH_DEVICE_BACKEND_AUTOLOAD: "0"
+
+jobs:
+  test:
+    runs-on: ci-loong64
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install package with dev extras
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Record test environment
+        if: always()
+        run: |
+          mkdir -p artifacts/ci
+          {
+            python -VV
+            uname -a
+            python -m pip freeze --all
+          } 2>&1 | tee artifacts/ci/environment.txt
+      # Pull requests and feature-branch pushes get the fast signal; pushes to main, the nightly cron and
+      # manual dispatches run the slow simulation campaigns too.  --timeout
+      # activates pytest-timeout (already a dev extra, previously unused) so a
+      # hung solver fails the job instead of burning the 6h runner limit.
+      - name: Select test scope
+        id: scope
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ] || {
+            [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" != "refs/heads/main" ];
+          }; then
+            echo 'args=-m "not slow" --timeout=600' >> "$GITHUB_OUTPUT"
+            echo "scope=fast (slow campaigns deselected)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'args=--timeout=1800' >> "$GITHUB_OUTPUT"
+            echo "scope=full (including slow campaigns)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Run tests with coverage
+        run: |
+          python -m pytest -q ${{ steps.scope.outputs.args }} -o timeout_func_only=false \
+            --cov=tensorlbm --cov-report=term-missing --cov-report=xml \
+            --durations=30 --junitxml=artifacts/ci/junit.xml \
+            2>&1 | tee artifacts/ci/pytest.log
+      - name: Check canonical Poiseuille and cavity solvers
+        if: ${{ !cancelled() && steps.scope.outcome == 'success' }}
+        env:
+          PYTHONPATH: src
+        run: |
+          mkdir -p artifacts/ci
+          python -m pytest -q --timeout=900 -o timeout_func_only=false \
+            tests/test_xval_poiseuille_force_anchor.py tests/test_cavity_solver_bc_invariants.py \
+            2>&1 | tee artifacts/ci/xval_canonical.log
+      - name: Replay historical cross-validation assertions
+        if: ${{ !cancelled() && steps.scope.outcome == 'success' }}
+        working-directory: development/legacy/TensorLBM
+        env:
+          PYTHONPATH: src
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/artifacts/ci"
+          python -m pytest -q tests/test_xval_assert_gate.py --timeout=900 -o timeout_func_only=false \
+            2>&1 | tee "$GITHUB_WORKSPACE/artifacts/ci/xval_assert_gate.log"
+      - name: Upload test diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-diagnostics-pypy311
+          path: artifacts/ci/
+          if-no-files-found: warn
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml-pypy311
+          path: coverage.xml
+
+  # The FastAPI platform has its own dependency set and test suite under
+  # app/. Keep it separate from the numerical library matrix so failures have
+  # an unambiguous owner and app dependencies do not leak into the solver job.
+  platform-test:
+    runs-on: ci-loong64
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install solver and platform test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]" -r app/requirements.txt
+      - name: Record test environment
+        if: always()
+        run: |
+          mkdir -p artifacts/ci
+          {
+            python -VV
+            uname -a
+            python -m pip freeze --all
+          } 2>&1 | tee artifacts/ci/environment.txt
+      - name: Run fast platform tests
+        run: |
+          PYTHONPATH=src python -m pytest -q app/tests --timeout=600 -o timeout_func_only=false \
+            --durations=30 --junitxml=artifacts/ci/junit.xml \
+            2>&1 | tee artifacts/ci/pytest.log
+      - name: Upload platform diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: platform-test-diagnostics-py3.12
+          path: artifacts/ci/
+          if-no-files-found: warn
+
+  # File placement is a separate, dependency-free gate. Historical files are
+  # grandfathered by exact path; new root clutter and raw outputs are rejected.

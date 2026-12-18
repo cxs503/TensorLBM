@@ -1,0 +1,48 @@
+{
+  "code": "LBM-DHC-RA1E5-PR071-NUMEAN",
+  "title": "Side-heated square-cavity natural convection at Ra=1e5, Pr=0.71 vs de Vahl Davis 1983 benchmark (Nu_mean primary, u_max/v_max secondary)",
+  "physics": "Boussinesq natural convection in a unit square cavity with hot/cold vertical walls and adiabatic top/bottom, Ra=g*beta*d^3/(nu*alpha)=1e5, Pr=0.71; mean Nusselt number on the hot wall plus centre-line velocity maxima",
+  "params": {
+    "grid": "N=64 (primary) + N=128 (convergence check)",
+    "steps": "300000 (N=64) / 600000 (N=128), steady-state criterion |dNu/dt|<1e-4 per 1000 steps over 3 windows",
+    "forcing": "Boussinesq buoyancy via Guo source (zero on the conductive base state)",
+    "lattice": "D2Q9 hydraulic + D2Q5 thermal (Pr=0.71 exact via alpha=nu/Pr)",
+    "boundary": "no-slip isothermal vertical walls (half-way), adiabatic top/bottom",
+    "precision": "fp64"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 4.519,
+      "source": "de Vahl Davis, G. (1983) 'Natural convection of air in a square cavity: a bench mark numerical solution', Int. J. Numer. Methods Fluids 3(3):249-264, Table 1 p.257 (Ra=1e5, Pr=0.71). Cross-checked in-repo: src/tensorlbm/conjugate_thermal/cases.py:41 (DE_VAHL_DAVIS) and src/tensorlbm/heat_convection_benchmarks.py:76 both give 4.519.",
+      "locator": "docs/REPORT_CASE_RAYLEIGH_BENARD_RA1E5.md; docs/audit_m15466_ra1e5.md; src/tensorlbm/conjugate_thermal/cases.py:41",
+      "quantity": "Nu_mean (hot-wall average Nusselt number, Ra=1e5, Pr=0.71)"
+    },
+    {
+      "unit": "diffusion-scaled velocity (u*H/alpha)",
+      "value": 34.72,
+      "source": "de Vahl Davis 1983 Table 1 p.257 (Ra=1e5, Pr=0.71); literature table value 34.73 (0.03% apart, WITHHELD grade)",
+      "locator": "docs/REPORT_CASE_RAYLEIGH_BENARD_RA1E5.md line 25; docs/audit_m15466_ra1e5.md line 20",
+      "quantity": "u_max (max horizontal velocity on the vertical centre-line, diffusion scale u_nd=u*H/alpha)"
+    },
+    {
+      "unit": "diffusion-scaled velocity (u*H/alpha)",
+      "value": 68.6,
+      "source": "de Vahl Davis 1983 Table 1 p.257 (Ra=1e5, Pr=0.71); literature table value 68.59 (0.015% apart, WITHHELD grade)",
+      "locator": "docs/REPORT_CASE_RAYLEIGH_BENARD_RA1E5.md line 26; docs/audit_m15466_ra1e5.md line 21",
+      "quantity": "v_max (max vertical velocity on the horizontal centre-line, diffusion scale)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.15,
+    "quantity": "Nu_mean (primary); u_max/v_max secondary at 8%"
+  },
+  "design_notes": {
+    "design_tau": 0.8,
+    "design_tau_T": 1.0,
+    "design_claim": "tau_T=1.0 -> Pr=0.71 exact",
+    "verified_correction": "design tau_T=1.0 is inconsistent: with tau=0.8, nu=(0.8-0.5)/3=0.1 and alpha=(1.0-0.5)/3=0.1667667 gives Pr=nu/alpha=0.6, NOT 0.71. Correct tau_T for Pr=0.71 with tau=0.8 is 3*(0.1/0.71)+0.5=0.922535. The verified/established value (existing thermal_cavity benchmark, m15466 script) is tau=0.6, tau_T=0.640845 (alpha=nu/Pr=0.046948). This run uses the verified tau=0.6/tau_T=0.640845.",
+    "verified_tau": 0.6,
+    "verified_tau_T": 0.6408450704225352
+  }
+}

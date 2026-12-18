@@ -1,0 +1,48 @@
+{
+  "code": "LBM-WALL-SHEAR-MOMENTUM-EXCHANGE",
+  "anchor": "BENCH-LBM-WALL-SHEAR-MOMENTUM-EXCHANGE",
+  "title": "壁面剪切应力——动量交换间接寻址",
+  "physics": "D2Q9 BGK 平面 Poiseuille，用间接寻址 link table 对壁面 link 求和 f_i 测壁面剪切应力，对标解析 tau_w = G*H/2。",
+  "domain": "single-phase/lattice-boltzmann/channel-flow",
+  "model": {
+    "lattice": "D2Q9",
+    "collision": "BGK",
+    "streaming": "tensorlbm.solver.stream (periodic gather)",
+    "boundary": "no-slip wall planes at rows 0 and ny-1 via the indirect-addressing link table (half-way bounce-back), reusing benchmarks/verified/couette_poiseuille/run.py",
+    "extraction": "tau_w = (sum over wall links of 2*c_i*f_i) / (rho * wall_length); report tau_w for H=8 and H=16"
+  },
+  "params": {
+    "H": [8, 16],
+    "ny": "H + 2 (half-way bounce-back: wall planes at y=0.5 and y=ny-1.5, so H = ny-2)",
+    "nx": 8,
+    "Gx": 0.001,
+    "x": "periodic",
+    "y": "no-slip (indirect addressing link table)",
+    "tau": 0.8,
+    "nu_lb": 0.016667,
+    "steps": 50000,
+    "steady_criterion": "profile drift < 1e-6 over 1000 steps"
+  },
+  "ref": [
+    {
+      "unit": "lattice units",
+      "value": 0.008,
+      "source": "Analytical derivation from Guo et al. 2002 Eq. (2.13): tau_w = mu * du/dy|_wall = nu * (Gx/nu) * H/2 = Gx*H/2. For H=16, Gx=0.001: tau_w = 0.008.",
+      "locator": "Derived from Guo et al. 2002 Eq. (2.13)",
+      "quantity": "wall_shear_stress_tau_w"
+    },
+    {
+      "unit": "lattice units",
+      "value": 0.004,
+      "source": "Same formula, H=8: tau_w = 0.001*8/2 = 0.004",
+      "locator": "Derived from Guo et al. 2002 Eq. (2.13)",
+      "quantity": "wall_shear_stress_H8"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "wall_shear_stress_tau_w"
+  },
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/run.py --H 8 --H2 16 --Gx 0.001 --tau 0.8 --steps 50000 --out runs/wall_shear_momentum_exchange",
+  "compute_estimate": "~10 min CPU (8 threads)"
+}

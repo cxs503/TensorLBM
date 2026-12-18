@@ -1,0 +1,39 @@
+{
+  "mission_id": "m32318",
+  "round": 2,
+  "verdict": "FAIL",
+  "ref": {
+    "u_profile_ratio": {"value": 1.0, "source": "Exact steady solution of the incompressible Navier-Stokes equations for plane Poiseuille flow: u(s) = G s (H - s) / (2 nu), Batchelor (1967) Sec. 4.2"},
+    "convergence_order_p": {"value": 2.0, "source": "Bouzidi, Firdaouss & Lallemand (2001); Lallemand & Luo (2003) - second-order accurate wall location"},
+    "wall_shear_ratio": {"value": 1.0, "source": "Exact solution: tau_w = G H / 2 on both walls (momentum balance)"}
+  },
+  "got": {
+    "H12_bfl_48x32_10000steps": {
+      "u_max": 1.8112e-04,
+      "u_exact_max": 1.08e-03,
+      "u_profile_ratio": 0.1677,
+      "note": "steady state reached (u_max stable to 4 digits over 9000 steps); flow NOT uniform along channel; u_max located at wrap-around seam (x=0/x=47 boundary), not at channel center"
+    },
+    "H12_staircase_48x32_2000steps": {
+      "u_max": -3.13e-06,
+      "u_exact_max": 1.08e-03,
+      "u_profile_ratio": -0.0029,
+      "note": "negative velocity (backflow); staircase arm not developing"
+    }
+  },
+  "rel_error": {
+    "H12_bfl_u_profile_ratio": 0.832,
+    "H12_staircase_u_profile_ratio": 1.003
+  },
+  "tolerance": {"rel_tol": 0.01, "quantity": "u_profile_ratio"},
+  "fail_stage": "geometry_validation",
+  "failure_reason": "The case-spec geometry (straight channel of slope m=1/3, 'periodic in x only') is not a valid periodic problem. On the torus (periodic in x and y, as required by the streaming), the fluid band 0<=s<=H with s=(y-mx)/sqrt(1+m^2) is a 'double-wrapped' diagonal band (it wraps around the torus twice in x before closing in y, since m*nx=16 is not a multiple of ny=32). The flow is NOT a simple Poiseuille flow: (1) the bfl arm reaches a steady state with u_max = 16.8% of the expected G*H^2/(8*nu), (2) the flow is not uniform along the channel (u_max appears at the x-periodic wrap-around seam, not at the channel center), (3) the staircase arm produces negative velocity (backflow). The exact solution u(s)=G*s*(H-s)/(2*nu) is valid only for a simple (non-wrapped) channel, so the reference is not applicable to this geometry.",
+  "notes": "R2 implemented the BFL arm using tensorlbm's native interpolated_bounce_back_2d (2-point Bouzidi closure, alpha_bfl, wall Dirichlet value u_w=Lambda-*F=(tau-1/2)*F for BGK) and the staircase arm using bounce_back_cells (halfway). The code is correct (verified: mass conserved to 1e-4 relative, bfl arm reaches a stable steady state). The failure is in the case-spec geometry, not in the solver or the BC. Next round should either: (a) use a doubly-periodic geometry with wrapping (like benchmarks/pending/staircase_wall_offset/run_inclined.py, which uses d=wrap(x-y) for a 45-degree channel), or (b) use a finite (non-periodic) channel with inlet/outlet BCs, or (c) choose m and nx,ny such that m*nx is a multiple of ny (so the band closes up after one x-period, making it a simple channel).",
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-INCLINED-POISEUILLE-BFL/run.py --nx 48 --ny 32 --H 12 --steps 10000 --arm bfl --out runs/LBM-INCLINED-POISEUILLE-BFL/results_r2.json",
+  "artifacts": [
+    "benchmarks/LBM-INCLINED-POISEUILLE-BFL/run.py",
+    "runs/LBM-INCLINED-POISEUILLE-BFL/results_bfl_long.json",
+    "runs/LBM-INCLINED-POISEUILLE-BFL/results_med.json",
+    "runs/LBM-INCLINED-POISEUILLE-BFL/results_m0.json"
+  ]
+}

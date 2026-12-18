@@ -1,0 +1,41 @@
+{
+  "scope": "Re=500 Taylor–Green Vortex terminal velocity-field comparison of the 32² BPTT-calibrated LES and the box-filtered 128² BGK reference. The recorded verdict is historical. Raw run outputs are absent and the current candidate has no full scientific replay.",
+  "criteria": {
+    "terminal_relative_l2_velocity_field_error_lt": 0.15,
+    "coarse_grid": [
+      32,
+      32
+    ],
+    "reference_grid": [
+      128,
+      128
+    ],
+    "reynolds_number": 500,
+    "reference_velocity": 0.1,
+    "training_steps": [
+      50,
+      100,
+      150
+    ],
+    "holdout_step": 200
+  },
+  "source": [
+    "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/run.py",
+    "src/tensorlbm/les_graph_unroll/tgv_anchor.py"
+  ],
+  "config": [
+    "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/report.json",
+    "docs/m32070/report_final.json"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/verdict.json"
+  ],
+  "evidence": [
+    "benchmarks/LBM-LES-BPTT-TERMINAL-FIELD/audit.json",
+    "docs/architecture/migrations/m32070-les-bptt-terminal-field-intake-2026-12-14.json"
+  ]
+}

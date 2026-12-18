@@ -1,0 +1,36 @@
+{
+  "scope": "Mission m31935 R1 compares periodic-box cylinder added mass with the unbounded potential-flow reference. The recorded 128 x 128 proxy failed the original 3% gate. The full 256 x 256 run timed out in the original environment.",
+  "criteria": {
+    "reference_C_a": 1.0,
+    "primary_observable": "E2 fluid-momentum budget with halfway diameter",
+    "relative_tolerance": 0.03,
+    "recorded_proxy_relative_error": 0.0395,
+    "recorded_proxy_verdict": "FAIL",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-ADDED-MASS-PBOX-R16/run.py",
+    "src/tensorlbm/oscillatory_cylinder_inertia.py",
+    "tests/test_ca_extraction_high_beta.py"
+  ],
+  "config": [
+    "benchmarks/LBM-ADDED-MASS-PBOX-R16/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-ADDED-MASS-PBOX-R16/README.md"
+  ],
+  "references": [
+    {
+      "title": "Unbounded potential-flow cylinder added mass",
+      "source": "Lamb, Hydrodynamics, art. 92"
+    }
+  ],
+  "results": [
+    "benchmarks/LBM-ADDED-MASS-PBOX-R16/verdict.json"
+  ],
+  "evidence": [
+    "docs/report_31935.json",
+    "docs/architecture/migrations/m31935-added-mass-pbox-intake-2026-12-14.json"
+  ],
+  "reference_files": []
+}

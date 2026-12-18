@@ -1,0 +1,44 @@
+{
+  "scope": "Historical P40W2-N02 fixed and elastically mounted cylinder VIV, single-bubble cavitation, and non-Newtonian Poiseuille flow campaign. The published report keeps its existing URL.",
+  "criteria": {
+    "historical_reported_failures": [
+      "Generalized Newtonian LBM channel diverged after viscosity feedback.",
+      "Multiple fixed-cylinder grid/observable combinations missed the recorded 3% gate.",
+      "Schnerr–Sauer closure differed from Rayleigh–Plesset dα/dt by a median of 0.991."
+    ],
+    "historical_withheld": [
+      "High-Reynolds-number VIV comparison against Trim and Chaplin experiments.",
+      "Quantitatively converged VIV amplitudes at U_r=6, 7 and 9."
+    ],
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/p40w2_n02_multiphase_frontier/run_p40w2_n02_frontier.py",
+    "development/verification/p40w2_n02_multiphase_frontier/report_p40w2_n02.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/P40W2_N02_multiphase_frontier.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/architecture/migrations/p40w2-n02-multiphase-frontier-tools-2026-12-09.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The original four numerical JSONs and five referenced PNGs are absent from the tracked tree; the published report preserves its tables and original figure references.",
+    "missing_original_results": [
+      "artifacts/p40w2_n02/rheology.json",
+      "artifacts/p40w2_n02/cavitation.json",
+      "artifacts/p40w2_n02/viv_fixed.json",
+      "artifacts/p40w2_n02/viv_sweep.json"
+    ],
+    "missing_original_figures": [
+      "docs/figures/p40w2_n02/cavitation_dynamics.png",
+      "docs/figures/p40w2_n02/rheology_profiles.png",
+      "docs/figures/p40w2_n02/viv_fixed_validation.png",
+      "docs/figures/p40w2_n02/viv_lockin_sweep.png",
+      "docs/figures/p40w2_n02/viv_vorticity.png"
+    ]
+  }
+}

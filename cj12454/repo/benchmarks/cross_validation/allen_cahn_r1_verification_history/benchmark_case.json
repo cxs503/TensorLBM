@@ -1,0 +1,35 @@
+{
+  "scope": "m6394 historical analytic interface checks and withheld coupled hydrodynamic checks. The original machine-readable results and figure are absent from the inspected Git tree and original PR. The linked report records historical outcomes. Scientific acceptance of the current checkout is unevaluated.",
+  "criteria": {
+    "a1_a2_width_relative_error_lt": 0.01,
+    "a1_profile_linf_drift_lt": 0.01,
+    "a1_displacement_lattice_units_lt": 0.05,
+    "report_relative_error_target_lt": 0.03,
+    "a3_asymptotic_test_relative_error_lt": 0.1,
+    "h1_h2_finite_steps": 200,
+    "h3_finite_steps": 1500
+  },
+  "source": [
+    "development/audit/m6394/allen_cahn_verify_20261108.py",
+    "development/audit/m6394/allen_cahn_report_20261108.py",
+    "src/tensorlbm/allen_cahn_lbm.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/allen_cahn_phasefield_r1_20261108.md",
+    "development/audit/m6394/README.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "docs/allen_cahn_phasefield_r1_20261108.md",
+    "docs/architecture/migrations/m6394-allen-cahn-r1-toolchain-2026-12-13.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The original delivery contains the report's transcribed-by-script table but neither its generated raw JSON nor its figure.",
+    "missing_original_results": [
+      "artifacts/allen_cahn_r1_20261108/results.json",
+      "artifacts/allen_cahn_r1_20261108/fig1_anchors.png"
+    ]
+  }
+}

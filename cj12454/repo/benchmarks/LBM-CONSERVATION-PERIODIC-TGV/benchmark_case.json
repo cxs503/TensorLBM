@@ -1,0 +1,29 @@
+{
+  "scope": "D2Q9 BGK Taylor–Green vortex in a 64 × 64 periodic box, Re=100, 1000 steps.",
+  "criteria": {
+    "relative_mass_drift_max": 1e-10,
+    "absolute_momentum_drift_max": 1e-10
+  },
+  "source": [
+    "benchmarks/LBM-CONSERVATION-PERIODIC-TGV/run.py",
+    "tests/test_lattice.py",
+    "tests/test_simulation.py"
+  ],
+  "config": [
+    "benchmarks/LBM-CONSERVATION-PERIODIC-TGV/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-CONSERVATION-PERIODIC-TGV/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/LBM-CONSERVATION-PERIODIC-TGV/verdict.json",
+    "benchmarks/LBM-CONSERVATION-PERIODIC-TGV/audit.json"
+  ],
+  "evidence": [
+    "docs/m32334/conservation_tgv.png",
+    "docs/m32343/conservation_tgv_audit.png",
+    "docs/m32343/report_payload.json",
+    "docs/architecture/migrations/m32334-m32336-m32343-intake-2026-12-15.json"
+  ]
+}

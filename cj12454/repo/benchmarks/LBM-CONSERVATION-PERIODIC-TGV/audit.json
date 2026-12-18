@@ -1,0 +1,21 @@
+{
+  "mission_id": "m32343",
+  "verdict": "PASS",
+  "rerun_got": {
+    "total_mass_drift_rel": 8.01581023779363e-14,
+    "total_momentum_drift_abs": 6.708149254174359e-14
+  },
+  "rel_error": {
+    "total_mass_drift_rel": 8.01581023779363e-14,
+    "total_momentum_drift_abs": 6.708149254174359e-14
+  },
+  "ref_check": "Reference values (mass drift = 0, momentum drift = 0) are fundamental properties of the periodic LBM scheme. Mass conservation is guaranteed because the BGK collision preserves the sum of populations (sum f_i^eq = rho) and periodic streaming is a pure permutation (Kruger et al. 2017, The Lattice Boltzmann Method, §3.5). Momentum conservation is guaranteed because the Taylor-Green vortex has zero mean momentum by construction (Taylor & Green 1937, Proc. R. Soc. A 158, 499). Both references are standard and correct.",
+  "tamper_check": "No tampering detected. The previous run (m32340) used the same tolerance (1e-10) and reference values (0.0). The fix (storing D2Q9 weights at float64) was applied in commit 076c9c558 and is present in main. The independent re-run produced identical results (mass drift 8.02e-14, momentum drift 6.71e-14), confirming the previous report was honest and accurate.",
+  "evidence": [
+    "Independent re-run: PYTHONPATH=src python3 benchmarks/LBM-CONSERVATION-PERIODIC-TGV/run.py --N 64 --Re 100 --steps 1000 --out runs/conservation_tgv.json",
+    "Results match exactly: mass drift 8.01581023779363e-14, momentum drift 6.708149254174359e-14",
+    "Both values are 4 orders of magnitude below the 1e-10 tolerance",
+    "D2Q9 weights are stored at float64 (src/tensorlbm/constants.py), ensuring exact weight sum = 1.0",
+    "TGV initial condition uses float64 grid, ensuring zero-mean momentum to machine precision"
+  ]
+}

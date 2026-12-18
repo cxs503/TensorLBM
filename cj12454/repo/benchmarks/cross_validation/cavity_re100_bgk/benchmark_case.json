@@ -1,0 +1,41 @@
+{
+  "scope": "Historical m29800 single-solver D2Q9 BGK Re=100 Ghia comparison at 128 × 128, 10,000 steps, legacy_w0. The u centreline RMSE failed the recorded criterion. The archived m29973 audit and figures document this run. Current scientific acceptance is unevaluated.",
+  "criteria": {
+    "u_centerline_rmse_over_u_lid_lt": 0.03,
+    "v_centerline_rmse_over_u_lid_lt": 0.03
+  },
+  "source": [
+    "examples/lid_driven_cavity.py",
+    "src/tensorlbm/lid_driven_cavity.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/cross_validation/cavity_re100_bgk/README.md",
+    "docs/m29800/report.md",
+    "docs/m29800/report.json",
+    "docs/m29973/report.md"
+  ],
+  "reference_files": [
+    "benchmarks/anchors/data/ghia1982_re100_tableI.csv",
+    "benchmarks/anchors/data/ghia1982_re100_tableII.csv",
+    "benchmarks/anchors/ghia1982_provenance.json"
+  ],
+  "results": [],
+  "evidence": [
+    "docs/m29973/audit_evidence.json",
+    "docs/m29973/fig_centerline_re100.png",
+    "docs/m29973/fig_convergence.png",
+    "docs/m29973/fig_pointwise_dev.png",
+    "docs/m29973/fig_velocity_field.png",
+    "docs/architecture/migrations/cavity-re100-bgk-evidence-2026-12-04.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "The historical audit recorded the four originals under the m29800 cluster worktree. They are absent from the inspected Git trees. Published figures and reports are retained as audit evidence.",
+    "missing_original_results": [
+      "artifacts/cavity_re100_nx128/lid_driven_cavity/cavity_re100_nx128/run_metadata.json",
+      "artifacts/cavity_re100_nx128/lid_driven_cavity/cavity_re100_nx128/ghia_comparison.csv",
+      "artifacts/cavity_re100_nx128/lid_driven_cavity/cavity_re100_nx128/reference_block.npz",
+      "artifacts/cavity_re100_nx32/lid_driven_cavity/cavity_re100_nx32/run_metadata.json"
+    ]
+  }
+}
