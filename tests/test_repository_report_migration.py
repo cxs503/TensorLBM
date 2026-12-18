@@ -53,8 +53,8 @@ class RepositoryReportMigrationTests(unittest.TestCase):
     def test_concurrent_root_recovery_preserves_trees_and_files(self):
         path = LEDGER_PATH.parent / "concurrent-root-recovery-2026-12-18.json"
         ledger = json.loads(path.read_text(encoding="utf-8"))
-        self.assertEqual(ledger["source_main_commit"], "388354d8e6ce5f7eb8bd553d418d317794b4e506")
-        self.assertEqual(ledger["source_main_tree"], "778abe301a6bed2dd0da8875659ac6e99ea16548")
+        self.assertEqual(ledger["source_main_commit"], "0276a4cd4259ab133b230f530660266956cd54b8")
+        self.assertEqual(ledger["source_main_tree"], "41dee5a2c8af7b50a81e217d6e5ff569355721c2")
 
         for old_path in ledger["retired_top_level_directories"] + ledger["retired_root_files"]:
             self.assertFalse((REPO / old_path).exists(), old_path)
