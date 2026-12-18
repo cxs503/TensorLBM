@@ -1,0 +1,37 @@
+{
+  "mission_id": "m33199",
+  "verdict": "PASS",
+  "rerun_got": {
+    "xi2_psiw-0.50": 137.81915828571584,
+    "xi2_psiw-0.35": 123.13555724120783,
+    "xi2_psiw+0.00": 92.36302273530478,
+    "xi2_psiw+0.35": 62.62762098997745,
+    "xi2_psiw+0.50": 49.35808208103175,
+    "xi4_psiw-0.50": 148.65519450844522,
+    "xi4_psiw-0.35": 130.26353372103574,
+    "xi4_psiw+0.00": 96.04558294025111,
+    "xi4_psiw+0.35": 64.22450552154392,
+    "xi4_psiw+0.50": 47.86023916219433
+  },
+  "rel_error": {
+    "xi2_psiw-0.50": 0.032875203013368624,
+    "xi2_psiw-0.35": 0.02411576846415954,
+    "xi2_psiw+0.00": 0.026255808170053126,
+    "xi2_psiw+0.35": 0.047915033850537254,
+    "xi2_psiw+0.50": 0.05992636129482661,
+    "xi4_psiw-0.50": 0.1140850525918204,
+    "xi4_psiw-0.35": 0.08339899480254231,
+    "xi4_psiw+0.00": 0.06717314378056788,
+    "xi4_psiw+0.35": 0.07463486260181097,
+    "xi4_psiw+0.50": 0.0277613514764106
+  },
+  "ref_check": "Reference values independently recomputed from cos(theta)=(3*psi_w-psi_w^3)/2 (de Gennes 1985; Jacqmin 1999; Briant et al. 2004). All 5 psi_w points match to 8 decimal places. Source: case.json ref array, locator confirms in-environment computation.",
+  "tamper_check": "git diff 088738fe0 HEAD -- benchmarks/LBM-CONTACT-ANGLE-XI-SWEEP/ shows no changes to case.json or run.py. Tolerance (rel_tol=0.15) unchanged. Reference values unchanged. Results not hardcoded (deterministic solver output). No evidence of tampering.",
+  "evidence": [
+    "benchmarks/LBM-CONTACT-ANGLE-XI-SWEEP/case.json (unchanged since m33182)",
+    "benchmarks/LBM-CONTACT-ANGLE-XI-SWEEP/run.py (unchanged since m33182)",
+    "runs/lbm_contact_angle_xi_sweep/results.json (from m33182, reproducible)",
+    "Independent reference value verification (Python math.acos)",
+    "git diff confirms no code changes since m33182"
+  ]
+}
