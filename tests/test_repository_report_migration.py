@@ -59,11 +59,15 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         for old_path in ledger["retired_top_level_directories"] + ledger["retired_root_files"]:
             self.assertFalse((REPO / old_path).exists(), old_path)
         roots = sorted(
-            {name.split("/", 1)[0] for name in subprocess.check_output(
-                ["git", "-c", "core.quotepath=false", "ls-files", "-z"],
-                cwd=REPO,
-                text=True,
-            ).split("\0") if "/" in name}
+            {
+                name.split("/", 1)[0]
+                for name in subprocess.check_output(
+                    ["git", "-c", "core.quotepath=false", "ls-files", "-z"],
+                    cwd=REPO,
+                    text=True,
+                ).split("\0")
+                if "/" in name
+            }
         )
         later = json.loads(
             (LEDGER_PATH.parent / "xval-root-retirement-2026-12-19.json").read_text(
@@ -146,11 +150,15 @@ class RepositoryReportMigrationTests(unittest.TestCase):
             self.assertRegex(value, r"^[0-9a-f]{40}$")
         self.assertFalse((REPO / "xval").exists())
         roots = sorted(
-            {name.split("/", 1)[0] for name in subprocess.check_output(
-                ["git", "-c", "core.quotepath=false", "ls-files", "-z"],
-                cwd=REPO,
-                text=True,
-            ).split("\0") if "/" in name}
+            {
+                name.split("/", 1)[0]
+                for name in subprocess.check_output(
+                    ["git", "-c", "core.quotepath=false", "ls-files", "-z"],
+                    cwd=REPO,
+                    text=True,
+                ).split("\0")
+                if "/" in name
+            }
         )
         self.assertEqual(roots, ledger["candidate_top_level_directories"])
 
@@ -189,7 +197,9 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                     ["git", "hash-object", "--stdin"],
                     cwd=REPO,
                     input=original,
-                ).decode().strip(),
+                )
+                .decode()
+                .strip(),
                 item["source_git_blob"],
             )
 

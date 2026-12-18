@@ -23,21 +23,14 @@ class BenchmarkRegistryTests(unittest.TestCase):
         """Return bytes as recorded by ledgers that predate root retirement."""
         data = (ROOT / path).read_bytes()
         receipt = json.loads(
-            (
-                ROOT
-                / "docs/architecture/migrations/xval-root-retirement-2026-12-19.json"
-            ).read_text()
+            (ROOT / "docs/architecture/migrations/xval-root-retirement-2026-12-19.json").read_text()
         )
         for edit in receipt["file_specific_path_rewrites"]:
             if edit["path"] == str(path):
-                data = data.replace(
-                    edit["new_path"].encode(), edit["old_path"].encode()
-                )
+                data = data.replace(edit["new_path"].encode(), edit["old_path"].encode())
         edits = receipt["path_edits"] + receipt["content_path_rewrites"]
         for edit in reversed(edits):
-            data = data.replace(
-                edit["new_path"].encode(), edit["old_path"].encode()
-            )
+            data = data.replace(edit["new_path"].encode(), edit["old_path"].encode())
         return data
 
     def test_published_manuals_and_archive_verdicts(self):
@@ -983,9 +976,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertFalse((ROOT / old_audit_path).exists())
         self.assertIn(new_audit_path, variant["source"])
         self.assertEqual(
-            hashlib.sha256(
-                self.before_xval_root_retirement(new_audit_path)
-            ).hexdigest(),
+            hashlib.sha256(self.before_xval_root_retirement(new_audit_path)).hexdigest(),
             audit_entry["current_sha256"],
         )
         mpi_audit_updates = {row["path"]: row for row in mpi_audit["historical_path_updates"]}
@@ -993,9 +984,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
         for report in mpi_round2["stable_reports"]:
             self.assertIn(report["path"], variant["documentation"])
             self.assertEqual(
-                hashlib.sha256(
-                    self.before_xval_root_retirement(report["path"])
-                ).hexdigest(),
+                hashlib.sha256(self.before_xval_root_retirement(report["path"])).hexdigest(),
                 report["sha256"],
             )
         self.assertFalse((ROOT / graph_handoff["retired_legacy_directory"]).exists())
@@ -1169,9 +1158,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 self.assertEqual(entry["original_git_blob"], original["original_git_blob"])
                 current = entry["new_path"]
                 self.assertEqual(
-                    hashlib.sha256(
-                        self.before_xval_root_retirement(current)
-                    ).hexdigest(),
+                    hashlib.sha256(self.before_xval_root_retirement(current)).hexdigest(),
                     entry["current_sha256"],
                     current,
                 )

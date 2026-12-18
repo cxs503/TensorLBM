@@ -43,6 +43,26 @@ BASELINE_PATH = REPO_ROOT / "tools" / "lint_baseline.json"
 #: Lint/format scope, mirroring the ``lint`` job in .github/workflows/ci.yml.
 SCOPE: tuple[str, ...] = ("src", "tests", "examples", "benchmarks")
 
+# Frozen campaign programs moved from the former top-level ``xval/`` root into
+# benchmark-owned history.  They were outside the lint scope before the move;
+# retaining that exact boundary prevents a path-only migration from either
+# raising the debt ceiling or rewriting historical evidence.
+EXCLUDES: tuple[str, ...] = (
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/**",
+    "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/**",
+    "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/**",
+    "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/**",
+    "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/**",
+    "benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/**",
+    "benchmarks/cross_validation/pluggable_pseudopotential_guo_forcing/xval_history/**",
+    "benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/**",
+    "benchmarks/cross_validation/single_component_poiseuille_force_anchor/xval_history/**",
+)
+
+
+def _exclude_args() -> list[str]:
+    return [arg for pattern in EXCLUDES for arg in ("--exclude", pattern)]
+
 
 @dataclass(frozen=True)
 class Metric:
@@ -82,7 +102,7 @@ def ruff_version() -> str:
 def count_lint(scope: tuple[str, ...] = SCOPE) -> int:
     """Number of findings from ``ruff check`` (the ledger metric)."""
     out = subprocess.run(
-        [_ruff(), "check", *scope, "--output-format=json"],
+        [_ruff(), "check", *scope, *_exclude_args(), "--output-format=json"],
         cwd=REPO_ROOT,
         capture_output=True,
         text=True,
@@ -104,7 +124,7 @@ def count_syntax_errors(scope: tuple[str, ...] = SCOPE) -> int:
     an unparsable committed script is dead code that can never run.
     """
     out = subprocess.run(
-        [_ruff(), "check", *scope, "--output-format=json"],
+        [_ruff(), "check", *scope, *_exclude_args(), "--output-format=json"],
         cwd=REPO_ROOT,
         capture_output=True,
         text=True,
@@ -124,7 +144,7 @@ def count_syntax_errors(scope: tuple[str, ...] = SCOPE) -> int:
 def count_unformatted(scope: tuple[str, ...] = SCOPE) -> int:
     """Number of files ``ruff format --check`` would rewrite."""
     out = subprocess.run(
-        [_ruff(), "format", "--check", *scope],
+        [_ruff(), "format", "--check", *scope, *_exclude_args()],
         cwd=REPO_ROOT,
         capture_output=True,
         text=True,
@@ -235,6 +255,7 @@ def main(argv: list[str] | None = None) -> int:
                     "ruff_version": version,
                     "baseline_recorded_with": baseline_doc.get("measured_with"),
                     "scope": list(scope),
+                    "excludes": list(EXCLUDES),
                     "metrics": [
                         {
                             "name": m.name,
