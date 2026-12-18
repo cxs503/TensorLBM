@@ -22,7 +22,7 @@ Closes the open item recorded in `docs/xval_nebb_bodyforce_anchor.md` §5:
 
 Artefacts: `xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup/{results.json,fig_startup_profiles.png,fig_startup_errors.png,fig_startup_decay.png}`,
 produced by `benchmarks/xval/xval_nebb_startup_transient.py`; regression battery
-`tests/test_nebb_bodyforce_startup.py` (19 tests).
+`tests/test_nebb_bodyforce_startup.py` (21 tests).
 
 ## 1. Case: impulsively started plane channel flow
 
@@ -104,7 +104,9 @@ convention -- i.e. the report *cannot* be right by accident of convention, and
 the steady anchor's `H = ny - 1` statement carries over to the transient
 unchanged.  A wrong viscosity is rejected by ~50-100 %, so the decay rate is a
 real measurement and not a curve fit with two free parameters.
+"""
 
+PROSE_TAIL = """
 ### 3.3 Are the arms independent?
 
 An adversarial finding about the *existing* anchor, not about the new
@@ -166,8 +168,6 @@ no later report re-cites the arm agreement as independent confirmation.
 ## 6. Error judgement (vs the acceptance standard)
 
 """
-
-PROSE_TAIL = PROSE_CTRL_NOTE
 
 PROSE_END = """
 **Answer to "is it < 3 %?"** -- yes, by more than an order of magnitude, on
@@ -286,16 +286,11 @@ def render(results: dict) -> str:
         + "\n".join(ctrl_rows)
         + "\n\n"
         + PROSE_CTRL_NOTE
-        + "  arm                                            max|du|      rel to u_max\n"
-        + "  " + "-" * 72 + "\n"
-        + diffs
-        + "\n\n"
         + PROSE_TAIL.replace("__DIFFS__", diffs)
-        + "\n"
         + table_errors
         + PROSE_END
     )
-    return doc.replace("__DIFFS__", diffs)
+    return doc
 
 
 def main(argv=None) -> int:

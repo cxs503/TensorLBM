@@ -1,0 +1,127 @@
+{
+  "code": "LBM-SPHERE-DRAG-SN-LADDER2",
+  "title": "Free-stream sphere drag Re-ladder (10/50/100/500/1000) vs Schiller-Naumann correlation, per-arm verified configs",
+  "mission_id": 32542,
+  "round": 1,
+  "anchor": "BENCH-LBM-SPHERE-DRAG-SN-LADDER2",
+  "physics": "Uniform free-stream flow past a smooth sphere at Re=U*D/nu in {10,50,100,500,1000}; drag coefficient Cd=Fx/(0.5*rho*U^2*pi*R^2) vs the Schiller-Naumann correlation Cd=24/Re*(1+0.15*Re^0.687) (valid 0.1<Re<1000, Clift-Grace-Weber 1978 Ch.2). This is the consolidation of the m31022 honest-FAIL ladder (single-config Re=10 arm Cd=5.026, +21%>8%): each arm now uses its own independently-verified lattice/force config (Re=10 standard Ladd MEM D=40; Re=50 pressure-friction D=40; Re=100/500 BFL kernel 8D x 7D x 7D; Re=1000 low-Mach BFL D=24), and Re=500 is a new mid-Re point not covered by the standalone PASS cases.",
+  "params": {
+    "dtype": "float64",
+    "Re_arms": {
+      "10": {
+        "D": 40,
+        "u_lb": 0.05,
+        "force": "standard Ladd MEM",
+        "steps": 3500,
+        "domain": "4D (160^3)",
+        "verified_cd": 4.1523
+      },
+      "50": {
+        "D": 40,
+        "tau": 0.548,
+        "u_lb": 0.02,
+        "force": "pressure+friction integration",
+        "steps": 20000,
+        "verified_cd": 1.512
+      },
+      "100": {
+        "D": 40,
+        "u_lb": 0.05,
+        "force": "BFL momentum-exchange",
+        "steps": 12000,
+        "domain": "8D x 7D x 7D (280x280x320)",
+        "verified_cd": 1.122
+      },
+      "500": {
+        "D": 40,
+        "tau": 0.512,
+        "note": "new arm, Re=u*D/nu=500 -> nu=0.004, tau=0.5+3*nu=0.512",
+        "u_lb": 0.05,
+        "force": "BFL momentum-exchange",
+        "steps": 12000,
+        "domain": "8D x 7D x 7D"
+      },
+      "1000": {
+        "D": 24,
+        "tau": 0.5036,
+        "u_lb": 0.05,
+        "force": "BFL momentum-exchange",
+        "steps": 3000,
+        "domain": "192x168x168",
+        "verified_cd": 0.4403
+      }
+    },
+    "lattice": "D3Q19",
+    "blockage": "<=1.6% area (8D x 7D x 7D) except Re=10/50 arms which use their own verified domains",
+    "collision": "BGK"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 4.151066,
+      "source": "Schiller & Naumann (1933) Eq.(1) 24/Re*(1+0.15*Re^0.687); tabulated in Clift, Grace & Weber (1978) Ch.2; independently re-computed in m30788",
+      "locator": "24/10*(1+0.15*10^0.687)",
+      "quantity": "Cd (drag coefficient) at Re=10"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.538096,
+      "source": "Schiller & Naumann (1933) Eq.(1); Clift, Grace & Weber (1978) Ch.2",
+      "locator": "24/50*(1+0.15*50^0.687)",
+      "quantity": "Cd (drag coefficient) at Re=50"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.091731,
+      "source": "Schiller & Naumann (1933) Eq.(1); Clift, Grace & Weber (1978) Ch.2; cross-checked Clift-Gauvin 1.109",
+      "locator": "24/100*(1+0.15*100^0.687)",
+      "quantity": "Cd (drag coefficient) at Re=100"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.562665,
+      "source": "Schiller & Naumann (1933) Eq.(1); Clift, Grace & Weber (1978) Ch.2 (valid 0.1<Re<1000)",
+      "locator": "24/500*(1+0.15*500^0.687)",
+      "quantity": "Cd (drag coefficient) at Re=500"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.438288,
+      "source": "Schiller & Naumann (1933) Eq.(1); Clift, Grace & Weber (1978) Ch.2",
+      "locator": "24/1000*(1+0.15*1000^0.687)",
+      "quantity": "Cd (drag coefficient) at Re=1000"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd vs Schiller-Naumann (max relative error over the Re ladder)"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-SPHERE-DRAG-SN-LADDER2/run.py --re 10,50,100,500,1000 --device cpu --threads 128 --out runs/sphere_ladder2.json",
+  "compute_estimate": "~40 min CPU (5 arms x D3Q19; submit to cluster_queue, no node pinning)",
+  "ref_audit_m32542": {
+    "status": "VERIFIED — all five spec reference values reproduced from the closed form 24/Re*(1+0.15*Re^0.687)",
+    "method": "python3: Cd(Re)=24/Re*(1+0.15*Re**0.687) at Re=10/50/100/500/1000",
+    "reproduced": {
+      "Re10": 4.151065940489,
+      "Re50": 1.538095553699,
+      "Re100": 1.091731091095,
+      "Re500": 0.562665301629,
+      "Re1000": 0.438288140020
+    },
+    "in_repo_cross_checks": [
+      "benchmarks/LBM-SPHERE-DRAG-SN-LADDER/case.json ref (same closed form, Re=10/50/100)",
+      "benchmarks/LBM-SPHERE-DRAG-SN-RE1000/verdict.json ref (Re=1000 = 0.438288140019997)",
+      "benchmarks/verified/sphere_re100/w8a/result.json reference.cd_ref (Re=100 = 1.0917310910948732)"
+    ]
+  },
+  "param_audit_m32542": {
+    "status": "CONSISTENT — spec params self-consistent for the BFL arms; Re=50 arm carries a known reproducibility caveat (see notes)",
+    "checks": [
+      "Re=10: nu_lb = u_lb*D/Re = 0.05*40/10 = 0.2, tau = 0.5+3*0.2 = 1.1 (standard Ladd MEM, 4D box 160^3, 25% transverse blockage — the RE10 m31021 verified config)",
+      "Re=50: nu_lb = (tau-0.5)/3 = 0.048/3 = 0.016, Re = u_lb*D/nu = 0.02*40/0.016 = 50 (pressure+friction, 200^3 5D box — the RE50 m30917 config; NOTE: m30963 independent reverifier found this config NOT reproducible, diverging at step 2736 on 16 threads)",
+      "Re=100: nu_lb = u_lb*D/Re = 0.05*40/100 = 0.02, tau = 0.56 (BFL, 8D x 7D x 7D = 320x280x280, 1.6% blockage — the W8-A m30330 verified config)",
+      "Re=500: nu_lb = (tau-0.5)/3 = 0.012/3 = 0.004, Re = u_lb*D/nu = 0.05*40/0.004 = 500 (BFL, 8D x 7D x 7D, 1.6% blockage — NEW arm)",
+      "Re=1000: nu_lb = (tau-0.5)/3 = 0.0036/3 = 0.0012, Re = u_lb*D/nu = 0.05*24/0.0012 = 1000 (BFL low-Mach, 192x168x168, 1.6% blockage — the RE1000 m31324 verified config)"
+    ]
+  }
+}
