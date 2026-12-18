@@ -1,6 +1,6 @@
 """Guards for the R2 conditioning / Korteweg audit of the SC Laplace calibration.
 
-The audit script (`xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/audit_r2/
+The audit script (`benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/audit_r2/
 run_audit.py`) takes ~95 s on 6 threads, so the tests here split in two:
 
 * **analytic / cheap (always run)** - the conditioning decomposition and its

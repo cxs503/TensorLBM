@@ -266,7 +266,7 @@
   },
   "deferred_directories_at_actual_main": [
     {
-      "directory": "xval/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR",
+      "directory": "benchmarks/cross_validation/single_component_poiseuille_force_anchor/xval_history/XVAL-LBM-SINGLE-COMPONENT-POISEUILLE-FORCE-ANCHOR",
       "test": "tests/test_xval_poiseuille_force_anchor.py",
       "actual_main_result": "1 failed, 3 passed",
       "failed_tests": [
@@ -276,7 +276,7 @@
       "disposition": "leave in place; do not alter numerical methods or relax checks as part of layout migration"
     },
     {
-      "directory": "xval/XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING",
+      "directory": "benchmarks/cross_validation/pluggable_pseudopotential_guo_forcing/xval_history/XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING",
       "test": "tests/test_xval_pp_guo_forcing.py",
       "actual_main_result": "3 failed, 17 passed",
       "failed_tests": [
@@ -288,7 +288,7 @@
       "disposition": "leave in place; do not alter numerical methods or relax checks as part of layout migration"
     },
     {
-      "directory": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY",
+      "directory": "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY",
       "test": "tests/test_xval_no_mcmp_two_phase_only.py",
       "actual_main_result": "1 failed, 10 passed",
       "failed_tests": [
@@ -308,7 +308,7 @@
       "disposition": "leave in place; do not alter numerical methods or relax checks as part of layout migration"
     },
     {
-      "directory": "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED",
+      "directory": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED",
       "test": "tests/test_xval_mpi_ghost_fused_tgv_reference.py",
       "actual_main_result": "4 failed, 4 passed",
       "failed_tests": [
@@ -345,7 +345,7 @@
       "disposition": "leave in place; do not alter numerical methods or relax checks as part of layout migration"
     },
     {
-      "directory": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME",
+      "directory": "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME",
       "targeted_tests": "24 passed, 1 expected failure on shared candidate baseline",
       "offline_render": "V3/V4/V5 generated from committed input; V1 fails because artifacts/main/results.json is absent. Historical OSS shim was not run.",
       "disposition": "leave in place pending recovery of V1 input and compatibility review"

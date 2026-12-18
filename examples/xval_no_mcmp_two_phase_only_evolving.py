@@ -542,7 +542,7 @@ def render_report(results: dict) -> str:
         "[results_round3.json](results_round3.json); every threshold is "
         "read from `docs/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY-ROUND3-predeclared.json`, which "
         "was written before the first run. Round-1 artifacts "
-        "(`xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/*`) are untouched by this round."
+        "(`benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/*`) are untouched by this round."
     )
     add("")
     add("## 1. Case: what the downgrade actually simplifies")
@@ -615,7 +615,7 @@ def render_report(results: dict) -> str:
     )
     add(
         "3. **The reference is the same 4x4 solved two-layer Stokes problem as round 1** "
-        "(`xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/two_phase_only.py`, imported, not "
+        "(`benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/two_phase_only.py`, imported, not "
         "re-implemented), whose wall/continuity/stress residuals are reported per arm."
     )
     add("")

@@ -34,7 +34,7 @@ Implementation note (reuse, no re-invention)
 --------------------------------------------
 The time march, the channel geometry, the collision and the reference profile
 come from the in-repo V5 harness
-``xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py`` (which
+``benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py`` (which
 imports ``Channel``/``collide``/``stream``/``reference_profile`` from
 ``verify_v4.py``); the wall operator is the production module
 ``tensorlbm.boundary.interpolated_bounce_back`` (``alpha_bfl`` / ``alpha_cli``
@@ -178,7 +178,7 @@ def verify_refs(n_list: list[int], deltas: list[float]) -> dict:
             "path": str(oss),
             "available": False,
             "fallback": "in-repo quotation: "
-            "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/"
+            "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/"
             "run_xval.py docstring + REPORT_V5.md §1",
         }
     else:
@@ -532,7 +532,7 @@ def build_comparison(rows: list[dict]) -> dict:
             "K_hat=1-alpha_hat, the scheme is exact to machine precision",
             "locator": "pylbm/tests/test_linear_bounce_back.py::poiseuille "
             "(assert atol=1e-12*exact.max()); in-repo: "
-            "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V5.md",
+            "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V5.md",
             "semantics": "upper bound (threshold), not a target value",
         },
         "l2_rel (BGK carrier)": {
@@ -540,7 +540,7 @@ def build_comparison(rows: list[dict]) -> dict:
             "unit": "relative error",
             "source": "owner acceptance line: l2_rel < 0.15 for BGK carrier "
             "(carrier is the limiting factor, not the closure)",
-            "locator": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/PREREG.md",
+            "locator": "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/PREREG.md",
             "semantics": "upper bound (threshold), not a target value",
         },
     }
@@ -937,7 +937,7 @@ def finish(rows: list[dict], outdir: Path, args, deltas: list[float], ns: list[i
             "n_fluid": ns,
             "carriers": list(CARRIERS),
             "closures": list(CLOSURES),
-            "harness": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py::run_case",
+            "harness": "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py::run_case",
             "operator": "tensorlbm.boundary.interpolated_bounce_back",
         },
         "cases": rows,

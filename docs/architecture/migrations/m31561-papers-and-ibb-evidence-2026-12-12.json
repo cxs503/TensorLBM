@@ -66,24 +66,24 @@
   ],
   "restored_original_evidence": [
     {
-      "old_path": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_order_a.json",
-      "new_path": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_order_a.json",
+      "old_path": "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_order_a.json",
+      "new_path": "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_order_a.json",
       "original_commit": "634542b0bcf362159cf7af4a0a43e1a2ebe1a4ef",
       "original_git_blob": "f94c3ab88038dabb53429ab7a942a19f4edab0db",
       "original_sha256": "bff996dd42b5a7d41f71543afa6b4ad82d179eab735e5830c6cdebfc03d9de03",
       "candidate_sha256": "bff996dd42b5a7d41f71543afa6b4ad82d179eab735e5830c6cdebfc03d9de03"
     },
     {
-      "old_path": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_stability.json",
-      "new_path": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_stability.json",
+      "old_path": "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_stability.json",
+      "new_path": "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_stability.json",
       "original_commit": "634542b0bcf362159cf7af4a0a43e1a2ebe1a4ef",
       "original_git_blob": "2431f1f8c8a4c81f771e82ad8ffcfd7c91905d08",
       "original_sha256": "d61d33c0942db2733e06129bf5fa24dd478a29997eeb864c8e021ea383c8dc5f",
       "candidate_sha256": "d61d33c0942db2733e06129bf5fa24dd478a29997eeb864c8e021ea383c8dc5f"
     },
     {
-      "old_path": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_wall.json",
-      "new_path": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_wall.json",
+      "old_path": "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_wall.json",
+      "new_path": "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/artifacts_v5/results_wall.json",
       "original_commit": "634542b0bcf362159cf7af4a0a43e1a2ebe1a4ef",
       "original_git_blob": "eeddba246a88a733305776c58ac77dbd6dd7d132",
       "original_sha256": "0462cdf5aee7da2ebe07978b0720e95d8831f23750489ff54f80d7167f079291",
@@ -91,8 +91,8 @@
     }
   ],
   "ibb_output_isolation": {
-    "old_path": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py",
-    "new_path": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py",
+    "old_path": "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py",
+    "new_path": "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py",
     "original_commit": "98a35f2a95bf20101b2cebcc9920b6dafd6cc545",
     "original_git_blob": "42dd2653a8b2ea450145c05de6418d80e9e8e367",
     "original_sha256": "6a72e6f8ce81f56194bcf577c381364e9b71f557a54ba519ed1595126e26fbe2",
@@ -374,7 +374,7 @@
   "scientific_acceptance": "Not evaluated. No campaign was rerun and the previous evidence verdicts are preserved.",
   "ibb_frozen_driver": {
     "owner": "xval:linear_interpolated_bounce_back",
-    "active_path": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py",
+    "active_path": "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py",
     "archive_path": "benchmarks/cross_validation/linear_interpolated_bounce_back/evidence/v5-original/verify_v5.py.txt",
     "original_git_blob": "e688066214395a7540454e864180a43e21be8dc9",
     "original_sha256": "18f863dd7afbf94ea7c782a6bac6df0566ca541d542d2cb0d6a61b2d471b3065",

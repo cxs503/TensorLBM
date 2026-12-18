@@ -10,7 +10,7 @@ validation). This mission does **not** add one; it records a reproducible negati
 
 ## 1. Why this probe
 
-`docs/STAIRCASE_WALL_OFFSET_20261111.md` and `xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V4.md`
+`docs/STAIRCASE_WALL_OFFSET_20261111.md` and `benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V4.md`
 leave three named items undone for the interpolated bounce-back (IBB) family:
 
 * no resolution study (V4 §5: "resolution study 未做（N=16/32）");
@@ -130,7 +130,7 @@ with V4's own attribution to the initialization contract rather than to the clos
    `<1 %`. Until then, any `w(q)` fit is measuring the harness.
 3. One concrete unexplained anomaly (§3d, `alpha`-insensitivity) that is cheap to settle
    and would either close or reopen the α-family question of
-   `xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME`.
+   `benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME`.
 
 ## 6. Reproduce
 

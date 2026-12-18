@@ -6,17 +6,17 @@
     "interpretation": "Historical reported audit criteria, not a fresh or aggregate acceptance."
   },
   "source": [
-    "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/audit_r2/run_audit.py",
-    "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/audit_r2/make_report.py"
+    "benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/audit_r2/run_audit.py",
+    "benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/audit_r2/make_report.py"
   ],
   "config": [],
   "documentation": [
     "benchmarks/cross_validation/shan_chen_laplace_conditioning_audit/README.md",
-    "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/audit_r2/REPORT_AUDIT_R2.md"
+    "benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/audit_r2/REPORT_AUDIT_R2.md"
   ],
   "reference_files": [],
   "results": [
-    "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/audit_r2/artifacts/audit_r2.json"
+    "benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/audit_r2/artifacts/audit_r2.json"
   ],
   "evidence": [
     "docs/architecture/migrations/shan-chen-laplace-evidence-index-2026-11-28.json"

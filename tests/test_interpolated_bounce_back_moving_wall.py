@@ -14,7 +14,7 @@ both statements.
 
 Reference for the closure: pylbm ``LinearBounceBack`` / lbmpy
 ``NoSlipLinearBouzidi``; benchmark geometry and exact solutions as in
-``xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V3.md``.
+``benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V3.md``.
 """
 
 from __future__ import annotations

@@ -142,6 +142,12 @@ class SourceAuthorityTests(unittest.TestCase):
             ROOT / "docs/architecture/migrations/round1-two-phase-grad-scope-2026-12-02.json"
         )
         grad_scope = json.loads(scope_path.read_text())
+        xval_retirement = json.loads(
+            (
+                ROOT
+                / "docs/architecture/migrations/xval-root-retirement-2026-12-19.json"
+            ).read_text()
+        )
         self.assertEqual(grad_scope["previous_ledger"], ledger_path.relative_to(ROOT).as_posix())
         self.assertEqual(
             grad_scope["path"], "src/tensorlbm/verification/two_phase_only_evolving.py"
@@ -153,6 +159,13 @@ class SourceAuthorityTests(unittest.TestCase):
         self.assertEqual(grad_scope["previous_size_bytes"], scoped_row["current_size_bytes"])
         for row in ledger["consumer_edits"]:
             original = (ROOT / row["new_path"]).read_bytes()
+            # The later xval-root retirement rewrites active path references.
+            # Undo that independently recorded migration before checking this
+            # earlier source-authority ledger and its grad-scope follow-up.
+            for edit in reversed(xval_retirement["path_edits"]):
+                after = edit["new_path"].encode()
+                before = edit["old_path"].encode()
+                original = original.replace(after, before)
             if row["new_path"] == grad_scope["path"]:
                 self.assertEqual(hashlib.sha256(original).hexdigest(), grad_scope["current_sha256"])
                 self.assertEqual(len(original), grad_scope["current_size_bytes"])
@@ -175,10 +188,18 @@ class SourceAuthorityTests(unittest.TestCase):
         )
         handoff = json.loads(handoff_path.read_text())
         moved = {row["old_path"]: row["new_path"] for row in handoff["entries"]}
+        moved.update(
+            {row["old_path"]: row["new_path"] for row in xval_retirement["entries"]}
+        )
         for row in ledger["unchanged_historical_assets"]:
             path = moved.get(row["old_path"], row["old_path"])
+            data = (ROOT / path).read_bytes()
+            for edit in reversed(xval_retirement["path_edits"]):
+                data = data.replace(
+                    edit["new_path"].encode(), edit["old_path"].encode()
+                )
             self.assertEqual(
-                hashlib.sha256((ROOT / path).read_bytes()).hexdigest(),
+                hashlib.sha256(data).hexdigest(),
                 row["original_sha256"],
             )
         rows = subprocess.check_output(

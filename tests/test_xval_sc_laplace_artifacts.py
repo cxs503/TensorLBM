@@ -1,6 +1,6 @@
 """Report <-> artifact integrity guard for the SC-Laplace cross-validation.
 
-``xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/REPORT.md`` cites four
+``benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/REPORT.md`` cites four
 figures and a long list of numbers.  Nothing in the earlier test set
 (``tests/test_xval_sc_laplace.py``) checked that those claims are backed by
 files that actually exist and agree with ``artifacts/result.json`` — the report

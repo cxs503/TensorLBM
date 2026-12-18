@@ -55,7 +55,7 @@
     "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/ref/shanchen.cpp",
     "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/run_all.py",
     "xval/XVAL-LBM-SCMP-TWO-COMPONENT-PLANAR-INTERFACE/tl_arm.py",
-    "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/two_phase_only.py"
+    "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/two_phase_only.py"
   ],
   "historical_mission_refs": {
     "agent/m18195": "7582c10e637ff010b38f66ef44e2db1822dad7d0",
@@ -181,7 +181,7 @@
       "size_bytes": 2163
     },
     {
-      "path": "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/two_phase_only.py",
+      "path": "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/two_phase_only.py",
       "git_mode": "100644",
       "original_git_blob": "be33402f369b688e0d109375269d68bbb975901b",
       "original_sha256": "bb9c984c21e20b9951e96017745f7b3568f6cea9270fca71df10c0d64c7314ee",

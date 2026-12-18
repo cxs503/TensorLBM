@@ -17,21 +17,21 @@
   },
   "source": [
     "src/tensorlbm/verification/two_phase_only.py",
-    "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/run_xval.py"
+    "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/run_xval.py"
   ],
   "config": [
-    "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/predeclared.json",
-    "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/posthoc_addendum.json"
+    "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/predeclared.json",
+    "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/posthoc_addendum.json"
   ],
   "documentation": [
     "benchmarks/cross_validation/no_mcmp_layered_poiseuille/README.md",
     "docs/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY.md",
-    "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/REPORT.md",
+    "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/REPORT.md",
     "benchmarks/cross_validation/no_mcmp_layered_poiseuille/evidence/replay-2026-11-28-ca2a9e50/README.md"
   ],
   "reference_files": [],
   "results": [
-    "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/results.json",
+    "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/results.json",
     "benchmarks/cross_validation/no_mcmp_layered_poiseuille/evidence/replay-2026-11-28-ca2a9e50/summary.json",
     "benchmarks/cross_validation/no_mcmp_layered_poiseuille/evidence/replay-2026-11-28-ca2a9e50/full-result.json.gz"
   ],
@@ -41,7 +41,7 @@
     "benchmarks/cross_validation/no_mcmp_layered_poiseuille/evidence/replay-2026-11-28-ca2a9e50/run.log",
     "docs/architecture/migrations/layered-poiseuille-full-replay-2026-11-28.json",
     "benchmarks/cross_validation/no_mcmp_layered_poiseuille/evidence/replay-2026-11-28-ca2a9e50/collector.py.txt",
-    "xval/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/two_phase_only.py"
+    "benchmarks/cross_validation/no_mcmp_layered_poiseuille/xval_history/XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY/two_phase_only.py"
   ],
   "references": [
     "Two-layer Stokes/Poiseuille analytic reference defined in the original preregistration. No externally run waLBerla solver is claimed."

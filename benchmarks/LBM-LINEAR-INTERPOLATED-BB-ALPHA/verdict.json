@@ -7,14 +7,14 @@
    "value": 1e-10,
    "unit": "relative error",
    "source": "OSS pylbm LinearBounceBack exactness claim: with Lambda+*Lambda-=delta^2/2 and post-collision correction K_hat=1-alpha_hat, the scheme is exact to machine precision",
-   "locator": "pylbm/tests/test_linear_bounce_back.py::poiseuille; in-repo: xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V5.md",
+   "locator": "pylbm/tests/test_linear_bounce_back.py::poiseuille; in-repo: benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/REPORT_V5.md",
    "semantics": "upper bound (threshold), not a target value"
   },
   "l2_rel (BGK carrier)": {
    "value": 0.15,
    "unit": "relative error",
    "source": "owner acceptance line: l2_rel < 0.15 for BGK carrier (carrier is the limiting factor, not the closure)",
-   "locator": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/PREREG.md",
+   "locator": "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/PREREG.md",
    "semantics": "upper bound (threshold), not a target value"
   }
  },
@@ -31,10 +31,10 @@
   "rel_tol": 0.15,
   "quantity": "l2_rel (max over delta sweep)"
  },
- "repro_cmd": "cd /root/tp-agent/work/m31492 && PYTHONPATH=src python3 -c \"import sys; sys.path.insert(0,'xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME'); import verify_v5 as v5; r=v5.run_case(delta=0.375,nu=0.1,closure='bfl',correction=True,wall='laminus',carrier='trt',n_fluid=8,nx=2,n_wall=3,u_max=7.382813e-04,max_steps=4000,tol=1e-12,check_every=200); print(r['l2_rel'])\"",
+ "repro_cmd": "cd /root/tp-agent/work/m31492 && PYTHONPATH=src python3 -c \"import sys; sys.path.insert(0,'benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME'); import verify_v5 as v5; r=v5.run_case(delta=0.375,nu=0.1,closure='bfl',correction=True,wall='laminus',carrier='trt',n_fluid=8,nx=2,n_wall=3,u_max=7.382813e-04,max_steps=4000,tol=1e-12,check_every=200); print(r['l2_rel'])\"",
  "artifacts": [
   "src/tensorlbm/boundary/interpolated_bounce_back.py",
-  "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py",
+  "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py",
   "benchmarks/LBM-LINEAR-INTERPOLATED-BB-ALPHA/run_sweep.py",
   "runs/diag_correction.py",
   "runs/diag_fixed.py"

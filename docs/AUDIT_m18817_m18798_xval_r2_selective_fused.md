@@ -16,7 +16,7 @@
 
 | 要件 | 结论 | 指针 / 证据 |
 |---|---|---|
-| run_artifacts 文件 | **真存在** | `xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/artifacts/`：`local_arms.json`(9753B)、`local_ladder.json`(5683B)、`fields_local-n32-r2-lin.pt`(24.9MB)、`decomposed_local-n32-r2-lin.pt`(19.9MB)、`serial_field_local-product-n32-r4.pt`(4.98MB)、`shipped_local-product-n32-r4.pt`(4.98MB)、`fig1..fig4 *.png` |
+| run_artifacts 文件 | **真存在** | `benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/artifacts/`：`local_arms.json`(9753B)、`local_ladder.json`(5683B)、`fields_local-n32-r2-lin.pt`(24.9MB)、`decomposed_local-n32-r2-lin.pt`(19.9MB)、`serial_field_local-product-n32-r4.pt`(4.98MB)、`shipped_local-product-n32-r4.pt`(4.98MB)、`fig1..fig4 *.png` |
 | benchmark ref vs got | **基准行缺失（WITHHELD）** | `SELECT case_name,metric,tolerance FROM tensor_benchmark_cases WHERE anchor_slug='XVAL-LBM-R2-SELECTIVE-FUSED-GHOST-EXCHANGE-PLUS-3'` → **0 rows**（全表 113 行，无 `%SELECTIVE%` 锚点；`tensor_xval_cases` 亦 0 行）。故 ref/tolerance 无法机器比对 |
 | repro_cmd 可执行 | **部分可用（aggregation 崩）** | `python run_xval.py --only R2-product-n32-r4` → 正常出 gates/table；`--only R2-n32-r2-f64 --only R2-product-n32-r4` → 跑完 2 个配置后 `KeyError: 'kind'`（`run_xval.py:326 → _arm_rows:151`），`campaign.run_config` 返回体不含 `kind` 键 |
 | 报告六段齐全 | **是（六段+§7 差异清单+§8 误差判定）** | `REPORT.md`：§1 问题+ref 出处（lbmpy `_extend_dir`、m18155 审计）、§2 方法、§3 参数表（n/U0/tau/steps/Re_k/Ma/k/nu）、§4 ref vs got 打勾叉、§5 收敛与敏感性（分辨率/U0 阶梯/黏度/rank 数）、§6 失败模式与工件 + 摩擦（cluster 阻塞、knowledge 端点 engine_offline）、§7 vs OSS 取舍、§8 逐项「是否 <3%」 |

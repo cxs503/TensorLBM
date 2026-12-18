@@ -3,7 +3,7 @@
 Run after the cross-validation harness::
 
     python benchmarks/xval/xval_vivsim_nebb_bodyforce.py \
-        --out xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts
+        --out benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts
     python benchmarks/xval/nebb_bodyforce_evidence.py --strict
 
 It writes ``<run-dir>/evidence.json``.  Two things matter about the schema:
@@ -53,12 +53,12 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
 NODE = "XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S"
-ARTIFACTS = f"xval/{NODE}/artifacts"
+ARTIFACTS = f"benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/{NODE}/artifacts"
 #: transient (impulsive-start) campaign of the same driver -- separate run dir
 #: because it is a different referee (start-up series, not the steady parabola)
 #: transient (impulsive-start) campaign of the same driver -- separate run dir
 #: because it is a different referee (start-up series, not the steady parabola).
-#: m29164: the path moved INTO the tracked ``xval/<NODE>/artifacts`` tree -- the
+#: m29164: the path moved INTO the tracked ``benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/<NODE>/artifacts`` tree -- the
 #: old ``artifacts/...`` location is git-ignored, so the judge resolved the two
 #: transient paths to "missing" and downgraded the whole bundle to L1.
 STARTUP_ART = f"{ARTIFACTS}/startup"
@@ -69,8 +69,8 @@ IMPL_FILES = [
     "src/tensorlbm/gpu_core_path.py",
     "src/tensorlbm/verification/nebb_bodyforce/run.py",
     "benchmarks/xval/xval_vivsim_nebb_bodyforce.py",
-    f"xval/{NODE}/run_xval_r4_invariants.py",
-    f"xval/{NODE}/run_corepath_l3.py",
+    f"benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/{NODE}/run_xval_r4_invariants.py",
+    f"benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/{NODE}/run_corepath_l3.py",
     "src/tensorlbm/nebb_bodyforce_startup.py",
     "benchmarks/xval/xval_nebb_startup_transient.py",
 ]
@@ -93,9 +93,9 @@ ENTRIES = [
         "call path); writes result.json + profiles.csv + figure",
     },
     {
-        "path": f"xval/{NODE}/run_xval_r4_invariants.py",
+        "path": f"benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/{NODE}/run_xval_r4_invariants.py",
         "kind": "invariants",
-        "command": f"python xval/{NODE}/run_xval_r4_invariants.py",
+        "command": f"python benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/{NODE}/run_xval_r4_invariants.py",
         "note": "mass conservation / arm-to-arm / grid-refinement invariants "
         "(writes artifacts/r4_invariants.json)",
     },
@@ -183,8 +183,8 @@ FIGURES = [
     f"{STARTUP_ART}/fig_startup_decay.svg",
 ]
 EXTERNAL_ANCHOR = [
-    f"xval/{NODE}/REPORT_R5.md",
-    f"xval/{NODE}/REPORT_R6.md",
+    f"benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/{NODE}/REPORT_R5.md",
+    f"benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/{NODE}/REPORT_R6.md",
     "docs/xval_nebb_bodyforce_anchor.md",
     "docs/xval_nebb_bodyforce_transient.md",
 ]
@@ -599,13 +599,13 @@ def main(argv=None) -> int:
         f"--out {ARTIFACTS} && "
         "python -m tensorlbm.nebb_bodyforce --ny 10 --scheme guo "
         f"--out {ARTIFACTS}/cli_guo_ny10.json && "
-        f"python xval/{NODE}/run_corepath_l3.py --out {ARTIFACTS}/corepath && "
-        f"python xval/{NODE}/run_xval_r4_invariants.py && "
+        f"python benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/{NODE}/run_corepath_l3.py --out {ARTIFACTS}/corepath && "
+        f"python benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/{NODE}/run_xval_r4_invariants.py && "
         f"python benchmarks/xval/xval_nebb_startup_transient.py --out {STARTUP_ART} && "
         f"python benchmarks/xval/nebb_bodyforce_evidence.py --strict && "
         "python -m pytest tests/test_nebb_bodyforce.py "
         "tests/test_nebb_bodyforce_startup.py tests/test_gpu_core_path.py -q   "
-        f"# or: bash xval/{NODE}/repro_all.sh"
+        f"# or: bash benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/{NODE}/repro_all.sh"
     )
 
     checks = {

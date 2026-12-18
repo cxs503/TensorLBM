@@ -4,7 +4,7 @@
 Usage:  PYTHONPATH=src python scripts/xval_mpi_ghost_fused.py [--out DIR]
 
 Runs the predeclared matrix (see
-``xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/predeclared.json``), writes
+``benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/predeclared.json``), writes
 ``results.json`` / ``table.csv``, and renders the report figures.
 """
 

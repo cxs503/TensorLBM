@@ -2,9 +2,9 @@
   "scope": "Historical no-mass-analogue inventory and separate R1--R3 audit/reanalysis reports, not the registered KC response envelope. Later R3 report disputes the R2 reference and the original R3 analysis cannot be replayed from all required inputs. Preserve the original negative and withheld findings; no new simulation or reference correction.",
   "criteria": {
     "historical_round1_protocol": "development/verification/mass_analogue_inventory_rounds/predeclared.json",
-    "historical_round2_report": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/REPORT2.md",
+    "historical_round2_report": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/REPORT2.md",
     "historical_round3_protocol": "development/verification/mass_analogue_inventory_rounds/r3/predeclared.json",
-    "historical_round3_report": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/REPORT3.md",
+    "historical_round3_report": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/REPORT3.md",
     "historical_scope": "R3 report revisits the reference; archived R2 verdict must not stand in for R3 or fresh validation"
   },
   "source": [
@@ -25,10 +25,10 @@
     "development/verification/mass_analogue_inventory_rounds/r3/predeclared.json"
   ],
   "documentation": [
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/REPORT.md",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/REPORT2.md",
+    "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/REPORT.md",
+    "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/REPORT2.md",
     "development/verification/mass_analogue_inventory_rounds/r2/summary_r2.md",
-    "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/REPORT3.md",
+    "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/REPORT3.md",
     "development/verification/mass_analogue_inventory_rounds/r3/summary_r3.md",
     "development/verification/mass_analogue_inventory_rounds/summary.md",
     "benchmarks/cross_validation/mass_analogue_inventory_rounds/README.md",

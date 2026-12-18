@@ -378,9 +378,9 @@
     "remote_pr_head_checks": "14 completed success, two native jobs test/platform-test queued; validation matrix workflow not present for this scope. Actual merged commit connector returned no check records; no pass inferred. Independent merge observed, not initiated by this migration run."
   },
   "remaining_loose_files": [
-    "xval/DIFF_OSS_VS_TENSORLBM_ROUND2.md",
-    "xval/REPORT_XVAL_NEBB_BODYFORCE_R2.md",
-    "xval/REPORT_XVAL_NEBB_BODYFORCE_R3.md",
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/DIFF_OSS_VS_TENSORLBM_ROUND2.md",
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/REPORT_XVAL_NEBB_BODYFORCE_R2.md",
+    "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/REPORT_XVAL_NEBB_BODYFORCE_R3.md",
     "xval/insert_verdict_r2.sql",
     "xval/make_xval_figure_r2.py",
     "xval/probe_real_repo_channel.json",

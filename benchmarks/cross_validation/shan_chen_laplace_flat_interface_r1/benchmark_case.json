@@ -6,22 +6,22 @@
     "interpretation": "Report describes separate sensitivity legs; no aggregate pass is inferred."
   },
   "source": [
-    "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/verify_r1/verify_r1.py",
-    "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/verify_r1/long_run_check.py",
-    "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/verify_r1/make_figures_r1.py"
+    "benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/verify_r1/verify_r1.py",
+    "benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/verify_r1/long_run_check.py",
+    "benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/verify_r1/make_figures_r1.py"
   ],
   "config": [],
   "documentation": [
     "benchmarks/cross_validation/shan_chen_laplace_flat_interface_r1/README.md",
-    "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/verify_r1/REPORT_VERIFY_R1.md"
+    "benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/verify_r1/REPORT_VERIFY_R1.md"
   ],
   "reference_files": [],
   "results": [
-    "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/verify_r1/artifacts/verify_r1.json",
-    "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/verify_r1/artifacts/long_run_check.json"
+    "benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/verify_r1/artifacts/verify_r1.json",
+    "benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/verify_r1/artifacts/long_run_check.json"
   ],
   "evidence": [
-    "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/verify_r1/artifacts/field_profiles_r1.npz",
+    "benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/verify_r1/artifacts/field_profiles_r1.npz",
     "docs/architecture/migrations/shan-chen-laplace-evidence-index-2026-11-28.json"
   ],
   "references": [

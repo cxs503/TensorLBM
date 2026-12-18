@@ -34,11 +34,11 @@
   "xval_files_before": 352,
   "xval_files_after": 348,
   "compatibility_entries": [
-    "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/README.md",
-    "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py"
+    "benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/README.md",
+    "benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py"
   ],
   "reference_scan": "All tracked executable references outside historical snapshots are the Makefile and hosted CI. Both now directly invoke the maintained owner. The existing test's historical reference resolves through the old report URL. The m18217 SQL and original cj6949 provenance keep the original spellings.",
-  "output_contract": "The default remains xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/artifacts/ and is explicitly ignored. CI keeps artifacts/ci/xval_gate. Explicit --out remains supported.",
+  "output_contract": "The default remains benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/artifacts/ and is explicitly ignored. CI keeps artifacts/ci/xval_gate. Explicit --out remains supported.",
   "runner_dependencies": [
     "numpy",
     "torch",
@@ -49,7 +49,7 @@
   "historical_scope": "The four original evidence files and original report are byte-identical. The cj6949 receipt still lacks the exact execution commit and the listed figures are absent from the original tracked delivery. There is no current scientific acceptance.",
   "entries": [
     {
-      "old_path": "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/README.md",
+      "old_path": "benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/README.md",
       "new_path": "benchmarks/cross_validation/xval_machine_assertion_gate/m29203_original_report.md",
       "original_git_blob": "5e333842dec8575af879a7e347888c7381e0c4c0",
       "git_mode": "100644",
@@ -58,7 +58,7 @@
       "relocated_sha256": "ab8bb911d7d4c2190cdf1f0840f8c5eede1606de61ce6b1d3e1f75ac10891ae9"
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/artifacts/kpi.csv",
+      "old_path": "benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/artifacts/kpi.csv",
       "new_path": "benchmarks/cross_validation/xval_machine_assertion_gate/artifacts/kpi.csv",
       "original_git_blob": "2021270d2b0a603f491e8966dea27ef9be489599",
       "git_mode": "100644",
@@ -67,7 +67,7 @@
       "relocated_sha256": "e8ad80a4d73ab2813184323097277228888e5ee3ec6fb384b149154993954263"
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/artifacts/provenance.json",
+      "old_path": "benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/artifacts/provenance.json",
       "new_path": "benchmarks/cross_validation/xval_machine_assertion_gate/artifacts/provenance.json",
       "original_git_blob": "83a0596415fe67b7bbe442e1176fbb31a01ebdd6",
       "git_mode": "100644",
@@ -76,7 +76,7 @@
       "relocated_sha256": "ca17cfd77768dc62c2e15f6869e7524ef7bd7b47cbe11ab7762307b2df7e73ee"
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/artifacts/results.json",
+      "old_path": "benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/artifacts/results.json",
       "new_path": "benchmarks/cross_validation/xval_machine_assertion_gate/artifacts/results.json",
       "original_git_blob": "9570048e45a49c0d9998bc32dfaa615eda57f1df",
       "git_mode": "100644",
@@ -85,7 +85,7 @@
       "relocated_sha256": "ca5b4aed40af79362e1d6e7f924537322650e8c87ba95ded2c079cb39a7f33ca"
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/artifacts/sensitivity.json",
+      "old_path": "benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/artifacts/sensitivity.json",
       "new_path": "benchmarks/cross_validation/xval_machine_assertion_gate/artifacts/sensitivity.json",
       "original_git_blob": "63c47990acc95ca155a1bc8a1266821a94ca8043",
       "git_mode": "100644",
@@ -94,7 +94,7 @@
       "relocated_sha256": "e5271f07e52f9917bb5e9578aa1cda330ca50190b5753295e1acd0facd54cf93"
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py",
+      "old_path": "benchmarks/cross_validation/xval_machine_assertion_gate/xval_history/XVAL-LBM-NO-TESTS-NO-CI-NO-ASSERTS/run_xval.py",
       "new_path": "benchmarks/cross_validation/xval_machine_assertion_gate/run_xval.py",
       "original_git_blob": "24aab9d7dacb7753fffa263a18c90c0ccba19629",
       "git_mode": "100644",

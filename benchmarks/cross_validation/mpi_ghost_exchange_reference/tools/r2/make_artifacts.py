@@ -374,7 +374,7 @@ def stage_report(out_dir: Path, cluster_dir: Path) -> None:
     report = f"""# XVAL-LBM-R2 — selective fused ghost exchange + corrected 3D TGV anchor
 
 Anchor: **XVAL-LBM-R2-SELECTIVE-FUSED-GHOST-EXCHANGE-PLUS-3D-TGV-ANCHOR-CORRECTION** (mission 18798)
-Predecessor: `xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED` (m17995) and its audit `docs/AUDIT_m18155_XVAL_LBM_MPI_GHOST_FUSED.md`.
+Predecessor: `benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED` (m17995) and its audit `docs/AUDIT_m18155_XVAL_LBM_MPI_GHOST_FUSED.md`.
 
 ## 1. Problem, reference source and what was wrong in round 1
 
@@ -452,7 +452,7 @@ Arm ablation (n=32, ranks=2, U0=0.01, tau=0.65, 200 steps, float64; timings on
 | rel L2 vs corrected 3D anchor, n=16, U0=0.01 | < 15% | {pct(lin16["tgv_rel_l2"])} | {pct(lin16["tgv_rel_l2"])} | {"PASS" if lin16["tgv_rel_l2"] < 0.15 else "FAIL"} |
 | fitted decay rate vs `nu*6(1-cos k)`, n=32, U0=0.01 | within 5% | {pct(lin32["decay_rate_rel_error"])} | {pct(lin32["decay_rate_rel_error"])} | {"PASS" if abs(lin32["decay_rate_rel_error"]) < 0.05 else "FAIL"} |
 | rel L2, n=32, U0=0.04 (round-1 parameters, nonlinear regime) | < 15% | {pct(nl["tgv_rel_l2"])} | {pct(nl["tgv_rel_l2"])} | {"PASS" if nl["tgv_rel_l2"] < 0.15 else "FAIL — linear anchor out of regime, see 5"} |
-| round-1 delivered value (n=64, 400 steps, U0=0.04, 2D `2 nu k^2` anchor, read from `xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/table.csv`) | < 15% | {pct(r1_delivered)} | reference defect (not the transport) | superseded by the 3D anchor reported above |
+| round-1 delivered value (n=64, 400 steps, U0=0.04, 2D `2 nu k^2` anchor, read from `benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/table.csv`) | < 15% | {pct(r1_delivered)} | reference defect (not the transport) | superseded by the 3D anchor reported above |
 
 ## 5. Convergence and sensitivity
 

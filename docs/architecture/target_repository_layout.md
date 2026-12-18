@@ -6,6 +6,13 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [XVAL root retirement ledger](migrations/xval-root-retirement-2026-12-19.json)
+places all ten remaining cross-validation campaign bundles with their canonical
+benchmark owners, records every original file checksum and updates maintained
+commands and links.  The former `xval/` root is absent from the candidate tree.
+Historical verdicts and result values are unchanged; this placement batch does
+not perform or claim a new scientific replay.
+
 The [concurrent root recovery ledger](migrations/concurrent-root-recovery-2026-12-18.json)
 retires the `cj12454/`, `paper/` and `results/` directories reintroduced by
 concurrent merges, places the m32931 and m33183 platform-reporting helpers under
@@ -498,7 +505,7 @@ record. The case retains its published paths and lists the missing raw runs.
 | `tmp/` | No tracked root | Reused paths are recorded by source revision. See the [m26816](migrations/m26816-root-retirement-2026-11-21.json) and [m26843](migrations/m26843-root-report-2026-11-21.json) ledgers and the [m29873 reintroduction ledger](migrations/m29873-m29891-concurrent-root-handoff-2026-12-04.json) for distinct versions of `tmp/report.json`. |
 | `tools/` | Keep | Maintain shared tooling and repository policy together. |
 | `work/` | `development/archived/mission_workspaces/m29173/work/` | The [work-root retirement ledger](migrations/m29173-work-root-retirement-2026-12-03.json) preserves the partial staging checkout and mission helpers. The packaging signature is checked for new nested copies, and the two loose m23011 reports are linked from their published review. A [follow-up ledger](migrations/work-m29448-followup-2026-12-03.json) covers the separate m29448 audit helpers. |
-| `xval/` | `benchmarks/` and `development/verification/` | Move by campaign. Link formal evidence from the canonical benchmark entry and preserve method, references and historical verdicts. The [preregistration ledger](migrations/xval-preregistrations-2026-11-22.json) records the first two preregistration-only directory retirements. The [SCMP planar-interface archive ledger](migrations/scmp-planar-interface-archive-2026-12-02.json) records the six-file handoff and the reduced replay against the frozen checkout. |
+| `xval/` | Retired to canonical owners under `benchmarks/cross_validation/` | The [root retirement ledger](migrations/xval-root-retirement-2026-12-19.json) maps all 177 remaining files, preserves original checksums and updates maintained consumers. Earlier campaign-specific handoffs remain recorded by the [preregistration ledger](migrations/xval-preregistrations-2026-11-22.json) and [SCMP planar-interface archive ledger](migrations/scmp-planar-interface-archive-2026-12-02.json). |
 
 The [Ludwig placement ledger](migrations/ludwig-benchmark-placement-2026-11-23.json)
 moves the registered case into `benchmarks/cross_validation/` with the same

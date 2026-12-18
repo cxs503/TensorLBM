@@ -55,7 +55,7 @@ PYTHONPATH=src python3 benchmarks/LBM-LINEAR-INTERPOLATED-BB-ALPHA/run.py \
 ## Implementation (reuse, no re-invention)
 
 * time march, channel geometry, collision, reference profile:
-  `xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py` (V5 harness;
+  `benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py` (V5 harness;
   `Channel`/`collide`/`stream`/`reference_profile` from `verify_v4.py`);
 * wall operator: the production module
   `tensorlbm.boundary.interpolated_bounce_back`
@@ -74,7 +74,7 @@ PYTHONPATH=src python3 benchmarks/LBM-LINEAR-INTERPOLATED-BB-ALPHA/run.py \
   assertion `atol = 1e-12*max(exact)`. The case's `1e-10` is the *upper bound*
   used by this benchmark, consistent with (looser than) the OSS tolerance.
 * **Owner acceptance line** — `0.15`, read from the in-repo
-  `xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/PREREG.md`.
+  `benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/PREREG.md`.
 * **Analytic reference** — recomputed four independent ways (closed form;
   symbolic ODE residual `u'' + g/nu = 0` with `u(0)=u(H)=0` → residual exactly 0;
   flux `Q = g H^3/(12 nu)` vs. an independent Simpson quadrature on the

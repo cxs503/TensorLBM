@@ -386,7 +386,7 @@
       "docs/XVAL_LBM_ROUND2_METHOD_SELECTION.md",
       "docs/XVAL_LBM_METHOD_SELECTION_FIRST_EVIDENCE_REWORK.md",
       "docs/AUDIT_m19475_m19252_XVAL_LBM_ROUND2.md",
-      "xval/DIFF_OSS_VS_TENSORLBM_ROUND2.md"
+      "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/DIFF_OSS_VS_TENSORLBM_ROUND2.md"
     ],
     "maintained_callers": [
       "benchmarks/case_pool/xval_method_selection/run_case.py",
@@ -446,7 +446,7 @@
         "candidate_sha256": "935ffca0e1c2eaeab59cde2758990ad6e0c0d3c808c976a11f4a6e0f345cc7ea"
       },
       {
-        "path": "xval/DIFF_OSS_VS_TENSORLBM_ROUND2.md",
+        "path": "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/DIFF_OSS_VS_TENSORLBM_ROUND2.md",
         "original_blob": "ba15b145e627e9029aee86bc00259c41a15121d4",
         "original_sha256": "17d92813b5c7bdad5c4daada4b07c4829d360773844d2a8554ba9cda48d56d2b",
         "candidate_sha256": "c2f7a4126f5f410d6abdb0a56403f0cdefa3bdd75a5eecaf3a38f10abc87625a"

@@ -4,10 +4,10 @@ Separate archived conditioning audit and radius-independent readout comparison. 
 
 ## Existing tracked assets
 
-- **Source**: [run_audit.py](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/audit_r2/run_audit.py), [make_report.py](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/audit_r2/make_report.py)
+- **Source**: [run_audit.py](../../../benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/audit_r2/run_audit.py), [make_report.py](../../../benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/audit_r2/make_report.py)
 - **Configuration**: No separately tracked file for this scope.
-- **Reports**: [REPORT_AUDIT_R2.md](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/audit_r2/REPORT_AUDIT_R2.md)
-- **Results**: [audit_r2.json](../../../xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/audit_r2/artifacts/audit_r2.json)
+- **Reports**: [REPORT_AUDIT_R2.md](../../../benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/audit_r2/REPORT_AUDIT_R2.md)
+- **Results**: [audit_r2.json](../../../benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/audit_r2/artifacts/audit_r2.json)
 - **Evidence**: [shan-chen-laplace-evidence-index-2026-11-28.json](../../../docs/architecture/migrations/shan-chen-laplace-evidence-index-2026-11-28.json)
 
 Keep it distinct from the principal calibration and dimensional protocol.

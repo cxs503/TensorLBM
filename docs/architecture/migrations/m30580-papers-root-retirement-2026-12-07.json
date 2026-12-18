@@ -107,7 +107,7 @@
     }
   ],
   "dependencies": {
-    "reference_runner": "xval/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/run_xval.py",
+    "reference_runner": "benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/run_xval.py",
     "pressure_readout": "src/tensorlbm/sc_surface_tension.py",
     "runtime": [
       "NumPy",

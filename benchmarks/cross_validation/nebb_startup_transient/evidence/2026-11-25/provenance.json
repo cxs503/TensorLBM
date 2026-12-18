@@ -9,7 +9,7 @@
     "torch": "2.15.0+cpu",
     "matplotlib": "3.11.2"
   },
-  "historical_evidence": "xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/evidence.json",
+  "historical_evidence": "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/evidence.json",
   "historical_raw_artifacts_absent_from_main": {
     "artifacts/xval_nebb_startup/results.json": {
       "sha256": "64d80a1dc0d1125ac721edd6c69a3d3d22a6b0a0ca80e4e6aadaf6a578f2b11a",

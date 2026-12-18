@@ -18,7 +18,7 @@ What is produced (all numbers programmatic, no hand-copied values):
 Run::
 
     PYTHONPATH=src python benchmarks/xval/xval_nebb_startup_transient.py \
-        --out xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup
+        --out benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup
 
 Cost: each arm is a 2 x ny lattice for a few thousand steps -- seconds.
 """
@@ -250,7 +250,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--out",
-        default="xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup",
+        default="benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/artifacts/startup",
         help="artifact directory (tracked tree: the old artifacts/... default was "
         "git-ignored, so the judge could not resolve the transient run artifacts)",
     )

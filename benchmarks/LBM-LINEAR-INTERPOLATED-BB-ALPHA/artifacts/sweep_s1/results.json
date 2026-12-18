@@ -35,7 +35,7 @@
    "bfl_par",
    "cli"
   ],
-  "harness": "xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py::run_case",
+  "harness": "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v5.py::run_case",
   "operator": "tensorlbm.boundary.interpolated_bounce_back"
  },
  "cases": [

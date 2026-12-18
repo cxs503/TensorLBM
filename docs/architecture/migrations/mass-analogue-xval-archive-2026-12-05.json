@@ -36,8 +36,8 @@
   "registered_case_id": "xval:mass_analogue_inventory_rounds",
   "entries": [
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/REPORT.md",
-      "new_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/REPORT.md",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/REPORT.md",
+      "new_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/REPORT.md",
       "git_mode": "100644",
       "original_git_blob": "463051c1efd821e4aab5d29e1e39354f24760ca2",
       "original_sha256": "4c8bb09aaa3079d838f6715cd21cc9f1274eb21f11f0f9d2fef438292265aff4",
@@ -46,7 +46,7 @@
       "byte_identical": false
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/analyze.py",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/analyze.py",
       "new_path": "development/verification/mass_analogue_inventory_rounds/analyze.py",
       "git_mode": "100644",
       "original_git_blob": "4de369b2c90eb6e8a716a347fa5a43cceade675a",
@@ -56,7 +56,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/local_evidence.py",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/local_evidence.py",
       "new_path": "development/verification/mass_analogue_inventory_rounds/local_evidence.py",
       "git_mode": "100644",
       "original_git_blob": "27fda210c5477b390455ef5b0c6bdbbd0ebf4f01",
@@ -66,7 +66,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/make_figures.py",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/make_figures.py",
       "new_path": "development/verification/mass_analogue_inventory_rounds/make_figures.py",
       "git_mode": "100644",
       "original_git_blob": "3bba5a39c05fdfeac605acc8b5ea0c23849b747a",
@@ -76,7 +76,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/oss_survey.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/oss_survey.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/oss_survey.json",
       "git_mode": "100644",
       "original_git_blob": "05db24ac0a12e84685aac3bba5b776f315c62fc5",
@@ -86,7 +86,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/predeclared.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/predeclared.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/predeclared.json",
       "git_mode": "100644",
       "original_git_blob": "329259766cc6d2c5bcb4117227c211146847a147",
@@ -96,7 +96,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/publish_report.py",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/publish_report.py",
       "new_path": "development/verification/mass_analogue_inventory_rounds/publish_report.py",
       "git_mode": "100644",
       "original_git_blob": "930d0671a5d171af992e094ff523bb19c2de24ca",
@@ -106,8 +106,8 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/REPORT2.md",
-      "new_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/REPORT2.md",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/REPORT2.md",
+      "new_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/REPORT2.md",
       "git_mode": "100644",
       "original_git_blob": "1f17ed327d8850109ff6dd7f1c2773bed016839d",
       "original_sha256": "baed97fb01fad3eeb555d0e7319cb800cfd79aed57815bae3b6f91f8e9d6894c",
@@ -116,7 +116,7 @@
       "byte_identical": false
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/analyze_r2.py",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/analyze_r2.py",
       "new_path": "development/verification/mass_analogue_inventory_rounds/r2/analyze_r2.py",
       "git_mode": "100644",
       "original_git_blob": "0df09d4bfa93931ed7475a0a934db1b5a6fd9ad3",
@@ -126,7 +126,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/figures/fig3_interior_zeroing.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/figures/fig3_interior_zeroing.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/r2/figures/fig3_interior_zeroing.json",
       "git_mode": "100644",
       "original_git_blob": "73dcfa718fa57a0cf9928eae42e3dd7eb34dc818",
@@ -136,7 +136,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/make_field_figure.py",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/make_field_figure.py",
       "new_path": "development/verification/mass_analogue_inventory_rounds/r2/make_field_figure.py",
       "git_mode": "100644",
       "original_git_blob": "f4cb1893c4bdf6f58851da2b9d8111f7582b6d5a",
@@ -146,7 +146,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/make_figures_r2.py",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/make_figures_r2.py",
       "new_path": "development/verification/mass_analogue_inventory_rounds/r2/make_figures_r2.py",
       "git_mode": "100644",
       "original_git_blob": "9f6f31be5fd62f161d5db32c932cabcdd8093edc",
@@ -156,7 +156,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/oc_added_mass_r2.py",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/oc_added_mass_r2.py",
       "new_path": "development/verification/mass_analogue_inventory_rounds/r2/oc_added_mass_r2.py",
       "git_mode": "100644",
       "original_git_blob": "304eefc2d840784bf2fbd1ae729093d1c4d031db",
@@ -166,7 +166,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/publish_report_r2.py",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/publish_report_r2.py",
       "new_path": "development/verification/mass_analogue_inventory_rounds/r2/publish_report_r2.py",
       "git_mode": "100644",
       "original_git_blob": "85b84904f7e25138d9f9b35962cf44b2d04f9e86",
@@ -176,7 +176,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2_b50_d16/result.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2_b50_d16/result.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/r2/runs/r2_b50_d16/result.json",
       "git_mode": "100644",
       "original_git_blob": "8f409b16e99e739d2f310dc076b789bb906be809",
@@ -186,7 +186,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2l_b100_d16/result.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2l_b100_d16/result.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/r2/runs/r2l_b100_d16/result.json",
       "git_mode": "100644",
       "original_git_blob": "2f30240223e31eafdcea5f5c9c85a58564b5a5c4",
@@ -196,7 +196,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2l_b25_d16/result.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2l_b25_d16/result.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/r2/runs/r2l_b25_d16/result.json",
       "git_mode": "100644",
       "original_git_blob": "300e36489d1ab27d4a0169ff4ef777652b9c221a",
@@ -206,7 +206,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2l_b50_d16_int4/result.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2l_b50_d16_int4/result.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/r2/runs/r2l_b50_d16_int4/result.json",
       "git_mode": "100644",
       "original_git_blob": "6d4ca0630e3da5dcf7a96d499d66b72ac5e04f13",
@@ -216,7 +216,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2l_b50_d16_kc_half/result.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/runs/r2l_b50_d16_kc_half/result.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/r2/runs/r2l_b50_d16_kc_half/result.json",
       "git_mode": "100644",
       "original_git_blob": "7415bddb1557472b41d62f4443200c50722fda37",
@@ -226,7 +226,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/summary_r2.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/summary_r2.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/r2/summary_r2.json",
       "git_mode": "100644",
       "original_git_blob": "46d475c1fdcfb337d8f0c8a6838bd6458d59e2fd",
@@ -236,7 +236,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/summary_r2.md",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/summary_r2.md",
       "new_path": "development/verification/mass_analogue_inventory_rounds/r2/summary_r2.md",
       "git_mode": "100644",
       "original_git_blob": "d89bee27c4236481d3d5bbc1935971c52526f9f7",
@@ -246,8 +246,8 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/REPORT3.md",
-      "new_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/REPORT3.md",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/REPORT3.md",
+      "new_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/REPORT3.md",
       "git_mode": "100644",
       "original_git_blob": "6ec442f000d504c6015c72fcd17449c2d8f8b1e6",
       "original_sha256": "6267bfc8afb6b5ce03817d5d99e60e84942edf22b8797ba632005741dcd12a76",
@@ -256,7 +256,7 @@
       "byte_identical": false
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/analyze_r3.py",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/analyze_r3.py",
       "new_path": "development/verification/mass_analogue_inventory_rounds/r3/analyze_r3.py",
       "git_mode": "100644",
       "original_git_blob": "9975b2ab39fffd84de0a694bcc3157d87ed1c483",
@@ -266,7 +266,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/make_figures_r3.py",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/make_figures_r3.py",
       "new_path": "development/verification/mass_analogue_inventory_rounds/r3/make_figures_r3.py",
       "git_mode": "100644",
       "original_git_blob": "2f5b4ed27f900ef0ce18ecda4674ff1b84ef9191",
@@ -276,7 +276,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/predeclared.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/predeclared.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/r3/predeclared.json",
       "git_mode": "100644",
       "original_git_blob": "aac07ab1dc8000ba88a4b7b5715867468f5c7aa7",
@@ -286,7 +286,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/run_r3.py",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/run_r3.py",
       "new_path": "development/verification/mass_analogue_inventory_rounds/r3/run_r3.py",
       "git_mode": "100644",
       "original_git_blob": "89414f0ef38187a1d57dc3001a9ed9a79a892ba2",
@@ -296,7 +296,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/summary_r3.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/summary_r3.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/r3/summary_r3.json",
       "git_mode": "100644",
       "original_git_blob": "db726dacc9fca8e563cf0a5adfe176abf64ca3ce",
@@ -306,7 +306,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/summary_r3.md",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/summary_r3.md",
       "new_path": "development/verification/mass_analogue_inventory_rounds/r3/summary_r3.md",
       "git_mode": "100644",
       "original_git_blob": "c72d412ade1714b01272d7e5db49e7c3946460da",
@@ -316,7 +316,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/reference/potential_grid.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/reference/potential_grid.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/reference/potential_grid.json",
       "git_mode": "100644",
       "original_git_blob": "596a9df8b383954eae2ed6fd4a36e305d79e7478",
@@ -326,7 +326,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/report_payload.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/report_payload.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/report_payload.json",
       "git_mode": "100644",
       "original_git_blob": "d8b7fc6e7c7f1847cb324ba2d011b70560f11d5b",
@@ -336,7 +336,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/run_xval.py",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/run_xval.py",
       "new_path": "development/verification/mass_analogue_inventory_rounds/run_xval.py",
       "git_mode": "100644",
       "original_git_blob": "de82c0f7ffc6472772c1a22c8e0f806ca95ad7de",
@@ -346,7 +346,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/e3_beta_50/result.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/e3_beta_50/result.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/runs/e3_beta_50/result.json",
       "git_mode": "100644",
       "original_git_blob": "9e2b9ffbcb809ad1659fe404e5fa8b44e86c66e1",
@@ -356,7 +356,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/manifest.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/manifest.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/runs/manifest.json",
       "git_mode": "100644",
       "original_git_blob": "a7af121baefc87fe5074aa5749850176b85dd737",
@@ -366,7 +366,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/proto_t1p5_m3/result.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/proto_t1p5_m3/result.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/runs/proto_t1p5_m3/result.json",
       "git_mode": "100644",
       "original_git_blob": "80e04167d78c64e730835903a7a5c17d7d03bb5b",
@@ -376,7 +376,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/proto_t3_m3/result.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/proto_t3_m3/result.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/runs/proto_t3_m3/result.json",
       "git_mode": "100644",
       "original_git_blob": "0c462769cba34c730bf285a5adbb8fdcfb0508af",
@@ -386,7 +386,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/proto_t8_m5/result.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/proto_t8_m5/result.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/runs/proto_t8_m5/result.json",
       "git_mode": "100644",
       "original_git_blob": "25325c1a1f68d9aa5b65d143068d6a8f45d5fede",
@@ -396,7 +396,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/rep_d12/result.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/rep_d12/result.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/runs/rep_d12/result.json",
       "git_mode": "100644",
       "original_git_blob": "af5ea86d8ac7a36da6b39bc47956301022d4f274",
@@ -406,7 +406,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/rep_d16/result.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/rep_d16/result.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/runs/rep_d16/result.json",
       "git_mode": "100644",
       "original_git_blob": "b3b054671184e96807655bfd696754667819a111",
@@ -416,7 +416,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/rep_d8/result.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/runs/rep_d8/result.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/runs/rep_d8/result.json",
       "git_mode": "100644",
       "original_git_blob": "6763decddf2444c31b87cccb472ccd645b569cb9",
@@ -426,7 +426,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/summary.json",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/summary.json",
       "new_path": "development/verification/mass_analogue_inventory_rounds/summary.json",
       "git_mode": "100644",
       "original_git_blob": "618ea598643045beed8fe406136d3b1a66443da3",
@@ -436,7 +436,7 @@
       "byte_identical": true
     },
     {
-      "old_path": "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/summary.md",
+      "old_path": "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/summary.md",
       "new_path": "development/verification/mass_analogue_inventory_rounds/summary.md",
       "git_mode": "100644",
       "original_git_blob": "dcc1a54b8819619617bc4feff6f336c8036c0f42",
@@ -447,11 +447,11 @@
     }
   ],
   "compatibility": {
-    "immutable_original_bundle_url": "https://github.com/cxs503/TensorLBM/tree/9d776fd28102cfdf0462601498c71c8806f7351d/xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY",
+    "immutable_original_bundle_url": "https://github.com/cxs503/TensorLBM/tree/9d776fd28102cfdf0462601498c71c8806f7351d/benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY",
     "published_reports": [
-      "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/REPORT.md",
-      "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/REPORT2.md",
-      "xval/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/REPORT3.md"
+      "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/REPORT.md",
+      "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r2/REPORT2.md",
+      "benchmarks/cross_validation/mass_analogue_inventory_rounds/xval_history/XVAL-LBM-NO-MASS-ANALOGUE-IN-OSS-INVENTORY/r3/REPORT3.md"
     ],
     "report_changes": "A navigation note was inserted after each original title. Original text, verdicts and historical reproduction blocks are preserved.",
     "relative_file_layout": "Run, reference, analysis and configuration paths within the working bundle retain their relative locations. Historical absolute server and Git paths in archived evidence were kept as recorded.",

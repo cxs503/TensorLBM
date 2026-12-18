@@ -1,7 +1,7 @@
 """Regression tests for the V4 verifier of the alpha-family linear interpolated BB.
 
 Anchor ``XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME``.  The driver is
-``xval/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v4.py``: force-driven
+``benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME/verify_v4.py``: force-driven
 plane Poiseuille, d2Q9, production operator ``interpolated_bounce_back_2d``
 (solid-side write contract), float64, analytic reference from Bouzidi et al. (2001).
 

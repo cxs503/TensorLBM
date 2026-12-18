@@ -44,7 +44,7 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
 NODE = "XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S"
-BASE = f"xval/{NODE}"
+BASE = f"benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/{NODE}"
 ART7 = f"{BASE}/artifacts/r7"
 ART6 = f"{BASE}/artifacts/r6"
 
@@ -75,7 +75,7 @@ INTEGRATION_CALLERS = [
 ]
 
 REPRO_CMD = (
-    "bash xval/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/repro_all.sh"
+    "bash benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S/repro_all.sh"
 )
 
 TOL_OWNER = 0.15

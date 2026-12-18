@@ -2,7 +2,7 @@
   "anchor": "XVAL-LBM-R2-SELECTIVE-FUSED-GHOST-EXCHANGE-PLUS-3D-TGV-ANCHOR-CORRECTION",
   "mission": 18798,
   "round": 2,
-  "supersedes": "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED (m17995, audited m18155)",
+  "supersedes": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED (m17995, audited m18155)",
   "decision": "Does TensorLBM's per-face selective (lbmpy/waLBerla PackInfo-derived) ghost exchange reproduce the monolithic D3Q19 solution exactly and reproduce the OSS implementation's communication-volume reduction, and does the physical anchor of that claim (3D Taylor-Green vortex against the Stokes solution) pass the owner 15 % band once the reference exponent is corrected?",
   "alternatives": {
     "A_serial": "monolithic single-buffer D3Q19 pull stream over the whole (19,n,n,n) lattice, fully periodic (torch.roll) -- physical reference and identity reference",

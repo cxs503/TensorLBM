@@ -55,9 +55,9 @@
     }
   ],
   "updated_consumers": {
-    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/REPORT.md": "Active command and file references updated. Report URL unchanged.",
-    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/REPORT_R3.md": "Current command appended. The R3 report and all historical commands are preserved byte-for-byte as the prefix.",
-    "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/make_report.py": "Template now writes the relocated audit command and path.",
+    "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/REPORT.md": "Active command and file references updated. Report URL unchanged.",
+    "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/REPORT_R3.md": "Current command appended. The R3 report and all historical commands are preserved byte-for-byte as the prefix.",
+    "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/make_report.py": "Template now writes the relocated audit command and path.",
     "benchmarks/cross_validation/mpi_ghost_exchange_reference/benchmark_case.json": "Links the relocated CLI and its placement ledger."
   },
   "compatibility": {
@@ -95,9 +95,9 @@
     ],
     "comparison": "Both CPU commands exited zero. The emitted JSON and all printed results are identical after replacing only the printed destination filename.",
     "renderer_inputs": [
-      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/results_n32_r2.json",
-      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/audit/reference_audit_n16_n32.json",
-      "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/audit/serial_n64_400.json"
+      "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/results_n32_r2.json",
+      "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/audit/reference_audit_n16_n32.json",
+      "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/audit/serial_n64_400.json"
     ],
     "renderer_scope": "Ran the original and revised template on isolated copies of the tracked input files. The emitted report and payload match after normalizing only the updated audit path. The reference audit and three produced PNGs are byte-identical. The optional field snapshot was unavailable.",
     "renderer_png_sha256": {
@@ -115,14 +115,14 @@
   "validation_scope": "Short serial CPU compatibility and offline report replay only. No MPI, native matrix or scientific acceptance claim.",
   "historical_path_updates": [
     {
-      "path": "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/REPORT.md",
+      "path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/REPORT.md",
       "original_sha256": "22a4f2d77b4009099a956b65099d056e56af3ce092abf98e02583affb6962714",
       "original_git_blob": "90649787e279a1b0453c1787a83a57a6c1e698a8",
       "current_sha256": "c358a34ddc6c4cf9f6a2eb791c94198e60a6d4d5c5e6ef374240e0e2821960f9",
       "replacement_count": 3
     },
     {
-      "path": "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/make_report.py",
+      "path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/make_report.py",
       "original_sha256": "120938b99633e5498983c165aa1062e3e369bd437b97b0e8bdfec3839e083fcf",
       "original_git_blob": "82c9902444da6db375844ffb3f4c657843944f4c",
       "current_sha256": "a0b0158e5799e02eab08fd7eb32eb051d55c942762ad9d106d7b77a74c38fb42",
