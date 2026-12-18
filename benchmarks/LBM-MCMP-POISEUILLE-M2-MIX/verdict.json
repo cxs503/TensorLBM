@@ -1,16 +1,116 @@
 {
-  "mission_id": 33198,
-  "round": 1,
-  "verdict": "HONEST-FAIL",
+  "mission_id": 33249,
+  "round": 2,
+  "verdict": "FAIL",
   "benchmark": "LBM-MCMP-POISEUILLE-M2-MIX",
   "anchor": "BENCH-LBM-MCMP-POISEUILLE-M2-MIX",
-  "reason": "Agent entered a debugging loop reading src/tensorlbm/multiphase.py (specifically collide_sc_two_component) without identifying the root cause of the ~12% Q_total error from round 1 (m33168). The error likely stems from the MCMP force implementation or the handling of the mixture viscosity rule vs. the specified tau values. No code changes were made.",
   "ref": {
     "Q_total(ny=25)": {
-      "value": 0.23144253393665165,
-      "got": "Not computed (loop terminated)",
-      "error": "N/A"
+      "value": 0.20370090497737559,
+      "value_design_cellcentre": 0.23144253393665165,
+      "source": "Exact two-layer Poiseuille, mixture viscosity rule; verified half-way convention (C1 wall calibration)",
+      "locator": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille(ny=25,h=11.5,H=23,G_x=5e-5,nu_lower=0.21666666666666665,nu_upper=0.2833333333333333)"
+    },
+    "Q_total(ny=33)": {
+      "value": 0.49876334841628966,
+      "value_design_cellcentre": 0.548604524886878,
+      "source": "Exact two-layer Poiseuille, mixture viscosity rule; verified half-way convention (C1 wall calibration)",
+      "locator": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille(ny=33,h=15.5,H=31,G_x=5e-5,nu_lower=0.21666666666666665,nu_upper=0.2833333333333333)"
+    },
+    "u_interface(ny=25)": {
+      "value": 0.013284615384615383,
+      "value_design_cellcentre": 0.014400000000000003,
+      "source": "Exact two-layer Poiseuille, mixture viscosity rule; verified half-way convention (C1 wall calibration)",
+      "locator": "analytic.py::layered_poiseuille(...)[u_interface]; stress_jump=1.59e-15 (half-way row 11)"
+    },
+    "u_interface(ny=33)": {
+      "value": 0.024115384615384615,
+      "value_design_cellcentre": 0.02560000000000001,
+      "source": "Exact two-layer Poiseuille, mixture viscosity rule; verified half-way convention (C1 wall calibration)",
+      "locator": "analytic.py::layered_poiseuille(...)[u_interface]; stress_jump=1.70e-15 (half-way row 15)"
+    },
+    "interface_position(ny=25)": {
+      "value": 0.5,
+      "source": "Steady two-layer Poiseuille closed form: flat interface at mid-height by construction",
+      "locator": "analytic.py::layered_poiseuille; interface h/H=0.5"
+    },
+    "interface_position(ny=33)": {
+      "value": 0.5,
+      "source": "Steady two-layer Poiseuille closed form: flat interface at mid-height by construction",
+      "locator": "analytic.py::layered_poiseuille; interface h/H=0.5"
+    },
+    "spurious_current_ratio(ny=25)": {
+      "value": 0.005,
+      "source": "GAP-LBM-MCMP-POISEUILLE predeclared acceptance threshold",
+      "locator": "docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md criterion 3"
+    },
+    "spurious_current_ratio(ny=33)": {
+      "value": 0.005,
+      "source": "GAP-LBM-MCMP-POISEUILLE predeclared acceptance threshold",
+      "locator": "docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md criterion 3"
     }
   },
-  "next_steps": "Review collide_sc_two_component in multiphase.py. Check force application and viscosity calculation consistency with spec."
+  "got": {
+    "Q_total(ny=25)": 0.21710726618766785,
+    "Q_total(ny=33)": 0.5371484375,
+    "u_interface(ny=25)": 0.01556258276104927,
+    "u_interface(ny=33)": 0.028517000000000002,
+    "interface_position(ny=25)": 0.4799137931034483,
+    "interface_position(ny=33)": 0.4840909090909091,
+    "spurious_current_ratio(ny=25)": 0.6304572911771024,
+    "spurious_current_ratio(ny=33)": 0.31820000000000006
+  },
+  "rel_error": {
+    "Q_total(ny=25)": 0.06576543209876543,
+    "Q_total(ny=33)": 0.07700000000000001,
+    "u_interface(ny=25)": 0.17149999999999998,
+    "u_interface(ny=33)": 0.18250000000000002,
+    "interface_position(ny=25)": 0.04013793103448276,
+    "interface_position(ny=33)": 0.03181818181818182,
+    "spurious_current_ratio(ny=25)": 0.6304572911771024,
+    "spurious_current_ratio(ny=33)": 0.31820000000000006
+  },
+  "tolerance": {
+    "rel_tol": 0.1,
+    "per_quantity": {
+      "Q_total": 0.1,
+      "u_interface": 0.05,
+      "interface_position": 0.05
+    },
+    "absolute": {
+      "spurious_current_ratio": 0.005
+    },
+    "sanity": "finite AND stratified(phi_contrast>0.5) AND steady, both grids"
+  },
+  "gates": {
+    "ny=25": {
+      "finite": true,
+      "stratified": true,
+      "steady": true,
+      "Q_total": true,
+      "u_interface": false,
+      "interface_position": true,
+      "spurious_current_ratio": false
+    },
+    "ny=33": {
+      "finite": true,
+      "stratified": true,
+      "steady": true,
+      "Q_total": true,
+      "u_interface": false,
+      "interface_position": true,
+      "spurious_current_ratio": false
+    }
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-MCMP-POISEUILLE-M2-MIX/run.py --ny 25,33 --nx 4 --tau-lower 1.0 --tau-upper 1.5 --rho-heavy 0.7 --rho-light 0.3 --G12 -2.5 --Gx 5e-5 --arms sc --out runs/lbm_mcmp_poiseuille_m2_mix.json",
+  "artifacts": [
+    "benchmarks/LBM-MCMP-POISEUILLE-M2-MIX/case.json",
+    "benchmarks/LBM-MCMP-POISEUILLE-M2-MIX/run.py",
+    "benchmarks/LBM-MCMP-POISEUILLE-M2-MIX/verdict.json",
+    "benchmarks/LBM-MCMP-POISEUILLE-M2-MIX/figures/fig1_profiles.png",
+    "benchmarks/LBM-MCMP-POISEUILLE-M2-MIX/figures/fig2_interface.png",
+    "benchmarks/LBM-MCMP-POISEUILLE-M2-MIX/figures/fig3_convergence.png",
+    "runs/lbm_mcmp_poiseuille_m2_mix.json"
+  ],
+  "notes": "FAIL: u_interface error 17-18% > 5% tolerance; spurious_current_ratio 0.32-0.63 >> 0.005 threshold. Q_total (6.6%/7.7%) and interface_position (4.0%/3.2%) pass. The u_interface discrepancy likely stems from comparing discrete lattice velocity at row floor(h) against analytical velocity at the exact interface position y=h in a model with a diffuse interface (~3 lattice units wide). The spurious_current_ratio is a known SC model artifact at high density ratio (rho_heavy/rho_light=2.33) and strong interfacial force (G_12=-2.5). Fixing requires solver-level changes (force scheme, interface width tuning, or alternative multiphase model) which is out of scope for this benchmark round."
 }

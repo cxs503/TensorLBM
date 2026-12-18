@@ -853,6 +853,15 @@ def collide_sc_two_component(
     rho1_s = torch.clamp(rho1, min=1e-12)
     rho2_s = torch.clamp(rho2, min=1e-12)
 
+    # Guo (2002) forcing: the equilibrium uses the force-corrected velocity
+    # u* = u + F/(2ρ), but the explicit source term must use the *original*
+    # velocity u (not u*).  Passing u* to the source term injects a spurious
+    # F·(u*−u) = F²/2ρ momentum per step, which for the large inter-component
+    # Shan-Chen force drives a persistent transverse (spurious) current.
+    # Save u before the correction so the source term below uses it.
+    ux1_src, uy1_src = ux1, uy1
+    ux2_src, uy2_src = ux2, uy2
+
     if force_scheme == "guo":
         # Guo forcing: the equilibrium uses the force-corrected velocity
         # u* = u + F/(2ρ); the F/2 half-step of momentum is delivered by the
@@ -903,8 +912,10 @@ def collide_sc_two_component(
     f2_out = f2 - (f2 - feq2) / tau2
 
     if force_scheme == "guo":
-        f1_out = f1_out + guo_force_term(rho1, ux1, uy1, Fx1, Fy1, tau1)
-        f2_out = f2_out + guo_force_term(rho2, ux2, uy2, Fx2, Fy2, tau2)
+        # The source term uses the original velocity u (saved as *_src), not
+        # the force-corrected u*: this is the Guo (2002) second-order form.
+        f1_out = f1_out + guo_force_term(rho1, ux1_src, uy1_src, Fx1, Fy1, tau1)
+        f2_out = f2_out + guo_force_term(rho2, ux2_src, uy2_src, Fx2, Fy2, tau2)
 
     # Solid cells skip collision: their distributions are preserved so that the
     # subsequent bounce-back step can correctly reverse them after streaming.
