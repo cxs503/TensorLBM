@@ -1,0 +1,91 @@
+{
+  "code": "LBM-MCMP-POISEUILLE-M2-MIX",
+  "anchor": "BENCH-LBM-MCMP-POISEUILLE-M2-MIX",
+  "title": "MCMP stratified Poiseuille (M=2, mixture viscosity rule, dual grid)",
+  "physics": "Two-component Shan-Chen MCMP stratified channel; lower/upper component relaxation times tau=1.0/1.5, densities 0.7/0.3; constant body force drives the flow; compare mixture velocity, interface position and total flow rate to the two-layer analytic solution.",
+  "model": "SC-MCMP (Shan-Chen multiphase component), D2Q9, BGK per component, Guo second-order force term, post-streaming bounce-back, mirror (neutral-wetting) wall, standard SC force form",
+  "params": {
+    "f": 0.5,
+    "nx": 4,
+    "ny": [25, 33],
+    "G_x": 5e-05,
+    "G_12": -2.5,
+    "u_eq": "self",
+    "force_scheme": "guo",
+    "steps": {"25": 20000, "33": 30000},
+    "lattice": "D2Q9",
+    "sc_form": "standard",
+    "nu_lower": 0.21666666666666665,
+    "nu_upper": 0.2833333333333333,
+    "rho_heavy": 0.7,
+    "rho_light": 0.3,
+    "tau_lower": 1.0,
+    "tau_upper": 1.5,
+    "wall_mode": "mirror",
+    "interface_width": 3.0,
+    "wall_convention_design": "cell-centre: H=ny-1, h=ny//2",
+    "wall_convention_verified": "half-way: H=ny-2, h=ny//2-0.5 (repo wall-calibration C1; M2 precedent)",
+    "reference_viscosity_rule": "mixture"
+  },
+  "force_scheme_note": "The design spec is silent on force_scheme; 'guo' is the established choice for this benchmark family (LBM-MCMP-POISEUILLE-M2, LBM-MCMP-STRATIFIED-POISEUILLE) and is used here.",
+  "ref": [
+    {
+      "unit": "lattice units (sum_y u_mix)",
+      "value": 0.23144253393665165,
+      "value_verified_halfway": 0.20370090497737559,
+      "source": "Exact two-layer Poiseuille solution with density-weighted mixture viscosities; continuum limit of the co-moving two-component BGK model.",
+      "locator": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille(ny=25,h=12,H=24,G_x=5e-5,nu_lower=0.2166666666666667,nu_upper=0.2833333333333333); recomputed in-environment (cell-centre). Verified half-way: H=23,h=11.5.",
+      "quantity": "Q_total(ny=25)"
+    },
+    {
+      "unit": "lattice units (sum_y u_mix)",
+      "value": 0.548604524886878,
+      "value_verified_halfway": 0.49876334841628966,
+      "source": "Exact two-layer Poiseuille solution with density-weighted mixture viscosities; continuum limit of the co-moving two-component BGK model.",
+      "locator": "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_poiseuille(ny=33,h=16,H=32,G_x=5e-5,nu_lower=0.2166666666666667,nu_upper=0.2833333333333333); recomputed in-environment (cell-centre). Verified half-way: H=31,h=15.5.",
+      "quantity": "Q_total(ny=33)"
+    },
+    {
+      "unit": "lattice velocity",
+      "value": 0.014400000000000003,
+      "value_verified_halfway": 0.013284615384615383,
+      "source": "Same exact two-layer Poiseuille solution; velocity continuity at the interface.",
+      "locator": "analytic.py::layered_poiseuille(...)[u_interface]; stress_jump=1.69e-16 (cell-centre row 12). Verified half-way row 11.",
+      "quantity": "u_interface(ny=25)"
+    },
+    {
+      "unit": "lattice velocity",
+      "value": 0.02560000000000001,
+      "value_verified_halfway": 0.024115384615384615,
+      "source": "Same exact two-layer Poiseuille solution; velocity continuity at the interface.",
+      "locator": "analytic.py::layered_poiseuille(...)[u_interface]; stress_jump=1.27e-16 (cell-centre row 16). Verified half-way row 15.",
+      "quantity": "u_interface(ny=33)"
+    },
+    {
+      "unit": "fraction of H",
+      "value": 0.5,
+      "source": "Steady two-layer Poiseuille closed form: a flat interface remains at its initial mid-height.",
+      "locator": "analytic.py::layered_poiseuille; interface h/H=0.5 by construction on both grids and both wall conventions.",
+      "quantity": "interface_position"
+    },
+    {
+      "unit": "U_max (max|u_y,mix|/max|u_x,mix|)",
+      "value": 0.005,
+      "source": "GAP-LBM-MCMP-POISEUILLE predeclared acceptance threshold; not a literature value.",
+      "locator": "docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md criterion 3; retained as a hard upper bound.",
+      "quantity": "spurious_current_ratio"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.1,
+    "absolute": {"spurious_current_ratio": 0.005},
+    "quantity": "Q_total (primary), interface_position, spurious_current_ratio",
+    "per_quantity": {
+      "Q_total": 0.1,
+      "u_interface": 0.05,
+      "interface_position": 0.05
+    }
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-MCMP-POISEUILLE-M2-MIX/run.py --ny 25,33 --nx 4 --tau-lower 1.0 --tau-upper 1.5 --rho-heavy 0.7 --rho-light 0.3 --G12 -2.5 --Gx 5e-5 --arms sc --out runs/lbm_mcmp_poiseuille_m2_mix",
+  "compute_estimate": "~6 min CPU (2D, two grids, 20k/30k steps)"
+}
