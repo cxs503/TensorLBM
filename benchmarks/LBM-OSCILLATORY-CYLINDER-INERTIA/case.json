@@ -1,0 +1,73 @@
+{
+  "code": "LBM-OSCILLATORY-CYLINDER-INERTIA",
+  "title": "Circular cylinder in harmonic oscillatory flow — inertia coefficient vs theory",
+  "mission_id": 32958,
+  "round": 1,
+  "physics": "D2Q9 BGK circular cylinder in doubly-periodic box with harmonic body force driving oscillatory flow; in-phase (inertial) force coefficient extracted from force spectrum and compared against potential-flow added-mass coefficient.",
+  "params": {
+    "D": 20,
+    "Kc": 10.0,
+    "Re": 100,
+    "tau": 0.53,
+    "beta": 10.0,
+    "beta_spec_original": 5.0,
+    "wall": "half-way bounce-back",
+    "nu_lb": 0.01,
+    "steps": 40000,
+    "domain": "40D x 40D (800x800, doubly periodic)",
+    "lattice": "D2Q9",
+    "periods": 10,
+    "u_in_lb": 0.05,
+    "collision": "BGK",
+    "warmup_periods": 5.0,
+    "sample_window_periods": 5.0,
+    "force_scheme": "guo"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.0,
+      "quantity": "C_a (added-mass coefficient, in-phase force / (rho V a0))",
+      "source": "Potential-flow added mass of a circular cylinder: C_a = 1.0 (m_a = rho*pi*D^2/4 per unit depth). In a body-force-driven doubly-periodic box the Froude-Krylov term is ABSENT (no ambient pressure gradient), so the correct invariant is C_a=1, NOT the Morison C_M=1+C_a=2.",
+      "locator": "src/tensorlbm/oscillatory_cylinder_inertia.py docstring (Reference section); benchmarks/LBM-OSC-CYL-INERTIA-CM2/verdict.json (m29724 notes); docs/m29809/diagnosis.md (H1 hypothesis); Lamb, Hydrodynamics, Art. 105; Sumer & Fredsøe (2002) Ch.2 (C_a=1 for circular cylinder, C_M=1+C_a=2 only when FK term present)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.2,
+      "quantity": "C_D (drag coefficient, oscillatory) — informational only, NOT in pass/fail gate",
+      "source": "Sumer & Fredsøe (2002) Ch.2 Table 2.1: C_D≈1.2 for smooth circular cylinder at Re_Kc=100 (interpolated). Reported for completeness; the pass/fail gate is on C_a only.",
+      "locator": "Sumer & Fredsøe (2002), Ch. 2, Table 2.1"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.15,
+    "quantity": "C_a (in-phase force coefficient, E1 Ladd momentum exchange, D_halfway)"
+  },
+  "pass_rule": "|C_a(E1, D_halfway) - 1.0| / 1.0 <= 15%",
+  "param_audit": {
+    "reference_correction": {
+      "original_spec_value": 2.0,
+      "original_spec_source": "Sumer & Fredsøe (2002) Ch.2 Eq.2.15: C_M=2.0 (Morison inertia coefficient, includes Froude-Krylov term)",
+      "corrected_value": 1.0,
+      "correction_reason": "The LBM configuration is a body-force-driven doubly-periodic box with a FIXED cylinder. In this configuration the Froude-Krylov term is absent (no ambient pressure gradient; the body force directly accelerates the fluid). The correct invariant is the added-mass coefficient C_a=1.0, not the Morison C_M=1+C_a=2.0. This is explicitly stated in the module docstring (src/tensorlbm/oscillatory_cylinder_inertia.py) and confirmed by the m29724/m29809 history.",
+      "status": "CORRECTED — original C_M=2.0 → verified C_a=1.0"
+    },
+    "beta_correction": {
+      "original_spec_value": 5.0,
+      "corrected_value": 10.0,
+      "correction_reason": "The spec's Re=100 and Kc=10.0 imply beta = Re/Kc = 10.0, not 5.0. The consistency relation is beta = Re/Kc (derived from Kc=2*pi*U0/(omega*D) and beta=D^2/(nu*T)). Using beta=10.0 makes all parameters consistent: nu=D^2/(beta*T)=400/(10*4000)=0.01, tau=0.5+3*nu=0.53, Re=U0*D/nu=0.05*20/0.01=100.",
+      "status": "CORRECTED — original beta=5.0 → consistent beta=10.0"
+    },
+    "param_consistency": {
+      "Re_check": "u_lb*D/nu_lb = 0.05*20/0.01 = 100.0 ✓",
+      "tau_check": "0.5 + 3*nu_lb = 0.5 + 3*0.01 = 0.53 ✓",
+      "T_check": "T = Kc*D/u0 = 10*20/0.05 = 4000 steps; omega = 2*pi/T = 0.0015708",
+      "beta_check": "D^2/(nu*T) = 400/(0.01*4000) = 10.0 ✓ (with corrected beta)",
+      "domain_check": "box*D = 40*20 = 800 cells per side ✓"
+    },
+    "kc_regime_note": "KC=10 is OUTSIDE the linear-response regime (KC<<1). The module docstring warns that harmonic decomposition is only a linear-response measurement while KC<<1. At KC=10 the flow is strongly nonlinear (vortex shedding, etc.), and the first-harmonic in-phase coefficient is NOT a clean measurement of the added mass. This is a known limitation of the benchmark design."
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-OSCILLATORY-CYLINDER-INERTIA/run.py --out runs/osc_cyl_inertia_m32958",
+  "compute_estimate": "~30-60 min CPU (128 threads, 800x800 domain, 40000 steps)",
+  "reuse": "src/tensorlbm/oscillatory_cylinder_inertia.py (run_arm, ArmCase); reference: fsi_added_mass.potential_added_mass (same-mask potential-flow added mass)"
+}
