@@ -1,0 +1,48 @@
+{
+  "code": "LBM-IB3D-MDF-SPH-RE200-D12",
+  "anchor": "BENCH-LBM-IB3D-MDF-SPH-RE200-D12",
+  "title": "3D diffuse-interface multiple-direct-forcing (MDF) sphere, Re=200 drag vs Schiller-Naumann (drive + marker dual caliber)",
+  "physics": "3D diffuse-interface IB-LBM multiple-direct-forcing (MDF) sphere at Re=200 in a periodic Galilean box driven by a uniform body force; validate the drag coefficient with BOTH the periodic-box momentum-balance (drive) caliber and the IB marker-reaction (marker) caliber against the Schiller-Naumann reference.",
+  "params": {
+    "Re": 200.0,
+    "tau": 0.509,
+    "gain": 0.15,
+    "impl": "mdf",
+    "dtype": "float32",
+    "nu_lb": 0.003,
+    "speed": 0.05,
+    "kernel": "peskin4pt",
+    "n_iter": 5,
+    "depth_D": 3.0,
+    "threads": 8,
+    "diameter": 12.0,
+    "grid_zyx": [36, 42, 48],
+    "lateral_D": 3.5,
+    "max_steps": 6000,
+    "streamwise_D": 4.0,
+    "report_interval": 100,
+    "icosphere_subdivisions": 3
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 0.8056146866904639,
+      "source": "Clift, Grace & Weber (1978); Schiller-Naumann correlation Cd=24/Re*(1+0.15 Re^0.687).",
+      "locator": "Independently recomputed in-environment: 24/200*(1+0.15*200^0.687)=0.8056146866904639.",
+      "quantity": "Cd_drive"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.8056146866904639,
+      "source": "Same Schiller-Naumann reference; marker caliber is required to converge to the same physical drag.",
+      "locator": "Same formula and independent recompute as Cd_drive.",
+      "quantity": "Cd_marker"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd_drive and Cd_marker"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-IB3D-MDF-SPH-RE200-D12/run.py --stage physics --impl mdf --kernel peskin4pt --n-iter 5 --diameter 12 --re 200 --speed 0.05 --lateral 3.5 --streamwise 4.0 --depth 3.0 --max-steps 6000 --out runs/lbm_ib3d_mdf_sph_re200_d12",
+  "compute_estimate": "~10 min CPU (36x42x48, 6000 steps, 8 threads); measured ~0.04 s/step on 128-core host with 8 torch threads -> ~4 min for 6000 steps"
+}
