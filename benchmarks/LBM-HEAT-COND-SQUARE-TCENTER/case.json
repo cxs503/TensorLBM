@@ -1,0 +1,28 @@
+{
+  "code": "LBM-HEAT-COND-SQUARE-TCENTER",
+  "title": "2D steady pure heat conduction in a unit square (one hot side): centre temperature vs the exact symmetry value 0.25",
+  "physics": "Steady-state advection-free conduction (u=0) in a unit square with the left side held at T=1 and the other three sides at T=0; isolates the thermal diffusion collision in the steady, zero-velocity limit that none of the existing thermal cases (de Vahl Davis cavity, Rayleigh-Benard) exercise.",
+  "params": {
+    "bc": "left (x=0) T=1; right/top/bottom T=0 (Dirichlet)",
+    "grid": "N=65 primary (N=33/129 sanity) — MUST be odd: the centre node (N//2,N//2) is at physical (N/2)/(N-1); odd N puts it at (0.5,0.5) where the exact symmetry value 0.25 applies. Round-1 used even N=64 whose 'centre' node is at (0.5079,0.5079) where the exact solution is 0.24338, not 0.25 — that FAIL was a measurement-point artifact (LBM matches exact@node to <0.1%).",
+    "tau_T": 0.8,
+    "domain": "unit square [0,1]x[0,1], D2Q9 thermal (D5Q) temperature field",
+    "velocity": "u=0 everywhere (pure conduction, no advection)",
+    "steady_criterion": "max|dT|/step < 1e-9 sustained over 2000 steps (float64 recommended: 1e-9 is below the fp32 precision floor ~1e-8)"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless (T scaled to [0,1])",
+      "value": 0.25,
+      "source": "exact by 4-fold symmetry + superposition: the four rotated one-hot-side problems sum to the all-sides-T=1 problem (solution T=1 everywhere), and by symmetry each has the same centre value, so 4*T_center = 1",
+      "locator": "standard steady heat-conduction result for the one-hot-side square (symmetry/superposition argument; no literature table needed - closed form)",
+      "quantity": "T_center"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "T_center"
+  },
+  "suggested_command": "python benchmarks/LBM-HEAT-COND-SQUARE-TCENTER/run.py --N 65 --tau 0.8 --out runs/lbm_heat_cond_square_tcenter",
+  "compute_estimate": "~1 min CPU (N=65 float64)"
+}
