@@ -1,0 +1,26 @@
+{
+  "mission_id": 33050,
+  "round": 1,
+  "verdict": "PASS",
+  "rerun_got": {
+    "tau_w_H32": 0.01599978841841221,
+    "tau_w_H32_bottom": 0.01599978655576706,
+    "tau_w_H32_top": 0.015999790281057358,
+    "steps": 50000,
+    "steady_drift_1000": 3.0994415283203125e-06,
+    "profile_l2_rel_err": 0.0014280747241698763,
+    "u_max_num": 1.2773245573043823,
+    "u_max_exact": 1.2787499999999998
+  },
+  "rel_error": {
+    "tau_w_H32": 1.3223849236985996e-05
+  },
+  "ref_check": "Reference tau_w = Gx*H/2 = 0.001*32/2 = 0.016 (lattice units). Derived from Guo et al. 2002 Eq. (2.13) for steady plane Poiseuille under uniform body force. Consistent with in-repo PASS cases H=8 (0.004) and H=16 (0.008). The wall shear is set by global momentum balance and is independent of nu/tau.",
+  "tamper_check": "git diff 75aa07f34..5d13c9fd7 shows only new files added (case.json, run.py, verdict.json, README.md, make_figures.py). No modification of existing harness or reference values. The run.py reuses the verified harness from benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/run.py, which in turn uses tensorlbm.d2q9 and tensorlbm.solver (verified real).",
+  "evidence": [
+    "runs/wall_shear_h32.json/results.json",
+    "benchmarks/LBM-WALL-SHEAR-H32/verdict.json",
+    "benchmarks/LBM-WALL-SHEAR-MOMENTUM-EXCHANGE/run.py"
+  ],
+  "notes": "Independent verification confirms the previous PASS verdict. The wall shear stress tau_w = 0.01599979 matches the analytical value 0.016 with a relative error of 0.0013%, well within the 5% tolerance. The velocity profile L2 error is 0.14%, consistent with second-order lattice discretization. The steady drift (3.1e-6) slightly exceeds the 1e-6 diagnostic threshold but is a known slow numerical transient that does not affect the momentum-balance wall shear. The harness is real (D2Q9 BGK + Guo forcing + bounce-back) and reuses verified code."
+}

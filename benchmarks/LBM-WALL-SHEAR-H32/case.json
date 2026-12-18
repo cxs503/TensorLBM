@@ -1,0 +1,32 @@
+{
+  "code": "LBM-WALL-SHEAR-H32",
+  "title": "壁面剪切应力 H=32 平面 Poiseuille——动量交换间接寻址（H=8/16 已 PASS 的加密档）",
+  "physics": "D2Q9 BGK + Guo 体力驱动平面 Poiseuille 流，H=32（ny=34，half-way bounce-back 间接寻址 link table），壁面剪切应力 tau_w=Gx*H/2 对标解析值。",
+  "params": {
+    "H": 32,
+    "x": "periodic",
+    "y": "no-slip (indirect addressing link table)",
+    "Gx": 0.001,
+    "nx": 8,
+    "ny": 34,
+    "tau": 0.8,
+    "nu_lb": 0.016667,
+    "steps": 50000,
+    "steady_criterion": "profile drift < 1e-6 over 1000 steps"
+  },
+  "ref": [
+    {
+      "unit": "lattice units",
+      "value": 0.016,
+      "source": "Analytical derivation from Guo et al. 2002 Eq. (2.13): tau_w = nu * du/dy|_wall = Gx*H/2. For H=32, Gx=0.001: tau_w = 0.001*32/2 = 0.016.",
+      "locator": "Derived from Guo et al. 2002 Eq. (2.13); consistent with in-repo PASS case LBM-WALL-SHEAR-MOMENTUM-EXCHANGE (H=8: 0.004, H=16: 0.008)",
+      "quantity": "wall_shear_stress_tau_w (H=32)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "wall_shear_stress_tau_w"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-WALL-SHEAR-H32/run.py --H 32 --steps 50000 --out runs/wall_shear_h32.json",
+  "compute_estimate": "~5 min CPU (2D 8x34, 50000 steps)"
+}
