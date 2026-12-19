@@ -23,12 +23,12 @@ import numpy as np
 import pytest
 import torch
 
+from tensorlbm.bfs_armaly import ArmalyConfig, run_armaly_case
 from tensorlbm.boundary.boundaries import (
     bounce_back_stream,
     nee_inlet_velocity,
     nee_outlet_pressure,
 )
-from tensorlbm.bfs_armaly import ArmalyConfig, run_armaly_case
 from tensorlbm.d2q9 import equilibrium, macroscopic
 
 
@@ -89,8 +89,10 @@ def test_low_tau_re800_run_is_finite_and_bounded():
     assert cfg.tau < 0.52  # the unstable regime of the previous implementation
     out = run_armaly_case(cfg)
     res = out["result"]
-    assert all(math.isfinite(v) for v in
-               (res["x1_over_s"], res["rho_min"], res["rho_max"], res["max_speed_final"]))
+    assert all(
+        math.isfinite(v)
+        for v in (res["x1_over_s"], res["rho_min"], res["rho_max"], res["max_speed_final"])
+    )
     assert 0.85 < res["rho_min"] and res["rho_max"] < 1.2
     assert res["max_speed_final"] < 3.0 * cfg.u_bar
     # the diagnostic must be a genuine speed, not sqrt(sum of u^2 over the grid)
@@ -108,34 +110,43 @@ def test_checkpoint_resume_matches_continuous_run(tmp_path):
     re-running the loop.
     """
     base = dict(
-        re=800.0, hi=12, s=11, u_bar=0.1, l_over_h=14.0, up_over_hi=4.0,
-        avg_from=0.5, avg_stride=50, check_interval=100, collision="bgk",
+        re=800.0,
+        hi=12,
+        s=11,
+        u_bar=0.1,
+        l_over_h=14.0,
+        up_over_hi=4.0,
+        avg_from=0.5,
+        avg_stride=50,
+        check_interval=100,
+        collision="bgk",
     )
     ref = run_armaly_case(ArmalyConfig(n_steps=400, **base))
 
     out = tmp_path / "crashed"
-    run_armaly_case(
-        ArmalyConfig(n_steps=200, checkpoint_every=100, **base), out_dir=out
-    )
+    run_armaly_case(ArmalyConfig(n_steps=200, checkpoint_every=100, **base), out_dir=out)
     ck = np.load(out / "checkpoint.npz")
     np.savez(
         out / "checkpoint.npz",
-        f=ck["f"], step=ck["step"], n_acc=ck["n_acc"],
-        acc=ck["acc"], acc_field=ck["acc_field"], history=ck["history"],
-        steady_at=ck["steady_at"], n_avg_start=ck["n_avg_start"],
+        f=ck["f"],
+        step=ck["step"],
+        n_acc=ck["n_acc"],
+        acc=ck["acc"],
+        acc_field=ck["acc_field"],
+        history=ck["history"],
+        steady_at=ck["steady_at"],
+        n_avg_start=ck["n_avg_start"],
         completed=np.bool_(False),
-        nx=ck["nx"], ny=ck["ny"], re=ck["re"], n_steps=ck["n_steps"],
-        u_bar=ck["u_bar"], collision=ck["collision"],
+        nx=ck["nx"],
+        ny=ck["ny"],
+        re=ck["re"],
+        n_steps=ck["n_steps"],
+        u_bar=ck["u_bar"],
+        collision=ck["collision"],
     )
 
-    res = run_armaly_case(
-        ArmalyConfig(n_steps=400, checkpoint_every=100, **base), out_dir=out
-    )
-    assert res["result"]["x1_over_s"] == pytest.approx(
-        ref["result"]["x1_over_s"], rel=1e-6
-    )
+    res = run_armaly_case(ArmalyConfig(n_steps=400, checkpoint_every=100, **base), out_dir=out)
+    assert res["result"]["x1_over_s"] == pytest.approx(ref["result"]["x1_over_s"], rel=1e-6)
 
-    again = run_armaly_case(
-        ArmalyConfig(n_steps=400, checkpoint_every=100, **base), out_dir=out
-    )
+    again = run_armaly_case(ArmalyConfig(n_steps=400, checkpoint_every=100, **base), out_dir=out)
     assert again["result"]["x1_over_s"] == res["result"]["x1_over_s"]
