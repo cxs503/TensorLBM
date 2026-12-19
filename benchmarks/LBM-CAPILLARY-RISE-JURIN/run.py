@@ -70,7 +70,7 @@ def run_capillary_rise(
     g: float = 1e-4,
     rho_l: float = 1.05,
     rho_g: float = 0.05,
-    mu_l: float = 0.05,
+    mu_l: float = 0.01,
     mu_g: float = 0.005,
     width: float = 4.0,
     mobility: float = 0.05,
