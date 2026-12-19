@@ -211,11 +211,19 @@ def run_case(args, D: int, steps: int, save_field: str | None = None) -> dict:
 
     if save_field is not None:
         from tensorlbm.d3q19 import macroscopic3d
+
         rho, ux, uy, uz = macroscopic3d(f)
         torch.save(
             {
-                "rho": rho.cpu(), "ux": ux.cpu(), "uy": uy.cpu(), "uz": uz.cpu(),
-                "solid": solid.cpu(), "D": D, "Re": Re, "u_in": u_in, "nu": nu,
+                "rho": rho.cpu(),
+                "ux": ux.cpu(),
+                "uy": uy.cpu(),
+                "uz": uz.cpu(),
+                "solid": solid.cpu(),
+                "D": D,
+                "Re": Re,
+                "u_in": u_in,
+                "nu": nu,
             },
             save_field,
         )
@@ -263,10 +271,14 @@ def run_case(args, D: int, steps: int, save_field: str | None = None) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", default="runs/lbm_sphere_drag_sn_re400", help="output JSON path")
-    ap.add_argument("--D", default="16,20", help="comma-separated D list (sphere diameters in lattice units)")
+    ap.add_argument(
+        "--D", default="16,20", help="comma-separated D list (sphere diameters in lattice units)"
+    )
     ap.add_argument("--Re", type=int, default=400, help="target Reynolds number")
     ap.add_argument("--u-in", type=float, default=0.05, help="inlet velocity (lattice units)")
-    ap.add_argument("--steps", default="6000,8000", help="comma-separated steps list (aligned with --D)")
+    ap.add_argument(
+        "--steps", default="6000,8000", help="comma-separated steps list (aligned with --D)"
+    )
     ap.add_argument("--device", default="cpu", help="torch device")
     ap.add_argument("--threads", type=int, default=128, help="torch CPU threads")
     ap.add_argument("--up", type=float, default=3.0, help="upstream padding in units of D")
@@ -274,9 +286,13 @@ def main() -> None:
     ap.add_argument("--lat", type=float, default=3.0, help="lateral padding in units of D")
     ap.add_argument("--warmup-frac", type=float, default=0.5, help="warmup fraction of steps")
     ap.add_argument("--sample", type=int, default=50, help="force sample interval (steps)")
-    ap.add_argument("--window-frac", type=float, default=0.25, help="Cd window = last frac of samples")
+    ap.add_argument(
+        "--window-frac", type=float, default=0.25, help="Cd window = last frac of samples"
+    )
     ap.add_argument("--tol", type=float, default=0.08, help="relative tolerance on Cd")
-    ap.add_argument("--save-field", default=None, help="optional path to save final macroscopic field (.pt)")
+    ap.add_argument(
+        "--save-field", default=None, help="optional path to save final macroscopic field (.pt)"
+    )
     args = ap.parse_args()
 
     d_list = [int(x) for x in args.D.split(",") if x.strip()]

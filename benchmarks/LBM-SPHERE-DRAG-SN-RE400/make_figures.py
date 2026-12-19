@@ -12,6 +12,7 @@ Usage:
         --d16 runs/re400_d16.json --d20 runs/re400_d20.json \
         --field runs/re400_d20_field.pt --outdir benchmarks/LBM-SPHERE-DRAG-SN-RE400/figures
 """
+
 from __future__ import annotations
 
 import argparse
@@ -52,7 +53,10 @@ def main() -> None:
 
     # ---- Figure 1: Cd history vs reference ----
     fig, ax = plt.subplots(figsize=(8, 5))
-    for arm, label, color in ((a16, "D=16 (Re=400)", "tab:blue"), (a20, "D=20 (Re=400)", "tab:red")):
+    for arm, label, color in (
+        (a16, "D=16 (Re=400)", "tab:blue"),
+        (a20, "D=20 (Re=400)", "tab:red"),
+    ):
         h = arm["history"]
         steps = [e["step"] for e in h]
         cds = [e["cd"] for e in h]
@@ -67,7 +71,10 @@ def main() -> None:
             ax.annotate(
                 f"mean={np.mean(win_cds):.4f}",
                 xy=(win_steps[-1], np.mean(win_cds)),
-                xytext=(8, 0), textcoords="offset points", color=color, fontsize=9,
+                xytext=(8, 0),
+                textcoords="offset points",
+                color=color,
+                fontsize=9,
             )
     ax.axhline(ref, color="k", ls="--", lw=1.5, label=f"Schiller-Naumann Cd(400)={ref:.4f}")
     ax.set_xlabel("timestep")
@@ -95,7 +102,9 @@ def main() -> None:
         vs = v.copy()
         vs[solid[mid, :, :].T] = np.nan
         fig, ax = plt.subplots(figsize=(8, 6))
-        im = ax.pcolormesh(np.arange(nx + 1), np.arange(nz + 1), vs, shading="nearest", cmap="viridis")
+        im = ax.pcolormesh(
+            np.arange(nx + 1), np.arange(nz + 1), vs, shading="nearest", cmap="viridis"
+        )
         ax.set_xlabel("x (lattice units)")
         ax.set_ylabel("z (lattice units)")
         ax.set_title(f"Mid-plane (y={mid}) |u| — D={fld.get('D')} Re={fld.get('Re')} final field")

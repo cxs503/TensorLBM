@@ -44,7 +44,7 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 NODE = "XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S"
-ARTIFACTS = REPO / "xval" / NODE / "artifacts"
+ARTIFACTS = REPO / "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history" / NODE / "artifacts"
 EVIDENCE = ARTIFACTS / "evidence.json"
 REPLAY_DIR = REPO / "benchmarks/cross_validation/nebb_startup_transient/evidence/2026-11-25"
 PLACEHOLDER = re.compile(r"NotImplementedError|raise TODO|pass\s*#\s*placeholder|^\s*pass\s*$", re.M)

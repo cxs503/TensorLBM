@@ -37,6 +37,21 @@ import time
 from pathlib import Path
 from typing import Dict, List
 
+
+def _parser(default_out: Path | str | None = None) -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", default=str(default_out) if default_out is not None else None)
+    parser.add_argument("--only", action="append", default=None)
+    parser.add_argument("--keep-fields", action="store_true")
+    return parser
+
+
+# Keep the published help command usable in governance environments that do not
+# install the numerical runtime.  Real execution still imports Torch and the
+# canonical tensorlbm modules below before entering main().
+if __name__ == "__main__" and {"-h", "--help"}.intersection(sys.argv[1:]):
+    _parser().parse_args()
+
 import torch
 
 HERE = Path(__file__).resolve().parent
@@ -297,11 +312,7 @@ def evaluate_gates(results: List[dict]) -> dict:
 
 
 def main(default_out: Path = ROOT / "runs" / "mpi-ghost-exchange-r2" / "cluster") -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--out", default=str(default_out))
-    parser.add_argument("--only", action="append", default=None)
-    parser.add_argument("--keep-fields", action="store_true")
-    args = parser.parse_args()
+    args = _parser(default_out).parse_args()
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
