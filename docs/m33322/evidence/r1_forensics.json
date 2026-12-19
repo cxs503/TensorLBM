@@ -1,0 +1,22 @@
+{
+  "source_mission": 33271,
+  "source_artifact": "r1_nx65_u08_30k_result.json",
+  "raw": {
+    "rmse_u": 0.049553955248533156,
+    "rmse_v": 0.03452386710330883,
+    "max_abs_dev_pct": 18.442536890506744
+  },
+  "corrected_same_field": {
+    "u_mid": -0.06613975,
+    "v_mid": 0.025497,
+    "rmse_u": 0.013474278556896722,
+    "rmse_v": 0.011988835299640788,
+    "max_u": 0.02309666985,
+    "max_v": 0.0259995,
+    "max_abs_dev_pct": 2.5999499999999998
+  },
+  "corrections": [
+    "mask solid bounce-back nodes before scoring",
+    "use cavity_wall_planes recipe coordinates instead of linspace"
+  ]
+}

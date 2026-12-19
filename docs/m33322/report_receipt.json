@@ -1,0 +1,12 @@
+{
+  "mission_id": 33322,
+  "report_id": 34558,
+  "status": "published",
+  "scenario_key": "BENCH-LBM-CAVITY-RE1000-GHIA",
+  "title": "PASS: TensorLBM Re=1000 cavity benchmark metric and steady-state fix",
+  "figures": [
+    "velocity_magnitude.png",
+    "centreline_profiles.png",
+    "error_summary.png"
+  ]
+}
