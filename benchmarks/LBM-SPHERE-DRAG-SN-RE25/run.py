@@ -14,6 +14,14 @@ Reference (pre-registered in case.json):
 Reuses the TensorLBM library only (GeneralSimEngine setup + BFL sparse kernels);
 no kernel is re-implemented here.
 
+Checkpoint/resume (R3, m33117): the 360x360x400 spec-tier run exceeds the
+single-job wall-clock budget on the shared GPU, so the runner supports
+``--checkpoint`` (periodic state dump) and ``--resume`` (continue from a dump).
+The checkpoint stores the full distribution ``f`` (CPU copy), the step counter,
+the force history and the mass bookkeeping; resuming rebuilds the identical
+engine/BFL-link geometry and continues the loop, so the concatenated history is
+bit-identical to a single uninterrupted run.
+
 Usage (one-click reproduce):
     PYTHONPATH=src python benchmarks/LBM-SPHERE-DRAG-SN-RE25/run.py \
         --out runs/LBM-SPHERE-DRAG-SN-RE25/results.json
@@ -135,8 +143,18 @@ def run_case(
     sample: int = 10,
     window_frac: float = 0.20,
     tol: float = 0.08,
+    resume: str | None = None,
+    checkpoint: str | None = None,
+    checkpoint_interval: int = 10000,
 ) -> dict:
-    """Run the Re=25 sphere case and write a results JSON (meta + force history)."""
+    """Run the Re=25 sphere case and write a results JSON (meta + force history).
+
+    ``resume``: path to a checkpoint (``torch.save`` dict with ``f``/``step``/
+    ``hist``/``target_mass``/``initial_mass``); the loop continues from
+    ``step+1`` with the identical engine/BFL geometry.
+    ``checkpoint``: path to write periodic state dumps (every
+    ``checkpoint_interval`` steps, overwriting the same file).
+    """
     cfg = build_engine_config(D, lat, up, down)
     engine = GeneralSimEngine(cfg)
     engine.setup()
@@ -170,11 +188,29 @@ def run_case(
     far_field_fn = functools.partial(far_field_bc_3d, bc_config=bc_config)
     collide = make_collider(collision, tau)
 
-    f = engine.f.clone()
-    engine.f = None  # memory trim
-    target_mass = float(f.sum().item())
-    initial_mass = target_mass
-    hist = []
+    # ---- state: fresh start or resume from checkpoint -------
+    if resume:
+        ckpt = torch.load(resume, map_location="cpu", weights_only=False)
+        f = ckpt["f"].to(dev)
+        start_step = int(ckpt["step"]) + 1
+        hist = list(ckpt["hist"])
+        target_mass = float(ckpt["target_mass"])
+        initial_mass = float(ckpt["initial_mass"])
+        if start_step > steps:
+            raise ValueError(f"resume step {ckpt['step']} >= requested steps {steps}")
+        print(
+            f"[resume] {resume}: step={ckpt['step']} n_hist={len(hist)} "
+            f"target_mass={target_mass:.1f} -> continue at {start_step}",
+            flush=True,
+        )
+    else:
+        f = engine.f.clone()
+        engine.f = None  # memory trim
+        target_mass = float(f.sum().item())
+        initial_mass = target_mass
+        hist = []
+        start_step = 1
+
     finite = True
     diverged_at = None
     sample_set = set(range(sample, steps + 1, sample))
@@ -183,11 +219,11 @@ def run_case(
     print(
         f"[setup] dev={_DEV} domain(nz,ny,nx)={nz},{ny},{nx} D={D} tau={tau} "
         f"u_lb={ulb} nu_lb={nu_lb:.6g} re_eff={re_eff:.4f} bfl_links={n_links} "
-        f"q=[{q_min:.4f},{q_max:.4f}]",
+        f"q=[{q_min:.4f},{q_max:.4f}] start={start_step}",
         flush=True,
     )
 
-    for step in range(1, steps + 1):
+    for step in range(start_step, steps + 1):
         # NoDynamics bookkeeping: preserve pre-collision values at solid cells
         f_solid_pre = f.reshape(19, -1)[:, solid_idx]
         f = collide(f)
@@ -214,6 +250,19 @@ def run_case(
             finite = False
             diverged_at = step
             break
+        if checkpoint and step % checkpoint_interval == 0:
+            os.makedirs(os.path.dirname(os.path.abspath(checkpoint)), exist_ok=True)
+            torch.save(
+                {
+                    "f": f.detach().cpu(),
+                    "step": step,
+                    "hist": hist,
+                    "target_mass": target_mass,
+                    "initial_mass": initial_mass,
+                },
+                checkpoint,
+            )
+            print(f"[checkpoint] saved {checkpoint} at step {step}", flush=True)
         if step % 1000 == 0:
             el = time.time() - t0
             print(f"step {step}/{steps} ({el:.0f}s, {el / step * 1000:.1f} ms/step)", flush=True)
@@ -271,6 +320,7 @@ def run_case(
             (float(f.sum().item()) - initial_mass) / initial_mass * 1e6 if finite else None
         ),
         "wall_s": time.time() - t0,
+        "resumed_from": resume,
     }
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     with open(out_path, "w") as fh:
@@ -299,6 +349,9 @@ def main() -> None:
     ap.add_argument("--sample", type=int, default=10)
     ap.add_argument("--window_frac", type=float, default=0.20)
     ap.add_argument("--tol", type=float, default=0.08)
+    ap.add_argument("--resume", default=None, help="checkpoint path to resume from")
+    ap.add_argument("--checkpoint", default=None, help="checkpoint path to write")
+    ap.add_argument("--checkpoint-interval", type=int, default=10000)
     ap.add_argument(
         "--quick", action="store_true", help="small-domain smoke check (not the verdict tier)"
     )
@@ -323,6 +376,9 @@ def main() -> None:
         sample=args.sample,
         window_frac=args.window_frac,
         tol=args.tol,
+        resume=args.resume,
+        checkpoint=args.checkpoint,
+        checkpoint_interval=args.checkpoint_interval,
     )
 
 
