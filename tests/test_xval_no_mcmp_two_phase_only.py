@@ -28,7 +28,7 @@ torch = pytest.importorskip("torch")
 torch.set_num_threads(1)
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-XVAL_DIR = REPO_ROOT / "xval" / "XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY"
+XVAL_DIR = REPO_ROOT / "benchmarks" / "cross_validation" / "no_mcmp_layered_poiseuille" / "xval_history" / "XVAL-LBM-NO-MCMP-TWO-PHASE-ONLY"
 sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(XVAL_DIR))
 
