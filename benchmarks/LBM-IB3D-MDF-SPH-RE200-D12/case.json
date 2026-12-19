@@ -13,13 +13,17 @@
     "speed": 0.05,
     "kernel": "peskin4pt",
     "n_iter": 5,
-    "depth_D": 3.0,
-    "threads": 8,
-    "diameter": 12.0,
-    "grid_zyx": [36, 42, 48],
-    "lateral_D": 3.5,
-    "max_steps": 6000,
-    "streamwise_D": 4.0,
+    "depth_D": 7.0,
+    "threads": 128,
+    "diameter": 30.0,
+    "grid_zyx": [
+      210,
+      210,
+      180
+    ],
+    "lateral_D": 7.0,
+    "max_steps": 10000,
+    "streamwise_D": 6.0,
     "report_interval": 100,
     "icosphere_subdivisions": 3
   },
@@ -43,6 +47,7 @@
     "rel_tol": 0.08,
     "quantity": "Cd_drive and Cd_marker"
   },
-  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-IB3D-MDF-SPH-RE200-D12/run.py --stage physics --impl mdf --kernel peskin4pt --n-iter 5 --diameter 12 --re 200 --speed 0.05 --lateral 3.5 --streamwise 4.0 --depth 3.0 --max-steps 6000 --out runs/lbm_ib3d_mdf_sph_re200_d12",
-  "compute_estimate": "~10 min CPU (36x42x48, 6000 steps, 8 threads); measured ~0.04 s/step on 128-core host with 8 torch threads -> ~4 min for 6000 steps"
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-IB3D-MDF-SPH-RE200-D12/run.py --stage physics --impl mdf --kernel peskin4pt --n-iter 5 --diameter 30 --re 200 --speed 0.05 --lateral 7.0 --streamwise 6.0 --depth 7.0 --max-steps 10000 --threads 128 --out runs/lbm_ib3d_mdf_sph_re200_d30",
+  "compute_estimate": "~60 min CPU (210x210x180, 10000 steps, 128 threads on cluster); local 8-thread estimate ~138 min",
+  "r3_fix_note": "R3 (m33354): R1/R2 FAIL root cause = case resolution below MDF stability threshold (marker spacing 0.9 cells, A=ds.KK^T negative eigenvalue) + blockage 28.6% (drive caliber +11.4%). Fix: D=30 (spacing 2.10, delta 2.12), lateral_D=7.0 (blockage 14.3%). Physics unchanged (Re=200, sphere, Galilean box, MDF/peskin4pt/n_iter=5)."
 }

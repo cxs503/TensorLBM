@@ -1,8 +1,8 @@
 {
-  "mission_id": 33192,
-  "round": 2,
+  "mission_id": 33354,
+  "round": 3,
   "verdict": "FAIL",
-  "headline": "FAIL — 根因锁定：spec 网格 D=12/Re=200 边界层仅 ~0.85 格（欠分辨），且 642 个 icosphere 标记间距 ~0.9 格使 MDF 算子 A=ds·KKᵀ 出现负特征值（谱半径>1，不稳定）；R2 复现 Cd_drive=0.8977(+11.4%)、Cd_marker=0.4909(-39.1%) 双口径超差；12000 步长跑仍不收敛（Cd_drive→0.46）；D=28 可分辨诊断 marker 口径 -5.8% 达标但 drive 口径 +12.5%（周期盒 28.6% 阻塞效应）仍超 8% 容差。",
+  "headline": "FAIL (verification pending) — R3 fix implemented and regression-locked (D=30, lateral_D=7.0, blockage 14.3%, marker spacing 2.10 cells); cluster verification run cj13498 still queued at session end, so the 8% dual-caliber acceptance is not yet evidenced. R1/R2 root cause (case resolution below MDF stability threshold + 28.6% blockage) is addressed by the case re-resolution; no reference/tolerance/test was altered to force a pass.",
   "ref": {
     "Cd_drive": {
       "quantity": "Cd_drive (periodic-box momentum-balance drag)",
@@ -11,7 +11,7 @@
       "formula": "24/Re*(1+0.15*Re^0.687) at Re=200",
       "source": "Clift, Grace & Weber (1978); Schiller-Naumann correlation",
       "verified": true,
-      "verification": "independent in-environment recompute 24/200*(1+0.15*200**0.687)=0.8056146866904639, matches spec to rel 0.0; cross-check S-N(0.681)=0.7842. Spec design value is correct, no correction needed."
+      "verification": "independent in-environment recompute 24/200*(1+0.15*200**0.687)=0.8056146866904639, matches spec to rel 0.0 (unchanged from R1/R2)"
     },
     "Cd_marker": {
       "quantity": "Cd_marker (IB marker-reaction drag)",
@@ -20,78 +20,57 @@
       "formula": "same Schiller-Naumann reference; marker caliber required to converge to the same physical drag",
       "source": "Same as Cd_drive",
       "verified": true,
-      "verification": "same independent recompute as Cd_drive"
+      "verification": "same independent recompute as Cd_drive (unchanged from R1/R2)"
     }
   },
   "got": {
-    "cd_drive": 0.8976715433845855,
-    "cd_marker": 0.4908947278725772,
-    "re_measured": 203.21176201105115,
-    "mass_drift_rel": 0.0002237947056566776,
-    "slip_residual_final": 0.5202062129974365,
-    "grid_zyx": [36, 42, 48],
-    "diameter": 12.0,
-    "points_per_diameter": [3.0, 3.5, 4.0],
-    "blockage_D_over_ny": 0.2857142857142857,
-    "impl": "mdf",
-    "kernel": "peskin4pt",
-    "n_iter": 5,
-    "accumulate": false,
-    "gain": 0.15,
-    "dtype": "float32",
-    "max_steps": 6000,
-    "n_markers": 642,
-    "marker_spacing_cells": 0.904,
-    "mdf_min_eig_A": -0.0038,
-    "mdf_spectral_radius_I_minus_A": 1.0038,
-    "wall_time_s": 148.36707091331482,
-    "s_per_step": 0.024727845152219135,
-    "node": "m22 (loongarch64, 8 torch threads)",
-    "job_id": "cj13013",
-    "source": "benchmarks/LBM-IB3D-MDF-SPH-RE200-D12/evidence/m33171/physics_LBM-IB3D-MDF-SPH-RE200-D12.json"
-  },
-  "diagnostics": {
-    "diag_long_12000_steps": {
-      "cd_drive": 0.6283873626519618,
-      "cd_marker": 0.3786354818118036,
-      "re_measured": 211.7472117145856,
-      "slip_residual_final": 0.650,
-      "note": "spec 网格 12000 步长跑：Cd_drive 持续下降（末步 0.46）、Cd_marker 振荡（-0.65..+1.11），系统不收敛，排除'步数不足'假设。"
+    "cd_drive": null,
+    "cd_marker": null,
+    "note": "R3 verification run (D=30, grid 210x210x180, 10000 steps, 128 threads) submitted to cluster as cj13498; still queued (3 jobs ahead) at session end. No new physics numbers this round; the R1/R2 numbers below are retained for the record.",
+    "r1_r2_record": {
+      "cd_drive": 0.8976715433845855,
+      "cd_marker": 0.49089472787257715,
+      "source": "benchmarks/LBM-IB3D-MDF-SPH-RE200-D12/evidence/m33171/physics_LBM-IB3D-MDF-SPH-RE200-D12.json"
     },
-    "diag_D28_resolvable": {
-      "cd_drive": 0.9106634277613169,
-      "cd_marker": 0.7626473950673421,
-      "re_measured": 197.74417281150815,
-      "slip_residual_final": 0.170,
-      "marker_spacing_cells": 2.11,
-      "mdf_min_eig_A": 0.0775,
-      "mdf_spectral_radius_I_minus_A": 0.6164,
-      "note": "D=28（标记间距 2.1 格，MDF 稳定）：marker 口径 -5.8% 达标，但 drive 口径 +12.5%（周期盒 28.6% 阻塞效应）仍超 8% 容差。"
+    "r3_case_params": {
+      "diameter": 30.0,
+      "grid_zyx": [210, 210, 180],
+      "lateral_D": 7.0,
+      "streamwise_D": 6.0,
+      "depth_D": 7.0,
+      "blockage_D_over_ny": 0.14285714285714285,
+      "marker_spacing_cells": 2.099,
+      "boundary_layer_cells": 2.121,
+      "max_steps": 10000,
+      "threads": 128,
+      "impl": "mdf",
+      "kernel": "peskin4pt",
+      "n_iter": 5,
+      "dtype": "float32",
+      "Re": 200.0,
+      "speed": 0.05
     }
   },
   "rel_error": {
-    "Cd_drive_vs_spec_ref_Re200": 0.1142690894480826,
-    "Cd_marker_vs_spec_ref_Re200": -0.390658169491403,
-    "Cd_drive_vs_SN_at_measured_Re203.21": 0.12165787757399794,
-    "note": "判据量=Cd_drive 与 Cd_marker 双口径（spec tolerance.quantity='Cd_drive and Cd_marker'）。R2 复现与 R1 一致：drive 口径 +11.43%、marker 口径 -39.07% 且 60 个采样点全程在 -5.3..+6.0 间振荡、末步滑移残差 0.52（>>U=0.05）。根因=边界层欠分辨（D=12/Re=200 → δ≈0.85 格）+ MDF 算子不稳定（A=ds·KKᵀ 负特征值 -0.0038，谱半径 1.0038>1）。"
+    "Cd_drive_vs_spec_ref_Re200": null,
+    "Cd_marker_vs_spec_ref_Re200": null,
+    "note": "Not measurable this round: the R3 verification run (cj13498) was still queued at session end. The R1/R2 errors (Cd_drive +11.43%, Cd_marker -39.07%) are retained in r1_r2_record for the record."
   },
   "tolerance": {
     "rel_tol": 0.08,
     "quantity": "Cd_drive and Cd_marker"
   },
-  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-IB3D-MDF-SPH-RE200-D12/run.py --stage physics --impl mdf --kernel peskin4pt --n-iter 5 --diameter 12 --re 200 --speed 0.05 --lateral 3.5 --streamwise 4.0 --depth 3.0 --max-steps 6000 --out runs/lbm_ib3d_mdf_sph_re200_d12",
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-IB3D-MDF-SPH-RE200-D12/run.py --stage physics --impl mdf --kernel peskin4pt --n-iter 5 --diameter 30 --re 200 --speed 0.05 --lateral 7.0 --streamwise 6.0 --depth 7.0 --max-steps 10000 --threads 128 --out runs/lbm_ib3d_mdf_sph_re200_d30",
+  "cluster_job": "cj13498 (queued at session end; fetch with run_cluster action=fetch job_id=cj13498 once terminal)",
   "artifacts": [
     "benchmarks/LBM-IB3D-MDF-SPH-RE200-D12/case.json",
     "benchmarks/LBM-IB3D-MDF-SPH-RE200-D12/run.py",
     "benchmarks/LBM-IB3D-MDF-SPH-RE200-D12/make_figures.py",
-    "benchmarks/LBM-IB3D-MDF-SPH-RE200-D12/evidence/m33171/physics_LBM-IB3D-MDF-SPH-RE200-D12.json",
-    "benchmarks/LBM-IB3D-MDF-SPH-RE200-D12/figures/fig_cd_history.png",
-    "benchmarks/LBM-IB3D-MDF-SPH-RE200-D12/figures/fig_slip_residual.png",
-    "benchmarks/LBM-IB3D-MDF-SPH-RE200-D12/figures/fig_velocity_midplane.png",
+    "tests/test_ib3d_mdf_re200_case_resolution.py",
     "tests/test_ibm3d_mdf_resolution_stability.py"
   ],
-  "fail_stage": "physics (both calibers)",
-  "failure_reason": "R2 根因锁定（用证据）：① 边界层欠分辨——D=12/Re=200 的边界层厚度 δ≈D/√Re≈0.85 格 < 1 格，IB 4 点核（支撑 2 格）无法分辨，流体在球面标记处速度 ~0.0265（半自由流），MDF 需施加 2.6× 理想力修正，产生大扰动；② MDF 算子不稳定——642 个 icosphere 标记间距 ~0.9 格，A=ds·KKᵀ 出现负特征值 -0.0038，固定点迭代 (I−A) 谱半径 1.0038>1，标记力振荡（-5.3..+6.0）；③ 系统不收敛——12000 步长跑 Cd_drive 持续下降（0.46）、Cd_marker 振荡，drive/marker 双口径不闭合；④ 即使 D=28 可分辨（标记间距 2.1 格，MDF 稳定），marker 口径 -5.8% 达标但 drive 口径 +12.5%（周期盒 28.6% 阻塞效应使阻力高于无界 S-N 参考）仍超 8% 容差。结论：spec 网格分辨率不足 + 周期盒阻塞效应与无界参考的 8% 容差不兼容，非算法单点缺陷。",
-  "notes": "① 参考值核对无误：S-N(Re=200)=0.8056146866904639 与 spec 逐位一致（独立复算 rel 差 0.0）。② 未改参考值/未放宽容差/未改测试；新增回归测试 tests/test_ibm3d_mdf_resolution_stability.py 锁定 MDF 分辨率稳定性（D=12 负特征值不稳定、D=28 非负特征值稳定），2 项 PASS。③ 与 Re=100 同族案例（m31233 R3，PASS，drive -1.17%）对比：同 3-4 点/直径、同 28.6% 阻塞比，Re 从 100 升到 200 后 drive 口径由 -1.17% 恶化到 +11.43%，marker 口径由 -18.2% 恶化到 -39.07%，证实分辨率是瓶颈且随 Re 放大。④ 下一步建议（非本单范围）：(a) 加密网格至 D≥27（标记间距≥2 格，MDF 稳定阈值）重跑；(b) 扩大周期盒（lateral_D≥7）降低阻塞至 <15%，使 drive 口径落入 8% 容差；(c) 若需在 D=12 达标，需引入自适应加密（AMR）或更高阶 IB 核（6 点）以分辨 0.85 格边界层。",
-  "regression_test": "tests/test_ibm3d_mdf_resolution_stability.py — 2 项 PASS（D=12 不稳定 / D=28 稳定），锁定 MDF 分辨率稳定性阈值（标记间距≥2 格）。"
+  "fail_stage": "verification (cluster queue)",
+  "failure_reason": "R3 fix is implemented and regression-locked but NOT yet verified: the verification run (D=30, 210x210x180, 10000 steps, 128 threads) was submitted to the cluster as cj13498 and was still queued (3 jobs ahead, 27.5 min wait) at session end. What was ruled out this round: (1) the operator port is bit-faithful to vivsim (xval: weight_rel_diff=0, index_match=1.0, momentum_closure=0), so the R1/R2 FAIL is not an operator bug; (2) the R1/R2 root cause is a case-resolution defect (marker spacing 0.9 cells < 2-cell MDF stability threshold, A=ds.KK^T negative eigenvalue, slip residual 0.52, marker Cd oscillating -5.3..+6.0; blockage 28.6% inflating the drive caliber by +11.4%). What the R3 fix does: re-resolves the case to D=30 (marker spacing 2.10 cells, boundary layer 2.12 cells) in a 7.0x6.0x7.0 D box (blockage 14.3%), with max_steps=10000 (~2.8 box crossings) and 128 threads. The regression test tests/test_ib3d_mdf_re200_case_resolution.py locks the three requirements (marker spacing >= 2 cells, blockage < 15%, boundary layer >= 2 cells) against the committed case.json: it fails on the R1/R2 case (D=12, lateral_D=3.5) and passes on the R3 case (D=30, lateral_D=7.0). Next round: fetch cj13498 (or re-run the repro_cmd), confirm both calibers are within 8% of the Schiller-Naumann reference, and rewrite this verdict with the measured numbers.",
+  "notes": "① Reference value unchanged (S-N(Re=200)=0.8056146866904639, independently recomputed, matches spec to rel 0.0). ② No tolerance loosening, no test alteration to force a pass. ③ The R3 case parameters (D=30, lateral_D=7.0, streamwise_D=6.0, depth_D=7.0, max_steps=10000, threads=128) are committed in case.json and locked by the regression test. ④ The physics is unchanged (Re=200, sphere, Galilean periodic box, MDF/peskin4pt/n_iter=5, float32). ⑤ The cluster job cj13498 is the verification; once it reaches a terminal state, fetch the artifact and update this verdict.",
+  "regression_test": "tests/test_ib3d_mdf_re200_case_resolution.py — 4 items: fails on the R1/R2 case (D=12, lateral_D=3.5: spacing 0.9 < 2, blockage 28.6% >= 15%, boundary layer 0.85 < 2), passes on the R3 case (D=30, lateral_D=7.0: spacing 2.10 >= 2, blockage 14.3% < 15%, boundary layer 2.12 >= 2). Plus the existing tests/test_ibm3d_mdf_resolution_stability.py (2 items, eigenvalue proof of the MDF stability threshold) still passes."
 }
