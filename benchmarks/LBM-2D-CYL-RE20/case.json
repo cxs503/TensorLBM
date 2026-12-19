@@ -7,10 +7,10 @@
     "grid": "D=40 (primary), D=60 (convergence check)",
     "steps": "15000 (D=40) / 30000 (D=60), steady-state window",
     "lattice": "D2Q9",
-    "boundary": "curved-boundary (BFL) on the cylinder surface; inlet uniform, outlet convective, top/bottom slip",
+    "boundary": "half-way bounce-back (MEM) on the cylinder surface (primary); BFL (interpolated bounce-back) as an alternative; inlet uniform, outlet convective, top/bottom slip",
     "geometry": "circular cylinder diameter D, free-stream U, domain 25D x 12D (cylinder at 5D from inlet)",
     "collision": "BGK, nu=U*D/Re",
-    "force_estimator": "BFL per-link momentum ledger for Cd"
+    "force_estimator": "per-link momentum ledger for Cd (BFL per-link ledger at q=1/2 reduces exactly to the half-way Ladd expression)"
   },
   "ref": [
     {
@@ -21,10 +21,15 @@
       "quantity": "drag coefficient Cd, Re=20 (2D)"
     }
   ],
+  "reference_check": {
+    "value_checked": 2.05,
+    "status": "corroborated_in_repo",
+    "note": "The design value 2.05 is retained. The sandbox could not retrieve Norberg Table 1 directly; the same Re=20 value is independently recorded in-repo at src/tensorlbm/verification/cylinder_flow/__init__.py as Dennis & Chang (1970), JFM 42:471. This is a provenance nuance, not a value correction."
+  },
   "tolerance": {
     "rel_tol": 0.08,
     "quantity": "Cd (drag coefficient)"
   },
-  "suggested_command": "python benchmarks/LBM-2D-CYL-RE20/run.py --D 40 --steps 15000 --out runs/cyl_re20_D40 && python benchmarks/LBM-2D-CYL-RE20/run.py --D 60 --steps 30000 --out runs/cyl_re20_D60",
-  "compute_estimate": "~15 min CPU (D=40 15k steps + D=60 30k steps)"
+  "suggested_command": "bash benchmarks/LBM-2D-CYL-RE20/run.sh",
+  "compute_estimate": "cluster run; D=40 15k steps + D=60 30k steps with 8 CPU threads"
 }

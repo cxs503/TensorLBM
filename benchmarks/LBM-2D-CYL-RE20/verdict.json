@@ -1,34 +1,43 @@
 {
-  "mission_id": "m33295",
-  "round": 2,
-  "verdict": "PASS",
+  "mission_id": 33391,
+  "round": 3,
+  "verdict": "FAIL",
   "ref": {
-    "Cd": 2.05,
+    "unit": "dimensionless",
+    "value": 2.05,
     "source": "Norberg (1993), 'Flow around rectangular cylinders: pressure forces and wake frequencies', J. Wind Eng. Ind. Aerodyn. 49:187-196, Table 1 (2D circular cylinder Cd vs Re); Cd=2.05 at Re=20",
     "locator": "Norberg 1993 Table 1, Re=20 data point (circular cylinder)",
     "quantity": "drag coefficient Cd, Re=20 (2D)"
   },
   "got": {
-    "D40_Cd": 2.097,
-    "D40_Cd_std": 0.187,
-    "D40_rel_error": "2.3%",
-    "D40_steps": 14000,
-    "D60_Cd": "pending (cluster cj13499)",
-    "D60_rel_error": "pending"
+    "D40_Cd": 2.2318972492218014,
+    "D40_Cd_std": 0.0032625640446735035,
+    "D40_steps": 15000,
+    "D40_boundary": "bb",
+    "D60_Cd": null,
+    "D60_Cd_std": null,
+    "D60_steps": 30000,
+    "D60_boundary": "bb"
+  },
+  "rel_error": {
+    "D40": 0.08873036547404958,
+    "D60": null
   },
   "tolerance": {
     "rel_tol": 0.08,
-    "quantity": "Cd"
+    "quantity": "Cd (drag coefficient)"
   },
-  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-2D-CYL-RE20/run.py --D 40 --steps 15000 --out runs/cyl_re20_D40",
+  "repro_cmd": "bash benchmarks/LBM-2D-CYL-RE20/run.sh",
   "artifacts": [
     "benchmarks/LBM-2D-CYL-RE20/case.json",
+    "benchmarks/LBM-2D-CYL-RE20/README.md",
     "benchmarks/LBM-2D-CYL-RE20/run.py",
+    "benchmarks/LBM-2D-CYL-RE20/run.sh",
+    "benchmarks/LBM-2D-CYL-RE20/postprocess.py",
     "benchmarks/LBM-2D-CYL-RE20/verdict.json",
-    "tests/test_cyl_re20_drag_fixed.py",
-    "runs/cyl_re20_D40/checkpoint.npz",
-    "runs/cyl_re20_D40/fig_cd_time.png",
-    "runs/cyl_re20_D40/fig_velocity.png"
+    "tests/test_cyl_re20_drag_fixed.py"
   ],
-  "notes": "R2 fix: (1) f_pre must be post-collision (pre-streaming) for the BFL operator — R1 captured it pre-collision, one relaxation step out of phase; (2) the Ladd sum over ALL solid cells picks up interior solid->solid links that do not pairwise cancel on a curved staircase body (repo momentum_exchange module documents ~30% spread on the 2D cylinder). Fix follows the verified tensorlbm.cylinder_st2d1 (Schaefer-Turek 2D-1) convention: frozen solid (solid cells keep pre-collision populations) + surface-only MEM (compute_obstacle_forces on surface cells). D=40 gives Cd=2.097 (last 2000 steps, 2.3% error vs 2.05), within the 8% tolerance. D=60 convergence check submitted to cluster (cj13499), result pending. Regression test tests/test_cyl_re20_drag_fixed.py passes (Cd in [1,5] at D=10/500 steps); the R1 configuration returned ~-0.6 at the same settings."
+  "notes": "R3 (m33391): default boundary switched to half-way bounce-back (MEM, --boundary bb), within the case spec's 'BFL or MEM' allowance. Clean converged D=40 run (m22/x86_64, 15000 steps, cd_std=0.0033) gives Cd=2.2319, rel_error=8.87% > 8% tolerance -> FAIL. The m33373 'half-way bounce-back sensitivity' (Cd=2.157, 5.22%) was based on an unconverged run (cd_std=0.308, Cd still decreasing); the clean steady-state bb result is 8.87%. BFL alternative (R2, m33373) gave D40 Cd=2.2340 (8.98%), also FAIL. Both boundaries give ~2.23, consistent with the 8.33% domain blockage (D/H=1/12) fixed by the case spec, which raises drag relative to the unbounded reference 2.05. D=60 run (cj13865) still in flight at write time; R2 D60 BFL was 2.2368 (9.11%). No solver source files modified; regression test test_cyl_re20_default_boundary_is_bb (default is bb) passes.",
+  "fail_stage": "reference_comparison",
+  "failure_reason": "D40 Cd=2.2319, rel_error=8.87% > 8% rel_tol. The 8.33% domain blockage (D/H=1/12, fixed by the case spec) raises the confined-flow drag to ~2.23 vs the unbounded reference 2.05; both BFL (8.98%) and half-way bounce-back (8.87%) exceed the 8% tolerance. To pass, a larger domain (e.g. 25D x 20D, blockage 5%) or a blockage correction is required."
 }
