@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "base_commit": "8b604f34d17dddd135fff8865b8ff02c86d4a68f",
+  "base_tree": "dd5f7cb6f707932c72f0c0d77dcb14822630a657",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "entry": {
+    "path": "benchmarks/pending/backward_step/run_armaly_re100_legacy.py",
+    "mode": "100644",
+    "old_source_path": "/srv/tensor/operator-a/cxs/TensorLBM/src",
+    "original_git_blob": "5ab2d09909dc60d91fe760e5687d2da4fc45712b",
+    "original_sha256": "23adabc00b6eacdb524c5c0fa5e4a4d31704c72e387dae7aa5fd06fde44486b0",
+    "original_bytes": 13500,
+    "candidate_git_blob": "d0619dcea38d9380421c1452c05f48bb4ecd2ebf",
+    "candidate_sha256": "899c12934b4e193f59288b4a9e3a671b413815a18967436925d99ea75a5f98ca",
+    "candidate_bytes": 13578,
+    "canonical_source_path": "src/tensorlbm",
+    "canonical_parent_depth": 3
+  },
+  "source_authority": {
+    "canonical_root": "src/tensorlbm",
+    "historical_root": "development/legacy/TensorLBM",
+    "allowed_active_references_before": 10,
+    "allowed_active_references_after": 9,
+    "historical_tree_oid": "f482f80c56e861d7a5c038d1b6647394edaa1ba2"
+  },
+  "dependencies": {
+    "runtime_imports": [
+      "numpy",
+      "torch",
+      "tensorlbm.backward_facing_step",
+      "tensorlbm.boundaries",
+      "tensorlbm.solver"
+    ],
+    "unchanged_environment_overrides": true,
+    "unchanged_output_defaults": true,
+    "unchanged_monkey_patches": true
+  },
+  "compatibility": {
+    "entrypoint": "python benchmarks/pending/backward_step/run_armaly_re100_legacy.py",
+    "actual_import_receipt": "passed in an isolated subprocess with PYTHONPATH unset: imported src/tensorlbm/__init__.py, resolved SRC_ROOT to src and did not invoke main",
+    "static_parse": "passed: ast.parse accepted the complete candidate source",
+    "source_authority_gate": "passed locally: nine existing active references remain explicit",
+    "scientific_replay": "not_run_for_path_only_migration"
+  },
+  "science": {
+    "algorithm_changed": false,
+    "assertions_changed": false,
+    "thresholds_changed": false,
+    "output_paths_changed": false,
+    "current_acceptance": "not_evaluated",
+    "historical_verified_used_as_current": false
+  }
+}

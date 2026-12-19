@@ -15,6 +15,34 @@ SPEC.loader.exec_module(CHECKER)
 
 
 class SourceAuthorityTests(unittest.TestCase):
+    def test_backward_step_legacy_entrypoint_uses_canonical_source(self) -> None:
+        import ast
+        import hashlib
+
+        ledger = json.loads(
+            (
+                ROOT
+                / "docs/architecture/migrations/backward-step-legacy-source-entrypoint-2026-12-19.json"
+            ).read_text(encoding="utf-8")
+        )
+        entry = ledger["entry"]
+        path = ROOT / entry["path"]
+        data = path.read_bytes()
+        source = data.decode("utf-8")
+        policy = CHECKER.load_policy()
+
+        self.assertEqual(hashlib.sha256(data).hexdigest(), entry["candidate_sha256"])
+        self.assertEqual(len(data), entry["candidate_bytes"])
+        self.assertNotIn(entry["path"], policy["allowed_active_references"])
+        self.assertEqual(len(policy["allowed_active_references"]), 9)
+        self.assertNotIn(entry["old_source_path"], source)
+        depth = entry["canonical_parent_depth"]
+        self.assertEqual(path.resolve().parents[depth] / "src", ROOT / "src")
+        self.assertIn(f'Path(__file__).resolve().parents[{depth}] / "src"', source)
+        ast.parse(source)
+        self.assertFalse(ledger["science"]["algorithm_changed"])
+        self.assertEqual(ledger["science"]["current_acceptance"], "not_evaluated")
+
     def test_portable_benchmark_entrypoints_use_canonical_source(self) -> None:
         ledger = json.loads(
             (
@@ -143,10 +171,7 @@ class SourceAuthorityTests(unittest.TestCase):
         )
         grad_scope = json.loads(scope_path.read_text())
         xval_retirement = json.loads(
-            (
-                ROOT
-                / "docs/architecture/migrations/xval-root-retirement-2026-12-19.json"
-            ).read_text()
+            (ROOT / "docs/architecture/migrations/xval-root-retirement-2026-12-19.json").read_text()
         )
         self.assertEqual(grad_scope["previous_ledger"], ledger_path.relative_to(ROOT).as_posix())
         self.assertEqual(
@@ -188,16 +213,12 @@ class SourceAuthorityTests(unittest.TestCase):
         )
         handoff = json.loads(handoff_path.read_text())
         moved = {row["old_path"]: row["new_path"] for row in handoff["entries"]}
-        moved.update(
-            {row["old_path"]: row["new_path"] for row in xval_retirement["entries"]}
-        )
+        moved.update({row["old_path"]: row["new_path"] for row in xval_retirement["entries"]})
         for row in ledger["unchanged_historical_assets"]:
             path = moved.get(row["old_path"], row["old_path"])
             data = (ROOT / path).read_bytes()
             for edit in reversed(xval_retirement["path_edits"]):
-                data = data.replace(
-                    edit["new_path"].encode(), edit["old_path"].encode()
-                )
+                data = data.replace(edit["new_path"].encode(), edit["old_path"].encode())
             self.assertEqual(
                 hashlib.sha256(data).hexdigest(),
                 row["original_sha256"],

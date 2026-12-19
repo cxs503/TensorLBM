@@ -4623,7 +4623,10 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         self.assertIn(b"from tensorlbm.advanced_collision_contract import", current)
         policy = json.loads((REPO / "docs/architecture/source_authority_policy.json").read_text())
         self.assertNotIn(entry["path"], policy["allowed_active_references"])
-        self.assertEqual(len(policy["allowed_active_references"]), 10)
+        self.assertLessEqual(
+            len(policy["allowed_active_references"]),
+            ledger["source_authority"]["allowed_active_references_after"],
+        )
         self.assertEqual(ledger["source_authority"]["canonical_root"], "src/tensorlbm")
         self.assertFalse(ledger["science"]["algorithm_changed"])
         self.assertEqual(ledger["science"]["current_acceptance"], "not_evaluated")
