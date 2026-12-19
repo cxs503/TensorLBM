@@ -148,8 +148,11 @@ def test_uniform_flow_is_preserved_by_the_boundary_pipeline():
 
 def _short_drift_run(yaw_deg: float, steps: int = 260):
     shape = (14, 26, 70)
+    # Array indices 0..25 are reflected about 12.5. Keep the original
+    # positive-yaw run and reflect both the hull and the moment reference.
+    cy = 13.0 if yaw_deg > 0 else shape[1] - 1 - 13.0
     hull = kcs_hull_mask(
-        shape, length_cells=44.0, midship=(35.0, 13.0), keel_z=4.5, yaw_deg=yaw_deg
+        shape, length_cells=44.0, midship=(35.0, cy), keel_z=4.5, yaw_deg=yaw_deg
     )
     cfg = HullFlowConfig(
         shape=shape,
@@ -158,7 +161,7 @@ def _short_drift_run(yaw_deg: float, steps: int = 260):
         tau=0.6,
         steps=steps,
         converge_window=10_000,   # never early-stop: keeps the test short
-        midship=(35.0, 13.0),
+        midship=(35.0, cy),
         keel_z=4.5,
     )
     return run_hull_flow(cfg)
@@ -172,6 +175,11 @@ def test_short_lbm_drift_is_antisymmetric_in_beta():
     It also exercises the whole solver stack (streaming, bounce-back,
     momentum-exchange force and yaw moment) at a size that fits a fast test.
     """
+    shape = (14, 26, 70)
+    def mask(beta, cy):
+        return kcs_hull_mask(shape, length_cells=44.0, midship=(35.0, cy),
+                             keel_z=4.5, yaw_deg=beta).mask
+    assert torch.equal(mask(10, 13.0).flip(1), mask(-10, 12.0))
     plus = _short_drift_run(+10.0)
     minus = _short_drift_run(-10.0)
     for res in (plus, minus):
