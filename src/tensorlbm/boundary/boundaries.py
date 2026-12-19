@@ -976,9 +976,9 @@ def solid_source_mask(solid: torch.Tensor, device: torch.device | None = None) -
     if device is None:
         device = solid.device
     shifts = [(int(cy), int(cx)) for cx, cy in C.tolist()]
-    return torch.stack(
-        [torch.roll(solid, shifts=sh, dims=(0, 1)) for sh in shifts], dim=0
-    ).to(device=device)
+    return torch.stack([torch.roll(solid, shifts=sh, dims=(0, 1)) for sh in shifts], dim=0).to(
+        device=device
+    )
 
 
 def bounce_back_stream(

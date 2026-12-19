@@ -54,7 +54,7 @@ import math
 import os
 import sys
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import numpy as np
@@ -65,7 +65,7 @@ from .boundary.boundaries import (
     make_sponge_strength,
     solid_source_mask,
 )
-from .d2q9 import OPPOSITE, equilibrium, macroscopic
+from .d2q9 import equilibrium, macroscopic
 from .solver import collide_bgk, collide_trt
 
 __all__ = [

@@ -3,6 +3,7 @@
 
 All numbers injected from the results JSON / verdict JSON (zero hand-copy).
 """
+
 import base64
 import json
 import os
@@ -25,6 +26,7 @@ def row(a):
         f"{'是' if a['stable'] else '否'} | {a['wall_s']:.0f} |"
     )
 
+
 arm_table = "\n".join(
     [
         "| 臂 | 碰撞 | D | τ | u_lb | Re_eff | 域 nz×ny×nx | 步数 | Cd（无量纲） | 相对参考误差 | 末窗漂移 | 过稳定性门 | 墙钟 s |",
@@ -35,7 +37,7 @@ arm_table = "\n".join(
 
 md = f"""# LBM-SPHERE-DRAG-SN-RE25 — 球绕流 Re=25 阻力系数 benchmark 验证（R3，mission 33117）
 
-**判定：{V['verdict']}** — {V['headline']}
+**判定：{V["verdict"]}** — {V["headline"]}
 
 ## ① 案例介绍
 
@@ -46,19 +48,19 @@ Cd（无量纲），定义为 Fx 除以 ½ρU²πR²，在 BFL 逐链动量账�
 | 参数 | 值 | 校验 |
 |---|---|---|
 | 格子 / 碰撞 | D3Q19 / BGK | 库入口 collide_bgk3d |
-| 壁面 | BFL 插值光滑壁（sub-cell q） | {got['bfl_links']} 条壁面链 |
+| 壁面 | BFL 插值光滑壁（sub-cell q） | {got["bfl_links"]} 条壁面链 |
 | 力法 | wet-node 动量交换（BFL 逐链账本，实验室系） | bfl_force_ledger_sparse |
-| D（格） | {got['D']} | spec 单档 |
-| τ（无量纲） | {got['tau']:.2f} | ν_lb 由 (τ−0.5)/3 得 {got['nu_lb']:.4f}（格²/步） |
-| u_in（格/步） | {got['u_lb']} | Ma 约 0.0217，近不可压 |
-| Re（无量纲） | 25 | u_in·D/ν_lb 复算 {got['re_eff']:.3f} |
-| 域（格） | {got['domain_lu'][2]}×{got['domain_lu'][1]}×{got['domain_lu'][0]}（侧 4D、上游 4D、下游 5D） | 堵塞率 {got['blockage'] * 100:.3f}%（面积比） |
+| D（格） | {got["D"]} | spec 单档 |
+| τ（无量纲） | {got["tau"]:.2f} | ν_lb 由 (τ−0.5)/3 得 {got["nu_lb"]:.4f}（格²/步） |
+| u_in（格/步） | {got["u_lb"]} | Ma 约 0.0217，近不可压 |
+| Re（无量纲） | 25 | u_in·D/ν_lb 复算 {got["re_eff"]:.3f} |
+| 域（格） | {got["domain_lu"][2]}×{got["domain_lu"][1]}×{got["domain_lu"][0]}（侧 4D、上游 4D、下游 5D） | 堵塞率 {got["blockage"] * 100:.3f}%（面积比） |
 | 步数 | 40000（spec 档）→ 50000（收敛臂） | 50000 步约 15.6 个 D/U 对流时间 |
 | 容差 | 相对误差 ≤ 8%（Cd） | 另加稳定性门：末窗漂移 ≤ 0.5% |
 
 参考值（预注册，来源 Schiller & Naumann 1933, Chemie-Ingenieur-Technik 5(6):318-326, Eq. (1)）：
-Cd_ref {ref['value']:.7f}（无量纲），由闭式 24/Re·(1+0.15·Re^0.687) 在 Re 25 复算；
-spec 入表值 {ref['spec_value']} 即该闭式四舍五入（相对差 1.8e-5），参考值无需修正。
+Cd_ref {ref["value"]:.7f}（无量纲），由闭式 24/Re·(1+0.15·Re^0.687) 在 Re 25 复算；
+spec 入表值 {ref["spec_value"]} 即该闭式四舍五入（相对差 1.8e-5），参考值无需修正。
 
 ## ② 怎么做的
 
@@ -85,9 +87,9 @@ spec 入表值 {ref['spec_value']} 即该闭式四舍五入（相对差 1.8e-5�
 
 {arm_table}
 
-参考值 Cd_ref {ref['value']:.7f}（无量纲，S-N 1933）。判定臂为 50000 步稳态臂：
-Cd {got['Cd']:.6f}（无量纲），相对误差 {rel:+.2f}%，末窗漂移 {got['drift_pct']:+.3f}%，
-过 8% 容差 → {V['verdict']}。
+参考值 Cd_ref {ref["value"]:.7f}（无量纲，S-N 1933）。判定臂为 50000 步稳态臂：
+Cd {got["Cd"]:.6f}（无量纲），相对误差 {rel:+.2f}%，末窗漂移 {got["drift_pct"]:+.3f}%，
+过 8% 容差 → {V["verdict"]}。
 
 Cd 收敛史（自 50000 步臂原始力史，2000 步分块均值）：10–2000 步 4.73（+108%），
 4000–6000 步 2.28（+0.2%），8000–10000 步 2.31（+1.8%），12000–14000 步 2.36（+3.8%），
@@ -124,23 +126,32 @@ Cd 收敛史（自 50000 步臂原始力史，2000 步分块均值）：10–200
 
 | 量 | 参考（S-N 1933） | 判据臂（50000 步稳态） | 相对误差 | ≤8% 容差 | <3% 严门 |
 |---|---|---|---|---|---|
-| Cd（无量纲） | {ref['value']:.7f} | {got['Cd']:.6f} | {rel:+.2f}% | 是 | 否 |
+| Cd（无量纲） | {ref["value"]:.7f} | {got["Cd"]:.6f} | {rel:+.2f}% | 是 | 否 |
 
 - 逐项回答「是否 <3%」：**否**（Cd 相对误差 {rel:+.2f}%，过 8% 容差但未过 3% 严门；
   剩余残差 ~6.6% 为有限域阻塞效应，按 R/L_half 拟合推 ≤3% 需侧 8D–10D 以上，单卡 40GB 不可行）。
 - 参考值三闭式复算一致、容差与参考值均未改动；判据为真实 GPU 运行（5000 样本全史），非伪造。
-- 结论 {V['verdict']}。下一步：① Re 25 档升级域形（侧 8D–10D）或加有限域修正后再对标 3% 严门；
+- 结论 {V["verdict"]}。下一步：① Re 25 档升级域形（侧 8D–10D）或加有限域修正后再对标 3% 严门；
   ② 同域做 BGK 与 MRT 碰撞对照、BFL 账本与压力加切应力体积分的力法对照，分离剩余残差。
 """
 
 figs = []
 for fn, cap in [
-    ("curve_cd_convergence.png", "图1 Cd(t) 收敛史 + S-N 参考线 + ±8% 容差带 + 末窗均值（50000 步臂）+ 对流时间横轴"),
+    (
+        "curve_cd_convergence.png",
+        "图1 Cd(t) 收敛史 + S-N 参考线 + ±8% 容差带 + 末窗均值（50000 步臂）+ 对流时间横轴",
+    ),
     ("curve_cd_tail.png", "图2 末 40% 采样尾部：40000 步后平台、50000 步窗漂移 -0.092%"),
     ("bar_sensitivity_arms.png", "图3 各臂相对误差（虚线 ±8% 容差；放大域 0.97% 臂在带内）"),
 ]:
     p = os.path.join(BENCH, "figures", fn)
-    figs.append({"name": "r3_" + fn, "caption": cap, "png_base64": base64.b64encode(open(p, "rb").read()).decode()})
+    figs.append(
+        {
+            "name": "r3_" + fn,
+            "caption": cap,
+            "png_base64": base64.b64encode(open(p, "rb").read()).decode(),
+        }
+    )
 
 payload = {
     "title": f"LBM-SPHERE-DRAG-SN-RE25 benchmark 验证 R3：{V['verdict']}（球 Re=25 Cd 相对 S-N 误差 {rel:+.2f}%）",
