@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BENCH = ROOT / "benchmarks" / "LBM-CAVITY-RE1000-GHIA"
 AUDIT = BENCH / "arithmetic_audit.json"
 VERDICT = BENCH / "verdict.json"
-T1 = ROOT / "papers" / "lbm-cavity-ghia-re1000" / "data" / "t1_reference_audit.json"
+T1 = BENCH / "t2_grid_convergence" / "data" / "t1_reference_audit.json"
 EVIDENCE = ROOT / "docs" / "m33322" / "evidence"
 
 
@@ -212,7 +212,7 @@ got=-0.063639、ref=-0.060800，却报**绝对误差 0.088899 / 相对 351.94%**
 ## 工件
 
 - `benchmarks/LBM-CAVITY-RE1000-GHIA/arithmetic_audit.json`（本单主审计）
-- `papers/lbm-cavity-ghia-re1000/data/t1_reference_audit.json`（论文参考审计）
+- `benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/data/t1_reference_audit.json`（参考审计）
 - `benchmarks/LBM-CAVITY-RE1000-GHIA/arithmetic_audit.py`（一键复现）
 - `benchmarks/LBM-CAVITY-RE1000-GHIA/verdict.json`（补相对误差列 + 审计注记）
 - `docs/m33496/generate_report_fixed.py`（修正版报告生成器）

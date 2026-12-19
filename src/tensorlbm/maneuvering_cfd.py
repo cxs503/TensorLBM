@@ -83,7 +83,7 @@ from typing import Mapping, Sequence
 import numpy as np
 import torch
 
-from .d3q19 import C, OPPOSITE, W, equilibrium3d, macroscopic3d
+from .d3q19 import OPPOSITE, C, equilibrium3d, macroscopic3d
 from .obstacles import compute_obstacle_moments_3d
 
 __all__ = [
@@ -183,12 +183,12 @@ class GeometryVerification:
 class HullVoxel:
     """Voxelised hull plus the geometry evidence that produced it."""
 
-    mask: torch.Tensor            # (nz, ny, nx) bool
+    mask: torch.Tensor  # (nz, ny, nx) bool
     length_cells: float
     beam_cells: float
     draft_cells: float
     midship: tuple[float, float]  # (x_index, y_index) of Lpp/2 on the centreline
-    keel_z: float                 # z index of the keel plane
+    keel_z: float  # z index of the keel plane
     yaw_deg: float
     rudder_deg: float | None
     verification: GeometryVerification
@@ -266,11 +266,7 @@ def kcs_hull_mask(
     mask = (hb > 1e-9) & (np.abs(lat) <= (B / 2.0) * hb)
 
     if rudder_deg is not None and float(rudder_deg) != 0.0:
-        chord = (
-            float(rudder_chord_cells)
-            if rudder_chord_cells is not None
-            else 0.09 * L
-        )
+        chord = float(rudder_chord_cells) if rudder_chord_cells is not None else 0.09 * L
         # Rudder stock on the centreline at 0.47 L aft of midship.
         px, py = cx - 0.47 * L * ca, cy - 0.47 * L * sa
         d = math.radians(float(rudder_deg))
@@ -280,13 +276,11 @@ def kcs_hull_mask(
         nrm_x, nrm_y = math.sin(d), math.cos(d)
         dx = xx - px
         dy = yy - py
-        s = dx * tan_x + dy * tan_y            # along-chord coordinate
-        n = dx * nrm_x + dy * nrm_y            # across-plate coordinate
+        s = dx * tan_x + dy * tan_y  # along-chord coordinate
+        n = dx * nrm_x + dy * nrm_y  # across-plate coordinate
         z_lo = float(keel_z) + 0.15 * T
         z_hi = float(keel_z) + (0.15 + float(rudder_depth_fraction)) * T
-        plate = (
-            (np.abs(n) <= 0.5) & (s <= 0.0) & (s >= -chord) & (zz >= z_lo) & (zz <= z_hi)
-        )
+        plate = (np.abs(n) <= 0.5) & (s <= 0.0) & (s >= -chord) & (zz >= z_lo) & (zz <= z_hi)
         mask = mask | plate
 
     mask_t = torch.from_numpy(mask)
@@ -354,7 +348,9 @@ def verify_hull_geometry(
             "bbox": [extent_x, extent_y, extent_z],
             "definition": "Cb = n_solid / (L_bbox * B_bbox * T_bbox)",
         },
-    )# --------------------------------------------------------------------------- #
+    )  # --------------------------------------------------------------------------- #
+
+
 # 3. D3Q19 steady flow driver with moving-wall bounce-back
 # --------------------------------------------------------------------------- #
 
@@ -364,19 +360,19 @@ class HullFlowConfig:
     """Configuration of one steady drift / rudder / circular-motion LBM run."""
 
     shape: tuple[int, int, int]
-    mask: torch.Tensor             # (nz, ny, nx) bool solid
-    u_in: float = 0.05             # lattice inflow along +x
+    mask: torch.Tensor  # (nz, ny, nx) bool solid
+    u_in: float = 0.05  # lattice inflow along +x
     tau: float = 0.55
     steps: int = 12000
     force_every: int = 1
-    warmup_fraction: float = 0.5    # averaging window starts here
+    warmup_fraction: float = 0.5  # averaging window starts here
     yaw_rate_lattice: float = 0.0  # yaw rate r in lattice units (1/step)
     yaw_pivot: tuple[float, float] = (0.0, 0.0)  # (x_index, y_index) of the pivot
-    midship: tuple[float, float] | None = None   # moment reference (x, y); derived if None
-    keel_z: float | None = None                  # keel plane z index; derived if None
+    midship: tuple[float, float] | None = None  # moment reference (x, y); derived if None
+    keel_z: float | None = None  # keel plane z index; derived if None
     converge_tol: float = 5e-4
     converge_window: int = 400
-    min_steps: int = 0          # never declare convergence before this step
+    min_steps: int = 0  # never declare convergence before this step
     device: str = "cpu"
 
     @property
@@ -449,8 +445,8 @@ def _zero_external_inflow(f: torch.Tensor) -> None:
     c = C.tolist()
     nz, ny, nx = f.shape[1], f.shape[2], f.shape[3]
     sizes = (nz, ny, nx)
-    for axis in range(3):          # tensor axis: 0=z, 1=y, 2=x
-        comp = 2 - axis            # lattice component index for that axis
+    for axis in range(3):  # tensor axis: 0=z, 1=y, 2=x
+        comp = 2 - axis  # lattice component index for that axis
         for face, out_sign in ((0, 1), (sizes[axis] - 1, -1)):
             dirs = [q for q in range(1, 19) if c[q][comp] * out_sign > 0]
             if not dirs:
@@ -469,7 +465,7 @@ def _specular_free_slip(f: torch.Tensor, axis: int, side: int) -> None:
     its mirror partner (momentum conserving, zero wall shear).
     """
     c_list = C.tolist()
-    comp = 2 - axis                      # lattice component index of this axis
+    comp = 2 - axis  # lattice component index of this axis
     n = f.shape[axis + 1]
     face = 0 if side == 0 else n - 1
     updates: dict[int, torch.Tensor] = {}
@@ -509,7 +505,12 @@ def bounce_back_and_force(
     cx = c[:, 0].view(19, 1, 1, 1)
     cy = c[:, 1].view(19, 1, 1, 1)
     cz = c[:, 2].view(19, 1, 1, 1)
-    return f_out, float(2.0 * (cx * fq).sum()), float(2.0 * (cy * fq).sum()), float(2.0 * (cz * fq).sum())
+    return (
+        f_out,
+        float(2.0 * (cx * fq).sum()),
+        float(2.0 * (cy * fq).sum()),
+        float(2.0 * (cz * fq).sum()),
+    )
 
 
 def control_volume_momentum_balance(
@@ -642,7 +643,7 @@ def run_hull_flow(config: HullFlowConfig) -> HullFlowResult:
         f.clamp_(min=-5.0, max=15.0)
 
         if len(window) >= config.converge_window:
-            recent = window[-config.converge_window:]
+            recent = window[-config.converge_window :]
             n = len(recent)
             mean = (
                 sum(v[0] for v in recent) / n,
@@ -841,8 +842,9 @@ def identify_static_drift(
     Y = np.array([float(r["Y_prime"]) for r in recs])
     N = np.array([float(r["N_prime"]) for r in recs])
     return {
-        "X": fit_polynomial(np.column_stack([np.ones_like(b), b**2, b**4]), X,
-                            ("X0", "Xbb", "Xbbbb")),
+        "X": fit_polynomial(
+            np.column_stack([np.ones_like(b), b**2, b**4]), X, ("X0", "Xbb", "Xbbbb")
+        ),
         "Y": fit_polynomial(np.column_stack([b, b**3]), Y, ("Yb", "Ybbb")),
         "N": fit_polynomial(np.column_stack([b, b**3]), N, ("Nb", "Nbbb")),
     }
@@ -1030,9 +1032,7 @@ def forward_mmg_forces(
     delta_deg: float = 0.0,
 ) -> tuple[float, float, float]:
     """Evaluate the identified MMG polynomial at one ``(beta, r', delta)`` state."""
-    table = (
-        derivatives.prime if isinstance(derivatives, MmgDerivativeSet) else dict(derivatives)
-    )
+    table = derivatives.prime if isinstance(derivatives, MmgDerivativeSet) else dict(derivatives)
     b = math.radians(float(beta_deg))
     d = math.radians(float(delta_deg))
     rp = float(r_prime)
@@ -1235,7 +1235,7 @@ def cross_flow_theory_derivatives(
     depth = (hb > 1e-9).sum(axis=1) / len(zeta) * T  # effective wetted depth per section
 
     def _prime(cd: float) -> tuple[float, float]:
-        w = depth / T                                   # non-dimensional depth
+        w = depth / T  # non-dimensional depth
         y_bbb = -float(np.trapezoid(cd * w, xi)) / 1.0  # /(L*T) handled by dx = L/2 dxi
         n_bbb = float(np.trapezoid(cd * w * xi, xi)) / 1.0
         # dx = (L/2) dxi, and the prime factor carries 1/(L T) and 1/(L^2 T).

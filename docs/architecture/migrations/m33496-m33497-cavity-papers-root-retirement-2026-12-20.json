@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "source_main_commit": "514206dd6cf8e34ed5298525bfc5d79aa2b64253",
+  "source_main_tree": "2bc6d2b5ca806e700d0ea203dab02a4c45f671e7",
+  "source_papers_tree": "326752f24205ed791c812e5b5351ffb3c200f6d1",
+  "source_prs": [3615, 3616],
+  "main_top_level_directories": [
+    ".github", "app", "benchmarks", "development", "docs", "examples",
+    "models", "papers", "scripts", "src", "tests", "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github", "app", "benchmarks", "development", "docs", "examples",
+    "models", "scripts", "src", "tests", "tools"
+  ],
+  "retired_top_level_directories": ["papers"],
+  "placement": {
+    "old_path": "papers/lbm-cavity-ghia-re1000",
+    "new_path": "benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence",
+    "owner": "formal benchmark case BENCH-LBM-CAVITY-RE1000-GHIA",
+    "reason": "The package is the mission 33497 three-grid formal cavity Benchmark, not a manuscript source tree."
+  },
+  "entries": [
+    {
+      "old_path": "papers/lbm-cavity-ghia-re1000/README.md",
+      "new_path": "benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/README.md",
+      "source_mode": "100644",
+      "source_git_blob": "e8c13d19f2ce8ca1c1d1da3e17e64a15754b9103",
+      "source_bytes": 1964,
+      "source_sha256": "219dc3ebda7ffabee2348beebe2c3fae16af22b171e6e6dd7eb8700a84ffcd1d",
+      "current_git_blob": "33be35c1e6191f9c61574b3756ee42998360389f",
+      "current_bytes": 2368,
+      "current_sha256": "3fce4cd6e141999fe012dc1c3e703306c2030f7efa7878cf34e49c09403f28c6",
+      "byte_identical": false,
+      "change": "Current commands and figure ownership were changed to the canonical case path; gates and scientific claims were not changed."
+    },
+    {
+      "old_path": "papers/lbm-cavity-ghia-re1000/SHA256SUMS",
+      "new_path": "benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/SHA256SUMS",
+      "source_mode": "100644",
+      "source_git_blob": "f0fab57846636c8119925eb88b72c4de60886718",
+      "source_bytes": 1088,
+      "source_sha256": "31e4911b7eb6c0594a2a46a88f459a3c7349857cd8bb2626257fc1ea9509e09f",
+      "current_git_blob": "f0fab57846636c8119925eb88b72c4de60886718",
+      "current_bytes": 1088,
+      "current_sha256": "31e4911b7eb6c0594a2a46a88f459a3c7349857cd8bb2626257fc1ea9509e09f",
+      "byte_identical": true
+    },
+    {
+      "old_path": "papers/lbm-cavity-ghia-re1000/case.json",
+      "new_path": "benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/case.json",
+      "source_mode": "100644", "source_git_blob": "9fcdf914c325fa5330294dbc526d1dbca8d8cb8c", "source_bytes": 2841,
+      "source_sha256": "4cb057ff69a71a00674d669ad1c21a726a8d3bc6258468ed052ebd4ff7c4abcf",
+      "current_git_blob": "9fcdf914c325fa5330294dbc526d1dbca8d8cb8c", "current_bytes": 2841,
+      "current_sha256": "4cb057ff69a71a00674d669ad1c21a726a8d3bc6258468ed052ebd4ff7c4abcf", "byte_identical": true
+    },
+    {
+      "old_path": "papers/lbm-cavity-ghia-re1000/data/centreline_profiles.csv",
+      "new_path": "benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/data/centreline_profiles.csv",
+      "source_mode": "100644", "source_git_blob": "dd900c126520f13577e3dc2ad62ab04d8ae2fe3f", "source_bytes": 38581,
+      "source_sha256": "a4bac650db29b20f54a0b4818580dd6d3d27d7be8ff6c7d858b85a14be90f4d4",
+      "current_git_blob": "dd900c126520f13577e3dc2ad62ab04d8ae2fe3f", "current_bytes": 38581,
+      "current_sha256": "a4bac650db29b20f54a0b4818580dd6d3d27d7be8ff6c7d858b85a14be90f4d4", "byte_identical": true
+    },
+    {
+      "old_path": "papers/lbm-cavity-ghia-re1000/data/cluster_jobs.json",
+      "new_path": "benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/data/cluster_jobs.json",
+      "source_mode": "100644", "source_git_blob": "b993e880c64e7cbeff7f07af902b6878ea91d457", "source_bytes": 642,
+      "source_sha256": "9197af44d1631e46f02c420707d2e9c4510530e5e534d433310fddd8e29b2ea5",
+      "current_git_blob": "b993e880c64e7cbeff7f07af902b6878ea91d457", "current_bytes": 642,
+      "current_sha256": "9197af44d1631e46f02c420707d2e9c4510530e5e534d433310fddd8e29b2ea5", "byte_identical": true
+    },
+    {
+      "old_path": "papers/lbm-cavity-ghia-re1000/data/t1_reference_audit.json",
+      "new_path": "benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/data/t1_reference_audit.json",
+      "source_mode": "100644", "source_git_blob": "b4c9b58c338902b91dbfccdaf46c55e2562060da", "source_bytes": 5193,
+      "source_sha256": "da0dd5008124ca70cf1b1dd8ecf952e9119ab3c1378a6d6b23851ee63314f65c",
+      "current_git_blob": "b4c9b58c338902b91dbfccdaf46c55e2562060da", "current_bytes": 5193,
+      "current_sha256": "da0dd5008124ca70cf1b1dd8ecf952e9119ab3c1378a6d6b23851ee63314f65c", "byte_identical": true
+    },
+    {
+      "old_path": "papers/lbm-cavity-ghia-re1000/data/t2_grid_convergence.json",
+      "new_path": "benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/data/t2_grid_convergence.json",
+      "source_mode": "100644", "source_git_blob": "66e137de4b5a6e77fa392401141e02ed69d3fc2a", "source_bytes": 85082,
+      "source_sha256": "2f96282fb6212130c787cc0acfbdd042da17da174ce6cab57f0a4ad858dba643",
+      "current_git_blob": "66e137de4b5a6e77fa392401141e02ed69d3fc2a", "current_bytes": 85082,
+      "current_sha256": "2f96282fb6212130c787cc0acfbdd042da17da174ce6cab57f0a4ad858dba643", "byte_identical": true
+    },
+    {
+      "old_path": "papers/lbm-cavity-ghia-re1000/make_report.py",
+      "new_path": "benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/make_report.py",
+      "source_mode": "100644", "source_git_blob": "976ec2ce79c403e6d8fcbbbd89531756d0431110", "source_bytes": 12666,
+      "source_sha256": "ca1fbe74b0efb78e9da34765e0a93c9da3350967a47564a8385305c55c342cbe",
+      "current_git_blob": "575faf2f21baa047ed46c0d04d18c0d8151d0986", "current_bytes": 12979,
+      "current_sha256": "c509c27e20441e6a69a99cfc78bf3e822cdff6acfcb38e64b29e9340fa92fed8", "byte_identical": false,
+      "change": "Repository depth and frozen-figure fallback were adjusted; report calculations and thresholds were not changed."
+    },
+    {
+      "old_path": "papers/lbm-cavity-ghia-re1000/run.py",
+      "new_path": "benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/run.py",
+      "source_mode": "100755", "source_git_blob": "31bf71169437c6f6aba5871029b190a6d89a0357", "source_bytes": 21252,
+      "source_sha256": "522cb1e0e48e3c1ddf014bb650af24f527a38bd07084e69cf9cb445075c8002f",
+      "current_git_blob": "de61dbf9e5627a7916f39a857c196ec2d2244df0", "current_bytes": 21252,
+      "current_sha256": "3de3f981269c2b75025aa6b24bf9aa6955352f300dab3c6f1f4958b8e8305794", "byte_identical": false,
+      "change": "Only the repository-root parent depth changed from 1 to 2."
+    },
+    {
+      "old_path": "papers/lbm-cavity-ghia-re1000/run.py.sha256",
+      "new_path": "benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/run.py.sha256",
+      "source_mode": "100644", "source_git_blob": "ddd21c654efb6a584ccfef704bc7b7926de8258a", "source_bytes": 103,
+      "source_sha256": "396dddba6a8fde09ddb814a54f58fd659607355997a027234488f69af001893b",
+      "current_git_blob": "ddd21c654efb6a584ccfef704bc7b7926de8258a", "current_bytes": 103,
+      "current_sha256": "396dddba6a8fde09ddb814a54f58fd659607355997a027234488f69af001893b", "byte_identical": true
+    }
+  ],
+  "frozen_figures": {
+    "owner": "docs/m33497/figures",
+    "source_note": "The five files were absent from the reintroduced papers tree but already tracked under the report owner. Their hashes exactly match the original mission SHA256SUMS.",
+    "sha256": {
+      "centreline_u.png": "4856db7597791614b87d5279a445fc98fe1229b637e71bbcbe5b70406f6b299e",
+      "centreline_v.png": "f4e40a8e6540fbdc1f43f74f97c11910414a473719c7dfc473dc7f778c364029",
+      "velocity_magnitude_grids.png": "43c07a776cca15ed7aa80aa174edbd914696dde37deaeed6134e4cf6e5b4b34e",
+      "error_convergence.png": "b5519ce01010a831b940ca0c53c759ba1b68049fc74acecc0b39220ea248ad99",
+      "streamlines_finest.png": "462893c8ddc7847319d07e748878b5264d0f125b5be2b2543b08f534402d6202"
+    }
+  },
+  "compatibility": {
+    "updated_current_consumers": [
+      "benchmarks/LBM-CAVITY-RE1000-GHIA/arithmetic_audit.py",
+      "benchmarks/LBM-CAVITY-RE1000-GHIA/verdict.json",
+      "docs/m33496/build_report_payload.py",
+      "docs/m33496/generate_report_fixed.py",
+      "docs/m33496/report_payload.json",
+      "docs/m33496/update_verdict.py",
+      "docs/m33497/report.md",
+      "tools/lint_ratchet.py"
+    ],
+    "preserved_historical_records": [
+      "benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/SHA256SUMS",
+      "benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/run.py.sha256",
+      "benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/data/t2_grid_convergence.json",
+      "docs/m33497/evidence/nx65_provenance.json",
+      "docs/m33497/evidence/nx129_provenance.json",
+      "docs/m33497/evidence/nx257_provenance.json"
+    ]
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "acceptance_threshold_changed": false,
+    "scientific_verdict_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "historical_lint_boundary_preserved": true,
+    "note": "This is a directory and compatibility repair. Historical PASS records are preserved as historical evidence and are not claimed as a new scientific acceptance."
+  },
+  "concurrent_ci_regression_repair": {
+    "cause": "Direct main merges after the recorded lint baseline introduced +10 lint findings and +9 unformatted files before the first PR head could pass the exact-head CI gate. Main then advanced through #3612 while this repair was under review.",
+    "rebased_onto_main": "bd1fb3727dd5bdadb1f7dcab7c344d07c62b746c",
+    "policy": "The ceiling was never raised. After replaying on #3612, only import cleanup, one redundant f-string cleanup, import sorting and ruff formatting remain; no numerical expression or threshold changed. The resulting ceilings move down from main's 3020/2195 to 3017/2191.",
+    "paths": [
+      "benchmarks/LBM-2D-CYL-RE20/postprocess.py",
+      "benchmarks/LBM-BACKWARD-STEP-ARMALY/run.py",
+      "benchmarks/LBM-CAVITY-RE1000-GHIA/arithmetic_audit.py",
+      "benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/gen_figures.py",
+      "benchmarks/LBM-SPHERE-DRAG-SN-RE25/make_report_r2.py",
+      "benchmarks/LBM-SPHERE-DRAG-SN-RE25/make_report_r3.py",
+      "src/tensorlbm/bfs_armaly.py",
+      "src/tensorlbm/boundary/boundaries.py",
+      "src/tensorlbm/maneuvering_cfd.py",
+      "tests/test_m33497_cavity_papers_root_retirement.py",
+      "tools/lint_baseline.json",
+      "tools/lint_ratchet.py"
+    ]
+  },
+  "validation": [
+    {
+      "command": "python benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/run.py selftest",
+      "result": "PASS",
+      "scope": "Independent metric recomputation only; no solver run."
+    },
+    {
+      "command": "make_report.py make_montage against docs/m33497/figures",
+      "result": "PASS (95344-byte payload)",
+      "scope": "Read-only compatibility check of the tracked five-figure fallback."
+    },
+    {
+      "command": "python tools/lint_ratchet.py --check",
+      "result": "PASS (0 syntax, 3017 lint findings, 2191 unformatted files)",
+      "scope": "Relative to rebased main, the lint ceiling is locked three findings lower at 3017 and the format ceiling four files lower at 2191."
+    },
+    {
+      "command": "bash tools/check_repository_governance.sh",
+      "result": "PASS",
+      "scope": "22 layout, 100 migration, 4 batch-specific, 10 source-authority, 3 manual-catalogue and 48 registry tests; 20,348 paths; 407 registry entries; zero hard ledger violations."
+    }
+  ]
+}

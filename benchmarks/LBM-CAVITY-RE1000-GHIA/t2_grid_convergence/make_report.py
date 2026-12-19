@@ -11,9 +11,15 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
+REPO = HERE.parents[2]
 FINAL_JSON = HERE / "data/t2_grid_convergence.json"
 DOC_DIR = REPO / "docs/m33497"
+
+
+def figure_directory() -> Path:
+    """Prefer newly generated figures, otherwise use the frozen docs copy."""
+    local = HERE / "figures"
+    return local if local.is_dir() else DOC_DIR / "figures"
 
 
 def f(value: float, digits: int = 6) -> str:
@@ -30,7 +36,7 @@ def yn(value: bool) -> str:
 
 def make_montage(final: dict) -> tuple[bytes, str]:
     """One compact PNG containing field maps and reference curves for the API."""
-    fig_dir = HERE / "figures"
+    fig_dir = figure_directory()
     names = ["centreline_u.png", "centreline_v.png", "velocity_magnitude_grids.png", "error_convergence.png"]
     thumbs = []
     for name in names:
@@ -63,7 +69,9 @@ def main() -> None:
     jobs = json.loads(jobs_path.read_text(encoding="utf-8")) if jobs_path.exists() else {"jobs": {}}
 
     DOC_DIR.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(HERE / "figures", DOC_DIR / "figures", dirs_exist_ok=True)
+    fig_dir = figure_directory()
+    if fig_dir.resolve() != (DOC_DIR / "figures").resolve():
+        shutil.copytree(fig_dir, DOC_DIR / "figures", dirs_exist_ok=True)
     (DOC_DIR / "evidence").mkdir(parents=True, exist_ok=True)
     shutil.copy2(jobs_path, DOC_DIR / "evidence/cluster_jobs.json")
 
@@ -97,7 +105,7 @@ def main() -> None:
     lines.append("")
     lines.append("## 2. 方法、流程与工具链")
     lines.append("")
-    lines.append("三档网格分别通过 TensorPlatform 计算队列递交到集群执行；每个作业使用单线程 CPU 以保证可复现。网格加密按 65²→129²→257²。求解器沿用仓库已验收的 `benchmarks/LBM-CAVITY-RE1000-GHIA/run.py`，本任务新增 `papers/lbm-cavity-ghia-re1000/run.py` 负责原始数组保存、独立复算、判据与冻结图。")
+    lines.append("三档网格分别通过 TensorPlatform 计算队列递交到集群执行；每个作业使用单线程 CPU 以保证可复现。网格加密按 65²→129²→257²。求解器沿用仓库已验收的 `benchmarks/LBM-CAVITY-RE1000-GHIA/run.py`，本任务的 `benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/run.py` 负责原始数组保存、独立复算、判据与冻结图。")
     lines.append("")
     lines.append("独立复算只读取每档 `profiles.npz` 中的原始 `y/x/u_cl/v_cl` 数组，用 NumPy 将物理中线插值到 Ghia 的 17 个站位，重新计算中点值、u/v RMSE、最大绝对偏差和相对误差；不读取旧报告的判据数字。坐标映射与边界条件使用同一套 `cavity_wall_planes` 墙平面配方。")
     lines.append("")

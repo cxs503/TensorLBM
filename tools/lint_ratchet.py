@@ -48,6 +48,10 @@ SCOPE: tuple[str, ...] = ("src", "tests", "examples", "benchmarks")
 # retaining that exact boundary prevents a path-only migration from either
 # raising the debt ceiling or rewriting historical evidence.
 EXCLUDES: tuple[str, ...] = (
+    # The m33497 executed runner/report package was outside the lint scope in
+    # papers/.  Its exact original hashes remain provenance, so a directory
+    # repair must not silently turn historical formatting into new debt.
+    "benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/**",
     "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/**",
     "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/**",
     "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/**",

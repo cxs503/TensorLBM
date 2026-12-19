@@ -173,7 +173,7 @@ max-dev {md65:.2f}%→{md129:.2f}%）→ **{verdict}**。
 ## 工件
 
 - `benchmarks/LBM-CAVITY-RE1000-GHIA/arithmetic_audit.json`（m33496 算术审计）
-- `papers/lbm-cavity-ghia-re1000/data/t1_reference_audit.json`（论文参考审计）
+- `benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/data/t1_reference_audit.json`（参考审计）
 - `benchmarks/LBM-CAVITY-RE1000-GHIA/verdict.json`（R2，数值正确）
 - `docs/m33322/evidence/nx65/result.json`、`docs/m33322/evidence/nx129/result.json`（集群原始结果）
 """

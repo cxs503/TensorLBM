@@ -222,7 +222,7 @@
   "arithmetic_audit": {
     "mission_id": 33496,
     "audit_file": "benchmarks/LBM-CAVITY-RE1000-GHIA/arithmetic_audit.json",
-    "paper_audit_file": "papers/lbm-cavity-ghia-re1000/data/t1_reference_audit.json",
+    "paper_audit_file": "benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/data/t1_reference_audit.json",
     "note": "m33496 arithmetic audit: all 34 Ghia 1982 Table I/II Re=1000 reference values verified against the machine-extracted anchor register (max_abs_diff=0.0, <=1e-12).  All R2 got/ref/error metrics recomputed from the raw cluster evidence and cross-checked against this verdict (abs_diff=0.0).  Report #34592's 129^2 u(0.5,0.5) error (0.088899/351.94%) was a cross-quantity pairing defect in the report generator; the correct values are 0.002839/4.67%.  This verdict's numbers were already correct; the absolute/relative error columns are now explicit."
   }
 }
