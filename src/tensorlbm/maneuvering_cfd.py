@@ -419,8 +419,9 @@ class HullFlowResult:
 
 
 def _shift_maps() -> list[tuple[int, int, int]]:
+    """Keep velocity order (x, y, z). _stream reverses once for tensor axes."""
     c = C.tolist()
-    return [(int(c[q][2]), int(c[q][1]), int(c[q][0])) for q in range(19)]
+    return [(int(c[q][0]), int(c[q][1]), int(c[q][2])) for q in range(19)]
 
 
 _SHIFTS = _shift_maps()
@@ -529,7 +530,7 @@ def control_volume_momentum_balance(
     """
     rho, ux, uy, uz = macroscopic3d(f)
     cs2 = 1.0 / 3.0
-    flux = rho * ux * ux * ux + rho * cs2 * ux
+    flux = rho * ux * ux + rho * cs2
     f_in = float(flux[:, :, 1].sum())
     f_out = float(flux[:, :, -2].sum())
     return {
