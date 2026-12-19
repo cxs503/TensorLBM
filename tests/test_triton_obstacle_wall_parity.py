@@ -23,12 +23,8 @@ Requires CUDA.  Run:
 
 from __future__ import annotations
 
-import sys
-
 import pytest
 import torch
-
-sys.path.insert(0, "/srv/tensor/shared/TensorLBM/src")
 
 from tensorlbm.advanced_collision_contract import collide_advanced_3d
 from tensorlbm.boundaries3d import bounce_back_cells_3d, far_field_bc_3d, sphere_mask

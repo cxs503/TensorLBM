@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "base_commit": "e0f5099414eea3430cd2ee7e742affbf13aeb6b0",
+  "base_tree": "4e35b1da39e16378a7159c31b94670367196ace3",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "concurrent_static_repair": {
+    "source_main_commit": "ec42e87a0214b111f600f43e271b7d06ea2cfc2f",
+    "source_pull_request": 3607,
+    "scope": "Remove unused imports, apply Ruff 0.15 formatting and escape one documentation backslash after the concurrent Armaly benchmark merge.",
+    "entries": [
+      {
+        "path": "benchmarks/LBM-BACKWARD-STEP-ARMALY/run.py",
+        "original_git_blob": "3bdf2f5e82c1b4712dd6a06eed15bbbb4f10e3cf",
+        "original_sha256": "356e644e9446939ce4f3e8e9042a83602d22fb24d11ee63cfa94869b85d931e0",
+        "original_bytes": 8022,
+        "candidate_sha256": "79706f33adee59070f03388b2429bfc8a72dc4b783eb2994bbe9db37e3366c5a",
+        "candidate_bytes": 8026
+      },
+      {
+        "path": "src/tensorlbm/bfs_armaly.py",
+        "original_git_blob": "a9802e26604adbbe39f98f030d0ba6f343c17e4e",
+        "original_sha256": "574fe85577a52b94f9f3e776cdb1c3c7b4d3f8768f596e099970ff9f86ab7a52",
+        "original_bytes": 26529,
+        "candidate_sha256": "fef804f48f98ba7c67e574dbe4b8980bee44a47de388045ff8e75746fcd090b6",
+        "candidate_bytes": 26572
+      },
+      {
+        "path": "src/tensorlbm/boundary/boundaries.py",
+        "original_git_blob": "5d12023a477cd61179abb4cbe3e9b9188ce3b3a9",
+        "original_sha256": "e56097801f9ca245de145567b42948b8c17ef5b76bc52ea19a2644b8fcd78f37",
+        "original_bytes": 40179,
+        "candidate_sha256": "051197e0b3ef3d4c2a76977ccefe241879c3d947a2d97d159de31adf9ef4bdc8",
+        "candidate_bytes": 40181
+      },
+      {
+        "path": "tests/test_bfs_armaly_low_tau_stability.py",
+        "original_git_blob": "b4a34382444834717589bb5ce41f2bee660ae825",
+        "original_sha256": "73a3f8338bd32719a89a9e48f82dc9b7a99f8be7e1653bed7daddee3522bfb66",
+        "original_bytes": 5753,
+        "candidate_sha256": "99b2f42590d2acad7cb6ff0dbf5d5f53f0e4c461e35d78be0ef437793b346d66",
+        "candidate_bytes": 5840
+      }
+    ],
+    "algorithm_or_assertion_change": false,
+    "function_and_class_ast_equal": true
+  },
+  "entry": {
+    "path": "tests/test_triton_obstacle_wall_parity.py",
+    "mode": "100644",
+    "old_source_path": "/srv/tensor/shared/TensorLBM/src",
+    "original_git_blob": "e21f9da520dd3067bd5fced6f3def5b20dbb519c",
+    "original_sha256": "03370c81a60f0f4b92ec491e206bc744da2f16ae2d0116c649fc93bc8b7fcd77",
+    "original_bytes": 10230,
+    "original_object_verification": "verified from the complete local Git object database before upload; the permanent shallow-clone gate pins the recorded blob, SHA-256 and byte count",
+    "candidate_sha256": "ab032d1f1902d98c46e41ae469de946bba7277c19b11ff3fac0259fb4a311610",
+    "candidate_bytes": 10162,
+    "canonical_source_path": "src/tensorlbm"
+  },
+  "source_authority": {
+    "canonical_root": "src/tensorlbm",
+    "historical_root": "development/legacy/TensorLBM",
+    "allowed_active_references_before": 11,
+    "allowed_active_references_after": 10,
+    "historical_tree_oid": "f482f80c56e861d7a5c038d1b6647394edaa1ba2"
+  },
+  "compatibility": {
+    "entrypoint": "PYTHONPATH=src python -m pytest -q tests/test_triton_obstacle_wall_parity.py",
+    "static_import_check": "passed: PYTHONPATH=src imported src/tensorlbm/__init__.py and the test compiled",
+    "source_authority_gate": "passed: 10 existing active references remain explicit",
+    "repository_governance_gate": "passed: layout, migration provenance, source authority, manual catalogue and benchmark registry",
+    "cuda_replay": "not_run_in_cpu_only_environment"
+  },
+  "science": {
+    "algorithm_changed": false,
+    "assertions_changed": false,
+    "thresholds_changed": false,
+    "skip_condition_changed": false,
+    "current_acceptance": "not_evaluated",
+    "historical_verified_used_as_current": false
+  }
+}
