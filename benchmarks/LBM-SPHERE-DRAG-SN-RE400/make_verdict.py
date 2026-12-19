@@ -2,8 +2,8 @@
 """LBM-SPHERE-DRAG-SN-RE400 — verdict generator (zero hand-copy).
 
 Reads the per-arm result JSONs (produced by run.py) and writes verdict.json.
-PASS iff every arm's window-mean Cd is within rel_tol of the Schiller-Naumann
-reference at the arm's effective Re.
+PASS iff both fixed Re=400 arms satisfy the independent Schiller-Naumann
+reference and the case tolerance, with valid evidence metadata.
 
 Usage:
     python3 benchmarks/LBM-SPHERE-DRAG-SN-RE400/make_verdict.py \
@@ -16,9 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 
-
-def cd_ref_schiller_naumann(re: float) -> float:
-    return 24.0 / re * (1.0 + 0.15 * re**0.687)
+from acceptance import REL_TOL, cd_ref_schiller_naumann, evaluate_arm
 
 
 def main() -> None:
@@ -28,7 +26,7 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--mission-id", type=int, default=33166)
     ap.add_argument("--round", type=int, default=1)
-    ap.add_argument("--rel-tol", type=float, default=0.08)
+    ap.add_argument("--rel-tol", type=float, default=REL_TOL)
     args = ap.parse_args()
 
     arms = {}
@@ -44,10 +42,8 @@ def main() -> None:
         else:
             arm = data
         cd = arm["Cd"]
-        cd_ref = arm["Cd_ref"]
         re_eff = arm["re_eff"]
-        rel = (cd - cd_ref) / cd_ref
-        ok = (rel == rel) and (abs(rel) <= args.rel_tol) and (not arm["diverged"])
+        cd_ref, rel, ok = evaluate_arm(arm, int(tag[1:]), args.rel_tol)
         all_ok = all_ok and ok
         any_diverged = any_diverged or arm["diverged"]
         arms[tag] = {
