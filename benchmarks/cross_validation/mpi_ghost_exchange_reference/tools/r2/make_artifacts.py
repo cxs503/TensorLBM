@@ -34,7 +34,7 @@ from tensorlbm.xval_mpi_ghost_fused.campaign import stream_periodic  # noqa: E40
 from tensorlbm.xval_mpi_ghost_fused.case import TGV, macroscopics, tgv_error  # noqa: E402
 
 ARCHIVED_RUNS = CASE / "evidence" / "m18798-r2" / "local_runs"
-LEGACY = ROOT / "xval" / "XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV"
+LEGACY = CASE / "xval_history" / "XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV"
 DEFAULT_OUT = ROOT / "runs" / "mpi-ghost-exchange-r2"
 
 
@@ -361,7 +361,7 @@ def stage_report(out_dir: Path, cluster_dir: Path) -> None:
     )
 
     regime = sorted(ladder["amplitude"] + [lin32], key=lambda r: r["u0"])
-    r1_table = ROOT / "xval" / "XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED" / "table.csv"
+    r1_table = CASE / "xval_history" / "XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED" / "table.csv"
     r1_delivered = float("nan")
     if r1_table.exists():
         import csv as _csv

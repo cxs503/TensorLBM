@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = HERE.parents[4]
 RUNNER = ROOT / "benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/r2"
 
 if __name__ == "__main__":

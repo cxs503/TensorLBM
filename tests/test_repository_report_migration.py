@@ -173,9 +173,23 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         self.assertEqual(len(ledger["entries"]), 177)
         self.assertEqual(sum(item["source_bytes"] for item in ledger["entries"]), 3223902)
         source_paths = {item["old_path"] for item in ledger["entries"]}
+        compatibility = json.loads(
+            (LEDGER_PATH.parent / "mpi-ghost-r2-post-xval-compatibility-2026-12-19.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        compatibility_entries = {item["path"]: item for item in compatibility["entries"]}
         for item in ledger["entries"]:
             self.assertFalse((REPO / item["old_path"]).exists(), item["old_path"])
             current = (REPO / item["new_path"]).read_bytes()
+            # A later compatibility repair deliberately changed three files.
+            # Reconstruct the exact post-retirement/pre-repair bytes before
+            # validating this immutable earlier receipt.
+            if chained := compatibility_entries.get(item["new_path"]):
+                for edit in reversed(chained["edits"]):
+                    new = edit["new_text"].encode()
+                    self.assertEqual(current.count(new), edit["count"])
+                    current = current.replace(new, edit["old_text"].encode())
             self.assertEqual(len(current), item["current_bytes"])
             self.assertEqual(hashlib.sha256(current).hexdigest(), item["current_sha256"])
             if item["byte_identical"]:

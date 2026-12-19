@@ -5,7 +5,7 @@ import os
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[5]
 TARGET = (
     ROOT / "benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/r2/make_artifacts.py"
 )

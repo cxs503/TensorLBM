@@ -2020,6 +2020,9 @@
     "maintained_consumers": "The listed maintained runtime and test consumers use the new paths. Frozen compatibility entry points remain explicit exceptions until their byte-identity contracts receive a separate migration ledger.",
     "maintained_consumer_files": [
       "benchmarks/LBM-LINEAR-INTERPOLATED-BB-ALPHA/run.py",
+      "benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/r2/make_artifacts.py",
+      "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/make_artifacts.py",
+      "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py",
       "benchmarks/lbm-shan-chen-surface-tension/run.py",
       "tests/test_bench_lbm_linear_interpolated_bb_alpha.py",
       "tests/test_nebb_bodyforce_evidence.py",
@@ -2043,8 +2046,9 @@
           "xval/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV",
           "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED"
         ],
-        "reason": "The mpi-ghost-r2-case-tools ledger pins this compatibility CLI byte-for-byte. Updating it here would invalidate the independent preservation receipt; a chained ledger and compatibility replay are required before changing it.",
-        "status": "blocked_not_accepted"
+        "reason": "The original byte identity remains reconstructible through the chained ledger, and all three maintained commands now resolve the post-retirement locations.",
+        "status": "resolved_by_chained_ledger",
+        "chained_ledger": "docs/architecture/migrations/mpi-ghost-r2-post-xval-compatibility-2026-12-19.json"
       }
     ],
     "historical_records": "Prior migration ledgers and frozen development/audit snapshots retain their original path statements as provenance.",

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "source_context": "closed follow-up candidate; not accepted main",
+  "source_candidate_commit": "8cdad3b5ec0f14fca1230bfee82e2ba98cb36de4",
+  "source_candidate_tree": "2b8018b732b91214add8bdf69e066f23149ed622",
+  "goal": "Repair the MPI R2 canonical reporter and its stable compatibility commands after retirement of the top-level xval root, while retaining byte-verifiable identities for the pre-repair files.",
+  "entries": [
+    {
+      "path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/r2/make_artifacts.py",
+      "before": {
+        "git_blob": "20888169023bb22fb84259a9da0de6e522cbddb2",
+        "sha256": "b4ed03420a5bb64876f376e7f2bc0b49c6cf3249b31f88472d7f259c93aec9a4",
+        "size_bytes": 26560
+      },
+      "after": {
+        "git_blob": "87df8c1ca914bf8cbe6e5ba61d0e8f23ca017053",
+        "sha256": "42940ddbe0535861c4a5c952a57a6c8b88deb30d984406751113f7eef4265c09",
+        "size_bytes": 26576
+      },
+      "edits": [
+        {
+          "old_text": "LEGACY = ROOT / \"xval\" / \"XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV\"",
+          "new_text": "LEGACY = CASE / \"xval_history\" / \"XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV\"",
+          "count": 1
+        },
+        {
+          "old_text": "r1_table = ROOT / \"xval\" / \"XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED\" / \"table.csv\"",
+          "new_text": "r1_table = CASE / \"xval_history\" / \"XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED\" / \"table.csv\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/make_artifacts.py",
+      "before": {
+        "git_blob": "799ab5e4251f1b91452b0981257b56f8507efcee",
+        "sha256": "6427058202346a7d6301c9a67403c2837114f2a86e1486dd46e2308c25ecc7d6",
+        "size_bytes": 409
+      },
+      "after": {
+        "git_blob": "f00c2cf6e4fa99b56ca2d0e0636033270b2b67ec",
+        "sha256": "d372f358b9bb7a3951903ebfc9cda334370e1163e8b13cc7b95ab43232b562b1",
+        "size_bytes": 409
+      },
+      "edits": [
+        {
+          "old_text": "ROOT = Path(__file__).resolve().parents[2]",
+          "new_text": "ROOT = Path(__file__).resolve().parents[5]",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py",
+      "before": {
+        "git_blob": "6ea21dae83f0f1db6bf4fff954a9bd5634224c39",
+        "sha256": "9eb19164c07ba342cca8128c75fe8a9f1b856aba0eabbf833d4b9e45598dd63d",
+        "size_bytes": 441
+      },
+      "after": {
+        "git_blob": "8e094170551f784d7c944b45b4a37988a8e06670",
+        "sha256": "95dd06a45d6913ac7bfa1010f6126f0bdd5ddfc62086c38124bb2b728714b80f",
+        "size_bytes": 441
+      },
+      "edits": [
+        {
+          "old_text": "ROOT = HERE.parents[1]",
+          "new_text": "ROOT = HERE.parents[4]",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "contracts": {
+    "canonical_reporter": "Reads archived R2 inputs and the R1 table from the case-owned xval_history tree; output remains isolated under ignored runs/mpi-ghost-exchange-r2 by default.",
+    "compatibility_commands": "Both stable commands resolve the repository root from their post-retirement depth and forward to the case-owned tools.",
+    "source_authority": "No src/tensorlbm file or numerical algorithm changes in this repair."
+  },
+  "verification": {
+    "commands": [
+      "python benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/r2/make_artifacts.py --help",
+      "python benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/make_artifacts.py --help",
+      "python benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py --help",
+      "python -m pytest -q tests/test_benchmark_registry.py"
+    ],
+    "source_or_algorithm_change": false,
+    "numeric_result_change": false,
+    "compatibility_help_replay": "passed",
+    "scientific_replay": false,
+    "scientific_acceptance": "not_evaluated"
+  }
+}
