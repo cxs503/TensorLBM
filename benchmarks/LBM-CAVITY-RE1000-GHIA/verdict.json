@@ -110,7 +110,9 @@
       "rmse_u_lt_0.05": true,
       "max_abs_dev_lt_5pct": true,
       "steady_state": true
-    }
+    },
+    "u_mid_rel_error_pct": 5.305098684210503,
+    "v_mid_rel_error_pct": 0.10688836104514139
   },
   "fine_grid": {
     "nx": 129,
@@ -139,7 +141,9 @@
       "rmse_u_lt_0.05": true,
       "max_abs_dev_lt_5pct": true,
       "steady_state": true
-    }
+    },
+    "u_mid_rel_error_pct": 4.669411879181609,
+    "v_mid_rel_error_pct": 0.6413301662707797
   },
   "rel_error": {
     "nx65": {
@@ -151,7 +155,7 @@
     "nx129": {
       "u_mid_abs_error": 0.002839002422542418,
       "v_mid_abs_error": 0.00016199999999999895,
-      "rmse_u": 0.006237324640098544,
+      "rmse_u": 0.006237324640098545,
       "max_abs_dev_pct": 1.4127
     }
   },
@@ -194,5 +198,31 @@
     "docs/m33332/figures/centreline_profiles.png",
     "docs/m33332/report.md"
   ],
-  "notes": "R2 independent re-verification (mission 33332). REFERENCE CORRECTION (carried from R1, re-confirmed): the task-spec centre-point values u(0.5,0.5)=-0.2112 and v(0.5,0.5)=0.0 are the Re=100 column of Ghia 1982 Table II, NOT Re=1000; the 'mid-plane antisymmetry' argument for v=0 is invalid at Re=1000. The correct Re=1000 values are u(0.5,0.5)=-0.0608 and v(0.5,0.5)=+0.02526 (library GHIA_RE1000, cross-checked against the published table). R2 re-ran both grids on the cluster (job cj13448, node m22, stage_dir to bypass a broken m22 git-cache) and the results are BIT-FOR-BIT identical to R1 (deterministic single-thread LBM): nx65 u_mid=-0.06402545422315598 rmse_u=0.015523620232553083 max_dev=2.835% 40000 steps resid=6.97e-05; nx129 u_mid=-0.06363906897604465 rmse_u=0.0062369998873691495 max_dev=1.413% 75000 steps resid=8.20e-05. An independent recomputation from the raw centre-line arrays (docs/m33332/independent_check.py) reproduces every scored metric (diff < 1e-6) and all predeclared gates pass on both grids; grid refinement lowers u-RMSE 0.01552->0.00624 and max-dev 2.835%->1.413%, confirming convergence. PASS."
+  "notes": "R2 independent re-verification (mission 33332). REFERENCE CORRECTION (carried from R1, re-confirmed): the task-spec centre-point values u(0.5,0.5)=-0.2112 and v(0.5,0.5)=0.0 are the Re=100 column of Ghia 1982 Table II, NOT Re=1000; the 'mid-plane antisymmetry' argument for v=0 is invalid at Re=1000. The correct Re=1000 values are u(0.5,0.5)=-0.0608 and v(0.5,0.5)=+0.02526 (library GHIA_RE1000, cross-checked against the published table). R2 re-ran both grids on the cluster (job cj13448, node m22, stage_dir to bypass a broken m22 git-cache) and the results are BIT-FOR-BIT identical to R1 (deterministic single-thread LBM): nx65 u_mid=-0.06402545422315598 rmse_u=0.015523620232553083 max_dev=2.835% 40000 steps resid=6.97e-05; nx129 u_mid=-0.06363906897604465 rmse_u=0.0062369998873691495 max_dev=1.413% 75000 steps resid=8.20e-05. An independent recomputation from the raw centre-line arrays (docs/m33332/independent_check.py) reproduces every scored metric (diff < 1e-6) and all predeclared gates pass on both grids; grid refinement lowers u-RMSE 0.01552->0.00624 and max-dev 2.835%->1.413%, confirming convergence. PASS.",
+  "error_summary": {
+    "nx65": {
+      "u_mid_abs_error": 0.0032254999999999853,
+      "u_mid_rel_error_pct": 5.305098684210503,
+      "v_mid_abs_error": 2.7000000000002716e-05,
+      "v_mid_rel_error_pct": 0.10688836104514139,
+      "rmse_u": 0.01552366140858319,
+      "rmse_u_rel_pct": 1.552366140858319,
+      "max_abs_dev_pct": 2.8352589302589823
+    },
+    "nx129": {
+      "u_mid_abs_error": 0.002839002422542418,
+      "u_mid_rel_error_pct": 4.669411879181609,
+      "v_mid_abs_error": 0.00016199999999999895,
+      "v_mid_rel_error_pct": 0.6413301662707797,
+      "rmse_u": 0.006237324640098545,
+      "rmse_u_rel_pct": 0.6237324640098545,
+      "max_abs_dev_pct": 1.4127
+    }
+  },
+  "arithmetic_audit": {
+    "mission_id": 33496,
+    "audit_file": "benchmarks/LBM-CAVITY-RE1000-GHIA/arithmetic_audit.json",
+    "paper_audit_file": "papers/lbm-cavity-ghia-re1000/data/t1_reference_audit.json",
+    "note": "m33496 arithmetic audit: all 34 Ghia 1982 Table I/II Re=1000 reference values verified against the machine-extracted anchor register (max_abs_diff=0.0, <=1e-12).  All R2 got/ref/error metrics recomputed from the raw cluster evidence and cross-checked against this verdict (abs_diff=0.0).  Report #34592's 129^2 u(0.5,0.5) error (0.088899/351.94%) was a cross-quantity pairing defect in the report generator; the correct values are 0.002839/4.67%.  This verdict's numbers were already correct; the absolute/relative error columns are now explicit."
+  }
 }

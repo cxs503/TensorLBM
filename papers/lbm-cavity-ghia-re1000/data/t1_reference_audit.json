@@ -1,0 +1,260 @@
+{
+  "paper": "lbm-cavity-ghia-re1000",
+  "table": "t1",
+  "title": "Ghia 1982 Table I/II Re=1000 reference audit",
+  "reference": "Ghia, Ghia & Shin (1982), J. Comput. Phys. 48:385-412, Table I (u along x/L=0.5) and Table II (v along y/L=0.5), Re=1000 column (129x129 multigrid reference)",
+  "independent_source": "benchmarks/anchors/ghia_w26/anchor_register.json",
+  "independent_source_note": "Machine-extracted from the original paper PDF: digits from the text layer, signs from the page raster (mission ghia_w26).",
+  "audit_criterion": "each stored table value vs independent transcription diff <= 1e-12",
+  "u_centreline": [
+    {
+      "y": 1.0,
+      "stored": 1.0,
+      "independent": 1.0,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "y": 0.9766,
+      "stored": 0.65928,
+      "independent": 0.65928,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "y": 0.9688,
+      "stored": 0.57492,
+      "independent": 0.57492,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "y": 0.9609,
+      "stored": 0.51117,
+      "independent": 0.51117,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "y": 0.9531,
+      "stored": 0.46604,
+      "independent": 0.46604,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "y": 0.8516,
+      "stored": 0.33304,
+      "independent": 0.33304,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "y": 0.7344,
+      "stored": 0.18719,
+      "independent": 0.18719,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "y": 0.6172,
+      "stored": 0.05702,
+      "independent": 0.05702,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "y": 0.5,
+      "stored": -0.0608,
+      "independent": -0.0608,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "y": 0.4531,
+      "stored": -0.10648,
+      "independent": -0.10648,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "y": 0.2813,
+      "stored": -0.27805,
+      "independent": -0.27805,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "y": 0.1719,
+      "stored": -0.38289,
+      "independent": -0.38289,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "y": 0.1016,
+      "stored": -0.2973,
+      "independent": -0.2973,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "y": 0.0703,
+      "stored": -0.2222,
+      "independent": -0.2222,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "y": 0.0625,
+      "stored": -0.20196,
+      "independent": -0.20196,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "y": 0.0547,
+      "stored": -0.18109,
+      "independent": -0.18109,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "y": 0.0,
+      "stored": 0.0,
+      "independent": 0.0,
+      "abs_diff": 0.0,
+      "pass": true
+    }
+  ],
+  "v_centreline": [
+    {
+      "x": 0.0,
+      "stored": 0.0,
+      "independent": 0.0,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "x": 0.0625,
+      "stored": 0.27485,
+      "independent": 0.27485,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "x": 0.0703,
+      "stored": 0.29012,
+      "independent": 0.29012,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "x": 0.0781,
+      "stored": 0.30353,
+      "independent": 0.30353,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "x": 0.0938,
+      "stored": 0.32627,
+      "independent": 0.32627,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "x": 0.1563,
+      "stored": 0.37095,
+      "independent": 0.37095,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "x": 0.2266,
+      "stored": 0.33075,
+      "independent": 0.33075,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "x": 0.2344,
+      "stored": 0.32235,
+      "independent": 0.32235,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "x": 0.5,
+      "stored": 0.02526,
+      "independent": 0.02526,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "x": 0.8047,
+      "stored": -0.31966,
+      "independent": -0.31966,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "x": 0.8594,
+      "stored": -0.42665,
+      "independent": -0.42665,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "x": 0.9063,
+      "stored": -0.5155,
+      "independent": -0.5155,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "x": 0.9453,
+      "stored": -0.39188,
+      "independent": -0.39188,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "x": 0.9531,
+      "stored": -0.33714,
+      "independent": -0.33714,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "x": 0.9609,
+      "stored": -0.27669,
+      "independent": -0.27669,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "x": 0.9688,
+      "stored": -0.21388,
+      "independent": -0.21388,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "x": 1.0,
+      "stored": 0.0,
+      "independent": 0.0,
+      "abs_diff": 0.0,
+      "pass": true
+    }
+  ],
+  "summary": {
+    "n_values": 34,
+    "max_abs_diff": 0.0,
+    "all_pass_1e-12": true,
+    "midpoint": {
+      "u(0.5,0.5)": -0.0608,
+      "v(0.5,0.5)": 0.02526
+    }
+  }
+}
