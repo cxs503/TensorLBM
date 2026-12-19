@@ -23,7 +23,8 @@ This script:
   4. Documents the report #34592 cross-quantity pairing defect and the
      corrected values.
   5. Emits benchmarks/LBM-CAVITY-RE1000-GHIA/arithmetic_audit.json and
-     papers/lbm-cavity-ghia-re1000/data/t1_reference_audit.json.
+     benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/data/
+     t1_reference_audit.json.
 
 Every number in the output is read from a source JSON (zero hand-copy).
 """
@@ -31,7 +32,6 @@ Every number in the output is read from a source JSON (zero hand-copy).
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -45,10 +45,10 @@ EVIDENCE = ROOT / "docs" / "m33322" / "evidence"
 
 # Predeclared audit gates (do not tune).
 REF_DIFF_TOL = 1e-12  # each table value vs independent transcription
-MID_ABS_TOL = 0.01    # absolute tolerance on u/v(0.5,0.5)
-RMSE_REL_TOL = 0.05   # u centre-line RMSE / U_lid
+MID_ABS_TOL = 0.01  # absolute tolerance on u/v(0.5,0.5)
+RMSE_REL_TOL = 0.05  # u centre-line RMSE / U_lid
 MAX_DEV_ABS_TOL = 0.05  # max |profile - ref| / U_lid
-RESID_TOL = 1e-4      # steady-state residual
+RESID_TOL = 1e-4  # steady-state residual
 
 # Published Ghia 1982 Table II Re=1000 centre-point values (the reference
 # the benchmark contract is anchored to).
@@ -210,7 +210,10 @@ def main() -> None:
 
     # ── 2. Recompute all R2 got/ref/error from the raw evidence. ──
     grids = {}
-    for tag, path in (("nx65", EVIDENCE / "nx65" / "result.json"), ("nx129", EVIDENCE / "nx129" / "result.json")):
+    for tag, path in (
+        ("nx65", EVIDENCE / "nx65" / "result.json"),
+        ("nx129", EVIDENCE / "nx129" / "result.json"),
+    ):
         res = load(path)
         rec = recompute_metrics(res, anchor)
         grids[tag] = {
@@ -240,7 +243,9 @@ def main() -> None:
             "abs_diff": abs(v_got["u_mid"] - grids["nx65"]["recomputed"]["u_mid"]),
             "verdict_u_mid_abs_error": v_got["u_mid_abs_error"],
             "recomputed_u_mid_abs_error": grids["nx65"]["errors"]["u_mid"]["abs_error"],
-            "abs_diff_error": abs(v_got["u_mid_abs_error"] - grids["nx65"]["errors"]["u_mid"]["abs_error"]),
+            "abs_diff_error": abs(
+                v_got["u_mid_abs_error"] - grids["nx65"]["errors"]["u_mid"]["abs_error"]
+            ),
         },
         "nx129": {
             "verdict_u_mid": v_fine["u_mid"],
@@ -248,7 +253,9 @@ def main() -> None:
             "abs_diff": abs(v_fine["u_mid"] - grids["nx129"]["recomputed"]["u_mid"]),
             "verdict_u_mid_abs_error": v_fine["u_mid_abs_error"],
             "recomputed_u_mid_abs_error": grids["nx129"]["errors"]["u_mid"]["abs_error"],
-            "abs_diff_error": abs(v_fine["u_mid_abs_error"] - grids["nx129"]["errors"]["u_mid"]["abs_error"]),
+            "abs_diff_error": abs(
+                v_fine["u_mid_abs_error"] - grids["nx129"]["errors"]["u_mid"]["abs_error"]
+            ),
         },
     }
 
@@ -382,32 +389,44 @@ def main() -> None:
             },
         },
     }
-    papers_dir = ROOT / "papers" / "lbm-cavity-ghia-re1000" / "data"
-    papers_dir.mkdir(parents=True, exist_ok=True)
-    t1_out = papers_dir / "t1_reference_audit.json"
+    t2_data_dir = ROOT / "benchmarks" / "LBM-CAVITY-RE1000-GHIA" / "t2_grid_convergence" / "data"
+    t2_data_dir.mkdir(parents=True, exist_ok=True)
+    t1_out = t2_data_dir / "t1_reference_audit.json"
     t1_out.write_text(json.dumps(t1, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {t1_out.relative_to(ROOT)}")
 
     # ── 7. Console summary (for the report; numbers read from the JSONs). ──
     print("\n=== REFERENCE AUDIT ===")
     for label, ra in ref_audits.items():
-        print(f"{label}: n={ra['n_values']} max_abs_diff={ra['max_abs_diff']:.3e} "
-              f"all_pass={ra['all_pass_1e-12']}")
+        print(
+            f"{label}: n={ra['n_values']} max_abs_diff={ra['max_abs_diff']:.3e} "
+            f"all_pass={ra['all_pass_1e-12']}"
+        )
     print("\n=== RECOMPUTED METRICS ===")
     for tag, g in grids.items():
         e = g["errors"]
-        print(f"{tag}: u_mid={e['u_mid']['got']:.9f} ref={e['u_mid']['ref']} "
-              f"abs={e['u_mid']['abs_error']:.9f} rel={e['u_mid']['rel_error_pct']:.4f}%")
-        print(f"     v_mid={e['v_mid']['got']:.9f} ref={e['v_mid']['ref']} "
-              f"abs={e['v_mid']['abs_error']:.9f} rel={e['v_mid']['rel_error_pct']:.4f}%")
-        print(f"     rmse_u={e['rmse_u']['value']:.9f} rmse_v={e['rmse_v']['value']:.9f} "
-              f"max_dev={e['max_abs_dev']['value']:.9f} ({e['max_abs_dev']['rel_pct']:.4f}%)")
+        print(
+            f"{tag}: u_mid={e['u_mid']['got']:.9f} ref={e['u_mid']['ref']} "
+            f"abs={e['u_mid']['abs_error']:.9f} rel={e['u_mid']['rel_error_pct']:.4f}%"
+        )
+        print(
+            f"     v_mid={e['v_mid']['got']:.9f} ref={e['v_mid']['ref']} "
+            f"abs={e['v_mid']['abs_error']:.9f} rel={e['v_mid']['rel_error_pct']:.4f}%"
+        )
+        print(
+            f"     rmse_u={e['rmse_u']['value']:.9f} rmse_v={e['rmse_v']['value']:.9f} "
+            f"max_dev={e['max_abs_dev']['value']:.9f} ({e['max_abs_dev']['rel_pct']:.4f}%)"
+        )
         print(f"     gates={g['gates']}")
     print("\n=== REPORT DEFECT ===")
-    print(f"buggy abs={defect['reconstructed_buggy_abs_error']:.6f} "
-          f"buggy rel={defect['reconstructed_buggy_rel_error_pct']:.2f}%")
-    print(f"correct abs={defect['correct_abs_error']:.6f} "
-          f"correct rel={defect['correct_rel_error_pct']:.2f}%")
+    print(
+        f"buggy abs={defect['reconstructed_buggy_abs_error']:.6f} "
+        f"buggy rel={defect['reconstructed_buggy_rel_error_pct']:.2f}%"
+    )
+    print(
+        f"correct abs={defect['correct_abs_error']:.6f} "
+        f"correct rel={defect['correct_rel_error_pct']:.2f}%"
+    )
 
 
 if __name__ == "__main__":

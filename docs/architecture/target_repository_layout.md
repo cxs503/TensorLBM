@@ -592,6 +592,8 @@ The [m32173 papers re-entry ledger](migrations/m32173-papers-root-retirement-202
 
 The [m32086 papers re-entry ledger](migrations/m32086-papers-root-retirement-2026-12-14.json) preserves the original report and archive marker, moves the renderer to development, and records which report figures were regenerated and which run inputs are missing.
 
+The [m33496/m33497 cavity papers re-entry ledger](migrations/m33496-m33497-cavity-papers-root-retirement-2026-12-20.json) retires the root reintroduced by PRs #3615 and #3616. The ten-file Re=1000 Ghia T2 package now belongs to its formal Benchmark; immutable results and execution provenance retain their bytes, current callers use the canonical path, and the five tracked report figures retain their original hashes under `docs/m33497/figures/`.
+
 The [SUBOFF AMR negative-drag evidence audit](migrations/suboff-amr-negative-drag-evidence-2026-12-16.json)
 traces the published report to the recorded 300-step runs and fixes two stale
 regression tests against the archived plan and matched-arm roster.

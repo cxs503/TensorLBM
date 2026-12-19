@@ -11,15 +11,15 @@ Table II.
 Run each grid on the cluster (the commands below match the submitted jobs):
 
 ```bash
-PYTHONPATH=src python papers/lbm-cavity-ghia-re1000/run.py run-grid \
+PYTHONPATH=src python benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/run.py run-grid \
   --nx 65 --ny 65 --steps 30000 --max-steps 200000 \
   --out runs/m33497/nx65
 
-PYTHONPATH=src python papers/lbm-cavity-ghia-re1000/run.py run-grid \
+PYTHONPATH=src python benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/run.py run-grid \
   --nx 129 --ny 129 --steps 60000 --max-steps 200000 \
   --out runs/m33497/nx129
 
-PYTHONPATH=src python papers/lbm-cavity-ghia-re1000/run.py run-grid \
+PYTHONPATH=src python benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/run.py run-grid \
   --nx 257 --ny 257 --steps 120000 --max-steps 400000 \
   --out runs/m33497/nx257
 ```
@@ -27,16 +27,19 @@ PYTHONPATH=src python papers/lbm-cavity-ghia-re1000/run.py run-grid \
 Then independently score the raw arrays and freeze the figures:
 
 ```bash
-python papers/lbm-cavity-ghia-re1000/run.py analyze \
+python benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/run.py analyze \
   --runs-dir runs/m33497
-python papers/lbm-cavity-ghia-re1000/run.py selftest
-python papers/lbm-cavity-ghia-re1000/make_report.py
+python benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/run.py selftest
+python benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/make_report.py
 ```
 
 The final machine-readable result is
 `data/t2_grid_convergence.json`. `run.py.sha256` and `SHA256SUMS` record
-content hashes; `data/centreline_profiles.csv` and `figures/` freeze the
-numerical profiles and fields.
+content hashes. The original `SHA256SUMS` is retained byte-for-byte as the
+mission manifest, so its legacy paths are provenance rather than current
+locators. `data/centreline_profiles.csv` freezes the numerical profiles; the
+tracked frozen figures are owned by `docs/m33497/figures/`. A new analysis run
+may create a local `figures/` directory beside this README.
 
 ## Predeclared gates
 

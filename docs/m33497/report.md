@@ -25,7 +25,7 @@
 
 ## 2. 方法、流程与工具链
 
-三档网格分别通过 TensorPlatform 计算队列递交到集群执行；每个作业使用单线程 CPU 以保证可复现。网格加密按 65²→129²→257²。求解器沿用仓库已验收的 `benchmarks/LBM-CAVITY-RE1000-GHIA/run.py`，本任务新增 `papers/lbm-cavity-ghia-re1000/run.py` 负责原始数组保存、独立复算、判据与冻结图。
+三档网格分别通过 TensorPlatform 计算队列递交到集群执行；每个作业使用单线程 CPU 以保证可复现。网格加密按 65²→129²→257²。求解器沿用仓库已验收的 `benchmarks/LBM-CAVITY-RE1000-GHIA/run.py`，本任务的 `benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/run.py` 负责原始数组保存、独立复算、判据与冻结图。
 
 独立复算只读取每档 `profiles.npz` 中的原始 `y/x/u_cl/v_cl` 数组，用 NumPy 将物理中线插值到 Ghia 的 17 个站位，重新计算中点值、u/v RMSE、最大绝对偏差和相对误差；不读取旧报告的判据数字。坐标映射与边界条件使用同一套 `cavity_wall_planes` 墙平面配方。
 

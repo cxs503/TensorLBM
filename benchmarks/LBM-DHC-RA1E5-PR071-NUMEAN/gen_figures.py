@@ -11,7 +11,6 @@ Reads benchmarks/LBM-DHC-RA1E5-PR071-NUMEAN/out/dhc_ra1e5_N{64,128}.json
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 import matplotlib

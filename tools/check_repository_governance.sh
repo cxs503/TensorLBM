@@ -4,6 +4,7 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
 python tests/test_repository_layout.py -v
 python tests/test_repository_report_migration.py -v
+python tests/test_m33497_cavity_papers_root_retirement.py -v
 python tools/check_repository_layout.py
 python tests/test_source_authority.py -v
 python tools/check_source_authority.py

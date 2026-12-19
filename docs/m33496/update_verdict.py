@@ -80,7 +80,7 @@ def main() -> None:
     verdict["arithmetic_audit"] = {
         "mission_id": 33496,
         "audit_file": "benchmarks/LBM-CAVITY-RE1000-GHIA/arithmetic_audit.json",
-        "paper_audit_file": "papers/lbm-cavity-ghia-re1000/data/t1_reference_audit.json",
+        "paper_audit_file": "benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/data/t1_reference_audit.json",
         "note": (
             "m33496 arithmetic audit: all 34 Ghia 1982 Table I/II Re=1000 "
             "reference values verified against the machine-extracted anchor "
