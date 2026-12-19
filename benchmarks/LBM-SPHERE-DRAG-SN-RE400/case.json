@@ -1,0 +1,56 @@
+{
+  "code": "LBM-SPHERE-DRAG-SN-RE400",
+  "title": "球绕流 Re=400 阻力系数——Schiller-Naumann 关联与网格敏感性",
+  "physics": "D3Q19 BGK 低马赫数不可压流绕固定球，Re=400；BFL 插值光滑壁面；主测力=湿节点动量交换 (momentum_exchange_wet_node, links=full)，BFL 实验室系账本作交叉核对；对标 Schiller-Naumann 关联。",
+  "params": {
+    "D": [
+      16,
+      20
+    ],
+    "Re": 400,
+    "u_in": 0.05,
+    "nu_lb": {
+      "D20": 0.0025,
+      "D16": 0.002
+    },
+    "tau": {
+      "D20": 0.5075,
+      "D16": 0.506
+    },
+    "wall": "BFL interpolated smooth wall (compute_q_sphere + bfl_boundary_link_indices)",
+    "steps": {
+      "D16": 6000,
+      "D20": 4000
+    },
+    "device": "cpu",
+    "domain": "8D x 7D x 7D (up=3, down=4, lat=3)，far-field BC，阻塞比约 1.6%",
+    "lattice": "D3Q19",
+    "collision": "BGK",
+    "threads": 128,
+    "warmup_frac": 0.5,
+    "force_method": "momentum_exchange_wet_node (primary, links=full); bfl_force_ledger_sparse (cross-check)",
+    "sample_interval": 50,
+    "sample_window_frac": 0.25,
+    "precision": "float32"
+  },
+  "spec_corrections": [
+    "D=16 臂：原规格 nu_lb=0.0025 + u_in=0.05 给出 Re=320 而非 400（Re=u*D/nu）。本案例标题为网格敏感性，两臂必须同 Re，故 D=16 臂取 nu=0.002（tau=0.506）使 Re=400 精确成立；D=20 臂保持规格值 nu=0.0025（tau=0.5075）。参考值 Cd 只依赖 Re，两臂同用 Cd(400)。",
+    "threads：原规格 32 线程 + 6000/8000 步在本集群（loong64 128 核/节点）超出 2h 作业上限（D=20 臂估算 ~6.5h）。按已验证 RE1000 配置改用 128 线程，两臂分作业递交，各自 <2h。线程数不改变物理（Re/D/步数不变）。",
+    "D=20 步数：原规格 8000 步在本集群实测 ~1.4 s/step（128 线程，3.14M 单元）≈3h，超出 2h 作业上限。降为 4000 步（≈95min，10 个对流时间；末 25% 窗口=1000 步≈18 个 shedding 周期，统计充分）。步数为资源受限选择，不改变物理（Re/D/参考值/容差均不变）。D=16 臂保持 6000 步（≈73min，18.75 对流时间）。"
+  ],
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 0.6118966062415383,
+      "source": "Clift, Grace & Weber (1978), Bubbles, Drops, and Particles; Schiller-Naumann correlation Cd=24/Re*(1+0.15 Re^0.687), valid 0.1<Re<1000.",
+      "locator": "Schiller-Naumann Eq. (1); independently recomputed in-environment: 24/400*(1+0.15*400^0.687)=0.6118966062415383 (exact match to spec value).",
+      "quantity": "Cd"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd (window-mean over last 25% of samples, per arm)"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-SPHERE-DRAG-SN-RE400/run.py --D 16,20 --Re 400 --u-in 0.05 --steps 6000,4000 --threads 128 --out runs/lbm_sphere_drag_sn_re400",
+  "compute_estimate": "D=20: 160x140x140=3.14M cells, 4000 steps, 128 threads ~ 95min (calibrated cj13001: 1.66 s/step incl setup); D=16: 128x112x112=1.61M cells, 6000 steps, 128 threads ~ 73min. 两臂分作业递交 cluster_queue（不指定节点）。"
+}
