@@ -26,7 +26,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[1]
 CASE_DIR = REPO / "benchmarks" / "LBM-LINEAR-INTERPOLATED-BB-ALPHA"
 sys.path.insert(0, str(CASE_DIR))
-sys.path.insert(0, str(REPO / "xval" / "XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME"))
+sys.path.insert(0, str(REPO / "benchmarks" / "cross_validation" / "linear_interpolated_bounce_back" / "xval_history" / "XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME"))
 
 import run as bench  # noqa: E402
 
