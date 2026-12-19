@@ -30,7 +30,7 @@ import pytest
 import torch
 
 REPO = Path(__file__).resolve().parents[1]
-XVAL = REPO / "xval" / "XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING"
+XVAL = REPO / "benchmarks" / "cross_validation" / "pluggable_pseudopotential_guo_forcing" / "xval_history" / "XVAL-LBM-PLUGGABLE-PSEUDOPOTENTIAL-GUO-FORCING"
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(XVAL))
 
