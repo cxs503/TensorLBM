@@ -4,11 +4,11 @@
 同时用**周期盒动量平衡 drive 口径**与**标记力 marker 口径**验收阻力系数 Cd，
 对标 Schiller-Naumann 关联式（Clift, Grace & Weber 1978）。
 
-## 结论（round 2, mission 33192）
+## 结论（round 2, mission 33253）
 
 **FAIL** — 双口径均超 8% 容差，根因已用证据锁定：
 
-| 量 | got (R2 复现) | ref (S-N@Re=200) | rel_error | ≤8% |
+| 量 | got (R2) | ref (S-N@Re=200) | rel_error | ≤8% |
 |---|---|---|---|---|
 | Cd_drive | 0.897672 | 0.805615 | +11.43% | ❌ |
 | Cd_marker | 0.490895 | 0.805615 | -39.07% | ❌ |
@@ -23,9 +23,8 @@
    固定点迭代 `(I−A)` 谱半径 **1.0038 > 1** → 标记力振荡（-5.3..+6.0）。
    新增回归测试 `tests/test_ibm3d_mdf_resolution_stability.py` 锁定该阈值
    （标记间距 ≥ 2 格才稳定；D=28 时 min eig(A)=+0.0775，稳定）。
-3. **系统不收敛 + 阻塞效应**：12000 步长跑 Cd_drive 持续下降（末步 0.46）、
-   Cd_marker 振荡，双口径不闭合；即使 D=28 可分辨（marker 口径 -5.8% 达标），
-   drive 口径仍 +12.5%（周期盒 28.6% 阻塞使阻力高于无界 S-N 参考），超 8% 容差。
+3. **系统不收敛**：6000 步长跑 Cd_drive 持续上升（0.84→0.97）、
+   Cd_marker 振荡，双口径不闭合。
 
 ### 所需条件（下轮建议）
 
@@ -51,9 +50,8 @@ PYTHONPATH=src python3 benchmarks/LBM-IB3D-MDF-SPH-RE200-D12/run.py \
 - `case.json` — 案例规格（机器入表）
 - `run.py` — 一键复现入口（转发 run_xval.py，读回 JSON 打印双口径误差）
 - `make_figures.py` — 从工件生成报告图（零手抄）
-- `post_report.py` — 构建并发布论文级报告（数字程序化注入，图量化 PNG 内嵌）
 - `verdict.json` — PASS/FAIL 判定（round 2）
-- `evidence/m33171/physics_*.json` — R1 物理阶段完整工件（history 60 点）
+- `evidence/m33171/physics_*.json` — R1/R2 物理阶段完整工件（history 60 点）
 - `figures/` — 报告图（Cd 历史 / 滑移残差 / 末步 |u| 中面）
 - `runs/lbm_ib3d_mdf_sph_re200_d12/field_final.npy` — 末步场 (rho,ux,uy,uz)（不上 GitHub）
 - `tests/test_ibm3d_mdf_resolution_stability.py` — R2 新增回归测试（MDF 分辨率稳定性）
