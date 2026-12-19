@@ -20,8 +20,7 @@ import json
 from pathlib import Path
 
 
-def cd_ref_schiller_naumann(re: float) -> float:
-    return 24.0 / re * (1.0 + 0.15 * re**0.687)
+from acceptance import evaluate_arm
 
 
 def load_arm(path: str, tag: str) -> dict:
@@ -46,13 +45,9 @@ def main() -> None:
 
     a16 = load_arm(args.d16, "D16")
     a20 = load_arm(args.d20, "D20")
-    ref = cd_ref_schiller_naumann(400.0)
-
-    def rel(a):
-        return (a["Cd"] - a["Cd_ref"]) / a["Cd_ref"]
-
-    r16, r20 = rel(a16), rel(a20)
-    all_ok = (abs(r16) <= 0.08) and (abs(r20) <= 0.08) and not a16["diverged"] and not a20["diverged"]
+    ref, r16, ok16 = evaluate_arm(a16, 16)
+    _, r20, ok20 = evaluate_arm(a20, 20)
+    all_ok = ok16 and ok20
     verdict = "PASS" if all_ok else "FAIL"
 
     # grid-sensitivity: relative change of Cd between the two resolutions
