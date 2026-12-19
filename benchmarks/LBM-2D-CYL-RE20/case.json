@@ -1,0 +1,30 @@
+{
+  "code": "LBM-2D-CYL-RE20",
+  "title": "2D circular cylinder drag at Re=20 (steady, pre-shedding) vs Norberg 1993",
+  "physics": "Uniform flow past a 2D circular cylinder at Re=20 (steady attached flow, below the vortex-shedding onset at Re~47); correctness of the low-Re boundary layer and steady drag",
+  "params": {
+    "Re": 20.0,
+    "grid": "D=40 (primary), D=60 (convergence check)",
+    "steps": "15000 (D=40) / 30000 (D=60), steady-state window",
+    "lattice": "D2Q9",
+    "boundary": "curved-boundary (BFL) on the cylinder surface; inlet uniform, outlet convective, top/bottom slip",
+    "geometry": "circular cylinder diameter D, free-stream U, domain 25D x 12D (cylinder at 5D from inlet)",
+    "collision": "BGK, nu=U*D/Re",
+    "force_estimator": "BFL per-link momentum ledger for Cd"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 2.05,
+      "source": "Norberg (1993), 'Flow around rectangular cylinders: pressure forces and wake frequencies', J. Wind Eng. Ind. Aerodyn. 49:187-196, Table 1 (2D circular cylinder Cd vs Re); Cd=2.05 at Re=20",
+      "locator": "Norberg 1993 Table 1, Re=20 data point (circular cylinder)",
+      "quantity": "drag coefficient Cd, Re=20 (2D)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd (drag coefficient)"
+  },
+  "suggested_command": "python benchmarks/LBM-2D-CYL-RE20/run.py --D 40 --steps 15000 --out runs/cyl_re20_D40 && python benchmarks/LBM-2D-CYL-RE20/run.py --D 60 --steps 30000 --out runs/cyl_re20_D60",
+  "compute_estimate": "~15 min CPU (D=40 15k steps + D=60 30k steps)"
+}
