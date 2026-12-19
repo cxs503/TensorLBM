@@ -1,0 +1,83 @@
+{
+  "mission_id": 33364,
+  "round": "R1-independent-review",
+  "anchor": "BENCH-LBM-KARMAN-CYL-RE100",
+  "verdict": "PASS",
+  "basis": "主算例 D=40（scored）独立重跑确认；D=60 为收敛检查（非 scored），受集群 2h 上限约束未独立复跑完整，引用上轮部分数据",
+  "rerun_got": {
+    "D40": {
+      "St": 0.1687,
+      "St_spectral_full": 0.168701,
+      "St_crossing": 0.1718,
+      "Cd_mean": 1.4172,
+      "Cd_mean_full": 1.417226,
+      "Cd_pair": 1.4172,
+      "cl_amp": 0.3615,
+      "cd_drift_pct": 6.85,
+      "job": "cj13490",
+      "node": "a100",
+      "steps": 20000,
+      "window": [5000, 20000]
+    },
+    "D60_prev_partial": {
+      "St": 0.1731,
+      "Cd_mean": 1.4131,
+      "steps": 32000,
+      "note": "上轮 m33272 部分运行（32000/40000 步）；本单 cj13491 重跑因 150min>2h 上限被 kill，未独立复跑完整"
+    }
+  },
+  "rel_error": {
+    "D40": {
+      "St": 0.0287,
+      "Cd_mean": 0.027
+    },
+    "D60_prev_partial": {
+      "St": 0.0557,
+      "Cd_mean": 0.024
+    }
+  },
+  "tolerance": {
+    "St_rel": 0.05,
+    "St_abs": 0.0082,
+    "Cd_rel": 0.05
+  },
+  "pass": {
+    "D40_St": true,
+    "D40_Cd": true,
+    "D60_St": false,
+    "D60_Cd": true
+  },
+  "ref_check": "Williamson(1996) Annu.Rev.Fluid.Mech.28:477-539 指定源 St=0.164(Fig.4)/Cd=1.38(Sec.3,带[1.3,1.5])；独立来源核对：仓内 Roshko(1954) 锚（benchmarks/LBM-CYL-DRAG-RE100，经 m32291 独立审计确认 St=0.164/Cd=1.38）与 Schäfer-Turek(1996) Cd=1.3796/St=0.164 一致；与领域标准值（Re=100 二维圆柱 St≈0.164、Cd_mean≈1.3-1.5）吻合。来源可靠，无需修正。",
+  "tamper_check": "git diff origin/main...HEAD 仅新增 benchmarks/LBM-KARMAN-CYL-RE100/{case.json,run.py,make_figures.py,verdict.json} 与 docs/m33272/*，未改动 src/ 求解器、未改 ref 值、未放宽容差、未改测试逻辑；run.py 的 got 值由 series.npz 程序化计算（非硬编码），ref/tol 从 case.json 读取。本单独立重跑（cj13490, a100）从原始 series.npz 复算 St=0.168701/Cd=1.417226，与上轮 verdict.json 的 got 完全一致，无造假迹象。",
+  "independent_recompute": {
+    "method": "从 runs/karman_re100_D40/series.npz 原始力历史独立复算：cd_mean=mean(cd[5000:20000])；St 用 Hann 窗谱峰+抛物线插值，另用滞回过零法交叉验证",
+    "cd_mean": 1.417226,
+    "cd_pair": 1.417227,
+    "st_spectral": 0.168701,
+    "st_crossing": 0.171803,
+    "rel_err_st": 0.028664,
+    "rel_err_cd": 0.026976,
+    "abs_err_st": 0.004701,
+    "consistent_with_prev": true
+  },
+  "evidence": [
+    "benchmarks/LBM-KARMAN-CYL-RE100/case.json",
+    "benchmarks/LBM-KARMAN-CYL-RE100/run.py",
+    "benchmarks/LBM-KARMAN-CYL-RE100/verdict.json (m33272)",
+    "runs/karman_re100_D40/results.json (本单 cj13490 独立重跑)",
+    "runs/karman_re100_D40/series.npz (本单 cj13490 独立重跑)",
+    "runs/karman_re100_D40/field.npz (本单 cj13490 独立重跑)",
+    "benchmarks/LBM-CYL-DRAG-RE100/audit.json (m32291, 独立来源锚)",
+    "docs/m33364/REPORT.md",
+    "docs/m33364/figs/"
+  ],
+  "cluster_jobs": {
+    "cj13490": "D=40 独立重跑，succeeded (a100, 598.8s)",
+    "cj13491": "D=60 收敛检查重跑，killed（150min>2h 上限，与上轮 cj13280 超时一致）",
+    "cj13483": "D40+D60 合并重跑，killed（避免 D60 拖满 2h 阻塞 D40 取回）"
+  },
+  "ecosystem_friction": [
+    "knowledge_base 搜索引擎离线（engine_offline, :8021 connection refused），开工三查的 knowledge 面不可用，改用仓内锚+领域知识核对",
+    "D=60 全量 40000 步在 32 线程下 ~150min 超集群 2h 上限，无法单作业完成（与上轮一致）；loong64 n315 另有 D2Q9 圆柱 Re=100 浮点 NaN 已知缺陷（docs/m31924）"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "code": "LBM-KARMAN-CYL-RE100",
+  "title": "2D circular cylinder Karman vortex street at Re=100: Strouhal number and mean drag",
+  "physics": "Uniform flow past a 2D circular cylinder at Re=100 (periodic vortex shedding regime); correctness of unsteady wake dynamics, vortex shedding frequency and time-averaged drag",
+  "params": {
+    "D": 40,
+    "Re": 100.0,
+    "u_in": 0.05,
+    "nu_lb": 0.02,
+    "model": "D2Q9 BGK, cylinder no-slip (half-way bounce-back / MEM), free-stream inlet, zero-gradient outlet, top/bottom free-stream (slip)",
+    "steps": 20000,
+    "domain": "25x12",
+    "domain_note": "25D x 12D；圆柱中心距入口 5D，横向居中；自由流侧面（far_field_bc_2d）",
+    "metrics": ["Cd_mean", "St"],
+    "warmup_steps": 5000,
+    "cyl_x_D": 5.0,
+    "threads": 16,
+    "seed_st": 0.164,
+    "seed_amp": 0.1,
+    "seed_periods": 1.0,
+    "collision": "bgk",
+    "lattice": "D2Q9",
+    "sponge_D": 0.0,
+    "sponge_alpha": 10.0
+  },
+  "ref": [
+    {
+      "quantity": "St",
+      "unit": "dimensionless",
+      "value": 0.164,
+      "source": "Williamson (1996), 'Vortex dynamics in the cylinder wake', Annu. Rev. Fluid Mech. 28:477-539, Fig. 4 (St vs Re); St=0.164 at Re=100",
+      "locator": "Williamson 1996 Fig. 4, Re=100 data point",
+      "scored": true
+    },
+    {
+      "quantity": "Cd_mean",
+      "unit": "dimensionless",
+      "value": 1.38,
+      "source": "Williamson (1996), Annu. Rev. Fluid Mech. 28:477-539; 2D cylinder Cd_mean in [1.3, 1.5] at Re=100 (representative 1.38)",
+      "locator": "Williamson 1996 Sec. 3 (drag in the vortex-shedding regime)",
+      "scored": true
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "St",
+    "extra": {
+      "Cd_rel_tol": 0.05
+    }
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-KARMAN-CYL-RE100/run.py --D 40 --steps 20000 --out runs/karman_re100_D40 && PYTHONPATH=src python3 benchmarks/LBM-KARMAN-CYL-RE100/run.py --D 60 --steps 40000 --out runs/karman_re100_D60",
+  "compute_estimate": "~25 min CPU (D=40 20k steps + D=60 40k steps)"
+}
