@@ -67,7 +67,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / "src"))
-sys.path.insert(0, str(REPO / "xval" / "XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME"))
+sys.path.insert(0, str(REPO / "benchmarks" / "cross_validation" / "linear_interpolated_bounce_back" / "xval_history" / "XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME"))
 
 import verify_v5 as v5  # noqa: E402  (V5 harness: Channel/collide/stream/reference)
 from verify_v4 import Channel  # noqa: E402  (geometry)
@@ -206,7 +206,7 @@ def verify_refs(n_list: list[int], deltas: list[float]) -> dict:
                 )
             ),
         }
-    prereg = REPO / "xval" / "XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME" / "PREREG.md"
+    prereg = REPO / "benchmarks" / "cross_validation" / "linear_interpolated_bounce_back" / "xval_history" / "XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME" / "PREREG.md"
     if prereg.is_file():
         txt = prereg.read_text()
         line = [ln for ln in txt.splitlines() if "0.15" in ln]
@@ -216,7 +216,7 @@ def verify_refs(n_list: list[int], deltas: list[float]) -> dict:
             "matched_lines": line,
             "verified": bool(line),
         }
-    report_v5 = REPO / "xval" / "XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME" / "REPORT_V5.md"
+    report_v5 = REPO / "benchmarks" / "cross_validation" / "linear_interpolated_bounce_back" / "xval_history" / "XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME" / "REPORT_V5.md"
     if report_v5.is_file():
         out["sources"]["in_repo_history"] = {
             "path": str(report_v5),
