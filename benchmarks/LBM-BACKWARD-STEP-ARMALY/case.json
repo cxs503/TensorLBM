@@ -1,0 +1,29 @@
+{
+  "code": "LBM-BACKWARD-STEP-ARMALY",
+  "title": "2D backward-facing step at Re=800: reattachment length vs Armaly 1983",
+  "physics": "Incompressible flow over a 2D backward-facing step at Re=800 (separation and reattachment regime); correctness of the separated shear layer, recirculation bubble and reattachment location",
+  "params": {
+    "Re": 800.0,
+    "grid": "256x32 (primary), 512x64 (convergence check)",
+    "steps": "30000 (256x32) / 60000 (512x64)",
+    "metric": "reattachment length x_r = distance from step corner to zero wall-shear point on the bottom wall",
+    "lattice": "D2Q9",
+    "Re_basis": "Re = U*H/nu (step height H)",
+    "boundary": "no-slip walls, inlet uniform U, outlet convective",
+    "geometry": "backward-facing step, expansion ratio 1.25, step height H, domain 50H x 12.5H",
+    "collision": "BGK, nu=U*H/Re"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless (x_r/H)",
+      "value": 6.3,
+      "source": "Armaly, Durst, Pereira & Schonung (1983), 'Experimental investigation of backward-facing step flow', J. Fluid Mech. 127:485-539, Fig. 12 (reattachment length vs Re); x_r/H=6.3 at Re=800",
+      "locator": "Armaly 1983 Fig. 12, Re=800 data point",
+      "quantity": "reattachment length x_r/H, Re=800"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "x_r/H (reattachment length)"
+  }
+}
