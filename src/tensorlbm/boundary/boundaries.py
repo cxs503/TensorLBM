@@ -783,7 +783,7 @@ def zero_gradient_outlet_2d(f: torch.Tensor) -> torch.Tensor:
     """Zero-gradient (Neumann) outlet boundary condition (D2Q9).
 
     Copies the upstream column's 9 distribution functions to the outlet
-    column (x = nx-1): ``f[:, :, -1] = f[:, :, -2]``, i.e. ``\\partial f/\\partial x = 0``
+    column (x = nx-1): ``f[:, :, -1] = f[:, :, -2]``, i.e. ``\partial f/\partial x = 0``
     (a first-order Neumann extrapolation of the whole distribution).
 
     This is the outlet used by the Kovasznay (1948) steady-state verification
@@ -976,9 +976,9 @@ def solid_source_mask(solid: torch.Tensor, device: torch.device | None = None) -
     if device is None:
         device = solid.device
     shifts = [(int(cy), int(cx)) for cx, cy in C.tolist()]
-    return torch.stack([torch.roll(solid, shifts=sh, dims=(0, 1)) for sh in shifts], dim=0).to(
-        device=device
-    )
+    return torch.stack(
+        [torch.roll(solid, shifts=sh, dims=(0, 1)) for sh in shifts], dim=0
+    ).to(device=device)
 
 
 def bounce_back_stream(

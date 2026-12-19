@@ -4,26 +4,31 @@
   "physics": "Incompressible flow over a 2D backward-facing step at Re=800 (separation and reattachment regime); correctness of the separated shear layer, recirculation bubble and reattachment location",
   "params": {
     "Re": 800.0,
-    "grid": "256x32 (primary), 512x64 (convergence check)",
-    "steps": "30000 (256x32) / 60000 (512x64)",
-    "metric": "reattachment length x_r = distance from step corner to zero wall-shear point on the bottom wall",
+    "Re_basis": "Re = u_bar * D_h / nu with D_h = 2 * h_in (hydraulic diameter of the inlet channel); identical to Re = u_bar * H_down / nu for ER=2 (Armaly 1983 / Gartling 1990 caliber). NOT u_bar * step_height / nu.",
     "lattice": "D2Q9",
-    "Re_basis": "Re = U*H/nu (step height H)",
-    "boundary": "no-slip walls, inlet uniform U, outlet convective",
-    "geometry": "backward-facing step, expansion ratio 1.25, step height H, domain 50H x 12.5H",
-    "collision": "BGK, nu=U*H/Re"
+    "collision": "BGK, nu = u_bar * 2 * h_in / Re",
+    "inlet": "fully developed parabolic profile (row mean = u_bar = 0.1), NEE velocity BC",
+    "outlet": "NEE pressure outlet (rho=1) + 3*H non-equilibrium sponge; sponge entrance stays >= 1.5*s downstream of the reattachment point",
+    "walls": "no-slip, half-way bounce-back",
+    "geometry": "backward-facing step, expansion ratio 10.1/5.2 = 1.9423 (lattice h_in:s = 52:49 as far as the grid allows), upstream channel 4*h_in, downstream channel H = h_in + s",
+    "grid": "512x43 (h_in=21, s=20, ER=1.9524, downstream 21.4*s) primary; 768x64 (h_in=32, s=30, ER=1.9375, downstream 21.3*s) convergence check; 1216x103 (h_in=52, s=49, ER=1.9423 exact) extra diagnostic not completed (checkpoint-resume crashed)",
+    "steps": "120000 (512x43, time-average window 90k-120k), 240000 (768x64, window 180k-240k); a long averaging window is required because the Re=800 2D recirculation length fluctuates slowly by O(3-5%)",
+    "metric": "reattachment length x_r from the step face to the zero of the time-averaged bottom-wall shear tau_w = -2u1 + 3u2 - u3 (cross-checked by the reversed-flow extent); x_r/H_down = (x_r/s) * s/H_down",
+    "reference_caliber": "Armaly Fig.12 x_r/H = 6.3 is in units of the *downstream channel height* H_down (10.1 mm), i.e. x_r/s = 6.3 * 10.1/4.9 = 12.99 step heights; the 2D numerical cluster at ER=2, Re=800 (Gartling 1990 / Gresho 1993 / Keskar&Lyn 1999 / Grigoriev&Dargush 1999) is X1/H_down = 6.10 = 12.20 step heights"
   },
   "ref": [
     {
-      "unit": "dimensionless (x_r/H)",
+      "unit": "dimensionless (x_r/H_down, downstream channel height)",
       "value": 6.3,
-      "source": "Armaly, Durst, Pereira & Schonung (1983), 'Experimental investigation of backward-facing step flow', J. Fluid Mech. 127:485-539, Fig. 12 (reattachment length vs Re); x_r/H=6.3 at Re=800",
+      "source": "Armaly, Durst, Pereira & Schonung (1983), 'Experimental investigation of backward-facing step flow', J. Fluid Mech. 127:473-496, Fig. 12 (reattachment length vs Re); x_r/H_down = 6.3 at Re=800 (ER = 10.1/5.2 mm = 1.9423; equivalent to x_r/h_step = 12.99)",
       "locator": "Armaly 1983 Fig. 12, Re=800 data point",
-      "quantity": "reattachment length x_r/H, Re=800"
+      "quantity": "reattachment length x_r/H_down, Re=800"
     }
   ],
   "tolerance": {
     "rel_tol": 0.1,
-    "quantity": "x_r/H (reattachment length)"
-  }
+    "quantity": "x_r/H_down (reattachment length, downstream channel height units)"
+  },
+  "suggested_command": "python3 benchmarks/LBM-BACKWARD-STEP-ARMALY/run.py --nx 512 --ny 43 --Re 800 --steps 120000 --avg-from 0.75 --out runs/bstep_re800_512x43 && python3 benchmarks/LBM-BACKWARD-STEP-ARMALY/run.py --nx 768 --ny 64 --Re 800 --steps 180000 --avg-from 0.75 --out runs/bstep_re800_768x64 ",
+  "compute_estimate": "~35 min cluster CPU (2 grids, 8 cores; ~270k LBM steps total)"
 }

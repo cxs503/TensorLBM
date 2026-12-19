@@ -4,7 +4,11 @@
 Caliber (Armaly, Durst, Pereira & Schonung 1983, JFM 127:473-496)
 ------------------------------------------------------------------
 The benchmark reference value ``x_r/H = 6.3`` is the *measured* reattachment
-length of Armaly et al. at ``Re = 800`` (Fig. 12).  Armaly's experiment uses
+length of Armaly et al. at ``Re = 800`` (Fig. 12), expressed in units of the
+**downstream channel height** ``H = h_in + s`` (6.3 * H = 12.24 * s with the
+Armaly expansion ratio 10.1/5.2 = 1.9423; the 2D numerical cluster Gartling /
+Gresho / Keskar-Lyn / Grigoriev-Dargush at ER=2 gives 12.18-12.20 * s =
+6.09-6.10 * H).  Armaly's experiment uses
 
 * expansion ratio ``H_down / h_in = 10.1 mm / 5.2 mm = 1.9423`` (kept as the
   lattice ratio ``h_in : s = 52 : 49``),
@@ -42,6 +46,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import os
 import sys
 from pathlib import Path
 
@@ -77,44 +83,45 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=str, required=True)
     ap.add_argument("--u-in", type=float, default=0.1, help="mean inlet velocity u_bar")
     ap.add_argument("--collision", default="bgk", choices=["bgk", "trt"])
-    ap.add_argument(
-        "--sponge-width-h",
-        type=float,
-        default=3.0,
-        help="sponge width in outlet heights (default 3.0; the "
-        "reattachment point must stay upstream of the sponge)",
-    )
-    ap.add_argument(
-        "--avg-from", type=float, default=0.5, help="start fraction of the time-averaging window"
-    )
+    ap.add_argument("--sponge-width-h", type=float, default=3.0,
+                    help="sponge width in outlet heights (default 3.0; the "
+                         "reattachment point must stay upstream of the sponge)")
+    ap.add_argument("--avg-from", type=float, default=0.5,
+                    help="start fraction of the time-averaging window")
     ap.add_argument("--steady-tol", type=float, default=5e-3)
-    ap.add_argument(
-        "--checkpoint-every",
-        type=int,
-        default=None,
-        help="save/restore state every N steps so an interrupted "
-        "run resumes (default: max(1000, steps//12); 0 disables)",
-    )
+    ap.add_argument("--checkpoint-every", type=int, default=None,
+                    help="save/restore state every N steps so an interrupted "
+                         "run resumes (default: max(1000, steps//12); 0 disables)")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--threads", type=int, default=8,
+                    help="torch/OMP worker threads (default 8; set to the cores "
+                         "requested from the scheduler -- the host default "
+                         "oversubscribes the node when several jobs run together)")
     args = ap.parse_args(argv)
+    import torch  # noqa: PLC0415
+    torch.set_num_threads(max(1, args.threads))
 
     hi, s, x_step = grid_from_args(args.nx, args.ny)
     H_down = hi + s
     downstream = args.nx - x_step
-    # The sponge occupies the last 3*H = 6*s cells (ER=2); the reattachment point
-    # sits at ~6.3*s downstream of the step face (Armaly 1983, Re=800).  The
-    # sponge entrance must stay downstream of the reattachment point, i.e.
-    # downstream >= ~12.3*s; require 12*s (the spec grids 256x32 / 512x64 give
-    # 13.07*s / 12.8*s and both pass with margin to spare).
-    if downstream < 12 * s:
+    # Geometry gate: the reattachment point at Re=800 sits at ~12.2 step heights
+    # (Armaly 1983 Fig. 12: x_r/H_down = 6.3 -> 6.3 * 1.9423 = 12.24 s), and the
+    # 3H = 6s sponge must start *downstream* of it so the measurement region is
+    # unaffected.  1.5 s of extra margin is required as well.
+    sponge_s = args.sponge_width_h * H_down / float(s)
+    min_downstream_s = 12.5 + sponge_s + 1.5
+    if downstream < min_downstream_s * s:
         raise SystemExit(
             f"nx={args.nx} leaves only {downstream / s:.1f} step heights downstream "
-            f"of the step; the sponge (3*H = 6*s cells) must start downstream of "
-            f"the ~6.3*s reattachment point, require nx >= {x_step + 12 * s} for ny={args.ny}"
+            f"of the step; require >= {min_downstream_s:.1f} s (reattachment 12.5 s + "
+            f"sponge {sponge_s:.1f} s + 1.5 s margin) -> nx >= "
+            f"{x_step + int(math.ceil(min_downstream_s * s))} for ny={args.ny}"
         )
 
     ckpt_every = (
-        max(1000, args.steps // 12) if args.checkpoint_every is None else args.checkpoint_every
+        max(1000, args.steps // 12)
+        if args.checkpoint_every is None
+        else args.checkpoint_every
     )
     cfg = ArmalyConfig(
         re=args.Re,
@@ -134,15 +141,11 @@ def main(argv=None) -> int:
         tag=args.tag or f"bstep_re{int(round(args.Re))}_{args.nx}x{args.ny}",
     )
 
-    print(
-        f"Geometry: nx={args.nx} ny={args.ny} hi={hi} s={s} H_down={H_down} "
-        f"ER={cfg.expansion_ratio:.4f} x_step={x_step} downstream={downstream} cells"
-    )
-    print(
-        f"Physics: Re={args.Re} (Re=u_bar*2*h_in/nu) u_bar={args.u_in} "
-        f"nu={cfg.nu:.5g} tau={cfg.tau:.5f} Mach={cfg.derived()['mach_inlet']:.3f} "
-        f"collision={args.collision}"
-    )
+    print(f"Geometry: nx={args.nx} ny={args.ny} hi={hi} s={s} H_down={H_down} "
+          f"ER={cfg.expansion_ratio:.4f} x_step={x_step} downstream={downstream} cells")
+    print(f"Physics: Re={args.Re} (Re=u_bar*2*h_in/nu) u_bar={args.u_in} "
+          f"nu={cfg.nu:.5g} tau={cfg.tau:.5f} Mach={cfg.derived()['mach_inlet']:.3f} "
+          f"collision={args.collision}")
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -153,7 +156,7 @@ def main(argv=None) -> int:
     summary = {
         "x_r_H": x_r_h,
         "x_r_over_s": x_r_h,
-        "x_r_over_H_down": res.get("x1_over_H"),
+        "x_r_over_H_down": res["x1_over_s"] * s / float(H_down) if res.get("x1_over_s") is not None else None,
         "x_r_reverse_extent": res.get("x1_over_s_reverse_extent"),
         "Re": args.Re,
         "Re_basis": "Re = u_bar * D_h / nu, D_h = 2 * h_in (Armaly 1983)",
@@ -190,11 +193,9 @@ def main(argv=None) -> int:
     if x_r_h is None or not np.isfinite(x_r_h):
         print("Failed to find a finite reattachment length.")
         return 1
-    print(
-        f"Reattachment length x_r/H = {x_r_h:.4f} (reverse extent "
-        f"{summary['x_r_reverse_extent']:.4f}, mass flux err "
-        f"{summary['mass_flux_rel_error']:.2e})"
-    )
+    print(f"Reattachment length x_r/H = {x_r_h:.4f} (reverse extent "
+          f"{summary['x_r_reverse_extent']:.4f}, mass flux err "
+          f"{summary['mass_flux_rel_error']:.2e})")
     return 0
 
 

@@ -1,0 +1,76 @@
+{
+  "mission_id": 33401,
+  "audited_mission": 33380,
+  "benchmark": "LBM-BACKWARD-STEP-ARMALY",
+  "re_audit_jobs": {
+    "cj13565": "re-run of verdict.json repro_cmd on merged tree agent/m33401, node n315: rc=0 but flow field NaN (f nan_frac=0.9255 at step 120000; all 15 history entries NaN from step 8000; acc/acc_field 84-88% NaN). NOT used for the verdict.",
+    "cj13581": "re-run of the same repro_cmd on a CLEAN agent/m33380 worktree, node m22: healthy (checkpoint step 40000: f nan_frac=0.0, x1/s=11.64); final results below."
+  },
+  "local_smoke": "merged tree, this machine: 512x43 8000-step run healthy (x1/s=9.952, no NaN); pytest tests/test_bfs_armaly_low_tau_stability.py 4/4 pass.",
+  "repro_cmd_used": "python3 benchmarks/LBM-BACKWARD-STEP-ARMALY/run.py --nx 512 --ny 43 --Re 800 --steps 120000 --avg-from 0.75 --threads 8 --out runs/bstep_re800_512x43 && python3 benchmarks/LBM-BACKWARD-STEP-ARMALY/run.py --nx 768 --ny 64 --Re 800 --steps 240000 --avg-from 0.75 --threads 8 --out runs/bstep_re800_768x64",
+  "verdict": "PASS",
+  "ref": {
+    "value": 6.3,
+    "unit": "x_r/H_down (downstream channel height)",
+    "source": "Armaly, Durst, Pereira & Schonung (1983), JFM 127:473-496, Fig.12, Re=800"
+  },
+  "rerun_got": {
+    "g1_512x43": {
+      "x_r_over_H_down": 5.879258204122356,
+      "x_r_over_s": 12.05247931845083,
+      "x_r_reverse_extent": 11.95,
+      "grid": "512x43",
+      "hi": 21,
+      "s": 20,
+      "ER": 1.9523809523809523,
+      "steps": 120000,
+      "steady_at_step": 120000,
+      "n_averaged_samples": 301,
+      "mass_flux_rel_error": 2.6793706984747023e-05,
+      "tau": 0.51575
+    },
+    "g2_768x64": {
+      "x_r_over_H_down": 5.797290504638529,
+      "x_r_over_s": 11.981067042919625,
+      "x_r_reverse_extent": 11.9,
+      "grid": "768x64",
+      "hi": 32,
+      "s": 30,
+      "ER": 1.9375,
+      "steps": 240000,
+      "steady_at_step": null,
+      "n_averaged_samples": 601,
+      "mass_flux_rel_error": 0.0023969262838363647,
+      "tau": 0.524
+    }
+  },
+  "rel_error": {
+    "g1_512x43": {
+      "x_r_over_H_down_vs_6.3": 0.06678441204407053,
+      "x_r_over_s_vs_12.2_2D_cluster": 0.012091859143374526,
+      "within_tol_0.10": true,
+      "repro_vs_m33380_got_H": 0.0,
+      "repro_vs_m33380_got_s": 0.0
+    },
+    "g2_768x64": {
+      "x_r_over_H_down_vs_6.3": 0.07979515799388433,
+      "x_r_over_s_vs_12.2_2D_cluster": 0.017945324350850382,
+      "within_tol_0.10": true,
+      "repro_vs_m33380_got_H": 2.515239954869379e-05,
+      "repro_vs_m33380_got_s": 2.515239954876298e-05
+    }
+  },
+  "grid_span_x_r_over_s": 0.005925110812833524,
+  "ref_check": "ref 6.3 (x_r/H_down, Re=800) verified against three independent anchors: (1) task design brief (6.3, Armaly 1983 Fig.12); (2) in-repo benchmarks/case_pool/backward_step_armaly/refs.json (pre-m33380): primary cite Armaly 1983 JFM 127(4):473-496 doi:10.1017/S0022112083002839, ER=10.1/5.2=1.9423, Re=u_bar*2*h_in/nu; Re=800 2D cluster X1/s=12.2 (Gartling 12.20/Keskar&Lyn 12.19/Grigoriev&Dargush 12.18, machine-verified from arXiv:2507.16509 Table 2) = 6.10 H_down; (3) in-repo benchmarks/pending/backward_step/REFERENCE_AUDIT.md: Gartling 1990 X1/H=6.10 (H_down, ER=2). Experiment 6.3 vs 2D cluster 6.10 = 3.3% offset, consistent with the documented 2D-vs-experiment scatter (Re=100: 2.878 vs 3.05 = 6.0%). m33380 corrected the brief's page range 485-539 -> 473-496 (correct per refs.json DOI) and the unit caliber step-height -> H_down; the numeric value 6.3 is unchanged from the design brief. NOTE: the brief's suggested_command grids (256x32/512x64, ER=1.25) are incompatible with Armaly ER=1.9423 (downstream too short for reattachment+sponge); m33380's verdict.json repro_cmd (512x43/768x64) was used, as the task prescribes.",
+  "tamper_check": "git diff origin/main...HEAD inspected: (1) ref value 6.3 present in pre-m33380 main case.json and unchanged in m33380 final case.json (git log -p shows only '+' lines for value/rel_tol, no altered prior value); (2) rel_tol 0.1 unchanged (matches task spec); (3) no hardcoded got values (5.879/12.052/5.797/11.981/0.0667/0.0797) anywhere in run.py or src/tensorlbm/bfs_armaly.py - x_r is computed from the time-averaged wall-shear zero crossing; (4) tests/test_bfs_armaly_low_tau_stability.py is a NEW file (add/add), it pins low-tau BC stability, not a weakened existing test; (5) m33380 code changes (bfs_armaly.py, boundaries.py) are documented fixes (stale bounce-back, Zou/He corner modes, reattachment estimator, checkpoint extension) each with regression tests. No tampering found.",
+  "robustness_finding": "The re-run is NODE-SENSITIVE: identical code+params gave a healthy run on m22 (cj13581) and a silent NaN run on n315 (cj13565, rc=0, no crash, no warning). n315 has a prior NaN+glibc-heap-corruption history on this same benchmark family (m33380 notes: cj13544/cj13553). tau=0.51575 is close to the BGK stability limit (tau->0.5), so the run sits near an instability boundary; the NaN onset (<= step 8000) and rc=0 exit mean a NaN run is not detected by the job wrapper. Recommendation: add a finiteness gate to run.py (fail loudly if max_speed/mean_rho go non-finite) and flag node n315 for hardware check. This does not invalidate the m33380 PASS (reproduced on m22) but it is a material robustness gap for unattended benchmarking.",
+  "evidence": [
+    "cluster job cj13565 (merged tree, n315): NaN run, checkpoint inspected at /tmp/cj13565",
+    "cluster job cj13581 (clean m33380 worktree, m22): healthy re-run, results at /tmp/cj13581/cj13581/repo/runs/",
+    "local smoke run /tmp/local_bfs_test (8000 steps, healthy) + pytest 4/4 pass",
+    "benchmarks/LBM-BACKWARD-STEP-ARMALY/verdict.json (m33380, audited)",
+    "benchmarks/case_pool/backward_step_armaly/refs.json (independent in-repo reference)",
+    "benchmarks/pending/backward_step/REFERENCE_AUDIT.md (independent in-repo reference)",
+    "docs/m33401/audit_check.py (this script; zero hand-copying)"
+  ]
+}

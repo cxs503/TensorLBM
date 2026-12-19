@@ -54,7 +54,7 @@ import math
 import os
 import sys
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -65,7 +65,7 @@ from .boundary.boundaries import (
     make_sponge_strength,
     solid_source_mask,
 )
-from .d2q9 import equilibrium, macroscopic
+from .d2q9 import OPPOSITE, equilibrium, macroscopic
 from .solver import collide_bgk, collide_trt
 
 __all__ = [
@@ -133,14 +133,27 @@ def zero_crossing(values: np.ndarray, start: int = 0) -> float:
     return float("nan")
 
 
-def reattachment_from_wall_shear(tau_w: np.ndarray, x_step: int, s: int) -> float:
+def reattachment_from_wall_shear(
+    tau_w: np.ndarray, x_step: int, s: int
+) -> float:
     """Primary reattachment length ``X1/s`` from a wall-shear array.
 
     ``tau_w`` is indexed by column and covers the whole domain; the search starts
-    at the step face ``x_step``.  Returns NaN when no reattachment is found inside
-    the domain (the honest answer: the recirculation is not closed).
+    at the step face ``x_step``.  The reported crossing is the first ``- -> +``
+    zero crossing *downstream of the wall-shear minimum* (the core of the
+    recirculation bubble): sub-1e-5 positive noise right behind the step corner
+    would otherwise be mistaken for reattachment.  Returns NaN when no
+    recirculation or no reattachment is found inside the domain (the honest
+    answer: the recirculation is not closed).
     """
-    idx = zero_crossing(tau_w, start=x_step)
+    v = np.asarray(tau_w, dtype=np.float64)
+    seg = v[x_step:]
+    if seg.size == 0 or not np.any(np.isfinite(seg)):
+        return float("nan")
+    if not (np.nanmin(seg) < 0.0):
+        return float("nan")
+    i_min = int(np.nanargmin(seg)) + x_step
+    idx = zero_crossing(v, start=i_min)
     if not math.isfinite(idx):
         return float("nan")
     return (idx - (x_step - 0.5)) / float(s)
@@ -179,8 +192,8 @@ def make_armaly_solid_mask(ny: int, nx: int, h_in: int, s: int, x_step: int) -> 
     the expansion ratio is exactly ``H / h_in``.
     """
     solid = torch.zeros((ny, nx), dtype=torch.bool)
-    solid[-1, :] = True  # top wall
-    solid[0, x_step:] = True  # downstream lower wall
+    solid[-1, :] = True          # top wall
+    solid[0, x_step:] = True     # downstream lower wall
     solid[0 : s + 1, :x_step] = True  # step block + upstream lower wall
     return solid
 
@@ -190,20 +203,20 @@ class ArmalyConfig:
     """Configuration of one Armaly-caliber BFS run."""
 
     re: float
-    hi: int = 52  # inlet channel height (cells)
-    s: int = 49  # step height (cells)
-    u_bar: float = 0.1  # mean inlet velocity (lattice units)
-    l_over_h: float = 14.0  # downstream length / outlet height
-    up_over_hi: float = 4.0  # upstream length / inlet height
-    n_steps: int = 90000  # hard step budget
-    avg_from: float = 0.45  # start of the averaging window (fraction of budget)
-    avg_stride: int = 200  # sampling stride inside the averaging window
-    check_interval: int = 4000  # steadiness check interval
-    steady_tol: float = 5e-3  # relative X1 drift below which the run stops
+    hi: int = 52                 # inlet channel height (cells)
+    s: int = 49                  # step height (cells)
+    u_bar: float = 0.1           # mean inlet velocity (lattice units)
+    l_over_h: float = 14.0       # downstream length / outlet height
+    up_over_hi: float = 4.0      # upstream length / inlet height
+    n_steps: int = 90000         # hard step budget
+    avg_from: float = 0.45       # start of the averaging window (fraction of budget)
+    avg_stride: int = 200        # sampling stride inside the averaging window
+    check_interval: int = 4000   # steadiness check interval
+    steady_tol: float = 5e-3     # relative X1 drift below which the run stops
     steady_hits: int = 3
-    collision: str = "trt"  # "trt" (magic Lambda = 3/16) or "bgk"
+    collision: str = "trt"       # "trt" (magic Lambda = 3/16) or "bgk"
     sponge_width_h: float = 3.0  # sponge width in outlet heights
-    checkpoint_every: int = 0  # >0: save/restore state every N steps (resume)
+    checkpoint_every: int = 0    # >0: save/restore state every N steps (resume)
     seed: int = 0
     tag: str = ""
 
@@ -258,8 +271,7 @@ class ArmalyConfig:
             "n_cells": self.n_cells,
             "x_step": self.x_step,
             "expansion_ratio": self.expansion_ratio,
-            "expansion_ratio_deviation_pct": 100.0
-            * (self.expansion_ratio / ARMALY_EXPANSION_RATIO - 1.0),
+            "expansion_ratio_deviation_pct": 100.0 * (self.expansion_ratio / ARMALY_EXPANSION_RATIO - 1.0),
             "nu": self.nu,
             "tau": self.tau,
             "d_h_inlet": 2 * self.hi,
@@ -309,9 +321,8 @@ def run_armaly_case(cfg: ArmalyConfig, out_dir: Path | None = None) -> dict:
     f = equilibrium(rho, ux, uy)
 
     sw = max(4, int(round(cfg.sponge_width_h * cfg.H)))
-    sigma = make_sponge_strength(
-        ny, nx, nx - sw, sw, power=2.0, device=torch.device("cpu")
-    ).unsqueeze(0)
+    sigma = make_sponge_strength(ny, nx, nx - sw, sw, power=2.0,
+                                 device=torch.device("cpu")).unsqueeze(0)
     # The sponge support is the last ``sw`` columns; the outlet column (nx-1) is
     # set by the NEE pressure condition, so damp columns nx-sw .. nx-2 only.
     sponge_cols = slice(nx - sw, nx - 1)
@@ -323,7 +334,7 @@ def run_armaly_case(cfg: ArmalyConfig, out_dir: Path | None = None) -> dict:
     tau = cfg.tau
 
     n_avg_start = int(cfg.avg_from * cfg.n_steps)
-    acc = np.zeros((3, nx), dtype=np.float64)  # near-wall rows 1,2,3
+    acc = np.zeros((3, nx), dtype=np.float64)   # near-wall rows 1,2,3
     acc_field = np.zeros((ny, nx), dtype=np.float64)
     n_acc = 0
     history: list[dict] = []
@@ -357,11 +368,8 @@ def run_armaly_case(cfg: ArmalyConfig, out_dir: Path | None = None) -> dict:
             steady_at=np.int64(-1 if steady_at is None else steady_at),
             n_avg_start=np.int64(n_avg_start),
             completed=np.bool_(completed),
-            nx=np.int64(nx),
-            ny=np.int64(ny),
-            re=np.float64(cfg.re),
-            n_steps=np.int64(cfg.n_steps),
-            u_bar=np.float64(cfg.u_bar),
+            nx=np.int64(nx), ny=np.int64(ny), re=np.float64(cfg.re),
+            n_steps=np.int64(cfg.n_steps), u_bar=np.float64(cfg.u_bar),
             collision=np.array(cfg.collision),
         )
 
@@ -370,7 +378,9 @@ def run_armaly_case(cfg: ArmalyConfig, out_dir: Path | None = None) -> dict:
     # history) is saved every ``checkpoint_every`` steps and reloaded here.
     out_dir = Path(out_dir) if out_dir is not None else None
     ckpt_path = (
-        out_dir / "checkpoint.npz" if (out_dir is not None and cfg.checkpoint_every > 0) else None
+        out_dir / "checkpoint.npz"
+        if (out_dir is not None and cfg.checkpoint_every > 0)
+        else None
     )
     if out_dir is not None:
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -381,18 +391,12 @@ def run_armaly_case(cfg: ArmalyConfig, out_dir: Path | None = None) -> dict:
         # geometry/physics must match to resume; n_steps is a budget and may
         # legitimately differ (extending or truncating the run)
         ck_cfg = {
-            "nx": int(ck["nx"]),
-            "ny": int(ck["ny"]),
-            "re": float(ck["re"]),
-            "u_bar": float(ck["u_bar"]),
-            "collision": str(ck["collision"]),
+            "nx": int(ck["nx"]), "ny": int(ck["ny"]), "re": float(ck["re"]),
+            "u_bar": float(ck["u_bar"]), "collision": str(ck["collision"]),
         }
         cur_cfg = {
-            "nx": nx,
-            "ny": ny,
-            "re": cfg.re,
-            "u_bar": cfg.u_bar,
-            "collision": cfg.collision,
+            "nx": nx, "ny": ny, "re": cfg.re,
+            "u_bar": cfg.u_bar, "collision": cfg.collision,
         }
         if ck_cfg == cur_cfg:
             f = torch.from_numpy(np.ascontiguousarray(ck["f"])).clone()
@@ -403,7 +407,11 @@ def run_armaly_case(cfg: ArmalyConfig, out_dir: Path | None = None) -> dict:
             history = json.loads(str(ck["history"]))
             steady_at = int(ck["steady_at"])
             steady_at = None if steady_at < 0 else steady_at
-            completed = bool(ck["completed"])
+            # A checkpoint saved at the end of a shorter budget must NOT skip a
+            # larger budget: extending n_steps (e.g. 60k -> 180k to reach a
+            # steady time-average) resumes from the stored state.  Re-running
+            # the exact same or a shorter budget still returns the stored state.
+            completed = bool(ck["completed"]) and start_step >= cfg.n_steps
             step_done = start_step
             if int(ck["n_avg_start"]) != n_avg_start:
                 # the averaging window moved (n_steps/avg_from changed): the
@@ -422,7 +430,11 @@ def run_armaly_case(cfg: ArmalyConfig, out_dir: Path | None = None) -> dict:
                 f"completed={completed}",
                 flush=True,
             )
-            if not completed and start_step >= n_avg_start and start_step % cfg.avg_stride == 0:
+            if (
+                not completed
+                and start_step >= n_avg_start
+                and start_step % cfg.avg_stride == 0
+            ):
                 # a continuous run would have averaged the state at the resume
                 # point; the loop below starts at start_step + 1, so take the
                 # sample from the loaded state to keep the window identical
@@ -433,6 +445,7 @@ def run_armaly_case(cfg: ArmalyConfig, out_dir: Path | None = None) -> dict:
                 f"({ck_cfg} != {cur_cfg}); starting fresh",
                 flush=True,
             )
+
 
     if completed:
         pass  # state restored from a completed checkpoint; skip the time loop
@@ -460,7 +473,8 @@ def run_armaly_case(cfg: ArmalyConfig, out_dir: Path | None = None) -> dict:
             # f_b = f_eq(rho_d, u_b) + (f_d - f_eq(rho_d, u_d)), d = column 1
             f_neq = f[:, inlet_rows, 1] - feq_s[:, inlet_rows, 1]
             f[:, inlet_rows, 0] = (
-                equilibrium(rho_s[inlet_rows, 1:2], u_b[inlet_rows], v_b)[:, :, 0] + f_neq
+                equilibrium(rho_s[inlet_rows, 1:2], u_b[inlet_rows], v_b)[:, :, 0]
+                + f_neq
             )
             # outlet NEE at column nx-1, rows 1..ny-2:
             # f_b = f_eq(rho_out, u_d) + (f_d - f_eq(rho_d, u_d)), d = column nx-2
@@ -481,9 +495,9 @@ def run_armaly_case(cfg: ArmalyConfig, out_dir: Path | None = None) -> dict:
             f[:, :, sponge_cols] = f[:, :, sponge_cols] - sigma[:, :, sponge_cols] * (
                 f[:, :, sponge_cols] - feq_s[:, :, sponge_cols]
             )
-            f[:, outlet_rows, -1] = feq_out[:, :, 0] + (1.0 - sigma[:, outlet_rows, -1]) * (
-                f[:, outlet_rows, -1] - feq_out[:, :, 0]
-            )
+            f[:, outlet_rows, -1] = feq_out[:, :, 0] + (
+                1.0 - sigma[:, outlet_rows, -1]
+            ) * (f[:, outlet_rows, -1] - feq_out[:, :, 0])
 
             if step >= n_avg_start and step % cfg.avg_stride == 0:
                 _accumulate()
@@ -507,17 +521,14 @@ def run_armaly_case(cfg: ArmalyConfig, out_dir: Path | None = None) -> dict:
                     # change): lets a long ladder be watched and its
                     # convergence audited.
                     rate = step / max(rec["wall_time_s"], 1e-9)
-                    print(
-                        f"[bfs {cfg.tag or 'run'}] step {step}/{cfg.n_steps} "
-                        f"x1/s={x1_inst:.3f} maxu={rec['max_speed']:.4f} "
-                        f"{rate:.1f} steps/s eta={max(cfg.n_steps - step, 0) / max(rate, 1e-9):.0f}s",
-                        file=sys.stderr,
-                        flush=True,
-                    )
+                    print(f"[bfs {cfg.tag or 'run'}] step {step}/{cfg.n_steps} "
+                          f"x1/s={x1_inst:.3f} maxu={rec['max_speed']:.4f} "
+                          f"{rate:.1f} steps/s eta={max(cfg.n_steps - step, 0) / max(rate, 1e-9):.0f}s",
+                          file=sys.stderr, flush=True)
                 if step > n_avg_start:
                     x1_check.append(x1_inst)
                     if len(x1_check) > cfg.steady_hits:
-                        recent = x1_check[-cfg.steady_hits :]
+                        recent = x1_check[-cfg.steady_hits:]
                         if all(math.isfinite(v) for v in recent) and recent[0] > 0:
                             drift = max(abs(v - recent[0]) for v in recent) / recent[0]
                             if drift < cfg.steady_tol:
@@ -538,7 +549,7 @@ def run_armaly_case(cfg: ArmalyConfig, out_dir: Path | None = None) -> dict:
     tau_mean = wall_shear_from_near_wall(u1, u2, u3)
     x1 = reattachment_from_wall_shear(tau_mean, x_step, s)
     x1_row1 = float("nan")
-    zc = zero_crossing(u1, start=x_step)
+    zc = zero_crossing(u1, start=x_step + int(np.nanargmin(u1[x_step:])))
     if math.isfinite(zc):
         x1_row1 = (zc - (x_step - 0.5)) / float(s)
 
@@ -563,7 +574,7 @@ def run_armaly_case(cfg: ArmalyConfig, out_dir: Path | None = None) -> dict:
         "result": {
             "x1_over_s": x1,
             "x1_over_s_row1": x1_row1,
-            "x1_over_H": x1 / cfg.H if math.isfinite(x1) else float("nan"),
+            "x1_over_H": (x1 * s / float(cfg.H)) if math.isfinite(x1) else float("nan"),
             "n_averaged_samples": n_acc,
             "average_window_steps": [n_avg_start, step_done],
             "steps_run": step_done,
@@ -576,10 +587,8 @@ def run_armaly_case(cfg: ArmalyConfig, out_dir: Path | None = None) -> dict:
             "mass_flux_inlet": _flux(0, slice(s + 1, ny - 1)),
             "mass_flux_outlet": _flux(nx - 1, slice(1, ny - 1)),
             "mass_flux_target": cfg.u_bar * hi,
-            "mass_flux_rel_error": abs(
-                _flux(0, slice(s + 1, ny - 1)) - _flux(nx - 1, slice(1, ny - 1))
-            )
-            / max(abs(cfg.u_bar * hi), 1e-30),
+            "mass_flux_rel_error": abs(_flux(0, slice(s + 1, ny - 1)) - _flux(nx - 1, slice(1, ny - 1)))
+                                    / max(abs(cfg.u_bar * hi), 1e-30),
             "x1_over_s_reverse_extent": reversed_flow_extent(ux_mean, solid.numpy(), x_step, s),
             "u1_min_over_u_bar": float(np.nanmin(u1[x_step:]) / cfg.u_bar),
             "min_tau_w": float(np.nanmin(tau_mean[x_step:])),
@@ -597,16 +606,8 @@ def run_armaly_case(cfg: ArmalyConfig, out_dir: Path | None = None) -> dict:
         np.savetxt(
             out_dir / "wall_shear.csv",
             np.column_stack([xs, tau_mean[x_step:], tau_top[x_step:], u1[x_step:]]),
-            delimiter=",",
-            header="x,tau_w_bottom,tau_w_top,u1",
-            comments="",
+            delimiter=",", header="x,tau_w_bottom,tau_w_top,u1", comments="",
         )
-        np.savez_compressed(
-            out_dir / "field.npz",
-            ux_mean=ux_mean.astype(np.float32),
-            solid=solid.numpy(),
-            x_step=x_step,
-            s=s,
-            hi=hi,
-        )
+        np.savez_compressed(out_dir / "field.npz", ux_mean=ux_mean.astype(np.float32),
+                            solid=solid.numpy(), x_step=x_step, s=s, hi=hi)
     return out
