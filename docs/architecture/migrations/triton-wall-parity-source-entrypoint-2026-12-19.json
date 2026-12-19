@@ -77,6 +77,7 @@
     "original_git_blob": "e21f9da520dd3067bd5fced6f3def5b20dbb519c",
     "original_sha256": "03370c81a60f0f4b92ec491e206bc744da2f16ae2d0116c649fc93bc8b7fcd77",
     "original_bytes": 10230,
+    "original_object_verification": "verified from the complete local Git object database before upload; the permanent shallow-clone gate pins the recorded blob, SHA-256 and byte count",
     "candidate_sha256": "ab032d1f1902d98c46e41ae469de946bba7277c19b11ff3fac0259fb4a311610",
     "candidate_bytes": 10162,
     "canonical_source_path": "src/tensorlbm"

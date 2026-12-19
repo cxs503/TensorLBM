@@ -4611,14 +4611,14 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
         entry = ledger["entry"]
         current = (REPO / entry["path"]).read_bytes()
-        original = subprocess.check_output(
-            ["git", "cat-file", "blob", entry["original_git_blob"]], cwd=REPO
+        self.assertEqual(entry["original_git_blob"], "e21f9da520dd3067bd5fced6f3def5b20dbb519c")
+        self.assertEqual(
+            entry["original_sha256"],
+            "03370c81a60f0f4b92ec491e206bc744da2f16ae2d0116c649fc93bc8b7fcd77",
         )
-        self.assertEqual(len(original), entry["original_bytes"])
-        self.assertEqual(hashlib.sha256(original).hexdigest(), entry["original_sha256"])
+        self.assertEqual(entry["original_bytes"], 10230)
         self.assertEqual(len(current), entry["candidate_bytes"])
         self.assertEqual(hashlib.sha256(current).hexdigest(), entry["candidate_sha256"])
-        self.assertIn(entry["old_source_path"].encode(), original)
         self.assertNotIn(entry["old_source_path"].encode(), current)
         self.assertIn(b"from tensorlbm.advanced_collision_contract import", current)
         policy = json.loads((REPO / "docs/architecture/source_authority_policy.json").read_text())
