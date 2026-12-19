@@ -1,0 +1,22 @@
+{
+  "mission_id": 33497,
+  "queue": "TensorPlatform compute gate",
+  "jobs": {
+    "nx65": "cj14002",
+    "nx129": "cj14003",
+    "nx257": "cj14004"
+  },
+  "stage_dir": "/tmp/m33497_stage",
+  "source_commit": "715ffcf3f95d6b9894e1c98241821918d1295ff2",
+  "states": {
+    "nx65": "succeeded",
+    "nx129": "succeeded",
+    "nx257": "succeeded"
+  },
+  "node": "n330",
+  "fetch_packages_sha256": {
+    "nx65": "9541965c794be3ec49551a3f72f1bf4c65cbfd682d90179e9b0cacfc8698b162",
+    "nx129": "f43c59b4dd51601273960455e33358fd47aee0238e114e4958529928fca477c4",
+    "nx257": "73fdb52d7cfccb41ad0a3d09ff3a78f3f535e03f80da500700cbf3a2e54ed6bc"
+  }
+}
