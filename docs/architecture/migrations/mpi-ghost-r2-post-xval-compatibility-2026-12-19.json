@@ -13,9 +13,9 @@
         "size_bytes": 26560
       },
       "after": {
-        "git_blob": "87df8c1ca914bf8cbe6e5ba61d0e8f23ca017053",
-        "sha256": "42940ddbe0535861c4a5c952a57a6c8b88deb30d984406751113f7eef4265c09",
-        "size_bytes": 26576
+        "git_blob": "e6454cc55425b98b87a432b296f8363f66b908f2",
+        "sha256": "676dc664c9f3e4296ffe1c6e1dd472ed7ce55f49d03c9108429b02bce845dac2",
+        "size_bytes": 27048
       },
       "edits": [
         {
@@ -26,6 +26,16 @@
         {
           "old_text": "r1_table = ROOT / \"xval\" / \"XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED\" / \"table.csv\"",
           "new_text": "r1_table = CASE / \"xval_history\" / \"XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED\" / \"table.csv\"",
+          "count": 1
+        },
+        {
+          "old_text": "from pathlib import Path\n\nimport torch",
+          "new_text": "from pathlib import Path\n\n\ndef _parser(default_out: Path | None = None) -> argparse.ArgumentParser:\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--stage\", required=True, choices=(\"ladder\", \"arms\", \"report\"))\n    parser.add_argument(\"--out\", type=Path, default=default_out)\n    parser.add_argument(\"--cluster-dir\", type=Path)\n    return parser\n\n\n# The stable CLI contract includes dependency-free help.  The repository-layout\n# job intentionally has no Torch installation, so resolve argparse's help exit\n# before importing the numerical runtime.  Execution paths still load the exact\n# same modules below.\nif __name__ == \"__main__\" and {\"-h\", \"--help\"}.intersection(sys.argv[1:]):\n    _parser().parse_args()\n\nimport torch",
+          "count": 1
+        },
+        {
+          "old_text": "    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--stage\", required=True, choices=(\"ladder\", \"arms\", \"report\"))\n    parser.add_argument(\"--out\", type=Path, default=DEFAULT_OUT)\n    parser.add_argument(\"--cluster-dir\", type=Path)\n    args = parser.parse_args()",
+          "new_text": "    args = _parser(DEFAULT_OUT).parse_args()",
           "count": 1
         }
       ]
@@ -58,14 +68,49 @@
         "size_bytes": 441
       },
       "after": {
-        "git_blob": "8e094170551f784d7c944b45b4a37988a8e06670",
-        "sha256": "95dd06a45d6913ac7bfa1010f6126f0bdd5ddfc62086c38124bb2b728714b80f",
-        "size_bytes": 441
+        "git_blob": "026efc55272d54bbe500c125890279fd79312d49",
+        "sha256": "82b7eb241c279befb6b57d746a844e0812d2f419bde5d47a4b5dc3d9663b1698",
+        "size_bytes": 598
       },
       "edits": [
         {
           "old_text": "ROOT = HERE.parents[1]",
           "new_text": "ROOT = HERE.parents[4]",
+          "count": 1
+        },
+        {
+          "old_text": "\"\"\"Compatibility command for the case-owned selective ghost exchange runner.\"\"\"\n\nimport sys",
+          "new_text": "\"\"\"Compatibility command for the case-owned selective ghost exchange runner.\"\"\"\n\nimport os\nimport sys",
+          "count": 1
+        },
+        {
+          "old_text": "if __name__ == \"__main__\":\n    sys.path.insert(0, str(RUNNER))",
+          "new_text": "if __name__ == \"__main__\":\n    if {\"-h\", \"--help\"}.intersection(sys.argv[1:]):\n        os.execv(sys.executable, [sys.executable, str(RUNNER / \"run_xval.py\"), *sys.argv[1:]])\n    sys.path.insert(0, str(RUNNER))",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/r2/run_xval.py",
+      "before": {
+        "git_blob": "d69d08aa396d8ca8d5b53cc8b7860825c06cdd9d",
+        "sha256": "a620d52676e0485094e508e45cb2ca8333670a867b1f973ec6884589f974e782",
+        "size_bytes": 15268
+      },
+      "after": {
+        "git_blob": "243c1c99093de3eae24d4b0bd2f102364386c050",
+        "sha256": "dffcf633c0991225a00bcbab01be7cbbfec33eaab300577d3f9bd80fc6db2036",
+        "size_bytes": 15739
+      },
+      "edits": [
+        {
+          "old_text": "from typing import Dict, List\n\nimport torch",
+          "new_text": "from typing import Dict, List\n\n\ndef _parser(default_out: Path | str | None = None) -> argparse.ArgumentParser:\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--out\", default=str(default_out) if default_out is not None else None)\n    parser.add_argument(\"--only\", action=\"append\", default=None)\n    parser.add_argument(\"--keep-fields\", action=\"store_true\")\n    return parser\n\n\n# Keep the published help command usable in governance environments that do not\n# install the numerical runtime.  Real execution still imports Torch and the\n# canonical tensorlbm modules below before entering main().\nif __name__ == \"__main__\" and {\"-h\", \"--help\"}.intersection(sys.argv[1:]):\n    _parser().parse_args()\n\nimport torch",
+          "count": 1
+        },
+        {
+          "old_text": "    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--out\", default=str(default_out))\n    parser.add_argument(\"--only\", action=\"append\", default=None)\n    parser.add_argument(\"--keep-fields\", action=\"store_true\")\n    args = parser.parse_args()",
+          "new_text": "    args = _parser(default_out).parse_args()",
           "count": 1
         }
       ]
@@ -73,12 +118,13 @@
   ],
   "contracts": {
     "canonical_reporter": "Reads archived R2 inputs and the R1 table from the case-owned xval_history tree; output remains isolated under ignored runs/mpi-ghost-exchange-r2 by default.",
-    "compatibility_commands": "Both stable commands resolve the repository root from their post-retirement depth and forward to the case-owned tools.",
+    "compatibility_commands": "Both stable wrappers resolve the repository root from their post-retirement depth and forward to case-owned tools; all wrapper and canonical help commands exit before optional Torch imports.",
     "source_authority": "No src/tensorlbm file or numerical algorithm changes in this repair."
   },
   "verification": {
     "commands": [
       "python benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/r2/make_artifacts.py --help",
+      "python benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/r2/run_xval.py --help",
       "python benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/make_artifacts.py --help",
       "python benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py --help",
       "python -m pytest -q tests/test_benchmark_registry.py"

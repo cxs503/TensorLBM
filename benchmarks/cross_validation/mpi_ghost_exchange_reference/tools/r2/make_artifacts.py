@@ -23,6 +23,22 @@ import math
 import sys
 from pathlib import Path
 
+
+def _parser(default_out: Path | None = None) -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--stage", required=True, choices=("ladder", "arms", "report"))
+    parser.add_argument("--out", type=Path, default=default_out)
+    parser.add_argument("--cluster-dir", type=Path)
+    return parser
+
+
+# The stable CLI contract includes dependency-free help.  The repository-layout
+# job intentionally has no Torch installation, so resolve argparse's help exit
+# before importing the numerical runtime.  Execution paths still load the exact
+# same modules below.
+if __name__ == "__main__" and {"-h", "--help"}.intersection(sys.argv[1:]):
+    _parser().parse_args()
+
 import torch
 
 HERE = Path(__file__).resolve().parent
@@ -535,11 +551,7 @@ See `DIFF_OSS_VS_TENSORLBM_R2.md` (same directory) for the full差异 table
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--stage", required=True, choices=("ladder", "arms", "report"))
-    parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    parser.add_argument("--cluster-dir", type=Path)
-    args = parser.parse_args()
+    args = _parser(DEFAULT_OUT).parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     if args.stage == "report":
         cluster_dir = args.cluster_dir or args.out / "cluster"

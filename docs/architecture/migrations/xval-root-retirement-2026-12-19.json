@@ -2021,6 +2021,7 @@
     "maintained_consumer_files": [
       "benchmarks/LBM-LINEAR-INTERPOLATED-BB-ALPHA/run.py",
       "benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/r2/make_artifacts.py",
+      "benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/r2/run_xval.py",
       "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/make_artifacts.py",
       "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py",
       "benchmarks/lbm-shan-chen-surface-tension/run.py",

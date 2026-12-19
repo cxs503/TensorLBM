@@ -70,11 +70,8 @@ class BenchmarkRegistryTests(unittest.TestCase):
 
         case = self.registry("--case", "xval:mpi_ghost_exchange_reference")[0]
         self.assertIn(ledger_path, case["variants"][0]["evidence"])
-        for path in (
-            ledger["entries"][0]["path"],
-            ledger["entries"][1]["path"],
-            ledger["entries"][2]["path"],
-        ):
+        for entry in ledger["entries"]:
+            path = entry["path"]
             completed = subprocess.run(
                 [sys.executable, path, "--help"],
                 cwd=ROOT,
