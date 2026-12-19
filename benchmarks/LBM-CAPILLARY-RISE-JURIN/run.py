@@ -58,10 +58,9 @@ def build_geometry(shape, gap, baffle, pool, headspace, immersion, thickness=2):
     x_right = x_c + (gap - gap // 2)
     baffle_bottom = pool - immersion
     baffle_top = ny - thickness - headspace
-    mask = (cac.solid_plate(shape, thickness, "bottom")
-            | cac.solid_plate(shape, thickness, "top"))
-    mask[baffle_bottom:baffle_top, x_left:x_left + baffle] = True
-    mask[baffle_bottom:baffle_top, x_right:x_right + baffle] = True
+    mask = cac.solid_plate(shape, thickness, "bottom") | cac.solid_plate(shape, thickness, "top")
+    mask[baffle_bottom:baffle_top, x_left : x_left + baffle] = True
+    mask[baffle_bottom:baffle_top, x_right : x_right + baffle] = True
     return mask, x_left, x_right, baffle_top
 
 
@@ -96,19 +95,29 @@ def run_capillary_rise(
     gap = int(round(r))  # 2D plate spacing = the case radius r
 
     mask, x_left, x_right, baffle_top = build_geometry(
-        shape, gap, baffle, pool, headspace, immersion)
+        shape, gap, baffle, pool, headspace, immersion
+    )
     ch_lo, ch_hi = x_left + baffle + 1, x_right - 1
     res_lo, res_hi = 4, x_left - 2
 
     sim = cac.CAC2D(
         shape,
-        rho_l=rho_l, rho_g=rho_g, mu_l=mu_l, mu_g=mu_g,
-        sigma=sigma, width=width, mobility=mobility,
-        gravity=(0.0, -g), gravity_mode="rho",
-        axes="wp", wall_mask=mask,
-        wall_phi_policy="contact", contact_angle_deg=theta_deg,
+        rho_l=rho_l,
+        rho_g=rho_g,
+        mu_l=mu_l,
+        mu_g=mu_g,
+        sigma=sigma,
+        width=width,
+        mobility=mobility,
+        gravity=(0.0, -g),
+        gravity_mode="rho",
+        axes="wp",
+        wall_mask=mask,
+        wall_phi_policy="contact",
+        contact_angle_deg=theta_deg,
         wall_contact_closure="no_flux",
-        device=dev, dtype=dt,
+        device=dev,
+        dtype=dt,
     )
     sim.initialize(cac.init_phi_layers(shape, width, y0=float(pool), dtype=dt))
     mass0 = float(sim.f.sum(dim=0)[sim.fluid_mask].sum())
@@ -124,8 +133,10 @@ def run_capillary_rise(
         h_history.append(h)
         t_history.append(sim.step_count)
         if sim.step_count % (sample_every * 10) == 0:
-            print(f"Step {sim.step_count}/{n_steps}: h_ch={h_ch:.3f} "
-                  f"h_res={h_res:.3f} h={h:.3f}", flush=True)
+            print(
+                f"Step {sim.step_count}/{n_steps}: h_ch={h_ch:.3f} h_res={h_res:.3f} h={h:.3f}",
+                flush=True,
+            )
 
     phi_final = sim.f.sum(dim=0)
     mass_end = float(phi_final[sim.fluid_mask].sum())
@@ -138,19 +149,31 @@ def run_capillary_rise(
 
     result = {
         "h_eq": h_eq,
-        "h_ch": h_ch, "h_ch_std": h_ch_std,
-        "h_res": h_res, "h_res_std": h_res_std,
+        "h_ch": h_ch,
+        "h_ch_std": h_ch_std,
+        "h_res": h_res,
+        "h_res_std": h_res_std,
         "h_jurin": h_jurin,
         "rel_error": abs(h_eq - h_jurin) / h_jurin,
         "h_history": h_history,
         "t_history": t_history,
         "n_steps": n_steps,
         "shape": shape,
-        "gap": gap, "baffle": baffle, "pool": pool,
-        "headspace": headspace, "immersion": immersion,
-        "sigma": sigma, "g": g, "r": r,
-        "rho_l": rho_l, "rho_g": rho_g, "drho": drho,
-        "mu_l": mu_l, "mu_g": mu_g, "width": width, "mobility": mobility,
+        "gap": gap,
+        "baffle": baffle,
+        "pool": pool,
+        "headspace": headspace,
+        "immersion": immersion,
+        "sigma": sigma,
+        "g": g,
+        "r": r,
+        "rho_l": rho_l,
+        "rho_g": rho_g,
+        "drho": drho,
+        "mu_l": mu_l,
+        "mu_g": mu_g,
+        "width": width,
+        "mobility": mobility,
         "theta_deg": theta_deg,
         "mass_initial_fluid": mass0,
         "mass_final_fluid": mass_end,
@@ -174,6 +197,7 @@ def run_capillary_rise(
 
 if __name__ == "__main__":
     import argparse
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--r", type=float, default=8.0)
     parser.add_argument("--sigma", type=float, default=0.02)
@@ -198,10 +222,10 @@ if __name__ == "__main__":
         dtype=args.dtype,
     )
 
-    print(f"\n=== VERDICT ===")
+    print("\n=== VERDICT ===")
     print(f"Jurin reference h_eq = {res['h_jurin']:.4f}")
     print(f"Measured h_eq        = {res['h_eq']:.4f}")
-    print(f"Relative error       = {res['rel_error']:.6f} ({res['rel_error']*100:.2f}%)")
+    print(f"Relative error       = {res['rel_error']:.6f} ({res['rel_error'] * 100:.2f}%)")
     print(f"Mass drift rel       = {res['mass_drift_rel']:.3e}")
-    print(f"Tolerance (5%)       = 0.05")
-    print("PASS" if res['rel_error'] <= 0.05 else "FAIL")
+    print("Tolerance (5%)       = 0.05")
+    print("PASS" if res["rel_error"] <= 0.05 else "FAIL")
