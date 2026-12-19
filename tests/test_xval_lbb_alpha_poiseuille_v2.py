@@ -29,7 +29,7 @@ import numpy as np
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-XV = REPO / "xval" / "XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME"
+XV = REPO / "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME"
 sys.path.insert(0, str(XV))
 sys.path.insert(0, str(REPO / "src"))
 

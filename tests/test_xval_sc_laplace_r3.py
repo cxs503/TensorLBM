@@ -27,7 +27,7 @@ from pathlib import Path
 import pytest
 
 HERE = Path(__file__).resolve().parents[1]
-VERIFY = HERE / "xval" / "XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION" / "verify_r2"
+VERIFY = HERE / "benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/verify_r2"
 SUMMARY = VERIFY / "artifacts" / "r3_summary.json"
 PREDECLARED = VERIFY / "predeclared.json"
 

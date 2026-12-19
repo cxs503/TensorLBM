@@ -31,7 +31,7 @@ import sys
 if sys_path not in sys.path:
     sys.path.insert(0, sys_path)
 
-AUDIT_DIR = REPO / "xval" / "XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION" / "audit_r2"
+AUDIT_DIR = REPO / "benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/audit_r2"
 ARTIFACT = AUDIT_DIR / "artifacts" / "audit_r2.json"
 
 

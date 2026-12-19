@@ -26,7 +26,7 @@ import numpy as np
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-BASE = REPO / "xval" / "XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S"
+BASE = REPO / "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/XVAL-LBM-FORCE-CORRECTED-NEBB-BODY-FORCE-DRIVER-S"
 ART7 = BASE / "artifacts" / "r7" / "drive_width_ab.json"
 ART6 = BASE / "artifacts" / "r6" / "r6_driver_consistency.json"
 

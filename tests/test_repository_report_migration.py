@@ -232,6 +232,23 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         )
         self.assertEqual(len(missing), link_receipt["preexisting_missing_assets"])
 
+        # Maintained consumers must resolve the canonical benchmark-owned
+        # locations directly.  Reconstructing one of the retired campaign
+        # roots below ``xval`` would break collection or replay.  Other
+        # still-maintained historical ``xval`` names are outside this ledger.
+        retired_names = [
+            Path(item["old_path"]).name
+            for item in ledger["campaign_moves"]
+            if item["old_path"].startswith("xval/") and "/" not in item["old_path"][5:]
+        ]
+        stale_root = re.compile(
+            r"[\"']xval[\"']\s*/\s*[\"'](?:" + "|".join(map(re.escape, retired_names)) + r")[\"']"
+        )
+        for relative in ledger["dependencies_and_compatibility"]["maintained_consumer_files"]:
+            consumer = REPO / relative
+            self.assertTrue(consumer.is_file(), relative)
+            self.assertIsNone(stale_root.search(consumer.read_text(encoding="utf-8")), relative)
+
         with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
             rows = {
                 row["old_path"].rstrip("/"): row["new_path"].rstrip("/")
