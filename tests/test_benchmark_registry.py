@@ -22,23 +22,65 @@ class BenchmarkRegistryTests(unittest.TestCase):
     def before_xval_root_retirement(self, path):
         """Return bytes as recorded by ledgers that predate root retirement."""
         data = (ROOT / path).read_bytes()
-        receipt = json.loads(
+        compatibility = json.loads(
             (
                 ROOT
-                / "docs/architecture/migrations/xval-root-retirement-2026-12-19.json"
+                / "docs/architecture/migrations/mpi-ghost-r2-post-xval-compatibility-2026-12-19.json"
             ).read_text()
+        )
+        for entry in compatibility["entries"]:
+            if entry["path"] != str(path):
+                continue
+            for edit in reversed(entry["edits"]):
+                data = data.replace(edit["new_text"].encode(), edit["old_text"].encode())
+        receipt = json.loads(
+            (ROOT / "docs/architecture/migrations/xval-root-retirement-2026-12-19.json").read_text()
         )
         for edit in receipt["file_specific_path_rewrites"]:
             if edit["path"] == str(path):
-                data = data.replace(
-                    edit["new_path"].encode(), edit["old_path"].encode()
-                )
+                data = data.replace(edit["new_path"].encode(), edit["old_path"].encode())
         edits = receipt["path_edits"] + receipt["content_path_rewrites"]
         for edit in reversed(edits):
-            data = data.replace(
-                edit["new_path"].encode(), edit["old_path"].encode()
-            )
+            data = data.replace(edit["new_path"].encode(), edit["old_path"].encode())
         return data
+
+    def test_mpi_r2_post_xval_compatibility_chain(self):
+        ledger_path = (
+            "docs/architecture/migrations/mpi-ghost-r2-post-xval-compatibility-2026-12-19.json"
+        )
+        ledger = json.loads((ROOT / ledger_path).read_text())
+        self.assertEqual(ledger["verification"]["scientific_acceptance"], "not_evaluated")
+        self.assertFalse(ledger["verification"]["scientific_replay"])
+
+        for entry in ledger["entries"]:
+            current = (ROOT / entry["path"]).read_bytes()
+            self.assertEqual(len(current), entry["after"]["size_bytes"])
+            self.assertEqual(hashlib.sha256(current).hexdigest(), entry["after"]["sha256"])
+            blob = f"blob {len(current)}\0".encode() + current
+            self.assertEqual(hashlib.sha1(blob).hexdigest(), entry["after"]["git_blob"])
+
+            previous = current
+            for edit in reversed(entry["edits"]):
+                self.assertEqual(previous.count(edit["new_text"].encode()), edit["count"])
+                previous = previous.replace(edit["new_text"].encode(), edit["old_text"].encode())
+            self.assertEqual(len(previous), entry["before"]["size_bytes"])
+            self.assertEqual(hashlib.sha256(previous).hexdigest(), entry["before"]["sha256"])
+            blob = f"blob {len(previous)}\0".encode() + previous
+            self.assertEqual(hashlib.sha1(blob).hexdigest(), entry["before"]["git_blob"])
+
+        case = self.registry("--case", "xval:mpi_ghost_exchange_reference")[0]
+        self.assertIn(ledger_path, case["variants"][0]["evidence"])
+        for entry in ledger["entries"]:
+            path = entry["path"]
+            completed = subprocess.run(
+                [sys.executable, path, "--help"],
+                cwd=ROOT,
+                text=True,
+                capture_output=True,
+                check=False,
+            )
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            self.assertIn("usage:", completed.stdout)
 
     def test_published_manuals_and_archive_verdicts(self):
         records = self.registry("--json")
@@ -983,9 +1025,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertFalse((ROOT / old_audit_path).exists())
         self.assertIn(new_audit_path, variant["source"])
         self.assertEqual(
-            hashlib.sha256(
-                self.before_xval_root_retirement(new_audit_path)
-            ).hexdigest(),
+            hashlib.sha256(self.before_xval_root_retirement(new_audit_path)).hexdigest(),
             audit_entry["current_sha256"],
         )
         mpi_audit_updates = {row["path"]: row for row in mpi_audit["historical_path_updates"]}
@@ -993,9 +1033,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
         for report in mpi_round2["stable_reports"]:
             self.assertIn(report["path"], variant["documentation"])
             self.assertEqual(
-                hashlib.sha256(
-                    self.before_xval_root_retirement(report["path"])
-                ).hexdigest(),
+                hashlib.sha256(self.before_xval_root_retirement(report["path"])).hexdigest(),
                 report["sha256"],
             )
         self.assertFalse((ROOT / graph_handoff["retired_legacy_directory"]).exists())
@@ -1169,9 +1207,7 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 self.assertEqual(entry["original_git_blob"], original["original_git_blob"])
                 current = entry["new_path"]
                 self.assertEqual(
-                    hashlib.sha256(
-                        self.before_xval_root_retirement(current)
-                    ).hexdigest(),
+                    hashlib.sha256(self.before_xval_root_retirement(current)).hexdigest(),
                     entry["current_sha256"],
                     current,
                 )

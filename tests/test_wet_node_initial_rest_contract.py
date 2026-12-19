@@ -9,6 +9,7 @@ This test is the *discriminating* regression: it fails on the buggy
 initialisation (body at free-stream) and passes on the corrected one
 (body at rest).
 """
+
 from __future__ import annotations
 
 import math

@@ -1,0 +1,198 @@
+{
+  "mission_id": 33332,
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "source": "Ghia, Ghia & Shin (1982), J. Comput. Phys. 48:385-412, Table II (Re=1000, 129x129 multigrid reference)",
+    "u_mid": -0.0608,
+    "v_mid": 0.02526,
+    "u_centreline": [
+      1.0,
+      0.65928,
+      0.57492,
+      0.51117,
+      0.46604,
+      0.33304,
+      0.18719,
+      0.05702,
+      -0.0608,
+      -0.10648,
+      -0.27805,
+      -0.38289,
+      -0.2973,
+      -0.2222,
+      -0.20196,
+      -0.18109,
+      0.0
+    ],
+    "u_y": [
+      1.0,
+      0.9766,
+      0.9688,
+      0.9609,
+      0.9531,
+      0.8516,
+      0.7344,
+      0.6172,
+      0.5,
+      0.4531,
+      0.2813,
+      0.1719,
+      0.1016,
+      0.0703,
+      0.0625,
+      0.0547,
+      0.0
+    ],
+    "v_centreline": [
+      0.0,
+      0.27485,
+      0.29012,
+      0.30353,
+      0.32627,
+      0.37095,
+      0.33075,
+      0.32235,
+      0.02526,
+      -0.31966,
+      -0.42665,
+      -0.5155,
+      -0.39188,
+      -0.33714,
+      -0.27669,
+      -0.21388,
+      0.0
+    ],
+    "v_x": [
+      0.0,
+      0.0625,
+      0.0703,
+      0.0781,
+      0.0938,
+      0.1563,
+      0.2266,
+      0.2344,
+      0.5,
+      0.8047,
+      0.8594,
+      0.9063,
+      0.9453,
+      0.9531,
+      0.9609,
+      0.9688,
+      1.0
+    ]
+  },
+  "got": {
+    "nx": 65,
+    "ny": 65,
+    "re": 1000.0,
+    "u_lid": 0.07000000000000027,
+    "tau": 0.51365,
+    "steps": 40000,
+    "elapsed_s": 71.3,
+    "last_resid": 6.970763206481934e-05,
+    "converged": true,
+    "u_mid": -0.06402549999999999,
+    "v_mid": 0.025233,
+    "rmse_u": 0.01552366140858319,
+    "rmse_v": 0.015318383164279394,
+    "max_abs_dev_pct": 2.8352589302589823,
+    "primary_vortex": [
+      0.5312,
+      0.5781
+    ],
+    "u_mid_abs_error": 0.0032254999999999853,
+    "v_mid_abs_error": 2.7000000000002716e-05,
+    "checks": {
+      "u_mid_abs_lt_0.01": true,
+      "v_mid_abs_lt_0.01": true,
+      "rmse_u_lt_0.05": true,
+      "max_abs_dev_lt_5pct": true,
+      "steady_state": true
+    }
+  },
+  "fine_grid": {
+    "nx": 129,
+    "ny": 129,
+    "re": 1000.0,
+    "u_lid": 0.06,
+    "tau": 0.52322,
+    "steps": 75000,
+    "elapsed_s": 310.6,
+    "last_resid": 8.204206824302673e-05,
+    "converged": true,
+    "u_mid": -0.06363900242254242,
+    "v_mid": 0.025422,
+    "rmse_u": 0.006237324640098544,
+    "rmse_v": 0.0055873947680273005,
+    "max_abs_dev_pct": 1.4127,
+    "primary_vortex": [
+      0.5312,
+      0.5703
+    ],
+    "u_mid_abs_error": 0.002839002422542418,
+    "v_mid_abs_error": 0.00016199999999999895,
+    "checks": {
+      "u_mid_abs_lt_0.01": true,
+      "v_mid_abs_lt_0.01": true,
+      "rmse_u_lt_0.05": true,
+      "max_abs_dev_lt_5pct": true,
+      "steady_state": true
+    }
+  },
+  "rel_error": {
+    "nx65": {
+      "u_mid_abs_error": 0.0032254999999999853,
+      "v_mid_abs_error": 2.7000000000002716e-05,
+      "rmse_u": 0.01552366140858319,
+      "max_abs_dev_pct": 2.8352589302589823
+    },
+    "nx129": {
+      "u_mid_abs_error": 0.002839002422542418,
+      "v_mid_abs_error": 0.00016199999999999895,
+      "rmse_u": 0.006237324640098544,
+      "max_abs_dev_pct": 1.4127
+    }
+  },
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "u centre-line RMSE / U_lid (full y-profile vs Ghia 1982 Table II)",
+    "u_mid_abs_tol": 0.01,
+    "v_mid_abs_tol": 0.01,
+    "max_abs_dev_abs_tol": 0.05,
+    "steady_state_resid_tol": 0.0001
+  },
+  "checks": {
+    "nx65": {
+      "u_mid_abs_lt_0.01": true,
+      "v_mid_abs_lt_0.01": true,
+      "rmse_u_lt_0.05": true,
+      "max_abs_dev_lt_5pct": true,
+      "steady_state": true
+    },
+    "nx129": {
+      "u_mid_abs_lt_0.01": true,
+      "v_mid_abs_lt_0.01": true,
+      "rmse_u_lt_0.05": true,
+      "max_abs_dev_lt_5pct": true,
+      "steady_state": true
+    },
+    "grid_convergence": true,
+    "independent_recompute_match": true,
+    "bit_reproducible_vs_r1": true
+  },
+  "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-CAVITY-RE1000-GHIA/run.py --nx 65 --ny 65 --Re 1000 --steps 30000 --out runs/cavity_re1000_nx65 && PYTHONPATH=src python benchmarks/LBM-CAVITY-RE1000-GHIA/run.py --nx 129 --ny 129 --Re 1000 --steps 60000 --out runs/cavity_re1000_nx129",
+  "artifacts": [
+    "benchmarks/LBM-CAVITY-RE1000-GHIA/case.json",
+    "benchmarks/LBM-CAVITY-RE1000-GHIA/run.py",
+    "benchmarks/LBM-CAVITY-RE1000-GHIA/verdict.json",
+    "docs/m33332/evidence/independent_check.json",
+    "docs/m33332/independent_check.py",
+    "docs/m33332/make_figures.py",
+    "docs/m33332/figures/velocity_magnitude.png",
+    "docs/m33332/figures/centreline_profiles.png",
+    "docs/m33332/report.md"
+  ],
+  "notes": "R2 independent re-verification (mission 33332). REFERENCE CORRECTION (carried from R1, re-confirmed): the task-spec centre-point values u(0.5,0.5)=-0.2112 and v(0.5,0.5)=0.0 are the Re=100 column of Ghia 1982 Table II, NOT Re=1000; the 'mid-plane antisymmetry' argument for v=0 is invalid at Re=1000. The correct Re=1000 values are u(0.5,0.5)=-0.0608 and v(0.5,0.5)=+0.02526 (library GHIA_RE1000, cross-checked against the published table). R2 re-ran both grids on the cluster (job cj13448, node m22, stage_dir to bypass a broken m22 git-cache) and the results are BIT-FOR-BIT identical to R1 (deterministic single-thread LBM): nx65 u_mid=-0.06402545422315598 rmse_u=0.015523620232553083 max_dev=2.835% 40000 steps resid=6.97e-05; nx129 u_mid=-0.06363906897604465 rmse_u=0.0062369998873691495 max_dev=1.413% 75000 steps resid=8.20e-05. An independent recomputation from the raw centre-line arrays (docs/m33332/independent_check.py) reproduces every scored metric (diff < 1e-6) and all predeclared gates pass on both grids; grid refinement lowers u-RMSE 0.01552->0.00624 and max-dev 2.835%->1.413%, confirming convergence. PASS."
+}

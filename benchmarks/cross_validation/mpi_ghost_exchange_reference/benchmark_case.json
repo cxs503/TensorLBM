@@ -75,6 +75,7 @@
     "docs/architecture/migrations/mpi-ghost-r3-evidence-placement-2026-12-02.json",
     "docs/architecture/migrations/mpi-ghost-r2-evidence-placement-2026-12-04.json",
     "docs/architecture/migrations/mpi-ghost-r2-case-tools-2026-12-12.json",
+              "docs/architecture/migrations/mpi-ghost-r2-post-xval-compatibility-2026-12-19.json",
     "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/tool_snapshots/run_xval.py.txt",
     "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/tool_snapshots/make_artifacts.py.txt",
     "docs/architecture/migrations/mpi-tgv-reference-audit-placement-2026-12-13.json",

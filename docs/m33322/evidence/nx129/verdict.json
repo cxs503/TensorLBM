@@ -1,0 +1,17 @@
+{
+  "verdict": "PASS",
+  "u_mid_error": 0.002839068976044655,
+  "v_mid_error": 0.0001624780946969974,
+  "rmse_u": 0.0062369998873691495,
+  "rmse_v": 0.005587296243629248,
+  "max_abs_dev_pct": 1.4126857742667198,
+  "steady": true,
+  "checks": {
+    "finite": true,
+    "u_mid_abs_lt_0.01": true,
+    "v_mid_abs_lt_0.01": true,
+    "rmse_u_lt_0.05": true,
+    "max_abs_dev_lt_5pct": true,
+    "steady_state": true
+  }
+}

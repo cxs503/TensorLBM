@@ -5,6 +5,7 @@ Tests whether the 'wall' frame (total - transparent background) recovers a
 different Cd than the 'laboratory' frame at Re=400.  The verified Re=200/1000
 registers use the laboratory frame; the m33166 Re=400 run (laboratory) is -25%.
 """
+
 from __future__ import annotations
 
 import json
@@ -83,24 +84,32 @@ def main():
         f = bfl_bounce_back_sparse(f, f_pre, links)
         del f_pre
         if step % 50 == 0:
-            hist.append({
-                "step": step,
-                "cd_wet": float(fwet[0]) / dpS,
-                "cd_lab": float(flab[0].item()) / dpS,
-                "cd_wall": float(fwalls[0].item()) / dpS if False else float(fwall[0].item()) / dpS,
-            })
+            hist.append(
+                {
+                    "step": step,
+                    "cd_wet": float(fwet[0]) / dpS,
+                    "cd_lab": float(flab[0].item()) / dpS,
+                    "cd_wall": float(fwall[0].item()) / dpS,
+                }
+            )
         if step % 200 == 0:
             f = correct_mass3d(f, target_mass)
 
     out = {
-        "D": D, "Re": Re, "steps": steps, "cd_ref": cd_ref(Re),
-        "hist": hist, "sim_time_s": time.time() - t0,
+        "D": D,
+        "Re": Re,
+        "steps": steps,
+        "cd_ref": cd_ref(Re),
+        "hist": hist,
+        "sim_time_s": time.time() - t0,
     }
     Path("runs").mkdir(parents=True, exist_ok=True)
     with open("runs/probe_re400_wall_frame.json", "w") as fh:
         json.dump(out, fh, indent=2)
     for e in hist:
-        print(f"step {e['step']}: wet={e['cd_wet']:.4f} lab={e['cd_lab']:.4f} wall={e['cd_wall']:.4f}")
+        print(
+            f"step {e['step']}: wet={e['cd_wet']:.4f} lab={e['cd_lab']:.4f} wall={e['cd_wall']:.4f}"
+        )
 
 
 if __name__ == "__main__":

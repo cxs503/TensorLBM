@@ -10,6 +10,7 @@ Usage:
         --d16 runs/re400_d16.json --d20 runs/re400_d20.json \
         --out benchmarks/LBM-SPHERE-DRAG-SN-RE400/verdict.json
 """
+
 from __future__ import annotations
 
 import argparse
@@ -84,7 +85,10 @@ def main() -> None:
         },
         "got": arms,
         "rel_error": {tag: a["rel_error"] for tag, a in arms.items()},
-        "tolerance": {"rel_tol": args.rel_tol, "quantity": "Cd (window-mean, last 25% of samples, per arm)"},
+        "tolerance": {
+            "rel_tol": args.rel_tol,
+            "quantity": "Cd (window-mean, last 25% of samples, per arm)",
+        },
         "repro_cmd": (
             "PYTHONPATH=src python3 benchmarks/LBM-SPHERE-DRAG-SN-RE400/run.py "
             "--D 16,20 --Re 400 --u-in 0.05 --steps 6000,4000 --threads 128 "
