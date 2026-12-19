@@ -29,7 +29,14 @@ import pytest
 torch = pytest.importorskip("torch")
 
 REPO = Path(__file__).resolve().parents[1]
-XV = REPO / "benchmarks" / "cross_validation" / "shan_chen_laplace_calibration" / "xval_history" / "XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION"
+XV = (
+    REPO
+    / "benchmarks"
+    / "cross_validation"
+    / "shan_chen_laplace_calibration"
+    / "xval_history"
+    / "XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION"
+)
 sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(XV))
 
