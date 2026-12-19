@@ -994,3 +994,8 @@ The [m31935 added-mass intake ledger](migrations/m31935-added-mass-pbox-intake-2
 The [R8 added-mass ledger](migrations/m32379-added-mass-r8-acceptance-2026-12-15.json)
 records the original specification, the archived alternative reference and a
 new CPU replay against the declared criterion.
+
+The [backward-step legacy source-entrypoint ledger](migrations/backward-step-legacy-source-entrypoint-2026-12-19.json)
+replaces one machine-specific checkout path with the repository-local canonical
+`src/tensorlbm` entrypoint. The pending benchmark algorithm, thresholds and
+published evidence are unchanged; no scientific replay is claimed.

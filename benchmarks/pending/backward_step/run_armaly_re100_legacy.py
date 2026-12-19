@@ -25,7 +25,9 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, "/srv/tensor/operator-a/cxs/TensorLBM/src")
+SRC_ROOT = Path(__file__).resolve().parents[3] / "src"
+if str(SRC_ROOT) not in sys.path:
+    sys.path.insert(0, str(SRC_ROOT))
 
 import numpy as np
 import torch
@@ -70,7 +72,9 @@ OUT_ROOT = Path(
     )
 )
 VERIFIED_DIR = Path(
-    os.environ.get("BFS_VERIFIED_DIR", "/srv/tensor/operator-a/cxs/TensorLBM/benchmarks/verified/backward_step")
+    os.environ.get(
+        "BFS_VERIFIED_DIR", "/srv/tensor/operator-a/cxs/TensorLBM/benchmarks/verified/backward_step"
+    )
 )
 
 ER = (NY - 2) / (NY - 1 - STEP_H)  # 下游/上游通道高度比 (格)
