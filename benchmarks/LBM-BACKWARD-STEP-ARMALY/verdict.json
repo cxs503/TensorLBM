@@ -1,0 +1,40 @@
+{
+  "mission_id": 33312,
+  "round": 2,
+  "verdict": "FAIL",
+  "ref": {
+    "unit": "dimensionless (x_r/H)",
+    "value": 6.3,
+    "source": "Armaly, Durst, Pereira & Schonung (1983), 'Experimental investigation of backward-facing step flow', J. Fluid Mech. 127:485-539, Fig. 12 (reattachment length vs Re); x_r/H=6.3 at Re=800",
+    "locator": "Armaly 1983 Fig. 12, Re=800 data point",
+    "quantity": "reattachment length x_r/H, Re=800"
+  },
+  "got": {
+    "x_r_H": 10.4785,
+    "x_r_H_256x32": 10.37,
+    "grid": "512x64 (primary measurement); 256x32 cross-check",
+    "Re": 800,
+    "Re_basis_used": "Re = u_bar*2*h_in/nu = 800 (Armaly caliber); Re_Hchannel = 800/775, Re_hstep = 400/375",
+    "status": "Steady, converged (two-grid span 1.0%); 256x32 first-crossing value 0.2207 is a spurious noise blip, reverse-flow extent 10.33 confirms x_r ~ 10.4"
+  },
+  "rel_error": {
+    "x_r/H": 0.663,
+    "note": "got 10.48 (step-height units) vs ref 6.3 (spec: step-height units) -> +66.3%, outside 10% tolerance"
+  },
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "x_r/H (reattachment length)"
+  },
+  "repro_cmd": "python3 benchmarks/LBM-BACKWARD-STEP-ARMALY/run.py --nx 256 --ny 32 --Re 800 --steps 30000 --out runs/bstep_re800_256 && python3 benchmarks/LBM-BACKWARD-STEP-ARMALY/run.py --nx 512 --ny 64 --Re 800 --steps 60000 --out runs/bstep_re800_512",
+  "artifacts": [
+    "benchmarks/LBM-BACKWARD-STEP-ARMALY/case.json",
+    "benchmarks/LBM-BACKWARD-STEP-ARMALY/run.py",
+    "benchmarks/LBM-BACKWARD-STEP-ARMALY/results/re800_256x32.json",
+    "benchmarks/LBM-BACKWARD-STEP-ARMALY/results/re800_512x64.json",
+    "src/tensorlbm/bfs_armaly.py",
+    "src/tensorlbm/boundary/boundaries.py",
+    "tests/test_bfs_armaly_low_tau_stability.py",
+    "docs/m33312/report.md"
+  ],
+  "notes": "FAIL (honest)。本轮修复并验证了求解器稳定性（tau=0.51 低粘区，4 项回归测试全过：NEE 边界 + 同步步 bounce-back + 热循环融合 1.83x + checkpoint/resume），两档网格均收敛（x_r/h_step = 10.37/10.48，跨度 1.0%，稳态，质量通量误差 7e-4/1.5e-2）。未达标归因：(1) 参考值口径——任务字面 6.3（台阶高单位）与 2D 文献簇（Gartling/Gresho/Keskar-Lyn/Grigoriev-Dargush，ER=2，Re_Hchannel=800：X1/h_step = 12.18-12.20，ECN/TNO E-11-042 §4）相差 ~2 倍；自洽读法为 Armaly Fig.12 纵轴 = x_r/H_channel（6.3 H_channel = 12.24 h_step，ER=1.94），与 2D 簇一致，按此口径本结果 -14.1%（仍超 10% 容差）；(2) 海绵污染测量区——再附着点（~5.2H）落在 3H 海绵内（等效粘度 6x->∞），方向为缩短泡；薄海绵（0.5H）对照无效（非定常 + 22% 质量通量误差，出口物理破坏），净效应未定源；(3) 分辨率 30 格/台阶高 + 上游通道入口（文献：x_r 偏低 2-3%）。下轮建议：参考值口径控制方裁决（2D 对标 12.20 h_step）；域长下游段 >=10H 或特征型出口使海绵 <=1H；分辨率 >=60 格/台阶高；零点搜索起点后移 >=5 格（256x32 台阶角后 3 格有 1e-5 噪声尖峰致伪零点 0.22s，逆流区末端判据交叉验证一致）。"
+}

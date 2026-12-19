@@ -198,6 +198,71 @@ def zou_he_outlet_pressure(
     return f_new
 
 
+def nee_inlet_velocity(
+    f: torch.Tensor,
+    u_in: float | torch.Tensor,
+    uy_in: float | torch.Tensor = 0.0,
+) -> torch.Tensor:
+    """Non-equilibrium-extrapolation velocity inlet at the left column (x=0).
+
+    Guo, Zheng & Shi (2002) boundary condition: the pre-collided boundary
+    populations are rebuilt as ``f_eq(rho_b, u_b) + f_neq`` where ``u_b`` is the
+    prescribed velocity and both the boundary density ``rho_b`` and the
+    non-equilibrium part ``f_neq`` are extrapolated from the adjacent interior
+    column ``x=1``.  Unlike the Zou/He velocity condition, the boundary density
+    is free to follow the interior pressure field, which removes the
+    corner-driven mass injection mode that makes Zou/He grow at low viscosity
+    (tau close to 1/2, i.e. high Re on a coarse lattice).
+
+    Args:
+        f: Distribution tensor of shape ``(9, ny, nx)``, post-streaming.
+        u_in: Prescribed x-velocity (scalar or ``(ny,)`` profile).
+        uy_in: Prescribed y-velocity (scalar or ``(ny,)`` profile, default 0).
+
+    Returns:
+        Updated distribution tensor (same shape).
+    """
+    rho, ux, uy = macroscopic(f)
+    feq = equilibrium(rho, ux, uy)
+    f_neq = f[:, :, 1] - feq[:, :, 1]
+    rho_b = rho[:, 1:2]
+    u_b = _profile_like(u_in, rho[:, 1], "Inlet u profile").unsqueeze(1)
+    v_b = _profile_like(uy_in, rho[:, 1], "Inlet uy profile").unsqueeze(1)
+    f_eq_b = equilibrium(rho_b, u_b, v_b)
+    out = f.clone()
+    out[:, :, 0] = f_eq_b[:, :, 0] + f_neq
+    return out
+
+
+def nee_outlet_pressure(
+    f: torch.Tensor,
+    rho_out: float = 1.0,
+) -> torch.Tensor:
+    """Non-equilibrium-extrapolation pressure outlet at the right column.
+
+    Guo, Zheng & Shi (2002): ``f_b = f_eq(rho_out, u_d) + (f_d - f_eq(rho_d, u_d))``
+    with the adjacent interior column ``d = nx-2`` supplying both the velocity
+    and the non-equilibrium part.  This is a stable outflow condition at low
+    viscosity where the Zou/He pressure condition amplifies corner modes.
+
+    Args:
+        f: Distribution tensor of shape ``(9, ny, nx)``, post-streaming.
+        rho_out: Prescribed boundary density (default 1.0).
+
+    Returns:
+        Updated distribution tensor (same shape).
+    """
+    rho_out = check_positive_scalar(rho_out, "rho_out", where="nee_outlet_pressure")
+    rho, ux, uy = macroscopic(f)
+    feq = equilibrium(rho, ux, uy)
+    f_neq = f[:, :, -2] - feq[:, :, -2]
+    rho_b = torch.full_like(rho[:, -2:-1], float(rho_out))
+    f_eq_b = equilibrium(rho_b, ux[:, -2:-1], uy[:, -2:-1])
+    out = f.clone()
+    out[:, :, -1] = f_eq_b[:, :, 0] + f_neq
+    return out
+
+
 def stabilize_outlet_backflow(
     f: torch.Tensor,
     *,
@@ -891,3 +956,57 @@ def apply_antibb_channel_boundaries(
     u_wall[0, :, 0] = u_wall_bottom
     u_wall[-1, :, 0] = u_wall_top
     return apply_antibb_wetnode(f_post, f_streamed, wet, normals, u_wall, rho_w, closure=closure)
+
+
+def solid_source_mask(solid: torch.Tensor, device: torch.device | None = None) -> torch.Tensor:
+    """Per-direction mask of solid *source* cells for pull-form streaming.
+
+    ``solid_source_mask[q, y, x] = solid[y - c_qy, x - c_qx]`` (periodic), i.e.
+    the cells that :func:`tensorlbm.solver.stream` would gather from for
+    population ``q`` at destination ``(y, x)``.  Static for a fixed geometry:
+    compute once, reuse every step (avoids 9 ``torch.roll`` calls per step).
+
+    Args:
+        solid: Boolean solid mask ``(ny, nx)``.
+        device: Target device (default: ``solid``'s device).
+
+    Returns:
+        Boolean tensor ``(9, ny, nx)``.
+    """
+    if device is None:
+        device = solid.device
+    shifts = [(int(cy), int(cx)) for cx, cy in C.tolist()]
+    return torch.stack(
+        [torch.roll(solid, shifts=sh, dims=(0, 1)) for sh in shifts], dim=0
+    ).to(device=device)
+
+
+def bounce_back_stream(
+    f_post: torch.Tensor,
+    solid: torch.Tensor,
+    solid_src: torch.Tensor | None = None,
+) -> torch.Tensor:
+    """Streaming with exact halfway bounce-back in the pull (gather) form.
+
+    ``stream`` gathers each population from ``x - c_q``.  When that upstream
+    source cell is solid, the population must be replaced by the *post-collision*
+    population travelling in the opposite direction at the destination fluid
+    cell: ``f_next[q, x] = f_post[opp(q), x]``.  This delivers the wall
+    reflection in the same time step (no stale population, no collision of
+    solid-cell values) and is the form required at low viscosity / high Re.
+
+    Args:
+        f_post: Post-collision distribution ``(9, ny, nx)``.
+        solid: Boolean solid mask ``(ny, nx)``.
+        solid_src: Precomputed :func:`solid_source_mask` (optional; computed
+            from ``solid`` when omitted).
+
+    Returns:
+        Streamed distribution ``(9, ny, nx)``.
+    """
+    from tensorlbm.solver import stream  # local import: solver imports this module
+
+    if solid_src is None:
+        solid_src = solid_source_mask(solid, f_post.device)
+    fs = stream(f_post)
+    return torch.where(solid_src, f_post[OPPOSITE.to(f_post.device)], fs)
