@@ -25,9 +25,6 @@ All CPU, float64, small grids, short step counts.
 
 from __future__ import annotations
 
-import math
-
-import pytest
 import torch
 
 from tensorlbm import cac_lbm2d as cac
@@ -41,23 +38,42 @@ def _build(shape, gap, baffle, pool, headspace, immersion, thickness=2):
     x_right = x_c + (gap - gap // 2)
     baffle_bottom = pool - immersion
     baffle_top = ny - thickness - headspace
-    mask = (cac.solid_plate(shape, thickness, "bottom")
-            | cac.solid_plate(shape, thickness, "top"))
-    mask[baffle_bottom:baffle_top, x_left:x_left + baffle] = True
-    mask[baffle_bottom:baffle_top, x_right:x_right + baffle] = True
+    mask = cac.solid_plate(shape, thickness, "bottom") | cac.solid_plate(shape, thickness, "top")
+    mask[baffle_bottom:baffle_top, x_left : x_left + baffle] = True
+    mask[baffle_bottom:baffle_top, x_right : x_right + baffle] = True
     return mask, x_left, x_right
 
 
-def _make_sim(shape, gap, baffle, pool, headspace, immersion, theta_deg,
-              sigma=0.02, gravity=1e-4, dtype=torch.float64):
+def _make_sim(
+    shape,
+    gap,
+    baffle,
+    pool,
+    headspace,
+    immersion,
+    theta_deg,
+    sigma=0.02,
+    gravity=1e-4,
+    dtype=torch.float64,
+):
     mask, x_left, x_right = _build(shape, gap, baffle, pool, headspace, immersion)
     sim = cac.CAC2D(
-        shape, rho_l=1.05, rho_g=0.05, mu_l=0.05, mu_g=0.005,
-        sigma=sigma, width=4.0, mobility=0.05,
-        gravity=(0.0, -gravity), gravity_mode="rho",
-        axes="wp", wall_mask=mask,
-        wall_phi_policy="contact", contact_angle_deg=theta_deg,
-        wall_contact_closure="no_flux", dtype=dtype,
+        shape,
+        rho_l=1.05,
+        rho_g=0.05,
+        mu_l=0.05,
+        mu_g=0.005,
+        sigma=sigma,
+        width=4.0,
+        mobility=0.05,
+        gravity=(0.0, -gravity),
+        gravity_mode="rho",
+        axes="wp",
+        wall_mask=mask,
+        wall_phi_policy="contact",
+        contact_angle_deg=theta_deg,
+        wall_contact_closure="no_flux",
+        dtype=dtype,
     )
     sim.initialize(cac.init_phi_layers(shape, 4.0, y0=float(pool), dtype=dtype))
     ch_lo, ch_hi = x_left + baffle + 1, x_right - 1
@@ -76,7 +92,8 @@ def test_wetting_wall_rise_is_finite_and_rising():
     """A wetting wall (theta=0) drives a finite, rising meniscus."""
     shape = (64, 40)
     sim, ch_lo, ch_hi, res_lo, res_hi = _make_sim(
-        shape, gap=8, baffle=2, pool=12, headspace=8, immersion=6, theta_deg=0.0)
+        shape, gap=8, baffle=2, pool=12, headspace=8, immersion=6, theta_deg=0.0
+    )
     mass0 = float(sim.f.sum(dim=0)[sim.fluid_mask].sum())
     h0 = _rise(sim, ch_lo, ch_hi, res_lo, res_hi)
     for _ in range(400):
@@ -97,7 +114,8 @@ def test_neutral_wall_has_no_spurious_drive():
     streamwise drive (the historical bug produced h~9 in a neutral channel)."""
     shape = (64, 40)
     sim, ch_lo, ch_hi, res_lo, res_hi = _make_sim(
-        shape, gap=8, baffle=2, pool=12, headspace=8, immersion=6, theta_deg=90.0)
+        shape, gap=8, baffle=2, pool=12, headspace=8, immersion=6, theta_deg=90.0
+    )
     for _ in range(400):
         sim.step()
     assert torch.isfinite(sim.f).all(), "neutral-wall run diverged"
@@ -113,16 +131,16 @@ def test_jurin_scaling_with_angle():
     rises = {}
     for theta in (0.0, 60.0):
         sim, ch_lo, ch_hi, res_lo, res_hi = _make_sim(
-            shape, gap=8, baffle=2, pool=12, headspace=8, immersion=6,
-            theta_deg=theta)
+            shape, gap=8, baffle=2, pool=12, headspace=8, immersion=6, theta_deg=theta
+        )
         for _ in range(300):
             sim.step()
         assert torch.isfinite(sim.f).all()
         rises[theta] = _rise(sim, ch_lo, ch_hi, res_lo, res_hi)
     # cos(0)=1 > cos(60)=0.5, so the 0-deg rise must exceed the 60-deg rise
     assert rises[0.0] > rises[60.0], (
-        f"cos(theta) scaling violated: h(0)={rises[0.0]:.3f} "
-        f"h(60)={rises[60.0]:.3f}")
+        f"cos(theta) scaling violated: h(0)={rises[0.0]:.3f} h(60)={rises[60.0]:.3f}"
+    )
 
 
 def test_rise_speed_improvement_with_lower_viscosity():
@@ -138,13 +156,13 @@ def test_rise_speed_improvement_with_lower_viscosity():
     """
     shape = (128, 64)
     sim, ch_lo, ch_hi, res_lo, res_hi = _make_sim(
-        shape, gap=8, baffle=2, pool=20, headspace=8, immersion=8, theta_deg=0.0)
+        shape, gap=8, baffle=2, pool=20, headspace=8, immersion=8, theta_deg=0.0
+    )
     # _make_sim uses mu_l=0.05 by default; override to the case value (0.01).
     sim.mu_l = 0.01
     sim.mu_g = 0.005
     # Rebuild the viscosity-dependent relaxation from the new mu_l.
     sim.initialize(cac.init_phi_layers(shape, 4.0, y0=20.0, dtype=torch.float64))
-    h0 = _rise(sim, ch_lo, ch_hi, res_lo, res_hi)
     for _ in range(1000):
         sim.step()
     assert torch.isfinite(sim.f).all(), "phase populations diverged (NaN/Inf)"
@@ -152,7 +170,7 @@ def test_rise_speed_improvement_with_lower_viscosity():
     # Predeclared threshold: h(1000) must exceed 20 with mu_l=0.01.
     # Round 2 (mu_l=0.05) gave h(1000)=12.15, so this fails before the fix.
     assert h1 > 20.0, (
-        f"rise not sped up by the viscosity fix: "
-        f"h(1000)={h1:.3f} (need >20; round-2 value 12.15)")
+        f"rise not sped up by the viscosity fix: h(1000)={h1:.3f} (need >20; round-2 value 12.15)"
+    )
     # And it must still be below equilibrium (not overshot).
     assert h1 < 50.0, f"rise overshot equilibrium: h(1000)={h1:.3f}"

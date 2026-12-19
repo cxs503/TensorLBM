@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import base64
 import json
-import math
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -72,7 +71,7 @@ def main():
     md.append(f"| 域 (nz×ny×nx) | {'×'.join(map(str, spec['domain_lu']))}（lat3.0/up3.0/down4.0） |")
     md.append(f"| blockage | {spec['blockage']*100:.3f}% |")
     md.append(f"| Re / τ / u_lb / ν_lb | {spec['re_eff']:.1f} / {spec['tau']} / {spec['u_lb']} / {spec['nu_lb']} |")
-    md.append(f"| 晶格 / 碰撞 / 力法 | D3Q19 / BGK / momentum_exchange_wet_node (BFL) |")
+    md.append("| 晶格 / 碰撞 / 力法 | D3Q19 / BGK / momentum_exchange_wet_node (BFL) |")
     md.append(f"| BFL links | {spec['bfl_links']} |")
     md.append(f"| 步数（收敛） | {spec['steps']} |")
     md.append(f"\n**参考值**：Schiller & Naumann (1933) Cd = 24/Re·(1+0.15·Re^0.687)，Re=25 → "

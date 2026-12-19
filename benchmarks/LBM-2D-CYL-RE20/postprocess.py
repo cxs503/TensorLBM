@@ -82,7 +82,9 @@ def _plot_grid(d40: dict[str, Any], d60: dict[str, Any], out: Path) -> None:
     ds = [d40["D"], d60["D"]]
     cds = [d40["cd_mean"], d60["cd_mean"]]
     stds = [d40["cd_std"], d60["cd_std"]]
-    ax.errorbar(ds, cds, yerr=stds, fmt="o-", capsize=4, color="tab:blue", label="half-way bounce-back LBM")
+    ax.errorbar(
+        ds, cds, yerr=stds, fmt="o-", capsize=4, color="tab:blue", label="half-way bounce-back LBM"
+    )
     ax.axhline(2.05, color="tab:red", ls="--", lw=1.4, label="reference Cd=2.05")
     ax.axhspan(2.05 * 0.92, 2.05 * 1.08, color="tab:red", alpha=0.10, label="±8% tolerance")
     ax.set_xlabel("cylinder diameter D (lattice cells)")
