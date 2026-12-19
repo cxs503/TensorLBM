@@ -27,12 +27,7 @@ from tensorlbm.d2q9 import W as W2  # noqa: E402
 
 R2 = (
     REPO_ROOT
-    / "benchmarks"
-    / "cross_validation"
-    / "shan_chen_laplace_calibration"
-    / "xval_history"
-    / "XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION"
-    / "verify_r2"
+    / "benchmarks/cross_validation/shan_chen_laplace_calibration/xval_history/XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION/verify_r2"
 )
 sys.path.insert(0, str(R2))
 

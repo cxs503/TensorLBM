@@ -59,11 +59,15 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         for old_path in ledger["retired_top_level_directories"] + ledger["retired_root_files"]:
             self.assertFalse((REPO / old_path).exists(), old_path)
         roots = sorted(
-            {name.split("/", 1)[0] for name in subprocess.check_output(
-                ["git", "-c", "core.quotepath=false", "ls-files", "-z"],
-                cwd=REPO,
-                text=True,
-            ).split("\0") if "/" in name}
+            {
+                name.split("/", 1)[0]
+                for name in subprocess.check_output(
+                    ["git", "-c", "core.quotepath=false", "ls-files", "-z"],
+                    cwd=REPO,
+                    text=True,
+                ).split("\0")
+                if "/" in name
+            }
         )
         later = json.loads(
             (LEDGER_PATH.parent / "xval-root-retirement-2026-12-19.json").read_text(
@@ -146,11 +150,15 @@ class RepositoryReportMigrationTests(unittest.TestCase):
             self.assertRegex(value, r"^[0-9a-f]{40}$")
         self.assertFalse((REPO / "xval").exists())
         roots = sorted(
-            {name.split("/", 1)[0] for name in subprocess.check_output(
-                ["git", "-c", "core.quotepath=false", "ls-files", "-z"],
-                cwd=REPO,
-                text=True,
-            ).split("\0") if "/" in name}
+            {
+                name.split("/", 1)[0]
+                for name in subprocess.check_output(
+                    ["git", "-c", "core.quotepath=false", "ls-files", "-z"],
+                    cwd=REPO,
+                    text=True,
+                ).split("\0")
+                if "/" in name
+            }
         )
         self.assertEqual(roots, ledger["candidate_top_level_directories"])
 
@@ -165,9 +173,23 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         self.assertEqual(len(ledger["entries"]), 177)
         self.assertEqual(sum(item["source_bytes"] for item in ledger["entries"]), 3223902)
         source_paths = {item["old_path"] for item in ledger["entries"]}
+        compatibility = json.loads(
+            (LEDGER_PATH.parent / "mpi-ghost-r2-post-xval-compatibility-2026-12-19.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        compatibility_entries = {item["path"]: item for item in compatibility["entries"]}
         for item in ledger["entries"]:
             self.assertFalse((REPO / item["old_path"]).exists(), item["old_path"])
             current = (REPO / item["new_path"]).read_bytes()
+            # A later compatibility repair deliberately changed three files.
+            # Reconstruct the exact post-retirement/pre-repair bytes before
+            # validating this immutable earlier receipt.
+            if chained := compatibility_entries.get(item["new_path"]):
+                for edit in reversed(chained["edits"]):
+                    new = edit["new_text"].encode()
+                    self.assertEqual(current.count(new), edit["count"])
+                    current = current.replace(new, edit["old_text"].encode())
             self.assertEqual(len(current), item["current_bytes"])
             self.assertEqual(hashlib.sha256(current).hexdigest(), item["current_sha256"])
             if item["byte_identical"]:
@@ -189,7 +211,9 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                     ["git", "hash-object", "--stdin"],
                     cwd=REPO,
                     input=original,
-                ).decode().strip(),
+                )
+                .decode()
+                .strip(),
                 item["source_git_blob"],
             )
 
@@ -221,6 +245,23 @@ class RepositoryReportMigrationTests(unittest.TestCase):
             {tuple(item) for item in link_receipt["preexisting_missing_asset_links"]},
         )
         self.assertEqual(len(missing), link_receipt["preexisting_missing_assets"])
+
+        # Maintained consumers must resolve the canonical benchmark-owned
+        # locations directly.  Reconstructing one of the retired campaign
+        # roots below ``xval`` would break collection or replay.  Other
+        # still-maintained historical ``xval`` names are outside this ledger.
+        retired_names = [
+            Path(item["old_path"]).name
+            for item in ledger["campaign_moves"]
+            if item["old_path"].startswith("xval/") and "/" not in item["old_path"][5:]
+        ]
+        stale_root = re.compile(
+            r"[\"']xval[\"']\s*/\s*[\"'](?:" + "|".join(map(re.escape, retired_names)) + r")[\"']"
+        )
+        for relative in ledger["dependencies_and_compatibility"]["maintained_consumer_files"]:
+            consumer = REPO / relative
+            self.assertTrue(consumer.is_file(), relative)
+            self.assertIsNone(stale_root.search(consumer.read_text(encoding="utf-8")), relative)
 
         with (path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
             rows = {

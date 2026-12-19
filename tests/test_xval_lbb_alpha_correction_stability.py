@@ -31,11 +31,7 @@ sys.path.insert(
     0,
     str(
         HERE
-        / "benchmarks"
-        / "cross_validation"
-        / "linear_interpolated_bounce_back"
-        / "xval_history"
-        / "XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME"
+        / "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME"
     ),
 )
 

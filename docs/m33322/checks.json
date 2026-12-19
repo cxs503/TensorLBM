@@ -1,0 +1,46 @@
+{
+  "mission_id": 33322,
+  "unit_tests": {
+    "command": "PYTHONPATH=src python3 -m pytest -q tests/test_lbm_cavity_re1000_ghia.py tests/test_rlbm.py tests/test_lid_driven_cavity.py",
+    "result": "38 passed, 1 third-party deprecation warning",
+    "cluster_extended_job": "cj13411",
+    "cluster_extended_command": "PYTHONPATH=src python3 -m pytest -q tests/test_lbm_cavity_re1000_ghia.py tests/test_rlbm.py tests/test_lid_driven_cavity.py tests/test_benchmark_registry.py tests/test_benchmark_manuals.py tests/test_benchmark_regression_gate.py",
+    "cluster_extended_rc": 0
+  },
+  "lint": {
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "git_diff_check": "passed"
+  },
+  "benchmarks": {
+    "nx65": {
+      "job": "cj13405",
+      "verdict": "PASS",
+      "requested_steps": 30000,
+      "actual_steps": 40000,
+      "last_resid": 6.970763206481934e-05
+    },
+    "nx129": {
+      "job": "cj13406",
+      "verdict": "PASS",
+      "requested_steps": 60000,
+      "actual_steps": 75000,
+      "last_resid": 8.204206824302673e-05
+    }
+  },
+  "independent_check": {
+    "verdict": "PASS",
+    "max_runner_delta": 0.0
+  },
+  "knowledge_probe": {
+    "knowledge_engine": "offline (:8021 connection refused)",
+    "negative_knowledge_hits": 0,
+    "oss_solutions_api": 404,
+    "oss_solutions_sql": "permission denied for table oss_solutions"
+  },
+  "report": {
+    "id": 34558,
+    "status": "published",
+    "scenario_key": "BENCH-LBM-CAVITY-RE1000-GHIA"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "mission_id": 33213,
+  "round": 1,
+  "verdict": "FAIL",
+  "headline": "FAIL: LBM-SPHERE-DRAG-SN-RE400 — 根因定位完成（初始条件把固体体置于自由流、wet-node 与 BFL 壁面不兼容），但修复未完成（cluster 重算超时），下轮需按修复方案重跑",
+  "ref": {
+    "value": 0.6118966062415383,
+    "source": "Schiller-Naumann: Cd=24/Re*(1+0.15*Re^0.687), Re=400; independently recomputed 24/400*(1+0.15*400^0.687)=0.6118966062415383",
+    "locator": "Schiller-Naumann Eq. (1); Clift, Grace & Weber (1978)"
+  },
+  "tolerance": {"rel_tol": 0.08, "quantity": "Cd"},
+  "got": {
+    "D16_bgk_bfl_lab": 0.464,
+    "D16_bgk_wet_node": 2.785,
+    "D8_bgk_bfl_lab_step400": 0.798,
+    "D8_bgk_wet_node_step400": 6.97,
+    "D8_bgk_pressure_friction_step400": 21.67
+  },
+  "rel_error": {
+    "D16_bgk_bfl_lab": -0.242,
+    "D16_bgk_wet_node": 3.553,
+    "D8_bgk_pressure_friction": 34.4
+  },
+  "root_cause": [
+    "1. 初始条件把固体体（球内全部格点）置于自由流平衡 u=u_in（run.py 第 122 行 equilibrium3d(ones, u_in, ...) 全域赋值），而非'体静止'。这使 wet-node 在 step0 报出 Cd~104（D=8/16 均 103.98），BFL 台账在 step0 报出 Cd~66-87——两个力估计器都带巨大虚假背景。",
+    "2. wet-node MEM（F=2*Σ c_q f_q(x_solid)）假设全反弹（bounce-back 后向流=入射流），与 BFL 插值壁面（f_bc_stat 按 q 插值，q≠0.5 时 ≠ f_q）不兼容。低 Re（RE10/50/100，REFINED 用 MRT+NoDynamics）边界层厚、插值误差小所以能过；Re=400 边界层薄（~0.4 格）插值误差放大，wet-node 报 +355%。",
+    "3. BFL 实验室系账本在 Re=400 收敛到 0.464（-24%），在 Re=1000 收敛到 0.440（+0.47%）——'Re 平坦'（0.44-0.46），未捕获 S-N 的 Re 依赖性（0.612→0.438）。疑似与初始条件虚假背景未完全衰减 + 边界层欠分辨共同作用。"
+  ],
+  "fix_proposal": [
+    "A. 初始条件改为'流体自由流 + 固体体静止'（u[solid]=0），消除 step0 虚假背景（已写回归测试 tests/test_wet_node_initial_rest_contract.py，修前失败/修后通过）。",
+    "B. 主测力改用 BFL 实验室系账本（与 RE1000 验证一致），wet-node 仅作交叉核对（因 wet-node 与 BFL 壁面不兼容）。",
+    "C. 若 BFL 仍 -24%，提高分辨率到 D=24（RE1000 同分辨率）或改用 MRT+NoDynamics（REFINED 同配置）重跑。"
+  ],
+  "ruled_out_this_round": [
+    "非参考值错误：S-N 0.612 四路独立复算一致（24/400*(1+0.15*400^0.687)=0.6118966062415383）。",
+    "非容差/测试凑过：未改参考值、未放宽容差。",
+    "非发散：BGK/MRT 均未发散（finite 检查通过）。"
+  ],
+  "next_round": "按 fix_proposal A+B 重跑 D=16/20（cluster 递交，timeout 7200），若仍超差再试 C（D=24 或 MRT+NoDynamics）。",
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-SPHERE-DRAG-SN-RE400/run.py --D 16,20 --Re 400 --u-in 0.05 --steps 6000,8000 --out runs/lbm_sphere_drag_sn_re400",
+  "artifacts": [
+    "tests/test_wet_node_initial_rest_contract.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE400/diag_re400_root.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE400/diag_mrt_re400.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-RE400/diag_bgk_d24.py",
+    "runs/diag_re400_collision.json",
+    "runs/probe_re400_wall_frame.json"
+  ],
+  "notes": "cluster 重算（D=16/24, 4000 步）在 loong64 节点 1h 超时未出结果；本单以本地短诊断（D=8, 200-400 步）+ 上轮 m33166 全量结果（D=16, 6000 步）定位根因。"
+}
