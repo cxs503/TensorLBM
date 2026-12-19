@@ -1,0 +1,58 @@
+{
+  "mission_id": 33322,
+  "checks": [
+    {
+      "artifact": "docs/m33322/evidence/nx65/result.json",
+      "got": {
+        "u_mid": -0.06402545422315598,
+        "v_mid": 0.025232594460248947,
+        "rmse_u": 0.015523620232553083,
+        "rmse_v": 0.015317225756745292,
+        "max_abs_dev_pct": 2.8349677540660254
+      },
+      "runner_delta": {
+        "u_mid": 0.0,
+        "v_mid": 0.0,
+        "rmse_u": 0.0,
+        "rmse_v": 0.0,
+        "max_abs_dev_pct": 0.0
+      },
+      "gates": {
+        "u_mid_abs_lt_0.01": true,
+        "v_mid_abs_lt_0.01": true,
+        "rmse_u_lt_0.05": true,
+        "max_abs_dev_lt_5pct": true,
+        "steady_state": true,
+        "matches_runner": true
+      },
+      "pass": true
+    },
+    {
+      "artifact": "docs/m33322/evidence/nx129/result.json",
+      "got": {
+        "u_mid": -0.06363906897604465,
+        "v_mid": 0.025422478094697,
+        "rmse_u": 0.0062369998873691495,
+        "rmse_v": 0.005587296243629248,
+        "max_abs_dev_pct": 1.4126857742667198
+      },
+      "runner_delta": {
+        "u_mid": 0.0,
+        "v_mid": 0.0,
+        "rmse_u": 0.0,
+        "rmse_v": 0.0,
+        "max_abs_dev_pct": 0.0
+      },
+      "gates": {
+        "u_mid_abs_lt_0.01": true,
+        "v_mid_abs_lt_0.01": true,
+        "rmse_u_lt_0.05": true,
+        "max_abs_dev_lt_5pct": true,
+        "steady_state": true,
+        "matches_runner": true
+      },
+      "pass": true
+    }
+  ],
+  "verdict": "PASS"
+}
