@@ -1,0 +1,33 @@
+{
+  "code": "LBM-CAPILLARY-RISE-JURIN",
+  "title": "Capillary rise equilibrium height in a vertical tube vs Jurin's law",
+  "physics": "Capillary rise of a wetting liquid in a vertical tube to static equilibrium; correctness of the diffuse-interface (free-energy) model for capillary-driven static meniscus and the Jurin equilibrium height",
+  "params": {
+    "g": 0.0001,
+    "r": 8.0,
+    "rho": 1.0,
+    "grid": "33x33x128 (tube cross-section 33x33, height 128)",
+    "model": "free-energy binary (Cahn-Hilliard) diffuse interface, surface tension sigma, contact angle theta (wetting)",
+    "sigma": 0.02,
+    "steps": "20000 (transient rise to static equilibrium)",
+    "theta": 0.0,
+    "metric": "equilibrium rise height h_eq = liquid column height above the reservoir level",
+    "lattice": "D3Q19 (or D2Q9 cross-section)",
+    "geometry": "vertical tube of radius r, open top, liquid initially filling the bottom; gravity g downward"
+  },
+  "ref": [
+    {
+      "unit": "lattice units",
+      "value": 50.0,
+      "source": "Jurin's law h_eq = 2*sigma*cos(theta)/(rho*g*r)",
+      "locator": "Jurin (1718); Lucas (1918); Washburn (1921)",
+      "quantity": "equilibrium capillary rise height h_eq"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "h_eq"
+  },
+  "suggested_command": "python benchmarks/LBM-CAPILLARY-RISE-JURIN/run.py --r 8 --sigma 0.02 --g 1e-4 --steps 20000 --out runs/capillary_rise_jurin",
+  "compute_estimate": "~15 min CPU (33x33x128, 20000 steps)"
+}
