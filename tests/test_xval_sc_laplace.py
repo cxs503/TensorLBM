@@ -21,7 +21,12 @@ import numpy as np
 import pytest
 
 CASE = (
-    Path(__file__).resolve().parents[1] / "benchmarks" / "cross_validation" / "shan_chen_laplace_calibration" / "xval_history" / "XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION"
+    Path(__file__).resolve().parents[1]
+    / "benchmarks"
+    / "cross_validation"
+    / "shan_chen_laplace_calibration"
+    / "xval_history"
+    / "XVAL-LBM-SHAN-CHEN-LAPLACE-PRESSURE-CALIBRATION"
 )
 _runner_spec = spec_from_file_location("shan_chen_laplace_runner", CASE / "run_xval.py")
 assert _runner_spec is not None and _runner_spec.loader is not None
