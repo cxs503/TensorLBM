@@ -1,0 +1,16 @@
+{
+  "nx": 65,
+  "ny": 65,
+  "source_commit": "715ffcf3f95d6b9894e1c98241821918d1295ff2",
+  "runner_path": "papers/lbm-cavity-ghia-re1000/run.py",
+  "runner_sha256": "0d0c3be4f1786c2af8ed3eba0e73a03f9306ce6216855c9ada76a4602ef18b76",
+  "benchmark_runner_path": "benchmarks/LBM-CAVITY-RE1000-GHIA/run.py",
+  "benchmark_runner_sha256": "62c88c151296a1938617a953a01c1f417c879d08652b13bddfbd131cfbe4deb7",
+  "solver_files": {
+    "src/tensorlbm/d2q9.py": "fec682581dfc3c0c205ff33622a579177b3b18b43f7729f3704b5d12f6cad746",
+    "src/tensorlbm/solver.py": "fb2713840187739ebcc28bf49bb38a2dff4d69c9bb1b794392c03b736a40b967",
+    "src/tensorlbm/lid_driven_cavity.py": "f409e0b31e233d936e82d45b9125a8151944bb03fccc82bc67a5255fe1134122"
+  },
+  "raw_profiles_sha256": "589cce5d9bcaf5f0dacc81b0c418337c5d68b96f7ec19a6259a8e13d79201655",
+  "command": "papers/lbm-cavity-ghia-re1000/run.py run-grid --nx 65 --ny 65 --steps 30000 --max-steps 200000 --out runs/m33497/nx65 --source-commit 715ffcf3f95d6b9894e1c98241821918d1295ff2"
+}
