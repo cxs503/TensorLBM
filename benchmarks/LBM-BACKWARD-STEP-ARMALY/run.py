@@ -42,7 +42,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -78,15 +77,24 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=str, required=True)
     ap.add_argument("--u-in", type=float, default=0.1, help="mean inlet velocity u_bar")
     ap.add_argument("--collision", default="bgk", choices=["bgk", "trt"])
-    ap.add_argument("--sponge-width-h", type=float, default=3.0,
-                    help="sponge width in outlet heights (default 3.0; the "
-                         "reattachment point must stay upstream of the sponge)")
-    ap.add_argument("--avg-from", type=float, default=0.5,
-                    help="start fraction of the time-averaging window")
+    ap.add_argument(
+        "--sponge-width-h",
+        type=float,
+        default=3.0,
+        help="sponge width in outlet heights (default 3.0; the "
+        "reattachment point must stay upstream of the sponge)",
+    )
+    ap.add_argument(
+        "--avg-from", type=float, default=0.5, help="start fraction of the time-averaging window"
+    )
     ap.add_argument("--steady-tol", type=float, default=5e-3)
-    ap.add_argument("--checkpoint-every", type=int, default=None,
-                    help="save/restore state every N steps so an interrupted "
-                         "run resumes (default: max(1000, steps//12); 0 disables)")
+    ap.add_argument(
+        "--checkpoint-every",
+        type=int,
+        default=None,
+        help="save/restore state every N steps so an interrupted "
+        "run resumes (default: max(1000, steps//12); 0 disables)",
+    )
     ap.add_argument("--tag", default="")
     args = ap.parse_args(argv)
 
@@ -106,9 +114,7 @@ def main(argv=None) -> int:
         )
 
     ckpt_every = (
-        max(1000, args.steps // 12)
-        if args.checkpoint_every is None
-        else args.checkpoint_every
+        max(1000, args.steps // 12) if args.checkpoint_every is None else args.checkpoint_every
     )
     cfg = ArmalyConfig(
         re=args.Re,
@@ -128,11 +134,15 @@ def main(argv=None) -> int:
         tag=args.tag or f"bstep_re{int(round(args.Re))}_{args.nx}x{args.ny}",
     )
 
-    print(f"Geometry: nx={args.nx} ny={args.ny} hi={hi} s={s} H_down={H_down} "
-          f"ER={cfg.expansion_ratio:.4f} x_step={x_step} downstream={downstream} cells")
-    print(f"Physics: Re={args.Re} (Re=u_bar*2*h_in/nu) u_bar={args.u_in} "
-          f"nu={cfg.nu:.5g} tau={cfg.tau:.5f} Mach={cfg.derived()['mach_inlet']:.3f} "
-          f"collision={args.collision}")
+    print(
+        f"Geometry: nx={args.nx} ny={args.ny} hi={hi} s={s} H_down={H_down} "
+        f"ER={cfg.expansion_ratio:.4f} x_step={x_step} downstream={downstream} cells"
+    )
+    print(
+        f"Physics: Re={args.Re} (Re=u_bar*2*h_in/nu) u_bar={args.u_in} "
+        f"nu={cfg.nu:.5g} tau={cfg.tau:.5f} Mach={cfg.derived()['mach_inlet']:.3f} "
+        f"collision={args.collision}"
+    )
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -180,9 +190,11 @@ def main(argv=None) -> int:
     if x_r_h is None or not np.isfinite(x_r_h):
         print("Failed to find a finite reattachment length.")
         return 1
-    print(f"Reattachment length x_r/H = {x_r_h:.4f} (reverse extent "
-          f"{summary['x_r_reverse_extent']:.4f}, mass flux err "
-          f"{summary['mass_flux_rel_error']:.2e})")
+    print(
+        f"Reattachment length x_r/H = {x_r_h:.4f} (reverse extent "
+        f"{summary['x_r_reverse_extent']:.4f}, mass flux err "
+        f"{summary['mass_flux_rel_error']:.2e})"
+    )
     return 0
 
 

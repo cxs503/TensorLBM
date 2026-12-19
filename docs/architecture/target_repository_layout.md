@@ -6,6 +6,11 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [Triton wall-parity source-entrypoint ledger](migrations/triton-wall-parity-source-entrypoint-2026-12-19.json)
+replaces its machine-specific source path with the repository-local canonical
+`src/tensorlbm` entrypoint. The CUDA test body, thresholds and skip condition are
+unchanged; this static placement batch does not claim a CUDA or scientific replay.
+
 The [XVAL root retirement ledger](migrations/xval-root-retirement-2026-12-19.json)
 places all ten remaining cross-validation campaign bundles with their canonical
 benchmark owners, records every original file checksum and updates maintained

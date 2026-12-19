@@ -4605,6 +4605,39 @@ class RepositoryReportMigrationTests(unittest.TestCase):
             )
         self.assertIn("not_executed", ledger["runtime_compatibility"])
 
+    def test_cuda_wall_parity_uses_canonical_source_entrypoint(self):
+        ledger_name = "tri" + "ton-wall-parity-source-entrypoint-2026-12-19.json"
+        ledger_path = LEDGER_PATH.parent / ledger_name
+        ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+        entry = ledger["entry"]
+        current = (REPO / entry["path"]).read_bytes()
+        original = subprocess.check_output(
+            ["git", "cat-file", "blob", entry["original_git_blob"]], cwd=REPO
+        )
+        self.assertEqual(len(original), entry["original_bytes"])
+        self.assertEqual(hashlib.sha256(original).hexdigest(), entry["original_sha256"])
+        self.assertEqual(len(current), entry["candidate_bytes"])
+        self.assertEqual(hashlib.sha256(current).hexdigest(), entry["candidate_sha256"])
+        self.assertIn(entry["old_source_path"].encode(), original)
+        self.assertNotIn(entry["old_source_path"].encode(), current)
+        self.assertIn(b"from tensorlbm.advanced_collision_contract import", current)
+        policy = json.loads((REPO / "docs/architecture/source_authority_policy.json").read_text())
+        self.assertNotIn(entry["path"], policy["allowed_active_references"])
+        self.assertEqual(len(policy["allowed_active_references"]), 10)
+        self.assertEqual(ledger["source_authority"]["canonical_root"], "src/tensorlbm")
+        self.assertFalse(ledger["science"]["algorithm_changed"])
+        self.assertEqual(ledger["science"]["current_acceptance"], "not_evaluated")
+        with (ledger_path.parent.parent / "migration_manifest.csv").open(newline="") as stream:
+            rows = [
+                row
+                for row in csv.DictReader(stream)
+                if row["verification"] == ledger_path.relative_to(REPO).as_posix()
+            ]
+        self.assertEqual(
+            [(row["old_path"], row["new_path"]) for row in rows],
+            [(entry["path"], entry["path"])],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
