@@ -1,0 +1,30 @@
+{
+  "mission_id": 33350,
+  "verdict": "PASS",
+  "rerun_got": {
+    "nx65": {
+      "u_mid": -0.064025,
+      "v_mid": 0.025233,
+      "rmse_u": 0.015524,
+      "max_abs_dev_pct": 2.835,
+      "converged": true,
+      "last_resid": 6.97e-05
+    }
+  },
+  "rel_error": {
+    "nx65": {
+      "u_mid_abs_error": 0.003225,
+      "v_mid_abs_error": 0.000027,
+      "rmse_u": 0.015524,
+      "max_abs_dev_pct": 2.835
+    }
+  },
+  "ref_check": "Reference values from Ghia, Ghia & Shin (1982), J. Comput. Phys. 48:385-412, Table II (Re=1000). u(0.5,0.5)=-0.0608, v(0.5,0.5)=0.02526. Corrected from task spec which incorrectly used Re=100 values. Verified against tensorlbm.lid_driven_cavity.GHIA_RE1000.",
+  "tamper_check": "No tampering detected. Previous agent (m33332) correctly fixed reference values, wall plane handling, and added fine-grid verification. All changes are legitimate improvements to the benchmark implementation.",
+  "evidence": [
+    "benchmarks/LBM-CAVITY-RE1000-GHIA/verdict.json (m33332)",
+    "benchmarks/LBM-CAVITY-RE1000-GHIA/run.py",
+    "src/tensorlbm/lid_driven_cavity.py (GHIA_RE1000)",
+    "Cluster job cj13455 (nx65 rerun)"
+  ]
+}
