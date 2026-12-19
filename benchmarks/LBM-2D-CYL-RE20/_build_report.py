@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build the LBM-2D-CYL-RE20 R2 report JSON (figures embedded as base64)."""
+
 import base64
 import json
 from pathlib import Path
@@ -7,14 +8,17 @@ from pathlib import Path
 ROOT = Path("/root/tp-agent/work/m33295")
 fig_dir = ROOT / "runs" / "cyl_re20_D40"
 
+
 def b64(p):
     return base64.b64encode(p.read_bytes()).decode()
+
 
 fig_cd = b64(fig_dir / "fig_cd_time.png")
 fig_vel = b64(fig_dir / "fig_velocity.png")
 
 # D=40 numbers (from the checkpoint, zero hand-copy)
 import numpy as np
+
 ck = np.load("/tmp/cj13466/cj13466/repo/runs/cyl_re20_D40/checkpoint.npz")
 fx = ck["fx"]
 D = 40
@@ -102,7 +106,7 @@ D=60（30000 步）收敛检查：已递交集群（cj13499），结果待回传
 | 关键量 | 本仓值 | 基准 | 相对误差 | 是否 < 8% |
 |---|---|---|---|---|
 | D=40 Cd（最后 2000 步） | {cd_last2000:.4f} | 2.05 | {err_last2000:.2%} | **是（PASS）** |
-| D=40 Cd（最后 1000 步） | {cd_last1000:.4f} | 2.05 | {abs(cd_last1000-ref)/ref:.2%} | 是 |
+| D=40 Cd（最后 1000 步） | {cd_last1000:.4f} | 2.05 | {abs(cd_last1000 - ref) / ref:.2%} | 是 |
 
 （无基准的量已声明来源；D=60 收敛检查待回传后补充。）
 """
@@ -115,8 +119,16 @@ report = {
     "tags": ["lbm", "cylinder", "drag", "re20", "bfl", "mem", "benchmark", "defect-fix"],
     "markdown": markdown,
     "figures": [
-        {"name": "fig_cd_time.png", "caption": "LBM-2D-CYL-RE20 R2: drag coefficient vs time (D=40), converging to Norberg 1993 Cd=2.05", "png_base64": fig_cd},
-        {"name": "fig_velocity.png", "caption": "LBM-2D-CYL-RE20 R2: velocity magnitude field at step 14000 (D=40), steady attached flow", "png_base64": fig_vel},
+        {
+            "name": "fig_cd_time.png",
+            "caption": "LBM-2D-CYL-RE20 R2: drag coefficient vs time (D=40), converging to Norberg 1993 Cd=2.05",
+            "png_base64": fig_cd,
+        },
+        {
+            "name": "fig_velocity.png",
+            "caption": "LBM-2D-CYL-RE20 R2: velocity magnitude field at step 14000 (D=40), steady attached flow",
+            "png_base64": fig_vel,
+        },
     ],
 }
 

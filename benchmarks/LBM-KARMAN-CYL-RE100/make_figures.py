@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 from pathlib import Path
 
 import matplotlib
@@ -67,7 +66,12 @@ def fig_forces(run: dict, out: Path) -> Path:
     fig, ax = plt.subplots(2, 1, figsize=(10, 6), sharex=True)
     ax[0].plot(steps[w0:], cd[w0:], label="Cd (Ladd)")
     ax[0].plot(steps[w0:], series["cd_pair"][w0:], "--", label="Cd (pair ledger)", alpha=0.7)
-    ax[0].axhline(res["benchmark"]["ref"]["cd"], color="r", ls=":", label=f"ref {res['benchmark']['ref']['cd']}")
+    ax[0].axhline(
+        res["benchmark"]["ref"]["cd"],
+        color="r",
+        ls=":",
+        label=f"ref {res['benchmark']['ref']['cd']}",
+    )
     ax[0].set_ylabel("Cd")
     ax[0].legend()
     ax[0].set_title(f"D={D}, Re=100 — drag/lift time series (analysis window)")
@@ -96,7 +100,12 @@ def fig_st_fft(run: dict, out: Path) -> Path:
     st_axis = freqs * D / u_in
     fig, ax = plt.subplots(figsize=(8, 4))
     ax.plot(st_axis, spec, lw=1.2)
-    ax.axvline(res["benchmark"]["ref"]["st"], color="r", ls=":", label=f"ref St={res['benchmark']['ref']['st']}")
+    ax.axvline(
+        res["benchmark"]["ref"]["st"],
+        color="r",
+        ls=":",
+        label=f"ref St={res['benchmark']['ref']['st']}",
+    )
     if res.get("st") is not None:
         ax.axvline(res["st"], color="g", ls="--", label=f"got St={res['st']}")
     ax.set_xlabel("Strouhal number St = f·D/U")

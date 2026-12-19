@@ -48,13 +48,33 @@ def main() -> None:
 
     # ---- Fig 1: Cd history, both calibers vs reference band
     fig, ax = plt.subplots(figsize=(8, 5))
-    ax.plot(steps, cd_drive, "o-", ms=3, lw=1.2, color="tab:blue",
-            label="Cd_drive (box momentum balance)")
-    ax.plot(steps, cd_marker, "s-", ms=3, lw=1.0, alpha=0.7, color="tab:red",
-            label="Cd_marker (IB reaction force)")
+    ax.plot(
+        steps,
+        cd_drive,
+        "o-",
+        ms=3,
+        lw=1.2,
+        color="tab:blue",
+        label="Cd_drive (box momentum balance)",
+    )
+    ax.plot(
+        steps,
+        cd_marker,
+        "s-",
+        ms=3,
+        lw=1.0,
+        alpha=0.7,
+        color="tab:red",
+        label="Cd_marker (IB reaction force)",
+    )
     ax.axhline(REF, color="k", ls="--", lw=1.5, label=f"S-N ref = {REF:.4f}")
-    ax.axhspan(REF * (1 - TOL), REF * (1 + TOL), color="green", alpha=0.12,
-               label=f"\u00b1{TOL * 100:.0f}% band")
+    ax.axhspan(
+        REF * (1 - TOL),
+        REF * (1 + TOL),
+        color="green",
+        alpha=0.12,
+        label=f"\u00b1{TOL * 100:.0f}% band",
+    )
     ax.set_xlabel("LBM step")
     ax.set_ylabel("Drag coefficient Cd")
     ax.set_title(f"LBM-IB3D-MDF-SPH-RE200-D12: Cd history ({title_grid})")
@@ -82,8 +102,7 @@ def main() -> None:
     mid = ny // 2
     u_mag = np.sqrt(ux[mid] ** 2 + uy[mid] ** 2 + uz[mid] ** 2)
     fig, ax = plt.subplots(figsize=(8, 6))
-    im = ax.imshow(u_mag, origin="lower", aspect="auto", cmap="viridis",
-                   extent=[0, nx, 0, nz])
+    im = ax.imshow(u_mag, origin="lower", aspect="auto", cmap="viridis", extent=[0, nx, 0, nz])
     ax.set_xlabel("x (cells)")
     ax.set_ylabel("z (cells)")
     ax.set_title(f"Midplane (y={mid}) |u| ({title_grid})")
@@ -93,8 +112,10 @@ def main() -> None:
     plt.close(fig)
 
     print(f"figures written to {FIG}")
-    print(f"  cd_drive_mean={res['cd_drive_mean']:.4f} "
-          f"cd_marker_mean={res['cd_marker_mean']:.4f} ref={REF:.4f}")
+    print(
+        f"  cd_drive_mean={res['cd_drive_mean']:.4f} "
+        f"cd_marker_mean={res['cd_marker_mean']:.4f} ref={REF:.4f}"
+    )
 
 
 if __name__ == "__main__":

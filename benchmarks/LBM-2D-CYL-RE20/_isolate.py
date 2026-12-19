@@ -3,6 +3,7 @@
 
 Small domain (D=20, 25D x 12D), short run (3000 steps), BGK, Re=20.
 """
+
 from __future__ import annotations
 
 import json
@@ -12,14 +13,14 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from tensorlbm.boundary.interpolated_bounce_back import interpolated_bounce_back
 from tensorlbm.boundaries import (
-    compute_obstacle_forces,
     bounce_back_cells,
+    compute_obstacle_forces,
     zou_he_inlet_velocity,
     zou_he_outlet_pressure,
 )
-from tensorlbm.d2q9 import C, OPPOSITE, equilibrium
+from tensorlbm.boundary.interpolated_bounce_back import interpolated_bounce_back
+from tensorlbm.d2q9 import OPPOSITE, C, equilibrium
 from tensorlbm.solver import collide_bgk, stream
 
 
@@ -102,7 +103,9 @@ def run_arm(D, steps, arm, out_dir):
     cd_std = float(cd[w0:].std())
     out_dir.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(out_dir / f"series_{arm}.npz", cd=cd)
-    print(f"[{arm}] D={D} steps={steps} Cd={cd_mean:.4f} ± {cd_std:.4f} (elapsed {time.time()-t0:.1f}s)")
+    print(
+        f"[{arm}] D={D} steps={steps} Cd={cd_mean:.4f} ± {cd_std:.4f} (elapsed {time.time() - t0:.1f}s)"
+    )
     return {"arm": arm, "D": D, "steps": steps, "cd_mean": cd_mean, "cd_std": cd_std}
 
 

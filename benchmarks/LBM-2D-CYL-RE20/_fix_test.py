@@ -1,31 +1,47 @@
 #!/usr/bin/env python3
 """Quick test: compare BFL(fixed) vs standard BB vs current-buggy at small D."""
-import json, time
+
+import json
+import time
 from pathlib import Path
-import numpy as np, torch
-from tensorlbm.boundary.interpolated_bounce_back import interpolated_bounce_back
+
+import numpy as np
+import torch
+
 from tensorlbm.boundaries import (
-    compute_obstacle_forces, bounce_back_cells,
-    zou_he_inlet_velocity, zou_he_outlet_pressure,
+    bounce_back_cells,
+    compute_obstacle_forces,
+    zou_he_inlet_velocity,
+    zou_he_outlet_pressure,
 )
-from tensorlbm.d2q9 import C, OPPOSITE, equilibrium
+from tensorlbm.boundary.interpolated_bounce_back import interpolated_bounce_back
+from tensorlbm.d2q9 import OPPOSITE, C, equilibrium
 from tensorlbm.solver import collide_bgk, stream
+
 
 def cylinder_mask(nx, ny, cx, cy, radius, device):
     yy, xx = torch.meshgrid(
         torch.arange(ny, device=device, dtype=torch.float32),
-        torch.arange(nx, device=device, dtype=torch.float32), indexing="ij")
+        torch.arange(nx, device=device, dtype=torch.float32),
+        indexing="ij",
+    )
     return (xx - cx) ** 2 + (yy - cy) ** 2 < (radius - 0.01) ** 2
+
 
 def cylinder_sdf(nx, ny, cx, cy, radius, device):
     yy, xx = torch.meshgrid(
         torch.arange(ny, device=device, dtype=torch.float32),
-        torch.arange(nx, device=device, dtype=torch.float32), indexing="ij")
+        torch.arange(nx, device=device, dtype=torch.float32),
+        indexing="ij",
+    )
     return torch.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) - (radius - 0.01)
 
+
 def run_arm(D, steps, arm, out_dir):
-    Re = 20.0; u_in = 0.05
-    nu = u_in * D / Re; tau = 0.5 + 3.0 * nu
+    Re = 20.0
+    u_in = 0.05
+    nu = u_in * D / Re
+    tau = 0.5 + 3.0 * nu
     device = torch.device("cpu")
     nx, ny = int(25 * D), int(12 * D)
     x_cyl, y_cyl = 5.0 * D, ny / 2.0
@@ -41,23 +57,28 @@ def run_arm(D, steps, arm, out_dir):
     for step in range(1, steps + 1):
         if arm == "buggy":  # current benchmark: pre-collision f_pre + BFL only
             f_pre = f.clone()
-            f = collide_bgk(f, tau); f = stream(f)
+            f = collide_bgk(f, tau)
+            f = stream(f)
             lx, ly = compute_obstacle_forces(f, solid)
             f = interpolated_bounce_back(f, f_pre, sdf, solid, C.to(device), OPPOSITE.to(device))
         elif arm == "fixed":  # post-collision f_pre + BB(all solid) + BFL(cut links)
-            f = collide_bgk(f, tau); f_pre = f.clone(); f = stream(f)
+            f = collide_bgk(f, tau)
+            f_pre = f.clone()
+            f = stream(f)
             lx, ly = compute_obstacle_forces(f, solid)
             f = bounce_back_cells(f, solid)
             f = interpolated_bounce_back(f, f_pre, sdf, solid, C.to(device), OPPOSITE.to(device))
         elif arm == "bb":  # standard half-way bounce-back only
-            f = collide_bgk(f, tau); f = stream(f)
+            f = collide_bgk(f, tau)
+            f = stream(f)
             lx, ly = compute_obstacle_forces(f, solid)
             f = bounce_back_cells(f, solid)
         else:
             raise ValueError(arm)
         f = zou_he_inlet_velocity(f, u_in)
         f = zou_he_outlet_pressure(f, rho_out=1.0)
-        f[:, 0, :] = f[:, 1, :]; f[:, -1, :] = f[:, -2, :]
+        f[:, 0, :] = f[:, 1, :]
+        f[:, -1, :] = f[:, -2, :]
         fx_h.append(float(lx.item()))
         if step % 500 == 0:
             print(f"[{arm}] step {step}/{steps} fx={lx.item():.4f}", flush=True)
@@ -66,11 +87,15 @@ def run_arm(D, steps, arm, out_dir):
     q_dyn = 0.5 * u_in * u_in * D
     cd = np.asarray(fx_h, dtype=np.float64) / q_dyn
     w0 = max(0, steps - 500)
-    cd_mean = float(cd[w0:].mean()); cd_std = float(cd[w0:].std())
+    cd_mean = float(cd[w0:].mean())
+    cd_std = float(cd[w0:].std())
     out_dir.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(out_dir / f"series_{arm}.npz", cd=cd)
-    print(f"[{arm}] D={D} steps={steps} Cd={cd_mean:.4f} ± {cd_std:.4f} (elapsed {time.time()-t0:.1f}s)")
+    print(
+        f"[{arm}] D={D} steps={steps} Cd={cd_mean:.4f} ± {cd_std:.4f} (elapsed {time.time() - t0:.1f}s)"
+    )
     return {"arm": arm, "D": D, "steps": steps, "cd_mean": cd_mean, "cd_std": cd_std}
+
 
 if __name__ == "__main__":
     out = Path("runs/cyl_fix_test")

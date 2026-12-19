@@ -35,21 +35,15 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-import torch
-
-from tensorlbm import ibm3d_mdf as mdf
 
 CASE = (
-    Path(__file__).resolve().parents[1]
-    / "benchmarks"
-    / "LBM-IB3D-MDF-SPH-RE200-D12"
-    / "case.json"
+    Path(__file__).resolve().parents[1] / "benchmarks" / "LBM-IB3D-MDF-SPH-RE200-D12" / "case.json"
 )
 
 # Predeclared thresholds (from the R1/R2 evidence, not fitted to the R3 run):
-MIN_MARKER_SPACING = 2.0   # cells; MDF fixed point stable only above this
-MAX_BLOCKAGE = 0.15        # D/ny; periodic-box confinement limit
-MIN_BOUNDARY_LAYER = 2.0   # cells; no-slip resolvability for the 4-pt kernel
+MIN_MARKER_SPACING = 2.0  # cells; MDF fixed point stable only above this
+MAX_BLOCKAGE = 0.15  # D/ny; periodic-box confinement limit
+MIN_BOUNDARY_LAYER = 2.0  # cells; no-slip resolvability for the 4-pt kernel
 
 
 def _icosphere_edge_spacing(subdivisions: int, radius: float) -> float:
@@ -57,19 +51,44 @@ def _icosphere_edge_spacing(subdivisions: int, radius: float) -> float:
     phi = (1 + math.sqrt(5)) / 2
     verts = np.array(
         [
-            [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
-            [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
-            [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1],
+            [-1, phi, 0],
+            [1, phi, 0],
+            [-1, -phi, 0],
+            [1, -phi, 0],
+            [0, -1, phi],
+            [0, 1, phi],
+            [0, -1, -phi],
+            [0, 1, -phi],
+            [phi, 0, -1],
+            [phi, 0, 1],
+            [-phi, 0, -1],
+            [-phi, 0, 1],
         ],
         dtype=np.float64,
     )
     verts /= np.linalg.norm(verts[0])
     faces = np.array(
         [
-            [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
-            [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
-            [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
-            [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
+            [0, 11, 5],
+            [0, 5, 1],
+            [0, 1, 7],
+            [0, 7, 10],
+            [0, 10, 11],
+            [1, 5, 9],
+            [5, 11, 4],
+            [11, 10, 2],
+            [10, 7, 6],
+            [7, 1, 8],
+            [3, 9, 4],
+            [3, 4, 2],
+            [3, 2, 6],
+            [3, 6, 8],
+            [3, 8, 9],
+            [4, 9, 5],
+            [2, 4, 11],
+            [6, 2, 10],
+            [8, 6, 7],
+            [9, 8, 1],
         ],
         dtype=np.int64,
     )
@@ -160,16 +179,13 @@ def test_case_grid_consistent_with_d_multiples() -> None:
     grid = [int(v) for v in p["grid_zyx"]]
     nz, ny, nx = grid
     assert nx == int(round(float(p["streamwise_D"]) * D)), (
-        f"grid_zyx[2]={nx} != round(streamwise_D*D)="
-        f"{int(round(float(p['streamwise_D']) * D))}"
+        f"grid_zyx[2]={nx} != round(streamwise_D*D)={int(round(float(p['streamwise_D']) * D))}"
     )
     assert ny == int(round(float(p["lateral_D"]) * D)), (
-        f"grid_zyx[1]={ny} != round(lateral_D*D)="
-        f"{int(round(float(p['lateral_D']) * D))}"
+        f"grid_zyx[1]={ny} != round(lateral_D*D)={int(round(float(p['lateral_D']) * D))}"
     )
     assert nz == int(round(float(p["depth_D"]) * D)), (
-        f"grid_zyx[0]={nz} != round(depth_D*D)="
-        f"{int(round(float(p['depth_D']) * D))}"
+        f"grid_zyx[0]={nz} != round(depth_D*D)={int(round(float(p['depth_D']) * D))}"
     )
 
 

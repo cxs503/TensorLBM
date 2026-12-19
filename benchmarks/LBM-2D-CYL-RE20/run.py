@@ -66,7 +66,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import time
 from pathlib import Path
 
@@ -74,8 +73,8 @@ import numpy as np
 import torch
 
 from tensorlbm.boundaries import (
-    compute_obstacle_forces,
     bounce_back_cells,
+    compute_obstacle_forces,
     zou_he_inlet_velocity,
     zou_he_outlet_pressure,
 )
@@ -97,9 +96,7 @@ def cylinder_mask(
     return (xx - cx) ** 2 + (yy - cy) ** 2 < (radius - 0.01) ** 2
 
 
-def cylinder_surface(
-    solid: torch.Tensor, device: torch.device
-) -> torch.Tensor:
+def cylinder_surface(solid: torch.Tensor, device: torch.device) -> torch.Tensor:
     """Surface cells = solid cells with a fluid neighbour in any cardinal direction.
 
     This is the set of cells that exchange momentum with the fluid (the
@@ -232,7 +229,10 @@ def run(
     # Save series for plotting
     np.savez_compressed(out_dir / "series.npz", cd=cd)
 
-    print(f"[D={D}] Cd = {cd_mean:.4f} ± {cd_std:.4f} (ref={ref_cd}, err={err_cd:.2%}, {'PASS' if passed else 'FAIL'})", flush=True)
+    print(
+        f"[D={D}] Cd = {cd_mean:.4f} ± {cd_std:.4f} (ref={ref_cd}, err={err_cd:.2%}, {'PASS' if passed else 'FAIL'})",
+        flush=True,
+    )
     return result
 
 
