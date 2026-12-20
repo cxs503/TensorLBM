@@ -26,11 +26,11 @@
       "source_sha256": "efcf464c3818d7b4da083763364f472d55249fc2e8b649ea1b006e5d68bf7617",
       "source_callable_ast_sha256": "de555f113be166a31b5eeedde0996215135094cd624a9c70c6922486fcba02dd",
       "current_callable_ast_sha256": "de555f113be166a31b5eeedde0996215135094cd624a9c70c6922486fcba02dd",
-      "current_git_blob": "b7dfcb28114da49d5db727933a365f2ea74c0fa3",
-      "current_bytes": 34854,
-      "current_sha256": "65df190ffcef64d7c14bd1fda99d3f0c2c56630ffec048bee139e9454eff0cd6",
+      "current_git_blob": "2c5a81823e6537af9bcf7cbf75b65fd7a78d5818",
+      "current_bytes": 36426,
+      "current_sha256": "58efa1bd0131c4dc49f74470a5239d5e5edc8e9170e91a974d58cb2706552aef",
       "byte_identical": false,
-      "change": "Only the documented launch command and repository-root depth changed. All 24 top-level function/class ASTs retain the source-main fingerprint.",
+      "change": "The documented launch command and repository-root depth changed; Ruff removed one unused module import and normalized formatting after the new benchmark-owned path entered lint scope. All 24 top-level function/class ASTs retain the source-main fingerprint.",
       "updated_consumers": [
         "docs/XVAL-LBM-ISO8-WALL-NORMAL-TABLE.md",
         "tests/test_wall_normal_iso8.py"
@@ -67,6 +67,11 @@
       "command": "compare normalized function/class AST fingerprints before and after relocation",
       "result": "PASS",
       "scope": "All 24 callable definitions retain their source-main AST fingerprint; only the path-bearing module constant and documentation changed."
+    },
+    {
+      "command": "ruff check and ruff format --check benchmarks/cross_validation/iso8_wall_normal_table/xval_iso8_wall_normal_table.py",
+      "result": "PASS",
+      "scope": "The relocated maintained driver adds no lint or format debt in its new scanned path."
     },
     {
       "command": "python -m pytest tests/test_wall_normal_iso8.py -q",
