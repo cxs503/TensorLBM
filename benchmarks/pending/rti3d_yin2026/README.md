@@ -133,3 +133,54 @@ actual midplane composition, total density, ux and uz in compressed NumPy files.
    gate, not an accuracy claim by the paper.
 
 Do not move this benchmark into verified while startup gates fail.
+
+## P1: executable pressure-based comparator (2026-12-20)
+
+The SC startup fault is **not** concealed by replacing the paper model. The
+separate `tensorlbm.rti3d_cac` path reuses the repository's D3Q19 CAC/HCH
+equilibrium, phase advection source, pressure source and prior W=4 Laplace
+calibration (see `benchmarks/verified/laplace_cac_phasefield/`). It solves
+variable-density RTI with conservative phase evolution, capillary force and
+hydrostatic initialization, conservative halfway no-slip z walls, periodic x/y
+(default), optional side walls, TRT or experimental raw moment MRT, and optional
+globally reduced, interface-damped DSM. Molecular stress relaxation is
+preserved when blending non-stress MRT rates. This is a different interface,
+EOS and force formulation from Yin's Shan–Chen; not a strict reproduction.
+
+FP64 CPU evidence from the pinned modules, not a full repository import or
+GPU run (see `evidence/p1/`). The older TRT receipts predate addition of the
+MRT-specific blend field; the TRT collision is unchanged. Sampled health gates
+are not reference accuracy and do not bound unobserved steps.
+
+| Case | Steps reached | Sampled maximum Ma | Phase inventory relative error |
+|---|---:|---:|---:|
+| Flat, g=0 | 300 | 8.87e-7 | 2.50e-14 |
+| Stable gravity-stratified rest | 300 | 2.69e-6 | 2.65e-14 |
+| At=.5, Re=100, perturbed | 600 | .006881 | 5.16e-14 |
+| At=.5, Re=5000, TRT+DSM | 600 | .011614 | 5.16e-14 |
+| At=.5, Re=5000, MRT+DSM blend .05 | 600 | .011608 | 5.16e-14 |
+| same, blend .1 | 570 (failed) | .131867 | 4.89e-14 |
+| same, blend .25 | 300 (failed) | .631016 | 2.59e-14 |
+| same, blend 1 | 120 (failed) | .370134 | 1.05e-14 |
+| At=.5, Re=500, g=0, perturbed | 600 | .000301 | 5.18e-14 |
+
+Perturbation amplitude increased from .25 to .7801 lattice cells at Re=100,
+and to .9907 at Re=5000; in the matched zero-g control at Re=500 it decreased
+to .1763. This demonstrates qualitative instability vs capillary decay, not
+a validated growth rate. The three static Laplace radii 6, 8, 10 have terminal
+sigma error +2.013%, -0.622%, -0.384%, respectively; the last three sampled
+error magnitudes are all <=2.013%. The calibration is provisional on coarse
+grids. No exact paper growth-rate, bubble, spike or turbulence statistics
+have yet been matched. NL=8 gives only four cells across the interface.
+CPU split/restart at 20 to 40 steps matches uninterrupted f/g/prev bitwise,
+including sampled history. 12 focused mechanics tests passed. Default TRT
+is preferred for GPU screening. Raw MRT blend=.05 is experimental and not
+recommended for production until independently converged.
+
+**GPU dispatch**: [GPU_MISSION.md](GPU_MISSION.md). The executable
+`gpu_preflight.py` requires CUDA and compares deterministic cases against
+these CPU receipts, aborting at the first failure. The full volume phase
+field can be recorded at arbitrary sampling stride; NPZ phase slice and
+profile arrays are computed from actual simulated fields. Checkpoints are
+atomic; keep large results outside Git, return manifests and hashes.
+The case remains pending.

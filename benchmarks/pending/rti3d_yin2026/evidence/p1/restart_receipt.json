@@ -1,0 +1,11 @@
+{
+  "device": "cpu",
+  "dtype": "fp64",
+  "torch": "2.6.0+cpu",
+  "nl": 4,
+  "checkpoint_step": 20,
+  "final_step": 40,
+  "bitwise_equal": {"f": true, "g": true, "prev": true},
+  "sample_history_equal": true,
+  "scientific_verified": false
+}

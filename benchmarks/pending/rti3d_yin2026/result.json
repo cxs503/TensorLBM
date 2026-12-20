@@ -1,0 +1,17 @@
+{
+  "verified": false,
+  "status_note": "Original SC-MRT-DSM P0 failed physical startup; CAC/HCH comparison P1 passed several coarse CPU health gates, not external scientific verification.",
+  "paper_doi": "10.3390/app162412295",
+  "cpu_pilot": {
+    "shape_zyx": [56, 16, 16],
+    "re5000_atwood05_trt_dsm_steps": 600,
+    "re5000_atwood05_trt_dsm_max_ma": 0.011613923612946065,
+    "re5000_atwood05_trt_dsm_max_phase_mass_error": 5.1514348342607263e-14,
+    "mrt_blend_005_health_pass": true,
+    "mrt_blend_01_025_1_health_pass": false,
+    "restart_bitwise_equal": true
+  },
+  "cuda_executed": false,
+  "evidence": ["evidence/", "evidence/p1/"],
+  "promotion_blockers": ["paper-specific SC coexistence and parameter lock", "external quantitative comparison", "grid convergence", "CUDA preflight and production"]
+}
