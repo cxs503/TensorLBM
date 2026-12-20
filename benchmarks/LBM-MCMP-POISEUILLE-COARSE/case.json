@@ -2,8 +2,8 @@
   "code": "LBM-MCMP-POISEUILLE-COARSE",
   "title": "MCMP two-layer stratified Poiseuille (coarse H=16, symmetric f=0.5) vs Huang-Krafcyk-Luo analytic",
   "anchor": "BENCH-LBM-MCMP-POISEUILLE-COARSE",
-  "mission_id": 33580,
-  "round": 1,
+  "mission_id": 33658,
+  "round": 2,
   "physics": "Two-component (MCMP Shan-Chen) stratified Poiseuille flow in a 2D channel driven by a uniform body force; interface position, interface drift (flow rate), and spurious transverse current vs the closed-form two-layer analytic solution.",
   "params": {
     "H": 16,
@@ -25,11 +25,12 @@
     "interface_width": 3.0,
     "wall_convention": "half-way (H = ny-2 = 16); nu_lower = cs^2*(tau_lower-1/2) = 1/6; nu_upper = M*nu_lower = 1/2",
     "ny": 18,
-    "u_eq": "viscous",
-    "force_scheme": "guo",
+    "u_eq": "self",
+    "force_scheme": "shift",
     "sc_form": "standard",
     "dtype": "float32",
-    "device": "cpu"
+    "device": "cpu",
+    "model": "sc-mcmp"
   },
   "ref": [
     {
@@ -66,7 +67,13 @@
     "stopping_rule": "single 5000-step run, no parameter retry, no threshold adjustment after seeing results",
     "note": "spurious_current ref 0.005 is an upper bound, not a target: criterion is got <= ref, rel_error is not applicable"
   },
-  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-MCMP-POISEUILLE-COARSE/run.py --steps 5000 --out runs/mcmp_poiseuille_coarse.json",
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-MCMP-POISEUILLE-COARSE/run.py --model mcmp --M 3 --H 16 --f 0.5 --steps 5000 --out runs/mcmp_poiseuille_coarse.json",
   "compute_estimate": "~12 min CPU per design sheet; measured (repo evidence: 4x49 D2Q9 20000-step driven arm = 66.5 s float32 CPU) projects well under 10 min for 4x18 x 5000 steps",
-  "implementation": "Reuses the verified harness benchmarks/verified/mcmp_stratified_poiseuille/run_sweep.py:run_case (collide_sc_two_component + stream + post-streaming bounce-back + Guo force) and analytic.py closed form; no solver code is re-implemented in this benchmark."
+  "implementation": "Reuses the verified harness benchmarks/verified/mcmp_stratified_poiseuille/run_sweep.py:run_case (collide_sc_two_component + stream + post-streaming bounce-back) and analytic.py closed form; no solver code is re-implemented in this benchmark. Non-scored diagnostics live in diagnostics.py (force-scheme matrix, time convergence, resolution, free-energy model swap); reference audit in ref_audit.py; verdict assembled by make_verdict.py.",
+  "diagnostics_available": [
+    "D1 force-scheme matrix (5000 steps)",
+    "D2 time convergence to 20000 steps",
+    "D3 resolution H=32",
+    "D4 free-energy model-swap (non-scored)"
+  ]
 }
