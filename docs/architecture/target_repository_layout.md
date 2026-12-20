@@ -6,6 +6,14 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [IN99-N03 plot-generator placement ledger](migrations/in99-n03-plot-generator-placement-2026-12-20.json)
+places the maintained turbulent-channel figure generator beside its formal
+Benchmark inputs and runners. The source/current hashes and callable-body
+fingerprints are recorded, the report uses the stable Benchmark path, and the
+repository-root lookup is adjusted only for the new depth. Existing figures and
+verdicts remain historical; this static placement does not claim a scientific
+replay.
+
 The [Triton wall-parity source-entrypoint ledger](migrations/triton-wall-parity-source-entrypoint-2026-12-19.json)
 replaces its machine-specific source path with the repository-local canonical
 `src/tensorlbm` entrypoint. The CUDA test body, thresholds and skip condition are
