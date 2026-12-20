@@ -24,6 +24,10 @@ Subcommands
               *same* wall arrays, and write the comparison artifacts.
 ``report``    figures + markdown tables from the artifacts.
 
+Run from the repository root with::
+
+    python benchmarks/cross_validation/iso8_wall_normal_table/xval_iso8_wall_normal_table.py run
+
 Everything written lands in ``artifacts/xval_iso8_wall_normal_table/``.
 """
 
@@ -43,7 +47,7 @@ from pathlib import Path
 
 import numpy as np
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[3]
 OUT = REPO / "artifacts" / "xval_iso8_wall_normal_table"
 OSS = REPO / "development/verification/wall-boundary-tables/iso8/oss_src/wall_boundary_process.f90"
 BUILD = OUT / "oss_build"

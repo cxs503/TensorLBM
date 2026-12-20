@@ -600,6 +600,12 @@ maintained commands and records original file hashes plus callable-AST equivalen
 The `scripts/` root remains pending owner-by-owner compatibility review;
 this static placement does not claim a new scientific replay.
 
+The [ISO8 wall-normal XVAL driver placement ledger](migrations/iso8-wall-normal-xval-placement-2026-12-20.json)
+places the compiled-reference harness with its cross-validation case, updates
+the maintained report and test hint, and preserves the original board-audit
+paths as historical provenance. The existing pass/fail evidence is unchanged;
+this static placement does not claim a new scientific replay.
+
 The [SUBOFF AMR negative-drag evidence audit](migrations/suboff-amr-negative-drag-evidence-2026-12-16.json)
 traces the published report to the recorded 300-step runs and fixes two stale
 regression tests against the archived plan and matched-arm roster.

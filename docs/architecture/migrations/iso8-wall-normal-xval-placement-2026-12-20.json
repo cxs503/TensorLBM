@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "source_main_commit": "470bda5df42450a905c75237c9916f0cebc4d078",
+  "source_main_tree": "eded4ca35b3b7e44de190d30ac434f7c5035bb0d",
+  "main_top_level_directories": [
+    ".github", "app", "benchmarks", "development", "docs", "examples",
+    "models", "scripts", "src", "tests", "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github", "app", "benchmarks", "development", "docs", "examples",
+    "models", "scripts", "src", "tests", "tools"
+  ],
+  "retired_top_level_directories": [],
+  "placement": {
+    "owner": "XVAL-LBM-ISO8-WALL-NORMAL-TABLE",
+    "new_directory": "benchmarks/cross_validation/iso8_wall_normal_table",
+    "reason": "The maintained driver compiles and compares the external ISO8 wall-normal reference for this one cross-validation case, so the case owns it rather than the shared scripts root."
+  },
+  "entries": [
+    {
+      "old_path": "scripts/xval_iso8_wall_normal_table.py",
+      "new_path": "benchmarks/cross_validation/iso8_wall_normal_table/xval_iso8_wall_normal_table.py",
+      "source_mode": "100644",
+      "source_git_blob": "54d4cb23e29f7b7e550b93288600a0e9ed5c5424",
+      "source_bytes": 34719,
+      "source_sha256": "efcf464c3818d7b4da083763364f472d55249fc2e8b649ea1b006e5d68bf7617",
+      "source_callable_ast_sha256": "de555f113be166a31b5eeedde0996215135094cd624a9c70c6922486fcba02dd",
+      "current_callable_ast_sha256": "de555f113be166a31b5eeedde0996215135094cd624a9c70c6922486fcba02dd",
+      "current_git_blob": "b7dfcb28114da49d5db727933a365f2ea74c0fa3",
+      "current_bytes": 34854,
+      "current_sha256": "65df190ffcef64d7c14bd1fda99d3f0c2c56630ffec048bee139e9454eff0cd6",
+      "byte_identical": false,
+      "change": "Only the documented launch command and repository-root depth changed. All 24 top-level function/class ASTs retain the source-main fingerprint.",
+      "updated_consumers": [
+        "docs/XVAL-LBM-ISO8-WALL-NORMAL-TABLE.md",
+        "tests/test_wall_normal_iso8.py"
+      ],
+      "preserved_historical_records": [
+        "docs/architecture/migrations/wall-boundary-tables-xval-2026-11-24.json",
+        "docs/board_audit/m17969/AUDIT_m17865.md",
+        "docs/board_audit/m17969/audit_m17865.py",
+        "docs/board_audit/m17969/repro_rerun.json",
+        "docs/board_audit/m17969/verdict_m17865.sql"
+      ]
+    }
+  ],
+  "retained_root_constraints": {
+    "scripts": "The root remains with 208 tracked files after this batch. Active launchers, CI consumers and historical campaigns require owner-by-owner compatibility checks before the root can be retired.",
+    "models": "The published SUBOFF v0.3 checkpoint remains blocked on original-input inference and external-consumer compatibility; this batch does not move or delete it."
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "acceptance_threshold_changed": false,
+    "scientific_verdict_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "note": "This is a placement and compatibility batch. Historical ISO8 results and failures remain historical and are not current scientific acceptance."
+  },
+  "validation": [
+    {
+      "command": "python -m py_compile benchmarks/cross_validation/iso8_wall_normal_table/xval_iso8_wall_normal_table.py",
+      "result": "PASS",
+      "scope": "Syntax and repository-root resolution only; no solver or external Fortran run."
+    },
+    {
+      "command": "compare normalized function/class AST fingerprints before and after relocation",
+      "result": "PASS",
+      "scope": "All 24 callable definitions retain their source-main AST fingerprint; only the path-bearing module constant and documentation changed."
+    },
+    {
+      "command": "python -m pytest tests/test_wall_normal_iso8.py -q",
+      "result": "BLOCKED",
+      "scope": "The local executor has no pytest installation. This is not counted as a pass; GitHub CI remains authoritative for the maintained import consumer."
+    }
+  ]
+}
