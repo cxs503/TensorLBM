@@ -7,7 +7,7 @@ force, compared against the closed-form two-layer analytic solution.
 Reuses the verified TensorLBM harness
 ``benchmarks/verified/mcmp_stratified_poiseuille/`` -- ``run_sweep.run_case``
 for the driven arm (collide_sc_two_component + stream + post-streaming
-bounce-back + Guo force) and ``analytic.py`` for the closed form.  This
+bounce-back + Guo/shift force) and ``analytic.py`` for the closed form.  This
 benchmark re-implements no solver code; it pins the case parameters and the
 reference comparison.
 
@@ -28,17 +28,21 @@ Reference quantities (verified against the repo closed form, see case.json):
   3. spurious_current S/u_max,mix < 0.005: one-sided upper bound (the ref
      value IS the threshold; spec doc sec.4/6 criterion 3).
 
-Usage::
+Scored model = Shan-Chen MCMP (``--model mcmp``, default; pinned by case.json).
+The free-energy binary model (``--model free_energy``) is a non-scored
+model-swap diagnostic (see ``diagnostics.py::d4_free_energy``).
+
+Usage (scored arm)::
 
     PYTHONPATH=src python3 benchmarks/LBM-MCMP-POISEUILLE-COARSE/run.py \
-        --steps 5000 --out runs/mcmp_poiseuille_coarse.json
+        --model mcmp --M 3 --H 16 --f 0.5 --steps 5000 \
+        --out runs/mcmp_poiseuille_coarse.json
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
 import sys
 
@@ -56,7 +60,6 @@ from benchmarks.verified.mcmp_stratified_poiseuille.analytic import (  # noqa: E
     sample_profile,
 )
 from benchmarks.verified.mcmp_stratified_poiseuille.run_sweep import (  # noqa: E402
-    _init_fields,
     _interface_crossing,
     _profile,
     run_case,
@@ -64,7 +67,7 @@ from benchmarks.verified.mcmp_stratified_poiseuille.run_sweep import (  # noqa: 
 
 torch.set_grad_enabled(False)
 
-# ---- fixed case parameters (case.json / mission spec) ----------------------
+# ---- default case parameters (case.json / mission spec) -------------------
 H = 16.0            # effective channel height, half-way convention H = ny-2
 NX = 4
 F = 0.5             # interface fraction
@@ -80,69 +83,76 @@ U_EQ = "self"
 FORCE_SCHEME = "shift"
 SC_FORM = "standard"
 
-NY = int(H) + 2                                   # 18 rows
-HALF = F * H + 0.5                                # 8.5, float tanh centre (rows)
-CS2 = 1.0 / 3.0
-TAU_UPPER = M * (TAU_LOWER - 0.5) + 0.5           # 2.0 -> nu_upper = M*nu_lower
-
 REL_TOL = 0.05            # interface_position relative tolerance
 DRIFT_BAND = 0.05         # |drift_fraction| <= 5% of H (ref = 0)
 SPURIOUS_BOUND = 0.005    # S / u_max,mix upper bound
 
+MISSION_ID = 33658
+ROUND = 2
 
-def initial_interface_crossing() -> float:
+
+def initial_interface_crossing(ny: int, nx: int, half: float, width: float) -> float:
     """alpha=0.5 crossing of the *initial* profile, same discretisation as
     ``run_sweep._init_fields`` and the same interpolation as the final
     measurement -- the drift is then a like-for-like difference."""
-    ys = torch.arange(NY, dtype=torch.float32).view(NY, 1).expand(NY, NX)
-    alpha = 0.5 * (1.0 - torch.tanh((ys - float(HALF)) / INTERFACE_WIDTH))
-    return _interface_crossing(_profile(alpha, NX).clamp(0.0, 1.0))
+    ys = torch.arange(ny, dtype=torch.float32).view(ny, 1).expand(ny, nx)
+    alpha = 0.5 * (1.0 - torch.tanh((ys - float(half)) / float(width)))
+    return _interface_crossing(_profile(alpha, nx).clamp(0.0, 1.0))
 
 
-def main(argv=None) -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--steps", type=int, default=5000)
-    ap.add_argument("--out", default="runs/mcmp_poiseuille_coarse.json")
-    args = ap.parse_args(argv)
+def run_mcmp(
+    steps: int = 5000,
+    H: float = H,
+    M: float = M,
+    f: float = F,
+    nx: int = NX,
+    u_eq: str = U_EQ,
+    force_scheme: str = FORCE_SCHEME,
+    wall_mode: str = WALL_MODE,
+) -> dict:
+    """Run the scored Shan-Chen MCMP arm and evaluate the predeclared gates."""
+    ny = int(H) + 2                                # 18 rows for H=16
+    half = f * H + 0.5                             # 8.5, float tanh centre (rows)
+    tau_lower = TAU_LOWER
+    tau_upper = M * (tau_lower - 0.5) + 0.5        # 2.0 -> nu_upper = M*nu_lower
 
     nu_lower, nu_upper = layer_viscosities(
-        TAU_LOWER, TAU_UPPER, RHO_HEAVY, RHO_LIGHT, "component"
+        tau_lower, tau_upper, RHO_HEAVY, RHO_LIGHT, "component"
     )
     # half-way convention with the spec's float tanh centre: the interface
-    # sits at wall coordinate h = HALF - 0.5 = f*H (NOT wall_conventions(ny),
+    # sits at wall coordinate h = half - 0.5 = f*H (NOT wall_conventions(ny),
     # which assumes the integer centre ny//2).
-    conv = dict(H=H, h=HALF - 0.5, y_offset=0.5)
-    ref = layered_reference(NY, conv, G_X, nu_lower, nu_upper)
-    ref_profile = sample_profile(ref, conv["y_offset"], NY)
+    conv = dict(H=H, h=half - 0.5, y_offset=0.5)
+    ref = layered_reference(ny, conv, G_X, nu_lower, nu_upper)
+    ref_profile = sample_profile(ref, conv["y_offset"], ny)
     ref_umax_mix = max(abs(v) for v in ref_profile)
 
-    crossing0 = initial_interface_crossing()
+    crossing0 = initial_interface_crossing(ny, nx, half, INTERFACE_WIDTH)
 
     rec = run_case(
-        ny=NY,
-        nx=NX,
-        half=HALF,
-        tau_lower=TAU_LOWER,
-        tau_upper=TAU_UPPER,
+        ny=ny,
+        nx=nx,
+        half=half,
+        tau_lower=tau_lower,
+        tau_upper=tau_upper,
         G_x=G_X,
-        steps=args.steps,
+        steps=steps,
         G_12=G_12,
-        u_eq=U_EQ,
-        force_scheme=FORCE_SCHEME,
+        u_eq=u_eq,
+        force_scheme=force_scheme,
         rho_heavy=RHO_HEAVY,
         rho_light=RHO_LIGHT,
         interface_width=INTERFACE_WIDTH,
         mode="two_phase",
-        wall_mode=WALL_MODE,
+        wall_mode=wall_mode,
         sc_form=SC_FORM,
     )
 
     crossing_f = float(rec["interface_crossing"])
     frac_final = (crossing_f - 0.5) / H
-    frac_init = (crossing0 - 0.5) / H
     drift_rows = crossing_f - crossing0
     drift_frac = drift_rows / H
-    drift_rate = drift_rows / args.steps
+    drift_rate = drift_rows / steps
     s_ratio = (
         float(rec["spurious_mix"]) / float(rec["u_max_mix"])
         if float(rec["u_max_mix"]) > 0
@@ -158,10 +168,10 @@ def main(argv=None) -> int:
         phi_contrast=rec.get("phi_contrast"),
         pass_=bool(rec["finite"]) and bool(rec.get("stratified", False)) and bool(rec["steady"]),
     )
-    err_ifc = abs(frac_final - F) / F
+    err_ifc = abs(frac_final - f) / f
     gates["interface_position"] = dict(
         got_fraction=frac_final,
-        ref=F,
+        ref=f,
         rel_error=err_ifc,
         tol=REL_TOL,
         pass_=err_ifc <= REL_TOL,
@@ -186,24 +196,25 @@ def main(argv=None) -> int:
 
     verdict = "PASS" if all(g["pass_"] for g in gates.values()) else "FAIL"
 
-    out = dict(
-        mission_id=33580,
-        round=1,
+    return dict(
+        mission_id=MISSION_ID,
+        round=ROUND,
         benchmark="LBM-MCMP-POISEUILLE-COARSE",
+        model="sc-mcmp",
         verdict=verdict,
         params=dict(
-            ny=NY, nx=NX, H=H, half=HALF, f=F, M=M,
-            tau_lower=TAU_LOWER, tau_upper=TAU_UPPER,
+            ny=ny, nx=nx, H=H, half=half, f=f, M=M,
+            tau_lower=tau_lower, tau_upper=tau_upper,
             nu_lower=nu_lower, nu_upper=nu_upper,
-            G_x=G_X, G_12=G_12, steps=args.steps,
+            G_x=G_X, G_12=G_12, steps=steps,
             rho_heavy=RHO_HEAVY, rho_light=RHO_LIGHT,
-            interface_width=INTERFACE_WIDTH, wall_mode=WALL_MODE,
-            u_eq=U_EQ, force_scheme=FORCE_SCHEME, sc_form=SC_FORM,
+            interface_width=INTERFACE_WIDTH, wall_mode=wall_mode,
+            u_eq=u_eq, force_scheme=force_scheme, sc_form=SC_FORM,
             lattice="D2Q9", collision="BGK", dtype="float32", device="cpu",
         ),
         wall_convention=dict(kind="halfway", H=H, h=conv["h"], y_offset=0.5),
         ref=dict(
-            interface_position_fraction=F,
+            interface_position_fraction=f,
             flow_rate_drift=0.0,
             spurious_current_bound=SPURIOUS_BOUND,
             Q_total=ref["Q_total"],
@@ -224,6 +235,7 @@ def main(argv=None) -> int:
             u_max_mix=rec["u_max_mix"],
             S_over_umax_mix=s_ratio,
             Q_mix=rec["Q_mix"],
+            Q_mix_rel_error=(rec["Q_mix"] - ref["Q_total"]) / ref["Q_total"],
             u_profile_mix=rec["u_profile_mix"],
             alpha_profile=rec["alpha_profile"],
             finite=bool(rec["finite"]),
@@ -237,11 +249,47 @@ def main(argv=None) -> int:
         history=rec["history"],
     )
 
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="LBM-MCMP-POISEUILLE-COARSE runner")
+    ap.add_argument("--model", default="mcmp", choices=["mcmp", "free_energy"],
+                    help="mcmp = scored Shan-Chen arm; free_energy = non-scored model-swap diagnostic")
+    ap.add_argument("--M", type=float, default=M)
+    ap.add_argument("--H", type=float, default=H)
+    ap.add_argument("--f", type=float, default=F)
+    ap.add_argument("--steps", type=int, default=5000)
+    ap.add_argument("--u-eq", default=U_EQ)
+    ap.add_argument("--force-scheme", default=FORCE_SCHEME)
+    ap.add_argument("--wall-mode", default=WALL_MODE)
+    ap.add_argument("--out", default="runs/mcmp_poiseuille_coarse.json")
+    args = ap.parse_args(argv)
+
+    if args.model == "mcmp":
+        out = run_mcmp(
+            steps=args.steps, H=args.H, M=args.M, f=args.f,
+            u_eq=args.u_eq, force_scheme=args.force_scheme,
+            wall_mode=args.wall_mode,
+        )
+        verdict = out["verdict"]
+        summary = {k: g["pass_"] for k, g in out["gates"].items()}
+    else:
+        # non-scored model-swap diagnostic (free-energy binary model); it does
+        # not produce a scored PASS/FAIL for this case.
+        if _HERE not in sys.path:
+            sys.path.insert(0, _HERE)
+        from diagnostics import d4_free_energy
+        out = d4_free_energy(H=args.H, steps=args.steps)
+        out["mission_id"] = MISSION_ID
+        out["round"] = ROUND
+        out["benchmark"] = "LBM-MCMP-POISEUILLE-COARSE"
+        out["scored"] = False
+        verdict = "DIAGNOSTIC"
+        summary = {}
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w") as fh:
         json.dump(out, fh, indent=1)
     print(f"verdict={verdict} -> {args.out}")
-    for name, g in gates.items():
+    for name, g in out.get("gates", {}).items():
         print(f"  gate {name}: {'PASS' if g['pass_'] else 'FAIL'} {g}")
     return 0 if verdict == "PASS" else 1
 

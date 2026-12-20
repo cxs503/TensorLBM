@@ -1,0 +1,138 @@
+{
+ "case": "LBM-MCMP-POISEUILLE-COARSE",
+ "mission_id": 33658,
+ "round": 2,
+ "geometry": {
+  "ny": 18,
+  "H": 16.0,
+  "f": 0.5,
+  "h": 8.0,
+  "y_offset": 0.5,
+  "interface_rows": 8.5
+ },
+ "viscosities": {
+  "nu_lower": 0.16666666666666666,
+  "nu_upper": 0.5,
+  "M": 3.0,
+  "tau_lower": 1.0,
+  "tau_upper": 2.0
+ },
+ "path_A_repo_helper": {
+  "Q_lower": 0.032,
+  "Q_upper": 0.02346666666666667,
+  "Q_total": 0.05546666666666667,
+  "u_max": 0.0053625,
+  "profile": [
+   0.0,
+   0.0008625000000000001,
+   0.0023625,
+   0.0035625000000000006,
+   0.004462500000000001,
+   0.005062500000000001,
+   0.0053625,
+   0.0053625,
+   0.005062500000000001,
+   0.0046875,
+   0.0043875,
+   0.0039875,
+   0.0034875,
+   0.0028875000000000003,
+   0.0021875,
+   0.0013874999999999998,
+   0.0004875000000000001,
+   0.0
+  ]
+ },
+ "path_B_linear_solve": {
+  "coeffs": {
+   "a_l": -0.00015000000000000001,
+   "b_l": 0.0018000000000000002,
+   "c_l": 0.0,
+   "a_u": -5e-05,
+   "b_u": 0.0006000000000000001,
+   "c_u": 0.0032000000000000006
+  },
+  "Q_lower": 0.032,
+  "Q_upper": 0.023466666666666677,
+  "Q_total": 0.05546666666666668,
+  "u_max": 0.0053625,
+  "profile": [
+   0.0,
+   0.0008625000000000001,
+   0.0023625,
+   0.0035625000000000006,
+   0.004462500000000001,
+   0.005062500000000001,
+   0.0053625,
+   0.0053625,
+   0.005062500000000001,
+   0.004687500000000001,
+   0.004387500000000001,
+   0.003987500000000001,
+   0.003487500000000001,
+   0.002887500000000001,
+   0.002187500000000001,
+   0.0013875000000000007,
+   0.00048750000000000095,
+   0.0
+  ],
+  "u_interface": 0.0048000000000000004,
+  "shear_lower": -0.0001,
+  "shear_upper": -9.999999999999999e-05
+ },
+ "path_C_ode_and_quadrature": {
+  "ode_max_rel_residual": 6.0986372202309624e-15,
+  "Q_trapezoid_full": 0.055600000000000004,
+  "Q_sum_fluid_rows": 0.055600000000000004
+ },
+ "path_D_single_phase_limit": {
+  "Q_parabola": 0.10240000000000002,
+  "Q_two_layer_M1": 0.1024,
+  "Q_rel_diff": 1.3552527156068803e-16,
+  "profile": [
+   0.0,
+   0.0011625000000000001,
+   0.0032625,
+   0.0050625,
+   0.006562500000000001,
+   0.0077625,
+   0.0086625,
+   0.0092625,
+   0.009562500000000002,
+   0.009562500000000002,
+   0.0092625,
+   0.0086625,
+   0.007762500000000002,
+   0.006562499999999999,
+   0.005062500000000001,
+   0.0032625000000000015,
+   0.0011624999999999969,
+   0.0
+  ]
+ },
+ "spread": {
+  "Q_total_rel_AB": 1.2510025067140435e-16,
+  "u_max_rel_AB": 0.0,
+  "interface_shear_jump_rel": 1.3552527156068805e-16,
+  "M1_Q_rel_diff": 1.3552527156068803e-16
+ },
+ "reference_values": {
+  "interface_position_fraction_of_H": 0.5,
+  "flow_rate_drift": 0.0,
+  "spurious_current_bound": 0.005,
+  "Q_total": 0.05546666666666667,
+  "Q_lower": 0.032,
+  "Q_upper": 0.02346666666666667,
+  "u_max_mix": 0.0053625
+ },
+ "derivation": {
+  "interface_position": "closed form has u_y == 0 everywhere -> interface stays at its initial position h = f H = 8.0 (fraction 0.5)",
+  "flow_rate": "closed form has u_y == 0 everywhere -> interface advection rate = 0",
+  "spurious_current": "not a closed-form prediction: pre-registered in-repo upper bound S/u_max,mix < 0.005 (docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md sec.6 criterion 3); the spec itself marks it as improvement-record-only, the design sheet scores it as a gate -> kept as predeclared gate"
+ },
+ "citation_audit": {
+  "design_sheet": "Huang, Krafcyk, Luo (2011), Phys. Rev. E 84, 026707, Eq. 15-18",
+  "verified": "Huang, Haibo; Krafczyk, Manfred; Lu, Xiyun (2011), 'Forcing term in single-phase and Shan-Chen-type multiphase lattice Boltzmann models', Phys. Rev. E 84, 046710 (DOI 10.1103/PhysRevE.84.046710)",
+  "finding": "the cited Phys. Rev. E 84, 026707 record does not match this author/title family; the actual HKLu 2011 forcing paper contains no layered-Poiseuille closed form. The numeric reference values 0.5 and 0.0 are unchanged and are confirmed by paths A-D; the attribution is corrected here (same correction as the sibling LBM-MCMP-POISEUILLE-REFINED ref_audit)."
+ }
+}
