@@ -19,6 +19,22 @@ def sha256_bytes(payload: bytes) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
+def canonical_ast(node: object) -> object:
+    """Return a version-stable AST representation for the provenance gate."""
+    if isinstance(node, ast.AST):
+        return (
+            type(node).__name__,
+            tuple(
+                (field, canonical_ast(getattr(node, field)))
+                for field in node._fields
+                if field != "type_params"
+            ),
+        )
+    if isinstance(node, list):
+        return tuple(canonical_ast(item) for item in node)
+    return node
+
+
 def callable_ast_sha256(path: Path) -> str:
     tree = ast.parse(path.read_text(encoding="utf-8"))
     callables = [
@@ -26,9 +42,10 @@ def callable_ast_sha256(path: Path) -> str:
         for node in tree.body
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
     ]
-    payload = ast.dump(
-        ast.Module(body=callables, type_ignores=[]), include_attributes=False
-    ).encode()
+    # Python 3.12 introduced ``type_params`` and runner images can expose newer
+    # AST schemas before setup-python executes.  Empty compatibility fields do
+    # not describe the solver logic, so exclude them from this structural hash.
+    payload = repr(canonical_ast(ast.Module(body=callables, type_ignores=[]))).encode()
     return sha256_bytes(payload)
 
 
