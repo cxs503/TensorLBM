@@ -646,7 +646,7 @@ def sc_two_component_force(
         # with a different gradient operator.
         # NOTE: This form diverges for |G_12|>=2 with unequal tau (same as EDM).
         # Kept for reference; use "standard" form for stable simulations.
-        sumsq_x, sumsq_y = _neighbour_sums(psi1 * psi2, square=True)
+        sumsq_x, sumsq_y = _neighbour_sums(psi1 * psi2, square=False)
         exch_x = psi1 * sum_x2 - psi2 * sum_x1
         exch_y = psi1 * sum_y2 - psi2 * sum_y1
         Fx1 = -G_12 * (0.5 * sumsq_x + 0.5 * exch_x) + rho1 * gx
