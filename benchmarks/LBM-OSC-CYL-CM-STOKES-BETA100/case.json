@@ -1,0 +1,49 @@
+{
+  "code": "LBM-OSC-CYL-CM-STOKES-BETA100",
+  "title": "Oscillatory flow past a circular cylinder: in-phase force coefficient vs exact unsteady-Stokes reference (beta=100)",
+  "anchor": "BENCH-LBM-OSC-CYL-CM-STOKES-BETA100",
+  "mission_id": 33584,
+  "physics": "Fixed circular cylinder in a doubly-periodic D2Q9 box driven by a uniform harmonic body force (Guo 2nd-order source, a(t)=a0*cos(omega t)). The in-phase (inertial) force coefficient C_I is extracted from the first harmonic of the force history and compared with the exact unsteady-Stokes solution (Stokes 1851 hydrodynamic function Gamma(beta)) rather than the inviscid potential-flow limit C_a=1.",
+  "params": {
+    "D": 24,
+    "KC": 1.0,
+    "beta": 100.0,
+    "Re": 100.0,
+    "u0": 0.04,
+    "Ma": 0.0693,
+    "box": "12D (288x288, doubly periodic)",
+    "steps": 2700,
+    "T_steps": 600.0,
+    "transient_periods": 1.5,
+    "measure_periods": 3.0,
+    "walls": "halfway bounce-back",
+    "lattice": "D2Q9",
+    "collision": "BGK + Guo forcing (tensorlbm.boussinesq.apply_guo_forcing)",
+    "exchange": "wet-node Ladd momentum exchange (E1, primary) + legacy all-solid-node diagnostic + pressure/viscous traction (E2 cross-check)",
+    "fit_window": "transient 1.5 periods discarded, then 3.0 integer periods kept for orthogonal harmonics",
+    "harmonic_model": "least-squares y = dc + sum_{k=1..2} [c_k cos(k omega t) + s_k sin(k omega t)]",
+    "dtype": "float64",
+    "threads": 1
+  },
+  "ref": [
+    {
+      "quantity": "C_I (in-phase inertial force coefficient)",
+      "unit": "dimensionless",
+      "value": 1.1596,
+      "exact_value": 1.1596356512772834,
+      "source": "Exact unsteady-Stokes solution for oscillatory flow past a circular cylinder: Gamma = 1 + 4 K_1((1+i)k)/((1+i)k K_0((1+i)k)), k = R sqrt(omega/nu) = sqrt(pi*beta/2); F = rho pi R^2 a Gamma, so C_I = Re Gamma. Recomputed in this mission via tensorlbm.oscillatory_cylinder_inertia.stokes_cylinder_coefficients(100.0) -> 1.15963565 (matches the m31052 R2 four-way cross-check 1.1596 to 3e-5).",
+      "locator": "Stokes (1851) unsteady cylinder solution; implemented as stokes_cylinder_coefficients(beta) in src/tensorlbm/oscillatory_cylinder_inertia.py; C_I(beta=100)=1.1596 (+16% above the inviscid C_a=1, which is the beta->infinity limit and NOT the correct reference at beta=100).",
+      "verified": "Independent recompute in this mission (2026-12-20): k=12.53314, delta/R=0.112838, Gamma_re=1.15963565, Gamma_im=-0.16587988."
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "C_I (E1 Ladd momentum exchange, D_halfway, nominal a0)"
+  },
+  "primary_metric": "C_I = F_cos / (rho * (pi D_halfway^2 / 4) * a0), F_cos = first-harmonic cosine coefficient of Ladd force trace F_mem over the measurement window; a0 = nominal body-force acceleration amplitude; rho=1, D_halfway = area-equivalent wetted diameter under halfway bounce-back.",
+  "pass_rule": "|C_I(E1, D_halfway) - 1.1596| / 1.1596 <= 0.10",
+  "stability_rule": "non-finite force/momentum trace or |C_I| > 10 => failed run, reported as FAIL, not tuned",
+  "no_post_hoc_tuning": "reference, tolerance, fit window, geometry convention (D_halfway headline) and harmonic order are fixed before any run; cross-checks (E2 traction, D_area, measured-a0 normalization, fit-window and resolution sensitivity) are reported alongside the headline, never substituted for it.",
+  "compute_estimate": "~6 min CPU single-threaded (D=24, 288x288, 2700 steps; matches the R3 wall time of 331 s)",
+  "reuse": "src/tensorlbm/oscillatory_cylinder_inertia.py (ArmCase, run_arm, harmonic_decompose, inertia_coefficient, stokes_cylinder_coefficients, potential_reference)"
+}
