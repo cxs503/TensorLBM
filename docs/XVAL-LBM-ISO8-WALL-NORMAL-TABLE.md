@@ -30,7 +30,7 @@ pinned *which* rows carry the >15 % error. Round 2 closes all three and replaces
 > certificate the per-row error is **≤ 13.3 %** (< 15 %), and on the junction rows the error decays
 > monotonically with distance to the face (43.6 % → 23.9 % → 5.5 % → 0.47 % at 1/2/3/4 cells).
 
-## Round-2 evidence (all numbers from `scripts/xval_iso8_wall_normal_table.py run`, 31 s, CPU)
+## Round-2 evidence (all numbers from `benchmarks/cross_validation/iso8_wall_normal_table/xval_iso8_wall_normal_table.py run`, 31 s, CPU)
 
 Arm K1 — transplant exactness (compiled OSS vs TensorLBM, identical node tables, 4 geometries):
 
@@ -110,7 +110,7 @@ the support radius (18) exceeds half a 40³ box, so **no** row of the plane case
   `accuracy_table.csv`, `exactness_table.csv`, `sensitivity_table.csv`, `oss_fixture_normal_table.csv`
   (regression fixture), `figures/fig1_sphere_normal_field.png`, `fig2_smoothing_sensitivity.png`,
   `fig3_stencil_comparison.png`, `fig4_operator_anisotropy.png`.
-* Reproduce: `python3 scripts/xval_iso8_wall_normal_table.py run` (37 s, CPU only, no cluster);
+* Reproduce: `python3 benchmarks/cross_validation/iso8_wall_normal_table/xval_iso8_wall_normal_table.py run` (37 s, CPU only, no cluster);
   `python3 -m pytest tests/test_wall_normal_iso8.py` → 6 passed.
 
 ## Difference list — TensorLBM vs OSS, and transplant trade-offs
@@ -141,7 +141,7 @@ the support radius (18) exceeds half a 40³ box, so **no** row of the plane case
 * Limitation: the OSS binary is a *preprocessing* code, so this is a geometry/algorithm XVAL (normals vs
   analytic); hydrodynamic acceptance must come from a 3-D wetting/droplet run (follow-up).
 
-The existing ISO8 [harness](../scripts/xval_iso8_wall_normal_table.py) reads the relocated
+The existing ISO8 [harness](../benchmarks/cross_validation/iso8_wall_normal_table/xval_iso8_wall_normal_table.py) reads the relocated
 [original Fortran excerpt](../development/verification/wall-boundary-tables/iso8/oss_src/wall_boundary_process.f90) archived alongside the
 [preregistration](../development/verification/wall-boundary-tables/iso8/predeclared.json). See the
 [migration ledger](architecture/migrations/wall-boundary-tables-xval-2026-11-24.json)

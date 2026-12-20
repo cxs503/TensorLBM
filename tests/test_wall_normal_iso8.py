@@ -12,7 +12,11 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
-sys.path.insert(0, str(REPO / "scripts"))
+XVAL_DRIVER = (
+    REPO
+    / "benchmarks/cross_validation/iso8_wall_normal_table/xval_iso8_wall_normal_table.py"
+)
+sys.path.insert(0, str(XVAL_DRIVER.parent))
 
 from tensorlbm.boundary import wall_normal_iso8 as W  # noqa: E402
 import xval_iso8_wall_normal_table as H  # noqa: E402
@@ -102,7 +106,10 @@ def _load_fixture():
 
 def test_matches_oss_fixture_to_machine_precision():
     if not (ART / "oss_fixture_normal_table.csv").exists():
-        pytest.skip("OSS fixture not generated (run scripts/xval_iso8_wall_normal_table.py run)")
+        pytest.skip(
+            "OSS fixture not generated (run benchmarks/cross_validation/"
+            "iso8_wall_normal_table/xval_iso8_wall_normal_table.py run)"
+        )
     case, rows = _load_fixture()
     walls = (H.sphere_walls(case["n"], case["geom"]["radius"], case["geom"]["center"])
              if case["kind"] == "sphere"

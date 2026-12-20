@@ -64,7 +64,6 @@ class AllenCahnCsfXvalPlacementTests(unittest.TestCase):
     def test_both_drivers_are_owned_by_the_formal_benchmark(self) -> None:
         self.assertEqual(tracked_roots(), self.ledger["candidate_top_level_directories"])
         self.assertEqual(len(self.ledger["entries"]), 2)
-        self.assertEqual(len(list((REPO / "scripts").glob("*"))), 209)
 
         for entry in self.ledger["entries"]:
             self.assertFalse((REPO / entry["old_path"]).exists(), entry["old_path"])

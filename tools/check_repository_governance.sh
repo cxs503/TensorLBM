@@ -6,6 +6,7 @@ python tests/test_repository_layout.py -v
 python tests/test_repository_report_migration.py -v
 python tests/test_m33497_cavity_papers_root_retirement.py -v
 python tests/test_allen_cahn_csf_xval_placement.py -v
+python tests/test_iso8_wall_normal_xval_placement.py -v
 python tools/check_repository_layout.py
 python tests/test_source_authority.py -v
 python tools/check_source_authority.py
