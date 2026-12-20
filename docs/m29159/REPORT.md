@@ -43,8 +43,8 @@ W_TL=W_lb/2, beta_TL=beta_lb/4, kappa_TL=kappa_lb/4, F_TL==F_lb 代数恒等）�
   入口，委托 `ac_csf_force_chain.ac_csf_step`（WITHHELD 旧 `allen_cahn_step`
   流体步的已验证替代）；`tests/test_allen_cahn_csf_integration.py` 5 项测试钉住
   该接线（有限性、三项力分量在 diag 中、冻结相场、坏形状拒绝、config 透传）。
-- **工具链**：PyTorch CPU；入口 `scripts/xval_m17410_allen_cahn_csf_force_chain.py --quick`
-  （静态力链 ref vs got）与 `scripts/xval_ac_csf_force_chain_m22329.py`（动态链点）。
+- **工具链**：PyTorch CPU；入口 `benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_m17410_allen_cahn_csf_force_chain.py --quick`
+  （静态力链 ref vs got）与 `benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_ac_csf_force_chain_m22329.py`（动态链点）。
 
 ## ③ 计算结果（程序化注入，零手抄；源=runs/xval_allen_cahn_force_chain.json）
 
@@ -117,7 +117,7 @@ max|u|=5.06e-04, phi_center=0.9955（旧钉死密度公式第 5 步发散，本�
 
 **repro_cmd**：
 ```bash
-python3 scripts/xval_m17410_allen_cahn_csf_force_chain.py --quick
-python3 scripts/xval_ac_csf_force_chain_m22329.py --grid 24 --radius 7 --width 1.75 --steps 200
+python3 benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_m17410_allen_cahn_csf_force_chain.py --quick
+python3 benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_ac_csf_force_chain_m22329.py --grid 24 --radius 7 --width 1.75 --steps 200
 python3 -m pytest tests/test_allen_cahn_csf_integration.py -q
 ```

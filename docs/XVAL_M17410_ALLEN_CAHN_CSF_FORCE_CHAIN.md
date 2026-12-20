@@ -28,7 +28,7 @@ TensorLBM 的 Allen-Cahn 相场模块（`src/tensorlbm/allen_cahn_lbm.py`）把"
 | 物理模型 | 化学势 μ = 4βφ(φ−1)(φ−½) − κ∇²φ；CSF 力 F = μ∇φ（isotropic 梯度） |
 
 **做法（零手抄的落地方式）**：不抄公式，而是把 lbmpy 的**符号表达式原样取出**，
-用 `sympy.lambdify` + 相邻单元 roll 在给定相场上求值（`scripts/xval_m17410_allen_cahn_csf_force_chain.py::_lbmpy_evaluator`）；
+用 `sympy.lambdify` + 相邻单元 roll 在给定相场上求值（`benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_m17410_allen_cahn_csf_force_chain.py::_lbmpy_evaluator`）；
 离散权重则由**克罗内克 δ 输入 lbmpy 自己的算子**反读出
 （`stencil_weight_table()`）——权重表因此是实测产物而不是文档转录。
 
@@ -200,7 +200,7 @@ grad_x  = (1/6)(φ_E − φ_W) + (1/12)[(φ_BE−φ_BW)+(φ_NE−φ_NW)+(φ_SE�
 - 网格上限 64³（本机单核秒级）；更大网格与流体步联合测试应走 `cluster_queue`（本单未触发，计算量 < 10 min）。
 
 **工件（全部在 worktree）**
-- 脚本：`scripts/xval_m17410_allen_cahn_csf_force_chain.py`（`--quick` 跳过加密研究）
+- 脚本：`benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_m17410_allen_cahn_csf_force_chain.py`（`--quick` 跳过加密研究）
 - 数据：`artifacts/xval_m17410/xval_allen_cahn_force_chain.{json,csv}`（含 sha256 出处、权重表、逐算例指标）
 - 图：`fig_force_chain_droplet.png`（径向力剖面 + 误差柱）、`fig_force_chain_refinement.png`（加密）、
   `fig_force_error_slice.png`（逐面元 \|F_TL−F_lb\| 切片）
@@ -209,7 +209,7 @@ grad_x  = (1/6)(φ_E − φ_W) + (1/12)[(φ_BE−φ_BW)+(φ_NE−φ_NW)+(φ_SE�
 
 **复现**
 ```bash
-python scripts/xval_m17410_allen_cahn_csf_force_chain.py          # 全量，~2 min
+python benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_m17410_allen_cahn_csf_force_chain.py          # 全量，~2 min
 python -m pytest tests/test_allen_cahn_isotropic_fd_xval_m17410.py -q
 ```
 

@@ -26,7 +26,7 @@ verdict 落 `tensor_maturity_verdicts`。
 3. **独立复算**（不复用被审方自述）：
    - `pytest tests/test_allen_cahn_csf_integration.py tests/test_ac_csf_force_chain_m22329.py -q`
      → **20 passed in 35.42s**（5 新集成测试 + 15 既有 m22329 测试）。
-   - `python3 scripts/xval_m17410_allen_cahn_csf_force_chain.py --quick` 实跑
+   - `python3 benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_m17410_allen_cahn_csf_force_chain.py --quick` 实跑
      → decision 块与提交树内 evidence JSON **逐位一致**（见 ③）。
 4. **集成核验**：`src/tensorlbm/allen_cahn_lbm.py:534` 主求解器公开入口
    `allen_cahn_step_csf`（line 87 导出）在 line 579 真实调用

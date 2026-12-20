@@ -17,7 +17,7 @@ chain of Fakhari/van der Graaf, PhysRevE.96.053301) instead derives its
 derivatives from the *lattice stencil itself* with
 ``pystencils.fd.derivation.FiniteDifferenceStencilDerivation`` and the
 ``isotropic=True`` constraint.  For D3Q19 that yields (verified symbolically in
-``scripts/xval_m17410_allen_cahn_csf_force_chain.py``)::
+``benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_m17410_allen_cahn_csf_force_chain.py``)::
 
     lap_iso  = (1/3) * sum_{6 axis neighbours} phi  +  (1/6) * sum_{12 face-diagonal neighbours} phi  - 4 phi
     grad_x   = (1/6) * (phi_E - phi_W)

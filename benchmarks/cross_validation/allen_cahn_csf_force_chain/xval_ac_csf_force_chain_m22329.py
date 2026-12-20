@@ -22,11 +22,11 @@ bias.
 Every number written to JSON is produced here; nothing is hand-transcribed.
 
 Single point:
-    PYTHONPATH=src python3 scripts/xval_ac_csf_force_chain_m22329.py \
+    PYTHONPATH=src python3 benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_ac_csf_force_chain_m22329.py \
         --grid 48 --radius 14 --width 3.5 --ratio 10 --steps 2000
 
 Full matrix (parallel):
-    PYTHONPATH=src python3 scripts/xval_ac_csf_force_chain_m22329.py \
+    PYTHONPATH=src python3 benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_ac_csf_force_chain_m22329.py \
         --matrix --steps 2000 --workers 12
 """
 
@@ -35,13 +35,12 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
-import math
 import sys
 from pathlib import Path
 
 import torch
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "src"))
 
 from tensorlbm.phasefield.ac_csf_force_chain import (  # noqa: E402

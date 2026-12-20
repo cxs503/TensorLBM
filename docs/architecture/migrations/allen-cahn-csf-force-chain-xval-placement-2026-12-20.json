@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "source_main_commit": "024a9b2f0012e0d603cad3876ede3bfa0cc6838f",
+  "source_main_tree": "46d1f6dbe418904241cc6f2b5718eae870a8fc86",
+  "main_top_level_directories": [
+    ".github", "app", "benchmarks", "development", "docs", "examples",
+    "models", "scripts", "src", "tests", "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github", "app", "benchmarks", "development", "docs", "examples",
+    "models", "scripts", "src", "tests", "tools"
+  ],
+  "retired_top_level_directories": [],
+  "placement": {
+    "owner": "formal cross-validation case XVAL-LBM-ALLEN-CAHN-CSF-FORCE-CHAIN",
+    "new_directory": "benchmarks/cross_validation/allen_cahn_csf_force_chain",
+    "reason": "Both drivers produce the registered case's force-chain and dynamic-ablation evidence, so they belong with that Benchmark rather than in the shared scripts root."
+  },
+  "entries": [
+    {
+      "old_path": "scripts/xval_m17410_allen_cahn_csf_force_chain.py",
+      "new_path": "benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_m17410_allen_cahn_csf_force_chain.py",
+      "source_mode": "100644",
+      "source_git_blob": "fb6b2771523925a33e989f7a15f7db96efd3ab6b",
+      "source_bytes": 25233,
+      "source_sha256": "e92b9ac79e14c1e62d011ee3a59a7fb6cfbf5a5a471559eddc4ef3d37530a4e0",
+      "source_callable_ast_sha256": "4df5b5bdd0a5c5847a7a3521337f6f8b380fa89f527c67dba867f1d915dd56e5",
+      "current_callable_ast_sha256": "4df5b5bdd0a5c5847a7a3521337f6f8b380fa89f527c67dba867f1d915dd56e5",
+      "current_git_blob": "a8a39a6bde62150c9822d325392c9593bc4537a9",
+      "current_bytes": 25252,
+      "current_sha256": "3c03baed8762749ae3f6c7b6002b2d117762c05435dcc2ebddd53811172b7ba3",
+      "byte_identical": false,
+      "change": "The documented command and repository-root depth changed; Ruff removed unused imports and formatted the relocated file. All 15 function/class ASTs retain the exact source fingerprint.",
+      "updated_consumers": [
+        "benchmarks/cross_validation/allen_cahn_csf_force_chain/README.md",
+        "docs/XVAL_M17410_ALLEN_CAHN_CSF_FORCE_CHAIN.md",
+        "docs/m29159/REPORT.md",
+        "docs/m29290/REPORT.md",
+        "docs/m29719/REWORK.md",
+        "src/tensorlbm/phasefield/isotropic_fd.py"
+      ],
+      "preserved_historical_records": [
+        "docs/audit_m17410_verdict.md",
+        "development/archived/mission_workspaces/cj12454/repo/benchmarks/cross_validation/allen_cahn_csf_force_chain/README.md"
+      ]
+    },
+    {
+      "old_path": "scripts/xval_ac_csf_force_chain_m22329.py",
+      "new_path": "benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_ac_csf_force_chain_m22329.py",
+      "source_mode": "100644",
+      "source_git_blob": "03551f7d224048ccb4d2061d9fdc274dbb9f0498",
+      "source_bytes": 13443,
+      "source_sha256": "71f0110feab76c5e4efbc44e57df294e0cd0ff79daa6c7b19154611f05190c20",
+      "source_callable_ast_sha256": "e84b9d63a135fb09b17a62d5818c3b2d2ef99f6ab9aaf651d0e2eec73f6f6fe6",
+      "current_callable_ast_sha256": "e84b9d63a135fb09b17a62d5818c3b2d2ef99f6ab9aaf651d0e2eec73f6f6fe6",
+      "current_git_blob": "273d920c78037ffa3558e3b909ade86cec017f74",
+      "current_bytes": 13526,
+      "current_sha256": "a719e57b6170b6e4b4583466109b21c354262c5f34b0692f4bde4282fba1d654",
+      "byte_identical": false,
+      "change": "The documented commands and repository-root depth changed; Ruff removed an unused import and formatted the relocated file. All eight function/class ASTs retain the exact source fingerprint.",
+      "updated_consumers": [
+        "benchmarks/cross_validation/allen_cahn_csf_force_chain/README.md",
+        "docs/m29159/REPORT.md",
+        "docs/m29719/REWORK.md",
+        "src/tensorlbm/phasefield/ac_csf_force_chain.py",
+        "tests/test_ac_csf_force_chain_m22329.py"
+      ],
+      "preserved_historical_records": [
+        "development/archived/mission_workspaces/cj12454/repo/benchmarks/cross_validation/allen_cahn_csf_force_chain/README.md"
+      ]
+    }
+  ],
+  "retained_root_constraints": {
+    "scripts": "The root remains with 209 tracked files after this batch. Active launchers, CI consumers and historical campaigns require owner-by-owner compatibility checks before the root can be retired.",
+    "models": "The published SUBOFF v0.3 checkpoint remains blocked on original-input inference and external-consumer compatibility; this batch does not move or delete it."
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "acceptance_threshold_changed": false,
+    "scientific_verdict_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "note": "This is a placement and compatibility batch. Historical results remain historical and are not current scientific acceptance."
+  },
+  "validation": [
+    {
+      "command": "python -m py_compile <both relocated drivers>",
+      "result": "PASS",
+      "scope": "Syntax and repository-root resolution only; no solver run."
+    },
+    {
+      "command": "compare normalized function/class AST fingerprints before and after relocation",
+      "result": "PASS",
+      "scope": "All 23 callable definitions retain their exact source-main AST fingerprints; only paths, unused imports and formatting changed."
+    },
+    {
+      "command": "relocated dynamic driver --help",
+      "result": "BLOCKED",
+      "scope": "The local executor has no torch installation. This is not counted as a pass; GitHub CI remains authoritative for runtime dependencies."
+    }
+  ]
+}

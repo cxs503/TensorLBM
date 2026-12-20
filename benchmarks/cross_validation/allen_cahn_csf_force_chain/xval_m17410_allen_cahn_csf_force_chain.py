@@ -41,8 +41,8 @@ M4  net force |sum F| / sum |F| (must be ~0 in a periodic box)
 
 Usage::
 
-    python scripts/xval_m17410_allen_cahn_csf_force_chain.py            # full run
-    python scripts/xval_m17410_allen_cahn_csf_force_chain.py --quick    # fast subset
+    python benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_m17410_allen_cahn_csf_force_chain.py            # full run
+    python benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_m17410_allen_cahn_csf_force_chain.py --quick    # fast subset
 """
 
 from __future__ import annotations
@@ -50,7 +50,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import math
 import platform
 import sys
 from pathlib import Path
@@ -58,13 +57,12 @@ from pathlib import Path
 import numpy as np
 import sympy as sp
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-import torch  # noqa: E402
-
 import lbmpy  # noqa: E402
+import torch  # noqa: E402
 from lbmpy.phasefield_allen_cahn.kernel_equations import (  # noqa: E402
     chemical_potential_symbolic,
     surface_tension_force,
@@ -79,13 +77,8 @@ from tensorlbm.phasefield.free_energy import (  # noqa: E402
     force_mu_grad_phi,
 )
 from tensorlbm.phasefield.isotropic_fd import (  # noqa: E402
-    FACE_DIAGONAL_OFFSETS,
     isotropic_gradient_3d,
     isotropic_laplacian_3d,
-)
-from tensorlbm.phasefield.operators import (  # noqa: E402
-    central_gradient_3d,
-    laplacian_3d,
 )
 
 LBMPY_PKG = Path(lbmpy.__file__).resolve().parent
@@ -178,7 +171,10 @@ class LbmpyForceChain:
                 self.field, self.stencil, self.params.beta, self.params.kappa
             )
         ).subs(subs)
-        f_exprs = [sp.sympify(e).subs(subs) for e in surface_tension_force(self.field, self.stencil, self.params)]
+        f_exprs = [
+            sp.sympify(e).subs(subs)
+            for e in surface_tension_force(self.field, self.stencil, self.params)
+        ]
         self.exprs = {"mu": mu_expr, "fx": f_exprs[0], "fy": f_exprs[1], "fz": f_exprs[2]}
         self._fns = {k: _lbmpy_evaluator(v, self.sym2off) for k, v in self.exprs.items()}
         self.beta = float(sp.sympify(self.params.beta).subs(subs))
@@ -210,12 +206,8 @@ class TensorLbmForceChain:
 
     def __call__(self, phi_tl: np.ndarray) -> dict:
         phi = torch.as_tensor(phi_tl, dtype=FLOAT)
-        mu = self.free_energy.chemical_potential(
-            phi, boundary="periodic", operator=self.operator
-        )
-        fx, fy, fz = force_mu_grad_phi(
-            phi, mu, boundary="periodic", operator=self.operator
-        )
+        mu = self.free_energy.chemical_potential(phi, boundary="periodic", operator=self.operator)
+        fx, fy, fz = force_mu_grad_phi(phi, mu, boundary="periodic", operator=self.operator)
         return {
             "mu": mu.numpy(),
             "f": np.stack([fz.numpy(), fy.numpy(), fx.numpy()]),
@@ -265,8 +257,9 @@ def metrics(ref: dict, got: dict, *, radius: float | None, W_lb: float, sigma: f
         "rel_l2_force": float(np.linalg.norm(f_got - f_ref) / max(np.linalg.norm(f_ref), 1e-300)),
         "rel_linf_force": float(np.abs(f_got - f_ref).max() / max(np.abs(f_ref).max(), 1e-300)),
         "max_abs_force_ref": float(np.abs(f_ref).max()),
-        "net_force_ratio": float(np.abs(f_got.sum(axis=(1, 2, 3))).max()
-                                 / max(np.abs(f_got).sum(), 1e-300)),
+        "net_force_ratio": float(
+            np.abs(f_got.sum(axis=(1, 2, 3))).max() / max(np.abs(f_got).sum(), 1e-300)
+        ),
     }
     if mu_ref is not None and mu_got is not None:
         res["rel_l2_mu_scaled"] = float(
@@ -285,7 +278,9 @@ def metrics(ref: dict, got: dict, *, radius: float | None, W_lb: float, sigma: f
         res["tangential_fraction_got"] = float(
             np.linalg.norm(f_t_got[:, band]) / max(np.linalg.norm(f_got[:, band]), 1e-300)
         )
-        force_localisation = float(np.linalg.norm(f_t_got[:, band]) / max(np.linalg.norm(f_t_ref[:, band]), 1e-300))
+        force_localisation = float(
+            np.linalg.norm(f_t_got[:, band]) / max(np.linalg.norm(f_t_ref[:, band]), 1e-300)
+        )
         res["spurious_force_amplification"] = force_localisation
         # sigma from int F_r dr = 2 sigma / R (3-D Laplace law), shell-averaged
         r_max = int(min(f_r_got.shape) // 2) - 2
@@ -373,9 +368,7 @@ def stencil_weight_table() -> dict:
             "gradient_face_diagonal": 0.0,
         },
         "max_abs_diff_isotropic_vs_lbmpy": float(
-            max(
-                abs(r["lbmpy_lap"] - r["tensorlbm_isotropic_lap"]) for r in rows
-            )
+            max(abs(r["lbmpy_lap"] - r["tensorlbm_isotropic_lap"]) for r in rows)
             + max(abs(r["lbmpy_grad_x"] - r["tensorlbm_isotropic_grad_x"]) for r in rows)
         ),
         "rows": rows,
@@ -386,8 +379,14 @@ def stencil_weight_table() -> dict:
 # --------------------------------------------------------------------------------------
 # driver
 # --------------------------------------------------------------------------------------
-def _run_case(name: str, phi_lb: np.ndarray, sigma: float, W_lb: float,
-              radius: float | None, operators: tuple[str, ...]) -> dict:
+def _run_case(
+    name: str,
+    phi_lb: np.ndarray,
+    sigma: float,
+    W_lb: float,
+    radius: float | None,
+    operators: tuple[str, ...],
+) -> dict:
     ref_chain = LbmpyForceChain(sigma, W_lb)
     ref = ref_chain(phi_lb)
     phi_tl = to_tensorlbm(phi_lb)
@@ -437,7 +436,9 @@ def main(argv: list[str] | None = None) -> int:
     # C3: interface-thickness sensitivity at fixed radius
     for W in (3.0, 4.0, 6.0):
         summary["cases"].append(
-            _run_case(f"C3-droplet-W{int(W)}", droplet_field(64, 16.0, W), sigma, W, 16.0, operators)
+            _run_case(
+                f"C3-droplet-W{int(W)}", droplet_field(64, 16.0, W), sigma, W, 16.0, operators
+            )
         )
     # C4: grid refinement (R/box fixed, W fixed)
     if not args.quick:
@@ -476,21 +477,27 @@ def main(argv: list[str] | None = None) -> int:
         "C2_droplet_sigma_err_isotropic": ic["C2-droplet-R16"]["isotropic_d3q19"]["sigma_err_got"],
         "C2_droplet_sigma_err_lbmpy_self": ic["C2-droplet-R16"]["central7"]["sigma_err_ref"],
         "C2_spurious_frac_central7": ic["C2-droplet-R16"]["central7"]["tangential_fraction_got"],
-        "C2_spurious_frac_isotropic": ic["C2-droplet-R16"]["isotropic_d3q19"]["tangential_fraction_got"],
+        "C2_spurious_frac_isotropic": ic["C2-droplet-R16"]["isotropic_d3q19"][
+            "tangential_fraction_got"
+        ],
         "C2_spurious_frac_lbmpy": ic["C2-droplet-R16"]["central7"]["tangential_fraction_ref"],
     }
     decision["isotropic_within_15pct"] = bool(
-        decision["C2_droplet_rel_l2_isotropic"] < 0.15 and decision["C1_planar_rel_l2_isotropic"] < 0.15
+        decision["C2_droplet_rel_l2_isotropic"] < 0.15
+        and decision["C1_planar_rel_l2_isotropic"] < 0.15
     )
     decision["central7_within_15pct"] = bool(
-        decision["C2_droplet_rel_l2_central7"] < 0.15 and decision["C1_planar_rel_l2_central7"] < 0.15
+        decision["C2_droplet_rel_l2_central7"] < 0.15
+        and decision["C1_planar_rel_l2_central7"] < 0.15
     )
     summary["decision"] = decision
 
     (OUT_DIR / "xval_allen_cahn_force_chain.json").write_text(json.dumps(summary, indent=2))
 
     # ---- flat table -----------------------------------------------------------
-    lines = ["case,variant,rel_l2_force,rel_linf_force,sigma_err,tangential_fraction,net_force_ratio"]
+    lines = [
+        "case,variant,rel_l2_force,rel_linf_force,sigma_err,tangential_fraction,net_force_ratio"
+    ]
     for case in summary["cases"]:
         for variant, m in case["variants"].items():
             lines.append(
@@ -543,7 +550,7 @@ def _make_figures(summary: dict) -> None:
     ax.bar(labels + ["lbmpy(0 by def.)"], vals + [0.0], color=["tab:red", "tab:blue", "black"])
     ax.axhline(0.15, color="k", ls=":", lw=1.2, label="15% threshold")
     for i, v in enumerate(vals):
-        ax.text(i, v, f"{v*100:.2f}%", ha="center", va="bottom", fontsize=9)
+        ax.text(i, v, f"{v * 100:.2f}%", ha="center", va="bottom", fontsize=9)
     ax.set_ylabel("relative L2 error of F")
     ax.set_title("Force-chain error vs lbmpy (R=16, W=4)")
     ax.legend(fontsize=8)
