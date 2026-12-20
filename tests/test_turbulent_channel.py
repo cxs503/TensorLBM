@@ -29,9 +29,8 @@ import numpy as np
 import pytest
 
 # Ensure imports work
-REPO = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(REPO))
-sys.path.insert(0, str(REPO / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from tensorlbm.channel_kernel_numpy import (
     ChannelKernelConfig,

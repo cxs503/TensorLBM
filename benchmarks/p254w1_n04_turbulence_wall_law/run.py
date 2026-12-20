@@ -11,13 +11,11 @@ campaign node.
 from __future__ import annotations
 
 import json
-import math
-import os
 import sys
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List
 
 import numpy as np
 
@@ -25,45 +23,36 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from tensorlbm.channel_kernel_numpy import (
+    OPP,
+    C,
     ChannelKernelConfig,
     ChannelKernelState,
-    C,
-    W,
-    OPP,
+    apply_body_force,
+    bounce_back_walls,
+    collide,
     equilibrium,
     macroscopic,
-    collide,
-    stream,
-    bounce_back_walls,
-    apply_body_force,
     make_state,
-    poiseuille_exact,
+    stream,
 )
 from tensorlbm.validation.dns_reference_data import (
     get_dns_data,
-    reichardt_profile,
-    channel_bulk_velocity,
-    VAN_DRIEST_KAPPA,
-    VAN_DRIEST_B,
 )
+from tensorlbm.validation.gci import gci as compute_gci
 from tensorlbm.validation.turbulent_channel_analysis import (
+    ChannelStatistics,
+    compare_with_dns,
     compute_energy_spectrum,
     fit_log_law,
     fit_spectral_slope,
-    compare_with_dns,
-    ChannelStatistics,
-    WallLawFit,
 )
-from tensorlbm.validation.gci import gci as compute_gci
-
 
 # ============================================================================
 # Smagorinsky LES extension for the NumPy kernel
 # ============================================================================
 
-def compute_strain_rate_magnitude(
-    f: np.ndarray, tau: float
-) -> np.ndarray:
+
+def compute_strain_rate_magnitude(f: np.ndarray, tau: float) -> np.ndarray:
     """Compute |S| = sqrt(2 S_ij S_ij) from the non-equilibrium stress tensor.
 
     Uses the second-order non-equilibrium moment of the distribution function:
@@ -101,9 +90,7 @@ def compute_strain_rate_magnitude(
     return np.sqrt(np.maximum(2.0 * S2, 0.0))
 
 
-def smagorinsky_eddy_viscosity(
-    f: np.ndarray, tau: float, cs: float
-) -> np.ndarray:
+def smagorinsky_eddy_viscosity(f: np.ndarray, tau: float, cs: float) -> np.ndarray:
     """Compute Smagorinsky eddy viscosity nu_t = (Cs * Delta)^2 * |S|.
 
     Parameters
@@ -194,6 +181,7 @@ def collide_with_smagorinsky(
 # Channel simulation runner with statistics collection
 # ============================================================================
 
+
 @dataclass
 class TurbulentChannelRunner:
     """Runner for turbulent channel flow simulations."""
@@ -240,11 +228,16 @@ class TurbulentChannelRunner:
 
         # Initialize
         cfg = ChannelKernelConfig(
-            nx=self.nx, ny=self.ny, nz=self.nz,
-            re_tau=self.re_tau, u_tau=self.u_tau,
-            steps=self.steps, warmup_steps=self.warmup_steps,
+            nx=self.nx,
+            ny=self.ny,
+            nz=self.nz,
+            re_tau=self.re_tau,
+            u_tau=self.u_tau,
+            steps=self.steps,
+            warmup_steps=self.warmup_steps,
             sample_interval=self.sample_interval,
-            collision=self.collision, seed=self.seed,
+            collision=self.collision,
+            seed=self.seed,
         )
         state = make_state(cfg)
 
@@ -277,7 +270,9 @@ class TurbulentChannelRunner:
 
             # Collision with SGS
             collided = collide_with_smagorinsky(
-                state.f, self.tau, self.cs,
+                state.f,
+                self.tau,
+                self.cs,
                 collision=self.collision,
             )
             post = np.where(solid_3d, state.f, collided)
@@ -317,11 +312,13 @@ class TurbulentChannelRunner:
             if step_idx % 500 == 0 or step_idx == self.steps:
                 lower = state.f[:, :, 0, :]
                 shear = 2.0 * float((C[:, 0, None, None] * lower).sum()) / wall_area
-                wall_shear_samples.append({
-                    "step": step_idx,
-                    "wall_shear": shear,
-                    "u_tau_measured": float(np.sqrt(max(shear, 0.0))),
-                })
+                wall_shear_samples.append(
+                    {
+                        "step": step_idx,
+                        "wall_shear": shear,
+                        "u_tau_measured": float(np.sqrt(max(shear, 0.0))),
+                    }
+                )
 
             if step_idx % 1000 == 0:
                 elapsed = time.time() - t_start
@@ -406,8 +403,13 @@ class TurbulentChannelRunner:
 
         # Compare
         comparison = compare_with_dns(
-            stats, dns.y_plus, dns.u_plus_mean,
-            dns.u_rms_plus, dns.v_rms_plus, dns.w_rms_plus, dns.uv_plus,
+            stats,
+            dns.y_plus,
+            dns.u_plus_mean,
+            dns.u_rms_plus,
+            dns.v_rms_plus,
+            dns.w_rms_plus,
+            dns.uv_plus,
             spectral_slope=spectral_slope,
             wall_law_fit=wall_law,
         )
@@ -420,9 +422,13 @@ class TurbulentChannelRunner:
 
         results = {
             "configuration": {
-                "nx": self.nx, "ny": self.ny, "nz": self.nz,
-                "re_tau": self.re_tau, "u_tau": self.u_tau,
-                "nu": self.nu, "tau": self.tau,
+                "nx": self.nx,
+                "ny": self.ny,
+                "nz": self.nz,
+                "re_tau": self.re_tau,
+                "u_tau": self.u_tau,
+                "nu": self.nu,
+                "tau": self.tau,
                 "dx_plus": self.dx_plus,
                 "cs": self.cs,
                 "steps": self.steps,
@@ -448,9 +454,13 @@ class TurbulentChannelRunner:
 # Negative control: Poiseuille flow (Re_tau -> 0)
 # ============================================================================
 
+
 def run_poiseuille_negative_control(
-    nx: int = 32, ny: int = 21, nz: int = 32,
-    nu: float = 0.1, body_force: float = 1e-4,
+    nx: int = 32,
+    ny: int = 21,
+    nz: int = 32,
+    nu: float = 0.1,
+    body_force: float = 1e-4,
     steps: int = 5000,
 ) -> Dict[str, Any]:
     """Run laminar Poiseuille flow as negative control.
@@ -461,7 +471,9 @@ def run_poiseuille_negative_control(
     print("=== Negative Control: Poiseuille Flow ===")
 
     cfg = ChannelKernelConfig(
-        nx=nx, ny=ny, nz=nz,
+        nx=nx,
+        ny=ny,
+        nz=nz,
         re_tau=1.0,  # not used directly
         u_tau=0.001,
         steps=steps,
@@ -521,9 +533,11 @@ def run_poiseuille_negative_control(
     # Compare with exact
     u_exact_full = np.zeros(ny)
     u_exact_full[1:-1] = u_exact
-    error = np.sqrt(np.mean((u_mean - u_exact_full)**2)) / max(np.max(np.abs(u_exact_full)), 1e-10)
+    error = np.sqrt(np.mean((u_mean - u_exact_full) ** 2)) / max(
+        np.max(np.abs(u_exact_full)), 1e-10
+    )
 
-    print(f"  Poiseuille error: {error*100:.4f}%")
+    print(f"  Poiseuille error: {error * 100:.4f}%")
 
     return {
         "type": "poiseuille_negative_control",
@@ -544,6 +558,7 @@ def run_poiseuille_negative_control(
 # Grid convergence study
 # ============================================================================
 
+
 def run_grid_convergence_study(
     re_tau: float = 180.0,
     u_tau: float = 0.006,
@@ -563,19 +578,28 @@ def run_grid_convergence_study(
     results = []
     for g in grids:
         runner = TurbulentChannelRunner(
-            nx=g["nx"], ny=g["ny"], nz=g["nz"],
-            re_tau=re_tau, u_tau=u_tau, cs=cs,
-            steps=steps, warmup_steps=warmup,
+            nx=g["nx"],
+            ny=g["ny"],
+            nz=g["nz"],
+            re_tau=re_tau,
+            u_tau=u_tau,
+            cs=cs,
+            steps=steps,
+            warmup_steps=warmup,
         )
         res = runner.run()
         # Use centerline velocity as the convergence metric
         u_center = res["statistics"]["u_plus"][len(res["statistics"]["u_plus"]) // 2]
-        results.append({
-            "label": g["label"],
-            "nx": g["nx"], "ny": g["ny"], "nz": g["nz"],
-            "u_centerline_plus": u_center,
-            "characteristic_size": 1.0 / g["ny"],  # h ~ 1/ny
-        })
+        results.append(
+            {
+                "label": g["label"],
+                "nx": g["nx"],
+                "ny": g["ny"],
+                "nz": g["nz"],
+                "u_centerline_plus": u_center,
+                "characteristic_size": 1.0 / g["ny"],  # h ~ 1/ny
+            }
+        )
         print(f"  {g['label']}: u_cl+ = {u_center:.4f}")
 
     # Compute GCI
@@ -591,7 +615,9 @@ def run_grid_convergence_study(
     return {
         "grids": results,
         "gci": gci_dict,
-        "passes": gci_dict.get("gci_fine_pct", 100.0) < 5.0 if isinstance(gci_dict.get("gci_fine_pct"), (int, float)) else False,
+        "passes": gci_dict.get("gci_fine_pct", 100.0) < 5.0
+        if isinstance(gci_dict.get("gci_fine_pct"), (int, float))
+        else False,
     }
 
 
@@ -599,9 +625,11 @@ def run_grid_convergence_study(
 # Figure generation
 # ============================================================================
 
+
 def generate_figures(results: Dict[str, Any], output_dir: Path) -> List[str]:
     """Generate publication-quality figures."""
     import matplotlib
+
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
@@ -617,22 +645,28 @@ def generate_figures(results: Dict[str, Any], output_dir: Path) -> List[str]:
 
     # DNS reference
     dns = get_dns_data(results["configuration"]["re_tau"])
-    ax.plot(dns.y_plus, dns.u_plus_mean, 'k-', linewidth=2, label='DNS (Reichardt)')
-    ax.plot(y_plus, u_plus, 'ro', markersize=3, label=f'LBM Re_τ={results["configuration"]["re_tau"]:.0f}')
+    ax.plot(dns.y_plus, dns.u_plus_mean, "k-", linewidth=2, label="DNS (Reichardt)")
+    ax.plot(
+        y_plus,
+        u_plus,
+        "ro",
+        markersize=3,
+        label=f"LBM Re_τ={results['configuration']['re_tau']:.0f}",
+    )
 
     # Wall law references
     yp_line = np.logspace(np.log10(0.5), np.log10(max(y_plus.max(), 100)), 200)
-    ax.plot(yp_line, yp_line, 'b--', alpha=0.5, label='Viscous: u+=y+')
-    ax.plot(yp_line, np.log(yp_line)/0.41 + 5.2, 'g--', alpha=0.5, label='Log law: κ=0.41, B=5.2')
+    ax.plot(yp_line, yp_line, "b--", alpha=0.5, label="Viscous: u+=y+")
+    ax.plot(yp_line, np.log(yp_line) / 0.41 + 5.2, "g--", alpha=0.5, label="Log law: κ=0.41, B=5.2")
 
-    ax.set_xscale('log')
-    ax.set_xlabel('y+')
-    ax.set_ylabel('u+')
-    ax.set_title(f'Mean Velocity Profile - Re_τ={results["configuration"]["re_tau"]:.0f}')
+    ax.set_xscale("log")
+    ax.set_xlabel("y+")
+    ax.set_ylabel("u+")
+    ax.set_title(f"Mean Velocity Profile - Re_τ={results['configuration']['re_tau']:.0f}")
     ax.legend()
     ax.grid(True, alpha=0.3)
     path = fig_dir / "mean_velocity_profile.png"
-    fig.savefig(path, dpi=150, bbox_inches='tight')
+    fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
     figures.append(str(path))
 
@@ -641,32 +675,32 @@ def generate_figures(results: Dict[str, Any], output_dir: Path) -> List[str]:
 
     # Left: fluctuation intensities
     ax = axes[0]
-    ax.plot(dns.y_plus, dns.u_rms_plus, 'k-', label='DNS u_rms')
-    ax.plot(dns.y_plus, dns.v_rms_plus, 'k--', label='DNS v_rms')
-    ax.plot(dns.y_plus, dns.w_rms_plus, 'k:', label='DNS w_rms')
-    ax.plot(y_plus, np.array(stats["u_rms_plus"]), 'r-', label='LBM u_rms')
-    ax.plot(y_plus, np.array(stats["v_rms_plus"]), 'b-', label='LBM v_rms')
-    ax.plot(y_plus, np.array(stats["w_rms_plus"]), 'g-', label='LBM w_rms')
-    ax.set_xlabel('y+')
-    ax.set_ylabel('rms velocity (wall units)')
-    ax.set_title('Fluctuation Intensities')
+    ax.plot(dns.y_plus, dns.u_rms_plus, "k-", label="DNS u_rms")
+    ax.plot(dns.y_plus, dns.v_rms_plus, "k--", label="DNS v_rms")
+    ax.plot(dns.y_plus, dns.w_rms_plus, "k:", label="DNS w_rms")
+    ax.plot(y_plus, np.array(stats["u_rms_plus"]), "r-", label="LBM u_rms")
+    ax.plot(y_plus, np.array(stats["v_rms_plus"]), "b-", label="LBM v_rms")
+    ax.plot(y_plus, np.array(stats["w_rms_plus"]), "g-", label="LBM w_rms")
+    ax.set_xlabel("y+")
+    ax.set_ylabel("rms velocity (wall units)")
+    ax.set_title("Fluctuation Intensities")
     ax.legend(fontsize=8)
     ax.grid(True, alpha=0.3)
 
     # Right: Reynolds shear stress
     ax = axes[1]
-    ax.plot(dns.y_plus, dns.uv_plus, 'k-', linewidth=2, label='DNS -uv+')
-    ax.plot(y_plus, np.array(stats["uv_plus"]), 'ro', markersize=3, label='LBM -uv+')
-    ax.set_xlabel('y+')
-    ax.set_ylabel('-<u\'v\'> / u_τ²')
-    ax.set_title('Reynolds Shear Stress')
+    ax.plot(dns.y_plus, dns.uv_plus, "k-", linewidth=2, label="DNS -uv+")
+    ax.plot(y_plus, np.array(stats["uv_plus"]), "ro", markersize=3, label="LBM -uv+")
+    ax.set_xlabel("y+")
+    ax.set_ylabel("-<u'v'> / u_τ²")
+    ax.set_title("Reynolds Shear Stress")
     ax.legend()
     ax.grid(True, alpha=0.3)
 
-    fig.suptitle(f'Reynolds Stresses - Re_τ={results["configuration"]["re_tau"]:.0f}')
+    fig.suptitle(f"Reynolds Stresses - Re_τ={results['configuration']['re_tau']:.0f}")
     fig.tight_layout()
     path = fig_dir / "reynolds_stresses.png"
-    fig.savefig(path, dpi=150, bbox_inches='tight')
+    fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
     figures.append(str(path))
 
@@ -676,43 +710,43 @@ def generate_figures(results: Dict[str, Any], output_dir: Path) -> List[str]:
     if "spectrum" in results:
         k = np.array(results["spectrum"]["k"])
         E = np.array(results["spectrum"]["E_k"])
-        ax.loglog(k, E, 'b-', linewidth=2, label='LBM E(k)')
+        ax.loglog(k, E, "b-", linewidth=2, label="LBM E(k)")
         # Reference -5/3 slope
         k_ref = k[k > 0]
-        E_ref = E[0] * (k_ref / k[0])**(-5.0/3.0) if len(k_ref) > 0 else np.array([])
+        E_ref = E[0] * (k_ref / k[0]) ** (-5.0 / 3.0) if len(k_ref) > 0 else np.array([])
         if len(E_ref) > 0:
-            ax.loglog(k_ref, E_ref, 'r--', alpha=0.5, label='k^(-5/3)')
-    ax.set_xlabel('Wavenumber k')
-    ax.set_ylabel('E(k)')
-    ax.set_title('Energy Spectrum')
+            ax.loglog(k_ref, E_ref, "r--", alpha=0.5, label="k^(-5/3)")
+    ax.set_xlabel("Wavenumber k")
+    ax.set_ylabel("E(k)")
+    ax.set_title("Energy Spectrum")
     ax.legend()
     ax.grid(True, alpha=0.3)
     path = fig_dir / "energy_spectrum.png"
-    fig.savefig(path, dpi=150, bbox_inches='tight')
+    fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
     figures.append(str(path))
 
     # Figure 4: Multi-Re_tau comparison (if available)
     if "multi_retau" in results:
         fig, ax = plt.subplots(figsize=(8, 6))
-        colors = ['red', 'blue', 'green']
+        colors = ["red", "blue", "green"]
         for i, (retau, res) in enumerate(results["multi_retau"].items()):
             s = res["statistics"]
             yp = np.array(s["y_plus"])
             up = np.array(s["u_plus"])
             dns_i = get_dns_data(float(retau))
-            ax.plot(dns_i.y_plus, dns_i.u_plus_mean, '-', color=colors[i % 3], alpha=0.5)
-            ax.plot(yp, up, 'o', color=colors[i % 3], markersize=2, label=f'Re_τ={retau}')
+            ax.plot(dns_i.y_plus, dns_i.u_plus_mean, "-", color=colors[i % 3], alpha=0.5)
+            ax.plot(yp, up, "o", color=colors[i % 3], markersize=2, label=f"Re_τ={retau}")
         yp_line = np.logspace(np.log10(1), np.log10(600), 200)
-        ax.plot(yp_line, np.log(yp_line)/0.41 + 5.2, 'k--', alpha=0.3, label='Log law')
-        ax.set_xscale('log')
-        ax.set_xlabel('y+')
-        ax.set_ylabel('u+')
-        ax.set_title('Mean Velocity Profiles - Multiple Re_τ')
+        ax.plot(yp_line, np.log(yp_line) / 0.41 + 5.2, "k--", alpha=0.3, label="Log law")
+        ax.set_xscale("log")
+        ax.set_xlabel("y+")
+        ax.set_ylabel("u+")
+        ax.set_title("Mean Velocity Profiles - Multiple Re_τ")
         ax.legend()
         ax.grid(True, alpha=0.3)
         path = fig_dir / "multi_retau_comparison.png"
-        fig.savefig(path, dpi=150, bbox_inches='tight')
+        fig.savefig(path, dpi=150, bbox_inches="tight")
         plt.close(fig)
         figures.append(str(path))
 
@@ -722,6 +756,7 @@ def generate_figures(results: Dict[str, Any], output_dir: Path) -> List[str]:
 # ============================================================================
 # Main entry point
 # ============================================================================
+
 
 def run_full_verification(output_dir: str = "artifacts/lbm_turb") -> Dict[str, Any]:
     """Run the complete turbulent channel verification campaign."""
@@ -751,9 +786,14 @@ def run_full_verification(output_dir: str = "artifacts/lbm_turb") -> Dict[str, A
             nx, ny, nz = 128, 48, 64
 
         runner = TurbulentChannelRunner(
-            nx=nx, ny=ny, nz=nz,
-            re_tau=re_tau, u_tau=u_tau, cs=cs,
-            steps=4000, warmup_steps=800,
+            nx=nx,
+            ny=ny,
+            nz=nz,
+            re_tau=re_tau,
+            u_tau=u_tau,
+            cs=cs,
+            steps=4000,
+            warmup_steps=800,
             output_dir=output,
         )
         res = runner.run()

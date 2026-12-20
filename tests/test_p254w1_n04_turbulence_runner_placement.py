@@ -19,6 +19,11 @@ def sha256_bytes(payload: bytes) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
+def git_blob_sha1(payload: bytes) -> str:
+    header = f"blob {len(payload)}\0".encode()
+    return hashlib.sha1(header + payload, usedforsecurity=False).hexdigest()
+
+
 def canonical_ast(node: object) -> object:
     if isinstance(node, ast.AST):
         return (
@@ -64,9 +69,12 @@ class P254W1N04TurbulenceRunnerPlacementTests(unittest.TestCase):
         current = REPO / self.entry["new_path"]
         self.assertTrue(current.is_file())
         self.assertEqual(current.stat().st_size, self.entry["current_bytes"])
-        self.assertEqual(sha256_bytes(current.read_bytes()), self.entry["current_sha256"])
-        self.assertEqual(self.entry["source_sha256"], self.entry["current_sha256"])
-        self.assertEqual(self.entry["source_git_blob"], self.entry["current_git_blob"])
+        payload = current.read_bytes()
+        self.assertEqual(sha256_bytes(payload), self.entry["current_sha256"])
+        self.assertEqual(git_blob_sha1(payload), self.entry["current_git_blob"])
+        self.assertNotEqual(self.entry["source_sha256"], self.entry["current_sha256"])
+        self.assertNotEqual(self.entry["source_git_blob"], self.entry["current_git_blob"])
+        self.assertTrue(self.entry["style_only_changes"])
 
     def test_callable_bodies_match_the_source_main_fingerprint(self) -> None:
         self.assertEqual(

@@ -40,11 +40,15 @@
       "source_sha256": "d1ad2444f65c55dde1bd3bd0914566b619331ad4f94c2a5828076333e7d61413",
       "source_callable_ast_sha256": "efb87b5a48146cc486aa3f99e0ffd3d2de898a88eceb2a12de653013afa272df",
       "current_mode": "100644",
-      "current_git_blob": "84bb11fb37df023b2d1713f48318131593bbc4c6",
-      "current_bytes": 27714,
-      "current_sha256": "d1ad2444f65c55dde1bd3bd0914566b619331ad4f94c2a5828076333e7d61413",
+      "current_git_blob": "1da83a3a3eaeb4529ff94ac3cf2fecd0f15485ef",
+      "current_bytes": 28106,
+      "current_sha256": "6973ecc72c3c9e97fb1f2293a02971aa7ffb9956c558faa817738e08251bb8a6",
       "current_callable_ast_sha256": "efb87b5a48146cc486aa3f99e0ffd3d2de898a88eceb2a12de653013afa272df",
-      "change": "Byte-identical placement of the maintained campaign runner beside its formal P254W1-N04 Benchmark owner.",
+      "change": "Placement of the maintained campaign runner beside its formal P254W1-N04 Benchmark owner, followed only by Ruff import cleanup and formatting required by the destination lint scope.",
+      "style_only_changes": [
+        "Removed imports that were already unused by the source runner.",
+        "Applied the repository Ruff formatter without changing callable AST bodies."
+      ],
       "updated_consumers": [
         "docs/LBM_TURBULENCE_WALL_LAW.md",
         "tests/test_turbulent_channel.py"
@@ -62,7 +66,7 @@
     "asset_deleted": false,
     "mock_used": false,
     "scientific_rerun_performed": false,
-    "note": "This is a byte-identical placement and import-compatibility batch. Existing P254W1-N04 outputs remain historical and are not current scientific acceptance."
+    "note": "This is a placement and import-compatibility batch with destination-scope Ruff normalization. The source and current file fingerprints are recorded separately, while the callable-body AST fingerprint remains identical. Existing P254W1-N04 outputs remain historical and are not current scientific acceptance."
   },
   "validation": [
     {
@@ -73,12 +77,12 @@
     {
       "command": "python tests/test_lint_ratchet.py",
       "result": "PASS",
-      "scope": "The byte-identical move adds no lint or format debt to the repository ratchet."
+      "scope": "The destination-scope Ruff normalization adds no lint or format debt to the repository ratchet."
     },
     {
       "command": "python tests/test_p254w1_n04_turbulence_runner_placement.py -v",
       "result": "PASS",
-      "scope": "Verifies exact bytes, callable AST, maintained consumers and the new import path."
+      "scope": "Verifies the current fingerprint, source/current callable-AST equivalence, maintained consumers and the new import path."
     },
     {
       "command": "pytest -q tests/test_turbulent_channel.py",
