@@ -12,6 +12,7 @@ step).  The projection preserves each component density and total x-momentum.
 It is deliberately not installed by import.  Existing benchmark behaviour is
 bit-for-bit unchanged unless :func:`install_patch` is called.
 """
+
 from __future__ import annotations
 
 import torch

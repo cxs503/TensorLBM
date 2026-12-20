@@ -29,7 +29,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
+REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
 from tensorlbm.oscillatory_cylinder_inertia import (  # noqa: E402
@@ -157,7 +157,7 @@ def main() -> int:
         print(
             f"[budget] D={arm['case']['D']}: E1={arm['C_I_E1_halfway']:.6f} "
             f"budget={arm['C_I_budget_halfway']:.6f} "
-            f"rel={100*arm['C_I_budget_vs_E1_rel']:.3f}% "
+            f"rel={100 * arm['C_I_budget_vs_E1_rel']:.3f}% "
             f"wall={arm['wall_s']:.1f}s",
             flush=True,
         )

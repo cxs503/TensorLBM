@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Reproducible reference audit, gate evaluation, and figures for Hard-H9-Step5."""
+
 from __future__ import annotations
 
 import argparse
 import importlib.util
 import json
-import math
-import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -198,7 +197,9 @@ def _make_figures(records, rows, fig_dir: str | Path) -> None:
     y = np.arange(ny, dtype=float) - 0.5
     field = np.repeat(prof[:, None], 4, axis=1)
     fig, ax = plt.subplots(figsize=(6.4, 4.2))
-    im = ax.imshow(field, origin="lower", aspect="auto", extent=[0, 4, -0.5, ny - 0.5], cmap="viridis")
+    im = ax.imshow(
+        field, origin="lower", aspect="auto", extent=[0, 4, -0.5, ny - 0.5], cmap="viridis"
+    )
     ax.axhline(ref.h, color="w", ls="--", lw=1.0, label=f"interface h={ref.h:g}")
     ax.set_xlabel("x (periodic direction; profile is x-averaged)")
     ax.set_ylabel("effective y")

@@ -28,13 +28,12 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
+REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
 from tensorlbm.fsi_added_mass import potential_added_mass  # noqa: E402
 from tensorlbm.oscillatory_cylinder_inertia import (  # noqa: E402
     harmonic_decompose,
-    inertia_coefficient,
     stokes_cylinder_coefficients,
 )
 
@@ -70,7 +69,6 @@ def line_anchor(rel: str, snippet: str) -> str:
 def recompute_reference(beta: float, ref_check: dict) -> dict:
     import mpmath as mp
     from scipy.integrate import quad
-    from scipy.special import kv
 
     R_over_k_relation = {
         "k_from_beta": math.sqrt(math.pi * beta / 2.0),
@@ -140,6 +138,7 @@ def recompute_reference(beta: float, ref_check: dict) -> dict:
 
     declared = 1.1596
     exact = g2.real
+
     # high-precision differences: compare each float64 method against the
     # 50-digit mpmath value without collapsing both to the same binary double
     def mp_abs_diff(c: complex) -> float:
@@ -295,7 +294,9 @@ def geometry_ladder() -> list[dict]:
 # --------------------------------------------------------------------------- #
 # estimator audit
 # --------------------------------------------------------------------------- #
-def synthetic_harmonic_checks(T: float = 600.0, transient: float = 1.5, measure: float = 3.0) -> dict:
+def synthetic_harmonic_checks(
+    T: float = 600.0, transient: float = 1.5, measure: float = 3.0
+) -> dict:
     omega = 2.0 * math.pi / T
     t = np.arange(1, int(round((transient + measure) * T)) + 1, dtype=float)
     t0 = transient * T
@@ -407,8 +408,13 @@ def build_literature(records: dict, nums: dict) -> dict:
                 "%.10f by only %.3e (%.4f%%), and the exact correction scales as "
                 "%.4f*beta^(-1/2). At beta=100 this first-order boundary-layer correction "
                 "is +15.96%%, far below the measured +30.40%% excess."
-                % (lead["value"], exact, lead["abs_diff_vs_exact"],
-                   100.0 * lead["rel_diff_vs_exact"], lead["beta_minus_half_coefficient"])
+                % (
+                    lead["value"],
+                    exact,
+                    lead["abs_diff_vs_exact"],
+                    100.0 * lead["rel_diff_vs_exact"],
+                    lead["beta_minus_half_coefficient"],
+                )
             ),
         },
         "bearman1985": {
@@ -424,8 +430,7 @@ def build_literature(records: dict, nums: dict) -> dict:
                 "that range; the exact Stokes correction (C_I-1)*sqrt(beta)=%.4f confirms "
                 "the beta^(-1/2) order. The measured excess %.2f%% is %.2fx the whole "
                 "first-order correction, so boundary-layer physics alone cannot explain it."
-                % (lead["beta_minus_half_coefficient"], 100.0 * rel_err,
-                   (measured - exact) / visc)
+                % (lead["beta_minus_half_coefficient"], 100.0 * rel_err, (measured - exact) / visc)
             ),
         },
         "sarpkaya1986": {
@@ -676,30 +681,62 @@ def main() -> int:
 
     # ---- diagnostics table (every number read from verdict/summary JSON) ----
     diag_specs = [
-        ("C_I(E1 wet-node, D_halfway) D=24 [headline]", got["C_I_E1_halfway"],
-         "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/verdict.json:got.C_I_E1_halfway"),
-        ("C_I(E1 legacy all-solid, D_halfway) D=24", got["C_I_E1_legacy_halfway"],
-         "verdict.json:got.C_I_E1_legacy_halfway"),
-        ("C_I(E1, D_area) D=24", got["C_I_E1_area"],
-         "verdict.json:got.C_I_E1_area"),
-        ("C_I(E2 traction, D_halfway) D=24", got["C_I_E2_halfway"],
-         "verdict.json:got.C_I_E2_halfway"),
-        ("C_I(E1, D_halfway, measured a0) D=24", got["C_I_E1_halfway_measured_a0"],
-         "verdict.json:got.C_I_E1_halfway_measured_a0"),
-        ("C_I(E1, D_halfway) D=16", got["C_I_E1_halfway_D16"],
-         "verdict.json:got.C_I_E1_halfway_D16"),
-        ("C_I(E1, D_halfway) D=24 box=8D", got["diagnostics"]["D24_box8_C_I"],
-         "verdict.json:got.diagnostics.D24_box8_C_I"),
-        ("C_I(E1, D_halfway) D=24 spin-up 10 periods", got["diagnostics"]["D24_spinup10_C_I"],
-         "verdict.json:got.diagnostics.D24_spinup10_C_I"),
-        ("C_I(E1, D_halfway) D=24 spin-up 20 periods", got["diagnostics"]["D24_spinup20_C_I"],
-         "verdict.json:got.diagnostics.D24_spinup20_C_I"),
-        ("C_I(E1, D_halfway) D=12 BGK", got["diagnostics"]["D12_BGK_C_I"],
-         "verdict.json:got.diagnostics.D12_BGK_C_I"),
-        ("C_I(E1, D_halfway) D=12 MRT", got["diagnostics"]["D12_MRT_C_I"],
-         "verdict.json:got.diagnostics.D12_MRT_C_I"),
-        ("C_I(E1, D_halfway) D=12 spin-up 10 periods", got["diagnostics"]["D12_spinup10_C_I"],
-         "verdict.json:got.diagnostics.D12_spinup10_C_I"),
+        (
+            "C_I(E1 wet-node, D_halfway) D=24 [headline]",
+            got["C_I_E1_halfway"],
+            "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/verdict.json:got.C_I_E1_halfway",
+        ),
+        (
+            "C_I(E1 legacy all-solid, D_halfway) D=24",
+            got["C_I_E1_legacy_halfway"],
+            "verdict.json:got.C_I_E1_legacy_halfway",
+        ),
+        ("C_I(E1, D_area) D=24", got["C_I_E1_area"], "verdict.json:got.C_I_E1_area"),
+        (
+            "C_I(E2 traction, D_halfway) D=24",
+            got["C_I_E2_halfway"],
+            "verdict.json:got.C_I_E2_halfway",
+        ),
+        (
+            "C_I(E1, D_halfway, measured a0) D=24",
+            got["C_I_E1_halfway_measured_a0"],
+            "verdict.json:got.C_I_E1_halfway_measured_a0",
+        ),
+        (
+            "C_I(E1, D_halfway) D=16",
+            got["C_I_E1_halfway_D16"],
+            "verdict.json:got.C_I_E1_halfway_D16",
+        ),
+        (
+            "C_I(E1, D_halfway) D=24 box=8D",
+            got["diagnostics"]["D24_box8_C_I"],
+            "verdict.json:got.diagnostics.D24_box8_C_I",
+        ),
+        (
+            "C_I(E1, D_halfway) D=24 spin-up 10 periods",
+            got["diagnostics"]["D24_spinup10_C_I"],
+            "verdict.json:got.diagnostics.D24_spinup10_C_I",
+        ),
+        (
+            "C_I(E1, D_halfway) D=24 spin-up 20 periods",
+            got["diagnostics"]["D24_spinup20_C_I"],
+            "verdict.json:got.diagnostics.D24_spinup20_C_I",
+        ),
+        (
+            "C_I(E1, D_halfway) D=12 BGK",
+            got["diagnostics"]["D12_BGK_C_I"],
+            "verdict.json:got.diagnostics.D12_BGK_C_I",
+        ),
+        (
+            "C_I(E1, D_halfway) D=12 MRT",
+            got["diagnostics"]["D12_MRT_C_I"],
+            "verdict.json:got.diagnostics.D12_MRT_C_I",
+        ),
+        (
+            "C_I(E1, D_halfway) D=12 spin-up 10 periods",
+            got["diagnostics"]["D12_spinup10_C_I"],
+            "verdict.json:got.diagnostics.D12_spinup10_C_I",
+        ),
     ]
     error_rows = []
     for label, value, src in diag_specs:
@@ -744,27 +781,64 @@ def main() -> int:
     anchors = {
         "arm_case": line_anchor("src/tensorlbm/oscillatory_cylinder_inertia.py", "class ArmCase"),
         "run_arm": line_anchor("src/tensorlbm/oscillatory_cylinder_inertia.py", "def run_arm("),
-        "period_from_kc": line_anchor("src/tensorlbm/oscillatory_cylinder_inertia.py", "T = case.kc * D / case.u0"),
-        "omega": line_anchor("src/tensorlbm/oscillatory_cylinder_inertia.py", "omega = 2.0 * math.pi / T"),
+        "period_from_kc": line_anchor(
+            "src/tensorlbm/oscillatory_cylinder_inertia.py", "T = case.kc * D / case.u0"
+        ),
+        "omega": line_anchor(
+            "src/tensorlbm/oscillatory_cylinder_inertia.py", "omega = 2.0 * math.pi / T"
+        ),
         "a0": line_anchor("src/tensorlbm/oscillatory_cylinder_inertia.py", "a0 = omega * case.u0"),
-        "nu_beta": line_anchor("src/tensorlbm/oscillatory_cylinder_inertia.py", "nu = D * D / (case.beta * T)"),
-        "beta_halfway_metric": line_anchor("src/tensorlbm/oscillatory_cylinder_inertia.py", '"beta_halfway":'),
-        "kc_halfway_metric": line_anchor("src/tensorlbm/oscillatory_cylinder_inertia.py", '"KC_halfway":'),
-        "geometry_readout": line_anchor("src/tensorlbm/oscillatory_cylinder_inertia.py", "def geometry_readout("),
-        "circle_mask": line_anchor("src/tensorlbm/oscillatory_cylinder_inertia.py", "def circle_mask("),
-        "interior_nodes": line_anchor("src/tensorlbm/oscillatory_cylinder_inertia.py", "def _interior_nodes("),
-        "interior_zeroed": line_anchor("src/tensorlbm/oscillatory_cylinder_inertia.py", "f[:, interior] = 0.0"),
-        "body_force_fluid_only": line_anchor("src/tensorlbm/oscillatory_cylinder_inertia.py", "Fx[fluid] = a_t"),
-        "solid_restore_after_forcing": line_anchor("src/tensorlbm/oscillatory_cylinder_inertia.py", "f[:, mask] = old_solid"),
-        "harmonic_decompose": line_anchor("src/tensorlbm/oscillatory_cylinder_inertia.py", "def harmonic_decompose("),
-        "inertia_coefficient": line_anchor("src/tensorlbm/oscillatory_cylinder_inertia.py", "def inertia_coefficient("),
-        "stokes_coefficients": line_anchor("src/tensorlbm/oscillatory_cylinder_inertia.py", "def stokes_cylinder_coefficients("),
-        "k_mapping": line_anchor("src/tensorlbm/oscillatory_cylinder_inertia.py", "k = math.sqrt(math.pi * beta / 2.0)"),
-        "delta_mapping": line_anchor("src/tensorlbm/oscillatory_cylinder_inertia.py", "delta_over_R = 2.0 / math.sqrt(math.pi * beta)"),
-        "wet_node_exchange": line_anchor("src/tensorlbm/momentum_exchange.py", "def momentum_exchange_wet_node_2d("),
+        "nu_beta": line_anchor(
+            "src/tensorlbm/oscillatory_cylinder_inertia.py", "nu = D * D / (case.beta * T)"
+        ),
+        "beta_halfway_metric": line_anchor(
+            "src/tensorlbm/oscillatory_cylinder_inertia.py", '"beta_halfway":'
+        ),
+        "kc_halfway_metric": line_anchor(
+            "src/tensorlbm/oscillatory_cylinder_inertia.py", '"KC_halfway":'
+        ),
+        "geometry_readout": line_anchor(
+            "src/tensorlbm/oscillatory_cylinder_inertia.py", "def geometry_readout("
+        ),
+        "circle_mask": line_anchor(
+            "src/tensorlbm/oscillatory_cylinder_inertia.py", "def circle_mask("
+        ),
+        "interior_nodes": line_anchor(
+            "src/tensorlbm/oscillatory_cylinder_inertia.py", "def _interior_nodes("
+        ),
+        "interior_zeroed": line_anchor(
+            "src/tensorlbm/oscillatory_cylinder_inertia.py", "f[:, interior] = 0.0"
+        ),
+        "body_force_fluid_only": line_anchor(
+            "src/tensorlbm/oscillatory_cylinder_inertia.py", "Fx[fluid] = a_t"
+        ),
+        "solid_restore_after_forcing": line_anchor(
+            "src/tensorlbm/oscillatory_cylinder_inertia.py", "f[:, mask] = old_solid"
+        ),
+        "harmonic_decompose": line_anchor(
+            "src/tensorlbm/oscillatory_cylinder_inertia.py", "def harmonic_decompose("
+        ),
+        "inertia_coefficient": line_anchor(
+            "src/tensorlbm/oscillatory_cylinder_inertia.py", "def inertia_coefficient("
+        ),
+        "stokes_coefficients": line_anchor(
+            "src/tensorlbm/oscillatory_cylinder_inertia.py", "def stokes_cylinder_coefficients("
+        ),
+        "k_mapping": line_anchor(
+            "src/tensorlbm/oscillatory_cylinder_inertia.py", "k = math.sqrt(math.pi * beta / 2.0)"
+        ),
+        "delta_mapping": line_anchor(
+            "src/tensorlbm/oscillatory_cylinder_inertia.py",
+            "delta_over_R = 2.0 / math.sqrt(math.pi * beta)",
+        ),
+        "wet_node_exchange": line_anchor(
+            "src/tensorlbm/momentum_exchange.py", "def momentum_exchange_wet_node_2d("
+        ),
         "wet_node_factor_2": line_anchor("src/tensorlbm/momentum_exchange.py", "fx = fx + 2.0"),
         "guo_forcing": line_anchor("src/tensorlbm/boussinesq.py", "def apply_guo_forcing("),
-        "potential_added_mass": line_anchor("src/tensorlbm/fsi_added_mass.py", "def potential_added_mass("),
+        "potential_added_mass": line_anchor(
+            "src/tensorlbm/fsi_added_mass.py", "def potential_added_mass("
+        ),
     }
 
     headline_rel = abs(c_i_h - declared) / declared
@@ -808,7 +882,10 @@ def main() -> int:
         "conventions": {
             "period_T": {
                 "formula": "T = KC * D_input / u0",
-                "anchors": [anchors["period_from_kc"], "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/case.json:params.T_steps"],
+                "anchors": [
+                    anchors["period_from_kc"],
+                    "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/case.json:params.T_steps",
+                ],
                 "value_nominal": T,
                 "source_value": float(p["T_steps"]),
                 "match": abs(T - float(p["T_steps"])) < 1e-12,
@@ -820,7 +897,10 @@ def main() -> int:
             },
             "a0": {
                 "formula": "a0 = omega * u0 = 2*pi*KC*u0^2/D_input",
-                "anchors": [anchors["a0"], "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/case.json:params.u0"],
+                "anchors": [
+                    anchors["a0"],
+                    "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/case.json:params.u0",
+                ],
                 "value_nominal": a0_nom,
                 "verdict_value": float(got["a0_nominal"]),
                 "a0_measured": a0_meas,
@@ -841,11 +921,17 @@ def main() -> int:
                 "achieved_halfway": beta_half_recomputed,
                 "achieved_halfway_verdict": float(got["beta_halfway"]),
                 "achieved_area": beta_area_recomputed,
-                "achieved_halfway_abs_diff_vs_verdict": abs(beta_half_recomputed - float(got["beta_halfway"])),
+                "achieved_halfway_abs_diff_vs_verdict": abs(
+                    beta_half_recomputed - float(got["beta_halfway"])
+                ),
             },
             "stokes_k_and_layer": {
                 "formula": "k = R*sqrt(omega/nu) = sqrt(pi*beta/2); delta/R = 2/sqrt(pi*beta); delta_cells = D/sqrt(pi*beta)",
-                "anchors": [anchors["k_mapping"], anchors["delta_mapping"], anchors["stokes_coefficients"]],
+                "anchors": [
+                    anchors["k_mapping"],
+                    anchors["delta_mapping"],
+                    anchors["stokes_coefficients"],
+                ],
                 "k_beta100": ref_audit["mapping"]["k_from_beta"],
                 "delta_over_R_beta100": ref_audit["mapping"]["delta_over_R"],
                 "delta_cells_D24_beta100": D_in / math.sqrt(math.pi * beta_nom),
@@ -888,7 +974,10 @@ def main() -> int:
             },
             "box": {
                 "definition": "nx = ny = int(round(box * D_input)) with periodic boundaries",
-                "anchors": [anchors["run_arm"], "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/case.json:params.box"],
+                "anchors": [
+                    anchors["run_arm"],
+                    "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/case.json:params.box",
+                ],
                 "box_ratio_declared": 12.0,
                 "nx": geo["nx"],
                 "ny": geo["ny"],
@@ -932,7 +1021,11 @@ def main() -> int:
                 },
                 "forcing_application": {
                     "formula": "Guo second-order source on fluid nodes only: Fx[fluid]=a(t); solid populations restored before streaming",
-                    "anchors": [anchors["body_force_fluid_only"], anchors["solid_restore_after_forcing"], anchors["guo_forcing"]],
+                    "anchors": [
+                        anchors["body_force_fluid_only"],
+                        anchors["solid_restore_after_forcing"],
+                        anchors["guo_forcing"],
+                    ],
                 },
             },
             "harmonic_decompose": {
@@ -947,7 +1040,7 @@ def main() -> int:
             },
             "momentum_budget_cross_check": {
                 "equation": budget["equation"],
-                "source": "papers/lbm-osc-cyl-stokes-beta100/data/momentum_budget_audit.json",
+                "source": "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/data/momentum_budget_audit.json",
                 "arms": budget["arms"],
                 "max_C_I_budget_vs_E1_rel": budget["summary"]["max_C_I_budget_vs_E1_rel"],
                 "note": budget["note"],
@@ -978,7 +1071,9 @@ def main() -> int:
             "src/tensorlbm/oscillatory_cylinder_inertia.py": sha256(
                 REPO / "src/tensorlbm/oscillatory_cylinder_inertia.py"
             ),
-            "src/tensorlbm/momentum_exchange.py": sha256(REPO / "src/tensorlbm/momentum_exchange.py"),
+            "src/tensorlbm/momentum_exchange.py": sha256(
+                REPO / "src/tensorlbm/momentum_exchange.py"
+            ),
             "docs/m33584/summary.json": sha256(M33584 / "summary.json"),
             "docs/m33584/reference_check.json": sha256(M33584 / "reference_check.json"),
         },
@@ -1011,11 +1106,21 @@ def main() -> int:
         "2_every_convention_has_formula_and_anchor": {
             "pass": bool(convention_checks["pass"] and geo_checks["pass"]),
             "conventions": [
-                "period_T", "omega", "a0", "nu_tau_Ma", "beta",
-                "stokes_k_and_layer", "KC", "Reynolds", "diameter", "box",
+                "period_T",
+                "omega",
+                "a0",
+                "nu_tau_Ma",
+                "beta",
+                "stokes_k_and_layer",
+                "KC",
+                "Reynolds",
+                "diameter",
+                "box",
                 "fit_window_harmonic_model",
             ],
-            "n_resolvable_anchors": len([v for v in anchors.values() if "NOT_FOUND" not in v and "MISSING" not in v]),
+            "n_resolvable_anchors": len(
+                [v for v in anchors.values() if "NOT_FOUND" not in v and "MISSING" not in v]
+            ),
             "evidence": "conventions + geometry_recompute + anchors",
         },
         "3_literature_ge_5_with_quote": {
@@ -1023,17 +1128,24 @@ def main() -> int:
             "n_items": literature["n_items"],
             "n_with_quote": literature["n_with_quote"],
             "n_abstract_quotes": sum(
-                1 for it in literature["items"] if it["quote_source"] in ("crossref_abstract", "openalex_abstract")
+                1
+                for it in literature["items"]
+                if it["quote_source"] in ("crossref_abstract", "openalex_abstract")
             ),
             "n_with_quantitative_dialogue": sum(
-                1 for it in literature["items"] if it.get("quantitative_dialogue", {}).get("dialogue")
+                1
+                for it in literature["items"]
+                if it.get("quantitative_dialogue", {}).get("dialogue")
             ),
             "min_required": 5,
             "evidence": "literature.items + data/literature_records.json",
         },
         "4_evidence_pack_machine_check_100pct": {
-            "pass": bool(check_data and check_data.get("status") == "PASS_100"
-                        and float(check_data.get("pass_fraction", 0.0)) == 1.0),
+            "pass": bool(
+                check_data
+                and check_data.get("status") == "PASS_100"
+                and float(check_data.get("pass_fraction", 0.0)) == 1.0
+            ),
             "passed": int(check_data["passed"]) if check_data else 0,
             "total": int(check_data["total"]) if check_data else 0,
             "pass_fraction": float(check_data["pass_fraction"]) if check_data else 0.0,
@@ -1045,7 +1157,7 @@ def main() -> int:
     OUT.write_text(json.dumps(audit, indent=2, ensure_ascii=False) + "\n")
     print(f"wrote {OUT}")
     print(
-        f"exact_C_I={exact:.15f} measured={c_i_h:.10f} rel_err={100*headline_rel:.4f}% "
+        f"exact_C_I={exact:.15f} measured={c_i_h:.10f} rel_err={100 * headline_rel:.4f}% "
         f"lit={literature['n_with_quote']}/{literature['n_items']} "
         f"ref_pass={ref_audit['pass']} geo_pass={geo_checks['pass']} "
         f"conv_pass={convention_checks['pass']} synth_pass={synth['pass']}"

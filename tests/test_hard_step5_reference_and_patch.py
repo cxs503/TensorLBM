@@ -1,10 +1,10 @@
 """Tests for the isolated Hard-H9-Step5 reference audit and opt-in patch."""
+
 from __future__ import annotations
 
 import importlib.util
-import math
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import pytest
 import torch
@@ -84,17 +84,11 @@ def _synthetic_record(q: float, u_if: float, spurious_ratio: float) -> dict:
 
 def test_predeclared_gate_pass_and_fail():
     r3 = ref.reference_candidates(33, 5e-5, 1.0, 3.0)["r3_halfway_mixture"]
-    good = ref.evaluate_record(
-        _synthetic_record(r3.Q_total, r3.u_interface, 0.001), r3
-    )
+    good = ref.evaluate_record(_synthetic_record(r3.Q_total, r3.u_interface, 0.001), r3)
     assert ref.overall_pass(good)
-    bad_q = ref.evaluate_record(
-        _synthetic_record(r3.Q_total * 1.06, r3.u_interface, 0.001), r3
-    )
+    bad_q = ref.evaluate_record(_synthetic_record(r3.Q_total * 1.06, r3.u_interface, 0.001), r3)
     assert not bad_q["gate"]["Q"]
-    bad_s = ref.evaluate_record(
-        _synthetic_record(r3.Q_total, r3.u_interface, 0.006), r3
-    )
+    bad_s = ref.evaluate_record(_synthetic_record(r3.Q_total, r3.u_interface, 0.006), r3)
     assert not bad_s["gate"]["spurious"]
 
 

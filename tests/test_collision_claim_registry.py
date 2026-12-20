@@ -77,8 +77,13 @@ def test_stale_withholding_is_flagged(monkeypatch, float64_default_dtype):
             self.families, self.withheld = families, withheld
 
         def as_dict(self):
-            return dict(source=self.source, line=self.line, text=self.text,
-                        families=self.families, withheld=self.withheld)
+            return dict(
+                source=self.source,
+                line=self.line,
+                text=self.text,
+                families=self.families,
+                withheld=self.withheld,
+            )
 
     src = ccr.KERNEL_LEVEL_SOURCES[0]
     fake = [FakeClaim(src, 1, "KBC: WITHHELD_NO_D3Q19_KBC_KERNEL", ["KBC"], True)]

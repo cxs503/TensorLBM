@@ -12,6 +12,7 @@ registered single-fluid value).  See derive_reference.py for the derivation.
 
 Wall convention: repo-verified half-way (H = ny-2, h = ny//2 - 0.5).
 """
+
 from __future__ import annotations
 
 import json
@@ -59,9 +60,18 @@ def run_solver(ny: int, steps: int = 30000) -> dict:
     t0 = time.time()
     for step in range(1, steps + 1):
         f1, f2 = collide_sc_two_component(
-            f1, f2, G_12=G12, tau1=tau1, tau2=tau2, gx=Gx,
-            solid_mask=wall, u_eq="viscous", force_scheme="guo",
-            wall_mode="dry", sc_form="standard")
+            f1,
+            f2,
+            G_12=G12,
+            tau1=tau1,
+            tau2=tau2,
+            gx=Gx,
+            solid_mask=wall,
+            u_eq="viscous",
+            force_scheme="guo",
+            wall_mode="dry",
+            sc_form="standard",
+        )
         f1, f2 = stream(f1), stream(f2)
         f1, f2 = bounce_back_cells(f1, wall), bounce_back_cells(f2, wall)
     r1, ux1, uy1 = macroscopic(f1)
@@ -109,12 +119,14 @@ def route_b_bvp(ny: int) -> dict:
         r1, r2 = densities(yy)
         a1, a2 = r1 / tau1, r2 / tau2
         WW = a1 + a2
-        return np.array([
-            v1,
-            (-Gx + (a2 / (tau1 * WW)) * (u1 - u2)) / nu1,
-            v2,
-            (-Gx - (a1 / (tau2 * WW)) * (u1 - u2)) / nu2,
-        ])
+        return np.array(
+            [
+                v1,
+                (-Gx + (a2 / (tau1 * WW)) * (u1 - u2)) / nu1,
+                v2,
+                (-Gx - (a1 / (tau2 * WW)) * (u1 - u2)) / nu2,
+            ]
+        )
 
     def bc(Yl, Yr):
         return np.array([Yl[0], Yl[2], Yr[0], Yr[2]])
@@ -131,31 +143,54 @@ def route_b_bvp(ny: int) -> dict:
     u_mix = (r1 * u1 + r2 * u2) / (r1 + r2)
     Q = float(np.trapezoid(u_mix, sol.x))
     u_ifc = float(np.interp(h, sol.x, u_mix))
-    return dict(Q_total=Q, u_interface=u_ifc, u_max=float(np.max(u_mix)),
-                success=bool(sol.success), H=H, h=h)
+    return dict(
+        Q_total=Q,
+        u_interface=u_ifc,
+        u_max=float(np.max(u_mix)),
+        success=bool(sol.success),
+        H=H,
+        h=h,
+    )
 
 
 def main():
-    out = {"M": M, "Gx": Gx, "tau1": tau1, "tau2": tau2,
-           "nu1": nu1, "nu2": nu2, "width": width, "runs": []}
+    out = {
+        "M": M,
+        "Gx": Gx,
+        "tau1": tau1,
+        "tau2": tau2,
+        "nu1": nu1,
+        "nu2": nu2,
+        "width": width,
+        "runs": [],
+    }
     for ny in (33, 49, 65):
         print(f"=== ny={ny} ===", flush=True)
         ref = route_b_bvp(ny)
-        print(f"  ref: Q={ref['Q_total']:.6f} uifc={ref['u_interface']:.6f} "
-              f"umax={ref['u_max']:.6f} success={ref['success']}", flush=True)
+        print(
+            f"  ref: Q={ref['Q_total']:.6f} uifc={ref['u_interface']:.6f} "
+            f"umax={ref['u_max']:.6f} success={ref['success']}",
+            flush=True,
+        )
         sim = run_solver(ny)
         err_Q = (sim["Q_total"] - ref["Q_total"]) / ref["Q_total"]
         err_uifc = (sim["u_interface"] - ref["u_interface"]) / ref["u_interface"]
         spurious_ratio = sim["spurious_mix"] / sim["u_max_mix"]
-        rec = dict(ny=ny, ref=ref, sim=sim,
-                   err_Q=err_Q, err_uifc=err_uifc,
-                   spurious_ratio=spurious_ratio)
+        rec = dict(
+            ny=ny, ref=ref, sim=sim, err_Q=err_Q, err_uifc=err_uifc, spurious_ratio=spurious_ratio
+        )
         out["runs"].append(rec)
-        print(f"  sim: Q={sim['Q_total']:.6f} uifc={sim['u_interface']:.6f} "
-              f"umax={sim['u_max_mix']:.6f} spurious={sim['spurious_mix']:.6f} "
-              f"({sim['wall_seconds']:.1f}s)", flush=True)
-        print(f"  err: Q={err_Q*100:+.2f}% uifc={err_uifc*100:+.2f}% "
-              f"spurious/umax={spurious_ratio*100:.1f}%", flush=True)
+        print(
+            f"  sim: Q={sim['Q_total']:.6f} uifc={sim['u_interface']:.6f} "
+            f"umax={sim['u_max_mix']:.6f} spurious={sim['spurious_mix']:.6f} "
+            f"({sim['wall_seconds']:.1f}s)",
+            flush=True,
+        )
+        print(
+            f"  err: Q={err_Q * 100:+.2f}% uifc={err_uifc * 100:+.2f}% "
+            f"spurious/umax={spurious_ratio * 100:.1f}%",
+            flush=True,
+        )
     with open("ladder.json", "w") as f:
         json.dump(out, f, indent=2)
     print("ladder.json written")

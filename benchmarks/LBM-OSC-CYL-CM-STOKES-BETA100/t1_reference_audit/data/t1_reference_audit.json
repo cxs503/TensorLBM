@@ -473,7 +473,7 @@
     },
     "momentum_budget_cross_check": {
       "equation": "F_wall(t) = a(t)*N_fluid - dP_f/dt, P_f = sum_fluid rho*u_x",
-      "source": "papers/lbm-osc-cyl-stokes-beta100/data/momentum_budget_audit.json",
+      "source": "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/data/momentum_budget_audit.json",
       "arms": [
         {
           "C_I_E1_halfway": 1.4830887547118112,

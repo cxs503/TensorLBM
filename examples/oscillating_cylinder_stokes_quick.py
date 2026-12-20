@@ -13,14 +13,14 @@ _SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
-from tensorlbm.d2q9 import C, W, equilibrium, macroscopic
-from tensorlbm.solver import collide_bgk, stream
 from tensorlbm.boundaries import (
     apply_simple_channel_boundaries,
     bounce_back_cells,
     cylinder_mask,
     make_channel_wall_mask,
 )
+from tensorlbm.d2q9 import C, W, equilibrium
+from tensorlbm.solver import collide_bgk, stream
 
 
 def oscillating_wall_velocity(obstacle_mask, cx, cy, u_t):
@@ -70,7 +70,7 @@ def compute_force_momentum_exchange(f, obstacle, ux_w, uy_w):
 
 def run_single_case(D, KC, beta, steps=500, warmup=100):
     dev = torch.device("cpu")
-    
+
     # Use stable U_m calculation with lower tau target
     tau_target = 0.51  # Lower tau to reduce U_m
     nu = (tau_target - 0.5) / 3.0  # 0.00333
@@ -105,13 +105,15 @@ def run_single_case(D, KC, beta, steps=500, warmup=100):
         f = collide_bgk(f, tau=tau)
         f = stream(f)
         f = moving_wall_bounce_back(f, obstacle, ux_w, uy_w)
-        f = apply_simple_channel_boundaries(f, u_in=0.0, wall_mask=wall_mask, obstacle_mask=obstacle)
-        
+        f = apply_simple_channel_boundaries(
+            f, u_in=0.0, wall_mask=wall_mask, obstacle_mask=obstacle
+        )
+
         if torch.isnan(f).any():
             print(f"  NaN detected at step {step}")
             converged = False
             break
-            
+
         if step > warmup:
             fx, fy = compute_force_momentum_exchange(f, obstacle, ux_w, uy_w)
             fx_history.append(float(fx.item()))
@@ -121,9 +123,13 @@ def run_single_case(D, KC, beta, steps=500, warmup=100):
     fy_mean = sum(fy_history) / len(fy_history) if fy_history else 0.0
 
     return {
-        "D": D, "KC": KC, "beta": beta,
-        "Re_A": Re_A, "tau": tau,
-        "fx_mean": fx_mean, "fy_mean": fy_mean,
+        "D": D,
+        "KC": KC,
+        "beta": beta,
+        "Re_A": Re_A,
+        "tau": tau,
+        "fx_mean": fx_mean,
+        "fy_mean": fy_mean,
         "n_samples": len(fx_history),
         "converged": converged,
     }
@@ -142,11 +148,11 @@ if __name__ == "__main__":
                 except Exception as e:
                     print(f"  FAILED: {e}")
                     results.append({"D": D, "KC": KC, "beta": beta, "error": str(e)})
-    
+
     # Save to output file
-    output_dir = Path("/root/tp-agent/work/m33636/papers/lbm-osc-cyl-stokes-beta100/data")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    output_file = output_dir / "t2_root_cause.json"
+    # Keep user runs outside the tracked reference-audit evidence.  The
+    # published mission receipt is preserved under the registered Benchmark.
+    output_file = Path("t2_root_cause.json")
     with open(output_file, "w") as f:
         json.dump(results, f, indent=2)
     print(f"Saved to {output_file}")

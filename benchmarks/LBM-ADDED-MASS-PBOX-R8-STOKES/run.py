@@ -47,7 +47,11 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
-from tensorlbm.oscillatory_cylinder_inertia import ArmCase, run_arm, stokes_cylinder_coefficients  # noqa: E402
+from tensorlbm.oscillatory_cylinder_inertia import (  # noqa: E402
+    ArmCase,
+    run_arm,
+    stokes_cylinder_coefficients,
+)
 
 REL_TOL = 0.10
 
@@ -219,7 +223,7 @@ def main() -> int:
     print(
         f"[ref] C_I(beta={args.beta})={ref['C_I_stokes']:.4f} "
         f"confinement(R={args.R},R_o={R_o:.0f})={ref['confinement_factor']:.4f} "
-        f"C_a_ref={ref['C_a_ref']:.4f}  tol={REL_TOL*100:.0f}%",
+        f"C_a_ref={ref['C_a_ref']:.4f}  tol={REL_TOL * 100:.0f}%",
         flush=True,
     )
 
@@ -237,8 +241,10 @@ def main() -> int:
 
     # Print summary
     print("\n=== C_a extraction summary ===")
-    print(f"Reference: C_a_ref = {ref['C_a_ref']:.4f} (Stokes C_I={ref['C_I_stokes']:.4f} x "
-          f"confinement {ref['confinement_factor']:.4f})")
+    print(
+        f"Reference: C_a_ref = {ref['C_a_ref']:.4f} (Stokes C_I={ref['C_I_stokes']:.4f} x "
+        f"confinement {ref['confinement_factor']:.4f})"
+    )
     print(f"Tolerance: {REL_TOL * 100:.1f}%")
     print(
         f"D_input = {ca['D_input']}, D_halfway = {ca['D_halfway']:.2f}, D_area = {ca['D_area']:.2f}"

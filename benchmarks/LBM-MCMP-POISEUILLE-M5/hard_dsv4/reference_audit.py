@@ -47,7 +47,6 @@ from benchmarks.verified.mcmp_stratified_poiseuille.analytic import (  # noqa: E
     CS2,
     layer_viscosities,
     layered_poiseuille,
-    layered_reference,
 )
 
 # ---- case parameters (from the run script's actual arguments) -------------
@@ -62,9 +61,7 @@ RHO_LIGHT = 0.3
 # ---------------------------------------------------------------------------
 # Path 1: hand derivation of the closed-form two-layer solution
 # ---------------------------------------------------------------------------
-def closed_form_two_layer(
-    H: float, h: float, G: float, nu_lower: float, nu_upper: float
-) -> dict:
+def closed_form_two_layer(H: float, h: float, G: float, nu_lower: float, nu_upper: float) -> dict:
     """u_i'' = -G/nu_i per layer; u(0)=u(H)=0; u(h) and nu*u'(h) continuous.
 
     Returns the profile coefficients and the per-layer / total flow rates
@@ -83,8 +80,17 @@ def closed_form_two_layer(
     Q_upper = a_up * (H**3 - h**3) / 3.0 + b_up * (H * H - h * h) / 2.0 + c_up * (H - h)
     u_ifc = a_low * h * h + b_low * h
     return dict(
-        H=H, h=h, a_low=a_low, a_up=a_up, b_low=b_low, b_up=b_up, c_up=c_up,
-        Q_lower=Q_lower, Q_upper=Q_upper, Q_total=Q_lower + Q_upper, u_interface=u_ifc,
+        H=H,
+        h=h,
+        a_low=a_low,
+        a_up=a_up,
+        b_low=b_low,
+        b_up=b_up,
+        c_up=c_up,
+        Q_lower=Q_lower,
+        Q_upper=Q_upper,
+        Q_total=Q_lower + Q_upper,
+        u_interface=u_ifc,
     )
 
 
@@ -137,27 +143,40 @@ def main() -> None:
     out = {
         "case": "LBM-MCMP-POISEUILLE-M5",
         "params": {
-            "ny": NY, "tau_lower": TAU_LOWER, "tau_upper": TAU_UPPER,
-            "G_x": G_X, "rho_heavy": RHO_HEAVY, "rho_light": RHO_LIGHT,
-            "nu1": nu1, "nu2": nu2,
-            "nu_lower_component": nu_l_c, "nu_upper_component": nu_u_c,
-            "nu_lower_mixture": nu_l_m, "nu_upper_mixture": nu_u_m,
+            "ny": NY,
+            "tau_lower": TAU_LOWER,
+            "tau_upper": TAU_UPPER,
+            "G_x": G_X,
+            "rho_heavy": RHO_HEAVY,
+            "rho_light": RHO_LIGHT,
+            "nu1": nu1,
+            "nu2": nu2,
+            "nu_lower_component": nu_l_c,
+            "nu_upper_component": nu_u_c,
+            "nu_lower_mixture": nu_l_m,
+            "nu_upper_mixture": nu_u_m,
         },
         "registered": {
             "design_cellcentre_component": {
-                "H": NY - 1, "h": NY // 2, "Q_total": design["Q_total"],
+                "H": NY - 1,
+                "h": NY // 2,
+                "Q_total": design["Q_total"],
                 "u_interface": design["u_interface"],
             },
             "verified_halfway_mixture": {
-                "H": NY - 2, "h": NY // 2 - 0.5, "Q_total": verified["Q_total"],
+                "H": NY - 2,
+                "h": NY // 2 - 0.5,
+                "Q_total": verified["Q_total"],
                 "u_interface": verified["u_interface"],
             },
         },
         "path1_hand_closed_form": {
-            "design_Q": design["Q_total"], "verified_Q": verified["Q_total"],
+            "design_Q": design["Q_total"],
+            "verified_Q": verified["Q_total"],
         },
         "path2_numerical_ode": {
-            "sharp_step_Q": Q_num, "diffuse_tanh_Q": Q_num_t,
+            "sharp_step_Q": Q_num,
+            "diffuse_tanh_Q": Q_num_t,
             "err_sharp_vs_verified": (Q_num - verified["Q_total"]) / verified["Q_total"],
             "err_tanh_vs_verified": (Q_num_t - verified["Q_total"]) / verified["Q_total"],
         },
@@ -189,16 +208,23 @@ def main() -> None:
         json.dump(out, f, indent=2)
 
     print("=== reference audit ===")
-    print(f"design   Q={design['Q_total']:.6f} u_ifc={design['u_interface']:.6f} "
-          f"(H={NY-1}, h={NY//2}, component nu)")
-    print(f"verified Q={verified['Q_total']:.6f} u_ifc={verified['u_interface']:.6f} "
-          f"(H={NY-2}, h={NY//2-0.5}, mixture nu)")
-    print(f"path2 sharp-step (nu u')'=-G : Q={Q_num:.6f} "
-          f"err vs verified={100*(Q_num-verified['Q_total'])/verified['Q_total']:+.3f}%")
-    print(f"path2 diffuse-tanh            : Q={Q_num_t:.6f} "
-          f"err vs verified={100*(Q_num_t-verified['Q_total'])/verified['Q_total']:+.3f}%")
-    print(f"decision: correct reference = verified_halfway_mixture "
-          f"(Q={verified['Q_total']:.6f})")
+    print(
+        f"design   Q={design['Q_total']:.6f} u_ifc={design['u_interface']:.6f} "
+        f"(H={NY - 1}, h={NY // 2}, component nu)"
+    )
+    print(
+        f"verified Q={verified['Q_total']:.6f} u_ifc={verified['u_interface']:.6f} "
+        f"(H={NY - 2}, h={NY // 2 - 0.5}, mixture nu)"
+    )
+    print(
+        f"path2 sharp-step (nu u')'=-G : Q={Q_num:.6f} "
+        f"err vs verified={100 * (Q_num - verified['Q_total']) / verified['Q_total']:+.3f}%"
+    )
+    print(
+        f"path2 diffuse-tanh            : Q={Q_num_t:.6f} "
+        f"err vs verified={100 * (Q_num_t - verified['Q_total']) / verified['Q_total']:+.3f}%"
+    )
+    print(f"decision: correct reference = verified_halfway_mixture (Q={verified['Q_total']:.6f})")
     print(f"wrote {dst}")
 
 

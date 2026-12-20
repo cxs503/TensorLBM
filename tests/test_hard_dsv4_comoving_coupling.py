@@ -40,12 +40,13 @@ sys.path.insert(0, REPO)
 sys.path.insert(0, os.path.join(REPO, "src"))
 sys.path.insert(0, os.path.join(REPO, "benchmarks", "LBM-MCMP-POISEUILLE-M5", "hard_dsv4"))
 
+from comoving_coupling import collide_sc_two_component_comoving  # noqa: E402
+
 from benchmarks.verified.mcmp_stratified_poiseuille.analytic import (  # noqa: E402
     CS2,
     layer_viscosities,
     layered_reference,
 )
-from comoving_coupling import collide_sc_two_component_comoving  # noqa: E402
 
 NY = 33
 TAU_LOWER = 1.0
@@ -90,7 +91,7 @@ def test_reference_audit_two_paths():
         err = abs(Q - ref["Q_total"]) / ref["Q_total"]
         assert err < 0.005, (
             f"numerical (nu u')'=-G gives Q={Q:.6f} vs verified ref "
-            f"{ref['Q_total']:.6f} (err {err*100:.3f}%) -- the verified "
+            f"{ref['Q_total']:.6f} (err {err * 100:.3f}%) -- the verified "
             f"reference is NOT the stress-continuous solution"
         )
     # the design value (0.32768) is the same solution at H=ny-1 + component nu
@@ -115,12 +116,26 @@ def test_comoving_coupling_conserves_momentum():
     from tensorlbm.d2q9 import macroscopic
 
     f1o, f2o = collide_sc_two_component_comoving(
-        f1, f2, G_12=-2.5, tau1=1.0, tau2=3.0, gx=5e-5, solid_mask=wall,
-        u_eq="comoving", force_scheme="guo",
+        f1,
+        f2,
+        G_12=-2.5,
+        tau1=1.0,
+        tau2=3.0,
+        gx=5e-5,
+        solid_mask=wall,
+        u_eq="comoving",
+        force_scheme="guo",
     )
     f1s, f2s = collide_sc_two_component_comoving(
-        f1, f2, G_12=-2.5, tau1=1.0, tau2=3.0, gx=5e-5, solid_mask=wall,
-        u_eq="self", force_scheme="guo",
+        f1,
+        f2,
+        G_12=-2.5,
+        tau1=1.0,
+        tau2=3.0,
+        gx=5e-5,
+        solid_mask=wall,
+        u_eq="self",
+        force_scheme="guo",
     )
     rho1o, ux1o, _ = macroscopic(f1o)
     rho2o, ux2o, _ = macroscopic(f2o)
@@ -151,11 +166,11 @@ def test_comoving_coupling_fixes_m5_flow_rate():
         err_Q = (r["Q"] - ref["Q_total"]) / ref["Q_total"]
         assert abs(err_Q) < 0.05, (
             f"ny={ny}: comoving Q={r['Q']:.6f} vs verified {ref['Q_total']:.6f} "
-            f"(err {err_Q*100:+.2f}%) -- still >5%"
+            f"(err {err_Q * 100:+.2f}%) -- still >5%"
         )
         split = abs(r["Q1"] - r["Q2"]) / r["Q"]
         assert split < 0.01, (
-            f"ny={ny}: per-component split |Q1-Q2|/Q={split*100:.2f}% -- "
+            f"ny={ny}: per-component split |Q1-Q2|/Q={split * 100:.2f}% -- "
             f"components are NOT co-moving"
         )
         assert r.get("finite", True) and r.get("stratified", True)

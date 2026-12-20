@@ -1,9 +1,9 @@
 {
   "schema": "t1_evidence_pack_check/v1",
   "mission_id": 33635,
-  "generated_utc": "2026-12-20T20:35:36.892686+00:00",
-  "audit_file": "papers/lbm-osc-cyl-stokes-beta100/data/t1_reference_audit.json",
-  "evidence_pack_file": "papers/lbm-osc-cyl-stokes-beta100/evidence_pack.md",
+  "generated_utc": "2026-12-20T21:10:46.830955+00:00",
+  "audit_file": "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/data/t1_reference_audit.json",
+  "evidence_pack_file": "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/evidence_pack.md",
   "total": 23,
   "passed": 23,
   "failed": 0,
@@ -13,12 +13,12 @@
     {
       "name": "artifact_audit_json_exists",
       "pass": true,
-      "detail": "papers/lbm-osc-cyl-stokes-beta100/data/t1_reference_audit.json"
+      "detail": "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/data/t1_reference_audit.json"
     },
     {
       "name": "artifact_evidence_pack_exists",
       "pass": true,
-      "detail": "30397 bytes"
+      "detail": "30605 bytes"
     },
     {
       "name": "reference_fresh_scipy_matches_json",

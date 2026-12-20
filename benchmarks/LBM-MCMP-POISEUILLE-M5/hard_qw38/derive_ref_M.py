@@ -8,10 +8,10 @@ the single-phase limit (M=1) reduces to the single-fluid solution.
 
 Usage:  python3 derive_ref_M.py <M>   (writes ref_M<...>.json + profiles)
 """
+
 from __future__ import annotations
 
 import json
-import math
 import sys
 
 import numpy as np
@@ -24,8 +24,8 @@ tau1 = 1.0
 rho_heavy = 0.7
 rho_light = 0.3
 width = 3.0
-H = float(ny - 2)          # 31 (half-way)
-h = float(ny // 2) - 0.5   # 15.5
+H = float(ny - 2)  # 31 (half-way)
+h = float(ny // 2) - 0.5  # 15.5
 
 
 def make(M):
@@ -59,12 +59,14 @@ def route_b(M):
         r1, r2 = densities(yy)
         a1, a2 = r1 / tau1, r2 / tau2
         WW = a1 + a2
-        return np.array([
-            v1,
-            (-Gx + (a2 / (tau1 * WW)) * (u1 - u2)) / nu1,
-            v2,
-            (-Gx - (a1 / (tau2 * WW)) * (u1 - u2)) / nu2,
-        ])
+        return np.array(
+            [
+                v1,
+                (-Gx + (a2 / (tau1 * WW)) * (u1 - u2)) / nu1,
+                v2,
+                (-Gx - (a1 / (tau2 * WW)) * (u1 - u2)) / nu2,
+            ]
+        )
 
     def bc(Yl, Yr):
         return np.array([Yl[0], Yl[2], Yr[0], Yr[2]])
@@ -95,10 +97,21 @@ def route_b(M):
         resid = d2[mask] - A * delta[mask] - B
         scale = np.abs(A * delta[mask]) + np.abs(B) + 1e-30
         chk[tag] = dict(A=A, B=B, max_rel_residual=float(np.max(np.abs(resid) / scale)))
-    return dict(M=M, tau2=tau2, nu1=nu1, nu2=nu2, Q_total=Q,
-                u_interface=u_ifc, u_max=float(np.max(u_mix)),
-                success=bool(sol.success), route_A=chk,
-                u_mix=u_mix, y=sol.x, u1=u1, u2=u2)
+    return dict(
+        M=M,
+        tau2=tau2,
+        nu1=nu1,
+        nu2=nu2,
+        Q_total=Q,
+        u_interface=u_ifc,
+        u_max=float(np.max(u_mix)),
+        success=bool(sol.success),
+        route_A=chk,
+        u_mix=u_mix,
+        y=sol.x,
+        u1=u1,
+        u2=u2,
+    )
 
 
 def single_fluid_ref(M):
@@ -125,10 +138,24 @@ def main():
     b = route_b(M)
     sf = single_fluid_ref(M)
     out = dict(
-        params=dict(M=M, ny=ny, Gx=Gx, tau1=tau1, tau2=b["tau2"], nu1=b["nu1"],
-                    nu2=b["nu2"], H=H, h=h, width=width),
-        my_ref_coupled=dict(Q_total=b["Q_total"], u_interface=b["u_interface"],
-                            u_max=b["u_max"], success=b["success"]),
+        params=dict(
+            M=M,
+            ny=ny,
+            Gx=Gx,
+            tau1=tau1,
+            tau2=b["tau2"],
+            nu1=b["nu1"],
+            nu2=b["nu2"],
+            H=H,
+            h=h,
+            width=width,
+        ),
+        my_ref_coupled=dict(
+            Q_total=b["Q_total"],
+            u_interface=b["u_interface"],
+            u_max=b["u_max"],
+            success=b["success"],
+        ),
         single_fluid_ref=dict(Q_total=sf["Q_total"], u_interface=sf["u_interface"]),
         route_A_crosscheck=b["route_A"],
     )

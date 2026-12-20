@@ -12,7 +12,7 @@ retrieval URL, timestamp and a boolean recording whether the quote is an
 abstract or the title only.  The audit builder reads that JSON (zero hand-copy).
 
 Usage:
-    python3 papers/lbm-osc-cyl-stokes-beta100/fetch_literature.py
+    python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/fetch_literature.py
 """
 
 from __future__ import annotations
@@ -105,9 +105,7 @@ def fetch_one(spec: dict) -> dict:
     oa_url = None
     if abstract is None:
         oa_url = (
-            "https://api.openalex.org/works/https://doi.org/"
-            + doi
-            + "?mailto=agent@example.org"
+            "https://api.openalex.org/works/https://doi.org/" + doi + "?mailto=agent@example.org"
         )
         try:
             oa = _get_json(oa_url)

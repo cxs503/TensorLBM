@@ -11,6 +11,7 @@ above f=0.5 (marginally over the 5% tolerance).  This test asserts the run
 stays finite/stratified/steady and reproduces that signature; it does NOT
 assert the gates pass.
 """
+
 import os
 import sys
 
@@ -50,5 +51,7 @@ def test_mcmp_poiseuille_coarse_scored_signature():
     # honest-FAIL signature (numbers from verdict.json, mission 33658 R2)
     assert 0.048 <= rel_err <= 0.053, f"interface rel error drifted: {rel_err}"
     assert 1.3 <= ratio <= 1.7, f"spurious ratio drifted: {ratio}"
-    assert ratio > 0.005, "unexpected PASS of the spurious-current gate; update the benchmark verdict"
+    assert ratio > 0.005, (
+        "unexpected PASS of the spurious-current gate; update the benchmark verdict"
+    )
     assert torch.isfinite(torch.tensor(rec["Q_mix"]))

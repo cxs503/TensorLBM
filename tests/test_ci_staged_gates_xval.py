@@ -183,9 +183,7 @@ def test_gitlab_ci_staged_gate_ladder(ours_gitlab: dict) -> None:
         f"expected >= 5 declared stages, got {lad['n_stages_declared']}"
     )
     # Most declared stages must have active jobs.
-    assert lad["n_stages_active"] >= 4, (
-        f"expected >= 4 active stages, got {lad['n_stages_active']}"
-    )
+    assert lad["n_stages_active"] >= 4, f"expected >= 4 active stages, got {lad['n_stages_active']}"
     # Must have at least one empty stage (declared-but-disabled gate hygiene).
     # The 'integration' stage is declared but has no active job, following the
     # lbmpy pattern.
@@ -212,7 +210,8 @@ def test_gitlab_ci_marker_vocabulary_adapter(ours_gitlab: dict) -> None:
     portable (H2), so the .gitlab-ci.yml must use 'not slow' instead.
     """
     test_jobs = [
-        j for j in ours_gitlab["jobs"]
+        j
+        for j in ours_gitlab["jobs"]
         if j["selection"]["kind"] == "pytest" and j["tier"] == "blocking"
     ]
     # At least one blocking pytest gate must use "not slow".
@@ -242,8 +241,7 @@ def test_gitlab_ci_coverage_report_aggregation(ours_gitlab: dict) -> None:
     assert len(coverage_jobs) >= 1, "expected at least one job with a coverage gate"
     # The coverage-report job should be in the Reporting stage.
     reporting_jobs = [
-        j for j in ours_gitlab["jobs"]
-        if j["stage"].lower() in ("reporting", "report")
+        j for j in ours_gitlab["jobs"] if j["stage"].lower() in ("reporting", "report")
     ]
     assert len(reporting_jobs) >= 1, "expected at least one job in the Reporting stage"
 
@@ -267,9 +265,7 @@ def test_gitlab_ci_declared_disabled_gate(ours_gitlab: dict) -> None:
     active job (commented out).  This documents the integration test surface
     without running it on every pipeline.
     """
-    assert len(ours_gitlab.get("notes", [])) > 0, (
-        "expected notes about declared-but-disabled gates"
-    )
+    assert len(ours_gitlab.get("notes", [])) > 0, "expected notes about declared-but-disabled gates"
     # The integration stage should be in the empty_stages list.
     assert "integration" in ours_gitlab.get("empty_stages", []), (
         f"expected 'integration' in empty_stages, got {ours_gitlab.get('empty_stages')}"
@@ -278,10 +274,7 @@ def test_gitlab_ci_declared_disabled_gate(ours_gitlab: dict) -> None:
 
 def test_gitlab_ci_nightly_is_conditional(ours_gitlab: dict) -> None:
     """Jobs in the nightly stage must be conditional (schedule-only)."""
-    nightly_jobs = [
-        j for j in ours_gitlab["jobs"]
-        if j["stage"] == "nightly"
-    ]
+    nightly_jobs = [j for j in ours_gitlab["jobs"] if j["stage"] == "nightly"]
     assert len(nightly_jobs) >= 1, "expected at least one job in the nightly stage"
     for j in nightly_jobs:
         assert j["tier"] == "conditional", (
@@ -308,6 +301,4 @@ def test_gitlab_ci_parity_with_github_actions(
         gh = gate_sim.kpis(ours, event, corpus, None, SCOPE)
         gl = gate_sim.kpis(ours_gitlab, event, corpus, None, gitlab_scope)
         row = parity(gh, gl)
-        assert row["parity_pass_15pct"], (
-            f"GitLab CI parity failed on {event}: {row}"
-        )
+        assert row["parity_pass_15pct"], f"GitLab CI parity failed on {event}: {row}"

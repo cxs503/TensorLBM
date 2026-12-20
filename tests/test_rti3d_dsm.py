@@ -1,6 +1,6 @@
 import torch
-from tensorlbm.d3q19 import C, equilibrium3d
 
+from tensorlbm.d3q19 import C, equilibrium3d
 from tensorlbm.rti3d_dsm import MOMENTUM, RTI3D, SHEAR, RTI3DConfig
 
 

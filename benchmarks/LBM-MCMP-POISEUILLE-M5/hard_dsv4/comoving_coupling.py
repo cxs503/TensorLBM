@@ -42,7 +42,6 @@ if TYPE_CHECKING:
 
 from tensorlbm.d2q9 import equilibrium, macroscopic
 from tensorlbm.multiphase import (
-    _CS2,
     guo_force_term,
     sc_two_component_force,
 )
@@ -81,7 +80,9 @@ def collide_sc_two_component_comoving(
     if force_scheme not in ("shift", "guo"):
         raise ValueError(f"force_scheme must be 'shift' or 'guo', got {force_scheme!r}")
     if sc_form not in ("standard", "edm", "pressure_tensor"):
-        raise ValueError(f"sc_form must be 'standard', 'edm', or 'pressure_tensor', got {sc_form!r}")
+        raise ValueError(
+            f"sc_form must be 'standard', 'edm', or 'pressure_tensor', got {sc_form!r}"
+        )
 
     rho1, ux1, uy1 = macroscopic(f1)
     rho2, ux2, uy2 = macroscopic(f2)
@@ -146,12 +147,8 @@ def collide_sc_two_component_comoving(
         u_mix_x = (rho1_s * ux1 + rho2_s * ux2) / rho_tot
         u_mix_y = (rho1_s * uy1 + rho2_s * uy2) / rho_tot
         tau_mix = (rho1_s * tau1 + rho2_s * tau2) / rho_tot
-        feq1 = equilibrium(
-            rho1, u_mix_x + _shift1 * Fx1 / rho1_s, u_mix_y + _shift1 * Fy1 / rho1_s
-        )
-        feq2 = equilibrium(
-            rho2, u_mix_x + _shift2 * Fx2 / rho2_s, u_mix_y + _shift2 * Fy2 / rho2_s
-        )
+        feq1 = equilibrium(rho1, u_mix_x + _shift1 * Fx1 / rho1_s, u_mix_y + _shift1 * Fy1 / rho1_s)
+        feq2 = equilibrium(rho2, u_mix_x + _shift2 * Fx2 / rho2_s, u_mix_y + _shift2 * Fy2 / rho2_s)
         f1_out = f1 - (f1 - feq1) / tau_mix
         f2_out = f2 - (f2 - feq2) / tau_mix
         if force_scheme == "guo":
@@ -163,9 +160,7 @@ def collide_sc_two_component_comoving(
             f2_out = torch.where(mask_3d, f2, f2_out)
         return f1_out, f2_out
     else:
-        raise ValueError(
-            f"u_eq must be 'self', 'mixture', 'viscous', or 'comoving', got {u_eq!r}"
-        )
+        raise ValueError(f"u_eq must be 'self', 'mixture', 'viscous', or 'comoving', got {u_eq!r}")
 
     f1_out = f1 - (f1 - feq1) / tau1
     f2_out = f2 - (f2 - feq2) / tau2
@@ -212,8 +207,15 @@ def _selftest() -> None:
     rho2, ux2, uy2 = macroscopic(f2)
     P_before = (rho1 * ux1 + rho2 * ux2).sum()
     f1o, f2o = collide_sc_two_component_comoving(
-        f1, f2, G_12=-2.5, tau1=1.0, tau2=3.0, gx=5e-5, solid_mask=wall,
-        u_eq="comoving", force_scheme="guo",
+        f1,
+        f2,
+        G_12=-2.5,
+        tau1=1.0,
+        tau2=3.0,
+        gx=5e-5,
+        solid_mask=wall,
+        u_eq="comoving",
+        force_scheme="guo",
     )
     rho1o, ux1o, uy1o = macroscopic(f1o)
     rho2o, ux2o, uy2o = macroscopic(f2o)
@@ -221,8 +223,15 @@ def _selftest() -> None:
     # the comoving branch must not inject net momentum beyond the body force
     # (compare against the same step with u_eq="self", also momentum-conserving)
     f1s, f2s = collide_sc_two_component_comoving(
-        f1, f2, G_12=-2.5, tau1=1.0, tau2=3.0, gx=5e-5, solid_mask=wall,
-        u_eq="self", force_scheme="guo",
+        f1,
+        f2,
+        G_12=-2.5,
+        tau1=1.0,
+        tau2=3.0,
+        gx=5e-5,
+        solid_mask=wall,
+        u_eq="self",
+        force_scheme="guo",
     )
     rho1s, ux1s, uy1s = macroscopic(f1s)
     rho2s, ux2s, uy2s = macroscopic(f2s)

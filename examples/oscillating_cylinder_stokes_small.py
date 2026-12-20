@@ -19,14 +19,14 @@ _SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
-from tensorlbm.d2q9 import C, W, equilibrium, macroscopic
-from tensorlbm.solver import collide_bgk, stream
 from tensorlbm.boundaries import (
     apply_simple_channel_boundaries,
     bounce_back_cells,
     cylinder_mask,
     make_channel_wall_mask,
 )
+from tensorlbm.d2q9 import C, W, equilibrium
+from tensorlbm.solver import collide_bgk, stream
 
 
 def oscillating_wall_velocity(
@@ -144,7 +144,9 @@ def run_oscillating_cylinder(
         f = collide_bgk(f, tau=tau)
         f = stream(f)
         f = moving_wall_bounce_back(f, obstacle, ux_w, uy_w)
-        f = apply_simple_channel_boundaries(f, u_in=0.0, wall_mask=wall_mask, obstacle_mask=obstacle)
+        f = apply_simple_channel_boundaries(
+            f, u_in=0.0, wall_mask=wall_mask, obstacle_mask=obstacle
+        )
 
         if step > warmup:
             fx, fy = compute_force_momentum_exchange(f, obstacle, ux_w, uy_w)
@@ -208,9 +210,9 @@ def main():
                     results.append({"D": D, "KC": KC, "beta": beta, "error": str(e)})
 
     # Save results
-    output_dir = Path("/root/tp-agent/work/m33636/papers/lbm-osc-cyl-stokes-beta100/data")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    output_file = output_dir / "t2_root_cause.json"
+    # Keep user runs outside the tracked reference-audit evidence.  The
+    # published mission receipt is preserved under the registered Benchmark.
+    output_file = Path("t2_root_cause.json")
     with open(output_file, "w") as f:
         json.dump(results, f, indent=2)
     print(f"Results saved to {output_file}")

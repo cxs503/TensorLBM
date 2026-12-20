@@ -10,6 +10,9 @@ python tests/test_iso8_wall_normal_xval_placement.py -v
 python tests/test_adjoint_ootc_bundle_placement.py -v
 python tests/test_in99_n03_plot_generator_placement.py -v
 python tests/test_p254w1_n04_turbulence_runner_placement.py -v
+python tests/test_m33627_root_solver_recovery.py -v
+python tests/test_m33635_papers_root_m33589_backup_recovery.py -v
+python tests/test_m33636_concurrent_root_recovery.py -v
 python tools/check_repository_layout.py
 python tests/test_source_authority.py -v
 python tools/check_source_authority.py

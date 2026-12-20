@@ -61,7 +61,8 @@ def matching_reference_lines(text: str, path: Path) -> list[str]:
                     left = left.right
                 pairs = ((left, node.right),)
             elif isinstance(node, ast.Call) and (
-                isinstance(node.func, ast.Name) and node.func.id == "Path"
+                isinstance(node.func, ast.Name)
+                and node.func.id == "Path"
                 or isinstance(node.func, ast.Attribute)
                 and node.func.attr in {"Path", "join", "joinpath"}
             ):

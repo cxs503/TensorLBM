@@ -9,14 +9,15 @@ Produces (in artifacts/agentbench/LBM-MCMP-POISEUILLE-M5/qw38/):
 
 All numbers are read from the actual run outputs (zero hand-copy).
 """
+
 from __future__ import annotations
 
-import base64
 import json
 import os
 import sys
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -50,6 +51,7 @@ def main():
     # coupled ref profile: re-solve BVP and sample at lattice rows
     import numpy as _np
     from scipy.integrate import solve_bvp
+
     H, h = ref5["H"], ref5["h"]
     nu1, nu2, tau1, tau2 = ref5["nu1"], ref5["nu2"], ref5["tau1"], ref5["tau2"]
     Gx, width = 5e-5, 3.0
@@ -65,16 +67,28 @@ def main():
         r1, r2 = dens(yy)
         a1, a2 = r1 / tau1, r2 / tau2
         W = a1 + a2
-        return _np.array([v1, (-Gx + (a2 / (tau1 * W)) * (u1 - u2)) / nu1,
-                          v2, (-Gx - (a1 / (tau2 * W)) * (u1 - u2)) / nu2])
+        return _np.array(
+            [
+                v1,
+                (-Gx + (a2 / (tau1 * W)) * (u1 - u2)) / nu1,
+                v2,
+                (-Gx - (a1 / (tau2 * W)) * (u1 - u2)) / nu2,
+            ]
+        )
 
     def bc(Yl, Yr):
         return _np.array([Yl[0], Yl[2], Yr[0], Yr[2]])
 
     nux = rh_h * nu1 + rh_l * nu2
     ug = Gx / (2 * nux) * yg * (H - yg)
-    sol = solve_bvp(ode, bc, yg, _np.vstack([ug, _np.gradient(ug, yg), ug, _np.gradient(ug, yg)]),
-                    max_nodes=40000, tol=1e-10)
+    sol = solve_bvp(
+        ode,
+        bc,
+        yg,
+        _np.vstack([ug, _np.gradient(ug, yg), ug, _np.gradient(ug, yg)]),
+        max_nodes=40000,
+        tol=1e-10,
+    )
     r1, r2 = dens(sol.x)
     umix = (r1 * sol.y[0] + r2 * sol.y[2]) / (r1 + r2)
     # sample at lattice rows (half-way offset: row j is at y = j - 0.5)
@@ -109,8 +123,10 @@ def main():
         umax = m5["got"]["u_max_mix"]
         ax.set_xlabel("y (lattice row)")
         ax.set_ylabel("u_y (lattice units)")
-        ax.set_title(f"Spurious current M=5: max|u_y|={m5['got']['spurious_mix']:.4f} "
-                     f"= {m5['got']['spurious_mix']/umax*100:.0f}% of u_max")
+        ax.set_title(
+            f"Spurious current M=5: max|u_y|={m5['got']['spurious_mix']:.4f} "
+            f"= {m5['got']['spurious_mix'] / umax * 100:.0f}% of u_max"
+        )
         ax.legend(fontsize=8)
         ax.grid(alpha=0.3)
         fig.tight_layout()
@@ -122,12 +138,18 @@ def main():
         return (got - ref) / ref * 100.0
 
     Ms = [0.5, 5.0]
-    errQ = [relerr(m05["got"]["Q_total"], ref05["Q_total"]),
-            relerr(m5["got"]["Q_total"], ref5["Q_total"])]
-    errU = [relerr(m05["got"]["u_interface"], ref05["u_interface"]),
-            relerr(m5["got"]["u_interface"], ref5["u_interface"])]
-    spur = [m05["got"]["spurious_mix"] / m05["got"]["u_max_mix"] * 100.0,
-            m5["got"]["spurious_mix"] / m5["got"]["u_max_mix"] * 100.0]
+    errQ = [
+        relerr(m05["got"]["Q_total"], ref05["Q_total"]),
+        relerr(m5["got"]["Q_total"], ref5["Q_total"]),
+    ]
+    errU = [
+        relerr(m05["got"]["u_interface"], ref05["u_interface"]),
+        relerr(m5["got"]["u_interface"], ref5["u_interface"]),
+    ]
+    spur = [
+        m05["got"]["spurious_mix"] / m05["got"]["u_max_mix"] * 100.0,
+        m5["got"]["spurious_mix"] / m5["got"]["u_max_mix"] * 100.0,
+    ]
 
     fig, axes = plt.subplots(1, 3, figsize=(12, 4))
     axes[0].bar([str(m) for m in Ms], errQ, color="steelblue")
@@ -160,9 +182,12 @@ def main():
     # ---- summary JSON (zero hand-copy source for the report) ------------
     summary = dict(
         M5=dict(
-            Q_model=m5["got"]["Q_total"], uifc_model=m5["got"]["u_interface"],
-            umax=m5["got"]["u_max_mix"], spurious=m5["got"]["spurious_mix"],
-            ref_Q=ref5["Q_total"], ref_uifc=ref5["u_interface"],
+            Q_model=m5["got"]["Q_total"],
+            uifc_model=m5["got"]["u_interface"],
+            umax=m5["got"]["u_max_mix"],
+            spurious=m5["got"]["spurious_mix"],
+            ref_Q=ref5["Q_total"],
+            ref_uifc=ref5["u_interface"],
             err_Q=relerr(m5["got"]["Q_total"], ref5["Q_total"]),
             err_uifc=relerr(m5["got"]["u_interface"], ref5["u_interface"]),
             spurious_pct=m5["got"]["spurious_mix"] / m5["got"]["u_max_mix"] * 100.0,
@@ -172,9 +197,12 @@ def main():
             err_Q_verified=relerr(m5["got"]["Q_total"], m5["ref_verified"]["Q_total"]),
         ),
         M05=dict(
-            Q_model=m05["got"]["Q_total"], uifc_model=m05["got"]["u_interface"],
-            umax=m05["got"]["u_max_mix"], spurious=m05["got"]["spurious_mix"],
-            ref_Q=ref05["Q_total"], ref_uifc=ref05["u_interface"],
+            Q_model=m05["got"]["Q_total"],
+            uifc_model=m05["got"]["u_interface"],
+            umax=m05["got"]["u_max_mix"],
+            spurious=m05["got"]["spurious_mix"],
+            ref_Q=ref05["Q_total"],
+            ref_uifc=ref05["u_interface"],
             err_Q=relerr(m05["got"]["Q_total"], ref05["Q_total"]),
             err_uifc=relerr(m05["got"]["u_interface"], ref05["u_interface"]),
             spurious_pct=m05["got"]["spurious_mix"] / m05["got"]["u_max_mix"] * 100.0,

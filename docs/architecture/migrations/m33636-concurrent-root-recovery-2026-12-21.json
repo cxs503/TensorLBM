@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "source_main_commit": "094a7721bc5a9a62d7062b1090724645163b57a9",
+  "source_main_tree": "c7b4f5dfe383ca43c0ad1cd16428049382e34d18",
+  "source_prs": [3639, 3640],
+  "deduplication": {
+    "shared_head": "74a309262994cdcda175716639206e719a22d0d7",
+    "note": "Both PRs reported the same feature head. The two first-parent merge commits are recorded, but the five-file feature delta is inventoried once."
+  },
+  "revalidation": {
+    "base_main_commit": "9ee6122b7ab924b2808407cf619201e590639986",
+    "base_main_tree": "a2ce146c608795e5ddf45ffeb32e05f1e6fe21d3",
+    "concurrent_merges": [3642, 3623, 3631],
+    "root_state": "papers and tmp remained reintroduced on main; the candidate still retires both roots",
+    "conflict_resolution": "Kept the m33658 R2 MCMP runner and honest-FAIL signature from current main; retained the earlier backup bytes only as non-importable development evidence.",
+    "format_only_paths": [
+      "benchmarks/LBM-MCMP-POISEUILLE-COARSE/diagnostics.py",
+      "benchmarks/LBM-MCMP-POISEUILLE-COARSE/make_figures.py",
+      "benchmarks/LBM-MCMP-POISEUILLE-COARSE/make_verdict.py",
+      "benchmarks/LBM-MCMP-POISEUILLE-COARSE/publish_report.py",
+      "benchmarks/LBM-MCMP-POISEUILLE-COARSE/ref_audit.py",
+      "benchmarks/LBM-MCMP-POISEUILLE-COARSE/run.py",
+      "benchmarks/pending/rti3d_yin2026/run_cac.py",
+      "src/tensorlbm/csf_force_model.py",
+      "tests/test_mcmp_poiseuille_coarse.py",
+      "tests/test_rti3d_cac.py",
+      "tests/test_rti3d_dsm.py"
+    ],
+    "callable_ast_unchanged": true,
+    "numerical_algorithm_changed": false
+  },
+  "main_top_level_directories": [
+    ".github", "app", "benchmarks", "development", "docs", "examples",
+    "models", "papers", "scripts", "src", "tests", "tmp", "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github", "app", "benchmarks", "development", "docs", "examples",
+    "models", "scripts", "src", "tests", "tools"
+  ],
+  "retired_top_level_directories": ["papers", "tmp"],
+  "entries": [
+    {
+      "old_path": "papers/lbm-osc-cyl-stokes-beta100/data/t2_root_cause.json",
+      "new_path": "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/data/t2_root_cause.json",
+      "owner": "formal Benchmark case LBM-OSC-CYL-CM-STOKES-BETA100",
+      "source_mode": "100644",
+      "source_git_blob": "b4d38d4092a698719dfc304aee295dbda3cdff43",
+      "source_bytes": 5024,
+      "source_sha256": "40e54d62715930d6c99cac24ca1a98c774aae9186a0919d92f8a83501dbad6a6",
+      "current_git_blob": "b4d38d4092a698719dfc304aee295dbda3cdff43",
+      "current_bytes": 5024,
+      "current_sha256": "40e54d62715930d6c99cac24ca1a98c774aae9186a0919d92f8a83501dbad6a6",
+      "byte_identical": true
+    },
+    {
+      "old_path": "tmp/report.json",
+      "new_path": "development/evidence/m33636/platform_report.json",
+      "owner": "historical m33636 process and publication evidence",
+      "source_mode": "100644",
+      "source_git_blob": "93b4458d381f8c85aa60b5cbe64bec4182f28cd6",
+      "source_bytes": 3062,
+      "source_sha256": "cdfb7a2500b4b45a1118324127b20fd95c5a98e85957ba46fffaa2c5ef4d56e4",
+      "current_git_blob": "93b4458d381f8c85aa60b5cbe64bec4182f28cd6",
+      "current_bytes": 3062,
+      "current_sha256": "cdfb7a2500b4b45a1118324127b20fd95c5a98e85957ba46fffaa2c5ef4d56e4",
+      "byte_identical": true,
+      "global_manifest_registration": "revision-specific mapping retained here because migration_manifest.csv already owns the reused tmp/report.json path for m26816"
+    }
+  ],
+  "compatibility": {
+    "maintained_examples": [
+      "examples/oscillating_cylinder_stokes.py",
+      "examples/oscillating_cylinder_stokes_quick.py",
+      "examples/oscillating_cylinder_stokes_small.py"
+    ],
+    "change": "The quick and small examples no longer write into a mission-local absolute checkout. All three user examples emit t2_root_cause.json in the caller's working directory, leaving the tracked Benchmark receipt read-only.",
+    "numerical_algorithm_changed": false
+  },
+  "retained_root_constraints": {
+    "scripts": "The active runner and publication fleet still requires owner and compatibility review.",
+    "models": "The SUBOFF checkpoint remains blocked on original-input inference and external-consumer compatibility.",
+    "app": "The product/deployment boundary remains pending explicit architecture review."
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "acceptance_threshold_changed": false,
+    "scientific_verdict_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "note": "The historical all-case FAIL report and raw JSON are preserved exactly. They are not counted as current scientific acceptance."
+  },
+  "validation": [
+    {
+      "command": "python tests/test_m33636_concurrent_root_recovery.py -v",
+      "result": "PASS (4/4)",
+      "scope": "Root retirement, exact fingerprints, example output compatibility and acceptance-boundary assertions."
+    },
+    {
+      "command": "bash tools/check_repository_governance.sh",
+      "result": "PASS",
+      "scope": "Repository layout, migration, source authority, manual catalogue, registry and status-ledger governance."
+    }
+  ]
+}

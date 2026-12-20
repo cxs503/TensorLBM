@@ -1,6 +1,6 @@
 # lbm-osc-cyl-stokes-beta100 · T1 参考/几何/估计器审计证据包（m33635）
 
-> 本文件由 `papers/lbm-osc-cyl-stokes-beta100/build_evidence_pack.py` 程序化生成；所有判据数字从 `data/t1_reference_audit.json` 直读（零手抄）。重新生成：`python3 papers/lbm-osc-cyl-stokes-beta100/build_t1_audit.py && python3 papers/lbm-osc-cyl-stokes-beta100/build_evidence_pack.py`。
+> 本文件由 `benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/build_evidence_pack.py` 程序化生成；所有判据数字从 `data/t1_reference_audit.json` 直读（零手抄）。重新生成：`python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/build_t1_audit.py && python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/build_evidence_pack.py`。
 
 ## ① 案例介绍
 
@@ -206,11 +206,11 @@
 复现命令：
 
 ```bash
-python3 papers/lbm-osc-cyl-stokes-beta100/fetch_literature.py
-PYTHONPATH=src python3 papers/lbm-osc-cyl-stokes-beta100/run_momentum_budget_audit.py
-PYTHONPATH=src python3 papers/lbm-osc-cyl-stokes-beta100/build_t1_audit.py
-PYTHONPATH=src python3 papers/lbm-osc-cyl-stokes-beta100/build_evidence_pack.py
-python3 papers/lbm-osc-cyl-stokes-beta100/check_evidence_pack.py
+python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/fetch_literature.py
+PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/run_momentum_budget_audit.py
+PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/build_t1_audit.py
+PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/build_evidence_pack.py
+python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/check_evidence_pack.py
 ```
 
 源文件 SHA256（证明未改基准参考/容差）：

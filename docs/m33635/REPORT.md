@@ -78,7 +78,7 @@
 
 ### 文献定量对话（10 篇，含原文引句）
 
-文献记录 10 篇，含引句 10 篇（其中 Crossref/OpenAlex 摘要引句 9 篇）；完整原文引句见 `papers/lbm-osc-cyl-stokes-beta100/evidence_pack.md` ⑦。
+文献记录 10 篇，含引句 10 篇（其中 Crossref/OpenAlex 摘要引句 9 篇）；完整原文引句见 `benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/evidence_pack.md` ⑦。
 
 - **stokes1851** (10.1017/cbo9780511702266.002)：Stokes' exact solution gives C_I(100)=1.1596356513, i.e. 15.9636% above the inviscid potential value C_a=1; our measured 1.512148 is 30.40% above this exact value, 2.21x the entire viscous correction.
 - **morison1950** (10.2118/950149-g)：Morison's virtual-mass term assumes an ambient pressure gradient -rho*dU/dt. In a body-force-driven periodic box that Froude-Krylov term cancels with the body-force potential, so the invariant is C_I=Re(Gamma)=1.159636, not C_M=1+C_I=2.159636. Mis-reading the reference as Morison C_M would turn the 30.40% error into 29.98% (opposite sign); the reference must stay C_I.

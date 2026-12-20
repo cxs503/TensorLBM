@@ -1,4 +1,4 @@
-# papers/lbm-osc-cyl-stokes-beta100 — T1 参考/几何/估计器审计（mission 33635）
+# benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit — T1 参考/几何/估计器审计（mission 33635）
 
 本目录是 W97 新 external 课题 T1 的审计工件包：复核振荡圆柱 β=100 的
 Stokes 参考、β/KC/直径/盒约束定义、惯性估计器与力积分，并补充 10 篇带
@@ -22,11 +22,11 @@ Stokes 参考、β/KC/直径/盒约束定义、惯性估计器与力积分，并
 ## 复现
 
 ```bash
-python3 papers/lbm-osc-cyl-stokes-beta100/fetch_literature.py
-PYTHONPATH=src python3 papers/lbm-osc-cyl-stokes-beta100/run_momentum_budget_audit.py
-PYTHONPATH=src python3 papers/lbm-osc-cyl-stokes-beta100/build_t1_audit.py
-PYTHONPATH=src python3 papers/lbm-osc-cyl-stokes-beta100/build_evidence_pack.py
-python3 papers/lbm-osc-cyl-stokes-beta100/check_evidence_pack.py
+python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/fetch_literature.py
+PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/run_momentum_budget_audit.py
+PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/build_t1_audit.py
+PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/build_evidence_pack.py
+python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/check_evidence_pack.py
 ```
 
 ## 结论摘要（honest）

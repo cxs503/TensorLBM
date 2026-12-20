@@ -50,13 +50,16 @@ def fig1_ca_comparison() -> None:
     ca = r["ca_extraction"]
     labels = ["E2\nD_halfway", "E1\nD_halfway", "E2\nD_area", "E1\nD_area"]
     vals = [ca["CA_E2_halfway"], ca["CA_E1_halfway"], ca["CA_E2_area"], ca["CA_E1_area"]]
-    errs = [100.0*(ca["CA_E2_halfway"]-C_A_REF)/C_A_REF, 100.0*(ca["CA_E1_halfway"]-C_A_REF)/C_A_REF, 100.0*(ca["CA_E2_area"]-C_A_REF)/C_A_REF, 100.0*(ca["CA_E1_area"]-C_A_REF)/C_A_REF]
+    errs = [
+        100.0 * (ca["CA_E2_halfway"] - C_A_REF) / C_A_REF,
+        100.0 * (ca["CA_E1_halfway"] - C_A_REF) / C_A_REF,
+        100.0 * (ca["CA_E2_area"] - C_A_REF) / C_A_REF,
+        100.0 * (ca["CA_E1_area"] - C_A_REF) / C_A_REF,
+    ]
     colors = ["tab:red", "tab:blue", "tab:red", "tab:blue"]
 
     fig, ax = plt.subplots(figsize=(6.4, 4.4))
-    ax.axhline(
-        C_A_REF, color="k", ls="--", lw=1.4, label=f"combined ref $C_a$={C_A_REF:.4f}"
-    )
+    ax.axhline(C_A_REF, color="k", ls="--", lw=1.4, label=f"combined ref $C_a$={C_A_REF:.4f}")
     ax.axhspan(
         C_A_REF * (1 - REL_TOL),
         C_A_REF * (1 + REL_TOL),
@@ -77,7 +80,9 @@ def fig1_ca_comparison() -> None:
         )
     ax.set_ylabel("$C_a$ (added-mass coefficient)")
     ax.set_ylim(0.9, 1.55)
-    ax.set_title("LBM-ADDED-MASS-PBOX-R8-STOKES — $C_a$ estimators vs combined ref (R=8, $\\beta$=100)")
+    ax.set_title(
+        "LBM-ADDED-MASS-PBOX-R8-STOKES — $C_a$ estimators vs combined ref (R=8, $\\beta$=100)"
+    )
     ax.legend(loc="upper left", fontsize=8)
     ax.grid(alpha=0.3, axis="y")
     fig.tight_layout()
@@ -106,7 +111,9 @@ def fig2_force_trace() -> None:
     ax.plot(t / T, U_fit * 1e3, color="tab:blue", lw=1.2, label="$U_{box}$ $\\times 10^3$")
     ax.set_xlabel("time [periods]")
     ax.set_ylabel("force / velocity (lattice units)")
-    ax.set_title("LBM-ADDED-MASS-PBOX-R8-STOKES — in-phase force vs box-mean velocity ($\\beta$=100)")
+    ax.set_title(
+        "LBM-ADDED-MASS-PBOX-R8-STOKES — in-phase force vs box-mean velocity ($\\beta$=100)"
+    )
     ax.legend(loc="upper right", fontsize=8)
     ax.grid(alpha=0.3)
     fig.tight_layout()

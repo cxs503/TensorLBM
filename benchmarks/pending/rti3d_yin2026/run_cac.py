@@ -14,8 +14,8 @@ from dataclasses import asdict
 from pathlib import Path
 
 import torch
-from tensorlbm.cac_lbm import init_phi_droplet
 
+from tensorlbm.cac_lbm import init_phi_droplet
 from tensorlbm.rti3d_cac import CACRTI3D, CACRTIConfig
 
 

@@ -17,10 +17,11 @@ Two independent solution methods are provided: a hand-derived closed form and
 a finite-volume boundary-value solve of ``(nu u')' = -G``.  The latter uses a
 Thomas solve and never calls the closed-form routine.
 """
+
 from __future__ import annotations
 
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 from typing import Callable
 
 import numpy as np
@@ -94,11 +95,7 @@ def closed_form(
         return a_up * y * y + b_up * y + c_up
 
     q_lower = a_low * h**3 / 3.0 + b_low * h * h / 2.0
-    q_upper = (
-        a_up * (H**3 - h**3) / 3.0
-        + b_up * (H * H - h * h) / 2.0
-        + c_up * (H - h)
-    )
+    q_upper = a_up * (H**3 - h**3) / 3.0 + b_up * (H * H - h * h) / 2.0 + c_up * (H - h)
     return Reference(
         name=name,
         H=float(H),

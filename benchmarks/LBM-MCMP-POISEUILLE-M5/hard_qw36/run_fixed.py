@@ -5,10 +5,10 @@ Test runner for LBM-MCMP-POISEUILLE-M5 with the viscous_fixed patch.
 Applies the monkey-patch and runs the simulation with u_eq="viscous_fixed".
 """
 
-import sys
-import os
-import json
 import argparse
+import json
+import os
+import sys
 
 # Apply the patch BEFORE importing the simulation code
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -16,7 +16,10 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "src"))
 
 # Apply patch
 import importlib.util
-spec = importlib.util.spec_from_file_location("patch_collide", os.path.join(HERE, "patch_collide.py"))
+
+spec = importlib.util.spec_from_file_location(
+    "patch_collide", os.path.join(HERE, "patch_collide.py")
+)
 patch_mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(patch_mod)
 
@@ -38,17 +41,25 @@ def compute_refs(ny, G_x, tau_lower, tau_upper, rho_heavy, rho_light):
     hw = layered_poiseuille(ny, half - 0.5, G_x, nu_l_m, nu_u_m, H=float(ny - 2))
     return {
         "design_cellcentre_component": {
-            "H": ny - 1, "h": half,
-            "nu_lower": nu_l_c, "nu_upper": nu_u_c,
-            "Q_total": cc["Q_total"], "u_interface": cc["u_interface"],
-            "Q_lower": cc["Q_lower"], "Q_upper": cc["Q_upper"],
+            "H": ny - 1,
+            "h": half,
+            "nu_lower": nu_l_c,
+            "nu_upper": nu_u_c,
+            "Q_total": cc["Q_total"],
+            "u_interface": cc["u_interface"],
+            "Q_lower": cc["Q_lower"],
+            "Q_upper": cc["Q_upper"],
             "profile": cc["profile"],
         },
         "verified_halfway_mixture": {
-            "H": ny - 2, "h": half - 0.5,
-            "nu_lower": nu_l_m, "nu_upper": nu_u_m,
-            "Q_total": hw["Q_total"], "u_interface": hw["u_interface"],
-            "Q_lower": hw["Q_lower"], "Q_upper": hw["Q_upper"],
+            "H": ny - 2,
+            "h": half - 0.5,
+            "nu_lower": nu_l_m,
+            "nu_upper": nu_u_m,
+            "Q_total": hw["Q_total"],
+            "u_interface": hw["u_interface"],
+            "Q_lower": hw["Q_lower"],
+            "Q_upper": hw["Q_upper"],
             "profile": hw["profile"],
         },
     }
@@ -67,7 +78,10 @@ def main():
     ap.add_argument("--rho-light", type=float, default=0.3)
     ap.add_argument("--u-eq", default="viscous_fixed")
     ap.add_argument("--force-scheme", default="guo")
-    ap.add_argument("--out", default=os.path.join(HERE, "..", "..", "..", "runs", "mcmp_poiseuille_m5_fixed.json"))
+    ap.add_argument(
+        "--out",
+        default=os.path.join(HERE, "..", "..", "..", "runs", "mcmp_poiseuille_m5_fixed.json"),
+    )
     args = ap.parse_args()
 
     ny, nx = args.ny, args.nx
@@ -77,15 +91,24 @@ def main():
     refs = compute_refs(ny, args.Gx, args.tau_lower, tau_upper, args.rho_heavy, args.rho_light)
 
     rec = run_case(
-        ny=ny, nx=nx, half=half,
-        tau_lower=args.tau_lower, tau_upper=tau_upper,
-        G_x=args.Gx, steps=args.steps, G_12=args.G12,
-        u_eq=args.u_eq, force_scheme=args.force_scheme,
-        rho_heavy=args.rho_heavy, rho_light=args.rho_light,
-        interface_width=3.0, mode="two_phase",
+        ny=ny,
+        nx=nx,
+        half=half,
+        tau_lower=args.tau_lower,
+        tau_upper=tau_upper,
+        G_x=args.Gx,
+        steps=args.steps,
+        G_12=args.G12,
+        u_eq=args.u_eq,
+        force_scheme=args.force_scheme,
+        rho_heavy=args.rho_heavy,
+        rho_light=args.rho_light,
+        interface_width=3.0,
+        mode="two_phase",
     )
 
     import math
+
     u_mix_prof = rec["u_profile_mix"]
     y_int = rec["interface_crossing"]
     j0 = int(math.floor(y_int))
@@ -105,11 +128,19 @@ def main():
     out = {
         "case": "LBM-MCMP-POISEUILLE-M5",
         "config": {
-            "M": args.M, "ny": ny, "nx": nx, "half": half,
-            "tau_lower": args.tau_lower, "tau_upper": tau_upper,
-            "G_x": args.Gx, "G_12": args.G12, "steps": args.steps,
-            "u_eq": args.u_eq, "force_scheme": args.force_scheme,
-            "rho_heavy": args.rho_heavy, "rho_light": args.rho_light,
+            "M": args.M,
+            "ny": ny,
+            "nx": nx,
+            "half": half,
+            "tau_lower": args.tau_lower,
+            "tau_upper": tau_upper,
+            "G_x": args.Gx,
+            "G_12": args.G12,
+            "steps": args.steps,
+            "u_eq": args.u_eq,
+            "force_scheme": args.force_scheme,
+            "rho_heavy": args.rho_heavy,
+            "rho_light": args.rho_light,
         },
         "runtime": rec["runtime"],
         "finite": rec["finite"],
@@ -123,8 +154,12 @@ def main():
             "u_max_mix": rec["u_max_mix"],
             "spurious_mix": rec["spurious_mix"],
         },
-        "ref_design": {k: design[k] for k in ("H", "h", "nu_lower", "nu_upper", "Q_total", "u_interface")},
-        "ref_verified": {k: verified[k] for k in ("H", "h", "nu_lower", "nu_upper", "Q_total", "u_interface")},
+        "ref_design": {
+            k: design[k] for k in ("H", "h", "nu_lower", "nu_upper", "Q_total", "u_interface")
+        },
+        "ref_verified": {
+            k: verified[k] for k in ("H", "h", "nu_lower", "nu_upper", "Q_total", "u_interface")
+        },
         "rel_error_vs_design": {
             "Q_total": relerr(Q_mix, design["Q_total"]),
             "u_interface": relerr(u_ifc_model, design["u_interface"]),
@@ -142,22 +177,27 @@ def main():
     with open(args.out, "w") as f:
         json.dump(out, f, indent=2)
 
-    print(json.dumps({
-        "u_eq": args.u_eq,
-        "finite": out["finite"],
-        "steady": out["steady"],
-        "stratified": out["stratified"],
-        "phi_contrast": out["phi_contrast"],
-        "interface_crossing": y_int,
-        "Q_mix": Q_mix,
-        "u_ifc_model": u_ifc_model,
-        "spurious_mix": rec["spurious_mix"],
-        "ref_verified_Q": verified["Q_total"],
-        "ref_verified_uifc": verified["u_interface"],
-        "relerr_Q_verified": out["rel_error_vs_verified"]["Q_total"],
-        "relerr_uifc_verified": out["rel_error_vs_verified"]["u_interface"],
-        "out": args.out,
-    }, indent=2))
+    print(
+        json.dumps(
+            {
+                "u_eq": args.u_eq,
+                "finite": out["finite"],
+                "steady": out["steady"],
+                "stratified": out["stratified"],
+                "phi_contrast": out["phi_contrast"],
+                "interface_crossing": y_int,
+                "Q_mix": Q_mix,
+                "u_ifc_model": u_ifc_model,
+                "spurious_mix": rec["spurious_mix"],
+                "ref_verified_Q": verified["Q_total"],
+                "ref_verified_uifc": verified["u_interface"],
+                "relerr_Q_verified": out["rel_error_vs_verified"]["Q_total"],
+                "relerr_uifc_verified": out["rel_error_vs_verified"]["u_interface"],
+                "out": args.out,
+            },
+            indent=2,
+        )
+    )
     return 0
 
 

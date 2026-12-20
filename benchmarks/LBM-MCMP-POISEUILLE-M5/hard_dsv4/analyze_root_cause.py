@@ -156,9 +156,13 @@ def main() -> None:
     Q_ref = ref["Q_total"]
     Q_coupled = float(umix_c.sum())
     print(f"Q_model (discrete sum)      = {Q_model:.6f}")
-    print(f"Q_ref   (integral, verified) = {Q_ref:.6f}   err={100*(Q_model-Q_ref)/Q_ref:+.3f}%")
-    print(f"Q_coupled (viscous system)   = {Q_coupled:.6f}   err={100*(Q_model-Q_coupled)/Q_coupled:+.3f}%")
-    print(f"Q_coupled vs Q_ref           = {100*(Q_coupled-Q_ref)/Q_ref:+.3f}%")
+    print(
+        f"Q_ref   (integral, verified) = {Q_ref:.6f}   err={100 * (Q_model - Q_ref) / Q_ref:+.3f}%"
+    )
+    print(
+        f"Q_coupled (viscous system)   = {Q_coupled:.6f}   err={100 * (Q_model - Q_coupled) / Q_coupled:+.3f}%"
+    )
+    print(f"Q_coupled vs Q_ref           = {100 * (Q_coupled - Q_ref) / Q_ref:+.3f}%")
 
     # discrete sum of the reference profile sampled at the model's row positions
     # (halfway convention: fluid rows j=1..31 sit at y=j-0.5)
@@ -172,7 +176,9 @@ def main() -> None:
         else:
             prof_hw.append(ref["a_up"] * yy * yy + ref["b_up"] * yy + ref["c_up"])
     Q_ref_hw_sum = float(np.sum(prof_hw))
-    print(f"Q_ref halfway discrete sum    = {Q_ref_hw_sum:.6f}   err={100*(Q_model-Q_ref_hw_sum)/Q_ref_hw_sum:+.3f}%")
+    print(
+        f"Q_ref halfway discrete sum    = {Q_ref_hw_sum:.6f}   err={100 * (Q_model - Q_ref_hw_sum) / Q_ref_hw_sum:+.3f}%"
+    )
 
     out = {
         "Q_model": Q_model,
@@ -188,9 +194,14 @@ def main() -> None:
         "nu_mix_upper_mean": float(np.mean(nu_mix[upper])),
         "max_velocity_split": float(np.max(np.abs(split[1:-1]))),
     }
-    os.makedirs(os.path.join(REPO, "artifacts", "agentbench", "LBM-MCMP-POISEUILLE-M5", "dsv4"), exist_ok=True)
+    os.makedirs(
+        os.path.join(REPO, "artifacts", "agentbench", "LBM-MCMP-POISEUILLE-M5", "dsv4"),
+        exist_ok=True,
+    )
     with open(
-        os.path.join(REPO, "artifacts", "agentbench", "LBM-MCMP-POISEUILLE-M5", "dsv4", "root_cause.json"),
+        os.path.join(
+            REPO, "artifacts", "agentbench", "LBM-MCMP-POISEUILLE-M5", "dsv4", "root_cause.json"
+        ),
         "w",
     ) as f:
         json.dump(out, f, indent=2)
