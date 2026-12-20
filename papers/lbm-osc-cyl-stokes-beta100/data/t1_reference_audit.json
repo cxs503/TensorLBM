@@ -1,0 +1,1184 @@
+{
+  "schema": "t1_reference_audit/v1",
+  "paper": "lbm-osc-cyl-stokes-beta100",
+  "table": "t1",
+  "mission_id": 33635,
+  "repo": "TensorLBM",
+  "created_utc": "2026-12-20T20:35:25.130019+00:00",
+  "title": "Oscillatory cylinder at beta=100: Stokes reference, geometry/convention and estimator audit",
+  "audit_scope": "Re-check the exact unsteady-Stokes reference, the beta/KC/diameter/box definitions, the inertia estimator and force integration, and add >=5 literature records with verbatim quotes and quantitative dialogue. No benchmark reference, tolerance, geometry convention or fit window was changed.",
+  "headline": {
+    "declared_reference_C_I": 1.1596,
+    "exact_stokes_C_I": 1.1596356512772834,
+    "exact_stokes_C_Q": 0.1658798848863909,
+    "measured_C_I_E1_halfway": 1.5121480189697913,
+    "measured_C_Q_E1_halfway": 0.26300182435956415,
+    "abs_error_vs_declared": 0.3525480189697914,
+    "rel_error_vs_declared": 0.30402554240237273,
+    "rel_error_pct": 30.402554240237272,
+    "rel_error_vs_exact_stokes": 0.3039854520721507,
+    "tolerance_rel_tol": 0.1,
+    "verdict": "FAIL",
+    "pass_rule": "|C_I(E1,D_halfway) - 1.1596| / 1.1596 <= 0.10",
+    "lt_15pct": false,
+    "lt_3pct": false,
+    "source": {
+      "measured": "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/verdict.json:got.C_I_E1_halfway",
+      "reference": "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/verdict.json:ref.C_I",
+      "exact_recompute": "this audit (reference_recomputation)"
+    }
+  },
+  "reference_recomputation": {
+    "quantity": "C_I (in-phase inertial force coefficient), C_Q (quadrature/damping)",
+    "beta": 100.0,
+    "formula": "Gamma = 1 + 4 K1((1+i)k) / [ (1+i)k K0((1+i)k) ], k = R sqrt(omega/nu) = sqrt(pi*beta/2); C_I = Re Gamma, C_Q = -Im Gamma",
+    "mapping": {
+      "beta_definition": "beta = D^2/(nu*T) = omega*D^2/(2*pi*nu)",
+      "k_identity": "R*sqrt(omega/nu) = sqrt(pi*beta/2)",
+      "delta_over_R": 0.11283791670955125,
+      "k_from_beta": 12.533141373155003
+    },
+    "exact_highprec_C_I": 1.1596356512772834,
+    "exact_highprec_C_Q": 0.1658798848863909,
+    "declared_rounded_reference": 1.1596,
+    "declared_rounding_abs_diff": 3.565127728344386e-05,
+    "declared_rounding_rel_diff": 3.074351607263512e-05,
+    "leading_asymptote": {
+      "formula": "C_I ~ 1 + sqrt(8/pi)*beta^(-1/2)",
+      "value": 1.159576912160573,
+      "abs_diff_vs_exact": 5.8739116710393446e-05,
+      "rel_diff_vs_exact": 5.0653079392389416e-05,
+      "viscous_correction_pct": 15.96356512772834,
+      "beta_minus_half_coefficient": 1.596356512772834
+    },
+    "methods": [
+      {
+        "name": "repo_stokes_cylinder_coefficients_scipy_kv_float64",
+        "C_I": 1.1596356512772834,
+        "C_Q": 0.16587988488639085,
+        "abs_diff_vs_highprec": 6.777814624789453e-17,
+        "anchor": "src/tensorlbm/oscillatory_cylinder_inertia.py::stokes_cylinder_coefficients"
+      },
+      {
+        "name": "mpmath_besselk_50dps",
+        "C_I": 1.1596356512772834,
+        "C_Q": 0.1658798848863909,
+        "abs_diff_vs_highprec": 0.0,
+        "digits_50_abs_diff_vs_reference_check_json": 0.0,
+        "anchor": "docs/m33584/reference_check.json::Gamma_real"
+      },
+      {
+        "name": "asymptotic_bessel_ratio_30terms",
+        "C_I": 1.1596356512772834,
+        "C_Q": 0.16587988488639088,
+        "abs_diff_vs_highprec": 1.077344633384916e-17,
+        "anchor": "DLMF 10.40.2 asymptotic expansion of K_nu(z)",
+        "convergence": [
+          {
+            "n_terms": 5,
+            "C_I": 1.1596356556480334,
+            "C_Q": 0.16587994461197425,
+            "abs_diff_vs_mpmath": 4.370750011594434e-09
+          },
+          {
+            "n_terms": 8,
+            "C_I": 1.1596356514820412,
+            "C_Q": 0.16587988504770174,
+            "abs_diff_vs_mpmath": 2.047577759805903e-10
+          },
+          {
+            "n_terms": 10,
+            "C_I": 1.1596356512687553,
+            "C_Q": 0.16587988489784877,
+            "abs_diff_vs_mpmath": 8.528089156589987e-12
+          },
+          {
+            "n_terms": 15,
+            "C_I": 1.159635651277229,
+            "C_Q": 0.16587988488640226,
+            "abs_diff_vs_mpmath": 5.4290533412893704e-14
+          },
+          {
+            "n_terms": 20,
+            "C_I": 1.1596356512772823,
+            "C_Q": 0.16587988488639027,
+            "abs_diff_vs_mpmath": 1.0906598533568145e-15
+          },
+          {
+            "n_terms": 25,
+            "C_I": 1.1596356512772834,
+            "C_Q": 0.1658798848863908,
+            "abs_diff_vs_mpmath": 3.131818366799006e-17
+          },
+          {
+            "n_terms": 30,
+            "C_I": 1.1596356512772834,
+            "C_Q": 0.16587988488639088,
+            "abs_diff_vs_mpmath": 1.077344633384916e-17
+          }
+        ]
+      },
+      {
+        "name": "integral_representation_quad",
+        "C_I": 1.1596356512772834,
+        "C_Q": 0.16587988488639094,
+        "abs_diff_vs_highprec": 6.777814624789453e-17,
+        "anchor": "DLMF 10.32.9 K_nu(z)=int_0^inf exp(-z cosh t) cosh(nu t) dt"
+      }
+    ],
+    "max_abs_diff_across_methods": 6.777814624789453e-17,
+    "agreement_threshold": 1e-12,
+    "pass": true
+  },
+  "reference_sensitivity_to_diameter_convention": {
+    "rows": [
+      {
+        "diameter_convention": "D_input",
+        "D": 24.0,
+        "beta": 100.0,
+        "C_I_exact_stokes": 1.1596356512772834,
+        "C_Q_exact_stokes": 0.16587988488639085,
+        "k": 12.533141373155003,
+        "delta_over_R": 0.11283791670955125,
+        "rel_diff_vs_beta100": 0.0
+      },
+      {
+        "diameter_convention": "D_area",
+        "D": 23.883285285767386,
+        "beta": 99.02974236829044,
+        "C_I_exact_stokes": 1.160416327569766,
+        "C_Q_exact_stokes": 0.16672116258233133,
+        "k": 12.472191289246473,
+        "delta_over_R": 0.11338934190276817,
+        "rel_diff_vs_beta100": 0.0006732082543536905
+      },
+      {
+        "diameter_convention": "D_halfway",
+        "D": 24.77299861870477,
+        "beta": 106.54539245874105,
+        "C_I_exact_stokes": 1.1546511272162676,
+        "C_Q_exact_stokes": 0.16051519091794028,
+        "k": 12.936812246883353,
+        "delta_over_R": 0.10931700448182646,
+        "rel_diff_vs_beta100": -0.004298353586771481
+      }
+    ],
+    "max_abs_rel_diff": 0.004298353586771481
+  },
+  "conventions": {
+    "period_T": {
+      "formula": "T = KC * D_input / u0",
+      "anchors": [
+        "src/tensorlbm/oscillatory_cylinder_inertia.py:370",
+        "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/case.json:params.T_steps"
+      ],
+      "value_nominal": 600.0,
+      "source_value": 600.0,
+      "match": true
+    },
+    "omega": {
+      "formula": "omega = 2*pi/T",
+      "anchors": [
+        "src/tensorlbm/oscillatory_cylinder_inertia.py:371"
+      ],
+      "value": 0.010471975511965976
+    },
+    "a0": {
+      "formula": "a0 = omega * u0 = 2*pi*KC*u0^2/D_input",
+      "anchors": [
+        "src/tensorlbm/oscillatory_cylinder_inertia.py:372",
+        "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/case.json:params.u0"
+      ],
+      "value_nominal": 0.00041887902047863906,
+      "verdict_value": 0.00041887902047863906,
+      "a0_measured": 0.00041526093331268335,
+      "a0_measured_over_nominal": 0.991362453145012,
+      "abs_diff_vs_verdict": 0.0
+    },
+    "nu_tau_Ma": {
+      "formula": "nu = D_input^2/(beta*T); tau = 0.5 + 3*nu; Ma = u0*sqrt(3)",
+      "anchors": [
+        "src/tensorlbm/oscillatory_cylinder_inertia.py:373"
+      ],
+      "nu": 0.0096,
+      "tau": 0.5288,
+      "Ma": 0.06928203230275509
+    },
+    "beta": {
+      "definition": "beta = D^2/(nu*T) = Re/KC = omega*D^2/(2*pi*nu)",
+      "anchors": [
+        "src/tensorlbm/oscillatory_cylinder_inertia.py:373",
+        "src/tensorlbm/oscillatory_cylinder_inertia.py:469"
+      ],
+      "nominal": 100.0,
+      "achieved_halfway": 106.54539245874105,
+      "achieved_halfway_verdict": 106.54539245874105,
+      "achieved_area": 99.02974236829044,
+      "achieved_halfway_abs_diff_vs_verdict": 0.0
+    },
+    "stokes_k_and_layer": {
+      "formula": "k = R*sqrt(omega/nu) = sqrt(pi*beta/2); delta/R = 2/sqrt(pi*beta); delta_cells = D/sqrt(pi*beta)",
+      "anchors": [
+        "src/tensorlbm/oscillatory_cylinder_inertia.py:329",
+        "src/tensorlbm/oscillatory_cylinder_inertia.py:328",
+        "src/tensorlbm/oscillatory_cylinder_inertia.py:292"
+      ],
+      "k_beta100": 12.533141373155003,
+      "delta_over_R_beta100": 0.11283791670955125,
+      "delta_cells_D24_beta100": 1.354055000514615
+    },
+    "KC": {
+      "definition": "KC = U0*T/D = 2*pi*U0/(omega*D)",
+      "anchors": [
+        "src/tensorlbm/oscillatory_cylinder_inertia.py:370",
+        "src/tensorlbm/oscillatory_cylinder_inertia.py:468"
+      ],
+      "nominal": 1.0,
+      "achieved_halfway": 0.9604287006868718,
+      "achieved_halfway_verdict": 0.9604287006868719,
+      "achieved_abs_diff_vs_verdict": 1.1102230246251565e-16,
+      "U_amp_box_mean_implied": 0.039654498125800484
+    },
+    "Reynolds": {
+      "definition": "Re = U0*D/nu = KC*beta",
+      "nominal": 100.0,
+      "identity_check_KC_times_beta": 100.0,
+      "achieved_halfway": 102.3292528433215
+    },
+    "diameter": {
+      "definition": "D_input = nominal mask diameter; D_area = 2*sqrt(A/pi); D_halfway = 2*sqrt((A+P/2)/pi) (halfway bounce-back wetted surface)",
+      "anchors": [
+        "src/tensorlbm/oscillatory_cylinder_inertia.py:110",
+        "src/tensorlbm/oscillatory_cylinder_inertia.py:119"
+      ],
+      "D_input": 24,
+      "D_area": 23.883285285767386,
+      "D_halfway": 24.77299861870477,
+      "verdict_D_area": 23.883285285767386,
+      "verdict_D_halfway": 24.77299861870477,
+      "n_solid": 448,
+      "perimeter_cells": 68,
+      "volume_input": 452.3893421169302,
+      "volume_area": 448.0,
+      "volume_halfway": 482.0,
+      "D_area_over_D_input": 0.9951368869069744,
+      "D_halfway_over_D_input": 1.0322082757793654,
+      "C_I_area_over_halfway_identity": 1.0758928571428572,
+      "ladder": [
+        {
+          "D_input": 16,
+          "n_solid": 208,
+          "perimeter_cells": 48,
+          "D_area": 16.273715780512877,
+          "D_halfway": 17.186959427966244,
+          "D_halfway_over_D_input": 1.0741849642478902,
+          "D_halfway_over_D_area": 1.0561177090573832
+        },
+        {
+          "D_input": 24,
+          "n_solid": 448,
+          "perimeter_cells": 68,
+          "D_area": 23.883285285767386,
+          "D_halfway": 24.77299861870477,
+          "D_halfway_over_D_input": 1.0322082757793654,
+          "D_halfway_over_D_area": 1.0372525522469718
+        },
+        {
+          "D_input": 32,
+          "n_solid": 812,
+          "perimeter_cells": 92,
+          "D_area": 32.15385684991696,
+          "D_halfway": 33.05207299675423,
+          "D_halfway_over_D_input": 1.0328772811485696,
+          "D_halfway_over_D_area": 1.02793494264249
+        }
+      ]
+    },
+    "box": {
+      "definition": "nx = ny = int(round(box * D_input)) with periodic boundaries",
+      "anchors": [
+        "src/tensorlbm/oscillatory_cylinder_inertia.py:363",
+        "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/case.json:params.box"
+      ],
+      "box_ratio_declared": 12.0,
+      "nx": 288,
+      "ny": 288,
+      "L_over_D_input": 12.0,
+      "L_over_D_halfway": 11.625560733796133,
+      "solid_fraction": 0.005401234567901234,
+      "blockage_linear_D_over_L": 0.08333333333333333,
+      "potential_same_mask_same_domain": {
+        "box12": {
+          "nx": 288,
+          "body_area": 448.0,
+          "c_a_raw": 1.033950385954584,
+          "c_a_area_rescaled": 1.0440806582221882,
+          "c_a_halfway_rescaled": 0.9704318151110796,
+          "blockage": 0.08333333333333333
+        },
+        "box8": {
+          "nx": 192,
+          "body_area": 448.0,
+          "c_a_raw": 1.0200836315892852,
+          "c_a_area_rescaled": 1.0300780424083162,
+          "c_a_halfway_rescaled": 0.9574169356824185,
+          "blockage": 0.125
+        },
+        "rescale_identity_area_matches_volume": 0.0,
+        "rescale_identity_halfway_matches_volume": 0.0
+      }
+    },
+    "fit_window_harmonic_model": {
+      "formula": "y(t) = dc + sum_{k=1..2} [c_k cos(k*omega*t) + s_k sin(k*omega*t)]; transient=1.5 periods discarded, measure=3.0 integer periods kept",
+      "anchors": [
+        "src/tensorlbm/oscillatory_cylinder_inertia.py:221",
+        "src/tensorlbm/oscillatory_cylinder_inertia.py:264"
+      ],
+      "transient_periods": 1.5,
+      "measure_periods": 3.0,
+      "measure_start_step": 900.0,
+      "measure_end_step": 2700.0,
+      "n_steps": 2700,
+      "C_I_definition": "C_I = F_cos / (rho * (pi*D^2/4) * a0)",
+      "fit_residual_rel_production": 0.15149278382099332,
+      "window_sensitivity_C_I_range": [
+        1.5064655538963465,
+        1.5517545852893657
+      ],
+      "window_sensitivity_range_width_rel": 0.029950131088274077
+    },
+    "checks": {
+      "beta_halfway_recomputed": 106.54539245874105,
+      "beta_halfway_abs_diff_vs_verdict": 0.0,
+      "beta_area_recomputed": 99.02974236829044,
+      "KC_halfway_recomputed": 0.9604287006868718,
+      "KC_halfway_abs_diff_vs_verdict": 1.1102230246251565e-16,
+      "a0_measured_over_nominal": 0.991362453145012,
+      "a0_nominal_abs_diff_vs_verdict": 0.0,
+      "Re_halfway_recomputed": 102.3292528433215,
+      "Re_nominal_recomputed": 100.0,
+      "identity_Re_equals_KC_times_beta_nominal": 100.0,
+      "pass": true
+    }
+  },
+  "geometry_recompute": {
+    "independent_numpy_method": "circle mask on cell centres, A=sum(mask), P=count(solid with fluid 4-neighbour)",
+    "D_input": 24,
+    "box_ratio": 12.0,
+    "nx": 288,
+    "ny": 288,
+    "n_solid": 448,
+    "perimeter_cells": 68,
+    "D_area": 23.883285285767386,
+    "D_halfway": 24.77299861870477,
+    "volume_input": 452.3893421169302,
+    "volume_area": 448.0,
+    "volume_halfway": 482.0,
+    "solid_fraction": 0.005401234567901234,
+    "blockage_linear_D_over_L": 0.08333333333333333,
+    "L_over_D_input": 12.0,
+    "L_over_D_halfway": 11.625560733796133,
+    "D_area_over_D_input": 0.9951368869069744,
+    "D_halfway_over_D_input": 1.0322082757793654,
+    "D_halfway_over_D_area": 1.0372525522469718,
+    "checks_vs_verdict": {
+      "D_area_abs_diff_vs_verdict": 0.0,
+      "D_halfway_abs_diff_vs_verdict": 0.0,
+      "D_input_match": true,
+      "volume_halfway_equals_area_plus_half_perimeter": 0.0,
+      "pass": true
+    }
+  },
+  "estimator_audit": {
+    "E1_ladd_wet_node": {
+      "formula": "F = 2 * sum_{fluid->solid links} c_q * f_q(x_solid), sampled post-stream/pre-bounce-back",
+      "anchors": [
+        "src/tensorlbm/momentum_exchange.py:795",
+        "src/tensorlbm/momentum_exchange.py:266"
+      ],
+      "legacy_diagnostic": "compute_obstacle_forces sums 2*c_i*f_i over all directions at all solid nodes",
+      "interior_solid_zeroing": {
+        "formula": "zero f on solid cells whose 8-neighbourhood has no fluid cell",
+        "anchors": [
+          "src/tensorlbm/oscillatory_cylinder_inertia.py:147",
+          "src/tensorlbm/oscillatory_cylinder_inertia.py:414"
+        ]
+      },
+      "forcing_application": {
+        "formula": "Guo second-order source on fluid nodes only: Fx[fluid]=a(t); solid populations restored before streaming",
+        "anchors": [
+          "src/tensorlbm/oscillatory_cylinder_inertia.py:403",
+          "src/tensorlbm/oscillatory_cylinder_inertia.py:406",
+          "src/tensorlbm/boussinesq.py:112"
+        ]
+      }
+    },
+    "harmonic_decompose": {
+      "formula": "least squares on integer-period window; c_k = (2/N) sum y cos(k omega t) when bases orthogonal",
+      "anchor": "src/tensorlbm/oscillatory_cylinder_inertia.py:221",
+      "synthetic_checks": {
+        "n_samples_window": 1800,
+        "window_periods": 3.0,
+        "truth": {
+          "dc": 0.37,
+          "c1": -0.81,
+          "s1": 0.44,
+          "c2": 0.12,
+          "s2": -0.07
+        },
+        "recovered": {
+          "dc": 0.3700000000000002,
+          "c1": -0.8100000000000003,
+          "s1": 0.44000000000000034,
+          "c2": 0.1200000000000003,
+          "s2": -0.07
+        },
+        "abs_errors": {
+          "dc": 2.220446049250313e-16,
+          "c1": -2.220446049250313e-16,
+          "s1": 3.3306690738754696e-16,
+          "c2": 3.0531133177191805e-16,
+          "s2": 0.0
+        },
+        "max_abs_error": 3.3306690738754696e-16,
+        "orthogonality_mean_cos_sin": 3.947459643111668e-18,
+        "orthogonality_mean_cos_dc": 1.1842378929335003e-16,
+        "fit_resid_rel": 6.511026085068157e-16,
+        "orthogonality_mean_cos_sin_noninteger_2p25": 0.03536647228559755,
+        "orthogonality_mean_cos_dc_noninteger_2p25": 0.0711052542140121,
+        "orthogonality_ratio_noninteger_over_integer": 8959299266633968.0,
+        "pass": true
+      }
+    },
+    "inertia_coefficient": {
+      "formula": "C_I = F_cos/(rho * pi * D^2/4 * a0) with D=D_halfway headline",
+      "anchor": "src/tensorlbm/oscillatory_cylinder_inertia.py:264",
+      "identity_checks": {
+        "C_I_area_over_halfway": {
+          "measured": 1.0758928571428572,
+          "geometry_ratio_V_halfway_over_V_area": 1.0758928571428572,
+          "abs_diff": 0.0
+        },
+        "C_I_measured_a0_over_halfway": {
+          "measured": 1.0087128041087152,
+          "a0_nominal_over_measured": 1.0087128041087152,
+          "abs_diff": 0.0
+        },
+        "wet_node_vs_legacy_abs_diff": 1.7763568394002505e-15,
+        "E1_vs_E2_traction_rel_diff": 0.15940769869207727,
+        "measured_vs_same_domain_potential_area_rel_diff": 0.5582218095319812,
+        "measured_vs_same_domain_potential_halfway_rel_diff": 0.5582218095319811,
+        "pass": true
+      }
+    },
+    "momentum_budget_cross_check": {
+      "equation": "F_wall(t) = a(t)*N_fluid - dP_f/dt, P_f = sum_fluid rho*u_x",
+      "source": "papers/lbm-osc-cyl-stokes-beta100/data/momentum_budget_audit.json",
+      "arms": [
+        {
+          "C_I_E1_halfway": 1.4830887547118112,
+          "C_I_budget_halfway": 1.479857972105026,
+          "C_I_budget_vs_E1_rel": 0.0021784148767367705,
+          "E1_harmonic": {
+            "F_cos": 0.11927707485246108,
+            "F_sin": 0.014351180270898016,
+            "resid_rel": 0.16475106195267078
+          },
+          "E2_traction_halfway_C_I": 1.6090562474740029,
+          "achieved": {
+            "KC_halfway": 0.8773072245971574,
+            "Re_halfway": 111.70222512389537,
+            "U_amp_box_mean": 0.03959740781511265,
+            "U_resid_rel": 0.0012101030239200234,
+            "a0_measured": 0.0012439892549315698,
+            "a0_nominal": 0.0012566370614359175,
+            "a0_over_nominal": 0.9899351953778163,
+            "beta_halfway": 127.32395447351625
+          },
+          "balance_harmonic": {
+            "cos": 0.00025983495431060484,
+            "cos_over_F_cos": 0.0021784148767230067,
+            "sin": -0.001869751010334524
+          },
+          "balance_pointwise": {
+            "max_abs": 0.0030137050531606757,
+            "max_over_F_rms": 0.03498108538769479,
+            "rms": 0.0014553892441092299,
+            "rms_over_F_rms": 0.016893191112754596
+          },
+          "case": {
+            "D": 8,
+            "KC": 1.0,
+            "T_steps": 199.99999999999997,
+            "a0": 0.0012566370614359175,
+            "beta": 100.0,
+            "box": 12.0,
+            "measure_window": [
+              300.0,
+              899.9999999999999
+            ],
+            "n_fluid": 9164,
+            "n_steps": 900,
+            "nx": 96,
+            "omega": 0.031415926535897934,
+            "u0": 0.04
+          },
+          "geometry": {
+            "D_area": 8.136857890256438,
+            "D_halfway": 9.0270333367641,
+            "n_solid": 52.0,
+            "perimeter_cells": 24.0
+          },
+          "momentum_budget_harmonic": {
+            "F_cos_budget": 0.11901723989814883,
+            "body_force_cos": 11.515822030998738,
+            "body_force_sin": 4.842021989301388e-16,
+            "dP_discrete_cos": 11.396804791100589,
+            "dP_discrete_sin": -0.016220931281228836
+          },
+          "wall_s": 12.129425287246704
+        },
+        {
+          "C_I_E1_halfway": 1.4975337174977699,
+          "C_I_budget_halfway": 1.494977129916461,
+          "C_I_budget_vs_E1_rel": 0.0017071986770226105,
+          "E1_harmonic": {
+            "F_cos": 0.16309421874699223,
+            "F_sin": 0.02436947785768409,
+            "resid_rel": 0.15627095583570094
+          },
+          "E2_traction_halfway_C_I": 1.6688638621715934,
+          "achieved": {
+            "KC_halfway": 0.92414084211075,
+            "Re_halfway": 106.22558781974583,
+            "U_amp_box_mean": 0.03963178606753913,
+            "U_resid_rel": 0.0010496651620494272,
+            "a0_measured": 0.0008300461863894882,
+            "a0_nominal": 0.0008377580409572781,
+            "a0_over_nominal": 0.9907946516884782,
+            "beta_halfway": 114.94523667747997
+          },
+          "balance_harmonic": {
+            "cos": 0.00027843423448805304,
+            "cos_over_F_cos": 0.001707198677103249,
+            "sin": -0.0017051214902606628
+          },
+          "balance_pointwise": {
+            "max_abs": 0.002530601843267921,
+            "max_over_F_rms": 0.021430191680273283,
+            "rms": 0.0013235588162322479,
+            "rms_over_F_rms": 0.011208447985378983
+          },
+          "case": {
+            "D": 12,
+            "KC": 1.0,
+            "T_steps": 300.0,
+            "a0": 0.0008377580409572781,
+            "beta": 100.0,
+            "box": 12.0,
+            "measure_window": [
+              450.0,
+              1350.0
+            ],
+            "n_fluid": 20624,
+            "n_steps": 1350,
+            "nx": 144,
+            "omega": 0.020943951023931952,
+            "u0": 0.04
+          },
+          "geometry": {
+            "D_area": 11.941642642883693,
+            "D_halfway": 12.865501965161373,
+            "n_solid": 112.0,
+            "perimeter_cells": 36.0
+          },
+          "momentum_budget_harmonic": {
+            "F_cos_budget": 0.16281578451251733,
+            "body_force_cos": 17.277921836702895,
+            "body_force_sin": 7.047923417945312e-15,
+            "dP_discrete_cos": 17.115106052190377,
+            "dP_discrete_sin": -0.026074599347938036
+          },
+          "wall_s": 26.104020357131958
+        }
+      ],
+      "max_C_I_budget_vs_E1_rel": 0.0021784148767367705,
+      "note": "Short local audit runs (D=8,12; box=12D; KC=1; beta=100) on the same run_arm code path; production D=24 is not rerun."
+    },
+    "production_cross_checks": {
+      "wet_node_vs_legacy_abs_diff": 1.7763568394002505e-15,
+      "E1_vs_E2_traction_rel_diff": 0.15940769869207727,
+      "C_I_E1_halfway": 1.5121480189697913,
+      "C_I_E1_area": 1.62690925255232,
+      "C_I_E1_halfway_measured_a0": 1.525323068442457,
+      "C_I_E2_halfway": 1.7531960547555494,
+      "fit_residual_rel": 0.15149278382099332,
+      "window_sensitivity_C_I_range": [
+        1.5064655538963465,
+        1.5517545852893657
+      ]
+    }
+  },
+  "error_table": [
+    {
+      "quantity": "C_I(E1 wet-node, D_halfway) D=24 [headline]",
+      "value": 1.5121480189697913,
+      "reference_exact_stokes": 1.1596356512772834,
+      "reference_declared": 1.1596,
+      "rel_error_vs_exact": 0.3039854520721507,
+      "rel_error_vs_declared": 0.30402554240237273,
+      "lt_10pct_tolerance": false,
+      "lt_15pct": false,
+      "lt_3pct": false,
+      "source": "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/verdict.json:got.C_I_E1_halfway"
+    },
+    {
+      "quantity": "C_I(E1 legacy all-solid, D_halfway) D=24",
+      "value": 1.5121480189697931,
+      "reference_exact_stokes": 1.1596356512772834,
+      "reference_declared": 1.1596,
+      "rel_error_vs_exact": 0.3039854520721523,
+      "rel_error_vs_declared": 0.3040255424023742,
+      "lt_10pct_tolerance": false,
+      "lt_15pct": false,
+      "lt_3pct": false,
+      "source": "verdict.json:got.C_I_E1_legacy_halfway"
+    },
+    {
+      "quantity": "C_I(E1, D_area) D=24",
+      "value": 1.62690925255232,
+      "reference_exact_stokes": 1.1596356512772834,
+      "reference_declared": 1.1596,
+      "rel_error_vs_exact": 0.4029486337026264,
+      "rel_error_vs_declared": 0.40299176660255276,
+      "lt_10pct_tolerance": false,
+      "lt_15pct": false,
+      "lt_3pct": false,
+      "source": "verdict.json:got.C_I_E1_area"
+    },
+    {
+      "quantity": "C_I(E2 traction, D_halfway) D=24",
+      "value": 1.7531960547555494,
+      "reference_exact_stokes": 1.1596356512772834,
+      "reference_declared": 1.1596,
+      "rel_error_vs_exact": 0.5118507721149204,
+      "rel_error_vs_declared": 0.5118972531524227,
+      "lt_10pct_tolerance": false,
+      "lt_15pct": false,
+      "lt_3pct": false,
+      "source": "verdict.json:got.C_I_E2_halfway"
+    },
+    {
+      "quantity": "C_I(E1, D_halfway, measured a0) D=24",
+      "value": 1.525323068442457,
+      "reference_exact_stokes": 1.1596356512772834,
+      "reference_declared": 1.1596,
+      "rel_error_vs_exact": 0.3153468218766699,
+      "rel_error_vs_declared": 0.31538726150608576,
+      "lt_10pct_tolerance": false,
+      "lt_15pct": false,
+      "lt_3pct": false,
+      "source": "verdict.json:got.C_I_E1_halfway_measured_a0"
+    },
+    {
+      "quantity": "C_I(E1, D_halfway) D=16",
+      "value": 1.3958447363329165,
+      "reference_exact_stokes": 1.1596356512772834,
+      "reference_declared": 1.1596,
+      "rel_error_vs_exact": 0.20369250013610746,
+      "rel_error_vs_declared": 0.2037295070135534,
+      "lt_10pct_tolerance": false,
+      "lt_15pct": false,
+      "lt_3pct": false,
+      "source": "verdict.json:got.C_I_E1_halfway_D16"
+    },
+    {
+      "quantity": "C_I(E1, D_halfway) D=24 box=8D",
+      "value": 1.283314366614132,
+      "reference_exact_stokes": 1.1596356512772834,
+      "reference_declared": 1.1596,
+      "rel_error_vs_exact": 0.10665308125066902,
+      "rel_error_vs_declared": 0.10668710470345985,
+      "lt_10pct_tolerance": false,
+      "lt_15pct": true,
+      "lt_3pct": false,
+      "source": "verdict.json:got.diagnostics.D24_box8_C_I"
+    },
+    {
+      "quantity": "C_I(E1, D_halfway) D=24 spin-up 10 periods",
+      "value": 1.3393233128666064,
+      "reference_exact_stokes": 1.1596356512772834,
+      "reference_declared": 1.1596,
+      "rel_error_vs_exact": 0.15495182593895387,
+      "rel_error_vs_declared": 0.15498733431062994,
+      "lt_10pct_tolerance": false,
+      "lt_15pct": false,
+      "lt_3pct": false,
+      "source": "verdict.json:got.diagnostics.D24_spinup10_C_I"
+    },
+    {
+      "quantity": "C_I(E1, D_halfway) D=24 spin-up 20 periods",
+      "value": 1.3277377507448127,
+      "reference_exact_stokes": 1.1596356512772834,
+      "reference_declared": 1.1596,
+      "rel_error_vs_exact": 0.1449611343721391,
+      "rel_error_vs_declared": 0.14499633558538527,
+      "lt_10pct_tolerance": false,
+      "lt_15pct": true,
+      "lt_3pct": false,
+      "source": "verdict.json:got.diagnostics.D24_spinup20_C_I"
+    },
+    {
+      "quantity": "C_I(E1, D_halfway) D=12 BGK",
+      "value": 1.4338625944173973,
+      "reference_exact_stokes": 1.1596356512772834,
+      "reference_declared": 1.1596,
+      "rel_error_vs_exact": 0.23647681307319757,
+      "rel_error_vs_declared": 0.23651482788668274,
+      "lt_10pct_tolerance": false,
+      "lt_15pct": false,
+      "lt_3pct": false,
+      "source": "verdict.json:got.diagnostics.D12_BGK_C_I"
+    },
+    {
+      "quantity": "C_I(E1, D_halfway) D=12 MRT",
+      "value": 1.4946205307400746,
+      "reference_exact_stokes": 1.1596356512772834,
+      "reference_declared": 1.1596,
+      "rel_error_vs_exact": 0.2888708010087663,
+      "rel_error_vs_declared": 0.2889104266471841,
+      "lt_10pct_tolerance": false,
+      "lt_15pct": false,
+      "lt_3pct": false,
+      "source": "verdict.json:got.diagnostics.D12_MRT_C_I"
+    },
+    {
+      "quantity": "C_I(E1, D_halfway) D=12 spin-up 10 periods",
+      "value": 1.3752382940932653,
+      "reference_exact_stokes": 1.1596356512772834,
+      "reference_declared": 1.1596,
+      "rel_error_vs_exact": 0.1859227444227899,
+      "rel_error_vs_declared": 0.18595920497866963,
+      "lt_10pct_tolerance": false,
+      "lt_15pct": false,
+      "lt_3pct": false,
+      "source": "verdict.json:got.diagnostics.D12_spinup10_C_I"
+    }
+  ],
+  "diagnostics_from_m33584": {
+    "excluded_root_causes": [
+      "Reference arithmetic: exact Stokes recomputes to 1.1596356512772834.",
+      "E1 estimator: wet-node and legacy traces agree to machine precision on the production run.",
+      "Guo forcing/units: exact-momentum Guo control changes D12 C_I by only 2.6e-9.",
+      "MRT collision: D12 C_I=1.4946205307, not an improvement over BGK 1.4338625944.",
+      "Spin-up alone: 20 periods reduces D24 C_I only to 1.3277377507 (+14.5%), residual 0.111; still outside tolerance.",
+      "Initial condition: phase-shifted uniform-flow start changes D24 C_I by only 1.6e-5."
+    ],
+    "next_recommendation": "Owner adjudication is required before further solver work: either accept a finite-Re/finite-KC reference applicable to the full Navier–Stokes regime, or define a new near-linear regime with beta>>100, KC<<1, resolved Stokes layer, and a feasible converged spin-up. Do not silently replace 1.1596.",
+    "source": "docs/m33584/summary.json"
+  },
+  "literature": {
+    "metadata_source": "data/literature_records.json (machine-fetched Crossref/OpenAlex)",
+    "retrieved_utc": "2026-12-20T20:23:11.620450+00:00",
+    "n_items": 10,
+    "n_with_quote": 10,
+    "min_required": 5,
+    "pass_min_5_with_quote": true,
+    "items": [
+      {
+        "key": "stokes1851",
+        "doi": "10.1017/cbo9780511702266.002",
+        "crossref_url": "https://api.crossref.org/works/10.1017/cbo9780511702266.002",
+        "openalex_url": "https://api.openalex.org/works/https://doi.org/10.1017/cbo9780511702266.002?mailto=agent@example.org",
+        "title": "On the Effect of the Internal Friction of Fluids on the Motion of Pendulums",
+        "authors": [],
+        "journal": "Mathematical and Physical Papers",
+        "volume": null,
+        "issue": null,
+        "pages": "1-10",
+        "year": 2009,
+        "historical_citation": "Stokes, G. G. (1851). On the effect of the internal friction of fluids on the motion of pendulums. Transactions of the Cambridge Philosophical Society, 9, 8-106.",
+        "note": "Crossref DOI resolves to the Cambridge Mathematical and Physical Papers reprint chapter.",
+        "quote": "On the Effect of the Internal Friction of Fluids on the Motion of Pendulums",
+        "quote_source": "title_only",
+        "quote_is_abstract": false,
+        "quantitative_dialogue": {
+          "quantity": "exact unsteady-Stokes hydrodynamic function Gamma(beta)",
+          "exact_C_I_beta100": 1.1596356512772834,
+          "exact_C_Q_beta100": 0.1658798848863909,
+          "viscous_correction_above_potential_pct": 15.96356512772834,
+          "our_4way_recompute_max_abs_diff": 6.777814624789453e-17,
+          "dialogue": "Stokes' exact solution gives C_I(100)=1.1596356513, i.e. 15.9636% above the inviscid potential value C_a=1; our measured 1.512148 is 30.40% above this exact value, 2.21x the entire viscous correction."
+        },
+        "quote_nonempty": true
+      },
+      {
+        "key": "morison1950",
+        "doi": "10.2118/950149-g",
+        "crossref_url": "https://api.crossref.org/works/10.2118/950149-g",
+        "openalex_url": null,
+        "title": "The Force Exerted by Surface Waves on Piles",
+        "authors": [
+          "J.R. Morison",
+          "J.W. Johnson",
+          "S.A. Schaaf"
+        ],
+        "journal": "Journal of Petroleum Technology",
+        "volume": "2",
+        "issue": "05",
+        "pages": "149-154",
+        "year": 1950,
+        "historical_citation": null,
+        "note": null,
+        "quote": "The force exerted by unbroken surface waves on a cylindrical object, such asa pile, which extends from the bottom upward above the wave crest, is made upof two components, namely:A drag force proportional to the square of the velocity which may berepresented by a drag coefficient having substantially the same value as forsteady flow, andA virtual mass force proportional to the horizontal component of theaccelerative force exerted on the mass of water displaced by the pile. These relationships follow directly from wave theory and have been confirmedby measurements in the Fluid Mechanics Laboratory of the University ofCalifornia, Berkeley. The maximum force exerted by breakers or incipient breakers is impulsive innature, reaching a value much greater than that produced by unbroken waves butenduring for only a short time interval. This impulsive force represents theultimate development of the accelerative force and is produced by the steepwave front and large horizontal acceleration at the front of a breaker. Thisimpulsive force greatly exceeds the drag force computed from the particlevelocities of the breaker. The reader is cautioned that these preliminary results are applicable only tosingle piles without bracing and are likely to be modified somewhat wheremultiple piles are driven, one within the influence of the other or wheremultiple piles are connected by submerged bracing. This paper is essentially apreliminary report submitted at this time because of the current importance ofwave forces in the design of offshore structures. An extended series ofadditional experiments is planned for the near future. Theoretical Relationships For the sake of simplicity of treatment, the theory will be developed fromthe equations for waves of small amplitude. T.P.2846",
+        "quote_source": "crossref_abstract",
+        "quote_is_abstract": true,
+        "quantitative_dialogue": {
+          "morison_decomposition": "F = C_M*rho*V*dU/dt + 0.5*C_D*rho*D*U*|U|",
+          "morison_reference_if_FK_present_C_M_equals_1_plus_C_I": 2.1596356512772834,
+          "measured_vs_that_morison_reference_rel_error": 0.29981336524267205,
+          "dialogue": "Morison's virtual-mass term assumes an ambient pressure gradient -rho*dU/dt. In a body-force-driven periodic box that Froude-Krylov term cancels with the body-force potential, so the invariant is C_I=Re(Gamma)=1.159636, not C_M=1+C_I=2.159636. Mis-reading the reference as Morison C_M would turn the 30.40% error into 29.98% (opposite sign); the reference must stay C_I."
+        },
+        "quote_nonempty": true
+      },
+      {
+        "key": "wang1968",
+        "doi": "10.1017/s0022112068000583",
+        "crossref_url": "https://api.crossref.org/works/10.1017/s0022112068000583",
+        "openalex_url": null,
+        "title": "On high-frequency oscillatory viscous flows",
+        "authors": [
+          "Chang-Yi Wang"
+        ],
+        "journal": "Journal of Fluid Mechanics",
+        "volume": "32",
+        "issue": "1",
+        "pages": "55-68",
+        "year": 1968,
+        "historical_citation": null,
+        "note": null,
+        "quote": "The equations governing high-frequency oscillatory viscous flows are investigated through the separation of the steady and the unsteady parts. All Reynolds number ranges are studied and the orders of magnitude of the steady streaming produced by the Reynolds stresses are established.The oscillating circular cylinder at low Reynolds numbers is studied through the method of inner and outer expansions. Steady recirculating cells exist near the cylinder. The results compare very well with experiments. Analytic expressions for the streamfunction and the drag coefficient are obtained.The oscillating flow towards an infinite plate is investigated in detail. The steady streaming is caused by the steady component of the Reynolds stress. The pressure gradient always causes reverse flow near the solid boundary.",
+        "quote_source": "crossref_abstract",
+        "quote_is_abstract": true,
+        "quantitative_dialogue": {
+          "leading_asymptote_formula": "C_I ~ 1 + sqrt(8/pi)*beta^(-1/2)",
+          "leading_asymptote_value": 1.159576912160573,
+          "leading_asymptote_rel_diff_vs_exact": 5.0653079392389416e-05,
+          "exact_correction_times_sqrt_beta": 1.596356512772834,
+          "dialogue": "Wang's high-frequency inner/outer expansion yields the large-beta series; its leading term 1+sqrt(8/pi)/sqrt(beta)=1.1595769122 differs from the exact 1.1596356513 by only 5.874e-05 (0.0051%), and the exact correction scales as 1.5964*beta^(-1/2). At beta=100 this first-order boundary-layer correction is +15.96%, far below the measured +30.40% excess."
+        },
+        "quote_nonempty": true
+      },
+      {
+        "key": "honji1981",
+        "doi": "10.1017/s0022112081001894",
+        "crossref_url": "https://api.crossref.org/works/10.1017/s0022112081001894",
+        "openalex_url": null,
+        "title": "Streaked flow around an oscillating circular cylinder",
+        "authors": [
+          "H. Honji"
+        ],
+        "journal": "Journal of Fluid Mechanics",
+        "volume": "107",
+        "issue": null,
+        "pages": "509-520",
+        "year": 1981,
+        "historical_citation": null,
+        "note": null,
+        "quote": "When a circular cylinder oscillates transversely in water at rest, a three-dimensional streaming flow streaked with the chains of separated dye sheets is produced over a certain range of amplitude of the oscillation. This paper reports observations of this three-dimensional flow instability.",
+        "quote_source": "crossref_abstract",
+        "quote_is_abstract": true,
+        "quantitative_dialogue": {
+          "paper_phenomenon": "3-D streaked flow instability of an oscillating cylinder",
+          "our_solver_dimension": 2,
+          "dialogue": "Honji reports a 3-D streaming instability for a transversely oscillating cylinder. Our D2Q9 domain is strictly 2-D, so this 3-D instability cannot be represented; it can affect drag/higher harmonics but not by adding a 2-D in-phase potential force, so it is not a candidate explanation for the +30.4% in-phase excess."
+        },
+        "quote_nonempty": true
+      },
+      {
+        "key": "zick1982",
+        "doi": "10.1017/s0022112082000627",
+        "crossref_url": "https://api.crossref.org/works/10.1017/s0022112082000627",
+        "openalex_url": null,
+        "title": "Stokes flow through periodic arrays of spheres",
+        "authors": [
+          "A. A. Zick",
+          "G. M. Homsy"
+        ],
+        "journal": "Journal of Fluid Mechanics",
+        "volume": "115",
+        "issue": null,
+        "pages": "13-26",
+        "year": 1982,
+        "historical_citation": null,
+        "note": null,
+        "quote": "We treat the problem of slow flow through a periodic array of spheres. Our interest is in the drag force exerted on the array, and hence the permeability of such arrays. It is shown to be convenient to formulate the problem as a set of two-dimensional integral equations for the unknown surface stress vector, thus lowering the dimension of the problem. This set is solved numerically to obtain the drag as a function of particle concentration and packing characteristics. Results are given over the full concentration range for simple cubic, body-centred cubic and face-centred cubic arrays and these agree well with previous limited experimental, asymptotic and numerical results.",
+        "quote_source": "crossref_abstract",
+        "quote_is_abstract": true,
+        "quantitative_dialogue": {
+          "box_ladder_measured_C_I_box8": 1.283314366614132,
+          "box_ladder_measured_C_I_box12": 1.5121480189697913,
+          "box8_rel_change_pct": -15.133019352930873,
+          "potential_c_a_raw_box8": 1.0200836315892852,
+          "potential_c_a_raw_box12": 1.033950385954584,
+          "potential_box8_rel_change_pct": -1.3411431103143785,
+          "box8_error_vs_ref_pct": 10.668710470345985,
+          "dialogue": "Periodic arrays alter the hydrodynamic force (Zick & Homsy). In our box ladder the LBM C_I falls -15.13% from box=12D (1.512148) to box=8D (1.283314), while the same-mask potential coefficient changes only -1.34% (1.033950 -> 1.020084). Even box=8D remains 10.67% above the exact Stokes reference, so periodic images cannot explain the +30.40% excess."
+        },
+        "quote_nonempty": true
+      },
+      {
+        "key": "bearman1985",
+        "doi": "10.1017/s0022112085001562",
+        "crossref_url": "https://api.crossref.org/works/10.1017/s0022112085001562",
+        "openalex_url": null,
+        "title": "Forces on cylinders in viscous oscillatory flow at low Keulegan-Carpenter numbers",
+        "authors": [
+          "P. W. Bearman",
+          "M. J. Downie",
+          "J. M. R. Graham",
+          "E. D. Obasaju"
+        ],
+        "journal": "Journal of Fluid Mechanics",
+        "volume": "154",
+        "issue": null,
+        "pages": "337-356",
+        "year": 1985,
+        "historical_citation": null,
+        "note": null,
+        "quote": "This paper presents a comparison between theory and experiment for the in-line forces on cylinders of general cross-section in planar oscillatory flows of small amplitude. The theoretical analysis evaluates corrections to the standard inviscid inertial force at low Keulegan-Carpenter numbers which arise from the presence of viscous laminar boundary layers and from the development of vortex shedding. The boundary-layer contribution due to both skin friction and displacement effects is calculated to first order in the Stokes parameter β−½. The contribution to the in-line force from separation and vortex shedding, for which the results presented only apply to sharp-edged bodies, is taken from previous work on vortex shedding from isolated edges using the discrete vortex modelling technique. The resulting force has components both in phase with the fluid acceleration (inertia) and in phase with the velocity (drag).The theoretical results are compared to measurements taken in a [xcup ]-tube water channel on a number of cylinders of different cross-section including circular cylinders and sharp-edged sections. The comparisons suggest that the theory is valid for Keulegan–Carpenter numbers below about 3 and for moderately high values of the β parameter.",
+        "quote_source": "crossref_abstract",
+        "quote_is_abstract": true,
+        "quantitative_dialogue": {
+          "boundary_layer_perturbation_order": "beta^(-1/2)",
+          "coefficient_of_beta_minus_half_from_exact": 1.596356512772834,
+          "validity_range_quoted": "Keulegan-Carpenter numbers below about 3 and moderately high beta",
+          "our_KC_nominal": 1.0,
+          "our_KC_in_stated_range": true,
+          "measured_excess_over_exact_pct": 30.402554240237272,
+          "dialogue": "Bearman et al. evaluate the laminar boundary-layer correction to first order in beta^(-1/2) and state validity for KC below about 3. Our KC=1 lies in that range; the exact Stokes correction (C_I-1)*sqrt(beta)=1.5964 confirms the beta^(-1/2) order. The measured excess 30.40% is 2.21x the whole first-order correction, so boundary-layer physics alone cannot explain it."
+        },
+        "quote_nonempty": true
+      },
+      {
+        "key": "sarpkaya1986",
+        "doi": "10.1017/s0022112086002999",
+        "crossref_url": "https://api.crossref.org/works/10.1017/s0022112086002999",
+        "openalex_url": null,
+        "title": "Force on a circular cylinder in viscous oscillatory flow at low Keulegan—Carpenter numbers",
+        "authors": [
+          "Turgut Sarpkaya"
+        ],
+        "journal": "Journal of Fluid Mechanics",
+        "volume": "165",
+        "issue": null,
+        "pages": "61-71",
+        "year": 1986,
+        "historical_citation": null,
+        "note": null,
+        "quote": "This paper presents the in-line force coefficients for circular cylinders in planar oscillatory flows of small amplitude. The results are compared with the theoretical predictions of Stokes (1851) and Wang (1968). For two-dimensional, attached- and laminar-flow conditions the data are, as expected, in good agreement with the Stokes–Wang analysis. The oscillatory viscous flow becomes unstable to axially periodic vortices above a critical Keulegan–Carpenter number K ( K = U m T / D , U m = the maximum velocity in a cycle, T = the period of flow oscillation, and D = the diameter of the circular cylinder) for a given β (β = Re / K = D 2 / vT , Re = U m D / v , and v = the kinematic viscosity of fluid) as shown experimentally by Honji (1981) and theoretically by Hall (1984). The present investigation has shown that the Keulegan—Carpenter number at which the drag coefficient Cd deviates rather abruptly from the Stokes—Wang prediction nearly corresponds to the critical K at which the vortical instability occurs.",
+        "quote_source": "crossref_abstract",
+        "quote_is_abstract": true,
+        "quantitative_dialogue": {
+          "conventions_quoted": "K = U_m*T/D; beta = Re/K = D^2/(nu*T)",
+          "our_KC_formula": "KC = U0*T/D",
+          "our_beta_formula": "beta = D^2/(nu*T)",
+          "identity_Re_equals_KC_times_beta_nominal": 100.0,
+          "our_KC_nominal": 1.0,
+          "our_beta_nominal": 100.0,
+          "dialogue": "Sarpkaya uses exactly our similarity numbers (K=U_m*T/D, beta=Re/K=D^2/(nu*T); nominal Re=100.0=KC*beta=1.0*100.0) and reports that attached laminar 2-D data agree with the Stokes-Wang analysis. Our nominal point (KC=1, beta=100) is in that attached low-KC regime, so the Stokes reference choice is consistent; the 30.40% excess must be sought in solver/finite-Re/confinement effects."
+        },
+        "quote_nonempty": true
+      },
+      {
+        "key": "ladd1994",
+        "doi": "10.1017/s0022112094001771",
+        "crossref_url": "https://api.crossref.org/works/10.1017/s0022112094001771",
+        "openalex_url": null,
+        "title": "Numerical simulations of particulate suspensions via a discretized Boltzmann equation. Part 1. Theoretical foundation",
+        "authors": [
+          "Anthony J. C. Ladd"
+        ],
+        "journal": "Journal of Fluid Mechanics",
+        "volume": "271",
+        "issue": null,
+        "pages": "285-309",
+        "year": 1994,
+        "historical_citation": null,
+        "note": null,
+        "quote": "A new and very general technique for simulating solid–fluid suspensions is described; its most important feature is that the computational cost scales linearly with the number of particles. The method combines Newtonian dynamics of the solid particles with a discretized Boltzmann equation for the fluid phase; the many-body hydrodynamic interactions are fully accounted for, both in the creeping-flow regime and at higher Reynolds numbers. Brownian motion of the solid particles arises spontaneously from stochastic fluctuations in the fluid stress tensor, rather than from random forces or displacements applied directly to the particles. In this paper, the theoretical foundations of the technique are laid out, illustrated by simple analytical and numerical examples; in a companion paper (Part 2), extensive numerical tests of the method, for stationary flows, time-dependent flows, and finite-Reynolds-number flows, are reported.",
+        "quote_source": "crossref_abstract",
+        "quote_is_abstract": true,
+        "quantitative_dialogue": {
+          "our_E1_formula": "F = 2 * sum_{fluid->solid links} c_q f_q(x_solid)",
+          "budget_audit_max_rel_diff": 0.0021784148767367705,
+          "budget_audit_arms": {
+            "D8": 0.0021784148767367705,
+            "D12": 0.0017071986770226105
+          },
+          "dialogue": "Ladd's momentum-exchange coupling is the method implemented by E1 (2*c_q*f_q over fluid-to-solid links). The independent discrete momentum budget F=a(t)*N_fluid-dP/dt agrees with E1 to 0.218% (D=8) and 0.171% (D=12) in the headline cosine coefficient, so the force integration factor/sign/units are self-consistent; the 30.40% gap is not an estimator bookkeeping error."
+        },
+        "quote_nonempty": true
+      },
+      {
+        "key": "guo2002",
+        "doi": "10.1103/physreve.65.046308",
+        "crossref_url": "https://api.crossref.org/works/10.1103/physreve.65.046308",
+        "openalex_url": "https://api.openalex.org/works/https://doi.org/10.1103/physreve.65.046308?mailto=agent@example.org",
+        "title": "Discrete lattice effects on the forcing term in the lattice Boltzmann method",
+        "authors": [
+          "Zhaoli Guo",
+          "Chuguang Zheng",
+          "Baochang Shi"
+        ],
+        "journal": "Physical Review E",
+        "volume": "65",
+        "issue": "4",
+        "pages": null,
+        "year": 2002,
+        "historical_citation": null,
+        "note": null,
+        "quote": "We show that discrete lattice effects must be considered in the introduction of a force into the lattice Boltzmann equation. A representation of the forcing term is then proposed. With the representation, the Navier-Stokes equation is derived from the lattice Boltzmann equation through the Chapman-Enskog expansion. Several other existing force treatments are also examined.",
+        "quote_source": "openalex_abstract",
+        "quote_is_abstract": true,
+        "quantitative_dialogue": {
+          "our_forcing": "second-order Guo source tensorlbm.boussinesq.apply_guo_forcing",
+          "D12_exact_momentum_vs_bgk_C_I_abs_diff": 2.6245101647504043e-09,
+          "dialogue": "Guo et al. show that discrete lattice effects must be included in the forcing term. Our implementation uses that source applied to fluid nodes only; the exact-momentum Guo control changes D=12 C_I by 2.625e-09, so forcing/unit implementation is excluded as the cause of the 30.40% excess."
+        },
+        "quote_nonempty": true
+      },
+      {
+        "key": "rashid2010",
+        "doi": "10.1007/s10665-010-9395-7",
+        "crossref_url": "https://api.crossref.org/works/10.1007/s10665-010-9395-7",
+        "openalex_url": "https://api.openalex.org/works/https://doi.org/10.1007/s10665-010-9395-7?mailto=agent@example.org",
+        "title": "Oscillating cylinder in viscous fluid: calculation of flow patterns and forces",
+        "authors": [
+          "Farah Rashid",
+          "Magnus Vartdal",
+          "John Grue"
+        ],
+        "journal": "Journal of Engineering Mathematics",
+        "volume": "70",
+        "issue": "1-3",
+        "pages": "281-295",
+        "year": 2011,
+        "historical_citation": null,
+        "note": null,
+        "quote": "Laminar and large-eddy-simulation (LES) calculations with the dynamic Smagorinsky model evaluate the flow and force on an oscillating cylinder of diameter D = 2R in otherwise calm fluid, for β = D 2/νT in the range 197–61400 and Keulegan–Carpenter number K = U m T/D in the range 0.5–8 (ν kinematic viscosity, T oscillation period, U m maximal velocity). Calculations resolving the streakline patterns of the Honji instability exemplify the local flow structures in the cylinder boundary layer (β ~ 197–300, K ~ 2) but show that the drag and inertia force are not affected by the instability. The present force calculations conform with the classical Stokes–Wang solution for all cases below flow separation corresponding to K < 2 (with β < 61400). The LES calculations of flow separation and vortical flow resolve the flow physics containing a large range of motion scales; it is shown that the energy in the temporal turbulent fluctuations (in fixed points) are resolved. Accurate calculation of the flow separation occurring for K > 2 has strong implication for the force on the cylinder. Present calculations of the force coefficients for K up to 4 and β = 11240 are in agreement with experiments by Otter (Appl Ocean Res 12:153–155, 1990). Drag coeffients when flow separation occurs are smaller than found in U-tube experiments. Inertia coefficients show strong decline for large K (up to 8) and moderate β = 1035 but is close to unity for K = 4 and β = 11240. The finest grid has 2.2 × 106 cells, finest radial Δr/R = 0.0002, number of points along the cylinder circumference of 180, Δz/R = 0.044 and a time step of 0.0005T.",
+        "quote_source": "openalex_abstract",
+        "quote_is_abstract": true,
+        "quantitative_dialogue": {
+          "paper_beta_range": [
+            197.0,
+            61400.0
+          ],
+          "paper_KC_range": [
+            0.5,
+            8.0
+          ],
+          "our_beta_nominal": 100.0,
+          "our_KC_nominal": 1.0,
+          "our_beta_below_paper_range": true,
+          "our_KC_in_paper_range": true,
+          "dialogue": "Rashid et al. (beta=197-61400, K=0.5-8) report force calculations conforming to the classical Stokes-Wang solution for all K<2 below separation. Our K=1 satisfies K<2, but beta=100 sits below their lower bound 197 by a factor 2; the reference remains applicable in trend but our point is outside their verified parameter box."
+        },
+        "quote_nonempty": true
+      }
+    ]
+  },
+  "anchors": {
+    "arm_case": "src/tensorlbm/oscillatory_cylinder_inertia.py:80",
+    "run_arm": "src/tensorlbm/oscillatory_cylinder_inertia.py:363",
+    "period_from_kc": "src/tensorlbm/oscillatory_cylinder_inertia.py:370",
+    "omega": "src/tensorlbm/oscillatory_cylinder_inertia.py:371",
+    "a0": "src/tensorlbm/oscillatory_cylinder_inertia.py:372",
+    "nu_beta": "src/tensorlbm/oscillatory_cylinder_inertia.py:373",
+    "beta_halfway_metric": "src/tensorlbm/oscillatory_cylinder_inertia.py:469",
+    "kc_halfway_metric": "src/tensorlbm/oscillatory_cylinder_inertia.py:468",
+    "geometry_readout": "src/tensorlbm/oscillatory_cylinder_inertia.py:119",
+    "circle_mask": "src/tensorlbm/oscillatory_cylinder_inertia.py:110",
+    "interior_nodes": "src/tensorlbm/oscillatory_cylinder_inertia.py:147",
+    "interior_zeroed": "src/tensorlbm/oscillatory_cylinder_inertia.py:414",
+    "body_force_fluid_only": "src/tensorlbm/oscillatory_cylinder_inertia.py:403",
+    "solid_restore_after_forcing": "src/tensorlbm/oscillatory_cylinder_inertia.py:406",
+    "harmonic_decompose": "src/tensorlbm/oscillatory_cylinder_inertia.py:221",
+    "inertia_coefficient": "src/tensorlbm/oscillatory_cylinder_inertia.py:264",
+    "stokes_coefficients": "src/tensorlbm/oscillatory_cylinder_inertia.py:292",
+    "k_mapping": "src/tensorlbm/oscillatory_cylinder_inertia.py:329",
+    "delta_mapping": "src/tensorlbm/oscillatory_cylinder_inertia.py:328",
+    "wet_node_exchange": "src/tensorlbm/momentum_exchange.py:795",
+    "wet_node_factor_2": "src/tensorlbm/momentum_exchange.py:266",
+    "guo_forcing": "src/tensorlbm/boussinesq.py:112",
+    "potential_added_mass": "src/tensorlbm/fsi_added_mass.py:811"
+  },
+  "source_files_sha256": {
+    "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/case.json": "5b81030d46a14b3ea834bad7c5c2c9a2a36464b64d887d1ff70639b9110f4b10",
+    "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/verdict.json": "572e151cd84a34d9e1fbb85f1476eb5a1e1346e7d517fabfaf9fb67e1c107889",
+    "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/run.py": "e4693bbd351702f58021776b292bf4b640776482103ff428c1983a49f2eb0ab5",
+    "src/tensorlbm/oscillatory_cylinder_inertia.py": "3f284f499b651f5f213b2806c3383ccba1cb2aa8db6da23c028cc811d731e48f",
+    "src/tensorlbm/momentum_exchange.py": "2f91ef3e6fef91568cccd1e16cb1f04139d27fc5fef170cdff8ce01dd8018342",
+    "docs/m33584/summary.json": "572e151cd84a34d9e1fbb85f1476eb5a1e1346e7d517fabfaf9fb67e1c107889",
+    "docs/m33584/reference_check.json": "a94c1685a73c878341e33317745ef04f71235c7decd3f604b8985da318b5f06c"
+  },
+  "no_reference_or_tolerance_change": {
+    "benchmark_reference_untouched": true,
+    "benchmark_tolerance_untouched": true,
+    "verdict_unchanged": true
+  },
+  "limitations": [
+    "Production D=24 trace is not tracked in this checkout; the momentum-budget cross-check is run at D=8 (12.1 s) and D=12 (26.1 s) on the same code path, not D=24.",
+    "Exact unsteady Stokes is linear, unbounded and small-KC; the production point Re=100, KC=1, beta=100 and the periodic box are outside its strict assumptions, so its value cannot by itself diagnose the solver gap.",
+    "Staircase geometry: D_input=24, D_area=23.8833, D_halfway=24.7730; the 3.72% area-to-halfway diameter split is 7.59% in C_I (D^2 scaling), so the geometry convention alone shifts C_I by ~7.6%.",
+    "First-harmonic fit residual on the production force trace is 0.1515 (15.1% of signal std) and the window sensitivity range is 1.5065-1.5518; the linear-response decomposition is therefore only approximate at KC=1.",
+    "Literature quotes are Crossref/OpenAlex abstract/title strings fetched on 2026-12-20 (data/literature_records.json); original PDFs were not available offline. The Stokes (1851) record has a title-only quote plus the formula anchor.",
+    "Periodic box confinement changes both the measured C_I and the potential reference; no closed-form periodic-image correction was adopted (the same-mask/domain potential solve is reported instead).",
+    "No reference, tolerance, geometry convention or fit window was modified to alter the FAIL verdict."
+  ],
+  "criteria": {
+    "1_reference_independent_recompute_consistent": {
+      "pass": true,
+      "exact_C_I_beta100": 1.1596356512772834,
+      "n_independent_methods": 4,
+      "max_abs_diff_across_methods": 6.777814624789453e-17,
+      "agreement_threshold": 1e-12,
+      "evidence": "reference_recomputation"
+    },
+    "2_every_convention_has_formula_and_anchor": {
+      "pass": true,
+      "conventions": [
+        "period_T",
+        "omega",
+        "a0",
+        "nu_tau_Ma",
+        "beta",
+        "stokes_k_and_layer",
+        "KC",
+        "Reynolds",
+        "diameter",
+        "box",
+        "fit_window_harmonic_model"
+      ],
+      "n_resolvable_anchors": 23,
+      "evidence": "conventions + geometry_recompute + anchors"
+    },
+    "3_literature_ge_5_with_quote": {
+      "pass": true,
+      "n_items": 10,
+      "n_with_quote": 10,
+      "n_abstract_quotes": 9,
+      "n_with_quantitative_dialogue": 10,
+      "min_required": 5,
+      "evidence": "literature.items + data/literature_records.json"
+    },
+    "4_evidence_pack_machine_check_100pct": {
+      "pass": true,
+      "passed": 23,
+      "total": 23,
+      "pass_fraction": 1.0,
+      "status": "PASS_100",
+      "evidence": "data/evidence_pack_check.json + evidence_pack.md"
+    }
+  }
+}
