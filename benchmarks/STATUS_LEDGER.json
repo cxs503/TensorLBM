@@ -529,6 +529,18 @@
    "validation_status_json": true
   },
   {
+   "case": "rti3d_yin2026",
+   "dir": "benchmarks/pending/rti3d_yin2026",
+   "index_class": "fail",
+   "index_rows": 1,
+   "machine": "fail",
+   "machine_key": "verified",
+   "machine_source": "benchmarks/pending/rti3d_yin2026/result.json",
+   "readme": true,
+   "result_json": true,
+   "validation_status_json": false
+  },
+  {
    "case": "scalar_dispersion_mach",
    "dir": "benchmarks/pending/scalar_dispersion_mach",
    "index_class": null,
@@ -782,15 +794,15 @@
   }
  ],
  "counts": {
-  "advertised_pending": 65,
+  "advertised_pending": 66,
   "advertised_verified": 94,
-  "pending_dirs": 65,
-  "pending_index_rows": 37,
-  "pending_machine_fail": 20,
+  "pending_dirs": 66,
+  "pending_index_rows": 38,
+  "pending_machine_fail": 21,
   "pending_machine_pass": 1,
   "pending_machine_unknown": 44,
-  "pending_with_readme": 52,
-  "pending_with_result_json": 31,
+  "pending_with_readme": 53,
+  "pending_with_result_json": 32,
   "status_md_verified_rows": 39,
   "verified_dirs": 94
  },
@@ -1053,6 +1065,13 @@
    "lineno": 63,
    "status_raw": "❌",
    "target": "phasefield_water_entry/"
+  },
+  {
+   "case": "rti3d_yin2026",
+   "class": "fail",
+   "lineno": 64,
+   "status_raw": "❌",
+   "target": "rti3d_yin2026/"
   }
  ],
  "schema": 1,

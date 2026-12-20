@@ -61,8 +61,9 @@ README 记录：物理问题、计算结果现状、不达标清单、根因/诊
 | [droplet_impact_2d_pool](droplet_impact_2d_pool/) | ⚠️ | 首次液桥已复现，外部动态误差待测 | 对齐实验几何和撞击参数，比较气穴深度曲线并加密 | 待定 |
 | [droplet_impact_3d_pool](droplet_impact_3d_pool/) | ❌ | 单滴实验 18 点，已计算增长、峰值与回缩误差 | 补足网格、边界与气穴增长/回缩精度 | 待定 |
 | [phasefield_water_entry](phasefield_water_entry/) | ❌ | 4° 楔体第 141 步出现非有限力，未达到测窗 | 修复稳定性，对齐半楔压力口径并完成两档网格 | 待定 |
+| [rti3d_yin2026](rti3d_yin2026/) | ❌ | SC 起动门失败；CAC/HCH 对照 CPU 初测通过，非论文复现 | CUDA 预检、原模型参数锁、外部对比与网格收敛 | 待 GPU 测速 |
 
-**统计**：🟡 4 · 🔵 1 · ⚠️ 3 · ⛔ 1 · ❌ 21（共 30）
+**历史人工表统计（当前以机器台账为准）**：🟡 4 · 🔵 1 · ⚠️ 3 · ⛔ 1 · ❌ 21（共 30）
 
 **范围**：本表覆盖 30 案。marine sweep 线五案（dtmb5415_resistance、
 kcs_resistance、propeller_openwater、series60_resistance、
@@ -403,7 +404,7 @@ forchheimer/fibrous 的参考类裁决。
 <!-- STATUS_LEDGER:BEGIN -->
 ### 机器台账（自动生成，勿手改；`python benchmarks/status_ledger.py --write`）
 
-pending 目录 **65** · 已登记行 **37** · 带 result.json **31** · 机器判决 pass/fail/unknown = **1/20/44**
+pending 目录 **66** · 已登记行 **38** · 带 result.json **32** · 机器判决 pass/fail/unknown = **1/21/44**
 
 违规：hard **0** · soft **15**（hard 阻断 CI，soft 为已披露存量债，逐条列在下表/JSON）
 
@@ -473,6 +474,7 @@ pending 目录 **65** · 已登记行 **37** · 带 result.json **31** · 机器
 | `rayleigh_benard` | yes | yes | fail (`verified`) | 1 | fail |
 | `rayleigh_taylor` | yes | **no** | unknown | 1 | fail |
 | `rayleigh_taylor_rt` | **no** | **no** | fail (`status`) | 0 | **unregistered** |
+| `rti3d_yin2026` | yes | yes | fail (`verified`) | 1 | fail |
 | `scalar_dispersion_mach` | yes | **no** | unknown | 0 | **unregistered** |
 | `series60_resistance` | **no** | **no** | unknown | 0 | **unregistered** |
 | `ship_resistance_closure` | yes | **no** | unknown | 1 | fail |
