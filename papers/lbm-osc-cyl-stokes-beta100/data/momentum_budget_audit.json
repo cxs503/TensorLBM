@@ -1,0 +1,142 @@
+{
+  "arms": [
+    {
+      "C_I_E1_halfway": 1.4830887547118112,
+      "C_I_budget_halfway": 1.479857972105026,
+      "C_I_budget_vs_E1_rel": 0.0021784148767367705,
+      "E1_harmonic": {
+        "F_cos": 0.11927707485246108,
+        "F_sin": 0.014351180270898016,
+        "resid_rel": 0.16475106195267078
+      },
+      "E2_traction_halfway_C_I": 1.6090562474740029,
+      "achieved": {
+        "KC_halfway": 0.8773072245971574,
+        "Re_halfway": 111.70222512389537,
+        "U_amp_box_mean": 0.03959740781511265,
+        "U_resid_rel": 0.0012101030239200234,
+        "a0_measured": 0.0012439892549315698,
+        "a0_nominal": 0.0012566370614359175,
+        "a0_over_nominal": 0.9899351953778163,
+        "beta_halfway": 127.32395447351625
+      },
+      "balance_harmonic": {
+        "cos": 0.00025983495431060484,
+        "cos_over_F_cos": 0.0021784148767230067,
+        "sin": -0.001869751010334524
+      },
+      "balance_pointwise": {
+        "max_abs": 0.0030137050531606757,
+        "max_over_F_rms": 0.03498108538769479,
+        "rms": 0.0014553892441092299,
+        "rms_over_F_rms": 0.016893191112754596
+      },
+      "case": {
+        "D": 8,
+        "KC": 1.0,
+        "T_steps": 199.99999999999997,
+        "a0": 0.0012566370614359175,
+        "beta": 100.0,
+        "box": 12.0,
+        "measure_window": [
+          300.0,
+          899.9999999999999
+        ],
+        "n_fluid": 9164,
+        "n_steps": 900,
+        "nx": 96,
+        "omega": 0.031415926535897934,
+        "u0": 0.04
+      },
+      "geometry": {
+        "D_area": 8.136857890256438,
+        "D_halfway": 9.0270333367641,
+        "n_solid": 52.0,
+        "perimeter_cells": 24.0
+      },
+      "momentum_budget_harmonic": {
+        "F_cos_budget": 0.11901723989814883,
+        "body_force_cos": 11.515822030998738,
+        "body_force_sin": 4.842021989301388e-16,
+        "dP_discrete_cos": 11.396804791100589,
+        "dP_discrete_sin": -0.016220931281228836
+      },
+      "wall_s": 12.129425287246704
+    },
+    {
+      "C_I_E1_halfway": 1.4975337174977699,
+      "C_I_budget_halfway": 1.494977129916461,
+      "C_I_budget_vs_E1_rel": 0.0017071986770226105,
+      "E1_harmonic": {
+        "F_cos": 0.16309421874699223,
+        "F_sin": 0.02436947785768409,
+        "resid_rel": 0.15627095583570094
+      },
+      "E2_traction_halfway_C_I": 1.6688638621715934,
+      "achieved": {
+        "KC_halfway": 0.92414084211075,
+        "Re_halfway": 106.22558781974583,
+        "U_amp_box_mean": 0.03963178606753913,
+        "U_resid_rel": 0.0010496651620494272,
+        "a0_measured": 0.0008300461863894882,
+        "a0_nominal": 0.0008377580409572781,
+        "a0_over_nominal": 0.9907946516884782,
+        "beta_halfway": 114.94523667747997
+      },
+      "balance_harmonic": {
+        "cos": 0.00027843423448805304,
+        "cos_over_F_cos": 0.001707198677103249,
+        "sin": -0.0017051214902606628
+      },
+      "balance_pointwise": {
+        "max_abs": 0.002530601843267921,
+        "max_over_F_rms": 0.021430191680273283,
+        "rms": 0.0013235588162322479,
+        "rms_over_F_rms": 0.011208447985378983
+      },
+      "case": {
+        "D": 12,
+        "KC": 1.0,
+        "T_steps": 300.0,
+        "a0": 0.0008377580409572781,
+        "beta": 100.0,
+        "box": 12.0,
+        "measure_window": [
+          450.0,
+          1350.0
+        ],
+        "n_fluid": 20624,
+        "n_steps": 1350,
+        "nx": 144,
+        "omega": 0.020943951023931952,
+        "u0": 0.04
+      },
+      "geometry": {
+        "D_area": 11.941642642883693,
+        "D_halfway": 12.865501965161373,
+        "n_solid": 112.0,
+        "perimeter_cells": 36.0
+      },
+      "momentum_budget_harmonic": {
+        "F_cos_budget": 0.16281578451251733,
+        "body_force_cos": 17.277921836702895,
+        "body_force_sin": 7.047923417945312e-15,
+        "dP_discrete_cos": 17.115106052190377,
+        "dP_discrete_sin": -0.026074599347938036
+      },
+      "wall_s": 26.104020357131958
+    }
+  ],
+  "created_utc": "2026-12-20T20:24:05.159424+00:00",
+  "equation": "F_wall(t) = a(t)*N_fluid - dP_f/dt, P_f = sum_fluid rho*u_x",
+  "mission_id": 33635,
+  "note": "Short local audit runs (D=8,12; box=12D; KC=1; beta=100) on the same run_arm code path; production D=24 is not rerun.",
+  "schema": "t1_momentum_budget_audit/v1",
+  "summary": {
+    "D_audited": [
+      8,
+      12
+    ],
+    "max_C_I_budget_vs_E1_rel": 0.0021784148767367705
+  }
+}

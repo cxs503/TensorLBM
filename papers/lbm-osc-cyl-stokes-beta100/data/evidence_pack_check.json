@@ -1,0 +1,129 @@
+{
+  "schema": "t1_evidence_pack_check/v1",
+  "mission_id": 33635,
+  "generated_utc": "2026-12-20T20:35:36.892686+00:00",
+  "audit_file": "papers/lbm-osc-cyl-stokes-beta100/data/t1_reference_audit.json",
+  "evidence_pack_file": "papers/lbm-osc-cyl-stokes-beta100/evidence_pack.md",
+  "total": 23,
+  "passed": 23,
+  "failed": 0,
+  "pass_fraction": 1.0,
+  "status": "PASS_100",
+  "checks": [
+    {
+      "name": "artifact_audit_json_exists",
+      "pass": true,
+      "detail": "papers/lbm-osc-cyl-stokes-beta100/data/t1_reference_audit.json"
+    },
+    {
+      "name": "artifact_evidence_pack_exists",
+      "pass": true,
+      "detail": "30397 bytes"
+    },
+    {
+      "name": "reference_fresh_scipy_matches_json",
+      "pass": true,
+      "detail": "fresh=1.159635651277283 json=1.159635651277283"
+    },
+    {
+      "name": "reference_four_way_agreement",
+      "pass": true,
+      "detail": "max_diff=6.777814624789453e-17"
+    },
+    {
+      "name": "declared_rounding_consistent",
+      "pass": true,
+      "detail": "rel=3.074351607263512e-05"
+    },
+    {
+      "name": "conventions_have_formula",
+      "pass": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "convention_anchors_resolve",
+      "pass": true,
+      "detail": "bad=[]; anchor_mentions=19; files=2"
+    },
+    {
+      "name": "code_anchors_resolve",
+      "pass": true,
+      "detail": "n=23"
+    },
+    {
+      "name": "geometry_recompute_matches_verdict",
+      "pass": true,
+      "detail": "D_area_diff=0.0, D_half_diff=0.0"
+    },
+    {
+      "name": "beta_kc_a0_recompute_matches_verdict",
+      "pass": true,
+      "detail": "dbeta=0.0, dKC=1.1102230246251565e-16"
+    },
+    {
+      "name": "harmonic_synthetic_checks_pass",
+      "pass": true,
+      "detail": "max_err=3.3306690738754696e-16, orth=3.947459643111668e-18"
+    },
+    {
+      "name": "estimator_identity_checks_pass",
+      "pass": true,
+      "detail": "wet_legacy=1.7763568394002505e-15, same_mask_rel=0.5582218095319812"
+    },
+    {
+      "name": "momentum_budget_audit_consistent",
+      "pass": true,
+      "detail": "max_rel=0.002178"
+    },
+    {
+      "name": "error_table_arithmetic_and_verdict_source",
+      "pass": true,
+      "detail": "rows=12"
+    },
+    {
+      "name": "literature_at_least_5_with_quotes",
+      "pass": true,
+      "detail": "items=10, abstracts=9, with_quote=10"
+    },
+    {
+      "name": "literature_quotes_match_records_json",
+      "pass": true,
+      "detail": "records=10"
+    },
+    {
+      "name": "evidence_pack_required_sections",
+      "pass": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "evidence_pack_numbers_from_json",
+      "pass": true,
+      "detail": "missing_key=[], missing_rows=[]"
+    },
+    {
+      "name": "evidence_pack_figures_exist",
+      "pass": true,
+      "detail": "figures=['fig1_reference_curve.png', 'fig2_geometry_conventions.png', 'fig3_error_budget.png', 'fig4_momentum_budget.png']"
+    },
+    {
+      "name": "error_judgment_explicit",
+      "pass": true,
+      "detail": "headline_rel_err_pct=30.4026"
+    },
+    {
+      "name": "benchmark_source_files_unchanged",
+      "pass": true,
+      "detail": "n=7"
+    },
+    {
+      "name": "no_reference_or_tolerance_change",
+      "pass": true,
+      "detail": "{'benchmark_reference_untouched': True, 'benchmark_tolerance_untouched': True, 'verdict_unchanged': True}"
+    },
+    {
+      "name": "no_forbidden_report_reference",
+      "pass": true,
+      "detail": "checked evidence_pack.md and audit json"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": 35274,
+  "title": "W97 T1 振荡圆柱 Stokes 审计：C_I=1.512148 vs 1.1596（30.40%，honest FAIL 维持）",
+  "mission_id": 33635,
+  "status": "published",
+  "created_at": "2026-12-20T20:34:43.148675+00:00",
+  "figures": 4,
+  "ownership": {
+    "mission_id": 33635,
+    "owner": "1",
+    "bypass": null,
+    "figures_checked": 4
+  },
+  "readback_ok": true,
+  "readback_report_id": 35274,
+  "readback_checks": [
+    {
+      "field": "markdown",
+      "ok": true,
+      "expected_digest": "0cf1fadf2701398bbc9a88e3b6b3a9590084344a4be5418c519fdf937c828478",
+      "observed_digest": "0cf1fadf2701398bbc9a88e3b6b3a9590084344a4be5418c519fdf937c828478",
+      "code": "",
+      "detail": ""
+    },
+    {
+      "field": "figures",
+      "ok": true,
+      "expected_digest": "1aec8f589d24c031e934b55b64c18c1314bed01c3a888acba23915145887812c",
+      "observed_digest": "1aec8f589d24c031e934b55b64c18c1314bed01c3a888acba23915145887812c",
+      "code": "",
+      "detail": ""
+    },
+    {
+      "field": "mission_id",
+      "ok": true,
+      "expected_digest": "566a27f10fb73870840268c67f8b5eed6f23191bf64b7bbbf42e8d9e6a3e5313",
+      "observed_digest": "566a27f10fb73870840268c67f8b5eed6f23191bf64b7bbbf42e8d9e6a3e5313",
+      "code": "",
+      "detail": ""
+    }
+  ],
+  "ledger_ok": true
+}

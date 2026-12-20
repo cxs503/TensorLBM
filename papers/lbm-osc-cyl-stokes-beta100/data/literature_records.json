@@ -1,0 +1,216 @@
+{
+  "schema": "t1_literature_records/v1",
+  "retrieved_utc": "2026-12-20T20:23:11.620450+00:00",
+  "retrieval": "Crossref REST API works/{doi} for bibliographic fields and deposited abstracts; OpenAlex works/https://doi.org/{doi} abstract_inverted_index fallback; HTML tags stripped; no hand transcription.",
+  "n_items": 10,
+  "items": [
+    {
+      "key": "stokes1851",
+      "doi": "10.1017/cbo9780511702266.002",
+      "crossref_url": "https://api.crossref.org/works/10.1017/cbo9780511702266.002",
+      "openalex_url": "https://api.openalex.org/works/https://doi.org/10.1017/cbo9780511702266.002?mailto=agent@example.org",
+      "title": "On the Effect of the Internal Friction of Fluids on the Motion of Pendulums",
+      "authors": [],
+      "journal": "Mathematical and Physical Papers",
+      "volume": null,
+      "issue": null,
+      "pages": "1-10",
+      "year": 2009,
+      "historical_citation": "Stokes, G. G. (1851). On the effect of the internal friction of fluids on the motion of pendulums. Transactions of the Cambridge Philosophical Society, 9, 8-106.",
+      "note": "Crossref DOI resolves to the Cambridge Mathematical and Physical Papers reprint chapter.",
+      "quote": "On the Effect of the Internal Friction of Fluids on the Motion of Pendulums",
+      "quote_source": "title_only",
+      "quote_is_abstract": false
+    },
+    {
+      "key": "morison1950",
+      "doi": "10.2118/950149-g",
+      "crossref_url": "https://api.crossref.org/works/10.2118/950149-g",
+      "openalex_url": null,
+      "title": "The Force Exerted by Surface Waves on Piles",
+      "authors": [
+        "J.R. Morison",
+        "J.W. Johnson",
+        "S.A. Schaaf"
+      ],
+      "journal": "Journal of Petroleum Technology",
+      "volume": "2",
+      "issue": "05",
+      "pages": "149-154",
+      "year": 1950,
+      "historical_citation": null,
+      "note": null,
+      "quote": "The force exerted by unbroken surface waves on a cylindrical object, such asa pile, which extends from the bottom upward above the wave crest, is made upof two components, namely:A drag force proportional to the square of the velocity which may berepresented by a drag coefficient having substantially the same value as forsteady flow, andA virtual mass force proportional to the horizontal component of theaccelerative force exerted on the mass of water displaced by the pile. These relationships follow directly from wave theory and have been confirmedby measurements in the Fluid Mechanics Laboratory of the University ofCalifornia, Berkeley. The maximum force exerted by breakers or incipient breakers is impulsive innature, reaching a value much greater than that produced by unbroken waves butenduring for only a short time interval. This impulsive force represents theultimate development of the accelerative force and is produced by the steepwave front and large horizontal acceleration at the front of a breaker. Thisimpulsive force greatly exceeds the drag force computed from the particlevelocities of the breaker. The reader is cautioned that these preliminary results are applicable only tosingle piles without bracing and are likely to be modified somewhat wheremultiple piles are driven, one within the influence of the other or wheremultiple piles are connected by submerged bracing. This paper is essentially apreliminary report submitted at this time because of the current importance ofwave forces in the design of offshore structures. An extended series ofadditional experiments is planned for the near future. Theoretical Relationships For the sake of simplicity of treatment, the theory will be developed fromthe equations for waves of small amplitude. T.P.2846",
+      "quote_source": "crossref_abstract",
+      "quote_is_abstract": true
+    },
+    {
+      "key": "wang1968",
+      "doi": "10.1017/s0022112068000583",
+      "crossref_url": "https://api.crossref.org/works/10.1017/s0022112068000583",
+      "openalex_url": null,
+      "title": "On high-frequency oscillatory viscous flows",
+      "authors": [
+        "Chang-Yi Wang"
+      ],
+      "journal": "Journal of Fluid Mechanics",
+      "volume": "32",
+      "issue": "1",
+      "pages": "55-68",
+      "year": 1968,
+      "historical_citation": null,
+      "note": null,
+      "quote": "The equations governing high-frequency oscillatory viscous flows are investigated through the separation of the steady and the unsteady parts. All Reynolds number ranges are studied and the orders of magnitude of the steady streaming produced by the Reynolds stresses are established.The oscillating circular cylinder at low Reynolds numbers is studied through the method of inner and outer expansions. Steady recirculating cells exist near the cylinder. The results compare very well with experiments. Analytic expressions for the streamfunction and the drag coefficient are obtained.The oscillating flow towards an infinite plate is investigated in detail. The steady streaming is caused by the steady component of the Reynolds stress. The pressure gradient always causes reverse flow near the solid boundary.",
+      "quote_source": "crossref_abstract",
+      "quote_is_abstract": true
+    },
+    {
+      "key": "honji1981",
+      "doi": "10.1017/s0022112081001894",
+      "crossref_url": "https://api.crossref.org/works/10.1017/s0022112081001894",
+      "openalex_url": null,
+      "title": "Streaked flow around an oscillating circular cylinder",
+      "authors": [
+        "H. Honji"
+      ],
+      "journal": "Journal of Fluid Mechanics",
+      "volume": "107",
+      "issue": null,
+      "pages": "509-520",
+      "year": 1981,
+      "historical_citation": null,
+      "note": null,
+      "quote": "When a circular cylinder oscillates transversely in water at rest, a three-dimensional streaming flow streaked with the chains of separated dye sheets is produced over a certain range of amplitude of the oscillation. This paper reports observations of this three-dimensional flow instability.",
+      "quote_source": "crossref_abstract",
+      "quote_is_abstract": true
+    },
+    {
+      "key": "zick1982",
+      "doi": "10.1017/s0022112082000627",
+      "crossref_url": "https://api.crossref.org/works/10.1017/s0022112082000627",
+      "openalex_url": null,
+      "title": "Stokes flow through periodic arrays of spheres",
+      "authors": [
+        "A. A. Zick",
+        "G. M. Homsy"
+      ],
+      "journal": "Journal of Fluid Mechanics",
+      "volume": "115",
+      "issue": null,
+      "pages": "13-26",
+      "year": 1982,
+      "historical_citation": null,
+      "note": null,
+      "quote": "We treat the problem of slow flow through a periodic array of spheres. Our interest is in the drag force exerted on the array, and hence the permeability of such arrays. It is shown to be convenient to formulate the problem as a set of two-dimensional integral equations for the unknown surface stress vector, thus lowering the dimension of the problem. This set is solved numerically to obtain the drag as a function of particle concentration and packing characteristics. Results are given over the full concentration range for simple cubic, body-centred cubic and face-centred cubic arrays and these agree well with previous limited experimental, asymptotic and numerical results.",
+      "quote_source": "crossref_abstract",
+      "quote_is_abstract": true
+    },
+    {
+      "key": "bearman1985",
+      "doi": "10.1017/s0022112085001562",
+      "crossref_url": "https://api.crossref.org/works/10.1017/s0022112085001562",
+      "openalex_url": null,
+      "title": "Forces on cylinders in viscous oscillatory flow at low Keulegan-Carpenter numbers",
+      "authors": [
+        "P. W. Bearman",
+        "M. J. Downie",
+        "J. M. R. Graham",
+        "E. D. Obasaju"
+      ],
+      "journal": "Journal of Fluid Mechanics",
+      "volume": "154",
+      "issue": null,
+      "pages": "337-356",
+      "year": 1985,
+      "historical_citation": null,
+      "note": null,
+      "quote": "This paper presents a comparison between theory and experiment for the in-line forces on cylinders of general cross-section in planar oscillatory flows of small amplitude. The theoretical analysis evaluates corrections to the standard inviscid inertial force at low Keulegan-Carpenter numbers which arise from the presence of viscous laminar boundary layers and from the development of vortex shedding. The boundary-layer contribution due to both skin friction and displacement effects is calculated to first order in the Stokes parameter β−½. The contribution to the in-line force from separation and vortex shedding, for which the results presented only apply to sharp-edged bodies, is taken from previous work on vortex shedding from isolated edges using the discrete vortex modelling technique. The resulting force has components both in phase with the fluid acceleration (inertia) and in phase with the velocity (drag).The theoretical results are compared to measurements taken in a [xcup ]-tube water channel on a number of cylinders of different cross-section including circular cylinders and sharp-edged sections. The comparisons suggest that the theory is valid for Keulegan–Carpenter numbers below about 3 and for moderately high values of the β parameter.",
+      "quote_source": "crossref_abstract",
+      "quote_is_abstract": true
+    },
+    {
+      "key": "sarpkaya1986",
+      "doi": "10.1017/s0022112086002999",
+      "crossref_url": "https://api.crossref.org/works/10.1017/s0022112086002999",
+      "openalex_url": null,
+      "title": "Force on a circular cylinder in viscous oscillatory flow at low Keulegan—Carpenter numbers",
+      "authors": [
+        "Turgut Sarpkaya"
+      ],
+      "journal": "Journal of Fluid Mechanics",
+      "volume": "165",
+      "issue": null,
+      "pages": "61-71",
+      "year": 1986,
+      "historical_citation": null,
+      "note": null,
+      "quote": "This paper presents the in-line force coefficients for circular cylinders in planar oscillatory flows of small amplitude. The results are compared with the theoretical predictions of Stokes (1851) and Wang (1968). For two-dimensional, attached- and laminar-flow conditions the data are, as expected, in good agreement with the Stokes–Wang analysis. The oscillatory viscous flow becomes unstable to axially periodic vortices above a critical Keulegan–Carpenter number K ( K = U m T / D , U m = the maximum velocity in a cycle, T = the period of flow oscillation, and D = the diameter of the circular cylinder) for a given β (β = Re / K = D 2 / vT , Re = U m D / v , and v = the kinematic viscosity of fluid) as shown experimentally by Honji (1981) and theoretically by Hall (1984). The present investigation has shown that the Keulegan—Carpenter number at which the drag coefficient Cd deviates rather abruptly from the Stokes—Wang prediction nearly corresponds to the critical K at which the vortical instability occurs.",
+      "quote_source": "crossref_abstract",
+      "quote_is_abstract": true
+    },
+    {
+      "key": "ladd1994",
+      "doi": "10.1017/s0022112094001771",
+      "crossref_url": "https://api.crossref.org/works/10.1017/s0022112094001771",
+      "openalex_url": null,
+      "title": "Numerical simulations of particulate suspensions via a discretized Boltzmann equation. Part 1. Theoretical foundation",
+      "authors": [
+        "Anthony J. C. Ladd"
+      ],
+      "journal": "Journal of Fluid Mechanics",
+      "volume": "271",
+      "issue": null,
+      "pages": "285-309",
+      "year": 1994,
+      "historical_citation": null,
+      "note": null,
+      "quote": "A new and very general technique for simulating solid–fluid suspensions is described; its most important feature is that the computational cost scales linearly with the number of particles. The method combines Newtonian dynamics of the solid particles with a discretized Boltzmann equation for the fluid phase; the many-body hydrodynamic interactions are fully accounted for, both in the creeping-flow regime and at higher Reynolds numbers. Brownian motion of the solid particles arises spontaneously from stochastic fluctuations in the fluid stress tensor, rather than from random forces or displacements applied directly to the particles. In this paper, the theoretical foundations of the technique are laid out, illustrated by simple analytical and numerical examples; in a companion paper (Part 2), extensive numerical tests of the method, for stationary flows, time-dependent flows, and finite-Reynolds-number flows, are reported.",
+      "quote_source": "crossref_abstract",
+      "quote_is_abstract": true
+    },
+    {
+      "key": "guo2002",
+      "doi": "10.1103/physreve.65.046308",
+      "crossref_url": "https://api.crossref.org/works/10.1103/physreve.65.046308",
+      "openalex_url": "https://api.openalex.org/works/https://doi.org/10.1103/physreve.65.046308?mailto=agent@example.org",
+      "title": "Discrete lattice effects on the forcing term in the lattice Boltzmann method",
+      "authors": [
+        "Zhaoli Guo",
+        "Chuguang Zheng",
+        "Baochang Shi"
+      ],
+      "journal": "Physical Review E",
+      "volume": "65",
+      "issue": "4",
+      "pages": null,
+      "year": 2002,
+      "historical_citation": null,
+      "note": null,
+      "quote": "We show that discrete lattice effects must be considered in the introduction of a force into the lattice Boltzmann equation. A representation of the forcing term is then proposed. With the representation, the Navier-Stokes equation is derived from the lattice Boltzmann equation through the Chapman-Enskog expansion. Several other existing force treatments are also examined.",
+      "quote_source": "openalex_abstract",
+      "quote_is_abstract": true
+    },
+    {
+      "key": "rashid2010",
+      "doi": "10.1007/s10665-010-9395-7",
+      "crossref_url": "https://api.crossref.org/works/10.1007/s10665-010-9395-7",
+      "openalex_url": "https://api.openalex.org/works/https://doi.org/10.1007/s10665-010-9395-7?mailto=agent@example.org",
+      "title": "Oscillating cylinder in viscous fluid: calculation of flow patterns and forces",
+      "authors": [
+        "Farah Rashid",
+        "Magnus Vartdal",
+        "John Grue"
+      ],
+      "journal": "Journal of Engineering Mathematics",
+      "volume": "70",
+      "issue": "1-3",
+      "pages": "281-295",
+      "year": 2011,
+      "historical_citation": null,
+      "note": null,
+      "quote": "Laminar and large-eddy-simulation (LES) calculations with the dynamic Smagorinsky model evaluate the flow and force on an oscillating cylinder of diameter D = 2R in otherwise calm fluid, for β = D 2/νT in the range 197–61400 and Keulegan–Carpenter number K = U m T/D in the range 0.5–8 (ν kinematic viscosity, T oscillation period, U m maximal velocity). Calculations resolving the streakline patterns of the Honji instability exemplify the local flow structures in the cylinder boundary layer (β ~ 197–300, K ~ 2) but show that the drag and inertia force are not affected by the instability. The present force calculations conform with the classical Stokes–Wang solution for all cases below flow separation corresponding to K < 2 (with β < 61400). The LES calculations of flow separation and vortical flow resolve the flow physics containing a large range of motion scales; it is shown that the energy in the temporal turbulent fluctuations (in fixed points) are resolved. Accurate calculation of the flow separation occurring for K > 2 has strong implication for the force on the cylinder. Present calculations of the force coefficients for K up to 4 and β = 11240 are in agreement with experiments by Otter (Appl Ocean Res 12:153–155, 1990). Drag coeffients when flow separation occurs are smaller than found in U-tube experiments. Inertia coefficients show strong decline for large K (up to 8) and moderate β = 1035 but is close to unity for K = 4 and β = 11240. The finest grid has 2.2 × 106 cells, finest radial Δr/R = 0.0002, number of points along the cylinder circumference of 180, Δz/R = 0.044 and a time step of 0.0005T.",
+      "quote_source": "openalex_abstract",
+      "quote_is_abstract": true
+    }
+  ]
+}
