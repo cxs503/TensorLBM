@@ -76,7 +76,7 @@
     {
       "command": "python -m pytest tests/test_wall_normal_iso8.py -q",
       "result": "BLOCKED",
-      "scope": "The local executor has no pytest installation. This is not counted as a pass; GitHub CI remains authoritative for the maintained import consumer."
+      "scope": "Collection reaches the maintained consumer but the local executor has no torch installation. This is not counted as a pass; GitHub CI remains authoritative for the maintained import consumer."
     }
   ]
 }
