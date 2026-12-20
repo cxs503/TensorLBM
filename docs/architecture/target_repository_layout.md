@@ -6,6 +6,13 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P254W1-N04 turbulence-runner placement ledger](migrations/p254w1-n04-turbulence-runner-placement-2026-12-20.json)
+places the byte-identical maintained runner with its formal Benchmark owner.
+The manual and unit tests use the stable Benchmark path, while all numerical
+formulas, thresholds and output defaults are unchanged. Existing campaign
+results remain historical; this static placement does not claim a scientific
+replay.
+
 The [IN99-N03 plot-generator placement ledger](migrations/in99-n03-plot-generator-placement-2026-12-20.json)
 places the maintained turbulent-channel figure generator beside its formal
 Benchmark inputs and runners. The source/current hashes and callable-body

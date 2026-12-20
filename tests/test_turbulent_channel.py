@@ -29,7 +29,9 @@ import numpy as np
 import pytest
 
 # Ensure imports work
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
+sys.path.insert(0, str(REPO / "src"))
 
 from tensorlbm.channel_kernel_numpy import (
     ChannelKernelConfig,
@@ -78,7 +80,7 @@ def _run_channel_quick(
     cs: float = 0.12,
 ) -> dict:
     """Quick channel run for testing (not production quality)."""
-    from scripts.run_turbulent_channel_verification import (
+    from benchmarks.p254w1_n04_turbulence_wall_law.run import (
         TurbulentChannelRunner,
     )
 
@@ -212,7 +214,9 @@ class TestSmagorinskyLES:
         f = equilibrium(rho, ux, uy, uz)
         tau = 0.6
 
-        from scripts.run_turbulent_channel_verification import collide_with_smagorinsky
+        from benchmarks.p254w1_n04_turbulence_wall_law.run import (
+            collide_with_smagorinsky,
+        )
 
         f_mol = collide(f, tau, collision="bgk")
         f_sgs = collide_with_smagorinsky(f, tau, cs=0.0, collision="bgk")
@@ -229,7 +233,9 @@ class TestSmagorinskyLES:
         f = equilibrium(rho, ux, uy, uz)
         tau = 0.55
 
-        from scripts.run_turbulent_channel_verification import collide_with_smagorinsky
+        from benchmarks.p254w1_n04_turbulence_wall_law.run import (
+            collide_with_smagorinsky,
+        )
 
         f_mol = collide(f, tau, collision="bgk")
         f_sgs = collide_with_smagorinsky(f, tau, cs=0.15, collision="bgk")
@@ -250,7 +256,9 @@ class TestSmagorinskyLES:
         f = equilibrium(rho, ux, np.zeros_like(ux), np.zeros_like(ux))
         tau = 0.6
 
-        from scripts.run_turbulent_channel_verification import collide_with_smagorinsky
+        from benchmarks.p254w1_n04_turbulence_wall_law.run import (
+            collide_with_smagorinsky,
+        )
 
         f_sgs = collide_with_smagorinsky(f, tau, cs=0.12, collision="bgk")
         assert f_sgs.sum() == pytest.approx(f.sum(), rel=1e-12)
@@ -349,7 +357,9 @@ class TestChannelSimulation:
         mass_initial = state.f.sum()
 
         for _ in range(100):
-            from scripts.run_turbulent_channel_verification import collide_with_smagorinsky
+            from benchmarks.p254w1_n04_turbulence_wall_law.run import (
+                collide_with_smagorinsky,
+            )
             solid_3d = state.solid[None]
             collided = collide_with_smagorinsky(state.f, cfg.tau, 0.12)
             post = np.where(solid_3d, state.f, collided)

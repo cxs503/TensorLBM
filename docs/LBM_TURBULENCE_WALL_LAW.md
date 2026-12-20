@@ -80,7 +80,7 @@ LES verification at moderate Re_τ.
 ### Files
 - `src/tensorlbm/validation/dns_reference_data.py`: DNS reference data (Reichardt fits)
 - `src/tensorlbm/validation/turbulent_channel_analysis.py`: Analysis tools
-- `scripts/run_turbulent_channel_verification.py`: Main verification runner
+- `benchmarks/p254w1_n04_turbulence_wall_law/run.py`: Main verification runner
 - `tests/test_turbulent_channel.py`: Comprehensive pytest suite (24 tests)
 
 ### Running
@@ -89,7 +89,7 @@ LES verification at moderate Re_τ.
 PYTHONPATH=src:$PYTHONPATH python -m pytest tests/test_turbulent_channel.py -v
 
 # Full verification (generates artifacts)
-PYTHONPATH=src:$PYTHONPATH python scripts/run_turbulent_channel_verification.py
+PYTHONPATH=src:$PYTHONPATH python benchmarks/p254w1_n04_turbulence_wall_law/run.py
 ```
 
 ## Results
