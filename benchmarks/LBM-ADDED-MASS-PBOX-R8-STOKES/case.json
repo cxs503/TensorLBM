@@ -1,0 +1,32 @@
+{
+  "code": "LBM-ADDED-MASS-PBOX-R8-STOKES",
+  "title": "Added-mass coefficient of a cylinder in a doubly-periodic box vs unsteady-Stokes + confinement reference (R=8, L/R=16, beta=100)",
+  "physics": "A circular cylinder (R=8, D=16) in a 128x128 doubly-periodic D2Q9 box (L/R=16, box=8D) is driven by a uniform harmonic body force (Guo 2nd-order source). The in-phase added-mass coefficient C_a is extracted from the force-acceleration response (Morison least-squares, E2 fluid-momentum-budget primary + E1 Ladd momentum-exchange cross-check) and compared against the combined unsteady-Stokes + concentric-annulus confinement reference rather than the inviscid unbounded C_a=1. In a body-force-driven doubly-periodic box the ambient pressure gradient is ZERO, so the Froude-Krylov term is ABSENT and the measured in-phase coefficient is C_a (not C_M=1+C_a).",
+  "params": {
+    "D": 16,
+    "R": 8,
+    "KC": 1.0,
+    "box": "128x128 (L/R=16, box=8D, doubly periodic)",
+    "beta": 100,
+    "drive": "harmonic body force (Guo 2nd-order source)",
+    "model": "D2Q9 BGK + Guo, halfway bounce-back + Ladd momentum exchange",
+    "steps": 5000,
+    "extract": "C_a from in-phase force component vs acceleration (Morison least-squares, E2 momentum-budget primary + E1 Ladd cross-check)"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.1964,
+      "source": "Combined reference: exact unsteady-Stokes in-phase coefficient C_I=1.1596 at beta=100 (stokes_cylinder_coefficients, mission m31052 R2) x concentric-annulus confinement factor (R_o^2+R^2)/(R_o^2-R^2)=1.0317 for R=8, R_o=64 (mission m32339 R2)",
+      "locator": "C_a_ref = 1.1596 * 1.0317 = 1.1964 ~= 1.19; the inviscid unbounded C_a=1 (Lamb art.92) is a mismatch for a viscous finite-box LBM at beta=100",
+      "quantity": "C_a (added-mass coefficient)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "C_a"
+  },
+  "pass_rule": "|C_a(E2, D_halfway) - C_a_ref| / C-a_ref <= 10%, with C_a_ref = C_I(beta=100) * (R_o^2+R^2)/(R_o^2-R^2) = 1.1596 * 1.0317 = 1.1964",
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-ADDED-MASS-PBOX-R8-STOKES/run.py --R 8 --L 128 --beta 100 --KC 1.0 --steps 5000 --out runs/added_mass_r8_stokes.json",
+  "compute_estimate": "~10 min CPU (2D 128x128, 5000 steps)"
+}
