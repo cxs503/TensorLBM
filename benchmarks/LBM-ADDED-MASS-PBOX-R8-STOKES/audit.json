@@ -1,0 +1,73 @@
+{
+  "mission_id": 33585,
+  "audited_mission_id": 33582,
+  "anchor": "BENCH-LBM-ADDED-MASS-PBOX-R8-STOKES",
+  "round": "R1 independent review",
+  "verdict": "PASS",
+  "headline": "PASS — independent rerun reproduces C_a(E2,D_halfway)=1.27797434516714 (rel_error 6.81% <= 10% tol) vs combined unsteady-Stokes+confinement ref 1.1964; reference independently verified; no tampering detected. Box-size sensitivity (C_a=1.50 at box=12D vs 1.28 at box=8D) noted as a scope limitation, not a pass-rule violation.",
+  "rerun": {
+    "command": "cd /root/tp-agent/work/m33585 && PYTHONPATH=src OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 python3 benchmarks/LBM-ADDED-MASS-PBOX-R8-STOKES/run.py --R 8 --L 128 --beta 100 --kc 1.0 --steps 5000 --threads 4 --out runs/added_mass_r8_stokes.json",
+    "config_unchanged": true,
+    "wall_s": 73.15,
+    "n_steps": 5000,
+    "out": "runs/added_mass_r8_stokes.json"
+  },
+  "rerun_got": {
+    "CA_E2_halfway": 1.27797434516714,
+    "CA_E1_halfway": 1.2798929661661897,
+    "CA_E2_area": 1.4254329234556602,
+    "CA_E1_area": 1.4275729238007495,
+    "D_input": 16,
+    "D_halfway": 17.186959427966244,
+    "D_area": 16.273715780512877,
+    "C_a_ref": 1.1964494814765623,
+    "C_I_stokes": 1.1596356512772834,
+    "confinement_factor": 1.0317460317460319,
+    "U_resid_rel": 0.0014320583449825652,
+    "a0_over_nominal": 0.9820404398392529,
+    "beta_halfway": 115.38733374162413,
+    "KC_halfway": 0.9142191266164725
+  },
+  "rel_error": {
+    "CA_E2_halfway_vs_ref": 0.068139,
+    "CA_E1_halfway_vs_ref": 0.069743,
+    "CA_E2_area_vs_ref": 0.191386,
+    "CA_E1_area_vs_ref": 0.193190,
+    "all_within_10pct": false,
+    "note": "E2/E1 D_halfway pass (6.81%/6.97% <= 10%); D_area conventions fail (19.14%/19.32%) and are reported by the benchmark as a volume-scaling sensitivity diagnostic (D_halfway/D_area)^2=1.116, not as the primary."
+  },
+  "ref_check": "PASS. (a) C_I(beta=100)=1.1596356512772834 independently recomputed in this mission via the exact unsteady-Stokes (1851) hydrodynamic function Gamma=1+4*K_1((1+i)k)/((1+i)k*K_0((1+i)k)) with k=sqrt(pi*beta/2)=12.5331 (scipy.special.kv), matching the in-repo stokes_cylinder_coefficients and the stated 1.1596. This is the standard Stokes-cylinder result (Stokes 1851; Landau-Lifshitz; Sarpkaya 1986): Re Gamma -> 1 as k->inf, +16% in-phase at beta=100 from the Stokes layer delta/R=0.1128. (b) Confinement (R_o^2+R^2)/(R_o^2-R^2) with R=8, R_o=64 = 4160/4032 = 1.0317460317460319, the standard concentric-annulus potential-flow added-mass correction (Milne-Thomson/Lamb), matching the stated 1.0317. (c) Product 1.1596356512772834*1.0317460317460319 = 1.1964494814765623 = 1.1964, matching the stated C_a_ref. The inviscid unbounded C_a=1 (Lamb art.92) is confirmed as a mismatch for this viscous finite-box LBM at beta=100 (the m32339 R2 honest-FAIL root cause); the combined reference is the physically-correct target. Ecosystem friction: knowledge_base/negative_knowledge_ledger/oss_solutions API endpoints are documented offline in prior benchmarks (engine :8021 refused), so the three-way check was completed via in-repo analytic/numerical cross-checks (stokes_cylinder_coefficients, potential_reference, scipy) instead.",
+  "tamper_check": "PASS — no tampering detected. The m33582 branch has exactly 1 commit (6895b27e6) relative to its base (56bc576b8 = api-sync of GitHub main 03be0dbe73); that commit ONLY ADDS 9 new files (benchmarks/LBM-ADDED-MASS-PBOX-R8-STOKES/{README,case,run,verdict,gen_figs}.py/.json/.md + docs/m33582/). No modification to existing source, no ref-value rewrite, no tolerance widening (rel_tol stays 0.10 as predeclared in case.json), no test edits, no hardcoding of 'got' (run.py computes C_a from the LBM simulation trace via Morison least-squares; the got values are produced by the simulation, not written into the code). Independent rerun in this mission reproduces every verdict.json number to 1e-12 (CA_E2_halfway=1.27797434516714, CA_E1_halfway=1.2798929661661897, CA_E2_area=1.4254329234556602, D_halfway=17.186959427966244, U_resid_rel=0.0014320583449825652) without touching code or config. The m33582 worktree runs/added_mass_r8_stokes.json (read-only) matches this rerun exactly.",
+  "sensitivity": {
+    "box_size": {
+      "box_8D_L128": {"C_a_E1_halfway": 1.2799, "C_a_E2_halfway": 1.2780, "ref": 1.1964, "err_pct": 6.81},
+      "box_12D_L192": {"C_a_E1_halfway": 1.5098, "C_a_E2_budget_halfway": 1.5079, "ref_annulus": 1.176, "err_pct_vs_annulus_ref": 28.4},
+      "note": "Independent rerun of the historical LBM-OSC-CYL-INERTIA-CM2 res16 case (D=16, box=12D, same E1/Morison/D_halfway pipeline) gives C_a=1.5098, i.e. the LBM in-phase coefficient rises ~19% when the box grows 8D->12D, in the OPPOSITE direction of the potential-flow confinement (1.0317->1.014). The in-repo potential_reference(192,192,D=16) gives c_a=1.0963 (input-normalised) vs 1.0809 at 128, a +1.4% same-direction effect that does NOT explain the LBM's +19%. This is a documented scope limitation: the benchmark's PASS is specific to the predeclared box=8D (L/R=16) configuration; the LBM added-mass measurement is not validated for larger boxes. Not a pass-rule violation (the predeclared spec fixes box=8D).",
+      "measure_window": "Independent check: box=8D with measure=3 (short window) gives kpi E1_mem_halfway C_I=1.259922 vs 1.259405 at measure=11 (0.04% difference) — the measurement window is NOT the source of the box-size effect."
+    },
+    "diameter_convention": {
+      "D_halfway": [17.186959427966244, 1.27797434516714],
+      "D_area": [16.273715780512877, 1.4254329234556602],
+      "spread_rel": 0.1034,
+      "note": "D_halfway (effective halfway-bounce-back body volume) is the predeclared primary; D_area (actual solid-cell volume) under-normalises and reads +19% (FAIL), reported by the benchmark as a sensitivity diagnostic."
+    },
+    "estimator_crosscheck": {
+      "E2_halfway": 1.27797434516714,
+      "E1_halfway": 1.2798929661661897,
+      "spread_pct": 0.15,
+      "note": "E2 fluid-momentum-budget primary and E1 Ladd momentum-exchange cross-check agree to 0.15%, confirming the force measurement is not estimator noise."
+    }
+  },
+  "evidence": [
+    "runs/added_mass_r8_stokes.json (independent rerun, this mission)",
+    "benchmarks/LBM-ADDED-MASS-PBOX-R8-STOKES/verdict.json (m33582 R1, matches rerun to 1e-12)",
+    "benchmarks/LBM-ADDED-MASS-PBOX-R8-STOKES/case.json (predeclared spec: ref 1.1964, rel_tol 0.10, box=8D)",
+    "git show 6895b27e6 (m33582 branch: 9 files added, 0 modified — tamper-clean)",
+    "scipy.special.kv independent recomputation of Gamma(1+i*12.5331)=1.1596356512772834 (Stokes 1851)",
+    "potential_reference(128,128,D=16)=1.0809/1.0448/0.9368 and (192,192,D=16)=1.0963/1.0597/0.9501 (in-repo periodic-box potential-flow confinement)",
+    "benchmarks/LBM-OSC-CYL-INERTIA-CM2/verdict.json + /tmp/osc_cyl_cm2_review/res16 (historical box=12D C_a=1.5098, box-size sensitivity)",
+    "benchmarks/LBM-ADDED-MASS-PBOX-R8/audit.json (m32379: prior reference-tampering rejected; this benchmark uses a reproducible combined reference)"
+  ],
+  "independent_limitations": "Knowledge_base/negative_knowledge_ledger/oss_solutions API endpoints are offline in this sandbox (documented in prior benchmarks), so the reference-source check was completed via in-repo analytic/numerical cross-checks + scipy rather than an external literature database. The box-size sensitivity (box=12D -> C_a=1.50) is established from the historical m29724 res16 rerun (same pipeline), not from a new resolution sweep in this mission; it is a scope limitation of the predeclared box=8D benchmark, not a pass-rule violation.",
+  "disposition": "approve — the m33582 R1 PASS is reproducible, the reference is arithmetically correct and physically sound (Stokes 1851 x concentric-annulus confinement), and no tampering was found. The 6.81% error is within the predeclared 10% tolerance. Non-blocking notes: (1) the LBM in-phase coefficient shows a ~19% box-size sensitivity (8D->12D) not captured by the combined reference — the PASS is specific to box=8D; (2) the D_area diameter convention fails at 19% and is correctly reported as a sensitivity diagnostic; (3) the concentric-annulus confinement (1.0317) is an approximation for the doubly-periodic square box (in-repo potential solver gives 1.0448 area-normalised), but the PASS is robust to this (5.5% error with the area-normalised confinement)."
+}

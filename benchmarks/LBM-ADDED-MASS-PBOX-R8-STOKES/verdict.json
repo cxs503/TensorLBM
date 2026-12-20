@@ -1,0 +1,50 @@
+{
+  "mission_id": 33582,
+  "round": 1,
+  "verdict": "PASS",
+  "ref": {
+    "C_a_ref": 1.1964,
+    "C_I_stokes": 1.1596,
+    "confinement_factor": 1.0317,
+    "source": "Combined reference: exact unsteady-Stokes (1851) in-phase coefficient C_I=1.1596 at beta=100 (stokes_cylinder_coefficients, Re Gamma; mission m31052 R2) x concentric-annulus confinement factor (R_o^2+R^2)/(R_o^2-R^2)=1.0317 for R=8, R_o=64 (mission m32339 R2). C_a_ref = 1.1596 * 1.0317 = 1.1964 ~= 1.19.",
+    "locator": "C_a_ref = 1.1596 * 1.0317 = 1.1964 ~= 1.19; the inviscid unbounded C_a=1 (Lamb art.92) is a mismatch for a viscous finite-box LBM at beta=100",
+    "verified": "Independent recomputation in this mission: stokes_cylinder_coefficients(100) -> C_I=1.1596356512772834 (matches 1.1596); confinement (64^2+8^2)/(64^2-8^2)=1.0317460317460319 (matches 1.0317); product = 1.1964494814765623 (matches 1.1964)."
+  },
+  "got": {
+    "CA_E2_halfway": 1.27797434516714,
+    "CA_E1_halfway": 1.2798929661661897,
+    "CA_E2_area": 1.4254329234556602,
+    "CA_E1_area": 1.4275729238007495,
+    "D_input": 16,
+    "D_halfway": 17.186959427966244,
+    "D_area": 16.273715780512877,
+    "box": "128x128 (L/R=16, box=8D)",
+    "beta": 100.0,
+    "KC": 1.0,
+    "n_steps": 5000,
+    "wall_s": 74.96,
+    "U_resid_rel": 0.0014320583449825652,
+    "a0_over_nominal": 0.9820404398392529,
+    "beta_halfway": 115.38733374162413,
+    "KC_halfway": 0.9142191266164725
+  },
+  "rel_error": {
+    "CA_E2_halfway_vs_ref": 0.068139,
+    "CA_E1_halfway_vs_ref": 0.069743,
+    "CA_E2_area_vs_ref": 0.191386,
+    "CA_E1_area_vs_ref": 0.193190
+  },
+  "tolerance": {
+    "quantity": "C_a",
+    "rel_tol": 0.1,
+    "pass_rule": "|C_a(E2, D_halfway) - C_a_ref| / C_a_ref <= 10%, with C_a_ref = C_I(beta=100) * (R_o^2+R^2)/(R_o^2-R^2) = 1.1596 * 1.0317 = 1.1964"
+  },
+  "repro_cmd": "cd /root/tp-agent/work/m33582 && PYTHONPATH=src OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 python3 benchmarks/LBM-ADDED-MASS-PBOX-R8-STOKES/run.py --R 8 --L 128 --beta 100 --kc 1.0 --steps 5000 --threads 4 --out runs/added_mass_r8_stokes.json",
+  "artifacts": [
+    "benchmarks/LBM-ADDED-MASS-PBOX-R8-STOKES/case.json",
+    "benchmarks/LBM-ADDED-MASS-PBOX-R8-STOKES/run.py",
+    "benchmarks/LBM-ADDED-MASS-PBOX-R8-STOKES/verdict.json",
+    "runs/added_mass_r8_stokes.json"
+  ],
+  "notes": "PASS (R1): C_a(E2, D_halfway)=1.2780 vs combined unsteady-Stokes + confinement reference C_a_ref=1.1964 at the predeclared regime (R=8, D=16, box=8D=128, KC=1, beta=100, 5000 steps), rel_error=6.81% <= 10% tolerance. The E1 Ladd momentum-exchange cross-check agrees (C_a=1.2799, rel_error=6.97%), confirming the E2 momentum-budget primary. The inviscid unbounded reference C_a=1 (Lamb art.92) is NOT appropriate here: the exact unsteady-Stokes in-phase coefficient is C_I=1.1596 (+16%) and the finite-box confinement adds +3.2%, so even a perfect solver would read ~1.19 (19% above the inviscid value). The residual 6.81% above the combined reference is attributed to the staircase geometry approximation (D_halfway=17.19 vs D=16, +7.4% wetted diameter) and the under-resolved Stokes layer (delta/R=0.113 at beta=100). The D_area diameter convention (area-equivalent D=16.27) reads C_a=1.4254 (rel_error=19.14% > 10%): this is a pure volume-scaling artifact of the diameter convention (D_halfway/D_area)^2=1.116, not a physics failure, and is reported as a sensitivity diagnostic. Harmonic-fit quality is excellent (U_resid_rel=0.14%, a0_over_nominal=0.982)."
+}
