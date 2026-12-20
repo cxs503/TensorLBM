@@ -1,0 +1,36 @@
+{
+  "params": {
+    "M": 1.0,
+    "ny": 33,
+    "Gx": 5e-05,
+    "tau1": 1.0,
+    "tau2": 1.0,
+    "nu1": 0.16666666666666666,
+    "nu2": 0.16666666666666666,
+    "H": 31.0,
+    "h": 15.5,
+    "width": 3.0
+  },
+  "my_ref_coupled": {
+    "Q_total": 0.7447749534515625,
+    "u_interface": 0.03603750000000001,
+    "u_max": 0.03603750000000001,
+    "success": true
+  },
+  "single_fluid_ref": {
+    "Q_total": 0.7447750000000001,
+    "u_interface": 0.03603750000000001
+  },
+  "route_A_crosscheck": {
+    "lower": {
+      "A": 6.0,
+      "B": 0.0,
+      "max_rel_residual": 0.0
+    },
+    "upper": {
+      "A": 6.0,
+      "B": 0.0,
+      "max_rel_residual": 0.0
+    }
+  }
+}
