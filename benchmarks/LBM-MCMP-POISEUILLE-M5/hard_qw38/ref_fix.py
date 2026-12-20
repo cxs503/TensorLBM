@@ -37,9 +37,8 @@ Usage::
     ref = coupled_reference(ny=33, M=5.0)
     # ref["Q_total"], ref["u_interface"], ref["u_max"]
 """
-from __future__ import annotations
 
-import math
+from __future__ import annotations
 
 import numpy as np
 from scipy.integrate import solve_bvp
@@ -85,12 +84,14 @@ def coupled_reference(
         r1, r2 = densities(yy)
         a1, a2 = r1 / tau1, r2 / tau2
         WW = a1 + a2
-        return np.array([
-            v1,
-            (-G_x + (a2 / (tau1 * WW)) * (u1 - u2)) / nu1,
-            v2,
-            (-G_x - (a1 / (tau2 * WW)) * (u1 - u2)) / nu2,
-        ])
+        return np.array(
+            [
+                v1,
+                (-G_x + (a2 / (tau1 * WW)) * (u1 - u2)) / nu1,
+                v2,
+                (-G_x - (a1 / (tau2 * WW)) * (u1 - u2)) / nu2,
+            ]
+        )
 
     def bc(Yl, Yr):
         return np.array([Yl[0], Yl[2], Yr[0], Yr[2]])
@@ -126,7 +127,8 @@ def coupled_reference(
         resid = d2[mask] - A * delta[mask] - B
         scale = np.abs(A * delta[mask]) + np.abs(B) + 1e-30
         route_a[tag] = dict(
-            A=A, B=B,
+            A=A,
+            B=B,
             max_rel_residual=float(np.max(np.abs(resid) / scale)),
         )
     route_a["agree_5pct"] = all(

@@ -1,9 +1,9 @@
 import math
 
 import torch
+
 from tensorlbm.cac_lbm import iso_gradient_3d, iso_laplacian_3d, shifted_neighbors
 from tensorlbm.d3q19 import OPPOSITE, C
-
 from tensorlbm.rti3d_cac import CACRTI3D, CACRTIConfig
 
 

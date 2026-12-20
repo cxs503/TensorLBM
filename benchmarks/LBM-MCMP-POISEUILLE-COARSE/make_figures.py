@@ -15,6 +15,7 @@ import json
 import os
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
@@ -48,11 +49,19 @@ def main(argv=None) -> int:
     ax.plot(got_prof, ycoord, "o-", ms=3, lw=1.2, label="MCMP self/shift (scored)")
     d1 = {a["tag"]: a for a in diag["D1"]["arms"]}
     if "viscous_guo" in d1:
-        ax.plot(d1["viscuous_guo" if "viscuous_guo" in d1 else "viscous_guo"]["u_profile_mix"],
-                ycoord, "s--", ms=3, lw=1.0, label="MCMP viscous/guo (R1 arm)")
+        ax.plot(
+            d1["viscuous_guo" if "viscuous_guo" in d1 else "viscous_guo"]["u_profile_mix"],
+            ycoord,
+            "s--",
+            ms=3,
+            lw=1.0,
+            label="MCMP viscous/guo (R1 arm)",
+        )
     ax.set_xlabel("u_x,mix")
     ax.set_ylabel("y (wall coord, row j - 0.5)")
-    ax.set_title(f"(a) velocity profile, H=16, M=3 (Q err {run['got']['Q_mix_rel_error']*100:+.1f}%)")
+    ax.set_title(
+        f"(a) velocity profile, H=16, M=3 (Q err {run['got']['Q_mix_rel_error'] * 100:+.1f}%)"
+    )
     ax.grid(alpha=0.3)
     ax.legend(fontsize=7)
 
@@ -61,14 +70,26 @@ def main(argv=None) -> int:
     alpha = run["got"]["alpha_profile"]
     ax.plot(rows, alpha, "o-", ms=3, lw=1.2, label="alpha (heavy fraction)")
     ax.axhline(0.5, color="gray", lw=0.8, ls=":")
-    ax.axvline(run["got"]["interface_crossing_initial_rows"], color="g", lw=1.0, ls="--",
-               label=f"initial {run['got']['interface_crossing_initial_rows']:.2f} rows")
-    ax.axvline(run["got"]["interface_crossing_rows"], color="r", lw=1.0, ls="-.",
-               label=f"final {run['got']['interface_crossing_rows']:.3f} rows")
+    ax.axvline(
+        run["got"]["interface_crossing_initial_rows"],
+        color="g",
+        lw=1.0,
+        ls="--",
+        label=f"initial {run['got']['interface_crossing_initial_rows']:.2f} rows",
+    )
+    ax.axvline(
+        run["got"]["interface_crossing_rows"],
+        color="r",
+        lw=1.0,
+        ls="-.",
+        label=f"final {run['got']['interface_crossing_rows']:.3f} rows",
+    )
     ax.set_xlabel("row j")
     ax.set_ylabel("alpha")
-    ax.set_title(f"(b) interface shift {run['got']['drift_rows']:+.3f} rows "
-                 f"({verdict['rel_error']['interface_position']*100:.2f}% > 5%)")
+    ax.set_title(
+        f"(b) interface shift {run['got']['drift_rows']:+.3f} rows "
+        f"({verdict['rel_error']['interface_position'] * 100:.2f}% > 5%)"
+    )
     ax.grid(alpha=0.3)
     ax.legend(fontsize=7)
 
@@ -87,7 +108,7 @@ def main(argv=None) -> int:
     vals.append(d4["S_over_umax"])
     colors = ["tab:gray", "tab:red", "tab:orange", "tab:brown", "tab:blue", "tab:cyan", "tab:green"]
     xs = range(len(labels))
-    ax.bar(xs, vals, color=colors[:len(vals)])
+    ax.bar(xs, vals, color=colors[: len(vals)])
     ax.set_yscale("log")
     ax.axhline(0.005, color="k", lw=1.2, ls="--", label="bound 0.005")
     ax.set_xticks(list(xs))
@@ -110,7 +131,7 @@ def main(argv=None) -> int:
     labels2.append("D4 free-energy")
     vals2.append(d4["interface_rel_error"] * 100.0)
     xs2 = range(len(labels2))
-    ax.bar(xs2, vals2, color=colors[:len(vals2)])
+    ax.bar(xs2, vals2, color=colors[: len(vals2)])
     ax.axhline(5.0, color="k", lw=1.2, ls="--", label="tol 5%")
     ax.set_xticks(list(xs2))
     ax.set_xticklabels(labels2, rotation=25, ha="right", fontsize=7)

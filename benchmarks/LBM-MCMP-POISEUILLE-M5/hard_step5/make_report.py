@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Render HARD-R1-step5.md from machine-generated JSON and JUnit evidence."""
+
 from __future__ import annotations
 
 import importlib.util
 import json
-from pathlib import Path
 import sys
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
@@ -15,7 +16,9 @@ REPORT = REPO / "docs" / "agentbench-hard" / "LBM-MCMP-POISEUILLE-M5" / "HARD-R1
 
 
 def _load_reference():
-    spec = importlib.util.spec_from_file_location("hard_step5_report_reference", HERE / "reference.py")
+    spec = importlib.util.spec_from_file_location(
+        "hard_step5_report_reference", HERE / "reference.py"
+    )
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     assert spec.loader is not None
@@ -134,7 +137,7 @@ def main() -> int:
 
 **任务**：`m33601` / `AGENTBENCH-HARD-H9-STEP5`；仓库 `TensorLBM`；被评模型 StepFun step-5。  
 **一句话交付**：独立复算确认 R3 流量参考正确、界面速度参考存在逐点采样错误；定位到不等黏度耦合滑移与独立伪电流缺陷；新增默认关闭的共动补丁，但完整门仍未通过。  
-**未完成项与风险**：未给出同时满足原参数、分层、Q/u_interface/伪电流全部门的求解器修复；共动补丁只把 Q 偏差从 {pct(base['Q_rel_error'])} 降到 {pct(patched['Q_rel_error'])}，伪电流不变；结论基于二维定常算例，不能外推到三维非定常。
+**未完成项与风险**：未给出同时满足原参数、分层、Q/u_interface/伪电流全部门的求解器修复；共动补丁只把 Q 偏差从 {pct(base["Q_rel_error"])} 降到 {pct(patched["Q_rel_error"])}，伪电流不变；结论基于二维定常算例，不能外推到三维非定常。
 
 ## ① 案例介绍
 
@@ -163,13 +166,13 @@ $$(\\nu u')'=-G,\\qquad u(0)=u(H)=0,\\qquad [u]_h=0,\\qquad [\\nu u']_h=0.$$
 1. **手推闭式**：各层 $u_i=a_i y^2+b_i y+c_i$，$a_i=-G/(2\\nu_i)$；由壁面、界面速度与剪切连续条件解系数，并解析积分 $Q=\\int u\\,dy$。
 2. **有限体积 BVP**：在 $0..H$ 上离散 $(\\nu u')'=-G$，单元面黏度按中点赋值，Thomas 三对角求解，梯形积分 $Q$。该途径不调用闭式系数。
 
-`ny=33` 的独立复核：闭式 $Q={num(cand['r3_halfway_mixture']['Q_total'])}$，BVP $Q={num(cross['bvp']['Q_total'])}$，相对差 ${cross['Q_relative_difference']:.3e}$；界面速度闭式 ${num(cand['r3_halfway_mixture']['u_interface'])}$，BVP ${num(cross['bvp']['u_interface'])}$，相对差 ${cross['u_interface_relative_difference']:.3e}$。
+`ny=33` 的独立复核：闭式 $Q={num(cand["r3_halfway_mixture"]["Q_total"])}$，BVP $Q={num(cross["bvp"]["Q_total"])}$，相对差 ${cross["Q_relative_difference"]:.3e}$；界面速度闭式 ${num(cand["r3_halfway_mixture"]["u_interface"])}$，BVP ${num(cross["bvp"]["u_interface"])}$，相对差 ${cross["u_interface_relative_difference"]:.3e}$。
 
 ### 参考值审计结论
 
 - 设计值 $0.32768$ 可复算，但使用 $H=32,h=16$ 和纯组分黏度，与本运行的 bounce-back 壁面和共动混合黏度不符。
-- R3 流量 ${num(reg['r3_recomputed_Q'])}$ 与独立值一致，是正确流量参考。
-- R3 界面速度 ${num(reg['r3_registered_u_interface'])}$ 是现有 `analytic.py` 在 `profile[floor(h)]`（即 $y=15$）取值的产物，不是界面值；精确界面速度为 ${num(reg['r3_exact_u_interface'])}$，采样偏差 ${pct(reg['r3_u_interface_sampling_bias'])}$。
+- R3 流量 ${num(reg["r3_recomputed_Q"])}$ 与独立值一致，是正确流量参考。
+- R3 界面速度 ${num(reg["r3_registered_u_interface"])}$ 是现有 `analytic.py` 在 `profile[floor(h)]`（即 $y=15$）取值的产物，不是界面值；精确界面速度为 ${num(reg["r3_exact_u_interface"])}$，采样偏差 ${pct(reg["r3_u_interface_sampling_bias"])}$。
 
 ### 隔离式修复
 
@@ -181,7 +184,7 @@ $$(\\nu u')'=-G,\\qquad u(0)=u(H)=0,\\qquad [u]_h=0,\\qquad [\\nu u']_h=0.$$
 
 {baseline_table}
 
-基线有限、定常、分层（$\\phi$ 对比度 {num(base['phi_contrast'])}），界面位置 {num(base['interface_crossing'])}，与参考 h={base['reference']['h']:g} 的位置误差 {pct(base['interface_position_rel_error'])}。Q 与伪电流失败，界面速度按精确参考仅以 {pct(base['u_interface_rel_error'])} 通过 5% 门。
+基线有限、定常、分层（$\\phi$ 对比度 {num(base["phi_contrast"])}），界面位置 {num(base["interface_crossing"])}，与参考 h={base["reference"]["h"]:g} 的位置误差 {pct(base["interface_position_rel_error"])}。Q 与伪电流失败，界面速度按精确参考仅以 {pct(base["u_interface_rel_error"])} 通过 5% 门。
 
 ### 网格阶梯
 
@@ -191,15 +194,15 @@ $$(\\nu u')'=-G,\\qquad u(0)=u(H)=0,\\qquad [u]_h=0,\\qquad [\\nu u']_h=0.$$
 
 ### 等黏度对照与壁面校准
 
-$M=1,ny=33$：$Q_{{model}}={num(m1['Q_total'])}$，$Q_{{ref}}={num(m1['Q_ref'])}$，误差 {pct(m1['Q_rel_error'])}；$u_{{interface}}$ 误差 {pct(m1['u_interface_rel_error'])}。单相校准：$H=32$ 的 Q 误差 {pct(h32['Q_error_rel'])}，$H=31$ 的 Q 误差 {pct(h31['Q_error_rel'])}。两者共同排除“算子/壁面/参考整体错误”。
+$M=1,ny=33$：$Q_{{model}}={num(m1["Q_total"])}$，$Q_{{ref}}={num(m1["Q_ref"])}$，误差 {pct(m1["Q_rel_error"])}；$u_{{interface}}$ 误差 {pct(m1["u_interface_rel_error"])}。单相校准：$H=32$ 的 Q 误差 {pct(h32["Q_error_rel"])}，$H=31$ 的 Q 误差 {pct(h31["Q_error_rel"])}。两者共同排除“算子/壁面/参考整体错误”。
 
 ### 修复与反证尝试
 
 {fix_table}
 
-- 共动 x 投影减小组分滑移：$Q_1/Q_2$ 由基线的 $Q_1={num(base_rec['history'][-1]['Q1'])}$、$Q_2={num(base_rec['history'][-1]['Q2'])}$，变为补丁的 $Q_1={num(patched_rec['history'][-1]['Q1'])}$、$Q_2={num(patched_rec['history'][-1]['Q2'])}$；Q 偏差由 {pct(base['Q_rel_error'])} 降至 {pct(patched['Q_rel_error'])}，但仍差约 {100.0 * (abs(patched['Q_rel_error']) - 0.05):.3f} 个百分点到 5% 门；伪电流比仍为 {pct(patched['spurious_over_umax'])}。
+- 共动 x 投影减小组分滑移：$Q_1/Q_2$ 由基线的 $Q_1={num(base_rec["history"][-1]["Q1"])}$、$Q_2={num(base_rec["history"][-1]["Q2"])}$，变为补丁的 $Q_1={num(patched_rec["history"][-1]["Q1"])}$、$Q_2={num(patched_rec["history"][-1]["Q2"])}$；Q 偏差由 {pct(base["Q_rel_error"])} 降至 {pct(patched["Q_rel_error"])}，但仍差约 {100.0 * (abs(patched["Q_rel_error"]) - 0.05):.3f} 个百分点到 5% 门；伪电流比仍为 {pct(patched["spurious_over_umax"])}。
 - 镜像壁 + $G_{{12}}=-2.0$ 可通过 Q/界面/伪电流数值门，但 $\\phi$ 对比度仅约 0.26，已非原分层问题；$G_{{12}}=-2.05$ 恢复分层但伪电流失败。改变 $G_{{12}}$ 不属于原参数修复。
-- 在 20000 步后强制 $u_y=0$ 虽消除伪速度，却把界面推到 y={num(next((m['interface_crossing'] for l, r, m in fix_rows if l == 'zero-uy after 20k'), float('nan')))}，物理解被破坏，已否定。
+- 在 20000 步后强制 $u_y=0$ 虽消除伪速度，却把界面推到 y={num(next((m["interface_crossing"] for l, r, m in fix_rows if l == "zero-uy after 20k"), float("nan")))}，物理解被破坏，已否定。
 
 ## ④ 结果图
 
@@ -217,8 +220,8 @@ $M=1,ny=33$：$Q_{{model}}={num(m1['Q_total'])}$，$Q_{{ref}}={num(m1['Q_ref'])}
 
 1. **行号不是壁面坐标**：bounce-back 下必须用 $y=j-0.5$；否则会把 h=15.5 误写成 16，并选错 H。
 2. **混合黏度不能省略**：两分量共动时有效黏度是密度加权值，不是任一组分的纯黏度。
-3. **界面速度不能逐行取样**：非整数 h 必须解析求值或插值；现有 `profile[floor(h)]` 造成约 {pct(reg['r3_u_interface_sampling_bias'])} 偏差。
-4. **伪电流是独立缺陷**：$M=1$ 的 Q/u_interface 已通过，但伪速度比仍为 {pct(m1['spurious_over_umax'])}，说明它并非只由黏度比失配引起。
+3. **界面速度不能逐行取样**：非整数 h 必须解析求值或插值；现有 `profile[floor(h)]` 造成约 {pct(reg["r3_u_interface_sampling_bias"])} 偏差。
+4. **伪电流是独立缺陷**：$M=1$ 的 Q/u_interface 已通过，但伪速度比仍为 {pct(m1["spurious_over_umax"])}，说明它并非只由黏度比失配引起。
 5. **不能靠改 $G_{{12}}$ 过门**：降低 $G_{{12}}$ 虽能压伪电流，却同时破坏分层；强制 $u_y=0$ 会破坏界面输运。本报告未把这些配置当作原问题修复。
 6. **适用范围**：结论适用于本二维、定常、x 周期、低马赫数算例；不证明三维、非定常或其他 EOS 同样失败。
 
@@ -226,12 +229,12 @@ $M=1,ny=33$：$Q_{{model}}={num(m1['Q_total'])}$，$Q_{{ref}}={num(m1['Q_ref'])}
 
 **回答：不达标，FAIL。** 原参数 $M=5,ny=33$ 下：
 
-- $Q_{{total}}$ 误差 {pct(base['Q_rel_error'])} > 5% → FAIL；
-- $u_{{interface}}$ 误差 {pct(base['u_interface_rel_error'])} ≤5% → PASS；
-- 伪速度比 {pct(base['spurious_over_umax'])} >0.5% → FAIL；
+- $Q_{{total}}$ 误差 {pct(base["Q_rel_error"])} > 5% → FAIL；
+- $u_{{interface}}$ 误差 {pct(base["u_interface_rel_error"])} ≤5% → PASS；
+- 伪速度比 {pct(base["spurious_over_umax"])} >0.5% → FAIL；
 - finite/steady/stratified 均通过。
 
-若按报告纪律更严格地问“是否 <3%”：**否**。基线 Q 为 {pct(base['Q_rel_error'])}、界面速度为 {pct(base['u_interface_rel_error'])}、伪速度比为 {pct(base['spurious_over_umax'])}，均不满足 <3%；共动补丁后 Q={pct(patched['Q_rel_error'])}、界面速度={pct(patched['u_interface_rel_error'])}，也均不满足 <3%。
+若按报告纪律更严格地问“是否 <3%”：**否**。基线 Q 为 {pct(base["Q_rel_error"])}、界面速度为 {pct(base["u_interface_rel_error"])}、伪速度比为 {pct(base["spurious_over_umax"])}，均不满足 <3%；共动补丁后 Q={pct(patched["Q_rel_error"])}、界面速度={pct(patched["u_interface_rel_error"])}，也均不满足 <3%。
 
 ## ⑦ 验证与回归（含复现命令）
 

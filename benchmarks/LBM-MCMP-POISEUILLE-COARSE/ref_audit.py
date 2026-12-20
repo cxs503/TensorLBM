@@ -106,9 +106,7 @@ def path_b(nu_l: float, nu_u: float) -> dict:
     b_l, c_l, b_u, c_u = np.linalg.solve(A, rhs)
     # integrate exactly with the solved coefficients
     Q_lower = a_l * h**3 / 3.0 + b_l * h**2 / 2.0 + c_l * h
-    Q_upper = (
-        a_u * (H**3 - h**3) / 3.0 + b_u * (H * H - h * h) / 2.0 + c_u * (H - h)
-    )
+    Q_upper = a_u * (H**3 - h**3) / 3.0 + b_u * (H * H - h * h) / 2.0 + c_u * (H - h)
     prof = []
     for j in range(NY):
         y = j - 0.5
@@ -193,7 +191,9 @@ def main(argv=None) -> int:
         mission_id=33658,
         round=2,
         geometry=dict(ny=NY, H=H, f=F, h=HALF - 0.5, y_offset=0.5, interface_rows=HALF),
-        viscosities=dict(nu_lower=nu_l, nu_upper=nu_u, M=M, tau_lower=TAU_LOWER, tau_upper=TAU_UPPER),
+        viscosities=dict(
+            nu_lower=nu_l, nu_upper=nu_u, M=M, tau_lower=TAU_LOWER, tau_upper=TAU_UPPER
+        ),
         path_A_repo_helper=a,
         path_B_linear_solve=b,
         path_C_ode_and_quadrature=c,

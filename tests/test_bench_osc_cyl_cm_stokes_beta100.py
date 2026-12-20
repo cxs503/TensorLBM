@@ -43,9 +43,7 @@ def test_pass_rule_and_tolerance_and_repro_artifacts():
     ref = verdict["ref"]["C_I"]
     rel = abs(got - ref) / ref
     assert math.isclose(rel, verdict["rel_error"]["C_I_E1_halfway_vs_ref"], rel_tol=1e-9)
-    assert math.isclose(
-        verdict["got"]["C_I_E1_legacy_halfway"], got, rel_tol=1e-12, abs_tol=1e-12
-    )
+    assert math.isclose(verdict["got"]["C_I_E1_legacy_halfway"], got, rel_tol=1e-12, abs_tol=1e-12)
     expected = "PASS" if rel <= case["tolerance"]["rel_tol"] else "FAIL"
     assert verdict["verdict"] == expected
     assert (BENCH / "run.py").exists()

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Query the benchmark registry from tracked assets and the tutorial catalogue."""
+
 from __future__ import annotations
 
 import argparse
@@ -30,7 +31,9 @@ def attach_validation_matrix(records: list[dict], root: Path) -> list[str]:
     """Associate validation definitions by exact archived artifact path."""
     directory = root / "benchmarks/validation_matrix"
     definitions = json.loads((directory / "matrix.json").read_text(encoding="utf-8"))
-    references = json.loads((directory / "references.json").read_text(encoding="utf-8"))["references"]
+    references = json.loads((directory / "references.json").read_text(encoding="utf-8"))[
+        "references"
+    ]
     report = json.loads((directory / "BENCHMARK_REF_VS_GOT.json").read_text(encoding="utf-8"))
     historical_rows = {row["case"]: row for row in report["cases"]}
     by_result = defaultdict(list)
@@ -55,28 +58,41 @@ def attach_validation_matrix(records: list[dict], root: Path) -> list[str]:
         if matches:
             record = matches[0]
         else:
-            record = {"id": f"matrix:{case_id}", "category": None, "tutorial": {},
-                      "variants": [], "current_acceptance": "not_evaluated", "validation_matrix": []}
+            record = {
+                "id": f"matrix:{case_id}",
+                "category": None,
+                "tutorial": {},
+                "variants": [],
+                "current_acceptance": "not_evaluated",
+                "validation_matrix": [],
+            }
             records.append(record)
         missing = set(case["refs"]) - references.keys()
         if missing:
             errors.append(f"{case_id}: undefined reference IDs {sorted(missing)}")
             continue
         archived = historical_rows.get(case_id)
-        record["validation_matrix"].append({
-            "id": case_id, "definition": case,
-            "references": {key: references[key] for key in case["refs"]},
-            "archived_comparison": None if archived is None else {
-                "path": "benchmarks/validation_matrix/BENCHMARK_REF_VS_GOT.json",
-                "status": archived["status"], "artifact": archived["artifact"],
-                "artifact_sha256": archived["artifact_sha256"],
-            },
-        })
+        record["validation_matrix"].append(
+            {
+                "id": case_id,
+                "definition": case,
+                "references": {key: references[key] for key in case["refs"]},
+                "archived_comparison": None
+                if archived is None
+                else {
+                    "path": "benchmarks/validation_matrix/BENCHMARK_REF_VS_GOT.json",
+                    "status": archived["status"],
+                    "artifact": archived["artifact"],
+                    "artifact_sha256": archived["artifact_sha256"],
+                },
+            }
+        )
     return errors
 
 
-def historical_evidence_gap_errors(definition: dict, tracked: set[PurePosixPath],
-                                   *, is_canonical_xval: bool) -> list[str]:
+def historical_evidence_gap_errors(
+    definition: dict, tracked: set[PurePosixPath], *, is_canonical_xval: bool
+) -> list[str]:
     """An explicit archive-only exception; never substitute an audit for a result."""
     gap = definition.get("historical_evidence_gap")
     if not isinstance(gap, dict) or not is_canonical_xval:
@@ -92,8 +108,13 @@ def historical_evidence_gap_errors(definition: dict, tracked: set[PurePosixPath]
     if not isinstance(missing, list) or not missing:
         return errors + ["historical evidence gap requires missing original result paths"]
     for path in missing:
-        if (not isinstance(path, str) or path in {"", "."} or PurePosixPath(path).is_absolute()
-                or ".." in PurePosixPath(path).parts or str(PurePosixPath(path)) != path):
+        if (
+            not isinstance(path, str)
+            or path in {"", "."}
+            or PurePosixPath(path).is_absolute()
+            or ".." in PurePosixPath(path).parts
+            or str(PurePosixPath(path)) != path
+        ):
             errors.append(f"invalid missing original result path: {path!r}")
         elif PurePosixPath(path) in tracked:
             errors.append(f"original result is now tracked; review evidence gap: {path}")
@@ -102,11 +123,15 @@ def historical_evidence_gap_errors(definition: dict, tracked: set[PurePosixPath]
 
 def attach_declared_cases(records: list[dict], root: Path) -> list[str]:
     """Register standalone benchmark and cross-validation manifests from the Git index."""
-    manifests = sorted(tracked_files(root, ":(glob)xval/*/benchmark_case.json",
-                                     f":(glob){XVAL_CASE_ROOT}/*/benchmark_case.json",
-                                     ":(glob)benchmarks/*/benchmark_case.json",
-                                     *(f":(glob)benchmarks/{bucket}/*/benchmark_case.json"
-                                       for bucket in BUCKETS)))
+    manifests = sorted(
+        tracked_files(
+            root,
+            ":(glob)xval/*/benchmark_case.json",
+            f":(glob){XVAL_CASE_ROOT}/*/benchmark_case.json",
+            ":(glob)benchmarks/*/benchmark_case.json",
+            *(f":(glob)benchmarks/{bucket}/*/benchmark_case.json" for bucket in BUCKETS),
+        )
+    )
     if not manifests:
         return []
     tracked = tracked_files(root)
@@ -145,11 +170,16 @@ def attach_declared_cases(records: list[dict], root: Path) -> list[str]:
                 errors.append(f"{manifest}: expected a list of paths for {field}")
                 continue
             for path in paths:
-                if not isinstance(path, str) or PurePosixPath(path) not in tracked or not (root / path).is_file():
+                if (
+                    not isinstance(path, str)
+                    or PurePosixPath(path) not in tracked
+                    or not (root / path).is_file()
+                ):
                     errors.append(f"{manifest}: missing tracked {field} asset {path!r}")
         if "historical_evidence_gap" in definition:
             gap_errors = historical_evidence_gap_errors(
-                definition, tracked,
+                definition,
+                tracked,
                 is_canonical_xval=manifest.parent.parent == XVAL_CASE_ROOT and inferred is None,
             )
             errors.extend(f"{manifest}: {error}" for error in gap_errors)
@@ -160,8 +190,11 @@ def attach_declared_cases(records: list[dict], root: Path) -> list[str]:
         if len(errors) == previous_errors:
             declared = {field: definition[field] for field in fields}
             declared["references"] = definition.get("references", [])
-            metadata = {"manifest": str(manifest), "scope": definition["scope"],
-                        "criteria": definition["criteria"]}
+            metadata = {
+                "manifest": str(manifest),
+                "scope": definition["scope"],
+                "criteria": definition["criteria"],
+            }
             if "historical_evidence_gap" in definition:
                 metadata["evidence_state"] = "historical_incomplete"
                 metadata["historical_evidence_gap"] = definition["historical_evidence_gap"]
@@ -169,13 +202,23 @@ def attach_declared_cases(records: list[dict], root: Path) -> list[str]:
                 inferred["variants"][0].update(declared)
                 inferred[category] = metadata
                 continue
-            records.append({
-                "id": case_id, "category": category, "tutorial": {},
-                "current_acceptance": "not_evaluated", "validation_matrix": [],
-                "variants": [{"path": directory, "archive_bucket": "xval" if is_xval else None,
-                              **declared}],
-                category: metadata,
-            })
+            records.append(
+                {
+                    "id": case_id,
+                    "category": category,
+                    "tutorial": {},
+                    "current_acceptance": "not_evaluated",
+                    "validation_matrix": [],
+                    "variants": [
+                        {
+                            "path": directory,
+                            "archive_bucket": "xval" if is_xval else None,
+                            **declared,
+                        }
+                    ],
+                    category: metadata,
+                }
+            )
             registered_ids.add(case_id)
     return errors
 
@@ -195,12 +238,14 @@ def build_registry(root: Path = ROOT) -> tuple[list[dict], list[str]]:
         reproduction = by_dir[path / "reproduction"]
         members = sorted(by_dir[path] + reproduction)
         result_paths = [
-            p for p in members
+            p
+            for p in members
             if p.suffix in {".json", ".csv", ".npz"}
             and p.stem.startswith(("result", "summary", "validation_status", "benchmark"))
         ]
         reference_paths = [
-            p for p in members
+            p
+            for p in members
             if p.stem.lower().startswith(("refdata", "reference", "bibliography"))
             and p.suffix != ".py"
         ]
@@ -221,10 +266,18 @@ def build_registry(root: Path = ROOT) -> tuple[list[dict], list[str]]:
             "path": directory,
             "archive_bucket": path.parts[1],
             "source": [str(p) for p in members if p.suffix == ".py"],
-            "config": [str(p) for p in members if p.suffix in {".yaml", ".yml", ".toml"}
-                       or p.suffix == ".json" and p.stem.startswith(("config", "case"))],
-            "documentation": [str(p) for p in members
-                              if p.name.lower() in {"readme.md", "report.md", "results.md"}],
+            "config": [
+                str(p)
+                for p in members
+                if p.suffix in {".yaml", ".yml", ".toml"}
+                or p.suffix == ".json"
+                and p.stem.startswith(("config", "case"))
+            ],
+            "documentation": [
+                str(p)
+                for p in members
+                if p.name.lower() in {"readme.md", "report.md", "results.md"}
+            ],
             "reference_files": list(map(str, reference_paths)),
             "references": references,
             "results": list(map(str, result_paths)),
@@ -241,25 +294,37 @@ def build_registry(root: Path = ROOT) -> tuple[list[dict], list[str]]:
                 if PurePosixPath(value) not in files:
                     errors.append(f"{row['id']}: untracked {field}: {value}")
                 manuals[field] = {
-                    "path": value, "sha256": hashlib.sha256((root / value).read_bytes()).hexdigest(),
+                    "path": value,
+                    "sha256": hashlib.sha256((root / value).read_bytes()).hexdigest(),
                 }
         for path in paths:
             if not any(PurePosixPath(path) in file.parents for file in files):
                 errors.append(f"{row['id']}: no tracked assets under {path}")
-        records.append({
-            "id": row["id"], "category": row["category"], "tutorial": manuals,
-            "variants": [assets(p) for p in paths], "current_acceptance": "not_evaluated",
-        })
+        records.append(
+            {
+                "id": row["id"],
+                "category": row["category"],
+                "tutorial": manuals,
+                "variants": [assets(p) for p in paths],
+                "current_acceptance": "not_evaluated",
+            }
+        )
 
     roots = {
-        PurePosixPath(*path.parts[:3]) for path in files
+        PurePosixPath(*path.parts[:3])
+        for path in files
         if len(path.parts) >= 4 and path.parts[0] == "benchmarks" and path.parts[1] in BUCKETS
     }
     for path in sorted(roots - covered):
-        records.append({
-            "id": str(path), "category": None, "tutorial": {},
-            "variants": [assets(str(path))], "current_acceptance": "not_evaluated",
-        })
+        records.append(
+            {
+                "id": str(path),
+                "category": None,
+                "tutorial": {},
+                "variants": [assets(str(path))],
+                "current_acceptance": "not_evaluated",
+            }
+        )
     errors.extend(attach_validation_matrix(records, root))
     errors.extend(attach_declared_cases(records, root))
 
@@ -269,8 +334,14 @@ def build_registry(root: Path = ROOT) -> tuple[list[dict], list[str]]:
             variant.setdefault("evidence", [])
             variants_by_dir[PurePosixPath(variant["path"])].append(variant)
     for path in sorted(files | tracked_files(root, "xval")):
-        owner = next((parent.parent for parent in path.parents
-                      if parent.name == "evidence" and parent.parent in variants_by_dir), None)
+        owner = next(
+            (
+                parent.parent
+                for parent in path.parents
+                if parent.name == "evidence" and parent.parent in variants_by_dir
+            ),
+            None,
+        )
         if owner is not None:
             for variant in variants_by_dir[owner]:
                 if str(path) not in variant["evidence"]:
@@ -307,7 +378,11 @@ def case_link_index(records: list[dict]) -> tuple[dict, dict]:
             if kind in row:
                 declare(row[kind].get("manifest"), case_id, "case_manifest")
         for entry in row["validation_matrix"]:
-            declare(entry["definition"].get("measure", {}).get("artifact"), case_id, "matrix.measure_artifact")
+            declare(
+                entry["definition"].get("measure", {}).get("artifact"),
+                case_id,
+                "matrix.measure_artifact",
+            )
             comparison = entry.get("archived_comparison")
             if comparison:
                 declare(comparison.get("artifact"), case_id, "matrix.archived_artifact")
@@ -330,13 +405,18 @@ def staged_assets(root: Path, *areas: str):
 
 
 def explicit_links(links: dict, path: PurePosixPath) -> list[dict]:
-    return [{"case_id": case_id, "roles": sorted(roles)} for case_id, roles in sorted(links.get(path, {}).items())]
+    return [
+        {"case_id": case_id, "roles": sorted(roles)}
+        for case_id, roles in sorted(links.get(path, {}).items())
+    ]
 
 
 def asset_record(path: PurePosixPath, mode: str, oid: str, variants: dict, links: dict) -> dict:
     nearest = next((parent for parent in path.parents if parent in variants), None)
     return {
-        "path": str(path), "git_oid": oid, "git_mode": mode,
+        "path": str(path),
+        "git_oid": oid,
+        "git_mode": mode,
         "declared_case_ids": sorted(links.get(path, ())),
         "directory_case_ids": sorted(variants[nearest]) if nearest else [],
     }
@@ -349,15 +429,20 @@ def unassigned_summary(assets: list[dict]) -> dict:
             path = PurePosixPath(asset["path"])
             group = str(PurePosixPath(*path.parts[:2])) if len(path.parts) > 2 else path.parts[0]
             unassigned[group] += 1
-    return {"tracked_count": len(assets), "unassigned_count": sum(unassigned.values()),
-            "unassigned_by_directory": dict(sorted(unassigned.items()))}
+    return {
+        "tracked_count": len(assets),
+        "unassigned_count": sum(unassigned.values()),
+        "unassigned_by_directory": dict(sorted(unassigned.items())),
+    }
 
 
 def benchmark_asset_index(records: list[dict], root: Path) -> dict:
     """Keep the existing benchmark-only index shape, with complete case links."""
     variants, links = case_link_index(records)
-    assets = [asset_record(path, mode, oid, variants, links)
-              for path, mode, oid in staged_assets(root, "benchmarks")]
+    assets = [
+        asset_record(path, mode, oid, variants, links)
+        for path, mode, oid in staged_assets(root, "benchmarks")
+    ]
     return {"assets": assets, **unassigned_summary(assets)}
 
 
@@ -378,10 +463,17 @@ def evidence_asset_index(records: list[dict], root: Path) -> dict:
             asset = asset_record(path, mode, oid, variants, links)
             asset["case_links"] = explicit_links(links, path)
             assets.append(asset)
-    missing = [{"path": str(path), "case_links": explicit_links(links, path)}
-               for path in sorted(links.keys() - tracked)]
-    return {"schema_version": 1, "scope_roots": list(ASSET_ROOTS), "assets": assets,
-            **unassigned_summary(assets), "untracked_declarations": missing}
+    missing = [
+        {"path": str(path), "case_links": explicit_links(links, path)}
+        for path in sorted(links.keys() - tracked)
+    ]
+    return {
+        "schema_version": 1,
+        "scope_roots": list(ASSET_ROOTS),
+        "assets": assets,
+        **unassigned_summary(assets),
+        "untracked_declarations": missing,
+    }
 
 
 def exact_asset(records: list[dict], root: Path, value: str) -> dict | None:
@@ -392,8 +484,10 @@ def exact_asset(records: list[dict], root: Path, value: str) -> dict | None:
     variants, links = case_link_index(records)
     for indexed_path, mode, oid in staged_assets(root, f":(literal){path}"):
         if indexed_path == path:
-            return {**asset_record(path, mode, oid, variants, links),
-                    "case_links": explicit_links(links, path)}
+            return {
+                **asset_record(path, mode, oid, variants, links),
+                "case_links": explicit_links(links, path),
+            }
     return None
 
 
@@ -401,24 +495,40 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--json", action="store_true", help="export the complete registry")
-    group.add_argument("--asset-index", action="store_true",
-                       help="index every tracked benchmark file, with explicit and directory-based case links")
-    group.add_argument("--evidence-index", action="store_true",
-                       help="index tracked evidence/search roots and all exact registry associations")
-    group.add_argument("--owner-of", metavar="PATH",
-                       help="look up case associations for an exact tracked repository-relative file")
-    group.add_argument("--case", help="look up a case ID, registered case path or associated tracked file")
-    group.add_argument("--find-asset", metavar="TEXT",
-                       help="search tracked paths across benchmarks, docs, development and xval")
+    group.add_argument(
+        "--asset-index",
+        action="store_true",
+        help="index every tracked benchmark file, with explicit and directory-based case links",
+    )
+    group.add_argument(
+        "--evidence-index",
+        action="store_true",
+        help="index tracked evidence/search roots and all exact registry associations",
+    )
+    group.add_argument(
+        "--owner-of",
+        metavar="PATH",
+        help="look up case associations for an exact tracked repository-relative file",
+    )
+    group.add_argument(
+        "--case", help="look up a case ID, registered case path or associated tracked file"
+    )
+    group.add_argument(
+        "--find-asset",
+        metavar="TEXT",
+        help="search tracked paths across benchmarks, docs, development and xval",
+    )
     args = parser.parse_args()
     if args.find_asset is not None:
         query = args.find_asset.strip().casefold()
         if not query:
             parser.error("asset search requires a nonempty path fragment")
-        matches = sorted(str(p) for p in tracked_files(ROOT, *ASSET_ROOTS)
-                         if query in str(p).casefold())
-        print(json.dumps({"query": args.find_asset, "paths": matches},
-                         ensure_ascii=False, indent=2))
+        matches = sorted(
+            str(p) for p in tracked_files(ROOT, *ASSET_ROOTS) if query in str(p).casefold()
+        )
+        print(
+            json.dumps({"query": args.find_asset, "paths": matches}, ensure_ascii=False, indent=2)
+        )
         return 0 if matches else 1
     try:
         records, errors = build_registry()
@@ -445,7 +555,8 @@ def main() -> int:
         if args.case.startswith("xval/"):
             case_keys.add(args.case.replace("xval/", "xval:", 1))
         selected = [
-            row for row in records
+            row
+            for row in records
             if row["id"] in case_keys
             or any(v["path"] == args.case for v in row["variants"])
             or any(f"matrix:{entry['id']}" == args.case for entry in row["validation_matrix"])

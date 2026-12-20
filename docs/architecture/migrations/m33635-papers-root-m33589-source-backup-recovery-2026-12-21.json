@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "source_main_commit": "f292985ecab69fcbefa55ff2502140d4879d7c14",
+  "source_main_tree": "1069252b65dce610d741ebef7f5ec54120dc4927",
+  "source_prs": [3632, 3633, 3634, 3635, 3636, 3637, 3638],
+  "regression_source_prs": {"papers_root": 3636, "source_backup": 3637},
+  "main_top_level_directories": [
+    ".github", "app", "benchmarks", "development", "docs", "examples",
+    "models", "papers", "scripts", "src", "tests", "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github", "app", "benchmarks", "development", "docs", "examples",
+    "models", "scripts", "src", "tests", "tools"
+  ],
+  "retired_top_level_directories": ["papers"],
+  "placement": {
+    "old_path": "papers/lbm-osc-cyl-stokes-beta100",
+    "new_path": "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit",
+    "owner": "formal Benchmark case LBM-OSC-CYL-CM-STOKES-BETA100",
+    "reason": "The package audits the registered oscillatory-cylinder Benchmark and is not a manuscript source tree."
+  },
+  "entries": [
+    {"old_path":"papers/lbm-osc-cyl-stokes-beta100/README.md","new_path":"benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/README.md","source_mode":"100644","source_git_blob":"46aec2db711b28af41a75bcadf6df7f2086ee5b4","source_bytes":2249,"source_sha256":"61134012d6eb0cfcd6308903984f4f4b07934a88863255eea96acf8fb401d3e8","current_git_blob":"cafbba8389b0cffe659c76806599ab3fbecf9dbe","current_bytes":2405,"current_sha256":"b5bf20c3b8b0aa556859a2e544b8e9599dfa9c77c6dd6baac8aa277d60de6157","byte_identical":false},
+    {"old_path":"papers/lbm-osc-cyl-stokes-beta100/build_evidence_pack.py","new_path":"benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/build_evidence_pack.py","source_mode":"100644","source_git_blob":"c49b54a95e384b1cfd8c4cd25d052ef42ee6b864","source_bytes":26373,"source_sha256":"12f746afb175e6b5ac986edca6d76b0cdfa7ac027762aa8e78b7b5b7793169a0","current_git_blob":"2cc667d877bc316ba2a86ed8e21fed40182615fa","current_bytes":30556,"current_sha256":"c5cdddc5b824abb3d8e8b05fcf00eabd93319b1f0900975e83d235f8b831c636","byte_identical":false},
+    {"old_path":"papers/lbm-osc-cyl-stokes-beta100/build_report_payload.py","new_path":"benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/build_report_payload.py","source_mode":"100644","source_git_blob":"8b4628b27e7ea6a2ded0de4d84068dc12353d8f2","source_bytes":13480,"source_sha256":"6447f7fe2b20ccc40d31d00988694bf6610e7b29b77b01b54f58035f60813416","current_git_blob":"bd7eda29944f52bc94b50b54f3406de35f61fbdf","current_bytes":14174,"current_sha256":"3b88ec509ba2a5cd23e33eeab8bf69675d7eec36889028be1a39376fd50de223","byte_identical":false},
+    {"old_path":"papers/lbm-osc-cyl-stokes-beta100/build_t1_audit.py","new_path":"benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/build_t1_audit.py","source_mode":"100644","source_git_blob":"a96b46adf0b8fd876a49561451ae7e3530261eda","source_bytes":51467,"source_sha256":"5890b276dce4363a788c7a8fd902e88c04b17bbd010eb0309ebff105caf72ad7","current_git_blob":"864de29c7af864f17f59aa14fef953a6771980b9","current_bytes":53022,"current_sha256":"2edbbc7202103eb6b556397fbfd110ae03d7ac617cea3e3c77d78945092c29dc","byte_identical":false},
+    {"old_path":"papers/lbm-osc-cyl-stokes-beta100/check_evidence_pack.py","new_path":"benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/check_evidence_pack.py","source_mode":"100644","source_git_blob":"be77239c664142ef8ea9aee19b629799fd519fe6","source_bytes":13238,"source_sha256":"4cc0755412dcd62f43d5ce16c8d9db8679355cdc505dc262d6738c967bf0f385","current_git_blob":"dfa90055e775c585001ea615f4f430d80cfe5dcd","current_bytes":13906,"current_sha256":"bfff3c18be0aed6f04e6163cd82fcfb05260740e884149ed61d4b658dcb08bd6","byte_identical":false},
+    {"old_path":"papers/lbm-osc-cyl-stokes-beta100/data/evidence_pack_check.json","new_path":"benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/data/evidence_pack_check.json","source_mode":"100644","source_git_blob":"3684d247716549bca3e986b89bc8d834aa0d373f","source_bytes":3520,"source_sha256":"1251d3efd6a6a27dbe8e250e5b44a92960bb907e187be5cfc1caebcb8ecf96bc","current_git_blob":"387274a795ecdd362bdf5652c08daf35ae32939a","current_bytes":3598,"current_sha256":"17cf705b5883666749fc17691cb34a7ee27230a3b2589a075b0df3e0dd230253","byte_identical":false,"dynamic_fields":["generated_utc"],"current_normalized_sha256":"e8c9d5cdf869ec7a32518be78f38f11bd1b4d63dea4209b7af2c1d05826ca68a"},
+    {"old_path":"papers/lbm-osc-cyl-stokes-beta100/data/literature_records.json","new_path":"benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/data/literature_records.json","source_mode":"100644","source_git_blob":"d9b131d2bc0905c37943617d3f176e674adf145b","source_bytes":16157,"source_sha256":"a8e8c81f3ac318863657958d1ac783cb9df38da9d6107f63dc9610b39bcea685","current_git_blob":"d9b131d2bc0905c37943617d3f176e674adf145b","current_bytes":16157,"current_sha256":"a8e8c81f3ac318863657958d1ac783cb9df38da9d6107f63dc9610b39bcea685","byte_identical":true},
+    {"old_path":"papers/lbm-osc-cyl-stokes-beta100/data/momentum_budget_audit.json","new_path":"benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/data/momentum_budget_audit.json","source_mode":"100644","source_git_blob":"93afbfff886b51fd7adaf6304ea96f9bf10fe38b","source_bytes":4420,"source_sha256":"da03eeea80910f71f2e551875645e510330ac698ae4b85e71c36efee3e0c73e6","current_git_blob":"93afbfff886b51fd7adaf6304ea96f9bf10fe38b","current_bytes":4420,"current_sha256":"da03eeea80910f71f2e551875645e510330ac698ae4b85e71c36efee3e0c73e6","byte_identical":true},
+    {"old_path":"papers/lbm-osc-cyl-stokes-beta100/data/t1_reference_audit.json","new_path":"benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/data/t1_reference_audit.json","source_mode":"100644","source_git_blob":"5ecde5118ce2f3d2194d7ce91fda29078c43671c","source_bytes":58357,"source_sha256":"af6b5c964c705f0d8f86bc7cc24e18b6b3a2f87e8dcf74dfd9c7fc1520967278","current_git_blob":"1efe0b7c4fb2773e1ba65d76e376b1e868aab388","current_bytes":58383,"current_sha256":"da8f81afe9b4cb7d195db58150c0b934f10aa4434fc23c040da70dac9aba4772","byte_identical":false},
+    {"old_path":"papers/lbm-osc-cyl-stokes-beta100/evidence_pack.md","new_path":"benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/evidence_pack.md","source_mode":"100644","source_git_blob":"79643c67a60f650a33b4443e0da0504447447592","source_bytes":33230,"source_sha256":"ba9aabdb595eff36f339aa549724dcf7a6cf1e3cb2b81c476e6299a5e904731b","current_git_blob":"3056efddb5762563b341eb29ec7e68b0c6cfa351","current_bytes":33438,"current_sha256":"df4dbbdfa11a4df95a55d6b5a074021deaa5fa28736c0906d8eff6e710ca11fb","byte_identical":false},
+    {"old_path":"papers/lbm-osc-cyl-stokes-beta100/fetch_literature.py","new_path":"benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/fetch_literature.py","source_mode":"100644","source_git_blob":"e135c7162b597562a405a813e18342d71bb6695d","source_bytes":6110,"source_sha256":"9e0c81e31f724b77a196254ade56275c2142366ffa10a5868fa3a647569b0aaf","current_git_blob":"5f3c71955c41e15ce191d14a78b17b9f417e3815","current_bytes":6112,"current_sha256":"4a42d319fd8e29ecf00d1d3d352b4630b12f4282e9cbe96e3b93142759f02726","byte_identical":false},
+    {"old_path":"papers/lbm-osc-cyl-stokes-beta100/run_momentum_budget_audit.py","new_path":"benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/run_momentum_budget_audit.py","source_mode":"100644","source_git_blob":"66a7f33f669a156eaa3e6216ae6e6f18517435e7","source_bytes":6371,"source_sha256":"1cf6e6945030549966ad66c3c1371d918f7dd303edeab690483f3552e10ab4f2","current_git_blob":"7032d83babadff9190a97b181bc34ecc21989220","current_bytes":6373,"current_sha256":"ab3f2664fc3c9773d3b94457a9213ed3645afc0b5ea46aad1fd27359dda0c761","byte_identical":false}
+  ],
+  "recovered_generated_assets": [
+    {"path":"benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/figures/fig1_reference_curve.png","git_blob":"c539d520df970e9311389ad36fc65f35f6de5c14","bytes":76868,"sha256":"4fc99d45baa9d1296d83745486ebb103883345bbf3569763134de4b2a9a4878a"},
+    {"path":"benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/figures/fig2_geometry_conventions.png","git_blob":"43acc23c7643390b19c570e576b02bd1c19c8843","bytes":90159,"sha256":"875f209bd9939f891db2aa24b67f379143fc05d7d7a44e34695978b886b9f611"},
+    {"path":"benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/figures/fig3_error_budget.png","git_blob":"51e09467d05f280c92489e201896cdb13a331c8d","bytes":105731,"sha256":"5b296f6192339e6e76593d4a976840da0482a5847a70f5be9f045ddba3c53f70"},
+    {"path":"benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/figures/fig4_momentum_budget.png","git_blob":"00cf5b477211763ee01efe251009de811a77438f","bytes":47529,"sha256":"ca8ac261315b98c344274b5f6bde57f92eb89b949f024e988bcd85dd21beb0a7"}
+  ],
+  "generated_asset_recovery_note": "PR #3636's test and evidence pack referenced four figures that were absent from main. They were generated from the tracked audit JSON and the exact published Stokes formula only; no LBM solver or scientific campaign was rerun.",
+  "source_backup": {
+    "old_path": "src/tensorlbm/multiphase.py.bak",
+    "new_path": "development/evidence/m33589/original_multiphase.py.bak.txt",
+    "source_mode": "100644",
+    "source_git_blob": "bd52f9c7e4b9f150dd9b6c4ceadc108847b3a1e3",
+    "source_bytes": 66742,
+    "source_sha256": "f129da641e9871c78c35149fc2dd3733fa2ac7dd5a85fa526376711f5bcb0f8d",
+    "current_git_blob": "bd52f9c7e4b9f150dd9b6c4ceadc108847b3a1e3",
+    "current_bytes": 66742,
+    "current_sha256": "f129da641e9871c78c35149fc2dd3733fa2ac7dd5a85fa526376711f5bcb0f8d",
+    "byte_identical": true,
+    "canonical_source": "src/tensorlbm/multiphase.py",
+    "note": "The backup was byte-identical to the maintained module at source main and is preserved outside maintained Python scope with a .txt suffix."
+  },
+  "compatibility": {
+    "updated_current_consumers": [
+      "docs/m33635/README.md",
+      "docs/m33635/REPORT.md",
+      "tests/test_m33635_osc_cyl_stokes_audit.py",
+      "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit"
+    ],
+    "path_adjustment": "Only canonical path literals and repository-root parent depth were changed. Ruff safe fixes and formatting were applied separately to the Python files introduced by #3632-#3638.",
+    "preserved_scientific_state": "The T1 audit keeps its original FAIL verdict and numerical values. Historical evidence is not promoted to a current scientific acceptance."
+  },
+  "concurrent_ci_regression_repair": {
+    "source_prs": [3632, 3633, 3634, 3635, 3636, 3637, 3638],
+    "main_regression": {"ruff_check_findings": 69, "ruff_format_unformatted_files": 30},
+    "candidate_baseline": {"invalid_syntax_findings": 0, "ruff_check_findings": 3017, "ruff_format_unformatted_files": 2189},
+    "change": "Ruff default safe fixes and formatting only across Python files introduced or modified by the concurrent merges; two unused local test assignments were removed.",
+    "numerical_algorithm_changed": false,
+    "acceptance_threshold_changed": false,
+    "scientific_verdict_changed": false
+  },
+  "retained_root_constraints": {
+    "scripts": "The root remains with 201 active files requiring owner and compatibility review.",
+    "models": "The SUBOFF checkpoint remains blocked on original-input inference and external-consumer compatibility.",
+    "app": "The product/deployment boundary remains pending explicit architecture review."
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "acceptance_threshold_changed": false,
+    "scientific_verdict_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "note": "This is directory, source-authority and CI-governance recovery. No historical Verified result is counted as current scientific acceptance."
+  },
+  "validation": [
+    {"command": "python tests/test_m33635_papers_root_m33589_backup_recovery.py -v", "result": "PASS (4/4)", "scope": "Path retirement, checksum, compatibility and source-authority assertions."},
+    {"command": "python -m pytest tests/test_m33635_osc_cyl_stokes_audit.py -q", "result": "PASS (6/6)", "scope": "Stored-reference recomputation, evidence-pack integrity, exact source hashes and the recovered four static figures; no LBM solver run."},
+    {"command": "python tools/lint_ratchet.py --check", "result": "PASS (0 syntax, 3017 lint findings, 2189 unformatted files)", "scope": "The concurrent lint regression is removed and the format ceiling is one lower than the prior candidate."},
+    {"command": "bash tools/check_repository_governance.sh", "result": "PASS", "scope": "22 layout, 100 migration, 4 batch-specific, 10 source-authority, 3 manual-catalogue and 48 registry tests; 20,460 paths; 407 registry entries; zero hard ledger violations."}
+  ]
+}

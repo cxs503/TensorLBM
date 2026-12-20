@@ -597,9 +597,13 @@ def sc_two_component_force(
     if wall_mode not in ("dry", "mirror"):
         raise ValueError(f"wall_mode must be 'dry' or 'mirror', got {wall_mode!r}")
     if sc_form not in ("standard", "edm", "pressure_tensor"):
-        raise ValueError(f"sc_form must be 'standard', 'edm', or 'pressure_tensor', got {sc_form!r}")
+        raise ValueError(
+            f"sc_form must be 'standard', 'edm', or 'pressure_tensor', got {sc_form!r}"
+        )
 
-    def _neighbour_sums(field: torch.Tensor, square: bool = False) -> tuple[torch.Tensor, torch.Tensor]:
+    def _neighbour_sums(
+        field: torch.Tensor, square: bool = False
+    ) -> tuple[torch.Tensor, torch.Tensor]:
         if solid_mask is not None and wall_mode == "mirror":
             return _sc_neighbor_weighted_sum(
                 field, solid_mask, wall_psi=_mirror_wall_fill(field, solid_mask), square=square
@@ -833,7 +837,9 @@ def collide_sc_two_component(
     if force_scheme not in ("shift", "guo"):
         raise ValueError(f"force_scheme must be 'shift' or 'guo', got {force_scheme!r}")
     if sc_form not in ("standard", "edm", "pressure_tensor"):
-        raise ValueError(f"sc_form must be 'standard', 'edm', or 'pressure_tensor', got {sc_form!r}")
+        raise ValueError(
+            f"sc_form must be 'standard', 'edm', or 'pressure_tensor', got {sc_form!r}"
+        )
 
     rho1, ux1, uy1 = macroscopic(f1)
     rho2, ux2, uy2 = macroscopic(f2)

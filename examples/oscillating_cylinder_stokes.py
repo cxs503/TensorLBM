@@ -34,7 +34,6 @@ import json
 import math
 import os
 import sys
-from pathlib import Path
 
 import torch
 
@@ -43,14 +42,14 @@ _SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
-from tensorlbm.d2q9 import C, W, equilibrium, macroscopic
-from tensorlbm.solver import collide_bgk, stream
 from tensorlbm.boundaries import (
     apply_simple_channel_boundaries,
     bounce_back_cells,
     cylinder_mask,
     make_channel_wall_mask,
 )
+from tensorlbm.d2q9 import C, W, equilibrium
+from tensorlbm.solver import collide_bgk, stream
 
 
 def oscillating_wall_velocity(
@@ -138,13 +137,13 @@ def run_oscillating_cylinder(
     # KC = U_m T / D = U_m (2π/ω) / D
     # β = D/2 √(ω/ν)
     # Re_A = U_m D / ν = 4 KC β²
-    
+
     # For LBM stability, tau = 3*nu + 0.5 must be > 0.5
     # We set tau = 0.6 (moderately stable) and solve for U_m
     # tau = 3*nu + 0.5 = 0.6 => nu = 1/30 = 0.0333
     # nu = U_m * D / Re_A => U_m = nu * Re_A / D
     # U_m = 0.0333 * 4 * KC * beta^2 / D
-    
+
     tau_target = 0.6
     nu = (tau_target - 0.5) / 3.0  # 0.0333
     Re_A = 4.0 * KC * beta**2
@@ -192,7 +191,9 @@ def run_oscillating_cylinder(
 
         # Boundary conditions
         f = moving_wall_bounce_back(f, obstacle, ux_w, uy_w)
-        f = apply_simple_channel_boundaries(f, u_in=0.0, wall_mask=wall_mask, obstacle_mask=obstacle)
+        f = apply_simple_channel_boundaries(
+            f, u_in=0.0, wall_mask=wall_mask, obstacle_mask=obstacle
+        )
 
         # Check for NaN
         if torch.isnan(f).any():

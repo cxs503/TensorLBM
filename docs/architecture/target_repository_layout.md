@@ -6,6 +6,28 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m33635 papers-root and m33589 source-backup recovery ledger](migrations/m33635-papers-root-m33589-source-backup-recovery-2026-12-21.json)
+retires the `papers/` root reintroduced by PR #3636 by placing its complete
+twelve-file T1 audit beneath the registered oscillatory-cylinder Benchmark.
+It also moves the byte-identical `src/tensorlbm/multiphase.py.bak` introduced by
+PR #3637 to `development/evidence/m33589/` with a non-importable suffix. Current
+commands, reports and tests use the canonical Benchmark path; original and
+current fingerprints are recorded. The same recovery removes the lint/format
+regression introduced by #3632-#3638 using Ruff default safe fixes and formatting
+only. No numerical algorithm, threshold or verdict changed, and no scientific
+rerun is claimed.
+
+The [m33627 root-solver recovery ledger](migrations/m33627-root-solver-recovery-2026-12-20.json)
+removes the standalone `solver.py` source entry point reintroduced by PR #3626
+and preserves the complete three-file mission bundle under `development/evidence/`.
+The helper and its analytic defect check retain their exact Git blobs as
+non-maintained `.py.txt` assets; a formatted `replay.py` is the explicit execution
+entry point. The note identifies that command and the canonical `src/tensorlbm`
+source boundary. This recovery does not alter a maintained numerical algorithm
+or claim a scientific replay. It was revalidated after concurrent PR #3630;
+that merge's new maintained Python files received Ruff import cleanup and
+formatting only, with the repository lint baseline unchanged.
+
 The [P254W1-N04 turbulence-runner placement ledger](migrations/p254w1-n04-turbulence-runner-placement-2026-12-20.json)
 places the maintained runner with its formal Benchmark owner and records the
 destination-scope Ruff import cleanup and formatting separately from the source
@@ -1037,3 +1059,15 @@ The [backward-step legacy source-entrypoint ledger](migrations/backward-step-leg
 replaces one machine-specific checkout path with the repository-local canonical
 `src/tensorlbm` entrypoint. The pending benchmark algorithm, thresholds and
 published evidence are unchanged; no scientific replay is claimed.
+
+The [m33636 concurrent-root recovery ledger](migrations/m33636-concurrent-root-recovery-2026-12-21.json)
+re-retires both `papers/` and `tmp/` after PRs #3639 and #3640. The additional
+oscillating-cylinder receipt is preserved byte-for-byte with its registered
+Benchmark, the platform payload is preserved under development evidence, and
+maintained examples no longer depend on a mission-local absolute checkout.
+The same ledger records the subsequent rebase onto main `9ee6122b` after
+#3642, #3623 and #3631.  Conflict resolution keeps the current m33658 R2 MCMP
+runner and honest-FAIL test, while safe import cleanup and formatting remove
+the concurrent lint debt with unchanged callable ASTs.  The `papers/` and
+`tmp/` retirement, asset fingerprints and scientific-acceptance boundary are
+unchanged.

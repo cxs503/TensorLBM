@@ -103,8 +103,8 @@ def main() -> int:
         out[str(ny)] = run_one(ny, steps)
         r = out[str(ny)]
         print(
-            f"ny={ny}: Q={r['Q']:.6f} err_Q={100*r['err_Q']:+.3f}% "
-            f"u_ifc={r['u_ifc']:.6f} err_u={100*r['err_u']:+.3f}% "
+            f"ny={ny}: Q={r['Q']:.6f} err_Q={100 * r['err_Q']:+.3f}% "
+            f"u_ifc={r['u_ifc']:.6f} err_u={100 * r['err_u']:+.3f}% "
             f"steady={r['steady']} spurious={r['spurious']:.5f} "
             f"Q1={r['Q1']:.6f} Q2={r['Q2']:.6f}",
             flush=True,

@@ -26,11 +26,12 @@ References
 
 from __future__ import annotations
 
+from typing import Tuple
+
 import torch
-from typing import Tuple, Optional
 
 from .d2q9 import C as C2Q9
-from .vof_interface_capture import compute_interface_normal, compute_curvature
+from .vof_interface_capture import compute_curvature, compute_interface_normal
 
 __all__ = [
     "csf_force",
@@ -154,8 +155,11 @@ def guo_force_term(
     c = C2Q9.to(device=device, dtype=dtype)
     cx = c[:, 0].view(9, 1, 1)
     cy = c[:, 1].view(9, 1, 1)
-    w = torch.tensor([4/9, 1/9, 1/9, 1/9, 1/9, 1/36, 1/36, 1/36, 1/36],
-                     device=device, dtype=dtype).view(9, 1, 1)
+    w = torch.tensor(
+        [4 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 36, 1 / 36, 1 / 36, 1 / 36],
+        device=device,
+        dtype=dtype,
+    ).view(9, 1, 1)
 
     # c_i . F
     c_dot_F = cx * fx.unsqueeze(0) + cy * fy.unsqueeze(0)
@@ -238,7 +242,7 @@ def capillary_time_step(
     Returns:
         Maximum stable time step
     """
-    return cfl * (rho * dx**3 / sigma)**0.5
+    return cfl * (rho * dx**3 / sigma) ** 0.5
 
 
 def laplace_pressure_test(

@@ -24,16 +24,17 @@ The fix adds this delta_p as a source term to the Guo forcing, effectively
 cancelling the imbalance and enforcing co-motion.
 """
 
-import torch
-import sys
 import os
+import sys
+
+import torch
 
 # Insert src path
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src"))
 
 from tensorlbm.d2q9 import equilibrium, macroscopic
-from tensorlbm.multiphase import sc_two_component_force, guo_force_term
+from tensorlbm.multiphase import guo_force_term, sc_two_component_force
 
 
 def collide_sc_two_component_fixed(
@@ -52,21 +53,30 @@ def collide_sc_two_component_fixed(
     psi=None,
 ):
     """Fixed collide_sc_two_component with proper co-motion enforcement.
-    
+
     When u_eq="viscous_fixed", uses mixture velocity with momentum-exchange
     correction to enforce co-motion while conserving total momentum.
     """
     if force_scheme not in ("shift", "guo"):
         raise ValueError(f"force_scheme must be 'shift' or 'guo', got {force_scheme!r}")
     if sc_form not in ("standard", "edm", "pressure_tensor"):
-        raise ValueError(f"sc_form must be 'standard', 'edm', or 'pressure_tensor', got {sc_form!r}")
+        raise ValueError(
+            f"sc_form must be 'standard', 'edm', or 'pressure_tensor', got {sc_form!r}"
+        )
 
     rho1, ux1, uy1 = macroscopic(f1)
     rho2, ux2, uy2 = macroscopic(f2)
 
     Fx1, Fy1, Fx2, Fy2 = sc_two_component_force(
-        rho1, rho2, G_12, gx, gy, solid_mask,
-        wall_mode=wall_mode, sc_form=sc_form, psi=psi,
+        rho1,
+        rho2,
+        G_12,
+        gx,
+        gy,
+        solid_mask,
+        wall_mode=wall_mode,
+        sc_form=sc_form,
+        psi=psi,
     )
 
     rho1_s = torch.clamp(rho1, min=1e-12)
@@ -88,7 +98,7 @@ def collide_sc_two_component_fixed(
         rho_tot = rho1_s + rho2_s
         u_mix_x = (rho1_s * ux1 + rho2_s * ux2) / rho_tot
         u_mix_y = (rho1_s * uy1 + rho2_s * uy2) / rho_tot
-        
+
         # Momentum-exchange correction:
         # When both components relax toward u_mix, the momentum imbalance is:
         #   delta_p = rho1*(u1-u_mix)/tau1 + rho2*(u2-u_mix)/tau2
@@ -99,7 +109,7 @@ def collide_sc_two_component_fixed(
         # The collision for component 2: f2_out = f2 - (f2 - feq2)/tau2 + source2
         # Total momentum change: rho1*(u1-u_mix)/tau1 + rho2*(u2-u_mix)/tau1 + sources
         # For momentum conservation: sources must cancel the imbalance
-        # 
+        #
         # The imbalance from using u_mix instead of u1/u2 in equilibrium:
         #   delta_mom_1 = rho1 * (u1 - u_mix) / tau1
         #   delta_mom_2 = rho2 * (u2 - u_mix) / tau2
@@ -109,17 +119,23 @@ def collide_sc_two_component_fixed(
         # Simple approach: distribute the correction proportionally to rho
         delta_mom_x = (rho1_s * (ux1 - u_mix_x)) / tau1 + (rho2_s * (ux2 - u_mix_x)) / tau2
         delta_mom_y = (rho1_s * (uy1 - u_mix_y)) / tau1 + (rho2_s * (uy2 - u_mix_y)) / tau2
-        
+
         # Apply correction as additional force (scaled by rho to get velocity shift)
         Fx1_corr = delta_mom_x
         Fy1_corr = delta_mom_y
         Fx2_corr = -delta_mom_x * (rho1_s / rho2_s)  # Opposite sign, scaled
         Fy2_corr = -delta_mom_y * (rho1_s / rho2_s)
-        
-        feq1 = equilibrium(rho1, u_mix_x + _shift1 * (Fx1 + Fx1_corr) / rho1_s,
-                           u_mix_y + _shift1 * (Fy1 + Fy1_corr) / rho1_s)
-        feq2 = equilibrium(rho2, u_mix_x + _shift2 * (Fx2 + Fx2_corr) / rho2_s,
-                           u_mix_y + _shift2 * (Fy2 + Fy2_corr) / rho2_s)
+
+        feq1 = equilibrium(
+            rho1,
+            u_mix_x + _shift1 * (Fx1 + Fx1_corr) / rho1_s,
+            u_mix_y + _shift1 * (Fy1 + Fy1_corr) / rho1_s,
+        )
+        feq2 = equilibrium(
+            rho2,
+            u_mix_x + _shift2 * (Fx2 + Fx2_corr) / rho2_s,
+            u_mix_y + _shift2 * (Fy2 + Fy2_corr) / rho2_s,
+        )
     elif u_eq == "self":
         feq1 = equilibrium(rho1, ux1 + _shift1 * Fx1 / rho1_s, uy1 + _shift1 * Fy1 / rho1_s)
         feq2 = equilibrium(rho2, ux2 + _shift2 * Fx2 / rho2_s, uy2 + _shift2 * Fy2 / rho2_s)
@@ -135,10 +151,16 @@ def collide_sc_two_component_fixed(
         w_tot = w1 + w2
         u_visc_x = (w1 * ux1 + w2 * ux2) / w_tot
         u_visc_y = (w1 * uy1 + w2 * uy2) / w_tot
-        feq1 = equilibrium(rho1, u_visc_x + _shift1 * Fx1 / rho1_s, u_visc_y + _shift1 * Fy1 / rho1_s)
-        feq2 = equilibrium(rho2, u_visc_x + _shift2 * Fx2 / rho2_s, u_visc_y + _shift2 * Fy2 / rho2_s)
+        feq1 = equilibrium(
+            rho1, u_visc_x + _shift1 * Fx1 / rho1_s, u_visc_y + _shift1 * Fy1 / rho1_s
+        )
+        feq2 = equilibrium(
+            rho2, u_visc_x + _shift2 * Fx2 / rho2_s, u_visc_y + _shift2 * Fy2 / rho2_s
+        )
     else:
-        raise ValueError(f"u_eq must be 'self', 'mixture', 'viscous', or 'viscous_fixed', got {u_eq!r}")
+        raise ValueError(
+            f"u_eq must be 'self', 'mixture', 'viscous', or 'viscous_fixed', got {u_eq!r}"
+        )
 
     f1_out = f1 - (f1 - feq1) / tau1
     f2_out = f2 - (f2 - feq2) / tau2
@@ -157,6 +179,7 @@ def collide_sc_two_component_fixed(
 
 # Monkey-patch the module
 import tensorlbm.multiphase as mp
+
 mp.collide_sc_two_component = collide_sc_two_component_fixed
 
 print("Monkey-patch applied: collide_sc_two_component replaced with viscous_fixed mode")

@@ -42,7 +42,11 @@ def main() -> None:
     # ---- fig1: ny=33 profile comparison ------------------------------------
     baseline = json.load(open(os.path.join(REPO, "runs", "mcmp_poiseuille_m5_baseline.json")))
     comoving = json.load(
-        open(os.path.join(REPO, "benchmarks", "LBM-MCMP-POISEUILLE-M5", "hard_dsv4", "comoving_run.json"))
+        open(
+            os.path.join(
+                REPO, "benchmarks", "LBM-MCMP-POISEUILLE-M5", "hard_dsv4", "comoving_run.json"
+            )
+        )
     )
     nu_l, nu_u = layer_viscosities(1.0, 3.0, 0.7, 0.3, "mixture")
     ref = layered_reference(33, dict(H=31.0, h=15.5), G_X, nu_l, nu_u)
@@ -95,7 +99,9 @@ def main() -> None:
     fig.savefig(os.path.join(DST, "fig2_convergence.png"), dpi=150)
     plt.close(fig)
 
-    print(f"wrote {os.path.join(DST, 'fig1_profile.png')} and {os.path.join(DST, 'fig2_convergence.png')}")
+    print(
+        f"wrote {os.path.join(DST, 'fig1_profile.png')} and {os.path.join(DST, 'fig2_convergence.png')}"
+    )
 
 
 if __name__ == "__main__":

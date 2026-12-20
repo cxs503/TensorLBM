@@ -68,24 +68,24 @@ from benchmarks.verified.mcmp_stratified_poiseuille.run_sweep import (  # noqa: 
 torch.set_grad_enabled(False)
 
 # ---- default case parameters (case.json / mission spec) -------------------
-H = 16.0            # effective channel height, half-way convention H = ny-2
+H = 16.0  # effective channel height, half-way convention H = ny-2
 NX = 4
-F = 0.5             # interface fraction
-M = 3.0             # viscosity ratio nu_upper / nu_lower
+F = 0.5  # interface fraction
+M = 3.0  # viscosity ratio nu_upper / nu_lower
 G_X = 5e-5
 G_12 = -2.5
 RHO_HEAVY = 0.7
 RHO_LIGHT = 0.3
 TAU_LOWER = 1.0
 INTERFACE_WIDTH = 3.0
-WALL_MODE = "mirror"      # neutral-wetting wall (no artificial SC wall force)
+WALL_MODE = "mirror"  # neutral-wetting wall (no artificial SC wall force)
 U_EQ = "self"
 FORCE_SCHEME = "shift"
 SC_FORM = "standard"
 
-REL_TOL = 0.05            # interface_position relative tolerance
-DRIFT_BAND = 0.05         # |drift_fraction| <= 5% of H (ref = 0)
-SPURIOUS_BOUND = 0.005    # S / u_max,mix upper bound
+REL_TOL = 0.05  # interface_position relative tolerance
+DRIFT_BAND = 0.05  # |drift_fraction| <= 5% of H (ref = 0)
+SPURIOUS_BOUND = 0.005  # S / u_max,mix upper bound
 
 MISSION_ID = 33658
 ROUND = 2
@@ -111,14 +111,12 @@ def run_mcmp(
     wall_mode: str = WALL_MODE,
 ) -> dict:
     """Run the scored Shan-Chen MCMP arm and evaluate the predeclared gates."""
-    ny = int(H) + 2                                # 18 rows for H=16
-    half = f * H + 0.5                             # 8.5, float tanh centre (rows)
+    ny = int(H) + 2  # 18 rows for H=16
+    half = f * H + 0.5  # 8.5, float tanh centre (rows)
     tau_lower = TAU_LOWER
-    tau_upper = M * (tau_lower - 0.5) + 0.5        # 2.0 -> nu_upper = M*nu_lower
+    tau_upper = M * (tau_lower - 0.5) + 0.5  # 2.0 -> nu_upper = M*nu_lower
 
-    nu_lower, nu_upper = layer_viscosities(
-        tau_lower, tau_upper, RHO_HEAVY, RHO_LIGHT, "component"
-    )
+    nu_lower, nu_upper = layer_viscosities(tau_lower, tau_upper, RHO_HEAVY, RHO_LIGHT, "component")
     # half-way convention with the spec's float tanh centre: the interface
     # sits at wall coordinate h = half - 0.5 = f*H (NOT wall_conventions(ny),
     # which assumes the integer centre ny//2).
@@ -203,14 +201,30 @@ def run_mcmp(
         model="sc-mcmp",
         verdict=verdict,
         params=dict(
-            ny=ny, nx=nx, H=H, half=half, f=f, M=M,
-            tau_lower=tau_lower, tau_upper=tau_upper,
-            nu_lower=nu_lower, nu_upper=nu_upper,
-            G_x=G_X, G_12=G_12, steps=steps,
-            rho_heavy=RHO_HEAVY, rho_light=RHO_LIGHT,
-            interface_width=INTERFACE_WIDTH, wall_mode=wall_mode,
-            u_eq=u_eq, force_scheme=force_scheme, sc_form=SC_FORM,
-            lattice="D2Q9", collision="BGK", dtype="float32", device="cpu",
+            ny=ny,
+            nx=nx,
+            H=H,
+            half=half,
+            f=f,
+            M=M,
+            tau_lower=tau_lower,
+            tau_upper=tau_upper,
+            nu_lower=nu_lower,
+            nu_upper=nu_upper,
+            G_x=G_X,
+            G_12=G_12,
+            steps=steps,
+            rho_heavy=RHO_HEAVY,
+            rho_light=RHO_LIGHT,
+            interface_width=INTERFACE_WIDTH,
+            wall_mode=wall_mode,
+            u_eq=u_eq,
+            force_scheme=force_scheme,
+            sc_form=SC_FORM,
+            lattice="D2Q9",
+            collision="BGK",
+            dtype="float32",
+            device="cpu",
         ),
         wall_convention=dict(kind="halfway", H=H, h=conv["h"], y_offset=0.5),
         ref=dict(
@@ -252,8 +266,12 @@ def run_mcmp(
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="LBM-MCMP-POISEUILLE-COARSE runner")
-    ap.add_argument("--model", default="mcmp", choices=["mcmp", "free_energy"],
-                    help="mcmp = scored Shan-Chen arm; free_energy = non-scored model-swap diagnostic")
+    ap.add_argument(
+        "--model",
+        default="mcmp",
+        choices=["mcmp", "free_energy"],
+        help="mcmp = scored Shan-Chen arm; free_energy = non-scored model-swap diagnostic",
+    )
     ap.add_argument("--M", type=float, default=M)
     ap.add_argument("--H", type=float, default=H)
     ap.add_argument("--f", type=float, default=F)
@@ -266,8 +284,12 @@ def main(argv=None) -> int:
 
     if args.model == "mcmp":
         out = run_mcmp(
-            steps=args.steps, H=args.H, M=args.M, f=args.f,
-            u_eq=args.u_eq, force_scheme=args.force_scheme,
+            steps=args.steps,
+            H=args.H,
+            M=args.M,
+            f=args.f,
+            u_eq=args.u_eq,
+            force_scheme=args.force_scheme,
             wall_mode=args.wall_mode,
         )
         verdict = out["verdict"]
@@ -278,6 +300,7 @@ def main(argv=None) -> int:
         if _HERE not in sys.path:
             sys.path.insert(0, _HERE)
         from diagnostics import d4_free_energy
+
         out = d4_free_energy(H=args.H, steps=args.steps)
         out["mission_id"] = MISSION_ID
         out["round"] = ROUND

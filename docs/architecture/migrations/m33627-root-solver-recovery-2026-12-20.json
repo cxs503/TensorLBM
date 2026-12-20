@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "source_main_commit": "709ff313d10c244a914c07c29b04778c97036bd2",
+  "source_main_tree": "fc0ada0d1c99e9f2d8dbfa22db383eb0f7b8fd90",
+  "revalidated_main_commit": "adffde1e89f412500254c505ce0ad8b288c7c465",
+  "revalidated_main_tree": "c1a592485fdb73129184cd608a3b80241268a2eb",
+  "regression_source_pr": 3626,
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "solver.py",
+      "new_path": "development/evidence/m33627/original_solver.py.txt",
+      "source_mode": "100644",
+      "source_git_blob": "a15680c6696b3ee87913b4b2910676c39fa1cbee",
+      "source_bytes": 1017,
+      "source_sha256": "358027209f181d17483508bf6edd12bcf970549796957e8d614d00b026f165d9",
+      "current_mode": "100644",
+      "current_git_blob": "a15680c6696b3ee87913b4b2910676c39fa1cbee",
+      "current_bytes": 1017,
+      "current_sha256": "358027209f181d17483508bf6edd12bcf970549796957e8d614d00b026f165d9",
+      "change": "Byte-identical relocation of the mission-local helper from the repository root to a non-maintained evidence asset. The py.txt suffix prevents accidental source authority and lint scope."
+    },
+    {
+      "old_path": "tests/agentbench/test_d2q9_equilibrium_m33627.py",
+      "new_path": "development/evidence/m33627/original_test_d2q9_equilibrium_m33627.py.txt",
+      "source_mode": "100644",
+      "source_git_blob": "ecb4c329e85249a3155d018bd46c07a5f96ad509",
+      "source_bytes": 2668,
+      "source_sha256": "7a4e179ec490abddc809a1119bc9dcfa7089783dfd1de48dc46c68b7f0cc3a5a",
+      "current_mode": "100644",
+      "current_git_blob": "ecb4c329e85249a3155d018bd46c07a5f96ad509",
+      "current_bytes": 2668,
+      "current_sha256": "7a4e179ec490abddc809a1119bc9dcfa7089783dfd1de48dc46c68b7f0cc3a5a",
+      "change": "Byte-identical relocation of the mission-specific defect check beside the helper it evaluates. The explicit replay.py entry point loads both original blobs."
+    },
+    {
+      "old_path": "docs/m33627/REPAIR_NOTE.md",
+      "new_path": "development/evidence/m33627/README.md",
+      "source_mode": "100644",
+      "source_git_blob": "8298ff24eaa46655066b95356b3e0f80197bb000",
+      "source_bytes": 1453,
+      "source_sha256": "4546fdb0e2ff99403eee924f641b1f5943afe3a8a8ca1c797531ada87bb87b97",
+      "current_mode": "100644",
+      "current_git_blob": "286b35cd289ea6764c70a7a07aa13578a2da1c71",
+      "current_bytes": 1954,
+      "current_sha256": "2feaa958025ff017cab0c4151357ab4b42d472cd911fe5b9866bc7367fdc727a",
+      "change": "The maintained command and ownership note were updated for the development evidence path; the original scientific description and limitations are retained."
+    }
+  ],
+  "compatibility": {
+    "maintained_consumers": [
+      "development/evidence/m33627/README.md",
+      "development/evidence/m33627/replay.py"
+    ],
+    "replay_entrypoint": {
+      "path": "development/evidence/m33627/replay.py",
+      "git_blob": "4b263bea8b088505760e69d556f4142b723fcc85",
+      "bytes": 892,
+      "sha256": "c67b88e5befaab05f2a6ee17283e70dfc44d9a26f32dd36897282269277c94c2"
+    },
+    "external_consumers": "The root helper existed on main for less than one hour after PR #3626. No maintained import or command outside the m33627 bundle was found in the inspected main tree.",
+    "canonical_source": "src/tensorlbm",
+    "note": "The archived helper is mission evidence, not an installable or supported TensorLBM source entry point."
+  },
+  "retained_root_constraints": {
+    "scripts": "The root remains with 201 tracked files after R46/R47; active SUBOFF launch chains and other owner-specific tools still require compatibility review.",
+    "models": "The published SUBOFF v0.3 checkpoint remains blocked on original-input inference and external-consumer compatibility; this batch does not move or delete it."
+  },
+  "concurrent_regression_recovery": {
+    "source_prs": [
+      3624,
+      3625,
+      3630
+    ],
+    "paths": [
+      "benchmarks/LBM-ADDED-MASS-PBOX-R8-STOKES/gen_figs.py",
+      "benchmarks/LBM-ADDED-MASS-PBOX-R8-STOKES/run.py",
+      "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/build_report.py",
+      "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/make_figs.py",
+      "benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/run.py",
+      "benchmarks/LBM-MCMP-POISEUILLE-M5/hard_step5/audit.py",
+      "benchmarks/LBM-MCMP-POISEUILLE-M5/hard_step5/co_moving_patch.py",
+      "benchmarks/LBM-MCMP-POISEUILLE-M5/hard_step5/make_report.py",
+      "benchmarks/LBM-MCMP-POISEUILLE-M5/hard_step5/reference.py",
+      "benchmarks/LBM-MCMP-POISEUILLE-M5/hard_step5/run_patched.py",
+      "src/tensorlbm/oscillatory_cylinder_inertia.py",
+      "tests/test_bench_osc_cyl_cm_stokes_beta100.py",
+      "tests/test_hard_step5_reference_and_patch.py"
+    ],
+    "change": "Ruff import sorting and formatting only, required to restore the pre-regression lint ratchet after the concurrent main merges.",
+    "numerical_algorithm_changed": false,
+    "acceptance_threshold_changed": false,
+    "scientific_verdict_changed": false
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "acceptance_threshold_changed": false,
+    "scientific_verdict_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "note": "This is a concurrent root-regression recovery and evidence placement batch. It preserves all three m33627 assets and does not promote the standalone helper into src/tensorlbm."
+  },
+  "validation": [
+    {
+      "command": "python development/evidence/m33627/replay.py",
+      "result": "PASS",
+      "scope": "Original mission-local analytic and seeded-defect checks only; not a repository or scientific benchmark."
+    },
+    {
+      "command": "python tests/test_m33627_root_solver_recovery.py -v",
+      "result": "PASS",
+      "scope": "Path retirement, byte preservation, provenance and source-authority assertions."
+    },
+    {
+      "command": "python tools/lint_ratchet.py --check",
+      "result": "PASS",
+      "scope": "Repository lint debt did not increase; concurrent formatting regressions from PRs #3624, #3625 and #3630 were repaired without changing the baseline."
+    },
+    {
+      "command": "bash tools/check_repository_governance.sh",
+      "result": "PASS",
+      "scope": "Dependency-light layout, migration, source-authority, manual and benchmark governance checks."
+    }
+  ]
+}

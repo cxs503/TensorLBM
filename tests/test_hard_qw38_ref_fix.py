@@ -13,6 +13,7 @@ Covers:
 
 These tests are fast (no full solver run; the reference BVP takes ~1s).
 """
+
 from __future__ import annotations
 
 import json
@@ -46,9 +47,7 @@ def model_m5():
 def test_coupled_reference_route_a_crosscheck(ref_m5):
     """Route A (hand-derived delta-ODE) residual must be < 5% in both bulks."""
     assert ref_m5["success"], "BVP solve failed"
-    assert ref_m5["route_a"]["agree_5pct"], (
-        f"Route A cross-check failed: {ref_m5['route_a']}"
-    )
+    assert ref_m5["route_a"]["agree_5pct"], f"Route A cross-check failed: {ref_m5['route_a']}"
     # The reference must be physically sensible: Q > 0, u_interface > 0.
     assert ref_m5["Q_total"] > 0.0
     assert ref_m5["u_interface"] > 0.0
@@ -73,8 +72,8 @@ def test_model_passes_q_and_uifc_vs_coupled_ref(ref_m5, model_m5):
     got = model_m5["got"]
     c = compare_model(ref_m5, got["Q_total"], got["u_interface"])
     # Both must be within 5%.
-    assert c["pass_Q"], f"Q_total err {c['err_Q']*100:+.2f}% > 5%"
-    assert c["pass_uifc"], f"u_interface err {c['err_uifc']*100:+.2f}% > 5%"
+    assert c["pass_Q"], f"Q_total err {c['err_Q'] * 100:+.2f}% > 5%"
+    assert c["pass_uifc"], f"u_interface err {c['err_uifc'] * 100:+.2f}% > 5%"
     assert c["pass_both"]
 
 
@@ -90,9 +89,7 @@ def test_model_fails_spurious_criterion(model_m5):
     # The spurious current must be measured (finite, positive).
     assert spurious_ratio > 0.0
     # It must FAIL the 0.5% criterion (honest FAIL).
-    assert spurious_ratio > 0.005, (
-        f"spurious/u_max {spurious_ratio*100:.1f}% should exceed 0.5%"
-    )
+    assert spurious_ratio > 0.005, f"spurious/u_max {spurious_ratio * 100:.1f}% should exceed 0.5%"
 
 
 def test_coupled_ref_differs_from_registered(ref_m5):

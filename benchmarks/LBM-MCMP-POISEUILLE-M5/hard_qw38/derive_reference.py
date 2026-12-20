@@ -33,6 +33,7 @@ Parameters are the ACTUAL run-script defaults (run.py):
   rho_heavy=0.7, rho_light=0.3, interface_width=3.0, u_eq="viscous".
 Wall convention: repo-verified half-way calibration (H=ny-2=31, h=15.5).
 """
+
 from __future__ import annotations
 
 import json
@@ -48,14 +49,14 @@ M = 5.0
 ny = 33
 Gx = 5e-5
 tau1 = 1.0
-tau2 = 0.5 + M * (tau1 - 0.5)   # 3.0
+tau2 = 0.5 + M * (tau1 - 0.5)  # 3.0
 rho_heavy = 0.7
 rho_light = 0.3
 width = 3.0
-H = float(ny - 2)               # 31  (half-way)
-h = float(ny // 2) - 0.5        # 15.5
-nu1 = CS2 * (tau1 - 0.5)        # 1/6
-nu2 = CS2 * (tau2 - 0.5)        # 5/6
+H = float(ny - 2)  # 31  (half-way)
+h = float(ny // 2) - 0.5  # 15.5
+nu1 = CS2 * (tau1 - 0.5)  # 1/6
+nu2 = CS2 * (tau2 - 0.5)  # 5/6
 
 # model output (reproduced baseline, runs/mcmp_poiseuille_m5_qw38.json)
 MODEL_Q = 0.270327091217041
@@ -89,12 +90,14 @@ def route_b_bvp(ny_grid=4001):
         r1, r2 = densities(yy)
         a1, a2 = r1 / tau1, r2 / tau2
         WW = a1 + a2
-        return np.array([
-            v1,
-            (-Gx + (a2 / (tau1 * WW)) * (u1 - u2)) / nu1,
-            v2,
-            (-Gx - (a1 / (tau2 * WW)) * (u1 - u2)) / nu2,
-        ])
+        return np.array(
+            [
+                v1,
+                (-Gx + (a2 / (tau1 * WW)) * (u1 - u2)) / nu1,
+                v2,
+                (-Gx - (a1 / (tau2 * WW)) * (u1 - u2)) / nu2,
+            ]
+        )
 
     def bc(Yl, Yr):
         return np.array([Yl[0], Yl[2], Yr[0], Yr[2]])
@@ -111,9 +114,18 @@ def route_b_bvp(ny_grid=4001):
     u_mix = (r1 * u1 + r2 * u2) / (r1 + r2)
     Q = float(np.trapezoid(u_mix, sol.x))
     u_ifc = float(np.interp(h, sol.x, u_mix))
-    return dict(Q_total=Q, u_interface=u_ifc, u_max=float(np.max(u_mix)),
-                success=bool(sol.success), u1=u1, u2=u2, u_mix=u_mix,
-                y=sol.x, r1=r1, r2=r2)
+    return dict(
+        Q_total=Q,
+        u_interface=u_ifc,
+        u_max=float(np.max(u_mix)),
+        success=bool(sol.success),
+        u1=u1,
+        u2=u2,
+        u_mix=u_mix,
+        y=sol.x,
+        r1=r1,
+        r2=r2,
+    )
 
 
 # ===========================================================================
@@ -133,12 +145,17 @@ def route_a_validate(b):
         resid = d2[mask] - A * delta[mask] - B
         # normalise by the ODE scale (|A delta| + |B|)
         scale = np.abs(A * delta[mask]) + np.abs(B) + 1e-30
-        out[tag] = dict(A=A, B=B, sqrtA=math.sqrt(A),
-                        max_abs_residual=float(np.max(np.abs(resid))),
-                        max_rel_residual=float(np.max(np.abs(resid) / scale)),
-                        delta_mean=float(np.mean(delta[mask])))
-    out["agree_5pct"] = all(v["max_rel_residual"] < 0.05 for v in
-                            out.values() if isinstance(v, dict) and "A" in v)
+        out[tag] = dict(
+            A=A,
+            B=B,
+            sqrtA=math.sqrt(A),
+            max_abs_residual=float(np.max(np.abs(resid))),
+            max_rel_residual=float(np.max(np.abs(resid) / scale)),
+            delta_mean=float(np.mean(delta[mask])),
+        )
+    out["agree_5pct"] = all(
+        v["max_rel_residual"] < 0.05 for v in out.values() if isinstance(v, dict) and "A" in v
+    )
     return out
 
 
@@ -146,30 +163,52 @@ def main():
     b = route_b_bvp()
     a = route_a_validate(b)
     out = dict(
-        params=dict(M=M, ny=ny, Gx=Gx, tau1=tau1, tau2=tau2, nu1=nu1, nu2=nu2,
-                    H=H, h=h, width=width, rho_heavy=rho_heavy,
-                    rho_light=rho_light),
+        params=dict(
+            M=M,
+            ny=ny,
+            Gx=Gx,
+            tau1=tau1,
+            tau2=tau2,
+            nu1=nu1,
+            nu2=nu2,
+            H=H,
+            h=h,
+            width=width,
+            rho_heavy=rho_heavy,
+            rho_light=rho_light,
+        ),
         route_A_hand_delta_ODE=a,
-        route_B_bvp_diffuse=dict(Q_total=b["Q_total"], u_interface=b["u_interface"],
-                                 u_max=b["u_max"], success=b["success"]),
-        registered=dict(design_Q=0.32768, verified_Q=0.25301,
-                        design_uifc=0.0128, verified_uifc=0.012136363636363633),
+        route_B_bvp_diffuse=dict(
+            Q_total=b["Q_total"],
+            u_interface=b["u_interface"],
+            u_max=b["u_max"],
+            success=b["success"],
+        ),
+        registered=dict(
+            design_Q=0.32768,
+            verified_Q=0.25301,
+            design_uifc=0.0128,
+            verified_uifc=0.012136363636363633,
+        ),
         model=dict(Q_total=MODEL_Q, u_interface=MODEL_UIFC),
     )
     out["model_vs_myref_B"] = dict(
         Q=(MODEL_Q - b["Q_total"]) / b["Q_total"],
-        uifc=(MODEL_UIFC - b["u_interface"]) / b["u_interface"])
+        uifc=(MODEL_UIFC - b["u_interface"]) / b["u_interface"],
+    )
     out["model_vs_verified"] = dict(
         Q=(MODEL_Q - 0.25301) / 0.25301,
-        uifc=(MODEL_UIFC - 0.012136363636363633) / 0.012136363636363633)
+        uifc=(MODEL_UIFC - 0.012136363636363633) / 0.012136363636363633,
+    )
     out["model_vs_design"] = dict(
-        Q=(MODEL_Q - 0.32768) / 0.32768,
-        uifc=(MODEL_UIFC - 0.0128) / 0.0128)
+        Q=(MODEL_Q - 0.32768) / 0.32768, uifc=(MODEL_UIFC - 0.0128) / 0.0128
+    )
     print(json.dumps(out, indent=2))
     with open("reference_derivation.json", "w") as f:
         json.dump(out, f, indent=2)
-    np.savez("profiles.npz", y=b["y"], u_mix=b["u_mix"], u1=b["u1"], u2=b["u2"],
-             r1=b["r1"], r2=b["r2"])
+    np.savez(
+        "profiles.npz", y=b["y"], u_mix=b["u_mix"], u1=b["u1"], u2=b["u2"], r1=b["r1"], r2=b["r2"]
+    )
 
 
 if __name__ == "__main__":

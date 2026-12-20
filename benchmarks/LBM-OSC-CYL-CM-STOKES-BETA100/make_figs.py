@@ -61,16 +61,23 @@ def main() -> None:
     ax.plot(t / T, F / (V * a0), lw=0.9, color="tab:blue", label="E1 Ladd force history")
     # extrapolate the harmonic fit over the full trace for comparison
     cols = [np.ones_like(t)] + [
-        f(omega * t) for k in range(1, 3) for f in (lambda x, k=k: np.cos(k * x), lambda x, k=k: np.sin(k * x))
+        f(omega * t)
+        for k in range(1, 3)
+        for f in (lambda x, k=k: np.cos(k * x), lambda x, k=k: np.sin(k * x))
     ]
     A_all = np.stack(cols, axis=1)
-    ax.plot(t / T, (A_all @ coef) / (V * a0), lw=1.3, color="tab:red", ls="--",
-            label="2-harmonic LS fit")
+    ax.plot(
+        t / T,
+        (A_all @ coef) / (V * a0),
+        lw=1.3,
+        color="tab:red",
+        ls="--",
+        label="2-harmonic LS fit",
+    )
     # Stokes reference first harmonic amplitude
     phase = np.angle(coef[1] - 1j * coef[2])  # not used for phase; draw amplitude envelope
     amp_ref = math.hypot(ref, ref_q)
-    ax.axhline(amp_ref, color="tab:green", ls=":", lw=1.2,
-               label=f"Stokes |Gamma|={amp_ref:.3f}")
+    ax.axhline(amp_ref, color="tab:green", ls=":", lw=1.2, label=f"Stokes |Gamma|={amp_ref:.3f}")
     ax.set_xlabel("t / T")
     ax.set_ylabel("C_I(t) = F / (rho V a0)")
     ax.set_title("Oscillatory cylinder beta=100, KC=1, D=24, box=12D: force history")

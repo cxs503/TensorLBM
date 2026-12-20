@@ -5,20 +5,19 @@ All numbers printed into ``evidence_pack.md`` are read from the audit JSON
 (zero hand-copy).  Figures are generated with matplotlib into ``figures/``.
 
 Usage:
-    python3 papers/lbm-osc-cyl-stokes-beta100/build_evidence_pack.py
+    python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/build_evidence_pack.py
 """
 
 from __future__ import annotations
 
 import json
-import math
 import sys
 from pathlib import Path
 
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
+REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
 from tensorlbm.oscillatory_cylinder_inertia import stokes_cylinder_coefficients  # noqa: E402
@@ -58,7 +57,9 @@ def make_figures(a: dict) -> dict:
     meas = a["headline"]["measured_C_I_E1_halfway"]
     ax.axhline(ref, color="r", ls="--", lw=1.0, label=f"declared ref {ref:.4f}")
     ax.axhline(meas, color="darkorange", lw=1.6, label=f"measured E1 D=24 {meas:.6f}")
-    ax.fill_between(betas, ref * 0.9, ref * 1.1, color="r", alpha=0.10, label="+/-10% tolerance band")
+    ax.fill_between(
+        betas, ref * 0.9, ref * 1.1, color="r", alpha=0.10, label="+/-10% tolerance band"
+    )
     ax.plot([100.0], [a["reference_recomputation"]["exact_highprec_C_I"]], "ko", ms=6)
     ax.annotate(
         f"beta=100: {a['reference_recomputation']['exact_highprec_C_I']:.6f}",
@@ -93,7 +94,13 @@ def make_figures(a: dict) -> dict:
         ("D_area", g["D_area"], "tab:blue"),
         ("D_halfway", g["D_halfway"], "tab:red"),
     ):
-        ax1.plot(cx + D / 2 * np.cos(th), cy + D / 2 * np.sin(th), color=col, lw=1.4, label=f"{lab}={D:.4f}")
+        ax1.plot(
+            cx + D / 2 * np.cos(th),
+            cy + D / 2 * np.sin(th),
+            color=col,
+            lw=1.4,
+            label=f"{lab}={D:.4f}",
+        )
     ax1.set_xlim(cx - 26, cx + 26)
     ax1.set_ylim(cy - 26, cy + 26)
     ax1.set_title(f"staircase mask: A={int(g['n_solid'])}, P={int(g['perimeter_cells'])}")
@@ -122,8 +129,12 @@ def make_figures(a: dict) -> dict:
     x = np.arange(len(vals))
     ax2.bar(x, vals, color=colors)
     ax2.axhline(a["headline"]["exact_stokes_C_I"], color="r", ls="--", label="exact Stokes 1.1596")
-    ax2.axhline(a["conventions"]["box"]["potential_same_mask_same_domain"]["box12"]["c_a_halfway_rescaled"],
-                color="k", ls=":", label="same-mask potential (halfway)")
+    ax2.axhline(
+        a["conventions"]["box"]["potential_same_mask_same_domain"]["box12"]["c_a_halfway_rescaled"],
+        color="k",
+        ls=":",
+        label="same-mask potential (halfway)",
+    )
     ax2.set_xticks(x)
     ax2.set_xticklabels(labels, fontsize=7.5)
     ax2.set_ylabel("C_I")
@@ -205,10 +216,10 @@ def build_markdown(a: dict, figs: dict, check: dict | None) -> str:
     add("# lbm-osc-cyl-stokes-beta100 · T1 参考/几何/估计器审计证据包（m33635）")
     add("")
     add(
-        "> 本文件由 `papers/lbm-osc-cyl-stokes-beta100/build_evidence_pack.py` 程序化生成；"
+        "> 本文件由 `benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/build_evidence_pack.py` 程序化生成；"
         "所有判据数字从 `data/t1_reference_audit.json` 直读（零手抄）。"
-        "重新生成：`python3 papers/lbm-osc-cyl-stokes-beta100/build_t1_audit.py && "
-        "python3 papers/lbm-osc-cyl-stokes-beta100/build_evidence_pack.py`。"
+        "重新生成：`python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/build_t1_audit.py && "
+        "python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/build_evidence_pack.py`。"
     )
     add("")
 
@@ -232,24 +243,105 @@ def build_markdown(a: dict, figs: dict, check: dict | None) -> str:
     add("")
     add(fmt_row(["量", "值", "公式 / 来源"]))
     add(fmt_row(["---", "---", "---"]))
-    add(fmt_row(["D_input / D_area / D_halfway", f"{geo['D_input']} / {geo['D_area']:.6f} / {geo['D_halfway']:.6f}",
-                 "D_area=2√(A/π)；D_halfway=2√((A+P/2)/π)"]))
-    add(fmt_row(["A_solid / P_cells", f"{int(geo['n_solid'])} / {int(geo['perimeter_cells'])}", "独立 numpy mask 复算"]))
-    add(fmt_row(["盒", f"{geo['nx']}×{geo['ny']} (box=12D)", f"L/D_input={geo['L_over_D_input']:.4f}; L/D_halfway={geo['L_over_D_halfway']:.4f}"]))
-    add(fmt_row(["KC / β / Re（名义）", f"{conv['KC']['nominal']} / {conv['beta']['nominal']} / {conv['Reynolds']['nominal']}",
-                 "KC=U0T/D；β=D²/(νT)；Re=KC·β"]))
-    add(fmt_row(["KC / β / Re（halfway 实测）", f"{conv['KC']['achieved_halfway']:.6f} / {conv['beta']['achieved_halfway']:.6f} / {conv['Reynolds']['achieved_halfway']:.6f}",
-                 "由 verdict got 反算"]))
-    add(fmt_row(["T / ω / a0", f"{conv['period_T']['value_nominal']:.1f} / {conv['omega']['value']:.10f} / {conv['a0']['value_nominal']:.10e}",
-                 "T=KC·D/u0；ω=2π/T；a0=ω·u0"]))
-    add(fmt_row(["ν / τ / Ma", f"{conv['nu_tau_Ma']['nu']:.6f} / {conv['nu_tau_Ma']['tau']:.6f} / {conv['nu_tau_Ma']['Ma']:.6f}",
-                 "ν=D²/(βT)；τ=0.5+3ν；Ma=u0√3"]))
-    add(fmt_row(["Stokes 层 δ/R / δ_cells", f"{conv['stokes_k_and_layer']['delta_over_R_beta100']:.6f} / {conv['stokes_k_and_layer']['delta_cells_D24_beta100']:.6f}",
-                 "δ/R=2/√(πβ)"]))
-    add(fmt_row(["步数 / 拟合窗", f"{conv['fit_window_harmonic_model']['n_steps']} / transient {conv['fit_window_harmonic_model']['transient_periods']} + measure {conv['fit_window_harmonic_model']['measure_periods']} 周期",
-                 "整数周期正交基"]))
-    add(fmt_row(["a0_measured / a0_nominal", f"{conv['a0']['a0_measured_over_nominal']:.10f}", "verdict got"]))
-    add(fmt_row(["实测主量 C_I(E1, D_halfway)", f"{h['measured_C_I_E1_halfway']:.10f}", "verdict.json got.C_I_E1_halfway"]))
+    add(
+        fmt_row(
+            [
+                "D_input / D_area / D_halfway",
+                f"{geo['D_input']} / {geo['D_area']:.6f} / {geo['D_halfway']:.6f}",
+                "D_area=2√(A/π)；D_halfway=2√((A+P/2)/π)",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "A_solid / P_cells",
+                f"{int(geo['n_solid'])} / {int(geo['perimeter_cells'])}",
+                "独立 numpy mask 复算",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "盒",
+                f"{geo['nx']}×{geo['ny']} (box=12D)",
+                f"L/D_input={geo['L_over_D_input']:.4f}; L/D_halfway={geo['L_over_D_halfway']:.4f}",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "KC / β / Re（名义）",
+                f"{conv['KC']['nominal']} / {conv['beta']['nominal']} / {conv['Reynolds']['nominal']}",
+                "KC=U0T/D；β=D²/(νT)；Re=KC·β",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "KC / β / Re（halfway 实测）",
+                f"{conv['KC']['achieved_halfway']:.6f} / {conv['beta']['achieved_halfway']:.6f} / {conv['Reynolds']['achieved_halfway']:.6f}",
+                "由 verdict got 反算",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "T / ω / a0",
+                f"{conv['period_T']['value_nominal']:.1f} / {conv['omega']['value']:.10f} / {conv['a0']['value_nominal']:.10e}",
+                "T=KC·D/u0；ω=2π/T；a0=ω·u0",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "ν / τ / Ma",
+                f"{conv['nu_tau_Ma']['nu']:.6f} / {conv['nu_tau_Ma']['tau']:.6f} / {conv['nu_tau_Ma']['Ma']:.6f}",
+                "ν=D²/(βT)；τ=0.5+3ν；Ma=u0√3",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "Stokes 层 δ/R / δ_cells",
+                f"{conv['stokes_k_and_layer']['delta_over_R_beta100']:.6f} / {conv['stokes_k_and_layer']['delta_cells_D24_beta100']:.6f}",
+                "δ/R=2/√(πβ)",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "步数 / 拟合窗",
+                f"{conv['fit_window_harmonic_model']['n_steps']} / transient {conv['fit_window_harmonic_model']['transient_periods']} + measure {conv['fit_window_harmonic_model']['measure_periods']} 周期",
+                "整数周期正交基",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "a0_measured / a0_nominal",
+                f"{conv['a0']['a0_measured_over_nominal']:.10f}",
+                "verdict got",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "实测主量 C_I(E1, D_halfway)",
+                f"{h['measured_C_I_E1_halfway']:.10f}",
+                "verdict.json got.C_I_E1_halfway",
+            ]
+        )
+    )
     add("")
 
     # ②
@@ -287,8 +379,10 @@ def build_markdown(a: dict, figs: dict, check: dict | None) -> str:
         "`data/evidence_pack_check.json`。"
     )
     add("")
-    add("工具链：TensorLBM `oscillatory_cylinder_inertia` / `momentum_exchange` / "
-        "`boussinesq` / `fsi_added_mass`；numpy/scipy/mpmath/matplotlib；Python 3.11。")
+    add(
+        "工具链：TensorLBM `oscillatory_cylinder_inertia` / `momentum_exchange` / "
+        "`boussinesq` / `fsi_added_mass`；numpy/scipy/mpmath/matplotlib；Python 3.11。"
+    )
     add("")
 
     # ③
@@ -299,8 +393,17 @@ def build_markdown(a: dict, figs: dict, check: dict | None) -> str:
     add(fmt_row(["方法", "C_I", "C_Q", "|ΔC_I| vs 高位精确值", "锚"]))
     add(fmt_row(["---", "---:", "---:", "---:", "---"]))
     for m in rr["methods"]:
-        add(fmt_row([m["name"], f"{m['C_I']:.15f}", f"{m['C_Q']:.15f}",
-                     f"{m['abs_diff_vs_highprec']:.3e}", m["anchor"]]))
+        add(
+            fmt_row(
+                [
+                    m["name"],
+                    f"{m['C_I']:.15f}",
+                    f"{m['C_Q']:.15f}",
+                    f"{m['abs_diff_vs_highprec']:.3e}",
+                    m["anchor"],
+                ]
+            )
+        )
     add("")
     add(
         f"- 四路最大 |ΔC_I| = **{rr['max_abs_diff_across_methods']:.3e}** ≤ 1e-12；"
@@ -322,14 +425,98 @@ def build_markdown(a: dict, figs: dict, check: dict | None) -> str:
     add("")
     add(fmt_row(["口径", "公式", "值", "锚", "机检"]))
     add(fmt_row(["---", "---", "---", "---", "---"]))
-    add(fmt_row(["β", conv["beta"]["definition"], f"名义 {conv['beta']['nominal']}；halfway {conv['beta']['achieved_halfway']:.6f}；area {conv['beta']['achieved_area']:.6f}", conv["beta"]["anchors"][1], "PASS" if conv["beta"]["achieved_halfway_abs_diff_vs_verdict"] < 1e-9 else "FAIL"]))
-    add(fmt_row(["k / δ", conv["stokes_k_and_layer"]["formula"], f"k={conv['stokes_k_and_layer']['k_beta100']:.6f}; δ/R={conv['stokes_k_and_layer']['delta_over_R_beta100']:.6f}; δ={conv['stokes_k_and_layer']['delta_cells_D24_beta100']:.4f} 格", conv["stokes_k_and_layer"]["anchors"][0], "PASS"]))
-    add(fmt_row(["KC", conv["KC"]["definition"], f"名义 {conv['KC']['nominal']}；halfway {conv['KC']['achieved_halfway']:.6f}（verdict {conv['KC']['achieved_halfway_verdict']:.6f}）", conv["KC"]["anchors"][1], "PASS" if conv["KC"]["achieved_abs_diff_vs_verdict"] < 1e-12 else "FAIL"]))
-    add(fmt_row(["Re", conv["Reynolds"]["definition"], f"名义 {conv['Reynolds']['nominal']:.1f}=KC·β；halfway {conv['Reynolds']['achieved_halfway']:.4f}", conv["KC"]["anchors"][0], "PASS"]))
-    add(fmt_row(["D_halfway", "2√((A+P/2)/π)", f"{geo['D_halfway']:.6f}（verdict {conv['diameter']['verdict_D_halfway']:.6f}）", conv["diameter"]["anchors"][1], "PASS" if geo["checks_vs_verdict"]["D_halfway_abs_diff_vs_verdict"] < 1e-12 else "FAIL"]))
-    add(fmt_row(["D_area", "2√(A/π)", f"{geo['D_area']:.6f}（verdict {conv['diameter']['verdict_D_area']:.6f}）", conv["diameter"]["anchors"][1], "PASS" if geo["checks_vs_verdict"]["D_area_abs_diff_vs_verdict"] < 1e-12 else "FAIL"]))
-    add(fmt_row(["盒约束", "nx=int(round(box·D)) 周期", f"{geo['nx']}×{geo['ny']}; box=12D; L/D_half={geo['L_over_D_halfway']:.4f}; 固相分数={geo['solid_fraction']:.6f}", conv["box"]["anchors"][0], "PASS"]))
-    add(fmt_row(["拟合窗", conv["fit_window_harmonic_model"]["formula"], f"n=1800 样本（3 整数周期）; 生产残差 {conv['fit_window_harmonic_model']['fit_residual_rel_production']:.6f}", conv["fit_window_harmonic_model"]["anchors"][0], "PASS"]))
+    add(
+        fmt_row(
+            [
+                "β",
+                conv["beta"]["definition"],
+                f"名义 {conv['beta']['nominal']}；halfway {conv['beta']['achieved_halfway']:.6f}；area {conv['beta']['achieved_area']:.6f}",
+                conv["beta"]["anchors"][1],
+                "PASS" if conv["beta"]["achieved_halfway_abs_diff_vs_verdict"] < 1e-9 else "FAIL",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "k / δ",
+                conv["stokes_k_and_layer"]["formula"],
+                f"k={conv['stokes_k_and_layer']['k_beta100']:.6f}; δ/R={conv['stokes_k_and_layer']['delta_over_R_beta100']:.6f}; δ={conv['stokes_k_and_layer']['delta_cells_D24_beta100']:.4f} 格",
+                conv["stokes_k_and_layer"]["anchors"][0],
+                "PASS",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "KC",
+                conv["KC"]["definition"],
+                f"名义 {conv['KC']['nominal']}；halfway {conv['KC']['achieved_halfway']:.6f}（verdict {conv['KC']['achieved_halfway_verdict']:.6f}）",
+                conv["KC"]["anchors"][1],
+                "PASS" if conv["KC"]["achieved_abs_diff_vs_verdict"] < 1e-12 else "FAIL",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "Re",
+                conv["Reynolds"]["definition"],
+                f"名义 {conv['Reynolds']['nominal']:.1f}=KC·β；halfway {conv['Reynolds']['achieved_halfway']:.4f}",
+                conv["KC"]["anchors"][0],
+                "PASS",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "D_halfway",
+                "2√((A+P/2)/π)",
+                f"{geo['D_halfway']:.6f}（verdict {conv['diameter']['verdict_D_halfway']:.6f}）",
+                conv["diameter"]["anchors"][1],
+                "PASS"
+                if geo["checks_vs_verdict"]["D_halfway_abs_diff_vs_verdict"] < 1e-12
+                else "FAIL",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "D_area",
+                "2√(A/π)",
+                f"{geo['D_area']:.6f}（verdict {conv['diameter']['verdict_D_area']:.6f}）",
+                conv["diameter"]["anchors"][1],
+                "PASS"
+                if geo["checks_vs_verdict"]["D_area_abs_diff_vs_verdict"] < 1e-12
+                else "FAIL",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "盒约束",
+                "nx=int(round(box·D)) 周期",
+                f"{geo['nx']}×{geo['ny']}; box=12D; L/D_half={geo['L_over_D_halfway']:.4f}; 固相分数={geo['solid_fraction']:.6f}",
+                conv["box"]["anchors"][0],
+                "PASS",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "拟合窗",
+                conv["fit_window_harmonic_model"]["formula"],
+                f"n=1800 样本（3 整数周期）; 生产残差 {conv['fit_window_harmonic_model']['fit_residual_rel_production']:.6f}",
+                conv["fit_window_harmonic_model"]["anchors"][0],
+                "PASS",
+            ]
+        )
+    )
     add("")
     add(
         f"- 直径/β 口径敏感性：β 由 D_input/D_area/D_halfway 分别取 "
@@ -351,29 +538,116 @@ def build_markdown(a: dict, figs: dict, check: dict | None) -> str:
     add(fmt_row(["检查", "结果", "判据"]))
     add(fmt_row(["---", "---", "---"]))
     sc = est["harmonic_decompose"]["synthetic_checks"]
-    add(fmt_row(["合成谐波系数回收最大误差", f"{sc['max_abs_error']:.3e}", "PASS" if sc["pass"] else "FAIL"]))
-    add(fmt_row(["整数周期基正交性 mean(cos·sin)", f"{sc['orthogonality_mean_cos_sin']:.3e}", "≈0"]))
-    add(fmt_row(["非整数窗(2.25T) mean(cos·sin)", f"{sc['orthogonality_mean_cos_sin_noninteger_2p25']:.6f}", "泄漏诊断"]))
+    add(
+        fmt_row(
+            [
+                "合成谐波系数回收最大误差",
+                f"{sc['max_abs_error']:.3e}",
+                "PASS" if sc["pass"] else "FAIL",
+            ]
+        )
+    )
+    add(
+        fmt_row(["整数周期基正交性 mean(cos·sin)", f"{sc['orthogonality_mean_cos_sin']:.3e}", "≈0"])
+    )
+    add(
+        fmt_row(
+            [
+                "非整数窗(2.25T) mean(cos·sin)",
+                f"{sc['orthogonality_mean_cos_sin_noninteger_2p25']:.6f}",
+                "泄漏诊断",
+            ]
+        )
+    )
     idc = est["inertia_coefficient"]["identity_checks"]
-    add(fmt_row(["C_I_area/C_I_half vs V_half/V_area", f"{idc['C_I_area_over_halfway']['measured']:.12f} vs {idc['C_I_area_over_halfway']['geometry_ratio_V_halfway_over_V_area']:.12f}（Δ={idc['C_I_area_over_halfway']['abs_diff']:.2e}）", "PASS" if idc["pass"] else "FAIL"]))
-    add(fmt_row(["C_I(measured a0) 恒等式", f"比值 {idc['C_I_measured_a0_over_halfway']['measured']:.12f} vs {idc['C_I_measured_a0_over_halfway']['a0_nominal_over_measured']:.12f}（Δ={idc['C_I_measured_a0_over_halfway']['abs_diff']:.2e}）", "PASS"]))
-    add(fmt_row(["wet-node E1 vs legacy E1", f"|ΔC_I|={idc['wet_node_vs_legacy_abs_diff']:.3e}", "机器精度一致"]))
-    add(fmt_row(["E1 vs E2 traction", f"相对差 {100.0 * idc['E1_vs_E2_traction_rel_diff']:.3f}%", "交叉检查"]))
+    add(
+        fmt_row(
+            [
+                "C_I_area/C_I_half vs V_half/V_area",
+                f"{idc['C_I_area_over_halfway']['measured']:.12f} vs {idc['C_I_area_over_halfway']['geometry_ratio_V_halfway_over_V_area']:.12f}（Δ={idc['C_I_area_over_halfway']['abs_diff']:.2e}）",
+                "PASS" if idc["pass"] else "FAIL",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "C_I(measured a0) 恒等式",
+                f"比值 {idc['C_I_measured_a0_over_halfway']['measured']:.12f} vs {idc['C_I_measured_a0_over_halfway']['a0_nominal_over_measured']:.12f}（Δ={idc['C_I_measured_a0_over_halfway']['abs_diff']:.2e}）",
+                "PASS",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "wet-node E1 vs legacy E1",
+                f"|ΔC_I|={idc['wet_node_vs_legacy_abs_diff']:.3e}",
+                "机器精度一致",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "E1 vs E2 traction",
+                f"相对差 {100.0 * idc['E1_vs_E2_traction_rel_diff']:.3f}%",
+                "交叉检查",
+            ]
+        )
+    )
     mb = est["momentum_budget_cross_check"]
     for arm in mb["arms"]:
-        add(fmt_row([f"动量收支 D={arm['case']['D']}", f"E1={arm['C_I_E1_halfway']:.6f} vs budget={arm['C_I_budget_halfway']:.6f}（{100.0 * arm['C_I_budget_vs_E1_rel']:.3f}%）", f"点残差 rms/σF={arm['balance_pointwise']['rms_over_F_rms']:.4f}"]))
-    add(fmt_row(["生产窗敏感区间", f"{conv['fit_window_harmonic_model']['window_sensitivity_C_I_range'][0]:.6f}–{conv['fit_window_harmonic_model']['window_sensitivity_C_I_range'][1]:.6f}（宽度 {100.0 * conv['fit_window_harmonic_model']['window_sensitivity_range_width_rel']:.2f}%）", "非判据，诊断"]))
-    add(fmt_row(["生产拟合残差", f"{conv['fit_window_harmonic_model']['fit_residual_rel_production']:.6f}", "非线性/历史成分 O(15%)"]))
+        add(
+            fmt_row(
+                [
+                    f"动量收支 D={arm['case']['D']}",
+                    f"E1={arm['C_I_E1_halfway']:.6f} vs budget={arm['C_I_budget_halfway']:.6f}（{100.0 * arm['C_I_budget_vs_E1_rel']:.3f}%）",
+                    f"点残差 rms/σF={arm['balance_pointwise']['rms_over_F_rms']:.4f}",
+                ]
+            )
+        )
+    add(
+        fmt_row(
+            [
+                "生产窗敏感区间",
+                f"{conv['fit_window_harmonic_model']['window_sensitivity_C_I_range'][0]:.6f}–{conv['fit_window_harmonic_model']['window_sensitivity_C_I_range'][1]:.6f}（宽度 {100.0 * conv['fit_window_harmonic_model']['window_sensitivity_range_width_rel']:.2f}%）",
+                "非判据，诊断",
+            ]
+        )
+    )
+    add(
+        fmt_row(
+            [
+                "生产拟合残差",
+                f"{conv['fit_window_harmonic_model']['fit_residual_rel_production']:.6f}",
+                "非线性/历史成分 O(15%)",
+            ]
+        )
+    )
     add("")
     add("### 表 4 · 逐项误差（全部数字来自 verdict.json / summary.json）")
     add("")
-    add(fmt_row(["量", "C_I", "vs 精确 Stokes 1.159636", "vs 声明 1.1596", "<10%?", "<15%?", "<3%?"]))
+    add(
+        fmt_row(
+            ["量", "C_I", "vs 精确 Stokes 1.159636", "vs 声明 1.1596", "<10%?", "<15%?", "<3%?"]
+        )
+    )
     add(fmt_row(["---", "---:", "---:", "---:", ":---:", ":---:", ":---:"]))
     for r in a["error_table"]:
-        add(fmt_row([r["quantity"], f"{r['value']:.10f}", pct(r["rel_error_vs_exact"]), pct(r["rel_error_vs_declared"]),
-                     "✓" if r["lt_10pct_tolerance"] else "✗",
-                     "✓" if r["lt_15pct"] else "✗",
-                     "✓" if r["lt_3pct"] else "✗"]))
+        add(
+            fmt_row(
+                [
+                    r["quantity"],
+                    f"{r['value']:.10f}",
+                    pct(r["rel_error_vs_exact"]),
+                    pct(r["rel_error_vs_declared"]),
+                    "✓" if r["lt_10pct_tolerance"] else "✗",
+                    "✓" if r["lt_15pct"] else "✗",
+                    "✓" if r["lt_3pct"] else "✗",
+                ]
+            )
+        )
     add("")
     add(
         f"- **主量**：C_I(E1, D_halfway, D=24) = {h['measured_C_I_E1_halfway']:.10f}，"
@@ -389,11 +663,15 @@ def build_markdown(a: dict, figs: dict, check: dict | None) -> str:
     add("")
     add(f"![参考曲线]({figs['fig1']})")
     add("")
-    add("图 1 · 精确非定常 Stokes C_I(β) 曲线、大 β 首阶渐近、势流极限 C_a=1、声明参考与 ±10% 带、实测 D=24 主量。")
+    add(
+        "图 1 · 精确非定常 Stokes C_I(β) 曲线、大 β 首阶渐近、势流极限 C_a=1、声明参考与 ±10% 带、实测 D=24 主量。"
+    )
     add("")
     add(f"![几何与口径]({figs['fig2']})")
     add("")
-    add("图 2 · 左：D=24 阶梯圆 mask 与 D_input / D_area / D_halfway 三个直径约定；右：不同几何/估计器约定下的 C_I 对比。")
+    add(
+        "图 2 · 左：D=24 阶梯圆 mask 与 D_input / D_area / D_halfway 三个直径约定；右：不同几何/估计器约定下的 C_I 对比。"
+    )
     add("")
     add(f"![逐项误差]({figs['fig3']})")
     add("")
@@ -401,7 +679,9 @@ def build_markdown(a: dict, figs: dict, check: dict | None) -> str:
     add("")
     add(f"![动量收支]({figs['fig4']})")
     add("")
-    add("图 4 · D=8/12 短算例：E1 动量交换与独立离散动量收支 F=a(t)N_fluid−dP/dt 的 C_I 对比及残差。")
+    add(
+        "图 4 · D=8/12 短算例：E1 动量交换与独立离散动量收支 F=a(t)N_fluid−dP/dt 的 C_I 对比及残差。"
+    )
     add("")
     add(
         "**未附场量云图的原因（honest 披露）**：T1 是参考/几何/估计器审计；"
@@ -420,14 +700,29 @@ def build_markdown(a: dict, figs: dict, check: dict | None) -> str:
     # ⑥
     add("## ⑥ 误差判定（逐项，是否 <3%）")
     add("")
-    key_rows = [r for r in a["error_table"] if any(tag in r["quantity"] for tag in
-                ["headline", "D_area", "measured a0", "E2 traction", "D=16", "box=8D"])]
+    key_rows = [
+        r
+        for r in a["error_table"]
+        if any(
+            tag in r["quantity"]
+            for tag in ["headline", "D_area", "measured a0", "E2 traction", "D=16", "box=8D"]
+        )
+    ]
     add(fmt_row(["关键量", "实测 C_I", "基准 1.1596", "相对误差", "<15%?", "<3%?"]))
     add(fmt_row(["---", "---:", "---:", "---:", ":---:", ":---:"]))
     for r in key_rows:
-        add(fmt_row([r["quantity"], f"{r['value']:.6f}", f"{h['declared_reference_C_I']}",
-                     pct(r["rel_error_vs_declared"]), "✓" if r["lt_15pct"] else "✗",
-                     "✓" if r["lt_3pct"] else "✗"]))
+        add(
+            fmt_row(
+                [
+                    r["quantity"],
+                    f"{r['value']:.6f}",
+                    f"{h['declared_reference_C_I']}",
+                    pct(r["rel_error_vs_declared"]),
+                    "✓" if r["lt_15pct"] else "✗",
+                    "✓" if r["lt_3pct"] else "✗",
+                ]
+            )
+        )
     add("")
     add(
         f"**是否 <3%：否。** 主量相对误差 {h['rel_error_pct']:.4f}%（vs 精确参考 "
@@ -452,7 +747,18 @@ def build_markdown(a: dict, figs: dict, check: dict | None) -> str:
         citation = f"{'; '.join(it['authors']) if it['authors'] else it.get('historical_citation', '')} ({it['year']}) {it['title']}, {it['journal']} {it['volume'] or ''}, {it['pages'] or ''}".strip()
         dlg = it.get("quantitative_dialogue", {}).get("dialogue", "")
         quote = str(it["quote"]).replace("|", "\\|")
-        add(fmt_row([i, citation.replace("|", "\\|"), it["doi"], it["quote_source"], quote, dlg.replace("|", "\\|")]))
+        add(
+            fmt_row(
+                [
+                    i,
+                    citation.replace("|", "\\|"),
+                    it["doi"],
+                    it["quote_source"],
+                    quote,
+                    dlg.replace("|", "\\|"),
+                ]
+            )
+        )
     add("")
     add("文献定量对话要点汇总：")
     add("")
@@ -482,11 +788,19 @@ def build_markdown(a: dict, figs: dict, check: dict | None) -> str:
     add("复现命令：")
     add("")
     add("```bash")
-    add("python3 papers/lbm-osc-cyl-stokes-beta100/fetch_literature.py")
-    add("PYTHONPATH=src python3 papers/lbm-osc-cyl-stokes-beta100/run_momentum_budget_audit.py")
-    add("PYTHONPATH=src python3 papers/lbm-osc-cyl-stokes-beta100/build_t1_audit.py")
-    add("PYTHONPATH=src python3 papers/lbm-osc-cyl-stokes-beta100/build_evidence_pack.py")
-    add("python3 papers/lbm-osc-cyl-stokes-beta100/check_evidence_pack.py")
+    add("python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/fetch_literature.py")
+    add(
+        "PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/run_momentum_budget_audit.py"
+    )
+    add(
+        "PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/build_t1_audit.py"
+    )
+    add(
+        "PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/build_evidence_pack.py"
+    )
+    add(
+        "python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/check_evidence_pack.py"
+    )
     add("```")
     add("")
     add("源文件 SHA256（证明未改基准参考/容差）：")

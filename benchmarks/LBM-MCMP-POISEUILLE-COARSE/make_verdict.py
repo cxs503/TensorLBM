@@ -108,30 +108,52 @@ def main(argv=None) -> int:
     }
 
     # ---- diagnostics summary (non-scored) ----
-    d1 = {a["tag"]: dict(
-        finite=a["finite"], steady=a["steady"],
-        interface_rel_error=a.get("interface_rel_error"),
-        drift_fraction=a.get("drift_fraction"),
-        S_over_umax=a.get("S_over_umax"),
-        Q_mix_rel_error=a.get("Q_rel_error"),
-    ) for a in diag["D1"]["arms"]}
-    d3 = {a["tag"]: dict(
-        finite=a["finite"], steady=a["steady"],
-        interface_rel_error=a["interface_rel_error"],
-        drift_fraction=a["drift_fraction"],
-        S_over_umax=a["S_over_umax"],
-        Q_mix_rel_error=a["Q_rel_error"],
-    ) for a in diag["D3"]["arms"]}
+    d1 = {
+        a["tag"]: dict(
+            finite=a["finite"],
+            steady=a["steady"],
+            interface_rel_error=a.get("interface_rel_error"),
+            drift_fraction=a.get("drift_fraction"),
+            S_over_umax=a.get("S_over_umax"),
+            Q_mix_rel_error=a.get("Q_rel_error"),
+        )
+        for a in diag["D1"]["arms"]
+    }
+    d3 = {
+        a["tag"]: dict(
+            finite=a["finite"],
+            steady=a["steady"],
+            interface_rel_error=a["interface_rel_error"],
+            drift_fraction=a["drift_fraction"],
+            S_over_umax=a["S_over_umax"],
+            Q_mix_rel_error=a["Q_rel_error"],
+        )
+        for a in diag["D3"]["arms"]
+    }
     d4 = diag["D4"]
     diagnostics = {
         "note": "non-scored diagnostics, predeclared in diagnostics.py; they locate the failure mechanism and do not alter the verdict",
         "D1_force_matrix_5000steps": d1,
-        "D2_time_series_20000steps": {k: diag["D2"][k] for k in (
-            "steps", "finite", "steady", "interface_crossing", "S_over_umax", "Q_mix")},
+        "D2_time_series_20000steps": {
+            k: diag["D2"][k]
+            for k in ("steps", "finite", "steady", "interface_crossing", "S_over_umax", "Q_mix")
+        },
         "D3_resolution": d3,
-        "D4_free_energy_model_swap": {k: d4[k] for k in (
-            "model", "params", "finite", "interface_fraction", "interface_rel_error",
-            "drift_fraction", "S_over_umax", "Q_mix", "Q_rel_error", "u_max_rel_error")},
+        "D4_free_energy_model_swap": {
+            k: d4[k]
+            for k in (
+                "model",
+                "params",
+                "finite",
+                "interface_fraction",
+                "interface_rel_error",
+                "drift_fraction",
+                "S_over_umax",
+                "Q_mix",
+                "Q_rel_error",
+                "u_max_rel_error",
+            )
+        },
     }
 
     headline = (

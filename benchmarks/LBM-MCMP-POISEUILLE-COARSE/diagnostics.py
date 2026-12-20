@@ -29,7 +29,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
 import sys
 import time
@@ -100,8 +99,14 @@ def _sc_arm(
         sc_form=sc_form,
     )
     if rec.get("interrupted"):
-        return dict(u_eq=u_eq, force_scheme=force_scheme, H=H, steps=steps,
-                    interrupted=True, finite=rec.get("finite"))
+        return dict(
+            u_eq=u_eq,
+            force_scheme=force_scheme,
+            H=H,
+            steps=steps,
+            interrupted=True,
+            finite=rec.get("finite"),
+        )
     crossing0 = F * H + 0.5
     crossing = float(rec["interface_crossing"])
     frac = (crossing - 0.5) / H
@@ -164,10 +169,22 @@ def d2_time_series(steps: int = 20000, chunk: int = 2500) -> dict:
     tau_upper = M * (TAU_LOWER - 0.5) + 0.5
     t0 = time.time()
     rec = run_case(
-        ny=ny, nx=nx, half=half, tau_lower=TAU_LOWER, tau_upper=tau_upper,
-        G_x=G_X, steps=steps, G_12=G_12, u_eq="self", force_scheme="shift",
-        rho_heavy=RHO_HEAVY, rho_light=RHO_LIGHT, interface_width=INTERFACE_WIDTH,
-        mode="two_phase", wall_mode="mirror", sc_form="standard",
+        ny=ny,
+        nx=nx,
+        half=half,
+        tau_lower=TAU_LOWER,
+        tau_upper=tau_upper,
+        G_x=G_X,
+        steps=steps,
+        G_12=G_12,
+        u_eq="self",
+        force_scheme="shift",
+        rho_heavy=RHO_HEAVY,
+        rho_light=RHO_LIGHT,
+        interface_width=INTERFACE_WIDTH,
+        mode="two_phase",
+        wall_mode="mirror",
+        sc_form="standard",
         sample_every=chunk,
     )
     hist = [h for h in rec["history"] if h.get("finite")]
@@ -181,7 +198,9 @@ def d2_time_series(steps: int = 20000, chunk: int = 2500) -> dict:
         u_max_mix=float(rec["u_max_mix"]),
         S_over_umax=float(rec["spurious_mix"]) / float(rec["u_max_mix"]),
         Q_mix=rec["Q_mix"],
-        history_tail=[{k: h.get(k) for k in ("step", "Q1", "Q2", "u_max", "spurious")} for h in hist[-4:]],
+        history_tail=[
+            {k: h.get(k) for k in ("step", "Q1", "Q2", "u_max", "spurious")} for h in hist[-4:]
+        ],
         wall_seconds=time.time() - t0,
     )
 
@@ -193,8 +212,11 @@ def d3_resolution() -> dict:
         arm = _sc_arm(H=H, steps=steps, u_eq="self", force_scheme="shift")
         arm["tag"] = f"H{int(H)}_{steps}"
         arms.append(arm)
-        print(f"   finite={arm['finite']} ifc_err={arm['interface_rel_error']} "
-              f"S/umax={arm['S_over_umax']} Q_err={arm['Q_rel_error']}", flush=True)
+        print(
+            f"   finite={arm['finite']} ifc_err={arm['interface_rel_error']} "
+            f"S/umax={arm['S_over_umax']} Q_err={arm['Q_rel_error']}",
+            flush=True,
+        )
     return dict(description="resolution sensitivity of SC-MCMP self/shift", arms=arms)
 
 
@@ -233,10 +255,17 @@ def d4_free_energy(H: float = 16.0, steps: int = 5000) -> dict:
     kappa = 0.5 * A * xi * xi
     t0 = time.time()
     cfg = ClosedChannelConfig(
-        ny=ny, nx=nx, A=A, kappa=kappa, Gamma=Gamma,
+        ny=ny,
+        nx=nx,
+        A=A,
+        kappa=kappa,
+        Gamma=Gamma,
         tau_f=0.5 * (tau_top + tau_bottom),
-        tau_f_top=tau_top, tau_f_bottom=tau_bottom,
-        tau_phi=tau_phi, G_x=G_X, dtype=torch.float64,
+        tau_f_top=tau_top,
+        tau_f_bottom=tau_bottom,
+        tau_phi=tau_phi,
+        G_x=G_X,
+        dtype=torch.float64,
     )
     ch = FreeEnergyClosedChannel(cfg)
     ch.init_stratified(y0=float(half))
@@ -250,13 +279,16 @@ def d4_free_energy(H: float = 16.0, steps: int = 5000) -> dict:
         finite = bool(torch.isfinite(ch.f).all() and torch.isfinite(ch.g).all())
         alpha = 0.5 * (phi + 1.0)
         alpha_row = alpha.mean(dim=1)
-        series.append(dict(
-            step=step, finite=finite,
-            y_int=_fe_crossing(alpha_row),
-            u_max=float(ux[1:-1].abs().max()),
-            uy_max_bulk=float(uy[1:-1].abs().max()),
-            Q=float(ux.mean(dim=1)[1:-1].sum()),
-        ))
+        series.append(
+            dict(
+                step=step,
+                finite=finite,
+                y_int=_fe_crossing(alpha_row),
+                u_max=float(ux[1:-1].abs().max()),
+                uy_max_bulk=float(uy[1:-1].abs().max()),
+                Q=float(ux.mean(dim=1)[1:-1].sum()),
+            )
+        )
         if not finite:
             break
     last = series[-1]
@@ -271,9 +303,22 @@ def d4_free_energy(H: float = 16.0, steps: int = 5000) -> dict:
     return dict(
         description="free-energy binary model-swap diagnostic, H=16, M=3, 5000 steps, float64",
         model="free-energy-binary",
-        params=dict(ny=ny, nx=nx, H=H, half=half, A=A, kappa=kappa, xi=xi,
-                    Gamma=Gamma, tau_phi=tau_phi, tau_f_bottom=tau_bottom,
-                    tau_f_top=tau_top, G_x=G_X, steps=steps, dtype="float64"),
+        params=dict(
+            ny=ny,
+            nx=nx,
+            H=H,
+            half=half,
+            A=A,
+            kappa=kappa,
+            xi=xi,
+            Gamma=Gamma,
+            tau_phi=tau_phi,
+            tau_f_bottom=tau_bottom,
+            tau_f_top=tau_top,
+            G_x=G_X,
+            steps=steps,
+            dtype="float64",
+        ),
         steps_total=last["step"],
         finite=all(s["finite"] for s in series),
         interface_crossing=last["y_int"],
@@ -299,9 +344,16 @@ def main(argv=None) -> int:
     ap.add_argument("--only", default=None, help="comma list of D1,D2,D3,D4")
     args = ap.parse_args(argv)
     only = set((args.only or "D1,D2,D3,D4").split(","))
-    out = dict(G_X=G_X, G_12=G_12, F=F, M=M, tau_lower=TAU_LOWER,
-               rho_heavy=RHO_HEAVY, rho_light=RHO_LIGHT,
-               interface_width=INTERFACE_WIDTH)
+    out = dict(
+        G_X=G_X,
+        G_12=G_12,
+        F=F,
+        M=M,
+        tau_lower=TAU_LOWER,
+        rho_heavy=RHO_HEAVY,
+        rho_light=RHO_LIGHT,
+        interface_width=INTERFACE_WIDTH,
+    )
     if "D1" in only:
         out["D1"] = d1_force_matrix()
     if "D2" in only:
@@ -313,8 +365,14 @@ def main(argv=None) -> int:
         print("D4 free-energy model-swap ...", flush=True)
         try:
             out["D4"] = d4_free_energy()
-            print("   D4:", {k: out["D4"].get(k) for k in
-                            ("finite", "interface_rel_error", "S_over_umax", "Q_rel_error")}, flush=True)
+            print(
+                "   D4:",
+                {
+                    k: out["D4"].get(k)
+                    for k in ("finite", "interface_rel_error", "S_over_umax", "Q_rel_error")
+                },
+                flush=True,
+            )
         except Exception as exc:  # diagnostic only
             out["D4"] = dict(error=repr(exc))
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)

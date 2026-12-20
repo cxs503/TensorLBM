@@ -1,7 +1,7 @@
 # mission 33635 — W97 T1 振荡圆柱 Stokes 参考/几何/估计器审计+文献
 
-目标工件：`papers/lbm-osc-cyl-stokes-beta100/data/t1_reference_audit.json`、
-`papers/lbm-osc-cyl-stokes-beta100/evidence_pack.md`（详见该目录 README）。
+目标工件：`benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/data/t1_reference_audit.json`、
+`benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/evidence_pack.md`（详见该目录 README）。
 
 ## 判据逐项
 
@@ -30,9 +30,9 @@
 ## 验证命令（本地已跑）
 
 ```bash
-PYTHONPATH=src python3 papers/lbm-osc-cyl-stokes-beta100/run_momentum_budget_audit.py
-PYTHONPATH=src python3 papers/lbm-osc-cyl-stokes-beta100/build_t1_audit.py
-PYTHONPATH=src python3 papers/lbm-osc-cyl-stokes-beta100/build_evidence_pack.py
-python3 papers/lbm-osc-cyl-stokes-beta100/check_evidence_pack.py
+PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/run_momentum_budget_audit.py
+PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/build_t1_audit.py
+PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/build_evidence_pack.py
+python3 benchmarks/LBM-OSC-CYL-CM-STOKES-BETA100/t1_reference_audit/check_evidence_pack.py
 pytest -q tests/test_m33635_osc_cyl_stokes_audit.py
 ```

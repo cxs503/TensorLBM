@@ -11,11 +11,12 @@ from pathlib import Path
 from scipy.special import kv
 
 REPO = Path(__file__).resolve().parents[1]
-PAPER = REPO / "papers" / "lbm-osc-cyl-stokes-beta100"
+BENCH = REPO / "benchmarks" / "LBM-OSC-CYL-CM-STOKES-BETA100"
+PAPER = BENCH / "t1_reference_audit"
 AUDIT = PAPER / "data" / "t1_reference_audit.json"
 PACK = PAPER / "evidence_pack.md"
 CHECK = PAPER / "data" / "evidence_pack_check.json"
-VERDICT = REPO / "benchmarks" / "LBM-OSC-CYL-CM-STOKES-BETA100" / "verdict.json"
+VERDICT = BENCH / "verdict.json"
 
 
 def test_artifacts_exist_and_pack_nonempty():

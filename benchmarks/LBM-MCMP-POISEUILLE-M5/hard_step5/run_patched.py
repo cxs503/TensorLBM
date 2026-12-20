@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run the existing M=5 benchmark with the opt-in co-moving-x patch."""
+
 from __future__ import annotations
 
 import importlib.util
