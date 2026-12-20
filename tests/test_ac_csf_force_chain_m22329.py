@@ -2,7 +2,7 @@
 
 The heavy acceptance grading (Young-Laplace ``dp`` vs ``2 sigma/R`` across
 density ratios 1:1 / 10:1 / 100:1) is produced by
-``scripts/xval_ac_csf_force_chain_m22329.py --matrix`` and stored in
+``benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_ac_csf_force_chain_m22329.py --matrix`` and stored in
 ``artifacts/xval_ac_csf_force_chain_m22329/matrix.json``.  The tests here pin
 the *pieces* that grading depends on, so a refactor cannot silently change the
 meaning of the numbers:
@@ -282,7 +282,7 @@ def test_density_deviation_formulation_is_stable_at_ten_to_one():
     us_full, ok_full = _step_series(20, 6.0, 2.0, 10.0, 120, "full_density")
     assert (not ok_full) or max(us_full) > 0.05, (
         "the pinned-density formulation is expected to fail here; if it no longer does, "
-        "re-measure the ablation in scripts/xval_ac_csf_force_chain_m22329.py before "
+        "re-measure the ablation in benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_ac_csf_force_chain_m22329.py before "
         "relaxing this regression"
     )
 

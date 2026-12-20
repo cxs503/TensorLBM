@@ -24,10 +24,10 @@ of the installed lbmpy source at run time — nothing hand-copied.
 
 ```bash
 # static force chain, ref vs got (writes artifacts/xval_m17410/, ~2 min CPU)
-python3 scripts/xval_m17410_allen_cahn_csf_force_chain.py --quick
+python3 benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_m17410_allen_cahn_csf_force_chain.py --quick
 
 # dynamic chain point (writes artifacts/xval_ac_csf_force_chain_m22329/point.json)
-python3 scripts/xval_ac_csf_force_chain_m22329.py --grid 24 --radius 7 \
+python3 benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_ac_csf_force_chain_m22329.py --grid 24 --radius 7 \
     --width 1.75 --steps 200 --out artifacts/xval_ac_csf_force_chain_m22329
 
 # integration guard (main solver -> force chain wiring)

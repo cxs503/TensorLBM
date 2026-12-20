@@ -27,9 +27,9 @@
 | 判据键 | 值（相对仓根） | 机器复核 |
 |---|---|---|
 | impl_files | `src/tensorlbm/phasefield/ac_csf_force_chain.py`（636 行，phi→mu→F=mu·∇phi + F_p/F_v + 密度偏差压力）；`src/tensorlbm/allen_cahn_lbm.py`（598 行） | 存在 + 非占位 |
-| entry | `scripts/xval_m17410_allen_cahn_csf_force_chain.py` | 存在，实跑 45s 出 7 工件 |
+| entry | `benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_m17410_allen_cahn_csf_force_chain.py` | 存在，实跑 45s 出 7 工件 |
 | run_artifacts | `benchmarks/cross_validation/allen_cahn_csf_force_chain/evidence/{xval_allen_cahn_force_chain.json,.csv, m22329_dynamic_chain_point.json, fig_force_chain_droplet.png}` | 存在非空 |
-| integration_callers | `ac_csf_step` ← 主求解器 `allen_cahn_step_csf`（`src/tensorlbm/allen_cahn_lbm.py:579`）与 `scripts/xval_ac_csf_force_chain_m22329.py` 真调用 | grep 命中 |
+| integration_callers | `ac_csf_step` ← 主求解器 `allen_cahn_step_csf`（`src/tensorlbm/allen_cahn_lbm.py:579`）与 `benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_ac_csf_force_chain_m22329.py` 真调用 | grep 命中 |
 | benchmark | ref=lbmpy 2.0（Fakhari/van der Graaf PRE 96 053301），阈值 15%：C2 isotropic rel_l2=1.17e-14、central7=11.2%、σ 反演 −6.47%（与 lbmpy 自身逐位同） | 含数值对照 |
 | repro_cmd | 见 §4 | 可复现 |
 | tests | `tests/test_allen_cahn_csf_integration.py` + `tests/test_ac_csf_force_chain_m22329.py` | 20 passed |
@@ -50,8 +50,8 @@ README 已披露；主判据 C1/C2 全过。
 ## 4. 复现命令（repro_cmd）
 
 ```bash
-python3 scripts/xval_m17410_allen_cahn_csf_force_chain.py --quick
-python3 scripts/xval_ac_csf_force_chain_m22329.py --grid 24 --radius 7.0 --width 1.75 --steps 200
+python3 benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_m17410_allen_cahn_csf_force_chain.py --quick
+python3 benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_ac_csf_force_chain_m22329.py --grid 24 --radius 7.0 --width 1.75 --steps 200
 python3 -m pytest tests/test_allen_cahn_csf_integration.py tests/test_ac_csf_force_chain_m22329.py -q
 ```
 

@@ -43,7 +43,7 @@ This module closes that gap.  Two things are missing in the old stepper.
    :data:`tensorlbm.phasefield.free_energy.force_mu_grad_phi` implements only
    ``F_st``.  Which of the two extra terms is *necessary* on a static droplet is
    exactly what the ablation in
-   ``scripts/xval_ac_csf_force_chain_m22329.py`` measures.
+   ``benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_ac_csf_force_chain_m22329.py`` measures.
 
 Provenance and fidelity
 -----------------------
@@ -63,7 +63,7 @@ Honest status
 -------------
 REAL: the force terms, the density-deviation equilibrium and the coupled stepper
 are exercised, and graded against the analytic Young-Laplace law, by
-``scripts/xval_ac_csf_force_chain_m22329.py`` and
+``benchmarks/cross_validation/allen_cahn_csf_force_chain/xval_ac_csf_force_chain_m22329.py`` and
 ``tests/test_ac_csf_force_chain_m22329.py``.  Where a claim is only bounded
 rather than accurate, the test asserts the *bound*, not a wished-for value.
 """
