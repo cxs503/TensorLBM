@@ -9,10 +9,10 @@ full-storage BPTT reference, measuring:
 4. Scaling with checkpoint interval k
 
 Usage:
-    python benchmarks/adjoint_ootc_bench.py --quick          # 32^2, T=200
-    python benchmarks/adjoint_ootc_bench.py --medium         # 64^2, T=2000
-    python benchmarks/adjoint_ootc_bench.py                  # 128^2, T=10000
-    python benchmarks/adjoint_ootc_bench.py --out artifacts/adjoint_ootc_bench
+    python benchmarks/adjoint_ootc/adjoint_ootc_bench.py --quick
+    python benchmarks/adjoint_ootc/adjoint_ootc_bench.py --medium
+    python benchmarks/adjoint_ootc/adjoint_ootc_bench.py
+    python benchmarks/adjoint_ootc/adjoint_ootc_bench.py --out artifacts/adjoint_ootc_bench
 """
 
 from __future__ import annotations
@@ -30,9 +30,9 @@ from tensorlbm.adjoint_ootc.lbm2d import initial_pulse, macro, step
 from tensorlbm.adjoint_ootc.ootc import ootc_gradient
 
 PROFILES = {
-    "quick":  {"N": 32,  "T": 200,   "k_values": [20, 50, 100]},
-    "medium": {"N": 64,  "T": 2000,  "k_values": [50, 100, 200]},
-    "full":   {"N": 128, "T": 10000, "k_values": [100, 200, 500]},
+    "quick": {"N": 32, "T": 200, "k_values": [20, 50, 100]},
+    "medium": {"N": 64, "T": 2000, "k_values": [50, 100, 200]},
+    "full": {"N": 128, "T": 10000, "k_values": [100, 200, 500]},
 }
 
 
@@ -99,23 +99,25 @@ def run_benchmark(N: int, T: int, k_values: list[int], out_dir: str | None = Non
         print(f"[bench]   mem ratio (OOTC/BPTT): {mem_ratio:.4f}")
         print(f"[bench]   checkpoints: {n_ckpt}, ckpt file: {ckpt_path_ret}")
 
-        results.append({
-            "k": k,
-            "dJ_ootc": float(dJ_ootc),
-            "J_ootc": float(J_ootc),
-            "dJ_bptt": float(dJ_bptt),
-            "J_bptt": float(J_bptt),
-            "rel_err": float(rel_err),
-            "J_err": float(J_err),
-            "time_ootc_s": round(t_ootc, 2),
-            "time_bptt_s": round(t_bptt, 2),
-            "peak_ootc_gib": round(peak_ootc / 1024**3, 4),
-            "peak_bptt_gib": round(peak_bptt / 1024**3, 4),
-            "mem_ratio": round(mem_ratio, 4),
-            "n_checkpoints": n_ckpt,
-            "ckpt_path": ckpt_path_ret,
-            "passes_1e5_gate": rel_err < 1e-5,
-        })
+        results.append(
+            {
+                "k": k,
+                "dJ_ootc": float(dJ_ootc),
+                "J_ootc": float(J_ootc),
+                "dJ_bptt": float(dJ_bptt),
+                "J_bptt": float(J_bptt),
+                "rel_err": float(rel_err),
+                "J_err": float(J_err),
+                "time_ootc_s": round(t_ootc, 2),
+                "time_bptt_s": round(t_bptt, 2),
+                "peak_ootc_gib": round(peak_ootc / 1024**3, 4),
+                "peak_bptt_gib": round(peak_bptt / 1024**3, 4),
+                "mem_ratio": round(mem_ratio, 4),
+                "n_checkpoints": n_ckpt,
+                "ckpt_path": ckpt_path_ret,
+                "passes_1e5_gate": rel_err < 1e-5,
+            }
+        )
 
     # ---- Summary ----
     summary = {
@@ -167,7 +169,9 @@ def main():
     print(f"Memory <8 GiB (OOTC):      {'PASS' if summary['peak_ootc_under_8gib'] else 'FAIL'}")
     for r in summary["results"]:
         status = "PASS" if r["passes_1e5_gate"] else "FAIL"
-        print(f"  k={r['k']:4d}: rel_err={r['rel_err']:.2e} [{status}]  mem={r['peak_ootc_gib']:.3f} GiB")
+        print(
+            f"  k={r['k']:4d}: rel_err={r['rel_err']:.2e} [{status}]  mem={r['peak_ootc_gib']:.3f} GiB"
+        )
 
 
 if __name__ == "__main__":

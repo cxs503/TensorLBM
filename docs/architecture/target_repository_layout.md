@@ -606,6 +606,14 @@ the maintained report and test hint, and preserves the original board-audit
 paths as historical provenance. The existing pass/fail evidence is unchanged;
 this static placement does not claim a new scientific replay.
 
+The [adjoint OOTC Benchmark bundle placement ledger](migrations/adjoint-ootc-benchmark-bundle-placement-2026-12-20.json)
+places the benchmark, convergence study, figure generator, four acceptance
+drivers and report builder together under `benchmarks/adjoint_ootc/`. Five
+shared-root scripts are retired, current commands resolve the bundle, and
+historical ratchet and verdict paths remain literal provenance. Callable-body
+checks exclude only repository-root output resolution; no scientific replay is
+claimed.
+
 The [SUBOFF AMR negative-drag evidence audit](migrations/suboff-amr-negative-drag-evidence-2026-12-16.json)
 traces the published report to the recorded 300-step runs and fixes two stale
 regression tests against the archived plan and matched-arm roster.

@@ -15,7 +15,7 @@ steepest-descent driver.  This script produces the replacement evidence:
 Writes JSON to artifacts/adjoint_ootc_acceptance/ and PNGs to
 artifacts/adjoint_ootc_acceptance/figures/.
 
-Usage: python scripts/ootc_inversion_acceptance.py [--N 64] [--T 1000]
+Usage: python benchmarks/adjoint_ootc/ootc_inversion_acceptance.py [--N 64] [--T 1000]
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ import tracemalloc
 
 import numpy as np
 
-REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 if os.path.join(REPO, "src") not in sys.path:
     sys.path.insert(0, os.path.join(REPO, "src"))
 

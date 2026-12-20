@@ -13,7 +13,7 @@ Outputs
   POST $TENSOR_API_BASE/tensor/reports  (figures inlined as base64)
 
 Usage
-  python3 scripts/make_ootc_acceptance_report.py [--no-post] [--field]
+  python3 benchmarks/adjoint_ootc/make_ootc_acceptance_report.py [--no-post] [--field]
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 ART = os.path.join(REPO, "artifacts", "adjoint_ootc_acceptance")
 FIG = os.path.join(ART, "figures")
 
@@ -49,8 +49,7 @@ def _load(name):
 
 def _git_sha() -> str:
     try:
-        return subprocess.check_output(
-            ["git", "-C", REPO, "rev-parse", "HEAD"], text=True).strip()
+        return subprocess.check_output(["git", "-C", REPO, "rev-parse", "HEAD"], text=True).strip()
     except Exception:
         return "unknown"
 
@@ -61,14 +60,27 @@ def fig_memory(res, scale):
     fig, ax = plt.subplots(figsize=(6.4, 4.4))
     if rows:
         T = np.array([r["T"] for r in rows], float)
-        ax.loglog(T, [r["bptt_peak_gib"] for r in rows], "o-",
-                  label="BPTT full storage (measured)")
-        ax.loglog(T, [r["ootc_peak_gib"] for r in rows], "s-",
-                  label=f"OOTC k={rows[0].get('k', 100)} (measured)")
-        ax.loglog(T, [r["analytic_bptt_gib"] for r in rows], "k--", lw=1,
-                  label=r"analytic $T N Q \cdot 8$ B")
-        ax.loglog(T, [r["analytic_ootc_gib"] for r in rows], "k:", lw=1,
-                  label=r"analytic $(k{+}3) N Q \cdot 8$ B")
+        ax.loglog(T, [r["bptt_peak_gib"] for r in rows], "o-", label="BPTT full storage (measured)")
+        ax.loglog(
+            T,
+            [r["ootc_peak_gib"] for r in rows],
+            "s-",
+            label=f"OOTC k={rows[0].get('k', 100)} (measured)",
+        )
+        ax.loglog(
+            T,
+            [r["analytic_bptt_gib"] for r in rows],
+            "k--",
+            lw=1,
+            label=r"analytic $T N Q \cdot 8$ B",
+        )
+        ax.loglog(
+            T,
+            [r["analytic_ootc_gib"] for r in rows],
+            "k:",
+            lw=1,
+            label=r"analytic $(k{+}3) N Q \cdot 8$ B",
+        )
         # extrapolate the analytic BPTT line to the acceptance horizon
         Ta = np.array([T[-1], 1e4])
         per_step = rows[-1]["analytic_bptt_gib"] / rows[-1]["T"]
@@ -76,12 +88,25 @@ def fig_memory(res, scale):
     if res:
         g = res["gates"]
         Tf = res["T"]
-        ax.loglog([Tf], [g["ootc_hwm_gib"]], "*", ms=16, color="C2",
-                  label=f"OOTC full scale T={Tf} (measured)")
-        ax.loglog([Tf], [g["bptt_hwm_gib"]], "*", ms=16, color="C3",
-                  label=f"BPTT full scale T={Tf} (measured)")
-    ax.axhline(MEM_GATE_GIB, color="r", ls="-.", lw=1.2,
-               label=f"acceptance gate {MEM_GATE_GIB:.0f} GiB")
+        ax.loglog(
+            [Tf],
+            [g["ootc_hwm_gib"]],
+            "*",
+            ms=16,
+            color="C2",
+            label=f"OOTC full scale T={Tf} (measured)",
+        )
+        ax.loglog(
+            [Tf],
+            [g["bptt_hwm_gib"]],
+            "*",
+            ms=16,
+            color="C3",
+            label=f"BPTT full scale T={Tf} (measured)",
+        )
+    ax.axhline(
+        MEM_GATE_GIB, color="r", ls="-.", lw=1.2, label=f"acceptance gate {MEM_GATE_GIB:.0f} GiB"
+    )
     ax.set_xlabel("time steps T")
     ax.set_ylabel("peak memory [GiB]")
     ax.set_title("Adjoint peak memory: full storage vs out-of-core")
@@ -124,8 +149,14 @@ def fig_inversion(scale):
     land = inv["landscape"]
     a1.semilogy(land["tau"], land["J"], "k-", lw=1.4, label=r"$J(\tau)$ landscape")
     hist = inv["history"]
-    a1.semilogy([h["tau"] for h in hist], [h["J"] for h in hist], "o",
-                ms=4, color="C0", label="OOTC gradient descent")
+    a1.semilogy(
+        [h["tau"] for h in hist],
+        [h["J"] for h in hist],
+        "o",
+        ms=4,
+        color="C0",
+        label="OOTC gradient descent",
+    )
     a1.axvline(inv["tau_true"], color="C3", ls=":", label=r"$\tau_{true}$")
     a1.set_xlabel(r"$\tau$")
     a1.set_ylabel("J")
@@ -158,11 +189,17 @@ def fig_gates(res):
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.0, 4.0))
     names = [n for n in order if n != "fd"]
     vals = [v[n]["dJ"] for n in names]
-    a1.bar(names, vals, color=["C3", "C2", "C2"][:len(names)])
+    a1.bar(names, vals, color=["C3", "C2", "C2"][: len(names)])
     for i, val in enumerate(vals):
         rel = abs(val - v["bptt"]["dJ"]) / abs(v["bptt"]["dJ"])
-        a1.text(i, val, f"{val:.6e}\nrel={rel:.1e}", ha="center",
-                va="bottom" if val < 0 else "top", fontsize=7)
+        a1.text(
+            i,
+            val,
+            f"{val:.6e}\nrel={rel:.1e}",
+            ha="center",
+            va="bottom" if val < 0 else "top",
+            fontsize=7,
+        )
     a1.set_ylabel(r"$dJ/d\tau$")
     a1.set_title(f"terminal-time-gradient, T={res['T']}, N={res['N']}")
     a1.grid(True, axis="y", alpha=0.3)
@@ -187,6 +224,7 @@ def fig_fields(N=128, T=4000, k=100, tau=1.0):
     """Field snapshot: terminal velocity and the adjoint field dJ/df0."""
     from tensorlbm.adjoint_ootc.lbm2d import initial_pulse, macro, step
     from tensorlbm.adjoint_ootc.ootc import ootc_gradient
+
     f0 = initial_pulse(N, N, amp=0.05, sigma=N / 8.0)
     f = f0.copy()
     for _ in range(T):
@@ -195,12 +233,22 @@ def fig_fields(N=128, T=4000, k=100, tau=1.0):
     ux_ref, uy_ref = ux_t * 0.9, uy_t * 0.9
     t0 = time.perf_counter()
     dJ, J, (ux, uy), n_ckpt, ckpt, g = ootc_gradient(
-        tau, T, f0, ux_ref, uy_ref, k=k, return_field=True)
+        tau, T, f0, ux_ref, uy_ref, k=k, return_field=True
+    )
     dt = time.perf_counter() - t0
     os.unlink(ckpt)
-    np.savez_compressed(os.path.join(ART, "field_snapshot.npz"),
-                        ux_t=ux_t, uy_t=uy_t, dJ_df0=g, N=N, T=T, k=k,
-                        dJ_dtau=dJ, J=J, wall_s=dt)
+    np.savez_compressed(
+        os.path.join(ART, "field_snapshot.npz"),
+        ux_t=ux_t,
+        uy_t=uy_t,
+        dJ_df0=g,
+        N=N,
+        T=T,
+        k=k,
+        dJ_dtau=dJ,
+        J=J,
+        wall_s=dt,
+    )
     speed = np.hypot(ux_t, uy_t)
     acc = np.abs(g)
     fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.2))
@@ -217,8 +265,7 @@ def fig_fields(N=128, T=4000, k=100, tau=1.0):
     fig.tight_layout()
     fig.savefig(p, dpi=150)
     plt.close(fig)
-    return p, {"N": N, "T": T, "k": k, "dJ_dtau": dJ, "J": J,
-               "wall_s": dt, "n_ckpt": n_ckpt}
+    return p, {"N": N, "T": T, "k": k, "dJ_dtau": dJ, "J": J, "wall_s": dt, "n_ckpt": n_ckpt}
 
 
 # ---------------------------------------------------------------- markdown
@@ -252,13 +299,17 @@ def build_md(res, scale, figs, field_meta):
         A(f"| 时域步数 T | {res['T']}（验收要求 10^4） |")
         A(f"| τ | {res['tau']} |")
         A(f"| 初始脉冲 | amp={res['amp']}, σ={res['sigma']} |")
-        A(f"| 检查点间隔 k | {res['variants']['ootc_k100']['k']} / "
-          f"{res['variants']['ootc_k1000']['k']} |")
+        A(
+            f"| 检查点间隔 k | {res['variants']['ootc_k100']['k']} / "
+            f"{res['variants']['ootc_k1000']['k']} |"
+        )
         A(f"| 差分步长 | tau: h={res['h_fd_tau']}, f0 方向: h={res['h_fd_field']} |")
     A("")
     A("## 2. 怎么做的（方法 / 工具链）")
     A("")
-    A("**前向**：`tensorlbm.adjoint_ootc.lbm2d`，numpy float64，逐位确定（BGK 碰撞＋周期 streaming）。")
+    A(
+        "**前向**：`tensorlbm.adjoint_ootc.lbm2d`，numpy float64，逐位确定（BGK 碰撞＋周期 streaming）。"
+    )
     A("")
     A("**参考梯度（BPTT）**：全轨迹存储的反向传播，内存 O(T·N·Q)。碰撞 Jacobian 用转置")
     A("`Bᵀ=∂feq/∂f` 作用（修正 m17532 的 D1/D2 缺陷后已与复步 Jacobian 逐列吻合）。")
@@ -287,16 +338,26 @@ def build_md(res, scale, figs, field_meta):
         A("")
         A("| 门 | 目标 | 实测 | 判定 |")
         A("|---|---|---|---|")
-        A(f"| τ 梯度 vs BPTT 相对差 | < 1e-5 | {_fmt(g['ootc_vs_bptt_rel'],3)} | "
-          f"{'PASS' if g['ootc_vs_bptt_pass'] else 'FAIL'} |")
-        A(f"| OOTC 峰值内存 | < 8 GiB | {g['ootc_hwm_gib']:.3f} GiB | "
-          f"{'PASS' if g['mem_gate_pass'] else 'FAIL'} |")
-        A(f"| BPTT 峰值内存（对照，说明必要性） | — | {g['bptt_hwm_gib']:.2f} GiB | "
-          f"{'超门' if g['bptt_exceeds_mem_gate'] else '未超门'} |")
-        A(f"| BPTT vs 中心差分（独立复核 adjoint 推导） | < 1e-5 | "
-          f"{_fmt(g['bptt_vs_fd_rel'],3)} | {'PASS' if g['bptt_vs_fd_pass'] else 'FAIL'} |")
-        A(f"| dJ/df⁰ 方向导数 vs 中心差分 | < 1e-5 | {_fmt(g['field_dir_rel'],3)} | "
-          f"{'PASS' if g['field_dir_pass'] else 'FAIL'} |")
+        A(
+            f"| τ 梯度 vs BPTT 相对差 | < 1e-5 | {_fmt(g['ootc_vs_bptt_rel'], 3)} | "
+            f"{'PASS' if g['ootc_vs_bptt_pass'] else 'FAIL'} |"
+        )
+        A(
+            f"| OOTC 峰值内存 | < 8 GiB | {g['ootc_hwm_gib']:.3f} GiB | "
+            f"{'PASS' if g['mem_gate_pass'] else 'FAIL'} |"
+        )
+        A(
+            f"| BPTT 峰值内存（对照，说明必要性） | — | {g['bptt_hwm_gib']:.2f} GiB | "
+            f"{'超门' if g['bptt_exceeds_mem_gate'] else '未超门'} |"
+        )
+        A(
+            f"| BPTT vs 中心差分（独立复核 adjoint 推导） | < 1e-5 | "
+            f"{_fmt(g['bptt_vs_fd_rel'], 3)} | {'PASS' if g['bptt_vs_fd_pass'] else 'FAIL'} |"
+        )
+        A(
+            f"| dJ/df⁰ 方向导数 vs 中心差分 | < 1e-5 | {_fmt(g['field_dir_rel'], 3)} | "
+            f"{'PASS' if g['field_dir_pass'] else 'FAIL'} |"
+        )
         A("")
         A("### 3.2 各变体明细")
         A("")
@@ -305,14 +366,20 @@ def build_md(res, scale, figs, field_meta):
         for name in ["bptt", "ootc_k100", "ootc_k1000", "fd"]:
             if name in v:
                 r = v[name]
-                A(f"| {name} | {_fmt(r.get('dJ', float('nan')))} | "
-                  f"{_fmt(r.get('J', float('nan')))} | {r['hwm_gib']:.3f} | "
-                  f"{r['time_s']:.1f} |")
+                A(
+                    f"| {name} | {_fmt(r.get('dJ', float('nan')))} | "
+                    f"{_fmt(r.get('J', float('nan')))} | {r['hwm_gib']:.3f} | "
+                    f"{r['time_s']:.1f} |"
+                )
         A("")
-        A(f"- 内存比 BPTT/OOTC = **{g['mem_ratio_bptt_over_ootc']:.2f}×**；"
-          f"检查点磁盘占用 {g['ckpt_bytes']/1e6:.1f} MB。")
-        A(f"- OOTC 墙钟 {g['time_bptt_s']:.1f}s → {g['time_ootc_s']:.1f}s"
-          f"（重算代价 {(g['time_ootc_s']/g['time_bptt_s'] - 1)*100:+.0f}%）。")
+        A(
+            f"- 内存比 BPTT/OOTC = **{g['mem_ratio_bptt_over_ootc']:.2f}×**；"
+            f"检查点磁盘占用 {g['ckpt_bytes'] / 1e6:.1f} MB。"
+        )
+        A(
+            f"- OOTC 墙钟 {g['time_bptt_s']:.1f}s → {g['time_ootc_s']:.1f}s"
+            f"（重算代价 {(g['time_ootc_s'] / g['time_bptt_s'] - 1) * 100:+.0f}%）。"
+        )
         A("")
     if scale and "memory_scaling" in scale:
         A("### 3.3 内存标度（N=64）")
@@ -320,8 +387,10 @@ def build_md(res, scale, figs, field_meta):
         A("| T | BPTT 峰值 [GiB] | OOTC 峰值 [GiB] | 解析 BPTT | 解析 OOTC |")
         A("|---|---|---|---|---|")
         for r in scale["memory_scaling"]:
-            A(f"| {r['T']} | {r['bptt_peak_gib']:.3f} | {r['ootc_peak_gib']:.3f} | "
-              f"{r['analytic_bptt_gib']:.3f} | {r['analytic_ootc_gib']:.3f} |")
+            A(
+                f"| {r['T']} | {r['bptt_peak_gib']:.3f} | {r['ootc_peak_gib']:.3f} | "
+                f"{r['analytic_bptt_gib']:.3f} | {r['analytic_ootc_gib']:.3f} |"
+            )
         A("")
     if scale and "k_sweep" in scale:
         ks = scale["k_sweep"]
@@ -330,7 +399,7 @@ def build_md(res, scale, figs, field_meta):
         A("| k | dJ/dτ | 相对差 vs BPTT | 检查点磁盘 [GiB] |")
         A("|---|---|---|---|")
         for r in ks["rows"]:
-            A(f"| {r['k']} | {_fmt(r['dJ'])} | {_fmt(r['rel_err'],3)} | {r['ckpt_gib']:.6f} |")
+            A(f"| {r['k']} | {_fmt(r['dJ'])} | {_fmt(r['rel_err'], 3)} | {r['ckpt_gib']:.6f} |")
         A("")
     if scale and "inversion" in scale:
         inv = scale["inversion"]
@@ -342,12 +411,16 @@ def build_md(res, scale, figs, field_meta):
         A(f"| 恢复 τ | {inv['tau_recovered']:.6f} |")
         A(f"| |Δτ| | {inv['abs_err_tau']:.3e} |")
         A(f"| 迭代数 | {len(inv['history'])} |")
-        A(f"| 是否收敛 | {'是' if inv['abs_err_tau']/inv['tau_true'] < 0.03 else '**否（迭代预算耗尽，J 仍单调下降）**'} |")
+        A(
+            f"| 是否收敛 | {'是' if inv['abs_err_tau'] / inv['tau_true'] < 0.03 else '**否（迭代预算耗尽，J 仍单调下降）**'} |"
+        )
         A("")
     if field_meta:
-        A(f"场快照（图 5）：N={field_meta['N']}, T={field_meta['T']}, "
-          f"k={field_meta['k']}，OOTC 单次反向 {field_meta['wall_s']:.1f}s，"
-          f"dJ/dτ={_fmt(field_meta['dJ_dtau'])}。")
+        A(
+            f"场快照（图 5）：N={field_meta['N']}, T={field_meta['T']}, "
+            f"k={field_meta['k']}，OOTC 单次反向 {field_meta['wall_s']:.1f}s，"
+            f"dJ/dτ={_fmt(field_meta['dJ_dtau'])}。"
+        )
         A("")
     A("## 4. 结果图")
     A("")
@@ -397,11 +470,11 @@ def build_md(res, scale, figs, field_meta):
         i_min = int(np.argmin(J_land))
         A("| 关键量 | 基准 | 误差 | <3%? |")
         A("|---|---|---|---|")
-        A(f"| dJ/dτ (OOTC, T=10^4) | BPTT | rel {_fmt(g['ootc_vs_bptt_rel'],3)} | 是 |")
-        A(f"| dJ/dτ (BPTT, T=10^4) | 中心差分 h=1e-4 | rel {_fmt(g['bptt_vs_fd_rel'],3)} | 是 |")
-        A(f"| <dJ/df⁰, v> (OOTC, T=10^4) | 方向中心差分 | rel {_fmt(g['field_dir_rel'],3)} | 是 |")
-        e_tau = inv['abs_err_tau'] / inv['tau_true']
-        e_min = abs(tau_land[i_min] - inv['tau_true']) / inv['tau_true']
+        A(f"| dJ/dτ (OOTC, T=10^4) | BPTT | rel {_fmt(g['ootc_vs_bptt_rel'], 3)} | 是 |")
+        A(f"| dJ/dτ (BPTT, T=10^4) | 中心差分 h=1e-4 | rel {_fmt(g['bptt_vs_fd_rel'], 3)} | 是 |")
+        A(f"| <dJ/df⁰, v> (OOTC, T=10^4) | 方向中心差分 | rel {_fmt(g['field_dir_rel'], 3)} | 是 |")
+        e_tau = inv["abs_err_tau"] / inv["tau_true"]
+        e_min = abs(tau_land[i_min] - inv["tau_true"]) / inv["tau_true"]
         yn = lambda e: "是" if e < 0.03 else "**否（未收敛）**"
         A(f"| 恢复 τ | τ_true | rel {e_tau:.3e} | {yn(e_tau)} |")
         A(f"| J 地形极小点 τ* | τ_true | rel {e_min:.3e} | {yn(e_min)} |")
@@ -409,7 +482,9 @@ def build_md(res, scale, figs, field_meta):
         A("**梯度类关键量是否 <3%？** 梯度本身全部 <1e-5（多数 1e-10~1e-16），远优于 3% 判据。")
         A("")
         A(f"**τ 反演是否 <3%？** 否——本次反演只跑了 {len(inv['history'])} 次梯度下降，")
-        A(f"τ 从 {inv['tau_start']} 单调降到 {inv['tau_recovered']:.4f}，|Δτ|={inv['abs_err_tau']:.3f}")
+        A(
+            f"τ 从 {inv['tau_start']} 单调降到 {inv['tau_recovered']:.4f}，|Δτ|={inv['abs_err_tau']:.3f}"
+        )
         A(f"（rel {e_tau:.1%}），方向始终正确、J 单调下降（见 3.5 与图 3），但**迭代预算不足**，")
         A("未收敛到 τ_true。这是反演驱动器的收敛预算问题，不是梯度精度问题：每一步的 dJ/dτ")
         A("本身已由中心差分独立验证到 1e-6 量级。诚实结论：τ 反演在本单为 UNFINISHED。")
@@ -427,25 +502,41 @@ def _post(title, summary, md, figs):
     req = urllib.request.Request(
         f"{base}/auth/login",
         data=json.dumps({"username": user, "password": pw}).encode(),
-        headers={"Content-Type": "application/json"}, method="POST")
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
     tok = json.loads(urllib.request.urlopen(req, timeout=30).read())
     token = tok.get("access_token") or tok.get("token") or tok.get("data", {}).get("token")
     payload = {
-        "title": title, "summary": summary,
+        "title": title,
+        "summary": summary,
         "scenario_key": "differentiable-lbm-adjoint",
         "mission_id": MISSION,
-        "tags": ["GAP-PP-3-adjoint-ootc", "adjoint", "LBM", "out-of-core",
-                 "checkpointing", "differentiable-solver"],
+        "tags": [
+            "GAP-PP-3-adjoint-ootc",
+            "adjoint",
+            "LBM",
+            "out-of-core",
+            "checkpointing",
+            "differentiable-solver",
+        ],
         "markdown": md,
-        "figures": [{"name": os.path.basename(f),
-                     "caption": os.path.basename(f),
-                     "png_base64": base64.b64encode(open(f, "rb").read()).decode()}
-                    for f in figs if f and os.path.exists(f)],
+        "figures": [
+            {
+                "name": os.path.basename(f),
+                "caption": os.path.basename(f),
+                "png_base64": base64.b64encode(open(f, "rb").read()).decode(),
+            }
+            for f in figs
+            if f and os.path.exists(f)
+        ],
     }
     req = urllib.request.Request(
-        f"{base}/tensor/reports", data=json.dumps(payload).encode(),
-        headers={"Content-Type": "application/json",
-                 "Authorization": f"Bearer {token}"}, method="POST")
+        f"{base}/tensor/reports",
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}"},
+        method="POST",
+    )
     out = json.loads(urllib.request.urlopen(req, timeout=120).read())
     return out
 
@@ -458,8 +549,7 @@ def main() -> None:
     os.makedirs(FIG, exist_ok=True)
     res = _load("results.json")
     scale = _load("scaling_inversion.json")
-    figs = [fig_memory(res, scale), fig_ksweep(scale), fig_inversion(scale),
-            fig_gates(res)]
+    figs = [fig_memory(res, scale), fig_ksweep(scale), fig_inversion(scale), fig_gates(res)]
     field_meta = None
     if not a.no_field:
         p, field_meta = fig_fields()
@@ -470,14 +560,18 @@ def main() -> None:
     print(f"[doc] {doc}")
     if res:
         g = res["gates"]
-        title = ("GAP-PP-3 验收：10^4 步 128² 长时域 LBM τ 反演的 out-of-core adjoint"
-                 f"（峰值内存 {g['ootc_hwm_gib']:.2f} GiB，梯度差 {g['ootc_vs_bptt_rel']:.1e}）")
-        summary = (f"OOTC 检查点伴随在 T={res['T']}, N={res['N']} 上达到验收："
-                   f"梯度 vs BPTT 相对差 {g['ootc_vs_bptt_rel']:.2e}（门 1e-5），"
-                   f"峰值内存 {g['ootc_hwm_gib']:.2f} GiB（门 8 GiB），"
-                   f"对照 BPTT 全存储需 {g['bptt_hwm_gib']:.1f} GiB；"
-                   f"独立基准（τ 中心差分 {g['bptt_vs_fd_rel']:.1e}、全场方向导数 "
-                   f"{g['field_dir_rel']:.1e}）均通过。")
+        title = (
+            "GAP-PP-3 验收：10^4 步 128² 长时域 LBM τ 反演的 out-of-core adjoint"
+            f"（峰值内存 {g['ootc_hwm_gib']:.2f} GiB，梯度差 {g['ootc_vs_bptt_rel']:.1e}）"
+        )
+        summary = (
+            f"OOTC 检查点伴随在 T={res['T']}, N={res['N']} 上达到验收："
+            f"梯度 vs BPTT 相对差 {g['ootc_vs_bptt_rel']:.2e}（门 1e-5），"
+            f"峰值内存 {g['ootc_hwm_gib']:.2f} GiB（门 8 GiB），"
+            f"对照 BPTT 全存储需 {g['bptt_hwm_gib']:.1f} GiB；"
+            f"独立基准（τ 中心差分 {g['bptt_vs_fd_rel']:.1e}、全场方向导数 "
+            f"{g['field_dir_rel']:.1e}）均通过。"
+        )
     else:
         title = "GAP-PP-3 OOTC adjoint 验收（全尺度结果缺失）"
         summary = "全尺度 JSON 缺失，仅有标度/反演证据。"

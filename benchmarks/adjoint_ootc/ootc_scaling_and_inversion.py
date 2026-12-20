@@ -14,7 +14,7 @@ Produces, at a local-affordable scale (single core, minutes):
 All numbers are written to JSON (no hand-copied values in the report).
 
 Usage:
-  python3 scripts/ootc_scaling_and_inversion.py \
+  python3 benchmarks/adjoint_ootc/ootc_scaling_and_inversion.py \
       --out artifacts/adjoint_ootc_acceptance/scaling_inversion.json
 """
 
@@ -28,7 +28,7 @@ import tracemalloc
 
 import numpy as np
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 from tensorlbm.adjoint_ootc.bptt import bptt_gradient  # noqa: E402
 from tensorlbm.adjoint_ootc.lbm2d import initial_pulse, macro, step  # noqa: E402
@@ -59,26 +59,32 @@ def _peak(fn):
     dt = time.perf_counter() - t0
     _, peak = tracemalloc.get_traced_memory()
     tracemalloc.stop()
-    return out, peak / 1024 ** 3, dt
+    return out, peak / 1024**3, dt
 
 
 def memory_scaling(Ts):
     rows = []
     for T in Ts:
         f0, ux_ref, uy_ref = _problem(T)
-        _, peak_bptt, t_bptt = _peak(
-            lambda: bptt_gradient(TAU, T, f0, ux_ref, uy_ref))
-        _, peak_ootc, t_ootc = _peak(
-            lambda: ootc_gradient(TAU, T, f0, ux_ref, uy_ref, k=K))
-        rows.append({
-            "T": T, "N": N,
-            "bptt_peak_gib": peak_bptt, "ootc_peak_gib": peak_ootc,
-            "analytic_bptt_gib": T * f0.size * 8 / 1024 ** 3,
-            "analytic_ootc_gib": (K + 3) * f0.size * 8 / 1024 ** 3,
-            "bptt_time_s": t_bptt, "ootc_time_s": t_ootc,
-        })
-        print(f"[mem] T={T:5d} bptt={peak_bptt:.3f} GiB ootc={peak_ootc:.3f} GiB "
-              f"t_bptt={t_bptt:.1f}s t_ootc={t_ootc:.1f}s", flush=True)
+        _, peak_bptt, t_bptt = _peak(lambda: bptt_gradient(TAU, T, f0, ux_ref, uy_ref))
+        _, peak_ootc, t_ootc = _peak(lambda: ootc_gradient(TAU, T, f0, ux_ref, uy_ref, k=K))
+        rows.append(
+            {
+                "T": T,
+                "N": N,
+                "bptt_peak_gib": peak_bptt,
+                "ootc_peak_gib": peak_ootc,
+                "analytic_bptt_gib": T * f0.size * 8 / 1024**3,
+                "analytic_ootc_gib": (K + 3) * f0.size * 8 / 1024**3,
+                "bptt_time_s": t_bptt,
+                "ootc_time_s": t_ootc,
+            }
+        )
+        print(
+            f"[mem] T={T:5d} bptt={peak_bptt:.3f} GiB ootc={peak_ootc:.3f} GiB "
+            f"t_bptt={t_bptt:.1f}s t_ootc={t_ootc:.1f}s",
+            flush=True,
+        )
     return rows
 
 
@@ -88,9 +94,15 @@ def k_sweep(T=1000, ks=(10, 25, 50, 100, 250, 500, 1000)):
     rows = []
     for k in ks:
         dJ, J, _, n_ckpt, ckpt = ootc_gradient(TAU, T, f0, ux_ref, uy_ref, k=k)
-        rows.append({"k": k, "dJ": dJ, "J": J,
-                     "rel_err": abs(dJ - dJ_ref) / abs(dJ_ref),
-                     "ckpt_gib": os.path.getsize(ckpt) / 1024 ** 3})
+        rows.append(
+            {
+                "k": k,
+                "dJ": dJ,
+                "J": J,
+                "rel_err": abs(dJ - dJ_ref) / abs(dJ_ref),
+                "ckpt_gib": os.path.getsize(ckpt) / 1024**3,
+            }
+        )
         os.unlink(ckpt)
         print(f"[k] k={k:5d} rel={rows[-1]['rel_err']:.3e}", flush=True)
     return {"T": T, "dJ_ref": dJ_ref, "J_ref": J_ref, "rows": rows}
@@ -130,27 +142,37 @@ def inversion(n_iter=12):
                 ok = True
                 break
             alpha *= 0.5
-        hist.append({"iter": it, "tau": tau, "J": J, "dJ_dtau": dJ,
-                     "alpha": alpha, "step_taken": bool(ok)})
-        print(f"[inv] it={it:2d} tau={tau:.6f} J={J:.6e} dJ={dJ:+.6e} "
-              f"alpha={alpha:.2e}", flush=True)
+        hist.append(
+            {"iter": it, "tau": tau, "J": J, "dJ_dtau": dJ, "alpha": alpha, "step_taken": bool(ok)}
+        )
+        print(
+            f"[inv] it={it:2d} tau={tau:.6f} J={J:.6e} dJ={dJ:+.6e} alpha={alpha:.2e}", flush=True
+        )
         if not ok:
             break
         tau = tau + step_dir * alpha
-    return {"tau_true": TAU_TRUE, "tau_start": TAU_START, "T": T_INV, "k": K,
-            "landscape": {"tau": taus.tolist(), "J": landscape},
-            "history": hist,
-            "tau_recovered": tau,
-            "abs_err_tau": abs(tau - TAU_TRUE)}
+    return {
+        "tau_true": TAU_TRUE,
+        "tau_start": TAU_START,
+        "T": T_INV,
+        "k": K,
+        "landscape": {"tau": taus.tolist(), "J": landscape},
+        "history": hist,
+        "tau_recovered": tau,
+        "abs_err_tau": abs(tau - TAU_TRUE),
+    }
 
 
 def main() -> None:
     global N
     ap = argparse.ArgumentParser()
     ap.add_argument("--N", type=int, default=64)
-    ap.add_argument("--out", default=os.path.join(
-        REPO, "artifacts", "adjoint_ootc_acceptance",
-        "scaling_inversion.json"))
+    ap.add_argument(
+        "--out",
+        default=os.path.join(
+            REPO, "artifacts", "adjoint_ootc_acceptance", "scaling_inversion.json"
+        ),
+    )
     ap.add_argument("--skip", default="")
     a = ap.parse_args()
     N = a.N
