@@ -10,8 +10,11 @@ driven by a uniform harmonic body force
 
 with two *independent* force estimators on the same run:
 
-  E1  Ladd momentum exchange on the solid nodes (``boundary.compute_obstacle_forces``),
-      sampled post-stream / pre-bounce-back;
+  E1  Ladd wet-node momentum exchange over fluid->solid links
+      (``momentum_exchange.momentum_exchange_wet_node_2d``), sampled
+      post-stream / pre-bounce-back.  The legacy all-solid-node sum is retained
+      only as a diagnostic because it can include biased solid-interior links
+      when those populations are populated on a staircase cylinder;
   E2  pressure + viscous traction integrated over the staircase surface
       (``p = rho/3``, ``tau_visc = -(1 - 1/(2 tau)) Pi^neq``).
 
@@ -56,6 +59,7 @@ import torch
 from .boundary.boundaries import bounce_back_cells, compute_obstacle_forces
 from .boussinesq import apply_guo_forcing
 from .d2q9 import C, equilibrium, macroscopic
+from .momentum_exchange import fluid_solid_link_index_2d, momentum_exchange_wet_node_2d
 from .solver import stream
 
 __all__ = [
@@ -339,6 +343,23 @@ def stokes_cylinder_coefficients(beta: float) -> dict[str, float]:
 # --------------------------------------------------------------------------- #
 # arm
 # --------------------------------------------------------------------------- #
+def _momentum_exchange_forces(
+    f: torch.Tensor,
+    mask: torch.Tensor,
+    link_index: dict[int, tuple[torch.Tensor, torch.Tensor]] | None = None,
+) -> tuple[tuple[float, float], tuple[float, float]]:
+    """Return physical wet-node E1 and the legacy all-solid-node diagnostic.
+
+    ``momentum_exchange_wet_node_2d`` sums only populations crossing
+    fluid->solid links.  ``compute_obstacle_forces`` sums every direction at
+    every solid node; its solid-interior terms cancel on a flat wall but not on
+    a curved staircase body, so it must not be used for the benchmark headline.
+    """
+    wet = momentum_exchange_wet_node_2d(f, mask, link_index=link_index)
+    legacy = compute_obstacle_forces(f, mask)
+    return wet, legacy
+
+
 def run_arm(
     case: ArmCase, threads: int = 4, dtype: torch.dtype = torch.float64
 ) -> tuple[dict, dict]:
@@ -358,6 +379,7 @@ def run_arm(
     geo = geometry_readout(mask)
     interior = _interior_nodes(mask)
     normals = _surface_normals(mask)
+    link_index = fluid_solid_link_index_2d(mask)
 
     rho0 = torch.ones((ny, nx), dtype=dtype)
     zero = torch.zeros_like(rho0)
@@ -370,6 +392,7 @@ def run_arm(
     n_steps = measure_start + int(round(case.measure * T))
     ts: list[float] = []
     f_mem: list[float] = []
+    f_mem_legacy: list[float] = []
     f_trac: list[float] = []
     u_mean: list[float] = []
     rho_sum: list[float] = []
@@ -382,13 +405,16 @@ def run_arm(
         f = apply_guo_forcing(f, torch.stack([Fx, Fy]), tau)
         f[:, mask] = old_solid
         f = stream(f)
-        fx, _fy = compute_obstacle_forces(f, mask)
+        (fx, _fy), (fx_legacy, _) = _momentum_exchange_forces(
+            f, mask, link_index
+        )
         rho, ux, uy = macroscopic(f)
         ftx, _fty = _traction_force(f, mask, tau, normals, rho, ux, uy)
         f = bounce_back_cells(f, mask)
         f[:, interior] = 0.0
         ts.append(t)
         f_mem.append(float(fx))
+        f_mem_legacy.append(float(fx_legacy))
         f_trac.append(ftx)
         rs = float(rho[fluid].sum())
         u_mean.append(float((rho * ux)[fluid].sum()) / rs)
@@ -445,6 +471,10 @@ def run_arm(
             "U_resid_rel": dec_u["resid_rel"],
         },
         "harmonic": {"E1_mem": dec_mem, "E2_trac": dec_trac, "U": dec_u},
+        "force_estimator": {
+            "E1": "wet_node_fluid_solid_links",
+            "E1_legacy_diagnostic": "all_solid_node_sum",
+        },
         "kpi": kpi,
         "reference": {
             "potential_same_mask_area": pot["c_a_area"],
@@ -454,11 +484,14 @@ def run_arm(
         },
         "err_inphase_pct_area": err,
         "estimator_spread_pct": abs(kpi["E1_mem_area"]["C_I"] - kpi["E2_trac_area"]["C_I"]),
-        "stability_ok": bool(all(math.isfinite(v) for v in f_mem + f_trac)),
+        "stability_ok": bool(
+            all(math.isfinite(v) for v in f_mem + f_mem_legacy + f_trac)
+        ),
     }
     trace = {
         "t": ts,
         "F_mem": f_mem,
+        "F_mem_legacy": f_mem_legacy,
         "F_trac": f_trac,
         "U": u_mean,
         "rho_sum": rho_sum,
