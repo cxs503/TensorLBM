@@ -1,0 +1,102 @@
+{
+ "mission_id": 33580,
+ "round": 1,
+ "verdict": "FAIL",
+ "benchmark": "LBM-MCMP-POISEUILLE-COARSE",
+ "anchor": "BENCH-LBM-MCMP-POISEUILLE-COARSE",
+ "headline": "FAIL interface_position 误差 5.13%>5%（临界）、伪流 S/u_max,mix=2.46>>0.005（较 ny=49 旧裁决恶化约 500 倍）；界面漂移 -2.57%H 与流量/剖面量在容差内",
+ "ref_verification": {
+  "method": "step-0 参考值核对：三量均为 Huang-Krafczyk-Lu (2011) MCMP 解析族的推导性/结构性参考，非数值转录——①界面驻留 f·H：闭式解 u_y≡0（analytic.py layered_reference 复现，Q_lower=0.032/Q_upper=0.023467/Q_total=0.055467，nu_l=1/6, nu_u=1/2, halfway h=8.0, H=16）；②漂移=0：同上（稳态分层泊肃叶无横流）；③S/u_max,mix<0.005：仓内预注册阈值（docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md sec.6 判据③，ledger GAP-LBM-MCMP-POISEUILLE），任务书归源为该文稳定性分析",
+  "corrections": "无（设计值与核对值一致；引用作者拼写以仓内 R4 文档为准：Huang, Krafczyk & Lu (2011)，任务书 'Krafcyk/Luo' 为变体拼写，不影响数值）"
+ },
+ "ref": {
+  "interface_position_fraction_of_H": 0.5,
+  "flow_rate_drift_fraction_of_H": 0.0,
+  "spurious_current_S_over_umax_mix_bound": 0.005,
+  "Q_total": 0.05546666666666667,
+  "Q_lower": 0.032,
+  "Q_upper": 0.02346666666666667,
+  "u_max_mix": 0.0053625,
+  "wall_convention": "halfway H=16, h=8.0, y_offset=0.5",
+  "nu_lower": 0.1666667,
+  "nu_upper": 0.5
+ },
+ "got": {
+  "interface_position_fraction_of_H": 0.47433013394607426,
+  "flow_rate_drift_fraction_of_H": -0.02566986605392574,
+  "flow_rate_drift_rows": -0.4107178568628118,
+  "flow_rate_drift_per_step": -8.214357137256236e-05,
+  "spurious_current_S_over_umax_mix": 2.463295999329284,
+  "S_mix": 0.012039833702147007,
+  "u_max_mix": 0.004887692630290985,
+  "S_component_max_uy": 0.0678261,
+  "Q_mix": 0.05146297067403793,
+  "Q_mix_err": -0.0722,
+  "u_max_mix_err": -0.0885,
+  "finite": true,
+  "steady": true,
+  "stratified": true,
+  "phi_contrast": 1.0,
+  "steps_total": 5000,
+  "wall_seconds": 18.491695642471313
+ },
+ "rel_error": {
+  "interface_position": 0.05133973210785148,
+  "flow_rate_drift": null,
+  "spurious_current": null,
+  "note": "flow_rate ref=0 → 相对误差无定义，按预注册绝对带 |drift|<=0.05·H 判定（ledger 判据① |dy_int|<5%）；spurious ref=0.005 为单侧上界（阈值本身），判 got<=ref"
+ },
+ "tolerance": {
+  "rel_tol": 0.05,
+  "quantity": "interface_position",
+  "flow_rate_drift_abs_band": 0.05,
+  "spurious_current_bound": 0.005,
+  "predeclared": "case.json tolerance.predeclared_gates（跑前写定，未因结果调整）"
+ },
+ "gates": {
+  "validity": {
+   "finite": true,
+   "stratified": true,
+   "steady": true,
+   "phi_contrast": 1.0,
+   "pass_": true,
+   "pass": true
+  },
+  "interface_position": {
+   "got_fraction": 0.47433013394607426,
+   "ref": 0.5,
+   "rel_error": 0.05133973210785148,
+   "tol": 0.05,
+   "pass_": false,
+   "pass": false
+  },
+  "flow_rate_drift": {
+   "got_fraction": -0.02566986605392574,
+   "got_rows": -0.4107178568628118,
+   "got_rate_per_step": -8.214357137256236e-05,
+   "ref": 0.0,
+   "abs_band": 0.05,
+   "pass_": true,
+   "note": "ref=0 so a relative error is undefined; predeclared absolute band = ledger criterion |dy_int| < 5% of H",
+   "pass": true
+  },
+  "spurious_current": {
+   "got": 2.463295999329284,
+   "S": 0.012039833702147007,
+   "u_max_mix": 0.004887692630290985,
+   "ref_bound": 0.005,
+   "pass_": false,
+   "note": "one-sided upper bound: the ref value IS the threshold",
+   "pass": false
+  }
+ },
+ "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-MCMP-POISEUILLE-COARSE/run.py --steps 5000 --out runs/mcmp_poiseuille_coarse.json",
+ "artifacts": [
+  "benchmarks/LBM-MCMP-POISEUILLE-COARSE/case.json",
+  "benchmarks/LBM-MCMP-POISEUILLE-COARSE/run.py",
+  "benchmarks/LBM-MCMP-POISEUILLE-COARSE/verdict.json",
+  "benchmarks/LBM-MCMP-POISEUILLE-COARSE/figures/results.png",
+  "runs/mcmp_poiseuille_coarse.json"
+ ],
+ "notes": "失败模式：(1) 伪流门 S/u_max,mix=2.4633（阈值 0.005，超 492 倍）——主失效项。机理：G_12=-2.5 下界面失稳（alpha 剖面 0.948/0.536/0.134，宽化>2 格），SC 伪势界面无表面张力维持机械平衡，组分横流 u_y~0.068 与主流同量级；混合速度横流 S_mix=0.0120 仍为 u_max_mix 的 2.46 倍。与 ny=49 旧裁决（静态 S_ifc~8.6e-3≈0.075·u_max）相比，粗分辨率 H=16 使比值恶化约 33 倍（2.46 vs 0.075），粗网格界面仅 2-3 行，伪势界面力与壁面镜像反弹的相互作用无法收敛。(2) 界面位置 0.47433 vs 0.5，相对误差 5.13% 恰超 5% 容差（临界）；漂移方向指向下壁（重组分净向上迁移），与旧裁决 'SC 漂移至 26.15 行' 同向。(3) 流量 Q_mix -7.22%、u_max_mix -8.85% 在 10% 带内但超 5%；剖面逐行误差 -12.8%~+17.1%，下层误差大——由层分流比反推有效黏度比 M_eff≈2.4-2.5（标称 3.0），SC 组分黏度在粗界面处混合所致。有效解通过项：validity（有限/分层/稳态）、flow_rate_drift（-2.57%H < 5% 带）。下一步建议：①本案例改用自由能二组元模型（free_energy_closed_channel，旧裁决 R2 四门通过路径）重跑同参数；②或 MCMP 提高分辨率（H>=32）+ 界面宽度扫描；③伪流判据对 SC 模型在粗网格下建议按 ledger R4 处理为'改进量记录'而非验收门。计算实测 18.5s（4x18 D2Q9 x 5000 步 float32 CPU），远低于设计单 ~12min 估计，故按纪律本地执行（<10min）。"
+}

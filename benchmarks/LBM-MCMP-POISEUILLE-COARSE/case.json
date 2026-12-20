@@ -1,0 +1,72 @@
+{
+  "code": "LBM-MCMP-POISEUILLE-COARSE",
+  "title": "MCMP two-layer stratified Poiseuille (coarse H=16, symmetric f=0.5) vs Huang-Krafcyk-Luo analytic",
+  "anchor": "BENCH-LBM-MCMP-POISEUILLE-COARSE",
+  "mission_id": 33580,
+  "round": 1,
+  "physics": "Two-component (MCMP Shan-Chen) stratified Poiseuille flow in a 2D channel driven by a uniform body force; interface position, interface drift (flow rate), and spurious transverse current vs the closed-form two-layer analytic solution.",
+  "params": {
+    "H": 16,
+    "M": 3,
+    "f": 0.5,
+    "nx": 4,
+    "G_x": 5e-05,
+    "G_12": -2.5,
+    "steps": 5000,
+    "lattice": "D2Q9",
+    "collision": "BGK",
+    "rho_heavy": 0.7,
+    "rho_light": 0.3,
+    "tau_lower": 1.0,
+    "tau_upper": 2.0,
+    "tau_upper_rule": "tau_upper = M*(tau_lower-1/2)+1/2 so that nu_upper = M*nu_lower",
+    "wall_mode": "mirror",
+    "half_placement": "half = f*H + 0.5 = 8.5 (float tanh centre, row coordinates)",
+    "interface_width": 3.0,
+    "wall_convention": "half-way (H = ny-2 = 16); nu_lower = cs^2*(tau_lower-1/2) = 1/6; nu_upper = M*nu_lower = 1/2",
+    "ny": 18,
+    "u_eq": "viscous",
+    "force_scheme": "guo",
+    "sc_form": "standard",
+    "dtype": "float32",
+    "device": "cpu"
+  },
+  "ref": [
+    {
+      "unit": "fraction of H",
+      "value": 0.5,
+      "source": "Huang, Krafczyk & Lu (2011) MCMP analytic benchmark family (two-layer Poiseuille closed form); repo: benchmarks/verified/mcmp_stratified_poiseuille/analytic.py",
+      "locator": "Eq. 15-18 (two-layer Poiseuille analytic solution); interface stays at its initial fraction f of the effective height H (closed form has u_y == 0 everywhere)",
+      "quantity": "interface_position"
+    },
+    {
+      "unit": "LBM_units",
+      "value": 0.0,
+      "source": "Huang, Krafczyk & Lu (2011) MCMP analytic benchmark family (analytic derivation)",
+      "locator": "Analytic derivation: interface advection rate (drift of interface position) must be 0 in steady stratified Poiseuille flow",
+      "quantity": "flow_rate"
+    },
+    {
+      "unit": "ratio S/u_max,mix",
+      "value": 0.005,
+      "source": "Huang, Krafczyk & Lu (2011) MCMP analytic benchmark family (stability analysis); repo threshold: docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md sec.6 criterion 3 / ledger GAP-LBM-MCMP-POISEUILLE",
+      "locator": "Stability analysis: S/u_max,mix = max|u_y,mix|/max|u_x,mix| < 0.005 (spec doc sec.4 criterion 3)",
+      "quantity": "spurious_current"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.05,
+    "quantity": "interface_position",
+    "predeclared_gates": {
+      "interface_position": "|frac_final - 0.5|/0.5 <= 0.05 (rel_tol)",
+      "flow_rate_drift": "|drift_fraction| <= 0.05 (5% of H over the run; ledger criterion |dy_int| < 5%; absolute band because ref = 0 makes a relative error undefined)",
+      "spurious_current": "S/u_max,mix <= 0.005 (one-sided upper bound; ref value IS the threshold)",
+      "validity": "finite == true AND stratified (phi_contrast > 0.5) AND steady == true; a non-finite, mixed, or unsteady run is not scored as a stratified Poiseuille result"
+    },
+    "stopping_rule": "single 5000-step run, no parameter retry, no threshold adjustment after seeing results",
+    "note": "spurious_current ref 0.005 is an upper bound, not a target: criterion is got <= ref, rel_error is not applicable"
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-MCMP-POISEUILLE-COARSE/run.py --steps 5000 --out runs/mcmp_poiseuille_coarse.json",
+  "compute_estimate": "~12 min CPU per design sheet; measured (repo evidence: 4x49 D2Q9 20000-step driven arm = 66.5 s float32 CPU) projects well under 10 min for 4x18 x 5000 steps",
+  "implementation": "Reuses the verified harness benchmarks/verified/mcmp_stratified_poiseuille/run_sweep.py:run_case (collide_sc_two_component + stream + post-streaming bounce-back + Guo force) and analytic.py closed form; no solver code is re-implemented in this benchmark."
+}
