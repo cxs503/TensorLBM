@@ -1,0 +1,45 @@
+{
+  "config": {
+    "nl": 16,
+    "atwood": 0.5,
+    "re": 100,
+    "u_star": 0.04,
+    "coupling": 2.0,
+    "eta": 0.5,
+    "viscosity_ratio": 1.0,
+    "horizontal_walls": false,
+    "seed": 20261220,
+    "noise": 0.01,
+    "interface_width": 1.5,
+    "s_e": 1.19,
+    "s_eps": 1.4,
+    "s_q": 1.2,
+    "s_pi": 1.4,
+    "s_t": 1.0,
+    "dsm": true,
+    "gravity_factor": 0.0,
+    "force_corrected_rest": true
+  },
+  "grid": [
+    112,
+    32,
+    32
+  ],
+  "g": 0.0,
+  "nu": 0.0128,
+  "dtype": "torch.float64",
+  "device": "cpu",
+  "requested_steps": 20,
+  "executed_steps": 20,
+  "reason": "completed",
+  "wall_seconds": 14.935059848998208,
+  "max_mass_error": 2.537655797156715e-16,
+  "max_ma": 0.6780283599539647,
+  "final_apparent_atwood": 0.4999990000000001,
+  "failed_diagnostic_gates": [
+    "low_mach",
+    "negative_population"
+  ],
+  "verified": false,
+  "note": "Coarse pilot. No paper-figure comparison or grid-converged DNS/LES claim."
+}
