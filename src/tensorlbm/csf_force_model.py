@@ -12,7 +12,7 @@ where:
     n_hat = interface normal
 
 For LBM, the force is incorporated via the Guo forcing scheme:
-    S_i = w_i * (3 * (c_i . F) + 9/2 * (c_i . u)(c_i . F) - 3/2 * (u . F)) / cs^4
+    S_i = (1 - 1/(2*tau)) * w_i * (3 * (c_i . F) + 9 * (c_i . u)(c_i . F) - 3 * (u . F))
 
 References
 ----------
@@ -130,9 +130,11 @@ def guo_force_term(
 ) -> torch.Tensor:
     """Compute Guo forcing term for LBM.
 
-    S_i = w_i * [3(c_i.F) + 9/2(c_i.u)(c_i.F) - 3/2(u.F)] / cs^4
+    S_i = (1 - 1/(2*tau)) * w_i * [3(c_i.F) + 9(c_i.u)(c_i.F) - 3(u.F)]
 
-    With cs^2 = 1/3 for D2Q9, cs^4 = 1/9.
+    The D2Q9 coefficients already include cs^2 = 1/3 and cs^4 = 1/9.
+    F is force density and (u, v) is the physical velocity including the
+    half-step force correction when used with the full Guo collision scheme.
 
     Args:
         f: Distribution function (9, ny, nx)
@@ -165,7 +167,7 @@ def guo_force_term(
     u_dot_F = (u * fx + v * fy).unsqueeze(0)
 
     # Guo source term
-    S = w * (3.0 * c_dot_F + 4.5 * c_dot_u * c_dot_F - 1.5 * u_dot_F)
+    S = w * (3.0 * c_dot_F + 9.0 * c_dot_u * c_dot_F - 3.0 * u_dot_F)
 
     # Scale by (1 - 1/(2*tau))
     S = (1.0 - 0.5 / tau) * S
