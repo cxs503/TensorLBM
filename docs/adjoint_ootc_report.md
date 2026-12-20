@@ -54,7 +54,7 @@ dJ/dτ = Σ_n Σ_y (1/τ²)(f_i^n - f_i^{eq}) μ_i
 | `bptt.py` | 1-121 | BPTT 参考梯度（anti_stream/b_action/seed_terminal/bptt_gradient） |
 | `ootc.py` | 1-95 | OOTC 检查点伴随梯度（ootc_gradient） |
 | `__init__.py` | 1-28 | 模块导出 |
-| `benchmarks/adjoint_ootc_bench.py` | 1-160 | 基准测试入口 |
+| `benchmarks/adjoint_ootc/adjoint_ootc_bench.py` | 1-160 | 基准测试入口 |
 | `tests/test_adjoint_ootc.py` | 1-170 | 测试套件（13 项） |
 
 ---
@@ -155,19 +155,19 @@ OOTC 因重计算引入 ~1.3-1.5x 时间开销，换取内存大幅降低。
 cd /srv/tensor/agent/work/m15705 && python3 -m pytest tests/test_adjoint_ootc.py -v
 
 # Quick 基准
-python3 benchmarks/adjoint_ootc_bench.py --quick --out artifacts/adjoint_ootc_bench
+python3 benchmarks/adjoint_ootc/adjoint_ootc_bench.py --quick --out artifacts/adjoint_ootc_bench
 
 # Medium 基准
-python3 benchmarks/adjoint_ootc_bench.py --medium --out artifacts/adjoint_ootc_bench
+python3 benchmarks/adjoint_ootc/adjoint_ootc_bench.py --medium --out artifacts/adjoint_ootc_bench
 
 # Full 基准 (集群)
-# cj1173: python3 benchmarks/adjoint_ootc_bench.py --out artifacts/adjoint_ootc_bench
+# cj1173: python3 benchmarks/adjoint_ootc/adjoint_ootc_bench.py --out artifacts/adjoint_ootc_bench
 
 # 收敛性扫描
-python3 benchmarks/adjoint_convergence.py
+python3 benchmarks/adjoint_ootc/adjoint_convergence.py
 
 # 生成图
-python3 benchmarks/gen_adjoint_ootc_figures.py
+python3 benchmarks/adjoint_ootc/gen_adjoint_ootc_figures.py
 ```
 
 ### 已知限制
@@ -190,7 +190,7 @@ Full 规模基准 (128², T=10⁴) 因集群排队尚未完成。基于 N=32/64 
 | 判据 | 状态 | 证据 |
 |------|------|------|
 | impl_files (非占位) | ✅ | `adjoint/lbm2d.py` (78行), `adjoint/bptt.py` (121行), `adjoint/ootc.py` (95行) |
-| entry (入口) | ✅ | `benchmarks/adjoint_ootc_bench.py` (CLI: --quick/--medium/--out) |
+| entry (入口) | ✅ | `benchmarks/adjoint_ootc/adjoint_ootc_bench.py` (CLI: --quick/--medium/--out) |
 | run_artifacts (真实工件) | ✅ | `artifacts/adjoint_ootc_bench/*.json`, `figures/*.png` |
 | tests | ✅ | `tests/test_adjoint_ootc.py` 13 passed |
 | 梯度精度 <1e-5 | ✅ | 所有测试相对误差 = 0.00e+00 |

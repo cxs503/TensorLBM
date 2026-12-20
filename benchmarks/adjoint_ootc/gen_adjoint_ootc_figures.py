@@ -12,8 +12,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-ARTIFACT_DIR = os.path.join(os.path.dirname(__file__), "..", "artifacts", "adjoint_ootc_bench")
-FIGURE_DIR = os.path.join(os.path.dirname(__file__), "..", "figures")
+ARTIFACT_DIR = os.path.join(
+    os.path.dirname(__file__), "..", "..", "artifacts", "adjoint_ootc_bench"
+)
+FIGURE_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "figures")
 
 
 def load_bench(profile: str) -> dict:

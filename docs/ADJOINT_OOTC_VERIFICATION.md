@@ -38,12 +38,12 @@ mission: m17532 · 仓: TensorLBM · 分支: agent/m17532 · 日期: 2026-11-13
 
 ## 4. 全尺度验收（10^4 步 128^2）
 
-脚本 `scripts/verify_ootc_acceptance.py`：4 个变体（BPTT 全存储 / OOTC
+脚本 `benchmarks/adjoint_ootc/verify_ootc_acceptance.py`：4 个变体（BPTT 全存储 / OOTC
 k=100 / OOTC k=1000 / 中心差分 h=1e-4）各在独立子进程运行，VmHWM
 (ru_maxrss) 干净隔离；结果 JSON 零手抄。
 
 - 集群作业 **cj1625**（stage_dir=本工作树，loong64，4 核）：
-  `python3 scripts/verify_ootc_acceptance.py --workdir /tmp/ootc_acc_m17532
+  `python3 benchmarks/adjoint_ootc/verify_ootc_acceptance.py --workdir /tmp/ootc_acc_m17532
   --out /tmp/ootc_acc_m17532/results.json`
 - 状态（2026-11-13 07:48 递交）：queued（递交时队列 374 个作业在前）。
 - 判据：`results.json` 的 `gates.ootc_vs_bptt_pass`（<1e-5）与

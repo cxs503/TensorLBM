@@ -181,6 +181,6 @@ checkpointing）：前向每 k 步把状态写入磁盘 memmap，内存只保留
 两项叠加，而非梯度精度问题。
 
 证据：`artifacts/adjoint_ootc_acceptance/inversion_convergence.json` +
-`scripts/ootc_inversion_acceptance.py`（复算命令：
-`python scripts/ootc_inversion_acceptance.py --N 32 --T 600`）。
+`benchmarks/adjoint_ootc/ootc_inversion_acceptance.py`（复算命令：
+`python benchmarks/adjoint_ootc/ootc_inversion_acceptance.py --N 32 --T 600`）。
 新增回归测试 `tests/test_adjoint_inversion.py`（16 项）。

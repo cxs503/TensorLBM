@@ -87,7 +87,7 @@ J 的极小点本身偏离 τ_true——本单实测 τ_min=0.816（偏 2.0%）�
    因此任何 Newton 类方法都必须带括号/信任域，这点写进了模块文档与测试。
 4. 未做的：mission 20040 缺失的 `fig1..fig5`（全尺度门图）未在本单重建；
    本单只补了反演半场的可复算证据。建议另立小单：把
-   `scripts/verify_ootc_acceptance.py` 的输出目录从节点 /tmp 改到仓内并重跑一次
+   `benchmarks/adjoint_ootc/verify_ootc_acceptance.py` 的输出目录从节点 /tmp 改到仓内并重跑一次
    （与 `JOUR-DIFFLBM-ARTIFACT-INREPO` 同类债务）。
 
 ## 6. 误差判定（逐项，是否 <3%）
@@ -105,6 +105,6 @@ J 的极小点本身偏离 τ_true——本单实测 τ_min=0.816（偏 2.0%）�
 ## 7. 复算
 
 ```bash
-PYTHONPATH=src python scripts/ootc_inversion_acceptance.py --N 32 --T 600   # ~71 s
+PYTHONPATH=src python benchmarks/adjoint_ootc/ootc_inversion_acceptance.py --N 32 --T 600   # ~71 s
 python -m pytest tests/test_adjoint_inversion.py tests/test_adjoint_ootc.py -q
 ```

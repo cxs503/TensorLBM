@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "source_main_commit": "8ae8caa0c77c15f7c0721dcbbbd69d22169efd86",
+  "source_main_tree": "988663c5cc30918257e9f800b00e93e9ec78d38b",
+  "main_top_level_directories": [
+    ".github", "app", "benchmarks", "development", "docs", "examples",
+    "models", "scripts", "src", "tests", "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github", "app", "benchmarks", "development", "docs", "examples",
+    "models", "scripts", "src", "tests", "tools"
+  ],
+  "retired_top_level_directories": [],
+  "placement": {
+    "owner": "GAP-PP-3-adjoint-ootc",
+    "new_directory": "benchmarks/adjoint_ootc",
+    "reason": "The benchmark, convergence study, figure generator, acceptance drivers and report builder form one formal OOTC adjoint Benchmark bundle rather than shared root scripts."
+  },
+  "entries": [
+    {
+      "old_path": "benchmarks/adjoint_convergence.py",
+      "new_path": "benchmarks/adjoint_ootc/adjoint_convergence.py",
+      "source_mode": "100644",
+      "source_git_blob": "3b301e7342b8fdacabf22d23cba7d0809b4bb9a1",
+      "source_bytes": 2472,
+      "source_sha256": "207cd45e60abbfd420e8213b672b6a3062d684ac94279d940089e58baa491b4c",
+      "source_callable_ast_sha256": "6e77bf996a28d169872df0e9a5331a4221797de44d2f9a96ea44f702a560d21c",
+      "current_callable_ast_sha256": "2d7d35611ddc49d2266c39fd4d1088a90e645f649f73e00fff329691105761f2",
+      "path_normalized_callable_ast_sha256": "55643c15cbb6015d2875f52f2b3f6208791f023d2a4dbed34e1772a31a2b08e1",
+      "current_git_blob": "7c20b6960f286a34f7c8357a2ae0b76098d72683",
+      "current_bytes": 2478,
+      "current_sha256": "e7e44aa9606e16c7daa2a84219ef2f1d49eff5613ac44981c2a301642c840156",
+      "change": "Repository-root output resolution gained one parent level; formatting is normalized. Removing that path-only assignment leaves the source callable AST fingerprint unchanged.",
+      "updated_consumers": ["docs/adjoint_ootc_report.md"]
+    },
+    {
+      "old_path": "benchmarks/adjoint_ootc_bench.py",
+      "new_path": "benchmarks/adjoint_ootc/adjoint_ootc_bench.py",
+      "source_mode": "100644",
+      "source_git_blob": "d71765de08a8891432ae8512ad89994a092974af",
+      "source_bytes": 6350,
+      "source_sha256": "9c5d830ee98dd8cb5c30405e1301604d16f8192d863d25ced8773304b01989c1",
+      "source_callable_ast_sha256": "027aaf322d14341f89f3b66c3d3dd8291a185cb8d8377659321477c45bec7db7",
+      "current_callable_ast_sha256": "027aaf322d14341f89f3b66c3d3dd8291a185cb8d8377659321477c45bec7db7",
+      "current_git_blob": "b6f2ddec501046488865b11ade2b93378694a22d",
+      "current_bytes": 6422,
+      "current_sha256": "650e34e240db4c3761b966da9e6f10feff57351b4c8d23108794e46f85f00fe5",
+      "change": "Only documented commands and formatting changed; callable ASTs are identical.",
+      "updated_consumers": ["benchmarks/adjoint_ootc/adjoint_ootc_bench.py", "docs/adjoint_ootc_report.md"]
+    },
+    {
+      "old_path": "benchmarks/gen_adjoint_ootc_figures.py",
+      "new_path": "benchmarks/adjoint_ootc/gen_adjoint_ootc_figures.py",
+      "source_mode": "100644",
+      "source_git_blob": "6902fda9377648c90be0551c7a092bc54cec2e38",
+      "source_bytes": 4976,
+      "source_sha256": "10284a2d947b9598873962f8cfe73023c767641156bcfc4e9bc486386f6c425a",
+      "source_callable_ast_sha256": "075fb47c272b88de8fce797d31d82924889ae463f91a47e5306f5c02a7b22de6",
+      "current_callable_ast_sha256": "075fb47c272b88de8fce797d31d82924889ae463f91a47e5306f5c02a7b22de6",
+      "current_git_blob": "a0f9b8263225a05a55a27eb5ea0a21d919b0306a",
+      "current_bytes": 4994,
+      "current_sha256": "4909f3264e237dc74dbfe7ed79faab9972f72796d660a1196ecc538720f91e74",
+      "change": "Repository-root artifact resolution gained one parent level; callable ASTs are identical.",
+      "updated_consumers": ["docs/adjoint_ootc_report.md"]
+    },
+    {
+      "old_path": "scripts/make_ootc_acceptance_report.py",
+      "new_path": "benchmarks/adjoint_ootc/make_ootc_acceptance_report.py",
+      "source_mode": "100644",
+      "source_git_blob": "591b4da409b2a52783d4cc6c5839705568221602",
+      "source_bytes": 23455,
+      "source_sha256": "4ee00866a609a719c6249bdd18dc8bfc85032fd9c1007c0cb85fe9dd34526e2b",
+      "source_callable_ast_sha256": "e00c1fcaf3f51dcce62e0bc3737778c6eba76be1c42cdf7d5235cb445299b7b2",
+      "current_callable_ast_sha256": "e00c1fcaf3f51dcce62e0bc3737778c6eba76be1c42cdf7d5235cb445299b7b2",
+      "current_git_blob": "63f72fee07dabb805bf87e85b31a26cbd2fd72df",
+      "current_bytes": 24357,
+      "current_sha256": "52059e865273f82b3c6fe7263d35648593450945cb2daacc5875d2ceee521842",
+      "change": "Repository-root resolution and documented command changed; formatting is normalized and callable ASTs are identical.",
+      "updated_consumers": ["benchmarks/adjoint_ootc/make_ootc_acceptance_report.py"]
+    },
+    {
+      "old_path": "scripts/ootc_fullscale_inversion.py",
+      "new_path": "benchmarks/adjoint_ootc/ootc_fullscale_inversion.py",
+      "source_mode": "100644",
+      "source_git_blob": "12602b6c77171669de3fb9af57a506888b5f8250",
+      "source_bytes": 8060,
+      "source_sha256": "e6f7f71f0c9ae083a81cc2b40c0178a53020f18d8d730d9c06d9b3b72d0c34d5",
+      "source_callable_ast_sha256": "5a58c87f091f249418df680e53de501d0806164038ec18974ed2137c25528338",
+      "current_callable_ast_sha256": "5a58c87f091f249418df680e53de501d0806164038ec18974ed2137c25528338",
+      "current_git_blob": "bbaf58a4b8844d8917fe65867d317535eac2388b",
+      "current_bytes": 8125,
+      "current_sha256": "88c5e501bc11ea3858a592cfd4ce695977658c28d5b6c4e1fb55b2a2f4e270fe",
+      "change": "Repository-root resolution and documented commands changed; formatting is normalized and callable ASTs are identical.",
+      "updated_consumers": ["benchmarks/adjoint_ootc/ootc_fullscale_inversion.py"]
+    },
+    {
+      "old_path": "scripts/ootc_inversion_acceptance.py",
+      "new_path": "benchmarks/adjoint_ootc/ootc_inversion_acceptance.py",
+      "source_mode": "100644",
+      "source_git_blob": "aeaeac8b902045ccff686196a88dd7060d44651c",
+      "source_bytes": 5684,
+      "source_sha256": "0ffaf0cbeced21bdcb12052646700bce88fad4ddde6ba55731a1f436255bc7c2",
+      "source_callable_ast_sha256": "5b073a365e9cd4849744cd3132ffbe158f1b77504a25be5998401b2f745acd9b",
+      "current_callable_ast_sha256": "5b073a365e9cd4849744cd3132ffbe158f1b77504a25be5998401b2f745acd9b",
+      "current_git_blob": "0eed0bb594aaaccb339f6c9f51af2a63042dadf7",
+      "current_bytes": 5709,
+      "current_sha256": "909f98088bda7cbeb617e1b8bf343df406c03645ba41e89ef25d966e1b5a54cb",
+      "change": "Repository-root resolution and documented command changed; callable ASTs are identical.",
+      "updated_consumers": [
+        "benchmarks/adjoint_ootc/ootc_inversion_acceptance.py",
+        "docs/GAP_PP_3_ADJOINT_OOTC_ACCEPTANCE.md",
+        "docs/ADJOINT_OOTC_INVERSION_CONVERGENCE.md"
+      ]
+    },
+    {
+      "old_path": "scripts/ootc_scaling_and_inversion.py",
+      "new_path": "benchmarks/adjoint_ootc/ootc_scaling_and_inversion.py",
+      "source_mode": "100644",
+      "source_git_blob": "616f0feacab51f5eda68fe127f8b2eef8490a393",
+      "source_bytes": 5914,
+      "source_sha256": "2af1e57658b450edaac715206b6248668f1b84010a1c4d76fa4cd29b657ff1f7",
+      "source_callable_ast_sha256": "f911fddb9e5a220f9bd49e2ed7de06063cd03087284f33c63dd6c99e09078c3e",
+      "current_callable_ast_sha256": "f911fddb9e5a220f9bd49e2ed7de06063cd03087284f33c63dd6c99e09078c3e",
+      "current_git_blob": "84dea8a1b2d685522285398218681f2b0ec94e56",
+      "current_bytes": 6161,
+      "current_sha256": "5433c6afdb94513d6087aa4a9a3eaa1c09cff5e30148291cf4bbc052b067f5a6",
+      "change": "Repository-root resolution and documented command changed; formatting is normalized and callable ASTs are identical.",
+      "updated_consumers": ["benchmarks/adjoint_ootc/ootc_scaling_and_inversion.py"]
+    },
+    {
+      "old_path": "scripts/verify_ootc_acceptance.py",
+      "new_path": "benchmarks/adjoint_ootc/verify_ootc_acceptance.py",
+      "source_mode": "100644",
+      "source_git_blob": "65633adc74d532c15989349a724d8df5f9265f64",
+      "source_bytes": 12493,
+      "source_sha256": "7d8a26a71524690550d0523ab32b09efdbcd9bd9e25ed397d513677c04d6d824",
+      "source_callable_ast_sha256": "14e5de66eb9c3edbbfc9da3db501869a42a4cc98b979f175f1ef8727049f3bb7",
+      "current_callable_ast_sha256": "14e5de66eb9c3edbbfc9da3db501869a42a4cc98b979f175f1ef8727049f3bb7",
+      "current_git_blob": "8d00e0d974a8450a85cb799567a76d84d3fa3d0f",
+      "current_bytes": 12771,
+      "current_sha256": "0247bd4365dab6bd16f770ac96ad25677d8c47ddc656de871fc44c243f976306",
+      "change": "Repository-root resolution and documented commands changed; formatting is normalized and callable ASTs are identical.",
+      "updated_consumers": [
+        "benchmarks/adjoint_ootc/verify_ootc_acceptance.py",
+        "docs/ADJOINT_OOTC_VERIFICATION.md",
+        "docs/ADJOINT_OOTC_INVERSION_CONVERGENCE.md"
+      ]
+    }
+  ],
+  "preserved_historical_records": [
+    {
+      "path": "tools/ci_ratchet_baseline.json",
+      "old_paths": [
+        "benchmarks/adjoint_convergence.py",
+        "benchmarks/adjoint_ootc_bench.py",
+        "benchmarks/gen_adjoint_ootc_figures.py"
+      ]
+    },
+    {
+      "path": "docs/m29448/verdict_r5.sql",
+      "old_paths": ["scripts/verify_ootc_acceptance.py", "scripts/ootc_inversion_acceptance.py"]
+    },
+    {
+      "path": "docs/m29448/verdict_evidence.json",
+      "old_paths": ["scripts/verify_ootc_acceptance.py", "scripts/ootc_inversion_acceptance.py"]
+    }
+  ],
+  "retained_root_constraints": {
+    "scripts": "The root remains with 203 tracked files after this five-file retirement. SUBOFF launch chains and other active campaign tools still require owner-by-owner compatibility checks.",
+    "models": "The published SUBOFF v0.3 checkpoint remains blocked on original-input inference and external-consumer compatibility; this batch does not move or delete it."
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "acceptance_threshold_changed": false,
+    "scientific_verdict_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "note": "This is a placement, formatting and compatibility batch. Historical OOTC results remain historical and are not current scientific acceptance."
+  },
+  "validation": [
+    {
+      "command": "python -m py_compile benchmarks/adjoint_ootc/*.py",
+      "result": "PASS",
+      "scope": "Syntax and repository-root resolution only; no benchmark run."
+    },
+    {
+      "command": "ruff check benchmarks/adjoint_ootc && ruff format --check benchmarks/adjoint_ootc",
+      "result": "PASS",
+      "scope": "The complete maintained bundle adds no lint or format debt in its Benchmark-owned path."
+    },
+    {
+      "command": "compare normalized top-level callable AST fingerprints before and after relocation",
+      "result": "PASS",
+      "scope": "Seven files retain exact callable AST fingerprints; the convergence runner matches after excluding only its repository-root output-path assignment."
+    }
+  ]
+}
