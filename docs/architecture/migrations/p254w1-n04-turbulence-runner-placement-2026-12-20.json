@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "source_main_commit": "03be0dbe73dc20d068851928954a1d74eb338fe3",
+  "source_main_tree": "b7d02ed5a9515b67176838770801fab83f837697",
+  "depends_on_candidate_commit": "828c45fa279d894f518348b8eab660e2f8fd89df",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "scripts/run_turbulent_channel_verification.py",
+      "new_path": "benchmarks/p254w1_n04_turbulence_wall_law/run.py",
+      "source_mode": "100644",
+      "source_git_blob": "84bb11fb37df023b2d1713f48318131593bbc4c6",
+      "source_bytes": 27714,
+      "source_sha256": "d1ad2444f65c55dde1bd3bd0914566b619331ad4f94c2a5828076333e7d61413",
+      "source_callable_ast_sha256": "efb87b5a48146cc486aa3f99e0ffd3d2de898a88eceb2a12de653013afa272df",
+      "current_mode": "100644",
+      "current_git_blob": "1da83a3a3eaeb4529ff94ac3cf2fecd0f15485ef",
+      "current_bytes": 28106,
+      "current_sha256": "6973ecc72c3c9e97fb1f2293a02971aa7ffb9956c558faa817738e08251bb8a6",
+      "current_callable_ast_sha256": "efb87b5a48146cc486aa3f99e0ffd3d2de898a88eceb2a12de653013afa272df",
+      "change": "Placement of the maintained campaign runner beside its formal P254W1-N04 Benchmark owner, followed only by Ruff import cleanup and formatting required by the destination lint scope.",
+      "style_only_changes": [
+        "Removed imports that were already unused by the source runner.",
+        "Applied the repository Ruff formatter without changing callable AST bodies."
+      ],
+      "updated_consumers": [
+        "docs/LBM_TURBULENCE_WALL_LAW.md",
+        "tests/test_turbulent_channel.py"
+      ]
+    }
+  ],
+  "retained_root_constraints": {
+    "scripts": "The root remains with 201 tracked files. Active SUBOFF launch chains and other owner-specific campaign tools still require compatibility review.",
+    "models": "The published SUBOFF v0.3 checkpoint remains blocked on original-input inference and external-consumer compatibility; this batch does not move or delete it."
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "acceptance_threshold_changed": false,
+    "scientific_verdict_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "note": "This is a placement and import-compatibility batch with destination-scope Ruff normalization. The source and current file fingerprints are recorded separately, while the callable-body AST fingerprint remains identical. Existing P254W1-N04 outputs remain historical and are not current scientific acceptance."
+  },
+  "validation": [
+    {
+      "command": "python -m py_compile benchmarks/p254w1_n04_turbulence_wall_law/run.py tests/test_turbulent_channel.py tests/test_p254w1_n04_turbulence_runner_placement.py",
+      "result": "PASS",
+      "scope": "Syntax and import placement only; no scientific case was executed."
+    },
+    {
+      "command": "python tests/test_lint_ratchet.py",
+      "result": "PASS",
+      "scope": "The destination-scope Ruff normalization adds no lint or format debt to the repository ratchet."
+    },
+    {
+      "command": "python tests/test_p254w1_n04_turbulence_runner_placement.py -v",
+      "result": "PASS",
+      "scope": "Verifies the current fingerprint, source/current callable-AST equivalence, maintained consumers and the new import path."
+    },
+    {
+      "command": "pytest -q tests/test_turbulent_channel.py",
+      "result": "PASS",
+      "scope": "Runs the existing campaign unit and reduced-grid regression tests; this is not the full scientific campaign."
+    }
+  ]
+}

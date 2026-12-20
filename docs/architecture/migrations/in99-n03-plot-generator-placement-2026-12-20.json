@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "source_main_commit": "03be0dbe73dc20d068851928954a1d74eb338fe3",
+  "source_main_tree": "b7d02ed5a9515b67176838770801fab83f837697",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "entries": [
+    {
+      "old_path": "scripts/generate_in99_n03_plots.py",
+      "new_path": "benchmarks/in99_n03_channel_turb/generate_plots.py",
+      "source_mode": "100644",
+      "source_git_blob": "ec0ce2f23b46dd5c40b24a1f8f5ab22b747adde0",
+      "source_bytes": 9139,
+      "source_sha256": "fb2f0297601c18ae365f3f3123f36d2368f0d24832c22e73ce1ca4a8695d0414",
+      "source_callable_ast_sha256": "890429ef47224bfc06e98417ca46b8037a6f7261e8dd61c8e89a6a5541aa4fbc",
+      "current_mode": "100644",
+      "current_git_blob": "423166339bdb02279a38d527b18d4263234fc778",
+      "current_bytes": 9484,
+      "current_sha256": "a0f046d212a078f3eb75dc4616c8220de72072d17a91cc6257a6cb27b7aebb11",
+      "current_callable_ast_sha256": "890429ef47224bfc06e98417ca46b8037a6f7261e8dd61c8e89a6a5541aa4fbc",
+      "change": "The repository-root lookup gained one parent level and formatting was normalized after entering the maintained Benchmark scope; callable bodies are unchanged.",
+      "updated_consumers": [
+        "docs/in99_n03_channel_validation_report.md"
+      ]
+    }
+  ],
+  "retained_root_constraints": {
+    "scripts": "The root remains with 202 tracked files. Active SUBOFF launch chains and other owner-specific campaign tools still require compatibility review.",
+    "models": "The published SUBOFF v0.3 checkpoint remains blocked on original-input inference and external-consumer compatibility; this batch does not move or delete it."
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "acceptance_threshold_changed": false,
+    "scientific_verdict_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "note": "This is a static placement and compatibility batch. Existing IN99-N03 outputs remain historical and are not current scientific acceptance."
+  },
+  "validation": [
+    {
+      "command": "python -m py_compile benchmarks/in99_n03_channel_turb/generate_plots.py tests/test_in99_n03_plot_generator_placement.py",
+      "result": "PASS",
+      "scope": "Syntax and repository-root resolution only; no figures or scientific cases were regenerated."
+    },
+    {
+      "command": "ruff check benchmarks/in99_n03_channel_turb/generate_plots.py tests/test_in99_n03_plot_generator_placement.py && ruff format --check benchmarks/in99_n03_channel_turb/generate_plots.py tests/test_in99_n03_plot_generator_placement.py",
+      "result": "PASS",
+      "scope": "The moved generator adds no lint or format debt."
+    },
+    {
+      "command": "compare canonical top-level callable AST fingerprints before and after relocation",
+      "result": "PASS",
+      "scope": "All callable bodies are identical; only repository-root placement and formatting changed."
+    }
+  ]
+}

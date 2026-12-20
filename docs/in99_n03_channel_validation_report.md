@@ -254,7 +254,7 @@ The current implementation is validated for:
 | Pilot run result | `runs/in99_n03_pilot/R180_h32.json` | — |
 | Gate evaluation | `runs/in99_n03_pilot/gates.json` | — |
 | Validation tests | `tests/test_in99_n03_channel_validation.py` | — |
-| Plot generator | `scripts/generate_in99_n03_plots.py` | — |
+| Plot generator | `benchmarks/in99_n03_channel_turb/generate_plots.py` | — |
 
 ## 9. Conclusion
 

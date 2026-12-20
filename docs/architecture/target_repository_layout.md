@@ -6,6 +6,22 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [P254W1-N04 turbulence-runner placement ledger](migrations/p254w1-n04-turbulence-runner-placement-2026-12-20.json)
+places the maintained runner with its formal Benchmark owner and records the
+destination-scope Ruff import cleanup and formatting separately from the source
+fingerprint. The callable-body AST fingerprint, numerical formulas, thresholds
+and output defaults are unchanged. The manual and unit tests use the stable
+Benchmark path. Existing campaign results remain historical; this static
+placement does not claim a scientific replay.
+
+The [IN99-N03 plot-generator placement ledger](migrations/in99-n03-plot-generator-placement-2026-12-20.json)
+places the maintained turbulent-channel figure generator beside its formal
+Benchmark inputs and runners. The source/current hashes and callable-body
+fingerprints are recorded, the report uses the stable Benchmark path, and the
+repository-root lookup is adjusted only for the new depth. Existing figures and
+verdicts remain historical; this static placement does not claim a scientific
+replay.
+
 The [Triton wall-parity source-entrypoint ledger](migrations/triton-wall-parity-source-entrypoint-2026-12-19.json)
 replaces its machine-specific source path with the repository-local canonical
 `src/tensorlbm` entrypoint. The CUDA test body, thresholds and skip condition are
