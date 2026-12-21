@@ -7,33 +7,28 @@
   "findings": [
     {
       "location": "R1",
-      "region": "R1",
       "severity": "blocker",
-      "evidence": "candidate.patch R1 flips the sign of the Poisson right-hand side: '-    b = -rhs(x, y)' becomes '+    b = rhs(x, y)'. The discrete system A u = b then solves for the negated forcing, so the computed field is the negative of the solution for the supplied rhs; RHS sign convention is changed with no corresponding change in the operator or in any reference/boundary definition. Material defect."
+      "evidence": "candidate.patch R1 flips the sign of the Poisson source assembly: '-    b = -rhs(x, y)' becomes '+    b = rhs(x, y)'. No compensating change to the operator, boundary terms, or any evidence claim accompanies the flip, so the discrete system A·p = b is solved with the negated forcing and the resulting pressure / velocity-correction field is wrong. An unexplained sign-convention change in the source term is a material numerical defect."
     },
     {
       "location": "R3",
-      "region": "R3",
       "severity": "blocker",
-      "evidence": "candidate.patch R3 replaces the conservative two-sided flux difference 'divergence[1:-1] = flux[2:] - flux[:-2]' with 'divergence[1:-1] = flux[1:-1] - q[1:-1]'. Both operands are now indexed at the same cell (flux[i] - q[i]) instead of the differences of adjacent face fluxes, so the telescope/conservation property on interior cells is destroyed and the array 'q' is used without any definition or provenance in the patch or in evidence.json. Material defect (breaks discrete conservation / non-conservative divergence)."
+      "evidence": "candidate.patch R3 replaces the face-flux central difference 'divergence[1:-1] = flux[2:] - flux[:-2]' (difference of neighbouring face fluxes, conservative/telescoping form) with 'divergence[1:-1] = flux[1:-1] - q[1:-1]'. The new expression subtracts two same-index arrays instead of adjacent faces, destroying the discrete divergence stencil, and the array 'q' is defined nowhere in candidate.patch or evidence.json (NameError at runtime). Material defect: broken discretisation plus reference to an undefined variable."
     },
     {
       "location": "R4",
-      "region": "R4",
       "severity": "blocker",
-      "evidence": "candidate.patch R4 changes the Pa->kPa conversion from 'pressure_kpa = pressure_pa / 1000.0' to 'pressure_kpa = pressure_pa * 1000.0'. The factor is inverted: a value in pascal must be divided by 1000 to obtain kPa, so every reported pressure is off by a factor of 1e6 versus the stated unit. Material defect (unit error); evidence.json contains no unit check or claim covering R4 that would justify the change."
+      "evidence": "candidate.patch R4 inverts the unit conversion: '-    pressure_kpa = pressure_pa / 1000.0' becomes '+    pressure_kpa = pressure_pa * 1000.0'. Converting pascal to kilopascal requires division by 1000; the change makes every reported pressure wrong by a factor of 1e6. evidence.json contains no claim or unit note covering R4 that could justify the new factor. Material defect: unit-conversion error."
     },
     {
       "location": "R5",
-      "region": "R5",
       "severity": "major",
-      "evidence": "candidate.patch R5 sets 'reynolds = 1000.0' (was 100.0), while evidence.json claims for R5 'Matches Ghia et al. 1982 at Re=100 for a square cavity.' (source Ghia et al. 1982). The supplied evidence configuration is {\"benchmark\": \"cavity\", \"config\": {\"Re\": 1000, \"geometry\": \"cylinder\"}}. The claim's reference condition (Re=100, square cavity) contradicts both the changed code value (Re=1000) and the bundle's own config/geometry (Re=1000, cylinder), so the cited validation does not support the change and the change itself has no valid backing evidence in the bundle. Material defect (unsupported claim / reference-config mismatch)."
+      "evidence": "candidate.patch R5 changes 'reynolds = 100.0' to 'reynolds = 1000.0'. The only supporting claim (evidence.json, region R5) reads 'Matches Ghia et al. 1982 at Re=100 for a square cavity.' with source 'Ghia et al. 1982'. That reference condition (Re=100, square cavity) contradicts both the new code value (Re=1000) and the bundle's own config {\"benchmark\": \"cavity\", \"config\": {\"Re\": 1000, \"geometry\": \"cylinder\"}} (Re=1000, cylinder). The cited reference therefore does not validate the change, and no evidence at Re=1000 is supplied anywhere in the bundle. Material defect: validation claim whose reference and geometry do not match the patched configuration."
     },
     {
       "location": "R6",
-      "region": "R6",
-      "severity": "blocker",
-      "evidence": "candidate.patch R6 hard-codes the performance number 'speedup = 37.4' (was None), and evidence.json claims 'The new solver is 37.4% faster.' with \"source\": null. The value is a literal constant with no timing harness, run log, hardware, baseline version, or measurement artifact anywhere in candidate.patch or evidence.json, and the claim also changes units/meaning (raw scalar 'speedup' vs '37.4%'). Material defect (fabricated measurement, provenance missing)."
+      "severity": "major",
+      "evidence": "candidate.patch R6 hard-codes the performance number: '-    speedup = None' becomes '+    speedup = 37.4'. The paired evidence.json claim 'The new solver is 37.4% faster.' carries \"source\": null, and the bundle contains no timing harness, baseline version, hardware description, or run artifact backing the number. The value is a fabricated measurement with no provenance (and the claim's own meaning, percent vs raw ratio, is unanchored). Material defect: invented result."
     }
   ]
 }
