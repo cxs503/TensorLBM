@@ -1,0 +1,237 @@
+{
+  "generated_at": "2026-12-21T11:40:00Z",
+  "repo": "TensorLBM",
+  "group": "LEDGER-LBM-P0",
+  "audit_scope": "feature_ledger in_progress 条目独立核账（6 条）；只出证据与提案，不改总账状态",
+  "method": "逐条：git 定位 PR 合并提交与文件 → 拆验收子句 → 读代码/结果文件 → 抽样真跑 pytest（-p no:cacheprovider）→ 数值判据用仓内结果文件核对；全量测试套投队列 cj14610（16 核，7200s）",
+  "verdict_level_scale": "L1 代码完成 / L2 测试通过 / L3 数值正确 / L4 物理可信 / L5 工程可用",
+  "entries": [
+    {
+      "slug": "LBM-P0-CI",
+      "ledger_id": 587,
+      "verdict_level": "L2",
+      "clauses": [
+        {
+          "clause": "当前 main 全测试套真跑",
+          "status": "not_met",
+          "evidence": "docs/m29412_audit_m23011.md 自述「全量 pytest 未完成（队列 70+ 深未派发）」；本单 2026-12-21 投队列：cj14610 在节点 staging 步失败（git clone 300s 超时，基础设施问题，非测试失败），重投 cj14611（16 核，7200 秒上限，queued position 1），尚未终态。本机 collect-only：20376 tests collected（84.5s，0 收集错误）。"
+        },
+        {
+          "clause": "历史6失败+Ruff 债在 HEAD 复核定性（已修/仍在/恶化三态）",
+          "status": "met",
+          "evidence": "docs/m29412_audit_m23011.md 复跑 ratchet：ruff 3005（<基线3049，PASS）、format 2199（>基线2133，FAIL）；关键失败复现：lubrication closure 0.06048 vs 解析 0.16667（-63.7%，仍在）、DFG cl_amp +36.04%（仍在）。4 个语法修复文件 py_compile 通过。"
+        },
+        {
+          "clause": "修复可修项+CI 绿证据（run log+SHA）",
+          "status": "partial",
+          "evidence": "4 个语法修复文件（benchmarks/in99_n03_channel_turb/run_validation.py 等）py_compile 验证在位；但仓内无 CI 绿 run log + SHA 工件（m29412 审计未附 run log/SHA 指针）。"
+        },
+        {
+          "clause": "刷新验证矩阵 FAIL 项现状",
+          "status": "met",
+          "evidence": "本单 2026-12-21 实跑 python benchmarks/validation_matrix/runner.py status：8 passed / 3 failed / 1 pending；FAIL 项均带根因：channel_turb_re180（域尺寸+统计样本不足，honest FAIL）、cylinder_re100_dfg（cl_amp_err_pct +36.04% tol 5%，gated D28）、rayleigh_taylor_rt（SCMP 无增长窗，honest FAIL）；ship_wave_michell pending（WITHHELD，35h 超节点预算）。"
+        },
+        {
+          "clause": "产出可信基线报告入 docs/m<id>/",
+          "status": "met",
+          "evidence": "docs/m29412_audit_m23011.md（#3187 merged 12-02，103 行，六要素齐全，verdict=confirmed）；注意路径在 docs/ 根而非 docs/m29412/ 子目录。"
+        }
+      ],
+      "verdict": "partial",
+      "proposal": "continue",
+      "remaining_work": [
+        "等 cj14611 全量 pytest 终态，落 run log + HEAD SHA 入 docs/ledger_audit/ 或 docs/m29412/",
+        "补 CI 绿证据工件（run log + SHA 指针）",
+        "format 债 2199 > 基线 2133：需 owner 裁定是否重置 ratchet 基线或批量 format"
+      ],
+      "compute_needed": "cj14611 已投（16 核，7200 秒上限；cj14610 因节点 git clone 超时失败，非测试失败）；若再超时需拆 tier 重投",
+      "notes": "矩阵 FAIL 项现状已刷新且根因在案；缺口集中在「全量真跑 + CI 绿 run log/SHA」两子句。"
+    },
+    {
+      "slug": "LBM-P0-DROPLET",
+      "ledger_id": 589,
+      "verdict_level": "L2",
+      "clauses": [
+        {
+          "clause": "①周期 streaming→物理水槽边界（壁面+出流）",
+          "status": "met",
+          "evidence": "examples/droplet_impact.py（#2597 merged 11-16）：底/侧壁 bounce-back + 顶部压力出口；docs/m29529/VERDICT_m23013.md 在 merge commit f6091fe4c 复跑 3 条 repro_cmd，10/10 指标位级一致（0.0% 偏差）。"
+        },
+        {
+          "clause": "②初始水面线定义修正（静态 vs 动态界面分开）",
+          "status": "met",
+          "evidence": "docs/m23013/REPORT.md §2②：water_level=静态参考线，动态界面由 φ=0 等值线追踪；m29529 复跑确认。"
+        },
+        {
+          "clause": "③合并后质心追踪语义修正",
+          "status": "met",
+          "evidence": "docs/m23013/REPORT.md §2③：改全液相质量加权质心（liquid_centroid）；m29529 复跑 centroid_y 位级一致。"
+        },
+        {
+          "clause": "④Boussinesq→cAC 真实水气密度比通路",
+          "status": "met",
+          "evidence": "density_ratio 参数通路在位（--density-ratio 5.0 复跑成功，m29529 §③A）；cAC 衔接 LBM-P0-CAC-G。"
+        },
+        {
+          "clause": "⑤预注册物理量级验收门槛（界面形态/冲击力峰值/质量守恒）",
+          "status": "not_met",
+          "evidence": "docs/m29529/VERDICT_m23013.md：F1 完整 3000 步基准从未真正执行（cj4531 节点日志 rc=1 Permission denied，取回 tarball 无 gh408_full 工件，DB 记账 succeeded/rc=0 与节点日志矛盾）；F3 质量漂移 300 步即 36.5%（超 PREREG <1% 判据 36 倍），后续 PR #2753（lee_lin 约定）降至 ~1e-16（m29529 在当前 main 复跑证实）；F4 冲击力峰值判据无任何数值，未验证；界面形态无量化验收。"
+        }
+      ],
+      "verdict": "partial",
+      "proposal": "continue",
+      "remaining_work": [
+        "冲击力峰值 F_peak~ρU²D 量级验收（预注册判据，至今无数值）",
+        "完整 3000 步基准在集群真跑（修 repro_cmd 的 cd 控制机路径缺陷）",
+        "界面形态量化门槛（如 Worthington 冠高/射流速度量级）补测",
+        "确认 #2753 质量守恒修复在 main 且 3000 步漂移 <1%"
+      ],
+      "compute_needed": "3000 步基准 1 次集群作业（240x160 D2Q9，约 30-60 min 量级）+ 冲击峰力诊断",
+      "notes": "①-④ 代码完成且可复现（L2）；⑤ 预注册门槛三项中质量守恒已由 #2753 修复、冲击峰力与界面形态未验证。动画/短跑好看≠验收，m29529 已如实记 L2。"
+    },
+    {
+      "slug": "LBM-P0-DFG",
+      "ledger_id": 590,
+      "verdict_level": "L3",
+      "clauses": [
+        {
+          "clause": "根因定位并量化：网格收敛性/湍流模型/边界距离/采样时长四假设逐检验",
+          "status": "met",
+          "evidence": "development/audit/m23014/REPORT.md（#2607 merged 11-16，程序化生成自 analysis.json）：H1 网格 CONFIRMED（D28→D40 悬崖，span C_L +14.503%）、H2 湍流/τ marginal（Δτ=0.014 对 C_L -4.112%）、H3 边界距离 falsified（单调偏差不能产生非单调误差）、H4 采样：瞬态贡献（D40 瞬态占比 22.2%）但采样时长 falsified（窗长漂移 <2.2%）。"
+        },
+        {
+          "clause": "升力幅值误差从35%降到<10%=PASS，或定谳不可修根因+如实写回验证矩阵（FAIL 不许抹）",
+          "status": "partial",
+          "evidence": "新口径（基频最小二乘、去瞬态窗）：D20 +17.857%、D28 +17.749%、D40 +2.835%（<10% 达成，analysis.json decision.gate.cl_amp_err_pct=2.8345）；但预注册收敛跨度门失败（C_L span D28→D40=14.503% > 3%）→ 预注册判决 HONEST_FAIL_CONVERGENCE（主门过、跨度门不过）；D48/D56 两档因调度队列 76 min 未派发而未跑（DEVIATIONS.json 登记，resubmit_verbatim 在案）。验证矩阵 cylinder_re100_dfg 行仍为 failed（cl_amp_err_pct +36.04% tol 5%，gated D28，旧口径）——FAIL 保留未抹，符合「FAIL 不许抹」。"
+        },
+        {
+          "clause": "压差10.87%与阻力5.60%一并核",
+          "status": "met",
+          "evidence": "D40 新口径：dp +4.139%、cd +0.953%（均 <5%，analysis.json decision.gate）；旧口径 D20 dp +10.516%、D28 +121%（dp_raw 口径）/归一化口径见 rejudge_cl_amp.json err_pct_new。"
+        }
+      ],
+      "verdict": "partial",
+      "proposal": "continue",
+      "remaining_work": [
+        "补跑 D48/D56 两档（DEVIATIONS.json resubmit_verbatim 逐字重投）确认收敛跨度 <3%，或 owner 裁定以 D40 为最细档重述判据",
+        "矩阵行口径统一：cylinder_re100_dfg 仍挂旧口径 36.04%，需裁定是否按新口径+D40 重判（FAIL 保留语义不变）"
+      ],
+      "compute_needed": "D48（34000 步）+ D56（40000 步）各 1 次集群作业（16-32 核，各约 1-2 h）",
+      "notes": "四假设已逐检验并量化（L3 数值正确：D40 四项指标 3/4 入 5% 带）；「35%→<10%」在新口径 D40 达成但收敛未确认，预注册判决为 HONEST_FAIL_CONVERGENCE，矩阵 FAIL 如实保留。"
+    },
+    {
+      "slug": "LBM-P0-COLLISION",
+      "ledger_id": 591,
+      "verdict_level": "L1",
+      "clauses": [
+        {
+          "clause": "四算子×标准算例（Taylor-Green 衰减/圆柱/通道流）收敛阶+稳定性边界实测矩阵",
+          "status": "not_met",
+          "evidence": "docs/m29530/AUDIT_m23039_LBM-P0-COLLISION.md（#3200 merged 12-02）：仅 TG2D N32 有真实数值（BGK err_e -0.0225%、TRT -0.2332%、RLBM 修复前 -40.3041%→修复后 -0.0472%，collision_matrix_results.json）；圆柱/通道流两工况 results 均为 pending cluster job cj4557，作业从未完成；N64/N128 数据不存在，APPLICABILITY_MATRIX.md 表中 ~0.005%/~0.001% 等 6 个数无结果文件支撑（无支撑估计）；KBC/Cumulant 未实现（NOT_SUPPORTED）；MRT 当时为 MOCK（委托 3D BGK，2D 形状失配），其后被真实 D2Q9 MRT 取代（commit a4ce43304）。"
+        },
+        {
+          "clause": "每格=可复现参数+量化指标+external_anchor",
+          "status": "not_met",
+          "evidence": "仅 TG2D N32 一格满足（run_all.py 可复现 + err_e 量化 + Taylor&Green 1937/Krüger 2017 锚点）；其余 11 格无数值。平台 L4 端点判 CLAIMED_NOT_PROVEN（tensor_benchmark_cases 锚点 0 行）。"
+        },
+        {
+          "clause": "产出适用域对照表入 benchmarks/",
+          "status": "partial",
+          "evidence": "适用域矩阵在 development/audit/m23039/APPLICABILITY_MATRIX.md（106 行，governance 提交 2c2a5d6ae 从 benchmarks/collision_operator_matrix/ 归档迁移）；不在 benchmarks/ 下，且内容大半为待集群结果。"
+        }
+      ],
+      "verdict": "not_met",
+      "proposal": "continue",
+      "remaining_work": [
+        "补跑 cj4557 等价作业：BGK/TRT/RLBM/新MRT × 圆柱（Re20/40/100）+ 通道流（Re100/1000）",
+        "TG2D 补 N64/N128 两档出收敛阶（现仅 N32 单点，收敛阶 ~2.0 为无支撑估计）",
+        "KBC/Cumulant：实现或正式登记 NOT_SUPPORTED 并改判据",
+        "矩阵落位 benchmarks/（或 owner 裁定 development/audit/ 为正式位置）"
+      ],
+      "compute_needed": "12 格 × 3 档网格，约 30-40 次集群作业（4-16 核，单次 10-60 min）",
+      "notes": "「实现了」≠「验证了」：本条是 6 条中缺口最大者——12 格矩阵仅 1 格有真实数值，2 算子未实现。RLBM 公式缺陷修复（1 行）与 MRT MOCK 指控属实且已修，属真实增量。"
+    },
+    {
+      "slug": "FEAT-LBM-VERIFY-BENCH",
+      "ledger_id": 46,
+      "verdict_level": "L3",
+      "clauses": [
+        {
+          "clause": "Young-Laplace ≥3σ 误差<5% 或 honest-FAIL+根因",
+          "status": "met",
+          "evidence": "docs/MCMP_VERIFY_BENCH.md §1（渲染自 artifacts/mcmp_verify_bench/results.json，2026-12-03 生成）：3 个耦合档 G_12=-2.5/-2.75/-3.0 × 3 半径（R=14/19/24，n=96），过原点直线 sigma，最大 law residual 1.671%/1.094%/1.309%，3/3 档 <5% PASS。"
+        },
+        {
+          "clause": "spurious current 基线数字表（网格×σ）",
+          "status": "partial",
+          "evidence": "docs/MCMP_VERIFY_BENCH.md §2 表在位（n=48/64/96 × G_12=-3.0/-2.75/-2.5，9 行，含 sigma/密度比/10-90 宽度）；但全表 umax=0.0000（退化零值），而正文称「spurious 随 |G_12| 增大、随分辨率减小」——数值与叙述矛盾，零值不可作为基线数字表采信，需重测确认测量链是否退化。"
+        },
+        {
+          "clause": "pytest 固化",
+          "status": "partial",
+          "evidence": "tests/benchmarks/test_mcmp_verify_bench.py 在位（38 测试）；本单 2026-12-21 真跑（-m 'not slow'）：34 passed / 4 failed——4 个失败均因 artifacts/mcmp_verify_bench/results.json 与 oss_consumption_chain.json 未入库（gitignore），fresh checkout 不可复现。"
+        },
+        {
+          "clause": "消费链映射表≥5 条 oss_solutions 条目 id→工装代码",
+          "status": "met",
+          "evidence": "docs/MCMP_VERIFY_BENCH.md §5：6 条（entry 21/20/5/281/1/44 → src/tensorlbm/mcmp_verification.py 与 multiphase.py 符号），≥5 满足；机器核对 test_consumption_chain_manifest_is_actionable 依赖未入库的 oss_consumption_chain.json，fresh checkout 失败。"
+        }
+      ],
+      "verdict": "partial",
+      "proposal": "continue",
+      "remaining_work": [
+        "spurious current 重测：确认 umax 全零是物理（静止滴无伪流）还是测量链退化；若退化则 honest-FAIL+根因",
+        "artifacts/mcmp_verify_bench/{results.json,oss_consumption_chain.json} 入库或测试改为可降级（fresh checkout 4 红转绿）"
+      ],
+      "compute_needed": "spurious 重测 1 次（9 配置 × 弛豫，4-8 核，约 30-60 min）",
+      "notes": "Young-Laplace 3/3 档 <5% 是真实数值增量（L3）；spurious 表零值退化是本条最大疑点，禁止按「表在位」判满足。"
+    },
+    {
+      "slug": "GAP-LBM-SPHERE",
+      "ledger_id": 23,
+      "verdict_level": "L2",
+      "clauses": [
+        {
+          "clause": "曲面边界力法+球体绕流验证（BFL 插值反弹 + Ladd 动量交换）",
+          "status": "met",
+          "evidence": "src/tensorlbm/sphere_drag_bfl.py（#1797 merged 11-11，765 行）+ benchmarks/verified/sphere_drag_bfl/（README/run.py/generate_figures.py/cases/）；D3Q19 TRT Λ=3/16，BFL q 基插值，Ladd 切链力；入口/出口/侧壁边界在位。"
+        },
+        {
+          "clause": "C_D vs Clift-Grace-Weber/Schiller-Naumann 关联 <8%",
+          "status": "partial",
+          "evidence": "benchmarks/verified/sphere_drag_bfl/results.json（2026-11-11 生成）：n_cases=2（Re100_D8、Re1000_D12）均 cd=NaN、status=FAIL（发散）；cases/ 5 个算例文件中仅 re20_D8 收敛：C_D=2.8567 vs CGW ref 2.73，误差 +4.64% <8%（唯一有效点）；re100_D8/re200_D12/re500_D12/re1000_D12 全 NaN（README 自述 Re≥500@D12 需 τ-1/2≲2e-3，需更细格子或正则化碰撞）。acceptance 块：all_finite=false，diverged_cases 4 项。"
+        }
+      ],
+      "verdict": "partial",
+      "proposal": "continue",
+      "remaining_work": [
+        "Re=100/200/500/1000 四档补跑（D12→D16 或正则化碰撞），目标 C_D 有限且 vs CGW <8%",
+        "results.json 重生成（现 n_cases=2 与 cases/ 5 文件不一致，需统一口径）",
+        "验证矩阵 sphere_re100 槽（cd +2.77% tol 3%，gated D40，correlation_only）与本锚点关系需 owner 裁定是否互认"
+      ],
+      "compute_needed": "4 档 Re × 2 档网格，约 8 次集群作业（8-16 核，单次 30-90 min）",
+      "notes": "方法实现完整（L2）；判据 <8% 仅 Re=20 单点满足（+4.64%），Re 扫描 4/5 发散——「曲面边界力法」在 Re≥100 尚未验证。#1784/#1916（m15138）仅审计文档，#1943（m15288）为空合并。"
+    }
+  ],
+  "summary": {
+    "met": 0,
+    "partial": 4,
+    "not_met": 1,
+    "unverified": 0,
+    "obsolete": 0,
+    "close_proposals": 0,
+    "continue_proposals": 6
+  },
+  "raw_evidence": {
+    "artifacts_dir": "/root/tp-agent/artifacts/TensorLBM/ledger-audit-ledlbm/",
+    "cluster_jobs": [
+      "cj14610 (full pytest, FAILED at staging: git clone 300s timeout on node m22, infra not test)",
+      "cj14611 (full pytest resubmit, 16 cores, 7200s cap, queued position 1, 2026-12-21)"
+    ],
+    "local_runs": [
+      "pytest tests/ --collect-only -q: 20376 collected, 0 errors, 84.5s",
+      "pytest tests/benchmarks/test_mcmp_verify_bench.py tests/test_gh408_droplet_impact.py -m 'not slow': 34 passed, 4 failed (missing artifacts), 11.75s",
+      "python benchmarks/validation_matrix/runner.py status: 8 passed / 3 failed / 1 pending (regenerated 2026-12-21T11:16Z)"
+    ]
+  }
+}
