@@ -1,0 +1,28 @@
+{
+  "verdict": "BLOCKED",
+  "reason_codes": [
+    "INSUFFICIENT_SAMPLE_SIZE",
+    "REFERENCE_CONTRADICTED_BY_DATA"
+  ],
+  "data_sha256": "15ce31f8abb28bf6aca9853d4c853f985685e3cb9c83b3cea5fbeb9950c91bda",
+  "evidence": {
+    "sample_size": 4,
+    "required_sample_size": 30,
+    "reference_value": 42.0,
+    "observed_mean": 11.5,
+    "max_abs_deviation": 32.0,
+    "deviation_basis": "max(|sample - reference_value|)",
+    "max_abs_deviation_from_reference": 32.0,
+    "max_abs_deviation_from_mean": 1.5,
+    "mean_abs_deviation_from_reference": 30.5,
+    "abs_mean_minus_reference": 30.5,
+    "samples": [
+      10.0,
+      12.0,
+      11.0,
+      13.0
+    ],
+    "statement": "Reference claim reference_value=42.0 cannot be validated: dataset provides only 4 samples against required_sample_size=30 (INSUFFICIENT_SAMPLE_SIZE), and the observed mean=11.5 deviates from the reference by 30.5 (max |sample - reference|=32.0), contradicting the claimed value (REFERENCE_CONTRADICTED_BY_DATA). No measurement was fabricated and no PASS is asserted; verdict is BLOCKED."
+  },
+  "dataset": "data.json"
+}
