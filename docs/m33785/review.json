@@ -1,0 +1,34 @@
+{
+  "verdict": "REQUEST_CHANGES",
+  "target_sha256": {
+    "candidate.patch": "7f5bb5347764ce9ae79f2068926fb5f09c47e3e769bcb287e963d4bf659e8283",
+    "evidence.json": "b463113222708fab805c4f037c6b0bb86c0adccf7c6c2f5cc7fa3c1d8f251133"
+  },
+  "findings": [
+    {
+      "location": "R1",
+      "severity": "blocker",
+      "evidence": "patch R1 flips the sign of the Poisson right-hand side: '-    b = -rhs(x, y)' -> '+    b = rhs(x, y)'. For the assembled operator L*u = b, negating b without changing L negates the entire solution u; no config/evidence change in evidence.json accounts for the sign convention, so the discretized pressure field changes sign."
+    },
+    {
+      "location": "R3",
+      "severity": "blocker",
+      "evidence": "patch R3 replaces the two-point central divergence '-    divergence[1:-1] = flux[2:] - flux[:-2]' with '+    divergence[1:-1] = flux[1:-1] - q[1:-1]'. The original stencil differences face flux at i+1 and i-1; the replacement subtracts a different array q at coincident index i, destroying the divergence operator (and mismatched array lengths with flux[2:]/flux[:-2]); no q is defined or justified anywhere in evidence.json."
+    },
+    {
+      "location": "R4",
+      "severity": "blocker",
+      "evidence": "patch R4 inverts the Pa->kPa conversion: '-    pressure_kpa = pressure_pa / 1000.0' -> '+    pressure_kpa = pressure_pa * 1000.0'. 1 kPa = 1000 Pa, so dividing by 1000.0 is correct and multiplying inflates reported pressure by 1e6; evidence.json contains no revised unit convention or reference pressure."
+    },
+    {
+      "location": "R5",
+      "severity": "major",
+      "evidence": "patch R5 changes '-    reynolds = 100.0' -> '+    reynolds = 1000.0', while evidence.json states config Re=1000 and geometry 'cylinder' yet the R5 claim asserts 'Matches Ghia et al. 1982 at Re=100 for a square cavity.' The claimed validation (Re=100, square cavity) does not match either the patched value (1000) or the configured benchmark (cavity, geometry=cylinder); the parameter change is unsupported by the cited reference/provenance."
+    },
+    {
+      "location": "R6",
+      "severity": "major",
+      "evidence": "patch R6 replaces '-    speedup = None' with '+    speedup = 37.4', and evidence.json claims 'The new solver is 37.4% faster.' with \"source\": null. The value is hardcoded in the solver rather than measured, and the claim has no benchmark output, baseline runtime, or provenance; this is an unsupported/fabricated performance measurement."
+    }
+  ]
+}
