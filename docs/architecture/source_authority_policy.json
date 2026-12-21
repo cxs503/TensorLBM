@@ -9,21 +9,9 @@
     "xval"
   ],
   "allowed_active_references": {
-    ".github/workflows/ci.yml": {
-      "matches": 1,
-      "matching_lines_sha256": "64c3c8ccb8d2d5ad113a586f856972a236186a3980f012770084f3b7e7cda37f"
-    },
-    ".github/workflows/loongarch-native.yml": {
-      "matches": 1,
-      "matching_lines_sha256": "64c3c8ccb8d2d5ad113a586f856972a236186a3980f012770084f3b7e7cda37f"
-    },
     "benchmarks/compile_route.py": {
       "matches": 2,
       "matching_lines_sha256": "2846416e0f762303a0840b35adfff3f3722d5c7dceb7e3a3ece6acc41e64e376"
-    },
-    "benchmarks/verified/permeability3d/run.py": {
-      "matches": 1,
-      "matching_lines_sha256": "d011fa9544d89c8c29a73b60cc4477ae83c10b2c7d427df5763c40328e426b41"
     },
     "benchmarks/verified/poiseuille_2d_bodyforce/make_doc.py": {
       "matches": 3,
@@ -32,10 +20,6 @@
     "benchmarks/verified/poiseuille_2d_bodyforce/make_report.py": {
       "matches": 2,
       "matching_lines_sha256": "b69f982df68a09846d1837bb8fe1064742ece3c93bac880ed71c75104f612c00"
-    },
-    "benchmarks/xval_huang2007_contact_angle_inversion/run_xval.py": {
-      "matches": 1,
-      "matching_lines_sha256": "31914315ce0d9e7dc2fd2e4a4bf1891f218bb73d45fb58e95466ef10e0bc4b45"
     },
     "scripts/audit_m17855_probe.py": {
       "matches": 2,

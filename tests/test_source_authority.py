@@ -34,7 +34,7 @@ class SourceAuthorityTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(data).hexdigest(), entry["candidate_sha256"])
         self.assertEqual(len(data), entry["candidate_bytes"])
         self.assertNotIn(entry["path"], policy["allowed_active_references"])
-        self.assertEqual(len(policy["allowed_active_references"]), 9)
+        self.assertEqual(len(policy["allowed_active_references"]), 5)
         self.assertNotIn(entry["old_source_path"], source)
         depth = entry["canonical_parent_depth"]
         self.assertEqual(path.resolve().parents[depth] / "src", ROOT / "src")
