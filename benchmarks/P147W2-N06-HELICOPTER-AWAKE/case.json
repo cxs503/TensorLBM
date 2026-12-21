@@ -1,0 +1,59 @@
+{
+  "schema": "tensorlbm.benchmark-case/v1",
+  "case_id": "P147W2-N06-HELICOPTER-AWAKE",
+  "node": "P147-W2-N06-HELICOPTER_AWAKE",
+  "mission_id": 34220,
+  "title": "Helicopter deck wind environment CFD verification: cube calibration + SFS2 CAP 437 margin matrix",
+  "physical_objective": "Establish a CFD verification surface for the helicopter deck wind environment and output local wake-field statistics for landing / personnel-safety assessment.",
+  "solver": {
+    "module": "tensorlbm.wind_load_lng.WindLoadSolver",
+    "velocity_set": "D3Q19",
+    "collision": "BGK + Smagorinsky (Cs configurable)",
+    "wall_treatment": "half-way bounce-back + log-law wall function (wall-modelled LES)",
+    "backend": "PyTorch CPU",
+    "statistics": "online mean + second-moment accumulation of the physical velocity field (real time-resolved TI, no placeholder)"
+  },
+  "cases": {
+    "cube_calibration": {
+      "criterion": "C1",
+      "geometry": "single cube, side 1.0 m, centre_height 2.5 sides (free stream)",
+      "reynolds_number": 20000,
+      "grid": "8 cells/side, domain 10 x 4 x 4 m, dx = 0.125 m",
+      "steps": 1200,
+      "average_from": 500,
+      "acceptance": "free-stream (incoming-flow) turbulence intensity TI <= 10 %",
+      "reference": "free-stream cube Cd ~ 1.05 (Castro & Robins 1977; Martinuzzi & Tropea 1998) — reported, not a pass criterion"
+    },
+    "sfs2_superstructure": {
+      "criterion": "C2",
+      "geometry": "SFS2 simplified frigate superstructure (Forrest & Owen 2010), helicopter deck aft at main-deck level",
+      "grid": "dx = 0.75 m, wind heading 0 deg (head wind)",
+      "freestream_ms": 15.0,
+      "steps": 800,
+      "average_from": 400,
+      "acceptance": "CAP 437 margin matrix emitted point-by-point (one record per deck grid point with x, y, u_mean, TI, zone, reason)"
+    },
+    "fail_closed_no_baseline": {
+      "criterion": "C3",
+      "ship_type": "UNKNOWN-TYPE (no baseline data)",
+      "acceptance": "every deck point graded Zone 3 (Red) with reason no_baseline_fail_closed — no safety claim without baseline data"
+    }
+  },
+  "cap437_zones": {
+    "1": "Green  — u_mean < 15 m/s and TI < 10 %  (unrestricted ops)",
+    "2": "Yellow — 15 <= u_mean < 20 m/s or 10 % <= TI < 15 %  (restricted ops)",
+    "3": "Red    — u_mean >= 20 m/s or TI >= 15 %  (ops prohibited)"
+  },
+  "reproduce": [
+    "PYTHONPATH=src python benchmarks/P147W2-N06-HELICOPTER-AWAKE/run.py --case cube",
+    "PYTHONPATH=src python benchmarks/P147W2-N06-HELICOPTER-AWAKE/run.py --case sfs2",
+    "PYTHONPATH=src python benchmarks/P147W2-N06-HELICOPTER-AWAKE/run.py --case failclosed",
+    "PYTHONPATH=src python benchmarks/P147W2-N06-HELICOPTER-AWAKE/run.py --case assemble"
+  ],
+  "artifacts": {
+    "results": "results.json",
+    "verdict": "verdict.json",
+    "figures": ["figures/cube_profile_ti.png", "figures/sfs2_deck_cap437.png"]
+  },
+  "tests": "tests/test_helicopter_deck_wind.py"
+}

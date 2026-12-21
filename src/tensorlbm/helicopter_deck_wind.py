@@ -556,3 +556,198 @@ def assess_grid_convergence(
         "f_fine": f_fine,
         "convergence_achieved": gci_fine <= 0.05,  # 5% threshold
     }
+
+
+# ---------------------------------------------------------------------------
+# P147-W2-N06: real turbulence statistics, fail-closed baselines, pointwise
+# CAP 437 margin matrix
+# ---------------------------------------------------------------------------
+
+__all__ += [
+    "turbulence_intensity_from_series",
+    "ShipTypeBaseline",
+    "fail_closed_grade",
+    "pointwise_margin_matrix",
+    "CAP437_LIMITS",
+]
+
+# CAP 437 zone limits (mean wind speed m/s, turbulence intensity %).
+# A point is graded to the *most restrictive* zone triggered by either
+# quantity.  Zone 3 (Red) = operations prohibited.
+CAP437_LIMITS = {
+    1: {"u_max_ms": 15.0, "ti_max_percent": 10.0},   # Green  (unrestricted)
+    2: {"u_max_ms": 20.0, "ti_max_percent": 15.0},   # Yellow (restricted)
+    3: {"u_max_ms": float("inf"), "ti_max_percent": float("inf")},  # Red
+}
+
+
+def turbulence_intensity_from_series(
+    u_series: np.ndarray,
+    u_mean: np.ndarray | None = None,
+) -> dict:
+    """Compute turbulence intensity from a time series of a velocity field.
+
+    Parameters
+    ----------
+    u_series : ndarray, shape (n_times, ...)
+        Time series of a velocity component (e.g. streamwise ``u``) in m/s.
+        The leading axis is time; the remaining axes are spatial.
+    u_mean : ndarray, shape (...), optional
+        Time-averaged field.  If ``None`` it is computed as the temporal
+        mean of ``u_series``.
+
+    Returns
+    -------
+    dict with keys
+        ``u_mean``      : ndarray (...)  time-averaged velocity (m/s)
+        ``u_rms``       : ndarray (...)  RMS of the fluctuation (m/s)
+        ``ti_percent``  : ndarray (...)  turbulence intensity (%)
+        ``n_samples``   : int            number of time samples used
+
+    Notes
+    -----
+    ``TI = u_rms / |u_mean| * 100``.  The denominator is clipped to ``1e-6``
+    to avoid division by zero in recirculation / separation regions where the
+    mean velocity vanishes; such points report a large (conservative) TI.
+    """
+    u_series = np.asarray(u_series, dtype=float)
+    if u_series.ndim < 2:
+        raise ValueError("u_series must have a leading time axis (ndim >= 2)")
+    n_samples = int(u_series.shape[0])
+    if u_mean is None:
+        u_mean = u_series.mean(axis=0)
+    u_mean = np.asarray(u_mean, dtype=float)
+    u_fluc = u_series - u_mean[None, ...]
+    u_rms = np.sqrt((u_fluc ** 2).mean(axis=0))
+    u_mean_safe = np.maximum(np.abs(u_mean), 1e-6)
+    ti_percent = 100.0 * u_rms / u_mean_safe
+    return {
+        "u_mean": u_mean,
+        "u_rms": u_rms,
+        "ti_percent": ti_percent,
+        "n_samples": n_samples,
+    }
+
+
+@dataclass(frozen=True)
+class ShipTypeBaseline:
+    """Baseline (experimental / validated) data for one ship type.
+
+    ``has_baseline`` is the fail-closed switch: when ``False`` (or the object
+    is ``None``) the ship type has *no* reference data and every deck point
+    must be graded Zone 3 (Red) — no safety claim is made.
+    """
+
+    ship_type: str
+    has_baseline: bool
+    source: str = ""
+    ti_reference_percent: float | None = None
+    u_mean_reference_ms: float | None = None
+
+    def to_dict(self) -> dict:
+        return {
+            "ship_type": self.ship_type,
+            "has_baseline": self.has_baseline,
+            "source": self.source,
+            "ti_reference_percent": self.ti_reference_percent,
+            "u_mean_reference_ms": self.u_mean_reference_ms,
+        }
+
+
+def fail_closed_grade(
+    baseline: ShipTypeBaseline | None,
+    u_mean_ms: float,
+    ti_percent: float,
+) -> tuple[int, str]:
+    """Grade one deck location with a fail-closed baseline policy.
+
+    Returns
+    -------
+    (zone, reason)
+        ``zone``   : 1 (Green), 2 (Yellow) or 3 (Red)
+        ``reason`` : ``"no_baseline_fail_closed"`` when the ship type has no
+                     baseline data (always Zone 3), ``"invalid_data_fail_closed"``
+                     for non-finite inputs, else ``"graded"``.
+    """
+    if baseline is None or not baseline.has_baseline:
+        return 3, "no_baseline_fail_closed"
+    if not (np.isfinite(u_mean_ms) and np.isfinite(ti_percent)):
+        return 3, "invalid_data_fail_closed"
+    return grade_deck_location(float(u_mean_ms), float(ti_percent)), "graded"
+
+
+def pointwise_margin_matrix(
+    statistics: DeckWindStatistics,
+    *,
+    fail_closed: bool = True,
+    baseline: ShipTypeBaseline | None = None,
+) -> dict:
+    """Build the CAP 437 margin matrix as a point-by-point table.
+
+    Every deck grid point is emitted as one record carrying its coordinates,
+    the local mean wind speed, the local turbulence intensity, the assigned
+    zone and the grading reason.  This is the machine-checkable artefact for
+    acceptance criterion C2 (逐点位出表).
+
+    Parameters
+    ----------
+    statistics : DeckWindStatistics
+        Deck wind statistics (mean speed + TI fields).
+    fail_closed : bool
+        When ``True`` (default) non-finite data is graded Zone 3.
+    baseline : ShipTypeBaseline | None
+        Baseline data for the ship type.  When ``None`` or
+        ``has_baseline`` is ``False`` the whole matrix is fail-closed to
+        Zone 3 (acceptance criterion C3).
+
+    Returns
+    -------
+    dict with keys
+        ``zone_matrix``    : ndarray (ny, nx) int zone codes
+        ``points``         : list[dict] one record per deck grid point
+        ``zone_counts``    : dict zone -> count
+        ``zone_fractions`` : dict zone -> area fraction
+        ``n_points``       : int
+    """
+    u = np.asarray(statistics.u_mean_ms, dtype=float)
+    ti = np.asarray(statistics.ti_percent, dtype=float)
+    if u.shape != ti.shape:
+        raise ValueError("u_mean_ms and ti_percent must share a shape")
+    ny, nx = u.shape
+
+    zone_matrix = np.zeros((ny, nx), dtype=int)
+    points: list[dict] = []
+    for i in range(ny):
+        for j in range(nx):
+            u_val = float(u[i, j])
+            ti_val = float(ti[i, j])
+            x_val = float(statistics.x_coords_m[j])
+            y_val = float(statistics.y_coords_m[i])
+            if baseline is not None and not baseline.has_baseline:
+                zone, reason = 3, "no_baseline_fail_closed"
+            elif not (np.isfinite(u_val) and np.isfinite(ti_val)):
+                if fail_closed:
+                    zone, reason = 3, "invalid_data_fail_closed"
+                else:
+                    zone, reason = 0, "invalid_data"
+            else:
+                zone, reason = grade_deck_location(u_val, ti_val), "graded"
+            zone_matrix[i, j] = zone
+            points.append({
+                "x_m": x_val,
+                "y_m": y_val,
+                "u_mean_ms": u_val,
+                "ti_percent": ti_val,
+                "zone": int(zone),
+                "reason": reason,
+            })
+
+    counts = {z: int(np.sum(zone_matrix == z)) for z in (1, 2, 3)}
+    total = zone_matrix.size
+    return {
+        "zone_matrix": zone_matrix,
+        "points": points,
+        "zone_counts": counts,
+        "zone_fractions": {z: c / total for z, c in counts.items()},
+        "n_points": int(total),
+    }
