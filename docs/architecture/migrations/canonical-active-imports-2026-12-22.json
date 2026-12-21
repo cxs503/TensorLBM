@@ -141,6 +141,11 @@
   },
   "validation": [
     {
+      "command": "python -m ruff format --check tests/test_canonical_source_imports.py tests/test_vof_channel_pressure_gate.py",
+      "result": "PASS_LOCAL_RUFF_0_15_0",
+      "scope": "new guard and absorbed main formatting regression only"
+    },
+    {
       "command": "python -m pytest -q tests/test_canonical_source_imports.py",
       "result": "PENDING_EXACT_HEAD_CI",
       "scope": "static active-tree import ownership"
@@ -155,5 +160,19 @@
       "result": "PENDING_EXACT_HEAD_CI",
       "scope": "repository governance"
     }
-  ]
+  ],
+  "concurrent_main_lint_repair": {
+    "source_pr": 3672,
+    "superseded_pr": 3678,
+    "path": "tests/test_vof_channel_pressure_gate.py",
+    "original_git_blob": "0a461a525f86f7724752ca84e30094862339f8e5",
+    "original_sha256": "3e09430af0683644cb2824149788b5e5d0d015e1a042ac39e24b4690a12a7679",
+    "candidate_git_blob": "acacd2d4a0c6cee9b1df2680139ee460d22ed808",
+    "candidate_sha256": "42fed8fa8d5891f096a88d6e32748b3394e83b181d324e2d51200f9e8c3aa031",
+    "formatter": "ruff 0.15.0",
+    "full_ast_unchanged": true,
+    "numerical_algorithm_changed": false,
+    "assertion_changed": false,
+    "note": "Absorbed the exact format-only repair from draft PR #3678 so this batch does not duplicate the main lint regression."
+  }
 }
