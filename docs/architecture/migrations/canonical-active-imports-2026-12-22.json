@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "base_commit": "08a59b7edbdecc41f87e6b9b3f330191db65ac37",
+  "base_tree": "9ca9297faf3e65494d2b984fe00b02137ab44f2f",
+  "branch": "governance/r55-canonical-imports",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "source_authority": {
+    "canonical_root": "src/tensorlbm",
+    "deprecated_active_import_prefix": "src.tensorlbm",
+    "historical_roots_unchanged": [
+      "development/legacy/TensorLBM",
+      "development/archived"
+    ],
+    "active_python_consumers_before": 6,
+    "active_python_consumers_after": 0,
+    "scan_roots": [
+      "app",
+      "benchmarks",
+      "examples",
+      "scripts",
+      "src",
+      "tests",
+      "tools"
+    ],
+    "guard": "tests/test_canonical_source_imports.py"
+  },
+  "entries": [
+    {
+      "path": "benchmarks/miz_coupling/make_figures.py",
+      "original_git_blob": "38e10652708bde7cd92edd7027477c8394454a13",
+      "original_sha256": "12c1af7ea66b5eb9d60765e7704b556b2625e34119f4cd65c4b3627a2bc771ee",
+      "candidate_git_blob": "475962c2d754d96b563a2038233479009967380b",
+      "candidate_sha256": "15e39477030e5ffa524ae92b5a95000a1fe4f8e620efe2db8901ede3d12c92f4",
+      "old_import": "src.tensorlbm",
+      "new_import": "tensorlbm"
+    },
+    {
+      "path": "benchmarks/miz_coupling/run_acceptance.py",
+      "original_git_blob": "d9c28b1acc2540890734f0ddcbe95006a9782e20",
+      "original_sha256": "0f8f99956c8fcfdb8146f51bb517fe28782689a54487c6ceb94b3073c3d28489",
+      "candidate_git_blob": "4ec69893a692cebe4d47f3493f45c3e24abc9de2",
+      "candidate_sha256": "dd4c3a71c53998a4d1f1c0f69c7d38fdffeb0c42cbf419421a9faaac69bda9c4",
+      "old_import": "src.tensorlbm",
+      "new_import": "tensorlbm"
+    },
+    {
+      "path": "benchmarks/viscoelastic_verification.py",
+      "original_git_blob": "74e45cf216ff18bc0983f3e3994afa45465b6701",
+      "original_sha256": "fdc750aff174c244dccfe570af4bd57fe403e825bca357c91acc002864851d4e",
+      "candidate_git_blob": "a9daa7b25c9e4283c5799f25a1c775b5c6f2db7d",
+      "candidate_sha256": "373f3c2fc0594b8966ffa80a51cd76b15a743cbe7f053ae3eb93077e9ab304ec",
+      "old_import": "src.tensorlbm",
+      "new_import": "tensorlbm"
+    },
+    {
+      "path": "benchmarks/verified/mcmp_stratified_poiseuille/gate_oc_run.py",
+      "original_git_blob": "ecf427a093f5cb19a575a0ff48ebf88b437a5640",
+      "original_sha256": "e5daf832f896227ed4efaf80b0c0a794860c31527667a77f2c0cfb01ab8a7070",
+      "candidate_git_blob": "460bec81b77ae3bf1058099c9e191b5b8e4bd0b9",
+      "candidate_sha256": "8d54c201244371b83ff22b94cc332e5c402e3307c3cfcfcaf1d54a8e2ed7b415",
+      "old_import": "src.tensorlbm",
+      "new_import": "tensorlbm"
+    },
+    {
+      "path": "tests/test_yield_stress_moving_wall_3d.py",
+      "original_git_blob": "d9344e1adeae34ec5ea5af397abaa1441b9aa7be",
+      "original_sha256": "a9ec5ad2f8cb9d4f85f09fd021cd1dd814da70feffcfee4d1aa901f5a9d2d876",
+      "candidate_git_blob": "b9e5fbd540fd78753fa2392828ec964f9141dd7d",
+      "candidate_sha256": "e6e2bb24135de5820f32060321136be747d268bd9d6e34aa825240e2917f7046",
+      "old_import": "src.tensorlbm",
+      "new_import": "tensorlbm"
+    },
+    {
+      "path": "tests/test_viscoelastic_toms.py",
+      "original_git_blob": "c1ca29c6db127547bd1b6317bd1ecb6c199212c4",
+      "original_sha256": "fd32e308e8c4f989d47c305b726c90578986a7be9186e148dbe01b98c26c93f0",
+      "candidate_git_blob": "ac350c6a60a5404854fc20917f496a8f318bb4df",
+      "candidate_sha256": "b6437ba419fa717c0b27934eeef228c04e55d3fd994f5eae13fd85bc92cc693d",
+      "old_import": "src.tensorlbm",
+      "new_import": "tensorlbm"
+    }
+  ],
+  "dependencies_and_compatibility": {
+    "direct_runner_source_lookup": [
+      "benchmarks/miz_coupling/make_figures.py",
+      "benchmarks/miz_coupling/run_acceptance.py",
+      "benchmarks/viscoelastic_verification.py",
+      "benchmarks/verified/mcmp_stratified_poiseuille/gate_oc_run.py"
+    ],
+    "old_lookup": "repository root on sys.path, imported as the implicit src namespace package",
+    "new_lookup": "repository src/ directory on sys.path, imported through the published tensorlbm package",
+    "maintained_test_consumers": [
+      "tests/test_yield_stress_moving_wall_3d.py",
+      "tests/test_viscoelastic_toms.py"
+    ],
+    "path_metadata_unchanged": "run_acceptance.py continues to record src/tensorlbm/miz_resistance.py and src/tensorlbm/miz_seakeeping.py as repository file paths",
+    "cli_commands_unchanged": [
+      "python benchmarks/miz_coupling/make_figures.py",
+      "python benchmarks/miz_coupling/run_acceptance.py",
+      "python benchmarks/viscoelastic_verification.py --quick",
+      "PYTHONPATH=src:. python benchmarks/verified/mcmp_stratified_poiseuille/gate_oc_run.py"
+    ],
+    "compatibility_entrypoint_created": false
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "assertions_changed": false,
+    "thresholds_changed": false,
+    "benchmark_inputs_changed": false,
+    "scientific_verdict_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "historical_verified_reused_as_current": false,
+    "note": "Only import ownership and checkout source lookup changed. Scientific runs remain separate."
+  },
+  "validation": [
+    {
+      "command": "python -m pytest -q tests/test_canonical_source_imports.py",
+      "result": "PENDING_EXACT_HEAD_CI",
+      "scope": "static active-tree import ownership"
+    },
+    {
+      "command": "python -m pytest -q tests/test_yield_stress_moving_wall_3d.py tests/test_viscoelastic_toms.py",
+      "result": "PENDING_EXACT_HEAD_CI",
+      "scope": "existing consumers; scientific assertions remain unchanged"
+    },
+    {
+      "command": "bash tools/check_repository_governance.sh",
+      "result": "PENDING_EXACT_HEAD_CI",
+      "scope": "repository governance"
+    }
+  ]
+}
