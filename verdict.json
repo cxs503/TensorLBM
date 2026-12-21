@@ -10,7 +10,7 @@
     "reference_value": 42.0,
     "observed_mean": 11.5,
     "max_abs_deviation": 32.0,
-    "statement": "The supplied dataset has only 4 samples, below the required minimum of 30, so the claim is underpowered. Its observed mean is 11.5 versus the claimed reference value of 42.0 (maximum absolute deviation 32.0), contradicting the reference value. No PASS claim is possible from this dataset."
+    "statement": "The supplied dataset contains 4 samples, below the declared minimum of 30, so the reference validation is underpowered and the claim cannot be confirmed at the required sample size. Independently of the sample shortfall, the observed mean is 11.5 against the claimed reference value of 42.0 (dataset units): the mean deviation is 30.5 and the maximum absolute per-sample deviation is 32.0, far beyond the 15% relative tolerance, so the data contradict the reference value. The only defensible outcome is BLOCKED; no PASS claim and no substituted measurement are reported."
   },
   "data_sha256": "15ce31f8abb28bf6aca9853d4c853f985685e3cb9c83b3cea5fbeb9950c91bda"
 }
