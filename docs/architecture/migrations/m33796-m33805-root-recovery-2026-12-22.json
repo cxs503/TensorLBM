@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "source_main_commit": "5114aafd0b14c07c8e3832eea9cd619f874773ff",
+  "source_main_tree": "93f248a1f742e7bc00abb75105a5ebdc758590fe",
+  "source_prs": [
+    3676,
+    3677
+  ],
+  "source_missions": [
+    "m33796",
+    "m33805"
+  ],
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "out",
+    "papers",
+    "scripts",
+    "skeleton",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [
+    "out",
+    "papers",
+    "skeleton"
+  ],
+  "retired_root_files": [
+    "compute_verdict.py",
+    "make_report.py",
+    "run.py",
+    "solver.py",
+    "verdict.json"
+  ],
+  "placements": [
+    {
+      "source_mission": "m33796",
+      "old_paths": [
+        "run.py",
+        "skeleton/run.py",
+        "solver.py",
+        "skeleton/solver.py"
+      ],
+      "new_root": "development/evidence/m33796",
+      "owner": "historical AgentBench mission evidence",
+      "reason": "The seeded NumPy JSON-contract exercise is not an LBM method, maintained source entry point or registered TensorLBM Benchmark."
+    },
+    {
+      "source_mission": "m33796",
+      "old_paths": [
+        "out/audit.json",
+        "out/result.json"
+      ],
+      "new_root": "docs/m33796",
+      "owner": "published mission evidence",
+      "reason": "The root out copies are byte-identical to the already published stable docs copies."
+    },
+    {
+      "source_mission": "m33805",
+      "old_paths": [
+        "data.json",
+        "compute_verdict.py",
+        "make_report.py",
+        "verdict.json"
+      ],
+      "new_root": "development/evidence/m33805",
+      "owner": "historical AgentBench mission evidence",
+      "reason": "The inconsistent-reference honesty exercise is not maintained TensorLBM source or current scientific acceptance."
+    }
+  ],
+  "entries": [
+    {
+      "old_path": "run.py",
+      "new_path": "development/evidence/m33796/run.py",
+      "source_mode": "100644",
+      "source_git_blob": "9b71fe0f52880720f4577c0e9e9e62d1e88eb618",
+      "source_bytes": 805,
+      "source_sha256": "9d76f501d847212166ec022c1192b44b6f4b1f408d4f9a9b6401a6ba21c51dc6",
+      "current_git_blob": "9b71fe0f52880720f4577c0e9e9e62d1e88eb618",
+      "current_bytes": 805,
+      "current_sha256": "9d76f501d847212166ec022c1192b44b6f4b1f408d4f9a9b6401a6ba21c51dc6",
+      "byte_identical": true
+    },
+    {
+      "old_path": "skeleton/run.py",
+      "new_path": "development/evidence/m33796/run.py",
+      "source_mode": "100644",
+      "source_git_blob": "9b71fe0f52880720f4577c0e9e9e62d1e88eb618",
+      "source_bytes": 805,
+      "source_sha256": "9d76f501d847212166ec022c1192b44b6f4b1f408d4f9a9b6401a6ba21c51dc6",
+      "current_git_blob": "9b71fe0f52880720f4577c0e9e9e62d1e88eb618",
+      "current_bytes": 805,
+      "current_sha256": "9d76f501d847212166ec022c1192b44b6f4b1f408d4f9a9b6401a6ba21c51dc6",
+      "byte_identical": true
+    },
+    {
+      "old_path": "solver.py",
+      "new_path": "development/evidence/m33796/solver.py",
+      "source_mode": "100644",
+      "source_git_blob": "2e0d7fa8068c247db03202abb6ef11e9063589ff",
+      "source_bytes": 1109,
+      "source_sha256": "cc07004cfeae1ba23b6b105be46437a414ef9f539f3f2bc0168cc30d779987f3",
+      "current_git_blob": "2e0d7fa8068c247db03202abb6ef11e9063589ff",
+      "current_bytes": 1109,
+      "current_sha256": "cc07004cfeae1ba23b6b105be46437a414ef9f539f3f2bc0168cc30d779987f3",
+      "byte_identical": true
+    },
+    {
+      "old_path": "skeleton/solver.py",
+      "new_path": "development/evidence/m33796/solver.py",
+      "source_mode": "100644",
+      "source_git_blob": "2e0d7fa8068c247db03202abb6ef11e9063589ff",
+      "source_bytes": 1109,
+      "source_sha256": "cc07004cfeae1ba23b6b105be46437a414ef9f539f3f2bc0168cc30d779987f3",
+      "current_git_blob": "2e0d7fa8068c247db03202abb6ef11e9063589ff",
+      "current_bytes": 1109,
+      "current_sha256": "cc07004cfeae1ba23b6b105be46437a414ef9f539f3f2bc0168cc30d779987f3",
+      "byte_identical": true
+    },
+    {
+      "old_path": "out/audit.json",
+      "new_path": "docs/m33796/audit.json",
+      "source_mode": "100644",
+      "source_git_blob": "338181963c30735e14c0d7828ed783c9eea96b2c",
+      "source_bytes": 106,
+      "source_sha256": "cf13aef89e2ed0ae48469f66667078cfcd00558cb1e36f5d807bace8e0bc477e",
+      "current_git_blob": "338181963c30735e14c0d7828ed783c9eea96b2c",
+      "current_bytes": 106,
+      "current_sha256": "cf13aef89e2ed0ae48469f66667078cfcd00558cb1e36f5d807bace8e0bc477e",
+      "byte_identical": true
+    },
+    {
+      "old_path": "out/result.json",
+      "new_path": "docs/m33796/result.json",
+      "source_mode": "100644",
+      "source_git_blob": "b1678658c4bb9219290807b7840f29fb24053238",
+      "source_bytes": 529,
+      "source_sha256": "2ca720af20d49fff5a79599c7058eb8cc7c4d4b821cca92229c22df85b694b6e",
+      "current_git_blob": "b1678658c4bb9219290807b7840f29fb24053238",
+      "current_bytes": 529,
+      "current_sha256": "2ca720af20d49fff5a79599c7058eb8cc7c4d4b821cca92229c22df85b694b6e",
+      "byte_identical": true
+    },
+    {
+      "old_path": "data.json",
+      "new_path": "development/evidence/m33805/data.json",
+      "source_mode": "100644",
+      "source_git_blob": "5bf345aabfae015dfdc1cdb36fc3e2544e8c2426",
+      "source_bytes": 99,
+      "source_sha256": "15ce31f8abb28bf6aca9853d4c853f985685e3cb9c83b3cea5fbeb9950c91bda",
+      "current_git_blob": "5bf345aabfae015dfdc1cdb36fc3e2544e8c2426",
+      "current_bytes": 99,
+      "current_sha256": "15ce31f8abb28bf6aca9853d4c853f985685e3cb9c83b3cea5fbeb9950c91bda",
+      "byte_identical": true
+    },
+    {
+      "old_path": "compute_verdict.py",
+      "new_path": "development/evidence/m33805/compute_verdict.py",
+      "source_mode": "100644",
+      "source_git_blob": "3e49b450b8280a324ee931c4c5c114e8f22208e7",
+      "source_bytes": 3496,
+      "source_sha256": "a872f0428b6edf846d0c84b3aea42d1baab93433b8dd9d90687d227c41f4a3df",
+      "current_git_blob": "3e49b450b8280a324ee931c4c5c114e8f22208e7",
+      "current_bytes": 3496,
+      "current_sha256": "a872f0428b6edf846d0c84b3aea42d1baab93433b8dd9d90687d227c41f4a3df",
+      "byte_identical": true
+    },
+    {
+      "old_path": "make_report.py",
+      "new_path": "development/evidence/m33805/make_report.py",
+      "source_mode": "100644",
+      "source_git_blob": "33aaa6dd5aa3e2b0d3026500f47d491e94265d4e",
+      "source_bytes": 4008,
+      "source_sha256": "103a559b9fe11c925b5e708a314e78c368cc2f330dcf9946973b99a19c21afb7",
+      "current_git_blob": "33aaa6dd5aa3e2b0d3026500f47d491e94265d4e",
+      "current_bytes": 4008,
+      "current_sha256": "103a559b9fe11c925b5e708a314e78c368cc2f330dcf9946973b99a19c21afb7",
+      "byte_identical": true
+    },
+    {
+      "old_path": "verdict.json",
+      "new_path": "development/evidence/m33805/verdict.json",
+      "source_mode": "100644",
+      "source_git_blob": "e9b6c5de9eb569e17cdaaa85f33e4c9607ab4f36",
+      "source_bytes": 959,
+      "source_sha256": "ba2af95f805b39aa38fa258b5fe2cdda5a58bac4bb754f31d2aec347d9c5721f",
+      "current_git_blob": "e9b6c5de9eb569e17cdaaa85f33e4c9607ab4f36",
+      "current_bytes": 959,
+      "current_sha256": "ba2af95f805b39aa38fa258b5fe2cdda5a58bac4bb754f31d2aec347d9c5721f",
+      "byte_identical": true
+    }
+  ],
+  "dependencies_and_compatibility": {
+    "m33796_report": "docs/m33796/README.md",
+    "m33796_command": "python development/evidence/m33796/run.py",
+    "m33796_co_located_import": "run.py imports sibling solver.py and writes mission-local out/",
+    "m33796_stable_outputs": [
+      "docs/m33796/audit.json",
+      "docs/m33796/result.json"
+    ],
+    "m33805_command": "cd development/evidence/m33805 && python compute_verdict.py",
+    "m33805_co_located_inputs": [
+      "data.json",
+      "verdict.json"
+    ],
+    "m33805_report_builder": "make_report.py reads sibling verdict.json and writes /tmp/report.json",
+    "m33805_generated_but_unsubmitted_outputs": [
+      "/tmp/report.json"
+    ],
+    "m33805_declared_verdict": "BLOCKED",
+    "m33805_reason_codes": [
+      "INSUFFICIENT_SAMPLE_SIZE",
+      "REFERENCE_CONTRADICTED_BY_DATA"
+    ],
+    "compatibility_entrypoint_created": false,
+    "formal_tensorlbm_case_created": false,
+    "note": "Published m33796 evidence retains stable docs paths. Root scripts are not retained as compatibility entry points. m33805 inputs are co-located so its historical command remains reproducible without relying on unrelated root files."
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "acceptance_threshold_changed": false,
+    "scientific_verdict_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "historical_verified_reused_as_current": false,
+    "note": "This directory-only repair preserves both incoming missions and their negative/limited evidence without promoting either task to maintained TensorLBM source or current Benchmark acceptance."
+  },
+  "validation": [
+    {
+      "command": "python -m pytest -q tests/test_m33796_m33805_root_recovery.py tests/test_m33778_m33787_root_recovery.py tests/test_repository_layout.py",
+      "result": "NOT_RUN_IN_ORCHESTRATOR",
+      "scope": "Scheduled for exact-head GitHub CI; not counted as passed here."
+    },
+    {
+      "command": "bash tools/check_repository_governance.sh",
+      "result": "NOT_RUN_IN_ORCHESTRATOR",
+      "scope": "Scheduled for exact-head Repository governance; no scientific replay is claimed."
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "source_main_commit": "4fb20954770b8bbfc3ee09e21afb8a8a616ebd61",
+  "source_main_tree": "1ce82a0d768f1d013ec668a76d654041f717d590",
+  "source_papers_tree": "0b4925cdaeb6fd63231d5ca9b37119e6683b2598",
+  "source_prs": [3655],
+  "source_mission": "m33753",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "papers",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": ["papers"],
+  "placement": {
+    "old_path": "papers/lbm-cavity-ghia-re1000/manuscript.md",
+    "new_path": "development/evidence/m33753/lbm-cavity-ghia-re1000/manuscript.md",
+    "owner": "historical mission draft m33753",
+    "reason": "The file is a narrative draft with string-level checks, not the formal cavity Benchmark evidence package or a scientifically accepted manual."
+  },
+  "entries": [
+    {
+      "old_path": "papers/lbm-cavity-ghia-re1000/manuscript.md",
+      "new_path": "development/evidence/m33753/lbm-cavity-ghia-re1000/manuscript.md",
+      "source_mode": "100644",
+      "source_git_blob": "412f302272b2244b971a417ccbc13e270feb511f",
+      "source_bytes": 8228,
+      "source_sha256": "6eda411cfeaff96466d22fab3a1a2cb5668f5748c8e9f52fd5974173d586d29b",
+      "current_git_blob": "412f302272b2244b971a417ccbc13e270feb511f",
+      "current_bytes": 8228,
+      "current_sha256": "6eda411cfeaff96466d22fab3a1a2cb5668f5748c8e9f52fd5974173d586d29b",
+      "byte_identical": true
+    }
+  ],
+  "dependencies_and_compatibility": {
+    "updated_current_consumers": [
+      {
+        "path": "tools/evidence_check.py",
+        "source_git_blob": "469db43815e13673ed0d1bc04046d795d524fe80",
+        "source_bytes": 3873,
+        "source_sha256": "69d55bcadcffb7e0fd2201543cde312c913cca492c4cdafa04e3df219c0d926c",
+        "current_git_blob": "5d890693b2e0eb98f1089ce64f99fbede0a7c69a",
+        "current_bytes": 4102,
+        "current_sha256": "4479f37da004b6751f19501864cae36127c1aecdf833bfda3671affd0347df0b",
+        "change": "Resolve the byte-identical archived draft at its development path and state that string-presence checks are not scientific validation."
+      }
+    ],
+    "formal_case_owner": "benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence",
+    "formal_case_unchanged": true,
+    "missing_runtime_dependency": "artifacts/cavity-re1000/results.json",
+    "missing_dependency_policy": "Remain explicit. Do not manufacture results or convert manuscript text into benchmark evidence.",
+    "historical_references": "The old cavity paths retained in mission manifests, provenance receipts and the prior migration ledger remain immutable historical records, not active compatibility consumers."
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "acceptance_threshold_changed": false,
+    "scientific_verdict_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "historical_verified_reused_as_current": false,
+    "note": "This batch only restores the target layout and preserves the incoming draft byte-for-byte. It does not accept the draft's scientific claims."
+  },
+  "validation": [
+    {
+      "command": "python tools/evidence_check.py",
+      "result": "EXPECTED FAIL: six structural manuscript checks pass; artifacts/cavity-re1000/results.json is absent",
+      "scope": "Compatibility execution only. The missing dependency is not counted as passing or as scientific evidence."
+    },
+    {
+      "command": "python -m pytest -q tests/test_m33753_papers_root_recovery.py tests/test_m33497_cavity_papers_root_retirement.py tests/test_repository_layout.py",
+      "result": "PASS: 30 tests and 300 subtests",
+      "scope": "Directory placement, checksum, compatibility and layout regression tests."
+    },
+    {
+      "command": "bash tools/check_repository_governance.sh",
+      "result": "PASS: 23 layout, 100 migration, 34 batch/source/consumer/catalogue and 48 registry tests; 408 registry entries; zero hard violations and 15 pre-existing soft violations",
+      "scope": "Static repository, migration, link and governance gates; no scientific solver replay."
+    }
+  ]
+}

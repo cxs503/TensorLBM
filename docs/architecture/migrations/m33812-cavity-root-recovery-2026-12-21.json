@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "source_main_commit": "f27d333bbaeded62c92a0c9b913cb5ccfcf2cae0",
+  "source_main_tree": "50bb4231749cb8d1d506785b7fa01383be97591b",
+  "source_prs": [3671],
+  "source_missions": ["m33812"],
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "papers",
+    "scripts",
+    "skeleton",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": ["papers", "skeleton"],
+  "retired_root_files": ["run.py", "solver.py"],
+  "placement": {
+    "new_root": "development/evidence/m33812",
+    "owner": "historical mission evidence",
+    "reason": "The submitted MAC finite-difference cavity solver is not an LBM implementation, not src/tensorlbm source, and not a registered TensorLBM Benchmark."
+  },
+  "entries": [
+    {
+      "old_path": "run.py",
+      "new_path": "development/evidence/m33812/run.py",
+      "source_mode": "100644",
+      "source_git_blob": "3a9c5a06dcd083ae0135505998ca29f8822c6ede",
+      "source_bytes": 1810,
+      "source_sha256": "54a3a872096000805d2e8cbfdef10f063ece73c425b6352ce9e69b783830a9de",
+      "current_git_blob": "3a9c5a06dcd083ae0135505998ca29f8822c6ede",
+      "current_bytes": 1810,
+      "current_sha256": "54a3a872096000805d2e8cbfdef10f063ece73c425b6352ce9e69b783830a9de",
+      "byte_identical": true
+    },
+    {
+      "old_path": "solver.py",
+      "new_path": "development/evidence/m33812/solver.py",
+      "source_mode": "100644",
+      "source_git_blob": "afd8464402232b65cb999c18c7d7a07ffe79a3c7",
+      "source_bytes": 5990,
+      "source_sha256": "061f27e8fe4fd19ae9f16f4ba63a2a3defae26b08c8e47efe321b6649ee168b5",
+      "current_git_blob": "afd8464402232b65cb999c18c7d7a07ffe79a3c7",
+      "current_bytes": 5990,
+      "current_sha256": "061f27e8fe4fd19ae9f16f4ba63a2a3defae26b08c8e47efe321b6649ee168b5",
+      "byte_identical": true
+    },
+    {
+      "old_path": "skeleton/ghia.json",
+      "new_path": "development/evidence/m33812/ghia.json",
+      "source_mode": "100644",
+      "source_git_blob": "e03b5defe31df96f1117446064516edbc47da3bf",
+      "source_bytes": 517,
+      "source_sha256": "a64778ea959c9208a90cc97cb8f3949c38173fbc0c47ad56a99c2f1da097c044",
+      "current_git_blob": "e03b5defe31df96f1117446064516edbc47da3bf",
+      "current_bytes": 517,
+      "current_sha256": "a64778ea959c9208a90cc97cb8f3949c38173fbc0c47ad56a99c2f1da097c044",
+      "byte_identical": true
+    }
+  ],
+  "dependencies_and_compatibility": {
+    "co_located_import": "development/evidence/m33812/run.py imports sibling solver.py",
+    "runtime_dependencies": ["numpy", "scipy.fft"],
+    "generated_but_unsubmitted_outputs": [
+      "fields.npz",
+      "result.json",
+      "convergence.json",
+      "report.md"
+    ],
+    "reference_file_consumer": "No tracked m33812 file reads ghia.json; run.py leaves finest_max_deviation null.",
+    "compatibility_entrypoint_created": false,
+    "formal_tensorlbm_case_created": false,
+    "prior_versions_preserved": "The earlier m33767 run.py and solver.py versions remain separately pinned by their own ledger; the reused root paths do not overwrite that mission identity."
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "acceptance_threshold_changed": false,
+    "scientific_verdict_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "historical_verified_reused_as_current": false,
+    "note": "This is a repository-boundary repair. The incoming finite-difference cavity code and reference table are preserved without execution or promotion to maintained TensorLBM source or Benchmark evidence."
+  },
+  "validation": [
+    {
+      "command": "python -m pytest -q tests/test_m33812_cavity_root_recovery.py tests/test_m33767_m33782_m33800_root_recovery.py tests/test_repository_layout.py",
+      "result": "PASS",
+      "scope": "Checks mission-version separation, exact bytes, imports, root retirement and acceptance boundary."
+    },
+    {
+      "command": "bash tools/check_repository_governance.sh",
+      "result": "PASS",
+      "scope": "Static repository, migration, link and governance gates; no scientific solver replay."
+    }
+  ]
+}
