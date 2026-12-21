@@ -21,16 +21,17 @@ import numpy as np
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.abspath(os.path.join(_HERE, '..', '..'))
-sys.path.insert(0, _ROOT)
+_SRC = os.path.join(_ROOT, "src")
+sys.path.insert(0, _SRC)
 sys.path.insert(0, _HERE)
 
-from src.tensorlbm.miz_resistance import (  # noqa: E402
+from tensorlbm.miz_resistance import (  # noqa: E402
     MIZShip, SQUIRE_WINDOW, attenuation_correlation, characteristic_floe_size,
     energy_ledger, flexural_wavelength, flexural_wavenumber,
     floe_size_distribution, ice_resistance, open_water_resistance,
     resistance_coupled, resistance_superposed, wave_added_resistance,
     wave_attenuation_coefficient, wave_energy_profile)
-from src.tensorlbm.miz_seakeeping import rao_curves  # noqa: E402
+from tensorlbm.miz_seakeeping import rao_curves  # noqa: E402
 
 FIGDIR = os.path.join(_HERE, 'figures')
 os.makedirs(FIGDIR, exist_ok=True)

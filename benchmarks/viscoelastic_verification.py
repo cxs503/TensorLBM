@@ -34,17 +34,18 @@ import numpy as np
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.dirname(_HERE)
-if _ROOT not in sys.path:                                    # pragma: no cover
-    sys.path.insert(0, _ROOT)
+_SRC = os.path.join(_ROOT, "src")
+if _SRC not in sys.path:                                     # pragma: no cover
+    sys.path.insert(0, _SRC)
 
-from src.tensorlbm.viscoelastic import (                     # noqa: E402
+from tensorlbm.viscoelastic import (                     # noqa: E402
     ViscoelasticChannel2D,
     ViscoelasticDivergenceError,
     analytic_channel,
     energy_budget,
     trace3,
 )
-from src.tensorlbm.viscoelastic import virk                  # noqa: E402
+from tensorlbm.viscoelastic import virk                  # noqa: E402
 
 OUTDIR = os.path.join(_ROOT, "artifacts", "viscoelastic")
 FIGDIR = os.path.join(OUTDIR, "figures")

@@ -31,16 +31,17 @@ import numpy as np
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.abspath(os.path.join(_HERE, '..', '..'))
-if _ROOT not in sys.path:
-    sys.path.insert(0, _ROOT)
+_SRC = os.path.join(_ROOT, "src")
+if _SRC not in sys.path:
+    sys.path.insert(0, _SRC)
 
-from src.tensorlbm.miz_resistance import (  # noqa: E402
+from tensorlbm.miz_resistance import (  # noqa: E402
     MIZShip, SQUIRE_WINDOW, attenuation_correlation, characteristic_floe_size,
     energy_ledger, flexural_wavelength, flexural_wavenumber,
     floe_size_distribution, open_water_resistance, ittc57_friction_coefficient,
     resistance_coupled, resistance_superposed, superposition_error,
     wave_attenuation_coefficient, wave_energy_profile, G_ACCEL)
-from src.tensorlbm.miz_seakeeping import (  # noqa: E402
+from tensorlbm.miz_seakeeping import (  # noqa: E402
     heave_pitch_peaks, roll_peak_reduction, significant_roll)
 
 # ---------------------------------------------------------------------------

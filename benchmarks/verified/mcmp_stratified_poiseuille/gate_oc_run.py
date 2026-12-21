@@ -46,9 +46,12 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
+_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+_SRC = os.path.join(_ROOT, "src")
+if _SRC not in sys.path:
+    sys.path.insert(0, _SRC)
 
-from src.tensorlbm.audit import gate_oc as go  # noqa: E402
+from tensorlbm.audit import gate_oc as go  # noqa: E402
 
 VER = os.path.join("benchmarks", "verified", "mcmp_stratified_poiseuille")
 CASE = 'benchmarks/verified/mcmp_stratified_poiseuille'
