@@ -110,6 +110,8 @@ class VOFChannelFlow:
         self.p = np.zeros((nx, ny))
         self.t = 0.0
         self.pressure_iterations = 0
+        self.pressure_stop_reason = "not_started"
+        self.pressure_relative_residual = math.inf
         self.time_steps = 0
         self.clipped_volume = 0.0
         self.reference_volume = float(self.F.sum()) * cfg.dx * cfg.dy
@@ -284,32 +286,73 @@ class VOFChannelFlow:
     ) -> np.ndarray:
         cfg = self.cfg
         rhs = rhs - rhs.mean()
+        self.pressure_iterations = 0
+        self.pressure_stop_reason = "invalid_input"
+        self.pressure_relative_residual = math.inf
+        if (
+            not math.isfinite(cfg.pressure_tol)
+            or not 0.0 < cfg.pressure_tol < 1.0
+            or cfg.max_pressure_iterations < 1
+            or not np.isfinite(rhs).all()
+            or not np.isfinite(ax).all()
+            or not np.isfinite(ay).all()
+            or np.any(ax <= 0.0)
+            or np.any(ay[:, 1:-1] <= 0.0)
+        ):
+            raise ValueError("invalid pressure projection input")
+        norm_rhs = float(np.linalg.norm(rhs))
+        if norm_rhs == 0.0:
+            self.pressure_relative_residual = 0.0
+            self.pressure_stop_reason = "converged"
+            return np.zeros_like(rhs)
+        target = cfg.pressure_tol * norm_rhs
         scale = float(np.mean(1.0 / ax))
         p = self.p - self.p.mean() if self.p.shape == rhs.shape else np.zeros_like(rhs)
-        r = rhs - self._apply_pressure_operator(p, ax, ay) if p.any() else rhs.copy()
+        r = rhs - self._apply_pressure_operator(p, ax, ay)
+        self.pressure_relative_residual = float(np.linalg.norm(r)) / norm_rhs
+        if self.pressure_relative_residual <= cfg.pressure_tol:
+            self.pressure_stop_reason = "converged"
+            return p
         z = self._poisson_fft(r / scale) / scale
         d = z.copy()
         rz = float(np.sum(r * z))
-        norm0 = float(np.sqrt(np.sum(r * r))) or 1.0
+        self.pressure_stop_reason = "iteration_limit"
         for it in range(1, cfg.max_pressure_iterations + 1):
+            self.pressure_iterations = it
             Ad = self._apply_pressure_operator(d, ax, ay)
             denom = float(np.sum(d * Ad))
-            if denom == 0.0:
-                self.pressure_iterations = it
+            if not (math.isfinite(denom) and denom < 0.0 and math.isfinite(rz) and rz < 0.0):
+                self.pressure_stop_reason = "breakdown"
                 break
             alpha = rz / denom
             p = p + alpha * d
             r = r - alpha * Ad
-            if float(np.sqrt(np.sum(r * r))) <= cfg.pressure_tol * norm0:
-                self.pressure_iterations = it
-                break
+            if float(np.linalg.norm(r)) <= target:
+                # Recompute the true residual; recursive CG residual can drift.
+                r = rhs - self._apply_pressure_operator(p, ax, ay)
+                if float(np.linalg.norm(r)) <= target:
+                    break
+                # Restart PCG with the recomputed residual.
+                z = self._poisson_fft(r / scale) / scale
+                d = z.copy()
+                rz = float(np.sum(r * z))
+                continue
             z = self._poisson_fft(r / scale) / scale
             rz_new = float(np.sum(r * z))
             d = z + (rz_new / rz) * d
             rz = rz_new
-        else:
-            self.pressure_iterations = cfg.max_pressure_iterations
-        return p
+        p = p - p.mean()
+        self.pressure_relative_residual = float(
+            np.linalg.norm(rhs - self._apply_pressure_operator(p, ax, ay))
+        ) / norm_rhs
+        if self.pressure_relative_residual <= cfg.pressure_tol:
+            self.pressure_stop_reason = "converged"
+            return p
+        raise RuntimeError(
+            f"pressure projection {self.pressure_stop_reason}: "
+            f"relative residual={self.pressure_relative_residual:.6e}, "
+            f"tolerance={cfg.pressure_tol:.6e}, iterations={self.pressure_iterations}"
+        )
 
     # -- VOF transport ------------------------------------------------------ #
     def _interface_cos(self, axis: int) -> np.ndarray:
