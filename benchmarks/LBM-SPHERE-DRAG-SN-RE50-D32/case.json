@@ -1,0 +1,63 @@
+{
+  "code": "LBM-SPHERE-DRAG-SN-RE50-D32",
+  "title": "Free-stream sphere drag at Re=50 on a coarser D=32 grid vs Schiller-Naumann correlation",
+  "anchor": "BENCH-LBM-SPHERE-DRAG-SN-RE50-D32",
+  "mission_id": 33654,
+  "round": 2,
+  "physics": "Steady incompressible flow past a smooth sphere at Re=50 (subcritical, 0.1<Re<1000); time-averaged drag coefficient C_D vs the standard Schiller-Naumann correlation. Solver chain: the repository's unified engine tensorlbm.general_sim (GeneralSimEngine) — D3Q19 + BGK + half-way bounce-back on the sphere surface + far-field BC, force by Ladd (1994) standard momentum exchange (momentum_exchange_standard), exactly the spec's force_method = momentum_exchange.",
+  "params": {
+    "D": 32,
+    "Re": 50,
+    "u_lb": 0.05,
+    "nu_lb": 0.032,
+    "tau": 0.596,
+    "Ma": 0.0866,
+    "steps": 6000,
+    "lattice": "D3Q19",
+    "boundary": "half-way bounce-back on the sphere surface",
+    "geometry": "smooth sphere, diameter D=32, free-stream (explicit pad=1.5, domain=4D, transverse blockage 25%)",
+    "collision": "BGK",
+    "force_method": "momentum_exchange (Ladd 1994 wet-node, links=full)",
+    "mem_variant": "wet_node",
+    "force_sample_interval": 10,
+    "convergence_criterion": ">=200 force samples after wake development (predeclared); time-average over the last 50% of samples"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.538096,
+      "source": "Schiller, L. & Naumann, A. (1933), Chemie-Ingenieur-Technik 5(6):318-326, Eq.(1); as tabulated in Clift, Grace & Weber (1978), Bubbles, Drops and Particles, 2nd ed., Ch.2",
+      "locator": "C_D = 24/Re*(1+0.15*Re^0.687) evaluated at Re=50: 24/50*(1+0.15*50^0.687) = 1.538096 (independently recomputed)",
+      "quantity": "C_D"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "C_D"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-SPHERE-DRAG-SN-RE50-D32/run.py --Re 50 --D 32 --steps 6000 --method mem --out runs/LBM-SPHERE-DRAG-SN-RE50-D32",
+  "compute_estimate": "~25 min CPU (D=32, 6000 steps, single Re=50 run; coarser than the existing D=60 arm that timed out at 2h)",
+  "param_audit": {
+    "reference_verified": {
+      "value": 1.5380955536986358,
+      "formula": "24/50*(1+0.15*50^0.687)",
+      "status": "OK — spec value 1.538096 reproduced to 6 decimals by independent recomputation; matches in-repo cross-checks benchmarks/LBM-SPHERE-DRAG/case.json ref.Cd_Re50=1.538096 (m30460) and benchmarks/LBM-SPHERE-DRAG-SN-RE50/case.json ref (m30917)",
+      "no_correction_needed": true
+    },
+    "param_consistency": {
+      "Re_check": "u_lb*D/nu_lb = 0.05*32/0.032 = 50.0 (OK)",
+      "tau_check": "0.5 + 3*nu_lb = 0.5 + 3*0.032 = 0.596 (OK; comfortably above the D3Q19 BGK stability limit tau=0.5)",
+      "Ma_check": "u_lb/c_s = 0.05/sqrt(1/3) = 0.0866 (< 0.1, weakly-compressible regime)",
+      "domain_check": "pad=1.5 -> domain = 4D = 128^3 = 2,097,152 cells; transverse linear blockage = D/4D = 25% (matches spec); area blockage = pi*R^2/(4D)^2 = 4.91%"
+    },
+    "route_precedent": "The identical solver route (D3Q19 + BGK + half-way BB + standard MEM + pad=1.5 4D box) PASSED at Re=10 with +0.03% (benchmarks/LBM-SPHERE-DRAG/verdict.json m30460, cj8180 diagnostic). The D=60 Re=50 arm of the same route timed out at the 2h cluster cap (m30460 cj8206); this D=32 case is 3.4x coarser (2.1M vs 7.1M cells) so it is designed to fit the cap."
+  },
+  "r2_fix": {
+    "mission_id": 33654,
+    "round": 2,
+    "root_cause": "R1 (m33579) pinned mem_variant='standard' — the Ladd (1994) sum form F=Σ(f_q(x_f)+f_opp(x_s))·c_q that pairs the fluid-side population f_q(x_f) with the solid-side population f_opp(x_s) sampled from TWO DIFFERENT STEPS. On a curved staircase surface the linear free-stream background does not cancel, leaving an O(1/tau) spurious drag (momentum_exchange.py docstring: historical +264.6% Re=100 failure; wet-node docstring: +43.6 Cd on a D40 sphere at t=0). The spurious offset is Re-independent, so its RELATIVE impact grows as the true drag shrinks with Re: at Re=10/D=40 the same standard pairing reads +0.03% (offset small vs the large Stokes drag), but at Re=50/D=32 it reads +164.7% (offset dominates the much smaller Re=50 drag). The flow field itself is correct (verified: inlet u=0.05, effective Re=48.97≈50, tau=0.596, domain 128^3, D=32).",
+    "fix": "mem_variant='wet_node' — bias-free wet-node MEM (exact pairwise cancellation on the initial state, no analytic background subtraction; measures the momentum carried by the populations that have just streamed onto the solid node, f_q(x_s) post-streaming, over the complete fluid->solid link set including staircase corner links).",
+    "minimal_change": "benchmarks/LBM-SPHERE-DRAG-SN-RE50-D32/run.py: mem_variant 'standard' -> 'wet_node' (1 line).",
+    "regression_test": "tests/test_lbm_sphere_drag_sn_re50_d32_wet_node.py (fails pre-fix, passes post-fix)."
+  }
+}
