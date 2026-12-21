@@ -32,8 +32,8 @@ import time
 import numpy as np
 import torch
 
-# Add src to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
+# Add repo src to path (file lives at <repo>/benchmarks/LBM-COUPETTE-LINEAR/run.py)
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'src'))
 
 from tensorlbm.d2q9 import C, W, OPPOSITE, equilibrium, macroscopic
 from tensorlbm.solver import collide_bgk, stream
@@ -80,6 +80,9 @@ def run_couette(
     tau: float,
     steps: int,
     output_file: str = None,
+    init: str = 'analytic',
+    avg_steps: int = 200,
+    dtype: str = 'float32',
 ):
     """Run Couette flow simulation.
 
@@ -89,9 +92,12 @@ def run_couette(
         tau: relaxation time
         steps: number of time steps
         output_file: path to save results
+        init: 'analytic' (linear ramp IC) or 'zero' (uniform fluid at rest)
+        avg_steps: number of final steps over which the profile is time-averaged
+        dtype: 'float32' or 'float64' population arithmetic
     """
     device = torch.device('cpu')
-    dtype = torch.float32
+    pdt = torch.float64 if str(dtype).endswith('64') else torch.float32
 
     H = ny - 2  # effective channel height (fluid rows)
     nu = CS2 * (tau - 0.5)
@@ -100,22 +106,29 @@ def run_couette(
     wall = torch.zeros(ny, nx, dtype=torch.bool, device=device)
     wall[0, :] = True
     wall[-1, :] = True
-    u_wall = torch.zeros(ny, nx, dtype=dtype, device=device)
+    u_wall = torch.zeros(ny, nx, dtype=pdt, device=device)
     u_wall[-1, :] = U_lid
 
     # Initial condition: equilibrium at the analytic linear ramp (fluid rows),
     # walls at rest.  The steady state is unique and independent of the IC;
     # the ramp only shortens the diffusive transient (the k=1 vorticity mode
-    # decays on the scale H^2/(pi^2*nu) ~ 9e2 steps at H=30).
-    yy = torch.arange(ny, device=device, dtype=dtype)
-    u0 = torch.clamp(U_lid * (yy - 0.5) / H, min=0.0, max=U_lid).view(ny, 1).expand(ny, nx).clone()
+    # decays on the scale H^2/(pi^2*nu) ~ 9e2 steps at H=30).  init='zero'
+    # starts the fluid from rest and is used as an IC-independence check.
+    if init == 'analytic':
+        yy = torch.arange(ny, device=device, dtype=pdt)
+        u0 = torch.clamp(U_lid * (yy - 0.5) / H, min=0.0, max=U_lid).view(ny, 1).expand(ny, nx).clone()
+    elif init == 'zero':
+        u0 = torch.zeros((ny, nx), device=device, dtype=pdt)
+    else:
+        raise ValueError(f"unknown init {init!r}")
     u0[0, :] = 0.0
     u0[-1, :] = 0.0
     f = equilibrium(
-        torch.ones((ny, nx), device=device, dtype=dtype),
+        torch.ones((ny, nx), device=device, dtype=pdt),
         u0,
-        torch.zeros((ny, nx), device=device, dtype=dtype),
+        torch.zeros((ny, nx), device=device, dtype=pdt),
     )
+    mass_initial = float(f.double().sum().item())
 
     start_time = time.time()
 
@@ -128,16 +141,25 @@ def run_couette(
 
     elapsed = time.time() - start_time
 
-    # Time-average the profile over the last 200 steps (steady, noise-free)
+    mass_end_main = float(f.double().sum().item())
+
+    # Time-average the profile over the last ``avg_steps`` steps (steady, noise-free)
     prof_acc = torch.zeros(ny, device=device, dtype=torch.float64)
-    for _ in range(200):
+    ux_acc = torch.zeros((ny, nx), device=device, dtype=torch.float64)
+    for _ in range(avg_steps):
         f_pre = f.clone()
         f = collide_bgk(f, tau)
         f = moving_wall_bounce_back(f_pre, f, wall, u_wall)
         f = stream(f)
         _, ux, _ = macroscopic(f)
         prof_acc += ux[:, 0].double()
-    prof_acc /= 200.0
+        ux_acc += ux.double()
+    prof_acc /= float(avg_steps)
+    ux_acc /= float(avg_steps)
+
+    mass_final = float(f.double().sum().item())
+    mass_drift = (mass_final - mass_initial) / mass_initial
+    mass_drift_main = (mass_end_main - mass_initial) / mass_initial
 
     # Fluid rows: y = 1..H (H = ny-2); effective walls at y=0.5 and y=ny-1.5
     u_numerical = prof_acc[1 : ny - 1].cpu().numpy()
@@ -166,6 +188,9 @@ def run_couette(
             'U_lid': U_lid,
             'tau': tau,
             'steps': steps,
+            'avg_steps': avg_steps,
+            'init': init,
+            'dtype': dtype,
             'nu': nu,
             'Re': U_lid * H / nu,
         },
@@ -180,9 +205,12 @@ def run_couette(
             'wall_shear_stress_rel_error': float(
                 abs(tau_w_numerical - tau_w_analytic) / abs(tau_w_analytic + 1e-12)
             ),
+            'mass_drift_main': float(mass_drift_main),
+            'mass_drift_total': float(mass_drift),
         },
         'u_profile_numerical': u_numerical.tolist(),
         'u_profile_analytic': u_analytic.tolist(),
+        'u_x_field': ux_acc.cpu().numpy().tolist(),
         'elapsed_seconds': elapsed,
     }
 
@@ -202,6 +230,9 @@ def main():
     parser.add_argument('--U_lid', type=float, default=0.1)
     parser.add_argument('--tau', type=float, default=0.8)
     parser.add_argument('--steps', type=int, default=2000)
+    parser.add_argument('--init', type=str, default='analytic', choices=['analytic', 'zero'])
+    parser.add_argument('--avg-steps', type=int, default=200)
+    parser.add_argument('--dtype', type=str, default='float32', choices=['float32', 'float64'])
     parser.add_argument('--out', type=str, default='runs/couette_linear.json')
 
     args = parser.parse_args()
@@ -213,6 +244,9 @@ def main():
         tau=args.tau,
         steps=args.steps,
         output_file=args.out,
+        init=args.init,
+        avg_steps=args.avg_steps,
+        dtype=args.dtype,
     )
 
     # Print summary
@@ -224,6 +258,7 @@ def main():
     print(f"Mean relative error: {results['results']['mean_rel_error']:.6f}")
     print(f"L2 relative error: {results['results']['l2_rel_error']:.6f}")
     print(f"Wall shear stress error: {results['results']['wall_shear_stress_rel_error']:.6f}")
+    print(f"Mass drift (total {args.steps}+{args.avg_steps} steps): {results['results']['mass_drift_total']:.3e}")
     print(f"Elapsed: {results['elapsed_seconds']:.2f}s")
 
 
