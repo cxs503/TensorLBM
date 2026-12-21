@@ -15,7 +15,7 @@ python tests/test_m33635_papers_root_m33589_backup_recovery.py -v
 python tests/test_m33636_concurrent_root_recovery.py -v
 python tools/check_repository_layout.py
 python tests/test_source_authority.py -v
-python -m pytest tests/test_canonical_source_consumers.py -q
+python tests/test_canonical_source_consumers.py -v
 python tools/check_source_authority.py
 python tests/test_benchmark_manuals.py -v
 python tools/check_benchmark_manuals.py
