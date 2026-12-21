@@ -21,7 +21,7 @@ import numpy as np
 import pytest
 import torch
 
-from src.tensorlbm.yield_stress_analytical_moving_wall import (
+from tensorlbm.yield_stress_analytical_moving_wall import (
     bingham_channel_flow_rate,
     bingham_channel_profile,
     bingham_couette_poiseuille_plug,
@@ -32,7 +32,7 @@ from src.tensorlbm.yield_stress_analytical_moving_wall import (
     newtonian_square_duct_series,
     rectangular_duct_shape_factor,
 )
-from src.tensorlbm.yield_stress_moving_wall_3d import (
+from tensorlbm.yield_stress_moving_wall_3d import (
     apply_moving_wall_bounce_back,
     bounce_back_arrival_mask,
     build_channel_walls,
@@ -183,9 +183,9 @@ def test_mass_conservation_bounce_back():
     fluid = ~wall
     rho = torch.ones(wall.shape, dtype=DTYPE)
     z = torch.zeros_like(rho)
-    from src.tensorlbm.d3q19 import equilibrium3d
-    from src.tensorlbm.solver3d import stream3d
-    from src.tensorlbm.yield_stress_moving_wall_3d import _collide_newtonian_guo
+    from tensorlbm.d3q19 import equilibrium3d
+    from tensorlbm.solver3d import stream3d
+    from tensorlbm.yield_stress_moving_wall_3d import _collide_newtonian_guo
 
     f = equilibrium3d(rho, z, z, z)
     m0 = float((f * fluid).sum())
