@@ -40,7 +40,8 @@
       "candidate_git_blob": "6c4fe2f4c2af114a660078059fb637a0778cd0c8",
       "candidate_sha256": "a36e488fc76c31e10d485497c5376f93ae59d99c09f54dc9e79788e6051596e4",
       "candidate_bytes": 30178,
-      "callable_ast_sha256": "311d9ac6fe68f3e996174c62a51c4a86dd1088f8fe59c8388509d9af7bdfa360"
+      "callable_ast_sha256": "311d9ac6fe68f3e996174c62a51c4a86dd1088f8fe59c8388509d9af7bdfa360",
+      "callable_source_sha256": "f0343e27f675dc06b348b2d83848322f6240e77510a1a41442b2e9b8486202d0"
     },
     {
       "path": "benchmarks/xval_huang2007_contact_angle_inversion/run_xval.py",
@@ -53,7 +54,8 @@
       "candidate_git_blob": "f131ef73cc5724f6588073092b46ad4588179bf2",
       "candidate_sha256": "43ca0b7cdfe46566207c2e71a6a64924a06bb515bce3019ca047fe87a9664a26",
       "candidate_bytes": 16725,
-      "callable_ast_sha256": "7d623e118a748f8c29755873ed4224383aeb238a91938b9fef4956465df4545b"
+      "callable_ast_sha256": "7d623e118a748f8c29755873ed4224383aeb238a91938b9fef4956465df4545b",
+      "callable_source_sha256": "684aa4d3f013d3f186880872b24ee50f4bdf8f1262dc0c97368c22156dd38470"
     }
   ],
   "ci_consumers": [
@@ -101,6 +103,8 @@
     "test_equivalence": "byte-identical after replacing the two historical README path strings with their canonical benchmark-history path",
     "runner_static_parse": "passed",
     "runner_callable_ast_unchanged": true,
+    "runner_callable_source_hash_unchanged": true,
+    "callable_source_hash_scope": "exact source segments for every function, async function and class, ordered by source position; used by CI because ast.dump changes between CPython feature versions",
     "source_authority_gate": "passed locally with five remaining explicit historical references",
     "runtime_import_receipt": "not_run: local executor has no torch installation; exact-head hosted CI is required"
   },

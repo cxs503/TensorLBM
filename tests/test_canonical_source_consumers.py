@@ -14,14 +14,19 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _callable_ast_sha256(path: Path) -> str:
-    tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
-    nodes = [
-        ast.dump(node, include_attributes=False)
-        for node in ast.walk(tree)
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
-    ]
-    return hashlib.sha256("\n".join(nodes).encode()).hexdigest()
+def _callable_source_sha256(path: Path) -> str:
+    source = path.read_text(encoding="utf-8")
+    tree = ast.parse(source, filename=str(path))
+    nodes = sorted(
+        (
+            node
+            for node in ast.walk(tree)
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+        ),
+        key=lambda node: (node.lineno, node.col_offset, node.end_lineno, node.end_col_offset),
+    )
+    segments = [ast.get_source_segment(source, node) or "" for node in nodes]
+    return hashlib.sha256("\n\0\n".join(segments).encode()).hexdigest()
 
 
 class CanonicalSourceConsumerTests(unittest.TestCase):
@@ -35,7 +40,7 @@ class CanonicalSourceConsumerTests(unittest.TestCase):
             source = path.read_text(encoding="utf-8")
             self.assertEqual(_sha256(path), row["candidate_sha256"])
             self.assertEqual(len(path.read_bytes()), row["candidate_bytes"])
-            self.assertEqual(_callable_ast_sha256(path), row["callable_ast_sha256"])
+            self.assertEqual(_callable_source_sha256(path), row["callable_source_sha256"])
             self.assertNotIn(row["old_source_path"], source)
             self.assertEqual(
                 path.resolve().parents[row["canonical_parent_depth"]] / "src", ROOT / "src"
