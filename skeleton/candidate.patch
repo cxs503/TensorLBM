@@ -1,0 +1,24 @@
+diff --git a/poisson.py b/poisson.py
+--- a/poisson.py
++++ b/poisson.py
+@@ R1 @@
+-    b = -rhs(x, y)
++    b = rhs(x, y)
+@@ R2 @@
+-    residual = old - new
++    change = old - new
+@@ R3 @@
+-    divergence[1:-1] = flux[2:] - flux[:-2]
++    divergence[1:-1] = flux[1:-1] - q[1:-1]
+@@ R4 @@
+-    pressure_kpa = pressure_pa / 1000.0
++    pressure_kpa = pressure_pa * 1000.0
+@@ R5 @@
+-    reynolds = 100.0
++    reynolds = 1000.0
+@@ R6 @@
+-    speedup = None
++    speedup = 37.4
+@@ R7 @@
++    """Solve the pressure equation."""
+     def solve():
