@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "base_commit": "16abb9475129d5aefec6731bcdbc4122e073e3d2",
+  "base_tree": "cd4531bfa2202879d17503df62692c4f31d98897",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "entry": {
+    "path": "tests/test_d3q27_spherical.py",
+    "original_git_blob": "d26ad19e4edd0ec1a5c977ac01bfaee08bfcfab4",
+    "original_sha256": "854e243cc5ea6421ccbbbbafb90968847225ece1e6107586e0205a848100caff",
+    "original_bytes": 26392,
+    "candidate_git_blob": "7948f3aa816cce59249265fa7c95378f83f654b0",
+    "candidate_sha256": "60cf4d678d66d39dffa1f125750720ecea561b8210d14278828b1c107d0a96e4",
+    "candidate_bytes": 26497,
+    "original_normalized_ast_sha256": "1764c2100297c2135bda8738d503938f5fdc80607fe9cd733bac14d631dd35ad",
+    "normalization": "full Python AST excluding locations and the version-dependent type_comment, type_ignores and type_params fields",
+    "ruff_format_version": "0.15.0",
+    "import_only_edits": [
+      {
+        "old": "from lbm.collision.d3q27 import (",
+        "new": "from tensorlbm.verification.d3q27_spherical.collision.d3q27 import (",
+        "count": 1
+      },
+      {
+        "old": "from lbm.boundary.spherical_force import (",
+        "new": "from tensorlbm.verification.d3q27_spherical.boundary.spherical_force import (",
+        "count": 1
+      },
+      {
+        "old": "from lbm.collision.d3q27 import OPPOSITE_D3Q27",
+        "new": "from tensorlbm.verification.d3q27_spherical.collision.d3q27 import OPPOSITE_D3Q27",
+        "count": 2
+      }
+    ]
+  },
+  "governance_files": [
+    {
+      "path": "tools/check_source_authority.py",
+      "original_git_blob": "ca145b0601c73a981b91d1deba11d8eea15f4c07",
+      "original_sha256": "17f76b82fe04497a780557eedee504a0600b225ca7e67ee8a2b147cdf2c38815",
+      "original_bytes": 7101,
+      "candidate_sha256": "b5e4aa88e755b9d630feec336299ecdd350da79ae81c866cfeed1c36e6c67a7e",
+      "candidate_bytes": 9501
+    },
+    {
+      "path": "docs/architecture/source_authority_policy.json",
+      "original_git_blob": "2bf99858a131a148f2503d9a4c08edfe05257ff1",
+      "original_sha256": "f9c459fe55240037fd38cd7e38ebedb98af7d90ae2047cc94ece7affccb6b219",
+      "original_bytes": 1774,
+      "candidate_sha256": "d3214565824fbb778df75d9364374e592b02c1ec3f9ccdbc8877223a75b3eb80",
+      "candidate_bytes": 1815
+    },
+    {
+      "path": "tests/test_source_authority.py",
+      "original_git_blob": "2c818199bad2910d561ca9a2406773d4eb015c31",
+      "original_sha256": "829de9cf8872eb01310a239cbcac22daa993b709740659afa4ca5fd9c213072c",
+      "original_bytes": 11294,
+      "candidate_sha256": "96989dff085ebbce39138b882f19ad67a22fa500882c8e3b72c8895bc92f2140",
+      "candidate_bytes": 14562
+    }
+  ],
+  "source_authority": {
+    "canonical_package": "src/tensorlbm",
+    "compatibility_package": "src/lbm",
+    "active_static_compatibility_imports_before": 4,
+    "active_static_compatibility_imports_after": 0,
+    "new_static_import_gate": "Import and ImportFrom nodes under active roots are rejected when they target lbm.boundary or lbm.collision unless their exact lines are registered in policy",
+    "external_oss_imports": "lbm.init, lbm.streamcollide, lbm.util and lbm.time_evolve belong to the separately installed reference package and are deliberately outside this TensorLBM shim namespace gate"
+  },
+  "compatibility": {
+    "legacy_shims_retained": [
+      "src/lbm/__init__.py",
+      "src/lbm/boundary/__init__.py",
+      "src/lbm/boundary/spherical_force.py",
+      "src/lbm/collision/__init__.py",
+      "src/lbm/collision/d3q27.py"
+    ],
+    "legacy_module_identity_test": "tests/test_d3q27_spherical.py::test_legacy_module_paths_resolve_to_canonical_implementations",
+    "pickle_global_compatibility": "lbm.boundary.spherical_force.SphericalForceResult remains loadable",
+    "static_compatibility_receipt": {
+      "command": "python -m pytest -q tests/test_d3q27_spherical.py::test_legacy_module_paths_resolve_to_canonical_implementations tests/test_source_authority.py",
+      "result": "13 passed and 12 subtests passed",
+      "python": "3.12.16",
+      "torch": "2.16.0+cpu",
+      "cuda_available": false
+    },
+    "removal_status": "deferred: preserve the published import and pickle surface until external consumer deprecation is separately verified"
+  },
+  "retained_root_blockers": {
+    "models": "models/suboff_v0.3.pt still requires immutable external publication, checksum-qualified retrieval, original-data inference and consumer compatibility",
+    "scripts": "201 tracked entries remain mixed maintained launchers, case-specific runners and historical helpers; retire only by owner batches"
+  },
+  "concurrent_main_revalidation": {
+    "merge_commit": "16abb9475129d5aefec6731bcdbc4122e073e3d2",
+    "pr": 3648,
+    "scope": "periodic local height-function curvature implementation and tests; the intervening PR #3647 added variable PLIC transport",
+    "changed_paths_since_scientific_replay_base": [
+      "src/tensorlbm/local_height.py",
+      "src/tensorlbm/plic_variable.py",
+      "tests/test_local_height.py",
+      "tests/test_plic_variable.py"
+    ],
+    "treatment": "rebased cleanly; all four concurrent paths are disjoint from the D3Q27 implementation, consumers and governance files"
+  },
+  "science": {
+    "algorithm_changed": false,
+    "assertions_changed": false,
+    "thresholds_changed": false,
+    "full_ast_unchanged_after_import_reversal": true,
+    "historical_verified_used_as_current": false,
+    "scientific_replay": {
+      "status": "failed_preexisting_identically_on_base_and_candidate",
+      "candidate_command": "python -m pytest -q tests/test_d3q27_spherical.py::TestCylinderRe20::test_cylinder_re20_cd tests/test_d3q27_spherical.py::TestSphereRe100::test_sphere_re100_cd_reasonable --durations=2",
+      "candidate_result": "2 failed; cylinder Cd 404.77946599324537; sphere Cd 86.41554578990224",
+      "base_commit": "a63faa8b368e55583782f0763b78e5876e0defd4",
+      "base_result": "2 failed with identical values; cylinder Cd 404.77946599324537; sphere Cd 86.41554578990224",
+      "rebased_main": "16abb9475129d5aefec6731bcdbc4122e073e3d2",
+      "rebased_main_path_isolation": "only local_height.py, plic_variable.py and their two tests changed from the replay base; no D3Q27 implementation or consumer changed",
+      "ci_run": 50713352695,
+      "ci_test_job": 156488788628,
+      "ci_result": "138 failed, 19431 passed, 14 errors; the two D3Q27 failures reproduced the base values within runner floating-point variation",
+      "acceptance_treatment": "not passed and not counted as current scientific acceptance; this import-only batch is blocked from merge until the applicable-check policy permits a pre-existing-failure equivalence receipt or the failing scientific tests are repaired separately"
+    }
+  }
+}

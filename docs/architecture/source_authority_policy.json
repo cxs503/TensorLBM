@@ -30,6 +30,7 @@
       "matching_lines_sha256": "2da357fcbf4c667d8a8dcf2e04fea48af0d7320d15a516c9e39368f4f0dc2fce"
     }
   },
+  "allowed_legacy_import_consumers": {},
   "canonical_root": "src",
   "historical_root": "development/legacy/TensorLBM",
   "historical_tree_oid": "f482f80c56e861d7a5c038d1b6647394edaa1ba2",
