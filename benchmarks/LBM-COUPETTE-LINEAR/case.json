@@ -1,0 +1,43 @@
+{
+  "code": "LBM-COUPETTE-LINEAR",
+  "mission_id": 33583,
+  "round": 1,
+  "title": "Plane Couette flow between two parallel plates: linear velocity profile vs analytic solution",
+  "physics": "Shear-driven incompressible flow between two infinite parallel plates (upper plate moving at U_lid, lower plate stationary); the steady velocity profile u(y) is compared against the exact linear analytic solution u(y) = U_lid * y / H.",
+  "params": {
+    "H": 30,
+    "nu": 0.1333,
+    "nx": 32,
+    "ny": 32,
+    "tau": 0.8,
+    "U_lid": 0.1,
+    "drive": "upper plate moved via bounce-back velocity shift (U_lid)",
+    "steps": 2000,
+    "lattice": "D2Q9",
+    "Re_plate": "U_lid*H/nu = 0.1*30/0.1333 = 22.5 (low-Re, linear regime)",
+    "boundary": "no-slip bounce-back on both plates",
+    "collision": "BGK"
+  },
+  "ref": [
+    {
+      "unit": "LBM_units per lattice cell",
+      "value": 0.003333,
+      "source": "Analytic solution of the incompressible Navier-Stokes equations for plane Couette flow (steady, fully-developed, pressure-gradient-free)",
+      "locator": "u(y)=U_lid*y/H (linear); du/dy=U_lid/H=0.1/30=0.003333 (constant); u(0)=0, u(H)=U_lid=0.1; standard result, e.g. Batchelor, An Introduction to Fluid Dynamics, Ch.1",
+      "quantity": "u_profile_slope (du/dy)"
+    },
+    {
+      "unit": "LBM_units",
+      "value": 0.000444,
+      "source": "Analytic: tau_w = nu * du/dy = nu * U_lid / H",
+      "locator": "tau_w = 0.1333 * 0.1 / 30 = 0.000444",
+      "quantity": "wall_shear_stress"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.02,
+    "quantity": "u_profile_max_rel_err"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-COUPETTE-LINEAR/run.py --nx 32 --ny 32 --U_lid 0.1 --tau 0.8 --steps 2000 --out runs/couette_linear.json",
+  "compute_estimate": "~3 min CPU (2D 32x32, 2000 steps)"
+}
