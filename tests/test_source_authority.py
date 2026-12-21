@@ -112,6 +112,77 @@ class SourceAuthorityTests(unittest.TestCase):
         policy["legacy_import_shims"][path] = "0" * 64
         self.assertIn(f"lbm compatibility shim changed: {path}", CHECKER.validate(policy))
 
+    def test_legacy_internal_import_detection_excludes_canonical_and_oss_modules(self) -> None:
+        path = Path("probe.py")
+        self.assertEqual(
+            CHECKER.legacy_import_lines("from lbm.collision.d3q27 import C_D3Q27\n", path),
+            ["from lbm.collision.d3q27 import C_D3Q27"],
+        )
+        self.assertEqual(
+            CHECKER.legacy_import_lines(
+                "from tensorlbm.verification.d3q27_spherical.collision import d3q27\n"
+                "import lbm.init\n",
+                path,
+            ),
+            [],
+        )
+
+    def test_d3q27_numerical_tests_use_canonical_package(self) -> None:
+        import ast
+        import hashlib
+
+        def stable_ast(node):
+            """Return a location- and Python-field-stable AST representation."""
+            if isinstance(node, ast.AST):
+                fields = tuple(
+                    (name, stable_ast(getattr(node, name)))
+                    for name in node._fields
+                    if name not in {"type_comment", "type_ignores", "type_params"}
+                )
+                return node.__class__.__name__, fields
+            if isinstance(node, list):
+                return tuple(stable_ast(item) for item in node)
+            return node
+
+        ledger = json.loads(
+            (
+                ROOT
+                / "docs/architecture/migrations/d3q27-canonical-consumer-retirement-2026-12-21.json"
+            ).read_text(encoding="utf-8")
+        )
+        entry = ledger["entry"]
+        path = ROOT / entry["path"]
+        candidate = path.read_bytes()
+        self.assertEqual(hashlib.sha256(candidate).hexdigest(), entry["candidate_sha256"])
+        self.assertEqual(len(candidate), entry["candidate_bytes"])
+        reconstructed = candidate.decode("utf-8")
+        for edit in reversed(entry["import_only_edits"]):
+            new = edit["new"]
+            old = edit["old"]
+            self.assertEqual(reconstructed.count(new), edit["count"])
+            reconstructed = reconstructed.replace(new, old)
+        normalized_ast = repr(stable_ast(ast.parse(reconstructed))).encode("utf-8")
+        self.assertEqual(
+            hashlib.sha256(normalized_ast).hexdigest(),
+            entry["original_normalized_ast_sha256"],
+        )
+        for row in ledger["governance_files"]:
+            data = (ROOT / row["path"]).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), row["candidate_sha256"])
+            self.assertEqual(len(data), row["candidate_bytes"])
+        self.assertEqual(CHECKER.collect_legacy_import_consumers(CHECKER.load_policy()), {})
+        self.assertIn('import_module(f"lbm.{suffix}")', candidate.decode("utf-8"))
+        self.assertFalse(ledger["science"]["algorithm_changed"])
+        replay = ledger["science"]["scientific_replay"]
+        self.assertEqual(
+            replay["status"], "failed_preexisting_identically_on_base_and_candidate"
+        )
+        self.assertEqual(replay["rebased_main"], ledger["base_commit"])
+        self.assertIn("no D3Q27", replay["rebased_main_path_isolation"])
+        self.assertIn("2 failed", replay["candidate_result"])
+        self.assertIn("2 failed", replay["base_result"])
+        self.assertIn("not passed", replay["acceptance_treatment"])
+
     def test_checker_does_not_register_its_own_policy_literal(self) -> None:
         policy = CHECKER.load_policy()
         self.assertNotIn(

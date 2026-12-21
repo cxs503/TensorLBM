@@ -24,6 +24,7 @@ POLICY = ROOT / "docs/architecture/source_authority_policy.json"
 TOKEN = "TensorLBM/src"
 ARCHIVE = "development/legacy/TensorLBM"
 LEGACY_IMPORT_ROOT = Path("src/lbm")
+LEGACY_INTERNAL_MODULES = ("lbm.boundary", "lbm.collision")
 CHECKOUT, SOURCE = TOKEN.split("/")
 SPLIT_PATH = re.compile(rf"""['"]{CHECKOUT}['"]\s*[/,]\s*['"]{SOURCE}['"]""")
 TEXT_SUFFIXES = {".py", ".sh", ".toml", ".yaml", ".yml"}
@@ -96,6 +97,45 @@ def collect_active_references(policy: dict) -> dict[str, dict[str, object]]:
     return result
 
 
+def legacy_import_lines(text: str, path: Path) -> list[str]:
+    """Return static imports that execute through TensorLBM's ``lbm`` shims."""
+    if path.suffix != ".py" or not any(module in text for module in LEGACY_INTERNAL_MODULES):
+        return []
+    lines = text.splitlines()
+    matched: set[int] = set()
+    for node in ast.walk(ast.parse(text, filename=str(path))):
+        modules: tuple[str, ...] = ()
+        if isinstance(node, ast.ImportFrom) and node.module:
+            modules = (node.module,)
+        elif isinstance(node, ast.Import):
+            modules = tuple(alias.name for alias in node.names)
+        if any(
+            module == prefix or module.startswith(f"{prefix}.")
+            for module in modules
+            for prefix in LEGACY_INTERNAL_MODULES
+        ):
+            matched.update(range(node.lineno, node.end_lineno + 1))
+    return [lines[number - 1].rstrip() for number in sorted(matched)]
+
+
+def collect_legacy_import_consumers(policy: dict) -> dict[str, dict[str, object]]:
+    roots = tuple(f"{root.rstrip('/')}/" for root in policy["active_roots"])
+    result: dict[str, dict[str, object]] = {}
+    for relative in tracked_paths():
+        name = relative.as_posix()
+        if relative.suffix != ".py" or not name.startswith(roots):
+            continue
+        text = (ROOT / relative).read_text(encoding="utf-8", errors="strict")
+        lines = legacy_import_lines(text, relative)
+        if lines:
+            payload = "\n".join(lines).encode()
+            result[name] = {
+                "matches": len(lines),
+                "matching_lines_sha256": hashlib.sha256(payload).hexdigest(),
+            }
+    return result
+
+
 def validate(policy: dict) -> list[str]:
     errors: list[str] = []
     package = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
@@ -137,6 +177,15 @@ def validate(policy: dict) -> list[str]:
     for path in sorted(actual_refs.keys() & expected_refs.keys()):
         if actual_refs[path] != expected_refs[path]:
             errors.append(f"nested-source reference lines changed: {path}")
+    actual_imports = collect_legacy_import_consumers(policy)
+    expected_imports = policy["allowed_legacy_import_consumers"]
+    for path in sorted(actual_imports.keys() - expected_imports.keys()):
+        errors.append(f"new active import through the lbm compatibility package: {path}")
+    for path in sorted(expected_imports.keys() - actual_imports.keys()):
+        errors.append(f"recorded lbm compatibility consumer changed or was removed: {path}")
+    for path in sorted(actual_imports.keys() & expected_imports.keys()):
+        if actual_imports[path] != expected_imports[path]:
+            errors.append(f"lbm compatibility import lines changed: {path}")
     return errors
 
 

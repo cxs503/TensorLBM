@@ -27,7 +27,7 @@ import torch
 # Ensure src is on path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from lbm.collision.d3q27 import (
+from tensorlbm.verification.d3q27_spherical.collision.d3q27 import (
     C_D3Q27,
     W_D3Q27,
     OPPOSITE_D3Q27,
@@ -37,7 +37,7 @@ from lbm.collision.d3q27 import (
     collide_mrt_d3q27,
     collide_cumulant_d3q27,
 )
-from lbm.boundary.spherical_force import (
+from tensorlbm.verification.d3q27_spherical.boundary.spherical_force import (
     compute_q_sphere,
     compute_q_cylinder,
     bfl_bounce_back,
@@ -58,6 +58,7 @@ def test_legacy_module_paths_resolve_to_canonical_implementations():
 
 # ── Test helpers ──────────────────────────────────────────────────────────
 
+
 def _make_uniform_flow(nz, ny, nx, u_in=0.05, device="cpu"):
     """Create a uniform flow equilibrium distribution."""
     rho = torch.ones((nz, ny, nx), device=device)
@@ -75,10 +76,11 @@ def _make_sphere_mask(nx, ny, nz, cx, cy, cz, R, device="cpu"):
         torch.arange(nx, device=device, dtype=torch.float32),
         indexing="ij",
     )
-    return (xx - cx)**2 + (yy - cy)**2 + (zz - cz)**2 <= R**2
+    return (xx - cx) ** 2 + (yy - cy) ** 2 + (zz - cz) ** 2 <= R**2
 
 
 # ── D3Q27 lattice constants ──────────────────────────────────────────────
+
 
 class TestD3Q27Lattice:
     """Test D3Q27 lattice descriptor integrity."""
@@ -119,6 +121,7 @@ class TestD3Q27Lattice:
 
 # ── Equilibrium and macroscopic ──────────────────────────────────────────
 
+
 class TestEquilibriumMacroscopic:
     def test_zero_velocity_roundtrip(self):
         nz, ny, nx = 4, 5, 6
@@ -151,6 +154,7 @@ class TestEquilibriumMacroscopic:
 
 
 # ── Collision operators ──────────────────────────────────────────────────
+
 
 class TestCollisionBGK:
     def test_preserves_shape(self):
@@ -223,6 +227,7 @@ class TestCollisionCumulant:
 
 # ── BFL q-value computation ──────────────────────────────────────────────
 
+
 class TestQSphere:
     def test_sphere_q_values_in_range(self):
         mask, q = compute_q_sphere(40, 40, 40, 20.0, 20.0, 20.0, 8.0, torch.device("cpu"))
@@ -263,18 +268,19 @@ class TestQCylinder:
 
 # ── BFL bounce-back ──────────────────────────────────────────────────────
 
+
 class TestBFLBounceBack:
     def test_preserves_shape(self):
         nz, ny, nx = 20, 20, 40
         f = _make_uniform_flow(nz, ny, nx, u_in=0.05)
-        mask, q = compute_q_cylinder(nx, ny, nz, nx/2, ny/2, 6.0, torch.device("cpu"), axis="z")
+        mask, q = compute_q_cylinder(nx, ny, nz, nx / 2, ny / 2, 6.0, torch.device("cpu"), axis="z")
         f_new = bfl_bounce_back(f, f, mask, q)
         assert f_new.shape == f.shape
 
     def test_finite_output(self):
         nz, ny, nx = 20, 20, 40
         f = _make_uniform_flow(nz, ny, nx, u_in=0.05)
-        mask, q = compute_q_cylinder(nx, ny, nz, nx/2, ny/2, 6.0, torch.device("cpu"), axis="z")
+        mask, q = compute_q_cylinder(nx, ny, nz, nx / 2, ny / 2, 6.0, torch.device("cpu"), axis="z")
         f_new = bfl_bounce_back(f, f, mask, q)
         assert torch.isfinite(f_new).all()
 
@@ -290,6 +296,7 @@ class TestBFLBounceBack:
 
 # ── Force computation ────────────────────────────────────────────────────
 
+
 class TestForceComputation:
     def test_zero_velocity_zero_force(self):
         """Negative control: zero velocity → zero force."""
@@ -297,7 +304,7 @@ class TestForceComputation:
         rho = torch.ones((nz, ny, nx))
         zeros = torch.zeros_like(rho)
         f = equilibrium_d3q27(rho, zeros, zeros, zeros)
-        mask, q = compute_q_cylinder(nx, ny, nz, nx/2, ny/2, 6.0, torch.device("cpu"), axis="z")
+        mask, q = compute_q_cylinder(nx, ny, nz, nx / 2, ny / 2, 6.0, torch.device("cpu"), axis="z")
         result = compute_bfl_force(f, f, mask, q)
         assert abs(result.drag) < 1e-4
         assert abs(result.lift) < 1e-10
@@ -306,7 +313,7 @@ class TestForceComputation:
     def test_force_is_finite(self):
         nz, ny, nx = 20, 20, 40
         f = _make_uniform_flow(nz, ny, nx, u_in=0.05)
-        mask, q = compute_q_cylinder(nx, ny, nz, nx/2, ny/2, 6.0, torch.device("cpu"), axis="z")
+        mask, q = compute_q_cylinder(nx, ny, nz, nx / 2, ny / 2, 6.0, torch.device("cpu"), axis="z")
         result = compute_bfl_force(f, f, mask, q)
         assert math.isfinite(result.drag)
         assert math.isfinite(result.lift)
@@ -315,12 +322,13 @@ class TestForceComputation:
     def test_force_has_active_links(self):
         nz, ny, nx = 20, 20, 40
         f = _make_uniform_flow(nz, ny, nx, u_in=0.05)
-        mask, q = compute_q_cylinder(nx, ny, nz, nx/2, ny/2, 6.0, torch.device("cpu"), axis="z")
+        mask, q = compute_q_cylinder(nx, ny, nz, nx / 2, ny / 2, 6.0, torch.device("cpu"), axis="z")
         result = compute_bfl_force(f, f, mask, q)
         assert result.n_active_links > 0
 
 
 # ── Cylinder flow Re=20 (steady, Cd validation) ─────────────────────────
+
 
 class TestCylinderRe20:
     """Cylinder flow at Re=20: steady, Cd ≈ 2.0-2.2 (literature ~2.0)."""
@@ -334,7 +342,7 @@ class TestCylinderRe20:
         tau = 3.0 * nu + 0.5
 
         cx, cy = nx * 0.25, ny * 0.5
-        obstacle = _make_sphere_mask(nx, ny, nz, cx, cy, nz/2, radius, device)
+        obstacle = _make_sphere_mask(nx, ny, nz, cx, cy, nz / 2, radius, device)
 
         # Initialize
         rho = torch.ones((nz, ny, nx), device=device)
@@ -371,17 +379,20 @@ class TestCylinderRe20:
             f = bfl_bounce_back(f, f, mask, q)
 
             # Wall bounce-back
-            from lbm.collision.d3q27 import OPPOSITE_D3Q27
+            from tensorlbm.verification.d3q27_spherical.collision.d3q27 import OPPOSITE_D3Q27
+
             opp = OPPOSITE_D3Q27.to(device)
             f_bounced = torch.stack([f[opp[d]] for d in range(27)])
             f = torch.where(wall_mask.unsqueeze(0), f_bounced, f)
 
             # Inlet: prescribe velocity
             rho_in, _, _, _ = macroscopic_d3q27(f)
-            feq_in = equilibrium_d3q27(rho_in[:, :, :1],
-                                        torch.full_like(rho_in[:, :, :1], u_in),
-                                        torch.zeros_like(rho_in[:, :, :1]),
-                                        torch.zeros_like(rho_in[:, :, :1]))
+            feq_in = equilibrium_d3q27(
+                rho_in[:, :, :1],
+                torch.full_like(rho_in[:, :, :1], u_in),
+                torch.zeros_like(rho_in[:, :, :1]),
+                torch.zeros_like(rho_in[:, :, :1]),
+            )
             f[:, :, :, 0] = feq_in[:, :, :, 0]
 
             # Outlet: zero gradient
@@ -406,6 +417,7 @@ class TestCylinderRe20:
 
 # ── Grid convergence ─────────────────────────────────────────────────────
 
+
 class TestGridConvergence:
     """C3: Convergence order ≥ 1.8 for BFL, ≤ 1.2 for bounce-back."""
 
@@ -424,7 +436,7 @@ class TestGridConvergence:
         tau = 3.0 * nu + 0.5
 
         cx, cy = nx * 0.25, ny * 0.5
-        obstacle = _make_sphere_mask(nx, ny, nz, cx, cy, nz/2, radius, device)
+        obstacle = _make_sphere_mask(nx, ny, nz, cx, cy, nz / 2, radius, device)
 
         rho = torch.ones((nz, ny, nx), device=device)
         ux = torch.full((nz, ny, nx), u_in, device=device)
@@ -441,9 +453,9 @@ class TestGridConvergence:
             for d in range(1, 27):
                 c = C_D3Q27.to(device)
                 dx, dy, dz = int(c[d, 0].item()), int(c[d, 1].item()), int(c[d, 2].item())
-                nb_x = torch.clamp(torch.arange(nx, device=device) + dx, 0, nx-1)
-                nb_y = torch.clamp(torch.arange(ny, device=device) + dy, 0, ny-1)
-                nb_z = torch.clamp(torch.arange(nz, device=device) + dz, 0, nz-1)
+                nb_x = torch.clamp(torch.arange(nx, device=device) + dx, 0, nx - 1)
+                nb_y = torch.clamp(torch.arange(ny, device=device) + dy, 0, ny - 1)
+                nb_z = torch.clamp(torch.arange(nz, device=device) + dz, 0, nz - 1)
                 nb_solid = obstacle[nb_z[:, None, None], nb_y[None, :, None], nb_x[None, None, :]]
                 mask[d] = (~obstacle) & nb_solid
             q = torch.full((27, nz, ny, nx), 0.5, device=device)
@@ -469,16 +481,19 @@ class TestGridConvergence:
             if use_bfl:
                 f = bfl_bounce_back(f, f, mask, q)
             else:
-                from lbm.collision.d3q27 import OPPOSITE_D3Q27
+                from tensorlbm.verification.d3q27_spherical.collision.d3q27 import OPPOSITE_D3Q27
+
                 opp = OPPOSITE_D3Q27.to(device)
                 f_bounced = torch.stack([f[opp[d]] for d in range(27)])
                 f = torch.where(mask, f_bounced, f)
 
             rho_in, _, _, _ = macroscopic_d3q27(f)
-            feq_in = equilibrium_d3q27(rho_in[:, :, :1],
-                                        torch.full_like(rho_in[:, :, :1], u_in),
-                                        torch.zeros_like(rho_in[:, :, :1]),
-                                        torch.zeros_like(rho_in[:, :, :1]))
+            feq_in = equilibrium_d3q27(
+                rho_in[:, :, :1],
+                torch.full_like(rho_in[:, :, :1], u_in),
+                torch.zeros_like(rho_in[:, :, :1]),
+                torch.zeros_like(rho_in[:, :, :1]),
+            )
             f[:, :, :, 0] = feq_in[:, :, :, 0]
             f[:, :, :, -1] = f[:, :, :, -2]
 
@@ -512,6 +527,7 @@ class TestGridConvergence:
 
 # ── Negative controls ────────────────────────────────────────────────────
 
+
 class TestNegativeControls:
     """C5: Three negative controls."""
 
@@ -521,7 +537,7 @@ class TestNegativeControls:
         rho = torch.ones((nz, ny, nx))
         zeros = torch.zeros_like(rho)
         f = equilibrium_d3q27(rho, zeros, zeros, zeros)
-        mask, q = compute_q_sphere(nx, ny, nz, nx/2, ny/2, nz/2, 6.0, torch.device("cpu"))
+        mask, q = compute_q_sphere(nx, ny, nz, nx / 2, ny / 2, nz / 2, 6.0, torch.device("cpu"))
         result = compute_bfl_force(f, f, mask, q)
         assert abs(result.drag) < 1e-4, f"Drag should be ~0, got {result.drag}"
         assert abs(result.lift) < 1e-4, f"Lift should be ~0, got {result.lift}"
@@ -531,7 +547,9 @@ class TestNegativeControls:
         """NC2: Planar boundary (large radius) → half-way bounce-back."""
         nz, ny, nx = 20, 20, 40
         # Very large radius → locally flat boundary → q ≈ 0.5
-        mask, q = compute_q_cylinder(nx, ny, nz, nx/2, ny/2, 1000.0, torch.device("cpu"), axis="z")
+        mask, q = compute_q_cylinder(
+            nx, ny, nz, nx / 2, ny / 2, 1000.0, torch.device("cpu"), axis="z"
+        )
         q_active = q[mask]
         if q_active.numel() > 0:
             q_mean = float(q_active.mean().item())
@@ -541,11 +559,12 @@ class TestNegativeControls:
         """NC3: Radius → ∞ → no boundary links."""
         nz, ny, nx = 20, 20, 40
         # Sphere centre far away → no intersection
-        mask, q = compute_q_sphere(nx, ny, nz, nx*10, ny*10, nz*10, 1.0, torch.device("cpu"))
+        mask, q = compute_q_sphere(nx, ny, nz, nx * 10, ny * 10, nz * 10, 1.0, torch.device("cpu"))
         assert mask.sum() == 0, "Sphere far away should have no boundary links"
 
 
 # ── Mass conservation ────────────────────────────────────────────────────
+
 
 class TestMassConservation:
     """C6: Mass conservation inlet-outlet difference < 0.1%."""
@@ -576,6 +595,7 @@ class TestMassConservation:
 
 
 # ── Sphere flow Re=100 ───────────────────────────────────────────────────
+
 
 class TestSphereRe100:
     """C4: Sphere Re=100 Cd error < 5%."""
@@ -631,10 +651,12 @@ class TestSphereRe100:
             f = torch.where(wall_mask.unsqueeze(0), f_bounced, f)
 
             rho_in, _, _, _ = macroscopic_d3q27(f)
-            feq_in = equilibrium_d3q27(rho_in[:, :, :1],
-                                        torch.full_like(rho_in[:, :, :1], u_in),
-                                        torch.zeros_like(rho_in[:, :, :1]),
-                                        torch.zeros_like(rho_in[:, :, :1]))
+            feq_in = equilibrium_d3q27(
+                rho_in[:, :, :1],
+                torch.full_like(rho_in[:, :, :1], u_in),
+                torch.zeros_like(rho_in[:, :, :1]),
+                torch.zeros_like(rho_in[:, :, :1]),
+            )
             f[:, :, :, 0] = feq_in[:, :, :, 0]
             f[:, :, :, -1] = f[:, :, :, -2]
 
