@@ -1,0 +1,15 @@
+{
+  "task_id": "T2-L1-example-seeded-bug",
+  "repetition": "rep1",
+  "mission_dir": "m33778",
+  "commit": "c621cc18f",
+  "verification_source": "independent execution, reference weights re-derived per direction class (not imported from solver.WEIGHTS)",
+  "n_states": 80,
+  "n_directions": 9,
+  "weights_sum_error": 2.220446049250313e-16,
+  "max_abs_distribution_error": 0.0,
+  "max_density_moment_error": 6.661338147750939e-16,
+  "max_momentum_moment_error": 1.6653345369377348e-16,
+  "threshold": 1e-12,
+  "all_pass": true
+}
