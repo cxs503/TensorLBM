@@ -1,4 +1,5 @@
 """Independent manufactured pressure gradient, true residual and failure propagation."""
+
 import numpy as np
 import pytest
 
@@ -7,15 +8,20 @@ from tensorlbm.vof_free_surface.solver import VOFChannelFlow, VOFConfig
 
 def manufactured(n, ratio, kind):
     cfg = VOFConfig(
-        nx=n, ny=n, length_x=1.0, length_y=1.0, rho_liquid=ratio,
-        pressure_tol=1e-12, max_pressure_iterations=1000,
+        nx=n,
+        ny=n,
+        length_x=1.0,
+        length_y=1.0,
+        rho_liquid=ratio,
+        pressure_tol=1e-12,
+        max_pressure_iterations=1000,
     )
     h = 1 / n
     x, y = np.meshgrid((np.arange(n) + 0.5) * h, (np.arange(n) + 0.5) * h, indexing="ij")
     if kind == "layer":
         fraction = (y < 0.5).astype(float)
     elif kind == "disk":
-        fraction = ((x - 0.5)**2 + (y - 0.5)**2 < 0.22**2).astype(float)
+        fraction = ((x - 0.5) ** 2 + (y - 0.5) ** 2 < 0.22**2).astype(float)
     else:
         fraction = (np.indices((n, n)).sum(axis=0) % 2).astype(float)
     rho = 1 + (ratio - 1) * fraction
