@@ -18,16 +18,16 @@ def disk(n, cx, cy, r=.25):
         for i in range(n):
             x = (i + .5) / n - cx
             x -= round(x)
-            l, u = max(-r, x - .5 / n), min(r, x + .5 / n)
-            if l >= u or b >= r or t <= -r:
+            lo, hi = max(-r, x - .5 / n), min(r, x + .5 / n)
+            if lo >= hi or b >= r or t <= -r:
                 continue
             def chord(s):
                 z = math.sqrt(max(0., r*r - s*s))
                 return max(0., min(t, z) - max(b, -z))
             points = [v for y0 in (b, t) if abs(y0) < r
                       for v in (-math.sqrt(r*r-y0*y0), math.sqrt(r*r-y0*y0))
-                      if l < v < u]
-            a[j, i] = quad(chord, l, u, points=points, epsabs=1e-15)[0] * n*n
+                      if lo < v < hi]
+            a[j, i] = quad(chord, lo, hi, points=points, epsabs=1e-15)[0] * n*n
     return torch.from_numpy(np.clip(a, 0, 1))
 
 
