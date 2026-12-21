@@ -18,12 +18,12 @@ def faces(n, dtype=torch.float64):
 
 def rectangle(n):
     a = torch.arange(n, dtype=torch.float64) / n
-    x = (
-        torch.minimum(a + 1 / n, torch.tensor(0.63, dtype=a.dtype)) - a.clamp_min(0.27)
-    ).clamp_min(0) * n
-    y = (
-        torch.minimum(a + 1 / n, torch.tensor(0.71, dtype=a.dtype)) - a.clamp_min(0.38)
-    ).clamp_min(0) * n
+    x = (torch.minimum(a + 1 / n, torch.tensor(0.63, dtype=a.dtype)) - a.clamp_min(0.27)).clamp_min(
+        0
+    ) * n
+    y = (torch.minimum(a + 1 / n, torch.tensor(0.71, dtype=a.dtype)) - a.clamp_min(0.38)).clamp_min(
+        0
+    ) * n
     return y[:, None] * x[None, :]
 
 

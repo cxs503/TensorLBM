@@ -74,7 +74,7 @@ class CanonicalSourceConsumerTests(unittest.TestCase):
         policy = json.loads(
             (ROOT / "docs/architecture/source_authority_policy.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(len(policy["allowed_active_references"]), 5)
+        self.assertEqual(len(policy["allowed_active_references"]), 3)
         self.assertEqual(
             policy["historical_tree_oid"], self.ledger["source_authority"]["historical_tree_oid"]
         )

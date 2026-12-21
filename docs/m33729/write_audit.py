@@ -4,22 +4,25 @@
 All numbers are injected from docs/m33729/audit_independent.json and the
 reviewer's own rerun runs/audit_rerun.json (no hand-copied digits).
 """
+
 import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
-ind = json.load(open(os.path.join(HERE, 'audit_independent.json')))
-rerun = json.load(open(os.path.join(REPO, 'runs', 'audit_rerun.json')))
-rc = ind['rerun_recompute']
-ref = ind['reference']
-sens = ind['sensitivity_recheck']
-npv = ind['numpy_independent_solver']
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+ind = json.load(open(os.path.join(HERE, "audit_independent.json")))
+rerun = json.load(open(os.path.join(REPO, "runs", "audit_rerun.json")))
+rc = ind["rerun_recompute"]
+ref = ind["reference"]
+sens = ind["sensitivity_recheck"]
+npv = ind["numpy_independent_solver"]
 
-primary_ok = rc['u_profile_max_rel_err'] <= 0.02
-slope_rel = abs(rc['slope_endpoint'] - ref['u_profile_slope']) / ref['u_profile_slope']
-tau_rel_audited = abs(rc['wall_shear_stress_from_ols'] - ref['wall_shear_stress']) / ref['wall_shear_stress']
-tau_rel_design = abs(rc['wall_shear_stress_from_ols'] - 0.000444) / 0.000444
+primary_ok = rc["u_profile_max_rel_err"] <= 0.02
+slope_rel = abs(rc["slope_endpoint"] - ref["u_profile_slope"]) / ref["u_profile_slope"]
+tau_rel_audited = (
+    abs(rc["wall_shear_stress_from_ols"] - ref["wall_shear_stress"]) / ref["wall_shear_stress"]
+)
+tau_rel_design = abs(rc["wall_shear_stress_from_ols"] - 0.000444) / 0.000444
 
 audit = {
     "mission_id": 33729,
@@ -28,9 +31,9 @@ audit = {
     "verdict": "PASS" if primary_ok else "FAIL",
     "headline": (
         "PASS — independent rerun of the spec command reproduces u_profile_max_rel_err="
-        f"{rc['u_profile_max_rel_err']:.3e} ({100*rc['u_profile_max_rel_err']:.4f}%) <= 2% tolerance; "
+        f"{rc['u_profile_max_rel_err']:.3e} ({100 * rc['u_profile_max_rel_err']:.4f}%) <= 2% tolerance; "
         f"profile slope endpoint rel_err={slope_rel:.3e}; wall_shear_stress matches the tau=0.8-consistent analytic value "
-        f"({ref['wall_shear_stress']:.6g}) to {tau_rel_audited:.2e}, while the design ref 0.000444 is {100*tau_rel_design:.2f}% "
+        f"({ref['wall_shear_stress']:.6g}) to {tau_rel_audited:.2e}, while the design ref 0.000444 is {100 * tau_rel_design:.2f}% "
         "off because it assumes nu=0.1333 (tau=0.9) at tau=0.8; no tampering found."
     ),
     "fail_stage": None,
@@ -38,38 +41,45 @@ audit = {
     "spec_params": {
         "command": "PYTHONPATH=src python3 benchmarks/LBM-COUPETTE-LINEAR/run.py --nx 32 --ny 32 --U_lid 0.1 --tau 0.8 --steps 2000 --out runs/couette_linear.json",
         "config_changed_for_rerun": False,
-        "nx": 32, "ny": 32, "U_lid": 0.1, "tau": 0.8, "steps": 2000,
+        "nx": 32,
+        "ny": 32,
+        "U_lid": 0.1,
+        "tau": 0.8,
+        "steps": 2000,
         "defaults_used": {"init": "analytic", "avg_steps": 200, "dtype": "float32"},
     },
     "rerun_got": {
-        "u_profile_max_rel_err": rc['u_profile_max_rel_err'],
-        "u_profile_mean_rel_err": rc['u_profile_mean_rel_err'],
-        "u_profile_l2_rel_err": rc['u_profile_l2_rel_err'],
-        "u_profile_slope_endpoint": rc['slope_endpoint'],
-        "u_profile_slope_ols": rc['slope_ols'],
-        "wall_shear_stress_from_slope": rc['wall_shear_stress_from_ols'],
-        "tau_w_population_flux_independent_solver": npv['tau_w_flux'],
-        "mass_drift_total_2200_steps": rerun['results']['mass_drift_total'],
-        "nu": rc['nu'],
-        "H_eff": rc['H'],
-        "Re": rerun['params']['Re'],
+        "u_profile_max_rel_err": rc["u_profile_max_rel_err"],
+        "u_profile_mean_rel_err": rc["u_profile_mean_rel_err"],
+        "u_profile_l2_rel_err": rc["u_profile_l2_rel_err"],
+        "u_profile_slope_endpoint": rc["slope_endpoint"],
+        "u_profile_slope_ols": rc["slope_ols"],
+        "wall_shear_stress_from_slope": rc["wall_shear_stress_from_ols"],
+        "tau_w_population_flux_independent_solver": npv["tau_w_flux"],
+        "mass_drift_total_2200_steps": rerun["results"]["mass_drift_total"],
+        "nu": rc["nu"],
+        "H_eff": rc["H"],
+        "Re": rerun["params"]["Re"],
     },
     "ref": {
-        "u_profile_slope_analytic": ref['u_profile_slope'],
-        "wall_shear_stress_analytic_tau0.8": ref['wall_shear_stress'],
-        "design_u_profile_slope": ref['design_slope'],
-        "design_wall_shear_stress": ref['design_wall_shear_stress'],
+        "u_profile_slope_analytic": ref["u_profile_slope"],
+        "wall_shear_stress_analytic_tau0.8": ref["wall_shear_stress"],
+        "design_u_profile_slope": ref["design_slope"],
+        "design_wall_shear_stress": ref["design_wall_shear_stress"],
         "tolerance": {"rel_tol": 0.02, "quantity": "u_profile_max_rel_err"},
     },
     "rel_error": {
-        "u_profile_max_rel_err_vs_tol": rc['u_profile_max_rel_err'],
-        "tolerance_margin_factor": 0.02 / rc['u_profile_max_rel_err'],
+        "u_profile_max_rel_err_vs_tol": rc["u_profile_max_rel_err"],
+        "tolerance_margin_factor": 0.02 / rc["u_profile_max_rel_err"],
         "u_profile_slope_endpoint_vs_analytic": slope_rel,
-        "u_profile_slope_ols_vs_analytic": rc['rel_err_slope_ols_vs_analytic'],
+        "u_profile_slope_ols_vs_analytic": rc["rel_err_slope_ols_vs_analytic"],
         "wall_shear_stress_vs_audited_analytic": tau_rel_audited,
         "wall_shear_stress_vs_design_ref_000444": tau_rel_design,
-        "independent_solver_profile_max_rel_err": npv['max_rel_error'],
-        "independent_solver_flux_tau_w_vs_analytic": abs(npv['tau_w_flux'] - ref['wall_shear_stress']) / ref['wall_shear_stress'],
+        "independent_solver_profile_max_rel_err": npv["max_rel_error"],
+        "independent_solver_flux_tau_w_vs_analytic": abs(
+            npv["tau_w_flux"] - ref["wall_shear_stress"]
+        )
+        / ref["wall_shear_stress"],
     },
     "ref_check": (
         "Source provenance verified independently: (1) analytic plane Couette solution u(y)=U_lid*y/H is the standard "
@@ -84,7 +94,11 @@ audit = {
         "The primary acceptance quantity (u_profile_max_rel_err, rel_tol 0.02, ref slope 0.003333) is unaffected and "
         "consistent. The previous round's ref_audit documents exactly this correction and keeps the design values, so "
         "the drift is a spec/design reference defect, not a solver or reporting error; m33728's audited value 0.00033333 "
-        "is independently confirmed by the reviewer's momentum-flux check (tau_w_flux=" + f"{npv['tau_w_flux']:.6g}" + ", rel " + f"{abs(npv['tau_w_flux'] - ref['wall_shear_stress']) / ref['wall_shear_stress']:.2e}" + " vs analytic)."
+        "is independently confirmed by the reviewer's momentum-flux check (tau_w_flux="
+        + f"{npv['tau_w_flux']:.6g}"
+        + ", rel "
+        + f"{abs(npv['tau_w_flux'] - ref['wall_shear_stress']) / ref['wall_shear_stress']:.2e}"
+        + " vs analytic)."
     ),
     "tamper_check": (
         "Diff inspected against merge-base 0da34709d (origin/main): files touched are "
@@ -104,9 +118,9 @@ audit = {
         "solver. No fabrication or tolerance-weakening signs found."
     ),
     "convergence_sensitivity_recheck": {
-        "ic_from_rest_max_rel_err": sens['ic_zero'],
-        "grid_H_max_rel_err": {"30": rc['u_profile_max_rel_err'], **sens['grid']},
-        "precision": sens['precision'],
+        "ic_from_rest_max_rel_err": sens["ic_zero"],
+        "grid_H_max_rel_err": {"30": rc["u_profile_max_rel_err"], **sens["grid"]},
+        "precision": sens["precision"],
         "note": (
             "Reviewer re-measured: from uniform rest at the spec's 2000 steps the profile error is "
             f"{sens['ic_zero']['2000']:.1%} (>2% tolerance), relaxing to {sens['ic_zero']['8000']:.2e} at 8000 steps; "
@@ -117,12 +131,12 @@ audit = {
     },
     "independent_solver": {
         "implementation": "docs/m33729/audit_independent.py::numpy_couette (pure numpy D2Q9 BGK, pre-streaming half-way BB, Ladd moving wall, rho_w from adjacent fluid row)",
-        "max_rel_error": npv['max_rel_error'],
-        "slope_endpoint": npv['slope_endpoint'],
-        "tau_w_flux": npv['tau_w_flux'],
-        "flux_flatness_rel": npv['flux_flatness_rel'],
-        "profile_max_abs_diff_vs_run_py": ind['numpy_vs_runpy']['profile_max_abs_diff'],
-        "slope_diff_vs_run_py": ind['numpy_vs_runpy']['slope_diff'],
+        "max_rel_error": npv["max_rel_error"],
+        "slope_endpoint": npv["slope_endpoint"],
+        "tau_w_flux": npv["tau_w_flux"],
+        "flux_flatness_rel": npv["flux_flatness_rel"],
+        "profile_max_abs_diff_vs_run_py": ind["numpy_vs_runpy"]["profile_max_abs_diff"],
+        "slope_diff_vs_run_py": ind["numpy_vs_runpy"]["slope_diff"],
     },
     "observations": [
         "run.py's moving_wall_bounce_back uses rho_w = sum of wall-cell populations; with tensorlbm.stream's periodic-in-y "
@@ -150,7 +164,7 @@ audit = {
     ],
 }
 
-out_path = os.path.join(REPO, 'benchmarks', 'LBM-COUPETTE-LINEAR', 'audit.json')
-with open(out_path, 'w') as fh:
+out_path = os.path.join(REPO, "benchmarks", "LBM-COUPETTE-LINEAR", "audit.json")
+with open(out_path, "w") as fh:
     json.dump(audit, fh, indent=2)
-print('wrote', out_path, 'verdict=', audit['verdict'])
+print("wrote", out_path, "verdict=", audit["verdict"])

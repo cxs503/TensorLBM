@@ -71,16 +71,16 @@
       "original_git_blob": "2bf99858a131a148f2503d9a4c08edfe05257ff1",
       "original_sha256": "f9c459fe55240037fd38cd7e38ebedb98af7d90ae2047cc94ece7affccb6b219",
       "original_bytes": 1774,
-      "candidate_sha256": "d3214565824fbb778df75d9364374e592b02c1ec3f9ccdbc8877223a75b3eb80",
-      "candidate_bytes": 1815
+      "candidate_sha256": "843926687c578d9d8a6d170e677a651391a916547ce5164a8d18621f2c10c33b",
+      "candidate_bytes": 1432
     },
     {
       "path": "tests/test_source_authority.py",
       "original_git_blob": "2c818199bad2910d561ca9a2406773d4eb015c31",
       "original_sha256": "829de9cf8872eb01310a239cbcac22daa993b709740659afa4ca5fd9c213072c",
       "original_bytes": 11294,
-      "candidate_sha256": "96989dff085ebbce39138b882f19ad67a22fa500882c8e3b72c8895bc92f2140",
-      "candidate_bytes": 14562
+      "candidate_sha256": "dadbf3e811e2981410534a4d01364efc5c2472812a5bb229e5c351b331496888",
+      "candidate_bytes": 14540
     }
   ],
   "source_authority": {
@@ -125,6 +125,14 @@
       "tests/test_plic_variable.py"
     ],
     "treatment": "rebased cleanly; all four concurrent paths are disjoint from the D3Q27 implementation, consumers and governance files"
+  },
+  "r52_composition": {
+    "base_commit": "f22a3819b66586b330eee97810e81670d3df83ee",
+    "scope": "compose the R51 D3Q27 canonical-import gate with the R52 reduction of approved active historical references from five to three",
+    "policy_candidate_sha256": "843926687c578d9d8a6d170e677a651391a916547ce5164a8d18621f2c10c33b",
+    "source_authority_test_candidate_sha256": "dadbf3e811e2981410534a4d01364efc5c2472812a5bb229e5c351b331496888",
+    "numerical_algorithm_changed": false,
+    "scientific_replay_status": "unchanged pre-existing two-failure receipt; not promoted to acceptance"
   },
   "science": {
     "algorithm_changed": false,
