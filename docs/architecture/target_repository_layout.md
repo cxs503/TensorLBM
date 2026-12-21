@@ -48,6 +48,16 @@ to five references without changing the frozen historical tree. No numerical
 algorithm, assertion, threshold or scientific verdict changed, and no local
 scientific replay is claimed because this executor does not provide Torch.
 
+The [canonical active-import ledger](migrations/canonical-active-imports-2026-12-22.json)
+moves the remaining six maintained Python consumers from the implicit
+`src.tensorlbm` namespace path to the published `tensorlbm` package. Four
+direct benchmark commands still resolve the checkout-local `src/` directory,
+while two tests use the installed package. A static active-tree guard prevents
+new nested-source imports without scanning frozen development history. File
+paths recorded as provenance remain `src/tensorlbm/...`; no numerical
+algorithm, assertion, threshold, input, asset or scientific verdict changed,
+and no scientific replay is claimed.
+
 The preceding root-recovery PR #3627 entered `main` as `43ee9fc1` with tree
 `9a31e61c` while its exact-head workflows were still queued. That merge event
 is recorded as a gate breach, not as acceptance. Exact-head and `main`-push CI
