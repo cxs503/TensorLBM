@@ -37,8 +37,9 @@ import time
 
 import torch
 
-# Ensure we use the worktree source
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'TensorLBM', 'src'))
+# Resolve the maintained package from this repository, independent of checkout name.
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, os.path.join(REPO_ROOT, "src"))
 
 from tensorlbm.d2q9 import equilibrium, macroscopic
 from tensorlbm.multiphase import (

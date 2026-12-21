@@ -167,15 +167,14 @@ jobs:
           python -m pytest -q --timeout=900 -o timeout_func_only=false \
             tests/test_xval_poiseuille_force_anchor.py tests/test_cavity_solver_bc_invariants.py \
             2>&1 | tee artifacts/ci/xval_canonical.log
-      - name: Replay historical cross-validation assertions
+      - name: Run canonical cross-validation assertions
         if: ${{ !cancelled() && steps.scope.outcome == 'success' }}
-        working-directory: development/legacy/TensorLBM
         env:
           PYTHONPATH: src
         run: |
-          mkdir -p "$GITHUB_WORKSPACE/artifacts/ci"
+          mkdir -p artifacts/ci
           python -m pytest -q tests/test_xval_assert_gate.py --timeout=900 -o timeout_func_only=false \
-            2>&1 | tee "$GITHUB_WORKSPACE/artifacts/ci/xval_assert_gate.log"
+            2>&1 | tee artifacts/ci/xval_assert_gate.log
       - name: Run anchor xval gate (machine-asserted, writes artifacts)
         if: ${{ !cancelled() && steps.scope.outcome == 'success' }}
         env:

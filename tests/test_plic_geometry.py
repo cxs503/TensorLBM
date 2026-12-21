@@ -40,7 +40,9 @@ def reference(nx, ny, fraction):
     return (lo + hi) / 2
 
 
-@pytest.mark.parametrize("dtype,area_tol,offset_tol", [(torch.float64, 1e-13, 1e-9), (torch.float32, 3e-7, 3e-6)])
+@pytest.mark.parametrize(
+    "dtype,area_tol,offset_tol", [(torch.float64, 1e-13, 1e-9), (torch.float32, 3e-7, 3e-6)]
+)
 def test_geometry(dtype, area_tol, offset_tol):
     normals = [(math.cos(i * math.pi / 12), math.sin(i * math.pi / 12)) for i in range(24)]
     normals += [(1, 0), (0, -1), (1, 1e-12), (-1, 1e-9), (1e-12, -1), (2, 3), (-4, 1), (1, -1)]
@@ -49,7 +51,9 @@ def test_geometry(dtype, area_tol, offset_tol):
     a, x, y = rows.T
     d = plic_offset_2d(a, x, y)
     ae = max(abs(area(float(i), float(j), float(k)) - float(f)) for f, i, j, k in zip(a, x, y, d))
-    de = max(abs(reference(float(i), float(j), float(f)) - float(k)) for f, i, j, k in zip(a, x, y, d))
+    de = max(
+        abs(reference(float(i), float(j), float(f)) - float(k)) for f, i, j, k in zip(a, x, y, d)
+    )
     scale = (plic_offset_2d(a, x * 17, y * 17) - d).abs().max().item()
     complement = (plic_offset_2d(1 - a, -x, -y) + d).abs().max().item()
     print(dtype, len(rows), ae, de, scale, complement)
@@ -59,8 +63,13 @@ def test_geometry(dtype, area_tol, offset_tol):
     # Compare it against its own independent area and offset reference.
     ac = 1 - a
     dc = plic_offset_2d(ac, -x, -y)
-    ce = max(abs(area(float(i), float(j), float(k)) - float(f)) for f, i, j, k in zip(ac, -x, -y, dc))
-    co = max(abs(reference(float(i), float(j), float(f)) - float(k)) for f, i, j, k in zip(ac, -x, -y, dc))
+    ce = max(
+        abs(area(float(i), float(j), float(k)) - float(f)) for f, i, j, k in zip(ac, -x, -y, dc)
+    )
+    co = max(
+        abs(reference(float(i), float(j), float(f)) - float(k))
+        for f, i, j, k in zip(ac, -x, -y, dc)
+    )
     print("rounded complement", ce, co)
     assert ce <= area_tol and co <= offset_tol
     if dtype == torch.float64:
@@ -70,7 +79,9 @@ def test_geometry(dtype, area_tol, offset_tol):
     assert abs(area(1, 1, 0.1 - 0.5) - 0.1) > 0.005
 
 
-@pytest.mark.parametrize("a,x,y", [(-0.1, 1, 0), (1.1, 1, 0), (0.5, 0, 0), (float("nan"), 1, 0), (0.5, float("inf"), 1)])
+@pytest.mark.parametrize(
+    "a,x,y", [(-0.1, 1, 0), (1.1, 1, 0), (0.5, 0, 0), (float("nan"), 1, 0), (0.5, float("inf"), 1)]
+)
 def test_invalid(a, x, y):
     with pytest.raises(ValueError):
         plic_offset_2d(*(torch.tensor(v, dtype=torch.float64) for v in (a, x, y)))

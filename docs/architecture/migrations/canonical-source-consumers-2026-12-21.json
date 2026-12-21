@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "base_commit": "fbcec7046bed03c92b91b53d454a92225a5b05a7",
+  "base_tree": "86cb66c8ff13dfac9dc383436a5dee83a4debcf0",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "entries": [
+    {
+      "path": "benchmarks/verified/permeability3d/run.py",
+      "old_source_path": "/srv/tensor/shared/tensor_eco/agent_work/m102/TensorLBM/src",
+      "new_source_path": "src/tensorlbm",
+      "canonical_parent_depth": 3,
+      "original_git_blob": "43fb76f39342061169ddc53838704d8dc8f5247d",
+      "original_sha256": "d630dcc96e41a285cc5551ac157bdbff5e460c260021065fdc6d65a1b0d87214",
+      "original_bytes": 30133,
+      "candidate_git_blob": "6c4fe2f4c2af114a660078059fb637a0778cd0c8",
+      "candidate_sha256": "a36e488fc76c31e10d485497c5376f93ae59d99c09f54dc9e79788e6051596e4",
+      "candidate_bytes": 30178,
+      "callable_ast_sha256": "311d9ac6fe68f3e996174c62a51c4a86dd1088f8fe59c8388509d9af7bdfa360"
+    },
+    {
+      "path": "benchmarks/xval_huang2007_contact_angle_inversion/run_xval.py",
+      "old_source_path": "../../TensorLBM/src",
+      "new_source_path": "src/tensorlbm",
+      "canonical_parent_depth": 2,
+      "original_git_blob": "1d78728d4f554fb6db31aa131adf4bbdb9cb777c",
+      "original_sha256": "46926fbe4e8a813cf6e654e918237cc8bcd8bd315ef31450f488ecd8dbcaaf89",
+      "original_bytes": 16636,
+      "candidate_git_blob": "f131ef73cc5724f6588073092b46ad4588179bf2",
+      "candidate_sha256": "43ca0b7cdfe46566207c2e71a6a64924a06bb515bce3019ca047fe87a9664a26",
+      "candidate_bytes": 16725,
+      "callable_ast_sha256": "7d623e118a748f8c29755873ed4224383aeb238a91938b9fef4956465df4545b"
+    }
+  ],
+  "ci_consumers": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "old_working_directory": "development/legacy/TensorLBM",
+      "new_working_directory": ".",
+      "test": "tests/test_xval_assert_gate.py",
+      "original_git_blob": "a668a3c62b8422bd5172e3e3ae6721fe46aa9d00",
+      "original_sha256": "e71abf8d1b7de10dd39207e5355cf84a41163c8a0976504893ffd8b34c4d9888",
+      "original_bytes": 14617,
+      "candidate_git_blob": "e76b76ea22ba5dc3d8e7577d3483bf351a77b597",
+      "candidate_sha256": "296aa33dc3adca24ab0d5c15782c1c950e749b52583ba2b0b5b3b5ff6be762ce",
+      "candidate_bytes": 14517
+    },
+    {
+      "path": ".github/workflows/loongarch-native.yml",
+      "old_working_directory": "development/legacy/TensorLBM",
+      "new_working_directory": ".",
+      "test": "tests/test_xval_assert_gate.py",
+      "original_git_blob": "e9c336e24ed113ca3bd2d62fbdbb3701b7837e9a",
+      "original_sha256": "a1afc601fc783b668afe8441540d8758899445f83d5069b673a43d354945bdbc",
+      "original_bytes": 4670,
+      "candidate_git_blob": "4a00ba837630c3c2516d719108a892742e243467",
+      "candidate_sha256": "d082be59e503a24c2792fbd1878b34b410de84d35b3b90fadb4994a96431389b",
+      "candidate_bytes": 4570
+    }
+  ],
+  "source_authority": {
+    "canonical_root": "src/tensorlbm",
+    "historical_root": "development/legacy/TensorLBM",
+    "historical_tree_oid": "f482f80c56e861d7a5c038d1b6647394edaa1ba2",
+    "allowed_active_references_before": 9,
+    "allowed_active_references_after": 5,
+    "removed_consumers": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/loongarch-native.yml",
+      "benchmarks/verified/permeability3d/run.py",
+      "benchmarks/xval_huang2007_contact_angle_inversion/run_xval.py"
+    ]
+  },
+  "compatibility": {
+    "historical_xval_test": "development/legacy/TensorLBM/tests/test_xval_assert_gate.py",
+    "canonical_xval_test": "tests/test_xval_assert_gate.py",
+    "test_equivalence": "byte-identical after replacing the two historical README path strings with their canonical benchmark-history path",
+    "runner_static_parse": "passed",
+    "runner_callable_ast_unchanged": true,
+    "source_authority_gate": "passed locally with five remaining explicit historical references",
+    "runtime_import_receipt": "not_run: local executor has no torch installation; exact-head hosted CI is required"
+  },
+  "concurrent_main_revalidation": {
+    "merges": [
+      {
+        "pr": 3643,
+        "merge_commit": "fbcec7046bed03c92b91b53d454a92225a5b05a7",
+        "scope": "add PLIC geometry contract and tests"
+      }
+    ],
+    "conflicts": [],
+    "candidate_scope_unchanged": true,
+    "format_only_repair": {
+      "path": "tests/test_plic_geometry.py",
+      "original_git_blob": "5036130e2a51ed1fb92e8963b25f63cd34a232db",
+      "original_sha256": "c1e2c7825e5f3f10a42b8474c36229eb675aa50cca3836d24377df36aa435f3b",
+      "original_bytes": 3376,
+      "candidate_git_blob": "099aeafde9ad0ce383675c2e4e22e25c673991ed",
+      "candidate_sha256": "5cf43e22d1a4c4002e3181de2876216f3d9a664c20e6f3005a6b416af5e59e76",
+      "candidate_bytes": 3438,
+      "full_ast_unchanged": true,
+      "numerical_algorithm_changed": false
+    }
+  },
+  "prior_batch_merge_observation": {
+    "pr": 3627,
+    "merge_commit": "43ee9fc1d3067d0e8577913c9341eb81ddbae02e",
+    "merge_tree": "9a31e61c7fab97650bb8b14296547fd7ef45a8da",
+    "observation": "merge-master merged while the exact-head pull_request workflows were still queued; queued runs are not counted as acceptance",
+    "required_follow_up": "retain exact-head and main-push CI evidence separately; do not merge this batch before applicable checks complete successfully"
+  },
+  "science": {
+    "algorithm_changed": false,
+    "assertions_changed": false,
+    "thresholds_changed": false,
+    "historical_verified_used_as_current": false,
+    "scientific_replay": "not_run_for_source-path-and-ci-owner-migration"
+  }
+}

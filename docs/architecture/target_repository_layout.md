@@ -6,6 +6,28 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [canonical source-consumer ledger](migrations/canonical-source-consumers-2026-12-21.json)
+routes the maintained permeability and Huang-contact-angle runners through the
+repository-local `src/tensorlbm` package and makes the CPython and LoongArch CI
+jobs execute the canonical cross-validation assertions instead of changing
+into the frozen checkout. The archived test and canonical test are identical
+apart from two relocated README pointers; both runner callable-body AST hashes
+are unchanged. This reduces the explicit active nested-source backlog from nine
+to five references without changing the frozen historical tree. No numerical
+algorithm, assertion, threshold or scientific verdict changed, and no local
+scientific replay is claimed because this executor does not provide Torch.
+
+The preceding root-recovery PR #3627 entered `main` as `43ee9fc1` with tree
+`9a31e61c` while its exact-head workflows were still queued. That merge event
+is recorded as a gate breach, not as acceptance. Exact-head and `main`-push CI
+results remain separate evidence and must complete successfully before this
+follow-up batch can merge.
+
+Concurrent PR #3643 added the PLIC geometry contract while this batch was in
+progress. Its implementation and assertions are retained unchanged; the one
+new unformatted test file received Ruff formatting only, with full AST equality
+recorded in the same ledger so the repository lint ratchet does not regress.
+
 The [m33635 papers-root and m33589 source-backup recovery ledger](migrations/m33635-papers-root-m33589-source-backup-recovery-2026-12-21.json)
 retires the `papers/` root reintroduced by PR #3636 by placing its complete
 twelve-file T1 audit beneath the registered oscillatory-cylinder Benchmark.

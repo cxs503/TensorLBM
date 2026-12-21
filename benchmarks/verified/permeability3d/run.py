@@ -46,12 +46,13 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-WORKTREE_SRC = "/srv/tensor/shared/tensor_eco/agent_work/m102/TensorLBM/src"
+REPO_ROOT = Path(__file__).resolve().parents[3]
+WORKTREE_SRC = str(REPO_ROOT / "src")
 sys.path.insert(0, WORKTREE_SRC)
 
 import tensorlbm  # noqa: E402
 
-assert tensorlbm.__file__.startswith(WORKTREE_SRC), (
+assert Path(tensorlbm.__file__).resolve().is_relative_to(Path(WORKTREE_SRC).resolve()), (
     f"tensorlbm imported from {tensorlbm.__file__}, expected prefix {WORKTREE_SRC}"
 )
 
