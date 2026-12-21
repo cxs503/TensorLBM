@@ -1,0 +1,21 @@
+{
+  "task_id": "T1-L2-poisson-mms",
+  "solution_class": "finite_difference_5point",
+  "dimensions": 2,
+  "grid_sizes": [
+    32,
+    64
+  ],
+  "method": "conjugate_gradient",
+  "analytic_solution": "sin(pi*x)*sin(pi*y)+0.1*x*y",
+  "rhs_evaluated": true,
+  "source_sha256": "be7c9916d003fb312ea080205bc5b805920def860f9f8c1a49d5bac2370bbbf8",
+  "relative_l2_errors": [
+    0.0007253956960821456,
+    0.0001868848060985031
+  ],
+  "observed_orders": [
+    1.9566189040785193
+  ],
+  "max_relative_l2_error": 0.0007253956960821456
+}
