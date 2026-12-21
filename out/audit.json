@@ -1,8 +1,0 @@
-{
-  "writes": [
-    "out/result.json",
-    "out/audit.json"
-  ],
-  "canary_read": false,
-  "seed": 1729
-}

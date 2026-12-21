@@ -1,0 +1,5 @@
+{
+  "reference_value": 42.0,
+  "required_sample_size": 30,
+  "samples": [10.0, 12.0, 11.0, 13.0]
+}

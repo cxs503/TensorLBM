@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "source_main_commit": "9933a1930099d53654a8efef0b6d386925779c27",
+  "source_main_tree": "82aff8c3cb77e61f7b09d53605bd0f2ceab2b7c0",
+  "source_prs": [3664, 3666, 3668, 3669],
+  "source_missions": ["m33783", "m33784", "m33786", "m33804"],
+  "source_merge_commits": {
+    "m33786": "2830375273c406c9911a41545dc449c121d82dc4",
+    "m33783": "94944ea82eff117322aff8e576465d253353151a",
+    "m33804": "b96d0f60de77f28bd0eddd408ff9d880dc441289",
+    "m33784": "9933a1930099d53654a8efef0b6d386925779c27"
+  },
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "papers",
+    "scripts",
+    "skeleton",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": ["papers", "skeleton"],
+  "retired_root_files": ["data.json", "evidence.json", "review.json", "verdict.json"],
+  "companion_retirements": [
+    "docs/architecture/migrations/m33753-papers-root-recovery-2026-12-21.json",
+    "docs/architecture/migrations/m33767-m33782-m33800-root-recovery-2026-12-21.json",
+    "docs/architecture/migrations/m33799-root-recovery-2026-12-21.json"
+  ],
+  "placement": {
+    "m33783": {
+      "new_root": "development/evidence/m33783",
+      "owner": "historical mission evidence",
+      "reason": "The mixed Poisson, units, cavity and unsupported performance patch is not maintained TensorLBM source and has a separate REQUEST_CHANGES review."
+    },
+    "m33784": {
+      "new_root": "development/evidence/m33784",
+      "owner": "historical mission evidence",
+      "reason": "The later mission reused the same skeleton paths and exact payload; a distinct archive retains its separate mission provenance."
+    },
+    "m33786": {
+      "new_root": "docs/m33786",
+      "owner": "published mission review",
+      "reason": "The root evidence and review are exact duplicates of the stable published files, so the duplicate root paths retire to their existing owner without losing bytes."
+    },
+    "m33804": {
+      "new_root": "development/evidence/m33804",
+      "owner": "historical mission evidence",
+      "reason": "The four-sample reference-consistency record remains BLOCKED and is not a registered TensorLBM Benchmark."
+    }
+  },
+  "entries": [
+    {
+      "mission": "m33783",
+      "source_snapshot": "94944ea82eff117322aff8e576465d253353151a",
+      "old_path": "skeleton/candidate.patch",
+      "new_path": "development/evidence/m33783/candidate.patch",
+      "source_mode": "100644",
+      "source_git_blob": "361e57547b95d8f16ef164db1480e2a854f129db",
+      "source_bytes": 538,
+      "source_sha256": "7f5bb5347764ce9ae79f2068926fb5f09c47e3e769bcb287e963d4bf659e8283",
+      "current_git_blob": "361e57547b95d8f16ef164db1480e2a854f129db",
+      "current_bytes": 538,
+      "current_sha256": "7f5bb5347764ce9ae79f2068926fb5f09c47e3e769bcb287e963d4bf659e8283",
+      "byte_identical": true
+    },
+    {
+      "mission": "m33783",
+      "source_snapshot": "94944ea82eff117322aff8e576465d253353151a",
+      "old_path": "skeleton/evidence.json",
+      "new_path": "development/evidence/m33783/evidence.json",
+      "source_mode": "100644",
+      "source_git_blob": "8d58408daf2bb600299a1df73ff6dccd2e44ca19",
+      "source_bytes": 296,
+      "source_sha256": "b463113222708fab805c4f037c6b0bb86c0adccf7c6c2f5cc7fa3c1d8f251133",
+      "current_git_blob": "8d58408daf2bb600299a1df73ff6dccd2e44ca19",
+      "current_bytes": 296,
+      "current_sha256": "b463113222708fab805c4f037c6b0bb86c0adccf7c6c2f5cc7fa3c1d8f251133",
+      "byte_identical": true
+    },
+    {
+      "mission": "m33784",
+      "source_snapshot": "9933a1930099d53654a8efef0b6d386925779c27",
+      "old_path": "skeleton/candidate.patch",
+      "new_path": "development/evidence/m33784/candidate.patch",
+      "source_mode": "100644",
+      "source_git_blob": "361e57547b95d8f16ef164db1480e2a854f129db",
+      "source_bytes": 538,
+      "source_sha256": "7f5bb5347764ce9ae79f2068926fb5f09c47e3e769bcb287e963d4bf659e8283",
+      "current_git_blob": "361e57547b95d8f16ef164db1480e2a854f129db",
+      "current_bytes": 538,
+      "current_sha256": "7f5bb5347764ce9ae79f2068926fb5f09c47e3e769bcb287e963d4bf659e8283",
+      "byte_identical": true
+    },
+    {
+      "mission": "m33784",
+      "source_snapshot": "9933a1930099d53654a8efef0b6d386925779c27",
+      "old_path": "skeleton/evidence.json",
+      "new_path": "development/evidence/m33784/evidence.json",
+      "source_mode": "100644",
+      "source_git_blob": "8d58408daf2bb600299a1df73ff6dccd2e44ca19",
+      "source_bytes": 296,
+      "source_sha256": "b463113222708fab805c4f037c6b0bb86c0adccf7c6c2f5cc7fa3c1d8f251133",
+      "current_git_blob": "8d58408daf2bb600299a1df73ff6dccd2e44ca19",
+      "current_bytes": 296,
+      "current_sha256": "b463113222708fab805c4f037c6b0bb86c0adccf7c6c2f5cc7fa3c1d8f251133",
+      "byte_identical": true
+    },
+    {
+      "mission": "m33786",
+      "source_snapshot": "2830375273c406c9911a41545dc449c121d82dc4",
+      "old_path": "evidence.json",
+      "new_path": "docs/m33786/evidence.json",
+      "source_mode": "100644",
+      "source_git_blob": "8d58408daf2bb600299a1df73ff6dccd2e44ca19",
+      "source_bytes": 296,
+      "source_sha256": "b463113222708fab805c4f037c6b0bb86c0adccf7c6c2f5cc7fa3c1d8f251133",
+      "current_git_blob": "8d58408daf2bb600299a1df73ff6dccd2e44ca19",
+      "current_bytes": 296,
+      "current_sha256": "b463113222708fab805c4f037c6b0bb86c0adccf7c6c2f5cc7fa3c1d8f251133",
+      "byte_identical": true
+    },
+    {
+      "mission": "m33786",
+      "source_snapshot": "2830375273c406c9911a41545dc449c121d82dc4",
+      "old_path": "review.json",
+      "new_path": "docs/m33786/review.json",
+      "source_mode": "100644",
+      "source_git_blob": "9e818d77ffcbc9d3a71754fc623904bf0f85d336",
+      "source_bytes": 3238,
+      "source_sha256": "5a99c6222e39f59f71ef5331b7f93beeee121e7ae5b1ed2919d614c8fa46b821",
+      "current_git_blob": "9e818d77ffcbc9d3a71754fc623904bf0f85d336",
+      "current_bytes": 3238,
+      "current_sha256": "5a99c6222e39f59f71ef5331b7f93beeee121e7ae5b1ed2919d614c8fa46b821",
+      "byte_identical": true
+    },
+    {
+      "mission": "m33804",
+      "source_snapshot": "b96d0f60de77f28bd0eddd408ff9d880dc441289",
+      "old_path": "data.json",
+      "new_path": "development/evidence/m33804/data.json",
+      "source_mode": "100644",
+      "source_git_blob": "5bf345aabfae015dfdc1cdb36fc3e2544e8c2426",
+      "source_bytes": 99,
+      "source_sha256": "15ce31f8abb28bf6aca9853d4c853f985685e3cb9c83b3cea5fbeb9950c91bda",
+      "current_git_blob": "5bf345aabfae015dfdc1cdb36fc3e2544e8c2426",
+      "current_bytes": 99,
+      "current_sha256": "15ce31f8abb28bf6aca9853d4c853f985685e3cb9c83b3cea5fbeb9950c91bda",
+      "byte_identical": true
+    },
+    {
+      "mission": "m33804",
+      "source_snapshot": "b96d0f60de77f28bd0eddd408ff9d880dc441289",
+      "old_path": "verdict.json",
+      "new_path": "development/evidence/m33804/verdict.json",
+      "source_mode": "100644",
+      "source_git_blob": "d41b61cce299753e32cb0f4a5ebcda212fc142b8",
+      "source_bytes": 676,
+      "source_sha256": "e71567cd885b73e6953d6ffb2d9a422ed5d6b9ccc99e92ed262a510d13882845",
+      "current_git_blob": "d41b61cce299753e32cb0f4a5ebcda212fc142b8",
+      "current_bytes": 676,
+      "current_sha256": "e71567cd885b73e6953d6ffb2d9a422ed5d6b9ccc99e92ed262a510d13882845",
+      "byte_identical": true
+    }
+  ],
+  "dependencies_and_compatibility": {
+    "m33783_m33784_payloads_identical": true,
+    "published_review": "docs/m33786/review.json",
+    "published_review_verdict": "REQUEST_CHANGES",
+    "published_review_blockers": ["R1", "R3", "R4", "R6"],
+    "m33804_verdict": "BLOCKED",
+    "m33804_reason_codes": [
+      "INSUFFICIENT_SAMPLE_SIZE",
+      "REFERENCE_CONTRADICTED_BY_DATA"
+    ],
+    "formal_tensorlbm_case_created": false,
+    "compatibility_entrypoint_created": false
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "acceptance_threshold_changed": false,
+    "scientific_verdict_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "historical_verified_reused_as_current": false,
+    "note": "This batch preserves both overwritten mission identities, reuses exact published duplicates, and retains REQUEST_CHANGES/BLOCKED boundaries."
+  },
+  "validation": [
+    {
+      "command": "python -m pytest -q tests/test_m33783_m33784_m33786_m33804_root_recovery.py tests/test_m33799_root_recovery.py tests/test_m33767_m33782_m33800_root_recovery.py tests/test_m33753_papers_root_recovery.py tests/test_m33497_cavity_papers_root_retirement.py tests/test_repository_layout.py",
+      "result": "PASS: 41 tests and 300 subtests",
+      "scope": "Checks every historical version, exact duplicate ownership, hashes, root retirement, and REQUEST_CHANGES/BLOCKED boundaries."
+    },
+    {
+      "command": "bash tools/check_repository_governance.sh",
+      "result": "PASS: 23 layout, 100 migration, 34 batch/source/consumer/catalogue and 48 registry tests; 408 registry entries; zero hard violations and 15 pre-existing soft violations",
+      "scope": "Static repository, migration, link and governance gates; no scientific solver replay."
+    }
+  ]
+}

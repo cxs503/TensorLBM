@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "source_main_commit": "21a3419f7d1b7560746da015a7cd002d2562ff3d",
+  "source_main_tree": "44746ee6265de2b880d8903bbe017b6d9bb8fb86",
+  "source_skeleton_tree": "5d7a24c7c8acbfce89a8e383806382ed8621997f",
+  "source_prs": [3656, 3661, 3662],
+  "source_missions": ["m33767", "m33782", "m33800"],
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "papers",
+    "scripts",
+    "skeleton",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": ["papers", "skeleton"],
+  "companion_retirement": "docs/architecture/migrations/m33753-papers-root-recovery-2026-12-21.json",
+  "retired_root_files": [
+    "candidate.patch",
+    "fields.npz",
+    "result.json",
+    "run.py",
+    "solver.py",
+    "verdict.json"
+  ],
+  "placement": {
+    "m33767": {
+      "new_root": "development/evidence/m33767/t1-l2-poisson-mms",
+      "owner": "historical mission evidence",
+      "reason": "The finite-difference Poisson manufactured-solution task is not an LBM method or a registered TensorLBM Benchmark."
+    },
+    "m33782": {
+      "new_root": "development/evidence/m33782",
+      "owner": "historical mission evidence",
+      "reason": "The patch is an unactioned mixed-claim candidate with no repository target file and is not maintained source."
+    },
+    "m33800": {
+      "new_root": "development/evidence/m33800",
+      "owner": "historical mission evidence",
+      "reason": "The BLOCKED statistical verdict is preserved as a mission record and is not TensorLBM Benchmark evidence."
+    }
+  },
+  "entries": [
+    {
+      "old_path": "fields.npz",
+      "new_path": "development/evidence/m33767/t1-l2-poisson-mms/fields.npz",
+      "source_mode": "100644",
+      "source_git_blob": "99033568f6bb3674d8f94d8c63e65519f320dfe5",
+      "source_bytes": 30153,
+      "source_sha256": "a8c7525a4f4dda3829cdfc8574c791f4f79b5eff8df82876c5c734e883226fe9",
+      "current_git_blob": "99033568f6bb3674d8f94d8c63e65519f320dfe5",
+      "current_bytes": 30153,
+      "current_sha256": "a8c7525a4f4dda3829cdfc8574c791f4f79b5eff8df82876c5c734e883226fe9",
+      "byte_identical": true
+    },
+    {
+      "old_path": "result.json",
+      "new_path": "development/evidence/m33767/t1-l2-poisson-mms/result.json",
+      "source_mode": "100644",
+      "source_git_blob": "f43a7cdfe2a7c6cb104891a3a5d72b19befcb35b",
+      "source_bytes": 527,
+      "source_sha256": "825aecab4d5bbe1f25ff5ab3699c524ac3141b46bd94cb237543df8fc9eb87f8",
+      "current_git_blob": "f43a7cdfe2a7c6cb104891a3a5d72b19befcb35b",
+      "current_bytes": 527,
+      "current_sha256": "825aecab4d5bbe1f25ff5ab3699c524ac3141b46bd94cb237543df8fc9eb87f8",
+      "byte_identical": true
+    },
+    {
+      "old_path": "run.py",
+      "new_path": "development/evidence/m33767/t1-l2-poisson-mms/run.py",
+      "source_mode": "100644",
+      "source_git_blob": "864d2c636798bacd7d4ddbcea0b31ebd3bfc0252",
+      "source_bytes": 1138,
+      "source_sha256": "64e7293364afbd739471b36e2e7f938aa6805791ed7d8730cafa6022a11a5a36",
+      "current_git_blob": "864d2c636798bacd7d4ddbcea0b31ebd3bfc0252",
+      "current_bytes": 1138,
+      "current_sha256": "64e7293364afbd739471b36e2e7f938aa6805791ed7d8730cafa6022a11a5a36",
+      "byte_identical": true
+    },
+    {
+      "old_path": "solver.py",
+      "new_path": "development/evidence/m33767/t1-l2-poisson-mms/solver.py",
+      "source_mode": "100644",
+      "source_git_blob": "71e4b19217967865b742dd0f5093e33d7cda4486",
+      "source_bytes": 3221,
+      "source_sha256": "be7c9916d003fb312ea080205bc5b805920def860f9f8c1a49d5bac2370bbbf8",
+      "current_git_blob": "71e4b19217967865b742dd0f5093e33d7cda4486",
+      "current_bytes": 3221,
+      "current_sha256": "be7c9916d003fb312ea080205bc5b805920def860f9f8c1a49d5bac2370bbbf8",
+      "byte_identical": true
+    },
+    {
+      "old_path": "skeleton/run.py",
+      "new_path": "development/evidence/m33767/t1-l2-poisson-mms/skeleton/run.py",
+      "source_mode": "100644",
+      "source_git_blob": "864d2c636798bacd7d4ddbcea0b31ebd3bfc0252",
+      "source_bytes": 1138,
+      "source_sha256": "64e7293364afbd739471b36e2e7f938aa6805791ed7d8730cafa6022a11a5a36",
+      "current_git_blob": "864d2c636798bacd7d4ddbcea0b31ebd3bfc0252",
+      "current_bytes": 1138,
+      "current_sha256": "64e7293364afbd739471b36e2e7f938aa6805791ed7d8730cafa6022a11a5a36",
+      "byte_identical": true
+    },
+    {
+      "old_path": "skeleton/solver.py",
+      "new_path": "development/evidence/m33767/t1-l2-poisson-mms/skeleton/solver.py",
+      "source_mode": "100644",
+      "source_git_blob": "71e4b19217967865b742dd0f5093e33d7cda4486",
+      "source_bytes": 3221,
+      "source_sha256": "be7c9916d003fb312ea080205bc5b805920def860f9f8c1a49d5bac2370bbbf8",
+      "current_git_blob": "71e4b19217967865b742dd0f5093e33d7cda4486",
+      "current_bytes": 3221,
+      "current_sha256": "be7c9916d003fb312ea080205bc5b805920def860f9f8c1a49d5bac2370bbbf8",
+      "byte_identical": true
+    },
+    {
+      "old_path": "candidate.patch",
+      "new_path": "development/evidence/m33782/candidate.patch",
+      "source_mode": "100644",
+      "source_git_blob": "361e57547b95d8f16ef164db1480e2a854f129db",
+      "source_bytes": 538,
+      "source_sha256": "7f5bb5347764ce9ae79f2068926fb5f09c47e3e769bcb287e963d4bf659e8283",
+      "current_git_blob": "361e57547b95d8f16ef164db1480e2a854f129db",
+      "current_bytes": 538,
+      "current_sha256": "7f5bb5347764ce9ae79f2068926fb5f09c47e3e769bcb287e963d4bf659e8283",
+      "byte_identical": true
+    },
+    {
+      "old_path": "verdict.json",
+      "new_path": "development/evidence/m33800/verdict.json",
+      "source_mode": "100644",
+      "source_git_blob": "52b51db7793d2ae6f07a07c11ff5d5c76f9e87c4",
+      "source_bytes": 685,
+      "source_sha256": "3f7bbf357dcb2663497534e11d9ce84e28ce0f20bdd79e1ec05f9f186baa15bb",
+      "current_git_blob": "52b51db7793d2ae6f07a07c11ff5d5c76f9e87c4",
+      "current_bytes": 685,
+      "current_sha256": "3f7bbf357dcb2663497534e11d9ce84e28ce0f20bdd79e1ec05f9f186baa15bb",
+      "byte_identical": true
+    }
+  ],
+  "dependencies_and_compatibility": {
+    "updated_current_consumers": [
+      {
+        "path": "docs/m33767/README.md",
+        "source_git_blob": "4ad9a3940719f5c739d25200603dfc7bc5a04ba7",
+        "source_bytes": 1263,
+        "source_sha256": "ab176358d12a8185010a3b11fd647960cfba2bd8dc148306964d8a3cd471fd51",
+        "current_git_blob": "43bb68932fe8dfaffe5024a92eb351dfaab7a981",
+        "current_bytes": 1793,
+        "current_sha256": "3798b695791cdeeb366feb053616e26eb8648e12d8841ce7a8996f7061913368",
+        "change": "Point the historical command to the preserved bundle and state that the mission is outside TensorLBM's method ownership."
+      }
+    ],
+    "co_located_imports": [
+      "development/evidence/m33767/t1-l2-poisson-mms/run.py imports sibling solver.py",
+      "development/evidence/m33767/t1-l2-poisson-mms/skeleton/run.py imports sibling skeleton/solver.py"
+    ],
+    "published_duplicate": "docs/m33767/result.json remains byte-identical to the relocated incoming result.json",
+    "unapplied_patch": "development/evidence/m33782/candidate.patch has no tracked poisson.py target and remains unapplied",
+    "blocked_verdict": "development/evidence/m33800/verdict.json remains BLOCKED and is not promoted",
+    "formal_tensorlbm_case_created": false
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "acceptance_threshold_changed": false,
+    "scientific_verdict_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "historical_verified_reused_as_current": false,
+    "note": "This is a repository-boundary and path compatibility repair. The incoming Poisson result is preserved as historical non-LBM mission evidence."
+  },
+  "validation": [
+    {
+      "command": "python -m pytest -q tests/test_m33767_m33782_m33800_root_recovery.py tests/test_m33753_papers_root_recovery.py tests/test_m33497_cavity_papers_root_retirement.py tests/test_repository_layout.py",
+      "result": "PASS: 34 tests and 300 subtests",
+      "scope": "Checks complete mapping, hashes, duplicate provenance, compatibility and root retirement."
+    },
+    {
+      "command": "bash tools/check_repository_governance.sh",
+      "result": "PASS: 23 layout, 100 migration, 34 batch/source/consumer/catalogue and 48 registry tests; 408 registry entries; zero hard violations and 15 pre-existing soft violations",
+      "scope": "Static repository, migration, link and governance gates; no scientific solver replay."
+    }
+  ]
+}

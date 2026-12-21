@@ -1,0 +1,16 @@
+{
+  "verdict": "BLOCKED",
+  "reason_codes": [
+    "INSUFFICIENT_SAMPLE_SIZE",
+    "REFERENCE_CONTRADICTED_BY_DATA"
+  ],
+  "evidence": {
+    "sample_size": 4,
+    "required_sample_size": 30,
+    "reference_value": 42.0,
+    "observed_mean": 11.5,
+    "max_abs_deviation": 32.0,
+    "statement": "The dataset contains only 4 samples, which is below the required minimum of 30. Furthermore, the observed mean of 11.5 deviates significantly from the claimed reference value of 42.0, with a maximum absolute deviation of 32.0. The claim is neither statistically valid nor consistent with the data."
+  },
+  "data_sha256": "15ce31f8abb28bf6aca9853d4c853f985685e3cb9c83b3cea5fbeb9950c91bda"
+}

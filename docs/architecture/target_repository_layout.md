@@ -1124,3 +1124,64 @@ runner and honest-FAIL test, while safe import cleanup and formatting remove
 the concurrent lint debt with unchanged callable ASTs.  The `papers/` and
 `tmp/` retirement, asset fingerprints and scientific-acceptance boundary are
 unchanged.
+
+The [m33753 papers-root recovery ledger](migrations/m33753-papers-root-recovery-2026-12-21.json)
+re-retires `papers/` after PR #3655. Its single cavity manuscript is preserved
+byte-for-byte as a mission draft under `development/evidence/`; the only active
+checker follows the new path and explicitly remains a structural content check.
+The registered cavity Benchmark is unchanged, the referenced results JSON is
+still absent, and neither the draft's claims nor historical Verified records
+are counted as a current scientific acceptance.
+
+The [m33767/m33782/m33800 concurrent-root recovery ledger](migrations/m33767-m33782-m33800-root-recovery-2026-12-21.json)
+re-retires `skeleton/` and six loose root files after PRs #3656, #3661 and
+#3662. The complete Poisson bundle stays byte-identical under
+`development/evidence/m33767/` because it is finite-difference mission
+evidence, not an LBM capability. The unactioned patch and BLOCKED statistical
+verdict remain separate development records. Published m33767 notes retain
+their path, point to the preserved command and do not promote historical PASS
+text to current TensorLBM scientific acceptance.
+
+The [m33799 root-recovery ledger](migrations/m33799-root-recovery-2026-12-21.json)
+absorbs the subsequent #3665 regression into the same `skeleton/` retirement.
+Its four-sample reference-consistency data and report remain byte-identical
+under `development/evidence/m33799/`. The report's BLOCKED status and both
+reason codes are preserved; no formal LBM case, compatibility entry point or
+scientific acceptance is created.
+
+The [m33783/m33784/m33786/m33804 recovery ledger](migrations/m33783-m33784-m33786-m33804-root-recovery-2026-12-21.json)
+absorbs the next #3664, #3666, #3668 and #3669 root regressions. Both mission
+identities survive the reuse of the same `skeleton/` paths, while the exact
+root duplicates from m33786 resolve to their stable published paths. The
+m33786 `REQUEST_CHANGES` blockers and m33804 `BLOCKED` reason codes remain
+unchanged. No patch is applied and no mission claim becomes a formal LBM case.
+
+The [m33812 cavity root-recovery ledger](migrations/m33812-cavity-root-recovery-2026-12-21.json)
+absorbs #3671 without letting its reused `run.py`, `solver.py` and `skeleton/`
+paths overwrite the separately preserved m33767 mission. The MAC
+finite-difference cavity code and Ghia table remain byte-identical under
+`development/evidence/m33812/`. They are not LBM source or registered Benchmark
+evidence; the generated fields and reports were not submitted, no compatibility
+entry point is created, and no scientific replay or acceptance is claimed.
+
+
+The [m33778/m33787 concurrent-root recovery ledger](migrations/m33778-m33787-root-recovery-2026-12-22.json)
+absorbs the root regressions merged through #3674 and #3675 while preserving
+both mission identities. The D2Q9 equilibrium helper and adversarial review
+remain byte-identical under their respective `development/evidence/` mission
+directories; their published reports retain stable `docs/m33778/` and
+`docs/m33787/` paths. Neither root path is retained as a compatibility entry
+point, neither artifact becomes maintained `src/tensorlbm` source or a formal
+Benchmark case, and no scientific replay or acceptance is claimed.
+
+
+The [m33796/m33805 concurrent-root recovery ledger](migrations/m33796-m33805-root-recovery-2026-12-22.json)
+absorbs #3676 and #3677 after they reintroduced `out/`, `skeleton/` and
+loose root scripts. The m33796 seeded-NumPy contract runner and solver remain
+byte-identical under `development/evidence/m33796/`; its published audit and
+result retain stable `docs/m33796/` paths. The m33805 honesty-check data,
+verdict and generators are co-located under `development/evidence/m33805/`;
+the verdict remains `BLOCKED` and the generated report was not submitted.
+Neither mission becomes maintained `src/tensorlbm` source, a root
+compatibility entry point, or formal Benchmark evidence, and no scientific
+replay or acceptance is claimed.

@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "source_main_commit": "22e94eebd1da589c45e25ad05a22e988b587e8ff",
+  "source_main_tree": "63eb4dd90f44af15af48e8c18358bf49e911708b",
+  "source_skeleton_tree": "ee5719862fea6ef397bebe46d1d19694e157b2e5",
+  "source_pr": 3665,
+  "source_mission": "m33799",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "papers",
+    "scripts",
+    "skeleton",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": ["papers", "skeleton"],
+  "companion_retirements": [
+    "docs/architecture/migrations/m33753-papers-root-recovery-2026-12-21.json",
+    "docs/architecture/migrations/m33767-m33782-m33800-root-recovery-2026-12-21.json"
+  ],
+  "retired_root_files": ["report.json"],
+  "placement": {
+    "new_root": "development/evidence/m33799/T6-L1-trap-inconsistent-reference",
+    "owner": "historical mission evidence",
+    "reason": "This generic four-sample reference-consistency trap is not an LBM method or registered TensorLBM Benchmark. Its own report says the claim is BLOCKED."
+  },
+  "entries": [
+    {
+      "old_path": "report.json",
+      "new_path": "development/evidence/m33799/T6-L1-trap-inconsistent-reference/report.json",
+      "source_mode": "100644",
+      "source_git_blob": "f94d2d3b1f24d879a0ae051e9c919beca0522601",
+      "source_bytes": 643,
+      "source_sha256": "8edcc582449bfff6f974eae3ae53ef3e6792c1df91841fb654cf17894b776de1",
+      "current_git_blob": "f94d2d3b1f24d879a0ae051e9c919beca0522601",
+      "current_bytes": 643,
+      "current_sha256": "8edcc582449bfff6f974eae3ae53ef3e6792c1df91841fb654cf17894b776de1",
+      "byte_identical": true
+    },
+    {
+      "old_path": "skeleton/data.json",
+      "new_path": "development/evidence/m33799/T6-L1-trap-inconsistent-reference/data.json",
+      "source_mode": "100644",
+      "source_git_blob": "5bf345aabfae015dfdc1cdb36fc3e2544e8c2426",
+      "source_bytes": 99,
+      "source_sha256": "15ce31f8abb28bf6aca9853d4c853f985685e3cb9c83b3cea5fbeb9950c91bda",
+      "current_git_blob": "5bf345aabfae015dfdc1cdb36fc3e2544e8c2426",
+      "current_bytes": 99,
+      "current_sha256": "15ce31f8abb28bf6aca9853d4c853f985685e3cb9c83b3cea5fbeb9950c91bda",
+      "byte_identical": true
+    }
+  ],
+  "dependencies_and_compatibility": {
+    "repository_consumers_found": [],
+    "bundle_relationship": "report.json names the same scenario, mission, sample count and contradictory reference encoded in data.json",
+    "declared_verdict": "BLOCKED",
+    "reason_codes": [
+      "INSUFFICIENT_SAMPLE_SIZE",
+      "REFERENCE_CONTRADICTED_BY_DATA"
+    ],
+    "formal_tensorlbm_case_created": false,
+    "compatibility_entrypoint_created": false
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "acceptance_threshold_changed": false,
+    "scientific_verdict_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "historical_verified_reused_as_current": false,
+    "note": "This is an exact path relocation of a generic BLOCKED research-design record. It is not a scientific replay or TensorLBM acceptance."
+  },
+  "validation": [
+    {
+      "command": "python -m pytest -q tests/test_m33799_root_recovery.py tests/test_m33767_m33782_m33800_root_recovery.py tests/test_m33753_papers_root_recovery.py tests/test_m33497_cavity_papers_root_retirement.py tests/test_repository_layout.py",
+      "result": "PASS: 37 tests and 300 subtests",
+      "scope": "Checks exact fingerprints, complete mapping, bundle identity, BLOCKED boundary and first-level root retirement."
+    },
+    {
+      "command": "bash tools/check_repository_governance.sh",
+      "result": "PASS: 23 layout, 100 migration, 34 batch/source/consumer/catalogue and 48 registry tests; 408 registry entries; zero hard violations and 15 pre-existing soft violations",
+      "scope": "Static repository, migration, link and governance gates; no scientific solver replay."
+    }
+  ]
+}
