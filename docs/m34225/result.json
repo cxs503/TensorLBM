@@ -1,0 +1,33 @@
+{
+  "case": "poiseuille_3d_pipe_convergence",
+  "lattice": "D3Q19",
+  "collision": "bgk",
+  "R_list": [
+    20,
+    40
+  ],
+  "tau": 0.8,
+  "u_in": 0.02,
+  "per_grid_summary": [
+    {
+      "R": 20,
+      "Re": 8.2,
+      "l2_rel_err_Q": 0.012862913768349974,
+      "max_rel_bin_central_Q_pct": 2.1492245871185265,
+      "R_eff_Q": 20.108758379009544,
+      "Q_ratio_Q": 1.0000000000000002,
+      "steady": true,
+      "n_steps": 20000
+    },
+    {
+      "R": 40,
+      "Re": 16.2,
+      "l2_rel_err_Q": 0.007095190277369932,
+      "max_rel_bin_central_Q_pct": 1.448868297401937,
+      "R_eff_Q": 40.11765828987995,
+      "Q_ratio_Q": 1.0000000000000002,
+      "steady": true,
+      "n_steps": 20000
+    }
+  ]
+}
