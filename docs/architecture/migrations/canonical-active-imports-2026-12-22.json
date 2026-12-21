@@ -47,7 +47,8 @@
       "tests",
       "tools"
     ],
-    "guard": "tests/test_canonical_source_imports.py"
+    "guard": "tests/test_canonical_source_imports.py",
+    "syntax_invalid_file_handling": "AST scan for valid Python; anchored text fallback for existing syntax-invalid legacy tools so deprecated imports cannot evade the gate."
   },
   "entries": [
     {
@@ -140,6 +141,11 @@
     "note": "Only import ownership and checkout source lookup changed. Scientific runs remain separate."
   },
   "validation": [
+    {
+      "command": "python -c \"import runpy; ns=runpy.run_path('tests/test_canonical_source_imports.py'); ns['test_active_python_uses_the_canonical_tensorlbm_import']()\"",
+      "result": "PASS_LOCAL_PYTHON_3_12",
+      "scope": "scanned all active Python roots; no deprecated import remained"
+    },
     {
       "command": "python -m ruff format --check tests/test_canonical_source_imports.py tests/test_vof_channel_pressure_gate.py",
       "result": "PASS_LOCAL_RUFF_0_15_0",
