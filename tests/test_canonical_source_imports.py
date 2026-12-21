@@ -36,11 +36,7 @@ def test_active_python_uses_the_canonical_tensorlbm_import() -> None:
                     offenders.append(f"{path.relative_to(ROOT)}:{node.lineno}:{module}")
             elif isinstance(node, ast.Import):
                 for alias in node.names:
-                    if alias.name == BANNED_PREFIX or alias.name.startswith(
-                        f"{BANNED_PREFIX}."
-                    ):
-                        offenders.append(
-                            f"{path.relative_to(ROOT)}:{node.lineno}:{alias.name}"
-                        )
+                    if alias.name == BANNED_PREFIX or alias.name.startswith(f"{BANNED_PREFIX}."):
+                        offenders.append(f"{path.relative_to(ROOT)}:{node.lineno}:{alias.name}")
 
     assert not offenders, "non-canonical TensorLBM imports:\n" + "\n".join(offenders)
