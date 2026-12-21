@@ -18,7 +18,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from src.tensorlbm.viscoelastic import (
+from tensorlbm.viscoelastic import (
     FeneP,
     OldroydB,
     ViscoelasticChannel2D,
@@ -29,7 +29,7 @@ from src.tensorlbm.viscoelastic import (
     project_implementable,
     trace3,
 )
-from src.tensorlbm.viscoelastic import virk
+from tensorlbm.viscoelastic import virk
 
 U_MAX = 0.04
 RE = 10.0
