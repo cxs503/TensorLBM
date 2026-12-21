@@ -70,18 +70,24 @@ from typing import Sequence
 import numpy as np
 
 __all__ = [
-    "SFS2Superstructure", "sfs2_geometry", "CubeBenchmark",
-    "DeckWindStatistics", "CAP437Grading", "safety_margin_matrix",
-    "extract_deck_statistics", "grade_deck_location",
+    "SFS2Superstructure",
+    "sfs2_geometry",
+    "CubeBenchmark",
+    "DeckWindStatistics",
+    "CAP437Grading",
+    "safety_margin_matrix",
+    "extract_deck_statistics",
+    "grade_deck_location",
 ]
 
-RHO_AIR = 1.225      # kg/m^3, 15 degC, 1013 hPa
-NU_AIR = 1.5e-5      # m^2/s
+RHO_AIR = 1.225  # kg/m^3, 15 degC, 1013 hPa
+NU_AIR = 1.5e-5  # m^2/s
 
 
 # ---------------------------------------------------------------------------
 # SFS2 simplified frigate superstructure
 # ---------------------------------------------------------------------------
+
 
 @dataclass(frozen=True)
 class BoxSpec:
@@ -105,9 +111,13 @@ class BoxSpec:
         return (self.x1 - self.x0, self.y1 - self.y0, self.z1 - self.z0)
 
     def to_dict(self) -> dict:
-        return {"name": self.name, "x": [self.x0, self.x1],
-                "y": [self.y0, self.y1], "z": [self.z0, self.z1],
-                "cd": self.cd}
+        return {
+            "name": self.name,
+            "x": [self.x0, self.x1],
+            "y": [self.y0, self.y1],
+            "z": [self.z0, self.z1],
+            "cd": self.cd,
+        }
 
 
 @dataclass
@@ -153,8 +163,8 @@ class SFS2Superstructure:
     def to_lng_boxes(self):
         """Convert to tensorlbm.wind_load_lng.Box format."""
         from .wind_load_lng import Box
-        return [Box(b.x0, b.x1, b.y0, b.y1, b.z0, b.z1, b.name)
-                for b in self.boxes]
+
+        return [Box(b.x0, b.x1, b.y0, b.y1, b.z0, b.z1, b.name) for b in self.boxes]
 
     def to_dict(self) -> dict:
         return {
@@ -183,19 +193,19 @@ def sfs2_geometry(scale: float = 1.0) -> SFS2Superstructure:
     s = scale
     boxes = [
         # Main superstructure (bridge + deckhouse)
-        BoxSpec(-6.0*s, 0.0*s, -1.5*s, 1.5*s, 0.0*s, 2.0*s, "main_house", 1.10),
+        BoxSpec(-6.0 * s, 0.0 * s, -1.5 * s, 1.5 * s, 0.0 * s, 2.0 * s, "main_house", 1.10),
         # Bridge deck (upper level)
-        BoxSpec(-5.0*s, -1.0*s, -1.2*s, 1.2*s, 2.0*s, 2.5*s, "bridge_deck", 1.10),
+        BoxSpec(-5.0 * s, -1.0 * s, -1.2 * s, 1.2 * s, 2.0 * s, 2.5 * s, "bridge_deck", 1.10),
         # Bridge wings (port and starboard)
-        BoxSpec(-4.5*s, -3.5*s, -1.0*s, -0.8*s, 2.0*s, 2.3*s, "bridge_wing_ps", 1.18),
-        BoxSpec(-4.5*s, 0.8*s, 1.0*s, 3.5*s, 2.0*s, 2.3*s, "bridge_wing_sb", 1.18),
+        BoxSpec(-4.5 * s, -3.5 * s, -1.0 * s, -0.8 * s, 2.0 * s, 2.3 * s, "bridge_wing_ps", 1.18),
+        BoxSpec(-4.5 * s, 0.8 * s, 1.0 * s, 3.5 * s, 2.0 * s, 2.3 * s, "bridge_wing_sb", 1.18),
         # Funnel casing
-        BoxSpec(-2.0*s, 0.0*s, -0.6*s, 0.6*s, 2.0*s, 2.8*s, "funnel", 1.25),
+        BoxSpec(-2.0 * s, 0.0 * s, -0.6 * s, 0.6 * s, 2.0 * s, 2.8 * s, "funnel", 1.25),
         # Radar mast (simplified)
-        BoxSpec(-3.5*s, -2.5*s, -0.15*s, 0.15*s, 2.5*s, 3.2*s, "radar_mast", 1.05),
+        BoxSpec(-3.5 * s, -2.5 * s, -0.15 * s, 0.15 * s, 2.5 * s, 3.2 * s, "radar_mast", 1.05),
     ]
     # Helicopter deck location (aft of superstructure, at main deck level)
-    deck_loc = (0.0*s, 6.0*s, -1.5*s, 1.5*s)
+    deck_loc = (0.0 * s, 6.0 * s, -1.5 * s, 1.5 * s)
 
     ref = {
         "geometry": "SFS2 (Simple Frigate Shape 2)",
@@ -210,6 +220,7 @@ def sfs2_geometry(scale: float = 1.0) -> SFS2Superstructure:
 # ---------------------------------------------------------------------------
 # Cube benchmark verification
 # ---------------------------------------------------------------------------
+
 
 @dataclass
 class CubeBenchmark:
@@ -241,8 +252,9 @@ class CubeBenchmark:
         """Kinematic viscosity for target Re."""
         return self.u_infinity_ms * self.side_length_m / self.reynolds_number
 
-    def evaluate(self, cd_measured: float, sep_bubble_measured: float,
-                 reattach_measured: float) -> dict:
+    def evaluate(
+        self, cd_measured: float, sep_bubble_measured: float, reattach_measured: float
+    ) -> dict:
         """Evaluate cube benchmark against reference values.
 
         Returns error metrics for Cd, separation bubble length, and
@@ -250,7 +262,9 @@ class CubeBenchmark:
         """
         cd_err = abs(cd_measured - self.cd_reference) / self.cd_reference
         sep_err = abs(sep_bubble_measured - self.separation_bubble_ref) / self.separation_bubble_ref
-        reattach_err = abs(reattach_measured - self.reattachment_point_ref) / self.reattachment_point_ref
+        reattach_err = (
+            abs(reattach_measured - self.reattachment_point_ref) / self.reattachment_point_ref
+        )
 
         return {
             "cd_reference": self.cd_reference,
@@ -272,6 +286,7 @@ class CubeBenchmark:
 # ---------------------------------------------------------------------------
 # Deck wind statistics extraction
 # ---------------------------------------------------------------------------
+
 
 @dataclass
 class DeckWindStatistics:
@@ -373,6 +388,7 @@ def extract_deck_statistics(
 # ---------------------------------------------------------------------------
 # CAP 437 safety grading
 # ---------------------------------------------------------------------------
+
 
 @dataclass
 class CAP437Grading:
@@ -491,6 +507,7 @@ def safety_margin_matrix(
 # Grid convergence assessment
 # ---------------------------------------------------------------------------
 
+
 def assess_grid_convergence(
     values: Sequence[float],
     grid_spacings: Sequence[float],
@@ -540,10 +557,10 @@ def assess_grid_convergence(
 
     # GCI fine grid
     e_fine = abs(d32) / abs(f_fine) if f_fine != 0 else float("inf")
-    gci_fine = safety_factor * e_fine / max(abs(r ** p - 1.0), 1e-6)
+    gci_fine = safety_factor * e_fine / max(abs(r**p - 1.0), 1e-6)
 
     # Extrapolated value
-    f_extrap = f_fine + (f_fine - f_medium) / max(r ** p - 1.0, 1e-6)
+    f_extrap = f_fine + (f_fine - f_medium) / max(r**p - 1.0, 1e-6)
 
     return {
         "p_observed": p,
@@ -575,8 +592,8 @@ __all__ += [
 # A point is graded to the *most restrictive* zone triggered by either
 # quantity.  Zone 3 (Red) = operations prohibited.
 CAP437_LIMITS = {
-    1: {"u_max_ms": 15.0, "ti_max_percent": 10.0},   # Green  (unrestricted)
-    2: {"u_max_ms": 20.0, "ti_max_percent": 15.0},   # Yellow (restricted)
+    1: {"u_max_ms": 15.0, "ti_max_percent": 10.0},  # Green  (unrestricted)
+    2: {"u_max_ms": 20.0, "ti_max_percent": 15.0},  # Yellow (restricted)
     3: {"u_max_ms": float("inf"), "ti_max_percent": float("inf")},  # Red
 }
 
@@ -618,7 +635,7 @@ def turbulence_intensity_from_series(
         u_mean = u_series.mean(axis=0)
     u_mean = np.asarray(u_mean, dtype=float)
     u_fluc = u_series - u_mean[None, ...]
-    u_rms = np.sqrt((u_fluc ** 2).mean(axis=0))
+    u_rms = np.sqrt((u_fluc**2).mean(axis=0))
     u_mean_safe = np.maximum(np.abs(u_mean), 1e-6)
     ti_percent = 100.0 * u_rms / u_mean_safe
     return {
@@ -733,14 +750,16 @@ def pointwise_margin_matrix(
             else:
                 zone, reason = grade_deck_location(u_val, ti_val), "graded"
             zone_matrix[i, j] = zone
-            points.append({
-                "x_m": x_val,
-                "y_m": y_val,
-                "u_mean_ms": u_val,
-                "ti_percent": ti_val,
-                "zone": int(zone),
-                "reason": reason,
-            })
+            points.append(
+                {
+                    "x_m": x_val,
+                    "y_m": y_val,
+                    "u_mean_ms": u_val,
+                    "ti_percent": ti_val,
+                    "zone": int(zone),
+                    "reason": reason,
+                }
+            )
 
     counts = {z: int(np.sum(zone_matrix == z)) for z in (1, 2, 3)}
     total = zone_matrix.size
