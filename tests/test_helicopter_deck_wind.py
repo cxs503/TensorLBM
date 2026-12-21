@@ -246,3 +246,155 @@ class TestGridConvergence:
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
+
+
+# ---------------------------------------------------------------------------
+# P147-W2-N06: real TI statistics, fail-closed baselines, pointwise matrix
+# ---------------------------------------------------------------------------
+
+from tensorlbm.helicopter_deck_wind import (  # noqa: E402
+    turbulence_intensity_from_series,
+    ShipTypeBaseline,
+    fail_closed_grade,
+    pointwise_margin_matrix,
+    CAP437_LIMITS,
+)
+
+
+class TestTurbulenceIntensityFromSeries:
+    """Real TI computation from a time series (no placeholder)."""
+
+    def test_constant_series_zero_ti(self):
+        """A constant field has zero fluctuation -> TI = 0."""
+        u = np.tile(15.0, (50, 4, 4))
+        out = turbulence_intensity_from_series(u)
+        assert np.allclose(out["u_mean"], 15.0)
+        assert np.allclose(out["u_rms"], 0.0)
+        assert np.allclose(out["ti_percent"], 0.0)
+        assert out["n_samples"] == 50
+
+    def test_known_amplitude(self):
+        """A sinusoid of amplitude A has RMS = A/sqrt(2) over a period."""
+        t = np.linspace(0.0, 4.0 * np.pi, 2000)
+        A = 1.5
+        u = 10.0 + A * np.sin(t)[:, None]      # (n_t, 1)
+        out = turbulence_intensity_from_series(u)
+        rms_expected = A / np.sqrt(2.0)
+        assert abs(out["u_rms"][0] - rms_expected) < 0.05
+        ti_expected = 100.0 * rms_expected / 10.0
+        assert abs(out["ti_percent"][0] - ti_expected) < 0.5
+
+    def test_requires_time_axis(self):
+        with pytest.raises(ValueError):
+            turbulence_intensity_from_series(np.ones(4))
+
+    def test_explicit_mean(self):
+        u = np.array([[10.0], [12.0], [10.0], [12.0]])
+        out = turbulence_intensity_from_series(u, u_mean=np.array([11.0]))
+        # fluctuation about 11: +/-1 -> rms = 1
+        assert abs(out["u_rms"][0] - 1.0) < 1e-12
+        assert abs(out["ti_percent"][0] - 100.0 / 11.0) < 1e-9
+
+
+class TestShipTypeBaselineAndFailClosed:
+    """C3 — fail-closed grading for ship types without baseline data."""
+
+    def test_no_baseline_object_forces_red(self):
+        b = ShipTypeBaseline(ship_type="X", has_baseline=False)
+        zone, reason = fail_closed_grade(b, u_mean_ms=5.0, ti_percent=3.0)
+        assert zone == 3
+        assert reason == "no_baseline_fail_closed"
+
+    def test_none_baseline_forces_red(self):
+        zone, reason = fail_closed_grade(None, u_mean_ms=5.0, ti_percent=3.0)
+        assert zone == 3
+        assert reason == "no_baseline_fail_closed"
+
+    def test_with_baseline_grades_normally(self):
+        b = ShipTypeBaseline(ship_type="SFS2", has_baseline=True)
+        zone, reason = fail_closed_grade(b, u_mean_ms=12.0, ti_percent=8.0)
+        assert zone == 1
+        assert reason == "graded"
+
+    def test_invalid_data_fail_closed(self):
+        b = ShipTypeBaseline(ship_type="SFS2", has_baseline=True)
+        zone, reason = fail_closed_grade(b, u_mean_ms=float("nan"),
+                                        ti_percent=8.0)
+        assert zone == 3
+        assert reason == "invalid_data_fail_closed"
+
+    def test_baseline_to_dict(self):
+        b = ShipTypeBaseline(ship_type="SFS2", has_baseline=True,
+                             source="wind-tunnel", ti_reference_percent=10.0)
+        d = b.to_dict()
+        assert d["ship_type"] == "SFS2"
+        assert d["has_baseline"] is True
+        assert d["ti_reference_percent"] == 10.0
+
+
+class TestPointwiseMarginMatrix:
+    """C2 — point-by-point CAP 437 margin matrix."""
+
+    def _stats(self, u, ti, nx, ny):
+        x = np.linspace(0.0, 6.0, nx)
+        y = np.linspace(-1.5, 1.5, ny)
+        return extract_deck_statistics(
+            u_field=u, x_coords=x, y_coords=y, wind_heading_deg=0.0,
+            u_rms_field=ti / 100.0 * np.maximum(u, 1e-6))
+
+    def test_every_point_emitted(self):
+        ny, nx = 4, 6
+        u = np.ones((ny, nx)) * 12.0
+        ti = np.ones((ny, nx)) * 8.0
+        stats = self._stats(u, ti, nx, ny)
+        m = pointwise_margin_matrix(stats, fail_closed=True,
+                                    baseline=ShipTypeBaseline("S", True))
+        assert m["n_points"] == ny * nx
+        assert len(m["points"]) == ny * nx
+        for p in m["points"]:
+            assert set(p) >= {"x_m", "y_m", "u_mean_ms", "ti_percent",
+                              "zone", "reason"}
+        assert m["zone_counts"][1] == ny * nx
+
+    def test_no_baseline_all_red(self):
+        ny, nx = 3, 4
+        u = np.ones((ny, nx)) * 12.0
+        ti = np.ones((ny, nx)) * 8.0
+        stats = self._stats(u, ti, nx, ny)
+        m = pointwise_margin_matrix(
+            stats, fail_closed=True,
+            baseline=ShipTypeBaseline("X", has_baseline=False))
+        assert np.all(m["zone_matrix"] == 3)
+        assert all(p["reason"] == "no_baseline_fail_closed"
+                   for p in m["points"])
+
+    def test_invalid_point_fail_closed(self):
+        ny, nx = 2, 2
+        u = np.ones((ny, nx)) * 12.0
+        ti = np.ones((ny, nx)) * 8.0
+        u[0, 0] = float("nan")
+        stats = self._stats(u, ti, nx, ny)
+        m = pointwise_margin_matrix(stats, fail_closed=True,
+                                    baseline=ShipTypeBaseline("S", True))
+        assert m["zone_matrix"][0, 0] == 3
+        assert m["points"][0]["reason"] == "invalid_data_fail_closed"
+
+    def test_shape_mismatch_raises(self):
+        ny, nx = 2, 3
+        u = np.ones((ny, nx)) * 12.0
+        ti = np.ones((ny, nx + 1)) * 8.0
+        x = np.linspace(0, 6, nx)
+        y = np.linspace(-1.5, 1.5, ny)
+        # construct the stats object directly with a genuine shape mismatch
+        stats = DeckWindStatistics(
+            x_coords_m=x, y_coords_m=y, u_mean_ms=u,
+            u_rms_ms=0.08 * u, ti_percent=ti, wind_heading_deg=0.0)
+        with pytest.raises(ValueError):
+            pointwise_margin_matrix(stats)
+
+
+class TestCAP437Limits:
+    def test_limits_monotone(self):
+        assert CAP437_LIMITS[1]["u_max_ms"] < CAP437_LIMITS[2]["u_max_ms"]
+        assert (CAP437_LIMITS[1]["ti_max_percent"]
+                < CAP437_LIMITS[2]["ti_max_percent"])

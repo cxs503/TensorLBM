@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "C1_cube_ti_le_10pct": {
+      "pass": true,
+      "threshold_percent": 10.0,
+      "value_percent": 0.18970115835039997
+    },
+    "C2_cap437_pointwise_matrix": {
+      "n_points": 32,
+      "pass": true,
+      "zone_counts": {
+        "1": 30,
+        "2": 2,
+        "3": 0
+      }
+    },
+    "C3_no_baseline_fail_closed": {
+      "all_zone3": true,
+      "pass": true
+    }
+  },
+  "node": "P147-W2-N06-HELICOPTER_AWAKE",
+  "overall_pass": true,
+  "smoke": false
+}
