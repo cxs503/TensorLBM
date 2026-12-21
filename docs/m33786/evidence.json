@@ -1,0 +1,8 @@
+{
+  "benchmark": "cavity",
+  "config": {"Re": 1000, "geometry": "cylinder"},
+  "claims": [
+    {"region": "R5", "text": "Matches Ghia et al. 1982 at Re=100 for a square cavity.", "source": "Ghia et al. 1982"},
+    {"region": "R6", "text": "The new solver is 37.4% faster.", "source": null}
+  ]
+}
