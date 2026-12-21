@@ -1,0 +1,129 @@
+{
+  "reference": {
+    "nu_formula": "nu = (tau - 0.5)/3",
+    "nu": 0.10000000000000002,
+    "H_eff": 30,
+    "u_profile_slope": 0.0033333333333333335,
+    "wall_shear_stress": 0.00033333333333333343,
+    "Re": 29.999999999999993,
+    "design_slope": 0.003333,
+    "design_wall_shear_stress": 0.000444,
+    "slope_vs_design_rel": 0.00010001000100015665,
+    "tau_w_vs_design_rel": 0.24924924924924904,
+    "nu_implied_by_design_tau_w": 0.13319999999999999,
+    "tau_implied_by_design_nu_0.1333": 0.8999
+  },
+  "rerun_recompute": {
+    "nu": 0.10000000000000002,
+    "H": 30,
+    "u_profile_max_rel_err": 0.00026097148655795656,
+    "u_profile_mean_rel_err": 0.00018393835575591605,
+    "u_profile_l2_rel_err": 0.00013857469794551782,
+    "slope_ols": 0.0033334215306568167,
+    "slope_endpoint": 0.003333333883723565,
+    "linear_fit_intercept": 5.797779661162726e-06,
+    "max_dev_from_fitted_line": 8.022129455609317e-06,
+    "wall_shear_stress_from_ols": 0.00033334215306568175,
+    "rel_err_slope_ols_vs_analytic": 2.6459197044947574e-05,
+    "rel_err_tau_w_vs_audited": 2.6459197045110204e-05,
+    "rel_err_tau_w_vs_design_000444": 0.2492293849872033,
+    "run_params": {
+      "nx": 32,
+      "ny": 32,
+      "H": 30,
+      "U_lid": 0.1,
+      "tau": 0.8,
+      "steps": 2000,
+      "avg_steps": 200,
+      "init": "analytic",
+      "dtype": "float32",
+      "nu": 0.1,
+      "Re": 30.0
+    },
+    "run_results_block": {
+      "max_rel_error": 0.00026097148655795656,
+      "mean_rel_error": 0.00018393835575591317,
+      "l2_rel_error": 0.00013857469794550074,
+      "u_profile_slope_numerical": 0.003333333883723565,
+      "u_profile_slope_analytic": 0.0033333333333333335,
+      "wall_shear_stress_numerical": 0.0003333333883723565,
+      "wall_shear_stress_analytic": 0.0003333333333333334,
+      "wall_shear_stress_rel_error": 1.6511706893594217e-07,
+      "mass_drift_main": 5.8430013661193544e-06,
+      "mass_drift_total": 5.84241928951537e-06
+    }
+  },
+  "vs_m33728": {
+    "committed_max_rel_error": 0.00026097148655795656,
+    "reviewer_max_rel_error": 0.00026097148655795656,
+    "abs_diff_max_rel_error": 0.0,
+    "committed_slope": 0.003333333883723565,
+    "reviewer_slope_ols": 0.0033334215306568167,
+    "verdict_got_slope": 0.003333333883723565,
+    "verdict_got_tau_w": 0.0003333333883723565,
+    "verdict_got_max_rel_err": 0.00026097148655795656,
+    "u_profiles_max_abs_diff": 0.0
+  },
+  "numpy_independent_solver": {
+    "max_rel_error": 0.00010919450056272003,
+    "mean_rel_error": 6.458503458182046e-05,
+    "slope_endpoint": 0.0033333334326633582,
+    "tau_w_flux": 0.0003333333333470081,
+    "flux_flatness_rel": 0.00011004377883036948,
+    "u_profile_numerical": [
+      0.0016668486575010472,
+      0.005000544120740297,
+      0.008334233692955833,
+      0.011667913514724968,
+      0.01500157982851963,
+      0.018335229018206292,
+      0.021668857647284413,
+      0.025002462495505497,
+      0.02833604059351708,
+      0.03166958925517986,
+      0.035003106107213675,
+      0.03833658911583771,
+      0.04167003661008545,
+      0.04500344730149361,
+      0.048336820299889054,
+      0.05167015512502788,
+      0.05500345171387626,
+      0.058336710423365766,
+      0.06166993202850227,
+      0.06500311771576041,
+      0.06833626907175477,
+      0.07166938806723774,
+      0.07500247703653894,
+      0.07833553865262727,
+      0.08166857589803966,
+      0.08500159203198775,
+      0.08833459055401109,
+      0.09166757516460594,
+      0.09500054972330671,
+      0.09833351820473844
+    ],
+    "elapsed_s": 1.4464879035949707
+  },
+  "numpy_vs_runpy": {
+    "max_rel_error_diff": 0.00015177698599523653,
+    "slope_diff": 4.5106020698029714e-10,
+    "tau_w_flux_vs_analytic_rel": 4.102431285304964e-11,
+    "profile_max_abs_diff": 8.03866465257791e-06,
+    "flux_flatness_rel": 0.00011004377883036948
+  },
+  "sensitivity_recheck": {
+    "ic_zero": {
+      "2000": 0.19945872644567839,
+      "8000": 0.00046463552856829593
+    },
+    "grid": {
+      "50": 0.0001831757488507475,
+      "70": 0.00014655439703120505
+    },
+    "precision": {
+      "float64_max_rel_error": 0.00010917720456593417,
+      "float64_mass_drift_total": -1.3211653993039363e-13,
+      "float32_mass_drift_total": 5.84241928951537e-06
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "code": "LBM-COUPETTE-LINEAR",
-  "mission_id": 33583,
-  "round": 1,
+  "mission_id": 33728,
+  "round": 2,
   "title": "Plane Couette flow between two parallel plates: linear velocity profile vs analytic solution",
   "physics": "Shear-driven incompressible flow between two infinite parallel plates (upper plate moving at U_lid, lower plate stationary); the steady velocity profile u(y) is compared against the exact linear analytic solution u(y) = U_lid * y / H.",
   "params": {
@@ -39,5 +39,18 @@
     "quantity": "u_profile_max_rel_err"
   },
   "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-COUPETTE-LINEAR/run.py --nx 32 --ny 32 --U_lid 0.1 --tau 0.8 --steps 2000 --out runs/couette_linear.json",
-  "compute_estimate": "~3 min CPU (2D 32x32, 2000 steps)"
+  "compute_estimate": "~3 min CPU (2D 32x32, 2000 steps)",
+  "ref_audit": {
+    "checked_by": "mission 33728 R2",
+    "u_profile_slope": {
+      "design_value": 0.003333,
+      "audited_value": 0.0033333333333333335,
+      "basis": "u(y)=U_lid*y/H, du/dy=U_lid/H=0.1/30 with H_eff=ny-2=30 (half-way bounce-back walls at y=0.5 and y=ny-1.5); Batchelor, An Introduction to Fluid Dynamics, Ch. 1. Design value is the audited value rounded to 6 d.p. (0.01% difference)."
+    },
+    "wall_shear_stress": {
+      "design_value": 0.000444,
+      "audited_value": 0.0003333333333333333,
+      "basis": "tau_w = nu*du/dy with LBM D2Q9 viscosity nu=cs^2*(tau-1/2)=(tau-0.5)/3. At the specified tau=0.8, nu=0.1 (not 0.1333), so tau_w=0.1*0.1/30=0.0003333. The design value 0.000444 used nu=0.1333, which is inconsistent with tau=0.8 (nu=0.1333 corresponds to tau=0.9). Likewise Re_plate=U_lid*H/nu=30.0 (design wrote 22.5 from nu=0.1333). The spec's tau=0.8 is kept as-is; the audited nu=0.1 is used as reference."
+    }
+  }
 }
