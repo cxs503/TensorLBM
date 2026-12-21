@@ -11,8 +11,10 @@ routes the maintained permeability and Huang-contact-angle runners through the
 repository-local `src/tensorlbm` package and makes the CPython and LoongArch CI
 jobs execute the canonical cross-validation assertions instead of changing
 into the frozen checkout. The archived test and canonical test are identical
-apart from two relocated README pointers; both runner callable-body AST hashes
-are unchanged. This reduces the explicit active nested-source backlog from nine
+apart from two relocated README pointers; both runner callable-body source
+fingerprints and the recorded CPython 3.12 AST hashes are unchanged. The source
+fingerprints are the cross-Python CI gate because `ast.dump` is feature-version
+dependent. This reduces the explicit active nested-source backlog from nine
 to five references without changing the frozen historical tree. No numerical
 algorithm, assertion, threshold or scientific verdict changed, and no local
 scientific replay is claimed because this executor does not provide Torch.
