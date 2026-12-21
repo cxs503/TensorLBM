@@ -7,6 +7,7 @@ numbers; figures base64-embedded) and posts it to ``/tensor/reports``.
     TENSOR_API_BASE=... TENSOR_AGENT_USER=... TENSOR_AGENT_PASS=... \\
         python3 scripts/publish_couette_linear_report.py [--payload /tmp/report.json] [--dry-run]
 """
+
 from __future__ import annotations
 
 import argparse
@@ -41,8 +42,10 @@ def main() -> int:
 
     payload = json.loads(open(args.payload).read())
     size_kb = len(json.dumps(payload)) / 1024.0
-    print(f"payload {args.payload}: {size_kb:.1f} KB, mission_id={payload.get('mission_id')}, "
-          f"figures={[f['name'] for f in payload.get('figures', [])]}")
+    print(
+        f"payload {args.payload}: {size_kb:.1f} KB, mission_id={payload.get('mission_id')}, "
+        f"figures={[f['name'] for f in payload.get('figures', [])]}"
+    )
     if size_kb > 250:
         print("REFUSING: payload > 250 KB (platform report store silently rejects large payloads)")
         return 2

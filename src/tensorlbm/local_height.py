@@ -12,8 +12,11 @@ def local_height_curvature_2d(alpha, h=1.0):
     return NaN, never a fabricated zero. Axis and window selection are discrete.
     Only periodic grids with at least 12 cells in each direction are supported.
     """
-    if (alpha.ndim != 2 or min(alpha.shape) < 12 or
-            alpha.dtype not in (torch.float32, torch.float64)):
+    if (
+        alpha.ndim != 2
+        or min(alpha.shape) < 12
+        or alpha.dtype not in (torch.float32, torch.float64)
+    ):
         raise ValueError("expected 2D floating grid with dimensions >= 12")
     if not math.isfinite(h) or h <= 0:
         raise ValueError("invalid grid spacing")
@@ -31,20 +34,30 @@ def local_height_curvature_2d(alpha, h=1.0):
         for shift in (0, -1, 1, -2, 2):
             heights, signs, monotone = [], [], []
             for t in (-1, 0, 1):
-                col = torch.stack([
-                    torch.roll(alpha, (-(s + shift), -t) if axis == 0
-                               else (-t, -(s + shift)), (0, 1))
-                    for s in range(-3, 4)
-                ])
+                col = torch.stack(
+                    [
+                        torch.roll(
+                            alpha, (-(s + shift), -t) if axis == 0 else (-t, -(s + shift)), (0, 1)
+                        )
+                        for s in range(-3, 4)
+                    ]
+                )
                 down = (col[0] >= 1 - eps) & (col[-1] <= eps)
                 up = (col[0] <= eps) & (col[-1] >= 1 - eps)
                 sign = up.to(alpha.dtype) - down.to(alpha.dtype)
                 signs.append(sign)
                 monotone.append(((col[1:] - col[:-1]) * sign >= -eps).all(0))
                 heights.append(col.sum(0))
-            ok = (mixed & ~found & (signs[0] != 0) &
-                  (signs[0] == signs[1]) & (signs[1] == signs[2]) &
-                  monotone[0] & monotone[1] & monotone[2])
+            ok = (
+                mixed
+                & ~found
+                & (signs[0] != 0)
+                & (signs[0] == signs[1])
+                & (signs[1] == signs[2])
+                & monotone[0]
+                & monotone[1]
+                & monotone[2]
+            )
             left, center, right = heights
             slope = (right - left) / 2
             k = -(right - 2 * center + left) / (h * (1 + slope.square()).pow(1.5))

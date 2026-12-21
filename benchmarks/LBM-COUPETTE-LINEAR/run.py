@@ -23,6 +23,7 @@ and independent of the IC; the ramp only shortens the diffusive transient),
 and the reported profile is time-averaged over the last 200 steps (steady,
 noise-free) — both standard practice for steady-state LBM validation.
 """  # noqa: E501
+
 import argparse
 import json
 import os
@@ -33,9 +34,9 @@ import numpy as np
 import torch
 
 # Add repo src to path (file lives at <repo>/benchmarks/LBM-COUPETTE-LINEAR/run.py)
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'src'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 
-from tensorlbm.d2q9 import C, W, OPPOSITE, equilibrium, macroscopic
+from tensorlbm.d2q9 import OPPOSITE, C, W, equilibrium, macroscopic
 from tensorlbm.solver import collide_bgk, stream
 
 CS2 = 1.0 / 3.0
@@ -80,9 +81,9 @@ def run_couette(
     tau: float,
     steps: int,
     output_file: str = None,
-    init: str = 'analytic',
+    init: str = "analytic",
     avg_steps: int = 200,
-    dtype: str = 'float32',
+    dtype: str = "float32",
 ):
     """Run Couette flow simulation.
 
@@ -96,8 +97,8 @@ def run_couette(
         avg_steps: number of final steps over which the profile is time-averaged
         dtype: 'float32' or 'float64' population arithmetic
     """
-    device = torch.device('cpu')
-    pdt = torch.float64 if str(dtype).endswith('64') else torch.float32
+    device = torch.device("cpu")
+    pdt = torch.float64 if str(dtype).endswith("64") else torch.float32
 
     H = ny - 2  # effective channel height (fluid rows)
     nu = CS2 * (tau - 0.5)
@@ -114,10 +115,15 @@ def run_couette(
     # the ramp only shortens the diffusive transient (the k=1 vorticity mode
     # decays on the scale H^2/(pi^2*nu) ~ 9e2 steps at H=30).  init='zero'
     # starts the fluid from rest and is used as an IC-independence check.
-    if init == 'analytic':
+    if init == "analytic":
         yy = torch.arange(ny, device=device, dtype=pdt)
-        u0 = torch.clamp(U_lid * (yy - 0.5) / H, min=0.0, max=U_lid).view(ny, 1).expand(ny, nx).clone()
-    elif init == 'zero':
+        u0 = (
+            torch.clamp(U_lid * (yy - 0.5) / H, min=0.0, max=U_lid)
+            .view(ny, 1)
+            .expand(ny, nx)
+            .clone()
+        )
+    elif init == "zero":
         u0 = torch.zeros((ny, nx), device=device, dtype=pdt)
     else:
         raise ValueError(f"unknown init {init!r}")
@@ -181,42 +187,42 @@ def run_couette(
     tau_w_analytic = nu * du_dy_analytic
 
     results = {
-        'params': {
-            'nx': nx,
-            'ny': ny,
-            'H': H,
-            'U_lid': U_lid,
-            'tau': tau,
-            'steps': steps,
-            'avg_steps': avg_steps,
-            'init': init,
-            'dtype': dtype,
-            'nu': nu,
-            'Re': U_lid * H / nu,
+        "params": {
+            "nx": nx,
+            "ny": ny,
+            "H": H,
+            "U_lid": U_lid,
+            "tau": tau,
+            "steps": steps,
+            "avg_steps": avg_steps,
+            "init": init,
+            "dtype": dtype,
+            "nu": nu,
+            "Re": U_lid * H / nu,
         },
-        'results': {
-            'max_rel_error': float(max_rel_error),
-            'mean_rel_error': float(mean_rel_error),
-            'l2_rel_error': l2_rel_error,
-            'u_profile_slope_numerical': float(du_dy_numerical),
-            'u_profile_slope_analytic': float(du_dy_analytic),
-            'wall_shear_stress_numerical': float(tau_w_numerical),
-            'wall_shear_stress_analytic': float(tau_w_analytic),
-            'wall_shear_stress_rel_error': float(
+        "results": {
+            "max_rel_error": float(max_rel_error),
+            "mean_rel_error": float(mean_rel_error),
+            "l2_rel_error": l2_rel_error,
+            "u_profile_slope_numerical": float(du_dy_numerical),
+            "u_profile_slope_analytic": float(du_dy_analytic),
+            "wall_shear_stress_numerical": float(tau_w_numerical),
+            "wall_shear_stress_analytic": float(tau_w_analytic),
+            "wall_shear_stress_rel_error": float(
                 abs(tau_w_numerical - tau_w_analytic) / abs(tau_w_analytic + 1e-12)
             ),
-            'mass_drift_main': float(mass_drift_main),
-            'mass_drift_total': float(mass_drift),
+            "mass_drift_main": float(mass_drift_main),
+            "mass_drift_total": float(mass_drift),
         },
-        'u_profile_numerical': u_numerical.tolist(),
-        'u_profile_analytic': u_analytic.tolist(),
-        'u_x_field': ux_acc.cpu().numpy().tolist(),
-        'elapsed_seconds': elapsed,
+        "u_profile_numerical": u_numerical.tolist(),
+        "u_profile_analytic": u_analytic.tolist(),
+        "u_x_field": ux_acc.cpu().numpy().tolist(),
+        "elapsed_seconds": elapsed,
     }
 
     if output_file:
         os.makedirs(os.path.dirname(output_file), exist_ok=True)
-        with open(output_file, 'w') as f:
+        with open(output_file, "w") as f:
             json.dump(results, f, indent=2)
         print(f"Results saved to {output_file}")
 
@@ -224,16 +230,16 @@ def run_couette(
 
 
 def main():
-    parser = argparse.ArgumentParser(description='LBM Couette Flow Benchmark')
-    parser.add_argument('--nx', type=int, default=32)
-    parser.add_argument('--ny', type=int, default=32)
-    parser.add_argument('--U_lid', type=float, default=0.1)
-    parser.add_argument('--tau', type=float, default=0.8)
-    parser.add_argument('--steps', type=int, default=2000)
-    parser.add_argument('--init', type=str, default='analytic', choices=['analytic', 'zero'])
-    parser.add_argument('--avg-steps', type=int, default=200)
-    parser.add_argument('--dtype', type=str, default='float32', choices=['float32', 'float64'])
-    parser.add_argument('--out', type=str, default='runs/couette_linear.json')
+    parser = argparse.ArgumentParser(description="LBM Couette Flow Benchmark")
+    parser.add_argument("--nx", type=int, default=32)
+    parser.add_argument("--ny", type=int, default=32)
+    parser.add_argument("--U_lid", type=float, default=0.1)
+    parser.add_argument("--tau", type=float, default=0.8)
+    parser.add_argument("--steps", type=int, default=2000)
+    parser.add_argument("--init", type=str, default="analytic", choices=["analytic", "zero"])
+    parser.add_argument("--avg-steps", type=int, default=200)
+    parser.add_argument("--dtype", type=str, default="float32", choices=["float32", "float64"])
+    parser.add_argument("--out", type=str, default="runs/couette_linear.json")
 
     args = parser.parse_args()
 
@@ -250,7 +256,7 @@ def main():
     )
 
     # Print summary
-    print(f"\n=== LBM-COUPETTE-LINEAR Benchmark Results ===")
+    print("\n=== LBM-COUPETTE-LINEAR Benchmark Results ===")
     print(f"Grid: {args.nx}x{args.ny}, H_eff: {results['params']['H']}")
     print(f"U_lid: {args.U_lid}, tau: {args.tau}")
     print(f"Re: {results['params']['Re']:.2f}")
@@ -258,9 +264,11 @@ def main():
     print(f"Mean relative error: {results['results']['mean_rel_error']:.6f}")
     print(f"L2 relative error: {results['results']['l2_rel_error']:.6f}")
     print(f"Wall shear stress error: {results['results']['wall_shear_stress_rel_error']:.6f}")
-    print(f"Mass drift (total {args.steps}+{args.avg_steps} steps): {results['results']['mass_drift_total']:.3e}")
+    print(
+        f"Mass drift (total {args.steps}+{args.avg_steps} steps): {results['results']['mass_drift_total']:.3e}"
+    )
     print(f"Elapsed: {results['elapsed_seconds']:.2f}s")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

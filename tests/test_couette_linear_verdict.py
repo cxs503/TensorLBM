@@ -11,6 +11,7 @@ Checks:
 
 Run: OMP_NUM_THREADS=4 PYTHONPATH=src pytest -q tests/test_couette_linear_verdict.py
 """
+
 from __future__ import annotations
 
 import importlib.util
@@ -46,8 +47,13 @@ def test_spec_run_reproduces_and_passes(fresh_result) -> None:
     assert fresh_result["params"]["nu"] == pytest.approx(0.1)  # (tau-0.5)/3 at tau=0.8
     assert r["max_rel_error"] <= 0.02
     # deterministic float32 run: committed values reproduced within 1e-6 abs
-    for key in ("max_rel_error", "mean_rel_error", "l2_rel_error",
-                "u_profile_slope_numerical", "wall_shear_stress_numerical"):
+    for key in (
+        "max_rel_error",
+        "mean_rel_error",
+        "l2_rel_error",
+        "u_profile_slope_numerical",
+        "wall_shear_stress_numerical",
+    ):
         assert abs(r[key] - r0[key]) <= 1e-6 + 1e-4 * abs(r0[key]), key
 
 
@@ -57,18 +63,27 @@ def test_verdict_is_consistent_with_artifacts() -> None:
     ind = json.loads((CASE / "results_independent.json").read_text())
 
     assert v["mission_id"] == 33728 and v["round"] == 2
-    assert v["verdict"] == ("PASS" if res["results"]["max_rel_error"] <= v["tolerance"]["rel_tol"] else "FAIL")
+    assert v["verdict"] == (
+        "PASS" if res["results"]["max_rel_error"] <= v["tolerance"]["rel_tol"] else "FAIL"
+    )
     assert v["verdict"] == "PASS"
     assert v["headline"].split()[0] == v["verdict"]  # headline starts with PASS/FAIL
-    assert v["got"]["u_profile_max_rel_err"] == pytest.approx(res["results"]["max_rel_error"], rel=1e-12)
-    assert v["got"]["u_profile_slope"] == pytest.approx(res["results"]["u_profile_slope_numerical"], rel=1e-12)
-    assert v["rel_error"]["u_profile_max_rel_err"] == pytest.approx(res["results"]["max_rel_error"], rel=1e-12)
+    assert v["got"]["u_profile_max_rel_err"] == pytest.approx(
+        res["results"]["max_rel_error"], rel=1e-12
+    )
+    assert v["got"]["u_profile_slope"] == pytest.approx(
+        res["results"]["u_profile_slope_numerical"], rel=1e-12
+    )
+    assert v["rel_error"]["u_profile_max_rel_err"] == pytest.approx(
+        res["results"]["max_rel_error"], rel=1e-12
+    )
 
     # audited reference values (nu=(tau-0.5)/3=0.1; H=ny-2=30)
     assert v["ref"]["u_profile_slope"] == pytest.approx(0.1 / 30, rel=1e-12)
     assert v["ref"]["wall_shear_stress"] == pytest.approx(0.1 * 0.1 / 30, rel=1e-12)
     assert v["got"]["tau_w_population_flux"] == pytest.approx(
-        ind["stress_crosscheck"]["tau_w_population_flux"], rel=1e-12)
+        ind["stress_crosscheck"]["tau_w_population_flux"], rel=1e-12
+    )
     assert ind["stress_crosscheck"]["rel_err_flux_vs_analytic"] < 0.02
     assert ind["stress_crosscheck"]["flux_flatness_rel"] < 0.01
 

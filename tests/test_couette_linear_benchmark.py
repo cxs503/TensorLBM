@@ -23,14 +23,13 @@ import sys
 from pathlib import Path
 
 import numpy as np
-import pytest
 import torch
 
 REPO = Path(__file__).resolve().parents[1]
 if str(REPO / "src") not in sys.path:
     sys.path.insert(0, str(REPO / "src"))
 
-from tensorlbm.d2q9 import C, W, OPPOSITE, equilibrium, macroscopic  # noqa: E402
+from tensorlbm.d2q9 import OPPOSITE, C, W, equilibrium, macroscopic  # noqa: E402
 from tensorlbm.solver import collide_bgk, stream  # noqa: E402
 
 CS2 = 1.0 / 3.0
@@ -101,7 +100,6 @@ def _run_couette(ny: int, nx: int, U_lid: float, tau: float, steps: int) -> np.n
 
 def _run_couette_buggy(ny: int, nx: int, U_lid: float, tau: float, steps: int) -> np.ndarray:
     """R1 buggy boundary condition (inverted incoming/outgoing map)."""
-    H = ny - 2
     wall_bottom = torch.zeros(ny, nx, dtype=torch.bool, device=DEVICE)
     wall_top = torch.zeros(ny, nx, dtype=torch.bool, device=DEVICE)
     wall_bottom[0, :] = True
@@ -114,7 +112,7 @@ def _run_couette_buggy(ny: int, nx: int, U_lid: float, tau: float, steps: int) -
 
     def _buggy_bb(f, wall_mask, U_wall, direction):
         f = f.clone()
-        if direction == 'bottom':
+        if direction == "bottom":
             incoming, outgoing = [2, 5, 6], [4, 7, 8]
         else:
             incoming, outgoing = [4, 7, 8], [2, 5, 6]
@@ -129,8 +127,8 @@ def _run_couette_buggy(ny: int, nx: int, U_lid: float, tau: float, steps: int) -
 
     for _ in range(steps):
         f = collide_bgk(f, tau)
-        f = _buggy_bb(f, wall_bottom, 0.0, 'bottom')
-        f = _buggy_bb(f, wall_top, U_lid, 'top')
+        f = _buggy_bb(f, wall_bottom, 0.0, "bottom")
+        f = _buggy_bb(f, wall_top, U_lid, "top")
         f = stream(f)
 
     _, ux, _ = macroscopic(f)
@@ -185,4 +183,6 @@ def test_old_buggy_map_is_antisymmetric() -> None:
     y_phys = np.arange(1, ny - 1, dtype=np.float64) - 0.5
     u_ana = U_lid * (y_phys / H)
     rel_err = np.abs(u_num - u_ana) / np.abs(u_ana + 1e-12)
-    assert np.max(rel_err) > 0.5, f"buggy profile must be far from linear, got {np.max(rel_err):.2f}"
+    assert np.max(rel_err) > 0.5, (
+        f"buggy profile must be far from linear, got {np.max(rel_err):.2f}"
+    )

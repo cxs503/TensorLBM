@@ -199,6 +199,29 @@ class RepositoryLayoutTests(unittest.TestCase):
         self.write(archived)
         self.assertEqual(self.check([archived]), [])
 
+    def test_target_layout_must_remain_strict_utf8_markdown(self):
+        name = "docs/architecture/target_repository_layout.md"
+        path = self.write(name, "# TensorLBM target repository layout\n")
+        self.assertEqual(self.check([name]), [])
+
+        path.write_bytes(b"\xff\xfe\x00\x01")
+        self.assertEqual(
+            self.check([name]),
+            [
+                "text-encoding: docs/architecture/target_repository_layout.md "
+                "— expected strict UTF-8 architecture documentation"
+            ],
+        )
+
+        path.write_text("not the target layout\n", encoding="utf-8")
+        self.assertEqual(
+            self.check([name]),
+            [
+                "text-contract: docs/architecture/target_repository_layout.md "
+                "— expected heading '# TensorLBM target repository layout'"
+            ],
+        )
+
     def test_small_evidence_and_reference_data_are_allowed(self):
         names = [
             "development/evidence/case/result.json",

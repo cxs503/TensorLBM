@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "incident": {
+    "pull_request": 3649,
+    "exact_head_commit": "d5713fa68f5e0619a17f57bb05f75cf12c6c5e5a",
+    "main_merge_commit": "f22a3819b66586b330eee97810e81670d3df83ee",
+    "path": "docs/architecture/target_repository_layout.md",
+    "classification": "concurrent governance regression",
+    "finding": "The intended Markdown edit was committed as an invalid UTF-8 binary blob. Existing repository-layout checks accepted the path and byte size without checking the document text contract."
+  },
+  "content_provenance": {
+    "last_valid_main": {
+      "commit": "16abb9475129d5aefec6731bcdbc4122e073e3d2",
+      "git_blob": "ff4f5c875537f3044b3edf4b68b742df71f6a0c8",
+      "sha256": "00d614eeb2e1e2fde6e0977ba6d093a986e37df106929162f5810f8ffc36b2b6",
+      "bytes": 93654
+    },
+    "corrupted_main": {
+      "git_blob": "9af86decebe99124add3e4cad9d540e47a42145d",
+      "sha256": "6888f786c780ed634f7831e840ce36fc7e90b73eeb35b224758419fecfa223e6",
+      "bytes": 90060,
+      "strict_utf8": false
+    },
+    "audited_d3q27_text": {
+      "source_commit": "b66a1b15f71866dbfb71cff7db88786005ee83af",
+      "git_blob": "a2d1a67b30c72d48ac42eea745b574f6d3be0951",
+      "sha256": "b6ee214f056660e310d4e6f8b5aa3be1bc88e1f88c31ea7b2be80c97ab23ca8a",
+      "bytes": 94575,
+      "derivation": "The exact last-valid-main text plus the reviewed D3Q27 canonical-consumer paragraph; git diff --text against the last valid main contains only that paragraph."
+    },
+    "candidate": {
+      "git_blob_before_commit": "d1111c4d2d5eb6a97e156c54ef90b3baf0c48f92",
+      "sha256": "066cf712decee90336f9f9dbe887b0dae18f5977b3d6145c06865b3d0037e76d",
+      "bytes": 95702,
+      "strict_utf8": true,
+      "stable_heading": "# TensorLBM target repository layout"
+    }
+  },
+  "reconstruction": {
+    "method": "Restore the exact audited D3Q27 text object, then add only the R52 Poiseuille and incident-recovery paragraphs.",
+    "content_loss": false,
+    "top_level_directories_before": [
+      ".github",
+      "app",
+      "benchmarks",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "tools"
+    ],
+    "top_level_directories_after": [
+      ".github",
+      "app",
+      "benchmarks",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "tools"
+    ]
+  },
+  "regression_gate": {
+    "checker": "tools/check_repository_layout.py",
+    "checker_base_sha256": "cd9228bb00355015c33f1c3c4ce30905daa292dc0835d0906b8ab611acfefdd1",
+    "checker_candidate_sha256": "f24e4ebc638290c3d63160fc42099ab488a672788ba25ba5c08eede002a76cf1",
+    "test": "tests/test_repository_layout.py::RepositoryLayoutTests::test_target_layout_must_remain_strict_utf8_markdown",
+    "test_file_base_sha256": "1d3c9dc58c8df99ca8e65e25f913f143dc0c771372c352b02d74f3124740645d",
+    "test_file_candidate_sha256": "42271ca648d83c8f771ef9f4b64eb21bc399aa3a0be2ebd0eb8d0d649513d00a",
+    "contract": "The target layout must decode as strict UTF-8 and begin with its stable Markdown heading.",
+    "focused_result": "55 passed and 312 subtests passed across B14, Couette, sphere wet-node, source-authority, canonical-consumer, canonical-location and repository-layout checks.",
+    "full_governance_result": "23 layout tests, 100 migration tests, source authority, canonical consumer gates, 35-case manual catalogue, 408-entry Benchmark registry; hard violations 0 and pre-existing soft violations 15."
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "assertions_changed": false,
+    "thresholds_changed": false,
+    "assets_deleted": false,
+    "scientific_replay": "not applicable; documentation recovery and governance gate only",
+    "historical_verified_used_as_current": false
+  },
+  "retained_root_blockers": {
+    "models": "models/suboff_v0.3.pt still requires immutable external publication, checksum-qualified retrieval, original-data inference and consumer compatibility.",
+    "scripts": "202 tracked entries remain mixed maintained launchers, case-specific runners and historical helpers; retire only by verified owner batches."
+  }
+}

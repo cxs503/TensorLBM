@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "base_commit": "f22a3819b66586b330eee97810e81670d3df83ee",
+  "base_tree": "b8f6c7f914a9e6511a8bd6bd8457c2450de57b68",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "promotion": {
+    "old_path": "development/legacy/TensorLBM/tests/test_poiseuille_2d_bodyforce.py",
+    "new_path": "tests/test_poiseuille_2d_bodyforce.py",
+    "old_path_treatment": "retained byte-for-byte because development/legacy/TensorLBM is an immutable historical snapshot",
+    "original_git_blob": "250adfbe36a7cdbea478aac91a3ec684b50fa83c",
+    "original_sha256": "7ec431a5dc1770d8f893cab1b646509cf7656cde2cee8a67549fa0d4e26920aa",
+    "original_bytes": 4449,
+    "candidate_git_blob": "01e8c46c9a15d6b526803c6e6a910b17006e2f69",
+    "candidate_sha256": "26a99a089ad242b907c741568a352f38a3c17ff388a66f4907999a17f532647e",
+    "candidate_bytes": 4566,
+    "ast_sha256": "e8c994a5131985d32ccf80745612b9b756bc5cd6364a911faa0bd57303d2b29d",
+    "formatting_only_difference": true,
+    "canonical_runtime_import": "tensorlbm.ice_hydro.lbm_channel",
+    "numerical_algorithm_changed": false,
+    "assertions_changed": false,
+    "thresholds_changed": false
+  },
+  "updated_consumers": [
+    {
+      "path": "benchmarks/verified/poiseuille_2d_bodyforce/README.md",
+      "original_git_blob": "e2f58c857cc3f958e4a52ec2afb4112ffee37dc3",
+      "original_sha256": "7b2518f3b493b4b6a9b390ea2e4d906df108263052ace32229f74ab242b2f500",
+      "original_bytes": 2121,
+      "candidate_git_blob": "ee739fbd462a768a7f40a623474f64fecd6b63f8",
+      "candidate_sha256": "ed4eb3afab132d45063c0644d522bc987471c1546a9766b929a275516c14a511",
+      "candidate_bytes": 2064
+    },
+    {
+      "path": "benchmarks/verified/poiseuille_2d_bodyforce/make_doc.py",
+      "original_git_blob": "86efb9f825ca33af90146be7f4462d18faf3efac",
+      "original_sha256": "616b00d9cdc71e9cb19f361cda4b1d63ee9f9642ee4865df4e21efa6499eed02",
+      "original_bytes": 15235,
+      "candidate_git_blob": "353131280e41765ee25b9c2971d130d2ef641bff",
+      "candidate_sha256": "cb9185e8c0688f569406eb569c88e1b96b619608f7aaee833ac00e89bf2f0ea9",
+      "candidate_bytes": 15149
+    },
+    {
+      "path": "benchmarks/verified/poiseuille_2d_bodyforce/make_report.py",
+      "original_git_blob": "0a1e9cf4687ce706ffb408e90d5583bd61dbf7d0",
+      "original_sha256": "2e534cfea4f6f6bc1e78ab0167c91c618aa4f939be4cc01247cdc8d15946b954",
+      "original_bytes": 11629,
+      "candidate_git_blob": "4d813f451a65b957aa655034b1e7ca9274092b1d",
+      "candidate_sha256": "d04cb271275aeb17580ce436bff93baff93378f06af101d032c0928ceed09928",
+      "candidate_bytes": 11572
+    },
+    {
+      "path": "benchmarks/verified/poiseuille_2d_bodyforce/report.md",
+      "original_git_blob": "ae8ba1fe0b18f9fcbbb04cad327295791dbe4bcf",
+      "original_sha256": "0254553b99c5c52b22e94d54c99cc247a71244f7316d7cd9f63b68b470d469cb",
+      "original_bytes": 6494,
+      "candidate_git_blob": "685d94e192995a989eeeefde40e0dc291e4a8f2b",
+      "candidate_sha256": "092cae1b96d9ca23b691c19f599945df8598d668d1707e33845ff515b8a68c5a",
+      "candidate_bytes": 6436
+    },
+    {
+      "path": "docs/benchmarks/tutorials/poiseuille_2d_bodyforce.md",
+      "original_git_blob": "e0fcd212e50f3589407f486800d0b6b5356bd56c",
+      "original_sha256": "094f36b8e0e9cebff7778809d068f9be8cbdc3b79ee6565c7587a69e2d9c1f4a",
+      "original_bytes": 12165,
+      "candidate_git_blob": "38e4b054f5b82db6b3f864b97fb5d40a2dd143da",
+      "candidate_sha256": "9bc4a6a62ba27726611509a0887a13969cfc2bb3a5baca2206ea008859641331",
+      "candidate_bytes": 12135
+    }
+  ],
+  "source_authority_policy": {
+    "path": "docs/architecture/source_authority_policy.json",
+    "original_git_blob": "2ed482a823d2e5acd7fc563e1853103d006387b7",
+    "original_sha256": "d3214565824fbb778df75d9364374e592b02c1ec3f9ccdbc8877223a75b3eb80",
+    "original_bytes": 1815,
+    "candidate_git_blob": "23cd4f557b4fd81738224a2465e1b250411a20ce",
+    "candidate_sha256": "843926687c578d9d8a6d170e677a651391a916547ce5164a8d18621f2c10c33b",
+    "candidate_bytes": 1432,
+    "allowed_active_reference_files_before": 5,
+    "allowed_active_reference_files_after": 3
+  },
+  "governance_test": {
+    "path": "tests/test_poiseuille_canonical_location.py",
+    "candidate_git_blob": "75c587891331836fe9a658ecb627ea8638e8a79a",
+    "candidate_sha256": "d3ad37d334fd988e0e0551976b6b687ad16b7a38d44be07eff7559bd2410f833",
+    "candidate_bytes": 3764
+  },
+  "updated_gates": [
+    {
+      "path": "tests/test_source_authority.py",
+      "original_git_blob": "ed190610dbef50302f0346dd4d8187868f655b70",
+      "original_sha256": "96989dff085ebbce39138b882f19ad67a22fa500882c8e3b72c8895bc92f2140",
+      "original_bytes": 14562,
+      "original_ast_sha256": "ce884c8a50fe4f2f8c3e916a8780f5b8be3d6e619ec694bf0c7ba77112797563",
+      "candidate_git_blob": "c41f54fb5924828051373e82b0c61d0086ccd102",
+      "candidate_sha256": "dadbf3e811e2981410534a4d01364efc5c2472812a5bb229e5c351b331496888",
+      "candidate_bytes": 14540,
+      "candidate_ast_sha256": "a0a53c48450ab260a927ccd11f8dcfb88c5d0abb04a1c47035fc995bb064fdbd",
+      "change": "preserve the merged R51 canonical-shim gates, update the asserted allowlisted active-reference file count from five to three, and format the combined file"
+    },
+    {
+      "path": "tests/test_canonical_source_consumers.py",
+      "original_git_blob": "2bdfe54299b0e24fcfd03fa72f146e811af2e23f",
+      "original_sha256": "e45ab98791500bfe1e1707ec7ed7c764a57b377cc0c5d6f7bb2a0dfe1e964a01",
+      "original_bytes": 4327,
+      "candidate_git_blob": "548832c6ff6e60411a5e5d25c2216ca49dc0cd54",
+      "candidate_sha256": "8fede7daf440bdbf24c344c4522ce59e46f6f031bbe51fe450683f147bf24211",
+      "candidate_bytes": 4327,
+      "change": "update the asserted allowlisted active-reference file count from five to three"
+    }
+  ],
+  "verification": {
+    "source_authority": "passed; 3 remaining active historical-reference files are explicit and unrelated to B14",
+    "scientific_command": "python -m pytest -q tests/test_poiseuille_2d_bodyforce.py --durations=5",
+    "scientific_result": "5 passed in 6.72 s on Python 3.12.16",
+    "scientific_scope": "current canonical regression battery: profile below 2 percent, mass conservation, step invariance, second-order convergence and truncated-Guo negative control",
+    "targeted_regression_result": "after repairing the concurrent target-layout text regression on main f22a3819: 55 passed and 312 subtests passed across B14, Couette, sphere wet-node, source-authority, canonical-consumer, canonical-location and repository-layout checks",
+    "full_governance_result": "after repairing the concurrent target-layout text regression on main f22a3819: 23 layout tests, 100 migration tests, source authority, canonical consumer gates, 35-case manual catalogue, 408-entry Benchmark registry; hard violations 0 and pre-existing soft violations 15",
+    "concurrent_couette_compatibility": "the Couette benchmark and verdict tests passed 4/4 on exact main d3779667 before repair and 4/4 on the candidate after repair; this is compatibility evidence, not a new Benchmark acceptance claim",
+    "concurrent_sphere_compatibility": "the sphere wet-node tests passed 3/3 on exact main d3779667 before repair and 3/3 on the candidate after repair; this is compatibility evidence, not a new Benchmark acceptance claim",
+    "lint_ratchet_result": "3015 Ruff findings and 2188 unformatted files; exact baseline, no delta",
+    "historical_result_json_replayed": false,
+    "historical_verified_used_as_current": false
+  },
+  "concurrent_lint_repair": {
+    "cause": "remote main first had five more Ruff-unformatted files than the pinned CI ceiling; concurrent PR #3651 increased the delta, then PRs #3652 and #3653 entered main although their exact heads had failing lint, raising main to 3022 Ruff findings and 2200 unformatted files against ceilings 3015 and 2188",
+    "concurrent_merge": {
+      "pr": 3651,
+      "head_commit": "84eeffafa98a02e97aa46cc0120f8921be24eaab",
+      "main_merge_commit": "0da34709de2834b0bdb3d0b81730f56d2ce222bd",
+      "head_lint_result": "3020 Ruff findings and 2195 unformatted files against ceilings 3015 and 2188; failed before merge",
+      "main_top_level_directory_delta": "none"
+    },
+    "subsequent_concurrent_merges": [
+      {
+        "pr": 3652,
+        "head_commit": "1817bf816e1a60479d5a0eca064dc76f8da4aaec",
+        "main_merge_commit": "e4099641a7d7e2ea5a8cb045594f68e6786026d2",
+        "head_lint_result": "failed before merge",
+        "main_top_level_directory_delta": "none"
+      },
+      {
+        "pr": 3653,
+        "head_commit": "5f64a91607b2715e72c2e15096caaf4a1936a7ac",
+        "main_merge_commit": "d377966741fa7e1368f5babcc27a28ba1acabe1d",
+        "head_lint_result": "3022 Ruff findings and 2200 unformatted files against ceilings 3015 and 2188; failed before merge",
+        "main_top_level_directory_delta": "none"
+      },
+      {
+        "pr": 3649,
+        "head_commit": "d5713fa68f5e0619a17f57bb05f75cf12c6c5e5a",
+        "main_merge_commit": "f22a3819b66586b330eee97810e81670d3df83ee",
+        "head_check_result": "CI completed with failure before merge; governance, model-units and numerical-integrity workflows succeeded",
+        "post_merge_local_result": "53 selected D3Q27/source-authority/canonical-consumer tests: 51 passed and 2 failed; cylinder Cd 404.77946599324537 and sphere Cd 86.41554578990224",
+        "main_top_level_directory_delta": "none"
+      }
+    ],
+    "post_d377966_lint_repair_files": [
+      {
+        "path": "benchmarks/LBM-COUPETTE-LINEAR/run.py",
+        "original_git_blob": "bf21d846515074bcc85c3faf5ee2c117d79d41c0",
+        "original_sha256": "2f6e2c05527077cbd5e6fdd4885cb07fa61a628de50263273af1986c4a655556",
+        "original_bytes": 10384,
+        "original_ast_sha256": "da63c6db6657c101db4504f3b88d35b58486a675576957946addd33e4f5edb5c",
+        "candidate_git_blob": "fbbccf45a93024e18fc0c3d0794ceb6854c77012",
+        "candidate_sha256": "b39923e8e29a6866593b8d44515949320b0646b0e6c705462139cf3090aa9965",
+        "candidate_bytes": 10461,
+        "candidate_ast_sha256": "3819c4bcdc5c4ea641755459cd4425c3a57324ef4e0672324f50fffffb3bf342",
+        "change": "safe import ordering, formatting, and removal of an f prefix from a constant print string"
+      },
+      {
+        "path": "benchmarks/LBM-COUPETTE-LINEAR/independent_check.py",
+        "original_git_blob": "754e527c925bb70568d738848ea0c17fe5090865",
+        "original_sha256": "a6ed1012a4477f6993e3c3b0c22253e34314de05191f991987dd175d5988b301",
+        "original_bytes": 9431,
+        "original_ast_sha256": "9faa16167882a47170918367deff505961213d582fb0b6003161fd5f5dbb0c8b",
+        "candidate_git_blob": "7998e4f1f90a0926cec651af5c5b8c3831ca9ec8",
+        "candidate_sha256": "3346337e4c97ce6fa44ed3b389975386fb1665455b1779fca43baaef0afc81ae",
+        "candidate_bytes": 9775,
+        "candidate_ast_sha256": "d09442eb92f394b9f068794ceafb35512cf3249d8893e4cb4023b6168df1e37f",
+        "change": "safe import ordering and formatting"
+      },
+      {
+        "path": "benchmarks/LBM-SPHERE-DRAG-SN-RE50-D32/make_figures.py",
+        "original_git_blob": "467743cc5b53a8157065d24a455245546a93212f",
+        "original_sha256": "9bf045d21aafd629625aff419b76e2d2902edf20140161bc3e08966c81fc9897",
+        "original_bytes": 5657,
+        "original_ast_sha256": "7f97278b04d3e30350e2ce863ab947937e4367135aecb5ea9de79061e55c1f91",
+        "candidate_git_blob": "040d44b794a57deeee133961e8ef9a998c9c964a",
+        "candidate_sha256": "bd44eb31676add8ba2ce5a8ac114ef145000a1e7428eb19b056a916f7d6751bc",
+        "candidate_bytes": 5655,
+        "candidate_ast_sha256": "7c75b14cca2c41250af635035a8a389a9ded9d208b5fe9a62dc4ccdca88da5d6",
+        "change": "safe import ordering and formatting"
+      },
+      {
+        "path": "benchmarks/LBM-SPHERE-DRAG-SN-RE50-D32/run.py",
+        "original_git_blob": "b675674474cad253b9c2cae471e0791ed9b3a4f7",
+        "original_sha256": "e3d6594f2d4cf7509121fe3038355f7cbe6aca2d730bcc4c3c727b2ee53a28f9",
+        "original_bytes": 12906,
+        "candidate_git_blob": "475a97c19c194f7d3f4c8359cf07558c8a2fa084",
+        "candidate_sha256": "efdc70b493b89032e4bb37a3debc64e0a72f4600a4253d47c04467c2a93949f6",
+        "candidate_bytes": 12920,
+        "ast_sha256": "221eaf9e901b47038a8d07ab777af614bb775401647f48354ce37866c0c148ef",
+        "change": "formatting only; normalized AST unchanged"
+      },
+      {
+        "path": "docs/m33729/audit_independent.py",
+        "original_git_blob": "c899c72e12eb3a39b8902c18683d59ba9f44ff61",
+        "original_sha256": "1fde303ac766cf53395c1e982a1b6f25aa1953e495f7b99a7c67678c0181d528",
+        "original_bytes": 11667,
+        "original_ast_sha256": "7124636d3dc4b0e0d29ee12858250c2db69f39d0fe4e3944484095014dfbb57f",
+        "candidate_git_blob": "2de74390ac812ba246581ed09005ac99c6894e60",
+        "candidate_sha256": "00aeb1fa27e90881a2f94ccb198bd55ec4922e456d3b1f8460953c3258bcc63a",
+        "candidate_bytes": 11887,
+        "candidate_ast_sha256": "2decd4d101f4ee0dd55deadbe6ab632d6aaec3baac793b3e956643707910f560",
+        "change": "remove three unused imports, then apply safe import ordering and formatting"
+      },
+      {
+        "path": "docs/m33729/make_report.py",
+        "original_git_blob": "b113e8129a168f4c0c99bb31d717cd2a8aa8d03e",
+        "original_sha256": "432690163df3accd2b3061b32e033c916bfe66a3b8a8ded55ebdd279e712460c",
+        "original_bytes": 13874,
+        "candidate_git_blob": "9b4f2c65a82ffb6cf4e4b8e1b1c94449d806d4ac",
+        "candidate_sha256": "7767797ff2b052985e5800651bb717fac70d50010b16d35eb0790113649931df",
+        "candidate_bytes": 13984,
+        "ast_sha256": "50c247b91c06aa65ca87f3cc8f013c0aefef5958b9d04de06fc9f595633c5fe2",
+        "change": "split same-line statements, order imports, and format; normalized AST unchanged"
+      },
+      {
+        "path": "docs/m33729/publish_report.py",
+        "original_git_blob": "6dc9227f06d74bf8e7a928947ca1974236fd9ae0",
+        "original_sha256": "e4314ae0f162fd5beb2f067dc058fe3df251ef9eac90b959348e48394bc1a185",
+        "original_bytes": 1847,
+        "original_ast_sha256": "6638d44841a4fa0836109b6bf5f21a06ee89f881534bd6b043b7ab8b90e94eb7",
+        "candidate_git_blob": "342395ea45d2111175f95d3092b0c3035c3f6869",
+        "candidate_sha256": "7bc315c9c274fa30b08f02cf163f61736f1a1da0461bba986722817435460ce6",
+        "candidate_bytes": 1824,
+        "candidate_ast_sha256": "2d0c6ebd63a1239c7b1fa5f1f746974e0fe79dc7db90761968bb6919c847a4f6",
+        "change": "safe import cleanup and formatting"
+      },
+      {
+        "path": "docs/m33729/write_audit.py",
+        "original_git_blob": "a0123e79058f4c3d666e89144398315b129945a0",
+        "original_sha256": "e148cb40776acf2f9e7d2b9dfb104aa87459ba6e4212b0c6ce203737e130202c",
+        "original_bytes": 10694,
+        "candidate_git_blob": "f5d04f348bc199a2773285aa63c8768e08b01052",
+        "candidate_sha256": "ca4ee85a7886893b80cb1ad1382a3f30dbba485e94eb14a4fa12d6ea0ab0f9be",
+        "candidate_bytes": 10801,
+        "ast_sha256": "bad81264f2d6a6be1cfc931fffed55b40fd45ff1d963d6f964bd13f9012b69d3",
+        "change": "formatting only; normalized AST unchanged"
+      },
+      {
+        "path": "scripts/publish_couette_linear_report.py",
+        "original_git_blob": "6a886474127f9a216608159d4715adec69d781c2",
+        "original_sha256": "ccfdaf90b4c45accfb767215b387b054f8555f7969ae9d82e63dfeb96b103e4f",
+        "original_bytes": 2458,
+        "candidate_git_blob": "2376fb5608cf7b72fe6281104b65f5a8a4a5cc77",
+        "candidate_sha256": "f53e2115b5bcc0e56604bde0637d855fcd72a75e763a1e33780961e1a7eabe0d",
+        "candidate_bytes": 2471,
+        "ast_sha256": "9ffdf38f96746e61d433cf5688b0484b6a4e583bd4c8dc6233dc43ba4845abdc",
+        "change": "formatting only; normalized AST unchanged"
+      },
+      {
+        "path": "tests/test_couette_linear_verdict.py",
+        "original_git_blob": "e88195ee7e1f28daabc353432e17a30b2af9e935",
+        "original_sha256": "d8ab3e164b3eb6c5ca3e6cb636cdc028246c26da226b0cd91f4699abdf429f55",
+        "original_bytes": 3472,
+        "candidate_git_blob": "6c6ca2c161ed28da0318f6ade1bd0cd8bf5ea240",
+        "candidate_sha256": "881e073aa050b9b6851d4bf70354335ca4f8ca654f276b7600e376b269ab6ed8",
+        "candidate_bytes": 3565,
+        "ast_sha256": "794bc031b2966842f0ed1afd2c33183fe627824161e26b4393bce4475d5daf83",
+        "change": "formatting only; normalized AST unchanged"
+      },
+      {
+        "path": "tests/test_lbm_sphere_drag_sn_re50_d32_wet_node.py",
+        "original_git_blob": "5547fb31c42db00df43bc024ace4feae37829da7",
+        "original_sha256": "bbe95f2c96a16b8b8ad131da81223158d70d6e26716ef2851dcd272cf8ea974e",
+        "original_bytes": 4208,
+        "candidate_git_blob": "59177dd706a1452ec1e193e77dfdcc4d41de42fb",
+        "candidate_sha256": "e70196cf1328c0ea988c40de7f8b190605bdb72a4c09029ea25baa9c8cbcb6ca",
+        "candidate_bytes": 4192,
+        "ast_sha256": "ddb434c73c900db4be2205952f68d97648ad5a329c168890b7b6935eb470c847",
+        "change": "formatting only; normalized AST unchanged"
+      }
+    ],
+    "treatment": "Four pre-existing files receive Ruff 0.15.0 formatting only with unchanged normalized ASTs; the earlier D3Q27 formatting row is superseded by merged PR #3649 and is no longer changed by this candidate. The #3651 and later #3652/#3653 files receive Ruff default safe fixes and formatting plus removal of unused imports/locals only; original and candidate hashes and normalized ASTs are recorded, exact original-main and candidate benchmark tests are run, and no numerical formula, assertion or threshold changes.",
+    "files": [
+      {
+        "path": "src/tensorlbm/local_height.py",
+        "original_git_blob": "cbfb926db926ec3fc66c6094dbbc1f2a066a965f",
+        "original_sha256": "589eb9a6eb26b3b3f7ca7cf92e751484c292de47c8911d896d8a9f5b36f528d3",
+        "original_bytes": 2550,
+        "candidate_git_blob": "01b51fda43f4ec09044d94634466d3bb5ecacbc5",
+        "candidate_sha256": "34224f5a6b34158f5f6b7a96d77560b4f07f80f51750ee606c880ca408e9fdbf",
+        "candidate_bytes": 2747,
+        "ast_sha256": "e8d7bdcbef49285541ed58011324452eda7a2eacdf053efa0838962b0ddadf41"
+      },
+      {
+        "path": "src/tensorlbm/plic_variable.py",
+        "original_git_blob": "e7fd5f2a90d687d6134c815474720c106a91b23d",
+        "original_sha256": "60fb9c30cd1f27462d9751b6abcd6074f97016910029cc2ba697bb84aabe339d",
+        "original_bytes": 3963,
+        "candidate_git_blob": "4048c8760a3dd11f39bcb22bd83c6b95f3beb05b",
+        "candidate_sha256": "6719b9d37da107c99635f0856e14217659df1cf4f18bf7e3156555dd31f676bf",
+        "candidate_bytes": 3939,
+        "ast_sha256": "0fbc2b12dcaf2b56e8438d5d3241dde3f626df12d6394fc147cea493a4d05a49"
+      },
+      {
+        "path": "tests/test_local_height.py",
+        "original_git_blob": "208601a96a89b725fabf36651d5677f79e106523",
+        "original_sha256": "fe733202c45be647d546b62466077d3473277091ca9bc52eda33dd6b5bdfde86",
+        "original_bytes": 3120,
+        "candidate_git_blob": "a0f61fe054d87f0fd6ddb77f0bda3b83a19c9a84",
+        "candidate_sha256": "fb8ff68df76b6fefa8d50ccdf9d6b8f7de93a7de12bd6ceca7a519de6bcf3ea7",
+        "candidate_bytes": 3329,
+        "ast_sha256": "023ab00c84bd97b72fb805891e038b8a0120af0d4d7a06b9be99767487afa06f"
+      },
+      {
+        "path": "tests/test_plic_variable.py",
+        "original_git_blob": "c700b9d788bdfc9dcfc5dfa271a88a14b84316d8",
+        "original_sha256": "57a384bee202003a8bcdbc6f7c2d5accbd1dabe3f137e9096803a1fc6bfafe7d",
+        "original_bytes": 4624,
+        "candidate_git_blob": "3e4c14b36828f9fb3171e60ff70e3d74fe9e10e0",
+        "candidate_sha256": "3026b43de2b031099306b2ad9f4bfbf770fccf8d6dc7266f69e0186cb4405061",
+        "candidate_bytes": 4624,
+        "ast_sha256": "e79b3b5fc5a21629af43a14578b9c526fbe9f426cbabbbea7277636c5e967324"
+      },
+      {
+        "path": "benchmarks/LBM-COUPETTE-LINEAR/run.py",
+        "original_git_blob": "bf21d846515074bcc85c3faf5ee2c117d79d41c0",
+        "original_sha256": "2f6e2c05527077cbd5e6fdd4885cb07fa61a628de50263273af1986c4a655556",
+        "original_bytes": 10384,
+        "original_ast_sha256": "d79360e97c5aa4a4da877e485261cea8749e7e20c4e6549cbd97f2da114ae59d",
+        "candidate_git_blob": "fbbccf45a93024e18fc0c3d0794ceb6854c77012",
+        "candidate_sha256": "b39923e8e29a6866593b8d44515949320b0646b0e6c705462139cf3090aa9965",
+        "candidate_bytes": 10461,
+        "ast_sha256": "3819c4bcdc5c4ea641755459cd4425c3a57324ef4e0672324f50fffffb3bf342",
+        "semantic_change": "safe import ordering, quote/format normalization and removal of an f prefix from a constant print string only; current main numerical additions are preserved"
+      },
+      {
+        "path": "docs/m33723/make_report.py",
+        "original_git_blob": "aaf6c3b731052c02db4a96eba36776075c2d8e77",
+        "original_sha256": "06e71228aa7832fe0e26247c359bde709ae27ab0243291cb4ddeb5c474ef766b",
+        "original_bytes": 2085,
+        "original_ast_sha256": "59723377df5f4099c784bb4bdc5e0622b968fb698bf8026cc0c290f722fa9c28",
+        "candidate_git_blob": "1db8652015a90d5ab3177efce5cdaab61eab5774",
+        "candidate_sha256": "39ad60a31ae7829eda13bd52bde140d186da0f58a98e083e5e9b295f4d829193",
+        "candidate_bytes": 2199,
+        "ast_sha256": "a2307e63e187a2b6c47417b1625203c1118f595eabb6e2e7b1324e504f65f12b",
+        "semantic_change": "remove two unused imports and apply import/format normalization only"
+      },
+      {
+        "path": "tests/test_couette_linear_benchmark.py",
+        "original_git_blob": "80d7be5831f185d16bd8064e4919fcbed61d767c",
+        "original_sha256": "beb940c1cfd2d4476483784aac6e1b894e6f888b085678a58c9753f59ca22f4b",
+        "original_bytes": 7498,
+        "original_ast_sha256": "9c467e1a8acfb8f5252dcf08a22626190cae065d5628c05836abac34ec499e0b",
+        "candidate_git_blob": "1f7c9f8aa197f285d5d0725cd335af9f0ee4bbbf",
+        "candidate_sha256": "71d3b46db8498bec1999c122211218f6efa73465e3fb28234eff39518cee96c0",
+        "candidate_bytes": 7485,
+        "ast_sha256": "329d57cf59a7180b9fa28128a4bd730b3b703b8c52b108311d9bd7cd2af45dfa",
+        "semantic_change": "remove one unused import and one unused local assignment, then format; assertions, negative control and solver calls are unchanged"
+      }
+    ],
+    "lint_ratchet_result": "3015 Ruff findings and 2188 unformatted files; exact baseline, no delta"
+  },
+  "retained_root_blockers": {
+    "models": "models/suboff_v0.3.pt still requires immutable external publication, checksum-qualified retrieval, original-data inference and consumer compatibility",
+    "scripts": "202 tracked entries remain mixed maintained launchers, case-specific runners and historical helpers; retire only by owner batches"
+  }
+}

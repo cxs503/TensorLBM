@@ -20,6 +20,9 @@ GENERATED_PARTS = {"__pycache__", "node_modules", ".venv", ".pytest_cache", ".ru
 MODEL_SUFFIXES = {".pt", ".pth", ".ckpt", ".onnx", ".safetensors"}
 SOURCE_BACKUP_SUFFIXES = (".bak", ".orig", ".rej", "~")
 PATH_LISTS = ("root_files", "legacy_root_files", "legacy_generated_files", "legacy_model_files")
+REQUIRED_TEXT_PREFIXES = {
+    "docs/architecture/target_repository_layout.md": "# TensorLBM target repository layout",
+}
 RETIRED_ROOT_DIRECTORIES = {
     ".audit",
     "BB",
@@ -412,6 +415,19 @@ def check_files(repo: Path, names: list[str], policy: dict) -> list[str]:
         except FileNotFoundError:
             # A tracked deletion in the working tree is not a new violation.
             continue
+        required_prefix = REQUIRED_TEXT_PREFIXES.get(name)
+        if required_prefix is not None:
+            try:
+                text = path.read_text(encoding="utf-8", errors="strict")
+            except UnicodeDecodeError:
+                failures.append(
+                    f"text-encoding: {name} — expected strict UTF-8 architecture documentation"
+                )
+            else:
+                if not text.startswith(required_prefix):
+                    failures.append(
+                        f"text-contract: {name} — expected heading {required_prefix!r}"
+                    )
         if "/" not in name and name not in roots:
             failures.append(
                 f"root-file: {name} — choose an owned directory or review the root policy"

@@ -26,6 +26,7 @@ Run (from repo root, ~4 min, <= 4 threads):
     OMP_NUM_THREADS=4 PYTHONPATH=src python3 benchmarks/LBM-COUPETTE-LINEAR/independent_check.py \
         --out runs/couette_independent.json
 """
+
 from __future__ import annotations
 
 import argparse
@@ -38,10 +39,10 @@ import numpy as np
 import torch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.abspath(os.path.join(HERE, '..', '..', 'src')))
+sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "src")))
 sys.path.insert(0, HERE)
 
-from tensorlbm.d2q9 import C, W, OPPOSITE, equilibrium, macroscopic  # noqa: E402
+from tensorlbm.d2q9 import OPPOSITE, C, W, equilibrium, macroscopic  # noqa: E402
 from tensorlbm.solver import collide_bgk, stream  # noqa: E402
 
 CS2 = 1.0 / 3.0
@@ -62,8 +63,8 @@ def moving_wall_bounce_back(f_pre, f, wall, u_wall):
     return f_new + injection * wall.unsqueeze(0)
 
 
-def run_case(nx, ny, U_lid, tau, steps, init='analytic', avg_steps=200, dtype='float32'):
-    pdt = torch.float64 if dtype.endswith('64') else torch.float32
+def run_case(nx, ny, U_lid, tau, steps, init="analytic", avg_steps=200, dtype="float32"):
+    pdt = torch.float64 if dtype.endswith("64") else torch.float32
     H = ny - 2
     nu = CS2 * (tau - 0.5)
 
@@ -73,10 +74,15 @@ def run_case(nx, ny, U_lid, tau, steps, init='analytic', avg_steps=200, dtype='f
     u_wall = torch.zeros(ny, nx, dtype=pdt)
     u_wall[-1, :] = U_lid
 
-    if init == 'analytic':
+    if init == "analytic":
         yy = torch.arange(ny, dtype=pdt)
-        u0 = torch.clamp(U_lid * (yy - 0.5) / H, min=0.0, max=U_lid).view(ny, 1).expand(ny, nx).clone()
-    elif init == 'zero':
+        u0 = (
+            torch.clamp(U_lid * (yy - 0.5) / H, min=0.0, max=U_lid)
+            .view(ny, 1)
+            .expand(ny, nx)
+            .clone()
+        )
+    elif init == "zero":
         u0 = torch.zeros((ny, nx), dtype=pdt)
     else:
         raise ValueError(init)
@@ -105,13 +111,15 @@ def run_case(nx, ny, U_lid, tau, steps, init='analytic', avg_steps=200, dtype='f
         prof_acc += ux_m[:, 0].double()
         fd = f.double()
         # Non-equilibrium momentum flux Pi_xy^neq(y) = <sum_q f_q c_qx c_qy - rho ux uy>_x
-        pi_xy = (fd * (c[:, 0] * c[:, 1]).view(9, 1, 1)).sum(dim=0) - rho_m.double() * ux_m.double() * uy_m.double()
+        pi_xy = (fd * (c[:, 0] * c[:, 1]).view(9, 1, 1)).sum(
+            dim=0
+        ) - rho_m.double() * ux_m.double() * uy_m.double()
         flux_acc += pi_xy.mean(dim=1)
     prof_acc /= float(avg_steps)
     flux_acc /= float(avg_steps)
 
     mass1 = float(f.double().sum().item())
-    u_num = prof_acc[1:ny - 1].numpy()
+    u_num = prof_acc[1 : ny - 1].numpy()
     y_phys = np.arange(1, ny - 1, dtype=np.float64) - 0.5
     u_ana = U_lid * y_phys / H
     rel = np.abs(u_num - u_ana) / np.abs(u_ana + 1e-12)
@@ -121,33 +129,45 @@ def run_case(nx, ny, U_lid, tau, steps, init='analytic', avg_steps=200, dtype='f
     #   (Krueger et al. 2017, eq. 3.36 / Ladd 1994); steady Couette has
     #   sigma_xy = tau_w = nu * du/dy, so tau_w_pop = (1 - 1/(2tau)) * <-Pi_xy^neq>.
     #   Steady homogeneous Couette requires Pi_xy^neq flat in y (constant stress).
-    fluid_flux = flux_acc[1:ny - 1].numpy()
+    fluid_flux = flux_acc[1 : ny - 1].numpy()
     pref = 1.0 - 1.0 / (2.0 * tau)
     tau_w_flux = float(pref * (-np.mean(fluid_flux)))
-    tau_w_flux_spread = float(np.max(np.abs(fluid_flux - np.mean(fluid_flux))) / abs(np.mean(fluid_flux)))
+    tau_w_flux_spread = float(
+        np.max(np.abs(fluid_flux - np.mean(fluid_flux))) / abs(np.mean(fluid_flux))
+    )
 
     return {
-        'params': {'nx': nx, 'ny': ny, 'H': H, 'U_lid': U_lid, 'tau': tau,
-                   'nu': nu, 'Re': U_lid * H / nu, 'steps': steps, 'avg_steps': avg_steps,
-                   'init': init, 'dtype': dtype},
-        'max_rel_error': float(np.max(rel)),
-        'mean_rel_error': float(np.mean(rel)),
-        'l2_rel_error': float(np.linalg.norm(u_num - u_ana) / np.linalg.norm(u_ana)),
-        'u_profile_slope_numerical': float((u_num[-1] - u_num[0]) / (y_phys[-1] - y_phys[0])),
-        'wall_shear_stress_slope': float(nu * (u_num[-1] - u_num[0]) / (y_phys[-1] - y_phys[0])),
-        'wall_shear_stress_flux': tau_w_flux,
-        'wall_shear_stress_analytic': float(nu * U_lid / H),
-        'flux_flatness_rel': tau_w_flux_spread,
-        'mass_drift_total': (mass1 - mass0) / mass0,
-        'elapsed_seconds': elapsed,
-        'u_profile_numerical': u_num.tolist(),
+        "params": {
+            "nx": nx,
+            "ny": ny,
+            "H": H,
+            "U_lid": U_lid,
+            "tau": tau,
+            "nu": nu,
+            "Re": U_lid * H / nu,
+            "steps": steps,
+            "avg_steps": avg_steps,
+            "init": init,
+            "dtype": dtype,
+        },
+        "max_rel_error": float(np.max(rel)),
+        "mean_rel_error": float(np.mean(rel)),
+        "l2_rel_error": float(np.linalg.norm(u_num - u_ana) / np.linalg.norm(u_ana)),
+        "u_profile_slope_numerical": float((u_num[-1] - u_num[0]) / (y_phys[-1] - y_phys[0])),
+        "wall_shear_stress_slope": float(nu * (u_num[-1] - u_num[0]) / (y_phys[-1] - y_phys[0])),
+        "wall_shear_stress_flux": tau_w_flux,
+        "wall_shear_stress_analytic": float(nu * U_lid / H),
+        "flux_flatness_rel": tau_w_flux_spread,
+        "mass_drift_total": (mass1 - mass0) / mass0,
+        "elapsed_seconds": elapsed,
+        "u_profile_numerical": u_num.tolist(),
     }
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--out', default='runs/couette_independent.json')
-    ap.add_argument('--threads', type=int, default=4)
+    ap.add_argument("--out", default="runs/couette_independent.json")
+    ap.add_argument("--threads", type=int, default=4)
     args = ap.parse_args()
     torch.set_num_threads(args.threads)
 
@@ -155,57 +175,81 @@ def main():
     t0 = time.time()
 
     # 1. baseline (spec parameters)
-    out['baseline'] = run_case(32, 32, 0.1, 0.8, 2000, init='analytic')
-    print('baseline max_rel_err=%.3e' % out['baseline']['max_rel_error'], flush=True)
+    out["baseline"] = run_case(32, 32, 0.1, 0.8, 2000, init="analytic")
+    print("baseline max_rel_err=%.3e" % out["baseline"]["max_rel_error"], flush=True)
 
     # 2. IC independence from rest (H=30, nx=8; x-periodic & homogeneous)
-    out['ic_zero'] = {}
+    out["ic_zero"] = {}
     for s in (1000, 2000, 4000, 8000):
-        r = run_case(8, 32, 0.1, 0.8, s, init='zero')
-        out['ic_zero'][str(s)] = {k: r[k] for k in
-                                  ('max_rel_error', 'mean_rel_error', 'l2_rel_error',
-                                   'u_profile_slope_numerical', 'elapsed_seconds')}
-        print('ic_zero steps=%d max_rel_err=%.3e' % (s, r['max_rel_error']), flush=True)
+        r = run_case(8, 32, 0.1, 0.8, s, init="zero")
+        out["ic_zero"][str(s)] = {
+            k: r[k]
+            for k in (
+                "max_rel_error",
+                "mean_rel_error",
+                "l2_rel_error",
+                "u_profile_slope_numerical",
+                "elapsed_seconds",
+            )
+        }
+        print("ic_zero steps=%d max_rel_err=%.3e" % (s, r["max_rel_error"]), flush=True)
 
     # 3. grid convergence (analytic IC, 4000 steps to settle discrete steady state)
-    out['grid'] = {}
+    out["grid"] = {}
     for H in (30, 50, 70):
-        r = run_case(8, H + 2, 0.1, 0.8, 4000, init='analytic')
-        out['grid'][str(H)] = {k: r[k] for k in
-                               ('max_rel_error', 'mean_rel_error', 'l2_rel_error',
-                                'u_profile_slope_numerical', 'elapsed_seconds')}
-        print('grid H=%d max_rel_err=%.3e' % (H, r['max_rel_error']), flush=True)
+        r = run_case(8, H + 2, 0.1, 0.8, 4000, init="analytic")
+        out["grid"][str(H)] = {
+            k: r[k]
+            for k in (
+                "max_rel_error",
+                "mean_rel_error",
+                "l2_rel_error",
+                "u_profile_slope_numerical",
+                "elapsed_seconds",
+            )
+        }
+        print("grid H=%d max_rel_err=%.3e" % (H, r["max_rel_error"]), flush=True)
 
     # 4. precision: float32 vs float64 mass drift
-    r64 = run_case(32, 32, 0.1, 0.8, 2000, init='analytic', dtype='float64')
-    out['precision'] = {
-        'float32_mass_drift_total': out['baseline']['mass_drift_total'],
-        'float64_mass_drift_total': r64['mass_drift_total'],
-        'float64_max_rel_error': r64['max_rel_error'],
+    r64 = run_case(32, 32, 0.1, 0.8, 2000, init="analytic", dtype="float64")
+    out["precision"] = {
+        "float32_mass_drift_total": out["baseline"]["mass_drift_total"],
+        "float64_mass_drift_total": r64["mass_drift_total"],
+        "float64_max_rel_error": r64["max_rel_error"],
     }
-    print('mass drift f32=%.3e f64=%.3e' % (out['precision']['float32_mass_drift_total'],
-                                           out['precision']['float64_mass_drift_total']), flush=True)
+    print(
+        "mass drift f32=%.3e f64=%.3e"
+        % (
+            out["precision"]["float32_mass_drift_total"],
+            out["precision"]["float64_mass_drift_total"],
+        ),
+        flush=True,
+    )
 
     # 5. independent wall-stress from momentum flux (baseline)
-    b = out['baseline']
-    out['stress_crosscheck'] = {
-        'tau_w_analytic': b['wall_shear_stress_analytic'],
-        'tau_w_profile_slope': b['wall_shear_stress_slope'],
-        'tau_w_population_flux': b['wall_shear_stress_flux'],
-        'rel_err_slope_vs_analytic': abs(b['wall_shear_stress_slope'] - b['wall_shear_stress_analytic'])
-                                      / b['wall_shear_stress_analytic'],
-        'rel_err_flux_vs_analytic': abs(b['wall_shear_stress_flux'] - b['wall_shear_stress_analytic'])
-                                    / b['wall_shear_stress_analytic'],
-        'flux_flatness_rel': b['flux_flatness_rel'],
+    b = out["baseline"]
+    out["stress_crosscheck"] = {
+        "tau_w_analytic": b["wall_shear_stress_analytic"],
+        "tau_w_profile_slope": b["wall_shear_stress_slope"],
+        "tau_w_population_flux": b["wall_shear_stress_flux"],
+        "rel_err_slope_vs_analytic": abs(
+            b["wall_shear_stress_slope"] - b["wall_shear_stress_analytic"]
+        )
+        / b["wall_shear_stress_analytic"],
+        "rel_err_flux_vs_analytic": abs(
+            b["wall_shear_stress_flux"] - b["wall_shear_stress_analytic"]
+        )
+        / b["wall_shear_stress_analytic"],
+        "flux_flatness_rel": b["flux_flatness_rel"],
     }
     # also check the flux estimate for a grid-converged case
-    out['total_elapsed_seconds'] = time.time() - t0
+    out["total_elapsed_seconds"] = time.time() - t0
 
-    os.makedirs(os.path.dirname(args.out) or '.', exist_ok=True)
-    with open(args.out, 'w') as fh:
+    os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
+    with open(args.out, "w") as fh:
         json.dump(out, fh, indent=2)
-    print('saved', args.out, 'in %.1fs' % out['total_elapsed_seconds'])
+    print("saved", args.out, "in %.1fs" % out["total_elapsed_seconds"])
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

@@ -34,7 +34,7 @@ class SourceAuthorityTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(data).hexdigest(), entry["candidate_sha256"])
         self.assertEqual(len(data), entry["candidate_bytes"])
         self.assertNotIn(entry["path"], policy["allowed_active_references"])
-        self.assertEqual(len(policy["allowed_active_references"]), 5)
+        self.assertEqual(len(policy["allowed_active_references"]), 3)
         self.assertNotIn(entry["old_source_path"], source)
         depth = entry["canonical_parent_depth"]
         self.assertEqual(path.resolve().parents[depth] / "src", ROOT / "src")
@@ -174,9 +174,7 @@ class SourceAuthorityTests(unittest.TestCase):
         self.assertIn('import_module(f"lbm.{suffix}")', candidate.decode("utf-8"))
         self.assertFalse(ledger["science"]["algorithm_changed"])
         replay = ledger["science"]["scientific_replay"]
-        self.assertEqual(
-            replay["status"], "failed_preexisting_identically_on_base_and_candidate"
-        )
+        self.assertEqual(replay["status"], "failed_preexisting_identically_on_base_and_candidate")
         self.assertEqual(replay["rebased_main"], ledger["base_commit"])
         self.assertIn("no D3Q27", replay["rebased_main_path_isolation"])
         self.assertIn("2 failed", replay["candidate_result"])

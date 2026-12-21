@@ -64,9 +64,7 @@ def advect_plic_variable_2d(alpha, cx, cy, *, step=0):
         raise ValueError("face shape, dtype and device must match alpha")
     if not isinstance(step, int) or step < 0:
         raise ValueError("step must be nonnegative integer")
-    eps, tol, divtol = (
-        (1e-12, 1e-10, 1e-12) if alpha.dtype == torch.float64 else (1e-6, 5e-6, 5e-7)
-    )
+    eps, tol, divtol = (1e-12, 1e-10, 1e-12) if alpha.dtype == torch.float64 else (1e-6, 5e-6, 5e-7)
     if not all(bool(torch.isfinite(v).all()) for v in (alpha, cx, cy)):
         raise ValueError("nonfinite inputs")
     if bool(((alpha < -tol) | (alpha > 1 + tol)).any()):
@@ -75,8 +73,7 @@ def advect_plic_variable_2d(alpha, cx, cy, *, step=0):
     if bool(((dx + dy).abs() > divtol).any()):
         raise ValueError("discrete divergence is not zero")
     if any(
-        bool((c.abs() + torch.roll(c, 1, axis).abs() > 1).any())
-        for c, axis in ((cx, 1), (cy, 0))
+        bool((c.abs() + torch.roll(c, 1, axis).abs() > 1).any()) for c, axis in ((cx, 1), (cy, 0))
     ):
         raise ValueError("directional CFL exceeded")
     mask = (alpha >= 0.5).to(alpha.dtype)

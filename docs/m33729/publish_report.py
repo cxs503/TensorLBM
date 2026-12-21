@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Publish mission-33729 review report payload to the platform /tensor/reports.
 
-    python3 docs/m33729/publish_report.py --payload /tmp/report_33729.json
+python3 docs/m33729/publish_report.py --payload /tmp/report_33729.json
 """
+
 import argparse
 import json
 import os
@@ -38,9 +39,10 @@ def main():
         print("REFUSING: payload > 250 KB")
         return 2
     base = os.environ["TENSOR_API_BASE"].rstrip("/")
-    st, body = _post(f"{base}/auth/login",
-                     {"username": os.environ["TENSOR_AGENT_USER"],
-                      "password": os.environ["TENSOR_AGENT_PASS"]})
+    st, body = _post(
+        f"{base}/auth/login",
+        {"username": os.environ["TENSOR_AGENT_USER"], "password": os.environ["TENSOR_AGENT_PASS"]},
+    )
     if st != 200:
         print("login failed", st, body)
         return 1
