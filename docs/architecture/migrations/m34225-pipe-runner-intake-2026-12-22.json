@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "base_commit": "e8130a354b82f2b21266e0bbaed2f1860a21d918",
+  "source_pr": 3681,
+  "branch": "governance/r56-main-lint-recovery",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "root_files_retired": [
+    "run.py"
+  ],
+  "entries": [
+    {
+      "old_path": "run.py",
+      "new_path": "development/missions/m34225/run.py",
+      "original_git_blob": "ea22bfa3ec8644397dda723532eeb8e323027aed",
+      "original_sha256": "9df1b8187437bc6c7bc74173247bddc3f633f290f55b505c488ab3dd43a201e0",
+      "candidate_git_blob": "cdb89f2b193913d0bc43016664ff81df9f1a7517",
+      "candidate_sha256": "54a7bf88fb3d73c190385566a32bf9c7f412ca9d85b7f7ca4529d723fcebb373",
+      "change": "Archive the mission runner under development and make its checkout source lookup repository-relative from the new location. Numerical statements and thresholds are unchanged."
+    },
+    {
+      "path": "src/tensorlbm/pipe_flow_solver.py",
+      "original_git_blob": "132a0fa2ac277158bd47f8f8961a31a2a1b78998",
+      "original_sha256": "b93ec4af4b2d99168487e6c7639323214b92f533f17997d9a483dcf1b7f48abd",
+      "candidate_git_blob": "f87f6adc1ee097508924879511e68c10fdee0977",
+      "candidate_sha256": "2d1202bf82d2247a5978379377ef8295f80fa83868dd873870d12f1205f6bad2",
+      "change": "Ruff formatting, import ordering and removal of three unused imports only."
+    },
+    {
+      "path": "tests/test_pipe_flow_solver.py",
+      "original_git_blob": "fb2cc7eebf08f6ffc3a61f25a539d0dce34d6a20",
+      "original_sha256": "d5455bb7af4677743bac8173c0f94a5d4f53e169252ead2410c142a350716ca5",
+      "candidate_git_blob": "77ffa3cfdc42835909179a898a346c7e598c302b",
+      "candidate_sha256": "fe73ad69a5cd2ddf3d5c5ef0e6096cb97aa3d557694a931eefd1b0f3aafa3b2b",
+      "change": "Ruff formatting, import ordering, removal of two unused imports, and an F841 annotation preserving the original device setup. Assertions and thresholds are unchanged."
+    }
+  ],
+  "dependencies_and_compatibility": {
+    "canonical_source": "src/tensorlbm/pipe_flow_solver.py",
+    "existing_formal_case": "benchmarks/verified/poiseuille_3d_pipe",
+    "evidence_paths_retained": [
+      "docs/m34225/convergence.png",
+      "docs/m34225/fields.npz",
+      "docs/m34225/report.md",
+      "docs/m34225/result.json"
+    ],
+    "old_command": "python run.py",
+    "new_command": "python development/missions/m34225/run.py",
+    "compatibility_entrypoint_created": false,
+    "compatibility_reason": "The root runner first appeared in merged PR #3681, duplicates an existing formal verified case, and globally reclassified unrelated `from run import ...` statements in Ruff. Preserving it under development keeps the asset and its executable history without making a generic root module permanent.",
+    "source_lookup": "Path(__file__).resolve().parents[3] / 'src'"
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "assertions_changed": false,
+    "thresholds_changed": false,
+    "benchmark_inputs_changed": false,
+    "scientific_verdict_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "historical_verified_reused_as_current": false,
+    "note": "This is layout and lint recovery after an early merge. Committed m34225 results remain historical evidence and are not counted as a current scientific rerun."
+  },
+  "validation": [
+    {
+      "command": "python -m ruff check src/tensorlbm/pipe_flow_solver.py tests/test_pipe_flow_solver.py",
+      "result": "PASS_LOCAL_RUFF_0_15_0"
+    },
+    {
+      "command": "python -m ruff format --check src/tensorlbm/pipe_flow_solver.py tests/test_pipe_flow_solver.py",
+      "result": "PASS_LOCAL_RUFF_0_15_0"
+    },
+    {
+      "command": "python tools/lint_ratchet.py --json",
+      "result": "PASS_LOCAL_RUFF_0_15_0",
+      "metrics": {
+        "invalid_syntax_findings": 0,
+        "ruff_check_findings": 3008,
+        "ruff_format_unformatted_files": 2186
+      }
+    },
+    {
+      "command": "python -m compileall -q development/missions/m34225/run.py src/tensorlbm/pipe_flow_solver.py tests/test_pipe_flow_solver.py",
+      "result": "PASS_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "python -c \"import runpy; runpy.run_path('development/missions/m34225/run.py')\"",
+      "result": "NOT_RUN_DEPENDENCY_UNAVAILABLE",
+      "note": "The local execution image has no torch installation; the resulting ModuleNotFoundError is recorded as a blocker, not a pass."
+    },
+    {
+      "command": "python -m pytest -q tests/test_pipe_flow_solver.py",
+      "result": "NOT_RUN_LOCAL_PYTEST_UNAVAILABLE",
+      "note": "Requires exact-head CI; absence is not counted as pass."
+    }
+  ]
+}
