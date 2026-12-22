@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "base_commit": "f9e4f85fa5d5f350d60d6c8cfeab060a47d6a395",
+  "source_prs": [3685, 3686, 3687],
+  "branch": "governance/r57-channel-runner-recovery",
+  "entries": [
+    {
+      "path": "src/tensorlbm/interface_layer_law.py",
+      "original_git_blob": "2a377eaa3093777fdc331e2d2900faa6695daefa",
+      "original_sha256": "34be0bb9011db2801943e6e9aeb3ef3566a5a489b3b16e7d5ca703622a7bf551",
+      "candidate_git_blob": "efe21782c658fb9bc577606c44371ce700c83182",
+      "candidate_sha256": "1e0e7cad6157e5094563692ca9fe4cf6556f93a94094f49d577dc5d1082af73d",
+      "change": "Ruff import ordering only."
+    },
+    {
+      "path": "tests/test_interface_layer_law_p495w3_n02.py",
+      "original_git_blob": "efaab847c1670267889690bb1fe25d19a4e7e8a3",
+      "original_sha256": "f6eeade7a3d1c5fecf397592eabcd8c3a7b69ba600cb1ead375061971f465bf5",
+      "candidate_git_blob": "a834d4646da78cfcae2b9b319d8e6dd2def945b6",
+      "candidate_sha256": "85b5dbb65412086def323c97cd34ebad28c3f67aaa48ec752bc0514e235a953e",
+      "change": "Remove one unused NumPy import and apply Ruff formatting; assertions and thresholds are unchanged."
+    },
+    {
+      "path": "tests/test_turbulent_channel_dns_validation.py",
+      "original_git_blob": "a451412433cd8226fcb05303950b371e60a40932",
+      "original_sha256": "aac01a547a4b13da0ed613a69f20e21e3d226a95b2e05c87edb400fcf7317fff",
+      "candidate_git_blob": "6ddbc3fdc4228fa4aaee3ed0633fc0c7b7f34c9d",
+      "candidate_sha256": "8e9543fdba9524cc2e7d02083cd8a7a7f3f6ebf509126934e3ed1c8d0673740b",
+      "change": "Remove unused imports, prefix one intentionally retained diagnostic with an underscore, and apply Ruff formatting; assertions, thresholds and numerical expressions are unchanged."
+    }
+  ],
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "assertions_changed": false,
+    "thresholds_changed": false,
+    "benchmark_inputs_changed": false,
+    "scientific_verdict_changed": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "historical_verified_reused_as_current": false
+  },
+  "validation": [
+    {
+      "command": "ruff check benchmarks/in99_n03_channel_turb/run_channel_dns.py src/tensorlbm/interface_layer_law.py tests/test_interface_layer_law_p495w3_n02.py tests/test_turbulent_channel_dns_validation.py",
+      "result": "PASS_LOCAL_RUFF_0_15_0"
+    },
+    {
+      "command": "ruff format --check benchmarks/in99_n03_channel_turb/run_channel_dns.py src/tensorlbm/interface_layer_law.py tests/test_interface_layer_law_p495w3_n02.py tests/test_turbulent_channel_dns_validation.py",
+      "result": "PASS_LOCAL_RUFF_0_15_0"
+    },
+    {
+      "command": "python tools/lint_ratchet.py --json",
+      "result": "PASS_LOCAL_RUFF_0_15_0",
+      "metrics": {
+        "invalid_syntax_findings": 0,
+        "ruff_check_findings": 3014,
+        "ruff_format_unformatted_files": 2186
+      }
+    },
+    {
+      "command": "python -m pytest -q tests/test_interface_layer_law_p495w3_n02.py tests/test_turbulent_channel_dns_validation.py",
+      "result": "NOT_RUN_LOCAL_DEPENDENCIES_UNAVAILABLE",
+      "note": "The local execution image has neither pytest nor torch. This is a blocker, not a pass."
+    }
+  ]
+}

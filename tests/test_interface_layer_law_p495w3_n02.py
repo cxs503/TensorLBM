@@ -2,7 +2,6 @@
 
 import math
 
-import numpy as np
 import pytest
 
 from tensorlbm.interface_layer_law import (
@@ -88,7 +87,7 @@ class TestFitTwoTermLawAnalytic:
         for kh, h in [(0.7, 20.0), (1.0, 20.0), (1.5, 20.0), (2.0, 20.0), (3.0, 20.0), (1.5, 10.0)]:
             k = kh / h
             L1 = k * h / math.sinh(2 * k * h)
-            err = -c1_true * (xi / h) * L1 + c2_true * k ** 2
+            err = -c1_true * (xi / h) * L1 + c2_true * k**2
             measurements.append({"k": k, "h": h, "c_rel_error": err})
         law = fit_two_term_law_analytic(measurements, xi)
         assert law.c1 == pytest.approx(c1_true, rel=1e-6)

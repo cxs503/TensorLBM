@@ -86,7 +86,7 @@ Dean, R. G., Dalrymple, R. A. (1991). Water Wave Mechanics, §4.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 from typing import Any, Sequence
 
 import numpy as np
