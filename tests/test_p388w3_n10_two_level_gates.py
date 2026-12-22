@@ -13,7 +13,7 @@ cost (small step counts / resolutions) so that the mapping
 
 is covered by CI.  The full-cost numbers live in the campaign artifact
 ``artifacts/p388w3_n10_gates.json`` produced by
-``scripts/p388w3_n10_two_level_gates.py``.
+``benchmarks/two_level_static_refinement/p388w3_n10_two_level_gates.py``.
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import math
+import sys
 from pathlib import Path
 
 import pytest
@@ -30,7 +31,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def _load_campaign_script():
     spec = importlib.util.spec_from_file_location(
-        "p388w3_n10_two_level_gates", ROOT / "scripts" / "p388w3_n10_two_level_gates.py"
+        "p388w3_n10_two_level_gates",
+        ROOT / "benchmarks" / "two_level_static_refinement" / "p388w3_n10_two_level_gates.py",
     )
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -117,3 +119,41 @@ def test_acceptance_mapping_keys() -> None:
     if art.exists():
         payload = json.loads(art.read_text())
         assert set(payload["acceptance"]) == set(mod.ACCEPTANCE)
+
+
+def test_fast_mode_writes_unqualified_acceptance(monkeypatch, tmp_path: Path) -> None:
+    """The documented ``--fast`` command must write a valid pending verdict."""
+    mod = _load_campaign_script()
+    for name in (
+        "gate_conservation",
+        "gate_poiseuille",
+        "gate_reflection",
+        "gate_order",
+        "gate_negative_controls",
+    ):
+        monkeypatch.setattr(mod, name, lambda **_kwargs: {"passed": True})
+
+    out = tmp_path / "fast.json"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "p388w3_n10_two_level_gates.py",
+            "--fast",
+            "--no-figures",
+            "--out",
+            str(out),
+        ],
+    )
+    assert mod.main() == 0
+
+    payload = json.loads(out.read_text())
+    assert payload["all_passed"] is None
+    assert set(payload["acceptance"]) == set(mod.ACCEPTANCE)
+    for key, spec in mod.ACCEPTANCE.items():
+        row = payload["acceptance"][key]
+        assert row == {
+            "value": None,
+            "criterion": f"{key} {spec['op']} {spec['limit']}",
+            "passed": None,
+        }

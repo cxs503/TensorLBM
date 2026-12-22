@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "base_main": "44d6c37086f3eda4ed281a9d32a2146bb96e33fa",
+  "base_main_tree": "c6631c5268094ad96f6b77b597d30fe94e8cb6ee",
+  "source_pr": 3689,
+  "source_mission": "m34361",
+  "branch": "governance/r58-p388-runner-placement",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_count": {
+    "before": 203,
+    "after": 202
+  },
+  "entries": [
+    {
+      "old_path": "scripts/p388w3_n10_two_level_gates.py",
+      "new_path": "benchmarks/two_level_static_refinement/p388w3_n10_two_level_gates.py",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "0fa6f0a6bed02b6feaca772b60eb8b0e12d40e88",
+        "size_bytes": 11300,
+        "sha256": "e391db2636eb09f268e4e69ee7be49f88f1aa4b8a6e5479b797e6b1bad320ef9"
+      },
+      "candidate": {
+        "git_blob": "22d599bb84292a495aeb0839d719e5aaa3c03d55",
+        "size_bytes": 11643,
+        "sha256": "467d7a36990e2ab4e86d040e5dea77789eca5770b3559be762ae7c7f3ef8dd52"
+      },
+      "byte_identical": false,
+      "function_ast_equal": false,
+      "numerical_callable_ast_equal": [
+        "_verdict",
+        "build_acceptance",
+        "make_figures"
+      ],
+      "change": "Place the formal campaign runner with its Benchmark owner, adjust the documented command and repository-root lookup for the new depth, apply Ruff formatting, and repair the documented --fast path so it renders criterion strings from the existing op/limit fields instead of raising KeyError. Numerical formulas, assertions, thresholds and output defaults are unchanged."
+    }
+  ],
+  "updated_consumers": [
+    {
+      "path": "tests/test_p388w3_n10_two_level_gates.py",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "425c019e40401f573a4be439456e9256aad5f0f0",
+        "size_bytes": 4159,
+        "sha256": "88e94292f52a4c17c9704b03f9b3f93f998eff5bf49ac34cfa45b74eb1de11f6"
+      },
+      "candidate": {
+        "git_blob": "0dd8bb29c9a483d01d78df2628623afab8ceb8d7",
+        "size_bytes": 5351,
+        "sha256": "dcdf0054ac8b2ebe8fa8a20d68de8b17ce4fdca9e3660084d77b0c9cc0cb8258"
+      },
+      "change": "Load the same runner module from its formal Benchmark path, update the explanatory path literal, and add a dependency-complete regression for the documented --fast reporting path. Scientific assertions and thresholds are unchanged."
+    },
+    {
+      "path": "docs/architecture/target_repository_layout.md",
+      "change": "Register the placement, compatibility decision and unaccepted scientific status."
+    }
+  ],
+  "dependencies_and_compatibility": {
+    "canonical_source": [
+      "src/tensorlbm/two_level_amr2d.py",
+      "src/tensorlbm/two_level_gates.py"
+    ],
+    "formal_case": "benchmarks/two_level_static_refinement",
+    "maintained_test": "tests/test_p388w3_n10_two_level_gates.py",
+    "runtime_dependencies": [
+      "torch",
+      "matplotlib for figure output"
+    ],
+    "output_contracts": [
+      "artifacts/p388w3_n10_gates.json",
+      "figures/p388w3_n10"
+    ],
+    "old_command": "python scripts/p388w3_n10_two_level_gates.py --out artifacts/p388w3_n10_gates.json",
+    "new_command": "python benchmarks/two_level_static_refinement/p388w3_n10_two_level_gates.py --out artifacts/p388w3_n10_gates.json",
+    "compatibility_entrypoint_created": false,
+    "compatibility_reason": "The old path was merged directly to main by PR #3689 approximately five seconds after PR creation, with no PR-level checks and no pre-existing published contract. The sole tracked consumer is updated in the same batch; the commit-pinned original remains recoverable from Git history.",
+    "compatibility_defect_repaired": "The submitted --fast branch indexed ACCEPTANCE[*].criterion although the schema only contains op and limit, so the documented command raised KeyError before writing its pending acceptance artifact. The candidate derives the same display string without changing a gate or threshold.",
+    "retained_related_script": "scripts/p387w2_n05_two_level_gates.py",
+    "retained_reason": "The older runner is named in a published report and requires a separate command/evidence compatibility review before retirement."
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "assertions_changed": false,
+    "thresholds_changed": false,
+    "benchmark_inputs_changed": false,
+    "recorded_measurements_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "historical_verified_reused_as_current": false,
+    "current_acceptance": "not_accepted_pending_dependency_complete_current_run"
+  },
+  "validation": [
+    {
+      "command": "python tests/test_repository_layout.py",
+      "result": "PASS_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "python tools/check_repository_layout.py",
+      "result": "PASS_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "ruff check benchmarks/two_level_static_refinement/p388w3_n10_two_level_gates.py tests/test_p388w3_n10_two_level_gates.py",
+      "result": "PASS_LOCAL_RUFF_0_15_0"
+    },
+    {
+      "command": "ruff format --check benchmarks/two_level_static_refinement/p388w3_n10_two_level_gates.py tests/test_p388w3_n10_two_level_gates.py",
+      "result": "PASS_LOCAL_RUFF_0_15_0"
+    },
+    {
+      "command": "python -m compileall -q benchmarks/two_level_static_refinement/p388w3_n10_two_level_gates.py tests/test_p388w3_n10_two_level_gates.py",
+      "result": "PASS_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "pytest -q tests/test_p388w3_n10_two_level_gates.py",
+      "result": "NOT_RUN_DEPENDENCIES_UNAVAILABLE",
+      "note": "The local executor does not provide torch or pytest. No numerical or scientific result is claimed."
+    }
+  ]
+}
