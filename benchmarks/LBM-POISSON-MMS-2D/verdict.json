@@ -1,0 +1,25 @@
+{
+  "benchmark": "LBM-POISSON-MMS-2D",
+  "mission_id": 34608,
+  "verdict": "PASS",
+  "gates": {
+    "G1_error_n64": {
+      "value": 0.0001868848060987156,
+      "threshold": 0.001,
+      "criterion": "<=",
+      "pass": true
+    },
+    "G2_order_32_64": {
+      "value": 1.9566189040764206,
+      "threshold": 1.9,
+      "criterion": ">=",
+      "pass": true
+    },
+    "G3_order_64_128": {
+      "value": 1.9779262208344994,
+      "threshold": 1.9,
+      "criterion": ">=",
+      "pass": true
+    }
+  }
+}
