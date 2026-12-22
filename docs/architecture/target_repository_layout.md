@@ -1209,3 +1209,9 @@ retires the generic root `run.py` introduced by #3681 into
 `benchmarks/verified/poiseuille_3d_pipe`, and all submitted m34225 evidence
 keeps its stable `docs/m34225/` path. No committed result is promoted to a
 current scientific rerun or acceptance.
+
+The [m34268 concurrent-test intake ledger](migrations/m34268-concurrent-test-intake-2026-12-22.json)
+records the lint-only repair of `tests/test_microbubble_verification.py` after
+#3684 entered `main` with a red repository-governance check and red lint
+ratchet. The test remains in its collected path, its numerical expressions and
+acceptance thresholds are unchanged, and no scientific rerun is claimed.
