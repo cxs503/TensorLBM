@@ -18,8 +18,10 @@ C_D_error               cylinder.c_d_error_two_level
 
 Usage
 -----
-    python scripts/p388w3_n10_two_level_gates.py --out artifacts/p388w3_n10_gates.json
-    python scripts/p388w3_n10_two_level_gates.py --fast   # skip the cylinder gate
+    python benchmarks/two_level_static_refinement/p388w3_n10_two_level_gates.py \
+        --out artifacts/p388w3_n10_gates.json
+    python benchmarks/two_level_static_refinement/p388w3_n10_two_level_gates.py \
+        --fast   # skip the cylinder gate
 
 All numbers in the artifact are written programmatically from the gate
 dictionaries (zero hand copying).
@@ -36,7 +38,7 @@ from pathlib import Path
 
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
@@ -117,10 +119,18 @@ def main() -> int:
     if not args.fast:
         _run("cylinder", gate_cylinder, steps=args.cylinder_steps)
 
-    acceptance = build_acceptance(gates) if not args.fast else {
-        k: {"value": None, "criterion": v["criterion"], "passed": None}
-        for k, v in ACCEPTANCE.items()
-    }
+    acceptance = (
+        build_acceptance(gates)
+        if not args.fast
+        else {
+            k: {
+                "value": None,
+                "criterion": f"{k} {v['op']} {v['limit']}",
+                "passed": None,
+            }
+            for k, v in ACCEPTANCE.items()
+        }
+    )
     if not args.fast:
         acceptance["C_D_error"]["passed"] = bool(
             acceptance["C_D_error"]["passed"] and gates["cylinder"]["passed"]
@@ -171,8 +181,14 @@ def make_figures(artifact: dict, outdir: Path) -> None:
         ax[0].set_title("Poiseuille profile through the refined band")
         ax[0].legend(fontsize=8)
         ax[0].grid(alpha=0.3)
-        err_two = [abs(a - b) / max(abs(c) for c in p["profile_analytic"]) for a, b in zip(p["profile_two_level"], p["profile_analytic"])]
-        err_uni = [abs(a - b) / max(abs(c) for c in p["profile_analytic"]) for a, b in zip(p["profile_uniform_coarse"], p["profile_analytic"])]
+        err_two = [
+            abs(a - b) / max(abs(c) for c in p["profile_analytic"])
+            for a, b in zip(p["profile_two_level"], p["profile_analytic"])
+        ]
+        err_uni = [
+            abs(a - b) / max(abs(c) for c in p["profile_analytic"])
+            for a, b in zip(p["profile_uniform_coarse"], p["profile_analytic"])
+        ]
         ax[1].semilogy(y, [max(v, 1e-12) for v in err_two], "s-", label="two-level")
         ax[1].semilogy(y, [max(v, 1e-12) for v in err_uni], "o-", label="uniform coarse")
         ax[1].axhline(p["tolerance"], color="r", ls="--", label="1% gate")
@@ -232,7 +248,10 @@ def make_figures(artifact: dict, outdir: Path) -> None:
         c = gates["conservation"]
         fig, ax = plt.subplots(figsize=(5.2, 3.6))
         names = ["mass", "momentum"]
-        vals = [max(c["mass_residual_relative"], 1e-18), max(c["momentum_residual_relative"], 1e-18)]
+        vals = [
+            max(c["mass_residual_relative"], 1e-18),
+            max(c["momentum_residual_relative"], 1e-18),
+        ]
         tols = [c["mass_tolerance"], c["momentum_tolerance"]]
         ax.bar(names, vals, color=["#4477aa", "#ee6677"])
         ax.bar(names, tols, color="none", edgecolor="k", linestyle="--", label="gate tolerance")
@@ -258,7 +277,9 @@ def make_figures(artifact: dict, outdir: Path) -> None:
         ax.bar(labels, vals, color=["#888888", "#ddbb77", "#4477aa"])
         ax.axhline(ref, color="r", ls="--", label=f"uniform fine reference {ref:.4f}")
         for i, v in enumerate(vals):
-            ax.text(i, v, f"{v:.4f}\n(err {100*abs(v-ref)/ref:.2f}%)", ha="center", fontsize=8)
+            ax.text(
+                i, v, f"{v:.4f}\n(err {100 * abs(v - ref) / ref:.2f}%)", ha="center", fontsize=8
+            )
         ax.set_ylabel("$C_D$")
         ax.set_title("Cylinder drag, Re=100, refined wake patch")
         ax.legend(fontsize=8)

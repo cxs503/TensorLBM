@@ -6,6 +6,19 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [p388w3-n10 runner placement ledger](migrations/p388w3-n10-two-level-runner-placement-2026-12-22.json)
+places the newly merged formal two-level-refinement gate runner with its
+Benchmark owner instead of extending the legacy `scripts/` root. The runner's
+repository-root lookup and its importing test follow the new depth, while Ruff
+formatting completes the source-layout cleanup. The same batch repairs the
+documented `--fast` reporting path, which entered `main` with an invalid lookup
+of a nonexistent `criterion` field; a focused test now requires a pending
+artifact without running the cylinder gate. Numerical algorithms, scientific
+assertions, thresholds and output defaults are unchanged. The full campaign has
+not been rerun here and remains scientifically unaccepted; the older
+p387w2-n05 script stays explicit until its published-command compatibility is
+reviewed.
+
 The [target-layout text recovery ledger](migrations/target-layout-text-recovery-2026-12-21.json)
 records that PR #3649 accidentally replaced this Markdown file with an invalid
 UTF-8 blob while changing no intended layout policy. This revision reconstructs
