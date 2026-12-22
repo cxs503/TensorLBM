@@ -300,7 +300,12 @@ def bound_ledger(
 # --------------------------------------------------------------------------- #
 
 
-def _limit_signed_links(A, phi_low, shifts, dim):
+def _limit_signed_links(
+    A: torch.Tensor,
+    phi_low: torch.Tensor,
+    shifts: Sequence[Sequence[int]],
+    dim: int,
+) -> torch.Tensor:
     """Limit each shared signed link against both endpoint capacity budgets.
 
     Requires a finite, bounded low-order state (up to dtype roundoff).
@@ -312,14 +317,22 @@ def _limit_signed_links(A, phi_low, shifts, dim):
         if all(v % n == 0 for v, n in zip(s, phi_low.shape)):
             active[q] = 0.0
     tol = 32 * torch.finfo(phi_low.dtype).eps
-    if not bool(torch.isfinite(phi_low).all() and torch.isfinite(A).all()) or bool(((phi_low < -tol) | (phi_low > 1.0 + tol)).any()):
+    if not bool(torch.isfinite(phi_low).all() and torch.isfinite(A).all()) or bool(
+        ((phi_low < -tol) | (phi_low > 1.0 + tol)).any()
+    ):
         raise ValueError("FCT requires a finite bounded low-order state")
     pos = active.clamp_min(0.0)
     neg = (-active).clamp_min(0.0)
     out_tot = pos.sum(0) + stream_sum(neg, shifts)
     gain = neg.sum(0) + stream_sum(pos, shifts)
-    alpha = (phi_low.clamp_min(0.0) / torch.where(out_tot > 0, out_tot, torch.ones_like(out_tot))).clamp(max=1.0)
-    beta = ((1.0 - phi_low).clamp_min(0.0) / torch.where(gain > 0, gain, torch.ones_like(gain))).clamp(max=1.0)
+    alpha = (
+        phi_low.clamp_min(0.0)
+        / torch.where(out_tot > 0, out_tot, torch.ones_like(out_tot))
+    ).clamp(max=1.0)
+    beta = (
+        (1.0 - phi_low).clamp_min(0.0)
+        / torch.where(gain > 0, gain, torch.ones_like(gain))
+    ).clamp(max=1.0)
     alpha = torch.where(out_tot > 0, alpha, torch.ones_like(alpha))
     beta = torch.where(gain > 0, beta, torch.ones_like(beta))
     omega = torch.zeros_like(A)
