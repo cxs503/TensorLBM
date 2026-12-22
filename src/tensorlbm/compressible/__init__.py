@@ -4,6 +4,9 @@ Provides:
 - Rankine-Hugoniot exact shock relations
 - Godunov solver for 1D shock verification
 - D2Q16 lattice for compressible flow initialization
+- Sod shock tube verification (1D)
+- Prandtl-Meyer expansion fan verification (2D)
+- Sphere transonic flow verification (3D)
 - NACA0012 airfoil simulation (subsonic/transonic)
 - Sonic boom N-wave simulation (supersonic wedge)
 - Verification utilities
@@ -26,6 +29,36 @@ from .cases import (
 from .verification import (
     compute_shock_profile_error,
     extract_shock_position,
+)
+from .shock_tube import (
+    SodShockTubeConfig,
+    SodExactSolution,
+    exact_sod_solution,
+    run_sod_shock_tube,
+    compute_sod_errors,
+    run_sod_verification,
+)
+from .expansion_fan import (
+    ExpansionFanConfig,
+    ExpansionFanResult,
+    prandtl_meyer_expansion,
+    analytical_expansion_field,
+    run_expansion_fan,
+    compute_expansion_fan_errors,
+    run_expansion_fan_verification,
+)
+from .sphere_transonic import (
+    SphereTransonicConfig,
+    SphereTransonicResult,
+    normal_shock_drag,
+    ackeret_drag,
+    newton_theory_drag,
+    experimental_sphere_drag,
+    experimental_shock_standoff,
+    run_sphere_transonic,
+    compute_sphere_errors,
+    run_sphere_verification,
+    run_sphere_family_verification,
 )
 from .naca0012 import (
     naca0012_thickness,
@@ -61,6 +94,33 @@ __all__ = [
     # Verification
     "compute_shock_profile_error",
     "extract_shock_position",
+    # Sod shock tube
+    "SodShockTubeConfig",
+    "SodExactSolution",
+    "exact_sod_solution",
+    "run_sod_shock_tube",
+    "compute_sod_errors",
+    "run_sod_verification",
+    # Expansion fan
+    "ExpansionFanConfig",
+    "ExpansionFanResult",
+    "prandtl_meyer_expansion",
+    "analytical_expansion_field",
+    "run_expansion_fan",
+    "compute_expansion_fan_errors",
+    "run_expansion_fan_verification",
+    # Sphere transonic
+    "SphereTransonicConfig",
+    "SphereTransonicResult",
+    "normal_shock_drag",
+    "ackeret_drag",
+    "newton_theory_drag",
+    "experimental_sphere_drag",
+    "experimental_shock_standoff",
+    "run_sphere_transonic",
+    "compute_sphere_errors",
+    "run_sphere_verification",
+    "run_sphere_family_verification",
     # NACA0012
     "naca0012_thickness",
     "naca0012_coordinates",
