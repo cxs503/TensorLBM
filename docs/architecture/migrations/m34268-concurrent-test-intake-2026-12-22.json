@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "base_commit": "da22936d8232b98f26cc9f1ed8c3458300fb9cf4",
+  "source_pr": 3684,
+  "branch": "governance/r56-main-lint-recovery",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "entries": [
+    {
+      "path": "tests/test_microbubble_verification.py",
+      "original_git_blob": "a60653ab3a933376901c6016e3f453555cea5d9c",
+      "original_sha256": "ab35e8b0565dfd0ba0db0c918246e723c1e4ffc0ccbfa56fa2b3d6400f79d335",
+      "candidate_git_blob": "dec466c8f7792971d5b32ac4ed0d34c12f52d979",
+      "candidate_sha256": "13f5b9d8e0a5c839e8d70d50d07ae9b136a16409b056656b91bdd60367ed51f5",
+      "change": "Remove one unused import and apply Ruff 0.15.0 formatting after the file was merged with a red lint gate. Test logic, assertions, thresholds and numerical expressions are unchanged."
+    }
+  ],
+  "dependencies_and_compatibility": {
+    "maintained_modules_used": [
+      "tensorlbm.gas_layer.lbm2d",
+      "tensorlbm.gas_layer.literature",
+      "tensorlbm.gas_layer.net_energy"
+    ],
+    "public_api_changed": false,
+    "test_collection_path_changed": false,
+    "compatibility_entrypoint_created": false,
+    "formatter": "ruff 0.15.0"
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "assertions_changed": false,
+    "thresholds_changed": false,
+    "benchmark_inputs_changed": false,
+    "scientific_verdict_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "historical_verified_reused_as_current": false,
+    "note": "This is concurrent lint recovery, not a scientific acceptance of PR #3684."
+  },
+  "validation": [
+    {
+      "command": "python -m ruff check tests/test_microbubble_verification.py",
+      "result": "PASS_LOCAL_RUFF_0_15_0"
+    },
+    {
+      "command": "python -m ruff format --check tests/test_microbubble_verification.py",
+      "result": "PASS_LOCAL_RUFF_0_15_0"
+    },
+    {
+      "command": "python -m pytest -q tests/test_microbubble_verification.py",
+      "result": "NOT_RUN_LOCAL_TORCH_UNAVAILABLE",
+      "note": "The local execution image has no torch installation; absence is recorded as a blocker, not a pass. Exact-head CI is required."
+    }
+  ]
+}
