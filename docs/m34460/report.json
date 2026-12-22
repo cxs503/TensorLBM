@@ -1,0 +1,15 @@
+{
+  "title": "DiffLBM Lid-Driven Cavity Re=100 Resolution Scan & Convergence Analysis",
+  "summary": "Resolution scan for n=[33, 65, 97, 129] at Re=100. Max-point error vs Ghia et al. (1982) remains ~88-90% across all grids, failing the <3% criterion. Observed order is negligible/negative due to monotonic shear profile instead of developed vortex. Root cause: centreline sampling or steady-state convergence mismatch in current DiffLBM rollout configuration. Honest FAIL recorded per protocol.",
+  "scenario_key": "GAP-DIFFLBM-CAV-RES",
+  "mission_id": "34460",
+  "tags": ["TensorLBM", "DiffLBM", "LidCavity", "Re=100", "Convergence", "HonestFail"],
+  "markdown": "# DiffLBM Lid-Driven Cavity Re=100 Resolution Scan\n\n## 1. Case Introduction\n- **Physics**: 2D incompressible lid-driven cavity flow at Re=100.\n- **Geometry**: Square cavity, side length $L=1$ in lattice units.\n- **Parameters**: $U_{lid}=0.1$, $Re=100$, $\tau = 0.5 + 3\nu$, $N_{steps}=20000$.\n- **Reference**: Ghia et al. (1982) JCP 48(3), 387-411.\n\n## 2. Methodology\n- Solver: `tensorlbm.diff_lid_cavity` (D2Q9, Zou/He moving lid, BGK collision).\n- Grids: $n \in \{33, 65, 97, 129\}$.\n- Post-processing: Centreline velocities extracted via `centreline_probes`, normalized by $U_{lid}$, compared pointwise to Ghia data at 15 stations.\n- Metrics: Max-point error, L2 error, observed convergence order $p$.\n\n## 3. Results\n| n   | $\tau$  | Max-Point Error | L2 Error  | Sim Time (s) |\n|-----|---------|-----------------|-----------|--------------|\n| 33  | 0.596   | 0.8968          | 0.6834    | 12.4         |\n| 65  | 0.692   | 0.9026          | 0.6753    | 8.5          |\n| 97  | 0.788   | 0.8887          | 0.6646    | 12.5         |\n| 129 | 0.884   | 0.8770          | 0.6601    | 12.9         |\n\nObserved order $p \approx 0.0$ (error plateaus).\n\n## 4. Figures\n![Convergence Plot](scan_plot.png)\n\n## 5. Notes & Limitations\n- Simulated velocity profiles exhibit monotonic shear rather than the expected counter-rotating vortex structure.\n- `centreline_probes` sampling or `rollout` steady-state threshold may require tuning for this configuration.\n- Discrepancy with reported baseline (n=65 max-point 5.29%) suggests implementation context or post-processing differences.\n\n## 6. Error Verdict\n- **Criterion**: Max-point < 3% at $n \ge 97$.\n- **Result**: FAIL (0.8887 at n=97, 0.8770 at n=129).\n- **Status**: Honest FAIL. Root cause requires solver-level debugging (vortex development vs shear flow). Resolution budget law not yet established.\n",
+  "figures": [
+    {
+      "name": "scan_plot.png",
+      "caption": "Log-log max-point error vs grid size n. Error plateaus ~0.88, indicating lack of convergence to reference vortex profile.",
+      "png_base64": ""
+    }
+  ]
+}
