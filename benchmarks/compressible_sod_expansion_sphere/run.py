@@ -19,34 +19,26 @@ import json
 import os
 import sys
 import time
+
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 
-from tensorlbm.compressible.shock_tube import (
-    SodShockTubeConfig,
-    exact_sod_solution,
-    run_sod_shock_tube,
-    compute_sod_errors,
-    run_sod_verification,
-)
 from tensorlbm.compressible.expansion_fan import (
     ExpansionFanConfig,
-    prandtl_meyer_expansion,
-    analytical_expansion_field,
-    run_expansion_fan,
     compute_expansion_fan_errors,
-    run_expansion_fan_verification,
+    run_expansion_fan,
+)
+from tensorlbm.compressible.shock_tube import (
+    SodShockTubeConfig,
+    compute_sod_errors,
+    exact_sod_solution,
+    run_sod_shock_tube,
 )
 from tensorlbm.compressible.sphere_transonic import (
     SphereTransonicConfig,
-    run_sphere_transonic,
     compute_sphere_errors,
-    run_sphere_verification,
-    run_sphere_family_verification,
-    experimental_sphere_drag,
-    experimental_shock_standoff,
-    newton_theory_drag,
+    run_sphere_transonic,
 )
 
 
@@ -66,16 +58,16 @@ def run_sod_benchmark(outdir: str):
     """Run Sod shock tube benchmark."""
     print("Running Sod shock tube benchmark...")
     t0 = time.time()
-    
+
     config = SodShockTubeConfig(nx=1000, gamma=1.4, t_end=0.2)
     x = np.linspace(0, 1, config.nx + 1)[:-1] + 0.5 / config.nx
     exact = exact_sod_solution(x, config.t_end, config)
-    
+
     result = run_sod_shock_tube(config)
     errors = compute_sod_errors(exact, result.rho, result.u, result.p, config)
-    
+
     wall_time = time.time() - t0
-    
+
     summary = {
         "suite": "sod_shock_tube",
         "config": {
@@ -98,16 +90,16 @@ def run_sod_benchmark(outdir: str):
             "entropy_positive": errors.get("entropy_positive", False),
         },
     }
-    
+
     with open(os.path.join(outdir, "sod_shock_tube.json"), "w") as fh:
         json.dump(_jsonable(summary), fh, indent=2)
-    
+
     print(f"Sod shock tube benchmark completed in {wall_time:.2f}s")
     print(f"  Shock position error: {errors['x_shock_error']:.6f}")
     print(f"  Contact position error: {errors['x_contact_error']:.6f}")
     print(f"  Expansion head error: {errors['x_expansion_head_error']:.6f}")
     print(f"  Entropy positive: {errors.get('entropy_positive', False)}")
-    
+
     return summary
 
 
@@ -115,13 +107,13 @@ def run_expansion_fan_benchmark(outdir: str):
     """Run Prandtl-Meyer expansion fan benchmark."""
     print("Running Prandtl-Meyer expansion fan benchmark...")
     t0 = time.time()
-    
+
     config = ExpansionFanConfig(nx=200, ny=100, Ma_inf=2.0, theta_deg=15.0)
     result = run_expansion_fan(config)
     errors = compute_expansion_fan_errors(result, config)
-    
+
     wall_time = time.time() - t0
-    
+
     summary = {
         "suite": "prandtl_meyer_expansion_fan",
         "config": {
@@ -142,15 +134,15 @@ def run_expansion_fan_benchmark(outdir: str):
             "entropy_conservation": errors["entropy_error"] < 0.01,
         },
     }
-    
+
     with open(os.path.join(outdir, "expansion_fan.json"), "w") as fh:
         json.dump(_jsonable(summary), fh, indent=2)
-    
+
     print(f"Prandtl-Meyer expansion fan benchmark completed in {wall_time:.2f}s")
     print(f"  Ma corner error: {errors['Ma_corner_error']:.6f}")
     print(f"  Nu error: {errors['nu_error']:.6f}")
     print(f"  Entropy error: {errors['entropy_error']:.6f}")
-    
+
     return summary
 
 
@@ -158,13 +150,13 @@ def run_sphere_benchmark(outdir: str):
     """Run sphere transonic benchmark."""
     print("Running sphere transonic benchmark...")
     t0 = time.time()
-    
+
     results = {}
     for Ma in [0.8, 1.2, 2.0]:
         config = SphereTransonicConfig(Ma=Ma)
         result = run_sphere_transonic(config)
         errors = compute_sphere_errors(result, config)
-        
+
         key = f"Ma{Ma}"
         results[key] = {
             "Ma": Ma,
@@ -176,14 +168,16 @@ def run_sphere_benchmark(outdir: str):
             "x_shock_error": float(errors["x_shock_error"]),
             "entropy_positive": errors["entropy_positive"],
             "pass_criteria": {
-                "C_D_error": errors["C_D_error"] < 0.15 if Ma <= 1.0 else errors["C_D_error"] < 0.20,
+                "C_D_error": errors["C_D_error"] < 0.15
+                if Ma <= 1.0
+                else errors["C_D_error"] < 0.20,
                 "shock_position_error": errors["x_shock_error"] < 0.10 if Ma > 1.0 else True,
                 "entropy_positive": errors["entropy_positive"],
             },
         }
-    
+
     wall_time = time.time() - t0
-    
+
     summary = {
         "suite": "sphere_transonic",
         "results": results,
@@ -195,34 +189,36 @@ def run_sphere_benchmark(outdir: str):
             "all_entropy_positive": all(r["entropy_positive"] for r in results.values()),
         },
     }
-    
+
     with open(os.path.join(outdir, "sphere_transonic.json"), "w") as fh:
         json.dump(_jsonable(summary), fh, indent=2)
-    
+
     print(f"Sphere transonic benchmark completed in {wall_time:.2f}s")
     for Ma, res in results.items():
         print(f"  {Ma}: C_D error={res['C_D_error']:.4f}, shock error={res['x_shock_error']:.4f}")
-    
+
     return summary
 
 
 def main():
     parser = argparse.ArgumentParser(description="Compressible flow verification suite")
-    parser.add_argument("--suite", type=str, default="all", choices=["all", "sod", "expansion", "sphere"])
+    parser.add_argument(
+        "--suite", type=str, default="all", choices=["all", "sod", "expansion", "sphere"]
+    )
     parser.add_argument("--outdir", type=str, default="artifacts/compressible_sod_expansion_sphere")
     args = parser.parse_args()
-    
+
     os.makedirs(args.outdir, exist_ok=True)
-    
+
     if args.suite in ("all", "sod"):
         run_sod_benchmark(args.outdir)
-    
+
     if args.suite in ("all", "expansion"):
         run_expansion_fan_benchmark(args.outdir)
-    
+
     if args.suite in ("all", "sphere"):
         run_sphere_benchmark(args.outdir)
-    
+
     print("\nAll benchmarks completed successfully!")
 
 

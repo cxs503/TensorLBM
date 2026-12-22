@@ -40,7 +40,7 @@ References
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Sequence
 
 import numpy as np
@@ -51,28 +51,16 @@ from .kvlcc2_selfpropulsion import (
     KVLCC2_MODEL,
     KVLCC2_REFERENCE_BANDS,
     b4_70_geometry,
-    disk_plane_wake,
     empirical_thrust_deduction,
     empirical_wake_fraction,
-    reynolds_wake_scaling,
     run_hull_zone,
-    solve_self_propulsion,
-    thrust_deduction,
-    thrust_identity_wake,
 )
 from .propeller_cad import PropellerGeometryConfig
-from .selfpropulsion import (
-    KP505Geometry,
-    SectionPolar,
-    blade_element_momentum,
-    power_chain,
-    rescale_wake_fraction,
-)
+from .selfpropulsion import power_chain, solve_self_propulsion_curve
 from .sliding_mesh_propulsion import (
     RotatingZoneConfig,
     SlidingMeshPropeller,
     open_water_curve,
-    run_taylor_couette,
 )
 
 __all__ = [
@@ -505,7 +493,11 @@ def itc_self_propulsion_criteria(
     bands = KVLCC2_REFERENCE_BANDS
 
     w_ok = bands["wake_fraction"]["band"][0] <= wake_fraction <= bands["wake_fraction"]["band"][1]
-    t_ok = bands["thrust_deduction"]["band"][0] <= thrust_deduction <= bands["thrust_deduction"]["band"][1]
+    t_ok = (
+        bands["thrust_deduction"]["band"][0]
+        <= thrust_deduction
+        <= bands["thrust_deduction"]["band"][1]
+    )
 
     # Relative rotative efficiency
     eta_r = eta_d / (eta_h * eta_0) if (eta_h * eta_0) != 0 else float("nan")
@@ -513,7 +505,11 @@ def itc_self_propulsion_criteria(
 
     # Power chain closure
     eta_product = eta_h * eta_r * eta_0 if math.isfinite(eta_r) else float("nan")
-    eta_closure = bool(abs(eta_d - eta_product) / eta_d < 0.05) if (eta_d != 0 and math.isfinite(eta_d) and math.isfinite(eta_product)) else False
+    eta_closure = (
+        bool(abs(eta_d - eta_product) / eta_d < 0.05)
+        if (eta_d != 0 and math.isfinite(eta_d) and math.isfinite(eta_product))
+        else False
+    )
 
     # Positive efficiency
     eta_positive = eta_d > 0 if math.isfinite(eta_d) else False
@@ -600,7 +596,12 @@ def negative_control_zero_omega(
         slip_planes=("y_min", "y_max", "z_min", "z_max"),
     )
 
-    solver = SlidingMeshPropeller(cfg_rot, geom, center=(cfg.prop_nx * 0.5, cfg.prop_ny * 0.5, cfg.prop_nz * 0.5), device=device)
+    solver = SlidingMeshPropeller(
+        cfg_rot,
+        geom,
+        center=(cfg.prop_nx * 0.5, cfg.prop_ny * 0.5, cfg.prop_nz * 0.5),
+        device=device,
+    )
     result = solver.run(500, warmup=200)
 
     thrust = result["thrust_lattice"]
@@ -644,7 +645,12 @@ def negative_control_solid_body(
         sides="solid",
     )
 
-    solver = SlidingMeshPropeller(cfg_rot, None, center=(cfg.prop_nx * 0.5, cfg.prop_ny * 0.5, cfg.prop_nz * 0.5), device=device)
+    solver = SlidingMeshPropeller(
+        cfg_rot,
+        None,
+        center=(cfg.prop_nx * 0.5, cfg.prop_ny * 0.5, cfg.prop_nz * 0.5),
+        device=device,
+    )
     # Start from exact co-rotating state
     zeros = torch.zeros((cfg.prop_nz, cfg.prop_ny, cfg.prop_nx), dtype=solver.f.dtype)
     solver.f = equilibrium3d(torch.ones_like(zeros), zeros, zeros, zeros)
@@ -691,15 +697,17 @@ def open_water_adjudication(
                 bem_point = min(bem_results, key=lambda b: abs(b["j"] - j))
                 kt_err = abs(lbm_result["kt"] - bem_point["kt"]) / max(abs(bem_point["kt"]), 1e-10)
                 kq_err = abs(lbm_result["kq"] - bem_point["kq"]) / max(abs(bem_point["kq"]), 1e-10)
-                bem_errors.append({
-                    "j": j,
-                    "kt_lbm": lbm_result["kt"],
-                    "kt_bem": bem_point["kt"],
-                    "kt_rel_error": kt_err,
-                    "kq_lbm": lbm_result["kq"],
-                    "kq_bem": bem_point["kq"],
-                    "kq_rel_error": kq_err,
-                })
+                bem_errors.append(
+                    {
+                        "j": j,
+                        "kt_lbm": lbm_result["kt"],
+                        "kt_bem": bem_point["kt"],
+                        "kt_rel_error": kt_err,
+                        "kq_lbm": lbm_result["kq"],
+                        "kq_bem": bem_point["kq"],
+                        "kq_rel_error": kq_err,
+                    }
+                )
 
     # Compute errors against reference if available
     ref_errors = []
@@ -709,20 +717,26 @@ def open_water_adjudication(
             ref_point = min(kp505_reference, key=lambda r: abs(r["j"] - j))
             kt_err = abs(lbm_result["kt"] - ref_point["kt"]) / max(abs(ref_point["kt"]), 1e-10)
             kq_err = abs(lbm_result["kq"] - ref_point["kq"]) / max(abs(ref_point["kq"]), 1e-10)
-            ref_errors.append({
-                "j": j,
-                "kt_lbm": lbm_result["kt"],
-                "kt_ref": ref_point["kt"],
-                "kt_rel_error": kt_err,
-                "kq_lbm": lbm_result["kq"],
-                "kq_ref": ref_point["kq"],
-                "kq_rel_error": kq_err,
-            })
+            ref_errors.append(
+                {
+                    "j": j,
+                    "kt_lbm": lbm_result["kt"],
+                    "kt_ref": ref_point["kt"],
+                    "kt_rel_error": kt_err,
+                    "kq_lbm": lbm_result["kq"],
+                    "kq_ref": ref_point["kq"],
+                    "kq_rel_error": kq_err,
+                }
+            )
 
     return {
         "n_points": len(openwater_results),
         "bem_comparison": bem_errors,
         "reference_comparison": ref_errors,
-        "kt_mean_rel_error": float(np.mean([e["kt_rel_error"] for e in bem_errors])) if bem_errors else float("nan"),
-        "kq_mean_rel_error": float(np.mean([e["kq_rel_error"] for e in bem_errors])) if bem_errors else float("nan"),
+        "kt_mean_rel_error": float(np.mean([e["kt_rel_error"] for e in bem_errors]))
+        if bem_errors
+        else float("nan"),
+        "kq_mean_rel_error": float(np.mean([e["kq_rel_error"] for e in bem_errors]))
+        if bem_errors
+        else float("nan"),
     }

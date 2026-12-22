@@ -17,18 +17,22 @@ from __future__ import annotations
 
 import json
 import math
-import os
-import sys
 from pathlib import Path
 
 import numpy as np
 import pytest
 
 CASE_DIR = Path(__file__).resolve().parent
-EVIDENCE_DIR = Path(__file__).resolve().parents[2] / "benchmarks" / "LBM-SPHERE-DRAG-COMPREHENSIVE" / "evidence"
+EVIDENCE_DIR = (
+    Path(__file__).resolve().parents[2]
+    / "benchmarks"
+    / "LBM-SPHERE-DRAG-COMPREHENSIVE"
+    / "evidence"
+)
 
 
 # ── Reference drag coefficient formulas ──────────────────────────────────
+
 
 def stokes_cd(re: float) -> float:
     """Stokes analytical drag coefficient: Cd = 24/Re."""
@@ -41,7 +45,7 @@ def schiller_naumann_cd(re: float) -> float:
     """Schiller-Naumann empirical drag coefficient."""
     if re <= 0:
         raise ValueError("Re must be positive for Schiller-Naumann formula")
-    return 24.0 / re * (1.0 + 0.15 * re ** 0.687)
+    return 24.0 / re * (1.0 + 0.15 * re**0.687)
 
 
 def achenbach_cd(re: float) -> float:
@@ -84,6 +88,7 @@ def get_regime(re: float) -> str:
 
 # ── Load evidence results ────────────────────────────────────────────────
 
+
 def load_result(filename: str) -> dict:
     """Load a single case result JSON."""
     path = EVIDENCE_DIR / filename
@@ -107,12 +112,15 @@ def load_all_results() -> dict[str, dict]:
 
 # ── C7: Reference value provenance ──────────────────────────────────────
 
+
 class TestReferenceProvenance:
     """C7: Verify reference values have proper provenance."""
 
     def test_stokes_reference_provenance(self):
         """Stokes Cd = 24/Re has analytical provenance."""
-        case_path = CASE_DIR.parents[1] / "benchmarks" / "LBM-SPHERE-DRAG-COMPREHENSIVE" / "case.json"
+        case_path = (
+            CASE_DIR.parents[1] / "benchmarks" / "LBM-SPHERE-DRAG-COMPREHENSIVE" / "case.json"
+        )
         with open(case_path) as f:
             case = json.load(f)
         refs = {r["quantity"]: r for r in case["ref"]}
@@ -121,13 +129,16 @@ class TestReferenceProvenance:
             assert key in refs, f"Missing Stokes reference for Re={re}"
             ref = refs[key]
             assert "Stokes" in ref["source"], f"Stokes source missing for Re={re}"
-            assert "Landau" in ref["source"] or "Lamb" in ref["source"], \
+            assert "Landau" in ref["source"] or "Lamb" in ref["source"], (
                 f"Landau/Lamb locator missing for Re={re}"
+            )
             assert ref["value"] == pytest.approx(stokes_cd(re), rel=1e-10)
 
     def test_sn_reference_provenance(self):
         """Schiller-Naumann Cd has empirical provenance."""
-        case_path = CASE_DIR.parents[1] / "benchmarks" / "LBM-SPHERE-DRAG-COMPREHENSIVE" / "case.json"
+        case_path = (
+            CASE_DIR.parents[1] / "benchmarks" / "LBM-SPHERE-DRAG-COMPREHENSIVE" / "case.json"
+        )
         with open(case_path) as f:
             case = json.load(f)
         refs = {r["quantity"]: r for r in case["ref"]}
@@ -140,7 +151,9 @@ class TestReferenceProvenance:
 
     def test_achenbach_reference_provenance(self):
         """Achenbach Cd has experimental provenance."""
-        case_path = CASE_DIR.parents[1] / "benchmarks" / "LBM-SPHERE-DRAG-COMPREHENSIVE" / "case.json"
+        case_path = (
+            CASE_DIR.parents[1] / "benchmarks" / "LBM-SPHERE-DRAG-COMPREHENSIVE" / "case.json"
+        )
         with open(case_path) as f:
             case = json.load(f)
         refs = {r["quantity"]: r for r in case["ref"]}
@@ -152,6 +165,7 @@ class TestReferenceProvenance:
 
 
 # ── C1: Stokes regime validation ────────────────────────────────────────
+
 
 class TestStokesRegime:
     """C1: Stokes three cases (Re=0.1, 0.5, 1.0) Cd error <3%."""
@@ -187,6 +201,7 @@ class TestStokesRegime:
 
 # ── C2: Schiller-Naumann regime validation ──────────────────────────────
 
+
 class TestSchillerNaumannRegime:
     """C2: Medium Re three cases (Re=100, 200, 500) Cd error <5%."""
 
@@ -220,6 +235,7 @@ class TestSchillerNaumannRegime:
 
 
 # ── C3: Achenbach regime validation ─────────────────────────────────────
+
 
 class TestAchenbachRegime:
     """C3: High Re three cases (Re=1e4, 3e4, 1e5) Cd error <10%."""
@@ -255,6 +271,7 @@ class TestAchenbachRegime:
 
 # ── C4: Mesh convergence ────────────────────────────────────────────────
 
+
 class TestMeshConvergence:
     """C4: Mesh convergence order ≥ 1."""
 
@@ -275,9 +292,11 @@ class TestMeshConvergence:
         Ds = sorted(results.keys())
         cds = [results[D] for D in Ds]
         # Get reference Cd from case.json
-        case_path = CASE_DIR.parents[1] / "benchmarks" / "LBM-SPHERE-DRAG-COMPREHENSIVE" / "case.json"
+        case_path = (
+            CASE_DIR.parents[1] / "benchmarks" / "LBM-SPHERE-DRAG-COMPREHENSIVE" / "case.json"
+        )
         with open(case_path) as f:
-            case = json.load(f)
+            json.load(f)
         cd_ref = get_ref_cd(100, "sn")
         # Compute convergence order: Cd(D) ≈ Cd(∞) + C/D^p
         # Using two finest grids: p ≈ log(err1/err2) / log(D2/D1)
@@ -295,6 +314,7 @@ class TestMeshConvergence:
 
 
 # ── C5: Force method comparison ─────────────────────────────────────────
+
 
 class TestForceMethodComparison:
     """C5: Force method comparison < 2%."""
@@ -322,6 +342,7 @@ class TestForceMethodComparison:
 
 # ── C6: Negative control ────────────────────────────────────────────────
 
+
 class TestNegativeControl:
     """C6: Negative control (Re<0 → VALIDATION_ERROR)."""
 
@@ -332,12 +353,14 @@ class TestNegativeControl:
             pytest.skip("Negative control evidence not found")
         with open(neg_path) as f:
             result = json.load(f)
-        assert result.get("status") == "VALIDATION_ERROR", \
+        assert result.get("status") == "VALIDATION_ERROR", (
             f"Expected VALIDATION_ERROR, got {result.get('status')}"
+        )
         assert result.get("Re") == -1.0, f"Expected Re=-1.0, got {result.get('Re')}"
 
 
 # ── C8: Idempotency ─────────────────────────────────────────────────────
+
 
 class TestIdempotency:
     """C8: Results are idempotent (same input → same output)."""
@@ -352,8 +375,9 @@ class TestIdempotency:
         cd_window = meta["cd_window"]
         # Check that Cd is in physically reasonable range
         cd_ref = get_ref_cd(0.1, "stokes")
-        assert 0.9 * cd_ref <= cd_window <= 1.1 * cd_ref, \
-            f"Stokes Re=0.1 Cd={cd_window} not in [{0.9*cd_ref:.2f}, {1.1*cd_ref:.2f}]"
+        assert 0.9 * cd_ref <= cd_window <= 1.1 * cd_ref, (
+            f"Stokes Re=0.1 Cd={cd_window} not in [{0.9 * cd_ref:.2f}, {1.1 * cd_ref:.2f}]"
+        )
 
     def test_idempotency_sn_re100(self):
         """SN Re=100 result is stable across runs."""
@@ -364,11 +388,13 @@ class TestIdempotency:
         meta = results[key]["meta"]
         cd_window = meta["cd_window"]
         cd_ref = get_ref_cd(100, "sn")
-        assert 0.9 * cd_ref <= cd_window <= 1.1 * cd_ref, \
-            f"SN Re=100 Cd={cd_window} not in [{0.9*cd_ref:.4f}, {1.1*cd_ref:.4f}]"
+        assert 0.9 * cd_ref <= cd_window <= 1.1 * cd_ref, (
+            f"SN Re=100 Cd={cd_window} not in [{0.9 * cd_ref:.4f}, {1.1 * cd_ref:.4f}]"
+        )
 
 
 # ── Summary test ────────────────────────────────────────────────────────
+
 
 class TestValidationSummary:
     """Overall validation summary."""
@@ -404,5 +430,4 @@ class TestValidationSummary:
         for key, data in results.items():
             mass_drift = data["meta"].get("mass_drift_ppm")
             if mass_drift is not None:
-                assert abs(mass_drift) < 1e4, \
-                    f"{key}: Mass drift {mass_drift:.0f} ppm >= 10000 ppm"
+                assert abs(mass_drift) < 1e4, f"{key}: Mass drift {mass_drift:.0f} ppm >= 10000 ppm"

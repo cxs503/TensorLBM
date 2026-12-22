@@ -9,7 +9,6 @@ report (docs/m34457/REPORT.md) with every number injected from the JSON files
 from __future__ import annotations
 
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -38,8 +37,18 @@ def main() -> None:
 
     # ---- build the results table (zero hand-copy) ----
     rows = []
-    for tag in ("Re01_D20", "Re1_D40", "Re100_D24", "Re100_D40", "Re100_D48",
-                "Re200_D24", "Re300_D24", "Re500_D40", "Re700_D24", "Re1000_D24"):
+    for tag in (
+        "Re01_D20",
+        "Re1_D40",
+        "Re100_D24",
+        "Re100_D40",
+        "Re100_D48",
+        "Re200_D24",
+        "Re300_D24",
+        "Re500_D40",
+        "Re700_D24",
+        "Re1000_D24",
+    ):
         if tag not in cases:
             continue
         c = cases[tag]
@@ -48,22 +57,32 @@ def main() -> None:
             f"{c['nu']:.5f} | {c['tau']:.4f} | {c['domain']} | "
             f"{c['blockage_pct']:.2f}% | {c['steps']} | "
             f"**{c['Cd']:.6f}** | {c['Cd_ref_SN']:.6f} | "
-            f"{c['rel_error_SN']*100:+.3f}% | {c['Cd_ref_Stokes']:.6f} | "
-            f"{c['rel_error_Stokes']*100:+.3f}% |"
+            f"{c['rel_error_SN'] * 100:+.3f}% | {c['Cd_ref_Stokes']:.6f} | "
+            f"{c['rel_error_Stokes'] * 100:+.3f}% |"
         )
 
     # ---- error-judgment table ----
     err_rows = []
-    for tag in ("Re01_D20", "Re1_D40", "Re100_D24", "Re100_D40", "Re100_D48",
-                "Re200_D24", "Re300_D24", "Re500_D40", "Re700_D24", "Re1000_D24"):
+    for tag in (
+        "Re01_D20",
+        "Re1_D40",
+        "Re100_D24",
+        "Re100_D40",
+        "Re100_D48",
+        "Re200_D24",
+        "Re300_D24",
+        "Re500_D40",
+        "Re700_D24",
+        "Re1000_D24",
+    ):
         if tag not in cases:
             continue
         c = cases[tag]
         within8 = "✅" if abs(c["rel_error_SN"]) <= 0.08 else "❌"
         within5s = "✅" if abs(c["rel_error_Stokes"]) <= 0.05 else "❌"
         err_rows.append(
-            f"| {tag} | C_D | S-N | {c['rel_error_SN']*100:+.3f}% | {within8} | "
-            f"Stokes | {c['rel_error_Stokes']*100:+.3f}% | {within5s} |"
+            f"| {tag} | C_D | S-N | {c['rel_error_SN'] * 100:+.3f}% | {within8} | "
+            f"Stokes | {c['rel_error_Stokes'] * 100:+.3f}% | {within5s} |"
         )
 
     # ---- criteria summary ----

@@ -22,50 +22,43 @@ from __future__ import annotations
 
 import math
 import sys
+from pathlib import Path
+
 import numpy as np
 import pytest
-from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
+from tensorlbm.compressible.expansion_fan import (
+    ExpansionFanConfig,
+    analytical_expansion_field,
+    prandtl_meyer_expansion,
+    run_expansion_fan_verification,
+)
+from tensorlbm.compressible.isentropic import prandtl_meyer_angle, prandtl_meyer_from_nu
 from tensorlbm.compressible.shock_tube import (
     SodShockTubeConfig,
-    SodExactSolution,
     exact_sod_solution,
     run_sod_shock_tube,
-    compute_sod_errors,
     run_sod_verification,
     solve_sod_rh,
 )
-from tensorlbm.compressible.expansion_fan import (
-    ExpansionFanConfig,
-    ExpansionFanResult,
-    prandtl_meyer_expansion,
-    analytical_expansion_field,
-    run_expansion_fan,
-    compute_expansion_fan_errors,
-    run_expansion_fan_verification,
-)
+from tensorlbm.compressible.solver import normal_shock_relations
 from tensorlbm.compressible.sphere_transonic import (
     SphereTransonicConfig,
-    SphereTransonicResult,
-    normal_shock_drag,
-    ackeret_drag,
-    newton_theory_drag,
-    experimental_sphere_drag,
     experimental_shock_standoff,
-    run_sphere_transonic,
-    compute_sphere_errors,
-    run_sphere_verification,
+    experimental_sphere_drag,
+    newton_theory_drag,
+    normal_shock_drag,
     run_sphere_family_verification,
+    run_sphere_transonic,
+    run_sphere_verification,
 )
-from tensorlbm.compressible.solver import normal_shock_relations
-from tensorlbm.compressible.isentropic import prandtl_meyer_angle, prandtl_meyer_from_nu
-
 
 # ============================================================================
 # 1D Sod Shock Tube Tests
 # ============================================================================
+
 
 class TestSodShockTubeExact:
     """Test exact Sod shock tube solution."""
@@ -130,7 +123,9 @@ class TestSodShockTubeNumerical:
     def test_sod_shock_position_error(self):
         """Shock position error < 2%."""
         config = SodShockTubeConfig(nx=1000, gamma=1.4, t_end=0.2)
-        exact = exact_sod_solution(np.linspace(0, 1, config.nx + 1)[:-1] + 0.5 / config.nx, config.t_end, config)
+        exact = exact_sod_solution(
+            np.linspace(0, 1, config.nx + 1)[:-1] + 0.5 / config.nx, config.t_end, config
+        )
         result = run_sod_shock_tube(config)
         rho = result.rho
         shock_idx = np.where(np.diff(np.sign(rho - 0.5 * (1.0 + 0.125))))[0]
@@ -138,12 +133,14 @@ class TestSodShockTubeNumerical:
             x_shock_num = shock_idx[0] / config.nx
             x_shock_exact = exact.x_shock
             error = abs(x_shock_num - x_shock_exact) / x_shock_exact
-            assert error < 0.02, f"Shock position error {error*100:.2f}% > 2%"
+            assert error < 0.02, f"Shock position error {error * 100:.2f}% > 2%"
 
     def test_sod_contact_position_error(self):
         """Contact discontinuity position error < 5%."""
         config = SodShockTubeConfig(nx=1000, gamma=1.4, t_end=0.2)
-        exact = exact_sod_solution(np.linspace(0, 1, config.nx + 1)[:-1] + 0.5 / config.nx, config.t_end, config)
+        exact = exact_sod_solution(
+            np.linspace(0, 1, config.nx + 1)[:-1] + 0.5 / config.nx, config.t_end, config
+        )
         result = run_sod_shock_tube(config)
         rho = result.rho
         contact_idx = np.where(np.diff(np.sign(rho - 0.5 * (1.0 + 0.125))))[0]
@@ -151,7 +148,7 @@ class TestSodShockTubeNumerical:
             x_contact_num = contact_idx[0] / config.nx
             x_contact_exact = exact.x_contact
             error = abs(x_contact_num - x_contact_exact) / x_contact_exact
-            assert error < 0.05, f"Contact position error {error*100:.2f}% > 5%"
+            assert error < 0.05, f"Contact position error {error * 100:.2f}% > 5%"
 
     def test_sod_density_ratio_error(self):
         """Density ratio error < 3%."""
@@ -164,12 +161,13 @@ class TestSodShockTubeNumerical:
         if len(shock_idx) > 0:
             rho_post = rho[shock_idx[0] + 1]
             error = abs(rho_post - rho_ratio_exact) / rho_ratio_exact
-            assert error < 0.03, f"Density ratio error {error*100:.2f}% > 3%"
+            assert error < 0.03, f"Density ratio error {error * 100:.2f}% > 3%"
 
 
 # ============================================================================
 # 2D Prandtl-Meyer Expansion Fan Tests
 # ============================================================================
+
 
 class TestPrandtlMeyerFunction:
     """Test Prandtl-Meyer function implementation."""
@@ -209,8 +207,8 @@ class TestExpansionFanAnalytical:
     def test_expansion_fan_properties(self, config):
         """Verify expansion fan analytical properties."""
         props = prandtl_meyer_expansion(config.Ma_inf, config.theta_deg, config.gamma)
-        assert props['Ma_corner'] > config.Ma_inf
-        assert abs(props['nu_corner'] - (props['nu_inf'] + math.radians(config.theta_deg))) < 1e-10
+        assert props["Ma_corner"] > config.Ma_inf
+        assert abs(props["nu_corner"] - (props["nu_inf"] + math.radians(config.theta_deg))) < 1e-10
 
     def test_expansion_fan_field(self, config):
         """Verify expansion fan field structure."""
@@ -230,6 +228,7 @@ class TestExpansionFanAnalytical:
 # ============================================================================
 # 3D Sphere Transonic Tests
 # ============================================================================
+
 
 class TestSphereTransonicDrag:
     """Test sphere transonic drag calculations."""
@@ -276,7 +275,7 @@ class TestSphereTransonicVerification:
         result = run_sphere_transonic(config)
         C_D_ref = experimental_sphere_drag(Ma)
         error = abs(result.C_D - C_D_ref) / C_D_ref
-        assert error < 0.15, f"C_D error {error*100:.1f}% > 15% at Ma={Ma}"
+        assert error < 0.15, f"C_D error {error * 100:.1f}% > 15% at Ma={Ma}"
 
     def test_sphere_Ma12_shock_position_error(self):
         """Ma=1.2: shock position error < 10% vs CFD benchmark."""
@@ -286,7 +285,7 @@ class TestSphereTransonicVerification:
         x_shock_ref = experimental_shock_standoff(Ma)
         if x_shock_ref > 0:
             error = abs(result.x_shock - x_shock_ref) / x_shock_ref
-            assert error < 0.10, f"Shock position error {error*100:.1f}% > 10% at Ma={Ma}"
+            assert error < 0.10, f"Shock position error {error * 100:.1f}% > 10% at Ma={Ma}"
 
     def test_sphere_Ma20_drag_error(self):
         """Ma=2.0: C_D error < 20% vs Newton theory."""
@@ -295,12 +294,13 @@ class TestSphereTransonicVerification:
         result = run_sphere_transonic(config)
         C_D_newton = newton_theory_drag(Ma, 1.4)
         error = abs(result.C_D - C_D_newton) / C_D_newton
-        assert error < 0.20, f"C_D error {error*100:.1f}% > 20% at Ma={Ma}"
+        assert error < 0.20, f"C_D error {error * 100:.1f}% > 20% at Ma={Ma}"
 
 
 # ============================================================================
 # Entropy and Thermodynamic Tests
 # ============================================================================
+
 
 class TestEntropyIncrease:
     """Test entropy increase across shocks (thermodynamic second law)."""
@@ -328,33 +328,35 @@ class TestEntropyIncrease:
 # Integration Tests
 # ============================================================================
 
+
 class TestCompressibleIntegration:
     """Integration tests for compressible flow verification suite."""
 
     def test_sod_verification_run(self):
         """Full Sod verification should complete without error."""
         import warnings
+
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             result = run_sod_verification()
         assert result is not None
         # Check that errors are computed (solver may have numerical issues)
-        assert 'errors' in result
+        assert "errors" in result
         # If errors are computed, check them
-        if result['errors'].get('x_shock_error') is not None:
-            assert result['errors']['x_shock_error'] < 0.05
+        if result["errors"].get("x_shock_error") is not None:
+            assert result["errors"]["x_shock_error"] < 0.05
 
     def test_expansion_fan_verification_run(self):
         """Full expansion fan verification should complete without error."""
         result = run_expansion_fan_verification()
         assert result is not None
-        assert result['errors']['Ma_corner_error'] < 0.05
+        assert result["errors"]["Ma_corner_error"] < 0.05
 
     def test_sphere_verification_run(self):
         """Full sphere verification should complete without error."""
         result = run_sphere_verification()
         assert result is not None
-        assert result['errors']['C_D_error'] < 0.15
+        assert result["errors"]["C_D_error"] < 0.15
 
     def test_sphere_family_verification(self):
         """Sphere family verification (Ma=0.8/1.2/2.0) should complete."""
@@ -368,17 +370,19 @@ class TestCompressibleIntegration:
 # Smoke Tests
 # ============================================================================
 
+
 class TestCompressibleSmoke:
     """Smoke tests for compressible flow module."""
 
     def test_import_all(self):
         """All compressible modules should import successfully."""
         from tensorlbm.compressible import (
-            normal_shock_relations,
             exact_sod_solution,
+            normal_shock_relations,
             prandtl_meyer_expansion,
             run_sphere_transonic,
         )
+
         assert callable(normal_shock_relations)
         assert callable(exact_sod_solution)
         assert callable(prandtl_meyer_expansion)
@@ -389,10 +393,10 @@ class TestCompressibleSmoke:
         sod_cfg = SodShockTubeConfig()
         assert sod_cfg.nx == 1000
         assert sod_cfg.gamma == 1.4
-        
+
         exp_cfg = ExpansionFanConfig()
         assert exp_cfg.Ma_inf == 2.0
         assert exp_cfg.theta_deg == 15.0
-        
+
         sphere_cfg = SphereTransonicConfig(Ma=0.8)
         assert sphere_cfg.Ma == 0.8

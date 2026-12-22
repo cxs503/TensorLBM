@@ -49,8 +49,17 @@ def main() -> None:
     # ---- Fig 1: C_D vs Re ----
     re_vals = []
     cd_vals = []
-    for tag in ("Re01_D20", "Re1_D40", "Re100_D24", "Re100_D40", "Re200_D24",
-                "Re300_D24", "Re500_D40", "Re700_D24", "Re1000_D24"):
+    for tag in (
+        "Re01_D20",
+        "Re1_D40",
+        "Re100_D24",
+        "Re100_D40",
+        "Re200_D24",
+        "Re300_D24",
+        "Re500_D40",
+        "Re700_D24",
+        "Re1000_D24",
+    ):
         if tag in cases:
             re_vals.append(cases[tag]["re_eff"])
             cd_vals.append(cases[tag]["Cd"])
@@ -58,12 +67,21 @@ def main() -> None:
     cd_arr = np.array(cd_vals)
     re_curve = np.logspace(-1, 3, 200)
     fig, ax = plt.subplots(figsize=(8, 5))
-    ax.semilogx(re_curve, [cd_ref_schiller_naumann(r) for r in re_curve],
-                "k-", lw=1.5, label="Schiller-Naumann (ref)")
-    ax.semilogx(re_curve, [cd_ref_stokes(r) for r in re_curve],
-                "k--", lw=1, label="Stokes 24/Re")
-    ax.semilogx(re_curve, [cd_ref_clift_gauvin(r) for r in re_curve],
-                "k:", lw=1, label="Clift-Gauvin (cross)")
+    ax.semilogx(
+        re_curve,
+        [cd_ref_schiller_naumann(r) for r in re_curve],
+        "k-",
+        lw=1.5,
+        label="Schiller-Naumann (ref)",
+    )
+    ax.semilogx(re_curve, [cd_ref_stokes(r) for r in re_curve], "k--", lw=1, label="Stokes 24/Re")
+    ax.semilogx(
+        re_curve,
+        [cd_ref_clift_gauvin(r) for r in re_curve],
+        "k:",
+        lw=1,
+        label="Clift-Gauvin (cross)",
+    )
     ax.semilogx(re_arr, cd_arr, "ro", ms=6, label="LBM (BFL + wet-node MEM)")
     # 8% band around S-N
     sn_lo = [cd_ref_schiller_naumann(r) * 0.92 for r in re_curve]

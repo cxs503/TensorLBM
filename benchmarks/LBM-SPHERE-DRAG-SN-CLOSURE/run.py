@@ -79,7 +79,6 @@ from tensorlbm.boundaries3d import (  # noqa: E402
 )
 from tensorlbm.d3q19 import equilibrium3d, macroscopic3d  # noqa: E402
 from tensorlbm.interpolated_bc import compute_q_sphere  # noqa: E402
-from tensorlbm.momentum_exchange import momentum_exchange_wet_node  # noqa: E402
 from tensorlbm.solver3d import (  # noqa: E402
     collide_bgk3d,
     collide_mrt3d_low_memory,

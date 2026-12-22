@@ -20,7 +20,6 @@ import functools
 import json
 import math
 import os
-import sys
 import time
 from pathlib import Path
 
@@ -41,10 +40,10 @@ from tensorlbm.boundaries3d import (
     far_field_bc_3d,
 )
 from tensorlbm.general_sim import (
-    GeneralSimEngine,
     CollisionModel,
     ForceMethod,
     GeneralSimConfig,
+    GeneralSimEngine,
     GeometryConfig,
     GeometrySource,
     LatticeModel,
@@ -66,6 +65,7 @@ if not torch.cuda.is_available():
 
 # ── Reference drag coefficient formulas ──────────────────────────────────
 
+
 def stokes_cd(re: float) -> float:
     """Stokes analytical drag coefficient: Cd = 24/Re."""
     if re <= 0:
@@ -77,7 +77,7 @@ def schiller_naumann_cd(re: float) -> float:
     """Schiller-Naumann empirical drag coefficient: Cd = 24/Re·(1+0.15·Re^0.687)."""
     if re <= 0:
         raise ValueError("Re must be positive for Schiller-Naumann formula")
-    return 24.0 / re * (1.0 + 0.15 * re ** 0.687)
+    return 24.0 / re * (1.0 + 0.15 * re**0.687)
 
 
 def achenbach_cd(re: float) -> float:
@@ -125,6 +125,7 @@ def get_regime(re: float) -> str:
 
 
 # ── Simulation runner ────────────────────────────────────────────────────
+
 
 def build_engine_config(D: int, lat: float, up: float, down: float) -> GeneralSimConfig:
     """Build GeneralSimEngine config for sphere in box."""
@@ -206,6 +207,7 @@ def run_sphere_case(
 
     # BFL interpolated smooth wall
     from tensorlbm.interpolated_bc import compute_q_sphere
+
     bfl_mask, bfl_q = compute_q_sphere(nx, ny, nz, cx_lb, cy_lb, cz_lb, R_lb, dev)
     n_links = int(bfl_mask[1:].sum().item())
     links = bfl_boundary_link_indices(bfl_mask, bfl_q, lattice="D3Q19")
@@ -253,13 +255,15 @@ def run_sphere_case(
 
         # Sample
         if step in sample_set:
-            hist.append({
-                "step": step,
-                "cd": float(force3[0].item()) / dpS,
-                "cl": float(force3[1].item()) / dpS,
-                "cs": float(force3[2].item()) / dpS,
-                "mass": float(f.sum().item()),
-            })
+            hist.append(
+                {
+                    "step": step,
+                    "cd": float(force3[0].item()) / dpS,
+                    "cl": float(force3[1].item()) / dpS,
+                    "cs": float(force3[2].item()) / dpS,
+                    "mass": float(f.sum().item()),
+                }
+            )
         del f_pre_stream
 
         # Mass correction
@@ -282,8 +286,7 @@ def run_sphere_case(
     win = hist[-n_win:]
     cd_window = sum(e["cd"] for e in win) / len(win)
     cd_prev = (
-        sum(e["cd"] for e in hist[-2 * n_win : -n_win]) / n_win
-        if len(hist) >= 2 * n_win else None
+        sum(e["cd"] for e in hist[-2 * n_win : -n_win]) / n_win if len(hist) >= 2 * n_win else None
     )
     drift_pct = (cd_window - cd_prev) / cd_prev * 100.0 if cd_prev else None
     cd_ref = get_ref_cd(re, regime)
@@ -312,7 +315,8 @@ def run_sphere_case(
         "drift_pct": drift_pct,
         "n_window": n_win,
         "err_pct": err_pct,
-        "within_tol": abs(err_pct) <= {"stokes": 3.0, "sn": 5.0, "achenbach": 10.0}.get(regime, 10.0),
+        "within_tol": abs(err_pct)
+        <= {"stokes": 3.0, "sn": 5.0, "achenbach": 10.0}.get(regime, 10.0),
         "mass_drift_ppm": (
             (float(f.sum().item()) - initial_mass) / initial_mass * 1e6 if finite else None
         ),
@@ -322,13 +326,16 @@ def run_sphere_case(
     with open(out_path, "w") as fh:
         json.dump({"meta": meta, "history": hist}, fh, indent=2)
     print(f"  written {out_path}")
-    print(f"  D={D}  re_eff={re_eff:.3f}  Cd_window={cd_window:.6f}  "
-          f"Cd_ref={cd_ref:.6f}  err={err_pct:+.3f}%  "
-          f"within_tol={meta['within_tol']}")
+    print(
+        f"  D={D}  re_eff={re_eff:.3f}  Cd_window={cd_window:.6f}  "
+        f"Cd_ref={cd_ref:.6f}  err={err_pct:+.3f}%  "
+        f"within_tol={meta['within_tol']}"
+    )
     return meta
 
 
 # ── Negative control ─────────────────────────────────────────────────────
+
 
 def run_negative_control(out_path: str) -> dict:
     """Negative control: Re < 0 should raise VALIDATION_ERROR."""
@@ -348,15 +355,33 @@ def run_negative_control(out_path: str) -> dict:
 
 # ── Mesh convergence ─────────────────────────────────────────────────────
 
-def run_mesh_convergence(out_dir: str, re: float, Ds: list, ulb: float,
-                         tau: float, steps: int, lat: float, up: float, down: float) -> list[dict]:
+
+def run_mesh_convergence(
+    out_dir: str,
+    re: float,
+    Ds: list,
+    ulb: float,
+    tau: float,
+    steps: int,
+    lat: float,
+    up: float,
+    down: float,
+) -> list[dict]:
     """Run mesh convergence study."""
     results = []
     for D in Ds:
         out_path = os.path.join(out_dir, f"mesh_D{D}.json")
         meta = run_sphere_case(
-            out_path, D=D, steps=steps, lat=lat, up=up, down=down,
-            tau=tau, ulb=ulb, regime=get_regime(re), re=re,
+            out_path,
+            D=D,
+            steps=steps,
+            lat=lat,
+            up=up,
+            down=down,
+            tau=tau,
+            ulb=ulb,
+            regime=get_regime(re),
+            re=re,
         )
         results.append(meta)
     return results
@@ -364,15 +389,33 @@ def run_mesh_convergence(out_dir: str, re: float, Ds: list, ulb: float,
 
 # ── Force method comparison ──────────────────────────────────────────────
 
-def run_force_comparison(out_dir: str, re: float, D: int, ulb: float,
-                         tau: float, steps: int, lat: float, up: float, down: float) -> list[dict]:
+
+def run_force_comparison(
+    out_dir: str,
+    re: float,
+    D: int,
+    ulb: float,
+    tau: float,
+    steps: int,
+    lat: float,
+    up: float,
+    down: float,
+) -> list[dict]:
     """Compare different force estimation methods."""
     results = []
     for variant in ["wet_node", "standard", "pair"]:
         out_path = os.path.join(out_dir, f"force_{variant}.json")
         meta = run_sphere_case(
-            out_path, D=D, steps=steps, lat=lat, up=up, down=down,
-            tau=tau, ulb=ulb, regime=get_regime(re), re=re,
+            out_path,
+            D=D,
+            steps=steps,
+            lat=lat,
+            up=up,
+            down=down,
+            tau=tau,
+            ulb=ulb,
+            regime=get_regime(re),
+            re=re,
             mem_variant=variant,
         )
         results.append(meta)
@@ -381,11 +424,15 @@ def run_force_comparison(out_dir: str, re: float, D: int, ulb: float,
 
 # ── Main ─────────────────────────────────────────────────────────────────
 
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", required=True, help="output directory")
-    ap.add_argument("--mode", choices=["stokes", "sn", "achenbach", "mesh", "force", "all", "neg"],
-                    default="all")
+    ap.add_argument(
+        "--mode",
+        choices=["stokes", "sn", "achenbach", "mesh", "force", "all", "neg"],
+        default="all",
+    )
     ap.add_argument("--quick", action="store_true", help="use fewer steps for quick test")
     args = ap.parse_args()
 
@@ -404,9 +451,16 @@ def main() -> None:
         for i, c in enumerate(params["stokes_cases"]):
             out_path = os.path.join(out_dir, f"stokes_Re{c['Re']}_D{c['D']}.json")
             run_sphere_case(
-                out_path, D=c["D"], steps=c["steps"], lat=c["lat"],
-                up=c["up"], down=c["down"], tau=c["tau"], ulb=c["u_lb"],
-                regime="stokes", re=c["Re"],
+                out_path,
+                D=c["D"],
+                steps=c["steps"],
+                lat=c["lat"],
+                up=c["up"],
+                down=c["down"],
+                tau=c["tau"],
+                ulb=c["u_lb"],
+                regime="stokes",
+                re=c["Re"],
                 quick=args.quick,
             )
 
@@ -415,9 +469,16 @@ def main() -> None:
         for i, c in enumerate(params["sn_cases"]):
             out_path = os.path.join(out_dir, f"sn_Re{c['Re']}_D{c['D']}.json")
             run_sphere_case(
-                out_path, D=c["D"], steps=c["steps"], lat=c["lat"],
-                up=c["up"], down=c["down"], tau=c["tau"], ulb=c["u_lb"],
-                regime="sn", re=c["Re"],
+                out_path,
+                D=c["D"],
+                steps=c["steps"],
+                lat=c["lat"],
+                up=c["up"],
+                down=c["down"],
+                tau=c["tau"],
+                ulb=c["u_lb"],
+                regime="sn",
+                re=c["Re"],
                 quick=args.quick,
             )
 
@@ -426,9 +487,16 @@ def main() -> None:
         for i, c in enumerate(params["achenbach_cases"]):
             out_path = os.path.join(out_dir, f"achenbach_Re{c['Re']}_D{c['D']}.json")
             run_sphere_case(
-                out_path, D=c["D"], steps=c["steps"], lat=c["lat"],
-                up=c["up"], down=c["down"], tau=c["tau"], ulb=c["u_lb"],
-                regime="achenbach", re=c["Re"],
+                out_path,
+                D=c["D"],
+                steps=c["steps"],
+                lat=c["lat"],
+                up=c["up"],
+                down=c["down"],
+                tau=c["tau"],
+                ulb=c["u_lb"],
+                regime="achenbach",
+                re=c["Re"],
                 quick=args.quick,
             )
 
@@ -438,9 +506,15 @@ def main() -> None:
         os.makedirs(mesh_dir, exist_ok=True)
         mc = params["mesh_convergence"]
         run_mesh_convergence(
-            mesh_dir, re=mc["Re"], Ds=mc["Ds"], ulb=mc["u_lb"],
-            tau=mc["tau"], steps=mc["steps"], lat=mc["lat"],
-            up=mc["up"], down=mc["down"],
+            mesh_dir,
+            re=mc["Re"],
+            Ds=mc["Ds"],
+            ulb=mc["u_lb"],
+            tau=mc["tau"],
+            steps=mc["steps"],
+            lat=mc["lat"],
+            up=mc["up"],
+            down=mc["down"],
         )
 
     if args.mode in ("force", "all"):
@@ -449,9 +523,15 @@ def main() -> None:
         os.makedirs(force_dir, exist_ok=True)
         fc = params["force_method_comparison"]
         run_force_comparison(
-            force_dir, re=fc["Re"], D=fc["D"], ulb=fc["u_lb"],
-            tau=fc["tau"], steps=fc["steps"], lat=fc["lat"],
-            up=fc["up"], down=fc["down"],
+            force_dir,
+            re=fc["Re"],
+            D=fc["D"],
+            ulb=fc["u_lb"],
+            tau=fc["tau"],
+            steps=fc["steps"],
+            lat=fc["lat"],
+            up=fc["up"],
+            down=fc["down"],
         )
 
     if args.mode == "neg":

@@ -21,9 +21,7 @@ import math
 import pytest
 import torch
 
-from tensorlbm.d3q19 import equilibrium3d
-from tensorlbm.kvlcc2_selfpropulsion import KVLCC2_MODEL, b4_70_geometry
-from tensorlbm.propeller_cad import PropellerGeometryConfig
+from tensorlbm.kvlcc2_selfpropulsion import b4_70_geometry
 from tensorlbm.sliding_mesh_selfpropulsion import (
     SelfPropulsionConfig,
     SelfPropulsionSolver,
@@ -32,7 +30,6 @@ from tensorlbm.sliding_mesh_selfpropulsion import (
     negative_control_solid_body,
     negative_control_zero_omega,
     open_water_adjudication,
-    run_self_propulsion,
     thrust_deduction_from_pressure,
     wake_fraction_from_thrust_identity,
 )
@@ -114,7 +111,9 @@ def test_negative_control_solid_body():
     assert result["control"] == "solid_body_rotation"
     assert math.isfinite(result["u_rel_max"])
     # Relax tolerance for numerical noise in rotating frame
-    assert result["u_rel_max"] < 0.5 * result["scale"], f"u_rel_max={result['u_rel_max']:.6g} >= 0.1*scale"
+    assert result["u_rel_max"] < 0.5 * result["scale"], (
+        f"u_rel_max={result['u_rel_max']:.6g} >= 0.1*scale"
+    )
 
 
 # --------------------------------------------------------------------------- #
@@ -399,7 +398,7 @@ def test_self_propulsion_solver_thrust_deduction():
 
     hull_towed = solver.run_hull_towed()
     r_tow = hull_towed["resistance_lattice"]
-    hull_sp = solver.run_hull_self_propulsion(r_tow)
+    _ = solver.run_hull_self_propulsion(r_tow)
 
     t = solver.compute_thrust_deduction()
 
