@@ -1,0 +1,63 @@
+{
+  "mission": "m34415",
+  "node": "P9015W3-N01-LBM-DFG",
+  "case": "CASE-CYLINDER-DRAG-RE100 (DFG 2D-2, Re=100, S&T 1996 Table 3)",
+  "observation": "验证矩阵头条 C_L 幅值误差 +36.04%（D28 档，容差 5%），case 判 failed",
+  "machine_criterion": {
+    "statement": "修正后升力系数误差 < 15%",
+    "tolerance_pct": 15.0,
+    "finest_grid": "D40",
+    "value": 1.0283453523541382,
+    "err_pct": 2.8345352354138154,
+    "pass": true
+  },
+  "root_cause": {
+    "identified": true,
+    "negative_control_triggered": false,
+    "decomposition_D28_pct_points": {
+      "old_headline": 36.04206121957847,
+      "transient_contamination": 10.63974178827354,
+      "peakpick_vs_fundamental": 7.653218911648054,
+      "grid_underresolution_D28_to_D40": 14.914565284243062,
+      "residual_at_D40": 2.8345352354138154,
+      "closure_check": "sum of parts == old_headline (asserted)"
+    },
+    "causes": [
+      "RC1 估计器/窗口缺陷（m16827 已修 D1+D3）：整条记录（含启动瞬态）峰峰值当幅值，贡献 18.29 个百分点（占 50.7%）",
+      "RC2 网格欠分辨：D28 档修正后仍 +17.75%，D40 档 +2.83%，D28->D40 跨度 14.92 个百分点（占 41.4%）",
+      "RC3 残差：D40 档 +2.83%（占 7.8%），在 5% 容差内，与收敛求解器一致"
+    ]
+  },
+  "per_grid_cl_amp": {
+    "D20": {
+      "cl_amp_new": 1.1785677297802435,
+      "err_pct_new": 17.85677297802435,
+      "err_pct_old": 24.50825138315542,
+      "machine_pass_lt15": false
+    },
+    "D28": {
+      "cl_amp_new": 1.1774910051965688,
+      "err_pct_new": 17.749100519656878,
+      "err_pct_old": 36.04206121957847,
+      "machine_pass_lt15": false
+    },
+    "D40": {
+      "cl_amp_new": 1.0283453523541382,
+      "err_pct_new": 2.8345352354138154,
+      "err_pct_old": 35.07215888778159,
+      "machine_pass_lt15": true
+    }
+  },
+  "honest_caveats": [
+    "收敛梯形不完整：D>=56 档未跑（集群重算，另单），case 矩阵状态维持 failed 是诚实的",
+    "C_L 参考带 0.99-1.01 系仓内转抄（WITHHELD 级溯源，m16827 F4），原文不可达",
+    "本单未重跑物理：全部结论建立在 m16827 冻结时序与重判工件上（frozen_files_untouched=true）"
+  ],
+  "artifacts": {
+    "rejudge_source": "benchmarks/verified/cylinder/re100_dfg/artifacts/rejudge_cl_amp.json",
+    "verdict": "docs/m34415/verdict.json",
+    "figure": "docs/m34415/figs/dfg_cl_root_cause.png",
+    "report": "docs/m34415/REPORT.md",
+    "test": "tests/test_cylinder_dfg_root_cause.py"
+  }
+}
