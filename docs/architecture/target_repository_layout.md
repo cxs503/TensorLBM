@@ -33,6 +33,16 @@ not been rerun here and remains scientifically unaccepted; the older
 p387w2-n05 script stays explicit until its published-command compatibility is
 reviewed.
 
+The [active nested-source reference retirement ledger](migrations/active-nested-source-reference-retirement-2026-12-22.json)
+moves the m17855 historical board-audit implementation under development
+while keeping its published scripts command as a compatibility wrapper. The
+two other reviewed exceptions were historical prose, not imports; their exact
+former objects and hashes remain in the ledger. The enforced active-reference
+baseline is therefore reduced from three to zero without changing the frozen
+historical checkout, a numerical algorithm, assertion, threshold, input or
+recorded measurement. This is source-authority governance, not a current
+scientific replay or acceptance.
+
 The [target-layout text recovery ledger](migrations/target-layout-text-recovery-2026-12-21.json)
 records that PR #3649 accidentally replaced this Markdown file with an invalid
 UTF-8 blob while changing no intended layout policy. This revision reconstructs

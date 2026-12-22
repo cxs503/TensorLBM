@@ -379,7 +379,7 @@ def main() -> dict:
         "amendments": [
             {
                 "what": "runner re-written against the canonical package (tensorlbm.porous, m22754 port)",
-                "why": "the m17677 runner lived in the shadow tree TensorLBM/src and its step constant (2500) did not match the delivered artifacts (1200); see AUDIT_m17677 F2/F3.",
+                "why": "the m17677 runner lived in the nested checkout's shadow source tree and its step constant (2500) did not match the delivered artifacts (1200); see AUDIT_m17677 F2/F3.",
             },
             {
                 "what": "steps_cap = 4000 with a pre-declared steady criterion (max|u(n)-u(n-200)|/max|u(n)| < 1e-9) instead of the pre-registration's 12000-step fixed count",

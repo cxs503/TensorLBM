@@ -9,7 +9,7 @@ that module, so the routing logic is written once:
 
 * :func:`ensure_tensorlbm_importable` — portable ``<repo>/src`` path
   bootstrap replacing the historical hardcoded
-  ``/srv/tensor/operator-a/cxs/TensorLBM/src`` inserts (the benchmarks predate the
+  ``/srv/tensor/operator-a/cxs/<historical-checkout>/src`` inserts (the benchmarks predate the
   shared machine layout; the insert made every ``run.py`` unrunnable
   outside that one host).
 * :func:`normalize_compile_mode` — maps the CLI spelling ``"eager"`` to
@@ -94,7 +94,7 @@ def ensure_tensorlbm_importable() -> str | None:
     """Put ``<repo>/src`` at the front of ``sys.path`` if a checkout exists.
 
     Portable replacement for the hardcoded ``sys.path.insert(0,
-    "/srv/tensor/operator-a/cxs/TensorLBM/src")`` lines the benchmark scripts were
+    "/srv/tensor/operator-a/cxs/<historical-checkout>/src")`` lines the benchmark scripts were
     born with.  Returns the inserted path, or ``None`` when no source
     tree is found next to this file (in which case an already-imported
     or installed ``tensorlbm`` is assumed — a failure then surfaces at

@@ -4,6 +4,7 @@ import importlib.util
 import json
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
@@ -34,7 +35,7 @@ class SourceAuthorityTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(data).hexdigest(), entry["candidate_sha256"])
         self.assertEqual(len(data), entry["candidate_bytes"])
         self.assertNotIn(entry["path"], policy["allowed_active_references"])
-        self.assertEqual(len(policy["allowed_active_references"]), 3)
+        self.assertEqual(policy["allowed_active_references"], {})
         self.assertNotIn(entry["old_source_path"], source)
         depth = entry["canonical_parent_depth"]
         self.assertEqual(path.resolve().parents[depth] / "src", ROOT / "src")
@@ -166,10 +167,29 @@ class SourceAuthorityTests(unittest.TestCase):
             hashlib.sha256(normalized_ast).hexdigest(),
             entry["original_normalized_ast_sha256"],
         )
+        followup = json.loads(
+            (
+                ROOT
+                / "docs/architecture/migrations/active-nested-source-reference-retirement-2026-12-22.json"
+            ).read_text(encoding="utf-8")
+        )
+        followup_by_path = {
+            item["path"]: item
+            for item in followup["entries"]
+            if item.get("path") in {row["path"] for row in ledger["governance_files"]}
+        }
         for row in ledger["governance_files"]:
             data = (ROOT / row["path"]).read_bytes()
-            self.assertEqual(hashlib.sha256(data).hexdigest(), row["candidate_sha256"])
-            self.assertEqual(len(data), row["candidate_bytes"])
+            if row["path"] in followup_by_path:
+                followup_entry = followup_by_path[row["path"]]
+                self.assertEqual(followup_entry["original_sha256"], row["candidate_sha256"])
+                self.assertEqual(
+                    hashlib.sha256(data).hexdigest(), followup_entry["candidate_sha256"]
+                )
+                self.assertEqual(len(data), followup_entry["candidate_size_bytes"])
+            else:
+                self.assertEqual(hashlib.sha256(data).hexdigest(), row["candidate_sha256"])
+                self.assertEqual(len(data), row["candidate_bytes"])
         self.assertEqual(CHECKER.collect_legacy_import_consumers(CHECKER.load_policy()), {})
         self.assertIn('import_module(f"lbm.{suffix}")', candidate.decode("utf-8"))
         self.assertFalse(ledger["science"]["algorithm_changed"])
@@ -187,23 +207,59 @@ class SourceAuthorityTests(unittest.TestCase):
             "tools/check_source_authority.py", CHECKER.collect_active_references(policy)
         )
 
+    def test_active_nested_source_reference_retirement_is_reversible(self) -> None:
+        import hashlib
+
+        ledger = json.loads(
+            (
+                ROOT
+                / "docs/architecture/migrations/active-nested-source-reference-retirement-2026-12-22.json"
+            ).read_text(encoding="utf-8")
+        )
+        policy = CHECKER.load_policy()
+        self.assertEqual(ledger["active_nested_source_references"], {"before": 3, "after": 0})
+        self.assertEqual(policy["allowed_active_references"], {})
+        self.assertEqual(CHECKER.collect_active_references(policy), {})
+
+        moved = next(item for item in ledger["entries"] if item.get("old_path"))
+        archived = (ROOT / moved["new_path"]).read_bytes()
+        reconstructed = archived.replace(b"parents[3]", b"parents[1]").rstrip(b"\n")
+        self.assertEqual(hashlib.sha256(reconstructed).hexdigest(), moved["original_sha256"])
+        self.assertEqual(len(reconstructed), moved["original_size_bytes"])
+
+        wrapper = ROOT / "scripts/audit_m17855_probe.py"
+        wrapper_text = wrapper.read_text(encoding="utf-8")
+        self.assertNotIn(CHECKER.TOKEN, wrapper_text)
+        spec = importlib.util.spec_from_file_location("audit_m17855_compat", wrapper)
+        self.assertIsNotNone(spec)
+        self.assertIsNotNone(spec.loader)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.assertEqual(module.TARGET, ROOT / moved["new_path"])
+        self.assertFalse(ledger["scope"]["numerical_algorithm_changed"])
+        self.assertEqual(ledger["scope"]["current_scientific_acceptance"], "not_evaluated")
+
     def test_new_active_nested_consumer_is_rejected(self) -> None:
         policy = CHECKER.load_policy()
-        references = policy["allowed_active_references"]
-        path = next(iter(references))
-        references.pop(path)
-        self.assertIn(f"new active nested-source reference: {path}", CHECKER.validate(policy))
+        path = "benchmarks/unregistered_nested_source.py"
+        actual = {path: {"matches": 1, "matching_lines_sha256": "1" * 64}}
+        with patch.object(CHECKER, "collect_active_references", return_value=actual):
+            self.assertIn(f"new active nested-source reference: {path}", CHECKER.validate(policy))
 
     def test_reference_line_drift_is_rejected(self) -> None:
         policy = CHECKER.load_policy()
-        path, reference = next(iter(policy["allowed_active_references"].items()))
-        reference["matching_lines_sha256"] = "0" * 64
-        self.assertTrue(
-            any(
-                "reference lines changed" in error and path in error
-                for error in CHECKER.validate(policy)
+        path = "benchmarks/reviewed_historical_reference.py"
+        policy["allowed_active_references"] = {
+            path: {"matches": 1, "matching_lines_sha256": "1" * 64}
+        }
+        actual = {path: {"matches": 1, "matching_lines_sha256": "2" * 64}}
+        with patch.object(CHECKER, "collect_active_references", return_value=actual):
+            self.assertTrue(
+                any(
+                    "reference lines changed" in error and path in error
+                    for error in CHECKER.validate(policy)
+                )
             )
-        )
 
     def test_round1_reference_has_one_packaged_authority(self) -> None:
         import ast

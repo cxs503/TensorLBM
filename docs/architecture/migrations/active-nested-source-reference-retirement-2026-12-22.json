@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "base_main": "44d6c37086f3eda4ed281a9d32a2146bb96e33fa",
+  "base_main_tree": "c6631c5268094ad96f6b77b597d30fe94e8cb6ee",
+  "original_asset_source_main": "368049cbfa78d803740bcd5769b84b19a62f0a92",
+  "branch": "governance/r59-retire-source-text-exceptions",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_count": {
+    "before": 203,
+    "after": 203,
+    "reason": "The historical implementation moves to development while a compatibility wrapper preserves the published scripts command."
+  },
+  "active_nested_source_references": {
+    "before": 3,
+    "after": 0
+  },
+  "legacy_import_consumers": {
+    "before": 0,
+    "after": 0
+  },
+  "entries": [
+    {
+      "path": "benchmarks/compile_route.py",
+      "original_git_blob": "3f5b4d84efa5d4b08ac05a40dc2090046de6bf25",
+      "original_sha256": "0ce32b036363acc558430185216b050ef98ecbf87beffa5b6f1a17d433e4be11",
+      "original_size_bytes": 21295,
+      "candidate_git_blob": "d767905dfa1f0120d3afb98fd539bcbb9cf612ca",
+      "candidate_sha256": "5e488964391344db4c2786521f7afb90945b905923d99131f411c0058431e899",
+      "candidate_size_bytes": 21319,
+      "original_reference": "/srv/tensor/operator-a/cxs/TensorLBM/src (2 explanatory lines)",
+      "change": "Retain the historical host-path explanation without spelling an active nested checkout as an executable source path. No executable statement changes."
+    },
+    {
+      "old_path": "scripts/audit_m17855_probe.py",
+      "new_path": "development/audit/m17855/audit_m17855_probe.py",
+      "original_git_blob": "e26815f94a50b88df3655eea11876c9a7a7f7fc1",
+      "original_sha256": "8ca5d3313f3ab84b5c9d10c717fcab6c828031c7d8fe20c0665cc2be96621a3a",
+      "original_size_bytes": 5718,
+      "candidate_git_blob": "2cf6228ceee0093ffbb04a69fdf5be0b1981e859",
+      "candidate_sha256": "6d63c60be7f0788f55165dab7e256f30ada2010c8e6d3ae4b9afc483dbb86afc",
+      "candidate_size_bytes": 5719,
+      "path_only_edit": {
+        "old": "Path(__file__).resolve().parents[1] / artifacts",
+        "new": "Path(__file__).resolve().parents[3] / artifacts",
+        "reason": "Preserve the repository-root artifacts/board_audit_m17855 output after placing the historical implementation under development/audit/m17855."
+      },
+      "original_references": [
+        "TensorLBM/src in the module audit explanation",
+        "SRC = AUDITED / TensorLBM / src"
+      ],
+      "change": "The implementation remains an explicitly historical board-audit replay and keeps its external audited-worktree dependency under development rather than the active scripts root."
+    },
+    {
+      "path": "scripts/audit_m17855_probe.py",
+      "candidate_git_blob": "d9b1dc7740f905a15d75a7c63e36686846f9ad37",
+      "candidate_sha256": "d0e251d16f92a7fd9cbb437bc583fa434d5524519088aabf0101bd7cdd9045a2",
+      "candidate_size_bytes": 382,
+      "change": "Compatibility entry point forwards the unchanged argv to the development-owned historical implementation with runpy; published commands remain valid and the active wrapper contains no nested-source reference."
+    },
+    {
+      "path": "benchmarks/cross_validation/compressed_fluid_node_table/run_xval.py",
+      "original_git_blob": "149656040bbb5f84d7bc2e63922676e6faf5b440",
+      "original_sha256": "9c0ce49c1086104805ef8bfbd4e58043a3a7353097ab29d87d413c3aa5cfd8f0",
+      "original_size_bytes": 16270,
+      "candidate_git_blob": "28c549cd3ccbba9e6639334a35e8e067fb2ab4eb",
+      "candidate_sha256": "30eb7f4d15979563b55fe7f64a22b51521fb3de4c9bfc7c587c1989820053e92",
+      "candidate_size_bytes": 16281,
+      "original_reference": "the m17677 runner lived in the shadow tree TensorLBM/src",
+      "change": "Preserve the amendment and both recorded step constants while describing the shadow source as historical prose rather than an active path. No measurement or criterion changes."
+    },
+    {
+      "path": "docs/architecture/source_authority_policy.json",
+      "original_git_blob": "23cd4f557b4fd81738224a2465e1b250411a20ce",
+      "original_sha256": "843926687c578d9d8a6d170e677a651391a916547ce5164a8d18621f2c10c33b",
+      "original_size_bytes": 1432,
+      "candidate_git_blob": "fcdba40c58b4e6bace6da637ab31c589e6693e02",
+      "candidate_sha256": "afbd929ca5447078f5e38956a397d0c7f7f9897106754f135fe9c34ba576e5d4",
+      "candidate_size_bytes": 902,
+      "change": "Remove the reviewed exception baseline only after the checker observes zero active references."
+    },
+    {
+      "path": "tests/test_source_authority.py",
+      "original_git_blob": "c41f54fb5924828051373e82b0c61d0086ccd102",
+      "original_sha256": "dadbf3e811e2981410534a4d01364efc5c2472812a5bb229e5c351b331496888",
+      "original_size_bytes": 14540,
+      "candidate_git_blob": "fd277acf18fc0426ed24f4aa52af32f20049e0bf",
+      "candidate_sha256": "fdfc98bebdc5ca4a1de0ddeb5e93b5b40fcc8c9e8fe07c95afd2dcad9a54a786",
+      "candidate_size_bytes": 17443,
+      "change": "Require a zero active-reference baseline, retain negative-control coverage with synthetic checker inputs, verify the wrapper target, and reconstruct the moved historical probe to the original recorded SHA-256 and size without requiring parent history in a shallow CI checkout."
+    },
+    {
+      "path": "tests/test_canonical_source_consumers.py",
+      "original_git_blob": "548832c6ff6e60411a5e5d25c2216ca49dc0cd54",
+      "original_sha256": "8fede7daf440bdbf24c344c4522ce59e46f6f031bbe51fe450683f147bf24211",
+      "original_size_bytes": 4327,
+      "candidate_git_blob": "4c86550e94b2eaa5b05c1d7e471fd88c1307964e",
+      "candidate_sha256": "2b740d46d4e9e4f85bc4f29a09a30735614295bf8fe7d5bc8cebac67c7a882f2",
+      "candidate_size_bytes": 4642,
+      "change": "Replace the prior batch's hard-coded three-reference backlog with this retirement ledger's declared after-count; the frozen historical tree and prior-batch scientific scope assertions remain unchanged."
+    }
+  ],
+  "compatibility": {
+    "published_command": "python3 scripts/audit_m17855_probe.py <trace|guard|smoke|cli|figure>",
+    "wrapper_target": "development/audit/m17855/audit_m17855_probe.py",
+    "argv_forwarding": true,
+    "output_root_preserved": "artifacts/board_audit_m17855",
+    "historical_tree_oid_unchanged": "f482f80c56e861d7a5c038d1b6647394edaa1ba2",
+    "canonical_install_root": "src",
+    "canonical_package": "src/tensorlbm"
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "assertions_changed": false,
+    "thresholds_changed": false,
+    "benchmark_inputs_changed": false,
+    "recorded_measurements_changed": false,
+    "historical_asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "validation": [
+    {
+      "command": "python tests/test_source_authority.py",
+      "result": "PASS_13_OF_13_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "python tests/test_canonical_source_consumers.py",
+      "result": "PASS_5_OF_5_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "python tools/check_source_authority.py",
+      "result": "PASS_ZERO_ACTIVE_REFERENCES"
+    },
+    {
+      "command": "python tests/test_repository_layout.py",
+      "result": "PASS_23_OF_23_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "python tools/check_repository_layout.py",
+      "result": "PASS_20708_CANDIDATE_PATHS"
+    },
+    {
+      "command": "ruff check benchmarks/compile_route.py benchmarks/cross_validation/compressed_fluid_node_table/run_xval.py tests/test_source_authority.py tests/test_canonical_source_consumers.py scripts/audit_m17855_probe.py",
+      "result": "PASS_LOCAL_RUFF_0_15_0"
+    },
+    {
+      "command": "ruff format --check benchmarks/compile_route.py benchmarks/cross_validation/compressed_fluid_node_table/run_xval.py tests/test_source_authority.py tests/test_canonical_source_consumers.py scripts/audit_m17855_probe.py",
+      "result": "PASS_LOCAL_RUFF_0_15_0"
+    },
+    {
+      "command": "python -m compileall -q benchmarks/compile_route.py scripts/audit_m17855_probe.py development/audit/m17855/audit_m17855_probe.py benchmarks/cross_validation/compressed_fluid_node_table/run_xval.py tests/test_source_authority.py tests/test_canonical_source_consumers.py",
+      "result": "PASS_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "python scripts/audit_m17855_probe.py <stage>",
+      "result": "NOT_RUN_EXTERNAL_AUDITED_WORKTREE_UNAVAILABLE",
+      "note": "The historical replay requires /srv/tensor/agent/work/m17790 and Torch. Static tests reconstruct the development-owned implementation to its original bytes, verify the compatibility target and preserve the artifacts output root; no historical or scientific replay is claimed."
+    }
+  ]
+}

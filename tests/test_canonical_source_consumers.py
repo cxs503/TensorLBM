@@ -74,7 +74,16 @@ class CanonicalSourceConsumerTests(unittest.TestCase):
         policy = json.loads(
             (ROOT / "docs/architecture/source_authority_policy.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(len(policy["allowed_active_references"]), 3)
+        retirement = json.loads(
+            (
+                ROOT
+                / "docs/architecture/migrations/active-nested-source-reference-retirement-2026-12-22.json"
+            ).read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            len(policy["allowed_active_references"]),
+            retirement["active_nested_source_references"]["after"],
+        )
         self.assertEqual(
             policy["historical_tree_oid"], self.ledger["source_authority"]["historical_tree_oid"]
         )
