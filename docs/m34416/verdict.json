@@ -1,0 +1,56 @@
+{
+  "mission": "m34416",
+  "anchor": "LBM-P0-CI",
+  "head": "4e92a34951482e51e0fa82bc233ebb46354f8e00",
+  "verdict": "CI_NOT_GREEN",
+  "negative_control": "triggered: CI failed on HEAD -> diagnostic report submitted (per task negative control)",
+  "criteria": {
+    "gh_381_384_reverification": {
+      "status": "WITHHELD",
+      "reason": "api.github.com blocked by local security policy (legacy_ban); issue bodies unreadable; no mapping asserted (same as m23011)"
+    },
+    "ci_all_green": {
+      "status": "FAIL",
+      "github_ci_lint_job": {
+        "gate": "tools/lint_ratchet.py --check",
+        "ruff_check_findings": {"current": 3052, "baseline": 3014, "delta": 38, "status": "REGRESSED"},
+        "ruff_format_unformatted_files": {"current": 2195, "baseline": 2186, "delta": 9, "status": "REGRESSED"},
+        "invalid_syntax_findings": {"current": 0, "baseline": 0, "status": "ok"},
+        "verdict": "FAIL"
+      },
+      "gitlab_ci": {
+        "gate": "tools/ci_ratchet.py ruff|format",
+        "ruff": {"current": 3097, "baseline": 3049, "delta": 48, "status": "REGRESSED"},
+        "format": {"current": 2245, "baseline": 2133, "delta": 112, "status": "REGRESSED"},
+        "verdict": "FAIL"
+      }
+    },
+    "pytest_full_suite": {
+      "status": "NOT_RUN",
+      "reason": "local budget <8 cores / <10 min; cluster queue deep; no all-green claim made",
+      "fast_slice": {"file": "tests/test_acoustic_pulse_2d.py", "result": "8 passed, 2 warnings in 6.56s"}
+    }
+  },
+  "baseline_ledger_desync": {
+    "lint_baseline_ruff": 3014,
+    "ci_ratchet_baseline_ruff": 3049,
+    "ci_ratchet_floor_ruff": 3028,
+    "lint_baseline_format": 2186,
+    "ci_ratchet_baseline_format": 2133,
+    "ci_ratchet_floor_format": 2101,
+    "note": "three ledgers disagree; tools/lint_baseline.json records no commit SHA, so the exact +9 format file list cannot be pinned without the lint-baseline commit"
+  },
+  "attribution_vs_ea9ca221f": {
+    "ruff_new_file_rule_pairs": 326,
+    "ruff_gone_pairs": 150,
+    "new_by_rule": {"F401": 121, "I001": 129, "E402": 17, "F841": 23, "F541": 13, "E401": 10, "F821": 5, "F811": 2, "F601": 1, "F822": 1, "E701": 1, "E702": 2, "E731": 1},
+    "note": "pair-level diff vs ci_ratchet measured_at_commit ea9ca221f; line-shift noise present; net gate delta is +38 (lint) / +48 (ci)"
+  },
+  "env": {"python": "3.11.6", "torch": "2.7.1", "ruff": "0.15.0"},
+  "evidence": [
+    "docs/m34416/evidence_ruff.json",
+    "docs/m34416/evidence_format.json",
+    "docs/m34416/debt_delta.json",
+    "docs/m34416/fig_ci_gates.png"
+  ]
+}
