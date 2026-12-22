@@ -6,6 +6,20 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m34305 KBC3 root-recovery ledger](migrations/m34305-kbc3-root-recovery-2026-12-22.json)
+records the concurrent PR #3695 gate breach that reintroduced a top-level
+`data/` directory and root campaign runner. The full KBC3 submission is
+preserved byte-for-byte under `development/` because the runner uses the legacy
+nested import namespace, its source loader already pointed to a different
+missing path, and the reference table contains placeholder-like provenance
+hashes. The concurrent IBM-sphere delivery from #3696 is likewise preserved
+there because it contains an undefined runtime name. Neither bundle is formal
+source or scientific evidence; reference provenance, functional repairs and
+real campaign replays remain explicit blockers. The companion
+[m34337 lint ledger](migrations/m34337-lint-recovery-2026-12-22.json) records an
+executable-AST-equivalent formatting recovery for #3694 without claiming a
+scientific rerun.
+
 The [p388w3-n10 runner placement ledger](migrations/p388w3-n10-two-level-runner-placement-2026-12-22.json)
 places the newly merged formal two-level-refinement gate runner with its
 Benchmark owner instead of extending the legacy `scripts/` root. The runner's
@@ -18,6 +32,16 @@ assertions, thresholds and output defaults are unchanged. The full campaign has
 not been rerun here and remains scientifically unaccepted; the older
 p387w2-n05 script stays explicit until its published-command compatibility is
 reviewed.
+
+The [active nested-source reference retirement ledger](migrations/active-nested-source-reference-retirement-2026-12-22.json)
+moves the m17855 historical board-audit implementation under development
+while keeping its published scripts command as a compatibility wrapper. The
+two other reviewed exceptions were historical prose, not imports; their exact
+former objects and hashes remain in the ledger. The enforced active-reference
+baseline is therefore reduced from three to zero without changing the frozen
+historical checkout, a numerical algorithm, assertion, threshold, input or
+recorded measurement. This is source-authority governance, not a current
+scientific replay or acceptance.
 
 The [target-layout text recovery ledger](migrations/target-layout-text-recovery-2026-12-21.json)
 records that PR #3649 accidentally replaced this Markdown file with an invalid

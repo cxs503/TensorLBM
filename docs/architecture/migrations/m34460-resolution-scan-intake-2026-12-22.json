@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "source_pr": 3701,
+  "source_head": "9adc7511e7ef0e830c85f0c1b406fec929c19936",
+  "source_main_commit": "0bbf2c88d4d66572918430147df5c43ee9468f62",
+  "reason": "PR #3701 entered main without pull-request workflow runs and the resulting main repository-governance workflow failed. Its one-off resolution scan and incomplete honest-failure report are development intake, not formal benchmark evidence.",
+  "moves": [
+    {
+      "old_path": "scripts/resolution_scan_cavity.py",
+      "new_path": "development/experiments/m34460/resolution_scan_cavity.py",
+      "source_blob": "1f01854c50536381f54899fd8a3b8cbbb95619d7",
+      "source_sha256": "69e78aee0cac87c0cada5dd2e1ba13808ba55155016198ebd37e5c29be4c60ca",
+      "source_bytes": 3284,
+      "current_blob": "f25fb7f0b1d60a113f9000d7de528ab5f10f7de4",
+      "current_sha256": "dc0816998e195d8a5ef636db0078083422ddc5885bdd2a81ffff1ee0621d8219",
+      "current_bytes": 3838,
+      "executable_ast_sha256": "2b3055c007ccde6d495d54ff8790124aed4c8ccb4f0ebac5f9737238a7b78977",
+      "preservation": "Ruff formatting and targeted noqa only; executable AST unchanged"
+    },
+    {
+      "old_path": "docs/m34460/report.json",
+      "new_path": "development/evidence/m34460/report.unverified.json",
+      "source_blob": "1c4e3b1e90956387e1964e3831f1b4d01b238ed0",
+      "source_sha256": "874300b3f50b4ff7cefa46fe836b7104375a8426cdd32d6979b13492b22c4c2a",
+      "source_bytes": 2779,
+      "current_blob": "1c4e3b1e90956387e1964e3831f1b4d01b238ed0",
+      "current_sha256": "874300b3f50b4ff7cefa46fe836b7104375a8426cdd32d6979b13492b22c4c2a",
+      "current_bytes": 2779,
+      "preservation": "byte-identical"
+    }
+  ],
+  "compatibility": {
+    "formal_entry_point": null,
+    "historical_script_path_retained": false,
+    "reason": "The source was a new unverified one-off executable with no established compatibility contract."
+  },
+  "blockers": [
+    "report N_steps=20000 conflicts with executable N_STEPS=50000",
+    "raw results.json absent",
+    "scan_plot.png absent",
+    "embedded figure payload empty",
+    "no exact-head pull-request workflows were recorded"
+  ],
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "assertions_changed": false,
+    "thresholds_changed": false,
+    "reference_values_changed": false,
+    "scientific_rerun_performed": false,
+    "scientific_acceptance": "not_evaluated"
+  }
+}

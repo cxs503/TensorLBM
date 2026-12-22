@@ -88,14 +88,14 @@ class FSConfig:
     """Spanwise extent in units of ``h0`` when ``span_free_slip`` is False."""
 
     rho_gas: float = 1.0
-    
+
     # New parameters for the four-factor scan
     cell_conversion_threshold: float = 1e-2
     """Threshold for cell conversion (interface thickness parameter)."""
-    
+
     reconstruction: str = "single"
     """Interface reconstruction scheme: 'single' or 'multi'."""
-    
+
     extra: dict[str, Any] = field(default_factory=dict)
 
     @property
@@ -136,25 +136,25 @@ def _spanwise_free_slip_mask(solid: torch.Tensor, flags: torch.Tensor) -> torch.
 
 def _init_flags_multi_value(fill, solid_mask, threshold):
     """Multi-value reconstruction: use threshold to define interface.
-    
+
     This creates a wider interface region by marking cells with fill > threshold
     as INTERFACE, but ensures proper envelope by also marking neighbors of LIQUID
     cells as INTERFACE.
     """
     flags = torch.full_like(fill, GAS, dtype=torch.int8)
     flags[fill >= 1.0] = LIQUID
-    
+
     # First, mark cells with fill in (threshold, 1.0) as INTERFACE
     flags[(fill > threshold) & (fill < 1.0)] = INTERFACE
-    
+
     # Then, ensure all LIQUID neighbors are also INTERFACE (Körner requirement)
     liquid = flags == LIQUID
     liquid_neighbor = torch.stack(all_moving_neighbor_masks(liquid)).any(dim=0)
     flags[(flags == GAS) & liquid_neighbor & ~solid_mask] = INTERFACE
-    
+
     # Mark solid cells
     flags[solid_mask] = SOLID
-    
+
     return flags
 
 
@@ -168,13 +168,13 @@ def run(config: FSConfig, *, checkpoints: tuple[float, ...], device: str = "cpu"
     nz, ny, nx = config.grid()
     column_width = config.column_width if config.column_width is not None else config.h0
     fill, solid = init_fill_rectangular(nz, ny, nx, column_width, config.h0, device)
-    
+
     # Use different initialization for multi-value reconstruction
     if config.reconstruction == "multi":
         flags = _init_flags_multi_value(fill, solid, config.cell_conversion_threshold)
     else:
         flags = init_flags_from_fill(fill, solid)
-        
+
     rho0 = torch.where(flags == LIQUID, torch.ones_like(fill), torch.zeros_like(fill))
     f = equilibrium3d(rho0, torch.zeros_like(fill), torch.zeros_like(fill), torch.zeros_like(fill))
     mass = init_mass_from_fill(fill, flags, 1.0)

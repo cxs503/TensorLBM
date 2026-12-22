@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "source_pr": 3695,
+  "companion_quarantine_pr": 3696,
+  "source_head": "2b060ab45b79d12aa93f1ae4a5769079516c2747",
+  "source_main_commit": "4e92a34951482e51e0fa82bc233ebb46354f8e00",
+  "source_main_tree": "a91cf701032b9b4c28773c0295b760cba942e793",
+  "trigger": {
+    "source_pr_repository_governance": "FAIL",
+    "main_push_repository_governance_run": 1992,
+    "main_push_repository_governance": "FAIL",
+    "violations": [
+      "new top-level data directory",
+      "new root-level run_kbc3_cases.py"
+    ]
+  },
+  "top_level_directories_before": [
+    ".github", "app", "benchmarks", "data", "development", "docs",
+    "examples", "models", "scripts", "src", "tests", "tools"
+  ],
+  "top_level_directories_after": [
+    ".github", "app", "benchmarks", "development", "docs", "examples",
+    "models", "scripts", "src", "tests", "tools"
+  ],
+  "retired_top_level_directories": ["data"],
+  "retired_root_files": ["run_kbc3_cases.py"],
+  "entries": [
+    {
+      "old_path": "data/dns_channel_reference.json",
+      "new_path": "development/evidence/m34305/dns_channel_reference.unverified.json",
+      "git_blob": "9a064942582adaf3b91a90d274f4daa11e273a56",
+      "sha256": "f808f9547adef3e79fb8b602bcfe782e4c9d9349db7e391587c4cec6959f7b50",
+      "bytes": 1660,
+      "preservation": "byte_identical",
+      "status": "unverified_reference_data"
+    },
+    {
+      "old_path": "run_kbc3_cases.py",
+      "new_path": "development/experiments/m34305/run_kbc3_cases.py",
+      "git_blob": "2805670a21c4215554d164a7ca72c135194780df",
+      "sha256": "ec1ecba8d0514baf6df3e60fb30e3d25f944d9543fc2ee59c93faca6becdbda7",
+      "bytes": 1724,
+      "ast_sha256": "d5da3685d1c2a287d8a2f8e854187f4273f06a16483c9e51ecae00d45091666c",
+      "preservation": "byte_identical",
+      "status": "unverified_development_runner"
+    },
+    {
+      "old_path": "src/tensorlbm/channel_kbc3.py",
+      "new_path": "development/experiments/m34305/channel_kbc3.py",
+      "git_blob": "3ef0b79a13cd0d62f8282c39350389f418f0d047",
+      "sha256": "6143e2a7a2ca1968b80edae5cee562c205931534cf4b8b300ff26f68de4e31f3",
+      "bytes": 8041,
+      "ast_sha256": "e69b1c8ec8c1cb5d1aab9e5bbb6ef7c22a6fc95766d6216ac4288476996605ca",
+      "preservation": "byte_identical",
+      "status": "unverified_source_intake"
+    },
+    {
+      "old_path": "src/tensorlbm/entropic_kbc_three_component.py",
+      "new_path": "development/experiments/m34305/entropic_kbc_three_component.py",
+      "git_blob": "27b4e66da3eab812c17aaeec42897261c1b4251d",
+      "sha256": "c95b1cb37ea9e8086ad6f7906a348244fe0228fa93da9f9c6929a1ea7866fdbb",
+      "bytes": 13505,
+      "ast_sha256": "eda58a0f43577d395994c4028884d08a7b24a546692295335c123c956ceebf19",
+      "preservation": "byte_identical",
+      "status": "unverified_source_intake"
+    },
+    {
+      "old_path": "tests/test_entropic_kbc_three_component.py",
+      "new_path": "development/experiments/m34305/test_entropic_kbc_three_component.py",
+      "git_blob": "7f8334635e0736096dbda245744f03f5f42907a5",
+      "sha256": "b7171f7db724921980ef73765d9edcd8d1994f482db665758c13afffbc45484f",
+      "bytes": 16413,
+      "ast_sha256": "796aa6f5dae2dd6319ef5a82766ff34379037728869c9bf6c50239c33fe5d465",
+      "preservation": "byte_identical",
+      "status": "unverified_test_intake"
+    },
+    {
+      "old_path": "src/tensorlbm/verification/ibm_sphere.py",
+      "new_path": "development/experiments/m34366/ibm_sphere.py",
+      "git_blob": "3bdb244ea6eabf1271998e4aa767c1edc33da33f",
+      "sha256": "67945569801db697acb25b054e1c7bb6ab41553e3f5b398248650af2abdfac13",
+      "bytes": 4690,
+      "ast_sha256": "58497addcb3232b12a818056779ea722d0b1dcc4f0968be526890f8107c73f83",
+      "preservation": "byte_identical",
+      "status": "runtime_broken_source_intake"
+    },
+    {
+      "old_path": "tests/test_ibm_sphere_verification.py",
+      "new_path": "development/experiments/m34366/test_ibm_sphere_verification.py",
+      "git_blob": "0f46769511c8119c5b245458c4091094285c87db",
+      "sha256": "6cefec37f9cf06a87234a37221ca24af75378c2801e0be4e23e58195dededf23",
+      "bytes": 1358,
+      "ast_sha256": "af414ca50918abed12fb5cbadf2b8a1a8acdc2685613872a3d776dd1d29557d9",
+      "preservation": "byte_identical",
+      "status": "unverified_test_intake"
+    }
+  ],
+  "compatibility": {
+    "original_root_runner_command": "python run_kbc3_cases.py",
+    "supported_after_recovery": false,
+    "reason": "The merged runner already used the legacy src.tensorlbm namespace and the source loader looked for src/data while the merged asset was at root data. The exact files are preserved under development pending a verified reference and real replay.",
+    "formal_dns_loader": "quarantined_unresolved_delivery_defect",
+    "ibm_sphere_runtime": "quarantined_pending_undefined_name_fix_and_real_replay",
+    "formal_benchmark_promotion": "blocked_pending_reference_provenance_and_real_replay"
+  },
+  "scope": {
+    "numerical_source_changed": false,
+    "formal_source_promoted": false,
+    "numerical_algorithm_changed": false,
+    "assertions_changed": false,
+    "thresholds_changed": false,
+    "reference_values_changed": false,
+    "asset_deleted": false,
+    "mock_used_for_acceptance": false,
+    "scientific_rerun_performed": false,
+    "current_scientific_acceptance": "not_evaluated"
+  }
+}
