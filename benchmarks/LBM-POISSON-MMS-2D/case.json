@@ -1,0 +1,26 @@
+{
+  "code": "LBM-POISSON-MMS-2D",
+  "title": "2D Poisson manufactured-solution benchmark: five-point finite differences + Jacobi-preconditioned CG",
+  "physics": "Laplacian -laplacian(u)=f on (0,1)^2 with mixed Dirichlet data; verifies second-order accuracy of the five-point discretization and the linear solver against a manufactured analytic solution (method of manufactured solutions)",
+  "params": {
+    "domain": "(0,1)^2",
+    "grid": "N=32/64/128 interior points per axis, h=1/(N+1)",
+    "discretization": "five-point second-order Laplacian, boundary contributions moved to the right-hand side",
+    "linear_solver": "Jacobi-preconditioned conjugate gradients, relative residual tolerance 1e-13, 2000-iteration cap",
+    "boundary": "u=0 on left/bottom, u=0.1*x*y on right/top",
+    "manufactured_solution": "u = sin(pi*x)*sin(pi*y) + 0.1*x*y",
+    "rhs": "f = 2*pi^2*sin(pi*x)*sin(pi*y)"
+  },
+  "ref": {
+    "source": "manufactured solution (method of manufactured solutions); the analytic solution itself is the reference. Cross-check anchor: closed PR #3658 (mission m33768) reported relative L2 errors 7.25395696081915e-4 (N=32) and 1.868848060987156e-4 (N=64), observed order 1.9566189040764206, with solver source sha256 e7fd8c942bac0a8fa41fc80767de85f6a823d40b97dcd161f8ba89052a1fbf51",
+    "relative_l2_error_n32": 0.000725395696081915,
+    "relative_l2_error_n64": 0.0001868848060987156,
+    "observed_order_32_64": 1.9566189040764206
+  },
+  "gates": {
+    "G1_relative_l2_error_n64_max": 1e-3,
+    "G2_observed_order_32_64_min": 1.9,
+    "G3_observed_order_64_128_min": 1.9
+  },
+  "reproduce": "python run.py (writes results.json, verdict.json, convergence.png, fields.npz; exit 0 iff all gates pass)"
+}
