@@ -10,11 +10,13 @@ Factors:
 Goal: Fit scaling law for p95/Δy and identify budget for roller-scale breaking.
 """
 
+# ruff: noqa: I001
+
 from __future__ import annotations
 
 import argparse
 import json
-import os
+import os  # noqa: F401
 import sys
 import time
 from pathlib import Path
@@ -50,16 +52,16 @@ def run_single_case(h0, tau, threshold, recon, t_star_end=0.8):
         cell_conversion_threshold=threshold,
         reconstruction=recon,
     )
-    
+
     print(f"Running: h0={h0}, tau={tau}, thresh={threshold}, recon={recon}")
     t0 = time.time()
     result = run_fs(config, checkpoints=(t_star_end,))
     elapsed = time.time() - t0
-    
+
     # Compute metrics
     p95_err = compute_p95_error(result["profiles"], t_star_end, h0, config.g, h0)
     mass_drift = result["mass_drift_max_abs"]
-    
+
     return {
         "h0": h0,
         "tau": tau,
@@ -83,19 +85,20 @@ def main():
     parser.add_argument("--shard", type=int, default=0)
     parser.add_argument("--shards", type=int, default=1)
     args = parser.parse_args()
-    
+
     # Generate all combinations
     import itertools
+
     combinations = list(itertools.product(args.h0, args.tau, args.threshold, args.recon))
-    
+
     # Shard the combinations
     shard_size = len(combinations) // args.shards
     start = args.shard * shard_size
     end = start + shard_size if args.shard < args.shards - 1 else len(combinations)
     shard_combinations = combinations[start:end]
-    
+
     print(f"Running shard {args.shard}/{args.shards}: {len(shard_combinations)} cases")
-    
+
     results = []
     for i, (h0, tau, threshold, recon) in enumerate(shard_combinations):
         try:
@@ -103,22 +106,24 @@ def main():
             results.append(result)
         except Exception as e:
             print(f"  Error: {e}")
-            results.append({
-                "h0": h0,
-                "tau": tau,
-                "threshold": threshold,
-                "reconstruction": recon,
-                "error": str(e),
-            })
-        print(f"  [{i+1}/{len(shard_combinations)}] Done")
-    
+            results.append(
+                {
+                    "h0": h0,
+                    "tau": tau,
+                    "threshold": threshold,
+                    "reconstruction": recon,
+                    "error": str(e),
+                }
+            )
+        print(f"  [{i + 1}/{len(shard_combinations)}] Done")
+
     # Save results
     out_path = Path(args.out)
     if out_path.exists():
         existing = json.loads(out_path.read_text())
         existing.extend(results)
         results = existing
-    
+
     with open(args.out, "w") as f:
         json.dump(results, f, indent=2)
     print(f"Results saved to {args.out}")

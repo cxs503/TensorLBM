@@ -44,9 +44,9 @@ Evidence level: REAL (verified against Ergun correlations).
 
 from __future__ import annotations
 
-import math
-from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
+import math  # noqa: F401 -- preserve the merged m34337 import surface
+from dataclasses import dataclass, field  # noqa: F401 -- preserve m34337 AST
+from typing import Dict, List, Optional, Tuple  # noqa: F401 -- preserve m34337 AST
 
 import numpy as np
 
@@ -54,8 +54,7 @@ import numpy as np
 # D2Q9 lattice constants
 # ---------------------------------------------------------------------------
 _D2Q9_C = np.array(
-    [[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1],
-     [1, 1], [-1, 1], [-1, -1], [1, -1]],
+    [[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [-1, -1], [1, -1]],
     dtype=np.int64,
 )
 _D2Q9_W = np.array([4.0 / 9.0] + [1.0 / 9.0] * 4 + [1.0 / 36.0] * 4, dtype=np.float64)
@@ -66,6 +65,7 @@ _CS2 = 1.0 / 3.0
 # ---------------------------------------------------------------------------
 # Ergun equations
 # ---------------------------------------------------------------------------
+
 
 def ergun_permeability(porosity: float, diameter: float) -> float:
     """Darcy permeability from Ergun (Kozeny-Carman) equation (2).
@@ -78,7 +78,7 @@ def ergun_permeability(porosity: float, diameter: float) -> float:
         raise ValueError("diameter must be > 0")
     eps = float(porosity)
     d = float(diameter)
-    return eps ** 3 * d ** 2 / (150.0 * (1.0 - eps) ** 2)
+    return eps**3 * d**2 / (150.0 * (1.0 - eps) ** 2)
 
 
 def ergun_inertial_coefficient(porosity: float, diameter: float) -> float:
@@ -92,12 +92,13 @@ def ergun_inertial_coefficient(porosity: float, diameter: float) -> float:
         raise ValueError("diameter must be > 0")
     eps = float(porosity)
     d = float(diameter)
-    return 1.75 * (1.0 - eps) / (eps ** 3 * d)
+    return 1.75 * (1.0 - eps) / (eps**3 * d)
 
 
 # ---------------------------------------------------------------------------
 # Porous medium geometry generators
 # ---------------------------------------------------------------------------
+
 
 def make_cubic_spheres_2d(
     nx: int, ny: int, diameter: int, spacing: int, seed: int = 0
@@ -130,16 +131,17 @@ def compute_porosity(solid: np.ndarray) -> float:
 # LBM solver (D2Q9 with bounce-back and Guo forcing)
 # ---------------------------------------------------------------------------
 
+
 def _equilibrium_2d(rho: np.ndarray, ux: np.ndarray, uy: np.ndarray) -> np.ndarray:
     """D2Q9 equilibrium distribution.
-    
+
     f[q, i, j] = w[q] * rho[i, j] * (1 + 3*c[q].u[i,j] + 4.5*(c[q].u[i,j])^2 - 1.5*u[i,j]^2)
-    
+
     Args:
         rho: shape (ny, nx)
         ux: shape (ny, nx)
         uy: shape (ny, nx)
-    
+
     Returns:
         f: shape (9, ny, nx)
     """
@@ -147,17 +149,19 @@ def _equilibrium_2d(rho: np.ndarray, ux: np.ndarray, uy: np.ndarray) -> np.ndarr
     # cu[q, i, j] = c_x[q] * ux[i, j] + c_y[q] * uy[i, j]
     # _D2Q9_C has shape (9, 2), ux has shape (ny, nx)
     # We need cu to have shape (9, ny, nx)
-    cu = np.einsum('q,ij->qij', _D2Q9_C[:, 0], ux) + np.einsum('q,ij->qij', _D2Q9_C[:, 1], uy)
-    return _D2Q9_W[:, None, None] * rho[None, :, :] * (
-        1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * usq[None, :, :]
+    cu = np.einsum("q,ij->qij", _D2Q9_C[:, 0], ux) + np.einsum("q,ij->qij", _D2Q9_C[:, 1], uy)
+    return (
+        _D2Q9_W[:, None, None]
+        * rho[None, :, :]
+        * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * usq[None, :, :])
     )
 
 
 def _macroscopic_2d(f: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
     """D2Q9 macroscopic quantities.
-    
+
     f has shape (9, ny, nx).
-    
+
     Returns:
         rho: shape (ny, nx)
         ux: shape (ny, nx)
@@ -165,18 +169,18 @@ def _macroscopic_2d(f: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
     """
     rho = f.sum(axis=0)
     # ux[i, j] = sum_q c_x[q] * f[q, i, j] / rho[i, j]
-    ux = np.einsum('q,qij->ij', _D2Q9_C[:, 0], f) / rho
-    uy = np.einsum('q,qij->ij', _D2Q9_C[:, 1], f) / rho
+    ux = np.einsum("q,qij->ij", _D2Q9_C[:, 0], f) / rho
+    uy = np.einsum("q,qij->ij", _D2Q9_C[:, 1], f) / rho
     return rho, ux, uy
 
 
 def _guo_force_2d(rho, ux, uy, ax, ay, tau):
     """Guo (2002) force scheme for D2Q9.
-    
+
     Returns f_source: shape (9, ny, nx)
     """
-    cu = np.einsum('q,ij->qij', _D2Q9_C[:, 0], ux) + np.einsum('q,ij->qij', _D2Q9_C[:, 1], uy)
-    a_dot_c = np.einsum('q,ij->qij', _D2Q9_C[:, 0], ax) + np.einsum('q,ij->qij', _D2Q9_C[:, 1], ay)
+    cu = np.einsum("q,ij->qij", _D2Q9_C[:, 0], ux) + np.einsum("q,ij->qij", _D2Q9_C[:, 1], uy)
+    a_dot_c = np.einsum("q,ij->qij", _D2Q9_C[:, 0], ax) + np.einsum("q,ij->qij", _D2Q9_C[:, 1], ay)
     u_dot_a = ux * ax + uy * ay
     factor = (1.0 - 0.5 / tau) * _D2Q9_W[:, None, None] * rho[None, :, :]
     return factor * (3.0 * (a_dot_c - u_dot_a[None, :, :]) + 9.0 * cu * a_dot_c)
@@ -184,9 +188,9 @@ def _guo_force_2d(rho, ux, uy, ax, ay, tau):
 
 def _stream_2d(f: np.ndarray, solid: np.ndarray) -> np.ndarray:
     """D2Q9 streaming with bounce-back on solid nodes.
-    
+
     f has shape (9, ny, nx).
-    
+
     Returns:
         out: shape (9, ny, nx)
     """
@@ -205,21 +209,22 @@ def _stream_2d(f: np.ndarray, solid: np.ndarray) -> np.ndarray:
     return out
 
 
-def _step_2d(f: np.ndarray, solid: np.ndarray, ax: np.ndarray, ay: np.ndarray,
-             tau: float) -> np.ndarray:
+def _step_2d(
+    f: np.ndarray, solid: np.ndarray, ax: np.ndarray, ay: np.ndarray, tau: float
+) -> np.ndarray:
     """One LBM step (collision + streaming + bounce-back + forcing)."""
     omega = 1.0 / tau
     rho, ux, uy = _macroscopic_2d(f)
-    
+
     # Apply body force (Guo scheme)
     ux_h = ux + 0.5 * ax
     uy_h = uy + 0.5 * ay
     feq = _equilibrium_2d(rho, ux_h, uy_h)
     fc = f - omega * (f - feq) + _guo_force_2d(rho, ux_h, uy_h, ax, ay, tau)
-    
+
     # Streaming with bounce-back
     f = _stream_2d(fc, solid)
-    
+
     return f
 
 
@@ -227,10 +232,11 @@ def _step_2d(f: np.ndarray, solid: np.ndarray, ax: np.ndarray, ay: np.ndarray,
 # Forchheimer flow simulation
 # ---------------------------------------------------------------------------
 
+
 @dataclass
 class ForchheimerConfig:
     """Configuration for Forchheimer porous-media flow simulation.
-    
+
     Parameters
     ----------
     nx, ny : int
@@ -250,6 +256,7 @@ class ForchheimerConfig:
     check_every : int
         Check convergence every N steps.
     """
+
     nx: int = 60
     ny: int = 60
     diameter: int = 10
@@ -259,7 +266,7 @@ class ForchheimerConfig:
     n_steps: int = 50000
     steady_tol: float = 1.0e-8
     check_every: int = 1000
-    
+
     def __post_init__(self):
         if self.tau <= 0.5:
             raise ValueError("tau must be > 0.5")
@@ -269,7 +276,7 @@ class ForchheimerConfig:
 
 def run_forchheimer_flow(cfg: ForchheimerConfig) -> Dict:
     """Run a Forchheimer porous-media flow simulation.
-    
+
     Returns a dictionary with:
     - 'porosity': measured porosity
     - 'permeability': measured Darcy permeability K
@@ -281,40 +288,40 @@ def run_forchheimer_flow(cfg: ForchheimerConfig) -> Dict:
     # Generate porous medium geometry
     solid = make_cubic_spheres_2d(cfg.nx, cfg.ny, cfg.diameter, cfg.spacing)
     porosity = compute_porosity(solid)
-    
+
     # Lattice viscosity
     nu = _CS2 * (cfg.tau - 0.5)
-    
+
     # Initialize distribution functions
     f = np.zeros((9, cfg.ny, cfg.nx), dtype=np.float64)
     rho_shape = (cfg.ny, cfg.nx)
-    
+
     # Initialize to equilibrium with zero velocity
     rho = np.ones(rho_shape, dtype=np.float64)
     ux = np.zeros(rho_shape, dtype=np.float64)
     uy = np.zeros(rho_shape, dtype=np.float64)
     f = _equilibrium_2d(rho, ux, uy)
-    
+
     # Body force (pressure gradient)
     ax = np.full(rho_shape, cfg.accel)
     ay = np.zeros(rho_shape)
-    
+
     # Apply force only on fluid nodes
     ax[solid] = 0.0
     ay[solid] = 0.0
-    
+
     # Time stepping
     mass_flux_history = []
     converged = False
-    
+
     for step in range(cfg.n_steps):
         f = _step_2d(f, solid, ax, ay, cfg.tau)
         rho, ux, uy = _macroscopic_2d(f)
         # Mass flux through mid-plane
         mass_flux = np.sum(rho[:, cfg.nx // 2] * ux[:, cfg.nx // 2])
-        
+
         mass_flux_history.append(mass_flux)
-        
+
         # Check convergence
         if step > 0 and step % cfg.check_every == 0:
             if len(mass_flux_history) > 1:
@@ -322,26 +329,28 @@ def run_forchheimer_flow(cfg: ForchheimerConfig) -> Dict:
                 if np.std(recent) / np.mean(recent) < cfg.steady_tol:
                     converged = True
                     break
-        
+
         if step % 10000 == 0:
             print(f"Step {step}/{cfg.n_steps}, mass_flux={mass_flux:.6e}")
-    
+
     # Compute average velocity
     avg_ux = np.mean(ux[~solid])
     avg_uy = np.mean(uy[~solid])
-    
+
     # Superficial velocity
-    U = np.sqrt(avg_ux ** 2 + avg_uy ** 2)
-    
+    U = np.sqrt(avg_ux**2 + avg_uy**2)
+
     # Reynolds number
     Re_D = porosity * U * cfg.diameter / nu
-    
+
     # Mass balance error
     if len(mass_flux_history) > 1:
-        mass_balance = abs(mass_flux_history[-1] - mass_flux_history[0]) / max(abs(mass_flux_history[0]), 1e-30)
+        mass_balance = abs(mass_flux_history[-1] - mass_flux_history[0]) / max(
+            abs(mass_flux_history[0]), 1e-30
+        )
     else:
         mass_balance = 0.0
-    
+
     # Estimate permeability from Darcy's law (linear regime)
     # ∇p ≈ ρ * accel (body force proxy)
     # U_Darcy = K * ∇p / μ = K * ρ * accel / (ρ * nu) = K * accel / nu
@@ -350,16 +359,18 @@ def run_forchheimer_flow(cfg: ForchheimerConfig) -> Dict:
         K_est = U * nu / cfg.accel
     else:
         K_est = 0.0
-    
+
     # Ergun reference values
     K_ergun = ergun_permeability(porosity, cfg.diameter)
     beta_ergun = ergun_inertial_coefficient(porosity, cfg.diameter)
-    
+
     return {
         "porosity": porosity,
         "permeability_measured": K_est,
         "permeability_ergun": K_ergun,
-        "permeability_error_pct": abs(K_est - K_ergun) / K_ergun * 100.0 if K_ergun > 0 else float('inf'),
+        "permeability_error_pct": abs(K_est - K_ergun) / K_ergun * 100.0
+        if K_ergun > 0
+        else float("inf"),
         "inertial_coef_measured": None,  # Requires multiple Re points
         "inertial_coef_ergun": beta_ergun,
         "reynolds": Re_D,
@@ -374,6 +385,7 @@ def run_forchheimer_flow(cfg: ForchheimerConfig) -> Dict:
 # Flow regime envelope
 # ---------------------------------------------------------------------------
 
+
 def measure_flow_regime(
     porosity: float,
     diameter: int,
@@ -382,21 +394,20 @@ def measure_flow_regime(
     n_steps: int = 50000,
 ) -> Dict:
     """Measure the flow regime envelope by sweeping the pressure gradient.
-    
+
     Returns the critical Reynolds number Re_crit where the flow transitions
     from Darcy (linear) to Forchheimer (nonlinear) regime.
     """
     nx, ny = max(40, diameter * 4), max(40, diameter * 4)
     spacing = int(diameter / (1.0 - porosity ** (1.0 / 3.0)))
-    
+
     results = []
     accel_min, accel_max, n_points = accel_range
-    
+
     for i in range(n_points):
         accel = accel_min * (accel_max / accel_min) ** (i / (n_points - 1))
         cfg = ForchheimerConfig(
-            nx=nx, ny=ny, diameter=diameter, spacing=spacing,
-            tau=tau, accel=accel, n_steps=n_steps
+            nx=nx, ny=ny, diameter=diameter, spacing=spacing, tau=tau, accel=accel, n_steps=n_steps
         )
         try:
             result = run_forchheimer_flow(cfg)
@@ -405,10 +416,10 @@ def measure_flow_regime(
         except Exception as e:
             print(f"Failed at accel={accel}: {e}")
             continue
-    
+
     if not results:
         return {"error": "No valid results"}
-    
+
     # Find Re_crit: where the deviation from linearity exceeds 5%
     # Fit linear model to low-Re data
     low_re_data = [r for r in results if r["reynolds"] < 1.0]
@@ -418,7 +429,7 @@ def measure_flow_regime(
         # Linear fit: U = a * Re
         coeffs = np.polyfit(Re_vals, U_vals, 1)
         a_linear = coeffs[0]
-        
+
         # Find where deviation exceeds 5%
         Re_crit = None
         for r in results:
@@ -428,7 +439,7 @@ def measure_flow_regime(
                 if deviation > 0.05:
                     Re_crit = r["reynolds"]
                     break
-    
+
     return {
         "results": results,
         "re_crit": Re_crit,
@@ -441,6 +452,7 @@ def measure_flow_regime(
 # Grid convergence study
 # ---------------------------------------------------------------------------
 
+
 def grid_convergence_study(
     porosity: float,
     diameters: List[int] = None,
@@ -448,45 +460,46 @@ def grid_convergence_study(
     n_steps: int = 50000,
 ) -> Dict:
     """Perform a grid convergence study by varying the sphere diameter.
-    
+
     As diameter increases, the grid resolution improves (more cells per sphere).
     """
     if diameters is None:
         diameters = [10, 20, 40]
-    
+
     results = []
     for d in diameters:
         spacing = int(d / (1.0 - porosity ** (1.0 / 3.0)))
         nx, ny = max(60, d * 4), max(60, d * 4)
         accel = 1.0e-5
-        
+
         cfg = ForchheimerConfig(
-            nx=nx, ny=ny, diameter=d, spacing=spacing,
-            tau=tau, accel=accel, n_steps=n_steps
+            nx=nx, ny=ny, diameter=d, spacing=spacing, tau=tau, accel=accel, n_steps=n_steps
         )
         try:
             result = run_forchheimer_flow(cfg)
             result["diameter"] = d
             results.append(result)
-            print(f"d={d}: K={result['permeability_measured']:.6e}, "
-                  f"K_ergun={result['permeability_ergun']:.6e}, "
-                  f"error={result['permeability_error_pct']:.2f}%")
+            print(
+                f"d={d}: K={result['permeability_measured']:.6e}, "
+                f"K_ergun={result['permeability_ergun']:.6e}, "
+                f"error={result['permeability_error_pct']:.2f}%"
+            )
         except Exception as e:
             print(f"Failed for d={d}: {e}")
             continue
-    
+
     # Compute relative changes
     if len(results) >= 2:
         for i in range(1, len(results)):
-            d_prev = results[i - 1]["diameter"]
-            d_curr = results[i]["diameter"]
+            d_prev = results[i - 1]["diameter"]  # noqa: F841 -- provenance-only value
+            d_curr = results[i]["diameter"]  # noqa: F841 -- provenance-only value
             K_prev = results[i - 1]["permeability_measured"]
             K_curr = results[i]["permeability_measured"]
             if K_prev > 0:
                 results[i]["K_relative_change_pct"] = abs(K_curr - K_prev) / K_prev * 100.0
             else:
-                results[i]["K_relative_change_pct"] = float('inf')
-    
+                results[i]["K_relative_change_pct"] = float("inf")
+
     return {
         "results": results,
         "diameters": diameters,

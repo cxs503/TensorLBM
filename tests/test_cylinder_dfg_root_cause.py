@@ -5,6 +5,7 @@
   RC2 网格欠分辨（D28 修正后仍 >15%，D40 修正后 <15%）；
   机器判据：最细档（D40）修正后 C_L 幅值误差 < 15%。
 """
+
 from __future__ import annotations
 
 import json

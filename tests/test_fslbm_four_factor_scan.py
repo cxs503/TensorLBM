@@ -8,10 +8,12 @@ This is a minimal smoke test that verifies the new parameters are accepted
 and the driver runs without error.
 """
 
+# ruff: noqa: I001
+
 import sys
-import os
-import json
-import numpy as np
+import os  # noqa: F401
+import json  # noqa: F401
+import numpy as np  # noqa: F401
 from pathlib import Path
 
 # Add src to path
@@ -34,7 +36,7 @@ def test_fs_config_accepts_new_params():
         cell_conversion_threshold=0.05,
         reconstruction="multi",
     )
-    
+
     assert config.cell_conversion_threshold == 0.05
     assert config.reconstruction == "multi"
     assert config.h0 == 16
@@ -44,7 +46,7 @@ def test_fs_config_accepts_new_params():
 def test_fs_config_defaults():
     """Test that FSConfig has sensible defaults."""
     config = FSConfig(h0=16)
-    
+
     assert config.cell_conversion_threshold == 1e-2
     assert config.reconstruction == "single"
     assert config.span_free_slip is True
@@ -63,9 +65,9 @@ def test_run_single_reconstruction():
         cell_conversion_threshold=0.01,
         reconstruction="single",
     )
-    
+
     result = run_fs(config, checkpoints=(0.4,))
-    
+
     assert "grid" in result
     assert "h0" in result
     assert "mass_drift_max_abs" in result
@@ -90,9 +92,9 @@ def test_run_multi_reconstruction():
         cell_conversion_threshold=0.05,
         reconstruction="multi",
     )
-    
+
     result = run_fs(config, checkpoints=(0.4,))
-    
+
     assert result["reconstruction"] == "multi"
     assert result["cell_conversion_threshold"] == 0.05
     assert "profiles" in result
@@ -100,7 +102,7 @@ def test_run_multi_reconstruction():
 
 def test_mass_conservation_coarse():
     """Test that mass drift is within acceptable bounds for coarse grid.
-    
+
     Note: Körner model has known mass drift issues at low resolution.
     The drift is expected to be < 10% for h0=16, which is acceptable for
     qualitative studies.
@@ -116,11 +118,13 @@ def test_mass_conservation_coarse():
         cell_conversion_threshold=0.01,
         reconstruction="single",
     )
-    
+
     result = run_fs(config, checkpoints=(0.4,))
-    
+
     # Mass drift should be < 10% for this grid (Körner model limitation)
-    assert result["mass_drift_max_abs"] < 0.10, f"Mass drift too large: {result['mass_drift_max_abs']}"
+    assert result["mass_drift_max_abs"] < 0.10, (
+        f"Mass drift too large: {result['mass_drift_max_abs']}"
+    )
 
 
 def test_interface_cells_count():
@@ -136,9 +140,9 @@ def test_interface_cells_count():
         cell_conversion_threshold=0.01,
         reconstruction="single",
     )
-    
+
     result = run_fs(config, checkpoints=(0.4,))
-    
+
     # Should have some interface cells
     assert result["interface_cells"] > 0
 
@@ -156,7 +160,7 @@ def test_multi_reconstruction_different_interface():
         cell_conversion_threshold=0.01,
         reconstruction="single",
     )
-    
+
     config_multi = FSConfig(
         h0=16,
         tau=0.52,
@@ -168,10 +172,10 @@ def test_multi_reconstruction_different_interface():
         cell_conversion_threshold=0.05,
         reconstruction="multi",
     )
-    
+
     result_single = run_fs(config_single, checkpoints=(0.4,))
     result_multi = run_fs(config_multi, checkpoints=(0.4,))
-    
+
     # Multi reconstruction should have different interface cell count
     # (the exact relationship depends on the implementation)
     assert result_multi["interface_cells"] != result_single["interface_cells"]
@@ -189,9 +193,9 @@ def test_reynolds_target_mode():
         cell_conversion_threshold=0.01,
         reconstruction="single",
     )
-    
+
     result = run_fs(config, checkpoints=(0.4,))
-    
+
     # Should have computed tau from reynolds_target
     assert result["reynolds"] == config.reynolds
     assert result["tau"] == config.tau_effective
@@ -200,26 +204,26 @@ def test_reynolds_target_mode():
 if __name__ == "__main__":
     test_fs_config_accepts_new_params()
     print("✓ test_fs_config_accepts_new_params passed")
-    
+
     test_fs_config_defaults()
     print("✓ test_fs_config_defaults passed")
-    
+
     test_run_single_reconstruction()
     print("✓ test_run_single_reconstruction passed")
-    
+
     test_run_multi_reconstruction()
     print("✓ test_run_multi_reconstruction passed")
-    
+
     test_mass_conservation_coarse()
     print("✓ test_mass_conservation_coarse passed")
-    
+
     test_interface_cells_count()
     print("✓ test_interface_cells_count passed")
-    
+
     test_multi_reconstruction_different_interface()
     print("✓ test_multi_reconstruction_different_interface passed")
-    
+
     test_reynolds_target_mode()
     print("✓ test_reynolds_target_mode passed")
-    
+
     print("\nAll tests passed!")

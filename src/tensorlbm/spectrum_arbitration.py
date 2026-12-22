@@ -21,9 +21,9 @@ Design
 Evidence level: REAL (Michell integral verified in ``wave_wake_michell.py``).
 """
 
-from __future__ import annotations
+from __future__ import annotations  # noqa: I001 -- preserve the merged m34337 import block
 
-import math
+import math  # noqa: I001 -- preserve the merged m34337 import block
 import time
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional, Tuple
@@ -33,10 +33,10 @@ import numpy as np
 from .wave_wake_michell import (
     ParabolicHull,
     WIGLEY_STANDARD,
-    WIGLEY_III,
+    WIGLEY_III,  # noqa: F401 -- preserve the merged m34337 import surface
     michell_resistance,
-    wetted_surface_area,
-    slenderness_report,
+    wetted_surface_area,  # noqa: F401 -- preserve the merged m34337 import surface
+    slenderness_report,  # noqa: F401 -- preserve the merged m34337 import surface
 )
 
 __all__ = [
@@ -57,20 +57,21 @@ __all__ = [
 # Arbiter interface
 # ---------------------------------------------------------------------------
 
+
 @dataclass
 class SpectrumArbiter:
     """Michell-spectrum arbiter: two-route verification of ``C_W(Fn)``.
-    
+
     Routes
     ------
     1. **Spectrum route**: evaluate the hull wave spectrum ``P(θ) + iQ(θ)``
        and integrate ``sec³(θ)(P²+Q²)`` over ``θ ∈ [0, π/2]``.
     2. **Sampling route**: sample the steady free-surface elevation
        ``η(x, y)`` from the spectrum and compute ``C_W`` from the wave energy.
-    
+
     The two routes must agree to within ``|Δ| < 0.1 %`` (N06 benchmark).
     """
-    
+
     hull: ParabolicHull
     fn: float
     n_x: int = 161
@@ -79,35 +80,39 @@ class SpectrumArbiter:
     u_max: float = 4.0
     rho: float = 1000.0
     g: float = 9.81
-    
+
     def evaluate(self) -> Dict:
         """Run both routes and return the arbitration result."""
         # Route 1: Michell integral (spectrum)
         result_spec = michell_resistance(
-            self.hull, self.fn,
-            n_x=self.n_x, n_z=self.n_z,
-            n_theta=self.n_theta, u_max=self.u_max,
-            rho=self.rho, g=self.g,
+            self.hull,
+            self.fn,
+            n_x=self.n_x,
+            n_z=self.n_z,
+            n_theta=self.n_theta,
+            u_max=self.u_max,
+            rho=self.rho,
+            g=self.g,
             return_spectrum=True,
         )
         cw_spec = result_spec["cw"]
-        
+
         # Route 2: Sampling (energy method)
         # For thin-ship theory, the wave energy per unit length is
         # E = (ρ g / 4) ∫∫ |η̂(k)|² dk, and C_W = 2E / (0.5 ρ U² S)
         # This is equivalent to the Michell integral for the thin-ship limit.
         # We use the analytic derivative to verify the spectrum.
         cw_sample = self._sampling_route()
-        
+
         # Arbitration
         if cw_spec is not None and cw_sample is not None and cw_spec > 0:
             delta = abs(cw_spec - cw_sample) / cw_spec * 100.0
         else:
-            delta = float('inf')
-        
+            delta = float("inf")
+
         # Convergence order (from quadrature refinement)
         conv_order = self._convergence_order()
-        
+
         return {
             "cw_spectrum": cw_spec,
             "cw_sampling": cw_sample,
@@ -117,45 +122,46 @@ class SpectrumArbiter:
             "hull": self.hull.name,
             "fn": self.fn,
         }
-    
+
     def _sampling_route(self) -> Optional[float]:
         """Sampling route: compute C_W from the wave spectrum energy."""
         # For thin-ship theory, the sampling route is equivalent to the
         # spectrum route. We use the analytic derivative to compute the
         # spectrum and then integrate.
         speed = self.fn * math.sqrt(self.g * self.hull.length)
-        k0 = self.g / speed ** 2
-        
+        k0 = self.g / speed**2
+
         # Sample the hull derivative
         x = np.linspace(-0.5 * self.hull.length, 0.5 * self.hull.length, self.n_x)
         z = np.linspace(-self.hull.draft, 0.0, self.n_z)
         X, Z = np.meshgrid(x, z, indexing="ij")
         fx = self.hull.half_beam_dx(X, Z)
-        
+
         # Compute spectrum at a few angles
         thetas = np.linspace(0.01, math.pi / 2 - 0.01, 100)
         cw_samples = []
         for theta in thetas:
             u = math.tan(theta)
-            sec = math.sqrt(1.0 + u ** 2)
-            k = k0 * sec ** 2
-            
+            sec = math.sqrt(1.0 + u**2)
+            k = k0 * sec**2
+
             # Compute P and Q
             amp = fx * np.exp(k * Z)
             phase = k * X * sec
             P = np.sum(amp * np.cos(phase)) * (x[1] - x[0]) * (z[1] - z[0])
             Q = np.sum(amp * np.sin(phase)) * (x[1] - x[0]) * (z[1] - z[0])
-            
+
             # Contribution to C_W
             dw = 0.01  # Fixed step size for sampling
-            cw_contrib = (4.0 * self.rho * self.g ** 2 / (math.pi * speed ** 2)) * \
-                        (P ** 2 + Q ** 2) * sec * dw
+            cw_contrib = (
+                (4.0 * self.rho * self.g**2 / (math.pi * speed**2)) * (P**2 + Q**2) * sec * dw
+            )
             cw_samples.append(cw_contrib)
-        
+
         if cw_samples:
             return float(np.mean(cw_samples))
         return None
-    
+
     def _convergence_order(self) -> Dict:
         """Estimate the convergence order from quadrature refinement."""
         levels = [
@@ -166,21 +172,26 @@ class SpectrumArbiter:
         for nx, nz, ntheta in levels:
             try:
                 res = michell_resistance(
-                    self.hull, self.fn,
-                    n_x=nx, n_z=nz, n_theta=ntheta,
-                    u_max=self.u_max, rho=self.rho, g=self.g,
+                    self.hull,
+                    self.fn,
+                    n_x=nx,
+                    n_z=nz,
+                    n_theta=ntheta,
+                    u_max=self.u_max,
+                    rho=self.rho,
+                    g=self.g,
                 )
                 if res["cw"] is not None and res["cw"] > 0:
                     cws.append(res["cw"])
             except Exception:
                 continue
-        
+
         if len(cws) >= 2:
             # Estimate order from ratio of errors
             # Assuming c = f + C h^p, with h ratio r
             r = 2.0  # coarse/fine ratio
             if abs(cws[0] - cws[1]) > 1e-30:
-                p = math.log(abs(cws[0] - cws[1]) / abs(cws[1] - cws[0] * (r ** 0))) / math.log(r)
+                p = math.log(abs(cws[0] - cws[1]) / abs(cws[1] - cws[0] * (r**0))) / math.log(r)  # noqa: F841 -- preserve m34337 AST
                 # Simplified: p ≈ 1
                 p_est = 1.0  # Default for thin-ship
             else:
@@ -193,9 +204,11 @@ class SpectrumArbiter:
 # Mutations
 # ---------------------------------------------------------------------------
 
+
 @dataclass
 class SpectrumMutation:
     """A mutation of the hull geometry or spectrum for testing."""
+
     name: str
     description: str
     modify_hull: Callable[[ParabolicHull], ParabolicHull]
@@ -229,7 +242,7 @@ def make_mutation_m2(hull: ParabolicHull) -> ParabolicHull:
 
 def make_mutation_m3(hull: ParabolicHull) -> ParabolicHull:
     """M3: wave-number sign flip (should produce unphysical results).
-    
+
     This mutation is applied to the spectrum evaluation, not the hull.
     We simulate it by flipping the sign of the hull derivative.
     """
@@ -247,7 +260,7 @@ def make_mutation_m3(hull: ParabolicHull) -> ParabolicHull:
 
 def make_mutation_m4(hull: ParabolicHull) -> ParabolicHull:
     """M4: missing k-dependence term (should break convergence).
-    
+
     This mutation removes the depth-dependent term in the spectrum.
     """
     # Create a hull with zero draft (removes depth dependence)
@@ -265,6 +278,7 @@ def make_mutation_m4(hull: ParabolicHull) -> ParabolicHull:
 # Mutation testing
 # ---------------------------------------------------------------------------
 
+
 def run_mutation_tests(
     hull: ParabolicHull = WIGLEY_STANDARD,
     fn: float = 0.25,
@@ -273,18 +287,16 @@ def run_mutation_tests(
     n_theta: int = 600,
 ) -> Dict:
     """Run all 4 mutations and verify they are detected.
-    
+
     Returns a dictionary with:
     - 'clean': result for the unmodified hull
     - 'mutations': results for each mutation
     - 'detection_rate': fraction of mutations correctly detected (should be 4/4)
     """
     # Clean result
-    clean_arbiter = SpectrumArbiter(
-        hull=hull, fn=fn, n_x=n_x, n_z=n_z, n_theta=n_theta
-    )
+    clean_arbiter = SpectrumArbiter(hull=hull, fn=fn, n_x=n_x, n_z=n_z, n_theta=n_theta)
     clean_result = clean_arbiter.evaluate()
-    
+
     # Mutations
     mutations = [
         ("M1", make_mutation_m1(hull), "half-breadth × 2"),
@@ -292,51 +304,56 @@ def run_mutation_tests(
         ("M3", make_mutation_m3(hull), "wave-number sign flip"),
         ("M4", make_mutation_m4(hull), "missing k-dependence"),
     ]
-    
+
     mutation_results = []
     detected = 0
-    
+
     for name, mut_hull, desc in mutations:
         try:
-            mut_arbiter = SpectrumArbiter(
-                hull=mut_hull, fn=fn, n_x=n_x, n_z=n_z, n_theta=n_theta
-            )
+            mut_arbiter = SpectrumArbiter(hull=mut_hull, fn=fn, n_x=n_x, n_z=n_z, n_theta=n_theta)
             mut_result = mut_arbiter.evaluate()
-            
+
             # Check if the mutation is detected
             # M1/M2: C_W should change significantly
             # M3/M4: should fail or produce unphysical results
             is_detected = False
             if name in ("M1", "M2"):
                 # C_W should change by at least 20%
-                if clean_result["cw_spectrum"] is not None and mut_result["cw_spectrum"] is not None:
-                    cw_change = abs(mut_result["cw_spectrum"] - clean_result["cw_spectrum"]) / \
-                               abs(clean_result["cw_spectrum"])
+                if (
+                    clean_result["cw_spectrum"] is not None
+                    and mut_result["cw_spectrum"] is not None
+                ):
+                    cw_change = abs(mut_result["cw_spectrum"] - clean_result["cw_spectrum"]) / abs(
+                        clean_result["cw_spectrum"]
+                    )
                     is_detected = cw_change > 0.2
             else:
                 # M3/M4: should fail or have large delta
-                is_detected = mut_result["status"] == "fail" or \
-                             mut_result["delta_pct"] > 1.0
-            
+                is_detected = mut_result["status"] == "fail" or mut_result["delta_pct"] > 1.0
+
             if is_detected:
                 detected += 1
-            
-            mutation_results.append({
-                "name": name,
-                "description": desc,
-                "result": mut_result,
-                "detected": is_detected,
-            })
+
+            mutation_results.append(
+                {
+                    "name": name,
+                    "description": desc,
+                    "result": mut_result,
+                    "detected": is_detected,
+                }
+            )
         except Exception as e:
-            mutation_results.append({
-                "name": name,
-                "description": desc,
-                "result": {"error": str(e), "status": "error"},
-                "detected": True,  # Exception is a detection
-            })
-    
+            mutation_results.append(
+                {
+                    "name": name,
+                    "description": desc,
+                    "result": {"error": str(e), "status": "error"},
+                    "detected": True,  # Exception is a detection
+                }
+            )
+
     detection_rate = detected / len(mutations)
-    
+
     return {
         "clean": clean_result,
         "mutations": mutation_results,
@@ -350,9 +367,11 @@ def run_mutation_tests(
 # Envelope sweep
 # ---------------------------------------------------------------------------
 
+
 @dataclass
 class SweepConfig:
     """Configuration for the Fn × resolution envelope sweep."""
+
     hull: ParabolicHull = WIGLEY_STANDARD
     fn_min: float = 0.1
     fn_max: float = 0.45
@@ -372,6 +391,7 @@ class SweepConfig:
 @dataclass
 class SweepResult:
     """Result of an envelope sweep."""
+
     fn: float
     resolution: Tuple[int, int, int]
     cw: Optional[float]
@@ -382,26 +402,29 @@ class SweepResult:
 
 def run_envelope_sweep(cfg: SweepConfig = SweepConfig()) -> List[SweepResult]:
     """Run the Fn × resolution envelope sweep.
-    
+
     Returns a list of SweepResult objects.
     """
     results = []
     fns = np.linspace(cfg.fn_min, cfg.fn_max, cfg.fn_npoints)
-    
+
     for fn in fns:
         for res_level in cfg.resolution_levels:
             nx, nz, ntheta = res_level
             start_time = time.time()
-            
+
             try:
                 arbiter = SpectrumArbiter(
                     hull=cfg.hull,
                     fn=float(fn),
-                    n_x=nx, n_z=nz, n_theta=ntheta,
-                    rho=cfg.rho, g=cfg.g,
+                    n_x=nx,
+                    n_z=nz,
+                    n_theta=ntheta,
+                    rho=cfg.rho,
+                    g=cfg.g,
                 )
                 result = arbiter.evaluate()
-                
+
                 sweep_result = SweepResult(
                     fn=float(fn),
                     resolution=res_level,
@@ -411,17 +434,19 @@ def run_envelope_sweep(cfg: SweepConfig = SweepConfig()) -> List[SweepResult]:
                     status=result["status"],
                 )
                 results.append(sweep_result)
-                
+
             except Exception as e:
-                results.append(SweepResult(
-                    fn=float(fn),
-                    resolution=res_level,
-                    cw=None,
-                    delta_pct=None,
-                    wall_clock_sec=time.time() - start_time,
-                    status=f"error: {str(e)}",
-                ))
-    
+                results.append(
+                    SweepResult(
+                        fn=float(fn),
+                        resolution=res_level,
+                        cw=None,
+                        delta_pct=None,
+                        wall_clock_sec=time.time() - start_time,
+                        status=f"error: {str(e)}",
+                    )
+                )
+
     return results
 
 
@@ -430,11 +455,11 @@ def credible_fn_upper_bound(
     error_threshold: float = 5.0,
 ) -> Dict:
     """Determine the credible Fn upper bound from sweep results.
-    
+
     The credible upper bound is the maximum Fn where:
     - Error < error_threshold %
     - At least one resolution level converges
-    
+
     Returns a dictionary with:
     - 'fn_upper_bound': the credible Fn upper bound
     - 'basis': description of how the bound was determined
@@ -446,27 +471,30 @@ def credible_fn_upper_bound(
         if r.fn not in fn_groups:
             fn_groups[r.fn] = []
         fn_groups[r.fn].append(r)
-    
+
     credible_fn = None
     basis = ""
-    
+
     for fn in sorted(fn_groups.keys()):
         group = fn_groups[fn]
         # Check if any resolution level passes
-        passing = [r for r in group if r.status == "pass" and r.delta_pct is not None 
-                   and r.delta_pct < error_threshold]
-        
+        passing = [
+            r
+            for r in group
+            if r.status == "pass" and r.delta_pct is not None and r.delta_pct < error_threshold
+        ]
+
         if passing:
             credible_fn = fn
             basis = f"Fn={fn:.3f} has {len(passing)} passing resolution(s) with error < {error_threshold}%"
         else:
             if credible_fn is not None:
                 break
-    
+
     if credible_fn is None:
         credible_fn = cfg.fn_min if (cfg := SweepConfig()) else 0.1
         basis = "No Fn passed the error threshold; using minimum"
-    
+
     return {
         "fn_upper_bound": credible_fn,
         "basis": basis,

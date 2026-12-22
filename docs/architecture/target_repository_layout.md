@@ -6,6 +6,20 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m34305 KBC3 root-recovery ledger](migrations/m34305-kbc3-root-recovery-2026-12-22.json)
+records the concurrent PR #3695 gate breach that reintroduced a top-level
+`data/` directory and root campaign runner. The full KBC3 submission is
+preserved byte-for-byte under `development/` because the runner uses the legacy
+nested import namespace, its source loader already pointed to a different
+missing path, and the reference table contains placeholder-like provenance
+hashes. The concurrent IBM-sphere delivery from #3696 is likewise preserved
+there because it contains an undefined runtime name. Neither bundle is formal
+source or scientific evidence; reference provenance, functional repairs and
+real campaign replays remain explicit blockers. The companion
+[m34337 lint ledger](migrations/m34337-lint-recovery-2026-12-22.json) records an
+executable-AST-equivalent formatting recovery for #3694 without claiming a
+scientific rerun.
+
 The [p388w3-n10 runner placement ledger](migrations/p388w3-n10-two-level-runner-placement-2026-12-22.json)
 places the newly merged formal two-level-refinement gate runner with its
 Benchmark owner instead of extending the legacy `scripts/` root. The runner's
