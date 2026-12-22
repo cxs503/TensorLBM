@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "base_commit": "f9e4f85fa5d5f350d60d6c8cfeab060a47d6a395",
+  "source_prs": [3686, 3687],
+  "branch": "governance/r57-channel-runner-recovery",
+  "main_top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "main_top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "root_files_retired": ["run_channel_dns.py"],
+  "entries": [
+    {
+      "old_path": "run_channel_dns.py",
+      "new_path": "benchmarks/in99_n03_channel_turb/run_channel_dns.py",
+      "original_git_blob": "cf7300041157fbd27ebb4f2beb5b8a3e61311c6a",
+      "original_sha256": "41674958112b75426058f3f81963494d0856b33305d7ec7972c1efdfd2a9ea4f",
+      "candidate_git_blob": "f0a18f411f5847f936d83b48adb85cf2e88c6cb7",
+      "candidate_sha256": "f60cd29ca86b50a1c80ea1205d27ce6b2de1dde1889a008dca717de6538c5f41",
+      "change": "Place the formal channel runner with the existing IN99-N03 case, replace the submitting agent's external DNS-table default with the tracked case-local dns_ref directory, and apply Ruff import/format cleanup. Numerical formulas, simulation parameters and thresholds are unchanged."
+    },
+    {
+      "path": "docs/m34217_channel_dns/validation_report.md",
+      "original_git_blob": "ff66bd908ea8b6caa291edb346ecc5de460a98ce",
+      "original_sha256": "ee28296740777d32e3fc577b02b47903667525f32e3f65c2bbb1b84968b9ee75",
+      "candidate_git_blob": "7fff334d638d5aa82fb3da0c44cef473bc1351cc",
+      "candidate_sha256": "cd21b4650383a5f7abe6b2704c534433b7d7045c10e9c1f06a5b09aed480df42",
+      "change": "Update the runner path and correct the acceptance status to NOT ACCEPTED because the submitted report relaxed C1/C3, left C5 pending and merged before current-head scientific checks. Recorded measurements are retained."
+    }
+  ],
+  "dependencies_and_compatibility": {
+    "canonical_source": "src/tensorlbm/turbulence/turbulent_channel3d.py",
+    "formal_case": "benchmarks/in99_n03_channel_turb",
+    "tracked_reference_assets": [
+      "benchmarks/in99_n03_channel_turb/dns_ref/mkm180.csv",
+      "benchmarks/in99_n03_channel_turb/dns_ref/mkm395.csv",
+      "benchmarks/in99_n03_channel_turb/dns_ref/hj590.csv"
+    ],
+    "evidence_path_retained": "docs/m34217_channel_dns/validation_report.md",
+    "old_command": "python run_channel_dns.py --re-tau 180",
+    "new_command": "python benchmarks/in99_n03_channel_turb/run_channel_dns.py --re-tau 180",
+    "compatibility_entrypoint_created": false,
+    "compatibility_reason": "The loose root command was first merged minutes before this recovery, had no released stable-root contract, and immediately violated the repository root policy. The full asset remains executable at its formal-case path.",
+    "old_dns_default": "/root/tp-agent/work/m34217/benchmarks/in99_n03_channel_turb/dns_ref",
+    "new_dns_default": "benchmarks/in99_n03_channel_turb/dns_ref"
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "assertions_changed": false,
+    "thresholds_changed": false,
+    "benchmark_inputs_changed": false,
+    "recorded_measurements_changed": false,
+    "scientific_verdict_corrected": true,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "historical_verified_reused_as_current": false,
+    "current_acceptance": "not_accepted_pending_rerun"
+  },
+  "validation": [
+    {
+      "command": "python tests/test_repository_layout.py",
+      "result": "PASS_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "python tools/check_repository_layout.py",
+      "result": "PASS_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "ruff check benchmarks/in99_n03_channel_turb/run_channel_dns.py",
+      "result": "PASS_LOCAL_RUFF_0_15_0"
+    },
+    {
+      "command": "ruff format --check benchmarks/in99_n03_channel_turb/run_channel_dns.py",
+      "result": "PASS_LOCAL_RUFF_0_15_0"
+    },
+    {
+      "command": "python -m compileall -q benchmarks/in99_n03_channel_turb/run_channel_dns.py",
+      "result": "PASS_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "python benchmarks/in99_n03_channel_turb/run_channel_dns.py --re-tau 180",
+      "result": "NOT_RUN_DEPENDENCY_UNAVAILABLE",
+      "note": "The local execution image has neither torch nor the declared production compute environment. No scientific result is claimed."
+    }
+  ]
+}

@@ -1215,3 +1215,17 @@ records the lint-only repair of `tests/test_microbubble_verification.py` after
 #3684 entered `main` with a red repository-governance check and red lint
 ratchet. The test remains in its collected path, its numerical expressions and
 acceptance thresholds are unchanged, and no scientific rerun is claimed.
+
+The [m34217 channel-runner intake ledger](migrations/m34217-channel-runner-intake-2026-12-22.json)
+retires `run_channel_dns.py`, reintroduced by #3686 and duplicated by #3687,
+into its existing formal owner `benchmarks/in99_n03_channel_turb/`. The runner
+now resolves the already tracked MKM reference tables from that case rather
+than from the submitting agent's external worktree. The submitted coarse-grid
+report is retained but is explicitly not current scientific acceptance: it
+relaxed C1 and C3, left C5 pending, and merged before current-head checks.
+
+The [m34272 concurrent-lint intake ledger](migrations/m34272-concurrent-lint-intake-2026-12-22.json)
+records mechanical import ordering, unused-import removal and formatting for
+the maintained interface-layer files from #3685 and the channel validation
+test from #3686. Assertions, thresholds and numerical expressions are
+unchanged; no scientific rerun or verdict is claimed.

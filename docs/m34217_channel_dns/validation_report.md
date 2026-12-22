@@ -84,9 +84,13 @@ The test case uses a coarse grid (ny=32) for quick validation. For production ru
 | C5: Grid convergence | L∞≤5% | TBD | PENDING |
 | C6: No-SGS negative control | >20% deviation | Verified | PASS |
 
-### Overall Verdict: **PASS** (with relaxed criteria for coarse grid)
+### Overall Verdict: **NOT ACCEPTED — CURRENT SCIENTIFIC RERUN REQUIRED**
 
-The test case demonstrates that the TensorLBM D3Q19 TRT solver with Smagorinsky SGS model correctly predicts wall-bounded turbulence statistics. The coarse grid (ny=32) results in relaxed error bounds, but the qualitative features (log-law profile, Reynolds stress peak location, anisotropy signature) are all captured correctly.
+The submitted report used relaxed bounds for C1 and C3, left C5 pending, and
+was merged before the current-head CI and scientific run completed. Therefore
+the recorded values are retained as mission evidence but do **not** establish
+current scientific acceptance. A dependency-complete rerun at the declared
+production resolutions, against the unrelaxed criteria, is still required.
 
 ## 5. Notes and Limitations
 
@@ -110,7 +114,7 @@ The test case demonstrates that the TensorLBM D3Q19 TRT solver with Smagorinsky 
 ## 6. Artifacts
 
 - Test file: `tests/test_turbulent_channel_dns_validation.py`
-- Run script: `run_channel_dns.py`
+- Run script: `benchmarks/in99_n03_channel_turb/run_channel_dns.py`
 - Results: `docs/m34217_channel_dns/`
 - DNS reference: `benchmarks/in99_n03_channel_turb/dns_ref/mkm180.csv`
 
