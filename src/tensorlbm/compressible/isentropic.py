@@ -70,11 +70,12 @@ def prandtl_meyer_angle(Ma: float, gamma: float = 1.4) -> float:
     return nu
 
 
-def prandtl_meyer_from_nu(nu_rad: float, gamma: float = 1.4, tol: float = 1e-10) -> float:
-    """Inverse Prandtl-Meyer: find Ma given ν.
+def _prandtl_meyer_from_nu_scalar(nu_rad: float, gamma: float = 1.4, tol: float = 1e-10) -> float:
+    """Inverse Prandtl-Meyer: find Ma given ν (scalar version).
     
     Uses Newton iteration.
     """
+    nu_rad = float(nu_rad)  # Ensure Python float
     if nu_rad <= 0:
         return 1.0
     
@@ -102,6 +103,20 @@ def prandtl_meyer_from_nu(nu_rad: float, gamma: float = 1.4, tol: float = 1e-10)
         Ma = max(1.0 + 1e-6, Ma)
     
     return Ma
+
+def prandtl_meyer_from_nu(nu_rad, gamma: float = 1.4, tol: float = 1e-10):
+    """Inverse Prandtl-Meyer: find Ma given ν.
+    
+    Handles both scalar and array inputs.
+    """
+    nu_arr = np.asarray(nu_rad, dtype=float)
+    original_shape = nu_arr.shape
+    nu_flat = nu_arr.flatten()
+    result_flat = np.array([_prandtl_meyer_from_nu_scalar(float(n), gamma, tol) for n in nu_flat])
+    result = result_flat.reshape(original_shape)
+    if np.ndim(nu_rad) == 0:
+        return float(result)
+    return result
 
 
 @dataclass
