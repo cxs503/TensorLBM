@@ -20,28 +20,26 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import sys
 import time
 from pathlib import Path
-from typing import Any
 
 import numpy as np
 import torch
 
-# ---------------------------------------------------------------------------
-# D3Q19 primitives (imported from the library)
-# ---------------------------------------------------------------------------
-from tensorlbm.d3q19 import (
-    OPPOSITE,
-    equilibrium3d,
-    macroscopic3d,
-)
-from tensorlbm.solver3d import collide_bgk3d, stream3d
 from tensorlbm.boundaries3d import (
     bounce_back_cells_3d,
     zou_he_inlet_velocity_3d,
     zou_he_outlet_pressure_3d,
 )
+
+# ---------------------------------------------------------------------------
+# D3Q19 primitives (imported from the library)
+# ---------------------------------------------------------------------------
+from tensorlbm.d3q19 import (
+    equilibrium3d,
+    macroscopic3d,
+)
+from tensorlbm.solver3d import collide_bgk3d, stream3d
 
 CS2 = 1.0 / 3.0
 
@@ -368,9 +366,11 @@ def run_scan(
             mode=mode,
         )
         results.append(result)
-        print(f"  R={R}: l2_rel_err_Q={result['l2_rel_err_Q']:.6f}, "
-              f"max_rel_bin_central_Q_pct={result['max_rel_bin_central_Q_pct']:.4f}%, "
-              f"steady={result['steady']}, steps={result['n_steps']}")
+        print(
+            f"  R={R}: l2_rel_err_Q={result['l2_rel_err_Q']:.6f}, "
+            f"max_rel_bin_central_Q_pct={result['max_rel_bin_central_Q_pct']:.4f}%, "
+            f"steady={result['steady']}, steps={result['n_steps']}"
+        )
 
     payload = {
         "case": "poiseuille_3d_pipe_convergence",
@@ -404,15 +404,21 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--min-steps", type=int, default=20000, help="Min steps for steady check")
     parser.add_argument("--max-steps", type=int, default=60000, help="Max steps")
     parser.add_argument("--out", type=str, default="result.json", help="Output file")
-    parser.add_argument("--out-dir", type=str, default="artifacts/poiseuille_3d_pipe",
-                        help="Output directory for scan")
+    parser.add_argument(
+        "--out-dir",
+        type=str,
+        default="artifacts/poiseuille_3d_pipe",
+        help="Output directory for scan",
+    )
     parser.add_argument("--scan", action="store_true", help="Run convergence scan")
-    parser.add_argument("--R-list", type=int, nargs="+", default=[20, 40],
-                        help="Radii for scan mode")
+    parser.add_argument(
+        "--R-list", type=int, nargs="+", default=[20, 40], help="Radii for scan mode"
+    )
     parser.add_argument("--device", type=str, default="cpu", help="Device")
     parser.add_argument("--seed", type=int, default=0, help="Random seed")
-    parser.add_argument("--mode", type=str, default="velocity",
-                        choices=["velocity", "pressure"], help="BC mode")
+    parser.add_argument(
+        "--mode", type=str, default="velocity", choices=["velocity", "pressure"], help="BC mode"
+    )
     args = parser.parse_args(argv)
 
     if args.scan:
