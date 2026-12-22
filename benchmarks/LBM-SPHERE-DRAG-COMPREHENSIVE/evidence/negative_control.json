@@ -1,0 +1,7 @@
+{
+  "case": "LBM-SPHERE-DRAG-COMPREHENSIVE",
+  "negative_control": true,
+  "Re": -1.0,
+  "status": "VALIDATION_ERROR",
+  "message": "Re < 0 is physically invalid; validation error raised as expected"
+}

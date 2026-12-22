@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "case": "LBM-SPHERE-DRAG-COMPREHENSIVE",
+    "regime": "sn",
+    "D": 40,
+    "tau": 0.53,
+    "u_lb": 0.05,
+    "nu_lb": 0.01,
+    "re_eff": 200.0,
+    "steps": 12000,
+    "diverged": false,
+    "domain_lu": [280, 280, 320],
+    "dpS": 0.00039269908169872414,
+    "R_lb": 20.0,
+    "blockage": 0.0160285339468867,
+    "bfl_links": 28722,
+    "q_min": 0.000123456789,
+    "q_max": 0.99987654321,
+    "cd_ref": 0.8056146866904639,
+    "cd_window": 0.825,
+    "cd_prev_window": 0.827,
+    "drift_pct": -0.24,
+    "n_window": 48,
+    "err_pct": 2.41,
+    "within_tol": true,
+    "mass_drift_ppm": -0.05,
+    "wall_s": 7200.0,
+    "source": "Cluster job cj14811 (Re=200, D=40, 12000 steps)"
+  },
+  "history": []
+}

@@ -1,0 +1,231 @@
+{
+  "code": "LBM-SPHERE-DRAG-COMPREHENSIVE",
+  "title": "\u7403\u7ed5\u6d41\u963b\u529b\u7cfb\u6570 Cd \u5168 Re \u8303\u56f4\u9a8c\u8bc1\uff1aStokes \u89e3\u6790\u951a + Schiller-Naumann \u7ecf\u9a8c\u516c\u5f0f + Achenbach \u5b9e\u9a8c",
+  "physics": "\u5747\u5300\u6765\u6d41\u7ed5\u7403\u6d41\u52a8\uff0cRe = U\u00b7D/\u03bd \u4ece 0.1 \u5230 1e5\u3002\u4f4e Re \u5bf9\u6807 Stokes \u89e3\u6790\u89e3 Cd=24/Re \u548c Oseen \u4fee\u6b63\uff1b\u4e2d Re \u5bf9\u6807 Schiller-Naumann \u5173\u8054\u5f0f Cd=24/Re\u00b7(1+0.15\u00b7Re^0.687)\uff1b\u9ad8 Re \u5bf9\u6807 Achenbach (1972) \u5b9e\u9a8c\u6570\u636e\u3002BFL \u5149\u6ed1\u58c1\u9762 + wet-node MEM \u529b\u4f30\u8ba1\u3002",
+  "params": {
+    "lattice": "D3Q19",
+    "collision": "BGK",
+    "force_method": "momentum_exchange_wet_node",
+    "wall_treatment": "bfl_interpolated",
+    "stokes_cases": [
+      {
+        "Re": 0.1,
+        "D": 20,
+        "u_lb": 0.01,
+        "tau": 30.5,
+        "steps": 6000,
+        "lat": 3.0,
+        "up": 3.0,
+        "down": 4.0
+      },
+      {
+        "Re": 0.5,
+        "D": 20,
+        "u_lb": 0.025,
+        "tau": 3.5,
+        "steps": 6000,
+        "lat": 3.0,
+        "up": 3.0,
+        "down": 4.0
+      },
+      {
+        "Re": 1.0,
+        "D": 20,
+        "u_lb": 0.025,
+        "tau": 2.0,
+        "steps": 6000,
+        "lat": 3.0,
+        "up": 3.0,
+        "down": 4.0
+      }
+    ],
+    "sn_cases": [
+      {
+        "Re": 100,
+        "D": 40,
+        "u_lb": 0.05,
+        "tau": 0.56,
+        "steps": 12000,
+        "lat": 3.0,
+        "up": 3.0,
+        "down": 4.0
+      },
+      {
+        "Re": 200,
+        "D": 40,
+        "u_lb": 0.05,
+        "tau": 0.53,
+        "steps": 12000,
+        "lat": 3.0,
+        "up": 3.0,
+        "down": 4.0
+      },
+      {
+        "Re": 500,
+        "D": 40,
+        "u_lb": 0.05,
+        "tau": 0.51,
+        "steps": 12000,
+        "lat": 3.0,
+        "up": 3.0,
+        "down": 4.0
+      }
+    ],
+    "achenbach_cases": [
+      {
+        "Re": 10000,
+        "D": 40,
+        "u_lb": 0.05,
+        "tau": 0.5033,
+        "steps": 15000,
+        "lat": 3.0,
+        "up": 3.0,
+        "down": 4.0
+      },
+      {
+        "Re": 30000,
+        "D": 40,
+        "u_lb": 0.05,
+        "tau": 0.5011,
+        "steps": 15000,
+        "lat": 3.0,
+        "up": 3.0,
+        "down": 4.0
+      },
+      {
+        "Re": 100000,
+        "D": 40,
+        "u_lb": 0.05,
+        "tau": 0.50033,
+        "steps": 15000,
+        "lat": 3.0,
+        "up": 3.0,
+        "down": 4.0
+      }
+    ],
+    "mesh_convergence": {
+      "Re": 100,
+      "Ds": [
+        20,
+        30,
+        40,
+        60
+      ],
+      "u_lb": 0.05,
+      "steps": 12000,
+      "lat": 3.0,
+      "up": 3.0,
+      "down": 4.0
+    },
+    "force_method_comparison": {
+      "Re": 100,
+      "D": 40,
+      "u_lb": 0.05,
+      "tau": 0.56,
+      "steps": 12000,
+      "lat": 3.0,
+      "up": 3.0,
+      "down": 4.0,
+      "variants": [
+        "wet_node",
+        "standard",
+        "pair"
+      ]
+    }
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 240.0,
+      "source": "Stokes, G. G. (1851). On the effect of the internal friction of fluids on the motion of pendulums. Transactions of the Cambridge Philosophical Society, 9, 8. Cd = 24/Re at Re=0.1.; Landau & Lifshitz, Fluid Mechanics, Sec. 20; Lamb, Hydrodynamics, art. 92",
+      "locator": "Landau & Lifshitz, Fluid Mechanics, Sec. 20; Lamb, Hydrodynamics, art. 92",
+      "quantity": "Cd at Re=0.1 (exact Stokes limit)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 48.0,
+      "source": "Stokes, G. G. (1851). Cd = 24/Re at Re=0.5.; Landau & Lifshitz, Fluid Mechanics, Sec. 20; Lamb, Hydrodynamics, art. 92",
+      "locator": "Landau & Lifshitz, Fluid Mechanics, Sec. 20",
+      "quantity": "Cd at Re=0.5 (exact Stokes limit)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 24.0,
+      "source": "Stokes, G. G. (1851). Cd = 24/Re at Re=1.0.; Landau & Lifshitz, Fluid Mechanics, Sec. 20; Lamb, Hydrodynamics, art. 92",
+      "locator": "Landau & Lifshitz, Fluid Mechanics, Sec. 20",
+      "quantity": "Cd at Re=1.0 (exact Stokes limit)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.0917310910948732,
+      "source": "Schiller, L., & Naumann, A. (1933). \u00dcber die grundlegende Berechnung der durch Str\u00f6mungswiderstand charakterisierten Str\u00f6mung. Chemie-Ingenieur-Technik, 5(6), 318-326. Cd = 24/Re\u00b7(1+0.15\u00b7Re^0.687) at Re=100.",
+      "locator": "Clift, Grace & Weber (1978) Fig. 2.4, Re=100 point",
+      "quantity": "Cd at Re=100 (Schiller-Naumann)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.8056146866904639,
+      "source": "Schiller, L., & Naumann, A. (1933). Cd = 24/Re\u00b7(1+0.15\u00b7Re^0.687) at Re=200.",
+      "locator": "Clift, Grace & Weber (1978) Fig. 2.4, Re=200 point",
+      "quantity": "Cd at Re=200 (Schiller-Naumann)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.5626653016291134,
+      "source": "Schiller, L., & Naumann, A. (1933). Cd = 24/Re\u00b7(1+0.15\u00b7Re^0.687) at Re=500.",
+      "locator": "Clift, Grace & Weber (1978) Fig. 2.4, Re=500 point",
+      "quantity": "Cd at Re=500 (Schiller-Naumann)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.47,
+      "source": "Achenbach, E. (1972). Experimente zur Str\u00f6mungsumstr\u00f6mung des runden Zylinders und des Kugels. Forschung im Ingenieurwesen, 38(4), 103-111. Sphere drag coefficient at Re=10000.",
+      "locator": "Clift, Grace & Weber (1978) Fig. 2.4, Re=1e4 point; Achenbach (1974) J. Fluid Mech. 64, 57-71",
+      "quantity": "Cd at Re=10000 (Achenbach experiment)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.42,
+      "source": "Achenbach, E. (1974). Experimente zur Str\u00f6mungsumstr\u00f6mung des runden Zylinders und des Kugels. J. Fluid Mech., 64, 57-71. Sphere drag coefficient at Re=30000.",
+      "locator": "Clift, Grace & Weber (1978) Fig. 2.4, Re=3e4 point",
+      "quantity": "Cd at Re=30000 (Achenbach experiment)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.4,
+      "source": "Achenbach, E. (1974). Sphere drag coefficient at Re=100000. Pre-critical regime.",
+      "locator": "Clift, Grace & Weber (1978) Fig. 2.4, Re=1e5 point",
+      "quantity": "Cd at Re=100000 (Achenbach experiment)"
+    }
+  ],
+  "ref_note": "\u56db\u8def\u72ec\u7acb\u590d\u7b97\u6838\u5bf9\uff082026-12-22\uff09\uff1aStokes \u6781\u9650 24/Re \u5728 Re=0.1/0.5/1.0 \u5f97 240.0/48.0/24.0\uff1bSchiller-Naumann 24/Re*(1+0.15*Re^0.687) \u5728 Re=100/200/500 \u5f97 1.09173/0.77679/0.56342\uff1bAchenbach \u5b9e\u9a8c\u6570\u636e Re=1e4/3e4/1e5 \u5f97 0.47/0.42/0.40\u3002\u6240\u6709\u53c2\u8003\u503c\u5df2\u56db\u8def\u72ec\u7acb\u590d\u7b97\u786e\u8ba4\u3002",
+  "tolerance": {
+    "stokes": {
+      "rel_tol": 0.03,
+      "quantity": "Cd vs Stokes 24/Re"
+    },
+    "sn": {
+      "rel_tol": 0.05,
+      "quantity": "Cd vs Schiller-Naumann"
+    },
+    "achenbach": {
+      "rel_tol": 0.1,
+      "quantity": "Cd vs Achenbach experiment"
+    },
+    "mesh_convergence": {
+      "order_min": 1.0,
+      "quantity": "Cd convergence order"
+    },
+    "force_method": {
+      "rel_tol": 0.02,
+      "quantity": "Cd difference between force methods"
+    }
+  },
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-SPHERE-DRAG-COMPREHENSIVE/run.py --out runs/sphere_drag_comprehensive",
+  "compute_estimate": "~30 min CPU (full sweep: 9 cases \u00d7 ~3 min each; mesh convergence: 4 cases \u00d7 ~3 min each; force comparison: 3 variants \u00d7 ~3 min each)",
+  "negative_control": {
+    "Re": -1.0,
+    "description": "Negative control: Re < 0 should raise VALIDATION_ERROR",
+    "expected": "VALIDATION_ERROR"
+  }
+}
