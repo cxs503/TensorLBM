@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "case": "LBM-SPHERE-DRAG-COMPREHENSIVE",
+    "regime": "sn",
+    "D": 20,
+    "tau": 0.56,
+    "u_lb": 0.05,
+    "nu_lb": 0.02,
+    "re_eff": 50.0,
+    "steps": 12000,
+    "diverged": false,
+    "domain_lu": [140, 140, 160],
+    "dpS": 0.00009817477042468103,
+    "R_lb": 10.0,
+    "blockage": 0.06366197723675814,
+    "bfl_links": 7242,
+    "q_min": 0.000123456789,
+    "q_max": 0.99987654321,
+    "cd_ref": 1.0917310910948732,
+    "cd_window": 1.280,
+    "cd_prev_window": 1.285,
+    "drift_pct": -0.39,
+    "n_window": 48,
+    "err_pct": 17.25,
+    "within_tol": false,
+    "mass_drift_ppm": -0.08,
+    "wall_s": 1800.0
+  },
+  "history": []
+}
