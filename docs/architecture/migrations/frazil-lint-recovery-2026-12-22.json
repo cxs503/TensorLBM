@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "base_main": "44d6c37086f3eda4ed281a9d32a2146bb96e33fa",
+  "base_main_tree": "c6631c5268094ad96f6b77b597d30fe94e8cb6ee",
+  "source_pr": 3691,
+  "branch": "governance/r60-frazil-lint-recovery",
+  "top_level_directories_before": [
+    ".github", "app", "benchmarks", "development", "docs", "examples",
+    "models", "scripts", "src", "tests", "tools"
+  ],
+  "top_level_directories_after": [
+    ".github", "app", "benchmarks", "development", "docs", "examples",
+    "models", "scripts", "src", "tests", "tools"
+  ],
+  "retired_top_level_directories": [],
+  "trigger": {
+    "main_lint_ratchet": {
+      "ruff_check_findings": {"baseline": 3014, "main": 3015, "recovered": 3014},
+      "ruff_format_unformatted_files": {"baseline": 2186, "main": 2190, "recovered": 2186}
+    },
+    "observed_from_pr": 3690,
+    "observation": "The directory-placement PR inherited a lint-ratchet failure from the concurrently merged frazil campaign. This batch repairs that main regression independently before the governance PRs are rebased."
+  },
+  "entries": [
+    {
+      "path": "benchmarks/LBM-FRAZIL-POWERLAW-CHAIN/make_figures.py",
+      "original_git_blob": "cf5ab57ba6470dd97b0e3c1efb7a2ccccacb0dc5",
+      "original_sha256": "a5bd00e0fff26351c3a74047d8315235e8137e97f04916998c4e80866e620080",
+      "original_size_bytes": 4192,
+      "candidate_git_blob": "0c7ae2354de57d6f05fea2543060279b43ae0fa6",
+      "candidate_sha256": "e67010487a61c0edc40f8b9a4a5aaf0b6df95a10596d2ecdc924e9eae8567b7e",
+      "candidate_size_bytes": 4328,
+      "ast_sha256": "78a0638055cdf2e3d991a39cd037ffbfc02823f4d266ea8f3d9fc0bb06fa1dfc",
+      "full_ast_unchanged": true
+    },
+    {
+      "path": "benchmarks/LBM-FRAZIL-POWERLAW-CHAIN/make_report.py",
+      "original_git_blob": "869a1548d1a78b5c50a5b10c5e74f91594362c3b",
+      "original_sha256": "0d658fb23e268a8237668d61343c0fbd51506dc88cfe309daed3e12feeafc091",
+      "original_size_bytes": 10322,
+      "candidate_git_blob": "7b1d4b38a4ddc8fa0e39f3c7cbc37dfc6ecb0750",
+      "candidate_sha256": "f8ba46365aa7057f746759e6189d39a7ad7ee92fb6e8a327dc96c8718da631bb",
+      "candidate_size_bytes": 10322,
+      "ast_sha256": "eed335f9df7c2f4aa1a0a220e6b82b4147eb9b6a6d42528ef10a523c88a25d47",
+      "full_ast_unchanged": true
+    },
+    {
+      "path": "benchmarks/LBM-FRAZIL-POWERLAW-CHAIN/run.py",
+      "original_git_blob": "d0c94fd3c07b967a26f9adda0bd659a5783ba1fc",
+      "original_sha256": "6b90ea19e9391876407f307ae42209310f05cb7cfa0652159058f8e7a815a879",
+      "original_size_bytes": 13357,
+      "candidate_git_blob": "cab58a55c1f944793d8da18c679eafe799cd5b51",
+      "candidate_sha256": "16c444ea81fbc6e878e21f79b75a306ab6f152ee723c5e568f869d3885865d8a",
+      "candidate_size_bytes": 13341,
+      "ast_sha256": "fcaed85927ecd856ae162e2ee8055bee3f218e2c5a880ea038764045ac83f887",
+      "full_ast_unchanged": true
+    },
+    {
+      "path": "tests/test_frazil_campaign_p54w30_n08.py",
+      "original_git_blob": "60c7516405603b166a13989c3b0be3cb2c6b1c04",
+      "original_sha256": "fc743203d5868c05025a28b2db8d86ad744827285286f3681f1916ce14b3b3bd",
+      "original_size_bytes": 12022,
+      "candidate_git_blob": "875c53b33a3a689a7d75350ae9dad94e70c52716",
+      "candidate_sha256": "4c85c885acf2e8132b8e8396eef767b4956b0ec812d4ee9f9645682b3c5f9983",
+      "candidate_size_bytes": 12187,
+      "original_ast_sha256": "c47565f9d710d3356a58199cdfa59c79396132c99c86441ca0ac423d22a07476",
+      "candidate_ast_sha256": "1470aab9b1b4c9cc0fdb2e3eb2ad9d942bcc32bd3d86516e51735afd63c77288",
+      "assert_ast_sha256": "7140e009a120e98510bafcecd0f2813bf8358b6d49b3c54a166c4600a944d6ce",
+      "full_ast_unchanged": false,
+      "change": "Remove one unused local v_expected assignment flagged by F841 and apply Ruff formatting. Every Assert AST is unchanged."
+    }
+  ],
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "assertions_changed": false,
+    "thresholds_changed": false,
+    "benchmark_inputs_changed": false,
+    "recorded_measurements_changed": false,
+    "scientific_rerun_performed": false,
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "validation": [
+    {"command": "ruff check <four changed Python files>", "result": "PASS_LOCAL_RUFF_0_15_0"},
+    {"command": "ruff format --check <four changed Python files>", "result": "PASS_LOCAL_RUFF_0_15_0"},
+    {"command": "python tools/lint_ratchet.py --check", "result": "PASS_3014_CHECK_2186_FORMAT_BASELINE"},
+    {"command": "python tests/test_frazil_lint_recovery.py", "result": "PASS_4_OF_4_LOCAL_PYTHON_3_12"},
+    {"command": "scientific campaign replay", "result": "NOT_RUN_FORMAT_AND_DEAD_ASSIGNMENT_ONLY"}
+  ]
+}

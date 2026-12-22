@@ -61,10 +61,21 @@ from tensorlbm.frazil_suspension import (  # noqa: E402
 )
 
 # LBM settings identical to benchmarks/LBM-FRAZIL-POWERLAW-CHAIN/case.json
-POISEUILLE = dict(H=24, nx=8, u_ref=0.03, nu_ref=0.2, nu_max=3.0,
-                  max_steps=8000, tol=1e-5, avg_steps=100, closure="neq", init="rest")
-COLUMN = dict(c0=0.2, v_s0=0.08, exponent=3.5, H=48, nx=1,
-              max_steps=4000, check_every=10, travel_cells=4.0)
+POISEUILLE = dict(
+    H=24,
+    nx=8,
+    u_ref=0.03,
+    nu_ref=0.2,
+    nu_max=3.0,
+    max_steps=8000,
+    tol=1e-5,
+    avg_steps=100,
+    closure="neq",
+    init="rest",
+)
+COLUMN = dict(
+    c0=0.2, v_s0=0.08, exponent=3.5, H=48, nx=1, max_steps=4000, check_every=10, travel_cells=4.0
+)
 
 
 def _kd_ref(c_v: float) -> float:
@@ -83,10 +94,17 @@ def _run_poiseuille(n: float) -> dict:
     K = POISEUILLE["nu_ref"] * gamma_wall ** (1.0 - n)
     ax = POISEUILLE["nu_ref"] * gamma_wall / h_half
     res = run_powerlaw_poiseuille(
-        n=n, K=K, ax=ax, H=POISEUILLE["H"], nx=POISEUILLE["nx"],
-        nu_max=POISEUILLE["nu_max"], max_steps=POISEUILLE["max_steps"],
-        tol=POISEUILLE["tol"], avg_steps=POISEUILLE["avg_steps"],
-        closure=POISEUILLE["closure"], init=POISEUILLE["init"],
+        n=n,
+        K=K,
+        ax=ax,
+        H=POISEUILLE["H"],
+        nx=POISEUILLE["nx"],
+        nu_max=POISEUILLE["nu_max"],
+        max_steps=POISEUILLE["max_steps"],
+        tol=POISEUILLE["tol"],
+        avg_steps=POISEUILLE["avg_steps"],
+        closure=POISEUILLE["closure"],
+        init=POISEUILLE["init"],
     )
     u_exact, _ = poiseuille_analytic_profile(POISEUILLE["H"], n, K, ax)
     u_num = res["profile"].double()
@@ -94,7 +112,11 @@ def _run_poiseuille(n: float) -> dict:
     q_num = float(u_num.sum())
     q_exact = float(u_exact.sum())
     return {
-        "n": n, "K": K, "ax": ax, "l2_error": err, "steps": int(res["steps"]),
+        "n": n,
+        "K": K,
+        "ax": ax,
+        "l2_error": err,
+        "steps": int(res["steps"]),
         "u_max_num": float(u_num.max()),
         "q_error": abs(q_num - q_exact) / q_exact,
     }
@@ -103,6 +125,7 @@ def _run_poiseuille(n: float) -> dict:
 # ---------------------------------------------------------------------------
 # (a) c_v -> 0: mu_eff -> mu_w, error < 1 %
 # ---------------------------------------------------------------------------
+
 
 class TestCriterionA_DiluteLimit:
     def test_kd_relative_viscosity_at_zero_is_exactly_one(self):
@@ -130,6 +153,7 @@ class TestCriterionA_DiluteLimit:
 # ---------------------------------------------------------------------------
 # (b) power-law Poiseuille LBM vs analytic, error < 5 % (n = 0.5, 0.7, 1.0)
 # ---------------------------------------------------------------------------
+
 
 class TestCriterionB_Poiseuille:
     @pytest.mark.parametrize("n", [0.5, 0.7, 1.0])
@@ -160,6 +184,7 @@ class TestCriterionB_Poiseuille:
 # (c) hindered settling vs Richardson-Zaki, error < 10 %
 # ---------------------------------------------------------------------------
 
+
 class TestCriterionC_Settling:
     def test_closure_matches_independent_closed_form(self):
         single = single_particle_settling_velocity(
@@ -168,17 +193,23 @@ class TestCriterionC_Settling:
         v_s0 = float(single["velocity"])
         m = float(richardson_zaki_exponent(float(single["reynolds"])))
         for c_v in (0.05, 0.1, 0.2, 0.3, 0.4):
-            v_num = float(hindered_settling_velocity(c_v, v_s0, exponent=m, phi_max=DEFAULT_PHI_MAX))
+            v_num = float(
+                hindered_settling_velocity(c_v, v_s0, exponent=m, phi_max=DEFAULT_PHI_MAX)
+            )
             v_ref = _rz_ref(c_v, v_s0, m)
             assert abs(v_num - v_ref) / v_ref < 0.10
 
     def test_lbm_settling_column_interface_speed(self):
         run = run_settling_column(
-            COLUMN["c0"], v_s0=COLUMN["v_s0"], exponent=COLUMN["exponent"],
-            H=COLUMN["H"], nx=COLUMN["nx"], max_steps=COLUMN["max_steps"],
-            check_every=COLUMN["check_every"], travel_cells=COLUMN["travel_cells"],
+            COLUMN["c0"],
+            v_s0=COLUMN["v_s0"],
+            exponent=COLUMN["exponent"],
+            H=COLUMN["H"],
+            nx=COLUMN["nx"],
+            max_steps=COLUMN["max_steps"],
+            check_every=COLUMN["check_every"],
+            travel_cells=COLUMN["travel_cells"],
         )
-        v_expected = _rz_ref(COLUMN["c0"], COLUMN["v_s0"], COLUMN["exponent"])
         assert run["relative_error"] < 0.10, f"RZ interface error {run['relative_error']:.4%}"
         assert run["mass_drift"] < 1e-12
 
@@ -200,6 +231,7 @@ class TestCriterionC_Settling:
 # (d) Krieger-Dougherty viscosity vs analytic, error < 5 %
 # ---------------------------------------------------------------------------
 
+
 class TestCriterionD_KriegerDougherty:
     @pytest.mark.parametrize("c_v", [0.05, 0.1, 0.2, 0.3, 0.4])
     def test_kd_matches_independent_closed_form(self, c_v):
@@ -209,7 +241,9 @@ class TestCriterionD_KriegerDougherty:
 
     def test_kd_at_03_is_two_sqrt_two(self):
         # (1 - 0.3/0.6)^(-2.5*0.6) = 0.5^(-1.5) = 2*sqrt(2)
-        assert float(relative_viscosity_krieger_dougherty(0.3)) == pytest.approx(2.0 * math.sqrt(2.0), rel=1e-12)
+        assert float(relative_viscosity_krieger_dougherty(0.3)) == pytest.approx(
+            2.0 * math.sqrt(2.0), rel=1e-12
+        )
 
     def test_kd_monotone_and_diverges(self):
         c = torch.linspace(0.0, 0.58, 30, dtype=torch.float64)
@@ -221,6 +255,7 @@ class TestCriterionD_KriegerDougherty:
 # ---------------------------------------------------------------------------
 # (e) full chain including the n = 1 degradation test
 # ---------------------------------------------------------------------------
+
 
 class TestCriterionE_FullChain:
     def test_n1_degenerates_to_newtonian_closure(self):
@@ -245,7 +280,9 @@ class TestCriterionE_FullChain:
         # within 1e-3 of the packed value
         n_near = float(frazil_flow_index(DEFAULT_PHI_MAX * 0.999))
         assert abs(n_near - DEFAULT_N_PACKED) < 1e-3
-        assert float(frazil_flow_index(0.3)) == pytest.approx(1.0 - 0.55 * (0.3 / DEFAULT_PHI_MAX) ** 1.5, rel=1e-12)
+        assert float(frazil_flow_index(0.3)) == pytest.approx(
+            1.0 - 0.55 * (0.3 / DEFAULT_PHI_MAX) ** 1.5, rel=1e-12
+        )
 
     def test_concentration_sweep_self_consistent_at_cv0(self):
         sweep = concentration_sweep((0.0, 0.2, 0.4), (1.0,))
