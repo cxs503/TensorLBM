@@ -12,15 +12,15 @@ import numpy as np
 import pytest
 
 from tensorlbm.helicopter_deck_wind import (
-    SFS2Superstructure,
-    sfs2_geometry,
+    CAP437Grading,
     CubeBenchmark,
     DeckWindStatistics,
-    CAP437Grading,
+    SFS2Superstructure,
+    assess_grid_convergence,
     extract_deck_statistics,
     grade_deck_location,
     safety_margin_matrix,
-    assess_grid_convergence,
+    sfs2_geometry,
 )
 
 
@@ -38,8 +38,8 @@ class TestSFS2Geometry:
     def test_sfs2_model_scale(self):
         """Test model-scale SFS2 geometry (1:16)."""
         sfs2_full = sfs2_geometry(scale=1.0)
-        sfs2_model = sfs2_geometry(scale=1.0/16.0)
-        
+        sfs2_model = sfs2_geometry(scale=1.0 / 16.0)
+
         # Model scale should be 1/16 of full scale
         assert abs(sfs2_model.height - sfs2_full.height / 16.0) < 1e-6
         assert abs(sfs2_model.breadth - sfs2_full.breadth / 16.0) < 1e-6
@@ -174,13 +174,13 @@ class TestCAP437Grading:
         nx, ny = 10, 8
         x_coords = np.linspace(0, 6, nx)
         y_coords = np.linspace(-1.5, 1.5, ny)
-        
+
         # Create synthetic field with mixed zones
         u_field = np.ones((ny, nx)) * 15.0
         u_field[0:3, :] = 22.0  # Red zone
         u_field[3:6, :] = 17.0  # Yellow zone
         u_field[6:8, :] = 12.0  # Green zone
-        
+
         u_rms_field = 0.1 * u_field
 
         stats = extract_deck_statistics(
@@ -202,10 +202,10 @@ class TestCAP437Grading:
         nx, ny = 5, 5
         x_coords = np.linspace(0, 6, nx)
         y_coords = np.linspace(-1.5, 1.5, ny)
-        
+
         u_field = np.ones((ny, nx)) * 15.0
         u_field[0, 0] = np.nan  # Invalid data
-        
+
         u_rms_field = 0.1 * u_field
 
         stats = extract_deck_statistics(
@@ -253,11 +253,11 @@ if __name__ == "__main__":
 # ---------------------------------------------------------------------------
 
 from tensorlbm.helicopter_deck_wind import (  # noqa: E402
-    turbulence_intensity_from_series,
+    CAP437_LIMITS,
     ShipTypeBaseline,
     fail_closed_grade,
     pointwise_margin_matrix,
-    CAP437_LIMITS,
+    turbulence_intensity_from_series,
 )
 
 
@@ -277,7 +277,7 @@ class TestTurbulenceIntensityFromSeries:
         """A sinusoid of amplitude A has RMS = A/sqrt(2) over a period."""
         t = np.linspace(0.0, 4.0 * np.pi, 2000)
         A = 1.5
-        u = 10.0 + A * np.sin(t)[:, None]      # (n_t, 1)
+        u = 10.0 + A * np.sin(t)[:, None]  # (n_t, 1)
         out = turbulence_intensity_from_series(u)
         rms_expected = A / np.sqrt(2.0)
         assert abs(out["u_rms"][0] - rms_expected) < 0.05
@@ -318,14 +318,14 @@ class TestShipTypeBaselineAndFailClosed:
 
     def test_invalid_data_fail_closed(self):
         b = ShipTypeBaseline(ship_type="SFS2", has_baseline=True)
-        zone, reason = fail_closed_grade(b, u_mean_ms=float("nan"),
-                                        ti_percent=8.0)
+        zone, reason = fail_closed_grade(b, u_mean_ms=float("nan"), ti_percent=8.0)
         assert zone == 3
         assert reason == "invalid_data_fail_closed"
 
     def test_baseline_to_dict(self):
-        b = ShipTypeBaseline(ship_type="SFS2", has_baseline=True,
-                             source="wind-tunnel", ti_reference_percent=10.0)
+        b = ShipTypeBaseline(
+            ship_type="SFS2", has_baseline=True, source="wind-tunnel", ti_reference_percent=10.0
+        )
         d = b.to_dict()
         assert d["ship_type"] == "SFS2"
         assert d["has_baseline"] is True
@@ -339,21 +339,23 @@ class TestPointwiseMarginMatrix:
         x = np.linspace(0.0, 6.0, nx)
         y = np.linspace(-1.5, 1.5, ny)
         return extract_deck_statistics(
-            u_field=u, x_coords=x, y_coords=y, wind_heading_deg=0.0,
-            u_rms_field=ti / 100.0 * np.maximum(u, 1e-6))
+            u_field=u,
+            x_coords=x,
+            y_coords=y,
+            wind_heading_deg=0.0,
+            u_rms_field=ti / 100.0 * np.maximum(u, 1e-6),
+        )
 
     def test_every_point_emitted(self):
         ny, nx = 4, 6
         u = np.ones((ny, nx)) * 12.0
         ti = np.ones((ny, nx)) * 8.0
         stats = self._stats(u, ti, nx, ny)
-        m = pointwise_margin_matrix(stats, fail_closed=True,
-                                    baseline=ShipTypeBaseline("S", True))
+        m = pointwise_margin_matrix(stats, fail_closed=True, baseline=ShipTypeBaseline("S", True))
         assert m["n_points"] == ny * nx
         assert len(m["points"]) == ny * nx
         for p in m["points"]:
-            assert set(p) >= {"x_m", "y_m", "u_mean_ms", "ti_percent",
-                              "zone", "reason"}
+            assert set(p) >= {"x_m", "y_m", "u_mean_ms", "ti_percent", "zone", "reason"}
         assert m["zone_counts"][1] == ny * nx
 
     def test_no_baseline_all_red(self):
@@ -362,11 +364,10 @@ class TestPointwiseMarginMatrix:
         ti = np.ones((ny, nx)) * 8.0
         stats = self._stats(u, ti, nx, ny)
         m = pointwise_margin_matrix(
-            stats, fail_closed=True,
-            baseline=ShipTypeBaseline("X", has_baseline=False))
+            stats, fail_closed=True, baseline=ShipTypeBaseline("X", has_baseline=False)
+        )
         assert np.all(m["zone_matrix"] == 3)
-        assert all(p["reason"] == "no_baseline_fail_closed"
-                   for p in m["points"])
+        assert all(p["reason"] == "no_baseline_fail_closed" for p in m["points"])
 
     def test_invalid_point_fail_closed(self):
         ny, nx = 2, 2
@@ -374,8 +375,7 @@ class TestPointwiseMarginMatrix:
         ti = np.ones((ny, nx)) * 8.0
         u[0, 0] = float("nan")
         stats = self._stats(u, ti, nx, ny)
-        m = pointwise_margin_matrix(stats, fail_closed=True,
-                                    baseline=ShipTypeBaseline("S", True))
+        m = pointwise_margin_matrix(stats, fail_closed=True, baseline=ShipTypeBaseline("S", True))
         assert m["zone_matrix"][0, 0] == 3
         assert m["points"][0]["reason"] == "invalid_data_fail_closed"
 
@@ -387,8 +387,13 @@ class TestPointwiseMarginMatrix:
         y = np.linspace(-1.5, 1.5, ny)
         # construct the stats object directly with a genuine shape mismatch
         stats = DeckWindStatistics(
-            x_coords_m=x, y_coords_m=y, u_mean_ms=u,
-            u_rms_ms=0.08 * u, ti_percent=ti, wind_heading_deg=0.0)
+            x_coords_m=x,
+            y_coords_m=y,
+            u_mean_ms=u,
+            u_rms_ms=0.08 * u,
+            ti_percent=ti,
+            wind_heading_deg=0.0,
+        )
         with pytest.raises(ValueError):
             pointwise_margin_matrix(stats)
 
@@ -396,5 +401,4 @@ class TestPointwiseMarginMatrix:
 class TestCAP437Limits:
     def test_limits_monotone(self):
         assert CAP437_LIMITS[1]["u_max_ms"] < CAP437_LIMITS[2]["u_max_ms"]
-        assert (CAP437_LIMITS[1]["ti_max_percent"]
-                < CAP437_LIMITS[2]["ti_max_percent"])
+        assert CAP437_LIMITS[1]["ti_max_percent"] < CAP437_LIMITS[2]["ti_max_percent"]
