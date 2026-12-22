@@ -34,7 +34,9 @@ def main() -> None:
 
     # --- fig 1: mu_eff(c_v) and n(c_v) -----------------------------------
     fig, ax1 = plt.subplots(figsize=(6.4, 4.2), dpi=110)
-    ax1.plot(cv, mu_r, "o-", color="tab:blue", label=r"$\mu_{\mathrm{eff}}/\mu_w$ (K-D, $\dot\gamma=1$)")
+    ax1.plot(
+        cv, mu_r, "o-", color="tab:blue", label=r"$\mu_{\mathrm{eff}}/\mu_w$ (K-D, $\dot\gamma=1$)"
+    )
     ax1.set_xlabel(r"ice volume fraction $c_v$ [-]")
     ax1.set_ylabel(r"relative effective viscosity $\mu_{\mathrm{eff}}/\mu_w$ [-]", color="tab:blue")
     ax1.tick_params(axis="y", labelcolor="tab:blue")
@@ -76,10 +78,21 @@ def main() -> None:
     fig, axes = plt.subplots(1, 3, figsize=(9.6, 3.4), dpi=110, sharey=True)
     for ax, case in zip(axes, r["criteria"]["b_poiseuille"]["cases"]):
         n = case["n"]
-        ax.plot(case["profile_exact"], range(len(case["profile_exact"])), "-",
-                color="0.35", label="analytic (Ostwald-de Waele)")
-        ax.plot(case["profile_num"], range(len(case["profile_num"])), "o", ms=3,
-                color="tab:blue", label="LBM D2Q9")
+        ax.plot(
+            case["profile_exact"],
+            range(len(case["profile_exact"])),
+            "-",
+            color="0.35",
+            label="analytic (Ostwald-de Waele)",
+        )
+        ax.plot(
+            case["profile_num"],
+            range(len(case["profile_num"])),
+            "o",
+            ms=3,
+            color="tab:blue",
+            label="LBM D2Q9",
+        )
         ax.invert_yaxis()
         ax.set_xlabel(r"$u$ [-]")
         ax.set_title(f"$n={n}$  (Q err {case['flow_rate_relative_error']:.2%})")

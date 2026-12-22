@@ -61,6 +61,7 @@ BENCH_DIR = Path(__file__).resolve().parent
 # Independent reference evaluations (pure Python, no torch)
 # ---------------------------------------------------------------------------
 
+
 def kd_closed_form_pure_python(c_v: float, phi_max: float, eta: float) -> float:
     """Krieger-Dougherty (1959) evaluated in pure Python float arithmetic."""
     return math.pow(1.0 - c_v / phi_max, -eta * phi_max)
@@ -74,6 +75,7 @@ def rz_closed_form_pure_python(c_v: float, v_s0: float, m: float, phi_max: float
 # ---------------------------------------------------------------------------
 # Criterion (a): c_v -> 0 => mu_eff -> mu_w, error < 1%
 # ---------------------------------------------------------------------------
+
 
 def criterion_a() -> dict:
     out: dict = {"shear_rates": [], "errors": [], "einstein_dilute": []}
@@ -98,6 +100,7 @@ def criterion_a() -> dict:
 # ---------------------------------------------------------------------------
 # Criterion (b): power-law Poiseuille LBM vs analytic, error < 5%
 # ---------------------------------------------------------------------------
+
 
 def _poiseuille_case(n: float, p: dict) -> dict:
     h_half = 0.5 * float(p["H"])
@@ -132,7 +135,8 @@ def _poiseuille_case(n: float, p: dict) -> dict:
         "wall_time_s": round(time.time() - t0, 2),
         "flow_rate_relative_error": abs(q_num - q_exact) / q_exact,
         "l2_relative_error": l2,
-        "peak_relative_error": abs(float(u_num.max()) - float(u_exact.max())) / float(u_exact.max()),
+        "peak_relative_error": abs(float(u_num.max()) - float(u_exact.max()))
+        / float(u_exact.max()),
         "q_num": q_num,
         "q_exact": q_exact,
         "u_max_num": float(u_num.max()),
@@ -158,6 +162,7 @@ def criterion_b(p: dict) -> dict:
 # ---------------------------------------------------------------------------
 # Criterion (c): hindered settling vs Richardson-Zaki, error < 10%
 # ---------------------------------------------------------------------------
+
 
 def criterion_c(p: dict) -> dict:
     # (i) closure vs independent closed form
@@ -204,18 +209,15 @@ def criterion_c(p: dict) -> dict:
             "steps": int(run["steps"]),
             "wall_time_s": round(time.time() - t0, 2),
         },
-        "max_error": max(
-            max(r["rel_error"] for r in closure_rows), lbm_err
-        ),
-        "pass": bool(
-            max(max(r["rel_error"] for r in closure_rows), lbm_err) < 0.10
-        ),
+        "max_error": max(max(r["rel_error"] for r in closure_rows), lbm_err),
+        "pass": bool(max(max(r["rel_error"] for r in closure_rows), lbm_err) < 0.10),
     }
 
 
 # ---------------------------------------------------------------------------
 # Criterion (d): Krieger-Dougherty viscosity vs analytic, error < 5%
 # ---------------------------------------------------------------------------
+
 
 def criterion_d() -> dict:
     rows = []
@@ -237,6 +239,7 @@ def criterion_d() -> dict:
 # ---------------------------------------------------------------------------
 # Criterion (e): full chain, n=1 degradation
 # ---------------------------------------------------------------------------
+
 
 def criterion_e() -> dict:
     checks: dict = {}
@@ -266,6 +269,7 @@ def criterion_e() -> dict:
 # ---------------------------------------------------------------------------
 # Physical answer: mu_eff(c_v) and v_s(c_v) over c_v = 0 -> 0.4
 # ---------------------------------------------------------------------------
+
 
 def physical_answer() -> dict:
     cv_grid = [0.0, 0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4]
@@ -305,7 +309,8 @@ def physical_answer() -> dict:
         "v_s_decay_cv0_to_cv04": {
             "v_s_ratio_at_0": rows[0]["settling_velocity_ratio"],
             "v_s_ratio_at_04": rows[-1]["settling_velocity_ratio"],
-            "decay_factor": rows[0]["settling_velocity_ratio"] / rows[-1]["settling_velocity_ratio"],
+            "decay_factor": rows[0]["settling_velocity_ratio"]
+            / rows[-1]["settling_velocity_ratio"],
         },
     }
 
@@ -313,6 +318,7 @@ def physical_answer() -> dict:
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
+
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
