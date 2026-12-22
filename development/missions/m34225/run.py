@@ -7,8 +7,8 @@ Runs a resolution ladder (R = 8, 12, 16) and produces:
   - docs/m34225/result.json                  (summary for report)
   - docs/m34225/fields.npz                   (field data for verification)
 
-Usage:
-    python run.py [--device cpu] [--tau 0.8] [--u-in 0.02] [--R 8 12 16]
+Usage from the repository root:
+    python development/missions/m34225/run.py
 """
 
 from __future__ import annotations
@@ -22,13 +22,17 @@ from pathlib import Path
 import numpy as np
 import torch
 
-# Ensure the src directory is on the path
-sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+# Keep this executed mission runner usable after archiving it under development/.
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
+from tensorlbm.boundaries3d import (
+    bounce_back_cells_3d,
+    zou_he_inlet_velocity_3d,
+    zou_he_outlet_pressure_3d,
+)
 from tensorlbm.d3q19 import equilibrium3d, macroscopic3d
-from tensorlbm.boundaries3d import bounce_back_cells_3d, zou_he_inlet_velocity_3d, zou_he_outlet_pressure_3d
+from tensorlbm.pipe_flow_solver import pipe_setup, radial_profile
 from tensorlbm.solver3d import collide_bgk3d, stream3d
-from tensorlbm.pipe_flow_solver import radial_profile, pipe_setup
 
 # ---------------------------------------------------------------------------
 # Convergence study parameters
@@ -72,7 +76,7 @@ def run_single_case(
     R_eff = R + 0.5
     ny, nz, nx, yc, zc, d, fluid2d, wall_mask = pipe_setup(R, L_over_R, dev)
 
-    rho_in = 1.0
+    rho_in = 1.0  # noqa: F841 - retained from the executed benchmark runner
     u_max_ana = 2.0 * u_in
     U_max_init = u_max_ana
 
@@ -97,7 +101,7 @@ def run_single_case(
         return bounce_back_cells_3d(f, wall_mask)
 
     x_meas = nx // 2
-    t0 = time.time()
+    t0 = time.time()  # noqa: F841 - retained from the executed benchmark runner
     umax_hist: list[float] = []
     step = 0
     steady = False
@@ -116,7 +120,9 @@ def run_single_case(
     _, ux_final, _, _ = macroscopic3d(f)
     ux_plane = ux_final[:, :, x_meas]
     profile = radial_profile(ux_plane, d, R, R_eff, U_max_init)
-    profile_r05 = radial_profile(ux_plane, d, R, R + 0.5, U_max_init)
+    profile_r05 = radial_profile(  # noqa: F841 - retain the executed comparison
+        ux_plane, d, R, R + 0.5, U_max_init
+    )
 
     return {
         "R": R,
@@ -154,9 +160,9 @@ def run_convergence_study(
     fields = {}
 
     for R in R_list:
-        print(f"\n{'='*60}")
+        print(f"\n{'=' * 60}")
         print(f"Running R={R} (Re ≈ {tau_to_re(tau, R, u_in):.1f})")
-        print(f"{'='*60}")
+        print(f"{'=' * 60}")
 
         # Run the case
         result = run_single_case(
@@ -172,9 +178,7 @@ def run_convergence_study(
         results.append(result)
 
         # Store field data for verification
-        ny, nz, nx, yc, zc, d, fluid2d, wall_mask = pipe_setup(
-            R, L_over_R, torch.device(device)
-        )
+        ny, nz, nx, yc, zc, d, fluid2d, wall_mask = pipe_setup(R, L_over_R, torch.device(device))
         fields[f"R{R}_d"] = d.cpu().numpy()
         fields[f"R{R}_fluid"] = fluid2d.cpu().numpy()
         fields[f"R{R}_wall"] = wall_mask.cpu().numpy()
@@ -184,7 +188,7 @@ def run_convergence_study(
         print(f"  l2_rel_err_Q       = {result['l2_rel_err_Q']:.6f}")
         print(f"  max_rel_bin_Q_pct  = {result['max_rel_bin_central_Q_pct']:.4f}%")
         print(f"  max_rel_err_Q_pct  = {result['max_rel_err_central_Q_pct']:.4f}%")
-        print(f"  R_eff_Q            = {result['R_eff_Q']:.4f} (R+{result['R_eff_Q']-R:.4f})")
+        print(f"  R_eff_Q            = {result['R_eff_Q']:.4f} (R+{result['R_eff_Q'] - R:.4f})")
         print(f"  Q_ratio            = {result['Q_ratio']:.6f}")
         print(f"  steady             = {result['steady']}")
         print(f"  steps              = {result['n_steps']}")
@@ -212,6 +216,7 @@ def run_convergence_study(
 def generate_convergence_plot(results: list[dict], out_path: str) -> None:
     """Generate convergence plot: l2_rel_err vs 1/R and max_rel_bin vs 1/R."""
     import matplotlib
+
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
@@ -239,17 +244,26 @@ def generate_convergence_plot(results: list[dict], out_path: str) -> None:
                 orders.append(order)
                 ax1.annotate(
                     f"p≈{order:.2f}",
-                    xy=((one_over_R[i] + one_over_R[i + 1]) / 2,
-                        (l2_err[i] + l2_err[i + 1]) / 2),
+                    xy=((one_over_R[i] + one_over_R[i + 1]) / 2, (l2_err[i] + l2_err[i + 1]) / 2),
                     fontsize=9,
                     ha="center",
                 )
 
     # Plot 2: Max relative error (bin) vs 1/R
-    ax2.plot(one_over_R, max_rel, "s-", markersize=8, color="orange",
-             label="Max rel error (bin, central)")
-    ax2.axhline(y=MAX_REL_ERR_THRESHOLD, color="red", linestyle="--",
-                label=f"Threshold ({MAX_REL_ERR_THRESHOLD}%)")
+    ax2.plot(
+        one_over_R,
+        max_rel,
+        "s-",
+        markersize=8,
+        color="orange",
+        label="Max rel error (bin, central)",
+    )
+    ax2.axhline(
+        y=MAX_REL_ERR_THRESHOLD,
+        color="red",
+        linestyle="--",
+        label=f"Threshold ({MAX_REL_ERR_THRESHOLD}%)",
+    )
     ax2.set_xlabel("1 / R (cells⁻¹)")
     ax2.set_ylabel("Max relative error (%)")
     ax2.set_title("Max Profile Error vs Grid Resolution")
@@ -323,7 +337,7 @@ def main():
     max_err = max(r["max_rel_bin_central_Q_pct"] for r in payload["per_grid"])
     l2_errs = [r["l2_rel_err_Q"] for r in payload["per_grid"]]
 
-    print(f"\n{'='*60}")
+    print(f"\n{'=' * 60}")
     print("Acceptance Summary:")
     print(f"  all_steady:           {all_steady}")
     print(f"  max_rel_bin_central:  {max_err:.4f}% (threshold: {MAX_REL_ERR_THRESHOLD}%)")
@@ -342,7 +356,7 @@ def main():
 
     passed = all_steady and max_err < MAX_REL_ERR_THRESHOLD
     print(f"  VERDICT: {'PASS' if passed else 'FAIL'}")
-    print(f"{'='*60}")
+    print(f"{'=' * 60}")
 
     return 0 if passed else 1
 

@@ -14,20 +14,24 @@ from __future__ import annotations
 
 import json
 import math
+
+# Ensure the src directory is on the path
+import sys
 from pathlib import Path
 
 import numpy as np
 import pytest
 import torch
 
-# Ensure the src directory is on the path
-import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from tensorlbm.boundaries3d import (
+    bounce_back_cells_3d,
+    zou_he_inlet_velocity_3d,
+    zou_he_outlet_pressure_3d,
+)
 from tensorlbm.d3q19 import equilibrium3d, macroscopic3d
-from tensorlbm.boundaries3d import bounce_back_cells_3d, zou_he_inlet_velocity_3d, zou_he_outlet_pressure_3d
 from tensorlbm.solver3d import collide_bgk3d, stream3d
-from tensorlbm.pipe_flow_solver import radial_profile, pipe_setup
 
 # ---------------------------------------------------------------------------
 # Acceptance thresholds
@@ -61,7 +65,7 @@ def run_pipe_case(
 ) -> dict:
     """Run a single pipe case and return results."""
     torch.manual_seed(seed)
-    dev = torch.device(device)
+    dev = torch.device(device)  # noqa: F841 - preserve the original test setup
     ny = nz = 2 * R + 3
     nx = L_over_R * R
     yc = zc = R + 1
@@ -136,9 +140,7 @@ def run_pipe_case(
     if mask_c.sum() > 0:
         max_rel = float(
             np.max(
-                np.abs(
-                    u_np[mask_c] - 2.0 * u_in * (1.0 - d_np[mask_c] ** 2 / R_eff**2)
-                )
+                np.abs(u_np[mask_c] - 2.0 * u_in * (1.0 - d_np[mask_c] ** 2 / R_eff**2))
                 / (2.0 * u_in * (1.0 - d_np[mask_c] ** 2 / R_eff**2))
             )
             * 100
@@ -173,7 +175,9 @@ def run_pipe_case(
 def test_pipe_case_R5_l2_error_within_tolerance() -> None:
     """R=5 case: L2 relative error should be within tolerance."""
     result = run_pipe_case(R=5, max_steps=2000, min_steps=500)
-    assert result["l2_rel_err"] <= L2_TOLERANCE, f"l2_rel_err={result['l2_rel_err']:.6f} > {L2_TOLERANCE}"
+    assert result["l2_rel_err"] <= L2_TOLERANCE, (
+        f"l2_rel_err={result['l2_rel_err']:.6f} > {L2_TOLERANCE}"
+    )
 
 
 def test_pipe_case_R5_steady_state() -> None:
@@ -191,7 +195,9 @@ def test_pipe_case_R5_q_ratio_near_one() -> None:
 def test_pipe_case_R8_l2_error_within_tolerance() -> None:
     """R=8 case: L2 relative error should be within tolerance."""
     result = run_pipe_case(R=8, max_steps=3000, min_steps=1000)
-    assert result["l2_rel_err"] <= L2_TOLERANCE, f"l2_rel_err={result['l2_rel_err']:.6f} > {L2_TOLERANCE}"
+    assert result["l2_rel_err"] <= L2_TOLERANCE, (
+        f"l2_rel_err={result['l2_rel_err']:.6f} > {L2_TOLERANCE}"
+    )
 
 
 def test_pipe_case_R8_steady_state() -> None:

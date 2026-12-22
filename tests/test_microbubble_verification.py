@@ -20,7 +20,6 @@ All numbers are programmatic -- no hand-copied constants.
 
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass
 
 import numpy as np
@@ -38,6 +37,7 @@ from tensorlbm.gas_layer.literature import literature_envelope_check
 # ---------------------------------------------------------------------------
 # Configuration for the verification run
 # ---------------------------------------------------------------------------
+
 
 @dataclass(frozen=True)
 class MicrobubbleConfig:
@@ -139,12 +139,12 @@ def test_drag_reduction_vs_literature_envelope():
     C_q = cfg.Q_gas / (cfg.U_target * cfg.nx)
 
     check = literature_envelope_check(C_q, DR, rel_error_target=0.15)
-    
+
     assert check["verdict"] == "inside_band", (
         f"DR = {DR:.4f} at C_q = {C_q:.4f} is outside the published envelope. "
         f"Verdict: {check['verdict']}. Matches: {check['matches']}"
     )
-    
+
     # Also check the relative error to the best-matching entry's centre
     best = check.get("best_entry")
     if best:
@@ -167,23 +167,23 @@ def test_net_power_gain_is_positive():
 
     DR = res["DR"]
     C_q = cfg.Q_gas / (cfg.U_target * cfg.nx)
-    
+
     # Map lattice U to SI U (U_lattice ≈ 0.06 corresponds to ~0.5-1.0 m/s for a 100m plate)
-    # We use the lattice U directly in the net_closure for consistency, 
+    # We use the lattice U directly in the net_closure for consistency,
     # but scale to a realistic SI operating point for the power calculation.
     op = OperatingPoint(
         draft=5.0,
         plate_length=100.0,
         eta_c=0.6,
     )
-    
+
     # Convert lattice U to SI U: U_SI = U_lat * L / (Re * nu)
     # For Re ~ 1e6, L=100, nu=1.19e-6 -> U_SI ~ 0.6 m/s
     U_SI = 0.6  # representative ship speed
-    
+
     tau_w = wall_shear(U_SI, op)
     net = net_closure(DR, U_SI, tau_w, C_q, op, n_stages=3)
-    
+
     assert net["net_power_density"] > 0.0, (
         f"Net power density = {net['net_power_density']:.2f} W/m² ≤ 0. "
         f"DR = {DR:.4f}, C_q = {C_q:.4f}, saved = {net['saved_power_density']:.2f}, "
@@ -229,7 +229,7 @@ def test_total_mass_conservation():
         m = float(rho.sum())
         masses.append(m)
 
-    plateau = masses[int(len(masses) * 0.4):]
+    plateau = masses[int(len(masses) * 0.4) :]
     if len(plateau) < 3:
         pytest.skip("Not enough samples")
 
@@ -237,7 +237,5 @@ def test_total_mass_conservation():
     # in the plateau is zero
     diffs = np.diff(plateau)
     resid = np.max(np.abs(diffs))
-    
-    assert resid <= 1e-10, (
-        f"Total mass drift in plateau = {resid:.2e} > 1e-10"
-    )
+
+    assert resid <= 1e-10, f"Total mass drift in plateau = {resid:.2e} > 1e-10"

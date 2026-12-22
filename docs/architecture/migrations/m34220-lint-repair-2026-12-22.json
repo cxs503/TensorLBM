@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "base_commit": "e8130a354b82f2b21266e0bbaed2f1860a21d918",
+  "source_pr": 3680,
+  "branch": "governance/r56-main-lint-recovery",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "entries": [
+    {
+      "path": "benchmarks/P147W2-N06-HELICOPTER-AWAKE/post_report.py",
+      "original_git_blob": "2a88020a1b55b13ed78e52205170b1303aabd7ee",
+      "original_sha256": "8fde3647cb354543f13164a4da541cd2fc23190a745f77212c0ddf5d82446ccd",
+      "candidate_git_blob": "5ccfae2d661a3b7de3400f3086ac9529eee58aa3",
+      "candidate_sha256": "7394d786e5a3cd03716c234f46aa3d50a406243cdb1d1cd6f0e0dec4750ae76a",
+      "ast_equal": true
+    },
+    {
+      "path": "benchmarks/P147W2-N06-HELICOPTER-AWAKE/run.py",
+      "original_git_blob": "04ebd23788233f4af16059de9caf6dec4ed39629",
+      "original_sha256": "f0d6c358cb328a95ff0200e1697798c14452c4544dcd6ca6951a43de4d654962",
+      "candidate_git_blob": "4e6c8df4bcf88034d3f21e75de00cea80618bd70",
+      "candidate_sha256": "f378bd1ed4d870cb29b792aac35ea600a5670e229d16154ae1ecc2d4064c172b",
+      "ast_equal": true
+    },
+    {
+      "path": "src/tensorlbm/helicopter_deck_wind.py",
+      "original_git_blob": "6bed3760bd714dffd461e8b940e89ea9f224f967",
+      "original_sha256": "a791602ec3b277f9071e6ce1a235173b5ec9f9c66f0823f6801a5df9c642ba0e",
+      "candidate_git_blob": "04359d6446391b65d64c34397d11656e11bd07b4",
+      "candidate_sha256": "2d5f545687f2e26c0e19ea514cb16d6898c766689f285156c242fb133b5f603d",
+      "ast_equal": true
+    },
+    {
+      "path": "tests/test_helicopter_deck_wind.py",
+      "original_git_blob": "839da123ed1c06800a53178a1fcba99f5eb89de6",
+      "original_sha256": "6fb76fd8c4f75193c322e181d95a0be04f351270a39141d1c92ed68c9320d556",
+      "candidate_git_blob": "b34557ef25d4c8c0b6b2ddbadee7f747b23833a3",
+      "candidate_sha256": "1947ce00e755ce6c8b096ab7be177c9639202c6628a3211ac5a3f4ab459bd921",
+      "ast_equal": false,
+      "semantic_delta": "Import names were sorted within two existing from-import statements; all other AST nodes are unchanged."
+    },
+    {
+      "path": "tools/lint_baseline.json",
+      "original_git_blob": "32e3aa2047e1f77f04f9dd5875a27d380d92747a",
+      "original_sha256": "96ca79af048ba8530edea403b7f7c64cad6c4971ee66c7a4c6bd1fda134a7f16",
+      "candidate_git_blob": "bacd174f85f563c3bca668db19099250bcbbb9e4",
+      "candidate_sha256": "0d120b39a5fc17b97ab7df3032a9fbcc3b78094af3374ca0dfa551a42e6288a2",
+      "change": "Combined monotonic debt ceiling reduction after repairing concurrent PRs #3680 and #3681: exact-head CI findings 3015 to 3014; unformatted files 2188 to 2186; invalid syntax remains 0."
+    }
+  ],
+  "dependencies_and_compatibility": {
+    "imports_added_or_removed": false,
+    "public_api_changed": false,
+    "command_line_entrypoints_changed": false,
+    "benchmark_paths_changed": false,
+    "compatibility_entrypoint_created": false,
+    "formatter": "ruff 0.15.0"
+  },
+  "scope": {
+    "numerical_algorithm_changed": false,
+    "assertions_changed": false,
+    "thresholds_changed": false,
+    "benchmark_inputs_changed": false,
+    "scientific_verdict_changed": false,
+    "asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "historical_verified_reused_as_current": false,
+    "note": "Formatting and import ordering only; this repair is not scientific acceptance of PR #3680."
+  },
+  "validation": [
+    {
+      "command": "python -m ruff check <four changed Python files>",
+      "result": "PASS_LOCAL_RUFF_0_15_0"
+    },
+    {
+      "command": "python -m ruff format --check <four changed Python files>",
+      "result": "PASS_LOCAL_RUFF_0_15_0"
+    },
+    {
+      "command": "python tools/lint_ratchet.py --json",
+      "result": "PASS_LOCAL_RUFF_0_15_0",
+      "metrics_before_baseline_update": {
+        "invalid_syntax_findings": 0,
+        "ruff_check_findings": 3008,
+        "ruff_format_unformatted_files": 2186
+      },
+      "note": "Local pre-install measurement. Exact-head CI installs the dev environment and measures 3014 findings; the checked-in ceiling follows that authoritative environment-dependent count."
+    },
+    {
+      "command": "python tests/test_canonical_source_imports.py",
+      "result": "PASS_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "python -m pytest -q tests/test_helicopter_deck_wind.py",
+      "result": "NOT_RUN_LOCAL_PYTEST_UNAVAILABLE",
+      "note": "Requires exact-head CI; absence is not counted as pass."
+    }
+  ]
+}
