@@ -1,0 +1,78 @@
+{
+  "benchmark": "LBM-FRAZIL-POWERLAW-CHAIN",
+  "mission_id": 34372,
+  "campaign_node": "p54w30-n08-lbm-frazil-grease",
+  "title": "Frazil/grease-ice suspension power-law rheology: full chain, c_v 0 -> 0.4",
+  "physical_question": "How does the effective viscosity mu_eff(c_v) grow and the hindered settling velocity v_s(c_v) decay as the ice volume fraction c_v rises from 0 to 0.4?",
+  "model_chain": {
+    "relative_viscosity": "Krieger-Dougherty (1959): mu_r(c_v) = (1 - c_v/phi_max)^(-[eta]*phi_max), [eta] = 2.5 (Einstein), phi_max = 0.60",
+    "flow_index": "n(c_v) = 1 - (1 - n_packed)*(c_v/phi_max)^p, n_packed = 0.45, p = 1.5 (tensorlbm.frazil_rheology)",
+    "consistency_index": "K(c_v) = mu_w * mu_r(c_v)",
+    "apparent_viscosity": "mu_eff(c_v, gdot) = K(c_v) * gdot^(n(c_v)-1)",
+    "settling": "Richardson-Zaki (1944): v_s(c_v) = v_s0 * (1 - c_v/phi_max)^m, m = m(re_p) from the dilute particle Reynolds number",
+    "lbm": "D2Q9 variable-viscosity BGK power-law channel: implicit non-equilibrium-stress closure, Guo (2002) forcing, half-way bounce-back (tensorlbm.frazil_lbm.run_powerlaw_poiseuille)"
+  },
+  "parameters": {
+    "mu_water_si": 1.8e-3,
+    "rho_ice": 917.0,
+    "rho_water": 1000.0,
+    "d_frazil_m": 1.0e-3,
+    "phi_max": 0.60,
+    "intrinsic_viscosity": 2.5,
+    "n_packed": 0.45,
+    "index_exponent": 1.5,
+    "cv_grid": [0.0, 0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4],
+    "shear_rates_si": [0.1, 1.0, 10.0, 100.0],
+    "lbm_poiseuille": {
+      "H": 24,
+      "nx": 8,
+      "u_ref": 0.03,
+      "nu_ref": 0.2,
+      "nu_max": 3.0,
+      "max_steps": 8000,
+      "tol": 1.0e-5,
+      "avg_steps": 100,
+      "closure": "neq",
+      "init": "rest",
+      "n_values": [0.5, 0.7, 1.0]
+    },
+    "lbm_settling_column": {
+      "c0": 0.2,
+      "v_s0": 0.08,
+      "exponent": 3.5,
+      "H": 48,
+      "nx": 1,
+      "max_steps": 4000,
+      "check_every": 10,
+      "travel_cells": 4.0
+    }
+  },
+  "criteria": {
+    "a_dilute_limit": {
+      "quantity": "mu_eff(c_v=0, gdot)/mu_w - 1 for gdot in {0.01, 0.1, 1, 10, 100}; plus Einstein dilute slope",
+      "tolerance": 0.01
+    },
+    "b_poiseuille": {
+      "quantity": "LBM power-law Poiseuille profile vs Ostwald-de Waele analytic profile, L2 relative error",
+      "tolerance": 0.05,
+      "n_values": [0.5, 0.7, 1.0]
+    },
+    "c_settling": {
+      "quantity": "LBM settling-column interface speed vs Richardson-Zaki v_s(c0); plus closure vs closed form",
+      "tolerance": 0.10
+    },
+    "d_krieger_dougherty": {
+      "quantity": "implementation vs independently evaluated closed form at c_v in {0.05, 0.1, 0.2, 0.3, 0.4}",
+      "tolerance": 0.05
+    },
+    "e_full_chain": {
+      "quantity": "n=1 degradation: n(c_v=0)=1, K(c_v=0)=mu_w, mu_app(c_v=0, gdot)=mu_w; n=1.0 LBM run is the Newtonian member of (b)",
+      "tolerance": 0.01
+    }
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-FRAZIL-POWERLAW-CHAIN/run.py --out runs/lbm_frazil_powerlaw_chain",
+  "artifacts": [
+    "runs/lbm_frazil_powerlaw_chain/results.json",
+    "benchmarks/LBM-FRAZIL-POWERLAW-CHAIN/verdict.json"
+  ]
+}

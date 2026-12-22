@@ -1,0 +1,38 @@
+{
+  "benchmark": "LBM-FRAZIL-POWERLAW-CHAIN",
+  "campaign_node": "p54w30-n08-lbm-frazil-grease",
+  "mission_id": 34372,
+  "verdict": "PASS",
+  "criteria": {
+    "a_dilute_limit": {
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.01
+    },
+    "b_poiseuille": {
+      "pass": true,
+      "max_error": 0.01748265086378206,
+      "tolerance": 0.05
+    },
+    "c_settling": {
+      "pass": true,
+      "max_error": 0.027039668721726244,
+      "tolerance": 0.1
+    },
+    "d_krieger_dougherty": {
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.05
+    },
+    "e_full_chain": {
+      "pass": true,
+      "max_error": 0.0,
+      "tolerance": 0.01
+    }
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-FRAZIL-POWERLAW-CHAIN/run.py --out runs/lbm_frazil_powerlaw_chain",
+  "artifacts": [
+    "/root/tp-agent/work/m34372/runs/lbm_frazil_powerlaw_chain/results.json",
+    "/root/tp-agent/work/m34372/benchmarks/LBM-FRAZIL-POWERLAW-CHAIN/verdict.json"
+  ]
+}
