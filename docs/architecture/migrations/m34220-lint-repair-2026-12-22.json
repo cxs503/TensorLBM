@@ -67,9 +67,9 @@
       "path": "tools/lint_baseline.json",
       "original_git_blob": "32e3aa2047e1f77f04f9dd5875a27d380d92747a",
       "original_sha256": "96ca79af048ba8530edea403b7f7c64cad6c4971ee66c7a4c6bd1fda134a7f16",
-      "candidate_git_blob": "0df33582d946784c2febf13d3bb2d2c9a6fbc676",
-      "candidate_sha256": "5b29103c4104580aa65d9f44478c4cd290da5d8d4fa0130580c4fa40b057120c",
-      "change": "Combined monotonic debt ceiling reduction after repairing concurrent PRs #3680 and #3681: ruff findings 3015 to 3008; unformatted files 2188 to 2186; invalid syntax remains 0."
+      "candidate_git_blob": "bacd174f85f563c3bca668db19099250bcbbb9e4",
+      "candidate_sha256": "0d120b39a5fc17b97ab7df3032a9fbcc3b78094af3374ca0dfa551a42e6288a2",
+      "change": "Combined monotonic debt ceiling reduction after repairing concurrent PRs #3680 and #3681: exact-head CI findings 3015 to 3014; unformatted files 2188 to 2186; invalid syntax remains 0."
     }
   ],
   "dependencies_and_compatibility": {
@@ -108,7 +108,8 @@
         "invalid_syntax_findings": 0,
         "ruff_check_findings": 3008,
         "ruff_format_unformatted_files": 2186
-      }
+      },
+      "note": "Local pre-install measurement. Exact-head CI installs the dev environment and measures 3014 findings; the checked-in ceiling follows that authoritative environment-dependent count."
     },
     {
       "command": "python tests/test_canonical_source_imports.py",
