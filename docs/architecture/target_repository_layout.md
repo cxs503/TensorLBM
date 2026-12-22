@@ -1195,3 +1195,17 @@ the verdict remains `BLOCKED` and the generated report was not submitted.
 Neither mission becomes maintained `src/tensorlbm` source, a root
 compatibility entry point, or formal Benchmark evidence, and no scientific
 replay or acceptance is claimed.
+
+The [m34220 lint-repair ledger](migrations/m34220-lint-repair-2026-12-22.json)
+records the format-only recovery of the helicopter-deck files merged through
+#3680 and the monotonic lint debt reduction shared with the concurrent repair.
+It changes no numerical statement and does not retroactively accept the early
+merge as a scientific validation.
+
+The [m34225 pipe-runner intake ledger](migrations/m34225-pipe-runner-intake-2026-12-22.json)
+retires the generic root `run.py` introduced by #3681 into
+`development/missions/m34225/`. The maintained solver remains under
+`src/tensorlbm`, the pre-existing formal pipe case remains under
+`benchmarks/verified/poiseuille_3d_pipe`, and all submitted m34225 evidence
+keeps its stable `docs/m34225/` path. No committed result is promoted to a
+current scientific rerun or acceptance.
