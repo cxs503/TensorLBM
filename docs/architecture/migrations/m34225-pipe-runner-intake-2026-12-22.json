@@ -102,7 +102,8 @@
         "invalid_syntax_findings": 0,
         "ruff_check_findings": 3008,
         "ruff_format_unformatted_files": 2186
-      }
+      },
+      "note": "Local pre-install measurement. Exact-head CI installs all dev dependencies and measures 3014 findings; the ratchet ceiling is calibrated to that current-head CI result rather than the dependency-incomplete local count."
     },
     {
       "command": "python -m compileall -q development/missions/m34225/run.py src/tensorlbm/pipe_flow_solver.py tests/test_pipe_flow_solver.py",
