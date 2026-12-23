@@ -27,9 +27,9 @@ Negative controls (the task's ``>= 2``):
 
 from __future__ import annotations
 
+import functools
 import json
 import math
-import os
 import sys
 from pathlib import Path
 
@@ -42,15 +42,11 @@ sys.path.insert(0, str(REPO / "benchmarks" / "m34458_mcmp_poiseuille_laplace_clo
 
 from benchmarks.m34458_mcmp_poiseuille_laplace_closure.run_poiseuille import (  # noqa: E402
     RATIO_TAUS,
-    _interface_band_spurious,
-    _interface_crossing,
     run_cell,
 )
 from benchmarks.verified.mcmp_stratified_poiseuille.analytic import (  # noqa: E402
     CS2,
     layered_poiseuille,
-    layered_reference,
-    sample_profile,
 )
 from tensorlbm.phasefield.free_energy_closed_channel import (  # noqa: E402
     ClosedChannelConfig,
@@ -58,8 +54,6 @@ from tensorlbm.phasefield.free_energy_closed_channel import (  # noqa: E402
 )
 
 torch.set_grad_enabled(False)
-
-import functools
 
 
 @functools.lru_cache(None)
@@ -119,7 +113,9 @@ def test_poiseuille_interface_position_c1():
     """C1: steady-state interface position vs analytic < 5% (short run)."""
     rec = _cached_cell(33, 1.0, 8000)
     assert rec["run"]["finite"]
-    assert rec["comparison"]["interface_err"] < 0.05, f"iface_err={rec['comparison']['iface_err']}"
+    assert rec["comparison"]["interface_err"] < 0.05, (
+        f"interface_err={rec['comparison']['interface_err']}"
+    )
 
 
 @pytest.mark.unit
@@ -142,9 +138,7 @@ def test_poiseuille_spurious_interface_c3():
 def test_poiseuille_mass_conservation_c6():
     """C6: two-phase total mass relative change < 0.1%."""
     rec = _cached_cell(33, 1.0, 8000)
-    assert rec["comparison"]["mass_drift"] < 0.001, (
-        f"mass_drift={rec['comparison']['mass_drift']}"
-    )
+    assert rec["comparison"]["mass_drift"] < 0.001, f"mass_drift={rec['comparison']['mass_drift']}"
 
 
 @pytest.mark.unit
@@ -167,7 +161,7 @@ def test_two_resolution_trend_c5():
     r128 = _cached_cell(49, 1.0, 8000)
     for r in (r64, r128):
         c = r["comparison"]
-        assert c["interface_pass"], f"iface_err={c['iface_err']}"
+        assert c["interface_pass"], f"interface_err={c['interface_err']}"
         assert c["Q_pass"], f"Q_err={c['Q_err']}"
         assert c["spurious_pass"], f"S={c['spurious_ratio_ifc']}"
 
@@ -187,8 +181,15 @@ def test_negative_no_force_spurious_bounded():
     ~1e-2 — this is the R4/R5 migration argument).
     """
     cfg = ClosedChannelConfig(
-        ny=25, nx=4, A=0.1, kappa=0.223, Gamma=0.05,
-        tau_f=0.875, tau_phi=2.0, G_x=0.0, dtype=torch.float64,
+        ny=25,
+        nx=4,
+        A=0.1,
+        kappa=0.223,
+        Gamma=0.05,
+        tau_f=0.875,
+        tau_phi=2.0,
+        G_x=0.0,
+        dtype=torch.float64,
     )
     ch = FreeEnergyClosedChannel(cfg)
     ch.init_stratified(y0=12.0)
@@ -229,8 +230,8 @@ def test_negative_no_pseudopotential_no_interface():
 def test_laplace_sigma_positive_and_radius_independent():
     """C4: a static droplet gives a positive sigma; dp*R is radius-independent."""
     from tensorlbm.mcmp_verification import (
-        simulate_static_droplet,
         measure_laplace,
+        simulate_static_droplet,
     )
 
     # single droplet (short run): the Laplace law gives a positive sigma
@@ -245,8 +246,8 @@ def test_laplace_sigma_positive_and_radius_independent():
 def test_laplace_dims_factor():
     """The 2-D Laplace factor is sigma = dp*R (not dp*R/2)."""
     from tensorlbm.mcmp_verification import (
-        simulate_static_droplet,
         measure_laplace,
+        simulate_static_droplet,
     )
 
     run = simulate_static_droplet(G_12=-2.5, n=32, radius_init=12.0, steps=500)
@@ -262,14 +263,25 @@ def test_laplace_dims_factor():
 @pytest.mark.unit
 def test_verdict_json_machine_readable():
     """C8: the verdict JSON is machine-readable and per-criterion."""
-    vp = REPO / "benchmarks" / "m34458_mcmp_poiseuille_laplace_closure" / "artifacts" / "verdict.json"
+    vp = (
+        REPO
+        / "benchmarks"
+        / "m34458_mcmp_poiseuille_laplace_closure"
+        / "artifacts"
+        / "verdict.json"
+    )
     if not vp.exists():
         pytest.skip("verdict.json not yet assembled (run verdict.py)")
     v = json.loads(vp.read_text())
     assert v["benchmark"].startswith("M34458")
     assert "criteria" in v
-    for k in ("C1_interface_position", "C2_volume_flow", "C3_spurious_current",
-              "C4_young_laplace", "C6_mass_conservation"):
+    for k in (
+        "C1_interface_position",
+        "C2_volume_flow",
+        "C3_spurious_current",
+        "C4_young_laplace",
+        "C6_mass_conservation",
+    ):
         assert k in v["criteria"], f"missing {k}"
 
 

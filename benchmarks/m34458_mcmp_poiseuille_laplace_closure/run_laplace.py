@@ -45,8 +45,8 @@ import torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 from tensorlbm.mcmp_verification import (  # noqa: E402
-    young_laplace_calibration,
     spurious_current_benchmark,
+    young_laplace_calibration,
 )
 
 torch.set_grad_enabled(False)
@@ -91,14 +91,13 @@ def main(argv=None) -> int:
     ap.add_argument("--coexist-steps", type=int, default=DEFAULT["coexist_steps"])
     ap.add_argument("--G", type=float, nargs="+", default=DEFAULT["G_values"])
     ap.add_argument("--radii", type=float, nargs="+", default=DEFAULT["radii"])
-    ap.add_argument("--spurious-only", action="store_true",
-                    help="run only the spurious-current baseline table")
+    ap.add_argument(
+        "--spurious-only", action="store_true", help="run only the spurious-current baseline table"
+    )
     args = ap.parse_args(argv)
 
     if args.spurious_only:
-        rec = spurious_current_benchmark(
-            SPURIOUS_ROWS, steps=args.steps, n=args.n
-        )
+        rec = spurious_current_benchmark(SPURIOUS_ROWS, steps=args.steps, n=args.n)
     else:
         rec = young_laplace_calibration(
             list(args.G),
@@ -111,9 +110,7 @@ def main(argv=None) -> int:
             dims=DEFAULT["dims"],
         )
         # append the spurious-current baseline table
-        rec["spurious_baseline"] = spurious_current_benchmark(
-            SPURIOUS_ROWS, steps=args.steps
-        )
+        rec["spurious_baseline"] = spurious_current_benchmark(SPURIOUS_ROWS, steps=args.steps)
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w") as fh:
@@ -121,11 +118,12 @@ def main(argv=None) -> int:
 
     if not args.spurious_only:
         print("\n" + "=" * 70)
-        print(f"Young-Laplace calibration: n={args.n}, G={list(args.G)}, "
-              f"radii={list(args.radii)}")
+        print(f"Young-Laplace calibration: n={args.n}, G={list(args.G)}, radii={list(args.radii)}")
         for lvl in rec["levels"]:
-            print(f"  G_12={lvl['G_12']:.3f}  sigma_fit={lvl['sigma_fit']:.6f}  "
-                  f"max_err={lvl['max_rel_err']:.4f}  pass={lvl['pass']}")
+            print(
+                f"  G_12={lvl['G_12']:.3f}  sigma_fit={lvl['sigma_fit']:.6f}  "
+                f"max_err={lvl['max_rel_err']:.4f}  pass={lvl['pass']}"
+            )
         print(f"overall pass={rec['pass']}")
         print("=" * 70)
     return 0

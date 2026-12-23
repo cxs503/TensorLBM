@@ -16,7 +16,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ART = os.path.join(REPO, "benchmarks", "m34458_mcmp_poiseuille_laplace_closure", "artifacts")
@@ -130,7 +129,9 @@ def score_criteria(cells: dict, laplace: dict | None) -> dict:
         tag128 = f"128/{M}"
         if tag64 in cells and tag128 in cells:
             c5[f"M={M}"] = dict(
-                iface_err_64=cells[tag64]["comparison"]["interface_err"] if False else cells[tag64]["comparison"]["interface_err"],
+                iface_err_64=cells[tag64]["comparison"]["interface_err"]
+                if False
+                else cells[tag64]["comparison"]["interface_err"],
                 iface_err_128=cells[tag128]["comparison"]["interface_err"],
                 Q_err_64=cells[tag64]["comparison"]["Q_err"],
                 Q_err_128=cells[tag128]["comparison"]["Q_err"],
@@ -177,8 +178,11 @@ def score_criteria(cells: dict, laplace: dict | None) -> dict:
         pass_=all(
             v["pass_"]
             for k, v in crit.items()
-            if k.startswith("C") and k != "C7_pytest" and k != "C8_ledger_closure"
-            and isinstance(v, dict) and v.get("pass_") is not None
+            if k.startswith("C")
+            and k != "C7_pytest"
+            and k != "C8_ledger_closure"
+            and isinstance(v, dict)
+            and v.get("pass_") is not None
         ),
     )
 
@@ -197,8 +201,11 @@ def main(argv=None) -> int:
     overall = all(
         v["pass_"]
         for k, v in crit.items()
-        if k.startswith("C") and k != "C7_pytest" and k != "C8_ledger_closure"
-        and isinstance(v, dict) and v.get("pass_") is not None
+        if k.startswith("C")
+        and k != "C7_pytest"
+        and k != "C8_ledger_closure"
+        and isinstance(v, dict)
+        and v.get("pass_") is not None
     )
 
     verdict = dict(

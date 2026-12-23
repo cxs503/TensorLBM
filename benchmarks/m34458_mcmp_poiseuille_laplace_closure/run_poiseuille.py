@@ -83,8 +83,8 @@ DEFAULT = dict(
 
 #: viscosity ratio -> (tau_f_bottom, tau_f_top)  [nu = cs2*(tau-0.5)]
 RATIO_TAUS = {
-    0.1: (0.8, 3.5),   # nu_bottom=0.1, nu_top=1.0  -> mu1/mu2 = 0.1
-    1.0: (0.8, 0.8),   # nu_bottom=nu_top=0.1      -> mu1/mu2 = 1
+    0.1: (0.8, 3.5),  # nu_bottom=0.1, nu_top=1.0  -> mu1/mu2 = 0.1
+    1.0: (0.8, 0.8),  # nu_bottom=nu_top=0.1      -> mu1/mu2 = 1
     10.0: (3.5, 0.8),  # nu_bottom=1.0, nu_top=0.1 -> mu1/mu2 = 10
 }
 
@@ -312,15 +312,23 @@ def main(argv=None) -> int:
     c = rec["comparison"]
     print("\n" + "=" * 70)
     print(f"ny={args.ny}  M={args.M}  finite={rec['run']['finite']}  steady={rec['run']['steady']}")
-    print(f"u_max={rec['run']['u_max']:.6f}  S_ifc={rec['run']['spurious_ifc']:.6e}  "
-          f"ratio_ifc={c['spurious_ratio_ifc']:.6e}  S_bulk={rec['run']['spurious_bulk']:.6e}")
-    print(f"interface={rec['run']['interface_crossing']:.4f}  ref={rec['analytical']['h']:.4f}  "
-          f"err={c['interface_err']:.6f}")
-    print(f"Q_mix={rec['run']['Q_mix']:.6f}  Q_ref={rec['analytical']['Q_total']:.6f}  "
-          f"err={c['Q_err'] * 100:+.2f}%")
+    print(
+        f"u_max={rec['run']['u_max']:.6f}  S_ifc={rec['run']['spurious_ifc']:.6e}  "
+        f"ratio_ifc={c['spurious_ratio_ifc']:.6e}  S_bulk={rec['run']['spurious_bulk']:.6e}"
+    )
+    print(
+        f"interface={rec['run']['interface_crossing']:.4f}  ref={rec['analytical']['h']:.4f}  "
+        f"err={c['interface_err']:.6f}"
+    )
+    print(
+        f"Q_mix={rec['run']['Q_mix']:.6f}  Q_ref={rec['analytical']['Q_total']:.6f}  "
+        f"err={c['Q_err'] * 100:+.2f}%"
+    )
     print(f"L2={c['l2_err']:.6f}  mass_drift={c['mass_drift']:.6e}")
-    print(f"gates: L2={c['l2_pass']}  iface={c['interface_pass']}  "
-          f"Q={c['Q_pass']}  spurious={c['spurious_pass']}  mass={c['mass_pass']}")
+    print(
+        f"gates: L2={c['l2_pass']}  iface={c['interface_pass']}  "
+        f"Q={c['Q_pass']}  spurious={c['spurious_pass']}  mass={c['mass_pass']}"
+    )
     print("=" * 70)
     return 0
 

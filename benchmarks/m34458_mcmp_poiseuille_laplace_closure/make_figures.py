@@ -15,10 +15,7 @@ Figures (written to ``artifacts/figures/``):
 from __future__ import annotations
 
 import json
-import math
 import os
-import re
-import sys
 
 import matplotlib
 
@@ -121,8 +118,7 @@ def fig3_laplace(laplace: dict | None) -> str:
             # sigma/R line
             r = lvl["sigma_fit"]
             xs2 = [min(xs), max(xs)]
-            ax.plot(xs2, [r * x for x in xs2], "--", lw=1,
-                    label=f"sigma_fit/R (G={G:.3f})")
+            ax.plot(xs2, [r * x for x in xs2], "--", lw=1, label=f"sigma_fit/R (G={G:.3f})")
     ax.set_xlabel("1/R")
     ax.set_ylabel("Delta p")
     ax.set_title("Young-Laplace: Delta p vs 1/R (radius independence)")
