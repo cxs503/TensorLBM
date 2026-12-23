@@ -638,6 +638,7 @@ _LAZY_ATTRS: dict[str, tuple[str, str]] = {
     "effective_bfl_wall_distance": ("spalding_wall_model", "effective_bfl_wall_distance"),
     "ellipsoid_statistics": ("ellipsoid_benchmark", "ellipsoid_statistics"),
     "equilibrium": ("d2q9", "equilibrium"),
+    "equilibrium_d2q9": ("d2q9_equilibrium", "equilibrium"),
     "equilibrium27": ("d3q27", "equilibrium27"),
     "equilibrium3d": ("d3q19", "equilibrium3d"),
     "equilibrium_dg": ("dg_advection", "equilibrium_dg"),
@@ -1676,6 +1677,7 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
         run_cylinder_st2d1,
     )
     from .d2q9 import OPPOSITE, C, W, equilibrium, macroscopic
+    from .d2q9_equilibrium import equilibrium as equilibrium_d2q9
     from .d3q19 import OPPOSITE as OPPOSITE3D
     from .d3q19 import C as C3D
     from .d3q19 import W as W3D
@@ -2572,6 +2574,7 @@ __all__ = [
     "OPPOSITE",
     "equilibrium",
     "macroscopic",
+    "equilibrium_d2q9",
     "cylinder_mask",
     "make_channel_wall_mask",
     "bounce_back_cells",
