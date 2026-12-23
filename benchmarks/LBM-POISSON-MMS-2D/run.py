@@ -1,6 +1,6 @@
 """One-click reproduction for the LBM-POISSON-MMS-2D benchmark.
 
-Solves the manufactured-solution 2D Poisson problem on the N=32/64/128
+Solves the manufactured-solution 2D Poisson problem on the N=32/64/128/256
 convergence ladder, computes relative discrete L2 errors and observed
 convergence orders against the analytic manufactured solution, and writes
 ``results.json``, ``verdict.json``, ``convergence.png`` and ``fields.npz``
@@ -11,6 +11,7 @@ Predeclared gates (fixed before running; no threshold tuning afterwards):
 * G1 relative discrete L2 error at N=64 <= 1e-3
 * G2 observed order 32->64 >= 1.9
 * G3 observed order 64->128 >= 1.9
+* G4 observed order 128->256 >= 1.9
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
-GRID_SIZES = (32, 64, 128)
+GRID_SIZES = (32, 64, 128, 256)
 
 
 def _load_case_solver():
@@ -135,10 +136,16 @@ def main() -> int:
             "criterion": ">=",
             "pass": bool(orders[1] >= GATE_ORDER),
         },
+        "G4_order_128_256": {
+            "value": orders[2],
+            "threshold": GATE_ORDER,
+            "criterion": ">=",
+            "pass": bool(orders[2] >= GATE_ORDER),
+        },
     }
     verdict = {
         "benchmark": "LBM-POISSON-MMS-2D",
-        "mission_id": 34608,
+        "mission_id": 34777,
         "verdict": "PASS" if all(g["pass"] for g in gates.values()) else "FAIL",
         "gates": gates,
     }
