@@ -1,0 +1,78 @@
+{
+  "all_passed": true,
+  "gates": [
+    {
+      "id": "C1_l2_velocity",
+      "description": "power-law Poiseuille velocity L2 error vs the full-field analytic anchor (n in {0.5,0.75,1.0,1.25,1.5})",
+      "values": {
+        "n=0.5": 0.0055254733960779165,
+        "n=0.75": 0.0011358216730390051,
+        "n=1": 0.0003347059945411518,
+        "n=1.25": 0.00023547889554264184,
+        "n=1.5": 0.0001536776653718299
+      },
+      "worst": 0.0055254733960779165,
+      "threshold": 0.02,
+      "passed": true
+    },
+    {
+      "id": "C2_flow_rate",
+      "description": "power-law Poiseuille flow-rate error vs the closed-form Q = 2n/(2n+1)(G/K)^{1/n}H^{(2n+1)/n}",
+      "values": {
+        "n=0.5": -0.0002353986104328687,
+        "n=0.75": -4.606960075348443e-05,
+        "n=1": 0.0002125753089785576,
+        "n=1.25": 0.0004431630174330792,
+        "n=1.5": 0.00034080445766448975
+      },
+      "worst": 0.0004431630174330792,
+      "threshold": 0.02,
+      "passed": true
+    },
+    {
+      "id": "C3_plug_width",
+      "description": "Herschel-Bulkley plug half-width: |LBM fit r_c / (tau_y/rho a) - 1|",
+      "values": {
+        "fit": -0.03588374378568948,
+        "velocity": -0.6371582773364817,
+        "stress": -0.42970636968478015
+      },
+      "worst": -0.03588374378568948,
+      "threshold": 0.05,
+      "passed": true
+    },
+    {
+      "id": "C4_apparent_viscosity",
+      "description": "apparent-viscosity self-consistency: L2 error of the stress tau = nu_app*gamma vs the driving stress G|y| (yielded region)",
+      "values": {
+        "n=0.5": 0.004350020551046406,
+        "n=0.75": 0.0018646104338874226,
+        "n=1": 0.0023721610342410764,
+        "n=1.25": 0.0010460568176181456,
+        "n=1.5": 0.001185648017636926
+      },
+      "worst": 0.004350020551046406,
+      "threshold": 0.01,
+      "passed": true
+    },
+    {
+      "id": "C5_convergence_order",
+      "description": "grid-convergence order of the power-law channel L2 error",
+      "values": {
+        "fitted_order": 2.139282439522504,
+        "two_grid_orders": {
+          "16->32": 1.8985167170987223,
+          "32->64": 2.3800481619462786
+        },
+        "asymptotic_range": [
+          16,
+          32,
+          64
+        ]
+      },
+      "worst": 2.139282439522504,
+      "threshold": 1.8,
+      "passed": true
+    }
+  ]
+}
