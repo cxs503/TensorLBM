@@ -24,8 +24,9 @@ import argparse
 import json
 from pathlib import Path
 
-import matplotlib
 import numpy as np
+
+import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -54,14 +55,13 @@ def fig_convergence(run_dir: Path, fig_dir: Path, res: dict) -> Path:
 
     fig, ax = plt.subplots(figsize=(8, 4.5), dpi=130)
     ax.plot(steps, cd, lw=0.8, color="#1f77b4", label="Cd (MEM, Ladd 1994)")
-    ax.axhline(
-        cd_ref, color="crimson", ls="--", lw=1.4, label=f"Schiller-Naumann ref = {cd_ref:.4f}"
-    )
-    ax.axvspan(
-        win_start, steps[-1], color="orange", alpha=0.15, label=f"last-50% window (n={n_win})"
-    )
+    ax.axhline(cd_ref, color="crimson", ls="--", lw=1.4,
+               label=f"Schiller-Naumann ref = {cd_ref:.4f}")
+    ax.axvspan(win_start, steps[-1], color="orange", alpha=0.15,
+               label=f"last-50% window (n={n_win})")
     ax.axhline(cd_ref * 1.08, color="gray", ls=":", lw=0.8)
-    ax.axhline(cd_ref * 0.92, color="gray", ls=":", lw=0.8, label="±8% tolerance")
+    ax.axhline(cd_ref * 0.92, color="gray", ls=":", lw=0.8,
+               label="±8% tolerance")
     ax.set_xlabel("step")
     ax.set_ylabel("drag coefficient $C_D$")
     ax.set_title(
@@ -92,11 +92,8 @@ def fig_field(run_dir: Path, fig_dir: Path, res: dict, d: int = 16) -> Path | No
     cx, cy = nx // 2, ny // 2
     fig, ax = plt.subplots(figsize=(8, 5), dpi=130)
     im = ax.pcolormesh(
-        np.arange(nx + 1),
-        np.arange(ny + 1),
-        speed.T,
-        shading="auto",
-        cmap="viridis",
+        np.arange(nx + 1), np.arange(ny + 1), speed.T,
+        shading="auto", cmap="viridis",
     )
     ax.plot([cx], [cy], "r+", ms=14, mew=2, label="sphere center")
     ax.set_xlabel("x (lattice units)")
@@ -122,14 +119,14 @@ def fig_comparison(run_dir: Path, fig_dir: Path, res: dict) -> Path:
     fig, ax = plt.subplots(figsize=(5.5, 4.5), dpi=130)
     bars = ax.bar(
         ["reference\n(Schiller-Naumann)", "LBM D=32\n(MEM Ladd 1994)"],
-        [cd_ref, cd_got],
-        color=["#888", "#1f77b4"],
-        width=0.5,
+        [cd_ref, cd_got], color=["#888", "#1f77b4"], width=0.5,
     )
     ax.axhline(cd_ref * 1.08, color="gray", ls=":", lw=1)
-    ax.axhline(cd_ref * 0.92, color="gray", ls=":", lw=1, label="±8% tolerance band")
+    ax.axhline(cd_ref * 0.92, color="gray", ls=":", lw=1,
+               label="±8% tolerance band")
     for b, v in zip(bars, [cd_ref, cd_got]):
-        ax.text(b.get_x() + b.get_width() / 2, v + 0.03, f"{v:.4f}", ha="center", fontsize=9)
+        ax.text(b.get_x() + b.get_width() / 2, v + 0.03, f"{v:.4f}",
+                ha="center", fontsize=9)
     ax.set_ylabel("$C_D$")
     ax.set_title(
         f"Cd comparison, Re=50\nrel_err = {ana['rel_error_pct']:+.2f}%  "
@@ -153,11 +150,9 @@ def main() -> int:
     fig_dir = Path(args.fig_dir)
     fig_dir.mkdir(parents=True, exist_ok=True)
     res = json.loads((run_dir / "results.json").read_text())
-    outs = [
-        fig_convergence(run_dir, fig_dir, res),
-        fig_field(run_dir, fig_dir, res, d=res.get("D_cells", 16)),
-        fig_comparison(run_dir, fig_dir, res),
-    ]
+    outs = [fig_convergence(run_dir, fig_dir, res),
+            fig_field(run_dir, fig_dir, res, d=res.get('D_cells', 16)),
+            fig_comparison(run_dir, fig_dir, res)]
     for o in outs:
         print(o)
     return 0

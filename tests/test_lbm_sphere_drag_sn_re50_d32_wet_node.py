@@ -89,4 +89,6 @@ def test_case_domain_blockage_within_25pct(tmp_path):
     )
     pad0 = float(pad[0])
     blockage = 1.0 / (1.0 + 2.0 * pad0)
-    assert blockage <= 0.25 + 1e-12, f"transverse blockage {blockage:.3f} > 25%; use pad>=1.5."
+    assert blockage <= 0.25 + 1e-12, (
+        f"transverse blockage {blockage:.3f} > 25%; use pad>=1.5."
+    )

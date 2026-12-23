@@ -72,6 +72,8 @@ def build_config(
     out_dir: Path,
     pad: float = 1.5,
     u_lb: float = 0.05,
+    force_method: ForceMethod = ForceMethod.MOMENTUM_EXCHANGE,
+    mem_variant: str = "pair",
 ) -> GeneralSimConfig:
     """Physical setup: water-like fluid, sphere of diameter 1 m = d_cells cells.
 
@@ -109,8 +111,8 @@ def build_config(
             force_sample_interval=10,
             device="cpu",
             wall_treatment=WallTreatment.BOUNCE_BACK,  # spec: half-way BB
-            force_method=ForceMethod.MOMENTUM_EXCHANGE,  # spec
-            mem_variant="wet_node",  # R2 fix: bias-free wet-node MEM (standard Ladd sum form leaves the linear free-stream background uncancelled on the curved staircase surface -> +164.7% at Re=50/D=32)
+            force_method=force_method,  # spec: MOMENTUM_EXCHANGE
+            mem_variant=mem_variant,  # R2 fix: wet_node (standard Ladd sum form -> +164.7% at Re=50/D=32)
             divergence_check_interval=50,
             u_lb=u_lb,
         ),
@@ -123,9 +125,8 @@ def build_config(
     )
 
 
-def analyze(
-    cd: np.ndarray, n_samples: int, nx: int, u_lb: float, sample_interval: int, re: float
-) -> dict:
+def analyze(cd: np.ndarray, n_samples: int, nx: int, u_lb: float,
+            sample_interval: int, re: float) -> dict:
     """Predeclared analysis: last-50% time-average, >=200 samples after wake dev."""
     cd_ref = schiller_naumann_cd(re)
     # Wake development: free stream crosses the downstream half-domain.
@@ -142,7 +143,7 @@ def analyze(
     # Steady-state drift: last 25% vs preceding 25%.
     n_q = max(1, n_samples // 4)
     last_q = float(np.nanmean(cd[-n_q:]))
-    prev_q = float(np.nanmean(cd[-2 * n_q : -n_q]))
+    prev_q = float(np.nanmean(cd[-2 * n_q:-n_q]))
     drift_pct = (last_q - prev_q) / prev_q * 100.0 if prev_q else None
 
     rel_err = (cd_got - cd_ref) / cd_ref
@@ -172,9 +173,14 @@ def run_case(
     pad: float = 1.5,
     u_lb: float = 0.05,
     threads: int = 128,
+    method: str = "mem",
 ) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
-    cfg = build_config(re, d_cells, steps, out_dir, pad=pad, u_lb=u_lb)
+    fm = (ForceMethod.MOMENTUM_EXCHANGE if method == "mem"
+          else ForceMethod.PRESSURE_FRICTION)
+    mv = "wet_node" if method == "mem" else "standard"
+    cfg = build_config(re, d_cells, steps, out_dir, pad=pad, u_lb=u_lb,
+                       force_method=fm, mem_variant=mv)
     engine = GeneralSimEngine(cfg)
 
     t0 = time.time()
@@ -195,15 +201,13 @@ def run_case(
         log = engine.forces_log
         if not log:
             return
-        cd_arr = np.array([e.get("cd_total", float("nan")) for e in log], dtype=float)
+        cd_arr = np.array(
+            [e.get("cd_total", float("nan")) for e in log], dtype=float
+        )
         nx = setup_info["domain_lu"][2]
         snap = analyze(
-            cd_arr,
-            len(log),
-            nx,
-            u_lb,
-            cfg.solver.force_sample_interval,
-            re,
+            cd_arr, len(log), nx, u_lb,
+            cfg.solver.force_sample_interval, re,
         )
         snap["steps_done"] = int(engine.step_count)
         snap["diverged"] = bool(not torch.isfinite(engine.f).all().item())
@@ -220,7 +224,9 @@ def run_case(
             state["fh"] = open(csv_path, "w")
             state["fh"].write(",".join(state["keys"]) + "\n")
             state["fh"].flush()
-        state["fh"].write(",".join(str(entry[k]) for k in state["keys"]) + "\n")
+        state["fh"].write(
+            ",".join(str(entry[k]) for k in state["keys"]) + "\n"
+        )
         state["fh"].flush()
         state["count"] += 1
         if state["count"] == 1 or state["count"] % 50 == 0:
@@ -268,7 +274,8 @@ def run_case(
         "lattice": "D3Q19",
         "collision": "BGK",
         "wall": "half-way bounce-back",
-        "force_method": "momentum_exchange",
+        "force_method": ("momentum_exchange" if method == "mem"
+                          else "pressure_friction"),
         "mem_variant": cfg.solver.mem_variant,
         "u_lb": setup_info["u_lb"],
         "nu_lb": setup_info["nu_lb"],
@@ -278,8 +285,7 @@ def run_case(
         "total_cells": setup_info["total_cells"],
         "pad_D": pad,
         "blockage_transverse_linear": d_cells / setup_info["domain_lu"][1],
-        "blockage_area": math.pi
-        * (d_cells / 2.0) ** 2
+        "blockage_area": math.pi * (d_cells / 2.0) ** 2
         / (setup_info["domain_lu"][1] * setup_info["domain_lu"][0]),
         "steps_requested": steps,
         "steps_done": run_info["steps"],
@@ -292,7 +298,7 @@ def run_case(
         "got": {
             "Cd_MEM_last50pct": ana["cd_got"],
             "Cd_MEM_last_quarter": ana["cd_last_quarter"],
-            "Cl_last50pct": float(np.nanmean(cl[-max(1, n // 2) :])) if n else None,
+            "Cl_last50pct": float(np.nanmean(cl[-max(1, n // 2):])) if n else None,
             "n_samples": ana["n_samples"],
             "n_window": ana["n_window"],
             "first_sample_step": int(log[0]["step"]) if n else None,
@@ -325,17 +331,15 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--Re", type=float, default=50.0)
     ap.add_argument("--D", type=int, default=32)
-    ap.add_argument(
-        "--method", default="mem", choices=["mem"], help="force method (spec: momentum_exchange)"
-    )
+    ap.add_argument("--method", default="mem", choices=["mem", "pf"],
+                    help="force method: mem=momentum_exchange (spec), "
+                         "pf=pressure+friction (diagnostic cross-check)")
     ap.add_argument("--steps", type=int, default=6000)
-    ap.add_argument(
-        "--pad", type=float, default=1.5, help="domain padding in units of D (spec: 1.5 -> 4D box)"
-    )
+    ap.add_argument("--pad", type=float, default=1.5,
+                    help="domain padding in units of D (spec: 1.5 -> 4D box)")
     ap.add_argument("--u_lb", type=float, default=0.05)
-    ap.add_argument(
-        "--threads", type=int, default=128, help="pinned CPU thread count (reproducibility)"
-    )
+    ap.add_argument("--threads", type=int, default=128,
+                    help="pinned CPU thread count (reproducibility)")
     ap.add_argument("--out", default=str(REPO_ROOT / "runs" / "LBM-SPHERE-DRAG-SN-RE50-D32"))
     args = ap.parse_args()
 
@@ -344,15 +348,12 @@ def main() -> int:
 
     out_root = Path(args.out)
     rec = run_case(
-        args.Re,
-        args.D,
-        args.steps,
-        out_root,
-        pad=args.pad,
-        u_lb=args.u_lb,
-        threads=args.threads,
+        args.Re, args.D, args.steps, out_root,
+        pad=args.pad, u_lb=args.u_lb, threads=args.threads,
+        method=args.method,
     )
-    return 0 if (rec["steps_done"] >= rec["steps_requested"] and not rec["diverged"]) else 1
+    return 0 if (rec["steps_done"] >= rec["steps_requested"]
+                 and not rec["diverged"]) else 1
 
 
 if __name__ == "__main__":
