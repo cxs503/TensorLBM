@@ -49,8 +49,6 @@ from tensorlbm.mcmp_verification import (  # noqa: E402
     young_laplace_calibration,
 )
 
-torch.set_grad_enabled(False)
-
 # ---------------------------------------------------------------------------
 # Default configuration (SC-MCMP two-component model)
 # ---------------------------------------------------------------------------
@@ -83,6 +81,7 @@ SPURIOUS_ROWS = [
 ]
 
 
+@torch.no_grad()
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="artifacts/laplace.json")
