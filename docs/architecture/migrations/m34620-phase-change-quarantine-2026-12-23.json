@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-23T09:49:58+08:00",
+  "base_main": "7f8e6335f3bf4e7e3b3d8441d4d8393123e8b54d",
+  "base_main_tree": "076d41f83f97e22024c563333b2ec90413d53f52",
+  "source_pr": 3715,
+  "source_head": "481aeb458d46c3cd97193640002e802677cab016",
+  "merge_commit": "7f8e6335f3bf4e7e3b3d8441d4d8393123e8b54d",
+  "merged_at": "2026-12-23T09:36:48+08:00",
+  "merge_gate_state": "merged_while_exact_head_full_ci_was_in_progress",
+  "purpose": "Remove synthetic and placeholder phase-change claims from the formal source, test, and evidence surfaces while preserving every original object byte-for-byte under development.",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "exact_head_workflows_at_observation": {
+    "repository_governance": {
+      "run": 51219957647,
+      "conclusion": "success"
+    },
+    "numerical_integrity_cpu": {
+      "run": 51219957609,
+      "conclusion": "success"
+    },
+    "model_units": {
+      "run": 51219957671,
+      "conclusion": "success"
+    },
+    "ci": {
+      "run": 51219957696,
+      "status": "in_progress"
+    }
+  },
+  "scientific_integrity_findings": [
+    {
+      "criterion": "A4 latent heat conservation",
+      "finding": "Both mass and energy changes are constructed from the same constant m_dot; this is an identity, not a solver conservation measurement."
+    },
+    {
+      "criterion": "A6 Rayleigh-Taylor growth",
+      "finding": "The measured amplitude is generated from omega_theory and then inverted to recover omega_theory; no simulated interface growth is measured."
+    },
+    {
+      "criterion": "A7 mass conservation",
+      "finding": "mass_final is assigned directly to mass_init; no phase-change solver state is evolved."
+    },
+    {
+      "criterion": "A8 plot generation",
+      "finding": "The jet velocity field is an explicitly labelled placeholder sinusoidal field."
+    },
+    {
+      "criterion": "report evidence",
+      "finding": "The report asserts A1-A8 PASS and three generated plots, but its figures array is empty and the cited cluster job is queued."
+    }
+  ],
+  "files": [
+    {
+      "old_path": "src/tensorlbm/phase_change_verification.py",
+      "new_path": "development/evidence/m34620/phase_change_verification.py.txt",
+      "original_git_blob": "9a03d7a6a7a22c55f853f431e81ad9d861e3b09e",
+      "original_sha256": "761d4d90cb56b50c2827f95732028b57aec2cadd0748e597ee715cd34534aa33",
+      "original_size_bytes": 11991,
+      "candidate_sha256": "761d4d90cb56b50c2827f95732028b57aec2cadd0748e597ee715cd34534aa33",
+      "candidate_size_bytes": 11991,
+      "compatibility": "No pre-#3715 maintained consumer exists; the module was present on main for less than one hour and is not retained as an importable shim."
+    },
+    {
+      "old_path": "tests/test_phase_change_verification.py",
+      "new_path": "development/evidence/m34620/test_phase_change_verification.py.txt",
+      "original_git_blob": "4f5fb3a9960decd6a6622f9bab951bacb18793fa",
+      "original_sha256": "c04a2f979a3e4ecc3b59bf413ac7892a6bef0181b77188a69feb19423e7d7fbd",
+      "original_size_bytes": 5785,
+      "candidate_sha256": "c04a2f979a3e4ecc3b59bf413ac7892a6bef0181b77188a69feb19423e7d7fbd",
+      "candidate_size_bytes": 5785,
+      "compatibility": "Archived as non-importable text because its assertions accept self-generated identities and placeholder outputs."
+    },
+    {
+      "old_path": "docs/m34620/report.json",
+      "new_path": "development/evidence/m34620/report.json",
+      "original_git_blob": "d6c9813678ea480e87c00625be7761ba70253518",
+      "original_sha256": "5bf24b1b10ffabfb1f4fb49817e3bf3030542e208dcc2701dd7d96922cd6a817",
+      "original_size_bytes": 3353,
+      "candidate_sha256": "5bf24b1b10ffabfb1f4fb49817e3bf3030542e208dcc2701dd7d96922cd6a817",
+      "candidate_size_bytes": 3353,
+      "compatibility": "The report remains retrievable as historical delivery evidence but is removed from the maintained documentation and scientific evidence surface."
+    }
+  ],
+  "unresolved_requirements": [
+    "Replace A4, A6, and A7 identities with outputs from an actual phase-change-capable solver.",
+    "Generate every figure from current-run solver data and publish a non-empty figure manifest with checksums.",
+    "Complete the cited compute job and preserve raw inputs, environment, logs, and outputs.",
+    "Run the exact candidate through all applicable CI and independent scientific review before restoring any PASS claim."
+  ],
+  "numerical_algorithms_changed_by_quarantine": false,
+  "scientific_rerun_performed": false,
+  "scientific_acceptance": "rejected_pending_real_solver_evidence"
+}

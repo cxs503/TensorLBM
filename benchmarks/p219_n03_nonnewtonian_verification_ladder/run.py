@@ -40,7 +40,6 @@ sys.path.insert(0, str(REPO / "src"))
 import torch  # noqa: E402
 
 from tensorlbm.nonnewtonian_verification_ladder import (  # noqa: E402
-    POWERLAW_N_VALUES,
     run_verification_ladder,
 )
 
@@ -68,20 +67,29 @@ def _f(obj):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--fast", action="store_true",
-                    help="shrink every grid (h = 16/24/32, [16, 32]) for a quick check")
+    ap.add_argument(
+        "--fast",
+        action="store_true",
+        help="shrink every grid (h = 16/24/32, [16, 32]) for a quick check",
+    )
     args = ap.parse_args(argv)
 
     torch.set_num_threads(4)
     t0 = time.time()
     if args.fast:
         res = run_verification_ladder(
-            h_profile=16, h_plug=48, h_viscosity=48, h_convergence=(16, 32),
+            h_profile=16,
+            h_plug=48,
+            h_viscosity=48,
+            h_convergence=(16, 32),
             n_steps=10_000,
         )
     else:
         res = run_verification_ladder(
-            h_profile=32, h_plug=48, h_viscosity=64, h_convergence=(16, 32, 64),
+            h_profile=32,
+            h_plug=48,
+            h_viscosity=64,
+            h_convergence=(16, 32, 64),
             n_steps=20_000,
         )
     elapsed = time.time() - t0
@@ -90,8 +98,7 @@ def main(argv=None) -> int:
     def _strip(obj):
         """Drop non-JSON-serialisable solver internals from the rung results."""
         if isinstance(obj, dict):
-            return {k: _strip(v) for k, v in obj.items()
-                    if k not in ("closure", "out", "ref")}
+            return {k: _strip(v) for k, v in obj.items() if k not in ("closure", "out", "ref")}
         if isinstance(obj, (list, tuple)):
             return [_strip(v) for v in obj]
         return obj
@@ -100,7 +107,7 @@ def main(argv=None) -> int:
         "case": "p219_n03_nonnewtonian_verification_ladder",
         "node": "P219-N03",
         "title": "Non-Newtonian power-law verification ladder: Poiseuille full-field "
-                 "anchor + Herschel-Bulkley plug + apparent-viscosity self-consistency",
+        "anchor + Herschel-Bulkley plug + apparent-viscosity self-consistency",
         "mode": "fast" if args.fast else "production",
         "verdict": res["verdict"],
         "criteria": _f(res["criteria"]),
@@ -123,8 +130,11 @@ def main(argv=None) -> int:
             {
                 "id": "C1_l2_velocity",
                 "description": "power-law Poiseuille velocity L2 error vs the "
-                                "full-field analytic anchor (n in {0.5,0.75,1.0,1.25,1.5})",
-                "values": {k: c["l2_vs_closed_form"] for k, c in res["rungs"]["rung2_poiseuille"]["cases"].items()},
+                "full-field analytic anchor (n in {0.5,0.75,1.0,1.25,1.5})",
+                "values": {
+                    k: c["l2_vs_closed_form"]
+                    for k, c in res["rungs"]["rung2_poiseuille"]["cases"].items()
+                },
                 "worst": res["criteria"]["C1_l2_velocity"]["worst"],
                 "threshold": 0.02,
                 "passed": res["criteria"]["C1_l2_velocity"]["passed"],
@@ -132,8 +142,11 @@ def main(argv=None) -> int:
             {
                 "id": "C2_flow_rate",
                 "description": "power-law Poiseuille flow-rate error vs the closed-form "
-                                "Q = 2n/(2n+1)(G/K)^{1/n}H^{(2n+1)/n}",
-                "values": {k: c["flow_rate_relative_error"] for k, c in res["rungs"]["rung2_poiseuille"]["cases"].items()},
+                "Q = 2n/(2n+1)(G/K)^{1/n}H^{(2n+1)/n}",
+                "values": {
+                    k: c["flow_rate_relative_error"]
+                    for k, c in res["rungs"]["rung2_poiseuille"]["cases"].items()
+                },
                 "worst": res["criteria"]["C2_flow_rate"]["worst"],
                 "threshold": 0.02,
                 "passed": res["criteria"]["C2_flow_rate"]["passed"],
@@ -143,8 +156,12 @@ def main(argv=None) -> int:
                 "description": "Herschel-Bulkley plug half-width: |LBM fit r_c / (tau_y/rho a) - 1|",
                 "values": {
                     "fit": res["rungs"]["rung3_hb_plug"]["plug_width_relative_error"],
-                    "velocity": res["rungs"]["rung3_hb_plug"]["r_c_lbm_velocity"] / res["rungs"]["rung3_hb_plug"]["r_c_ideal"] - 1.0,
-                    "stress": res["rungs"]["rung3_hb_plug"]["r_c_lbm_stress"] / res["rungs"]["rung3_hb_plug"]["r_c_ideal"] - 1.0,
+                    "velocity": res["rungs"]["rung3_hb_plug"]["r_c_lbm_velocity"]
+                    / res["rungs"]["rung3_hb_plug"]["r_c_ideal"]
+                    - 1.0,
+                    "stress": res["rungs"]["rung3_hb_plug"]["r_c_lbm_stress"]
+                    / res["rungs"]["rung3_hb_plug"]["r_c_ideal"]
+                    - 1.0,
                 },
                 "worst": res["rungs"]["rung3_hb_plug"]["plug_width_relative_error"],
                 "threshold": 0.05,
@@ -153,8 +170,11 @@ def main(argv=None) -> int:
             {
                 "id": "C4_apparent_viscosity",
                 "description": "apparent-viscosity self-consistency: L2 error of the stress "
-                                "tau = nu_app*gamma vs the driving stress G|y| (yielded region)",
-                "values": {k: c["stress_l2"] for k, c in res["rungs"]["rung4_apparent_viscosity"]["cases"].items()},
+                "tau = nu_app*gamma vs the driving stress G|y| (yielded region)",
+                "values": {
+                    k: c["stress_l2"]
+                    for k, c in res["rungs"]["rung4_apparent_viscosity"]["cases"].items()
+                },
                 "worst": res["criteria"]["C4_apparent_viscosity"]["worst"],
                 "threshold": 0.01,
                 "passed": res["criteria"]["C4_apparent_viscosity"]["passed"],

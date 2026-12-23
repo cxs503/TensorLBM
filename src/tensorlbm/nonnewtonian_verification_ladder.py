@@ -60,10 +60,7 @@ from .nonnewtonian_frontier import (
     run_channel,
     symmetrise,
 )
-from .nonnewtonian_frontier.reference import (
-    power_law_velocity,
-    power_law_wall_shear_rate,
-)
+from .nonnewtonian_frontier.reference import power_law_velocity
 
 __all__ = [
     "POWERLAW_N_VALUES",
@@ -242,7 +239,7 @@ def _powerlaw_case(
     H = 0.5 * h
     gamma_wall_target = u_max_target * (n + 1.0) / (n * H)
     K = nu_wall * gamma_wall_target ** (1.0 - n)
-    accel = K * gamma_wall_target ** n / H
+    accel = K * gamma_wall_target**n / H
     closure = power_law(K, n)
     y = torch.arange(h + 2, dtype=torch.float64) - 0.5 - H
     ref = channel_reference(closure, accel, H, y=y, n_panels=4000)
@@ -250,8 +247,14 @@ def _powerlaw_case(
     u_init[0] = 0.0
     u_init[-1] = 0.0
     out = run_channel(
-        h, accel, closure, nx=nx, n_steps=n_steps, tol=tol,
-        check_every=check_every, u_init=u_init,
+        h,
+        accel,
+        closure,
+        nx=nx,
+        n_steps=n_steps,
+        tol=tol,
+        check_every=check_every,
+        u_init=u_init,
     )
     rows = out["fluid_rows"]
     y_num = out["y"][rows]
@@ -301,8 +304,9 @@ def verify_powerlaw_poiseuille(
     """
     cases = {}
     for n in n_values:
-        cases[f"n={n:g}"] = _powerlaw_case(h, n, u_max_target=u_max_target,
-                                            nu_wall=nu_wall, **kwargs)
+        cases[f"n={n:g}"] = _powerlaw_case(
+            h, n, u_max_target=u_max_target, nu_wall=nu_wall, **kwargs
+        )
     worst_l2 = max(c["l2_vs_closed_form"] for c in cases.values())
     worst_flow = max(abs(c["flow_rate_relative_error"]) for c in cases.values())
     return {
@@ -343,13 +347,25 @@ def verify_hb_plug_flow(
     u_init[0] = 0.0
     u_init[-1] = 0.0
     out = run_channel(
-        h, accel, closure, nx=4, n_steps=kwargs.get("n_steps", 20_000),
-        tol=kwargs.get("tol", 1.0e-5), check_every=kwargs.get("check_every", 500),
+        h,
+        accel,
+        closure,
+        nx=4,
+        n_steps=kwargs.get("n_steps", 20_000),
+        tol=kwargs.get("tol", 1.0e-5),
+        check_every=kwargs.get("check_every", 500),
         u_init=u_init,
     )
     rep = plug_report(
-        closure, accel, out["y"], out["u"], out["gamma_dot"].mean(dim=1),
-        y_ref=y, u_ref=ref["u"], gamma_ref=ref["gamma_dot"], half_width=H,
+        closure,
+        accel,
+        out["y"],
+        out["u"],
+        out["gamma_dot"].mean(dim=1),
+        y_ref=y,
+        u_ref=ref["u"],
+        gamma_ref=ref["gamma_dot"],
+        half_width=H,
     )
     return {
         "h": h,
@@ -442,7 +458,7 @@ def grid_convergence_order(
     pairs = {}
     for h0, h1 in zip(hs[:-1], hs[1:]):
         pairs[f"{h0}->{h1}"] = math.log(errs[h0] / errs[h1]) / math.log(h1 / h0)
-    floor = 2.0 * (u_max_target / (1.0 / 3 ** 0.5)) ** 2
+    floor = 2.0 * (u_max_target / (1.0 / 3**0.5)) ** 2
     asym = [h for h in hs if errs[h] > floor]
     if len(asym) < 2:
         asym = hs[:-1]
@@ -490,28 +506,47 @@ def run_verification_ladder(
     rung5 = grid_convergence_order(grids=h_convergence, **kwargs)
 
     criteria = {
-        "C1_l2_velocity": {"worst": rung2["worst_l2"], "threshold": 0.02,
-                           "passed": rung2["worst_l2"] < 0.02},
-        "C2_flow_rate": {"worst": rung2["worst_flow_rate_error"], "threshold": 0.02,
-                         "passed": rung2["worst_flow_rate_error"] < 0.02},
-        "C3_plug_width": {"worst": abs(rung3["plug_width_relative_error"]), "threshold": 0.05,
-                          "passed": abs(rung3["plug_width_relative_error"]) < 0.05},
-        "C4_apparent_viscosity": {"worst": rung4["worst_stress_l2"], "threshold": 0.01,
-                                  "passed": rung4["worst_stress_l2"] < 0.01},
-        "C5_convergence_order": {"fitted": rung5["fitted_order"], "threshold": 1.8667,
-                                 "passed": rung5["fitted_order"] >= 1.8},
+        "C1_l2_velocity": {
+            "worst": rung2["worst_l2"],
+            "threshold": 0.02,
+            "passed": rung2["worst_l2"] < 0.02,
+        },
+        "C2_flow_rate": {
+            "worst": rung2["worst_flow_rate_error"],
+            "threshold": 0.02,
+            "passed": rung2["worst_flow_rate_error"] < 0.02,
+        },
+        "C3_plug_width": {
+            "worst": abs(rung3["plug_width_relative_error"]),
+            "threshold": 0.05,
+            "passed": abs(rung3["plug_width_relative_error"]) < 0.05,
+        },
+        "C4_apparent_viscosity": {
+            "worst": rung4["worst_stress_l2"],
+            "threshold": 0.01,
+            "passed": rung4["worst_stress_l2"] < 0.01,
+        },
+        "C5_convergence_order": {
+            "fitted": rung5["fitted_order"],
+            "threshold": 1.8667,
+            "passed": rung5["fitted_order"] >= 1.8,
+        },
     }
     all_pass = all(c["passed"] for c in criteria.values())
     return {
         "verdict": "PASS" if all_pass else "FAIL",
         "criteria": criteria,
-        "rungs": {"rung2_poiseuille": rung2, "rung3_hb_plug": rung3,
-                  "rung4_apparent_viscosity": rung4, "rung5_convergence": rung5},
+        "rungs": {
+            "rung2_poiseuille": rung2,
+            "rung3_hb_plug": rung3,
+            "rung4_apparent_viscosity": rung4,
+            "rung5_convergence": rung5,
+        },
         "summary": {
-            "C1": f"L2 < {criteria['C1_l2_velocity']['worst']*100:.2f}% (threshold 2%)",
-            "C2": f"Q < {criteria['C2_flow_rate']['worst']*100:.2f}% (threshold 2%)",
-            "C3": f"plug < {criteria['C3_plug_width']['worst']*100:.2f}% (threshold 5%)",
-            "C4": f"stress < {criteria['C4_apparent_viscosity']['worst']*100:.2f}% (threshold 1%)",
+            "C1": f"L2 < {criteria['C1_l2_velocity']['worst'] * 100:.2f}% (threshold 2%)",
+            "C2": f"Q < {criteria['C2_flow_rate']['worst'] * 100:.2f}% (threshold 2%)",
+            "C3": f"plug < {criteria['C3_plug_width']['worst'] * 100:.2f}% (threshold 5%)",
+            "C4": f"stress < {criteria['C4_apparent_viscosity']['worst'] * 100:.2f}% (threshold 1%)",
             "C5": f"order {criteria['C5_convergence_order']['fitted']:.2f} (threshold 1.8)",
         },
     }

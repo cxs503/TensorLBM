@@ -6,6 +6,27 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [m34620 phase-change quarantine ledger](migrations/m34620-phase-change-quarantine-2026-12-23.json)
+records that PR #3715 entered main while its exact-head full CI was still
+running and presented self-generated identities and a placeholder vector field
+as A1–A8 scientific PASS evidence. All three original objects are preserved
+byte-for-byte under `development/evidence/m34620/`; the Python objects are
+non-importable text, and the empty-figure report is no longer maintained
+documentation. This batch changes no numerical algorithm or threshold and does
+not rerun science. Formal restoration requires real solver outputs, current-run
+artifacts, completed exact-head CI and independent scientific review.
+
+The [post-R62 merge-gate recovery ledger](migrations/post-r62-merge-gate-recovery-2026-12-23.json)
+records that PR #3702 entered main after its exact-head full CI had completed
+with 160 failures and 15 errors, PR #3712 entered with repository governance
+failed and full CI still running, and PR #3713 entered with full CI still
+running. Those merge events are not acceptance. The recovery applies only Ruff
+safe import cleanup and formatting to the seven files changed by #3712 and
+#3713, with identical normalized non-import AST fingerprints. It changes no
+numerical algorithm, assertion, threshold, dependency, directory or scientific
+verdict. Exact-head full CI remains mandatory and its unresolved failures are
+an explicit blocker, not a historical Verified result.
+
 The [m34305 KBC3 root-recovery ledger](migrations/m34305-kbc3-root-recovery-2026-12-22.json)
 records the concurrent PR #3695 gate breach that reintroduced a top-level
 `data/` directory and root campaign runner. The full KBC3 submission is

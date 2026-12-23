@@ -21,11 +21,9 @@ runs in about two minutes on one core; the production numbers live in
 
 from __future__ import annotations
 
-import math
 import sys
 from pathlib import Path
 
-import numpy as np
 import pytest
 import torch
 
@@ -46,7 +44,6 @@ from tensorlbm.nonnewtonian_verification_ladder import (  # noqa: E402
     verify_powerlaw_poiseuille,
 )
 
-
 # ---------------------------------------------------------------------------
 # rung 2 — full-field analytic anchor (no LBM)
 # ---------------------------------------------------------------------------
@@ -60,7 +57,7 @@ def test_powerlaw_anchor_velocity_closed_form():
         a = powerlaw_poiseuille_anchor(H, G, K, n, y=y)
         p = (n + 1.0) / n
         pref = n / (n + 1.0) * (G / K) ** (1.0 / n)
-        u_ref = pref * (H ** p - torch.clamp(y.abs(), max=H) ** p)
+        u_ref = pref * (H**p - torch.clamp(y.abs(), max=H) ** p)
         assert torch.allclose(a["u"], u_ref, rtol=1e-10, atol=1e-12)
         # no-slip at the walls, u_max at the centre
         assert float(a["u"][0]) == pytest.approx(0.0, abs=1e-12)
@@ -103,10 +100,12 @@ def test_powerlaw_anchor_flow_rate_closed_form():
         a = powerlaw_poiseuille_anchor(H, G, K, n)
         q_closed = powerlaw_anchor_flow_rate(H, G, K, n)
         assert a["flow_rate"] == pytest.approx(q_closed, rel=1e-12)
-        assert a["mean_velocity"] == pytest.approx(powerlaw_anchor_mean_velocity(H, G, K, n), rel=1e-12)
+        assert a["mean_velocity"] == pytest.approx(
+            powerlaw_anchor_mean_velocity(H, G, K, n), rel=1e-12
+        )
         # Newtonian limit: Q = 2/3·(G/ν)·H³
         if n == 1.0:
-            assert q_closed == pytest.approx(2.0 / 3.0 * G / K * H ** 3, rel=1e-12)
+            assert q_closed == pytest.approx(2.0 / 3.0 * G / K * H**3, rel=1e-12)
 
 
 def test_powerlaw_anchor_newtonian_limit():
@@ -114,9 +113,9 @@ def test_powerlaw_anchor_newtonian_limit():
     H, G, nu = 10.0, 1.0e-4, 0.05
     y = torch.linspace(0.0, H, 51, dtype=torch.float64)
     a = powerlaw_poiseuille_anchor(H, G, nu, 1.0, y=y)
-    u_parabola = G * (H ** 2 - y ** 2) / (2.0 * nu)
+    u_parabola = G * (H**2 - y**2) / (2.0 * nu)
     assert torch.allclose(a["u"], u_parabola, rtol=1e-10)
-    assert a["u_max"] == pytest.approx(G * H ** 2 / (2.0 * nu), rel=1e-10)
+    assert a["u_max"] == pytest.approx(G * H**2 / (2.0 * nu), rel=1e-10)
 
 
 def test_powerlaw_anchor_validation():
@@ -148,7 +147,9 @@ def test_powerlaw_lbm_profile_and_flow_all_n():
     # every individual n also passes (not just the worst)
     for key, case in r["cases"].items():
         assert case["l2_vs_closed_form"] < 0.02, f"{key}: L2 = {case['l2_vs_closed_form']:.3%}"
-        assert abs(case["flow_rate_relative_error"]) < 0.02, f"{key}: Q err = {case['flow_rate_relative_error']:.3%}"
+        assert abs(case["flow_rate_relative_error"]) < 0.02, (
+            f"{key}: Q err = {case['flow_rate_relative_error']:.3%}"
+        )
         assert case["converged"], f"{key}: solver did not converge"
     # the Newtonian control (n = 1) is an order of magnitude tighter
     assert r["cases"]["n=1"]["l2_vs_closed_form"] < 0.005
@@ -223,8 +224,12 @@ def test_verification_ladder_verdict():
     re-run in under a minute; every gate still has a comfortable margin.
     """
     r = run_verification_ladder(
-        h_profile=16, h_plug=48, h_viscosity=48, h_convergence=(16, 32),
-        n_values=(0.5,), n_steps=20_000,
+        h_profile=16,
+        h_plug=48,
+        h_viscosity=48,
+        h_convergence=(16, 32),
+        n_values=(0.5,),
+        n_steps=20_000,
     )
     assert r["verdict"] == "PASS"
     for key, gate in r["criteria"].items():
