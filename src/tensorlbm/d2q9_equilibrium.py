@@ -81,9 +81,7 @@ def equilibrium(rho: float, ux: float, uy: float) -> list[float]:
     populations: list[float] = []
     for weight, (cx, cy) in zip(WEIGHTS, DIRECTIONS):
         cu = ux * cx + uy * cy
-        populations.append(
-            weight * rho * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * speed_squared)
-        )
+        populations.append(weight * rho * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * speed_squared))
     return populations
 
 
