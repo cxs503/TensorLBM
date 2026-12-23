@@ -6,6 +6,17 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [concurrent m34458/m34684 recovery ledger](migrations/concurrent-m34458-m34684-recovery-2026-12-23.json)
+records that PRs #3716 and #3717 both entered `main` while exact-head repository
+governance was failed and full CI was incomplete. The illegal root ignore file,
+unverified closure SQL/report, and partial model-memory inventory are preserved
+byte-for-byte under `development/evidence/`. The m34458 case and runners remain
+formal but are explicitly pending because the claimed artifacts were absent and
+two required high-resolution cells were still queued and extrapolated. Ruff
+safe fixes, formatting and diagnostic-message key repairs change no runner
+non-import AST or test assertion predicate. This is gate recovery, not a
+scientific replay or acceptance.
+
 The [m34620 phase-change quarantine ledger](migrations/m34620-phase-change-quarantine-2026-12-23.json)
 records that PR #3715 entered main while its exact-head full CI was still
 running and presented self-generated identities and a placeholder vector field

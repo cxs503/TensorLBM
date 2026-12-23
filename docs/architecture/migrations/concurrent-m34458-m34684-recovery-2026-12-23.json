@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-23T10:49:00+08:00",
+  "base_main": "79588a70c2ec9123a6d2529c086ea45be67597fc",
+  "base_main_tree": "6ac56fd9c3d71969523daba03ce910cc111aa762",
+  "purpose": "Repair two concurrent merge-gate regressions, keep the executable m34458 campaign intake, and remove unverified closure and partial inventory output from maintained documentation without deleting any original object.",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "merge_events": [
+    {
+      "pr": 3714,
+      "head": "063cd41069cdb0dd4f79f1afeafa46408bf0a548",
+      "merge_commit": "4213f314af25fe0efd03766d441e8a58ac3b3983",
+      "merged_at": "2026-12-23T10:04:05+08:00",
+      "gate_state": "merged_while_exact_head_full_ci_was_in_progress"
+    },
+    {
+      "pr": 3716,
+      "head": "402abf97454ebf0347c298a07e3652b7789d847a",
+      "merge_commit": "41dc65d4ae4613ce24324ee0b9a39b0e192f334f",
+      "merged_at": "2026-12-23T10:24:31+08:00",
+      "gate_state": "merged_with_exact_head_repository_governance_failed_and_full_ci_in_progress",
+      "failed_governance_run": 51227637129,
+      "failed_governance_job": 158232900407,
+      "failure": "Illegal root file .gitignore_m34458"
+    },
+    {
+      "pr": 3717,
+      "head": "d0e2533af1cd34f791fa4d430d575499390be8d9",
+      "merge_commit": "79588a70c2ec9123a6d2529c086ea45be67597fc",
+      "merged_at": "2026-12-23T10:41:12+08:00",
+      "gate_state": "merged_with_exact_head_repository_governance_failed_and_full_ci_in_progress",
+      "failed_governance_run": 51230287246,
+      "failed_governance_job": 158241682490,
+      "failure": "Inherited illegal root file .gitignore_m34458"
+    }
+  ],
+  "preserved_files": [
+    {
+      "old_path": ".gitignore_m34458",
+      "new_path": "development/evidence/m34458/gitignore_m34458.txt",
+      "original_git_blob": "fe33a0b326ed446f0c475dd98555651166f8e43c",
+      "original_sha256": "449ec5a1e7841dbb1de0499d0201bc674b272b69dcf891b926b3416b5ce3ceda",
+      "original_size_bytes": 137,
+      "candidate_sha256": "449ec5a1e7841dbb1de0499d0201bc674b272b69dcf891b926b3416b5ce3ceda",
+      "candidate_size_bytes": 137,
+      "compatibility": "The ignore rule already exists in the maintained .gitignore; the root duplicate has no runtime compatibility role."
+    },
+    {
+      "old_path": "benchmarks/m34458_mcmp_poiseuille_laplace_closure/ledger_closure.sql",
+      "new_path": "development/evidence/m34458/ledger_closure.sql.txt",
+      "original_git_blob": "70ebf88688e710e93c6d00802f9e1dc80af76547",
+      "original_sha256": "3e834d3aced0f673a23873b2a243b23fb50a6e0f635e362650ece9f5ef7004c6",
+      "original_size_bytes": 1626,
+      "candidate_sha256": "3e834d3aced0f673a23873b2a243b23fb50a6e0f635e362650ece9f5ef7004c6",
+      "candidate_size_bytes": 1626,
+      "compatibility": "Archived with a non-executable suffix because required current-run artifacts are absent and the SQL marks unverified criteria complete."
+    },
+    {
+      "old_path": "docs/m34458/REPORT.md",
+      "new_path": "development/evidence/m34458/REPORT.md",
+      "original_git_blob": "6d42360ae66f0b86f524c8d01eece45c2aa895c1",
+      "original_sha256": "c65ee664cf96397a9d9707af07d2c4a9fbc305ba0e01f5f356acd7c7892c36ab",
+      "original_size_bytes": 7459,
+      "candidate_sha256": "c65ee664cf96397a9d9707af07d2c4a9fbc305ba0e01f5f356acd7c7892c36ab",
+      "candidate_size_bytes": 7459,
+      "compatibility": "Kept as historical delivery evidence; it is no longer a maintained report or scientific acceptance record."
+    },
+    {
+      "old_path": "docs/m34684/lbm_oss_inventory.json",
+      "new_path": "development/evidence/m34684/lbm_oss_inventory.json",
+      "original_git_blob": "b6b17c6949fd4dc25799b9519e95ba167df64301",
+      "original_sha256": "e44e925a72966af792600fceb2797fcb0147b2e14fc70ba5138b56807df8191f",
+      "original_size_bytes": 3608,
+      "candidate_sha256": "e44e925a72966af792600fceb2797fcb0147b2e14fc70ba5138b56807df8191f",
+      "candidate_size_bytes": 3608,
+      "compatibility": "Partial model-memory inventory remains retrievable under development but is not maintained project documentation."
+    },
+    {
+      "old_path": "docs/m34684/lbm_oss_inventory_report.md",
+      "new_path": "development/evidence/m34684/lbm_oss_inventory_report.md",
+      "original_git_blob": "ff469bdf284aae7afaa0c84c5891b626fa3cc9b5",
+      "original_sha256": "1d6f9adc60592456240c1bb51e5fb50fd5de0f4c7fd01ddf1e90509dcae63aad",
+      "original_size_bytes": 2545,
+      "candidate_sha256": "1d6f9adc60592456240c1bb51e5fb50fd5de0f4c7fd01ddf1e90509dcae63aad",
+      "candidate_size_bytes": 2545,
+      "compatibility": "The report honestly records only 12 of 24 required projects and unverified model-memory claims; it remains audit evidence only."
+    }
+  ],
+  "ruff_recovery": {
+    "scope": "Four m34458 runners and their test",
+    "operations": "Ruff default safe fixes and formatting; two failure-message dictionary keys corrected from iface_err to interface_err.",
+    "runner_normalized_non_import_ast_unchanged": true,
+    "test_assertion_predicate_ast_sha256_before": "58859440f1b07f69d7a35ab66b2e968fe52e43c9762717e0943eb7c74f852fb0",
+    "test_assertion_predicate_ast_sha256_after": "58859440f1b07f69d7a35ab66b2e968fe52e43c9762717e0943eb7c74f852fb0",
+    "numerical_formula_or_threshold_changed": false
+  },
+  "dependencies_and_compatibility": [
+    "The case declaration, four maintained runners, and importing test retain their formal paths.",
+    "src/tensorlbm remains the only maintained implementation source; no source module or dependency changes in this recovery.",
+    "The archived SQL is deliberately non-executable and no compatibility entry point points to an unverified closure mutation."
+  ],
+  "unresolved_requirements": [
+    "Run all m34458 cells, including ny=128 at M=0.1 and M=10, without extrapolating missing required results.",
+    "Commit or otherwise preserve the exact current-run artifacts, raw outputs, logs, environment, figures, verdict and checksums cited by the maintained case.",
+    "Independently review the acceptance definitions, including the interface-only spurious-current interpretation and the reuse of earlier Young-Laplace results.",
+    "Replace the m34684 model-memory list with a source-verified inventory of at least 24 real projects before restoring maintained documentation.",
+    "Pass every applicable check on the exact recovery head before merge; a queued, empty or historical check is not acceptance."
+  ],
+  "numerical_algorithms_changed": false,
+  "scientific_rerun_performed": false,
+  "scientific_acceptance": "pending_complete_current_run_evidence_and_independent_review"
+}
