@@ -16,28 +16,49 @@ import math
 import pytest
 import torch
 
-from tensorlbm.propeller_ice_milling import (
-    MillingConfig, run_milling, mass_ledger_residual, energy_ledger_residual,
-    torque_coefficient, richardson_order, dominant_frequency, fluctuation_rms,
-    iso19906_milling_torque, Iso19906Ice, physical_scaling,
-)
 from tensorlbm.ice_milling_bridge import (
-    BridgeConfig, span_factor, reynolds_factor, ice_factor, decompose,
+    BridgeConfig,
     ablation_sweep,
+    decompose,
+    ice_factor,
+    reynolds_factor,
+    span_factor,
 )
-
+from tensorlbm.propeller_ice_milling import (
+    Iso19906Ice,
+    MillingConfig,
+    dominant_frequency,
+    energy_ledger_residual,
+    fluctuation_rms,
+    iso19906_milling_torque,
+    mass_ledger_residual,
+    physical_scaling,
+    richardson_order,
+    run_milling,
+    torque_coefficient,
+)
 
 # ---------------------------------------------------------------------------
 # small, fast case for the ledger tests
 # ---------------------------------------------------------------------------
 
+
 def _small_cfg(with_ice: bool = True, n: int = 32, rev: float = 0.25) -> MillingConfig:
     return MillingConfig(
-        n=n, n_blades=2, blade_radius_frac=0.40, hub_radius_frac=0.32,
-        blade_thickness_frac=0.12, gap_frac=0.15,
-        ice_sector_width_deg=60.0, ice_sector_center_deg=0.0, wall_cells=2,
-        tip_ma=0.18, reynolds=120.0, with_ice=with_ice,
-        revolutions=rev, idle_revolutions=0.0,
+        n=n,
+        n_blades=2,
+        blade_radius_frac=0.40,
+        hub_radius_frac=0.32,
+        blade_thickness_frac=0.12,
+        gap_frac=0.15,
+        ice_sector_width_deg=60.0,
+        ice_sector_center_deg=0.0,
+        wall_cells=2,
+        tip_ma=0.18,
+        reynolds=120.0,
+        with_ice=with_ice,
+        revolutions=rev,
+        idle_revolutions=0.0,
     )
 
 
@@ -55,6 +76,7 @@ def hist_noice() -> dict:
 # (a) per-link mass bookkeeping
 # ---------------------------------------------------------------------------
 
+
 def test_perlink_mass_ledger_residual_below_1e_12(hist_ice):
     """C1: the per-link bookkeeping makes the mass ledger residual <= 1e-12."""
     res = mass_ledger_residual(hist_ice)
@@ -68,8 +90,13 @@ def test_perlink_mass_ledger_books_full_exchange(hist_ice):
     # a moving blade in a pressure field produces a genuine mass source
     assert res["wall_mass_source"] != 0.0
     # the shadow mass tracks the ledger exactly (self-consistency)
-    assert abs(res["mass_end_shadow"] - (res["mass0"] + res["added"]
-                                         - res["removed"] - res["wall_mass_source"])) < 1e-6
+    assert (
+        abs(
+            res["mass_end_shadow"]
+            - (res["mass0"] + res["added"] - res["removed"] - res["wall_mass_source"])
+        )
+        < 1e-6
+    )
 
 
 def test_mass_ledger_reports_distribution_mismatch(hist_ice):
@@ -87,8 +114,11 @@ def test_frozen_geometry_mass_still_conserved():
     lbm_step directly (as the original test) to avoid the omega=0 division in
     the config's period property."""
     from tensorlbm.propeller_ice_milling import (
-        GeometryCache, lbm_step, equilibrium,
+        GeometryCache,
+        equilibrium,
+        lbm_step,
     )
+
     cfg = _small_cfg(with_ice=True, n=24, rev=0.1)
     cfg.omega = 0.0  # frozen rotor: no moving-wall term
     cache = GeometryCache(cfg)
@@ -109,10 +139,12 @@ def test_frozen_geometry_mass_still_conserved():
 # (b) interface power identity
 # ---------------------------------------------------------------------------
 
+
 def test_power_identity_matches_torque_power(hist_ice):
     """The interface power identity (sum over links) agrees with the torque
     power (-T_blade * omega) to within the half-step phase tolerance."""
     import numpy as np
+
     p_iface = np.asarray(hist_ice["power_iface"], float)
     p_torque = np.asarray(hist_ice["power_in"], float)
     # compare time-averaged powers (the instantaneous values have a 2-step
@@ -148,11 +180,11 @@ def test_energy_ledger_reports_both_powers(hist_noice):
 # (d) 2-D to 3-D dimensional bridge + ablation
 # ---------------------------------------------------------------------------
 
+
 def test_span_factor_value():
     """The span factor is R (1 - k^3) / (3 b) with the documented geometry."""
-    cfg = BridgeConfig(propeller_radius_m=1.0, hub_tip_ratio=0.32,
-                       ice_thickness_m=0.5)
-    expected = 1.0 * (1.0 - 0.32 ** 3) / (3.0 * 0.5)
+    cfg = BridgeConfig(propeller_radius_m=1.0, hub_tip_ratio=0.32, ice_thickness_m=0.5)
+    expected = 1.0 * (1.0 - 0.32**3) / (3.0 * 0.5)
     assert span_factor(cfg) == pytest.approx(expected, rel=1e-12)
 
 
@@ -200,8 +232,7 @@ def test_ablation_each_factor_independently_switchable():
     each one off and the decomposition still reconstructs the raw ratio)."""
     cfg = BridgeConfig()
     sweep = ablation_sweep(8.01, cfg)
-    assert set(sweep.keys()) == {"all_on", "apply_span_off",
-                                 "apply_re_off", "apply_ice_off"}
+    assert set(sweep.keys()) == {"all_on", "apply_span_off", "apply_re_off", "apply_ice_off"}
     for key, d in sweep.items():
         assert d["reconstructed"] == pytest.approx(8.01, rel=1e-12)
         # turning a factor off sets it to 1
@@ -226,23 +257,24 @@ def test_ablation_residual_changes_when_factor_off():
 # regression guards for the existing helpers
 # ---------------------------------------------------------------------------
 
+
 def test_torque_coefficient_unchanged():
     cfg = _small_cfg()
     ct = torque_coefficient(1.0, cfg, rho=1.0)
-    assert ct == pytest.approx(1.0 / (cfg.omega ** 2 * cfg.blade_radius ** 4),
-                               rel=1e-12)
+    assert ct == pytest.approx(1.0 / (cfg.omega**2 * cfg.blade_radius**4), rel=1e-12)
 
 
 def test_richardson_order_recovers_exponent():
     # f(h) = 1 + h^2 on three grids
     h = [1.0, 0.5, 0.25]
-    vals = [1.0 + hh ** 2 for hh in h]
+    vals = [1.0 + hh**2 for hh in h]
     r = richardson_order(h, vals)
     assert r["p"] == pytest.approx(2.0, abs=0.05)
 
 
 def test_dominant_frequency_on_synthetic():
     import numpy as np
+
     # 2 Hz signal, dt=0.01 (Nyquist 50 Hz) -> well resolved, no aliasing
     t = np.arange(0, 10, 0.01)
     sig = np.sin(2 * math.pi * 2.0 * t)
@@ -251,7 +283,6 @@ def test_dominant_frequency_on_synthetic():
 
 
 def test_fluctuation_rms_known():
-    import numpy as np
     sig = [1.0, -1.0, 1.0, -1.0]
     r = fluctuation_rms(sig)
     assert r["mean"] == pytest.approx(0.0, abs=1e-12)

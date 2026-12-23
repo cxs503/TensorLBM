@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-23T14:54:40+08:00",
+  "base_main": "b5af101386a16fe05c8563bcaf66b2423c975134",
+  "base_main_tree": "84a0af89392b8e59f0eecdb5798411c80f9e6d61",
+  "purpose": "Recover process-wide PyTorch grad-state contamination exposed by the completed PR #3718 full-CI run, restore the lint ratchet after unchecked PR #3721 entered main, and preserve the exact merge/check state without changing any numerical formula or scientific threshold.",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "path_migrations": [],
+  "merge_events": [
+    {
+      "pr": 3720,
+      "head": "921fdb0a1264fde66187f3eaff31e4a48cdfb314",
+      "merge_commit": "f4990e683fdd52a4abb97025c96dd80e922d189c",
+      "merged_at": "2026-12-23T13:46:42+08:00",
+      "gate_state": "merged_while_exact_head_full_ci_was_in_progress",
+      "full_ci_run": 51252587318,
+      "completed_exact_head_checks": "Repository governance, Numerical integrity (CPU), Model units, and Validation matrix succeeded",
+      "acceptance_at_merge": false
+    },
+    {
+      "pr": 3721,
+      "head": "c279439c6917e4a668404748ba7774885ec9c72b",
+      "merge_commit": "b5af101386a16fe05c8563bcaf66b2423c975134",
+      "created_at": "2026-12-23T13:55:00+08:00",
+      "merged_at": "2026-12-23T13:55:04+08:00",
+      "gate_state": "merged_four_seconds_after_creation_without_pull_request_workflow_results",
+      "changed_scope": "two numerical source files and one test file",
+      "acceptance_at_merge": false
+    }
+  ],
+  "completed_failure_evidence": {
+    "pr": 3718,
+    "head": "86e0ea458e802fa116000e2a36b270dba9e0b766",
+    "full_ci_run": 51233407379,
+    "job": 158252068956,
+    "finished_at": "2026-12-23T13:25:56+08:00",
+    "summary": "404 failed, 19585 passed, 436 skipped, 130 deselected, 74 xfailed, 49 xpassed, 32 errors, 1951 subtests passed",
+    "duration_seconds": 8527.91,
+    "root_amplifier": "tests/test_m34458_mcmp_poiseuille_laplace_closure.py and its imported benchmark runner executed torch.set_grad_enabled(False) at module import, disabling autograd process-wide during collection",
+    "remaining_failures_after_root_amplifier_removal": "not yet measured; the run also reported unrelated missing artifacts, API drift, numerical threshold failures, and environment-specific golden-data mismatches",
+    "scientific_acceptance": false
+  },
+  "file_integrity": [
+    {
+      "path": "benchmarks/m34458_mcmp_poiseuille_laplace_closure/run_poiseuille.py",
+      "original_git_blob": "6b0e13e8a3a1362534f3326102c334350177cec5",
+      "original_sha256": "fa89e5c6c743d0ec976feaaa96b82d16eed54f6df38d8a13b61239af691c1cf3",
+      "original_size_bytes": 12585,
+      "candidate_git_blob": "3a12ccb9ca2e1e9f92d808453319ba51b8af9c0c",
+      "candidate_sha256": "39e2ee81c8b8de2907e7c56d20d40744eeb381689311f05093a49d4cb94d2248",
+      "candidate_size_bytes": 12571,
+      "change": "replace the import-time process-wide grad toggle with a no-grad decorator scoped to run_cell; numerical operations are unchanged"
+    },
+    {
+      "path": "benchmarks/m34458_mcmp_poiseuille_laplace_closure/run_laplace.py",
+      "original_git_blob": "d9684c8e6af7465f0a5fc02f09ce99f32d731d91",
+      "original_sha256": "2cce2af8836ed9c345aef7f3daa2ee7e3a0ae0982b1e4249727709f08d3dd7b0",
+      "original_size_bytes": 5100,
+      "candidate_git_blob": "6ddc8a22923414088910c8813ad128b1c59c5ef7",
+      "candidate_sha256": "2dae420d8afb8e2db35193f623519696d5e64a854cd40b06928abeec512d7f61",
+      "candidate_size_bytes": 5086,
+      "change": "replace the import-time process-wide grad toggle with a no-grad decorator scoped to main; numerical operations are unchanged"
+    },
+    {
+      "path": "src/tensorlbm/ice_milling_bridge.py",
+      "original_git_blob": "e8efa74dd5adc03d2a70b3e14031e781d7e01b4c",
+      "original_sha256": "eb872c8344b346afe6c422e696a714eb5dce5a3b8be70e6c4d0bc4f0c857cd94",
+      "original_size_bytes": 6710,
+      "candidate_git_blob": "da56719c11e1cdb20fd5cdc1f38f4ec824a238c9",
+      "candidate_sha256": "39d125928bd10abe69a3bde2d184a560e3cc7794a4369b8d068aa1a46bc42a14",
+      "candidate_size_bytes": 6687,
+      "change": "Ruff import sorting and unused field import removal only"
+    },
+    {
+      "path": "src/tensorlbm/propeller_ice_milling.py",
+      "original_git_blob": "467b106dd204452d46e16722823c479fcb679817",
+      "original_sha256": "fb9f3c8ff6afbfeb518ec5370cf55b521dbcb51fbd0704dcba1f6785128d8b2c",
+      "original_size_bytes": 38797,
+      "candidate_git_blob": "7e8cc6e7247138e11d567293d9b0053fef1a8368",
+      "candidate_sha256": "ae71c57174e17bd8b9deeddd8bcda1d9b07d8969b0a9c3138f8b7dbe5f2f4f3e",
+      "candidate_size_bytes": 38551,
+      "change": "Ruff formatting/import sorting and removal of the unused cache.r/cache.th local assignment only"
+    },
+    {
+      "path": "tests/test_m34458_mcmp_poiseuille_laplace_closure.py",
+      "original_git_blob": "3fd59d21e24094b423d4a746dfd1ce40ae4e73ae",
+      "original_sha256": "503fbbcae68d0399f161268338a4a63c591cb4e06904fa2e164c66c3667269af",
+      "original_size_bytes": 10557,
+      "candidate_git_blob": "594fb2a3015dda6b1b56e8d6c79117cdcb1515ae",
+      "candidate_sha256": "f862cab4ddba4029dc59517c4f22418653999c404d7d4b0be8d50d49a8562a95",
+      "candidate_size_bytes": 10526,
+      "change": "remove module-import process-wide torch.set_grad_enabled(False); the existing autouse no_grad fixture still scopes no-grad behavior to this module's tests"
+    },
+    {
+      "path": "tests/test_propeller_ice_milling_m34701.py",
+      "original_git_blob": "02616ef4589a15943dbdb2145053eb73e4518535",
+      "original_sha256": "f9f1a33b218378c65ff8a7994deaed87bd0555b4c8f92ef8b2035a40b4a66904",
+      "original_size_bytes": 11209,
+      "candidate_git_blob": "3d6df45c6a8107c34e47c1652fc442164a2dd1e9",
+      "candidate_sha256": "97c5f518da325797d33239dc9be1bf606710d412f540d7d1cecff6ab3f988732",
+      "candidate_size_bytes": 11251,
+      "change": "Ruff formatting/import sorting and unused local numpy import removal only"
+    },
+    {
+      "path": "tests/test_test_suite_grad_state.py",
+      "original_git_blob": null,
+      "candidate_git_blob": "6e9afd61d27b5dc0e454b5fb4b5c0c096966b05d",
+      "candidate_sha256": "ba772f7f223ff2498e475dae14e777f72c0e8873f7b9be4ec68a9fdb0aa3a6fe",
+      "candidate_size_bytes": 1384,
+      "change": "new AST regression gate rejecting module-level process-wide set_grad_enabled calls in test files and the imported m34458 benchmark package"
+    }
+  ],
+  "dependencies_and_compatibility": [
+    "src/tensorlbm remains the only maintained source entry point.",
+    "No import path, public callable, dependency, numerical formula, test assertion predicate, or scientific threshold is changed.",
+    "The m34458 tests retain their existing no-grad execution through the autouse fixture, and both benchmark entry points retain scoped no-grad execution without contaminating importing processes.",
+    "The m34701 numerical implementation from PR #3721 is not scientifically accepted by this formatting and CI-isolation recovery."
+  ],
+  "local_verification": {
+    "grad_state_and_autograd_focus": "7 passed: AST gate, m34458 import/fixture path, and all five 2-D collision autograd variants",
+    "repository_layout": "pass; 20847 candidate paths; historical exceptions retained",
+    "source_authority": "pass; src is canonical; 0 active legacy references",
+    "benchmark_ledger": "pass; 94 verified, 67 pending, 0 hard violations, 15 disclosed soft findings",
+    "ruff_ratchet": "pass; ruff 3008/3008, format 2184/2184",
+    "torch_dependent_tests": "Torch 2.16.0+cpu available; tests/test_propeller_ice_milling_m34701.py: 3 failed, 21 passed. Failures are mass-ledger identity residual 31.411529, interface-power mismatch 0.259605 > 0.25, and energy residual 0.744101 > 0.05. These are evidence that PR #3721 is not scientifically accepted."
+  },
+  "unresolved_requirements": [
+    "The exact recovery head must complete every applicable remote check successfully before merge.",
+    "Re-run the complete fast/full suite to measure the failures remaining after grad-state isolation; the prior 404-failure run cannot be reused as acceptance.",
+    "Repair and independently validate PR #3721's mass, power, and dimensional-bridge changes: its focused local suite currently has three numerical acceptance failures; formatting success is not numerical acceptance.",
+    "Configure a non-bypassable main-branch ruleset requiring exact-head checks; the available GitHub connection cannot read or change Administration settings."
+  ],
+  "numerical_algorithms_changed_by_this_recovery": false,
+  "scientific_thresholds_changed": false,
+  "scientific_rerun_performed": false,
+  "scientific_acceptance": false
+}

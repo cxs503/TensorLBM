@@ -55,8 +55,6 @@ from tensorlbm.phasefield.free_energy_closed_channel import (  # noqa: E402
     FreeEnergyClosedChannel,
 )
 
-torch.set_grad_enabled(False)
-
 # ---------------------------------------------------------------------------
 # Default configuration (free-energy binary model)
 # ---------------------------------------------------------------------------
@@ -126,6 +124,7 @@ def _interface_band_spurious(phi: torch.Tensor, uy: torch.Tensor) -> float:
     return float(uy[1:-1, :][band_bulk].abs().max())
 
 
+@torch.no_grad()
 def run_cell(
     *,
     ny: int,

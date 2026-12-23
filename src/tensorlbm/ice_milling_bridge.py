@@ -46,7 +46,7 @@ factor is independently switchable so the ablation is auditable.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass
 from typing import Dict
 
 
@@ -55,11 +55,11 @@ class BridgeConfig:
     """Geometry + operating point for the 2-D to 3-D bridge (SI units)."""
 
     propeller_radius_m: float = 1.00
-    hub_tip_ratio: float = 0.32          # r_hub / R
+    hub_tip_ratio: float = 0.32  # r_hub / R
     n_blades: int = 2
     contact_arc_rad: float = math.radians(60.0)
     indent_depth_m: float = 0.02
-    ice_thickness_m: float = 0.50        # reference out-of-plane extent b
+    ice_thickness_m: float = 0.50  # reference out-of-plane extent b
     lattice_reynolds: float = 120.0
     target_reynolds: float = 1.0e6
 
@@ -83,7 +83,7 @@ def span_factor(cfg: BridgeConfig) -> float:
     R = cfg.propeller_radius_m
     k = cfg.hub_tip_ratio
     b = max(cfg.ice_thickness_m, 1e-9)
-    return R * (1.0 - k ** 3) / (3.0 * b)
+    return R * (1.0 - k**3) / (3.0 * b)
 
 
 def reynolds_factor(cfg: BridgeConfig) -> float:

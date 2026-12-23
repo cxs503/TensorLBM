@@ -53,8 +53,6 @@ from tensorlbm.phasefield.free_energy_closed_channel import (  # noqa: E402
     FreeEnergyClosedChannel,
 )
 
-torch.set_grad_enabled(False)
-
 
 @functools.lru_cache(None)
 def _cached_cell(ny: int, M: float, steps: int) -> dict:

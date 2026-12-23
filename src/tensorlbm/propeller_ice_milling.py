@@ -73,7 +73,7 @@ References
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
 
 import torch
@@ -84,8 +84,17 @@ import torch
 CS2 = 1.0 / 3.0
 _CX = (0, 1, 0, -1, 0, 1, -1, -1, 1)
 _CY = (0, 0, 1, 0, -1, 1, 1, -1, -1)
-_W = (4.0 / 9.0, 1.0 / 9.0, 1.0 / 9.0, 1.0 / 9.0, 1.0 / 9.0,
-      1.0 / 36.0, 1.0 / 36.0, 1.0 / 36.0, 1.0 / 36.0)
+_W = (
+    4.0 / 9.0,
+    1.0 / 9.0,
+    1.0 / 9.0,
+    1.0 / 9.0,
+    1.0 / 9.0,
+    1.0 / 36.0,
+    1.0 / 36.0,
+    1.0 / 36.0,
+    1.0 / 36.0,
+)
 _OPP = (0, 3, 4, 1, 2, 7, 8, 5, 6)
 
 # solid classes
@@ -114,19 +123,19 @@ class MillingConfig:
     """
 
     n: int = 192
-    blade_radius_frac: float = 0.40          # R = frac * n
-    hub_radius_frac: float = 0.32           # r_hub = frac * R
+    blade_radius_frac: float = 0.40  # R = frac * n
+    hub_radius_frac: float = 0.32  # r_hub = frac * R
     n_blades: int = 2
-    blade_thickness_frac: float = 0.09      # t_b = frac * R
-    gap_frac: float = 0.040                 # tip clearance = frac * R
+    blade_thickness_frac: float = 0.09  # t_b = frac * R
+    gap_frac: float = 0.040  # tip clearance = frac * R
     ice_sector_width_deg: float = 60.0
     ice_sector_center_deg: float = 0.0
     wall_cells: int = 2
-    tip_ma: float = 0.08                    # u_tip / cs
-    reynolds: float = 120.0                 # Re = omega R^2 / nu
+    tip_ma: float = 0.08  # u_tip / cs
+    reynolds: float = 120.0  # Re = omega R^2 / nu
     with_ice: bool = True
     revolutions: float = 2.0
-    idle_revolutions: float = 0.0           # extra spin-up before recording
+    idle_revolutions: float = 0.0  # extra spin-up before recording
 
     # ---- derived (filled by __post_init__) -------------------------------
     blade_radius: float = field(init=False)
@@ -150,10 +159,11 @@ class MillingConfig:
         self.ice_center = math.radians(self.ice_sector_center_deg)
         self.ice_width = math.radians(self.ice_sector_width_deg)
         self.omega = self.tip_ma * math.sqrt(CS2) / self.blade_radius
-        self.nu = self.omega * self.blade_radius ** 2 / self.reynolds
+        self.nu = self.omega * self.blade_radius**2 / self.reynolds
         self.tau = 0.5 + 3.0 * self.nu
-        self.n_steps = int(round((self.revolutions + self.idle_revolutions)
-                                 * 2.0 * math.pi / self.omega))
+        self.n_steps = int(
+            round((self.revolutions + self.idle_revolutions) * 2.0 * math.pi / self.omega)
+        )
 
     # -- convenience -------------------------------------------------------
     @property
@@ -205,9 +215,14 @@ def _geom(n: int) -> tuple:
     return _GEOM_CACHE[n]
 
 
-def blade_mask(r: torch.Tensor, th: torch.Tensor, cfg: MillingConfig,
-               angle: float, sinth: Optional[torch.Tensor] = None,
-               costh: Optional[torch.Tensor] = None) -> torch.Tensor:
+def blade_mask(
+    r: torch.Tensor,
+    th: torch.Tensor,
+    cfg: MillingConfig,
+    angle: float,
+    sinth: Optional[torch.Tensor] = None,
+    costh: Optional[torch.Tensor] = None,
+) -> torch.Tensor:
     """Cells inside any of the ``n_blades`` rotating radial plates.
 
     Perpendicular distance to the radial line ``theta = a`` is used
@@ -223,14 +238,18 @@ def blade_mask(r: torch.Tensor, th: torch.Tensor, cfg: MillingConfig,
         a = angle + 2.0 * math.pi * k / cfg.n_blades
         sa, ca = math.sin(a), math.cos(a)
         perp = torch.abs(r * (sinth * ca - costh * sa))
-        forward = (costh * ca + sinth * sa) > 0.0     # |theta - a| < pi/2
+        forward = (costh * ca + sinth * sa) > 0.0  # |theta - a| < pi/2
         out = out | (radial & forward & (perp <= half))
     return out
 
 
-def ice_mask(r: torch.Tensor, th: torch.Tensor, cfg: MillingConfig,
-             costh: Optional[torch.Tensor] = None,
-             sinth: Optional[torch.Tensor] = None) -> torch.Tensor:
+def ice_mask(
+    r: torch.Tensor,
+    th: torch.Tensor,
+    cfg: MillingConfig,
+    costh: Optional[torch.Tensor] = None,
+    sinth: Optional[torch.Tensor] = None,
+) -> torch.Tensor:
     """Static rigid ice sector (annulus) outboard of the blade tip."""
     r_out = 0.5 * cfg.n - cfg.wall_cells
     if costh is None:
@@ -238,7 +257,7 @@ def ice_mask(r: torch.Tensor, th: torch.Tensor, cfg: MillingConfig,
     if sinth is None:
         sinth = torch.sin(th)
     ca, sa = math.cos(cfg.ice_center), math.sin(cfg.ice_center)
-    cosd = costh * ca + sinth * sa                  # cos(theta - centre)
+    cosd = costh * ca + sinth * sa  # cos(theta - centre)
     inside = (cosd >= math.cos(0.5 * cfg.ice_width)).to(torch.bool)
     return (r >= cfg.blade_radius + cfg.gap) & (r <= r_out) & inside
 
@@ -261,8 +280,11 @@ class GeometryCache:
         self.r, self.th, self.yrel, self.xrel, self.sinth, self.costh = _geom(cfg.n)
         self.wall = wall_mask(cfg.n, cfg.wall_cells)
         self.hub = self.r <= cfg.hub_radius
-        self.ice = (ice_mask(self.r, self.th, cfg, self.costh, self.sinth)
-                    if cfg.with_ice else torch.zeros_like(self.wall))
+        self.ice = (
+            ice_mask(self.r, self.th, cfg, self.costh, self.sinth)
+            if cfg.with_ice
+            else torch.zeros_like(self.wall)
+        )
         base = torch.zeros((cfg.n, cfg.n), dtype=torch.int8)
         base[self.wall] = WALL
         base[self.hub] = HUB
@@ -274,13 +296,11 @@ class GeometryCache:
             blade_buffer = self.base.clone()
         else:
             blade_buffer.copy_(self.base)
-        blade_buffer[blade_mask(self.r, self.th, self.cfg, angle,
-                                self.sinth, self.costh)] = BLADE
+        blade_buffer[blade_mask(self.r, self.th, self.cfg, angle, self.sinth, self.costh)] = BLADE
         return blade_buffer
 
 
-def build_labels(cfg: MillingConfig, angle: float,
-                 r=None, th=None) -> torch.Tensor:
+def build_labels(cfg: MillingConfig, angle: float, r=None, th=None) -> torch.Tensor:
     """Solid-class labels (``FLUID``/``WALL``/``HUB``/``BLADE``/``ICE``)."""
     cache = GeometryCache(cfg) if r is None else None
     if cache is not None:
@@ -320,9 +340,14 @@ def macroscopic(f: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor, torch.Tens
     return rho, (f * cx).sum(dim=0) * inv, (f * cy).sum(dim=0) * inv
 
 
-def dissipation_rate(f: torch.Tensor, fneq: torch.Tensor,
-                      ux: torch.Tensor, uy: torch.Tensor,
-                      tau: float, fluid_f: Optional[torch.Tensor] = None) -> float:
+def dissipation_rate(
+    f: torch.Tensor,
+    fneq: torch.Tensor,
+    ux: torch.Tensor,
+    uy: torch.Tensor,
+    tau: float,
+    fluid_f: Optional[torch.Tensor] = None,
+) -> float:
     """Viscous dissipation rate ``sigma_ab S_ab`` (textbook discrete form).
 
     ``sigma_ab = -(1 - 1/(2 tau)) Pi_ab^neq`` (the ``1 - 1/(2 tau)`` is the
@@ -355,10 +380,9 @@ _CY_T = _t(_CY).view(9, 1, 1)
 _W_T = _t(_W).view(9, 1, 1)
 
 
-def lbm_step(f: torch.Tensor,
-             labels: torch.Tensor,
-             cfg: MillingConfig,
-             collect_dissipation: bool = False) -> Tuple[torch.Tensor, Dict[str, torch.Tensor], float]:
+def lbm_step(
+    f: torch.Tensor, labels: torch.Tensor, cfg: MillingConfig, collect_dissipation: bool = False
+) -> Tuple[torch.Tensor, Dict[str, torch.Tensor], float]:
     """One BGK step with corner-safe moving-wall bounce-back.
 
     Returns ``(f_new, diag, dissipation)`` with ``diag["force"]`` of shape
@@ -460,8 +484,7 @@ def lbm_step(f: torch.Tensor,
     #     at the fluid-solid interface).  This is the analytic per-link
     #     bookkeeping made exact: it books every exchange, not just the Ladd
     #     term.  Computed in float64.
-    mass_src = float(fnew.sum(dtype=torch.float64).item()
-                     - f.sum(dtype=torch.float64).item())
+    mass_src = float(fnew.sum(dtype=torch.float64).item() - f.sum(dtype=torch.float64).item())
 
     sel = cid > 0
     force = torch.zeros((N_CLASSES, 2), dtype=torch.float64)
@@ -471,9 +494,17 @@ def lbm_step(f: torch.Tensor,
         force[:, 0].index_add_(0, ids, fx[sel].to(torch.float64))
         force[:, 1].index_add_(0, ids, fy[sel].to(torch.float64))
         torque.index_add_(0, ids, tz[sel].to(torch.float64))
-    return fnew, {"force": force, "torque": torque,
-                  "mass_source": mass_src, "mass_source_perlink": mass_src_perlink,
-                  "power_iface": power_iface}, diss
+    return (
+        fnew,
+        {
+            "force": force,
+            "torque": torque,
+            "mass_source": mass_src,
+            "mass_source_perlink": mass_src_perlink,
+            "power_iface": power_iface,
+        },
+        diss,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -481,14 +512,15 @@ def lbm_step(f: torch.Tensor,
 # ---------------------------------------------------------------------------
 
 
-def run_milling(cfg: MillingConfig,
-                snapshot_steps: Sequence[int] = (),
-                collect_dissipation: bool = True,
-                record_every: int = 1) -> Dict[str, object]:
+def run_milling(
+    cfg: MillingConfig,
+    snapshot_steps: Sequence[int] = (),
+    collect_dissipation: bool = True,
+    record_every: int = 1,
+) -> Dict[str, object]:
     """Time-integrate the milling case and return the full diagnostic history."""
     n = cfg.n
     cache = GeometryCache(cfg)
-    r, th = cache.r, cache.th
     buf = cache.base.clone()
     labels = cache.labels(0.0, buf).clone()
     solid = labels > 0
@@ -498,11 +530,23 @@ def run_milling(cfg: MillingConfig,
     f = torch.where(solid.unsqueeze(0), torch.zeros_like(f), f)
 
     hist: Dict[str, list] = {
-        "step": [], "angle": [], "torque_blade": [], "torque_ice": [],
-        "torque_wall": [], "torque_hub": [], "ke": [], "mass": [],
-        "diss": [], "power_in": [], "power_iface": [],
-        "mass_added": [], "mass_removed": [],
-        "ke_added": [], "ke_removed": [], "mass_source": [], "ie": [],
+        "step": [],
+        "angle": [],
+        "torque_blade": [],
+        "torque_ice": [],
+        "torque_wall": [],
+        "torque_hub": [],
+        "ke": [],
+        "mass": [],
+        "diss": [],
+        "power_in": [],
+        "power_iface": [],
+        "mass_added": [],
+        "mass_removed": [],
+        "ke_added": [],
+        "ke_removed": [],
+        "mass_source": [],
+        "ie": [],
         "mass64": [],
     }
     snapshots: Dict[int, dict] = {}
@@ -529,8 +573,7 @@ def run_milling(cfg: MillingConfig,
             nfill = int(became_fluid.sum().item())
             mass_added_step = float(nfill)
             mass_added += mass_added_step
-            f = torch.where(became_fluid.unsqueeze(0),
-                            equilibrium(torch.ones((n, n)), u0, u0), f)
+            f = torch.where(became_fluid.unsqueeze(0), equilibrium(torch.ones((n, n)), u0, u0), f)
         labels, solid = new_labels, new_solid
 
         f, diag, diss = lbm_step(f, labels, cfg, collect_dissipation=collect_dissipation)
@@ -564,9 +607,12 @@ def run_milling(cfg: MillingConfig,
             rho, ux, uy = macroscopic(f)
             vort = _vorticity(ux, uy)
             snapshots[it] = {
-                "step": it, "angle": angle,
-                "rho": rho.cpu().numpy(), "ux": ux.cpu().numpy(),
-                "uy": uy.cpu().numpy(), "vort": vort.cpu().numpy(),
+                "step": it,
+                "angle": angle,
+                "rho": rho.cpu().numpy(),
+                "ux": ux.cpu().numpy(),
+                "uy": uy.cpu().numpy(),
+                "vort": vort.cpu().numpy(),
                 "labels": labels.cpu().numpy(),
             }
 
@@ -595,7 +641,7 @@ def _vorticity(ux: torch.Tensor, uy: torch.Tensor) -> torch.Tensor:
 
 def torque_coefficient(torque: float, cfg: MillingConfig, rho: float = 1.0) -> float:
     """``C_T = T / (rho omega^2 R^4)`` (2-D, per unit depth)."""
-    return torque / (rho * cfg.omega ** 2 * cfg.blade_radius ** 4)
+    return torque / (rho * cfg.omega**2 * cfg.blade_radius**4)
 
 
 def richardson_order(h: Sequence[float], values: Sequence[float]) -> Dict[str, float]:
@@ -615,7 +661,7 @@ def richardson_order(h: Sequence[float], values: Sequence[float]) -> Dict[str, f
     f1, f2, f3 = (float(v) for v in values)
 
     def g(p: float) -> float:
-        return ((h2 ** p - h1 ** p) * (f3 - f1) - (h3 ** p - h1 ** p) * (f2 - f1))
+        return (h2**p - h1**p) * (f3 - f1) - (h3**p - h1**p) * (f2 - f1)
 
     lo, hi = 1e-3, 8.0
     glo, ghi = g(lo), g(hi)
@@ -635,22 +681,27 @@ def richardson_order(h: Sequence[float], values: Sequence[float]) -> Dict[str, f
             p = 0.5 * (lo + hi)
 
     f_extrap = float("nan")
-    if p is None or abs(h3 ** p - h2 ** p) < 1e-14:
-        f_extrap = float("nan")   # monotone-but-unresolvable: cannot extrapolate
+    if p is None or abs(h3**p - h2**p) < 1e-14:
+        f_extrap = float("nan")  # monotone-but-unresolvable: cannot extrapolate
     else:
-        a = (f3 - f2) / (h3 ** p - h2 ** p)
-        f_extrap = f3 - a * h3 ** p
+        a = (f3 - f2) / (h3**p - h2**p)
+        f_extrap = f3 - a * h3**p
     rel = float("nan")
     if p is not None and abs(f_extrap) > 1e-30:
         rel = abs(f3 - f_extrap) / abs(f_extrap)
-    return {"p": float(p) if p is not None else float("nan"),
-            "f_extrapolated": f_extrap, "f_finest": f3,
-            "fine_vs_extrapolated_rel": rel,
-            "h": [h1, h2, h3], "values": [f1, f2, f3]}
+    return {
+        "p": float(p) if p is not None else float("nan"),
+        "f_extrapolated": f_extrap,
+        "f_finest": f3,
+        "fine_vs_extrapolated_rel": rel,
+        "h": [h1, h2, h3],
+        "values": [f1, f2, f3],
+    }
 
 
-def dominant_frequency(signal: Sequence[float], dt: float = 1.0,
-                       top_k: int = 5) -> Dict[str, object]:
+def dominant_frequency(
+    signal: Sequence[float], dt: float = 1.0, top_k: int = 5
+) -> Dict[str, object]:
     """FFT peak of a (mean-removed, Hann-windowed) sampled signal, in 1/time."""
     import numpy as np
 
@@ -668,32 +719,35 @@ def dominant_frequency(signal: Sequence[float], dt: float = 1.0,
     idx = int(order[0])
     if 0 < idx < len(spec) - 1:
         y0, y1, y2 = spec[idx - 1], spec[idx], spec[idx + 1]
-        denom = (y0 - 2.0 * y1 + y2)
+        denom = y0 - 2.0 * y1 + y2
         if abs(denom) > 1e-30:
             delta = 0.5 * (y0 - y2) / denom
             f_peak = float(freqs[idx] + delta * (freqs[1] - freqs[0]))
     return {"f_peak": f_peak, "peaks": peaks, "freqs": freqs, "amplitude": spec}
 
 
-def count_pulses(signal: Sequence[float], prominence_frac: float = 0.25,
-                 min_distance: int = 5) -> Dict[str, object]:
+def count_pulses(
+    signal: Sequence[float], prominence_frac: float = 0.25, min_distance: int = 5
+) -> Dict[str, object]:
     """Count prominent peaks (torque pulses) and return their indices/heights."""
     import numpy as np
 
     try:
         from scipy.signal import find_peaks
-    except Exception:                                    # pragma: no cover
+    except Exception:  # pragma: no cover
         find_peaks = None
     s = np.asarray(signal, dtype=float)
     prom = prominence_frac * (s.max() - s.min() + 1e-30)
-    if find_peaks is None:                               # pragma: no cover
-        idx = [i for i in range(1, len(s) - 1)
-               if s[i] >= s[i - 1] and s[i] > s[i + 1]]
+    if find_peaks is None:  # pragma: no cover
+        idx = [i for i in range(1, len(s) - 1) if s[i] >= s[i - 1] and s[i] > s[i + 1]]
         return {"n_peaks": len(idx), "indices": idx}
     idx, props = find_peaks(s, prominence=prom, distance=int(min_distance))
-    return {"n_peaks": int(len(idx)), "indices": [int(i) for i in idx],
-            "heights": [float(s[i]) for i in idx],
-            "prominences": [float(v) for v in props.get("prominences", [])]}
+    return {
+        "n_peaks": int(len(idx)),
+        "indices": [int(i) for i in idx],
+        "heights": [float(s[i]) for i in idx],
+        "prominences": [float(v) for v in props.get("prominences", [])],
+    }
 
 
 def fluctuation_rms(signal: Sequence[float]) -> Dict[str, float]:
@@ -702,8 +756,7 @@ def fluctuation_rms(signal: Sequence[float]) -> Dict[str, float]:
     s = np.asarray(signal, dtype=float)
     mean = float(s.mean())
     rms = float(np.sqrt(((s - mean) ** 2).mean()))
-    return {"mean": mean, "rms": rms,
-            "rms_over_abs_mean": rms / max(abs(mean), 1e-30)}
+    return {"mean": mean, "rms": rms, "rms_over_abs_mean": rms / max(abs(mean), 1e-30)}
 
 
 def mass_ledger_residual(hist: Dict[str, object]) -> Dict[str, float]:
@@ -733,16 +786,18 @@ def mass_ledger_residual(hist: Dict[str, object]) -> Dict[str, float]:
     res = (m_end - hist["mass0"]) - added + removed - src
     # float32 representation limit of the stored distribution (diagnostic only)
     dist_mismatch = float(m[-1]) - m_end
-    return {"absolute": float(res),
-            "relative": float(abs(res) / m0),
-            "mass0": float(hist["mass0"]),
-            "mass_end_shadow": m_end,
-            "mass_end_distribution": float(m[-1]),
-            "added": added,
-            "removed": removed,
-            "wall_mass_source": src,
-            "wall_mass_source_relative": float(abs(src) / m0),
-            "distribution_mismatch_relative": float(abs(dist_mismatch) / m0)}
+    return {
+        "absolute": float(res),
+        "relative": float(abs(res) / m0),
+        "mass0": float(hist["mass0"]),
+        "mass_end_shadow": m_end,
+        "mass_end_distribution": float(m[-1]),
+        "added": added,
+        "removed": removed,
+        "wall_mass_source": src,
+        "wall_mass_source_relative": float(abs(src) / m0),
+        "distribution_mismatch_relative": float(abs(dist_mismatch) / m0),
+    }
 
 
 def smooth_signal(signal: Sequence[float], window: int) -> "list[float]":
@@ -761,8 +816,9 @@ def smooth_signal(signal: Sequence[float], window: int) -> "list[float]":
     return np.convolve(s_pad, kern, mode="valid")[: len(s)].tolist()
 
 
-def energy_ledger_residual(hist: Dict[str, object], cfg: MillingConfig,
-                           dt: float = 1.0) -> Dict[str, float]:
+def energy_ledger_residual(
+    hist: Dict[str, object], cfg: MillingConfig, dt: float = 1.0
+) -> Dict[str, float]:
     """Total-energy balance of the isothermal LBM:
 
         int P dt  =  [KE + cs^2 M]  +  int eps dt  +  boundary terms
@@ -786,10 +842,10 @@ def energy_ledger_residual(hist: Dict[str, object], cfg: MillingConfig,
     ds = []
     for i in range(1, len(steps_arr)):
         ds.append(steps_arr[i] - steps_arr[i - 1])
-    int_pin = float(sum(0.5 * (pin[i] + pin[i - 1]) * ds[i - 1]
-                        for i in range(1, len(pin)))) * dt
-    int_diss = float(sum(0.5 * (diss[i] + diss[i - 1]) * ds[i - 1]
-                         for i in range(1, len(diss)))) * dt
+    int_pin = float(sum(0.5 * (pin[i] + pin[i - 1]) * ds[i - 1] for i in range(1, len(pin)))) * dt
+    int_diss = (
+        float(sum(0.5 * (diss[i] + diss[i - 1]) * ds[i - 1] for i in range(1, len(diss)))) * dt
+    )
     ie = hist.get("ie")
     if ie is None:
         ie = [CS2 * m for m in hist["mass"]]
@@ -798,23 +854,36 @@ def energy_ledger_residual(hist: Dict[str, object], cfg: MillingConfig,
     added = float(hist["mass_added_total"])
     removed = float(hist["mass_removed_total"])
     src = float(hist.get("mass_source_total", 0.0))
-    e_boundary = float((hist["ke_added_total"] + CS2 * added)
-                       - (hist["ke_removed_total"] + CS2 * removed)
-                       + CS2 * src)
+    e_boundary = float(
+        (hist["ke_added_total"] + CS2 * added)
+        - (hist["ke_removed_total"] + CS2 * removed)
+        + CS2 * src
+    )
     denom = abs(int_pin)
     residual = int_pin - dke - int_diss - e_boundary
-    int_pin_torque = float(sum(0.5 * (hist["power_in"][i] + hist["power_in"][i - 1])
-                               * ds[i - 1] for i in range(1, len(hist["power_in"])))) * dt
-    return {"int_power_in": int_pin,
-            "int_power_in_torque": int_pin_torque,
-            "power_source": "interface_identity" if "power_iface" in hist else "torque",
-            "delta_total_energy": dke,
-            "delta_ke": float(ke[-1] - ke[0]),
-            "delta_internal": float(ie[-1] - ie[0]),
-            "int_dissipation": int_diss,
-            "boundary_energy": e_boundary, "residual": residual,
-            "relative": float(abs(residual) / max(denom, 1e-30)),
-            "energy_start": float(ke_total[0]), "energy_end": float(ke_total[-1])}
+    int_pin_torque = (
+        float(
+            sum(
+                0.5 * (hist["power_in"][i] + hist["power_in"][i - 1]) * ds[i - 1]
+                for i in range(1, len(hist["power_in"]))
+            )
+        )
+        * dt
+    )
+    return {
+        "int_power_in": int_pin,
+        "int_power_in_torque": int_pin_torque,
+        "power_source": "interface_identity" if "power_iface" in hist else "torque",
+        "delta_total_energy": dke,
+        "delta_ke": float(ke[-1] - ke[0]),
+        "delta_internal": float(ie[-1] - ie[0]),
+        "int_dissipation": int_diss,
+        "boundary_energy": e_boundary,
+        "residual": residual,
+        "relative": float(abs(residual) / max(denom, 1e-30)),
+        "energy_start": float(ke_total[0]),
+        "energy_end": float(ke_total[-1]),
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -826,13 +895,13 @@ def energy_ledger_residual(hist: Dict[str, object], cfg: MillingConfig,
 class Iso19906Ice:
     """Ice + geometry parameters for the ISO 19906 global-pressure baseline."""
 
-    sigma_c: float = 2.0e6        # ice compressive strength [Pa]
-    C_R: float = 2.0              # global pressure coefficient [-]
+    sigma_c: float = 2.0e6  # ice compressive strength [Pa]
+    C_R: float = 2.0  # global pressure coefficient [-]
     aspect_exponent: float = 0.16  # weak h/w scaling exponent [-]
-    ice_thickness: float = 0.50   # out-of-plane width b [m]
-    crush_depth: float = 0.02     # instantaneous crushed patch depth [m]
+    ice_thickness: float = 0.50  # out-of-plane width b [m]
+    crush_depth: float = 0.02  # instantaneous crushed patch depth [m]
     propeller_radius: float = 1.00  # R [m]
-    contact_radius: float = 0.98   # r_contact / R [-]
+    contact_radius: float = 0.98  # r_contact / R [-]
 
 
 def iso19906_milling_torque(ice: Iso19906Ice) -> Dict[str, float]:
@@ -844,17 +913,23 @@ def iso19906_milling_torque(ice: Iso19906Ice) -> Dict[str, float]:
     baseline that the LBM solve is compared against.
     """
     aspect = ice.crush_depth / max(ice.ice_thickness, 1e-12)
-    p_g = ice.C_R * ice.sigma_c * aspect ** ice.aspect_exponent
+    p_g = ice.C_R * ice.sigma_c * aspect**ice.aspect_exponent
     area = ice.crush_depth * ice.ice_thickness
     force = p_g * area
     r_c = ice.contact_radius * ice.propeller_radius
-    return {"p_G": p_g, "contact_area": area, "contact_force": force,
-            "torque": force * r_c, "contact_radius": r_c,
-            "aspect_ratio": aspect}
+    return {
+        "p_G": p_g,
+        "contact_area": area,
+        "contact_force": force,
+        "torque": force * r_c,
+        "contact_radius": r_c,
+        "aspect_ratio": aspect,
+    }
 
 
-def empirical_pulse_train(t: "list[float]", cfg: MillingConfig,
-                          peak: float, duty: Optional[float] = None) -> List[float]:
+def empirical_pulse_train(
+    t: "list[float]", cfg: MillingConfig, peak: float, duty: Optional[float] = None
+) -> List[float]:
     """The incumbent empirical model: half-sine pulse per blade pass."""
     if duty is None:
         duty = cfg.ice_width / (2.0 * math.pi / cfg.n_blades)
@@ -869,11 +944,13 @@ def empirical_pulse_train(t: "list[float]", cfg: MillingConfig,
     return out
 
 
-def physical_scaling(cfg: MillingConfig,
-                     propeller_radius_m: float = 1.0,
-                     rho_water: float = 1025.0,
-                     ice_thickness_m: float = 0.5,
-                     rev_per_s: float = 2.0) -> Dict[str, float]:
+def physical_scaling(
+    cfg: MillingConfig,
+    propeller_radius_m: float = 1.0,
+    rho_water: float = 1025.0,
+    ice_thickness_m: float = 0.5,
+    rev_per_s: float = 2.0,
+) -> Dict[str, float]:
     """Dimensional-analysis mapping of the 2-D torque coefficient to SI.
 
     The LBM result is condensed into the dimensionless pulse coefficient
@@ -889,9 +966,15 @@ def physical_scaling(cfg: MillingConfig,
     dimensional-analysis check, not a validation (stated in the report).
     """
     omega_phys = 2.0 * math.pi * rev_per_s
-    scale = rho_water * omega_phys ** 2 * propeller_radius_m ** 4 * ice_thickness_m
-    return {"omega_phys": omega_phys, "rev_per_s": rev_per_s,
-            "u_tip_m_per_s": omega_phys * propeller_radius_m,
-            "torque_scale": scale, "propeller_radius_m": propeller_radius_m,
-            "ice_thickness_m": ice_thickness_m, "rho_water": rho_water,
-            "lattice_reynolds": cfg.reynolds, "lattice_tip_ma": cfg.tip_ma}
+    scale = rho_water * omega_phys**2 * propeller_radius_m**4 * ice_thickness_m
+    return {
+        "omega_phys": omega_phys,
+        "rev_per_s": rev_per_s,
+        "u_tip_m_per_s": omega_phys * propeller_radius_m,
+        "torque_scale": scale,
+        "propeller_radius_m": propeller_radius_m,
+        "ice_thickness_m": ice_thickness_m,
+        "rho_water": rho_water,
+        "lattice_reynolds": cfg.reynolds,
+        "lattice_tip_ma": cfg.tip_ma,
+    }
