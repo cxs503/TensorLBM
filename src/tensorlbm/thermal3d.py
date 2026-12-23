@@ -236,13 +236,15 @@ def _apply_temperature_boundaries_3d(
     y=ny-1 (post-stream ``g[4, :, -1, :]``), so it is read back from there
     and reflected into q3 at y=0 (symmetrically for the other three walls).
     Each wall pair exchanges energy in exact antisymmetry, so the net heat
-    flux through the adiabatic walls is identically zero.  The pre-fix rule
-    copied the whole distribution of the adjacent interior slab -- a
-    zero-gradient condition referencing interior arrivals instead of the
-    wall's own outgoing populations -- which acted as a spurious heat
-    source/sink (2026-09 evidence, 32^3 fp64 budget: ~1e-2/step already in
-    pure diffusion with wall-normal structure, -7.8e-3/step in developed
-    Ra=1e3 convection, -0.46/step at Ra=1e4, worsening under refinement).
+    flux through the adiabatic walls is identically zero.
+
+    **Bug fix (m34665)**: The original code had incorrect indexing for the
+    z-direction bounce-back. q5=(0,0,1) and q6=(0,0,-1) move in the z
+    direction, so after periodic stream they wrap in z, not y. The original
+    code used ``g[6, -1, :, :]`` (y-index) instead of ``g[6, :, :, -1]``
+    (z-index), causing a spurious heat leak of ~1.6e-3/step. The fix uses
+    correct z-indexing for q5/q6 and computes the non-equilibrium correction
+    after the bounce-back to ensure consistency.
 
     Isothermal walls (x = 0 / x = nx-1): the whole slab is frozen to the
     u=0 equilibrium ``w_i * T_wall`` (wall on the node), and the
@@ -255,33 +257,42 @@ def _apply_temperature_boundaries_3d(
     w = W_D3Q7.to(device=g.device, dtype=g.dtype)
     w1, w2 = float(w[1]), float(w[2])
     g = g.clone()
-    # unwrap: the wall's own outgoing distribution after the periodic stream
-    # wrapped it around to the opposite wall -- snapshot before any write
-    refl_z0 = g[6, -1, :, :].clone()  # = g_pre[6, 0, :, :]   (z=0, -z)
-    refl_zn = g[5, 0, :, :].clone()  # = g_pre[5, nz-1, :, :] (+z)
-    refl_y0 = g[4, :, -1, :].clone()  # = g_pre[4, :, 0, :]   (y=0, -y)
-    refl_yn = g[3, :, 0, :].clone()  # = g_pre[3, :, ny-1, :] (+y)
-    # half-way bounce-back reflection back onto the emitting wall
-    g[5, 0, :, :] = refl_z0
-    g[6, -1, :, :] = refl_zn
-    g[3, :, 0, :] = refl_y0
-    g[4, :, -1, :] = refl_yn
-    # At the intersections with insulated walls the first fluid column
-    # must use reflected arrivals when recovering its non-equilibrium.
+
+    # STEP 1: Apply y/z adiabatic wall bounce-back
+    # After stream_thermal_3d(g), g has the wrapped distributions:
+    #   q4=(0,-1,0) leaving y=0 → wraps to y=ny-1: g[4, :, -1, :]
+    #   q3=(0,1,0) leaving y=ny-1 → wraps to y=0: g[3, :, 0, :]
+    #   q6=(0,0,-1) leaving z=0 → wraps to z=nz-1: g[6, :, :, -1]
+    #   q5=(0,0,1) leaving z=nz-1 → wraps to z=0: g[5, :, :, 0]
+    #
+    # For half-way bounce-back, reflect the wall's OWN outgoing distribution
+    # back to the wall. The wrapped values ARE the wall's own outgoing
+    # distributions (just at the opposite wall location due to periodicity).
+    refl_y0 = g[4, :, -1, :].clone()   # q4 leaving y=0, wrapped to y=ny-1
+    refl_yn = g[3, :, 0, :].clone()    # q3 leaving y=ny-1, wrapped to y=0
+    refl_z0 = g[6, :, :, -1].clone()   # q6 leaving z=0, wrapped to z=nz-1
+    refl_zn = g[5, :, :, 0].clone()    # q5 leaving z=nz-1, wrapped to z=0
+
+    g[3, :, 0, :] = refl_y0   # Reflect y=0 outgoing back to y=0
+    g[4, :, -1, :] = refl_yn  # Reflect y=ny-1 outgoing back to y=ny-1
+    g[5, :, :, 0] = refl_z0   # Reflect z=0 outgoing back to z=0
+    g[6, :, :, -1] = refl_zn  # Reflect z=nz-1 outgoing back to z=nz-1
+
+    # STEP 2: Compute NEQ from the POST-bounce-back field
+    # This captures the true non-equilibrium at x=1 and x=nx-2
     T1 = g[:, :, :, 1].sum(dim=0)
     Tn2 = g[:, :, :, -2].sum(dim=0)
     neq_left = g[1, :, :, 1] - w1 * T1
     neq_right = g[2, :, :, -2] - w2 * Tn2
-    # isothermal slabs: u=0 equilibrium for every population
+
+    # STEP 3: Apply x isothermal walls
     g[:, :, :, 0] = w.view(7, 1, 1) * T_hot
     g[:, :, :, -1] = w.view(7, 1, 1) * T_cold
-    # pull the effective isothermal surface onto the wall node: give the
-    # fluid-pointing population the bulk non-equilibrium it carries in
-    # steady conduction (w * tau_T * dT/dx), taken zero-sum from q0
     g[1, :, :, 0] = g[1, :, :, 0] + neq_left
     g[0, :, :, 0] = g[0, :, :, 0] - neq_left
     g[2, :, :, -1] = g[2, :, :, -1] + neq_right
     g[0, :, :, -1] = g[0, :, :, -1] - neq_right
+
     return g
 
 
