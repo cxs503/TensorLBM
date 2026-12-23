@@ -1,0 +1,2 @@
+# m34458 closure: artifacts are intermediate results (not pushed to GitHub)
+benchmarks/m34458_mcmp_poiseuille_laplace_closure/artifacts/

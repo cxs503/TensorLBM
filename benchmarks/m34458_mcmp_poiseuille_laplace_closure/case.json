@@ -1,0 +1,49 @@
+{
+  "code": "M34458-MCMP-POISEUILLE-LAPLACE-CLOSURE",
+  "anchor": "GAP-LBM-MCMP-POISEUILLE + FEAT-LBM-VERIFY-BENCH",
+  "mission_id": 34458,
+  "title": "MCMP layered Poiseuille + Young-Laplace / spurious-current closure (P9102W3-N02)",
+  "physics": "D2Q9 free-energy binary (Swift et al. 1996) stratified channel flow driven by a uniform body force G_x, plus the SC-MCMP two-component static-droplet Young-Laplace calibration",
+  "model": {
+    "poiseuille": "tensorlbm.phasefield.free_energy_closed_channel.FreeEnergyClosedChannel",
+    "laplace": "tensorlbm.mcmp_verification.simulate_static_droplet + measure_laplace",
+    "lattice": "D2Q9",
+    "force_scheme": "guo",
+    "walls": "half-way bounce-bback on rows 0 and ny-1"
+  },
+  "parameters": {
+    "poiseuille": {
+      "ny": [64, 128],
+      "nx": 4,
+      "M": [0.1, 1.0, 10.0],
+      "G_x": 5e-5,
+      "steps": {"64": 30000, "128": 60000},
+      "A": 0.1,
+      "kappa": 0.1,
+      "Gamma": 0.05,
+      "tau_phi": 2.0
+    },
+    "laplace": {
+      "G_12": [-2.5, -2.75, -3.0],
+      "radii": [12.0, 16.0, 20.0, 24.0],
+      "n": 96,
+      "dims": 2,
+      "threshold": 0.05
+    }
+  },
+  "acceptance_criteria": {
+    "C1": "interface position vs analytic < 5% (mu1/mu2 = 0.1/1/10)",
+    "C2": "two-phase volume flow vs analytic < 10%",
+    "C3": "interface spurious current < 0.005*U_max + grid x sigma baseline table (>= 3 sigma)",
+    "C4": "Young-Laplace: >= 3 sigma, dp vs sigma/R < 5%",
+    "C5": "two resolutions (64/128): C1-C3 trend consistent",
+    "C6": "mass conservation < 0.1%",
+    "C7": "pytest >= 12 all green, >= 2 negative controls",
+    "C8": "artifacts/verdict.json per-criterion numbers; PASS -> feature_ledger update SQL"
+  },
+  "reference": {
+    "poiseuille": "Huang, Krafcyk & Luo, Int. J. Mod. Phys. C 22 (2011) 11, 1171-1190, Eq. (28) (two-layer Poiseuille)",
+    "laplace": "Young-Laplace law: Delta p = sigma / R (2-D circular droplet)"
+  },
+  "repro": "PYTHONPATH=src python3 benchmarks/m34458_mcmp_poiseuille_laplace_closure/run_poiseuille.py --ny 64 --M 1.0 --steps 30000 --out artifacts/poiseuille_64_1.0.json"
+}
