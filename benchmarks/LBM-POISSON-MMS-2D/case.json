@@ -4,7 +4,7 @@
   "physics": "Laplacian -laplacian(u)=f on (0,1)^2 with mixed Dirichlet data; verifies second-order accuracy of the five-point discretization and the linear solver against a manufactured analytic solution (method of manufactured solutions)",
   "params": {
     "domain": "(0,1)^2",
-    "grid": "N=32/64/128 interior points per axis, h=1/(N+1)",
+    "grid": "N=32/64/128/256 interior points per axis, h=1/(N+1)",
     "discretization": "five-point second-order Laplacian, boundary contributions moved to the right-hand side",
     "linear_solver": "Jacobi-preconditioned conjugate gradients, relative residual tolerance 1e-13, 2000-iteration cap",
     "boundary": "u=0 on left/bottom, u=0.1*x*y on right/top",
@@ -20,7 +20,8 @@
   "gates": {
     "G1_relative_l2_error_n64_max": 1e-3,
     "G2_observed_order_32_64_min": 1.9,
-    "G3_observed_order_64_128_min": 1.9
+    "G3_observed_order_64_128_min": 1.9,
+    "G4_observed_order_128_256_min": 1.9
   },
   "reproduce": "python run.py (writes results.json, verdict.json, convergence.png, fields.npz; exit 0 iff all gates pass)"
 }

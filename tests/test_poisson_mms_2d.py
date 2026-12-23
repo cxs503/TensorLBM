@@ -106,14 +106,16 @@ def test_boundary_data(solver):
 
 def test_convergence_second_order(solver):
     errors = []
-    for n in (32, 64, 128):
+    for n in (32, 64, 128, 256):
         x, y, u = solver.solve(n)
         exact = solver.analytic(x, y)
         errors.append(float(np.sqrt(np.mean((u - exact) ** 2)) / np.sqrt(np.mean(exact**2))))
     order_32_64 = float(np.log(errors[0] / errors[1]) / np.log(2.0))
     order_64_128 = float(np.log(errors[1] / errors[2]) / np.log(2.0))
+    order_128_256 = float(np.log(errors[2] / errors[3]) / np.log(2.0))
     assert order_32_64 >= 1.9
     assert order_64_128 >= 1.9
+    assert order_128_256 >= 1.9
 
 
 def test_error_threshold_n64(solver):
@@ -157,6 +159,7 @@ def test_verdict_json_consistent():
     assert gates["G1_error_n64"]["value"] == results["relative_l2_errors"][1]
     assert gates["G2_order_32_64"]["value"] == results["observed_orders"][0]
     assert gates["G3_order_64_128"]["value"] == results["observed_orders"][1]
+    assert gates["G4_order_128_256"]["value"] == results["observed_orders"][2]
     assert all(g["pass"] for g in gates.values())
     assert verdict["verdict"] == "PASS"
 
@@ -166,7 +169,7 @@ def test_artefacts_shipped():
     assert png.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
     assert png.stat().st_size > 5_000
     fields = np.load(CASE / "fields.npz")
-    for n in (32, 64, 128):
+    for n in (32, 64, 128, 256):
         for key in (f"x_{n}", f"y_{n}", f"u_{n}"):
             assert key in fields
             assert fields[key].shape == (n, n)
