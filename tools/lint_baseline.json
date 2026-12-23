@@ -1,8 +1,8 @@
 {
   "baseline": {
     "invalid_syntax_findings": 0,
-    "ruff_check_findings": 3011,
-    "ruff_format_unformatted_files": 2185
+    "ruff_check_findings": 3008,
+    "ruff_format_unformatted_files": 2184
   },
   "ledger_slug": "LBM-P0-RUFF",
   "ledger_target": {
