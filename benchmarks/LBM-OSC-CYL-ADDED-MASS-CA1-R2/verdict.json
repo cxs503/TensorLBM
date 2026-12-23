@@ -1,0 +1,62 @@
+{
+  "artifacts": [
+    "runs/osc_cyl_added_mass_ca1_r2.json/res16/result.json",
+    "runs/osc_cyl_added_mass_ca1_r2.json/res24/result.json",
+    "runs/osc_cyl_added_mass_ca1_r2.json/res32/result.json",
+    "runs/osc_cyl_added_mass_ca1_r2.json/res16/cm.json",
+    "runs/osc_cyl_added_mass_ca1_r2.json/res24/cm.json",
+    "runs/osc_cyl_added_mass_ca1_r2.json/res32/cm.json",
+    "runs/osc_cyl_added_mass_ca1_r2.json/verdict.json"
+  ],
+  "got": {
+    "res16": {
+      "CM_E1_halfway": 1.066793550565576,
+      "CM_E2_area": 1.1879981830684374,
+      "CM_E2_halfway": 1.0651018193027348,
+      "e1_e2_spread": 0.00158832820692067
+    },
+    "res24": {
+      "CM_E1_halfway": 1.0946090359145824,
+      "CM_E2_area": 1.1763386842459802,
+      "CM_E2_halfway": 1.0933604368095415,
+      "e1_e2_spread": 0.001141983067070065
+    },
+    "res32": {
+      "CM_E1_halfway": 1.090136347749049,
+      "CM_E2_area": 1.1508909415468025,
+      "CM_E2_halfway": 1.0891881637948766,
+      "e1_e2_spread": 0.0008705419189177662
+    }
+  },
+  "mission_id": 34902,
+  "notes": "finest (res32) |C_a(E2)-1|/1 = 0.0892 (8.9%); 3/3 resolutions pass the 15% rule (E2 primary). E1/E2 spread 0.0009 (pass < 0.1: True).",
+  "pass_rule": "|C_a(E2, D_halfway) - 1.00| / 1.00 <= 15% at the finest resolution AND >=2 of 3 pass; |E2-E1|/E2 < 10% at finest.",
+  "ref": {
+    "C_a": 1.0,
+    "source": "Lamb, H. 'Hydrodynamics' 6th ed. art. 92; Landau & Lifshitz 'Fluid Mechanics' \u00a711 -- ideal-fluid circular cylindrical body C_a=1 (no Froude-Krylov term in body-forced periodic flow)"
+  },
+  "rel_error": {
+    "res16": {
+      "E1_halfway": 0.0667935505655759,
+      "E2_area": 0.1879981830684374,
+      "E2_halfway": 0.06510181930273484
+    },
+    "res24": {
+      "E1_halfway": 0.09460903591458236,
+      "E2_area": 0.1763386842459802,
+      "E2_halfway": 0.09336043680954154
+    },
+    "res32": {
+      "E1_halfway": 0.0901363477490491,
+      "E2_area": 0.1508909415468025,
+      "E2_halfway": 0.0891881637948766
+    }
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1-R2/run.py --D 16,24,32 --box 16 --KC 0.5 --out runs/osc_cyl_added_mass_ca1_r2.json",
+  "round": 1,
+  "tolerance": {
+    "quantity": "C_a (E2, D_halfway)",
+    "rel_tol": 0.15
+  },
+  "verdict": "PASS"
+}

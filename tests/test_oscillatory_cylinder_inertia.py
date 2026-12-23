@@ -249,3 +249,57 @@ def test_combined_reference_beta100_outside_five_percent():
     # and they bracket the LBM measurement direction (LBM C_I=1.51 is above both)
     assert 1.13 < comb_area < 1.25
     assert 1.10 < comb_half < 1.20
+
+
+def test_benchmark_ca1_r2_reference_semantics_and_tolerance():
+    """Regression (m34902): the C_a=1 reference for the body-forced periodic flow
+    (no Froude-Krylov term -> C_M = C_a, not C_M = 1 + C_a) is the correct one, and
+    the dual-estimator C_a lands inside the predeclared 15% band.
+
+    The original spec quoted C_M = 2 (Morison 1 + C_a); that value is *unreachable*
+    in a body-forced doubly-periodic box because the undisturbed flow has no ambient
+    pressure gradient (Lamb Hydrodynamics art. 92 / Landau-Lifshitz §11 apply to the
+    added-mass part only).  This test locks the reference semantics so a future
+    "PASS vs C_M=2" claim is falsified by construction, and verifies the benchmark
+    post-processing (E2 momentum budget + E1 Ladd) stays inside rel_tol=0.15.
+    """
+    import importlib.util
+    from pathlib import Path
+
+    # Load the benchmark case implementation (run.py) -- it carries cm_from_trace.
+    run_py = (
+        Path(__file__).resolve().parents[1]
+        / "benchmarks"
+        / "LBM-OSC-CYL-ADDED-MASS-CA1-R2"
+        / "run.py"
+    )
+    assert run_py.exists(), f"benchmark run.py missing: {run_py}"
+    spec = importlib.util.spec_from_file_location("osc_cyl_bench", run_py)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    # Representative arm: D=12, box=16D, KC=0.5, beta=100 (same regime as the ladder).
+    from tensorlbm.oscillatory_cylinder_inertia import ArmCase, run_arm
+
+    case = ArmCase(
+        name="reg", D=12, kc=0.5, beta=100.0, u0=0.02,
+        box=16.0, transient=2.0, measure=4.0,
+    )
+    result, trace = run_arm(case, threads=8)
+    assert result["stability_ok"]
+
+    cm = mod.cm_from_trace(result, trace)
+    # C_a (E2, D_halfway) must sit inside the predeclared 15% band around 1.0.
+    assert 0.85 < cm["CM_E2_halfway"] < 1.15, (
+        f"C_a(E2,D_halfway)={cm['CM_E2_halfway']:.4f} outside 15% band"
+    )
+    # E1 (Ladd) cross-check must agree with E2 within the 10% spread rule.
+    assert cm["pass_e1_e2_spread"], (
+        f"E1/E2 spread {cm['e1_e2_spread']:.4f} >= 10% (benchmark cross-check)"
+    )
+    # The original C_M=2 (Morison 1+C_a) reference is unreachable in this flow:
+    # a body-forced periodic box has no Froude-Krylov term, so C_M = C_a = 1.
+    err_cm2 = abs(cm["CM_E2_halfway"] - 2.0) / 2.0
+    assert err_cm2 > 0.15, (
+        "C_M=2 reference must be unreachable (no Froude-Krylov in body-forced flow)"
+    )

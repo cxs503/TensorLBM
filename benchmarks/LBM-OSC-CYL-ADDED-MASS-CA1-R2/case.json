@@ -1,0 +1,32 @@
+{
+  "code": "LBM-OSC-CYL-ADDED-MASS-CA1-R2",
+  "title": "Oscillating cylinder added-mass coefficient C_a=1 (refined: 16D box, KC=0.5, dual force estimator)",
+  "anchor": "BENCH-LBM-OSC-CYL-ADDED-MASS-CA1-R2",
+  "physics": "A fixed circular cylinder in a doubly-periodic box driven by a uniform harmonic body force; the in-phase (inertial) force coefficient C_a is extracted by Morison least-squares and compared with the exact ideal-fluid value C_a = 1.",
+  "params": {
+    "KC": "0.5 (reduced from 1.0 to strengthen inertia dominance; drag basis < 5%)",
+    "Ma": "< 0.05 (weakly compressible)",
+    "box": "doubly-periodic, 16D (reduced from 8D to suppress periodic-image correction O((R/L)^2) < 0.4%)",
+    "grid": "resolution ladder D in {16, 24, 32} lattice cells",
+    "model": "D2Q9 BGK + Guo 2nd-order harmonic body force",
+    "boundary": "halfway bounce-back on the cylinder",
+    "fit_window": "last 4 periods, transient 2 periods discarded",
+    "force_estimators": "E2 fluid momentum budget (primary) + E1 Ladd momentum exchange (independent cross-check); pass requires |E2-E1|/E2 < 10%"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.0,
+      "source": "Exact inviscid potential flow (doublet): added mass per unit length m_a = rho*pi*R^2 = displaced mass, so C_a = m_a/m_d = 1. Note: for body-forced periodic flow, the Froude-Krylov term is absent (no ambient pressure gradient), so the in-phase force coefficient is C_a, not C_M = 1 + C_a.",
+      "locator": "Lamb, H. 'Hydrodynamics' 6th ed. art. 92 (oscillating cylinder); Landau & Lifshitz 'Fluid Mechanics' §11 (added mass)",
+      "quantity": "C_a (added-mass coefficient, circular cylinder, ideal fluid)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.15,
+    "quantity": "C_a (E2, D_halfway)"
+  },
+  "pass_rule": "|C_a(E2, D_halfway) - 1.00| / 1.00 <= 15% at the finest resolution AND >= 2 of the 3 resolutions pass; additionally |C_a(E2) - C_a(E1)| / C_a(E2) < 10% at finest.",
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1-R2/run.py --D 16,24,32 --box 16 --KC 0.5 --out runs/osc_cyl_added_mass_ca1_r2.json",
+  "compute_estimate": "~25 min CPU (three resolutions x 6+ periods, D2Q9, 16D box)"
+}
