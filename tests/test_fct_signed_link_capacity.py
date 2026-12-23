@@ -135,3 +135,50 @@ def test_slotted_disk_one_rotation():
         torch.testing.assert_close(g.sum(0), phi, rtol=0, atol=1e-12)
     # Regression envelope for this discontinuous shape, not an order claim.
     assert (phi - phi0).abs().mean() < 0.04
+
+@pytest.mark.parametrize("dim", [2, 3])
+@pytest.mark.parametrize("n", [16, 32, 64])
+@pytest.mark.parametrize("compatible", [False, True])
+def test_lattice_divergence_admission(dim, n, compatible):
+    """A divergence-free axial stencil is not necessarily lattice-compatible."""
+    _, c, w, _ = lattice(dim)
+    shifts = _shifts(c, dim)
+    axes = tuple(range(dim))
+    axis = 2 * math.pi * (torch.arange(n, dtype=w.dtype) + 0.5) / n
+    grid = torch.meshgrid(*([axis] * dim), indexing="ij")
+    psi = torch.sin(grid[-1]) * torch.sin(2 * grid[-2])
+
+    def central(field, d):
+        return (torch.roll(field, -1, d) - torch.roll(field, 1, d)) / 2
+
+    def lattice_grad(field, d):
+        return sum(
+            -3 * w[q] * c[q, dim - 1 - d] * torch.roll(field, s, axes)
+            for q, s in enumerate(shifts)
+        )
+
+    derivative = lattice_grad if compatible else central
+    u = [torch.zeros_like(psi) for _ in axes]
+    u[-1] = derivative(psi, dim - 2)
+    u[-2] = -derivative(psi, dim - 1)
+    scale = 0.1 / sum(v.square() for v in u).sqrt().max()
+    u = [v * scale for v in u]
+    phi = torch.ones_like(psi)
+    g = equilibrium_fill(phi, u, c, w)
+    low = stream_sum(g, shifts)
+    assert g.min() > 0
+    assert abs(float(low.sum() - phi.sum())) < 1e-9
+    if not compatible:
+        assert sum(central(v, d) for d, v in enumerate(u)).abs().max() < 1e-14
+        assert low.max() > 1 + 1e-6
+        with pytest.raises(ValueError, match="bounded low-order"):
+            fill_transport_step(
+                phi, g, u, dim=dim, C=c, w=w, shifts=shifts, scheme="fct", tau=0.5
+            )
+    else:
+        assert sum(lattice_grad(v, d) for d, v in enumerate(u)).abs().max() < 1e-14
+        q, gn, _ = fill_transport_step(
+            phi, g, u, dim=dim, C=c, w=w, shifts=shifts, scheme="fct", tau=0.5
+        )
+        torch.testing.assert_close(q, phi, atol=1e-12, rtol=0)
+        torch.testing.assert_close(gn.sum(0), q, atol=1e-12, rtol=0)
