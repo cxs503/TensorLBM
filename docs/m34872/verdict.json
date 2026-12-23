@@ -1,0 +1,16 @@
+{
+  "mission_id": 34872,
+  "checks": {
+    "W-SUM": true,
+    "W-1ST": true,
+    "W-2ND": true,
+    "W-ENTRYWISE": true,
+    "C-DISTRIBUTION": true,
+    "C-DENSITY": true,
+    "C-MOMENTUM": true,
+    "X-MATURED": true
+  },
+  "overall": "PASS",
+  "claim": "D2Q9 equilibrium helper with one seeded lattice-weight typo",
+  "claim_status": "FALSIFIED: weight table is the standard D2Q9 set (exact rational); the artifact code body is bit-identical to the matured PR #3659 module on main; the only difference between the PR #3659 and PR #3660 artifacts is the docstring."
+}
