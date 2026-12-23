@@ -1,0 +1,20 @@
+{
+  "figures": [
+    {
+      "name": "fig1_powerlaw_profiles.png",
+      "caption": "Power-law Poiseuille velocity profiles for n \u2208 {0.5, 0.75, 1.0, 1.25, 1.5}: D2Q9 variable-viscosity LBM vs the closed-form Ostwald\u2013de Waele anchor."
+    },
+    {
+      "name": "fig2_stress_consistency.png",
+      "caption": "Apparent-viscocity self-consistency: the stress \u03c4 = \u03bd_app\u00b7\u03b3\u0307 reconstructed from the LBM field vs the rheology-independent driving stress G|y| (well-yielded region)."
+    },
+    {
+      "name": "fig3_hb_plug.png",
+      "caption": "Herschel\u2013Bulkley plug flow: the LBM velocity profile with the ideal and measured plug half-widths."
+    },
+    {
+      "name": "fig4_convergence.png",
+      "caption": "Grid-convergence of the power-law channel L2 error: 2nd order in the asymptotic range [16, 32, 64]."
+    }
+  ]
+}
