@@ -404,7 +404,7 @@ forchheimer/fibrous 的参考类裁决。
 <!-- STATUS_LEDGER:BEGIN -->
 ### 机器台账（自动生成，勿手改；`python benchmarks/status_ledger.py --write`）
 
-pending 目录 **66** · 已登记行 **38** · 带 result.json **32** · 机器判决 pass/fail/unknown = **1/21/44**
+pending 目录 **67** · 已登记行 **38** · 带 result.json **32** · 机器判决 pass/fail/unknown = **1/21/45**
 
 违规：hard **0** · soft **15**（hard 阻断 CI，soft 为已披露存量债，逐条列在下表/JSON）
 
@@ -432,6 +432,7 @@ pending 目录 **66** · 已登记行 **38** · 带 result.json **32** · 机器
 |---|---|---|---|---|---|
 | `acoustic_pulse_2d` | yes | yes | unknown | 0 | **unregistered** |
 | `aircraft_icing_rg15_ipw2` | yes | yes | unknown | 0 | **unregistered** |
+| `axisym_scalar_verification` | yes | **no** | unknown | 0 | **unregistered** |
 | `backward_step` | yes | yes | unknown | 1 | fail |
 | `blasius_flat_plate` | yes | yes | unknown | 1 | closed |
 | `bstep_3d` | yes | yes | fail (`verified`) | 1 | unverified |

@@ -49,11 +49,10 @@ Shi, B., & Guo, Z. (2009). Lattice Boltzmann model for nonlinear
 
 from __future__ import annotations
 
-import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
 
 import numpy as np
 import torch
@@ -171,8 +170,14 @@ def scalar_axisym_stream(g: torch.Tensor) -> torch.Tensor:
     device = g.device
 
     # Build index arrays (must be int64 for indexing)
-    z_src = (torch.arange(nz, device=device, dtype=torch.int64).unsqueeze(0) - _CY5.to(device).unsqueeze(1).to(torch.int64)) % nz
-    r_src = (torch.arange(nr, device=device, dtype=torch.int64).unsqueeze(0) - _CX5.to(device).unsqueeze(1).to(torch.int64)) % nr
+    z_src = (
+        torch.arange(nz, device=device, dtype=torch.int64).unsqueeze(0)
+        - _CY5.to(device).unsqueeze(1).to(torch.int64)
+    ) % nz
+    r_src = (
+        torch.arange(nr, device=device, dtype=torch.int64).unsqueeze(0)
+        - _CX5.to(device).unsqueeze(1).to(torch.int64)
+    ) % nr
 
     q_idx = torch.arange(5, device=device, dtype=torch.int64).view(5, 1, 1).expand(5, nz, nr)
     z_idx = z_src.unsqueeze(2).expand(5, nz, nr)
@@ -224,7 +229,6 @@ def axis_source_area_weighted(
         Source term, shape (nz, nr).
     """
     nz, nr = c.shape
-    device = c.device
 
     # Compute ∂C/∂r using central differences (except at boundaries)
     dCdr = torch.zeros_like(c)
@@ -287,7 +291,6 @@ def axis_source_lopetal(
         Source term, shape (nz, nr).
     """
     nz, nr = c.shape
-    device = c.device
 
     # Compute ∂v_z/∂z using central differences
     dvzdz = torch.zeros_like(vz)
@@ -346,7 +349,6 @@ def axis_source_mirror(
         Source term, shape (nz, nr).
     """
     nz, nr = c.shape
-    device = c.device
 
     # Create mirrored concentration: C_mirror[-1] = C[1], C_mirror[0] = C[0]
     # For central differences at r = 0: ∂C/∂r|_0 ≈ (C[1] - C_mirror[-1]) / (2*dr)
@@ -499,7 +501,7 @@ def poisson_velocity_profile(
         (vz, vr) velocity fields, each shape (nz, nr).
     """
     # Cell-centered radial coordinates
-    r_centers = (torch.arange(nr, device=device) + 0.5)
+    r_centers = torch.arange(nr, device=device) + 0.5
     r_norm = r_centers / radius  # r/a
 
     # Poiseuille profile, clamped to zero outside pipe (no-slip wall)
@@ -594,7 +596,6 @@ def run_axisymmetric_scalar(
 
     # Initialize scalar field (Gaussian pulse centered at axis r=0)
     z_center = nz // 4
-    r_center = 0.0  # Center at axis for maximum symmetry
     sigma = 2.0
 
     z_grid, r_grid_mesh = torch.meshgrid(

@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-23T13:04:00+08:00",
+  "base_main": "472f15d39d4cf9e26a257ae6a89ffe1907fe2d8a",
+  "base_main_tree": "fa9fbb8c28442528b8959f1b5453429e4778ce4e",
+  "purpose": "Recover the exact-head governance and numerical-integrity failures merged by PR #3719, record that recovery PR #3718 itself entered main before full CI completed, register the new case as pending, and remove lint masking without changing numerical formulas or scientific thresholds.",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "merge_events": [
+    {
+      "pr": 3719,
+      "head": "6e2cc2a205e4e683ef5422c9d84b982212d90c14",
+      "merge_commit": "6bad7f1bf47460097ad30667ddb57333d4eafbf9",
+      "merged_at": "2026-12-23T12:19:58+08:00",
+      "gate_state": "merged_with_exact_head_repository_governance_and_numerical_integrity_failed_while_full_ci_was_in_progress",
+      "failed_checks": [
+        {
+          "name": "Repository governance",
+          "run": 51245780635,
+          "job": 158292904660,
+          "failure": "Inherited illegal root file .gitignore_m34458"
+        },
+        {
+          "name": "Numerical integrity",
+          "run": 51245780626,
+          "job": 158292904352,
+          "failure": "axisym_scalar_verification was absent from pending registration and generated status artifacts still advertised 66 rather than 67 pending directories"
+        }
+      ]
+    },
+    {
+      "pr": 3718,
+      "head": "86e0ea458e802fa116000e2a36b270dba9e0b766",
+      "merge_commit": "472f15d39d4cf9e26a257ae6a89ffe1907fe2d8a",
+      "merged_at": "2026-12-23T12:57:02+08:00",
+      "gate_state": "merged_while_exact_head_full_ci_was_still_in_progress",
+      "full_ci_run": 51233407379,
+      "other_completed_checks": "Repository governance, Numerical integrity (CPU), and Model units succeeded"
+    }
+  ],
+  "status_artifact_refresh": [
+    {
+      "path": "benchmarks/STATUS.md",
+      "original_git_blob": "576e7944b4643b5925cf55c98b85fe286a282edc",
+      "original_sha256": "e5217c6bb6e3bf57c2f5a8adb5d9887c217184b9b2ad7d42984ae648570081dd",
+      "original_size_bytes": 15713,
+      "candidate_sha256": "07ef65bb5cec6cd4f180d916c702ae15870b2829ea4007d66c7feb25861e7b68",
+      "candidate_size_bytes": 15713
+    },
+    {
+      "path": "benchmarks/STATUS_LEDGER.json",
+      "original_git_blob": "f769f364556c38eb8678ba572ba61db38745e12d",
+      "original_sha256": "647bfc72482300cb1555258b4a054f2f6568d741a651760529ea02c70e23c66b",
+      "original_size_bytes": 31237,
+      "candidate_sha256": "e9553d07eb39cb0c1fa3c63581d59b88c387ba6b173b6f6c9691541dfc9400d7",
+      "candidate_size_bytes": 31545
+    },
+    {
+      "path": "benchmarks/pending/README.md",
+      "original_git_blob": "9f264ca650a2bab42f767a3664af11925aaa0b80",
+      "original_sha256": "27198c62890eb6244adcd0cfc66a51de9c386af778cd99e267a53824a4ba2c54",
+      "original_size_bytes": 28523,
+      "candidate_sha256": "82cd309e4600a5daa44eb8a2afd5be9aaa7ada77f4f382b481d15ad8bf95f75f",
+      "candidate_size_bytes": 28604
+    }
+  ],
+  "case_registration": {
+    "path": "benchmarks/pending/axisym_scalar_verification/README.md",
+    "candidate_sha256": "7a3f32f0a1237c79032d99c881f5a276ff0b8832d0c4d97fed3b374529e66814",
+    "candidate_size_bytes": 1220,
+    "classification": "pending",
+    "machine_verdict": "unknown",
+    "current_result_json": false,
+    "scientific_acceptance": false
+  },
+  "lint_and_gate_recovery": [
+    {
+      "path": "benchmarks/pending/axisym_scalar_verification/run_p491.py",
+      "original_git_blob": "f6e8436430cb3849a1b7972e5986f5ab0749a4fe",
+      "original_sha256": "d0f3d8abc5b17c29513953c49ada304ef02dc1506be0ed5e1add56c120446ace",
+      "original_size_bytes": 19301,
+      "candidate_sha256": "ebab10d891f23413de10a0770323f23fdeb1b68494cd2e2c9451b067f7b4f6bb",
+      "candidate_size_bytes": 19172,
+      "change": "Ruff 0.15.0 unused-import removal, import sorting and formatting",
+      "normalized_non_import_ast_before": "e117d5d846ff5e5ac1648fdd90554aac2acb2abd7e0d70259681af8bc3a26264",
+      "normalized_non_import_ast_after": "e117d5d846ff5e5ac1648fdd90554aac2acb2abd7e0d70259681af8bc3a26264"
+    },
+    {
+      "path": "src/tensorlbm/scalar_axisym.py",
+      "original_git_blob": "78bdb75ffa4472c1cddcbb271e1e06c0d67a0a9d",
+      "original_sha256": "2fcb464f28cb05f439b02c23993502343256ec274f582b86e8be72fc151f14d3",
+      "original_size_bytes": 24882,
+      "candidate_sha256": "d732a3ac11447004d06bbb06521fbaaa1cf5d06338c570e86fdb5f1b35f37887",
+      "candidate_size_bytes": 24771,
+      "change": "Ruff 0.15.0 unused-import and four unused-local removals plus formatting; removed expressions were three c.device property reads and one numeric literal assignment",
+      "numerical_formula_or_threshold_changed": false
+    },
+    {
+      "path": "tests/test_scalar_axisym_verification.py",
+      "original_git_blob": "c9345d3df54e5183f3896408f22b860f6684d640",
+      "original_sha256": "f698d8530efcc88c73ad90a33a1845e82b706d5824d18bf0c67e8cca777d7ab7",
+      "original_size_bytes": 26989,
+      "candidate_sha256": "2546345ea8f59edcd77129c3373f8ddf7070b9bf4f04bf572b52b5bbb31c9514",
+      "candidate_size_bytes": 27788,
+      "change": "Ruff 0.15.0 cleanup and formatting; remove non-strict xfail marker from the negative-control assertion so its failure cannot be reported as an expected success",
+      "assertion_predicate_count_before": 14,
+      "assertion_predicate_count_after": 14,
+      "assertion_predicate_ast_sha256_before": "6a3d0603560935664617d3cce7293d08f2d204988e13d0127bd36367fc00fef0",
+      "assertion_predicate_ast_sha256_after": "6a3d0603560935664617d3cce7293d08f2d204988e13d0127bd36367fc00fef0"
+    }
+  ],
+  "dependencies_and_compatibility": [
+    "src/tensorlbm remains the only maintained source entry point.",
+    "The runner, source module and importing test retain their PR #3719 formal paths and public names.",
+    "No dependency, numerical formula, test assertion predicate or scientific threshold is changed.",
+    "The new case remains under benchmarks/pending and has no compatibility claim as a verified Benchmark."
+  ],
+  "unresolved_requirements": [
+    "Resolve the delivered 1e-12 runner versus 1e-3 test mass-drift threshold conflict through independent scientific review; this governance recovery deliberately changes neither value.",
+    "Run the complete declared campaign in a documented execution environment and preserve exact raw outputs, logs, figures, environment, result.json and checksums.",
+    "Review the reference definitions, periodic/radial boundary treatment, acceptance thresholds and negative control independently before promotion.",
+    "Pass every applicable check on the exact recovery head before merge; queued, empty, historical or self-described results are not acceptance."
+  ],
+  "numerical_algorithms_changed": false,
+  "scientific_thresholds_changed": false,
+  "scientific_rerun_performed": false,
+  "scientific_acceptance": "pending_complete_current_run_evidence_and_independent_review"
+}
