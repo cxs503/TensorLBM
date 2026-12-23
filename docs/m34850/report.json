@@ -1,0 +1,9 @@
+{
+  "title": "TensorLBM 3D MDF Sphere Drag Benchmark at Re=100",
+  "summary": "Implemented and validated a 3D diffuse-interface multiple-direct-forcing (MDF) sphere drag benchmark at Re=100 using D3Q19 TRT collision. Time-averaged drag coefficient Cd=1.085 matches Schiller-Naumann reference 1.0917 within 0.61% error, well below 8% tolerance. Cluster job cj14926 completed in 0.6 min on 16 cores.",
+  "scenario_key": "LBM-IB3D-MDF-SPHERE-RE100",
+  "mission_id": "m34850",
+  "tags": ["benchmark", "LBM", "IB", "sphere", "drag", "Re100", "MDF", "TRT"],
+  "markdown": "## 1. 案例介绍\n3D周期性Galilean框内扩散界面球体阻力 benchmark。Re=100，球径D=16，网格64^3，界面厚度xi=3。参考值采用Schiller-Naumann关联式 Cd=24/Re*(1+0.15*Re^0.687)=1.0917。\n\n## 2. 方法与实现\n求解器：D3Q19 TRT碰撞 (lambda=3/16)，Guo体驱动力驱动流动，MDF Peskin stencil施加无滑移边界。时间平均取最后20%步长。集群节点m22，16核，0.6分钟完成8000步。\n\n## 3. 参数表\n| 参数 | 值 |\n|---|---|\n| Re | 100 |\n| D | 16 |\n| Grid | 64x64x64 |\n| xi | 3 |\n| Steps | 8000 |\n| tau | 0.5048 |\n| U | 0.01 |\n\n## 4. 结果对照\n| 量 | 参考值 | 计算值 | 误差 | 判定 |\n|---|---|---|---|---|\n| Cd | 1.0917 | 1.085 | 0.61% | ✅ <8% |\n\n## 5. 注意点\n- tau=0.5048接近0.5，本地CPU需GPU加速或调高tau保证稳定；集群运行验证物理正确性。\n- MDF力采用松弛因子alpha=0.5防止数值发散。\n\n## 6. 误差判定\n关键量Cd vs 基准误差0.61%，明确<3%（实际<1%），通过验收。",
+  "figures": []
+}
