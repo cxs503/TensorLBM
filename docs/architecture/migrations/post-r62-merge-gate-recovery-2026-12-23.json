@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-23T08:49:00+08:00",
+  "base_main": "646ac8ec654bcd42de119c204be33a2a62c517f6",
+  "base_main_tree": "17af04e2870078807743380aaf1847cbb418862e",
+  "branch": "governance/r63-post-merge-gate-recovery",
+  "purpose": "Record three merge-gate breaches after R62, repair only the Ruff lint and format regression on current main, and retain the unresolved full-CI failures as an explicit blocker.",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "merge_chain": [
+    {
+      "pr": 3702,
+      "head": "18fa891e8940cec55f170729381d8b4d010f5ee4",
+      "merge_commit": "e637834cc45af6331129fdba63d2b59efc5c5279",
+      "merge_tree": "946f7b42ee5830e0a5d137d70f7995292120bbf0",
+      "head_tree_equals_merge_tree": true,
+      "merged_at": "2026-12-23T08:24:20+08:00",
+      "exact_head_workflows": {
+        "repository_governance": {
+          "run": 51180334172,
+          "conclusion": "success"
+        },
+        "numerical_integrity_cpu": {
+          "run": 51180334120,
+          "conclusion": "success"
+        },
+        "model_units": {
+          "run": 51180334175,
+          "conclusion": "success"
+        },
+        "ci": {
+          "run": 51180334118,
+          "job": 158073105706,
+          "conclusion": "failure",
+          "completed_at": "2026-12-23T08:22:01+08:00",
+          "summary": "160 failed, 19781 passed, 435 skipped, 130 deselected, 74 xfailed, 49 xpassed, 15 errors"
+        }
+      },
+      "merge_gate_state": "merged_after_exact_head_ci_completed_failure",
+      "acceptance": "not_accepted"
+    },
+    {
+      "pr": 3712,
+      "head": "d32e8055f217772145eb0a001fa4215946604373",
+      "merge_commit": "fed94d727a1e506b19c762a2c6d2e5a7e8ef56b4",
+      "merged_at": "2026-12-23T08:27:05+08:00",
+      "actual_first_parent_base": "e637834cc45af6331129fdba63d2b59efc5c5279",
+      "exact_head_workflows": {
+        "repository_governance": {
+          "run": 51205406470,
+          "job": 158158495758,
+          "conclusion": "failure",
+          "failure": "benchmarks/LBM-POISSON-MMS-2D/run.py reintroduced a forbidden root-level 'from solver import' consumer"
+        },
+        "numerical_integrity_cpu": {
+          "run": 51205408978,
+          "conclusion": "success"
+        },
+        "model_units": {
+          "run": 51205406499,
+          "conclusion": "success"
+        },
+        "ci": {
+          "run": 51205406399,
+          "status_at_observation": "in_progress"
+        }
+      },
+      "merge_gate_state": "merged_with_repository_governance_failed_and_full_ci_in_progress",
+      "acceptance": "not_accepted"
+    },
+    {
+      "pr": 3713,
+      "head": "4a284e94aafc75bd57dfce3c2d3647c7b330730f",
+      "merge_commit": "646ac8ec654bcd42de119c204be33a2a62c517f6",
+      "merged_at": "2026-12-23T08:27:34+08:00",
+      "actual_first_parent_base": "fed94d727a1e506b19c762a2c6d2e5a7e8ef56b4",
+      "exact_head_workflows": {
+        "repository_governance": {
+          "run": 51208246628,
+          "conclusion": "success"
+        },
+        "numerical_integrity_cpu": {
+          "run": 51208246383,
+          "conclusion": "success"
+        },
+        "model_units": {
+          "run": 51208246472,
+          "conclusion": "success"
+        },
+        "ci": {
+          "run": 51208246496,
+          "status_at_observation": "in_progress"
+        }
+      },
+      "merge_gate_state": "merged_with_full_ci_in_progress",
+      "acceptance": "not_accepted"
+    }
+  ],
+  "current_main_at_observation": {
+    "commit": "646ac8ec654bcd42de119c204be33a2a62c517f6",
+    "tree": "17af04e2870078807743380aaf1847cbb418862e",
+    "repository_governance": {
+      "run": 51208326038,
+      "conclusion": "success"
+    },
+    "numerical_integrity_cpu": {
+      "run": 51208325965,
+      "conclusion": "success"
+    },
+    "model_units": {
+      "run": 51208325929,
+      "status": "queued"
+    },
+    "ci": {
+      "run": 51208326341,
+      "status": "pending"
+    }
+  },
+  "lint_regression": {
+    "baseline_ruff_check_findings": 3011,
+    "observed_ruff_check_findings": 3016,
+    "delta": 5,
+    "baseline_unformatted_files": 2186,
+    "observed_unformatted_files": 2190,
+    "delta_unformatted": 4,
+    "recovery_ruff_check_findings": 3011,
+    "recovery_unformatted_files": 2185,
+    "ratchet_baseline_locked": true,
+    "recovery": "Ruff safe unused-import and import-order fixes plus formatting on the seven files added or modified by PRs #3712 and #3713."
+  },
+  "files": [
+    {
+      "path": "src/tensorlbm/free_surface_zalesak_lbm.py",
+      "source_pr": 3712,
+      "original_git_blob": "3cb9785c2269703b1b7e7629b90265ccec2a767e",
+      "original_sha256": "1fa00c04cc9443aaa522b0f8c0548dc271ff0f56dec6997f18aa49f3db99a9ce",
+      "original_size_bytes": 26275,
+      "candidate_sha256": "34b62f9569262af97b1bc5753d74e2dab3d53fd20285aeb9b4a405b33fc1d7d9",
+      "candidate_size_bytes": 26266,
+      "normalized_non_import_ast_sha256": "caf457447adb5b7e97a670ae64cc0a6729b3066abc5c039d3e39dd10254b0fd4"
+    },
+    {
+      "path": "tests/test_fct_signed_link_capacity.py",
+      "source_pr": 3712,
+      "original_git_blob": "a99e2d56c9d94c035d62a1b51c6e5841cbab7529",
+      "original_sha256": "61039bbe8174550a7373da5316559aa0535d3d692addea2d6dd5b792609d3db6",
+      "original_size_bytes": 7184,
+      "candidate_sha256": "ea3a7df1154004582ee9fe92effded934f1a0e8d824ec30704d2a352d390d83f",
+      "candidate_size_bytes": 7143,
+      "normalized_non_import_ast_sha256": "afe475d86257eb2aa924d4d344b4f42a952ef820765541594b5a1e3db3c65643"
+    },
+    {
+      "path": "benchmarks/p219_n03_nonnewtonian_verification_ladder/run.py",
+      "source_pr": 3713,
+      "original_git_blob": "d010b8dd11fdc9a53ddaa5fdf77d8cc9ccea4f6d",
+      "original_sha256": "97a59bb7819d3f8118393f773b3c05f021973a7ca4f494e4d9c385b24a46991e",
+      "original_size_bytes": 7696,
+      "candidate_sha256": "0bee94edcb27541fc6802a310513faa7fac7a292bd07fa5fee5d4fa8baf4f4f8",
+      "candidate_size_bytes": 7933,
+      "normalized_non_import_ast_sha256": "caf609ef615761cf10b6d9a5934de950360614156500accc818521fa1572a9cf"
+    },
+    {
+      "path": "scripts/_make_figures_p219.py",
+      "source_pr": 3713,
+      "original_git_blob": "41c0bcf43792244dab269349318bee533f294ddf",
+      "original_sha256": "2b5b734c377e9c2c2d0c155b032a868c9721200dac0003aee873087b33c3e31c",
+      "original_size_bytes": 6646,
+      "candidate_sha256": "11e1a2faccd9d9420f5f2600d1c5757b4763da567929f620596e3eebe7287930",
+      "candidate_size_bytes": 6765,
+      "normalized_non_import_ast_sha256": "ebb605d58085761afbb7f520177c3adc1b7205c83ec60f7dbd11db5c9cfaed12"
+    },
+    {
+      "path": "scripts/_publish_report_p219.py",
+      "source_pr": 3713,
+      "original_git_blob": "d75f5a0891789840402776198584d257f31b59ba",
+      "original_sha256": "611549b62146b37db28cffbcb48b5426f444ef974bd1b0b05396a020825b25e4",
+      "original_size_bytes": 4245,
+      "candidate_sha256": "bf91b8f4c448e8852437094d65c16eedc870d346fcbf62fb6ec71e056dd259c8",
+      "candidate_size_bytes": 4387,
+      "normalized_non_import_ast_sha256": "c45f2003def06f3d0d1ddb5af3ad155a10c404ba37d7dcbba13efdf876eb8b79"
+    },
+    {
+      "path": "src/tensorlbm/nonnewtonian_verification_ladder.py",
+      "source_pr": 3713,
+      "original_git_blob": "a1f309c5ffb590bfaf68e77806e1bd86087fc88e",
+      "original_sha256": "bb4550015fdbe7a7588ba1995403bb3a01b223b1fed5be8d8bae0c8b82255da0",
+      "original_size_bytes": 20290,
+      "candidate_sha256": "553045ae9e5a54c462d230c0d2e96f1ea664efabd2cc3f44c174831c60d9b162",
+      "candidate_size_bytes": 20507,
+      "normalized_non_import_ast_sha256": "4645c625b1539d30f67a0fefc4f84fd2388a217b6f5504100edb0a8b95762064"
+    },
+    {
+      "path": "tests/test_nonnewtonian_verification_ladder.py",
+      "source_pr": 3713,
+      "original_git_blob": "ac2c41b01a27baada80b3268f839164e40c1a8e0",
+      "original_sha256": "1f3ced199a77ffabbc44f9871e23fe0fa06ac6087301329ddfc52ee8b0035223",
+      "original_size_bytes": 10264,
+      "candidate_sha256": "5982e439b9d5e956ea6000a1dcedcb27e5a4c5f024deff6dc874eb18dfd17b14",
+      "candidate_size_bytes": 10300,
+      "normalized_non_import_ast_sha256": "a2e7013782c675c7382a26acdf7caf922f52d3800b3bc86386d05c79ebe3fc5e"
+    },
+    {
+      "path": "tools/lint_baseline.json",
+      "source_pr": "recovery",
+      "original_git_blob": "fc5eccd38bfafb9b153aa19a07b9819c938d3f99",
+      "original_sha256": "c27d24d840d155bc327db1e52fc2a522e5e1a45ac9e88e40d5d6d2b4d3c197df",
+      "original_size_bytes": 570,
+      "candidate_sha256": "620de0ea21ad65baf0e54e99de9b1e1aaa0eb0b93fba28d7b42882d06e736c2d",
+      "candidate_size_bytes": 570,
+      "change": "Lock the verified format-debt improvement from 2186 to 2185 while retaining the Ruff finding baseline at 3011."
+    }
+  ],
+  "compatibility_and_dependency_scope": {
+    "source_entrypoint": "src/tensorlbm remains the only formal source entrypoint",
+    "old_nested_imports": "No maintained consumer is added through src.tensorlbm, src/lbm, or a root solver module",
+    "directory_moves": "none",
+    "dependencies": "unchanged",
+    "numerical_algorithms": "unchanged",
+    "assertions_and_thresholds": "unchanged"
+  },
+  "validation_scope": {
+    "static_and_governance": "required for this recovery branch",
+    "scientific_rerun": "not_performed_or_claimed",
+    "full_ci": "must complete on the exact recovery head; the known main baseline is not accepted"
+  }
+}

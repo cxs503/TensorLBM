@@ -194,9 +194,7 @@ def stream_sum(field: torch.Tensor, shifts: Sequence[Sequence[int]]) -> torch.Te
 def _stream(field: torch.Tensor, shifts: Sequence[Sequence[int]]) -> torch.Tensor:
     dim = field.dim() - 1
     axes = _axes(dim)
-    return torch.stack(
-        [torch.roll(field[q], shifts=s, dims=axes) for q, s in enumerate(shifts)]
-    )
+    return torch.stack([torch.roll(field[q], shifts=s, dims=axes) for q, s in enumerate(shifts)])
 
 
 def cell_velocity(
@@ -214,9 +212,7 @@ def cell_velocity(
     the components ordered so that ``u[d]`` multiplies array axis ``d``
     (``[u_y, u_x]`` in 2-D, ``[u_z, u_y, u_x]`` in 3-D).
     """
-    comps = rigid_rotation_field(
-        n, dim=dim, centre=centre, omega=omega, device=device, dtype=dtype
-    )
+    comps = rigid_rotation_field(n, dim=dim, centre=centre, omega=omega, device=device, dtype=dtype)
     return list(reversed(comps))
 
 
@@ -326,12 +322,10 @@ def _limit_signed_links(
     out_tot = pos.sum(0) + stream_sum(neg, shifts)
     gain = neg.sum(0) + stream_sum(pos, shifts)
     alpha = (
-        phi_low.clamp_min(0.0)
-        / torch.where(out_tot > 0, out_tot, torch.ones_like(out_tot))
+        phi_low.clamp_min(0.0) / torch.where(out_tot > 0, out_tot, torch.ones_like(out_tot))
     ).clamp(max=1.0)
     beta = (
-        (1.0 - phi_low).clamp_min(0.0)
-        / torch.where(gain > 0, gain, torch.ones_like(gain))
+        (1.0 - phi_low).clamp_min(0.0) / torch.where(gain > 0, gain, torch.ones_like(gain))
     ).clamp(max=1.0)
     alpha = torch.where(out_tot > 0, alpha, torch.ones_like(alpha))
     beta = torch.where(gain > 0, beta, torch.ones_like(beta))
@@ -459,9 +453,7 @@ def interface_band_cells(phi: torch.Tensor, *, thr: float = 0.5, dx: float | Non
         cross = base ^ (torch.roll(phi, -1, dims=d) > thr)
         length += float(cross.sum().item()) * dx ** (phi.dim() - 1)
     # interface-cell area divided by contour length, converted to grid cells
-    band = (
-        n_iface * dx ** (phi.dim() - 1) / length if length > 1e-12 else float("nan")
-    )
+    band = n_iface * dx ** (phi.dim() - 1) / length if length > 1e-12 else float("nan")
     return {"band_cells": band, "n_interface_cells": n_iface, "contour_length": length}
 
 
@@ -494,9 +486,7 @@ def initial_fill(
     """
     device = torch.device(device)
     if dim == 2:
-        return slotted_cylinder_phi_2d(
-            n, sub=8 if sub is None else sub, device=device, dtype=dtype
-        )
+        return slotted_cylinder_phi_2d(n, sub=8 if sub is None else sub, device=device, dtype=dtype)
     if extruded:
         from .free_surface_zalesak import slotted_cylinder_extruded_phi_3d
 
@@ -504,8 +494,11 @@ def initial_fill(
             n, sub=4 if sub is None else sub, device=device, dtype=dtype
         )
     return slotted_sphere_phi_3d(
-        n, cylindrical_slot=cylindrical_slot, sub=4 if sub is None else sub,
-        device=device, dtype=dtype,
+        n,
+        cylindrical_slot=cylindrical_slot,
+        sub=4 if sub is None else sub,
+        device=device,
+        dtype=dtype,
     )
 
 
@@ -584,8 +577,12 @@ def run_lbm_zalesak_case(
 
     phi0 = (
         initial_fill(
-            n, dim=dim, cylindrical_slot=cylindrical_slot, extruded=extruded,
-            device=device, dtype=dtype,
+            n,
+            dim=dim,
+            cylindrical_slot=cylindrical_slot,
+            extruded=extruded,
+            device=device,
+            dtype=dtype,
         )
         if phi_init is None
         else phi_init.to(device=device, dtype=dtype).clone()

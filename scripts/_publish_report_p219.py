@@ -14,7 +14,6 @@ import base64
 import json
 import os
 import subprocess
-import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -59,11 +58,18 @@ def _post(payload: dict) -> dict:
         raise SystemExit("TENSOR_AGENT_USER / TENSOR_AGENT_PASS not set")
     login = subprocess.run(
         [
-            "curl", "-s", "-X", "POST", f"{base}/auth/login",
-            "-H", "Content-Type: application/json",
-            "-d", json.dumps({"username": user, "password": password}),
+            "curl",
+            "-s",
+            "-X",
+            "POST",
+            f"{base}/auth/login",
+            "-H",
+            "Content-Type: application/json",
+            "-d",
+            json.dumps({"username": user, "password": password}),
         ],
-        capture_output=True, text=True,
+        capture_output=True,
+        text=True,
     )
     try:
         token = json.loads(login.stdout)["access_token"]
@@ -71,7 +77,8 @@ def _post(payload: dict) -> dict:
         raise SystemExit(f"loginfailed: {login.stdout[:400]} ({exc})")
     body = json.dumps(payload).encode()
     req = urllib.request.Request(
-        f"{base}/tensor/reports", data=body,
+        f"{base}/tensor/reports",
+        data=body,
         headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
         method="POST",
     )
@@ -87,23 +94,32 @@ def main() -> int:
     figures = []
     for name, caption in FIGURE_CAPTIONS:
         png = (FIGDIR / name).read_bytes()
-        figures.append({
-            "name": name,
-            "caption": caption,
-            "png_base64": base64.b64encode(png).decode(),
-        })
+        figures.append(
+            {
+                "name": name,
+                "caption": caption,
+                "png_base64": base64.b64encode(png).decode(),
+            }
+        )
     payload = {
         "title": f"{NODE} · TensorLBM non-Newtonian power-law verification ladder: "
-                 "Poiseuille full-field anchor + Herschel-Bulkley plug + "
-                 "apparent-viscosity self-consistency",
+        "Poiseuille full-field anchor + Herschel-Bulkley plug + "
+        "apparent-viscosity self-consistency",
         "summary": "Five-rung verification ladder (power-law Poiseuille full-field "
-                   "analytic anchor, Herschel-Bulkley plug flow, apparent-viscosity "
-                   "self-consistency, grid convergence) — verdict PASS, all C1-C5 "
-                   "gates green, 11 pytest.",
+        "analytic anchor, Herschel-Bulkley plug flow, apparent-viscosity "
+        "self-consistency, grid convergence) — verdict PASS, all C1-C5 "
+        "gates green, 11 pytest.",
         "scenario_key": "P219-N03",
         "mission_id": MISSION_ID,
-        "tags": ["tensorlbm", "non-newtonian", "power-law", "herschel-bulkley",
-                 "poiseuille", "verification", "rheology"],
+        "tags": [
+            "tensorlbm",
+            "non-newtonian",
+            "power-law",
+            "herschel-bulkley",
+            "poiseuille",
+            "verification",
+            "rheology",
+        ],
         "markdown": markdown,
         "figures": figures,
     }

@@ -136,6 +136,7 @@ def test_slotted_disk_one_rotation():
     # Regression envelope for this discontinuous shape, not an order claim.
     assert (phi - phi0).abs().mean() < 0.04
 
+
 @pytest.mark.parametrize("dim", [2, 3])
 @pytest.mark.parametrize("n", [16, 32, 64])
 @pytest.mark.parametrize("compatible", [False, True])
@@ -153,8 +154,7 @@ def test_lattice_divergence_admission(dim, n, compatible):
 
     def lattice_grad(field, d):
         return sum(
-            -3 * w[q] * c[q, dim - 1 - d] * torch.roll(field, s, axes)
-            for q, s in enumerate(shifts)
+            -3 * w[q] * c[q, dim - 1 - d] * torch.roll(field, s, axes) for q, s in enumerate(shifts)
         )
 
     derivative = lattice_grad if compatible else central
@@ -172,9 +172,7 @@ def test_lattice_divergence_admission(dim, n, compatible):
         assert sum(central(v, d) for d, v in enumerate(u)).abs().max() < 1e-14
         assert low.max() > 1 + 1e-6
         with pytest.raises(ValueError, match="bounded low-order"):
-            fill_transport_step(
-                phi, g, u, dim=dim, C=c, w=w, shifts=shifts, scheme="fct", tau=0.5
-            )
+            fill_transport_step(phi, g, u, dim=dim, C=c, w=w, shifts=shifts, scheme="fct", tau=0.5)
     else:
         assert sum(lattice_grad(v, d) for d, v in enumerate(u)).abs().max() < 1e-14
         q, gn, _ = fill_transport_step(
