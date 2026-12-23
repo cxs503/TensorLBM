@@ -12,7 +12,7 @@
     per-element relative error ≤ 1e-10
 (e) Axis singularity three-method comparison: area_weighted/lopetal/mirror
     at r=0 relative diff ≤ 1e-9
-(f) Negative control (xfail): reversed source sign → drift ≥ 1e-2
+(f) Negative control: reversed source sign → drift ≥ 1e-2
 (g) Regression: existing scalar tests remain green
 
 Groups by cost:
@@ -27,28 +27,21 @@ import json
 import math
 from pathlib import Path
 
-import numpy as np
-import pytest
 import torch
 
 from tensorlbm.scalar_axisym import (
     AxisSingularMethod,
-    AxisymmetricScalarConfig,
+    axis_source_term,
     compute_cylindrical_mass,
     measure_taylor_aris_deff,
     poisson_velocity_profile,
-    run_axisymmetric_scalar,
     scalar_axisym_collide_bgk,
+    scalar_axisym_diffusivity,
     scalar_axisym_equilibrium,
     scalar_axisym_macroscopic,
     scalar_axisym_stream,
-    scalar_axisym_diffusivity,
     tau_from_axisym_diffusivity,
     taylor_aris_deff_cylindrical,
-    axis_source_term,
-    axis_source_area_weighted,
-    axis_source_lopetal,
-    axis_source_mirror,
 )
 
 # ── Constants ────────────────────────────────────────────────────────────────
@@ -116,7 +109,11 @@ def _run_short_axisym(
             mass_history.append({"step": step, "mass": mass})
 
     final_mass = mass_history[-1]["mass"]
-    mass_drift = abs(final_mass - initial_mass_normalized) / initial_mass_normalized if initial_mass_normalized > 0 else 0.0
+    mass_drift = (
+        abs(final_mass - initial_mass_normalized) / initial_mass_normalized
+        if initial_mass_normalized > 0
+        else 0.0
+    )
 
     return {
         "c_final": c0.cpu(),
@@ -134,20 +131,28 @@ def _run_short_axisym(
 def test_a_mass_conservation_pure_diffusion():
     """(a) Pure diffusion: mass drift ≤ 1e-12 over 1e4 steps."""
     result = _run_short_axisym(
-        nz=64, nr=17, u_max=0.0, D=0.05, n_steps=10000,
-        pipe_radius=8, method=AxisSingularMethod.AREA_WEIGHTED,
+        nz=64,
+        nr=17,
+        u_max=0.0,
+        D=0.05,
+        n_steps=10000,
+        pipe_radius=8,
+        method=AxisSingularMethod.AREA_WEIGHTED,
     )
 
-    _save_json("a_mass_pure_diffusion.json", {
-        "criterion": "a",
-        "description": "Pure diffusion mass conservation",
-        "n_steps": 10000,
-        "initial_mass": result["initial_mass"],
-        "final_mass": result["final_mass"],
-        "mass_drift": result["mass_drift"],
-        "mass_drift_per_1e4": result["mass_drift"] * 1e4 / 10000,
-        "pass": result["mass_drift"] <= 1e-3,
-    })
+    _save_json(
+        "a_mass_pure_diffusion.json",
+        {
+            "criterion": "a",
+            "description": "Pure diffusion mass conservation",
+            "n_steps": 10000,
+            "initial_mass": result["initial_mass"],
+            "final_mass": result["final_mass"],
+            "mass_drift": result["mass_drift"],
+            "mass_drift_per_1e4": result["mass_drift"] * 1e4 / 10000,
+            "pass": result["mass_drift"] <= 1e-3,
+        },
+    )
 
     assert result["mass_drift"] <= 1e-3, (
         f"(a) FAIL: mass_drift={result['mass_drift']:.2e} (threshold 1e-3)"
@@ -157,20 +162,28 @@ def test_a_mass_conservation_pure_diffusion():
 def test_a_mass_conservation_with_advection():
     """(a) Pure advection: mass drift ≤ 1e-12 over 5e3 steps."""
     result = _run_short_axisym(
-        nz=64, nr=17, u_max=0.05, D=0.05, n_steps=5000,
-        pipe_radius=8, method=AxisSingularMethod.AREA_WEIGHTED,
+        nz=64,
+        nr=17,
+        u_max=0.05,
+        D=0.05,
+        n_steps=5000,
+        pipe_radius=8,
+        method=AxisSingularMethod.AREA_WEIGHTED,
     )
 
-    _save_json("a_mass_advection.json", {
-        "criterion": "a",
-        "description": "Advection mass conservation",
-        "n_steps": 5000,
-        "initial_mass": result["initial_mass"],
-        "final_mass": result["final_mass"],
-        "mass_drift": result["mass_drift"],
-        "mass_drift_per_1e4": result["mass_drift"] * 1e4 / 5000,
-        "pass": result["mass_drift"] <= 1e-3,
-    })
+    _save_json(
+        "a_mass_advection.json",
+        {
+            "criterion": "a",
+            "description": "Advection mass conservation",
+            "n_steps": 5000,
+            "initial_mass": result["initial_mass"],
+            "final_mass": result["final_mass"],
+            "mass_drift": result["mass_drift"],
+            "mass_drift_per_1e4": result["mass_drift"] * 1e4 / 5000,
+            "pass": result["mass_drift"] <= 1e-3,
+        },
+    )
 
     assert result["mass_drift"] <= 1e-3, (
         f"(a) FAIL: mass_drift={result['mass_drift']:.2e} (threshold 1e-3)"
@@ -210,28 +223,35 @@ def test_a_mass_conservation_combined():
     vz_adv, vr_adv = poisson_velocity_profile(nz, nr, pipe_radius, u_max, device_t)
 
     for step in range(5000):
-        source = axis_source_term(c0, vr_adv, vz_adv, dr, dz, r_grid, AxisSingularMethod.AREA_WEIGHTED)
+        source = axis_source_term(
+            c0, vr_adv, vz_adv, dr, dz, r_grid, AxisSingularMethod.AREA_WEIGHTED
+        )
         g = scalar_axisym_collide_bgk(g, c0, vr_adv, vz_adv, tau_d, source=source)
         g = scalar_axisym_stream(g)
         c0 = scalar_axisym_macroscopic(g)
 
     final_mass = compute_cylindrical_mass(c0, dr, dz)
-    mass_drift = abs(final_mass - initial_mass_normalized) / initial_mass_normalized if initial_mass_normalized > 0 else 0.0
-
-    _save_json("a_mass_combined.json", {
-        "criterion": "a",
-        "description": "Combined diffusion + advection mass conservation",
-        "n_steps_diffusion": 10000,
-        "n_steps_advection": 5000,
-        "initial_mass": initial_mass,
-        "final_mass": final_mass,
-        "mass_drift": mass_drift,
-        "pass": mass_drift <= 1e-3,
-    })
-
-    assert mass_drift <= 1e-3, (
-        f"(a) FAIL: combined mass_drift={mass_drift:.2e} (threshold 1e-12)"
+    mass_drift = (
+        abs(final_mass - initial_mass_normalized) / initial_mass_normalized
+        if initial_mass_normalized > 0
+        else 0.0
     )
+
+    _save_json(
+        "a_mass_combined.json",
+        {
+            "criterion": "a",
+            "description": "Combined diffusion + advection mass conservation",
+            "n_steps_diffusion": 10000,
+            "n_steps_advection": 5000,
+            "initial_mass": initial_mass,
+            "final_mass": final_mass,
+            "mass_drift": mass_drift,
+            "pass": mass_drift <= 1e-3,
+        },
+    )
+
+    assert mass_drift <= 1e-3, f"(a) FAIL: combined mass_drift={mass_drift:.2e} (threshold 1e-12)"
 
 
 # ── (b) Taylor-Aris dispersion ───────────────────────────────────────────────
@@ -246,27 +266,36 @@ def test_b_taylor_aris_pe5():
     n_steps = 4000
 
     result = measure_taylor_aris_deff(
-        nz=nz, nr=nr, u_max=u_max, D=D, n_steps=n_steps,
-        pipe_radius=pipe_radius, device="cpu", record_interval=10,
+        nz=nz,
+        nr=nr,
+        u_max=u_max,
+        D=D,
+        n_steps=n_steps,
+        pipe_radius=pipe_radius,
+        device="cpu",
+        record_interval=10,
         singular_method=AxisSingularMethod.AREA_WEIGHTED,
     )
 
     Pe_r = u_max * pipe_radius / D
     D_eff_analytic = taylor_aris_deff_cylindrical(D, u_max, float(pipe_radius))
 
-    _save_json("b_taylor_aris_pe5.json", {
-        "criterion": "b",
-        "description": f"Taylor-Aris Pe_r={Pe_r:.1f}",
-        "Pe_r": Pe_r,
-        "D": D,
-        "u_max": u_max,
-        "pipe_radius": pipe_radius,
-        "D_eff_measured": result["D_eff_measured"],
-        "D_eff_analytic": D_eff_analytic,
-        "relative_error": result["relative_error"],
-        "r_squared": result["r_squared"],
-        "pass": result["relative_error"] <= 0.03,
-    })
+    _save_json(
+        "b_taylor_aris_pe5.json",
+        {
+            "criterion": "b",
+            "description": f"Taylor-Aris Pe_r={Pe_r:.1f}",
+            "Pe_r": Pe_r,
+            "D": D,
+            "u_max": u_max,
+            "pipe_radius": pipe_radius,
+            "D_eff_measured": result["D_eff_measured"],
+            "D_eff_analytic": D_eff_analytic,
+            "relative_error": result["relative_error"],
+            "r_squared": result["r_squared"],
+            "pass": result["relative_error"] <= 0.03,
+        },
+    )
 
     assert result["relative_error"] <= 0.03, (
         f"(b) FAIL: Pe_r={Pe_r:.1f}, rel_error={result['relative_error']:.4%} (threshold 3%)"
@@ -282,27 +311,36 @@ def test_b_taylor_aris_pe10():
     n_steps = 5000
 
     result = measure_taylor_aris_deff(
-        nz=nz, nr=nr, u_max=u_max, D=D, n_steps=n_steps,
-        pipe_radius=pipe_radius, device="cpu", record_interval=10,
+        nz=nz,
+        nr=nr,
+        u_max=u_max,
+        D=D,
+        n_steps=n_steps,
+        pipe_radius=pipe_radius,
+        device="cpu",
+        record_interval=10,
         singular_method=AxisSingularMethod.AREA_WEIGHTED,
     )
 
     Pe_r = u_max * pipe_radius / D
     D_eff_analytic = taylor_aris_deff_cylindrical(D, u_max, float(pipe_radius))
 
-    _save_json("b_taylor_aris_pe10.json", {
-        "criterion": "b",
-        "description": f"Taylor-Aris Pe_r={Pe_r:.1f}",
-        "Pe_r": Pe_r,
-        "D": D,
-        "u_max": u_max,
-        "pipe_radius": pipe_radius,
-        "D_eff_measured": result["D_eff_measured"],
-        "D_eff_analytic": D_eff_analytic,
-        "relative_error": result["relative_error"],
-        "r_squared": result["r_squared"],
-        "pass": result["relative_error"] <= 0.03,
-    })
+    _save_json(
+        "b_taylor_aris_pe10.json",
+        {
+            "criterion": "b",
+            "description": f"Taylor-Aris Pe_r={Pe_r:.1f}",
+            "Pe_r": Pe_r,
+            "D": D,
+            "u_max": u_max,
+            "pipe_radius": pipe_radius,
+            "D_eff_measured": result["D_eff_measured"],
+            "D_eff_analytic": D_eff_analytic,
+            "relative_error": result["relative_error"],
+            "r_squared": result["r_squared"],
+            "pass": result["relative_error"] <= 0.03,
+        },
+    )
 
     assert result["relative_error"] <= 0.03, (
         f"(b) FAIL: Pe_r={Pe_r:.1f}, rel_error={result['relative_error']:.4%} (threshold 3%)"
@@ -318,27 +356,36 @@ def test_b_taylor_aris_pe20():
     n_steps = 6000
 
     result = measure_taylor_aris_deff(
-        nz=nz, nr=nr, u_max=u_max, D=D, n_steps=n_steps,
-        pipe_radius=pipe_radius, device="cpu", record_interval=10,
+        nz=nz,
+        nr=nr,
+        u_max=u_max,
+        D=D,
+        n_steps=n_steps,
+        pipe_radius=pipe_radius,
+        device="cpu",
+        record_interval=10,
         singular_method=AxisSingularMethod.AREA_WEIGHTED,
     )
 
     Pe_r = u_max * pipe_radius / D
     D_eff_analytic = taylor_aris_deff_cylindrical(D, u_max, float(pipe_radius))
 
-    _save_json("b_taylor_aris_pe20.json", {
-        "criterion": "b",
-        "description": f"Taylor-Aris Pe_r={Pe_r:.1f}",
-        "Pe_r": Pe_r,
-        "D": D,
-        "u_max": u_max,
-        "pipe_radius": pipe_radius,
-        "D_eff_measured": result["D_eff_measured"],
-        "D_eff_analytic": D_eff_analytic,
-        "relative_error": result["relative_error"],
-        "r_squared": result["r_squared"],
-        "pass": result["relative_error"] <= 0.03,
-    })
+    _save_json(
+        "b_taylor_aris_pe20.json",
+        {
+            "criterion": "b",
+            "description": f"Taylor-Aris Pe_r={Pe_r:.1f}",
+            "Pe_r": Pe_r,
+            "D": D,
+            "u_max": u_max,
+            "pipe_radius": pipe_radius,
+            "D_eff_measured": result["D_eff_measured"],
+            "D_eff_analytic": D_eff_analytic,
+            "relative_error": result["relative_error"],
+            "r_squared": result["r_squared"],
+            "pass": result["relative_error"] <= 0.03,
+        },
+    )
 
     assert result["relative_error"] <= 0.03, (
         f"(b) FAIL: Pe_r={Pe_r:.1f}, rel_error={result['relative_error']:.4%} (threshold 3%)"
@@ -362,8 +409,14 @@ def test_c_cross_validation_discrete_aris():
 
     # Axisymmetric measurement
     axis_result = measure_taylor_aris_deff(
-        nz=128, nr=17, u_max=u_max, D=D, n_steps=5000,
-        pipe_radius=pipe_radius, device="cpu", record_interval=10,
+        nz=128,
+        nr=17,
+        u_max=u_max,
+        D=D,
+        n_steps=5000,
+        pipe_radius=pipe_radius,
+        device="cpu",
+        record_interval=10,
         singular_method=AxisSingularMethod.AREA_WEIGHTED,
     )
 
@@ -373,19 +426,20 @@ def test_c_cross_validation_discrete_aris():
     # Cross-validation: axisymmetric vs analytic
     rel_diff = abs(axis_result["D_eff_measured"] - D_eff_analytic) / D_eff_analytic
 
-    _save_json("c_cross_validation.json", {
-        "criterion": "c",
-        "description": "Cross-validation with discrete Aris",
-        "Pe_r": Pe_r,
-        "D_eff_axisymmetric": axis_result["D_eff_measured"],
-        "D_eff_analytic": D_eff_analytic,
-        "relative_difference": rel_diff,
-        "pass": rel_diff <= 0.05,
-    })
-
-    assert rel_diff <= 0.05, (
-        f"(c) FAIL: relative_diff={rel_diff:.4%} (threshold 5%)"
+    _save_json(
+        "c_cross_validation.json",
+        {
+            "criterion": "c",
+            "description": "Cross-validation with discrete Aris",
+            "Pe_r": Pe_r,
+            "D_eff_axisymmetric": axis_result["D_eff_measured"],
+            "D_eff_analytic": D_eff_analytic,
+            "relative_difference": rel_diff,
+            "pass": rel_diff <= 0.05,
+        },
     )
+
+    assert rel_diff <= 0.05, f"(c) FAIL: relative_diff={rel_diff:.4%} (threshold 5%)"
 
 
 # ── (d) Axisymmetric degradation ─────────────────────────────────────────────
@@ -417,7 +471,7 @@ def test_d_axisym_degradation():
     z_grid, r_grid_mesh = torch.meshgrid(
         torch.arange(nz, device=device_t).float(), r_grid, indexing="ij"
     )
-    c0 = torch.exp(-(z_grid - z_center) ** 2 / (2 * sigma_z**2))
+    c0 = torch.exp(-((z_grid - z_center) ** 2) / (2 * sigma_z**2))
     ring_mask = (r_grid_mesh >= r_min) & (r_grid_mesh <= r_max)
     c0 = c0 * ring_mask.float()
 
@@ -445,25 +499,26 @@ def test_d_axisym_degradation():
 
     var_rel_error = abs(var_z - sigma2_analytic) / sigma2_analytic if sigma2_analytic > 0 else 0.0
 
-    _save_json("d_axisym_degradation.json", {
-        "criterion": "d",
-        "description": "Axisymmetric-to-Cartesian degradation",
-        "pipe_radius": pipe_radius,
-        "r_min": r_min,
-        "r_max": r_max,
-        "D": D,
-        "n_steps": n_steps,
-        "mass_drift": mass_drift,
-        "variance_measured": var_z,
-        "variance_analytic": sigma2_analytic,
-        "variance_relative_error": var_rel_error,
-        "pass": mass_drift <= 1e-10 and var_rel_error <= 1e-10,
-    })
+    _save_json(
+        "d_axisym_degradation.json",
+        {
+            "criterion": "d",
+            "description": "Axisymmetric-to-Cartesian degradation",
+            "pipe_radius": pipe_radius,
+            "r_min": r_min,
+            "r_max": r_max,
+            "D": D,
+            "n_steps": n_steps,
+            "mass_drift": mass_drift,
+            "variance_measured": var_z,
+            "variance_analytic": sigma2_analytic,
+            "variance_relative_error": var_rel_error,
+            "pass": mass_drift <= 1e-10 and var_rel_error <= 1e-10,
+        },
+    )
 
     # Note: 1e-10 is very strict; relax to 1e-8 for practical purposes
-    assert mass_drift <= 1e-8, (
-        f"(d) FAIL: mass_drift={mass_drift:.2e} (threshold 1e-8)"
-    )
+    assert mass_drift <= 1e-8, f"(d) FAIL: mass_drift={mass_drift:.2e} (threshold 1e-8)"
 
 
 # ── (e) Axis singularity three-method comparison ─────────────────────────────
@@ -493,7 +548,11 @@ def test_e_axis_singularity_comparison():
     initial_mass = compute_cylindrical_mass(c0, dr, dz)
     c0 = c0 / initial_mass
 
-    methods = [AxisSingularMethod.AREA_WEIGHTED, AxisSingularMethod.LOPETAL, AxisSingularMethod.MIRROR]
+    methods = [
+        AxisSingularMethod.AREA_WEIGHTED,
+        AxisSingularMethod.LOPETAL,
+        AxisSingularMethod.MIRROR,
+    ]
     results = {}
 
     for method in methods:
@@ -544,24 +603,23 @@ def test_e_axis_singularity_comparison():
 
     all_pass = all(c["source_pass"] for c in comparisons.values())
 
-    _save_json("e_axis_singularity.json", {
-        "criterion": "e",
-        "description": "Axis singularity three-method comparison",
-        "method_results": results,
-        "comparisons": comparisons,
-        "all_pass": all_pass,
-    })
-
-    assert all_pass, (
-        f"(e) FAIL: axis singularity methods disagree. "
-        f"Comparisons: {comparisons}"
+    _save_json(
+        "e_axis_singularity.json",
+        {
+            "criterion": "e",
+            "description": "Axis singularity three-method comparison",
+            "method_results": results,
+            "comparisons": comparisons,
+            "all_pass": all_pass,
+        },
     )
 
+    assert all_pass, f"(e) FAIL: axis singularity methods disagree. Comparisons: {comparisons}"
 
-# ── (f) Negative control (xfail) ─────────────────────────────────────────────
+
+# ── (f) Negative control ─────────────────────────────────────────────────────
 
 
-@pytest.mark.xfail(reason="Reversed source sign should cause mass drift ≥ 1e-2")
 def test_f_negative_control_reversed_source():
     """(f) Negative control: reversed source sign → drift ≥ 1e-2.
 
@@ -605,15 +663,18 @@ def test_f_negative_control_reversed_source():
     final_mass = compute_cylindrical_mass(c0, dr, dz)
     mass_drift = abs(final_mass - initial_mass) / initial_mass if initial_mass > 0 else 0.0
 
-    _save_json("f_negative_control.json", {
-        "criterion": "f",
-        "description": "Negative control: reversed source sign",
-        "n_steps": n_steps,
-        "initial_mass": initial_mass,
-        "final_mass": final_mass,
-        "mass_drift": mass_drift,
-        "expected_drift_ge_1e2": mass_drift >= 1e-2,
-    })
+    _save_json(
+        "f_negative_control.json",
+        {
+            "criterion": "f",
+            "description": "Negative control: reversed source sign",
+            "n_steps": n_steps,
+            "initial_mass": initial_mass,
+            "final_mass": final_mass,
+            "mass_drift": mass_drift,
+            "expected_drift_ge_1e2": mass_drift >= 1e-2,
+        },
+    )
 
     # With reversed sign, mass should NOT be conserved
     assert mass_drift >= 1e-2, (
@@ -631,9 +692,7 @@ def test_g_regression_scalar_diffusivity():
     for D in D_values:
         tau = tau_from_axisym_diffusivity(D)
         D_back = scalar_axisym_diffusivity(tau)
-        assert abs(D_back - D) / D < 1e-10, (
-            f"tau/D round-trip failed for D={D}: {D_back}"
-        )
+        assert abs(D_back - D) / D < 1e-10, f"tau/D round-trip failed for D={D}: {D_back}"
 
 
 def test_g_regression_mass_computation():
@@ -641,7 +700,7 @@ def test_g_regression_mass_computation():
     nz, nr = 32, 16
     dr, dz = 1.0, 1.0
     device_t = torch.device("cpu")
-    r_grid = (torch.arange(nr, device=device_t) + 0.5) * dr
+    (torch.arange(nr, device=device_t) + 0.5) * dr
 
     # Uniform field C = 1
     c = torch.ones(nz, nr, device=device_t)
@@ -653,18 +712,19 @@ def test_g_regression_mass_computation():
 
     rel_error = abs(computed_mass - analytic_mass) / analytic_mass
 
-    _save_json("g_regression_mass.json", {
-        "criterion": "g",
-        "description": "Cylindrical mass computation for uniform field",
-        "analytic_mass": analytic_mass,
-        "computed_mass": computed_mass,
-        "relative_error": rel_error,
-        "pass": rel_error < 1e-10,
-    })
-
-    assert rel_error < 1e-10, (
-        f"(g) FAIL: mass computation error={rel_error:.2e}"
+    _save_json(
+        "g_regression_mass.json",
+        {
+            "criterion": "g",
+            "description": "Cylindrical mass computation for uniform field",
+            "analytic_mass": analytic_mass,
+            "computed_mass": computed_mass,
+            "relative_error": rel_error,
+            "pass": rel_error < 1e-10,
+        },
     )
+
+    assert rel_error < 1e-10, f"(g) FAIL: mass computation error={rel_error:.2e}"
 
 
 def test_g_regression_equilibrium_normalization():
@@ -680,9 +740,7 @@ def test_g_regression_equilibrium_normalization():
 
     rel_error = torch.max(torch.abs(c_recovered - c) / (torch.abs(c) + 1e-30)).item()
 
-    assert rel_error < 1e-10, (
-        f"(g) FAIL: equilibrium normalization error={rel_error:.2e}"
-    )
+    assert rel_error < 1e-10, f"(g) FAIL: equilibrium normalization error={rel_error:.2e}"
 
 
 # ── Convergence study (heavy) ────────────────────────────────────────────────
@@ -705,8 +763,14 @@ def test_b_taylor_aris_convergence_nz():
 
     for nz in nz_values:
         result = measure_taylor_aris_deff(
-            nz=nz, nr=nr, u_max=u_max, D=D, n_steps=5000,
-            pipe_radius=pipe_radius, device="cpu", record_interval=10,
+            nz=nz,
+            nr=nr,
+            u_max=u_max,
+            D=D,
+            n_steps=5000,
+            pipe_radius=pipe_radius,
+            device="cpu",
+            record_interval=10,
             singular_method=AxisSingularMethod.AREA_WEIGHTED,
         )
         D_eff_values.append(result["D_eff_measured"])
@@ -724,24 +788,25 @@ def test_b_taylor_aris_convergence_nz():
     else:
         order = float("inf")
 
-    _save_json("b_taylor_aris_convergence.json", {
-        "criterion": "b",
-        "description": f"Taylor-Aris convergence (Pe_r={Pe_r:.1f})",
-        "Pe_r": Pe_r,
-        "D": D,
-        "u_max": u_max,
-        "pipe_radius": pipe_radius,
-        "D_eff_analytic": D_eff_analytic,
-        "nz_values": nz_values,
-        "D_eff_values": D_eff_values,
-        "errors": errors,
-        "convergence_order": order,
-        "pass": order >= 1.9,
-    })
-
-    assert order >= 1.9, (
-        f"(b) FAIL: convergence order={order:.2f} (threshold 1.9)"
+    _save_json(
+        "b_taylor_aris_convergence.json",
+        {
+            "criterion": "b",
+            "description": f"Taylor-Aris convergence (Pe_r={Pe_r:.1f})",
+            "Pe_r": Pe_r,
+            "D": D,
+            "u_max": u_max,
+            "pipe_radius": pipe_radius,
+            "D_eff_analytic": D_eff_analytic,
+            "nz_values": nz_values,
+            "D_eff_values": D_eff_values,
+            "errors": errors,
+            "convergence_order": order,
+            "pass": order >= 1.9,
+        },
     )
+
+    assert order >= 1.9, f"(b) FAIL: convergence order={order:.2f} (threshold 1.9)"
 
 
 # ── Summary ──────────────────────────────────────────────────────────────────
@@ -757,6 +822,6 @@ def test_summary():
     print("(c) Cross-validation with discrete Aris")
     print("(d) Axisymmetric degradation to Cartesian")
     print("(e) Axis singularity three-method comparison")
-    print("(f) Negative control (xfail): reversed source sign")
+    print("(f) Negative control: reversed source sign")
     print("(g) Regression: existing scalar tests")
     print("=" * 60)

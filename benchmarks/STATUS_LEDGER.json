@@ -25,6 +25,18 @@
    "validation_status_json": false
   },
   {
+   "case": "axisym_scalar_verification",
+   "dir": "benchmarks/pending/axisym_scalar_verification",
+   "index_class": null,
+   "index_rows": 0,
+   "machine": "unknown",
+   "machine_key": null,
+   "machine_source": null,
+   "readme": true,
+   "result_json": false,
+   "validation_status_json": false
+  },
+  {
    "case": "backward_step",
    "dir": "benchmarks/pending/backward_step",
    "index_class": "fail",
@@ -794,14 +806,14 @@
   }
  ],
  "counts": {
-  "advertised_pending": 66,
+  "advertised_pending": 67,
   "advertised_verified": 94,
-  "pending_dirs": 66,
+  "pending_dirs": 67,
   "pending_index_rows": 38,
   "pending_machine_fail": 21,
   "pending_machine_pass": 1,
-  "pending_machine_unknown": 44,
-  "pending_with_readme": 53,
+  "pending_machine_unknown": 45,
+  "pending_with_readme": 54,
   "pending_with_result_json": 32,
   "status_md_verified_rows": 39,
   "verified_dirs": 94

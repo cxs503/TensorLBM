@@ -21,27 +21,20 @@ import json
 import sys
 from pathlib import Path
 
-import numpy as np
 import torch
 
 from tensorlbm.scalar_axisym import (
     AxisSingularMethod,
-    AxisymmetricScalarConfig,
+    axis_source_term,
     compute_cylindrical_mass,
     measure_taylor_aris_deff,
     poisson_velocity_profile,
-    run_axisymmetric_scalar,
     scalar_axisym_collide_bgk,
     scalar_axisym_equilibrium,
     scalar_axisym_macroscopic,
     scalar_axisym_stream,
-    scalar_axisym_diffusivity,
     tau_from_axisym_diffusivity,
     taylor_aris_deff_cylindrical,
-    axis_source_term,
-    axis_source_area_weighted,
-    axis_source_lopetal,
-    axis_source_mirror,
 )
 
 ARTIFACTS_DIR = Path(__file__).resolve().parent.parent.parent / "artifacts" / "p75_n07"
@@ -64,6 +57,7 @@ def _save_run_json(name: str, data: dict) -> Path:
 
 
 # ── Case definitions ─────────────────────────────────────────────────────────
+
 
 def list_cases() -> list[dict]:
     """Return list of all available test cases."""
@@ -208,9 +202,7 @@ def _run_mass_conservation(case: dict) -> dict:
     z_center = nz // 4
     r_center = 0
     sigma = 2.0
-    z_grid, r_grid_mesh = torch.meshgrid(
-        torch.arange(nz, device=device), r_grid, indexing="ij"
-    )
+    z_grid, r_grid_mesh = torch.meshgrid(torch.arange(nz, device=device), r_grid, indexing="ij")
     c0 = torch.exp(-((z_grid - z_center) ** 2 + (r_grid_mesh - r_center) ** 2) / (2 * sigma**2))
     initial_mass = compute_cylindrical_mass(c0, dr, dz)
     c0 = c0 / initial_mass
@@ -309,14 +301,16 @@ def _run_axis_singularity(case: dict) -> dict:
     z_center = nz // 4
     r_center = 0
     sigma = 2.0
-    z_grid, r_grid_mesh = torch.meshgrid(
-        torch.arange(nz, device=device), r_grid, indexing="ij"
-    )
+    z_grid, r_grid_mesh = torch.meshgrid(torch.arange(nz, device=device), r_grid, indexing="ij")
     c0 = torch.exp(-((z_grid - z_center) ** 2 + (r_grid_mesh - r_center) ** 2) / (2 * sigma**2))
     initial_mass = compute_cylindrical_mass(c0, dr, dz)
     c0 = c0 / initial_mass
 
-    methods = [AxisSingularMethod.AREA_WEIGHTED, AxisSingularMethod.LOPETAL, AxisSingularMethod.MIRROR]
+    methods = [
+        AxisSingularMethod.AREA_WEIGHTED,
+        AxisSingularMethod.LOPETAL,
+        AxisSingularMethod.MIRROR,
+    ]
     results = {}
 
     for method in methods:
@@ -411,12 +405,10 @@ def _run_axisym_degradation(case: dict) -> dict:
     # Initialize scalar (Gaussian in z, uniform in r within ring)
     z_center = nz // 4
     sigma_z = 3.0
-    z_grid, r_grid_mesh = torch.meshgrid(
-        torch.arange(nz, device=device), r_grid, indexing="ij"
-    )
+    z_grid, r_grid_mesh = torch.meshgrid(torch.arange(nz, device=device), r_grid, indexing="ij")
 
     # Gaussian in z, top-hat in r (within ring)
-    c0 = torch.exp(-(z_grid - z_center) ** 2 / (2 * sigma_z**2))
+    c0 = torch.exp(-((z_grid - z_center) ** 2) / (2 * sigma_z**2))
     ring_mask = (r_grid_mesh >= r_min) & (r_grid_mesh <= r_max)
     c0 = c0 * ring_mask.float()
 
@@ -548,7 +540,10 @@ def main():
             "total": n_total,
             "passed": n_pass,
             "failed": n_total - n_pass,
-            "results": {k: {kk: vv for kk, vv in v.items() if kk not in ("mass_history",)} for k, v in results.items()},
+            "results": {
+                k: {kk: vv for kk, vv in v.items() if kk not in ("mass_history",)}
+                for k, v in results.items()
+            },
         }
         _save_json("summary.json", summary)
         return
@@ -571,7 +566,9 @@ def main():
             "results": results,
         }
         _save_json("summary_assembled.json", summary)
-        print(f"Assembled {len(results)} results: {summary['passed']} passed, {summary['failed']} failed")
+        print(
+            f"Assembled {len(results)} results: {summary['passed']} passed, {summary['failed']} failed"
+        )
         return
 
     parser.print_help()

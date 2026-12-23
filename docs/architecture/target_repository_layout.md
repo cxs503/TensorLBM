@@ -6,6 +6,19 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [concurrent m34555 axisymmetric-status recovery ledger](migrations/concurrent-m34555-axisym-status-recovery-2026-12-23.json)
+records that PR #3719 entered `main` with exact-head repository-governance and
+numerical-integrity checks failed while full CI was incomplete; the intervening
+recovery PR #3718 also entered `main` while its exact-head full CI was still
+running. Its new
+axisymmetric-scalar case is registered as pending, generated status counts are
+refreshed from 66 to 67 pending directories, and the missing case notice states
+that no result or current-run evidence was delivered. Ruff cleanup removes the
+new lint debt, and the negative control can no longer hide an assertion failure
+behind a non-strict expected-failure marker. Numerical formulas, assertion
+predicates and thresholds are unchanged; the delivered `1e-12` runner versus
+`1e-3` test threshold conflict remains an explicit scientific-review blocker.
+
 The [concurrent m34458/m34684 recovery ledger](migrations/concurrent-m34458-m34684-recovery-2026-12-23.json)
 records that PRs #3716 and #3717 both entered `main` while exact-head repository
 governance was failed and full CI was incomplete. The illegal root ignore file,
