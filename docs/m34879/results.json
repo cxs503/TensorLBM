@@ -1,0 +1,36 @@
+{
+  "mission": "m34879",
+  "round": 2,
+  "reopened_pr": 3660,
+  "verdict": "DELIVERABLE_IN_PLACE_NO_DUPLICATE",
+  "deliverable_in_main": {
+    "matured_module": "src/tensorlbm/d2q9_equilibrium.py",
+    "frozen_artifact": "development/evidence/m34872/solver.py",
+    "acceptance_test": "tests/test_m34872_d2q9_seeded_typo.py"
+  },
+  "weight_table": {
+    "n_weights": 9,
+    "sum": 1.0000000000000002,
+    "first_moment_x": 0.0,
+    "first_moment_y": 0.0,
+    "second_moment_xx": 0.33333333333333337,
+    "second_moment_yy": 0.33333333333333337,
+    "second_moment_xy": 0.0
+  },
+  "equilibrium_conservation_at_u_0p1_0p05": {
+    "rho": 1.0,
+    "ux": 0.1,
+    "uy": 0.05,
+    "mass_err": 2.220446049250313e-16,
+    "momx_err": 2.7755575615628914e-17,
+    "momy_err": 1.3877787807814457e-17,
+    "all_populations_positive": true
+  },
+  "acceptance_test_m34872": {
+    "passed": 12,
+    "failed": 0,
+    "total": 12
+  },
+  "seeded_typo_claim": "FALSIFIED",
+  "duplicate_root_solver_py_delivered": false
+}
