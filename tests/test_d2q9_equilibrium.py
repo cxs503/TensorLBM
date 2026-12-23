@@ -1,10 +1,11 @@
 """Verify the ``tensorlbm.d2q9_equilibrium`` pure-Python D2Q9 equilibrium helper.
 
-This is the round-2 (m34835) acceptance test for the re-opened PR #3659
-deliverable.  The helper is now a first-class ``tensorlbm`` module
-(``src/tensorlbm/d2q9_equilibrium.py``) rather than a repository-root
-``solver.py`` (which conflicts with the target repository layout, see the
-round-1 review in ``docs/m34810/report.md``).  The test checks the three
+This is the acceptance test for the re-opened PR #3659 deliverable
+(round 3, m34849; round 2 m34835 was never merged).  The helper is a
+first-class ``tensorlbm`` module (``src/tensorlbm/d2q9_equilibrium.py``)
+rather than a repository-root ``solver.py`` (which conflicts with the
+target repository layout, see the round-1 review in
+``docs/m34810/report.md``).  The test checks the three
 AgentBench T2-L1 criteria with an independent ``fractions.Fraction``
 exact-rational reference, cross-validates against the torch-based
 ``tensorlbm.d2q9.equilibrium``, and locks the public-API export:
