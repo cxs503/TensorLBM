@@ -300,6 +300,53 @@ def bound_ledger(
 # --------------------------------------------------------------------------- #
 
 
+def _limit_signed_links(
+    A: torch.Tensor,
+    phi_low: torch.Tensor,
+    shifts: Sequence[Sequence[int]],
+    dim: int,
+) -> torch.Tensor:
+    """Limit each shared signed link against both endpoint capacity budgets.
+
+    Requires a finite, bounded low-order state (up to dtype roundoff).
+    Self links have zero divergence and need no limiting.
+    """
+    axes = tuple(range(dim))
+    active = A.clone()
+    for q, s in enumerate(shifts):
+        if all(v % n == 0 for v, n in zip(s, phi_low.shape)):
+            active[q] = 0.0
+    tol = 32 * torch.finfo(phi_low.dtype).eps
+    if not bool(torch.isfinite(phi_low).all() and torch.isfinite(A).all()) or bool(
+        ((phi_low < -tol) | (phi_low > 1.0 + tol)).any()
+    ):
+        raise ValueError("FCT requires a finite bounded low-order state")
+    pos = active.clamp_min(0.0)
+    neg = (-active).clamp_min(0.0)
+    out_tot = pos.sum(0) + stream_sum(neg, shifts)
+    gain = neg.sum(0) + stream_sum(pos, shifts)
+    alpha = (
+        phi_low.clamp_min(0.0)
+        / torch.where(out_tot > 0, out_tot, torch.ones_like(out_tot))
+    ).clamp(max=1.0)
+    beta = (
+        (1.0 - phi_low).clamp_min(0.0)
+        / torch.where(gain > 0, gain, torch.ones_like(gain))
+    ).clamp(max=1.0)
+    alpha = torch.where(out_tot > 0, alpha, torch.ones_like(alpha))
+    beta = torch.where(gain > 0, beta, torch.ones_like(beta))
+    omega = torch.zeros_like(A)
+    for q, s in enumerate(shifts):
+        if all(v % n == 0 for v, n in zip(s, phi_low.shape)):
+            omega[q] = 1.0
+            continue
+        inv = tuple(-x for x in s)
+        alpha_don = torch.where(A[q] > 0.0, alpha, torch.roll(alpha, shifts=inv, dims=axes))
+        beta_acc = torch.where(A[q] > 0.0, torch.roll(beta, shifts=inv, dims=axes), beta)
+        omega[q] = torch.minimum(alpha_don, beta_acc)
+    return A * omega
+
+
 def fill_transport_step(
     phi: torch.Tensor,
     g: torch.Tensor,
@@ -348,32 +395,7 @@ def fill_transport_step(
         # anti-diffusive part sums to zero over q at every cell, so it can be
         # written as an exact divergence of a single-valued link flux.
         phi_low = stream_sum(geq, shifts)
-        out_tot = A.clamp(min=0.0).sum(0)
-        gain = torch.zeros_like(phi)
-        for q, s in enumerate(shifts):
-            gain = gain + torch.roll(A[q].clamp(min=0.0), shifts=s, dims=_axes(dim))
-        alpha = torch.where(
-            out_tot > eps,
-            (phi_low / out_tot.clamp(min=eps)).clamp(max=1.0),
-            torch.ones_like(phi_low),
-        )
-        beta = torch.where(
-            gain > eps,
-            ((1.0 - phi_low) / gain.clamp(min=eps)).clamp(min=0.0, max=1.0),
-            torch.ones_like(phi_low),
-        )
-        omega = torch.zeros_like(A)
-        for q, s in enumerate(shifts):
-            # The anti-diffusive link flux changes sign, so the donor / acceptor
-            # roles must follow the sign of A_q(i).
-            alpha_don = torch.where(
-                A[q] > 0.0, alpha, torch.roll(alpha, shifts=tuple(-x for x in s), dims=_axes(dim))
-            )
-            beta_acc = torch.where(
-                A[q] > 0.0, torch.roll(beta, shifts=tuple(-x for x in s), dims=_axes(dim)), beta
-            )
-            omega[q] = torch.where(A[q] != 0.0, torch.minimum(alpha_don, beta_acc), torch.zeros_like(A[q]))
-        abar = A * omega
+        abar = _limit_signed_links(A, phi_low, shifts, dim)
         phi_new = phi_low - (abar.sum(0) - stream_sum(abar, shifts))
         g_new = _renormalise(_stream(geq + abar, shifts), phi_new, w)
         return phi_new, g_new, info
