@@ -1,4 +1,4 @@
-"""z-slab multi-GPU SUBOFF step on the production PyTorch operators.
+"""z-slab multi-GPU/CPU SUBOFF step on the production PyTorch operators.
 
 Distributed companion to the production single-GPU runner
 :mod:`tensorlbm.suboff_cmk_kbc_runner` (default PyTorch path).  Every rank
@@ -8,9 +8,14 @@ SGS-coupled collision (``_collide_with_sgs`` → ``collide_advanced_3d``),
 streaming (``stream3d`` / ``stream3d_roll``), momentum-exchange force
 (``compute_obstacle_forces_3d``), far-field BC incl. bounce-back
 (``far_field_bc_3d``) and the every-10-step mass correction
-(``correct_mass3d`` semantics) — on its slab, with a one-plane NCCL halo
-exchange in z and NCCL all-reduces for the obstacle force and the global
-mass.
+(``correct_mass3d`` semantics) — on its slab, with a one-plane halo
+exchange in z and all-reduces for the obstacle force and the global mass.
+
+Backend support:
+  * ``"nccl"`` — CUDA/NCCL path (original, unchanged semantics).
+  * ``"gloo"`` — CPU (or CUDA) gloo path; uses individual ``isend``/``irecv``
+    for halo exchange instead of ``batch_isend_irecv``.
+  * ``"auto"`` — ``"nccl"`` when ``torch.cuda.is_available()``, else ``"gloo"``.
 
 Design (halo protocol follows :mod:`tensorlbm.triton_fused_distributed`;
 structural reference: :mod:`tensorlbm.triton_suboff_step_distributed`):
@@ -19,7 +24,7 @@ structural reference: :mod:`tensorlbm.triton_suboff_step_distributed`):
   z in ``[1, nz_local + 1)``; ghost plane 0 holds the last owned plane of
   rank ``r-1``, ghost plane ``nz_local + 1`` the first owned plane of
   rank ``r+1`` (neighbours wrap periodically).
-* NCCL halo exchange uses *dense staging buffers*: a ghost slice
+* Halo exchange uses *dense staging buffers*: a ghost slice
   ``buf[:, 0:1]`` of a ``(Q, nz, ny, nx)`` tensor is **not** contiguous
   (its Q-dim stride is ``nz*ny*nx``, not ``ny*nx``), so
   ``buf[:, 0:1].contiguous()`` materialises a *copy* — an ``irecv``
@@ -29,6 +34,9 @@ structural reference: :mod:`tensorlbm.triton_suboff_step_distributed`):
   sends/recv run on pre-allocated dense ``(19, 1, ny, nx)`` staging
   tensors and the received planes are copied into the ghost planes after
   the exchange is awaited.
+* NCCL halo exchange uses ``dist.batch_isend_irecv``; gloo uses individual
+  ``dist.P2POp(dist.isend/irecv)`` calls collected into a list of work
+  handles.  Both paths produce bitwise-identical ghost planes.
 * Collision is pointwise, so it runs on the full padded buffer.  Ghost
   planes collide the neighbour's post-BC values — exactly the value the
   pull-scheme streaming needs when the slab's first/last owned plane
@@ -44,7 +52,8 @@ structural reference: :mod:`tensorlbm.triton_suboff_step_distributed`):
   or ``"roll"`` (:func:`tensorlbm.solver3d.stream3d_roll`); the gather
   materialises ~8× f bytes of int64 broadcast indices, so ``"auto"``
   falls back to the (bitwise-equal) roll when that footprint would not
-  fit.
+  fit.  On CPU, ``"auto"`` always selects ``"roll"`` because the gather
+  index tensors are large int64 arrays that waste host memory.
 * Far-field BC: applied to the owned slab with a rank-dependent
   ``bc_config`` — the global z-faces are written only by the ranks that
   own them (rank 0 writes ``z-``, rank ``world_size-1`` writes ``z+``);
@@ -52,10 +61,9 @@ structural reference: :mod:`tensorlbm.triton_suboff_step_distributed`):
   and the y-faces are identical on every rank.  All face writes hit the
   same global planes as the single-GPU call.
 * Force: the momentum-exchange reduction runs per rank on its slab and
-  is summed with a NCCL all-reduce.  The summation order differs from
-  the single-GPU reduction, so forces match to ~1e-7 relative, not
-  bitwise.
-* Mass correction: per-rank sum → NCCL all-reduce → global rescale, i.e.
+  is summed with an all-reduce.  The summation order differs from the
+  single-GPU reduction, so forces match to ~1e-7 relative, not bitwise.
+* Mass correction: per-rank sum → all-reduce → global rescale, i.e.
   ``correct_mass3d`` semantics.  Its ``|mass| < 1e-30`` early-out is not
   replicated (it never triggers for this initialisation and would force
   a host sync).
@@ -67,7 +75,7 @@ whole-step compilation, the step counter and the every-``mass_every``
 mass-correction branch stay outside the compiled code object (no
 per-step recompiles), and cudagraph-class modes are rejected outright
 because the LBM step feeds its own output back, which cudagraph replay
-overwrites.  The NCCL collectives (force/mass all-reduce, halo exchange)
+overwrites.  The collectives (force/mass all-reduce, halo exchange)
 stay eager around the graph.  Only CM and CUMULANT collisions are
 supported — KBC's entropy bisection calls ``.item()`` per step.
 """
@@ -109,16 +117,75 @@ __all__ = ["SuboffTorchDistributedRunner"]
 _ALLOWED_COMPILE_MODES = tuple(m for m in ALLOWED_COMPILE_MODES if m is not None)
 
 
-def _fallback_init_distributed(backend: str | None = None) -> tuple[int, int]:
-    """Minimal env-based process-group init (mirrors ``init_distributed``)."""
+# ---------------------------------------------------------------------------
+# Environment mapping for scheduler-direct launch (no torchrun)
+# ---------------------------------------------------------------------------
+
+# Ordered fallback lists: first match wins.
+_RANK_ENVS = [
+    "RANK",
+    "OMPI_COMM_WORLD_RANK",
+    "PMIX_RANK",
+    "CCS_TASK_INDEX",
+    "PET_NODE_RANK",
+    "CCS_NODE_RANK",
+]
+_SIZE_ENVS = [
+    "WORLD_SIZE",
+    "OMPI_COMM_WORLD_SIZE",
+    "PMIX_SIZE",
+    "REPLICA",
+    "PET_NNODES",
+]
+_MASTER_ENVS = [
+    "MASTER_ADDR",
+    "PET_MASTER_ADDR",
+    "CCS_PRIMARY_NODE_IP",
+    "CCS_PRIMARY_NODE",
+]
+_DEFAULT_PORT = 29500
+
+
+def _resolve_env(envs: list[str], default: str) -> str:
+    """Return the first non-empty env value, or *default*."""
+    for e in envs:
+        v = os.environ.get(e)
+        if v:  # non-None and non-empty
+            return v
+    return default
+
+
+def _fallback_init_distributed(
+    backend: str | None = None,
+) -> tuple[int, int]:
+    """Minimal env-based process-group init (mirrors ``init_distributed``).
+
+    Supports both ``torchrun`` env vars (``RANK``, ``WORLD_SIZE``,
+    ``MASTER_ADDR``, ``MASTER_PORT``) and scheduler-direct launch env vars
+    (OpenMPI ``OMPI_COMM_WORLD_RANK``, Slurm ``PMIX_RANK``, CCS
+    ``CCS_TASK_INDEX``, PETSc ``PET_NODE_RANK``, etc.).
+
+    Args:
+        backend: ``"nccl"``, ``"gloo"``, or ``None`` (auto-detect).
+
+    Returns:
+        ``(rank, world_size)`` after (possibly) initialising the process group.
+    """
     if dist.is_available() and dist.is_initialized():
         return dist.get_rank(), dist.get_world_size()
     if backend is None:
         backend = "nccl" if torch.cuda.is_available() else "gloo"
-    rank = int(os.environ.get("RANK", "0"))
-    world = int(os.environ.get("WORLD_SIZE", "1"))
+    rank = int(_resolve_env(_RANK_ENVS, "0"))
+    world = int(_resolve_env(_SIZE_ENVS, "1"))
     if world > 1:
-        dist.init_process_group(backend=backend, rank=rank, world_size=world)
+        master_addr = _resolve_env(_MASTER_ENVS, "localhost")
+        master_port = int(os.environ.get("MASTER_PORT", str(_DEFAULT_PORT)))
+        dist.init_process_group(
+            backend=backend,
+            rank=rank,
+            world_size=world,
+            init_method=f"tcp://{master_addr}:{master_port}",
+        )
     return rank, world
 
 
@@ -151,7 +218,7 @@ def build_rank_far_field_bc_config(rank: int, world_size: int) -> dict:
 
 
 class SuboffTorchDistributedRunner:
-    """Z-slab multi-GPU driver for the production SUBOFF PyTorch step.
+    """Z-slab multi-GPU/CPU driver for the production SUBOFF PyTorch step.
 
     Args:
         config: A :class:`~tensorlbm.suboff_cmk_kbc_runner.SuboffCmkKbcConfig`.
@@ -160,7 +227,10 @@ class SuboffTorchDistributedRunner:
         world_size: Number of ranks (defaults to ``WORLD_SIZE`` env / the
             initialised process group).  ``nz`` must be divisible by it.
         rank: This rank's index (defaults to ``RANK`` env).
-        device: This rank's CUDA device (defaults to ``cuda:LOCAL_RANK``).
+        device: This rank's device (defaults to ``cuda:LOCAL_RANK`` when
+            ``backend="nccl"``, ``"cpu"`` when ``backend="gloo"``).
+        backend: ``"auto"`` (nccl if CUDA available, else gloo), ``"nccl"``,
+            or ``"gloo"``.  ``"gloo"`` allows CPU devices.
         compile_mode: ``None`` (eager) or one of ``"default"`` /
             ``"max-autotune-no-cudagraphs"`` — wraps the whole per-step
             compute chain in ``torch.compile``.  Cudagraph-class modes and
@@ -168,7 +238,8 @@ class SuboffTorchDistributedRunner:
         mass_every: Mass-correction period in steps (production: 10).
         stream_impl: ``"auto"``, ``"gather"`` (``stream3d``) or ``"roll"``
             (``stream3d_roll``) — bitwise-equal on owned planes; see the
-            module docstring for the memory trade-off.
+            module docstring for the memory trade-off.  On CPU with
+            ``backend="gloo"``, ``"auto"`` selects ``"roll"``.
         check_every: isfinite watchdog period for :meth:`run`.
     """
 
@@ -179,6 +250,7 @@ class SuboffTorchDistributedRunner:
         world_size: int | None = None,
         rank: int | None = None,
         device: str | torch.device | None = None,
+        backend: str = "auto",
         compile_mode: str | None = None,
         mass_every: int = 10,
         stream_impl: str = "auto",
@@ -204,15 +276,23 @@ class SuboffTorchDistributedRunner:
             raise ValueError("mass_every must be >= 1")
         if stream_impl not in ("auto", "gather", "roll"):
             raise ValueError(f"stream_impl must be auto/gather/roll, got {stream_impl!r}")
+        if backend not in ("auto", "nccl", "gloo"):
+            raise ValueError(f"backend must be auto/nccl/gloo, got {backend!r}")
 
-        # --- process group -------------------------------------------------
+        # --- resolve backend -------------------------------------------------
+        if backend == "auto":
+            self.backend = "nccl" if torch.cuda.is_available() else "gloo"
+        else:
+            self.backend = backend
+
+        # --- process group ---------------------------------------------------
         init = init_distributed or _fallback_init_distributed
         if (
             not (dist.is_available() and dist.is_initialized())
             and world_size is not None
             and world_size > 1
         ):
-            init("nccl")
+            init(self.backend)
         env_rank = int(os.environ.get("RANK", "0"))
         env_world = int(os.environ.get("WORLD_SIZE", "1"))
         if dist.is_available() and dist.is_initialized():
@@ -222,17 +302,26 @@ class SuboffTorchDistributedRunner:
         if not 0 <= self.rank < self.world_size:
             raise ValueError(f"rank {self.rank} out of range for world_size {self.world_size}")
 
+        # --- device ----------------------------------------------------------
         if device is None:
-            local = int(os.environ.get("LOCAL_RANK", str(self.rank)))
-            device = f"cuda:{local}"
+            if self.backend == "nccl":
+                local = int(os.environ.get("LOCAL_RANK", str(self.rank)))
+                device = f"cuda:{local}"
+            else:
+                device = "cpu"
         self.device = torch.device(device)
-        if self.device.type != "cuda":
-            raise RuntimeError(f"a CUDA device is required; got {self.device}")
-        torch.cuda.set_device(self.device)
+        if self.backend == "nccl" and self.device.type != "cuda":
+            raise RuntimeError(f"backend=nccl requires a CUDA device; got {self.device}")
+        if self.backend == "nccl":
+            torch.cuda.set_device(self.device)
         if self.world_size > 1 and not (dist.is_available() and dist.is_initialized()):
             # world_size passed explicitly without torchrun env: caller
-            # must have set MASTER_ADDR/MASTER_PORT.
-            dist.init_process_group(backend="nccl", rank=self.rank, world_size=self.world_size)
+            # must have set MASTER_ADDR/MASTER_PORT (or scheduler env vars).
+            dist.init_process_group(
+                backend=self.backend,
+                rank=self.rank,
+                world_size=self.world_size,
+            )
 
         self.config = config
         self.compile_mode = compile_mode
@@ -254,21 +343,27 @@ class SuboffTorchDistributedRunner:
         self.right = (self.rank + 1) % self.world_size
 
         # --- streaming implementation ----------------------------------------
-        slab_elems = 19 * (self.nz_local + 2) * ny * nx
-        slab_bytes = slab_elems * 4
-        gather_index_bytes = 8 * slab_bytes  # 4 int64 broadcast index tensors
-        if stream_impl == "auto":
-            total = torch.cuda.get_device_properties(self.device).total_memory
-            budget = 0.45 * total
-            if compile_mode is not None:
-                # Inductor lowers the gather without materialising the
-                # broadcast indices, but the roll keeps codegen predictable;
-                # prefer the gather only when it would also fit eagerly.
-                stream_impl = "gather" if gather_index_bytes <= budget else "roll"
+        # On CPU, always use "roll" to avoid large int64 broadcast index
+        # tensors.  On CUDA with nccl, use the existing auto logic.
+        if self.backend == "gloo":
+            self.stream_impl = "roll"
+        else:
+            slab_elems = 19 * (self.nz_local + 2) * ny * nx
+            slab_bytes = slab_elems * 4
+            gather_index_bytes = 8 * slab_bytes  # 4 int64 broadcast index tensors
+            if stream_impl == "auto":
+                total = torch.cuda.get_device_properties(self.device).total_memory
+                budget = 0.45 * total
+                if compile_mode is not None:
+                    # Inductor lowers the gather without materialising the
+                    # broadcast indices, but the roll keeps codegen predictable;
+                    # prefer the gather only when it would also fit eagerly.
+                    self.stream_impl = "gather" if gather_index_bytes <= budget else "roll"
+                else:
+                    self.stream_impl = "gather" if gather_index_bytes <= budget else "roll"
             else:
-                stream_impl = "gather" if gather_index_bytes <= budget else "roll"
-        self.stream_impl = stream_impl
-        self._stream = stream3d if stream_impl == "gather" else stream3d_roll
+                self.stream_impl = stream_impl
+        self._stream = stream3d if self.stream_impl == "gather" else stream3d_roll
 
         # --- geometry (slab-local, bitwise equal to the global slice) --------
         if build_suboff_solid_slab is not None:
@@ -311,7 +406,11 @@ class SuboffTorchDistributedRunner:
 
         # --- buffers + initial populations ------------------------------------
         self._bufs = [
-            torch.empty((19, self.nz_local + 2, ny, nx), dtype=torch.float32, device=self.device)
+            torch.empty(
+                (19, self.nz_local + 2, ny, nx),
+                dtype=torch.float32,
+                device=self.device,
+            )
             for _ in range(2)
         ]
         self._idx = 0
@@ -361,7 +460,7 @@ class SuboffTorchDistributedRunner:
         # the eager driver, i.e. outside the compiled code object).
         self._core = compile_step(_step_core, compile_mode)
 
-        # Dense staging planes for the NCCL halo exchange (see the module
+        # Dense staging planes for the halo exchange (see the module
         # docstring: ghost slices of the padded buffer are NOT contiguous,
         # so irecv must not be posted on ``buf[:, 0:1].contiguous()``).
         self._send_l = torch.empty((19, 1, ny, nx), dtype=torch.float32, device=self.device)
@@ -383,12 +482,16 @@ class SuboffTorchDistributedRunner:
     # with dense staging so the recvs actually land in the ghosts)
     # ------------------------------------------------------------------
     def _start_halo(self, buf: torch.Tensor) -> list | None:
-        """Post one async NCCL send/recv batch filling ``buf``'s ghost planes.
+        """Post one async send/recv batch filling ``buf``'s ghost planes.
 
         Owned plane 1 -> left neighbour's right ghost, owned plane
         ``nz_local`` -> right neighbour's left ghost.  Returns work handles
         to await before the next step reads the ghosts (single rank: plain
         nearest-plane copy, keeping the code path identical).
+
+        NCCL path: uses ``dist.batch_isend_irecv`` for efficiency.
+        Gloo path: uses individual ``dist.isend``/``dist.irecv`` calls
+        (matching :mod:`tensorlbm.multi_gpu.D3Q19GlooTransport`).
         """
         if self.world_size == 1:
             buf[:, 0:1].copy_(buf[:, 1:2])
@@ -396,14 +499,27 @@ class SuboffTorchDistributedRunner:
             return None
         self._send_l.copy_(buf[:, 1:2])
         self._send_r.copy_(buf[:, self.nz_local : self.nz_local + 1])
-        ops = [
-            dist.P2POp(dist.isend, self._send_l, self.left),
-            dist.P2POp(dist.isend, self._send_r, self.right),
-            dist.P2POp(dist.irecv, self._recv_r, self.right),
-            dist.P2POp(dist.irecv, self._recv_l, self.left),
-        ]
-        self._halo_buf = buf
-        return dist.batch_isend_irecv(ops)
+
+        if self.backend == "nccl":
+            # NCCL: batch_isend_irecv is efficient for multiple P2P ops.
+            ops = [
+                dist.P2POp(dist.isend, self._send_l, self.left),
+                dist.P2POp(dist.isend, self._send_r, self.right),
+                dist.P2POp(dist.irecv, self._recv_r, self.right),
+                dist.P2POp(dist.irecv, self._recv_l, self.left),
+            ]
+            self._halo_buf = buf
+            return dist.batch_isend_irecv(ops)
+        else:
+            # Gloo: individual isend/irecv calls (matching
+            # tensorlbm.multi_gpu.D3Q19GlooTransport.exchange_ghosts).
+            self._halo_buf = buf
+            return [
+                dist.isend(self._send_l, self.left),
+                dist.isend(self._send_r, self.right),
+                dist.irecv(self._recv_r, self.right),
+                dist.irecv(self._recv_l, self.left),
+            ]
 
     def _wait_halo(self) -> None:
         if self._halo_handles:
