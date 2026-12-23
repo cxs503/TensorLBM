@@ -20,7 +20,6 @@ Acceptance criteria (campaign node P9102W3-N01, mission 34457):
 from __future__ import annotations
 
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -168,9 +167,7 @@ def main() -> None:
 
     # ---- C7: ledger closure ----
     all_pass = all(
-        v["status"] == "PASS"
-        for v in (c1, c2, c3, c4, c5)
-        if v["status"] in ("PASS", "FAIL")
+        v["status"] == "PASS" for v in (c1, c2, c3, c4, c5) if v["status"] in ("PASS", "FAIL")
     )
     c7 = {
         "criterion": "C7",
@@ -195,7 +192,9 @@ def main() -> None:
         "ledger_slug": "GAP-LBM-SPHERE",
         "criteria": {"C1": c1, "C2": c2, "C3": c3, "C4": c4, "C5": c5, "C6": c6, "C7": c7},
         "overall": "PASS" if all_pass else "FAIL",
-        "generated_at": __import__("time").strftime("%Y-%m-%dT%H:%M:%SZ", __import__("time").gmtime()),
+        "generated_at": __import__("time").strftime(
+            "%Y-%m-%dT%H:%M:%SZ", __import__("time").gmtime()
+        ),
     }
 
     out = ARTIFACTS / "verdict.json"

@@ -1,0 +1,590 @@
+{
+  "schema_version": 1,
+  "base_main": "b5f085aa3bcc2b870716c568af69310e60e7f757",
+  "base_main_tree": "80c0eafe3c76e55bba6aff0e5b0007472a6011bd",
+  "branch": "governance/r62-successor-fingerprint-chain",
+  "purpose": "Repair the canonical Poiseuille governance gate after the source-authority retirement batch legitimately superseded three fingerprints recorded by the preceding promotion batch.",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "historical_ledger_preservation": {
+    "predecessor": "docs/architecture/migrations/poiseuille-test-canonical-promotion-2026-12-21.json",
+    "successor": "docs/architecture/migrations/active-nested-source-reference-retirement-2026-12-22.json",
+    "rule": "Do not rewrite a completed batch's candidate fingerprint. Require each successor original fingerprint to equal the predecessor candidate fingerprint, then require the current file to equal the successor candidate fingerprint."
+  },
+  "fingerprint_chain": [
+    {
+      "path": "docs/architecture/source_authority_policy.json",
+      "predecessor_candidate_sha256": "843926687c578d9d8a6d170e677a651391a916547ce5164a8d18621f2c10c33b",
+      "predecessor_candidate_size_bytes": 1432,
+      "successor_candidate_sha256": "afbd929ca5447078f5e38956a397d0c7f7f9897106754f135fe9c34ba576e5d4",
+      "successor_candidate_size_bytes": 902
+    },
+    {
+      "path": "tests/test_source_authority.py",
+      "predecessor_candidate_sha256": "dadbf3e811e2981410534a4d01364efc5c2472812a5bb229e5c351b331496888",
+      "predecessor_candidate_size_bytes": 14540,
+      "successor_candidate_sha256": "fdfc98bebdc5ca4a1de0ddeb5e93b5b40fcc8c9e8fe07c95afd2dcad9a54a786",
+      "successor_candidate_size_bytes": 17443
+    },
+    {
+      "path": "tests/test_canonical_source_consumers.py",
+      "predecessor_candidate_sha256": "8fede7daf440bdbf24c344c4522ce59e46f6f031bbe51fe450683f147bf24211",
+      "predecessor_candidate_size_bytes": 4327,
+      "successor_candidate_sha256": "2b740d46d4e9e4f85bc4f29a09a30735614295bf8fe7d5bc8cebac67c7a882f2",
+      "successor_candidate_size_bytes": 4642
+    }
+  ],
+  "files": [
+    {
+      "path": "tests/test_poiseuille_canonical_location.py",
+      "original_git_blob": "75c587891331836fe9a658ecb627ea8638e8a79a",
+      "original_sha256": "d3ad37d334fd988e0e0551976b6b687ad16b7a38d44be07eff7559bd2410f833",
+      "original_size_bytes": 3764,
+      "candidate_git_blob": "e869a0317eb71895bfca0efb29b02094d95286de",
+      "candidate_sha256": "5eca8f95b628012b70039b9c690a7abdbe11b6787c34041f1112fd51674da0f5",
+      "candidate_size_bytes": 4589,
+      "change": "Resolve current fingerprints through a documented successor chain while retaining direct predecessor checks for files that were not superseded."
+    }
+  ],
+  "failure_evidence": {
+    "predecessor_head": "e219d74dffca2c985e4610c84a50fec626dc20a8",
+    "predecessor_ci_run": 51063977712,
+    "predecessor_test_summary": "157 failed, 19667 passed, 15 errors",
+    "source_authority_head": "d3b49ca87cab432a15b56ff36e13b57a28b595da",
+    "source_authority_ci_run": 51064033641,
+    "source_authority_test_summary": "159 failed, 19666 passed, 15 errors",
+    "candidate_specific_failures": [
+      "tests/test_poiseuille_canonical_location.py::test_active_reproduction_commands_use_the_canonical_tree",
+      "tests/test_poiseuille_canonical_location.py::test_updated_gates_and_concurrent_format_repairs_match_the_ledger"
+    ],
+    "interpretation": "The two additional failures are governance fingerprint regressions. The remaining 157 failures and 15 errors are not claimed fixed or accepted by this repair."
+  },
+  "concurrent_lint_recovery": {
+    "merged_pr": 3703,
+    "merged_main": "5e8e74be0e288849ab265f8cd2477cfe16182b92",
+    "merged_at": "2026-12-22T17:28:56Z",
+    "exact_head": "9fe7f346c27413364649f5a0d9e5c720b54d97ae",
+    "ci_run": 51123175906,
+    "lint_job": 157873936597,
+    "merge_gate_state": "merged_while_full_ci_in_progress",
+    "observed_regression": {
+      "ruff_check_findings_before": 3014,
+      "ruff_check_findings_after_merge": 3029,
+      "ruff_check_delta": 15,
+      "ruff_format_unformatted_before": 2186,
+      "ruff_format_unformatted_after_merge": 2188,
+      "ruff_format_unformatted_delta": 2
+    },
+    "files": [
+      {
+        "path": "src/tensorlbm/ice_water_front/lshape_stefan.py",
+        "original_git_blob": "28a8d514ec98d46aef0c19b48cf329e3071cd877",
+        "original_sha256": "8c787f32e7dbbacc755dfefbcc62cf4b1990f41b6d73e336dbe3cc8820e78b26",
+        "original_size_bytes": 13698,
+        "candidate_git_blob": "bb37decbbd6ba236aaf6ecc15bf774d8acd0464c",
+        "candidate_sha256": "475388f1ec6d2c0f411b80743fa05a9ae7cae15bece0a5b99649394b178cc396",
+        "candidate_size_bytes": 13318,
+        "normalized_semantic_ast_sha256": "8f2aefec2d49620a1bea6e08da4ea6ca0e662ad08329cd39d5ed13b5429ad814",
+        "change": "Apply Ruff safe import fixes and formatting, remove two unused local assignments, and preserve the normalized non-import executable AST."
+      },
+      {
+        "path": "tests/test_campaign_p262w2_n01_lbm_phase_contact.py",
+        "original_git_blob": "4d3b58dfd03c0bdb3313214dc4d97cc0c5515bfc",
+        "original_sha256": "8b4cb6b55138359b23c2bbbe0e82a7fc69ee66bdf2bdae8ac1048ec1b74b41c5",
+        "original_size_bytes": 23079,
+        "candidate_git_blob": "bc3bf70e4ebbf8e5fee2ac9b7f8c975c68ea00b4",
+        "candidate_sha256": "e1455396035c0e7f90052a31612c01e27b62bf647bb27b8d7a99f364276b72b0",
+        "candidate_size_bytes": 22918,
+        "normalized_semantic_ast_sha256": "9ae1b9127333cac94d7ea09260bf04746cbaa4a120d125cb85e347cd48b9778e",
+        "change": "Apply Ruff safe unused-import cleanup, import ordering and formatting while preserving the normalized non-import executable AST."
+      }
+    ],
+    "scientific_validation": "not_performed_or_claimed"
+  },
+  "concurrent_benchmark_lint_recovery": {
+    "merged_prs": [3704, 3705, 3707],
+    "merged_main": "d8e1473db8fdb84d51853e8816c6dc79b19c0d60",
+    "merged_at": "2026-12-22T19:25:17Z",
+    "duplicate_empty_commit": {
+      "pr": 3705,
+      "commit": "04af66202fbeb8cd18f96ff682791948ea7b5171",
+      "tree": "db79c8977569cf579a1d90858785c9ecb98ca4d8",
+      "same_tree_as_predecessor": "8d28bca2ceb45057c941096b03210b53cf182c5b"
+    },
+    "merge_gate_state": "all_three_prs_merged_while_full_ci_in_progress_and_lint_failed",
+    "exact_heads": {
+      "3704_and_3705": "f0390bcb148adf17192f758b352cedb9753eeab7",
+      "3707": "1de8b684c923a1a6853bbae03ea55c6cc95d8343"
+    },
+    "ci_evidence": [
+      {
+        "run": 51142189432,
+        "lint_job": 157940556833,
+        "ruff_check_findings": 3034,
+        "ruff_check_delta": 20,
+        "ruff_format_unformatted_files": 2190,
+        "ruff_format_delta": 4
+      },
+      {
+        "run": 51148561917,
+        "lint_job": 157962660099,
+        "ruff_check_findings": 3038,
+        "ruff_check_delta": 24,
+        "ruff_format_unformatted_files": 2194,
+        "ruff_format_delta": 8
+      }
+    ],
+    "files": [
+      {
+        "path": "benchmarks/LBM-SPHERE-DRAG-COMPREHENSIVE/run.py",
+        "original_git_blob": "aae9f6ebf54349f0bd5750a373d7225fcca7407e",
+        "original_sha256": "fd6464312c4629049ddf82c77128a05ffc037ab2b4a28342d3ff87ad44b4767e",
+        "original_size_bytes": 16123,
+        "candidate_git_blob": "8bbe1d2719e60a1cd4007df896b7802939dfc15e",
+        "candidate_sha256": "20e4534b407ce1993667bbeaa7942b3070c642b9316830b18dbbbe65fc13fe9d",
+        "candidate_size_bytes": 16892,
+        "normalized_semantic_ast_sha256": "621341d28f8335fe764b7d55ae2d7bb164e5e25fa89a905587cfed951f2c87ec"
+      },
+      {
+        "path": "benchmarks/LBM-SPHERE-DRAG-SN-CLOSURE/make_figures.py",
+        "original_git_blob": "2a7eec8fc1ac61b870576ca866f6fc60f9e2f837",
+        "original_sha256": "4fcd5cda7edcd0a6cc5e9438e3c879409266c4a9b2aebfc9b62fefc166d6d9c6",
+        "original_size_bytes": 4527,
+        "candidate_git_blob": "a81469574978f07e258914cf6e58234cda6ec99f",
+        "candidate_sha256": "feadcb65bacce3fbd7659e04e115be277e7ddd6a9bd9f739c88c782c41578070",
+        "candidate_size_bytes": 4636,
+        "normalized_semantic_ast_sha256": "5017eef0b87be27a210a956a1187f580102fcaf0db7d921131b8e6ed15161771"
+      },
+      {
+        "path": "benchmarks/LBM-SPHERE-DRAG-SN-CLOSURE/make_report.py",
+        "original_git_blob": "f8cec14dfce40c6457989e8b1d2aa7cec45c6f85",
+        "original_sha256": "937f73fb78db9091f0a49570af3d75270ce1ef3469460552538ba83517c09c8d",
+        "original_size_bytes": 8062,
+        "candidate_git_blob": "47df818bef1bea2ebd95fa9aa13bd2a5c348a599",
+        "candidate_sha256": "157b0f33a59021b4b6b01ce41785146c207f9fa34ba2c8cd749cddbbd25d4fe9",
+        "candidate_size_bytes": 8200,
+        "normalized_semantic_ast_sha256": "649a076e0afa340b4ef3498ac73bc5e292535be1bdd3dae2f2b9d98f036302fb"
+      },
+      {
+        "path": "benchmarks/LBM-SPHERE-DRAG-SN-CLOSURE/make_verdict.py",
+        "original_git_blob": "ff76bd106a36bb961e1a88826a7d905e938025c6",
+        "original_sha256": "81cd4bfc6a5290728a70217430a7eb655a2745bb1ef551e5bdfd44e3f2742ef5",
+        "original_size_bytes": 7749,
+        "candidate_git_blob": "df484a03b065e41496d8594f0b202a2faa45b893",
+        "candidate_sha256": "3d75277078ccfaa0f3f85ac482a78dd00b587ee9e5425323737636e724f2121d",
+        "candidate_size_bytes": 7743,
+        "normalized_semantic_ast_sha256": "4a555deb6f83fc72e7a96db68b5c6fbeafc62077e0e06054ca7f3f20d3e9949a"
+      },
+      {
+        "path": "benchmarks/LBM-SPHERE-DRAG-SN-CLOSURE/run.py",
+        "original_git_blob": "b0b20ddc90b4387aa989725e9d0d5043bb7460ff",
+        "original_sha256": "47347d195306f7e31951a878210b7c046302a08e4769db4fa8201ae47a9b8982",
+        "original_size_bytes": 17025,
+        "candidate_git_blob": "c87608857afc027e254b2e7e23735ceed21a12ee",
+        "candidate_sha256": "94a8f21bcbebc892b80d38a0f5014c13ec4a0a909aeaaef37a6815bca2276767",
+        "candidate_size_bytes": 16944,
+        "normalized_semantic_ast_sha256": "31f62d9ceed39885d61c7e686b296070fedb67f3cfac6edd4bd9551d1b71d0cb"
+      },
+      {
+        "path": "tests/benchmarks/test_sphere_drag_comprehensive.py",
+        "original_git_blob": "22e60d6e5a113b5a78f3ca5df5ecf5433fd625c4",
+        "original_sha256": "7eb3c79c92078d43edcb1776f4fc29bec651d5eeb128ab820c44d4c97bc24be1",
+        "original_size_bytes": 16743,
+        "candidate_git_blob": "845b179ed11bdbe2df08e1c7e69bd2648b722693",
+        "candidate_sha256": "d0f8bdf451ab395abe10afeaf483ab78724e7bd40189ab936174fdce91c55a60",
+        "candidate_size_bytes": 16870,
+        "normalized_semantic_ast_sha256": "33b4b8bad19085e267403a3e1082e12f5aeada8d3e51ee882a15704bfe3c7b66"
+      },
+      {
+        "path": "tests/test_lbm_sphere_drag_sn_closure.py",
+        "original_git_blob": "303c45528c06f3aeb6417c5dba9a4a81901ca0ef",
+        "original_sha256": "f1db14d60284276a73689592a658a800c0d57a8855ec6d6d6e1eafb2f2081fca",
+        "original_size_bytes": 9836,
+        "candidate_git_blob": "14ca87f4aae5d3e7b0428868a9e1a1d007c48693",
+        "candidate_sha256": "19e6e756ff3e62668dacf409187130858fd2b5673f4c035aa3a3fe18404911c7",
+        "candidate_size_bytes": 10378,
+        "normalized_semantic_ast_sha256": "48142c3231262b73bf7a055e52dfe69c79565efc6cfabf7d26a8de39dfe030db"
+      }
+    ],
+    "change": "Apply Ruff safe unused-import and import-order fixes plus formatting. Preserve JSON parsing side effects when removing one unused local assignment. The normalized non-import executable AST is identical for all seven files.",
+    "scientific_validation": "not_performed_or_claimed"
+  },
+  "concurrent_poisson_compressible_recovery": {
+    "merged_prs": [3708, 3709, 3710],
+    "merged_main": "a30d9f1146efb879051e223faa173641c2ae9b08",
+    "merge_commits": {
+      "3708": "400967863a2483df4e08964e2a60b578717423da",
+      "3709": "c5c90ccd70f6a3a31c8551e3e62a4ed455ac6534",
+      "3710": "a30d9f1146efb879051e223faa173641c2ae9b08"
+    },
+    "merged_at_utc_plus_08": {
+      "3708": "2026-12-23T04:04:01+08:00",
+      "3709": "2026-12-23T04:07:16+08:00",
+      "3710": "2026-12-23T04:36:27+08:00"
+    },
+    "duplicate_empty_commit": {
+      "pr": 3709,
+      "commit": "c5c90ccd70f6a3a31c8551e3e62a4ed455ac6534",
+      "tree": "fa7584cf26bc5a8005bd82643aa769df11dc820f",
+      "same_tree_as_predecessor": "400967863a2483df4e08964e2a60b578717423da"
+    },
+    "exact_heads": {
+      "3708_and_3709": "e799bd403ed1394f3ab025dfea2fcaf7bf1da729",
+      "3710": "ac8d167721e27c03969eec5a8c75de1ae04c2d60"
+    },
+    "merge_gate_state": "3708_and_duplicate_3709_merged_with_full_ci_in_progress_or_queued_and_model_units_queued;_3710_merged_with_all_four_workflows_queued",
+    "workflow_state_observed_2026_12_23": {
+      "3708_and_3709": {
+        "repository_governance": "success",
+        "numerical_integrity_cpu": "success",
+        "ci_runs": [
+          {"run": 51156684503, "state": "in_progress"},
+          {"run": 51157159973, "state": "queued"}
+        ],
+        "model_units_runs": [
+          {"run": 51156684182, "state": "queued"},
+          {"run": 51157159863, "state": "queued"}
+        ]
+      },
+      "3710": {
+        "repository_governance": {"run": 51163394503, "state": "queued"},
+        "numerical_integrity_cpu": {"run": 51163394822, "state": "queued"},
+        "ci": {"run": 51163393946, "state": "queued"},
+        "model_units": {"run": 51163394147, "state": "queued"}
+      }
+    },
+    "observed_regression": {
+      "main_ruff_check_findings": 3062,
+      "main_ruff_check_delta_from_predecessor_baseline": 48,
+      "main_ruff_format_unformatted_files": 2194,
+      "main_ruff_format_delta_from_predecessor_baseline": 8,
+      "candidate_ruff_check_findings": 3011,
+      "candidate_ruff_format_unformatted_files": 2186,
+      "poisson_missing_asset": "benchmarks/LBM-POISSON-MMS-2D/convergence.png",
+      "compressible_runtime_identifier_defect": "src/tensorlbm/compressible/shock_tube.py referenced undefined u_R_calc instead of the existing u_star_calc helper"
+    },
+    "files": [
+      {
+        "path": "benchmarks/LBM-POISSON-MMS-2D/run.py",
+        "original_git_blob": "9969c2aa82507b26a9fe7f91ec218a764e019a52",
+        "original_sha256": "a4c3381685eed8bbcfef0e6cc00e7eac92c639031f2488ca792d297c4e53e400",
+        "original_size_bytes": 4662,
+        "candidate_git_blob": "d79f11557d154e0fe938f6c19d7e9a5f7af0231a",
+        "candidate_sha256": "fb728a6e412ba02a788c60f92f3fb8d69a70a515092aab1441be3157578ec555",
+        "candidate_size_bytes": 5205,
+        "compatibility_repair": "Replace the banned root-level solver import with explicit loading of the colocated solver.py file; solver.py and its numerical implementation remain byte-identical."
+      },
+      {
+        "path": "benchmarks/compressible_sod_expansion_sphere/run.py",
+        "original_git_blob": "0785a63e89cef252d48b7b43b7b726eac504a2cb",
+        "original_sha256": "c9a606e69d3c34961b00a3b4d8f3dc98c3593766ef40b66e24968ecf04f8a925",
+        "original_size_bytes": 7961,
+        "candidate_git_blob": "b5136482b3800ce373c5f1e28ede7bde068ec35a",
+        "candidate_sha256": "982375bced7dbbb6297c04cf498ca4a13dcf474bd8d7124d5756ec3adad8691c",
+        "candidate_size_bytes": 7629,
+        "normalized_executable_ast_sha256": "81bdd2038885592c88f95c9c04d8e8db2fd335921118adc1961d187ddbf3b238"
+      },
+      {
+        "path": "src/tensorlbm/compressible/__init__.py",
+        "original_git_blob": "b2124c58add29b63b61c9f8f731a34f16bfa2b68",
+        "original_sha256": "72aeace41a65808add7513a751ff42c62fe14a93c3f4fcbe0f153a8fc0afdf10",
+        "original_size_bytes": 3578,
+        "candidate_git_blob": "e6174b993fe35c2cedc5d0c940eab50e069b94d3",
+        "candidate_sha256": "64ce553fdf2154a8f5884fc0cf1d7dde214d37edfa3be8a132a17b050c67d183",
+        "candidate_size_bytes": 3578,
+        "normalized_executable_ast_sha256": "e7652790bb8cc03840313ce8c62b414a3a4479142373a5baebad1b30119d7eed"
+      },
+      {
+        "path": "src/tensorlbm/compressible/expansion_fan.py",
+        "original_git_blob": "e402905fd589f38a49a263c68b3fa0f9e1a04aa5",
+        "original_sha256": "c4e4bfa7e1797a83d253eab221599613fd71bc2bb380bfa222d282ad03d50fb3",
+        "original_size_bytes": 14834,
+        "candidate_git_blob": "6a04408dd44c142dd5e7b62d9b4537e8e9fe444b",
+        "candidate_sha256": "0b0c893cc2a92d755cd5247dc4456f3a29b3699c327acfe383660c31d5e6707a",
+        "candidate_size_bytes": 14548,
+        "normalized_executable_ast_sha256": "251161ae30645aae507f38b1761e75f0619bf5b5b4282f6b4588678f8a4b2cc7"
+      },
+      {
+        "path": "src/tensorlbm/compressible/isentropic.py",
+        "original_git_blob": "84fc615b00e3f400e4e975b0dad4f827a9aa2f4c",
+        "original_sha256": "f9c16fcbf687ee0afaed34fc748c88680d7b298bfbd35c3c7ad379cbdb9cd564",
+        "original_size_bytes": 6210,
+        "candidate_git_blob": "1114c84258c5f1173153bfdd19e7b29306e08235",
+        "candidate_sha256": "6bf426d49d53d5e443e58e760d368dbefd440f32b947764830523668f9a14963",
+        "candidate_size_bytes": 6062,
+        "normalized_executable_ast_sha256": "2c18387d97b5932aba0439e3441a0c4a2f0cda79f938683bb1d68d0326d91bfa"
+      },
+      {
+        "path": "src/tensorlbm/compressible/shock_tube.py",
+        "original_git_blob": "f7e179c547c1344fda04020a81e5c9378549b693",
+        "original_sha256": "b74714a6ccff6d9c672c8e2feec4746acd298e7a23a4df5a54b05ab19e79ffcb",
+        "original_size_bytes": 18096,
+        "candidate_git_blob": "001422c8d94be7a415decd0b51a053771ac3675f",
+        "candidate_sha256": "60eaf3b63b3fad55b4895f6a568d5d5cbd154f22c4ab02519ce364aa8520555d",
+        "candidate_size_bytes": 18184,
+        "normalized_executable_ast_sha256_after_identifier_alias": "0c2b4b65d04c43458cad452029a4807f53fd2d9b599af987c00cdebe29e8b66b"
+      },
+      {
+        "path": "src/tensorlbm/compressible/sphere_transonic.py",
+        "original_git_blob": "718439ac069da3b5a5246e0d1788263930ccf26b",
+        "original_sha256": "5391c51686c1635ee905967717e19029fd7c717b529f860e0e79365dc118dd70",
+        "original_size_bytes": 17426,
+        "candidate_git_blob": "48917947f20f74a351e827cf1941d1b9b16ba3be",
+        "candidate_sha256": "22ca0dc565785713fff88e74ecb0d3a7e27c341c5cfd04ad251a5298cc603b76",
+        "candidate_size_bytes": 17003,
+        "normalized_executable_ast_sha256": "59228570be8e042ed7b785fb657ad8bebe3ff32c725a57985bff45c10513ce30"
+      },
+      {
+        "path": "tests/test_compressible_sod_expansion_sphere.py",
+        "original_git_blob": "626375c44e2d11072877b3b36dfdfc10c64dafbb",
+        "original_sha256": "633927a5ebfb261c55f463b80a742a869ac6d74b6d06cdf7d31f8d5e4b95d48e",
+        "original_size_bytes": 16248,
+        "candidate_git_blob": "a429130fc211e1ee95bc4526ca53c432cdab8136",
+        "candidate_sha256": "c78b5c4a418299d8bb8618a45274397e148f2ba7a9290652cc4b1e8559580316",
+        "candidate_size_bytes": 16097,
+        "normalized_executable_ast_sha256": "84341fb3fbcd41566eb5e893c1b78c96f6ab16c338e867924cae0f47ebb84516"
+      },
+      {
+        "path": "tests/test_poisson_mms_2d.py",
+        "original_git_blob": "7388c00a1efad56dca04fb50087738861113ec57",
+        "original_sha256": "fefb42961d2ef2b8cb7604ab8aef2078b6bd19f001416386c220437c555a811d",
+        "original_size_bytes": 6100,
+        "candidate_git_blob": "305274231ac216378a2de122d16ecbe88d1925a7",
+        "candidate_sha256": "5397264f859046c224de21eb06f016bf7ea292b751ea5022e369e2335d1eff48",
+        "candidate_size_bytes": 6092,
+        "normalized_executable_ast_sha256": "c8ecfaa08c7e18013fb182d3389e0d3caa6a6bd255e36c8ac64ea4986060a484"
+      },
+      {
+        "path": "benchmarks/LBM-POISSON-MMS-2D/convergence.png",
+        "original_state": "absent_from_merged_main",
+        "candidate_git_blob": "2f5bb76ae3ea4952c62d46eea7880d9db61a08da",
+        "candidate_sha256": "4a644ee1e4f8415a8cbf22728c817cfadf02ed78190a576257c6f2597dd99654",
+        "candidate_size_bytes": 114936,
+        "provenance": "rendered from the already-committed fields.npz and results.json; no benchmark recomputation"
+      }
+    ],
+    "change": "Apply Ruff safe import cleanup and formatting to the nine unanchored Python files, preserve side-effectful right-hand sides, fix the undefined u_R_calc identifier to the existing u_star_calc helper, retain the byte-exact anchored Poisson solver.py, and restore the missing published convergence figure from committed evidence.",
+    "semantic_equivalence_rule": "Remove imports and docstring-only whitespace, normalize deliberately unused assignment targets, and alias the defective u_R_calc reference to u_star_calc only for the documented runtime repair comparison.",
+    "scientific_validation": "not_performed_or_claimed"
+  },
+  "concurrent_sliding_mesh_recovery": {
+    "merged_pr": 3711,
+    "merged_main": "b5f085aa3bcc2b870716c568af69310e60e7f757",
+    "merge_commit": "b5f085aa3bcc2b870716c568af69310e60e7f757",
+    "merged_at_utc_plus_08": "2026-12-23T05:48:36+08:00",
+    "base": "a30d9f1146efb879051e223faa173641c2ae9b08",
+    "exact_head": "6688c1e06bdc4a23f00b3a466c12beb4d5d68a54",
+    "merge_gate_state": "merged_while_repository_governance_failed_ci_in_progress_and_model_units_queued",
+    "workflow_state_observed_2026_12_23": {
+      "repository_governance": {"run": 51178350922, "state": "failure"},
+      "numerical_integrity_cpu": {"run": 51178350556, "state": "success"},
+      "ci": {"run": 51178350624, "state": "in_progress"},
+      "model_units": {"run": 51178350483, "state": "queued"}
+    },
+    "observed_regression": {
+      "main_ruff_check_findings": 3030,
+      "main_ruff_check_delta_from_predecessor_baseline": 19,
+      "main_ruff_format_unformatted_files": 2188,
+      "main_ruff_format_delta_from_predecessor_baseline": 2,
+      "candidate_ruff_check_findings": 3011,
+      "candidate_ruff_format_unformatted_files": 2186,
+      "runtime_identifier_defect": "src/tensorlbm/sliding_mesh_selfpropulsion.py called solve_self_propulsion_curve without importing it"
+    },
+    "files": [
+      {
+        "path": "src/tensorlbm/sliding_mesh_selfpropulsion.py",
+        "original_git_blob": "2f41244292d5cefe3b2d97a553c93715522def13",
+        "original_sha256": "61574605e51f51b13945009e4903857fc0e567f4aa0956c357bbb264def1eb35",
+        "original_size_bytes": 24682,
+        "candidate_git_blob": "88e785b43519f8f72d0a34ceea5a3fd08efda0c7",
+        "candidate_sha256": "aaa6cc872489a78c97ec243d8de848806e175f0ae4bca671c37b4a331e4b1e3d",
+        "candidate_size_bytes": 24762,
+        "normalized_executable_ast_sha256": "32f450c5e465e406522fc4af7058ec8825625bcae47afcb58e647876018cd89c"
+      },
+      {
+        "path": "tests/test_sliding_mesh_selfpropulsion.py",
+        "original_git_blob": "56d7a0c2db29ae5aafcf85d1c045680616b0168d",
+        "original_sha256": "6bdb75972b0cee25de1db1a1487c8fb3079e1f92ef0378a5c623a3a72cc5be1d",
+        "original_size_bytes": 12315,
+        "candidate_git_blob": "75726fd9a103501ea1b00ce96dcffd5a3bc20c7c",
+        "candidate_sha256": "a080dcf8274a07d7fb3f8ccdb46d44dcc0e6ddd25811b476bd66e52ab98ae078",
+        "candidate_size_bytes": 12184,
+        "normalized_executable_ast_sha256": "1db4330f2540f181ced86c1db66241a46de397b5349d6a550fc2b9e79c49890c"
+      }
+    ],
+    "change": "Import the existing solve_self_propulsion_curve helper, remove unused imports, format both files, and preserve the hull self-propulsion call while discarding only its unused local binding.",
+    "semantic_equivalence_rule": "Exclude imports and docstrings and normalize the deliberately unused hull_sp assignment target to _. The remaining executable AST is identical for both files.",
+    "scientific_validation": "not_performed_or_claimed"
+  },
+  "scope": {
+    "top_level_directory_count_changed": false,
+    "source_file_moved": false,
+    "numerical_algorithm_changed": false,
+    "scientific_assertion_changed": false,
+    "threshold_changed": false,
+    "benchmark_input_changed": false,
+    "recorded_measurement_changed": false,
+    "historical_asset_deleted": false,
+    "mock_used": false,
+    "scientific_rerun_performed": false,
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "validation": [
+    {
+      "command": "direct invocation of the three tests in tests/test_poiseuille_canonical_location.py",
+      "result": "PASS_3_OF_3_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "python tests/test_source_authority.py",
+      "result": "PASS_13_OF_13_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "python tests/test_canonical_source_consumers.py",
+      "result": "PASS_5_OF_5_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "python tools/check_source_authority.py",
+      "result": "PASS_ZERO_ACTIVE_REFERENCES"
+    },
+    {
+      "command": "python tests/test_repository_layout.py",
+      "result": "PASS_23_OF_23_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "python tools/check_repository_layout.py",
+      "result": "PASS_20783_CANDIDATE_PATHS"
+    },
+    {
+      "command": "ruff check tests/test_poiseuille_canonical_location.py src/tensorlbm/ice_water_front/lshape_stefan.py tests/test_campaign_p262w2_n01_lbm_phase_contact.py",
+      "result": "PASS_LOCAL_RUFF_0_15_0"
+    },
+    {
+      "command": "ruff format --check tests/test_poiseuille_canonical_location.py src/tensorlbm/ice_water_front/lshape_stefan.py tests/test_campaign_p262w2_n01_lbm_phase_contact.py",
+      "result": "PASS_LOCAL_RUFF_0_15_0"
+    },
+    {
+      "command": "python -m compileall -q src/tensorlbm/ice_water_front/lshape_stefan.py tests/test_campaign_p262w2_n01_lbm_phase_contact.py",
+      "result": "PASS_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "normalized AST comparison excluding imports, the two removed unused assignments and docstring trailing whitespace",
+      "result": "PASS_BOTH_FILES_IDENTICAL"
+    },
+    {
+      "command": "python tools/lint_ratchet.py --check",
+      "result": "PASS_3014_RUFF_FINDINGS_AND_2186_UNFORMATTED_FILES_MATCH_BASELINE"
+    },
+    {
+      "command": "ruff check and ruff format --check for all seven concurrent sphere-drag Python files",
+      "result": "PASS_LOCAL_RUFF_0_15_0"
+    },
+    {
+      "command": "normalized AST comparison excluding imports and normalizing the unused json.load assignment to an equivalent expression",
+      "result": "PASS_ALL_SEVEN_FILES_IDENTICAL"
+    },
+    {
+      "command": "PYTHONPATH=/tmp/ta-deps:$PYTHONPATH python -m pytest -q tests/test_poiseuille_canonical_location.py",
+      "result": "PASS_3_OF_3_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "focused collection of the two new sphere-drag test modules",
+      "result": "BLOCKED_LOCAL_ENVIRONMENT_MISSING_TORCH; NOT_COUNTED_AS_PASS_OR_SCIENTIFIC_VALIDATION"
+    },
+    {
+      "command": "python tools/check_repository_layout.py after rebasing onto a30d9f1146efb879051e223faa173641c2ae9b08",
+      "result": "PASS_20798_CANDIDATE_PATHS"
+    },
+    {
+      "command": "python tools/check_source_authority.py after rebasing onto a30d9f1146efb879051e223faa173641c2ae9b08",
+      "result": "PASS_ZERO_ACTIVE_REFERENCES"
+    },
+    {
+      "command": "python tools/lint_ratchet.py --check",
+      "result": "PASS_3011_RUFF_FINDINGS_AND_2186_UNFORMATTED_FILES_MATCH_BASELINE; 3_FEWER_FINDINGS_THAN_MAIN_BASELINE"
+    },
+    {
+      "command": "ruff check and ruff format --check for the nine unanchored Poisson/compressible Python recovery files",
+      "result": "PASS_LOCAL_RUFF_0_15_0"
+    },
+    {
+      "command": "python -m compileall -q for the Poisson/compressible recovery files",
+      "result": "PASS_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "PYTHONPATH=/tmp/ta-deps:$PYTHONPATH python -m pytest -q tests/test_poisson_mms_2d.py",
+      "result": "PASS_11_OF_11_LOCAL_PYTHON_3_12_AFTER_RESTORING_MISSING_CONVERGENCE_FIGURE"
+    },
+    {
+      "command": "PYTHONPATH=/tmp/ta-deps:$PYTHONPATH python -m pytest -q tests/test_poiseuille_canonical_location.py",
+      "result": "PASS_3_OF_3_LOCAL_PYTHON_3_12_AFTER_LATEST_REBASE"
+    },
+    {
+      "command": "PYTHONPATH=/tmp/ta-deps:$PYTHONPATH python -m pytest -q tests/test_compressible_sod_expansion_sphere.py",
+      "result": "BLOCKED_DURING_COLLECTION_BY_LOCAL_ENVIRONMENT_MISSING_TORCH_VIA_EXISTING_COMPRESSIBLE_PACKAGE_IMPORT; NOT_COUNTED_AS_PASS_OR_SCIENTIFIC_VALIDATION"
+    },
+    {
+      "command": "normalized executable AST comparison for the nine Poisson/compressible Python recovery files",
+      "result": "PASS_ALL_NINE_AFTER_DOCUMENTED_IMPORT_DOCSTRING_UNUSED_TARGET_AND_RUNTIME_IDENTIFIER_NORMALIZATION"
+    },
+    {
+      "command": "python tests/test_m33627_root_solver_recovery.py after replacing the banned Poisson runner import",
+      "result": "PASS_4_OF_4_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "python tools/check_repository_layout.py after rebasing onto b5f085aa3bcc2b870716c568af69310e60e7f757",
+      "result": "PASS_20801_CANDIDATE_PATHS"
+    },
+    {
+      "command": "python tools/check_source_authority.py after rebasing onto b5f085aa3bcc2b870716c568af69310e60e7f757",
+      "result": "PASS_ZERO_ACTIVE_REFERENCES"
+    },
+    {
+      "command": "python tools/lint_ratchet.py --check after repairing PR 3711 regressions",
+      "result": "PASS_3011_RUFF_FINDINGS_AND_2186_UNFORMATTED_FILES_MATCH_BASELINE"
+    },
+    {
+      "command": "ruff check and ruff format --check for the Poisson runner and both sliding-mesh recovery files",
+      "result": "PASS_LOCAL_RUFF_0_15_0"
+    },
+    {
+      "command": "python -m compileall -q for the Poisson runner and both sliding-mesh recovery files",
+      "result": "PASS_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "PYTHONPATH=/tmp/ta-deps:$PYTHONPATH python -m pytest -q tests/test_poisson_mms_2d.py tests/test_poiseuille_canonical_location.py",
+      "result": "PASS_14_OF_14_LOCAL_PYTHON_3_12"
+    },
+    {
+      "command": "PYTHONPATH=/tmp/ta-deps:$PYTHONPATH python -m pytest -q tests/test_sliding_mesh_selfpropulsion.py",
+      "result": "BLOCKED_DURING_COLLECTION_BY_LOCAL_ENVIRONMENT_MISSING_TORCH; NOT_COUNTED_AS_PASS_OR_SCIENTIFIC_VALIDATION"
+    },
+    {
+      "command": "normalized executable AST comparison for src/tensorlbm/sliding_mesh_selfpropulsion.py and tests/test_sliding_mesh_selfpropulsion.py",
+      "result": "PASS_BOTH_FILES_AFTER_DOCUMENTED_IMPORT_DOCSTRING_AND_UNUSED_TARGET_NORMALIZATION"
+    }
+  ]
+}

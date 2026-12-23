@@ -9,6 +9,7 @@ fresh recomputation and with solver.py's sha256).
 Note: ``solver.solve`` returns interior points only (n x n); the Dirichlet
 data lives in ``solver._boundary`` on the full (n+2) x (n+2) grid.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -55,7 +56,9 @@ def _discrete_laplacian(solver, n: int) -> np.ndarray:
     x, y = _full_grid(n)
     u = solver.analytic(x, y)
     f = solver.rhs(x, y)
-    interior = (4.0 * u[1:-1, 1:-1] - u[:-2, 1:-1] - u[2:, 1:-1] - u[1:-1, :-2] - u[1:-1, 2:]) / h**2
+    interior = (
+        4.0 * u[1:-1, 1:-1] - u[:-2, 1:-1] - u[2:, 1:-1] - u[1:-1, :-2] - u[1:-1, 2:]
+    ) / h**2
     return interior - f[1:-1, 1:-1]
 
 
@@ -83,9 +86,8 @@ def test_solver_discrete_residual(solver):
     inv_h2 = 1.0 / h**2
     # full carries the Dirichlet data, so the stencil on full already
     # includes the boundary contributions: residual = stencil(full) - f.
-    interior = (
-        4.0 * inv_h2 * full[1:-1, 1:-1]
-        - inv_h2 * (full[:-2, 1:-1] + full[2:, 1:-1] + full[1:-1, :-2] + full[1:-1, 2:])
+    interior = 4.0 * inv_h2 * full[1:-1, 1:-1] - inv_h2 * (
+        full[:-2, 1:-1] + full[2:, 1:-1] + full[1:-1, :-2] + full[1:-1, 2:]
     )
     residual = interior - solver.rhs(x, y)[1:-1, 1:-1]
     assert float(np.max(np.abs(residual))) <= 1e-9
@@ -96,9 +98,9 @@ def test_boundary_data(solver):
     x, y = _full_grid(n)
     b = solver._boundary(x, y)
     assert b.shape == (n + 2, n + 2)
-    assert float(np.max(np.abs(b[0, :]))) == 0.0        # left x=0
-    assert float(np.max(np.abs(b[:, 0]))) == 0.0        # bottom y=0
-    assert np.allclose(b[-1, :], 0.1 * x[-1, :] * y[-1, :])   # right x=1
+    assert float(np.max(np.abs(b[0, :]))) == 0.0  # left x=0
+    assert float(np.max(np.abs(b[:, 0]))) == 0.0  # bottom y=0
+    assert np.allclose(b[-1, :], 0.1 * x[-1, :] * y[-1, :])  # right x=1
     assert np.allclose(b[:, -1], 0.1 * x[:, -1] * y[:, -1])  # top y=1
 
 

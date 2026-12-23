@@ -12,19 +12,34 @@ Predeclared gates (fixed before running; no threshold tuning afterwards):
 * G2 observed order 32->64 >= 1.9
 * G3 observed order 64->128 >= 1.9
 """
+
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import sys
 from pathlib import Path
 
 import numpy as np
 
-from solver import analytic, solve
-
 ROOT = Path(__file__).resolve().parent
 GRID_SIZES = (32, 64, 128)
+
+
+def _load_case_solver():
+    """Load this benchmark's colocated solver without a root-level import."""
+    spec = importlib.util.spec_from_file_location("lbm_poisson_mms_solver", ROOT / "solver.py")
+    if spec is None or spec.loader is None:
+        raise ImportError("cannot load the LBM-POISSON-MMS-2D solver")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+_SOLVER = _load_case_solver()
+analytic = _SOLVER.analytic
+solve = _SOLVER.solve
 
 GATE_ERROR_N64 = 1e-3
 GATE_ORDER = 1.9
@@ -34,7 +49,9 @@ def _relative_l2_error(u: np.ndarray, exact: np.ndarray) -> float:
     return float(np.sqrt(np.mean((u - exact) ** 2)) / np.sqrt(np.mean(exact**2)))
 
 
-def _make_figure(errors: list[float], x64: np.ndarray, y64: np.ndarray, u64: np.ndarray, err64: np.ndarray) -> None:
+def _make_figure(
+    errors: list[float], x64: np.ndarray, y64: np.ndarray, u64: np.ndarray, err64: np.ndarray
+) -> None:
     import matplotlib
 
     matplotlib.use("Agg")
@@ -127,7 +144,13 @@ def main() -> int:
     }
     (ROOT / "verdict.json").write_text(json.dumps(verdict, indent=2) + "\n", encoding="utf-8")
 
-    _make_figure(errors, arrays["x_64"], arrays["y_64"], arrays["u_64"], arrays["u_64"] - analytic(arrays["x_64"], arrays["y_64"]))
+    _make_figure(
+        errors,
+        arrays["x_64"],
+        arrays["y_64"],
+        arrays["u_64"],
+        arrays["u_64"] - analytic(arrays["x_64"], arrays["y_64"]),
+    )
 
     print(json.dumps({"errors": errors, "orders": orders, "verdict": verdict["verdict"]}, indent=2))
     return 0 if verdict["verdict"] == "PASS" else 1
