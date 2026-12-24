@@ -283,6 +283,7 @@ def collide_mrt(
     s_eps: float = 1.54,
     s_q: float = 1.7,
     tau_field: torch.Tensor | None = None,
+    *, fused: bool = False,
 ) -> torch.Tensor:
     """Multi-relaxation-time (MRT) collision step for D2Q9.
 
@@ -355,6 +356,9 @@ def collide_mrt(
         s_mat[7] = 1.0 / tau_field
         s_mat[8] = 1.0 / tau_field
         rates = s_mat.reshape(9, -1)
+    if fused:
+        from ._collision_primitives import mrt_relaxation_matrix, mrt_relax_fused
+        return mrt_relax_fused(f, feq, mrt_relaxation_matrix(matrix, matrix_inv, rates))
     return mrt_relax(f, feq, matrix, matrix_inv, rates)
 
 
