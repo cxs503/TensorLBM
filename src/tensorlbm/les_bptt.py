@@ -60,7 +60,8 @@ from typing import Iterable, Sequence
 import torch
 import torch.nn.functional as F
 
-from .d2q9 import C, OPPOSITE, W_EXACT
+from .d2q9 import C, OPPOSITE, W_EXACT, macroscopic
+from .d2q9 import equilibrium as shared_equilibrium
 
 __all__ = [
     "D2Q9_C",
@@ -134,20 +135,13 @@ def _tables(dtype: torch.dtype, device: torch.device):
 
 def density_velocity(f: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
     """Moments of a ``[B, 9, H, W]`` distribution (``Cs = 1``)."""
-    c, _, _, _, _ = _tables(f.dtype, f.device)
-    rho = f.sum(dim=1, keepdim=True)
-    vel = (f.unsqueeze(2) * c.view(1, 9, 2, 1, 1)).sum(dim=1)
-    return rho, vel / rho
+    rho, ux, uy = macroscopic(f, density_floor=None)
+    return rho.unsqueeze(1), torch.stack((ux, uy), dim=1)
 
 
 def equilibrium(rho: torch.Tensor, vel: torch.Tensor) -> torch.Tensor:
     """Second-order Maxwell-Boltzmann equilibrium, ``[B, 9, H, W]``."""
-    c, w, _, _, _ = _tables(rho.dtype, rho.device)
-    cu = (vel.unsqueeze(1) * c.view(1, 9, 2, 1, 1)).sum(dim=2)  # [B,9,H,W]
-    usq = (vel * vel).sum(dim=1, keepdim=True)
-    return w.view(1, 9, 1, 1) * rho * (
-        1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * usq
-    )
+    return shared_equilibrium(rho.squeeze(1), vel[:, 0], vel[:, 1])
 
 
 def les_relaxation_time(
