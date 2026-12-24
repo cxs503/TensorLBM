@@ -92,7 +92,7 @@ from dataclasses import dataclass
 import torch
 
 from .d2q9 import C, OPPOSITE, W_EXACT, equilibrium, macroscopic
-from .solver import collide_bgk_with_moments, stream as stream_periodic
+from .solver import collide_bgk_with_moments, stream as stream_periodic, stream_with_boundary
 
 CX: tuple[int, ...] = tuple(C[:, 0].tolist())
 CY: tuple[int, ...] = tuple(C[:, 1].tolist())
@@ -272,11 +272,14 @@ class DiffChannel2D:
             femit = fpost
         if body_force:
             femit = femit + 3.0 * self._w9 * rho.unsqueeze(0) * (self._cx9 * body_force)
-        fs = stream(femit)
-        vals = femit[self._opp] + self.wall_kick(rho, uw) * geom.move9
-        fnew = torch.where(geom.links9, vals, fs) * geom.fluid
-        if not self.periodic_x:
-            fnew = self._inlet_outlet(fnew, u0, alpha)
+        def apply_boundary(fs, post):
+            vals = post[self._opp] + self.wall_kick(rho, uw) * geom.move9
+            fnew = torch.where(geom.links9, vals, fs) * geom.fluid
+            if not self.periodic_x:
+                fnew = self._inlet_outlet(fnew, u0, alpha)
+            return fnew
+
+        fnew = stream_with_boundary(femit, streaming=stream, boundary=apply_boundary)
         return fnew, femit, rho
 
     def wall_kick(self, rho: torch.Tensor, uw=(0.0, 0.0)) -> torch.Tensor:
