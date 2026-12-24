@@ -7,7 +7,7 @@ from typing import Any, Union
 
 import torch
 
-from ._collision_primitives import trt_relax, regularized_relax
+from ._collision_primitives import trt_relax, regularized_relax, mrt_relax
 
 from ._lattice3d_primitives import bgk_3d, roll_stream_3d
 
@@ -208,16 +208,8 @@ def collide_mrt3d(
     s_nu = 1.0 / tau
     s_vec = _mrt3d_s_vec(s_e, s_eps, s_q, s_pi, s_nu, dtype=f.dtype, device=device)
 
-    nz, ny, nx = f.shape[1], f.shape[2], f.shape[3]
-    f_flat = f.reshape(19, -1)
-    rho, ux, uy, uz = macroscopic3d(f)
-    feq = equilibrium3d(rho, ux, uy, uz)
-    feq_flat = feq.reshape(19, -1)
-
-    moments = matrix @ f_flat
-    moments_eq = matrix @ feq_flat
-    moments_star = moments - s_vec.unsqueeze(1) * (moments - moments_eq)
-    return (matrix_inv @ moments_star).reshape(19, nz, ny, nx)
+    feq = equilibrium3d(*macroscopic3d(f))
+    return mrt_relax(f, feq, matrix, matrix_inv, s_vec.unsqueeze(1))
 
 
 def collide_mrt3d_low_memory(
