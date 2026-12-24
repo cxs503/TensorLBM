@@ -42,6 +42,7 @@ from .autograd_path import InletSpec, OutletSpec, WallSpec, apply_boundaries
 from .d3q19 import C as C3D
 from .d3q19 import equilibrium3d
 from .soft_geometry import SoftGeometry
+from .mixed_ad import mixed_mm
 
 __all__ = [
     "C",
@@ -234,7 +235,7 @@ def kernels(
 # collision
 # --------------------------------------------------------------------------- #
 def collide_gemm(
-    f: torch.Tensor, P: torch.Tensor, M: torch.Tensor, *, split: bool = False
+    f: torch.Tensor, P: torch.Tensor, M: torch.Tensor, *, split: bool = False, backward_precision: str = "float64"
 ) -> torch.Tensor:
     """BGK collision of ``(19, nz, ny, nx)`` populations as GEMMs (functional, autograd-clean).
 
@@ -246,13 +247,13 @@ def collide_gemm(
     """
     q = f.shape[0]
     f2 = f.reshape(q, -1)
-    rho_j = torch.mm(P, f2)  # (4, N)
+    rho_j = mixed_mm(P, f2, backward_precision)  # (4, N)
     jx, jy, jz = rho_j[1], rho_j[2], rho_j[3]
     k = torch.stack([jx * jx, jy * jy, jz * jz, jx * jy, jx * jz, jy * jz]) / rho_j[0]
     if split:
-        f_col = f2 * M[0, 0] + torch.mm(M[:, 19:23], rho_j) + torch.mm(M[:, 23:], k)
+        f_col = f2 * M[0, 0] + mixed_mm(M[:, 19:23], rho_j, backward_precision) + mixed_mm(M[:, 23:], k, backward_precision)
     else:
-        f_col = torch.mm(M, torch.cat([f2, rho_j, k]))
+        f_col = mixed_mm(M, torch.cat([f2, rho_j, k]), backward_precision)
     return f_col.reshape(f.shape)
 
 
@@ -695,6 +696,7 @@ def differentiable_step_gemm(
     weight: torch.Tensor | None = None,
     band: BandPlan | str = "auto",
     form: str = "split",
+    backward_precision: str = "float64",
 ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
     """One autograd-clean D3Q19 BGK step in GEMM form — drop-in for :func:`tensorlbm.autograd_path.differentiable_step`.
 
@@ -722,7 +724,7 @@ def differentiable_step_gemm(
     if form not in ("split", "packed"):
         raise ValueError(f"form must be 'split' or 'packed', got {form!r}")
     k = kernels(tau, dtype=f.dtype, device=f.device)
-    f_col = collide_gemm(f, k.P, k.M, split=form == "split")
+    f_col = collide_gemm(f, k.P, k.M, split=form == "split", backward_precision=backward_precision)
     w = None
     if weight is not None:
         w = weight.to(dtype=f.dtype, device=f.device)
