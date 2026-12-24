@@ -53,6 +53,8 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import torch
 
+from ._boundary_primitives import bfl_stationary_links
+
 __all__ = [
     "SphereBFLConfig",
     "SphereBFLSolver",
@@ -548,16 +550,8 @@ class SphereBFLSolver:
         fp_up = fp[bx2, by2, bz2, self.bdir]                    # f_i^* at x - e_i
         fp_opp = fp[self.bx, self.by, self.bz, self.bdir_opp]   # f_opp^* at x
 
-        q = self.bq
-        val_half = 2.0 * q * f_post_b + (1.0 - 2.0 * q) * fp_up
-        val_far = (1.0 / (2.0 * q)) * f_post_b + ((2.0 * q - 1.0) / (2.0 * q)) * fp_opp
-        # thin solid bridges: if the wall-side neighbour is itself solid the
-        # q < 1/2 branch has no valid donor -> fall back to the one-sided branch
-        up_is_solid = self.solid[bx2, by2, bz2]
-        val = torch.where(
-            self.lt_half & ~up_is_solid,
-            val_half,
-            torch.where(up_is_solid, f_post_b, val_far),
+        val = bfl_stationary_links(
+            self.bq, f_post_b, fp_up, fp_opp, self.solid[bx2, by2, bz2]
         )
 
         self.f_new[self.bx, self.by, self.bz, self.bdir_opp] = val
