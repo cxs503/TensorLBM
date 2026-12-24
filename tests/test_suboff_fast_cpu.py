@@ -45,7 +45,8 @@ from tensorlbm.diff_voxelize import (
     DiffParams,
     suboff_component_sdfs,
 )
-from tensorlbm.suboff_fast_cpu import BASE_MULTS, C, SuboffGrid, fluid_weight_slab
+from tensorlbm.gemm_step import C
+from tensorlbm.suboff_fast_cpu import BASE_MULTS, SuboffGrid, fluid_weight_slab
 
 L = 20.0  # 42 x 42 x 120 cells: small enough for CI, the hull resolves (w_min < 0.1)
 U_IN, EPS, RE = 0.06, 0.5, 1000.0

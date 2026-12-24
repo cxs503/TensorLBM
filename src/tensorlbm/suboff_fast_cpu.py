@@ -23,6 +23,10 @@ What makes it fast (the eager chain moves ~3.4 kB/cell/step; this form ~0.6 kB/c
 The fluid weight of a slab is the production SDF -> sigmoid mapping evaluated on the slab's grid
 object (``cz`` shifted by the slab offset), which is bit-for-bit the slab of the full-grid weight.
 
+The lattice tables, GEMM matrices, band plan and per-step kernels are those of
+:mod:`tensorlbm.gemm_step` (the device-independent common module; its autograd form
+``differentiable_step_gemm`` is the differentiable twin of this executor).
+
 Differences to the eager chain are pure floating-point re-association (GEMM summation order):
 ~1e-7 relative after one step, ~1e-6 after 100 steps, force ~1e-6 relative; the process count P
 does not change the result.
@@ -57,39 +61,8 @@ from multiprocessing import shared_memory
 
 import numpy as np
 
-# D3Q19 in the tensorlbm.d3q19.C order: (cx, cy, cz)
-C = [
-    [0, 0, 0],
-    [1, 0, 0],
-    [-1, 0, 0],
-    [0, 1, 0],
-    [0, -1, 0],
-    [0, 0, 1],
-    [0, 0, -1],
-    [1, 1, 0],
-    [-1, -1, 0],
-    [1, -1, 0],
-    [-1, 1, 0],
-    [1, 0, 1],
-    [-1, 0, -1],
-    [1, 0, -1],
-    [-1, 0, 1],
-    [0, 1, 1],
-    [0, -1, -1],
-    [0, 1, -1],
-    [0, -1, 1],
-]
-W = [1.0 / 3.0] + [1.0 / 18.0] * 6 + [1.0 / 36.0] * 12
-_CL = [list(c) for c in C]
-OPP = [_CL.index([-c[0], -c[1], -c[2]]) for c in C]
-FLIP_Y = [_CL.index([c[0], -c[1], c[2]]) for c in C]
-FLIP_Z = [_CL.index([c[0], c[1], -c[2]]) for c in C]
-SHIFTS = [(c[2], c[1], c[0]) for c in C]  # pull shifts (sz, sy, sx) on a (nz, ny, nx) plane
-IN_Y_POS = [q for q in range(19) if C[q][1] == 1]  # unknown (wrapped) at y = 0
-IN_Y_NEG = [q for q in range(19) if C[q][1] == -1]  # unknown at y = ny - 1
-IN_Z_POS = [q for q in range(19) if C[q][2] == 1]  # unknown at z = 0    (halo from rank-1)
-IN_Z_NEG = [q for q in range(19) if C[q][2] == -1]  # unknown at z = nz-1 (halo from rank+1)
-OUTGOING_X = [q for q in range(19) if C[q][0] == -1]  # unknown at the outlet x = nx - 1
+# The lattice tables, the GEMM matrices and the per-step kernels live in tensorlbm.gemm_step (the
+# common, device-independent module); the workers import it after torch.
 BASE_MULTS = {"l_over_d_mult": 1.0, "nose_len_mult": 1.0, "stern_len_mult": 1.0}
 
 
@@ -156,31 +129,8 @@ class SuboffFastConfig:
 
 
 # --------------------------------------------------------------------------- #
-# kernels (numpy only; torch enters in the workers)
+# process placement (numpy only; torch enters in the workers)
 # --------------------------------------------------------------------------- #
-def build_mats(tau: float) -> tuple[np.ndarray, np.ndarray]:
-    """``P`` (4,19): ``[rho, J] = P @ f``;  ``M`` (19,29): ``f_col = M @ [f; rho; J; K]``, ``K_ij = J_i J_j / rho``.
-
-    Exact algebraic form of ``feq = w_q rho (1 + 3 cu + 4.5 cu^2 - 1.5 u^2)`` and
-    ``f_col = f - (f - feq) / tau`` (fp64 build, fp32 result)."""
-    c64 = np.array(C, dtype=np.float64)
-    P = np.vstack([np.ones((1, 19)), c64.T])
-    A = np.zeros((19, 10))
-    for q in range(19):
-        cx, cy, cz = C[q]
-        A[q, 0] = 1.0
-        A[q, 1:4] = 3.0 * np.array([cx, cy, cz], dtype=np.float64)
-        A[q, 4] = 4.5 * cx * cx - 1.5
-        A[q, 5] = 4.5 * cy * cy - 1.5
-        A[q, 6] = 4.5 * cz * cz - 1.5
-        A[q, 7] = 9.0 * cx * cy
-        A[q, 8] = 9.0 * cx * cz
-        A[q, 9] = 9.0 * cy * cz
-        A[q] *= W[q]
-    M = np.hstack([(1.0 - 1.0 / tau) * np.eye(19), A / tau])
-    return P.astype(np.float32), M.astype(np.float32)
-
-
 def numa_cpus(k: int) -> list[int] | None:
     """CPU ids of NUMA node ``k`` (from sysfs) intersected with the current affinity mask."""
     try:
@@ -196,26 +146,6 @@ def numa_cpus(k: int) -> list[int] | None:
             cpus.add(int(part))
     cpus &= os.sched_getaffinity(0)
     return sorted(cpus) or None
-
-
-def _ranges(n: int, s: int) -> list[tuple[tuple[slice, slice], bool]]:
-    """(src, dst, is_wrap) pieces of ``dst[i] = src[i - s]`` with periodic wrap on an axis of length ``n``."""
-    if s == 0:
-        return [((slice(0, n), slice(0, n)), False)]
-    if s > 0:
-        return [((slice(0, n - s), slice(s, n)), False), ((slice(n - s, n), slice(0, s)), True)]
-    return [((slice(-s, n), slice(0, n + s)), False), ((slice(0, -s), slice(n + s, n)), True)]
-
-
-def roll_into(dst, src, s0: int, s1: int, s2: int, wrap0: bool = True) -> None:
-    """``dst = roll(src, (s0, s1, s2), dims=(0, 1, 2))`` without allocation; ``wrap0=False`` leaves the axis-0 wrap piece."""
-    n0, n1, n2 = src.shape
-    for (a0, b0), w0 in _ranges(n0, s0):
-        if w0 and not wrap0:
-            continue
-        for (a1, b1), _ in _ranges(n1, s1):
-            for (a2, b2), _ in _ranges(n2, s2):
-                dst[b0, b1, b2] = src[a0, a1, a2]
 
 
 def fluid_weight_slab(grid: SuboffGrid, mults: dict, eps: float) -> tuple[np.ndarray, float]:
@@ -238,27 +168,6 @@ def fluid_weight_slab(grid: SuboffGrid, mults: dict, eps: float) -> tuple[np.nda
         ratio > 30.0, torch.ones_like(w), torch.where(ratio < -30.0, torch.zeros_like(w), w)
     )
     return w.detach().numpy(), float(params.r_over_l)
-
-
-def feq_const(torch, rho: float, ux: float, uy: float, uz: float):
-    """``tensorlbm.d3q19.equilibrium3d`` on 0-dim inputs: (19, 1, 1, 1), same operation order."""
-    c = torch.tensor(C).view(19, 3)
-    w = torch.tensor(W, dtype=torch.float32).view(19, 1, 1, 1)
-    rho = torch.tensor(rho, dtype=torch.float32)
-    ux, uy, uz = (torch.tensor(v, dtype=torch.float32) for v in (ux, uy, uz))
-    u_sq = ux * ux + uy * uy + uz * uz
-    cu = (
-        c[:, 0].view(19, 1, 1, 1) * ux
-        + c[:, 1].view(19, 1, 1, 1) * uy
-        + c[:, 2].view(19, 1, 1, 1) * uz
-    )
-    return w * rho.unsqueeze(0) * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * u_sq.unsqueeze(0))
-
-
-def dir_sel(torch, idx: list[int]):
-    sel = torch.zeros((19, 1, 1, 1), dtype=torch.bool)
-    sel[idx, 0, 0, 0] = True
-    return sel
 
 
 # --------------------------------------------------------------------------- #
@@ -309,49 +218,38 @@ def _worker(rank, cfg: SuboffFastConfig, barrier, q, names: dict) -> None:
             w = torch.from_numpy(w_np)
         s = 1.0 - w
         if shm_w is not None:
-            np.ndarray((nz, ny, nx), dtype=np.float32, buffer=shm_w.buf)[z0 : z0 + nzl] = w.numpy()
-        # bounding box of the band w < 1 (the soft operators are identities elsewhere)
-        sel = s > 0
-        zi = sel.flatten(1).any(1).nonzero().flatten()
-        bb4 = None
-        nbb = 0
-        if zi.numel():
-            yi = sel.any(2).any(0).nonzero().flatten()
-            xi = sel.any(0).any(0).nonzero().flatten()
-            bb = (
-                slice(int(zi[0]), int(zi[-1]) + 1),
-                slice(int(yi[0]), int(yi[-1]) + 1),
-                slice(int(xi[0]), int(xi[-1]) + 1),
+            np.ndarray((nz, ny, nx), dtype=torch.float32, buffer=shm_w.buf)[z0 : z0 + nzl] = (
+                w.numpy()
             )
-            bb4 = (slice(None),) + bb
-            w_bb = w[bb].contiguous().unsqueeze(0)
-            s_bb = s[bb].contiguous()
-            s_bb3 = s_bb.unsqueeze(0)
-            nbb = int(s_bb.numel())
-        del sel
 
-        # ---- constants, state
-        Pm, Mm = (torch.from_numpy(x) for x in build_mats(cfg.tau))
-        opp_t = torch.tensor(OPP)
-        flip_y, flip_z = torch.tensor(FLIP_Y), torch.tensor(FLIP_Z)
-        sel_ypos, sel_yneg = dir_sel(torch, IN_Y_POS), dir_sel(torch, IN_Y_NEG)
-        sel_zpos, sel_zneg = dir_sel(torch, IN_Z_POS), dir_sel(torch, IN_Z_NEG)
-        sel_out = dir_sel(torch, OUTGOING_X)
-        feq_in = feq_const(torch, cfg.rho0, cfg.u_in, 0.0, 0.0)
-        cxyz = torch.tensor(C, dtype=torch.float32)
+        # ---- constants (the common GEMM module), state
+        from tensorlbm import gemm_step as gs
+        from tensorlbm.autograd_path import InletSpec, OutletSpec, WallSpec
+
+        plan = gs.band_plan(
+            s
+        )  # bounding box of the band w < 1; the soft operators are identities outside
+        nbb = 0 if plan.empty else int(plan.s_bb.numel())
+        ker = gs.kernels(cfg.tau)
+        inlet = InletSpec(ux=cfg.u_in, rho0=cfg.rho0)
+        outlet, walls = OutletSpec(method="copy"), WallSpec(method="free-slip")
+        feq_in = gs.equilibrium_plane(cfg.rho0, cfg.u_in, 0.0, 0.0)
+        close_z = (rank == 0, rank == P - 1)  # the global z faces this slab owns
         F1 = torch.zeros(29, Nl)
         Fo = torch.zeros(29, Nl)
         fpost = torch.empty(19, nzl, ny, nx)
         F1[:19] = feq_in.reshape(
             19, 1
         )  # uniform equilibrium (rho0, u_in, 0, 0): the production initial field
-        if cfg.init == "rest" and bb4 is not None:
+        if cfg.init == "rest" and not plan.empty:
             # Solid interior starts at rest: w feq(u_in) + (1-w) feq(0).  The uniform field leaves the
             # frozen free-stream equilibrium inside the hull, where every node bounces back every step
             # (w = 0), so the probe momentum of the interior flips sign each step and the force shows a
             # period-2 transient that decays the slower the larger the hull is in cells.
-            feq_rest = feq_const(torch, cfg.rho0, 0.0, 0.0, 0.0)
-            F1[:19].view(19, nzl, ny, nx)[bb4] = w_bb * feq_in + (1.0 - w_bb) * feq_rest
+            feq_rest = gs.equilibrium_plane(cfg.rho0, 0.0, 0.0, 0.0)
+            F1[:19].view(19, nzl, ny, nx)[plan.bb4] = (
+                plan.w_bb * feq_in + plan.s_bb.unsqueeze(0) * feq_rest
+            )
         cur, oth = F1, Fo
         hlo = torch.from_numpy(lo_np[rank])
         hhi = torch.from_numpy(hi_np[rank])
@@ -361,67 +259,34 @@ def _worker(rank, cfg: SuboffFastConfig, barrier, q, names: dict) -> None:
             nonlocal cur, oth
             F = cur
             f2, rhoJ, K = F[:19], F[19:23], F[23:29]
-            torch.mm(Pm, f2, out=rhoJ)
-            rho, Jx, Jy, Jz = rhoJ[0], rhoJ[1], rhoJ[2], rhoJ[3]
-            for i, (a, b) in enumerate(
-                ((Jx, Jx), (Jy, Jy), (Jz, Jz), (Jx, Jy), (Jx, Jz), (Jy, Jz))
-            ):
-                torch.mul(a, b, out=K[i])
+            torch.mm(ker.P, f2, out=rhoJ)
+            rho, J = rhoJ[0], rhoJ[1:4]
+            for i, (a, b) in enumerate(gs.K_PAIRS):  # K_ij = J_i J_j / rho
+                torch.mul(J[a], J[b], out=K[i])
                 K[i].div_(rho)
-            fp = torch.mm(Mm, F, out=fpost.view(19, -1)).view(19, nzl, ny, nx)
-            if bb4 is not None:  # soft NoDynamics mix, band only
-                f2v = f2.view(19, nzl, ny, nx)
-                fp[bb4] = w_bb * fp[bb4] + s_bb3 * f2v[bb4]
-            for d in IN_Z_POS:  # halo send: the periodic wrap pieces
+            fp = torch.mm(ker.M, F, out=fpost.view(19, -1)).view(19, nzl, ny, nx)
+            if not plan.empty:  # soft NoDynamics mix, band only
+                gs.soft_mix_into(fp, f2.view(19, nzl, ny, nx), plan)
+            for d in gs.IN_Z_POS:  # halo send: the periodic wrap pieces
                 lo_np[nxt][d] = fp[d, nzl - 1].numpy()
-            for d in IN_Z_NEG:
+            for d in gs.IN_Z_NEG:
                 hi_np[prv][d] = fp[d, 0].numpy()
             barrier.wait()
             out = oth[:19].view(19, nzl, ny, nx)
-            if cfg.stream == "roll":
-                for d in range(19):
-                    sz, sy, sx = SHIFTS[d]
-                    if sz == 0:
-                        out[d] = fp[d] if d == 0 else torch.roll(fp[d], (sy, sx), (1, 2))
-                    elif sz == 1:
-                        out[d] = torch.roll(fp[d], (1, sy, sx), (0, 1, 2))
-                        out[d][0] = torch.roll(hlo[d], (sy, sx), (0, 1))
-                    else:
-                        out[d] = torch.roll(fp[d], (-1, sy, sx), (0, 1, 2))
-                        out[d][nzl - 1] = torch.roll(hhi[d], (sy, sx), (0, 1))
-            else:
-                for d in range(19):
-                    sz, sy, sx = SHIFTS[d]
-                    if sz == 0:
-                        roll_into(out[d], fp[d], 0, sy, sx)
-                    elif sz == 1:
-                        roll_into(out[d], fp[d], 1, sy, sx, wrap0=False)
-                        roll_into(out[d][0:1], hlo[d].unsqueeze(0), 0, sy, sx)
-                    else:
-                        roll_into(out[d], fp[d], -1, sy, sx, wrap0=False)
-                        roll_into(out[d][nzl - 1 : nzl], hhi[d].unsqueeze(0), 0, sy, sx)
-            # ---- boundary phase: walls (y=0, y=ny-1, z=0, z=nz-1) -> inlet -> outlet
-            pl = out[:, :, :1]
-            out[:, :, :1] = torch.where(sel_ypos, pl[flip_y], pl)
-            pl = out[:, :, -1:]
-            out[:, :, -1:] = torch.where(sel_yneg, pl[flip_y], pl)
-            if rank == 0:
-                pl = out[:, :1]
-                out[:, :1] = torch.where(sel_zpos, pl[flip_z], pl)
-            if rank == P - 1:
-                pl = out[:, -1:]
-                out[:, -1:] = torch.where(sel_zneg, pl[flip_z], pl)
-            out[..., :1] = feq_in
-            out[..., -1:] = torch.where(sel_out, out[..., -2:-1], out[..., -1:])
+            gs.stream_into(out, fp, hlo, hhi, mode=cfg.stream)
+            # walls (y=0, y=ny-1, z=0, z=nz-1) -> inlet -> outlet
+            gs.apply_boundaries_(
+                out, inlet=inlet, outlet=outlet, walls=walls, k=ker, close_z=close_z
+            )
             # ---- probe force (post-stream / post-BC / pre-bounce-back) and soft bounce-back, band only
-            if bb4 is not None:
-                fp_np[rank] = (out[bb4] * s_bb).sum(dim=(1, 2, 3)).numpy()
-                out[bb4] = w_bb * out[bb4] + s_bb3 * out[bb4][opp_t]
+            if not plan.empty:
+                fp_np[rank] = gs.band_momentum(out, plan).numpy()
+                gs.soft_bounce_into(out, out, plan, ker.opp)
             else:
                 fp_np[rank] = 0.0
             barrier.wait()
             mom = torch.from_numpy(np.asarray(fp_np.sum(axis=0), dtype=np.float32))
-            f3 = 2.0 * torch.matmul(mom, cxyz)
+            f3 = 2.0 * torch.matmul(mom, ker.c)
             cur, oth = oth, cur
             return float(f3[0]), float(f3[1]), float(f3[2])
 
