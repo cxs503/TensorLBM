@@ -16,7 +16,7 @@ jobs:
       - name: Test audit tools
         run: |
           python -m pip install pytest
-          python -m pytest -q tests/test_audit_kernel_inventory.py tests/test_kernel_inventory_delta.py tests/test_kernel_inventory_summary.py
+          python -m pytest -q tests/test_audit_kernel_inventory.py tests/test_kernel_inventory_delta.py tests/test_kernel_inventory_summary.py tests/test_kernel_normalized_inventory.py
       - name: Compare base and candidate
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

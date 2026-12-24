@@ -29,6 +29,7 @@ def summarize(report):
         "files_scanned": report["files_scanned"],
         "candidate_functions": len(rows),
         "exact_duplicate_groups": len(groups),
+        "normalized_clone_candidate_groups": len(report.get("normalized_body_groups", [])),
         "exact_duplicate_members": len(duplicate_members),
         "direct_named_shared_callers": len(callers),
         "shared_call_sites_by_name": dict(sorted(calls.items())),
