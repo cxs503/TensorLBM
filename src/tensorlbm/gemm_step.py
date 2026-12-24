@@ -101,18 +101,11 @@ K_PAIRS: tuple[tuple[int, int], ...] = (
 # --------------------------------------------------------------------------- #
 def _equilibrium_matrix_np() -> np.ndarray:
     """``A`` (19,10): ``feq = A @ [rho; J; K]``, ``K_ij = J_i J_j / rho`` (fp64)."""
-    A = np.zeros((19, 10))
-    for q, (cx, cy, cz) in enumerate(C):
-        A[q, 0] = 1.0
-        A[q, 1:4] = 3.0 * np.array([cx, cy, cz], dtype=np.float64)
-        A[q, 4] = 4.5 * cx * cx - 1.5
-        A[q, 5] = 4.5 * cy * cy - 1.5
-        A[q, 6] = 4.5 * cz * cz - 1.5
-        A[q, 7] = 9.0 * cx * cy
-        A[q, 8] = 9.0 * cx * cz
-        A[q, 9] = 9.0 * cy * cz
-        A[q] *= W[q]
-    return A
+    from .gemm_collision import _matrices
+
+    _, a = _matrices("D3Q19", "cpu", torch.float64)
+    return a.numpy().copy()
+
 
 
 def build_mats(tau: float, dtype=np.float32) -> tuple[np.ndarray, np.ndarray]:
@@ -120,7 +113,10 @@ def build_mats(tau: float, dtype=np.float32) -> tuple[np.ndarray, np.ndarray]:
 
     The exact algebraic form of ``f_col = f - (f - feq) / tau`` with the equilibrium above;
     *dtype* is the NumPy dtype of the result (fp32 by default, fp64 for fp64 runs)."""
-    P = np.vstack([np.ones((1, 19)), np.array(C, dtype=np.float64).T])
+    from .gemm_collision import _matrices
+
+    p, _ = _matrices("D3Q19", "cpu", torch.float64)
+    P = p.numpy()
     M = np.hstack([(1.0 - 1.0 / tau) * np.eye(19), _equilibrium_matrix_np() / tau])
     return P.astype(dtype), M.astype(dtype)
 
