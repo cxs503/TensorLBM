@@ -7,6 +7,8 @@ from typing import Any, Union
 
 import torch
 
+from ._collision_primitives import trt_relax
+
 from ._lattice3d_primitives import bgk_3d, roll_stream_3d
 
 from .d3q19 import OPPOSITE as _OPPOSITE_3D
@@ -560,15 +562,7 @@ def collide_trt3d(
     rho, ux, uy, uz = macroscopic3d(f)
     feq = equilibrium3d(rho, ux, uy, uz)
 
-    tau_minus = 0.5 + lambda_trt / (tau_plus - 0.5)
-
-    opp = _OPPOSITE_3D.to(f.device)
-    f_plus = 0.5 * (f + f[opp])
-    f_minus = 0.5 * (f - f[opp])
-    feq_plus = 0.5 * (feq + feq[opp])
-    feq_minus = 0.5 * (feq - feq[opp])
-
-    return f - (f_plus - feq_plus) / tau_plus - (f_minus - feq_minus) / tau_minus
+    return trt_relax(f, feq, _OPPOSITE_3D, tau_plus, lambda_trt)
 
 
 from .registry import capability
