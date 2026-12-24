@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Test runner for LBM-MCMP-POISEUILLE-M5 with the viscous_fixed patch.
+Common-module rerun of LBM-MCMP-POISEUILLE-M5.
 
-Applies the monkey-patch and runs the simulation with u_eq="viscous_fixed".
+Historical viscous_fixed patch is not a production solver capability.
 """
 
 import argparse
@@ -10,18 +10,8 @@ import json
 import os
 import sys
 
-# Apply the patch BEFORE importing the simulation code
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "src"))
-
-# Apply patch
-import importlib.util
-
-spec = importlib.util.spec_from_file_location(
-    "patch_collide", os.path.join(HERE, "patch_collide.py")
-)
-patch_mod = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(patch_mod)
 
 from benchmarks.verified.mcmp_stratified_poiseuille.analytic import (
     layer_viscosities,
@@ -76,11 +66,11 @@ def main():
     ap.add_argument("--tau-lower", type=float, default=1.0)
     ap.add_argument("--rho-heavy", type=float, default=0.7)
     ap.add_argument("--rho-light", type=float, default=0.3)
-    ap.add_argument("--u-eq", default="viscous_fixed")
+    ap.add_argument("--u-eq", choices=("self", "mixture", "viscous"), default="viscous")
     ap.add_argument("--force-scheme", default="guo")
     ap.add_argument(
         "--out",
-        default=os.path.join(HERE, "..", "..", "..", "runs", "mcmp_poiseuille_m5_fixed.json"),
+        default=os.path.join(HERE, "..", "..", "..", "runs", "mcmp_poiseuille_m5_common.json"),
     )
     args = ap.parse_args()
 
@@ -127,6 +117,7 @@ def main():
 
     out = {
         "case": "LBM-MCMP-POISEUILLE-M5",
+        "solver_route": "unpatched_common_module",
         "config": {
             "M": args.M,
             "ny": ny,
