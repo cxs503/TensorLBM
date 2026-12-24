@@ -23,7 +23,7 @@ from typing import Any
 
 import torch
 
-from ._collision_primitives import trt_relax, regularized_relax
+from ._collision_primitives import trt_relax, regularized_relax, mrt_relax
 
 from ._lattice3d_primitives import bgk_3d, roll_stream_3d
 
@@ -732,16 +732,8 @@ def collide_mrt27(
     else:
         s_vec = torch.tensor(head + qblock + tail, dtype=f.dtype, device=device)
 
-    nz, ny, nx = f.shape[1], f.shape[2], f.shape[3]
-    f_flat = f.reshape(27, -1)
-    rho, ux, uy, uz = macroscopic27(f)
-    feq = equilibrium27(rho, ux, uy, uz)
-    feq_flat = feq.reshape(27, -1)
-
-    moments = matrix @ f_flat
-    moments_eq = matrix @ feq_flat
-    moments_star = moments - s_vec.unsqueeze(1) * (moments - moments_eq)
-    return (matrix_inv @ moments_star).reshape(27, nz, ny, nx)
+    feq = equilibrium27(*macroscopic27(f))
+    return mrt_relax(f, feq, matrix, matrix_inv, s_vec.unsqueeze(1))
 
 
 def correct_mass27(f: torch.Tensor, target_mass: float) -> torch.Tensor:
