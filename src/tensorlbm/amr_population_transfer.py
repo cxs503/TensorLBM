@@ -141,3 +141,28 @@ def rescale_nonequilibrium(
 
 
 __all__ = ["regularize_nonequilibrium_second_order", "rescale_nonequilibrium"]
+
+
+def rescale_nonequilibrium_d2q9(f, *, tau_source, tau_target, spatial_ratio,
+                                 regularize=False):
+    """D2Q9 pre-collision transfer under acoustic scaling, shape (9,...).
+
+    Reuse common lattice equilibrium and Hermite projection; preserve
+    density and momentum to working precision. No positivity clipping.
+    """
+    from .d2q9 import equilibrium, macroscopic
+    from .gemm_collision import _hermite_matrices, restore_collision_moments
+    if f.ndim<2 or f.shape[0]!=9 or not f.is_floating_point():
+        raise ValueError("expected floating D2Q9 populations")
+    if not all(math.isfinite(v) and v>0 for v in (tau_source,tau_target,spatial_ratio)):
+        raise ValueError("invalid transfer scale")
+    shape=f.shape
+    field=f.reshape(9,1,-1)
+    rho,ux,uy=macroscopic(field)
+    eq=equilibrium(rho,ux,uy).reshape(shape)
+    neq=f-eq
+    if regularize:
+        h,b=_hermite_matrices("D2Q9",str(f.device),f.dtype)
+        neq=(b@(h@neq.reshape(9,-1))).reshape(shape)
+    candidate=eq+(tau_target/(spatial_ratio*tau_source))*neq
+    return restore_collision_moments(field,candidate.reshape_as(field),lattice="D2Q9").reshape(shape)
