@@ -116,7 +116,7 @@ torch.set_num_threads(32)
 from tensorlbm.boundaries import bounce_back_cells  # noqa: E402
 from tensorlbm.d2q9 import equilibrium, macroscopic  # noqa: E402
 from tensorlbm.multiphase import collide_sc_single_component, psi_exp  # noqa: E402
-from tensorlbm.solver import stream  # noqa: E402
+from tensorlbm.solver import advance_populations, stream  # noqa: E402
 
 
 def psi_sqrt(rho: torch.Tensor) -> torch.Tensor:
@@ -253,8 +253,8 @@ def run_case(
     sqrt_2geff_a = math.sqrt(2.0 * g_eff / a)
     sqrt_ga = math.sqrt(g / a)  # legacy code axis, annotation only
 
-    def _step(f):
-        f = collide_sc_single_component(
+    def collision(f):
+        return collide_sc_single_component(
             f,
             G=G_LIB,
             tau=TAU,
@@ -265,9 +265,11 @@ def run_case(
             forcing=FORCING,
             scheme=FORCE_SCHEME,
         )
-        f = stream(f)
-        f = bounce_back_cells(f, wall)
-        return f
+    def _step(f):
+        return advance_populations(
+            f, collision=collision, streaming=stream,
+            boundary=lambda streamed, post: bounce_back_cells(streamed, wall),
+        )
 
     step_fn = route_step(_step, compile_mode, name=f"dam_break_sc[a={a:.0f}]")
 
