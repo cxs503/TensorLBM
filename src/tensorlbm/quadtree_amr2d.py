@@ -19,7 +19,7 @@ class Leaf:
 
 
 def build_quadtree(nx,ny,max_depth,refine,*,max_leaves=2_000_000):
-    """Refine selected leaves only, then enforce face-neighbor 2:1 balance.
+    """Refine selected leaves only, then enforce face and corner 2:1 balance.
 
     Coordinates in root cell units. max_depth excludes root.
     The predicate receives a Leaf; no dense finest-grid allocation.
@@ -53,7 +53,9 @@ def build_quadtree(nx,ny,max_depth,refine,*,max_leaves=2_000_000):
         for cell in leaves:
             x0,y0,x1,y1=cell.bounds()
             xm,ym=(x0+x1)/2,(y0+y1)/2
-            for x,y in ((x0-eps,ym),(x1+eps,ym),(xm,y0-eps),(xm,y1+eps)):
+            for x,y in ((x0-eps,ym),(x1+eps,ym),(xm,y0-eps),(xm,y1+eps),
+                        (x0-eps,y0-eps),(x0-eps,y1+eps),
+                        (x1+eps,y0-eps),(x1+eps,y1+eps)):
                 other=locate(x,y)
                 if other is not None and cell.level-other.level>1:
                     split.add(other)
@@ -72,3 +74,26 @@ def topology_cost(leaves):
     return dict(active_leaves=len(leaves),per_level=dict(sorted(counts.items())),
                 root_step_leaf_updates=sum(n*2**l for l,n in counts.items()),
                 covered_area=sum(n*4.0**(-l) for l,n in counts.items()))
+
+
+def circle_refinement(centre,radius,*,wall_depth,wake_depth,wake_length,wake_half_width,wall_cells=3):
+    """Geometry-only local refinement predicate, in root cell units.
+
+    Refine boxes intersecting a level-dependent narrow wall band or a
+    downstream wake corridor. No flow-based error claim.
+    """
+    if radius<=0 or min(wake_length,wake_half_width,wall_cells)<=0 or not 0<=wake_depth<=wall_depth:
+        raise ValueError("invalid circle refinement parameters")
+    cx,cy=centre
+    def refine(cell):
+        x0,y0,x1,y1=cell.bounds()
+        dx=max(x0-cx,0,cx-x1)
+        dy=max(y0-cy,0,cy-y1)
+        rmin=math.hypot(dx,dy)
+        rmax=max(math.hypot(x-cx,y-cy) for x in (x0,x1) for y in (y0,y1))
+        band=wall_cells*2.0**(-cell.level)
+        wall=cell.level<wall_depth and rmin<=radius+band and rmax>=radius-band
+        wake=(cell.level<wake_depth and x1>=cx+radius and x0<=cx+radius+wake_length
+              and y1>=cy-wake_half_width and y0<=cy+wake_half_width)
+        return wall or wake
+    return refine
