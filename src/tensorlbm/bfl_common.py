@@ -1247,12 +1247,7 @@ def bfl_bounce_back_sparse(
     q = links.link_q.to(dtype=f.dtype)
     lin = q < 0.5
 
-    # Same expressions/association as bfl_bounce_back_common.
-    f_bc_lin = 2.0 * q * fp_d + (1.0 - 2.0 * q) * fp_up
-    q_safe = torch.where(lin, torch.ones_like(q), q)
-    inv_2q = 1.0 / (2.0 * q_safe)
-    f_bc_quad = fp_d * inv_2q + (2.0 * q_safe - 1.0) * inv_2q * fp_od
-    f_bc = torch.where(lin, f_bc_lin, f_bc_quad)
+    f_bc = bfl_interpolate(q, fp_d, fp_up, fp_od, lin, ~lin, reciprocal=True)
 
     corr = _bfl_links_wall_correction(wall_correction, links)
     if corr is not None:
@@ -1332,13 +1327,7 @@ def bfl_force_ledger_sparse(
         fp_d = fp_flat[d, idx]
         fp_od = fp_flat[od, idx]
         fp_up = fp_flat[d, up]
-        q_safe = torch.where(lin, torch.ones_like(q_cell), q_cell)
-        inv_2q = 1.0 / (2.0 * q_safe)
-        f_bc_stat = torch.where(
-            lin,
-            2.0 * q_cell * fp_d + (1.0 - 2.0 * q_cell) * fp_up,
-            fp_d * inv_2q + (2.0 * q_safe - 1.0) * inv_2q * fp_od,
-        )
+        f_bc_stat = bfl_interpolate(q_cell, fp_d, fp_up, fp_od, lin, ~lin, reciprocal=True)
         if corr is not None:
             corr_d = corr[sl]
         else:
