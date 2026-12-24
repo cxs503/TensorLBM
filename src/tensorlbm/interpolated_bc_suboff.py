@@ -208,6 +208,61 @@ def compute_q_suboff(
         Fractional distance q for each (direction, fluid node) pair.
         Non-boundary entries are 0.5.
     """
+    return _compute_q_suboff_lattice(nx, ny, nz, cx, cy, cz, hull_length,
+        hull_type, config, device, n_bisect, solid_mask, velocities=C3D)
+
+
+def _compute_q_suboff_lattice(
+    nx: int,
+    ny: int,
+    nz: int,
+    cx: float,
+    cy: float,
+    cz: float,
+    hull_length: float,
+    hull_type: str = "bare_hull",
+    config: SuboffConfig | None = None,
+    device: torch.device | str = "cpu",
+    n_bisect: int = 10,
+    solid_mask: torch.Tensor | None = None,
+    *, velocities: torch.Tensor,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Compute the BFL fractional-distance field *q* for a SUBOFF hull (D3Q19).
+
+    For every fluid node adjacent to the SUBOFF surface, computes the
+    fractional distance *q ∈ (0, 1]* along each D3Q19 lattice link to the
+    hull surface via bisection ray-marching against the analytical
+    axisymmetric radius profile.
+
+    Parameters
+    ----------
+    nx, ny, nz : int
+        Grid dimensions (x = axial/flow, y = transverse, z = vertical).
+    cx, cy, cz : float
+        Hull axis midpoint (cells).  Same convention as
+        :func:`~tensorlbm.suboff_cad.build_suboff_mask`.
+    hull_length : float
+        Total hull length (lattice units).
+    hull_type : str
+        SUBOFF variant: ``"bare_hull"``, ``"with_sail"``, or ``"full"``.
+    config : SuboffConfig, optional
+        Parametric geometry; uses :class:`SuboffConfig` defaults when *None*.
+    device : torch.device or str
+        PyTorch device.
+    n_bisect : int
+        Number of bisection iterations (10 → ~1/1024 lu precision).
+    solid_mask : torch.Tensor, optional
+        Existing boolean SUBOFF mask with shape ``(nz, ny, nx)``.  Reusing the
+        solver's CAD mask avoids a second full-domain geometry construction.
+
+    Returns
+    -------
+    fluid_boundary_mask : torch.Tensor of bool, shape (Q, nz, ny, nx)
+        True where fluid node (k,j,i) has the hull boundary in direction d.
+    q_field : torch.Tensor of float32, shape (Q, nz, ny, nx)
+        Fractional distance q for each (direction, fluid node) pair.
+        Non-boundary entries are 0.5.
+    """
     if isinstance(device, str):
         device = torch.device(device)
     if config is None:
@@ -216,7 +271,8 @@ def compute_q_suboff(
     radius = config.r_over_l * hull_length
     x_bow = cx - hull_length / 2.0
 
-    c = C3D.to(device)  # (19, 3)
+    c = velocities.to(device)
+    Q = c.shape[0]
 
     # ---- Build solid mask once (on device) ----
     if solid_mask is None:
@@ -242,18 +298,18 @@ def compute_q_suboff(
         solid = solid_mask.to(device=device)
 
     fluid_boundary_mask = torch.zeros(
-        (19, nz, ny, nx),
+        (Q, nz, ny, nx),
         dtype=torch.bool,
         device=device,
     )
     q_field = torch.full(
-        (19, nz, ny, nx),
+        (Q, nz, ny, nx),
         0.5,
         dtype=torch.float32,
         device=device,
     )
 
-    for d in range(19):
+    for d in range(Q):
         dcx = float(c[d, 0].item())
         dcy = float(c[d, 1].item())
         dcz = float(c[d, 2].item())
