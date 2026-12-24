@@ -10,11 +10,13 @@ fluid weight.  Pinned:
 * the fast solver agrees with the production chain: state and drag relative differences
   below 1e-5 after 1 and 3 steps (the only differences are GEMM summation-order round-off);
 * the process count does not change the result (P = 1, 2, 3 within 1e-6);
+* ``--init rest`` (solid interior at rest) matches the production chain started from the same
+  blended field, and its first-step force is below the uniform one (the uniform field carries frozen
+  free-stream momentum inside the hull, which is what the option removes);
 * the CLI runs as a module and writes the declared outputs.
 
-The solver is always run in a subprocess: its workers are forked before torch is ever
-imported in the parent, which is part of the design (BLAS thread counts and NUMA pinning
-are set up before the import).
+The solver is always run in a subprocess: the driver never imports torch and the workers are spawned
+and pinned before they import it (BLAS thread counts and NUMA affinity are set up first).
 """
 
 from __future__ import annotations
@@ -75,18 +77,25 @@ def _production_weight(grid: SuboffGrid) -> torch.Tensor:
     ).detach()
 
 
-def _reference(grid: SuboffGrid, w: torch.Tensor, steps: int) -> tuple[np.ndarray, np.ndarray]:
-    """Production chain: uniform equilibrium initial field, ``steps`` x (differentiable_step + obstacle_force)."""
+def _initial_field(grid: SuboffGrid, w: torch.Tensor, init: str) -> torch.Tensor:
+    """Production uniform field, or for ``init="rest"`` the band at ``w feq(u_in) + (1-w) feq(0)``."""
+    nz, ny, nx = grid.nz, grid.ny, grid.nx
+    shape = (nz, ny, nx)
+    rho, zero = torch.full(shape, 1.0), torch.zeros(shape)
+    f = equilibrium3d(rho, torch.full(shape, U_IN), zero, zero)
+    if init == "rest":
+        f = w * f + (1.0 - w) * equilibrium3d(rho, zero, zero, zero)
+    return f
+
+
+def _reference(
+    grid: SuboffGrid, w: torch.Tensor, steps: int, init: str = "uniform"
+) -> tuple[np.ndarray, np.ndarray]:
+    """Production chain: ``steps`` x (differentiable_step + obstacle_force) from the ``init`` field."""
     soft = _FixedWeight(w)
     inlet = InletSpec(ux=U_IN, uy=0.0, uz=0.0, rho0=1.0, method="equilibrium")
     outlet, walls = OutletSpec(method="copy"), WallSpec(method="free-slip")
-    nz, ny, nx = grid.nz, grid.ny, grid.nx
-    f = equilibrium3d(
-        torch.full((nz, ny, nx), 1.0),
-        torch.full((nz, ny, nx), U_IN),
-        torch.zeros(nz, ny, nx),
-        torch.zeros(nz, ny, nx),
-    )
+    f = _initial_field(grid, w, init)
     tau = 0.5 + 3.0 * U_IN * grid.L / RE
     hist = []
     with torch.no_grad():
@@ -98,12 +107,15 @@ def _reference(grid: SuboffGrid, w: torch.Tensor, steps: int) -> tuple[np.ndarra
     return f.detach().numpy(), np.array(hist)
 
 
-def _run_fast(tmp, P: int, steps: int) -> tuple[dict, np.ndarray, np.ndarray]:
+def _run_fast(
+    tmp, P: int, steps: int, init: str = "uniform"
+) -> tuple[dict, np.ndarray, np.ndarray]:
     """``python -m tensorlbm.suboff_fast_cpu`` in a subprocess; returns (summary, final state, fx history)."""
     env = dict(os.environ)
     pkg_root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
     env["PYTHONPATH"] = pkg_root + os.pathsep + env.get("PYTHONPATH", "")
-    f_file, fx_file = str(tmp / f"f_P{P}.npy"), str(tmp / f"fx_P{P}.txt")
+    name = f"P{P}_{init}"
+    f_file, fx_file = str(tmp / f"f_{name}.npy"), str(tmp / f"fx_{name}.txt")
     cmd = [
         sys.executable,
         "-m",
@@ -124,8 +136,10 @@ def _run_fast(tmp, P: int, steps: int) -> tuple[dict, np.ndarray, np.ndarray]:
         f_file,
         "--fx-file",
         fx_file,
+        "--init",
+        init,
         "--tag",
-        f"P{P}",
+        name,
     ]
     r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=600)
     assert r.returncode == 0, r.stderr[-2000:]
@@ -168,6 +182,7 @@ def test_matches_production_chain(case, tmp_path, steps) -> None:
     grid, w = case
     rec, f_fast, fx_fast = _run_fast(tmp_path, P=1, steps=steps)
     assert rec["grid"] == [grid.nz, grid.ny, grid.nx] and rec["finite"]
+    assert rec["init"] == "uniform"  # the default is the production field
     assert rec["tau"] == pytest.approx(0.5 + 3.0 * U_IN * L / RE, abs=1e-6)
     f_ref, fx_ref = _reference(grid, torch.from_numpy(w), steps)
     assert f_fast.shape == f_ref.shape == (19, grid.nz, grid.ny, grid.nx)
@@ -185,3 +200,15 @@ def test_process_count_does_not_change_the_result(case, tmp_path) -> None:
         assert recP["P"] == P and recP["finite"]
         assert np.abs(fP - f1).max() / np.abs(f1).max() < 1e-6
         assert np.abs(fxP[:, 1:] - fx1[:, 1:]).max() / np.abs(fx1[:, 1]).max() < 1e-6
+
+
+def test_rest_init_matches_reference_and_removes_the_interior_transient(case, tmp_path) -> None:
+    grid, w = case
+    rec_u, _, fx_u = _run_fast(tmp_path, P=1, steps=3)
+    rec_r, f_r, fx_r = _run_fast(tmp_path, P=1, steps=3, init="rest")
+    assert rec_r["init"] == "rest"
+    f_ref, fx_ref = _reference(grid, torch.from_numpy(w), 3, init="rest")
+    assert np.abs(f_r - f_ref).max() / np.abs(f_ref).max() < 1e-5
+    assert fx_r[:, 0].tolist() == [1, 2, 3]
+    assert np.abs(fx_r[:, 1:] - fx_ref).max() / np.abs(fx_ref[:, 0]).max() < 1e-5
+    assert 0.0 < fx_r[0, 1] < fx_u[0, 1]

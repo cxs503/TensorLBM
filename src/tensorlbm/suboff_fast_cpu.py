@@ -31,6 +31,14 @@ CLI (``python -m tensorlbm.suboff_fast_cpu --L 120 --P 16 --steps 20000 --fx-fil
 prints ``FX step=... fx=... fy=... fz=...`` lines, one ``SRES {...}`` summary and ``SDONE``.
 Run ``python -m tensorlbm.suboff_fast_cpu -h`` for the grid/physics knobs.  Grid:
 ``nx = 6L, ny = nz = 2.1L`` (hull centred at ``cx = 2L``), ``tau = 0.5 + 3 u_in L / Re``.
+
+Initial field: ``--init uniform`` (default) is the production field, the free-stream equilibrium
+everywhere.  It leaves that equilibrium frozen inside the hull, where every node bounces back
+every step (``w = 0``), so the interior probe momentum flips sign each step: the force shows a
+period-2 transient whose decay time grows steeply with the hull size in cells (gone within
+~4000 steps at L = 60, still 200x the physical drag after 20000 steps at L = 120).  ``--init rest``
+starts the solid interior at rest (``w feq(u_in) + (1-w) feq(0)``) and removes the transient;
+the two converge to the same drag once the transient has died.
 """
 
 from __future__ import annotations
@@ -128,6 +136,7 @@ class SuboffFastConfig:
     threads: int = 0  # torch threads per rank; 0 = cpus of one NUMA node (pin) or affinity // P
     pin: str = "numa"  # "numa": rank k runs on NUMA node k
     stream: str = "slice"  # "slice" (copy pieces) or "roll" (torch.roll per direction)
+    init: str = "uniform"  # production field; "rest": solid interior starts at rest
     warm: int = 0
     log_every: int = 100
     wfile: str = ""  # .npy (nz, ny, nx) fp32 fluid weight (+ optional .json sidecar with r_over_l)
@@ -334,6 +343,13 @@ def _worker(rank, cfg: SuboffFastConfig, barrier, q, names: dict) -> None:
         F1[:19] = feq_in.reshape(
             19, 1
         )  # uniform equilibrium (rho0, u_in, 0, 0): the production initial field
+        if cfg.init == "rest" and bb4 is not None:
+            # Solid interior starts at rest: w feq(u_in) + (1-w) feq(0).  The uniform field leaves the
+            # frozen free-stream equilibrium inside the hull, where every node bounces back every step
+            # (w = 0), so the probe momentum of the interior flips sign each step and the force shows a
+            # period-2 transient that decays the slower the larger the hull is in cells.
+            feq_rest = feq_const(torch, cfg.rho0, 0.0, 0.0, 0.0)
+            F1[:19].view(19, nzl, ny, nx)[bb4] = w_bb * feq_in + (1.0 - w_bb) * feq_rest
         cur, oth = F1, Fo
         hlo = torch.from_numpy(lo_np[rank])
         hhi = torch.from_numpy(hi_np[rank])
@@ -570,6 +586,7 @@ def run_suboff_fast(cfg: SuboffFastConfig) -> dict:
         "P": P,
         "pin": cfg.pin,
         "stream": cfg.stream,
+        "init": cfg.init,
         "threads": sorted({r[3] for r in res}),
         "cpus": sorted({r[4] for r in res}),
         "nzl": sorted({r[5] for r in res}),
@@ -629,6 +646,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--log-every", type=int, default=100)
     ap.add_argument("--stream", default="slice", choices=["slice", "roll"])
     ap.add_argument(
+        "--init",
+        default="uniform",
+        choices=["uniform", "rest"],
+        help="initial field: uniform free-stream equilibrium (production) or solid interior at rest",
+    )
+    ap.add_argument(
         "--wfile",
         default="",
         help="optional .npy with the full-grid fluid weight (nz, ny, nx) fp32",
@@ -650,6 +673,7 @@ def main(argv: list[str] | None = None) -> int:
         threads=a.threads,
         pin=a.pin,
         stream=a.stream,
+        init=a.init,
         steps=a.steps,
         warm=a.warm,
         log_every=a.log_every,
