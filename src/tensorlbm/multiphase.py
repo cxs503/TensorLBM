@@ -927,6 +927,47 @@ def collide_sc_two_component(
 # ---------------------------------------------------------------------------
 
 
+def collide_sc_two_component_trt(
+    f1: torch.Tensor,
+    f2: torch.Tensor,
+    tau1: float,
+    tau2: float,
+    u_eq: str = "viscous",
+    *, lambda_trt: float = 3.0 / 16.0,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Force-free two-component TRT; momentum weighting uses antisymmetric rates."""
+    if tau1 <= 0.5 or tau2 <= 0.5:
+        raise ValueError("tau must exceed 1/2")
+    def tau_minus(tau):
+        return 0.5 + lambda_trt / (tau - 0.5)
+
+    rho1, ux1, uy1 = macroscopic(f1)
+    rho2, ux2, uy2 = macroscopic(f2)
+    rho1_s = torch.clamp(rho1, min=1e-12)
+    rho2_s = torch.clamp(rho2, min=1e-12)
+
+    if u_eq == "viscous":
+        # viscosity-weighted velocity with τ₋ weights (momentum-conserving)
+        w1 = rho1_s / tau_minus(tau1)
+        w2 = rho2_s / tau_minus(tau2)
+        u_mix_x = (w1 * ux1 + w2 * ux2) / (w1 + w2)
+        u_mix_y = (w1 * uy1 + w2 * uy2) / (w1 + w2)
+    elif u_eq == "mixture":
+        rho_tot = rho1_s + rho2_s
+        u_mix_x = (rho1_s * ux1 + rho2_s * ux2) / rho_tot
+        u_mix_y = (rho1_s * uy1 + rho2_s * uy2) / rho_tot
+    else:
+        raise ValueError(f"u_eq must be 'viscous' or 'mixture', got {u_eq!r}")
+
+    feq1 = equilibrium(rho1, u_mix_x, u_mix_y)
+    feq2 = equilibrium(rho2, u_mix_x, u_mix_y)
+    from .d2q9 import OPPOSITE
+    from ._collision_primitives import trt_relax
+
+    return (trt_relax(f1, feq1, OPPOSITE, tau1, lambda_trt),
+            trt_relax(f2, feq2, OPPOSITE, tau2, lambda_trt))
+
+
 def sc_single_component_force(
     rho: torch.Tensor,
     G: float,
