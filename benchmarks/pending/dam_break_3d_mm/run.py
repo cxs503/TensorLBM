@@ -167,12 +167,13 @@ def run(
         return pts[-1][1]
 
     checks = []
+    T_min_sim = series[0]["T"]
     T_max_sim = series[-1]["T"]
     # Reproduce the historical secondary-series comparison on its archived clock.
     for T_ref in (1.0, 2.0, 2.95):
         X_ref = _interp_table(MM_X, T_ref)
         X_sim = interp("X", T_ref)
-        extrap = T_ref > T_max_sim + 1e-9
+        extrap = T_ref < T_min_sim - 1e-9 or T_ref > T_max_sim + 1e-9
         checks.append(
             {
                 "T": T_ref,
@@ -192,19 +193,21 @@ def run(
             "ref": H_ref_T1,
             "sim": H_sim,
             "err_pct": abs(H_sim - H_ref_T1) / H_ref_T1 * 100.0,
-            "extrapolated": 1.0 > T_max_sim + 1e-9,
+            "extrapolated": 1.0 < T_min_sim - 1e-9 or 1.0 > T_max_sim + 1e-9,
         }
     )
 
     # Only non-extrapolated checkpoints count towards the pass/fail error.
-    valid_errs = [c["err_pct"] for c in checks if not c["extrapolated"]] or [
-        max(c["err_pct"] for c in checks)
-    ]
-    max_err = max(valid_errs)
+    valid_errs = [c["err_pct"] for c in checks if not c["extrapolated"]]
+    max_err = max(valid_errs) if valid_errs else None
+    max_err_label = f"{max_err:.1f}%" if max_err is not None else "not measured"
     final = series[-1]
     result = {
         "case": "dam_break_3d_martin_moyce",
         "status": "PENDING",
+        "physical_validation": False,
+        "reference_geometry_matched": False,
+        "reference_checkpoint_coverage": {"measured": len(valid_errs), "total": len(checks)},
         "reason": "Corner-release geometry has no matched experimental reference here.",
         "module": "tensorlbm.free_surface_lbm (D3Q19, free_surface_step) — env-gated fix levers",
         "lattice": "D3Q19",
@@ -241,7 +244,7 @@ def run(
     )
     print(
         f"[{run_name}] T_max={result['config']['T_max']:.2f} elapsed={elapsed:.1f}s "
-        f"max_err={max_err:.1f}% drift={final['mass_drift_rel']:+.2%} "
+        f"max_err={max_err_label} drift={final['mass_drift_rel']:+.2%} "
         f"iface={iface0}->{final['iface_cells']} X(T=1)~{interp('X', 1.0):.2f}"
     )
     return result
