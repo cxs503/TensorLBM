@@ -47,6 +47,7 @@ from dataclasses import dataclass
 import torch
 
 from .d2q9 import _c_on, _w_for, equilibrium, macroscopic
+from .solver import collide_bgk as shared_bgk
 
 __all__ = [
     "TwoLevelConfig",
@@ -189,10 +190,8 @@ def collide_bgk(
     grid auditable; the residual ``O(F)`` forcing error is negligible for the
     low-Mach regimes used by the capability gate.
     """
-    rho, ux, uy = macroscopic(f)
     fx, fy = (float(force[0]), float(force[1]))
-    eq = equilibrium(rho, ux, uy)
-    out = f - (f - eq) / tau
+    out = shared_bgk(f, tau)
     if fx == 0.0 and fy == 0.0:
         return out
     cx = c[:, 0].view(9, 1, 1)
