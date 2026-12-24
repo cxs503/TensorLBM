@@ -40,3 +40,24 @@ def mrt_relax(f, feq, matrix, matrix_inv, rates):
     moments_eq = matrix @ feq.reshape(q, -1)
     moments_star = moments - rates * (moments - moments_eq)
     return (matrix_inv @ moments_star).reshape(f.shape)
+
+
+def mrt_relaxation_matrix(matrix, matrix_inv, rates):
+    """Build R = M^-1 diag(s) M for spatially uniform relaxation rates.
+
+    Retains autograd for rates; callers may cache only constant matrices.
+    """
+    q = matrix.shape[0]
+    if matrix.shape != (q,q) or matrix_inv.shape != (q,q):
+        raise ValueError("expected square moment matrices")
+    if rates.shape not in ((q,), (q,1)):
+        raise ValueError("fused MRT requires spatially uniform rates")
+    return matrix_inv @ (rates.reshape(q,1) * matrix)
+
+
+def mrt_relax_fused(f, feq, relaxation):
+    """Apply one GEMM to the non-equilibrium populations."""
+    q = f.shape[0]
+    if feq.shape != f.shape or relaxation.shape != (q,q):
+        raise ValueError("incompatible MRT shapes")
+    return (f.reshape(q,-1) - relaxation @ (f-feq).reshape(q,-1)).reshape_as(f)
