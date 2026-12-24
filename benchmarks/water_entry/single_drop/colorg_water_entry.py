@@ -33,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm.boundary.boundaries import bounce_back_cells
 from tensorlbm.color_gradient_two_pdf import (
+    advance_two_pdf,
     colorgradient_two_pdf_step,
     two_pdf_macros,
 )
@@ -111,15 +112,17 @@ def run_water_entry(
     nan_step = None
     max_depth = 0.0
     max_depth_step = 0
-    for step in range(1, steps + 1):
-        f, g = colorgradient_two_pdf_step(
-            f, g,
-            nu_a=nu_a, nu_b=nu_b, A=A, beta=beta,
-            gx=0.0, gy=gy,
-            solid_mask=wall,
+    def collision(f, g):
+        return colorgradient_two_pdf_step(
+            f, g, nu_a=nu_a, nu_b=nu_b, A=A, beta=beta,
+            gx=0.0, gy=gy, solid_mask=wall,
         )
-        f = bounce_back_cells(stream(f), wall)
-        g = bounce_back_cells(stream(g), wall)
+
+    for step in range(1, steps + 1):
+        f, g = advance_two_pdf(
+            f, g, collision=collision, streaming=stream,
+            boundary=lambda pdf: bounce_back_cells(pdf, wall),
+        )
         if not bool(torch.isfinite(f).all() and torch.isfinite(g).all()):
             nan_step = step
             break
@@ -158,6 +161,8 @@ def run_water_entry(
         "ny": ny, "nx": nx,
         "y0": y0, "cy": cy,
         "max_depth_D": max_depth,
+        "penetration_metric_valid": False,
+        "penetration_metric_limitation": "Legacy flattened argmax includes initial pool; not a drop penetration measurement.",
         "max_depth_step": max_depth_step,
         "u_max": spurious_current(f, g),
         "u_max_hist": u_max_hist,

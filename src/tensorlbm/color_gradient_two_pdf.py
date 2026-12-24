@@ -290,6 +290,16 @@ def colorgradient_two_pdf_step(
 # ---------------------------------------------------------------------------
 
 
+def advance_two_pdf(f, g, *, collision, streaming, boundary):
+    """Advance coupled PDFs together, then stream and apply each boundary.
+
+    Collision must return both post-collision PDFs from the same old state.
+    Boundary receives a streamed PDF; no additional reflection is implied.
+    """
+    post_f, post_g = collision(f, g)
+    return boundary(streaming(post_f)), boundary(streaming(post_g))
+
+
 def max_velocity(f: torch.Tensor, g: torch.Tensor) -> float:
     """Maximum ``|u|`` of the mixture over all nodes."""
     rho_a, rho_b, rho, _phi, ux, uy = two_pdf_macros(f, g)
