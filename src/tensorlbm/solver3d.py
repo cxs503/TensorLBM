@@ -400,8 +400,7 @@ def stream3d_cat(f: torch.Tensor) -> torch.Tensor:
     Returns:
         Streamed tensor of the same shape.
     """
-    out = torch.empty_like(f)
-    out[0].copy_(f[0])
+    parts = [f[0]]
     for q in range(1, f.shape[0]):
         sx, sy, sz = _D3Q19_SHIFTS[q]
         d = f[q]
@@ -411,8 +410,10 @@ def stream3d_cat(f: torch.Tensor) -> torch.Tensor:
             d = _rollcat(d, sy, 1)
         if sx:
             d = _rollcat(d, sx, 2)
-        out[q] = d
-    return out
+        parts.append(d)
+    # stacked, not ``out[q] = d`` into a fresh buffer: an in-place assignment is a CopySlices
+    # node whose backward clones the whole (19, nz, ny, nx) gradient (tests/test_stream_autograd.py)
+    return torch.stack(parts, dim=0)
 
 
 # Streaming backend selection.  "cat" (default) is bit-exact to "gather" and

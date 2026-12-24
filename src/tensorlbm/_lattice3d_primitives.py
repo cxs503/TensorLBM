@@ -1,4 +1,6 @@
 """Shared vectorized 3D lattice primitives; direction ordering is caller-owned."""
+from collections.abc import Sequence
+
 import torch
 
 
@@ -29,11 +31,73 @@ def bgk_3d(f, tau, moments, equilibrium):
     return f - (f - equilibrium(*moments(f))) / tau
 
 
+def stream_shift_pieces(
+    shape: tuple[int, int, int], shifts: Sequence[tuple[int, int, int]]
+) -> list[list[tuple[tuple[slice, ...], tuple[slice, ...]]]]:
+    """Index pieces of the periodic pull shift ``out[q] = roll(f[q], shifts[q], (0, 1, 2))``.
+
+    Per direction, a list of ``(dst, src)`` pairs of index-slice triples that partition the
+    direction's spatial extent, so that the shift and its inverse are each one pass of slice copies.
+    """
+    tables = []
+    for shift in shifts:
+        axes = []
+        for ax, s in enumerate(shift):
+            n = shape[ax]
+            if s == 0:
+                axes.append(((slice(None), slice(None)),))
+            elif s > 0:
+                axes.append(((slice(s, n), slice(0, n - s)), (slice(0, s), slice(n - s, n))))
+            else:
+                axes.append(((slice(0, n + s), slice(-s, n)), (slice(n + s, n), slice(0, -s))))
+        pieces = [()]
+        for ax in axes:
+            pieces = [piece + (pair,) for piece in pieces for pair in ax]
+        tables.append([(tuple(d for d, _ in p), tuple(s for _, s in p)) for p in pieces])
+    return tables
+
+
+def _copy_pieces(dst: torch.Tensor, src: torch.Tensor, tables) -> None:
+    for q, pieces in enumerate(tables):
+        for d, s in pieces:
+            dst[(q, *d)].copy_(src[(q, *s)])
+
+
+def _inverse(tables):
+    return [[(s, d) for d, s in pieces] for pieces in tables]
+
+
+class _StreamPermute(torch.autograd.Function):
+    """Periodic streaming as a pure permutation.
+
+    An ``out[q] = ...`` assignment into a fresh buffer is a ``CopySlices`` node whose backward
+    clones the whole ``(Q, nz, ny, nx)`` gradient (61 of them for the slice-piece form of D3Q19).
+    Here the forward is one pass of slice copies and the backward is one pass of the inverse
+    copies: nothing is saved, nothing is cloned, and the backward is itself a permutation, so
+    double backward works.
+    """
+
+    @staticmethod
+    def forward(ctx, f, tables):
+        ctx.tables = _inverse(tables)
+        out = torch.empty_like(f)
+        _copy_pieces(out, f, tables)
+        return out
+
+    @staticmethod
+    def backward(ctx, grad_out):
+        return _StreamPermute.apply(grad_out, ctx.tables), None
+
+
+def stream_permute(f: torch.Tensor, shifts: Sequence[tuple[int, int, int]]) -> torch.Tensor:
+    """Periodic pull streaming ``out[q] = roll(f[q], shifts[q])``; see :class:`_StreamPermute`."""
+    return _StreamPermute.apply(f, stream_shift_pieces(f.shape[1:], shifts))
+
+
 def roll_stream_3d(f, shifts):
-    """Memory-light periodic streaming in caller's direction order."""
-    out = torch.empty_like(f)
-    for q, (sx, sy, sz) in enumerate(shifts):
-        out[q] = f[q] if (sx, sy, sz) == (0, 0, 0) else torch.roll(
-            f[q], shifts=(sz, sy, sx), dims=(0, 1, 2)
-        )
-    return out
+    """Memory-light periodic streaming in caller's direction order ``((sx, sy, sz), ...)``.
+
+    One pass of slice copies forward and one pass of the inverse copies backward (the gradient of a
+    permutation is its inverse) instead of a clone of the whole gradient per assigned direction.
+    """
+    return stream_permute(f, [(sz, sy, sx) for sx, sy, sz in shifts])
