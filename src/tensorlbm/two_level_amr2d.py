@@ -337,6 +337,7 @@ class TwoLevelD2Q9:
         self.time = 0
         self.ledger: dict[str, float] = {}
         self.crossing_ledger: dict[str, float] = {}
+        self.wall_impulse: tuple[float, float] = (0.0, 0.0)
 
     # -- construction helpers -----------------------------------------------
 
@@ -560,6 +561,8 @@ class TwoLevelD2Q9:
         f_c_post = self._collide(f_c_old, cfg.tau_coarse, cfg.force)
         f_c_new = self._stream_coarse(f_c_post)
         coarse_x = self._coarse_crossing(f_c_post)
+        # Observe only the active representation of each wall link.
+        wall_x, wall_y = obstacle_force(f_c_post, self.solid_coarse, self.c, active=~self._interior_mask)
 
         # --- fine advance (ratio sub-steps) --------------------------------
         f_f = self.fine
@@ -571,6 +574,9 @@ class TwoLevelD2Q9:
             f_f = torch.where(ghost_mask, ghost, f_f)
             f_f_post = self._collide(f_f, cfg.tau_fine, cfg.force)
             f_f_post = torch.where(ghost_mask, f_f, f_f_post)  # ghost cells are prescribed
+            fx, fy = obstacle_force(f_f_post, self.solid_fine, self.c, weight=1.0/cfg.ratio**2, active=~self._fine_ghost_mask)
+            wall_x += fx
+            wall_y += fy
             step_x = self._fine_crossing(f_f_post)
             for key, value in step_x.items():
                 fine_x[key] += value
@@ -612,6 +618,7 @@ class TwoLevelD2Q9:
             dpx = -defect_px if cfg.momentum_reflux else 0.0
             dpy = -defect_py if cfg.momentum_reflux else 0.0
             self._apply_reflux(dpx, dpy, rho_before)
+        self.wall_impulse = (wall_x, wall_y)
         self.time += 1
         mass_after, px_after, py_after = self.totals()
         self.ledger = {
@@ -755,6 +762,7 @@ def obstacle_force(
     c: torch.Tensor,
     *,
     weight: float = 1.0,
+    active: torch.Tensor | None = None,
 ) -> tuple[float, float]:
     """Momentum-exchange force on a bounce-back obstacle.
 
@@ -770,6 +778,8 @@ def obstacle_force(
         target_solid = torch.roll(solid_f, shifts=(-dy, -dx), dims=(-2, -1))
         # out-of-domain targets are not part of the obstacle
         hit = (~solid) & (target_solid > 0.5)
+        if active is not None:
+            hit &= active
         contribution = 2.0 * float(f_post[i][hit].sum())
         fx += dx * contribution
         fy += dy * contribution
