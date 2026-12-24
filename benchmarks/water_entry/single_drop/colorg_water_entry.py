@@ -34,11 +34,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 from tensorlbm.boundary.boundaries import bounce_back_cells
 from tensorlbm.color_gradient_two_pdf import (
     advance_two_pdf,
+    advance_tagged_two_pdf,
     colorgradient_two_pdf_step,
     two_pdf_macros,
 )
 from tensorlbm.d2q9 import equilibrium
 from tensorlbm.solver import stream
+from tensorlbm.material_depth import material_penetration
 
 
 def init_water_entry(
@@ -92,6 +94,7 @@ def run_water_entry(
     width: float = 4.0,
     dev: torch.device | None = None,
     sample_every: int = 10,
+    tagged_probe: bool = False,
 ) -> dict:
     """Run a 2-D water-entry probe and measure the penetration depth."""
     if dev is None:
@@ -107,6 +110,17 @@ def run_water_entry(
     wall = torch.zeros((ny, nx), dtype=torch.bool, device=dev)
     wall[-1, :] = True
 
+    tag = None
+    tag_hist = []
+    tag_failure = None
+    if tagged_probe:
+        y = torch.arange(ny, device=dev, dtype=f.dtype).view(ny, 1)
+        x = torch.arange(nx, device=dev, dtype=f.dtype).view(1, nx)
+        # Explicit initial source convention: geometric drop core, above pool.
+        core = ((y-cy)**2 + (x-nx/2+.5)**2 <= (n_cells/2)**2) & (y < y0) & ~wall
+        tag = f * core.unsqueeze(0)
+        tag_hist.append({"step": 0, **material_penetration(tag.sum(0), surface=y0, diameter=n_cells, solid=wall)})
+
     depth_hist = []
     u_max_hist = []
     nan_step = None
@@ -119,13 +133,25 @@ def run_water_entry(
         )
 
     for step in range(1, steps + 1):
-        f, g = advance_two_pdf(
-            f, g, collision=collision, streaming=stream,
-            boundary=lambda pdf: bounce_back_cells(pdf, wall),
-        )
+        if tagged_probe:
+            try:
+                f, g, tag = advance_tagged_two_pdf(
+                    f, g, tag, collision=collision, streaming=stream,
+                    boundary=lambda pdf: bounce_back_cells(pdf, wall),
+                )
+            except ValueError as exc:
+                tag_failure = {"step": step, "reason": str(exc)}
+                break
+        else:
+            f, g = advance_two_pdf(
+                f, g, collision=collision, streaming=stream,
+                boundary=lambda pdf: bounce_back_cells(pdf, wall),
+            )
         if not bool(torch.isfinite(f).all() and torch.isfinite(g).all()):
             nan_step = step
             break
+        if tagged_probe and (step % sample_every == 0 or step == steps):
+            tag_hist.append({"step": step, **material_penetration(tag.sum(0), surface=y0, diameter=n_cells, solid=wall)})
         if step % sample_every == 0:
             rho_a, rho_b, rho, phi, ux, uy = two_pdf_macros(f, g)
             # penetration depth: max row index of the heavy phase below y0
@@ -140,8 +166,10 @@ def run_water_entry(
                     max_depth_step = step
             u_max_hist.append((step, spurious_current(f, g)))
 
-    if nan_step is not None:
+    if tag_failure is not None or nan_step is not None:
         return {
+            "tagged_probe": tagged_probe, "tag_failure": tag_failure,
+            "tag_history": tag_hist, "physical_validation": False,
             "stable": False, "nan_step": nan_step,
             "n_cells": n_cells, "rho_a0": rho_a0, "rho_b0": rho_b0,
             "density_ratio": rho_a0 / rho_b0,
@@ -152,6 +180,11 @@ def run_water_entry(
     rho_a, rho_b, rho, phi, ux, uy = two_pdf_macros(f, g)
     return {
         "stable": True,
+        "tagged_probe": tagged_probe,
+        "tag_history": tag_hist,
+        "tag_failure": None,
+        "physical_validation": False,
+        "tag_metric_definition": "99% quantile of submerged tagged core mass; not calibrated to experiment",
         "nan_step": None,
         "n_cells": n_cells,
         "rho_a0": rho_a0, "rho_b0": rho_b0,
@@ -193,6 +226,7 @@ def main() -> int:
     ap.add_argument("--gap", type=float, default=1.0)
     ap.add_argument("--steps", type=int, default=500)
     ap.add_argument("--width", type=float, default=4.0)
+    ap.add_argument("--tagged-probe", action="store_true")
     ap.add_argument("--out", type=str, default="")
     a = ap.parse_args()
 
@@ -201,13 +235,14 @@ def main() -> int:
     r = run_water_entry(
         a.n_cells, a.rho_a0, a.rho_b0, a.nu_a, a.nu_b,
         a.A, a.beta, a.gy, a.gap, a.steps, a.width, dev,
+        tagged_probe=a.tagged_probe,
     )
     r["wall_s"] = time.perf_counter() - t0
     if a.out:
         Path(a.out).write_text(json.dumps(r, indent=1, default=str))
         print(f"wrote {a.out}")
     print(json.dumps({k: v for k, v in r.items() if k not in ("depth_hist", "u_max_hist")}, indent=1, default=str))
-    return 0
+    return 1 if a.tagged_probe and not r['stable'] else 0
 
 
 if __name__ == "__main__":
