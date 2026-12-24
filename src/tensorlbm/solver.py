@@ -4,6 +4,8 @@ from typing import Any, Callable, cast
 
 import torch
 
+from ._collision_primitives import trt_relax
+
 from .boundaries import (
     apply_antibb_channel_boundaries,
     apply_simple_channel_boundaries,
@@ -553,15 +555,7 @@ def collide_trt(
     rho, ux, uy = macroscopic(f)
     feq = equilibrium(rho, ux, uy)
 
-    tau_minus = 0.5 + lambda_trt / (tau_plus - 0.5)
-
-    opp = OPPOSITE_2D.to(f.device)
-    f_plus = 0.5 * (f + f[opp])
-    f_minus = 0.5 * (f - f[opp])
-    feq_plus = 0.5 * (feq + feq[opp])
-    feq_minus = 0.5 * (feq - feq[opp])
-
-    return f - (f_plus - feq_plus) / tau_plus - (f_minus - feq_minus) / tau_minus
+    return trt_relax(f, feq, OPPOSITE_2D, tau_plus, lambda_trt)
 
 
 def collide_bgk_les(
