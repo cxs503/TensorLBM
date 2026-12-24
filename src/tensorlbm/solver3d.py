@@ -7,6 +7,8 @@ from typing import Any, Union
 
 import torch
 
+from ._lattice3d_primitives import bgk_3d, roll_stream_3d
+
 from .d3q19 import OPPOSITE as _OPPOSITE_3D
 from .d3q19 import (
     C,
@@ -143,9 +145,7 @@ from .registry import capability
 )
 def collide_bgk3d(f: torch.Tensor, tau: float) -> torch.Tensor:
     """Single-relaxation-time BGK collision step for D3Q19."""
-    rho, ux, uy, uz = macroscopic3d(f)
-    feq = equilibrium3d(rho, ux, uy, uz)
-    return f - (f - feq) / tau
+    return bgk_3d(f, tau, macroscopic3d, equilibrium3d)
 
 
 from .registry import capability
@@ -499,11 +499,7 @@ def stream3d_roll(f: torch.Tensor) -> torch.Tensor:
     Returns:
         Streamed tensor of the same shape.
     """
-    out = torch.empty_like(f)
-    for q in range(19):
-        sx, sy, sz = _D3Q19_SHIFTS[q]
-        out[q] = torch.roll(f[q], shifts=(sz, sy, sx), dims=(0, 1, 2))
-    return out
+    return roll_stream_3d(f, _D3Q19_SHIFTS)
 
 
 def correct_mass3d(f: torch.Tensor, target_mass: float) -> torch.Tensor:

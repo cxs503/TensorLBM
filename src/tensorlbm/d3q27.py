@@ -23,6 +23,8 @@ from typing import Any
 
 import torch
 
+from ._lattice3d_primitives import bgk_3d, roll_stream_3d
+
 from ._lattice3d_primitives import equilibrium_3d, moments_3d
 
 # Cache for streaming index tensors keyed by (nz, ny, nx, device_type, device_index)
@@ -442,9 +444,7 @@ def collide_bgk27(f: torch.Tensor, tau: float) -> torch.Tensor:
     Returns:
         Post-collision distribution of the same shape.
     """
-    rho, ux, uy, uz = macroscopic27(f)
-    feq = equilibrium27(rho, ux, uy, uz)
-    return f - (f - feq) / tau
+    return bgk_3d(f, tau, macroscopic27, equilibrium27)
 
 
 from .registry import capability
@@ -836,14 +836,7 @@ def stream27_roll(f: torch.Tensor) -> torch.Tensor:
         Streamed tensor of the same shape.
     """
     _init_stream27_shifts()
-    out = torch.empty_like(f)
-    for q in range(27):
-        sx, sy, sz = _STREAM27_SHIFTS[q]
-        if sx == 0 and sy == 0 and sz == 0:
-            out[q] = f[q]
-        else:
-            out[q] = torch.roll(f[q], shifts=(sz, sy, sx), dims=(0, 1, 2))
-    return out
+    return roll_stream_3d(f, _STREAM27_SHIFTS)
 
 
 # Backward-compatible alias
