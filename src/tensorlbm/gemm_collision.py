@@ -143,3 +143,29 @@ def trt_relax_gemm(f, feq, tau_plus, lambda_trt=3/16, *, lattice: str):
     eye = torch.eye(q,device=f.device,dtype=f.dtype)
     r = .5*(sp+sm)*eye + .5*(sp-sm)*opp
     return (f.reshape(q,-1)-r@(f-feq).reshape(q,-1)).reshape_as(f)
+
+
+def collide_bgk_gemm_mixed(f: torch.Tensor, tau: float, *, lattice: str,
+                           gemm_dtype: torch.dtype = torch.bfloat16):
+    """Experimental FP32 state/moments with low-precision equilibrium GEMM.
+
+    Only the second GEMM uses low-precision operands. Its output is promoted
+    to FP32 before relaxation. Accumulator precision is backend-dependent;
+    this function does not promise FP32 accumulation or conservation parity.
+    """
+    if f.dtype != torch.float32 or gemm_dtype not in (torch.bfloat16,torch.float16):
+        raise ValueError("requires FP32 state and BF16 or FP16 GEMM operands")
+    if isinstance(tau,torch.Tensor) or not .5 < tau < float("inf"):
+        raise ValueError("requires constant scalar tau > 0.5")
+    p,_ = _matrices(lattice,str(f.device),torch.float32)
+    _,a = _matrices(lattice,str(f.device),gemm_dtype)
+    q,d = p.shape[1],p.shape[0]-1
+    if f.ndim != d+1 or f.shape[0] != q:
+        raise ValueError("expected direction-first lattice populations")
+    m = p @ f.reshape(q,-1)
+    rho,j = m[0],m[1:]
+    u = j/rho.clamp_min(1e-12)
+    features = [rho,*j,*[j[i]*u[i] for i in range(d)]]
+    features += [j[i]*u[k] for i in range(d) for k in range(i+1,d)]
+    feq = (a @ torch.stack(features).to(gemm_dtype)).float().reshape_as(f)
+    return f-(f-feq)/tau
