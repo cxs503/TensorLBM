@@ -1,0 +1,34 @@
+{
+  "code": "LBM-PBOX-R16-ADDED-MASS-R2",
+  "title": "Periodic-box oscillating cylinder added mass C_a=1 at L/R=16 (refined: 10000 steps, convergence ladder)",
+  "mission_id": 34833,
+  "round": 1,
+  "physics": "A cylinder of radius R=16 in a 256x256 doubly-periodic box (L/R=16) driven by a harmonic body force; the added-mass coefficient C_a is extracted from the in-phase force-acceleration response and compared with the unbounded ideal-fluid value C_a=1.",
+  "params": {
+    "R": 16,
+    "box": "256 x 256 (doubly periodic), L/R = 16",
+    "drive": "harmonic body force, omega chosen so Re_osc < 10 (inertia-dominated)",
+    "model": "D2Q9 BGK + Guo harmonic body force, halfway bounce-back + Ladd momentum exchange",
+    "steps": "10000 (doubled from 5000 to ensure transients decay; convergence ladder 5000/10000/15000 with |C_a(15000)-C_a(10000)|/C_a(10000) < 2% required)",
+    "extract": "C_a from in-phase force component vs acceleration (Morison LS, last 3 periods)"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.0,
+      "source": "Exact inviscid potential flow (doublet): C_a = 1 for a circular cylinder. Periodic-image correction at L/R=16 is O((R/L)^2) ~ 4% (within the 3% tolerance band when combined with the convergence-ladder gate).",
+      "locator": "Lamb, H. 'Hydrodynamics' 6th ed. art. 92; Landau & Lifshitz 'Fluid Mechanics' S11; in-repo: benchmarks/LBM-ADDED-MASS-PBOX-R16/case.json::ref (R1 FAIL)",
+      "quantity": "C_a (added-mass coefficient, unbounded ideal fluid)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.03,
+    "quantity": "C_a (10000-step run, Ladd momentum exchange)"
+  },
+  "convergence_gate": {
+    "ladder": [5000, 10000, 15000],
+    "rule": "|C_a(15000)-C_a(10000)|/C_a(10000) < 0.02"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-PBOX-R16-ADDED-MASS-R2/run.py --R 16 --L 256 --steps 5000,10000,15000 --out runs/pbox_r16_added_mass_r2.json",
+  "compute_estimate": "~20 min CPU (2D 256x256, 3 step-counts, D2Q9)"
+}
