@@ -73,7 +73,7 @@ def equilibrium(
     uy: torch.Tensor,
     device: torch.device | None = None,
 ) -> torch.Tensor:
-    """Compute D2Q9 equilibrium distribution f_eq for rho and velocity fields."""
+    """D2Q9 equilibrium: fields (..., ny, nx) -> (..., 9, ny, nx)."""
     if not (rho.shape == ux.shape == uy.shape):
         raise ValueError(
             "rho, ux, and uy shapes must match: "
@@ -85,21 +85,23 @@ def equilibrium(
     w = _w_for(rho.dtype, device).view(9, 1, 1)
 
     u_sq = ux * ux + uy * uy
-    cu = c[:, 0].view(9, 1, 1) * ux + c[:, 1].view(9, 1, 1) * uy
-    return w * rho.unsqueeze(0) * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * u_sq.unsqueeze(0))
+    cu = c[:, 0].view(9, 1, 1) * ux.unsqueeze(-3) + c[:, 1].view(9, 1, 1) * uy.unsqueeze(-3)
+    return w * rho.unsqueeze(-3) * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * u_sq.unsqueeze(-3))
 
 
 def macroscopic(
     f: torch.Tensor,
     device: torch.device | None = None,
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-    """Recover rho, ux, uy from particle distributions."""
+    """Recover rho, ux, uy from (..., 9, ny, nx) populations."""
+    if f.ndim < 3 or f.shape[-3] != 9:
+        raise ValueError("D2Q9 populations must have shape (..., 9, ny, nx)")
     if device is None:
         device = f.device
     c = _c_on(device)
 
-    rho = f.sum(dim=0)
+    rho = f.sum(dim=-3)
     rho_safe = torch.clamp(rho, min=1e-12)
-    ux = (f * c[:, 0].view(9, 1, 1)).sum(dim=0) / rho_safe
-    uy = (f * c[:, 1].view(9, 1, 1)).sum(dim=0) / rho_safe
+    ux = (f * c[:, 0].view(9, 1, 1)).sum(dim=-3) / rho_safe
+    uy = (f * c[:, 1].view(9, 1, 1)).sum(dim=-3) / rho_safe
     return rho, ux, uy
