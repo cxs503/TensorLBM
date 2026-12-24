@@ -97,3 +97,54 @@ def circle_refinement(centre,radius,*,wall_depth,wake_depth,wake_length,wake_hal
               and y1>=cy-wake_half_width and y0<=cy+wake_half_width)
         return wall or wake
     return refine
+
+
+class LeafIndex:
+    """Exact dyadic rectangle overlap queries for sparse leaf topology."""
+    def __init__(self,leaves):
+        self.leaves=tuple(leaves)
+        self.depth=max(c.level for c in self.leaves)
+        self.scale=2**self.depth
+        self.ids={c:i for i,c in enumerate(self.leaves)}
+        self.parents=set()
+        for c in self.leaves:
+            for l in range(c.level):
+                shift=c.level-l
+                self.parents.add(Leaf(l,c.x>>shift,c.y>>shift))
+
+    def box(self,c):
+        h=2**(self.depth-c.level)
+        return c.x*h,c.y*h,(c.x+1)*h,(c.y+1)*h
+
+    def overlaps(self,box):
+        """Return (leaf index, intersection area) in finest integer units."""
+        x0,y0,x1,y1=box
+        if x1<=x0 or y1<=y0:
+            raise ValueError("empty query")
+        stack=[Leaf(0,x,y) for y in range(y0//self.scale,(y1-1)//self.scale+1)
+               for x in range(x0//self.scale,(x1-1)//self.scale+1)]
+        out=[]
+        while stack:
+            c=stack.pop()
+            a,b,d,e=self.box(c)
+            area=max(0,min(x1,d)-max(x0,a))*max(0,min(y1,e)-max(y0,b))
+            if not area:
+                continue
+            if c in self.ids:
+                out.append((self.ids[c],area))
+            elif c in self.parents:
+                stack.extend(c.children())
+        return sorted(out)
+
+    def pull_stencil(self,i,cx,cy):
+        """Geometric donor overlap for a one-local-cell translated footprint.
+
+        Missing weight is exterior domain. Not a time-consistent LBM
+        interface operator; temporal interpolation and reflux are separate.
+        """
+        if cx not in (-1,0,1) or cy not in (-1,0,1):
+            raise ValueError("not a D2Q9 direction")
+        x0,y0,x1,y1=self.box(self.leaves[i])
+        h=x1-x0
+        donors=self.overlaps((x0-cx*h,y0-cy*h,x1-cx*h,y1-cy*h))
+        return [(j,a/(h*h)) for j,a in donors],1-sum(a for _,a in donors)/(h*h)
