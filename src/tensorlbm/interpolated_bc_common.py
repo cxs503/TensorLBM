@@ -27,6 +27,8 @@ from __future__ import annotations
 
 import torch
 
+from ._boundary_primitives import bfl_interpolate
+
 from .d3q19 import OPPOSITE as _OPP19
 from .d3q19 import C as _C19
 from .d3q27 import OPPOSITE as _OPP27
@@ -110,14 +112,7 @@ def bouzidi_bounce_back_3d_common(
         dims=(0, 1, 2),
     )[fluid_nodes]
 
-    # Linear interpolation (q < 0.5)
-    f_bc_lin = 2.0 * q_cell * fp_d + (1.0 - 2.0 * q_cell) * fp_d_upstream
-
-    # Quadratic interpolation (q >= 0.5)
-    safe_q = torch.where(mask_quad, q_cell, torch.ones_like(q_cell))
-    f_bc_quad = fp_d / (2.0 * safe_q) + (2.0 * safe_q - 1.0) / (2.0 * safe_q) * fp_opp
-
-    f_bc = torch.where(mask_lin, f_bc_lin, f_bc_quad)
+    f_bc = bfl_interpolate(q_cell, fp_d, fp_d_upstream, fp_opp, mask_lin, mask_quad)
 
     # Set f[opp] (the UNKNOWN population, from solid toward fluid),
     # NOT f[direction] (the known population, from fluid toward solid).
