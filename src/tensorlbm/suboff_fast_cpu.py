@@ -28,7 +28,8 @@ Differences to the eager chain are pure floating-point re-association (GEMM summ
 does not change the result.
 
 CLI (``python -m tensorlbm.suboff_fast_cpu --L 120 --P 16 --steps 20000 --fx-file drag.txt``)
-prints ``FX step=... fx=... fy=... fz=...`` lines, one ``SRES {...}`` summary and ``SDONE``.
+prints ``FX step=... fx=... fy=... fz=...`` lines, one ``SRES {...}`` summary and ``SDONE``;
+``--fx-file`` receives every logged row as it is printed (a killed run keeps its partial history).
 Run ``python -m tensorlbm.suboff_fast_cpu -h`` for the grid/physics knobs.  Grid:
 ``nx = 6L, ny = nz = 2.1L`` (hull centred at ``cx = 2L``), ``tau = 0.5 + 3 u_in L / Re``.
 
@@ -265,6 +266,7 @@ def dir_sel(torch, idx: list[int]):
 # --------------------------------------------------------------------------- #
 def _worker(rank, cfg: SuboffFastConfig, barrier, q, names: dict) -> None:
     shms: list = []
+    fx_fh = None
     try:
         t_setup = time.perf_counter()
         if cfg.pin == "numa":
@@ -426,6 +428,9 @@ def _worker(rank, cfg: SuboffFastConfig, barrier, q, names: dict) -> None:
         for _ in range(cfg.warm):
             step()
         hist = []
+        fx_fh = open(cfg.fx_file, "w") if (rank == 0 and cfg.fx_file) else None
+        if fx_fh:
+            fx_fh.write("# step fx fy fz\n")
         t0 = time.perf_counter()
         tmin = float("inf")
         for k in range(cfg.steps):
@@ -435,6 +440,9 @@ def _worker(rank, cfg: SuboffFastConfig, barrier, q, names: dict) -> None:
             if rank == 0 and ((k + 1) % cfg.log_every == 0 or k == 0 or k == cfg.steps - 1):
                 hist.append((k + 1, fx, fy, fz))
                 print("FX step=%d fx=%.6e fy=%.6e fz=%.6e" % (k + 1, fx, fy, fz), flush=True)
+                if fx_fh:  # flushed row by row: a wall-clock kill keeps the partial history
+                    fx_fh.write("%d %.7e %.7e %.7e\n" % (k + 1, fx, fy, fz))
+                    fx_fh.flush()
         ms = (time.perf_counter() - t0) / max(1, cfg.steps) * 1000.0
         finite = bool(torch.isfinite(cur[:19]).all())
         if shm_ref is not None:
@@ -480,6 +488,8 @@ def _worker(rank, cfg: SuboffFastConfig, barrier, q, names: dict) -> None:
             )
         )
     finally:
+        if fx_fh:
+            fx_fh.close()
         for s_ in shms:
             s_.close()
 
@@ -572,11 +582,6 @@ def run_suboff_fast(cfg: SuboffFastConfig) -> dict:
         }
     ms = max(r[1] for r in res)
     hist = next(r[12] for r in res if r[0] == 0) or []
-    if cfg.fx_file and hist:
-        with open(cfg.fx_file, "w") as fh:
-            fh.write("# step fx fy fz\n")
-            for row in hist:
-                fh.write("%d %.7e %.7e %.7e\n" % row)
     tail = [h[1] for h in hist[-max(1, len(hist) // 10) :]]
     rec = {
         "tag": cfg.tag,
