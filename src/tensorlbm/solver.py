@@ -114,17 +114,24 @@ def collide_bgk(
     used, so the BGK and MRT arms of a sponge study are the same knob.  ``None``
     keeps the original uniform behaviour.
     """
+    return collide_bgk_with_moments(f, tau, tau_field)[0]
+
+
+def collide_bgk_with_moments(
+    f: torch.Tensor, tau: float | torch.Tensor, tau_field: torch.Tensor | None = None
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Shared BGK collision and pre-collision moments, retaining autograd."""
     tau = _relaxation_time(tau, where="solver.collide_bgk")
     rho, ux, uy = macroscopic(f)
     feq = equilibrium(rho, ux, uy)
     if tau_field is None:
-        return f - (f - feq) / tau
+        return f - (f - feq) / tau, rho, ux, uy
     if tau_field.shape != rho.shape:
         raise ValueError(
             f"collide_bgk: tau_field must have shape {tuple(rho.shape)} (ny, nx), "
             f"got {tuple(tau_field.shape)}"
         )
-    return f - (f - feq) / tau_field.to(device=f.device, dtype=f.dtype).unsqueeze(0)
+    return f - (f - feq) / tau_field.to(device=f.device, dtype=f.dtype).unsqueeze(0), rho, ux, uy
 
 
 def collide_bgk_fused(f: torch.Tensor, tau: float | torch.Tensor) -> torch.Tensor:
