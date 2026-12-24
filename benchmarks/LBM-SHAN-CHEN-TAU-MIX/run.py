@@ -70,13 +70,13 @@ import torch
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from tensorlbm.d2q9 import OPPOSITE, equilibrium, macroscopic  # noqa: E402
+from tensorlbm.d2q9 import equilibrium, macroscopic  # noqa: E402
 from tensorlbm.mcmp_tau_mixed import (  # noqa: E402
     mixture_effective_tau,
     mixture_effective_viscosity,
     oss_vel_mix,
 )
-from tensorlbm.multiphase import collide_sc_two_component  # noqa: E402
+from tensorlbm.multiphase import collide_sc_two_component, collide_sc_two_component_trt  # noqa: E402
 
 LAMBDA_TRT = 3.0 / 16.0  # Ginzburg (2008) magic parameter
 
@@ -140,60 +140,6 @@ def reference_mixed_velocity(
 # ---------------------------------------------------------------------------
 # Collision operators
 # ---------------------------------------------------------------------------
-
-
-def collide_sc_two_component_trt(
-    f1: torch.Tensor,
-    f2: torch.Tensor,
-    tau1: float,
-    tau2: float,
-    u_eq: str = "viscous",
-) -> tuple[torch.Tensor, torch.Tensor]:
-    """TRT two-component Shan-Chen collision (ideal G_12 = 0, no force).
-
-    Equilibrium is built on the mixed velocity exactly as in
-    :func:`collide_sc_two_component` (``u_eq="viscous"`` uses the
-    viscosity-weighted velocity with the *anti-symmetric* relaxation times
-    τ₋ — the rate that relaxes the momentum — so that total momentum is
-    conserved; ``u_eq="mixture"`` uses the barycentric velocity).  Each
-    component then undergoes the standard D2Q9 TRT relaxation
-    (:func:`tensorlbm.solver.collide_trt`) with its own τ₊ and τ₋.
-
-    This is the minimal TRT generalisation of the library's BGK two-component
-    collision; it reuses the equilibrium construction and the TRT split from
-    the existing solver, and is only used by this benchmark (no solver change).
-    """
-    rho1, ux1, uy1 = macroscopic(f1)
-    rho2, ux2, uy2 = macroscopic(f2)
-    rho1_s = torch.clamp(rho1, min=1e-12)
-    rho2_s = torch.clamp(rho2, min=1e-12)
-
-    if u_eq == "viscous":
-        # viscosity-weighted velocity with τ₋ weights (momentum-conserving)
-        w1 = rho1_s / tau_minus(tau1)
-        w2 = rho2_s / tau_minus(tau2)
-        u_mix_x = (w1 * ux1 + w2 * ux2) / (w1 + w2)
-        u_mix_y = (w1 * uy1 + w2 * uy2) / (w1 + w2)
-    elif u_eq == "mixture":
-        rho_tot = rho1_s + rho2_s
-        u_mix_x = (rho1_s * ux1 + rho2_s * ux2) / rho_tot
-        u_mix_y = (rho1_s * uy1 + rho2_s * uy2) / rho_tot
-    else:
-        raise ValueError(f"u_eq must be 'viscous' or 'mixture', got {u_eq!r}")
-
-    feq1 = equilibrium(rho1, u_mix_x, u_mix_y)
-    feq2 = equilibrium(rho2, u_mix_x, u_mix_y)
-    opp = OPPOSITE.to(f1.device)
-
-    def _trt(f: torch.Tensor, feq: torch.Tensor, tau: float) -> torch.Tensor:
-        tm = tau_minus(tau)
-        f_plus = 0.5 * (f + f[opp])
-        f_minus = 0.5 * (f - f[opp])
-        feq_plus = 0.5 * (feq + feq[opp])
-        feq_minus = 0.5 * (feq - feq[opp])
-        return f - (f_plus - feq_plus) / tau - (f_minus - feq_minus) / tm
-
-    return _trt(f1, feq1, tau1), _trt(f2, feq2, tau2)
 
 
 # ---------------------------------------------------------------------------
