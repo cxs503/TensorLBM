@@ -196,3 +196,31 @@ def collide_bgk_gemm_mixed_conservative(f,tau,*,lattice,gemm_dtype=torch.bfloat1
     """Experimental unforced BGK with FP32 conservation correction."""
     candidate=collide_bgk_gemm_mixed(f,tau,lattice=lattice,gemm_dtype=gemm_dtype)
     return restore_collision_moments(f,candidate,lattice=lattice)
+
+
+def collide_bgk_gemm_split(f: torch.Tensor, tau, *, lattice: str):
+    """Split linear/quadratic GEMMs without packing the Q population rows.
+
+    Scalar tau (including differentiable scalar tensors). Uses the same
+    density floor as the canonical equilibrium, and preserves rho factors
+    even when the floor is active. Explicit opt-in.
+    """
+    if f.dtype not in (torch.float32,torch.float64):
+        raise ValueError("split BGK requires FP32 or FP64")
+    if isinstance(tau,torch.Tensor) and tau.ndim != 0:
+        raise ValueError("split BGK requires scalar tau")
+    if not bool(tau > .5) or not bool(tau < float("inf")):
+        raise ValueError("invalid tau")
+    p,a=_matrices(lattice,str(f.device),f.dtype)
+    q,d=p.shape[1],p.shape[0]-1
+    if f.ndim != d+1 or f.shape[0] != q:
+        raise ValueError("expected direction-first populations")
+    flat=f.reshape(q,-1)
+    m=p@flat
+    rho,j=m[0],m[1:]
+    u=j/rho.clamp_min(1e-12)
+    linear=torch.cat((rho[None],rho[None]*u),dim=0)
+    quadratic=torch.stack([rho*u[i]*u[i] for i in range(d)]+
+                          [rho*u[i]*u[k] for i in range(d) for k in range(i+1,d)])
+    eq=a[:,:d+1]@linear+a[:,d+1:]@quadratic
+    return (flat+(eq-flat)/tau).reshape_as(f)
