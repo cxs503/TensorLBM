@@ -29,6 +29,8 @@ from typing import Callable
 import torch
 
 from .gradient import gradient_9point_mls
+from ..d2q9 import C as _C, OPPOSITE as _OPPOSITE, W_EXACT
+from ..solver import stream as stream_periodic
 
 
 # ---------------------------------------------------------------------------
@@ -49,20 +51,8 @@ def psi_linear(rho: torch.Tensor) -> torch.Tensor:
 # D2Q9 lattice constants
 # ---------------------------------------------------------------------------
 
-# Lattice velocities (9, 2)
-_C = torch.tensor([
-    [0, 0], [1, 0], [0, 1], [-1, 0], [0, -1],
-    [1, 1], [-1, 1], [-1, -1], [1, -1],
-], dtype=torch.int64)
-
-# Weights (9,)
-_W = torch.tensor([
-    4.0/9.0, 1.0/9.0, 1.0/9.0, 1.0/9.0, 1.0/9.0,
-    1.0/36.0, 1.0/36.0, 1.0/36.0, 1.0/36.0,
-], dtype=torch.float64)
-
-# Opposite direction mapping
-_OPPOSITE = torch.tensor([0, 3, 4, 1, 2, 7, 8, 5, 6], dtype=torch.int64)
+# Canonical lattice tables; retain exact FP64 weights for this model.
+_W = torch.tensor(W_EXACT, dtype=torch.float64, device="cpu")
 
 # Speed of sound squared
 _CS2 = 1.0 / 3.0
@@ -196,28 +186,7 @@ def collide_sc(
 
 def stream(f: torch.Tensor, solid_mask: torch.Tensor | None = None) -> torch.Tensor:
     """Standard LBM streaming with optional bounce-back (vectorized)."""
-    # Vectorized streaming using torch.roll
-    # D2Q9 velocities: (0,0), (1,0), (0,1), (-1,0), (0,-1), (1,1), (-1,1), (-1,-1), (1,-1)
-    f_new = torch.zeros_like(f)
-    
-    # i=0: c=(0,0) - no movement
-    f_new[0] = f[0]
-    # i=1: c=(1,0)
-    f_new[1] = torch.roll(f[1], shifts=(0, 1), dims=(0, 1))
-    # i=2: c=(0,1)
-    f_new[2] = torch.roll(f[2], shifts=(1, 0), dims=(0, 1))
-    # i=3: c=(-1,0)
-    f_new[3] = torch.roll(f[3], shifts=(0, -1), dims=(0, 1))
-    # i=4: c=(0,-1)
-    f_new[4] = torch.roll(f[4], shifts=(-1, 0), dims=(0, 1))
-    # i=5: c=(1,1)
-    f_new[5] = torch.roll(f[5], shifts=(1, 1), dims=(0, 1))
-    # i=6: c=(-1,1)
-    f_new[6] = torch.roll(f[6], shifts=(1, -1), dims=(0, 1))
-    # i=7: c=(-1,-1)
-    f_new[7] = torch.roll(f[7], shifts=(-1, -1), dims=(0, 1))
-    # i=8: c=(1,-1)
-    f_new[8] = torch.roll(f[8], shifts=(-1, 1), dims=(0, 1))
+    f_new = stream_periodic(f)
 
     # Bounce-back at solid boundaries
     if solid_mask is not None:
