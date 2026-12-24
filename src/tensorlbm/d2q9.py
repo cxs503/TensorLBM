@@ -92,8 +92,9 @@ def equilibrium(
 def macroscopic(
     f: torch.Tensor,
     device: torch.device | None = None,
+    *, density_floor: float | None = 1e-12,
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-    """Recover rho, ux, uy from (..., 9, ny, nx) populations."""
+    """Recover moments; density_floor=None preserves raw division for LES."""
     if f.ndim < 3 or f.shape[-3] != 9:
         raise ValueError("D2Q9 populations must have shape (..., 9, ny, nx)")
     if device is None:
@@ -101,7 +102,7 @@ def macroscopic(
     c = _c_on(device)
 
     rho = f.sum(dim=-3)
-    rho_safe = torch.clamp(rho, min=1e-12)
+    rho_safe = rho if density_floor is None else torch.clamp(rho, min=density_floor)
     ux = (f * c[:, 0].view(9, 1, 1)).sum(dim=-3) / rho_safe
     uy = (f * c[:, 1].view(9, 1, 1)).sum(dim=-3) / rho_safe
     return rho, ux, uy
