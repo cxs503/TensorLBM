@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, cast
+from typing import Any, Callable, cast
 
 import torch
 
@@ -643,6 +643,27 @@ def calibrate_les_sc(
 STEP_KERNELS: tuple[str, ...] = ("ab", "fused_push_pull")
 
 
+def advance_populations(
+    f: torch.Tensor,
+    *,
+    collision: Callable[[torch.Tensor], torch.Tensor],
+    streaming: Callable[[torch.Tensor], torch.Tensor] = stream,
+    post_collision: Callable[[torch.Tensor], torch.Tensor] | None = None,
+    boundary: Callable[[torch.Tensor, torch.Tensor], torch.Tensor] | None = None,
+) -> torch.Tensor:
+    """Compose collision, optional forcing, streaming and boundary operators.
+
+    Boundary receives (streamed, post_collision) populations. Operators own
+    their physical contracts; this driver does not assume periodic boundaries
+    when a custom streaming operator is supplied.
+    """
+    post = collision(f)
+    if post_collision is not None:
+        post = post_collision(post)
+    streamed = streaming(post)
+    return streamed if boundary is None else boundary(streamed, post)
+
+
 def step_stream_collide(
     f: torch.Tensor, tau: float | torch.Tensor, *, kernel: str = "ab"
 ) -> torch.Tensor:
@@ -681,7 +702,7 @@ def step_stream_collide(
     tau = _relaxation_time(tau, where="step_stream_collide")
     if kernel == "ab":
         # Same call pair every other D2Q9 driver in the library uses.
-        return stream(collide_bgk(f, tau))
+        return advance_populations(f, collision=lambda populations: collide_bgk(populations, tau))
     if kernel == "fused_push_pull":
         from .fused_push_pull import FusedPushPullStepper
 
@@ -709,4 +730,5 @@ __all__ = [
     "calibrate_les_sc",
     "STEP_KERNELS",
     "step_stream_collide",
+    "advance_populations",
 ]

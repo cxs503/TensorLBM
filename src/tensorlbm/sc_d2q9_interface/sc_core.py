@@ -30,7 +30,7 @@ import torch
 
 from .gradient import gradient_9point_mls
 from ..d2q9 import C as _C, OPPOSITE as _OPPOSITE, W_EXACT
-from ..solver import collide_bgk as shared_bgk, stream as stream_periodic
+from ..solver import advance_populations, collide_bgk as shared_bgk, stream as stream_periodic
 from ..d2q9 import equilibrium as shared_equilibrium, macroscopic
 
 
@@ -355,11 +355,11 @@ def run_simulation(
             wall_psi=config.wall_psi,
         )
 
-        # 3. Collision with force
-        f = collide_sc(f, Fx, Fy, config.tau)
-
-        # 4. Streaming
-        f = stream(f, solid_mask)
+        f = advance_populations(
+            f,
+            collision=lambda populations: collide_sc(populations, Fx, Fy, config.tau),
+            streaming=lambda populations: stream(populations, solid_mask),
+        )
 
         # Record diagnostics
         if (step + 1) % sample_interval == 0:
