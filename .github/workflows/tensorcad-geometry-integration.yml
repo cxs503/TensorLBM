@@ -1,0 +1,41 @@
+name: tensorcad-geometry-integration
+on:
+  pull_request:
+    paths:
+      - 'src/tensorlbm/external_geometry.py'
+      - 'tests/test_tensorcad_external_geometry.py'
+      - 'tests/test_external_geometry.py'
+      - '.github/workflows/tensorcad-geometry-integration.yml'
+  workflow_dispatch:
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -e . pytest
+      - name: Install exact TensorCAD revision
+        run: python -m pip install 'tensorcad[neural] @ git+https://github.com/cxs503/TensorCAD.git@9404ecba65f7333a26446d818a459028eb050612'
+      - name: Require real integration dependencies
+        run: python -c "from tensorcad.neural.circle_lattice import circle_links; from tensorlbm.external_geometry import apply_external_bfl"
+      - name: Execute integration tests
+        run: pytest tests/test_external_geometry.py tests/test_tensorcad_external_geometry.py -v --junitxml=geometry-integration.xml
+      - name: Require all three tests executed and passed
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse("geometry-integration.xml").getroot()
+          cases = list(root.iter("testcase"))
+          assert len(cases) == 3, len(cases)
+          assert all(not any(c.find(tag) is not None for tag in ("failure", "error", "skipped")) for c in cases)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geometry-integration-evidence
+          path: geometry-integration.xml
+          if-no-files-found: error
