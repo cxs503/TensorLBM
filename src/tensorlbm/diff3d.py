@@ -84,6 +84,7 @@ from typing import Callable, Dict
 
 import torch
 
+from ._lattice3d_primitives import stream_permute
 from .d3q19 import C as _C, W_EXACT64 as _W
 
 __all__ = [
@@ -141,13 +142,13 @@ def collide_bgk3d(f, tau, c, w):
 
 
 def stream3d(f, c):
-    """Exact periodic shift ``f_i(x) <- f_i(x - c_i)`` (a permutation)."""
-    out = torch.empty_like(f)
-    out[0] = f[0]
-    for i in range(1, f.shape[0]):
-        cx, cy, cz = int(c[i, 0]), int(c[i, 1]), int(c[i, 2])
-        out[i] = torch.roll(f[i], shifts=(-cz, -cy, -cx), dims=(0, 1, 2))
-    return out
+    """Exact periodic shift ``f_i(x) <- f_i(x - c_i)`` (a permutation).
+
+    One pass of slice copies forward and one pass of the inverse copies backward: ``out[i] = ...``
+    into a fresh buffer would be a ``CopySlices`` node whose backward clones the whole gradient,
+    one clone per direction (see tests/test_stream_autograd.py)."""
+    shifts = [(-int(c[i, 2]), -int(c[i, 1]), -int(c[i, 0])) for i in range(f.shape[0])]
+    return stream_permute(f, shifts)
 
 
 def step3d(f, tau, c, w):

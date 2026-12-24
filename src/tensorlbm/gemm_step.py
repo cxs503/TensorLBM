@@ -35,6 +35,7 @@ from dataclasses import dataclass, fields
 import numpy as np
 import torch
 
+from ._lattice3d_primitives import stream_permute
 from .autograd_path import InletSpec, OutletSpec, WallSpec, apply_boundaries
 from .d3q19 import C as C3D
 from .d3q19 import equilibrium3d
@@ -105,7 +106,6 @@ def _equilibrium_matrix_np() -> np.ndarray:
 
     _, a = _matrices("D3Q19", "cpu", torch.float64)
     return a.numpy().copy()
-
 
 
 def build_mats(tau: float, dtype=np.float32) -> tuple[np.ndarray, np.ndarray]:
@@ -317,12 +317,13 @@ def stream_into(
 
 
 def stream_(fp: torch.Tensor) -> torch.Tensor:
-    """Functional periodic streaming for the autograd path: a fresh buffer filled from *fp* by slice
-    copies (each ``out[q] = fp[q][shifted]`` is a ``CopySlices`` node that routes the gradient per
-    cell and saves nothing; traffic one read + one write of the field)."""
-    out = torch.empty_like(fp)
-    stream_into(out, fp, dirs=range(19))
-    return out
+    """Functional periodic streaming for the autograd path: ``out[q] = roll(fp[q], shift_q)``.
+
+    A pure permutation done as one pass of slice copies forward and one pass of the inverse copies
+    backward (:class:`tensorlbm._lattice3d_primitives._StreamPermute`).  Writing ``out[q] = ...``
+    into a fresh buffer would make every piece a ``CopySlices`` node whose backward clones the
+    whole ``(19, nz, ny, nx)`` gradient -- 61 clones per step for :func:`stream_into`."""
+    return stream_permute(fp, SHIFTS)
 
 
 # --------------------------------------------------------------------------- #
