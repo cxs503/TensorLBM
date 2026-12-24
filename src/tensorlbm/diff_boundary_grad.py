@@ -92,6 +92,7 @@ from dataclasses import dataclass
 import torch
 
 from .d2q9 import OPPOSITE, W_EXACT, equilibrium, macroscopic
+from .solver import collide_bgk_with_moments
 
 CX: tuple[int, ...] = (0, 1, 0, -1, 0, 1, -1, -1, 1)
 CY: tuple[int, ...] = (0, 0, 1, 0, -1, 1, 1, -1, -1)
@@ -111,9 +112,7 @@ def stream(f: torch.Tensor) -> torch.Tensor:
 
 def collide(f: torch.Tensor, tau):
     """BGK collision ``f - (f - feq)/tau``; ``tau`` may be a graph tensor."""
-    rho, ux, uy = macroscopic(f)
-    feq = equilibrium(rho, ux, uy)
-    return f - (f - feq) / tau, rho, ux, uy
+    return collide_bgk_with_moments(f, tau)
 
 
 @dataclass
