@@ -349,14 +349,19 @@ def test_soft_step_matches_the_legacy_in_place_chain(dtype, case, closures) -> N
 @pytest.mark.parametrize("case", ["band", "full", "hard"])
 def test_soft_step_gradients_agree_with_finite_differences(case) -> None:
     """A witness independent of autograd: central differences of the float64 loss along random
-    directions."""
+    directions.
+
+    The loss is a plain sum over the cells, so its rounding (a few 1e-12 absolute on devices whose
+    reduction is not compensated) is amplified by 1/(2 eps): a 1e-4 perturbation and a 1e-5
+    tolerance keep the witness above that floor on every device, while a wrong gradient is off by
+    orders of magnitude."""
 
     dtype = torch.float64
     closures = CLOSURES["suboff"]
     f, weight, ux, g1, g2 = step_inputs(dtype, case, closures)
     _, _, grads = autograd_grads(new_step, dtype, case, closures, g1, g2)
     gen = torch.Generator().manual_seed(31)
-    eps = 1e-5
+    eps = 1e-4
     for i, (x, grad, name) in enumerate(
         zip((f, weight, ux), grads, ("f", "weight", "ux"), strict=True)
     ):
@@ -376,7 +381,7 @@ def test_soft_step_gradients_agree_with_finite_differences(case) -> None:
             step_loss(new_step, *args_plus, closures, g1, g2)
             - step_loss(new_step, *args_minus, closures, g1, g2)
         ) / (2 * eps)
-        assert torch.allclose((grad * d).sum(), fd, rtol=1e-6, atol=1e-8), (case, name)
+        assert torch.allclose((grad * d).sum(), fd, rtol=1e-5, atol=1e-6), (case, name)
 
 
 @pytest.mark.parametrize("case", ["band", "full"])
