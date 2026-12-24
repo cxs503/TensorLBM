@@ -4,7 +4,7 @@ from typing import Any, Callable, cast
 
 import torch
 
-from ._collision_primitives import trt_relax
+from ._collision_primitives import trt_relax, regularized_relax
 
 from .boundaries import (
     apply_antibb_channel_boundaries,
@@ -450,26 +450,7 @@ def collide_rlbm(f: torch.Tensor, tau: float) -> torch.Tensor:
 
     rho, ux, uy = macroscopic(f)
     feq = equilibrium(rho, ux, uy)
-    fneq = f - feq
-
-    cx = c[:, 0].view(9, 1, 1)
-    cy = c[:, 1].view(9, 1, 1)
-
-    # Second-order non-equilibrium moments Π_αβ = Σ_i c_iα c_iβ fneq_i
-    pi_xx = (cx * cx * fneq).sum(dim=0)
-    pi_yy = (cy * cy * fneq).sum(dim=0)
-    pi_xy = (cx * cy * fneq).sum(dim=0)
-
-    # Regularized non-equilibrium part using Hermite projection.
-    # H_iαβ = c_iα c_iβ − c_s^2 δ_αβ; c_s^2 = 1/3, 1/(2 c_s^4) = 9/2
-    cs2 = 1.0 / 3.0
-    h_xx = cx * cx - cs2
-    h_yy = cy * cy - cs2
-    h_xy = cx * cy  # symmetric, contributes twice via αβ + βα
-    w_view = w.view(9, 1, 1)
-    fneq_reg = (9.0 / 2.0) * w_view * (h_xx * pi_xx + h_yy * pi_yy + 2.0 * h_xy * pi_xy)
-
-    return feq + (1.0 - 1.0 / tau) * fneq_reg
+    return regularized_relax(f, feq, c, w, tau)
 
 
 def stream(f: torch.Tensor) -> torch.Tensor:
