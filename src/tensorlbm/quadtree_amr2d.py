@@ -148,3 +148,31 @@ class LeafIndex:
         h=x1-x0
         donors=self.overlaps((x0-cx*h,y0-cy*h,x1-cx*h,y1-cy*h))
         return [(j,a/(h*h)) for j,a in donors],1-sum(a for _,a in donors)/(h*h)
+
+
+def acoustic_schedule(depth):
+    """Recursive predictor/child/reconcile events in exact finest ticks.
+
+    A predictor must retain old and provisional states for child temporal
+    interpolation. Reconcile must restrict and reflux before the next
+    parent interval. This scheduler does not implement those operators.
+    """
+    if not isinstance(depth,int) or not 0<=depth<=12:
+        raise ValueError("invalid depth")
+    def visit(level,start,width):
+        yield ("predict",level,start,start+width)
+        if level<depth:
+            half=width//2
+            yield from visit(level+1,start,half)
+            yield from visit(level+1,start+half,half)
+            yield ("reconcile",level,start,start+width)
+    yield from visit(0,0,2**depth)
+
+
+def advance_acoustic_hierarchy(depth,predict,reconcile):
+    """Execute callbacks in dependency order; propagate failures."""
+    for phase,level,start,end in acoustic_schedule(depth):
+        if phase=="predict":
+            predict(level,start,end)
+        else:
+            reconcile(level,start,end)
