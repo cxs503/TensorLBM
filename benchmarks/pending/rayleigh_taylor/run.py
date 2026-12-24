@@ -193,18 +193,19 @@ def run_rt(device, grid, steps, sample=50):
     t0 = time.time()
     first_step_ms = None
     for step in range(steps + 1):
-        t_step = time.time()
-        f, phi = free_surface_vof_step(
-            f,
-            phi,
-            tau=tau,
-            gy=gy,
-            rho_liquid=rho_heavy,
-            rho_gas=rho_light,
-            solid=solid,
-        )
-        if step == 1:
-            first_step_ms = (time.time() - t_step) * 1e3
+        if step > 0:
+            t_step = time.time()
+            f, phi = free_surface_vof_step(
+                f,
+                phi,
+                tau=tau,
+                gy=gy,
+                rho_liquid=rho_heavy,
+                rho_gas=rho_light,
+                solid=solid,
+            )
+            if step == 1:
+                first_step_ms = (time.time() - t_step) * 1e3
         if step % sample == 0:
             a = mode_amplitude(phi, wavelength)
             times.append(step)
@@ -272,6 +273,8 @@ def run_rt(device, grid, steps, sample=50):
         "elapsed_s": elapsed,
         "first_step_ms": first_step_ms,
         "verified": False,
+        "physical_validation": False,
+        "sample_clock": "step 0 is initial state; step n follows n updates",
         "verdict_reason": (
             "VOF 共性模块在密度界面处存在固有伪流动（锚定密度→平衡态压力跳变 "
             "Δp=Δρ·cs² 无平衡机制），|u|_spurious≈O(sqrt(Δρ·cs²/ρ̄))≈0.4-0.9 "
