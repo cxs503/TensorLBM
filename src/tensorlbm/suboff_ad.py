@@ -220,8 +220,13 @@ class SuboffAdConfig:
     device: str = "cuda"
     dtype: str = "float32"
     mults: dict = field(default_factory=dict)
+    backward_precision: str = "float64"
 
     def __post_init__(self) -> None:
+        if self.backward_precision not in ("float64", "float32", "bfloat16"):
+            raise ValueError("invalid backward_precision")
+        if self.backward_precision != "float64" and (self.dtype != "float64" or self.solver != "gemm"):
+            raise ValueError("mixed backward requires FP64 GEMM forward")
         self.grid = SuboffGrid.big(float(self.L))
         if self.init not in ("rest", "uniform"):
             raise ValueError(f"init must be 'rest' or 'uniform', got {self.init!r}")
@@ -325,7 +330,7 @@ def suboff_bare_hull_rollout(
             cfg.tau,
             None,
             step_fn=differentiable_step_gemm,
-            step_kwargs={"weight": w, "form": cfg.form},
+            step_kwargs={"weight": w, "form": cfg.form, "backward_precision": cfg.backward_precision},
             **common,
         )
     else:
