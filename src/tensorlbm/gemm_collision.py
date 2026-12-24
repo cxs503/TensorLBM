@@ -1,0 +1,54 @@
+"""Common two-GEMM BGK backend for direction-first D2Q9/D3Q19/D3Q27.
+
+No implicit mixed precision. Streaming and boundary handling remain separate.
+"""
+from functools import lru_cache
+import torch
+
+
+@lru_cache(maxsize=64)
+def _matrices(lattice: str, device: str, dtype: torch.dtype):
+    if lattice == "D2Q9":
+        from .d2q9 import C
+        # Derive exact rational weights from canonical directions.
+        norm = C.square().sum(1)
+        # Construct in binary64 rather than promoting rounded float32 weights.
+        w = torch.tensor([4/9 if n == 0 else 1/9 if n == 1 else 1/36 for n in norm.tolist()],dtype=torch.float64)
+    elif lattice == "D3Q19":
+        from .d3q19 import C, W_EXACT64 as w
+    elif lattice == "D3Q27":
+        from .d3q27 import C, W_EXACT64 as w
+    else:
+        raise ValueError("unsupported lattice")
+    c = C.to(device=device,dtype=dtype)
+    w = w.to(device=device,dtype=dtype)
+    q,d = c.shape
+    p = torch.cat((torch.ones((1,q),device=device,dtype=dtype),c.T),0)
+    cols = [torch.ones_like(w)] + [3*c[:,i] for i in range(d)]
+    cols += [4.5*c[:,i].square()-1.5 for i in range(d)]
+    cols += [9*c[:,i]*c[:,j] for i in range(d) for j in range(i+1,d)]
+    return p, w[:,None]*torch.stack(cols,dim=1)
+
+
+def collide_bgk_gemm(f: torch.Tensor, tau, *, lattice: str):
+    """Two GEMMs plus nonlinear moments; scalar or spatial tau, differentiable."""
+    if not f.is_floating_point():
+        raise ValueError("floating populations required")
+    p,a = _matrices(lattice,str(f.device),f.dtype)
+    q,d = p.shape[1],p.shape[0]-1
+    if f.ndim != d+1 or f.shape[0] != q:
+        raise ValueError("expected direction-first lattice populations")
+    if isinstance(tau,torch.Tensor):
+        if tau.ndim and tau.shape != f.shape[1:]:
+            raise ValueError("invalid tau field")
+        if not bool(torch.isfinite(tau).all() and (tau>.5).all()):
+            raise ValueError("tau must exceed 0.5")
+    elif not .5 < tau < float("inf"):
+        raise ValueError("tau must exceed 0.5")
+    m = p @ f.reshape(q,-1)
+    rho,j = m[0],m[1:]
+    u = j/rho.clamp_min(1e-12)
+    features = [rho,*j,*[j[i]*u[i] for i in range(d)]]
+    features += [j[i]*u[k] for i in range(d) for k in range(i+1,d)]
+    feq = (a @ torch.stack(features)).reshape_as(f)
+    return f-(f-feq)/tau
