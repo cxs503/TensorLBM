@@ -169,3 +169,30 @@ def collide_bgk_gemm_mixed(f: torch.Tensor, tau: float, *, lattice: str,
     features += [j[i]*u[k] for i in range(d) for k in range(i+1,d)]
     feq = (a @ torch.stack(features).to(gemm_dtype)).float().reshape_as(f)
     return f-(f-feq)/tau
+
+
+@lru_cache(maxsize=64)
+def _conservation_matrices(lattice,device,dtype):
+    p,a=_matrices(lattice,"cpu",torch.float64)
+    w=a[:,0]
+    k=w[:,None]*p.T
+    k=k@torch.linalg.inv(p@k)
+    return p.to(device=device,dtype=dtype),k.to(device=device,dtype=dtype)
+
+
+def restore_collision_moments(f, candidate, *, lattice):
+    """Weighted projection restoring local mass and momentum, not positivity."""
+    if f.shape != candidate.shape or f.dtype != candidate.dtype or f.device != candidate.device:
+        raise ValueError("incompatible collision states")
+    p,k=_conservation_matrices(lattice,str(f.device),f.dtype)
+    q=p.shape[1]
+    if f.shape[0]!=q:
+        raise ValueError("invalid lattice")
+    residual=p@(f-candidate).reshape(q,-1)
+    return candidate+(k@residual).reshape_as(f)
+
+
+def collide_bgk_gemm_mixed_conservative(f,tau,*,lattice,gemm_dtype=torch.bfloat16):
+    """Experimental unforced BGK with FP32 conservation correction."""
+    candidate=collide_bgk_gemm_mixed(f,tau,lattice=lattice,gemm_dtype=gemm_dtype)
+    return restore_collision_moments(f,candidate,lattice=lattice)
