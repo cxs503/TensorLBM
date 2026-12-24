@@ -7,7 +7,7 @@ import torch
 from tensorlbm.gemm_collision import collide_bgk_gemm, collide_bgk_gemm_fused, _matrices
 
 
-def run(lattice, n, device, dtype, repeats, autodiff=False):
+def run(lattice, n, device, dtype, repeats, autodiff=False, model='bgk'):
     if lattice == "D2Q9":
         from tensorlbm.solver import collide_bgk as direct, stream
         d=2
@@ -15,7 +15,7 @@ def run(lattice, n, device, dtype, repeats, autodiff=False):
         from tensorlbm.solver3d import collide_bgk3d as direct, stream3d as stream
         d=3
     else:
-        from tensorlbm.d3q27 import collide_bgk27 as direct, stream27 as stream
+        from tensorlbm.d3q27 import collide_bgk27 as direct, stream27_roll as stream
         d=3
     p,a=_matrices(lattice,str(device),dtype)
     q=p.shape[1]
@@ -27,6 +27,27 @@ def run(lattice, n, device, dtype, repeats, autodiff=False):
     routes={"direct":lambda x:direct(x,.8),
             "gemm":lambda x:collide_bgk_gemm(x,.8,lattice=lattice),
             "fused":lambda x:collide_bgk_gemm_fused(x,.8,lattice=lattice)}
+    if model != "bgk":
+        from tensorlbm.gemm_collision import regularized_relax_gemm,trt_relax_gemm
+        if lattice=="D2Q9":
+            from tensorlbm.solver import collide_mrt,collide_trt,collide_rlbm
+            from tensorlbm.d2q9 import equilibrium,macroscopic
+            fused_mrt=lambda x:collide_mrt(x,.8,fused=True)
+        elif lattice=="D3Q19":
+            from tensorlbm.solver3d import collide_mrt3d as collide_mrt,collide_trt3d as collide_trt,collide_rlbm3d as collide_rlbm,collide_mrt3d_fused
+            from tensorlbm.d3q19 import equilibrium3d as equilibrium,macroscopic3d as macroscopic
+            fused_mrt=lambda x:collide_mrt3d_fused(x,.8)
+        else:
+            from tensorlbm.d3q27 import collide_mrt27 as collide_mrt,collide_trt27 as collide_trt,collide_rlbm27 as collide_rlbm,equilibrium27 as equilibrium,macroscopic27 as macroscopic
+            fused_mrt=lambda x:collide_mrt(x,.8,fused=True)
+        if model=="mrt":
+            routes={"direct":lambda x:collide_mrt(x,.8),"fused":fused_mrt}
+        elif model=="trt":
+            routes={"direct":lambda x:collide_trt(x,.8),"gemm":lambda x:trt_relax_gemm(x,equilibrium(*macroscopic(x)),.8,lattice=lattice)}
+        elif model=="rlbm":
+            routes={"direct":lambda x:collide_rlbm(x,.8),"gemm":lambda x:regularized_relax_gemm(x,equilibrium(*macroscopic(x)),.8,lattice=lattice)}
+        else:
+            raise ValueError("unknown collision model")
     rows=[]
     with torch.no_grad():
         ref=routes["direct"](f)
@@ -46,7 +67,7 @@ def run(lattice, n, device, dtype, repeats, autodiff=False):
                     sync()
                     times.append(time.perf_counter()-t)
                 median=statistics.median(times)
-                rows.append(dict(lattice=lattice,n=n,route=name,mode=mode,
+                rows.append(dict(lattice=lattice,n=n,model=model,route=name,mode=mode,
                                  median_s=median,min_s=min(times),max_s=max(times),
                                  mlups=n**d/median/1e6,max_abs_collision_error=err,
                                  finite=bool(torch.isfinite(out).all())))
@@ -76,7 +97,7 @@ def run(lattice, n, device, dtype, repeats, autodiff=False):
                     if device.type=="cuda":
                         peaks.append(torch.cuda.max_memory_allocated(device)-baseline)
                 del x,out,loss
-            rows.append(dict(lattice=lattice,n=n,route=name,mode="autodiff_collision",
+            rows.append(dict(lattice=lattice,n=n,model=model,route=name,mode="autodiff_collision",
                              forward_median_s=statistics.median(forward),
                              backward_median_s=statistics.median(backward),
                              total_median_s=statistics.median([a+b for a,b in zip(forward,backward)]),
@@ -93,6 +114,7 @@ def main():
     ap.add_argument("--threads",type=int,default=1)
     ap.add_argument("--repeats",type=int,default=20)
     ap.add_argument("--autodiff",action="store_true")
+    ap.add_argument("--model",choices=["bgk","mrt","trt","rlbm","all"],default="bgk")
     ap.add_argument("--out",required=True)
     args=ap.parse_args()
     if args.repeats<3:
@@ -102,7 +124,8 @@ def main():
     rows=[]
     for lattice,sizes in (("D2Q9",(64,256,512)),("D3Q19",(16,32,64)),("D3Q27",(16,32,64))):
         for n in sizes:
-            rows.extend(run(lattice,n,device,getattr(torch,args.dtype),args.repeats,args.autodiff))
+            for model in (('bgk','mrt','trt','rlbm') if args.model=='all' else (args.model,)):
+                rows.extend(run(lattice,n,device,getattr(torch,args.dtype),args.repeats,args.autodiff,model))
     report=dict(device=str(device),dtype=args.dtype,threads=args.threads,torch_version=str(torch.__version__),
                 repeats=args.repeats,physical_validation=False,rows=rows)
     with open(args.out,"w") as fp:
