@@ -224,3 +224,31 @@ def collide_bgk_gemm_split(f: torch.Tensor, tau, *, lattice: str):
                           [rho*u[i]*u[k] for i in range(d) for k in range(i+1,d)])
     eq=a[:,:d+1]@linear+a[:,d+1:]@quadratic
     return (flat+(eq-flat)/tau).reshape_as(f)
+
+
+def collide_bgk_backend(f, tau, *, lattice: str, backend: str = "direct",
+                        gemm_dtype: torch.dtype = torch.bfloat16):
+    """Explicit common dispatch; never silently select experimental precision.
+
+    No automatic performance selection until hardware evidence is available.
+    Unsupported backend/rate combinations fail rather than silently fallback.
+    """
+    if backend == "direct":
+        if lattice == "D2Q9":
+            from .solver import collide_bgk
+        elif lattice == "D3Q19":
+            from .solver3d import collide_bgk3d as collide_bgk
+        elif lattice == "D3Q27":
+            from .d3q27 import collide_bgk27 as collide_bgk
+        else:
+            raise ValueError("unsupported lattice")
+        return collide_bgk(f,tau)
+    routes = {"gemm":collide_bgk_gemm,"packed":collide_bgk_gemm_fused,
+              "split":collide_bgk_gemm_split,
+              "mixed":collide_bgk_gemm_mixed,
+              "mixed_conservative":collide_bgk_gemm_mixed_conservative}
+    if backend not in routes:
+        raise ValueError("unsupported BGK backend")
+    if backend in ("mixed","mixed_conservative"):
+        return routes[backend](f,tau,lattice=lattice,gemm_dtype=gemm_dtype)
+    return routes[backend](f,tau,lattice=lattice)

@@ -4,7 +4,7 @@ import json
 import statistics
 import time
 import torch
-from tensorlbm.gemm_collision import collide_bgk_gemm, collide_bgk_gemm_fused, _matrices
+from tensorlbm.gemm_collision import collide_bgk_gemm, collide_bgk_gemm_fused, _matrices, collide_bgk_backend
 
 
 def run(lattice, n, device, dtype, repeats, autodiff=False, model='bgk'):
@@ -27,6 +27,11 @@ def run(lattice, n, device, dtype, repeats, autodiff=False, model='bgk'):
     routes={"direct":lambda x:direct(x,.8),
             "gemm":lambda x:collide_bgk_gemm(x,.8,lattice=lattice),
             "fused":lambda x:collide_bgk_gemm_fused(x,.8,lattice=lattice)}
+    if model == "bgk":
+        routes["split"] = lambda x:collide_bgk_backend(x,.8,lattice=lattice,backend="split")
+        if dtype == torch.float32:
+            for backend in ("mixed","mixed_conservative"):
+                routes[backend] = lambda x,b=backend:collide_bgk_backend(x,.8,lattice=lattice,backend=b)
     if model != "bgk":
         from tensorlbm.gemm_collision import regularized_relax_gemm,trt_relax_gemm
         if lattice=="D2Q9":
