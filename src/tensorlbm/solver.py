@@ -4,7 +4,7 @@ from typing import Any, Callable, cast
 
 import torch
 
-from ._collision_primitives import trt_relax, regularized_relax
+from ._collision_primitives import trt_relax, regularized_relax, mrt_relax
 
 from .boundaries import (
     apply_antibb_channel_boundaries,
@@ -392,17 +392,10 @@ def collide_mrt(
         )
 
     ny, nx = f.shape[1], f.shape[2]
-    f_flat = f.reshape(9, -1)
-    rho, ux, uy = macroscopic(f)
-    feq = equilibrium(rho, ux, uy)
-    feq_flat = feq.reshape(9, -1)
-
-    moments = matrix @ f_flat
-    moments_eq = matrix @ feq_flat
+    feq = equilibrium(*macroscopic(f))
     if tau_field is None:
-        moments_star = moments - s_vec.unsqueeze(1) * (moments - moments_eq)
+        rates = s_vec.unsqueeze(1)
     else:
-        # Cell-wise shear relaxation for sponge layers: s_nu = 1/τ_eff(x, y).
         s_mat = torch.zeros((9, ny, nx), dtype=f.dtype, device=device)
         s_mat[1] = s_e
         s_mat[2] = s_eps
@@ -410,8 +403,8 @@ def collide_mrt(
         s_mat[6] = s_q
         s_mat[7] = 1.0 / tau_field
         s_mat[8] = 1.0 / tau_field
-        moments_star = moments - s_mat.reshape(9, -1) * (moments - moments_eq)
-    return (matrix_inv @ moments_star).reshape(9, ny, nx)
+        rates = s_mat.reshape(9, -1)
+    return mrt_relax(f, feq, matrix, matrix_inv, rates)
 
 
 def collide_rlbm(f: torch.Tensor, tau: float) -> torch.Tensor:

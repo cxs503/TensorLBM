@@ -31,3 +31,12 @@ def regularized_relax(f, feq, c, w, tau):
     for term in terms[1:]:
         projection = projection + term
     return feq + (1.0 - 1.0 / tau) * ((9.0 / 2.0) * w.view(shape) * projection)
+
+
+def mrt_relax(f, feq, matrix, matrix_inv, rates):
+    """Moment-space relaxation; rates are (Q, 1) or (Q, N)."""
+    q = matrix.shape[0]
+    moments = matrix @ f.reshape(q, -1)
+    moments_eq = matrix @ feq.reshape(q, -1)
+    moments_star = moments - rates * (moments - moments_eq)
+    return (matrix_inv @ moments_star).reshape(f.shape)
