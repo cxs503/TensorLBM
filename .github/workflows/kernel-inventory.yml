@@ -16,7 +16,7 @@ jobs:
       - name: Test audit tools
         run: |
           python -m pip install pytest
-          python -m pytest -q tests/test_audit_kernel_inventory.py tests/test_kernel_inventory_delta.py tests/test_kernel_inventory_summary.py tests/test_kernel_normalized_inventory.py
+          python -m pytest -q tests/test_audit_kernel_inventory.py tests/test_kernel_inventory_delta.py tests/test_kernel_inventory_summary.py tests/test_kernel_normalized_inventory.py tests/test_case_entrypoint_audit.py
       - name: Compare base and candidate
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -28,6 +28,9 @@ jobs:
           python tools/summarize_kernel_inventory.py "$RUNNER_TEMP/candidate.json" --output "$RUNNER_TEMP/candidate-summary.json"
           cat "$RUNNER_TEMP/base-summary.json" "$RUNNER_TEMP/candidate-summary.json"
           python tools/check_kernel_inventory_delta.py "$RUNNER_TEMP/base.json" "$RUNNER_TEMP/candidate.json"
+      - name: Census executable case scripts
+        if: always()
+        run: python tools/audit_case_entrypoints.py --output "$RUNNER_TEMP/case-entrypoints.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -37,4 +40,5 @@ jobs:
             ${{ runner.temp }}/candidate.json
             ${{ runner.temp }}/base-summary.json
             ${{ runner.temp }}/candidate-summary.json
+            ${{ runner.temp }}/case-entrypoints.json
           if-no-files-found: warn
