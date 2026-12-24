@@ -938,8 +938,16 @@ def rollout(
     walls: WallSpec | None = None,
     probe_start: int = 0,
     soft: SoftGeometry | None = None,
+    step_fn: Callable[..., torch.Tensor] | None = None,
+    step_kwargs: Mapping[str, object] | None = None,
 ) -> torch.Tensor | tuple[torch.Tensor, list[torch.Tensor]]:
     """Roll out :func:`differentiable_step` for *n_steps*, keeping the graph.
+
+    ``step_fn`` swaps the step operator for any callable with the signature of
+    :func:`differentiable_step` (e.g. the GEMM-form
+    :func:`tensorlbm.gemm_step.differentiable_step_gemm`, algebraically identical
+    and cheaper on large grids); ``step_kwargs`` are extra keyword arguments
+    forwarded to it every step (e.g. a fixed ``weight``).
 
     The plain mode stores every step's activations (memory grows linearly,
     ~9 ``(19, nz, ny, nx)`` tensors per step for BGK); ``checkpoint=True``
@@ -1019,6 +1027,8 @@ def rollout(
             walls=walls,
             outlet_prev=outlet_face,
             soft=soft,
+            step_fn=step_fn,
+            step_kwargs=step_kwargs,
         )
         if return_probes or convective:
             f, probe = out
@@ -1046,10 +1056,14 @@ def _step_for_rollout(
     walls: WallSpec | None,
     outlet_prev: torch.Tensor | None,
     soft: SoftGeometry | None = None,
+    step_fn: Callable[..., torch.Tensor] | None = None,
+    step_kwargs: Mapping[str, object] | None = None,
 ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
     """One rollout step, optionally wrapped in gradient checkpointing."""
+    step = step_fn if step_fn is not None else differentiable_step
+    extra = dict(step_kwargs) if step_kwargs else {}
     if not checkpoint:
-        return differentiable_step(
+        return step(
             f,
             tau,
             mask,
@@ -1060,9 +1074,10 @@ def _step_for_rollout(
             walls=walls,
             outlet_prev=outlet_prev,
             soft=soft,
+            **extra,
         )
     return _checkpoint(
-        differentiable_step,
+        step,
         f,
         tau,
         mask,
@@ -1074,4 +1089,5 @@ def _step_for_rollout(
         walls=walls,
         outlet_prev=outlet_prev,
         soft=soft,
+        **extra,
     )
