@@ -32,6 +32,7 @@ from .boundaries3d import (
 )
 from .d3q19 import equilibrium3d, macroscopic3d
 from .obstacles import compute_obstacle_forces_3d
+from .solver import advance_populations
 from .solver3d import collide_mrt3d, correct_mass3d, stream3d
 from .suboff_cad import SuboffHullType, build_suboff_mask
 from .suboff_resistance import _voxel_wetted_area
@@ -300,10 +301,12 @@ def run_suboff_d3q19_mrt_validation(
     density_max = float("-inf")
 
     for step in range(1, config.n_steps + 1):
-        # Collision (MRT)
-        f = collide_mrt3d(f, tau=tau)
-        # Streaming (pull scheme)
-        f = stream3d(f)
+        # Shared collision/streaming stage; force observer must run before walls.
+        f = advance_populations(
+            f,
+            collision=lambda populations: collide_mrt3d(populations, tau=tau),
+            streaming=stream3d,
+        )
         # Force measurement (momentum exchange, before bounce-back)
         fx_t, fy_t, fz_t = compute_obstacle_forces_3d(f, solid)
         fx = float(fx_t.item())
