@@ -91,11 +91,11 @@ from dataclasses import dataclass
 
 import torch
 
-from .d2q9 import OPPOSITE, W_EXACT, equilibrium, macroscopic
-from .solver import collide_bgk_with_moments
+from .d2q9 import C, OPPOSITE, W_EXACT, equilibrium, macroscopic
+from .solver import collide_bgk_with_moments, stream as stream_periodic
 
-CX: tuple[int, ...] = (0, 1, 0, -1, 0, 1, -1, -1, 1)
-CY: tuple[int, ...] = (0, 0, 1, 0, -1, 1, 1, -1, -1)
+CX: tuple[int, ...] = tuple(C[:, 0].tolist())
+CY: tuple[int, ...] = tuple(C[:, 1].tolist())
 
 CLOSURES = ("bb_static", "bb_moving", "penalization")
 
@@ -106,8 +106,8 @@ def _shift(field: torch.Tensor, i: int) -> torch.Tensor:
 
 
 def stream(f: torch.Tensor) -> torch.Tensor:
-    """Gather streaming (periodic wrap), differentiable, one roll per direction."""
-    return torch.stack([_shift(f[i], i) for i in range(9)], dim=0)
+    """Shared differentiable periodic D2Q9 streaming."""
+    return stream_periodic(f)
 
 
 def collide(f: torch.Tensor, tau):
