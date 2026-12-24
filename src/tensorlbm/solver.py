@@ -128,10 +128,10 @@ def collide_bgk_with_moments(
         return f - (f - feq) / tau, rho, ux, uy
     if tau_field.shape != rho.shape:
         raise ValueError(
-            f"collide_bgk: tau_field must have shape {tuple(rho.shape)} (ny, nx), "
+            f"collide_bgk: tau_field must have shape {tuple(rho.shape)} (..., ny, nx), "
             f"got {tuple(tau_field.shape)}"
         )
-    return f - (f - feq) / tau_field.to(device=f.device, dtype=f.dtype).unsqueeze(0), rho, ux, uy
+    return f - (f - feq) / tau_field.to(device=f.device, dtype=f.dtype).unsqueeze(-3), rho, ux, uy
 
 
 def collide_bgk_fused(f: torch.Tensor, tau: float | torch.Tensor) -> torch.Tensor:
@@ -471,13 +471,15 @@ def collide_rlbm(f: torch.Tensor, tau: float) -> torch.Tensor:
 
 
 def stream(f: torch.Tensor) -> torch.Tensor:
-    """Vectorised streaming by gathering from shifted source indices (periodic).
+    """Periodic streaming for (..., 9, ny, nx) by cached gather.
 
     Replaces the per-direction ``torch.roll`` loop with a single advanced-index
     gather, which is more GPU-friendly. Index tensors are cached per (shape,
     device) to avoid re-allocation on every call.
     """
-    ny, nx = f.shape[1], f.shape[2]
+    if f.ndim < 3 or f.shape[-3] != 9:
+        raise ValueError("D2Q9 populations must have shape (..., 9, ny, nx)")
+    ny, nx = f.shape[-2:]
     device = f.device
     c = C.to(device)
 
@@ -491,7 +493,7 @@ def stream(f: torch.Tensor) -> torch.Tensor:
         _stream2d_cache[cache_key] = (q_idx, y_idx, x_idx)
 
     q_idx, y_idx, x_idx = _stream2d_cache[cache_key]
-    return f[q_idx, y_idx, x_idx]
+    return f[..., q_idx, y_idx, x_idx]
 
 
 def correct_mass(f: torch.Tensor, target_mass: float) -> torch.Tensor:
