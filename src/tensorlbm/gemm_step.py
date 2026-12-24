@@ -18,6 +18,8 @@ Two execution forms share the matrices, tables, band plan and kernels:
 * :func:`differentiable_step_gemm` — drop-in for ``differentiable_step`` (soft solid, hard mask or
   plain periodic; same boundary specs) built so that every tensor a backward saves is never overwritten
   afterwards, hence usable under autograd on CPU, CUDA or SDAA (and under ``torch.utils.checkpoint``);
+  its backward is one pass per phase (the streaming is a pure permutation, the solid / boundary phase
+  a hand-written adjoint), never a clone of the whole gradient;
 * :func:`collide_gemm`, :func:`stream_into`, :func:`apply_boundaries_`, :func:`soft_mix_into`,
   :func:`soft_bounce_into`, :func:`band_momentum` — the in-place kernels of the forward-only NUMA-sharded
   executor of :mod:`tensorlbm.suboff_fast_cpu`, which runs them under ``no_grad`` on preallocated
@@ -35,7 +37,7 @@ from dataclasses import dataclass, fields
 import numpy as np
 import torch
 
-from ._lattice3d_primitives import stream_permute
+from ._lattice3d_primitives import _copy_pieces, stream_permute, stream_shift_pieces
 from .autograd_path import InletSpec, OutletSpec, WallSpec, apply_boundaries
 from .d3q19 import C as C3D
 from .d3q19 import equilibrium3d
@@ -78,6 +80,7 @@ OPP: list[int] = [_CL.index([-c[0], -c[1], -c[2]]) for c in C]
 FLIP_Y: list[int] = [_CL.index([c[0], -c[1], c[2]]) for c in C]
 FLIP_Z: list[int] = [_CL.index([c[0], c[1], -c[2]]) for c in C]
 SHIFTS: list[tuple[int, int, int]] = [(c[2], c[1], c[0]) for c in C]  # pull shifts (sz, sy, sx)
+INV_SHIFTS: list[tuple[int, int, int]] = [(-a, -b, -c) for a, b, c in SHIFTS]
 IN_Y_POS: list[int] = [q for q in range(19) if C[q][1] == 1]  # unknown (wrapped) at y = 0
 IN_Y_NEG: list[int] = [q for q in range(19) if C[q][1] == -1]  # unknown at y = ny - 1
 IN_Z_POS: list[int] = [
@@ -507,6 +510,156 @@ def soft_force(probe: torch.Tensor, plan: BandPlan, c: torch.Tensor) -> torch.Te
 
 
 # --------------------------------------------------------------------------- #
+# the post-collision phase with a hand-written adjoint
+# --------------------------------------------------------------------------- #
+@dataclass(frozen=True)
+class _SoftStepSpec:
+    """Constants of one :class:`_SoftStreamStep` call: the permutation tables of the periodic
+    streaming, the band boxes, which closures are active, and the kernel tables."""
+
+    tables: list
+    dst: tuple
+    bb: tuple | None
+    bb4: tuple | None
+    mix: bool
+    full: bool
+    bounce: bool
+    inlet: InletSpec | None
+    outlet: OutletSpec | None
+    walls: WallSpec | None
+    close_z: tuple[bool, bool]
+    k: GemmKernels
+
+
+def _wall_adjoint_(g: torch.Tensor, plane: tuple[slice, ...], sel: torch.Tensor, flip) -> None:
+    """Adjoint, in place on the gradient *g*, of ``f[plane] = where(sel, f[plane][flip], f[plane])``.
+
+    The free-slip wall is not a permutation: the known directions are read twice (they stay and are
+    mirrored into the unknown ones), the unknown directions are never read.  Hence the known ones
+    receive both gradients and the unknown ones none."""
+
+    zero = torch.zeros((), dtype=g.dtype, device=g.device)
+    keep = g[plane]
+    g[plane] = torch.where(sel, zero, keep) + (keep * sel)[flip]
+
+
+class _SoftStreamStep(torch.autograd.Function):
+    """Streaming, band mix, closures and soft bounce-back of one step with a hand-written adjoint.
+
+    The forward is the chain the step always ran, on one fresh buffer: the periodic pull streaming
+    of the collided state (one pass of slice copies), the post-streaming band mix, the plane
+    overwrites of the SUBOFF closures, the probe, and the bounce-back written into a clone of the
+    probe.  Written as autograd ops, every in-place phase was a ``CopySlices`` node whose backward
+    clones the whole ``(19, nz, ny, nx)`` gradient: 19 (mix) + 6 (closures) + 1 (bounce) clones per
+    step, an order of magnitude more traffic than the streaming itself.  The adjoint here is one
+    full-field pass to assemble the probe gradient (the clone's pass-through plus the bounce terms
+    on the band box), plane-sized adjoints of the closures, one pass of the inverse permutation for
+    the gradient of the collided state, and band-box-sized terms for the mix, the bounce and the
+    weights.  Every term is a differentiable op, so double backward works.
+
+    Inputs: ``f`` (step input), ``f_col`` (collided state), the band weights ``w_bb`` / ``s_bb``
+    and the stacked shifted weights ``s_shift`` (``None`` without a band mix), the inlet plane
+    (``None`` without an inlet) and the full weight ``w_full`` (``None`` unless the band reaches the
+    domain edge).  Outputs: ``(f_new, probe)``, or just the probe without a bounce-back.
+    """
+
+    @staticmethod
+    def forward(ctx, f, f_col, w_bb, s_bb, s_shift, inlet_plane, w_full, spec):
+        ctx.set_materialize_grads(False)
+        ctx.spec = spec
+        out = torch.empty_like(f_col)
+        if spec.full:
+            _copy_pieces(out, w_full * f_col + (1.0 - w_full) * f, spec.tables)
+        else:
+            _copy_pieces(out, f_col, spec.tables)
+            if spec.mix:
+                d = f[spec.bb4] - f_col[spec.bb4]
+                for q in range(19):
+                    out[q][spec.dst[q]] += s_shift[q] * d[q]
+        out = apply_boundaries_(
+            out, inlet=spec.inlet, outlet=spec.outlet, walls=spec.walls, k=spec.k, close_z=spec.close_z
+        )
+        # the probe is saved as well: the box values enter the weight gradients, and a saved
+        # output keeps its history, so double backward sees that dependence
+        ctx.save_for_backward(f, f_col, w_bb, s_bb, s_shift, inlet_plane, w_full, out)
+        if not spec.bounce:
+            return out
+        p = out[spec.bb4]
+        f_new = out.clone()
+        f_new[spec.bb4] = w_bb * p + s_bb.unsqueeze(0) * p[spec.k.opp]
+        return f_new, out
+
+    @staticmethod
+    def backward(ctx, g_new, g_probe=None):
+        needs = ctx.needs_input_grad
+        if not any(needs) or (g_new is None and g_probe is None):
+            return (None,) * 8
+        spec = ctx.spec
+        if not spec.bounce:  # single output: its gradient arrives as the first argument
+            g_probe, g_new = g_new, None
+        f, f_col, w_bb, s_bb, s_shift, inlet_plane, w_full, out = ctx.saved_tensors
+        bb4, k = spec.bb4, spec.k
+        bounce = spec.bounce and g_new is not None
+        closures = spec.inlet is not None or spec.outlet is not None or spec.walls is not None
+        if bounce:
+            # the probe gradient: the clone's pass-through, the external probe gradient, the bounce
+            gnb = g_new[bb4]
+            G = g_new.clone() if g_probe is None else g_new + g_probe
+            gb = w_bb * gnb + s_bb.unsqueeze(0) * gnb[k.opp]
+            if g_probe is not None:
+                gb = gb + g_probe[bb4]
+            G[bb4] = gb
+        else:
+            G = g_probe.clone() if closures else g_probe
+        zero = torch.zeros((), dtype=G.dtype, device=G.device)
+        if spec.outlet is not None:
+            gl = G[..., -1:]
+            G[..., -2:-1] += torch.where(k.sel_out, gl, zero)
+            G[..., -1:] = torch.where(k.sel_out, zero, gl)
+        g_inlet = None
+        if spec.inlet is not None:
+            if needs[5]:
+                g_inlet = G[..., :1].sum(dim=(1, 2, 3), keepdim=True)
+            G[..., :1] = 0
+        if spec.walls is not None:
+            if spec.close_z[1]:
+                _wall_adjoint_(G, (slice(None), slice(-1, None)), k.sel_in_z_neg, k.flip_z)
+            if spec.close_z[0]:
+                _wall_adjoint_(G, (slice(None), slice(0, 1)), k.sel_in_z_pos, k.flip_z)
+            _wall_adjoint_(G, (slice(None), slice(None), slice(-1, None)), k.sel_in_y_neg, k.flip_y)
+            _wall_adjoint_(G, (slice(None), slice(None), slice(0, 1)), k.sel_in_y_pos, k.flip_y)
+        gf = gcol = gw = gs = gss = gw_full = None
+        if spec.full:
+            if needs[0] or needs[1] or needs[6]:
+                g_pre = stream_permute(G, INV_SHIFTS)
+                if needs[6]:
+                    gw_full = (g_pre * (f_col - f)).sum(dim=0)
+                if needs[1]:
+                    gcol = w_full * g_pre
+                if needs[0]:
+                    gf = (1.0 - w_full) * g_pre
+        elif needs[1]:
+            gcol = stream_permute(G, INV_SHIFTS)
+        if spec.mix:
+            gd = torch.stack([G[q][dst] for q, dst in enumerate(spec.dst)])
+            gmix = s_shift * gd
+            if gcol is not None:
+                gcol[bb4] -= gmix
+            if needs[0]:
+                gf = torch.zeros_like(f)
+                gf[bb4] += gmix
+            if needs[4]:
+                gss = (f[bb4] - f_col[bb4]) * gd
+        if bounce:
+            p = out[bb4]
+            po = p[k.opp]
+            if needs[2]:
+                gw = (gnb * p).sum(dim=0, keepdim=True)
+            if needs[3]:
+                gs = (gnb * po).sum(dim=0)
+        return gf, gcol, gw, gs, gss, g_inlet, gw_full, None
+
+# --------------------------------------------------------------------------- #
 # the differentiable GEMM step
 # --------------------------------------------------------------------------- #
 def _post_stream_mix(
@@ -582,21 +735,51 @@ def differentiable_step_gemm(
         if w is None
         else (band_plan(1.0 - w) if band == "auto" else band)
     )
-    if plan.empty:
-        out = stream_(f_col)
-    elif plan.full:
-        # the band reaches the domain edge: the production order on the full field
-        out = stream_(w * f_col + (1.0 - w) * f)
-    else:
-        out = stream_(f_col)
-        _post_stream_mix(out, f, f_col, plan)
     if outlet is not None and outlet.method == "convective" and outlet_prev is None:
         outlet_prev = f[..., -1:]  # the production step seeds the first step from its input
-    out = apply_boundaries_(
-        out, inlet=inlet, outlet=outlet, walls=walls, k=k, outlet_prev=outlet_prev
-    )
-    probe = out
-    if plan.empty:
+    if plan.empty and inlet is None and outlet is None and walls is None:
+        probe = stream_(f_col)
         return (probe, probe) if return_probe else probe
-    f_new = soft_bounce_into(probe.clone(), probe, plan, k.opp)
+    if not _simple_closures(inlet, outlet, walls):
+        # closures outside the plane-overwrite family: the functional production boundary phase
+        if plan.full:
+            out = stream_(w * f_col + (1.0 - w) * f)
+        else:
+            out = stream_(f_col)
+            if not plan.empty:
+                _post_stream_mix(out, f, f_col, plan)
+        out = apply_boundaries_(
+            out, inlet=inlet, outlet=outlet, walls=walls, k=k, outlet_prev=outlet_prev
+        )
+        if plan.empty:
+            return (out, out) if return_probe else out
+        f_new = soft_bounce_into(out.clone(), out, plan, k.opp)
+        return (f_new, out) if return_probe else f_new
+    spec = _SoftStepSpec(
+        tables=stream_shift_pieces(f.shape[1:], SHIFTS),
+        dst=plan.dst,
+        bb=plan.bb,
+        bb4=plan.bb4,
+        mix=not plan.empty and not plan.full,
+        full=plan.full,
+        bounce=not plan.empty,
+        inlet=inlet,
+        outlet=outlet,
+        walls=walls,
+        close_z=(True, True),
+        k=k,
+    )
+    outs = _SoftStreamStep.apply(
+        f,
+        f_col,
+        plan.w_bb,
+        plan.s_bb,
+        torch.stack(plan.s_shift) if spec.mix else None,
+        None if inlet is None else inlet_plane(inlet, f.dtype, f.device),
+        w,
+        spec,
+    )
+    if not spec.bounce:
+        return (outs, outs) if return_probe else outs
+    f_new, probe = outs
     return (f_new, probe) if return_probe else f_new
