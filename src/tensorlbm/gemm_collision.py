@@ -86,3 +86,30 @@ def collide_bgk_gemm_fused(f: torch.Tensor, tau: float, *, lattice: str):
     features += [j[i]*u[k] for i in range(d) for k in range(i+1,d)]
     matrix = _fused_matrix(lattice,str(f.device),f.dtype,float(tau))
     return (matrix @ torch.cat((flat,torch.stack(features)),dim=0)).reshape_as(f)
+
+
+@lru_cache(maxsize=64)
+def _hermite_matrices(lattice: str, device: str, dtype: torch.dtype):
+    p,a = _matrices(lattice,"cpu",torch.float64)
+    c,w = p[1:].T,a[:,0]
+    d = c.shape[1]
+    pairs = [(i,i) for i in range(d)] + [(i,j) for i in range(d) for j in range(i+1,d)]
+    h = torch.stack([c[:,i]*c[:,j] for i,j in pairs])
+    b = torch.stack([(c[:,i]*c[:,j]-1/3) if i==j else 2*c[:,i]*c[:,j] for i,j in pairs],dim=1)
+    b = 4.5*w[:,None]*b
+    return h.to(device=device,dtype=dtype),b.to(device=device,dtype=dtype)
+
+
+def regularized_relax_gemm(f, feq, tau, *, lattice: str):
+    """Two GEMMs for second-order non-equilibrium Hermite projection.
+
+    Explicit opt-in; equilibrium is supplied by the caller. Uses exact
+    rational lattice weights, not legacy rounded FP32 weight tables.
+    """
+    h,b = _hermite_matrices(lattice,str(f.device),f.dtype)
+    q = h.shape[1]
+    if f.shape != feq.shape or f.shape[0] != q:
+        raise ValueError("incompatible populations")
+    stress = h @ (f-feq).reshape(q,-1)
+    projected = (b @ stress).reshape_as(f)
+    return feq + (1-1/tau)*projected
