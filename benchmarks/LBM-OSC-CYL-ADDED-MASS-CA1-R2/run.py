@@ -33,7 +33,7 @@ from pathlib import Path
 
 import numpy as np
 
-REPO = Path(__file__).resolve().parents[3]
+REPO = Path(__file__).resolve().parents[2]  # repo root (benchmarks/<case>/ -> 2 up)
 sys.path.insert(0, str(REPO / "src"))
 
 from tensorlbm.oscillatory_cylinder_inertia import ArmCase, run_arm  # noqa: E402
@@ -140,6 +140,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--measure", type=float, default=4.0, help="periods kept")
     ap.add_argument("--out", default="benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1-R2/runs/osc_cyl_added_mass_ca1_r2.json")
     ap.add_argument("--threads", type=int, default=8)
+    ap.add_argument("--mission-id", type=int, default=34919, help="mission id for verdict.json")
+    ap.add_argument("--round", type=int, default=2, help="benchmark round for verdict.json")
     args = ap.parse_args(argv)
     out_root = Path(args.out)
     out_root.mkdir(parents=True, exist_ok=True)
@@ -214,8 +216,8 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     v = {
-        "mission_id": 34832,
-        "round": 1,
+        "mission_id": args.mission_id,
+        "round": args.round,
         "verdict": verdict,
         "ref": {
             "C_a": REF,

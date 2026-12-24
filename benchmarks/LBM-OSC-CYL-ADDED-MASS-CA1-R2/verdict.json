@@ -28,8 +28,8 @@
       "e1_e2_spread": 0.0008705419189177662
     }
   },
-  "mission_id": 34902,
-  "notes": "finest (res32) |C_a(E2)-1|/1 = 0.0892 (8.9%); 3/3 resolutions pass the 15% rule (E2 primary). E1/E2 spread 0.0009 (pass < 0.1: True).",
+  "mission_id": 34919,
+  "notes": "Reference correction (step 0): the original design quoted C_M = 2 (Morison 1 + C_a); that value is UNREACHABLE in a body-forced doubly-periodic box because the undisturbed flow has no ambient pressure gradient -> no Froude-Krylov term (Lamb Hydrodynamics art. 92; Landau & Lifshitz Fluid Mechanics \u00a711), so the in-phase coefficient is C_a = 1, not C_M = 2 (locked by tests/test_oscillatory_cylinder_inertia.py::test_benchmark_ca1_r2_reference_semantics_and_tolerance). Round-2 re-run (cluster cj15024, node m22, deterministic solver): finest (res32) |C_a(E2,D_halfway)-1|/1 = 0.0892 (8.9%); 3/3 resolutions pass the 15% rule (E2 primary); E1/E2 spread 0.0009 (0.09% < 10% cross-check); all stability_ok=True. Viscous caveat: at beta=100 the exact unsteady-Stokes in-phase coefficient is C_I=1.1596 (+16% above the inviscid reference), so the 15% band vs 1.0 is the predeclared tolerance for this inertia-operator verification.",
   "pass_rule": "|C_a(E2, D_halfway) - 1.00| / 1.00 <= 15% at the finest resolution AND >=2 of 3 pass; |E2-E1|/E2 < 10% at finest.",
   "ref": {
     "C_a": 1.0,
@@ -52,8 +52,8 @@
       "E2_halfway": 0.0891881637948766
     }
   },
-  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1-R2/run.py --D 16,24,32 --box 16 --KC 0.5 --out runs/osc_cyl_added_mass_ca1_r2.json",
-  "round": 1,
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1-R2/run.py --D 16,24,32 --box 16.0 --KC 0.5 --out runs/osc_cyl_added_mass_ca1_r2.json",
+  "round": 2,
   "tolerance": {
     "quantity": "C_a (E2, D_halfway)",
     "rel_tol": 0.15
