@@ -20,14 +20,14 @@ def _matrices(lattice: str, device: str, dtype: torch.dtype):
         from .d3q27 import C, W_EXACT64 as w
     else:
         raise ValueError("unsupported lattice")
-    c = C.to(device=device,dtype=dtype)
-    w = w.to(device=device,dtype=dtype)
+    c = C.to(device='cpu',dtype=torch.float64)
+    w = w.to(device='cpu',dtype=torch.float64)
     q,d = c.shape
-    p = torch.cat((torch.ones((1,q),device=device,dtype=dtype),c.T),0)
+    p = torch.cat((torch.ones((1,q),device='cpu',dtype=torch.float64),c.T),0)
     cols = [torch.ones_like(w)] + [3*c[:,i] for i in range(d)]
     cols += [4.5*c[:,i].square()-1.5 for i in range(d)]
     cols += [9*c[:,i]*c[:,j] for i in range(d) for j in range(i+1,d)]
-    return p, w[:,None]*torch.stack(cols,dim=1)
+    return p.to(device=device,dtype=dtype), (w[:,None]*torch.stack(cols,dim=1)).to(device=device,dtype=dtype)
 
 
 def collide_bgk_gemm(f: torch.Tensor, tau, *, lattice: str):
