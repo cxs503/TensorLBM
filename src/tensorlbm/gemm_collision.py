@@ -113,3 +113,33 @@ def regularized_relax_gemm(f, feq, tau, *, lattice: str):
     stress = h @ (f-feq).reshape(q,-1)
     projected = (b @ stress).reshape_as(f)
     return feq + (1-1/tau)*projected
+
+
+@lru_cache(maxsize=64)
+def _opposite_matrix(lattice: str, device: str, dtype: torch.dtype):
+    p,_ = _matrices(lattice,"cpu",torch.float64)
+    c = p[1:].T
+    opposite = (c[:,None,:] == -c[None,:,:]).all(-1)
+    return opposite.to(device=device,dtype=dtype)
+
+
+def trt_relax_gemm(f, feq, tau_plus, lambda_trt=3/16, *, lattice: str):
+    """Dense GEMM form of TRT relaxation, for comparison with sparse direct TRT.
+
+    Spatially uniform scalar rates only. Tensor scalar rates retain gradients.
+    Dense multiplication is not assumed faster than opposite-index gathers.
+    """
+    opp = _opposite_matrix(lattice,str(f.device),f.dtype)
+    q = opp.shape[0]
+    if f.shape != feq.shape or f.shape[0] != q:
+        raise ValueError("incompatible populations")
+    for value in (tau_plus,lambda_trt):
+        if isinstance(value,torch.Tensor) and value.ndim != 0:
+            raise ValueError("TRT GEMM requires scalar rates")
+    if not bool(tau_plus > .5) or not bool(lambda_trt > 0):
+        raise ValueError("invalid TRT rates")
+    sp = 1/tau_plus
+    sm = 1/(.5+lambda_trt/(tau_plus-.5))
+    eye = torch.eye(q,device=f.device,dtype=f.dtype)
+    r = .5*(sp+sm)*eye + .5*(sp-sm)*opp
+    return (f.reshape(q,-1)-r@(f-feq).reshape(q,-1)).reshape_as(f)
