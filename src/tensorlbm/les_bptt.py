@@ -241,12 +241,20 @@ def unroll(
     ``Unroll`` returns the same chain).  ``sc`` may be a tensor with
     ``requires_grad=True``; gradients then flow back through ``n_steps``.
     """
+    # Local import avoids the solver's LES delegation import cycle.
+    from .solver import advance_populations
+
     states: list[UnrollState] = []
     f = f0
     rho = vel = None
     for step in range(n_steps):
-        f, rho, vel = collide_les(f, tau0=tau0, sc=sc, boundary=boundary, les=les)
-        f = stream(f)
+        f = advance_populations(
+            f,
+            collision=lambda populations: collide_les(
+                populations, tau0=tau0, sc=sc, boundary=boundary, les=les
+            )[0],
+            streaming=stream,
+        )
         rho, vel = density_velocity(f)
         states.append(UnrollState(step=step, f=f, rho=rho, vel=vel))
     return states
