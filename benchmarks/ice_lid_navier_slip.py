@@ -19,14 +19,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from tensorlbm.d3q19 import equilibrium3d, macroscopic3d
 from tensorlbm.navier_slip_bc import navier_slip_cells_3d
-from tensorlbm.solver3d import stream3d
-
-
-def collide_bgk(f, tau):
-    """Simple BGK collision."""
-    rho, ux, uy, uz = macroscopic3d(f)
-    feq = equilibrium3d(rho, ux, uy, uz)
-    return f - (f - feq) / tau
+from tensorlbm.solver3d import collide_bgk3d, stream3d
 
 
 def anchor1_navier_slip_couette():
@@ -76,7 +69,7 @@ def anchor1_navier_slip_couette():
 
     n_steps = 3000
     for step in range(n_steps):
-        f = collide_bgk(f, tau)
+        f = collide_bgk3d(f, tau)
         f = stream3d(f)
         f = navier_slip_cells_3d(f, bottom_mask, axis=1, Ls=0.0, u_wall=0.0)
         f = navier_slip_cells_3d(f, top_mask, axis=1, Ls=0.0, u_wall=U_wall)
@@ -118,7 +111,7 @@ def anchor1_navier_slip_couette():
 
         n_steps = 3000
         for step in range(n_steps):
-            f = collide_bgk(f, tau)
+            f = collide_bgk3d(f, tau)
             f = stream3d(f)
             f = navier_slip_cells_3d(f, bottom_mask, axis=1, Ls=Ls, u_wall=0.0)
             f = navier_slip_cells_3d(f, top_mask, axis=1, Ls=Ls, u_wall=U_wall)
@@ -250,9 +243,7 @@ def anchor2_free_surface_ice_lid_hydrostatic():
         mass_before_collision = f.sum().double().item()
 
         # Collision
-        rho, ux, uy, uz = macroscopic3d(f)
-        feq = equilibrium3d(rho, ux, uy, uz)
-        f = f - (f - feq) / tau
+        f = collide_bgk3d(f, tau)
 
         # Measure mass after collision
         mass_after_collision = f.sum().double().item()
