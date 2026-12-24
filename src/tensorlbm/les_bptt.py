@@ -60,6 +60,8 @@ from typing import Iterable, Sequence
 import torch
 import torch.nn.functional as F
 
+from .d2q9 import C, OPPOSITE, W_EXACT
+
 __all__ = [
     "D2Q9_C",
     "D2Q9_W",
@@ -82,38 +84,12 @@ __all__ = [
 # (turbulence_closure.lattice.D2Q9) and with the upstream reference tables:
 #   0:(0,0) 1:(1,0) 2:(0,1) 3:(-1,0) 4:(0,-1) 5:(1,1) 6:(-1,1) 7:(-1,-1) 8:(1,-1)
 # --------------------------------------------------------------------------
-_C_LIST = (
-    (0, 0),
-    (1, 0),
-    (0, 1),
-    (-1, 0),
-    (0, -1),
-    (1, 1),
-    (-1, 1),
-    (-1, -1),
-    (1, -1),
-)
-_W_LIST = (
-    4.0 / 9.0,
-    1.0 / 9.0,
-    1.0 / 9.0,
-    1.0 / 9.0,
-    1.0 / 9.0,
-    1.0 / 36.0,
-    1.0 / 36.0,
-    1.0 / 36.0,
-    1.0 / 36.0,
-)
+_C_LIST = tuple(tuple(row) for row in C.tolist())
+_W_LIST = W_EXACT
 
-D2Q9_C = torch.tensor(_C_LIST, dtype=torch.float64)
-D2Q9_W = torch.tensor(_W_LIST, dtype=torch.float64)
-D2Q9_OPP = torch.tensor(
-    [
-        next(i for i, c in enumerate(_C_LIST) if c == (-cx, -cy))
-        for cx, cy in _C_LIST
-    ],
-    dtype=torch.long,
-)
+D2Q9_C = C.to(dtype=torch.float64)
+D2Q9_W = torch.tensor(_W_LIST, dtype=torch.float64, device="cpu")
+D2Q9_OPP = OPPOSITE.clone()
 # E_i = sum_{n,m in {x,y,z}} |c_n c_m| evaluated per direction, exactly as the
 # reference implementation accumulates it (the z component is zero in 2-D, so
 # E_i = (|c_ix| + |c_iy|)^2 for the D2Q9 set: 0,1,1,1,1,4,4,4,4).
@@ -217,13 +193,8 @@ def collide_les(
 
     Returns ``(f_post_collision, rho, vel)``.
     """
-    c, _, opp, _, _ = _tables(f.dtype, f.device)
-    del c
-    rho = f.sum(dim=1, keepdim=True)
-    vel = (f.unsqueeze(2) * _tables(f.dtype, f.device)[0].view(1, 9, 2, 1, 1)).sum(
-        dim=1
-    )
-    vel = vel / rho
+    _, _, opp, _, _ = _tables(f.dtype, f.device)
+    rho, vel = density_velocity(f)
     feq = equilibrium(rho, vel)
     tau = les_relaxation_time(tau0, sc, rho, f, feq, les=les)
     out = f - (f - feq) / tau
@@ -282,10 +253,7 @@ def unroll(
     for step in range(n_steps):
         f, rho, vel = collide_les(f, tau0=tau0, sc=sc, boundary=boundary, les=les)
         f = stream(f)
-        rho = f.sum(dim=1, keepdim=True)
-        vel = (f.unsqueeze(2) * _tables(f.dtype, f.device)[0].view(1, 9, 2, 1, 1)).sum(
-            dim=1
-        ) / rho
+        rho, vel = density_velocity(f)
         states.append(UnrollState(step=step, f=f, rho=rho, vel=vel))
     return states
 
