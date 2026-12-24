@@ -52,3 +52,37 @@ def collide_bgk_gemm(f: torch.Tensor, tau, *, lattice: str):
     features += [j[i]*u[k] for i in range(d) for k in range(i+1,d)]
     feq = (a @ torch.stack(features)).reshape_as(f)
     return f-(f-feq)/tau
+
+
+@lru_cache(maxsize=64)
+def _fused_matrix(lattice: str, device: str, dtype: torch.dtype, tau: float):
+    """Constant relaxation matrix, formed in FP64 before runtime cast."""
+    p, a = _matrices(lattice, "cpu", torch.float64)
+    q = p.shape[1]
+    omega = 1.0 / tau
+    matrix = torch.cat(((1-omega)*torch.eye(q,dtype=torch.float64), omega*a),dim=1)
+    return matrix.to(device=device,dtype=dtype)
+
+
+def collide_bgk_gemm_fused(f: torch.Tensor, tau: float, *, lattice: str):
+    """Two GEMMs with relaxation folded into the second matrix.
+
+    Constant scalar tau only. Differentiable with respect to populations,
+    not tau. Explicit opt-in; larger feature workspace than unfused BGK.
+    """
+    if isinstance(tau, torch.Tensor) or not .5 < tau < float("inf"):
+        raise ValueError("fused backend requires constant scalar tau > 0.5")
+    if not f.is_floating_point():
+        raise ValueError("floating populations required")
+    p, _ = _matrices(lattice,str(f.device),f.dtype)
+    q,d = p.shape[1],p.shape[0]-1
+    if f.ndim != d+1 or f.shape[0] != q:
+        raise ValueError("expected direction-first lattice populations")
+    flat = f.reshape(q,-1)
+    m = p @ flat
+    rho,j = m[0],m[1:]
+    u = j/rho.clamp_min(1e-12)
+    features = [rho,*j,*[j[i]*u[i] for i in range(d)]]
+    features += [j[i]*u[k] for i in range(d) for k in range(i+1,d)]
+    matrix = _fused_matrix(lattice,str(f.device),f.dtype,float(tau))
+    return (matrix @ torch.cat((flat,torch.stack(features)),dim=0)).reshape_as(f)
