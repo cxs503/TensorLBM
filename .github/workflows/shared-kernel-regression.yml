@@ -4,6 +4,11 @@ on:
     paths:
       - 'src/tensorlbm/**'
       - 'tests/test_shared*'
+      - 'tests/test_material*'
+      - 'tests/test_tagged*'
+      - 'tests/test_d3q27_low_memory.py'
+      - 'tests/test_suboff*'
+      - 'benchmarks/water_entry/single_drop/colorg_water_entry.py'
       - 'tests/test_*common*'
       - 'tests/test_*canonical*'
       - 'tests/test_*batched*'
@@ -42,7 +47,17 @@ jobs:
             tests/test_shared_3d_primitives.py tests/test_shared_3d_bgk_roll.py \
             tests/test_shared_trt.py tests/test_shared_rlbm.py tests/test_shared_mrt.py \
             tests/test_suboff_common_step.py tests/test_shared_bfl_links.py \
-            tests/test_bfl_common_consolidation.py tests/test_suboff_shared_q.py
+            tests/test_bfl_common_consolidation.py tests/test_suboff_shared_q.py \
+            tests/test_suboff_appendage_cross_lattice.py tests/test_d3q27_low_memory.py \
+            tests/test_shared_cv_momentum.py tests/test_shared_mcmp_trt.py \
+            tests/test_material_depth.py tests/test_material_tag.py tests/test_tagged_two_pdf_step.py
+      - name: Original high-density-ratio tagged water-entry probe
+        if: always()
+        run: |
+          mkdir -p artifacts/shared-kernel
+          PYTHONPATH=src python benchmarks/water_entry/single_drop/colorg_water_entry.py \
+            --tagged-probe --n-cells 40 --rho-a0 1000 --rho-b0 1 --steps 500 \
+            --out artifacts/shared-kernel/water-entry-tagged.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
