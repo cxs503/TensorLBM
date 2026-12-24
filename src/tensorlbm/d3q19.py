@@ -2,6 +2,8 @@ import functools
 
 import torch
 
+from ._lattice3d_primitives import equilibrium_3d, moments_3d
+
 # D3Q19 lattice velocities (cx, cy, cz), weights, and opposite-direction mapping
 C = torch.tensor(
     [
@@ -110,19 +112,7 @@ def equilibrium3d(
     if device is None:
         device = rho.device
     c = _c_on(device)
-    w = _w_on(device, rho.dtype).view(19, 1, 1, 1)
-
-    u_sq = ux * ux + uy * uy + uz * uz
-    cu = (
-        c[:, 0].view(19, 1, 1, 1) * ux
-        + c[:, 1].view(19, 1, 1, 1) * uy
-        + c[:, 2].view(19, 1, 1, 1) * uz
-    )
-    result = w * rho.unsqueeze(0) * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * u_sq.unsqueeze(0))
-    if out is not None:
-        out.copy_(result)
-        return out
-    return result
+    return equilibrium_3d(rho, ux, uy, uz, c, _w_on(device, rho.dtype), out)
 
 
 def equilibrium3d_low_memory(
@@ -177,13 +167,7 @@ def macroscopic3d(
     if device is None:
         device = f.device
     c = _c_on(device)
-
-    rho = f.sum(dim=0)
-    rho_safe = torch.clamp(rho, min=1e-12)
-    ux = (f * c[:, 0].view(19, 1, 1, 1)).sum(dim=0) / rho_safe
-    uy = (f * c[:, 1].view(19, 1, 1, 1)).sum(dim=0) / rho_safe
-    uz = (f * c[:, 2].view(19, 1, 1, 1)).sum(dim=0) / rho_safe
-    return rho, ux, uy, uz
+    return moments_3d(f, c)
 
 
 def macroscopic3d_low_memory(

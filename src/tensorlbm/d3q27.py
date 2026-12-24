@@ -23,6 +23,8 @@ from typing import Any
 
 import torch
 
+from ._lattice3d_primitives import equilibrium_3d, moments_3d
+
 # Cache for streaming index tensors keyed by (nz, ny, nx, device_type, device_index)
 _stream27_cache: dict[
     tuple[Any, ...],
@@ -395,19 +397,7 @@ def equilibrium27(
     if device is None:
         device = rho.device
     c = _c_on(device).to(dtype=rho.dtype)
-    w = _w_on(device, rho.dtype).view(27, 1, 1, 1)
-
-    cx = c[:, 0].view(27, 1, 1, 1)
-    cy = c[:, 1].view(27, 1, 1, 1)
-    cz = c[:, 2].view(27, 1, 1, 1)
-
-    u_sq = ux * ux + uy * uy + uz * uz
-    cu = cx * ux + cy * uy + cz * uz
-    result = w * rho.unsqueeze(0) * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * u_sq.unsqueeze(0))
-    if out is not None:
-        out.copy_(result)
-        return out
-    return result
+    return equilibrium_3d(rho, ux, uy, uz, c, _w_on(device, rho.dtype), out)
 
 
 def macroscopic27(
@@ -426,16 +416,7 @@ def macroscopic27(
     if device is None:
         device = f.device
     c = _c_on(device).to(dtype=f.dtype)
-    cx = c[:, 0].view(27, 1, 1, 1)
-    cy = c[:, 1].view(27, 1, 1, 1)
-    cz = c[:, 2].view(27, 1, 1, 1)
-
-    rho = f.sum(dim=0)
-    rho_safe = torch.clamp(rho, min=1e-12)
-    ux = (f * cx).sum(dim=0) / rho_safe
-    uy = (f * cy).sum(dim=0) / rho_safe
-    uz = (f * cz).sum(dim=0) / rho_safe
-    return rho, ux, uy, uz
+    return moments_3d(f, c)
 
 
 from .registry import capability
