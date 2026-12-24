@@ -21,9 +21,11 @@ from __future__ import annotations
 
 import os
 
+import numpy as np
 import pytest
 import torch
 
+from tensorlbm import gemm_collision
 from tensorlbm.autograd_path import (
     InletSpec,
     OutletSpec,
@@ -48,6 +50,7 @@ from tensorlbm.gemm_step import (
     apply_boundaries_,
     band_momentum,
     band_plan,
+    build_mats,
     collide_gemm,
     differentiable_step_gemm,
     kernels,
@@ -209,8 +212,36 @@ def test_collide_gemm_tensor_tau_keeps_gradient() -> None:
     assert rel(k.M.detach(), kernels(TAU, dtype=torch.float64, device=DEVICE).M) < 1e-15
 
 
+def test_matrices_are_the_common_bgk_backend() -> None:
+    """P and M are the D3Q19 matrices of tensorlbm.gemm_collision (one source for all lattices)."""
+    p, a = gemm_collision._matrices("D3Q19", "cpu", torch.float64)
+    P, M = build_mats(0.8, np.float64)
+    torch.testing.assert_close(torch.from_numpy(P), p, rtol=0, atol=0)
+    fused = gemm_collision._fused_matrix("D3Q19", "cpu", torch.float64, 0.8)
+    torch.testing.assert_close(torch.from_numpy(M), fused, rtol=1e-14, atol=1e-15)
+    expected = torch.cat([(1.0 - 1.0 / 0.8) * torch.eye(19, dtype=torch.float64), a / 0.8], dim=1)
+    torch.testing.assert_close(torch.from_numpy(M), expected, rtol=0, atol=0)
+    assert (
+        rel(kernels(0.8, dtype=torch.float64, device=DEVICE).M.cpu(), torch.from_numpy(M)) < 1e-15
+    )
+
+
+@pytest.mark.parametrize("dtype", [torch.float32, torch.float64])
+@pytest.mark.parametrize("split", [False, True])
+def test_collide_gemm_matches_common_bgk_backend(dtype, split) -> None:
+    f = off_equilibrium_f0(dtype)
+    k = kernels(TAU, dtype=dtype, device=DEVICE)
+    got = collide_gemm(f, k.P, k.M, split=split)
+    if split:
+        ref = gemm_collision.collide_bgk_gemm(f, TAU, lattice="D3Q19")
+    else:
+        ref = gemm_collision.collide_bgk_gemm_fused(f, TAU, lattice="D3Q19")
+    assert rel(got, ref) < (2e-6 if dtype == torch.float32 else 1e-13)
+
+
 # ---------------------------------------------------------------------------
 # 3. streaming
+# ---------------------------------------------------------------------------
 # ---------------------------------------------------------------------------
 def test_stream_equals_stream3d_bitwise() -> None:
     f = off_equilibrium_f0(torch.float32)
