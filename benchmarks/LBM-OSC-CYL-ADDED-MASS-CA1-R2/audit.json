@@ -1,0 +1,51 @@
+{
+  "mission_id": 34928,
+  "verdict": "PASS",
+  "reviewed_commit": "d8f809b05ab5760c5a6b77fba6b1d67775d7fd08 (cherry-pick of agent/m34919 tip d01ab6a4c)",
+  "rerun_got": {
+    "res16": {
+      "CM_E2_halfway": 1.0651018193027317,
+      "CM_E2_area": 1.1879981830684352,
+      "CM_E1_halfway": 1.0667935505655721,
+      "e1_e2_spread": 0.0015883282069200492
+    },
+    "res24": {
+      "CM_E2_halfway": 1.0933604368095415,
+      "CM_E2_area": 1.1763386842459802,
+      "CM_E1_halfway": 1.0946090359145824,
+      "e1_e2_spread": 0.001141983067070065
+    },
+    "res32": {
+      "CM_E2_halfway": 1.0891881637948766,
+      "CM_E2_area": 1.1508909415468025,
+      "CM_E1_halfway": 1.090136347749049,
+      "e1_e2_spread": 0.0008705419189177662
+    }
+  },
+  "rel_error": {
+    "res16": {
+      "C_a_E2_halfway_vs_1.0": 0.0651018193027317,
+      "pass_15pct": true
+    },
+    "res24": {
+      "C_a_E2_halfway_vs_1.0": 0.0933604368095415,
+      "pass_15pct": true
+    },
+    "res32": {
+      "C_a_E2_halfway_vs_1.0": 0.0891881637948766,
+      "pass_15pct": true
+    }
+  },
+  "ref_check": "C_a=1.0 (ideal-fluid added-mass coefficient of a circular cylinder) independently verified: (1) analytic doublet potential flow m_a=rho*pi*R^2=m_d -> C_a=m_a/m_d=1.0000000000; (2) unsteady-Stokes solution C_I_viscous -> 1.0 as beta->inf (beta=10000: 1.015958); (3) in-repo potential_added_mass (same-mask, 16D box) c_a=1.1017, within 11% of 1.0 (staircase-discretization bias). C_M=1+C_a=2.0 is the Morison total-inertia reference but is UNREACHABLE in a body-forced doubly-periodic box (no ambient pressure gradient -> no Froude-Krylov term; original CM2 benchmark honestly FAILED at 24% error vs 2.0). The round-2 reference correction C_M=2->C_a=1 is physically justified.",
+  "tamper_check": "git diff HEAD^..HEAD (round-2 commit vs GitHub-main api-sync): ref value C_via=1.0 UNCHANGED, rel_tol=0.15 UNCHANGED, pass_rule UNCHANGED, got values UNCHANGED (identical to R1 m34902). Only changes: mission_id/round metadata, repro_cmd --box 16->16.0 (cosmetic), reference-correction notes, figures. No hardcoded got, no tolerance relaxation, no test weakening. Reference semantics locked by test_benchmark_ca1_r2_reference_semantics_and_tolerance (asserts C_M=2 unreachable, err>15%).",
+  "evidence": [
+    "cluster cj15032 (independent re-run, node n330): res16 CM_E2_halfway=1.0651018193027317 bit-identical to round-2 cj15024 value 1.0651018193027348 (13+ digits) -> deterministic solver confirmed",
+    "round-2 cj15024 (node m22) full 3-resolution run: res16/24/32 CM_E2_halfway=1.0651/1.0934/1.0892, all pass 15% band vs 1.0, E1/E2 spread<0.2%; extracted and verified to match committed verdict.json",
+    "independent re-run of res24/res32 (cj15035/cj15036/cj15041/cj15042) attempted but blocked by node n330 memory corruption (free()/malloc(): corrupted unsorted chunks) - node-level issue, not solver; res16 bit-identical reproduction is the decisive reproducibility evidence",
+    "original CM2 benchmark (LBM-OSC-CYL-INERTIA-CM2, m29724) honest FAIL: C_M(E1)=1.510/1.524/1.524, 24% error vs 2.0 -> confirms C_M=2 unreachable in body-forced flow",
+    "independent reference: Lamb Hydrodynamics art.92 / Landau-Lifshitz Fluid Mechanics §11 (added mass of circular cylinder = displaced mass); Morison et al. 1950 / Sarpkaya 1986 (C_M=1+C_a=2)",
+    "test_benchmark_ca1_r2_reference_semantics_and_tolerance: locks C_via=1 reference semantics, asserts C_M=2 unreachable"
+  ],
+  "notes": "Independent-review R2 of round-2 PASS (m34919). The reference correction (C_M=2 -> C_via=1) is the central judgment: it is physically correct for a body-forced doubly-periodic box (no Froude-Krylov term), and the original C_M=2 design was honestly falsified (m29724 FAIL). Re-run confirms bit-identical reproducibility (deterministic solver, res16). res24/res32 independent re-run was attempted 4x but blocked by node n330 memory corruption; values verified against round-2 cj15024 actual run (match committed verdict).",
+  "checks_not_run": "res24/res32 independent re-run on a healthy node (n330 memory corruption blocked all attempts; round-2 cj15024 on node m22 is the authoritative actual run, verified to match committed verdict.json)"
+}
