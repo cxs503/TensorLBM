@@ -1,0 +1,69 @@
+name: GEMM numerical and physical evidence
+on:
+  pull_request:
+    paths:
+      - 'src/tensorlbm/gemm_collision.py'
+      - 'src/tensorlbm/_collision_primitives.py'
+      - 'src/tensorlbm/solver*.py'
+      - 'src/tensorlbm/d3q*.py'
+      - 'tests/test_*gemm.py'
+      - 'tests/test_common_*mrt*.py'
+      - 'benchmarks/gemm_*.py'
+      - '.github/workflows/gemm-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  numerical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      TORCH_DEVICE_BACKEND_AUTOLOAD: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev]"
+      - run: |
+          mkdir -p artifacts/gemm
+          git rev-parse HEAD > artifacts/gemm/sha.txt
+          python -m pytest -q --timeout=180 --junitxml=artifacts/gemm/junit.xml tests/test_common_bgk_gemm.py tests/test_common_fused_bgk_gemm.py tests/test_common_fused_mrt.py tests/test_common_mrt_dispatch.py tests/test_common_rlbm_gemm.py tests/test_common_trt_gemm.py tests/test_common_mixed_gemm.py tests/test_conservative_mixed_gemm.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gemm-numerical
+          path: artifacts/gemm/
+  shear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        tau: ["0.8", "0.6", "0.55", "0.51", "0.501"]
+        precision: [bfloat16, float16]
+    env:
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      TORCH_DEVICE_BACKEND_AUTOLOAD: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[dev]"
+      - run: |
+          mkdir -p artifacts/gemm
+          git rev-parse HEAD > artifacts/gemm/sha.txt
+          PYTHONPATH=src python benchmarks/gemm_mixed_shear_decay.py --tau ${{ matrix.tau }} --low-dtype ${{ matrix.precision }} --steps 1000 --out artifacts/gemm/shear.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gemm-shear-${{ matrix.tau }}-${{ matrix.precision }}
+          path: artifacts/gemm/
