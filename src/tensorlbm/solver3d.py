@@ -280,14 +280,16 @@ def _mrt3d_fused_R(
     gemm instead of two moment transforms plus a scaling.
     """
     key = (device.type, device.index, dtype, s_e, s_eps, s_q, s_pi, tau)
-    cached = _mrt_fused_cache.get(key)
+    cacheable = not any(isinstance(v, torch.Tensor) for v in (tau, s_e, s_eps, s_q, s_pi))
+    cached = _mrt_fused_cache.get(key) if cacheable else None
     if cached is not None:
         return cached
     matrix, matrix_inv = _get_d3q19_mrt_matrices(device, dtype)
     s_vec = _mrt3d_s_vec(s_e, s_eps, s_q, s_pi, 1.0 / tau, dtype=dtype, device=device)
     from ._collision_primitives import mrt_relaxation_matrix
     r = mrt_relaxation_matrix(matrix, matrix_inv, s_vec)
-    _mrt_fused_cache[key] = r
+    if cacheable:
+        _mrt_fused_cache[key] = r
     return r
 
 
