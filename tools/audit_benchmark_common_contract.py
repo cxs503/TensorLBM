@@ -25,6 +25,21 @@ def audit(root):
                 for a in n.names:
                     if a.name.split(".")[0] == "tensorlbm":
                         bindings[a.asname or "tensorlbm"] = a.name if a.asname else "tensorlbm"
+        overrides = []
+        def package_target(node):
+            name = ast.unparse(node)
+            first, _, tail = name.partition(".")
+            return bindings[first] + ("." + tail if tail else "") if first in bindings else None
+
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Attribute) and isinstance(n.ctx, (ast.Store, ast.Del)):
+                target = package_target(n)
+                if target:
+                    overrides.append({"line": n.lineno, "target": target, "kind": "attribute_mutation"})
+            elif isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in ("setattr", "delattr") and len(n.args) >= 2:
+                target = package_target(n.args[0])
+                if target:
+                    overrides.append({"line": n.lineno, "target": target + "." + ast.unparse(n.args[1]), "kind": n.func.id})
         calls = set()
         for n in ast.walk(tree):
             if isinstance(n, ast.Call):
@@ -35,8 +50,10 @@ def audit(root):
         local = [{"name": n.name, "line": n.lineno} for n in ast.walk(tree)
                  if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and PATTERN.search(n.name)]
         rows.append({"path": rel, "named_package_calls": sorted(calls), "local_kernel_candidates": local,
-                     "review_required": bool(local or not calls)})
+                     "package_override_candidates": overrides,
+                     "review_required": bool(local or not calls or overrides)})
     return {"files_scanned": len(rows)+len(errors), "parse_errors": errors,
+            "files_with_package_override_candidates": sum(bool(r["package_override_candidates"]) for r in rows),
             "files_with_local_candidates": sum(bool(r["local_kernel_candidates"]) for r in rows),
             "files_without_named_package_calls": sum(not r["named_package_calls"] for r in rows),
             "rows": rows, "limitations": "Static names may be shadowed; indirect calls and references need review. No automatic compliance certification."}
