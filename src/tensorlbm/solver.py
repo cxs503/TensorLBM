@@ -202,59 +202,10 @@ def collide_bgk_fused(f: torch.Tensor, tau: float | torch.Tensor) -> torch.Tenso
 # Row 0: rho = sum(f_i) → [1,1,1,1,1,1,1,1,1]
 # Row 1: jx = sum(cx_i * f_i) → [0,1,0,-1,0,1,-1,-1,1]
 # Row 2: jy = sum(cy_i * f_i) → [0,0,1,0,-1,1,1,-1,-1]
-_M_MACRO_DATA = [
-    [1, 1, 1, 1, 1, 1, 1, 1, 1],
-    [0, 1, 0, -1, 0, 1, -1, -1, 1],
-    [0, 0, 1, 0, -1, 1, 1, -1, -1],
-]
-
-# A_eq: 9×6 matrix for equilibrium distribution
-# feq_i = w_i * rho * (1 + 3*cu_i + 4.5*cu_i² - 1.5*u_sq)
-# Expanded in terms of phi = [rho, rho*ux, rho*uy, rho*ux², rho*uy², rho*ux*uy]:
-#   feq_i = w_i*rho + 3*w_i*cx_i*(rho*ux) + 3*w_i*cy_i*(rho*uy)
-#          + (4.5*w_i*cx_i² - 1.5*w_i)*(rho*ux²)
-#          + (4.5*w_i*cy_i² - 1.5*w_i)*(rho*uy²)
-#          + 9*w_i*cx_i*cy_i*(rho*ux*uy)
-#
-# D2Q9 lattice: cx=[0,1,0,-1,0,1,-1,-1,1], cy=[0,0,1,0,-1,1,1,-1,-1]
-# w=[4/9,1/9,1/9,1/9,1/9,1/36,1/36,1/36,1/36]
-_A_EQ_DATA = [
-    # i=0: cx=0, cy=0, w=4/9
-    [4 / 9, 0, 0, -2 / 3, -2 / 3, 0],
-    # i=1: cx=1, cy=0, w=1/9
-    [1 / 9, 1 / 3, 0, 1 / 3, -1 / 6, 0],
-    # i=2: cx=0, cy=1, w=1/9
-    [1 / 9, 0, 1 / 3, -1 / 6, 1 / 3, 0],
-    # i=3: cx=-1, cy=0, w=1/9
-    [1 / 9, -1 / 3, 0, 1 / 3, -1 / 6, 0],
-    # i=4: cx=0, cy=-1, w=1/9
-    [1 / 9, 0, -1 / 3, -1 / 6, 1 / 3, 0],
-    # i=5: cx=1, cy=1, w=1/36
-    [1 / 36, 1 / 12, 1 / 12, 1 / 12, 1 / 12, 1 / 4],
-    # i=6: cx=-1, cy=1, w=1/36
-    [1 / 36, -1 / 12, 1 / 12, 1 / 12, 1 / 12, -1 / 4],
-    # i=7: cx=-1, cy=-1, w=1/36
-    [1 / 36, -1 / 12, -1 / 12, 1 / 12, 1 / 12, 1 / 4],
-    # i=8: cx=1, cy=-1, w=1/36
-    [1 / 36, 1 / 12, -1 / 12, 1 / 12, 1 / 12, -1 / 4],
-]
-
-
-def _get_bgk_matrices(
-    device: torch.device, dtype: torch.dtype
-) -> tuple[torch.Tensor, torch.Tensor]:
-    """Return cached (M_macro, A_eq) for matmul-based BGK, keyed by (str(device), dtype).
-
-    Uses an explicit string key to avoid the multi-GPU cache collision that
-    ``@functools.cache`` causes when ``torch.device`` objects with different
-    indices hash identically.
-    """
-    key = (str(device), dtype)
-    if key not in _bgk_matrix_cache:
-        M_macro = torch.tensor(_M_MACRO_DATA, dtype=dtype, device=device)
-        A_eq = torch.tensor(_A_EQ_DATA, dtype=dtype, device=device)
-        _bgk_matrix_cache[key] = (M_macro, A_eq)
-    return _bgk_matrix_cache[key]
+def _get_bgk_matrices(device: torch.device, dtype: torch.dtype):
+    """Shared canonical matrix generator; retain legacy collision arithmetic."""
+    from .gemm_collision import _matrices
+    return _matrices("D2Q9", str(device), dtype)
 
 
 def collide_bgk_matmul(f: torch.Tensor, tau: float) -> torch.Tensor:
