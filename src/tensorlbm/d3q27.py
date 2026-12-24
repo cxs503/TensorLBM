@@ -679,6 +679,7 @@ def collide_mrt27(
     s_eps: float | torch.Tensor = 1.4,
     s_q: float | torch.Tensor = 1.2,
     s_pi: float | torch.Tensor | None = None,
+    *, fused: bool = False,
 ) -> torch.Tensor:
     """D3Q27 multi-relaxation-time (MRT) collision step.
 
@@ -733,6 +734,9 @@ def collide_mrt27(
         s_vec = torch.tensor(head + qblock + tail, dtype=f.dtype, device=device)
 
     feq = equilibrium27(*macroscopic27(f))
+    if fused:
+        from ._collision_primitives import mrt_relaxation_matrix, mrt_relax_fused
+        return mrt_relax_fused(f, feq, mrt_relaxation_matrix(matrix, matrix_inv, s_vec))
     return mrt_relax(f, feq, matrix, matrix_inv, s_vec.unsqueeze(1))
 
 
