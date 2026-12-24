@@ -660,6 +660,16 @@ def advance_populations(
     post = collision(f)
     if post_collision is not None:
         post = post_collision(post)
+    return stream_with_boundary(post, streaming=streaming, boundary=boundary)
+
+
+def stream_with_boundary(
+    post: torch.Tensor,
+    *,
+    streaming: Callable[[torch.Tensor], torch.Tensor] = stream,
+    boundary: Callable[[torch.Tensor, torch.Tensor], torch.Tensor] | None = None,
+) -> torch.Tensor:
+    """Shared post-collision stage; preserve post populations for force probes."""
     streamed = streaming(post)
     return streamed if boundary is None else boundary(streamed, post)
 
@@ -731,4 +741,5 @@ __all__ = [
     "STEP_KERNELS",
     "step_stream_collide",
     "advance_populations",
+    "stream_with_boundary",
 ]
