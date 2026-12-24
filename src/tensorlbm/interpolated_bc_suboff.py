@@ -21,6 +21,7 @@ from dataclasses import asdict, dataclass
 import torch
 
 from .d3q19 import C as C3D
+from .d3q27 import C as C27
 from .suboff_cad import (
     SuboffConfig,
     SuboffHullType,
@@ -409,6 +410,7 @@ def refine_q_suboff_appendages(
     length: float,
     n_bisect: int = 12,
     inplace: bool = False,
+    lattice: str = "D3Q19",
 ) -> tuple[torch.Tensor, SuboffAppendageLinkDiagnostics]:
     """Replace AFF-8 halfway links by continuous parametric intersections.
 
@@ -419,9 +421,16 @@ def refine_q_suboff_appendages(
     default preserves ``q_field``; production preprocessors that own a fresh
     field may set ``inplace=True`` to avoid cloning a full Q-by-volume tensor.
     """
+    if lattice == "D3Q19":
+        velocities = C3D
+    elif lattice == "D3Q27":
+        velocities = C27
+    else:
+        raise ValueError("lattice must be D3Q19 or D3Q27")
+    Q = len(velocities)
     if (
         fluid_boundary_mask.ndim != 4
-        or fluid_boundary_mask.shape[0] != 19
+        or fluid_boundary_mask.shape[0] != Q
         or fluid_boundary_mask.dtype is not torch.bool
         or q_field.shape != fluid_boundary_mask.shape
         or not q_field.is_floating_point()
@@ -445,8 +454,8 @@ def refine_q_suboff_appendages(
     refined = q_field if inplace else q_field.clone()
     all_values: list[torch.Tensor] = []
     target_links = 0
-    for direction in range(1, 19):
-        cx, cy, cz = (int(value) for value in C3D[direction].tolist())
+    for direction in range(1, Q):
+        cx, cy, cz = (int(value) for value in velocities[direction].tolist())
         target_neighbor = torch.roll(
             appendage_only,
             shifts=(-cz, -cy, -cx),
