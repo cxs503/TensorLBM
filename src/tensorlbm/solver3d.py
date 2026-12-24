@@ -285,7 +285,8 @@ def _mrt3d_fused_R(
         return cached
     matrix, matrix_inv = _get_d3q19_mrt_matrices(device, dtype)
     s_vec = _mrt3d_s_vec(s_e, s_eps, s_q, s_pi, 1.0 / tau, dtype=dtype, device=device)
-    r = matrix_inv @ (s_vec.unsqueeze(1) * matrix)
+    from ._collision_primitives import mrt_relaxation_matrix
+    r = mrt_relaxation_matrix(matrix, matrix_inv, s_vec)
     _mrt_fused_cache[key] = r
     return r
 
@@ -325,10 +326,8 @@ def collide_mrt3d_fused(
     r = _mrt3d_fused_R(tau, s_e, s_eps, s_q, s_pi, dtype=f.dtype, device=f.device)
     rho, ux, uy, uz = macroscopic3d(f)
     feq = equilibrium3d(rho, ux, uy, uz)
-    shape = f.shape
-    ff = f.reshape(19, -1)
-    diff = (f - feq).reshape(19, -1)
-    return (ff - r @ diff).reshape(shape)
+    from ._collision_primitives import mrt_relax_fused
+    return mrt_relax_fused(f, feq, r)
 
 
 def stream3d_gather(f: torch.Tensor) -> torch.Tensor:
