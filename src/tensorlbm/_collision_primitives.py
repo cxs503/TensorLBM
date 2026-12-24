@@ -11,3 +11,23 @@ def trt_relax(f, feq, opposite, tau_plus, lambda_trt):
     feq_plus = 0.5 * (feq + feq[opp])
     feq_minus = 0.5 * (feq - feq[opp])
     return f - (f_plus - feq_plus) / tau_plus - (f_minus - feq_minus) / tau_minus
+
+
+def regularized_relax(f, feq, c, w, tau):
+    """Second-order Hermite projection, preserving diagonal-first summation."""
+    q, dim = c.shape
+    shape = (q,) + (1,) * dim
+    axes = [c[:, a].view(shape) for a in range(dim)]
+    fneq = f - feq
+    pairs = [(a, a) for a in range(dim)] + [
+        (a, b) for a in range(dim) for b in range(a + 1, dim)
+    ]
+    terms = []
+    for a, b in pairs:
+        product = axes[a] * axes[b]
+        pi = (product * fneq).sum(dim=0)
+        terms.append((product - 1.0 / 3.0) * pi if a == b else 2.0 * product * pi)
+    projection = terms[0]
+    for term in terms[1:]:
+        projection = projection + term
+    return feq + (1.0 - 1.0 / tau) * ((9.0 / 2.0) * w.view(shape) * projection)
