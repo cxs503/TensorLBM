@@ -199,8 +199,8 @@ class MultiLevel:
         ni, nj = (x1 - x0) * r, (y1 - y0) * r
         a = np.arange(nj)[:, None] * np.ones((1, ni))
         b = np.ones((nj, 1)) * np.arange(ni)[None, :]
-        qy = y0 + (a + 0.5) / r - 0.5
-        qx = x0 + (b + 0.5) / r - 0.5
+        qy = y0 + (a + 0.5) / r          # padded index a+1 -> see origin rule
+        qx = x0 + (b + 0.5) / r
         return (parent.origin[1] + qy * parent.dx,
                 parent.origin[0] + qx * parent.dx)
 
@@ -211,8 +211,8 @@ class MultiLevel:
         nj, ni = (y1 - y0) * r + 2, (x1 - x0) * r + 2
         ii = np.arange(ni) - 1          # interior index, -1 = ghost
         jj = np.arange(nj) - 1
-        qx = x0 + (ii - 0.5) / r - 0.5
-        qy = y0 + (jj - 0.5) / r - 0.5
+        qx = x0 + (ii - 0.5) / r
+        qy = y0 + (jj - 0.5) / r
         ix = np.floor(qx).astype(int)
         iy = np.floor(qy).astype(int)
         tx = np.clip(qx - ix, 0.0, 1.0)[None, :]
