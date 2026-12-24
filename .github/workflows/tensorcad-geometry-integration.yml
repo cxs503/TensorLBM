@@ -5,6 +5,7 @@ on:
       - 'src/tensorlbm/external_geometry.py'
       - 'tests/test_tensorcad_external_geometry.py'
       - 'tests/test_external_geometry.py'
+      - 'tests/test_tensorcad_flow_integration.py'
       - '.github/workflows/tensorcad-geometry-integration.yml'
   workflow_dispatch:
 jobs:
@@ -23,14 +24,14 @@ jobs:
       - name: Require real integration dependencies
         run: python -c "from tensorcad.neural.circle_lattice import circle_links; from tensorlbm.external_geometry import apply_external_bfl"
       - name: Execute integration tests
-        run: pytest tests/test_external_geometry.py tests/test_tensorcad_external_geometry.py -v --junitxml=geometry-integration.xml
-      - name: Require all three tests executed and passed
+        run: pytest tests/test_external_geometry.py tests/test_tensorcad_external_geometry.py tests/test_tensorcad_flow_integration.py -v --junitxml=geometry-integration.xml
+      - name: Require all four tests executed and passed
         run: |
           python - <<'PY'
           import xml.etree.ElementTree as ET
           root = ET.parse("geometry-integration.xml").getroot()
           cases = list(root.iter("testcase"))
-          assert len(cases) == 3, len(cases)
+          assert len(cases) == 4, len(cases)
           assert all(not any(c.find(tag) is not None for tag in ("failure", "error", "skipped")) for c in cases)
           PY
       - uses: actions/upload-artifact@v4
