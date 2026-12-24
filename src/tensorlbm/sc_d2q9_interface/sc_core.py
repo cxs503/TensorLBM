@@ -30,7 +30,8 @@ import torch
 
 from .gradient import gradient_9point_mls
 from ..d2q9 import C as _C, OPPOSITE as _OPPOSITE, W_EXACT
-from ..solver import stream as stream_periodic
+from ..solver import collide_bgk as shared_bgk, stream as stream_periodic
+from ..d2q9 import equilibrium as shared_equilibrium, macroscopic
 
 
 # ---------------------------------------------------------------------------
@@ -103,20 +104,7 @@ def equilibrium(rho: torch.Tensor, ux: torch.Tensor, uy: torch.Tensor) -> torch.
 
     f_eq_i = w_i ρ [1 + 3(c_i·u) + 4.5(c_i·u)² - 1.5|u|²]
     """
-    device = rho.device
-    dtype = rho.dtype
-
-    c = _C.to(device=device, dtype=dtype)
-    w = _W.to(device=device, dtype=dtype).view(9, 1, 1)
-
-    cx = c[:, 0].view(9, 1, 1)
-    cy = c[:, 1].view(9, 1, 1)
-
-    cu = cx * ux.unsqueeze(0) + cy * uy.unsqueeze(0)
-    u_sq = ux**2 + uy**2
-
-    feq = w * rho.unsqueeze(0) * (1.0 + 3.0 * cu + 4.5 * cu**2 - 1.5 * u_sq.unsqueeze(0))
-    return feq
+    return shared_equilibrium(rho, ux, uy)
 
 
 # ---------------------------------------------------------------------------
@@ -125,25 +113,7 @@ def equilibrium(rho: torch.Tensor, ux: torch.Tensor, uy: torch.Tensor) -> torch.
 
 def collide_bgk(f: torch.Tensor, tau: float) -> torch.Tensor:
     """BGK collision: f_out = f - (f - f_eq) / τ."""
-    device = f.device
-    dtype = f.dtype
-
-    # Compute macroscopic quantities
-    c = _C.to(device=device, dtype=dtype)
-    cx = c[:, 0].view(9, 1, 1)
-    cy = c[:, 1].view(9, 1, 1)
-
-    rho = f.sum(dim=0)
-    rho_safe = torch.clamp(rho, min=1e-12)
-    ux = (f * cx).sum(dim=0) / rho_safe
-    uy = (f * cy).sum(dim=0) / rho_safe
-
-    # Equilibrium
-    feq = equilibrium(rho, ux, uy)
-
-    # BGK collision
-    f_out = f - (f - feq) / tau
-    return f_out
+    return shared_bgk(f, tau)
 
 
 def collide_sc(
@@ -159,17 +129,8 @@ def collide_sc(
 
     This is the standard forcing scheme for LBM (Guo et al. 2002).
     """
-    device = f.device
-    dtype = f.dtype
-
-    c = _C.to(device=device, dtype=dtype)
-    cx = c[:, 0].view(9, 1, 1)
-    cy = c[:, 1].view(9, 1, 1)
-
-    rho = f.sum(dim=0)
+    rho, ux, uy = macroscopic(f)
     rho_safe = torch.clamp(rho, min=1e-12)
-    ux = (f * cx).sum(dim=0) / rho_safe
-    uy = (f * cy).sum(dim=0) / rho_safe
 
     # Velocity shift due to force
     ux_eq = ux + tau * Fx / rho_safe
