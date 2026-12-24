@@ -177,9 +177,5 @@ def collide_sc_two_component_fixed(
     return f1_out, f2_out
 
 
-# Monkey-patch the module
-import tensorlbm.multiphase as mp
-
-mp.collide_sc_two_component = collide_sc_two_component_fixed
-
-print("Monkey-patch applied: collide_sc_two_component replaced with viscous_fixed mode")
+# Historical experimental implementation retained for audit only.
+# Importing this file must never replace the public solver.
