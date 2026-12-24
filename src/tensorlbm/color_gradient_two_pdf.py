@@ -300,6 +300,21 @@ def advance_two_pdf(f, g, *, collision, streaming, boundary):
     return boundary(streaming(post_f)), boundary(streaming(post_g))
 
 
+def advance_tagged_two_pdf(f, g, tagged, *, collision, streaming, boundary):
+    """Advance two coupled PDFs and a source tag carried by species A.
+
+    Uses the same collision result for tagged and untagged evolution.
+    Rejects signed carrier populations or nonconservative tag transport.
+    """
+    from .material_tag import advance_tagged_phase
+
+    post_f, post_g = collision(f, g)
+    next_f, next_tag = advance_tagged_phase(
+        f, tagged, post_f, streaming=streaming, boundary=boundary,
+    )
+    return next_f, boundary(streaming(post_g)), next_tag
+
+
 def max_velocity(f: torch.Tensor, g: torch.Tensor) -> float:
     """Maximum ``|u|`` of the mixture over all nodes."""
     rho_a, rho_b, rho, _phi, ux, uy = two_pdf_macros(f, g)
