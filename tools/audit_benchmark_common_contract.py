@@ -2,6 +2,7 @@
 import ast
 import argparse
 import json
+import sys
 from pathlib import Path
 from audit_kernel_inventory import PATTERN
 
@@ -66,6 +67,10 @@ def main():
     a = p.parse_args()
     result = audit(a.root)
     a.output.write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8")
+    for error in result["parse_errors"]:
+        print(f'{error["path"]}: {error["error"]}', file=sys.stderr)
+    if not result["files_scanned"]:
+        print("No benchmark Python files were found.", file=sys.stderr)
     return int(not result["files_scanned"] or bool(result["parse_errors"]))
 
 

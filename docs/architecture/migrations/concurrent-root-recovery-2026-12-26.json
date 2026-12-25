@@ -80,6 +80,24 @@
     "models": "Maintained artifacts and runtime/retrieval compatibility.",
     "scripts": "Remaining published commands and feature consumers require separate migration."
   },
+  "ci_followup": {
+    "source_main_commit": "c25d5718ab4a368712c912d15bd3e5cafd6e19e0",
+    "source_main_tree": "bd30bb34f7fead51dd2b50cd90081c073b35739f",
+    "adopted_main_pr": 3846,
+    "previous_pr_head": "b269d91c9a81f10da6decdc8fd245a52d63212c0",
+    "previous_inventory_failure_run": 51861037125,
+    "previous_failed_python_311_paths": [
+      "examples/xval_no_mcmp_two_phase_only_evolving.py",
+      "scripts/kovasznay_outlet_bc_report.py"
+    ],
+    "local_python": "CPython 3.11.18",
+    "case_entrypoints_scanned": 2022,
+    "case_entrypoint_parse_errors": 0,
+    "benchmark_python_files_scanned": 1671,
+    "benchmark_parse_errors": 0,
+    "scope": "Incorporate the mainline parser fix and surface parse failures in both audit logs while preserving the existing exit-code gates. The source tree and all 72 archived object identities match the first migration candidate.",
+    "remaining_gate": "Repository-wide Ruff debt and the complete CI result are still outstanding. Local inventory checks are static."
+  },
   "scientific_replay_performed": false,
   "scientific_acceptance": "not_evaluated",
   "entries": [
