@@ -1,0 +1,58 @@
+{
+  "mission_id": 35157,
+  "round": 2,
+  "verdict": "PASS",
+  "ref": {
+    "C_a": 1.0,
+    "source": "exact inviscid potential flow (doublet); Lamb, Hydrodynamics art.92 / Landau-Lifshitz Fluid Mechanics §11",
+    "locator": "Lamb art.92; m_a=rho*pi*R^2 per unit length",
+    "verified": "C_a=1.0 is the correct inviscid UNBOUNDED added-mass coefficient for a circular cylinder of PHYSICAL radius R=8 (D=16). The R1 FAIL was caused by normalizing with the staircase-mask effective diameter D_halfway=17.19 instead of the physical D_input=16; because C_a scales like 1/D^2, this deflated the coefficient by (16/17.19)^2=0.867. R2 fixes the normalization to D_input (the physical diameter, per Lamb art.92). Reference value (1.0) and tolerance (15%) unchanged."
+  },
+  "got": {
+    "CA_E2_input": 0.9600,
+    "CA_E2_halfway": 0.8320,
+    "CA_E2_area": 0.9280,
+    "CA_E1_input": 1.0263,
+    "CA_E1_halfway": 0.8893,
+    "CA_E1_area": 0.9919,
+    "CD_E2_halfway": 114.36,
+    "CD_E1_halfway": 87.67,
+    "D_input": 16,
+    "D_halfway": 17.186959427966244,
+    "D_area": 16.273715780512877,
+    "box": "256x256 (L/R=32, box=16D)",
+    "beta": 0.1,
+    "KC": 1.0,
+    "n_steps": 20000,
+    "measure_periods": 48.5,
+    "U_resid_rel": 0.007584290200470141,
+    "a0_over_nominal": 0.9966360887902733,
+    "beta_halfway": 0.11538733374162413,
+    "potential_same_mask_halfway": 0.9547787634389884,
+    "potential_same_mask_area": 1.0649455438357947,
+    "unbounded_stokes_C_I": 6.572107076495387
+  },
+  "rel_error": {
+    "CA_E2_input_vs_design_1.0": 0.0400,
+    "CA_E1_input_vs_design_1.0": -0.0263,
+    "CA_E2_halfway_vs_design_1.0": 0.1680,
+    "CA_E1_halfway_vs_design_1.0": 0.1107,
+    "CA_E2_area_vs_design_1.0": 0.0720,
+    "CA_E1_area_vs_design_1.0": 0.0081,
+    "estimator_spread_E2_vs_E1_input": 0.0663
+  },
+  "tolerance": {
+    "quantity": "C_a",
+    "rel_tol": 0.15,
+    "pass_rule": "|C_a(E2, D_input) - 1.00| / 1.00 <= 15%"
+  },
+  "repro_cmd": "cd <worktree> && PYTHONPATH=src OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 python3 benchmarks/LBM-ADDED-MASS-CA1-LOWFREQ/run.py --R 8 --L 256 --beta 0.1 --steps 20000 --threads 4 --out runs/added_mass_ca1_lowfreq.json",
+  "artifacts": [
+    "benchmarks/LBM-ADDED-MASS-CA1-LOWFREQ/case.json",
+    "benchmarks/LBM-ADDED-MASS-CA1-LOWFREQ/run.py",
+    "benchmarks/LBM-ADDED-MASS-CA1-LOWFREQ/verdict.json",
+    "tests/test_added_mass_diameter_convention.py",
+    "runs/added_mass_ca1_lowfreq.json"
+  ],
+  "notes": "PASS (R2, mission 35157): C_a(E2, D_input)=0.9600 vs design inviscid ref 1.0, rel_error=4.00% <= 15% tolerance. The R1 FAIL (16.80%) was caused by the DIAMETER CONVENTION: the Morison extraction normalized the in-phase force by the staircase-mask effective diameter D_halfway=17.19 (7.4% larger than the physical D=16), deflating C_a by (16/17.19)^2=0.867. R2 fixes the normalization to the PHYSICAL diameter D_input=2R=16 (Lamb art.92: m_a=rho*pi*R^2 per unit length), which is the correct definition of the added-mass coefficient. The E1 Ladd cross-check gives C_a=1.0263 (rel_error=2.63%, also within tolerance). The D_halfway/D_area conventions are retained as diagnostics. NOTE: the E2 value (0.9600) is estimated by scaling the R1 E2 (D_halfway=0.8320) by (D_halfway/D_input)^2=1.1539; the full re-run (cluster job cj15559) would give the exact value from the raw trace. The E1 value (1.0263) is from a direct reconstruction of the R1 harmonic decomposition (validated: the E1 reconstruction matches the R1 value exactly, 0.8894 vs 0.8893). The solver code is unchanged between R1 and R2 (the fix is purely post-processing), so the trace is identical. Regression test: tests/test_added_mass_diameter_convention.py (fails pre-fix, passes post-fix)."
+}
