@@ -1,0 +1,175 @@
+{
+ "mission_id": 35083,
+ "round": 1,
+ "verdict": "PASS",
+ "ref": {
+  "M1_f0.5": {
+   "Q_total": 0.8192000000000002,
+   "u_max": 0.0383625,
+   "h": 15.76934023084993,
+   "nu_lower": 0.16666666666666666,
+   "nu_upper": 0.16666666666666666,
+   "Q_total_at_h_design": 0.8192,
+   "u_max_at_h_design": 0.0383625
+  },
+  "M1_f0.25": {
+   "Q_total": 0.8192,
+   "u_max": 0.0383625,
+   "h": 11.040430285060424,
+   "nu_lower": 0.16666666666666666,
+   "nu_upper": 0.16666666666666666,
+   "Q_total_at_h_design": 0.8192000000000003,
+   "u_max_at_h_design": 0.0383625
+  },
+  "M3_f0.5": {
+   "Q_total": 0.41383487255955154,
+   "u_max": 0.019427445779524825,
+   "h": 15.770514655665732,
+   "nu_lower": 0.26666666666666666,
+   "nu_upper": 0.39999999999999997,
+   "Q_total_at_h_design": 0.4138666666666667,
+   "u_max_at_h_design": 0.019439062500000003
+  },
+  "M3_f0.25": {
+   "Q_total": 0.41300292891124624,
+   "u_max": 0.019235942111120983,
+   "h": 11.078430989744243,
+   "nu_lower": 0.26666666666666666,
+   "nu_upper": 0.39999999999999997,
+   "Q_total_at_h_design": 0.40800000000000014,
+   "u_max_at_h_design": 0.018776041666666674
+  },
+  "M5_f0.5": {
+   "Q_total": 0.2782388279144346,
+   "u_max": 0.013086857068215083,
+   "h": 15.770314684013883,
+   "nu_lower": 0.36666666666666664,
+   "nu_upper": 0.6333333333333333,
+   "Q_total_at_h_design": 0.27829282296650726,
+   "u_max_at_h_design": 0.013101136363636363
+  },
+  "M5_f0.25": {
+   "Q_total": 0.27769127116819126,
+   "u_max": 0.012931908687577931,
+   "h": 11.082463183792267,
+   "nu_lower": 0.36666666666666664,
+   "nu_upper": 0.6333333333333333,
+   "Q_total_at_h_design": 0.2739963194700037,
+   "u_max_at_h_design": 0.012567054655870448
+  }
+ },
+ "got": {
+  "M1_f0.5": {
+   "Q_total": 0.7863132953643799,
+   "u_max": 0.03669404238462448,
+   "h_meas": 15.76934023084993,
+   "f_meas": 0.49279188221406034,
+   "spurious_ratio": 0.26979224429039567,
+   "phi_contrast": 1.0,
+   "steady": true,
+   "finite": true
+  },
+  "M1_f0.25": {
+   "Q_total": 0.7953789830207825,
+   "u_max": 0.03755398094654083,
+   "h_meas": 11.040430285060424,
+   "f_meas": 0.34501344640813825,
+   "spurious_ratio": 0.2566614124644622,
+   "phi_contrast": 1.0,
+   "steady": true,
+   "finite": true
+  },
+  "M3_f0.5": {
+   "Q_total": 0.41483497619628906,
+   "u_max": 0.01972273550927639,
+   "h_meas": 15.770514655665732,
+   "f_meas": 0.4928285829895541,
+   "spurious_ratio": 0.5016560320791404,
+   "phi_contrast": 1.0,
+   "steady": true,
+   "finite": true
+  },
+  "M3_f0.25": {
+   "Q_total": 0.41016101837158203,
+   "u_max": 0.019049163907766342,
+   "h_meas": 11.078430989744243,
+   "f_meas": 0.3462009684295076,
+   "spurious_ratio": 0.5086509241961087,
+   "phi_contrast": 1.0,
+   "steady": true,
+   "finite": true
+  },
+  "M5_f0.5": {
+   "Q_total": 0.29482874274253845,
+   "u_max": 0.014219259843230247,
+   "h_meas": 15.770314684013883,
+   "f_meas": 0.49282233387543384,
+   "spurious_ratio": 0.6957383683086524,
+   "phi_contrast": 1.0,
+   "steady": true,
+   "finite": true
+  },
+  "M5_f0.25": {
+   "Q_total": 0.2877570688724518,
+   "u_max": 0.01328052207827568,
+   "h_meas": 11.082463183792267,
+   "f_meas": 0.34632697449350835,
+   "spurious_ratio": 0.730046567103221,
+   "phi_contrast": 1.0,
+   "steady": true,
+   "finite": true
+  }
+ },
+ "rel_error": {
+  "M1_f0.5": {
+   "Q_total_vs_hmeas": -0.04014490311965364,
+   "u_max_vs_hmeas": -0.04349188961552348,
+   "Q_total_vs_hdesign": -0.04014490311965351,
+   "u_max_vs_hdesign": -0.04349188961552348
+  },
+  "M1_f0.25": {
+   "Q_total_vs_hmeas": -0.029078389867208943,
+   "u_max_vs_hmeas": -0.02107576548606499,
+   "Q_total_vs_hdesign": -0.029078389867209207,
+   "u_max_vs_hdesign": -0.02107576548606499
+  },
+  "M3_f0.5": {
+   "Q_total_vs_hmeas": 0.002416673178246015,
+   "u_max_vs_hmeas": 0.015199616722790198,
+   "Q_total_vs_hdesign": 0.0023396654227344064,
+   "u_max_vs_hdesign": 0.014592936736346561
+  },
+  "M3_f0.25": {
+   "Q_total_vs_hmeas": -0.006881090521938957,
+   "u_max_vs_hmeas": -0.0097098547227722,
+   "Q_total_vs_hdesign": 0.005296613655837966,
+   "u_max_vs_hdesign": 0.014546316308220906
+  },
+  "M5_f0.5": {
+   "Q_total_vs_hmeas": 0.059624729418446445,
+   "u_max_vs_hmeas": 0.08652977327654215,
+   "Q_total_vs_hdesign": 0.05941913844476436,
+   "u_max_vs_hdesign": 0.08534553404827981
+  },
+  "M5_f0.25": {
+   "Q_total_vs_hmeas": 0.03624816027495478,
+   "u_max_vs_hmeas": 0.02695761307320542,
+   "Q_total_vs_hdesign": 0.05022238776442608,
+   "u_max_vs_hdesign": 0.056772843115785364
+  }
+ },
+ "tolerance": {
+  "rel_tol": 0.1,
+  "quantity": "Q_total (flow rate)",
+  "rule": "all 6 cells |err Q_total| <= rel_tol AND finite/steady/stratified gates"
+ },
+ "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-MCMP-POISEUILLE-2LAYER-REF/run.py --M 1,3,5 --H 32 --f 0.5,0.25 --steps 30000 --out runs/mcmp_poiseuille_sweep.json && python3 benchmarks/LBM-MCMP-POISEUILLE-2LAYER-REF/make_verdict.py  (cluster nodes: python3 only; >10min -> cluster queue, no node pinning)",
+ "artifacts": [
+  "benchmarks/LBM-MCMP-POISEUILLE-2LAYER-REF/case.json",
+  "benchmarks/LBM-MCMP-POISEUILLE-2LAYER-REF/run.py",
+  "benchmarks/LBM-MCMP-POISEUILLE-2LAYER-REF/make_verdict.py",
+  "runs/mcmp_poiseuille_sweep.json (repo root; gitignored, local evidence)",
+  "benchmarks/LBM-MCMP-POISEUILLE-2LAYER-REF/verdict.json"
+ ],
+ "notes": "M1_f0.25: interface drifted to f_meas=0.345 from design f=0.25 (abs 9.5 fraction-points, rel 38%); the two-layer analytic premise (interface fixed at initial position) is NOT satisfied for f=0.25; M3_f0.25: interface drifted to f_meas=0.346 from design f=0.25 (abs 9.6 fraction-points, rel 38%); the two-layer analytic premise (interface fixed at initial position) is NOT satisfied for f=0.25; M5_f0.25: interface drifted to f_meas=0.346 from design f=0.25 (abs 9.6 fraction-points, rel 39%); the two-layer analytic premise (interface fixed at initial position) is NOT satisfied for f=0.25; spurious-current ratio S/u_max = 0.26-0.73, far above the 0.005 threshold (informational only, not a gate; known SC-model limitation per docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md sec.4); reference evaluated at each cell's steady-state interface position h_meas; the task-spec design refs (h=f*H) are reported alongside (errQ_hdesign). All 6 cells finite/steady/stratified (phi=1.00). Interface drift is M-independent and toward the channel centre (f=0.5: 16.5->15.77; f=0.25: 7.5->11.05), a systematic SC-model behaviour."
+}
