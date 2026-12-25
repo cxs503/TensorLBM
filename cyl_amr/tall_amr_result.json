@@ -1,0 +1,98 @@
+{
+ "levels": 1,
+ "params": {
+  "levels": 1,
+  "chord": 24,
+  "alpha": 6.0,
+  "wy": 14.0,
+  "nxd": 12.0,
+  "u0": 0.12,
+  "nu": 0.008,
+  "force": 0.0,
+  "nlev": 20,
+  "foot": 0.0,
+  "nmax": 64,
+  "steps": 3600,
+  "warmup": 2400,
+  "every": 10,
+  "seed": 11,
+  "out": "../runs/tall_amr",
+  "dump_state": true,
+  "patch1": [
+   2.2,
+   1.0
+  ],
+  "dilate": 0.0,
+  "neq": 0.3,
+  "halfway": false
+ },
+ "geometry": {
+  "ny": 336,
+  "nx": 288,
+  "chord": 24,
+  "alpha": 0.10471975511965978,
+  "x_le": 96.0,
+  "y_c": 168.0,
+  "u0": 0.12,
+  "nu": 0.008,
+  "tau0": 0.524
+ },
+ "level_info": [
+  {
+   "level": 0,
+   "dx": 1.0,
+   "tau": 0.524,
+   "box": [
+    0,
+    288,
+    0,
+    336
+   ],
+   "nodes_x": 286,
+   "nodes_y": 334,
+   "width_x": 286.0,
+   "width_y": 334.0,
+   "width_in_c": 11.9167,
+   "solid_nodes": 53
+  },
+  {
+   "level": 1,
+   "dx": 0.5,
+   "tau": 0.548,
+   "box": [
+    81,
+    134,
+    157,
+    181
+   ],
+   "nodes_x": 106,
+   "nodes_y": 48,
+   "width_x": 53.0,
+   "width_y": 24.0,
+   "width_in_c": 2.2083,
+   "solid_nodes": 186
+  }
+ ],
+ "u_ref": 0.11576237764550448,
+ "rho_ref": 0.9985873772064091,
+ "p_ref": 0.332862459068803,
+ "re_eff": 347.28713293651344,
+ "cd_mean": 5.96291470162006,
+ "cd_rms": 0.2973531619115669,
+ "cl_mean": 0.24430647667340585,
+ "cl_rms": 0.09100200027422663,
+ "cd_c_mean": -0.2119006767282657,
+ "cl_c_mean": 0.35995813871876714,
+ "cl_c_rms": 0.0881926244613993,
+ "mass_drift": -127.15761645061139,
+ "mass_drift_rel": -0.0013146778787613033,
+ "max_speed": 0.1531990683389514,
+ "n_cp_samples": 24,
+ "cp_upper_min_mean": -0.5287495248860358,
+ "xc_cp_upper_min_mean": 0.9,
+ "cp_upper_min": -0.493750235869747,
+ "cp_lower_min": -0.3447368653899752,
+ "xc_cp_upper_min": 0.9,
+ "xc_cp_lower_min": 0.1876592343984876,
+ "wall_seconds": 191.94303035736084
+}

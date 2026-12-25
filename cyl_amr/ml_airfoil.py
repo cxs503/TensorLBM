@@ -96,8 +96,10 @@ def build(levels, chord, alpha, wy_c, nxd_c, nu, force, nlev, seed, u0=0.12,
     for k in range(1, levels + 1):
         parent = ml.levels[-1]
         if k == 1:
-            w_phys = 1.45 * chord          # whole airfoil + margin
-            h_phys = 0.55 * chord
+            # footprint plateau: lift matches a uniform c/48 grid to 0.4% only
+            # above ~2 chords of half-width (measured, see README 11.1)
+            w_phys = 2.2 * chord
+            h_phys = 1.0 * chord
             if patch1 is not None:         # explicit level-1 footprint, in chords
                 w_phys, h_phys = patch1[0] * chord, patch1[1] * chord
             ax, ay = x_le + 0.5 * chord * math.cos(alpha), y_c + 0.5 * chord * math.sin(alpha)
@@ -239,6 +241,8 @@ def main():
     ap.add_argument("--dilate", type=float, default=0.0,
                     help="shift the solid mask outward by this many cells "
                          "(mask-quantisation sensitivity test)")
+    ap.add_argument("--drive", type=float, default=0.0,
+                    help="proportional gain holding the upstream speed (e.g. 0.05)")
     ap.add_argument("--neq", type=float, default=None,
                     help="override the non-equilibrium transfer scale (shear gate: 0.30)")
     ap.add_argument("--halfway", action="store_true",
@@ -272,6 +276,19 @@ def main():
     acc, nacc = {}, [0]
     t_start = time.time()
     for k in range(1, args.steps + 1):
+        if args.drive > 0.0 and k > 1:
+            # Drag balance: the body removes momentum at rate f_drag from a
+            # streamwise-periodic box, so with no forcing the "free stream"
+            # decays and no steady state exists.  Return exactly that momentum
+            # to the fluid, spread uniformly, with relaxation `drive`.
+            rho, uxx, uyy = macroscopic(ml.levels[0].f)
+            sl = slice(int(max(meta["x_le"] - 2 * args.chord, 1)),
+                       int(meta["x_le"] - 1.2 * args.chord))
+            ur = float(np.sqrt((uxx[:, sl] ** 2 + uyy[:, sl] ** 2).mean()))
+            fx = getattr(ml, "_fx", 0.0) + args.drive * (args.u0 - ur)
+            fx = float(np.clip(fx, -2e-5, 2e-5))
+            ml._fx = fx
+            ml.force = (fx, 0.0)
         ml.step()
         if k % args.every == 0:
             if k % 200 == 0:
