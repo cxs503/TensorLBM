@@ -532,7 +532,8 @@ def collide_rlbm27(f: torch.Tensor, tau: float) -> torch.Tensor:
     """
     device = f.device
     c = _c_on(device).to(f.dtype)
-    w = _w_on(device).to(f.dtype)
+    # Construct weights directly at runtime precision; never upcast FP32.
+    w = _w_on(device, f.dtype)
 
     rho, ux, uy, uz = macroscopic27(f)
     feq = equilibrium27(rho, ux, uy, uz)
