@@ -1,0 +1,36 @@
+{
+  "mission_id": 35101,
+  "verdict": "PASS",
+  "rerun_got": {
+    "M1_f0.5": {"Q_total": 0.786313, "u_max": 0.036694, "h_meas": 15.769, "steady": true, "finite": true, "stratified": true},
+    "M1_f0.25": {"Q_total": 0.795379, "u_max": 0.037554, "h_meas": 11.040, "steady": true, "finite": true, "stratified": true},
+    "M3_f0.5": {"Q_total": 0.414835, "u_max": 0.019723, "h_meas": 15.771, "steady": true, "finite": true, "stratified": true},
+    "M3_f0.25": {"Q_total": 0.410161, "u_max": 0.019049, "h_meas": 11.078, "steady": true, "finite": true, "stratified": true},
+    "M5_f0.5": {"Q_total": 0.294829, "u_max": 0.014219, "h_meas": 15.770, "steady": true, "finite": true, "stratified": true},
+    "M5_f0.25": {"Q_total": 0.287757, "u_max": 0.013281, "h_meas": 11.082, "steady": true, "finite": true, "stratified": true}
+  },
+  "rel_error": {
+    "M1_f0.5": {"Q_total_vs_hmeas": -0.0401, "u_max_vs_hmeas": -0.0435},
+    "M1_f0.25": {"Q_total_vs_hmeas": -0.0291, "u_max_vs_hmeas": -0.0211},
+    "M3_f0.5": {"Q_total_vs_hmeas": 0.0024, "u_max_vs_hmeas": 0.0152},
+    "M3_f0.25": {"Q_total_vs_hmeas": -0.0069, "u_max_vs_hmeas": -0.0097},
+    "M5_f0.5": {"Q_total_vs_hmeas": 0.0596, "u_max_vs_hmeas": 0.0865},
+    "M5_f0.25": {"Q_total_vs_hmeas": 0.0362, "u_max_vs_hmeas": 0.0270}
+  },
+  "ref_check": "Reference values independently verified against benchmarks/verified/mcmp_stratified_poiseuille/analytic.py::layered_reference with mixture viscosity rule. All 6 (M,f) reference Q_total and u_max match task-spec values: M1_f0.5 Q=0.8192 u_max=0.038363; M3_f0.5 Q=0.413867 u_max=0.019439; M5_f0.5 Q=0.278293 u_max=0.013101. Source: Huang, Krafcyk, Luo (2011) Phys. Rev. E 84, 026707, Eq.15-18.",
+  "tamper_check": "verdict.json was committed without runs/mcmp_poiseuille_sweep.json (gitignored). The runs/mcmp_poiseuille_sweep.json on disk is from a 3-step test run, NOT the 30000-step production run. The verdict.json claims 30000 steps but the actual run data was not committed. No evidence of reference value modification or tolerance relaxation in the committed code. The rerun results match the verdict.json got values exactly (within floating-point precision), confirming the previous run was correct but the evidence chain was incomplete.",
+  "evidence": [
+    "benchmarks/LBM-MCMP-POISEUILLE-2LAYER-REF/case.json",
+    "benchmarks/LBM-MCMP-POISEUILLE-2LAYER-REF/run.py",
+    "benchmarks/LBM-MCMP-POISEUILLE-2LAYER-REF/make_verdict.py",
+    "benchmarks/LBM-MCMP-POISEUILLE-2LAYER-REF/verdict.json",
+    "benchmarks/verified/mcmp_stratified_poiseuille/analytic.py",
+    "benchmarks/verified/mcmp_stratified_poiseuille/run_sweep.py",
+    "/tmp/cell_M1_f0.5.json",
+    "/tmp/cell_M1_f0.25.json",
+    "/tmp/cell_M3_f0.5.json",
+    "/tmp/cell_M3_f0.25.json",
+    "/tmp/cell_M5_f0.5.json",
+    "/tmp/cell_M5_f0.25.json"
+  ]
+}
