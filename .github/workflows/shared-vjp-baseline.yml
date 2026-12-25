@@ -1,0 +1,41 @@
+name: Shared VJP baseline control
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/shared-vjp-baseline.yml'
+      - 'src/tensorlbm/mixed_ad.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        revision: [baseline, candidate]
+    env:
+      TORCH_DEVICE_BACKEND_AUTOLOAD: "0"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.revision == 'baseline' && 'ddc5cadb71ed44e02dc737917edbf5b2006179f1' || github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e '.[dev]'
+      - run: |
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/sha.txt
+          python -m pip freeze > evidence/dependencies.txt
+          python -m pytest -q --timeout=180 --junitxml=evidence/junit.xml tests/test_amr_shared_bgk.py tests/test_les_shared_tables.py tests/test_shared_3d_primitives.py tests/test_shared_trt.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shared-vjp-${{ matrix.revision }}
+          path: evidence/
