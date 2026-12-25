@@ -1,6 +1,6 @@
 {
-  "mission_id": "m35122",
-  "round": 2,
+  "mission_id": "m35130",
+  "round": 3,
   "verdict": "PASS",
   "ref": {
     "0.01": 1.025531,
@@ -38,8 +38,8 @@
   },
   "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-FRAZIL-KD-PHI-SWEEP/run.py --phi 0.01,0.02,0.05,0.1,0.2,0.3,0.4,0.5 --phi-max 0.6 --intrinsic 2.5 --out runs/frazil_kd_phi_sweep",
   "artifacts": [
-    "runs/frazil_kd_phi_sweep/results.json",
-    "runs/frazil_kd_phi_sweep/verdict.json"
+    "runs/frazil_kd_phi_sweep_independent/results.json",
+    "runs/frazil_kd_phi_sweep_independent/verdict.json"
   ],
   "notes": "D2Q9 power-law LBM channel solver (H=8, nx=8) run for 8 phi points; mu_r recovered from the LBM flow field via power-law channel flow-rate inversion (NOT the analytic closure). Profile L2 error vs exact Ostwald-de Waele solution: 0.0287 (max). Einstein dilute limit checked for phi<=0.02. All relative errors <= 0.1."
 }
