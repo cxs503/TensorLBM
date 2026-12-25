@@ -48,7 +48,7 @@ def naca_camber(xc, m=0.0, p=0.4):
     return f
 
 
-def make_airfoil(chord, alpha, x_le, y_c, tc=0.12, camber=0.0, p=0.4):
+def make_airfoil(chord, alpha, x_le, y_c, tc=0.12, camber=0.0, p=0.4, dilate=0.0):
     ca, sa = math.cos(alpha), math.sin(alpha)
 
     def solid_fn(fy, fx):
@@ -59,7 +59,7 @@ def make_airfoil(chord, alpha, x_le, y_c, tc=0.12, camber=0.0, p=0.4):
         xc = xr / chord
         yc_ = naca_camber(xc, camber, p) * chord
         yt = naca_half_thickness(xc, tc) * chord
-        return (xc >= 0.0) & (xc <= 1.0) & (np.abs(yr - yc_) <= yt)
+        return (xc >= 0.0) & (xc <= 1.0) & (np.abs(yr - yc_) <= yt + dilate)
 
     def surface(xc):
         """Upper / lower surface points in world coordinates, normal out."""
@@ -80,10 +80,10 @@ def make_airfoil(chord, alpha, x_le, y_c, tc=0.12, camber=0.0, p=0.4):
 
 # ---------------------------------------------------------------- build
 def build(levels, chord, alpha, wy_c, nxd_c, nu, force, nlev, seed, u0=0.12,
-          foot=0.0, nmax=64, halfway=False):
+          foot=0.0, nmax=64, halfway=False, dilate=0.0, patch1=None):
     ny, nx = int(round(wy_c * chord)), int(round(nxd_c * chord))
     x_le, y_c = 4.0 * chord, 0.5 * ny
-    sf, surface = make_airfoil(chord, alpha, x_le, y_c)
+    sf, surface = make_airfoil(chord, alpha, x_le, y_c, dilate=dilate)
     yy, xx = np.mgrid[0:ny, 0:nx]
     solid0 = sf(yy + 0.5, xx + 0.5)
 
@@ -98,6 +98,8 @@ def build(levels, chord, alpha, wy_c, nxd_c, nu, force, nlev, seed, u0=0.12,
         if k == 1:
             w_phys = 1.45 * chord          # whole airfoil + margin
             h_phys = 0.55 * chord
+            if patch1 is not None:         # explicit level-1 footprint, in chords
+                w_phys, h_phys = patch1[0] * chord, patch1[1] * chord
             ax, ay = x_le + 0.5 * chord * math.cos(alpha), y_c + 0.5 * chord * math.sin(alpha)
         else:
             if foot > 0.0:                 # fixed physical footprint ladder
@@ -232,6 +234,11 @@ def main():
     ap.add_argument("--seed", type=int, default=11)
     ap.add_argument("--out", default="runs/af1")
     ap.add_argument("--dump-state", action="store_true")
+    ap.add_argument("--patch1", type=float, nargs=2, default=None,
+                    metavar=("W", "H"), help="level-1 footprint in chords")
+    ap.add_argument("--dilate", type=float, default=0.0,
+                    help="shift the solid mask outward by this many cells "
+                         "(mask-quantisation sensitivity test)")
     ap.add_argument("--halfway", action="store_true",
                     help="plain half-way bounce-back (negative control)")
     args = ap.parse_args()
@@ -240,7 +247,8 @@ def main():
     t0 = time.time()
     ml, meta = build(args.levels, args.chord, alpha, args.wy, args.nxd,
                      args.nu, args.force, args.nlev, args.seed, args.u0,
-                     args.foot, args.nmax, args.halfway)
+                     args.foot, args.nmax, args.halfway, args.dilate,
+                     args.patch1)
     ml.meta = meta
     reference(ml, args.chord, meta["x_le"])
     info = [dict(level=L.lvl, dx=L.dx, tau=L.tau, box=L.box,

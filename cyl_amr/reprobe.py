@@ -12,7 +12,7 @@ CS2 = 1.0 / 3.0
 
 
 class Probe:
-    def __init__(self, path):
+    def __init__(self, path, ref="mean"):
         d = np.load(os.path.join(path, "state.npz"))
         self.d = d
         self.chord = float(d["chord"])
@@ -29,6 +29,13 @@ class Probe:
             if L["solid"].any():
                 idx = ndimage.distance_transform_edt(L["solid"], return_indices=True)[1]
                 L["rho"] = L["rho"][idx[0], idx[1]]
+        self.p_strip = float(self.p_ref)
+        if ref == "mean":
+            # pressure is defined up to a constant in a closed domain; using the
+            # domain mean makes Cp comparable across resolutions (at Ma ~ 0.2 a
+            # 0.4% density offset alone moves Cp by 0.2)
+            L0 = self.levels[0]
+            self.p_ref = CS2 * float(L0["rho"][~L0["solid"]].mean())
         self.surface = make_airfoil(self.chord, float(d["alpha"]),
                                     float(d["x_le"]), float(d["y_c"]))[1]
 
@@ -75,9 +82,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("run")
     ap.add_argument("--smooth", type=int, default=1)
+    ap.add_argument("--ref", choices=("mean", "strip"), default="mean")
     ap.add_argument("--offs", nargs=2, type=float, default=(0.06, 0.12))
     a = ap.parse_args()
-    P = Probe(a.run)
+    P = Probe(a.run, ref=a.ref)
     cp = P.cp(d1=a.offs[0], d2=a.offs[1])
     for side in ("upper", "lower"):
         cp[side] = smooth(cp[side], a.smooth)
@@ -85,6 +93,7 @@ if __name__ == "__main__":
     k = (cp["x"] > 0.05) & (cp["x"] < 0.80)
     print(json.dumps({"run": a.run, "mean_upper": float(np.nanmean(cp["upper"][k])),
                       "mean_lower": float(np.nanmean(cp["lower"][k])),
+                      "p_ref_used": P.p_ref, "p_ref_strip": P.p_strip,
                       "min_upper": float(np.nanmin(cp["upper"][(cp["x"] > 0.02)
                                                             & (cp["x"] < 0.5)]))},
                      indent=1))

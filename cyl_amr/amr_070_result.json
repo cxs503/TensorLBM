@@ -1,0 +1,93 @@
+{
+ "levels": 1,
+ "params": {
+  "levels": 1,
+  "chord": 24,
+  "alpha": 6.0,
+  "wy": 6.0,
+  "nxd": 12.0,
+  "u0": 0.12,
+  "nu": 0.008,
+  "force": 0.0,
+  "nlev": 20,
+  "foot": 0.7,
+  "nmax": 128,
+  "steps": 2400,
+  "warmup": 1600,
+  "every": 10,
+  "seed": 11,
+  "out": "/home/user/Doubao/chats/38459917648908034/runs/amr_070",
+  "dump_state": true,
+  "dilate": 0.0,
+  "halfway": false
+ },
+ "geometry": {
+  "ny": 144,
+  "nx": 288,
+  "chord": 24,
+  "alpha": 0.10471975511965978,
+  "x_le": 96.0,
+  "y_c": 72.0,
+  "u0": 0.12,
+  "nu": 0.008,
+  "tau0": 0.524
+ },
+ "level_info": [
+  {
+   "level": 0,
+   "dx": 1.0,
+   "tau": 0.524,
+   "box": [
+    0,
+    288,
+    0,
+    144
+   ],
+   "nodes_x": 286,
+   "nodes_y": 142,
+   "width_x": 286.0,
+   "width_y": 142.0,
+   "width_in_c": 11.9167,
+   "solid_nodes": 53
+  },
+  {
+   "level": 1,
+   "dx": 0.5,
+   "tau": 0.548,
+   "box": [
+    90,
+    125,
+    67,
+    80
+   ],
+   "nodes_x": 70,
+   "nodes_y": 26,
+   "width_x": 35.0,
+   "width_y": 13.0,
+   "width_in_c": 1.4583,
+   "solid_nodes": 186
+  }
+ ],
+ "u_ref": 0.11110114982791122,
+ "rho_ref": 1.0003005024551272,
+ "p_ref": 0.33343350081837575,
+ "re_eff": 333.3034494837337,
+ "cd_mean": 9.01080378530382,
+ "cd_rms": 0.10334919358051171,
+ "cl_mean": 0.5230947304383247,
+ "cl_rms": 0.17875295874860278,
+ "cd_c_mean": -0.24398072355510006,
+ "cl_c_mean": 0.42813481948726756,
+ "cl_c_rms": 0.17234332272093159,
+ "mass_drift": -73.83892344792548,
+ "mass_drift_rel": -0.0017824509890749772,
+ "max_speed": 0.15519515259273192,
+ "n_cp_samples": 16,
+ "cp_upper_min_mean": -0.8244145965028713,
+ "xc_cp_upper_min_mean": 0.9,
+ "cp_upper_min": -0.8744166155824394,
+ "cp_lower_min": -0.5873249525562977,
+ "xc_cp_upper_min": 0.9,
+ "xc_cp_lower_min": 0.025147728186223944,
+ "wall_seconds": 48.077969789505005
+}
