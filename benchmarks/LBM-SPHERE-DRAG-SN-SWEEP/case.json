@@ -1,0 +1,84 @@
+{
+  "code": "LBM-SPHERE-DRAG-SN-SWEEP",
+  "anchor": "BENCH-LBM-SPHERE-DRAG-SN-SWEEP",
+  "mission_id": 35084,
+  "round": 1,
+  "title": "Sphere drag coefficient vs Schiller-Naumann correlation, Re sweep 10-400",
+  "physics": "Uniform flow past a 3D sphere at sub-critical Re; the total drag coefficient Cd follows the Schiller-Naumann correlation for 0.1<Re<1000",
+  "params": {
+    "D": 40,
+    "Re": [
+      10,
+      50,
+      100,
+      200,
+      400
+    ],
+    "steps": 16000,
+    "domain": "80x80x80 (spec; 0.5D padding per side, area blockage 19.6% -- spec's '1.6%' claim is inconsistent with 80x80x80+D=40; 1.6% corresponds to the 280x280x320 register domain)",
+    "lattice": "D3Q19",
+    "boundary": "spec: BFL interpolated smooth wall + far-field BC; engine reality: GeneralSimEngine exposes BOUNCE_BACK only (BFL interpolated wall lives in the separate sparse-kernel route used by benchmarks/verified/sphere_re100|re200) -- recorded as ecosystem friction",
+    "collision": "BGK",
+    "force_method": "momentum_exchange_wet_node (spec primary); PRESSURE_FRICTION computed in the same run as cross-check (ForceMethod.BOTH)",
+    "u_lb": "0.05 for Re=10/50/100 arms; 0.02 for Re=200/400 arms (stability measure, see design_notes)",
+    "tau_law": "tau = 0.5 + 3*u_lb*D/Re (Re locked exactly per arm)"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 4.151066,
+      "source": "Schiller & Naumann (1933) Chemie-Ing.-Tech. 5:318, Eq.(1); Cd=24/Re*(1+0.15*Re^0.687), valid 0.1<Re<1000; cross: Clift, Grace & Weber (1978) Fig.2.4",
+      "locator": "Re=10 point",
+      "quantity": "Cd (Re=10)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.538096,
+      "source": "Schiller & Naumann (1933) Chemie-Ing.-Tech. 5:318, Eq.(1); Cd=24/Re*(1+0.15*Re^0.687), valid 0.1<Re<1000; cross: Clift, Grace & Weber (1978) Fig.2.4",
+      "locator": "Re=50 point",
+      "quantity": "Cd (Re=50)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.091731,
+      "source": "Schiller & Naumann (1933) Chemie-Ing.-Tech. 5:318, Eq.(1); Cd=24/Re*(1+0.15*Re^0.687), valid 0.1<Re<1000; cross: Clift, Grace & Weber (1978) Fig.2.4",
+      "locator": "Re=100 point",
+      "quantity": "Cd (Re=100)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.805615,
+      "source": "Schiller & Naumann (1933) Chemie-Ing.-Tech. 5:318, Eq.(1); Cd=24/Re*(1+0.15*Re^0.687), valid 0.1<Re<1000; cross: Clift, Grace & Weber (1978) Fig.2.4",
+      "locator": "Re=200 point",
+      "quantity": "Cd (Re=200)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 0.611897,
+      "source": "Schiller & Naumann (1933) Chemie-Ing.-Tech. 5:318, Eq.(1); Cd=24/Re*(1+0.15*Re^0.687), valid 0.1<Re<1000; cross: Clift, Grace & Weber (1978) Fig.2.4",
+      "locator": "Re=400 point",
+      "quantity": "Cd (Re=400)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd (each Re point)"
+  },
+  "ref_audit": {
+    "method": "four independent recomputations, 2026-12-25 (this mission, step 0)",
+    "path1_sn_0687": "24/Re*(1+0.15*Re^0.687) reproduces all five spec values to 6 decimals (max |rel| < 1e-6)",
+    "path2_sn_0681": "alternate published exponent 0.681: -0.6% (Re=10) to -3.2% (Re=400) vs spec -- inside the correlation band, no correction",
+    "path3_repo_register_re100": "benchmarks/verified/sphere_re100/result.json reference.cd_ref = 1.0917310910948732 == SN0687(100) bit-for-bit",
+    "path4_repo_register_re200": "benchmarks/verified/sphere_re200/result.json reference.value = 0.805615 == SN0687(200) to 6 decimals",
+    "conclusion": "spec reference values CORRECT, no correction applied"
+  },
+  "design_notes": [
+    "Spec's suggested_command references per-Re directories (LBM-SPHERE-DRAG-SN-RE10/RE50/...) that do not exist in the repo -- stale; this directory's run.py is the authoritative one-key repro.",
+    "Spec domain 80x80x80 with D=40 gives area blockage pi*20^2/80^2 = 19.6%, not the spec's '~1.6%' (1.6% is the 280x280x320 register domain). Far-field BCs in GeneralSimEngine are free-stream (not no-slip), so confinement (Faxen) correction does not apply; domain size matters for wake length only.",
+    "Predecessor evidence: LBM-SPHERE-DRAG-SN-RE50 R2 'PASS' (Cd=1.512) is NOT reusable -- its run.py physics config yields engine Re=100 (inlet_velocity=1e-4, viscosity=1e-6, reference_length=1), and the R3 independent audit (audit.json, m30963) rerun DIVERGED at step 2736 with Cd trending to ~0.83. All five arms are therefore run fresh in this sweep with a self-consistent Re (viscosity=1/Re per arm).",
+    "Predecessor evidence: LBM-SPHERE-DRAG-SN-RE400 R1 FAIL (m33213) root causes were (a) solid initialized in free stream -- FIXED in engine (ux0[solid]=0, regression test tests/test_wet_node_initial_rest_contract.py passes); (b) wet-node MEM incompatible with BFL interpolated walls -- this sweep uses BOUNCE_BACK walls (the only wall in GeneralSimEngine), for which wet-node is the consistent estimator (returns exactly 0 on the initial state).",
+    "Scoring: last-20% sample window mean (consistent with benchmarks/verified/sphere_re100|re200 registers); primary observable = wet-node MEM Cd (spec force_method); cross-check = pressure+friction Cd from the same run.",
+    "Stability measure (applied after first submission): the Re=400 arm at u_lb=0.05 (tau=0.515, Ma=0.087) DIVERGED at step 1383/16000 (cluster job cj15429, n330 loong64) -- BGK+half-way-BB at tau-0.5=0.015 is at the edge of the positivity limit for Ma=0.087. Re=200/400 arms rerun with u_lb=0.02 (tau=0.512/0.506, Ma=0.035; stability margin sqrt(tau-0.5)/Ma = 3.2/2.2). Re is unchanged (viscosity=1/Re per arm); u_lb is a free lattice parameter (the spec's own RE50 case used u_in=0.02). The Re=200 first submission (cj15428) 'succeeded' rc=0 in 3.9 min but produced no return package and its node job dir was purged -- pipeline anomaly, rerun as cj15431.",
+    "Collision-model deviation (Re=200/400 arms): BGK + half-way-BB at tau-0.5<=0.015 is at the edge of the positivity limit and DIVERGED in every attempt (Re=400: step 1383 at u_lb=0.05 / step 529 at u_lb=0.02; Re=200: both BGK submissions 'succeeded' rc=0 in 4-8 min with no return package -- the scheduler rc column does not carry the python exit code and the node job dirs were purged, so the Re=200 BGK runs are treated as lost/unstable, consistent with the RE50 R3 audit divergence at step 2736 for the same BGK+BB+u=0.05+tau=0.56 combination). The engine's own AUTO policy selects MRT for Re<1000 ('laminar, stable'), and both verified registers (sphere_re100, sphere_re200) ran MRT without divergence at tau 0.512-0.59. Re=200/400 arms are therefore rerun with MRT (u_lb=0.05, tau=0.512/0.515 -- inside the register's demonstrated stability envelope); Re=10/50/100 arms keep the spec's BGK (tau=1.1/0.62/0.56, comfortable stability margin) unless they diverge."
+  ]
+}
