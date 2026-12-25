@@ -39,7 +39,21 @@ from dataclasses import dataclass, field
 import numpy as np
 from scipy import ndimage
 
-from tensorlbm.two_level_amr2d import neq_scale_factor
+try:                                    # repo module when available
+    from tensorlbm.two_level_amr2d import neq_scale_factor
+except ModuleNotFoundError:             # vendored copy, identical formula
+
+    def neq_scale_factor(tau_source: float, tau_target: float,
+                         ratio: float, mode: str) -> float:
+        if mode == "chapman_enskog":
+            return tau_target / (ratio * tau_source)
+        if mode == "none":
+            return 1.0
+        if mode == "tau_only":
+            return tau_target / tau_source
+        if mode == "inverse":
+            return ratio * tau_source / tau_target
+        raise ValueError(f"unknown neq scale mode {mode!r}")
 
 W = np.array([4 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 36, 1 / 36, 1 / 36, 1 / 36])
 CX = np.array([0, 1, 0, -1, 0, 1, -1, -1, 1], dtype=np.int64)
@@ -118,6 +132,8 @@ class Level:
     _idx: tuple | None = None
     _links: np.ndarray | None = None
     band: np.ndarray | None = None       # parent cells to receive reflux (parent space)
+    a: np.ndarray | None = None          # interpolated bounce-back, direction weights
+    b: np.ndarray | None = None
 
     @property
     def dx(self) -> float:
@@ -135,7 +151,8 @@ class MultiLevel:
 
     def __init__(self, f0: np.ndarray, solid0: np.ndarray, tau0: float,
                  boxes: list[tuple[int, int, int, int]], *, force=(0.0, 0.0),
-                 periodic=(True, False), solid_fn=None, reflux=True):
+                 periodic=(True, False), solid_fn=None, reflux=True,
+                 solid_fn0=None):
         self.levels: list[Level] = []
         self.force = force
         self.periodic = periodic
@@ -143,6 +160,8 @@ class MultiLevel:
         ny, nx = solid0.shape
         lv = Level(0, (0, nx, 0, ny), f0.astype(np.float64), solid0.copy(),
                    tau0, (0.0, 0.0))
+        if solid_fn0 is not None:
+            self._set_bouzidi(lv, solid_fn0)
         self.levels.append(lv)
         for k, box in enumerate(boxes, start=1):
             self.add_level(box, solid_fn)
@@ -297,21 +316,90 @@ class MultiLevel:
         child.f[:, :, 0] = g[:, :, 0]
         child.f[:, :, -1] = g[:, :, -1]
 
+    # -- interpolated bounce-back -------------------------------------------
+    def _set_bouzidi(self, lvl: "Level", sf) -> None:
+        """Per-link wall distance ``q`` and the two interpolation weights.
+
+        For a fluid cell ``x`` whose neighbour along ``c_i`` is solid, the wall
+        sits at ``x + q c_i`` with ``0 < q <= 1``.  The bounced population is
+
+            f_i(x,t+1) = a g(x) + b g(x - c_i),   g = f_OPP[i]^post
+
+        with ``a = 2q, b = 1-2q`` for ``q < 1/2`` and ``a = 1/(2q),
+        b = (2q-1)/(2q)`` otherwise (Bouzidi et al. 1998).  ``q = 1/2``
+        reproduces the plain half-way bounce-back exactly.
+        """
+        solid = lvl.solid
+        ny, nx = solid.shape
+        a = np.ones((9, ny, nx))
+        b = np.zeros((9, ny, nx))
+        s = solid.astype(np.float64)
+        dx = lvl.dx
+        py = lvl.origin[1] + (np.arange(ny) + 0.5) * dx
+        px = lvl.origin[0] + (np.arange(nx) + 0.5) * dx
+        Y, X = np.meshgrid(py, px, indexing="ij")
+        for i in range(1, 9):
+            cy, cx = int(CY[i]), int(CX[i])
+            nb = _shift(s, cy, cx, 0.0)
+            hit = (~solid) & (nb > 0.5)
+            if not hit.any():
+                continue
+            Xh, Yh = X[hit] + 0.5 * cx * dx, Y[hit] + 0.5 * cy * dx
+            lo = np.zeros(Xh.shape)
+            hi = np.ones(Xh.shape)
+            for _ in range(22):                       # bisection for the wall
+                mid = 0.5 * (lo + hi)
+                inside = np.asarray(sf(Yh + mid * cy * dx,
+                                       Xh + mid * cx * dx), dtype=bool)
+                hi = np.where(inside, mid, hi)
+                lo = np.where(inside, lo, mid)
+            q = 0.5 * (lo + hi)
+            w = np.where(q < 0.5, 2.0 * q, 1.0 / (2.0 * np.maximum(q, 1e-6)))
+            v = np.where(q < 0.5, 1.0 - 2.0 * q,
+                         (2.0 * q - 1.0) / (2.0 * np.maximum(q, 1e-6)))
+            a[i][hit] = w
+            b[i][hit] = v
+        lvl.a, lvl.b = a, b
+
     # -- streaming ----------------------------------------------------------
-    def _stream(self, f_post: np.ndarray, solid: np.ndarray) -> np.ndarray:
+    def _stream(self, f_post: np.ndarray, lvl: "Level") -> np.ndarray:
+        """Stream + bounce, with the interpolated wall condition when present."""
+        solid = lvl.solid
         out = np.zeros_like(f_post)
         s = solid.astype(np.float64)
+        if lvl.a is None:
+            for i in range(9):
+                nb = _shift(s, int(CY[i]), int(CX[i]), 0.0)
+                src = _shift(f_post[i], int(CY[i]), int(CX[i]), 0.0)
+                out[i] = np.where(nb > 0.5, f_post[OPP[i]], src)
+            out[:, solid] = 0.0
+            return out
+        # where the cell behind x - c_i is also solid (thin walls, corners) the
+        # interpolation is not available: fall back to half-way there
         for i in range(9):
-            nb = _shift(s, int(CY[i]), int(CX[i]), 0.0)
-            src = _shift(f_post[i], int(CY[i]), int(CX[i]), 0.0)
-            out[i] = np.where(nb > 0.5, f_post[OPP[i]], src)
+            if i == 0:
+                out[0] = f_post[0]
+                continue
+            cy, cx = int(CY[i]), int(CX[i])
+            nb = _shift(s, cy, cx, 0.0)
+            src = _shift(f_post[i], cy, cx, 0.0)
+            hit = nb > 0.5
+            if not hit.any():
+                out[i] = src
+                continue
+            back = _shift(f_post[OPP[i]], -cy, -cx, 0.0)
+            ok = ~solid & (_shift(s, -cy, -cx, 1.0) < 0.5) & hit
+            ai = np.where(ok, lvl.a[i], 1.0)
+            bi = np.where(ok, lvl.b[i], 0.0)
+            out[i] = np.where(hit, ai * f_post[OPP[i]] + bi * back, src)
         out[:, solid] = 0.0
         return out
 
     def _stream_base(self, f_post: np.ndarray) -> np.ndarray:
         """Streaming on level 0: periodicity per axis, everything else a wall."""
         out = np.zeros_like(f_post)
-        s = self.levels[0].solid.astype(np.float64)
+        L0 = self.levels[0]
+        s = L0.solid.astype(np.float64)
         per = self.periodic
         ny, nx = s.shape
         out[0] = f_post[0]
@@ -327,7 +415,15 @@ class MultiLevel:
                 nb[:, nx - dx:] = 1.0
             elif dx < 0 and not per[0]:
                 nb[:, :-dx] = 1.0
-            out[i] = np.where(nb > 0.5, f_post[OPP[i]], src)
+            if L0.a is not None and i in range(1, 9) and (nb > 0.5).any():
+                back = _shift(f_post[OPP[i]], -dy, -dx, 0.0, per)
+                ok = (~L0.solid) & (_shift(s, -dy, -dx, 1.0, per) < 0.5) & (nb > 0.5)
+                ai = np.where(ok, L0.a[i], 1.0)
+                bi = np.where(ok, L0.b[i], 0.0)
+                out[i] = np.where(nb > 0.5,
+                                  ai * f_post[OPP[i]] + bi * back, src)
+            else:
+                out[i] = np.where(nb > 0.5, f_post[OPP[i]], src)
         out[:, self.levels[0].solid] = 0.0
         return out
 
@@ -355,7 +451,7 @@ class MultiLevel:
                 # ghost cells are boundary data: not evolved
                 ghost = ~lvl.interior
                 post[:, ghost] = lvl.f[:, ghost]
-                lvl.f = self._stream(lvl.f * 0.0 + post, lvl.solid)
+                lvl.f = self._stream(post, lvl)
                 lvl.f[:, ghost] = post[:, ghost]
                 if k == 0:
                     lvl._f_first = lvl.f.copy()

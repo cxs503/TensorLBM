@@ -26,7 +26,8 @@ import numpy as np
 from scipy import ndimage
 
 from multilevel import MultiLevel, equilibrium, macroscopic
-from ml_cyl import sample, sample_level
+from scipy import ndimage
+from ml_cyl import sample, sample_level, macroscopic
 
 CS2 = 1.0 / 3.0
 
@@ -79,7 +80,7 @@ def make_airfoil(chord, alpha, x_le, y_c, tc=0.12, camber=0.0, p=0.4):
 
 # ---------------------------------------------------------------- build
 def build(levels, chord, alpha, wy_c, nxd_c, nu, force, nlev, seed, u0=0.12,
-          foot=0.0, nmax=64):
+          foot=0.0, nmax=64, halfway=False):
     ny, nx = int(round(wy_c * chord)), int(round(nxd_c * chord))
     x_le, y_c = 4.0 * chord, 0.5 * ny
     sf, surface = make_airfoil(chord, alpha, x_le, y_c)
@@ -91,7 +92,7 @@ def build(levels, chord, alpha, wy_c, nxd_c, nu, force, nlev, seed, u0=0.12,
     f0 = equilibrium(np.ones((ny, nx)), np.full((ny, nx), u0), uy)
     tau0 = 0.5 + 3 * nu
     ml = MultiLevel(f0, solid0, tau0, [], force=(force, 0.0),
-                    periodic=(True, False))
+                    periodic=(True, False), solid_fn0=None if halfway else sf)
     for k in range(1, levels + 1):
         parent = ml.levels[-1]
         if k == 1:
@@ -155,21 +156,51 @@ def contour_force(ml, nu, cx, cy, r0, n=720):
     return -float(fx.sum() * dl), -float(fy.sum() * dl)
 
 
-def cp_chord(ml, surface, chord, ns=160, offs=(0.75, 1.0, 1.25, 1.6, 2.0)):
-    """Cp on both surfaces, sampled a short distance out along the wall normal.
+def rho_probe(ml, xs, ys):
+    """Bilinear rho with solid cells filled by the nearest fluid value.
 
-    Pressure is read at several offsets and combined by a median: a single
-    offset can land on a staircase corner of the coarse level, which shows up
-    as a one-cell spike of order one in Cp.
+    A plain bilinear probe one cell off the wall mixes in ``rho = 0`` from the
+    solid staircase, which produced the grid-scale sawtooth of the earlier Cp
+    curves.
+    """
+    xs = np.atleast_1d(np.asarray(xs, dtype=float))
+    ys = np.atleast_1d(np.asarray(ys, dtype=float))
+    out = np.zeros(xs.shape)
+    for L in ml.levels:
+        if L.lvl:
+            n = L.solid.shape[0] - 2
+            lo_x, lo_y = L.origin[0] + L.dx, L.origin[1] + L.dx
+            m = ((xs >= lo_x) & (xs <= lo_x + n * L.dx)
+                 & (ys >= lo_y) & (ys <= lo_y + n * L.dx))
+            if not m.any():
+                continue
+        else:
+            m = np.ones(xs.shape, dtype=bool)
+        rho = macroscopic(ml._solid_filled(L))[0]
+        i = np.clip((ys[m] - L.origin[1]) / L.dx - 0.5, 0, rho.shape[0] - 1.001)
+        j = np.clip((xs[m] - L.origin[0]) / L.dx - 0.5, 0, rho.shape[1] - 1.001)
+        out[m] = ndimage.map_coordinates(rho, [i, j], order=1, mode="nearest")
+    return out
+
+
+def cp_chord(ml, surface, chord, ns=160, d1=0.06, d2=0.12):
+    """Cp on both surfaces at *fixed physical* distances, extrapolated to the wall.
+
+    Sampling a fixed number of *cells* off the wall makes the probe depend on
+    the grid, which alone shifts Cp by 0.05-0.1 between resolutions.  Here the
+    two probes sit at ``d1*c`` and ``d2*c`` (outside the widest staircase) and
+    the wall value is the linear extrapolation of the two.
     """
     xc = 0.9 * (1.0 - np.cos(np.pi * np.linspace(0.0, 1.0, ns))) / 2.0
     out = {"x": xc}
     q = 0.5 * ml.rho_ref * ml.u_ref ** 2
+    h1, h2 = d1 * chord, d2 * chord
     for side in ("upper", "lower"):
         wx, wy, nx_, ny_ = surface(xc)[side]
-        stack = [sample(ml, wx + o * nx_, wy + o * ny_)[0] for o in offs]
-        rho = np.median(np.vstack(stack), axis=0)
-        out[side] = (CS2 * rho - ml.p_ref) / q
+        c1 = (CS2 * rho_probe(ml, wx + h1 * nx_, wy + h1 * ny_) - ml.p_ref) / q
+        c2 = (CS2 * rho_probe(ml, wx + h2 * nx_, wy + h2 * ny_) - ml.p_ref) / q
+        out[side] = (h2 * c1 - h1 * c2) / (h2 - h1)
+        out[side + "_d1"], out[side + "_d2"] = c1, c2
     return out
 
 
@@ -200,13 +231,16 @@ def main():
     ap.add_argument("--every", type=int, default=10)
     ap.add_argument("--seed", type=int, default=11)
     ap.add_argument("--out", default="runs/af1")
+    ap.add_argument("--dump-state", action="store_true")
+    ap.add_argument("--halfway", action="store_true",
+                    help="plain half-way bounce-back (negative control)")
     args = ap.parse_args()
     alpha = math.radians(args.alpha)
 
     t0 = time.time()
     ml, meta = build(args.levels, args.chord, alpha, args.wy, args.nxd,
                      args.nu, args.force, args.nlev, args.seed, args.u0,
-                     args.foot, args.nmax)
+                     args.foot, args.nmax, args.halfway)
     ml.meta = meta
     reference(ml, args.chord, meta["x_le"])
     info = [dict(level=L.lvl, dx=L.dx, tau=L.tau, box=L.box,
@@ -225,6 +259,7 @@ def main():
     m0 = ml.mass()
     cd, cl, cdc, clc, tt, mass, uu = [], [], [], [], [], [], []
     cp_samples = []
+    acc, nacc = {}, [0]
     t_start = time.time()
     for k in range(1, args.steps + 1):
         ml.step()
@@ -243,6 +278,11 @@ def main():
                 clc.append(2 * fc[1] / nh)
             if k > args.warmup and k % 50 == 0:
                 cp_samples.append(cp_chord(ml, ml.surface, args.chord))
+                for L in ml.levels:
+                    if L.lvl not in acc:
+                        acc[L.lvl] = np.zeros(L.solid.shape)
+                    acc[L.lvl] += macroscopic(L.f)[0]
+                nacc[0] += 1
             tt.append(k)
             mass.append(ml.mass() - m0)
             uu.append(float(np.abs(macroscopic(ml.levels[0].f)[1]).max()))
@@ -280,6 +320,17 @@ def main():
     vort[1:-1, 1:-1] = ((uy[1:-1, 2:] - uy[1:-1, :-2]) / (2 * dx)
                         - (ux[2:, 1:-1] - ux[:-2, 1:-1]) / (2 * dx))
     np.savez(os.path.join(args.out, "vort.npz"), vort=vort)
+    if args.dump_state:
+        st = dict(n_acc=nacc[0], chord=args.chord, alpha=alpha,
+                  x_le=meta["x_le"], y_c=meta["y_c"], u_ref=ml.u_ref,
+                  rho_ref=ml.rho_ref, p_ref=ml.p_ref, nu=args.nu)
+        for L in ml.levels:
+            k = L.lvl
+            st[f"rho_{k}"] = acc[k] / max(nacc[0], 1)
+            st[f"solid_{k}"] = L.solid
+            st[f"dx_{k}"] = L.dx
+            st[f"origin_{k}"] = np.array(L.origin, dtype=float)
+        np.savez(os.path.join(args.out, "state.npz"), **st)
     res = dict(levels=args.levels, params=vars(args), geometry=meta,
                level_info=info, u_ref=ml.u_ref, rho_ref=ml.rho_ref,
                p_ref=ml.p_ref, re_eff=re_eff,
