@@ -20,7 +20,7 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install -e . pytest
-      - run: python -m pip install 'git+https://github.com/cxs503/TensorPhysics.git@b4ad806692d63093b5700e73adf0c88becd89d4f'
+      - run: python -m pip install 'tensorphysics[physics] @ git+https://github.com/cxs503/TensorPhysics.git@b4ad806692d63093b5700e73adf0c88becd89d4f'
       - run: python -c "from tensorphysics.mixed_vjp import mixed_mm; print(mixed_mm.__module__)"
       - run: python -m pytest tests/test_shared_vjp_collision.py -v -rs --junitxml=shared-vjp.xml
       - name: Reject skipped or missing tests
