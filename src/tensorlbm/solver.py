@@ -390,11 +390,12 @@ def collide_rlbm(f: torch.Tensor, tau: float) -> torch.Tensor:
     Returns:
         Updated distribution tensor of the same shape.
     """
-    from .d2q9 import _c_on, _w_on  # noqa: PLC0415
+    from .d2q9 import _c_on, _w_for  # noqa: PLC0415
 
     device = f.device
     c = _c_on(device).to(f.dtype)
-    w = _w_on(device).to(f.dtype)
+    # Construct weights directly at runtime precision; never upcast FP32.
+    w = _w_for(f.dtype, device)
 
     rho, ux, uy = macroscopic(f)
     feq = equilibrium(rho, ux, uy)
