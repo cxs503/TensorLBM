@@ -135,7 +135,7 @@ lines.append(
     "λ = Re/2 − sqrt(Re²/4 + 4π²),   Re = U0 L/ν,   L = y 向周期 = ny 格\n"
     "```\n\n"
     "参数：Re = 40（λ = "
-    f"{data[list(data)[0]]['lambda']:.6f}"），U0 = 0.03（Ma_max = 0.104），D2Q9 + BGK，\n"
+    f"{data[list(data)[0]]['lambda']:.6f}），U0 = 0.03（Ma_max = 0.104），D2Q9 + BGK，\n"
     "y 向周期、x' ∈ [0,3]（nx = 3·ny）。入口 x=0 为解析 Dirichlet（Zou–He 速度入口），\n"
     "初值即解析场，稳态由 ‖u(t)−u(t−2500)‖₂/‖u‖₂ < 5e-5 判定（≥6000 步）。\n\n"
     "**本单要回答的验证欠账**：既有入库基准 `benchmarks/verified/kovasznay_2d` 只用零梯度出口，\n"

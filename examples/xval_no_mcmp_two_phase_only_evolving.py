@@ -733,10 +733,7 @@ def render_report(results: dict) -> str:
     add(f"* Peak-normalised maximum error: **{pct(worst['max_rel_peak'])}** -> **< 3%**.")
     add(
         f"* Unfreezing the interface changes the profile L2 by at most "
-        f"**{
-            verdict['degradations']
-            and max(verdict['degradations'], key=lambda d: d['delta_l2_abs'])['delta_l2_abs']
-            * 100:+.4f} percentage points**, "
+        f"**{max(d['delta_l2_abs'] for d in verdict['degradations']) * 100:+.4f} percentage points**, "
         "i.e. the frozen convention of round 1 is *justified a posteriori* rather than merely assumed."
     )
     add(
