@@ -194,8 +194,8 @@ def collide_bgk(
     out = shared_bgk(f, tau)
     if fx == 0.0 and fy == 0.0:
         return out
-    cx = c[:, 0].view(9, 1, 1)
-    cy = c[:, 1].view(9, 1, 1)
+    cx = c[:, 0].to(dtype=f.dtype, device=f.device).view(9, 1, 1)
+    cy = c[:, 1].to(dtype=f.dtype, device=f.device).view(9, 1, 1)
     w_b = w.view(9, 1, 1)
     return out + 3.0 * w_b * (cx * fx + cy * fy)
 
