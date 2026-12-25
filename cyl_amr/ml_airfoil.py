@@ -239,6 +239,8 @@ def main():
     ap.add_argument("--dilate", type=float, default=0.0,
                     help="shift the solid mask outward by this many cells "
                          "(mask-quantisation sensitivity test)")
+    ap.add_argument("--neq", type=float, default=None,
+                    help="override the non-equilibrium transfer scale (shear gate: 0.30)")
     ap.add_argument("--halfway", action="store_true",
                     help="plain half-way bounce-back (negative control)")
     args = ap.parse_args()
