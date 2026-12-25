@@ -45,7 +45,7 @@ jobs:
             tests/test_d2q9_batched_contract.py tests/test_batched_bgk_stream.py \
             tests/test_les_canonical_primitives.py tests/test_composable_population_step.py \
             tests/test_les_common_step.py tests/test_diff_common_boundary_step.py \
-            tests/test_shared_3d_primitives.py tests/test_shared_3d_bgk_roll.py \
+            tests/test_shared_3d_primitives.py tests/test_shared_3d_physical_moments.py tests/test_shared_3d_bgk_roll.py \
             tests/test_shared_trt.py tests/test_shared_rlbm.py tests/test_shared_mrt.py \
             tests/test_suboff_common_step.py tests/test_shared_bfl_links.py \
             tests/test_bfl_common_consolidation.py tests/test_suboff_shared_q.py \
