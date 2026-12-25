@@ -36,6 +36,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
+import os
 import numpy as np
 from scipy import ndimage
 
@@ -80,6 +81,9 @@ def equilibrium(rho: np.ndarray, ux: np.ndarray, uy: np.ndarray) -> np.ndarray:
     return Wf * rho * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * u2)
 
 
+NEQ_FACTOR = float(os.environ.get("LBM_NEQ_FACTOR", "1.0"))
+
+
 def collide(f: np.ndarray, tau: float, force=(0.0, 0.0)) -> np.ndarray:
     rho = f.sum(0)
     rs = np.maximum(rho, 1e-30)
@@ -91,7 +95,11 @@ def collide(f: np.ndarray, tau: float, force=(0.0, 0.0)) -> np.ndarray:
     feq = equilibrium(rho, ux, uy)
     out = f - (f - feq) / tau
     if force[0] or force[1]:
-        out = out + 3.0 * Wf * (CXf * force[0] + CYf * force[1])
+        # complete Guo source: the (1 - 1/2tau) factor is what makes the
+        # discrete momentum balance exact; without it the driven flow comes out
+        # 30-45% too fast, depending on tau
+        out = out + (3.0 * Wf * (1.0 - 0.5 / tau)
+                     * (CXf * force[0] + CYf * force[1]))
     return out
 
 
@@ -237,10 +245,16 @@ class MultiLevel:
         tx = np.clip(qx - ix, 0.0, 1.0)[None, :]
         ty = np.clip(qy - iy, 0.0, 1.0)[:, None]
         pny, pnx = parent.solid.shape
-        ix0 = np.clip(ix, 0, pnx - 1)
-        iy0 = np.clip(iy, 0, pny - 1)
-        ix1 = np.clip(ix0 + 1, 0, pnx - 1)
-        iy1 = np.clip(iy0 + 1, 0, pny - 1)
+        if self.periodic[0]:
+            ix0, ix1 = ix % pnx, (ix + 1) % pnx
+        else:
+            ix0 = np.clip(ix, 0, pnx - 1)
+            ix1 = np.clip(ix0 + 1, 0, pnx - 1)
+        if self.periodic[1]:
+            iy0, iy1 = iy % pny, (iy + 1) % pny
+        else:
+            iy0 = np.clip(iy, 0, pny - 1)
+            iy1 = np.clip(iy0 + 1, 0, pny - 1)
         v00 = field[:, iy0][:, :, ix0]
         v01 = field[:, iy0][:, :, ix1]
         v10 = field[:, iy1][:, :, ix0]
@@ -275,7 +289,7 @@ class MultiLevel:
         rho, ux, uy = macroscopic(sampled)
         eq = equilibrium(rho, ux, uy)
         s = neq_scale_factor(self.levels[child.lvl - 1].tau, child.tau, float(r), "chapman_enskog")
-        return eq + s * (sampled - eq)
+        return eq + NEQ_FACTOR * s * (sampled - eq)
 
     def _restrict(self, child: Level, r: int):
         """2x2 restriction to the parent, fluid cells only.
@@ -293,7 +307,7 @@ class MultiLevel:
         avg = fsum / np.maximum(cnt, 1.0)
         rho, ux, uy = macroscopic(avg)
         eq = equilibrium(rho, ux, uy)
-        s = neq_scale_factor(child.tau, parent.tau, 1.0 / r, "chapman_enskog")
+        s = NEQ_FACTOR * neq_scale_factor(child.tau, parent.tau, 1.0 / r, "chapman_enskog")
         x0, x1, y0, y1 = child.box
         ok = (cnt > 0.5) & (~parent.solid[y0:y1, x0:x1])
         coarse = parent.f[:, y0:y1, x0:x1].copy()
@@ -439,6 +453,9 @@ class MultiLevel:
         for lvl in self.levels[1:]:
             parent = self.levels[lvl.lvl - 1]
             r = 2
+            # a_lat = a_phys * dt^2/dx shrinks with the grid spacing, so a body
+            # force must be scaled per level to represent the same physical field
+            fl = (self.force[0] * lvl.dx, self.force[1] * lvl.dx)
             sub = 2 ** lvl.lvl          # dt_l = dt_0 / 2**l
             lvl.f_old = lvl.f.copy()
             p_new = self._solid_filled(parent)
@@ -447,7 +464,7 @@ class MultiLevel:
             for k in range(sub):
                 alpha = (k + 0.5) / sub
                 self._fill_from_parent(lvl, parent, alpha, p_new, p_old)
-                post = collide(lvl.f, lvl.tau, self.force)
+                post = collide(lvl.f, lvl.tau, fl)
                 # ghost cells are boundary data: not evolved
                 ghost = ~lvl.interior
                 post[:, ghost] = lvl.f[:, ghost]

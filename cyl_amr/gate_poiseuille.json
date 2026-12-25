@@ -1,0 +1,21 @@
+{
+ "uniform c/dx=32": {
+  "wall": 3.2,
+  "umax": 0.051155999995231405,
+  "umax_analytic": 0.2048,
+  "rel_err_vs_analytic": 0.9843457031261434
+ },
+ "uniform c/dx=64": {
+  "wall": 5.1,
+  "umax": 0.05125049266882167,
+  "umax_analytic": 0.0512,
+  "rel_err_vs_analytic": 0.0012399911273222922
+ },
+ "AMR 32 + patch 64": {
+  "wall": 27.2,
+  "umax": 0.04334721846242383,
+  "umax_analytic": 0.4096,
+  "rel_err_vs_analytic": 0.9868741014964444
+ },
+ "amr_vs_uniform_fine_rel": 0.15436082434370899
+}
