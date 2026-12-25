@@ -131,6 +131,26 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         self.assertFalse(ledger["verification"]["scientific_replay"])
         self.assertEqual(ledger["verification"]["scientific_acceptance"], "not_evaluated")
 
+    def test_december_26_root_recovery_preserves_every_asset(self):
+        path = LEDGER_PATH.parent / "concurrent-root-recovery-2026-12-26.json"
+        ledger = json.loads(path.read_text(encoding="utf-8"))
+        entries = ledger["entries"]
+        self.assertEqual(len(entries), 72)
+        self.assertEqual(len({row["old_path"] for row in entries}), len(entries))
+        self.assertEqual(len({row["new_path"] for row in entries}), len(entries))
+        tracked = subprocess.check_output(["git", "ls-files", "-s", "-z"], cwd=REPO, text=True)
+        index = {}
+        for line in filter(None, tracked.split("\0")):
+            metadata, filename = line.split("\t", 1)
+            index[filename] = metadata.split()[:2]
+        retired = set(ledger["retired_top_level_directories"])
+        self.assertTrue(retired.isdisjoint(name.split("/", 1)[0] for name in index))
+        for row in entries:
+            with self.subTest(path=row["old_path"]):
+                self.assertNotIn(row["old_path"], index)
+                self.assertEqual(index[row["new_path"]], [row["git_mode"], row["git_blob"]])
+                self.assert_fingerprint(REPO / row["new_path"], row["sha256"], row["size_bytes"])
+
     def test_xval_root_retirement_preserves_assets_and_rewrites_only_paths(self):
         path = LEDGER_PATH.parent / "xval-root-retirement-2026-12-19.json"
         ledger = json.loads(path.read_text(encoding="utf-8"))
@@ -2017,7 +2037,13 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                 original = original.replace(edit["new"].encode(), edit["old"].encode())
             self.assertEqual(hashlib.sha256(original).hexdigest(), row["original_sha256"])
         for row in ledger["unchanged_prior_archive"] + ledger["unchanged_active_source"]:
-            content = bytes_at_previous_revision(row["path"])
+            source = row["path"]
+            if source == "src/tensorlbm/diff_boundary_grad.py":
+                # The live kernel has evolved since the archive handoff. Its
+                # original blob is already preserved in the delivered snapshot.
+                self.assertTrue((REPO / source).is_file())
+                source = "docs/board_audit/m20151/delivered_snapshot/" + source
+            content = bytes_at_previous_revision(source)
             self.assertEqual(len(content), row["size_bytes"])
             self.assertEqual(hashlib.sha256(content).hexdigest(), row["sha256"])
         (moved,) = [row for row in updates.values() if row["old_path"] != row["new_path"]]

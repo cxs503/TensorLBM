@@ -1,0 +1,663 @@
+{
+  "schema_version": 1,
+  "source_main_commit": "c95b3c48fd95a6005ebcae638cf08162b94f0682",
+  "source_main_tree": "de2df97e2485b604727f103269c6b89af51e89a1",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "contracts",
+    "cyl_amr",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "papers",
+    "scripts",
+    "src",
+    "tests",
+    "tmp",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [
+    "contracts",
+    "cyl_amr",
+    "papers",
+    "tmp"
+  ],
+  "source_root_trees": {
+    "contracts": "58fb69eaa918450aeb59507f8802b8c7e4b4cb53",
+    "cyl_amr": "870d70261e8c78d2814d7eb4c6d40e487d2e83bd",
+    "papers": "59de1481bf14f2b81734f09eb2744b96fd43af03",
+    "tmp": "bd5f2a79fe9969046622170dcfa957aaffd1cf67"
+  },
+  "compatibility": {
+    "contracts": "Update the two checked-in callers scripts/rarefied_audit.py and scripts/generate_reference_data.py to use the relocated mission inputs. Their script paths remain stable. The existing readers produced identical arrays for both CSVs (19 Sharipov rows and 101 S-model rows). No full audit was run.",
+    "cyl_amr": "No tracked external consumer of the old prefix was found. The archive README maps the old prefix to the preserved sibling bundle and pins the former URL. Before/after --help output matched for cyl_amr.py, ml_cyl.py and ml_airfoil.py on CPU with Torch 2.15.0, NumPy and SciPy. Full cylinder/airfoil replay requires its original raw run directories and is not part of the relocation.",
+    "papers": "Fixed-depth source lookup resolves the same canonical source root. In disposable directories, the original and relocated --reuse entries and report builders produced byte-identical calibration.json, calibration.md and both PNGs from the original sweep cache. No LBM solve ran and the tracked case verdict was not edited.",
+    "tmp": "The m34875 JSON is a historical publishing payload. Tracked references to checkout-relative tmp/report.json are for earlier revisions and migration tests. Unrelated absolute /tmp/report.json consumers retain their behavior. The prior global manifest row is preserved because this reused path has multiple historical objects.",
+    "boundary_gradient": "The old active source hash remains verified against the exact delivered snapshot under docs/board_audit/m20151/delivered_snapshot. The live source remains present and retains the blob supplied by main. The historical hash and frozen data are unchanged.",
+    "root_runners": "No tracked calling path was found for the two root Python scripts; the CT runner only referenced itself in its usage docstring. Both original objects remain runnable from the repository root with PYTHONPATH=src. The CT --help entry point was checked. The color-gradient suite and CT simulation were not rerun."
+  },
+  "ci_baseline": {
+    "previous_main_commit": "53603d3a0530eb9d8515aad95cdcc1482c07a2df",
+    "previous_main_governance_run": 51821095257,
+    "previous_main_governance_failures": 10,
+    "previous_main_ci_run": 51821095091,
+    "lint_baseline_findings": 3008,
+    "lint_baseline_unformatted": 2184,
+    "previous_main_lint_findings": 3210,
+    "previous_main_lint_unformatted": 2318,
+    "pr_3840": {
+      "merge_commit": "c95b3c48fd95a6005ebcae638cf08162b94f0682",
+      "head": "c9e61259df67389c732a6cd09804a1d2773990b3",
+      "failed_governance_run": 51859904704,
+      "failed_shared_kernel_run": 51859904691
+    },
+    "pr_3722": {
+      "head": "56c00ef190bfdd92c2bdf44105ca35ed9b85c77f",
+      "merge_commit": "22059ae6cae48e62d659ea93e07e311264c74edf",
+      "failed_ci_run": 51271229861,
+      "failures": 174,
+      "errors": 15
+    }
+  },
+  "retained": {
+    "app": "Product/deployment ownership and consumer compatibility.",
+    "models": "Maintained artifacts and runtime/retrieval compatibility.",
+    "scripts": "Remaining published commands and feature consumers require separate migration."
+  },
+  "scientific_replay_performed": false,
+  "scientific_acceptance": "not_evaluated",
+  "entries": [
+    {
+      "old_path": "run_cg_validation.py",
+      "new_path": "development/verification/color_gradient_intake/run_cg_validation.py",
+      "git_mode": "100644",
+      "git_blob": "ee0addb1a61e0862cb31887cc8311f3acd65ca97",
+      "sha256": "d4aaad8aee5c945f7959aab15b47578c9d60e98395e36fd9dc5392e56007adf2",
+      "size_bytes": 279
+    },
+    {
+      "old_path": "run_ct_simulation.py",
+      "new_path": "development/verification/ct_pore_scale_intake/run_ct_simulation.py",
+      "git_mode": "100644",
+      "git_blob": "81401593510dc8dc21c4f397bc0d5bdafb75eb64",
+      "sha256": "27ecb285697fd19f5cc8a9977f48ad84aa2c295ad8e6b0486dd2358177eb9364",
+      "size_bytes": 8411
+    },
+    {
+      "old_path": "contracts/criterion_audit.yaml",
+      "new_path": "development/verification/p219_n10_rarefied_audit/criterion_audit.yaml",
+      "git_mode": "100644",
+      "git_blob": "59deb7ffb69992ce7954b8fe47eefc354c5ecbcb",
+      "sha256": "65ceabf175618a0603e03f44cf2d5b06584720d314eeb4cd1adb8d4efc2dc543",
+      "size_bytes": 2705
+    },
+    {
+      "old_path": "contracts/rarefied_reference/s_model_couette.csv",
+      "new_path": "development/verification/p219_n10_rarefied_audit/rarefied_reference/s_model_couette.csv",
+      "git_mode": "100644",
+      "git_blob": "dc6a5bf82fe04e9518d43e73902970896c4dee43",
+      "sha256": "539068094b6309576a7157222e90168a8ad2527d6794c0737ce0af5052bc2e7a",
+      "size_bytes": 2649
+    },
+    {
+      "old_path": "contracts/rarefied_reference/sharipov_poiseuille.csv",
+      "new_path": "development/verification/p219_n10_rarefied_audit/rarefied_reference/sharipov_poiseuille.csv",
+      "git_mode": "100644",
+      "git_blob": "aedcfbac7e54ddbf0efb9b89e6e0786dddbce0b9",
+      "sha256": "d2958b53df7d3d8f3250c5f13010b04b4c0eee3e3a14d83fcc8a87fc3d2af7c9",
+      "size_bytes": 615
+    },
+    {
+      "old_path": "cyl_amr/af0_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/af0_result.json",
+      "git_mode": "100644",
+      "git_blob": "036a29ac9e23612b4ccb87e5aee3b360e181b742",
+      "sha256": "add0263325054b6e3c25a63ba4791d5e959b692e1f95f41bb4bcd9823868241c",
+      "size_bytes": 1475
+    },
+    {
+      "old_path": "cyl_amr/af0hw_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/af0hw_result.json",
+      "git_mode": "100644",
+      "git_blob": "57b7d1cca3b78fd1ef6cb4d91bdae363dc091aa3",
+      "sha256": "ceae0ac47c2eaec892727ac27468f8c2b240219c468fbb04e64cf4d3b09d7efa",
+      "size_bytes": 1520
+    },
+    {
+      "old_path": "cyl_amr/af1_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/af1_result.json",
+      "git_mode": "100644",
+      "git_blob": "184ad4ff8c6fafc80f62b6134203e4435c7578ed",
+      "sha256": "2ab314333aa00a7d6b624c2d6e7b0bab60edbdbbd4c0cadef349b00bde0b31f2",
+      "size_bytes": 1707
+    },
+    {
+      "old_path": "cyl_amr/af4w_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/af4w_result.json",
+      "git_mode": "100644",
+      "git_blob": "b1fb86bf1bf86c17bb3a12b2178c264e5484c42f",
+      "sha256": "b38153a40a6f706d8b461606b8eb109c7a2e68f9531d3294ba4762eabbae9313",
+      "size_bytes": 2422
+    },
+    {
+      "old_path": "cyl_amr/af8_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/af8_result.json",
+      "git_mode": "100644",
+      "git_blob": "ff998725983024428e271bfac2fe4d75eb17ce41",
+      "sha256": "10157370ab3e96efe054cf8010b5a5db383a2d4f2aeb1fd4de79fa0f5f71b5d2",
+      "size_bytes": 3434
+    },
+    {
+      "old_path": "cyl_amr/amr_070_nf00_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/amr_070_nf00_result.json",
+      "git_mode": "100644",
+      "git_blob": "305cb98d53d969c4ff177bd07ea95887a8382fcf",
+      "sha256": "688732cef7f0425e3e826d2955c98a21412f1c3b3f7558a3063c3c2f7ccd4a18",
+      "size_bytes": 1756
+    },
+    {
+      "old_path": "cyl_amr/amr_070_nf02_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/amr_070_nf02_result.json",
+      "git_mode": "100644",
+      "git_blob": "78a62a96a3e6881e14703abf03e84115749e37e5",
+      "sha256": "c514d7dfff724881ab53cc15b518d403c2c097a0eb56badc1cce93a7763f7b1b",
+      "size_bytes": 1753
+    },
+    {
+      "old_path": "cyl_amr/amr_070_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/amr_070_result.json",
+      "git_mode": "100644",
+      "git_blob": "e8e36117e911faa10fa865eed8c1f1d85d137da8",
+      "sha256": "6440d14f0462f5fa6e93c747c087729537313370d4864b33573d9c2049aede9e",
+      "size_bytes": 1774
+    },
+    {
+      "old_path": "cyl_amr/amr_070_s03_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/amr_070_s03_result.json",
+      "git_mode": "100644",
+      "git_blob": "f65bba0050c37523f72ad780eca29f91be55c3e6",
+      "sha256": "4c9202dc7972feed5b6c4b7c30213881cf8c91d9f90780b9aaf877abcdad587f",
+      "size_bytes": 1752
+    },
+    {
+      "old_path": "cyl_amr/amr_p09_0_35_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/amr_p09_0_35_result.json",
+      "git_mode": "100644",
+      "git_blob": "e0f4ae1c1e6adf2e4e4b222970bde086c4d558f4",
+      "sha256": "fb0d417f3838be0314380886b67268a9f8d66afa393c09dc3707e9cb6aa2473a",
+      "size_bytes": 1816
+    },
+    {
+      "old_path": "cyl_amr/amr_p22_1_0_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/amr_p22_1_0_result.json",
+      "git_mode": "100644",
+      "git_blob": "80caaf0b332e432fb8c8ee20e60e8f12f96b6b01",
+      "sha256": "9aafd9480351624ccde4625479408e120a0b6d3aa12f4639ad19885866850b2b",
+      "size_bytes": 1784
+    },
+    {
+      "old_path": "cyl_amr/amr_whole_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/amr_whole_result.json",
+      "git_mode": "100644",
+      "git_blob": "cb1633a6e94afa35c4418ef0b4f5974358d45181",
+      "sha256": "b443606ab6f9dd4d3f5ea892b52e123c67db2bb94db3ae27b9faebecdb003657",
+      "size_bytes": 1843
+    },
+    {
+      "old_path": "cyl_amr/amr_whole_s03_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/amr_whole_s03_result.json",
+      "git_mode": "100644",
+      "git_blob": "94bbbe1c33445011141bb785870aed6a8e377f61",
+      "sha256": "612e1de69c080ef90f50e396f4f945040d7094c6fc5bf2b3901ec8c7d3d27c37",
+      "size_bytes": 1819
+    },
+    {
+      "old_path": "cyl_amr/b24_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/b24_result.json",
+      "git_mode": "100644",
+      "git_blob": "a6d1a5888f548ff0cd4164befeed849e4ac053a7",
+      "sha256": "e8aa53a3dcb841daf5b24f0d7cdcd0dd9075f4d8304a544d452b3c7ac9f76506",
+      "size_bytes": 1520
+    },
+    {
+      "old_path": "cyl_amr/b48_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/b48_result.json",
+      "git_mode": "100644",
+      "git_blob": "dc13283e69e3b3bbbdd6beccc0bee81d10606c00",
+      "sha256": "67cf40a876adf39f44376bc167ba41a0a720ec3346a18a8925102e78fdc119a5",
+      "size_bytes": 1556
+    },
+    {
+      "old_path": "cyl_amr/b96_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/b96_result.json",
+      "git_mode": "100644",
+      "git_blob": "e8ca4ac87c5ad1f5df84e482194cccb9963b5699",
+      "sha256": "7f2aff0d52f97a7471fcc1f3d790bb8d9f8701ff967693ff4727bbde29995a32",
+      "size_bytes": 1528
+    },
+    {
+      "old_path": "cyl_amr/cyl_amr.py",
+      "new_path": "development/verification/cylinder_amr_ladder/original/cyl_amr.py",
+      "git_mode": "100644",
+      "git_blob": "56b69bd917c1a6054b10c808edfc1853ba8154b1",
+      "sha256": "3360a2c596e614e8ec2e39b5b5d22d19be70ef83d42c0aadf31fe8744d7be0a1",
+      "size_bytes": 9456
+    },
+    {
+      "old_path": "cyl_amr/fig_af_amr.png",
+      "new_path": "development/verification/cylinder_amr_ladder/original/fig_af_amr.png",
+      "git_mode": "100644",
+      "git_blob": "04bab81a048bd5ab61db3be8deb558e0f055f52c",
+      "sha256": "b988bd50a07aaa94a1c47339e51959ea23d9fa94ebf13f530fea70567b7bdb8f",
+      "size_bytes": 115222
+    },
+    {
+      "old_path": "cyl_amr/fig_af_convergence.png",
+      "new_path": "development/verification/cylinder_amr_ladder/original/fig_af_convergence.png",
+      "git_mode": "100644",
+      "git_blob": "c10423ba0cbc85ed3ff7bb7ea6b73fccd3e84cba",
+      "sha256": "122f59cc64f17eca7378f272ae3bc015c4f3677f55b68cd9261562bb6adddca3",
+      "size_bytes": 176695
+    },
+    {
+      "old_path": "cyl_amr/fig_af_cp.png",
+      "new_path": "development/verification/cylinder_amr_ladder/original/fig_af_cp.png",
+      "git_mode": "100644",
+      "git_blob": "8d268ee13003c803a69390ed80ea393166edeb5f",
+      "sha256": "b8ee1b86057017190afb5d031c8cdc6697be8f9867bab71109468d25678778e9",
+      "size_bytes": 154333
+    },
+    {
+      "old_path": "cyl_amr/fig_af_fields.png",
+      "new_path": "development/verification/cylinder_amr_ladder/original/fig_af_fields.png",
+      "git_mode": "100644",
+      "git_blob": "faf8f8f12a5d20c89df3e77f356d4239e4408f81",
+      "sha256": "3ecba6b8cb3ef4a152adc0b88d27c8c501521bfc3ad218709611e72f5272ac0a",
+      "size_bytes": 247707
+    },
+    {
+      "old_path": "cyl_amr/fig_af_footprint.png",
+      "new_path": "development/verification/cylinder_amr_ladder/original/fig_af_footprint.png",
+      "git_mode": "100644",
+      "git_blob": "d0ad6fa2efface23b01f7c677227ff3f1ac83a5d",
+      "sha256": "4c53ab198d2e5ed4bf737720f1f9cee59fac108826d604e27f312fbde2a4fe4f",
+      "size_bytes": 199634
+    },
+    {
+      "old_path": "cyl_amr/fig_af_gates.png",
+      "new_path": "development/verification/cylinder_amr_ladder/original/fig_af_gates.png",
+      "git_mode": "100644",
+      "git_blob": "ac732f16d2d5daae3f71799a5add5e17188c2be6",
+      "sha256": "6b23ee735f476ca5bf565b51acf757ba232ca850af075394667580a27fe067d5",
+      "size_bytes": 100626
+    },
+    {
+      "old_path": "cyl_amr/fig_af_gridstudy.png",
+      "new_path": "development/verification/cylinder_amr_ladder/original/fig_af_gridstudy.png",
+      "git_mode": "100644",
+      "git_blob": "24bf1b8c765725662878cfa5b1c1547704254d8b",
+      "sha256": "e3a102414af9b07f6199875414414017bf2ecc07d1eff5f0178fdc792c5a1122",
+      "size_bytes": 103167
+    },
+    {
+      "old_path": "cyl_amr/fig_af_ring.png",
+      "new_path": "development/verification/cylinder_amr_ladder/original/fig_af_ring.png",
+      "git_mode": "100644",
+      "git_blob": "7124d6360e89a5f992bfc05ee6cf4257bf5a7e2d",
+      "sha256": "1692f4f7b4aff52c208b6860a2bb43572b9da1426ff4154b4ee0020705a20f3b",
+      "size_bytes": 77224
+    },
+    {
+      "old_path": "cyl_amr/fig_af_wall_law.png",
+      "new_path": "development/verification/cylinder_amr_ladder/original/fig_af_wall_law.png",
+      "git_mode": "100644",
+      "git_blob": "7fb3ac7fdcc43c562cbd65a3a4f895138e94c632",
+      "sha256": "2b1e74d3e8e57252eceb96473a81a815cdc418112abc767a55190937cd4d8beb",
+      "size_bytes": 205348
+    },
+    {
+      "old_path": "cyl_amr/fig_gate_shear.png",
+      "new_path": "development/verification/cylinder_amr_ladder/original/fig_gate_shear.png",
+      "git_mode": "100644",
+      "git_blob": "d23b91af4accd6fdfcc81786ac7de4639a4b039e",
+      "sha256": "11f215a8039bdb9a8417b594cf2802de434d562d4a927fedaeb35b4ac7525c9f",
+      "size_bytes": 126549
+    },
+    {
+      "old_path": "cyl_amr/fig_ladder_cp.png",
+      "new_path": "development/verification/cylinder_amr_ladder/original/fig_ladder_cp.png",
+      "git_mode": "100644",
+      "git_blob": "d4a158c4bd5125fbcd39dd6f86f809bc68b4070d",
+      "sha256": "53d5541effe0e183bb8d8aa2aed692e9e87115b51b4fbf1c8b05768d2cb6cc23",
+      "size_bytes": 169829
+    },
+    {
+      "old_path": "cyl_amr/fig_ladder_fields.png",
+      "new_path": "development/verification/cylinder_amr_ladder/original/fig_ladder_fields.png",
+      "git_mode": "100644",
+      "git_blob": "e9114f6f55af293d8732058c44dd7c834d6796dc",
+      "sha256": "14fc2e43c28375a3698811e0dd11e78c604612f91341cfccca340b9778239df0",
+      "size_bytes": 733974
+    },
+    {
+      "old_path": "cyl_amr/gate_coupling.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/gate_coupling.json",
+      "git_mode": "100644",
+      "git_blob": "3ebfdd218490b736e71723a06f206f6dbdc91442",
+      "sha256": "ae0a09fcb6c2da301c314846db9594a7dd0ebec19dc090f10040ea2c60bae0fb",
+      "size_bytes": 497
+    },
+    {
+      "old_path": "cyl_amr/gate_poiseuille.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/gate_poiseuille.json",
+      "git_mode": "100644",
+      "git_blob": "b9abcacc5b196b7fb0bb827cc183d7992dd9ef5f",
+      "sha256": "0b413cc5b9d133782cd0eef7f9f9a659c74e91cd8a426d3fd5a378e5ab9ba966",
+      "size_bytes": 487
+    },
+    {
+      "old_path": "cyl_amr/gate_poiseuille.py",
+      "new_path": "development/verification/cylinder_amr_ladder/original/gate_poiseuille.py",
+      "git_mode": "100644",
+      "git_blob": "ccb8d2791f9e086012274294fc2c5b401b11b580",
+      "sha256": "227180ae90f18da061a404f16a9f98ad9ebe1a61ab2fc853059b5fc8355a2d86",
+      "size_bytes": 3260
+    },
+    {
+      "old_path": "cyl_amr/gate_shear.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/gate_shear.json",
+      "git_mode": "100644",
+      "git_blob": "2be45ce98a3950a9672502881c2d9da551a3d0ac",
+      "sha256": "386ae3dadcb7c592627c25d12549458b2f510a992b1598ee06063e761bd4d02f",
+      "size_bytes": 445
+    },
+    {
+      "old_path": "cyl_amr/gate_shear.py",
+      "new_path": "development/verification/cylinder_amr_ladder/original/gate_shear.py",
+      "git_mode": "100644",
+      "git_blob": "9c390a152d30ad82013bb0d442df5b6f7e25410f",
+      "sha256": "9c8118058e2248c82feacd9b2cd8deff5831bed46a9f765d457d2657ba7175b5",
+      "size_bytes": 2832
+    },
+    {
+      "old_path": "cyl_amr/gate_tgv.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/gate_tgv.json",
+      "git_mode": "100644",
+      "git_blob": "7715ea7229e6e05305df5ba996308438e9ea1786",
+      "sha256": "7259e351f810165f76fb47368d867d208c3440f1b1ed0b6f3eeba98868b9f3fd",
+      "size_bytes": 439
+    },
+    {
+      "old_path": "cyl_amr/gate_tgv.py",
+      "new_path": "development/verification/cylinder_amr_ladder/original/gate_tgv.py",
+      "git_mode": "100644",
+      "git_blob": "cba322e6a8611e5a34fd04684e5ed747507751e6",
+      "sha256": "2297248e90f766d1de52dd56421ab8fa9f0341dcaf9e1009069a0d41cff9c510",
+      "size_bytes": 3099
+    },
+    {
+      "old_path": "cyl_amr/l1_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/l1_result.json",
+      "git_mode": "100644",
+      "git_blob": "2b95e8469a3e1f616317b7dd608a633f3e164d0d",
+      "sha256": "38c7a66acd6c67e42624c1b24a0211a0d7a1a8b2d1699e62b7754fddc530adf2",
+      "size_bytes": 1137
+    },
+    {
+      "old_path": "cyl_amr/l1_run.log",
+      "new_path": "development/verification/cylinder_amr_ladder/original/l1_run.log",
+      "git_mode": "100644",
+      "git_blob": "1bff2f424680622ea2e1311021c57ed45ec42fa9",
+      "sha256": "a39ed4d5d1de0365923891d479854ac6d3bffdde18c5c7d7cb1a4563fe8c7057",
+      "size_bytes": 1748
+    },
+    {
+      "old_path": "cyl_amr/l8_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/l8_result.json",
+      "git_mode": "100644",
+      "git_blob": "130d9684a77c4b40c805dc847581f70309394d68",
+      "sha256": "33923a214dbd023fae490657520b10624e20f236a06d22106d750fb28f2c50df",
+      "size_bytes": 2434
+    },
+    {
+      "old_path": "cyl_amr/l8_run.log",
+      "new_path": "development/verification/cylinder_amr_ladder/original/l8_run.log",
+      "git_mode": "100644",
+      "git_blob": "8bb31137999658f1d6e8a760ac9c20768cbf2c29",
+      "sha256": "4296eeccfc9d7cbe01bad522d87a610e75ec31b9bc7ea18456844e5721d7b065",
+      "size_bytes": 4249
+    },
+    {
+      "old_path": "cyl_amr/make_figures.py",
+      "new_path": "development/verification/cylinder_amr_ladder/original/make_figures.py",
+      "git_mode": "100644",
+      "git_blob": "c3951d0de36917e3207503f84b64c211b93ad950",
+      "sha256": "86d0a3d0e5a08cbbbd9aae3dc9c751a32a0a7c8e4e441b4db1e4a6079ebd0321",
+      "size_bytes": 5301
+    },
+    {
+      "old_path": "cyl_amr/ml_af_amrfig.py",
+      "new_path": "development/verification/cylinder_amr_ladder/original/ml_af_amrfig.py",
+      "git_mode": "100644",
+      "git_blob": "d3c142a01495ffa55ce66d6f4d6f039320f3ec68",
+      "sha256": "0bd2650224989cc3e11d680245beb8f63ff8f2531b0505a023c8e145b5003596",
+      "size_bytes": 2072
+    },
+    {
+      "old_path": "cyl_amr/ml_af_convergence.py",
+      "new_path": "development/verification/cylinder_amr_ladder/original/ml_af_convergence.py",
+      "git_mode": "100644",
+      "git_blob": "c24899c3d2aadc4863e7e61b210ed00b16a7cc9f",
+      "sha256": "f8032436a9e29076c5e9ddaa1b908063ab4af39c2ce408e3a4a22768eded26bc",
+      "size_bytes": 3714
+    },
+    {
+      "old_path": "cyl_amr/ml_af_figures.py",
+      "new_path": "development/verification/cylinder_amr_ladder/original/ml_af_figures.py",
+      "git_mode": "100644",
+      "git_blob": "60a4aa21e2416e60656cabe55f898c3f443fa7c8",
+      "sha256": "2b85f717f9dbdbb37361bc1945702699189ec3ca02dd623f5de6c9258a1fe65b",
+      "size_bytes": 6613
+    },
+    {
+      "old_path": "cyl_amr/ml_af_gates.py",
+      "new_path": "development/verification/cylinder_amr_ladder/original/ml_af_gates.py",
+      "git_mode": "100644",
+      "git_blob": "10ac393ba78eb5640ba064bd52e8fcaa94d2e851",
+      "sha256": "0ffe2a74a0086f6bba7e7a991dc110e967d3017e949f04e121614f2827f4612c",
+      "size_bytes": 3231
+    },
+    {
+      "old_path": "cyl_amr/ml_af_ring.py",
+      "new_path": "development/verification/cylinder_amr_ladder/original/ml_af_ring.py",
+      "git_mode": "100644",
+      "git_blob": "58b646ea0f81dce1e4d62c597e7943cd6706a077",
+      "sha256": "56319c5ad0ce9911fd7c5c0f8713615445dfa5525a9118da62607c3ff6f4f678",
+      "size_bytes": 1849
+    },
+    {
+      "old_path": "cyl_amr/ml_af_shear.py",
+      "new_path": "development/verification/cylinder_amr_ladder/original/ml_af_shear.py",
+      "git_mode": "100644",
+      "git_blob": "2615a2209362a10bac66a6d67f4fc16e33d213cb",
+      "sha256": "b8af44d2f4afa88cc97ce3756845f938075c7578d6fc2fb6737181986506ec52",
+      "size_bytes": 2379
+    },
+    {
+      "old_path": "cyl_amr/ml_af_wallstudy.py",
+      "new_path": "development/verification/cylinder_amr_ladder/original/ml_af_wallstudy.py",
+      "git_mode": "100644",
+      "git_blob": "783b0a1f2109e2cb17fbc59f57a18d6ebcb0e75c",
+      "sha256": "a3fc1793d4a4caf7b4d5b7fc68ad4499a62f10c9f095e74fa57520a8bd7e48eb",
+      "size_bytes": 3303
+    },
+    {
+      "old_path": "cyl_amr/ML_AIRFOIL_README.md",
+      "new_path": "development/verification/cylinder_amr_ladder/original/ML_AIRFOIL_README.md",
+      "git_mode": "100644",
+      "git_blob": "354dd1e230c74e3095ba220866ef3eef4a000f9b",
+      "sha256": "f59a752165acff6274e746cf7a19e0b6d65b69eda82350cd90890d269430aee0",
+      "size_bytes": 30578
+    },
+    {
+      "old_path": "cyl_amr/ml_airfoil.py",
+      "new_path": "development/verification/cylinder_amr_ladder/original/ml_airfoil.py",
+      "git_mode": "100644",
+      "git_blob": "80debcd9e0c8c5c6c1e80baaf2e15eafe41c773a",
+      "sha256": "d19b622435f3b98ec713fb65c9a0b897304ef0fd58ac98225ee2b241e6ab300d",
+      "size_bytes": 17529
+    },
+    {
+      "old_path": "cyl_amr/ml_cyl.py",
+      "new_path": "development/verification/cylinder_amr_ladder/original/ml_cyl.py",
+      "git_mode": "100644",
+      "git_blob": "89fb63a32ca786eb2040c0fc2071163a162e1068",
+      "sha256": "b01a69516380a3c765f9b3f57ccb406798a29709d75450f8734ac85f54b3c966",
+      "size_bytes": 9710
+    },
+    {
+      "old_path": "cyl_amr/ml_figures.py",
+      "new_path": "development/verification/cylinder_amr_ladder/original/ml_figures.py",
+      "git_mode": "100644",
+      "git_blob": "b02b234eba798c4d6009f72de8c979a823284eee",
+      "sha256": "6e766e3c9e11ffefb1429c6759b3c3a57b1418dd087e2111a1a59313b79c1c94",
+      "size_bytes": 5300
+    },
+    {
+      "old_path": "cyl_amr/ML_README.md",
+      "new_path": "development/verification/cylinder_amr_ladder/original/ML_README.md",
+      "git_mode": "100644",
+      "git_blob": "001485e6cf1009b1bbd377f4a403b42ee7d760cf",
+      "sha256": "335ed839c3484134e3bafd4afd0d2b827813cc33ed176c8d36bcb9737a49c75b",
+      "size_bytes": 4418
+    },
+    {
+      "old_path": "cyl_amr/multilevel.py",
+      "new_path": "development/verification/cylinder_amr_ladder/original/multilevel.py",
+      "git_mode": "100644",
+      "git_blob": "69a0e1f74b99020dee85e4ef2bcef1a7f5786ffe",
+      "sha256": "d9f9d95e10db63f7f1b21d05ee1441216c4bbaaa40242c2ec0a5a32638e7c62c",
+      "size_bytes": 23613
+    },
+    {
+      "old_path": "cyl_amr/README.md",
+      "new_path": "development/verification/cylinder_amr_ladder/original/README.md",
+      "git_mode": "100644",
+      "git_blob": "c2652ab0b241749a9a0d17fcb1f0ab2273a558ed",
+      "sha256": "f3af083a1e7fd3057e4620cfbceb560ce946d453dabcf5cc6ca3951e549e641e",
+      "size_bytes": 3523
+    },
+    {
+      "old_path": "cyl_amr/recompute_cp.py",
+      "new_path": "development/verification/cylinder_amr_ladder/original/recompute_cp.py",
+      "git_mode": "100644",
+      "git_blob": "fc5761dcea8b735350858cd9efab52922ef75105",
+      "sha256": "793efbcf8f6f6b65dc5c043d047196ab68c0edd72ab917cff8b2ab6993fa927b",
+      "size_bytes": 1794
+    },
+    {
+      "old_path": "cyl_amr/reprobe.py",
+      "new_path": "development/verification/cylinder_amr_ladder/original/reprobe.py",
+      "git_mode": "100644",
+      "git_blob": "39588bdf017c1b9f27866fa0dcb0eadd0e93e25b",
+      "sha256": "a67f9140a1d293a3c480b59a0ff61000cdab90996607b15c60ad6a2f65ed5dc4",
+      "size_bytes": 4337
+    },
+    {
+      "old_path": "cyl_amr/st_amr_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/st_amr_result.json",
+      "git_mode": "100644",
+      "git_blob": "3fcb9fa6630e5ea85468ca045710680888933850",
+      "sha256": "89ea28764bbe935f61a7c0375c97e7e434a22e864ca14717174c986b206e6525",
+      "size_bytes": 1807
+    },
+    {
+      "old_path": "cyl_amr/tall_amr_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/tall_amr_result.json",
+      "git_mode": "100644",
+      "git_blob": "bade13262881abeb90c3be0fe19a778971244807",
+      "sha256": "ba94e7b84d1a1085c8099b832161dc7cca11a823f31c6437e40f5dff326410aa",
+      "size_bytes": 1782
+    },
+    {
+      "old_path": "cyl_amr/u48_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/u48_result.json",
+      "git_mode": "100644",
+      "git_blob": "e5ebd0325f82ceef317d320d0e0b94b63c44b691",
+      "sha256": "8d7a144b75653d4d738607d1207c4d7ebe9a6382c72ec8339055c53d16d4130e",
+      "size_bytes": 1466
+    },
+    {
+      "old_path": "cyl_amr/u48hw_result.json",
+      "new_path": "development/verification/cylinder_amr_ladder/original/u48hw_result.json",
+      "git_mode": "100644",
+      "git_blob": "c096b5321ff20a870a9cbd94be3cd5217f437b1d",
+      "sha256": "4ca84f1bac80a21fe877cfdfc229def08445adc70355a5680e541f05b6346d79",
+      "size_bytes": 1557
+    },
+    {
+      "old_path": "papers/artifacts/lbm-frazil-kd-phi-sweep/calibrate.py",
+      "new_path": "benchmarks/LBM-FRAZIL-KD-PHI-SWEEP/m35194-calibration/calibrate.py",
+      "git_mode": "100644",
+      "git_blob": "76382bf0fd6c435d46cb36d1872845b9e91ee8f8",
+      "sha256": "08c5195392c8ba0c06c80f99e2f7e95840bc9dbc0d4ad0ad7d9219abeee24fd1",
+      "size_bytes": 13580
+    },
+    {
+      "old_path": "papers/artifacts/lbm-frazil-kd-phi-sweep/calibration.json",
+      "new_path": "benchmarks/LBM-FRAZIL-KD-PHI-SWEEP/m35194-calibration/calibration.json",
+      "git_mode": "100644",
+      "git_blob": "8aa691fa74d88cfbc4f32b84050b5f68fcee7dab",
+      "sha256": "18cfaa30606ebd31e882700a90c1903eb86b0eea3f781dbf755b85fd7de5c59f",
+      "size_bytes": 12844
+    },
+    {
+      "old_path": "papers/artifacts/lbm-frazil-kd-phi-sweep/calibration.md",
+      "new_path": "benchmarks/LBM-FRAZIL-KD-PHI-SWEEP/m35194-calibration/calibration.md",
+      "git_mode": "100644",
+      "git_blob": "422ba2bd99ce438d15378f52271c2911973cb3a5",
+      "sha256": "20a76c73c55a4152346a1df0f3fafb42c5a82d8f9ae55a7a977a1d2350a7ea64",
+      "size_bytes": 7346
+    },
+    {
+      "old_path": "papers/artifacts/lbm-frazil-kd-phi-sweep/make_calibration_md.py",
+      "new_path": "benchmarks/LBM-FRAZIL-KD-PHI-SWEEP/m35194-calibration/make_calibration_md.py",
+      "git_mode": "100644",
+      "git_blob": "b14355cc1b98cef59e88ed6b98104b365535db13",
+      "sha256": "f97955540086b4b4ad9d32abad9bae938ac53424fe8a4dd0048419a4faf8d09d",
+      "size_bytes": 8850
+    },
+    {
+      "old_path": "papers/artifacts/lbm-frazil-kd-phi-sweep/sweep_data.json",
+      "new_path": "benchmarks/LBM-FRAZIL-KD-PHI-SWEEP/m35194-calibration/sweep_data.json",
+      "git_mode": "100644",
+      "git_blob": "b9215621ec54f723468a36a0bf660480a92f17d3",
+      "sha256": "810048e7ee0e06ecc06957a45429c523e0bdb140b0662bd5ea5ad10b3630fddf",
+      "size_bytes": 1701
+    },
+    {
+      "old_path": "tmp/report.json",
+      "new_path": "development/evidence/m34875/report.json",
+      "git_mode": "100644",
+      "git_blob": "451c2b32a1ee302dc96c58685eed61416a730df1",
+      "sha256": "39ddd24a709acb64e7bd26be6573bea5c77d097c49baf11b014ce2bcf4b35f2e",
+      "size_bytes": 2694
+    }
+  ]
+}

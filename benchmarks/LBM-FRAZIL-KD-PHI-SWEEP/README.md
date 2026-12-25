@@ -55,6 +55,7 @@ Krieger-Dougherty (1959) 文献参考值逐点对比。
 
 ## 工件
 
+- [m35194 标定历史及复现路径](m35194-calibration/REPLAY.md)
 - `runs/frazil_kd_phi_sweep/results.json` — 逐点结果（含求解器验证与 Einstein 极限）
 - `runs/frazil_kd_phi_sweep/verdict.json` — 判定（mission_id=m35089）
 - `figures/frazil_kd_phi_sweep.png` — 对比图（LBM 测量 vs 参考 + 剖面验证）

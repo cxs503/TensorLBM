@@ -8,7 +8,7 @@ This script:
 5. Outputs metrics.json, figures/, and REPORT.md.
 
 Usage:
-    python -m tensorlbm.rarefied.rarefied_audit --outdir runs/P219-N10_audit
+    python scripts/rarefied_audit.py --outdir runs/P219-N10_audit
 """
 
 from __future__ import annotations
@@ -281,7 +281,14 @@ def run_audit(outdir: str, quick: bool = False) -> dict:
     os.makedirs(outdir, exist_ok=True)
     
     # Load reference tables
-    ref_dir = os.path.join(os.path.dirname(__file__), "..", "contracts", "rarefied_reference")
+    ref_dir = os.path.join(
+        os.path.dirname(__file__),
+        "..",
+        "development",
+        "verification",
+        "p219_n10_rarefied_audit",
+        "rarefied_reference",
+    )
     sharipov_path = os.path.join(ref_dir, "sharipov_poiseuille.csv")
     s_model_path = os.path.join(ref_dir, "s_model_couette.csv")
     

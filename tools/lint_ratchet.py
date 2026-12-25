@@ -52,6 +52,8 @@ EXCLUDES: tuple[str, ...] = (
     # papers/.  Its exact original hashes remain provenance, so a directory
     # repair must not silently turn historical formatting into new debt.
     "benchmarks/LBM-CAVITY-RE1000-GHIA/t2_grid_convergence/**",
+    # Preserve the executed m35194 calibration bundle at its original bytes.
+    "benchmarks/LBM-FRAZIL-KD-PHI-SWEEP/m35194-calibration/**",
     "benchmarks/cross_validation/nebb_steady_followup_rounds/xval_history/**",
     "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/**",
     "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/**",

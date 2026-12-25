@@ -6,6 +6,19 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [concurrent root recovery ledger](migrations/concurrent-root-recovery-2026-12-26.json)
+maps the reintroduced `contracts/`, `cyl_amr/`, `papers/`, and `tmp/` trees.
+The [cylinder AMR ladder](../../development/verification/cylinder_amr_ladder/README.md)
+and [rarefied audit inputs](../../development/verification/p219_n10_rarefied_audit/criterion_audit.yaml)
+live under development. The [frazil calibration](../../benchmarks/LBM-FRAZIL-KD-PHI-SWEEP/m35194-calibration/REPLAY.md)
+lives with its owning case. The [m34875 payload](../../development/evidence/m34875/report.json)
+has a mission-specific path. Original commands remain readable at their pinned
+revision, and the ledger records the current entry points and replay limits.
+The former root runners for [color-gradient validation](../../development/verification/color_gradient_intake/run_cg_validation.py)
+and [CT pore-scale simulation](../../development/verification/ct_pore_scale_intake/run_ct_simulation.py)
+are preserved under development. Invoke these paths from the repository root
+with `PYTHONPATH=src`; the CT runner accepts an explicit `--output-dir`.
+
 The [concurrent m34555 axisymmetric-status recovery ledger](migrations/concurrent-m34555-axisym-status-recovery-2026-12-23.json)
 records that PR #3719 entered `main` with exact-head repository-governance and
 numerical-integrity checks failed while full CI was incomplete; the intervening
