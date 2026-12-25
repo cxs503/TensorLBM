@@ -457,6 +457,7 @@ class MultiLevel:
             # force must be scaled per level to represent the same physical field
             fl = (self.force[0] * lvl.dx, self.force[1] * lvl.dx)
             sub = 2 ** lvl.lvl          # dt_l = dt_0 / 2**l
+            x0, x1, y0, y1 = lvl.box
             lvl.f_old = lvl.f.copy()
             p_new = self._solid_filled(parent)
             p_old = (p_new if parent.f_old is None
