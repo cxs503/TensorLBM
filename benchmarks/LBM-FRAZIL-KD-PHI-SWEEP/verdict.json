@@ -1,6 +1,6 @@
 {
-  "mission_id": "m35089",
-  "round": 1,
+  "mission_id": "m35122",
+  "round": 2,
   "verdict": "PASS",
   "ref": {
     "0.01": 1.025531,
@@ -13,24 +13,24 @@
     "0.5": 14.696938
   },
   "got": {
-    "0.01": 1.0300336473297576,
-    "0.02": 1.0567833284329164,
-    "0.05": 1.144398870240621,
-    "0.1": 1.320232161836075,
-    "0.2": 1.8448799172472208,
-    "0.3": 2.839939610250427,
-    "0.4": 5.216142684352302,
-    "0.5": 14.747424867554221
+    "0.01": 1.0398156374702756,
+    "0.02": 1.066798232639404,
+    "0.05": 1.155137293874271,
+    "0.1": 1.3323068198340193,
+    "0.2": 1.860354384866109,
+    "0.3": 2.86021039797331,
+    "0.4": 5.2417373613807685,
+    "0.5": 14.746597078774402
   },
   "rel_error": {
-    "0.01": 0.004390552142994782,
-    "0.02": 0.004386493823150347,
-    "0.05": 0.004372297622925604,
-    "0.1": 0.0043347390300098486,
-    "0.2": 0.004225597633259432,
-    "0.3": 0.004070322568136574,
-    "0.4": 0.0038472093103324883,
-    "0.5": 0.0034351963350611947
+    "0.01": 0.013929015768685335,
+    "0.02": 0.01390484470104024,
+    "0.05": 0.01379678719403967,
+    "0.1": 0.013520243549439754,
+    "0.2": 0.012648832309596467,
+    "0.3": 0.011237128613646298,
+    "0.4": 0.00877290760177317,
+    "0.5": 0.0033788724409398907
   },
   "tolerance": {
     "rel_tol": 0.1,
@@ -41,5 +41,5 @@
     "runs/frazil_kd_phi_sweep/results.json",
     "runs/frazil_kd_phi_sweep/verdict.json"
   ],
-  "notes": "D2Q9 power-law LBM channel solver (H=16, nx=8) run for 8 phi points; mu_r recovered from the LBM flow field via power-law channel flow-rate inversion (NOT the analytic closure). Profile L2 error vs exact Ostwald-de Waele solution: 0.0085 (max). Einstein dilute limit checked for phi<=0.02. All relative errors <= 0.1."
+  "notes": "D2Q9 power-law LBM channel solver (H=8, nx=8) run for 8 phi points; mu_r recovered from the LBM flow field via power-law channel flow-rate inversion (NOT the analytic closure). Profile L2 error vs exact Ostwald-de Waele solution: 0.0287 (max). Einstein dilute limit checked for phi<=0.02. All relative errors <= 0.1."
 }

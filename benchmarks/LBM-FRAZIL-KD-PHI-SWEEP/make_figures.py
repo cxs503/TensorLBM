@@ -44,29 +44,22 @@ ax1.set_title('Frazil Suspension Effective Viscosity\nvs Krieger-Dougherty (LBM 
 ax1.legend(fontsize=8)
 ax1.grid(True, alpha=0.3)
 
-# --- Panel 2: LBM profile vs exact solution (phi=0.2) ---
-# Re-run the solver for a representative phi to get the profile (cheap, H=16).
-import sys
-sys.path.insert(0, str(ROOT / "src"))
-from tensorlbm.frazil_lbm import run_frazil_poiseuille, poiseuille_analytic_profile
-
-phi_rep = 0.2
-run = run_frazil_poiseuille(
-    phi_rep, mu_water=1.0, u_ref=0.03, H=16, nx=8,
-    phi_max=0.6, wall_viscosity_target=0.05,
-    max_steps=10000, tol=1e-4, avg_steps=50, init="parabolic",
-)
-u_num = run["profile"].double().numpy()
-u_exact = run["u_exact"].double().numpy()
-y = run["y_phys"].double().numpy()
-ax2.plot(y, u_num, 'o-', label=f'LBM profile ($\phi$={phi_rep})', color='blue')
+# --- Panel 2: LBM profile vs exact solution (representative phi) ---
+# The profile is stored in results.json by run.py (no solver re-run needed).
+pc = data.get("profile_check")
+if pc is None:
+    raise SystemExit("results.json has no profile_check; re-run run.py first")
+y = np.array(pc["y"])
+u_num = np.array(pc["u_lbm"])
+u_exact = np.array(pc["u_exact"])
+ax2.plot(y, u_num, 'o-', label=f'LBM profile ($\phi$={pc["phi"]})', color='blue')
 ax2.plot(y, u_exact, 's--', label='Exact Ostwald-de Waele', color='red', alpha=0.8)
 ax2.set_xlabel('Wall-normal coordinate $y$ (lattice)')
 ax2.set_ylabel('Velocity $u$ (lattice)')
-ax2.set_title(f'LBM Channel Profile vs Exact Solution\n(L2 err={run["error"]["l2_relative"]:.4f})')
+ax2.set_title(f'LBM Channel Profile vs Exact Solution\n(L2 err={pc["l2_relative"]:.4f})')
 ax2.legend(fontsize=8)
 ax2.grid(True, alpha=0.3)
 
 fig.tight_layout()
-fig.savefig(fig_path, dpi=150)
+fig.savefig(fig_path, dpi=100)
 print(f"Figure saved to {fig_path}")
