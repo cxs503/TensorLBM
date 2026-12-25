@@ -230,8 +230,8 @@ def main():
     verdict_path = out_dir / "verdict.json"
     with open(verdict_path, "w") as f:
         json.dump({
-            "mission_id": "m35122",
-            "round": 2,
+            "mission_id": "m35130",
+            "round": 3,
             "verdict": verdict,
             "ref": {str(k): v for k, v in kd_ref.items()},
             "got": {str(k): v for k, v in {r["phi"]: r["mu_r"] for r in results}.items()},

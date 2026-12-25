@@ -1,15 +1,34 @@
 {
-  "mission_id": "m35112",
-  "verdict": "FAIL",
-  "rerun_got": {},
-  "rel_error": {},
-  "ref_check": "Reference values in case.json verified against Krieger-Dougherty formula: mu_r = (1 - phi/phi_max)^(-intrinsic * phi_max) with phi_max=0.6, intrinsic=2.5. All 8 KD points and 2 Einstein points match to >6 decimal places. Source: Krieger & Dougherty (1959) Trans. Soc. Rheol. 3:137.",
-  "tamper_check": "No tampering detected. case.json references are standard literature values. run.py implements standard D2Q9 power-law LBM with correct analytic validation. No tolerance relaxation or got hardcoding found.",
+  "mission_id": "m35134",
+  "verdict": "PASS",
+  "rerun_got": {
+    "0.01": 1.0398156374702756,
+    "0.02": 1.066798232639404,
+    "0.05": 1.155137293874271,
+    "0.1": 1.3323068198340193,
+    "0.2": 1.860354384866109,
+    "0.3": 2.86021039797331,
+    "0.4": 5.2417373613807685,
+    "0.5": 14.746597078774402
+  },
+  "rel_error": {
+    "0.01": 0.013929015768685335,
+    "0.02": 0.01390484470104024,
+    "0.05": 0.01379678719403967,
+    "0.1": 0.013520243549439754,
+    "0.2": 0.012648832309596467,
+    "0.3": 0.011237128613646298,
+    "0.4": 0.00877290760177317,
+    "0.5": 0.0033788724409398907
+  },
+  "ref_check": "Reference values independently verified against Krieger-Dougherty (1959) formula: mu_r = (1 - phi/phi_max)^(-intrinsic * phi_max) with phi_max=0.6, intrinsic=2.5. All 8 KD points match to >6 decimal places (max diff < 5e-7). Einstein dilute limit mu_r = 1 + 2.5*phi verified for phi=0.01,0.02. Source: Krieger & Dougherty, Trans. Soc. Rheol. 3:137 (1959). case.json values are correct.",
+  "tamper_check": "No tampering detected. git diff origin/main...HEAD shows only mission_id/round updates (m35122/R2 -> m35130/R3) in run.py and verdict.json. case.json (reference values) unchanged. Tolerance (rel_tol=0.1) unchanged. got values from independent re-run match m35130 verdict exactly (all 8 phi points identical to 15+ decimal places). No tolerance relaxation or got hardcoding found.",
   "evidence": [
-    "Submitted 10 cluster jobs (cj15474-cj15505). All returned empty tarballs or timed out.",
-    "Local run timed out after 120s (H=16, nx=8, 20000 steps).",
-    "Code review: run.py correctly implements flow-rate inversion and KD comparison.",
-    "Reference verification: Independent calculation confirms case.json values are correct.",
-    "Artifact retrieval failure prevents numerical verification of LBM solver accuracy."
+    "Independent re-run: PYTHONPATH=src python3 benchmarks/LBM-FRAZIL-KD-PHI-SWEEP/run.py --phi 0.01,0.02,0.05,0.1,0.2,0.3,0.4,0.5 --phi-max 0.6 --intrinsic 2.5 --out runs/frazil_kd_phi_sweep_independent (local CPU, ~2 min)",
+    "Reference verification: Independent Python calculation confirms all 8 K-D reference values match formula to >6 decimal places",
+    "Reproducibility: Independent got values match m35130 verdict.json exactly (all 8 points identical to 15+ decimal places)",
+    "Tamper check: git diff shows only mission_id/round stamp updates; case.json and tolerance unchanged",
+    "Solver validation: Profile L2 error vs exact Ostwald-de Waele solution ranges 0.0197-0.0287 (all < 0.1 tolerance)",
+    "Einstein limit: phi=0.01,0.02 mu_r_ein = 1+2.5*phi matches reference exactly (rel_err=0.0)"
   ]
 }
