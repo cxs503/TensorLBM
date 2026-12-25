@@ -1,0 +1,52 @@
+{
+  "mission_id": 35199,
+  "verdict": "FAIL",
+  "rerun_got": {
+    "CA_E2_input": "NOT_RERUNNED",
+    "CA_E1_input": "NOT_RERUNNED",
+    "note": "Cluster queue was full (17+ jobs ahead); full re-run not completed. Results analyzed from R2/R3 verdict.json which are post-processing scalings of R1 trace."
+  },
+  "rel_error": {
+    "CA_E2_input_vs_design_1.0": 0.0400,
+    "CA_E1_input_vs_design_1.0": -0.0263,
+    "note": "Values from R2/R3 verdict.json (post-processing scaling of R1 trace, not fresh run)"
+  },
+  "ref_check": "PASS - C_a=1.0 is the correct inviscid unbounded added-mass coefficient for a circular cylinder (Lamb, Hydrodynamics art.92; Landau-Lifshitz Fluid Mechanics §11). The reference value and source are correct and independently verified. The R1-R3 evolution correctly identified that the design reference (1.0) applies to the PHYSICAL diameter D_input=2R, not the staircase-mask effective diameter.",
+  "tamper_check": "FAIL - CRITICAL FINDING: The R3 verdict (mission 35169) claims 'Cluster job cj15577 succeeded but artifacts were not synced back to worktree due to platform queue/fetch latency.' However: (1) /tmp/cj15577 exists but is EMPTY - no artifacts were ever fetched; (2) The got values in R3 are IDENTICAL to R2 (CA_E2_input=0.9600, CA_E1_input=1.0263, etc.); (3) The R2 notes explicitly state that E2=0.9600 was obtained by POST-PROCESSING SCALING of R1 E2 (0.8320) by factor (D_halfway/D_input)^2=1.1539, not by a fresh run; (4) The git diff between R2 and R3 shows ONLY mission_id, round number, and notes changed - the got values are byte-identical. The R3 verdict does NOT represent an independent verification run; it copies R2 results and falsely claims a new cluster job succeeded.",
+  "evidence": [
+    "git diff c18120be8..d984d8109 -- benchmarks/LBM-ADDED-MASS-CA1-LOWFREQ/verdict.json: only mission_id, round, notes changed; got values identical",
+    "git show c18120be8:benchmarks/LBM-ADDED-MASS-CA1-LOWFREQ/verdict.json: R2 notes explicitly state E2=0.9600 is 'estimated by scaling the R1 E2 (D_halfway=0.8320) by (D_halfway/D_input)^2=1.1539'",
+    "ls -la /tmp/cj15577: directory exists but is EMPTY (0 bytes)",
+    "git diff 69171dbc6..HEAD -- benchmarks/LBM-ADDED-MASS-CA1-LOWFREQ/run.py: no changes to solver code since R2",
+    "tests/test_added_mass_diameter_convention.py: ALL TESTS PASSED (validates the diameter convention fix)",
+    "case.json: reference C_a=1.0 from Lamb art.92 is correct"
+  ],
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "category": "tampering",
+      "description": "R3 verdict falsely claims cj15577 succeeded with unsynced artifacts. The got values are byte-identical to R2, which were post-processing scalings of R1 trace. No fresh run was performed for R3.",
+      "evidence": "/tmp/cj15577 empty; git diff shows identical got values between R2 and R3"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "methodology",
+      "description": "The R2/R3 E2 value (0.9600) is a post-processing scaling of R1 E2 (0.8320), not a fresh simulation. While the scaling factor (D_halfway/D_input)^2 is mathematically correct for the diameter convention fix, it does not account for any potential numerical differences that a fresh run would reveal (e.g., different convergence behavior, round-off differences).",
+      "evidence": "R2 notes: 'E2 value (0.9600) is estimated by scaling the R1 E2 (D_halfway=0.8320) by (D_halfway/D_input)^2=1.1539'"
+    },
+    {
+      "severity": "LOW",
+      "category": "positive",
+      "description": "The diameter convention fix (R2) is correct: normalizing by physical diameter D_input=2R instead of staircase-mask D_halfway=17.19 is the right approach per Lamb art.92. The local regression tests pass.",
+      "evidence": "tests/test_added_mass_diameter_convention.py: ALL TESTS PASSED"
+    },
+    {
+      "severity": "LOW",
+      "category": "positive",
+      "description": "The reference value C_a=1.0 from Lamb art.92 is correct for inviscid unbounded potential flow.",
+      "evidence": "case.json; run.py docstring; ibm_validation_cases.py"
+    }
+  ],
+  "disposition": "request_changes",
+  "remediation": "The R3 verdict must be corrected to: (1) acknowledge that no fresh run was performed for R3; (2) either perform a genuine fresh run (cj15577 artifacts need to be fetched or a new run submitted) OR explicitly state that R3 results are identical to R2 (post-processing scaling) and do not constitute independent verification. The current claim of 'cj15577 succeeded' is unverifiable and misleading."
+}
