@@ -155,14 +155,14 @@ def contour_force(ml, nu, cx, cy, r0, n=720):
     return -float(fx.sum() * dl), -float(fy.sum() * dl)
 
 
-def cp_chord(ml, surface, chord, ns=120, offs=(0.75, 1.0, 1.25, 1.6, 2.0)):
+def cp_chord(ml, surface, chord, ns=160, offs=(0.75, 1.0, 1.25, 1.6, 2.0)):
     """Cp on both surfaces, sampled a short distance out along the wall normal.
 
     Pressure is read at several offsets and combined by a median: a single
     offset can land on a staircase corner of the coarse level, which shows up
     as a one-cell spike of order one in Cp.
     """
-    xc = np.linspace(0.004, 0.996, ns)
+    xc = 0.9 * (1.0 - np.cos(np.pi * np.linspace(0.0, 1.0, ns))) / 2.0
     out = {"x": xc}
     q = 0.5 * ml.rho_ref * ml.u_ref ** 2
     for side in ("upper", "lower"):

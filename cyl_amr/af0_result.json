@@ -63,11 +63,11 @@
  "mass_drift_rel": -0.001277970679266562,
  "max_speed": 0.16370960843780522,
  "n_cp_samples": 16,
- "cp_upper_min_mean": -1.0360598496457305,
- "xc_cp_upper_min_mean": 0.945983193277311,
- "cp_upper_min": -1.1498151831817134,
- "cp_lower_min": -0.4977052451803787,
- "xc_cp_upper_min": 0.9126386554621849,
- "xc_cp_lower_min": 0.2624201680672269,
- "wall_seconds": 54.9778265953064
+ "cp_upper_min_mean": -5.211324009761344,
+ "xc_cp_upper_min_mean": 0.0,
+ "cp_upper_min": -5.674941480882569,
+ "cp_lower_min": -0.4968665130534475,
+ "xc_cp_upper_min": 0.0,
+ "xc_cp_lower_min": 0.2645349583332637,
+ "wall_seconds": 16.81384778022766
 }
