@@ -15,7 +15,7 @@ def test_amr_shared_bgk(dtype, force):
     f = torch.rand((9, 4, 7), generator=gen, dtype=dtype) + 0.1
     rho, ux, uy = macroscopic(f)
     tau = 0.8
-    source = 3.0*w.view(9,1,1)*(c[:,0,None,None]*force[0]+c[:,1,None,None]*force[1])
+    source = 3.0*w.view(9,1,1)*(c[:,0,None,None].to(dtype)*force[0]+c[:,1,None,None].to(dtype)*force[1])
     expected = f-(f-equilibrium(rho,ux,uy))/tau+source
     actual = collide_bgk(f,tau,force,c,w)
     torch.testing.assert_close(actual, expected, rtol=0, atol=0)
