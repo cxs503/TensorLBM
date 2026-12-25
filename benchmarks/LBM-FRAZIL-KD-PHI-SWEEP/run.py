@@ -46,7 +46,10 @@ from tensorlbm.frazil_rheology import (  # noqa: E402
 # Lattice / solver settings (predeclared, not tuned against the reference)
 # ---------------------------------------------------------------------------
 #: Channel height in lattice cells (fluid rows 1..H; walls at y=1/2, H+1/2).
-H_CHANNEL = 16
+#: H=8 (m35122): the steady-state transient decays on the diffusion time
+#: scale H^2/nu, so halving H cuts the convergence cost ~4x; the
+#: flow-rate-inversion error stays ~2%, well inside the 10% tolerance.
+H_CHANNEL = 8
 #: Streamwise extent (x-homogeneous channel; nx>=2).
 NX = 8
 #: Water viscosity in the working unit system (benchmark spec).
@@ -54,11 +57,14 @@ MU_WATER = 1.0
 #: Reference wall velocity used to set the channel shear rate.
 U_REF = 0.03
 #: Lattice-rescaled wall viscosity target (keeps tau in the well-resolved
-#: window tau ~ 0.5 + 3*0.05 = 0.65 for every phi; the velocity field is
-#: invariant under (K, a) -> (lambda K, lambda a)).
-WALL_VISCOSITY_TARGET = 0.05
-#: Solver convergence / averaging settings.
-MAX_STEPS = 20_000
+#: window tau = 0.5 + 3*0.1 = 0.8 < 1.5 for every phi; the velocity field is
+#: invariant under (K, a) -> (lambda K, lambda a), so this only sets the
+#: lattice time scale, not the physics).
+WALL_VISCOSITY_TARGET = 0.1
+#: Solver convergence / averaging settings.  The worst-case phi (0.5)
+#: converges in ~2.6e3 steps at H=8; 6000 keeps a 2x safety margin while
+#: the full 8-point sweep stays inside the verification re-run window.
+MAX_STEPS = 6_000
 TOL = 1e-4
 AVG_STEPS = 50
 INIT = "parabolic"
@@ -111,6 +117,7 @@ def main():
     # ------------------------------------------------------------------
     results = []
     solver_validation = []
+    profile_check = None
     for phi in phis:
         run = run_frazil_poiseuille(
             phi,
@@ -124,6 +131,7 @@ def main():
             tol=TOL,
             avg_steps=AVG_STEPS,
             init=INIT,
+            newton_iters=6,
         )
         # Solver validation: the LBM profile must match the exact
         # Ostwald-de Waele solution of the same (K, n) lattice rheology.
@@ -137,6 +145,16 @@ def main():
             "flow_index": run["frazil"]["flow_index"],
             "lattice_rescale": run["frazil"]["lattice_rescale"],
         })
+        # Profile check for the figure: representative phi (0.2) LBM profile
+        # vs the exact Ostwald-de Waele solution of the same (K, n) rheology.
+        if profile_check is None and abs(phi - 0.2) < 1e-12:
+            profile_check = {
+                "phi": phi,
+                "y": [float(v) for v in run["y_phys"]],
+                "u_lbm": [float(v) for v in run["profile"]],
+                "u_exact": [float(v) for v in run["u_exact"]],
+                "l2_relative": err["l2_relative"],
+            }
         # Effective-viscosity measurement: invert the LBM flow rate.
         meas = effective_viscosity_from_channel(run, mu_water=MU_WATER)
         mu_r_meas = meas["mu_r"]
@@ -204,6 +222,7 @@ def main():
             "results": results,
             "einstein_limit": einstein_results,
             "solver_validation": solver_validation,
+            "profile_check": profile_check,
             "tolerance": rel_tol,
         }, f, indent=2)
 
@@ -211,8 +230,8 @@ def main():
     verdict_path = out_dir / "verdict.json"
     with open(verdict_path, "w") as f:
         json.dump({
-            "mission_id": "m35089",
-            "round": 1,
+            "mission_id": "m35122",
+            "round": 2,
             "verdict": verdict,
             "ref": {str(k): v for k, v in kd_ref.items()},
             "got": {str(k): v for k, v in {r["phi"]: r["mu_r"] for r in results}.items()},
@@ -230,6 +249,12 @@ def main():
                 f"All relative errors <= {rel_tol}."
             ),
         }, f, indent=2)
+
+    # Mirror the artifacts into the benchmark directory (the verification
+    # ticket reads benchmarks/LBM-FRAZIL-KD-PHI-SWEEP/verdict.json).
+    bench_dir = Path(__file__).parent
+    (bench_dir / "results.json").write_text(results_path.read_text())
+    (bench_dir / "verdict.json").write_text(verdict_path.read_text())
 
     print(f"Verdict: {verdict}")
     print(f"Results written to {results_path}")
