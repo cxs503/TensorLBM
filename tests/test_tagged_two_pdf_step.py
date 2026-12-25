@@ -1,3 +1,4 @@
+import pytest
 import torch
 
 from tensorlbm.boundary.boundaries import bounce_back_cells
@@ -116,3 +117,53 @@ def test_signed_total_cannot_be_fixed_by_recoloring():
     assert _invalid_pdfs(b, b) is None
     b[3, 0, 1] = torch.nan
     assert _invalid_pdfs(a, b)["b"]["nonfinite_qyx"] == [3, 0, 1]
+
+
+@pytest.mark.parametrize("geometry", ["layer", "drop"])
+@pytest.mark.parametrize("ratio", [1.0, 1000.0])
+def test_quiescent_first_step_pressure_control(geometry, ratio):
+    """Separate the initial pressure impulse from wall leakage and segregation."""
+    from benchmarks.water_entry.single_drop.colorg_water_entry import _tank_transport
+    from tensorlbm.color_gradient_density_ratio import init_droplet_ratio, init_stratified_ratio
+    from tensorlbm.color_gradient_two_pdf import two_pdf_macros
+    from tensorlbm.d2q9 import C
+
+    if geometry == "layer":
+        f, g = init_stratified_ratio(120, 32, ratio, 1.0, width=4.0)
+    else:
+        f, g = init_droplet_ratio(120, 20, ratio, 1.0, width=4.0)
+    wall = torch.zeros_like(f[0], dtype=torch.bool)
+    wall[[0, -1]] = True
+    move, clear = _tank_transport(wall)
+    f, g = clear(f), clear(g)
+    rho0 = (f + g).sum(0)
+    cy2 = C[:, 1].square().view(9, 1, 1)
+    p0 = ((f + g) * cy2).sum(0)
+    tol = 32 * torch.finfo(f.dtype).eps
+    torch.testing.assert_close(p0, rho0 / 3, rtol=tol, atol=tol)
+    a, b = colorgradient_two_pdf_step(
+        f, g, nu_a=5.0, nu_b=5.0, A=0.0, beta=0.0, gx=0.0, gy=0.0, solid_mask=wall
+    )
+    _, _, rho, _, ux, uy = two_pdf_macros(clear(move(a)), clear(move(b)))
+    if geometry == "layer":
+        # Each vertical half of the D2Q9 stencil carries rho/6.
+        expected = (rho0[1:-3] - rho0[3:-1]) / (6 * rho[2:-2])
+        torch.testing.assert_close(uy[2:-2], expected, rtol=tol, atol=tol)
+    speed = torch.hypot(ux, uy).max()
+    if ratio == 1.0:
+        assert speed < tol
+    else:
+        assert speed > 0.1  # negative control for the current equal-sound-speed model
+
+    # Kinematic control only: match the initial normal stress by scaling
+    # moving A populations, returning the balance to rest. Stream once
+    # without collision. This does not define a time-evolving pressure model.
+    matched = f / ratio
+    matched[0] += (1.0 - 1.0 / ratio) * f.sum(0)
+    torch.testing.assert_close(matched.sum(0), f.sum(0), rtol=tol, atol=tol)
+    pressure = ((matched + g) * cy2).sum(0)
+    torch.testing.assert_close(
+        pressure[~wall], torch.full_like(pressure[~wall], 1 / 3), rtol=tol, atol=tol
+    )
+    _, _, _, _, vx, vy = two_pdf_macros(clear(move(matched)), clear(move(g)))
+    assert torch.hypot(vx, vy).max() < tol
