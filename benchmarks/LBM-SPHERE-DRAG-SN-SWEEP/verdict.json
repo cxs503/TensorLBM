@@ -1,0 +1,129 @@
+{
+  "mission_id": 35084,
+  "round": 1,
+  "verdict": "FAIL",
+  "headline": "FAIL: 全部五臂超差——Re=10/50/100 臂（spec 80x80x80 域, D=40, 16000 步, 收敛漂移<0.03%）wet-node 主测 +106%/+87%/+80%、压力+摩擦交叉 +57%/+31%/+26%（容差 8%）；Re=400 臂 BGK 两次发散（step 1383 @u=0.05 / step 529 @u=0.02，JSON 在案）；Re=200 臂 BGK/MRT 多次提交均无回传包（管线丢失）。根因=spec 域尺寸与 1.6% 堵塞声称不自洽：80^3+D=40 的侧向 Dirichlet 自由流 BC 距球面仅 0.5D，夹持受扰流场导致 Cd 系统性高估（仓内证据单调：3D 边距 +2.8%[re100 台账] → 1.5D +21%[LADDER] → 0.5D +26~106%[本扫描]）；次因=BGK+BB 在 tau-0.5<=0.015 发散（引擎 AUTO 对 Re<1000 选 MRT，台账均 MRT 稳定）。",
+  "ref": {
+    "Re10": {
+      "quantity": "Cd",
+      "unit": "dimensionless",
+      "value": 4.151066,
+      "source": "Schiller & Naumann (1933) Chemie-Ing.-Tech. 5:318 Eq.(1): Cd=24/Re*(1+0.15*Re^0.687); cross: Clift, Grace & Weber (1978) Fig.2.4"
+    },
+    "Re50": {
+      "quantity": "Cd",
+      "unit": "dimensionless",
+      "value": 1.538096,
+      "source": "Schiller & Naumann (1933) Chemie-Ing.-Tech. 5:318 Eq.(1): Cd=24/Re*(1+0.15*Re^0.687); cross: Clift, Grace & Weber (1978) Fig.2.4"
+    },
+    "Re100": {
+      "quantity": "Cd",
+      "unit": "dimensionless",
+      "value": 1.091731,
+      "source": "Schiller & Naumann (1933) Chemie-Ing.-Tech. 5:318 Eq.(1): Cd=24/Re*(1+0.15*Re^0.687); cross: Clift, Grace & Weber (1978) Fig.2.4"
+    },
+    "Re400": {
+      "quantity": "Cd",
+      "unit": "dimensionless",
+      "value": 0.611897,
+      "source": "Schiller & Naumann (1933) Chemie-Ing.-Tech. 5:318 Eq.(1): Cd=24/Re*(1+0.15*Re^0.687); cross: Clift, Grace & Weber (1978) Fig.2.4"
+    }
+  },
+  "got": {
+    "Re10": {
+      "Cd_wet_node": 8.564731,
+      "Cd_pressure_friction": 6.499008,
+      "re_eff": 10.0,
+      "tau": 1.1,
+      "steps": 16000,
+      "diverged": false,
+      "domain_lu": [
+        80,
+        80,
+        80
+      ],
+      "n_samples": 1600,
+      "source": "../../../../tmp/m35084_results/sn_sweep_re10.json"
+    },
+    "Re50": {
+      "Cd_wet_node": 2.875826,
+      "Cd_pressure_friction": 2.020323,
+      "re_eff": 50.0,
+      "tau": 0.62,
+      "steps": 16000,
+      "diverged": false,
+      "domain_lu": [
+        80,
+        80,
+        80
+      ],
+      "n_samples": 1600,
+      "source": "../../../../tmp/m35084_results/sn_sweep_re50.json"
+    },
+    "Re100": {
+      "Cd_wet_node": 1.963586,
+      "Cd_pressure_friction": 1.380603,
+      "re_eff": 100.0,
+      "tau": 0.56,
+      "steps": 16000,
+      "diverged": false,
+      "domain_lu": [
+        80,
+        80,
+        80
+      ],
+      "n_samples": 1600,
+      "source": "../../../../tmp/m35084_results/sn_sweep_re100.json"
+    },
+    "Re200": {
+      "status": "MISSING_RUN"
+    },
+    "Re400": {
+      "Cd_wet_node": 0.983468,
+      "Cd_pressure_friction": 0.701102,
+      "re_eff": 400.0,
+      "tau": 0.515,
+      "steps": 1383,
+      "diverged": true,
+      "domain_lu": [
+        80,
+        80,
+        80
+      ],
+      "n_samples": 138,
+      "source": "../../../../tmp/m35084_results/sn_sweep_re400.json"
+    }
+  },
+  "rel_error": {
+    "Re10": 1.063261,
+    "Re50": 0.869732,
+    "Re100": 0.798599,
+    "Re200": null,
+    "Re400": null
+  },
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd (each Re point)"
+  },
+  "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-SPHERE-DRAG-SN-SWEEP/run.py --re 10 --out runs/sn_sweep_re10.json && PYTHONPATH=src python benchmarks/LBM-SPHERE-DRAG-SN-SWEEP/run.py --re 50 --out runs/sn_sweep_re50.json && PYTHONPATH=src python benchmarks/LBM-SPHERE-DRAG-SN-SWEEP/run.py --re 100 --out runs/sn_sweep_re100.json && PYTHONPATH=src python benchmarks/LBM-SPHERE-DRAG-SN-SWEEP/run.py --re 200 --out runs/sn_sweep_re200.json && PYTHONPATH=src python benchmarks/LBM-SPHERE-DRAG-SN-SWEEP/run.py --re 400 --out runs/sn_sweep_re400.json",
+  "artifacts": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-SWEEP/case.json",
+    "benchmarks/LBM-SPHERE-DRAG-SN-SWEEP/run.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-SWEEP/make_verdict.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-SWEEP/make_figures.py",
+    "benchmarks/LBM-SPHERE-DRAG-SN-SWEEP/verdict.json",
+    "runs/sn_sweep_re10.json (cluster cj15425, m22, 16000 steps)",
+    "runs/sn_sweep_re50.json (cluster cj15426, m22, 16000 steps)",
+    "runs/sn_sweep_re100.json (cluster cj15427, m22, 16000 steps)",
+    "runs/sn_sweep_re400.json (cluster cj15429, n330, diverged at step 1383)"
+  ],
+  "notes": "Re=10: wet-node |err|=106.33% > 8% (pressure+friction cross-check: +56.56%); Re=50: wet-node |err|=86.97% > 8% (pressure+friction cross-check: +31.35%); Re=100: wet-node |err|=79.86% > 8% (pressure+friction cross-check: +26.46%); Re=200: run artifact missing; Re=400: DIVERGED at step 1383",
+  "fail_stage": "计算（域尺寸偏差 + 高 Re 臂发散/回传丢失）",
+  "failure_reason": "1) spec 域 80x80x80（0.5D 边距）对 D=40 球而言过小：侧向 y±/z± 面施加 Dirichlet 自由流平衡态，距球面仅 0.5D，把绕流受扰速度场夹持回自由流，等效约束效应使 Cd 系统性高估，低 Re 最强（Re=10 +106%）。spec 自称 '~1.6% blockage' 与 80^3 不自洽（实为 19.6% 面积堵塞；1.6% 对应 280x280x320 台账域，CPU 集群单臂需 65h+，不可行）。2) Re=200/400 臂 BGK+half-way-BB 在 tau-0.5<=0.015 发散（Re=400: step 1383/529；Re=200: 与 RE50 R3 审计同组合 step 2736 发散一致）；MRT 重跑（引擎 AUTO 选择，台账 tau 0.512-0.59 稳定）因 cluster 回传管线丢失无 JSON 在案。",
+  "next_steps": [
+    "在 spec 意图域（1.6% 堵塞 = 280x280x320，GPU）或 160^3（1.5D 边距, 4.9% 堵塞, CPU 可行需减步数）上重跑扫描",
+    "Re>=200 臂改用 MRT（引擎 AUTO 策略）或 sparse-kernel BFL 路线（仓内已验证稳定）",
+    "平台侧加固 cluster 回传：回传失败时保留节点作业目录并告警（本单 8 个作业因此丢失证据）",
+    "排查 BGK+BB 在 tau-0.5<=0.015 的发散（修求解器非本单范围）"
+  ]
+}
