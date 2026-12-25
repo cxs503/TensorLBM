@@ -11,18 +11,15 @@ The DE ctrl baseline (free-surface LBM, flag-based topology) is
 ``1.435220 D @ 11.0906 ms (abs) / 10.5433 (pc)``; the experimental anchor
 is ``1.857434 D @ 10.394 ms (pc)``.  The window is ``24.005 ms``.
 
-The probe measures the maximum penetration depth of the heavy phase
-(below the initial pool surface) and the time of maximum depth, and
-compares them with the ctrl baseline.
-
-Additive: nothing in the existing modules is modified.
+The tank has periodic sides and impermeable top and bottom links.
+Only the source-tagged metric separates drop material from the initial
+pool. It is uncalibrated. Signed partial PDFs fail the feasibility probe.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import math
 import sys
 import time
 from pathlib import Path
@@ -31,15 +28,14 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
-from tensorlbm.boundary.boundaries import bounce_back_cells
+from tensorlbm.boundary.boundaries import bounce_back_stream, solid_source_mask
 from tensorlbm.color_gradient_two_pdf import (
-    advance_two_pdf,
     advance_tagged_two_pdf,
+    advance_two_pdf,
     colorgradient_two_pdf_step,
     two_pdf_macros,
 )
 from tensorlbm.d2q9 import equilibrium
-from tensorlbm.solver import stream
 from tensorlbm.material_depth import material_penetration
 
 
@@ -80,6 +76,36 @@ def init_water_entry(
     return f, g, float(y0), float(cy)
 
 
+def _tank_transport(wall):
+    """Reflect at fluid links once and exclude inactive wall storage."""
+    solid_src = solid_source_mask(wall)
+
+    def move(pdf):
+        return bounce_back_stream(pdf, wall, solid_src)
+
+    def clear_walls(pdf):
+        return pdf.masked_fill(wall.unsqueeze(0), 0.0)
+
+    return move, clear_walls
+
+
+def _invalid_pdfs(a, b):
+    """Locate the first failed collision without changing its populations."""
+    total = a + b
+    if bool((torch.isfinite(total) & (a >= 0) & (b >= 0)).all()):
+        return None
+    failures = {}
+    for name, pdf in (("a", a), ("b", b), ("total", total)):
+        bad = ~torch.isfinite(pdf)
+        if bool(bad.any()):
+            index = bad.nonzero()[0].tolist()
+            failures[name] = {"nonfinite_qyx": index}
+        elif bool((pdf < 0).any()):
+            index = [int(i) for i in torch.unravel_index(pdf.argmin(), pdf.shape)]
+            failures[name] = {"minimum": float(pdf.min()), "qyx": index}
+    return failures
+
+
 def run_water_entry(
     n_cells: int,
     rho_a0: float,
@@ -95,6 +121,7 @@ def run_water_entry(
     dev: torch.device | None = None,
     sample_every: int = 10,
     tagged_probe: bool = False,
+    recolor: str = "iso",
 ) -> dict:
     """Run a 2-D water-entry probe and measure the penetration depth."""
     if dev is None:
@@ -104,11 +131,18 @@ def run_water_entry(
     f, g, y0, cy = init_water_entry(
         ny, nx, n_cells, gap, rho_a0, rho_b0, width, dev
     )
-    m_a0, m_b0 = float(f.sum()), float(g.sum())
-
-    # wall at the bottom row
     wall = torch.zeros((ny, nx), dtype=torch.bool, device=dev)
-    wall[-1, :] = True
+    wall[[0, -1], :] = True
+    move, clear_walls = _tank_transport(wall)
+    f, g = clear_walls(f), clear_walls(g)
+    m_a0, m_b0 = float(f.sum()), float(g.sum())
+    if steps < 1 or sample_every < 1:
+        raise ValueError("steps and sample_every must be positive")
+    diagnostics = {
+        "boundary": "periodic_x_halfway_bounce_back_y",
+        "recolor": recolor,
+        "pdf_failure": None,
+    }
 
     tag = None
     tag_hist = []
@@ -126,27 +160,41 @@ def run_water_entry(
     nan_step = None
     max_depth = 0.0
     max_depth_step = 0
+
     def collision(f, g):
-        return colorgradient_two_pdf_step(
+        a, b = colorgradient_two_pdf_step(
             f, g, nu_a=nu_a, nu_b=nu_b, A=A, beta=beta,
-            gx=0.0, gy=gy, solid_mask=wall,
+            gx=0.0, gy=gy, solid_mask=wall, recolor=recolor,
         )
+        failed = _invalid_pdfs(a, b)
+        if failed:
+            diagnostics["pdf_failure"] = {
+                "step": step, "stage": "post_collision", "populations": failed,
+                "pre_collision_u_max": spurious_current(f, g),
+            }
+            raise ValueError("nonfinite or negative post-collision PDFs")
+        return a, b
 
     for step in range(1, steps + 1):
-        if tagged_probe:
-            try:
+        try:
+            if tagged_probe:
                 f, g, tag = advance_tagged_two_pdf(
-                    f, g, tag, collision=collision, streaming=stream,
-                    boundary=lambda pdf: bounce_back_cells(pdf, wall),
+                    f, g, tag, collision=collision, streaming=move, boundary=clear_walls,
                 )
-            except ValueError as exc:
+            else:
+                f, g = advance_two_pdf(
+                    f, g, collision=collision, streaming=move, boundary=clear_walls,
+                )
+        except ValueError as exc:
+            if diagnostics["pdf_failure"] is not None:
+                if any("nonfinite_qyx" in detail for detail in
+                       diagnostics["pdf_failure"]["populations"].values()):
+                    nan_step = step
+                break
+            if tagged_probe:
                 tag_failure = {"step": step, "reason": str(exc)}
                 break
-        else:
-            f, g = advance_two_pdf(
-                f, g, collision=collision, streaming=stream,
-                boundary=lambda pdf: bounce_back_cells(pdf, wall),
-            )
+            raise
         if not bool(torch.isfinite(f).all() and torch.isfinite(g).all()):
             nan_step = step
             break
@@ -155,10 +203,10 @@ def run_water_entry(
         if step % sample_every == 0:
             rho_a, rho_b, rho, phi, ux, uy = two_pdf_macros(f, g)
             # penetration depth: max row index of the heavy phase below y0
-            heavy = rho_a > 0.5 * rho_a0
+            heavy = (rho_a > 0.5 * rho_a0) & ~wall
             below = heavy & (torch.arange(ny, device=dev).view(ny, 1) > y0)
             if bool(below.any()):
-                max_row = int(torch.argmax(below.to(torch.int64)).item())
+                max_row = int(below.any(dim=1).nonzero()[-1, 0])
                 depth = (max_row - y0) / n_cells  # in units of D
                 depth_hist.append((step, depth))
                 if depth > max_depth:
@@ -166,8 +214,9 @@ def run_water_entry(
                     max_depth_step = step
             u_max_hist.append((step, spurious_current(f, g)))
 
-    if tag_failure is not None or nan_step is not None:
+    if diagnostics["pdf_failure"] is not None or tag_failure is not None or nan_step is not None:
         return {
+            **diagnostics,
             "tagged_probe": tagged_probe, "tag_failure": tag_failure,
             "tag_history": tag_hist, "physical_validation": False,
             "stable": False, "nan_step": nan_step,
@@ -179,6 +228,7 @@ def run_water_entry(
 
     rho_a, rho_b, rho, phi, ux, uy = two_pdf_macros(f, g)
     return {
+        **diagnostics,
         "stable": True,
         "tagged_probe": tagged_probe,
         "tag_history": tag_hist,
@@ -195,14 +245,14 @@ def run_water_entry(
         "y0": y0, "cy": cy,
         "max_depth_D": max_depth,
         "penetration_metric_valid": False,
-        "penetration_metric_limitation": "Legacy flattened argmax includes initial pool; not a drop penetration measurement.",
+        "penetration_metric_limitation": "Deepest heavy row includes the initial pool and cannot measure drop penetration.",
         "max_depth_step": max_depth_step,
         "u_max": spurious_current(f, g),
         "u_max_hist": u_max_hist,
         "depth_hist": depth_hist,
         "phi_range": [float(phi.min().item()), float(phi.max().item())],
-        "min_rho_a": float(rho_a.min().item()),
-        "min_rho_b": float(rho_b.min().item()),
+        "min_rho_a": float(rho_a[~wall].min().item()),
+        "min_rho_b": float(rho_b[~wall].min().item()),
         "mass_drift_a_per_step": abs(float(f.sum()) - m_a0) / steps,
         "mass_drift_b_per_step": abs(float(g.sum()) - m_b0) / steps,
     }
@@ -227,6 +277,7 @@ def main() -> int:
     ap.add_argument("--steps", type=int, default=500)
     ap.add_argument("--width", type=float, default=4.0)
     ap.add_argument("--tagged-probe", action="store_true")
+    ap.add_argument("--recolor", choices=("iso", "bounded_iso"), default="iso")
     ap.add_argument("--out", type=str, default="")
     a = ap.parse_args()
 
@@ -235,7 +286,7 @@ def main() -> int:
     r = run_water_entry(
         a.n_cells, a.rho_a0, a.rho_b0, a.nu_a, a.nu_b,
         a.A, a.beta, a.gy, a.gap, a.steps, a.width, dev,
-        tagged_probe=a.tagged_probe,
+        tagged_probe=a.tagged_probe, recolor=a.recolor,
     )
     r["wall_s"] = time.perf_counter() - t0
     if a.out:
