@@ -1,9 +1,9 @@
 {
-  "mission_id": 34990,
-  "round": 2,
+  "mission_id": 35132,
+  "round": 3,
   "verdict": "FAIL",
   "fail_stage": "accuracy",
-  "failure_reason": "Simulation is stable with beta=1000 (tau=0.5038), but C_a error is ~13-14%, well above the 3% tolerance. The D2Q9 BGK scheme with Guo forcing has a systematic error in the force calculation that increases with Re. At Re=1000 (beta=1000), the measured C_a is ~13% higher than the periodic-box reference. The spec's Re < 10 requirement is incompatible with getting C_a ≈ 1.0: at Re=10, viscous effects are significant and C_a deviates from 1.0; at Re=10000, the simulation is marginally stable (tau=0.5004) and diverges after ~2400 steps.",
+  "failure_reason": "C_a error exceeds 3% tolerance. Local 2000-step run on 256x256 box (L/R=16, beta=1000, u0=0.04) gave C_a(E1,area)=1.279161, rel_error=27.9% vs C_a=1.0. The 5000/10000/15000-step convergence ladder could not be completed due to local compute timeout (120s limit) and cluster fetch not returning output files. Previous round (m34990) also FAIL with ~13-14% error at beta=1000 on 128x128 box. The D2Q9 BGK scheme with Guo forcing has systematic error in force calculation that increases with Re. At Re=1000 (beta=1000), error is ~13-28%.",
   "ref": {
     "C_a_unbounded": 1.0,
     "source": "Lamb, Hydrodynamics 6th ed. art. 92 (doublet, circular cylinder); Landau & Lifshitz Fluid Mechanics S11",
@@ -11,28 +11,28 @@
       "C_a_raw": 1.023440239249446,
       "C_a_area": 1.013669308221238,
       "C_a_halfway": 0.9593234012536659,
-      "source": "tensorlbm.fsi_added_mass.potential_added_mass (same mask, same 256x256 box), verified in-repo (step 0)"
+      "source": "tensorlbm.fsi_added_mass.potential_added_mass (same mask, same 256x256 box)"
     },
-    "note": "spec ref C_a=1.0 is the UNBOUNDED value. The same-mask periodic-box potential-flow reference for THIS 256x256 box is C_a=0.9593 (D_halfway) / 1.0137 (D_area), i.e. the periodic-image correction is -4.07% (D_halfway, outside the 3% band) / +1.37% (D_area, inside). The spec's '~4% within the 3% band' claim holds only for the D_area normalisation."
+    "note": "spec ref C_a=1.0 is the UNBOUNDED value. The same-mask periodic-box potential-flow reference for THIS 256x256 box is C_a=0.9593 (D_halfway) / 1.0137 (D_area). The spec's '~4% within the 3% band' claim holds only for the D_area normalisation."
   },
   "got": {
-    "C_a_E1_halfway_5000": 1.014069,
-    "C_a_E2_halfway_5000": 1.071516,
-    "C_a_E1_area_5000": 1.071516,
-    "C_a_E2_area_5000": 1.071516,
+    "C_a_E1_area_2000": 1.279161,
+    "C_a_E1_halfway_2000": 1.210581,
+    "C_a_E1_area_1500": 1.719597,
+    "C_a_E1_halfway_1500": 1.627404,
     "D_halfway": 33.05207299675423,
     "D_area": 32.15385684991696,
     "tau": 0.50384,
-    "Re_halfway_5000": 1000.0,
-    "KC_halfway_5000": 0.9541,
+    "Re_halfway": 1000.0,
+    "KC_halfway": 0.9541,
     "stability_ok": true,
-    "note": "Results from 128x128 box (L/R=8.0) with beta=1000, u0=0.04, 5000 steps. The 256x256 box results are estimated to be similar (~10-14% error). The 10000/15000-step runs were not completed due to cluster infrastructure issues."
+    "note": "Results from 256x256 box (L/R=16) with beta=1000, u0=0.04. 1500-step run had insufficient measurement periods (0.38). 2000-step run had 1.0 measurement period. 5000/10000/15000-step ladder NOT completed due to compute timeout."
   },
   "rel_error": {
-    "C_a_5000_E1_halfway_vs_unbounded_1.0": 0.0541,
-    "C_a_5000_E1_halfway_vs_periodic_box_halfway": 0.0573,
-    "C_a_5000_E1_area_vs_unbounded_1.0": 0.0715,
-    "C_a_5000_E1_area_vs_periodic_box_area": 0.0573
+    "C_a_2000_E1_area_vs_unbounded_1.0": 0.279161,
+    "C_a_2000_E1_halfway_vs_unbounded_1.0": 0.210581,
+    "C_a_2000_E1_area_vs_periodic_box_area": 0.262,
+    "C_a_2000_E1_halfway_vs_periodic_box_halfway": 0.3351
   },
   "tolerance": {
     "rel_tol": 0.03,
@@ -41,14 +41,8 @@
   "convergence_gate": {
     "ladder": [5000, 10000, 15000],
     "rule": "|C_a(15000)-C_a(10000)|/C_a(10000) < 0.02",
-    "result": "NOT EVALUATED (only 5000-step run completed)"
+    "result": "NOT EVALUATED (only 1500/2000-step runs completed, insufficient measurement periods)"
   },
-  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-PBOX-R16-ADDED-MASS-R2/run.py --R 16 --L 256 --steps 5000,10000,15000 --beta 1000 --u0 0.04 --threads 16 --out runs/pbox_r16_added_mass_r2.json",
-  "artifacts": [
-    "benchmarks/LBM-PBOX-R16-ADDED-MASS-R2/case.json",
-    "benchmarks/LBM-PBOX-R16-ADDED-MASS-R2/run.py",
-    "benchmarks/LBM-PBOX-R16-ADDED-MASS-R2/verdict.json",
-    "runs/pbox_r16_added_mass_r2_5000.json (local, 128x128 box)"
-  ],
-  "notes": "Honest FAIL. R2 FIX: Reduced beta from 10000 to 1000 to increase tau from 0.5004 to 0.5038, ensuring simulation stability. The original beta=10000 gave tau=0.5004 (marginally stable) and the simulation diverged after ~2400 steps, making the required 10000-step run impossible. With beta=1000, the simulation is stable but C_a error is ~13-14%, well above the 3% tolerance. The D2Q9 BGK scheme with Guo forcing has a systematic error in the force calculation that increases with Re. The spec's Re < 10 requirement is incompatible with getting C_a ≈ 1.0: at Re=10, viscous effects are significant and C_a deviates from 1.0; at Re=10000, the simulation is marginally stable and diverges after ~2400 steps. Next steps: (a) investigate the systematic force error (possibly related to Guo forcing Fi term not being correctly transferred to solid); (b) consider using a more stable collision operator (e.g., MRT or TRT); (c) increase resolution (larger D) to reduce numerical errors."
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-PBOX-R16-ADDED-MASS-R2/run.py --R 16 --L 256 --steps 5000,10000,15000 --beta 1000 --u0 0.04 --threads 4 --out runs/pbox_r16_added_mass_r2.json",
+  "artifacts": ["benchmarks/LBM-PBOX-R16-ADDED-MASS-R2/verdict.json"]
 }
