@@ -1,0 +1,15 @@
+{
+  "mission_id": "m35112",
+  "verdict": "FAIL",
+  "rerun_got": {},
+  "rel_error": {},
+  "ref_check": "Reference values in case.json verified against Krieger-Dougherty formula: mu_r = (1 - phi/phi_max)^(-intrinsic * phi_max) with phi_max=0.6, intrinsic=2.5. All 8 KD points and 2 Einstein points match to >6 decimal places. Source: Krieger & Dougherty (1959) Trans. Soc. Rheol. 3:137.",
+  "tamper_check": "No tampering detected. case.json references are standard literature values. run.py implements standard D2Q9 power-law LBM with correct analytic validation. No tolerance relaxation or got hardcoding found.",
+  "evidence": [
+    "Submitted 10 cluster jobs (cj15474-cj15505). All returned empty tarballs or timed out.",
+    "Local run timed out after 120s (H=16, nx=8, 20000 steps).",
+    "Code review: run.py correctly implements flow-rate inversion and KD comparison.",
+    "Reference verification: Independent calculation confirms case.json values are correct.",
+    "Artifact retrieval failure prevents numerical verification of LBM solver accuracy."
+  ]
+}
