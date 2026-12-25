@@ -66,6 +66,7 @@ __all__ = [
     "run_powerlaw_poiseuille",
     "run_powerlaw_couette",
     "run_frazil_poiseuille",
+    "effective_viscosity_from_channel",
 ]
 
 
@@ -718,3 +719,67 @@ def run_frazil_poiseuille(
         }
     )
     return run
+
+
+def effective_viscosity_from_channel(
+    run: dict,
+    *,
+    mu_water: float = 1.0,
+) -> dict:
+    """Recover the effective (relative) viscosity implied by an LBM channel run.
+
+    The channel solver is fed a consistency index ``K`` and a body-force
+    acceleration ``a`` and returns a velocity profile ``u(y)``.  The effective
+    viscosity is recovered by inverting the power-law channel flow-rate
+    relation
+
+        .. math:: Q = \\frac{n}{2n+1}\\,(a/K)^{1/n}\\,H^{(2n+1)/n}\\,2^{-(n+1)/n}
+
+    with ``Q = sum_i u_i`` the discrete flow rate of the LBM profile (per unit
+    x-width; each fluid cell is one lattice unit tall).  The recovered ``K``
+    is the viscosity the LBM flow field *implies* — a genuine measurement from
+    the simulation, not the closure value that was fed in.
+
+    For a :func:`run_frazil_poiseuille` run the fed ``K`` is the
+    *lattice-rescaled* consistency index (``K' = lambda * K_phys``); the
+    physical consistency index is recovered by dividing by ``lambda``
+    (``run["frazil"]["lattice_rescale"]``), and ``mu_r = K_phys / mu_water``.
+
+    Args:
+        run: Result dict of :func:`run_powerlaw_poiseuille` /
+            :func:`run_frazil_poiseuille` (must carry ``profile``, ``H``,
+            ``n``, ``K``, ``ax``).
+        mu_water: Water viscosity in the same unit system as ``K``.
+
+    Returns:
+        dict with ``Q`` (discrete flow rate), ``K_implied`` (recovered
+        consistency index in the solver's lattice units), ``K_phys``
+        (physical consistency index, ``K_implied / lambda``), ``mu_r``
+        (``K_phys / mu_water``), ``mu_r_fed`` (the relative viscosity the
+        solver was fed) and ``rel_error_mu_r`` (relative error of the
+        recovered vs fed ``mu_r``).
+    """
+    profile = run["profile"].double()
+    H = int(run["H"])
+    n = float(run["n"])
+    a = float(run["ax"])
+    K_fed = float(run["K"])
+    Q = float(profile.sum())
+    if Q <= 0.0:
+        raise FrazilRheologyError("channel flow rate must be positive, got Q=0")
+    coeff = (n / (2.0 * n + 1.0)) * float(H) ** ((2.0 * n + 1.0) / n) * 2.0 ** (-(n + 1.0) / n)
+    K_implied = a * (coeff / Q) ** n
+    lam = 1.0
+    if "frazil" in run and "lattice_rescale" in run["frazil"]:
+        lam = float(run["frazil"]["lattice_rescale"])
+    K_phys = K_implied / lam
+    mu_r = K_phys / mu_water
+    mu_r_fed = K_fed / (lam * mu_water)
+    return {
+        "Q": Q,
+        "K_implied": K_implied,
+        "K_phys": K_phys,
+        "mu_r": mu_r,
+        "mu_r_fed": mu_r_fed,
+        "rel_error_mu_r": abs(mu_r - mu_r_fed) / mu_r_fed,
+    }

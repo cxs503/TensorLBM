@@ -1,0 +1,93 @@
+{
+  "code": "LBM-FRAZIL-KD-PHI-SWEEP",
+  "title": "Frazil suspension effective viscosity vs Einstein-Krieger-Dougherty, phi sweep 0.01-0.5",
+  "physics": "Effective (relative) viscosity of a frazil ice suspension as a function of volume fraction phi; in the dilute limit phi->0 it reduces to Einstein mu_r=1+2.5*phi, and in the concentrated regime it follows the Krieger-Dougherty law",
+  "params": {
+    "phi": [0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5],
+    "dtype": "float64",
+    "phi_max": 0.6,
+    "mu_water": 1.0,
+    "shear_rate": 1.0,
+    "independent_formula": "(1-phi/phi_max)**(-intrinsic_viscosity*phi_max)",
+    "intrinsic_viscosity": 2.5,
+    "einstein_limit_primary": "mu_r = 1 + 2.5*phi for phi <= 0.02 (dilute regime, primary metric)"
+  },
+  "ref": [
+    {
+      "unit": "dimensionless",
+      "value": 1.025531,
+      "source": "Krieger & Dougherty (1959) Trans. Soc. Rheol. 3:137; mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; W9-1215 physical root documented in docs/frazil_rheology_lbm.md",
+      "locator": "phi=0.01",
+      "quantity": "mu_r (phi=0.01)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.052168,
+      "source": "Krieger & Dougherty (1959) Trans. Soc. Rheol. 3:137; mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; W9-1215 physical root documented in docs/frazil_rheology_lbm.md",
+      "locator": "phi=0.02",
+      "quantity": "mu_r (phi=0.02)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.139417,
+      "source": "Krieger & Dougherty (1959) Trans. Soc. Rheol. 3:137; mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; W9-1215 physical root documented in docs/frazil_rheology_lbm.md",
+      "locator": "phi=0.05",
+      "quantity": "mu_r (phi=0.05)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.314534,
+      "source": "Krieger & Dougherty (1959) Trans. Soc. Rheol. 3:137; mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; W9-1215 physical root documented in docs/frazil_rheology_lbm.md",
+      "locator": "phi=0.1",
+      "quantity": "mu_r (phi=0.1)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.837117,
+      "source": "Krieger & Dougherty (1959) Trans. Soc. Rheol. 3:137; mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; W9-1215 physical root documented in docs/frazil_rheology_lbm.md",
+      "locator": "phi=0.2",
+      "quantity": "mu_r (phi=0.2)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 2.828427,
+      "source": "Krieger & Dougherty (1959) Trans. Soc. Rheol. 3:137; mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; W9-1215 physical root documented in docs/frazil_rheology_lbm.md",
+      "locator": "phi=0.3",
+      "quantity": "mu_r (phi=0.3)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 5.196152,
+      "source": "Krieger & Dougherty (1959) Trans. Soc. Rheol. 3:137; mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; W9-1215 physical root documented in docs/frazil_rheology_lbm.md",
+      "locator": "phi=0.4",
+      "quantity": "mu_r (phi=0.4)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 14.696938,
+      "source": "Krieger & Dougherty (1959) Trans. Soc. Rheol. 3:137; mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; W9-1215 physical root documented in docs/frazil_rheology_lbm.md",
+      "locator": "phi=0.5",
+      "quantity": "mu_r (phi=0.5)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.025,
+      "source": "Einstein (1906) Ann. Phys. 32:301; mu_r=1+[eta]*phi, [eta]=2.5 (dilute limit of K-D)",
+      "locator": "phi=0.01",
+      "quantity": "mu_r Einstein limit (phi=0.01)"
+    },
+    {
+      "unit": "dimensionless",
+      "value": 1.05,
+      "source": "Einstein (1906) Ann. Phys. 32:301; mu_r=1+[eta]*phi, [eta]=2.5 (dilute limit of K-D)",
+      "locator": "phi=0.02",
+      "quantity": "mu_r Einstein limit (phi=0.02)"
+    }
+  ],
+  "tolerance": {
+    "rel_tol": 0.1,
+    "quantity": "mu_r (each phi point)"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-FRAZIL-KD-PHI-SWEEP/run.py --phi 0.01,0.02,0.05,0.1,0.2,0.3,0.4,0.5 --phi-max 0.6 --intrinsic 2.5 --out runs/frazil_kd_phi_sweep",
+  "compute_estimate": "~2 min CPU (rheology closure evaluation, no LBM solve; local run OK)"
+}
