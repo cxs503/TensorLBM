@@ -1,4 +1,6 @@
 """Experimental first-order mixed precision VJP for constant left GEMMs."""
+import os
+
 import torch
 from torch.autograd.function import once_differentiable
 
@@ -30,6 +32,13 @@ def mixed_mm(a, x, mode="float64"):
     """FP64 forward, approximate first-order VJP; no trainable left matrix."""
     if mode == "float64":
         return torch.mm(a, x)
+    backend = os.environ.get("TENSORLBM_VJP_BACKEND", "local")
+    if backend == "tensorphysics":
+        from tensorphysics.mixed_vjp import mixed_mm as shared_mm
+
+        return shared_mm(a, x, mode)
+    if backend != "local":
+        raise ValueError("unknown TENSORLBM_VJP_BACKEND")
     if mode not in ("float32", "bfloat16"):
         raise ValueError(mode)
     if a.requires_grad or a.dtype != torch.float64 or x.dtype != torch.float64:

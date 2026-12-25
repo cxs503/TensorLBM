@@ -1,0 +1,38 @@
+name: Shared VJP integration
+on:
+  pull_request:
+    paths:
+      - 'src/tensorlbm/mixed_ad.py'
+      - 'src/tensorlbm/gemm_step.py'
+      - 'tests/test_shared_vjp_collision.py'
+      - '.github/workflows/shared-vjp-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -e . pytest
+      - run: python -m pip install 'tensorphysics[physics] @ git+https://github.com/cxs503/TensorPhysics.git@b4ad806692d63093b5700e73adf0c88becd89d4f'
+      - run: python -c "from tensorphysics.mixed_vjp import mixed_mm; print(mixed_mm.__module__)"
+      - run: python -m pytest tests/test_shared_vjp_collision.py -v -rs --junitxml=shared-vjp.xml
+      - name: Reject skipped or missing tests
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          cases = ET.parse("shared-vjp.xml").findall(".//testcase")
+          assert len(cases) == 2, len(cases)
+          assert all(c.find("skipped") is None for c in cases)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shared-vjp-results
+          path: shared-vjp.xml
