@@ -2,13 +2,15 @@
 
 import os
 import sys
+from pathlib import Path
+
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-# Add src to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+REPO_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from tensorlbm.rarefied.bgk_slab import LinearizedBGKSlab
 from tensorlbm.rarefied import knudsen as K
@@ -105,7 +107,7 @@ def generate_c1_velocity_profile_figure(outpath):
     print(f"Generated {outpath}")
 
 if __name__ == "__main__":
-    outdir = os.path.join(os.path.dirname(__file__), "..", "artifacts", "P219-N10", "figures")
+    outdir = os.path.join(REPO_ROOT, "artifacts", "P219-N10", "figures")
     os.makedirs(outdir, exist_ok=True)
     
     generate_c1_slip_length_figure(os.path.join(outdir, "c1_slip_length.png"))
