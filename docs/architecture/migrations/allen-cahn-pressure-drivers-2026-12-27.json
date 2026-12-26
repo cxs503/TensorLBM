@@ -74,8 +74,8 @@
         "size_bytes": 1714
       },
       "candidate": {
-        "sha256": "657e24d3832b8f0dc525a5b7a864baecd57a0d6708e5b64508df82b2b34fd700",
-        "size_bytes": 1742
+        "sha256": "2a16304c486e0506899317d14a99415cb9046dd384d44eec21dda8ddbe721e16",
+        "size_bytes": 2023
       }
     },
     "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/benchmark_case.json": {
@@ -94,38 +94,8 @@
         "size_bytes": 1255
       },
       "candidate": {
-        "sha256": "f5550cd939a75418ace6e80b087c89c1b254235089d107d6f2aec59a07d47c2a",
-        "size_bytes": 1317
-      }
-    },
-    "docs/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD.md": {
-      "original": {
-        "sha256": "35b0b2be45e81e453aef07364c1d05cf445019836396b84b182c80ab9c9fef70",
-        "size_bytes": 11749
-      },
-      "candidate": {
-        "sha256": "efc7abb07981d4a7018b0bdde864f449fd9655f801c72ae99254c4e4a9251cbd",
-        "size_bytes": 11777
-      }
-    },
-    "docs/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD-R2-WALLS.md": {
-      "original": {
-        "sha256": "1866d021b8d0d88b8c270375941d56b78f173b85d566960148b1f9ff0940e0fc",
-        "size_bytes": 10625
-      },
-      "candidate": {
-        "sha256": "3f9bbfda0a1f2fdbca1e6af011c29eedf003b9974443cd58b68f1cda27a4991e",
-        "size_bytes": 10749
-      }
-    },
-    "docs/m29176/REPORT.md": {
-      "original": {
-        "sha256": "8700f649e2bb11b9381c30d61ea9ff33af57f9c712fab7db331539957ec634ae",
-        "size_bytes": 8623
-      },
-      "candidate": {
-        "sha256": "679fee596e387590dc648cc19c21d534e2fa028c57de6be90111404ff1953bfe",
-        "size_bytes": 8651
+        "sha256": "4d2c871c2af828164adf9ce05d2d62dcf84c197166d777ce466e483bc6335a92",
+        "size_bytes": 1394
       }
     }
   },
@@ -157,6 +127,18 @@
     "docs/assets/allen-cahn-pressure-walls-round2/fig3_error_summary.png": {
       "sha256": "f7531422b08bd5fb95c4b159db27dd2de8eaec4e0bea443d82974f89077aaeb7",
       "size_bytes": 38674
+    },
+    "docs/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD.md": {
+      "sha256": "35b0b2be45e81e453aef07364c1d05cf445019836396b84b182c80ab9c9fef70",
+      "size_bytes": 11749
+    },
+    "docs/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD-R2-WALLS.md": {
+      "sha256": "1866d021b8d0d88b8c270375941d56b78f173b85d566960148b1f9ff0940e0fc",
+      "size_bytes": 10625
+    },
+    "docs/m29176/REPORT.md": {
+      "sha256": "8700f649e2bb11b9381c30d61ea9ff33af57f9c712fab7db331539957ec634ae",
+      "size_bytes": 8623
     }
   },
   "compatibility": {
@@ -176,7 +158,7 @@
       "artifacts/xval_m18194 relative to the checkout",
       "outputs/xval_pf_walls_r2 relative to the invocation directory"
     ],
-    "historical_references": "Frozen checkout, predeclared inputs, historical reports and source docstring preserve old commands as provenance. The exact former scripts are linked above.",
+    "historical_references": "Published reports, frozen checkouts, predeclared inputs and the canonical source docstring retain their old commands and original bytes. Each case reproduction guide links the pinned former script.",
     "retained_roots": {
       "app": "Published product and deployment compatibility.",
       "models": "SUBOFF checkpoint still needs original-data inference and consumer compatibility.",
@@ -189,5 +171,11 @@
     "structural_checks_sha256": "d023380f2f903e5fba236924b2a20286645312c758d20ac24504f9bf90c5391d",
     "scope": "No live TCLB extraction or numerical campaign replay was performed."
   },
-  "scientific_acceptance": "not_evaluated"
+  "scientific_acceptance": "not_evaluated",
+  "new_reproduction_guides": {
+    "benchmarks/cross_validation/allen_cahn_pressure_walls_round2/REPRO.md": {
+      "sha256": "52307ec475c210effafc1d99169f076e77cbd91e78315ee46c41ee27dd2e1d17",
+      "size_bytes": 706
+    }
+  }
 }

@@ -13,7 +13,8 @@
     "benchmarks/cross_validation/allen_cahn_pressure_walls_round2/run.py"
   ],
   "documentation": [
-    "docs/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD-R2-WALLS.md"
+    "docs/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD-R2-WALLS.md",
+    "benchmarks/cross_validation/allen_cahn_pressure_walls_round2/REPRO.md"
   ],
   "reference_files": [
     "docs/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD-R2-WALLS.md",

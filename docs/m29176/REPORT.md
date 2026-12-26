@@ -122,7 +122,7 @@
 
 ```bash
 # repro_cmd（单核 ~6min / 12 核 ~4min；本机 <10min 短测试合规）
-PYTHONPATH=src python3 benchmarks/cross_validation/allen_cahn_pressure_evolution_history/run.py
+PYTHONPATH=src python3 scripts/xval_m18194_pf_pressure_evolution.py
 # 单元面
 PYTHONPATH=src python3 -m pytest tests/test_phasefield_pf_pressure_evolution.py -q
 ```
