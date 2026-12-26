@@ -406,20 +406,19 @@ forchheimer/fibrous 的参考类裁决。
 <!-- STATUS_LEDGER:BEGIN -->
 ### 机器台账（自动生成，勿手改；`python benchmarks/status_ledger.py --write`）
 
-pending 目录 **67** · 已登记行 **34** · 带 result.json **32** · 机器判决 pass/fail/unknown = **1/22/44**
+pending 目录 **67** · 已登记行 **34** · 带 result.json **32** · 机器判决 pass/fail/unknown = **1/23/43**
 
-违规：hard **0** · soft **8**（hard 阻断 CI，soft 为已披露存量债，逐条列在下表/JSON）
+违规：hard **0** · soft **7**（hard 阻断 CI，soft 为已披露存量债，逐条列在下表/JSON）
 
 <details><summary>soft 存量债（逐条）</summary>
 
 - `missing_machine_verdict` `cavity_3d_re100` — no README and no machine verdict on disk
 - `missing_machine_verdict` `kcs_resistance` — no README and no machine verdict on disk
 - `missing_machine_verdict` `nwt_stokes2_2d` — no README and no machine verdict on disk
-- `missing_machine_verdict` `pseudopotential_edm_upgrade` — no README and no machine verdict on disk
+- `missing_machine_verdict` `pseudopotential_edm_upgrade` — no README and no recognized pass/fail verdict in benchmarks/pending/pseudopotential_edm_upgrade/result_isotropy.json
 - `missing_machine_verdict` `series60_resistance` — no README and no machine verdict on disk
 - `missing_machine_verdict` `ship_wave_michell` — no README and no recognized pass/fail verdict in benchmarks/pending/ship_wave_michell/validation_status.json
-- `missing_machine_verdict` `staircase_wall_offset` — no README and no machine verdict on disk
-- `missing_machine_verdict` `trt_wall_accuracy` — no README and no machine verdict on disk
+- `missing_machine_verdict` `trt_wall_accuracy` — no README and no recognized pass/fail verdict in benchmarks/pending/trt_wall_accuracy/result.json
 
 </details>
 
@@ -482,7 +481,7 @@ pending 目录 **67** · 已登记行 **34** · 带 result.json **32** · 机器
 | `sphere_re200` | yes | **no** | unknown | 1 | unverified |
 | `sphere_settling_gcs` | yes | yes | unknown (`verdict`) | 0 | **unregistered** |
 | `square_cylinder_norberg` | yes | **no** | unknown | 0 | **unregistered** |
-| `staircase_wall_offset` | **no** | **no** | unknown | 0 | **unregistered** |
+| `staircase_wall_offset` | **no** | **no** | fail (`acceptance`) | 0 | **unregistered** |
 | `static_droplet_laplace_ci` | **no** | **no** | fail (`status`) | 0 | **unregistered** |
 | `stokes_second_problem` | yes | yes | pass (`status`) | 1 | unverified |
 | `suboff_highre_resistance` | yes | **no** | unknown | 0 | **unregistered** |

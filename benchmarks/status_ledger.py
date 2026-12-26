@@ -17,8 +17,8 @@ What it does
    ``benchmarks/verified``;
 2. parses the pending index table (case link, status legend emoji, notes);
 3. extracts a machine verdict from each pending case directory
-   (``result.json`` / ``validation_status.json``, well-known keys only —
-   anything unrecognised is reported as ``unknown``, never guessed);
+   (``result.json`` / ``validation_status.json`` plus the explicitly mapped
+   legacy records). Metrics and unrecognised verdicts remain ``unknown``;
 4. compares the three views and emits violations with a severity:
    ``hard`` violations make ``--check`` fail (CI gate), ``soft`` violations are
    enumerated debt (legacy rows, claim conflicts, missing machine verdicts);
@@ -72,6 +72,11 @@ LEGEND_CLASS = {
 VERDICT_KEYS = ("verdict", "status", "passed_3pct_and_converged", "passed", "verified", "ok")
 PASS_TOKENS = {"pass", "passed", "verified", "verified_pass", "true", "green", "ok"}
 FAIL_TOKENS = {"fail", "failed", "not_verified", "false", "red", "rejected", "terminal"}
+LEGACY_RESULTS = {
+    "pseudopotential_edm_upgrade": "result_isotropy.json",
+    "staircase_wall_offset": "artifacts/result.json",
+}
+STAIRCASE_INTERP_GATES = ("theta_le_3pct_interp", "delta_eff_le_0p05_interp")
 
 HARD = "hard"
 SOFT = "soft"
@@ -183,6 +188,18 @@ def _normalise_verdict(value: Any) -> str:
     return "unknown"
 
 
+def _staircase_failure(payload: Dict[str, Any]) -> Optional[Dict[str, bool]]:
+    acceptance = payload.get("acceptance")
+    if not isinstance(acceptance, dict):
+        return None
+    gates = {key: acceptance.get(key) for key in STAIRCASE_INTERP_GATES}
+    # These archived interpolation gates can establish failure. An overall
+    # campaign pass still requires its explicit verdict.
+    if all(isinstance(value, bool) for value in gates.values()) and False in gates.values():
+        return gates
+    return None
+
+
 def machine_verdict(case_dir: Path) -> Dict[str, Any]:
     """Extract a machine verdict from a case directory.
 
@@ -191,15 +208,29 @@ def machine_verdict(case_dir: Path) -> Dict[str, Any]:
     disk" from "machine says fail".
     """
     unknown = {"state": "unknown", "source": None, "key": None, "value": None}
-    for fname in ("result.json", "validation_status.json"):
-        path = case_dir / fname
-        if not path.is_file():
-            continue
+    paths = [case_dir / name for name in ("result.json", "validation_status.json")]
+    paths = [path for path in paths if path.is_file()]
+    legacy = LEGACY_RESULTS.get(case_dir.name) if not paths else None
+    if legacy is not None and (case_dir / legacy).is_file():
+        paths = [case_dir / legacy]
+    for path in paths:
+        if unknown["source"] is None:
+            unknown["source"] = str(path)
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
         except Exception as exc:  # malformed evidence is a finding, not a crash
             return {"state": "unreadable", "source": str(path), "key": None, "error": str(exc)[:200]}
         if not isinstance(payload, dict):
+            continue
+        if legacy is not None:
+            failed_gates = _staircase_failure(payload) if case_dir.name == "staircase_wall_offset" else None
+            if failed_gates is not None:
+                return {
+                    "state": "fail",
+                    "source": str(path),
+                    "key": "acceptance",
+                    "value": repr(failed_gates),
+                }
             continue
         for key in (*VERDICT_KEYS, "all_pass"):
             if key not in payload:
@@ -211,7 +242,7 @@ def machine_verdict(case_dir: Path) -> Dict[str, Any]:
             verdict = {"state": state, "source": str(path), "key": key, "value": repr(value)}
             if state != "unknown":
                 return verdict
-            if unknown["source"] is None:
+            if unknown["key"] is None:
                 unknown = verdict
     return unknown
 
