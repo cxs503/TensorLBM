@@ -1,8 +1,10 @@
 """Tests for _fallback_init_distributed env-var mapping.
 
-Verifies that rank/size/master are correctly derived from various
-scheduler environment variable combinations, and that existing RANK
-is never overwritten.
+Verifies that rank/size/master are correctly derived from standard
+scheduler environment variable combinations (torchrun / MPI / PMIx /
+Slurm), from the ``TENSORLBM_*_ENVS`` override lists (which let any
+scheduler map its own variable names), and that existing RANK is never
+overwritten.
 
 Note: Tests that would trigger actual PG initialization (world_size > 1)
 are skipped because they require multi-process coordination.
@@ -21,7 +23,12 @@ from tensorlbm.suboff_torch_distributed import (
     _SIZE_ENVS,
     _MASTER_ENVS,
     _DEFAULT_PORT,
+    _RANK_ENVS_OVERRIDE,
+    _SIZE_ENVS_OVERRIDE,
+    _MASTER_ENVS_OVERRIDE,
+    _effective_envs,
     _fallback_init_distributed,
+    _parse_env_name_list,
     _resolve_env,
 )
 
@@ -45,6 +52,31 @@ class TestResolveEnv:
         assert _resolve_env([], "default") == "default"
 
 
+class TestEnvNameList:
+    """Test the _parse_env_name_list / _effective_envs helpers."""
+
+    def test_parse_empty_or_none(self) -> None:
+        assert _parse_env_name_list(None) == []
+        assert _parse_env_name_list("") == []
+        assert _parse_env_name_list("   ") == []
+
+    def test_parse_comma_separated(self) -> None:
+        assert _parse_env_name_list("A,B") == ["A", "B"]
+        assert _parse_env_name_list(" A , B ,C ") == ["A", "B", "C"]
+
+    def test_effective_envs_override_first(self) -> None:
+        with patch.dict(os.environ, {"OVR": "X,Y"}, clear=True):
+            assert _effective_envs("OVR", ["RANK"]) == ["X", "Y", "RANK"]
+
+    def test_effective_envs_empty_override_uses_builtin(self) -> None:
+        with patch.dict(os.environ, {"OVR": ""}, clear=True):
+            assert _effective_envs("OVR", ["RANK"]) == ["RANK"]
+
+    def test_effective_envs_unset_override_uses_builtin(self) -> None:
+        with patch.dict(os.environ, {}, clear=True):
+            assert _effective_envs("OVR", ["RANK"]) == ["RANK"]
+
+
 class TestFallbackInitDistributed:
     """Test _fallback_init_distributed env mapping."""
 
@@ -56,7 +88,12 @@ class TestFallbackInitDistributed:
     @pytest.fixture(autouse=True)
     def _mock_init_pg(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """Mock dist.init_process_group to avoid multi-process requirements."""
-        monkeypatch.setattr(dist, "init_process_group", lambda **kwargs: None)
+        self._init_pg_kwargs: dict = {}
+
+        def _fake_init(**kwargs) -> None:
+            self._init_pg_kwargs.update(kwargs)
+
+        monkeypatch.setattr(dist, "init_process_group", _fake_init)
 
     def test_rank_from_RANK_not_overwritten(self) -> None:
         """RANK env takes priority and is never overwritten."""
@@ -106,13 +143,46 @@ class TestFallbackInitDistributed:
             assert world == 1
         self._cleanup_pg()
 
-    def test_rank_from_CCS_TASK_INDEX(self) -> None:
-        """CCS_TASK_INDEX is used when higher-priority envs are absent."""
+    def test_rank_from_PMI_RANK(self) -> None:
+        """PMI_RANK is used when RANK, OMPI and PMIX are absent."""
         self._cleanup_pg()
         with patch.dict(
             os.environ,
             {
-                "CCS_TASK_INDEX": "5",
+                "PMI_RANK": "4",
+                "WORLD_SIZE": "1",
+            },
+            clear=True,
+        ):
+            rank, world = _fallback_init_distributed()
+            assert rank == 4
+            assert world == 1
+        self._cleanup_pg()
+
+    def test_rank_from_SLURM_PROCID(self) -> None:
+        """SLURM_PROCID is used when higher-priority standard envs are absent."""
+        self._cleanup_pg()
+        with patch.dict(
+            os.environ,
+            {
+                "SLURM_PROCID": "6",
+                "WORLD_SIZE": "1",
+            },
+            clear=True,
+        ):
+            rank, world = _fallback_init_distributed()
+            assert rank == 6
+            assert world == 1
+        self._cleanup_pg()
+
+    def test_rank_from_override_first(self) -> None:
+        """First name in TENSORLBM_RANK_ENVS override is used when set."""
+        self._cleanup_pg()
+        with patch.dict(
+            os.environ,
+            {
+                _RANK_ENVS_OVERRIDE: "TEST_SCHED_RANK_IDX,TEST_SCHED_RANK_ALT",
+                "TEST_SCHED_RANK_IDX": "5",
                 "WORLD_SIZE": "1",
             },
             clear=True,
@@ -122,35 +192,53 @@ class TestFallbackInitDistributed:
             assert world == 1
         self._cleanup_pg()
 
-    def test_rank_from_PET_NODE_RANK(self) -> None:
-        """PET_NODE_RANK is used when higher-priority envs are absent."""
+    def test_rank_from_override_second_when_first_unset(self) -> None:
+        """Second name in override is used when the first is unset."""
         self._cleanup_pg()
         with patch.dict(
             os.environ,
             {
-                "PET_NODE_RANK": "2",
-                "WORLD_SIZE": "1",
-            },
-            clear=True,
-        ):
-            rank, world = _fallback_init_distributed()
-            assert rank == 2
-            assert world == 1
-        self._cleanup_pg()
-
-    def test_rank_from_CCS_NODE_RANK(self) -> None:
-        """CCS_NODE_RANK is used when higher-priority envs are absent."""
-        self._cleanup_pg()
-        with patch.dict(
-            os.environ,
-            {
-                "CCS_NODE_RANK": "8",
+                _RANK_ENVS_OVERRIDE: "TEST_SCHED_RANK_IDX,TEST_SCHED_RANK_ALT",
+                "TEST_SCHED_RANK_ALT": "8",
                 "WORLD_SIZE": "1",
             },
             clear=True,
         ):
             rank, world = _fallback_init_distributed()
             assert rank == 8
+            assert world == 1
+        self._cleanup_pg()
+
+    def test_rank_override_empty_uses_standard(self) -> None:
+        """Empty override list falls back to standard names."""
+        self._cleanup_pg()
+        with patch.dict(
+            os.environ,
+            {
+                _RANK_ENVS_OVERRIDE: "",
+                "OMPI_COMM_WORLD_RANK": "7",
+                "WORLD_SIZE": "1",
+            },
+            clear=True,
+        ):
+            rank, world = _fallback_init_distributed()
+            assert rank == 7
+            assert world == 1
+        self._cleanup_pg()
+
+    def test_rank_override_unset_uses_standard(self) -> None:
+        """Unset override list falls back to standard names."""
+        self._cleanup_pg()
+        with patch.dict(
+            os.environ,
+            {
+                "PMIX_RANK": "3",
+                "WORLD_SIZE": "1",
+            },
+            clear=True,
+        ):
+            rank, world = _fallback_init_distributed()
+            assert rank == 3
             assert world == 1
         self._cleanup_pg()
 
@@ -184,14 +272,30 @@ class TestFallbackInitDistributed:
             assert world == 8
         self._cleanup_pg()
 
-    def test_size_from_REPLICA(self) -> None:
-        """REPLICA is used when WORLD_SIZE and OMPI are absent."""
+    def test_size_from_SLURM_NTASKS(self) -> None:
+        """SLURM_NTASKS is used when WORLD_SIZE and OMPI are absent."""
         self._cleanup_pg()
         with patch.dict(
             os.environ,
             {
                 "RANK": "0",
-                "REPLICA": "2",
+                "SLURM_NTASKS": "6",
+            },
+            clear=True,
+        ):
+            rank, world = _fallback_init_distributed()
+            assert world == 6
+        self._cleanup_pg()
+
+    def test_size_from_override_first(self) -> None:
+        """First name in TENSORLBM_WORLD_ENVS override is used when set."""
+        self._cleanup_pg()
+        with patch.dict(
+            os.environ,
+            {
+                _SIZE_ENVS_OVERRIDE: "TEST_SCHED_WORLD_IDX,TEST_SCHED_WORLD_ALT",
+                "TEST_SCHED_WORLD_IDX": "2",
+                "RANK": "0",
             },
             clear=True,
         ):
@@ -199,19 +303,20 @@ class TestFallbackInitDistributed:
             assert world == 2
         self._cleanup_pg()
 
-    def test_size_from_PET_NNODES(self) -> None:
-        """PET_NNODES is used when WORLD_SIZE and OMPI are absent."""
+    def test_size_override_empty_uses_standard(self) -> None:
+        """Empty world override falls back to standard names."""
         self._cleanup_pg()
         with patch.dict(
             os.environ,
             {
+                _SIZE_ENVS_OVERRIDE: "",
+                "OMPI_COMM_WORLD_SIZE": "8",
                 "RANK": "0",
-                "PET_NNODES": "6",
             },
             clear=True,
         ):
             rank, world = _fallback_init_distributed()
-            assert world == 6
+            assert world == 8
         self._cleanup_pg()
 
     def test_master_from_MASTER_ADDR(self) -> None:
@@ -229,57 +334,64 @@ class TestFallbackInitDistributed:
             rank, world = _fallback_init_distributed()
             assert rank == 0
             assert world == 2
+            assert "master-host" in self._init_pg_kwargs["init_method"]
         self._cleanup_pg()
 
-    def test_master_from_PET_MASTER_ADDR(self) -> None:
-        """PET_MASTER_ADDR is used when MASTER_ADDR is absent."""
+    def test_master_from_override_first(self) -> None:
+        """First name in TENSORLBM_MASTER_ENVS override is used when set."""
         self._cleanup_pg()
         with patch.dict(
             os.environ,
             {
                 "RANK": "0",
                 "WORLD_SIZE": "2",
-                "PET_MASTER_ADDR": "pet-master-host",
+                _MASTER_ENVS_OVERRIDE: "TEST_SCHED_MASTER_HOST,TEST_SCHED_MASTER_ALT",
+                "TEST_SCHED_MASTER_HOST": "sched-master-host",
             },
             clear=True,
         ):
             rank, world = _fallback_init_distributed()
             assert rank == 0
             assert world == 2
+            assert "sched-master-host" in self._init_pg_kwargs["init_method"]
         self._cleanup_pg()
 
-    def test_master_from_CCS_PRIMARY_NODE_IP(self) -> None:
-        """CCS_PRIMARY_NODE_IP is used when MASTER_ADDR and PET are absent."""
+    def test_master_from_override_second_when_first_unset(self) -> None:
+        """Second name in override is used when the first is unset."""
         self._cleanup_pg()
         with patch.dict(
             os.environ,
             {
                 "RANK": "0",
                 "WORLD_SIZE": "2",
-                "CCS_PRIMARY_NODE_IP": "ccs-master-ip",
+                _MASTER_ENVS_OVERRIDE: "TEST_SCHED_MASTER_HOST,TEST_SCHED_MASTER_ALT",
+                "TEST_SCHED_MASTER_ALT": "sched-master-alt",
             },
             clear=True,
         ):
             rank, world = _fallback_init_distributed()
             assert rank == 0
             assert world == 2
+            assert "sched-master-alt" in self._init_pg_kwargs["init_method"]
         self._cleanup_pg()
 
-    def test_master_from_CCS_PRIMARY_NODE(self) -> None:
-        """CCS_PRIMARY_NODE is used when MASTER_ADDR, PET, and CCS_IP are absent."""
+    def test_master_override_empty_uses_standard(self) -> None:
+        """Empty master override falls back to standard names."""
         self._cleanup_pg()
         with patch.dict(
             os.environ,
             {
                 "RANK": "0",
                 "WORLD_SIZE": "2",
-                "CCS_PRIMARY_NODE": "ccs-primary-node",
+                _MASTER_ENVS_OVERRIDE: "",
+                "MASTER_ADDR": "master-host",
             },
             clear=True,
         ):
             rank, world = _fallback_init_distributed()
             assert rank == 0
             assert world == 2
+            assert "master-host" in self._init_pg_kwargs["init_method"]
         self._cleanup_pg()
 
     def test_default_port(self) -> None:
@@ -297,6 +409,7 @@ class TestFallbackInitDistributed:
             rank, world = _fallback_init_distributed()
             assert rank == 0
             assert world == 2
+            assert ":29500" in self._init_pg_kwargs["init_method"]
         self._cleanup_pg()
 
     def test_custom_master_port(self) -> None:
@@ -315,6 +428,7 @@ class TestFallbackInitDistributed:
             rank, world = _fallback_init_distributed()
             assert rank == 0
             assert world == 2
+            assert ":29599" in self._init_pg_kwargs["init_method"]
         self._cleanup_pg()
 
     def test_no_pg_init_when_world_size_1(self) -> None:
@@ -334,21 +448,25 @@ class TestFallbackInitDistributed:
             assert not dist.is_initialized()
         self._cleanup_pg()
 
-    def test_ccs_task_index_only_combination(self) -> None:
-        """Only CCS_TASK_INDEX / PET_NNODES / PET_MASTER_ADDR combination."""
+    def test_override_combination(self) -> None:
+        """Rank/world/master all derived from override lists together."""
         self._cleanup_pg()
         with patch.dict(
             os.environ,
             {
-                "CCS_TASK_INDEX": "1",
-                "PET_NNODES": "4",
-                "PET_MASTER_ADDR": "ccs-master",
+                _RANK_ENVS_OVERRIDE: "TEST_SCHED_RANK_IDX",
+                _SIZE_ENVS_OVERRIDE: "TEST_SCHED_WORLD_IDX",
+                _MASTER_ENVS_OVERRIDE: "TEST_SCHED_MASTER_HOST",
+                "TEST_SCHED_RANK_IDX": "1",
+                "TEST_SCHED_WORLD_IDX": "4",
+                "TEST_SCHED_MASTER_HOST": "sched-master",
             },
             clear=True,
         ):
             rank, world = _fallback_init_distributed()
             assert rank == 1
             assert world == 4
+            assert "sched-master" in self._init_pg_kwargs["init_method"]
         self._cleanup_pg()
 
     def test_backend_nccl_when_cuda_available(self) -> None:
