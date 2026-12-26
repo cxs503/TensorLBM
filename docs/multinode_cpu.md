@@ -30,38 +30,59 @@ torchrun --standalone --nproc_per_node=2 \
 
 # 4 ranks across 2 nodes (MASTER_ADDR must be reachable)
 torchrun --nnodes=2 --nproc_per_node=2 \
-    --master-addr node0 --master-port 29500 \
+    --master-addr master-host --master-port 29500 \
     -m tensorlbm.suboff_torch_distributed \
     --nx 96 --ny 48 --nz 48 --steps 200 --backend gloo
 ```
 
 ### Method 2: Scheduler Direct Launch (production)
 
-For Donau/Slurm/OpenMPI schedulers that launch one process per node:
+For a scheduler that launches one process (one rank) per node without an
+MPI launcher, the job script exports the standard PyTorch distributed
+env vars directly:
 
 ```bash
-# Slurm with srun (2 nodes, 2 tasks per node)
-srun -N 2 -n 4 --ntasks-per-node=2 \
-    python -m tensorlbm.suboff_torch_distributed \
+# One rank per node; export the standard torchrun-compatible vars in the job script
+export RANK=${SCHED_RANK:-0}
+export WORLD_SIZE=${SCHED_WORLD:-1}
+export MASTER_ADDR=${SCHED_MASTER:-localhost}
+export MASTER_PORT=29500
+python -m tensorlbm.suboff_torch_distributed \
     --nx 96 --ny 48 --nz 48 --steps 200 --backend gloo
+```
 
-# Donau with drun (2 nodes, 2 tasks per node)
-drun -N 2 -nn 2 \
-    python -m tensorlbm.suboff_torch_distributed \
+If the scheduler exports its own variable names (different from the
+standard `RANK` / `WORLD_SIZE` / `MASTER_ADDR` / `MASTER_PORT`), map them
+with the `TENSORLBM_RANK_ENVS` / `TENSORLBM_WORLD_ENVS` /
+`TENSORLBM_MASTER_ENVS` override lists (comma-separated names, probed in
+order before the standard fallbacks):
+
+```bash
+# Example: scheduler exports SCHED_RANK / SCHED_WORLD / SCHED_MASTER
+export TENSORLBM_RANK_ENVS=SCHED_RANK
+export TENSORLBM_WORLD_ENVS=SCHED_WORLD
+export TENSORLBM_MASTER_ENVS=SCHED_MASTER
+python -m tensorlbm.suboff_torch_distributed \
     --nx 96 --ny 48 --nz 48 --steps 200 --backend gloo
 ```
 
 ### Environment Variable Mapping
 
-When launched without `torchrun`, the runner maps scheduler env vars to
-PyTorch distributed env vars in this priority order:
+When launched without `torchrun`, the runner maps standard scheduler env
+vars to PyTorch distributed env vars in this priority order:
 
-| PyTorch env | Scheduler fallback (in order) |
+| PyTorch env | Standard fallback (in order) |
 |---|---|
-| `RANK` | `OMPI_COMM_WORLD_RANK` → `PMIX_RANK` → `CCS_TASK_INDEX` → `PET_NODE_RANK` → `CCS_NODE_RANK` |
-| `WORLD_SIZE` | `OMPI_COMM_WORLD_SIZE` → `PMIX_SIZE` → `REPLICA` → `PET_NNODES` |
-| `MASTER_ADDR` | `PET_MASTER_ADDR` → `CCS_PRIMARY_NODE_IP` → `CCS_PRIMARY_NODE` |
+| `RANK` | `OMPI_COMM_WORLD_RANK` → `PMIX_RANK` → `PMI_RANK` → `SLURM_PROCID` |
+| `WORLD_SIZE` | `OMPI_COMM_WORLD_SIZE` → `PMIX_SIZE` → `SLURM_NTASKS` |
+| `MASTER_ADDR` | (no fallback; defaults to `localhost`) |
 | `MASTER_PORT` | (defaults to `29500`) |
+
+Any scheduler that exports different variable names can map them via the
+`TENSORLBM_RANK_ENVS` / `TENSORLBM_WORLD_ENVS` / `TENSORLBM_MASTER_ENVS`
+override lists (comma-separated names, probed in order before the standard
+fallbacks).  Site-specific variable names live only in the site's job
+script — never in this repository.
 
 **Important:** `MASTER_PORT` must be the same on all ranks.  The caller
 must ensure this (e.g., via a shared config file or scheduler variable).
@@ -93,10 +114,10 @@ Rank 0 prints per-step forces (fx, fy, fz) and the final MLUPS
 - On CPU, halo exchange uses individual `isend`/`irecv` calls (matching
   `tensorlbm.multi_gpu.D3Q19GlooTransport`).  This is slightly slower than
   NCCL's `batch_isend_irecv` but functionally equivalent.
-- TCP bandwidth on Donau is 0.11–0.15 GB/s per link; for L=240 (366M
-  cells), the halo plane is ~19×nz×ny×nx×4 bytes ≈ 19×120×48×96×4 ≈ 42 MB
-  per exchange, so halo time is dominated by network latency for small
-  slabs.
+- Measured on the test cluster: node-to-node TCP single-stream bandwidth
+  is 0.11–0.15 GB/s (no RDMA).  For L=240 (366M cells), the halo plane is
+  ~19×nz×ny×nx×4 bytes ≈ 19×120×48×96×4 ≈ 42 MB per exchange, so halo
+  time is dominated by network latency for small slabs.
 - `stream_impl="roll"` on CPU avoids materialising ~8× f bytes of int64
   broadcast indices that `stream3d` (gather) would need.
 
