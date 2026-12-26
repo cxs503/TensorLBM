@@ -6,11 +6,14 @@ def trt_relax(f, feq, opposite, tau_plus, lambda_trt):
     """Relax symmetric and antisymmetric populations along direction axis 0."""
     tau_minus = 0.5 + lambda_trt / (tau_plus - 0.5)
     opp = opposite.to(f.device)
+    # Finish the even update before building the odd branch. Interleaving
+    # the two changes the accumulation order of the shared f and feq VJPs.
     f_plus = 0.5 * (f + f[opp])
-    f_minus = 0.5 * (f - f[opp])
     feq_plus = 0.5 * (feq + feq[opp])
+    after_even = f - (f_plus - feq_plus) / tau_plus
+    f_minus = 0.5 * (f - f[opp])
     feq_minus = 0.5 * (feq - feq[opp])
-    return f - (f_plus - feq_plus) / tau_plus - (f_minus - feq_minus) / tau_minus
+    return after_even - (f_minus - feq_minus) / tau_minus
 
 
 def regularized_relax(f, feq, c, w, tau):

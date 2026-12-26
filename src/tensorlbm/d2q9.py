@@ -102,7 +102,14 @@ def macroscopic(
     c = _c_on(device)
 
     rho = f.sum(dim=-3)
-    rho_safe = rho if density_floor is None else torch.clamp(rho, min=density_floor)
+    if density_floor is None:
+        # LES uses a joint vector reduction. Splitting x and y into two
+        # sums changes the reduction order and the raw velocity VJP.
+        directions = c.to(dtype=f.dtype).view(9, 2, 1, 1)
+        momentum = (f.unsqueeze(-3) * directions).sum(dim=-4)
+        velocity = momentum / rho.unsqueeze(-3)
+        return rho, velocity.select(-3, 0), velocity.select(-3, 1)
+    rho_safe = torch.clamp(rho, min=density_floor)
     ux = (f * c[:, 0].view(9, 1, 1)).sum(dim=-3) / rho_safe
     uy = (f * c[:, 1].view(9, 1, 1)).sum(dim=-3) / rho_safe
     return rho, ux, uy

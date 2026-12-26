@@ -7,10 +7,10 @@ import torch
 def equilibrium_3d(rho, ux, uy, uz, c, w, out=None):
     q = c.shape[0]
     cx, cy, cz = (c[:, axis].view(q,1,1,1) for axis in range(3))
-    u_sq = ux * ux + uy * uy + uz * uz
+    # Keep the directional term ahead of the speed term in the AD graph.
     cu = cx * ux + cy * uy + cz * uz
-    result = w.view(q,1,1,1) * rho.unsqueeze(0) * (
-        1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * u_sq.unsqueeze(0)
+    result = w.view(q, 1, 1, 1) * rho.unsqueeze(0) * (
+        1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * (ux * ux + uy * uy + uz * uz).unsqueeze(0)
     )
     if out is not None:
         out.copy_(result)
@@ -21,8 +21,15 @@ def equilibrium_3d(rho, ux, uy, uz, c, w, out=None):
 def moments_3d(f, c):
     q = c.shape[0]
     rho = f.sum(dim=0)
-    rho_safe = torch.clamp(rho, min=1e-12)
-    ux, uy, uz = ((f * c[:, axis].view(q,1,1,1)).sum(dim=0) / rho_safe for axis in range(3))
+    # A shared clamp combines the three density adjoints before adding
+    # them to the direct density gradient. Preserve component-wise order
+    # in reverse mode, but keep one clamp for forward-only simulations.
+    rho_safe = None if rho.requires_grad else rho.clamp_min(1e-12)
+    ux, uy, uz = (
+        (f * c[:, axis].view(q, 1, 1, 1)).sum(dim=0)
+        / (rho.clamp_min(1e-12) if rho_safe is None else rho_safe)
+        for axis in range(3)
+    )
     return rho, ux, uy, uz
 
 
