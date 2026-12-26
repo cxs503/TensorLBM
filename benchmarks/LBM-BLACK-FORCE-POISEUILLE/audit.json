@@ -1,0 +1,54 @@
+{
+  "mission_id": "m35444",
+  "review_of": "m35440",
+  "anchor": "BENCH-LBM-BLACK-FORCE-POISEUILLE",
+  "verdict": "PASS",
+  "rerun_got": {
+    "u_max": 0.03944999999999985,
+    "u_bar": 0.02694999999999985,
+    "u_L2_error_as_reported_by_runpy": 0.1972912202190985,
+    "u_max_profile_error_as_reported_by_runpy": 0.2411718438889107,
+    "u_L2_error_correct_abscissa": 0.002567,
+    "u_max_profile_error_correct_abscissa": 0.001905,
+    "note": "rerun via repro_cmd 'PYTHONPATH=src python benchmarks/LBM-BLACK-FORCE-POISEUILLE/run.py' (config untouched); bit-identical to m35440 verdict got-values; wall time 1.2 s"
+  },
+  "rel_error": {
+    "u_max": 0.01375000000000369,
+    "u_bar": 0.010624999999994406,
+    "u_L2_error_correct_abscissa": 0.002567,
+    "tolerance": {"rel_tol": 0.03, "quantity": "u_max"},
+    "u_max_within_tolerance": true
+  },
+  "ref_check": "PASS. u_max_ref = G_x*H^2/(8*nu) = 0.001*64/(8*0.2) = 0.064/1.6 = 0.04 (H = ny-2 = 8, no-slip planes at y=0.5 and y=ny-1.5 per half-way bounce-back, confirmed in src/tensorlbm/brinkman_channel.py docstring + _step). The task-spec ref 0.0005 is arithmetically wrong (its own locator '0.001*64/(8*0.2)' evaluates to 0.04); m35440's correction to 0.04 is legitimate, not tampering. Independent sources: (1) first-principles plane Poiseuille u(y)=G/(2nu)*y*(H-y), textbook result; (2) in-repo verify_exact_solution(accel=0.001, nu=0.2, K=1e10, h=4): stokes_limit_rel=1.7e-08, bc_left/right_rel=0, mean_closed_vs_quad_rel=1.7e-07 (ode_residual_rel=26.8 is a coarse-grid finite-difference artifact of the checker at n=20001 with K=1e10, not a reference defect); (3) in-repo docstring cites Vafai & Kim (1990) ASME JHT 112:642 and Guo/Zheng/Shi (2002) PRE 65:046308. Convergence cross-check: u_max error 1.375%/0.344%/0.086%/0.021% at H=8/16/32/64, order exactly 2.00 -> LBM converges to the analytic reference.",
+  "tamper_check": "PASS (with notes). git diff main...HEAD touches only: 4 new benchmark files (case.json/run.py/verdict.json/profile.png) + src/tensorlbm/section_links.py (+26, rest_correction for curved-section BFL mass repair) + tests/test_section_mass_repair.py (+86). Core solver src/tensorlbm/brinkman_channel.py NOT modified. No ref change of an existing benchmark, no tolerance loosening, no test edited to force pass, no hardcoded got (run.py computes all metrics from run_brinkman_channel output). The only reference change is 0.0005(spec, arithmetically wrong) -> 0.04(correct), documented in verdict.json notes. NOTE: section_links.py + its test are unrelated to this benchmark (scope creep bundled in the same commit; functionally inert for this case, drag=False path never touches section_links).",
+  "defects_found": [
+    {
+      "severity": "non-blocking",
+      "where": "benchmarks/LBM-BLACK-FORCE-POISEUILLE/run.py L2/max-profile error computation",
+      "issue": "exact_brinkman_profile(..., n=len(y)) samples the analytic profile at linspace(-h,h,8) = [-4,-2.857,...,4] while sim nodes sit at [-3.5,...,3.5]; the L2/max errors are computed between mismatched abscissae, inflating L2 from 0.257% to 19.73% and max-point from 0.19% to 24.12%. Does not affect the verdict (tolerance is on u_max only) but the reported L2/max numbers in m35440 verdict.json are misleading.",
+      "evidence": "docs/m35444/make_figure.py output: L2 mismatched=0.197291 (== m35440 verdict value), L2 correct=0.002567"
+    },
+    {
+      "severity": "non-blocking",
+      "where": "benchmarks/LBM-BLACK-FORCE-POISEUILLE/case.json params.tau",
+      "issue": "case.json documents tau=0.9 but run.py uses tau=1.1 (nu=(tau-0.5)/3=0.2 as specified). Documentation inconsistency only; the executed config is the one that matches the spec's nu=0.2."
+    },
+    {
+      "severity": "non-blocking",
+      "where": "commit 3b5fabf89 (m35440)",
+      "issue": "unrelated section_links.py rest_correction + test bundled into the benchmark commit (scope creep)."
+    }
+  ],
+  "evidence": [
+    "docs/m35444/verify_poiseuille.py (independent ref derivation + convergence study H=8/16/32/64, order 2.00)",
+    "docs/m35444/make_figure.py (abscissa-mismatch confirmation + figure)",
+    "docs/m35444/poiseuille_review.png (profile + convergence plot)",
+    "rerun log: u_max_sim=0.03944999999999985, u_max_err=0.01375000000000369, verdict PASS, wall 1.2 s",
+    "git diff main...HEAD (tamper check, 6 files, +338 lines)"
+  ],
+  "knowledge_checks": {
+    "knowledge_base": "engine offline (:8021 connection refused) - not_run",
+    "negative_knowledge_ledger": "0 hits for q=TensorLBM - clean",
+    "oss_solutions": "no API endpoint; local oss_solutions.db empty (0 bytes) - nothing to check"
+  }
+}
