@@ -22,17 +22,21 @@ This test verifies:
 
 from __future__ import annotations
 
+import importlib.util
 import math
-import sys
 from pathlib import Path
 
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO / "benchmarks" / "LBM-ADDED-MASS-CA1-LOWFREQ"))
-sys.path.insert(0, str(REPO / "src"))
+DRIVER = REPO / "benchmarks" / "LBM-ADDED-MASS-CA1-LOWFREQ" / "run.py"
+SPEC = importlib.util.spec_from_file_location("added_mass_ca1_lowfreq_run", DRIVER)
+assert SPEC is not None and SPEC.loader is not None
+bench = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(bench)
 
-from run import ca_from_trace, morison_ls  # noqa: E402
+ca_from_trace = bench.ca_from_trace
+morison_ls = bench.morison_ls
 
 
 def _synthetic_trace(D_phys: float, C_a_true: float, n_periods: int = 20, n_per: int = 200):
