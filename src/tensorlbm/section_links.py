@@ -34,6 +34,32 @@ class SectionLinks:
         force = (C[self.i] * (outgoing + reflected)[:, None]).sum(0)
         return j, self.p, reflected, force
 
+    def rest_correction(self, post: Tensor, reflected: Tensor) -> Tensor:
+        """Return the optional stationary-wall repair to add to streamed f[0].
+
+        Use the post-collision field and reflected vector from the same
+        bounce. Each fluid site recovers the sum of outgoing minus returned
+        mass over its wall links. The rest population carries no momentum.
+        Neither input is modified. The caller must check positivity of the
+        corrected state and validate stability for the intended flow.
+        """
+        if (
+            post.shape != (9, *self.solid.shape)
+            or post.dtype != self.q.dtype
+            or post.device != self.q.device
+            or not post.is_floating_point()
+            or reflected.shape != self.q.shape
+            or reflected.dtype != post.dtype
+            or reflected.device != post.device
+        ):
+            raise ValueError("post and reflected must match the D2Q9 grid and link vector")
+        imbalance = post.flatten(1)[self.i, self.p] - reflected
+        repair = post.new_zeros(self.solid.numel()).scatter_add_(0, self.p, imbalance)
+        # Check only affected sites, including overflow from coincident donors.
+        if not torch.isfinite(repair.detach()[self.p]).all():
+            raise ValueError("nonfinite stationary wall mass correction")
+        return repair.view_as(self.solid)
+
 
 def section_links(x: Tensor, height: Tensor, chord: int, shift: float = 0.37) -> SectionLinks:
     """Return fixed-topology cut links in a 7 x 4 chord channel.
