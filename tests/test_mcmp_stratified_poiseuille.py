@@ -31,8 +31,6 @@ from benchmarks.verified.mcmp_stratified_poiseuille.analytic import (
     wall_conventions,
 )
 
-torch.set_grad_enabled(False)
-
 # ---------------------------------------------------------------------------
 # Fixed case parameters (calibrated in the verified benchmark suite)
 # ---------------------------------------------------------------------------
@@ -63,6 +61,7 @@ def _analytic_ref(ny: int) -> dict:
     )
 
 
+@torch.no_grad()
 def _run_case(ny: int, steps: int = STEPS, gx: float = G_X) -> dict:
     """Run the MCMP two-layer Poiseuille case and return metrics."""
     half = ny // 2
