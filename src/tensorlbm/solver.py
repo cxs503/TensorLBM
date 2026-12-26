@@ -91,13 +91,16 @@ from .registry import capability
 
 @capability(
     id="lbm.collision.bgk.d2q9",
-    kind='collision',
-    maturity='developing',
+    kind="collision",
+    maturity="developing",
     wired=True,
     tested=True,
     verified=False,
-    test_path='tests/test_lbm_verification.py',
-    evidence={'grade': 'MECHANICS', 'note': 'D2Q9 主力碰撞算子；Poiseuille 解析带仅在 D3Q19 侧登记，D2Q9 侧仅有机理/收敛测试'},
+    test_path="tests/test_lbm_verification.py",
+    evidence={
+        "grade": "MECHANICS",
+        "note": "D2Q9 主力碰撞算子；Poiseuille 解析带仅在 D3Q19 侧登记，D2Q9 侧仅有机理/收敛测试",
+    },
 )
 def collide_bgk(
     f: torch.Tensor, tau: float | torch.Tensor, tau_field: torch.Tensor | None = None
@@ -198,13 +201,17 @@ def collide_bgk_fused(f: torch.Tensor, tau: float | torch.Tensor) -> torch.Tenso
 # This replaces ~25 elementwise kernel launches with 2 matmuls + ~8 elementwise
 # ops, allowing TecoBLAS bf16 acceleration to kick in for large grids.
 
+
 # M_macro: 3×9 matrix for macroscopic quantities
 # Row 0: rho = sum(f_i) → [1,1,1,1,1,1,1,1,1]
 # Row 1: jx = sum(cx_i * f_i) → [0,1,0,-1,0,1,-1,-1,1]
 # Row 2: jy = sum(cy_i * f_i) → [0,0,1,0,-1,1,1,-1,-1]
-def _get_bgk_matrices(device: torch.device, dtype: torch.dtype):
+def _get_bgk_matrices(
+    device: torch.device, dtype: torch.dtype
+) -> tuple[torch.Tensor, torch.Tensor]:
     """Shared canonical matrix generator; retain legacy collision arithmetic."""
     from .gemm_collision import _matrices
+
     return _matrices("D2Q9", str(device), dtype)
 
 
@@ -268,13 +275,16 @@ from .registry import capability
 
 @capability(
     id="lbm.collision.mrt.d2q9",
-    kind='collision',
-    maturity='developing',
+    kind="collision",
+    maturity="developing",
     wired=True,
     tested=True,
     verified=False,
-    test_path='tests/test_autograd.py',
-    evidence={'grade': 'MECHANICS', 'note': 'D2Q9 显式 MRT 矩阵 + tau_field 吸收层；机理/可微测试，无解析误差带'},
+    test_path="tests/test_autograd.py",
+    evidence={
+        "grade": "MECHANICS",
+        "note": "D2Q9 显式 MRT 矩阵 + tau_field 吸收层；机理/可微测试，无解析误差带",
+    },
 )
 def collide_mrt(
     f: torch.Tensor,
@@ -283,7 +293,8 @@ def collide_mrt(
     s_eps: float = 1.54,
     s_q: float = 1.7,
     tau_field: torch.Tensor | None = None,
-    *, fused: bool = False,
+    *,
+    fused: bool = False,
 ) -> torch.Tensor:
     """Multi-relaxation-time (MRT) collision step for D2Q9.
 
@@ -358,6 +369,7 @@ def collide_mrt(
         rates = s_mat.reshape(9, -1)
     if fused:
         from ._collision_primitives import mrt_relaxation_matrix, mrt_relax_fused
+
         return mrt_relax_fused(f, feq, mrt_relaxation_matrix(matrix, matrix_inv, rates))
     return mrt_relax(f, feq, matrix, matrix_inv, rates)
 

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "pr": 3845,
+  "baseline_main": "c25d5718ab4a368712c912d15bd3e5cafd6e19e0",
+  "previous_pr_head": "316e8b5b55148b64ca3b621a3725d7760925e4d0",
+  "scope": "Type the dynamically untyped shared collision and lattice helpers reached by the existing strict core mypy gate. Preserve numerical expressions, defaults, assertion predicates and thresholds.",
+  "verification": {
+    "mypy_version": "2.5.0",
+    "python_version": "3.12.16",
+    "gate": "python -m mypy --follow-imports=silent src/tensorlbm/d2q9.py src/tensorlbm/d3q19.py src/tensorlbm/solver.py src/tensorlbm/utils.py --ignore-missing-imports",
+    "before": "15 errors in 2 files, 4 sources checked",
+    "after": "0 errors, 4 sources checked",
+    "ruff": "2993 findings against the unchanged 3008 limit; 2181 files needing format against the unchanged 2184 limit; 0 syntax findings",
+    "focused_cpu_tests": "18 passed, 2 skipped in the selected BGK/GEMM, MRT dispatch, shared VJP and TRT conservation modules",
+    "ast": "All four files are AST-identical after removing function parameter and return annotations. The earlier Ruff ledger remains a receipt for its own commit."
+  },
+  "source_sha256": [
+    ["src/tensorlbm/_collision_primitives.py", "a2eb58ef2fbdc7484ffb1f7a03b4d9317a2e8106ba66fe6290dfa5c24372a8d6", "1ad8cbd71f67c9487d98b2742cf86230c15c24bf147d431bc06d50f67b428ddf"],
+    ["src/tensorlbm/_lattice3d_primitives.py", "77a92e4b42f215a04df63a18327f275c1b58826cf8a1ab21b1d7fb7fc7b64d7c", "4010dd5e2466180adbc10b2888782bb38e1884aa5a2d41e3488bb0745f12be47"],
+    ["src/tensorlbm/gemm_collision.py", "54f5fee48cfbfff78b83a09aa69f14eccb5a707c5d45045a00727ec9ba574e4c", "ce02e99bd0e1da5ddf53498f717099591f6a407b9b923b21ee753f8226679595"],
+    ["src/tensorlbm/solver.py", "5ffd11879c2730da9b5a59bd1a5f8b78ea81d7eab83f43a61a9e43caf4e55e0c", "17f0f758b80f4a5d9e24ba8794297239281e18db06b87282bfc944b273e0673a"]
+  ],
+  "ci_on_previous_pr_head": {
+    "full_ci_run": 51874068843,
+    "shared_kernel_regression_run": 51874068892,
+    "shared_vjp_baseline_control_run": 51874068828,
+    "shared_les_3d_trt_failures": "The same 12 equality failures occurred on the fixed historical baseline and on the migration candidate. The baseline run also recorded one AMR BGK failure.",
+    "water_entry_probe": "The original density ratio 1000 tagged probe failed at step 2 on the migration candidate."
+  },
+  "related_drafts_locally_tested": {
+    "3844": {
+      "head": "05c1bddf0e8f2bc70e00379a30eb6ce8f48fb3b8",
+      "scope": "AMR BGK, LES shared tables, shared 3D primitives and shared TRT",
+      "result": "16 passed on real CPU Torch; original acceptance still needs current-head GitHub checks"
+    },
+    "3847": {
+      "head": "7a4aa5e5902726055ce4c1060d3e659e00ce6383",
+      "scope": "Original tagged water-entry probe, 40 cells, density ratio 1000, requested 500 steps",
+      "result": "Failed at step 2 in post-collision for phase B, minimum PDF -0.005047295025006126, stable=false and physical_validation=false."
+    }
+  },
+  "scientific_acceptance": "not_evaluated"
+}
