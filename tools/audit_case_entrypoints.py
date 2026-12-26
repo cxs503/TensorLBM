@@ -2,6 +2,7 @@
 import argparse
 import ast
 import json
+import sys
 from pathlib import Path
 
 
@@ -39,6 +40,10 @@ def main():
     a = p.parse_args()
     result = census(a.root)
     a.output.write_text(json.dumps(result, indent=2, sort_keys=True)+"\n", encoding="utf-8")
+    for error in result["parse_errors"]:
+        print(f'{error["path"]}: {error["error"]}', file=sys.stderr)
+    if not result["files_scanned"]:
+        print("No case entrypoint files were found.", file=sys.stderr)
     return int(not result["files_scanned"] or bool(result["parse_errors"]))
 
 

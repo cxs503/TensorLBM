@@ -1,11 +1,18 @@
 """Common column-wise interface extraction for phase and fill fields."""
+
 import math
+
 import torch
 
 
-def interface_crossings(phi: torch.Tensor, *, level: float = .5,
-                        axis: int = -2, direction: str = "falling",
-                        solid: torch.Tensor | None = None):
+def interface_crossings(
+    phi: torch.Tensor,
+    *,
+    level: float = 0.5,
+    axis: int = -2,
+    direction: str = "falling",
+    solid: torch.Tensor | None = None,
+):
     """Return first crossing height and number of crossings per column.
 
     Coordinates are cell indices. No crossing returns NaN, not a wall
@@ -34,6 +41,6 @@ def interface_crossings(phi: torch.Tensor, *, level: float = .5,
     lo = a.gather(-1, idx).squeeze(-1)
     hi = b.gather(-1, idx).squeeze(-1)
     found = pair.any(-1)
-    denom = torch.where(found, hi-lo, torch.ones_like(lo))
-    h = idx.squeeze(-1).to(phi.dtype) + (level-lo)/denom
+    denom = torch.where(found, hi - lo, torch.ones_like(lo))
+    h = idx.squeeze(-1).to(phi.dtype) + (level - lo) / denom
     return torch.where(found, h, torch.full_like(h, float("nan"))), count

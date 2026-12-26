@@ -17,48 +17,37 @@ Quick tests use N=8 for functional verification.
 
 from __future__ import annotations
 
-import math
-
-import numpy as np
 import pytest
 import torch
 
-from tensorlbm.d3q19 import macroscopic3d
-from tensorlbm.solver3d import stream3d
-from tensorlbm.yield_stress_rheology_3d import (
-    neq_stress_3d,
-    shear_rate_from_stress_3d,
-    strain_rate_shear_rate_3d,
-    compute_tau_field_bingham_3d,
+from tensorlbm.yield_stress_analytical_3d import (
+    bingham_2d_3d_flow_ratio,
+    bingham_plane_couette_moving_wall_plug_thickness,
+    bingham_plane_couette_moving_wall_profile,
+    bingham_square_duct_profile,
+    rectangular_duct_shape_factor,
+)
+from tensorlbm.yield_stress_channel_3d import (
+    MEMMomentumLedger,
+    compute_convergence_rate,
+    run_bingham_couette_moving_wall_3d,
+    run_bingham_square_duct_3d,
 )
 from tensorlbm.yield_stress_lbm_3d import (
-    collide_bingham_bgk_3d,
-    collide_bingham_bgk_forced_3d,
     collide_hb_bgk_3d,
     collide_hb_bgk_forced_3d,
     guo_force_term_3d,
 )
-from tensorlbm.yield_stress_analytical_3d import (
-    bingham_square_duct_profile,
-    bingham_plane_couette_moving_wall_profile,
-    bingham_plane_couette_moving_wall_plug_thickness,
-    newtonian_square_duct_profile,
-    rectangular_duct_shape_factor,
-    bingham_2d_3d_flow_ratio,
+from tensorlbm.yield_stress_rheology_3d import (
+    neq_stress_3d,
+    shear_rate_from_stress_3d,
+    strain_rate_shear_rate_3d,
 )
-from tensorlbm.yield_stress_channel_3d import (
-    run_bingham_square_duct_3d,
-    run_bingham_couette_moving_wall_3d,
-    run_bingham_couette_poiseuille_3d,
-    MEMMomentumLedger,
-    compute_l2_error_3d,
-    compute_convergence_rate,
-)
-
 
 # ---------------------------------------------------------------------------
 # (a) 3D square duct: velocity profile validation
 # ---------------------------------------------------------------------------
+
 
 class TestSquareDuctProfile:
     """3D square duct Bingham Poiseuille flow validation."""
@@ -66,8 +55,13 @@ class TestSquareDuctProfile:
     def test_duct_runs_n8(self):
         """N=8 simulation runs and converges."""
         result = run_bingham_square_duct_3d(
-            8, 1e-5, 2e-6, 0.02, 100.0,
-            max_iter=10000, tol=1e-6,
+            8,
+            1e-5,
+            2e-6,
+            0.02,
+            100.0,
+            max_iter=10000,
+            tol=1e-6,
             dtype=torch.float64,
         )
         assert result["converged"], "Square duct N=8 did not converge"
@@ -83,8 +77,13 @@ class TestSquareDuctProfile:
         m = 100.0
 
         result = run_bingham_square_duct_3d(
-            N, ax, tau_y, mu_0, m,
-            max_iter=50000, tol=1e-7,
+            N,
+            ax,
+            tau_y,
+            mu_0,
+            m,
+            max_iter=50000,
+            tol=1e-7,
             dtype=torch.float64,
         )
         assert result["linf_rel"] <= 0.03, (
@@ -96,14 +95,20 @@ class TestSquareDuctProfile:
 # (b) Bingham plane Couette: plug thickness and velocity constancy
 # ---------------------------------------------------------------------------
 
+
 class TestPlaneCouetteMovingWall:
     """Bingham plane Couette flow with moving wall validation."""
 
     def test_couette_runs_n8(self):
         """N=8 Couette simulation runs and converges."""
         result = run_bingham_couette_moving_wall_3d(
-            8, 0.05, 0.002, 0.02, 100.0,
-            max_iter=10000, tol=1e-6,
+            8,
+            0.05,
+            0.002,
+            0.02,
+            100.0,
+            max_iter=10000,
+            tol=1e-6,
             dtype=torch.float64,
         )
         assert result["converged"], "Couette N=8 did not converge"
@@ -117,8 +122,13 @@ class TestPlaneCouetteMovingWall:
         m = 100.0
 
         result = run_bingham_couette_moving_wall_3d(
-            H, u_wall, tau_y, mu_0, m,
-            max_iter=10000, tol=1e-6,
+            H,
+            u_wall,
+            tau_y,
+            mu_0,
+            m,
+            max_iter=10000,
+            tol=1e-6,
             dtype=torch.float64,
         )
         assert result["delta_p_analytic"] == 0.0, "Should have no plug"
@@ -133,8 +143,13 @@ class TestPlaneCouetteMovingWall:
         m = 100.0
 
         result = run_bingham_couette_moving_wall_3d(
-            H, u_wall, tau_y, mu_0, m,
-            max_iter=30000, tol=1e-7,
+            H,
+            u_wall,
+            tau_y,
+            mu_0,
+            m,
+            max_iter=30000,
+            tol=1e-7,
             dtype=torch.float64,
         )
         assert result["plug_error"] <= 0.03, (
@@ -145,6 +160,7 @@ class TestPlaneCouetteMovingWall:
 # ---------------------------------------------------------------------------
 # (c) Resolution convergence: slope ≥ 1.7
 # ---------------------------------------------------------------------------
+
 
 class TestResolutionConvergence:
     """Convergence rate validation across resolution ladder."""
@@ -161,21 +177,25 @@ class TestResolutionConvergence:
         errors = []
         for N in resolutions:
             result = run_bingham_square_duct_3d(
-                N, ax, tau_y, mu_0, m,
-                max_iter=50000, tol=1e-7,
+                N,
+                ax,
+                tau_y,
+                mu_0,
+                m,
+                max_iter=50000,
+                tol=1e-7,
                 dtype=torch.float64,
             )
             errors.append(result["linf_rel"])
 
         rate = compute_convergence_rate(errors, resolutions)
-        assert rate >= 1.7, (
-            f"Convergence rate {rate:.2f} < 1.7 (errors: {errors})"
-        )
+        assert rate >= 1.7, f"Convergence rate {rate:.2f} < 1.7 (errors: {errors})"
 
 
 # ---------------------------------------------------------------------------
 # (d) MEM momentum ledger: closure rate ∈ [0.97, 1.03]
 # ---------------------------------------------------------------------------
+
 
 class TestMEMMomentumLedger:
     """MEM momentum conservation verification."""
@@ -189,8 +209,13 @@ class TestMEMMomentumLedger:
         m = 100.0
 
         result = run_bingham_couette_moving_wall_3d(
-            H, u_wall, tau_y, mu_0, m,
-            max_iter=10000, tol=1e-6,
+            H,
+            u_wall,
+            tau_y,
+            mu_0,
+            m,
+            max_iter=10000,
+            tol=1e-6,
             dtype=torch.float64,
             track_mem=True,
         )
@@ -210,20 +235,24 @@ class TestMEMMomentumLedger:
         m = 100.0
 
         result = run_bingham_couette_moving_wall_3d(
-            H, u_wall, tau_y, mu_0, m,
-            max_iter=20000, tol=1e-7,
+            H,
+            u_wall,
+            tau_y,
+            mu_0,
+            m,
+            max_iter=20000,
+            tol=1e-7,
             dtype=torch.float64,
             track_mem=True,
         )
         closure = result["mem_ledger"]["closure_rate"]
-        assert 0.97 <= closure <= 1.03, (
-            f"MEM closure rate {closure:.4f} not in [0.97, 1.03]"
-        )
+        assert 0.97 <= closure <= 1.03, f"MEM closure rate {closure:.4f} not in [0.97, 1.03]"
 
 
 # ---------------------------------------------------------------------------
 # (e) 2D/3D flow ratio vs analytical shape factor
 # ---------------------------------------------------------------------------
+
 
 class TestDimensionalCrossCheck:
     """2D/3D flow ratio validation."""
@@ -231,21 +260,18 @@ class TestDimensionalCrossCheck:
     def test_square_duct_shape_factor(self):
         """Square duct shape factor ≈ 0.4217."""
         f = rectangular_duct_shape_factor(1.0)
-        assert abs(f - 0.4217) < 0.01, (
-            f"Square duct shape factor {f:.4f} != 0.4217"
-        )
+        assert abs(f - 0.4217) < 0.01, f"Square duct shape factor {f:.4f} != 0.4217"
 
     def test_flow_ratio_reasonable(self):
         """2D/3D flow ratio is reasonable for square duct."""
         ratio = bingham_2d_3d_flow_ratio(0.5, aspect_ratio=1.0)
-        assert 0.3 < ratio < 0.6, (
-            f"Flow ratio {ratio:.4f} outside expected range [0.3, 0.6]"
-        )
+        assert 0.3 < ratio < 0.6, f"Flow ratio {ratio:.4f} outside expected range [0.3, 0.6]"
 
 
 # ---------------------------------------------------------------------------
 # (f) Negative controls
 # ---------------------------------------------------------------------------
+
 
 class TestNegativeControls:
     """Negative control tests."""
@@ -253,8 +279,13 @@ class TestNegativeControls:
     def test_bn_zero_runs(self):
         """Bn=0 (Newtonian limit) simulation runs."""
         result = run_bingham_square_duct_3d(
-            8, 1e-5, 0.0, 0.02, 100.0,
-            max_iter=10000, tol=1e-6,
+            8,
+            1e-5,
+            0.0,
+            0.02,
+            100.0,
+            max_iter=10000,
+            tol=1e-6,
             dtype=torch.float64,
         )
         assert result["converged"], "Newtonian limit did not converge"
@@ -267,32 +298,41 @@ class TestNegativeControls:
         mu_0 = 0.02
 
         result_m100 = run_bingham_square_duct_3d(
-            N, ax, tau_y, mu_0, m=100.0,
-            max_iter=10000, tol=1e-6,
+            N,
+            ax,
+            tau_y,
+            mu_0,
+            m=100.0,
+            max_iter=10000,
+            tol=1e-6,
             dtype=torch.float64,
         )
         result_m200 = run_bingham_square_duct_3d(
-            N, ax, tau_y, mu_0, m=200.0,
-            max_iter=10000, tol=1e-6,
+            N,
+            ax,
+            tau_y,
+            mu_0,
+            m=200.0,
+            max_iter=10000,
+            tol=1e-6,
             dtype=torch.float64,
         )
 
         u1 = result_m100["u_sim"]
         u2 = result_m200["u_sim"]
-        norm = torch.sqrt((u1 ** 2).sum())
+        norm = torch.sqrt((u1**2).sum())
         if norm > 1e-30:
             diff = float(torch.sqrt(((u1 - u2) ** 2).sum()) / norm)
         else:
             diff = float(torch.sqrt(((u1 - u2) ** 2).sum()))
 
-        assert diff <= 0.05, (
-            f"m doubling difference {diff:.6f} > 5% at N={N}"
-        )
+        assert diff <= 0.05, f"m doubling difference {diff:.6f} > 5% at N={N}"
 
 
 # ---------------------------------------------------------------------------
 # Additional unit tests
 # ---------------------------------------------------------------------------
+
 
 class TestRheology3D:
     """3D rheology unit tests."""
@@ -318,9 +358,7 @@ class TestRheology3D:
         rho = torch.ones((nz, ny, nx), dtype=torch.float64)
         tau = torch.full((nz, ny, nx), 1.0, dtype=torch.float64)
 
-        gamma = shear_rate_from_stress_3d(
-            pi_xx, pi_yy, pi_zz, pi_xy, pi_xz, pi_yz, rho, tau
-        )
+        gamma = shear_rate_from_stress_3d(pi_xx, pi_yy, pi_zz, pi_xy, pi_xz, pi_yz, rho, tau)
         assert (gamma >= 0).all(), "Shear rate must be non-negative"
 
     def test_strain_rate_shear_rate_3d(self):

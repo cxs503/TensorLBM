@@ -46,16 +46,24 @@ sys.path.insert(0, _REPO)
 sys.path.insert(0, os.path.join(_REPO, "benchmarks", "verified", "mcmp_stratified_poiseuille"))
 
 from analytic import (  # noqa: E402
+    compute_tau_upper,
     layer_viscosities,
     layered_reference,
     sample_profile,
-    compute_tau_upper,
 )
 from run_sweep import run_case  # noqa: E402
 
 
-def reference_at(ny: int, H: float, h: float, G_x: float, M: float,
-                 rho_heavy: float, rho_light: float, tau_lower: float) -> dict:
+def reference_at(
+    ny: int,
+    H: float,
+    h: float,
+    G_x: float,
+    M: float,
+    rho_heavy: float,
+    rho_light: float,
+    tau_lower: float,
+) -> dict:
     """Two-layer reference (mixture rule) at interface position ``h`` (wall coords)."""
     tau_upper = compute_tau_upper(tau_lower, M)
     nu_low, nu_up = layer_viscosities(tau_lower, tau_upper, rho_heavy, rho_light, "mixture")
@@ -124,8 +132,12 @@ def main() -> None:
                 continue
 
             h_meas = float(rec["interface_crossing"]) - 0.5  # row-index -> wall coords
-            ref_meas = reference_at(ny, H, h_meas, args.Gx, M, args.rho_heavy, args.rho_light, args.tau_lower)
-            ref_design = reference_at(ny, H, h_design, args.Gx, M, args.rho_heavy, args.rho_light, args.tau_lower)
+            ref_meas = reference_at(
+                ny, H, h_meas, args.Gx, M, args.rho_heavy, args.rho_light, args.tau_lower
+            )
+            ref_design = reference_at(
+                ny, H, h_design, args.Gx, M, args.rho_heavy, args.rho_light, args.tau_lower
+            )
 
             Q = float(rec["Q_mix"])
             umax = float(rec["u_max_mix"])
@@ -182,12 +194,21 @@ def main() -> None:
             dict(
                 case="LBM-MCMP-POISEUILLE-2LAYER-REF",
                 config=dict(
-                    H=H, ny=ny, M=[float(x) for x in args.M.split(",")],
-                    f=[float(x) for x in args.f.split(",")], G_x=args.Gx, G_12=args.G12,
-                    steps=args.steps, tau_lower=args.tau_lower,
-                    rho_heavy=args.rho_heavy, rho_light=args.rho_light,
-                    interface_width=args.width, u_eq=args.u_eq,
-                    force_scheme=args.force_scheme, wall_mode=args.wall_mode, nx=args.nx,
+                    H=H,
+                    ny=ny,
+                    M=[float(x) for x in args.M.split(",")],
+                    f=[float(x) for x in args.f.split(",")],
+                    G_x=args.Gx,
+                    G_12=args.G12,
+                    steps=args.steps,
+                    tau_lower=args.tau_lower,
+                    rho_heavy=args.rho_heavy,
+                    rho_light=args.rho_light,
+                    interface_width=args.width,
+                    u_eq=args.u_eq,
+                    force_scheme=args.force_scheme,
+                    wall_mode=args.wall_mode,
+                    nx=args.nx,
                 ),
                 cells=cells,
             ),

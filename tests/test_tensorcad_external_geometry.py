@@ -1,4 +1,5 @@
 """Integration test requiring the actual TensorCAD experimental branch."""
+
 import pytest
 import torch
 
@@ -28,4 +29,4 @@ def test_tensorcad_circle_to_bfl():
     assert torch.equal(mask, mp) and torch.equal(mask, mm)
     plus = apply_external_bfl(f, prev, mp, qp).square().sum()
     minus = apply_external_bfl(f, prev, mm, qm).square().sum()
-    torch.testing.assert_close(gradient, (plus-minus)/(2*h), rtol=1e-5, atol=1e-7)
+    torch.testing.assert_close(gradient, (plus - minus) / (2 * h), rtol=1e-5, atol=1e-7)

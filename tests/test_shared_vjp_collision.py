@@ -8,9 +8,9 @@ from tensorlbm.gemm_step import collide_gemm, moment_matrices
 def test_shared_vjp_collision(monkeypatch, split):
     pytest.importorskip("tensorphysics.mixed_vjp")
     gen = torch.Generator().manual_seed(751)
-    f = (0.05 + 0.001 * torch.rand(
-        19, 3, 4, 5, generator=gen, dtype=torch.float64
-    )).requires_grad_()
+    f = (
+        0.05 + 0.001 * torch.rand(19, 3, 4, 5, generator=gen, dtype=torch.float64)
+    ).requires_grad_()
     p, m = moment_matrices(0.8, dtype=torch.float64)
     w = torch.randn(f.shape, generator=gen, dtype=torch.float64)
     results = []

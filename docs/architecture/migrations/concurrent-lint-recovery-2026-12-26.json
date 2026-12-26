@@ -1,0 +1,897 @@
+{
+  "schema_version": 1,
+  "base_main": "c25d5718ab4a368712c912d15bd3e5cafd6e19e0",
+  "base_pr_head": "b0ac5caeebc3d0aa9db739e4511802586bee157e",
+  "lint_baseline_origin": "22059ae6cae48e62d659ea93e07e311264c74edf",
+  "ci_failure_run": 51867181310,
+  "ruff": "0.15.0",
+  "measurements": {
+    "previous": {
+      "lint_findings": 3212,
+      "unformatted": 2320,
+      "invalid_syntax": 0
+    },
+    "candidate": {
+      "lint_findings": 2994,
+      "unformatted": 2184,
+      "invalid_syntax": 0
+    },
+    "unchanged_limits": {
+      "lint_findings": 3008,
+      "unformatted": 2184,
+      "invalid_syntax": 0
+    }
+  },
+  "scope": {
+    "changed_python_files": 142,
+    "identical_ast": 83,
+    "import_only_ast_changes": 59,
+    "solver_imports": "No added or removed imports in src, with only grouping and order adjusted. Every non-import AST in the batch matched.",
+    "pinned_assets": "Kept the 72 migration objects byte-identical. Excluded files in the concurrent numerical PRs #3844 and #3847."
+  },
+  "local_checks": {
+    "diff_and_compile": "pass",
+    "source_authority": "pass",
+    "repository_layout": "pass",
+    "migration_asset_integrity": "pass, 72 objects",
+    "focused_pytest_collection": "190 tests collected from nine files; collection only",
+    "focused_pytest_execution": "17 passed with real CPU Torch, covering common BGK/GEMM, D2Q9 batched contracts, AMR transfer and audit tools",
+    "python_311_inventory": "2,022 entrypoints and 1,671 benchmark files scanned, zero parse errors; source inventory reported no new or removed exact duplicate pairs",
+    "package_exports": "Public export names, types and origins had matching fingerprints under real imports; no precedence changes among colliding imports in src"
+  },
+  "scientific_acceptance": "not_evaluated",
+  "file_receipts": [
+    {
+      "path": "benchmarks/LBM-ADDED-MASS-CA1-LOWFREQ/gen_figs.py",
+      "previous_sha256": "c90d7b2486575bb11bdb54b631a0454ad311051adfc28507db53c78efc22f407",
+      "candidate_sha256": "3504cdd9f0bbb96d68b71c16d7a3abc1ad8e31302c81709ea525e1bc79321c20",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "benchmarks/LBM-ADDED-MASS-CA1-LOWFREQ/run.py",
+      "previous_sha256": "6ce33a93364503047eb7bdb79315382ece94d256184fe3704223b9d6f40b2e35",
+      "candidate_sha256": "5099caa8729a1ff15062240d72c3b4a1fad851b5c0d94ceea0687f83e0ce6631",
+      "ast": "identical AST"
+    },
+    {
+      "path": "benchmarks/LBM-FRAZIL-KD-PHI-SWEEP/make_figures.py",
+      "previous_sha256": "4161c70bfe11311732b92c6ad10d4d9c5514675e5f1bc9c2e075a98d3e5914c4",
+      "candidate_sha256": "206d00dc6346a41bb70329f70e1dd5acb533b3e60115cbc80d8630979cb0f196",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "benchmarks/LBM-FRAZIL-KD-PHI-SWEEP/run.py",
+      "previous_sha256": "77393a84d2916a05366a302966a56a9dfcb8cfe8870205e4ec2e3929c495d1b9",
+      "candidate_sha256": "1fb6115537c2338deb753b97fe97dc24676b24d81b46a0735f6014ac35526142",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "benchmarks/LBM-IB3D-MDF-SPHERE-RE100/run.py",
+      "previous_sha256": "0a6e0ede4945025f399d4a93e0013516e060b4219058a3003b83251738800460",
+      "candidate_sha256": "cab45aeeaa815dd1afa3a331f76f980269714a050e528c9ef7ec0affb2eb6e83",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "benchmarks/LBM-MCMP-POISEUILLE-2LAYER-REF/make_figures.py",
+      "previous_sha256": "f6a0ecb0766430b9f6d74b77ced09b53885f6464b40ca2ccb5e55923852d55ce",
+      "candidate_sha256": "45ebcfa4aac6bd0502eb77a07bf15182656cdb7295eeca2efb9ae22548a729c2",
+      "ast": "identical AST"
+    },
+    {
+      "path": "benchmarks/LBM-MCMP-POISEUILLE-2LAYER-REF/make_report.py",
+      "previous_sha256": "b4fec350246613298b7ccc8e74844ecd89295e7f6e495e11782354e2711b3a21",
+      "candidate_sha256": "816279bf25d32f7fe273265e9e03afa1cd2b405e51f6f6fc29968e95766612c1",
+      "ast": "identical AST"
+    },
+    {
+      "path": "benchmarks/LBM-MCMP-POISEUILLE-2LAYER-REF/make_verdict.py",
+      "previous_sha256": "6029ddebbed2c6fc3d523e6c50bcbc2d7dd5d570bc894f44387a199ae9d454b9",
+      "candidate_sha256": "ab73effe490fb45e7bc8813969854308487a0865d7274f6395189d2954bc4b91",
+      "ast": "identical AST"
+    },
+    {
+      "path": "benchmarks/LBM-MCMP-POISEUILLE-2LAYER-REF/run.py",
+      "previous_sha256": "8c1da3e210c6686d7ee1c6b793407b8788eda97639794d4809f9fa3e97865325",
+      "candidate_sha256": "360e22622abf7c515ba07839b3bd565f90d9feb4a3ee5d69c160d19f773cbc27",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "benchmarks/LBM-OSC-CYL-ADDED-MASS-CA1-R2/make_figures.py",
+      "previous_sha256": "e7aeb1c48f5a4e085a60154bcf2e930aff5108af78fd8f3f51e1b9e687b833c2",
+      "candidate_sha256": "20fa1d5005f4c263b31aa85357d133ca147beb95bf3b91abaf8b554a7086aec7",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "benchmarks/LBM-PBOX-R16-ADDED-MASS-R2/analyze.py",
+      "previous_sha256": "bf8a3aa8417488d08e8891f463f04a2611a4a98d493b36b105c36c26f7552c65",
+      "candidate_sha256": "563b71b2c124851a6a2ecb6fec88b7ab98299ef5eb6c9827af8b9cf22a1a5928",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "benchmarks/LBM-PBOX-R16-ADDED-MASS-R2/make_figs.py",
+      "previous_sha256": "303592258f9cd612ce9ff50cf6617f39f632b74ba4f2a94f330c6b5c82a9698e",
+      "candidate_sha256": "391a9bde46a527055715e3c0610e9737ae6e5ca6bb13f3b982343ab1e0716e93",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "benchmarks/LBM-PBOX-R16-ADDED-MASS-R2/publish_report.py",
+      "previous_sha256": "8324c34a4f88c2c43cb2dd8475a006820af46082e0e4aff028c6c9999c762206",
+      "candidate_sha256": "3d85683d4962a84572ea2e031de989de9a450342361ccb2afe81c236a573005c",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "benchmarks/LBM-PBOX-R16-ADDED-MASS-R2/run.py",
+      "previous_sha256": "75bcda8679f51d7b9b6ea920c2f285cab0994cbb69bc1428b66753136601f358",
+      "candidate_sha256": "357534eb3d4809465132c69459ae20e207c9189bdf43393ec2835a6473f39ab1",
+      "ast": "identical AST"
+    },
+    {
+      "path": "benchmarks/LBM-PYLBM-H5-CAVITY-ARM-B/convergence_study.py",
+      "previous_sha256": "ec73764dda340e3e4ef2e0d6c8939cf1f146c026285a1b4bc3285b405dabb220",
+      "candidate_sha256": "5d84b5e45c88a63b18bb56b5cd6360bdb0ae13bc06169a82d58b3da1d4898790",
+      "ast": "identical AST"
+    },
+    {
+      "path": "benchmarks/LBM-PYLBM-H5-CAVITY-ARM-B/make_figures.py",
+      "previous_sha256": "02db35899b3451b053a309e9ddf750ba768e9abc4791e9140d0e9219b0ca510c",
+      "candidate_sha256": "4a9feafcee9f2ceab437fce052ccbb432fbd38acadfa0c0b55b46131a9dc1a90",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "benchmarks/LBM-PYLBM-H5-CAVITY-ARM-B/make_report.py",
+      "previous_sha256": "cfbfdca9a462bda5ddad76094c66701c4b1fe4ac55d29120694d2dbabeaf803f",
+      "candidate_sha256": "4b1d477b088022bce6d14e93848a95e11da13b09470d1c77b98fc1b5a508e729",
+      "ast": "identical AST"
+    },
+    {
+      "path": "benchmarks/LBM-PYLBM-H5-CAVITY-ARM-B/run.py",
+      "previous_sha256": "9a5ae971c29a45d766a3ee0a3375a0fdd5476cd6a5a952f977131e033c2082cf",
+      "candidate_sha256": "931dc4a8c9f2a790684c5688607439896db8437da226284b79b11dd4e868b661",
+      "ast": "identical AST"
+    },
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-RE50-D32/run.py",
+      "previous_sha256": "72824d416763ae60c88ec5e809c556b97c789fed9152b5f1badc6ecdd294aa54",
+      "candidate_sha256": "75afb6eac3e1b49a69a880513abff134527a85c07e14a2eac01d44737532c176",
+      "ast": "identical AST"
+    },
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-SWEEP/make_figures.py",
+      "previous_sha256": "63588743448399f1ee374ffbb006b1786125d897d7ae7b80b2b055825c9ff09c",
+      "candidate_sha256": "1dec113f127cb021d4239dd702fa329c1397e199b0495e4914d3ce659335ce77",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-SWEEP/make_report.py",
+      "previous_sha256": "326379032fe7f4cef65a358635be4aa63dc39ac2d01986e92e79b5a7583b6410",
+      "candidate_sha256": "1358dccfad2a9355218dfd4f6b61030bfe837e85330e8ce1904f60d6b0b1a2df",
+      "ast": "identical AST"
+    },
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-SWEEP/make_verdict.py",
+      "previous_sha256": "51ca2879b5cd13e9d740bc85ea7e3ef5e99810937443e495785ad437fb79b887",
+      "candidate_sha256": "d99c270b3cc3bb2c0f928989d0f0f6732d77fd7f5772808263ee78302ce60f97",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "benchmarks/LBM-SPHERE-DRAG-SN-SWEEP/run.py",
+      "previous_sha256": "cb18173299c8e7d860f16f742b77249fd229c1bedb3d1a0f2a1269b86446aad5",
+      "candidate_sha256": "7fa0eee18585fa8f0a5ce59ee3e04cb03ab2f3f6f7bc814385c3d9a9fbe5512a",
+      "ast": "identical AST"
+    },
+    {
+      "path": "benchmarks/gemm_ad_rollout.py",
+      "previous_sha256": "4fa4613286db3b74deb704eb2edcc39347d237b82f7e3f8b961a2d7b5e38be88",
+      "candidate_sha256": "55203d8fb8b6f879f6d82f79c5b2806912d8b4c3b0208c1499ac5982e1290ed0",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "benchmarks/gemm_collision_performance.py",
+      "previous_sha256": "a5204a4b427c1762d8c439631c6f8cbdbe8a1c76378317e36dd0ebc42eca6195",
+      "candidate_sha256": "3a91a801a17b6223cdc414f0a18f53ce9248f8c0adad79698a99a56fa3e1905a",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "benchmarks/gemm_mixed_shear_decay.py",
+      "previous_sha256": "7550977f873fbb86be9d113fbfa4a3db40fda7657dae06cedfb38ae35c9ecb15",
+      "candidate_sha256": "6e6441a7fc10c752e917f1fa8bba10413d859ab4209ff16e24c8e3d4b7054dc3",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "benchmarks/pending/dam_break_3d_mm/run.py",
+      "previous_sha256": "90b0d34840f05ec9057652158966944d84cb7987ccdda5e2d5502408c9bc5bd7",
+      "candidate_sha256": "d5952dd5afed4984da9f51342d9e2d81dfef14e01171efb08c004647d1aba3fe",
+      "ast": "identical AST"
+    },
+    {
+      "path": "benchmarks/pending/dam_break_sc/run.py",
+      "previous_sha256": "4032c3d412e635a9a97dca509b08ff2f31bbdd2114f54bb909bec67defc3e635",
+      "candidate_sha256": "5be25b6218f8730ae3cadc3eceef546402fb847ca42107a6199cc81398b6ef06",
+      "ast": "identical AST"
+    },
+    {
+      "path": "benchmarks/pending/rayleigh_taylor/run.py",
+      "previous_sha256": "9422e90b518d398360ceaa20aeef88053d3b5833d08f144d3a77b61d84941224",
+      "candidate_sha256": "312bf8bd41eb41d88315a4aa7e872cc0fdab85da727e2d01ca93ee26f764100b",
+      "ast": "identical AST"
+    },
+    {
+      "path": "benchmarks/verified/sphere_re100/cv_instrument.py",
+      "previous_sha256": "0163a47adc57e515ac5685b78271dd596aca8cd4dcc397656ff7b733172fcf9c",
+      "candidate_sha256": "58648359dd77362358d030f753b79bb77d70f7f62f2747f979e91167ced4cffe",
+      "ast": "identical AST"
+    },
+    {
+      "path": "benchmarks/verified/sphere_re100/w7/cv_instrument.py",
+      "previous_sha256": "0163a47adc57e515ac5685b78271dd596aca8cd4dcc397656ff7b733172fcf9c",
+      "candidate_sha256": "58648359dd77362358d030f753b79bb77d70f7f62f2747f979e91167ced4cffe",
+      "ast": "identical AST"
+    },
+    {
+      "path": "benchmarks/verified/sphere_re100/w8a/cv_instrument.py",
+      "previous_sha256": "0163a47adc57e515ac5685b78271dd596aca8cd4dcc397656ff7b733172fcf9c",
+      "candidate_sha256": "58648359dd77362358d030f753b79bb77d70f7f62f2747f979e91167ced4cffe",
+      "ast": "identical AST"
+    },
+    {
+      "path": "benchmarks/verified/sphere_re100_d3q27/run.py",
+      "previous_sha256": "53fd80998594c78cb80a0e8058751f084db7f0d702a848db99b66488b5a99fce",
+      "candidate_sha256": "4bbe28f8baebbe3bd0be92b9b2f130dcf422b2ba07cb1946fa620aa6ecf5feec",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "benchmarks/verified/sphere_re200/cv_instrument.py",
+      "previous_sha256": "0163a47adc57e515ac5685b78271dd596aca8cd4dcc397656ff7b733172fcf9c",
+      "candidate_sha256": "58648359dd77362358d030f753b79bb77d70f7f62f2747f979e91167ced4cffe",
+      "ast": "identical AST"
+    },
+    {
+      "path": "examples/suboff_mixed_ad.py",
+      "previous_sha256": "fb6982cddd445bf3c0e4c51afcb20b4b95960fbecc4965b16da8c7eda8f97c2a",
+      "candidate_sha256": "ec0b5cd334b76f9b1f05b2821e81a80b2eba251bade867a45d94261ebe1c509a",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/__init__.py",
+      "previous_sha256": "a95a50282a4bb3fe25b2a91dc673481db589cae4f8298a4f719542484fe0b0b4",
+      "candidate_sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "src/tensorlbm/_boundary_primitives.py",
+      "previous_sha256": "aeac9546661a1ced382747dadeb1ba1edf280d128430231e96de5ab6e7dc9777",
+      "candidate_sha256": "6f3a1b3d38378a30fd1882816047bc77145a20c0abd081f192b1eaee1b7791e6",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/amr2d/__init__.py",
+      "previous_sha256": "d98a504c3bd40620ab13de9afc43add850a419a9c85cecfede92a2bf2bacbd42",
+      "candidate_sha256": "8b53f9d683ba94978310fe6a73123c184b563b956a60bc5b94c1b0005cdda6a6",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "src/tensorlbm/amr2d/flow.py",
+      "previous_sha256": "6f37487035ef756da3316a956a12c855f4259dbcd4b8ce8712cb606dbba356e6",
+      "candidate_sha256": "e9d4d39545cc7f4dfbac3771ccea2dd831a73c3ea00a22ff66955787b6e8874f",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/amr2d/grid.py",
+      "previous_sha256": "db59142f214f78d47c576cf3982deb6402942b6623989dc738bbc70ce40690d0",
+      "candidate_sha256": "539025db673707a6a409377cbf6700dd12c766511bf71ae74297bf2c3f7fdc9b",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/amr2d/poisson.py",
+      "previous_sha256": "ca129cbacf64f69d7747bb902686104fdf18a0e620f4510f1874aa163298cd31",
+      "candidate_sha256": "db2a52084670bd44a32b74cd1a8b83aa25a63566608c48f009cdc660f9dde812",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "src/tensorlbm/amr_population_transfer.py",
+      "previous_sha256": "288fe7a7f6333397891f4b264c0ceaf8c30992c1a5f1103df38828a454917f24",
+      "candidate_sha256": "6d1e5364054fb0b427de0425be794a76dff11d000928d37892956400ad28b060",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/bfl_common.py",
+      "previous_sha256": "ea7e0c86a5362bebd033c9a5cff13c8e4fb77d91b694ecfd18b38944115e533a",
+      "candidate_sha256": "5e127f3bd7c76310829f00afe39e82e5f6ca8a314f6ae77e41123b6cef897e8c",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/control_volume_momentum.py",
+      "previous_sha256": "809da8b461cc8896deec848efd7d2fd852735e2d9bf84a871af3d4cef114f544",
+      "candidate_sha256": "40f973528a43f1d027d64b8b9138e2e32e912f5d055cfd00b0a28d6d78c402ba",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/d3q27_low_memory.py",
+      "previous_sha256": "b88b7e47ab8802ca727a68faceeadcb355afebe184b879bb6b6014315bc000b0",
+      "candidate_sha256": "6f2f2616a4eda31c36b10b5f7b1a2d3d60151c29080800a798038896ad3f6dba",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "src/tensorlbm/diff3d.py",
+      "previous_sha256": "e114ebfbb20902af8b56e5eafe7f055a14a2be9f711ce9cda5b564a422916e23",
+      "candidate_sha256": "40bfd402d1be2286839a3beebf085cb0d76b5e5b3d2b442675be07394cfb4e94",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "src/tensorlbm/diff_boundary_grad.py",
+      "previous_sha256": "af0332164e892e263dd6766cabb933131d0aa21aadc26ac5ff3660cf673023c5",
+      "candidate_sha256": "71ae57ef57bbc8dfafc95c05c4d2063e08327ac5d4beb2bf4028ebe46c82a6da",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "src/tensorlbm/external_geometry.py",
+      "previous_sha256": "b57b0c142322c0cae9f40811b7e71d14a7a5ca068be04608688e97a0f1d31d55",
+      "candidate_sha256": "d01006a108cbcfd745f41dad74e98c4b8677fec90a9261a08c8c907ac8e85f75",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/gemm_collision.py",
+      "previous_sha256": "c4ef3df511432161e04ea4fb9351021253b2e60443cc289c999c178bdeb61cfe",
+      "candidate_sha256": "54f5fee48cfbfff78b83a09aa69f14eccb5a707c5d45045a00727ec9ba574e4c",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "src/tensorlbm/interface_crossing.py",
+      "previous_sha256": "d377593877a9b628d0774acf13dacb95c4e86ea53a665957c4ce52683f2e1f94",
+      "candidate_sha256": "633b4b17e6ed0774e3c2f8fd1060c6f805e85b53b7bc835572b54d49fadfe8ee",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/interpolated_bc_suboff.py",
+      "previous_sha256": "66d3f3054ca0b0376530d6ed54f4b06ec8e07b38ac7ae6004ca414055cfeadc8",
+      "candidate_sha256": "41cdd0bf80b917c6910d2ca1400f492025dd375ba84ee8f902cd5f7612e8ae33",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/interpolated_bc_suboff_d3q27.py",
+      "previous_sha256": "8ba8eaf1f3229097228df292d7d14847ea02f465685dec287586e9cfa6a39350",
+      "candidate_sha256": "e7002befbe24b6e46ea36bfa09b35295ab14f1416a42a22c68d78f739f4f5aac",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/les_bptt.py",
+      "previous_sha256": "f18ff7019d9e3e6ab99a9527ee1cae3316e14ede226617e44188f358270f93a4",
+      "candidate_sha256": "cb341449c3fb3fa87c6fef3c3f68b3875984ae1400888b30bf61feb7149c649b",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "src/tensorlbm/material_depth.py",
+      "previous_sha256": "0c915947db9da9792d4458ea6701e2f79b283a7ee2dc0bf6caa31067710859a4",
+      "candidate_sha256": "4315a04a52f5501365f1422f45fe0a44394b6da1f437a328f2cb6c61e25fc6d9",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/material_tag.py",
+      "previous_sha256": "3acde945a54e8d65317fb81266530b86df5981d629c79402bafcf0bef280ad2a",
+      "candidate_sha256": "98a83e7491f8d45720565c7abd6eff6e8254ce35afc36d7243e5e1e8f0876dbb",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/mixed_ad.py",
+      "previous_sha256": "757ec31d9ae3ab414e7791b8356c8939ce08ab4680e77ab355e6d3d28f98cbe3",
+      "candidate_sha256": "63273de9151c1e9c9d46cbbdb59bd85e19802a74c3838dbe9999ad81f4b71218",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/multiphase.py",
+      "previous_sha256": "39ff97b04ed34751ca6dd7046d9a571b6bb68e6141654701cb20279d5798153f",
+      "candidate_sha256": "f9866e202fb0636efa78eedf92ad38ad75bf4273f81118e48234fb7cb2498224",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "src/tensorlbm/quadtree_amr2d.py",
+      "previous_sha256": "f5a564ff12540710654a089cf96b5604625b087b15adc328be03c6b7da07aa71",
+      "candidate_sha256": "dcd4cec0eabdd3864989d8bbca5026015d540c38a7e81d1f3d73f47631674a67",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "src/tensorlbm/quadtree_collision2d.py",
+      "previous_sha256": "a46aa22b56d45265deb82e0e559ffc23d69985437185ff6da4c7c0140e892d22",
+      "candidate_sha256": "9deaeb081425b540f3e0496c62562f0c80a7c858b19d5dc3e17a4cce22cef0cc",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/quadtree_reflux2d.py",
+      "previous_sha256": "a37b8a13c5afe80dd37bbc3a7bd5f0707a826de0af88b4b3d6d3446c7e84d733",
+      "candidate_sha256": "ecf81dc8946476b75f9eee4c24b754ff7315ba23c18aa2a25934c86148b9a03b",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/quadtree_remap2d.py",
+      "previous_sha256": "eb37ef4bd7bd871a888ebde260fef8bf6e9eedb21e8a8780317bedec5bfed295",
+      "candidate_sha256": "24937e345fa3d360fdf4c0d2b0cd6289a89c9f68bb6bf26e88fdad986f605e0a",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/sc_d2q9_interface/sc_core.py",
+      "previous_sha256": "c72c72f2b5b90e8d5b49ee1a6357508b7827d24ed72e557b73ce15fe3a0cbc45",
+      "candidate_sha256": "5cef64738ac784a995083cf1e10e69e4b8069a46fc5342549aad8478416a92c2",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "src/tensorlbm/sphere_drag_bfl.py",
+      "previous_sha256": "eb334e498f80e8a4cb7b6d985f7b404172cf8edd665242f2c9ea0d8962de2d53",
+      "candidate_sha256": "aedefa1ca7398b47ae5ea65ff68fc6104a6f3008632e5d5fb17d7d0261621692",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/suboff_ad.py",
+      "previous_sha256": "cf048c1dec417468e7084188e2725b6faa32b490fc26adf679719eb38d1e9d79",
+      "candidate_sha256": "f4c1342b33902a30b6d9e1f8ca9284922353a9b7614fa4925c414f8197ced9a9",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/thermal3d.py",
+      "previous_sha256": "dc7a0cbde5950c73d28b0316011962142144665c6971f8592ba63fa66bf42d8d",
+      "candidate_sha256": "a35f60a34174e54adf1dfd7c7397ab581e04f43d721d19298b9348c049391414",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/two_level_amr2d.py",
+      "previous_sha256": "acf88c9caac1b78c470370554edbbb4b405e11e90a332f17e77f414d4483dbe9",
+      "candidate_sha256": "46e73cc3e6347698faa72d4c227ec5663906f48662282fda44a854b6ea846f93",
+      "ast": "identical AST"
+    },
+    {
+      "path": "src/tensorlbm/verification/color_gradient_validation.py",
+      "previous_sha256": "1ea21867df8b94f89f1ee4ed333b76f7820462ad837b48b5b12ad071ac1e38c7",
+      "candidate_sha256": "5e6744d2280679d79c61b12ca4a9ce46f401a5f58a8239eeb52beb1facf1e775",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_added_mass_diameter_convention.py",
+      "previous_sha256": "84a22fd2cf409e0d6232dc8926830265a343f946817d015b80db22a4e2490bd3",
+      "candidate_sha256": "b56b7ef1993c4c68405e38bd3f46d7d6d2e4b9ee5c2de7cfb24fa37ac2771a4b",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_amr2d.py",
+      "previous_sha256": "5a42bfe7b3c56cc8c4d54be9a1d519cf9eb83245a401eddb7cc7de220f05ee46",
+      "candidate_sha256": "4ca11415a6b4bb602c3aecb0dfd28b8623c9f94ad6991e9dcf254ea08800e31c",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_amr2d_wall_impulse.py",
+      "previous_sha256": "1ec6f4151822ba1961e4356e2dfb480e7bba6038bfaa359bab983698b95eaa16",
+      "candidate_sha256": "ce96aca50e9df2809f93a1304756184e5f70db63615ece57bac45ede3039de7a",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_amr_d2q9_transfer.py",
+      "previous_sha256": "1581de62f317977fd28154ec3b9fd28c0c210376976d5a2be26c900e8f8fe0da",
+      "candidate_sha256": "0e427d60d3e163d4a8f7c90e5bd71e60f2a02b41e8a3047ddccf3078fcdc3e1c",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_amr_shared_bgk.py",
+      "previous_sha256": "33ed7af94f8d315e1309e5f61f0c44fcb67f89a4281d9513049e5f7b6c93d277",
+      "candidate_sha256": "238079d15dc1d25cc7443cb5c1b788683eb874724d301f418641ab766719f3b9",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_audit_kernel_inventory.py",
+      "previous_sha256": "8e12a57691d1e79440c7a28ed573e8d8313c82375c2a8155dbab58c31dca1895",
+      "candidate_sha256": "9c7869eda35f160849733d8463ad6f0e26b96743d019585fd42a9d4f877b6900",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_batched_bgk_stream.py",
+      "previous_sha256": "f74eb5b807a1774a05c6b11258489cd7445f24d437473a26f645de76165f0d18",
+      "candidate_sha256": "2b2b10b42c7d7fc3462945a2d6572f5accb845b91980147a37e4a0ed585935d8",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_benchmark_common_contract_audit.py",
+      "previous_sha256": "952dfdf52271ffef2fa015fd740611f8c4f2fcb42031a6ae38083dc0117887c6",
+      "candidate_sha256": "b308f4665af0522956d770a47a6e09770b56f6aeb5fb1c4417a9c14f299c8c94",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_bfl_common_consolidation.py",
+      "previous_sha256": "ee653ff3cb06f2d25d9b3ca06249f048ab6210a03e79c1fbbeb1c213a3469870",
+      "candidate_sha256": "8a50819c39c02d3559579dd614c9907ceed37a7334f716fbbc106f76afa8612b",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_cavity_re100_65x65.py",
+      "previous_sha256": "617b72d75cbd520ddb6de6aff240b0e5252befe6cf36424624a77621d74e69ec",
+      "candidate_sha256": "0e60247acc19181c0c996397f11bd8c923b24c0519228b0f4fc3827138762118",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_color_gradient_validation.py",
+      "previous_sha256": "63b5ef96db8ba0903ecdb0b9f4ae8792e172b68cf4c7d96a4e99671a5fc689c1",
+      "candidate_sha256": "42955e8f217e91ec173a914c7809bcee3b3bb906732dfdb736304b5b7a446527",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_common_bgk_gemm.py",
+      "previous_sha256": "7f7a65e3166394c867c43cbb4a53f98d9264d1993ce1904553598e3a89573bd9",
+      "candidate_sha256": "b54afafcbb395af44b62b323dab5affb33f41e359ab254c571a854419757bc7b",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_common_fused_bgk_gemm.py",
+      "previous_sha256": "d0b5520357188e8aa073a9c0672f67cc0a561b9055ff22c01087ec0f39227e18",
+      "candidate_sha256": "c79dfa49052be2c7a3ba6243ad106c0511d63e01fdd465f7ef4cd4c14ba04427",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_common_fused_mrt.py",
+      "previous_sha256": "c338e3d6daf357ff90bff1b167c3ae766255a7ecbd0c2dc72d89a5f3cf26975c",
+      "candidate_sha256": "8a6fd08dcaf291cac578539545496c7694c0c542e9b3dff4448df6300e4ee900",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_common_mixed_gemm.py",
+      "previous_sha256": "72074a938075402e7106d294c83a42aece3e40ebf2dd2f4578671269de092140",
+      "candidate_sha256": "4325e71a088191600d39a5c1d96363156abbfb57159fb9e673e8de6133a7de2d",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_common_mrt_dispatch.py",
+      "previous_sha256": "cc6b068477a5912bbe9d30a7a89ca0f53a74f7facf75b20e338c076316c561f2",
+      "candidate_sha256": "44a0400a3d69cb9958d95ab019b61c662e2bafd4c01f18235b23ed8df7308c22",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_common_rlbm_gemm.py",
+      "previous_sha256": "ca036da0c562fcc1a63db17cd7b215dbb9daf791e1ad5bc71cc17d558b256e02",
+      "candidate_sha256": "e4d5feb9dd115f76d56421661f347381d21a43917f187300fbacc4649dabc542",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_common_split_gemm.py",
+      "previous_sha256": "f00b182e0bcdb39496a92e380d299805912ef04ca68ff792b2b9a03b236834e3",
+      "candidate_sha256": "5af21b3320daa9cf8ceaf121a2a9249a1fe93288bd7d11a66168c9bcf4924edd",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_common_trt_gemm.py",
+      "previous_sha256": "4fd796d0a4467989d5d039d7971f3d3474bf6c2cb26856faaf414b11e4bab93c",
+      "candidate_sha256": "26aa246bd476e045f152e31ef70d2bd25d6fc865ba653917118dcdae8f04734e",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_composable_population_step.py",
+      "previous_sha256": "20bcc2b35ce8ff615d809e746a11ca2e25eff219fcba54b97f677a18da7c921e",
+      "candidate_sha256": "068e4b066682e4a380c696dab201ae64d913944f14a9a418beecb07bca28f88a",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_compressible_shock.py",
+      "previous_sha256": "e215151e227dfe984676ef689e2162572c73c0d89655747cf32e9ee0f0ede813",
+      "candidate_sha256": "df4aa4139ee7bd6d2291b7d1942e405fc71176e02b0175a971b7e4a7acda5078",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_conservative_mixed_gemm.py",
+      "previous_sha256": "79729e2ed583e0ae2ef2330e2b837c0ee10bb0e63203a7c172a98df03123a5b9",
+      "candidate_sha256": "4a0ce281babff1d9860a70b9540018d96c809cb69823668505309fb20c51ebb5",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_control_volume_autograd.py",
+      "previous_sha256": "68525f59bd563d237f623b87a5d9af20cc439597c26d381243ffa4c611b536fc",
+      "candidate_sha256": "27af2b882ce8179c2ea2bccbbb3d55f7274c5268b1e61c952729c126a4c4c7f1",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_d2q9_batched_contract.py",
+      "previous_sha256": "f263654f41471087827b893bb980966163ea07dcd9caa667afd7b70876592a71",
+      "candidate_sha256": "ea898fcafbc6138680e766df0793491be12033b7a75be124a9daf60c9fb84b0f",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_d3q27_low_memory.py",
+      "previous_sha256": "a111132cfa9e6d4cc669e0d5f898ca4653f57ed14e69b0fa5ed2b04a18ab5d56",
+      "candidate_sha256": "d742ce53cbd3388b928d061b5b575c25fae37bbd36c16b6edc869f47a3a4490b",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_diff_common_boundary_step.py",
+      "previous_sha256": "2bd9439aa7a52355479b624ccab3a5526bcc7a80c3da4f5fb08cabf5e092632a",
+      "candidate_sha256": "2df2309cca3af90b2f7fad0a9a54b374ae0852145359ce5c21dba8199f01909b",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_external_geometry.py",
+      "previous_sha256": "4e9c60d9b899d8bb21fac30adf17edc7d1731466fea83232c4edc2e06993fd29",
+      "candidate_sha256": "2cda0905a00aeb28673524de67dd193fc3c23a512aa50f3ae1e94c286c787cf3",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_frazil_campaign_p54w2_n08.py",
+      "previous_sha256": "d520515dc6f9a258ca43325ddaed3c4a6b8af24e5f03ea64c862a3ea4efd2eda",
+      "candidate_sha256": "5cad276b2dcf5aa6e93e988c3887c449eb177317fa4c3334474449f4e7072698",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_frazil_lbm_benchmark.py",
+      "previous_sha256": "90f25059db53cdef1e303725f55b0e8fbc5e58862d3a403fe2b060088718aa1c",
+      "candidate_sha256": "cf132eaba2aad57cc3191c7f5893143e37c8d535211c22c8b9ec7c865b396c59",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_ib3d_mdf_sphere_re100.py",
+      "previous_sha256": "f498e731d21c99ff54b2a1a952d7e241170540fa6b92903bcee996f33dc390bd",
+      "candidate_sha256": "7d6a7af14415b7a9c6e2daf33d5960d61cc921390d28e234b36a9332a87bc3d7",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_interface_crossing.py",
+      "previous_sha256": "edc15c2ce570f1eb19d7c7d8424aea8f88f08dfe6047a531abf5d110acb6d72c",
+      "candidate_sha256": "e95122800f17687c07f46c1ab0ea11dcb4cc34b2467b2c09cd397b881656ac45",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_kernel_inventory_delta.py",
+      "previous_sha256": "0e83647e2d08dd2a72f1c2c2ed6c01ee54f9da2ce39cf72e1daf7335a86fc161",
+      "candidate_sha256": "5fb036010ef82234688091185045ce1b96550ded617d8553822564a227e27114",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_kernel_inventory_summary.py",
+      "previous_sha256": "6e16ac7608dc6be3d7743e6062123a8491b423d4418126066487885592677d60",
+      "candidate_sha256": "592060e40cfad079212dd517c0515ab4b15d295ce2f200037d3e958ce2cfb653",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_kernel_normalized_inventory.py",
+      "previous_sha256": "bf2618b45e83a3d41c13c399e690662d9273de8cd3822c05546947b59abaf248",
+      "candidate_sha256": "eeedfdc2eae662ed614f096326709ff392667b29182e1c1e7f475479bd8d36d2",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_les_canonical_primitives.py",
+      "previous_sha256": "51afe45c3d1d4ce69ab411e4dfd3e42d0a5b6c78a9c9a50a740149f74ea681b7",
+      "candidate_sha256": "48557926d039ea566ba346300e21415a74f0fe7f70310f638a96ebfeca7a1680",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_les_common_step.py",
+      "previous_sha256": "8800b7a79e38615a89f183564e1950096b514aeb8ee02ffa757ceb8734ee70ae",
+      "candidate_sha256": "dc5a5d6b339ad9e0cbe69cf239b5201694209ef290e54ef828031ecf9588b850",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_les_shared_tables.py",
+      "previous_sha256": "0ce3e39657ca84f707090d1beb6d283ff7638a7423512a2c8899297c7cbd90aa",
+      "candidate_sha256": "5dd8d29931cff617cf60bd6164e0ecc86578048cbb6c3dc3116ffc22e0d8bb56",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_m34872_d2q9_seeded_typo.py",
+      "previous_sha256": "60866d8f51c40d24556185bcd3ab6426e1bcd288e4d4e84061e27bd0d671dcf8",
+      "candidate_sha256": "f2ff17641a741ebdf883d607fd4248d34265c02de087b0ef2c0e125adcac3f9b",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_material_depth.py",
+      "previous_sha256": "cd9743b66b587ae4511367e93f7f5a8a13f96504747b195bddc45d70902c9a22",
+      "candidate_sha256": "e9cca8e312717463cdfb05f29aedfee535dca30ee349d5226c7e8eec9bf2a608",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_material_tag.py",
+      "previous_sha256": "d221540fec14f10799d40a15be0dbe0b618e34620f76583678ae417d279a92fd",
+      "candidate_sha256": "22a4f4b540355247d9b6984f12b2cf2c5673dd42aab889324d781a86dbbd17df",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_mixed_ad.py",
+      "previous_sha256": "66d7314aad6ac01edff497a87cda8a9cd03ca4be5619f759f23db5afcd020aef",
+      "candidate_sha256": "4d7f241f83daa24468eaf371efdefad1a4bc6151076f2f13b3486a649405a8e6",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_multiphase_phase_change_verification.py",
+      "previous_sha256": "4337ae0ff3e8f0b3fb81dc86d87080af08fef6da1659e0864fcae52dc6a85d05",
+      "candidate_sha256": "153ab963830c932bdbb5562fd885fa41d6995b2102d8981abfb0774d64cda239",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_multiphase_thermodynamic.py",
+      "previous_sha256": "35d920998beaea83b1641f1a9c6292256b8ff6c5e62dba15e920a0e8b91740e9",
+      "candidate_sha256": "ca6d6c3f555d6be91232b932ef62cf7b62063893f9ef75e44c04d2c802c74c15",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_oscillatory_cylinder_inertia.py",
+      "previous_sha256": "ca2ffe6102363c9296187d0a459ef6aaf44a636b3b4a95ab182ece8ba09f222a",
+      "candidate_sha256": "83aacc577a832e8a4d9b3c078376442d52dfaebb42131630682e9c63fc8a0e48",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_pore_scale_ct.py",
+      "previous_sha256": "967e319bbc31f2973fcfffa145816283d8cd8792c26c647d4f0e3ee4428a363a",
+      "candidate_sha256": "319365f3147b9ad26e82373db0c9caf65b807f63be7dc0b29187317e8935f122",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_quadtree_amr2d.py",
+      "previous_sha256": "8f7f8722415bdf2e85d7ef083fb0e1b8fc824018fcaf10dbf0cd5444d8264a75",
+      "candidate_sha256": "378335f9c34342abf5f3dd6b1a479eddda2940b44af41de4fadea6aac2f99890",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_quadtree_level_collision.py",
+      "previous_sha256": "7cb2991b8a18cdb2ab190c88f60e7b2df0a0bf1e5c22e23959f3f6ab128cbf0a",
+      "candidate_sha256": "46e90f078fed1fef86378047113be6c7d0c250cf3faba4a8aca5ff70dc19ae03",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_quadtree_overlap.py",
+      "previous_sha256": "92003e44d58f1ee4540b9fdcf89c09de69449cc48bdac47e6bb39051c99b419d",
+      "candidate_sha256": "dc0c73935a375bf0b9e84c6655dee7484a5d4fa7fde9e2ba7e0b668c2870ef7c",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_quadtree_reflux2d.py",
+      "previous_sha256": "3872acda98a5b019926a0ad23d72852bf1283578812b38ed89cd3f887d680cd1",
+      "candidate_sha256": "203b1dadb4dfd1b4d928b97efa05c7a422023bec52accebe404619d5ba808960",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_quadtree_remap2d.py",
+      "previous_sha256": "7977b42929dc12c4a1fe777c0367f72e5524f2d5f6d6aa5196774429d16328e3",
+      "candidate_sha256": "acf9893b29196f122f50edef3e593deb7b16074c21ef2008e3109182de2b0cdf",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_quadtree_time_schedule.py",
+      "previous_sha256": "2a4c6ed73defbcfb125da97f93de1f272f53e305a64076a92aa0b64861b2d01a",
+      "candidate_sha256": "b0b4fe8043f15199b63bd94a91377f4ec084a95fc578346c37d97948f321f014",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_sc_shared_collision.py",
+      "previous_sha256": "f2aeb895285e340cf3692655a2137d5fc051a235af54b0f13eb8cdd01bbbe9a0",
+      "candidate_sha256": "44e8434fc6b4c6ba1851af07d76c175cd13964abfdbc05e2dc545572664243c1",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_sc_shared_stream.py",
+      "previous_sha256": "cecd7fb246877b29475c5376efd6a59259f6e152751b28c89914ea89b1ab1b0c",
+      "candidate_sha256": "bc822a9bfbac731fddc541020fa792139d4abf58beedb05421ec3c45c489b33f",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_sediment_transport.py",
+      "previous_sha256": "39f4e712b1eb514e10c134fb8508a2a230ce4494d363e8ef56c597e916a76c24",
+      "candidate_sha256": "d7dc94703cb398e236b949dba1243bffc1bdf75f6705c7d91d6a689ba2a67424",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_shared_3d_bgk_roll.py",
+      "previous_sha256": "f56d889369b732423f7751d024ea41fce2ac156f8bf26c2e49dcb7ea0ca56222",
+      "candidate_sha256": "95b2c3465284ae097a5060cce68bbcb6f339b3c7fbf4bd4b48fa298c2af68ba9",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_shared_3d_physical_moments.py",
+      "previous_sha256": "63d542478bfc30564c96aabb08e603eab1910a1b12d0e7243db1914f371288f1",
+      "candidate_sha256": "a096e9a1918b87a9302d67bde0fcc3c154f22d8f4e80ba5ebaf0ad1906cce2dd",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_shared_3d_primitives.py",
+      "previous_sha256": "21047e0b34c36427897b8f2ad1b6035b9029fc1a68aa25a7602c61b8e354fdeb",
+      "candidate_sha256": "153d48e6b01313f91332aca9b18b974e67f1bb92e3847e11ee8bafe6abec3a08",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_shared_bfl_links.py",
+      "previous_sha256": "3c498aa74bc978bdfd9ad9f8981561b04c3aba909141fa4237e28f22a95deacc",
+      "candidate_sha256": "3f5386bc1462b194ca41229c7f560c48b5a2142be9fc498b328a38f2f5c5214d",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_shared_cv_momentum.py",
+      "previous_sha256": "b9eb77ba6e7b0bb974974ab218eddff39eecf35948a80f97beeeb3b79b5d06f7",
+      "candidate_sha256": "ea8a8a0f559bb5f1aad4bed62abf634b3f672079905e51b20d53e15eccfc414b",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_shared_mcmp_trt.py",
+      "previous_sha256": "e3c25c8257f4b72c87581cfba8d9449c6dbc1c5f75250672a2b6bb8c16a880f8",
+      "candidate_sha256": "b38195fde60534d2adea65b3d3f3e12933a91cfaef45323a7d03c2c0954eb27b",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_shared_mrt.py",
+      "previous_sha256": "6946710720ad81b17bd68aea446d3252eadeb8b03bd576e85309bd418fa9de17",
+      "candidate_sha256": "c27bf1068a6bd29e52804b5976a32aec62c554c7623b97f125bb6284e8f054fd",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_shared_trt.py",
+      "previous_sha256": "249b1d1d8d943d9f60d72f4e2651af8cc0edccfcfb05c117c4f8ee91fe71f39b",
+      "candidate_sha256": "e035c6f18758d925528d71aa1c758526cff8371d59eb79984d53d7ee3bf403d0",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_shared_trt_conservation.py",
+      "previous_sha256": "1359a5e0cfe725d9b79f59094059ed746f4c6ffead590b4fb89831ed047c6bdd",
+      "candidate_sha256": "8da344de6683b098f0ccd0cd031a60f52f4bf3cad71c06df27274ed85077d225",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_shared_vjp_collision.py",
+      "previous_sha256": "5aefebf6592887ca47c6e5f77de78375e36a116568009ff0cc85b6dd34c8d464",
+      "candidate_sha256": "dbfbc408335c71c09f954ca9cf6ac42e0e4ecb512dc19695ccbc05a123f2aca4",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_sphere_sn_sweep_domain.py",
+      "previous_sha256": "a1314594db492bec074ce2c2bec063d7b6ea7824d5c71c4869c22c72b55e223f",
+      "candidate_sha256": "001bf7998f7430ac26e2eb708544f3d372501f6b574a294e45fcc26fcd310a67",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_suboff_appendage_cross_lattice.py",
+      "previous_sha256": "60da8cc8b0477f97764b234b0266bff6c571ee5614eedf38da54131c40cb45d6",
+      "candidate_sha256": "a6d3057c13cb6d390677d6a61525d1c6001f5cba0b694b87d05460fc109aeb3b",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_suboff_common_gemm_matrices.py",
+      "previous_sha256": "95b2972acf3723889c424fe19a192aec73e557f0fb3b816643157629e9776ee0",
+      "candidate_sha256": "973abc98fb694d54484582d32632d98dfef4effa5ea8021f56b0b09124e625e2",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_suboff_common_step.py",
+      "previous_sha256": "5170589dfbbc7e0fb883e02232c552d08c4f3f1884aaf70dd9f7fdf0de79e5f4",
+      "candidate_sha256": "b862d9b02a1a5f7b286b486dff4af179340e9c7f210a083dbef88dee076f239b",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_suboff_shared_q.py",
+      "previous_sha256": "02655567b2c1549e93b2f84f3909ba6f75323753d466d18e57ea12668eb298f3",
+      "candidate_sha256": "05c25144ec72bd87245008954cafb8b4f06c73e5d97611e32e4068b3b1755b79",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_tensorcad_external_geometry.py",
+      "previous_sha256": "ee231ad2f6a1e1c630af4c45881b6f9c0c5f0ac4441c925643a29008dcfc74ed",
+      "candidate_sha256": "caa62539b3f2ef6abe32f9d767229ed9333443df8dc3fb8a091c435bd686156b",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_tensorcad_flow_integration.py",
+      "previous_sha256": "0e181b9c3cca6e68c17ac3297e857155b0794d49ac488e8c31ad285da0a837db",
+      "candidate_sha256": "53390ea9a71c4f67f3f17b0197d095b3fa76cc084c4f4803ec3ac1c886d0d462",
+      "ast": "identical AST"
+    },
+    {
+      "path": "tests/test_thermal_verification_p96w2n04.py",
+      "previous_sha256": "74549a88165a40581e1b18b0fdcd45f3ae76876afcdc1faa27a8b6736ad271b1",
+      "candidate_sha256": "4bf8114a7f9c7af1e3cdd6d4754ed2522e4a7a890bfd59a5787d331cd8be50ee",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_wave_probe_inversion_identifiability.py",
+      "previous_sha256": "09221429cc6398b109269092c8079e1dae8c9fd85b007134592d1328217724aa",
+      "candidate_sha256": "db59cbe32baf6e28b25fb0acefbeada99116adce2487332c8f398f070a5da548",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_yield_stress_lbm.py",
+      "previous_sha256": "519b0a13b485458648b14d6eb6e1b7623d8fa734bc9a937661a75ad34d5075d4",
+      "candidate_sha256": "584a189344258b403fc61000a0fe5bdbff965ee50da74fa80d8698c999a8152c",
+      "ast": "import order/grouping or static unused-import cleanup"
+    },
+    {
+      "path": "tests/test_yield_stress_lbm_3d.py",
+      "previous_sha256": "ad65fafa49faea2c6106de2b97ae8a2ba4c92b45349db95bbc7e4e3d745b7de7",
+      "candidate_sha256": "5deccce9cfcba186a91dfe1f9618c87c873c4f05a4dfbabf48de1e2aeefbad6d",
+      "ast": "import order/grouping or static unused-import cleanup"
+    }
+  ]
+}

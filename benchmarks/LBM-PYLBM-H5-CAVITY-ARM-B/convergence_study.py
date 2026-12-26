@@ -9,6 +9,7 @@ Purpose: determine whether the 3000-step scored value (0.032164) is
 under-converged (transient) or a genuine solver discrepancy, and whether
 the flow relaxes toward the ledger reference 0.012494.
 """
+
 from __future__ import annotations
 
 import json
@@ -93,20 +94,28 @@ def main():
         if step in checkpoints:
             rmse_v, rmse_u, v_cl, x_pos, u_cl, y_pos = centreline_v_rmse(f, nx, ny, u_lid)
             rel = abs(rmse_v - LEDGER_REF_V_RMSE) / LEDGER_REF_V_RMSE
-            curve.append({
-                "steps": step,
-                "rmse_v": rmse_v,
-                "rmse_u": rmse_u,
-                "rel_err_vs_ledger": rel,
-                "elapsed_s": round(time.time() - t0, 1),
-            })
+            curve.append(
+                {
+                    "steps": step,
+                    "rmse_v": rmse_v,
+                    "rmse_u": rmse_u,
+                    "rel_err_vs_ledger": rel,
+                    "elapsed_s": round(time.time() - t0, 1),
+                }
+            )
             last_v = (v_cl, x_pos, u_cl, y_pos)
-            print(f"  step {step:6d} rmse_v={rmse_v:.6f} rmse_u={rmse_u:.6f} "
-                  f"rel={rel:.4f} t={time.time()-t0:.0f}s", flush=True)
+            print(
+                f"  step {step:6d} rmse_v={rmse_v:.6f} rmse_u={rmse_u:.6f} "
+                f"rel={rel:.4f} t={time.time() - t0:.0f}s",
+                flush=True,
+            )
 
     out = {
         "code": "LBM-PYLBM-H5-CAVITY-ARM-B",
-        "nx": nx, "re": re, "u_lid": u_lid, "tau": tau,
+        "nx": nx,
+        "re": re,
+        "u_lid": u_lid,
+        "tau": tau,
         "total_steps": total,
         "ledger_ref_v_rmse": LEDGER_REF_V_RMSE,
         "convergence_curve": curve,

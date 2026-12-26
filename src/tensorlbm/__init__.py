@@ -899,7 +899,10 @@ _LAZY_ATTRS: dict[str, tuple[str, str]] = {
     "solve_lifting_line": ("finite_wing_induced_drag", "solve_lifting_line"),
     "trefftz_energy_kirchhoff": ("finite_wing_induced_drag", "trefftz_energy_kirchhoff"),
     "tip_vortex_rollup": ("finite_wing_induced_drag", "tip_vortex_rollup"),
-    "tip_vortex_position_prediction": ("finite_wing_induced_drag", "tip_vortex_position_prediction"),
+    "tip_vortex_position_prediction": (
+        "finite_wing_induced_drag",
+        "tip_vortex_position_prediction",
+    ),
     "elliptic_twist": ("finite_wing_induced_drag", "elliptic_twist"),
     "run_induced_drag_study": ("finite_wing_induced_drag", "run_induced_drag_study"),
     "run_airfoil_benchmark": ("airfoil_benchmark", "run_airfoil_benchmark"),
@@ -932,7 +935,10 @@ _LAZY_ATTRS: dict[str, tuple[str, str]] = {
     "run_free_energy_adapter_stream_loop": ("phasefield", "run_free_energy_adapter_stream_loop"),
     "run_free_energy_collision_only": ("phasefield", "run_free_energy_collision_only"),
     "run_free_energy_droplet": ("multiphase_benchmarks", "run_free_energy_droplet"),
-    "run_free_energy_young_laplace_benchmark": ("multiphase_benchmarks", "run_free_energy_young_laplace_benchmark"),
+    "run_free_energy_young_laplace_benchmark": (
+        "multiphase_benchmarks",
+        "run_free_energy_young_laplace_benchmark",
+    ),
     "run_hull_free_surface": ("hull_free_surface", "run_hull_free_surface"),
     "run_ibm_propeller_benchmark": ("propeller_ibm", "run_ibm_propeller_benchmark"),
     "run_laplace_test": ("porous_media", "run_laplace_test"),
@@ -1332,6 +1338,22 @@ _sys.modules[__name__].__class__ = _TensorLBMPackage
 
 
 if TYPE_CHECKING:  # pragma: no cover - static-analysis only
+    from .aa_fused_push_pull import fused_push_pull_step as fused_push_pull_step
+    from .aa_fused_stream_collide import (
+        aa_fused_step as aa_fused_step,
+    )
+    from .aa_fused_stream_collide import (
+        separate_step as separate_step,
+    )
+    from .aa_fused_stream_collide import (
+        separate_stream_collide as separate_stream_collide,
+    )
+    from .aa_layout import (
+        AaLayout as AaLayout,
+    )
+    from .aa_layout import (
+        AaPopulation as AaPopulation,
+    )
     from .accuracy_recommendation import (
         AccuracyRecommendation,
         ConvergenceEvidence,
@@ -1379,6 +1401,12 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
         nonequilibrium_indicator_3d,
         vorticity_indicator_2d,
         vorticity_indicator_3d,
+    )
+    from .adjoint import (
+        FROZEN_FIELD_VERDICT,
+        SHAPE_DERIVATIVE_ONLY,
+        adjoint_sensitivity,
+        optimization_path_eligible,
     )
     from .advanced_collision_contract import (
         CollisionCapability,
@@ -1625,28 +1653,6 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
         observe_control_volume_force,
         streaming_momentum_import,
     )
-    from .force_control_surface import (
-        ControlSurfaceForceTracker,
-        control_surface_force,
-        momentum_flux_tensor,
-        sphere_quadrature,
-        trilinear_sample,
-    )
-    from .settling_coupling import (
-        Disk,
-        DiskLatticeCoupling,
-        closure_terminal_velocity,
-        measure_added_mass,
-        momentum_ledger_probe,
-    )
-    from .settling_dispersion import (
-        fit_dispersion_law,
-        killer_test_dispersion,
-        measure_hindered_dispersion,
-        random_disk_array,
-        run_settling_column_dispersion,
-        solve_array_flow,
-    )
     from .cross_module_composition_matrix import (
         CompositionDecision,
         CompositionRequest,
@@ -1672,8 +1678,14 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
     from .cylinder_flow import CylinderFlowConfig, compute_vorticity, run_cylinder_flow
     from .cylinder_st2d1 import (
         GEOMETRY as CYLINDER_ST2D1_GEOMETRY,
+    )
+    from .cylinder_st2d1 import (
         REFERENCE as CYLINDER_ST2D1_REFERENCE,
+    )
+    from .cylinder_st2d1 import (
         compare_to_reference as compare_cylinder_st2d1_to_reference,
+    )
+    from .cylinder_st2d1 import (
         run_cylinder_st2d1,
     )
     from .d2q9 import OPPOSITE, C, W, equilibrium, macroscopic
@@ -1752,11 +1764,43 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
         solve_gamma_entropy,
     )
     from .external_open_boundary import non_equilibrium_far_field_bc_3d
+    from .finite_wing_induced_drag import (
+        VortexLattice as VortexLattice,
+    )
+    from .finite_wing_induced_drag import (
+        elliptic_twist as elliptic_twist,
+    )
+    from .finite_wing_induced_drag import (
+        run_induced_drag_study as run_induced_drag_study,
+    )
+    from .finite_wing_induced_drag import (
+        solve_lifting_line as solve_lifting_line,
+    )
+    from .finite_wing_induced_drag import (
+        tip_vortex_position_prediction as tip_vortex_position_prediction,
+    )
+    from .finite_wing_induced_drag import (
+        tip_vortex_rollup as tip_vortex_rollup,
+    )
+    from .finite_wing_induced_drag import (
+        trefftz_energy_kirchhoff as trefftz_energy_kirchhoff,
+    )
+    from .fixed_point_adjoint import (
+        fixed_point_adjoint,
+        fixed_point_residual,
+    )
     from .flat_plate_convergence import assess_flat_plate_convergence
     from .flat_plate_wall_model import (
         FlatPlateWallModelConfig,
         ittc_1957_friction_coefficient,
         run_flat_plate_wall_model,
+    )
+    from .force_control_surface import (
+        ControlSurfaceForceTracker,
+        control_surface_force,
+        momentum_flux_tensor,
+        sphere_quadrature,
+        trilinear_sample,
     )
     from .free_surface_common import (
         bubble_centroid_velocity_3d,
@@ -1789,13 +1833,20 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
         init_mass_from_fill_27,
         total_liquid_inventory_27,
     )
-    from .gpu_core_path import (
-        DistributedGPUCorePathSolver,
-        GPUCorePathConfig,
-        GPUCorePathSolver,
-        channel_analytic_velocity,
-        run_channel_case,
-        run_taylor_green_case,
+    from .fused_push_pull import (
+        FusedPushPullStepper as FusedPushPullStepper,
+    )
+    from .fused_push_pull import (
+        equilibrium_upstream as equilibrium_upstream,
+    )
+    from .fused_push_pull import (
+        tau_from_nu as tau_from_nu,
+    )
+    from .fused_push_pull import (
+        taylor_green_fields as taylor_green_fields,
+    )
+    from .fused_push_pull import (
+        tg_l2_errors as tg_l2_errors,
     )
     from .general_sim import (
         BoundaryType,
@@ -1809,6 +1860,14 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
         OutputFormat,
         PhysicsConfig,
         SolverConfig,
+    )
+    from .gpu_core_path import (
+        DistributedGPUCorePathSolver,
+        GPUCorePathConfig,
+        GPUCorePathSolver,
+        channel_analytic_velocity,
+        run_channel_case,
+        run_taylor_green_case,
     )
     from .hull_free_surface import HullFreeSurfaceConfig, run_hull_free_surface
     from .ibm import (
@@ -1838,6 +1897,14 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
         tau_from_re,
     )
     from .lbm_step import LBMStepExecutor
+    from .les_graph_unroll.selection import (
+        SelectionCase,
+        select_and_judge,
+    )
+    from .les_graph_unroll.tgv_anchor import (
+        AnchorConfig,
+        run_tgv_anchor,
+    )
     from .lid_driven_cavity import (
         GHIA_RE100,
         GHIA_RE400,
@@ -1900,6 +1967,7 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
         StaticDropletConfig,
         TwoPhaseChannelCompareConfig,
         run_free_energy_droplet,
+        run_free_energy_young_laplace_benchmark,
         run_multiphase_benchmark_suite,
         run_spinodal_decomposition,
         run_spinodal_decomposition_3d,
@@ -1918,6 +1986,14 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
         compute_obstacle_forces_27,
         compute_obstacle_moments_3d,
         wigley_hull_mask,
+    )
+    from .passive_scalar_verification import (
+        VerificationSpec,
+        discrete_aris_pipe,
+        discrete_aris_slit,
+        erf_diffusion_profile,
+        run_verification,
+        taylor_aris_ratio,
     )
     from .phasefield import (
         DoubleWellFreeEnergy,
@@ -2064,6 +2140,20 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
         rotating_wall_velocity,
         run_rotating_cylinder,
     )
+    from .rotating_frame import (
+        RotatingFrameLBM,
+        axial_uniformity,
+        centrifugal_accel,
+        coriolis_accel,
+        ekman_delta,
+        ekman_profile,
+        fit_ekman_thickness,
+        fit_power_law,
+        guo_forcing_delta,
+        lattice_scaling,
+        radial_average,
+        spiral_phase_depth,
+    )
     from .roughness import (
         apply_rough_wall_bounce_back,
         compute_rough_wall_slip_velocity,
@@ -2081,6 +2171,38 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
         open_catalog,
         run_scan_point,
         split_points,
+    )
+    from .settling_coupling import (
+        Disk,
+        DiskLatticeCoupling,
+        closure_terminal_velocity,
+        measure_added_mass,
+        momentum_ledger_probe,
+    )
+    from .settling_dispersion import (
+        fit_dispersion_law,
+        killer_test_dispersion,
+        measure_hindered_dispersion,
+        random_disk_array,
+        run_settling_column_dispersion,
+        solve_array_flow,
+    )
+    from .shape_gradient import (
+        ChannelDisk,
+        SteadySolution,
+        disk_fluid_weight,
+        drag_from_probe,
+        frozen_field_gradient,
+        initial_condition,
+        lift_from_probe,
+        make_channel,
+        poiseuille_profile,
+        poiseuille_umax,
+        rollout,
+        run_to_steady,
+        shape_gradient_through_flow,
+        step,
+        stream_periodic,
     )
     from .ship_cad import (  # noqa: I001
         ShipHullType,
@@ -2119,8 +2241,16 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
         make_sloshing_wall_mask,
         run_sloshing_tank,
     )
-    from .solver import calibrate_les_sc, collide_bgk_les
-    from .solver import collide_bgk, collide_mrt, collide_rlbm, collide_trt, correct_mass, stream
+    from .solver import (
+        calibrate_les_sc,
+        collide_bgk,
+        collide_bgk_les,
+        collide_mrt,
+        collide_rlbm,
+        collide_trt,
+        correct_mass,
+        stream,
+    )
     from .solver3d import (
         collide_bgk3d,
         collide_mrt3d,
@@ -2220,48 +2350,18 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
         surface_moment_2d,
         surface_moment_3d,
     )
-    from .rotating_frame import (
-        RotatingFrameLBM,
-        axial_uniformity,
-        centrifugal_accel,
-        coriolis_accel,
-        ekman_delta,
-        ekman_profile,
-        fit_ekman_thickness,
-        fit_power_law,
-        guo_forcing_delta,
-        lattice_scaling,
-        radial_average,
-        spiral_phase_depth,
-    )
     from .taylor_aris import (
         DispersionConfig,
         aris_dispersion_coefficient,
+        lbm_poiseuille_profile,
         poiseuille_channel_velocity,
         poiseuille_pipe_velocity,
         scalar_collide,
         scalar_equilibrium,
         scalar_stream,
+        simulate_channel_dispersion,
         taylor_aris_channel,
         taylor_aris_pipe,
-        simulate_channel_dispersion,
-        lbm_poiseuille_profile,
-    )
-    from .passive_scalar_verification import (
-        VerificationSpec,
-        discrete_aris_pipe,
-        discrete_aris_slit,
-        erf_diffusion_profile,
-        run_verification,
-        taylor_aris_ratio,
-    )
-    from .les_graph_unroll.selection import (
-        SelectionCase,
-        select_and_judge,
-    )
-    from .les_graph_unroll.tgv_anchor import (
-        AnchorConfig,
-        run_tgv_anchor,
     )
     from .thermal import (
         C_D2Q5,
@@ -2392,61 +2492,6 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
     from .zoo import load as zoo_load
     from .zoo import register as zoo_register
     from .zoo import validate as zoo_validate
-
-    from .aa_fused_push_pull import fused_push_pull_step as fused_push_pull_step
-    from .aa_fused_stream_collide import (
-        aa_fused_step as aa_fused_step,
-        separate_step as separate_step,
-        separate_stream_collide as separate_stream_collide,
-    )
-    from .aa_layout import (
-        AaLayout as AaLayout,
-        AaPopulation as AaPopulation,
-    )
-    from .adjoint import (
-        FROZEN_FIELD_VERDICT,
-        SHAPE_DERIVATIVE_ONLY,
-        adjoint_sensitivity,
-        optimization_path_eligible,
-    )
-    from .finite_wing_induced_drag import (
-        VortexLattice as VortexLattice,
-        elliptic_twist as elliptic_twist,
-        run_induced_drag_study as run_induced_drag_study,
-        solve_lifting_line as solve_lifting_line,
-        tip_vortex_position_prediction as tip_vortex_position_prediction,
-        tip_vortex_rollup as tip_vortex_rollup,
-        trefftz_energy_kirchhoff as trefftz_energy_kirchhoff,
-    )
-    from .fixed_point_adjoint import (
-        fixed_point_adjoint,
-        fixed_point_residual,
-    )
-    from .fused_push_pull import (
-        FusedPushPullStepper as FusedPushPullStepper,
-        equilibrium_upstream as equilibrium_upstream,
-        tau_from_nu as tau_from_nu,
-        taylor_green_fields as taylor_green_fields,
-        tg_l2_errors as tg_l2_errors,
-    )
-    from .multiphase_benchmarks import run_free_energy_young_laplace_benchmark
-    from .shape_gradient import (
-        ChannelDisk,
-        SteadySolution,
-        disk_fluid_weight,
-        drag_from_probe,
-        frozen_field_gradient,
-        initial_condition,
-        lift_from_probe,
-        make_channel,
-        poiseuille_profile,
-        poiseuille_umax,
-        rollout,
-        run_to_steady,
-        shape_gradient_through_flow,
-        step,
-        stream_periodic,
-    )
 
 __all__ = [
     "__version__",

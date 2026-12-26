@@ -14,7 +14,6 @@ All tests are self-contained and produce machine-readable results.
 from __future__ import annotations
 
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -24,6 +23,10 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from tensorlbm.frazil_lbm import (
+    poiseuille_analytic_profile,
+    run_powerlaw_poiseuille,
+)
 from tensorlbm.frazil_rheology import (
     DEFAULT_PHI_MAX,
     FrazilRheologyError,
@@ -33,26 +36,15 @@ from tensorlbm.frazil_rheology import (
     relative_viscosity_krieger_dougherty,
     validate_flow_index,
 )
-from tensorlbm.frazil_suspension import (
-    MU_WATER,
-    hindered_settling_velocity,
-    richardson_zaki_exponent,
-    single_particle_settling_velocity,
-    stokes_settling_velocity,
-    effective_mixture_viscosity,
-    concentration_sweep,
-)
-from tensorlbm.frazil_lbm import (
-    poiseuille_analytic_profile,
-    run_powerlaw_poiseuille,
-    run_frazil_poiseuille,
-)
 from tensorlbm.frazil_settling_lbm import (
     run_settling_column,
-    stratified_powerlaw_reference,
-    run_powerlaw_channel,
 )
-
+from tensorlbm.frazil_suspension import (
+    MU_WATER,
+    concentration_sweep,
+    effective_mixture_viscosity,
+    hindered_settling_velocity,
+)
 
 # ---------------------------------------------------------------------------
 # Criterion (a): c_v -> 0 => mu_eff -> mu_w, error < 1%

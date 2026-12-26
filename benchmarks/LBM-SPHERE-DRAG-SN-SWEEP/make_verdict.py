@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
 
 RE_ORDER = [10, 50, 100, 200, 400]
@@ -59,7 +58,7 @@ def main() -> None:
             "unit": "dimensionless",
             "value": round(ref, 6),
             "source": "Schiller & Naumann (1933) Chemie-Ing.-Tech. 5:318 Eq.(1): "
-                      "Cd=24/Re*(1+0.15*Re^0.687); cross: Clift, Grace & Weber (1978) Fig.2.4",
+            "Cd=24/Re*(1+0.15*Re^0.687); cross: Clift, Grace & Weber (1978) Fig.2.4",
         }
         cd_wet = m.get("cd_wet_node_window")
         cd_pf = m.get("cd_pressure_friction_window")
@@ -119,7 +118,8 @@ def main() -> None:
             "benchmarks/LBM-SPHERE-DRAG-SN-SWEEP/case.json",
             "benchmarks/LBM-SPHERE-DRAG-SN-SWEEP/run.py",
             "benchmarks/LBM-SPHERE-DRAG-SN-SWEEP/verdict.json",
-        ] + [os.path.relpath(p) for p in args.runs],
+        ]
+        + [os.path.relpath(p) for p in args.runs],
         "notes": "; ".join(notes) if notes else "all arms within tolerance",
     }
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)

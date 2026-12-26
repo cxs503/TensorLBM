@@ -10,7 +10,6 @@ Reads runs/added_mass_ca1_lowfreq.json and produces:
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 import matplotlib
@@ -53,20 +52,46 @@ def main() -> int:
     bars = ax.bar(x, vals, color=colors, edgecolor="k", linewidth=0.8, alpha=0.9)
 
     # 15% tolerance band around design ref
-    ax.axhspan(ref_design * (1 - tol), ref_design * (1 + tol), color="gray", alpha=0.15,
-               label="15% tolerance band (design ref 1.0)")
-    ax.axhline(ref_design, color="k", linestyle="--", linewidth=1.5,
-               label=f"Design inviscid ref C_a=1.0 (Lamb art.92)")
-    ax.axhline(ref_pot_hw, color="b", linestyle=":", linewidth=1.5,
-               label=f"Same-mask potential ref (D_halfway) = {ref_pot_hw:.4f}")
-    ax.axhline(ref_pot_area, color="g", linestyle=":", linewidth=1.5,
-               label=f"Same-mask potential ref (D_area) = {ref_pot_area:.4f}")
+    ax.axhspan(
+        ref_design * (1 - tol),
+        ref_design * (1 + tol),
+        color="gray",
+        alpha=0.15,
+        label="15% tolerance band (design ref 1.0)",
+    )
+    ax.axhline(
+        ref_design,
+        color="k",
+        linestyle="--",
+        linewidth=1.5,
+        label=f"Design inviscid ref C_a=1.0 (Lamb art.92)",
+    )
+    ax.axhline(
+        ref_pot_hw,
+        color="b",
+        linestyle=":",
+        linewidth=1.5,
+        label=f"Same-mask potential ref (D_halfway) = {ref_pot_hw:.4f}",
+    )
+    ax.axhline(
+        ref_pot_area,
+        color="g",
+        linestyle=":",
+        linewidth=1.5,
+        label=f"Same-mask potential ref (D_area) = {ref_pot_area:.4f}",
+    )
 
     for xi, v in zip(x, vals):
         err = (v - ref_design) / ref_design
         status = "PASS" if abs(err) <= tol else "FAIL"
-        ax.text(xi, v + 0.02, f"{v:.4f}\n({err * 100:+.1f}%, {status})",
-                ha="center", va="bottom", fontsize=9)
+        ax.text(
+            xi,
+            v + 0.02,
+            f"{v:.4f}\n({err * 100:+.1f}%, {status})",
+            ha="center",
+            va="bottom",
+            fontsize=9,
+        )
 
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontsize=9)

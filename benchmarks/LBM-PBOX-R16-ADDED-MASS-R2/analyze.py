@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Analyze the R2 ladder output -> verdict.json + figures (zero hand-copy)."""
-import json, base64, io, sys
+
+import base64
+import io
+import json
+import sys
 from pathlib import Path
-import numpy as np
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
@@ -49,11 +53,13 @@ verdict_obj = {
         "C_a_unbounded": ref_unbounded,
         "source": "Lamb, Hydrodynamics 6th ed. art. 92 (doublet, circular cylinder)",
         "periodic_box_same_mask": ref_pb,
-        "note": ("spec ref C_a=1.0 is the UNBOUNDED value. The same-mask periodic-box "
-                 "potential-flow reference for THIS 256x256 box is C_a=%.4f (D_halfway) / "
-                 "%.4f (D_area), i.e. the periodic-image correction is %+.2f%% / %+.2f%%. "
-                 "The spec's '~4%% within the 3%% band' claim holds only for D_area."
-                 % (ref_pb_h, ref_pb_a, 100*(ref_pb_h-1.0), 100*(ref_pb_a-1.0))),
+        "note": (
+            "spec ref C_a=1.0 is the UNBOUNDED value. The same-mask periodic-box "
+            "potential-flow reference for THIS 256x256 box is C_a=%.4f (D_halfway) / "
+            "%.4f (D_area), i.e. the periodic-image correction is %+.2f%% / %+.2f%%. "
+            "The spec's '~4%% within the 3%% band' claim holds only for D_area."
+            % (ref_pb_h, ref_pb_a, 100 * (ref_pb_h - 1.0), 100 * (ref_pb_a - 1.0))
+        ),
     },
     "got": {
         "C_a_E1_halfway_10000": ca_head,
@@ -80,9 +86,11 @@ verdict_obj = {
     },
     "tolerance": {"rel_tol": 0.03, "quantity": "C_a (10000-step run, Ladd momentum exchange)"},
     "convergence_gate": gate,
-    "repro_cmd": ("PYTHONPATH=src python3 benchmarks/LBM-PBOX-R16-ADDED-MASS-R2/run.py "
-                  "--R 16 --L 256 --steps 5000,10000,15000 --beta 10000 --threads 16 "
-                  "--out runs/pbox_r16_added_mass_r2.json"),
+    "repro_cmd": (
+        "PYTHONPATH=src python3 benchmarks/LBM-PBOX-R16-ADDED-MASS-R2/run.py "
+        "--R 16 --L 256 --steps 5000,10000,15000 --beta 10000 --threads 16 "
+        "--out runs/pbox_r16_added_mass_r2.json"
+    ),
     "artifacts": [
         "runs/pbox_r16_added_mass_r2.json",
         "benchmarks/LBM-PBOX-R16-ADDED-MASS-R2/case.json",
@@ -101,17 +109,28 @@ verdict_obj = {
         "REFERENCE-VALUE issue (periodic-image correction %+.2f%% for D_halfway exceeds the 3%% "
         "band), NOT a solver defect. The spec's claim that the periodic correction is 'within the "
         "3%% tolerance band' holds only for the D_area normalisation (%+.2f%%)."
-        % (ca_head, 100*rel_err, "PASS<=" if pass_spec else "FAIL>",
-           100*gate.get("rel_change", float("nan")), "PASS<" if pass_gate else "FAIL>",
-           ref_pb_h, ref_pb_a, 100*rel_err_pb_h, 100*rel_err_pb_a,
-           100*(ref_pb_h-1.0), 100*(ref_pb_a-1.0))
+        % (
+            ca_head,
+            100 * rel_err,
+            "PASS<=" if pass_spec else "FAIL>",
+            100 * gate.get("rel_change", float("nan")),
+            "PASS<" if pass_gate else "FAIL>",
+            ref_pb_h,
+            ref_pb_a,
+            100 * rel_err_pb_h,
+            100 * rel_err_pb_a,
+            100 * (ref_pb_h - 1.0),
+            100 * (ref_pb_a - 1.0),
+        )
     ),
 }
 
 (OUTDIR / "verdict.json").write_text(json.dumps(verdict_obj, indent=2, sort_keys=True) + "\n")
 print("verdict:", verdict)
-print("C_a(E1,halfway,10000) =", round(ca_head, 4), " rel_err_vs_1.0 =", round(100*rel_err, 2), "%")
-print("C_a(E1,halfway) vs periodic-box ref:", round(100*rel_err_pb_h, 2), "%")
+print(
+    "C_a(E1,halfway,10000) =", round(ca_head, 4), " rel_err_vs_1.0 =", round(100 * rel_err, 2), "%"
+)
+print("C_a(E1,halfway) vs periodic-box ref:", round(100 * rel_err_pb_h, 2), "%")
 print("convergence gate:", gate)
 
 # ---- figure 1: convergence ladder ----

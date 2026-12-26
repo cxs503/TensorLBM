@@ -1,5 +1,6 @@
 import pytest
 import torch
+
 from tensorlbm.gemm_step import collide_gemm, moment_matrices
 
 
@@ -12,7 +13,7 @@ def test_mixed_collision(split):
     ref = collide_gemm(f, p, m, split=split)
     actual = collide_gemm(f, p, m, split=split, backward_precision="float32")
     assert torch.equal(ref, actual)
-    dref, = torch.autograd.grad(ref, f, g)
-    dactual, = torch.autograd.grad(actual, f, g)
+    (dref,) = torch.autograd.grad(ref, f, g)
+    (dactual,) = torch.autograd.grad(actual, f, g)
     assert dactual.dtype == torch.float64
     torch.testing.assert_close(dactual, dref, rtol=1e-5, atol=1e-6)

@@ -1,16 +1,15 @@
 import torch
+
 """Regression test for LBM-PYLBM-H5-CAVITY-ARM-B.
 
 Tests that the 2D lid-driven cavity at Re=100, 65x65, 3000 steps
 produces a v-centreline RMSE within 5% of the ledger reference 0.012494.
 """
 
-import json
 import sys
 from pathlib import Path
 
 import numpy as np
-import pytest
 
 _REPO = Path(__file__).resolve().parents[2]
 _SRC = _REPO / "src"

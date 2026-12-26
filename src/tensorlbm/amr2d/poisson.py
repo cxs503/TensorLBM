@@ -20,23 +20,23 @@ from __future__ import annotations
 from typing import Optional, Tuple
 
 import numpy as np
-from scipy.fft import dstn, idstn, dst, idst
+from scipy.fft import dst, dstn, idst, idstn
 
 
 def _lap_eig_dirichlet(n: int, h: float) -> np.ndarray:
     m = np.arange(n)
-    return -4.0 * np.sin(np.pi * (m + 1) / (2.0 * (n + 1))) ** 2 / h ** 2
+    return -4.0 * np.sin(np.pi * (m + 1) / (2.0 * (n + 1))) ** 2 / h**2
 
 
 def _lap_eig_periodic(n: int, h: float) -> np.ndarray:
     k = np.arange(n)
     k = np.minimum(k, n - k)
-    return -4.0 * np.sin(np.pi * k / n) ** 2 / h ** 2
+    return -4.0 * np.sin(np.pi * k / n) ** 2 / h**2
 
 
-def psi_channel(omega: np.ndarray, h: float,
-                psi_bottom: float = 0.0,
-                psi_top: float = 1.0) -> np.ndarray:
+def psi_channel(
+    omega: np.ndarray, h: float, psi_bottom: float = 0.0, psi_top: float = 1.0
+) -> np.ndarray:
     """Periodic in ``x``, Dirichlet at the two ``y`` walls (constant values)."""
     ny, nx = omega.shape
     j = (np.arange(ny) + 0.5) / ny
@@ -53,9 +53,14 @@ def psi_channel(omega: np.ndarray, h: float,
     return c + ramp[:, None]
 
 
-def psi_rect(omega: np.ndarray, h: float,
-             bottom: np.ndarray, top: np.ndarray,
-             left: np.ndarray, right: np.ndarray) -> np.ndarray:
+def psi_rect(
+    omega: np.ndarray,
+    h: float,
+    bottom: np.ndarray,
+    top: np.ndarray,
+    left: np.ndarray,
+    right: np.ndarray,
+) -> np.ndarray:
     """Dirichlet data on all four edges of an interior block."""
     ny, nx = omega.shape
     xi = (np.arange(nx) + 0.5) / nx
@@ -73,8 +78,7 @@ def psi_rect(omega: np.ndarray, h: float,
 
     X = xi[None, :]
     Y = eta[:, None]
-    blend = ((1 - X) * (1 - Y) * c00 + X * (1 - Y) * c01
-             + (1 - X) * Y * c10 + X * Y * c11)
+    blend = (1 - X) * (1 - Y) * c00 + X * (1 - Y) * c01 + (1 - X) * Y * c10 + X * Y * c11
     # edge contributions, weighted so that the blend equals the edge data there
     blend = blend + (1 - Y) * (bl - ((1 - X) * c00 + X * c01))
     blend = blend + Y * (tr - ((1 - X) * c10 + X * c11))
@@ -90,15 +94,13 @@ def psi_rect(omega: np.ndarray, h: float,
     ext[1:-1, -1] = right
     ext[0, 0], ext[0, -1] = c00, c01
     ext[-1, 0], ext[-1, -1] = c10, c11
-    lap_b = ((ext[1:-1, :-2] + ext[1:-1, 2:] + ext[:-2, 1:-1] + ext[2:, 1:-1]
-              - 4.0 * blend) / h ** 2)
+    lap_b = (ext[1:-1, :-2] + ext[1:-1, 2:] + ext[:-2, 1:-1] + ext[2:, 1:-1] - 4.0 * blend) / h**2
 
     rhs = -omega - lap_b
     sh = dst(dst(rhs, type=1, norm="ortho", axis=0), type=1, norm="ortho", axis=1)
     lx = _lap_eig_dirichlet(nx, h)[None, :]
     ly = _lap_eig_dirichlet(ny, h)[:, None]
-    c = idst(idst(sh / (lx + ly), type=1, norm="ortho", axis=0),
-             type=1, norm="ortho", axis=1)
+    c = idst(idst(sh / (lx + ly), type=1, norm="ortho", axis=0), type=1, norm="ortho", axis=1)
     return blend + c
 
 
@@ -106,7 +108,7 @@ def psi_periodic(omega: np.ndarray, h: float) -> np.ndarray:
     """Fully periodic block; the mean of ``psi`` is set to zero."""
     ny, nx = omega.shape
     fh = np.fft.fft2(-omega)
-    lam = (_lap_eig_periodic(nx, h)[None, :] + _lap_eig_periodic(ny, h)[:, None])
+    lam = _lap_eig_periodic(nx, h)[None, :] + _lap_eig_periodic(ny, h)[:, None]
     lam = np.where(np.abs(lam) < 1e-12, 1.0, lam)
     fh[0, 0] = 0.0
     return np.fft.ifft2(fh / lam).real

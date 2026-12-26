@@ -6,12 +6,8 @@ Tests for:
 - Minimum protocol envelope
 """
 
-import math
-import numpy as np
 import pytest
 
-from tensorlbm.wave_probe_inversion.synthetic_tank import SyntheticWaveTank, SyntheticWaveConfig
-from tensorlbm.wave_probe_inversion.inversion import MultiProbeLeastSquares, fit_harmonic
 from tensorlbm.wave_probe_inversion.identifiability import IdentifiabilityScan
 
 

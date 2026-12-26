@@ -16,8 +16,10 @@ REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 
 
 def load_sweep():
-    cands = [os.path.join(REPO, "runs", "mcmp_poiseuille_sweep.json"),
-             os.path.join(HERE, "runs", "mcmp_poiseuille_sweep.json")]
+    cands = [
+        os.path.join(REPO, "runs", "mcmp_poiseuille_sweep.json"),
+        os.path.join(HERE, "runs", "mcmp_poiseuille_sweep.json"),
+    ]
     path = next(c for c in cands if os.path.exists(c))
     with open(path) as fh:
         return json.load(fh)
@@ -61,17 +63,17 @@ def main():
         eQ = c["rel_error_Q_vs_hmeas"]
         eU = c["rel_error_umax_vs_hmeas"]
         err_lines.append(
-            f"- M={c['M']:g}, f={c['f']:g}: Q_total err {eQ:+.2%} (<3%: {'yes' if abs(eQ)<0.03 else 'no'}), "
-            f"u_max err {eU:+.2%} (<3%: {'yes' if abs(eU)<0.03 else 'no'})"
+            f"- M={c['M']:g}, f={c['f']:g}: Q_total err {eQ:+.2%} (<3%: {'yes' if abs(eQ) < 0.03 else 'no'}), "
+            f"u_max err {eU:+.2%} (<3%: {'yes' if abs(eU) < 0.03 else 'no'})"
         )
     err_block = "\n".join(err_lines)
 
     md = f"""# {V} — MCMP two-layer stratified Poiseuille vs Huang-Krafcyk-Luo 2011 analytic
 
 **Headline: {V}** — 6/6 cells (M∈{{1,3,5}} × f∈{{0.5,0.25}}) pass the pre-declared 10% gate on
-mixture flow rate Q_total (max |err| = {max(abs(c['rel_error_Q_vs_hmeas']) for c in cells):.2%});
+mixture flow rate Q_total (max |err| = {max(abs(c["rel_error_Q_vs_hmeas"]) for c in cells):.2%});
 caveats: interface drifts ~38% (rel) from its design position at f=0.25, and spurious currents
-S/u_max = {min(c['spurious_ratio'] for c in cells):.2f}–{max(c['spurious_ratio'] for c in cells):.2f} (≫0.005, informational).
+S/u_max = {min(c["spurious_ratio"] for c in cells):.2f}–{max(c["spurious_ratio"] for c in cells):.2f} (≫0.005, informational).
 
 ## ① 案例介绍（物理背景 / 几何 / 参数）
 
@@ -85,14 +87,14 @@ x 周期（nx=4）。初值 tanh 界面（width=3），重相在下。
 
 | 参数 | 值 |
 |---|---|
-| H (有效通道高) | {cfg['H']:g} |
-| M (粘度比) | {', '.join(f'{m:g}' for m in cfg['M'])} |
-| f (界面位置/H) | {', '.join(f'{x:g}' for x in cfg['f'])} |
-| G_x | {cfg['G_x']:g} |
-| G_12 (SC 耦合) | {cfg['G_12']:g} |
-| steps | {cfg['steps']:g} |
-| tau_lower / nu_lower | {cfg['tau_lower']:g} / 0.166667 |
-| rho_heavy / rho_light | {cfg['rho_heavy']:g} / {cfg['rho_light']:g} |
+| H (有效通道高) | {cfg["H"]:g} |
+| M (粘度比) | {", ".join(f"{m:g}" for m in cfg["M"])} |
+| f (界面位置/H) | {", ".join(f"{x:g}" for x in cfg["f"])} |
+| G_x | {cfg["G_x"]:g} |
+| G_12 (SC 耦合) | {cfg["G_12"]:g} |
+| steps | {cfg["steps"]:g} |
+| tau_lower / nu_lower | {cfg["tau_lower"]:g} / 0.166667 |
+| rho_heavy / rho_light | {cfg["rho_heavy"]:g} / {cfg["rho_light"]:g} |
 | 碰撞 / 力格式 / 壁面 | BGK / guo / mirror |
 | u_eq | viscous（已验证最优配置，见 docs/MCMP_STRATIFIED_POISEUILLE_SPEC.md C4）|
 
@@ -100,7 +102,7 @@ x 周期（nx=4）。初值 tanh 界面（width=3），重相在下。
 
 复用 TensorLBM 已验证基础设施（不另起炉灶）：`run_sweep.py::run_case`
 （collide_sc_two_component + stream + post-streaming bounce-back）+ `analytic.py` 参考解。
-一键复现：`{verdict['repro_cmd']}`。
+一键复现：`{verdict["repro_cmd"]}`。
 
 关键设置：u_eq=viscous + force_scheme=guo（已验证返修配置）+ wall_mode=mirror（中性润湿，
 无壁面伪力）。参考解在**每个 cell 的稳态界面位置 h_meas** 处求值（两层闭式解是界面位置的
@@ -153,28 +155,40 @@ x 周期（nx=4）。初值 tanh 界面（width=3），重相在下。
 
     report = {
         "title": f"{V} — MCMP two-layer stratified Poiseuille vs Huang-Krafcyk-Luo 2011 analytic (m35083)",
-        "summary": (f"{V}: 6/6 cells pass 10% Q_total gate (max err "
-                    f"{max(abs(c['rel_error_Q_vs_hmeas']) for c in cells):.2%}); interface drifts ~38% at f=0.25; "
-                    f"spurious S/u_max 0.26-0.73 (informational)."),
+        "summary": (
+            f"{V}: 6/6 cells pass 10% Q_total gate (max err "
+            f"{max(abs(c['rel_error_Q_vs_hmeas']) for c in cells):.2%}); interface drifts ~38% at f=0.25; "
+            f"spurious S/u_max 0.26-0.73 (informational)."
+        ),
         "scenario_key": "LBM-MCMP-POISEUILLE-2LAYER-REF",
         "mission_id": 35083,
         "tags": ["TensorLBM", "MCMP", "Poiseuille", "two-phase", "benchmark", "verification"],
         "markdown": md,
         "figures": [
-            {"name": "fig1_profiles.png",
-             "caption": "u(y) 剖面：TensorLBM MCMP 模拟 vs 两层解析解（M=1/3/5, f=0.5），ref 在 h_meas 处求值",
-             "png_base64": b64("fig1_profiles.png")},
-            {"name": "fig2_qtotal.png",
-             "caption": "Q_total 模拟 vs 解析参考（6 cell），10% 验收门；标注各 cell 误差与 PASS/FAIL",
-             "png_base64": b64("fig2_qtotal.png")},
-            {"name": "fig3_field.png",
-             "caption": "速度场云图（M=3, f=0.5，x 周期均匀）+ 剖面叠加对照",
-             "png_base64": b64("fig3_field.png")},
+            {
+                "name": "fig1_profiles.png",
+                "caption": "u(y) 剖面：TensorLBM MCMP 模拟 vs 两层解析解（M=1/3/5, f=0.5），ref 在 h_meas 处求值",
+                "png_base64": b64("fig1_profiles.png"),
+            },
+            {
+                "name": "fig2_qtotal.png",
+                "caption": "Q_total 模拟 vs 解析参考（6 cell），10% 验收门；标注各 cell 误差与 PASS/FAIL",
+                "png_base64": b64("fig2_qtotal.png"),
+            },
+            {
+                "name": "fig3_field.png",
+                "caption": "速度场云图（M=3, f=0.5，x 周期均匀）+ 剖面叠加对照",
+                "png_base64": b64("fig3_field.png"),
+            },
         ],
     }
     with open("/tmp/report.json", "w") as fh:
         json.dump(report, fh)
-    print("report written to /tmp/report.json, size", os.path.getsize("/tmp/report.json") // 1024, "KB")
+    print(
+        "report written to /tmp/report.json, size",
+        os.path.getsize("/tmp/report.json") // 1024,
+        "KB",
+    )
     print("verdict:", V)
 
 

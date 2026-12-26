@@ -12,50 +12,42 @@ Validates all acceptance criteria from p84w3-n07:
 
 from __future__ import annotations
 
-import math
-import os
 import json
+import math
 from pathlib import Path
 
-import numpy as np
-import pytest
 import matplotlib
+import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from tensorlbm.sediment_transport import (
-    # Core
-    D2Q9ScalarLBM,
-    SedimentTransportConfig,
-    SedimentTransportResult,
-    # Physics
-    shields_parameter,
-    critical_shields,
-    bed_load_flux_mpm,
-    settling_velocity,
-    rouse_profile,
-    rouse_number,
-    friction_velocity,
-    exner_step,
-    # Validation
-    compute_rouse_rms_error,
-    check_steady_equilibrium,
-    compute_sand_wave_speed,
-    check_mass_conservation,
-    negative_control_no_flow,
-    # Runners
-    run_rouse_validation,
-    run_steady_equilibrium,
-    run_sand_wave_migration,
-    run_engineering_scenario,
-    run_sediment_transport_1d,
     # Constants
     GRAVITY,
-    RHO_WATER,
-    RHO_SEDIMENT,
     KARMAN,
-    THETA_C_DEFAULT,
+    RHO_SEDIMENT,
+    RHO_WATER,
+    D2Q9ScalarLBM,
+    SedimentTransportConfig,
+    bed_load_flux_mpm,
+    check_mass_conservation,
+    compute_sand_wave_speed,
+    critical_shields,
+    exner_step,
+    friction_velocity,
+    negative_control_no_flow,
+    rouse_number,
+    rouse_profile,
+    run_engineering_scenario,
+    # Runners
+    run_rouse_validation,
+    run_sand_wave_migration,
+    run_sediment_transport_1d,
+    run_steady_equilibrium,
+    settling_velocity,
+    # Physics
+    shields_parameter,
 )
 
 # Output directory for figures

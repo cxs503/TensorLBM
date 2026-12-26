@@ -1,9 +1,17 @@
 """Run from repository root: PYTHONPATH=src python examples/suboff_mixed_ad.py --device cuda --L 40 --steps 10."""
+
 import argparse
 import json
 import time
+
 import torch
-from tensorlbm.suboff_ad import SuboffAdConfig, SuboffAdGeometry, suboff_bare_hull_rollout, suboff_drag_loss
+
+from tensorlbm.suboff_ad import (
+    SuboffAdConfig,
+    SuboffAdGeometry,
+    suboff_bare_hull_rollout,
+    suboff_drag_loss,
+)
 
 
 def main():
@@ -18,14 +26,22 @@ def main():
     a = p.parse_args()
     torch.backends.cuda.matmul.allow_tf32 = a.tf32
     cuda = torch.device(a.device).type == "cuda"
+
     def sync():
         if cuda:
             torch.cuda.synchronize(a.device)
+
     baseline = None
     for mode in a.modes.split(","):
-        cfg = SuboffAdConfig(L=a.L, n_steps=a.steps, re=a.re, device=a.device,
-                             dtype="float64", backward_precision=mode,
-                             checkpoint=not a.no_checkpoint)
+        cfg = SuboffAdConfig(
+            L=a.L,
+            n_steps=a.steps,
+            re=a.re,
+            device=a.device,
+            dtype="float64",
+            backward_precision=mode,
+            checkpoint=not a.no_checkpoint,
+        )
         geom = SuboffAdGeometry(cfg.grid, cfg.mults, device=cfg.device, dtype=cfg.dt)
         if cuda:
             torch.cuda.reset_peak_memory_stats(a.device)
@@ -45,14 +61,27 @@ def main():
             raise RuntimeError("nonfinite result")
         if mode == "float64":
             baseline = (cd, grad)
-        result = dict(mode=mode, L=a.L, steps=a.steps, re=a.re, tau=cfg.tau,
-                      device=a.device, torch_version=torch.__version__, tf32=a.tf32,
-                      checkpoint=cfg.checkpoint, cd=cd, shape_gradient=grad,
-                      forward_s=forward, backward_s=backward,
-                      peak_bytes=torch.cuda.max_memory_allocated(a.device) if cuda else None)
+        result = dict(
+            mode=mode,
+            L=a.L,
+            steps=a.steps,
+            re=a.re,
+            tau=cfg.tau,
+            device=a.device,
+            torch_version=torch.__version__,
+            tf32=a.tf32,
+            checkpoint=cfg.checkpoint,
+            cd=cd,
+            shape_gradient=grad,
+            forward_s=forward,
+            backward_s=backward,
+            peak_bytes=torch.cuda.max_memory_allocated(a.device) if cuda else None,
+        )
         if baseline is not None:
-            result.update(cd_abs_error=abs(cd-baseline[0]),
-                          gradient_relative_error=abs(grad-baseline[1])/max(abs(baseline[1]), 1e-30))
+            result.update(
+                cd_abs_error=abs(cd - baseline[0]),
+                gradient_relative_error=abs(grad - baseline[1]) / max(abs(baseline[1]), 1e-30),
+            )
         print(json.dumps(result), flush=True)
         del run, loss, geom
 

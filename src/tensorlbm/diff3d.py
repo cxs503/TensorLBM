@@ -85,14 +85,28 @@ from typing import Callable, Dict
 import torch
 
 from ._lattice3d_primitives import stream_permute
-from .d3q19 import C as _C, W_EXACT64 as _W
+from .d3q19 import W_EXACT64 as _W
+from .d3q19 import C as _C
 
 __all__ = [
-    "CS2", "constants", "feq3d", "macro3d", "collide_bgk3d", "stream3d",
-    "step3d", "abc_initial", "kinetic_energy", "field_l2_loss", "state_bytes",
-    "memory_model_bytes", "GradResult", "checkpointed_gradient",
-    "full_bptt_gradient", "finite_difference_gradient",
-    "analytic_decay_gradient", "recover_tau",
+    "CS2",
+    "constants",
+    "feq3d",
+    "macro3d",
+    "collide_bgk3d",
+    "stream3d",
+    "step3d",
+    "abc_initial",
+    "kinetic_energy",
+    "field_l2_loss",
+    "state_bytes",
+    "memory_model_bytes",
+    "GradResult",
+    "checkpointed_gradient",
+    "full_bptt_gradient",
+    "finite_difference_gradient",
+    "analytic_decay_gradient",
+    "recover_tau",
 ]
 
 CS2 = 1.0 / 3.0
@@ -117,12 +131,17 @@ def constants(device=None, dtype=torch.float64):
 
 def feq3d(rho, ux, uy, uz, c, w):
     """D3Q19 equilibrium (second order in u), shape ``(19, nz, ny, nx)``."""
-    cu = (c[:, 0].view(-1, 1, 1, 1) * ux.unsqueeze(0)
-          + c[:, 1].view(-1, 1, 1, 1) * uy.unsqueeze(0)
-          + c[:, 2].view(-1, 1, 1, 1) * uz.unsqueeze(0))
+    cu = (
+        c[:, 0].view(-1, 1, 1, 1) * ux.unsqueeze(0)
+        + c[:, 1].view(-1, 1, 1, 1) * uy.unsqueeze(0)
+        + c[:, 2].view(-1, 1, 1, 1) * uz.unsqueeze(0)
+    )
     u2 = ux * ux + uy * uy + uz * uz
-    return w.view(-1, 1, 1, 1) * rho.unsqueeze(0) * (
-        1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * u2.unsqueeze(0))
+    return (
+        w.view(-1, 1, 1, 1)
+        * rho.unsqueeze(0)
+        * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * u2.unsqueeze(0))
+    )
 
 
 def macro3d(f, c):
@@ -156,8 +175,7 @@ def step3d(f, tau, c, w):
     return stream3d(collide_bgk3d(f, tau, c, w), c)
 
 
-def abc_initial(n, amp=0.05, eps=0.5, dtype=torch.float64, device=None,
-                rho0=1.0):
+def abc_initial(n, amp=0.05, eps=0.5, dtype=torch.float64, device=None, rho0=1.0):
     """Arnold–Beltrami–Childress initial condition on an ``n^3`` periodic box.
 
     ``u = A (sin z + cos y, sin x + cos z, cos x + sin y)`` at
@@ -254,10 +272,17 @@ def _forward_no_grad(f0, tau, steps, c, w):
     return f
 
 
-def checkpointed_gradient(f0, tau, steps, loss_fn: Callable = kinetic_energy,
-                          segment: int = 1, dtype=torch.float64, device=None,
-                          ckpt_dir: str | None = None,
-                          want_grad_f0: bool = True) -> GradResult:
+def checkpointed_gradient(
+    f0,
+    tau,
+    steps,
+    loss_fn: Callable = kinetic_energy,
+    segment: int = 1,
+    dtype=torch.float64,
+    device=None,
+    ckpt_dir: str | None = None,
+    want_grad_f0: bool = True,
+) -> GradResult:
     """Reverse-mode gradient through ``steps`` D3Q19 steps with disk checkpoints.
 
     Peak RAM is independent of ``steps`` (see :func:`memory_model_bytes`).
@@ -306,8 +331,9 @@ def checkpointed_gradient(f0, tau, steps, loss_fn: Callable = kinetic_energy,
     # ---- reverse sweep, newest segment first -------------------------------
     for b in reversed(bounds):
         e = min(b + segment, steps)
-        ck = torch.load(os.path.join(ckpt_dir, f"ck_{b:07d}.pt"),
-                        weights_only=True).to(dtype=dtype, device=device)
+        ck = torch.load(os.path.join(ckpt_dir, f"ck_{b:07d}.pt"), weights_only=True).to(
+            dtype=dtype, device=device
+        )
         seg_states = [ck]
         with torch.no_grad():
             cur = ck
@@ -319,8 +345,7 @@ def checkpointed_gradient(f0, tau, steps, loss_fn: Callable = kinetic_energy,
             f_n = seg_states[k].detach().clone().requires_grad_(True)
             tau_leaf = _leaf(tau, dtype, device)
             f_next = step3d(f_n, tau_leaf, c, w)
-            g_f, g_tau = torch.autograd.grad(f_next, (f_n, tau_leaf),
-                                             grad_outputs=lam)
+            g_f, g_tau = torch.autograd.grad(f_next, (f_n, tau_leaf), grad_outputs=lam)
             grad_tau = grad_tau + g_tau.detach()
             lam = g_f.detach()
         if b == 0 and want_grad_f0:
@@ -337,10 +362,16 @@ def checkpointed_gradient(f0, tau, steps, loss_fn: Callable = kinetic_energy,
         shutil.rmtree(ckpt_dir, ignore_errors=True)
 
     res = GradResult(
-        value=float(value), grad={"tau": float(grad_tau)}, steps=steps,
-        segment=segment, seconds=seconds,
-        dtype=str(dtype).replace("torch.", ""), grid=n,
-        checkpoints=len(bounds), mode="checkpointed", n_forward_steps=n_fwd,
+        value=float(value),
+        grad={"tau": float(grad_tau)},
+        steps=steps,
+        segment=segment,
+        seconds=seconds,
+        dtype=str(dtype).replace("torch.", ""),
+        grid=n,
+        checkpoints=len(bounds),
+        mode="checkpointed",
+        n_forward_steps=n_fwd,
         bytes_model=float(memory_model_bytes(n, segment, dtype)),
     )
     if grad_f0 is not None:
@@ -348,8 +379,9 @@ def checkpointed_gradient(f0, tau, steps, loss_fn: Callable = kinetic_energy,
     return res
 
 
-def full_bptt_gradient(f0, tau, steps, loss_fn: Callable = kinetic_energy,
-                       dtype=torch.float64, device=None) -> GradResult:
+def full_bptt_gradient(
+    f0, tau, steps, loss_fn: Callable = kinetic_energy, dtype=torch.float64, device=None
+) -> GradResult:
     """Store-everything reverse mode (``O(steps)`` memory) — internal reference."""
     device = device if device is not None else f0.device
     dtype = dtype if dtype is not None else f0.dtype
@@ -363,17 +395,30 @@ def full_bptt_gradient(f0, tau, steps, loss_fn: Callable = kinetic_energy,
     value = loss_fn(f)
     g_tau = torch.autograd.grad(value, tau_leaf)[0]
     return GradResult(
-        value=float(value), grad={"tau": float(g_tau)}, steps=steps,
-        segment=steps, seconds=time.perf_counter() - t_start,
-        dtype=str(dtype).replace("torch.", ""), grid=int(f0.shape[-1]),
-        checkpoints=steps, mode="full_bptt", n_forward_steps=steps,
+        value=float(value),
+        grad={"tau": float(g_tau)},
+        steps=steps,
+        segment=steps,
+        seconds=time.perf_counter() - t_start,
+        dtype=str(dtype).replace("torch.", ""),
+        grid=int(f0.shape[-1]),
+        checkpoints=steps,
+        mode="full_bptt",
+        n_forward_steps=steps,
         bytes_model=float(state_bytes(f0.shape[-1], dtype) * (steps + 2)),
     )
 
 
-def finite_difference_gradient(f0, tau, steps, loss_fn: Callable = kinetic_energy,
-                               h: float = 1e-4, richardson: bool = True,
-                               dtype=torch.float64, device=None) -> GradResult:
+def finite_difference_gradient(
+    f0,
+    tau,
+    steps,
+    loss_fn: Callable = kinetic_energy,
+    h: float = 1e-4,
+    richardson: bool = True,
+    dtype=torch.float64,
+    device=None,
+) -> GradResult:
     """Central-difference gradient — independent of the autograd path.
 
     With ``richardson`` the 4-point extrapolant is returned, cancelling the
@@ -406,17 +451,22 @@ def finite_difference_gradient(f0, tau, steps, loss_fn: Callable = kinetic_energ
         value = 0.5 * (jp1 + jm1)
         nfwd = 2 * steps
     return GradResult(
-        value=value, grad={"tau": grad}, steps=steps, segment=0,
+        value=value,
+        grad={"tau": grad},
+        steps=steps,
+        segment=0,
         seconds=time.perf_counter() - t_start,
-        dtype=str(dtype).replace("torch.", ""), grid=int(f0.shape[-1]),
+        dtype=str(dtype).replace("torch.", ""),
+        grid=int(f0.shape[-1]),
         checkpoints=0,
         mode="richardson_fd" if richardson else "central_fd",
         n_forward_steps=nfwd,
     )
 
 
-def analytic_decay_gradient(n: int, tau: float, steps: int, amp: float = 0.05,
-                            j_value: float | None = None) -> Dict[str, float]:
+def analytic_decay_gradient(
+    n: int, tau: float, steps: int, amp: float = 0.05, j_value: float | None = None
+) -> Dict[str, float]:
     """Continuum anchor: ``dJ/dtau`` for the ABC decay with ``J = 1/2 sum |u|^2``.
 
     ``dJ/dtau = -(2/3) k^2 T J``, ``k = 2 pi / n``.  With ``j_value=None`` the
@@ -425,15 +475,26 @@ def analytic_decay_gradient(n: int, tau: float, steps: int, amp: float = 0.05,
     """
     k = 2.0 * math.pi / n
     if j_value is None:
-        j0 = 1.5 * (n ** 3) * amp * amp
+        j0 = 1.5 * (n**3) * amp * amp
         j_value = j0 * math.exp(-2.0 * k * k * steps * (tau - 0.5) / 3.0)
-    return {"j": float(j_value),
-            "dJ_dtau": float(-(2.0 / 3.0) * k * k * steps * j_value)}
+    return {"j": float(j_value), "dJ_dtau": float(-(2.0 / 3.0) * k * k * steps * j_value)}
 
 
-def recover_tau(f0, f_obs, steps, tau0=0.62, lr=0.02, iters=40, segment=4,
-                dtype=torch.float64, device=None, beta1=0.9, beta2=0.999,
-                eps=1e-12, lr_floor_frac=0.05):
+def recover_tau(
+    f0,
+    f_obs,
+    steps,
+    tau0=0.62,
+    lr=0.02,
+    iters=40,
+    segment=4,
+    dtype=torch.float64,
+    device=None,
+    beta1=0.9,
+    beta2=0.999,
+    eps=1e-12,
+    lr_floor_frac=0.05,
+):
     """Real inversion loop: recover ``tau`` from a terminal population snapshot.
 
     ``f_obs`` is the population field at ``t = steps`` produced with the hidden
@@ -463,23 +524,41 @@ def recover_tau(f0, f_obs, steps, tau0=0.62, lr=0.02, iters=40, segment=4,
     best_loss = float("inf")
     best_tau = tau_k
     for it in range(iters):
-        res = checkpointed_gradient(f0, tau_k, steps, loss_fn=loss_fn,
-                                    segment=segment, dtype=dtype, device=device,
-                                    want_grad_f0=False)
+        res = checkpointed_gradient(
+            f0,
+            tau_k,
+            steps,
+            loss_fn=loss_fn,
+            segment=segment,
+            dtype=dtype,
+            device=device,
+            want_grad_f0=False,
+        )
         g = res.grad["tau"]
         m = beta1 * m + (1.0 - beta1) * g
         v = beta2 * v + (1.0 - beta2) * g * g
         m_hat = m / (1.0 - beta1 ** (it + 1))
         v_hat = v / (1.0 - beta2 ** (it + 1))
-        eta = lr * (lr_floor_frac + (1.0 - lr_floor_frac)
-                    * 0.5 * (1.0 + math.cos(math.pi * it / max(iters - 1, 1))))
+        eta = lr * (
+            lr_floor_frac
+            + (1.0 - lr_floor_frac) * 0.5 * (1.0 + math.cos(math.pi * it / max(iters - 1, 1)))
+        )
         step = eta * m_hat / (math.sqrt(v_hat) + eps)
         tau_new = min(max(tau_k - step, 0.5005), 5.0)
         if res.value < best_loss:
             best_loss, best_tau = res.value, tau_k
-        history.append({"iter": it, "tau": tau_k, "loss": res.value,
-                        "dL_dtau": g, "eta": eta, "d_tau": tau_new - tau_k,
-                        "best_tau": best_tau, "best_loss": best_loss})
+        history.append(
+            {
+                "iter": it,
+                "tau": tau_k,
+                "loss": res.value,
+                "dL_dtau": g,
+                "eta": eta,
+                "d_tau": tau_new - tau_k,
+                "best_tau": best_tau,
+                "best_loss": best_loss,
+            }
+        )
         if abs(tau_new - tau_k) < 1e-14:
             break
         tau_k = tau_new

@@ -1,4 +1,5 @@
 """Layout-independent boundary arithmetic on gathered cut links."""
+
 import torch
 
 
@@ -10,8 +11,9 @@ def bfl_stationary_links(q, outgoing, upstream, opposite, upstream_solid):
     """
     near = 2.0 * q * outgoing + (1.0 - 2.0 * q) * upstream
     far = (1.0 / (2.0 * q)) * outgoing + ((2.0 * q - 1.0) / (2.0 * q)) * opposite
-    return torch.where((q < 0.5) & ~upstream_solid, near,
-                       torch.where(upstream_solid, outgoing, far))
+    return torch.where(
+        (q < 0.5) & ~upstream_solid, near, torch.where(upstream_solid, outgoing, far)
+    )
 
 
 def bfl_interpolate(q, outgoing, upstream, opposite, near_mask, far_mask, *, reciprocal=False):

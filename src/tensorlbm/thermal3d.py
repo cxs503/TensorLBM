@@ -268,14 +268,14 @@ def _apply_temperature_boundaries_3d(
     # For half-way bounce-back, reflect the wall's OWN outgoing distribution
     # back to the wall. The wrapped values ARE the wall's own outgoing
     # distributions (just at the opposite wall location due to periodicity).
-    refl_y0 = g[4, :, -1, :].clone()   # q4 leaving y=0, wrapped to y=ny-1
-    refl_yn = g[3, :, 0, :].clone()    # q3 leaving y=ny-1, wrapped to y=0
-    refl_z0 = g[6, :, :, -1].clone()   # q6 leaving z=0, wrapped to z=nz-1
-    refl_zn = g[5, :, :, 0].clone()    # q5 leaving z=nz-1, wrapped to z=0
+    refl_y0 = g[4, :, -1, :].clone()  # q4 leaving y=0, wrapped to y=ny-1
+    refl_yn = g[3, :, 0, :].clone()  # q3 leaving y=ny-1, wrapped to y=0
+    refl_z0 = g[6, :, :, -1].clone()  # q6 leaving z=0, wrapped to z=nz-1
+    refl_zn = g[5, :, :, 0].clone()  # q5 leaving z=nz-1, wrapped to z=0
 
-    g[3, :, 0, :] = refl_y0   # Reflect y=0 outgoing back to y=0
+    g[3, :, 0, :] = refl_y0  # Reflect y=0 outgoing back to y=0
     g[4, :, -1, :] = refl_yn  # Reflect y=ny-1 outgoing back to y=ny-1
-    g[5, :, :, 0] = refl_z0   # Reflect z=0 outgoing back to z=0
+    g[5, :, :, 0] = refl_z0  # Reflect z=0 outgoing back to z=0
     g[6, :, :, -1] = refl_zn  # Reflect z=nz-1 outgoing back to z=nz-1
 
     # STEP 2: Compute NEQ from the POST-bounce-back field

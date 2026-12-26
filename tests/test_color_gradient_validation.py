@@ -4,11 +4,8 @@ Covers C1-C7 acceptance criteria for campaign node p246w2b-n07.
 """
 
 import json
-import math
-from pathlib import Path
 
 import pytest
-import torch
 
 from tensorlbm.verification.color_gradient_validation import (
     DamBreakConfig,
@@ -58,7 +55,9 @@ class TestHydrostatic:
     def test_pressure_gradient_error(self, device):
         cfg = HydrostaticConfig(device=device)
         result = run_hydrostatic(cfg)
-        assert result["passed"], f"Pressure gradient error {result['pressure_gradient_error_pct']:.2f}% exceeds 2%"
+        assert result["passed"], (
+            f"Pressure gradient error {result['pressure_gradient_error_pct']:.2f}% exceeds 2%"
+        )
         assert result["pressure_gradient_error_pct"] <= 2.0
 
 
@@ -68,7 +67,9 @@ class TestWaveDispersion:
     def test_dispersion_error(self, device):
         cfg = WaveDispersionConfig(device=device)
         result = run_wave_dispersion(cfg)
-        assert result["passed"], f"Dispersion error {result['dispersion_error_pct']:.2f}% exceeds 3%"
+        assert result["passed"], (
+            f"Dispersion error {result['dispersion_error_pct']:.2f}% exceeds 3%"
+        )
         assert result["dispersion_error_pct"] <= 3.0
 
 
@@ -78,7 +79,9 @@ class TestInterfaceThickness:
     def test_thickness_within_limit(self, device):
         cfg = InterfaceThicknessConfig(device=device)
         result = run_interface_thickness(cfg)
-        assert result["passed"], f"Interface thickness {result['thickness_cells']:.2f}Δx exceeds 5Δx"
+        assert result["passed"], (
+            f"Interface thickness {result['thickness_cells']:.2f}Δx exceeds 5Δx"
+        )
         assert result["thickness_cells"] <= 5.0
 
 
@@ -88,7 +91,9 @@ class TestLaplacePressure:
     def test_laplace_error(self, device):
         cfg = LaplacePressureConfig(device=device)
         result = run_laplace_pressure(cfg)
-        assert result["passed"], f"Laplace pressure error {result['pressure_error_pct']:.2f}% exceeds 5%"
+        assert result["passed"], (
+            f"Laplace pressure error {result['pressure_error_pct']:.2f}% exceeds 5%"
+        )
         assert result["pressure_error_pct"] <= 5.0
 
 

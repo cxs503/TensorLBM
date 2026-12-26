@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import json
 import math
-import os
 import sys
 import time
 from pathlib import Path
@@ -28,30 +27,22 @@ import torch
 # Ensure src is on path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
-from tensorlbm.multiphase_thermodynamic import (
-    VDWEOS,
-    CSEOS,
-    MaxwellCoexistence,
-    maxwell_construction,
-    maxwell_vdw,
-    maxwell_cs,
-    scmp_mechanical_pressure,
-)
+from tensorlbm.multiphase import psi_exp
 from tensorlbm.multiphase_simulation import (
-    init_uniform,
     init_droplet,
     init_phase_separation,
-    simulate_scmp,
-    collide_scmp,
-    stream_d2q9,
-    scmp_force,
+    init_uniform,
+    measure_density_std,
     measure_droplet_pressure,
     measure_max_velocity,
-    measure_density_std,
+    simulate_scmp,
 )
-from tensorlbm.multiphase import psi_exp, psi_linear
-from tensorlbm.d2q9 import equilibrium, macroscopic
-
+from tensorlbm.multiphase_thermodynamic import (
+    CSEOS,
+    VDWEOS,
+    MaxwellCoexistence,
+    maxwell_vdw,
+)
 
 # ============================================================================
 # C1: Maxwell solver self-check

@@ -298,17 +298,13 @@ def main() -> int:
         f"vs design  err = {ca['err_pct_E2_input']:+.2f}%  "
         f"{'PASS' if ca['pass_E2_input'] else 'FAIL'}   [R2 headline]"
     )
-    print(
-        f"  vs verified combined  rel_err = {ca['CA_E2_input_vs_verified'] * 100:+.2f}%"
-    )
+    print(f"  vs verified combined  rel_err = {ca['CA_E2_input_vs_verified'] * 100:+.2f}%")
     print(
         f"C_a (E1, D_input)  = {ca['CA_E1_input']:.4f}  "
         f"vs design  err = {ca['err_pct_E1_input']:+.2f}%  "
         f"{'PASS' if ca['pass_E1_input'] else 'FAIL'}   [cross-check]"
     )
-    print(
-        f"  vs verified combined  rel_err = {ca['CA_E1_input_vs_verified'] * 100:+.2f}%"
-    )
+    print(f"  vs verified combined  rel_err = {ca['CA_E1_input_vs_verified'] * 100:+.2f}%")
     print(
         f"C_a (E2, D_halfway) = {ca['CA_E2_halfway']:.4f}  "
         f"vs design  err = {ca['err_pct_E2_halfway']:+.2f}%  "

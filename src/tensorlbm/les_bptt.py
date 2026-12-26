@@ -60,7 +60,7 @@ from typing import Iterable, Sequence
 import torch
 import torch.nn.functional as F
 
-from .d2q9 import C, OPPOSITE, W_EXACT, macroscopic
+from .d2q9 import OPPOSITE, W_EXACT, C, macroscopic
 from .d2q9 import equilibrium as shared_equilibrium
 
 __all__ = [
@@ -96,12 +96,7 @@ D2Q9_OPP = OPPOSITE.clone()
 # E_i = (|c_ix| + |c_iy|)^2 for the D2Q9 set: 0,1,1,1,1,4,4,4,4).
 D2Q9_EEK = torch.tensor(
     [
-        sum(
-            abs(c[n]) * abs(c[m])
-            for n in range(3)
-            for m in range(3)
-            for c in ((cx, cy, 0),)
-        )
+        sum(abs(c[n]) * abs(c[m]) for n in range(3) for m in range(3) for c in ((cx, cy, 0),))
         for cx, cy in _C_LIST
     ],
     dtype=torch.float64,
@@ -300,8 +295,13 @@ def calibrate_les_parameter(
     n_steps = len(target_vel)
     if method == "gradient_root":
         return _calibrate_by_gradient_root(
-            target_vel, f0, tau0=tau0, sc_init=sc_init, boundary=boundary,
-            les=les, maxiter=iters,
+            target_vel,
+            f0,
+            tau0=tau0,
+            sc_init=sc_init,
+            boundary=boundary,
+            les=les,
+            maxiter=iters,
         )
     if method != "adam":
         raise ValueError(f"unknown method {method!r}")
@@ -318,7 +318,9 @@ def calibrate_les_parameter(
         loss.backward()
         hist["sc_history"].append(float(torch.exp(log_sc).detach()))
         hist["loss_history"].append(float(loss.detach()))
-        hist["grad_history"].append(float(log_sc.grad.detach()) if log_sc.grad is not None else float("nan"))
+        hist["grad_history"].append(
+            float(log_sc.grad.detach()) if log_sc.grad is not None else float("nan")
+        )
         opt.step()
         sched.step()
         if float(loss.detach()) < threshold:
@@ -376,6 +378,7 @@ def fundamental_amplitude(f: torch.Tensor) -> torch.Tensor:
 def profile_amplitude(f: torch.Tensor) -> float:
     """Scalar convenience wrapper (batch of one)."""
     return float(fundamental_amplitude(f)[0])
+
 
 # --------------------------------------------------------------------------
 # Taylor-Green vortex anchor (analytic linear-regime decay)
@@ -457,9 +460,7 @@ def _calibrate_by_gradient_root(
 
     def dldsc(val: float) -> float:
         sc = torch.tensor(val, dtype=f0.dtype, requires_grad=True)
-        states = unroll(
-            f0, len(target_vel), tau0=tau0, sc=sc, boundary=boundary, les=les
-        )
+        states = unroll(f0, len(target_vel), tau0=tau0, sc=sc, boundary=boundary, les=les)
         loss = velocity_mse_loss(states, target_vel)
         loss.backward()
         grad = float(sc.grad)
@@ -469,16 +470,14 @@ def _calibrate_by_gradient_root(
         return grad
 
     try:
-        sc_root = float(brentq(dldsc, lo, hi, xtol=1e-6, rtol=1e-8,
-                               maxiter=maxiter))
+        sc_root = float(brentq(dldsc, lo, hi, xtol=1e-6, rtol=1e-8, maxiter=maxiter))
     except ValueError:  # no sign change: keep the best sampled point
         grid = [lo, sc_init, 0.05, 0.1, 0.2, 0.35, 0.6, hi]
         sc_root = min(grid, key=lambda v: abs(dldsc(v)))
     hist["sc"] = sc_root
     hist["loss"] = float(
         velocity_mse_loss(
-            unroll(f0, len(target_vel), tau0=tau0, sc=sc_root,
-                   boundary=boundary, les=les),
+            unroll(f0, len(target_vel), tau0=tau0, sc=sc_root, boundary=boundary, les=les),
             target_vel,
         )
     )

@@ -325,15 +325,11 @@ class TwoLevelD2Q9:
         self._fine_ghost_mask[:, -1] = True
         self._weights = self._build_ghost_weights()
 
-        self._coarse_links = self._build_crossing_masks(
-            self._interior_mask, ghost_mask=None
-        )
+        self._coarse_links = self._build_crossing_masks(self._interior_mask, ghost_mask=None)
         self._fine_links = self._build_crossing_masks(
             ~self._fine_ghost_mask, ghost_mask=self._fine_ghost_mask
         )
-        self._c_weights = [
-            (self.c[:, 0].view(9, 1, 1), self.c[:, 1].view(9, 1, 1))
-        ]
+        self._c_weights = [(self.c[:, 0].view(9, 1, 1), self.c[:, 1].view(9, 1, 1))]
         self.time = 0
         self.ledger: dict[str, float] = {}
         self.crossing_ledger: dict[str, float] = {}
@@ -437,9 +433,7 @@ class TwoLevelD2Q9:
         sampled = self._bilinear(f_coarse, w)
         rho, ux, uy = macroscopic(sampled)
         eq = equilibrium(rho, ux, uy)
-        scale = neq_scale_factor(
-            cfg.tau_coarse, cfg.tau_fine, float(cfg.ratio), cfg.neq_scale
-        )
+        scale = neq_scale_factor(cfg.tau_coarse, cfg.tau_fine, float(cfg.ratio), cfg.neq_scale)
         # optional interface damping of the injected non-equilibrium part
         return eq + cfg.ghost_neq_damping * scale * (sampled - eq)
 
@@ -510,7 +504,9 @@ class TwoLevelD2Q9:
                 in_mask[i] = ghost_mask & (nb_in > 0.5)
         return out_mask, in_mask
 
-    def _crossing(self, f_post: torch.Tensor, masks: tuple[torch.Tensor, torch.Tensor]) -> dict[str, float]:
+    def _crossing(
+        self, f_post: torch.Tensor, masks: tuple[torch.Tensor, torch.Tensor]
+    ) -> dict[str, float]:
         out_mask, in_mask = masks
         cx = self.c[:, 0].view(9, 1, 1)
         cy = self.c[:, 1].view(9, 1, 1)
@@ -562,19 +558,34 @@ class TwoLevelD2Q9:
         f_c_new = self._stream_coarse(f_c_post)
         coarse_x = self._coarse_crossing(f_c_post)
         # Observe only the active representation of each wall link.
-        wall_x, wall_y = obstacle_force(f_c_post, self.solid_coarse, self.c, active=~self._interior_mask)
+        wall_x, wall_y = obstacle_force(
+            f_c_post, self.solid_coarse, self.c, active=~self._interior_mask
+        )
 
         # --- fine advance (ratio sub-steps) --------------------------------
         f_f = self.fine
         ghost_mask = self._fine_ghost_mask.unsqueeze(0)
-        fine_x = {"mass_in": 0.0, "mass_out": 0.0, "px_in": 0.0, "px_out": 0.0, "py_in": 0.0, "py_out": 0.0}
+        fine_x = {
+            "mass_in": 0.0,
+            "mass_out": 0.0,
+            "px_in": 0.0,
+            "px_out": 0.0,
+            "py_in": 0.0,
+            "py_out": 0.0,
+        }
         for k in range(cfg.ratio):
             alpha = (k + 0.5) / cfg.ratio if cfg.time_interp else (k + 1.0) / cfg.ratio
             ghost = self.prolongate((1.0 - alpha) * f_c_old + alpha * f_c_new)
             f_f = torch.where(ghost_mask, ghost, f_f)
             f_f_post = self._collide(f_f, cfg.tau_fine, cfg.force)
             f_f_post = torch.where(ghost_mask, f_f, f_f_post)  # ghost cells are prescribed
-            fx, fy = obstacle_force(f_f_post, self.solid_fine, self.c, weight=1.0/cfg.ratio**2, active=~self._fine_ghost_mask)
+            fx, fy = obstacle_force(
+                f_f_post,
+                self.solid_fine,
+                self.c,
+                weight=1.0 / cfg.ratio**2,
+                active=~self._fine_ghost_mask,
+            )
             wall_x += fx
             wall_y += fy
             step_x = self._fine_crossing(f_f_post)
@@ -652,8 +663,8 @@ class TwoLevelD2Q9:
                 cx = self.c[:, 0].view(9, 1)
                 cy = self.c[:, 1].view(9, 1)
                 w_b = self.w.view(9, 1)
-                delta = 3.0 * w_b * rho_b.unsqueeze(0) * (
-                    cx * dux.unsqueeze(0) + cy * duy.unsqueeze(0)
+                delta = (
+                    3.0 * w_b * rho_b.unsqueeze(0) * (cx * dux.unsqueeze(0) + cy * duy.unsqueeze(0))
                 )
                 self.coarse[:, band] = self.coarse[:, band] + delta
         self.coarse[:, self.solid_coarse] = 0.0

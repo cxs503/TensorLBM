@@ -1,8 +1,8 @@
 """Generate rarefied flow reference tables for TensorLBM validation.
 
 Creates:
-  contracts/rarefied_reference/sharipov_poiseuille.csv  – G(Kn) = Q(Kn)/Q_FM
-  contracts/rarefied_reference/s_model_couette.csv       – u(y) at Kn=1.0
+  development/verification/p219_n10_rarefied_audit/rarefied_reference/sharipov_poiseuille.csv
+  development/verification/p219_n10_rarefied_audit/rarefied_reference/s_model_couette.csv
 
 All data are pre-computed (no runtime network access).
 """
@@ -132,7 +132,14 @@ def generate_s_model_couette(outpath: str) -> None:
 
 # ------------------------------------------------------------------ Main
 if __name__ == "__main__":
-    base = os.path.join(os.path.dirname(__file__), "..", "contracts", "rarefied_reference")
+    base = os.path.join(
+        os.path.dirname(__file__),
+        "..",
+        "development",
+        "verification",
+        "p219_n10_rarefied_audit",
+        "rarefied_reference",
+    )
     os.makedirs(base, exist_ok=True)
     
     generate_sharipov_table(os.path.join(base, "sharipov_poiseuille.csv"))

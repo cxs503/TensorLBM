@@ -32,7 +32,7 @@ import numpy as np
 import torch
 
 from tensorlbm.d2q9 import C, W, equilibrium, macroscopic
-from tensorlbm.multiphase import color_gradient_step, _grad_phase_field
+from tensorlbm.multiphase import _grad_phase_field, color_gradient_step
 
 # ---------------------------------------------------------------------------
 # Shared constants
@@ -45,6 +45,7 @@ _W = W  # D2Q9 weights
 # ---------------------------------------------------------------------------
 # C1: Mass conservation (dam-break baseline)
 # ---------------------------------------------------------------------------
+
 
 @dataclass
 class MassConservationConfig:
@@ -83,8 +84,13 @@ def run_mass_conservation(cfg: MassConservationConfig) -> dict[str, Any]:
     gy = -cfg.g
     for step in range(1, cfg.n_steps + 1):
         f_r, f_b = color_gradient_step(
-            f_r, f_b, tau=cfg.tau, A=cfg.A, beta=cfg.beta,
-            gx=0.0, gy=gy,
+            f_r,
+            f_b,
+            tau=cfg.tau,
+            A=cfg.A,
+            beta=cfg.beta,
+            gx=0.0,
+            gy=gy,
             solid_mask=None,
         )
         rho_r, _, _ = macroscopic(f_r)
@@ -105,6 +111,7 @@ def run_mass_conservation(cfg: MassConservationConfig) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 # C2: Dam-break wave front (Martin & Moyce)
 # ---------------------------------------------------------------------------
+
 
 @dataclass
 class DamBreakConfig:
@@ -141,8 +148,13 @@ def run_dam_break(cfg: DamBreakConfig) -> dict[str, Any]:
     front_series = []
     for step in range(1, cfg.n_steps + 1):
         f_r, f_b = color_gradient_step(
-            f_r, f_b, tau=cfg.tau, A=cfg.A, beta=cfg.beta,
-            gx=0.0, gy=gy,
+            f_r,
+            f_b,
+            tau=cfg.tau,
+            A=cfg.A,
+            beta=cfg.beta,
+            gx=0.0,
+            gy=gy,
             solid_mask=None,
         )
         rho_r, _, _ = macroscopic(f_r)
@@ -177,6 +189,7 @@ def run_dam_break(cfg: DamBreakConfig) -> dict[str, Any]:
 # C3: Hydrostatic pressure
 # ---------------------------------------------------------------------------
 
+
 @dataclass
 class HydrostaticConfig:
     nx: int = 64
@@ -209,8 +222,13 @@ def run_hydrostatic(cfg: HydrostaticConfig) -> dict[str, Any]:
     gy = -cfg.g
     for step in range(1, cfg.n_steps + 1):
         f_r, f_b = color_gradient_step(
-            f_r, f_b, tau=cfg.tau, A=cfg.A, beta=cfg.beta,
-            gx=0.0, gy=gy,
+            f_r,
+            f_b,
+            tau=cfg.tau,
+            A=cfg.A,
+            beta=cfg.beta,
+            gx=0.0,
+            gy=gy,
             solid_mask=None,
         )
         rho_r, _, _ = macroscopic(f_r)
@@ -220,12 +238,12 @@ def run_hydrostatic(cfg: HydrostaticConfig) -> dict[str, Any]:
     rho_heavy = rho_r.mean(dim=1)
     rho_light = rho_b.mean(dim=1)
     rho_total = rho_heavy + rho_light
-    
+
     # Check density stratification
     rho_bottom = rho_total[-10:].mean().item()
     rho_top = rho_total[:10].mean().item()
     stratification_ratio = rho_bottom / max(rho_top, 1e-12)
-    
+
     expected_ratio = cfg.rho_heavy / cfg.rho_light
     err = abs(stratification_ratio - expected_ratio) / max(expected_ratio, 1e-12) * 100.0
 
@@ -241,6 +259,7 @@ def run_hydrostatic(cfg: HydrostaticConfig) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 # C4: Wave dispersion
 # ---------------------------------------------------------------------------
+
 
 @dataclass
 class WaveDispersionConfig:
@@ -288,8 +307,13 @@ def run_wave_dispersion(cfg: WaveDispersionConfig) -> dict[str, Any]:
     for step in range(0, cfg.n_steps, 10):
         if step > 0:
             f_r, f_b = color_gradient_step(
-                f_r, f_b, tau=cfg.tau, A=cfg.A, beta=cfg.beta,
-                gx=0.0, gy=gy,
+                f_r,
+                f_b,
+                tau=cfg.tau,
+                A=cfg.A,
+                beta=cfg.beta,
+                gx=0.0,
+                gy=gy,
                 solid_mask=None,
             )
         rho_r, _, _ = macroscopic(f_r)
@@ -331,6 +355,7 @@ def run_wave_dispersion(cfg: WaveDispersionConfig) -> dict[str, Any]:
 # C5: Interface thickness
 # ---------------------------------------------------------------------------
 
+
 @dataclass
 class InterfaceThicknessConfig:
     nx: int = 128
@@ -363,8 +388,13 @@ def run_interface_thickness(cfg: InterfaceThicknessConfig) -> dict[str, Any]:
     gy = -cfg.g
     for step in range(1, cfg.n_steps + 1):
         f_r, f_b = color_gradient_step(
-            f_r, f_b, tau=cfg.tau, A=cfg.A, beta=cfg.beta,
-            gx=0.0, gy=gy,
+            f_r,
+            f_b,
+            tau=cfg.tau,
+            A=cfg.A,
+            beta=cfg.beta,
+            gx=0.0,
+            gy=gy,
             solid_mask=None,
         )
         rho_r, _, _ = macroscopic(f_r)
@@ -386,6 +416,7 @@ def run_interface_thickness(cfg: InterfaceThicknessConfig) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 # C6: Laplace pressure (Young-Laplace)
 # ---------------------------------------------------------------------------
+
 
 @dataclass
 class LaplacePressureConfig:
@@ -411,7 +442,7 @@ def run_laplace_pressure(cfg: LaplacePressureConfig) -> dict[str, Any]:
     y = torch.arange(ny, dtype=torch.float32, device=device)
     X, Y = torch.meshgrid(x, y, indexing="ij")
     center_x, center_y = nx // 2, ny // 2
-    dist = torch.sqrt((X - center_x)**2 + (Y - center_y)**2)
+    dist = torch.sqrt((X - center_x) ** 2 + (Y - center_y) ** 2)
     prof = (dist < R).float()
     frac = 0.05
     rho_r = cfg.rho_heavy * prof + cfg.rho_heavy * frac * (1.0 - prof)
@@ -423,8 +454,13 @@ def run_laplace_pressure(cfg: LaplacePressureConfig) -> dict[str, Any]:
     gy = 0.0
     for step in range(1, cfg.n_steps + 1):
         f_r, f_b = color_gradient_step(
-            f_r, f_b, tau=cfg.tau, A=cfg.sigma, beta=0.75,
-            gx=0.0, gy=gy,
+            f_r,
+            f_b,
+            tau=cfg.tau,
+            A=cfg.sigma,
+            beta=0.75,
+            gx=0.0,
+            gy=gy,
             solid_mask=None,
         )
         rho_r, _, _ = macroscopic(f_r)
@@ -451,7 +487,10 @@ def run_laplace_pressure(cfg: LaplacePressureConfig) -> dict[str, Any]:
 # Full validation runner
 # ---------------------------------------------------------------------------
 
-def run_all_validations(output_root: Path = Path("runs/color_gradient_validation")) -> dict[str, Any]:
+
+def run_all_validations(
+    output_root: Path = Path("runs/color_gradient_validation"),
+) -> dict[str, Any]:
     """Run all C1-C6 validations and return results."""
     output_root.mkdir(parents=True, exist_ok=True)
     results = {}
