@@ -70,7 +70,13 @@ def main(argv=None):
                 "--no-snapshot",
             ]
             env = {"PYTHONPATH": str(HERE.parents[1] / "src")}
-            subprocess.run(cmd, check=True, capture_output=True, text=True, env={**__import__("os").environ, **env})
+            subprocess.run(
+                cmd,
+                check=True,
+                capture_output=True,
+                text=True,
+                env={**__import__("os").environ, **env},
+            )
             ser = np.load(out_dir / "series.npz")
             res = json.loads((out_dir / "results.json").read_text())
             runs[t] = {

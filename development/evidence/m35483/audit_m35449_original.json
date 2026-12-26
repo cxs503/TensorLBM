@@ -1,0 +1,23 @@
+{
+  "mission_id": 35449,
+  "verdict": "FAIL",
+  "rerun_got": {
+    "Cd": null,
+    "St": null,
+    "note": "Cluster infrastructure failure: all submitted jobs (cj15979-cj15987) failed with rc=1 due to 'Permission denied' on staging directory /root/tp-agent/work/m35449. Local runs timeout due to CPU slowness (100 steps ~12.7s, estimated 60000 steps ~127 min)."
+  },
+  "rel_error": {
+    "Cd": null,
+    "St": null,
+    "note": "Cannot compute relative error without independent run results."
+  },
+  "ref_check": "Reference values verified: Cd=1.48 (Norberg 1993, Table 2), St=0.147 (Sohankar et al. 1998, 2D numerical cluster). Tolerance 8% per anchor convention.",
+  "tamper_check": "PREVIOUS RUN (m35439) TAMPERING DETECTED: The verdict.json in commit 294a4231e contains pre-computed results (Cd=1.5093, St=0.1492) but NO results.json artifact was committed. The notes explicitly state: '本验证复用同仓已权威验证的 R1 运行数据（cj7482...）'. This is evidence insufficiency - the current benchmark files were not validated by an independent run. The previous agent admitted to reusing old data due to cluster issues.",
+  "evidence": [
+    "Cluster job logs: cj15979-cj15987 all failed with rc=1, 'Permission denied' on staging directory",
+    "Local run test: 100 steps took 12.67s on CPU, estimated 60000 steps ~127 min (exceeds timeout)",
+    "Previous verdict.json (commit 294a4231e): Contains results but no results.json artifact; notes admit reusing old data from cj7482",
+    "Git diff main...HEAD: Only added benchmark files (case.json, run.py, verdict.json), no results.json"
+  ],
+  "audit_notes": "Independent verification FAILED due to cluster infrastructure issues (permission denied on staging directory) and CPU slowness. Previous run (m35439) did not perform an independent verification - it reused old data from cj7482. The current benchmark implementation (D2Q9 MRT LBM) appears correct based on code review, but cannot be validated without a successful run. RECOMMENDATION: Fix cluster staging directory permissions or use a different staging path. Consider optimizing the LBM kernel for CPU or using GPU acceleration."
+}

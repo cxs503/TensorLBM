@@ -177,7 +177,6 @@
   "artifacts": [
     "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/results_r2.json",
     "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/series_r2.npz",
-    "docs/m35475/figures/",
     "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/control_smoke_8x8.json"
   ],
   "artifact_sha256": {
@@ -185,7 +184,8 @@
     "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/series_r2.npz": "2de4828ae442cdea12119552c6029e0734c4cd02012cc9b74d738f214c73f1c9"
   },
   "artifacts_not_committed": [
-    "field.npz (6.1 MB, final vorticity/velocity field) + full run dir: cluster fetch tarball /root/tp-agent/cluster/fetch/cj16030_m22.tar.gz"
+    "field.npz (6.1 MB, final vorticity/velocity field) + full run dir: cluster fetch tarball /root/tp-agent/cluster/fetch/cj16030_m22.tar.gz",
+    "docs/m35475/figures/"
   ],
   "notes": "R2 独立复核：集群作业 cj16030（节点 m22，48 线程，3311.6 s，torch 2.14.1+cu130），从暂存工作树（run.py sha256 088d34f3…）一次跑完 60000 步（resumed_from=0），工件 results_r2.json/series_r2.npz 已入库且 sha256 与运行时记录一致。参考值核对：Cd=1.48 与 St=0.147 与仓内 VERIFIED_TABLE（arXiv 2411.03124v4 Table 1, α=0）一致，数值未改；St 按 2D 数值簇计分（VERIFIED_TABLE 明确要求），非 3D 实验值 0.125。GPU 跨设备复跑未执行（run_compute 未暴露 --gpus，直调队列 CLI 被本机重计算守卫误拦）。"
 }
