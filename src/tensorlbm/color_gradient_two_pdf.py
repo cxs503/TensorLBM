@@ -63,7 +63,7 @@ from __future__ import annotations
 
 import torch
 
-from .d2q9 import C
+from .d2q9 import OPPOSITE, C
 
 __all__ = [
     "colorgradient_two_pdf_step",
@@ -183,6 +183,22 @@ def _color_normal(
     return phi, dphidx / mag_safe, dphidy / mag_safe, mag
 
 
+def _bounded_recolor_transfer(
+    requested: torch.Tensor, base_a: torch.Tensor, base_b: torch.Tensor
+) -> torch.Tensor:
+    """Limit antisymmetric D2Q9 exchanges by both donors on each link pair.
+
+    A positive transfer along q takes B[q] and A[opp(q)] as donors.
+    Subtracting the opposite positive transfer preserves zero net exchange
+    per cell. A negative total PDF remains invalid and cannot be repaired
+    by redistributing species. No population is clipped.
+    """
+    opp = OPPOSITE.to(requested.device)
+    available = torch.minimum(base_b, base_a[opp]).clamp_min(0)
+    forward = torch.minimum(requested.clamp_min(0), available)
+    return forward - forward[opp]
+
+
 def colorgradient_two_pdf_step(
     f: torch.Tensor,
     g: torch.Tensor,
@@ -216,7 +232,10 @@ def colorgradient_two_pdf_step(
             mass conserving, but ``"mf"`` at this amplitude scaling drives the
             minority partial density negative in the interface band -- see
             ``development/verification/two_pdf_colorgradient/REPORT.md``
-            section "recolour stencil selection"; use ``"iso"`` for production.
+            section "recolour stencil selection"). Experimental
+            ``"bounded_iso"`` limits the isotropic exchange to the available
+            donor mass per opposite pair. It changes segregation strength
+            when active and does not correct a negative total PDF.
 
     Returns:
         ``(f_out, g_out)`` post-collision, pre-streaming partial PDFs.
@@ -225,8 +244,8 @@ def colorgradient_two_pdf_step(
         raise ValueError(f"expect matching (9, ny, nx) PDFs, got {tuple(f.shape)}, {tuple(g.shape)}")
     if beta < 0.0 or beta > 1.0:
         raise ValueError(f"beta must be in [0, 1] (got {beta})")
-    if recolor not in ("mf", "iso"):
-        raise ValueError(f"recolor must be 'mf' or 'iso' (got {recolor!r})")
+    if recolor not in ("mf", "iso", "bounded_iso"):
+        raise ValueError(f"unknown recolor stencil: {recolor!r}")
 
     device = f.device
     c = C.to(device).to(f.dtype)
@@ -275,8 +294,12 @@ def colorgradient_two_pdf_step(
     amp = beta * (rho_a * rho_b / rho_s).unsqueeze(0) * w_rec * ci_n
     wa = (rho_a / rho_s).unsqueeze(0)
     wb = (rho_b / rho_s).unsqueeze(0)
-    f_out = wa * f_tot + amp
-    g_out = wb * f_tot - amp
+    base_a = wa * f_tot
+    base_b = wb * f_tot
+    if recolor == "bounded_iso":
+        amp = _bounded_recolor_transfer(amp, base_a, base_b)
+    f_out = base_a + amp
+    g_out = base_b - amp
 
     if solid_mask is not None:
         m3 = solid_mask.unsqueeze(0)
