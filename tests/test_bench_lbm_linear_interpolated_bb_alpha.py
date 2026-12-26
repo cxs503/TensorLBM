@@ -16,25 +16,21 @@ reproduced with ``run.py`` (cluster, 24 shards).
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import os
-import sys
 from pathlib import Path
 
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 CASE_DIR = REPO / "benchmarks" / "LBM-LINEAR-INTERPOLATED-BB-ALPHA"
-sys.path.insert(0, str(CASE_DIR))
-sys.path.insert(
-    0,
-    str(
-        REPO
-        / "benchmarks/cross_validation/linear_interpolated_bounce_back/xval_history/XVAL-LBM-LINEAR-INTERPOLATED-BB-ALPHA-SCHEME"
-    ),
+SPEC = importlib.util.spec_from_file_location(
+    "linear_interpolated_bb_alpha_driver", CASE_DIR / "run.py"
 )
-
-import run as bench  # noqa: E402
+assert SPEC is not None and SPEC.loader is not None
+bench = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(bench)
 
 
 def test_case_json_matches_driver():
