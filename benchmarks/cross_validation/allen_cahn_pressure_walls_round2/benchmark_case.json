@@ -6,14 +6,15 @@
     "comparators": "See the published report for case-specific metrics and reference profiles."
   },
   "source": [
-    "scripts/xval_pf_pressure_walls_r2.py",
+    "benchmarks/cross_validation/allen_cahn_pressure_walls_round2/run.py",
     "src/tensorlbm/phasefield/pf_pressure_evolution.py"
   ],
   "config": [
-    "scripts/xval_pf_pressure_walls_r2.py"
+    "benchmarks/cross_validation/allen_cahn_pressure_walls_round2/run.py"
   ],
   "documentation": [
-    "docs/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD-R2-WALLS.md"
+    "docs/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD-R2-WALLS.md",
+    "benchmarks/cross_validation/allen_cahn_pressure_walls_round2/REPRO.md"
   ],
   "reference_files": [
     "docs/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD-R2-WALLS.md",

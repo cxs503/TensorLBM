@@ -5,7 +5,7 @@
     "archived_g3_phase_mass_drift_max": 1e-10
   },
   "source": [
-    "scripts/xval_m18194_pf_pressure_evolution.py",
+    "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/run.py",
     "src/tensorlbm/phasefield/pf_pressure_evolution.py"
   ],
   "config": [
@@ -13,7 +13,8 @@
   ],
   "documentation": [
     "docs/m29176/REPORT.md",
-    "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/REPRO.md"
+    "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/REPRO.md",
+    "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/REPRO_CURRENT.md"
   ],
   "reference_files": [
     "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/oss_extract_m18194.json"

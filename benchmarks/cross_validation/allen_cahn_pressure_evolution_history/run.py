@@ -22,7 +22,7 @@ the toolchain needs nvcc), so the numeric gate is analytic:
   G3  phase-mass conservation (exact by lattice symmetry)
   G4  density-ratio consistency of ``dp`` between ratio 1 and 100
 
-Run:  python scripts/xval_m18194_pf_pressure_evolution.py [--quick] [--workers N]
+Run:  python benchmarks/cross_validation/allen_cahn_pressure_evolution_history/run.py [--quick] [--workers N]
 Env:  TCLB_ROOT (default /tmp/TCLB)
 """
 
@@ -42,7 +42,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-SRC = Path(__file__).resolve().parents[1] / "src"
+SRC = Path(__file__).resolve().parents[3] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
@@ -54,7 +54,7 @@ from tensorlbm.phasefield.cac_h_population import (  # noqa: E402
     isotropic_gradient,
 )
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[3]
 TCLB_ROOT = Path(os.environ.get("TCLB_ROOT", "/tmp/TCLB"))
 MODEL = TCLB_ROOT / "models" / "multiphase" / "d2q9_pf_pressureEvolution"
 ART = REPO / "artifacts" / "xval_m18194"
