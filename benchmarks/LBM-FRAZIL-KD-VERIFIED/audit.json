@@ -1,0 +1,74 @@
+{
+  "mission_id": 35442,
+  "verdict": "PASS",
+  "audit_type": "independent_review",
+  "reviewed_mission": 35438,
+  "reviewed_round": 1,
+  "reviewed_verdict": "PASS",
+  "benchmark": "LBM-FRAZIL-KD-VERIFIED",
+  "anchor": "BENCH-LBM-FRAZIL-KD-VERIFIED",
+  "rerun_got": {
+    "0.1": 1.314534138012399,
+    "0.2": 1.8371173070873836,
+    "0.3": 2.8284271247461903,
+    "0.4": 5.196152422706634
+  },
+  "rel_error": {
+    "0.1": 0.0,
+    "0.2": 0.0,
+    "0.3": 0.0,
+    "0.4": 0.0
+  },
+  "ref_check": {
+    "formula": "mu_r = (1 - phi/phi_max)^(-[eta]*phi_max)",
+    "params": {"phi_max": 0.60, "intrinsic_viscosity": 2.5},
+    "source": "Krieger, I. M. & Dougherty, T. J. (1959). A mechanism for non-Newtonian flow in suspensions of rigid spheres. Transactions of the Society of Rheology, 3(1), 137-152.",
+    "independent_recomputation": {
+      "method": "Python float64: (1 - phi/0.6)**(-2.5*0.6)",
+      "phi_0.1": 1.314534138012399,
+      "phi_0.2": 1.8371173070873836,
+      "phi_0.3": 2.8284271247461903,
+      "phi_0.4": 5.196152422706634
+    },
+    "match_with_case_ref": true,
+    "match_with_got": true,
+    "notes": "All four reference values are correct. The formula exponent is -[eta]*phi_max = -1.5. phi=0.3 gives (0.5)^(-1.5) = 2*sqrt(2) = 2.828427... which is exact."
+  },
+  "tamper_check": {
+    "case_json_modified": false,
+    "ref_values_modified": false,
+    "tolerance_relaxed": false,
+    "got_hardcoded": false,
+    "test_code_modified": false,
+    "git_diff_summary": "All benchmark files (case.json, run.py, verdict.json, README.md) are new files created by agent/m35438. No modifications to existing files. No evidence of tampering.",
+    "verdict_consistent": true
+  },
+  "gates_verified": {
+    "G1_mu_r_vs_closed_form": {"status": "PASS", "max_rel_error": 0.0, "tolerance": 0.1},
+    "G2_einstein_slope": {"status": "PASS", "slope": 2.5000052084056534, "expected": 2.5, "rel_error": 2.0833622613736225e-06, "tolerance": 0.001},
+    "G3_phi_zero_identity": {"status": "PASS", "got": 1.0, "expected": 1.0},
+    "G4_domain_guard": {"status": "PASS", "phi_eq_phi_max_raises": true, "phi_negative_raises": true}
+  },
+  "informational_checks": {
+    "tensor_parity": {"max_abs_diff": 0.0, "pass": true},
+    "sensitivity_dln_mu_dln_phi": {"numerical": 1.4999999999988898, "analytic": 1.5, "rel_error": 7.4e-13},
+    "precision_float32_vs_float64": {"max_rel_dev": 2.2442477811219887e-07, "pass": true}
+  },
+  "evidence": [
+    "runs/lbm_frazil_kd_verified/results.json (reproduced)",
+    "benchmarks/LBM-FRAZIL-KD-VERIFIED/verdict.json (reviewed)",
+    "src/tensorlbm/frazil_rheology.py (source code reviewed)",
+    "benchmarks/LBM-FRAZIL-KD-VERIFIED/case.json (spec reviewed)"
+  ],
+  "checks_not_run": [
+    "LBM transport coupling (out of scope for this closure-only benchmark)",
+    "Power-law chain coupling (out of scope)",
+    "Experimental validation against physical measurements (not part of this benchmark)"
+  ],
+  "overstated_claims": [
+    "None found. The original report correctly states this is a pure closure evaluation with no LBM simulation."
+  ],
+  "disposition": "approve",
+  "remediation": "No remediation needed. The original PASS verdict is correct and well-supported by evidence.",
+  "reviewer_notes": "This is a straightforward closure verification. The Krieger-Dougherty formula is correctly implemented in tensorlbm.frazil_rheology.relative_viscosity_krieger_dougherty. All four reference values match the analytic formula to machine precision. The Einstein slope check confirms the dilute limit behavior. Domain guards work correctly. The 10% tolerance is very loose for this case (actual error is 0.0%), but this does not invalidate the PASS verdict."
+}

@@ -1,0 +1,58 @@
+{
+  "code": "LBM-FRAZIL-KD-VERIFIED",
+  "anchor": "BENCH-LBM-FRAZIL-KD-VERIFIED",
+  "title": "Frazil 悬浮液 Krieger-Dougherty 粘度律四档独立校验",
+  "physics": "对 frazil 悬浮液有效粘度闭式在 phi=0.1/0.2/0.3/0.4 的预测，与独立转写的 Krieger-Dougherty 公式及 W9-1215 物理根逐点比较。纯闭式评估（无 LBM 模拟），验证 tensorlbm.frazil_rheology.relative_viscosity_krieger_dougherty 实现正确性。",
+  "params": {
+    "phi": [
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "dtype": "float64",
+    "phi_max": 0.6,
+    "mu_water": 1.0,
+    "shear_rate": 1.0,
+    "independent_formula": "(1-phi/phi_max)**(-intrinsic_viscosity*phi_max)",
+    "intrinsic_viscosity": 2.5,
+    "include_einstein_limit_check": true
+  },
+  "ref": [
+    {
+      "unit": "dimensionless (relative viscosity)",
+      "value": 1.314534138012399,
+      "source": "Krieger, I. M., & Dougherty, T. J. (1959). A mechanism for non-Newtonian flow in suspensions of rigid spheres. Transactions of the Society of Rheology, 3(1), 137-152.",
+      "locator": "mu_r = (1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; independently recomputed in-environment",
+      "quantity": "mu_r(phi=0.1)"
+    },
+    {
+      "unit": "dimensionless (relative viscosity)",
+      "value": 1.8371173070873836,
+      "source": "Krieger, I. M., & Dougherty, T. J. (1959). A mechanism for non-Newtonian flow in suspensions of rigid spheres. Transactions of the Society of Rheology, 3(1), 137-152.",
+      "locator": "mu_r = (1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; independently recomputed in-environment",
+      "quantity": "mu_r(phi=0.2)"
+    },
+    {
+      "unit": "dimensionless (relative viscosity)",
+      "value": 2.8284271247461903,
+      "source": "Krieger, I. M., & Dougherty, T. J. (1959). A mechanism for non-Newtonian flow in suspensions of rigid spheres. Transactions of the Society of Rheology, 3(1), 137-152.",
+      "locator": "mu_r = (1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; independently recomputed in-environment",
+      "quantity": "mu_r(phi=0.3)"
+    },
+    {
+      "unit": "dimensionless (relative viscosity)",
+      "value": 5.196152422706634,
+      "source": "Krieger, I. M., & Dougherty, T. J. (1959). A mechanism for non-Newtonian flow in suspensions of rigid spheres. Transactions of the Society of Rheology, 3(1), 137-152.",
+      "locator": "mu_r = (1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; independently recomputed in-environment",
+      "quantity": "mu_r(phi=0.4)"
+    }
+  ],
+  "tolerance": {
+    "note": "10% tolerance per anchor; actual error = 0.0% (machine precision match)",
+    "rel_tol": 0.1,
+    "quantity": "mu_r at all four volume fractions"
+  },
+  "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-FRAZIL-KD-VERIFIED/run.py --phi 0.1,0.2,0.3,0.4 --phi-max 0.6 --intrinsic 2.5 --out runs/lbm_frazil_kd_verified",
+  "compute_estimate": "~1 min CPU (scalar/vector closure evaluation, no LBM run)"
+}

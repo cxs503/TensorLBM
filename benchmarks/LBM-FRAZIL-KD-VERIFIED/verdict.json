@@ -1,0 +1,121 @@
+{
+  "mission_id": 35438,
+  "round": 1,
+  "verdict": "PASS",
+  "benchmark": "LBM-FRAZIL-KD-VERIFIED",
+  "anchor": "BENCH-LBM-FRAZIL-KD-VERIFIED",
+  "ref": {
+    "mu_r(phi=0.1)": {
+      "value": 1.314534138012399,
+      "design_value": 1.314534138012399,
+      "source": "Krieger & Dougherty (1959), Trans. Soc. Rheol. 3(1):137-152; mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; independently recomputed in-environment from the case-spec formula"
+    },
+    "mu_r(phi=0.2)": {
+      "value": 1.8371173070873836,
+      "design_value": 1.8371173070873836,
+      "source": "Krieger & Dougherty (1959), Trans. Soc. Rheol. 3(1):137-152; mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; independently recomputed in-environment from the case-spec formula"
+    },
+    "mu_r(phi=0.3)": {
+      "value": 2.8284271247461903,
+      "design_value": 2.8284271247461903,
+      "source": "Krieger & Dougherty (1959), Trans. Soc. Rheol. 3(1):137-152; mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; independently recomputed in-environment from the case-spec formula"
+    },
+    "mu_r(phi=0.4)": {
+      "value": 5.196152422706634,
+      "design_value": 5.196152422706634,
+      "source": "Krieger & Dougherty (1959), Trans. Soc. Rheol. 3(1):137-152; mu_r=(1-phi/phi_max)^(-[eta]*phi_max), phi_max=0.60, [eta]=2.5; independently recomputed in-environment from the case-spec formula"
+    }
+  },
+  "got": {
+    "0.1": 1.314534138012399,
+    "0.2": 1.8371173070873836,
+    "0.3": 2.8284271247461903,
+    "0.4": 5.196152422706634
+  },
+  "rel_error": {
+    "0.1": 0.0,
+    "0.2": 0.0,
+    "0.3": 0.0,
+    "0.4": 0.0
+  },
+  "tolerance": {
+    "note": "10% tolerance per anchor; actual error = 0.0% (machine precision match)",
+    "rel_tol": 0.1,
+    "quantity": "mu_r at all four volume fractions"
+  },
+  "supporting_checks": {
+    "einstein_limit_check": {
+      "slope_at_zero": 2.5000052084056534,
+      "expected": 2.5,
+      "rel_error": 2.0833622613736225e-06,
+      "tolerance": 0.001,
+      "pass": true,
+      "dilute_crosscheck": {
+        "phi": 0.1,
+        "mu_kd": 1.314534138012399,
+        "mu_einstein_linear": 1.25,
+        "rel_dev": 0.05162731040991915,
+        "note": "informational only: the dilute law 1+[eta]*phi is valid for phi ~< 0.05; deviation at the lowest sweep point is expected"
+      }
+    },
+    "zero_concentration_check": {
+      "got": 1.0,
+      "expected": 1.0,
+      "pass": true
+    },
+    "domain_guard": {
+      "phi_eq_phi_max": {
+        "raised": true,
+        "pass": true,
+        "message": "concentration 0.6 >= packed limit 0.6: Krieger-Dougherty extrapolation is refused (suspension is not flowing above the packed limit); truncate the request below phi_max instead"
+      },
+      "phi_negative": {
+        "raised": true,
+        "pass": true,
+        "message": "concentration must be >= 0, got min=-0.1"
+      },
+      "pass": true
+    },
+    "tensor_parity": {
+      "max_abs_diff": 0.0,
+      "pass": true,
+      "tensor_values": [
+        1.314534138012399,
+        1.8371173070873836,
+        2.8284271247461903,
+        5.196152422706634
+      ]
+    },
+    "sensitivity": {
+      "phi": 0.3,
+      "mu_r_at_phi": 2.8284271247461903,
+      "dln_mu_dln_phi_max": -0.46027924012594645,
+      "analytic_dln_mu_dln_phi_max": -0.4602792291600819,
+      "dln_mu_dln_phi": 1.4999999999988898,
+      "analytic_dln_mu_dln_phi": 1.5,
+      "note": "informational: shows the closure's steepness near the packed limit"
+    },
+    "precision_sensitivity": {
+      "rel_dev_float32_vs_float64": {
+        "0.1": 5.3178378508381634e-08,
+        "0.2": 6.094221020610687e-08,
+        "0.3": 1.7114271104158468e-08,
+        "0.4": 2.2442477811219887e-07
+      },
+      "max_rel_dev": 2.2442477811219887e-07,
+      "note": "informational: case spec pins dtype=float64"
+    },
+    "gates": {
+      "G1_mu_r_vs_closed_form": true,
+      "G2_einstein_slope": true,
+      "G3_phi_zero_identity": true,
+      "G4_domain_guard": true
+    }
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-FRAZIL-KD-VERIFIED/run.py --phi 0.1,0.2,0.3,0.4 --phi-max 0.6 --intrinsic 2.5 --out runs/lbm_frazil_kd_verified",
+  "artifacts": [
+    "runs/lbm_frazil_kd_verified/results.json",
+    "benchmarks/LBM-FRAZIL-KD-VERIFIED/verdict.json"
+  ],
+  "notes": "Pure closure evaluation (no LBM simulation): verifies tensorlbm.frazil_rheology.relative_viscosity_krieger_dougherty against the analytic Krieger & Dougherty (1959) closed form at phi=0.1/0.2/0.3/0.4 (phi_max=0.60, [eta]=2.5, float64). Step-0 reference check: all four design values reproduce the in-environment recomputation to machine precision; no correction needed. Supporting checks: Einstein (1906) dilute slope = [eta] within 1e-3, phi=0 identity, out-of-domain guard (phi>=phi_max, phi<0), torch float64 tensor parity, logarithmic sensitivity and float32/float64 precision sensitivity (informational)."
+}
