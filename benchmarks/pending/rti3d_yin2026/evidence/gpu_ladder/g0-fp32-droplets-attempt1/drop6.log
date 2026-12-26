@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/data/adnum_cuda/repos/TensorLBM/benchmarks/pending/rti3d_yin2026/run_cac.py", line 17, in <module>
+    from tensorlbm.cac_lbm import init_phi_droplet
+ModuleNotFoundError: No module named 'tensorlbm'

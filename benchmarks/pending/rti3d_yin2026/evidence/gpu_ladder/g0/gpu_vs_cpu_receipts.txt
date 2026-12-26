@@ -1,0 +1,39 @@
+== g0-fp64: dtype fp64 preflight_pass True scientific_verified False
+flat           steps 300/300 health True; max|dMa| 1.183e-16 (tol 1e-06, |d|/tol 1.18e-10); mode_amplitude 2.6645352591e-15 vs 1.66533453694e-15 (|d|/tol 9.99e-10); mixing_width_over_w 0.250103291179 vs 0.250103291179 (|d|/tol 2.35e-09)
+               worst |d|/tol 2.353e-09; GPU-CPU final deltas: spike_z_over_w +0.000e+00, bubble_z_over_w +0.000e+00, kinetic +1.453e-24, c_dsm +0.000e+00, nu_t_max +0.000e+00; issues []
+stable         steps 300/300 health True; max|dMa| 0.000e+00 (tol 1e-06, |d|/tol 0.00e+00); mode_amplitude 1.7763568394e-15 vs 2.77555756156e-15 (|d|/tol 9.99e-10); mixing_width_over_w 0.250103195161 vs 0.250103195161 (|d|/tol 1.69e-09)
+               worst |d|/tol 1.687e-09; GPU-CPU final deltas: spike_z_over_w +0.000e+00, bubble_z_over_w +0.000e+00, kinetic -1.324e-24, c_dsm +0.000e+00, nu_t_max +0.000e+00; issues []
+linear100      steps 600/600 health True; max|dMa| 5.079e-13 (tol 1e-06, |d|/tol 5.08e-07); mode_amplitude 0.780056063789 vs 0.780056094704 (|d|/tol 3.96e-03); mixing_width_over_w 0.282175362803 vs 0.282175362792 (|d|/tol 4.10e-06)
+               worst |d|/tol 3.963e-03; GPU-CPU final deltas: spike_z_over_w +0.000e+00, bubble_z_over_w +0.000e+00, kinetic -2.232e-18, c_dsm +0.000e+00, nu_t_max +0.000e+00; issues []
+linear500g0    steps 600/600 health True; max|dMa| 1.805e-17 (tol 1e-06, |d|/tol 1.81e-11); mode_amplitude 0.176330125174 vs 0.176330125174 (|d|/tol 3.78e-10); mixing_width_over_w 0.251943326743 vs 0.251943326743 (|d|/tol 8.81e-11)
+               worst |d|/tol 3.778e-10; GPU-CPU final deltas: spike_z_over_w +0.000e+00, bubble_z_over_w +0.000e+00, kinetic +4.291e-24, c_dsm +0.000e+00, nu_t_max +0.000e+00; issues []
+linear5000dsm  steps 600/600 health True; max|dMa| 5.684e-12 (tol 1e-06, |d|/tol 5.68e-06); mode_amplitude 0.99065787932 vs 0.990657842303 (|d|/tol 3.74e-03); mixing_width_over_w 0.299903140209 vs 0.299903140226 (|d|/tol 5.66e-06)
+               worst |d|/tol 3.737e-03; GPU-CPU final deltas: spike_z_over_w +0.000e+00, bubble_z_over_w +0.000e+00, kinetic -6.612e-17, c_dsm -5.107e-11, nu_t_max -9.053e-14; issues []
+mrt5000_b.05   steps 600/600 health True; max|dMa| 6.307e-10 (tol 1e-06, |d|/tol 6.31e-04); mode_amplitude 0.990414841387 vs 0.990414850906 (|d|/tol 9.61e-04); mixing_width_over_w 0.299875421529 vs 0.299875421601 (|d|/tol 2.39e-05)
+               worst |d|/tol 9.611e-04; GPU-CPU final deltas: spike_z_over_w +0.000e+00, bubble_z_over_w +0.000e+00, kinetic +1.841e-15, c_dsm +8.751e-11, nu_t_max -1.245e-11; issues []
+drop6          steps 300/300 health True; max|dMa| 6.206e-08 (tol 1e-06, |d|/tol 6.21e-02); sigma_relative_error 0.0201273009314 vs 0.0201272871742 (|d|/tol 1.38e-02)
+               worst |d|/tol 6.206e-02; GPU-CPU final deltas: kinetic +1.707e-14, c_dsm +0.000e+00, nu_t_max +0.000e+00, dp +4.586e-12, sigma_recovered +1.376e-11; issues []
+drop8          steps 300/300 health True; max|dMa| 1.414e-07 (tol 1e-06, |d|/tol 1.41e-01); sigma_relative_error -0.00621826474723 vs -0.0062181495695 (|d|/tol 1.15e-01)
+               worst |d|/tol 1.414e-01; GPU-CPU final deltas: kinetic +2.032e-13, c_dsm +0.000e+00, nu_t_max +0.000e+00, dp -2.879e-11, sigma_recovered -1.152e-10; issues []
+drop10         steps 300/300 health True; max|dMa| 4.633e-07 (tol 1e-06, |d|/tol 4.63e-01); sigma_relative_error -0.00383682709536 vs -0.00383678946785 (|d|/tol 3.76e-02)
+               worst |d|/tol 4.633e-01; GPU-CPU final deltas: kinetic +5.133e-14, c_dsm +0.000e+00, nu_t_max +0.000e+00, dp -7.526e-12, sigma_recovered -3.763e-11; issues []
+== g0-fp32: dtype fp32 preflight_pass False scientific_verified False
+flat           steps 300/300 health True; max|dMa| 7.341e-09 (tol 2e-04, |d|/tol 3.67e-05); mode_amplitude -4.76837158203e-07 vs 1.66533453694e-15 (|d|/tol 4.77e-04); mixing_width_over_w 0.250070780516 vs 0.250103291179 (|d|/tol 1.30e-02)
+               worst |d|/tol 1.300e-02; GPU-CPU final deltas: spike_z_over_w +0.000e+00, bubble_z_over_w +0.000e+00, kinetic +1.221e-16, c_dsm +0.000e+00, nu_t_max +0.000e+00; issues []
+stable         steps 300/300 health True; max|dMa| 4.653e-08 (tol 2e-04, |d|/tol 2.33e-04); mode_amplitude -9.53674316406e-07 vs 2.77555756156e-15 (|d|/tol 9.54e-04); mixing_width_over_w 0.250073969364 vs 0.250103195161 (|d|/tol 1.17e-02)
+               worst |d|/tol 1.169e-02; GPU-CPU final deltas: spike_z_over_w +0.000e+00, bubble_z_over_w +0.000e+00, kinetic +4.675e-16, c_dsm +0.000e+00, nu_t_max +0.000e+00; issues []
+linear100      steps 600/600 health True; max|dMa| 4.308e-07 (tol 2e-04, |d|/tol 2.15e-03); mode_amplitude 0.779949188232 vs 0.780056094704 (|d|/tol 1.37e-02); mixing_width_over_w 0.282118886709 vs 0.282175362792 (|d|/tol 2.00e-02)
+               worst |d|/tol 2.001e-02; GPU-CPU final deltas: spike_z_over_w +0.000e+00, bubble_z_over_w +0.000e+00, kinetic -2.674e-11, c_dsm +0.000e+00, nu_t_max +0.000e+00; issues []
+linear500g0    steps 600/600 health True; max|dMa| 3.086e-08 (tol 2e-04, |d|/tol 1.54e-04); mode_amplitude 0.176279067993 vs 0.176330125174 (|d|/tol 2.90e-02); mixing_width_over_w 0.251894026995 vs 0.251943326743 (|d|/tol 1.96e-02)
+               worst |d|/tol 2.896e-02; GPU-CPU final deltas: spike_z_over_w +0.000e+00, bubble_z_over_w +0.000e+00, kinetic -4.261e-14, c_dsm +0.000e+00, nu_t_max +0.000e+00; issues []
+linear5000dsm  steps 600/600 health True; max|dMa| 5.025e-07 (tol 2e-04, |d|/tol 2.51e-03); mode_amplitude 0.990545749664 vs 0.990657842303 (|d|/tol 1.13e-02); mixing_width_over_w 0.299844712019 vs 0.299903140226 (|d|/tol 1.95e-02)
+               worst |d|/tol 1.948e-02; GPU-CPU final deltas: spike_z_over_w +0.000e+00, bubble_z_over_w +0.000e+00, kinetic -4.981e-11, c_dsm -8.491e-07, nu_t_max -1.756e-09; issues []
+mrt5000_b.05   steps 510/600 health False; max|dMa| 9.979e-02 (tol 2e-04, |d|/tol 4.99e+02); mode_amplitude 0.735181808472 vs 0.990414850906 (|d|/tol 2.58e+01); mixing_width_over_w 0.278318047523 vs 0.299875421601 (|d|/tol 7.19e+00)
+               worst |d|/tol 4.989e+02; GPU-CPU final deltas: spike_z_over_w +6.250e-02, bubble_z_over_w -6.250e-02, kinetic +2.971e-05, c_dsm +4.258e-01, nu_t_max +1.400e-02; issues ['runner failed or health gate', 'exit 2']
+== g0-fp32-droplets: dtype fp32 preflight_pass True scientific_verified False
+drop6          steps 300/300 health True; max|dMa| 8.110e-08 (tol 2e-04, |d|/tol 4.05e-04); sigma_relative_error 0.0201446712017 vs 0.0201272871742 (|d|/tol 1.74e-02)
+               worst |d|/tol 1.738e-02; GPU-CPU final deltas: kinetic -3.275e-14, c_dsm +0.000e+00, nu_t_max +0.000e+00, dp +5.795e-09, sigma_recovered +1.738e-08; issues []
+drop8          steps 300/300 health True; max|dMa| 5.863e-09 (tol 2e-04, |d|/tol 2.93e-05); sigma_relative_error -0.00620430707932 vs -0.0062181495695 (|d|/tol 1.38e-02)
+               worst |d|/tol 1.384e-02; GPU-CPU final deltas: kinetic +2.211e-14, c_dsm +0.000e+00, nu_t_max +0.000e+00, dp +3.461e-09, sigma_recovered +1.384e-08; issues []
+drop10         steps 300/300 health True; max|dMa| 6.354e-08 (tol 2e-04, |d|/tol 3.18e-04); sigma_relative_error -0.00380149483681 vs -0.00383678946785 (|d|/tol 3.53e-02)
+               worst |d|/tol 3.529e-02; GPU-CPU final deltas: kinetic +1.019e-13, c_dsm +0.000e+00, nu_t_max +0.000e+00, dp +7.059e-09, sigma_recovered +3.529e-08; issues []

@@ -1,0 +1,49 @@
+{
+  "dtype": "fp32",
+  "device": "cuda:0",
+  "runs": {
+    "drop6": {
+      "command": [
+        "/data/adnum_cuda/venv/bin/python",
+        "/data/adnum_cuda/repos/TensorLBM/benchmarks/pending/rti3d_yin2026/run_cac.py",
+        "--device",
+        "cuda:0",
+        "--dtype",
+        "fp32",
+        "--nl",
+        "8",
+        "--tile-z",
+        "8",
+        "--steps",
+        "600",
+        "--every",
+        "30",
+        "--field-every",
+        "300",
+        "--volume-stride",
+        "1",
+        "--out",
+        "/data/adnum_cuda/work/rti3d/g0-fp32-droplets/drop6",
+        "--case",
+        "droplet",
+        "--steps",
+        "300",
+        "--re",
+        "12.8",
+        "--weber",
+        "25.6",
+        "--droplet-radius",
+        "6",
+        "--droplet-grid",
+        "24"
+      ],
+      "issues": [
+        "runner failed or health gate",
+        "exit 1"
+      ],
+      "result": null
+    }
+  },
+  "preflight_pass": false,
+  "scientific_verified": false
+}

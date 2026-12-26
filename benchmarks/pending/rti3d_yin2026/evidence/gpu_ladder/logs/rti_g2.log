@@ -1,0 +1,57 @@
+=== g2-nl100-fp64 start 2026-12-26T00:03:37Z
+=== g2-nl100-fp64 rc=1 end 2026-12-26T00:03:39Z bash_time_s=2.163
+    raise RuntimeError(
+RuntimeError: planning estimate exceeds 80% of currently free GPU RAM; reduce grid/tile or use larger GPU
+=== g2-nl150-fp32 start 2026-12-26T00:03:39Z
+=== g2-nl150-fp32 rc=1 end 2026-12-26T00:03:42Z bash_time_s=2.105
+    raise RuntimeError(
+RuntimeError: planning estimate exceeds 80% of currently free GPU RAM; reduce grid/tile or use larger GPU
+=== g2-nl150-fp64 start 2026-12-26T00:03:42Z
+=== g2-nl150-fp64 rc=1 end 2026-12-26T00:03:44Z bash_time_s=2.068
+    raise RuntimeError(
+RuntimeError: planning estimate exceeds 80% of currently free GPU RAM; reduce grid/tile or use larger GPU
+=== g2-nl100-fp32 start 2026-12-26T00:03:44Z
+=== g2-nl100-fp32 rc=2 end 2026-12-26T01:21:21Z bash_time_s=4657.767
+  }
+}
+=== g2-nl50-random-at01-re1000-dsm start 2026-12-26T01:21:21Z
+=== g2-nl50-random-at01-re1000-dsm rc=0 end 2026-12-26T01:37:45Z bash_time_s=983.178
+  }
+}
+=== g2-nl50-random-at01-re1000-nodsm start 2026-12-26T01:37:45Z
+=== g2-nl50-random-at01-re1000-nodsm rc=0 end 2026-12-26T01:47:03Z bash_time_s=558.832
+  }
+}
+=== g2-nl50-at05-re100 start 2026-12-26T01:47:03Z
+=== g2-nl50-at05-re100 rc=0 end 2026-12-26T02:03:24Z bash_time_s=980.634
+  }
+}
+=== g2-nl50-at05-re500 start 2026-12-26T02:03:24Z
+=== g2-nl50-at05-re500 rc=0 end 2026-12-26T02:19:45Z bash_time_s=981.040
+  }
+}
+=== g2-nl50-at05-re1000 start 2026-12-26T02:19:45Z
+=== g2-nl50-at05-re1000 rc=0 end 2026-12-26T02:36:05Z bash_time_s=979.825
+  }
+}
+=== g2-nl50-at01-re1000 start 2026-12-26T02:36:05Z
+=== g2-nl50-at01-re1000 rc=0 end 2026-12-26T02:52:25Z bash_time_s=979.733
+  }
+}
+=== g2-nl50-at03-re1000 start 2026-12-26T02:52:25Z
+=== g2-nl50-at03-re1000 rc=0 end 2026-12-26T03:08:44Z bash_time_s=979.638
+  }
+}
+=== g2-nl50-at07-re1000 start 2026-12-26T03:08:44Z
+=== g2-nl50-at07-re1000 rc=0 end 2026-12-26T03:25:04Z bash_time_s=979.884
+  }
+}
+G2_DONE
+=== g2-nl200-fp32 start 2026-12-26T03:27:54Z
+=== g2-nl200-fp32 rc=1 end 2026-12-26T03:27:56Z bash_time_s=2.038
+    raise RuntimeError(
+RuntimeError: planning estimate exceeds 80% of currently free GPU RAM; reduce grid/tile or use larger GPU
+=== g2-nl200-fp64 start 2026-12-26T03:27:56Z
+=== g2-nl200-fp64 rc=1 end 2026-12-26T03:27:58Z bash_time_s=2.047
+    raise RuntimeError(
+RuntimeError: planning estimate exceeds 80% of currently free GPU RAM; reduce grid/tile or use larger GPU
