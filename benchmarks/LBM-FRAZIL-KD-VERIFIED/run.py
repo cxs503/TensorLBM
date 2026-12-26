@@ -34,8 +34,9 @@ Usage::
         --phi 0.1,0.2,0.3,0.4 --phi-max 0.6 --intrinsic 2.5 \
         --out runs/lbm_frazil_kd_verified
 
-Writes ``results.json`` into ``--out`` and ``verdict.json`` next to this
-script.  Exit code 0 = PASS, 1 = FAIL.
+Writes ``results.json`` and ``verdict.json`` into ``--out``. An explicit
+JSON output file receives a sibling ``<stem>.verdict.json``. Exit code
+0 = PASS, 1 = FAIL.
 """
 
 from __future__ import annotations
@@ -170,7 +171,7 @@ def main() -> int:
     ap.add_argument(
         "--out",
         default="runs/lbm_frazil_kd_verified",
-        help="output directory (results.json) or .json file path",
+        help="output directory or .json result file (a verdict is written alongside it)",
     )
     args = ap.parse_args()
 
@@ -263,11 +264,14 @@ def main() -> int:
     out = Path(args.out)
     if out.suffix == ".json":
         results_path = out
-        out_dir = results_path.parent
+        verdict_path = out.with_name(f"{out.stem}.verdict.json")
     else:
-        out_dir = out
         results_path = out / "results.json"
-    out_dir.mkdir(parents=True, exist_ok=True)
+        verdict_path = out / "verdict.json"
+    archived_verdict = HERE / "verdict.json"
+    if archived_verdict.resolve() in (results_path.resolve(), verdict_path.resolve()):
+        ap.error("--out would overwrite the archived benchmark verdict")
+    results_path.parent.mkdir(parents=True, exist_ok=True)
 
     results = {
         "benchmark": BENCHMARK,
@@ -332,7 +336,7 @@ def main() -> int:
             f"--phi {','.join(map(str, phi_list))} --phi-max {phi_max} "
             f"--intrinsic {intrinsic} --out {args.out}"
         ),
-        "artifacts": [str(results_path), f"benchmarks/{BENCHMARK}/verdict.json"],
+        "artifacts": [str(results_path), str(verdict_path)],
         "notes": (
             "Pure closure evaluation (no LBM simulation): verifies "
             "tensorlbm.frazil_rheology.relative_viscosity_krieger_dougherty against the "
@@ -345,7 +349,7 @@ def main() -> int:
             "precision sensitivity (informational)."
         ),
     }
-    with open(HERE / "verdict.json", "w", encoding="utf-8") as f:
+    with verdict_path.open("w", encoding="utf-8") as f:
         json.dump(verdict_doc, f, indent=2, ensure_ascii=False)
 
     print(

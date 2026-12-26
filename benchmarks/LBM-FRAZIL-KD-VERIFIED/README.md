@@ -43,8 +43,10 @@ precision deviation.
         --phi 0.1,0.2,0.3,0.4 --phi-max 0.6 --intrinsic 2.5 \
         --out runs/lbm_frazil_kd_verified
 
-Writes `runs/lbm_frazil_kd_verified/results.json` (raw numbers) and
-`benchmarks/LBM-FRAZIL-KD-VERIFIED/verdict.json`. Exit code 0 = PASS.
+Writes `results.json` and `verdict.json` under `runs/lbm_frazil_kd_verified/`.
+For `--out path/results.json`, the verdict goes to `path/results.verdict.json`.
+The checked-in verdict is the archived result of the original campaign. Exit
+code 0 means the current closure run passed its gates.
 
 ## Result
 

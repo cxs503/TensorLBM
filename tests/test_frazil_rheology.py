@@ -20,6 +20,8 @@ extrapolation above the packed limit) are marked in the test names.
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -72,6 +74,34 @@ def _setup(kind: str, H: int, n: float) -> dict:
 # ---------------------------------------------------------------------------
 # 1. Krieger-Dougherty effective-medium viscosity
 # ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("explicit_file", [False, True])
+def test_kd_benchmark_replay_preserves_archived_verdict(tmp_path, explicit_file):
+    name = "LBM-FRAZIL-KD-VERIFIED"
+    case = tmp_path / "benchmarks" / name
+    shutil.copytree(ROOT / "benchmarks" / name, case)
+    archived_verdict = case / "verdict.json"
+    original = archived_verdict.read_bytes()
+    output = tmp_path / "output"
+    results = output / "closure.json" if explicit_file else output / "results.json"
+    verdict = output / "closure.verdict.json" if explicit_file else output / "verdict.json"
+
+    run = subprocess.run(
+        [sys.executable, str(case / "run.py"), "--out", str(results if explicit_file else output)],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=120,
+    )
+
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert archived_verdict.read_bytes() == original
+    assert all(json.loads(results.read_text(encoding="utf-8"))["gates"].values())
+    receipt = json.loads(verdict.read_text(encoding="utf-8"))
+    assert receipt["verdict"] == "PASS"
+    assert receipt["artifacts"] == [str(results), str(verdict)]
 
 
 def test_krieger_dougherty_curve_limits_and_monotonicity():
