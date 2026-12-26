@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "base_main": "e406ffdc2858807ccc24f4cda2ed537d86483cb1",
+  "base_main_tree": "b78d3001c43b7785ea48eb764fba4358b97a7f31",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 207,
+  "scripts_tracked_files_after": 205,
+  "entries": [
+    {
+      "old_path": "scripts/_make_figures_p219.py",
+      "new_path": "development/audit/m34561/make_figures.py",
+      "git_mode": "100644",
+      "original_git_blob": "8fb9a615fe102578650fc1784ba777aa55f729da",
+      "original_sha256": "11e1a2faccd9d9420f5f2600d1c5757b4763da567929f620596e3eebe7287930",
+      "original_size_bytes": 6765,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e406ffdc2858807ccc24f4cda2ed537d86483cb1/scripts/_make_figures_p219.py",
+      "candidate_git_blob": "c7a062cbc6b179f53fbdd9bd752e1720fc6f4638",
+      "candidate_sha256": "f10b95ff5e97d3cfafd3003ff348d30807258580c3739991a02e78e266efe144",
+      "change": "Find the canonical checkout at the new script location and direct rendered outputs to a configurable, separate path. Plotting and the existing solver call are unchanged."
+    },
+    {
+      "old_path": "scripts/_publish_report_p219.py",
+      "new_path": "development/audit/m34561/publish_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "7d44d01c972f8ae6bdb7f4e205e8ebee7c48a17c",
+      "original_sha256": "bf91b8f4c448e8852437094d65c16eedc870d346fcbf62fb6ec71e056dd259c8",
+      "original_size_bytes": 4387,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e406ffdc2858807ccc24f4cda2ed537d86483cb1/scripts/_publish_report_p219.py",
+      "candidate_git_blob": "3bb14e1904ac0de2e6e3cf3beefd0633b960c3b8",
+      "candidate_sha256": "59b76bc5cf7a2274ea5444c7cbb83a0131c6dd531cf5ac359833c2db8d9f70f5",
+      "change": "Resolve published inputs from the new script location and expose standalone local payload export. The original network publication routine is unchanged."
+    }
+  ],
+  "compatibility": {
+    "old_path_scan": "Only the immutable post-R62 receipt names the former script paths. The ledger pins both former URLs.",
+    "render": "python development/audit/m34561/make_figures.py --out outputs/m34561/figures",
+    "payload": "python development/audit/m34561/publish_report.py --payload-out outputs/m34561/report-payload.json",
+    "publish": "python development/audit/m34561/publish_report.py",
+    "dependencies": {
+      "render": [
+        "Python",
+        "NumPy",
+        "Matplotlib",
+        "PyTorch",
+        "src/tensorlbm/nonnewtonian_verification_ladder.py",
+        "benchmarks/p219_n03_nonnewtonian_verification_ladder/result.json"
+      ],
+      "offline_payload": [
+        "Python standard library",
+        "docs/m34561/report.md",
+        "docs/m34561/figures/fig1_powerlaw_profiles.png",
+        "docs/m34561/figures/fig2_stress_consistency.png",
+        "docs/m34561/figures/fig3_hb_plug.png",
+        "docs/m34561/figures/fig4_convergence.png"
+      ],
+      "publish": [
+        "curl",
+        "authorized historical report API endpoint and credentials"
+      ]
+    },
+    "retained_roots": {
+      "app": "Published product and deployment compatibility.",
+      "models": "Published SUBOFF checkpoint until verified original-data inference and retrieval compatibility.",
+      "scripts": "Active shared maintenance and published case commands need owner-by-owner migration."
+    }
+  },
+  "preserved_input_sha256": {
+    "benchmarks/p219_n03_nonnewtonian_verification_ladder/case.json": "fcd4d7cbc5c4217638949ad08b1fc9bf8f34d5d4e041509d94fd688a7a4bd0f8",
+    "benchmarks/p219_n03_nonnewtonian_verification_ladder/run.py": "0bee94edcb27541fc6802a310513faa7fac7a292bd07fa5fee5d4fa8baf4f4f8",
+    "benchmarks/p219_n03_nonnewtonian_verification_ladder/result.json": "07ddc93a6e31e1df27976c47485f7a3b70e3723b4a8e601849149bbe03b1e0ff",
+    "benchmarks/p219_n03_nonnewtonian_verification_ladder/gates.json": "e39d45fabf598a4ea792c8276c7fc2cb30e96bd791200dc0bcca74f34b6ae1c9",
+    "docs/m34561/report.md": "47fe6971c18a1670b416d61714b2477920477fe2d4c1868a1e88c3efc2e77ef4",
+    "docs/m34561/figures/fig1_powerlaw_profiles.png": "23914055705a1aa65277d170d7ae86ca6fef11e0ecad14b72af0ab47ce101c68",
+    "docs/m34561/figures/fig2_stress_consistency.png": "7aac4bed009bc092fa7cb08cba77dcbeb74084afa1608c01668265e00dc7dd96",
+    "docs/m34561/figures/fig3_hb_plug.png": "1544cdc00945833594bee2c7f77f5c5d47590d88b1257fa9456167c78b157bfe",
+    "docs/m34561/figures/fig4_convergence.png": "966ab4ba0eb9d16aec6e331b25a97faa297c551614a2b92e5bf1707b8cdc5534",
+    "docs/m34561/figures/manifest.json": "f78da444fbedc74eac765664de8f0f121e1a75f8b595e1311b1da58bf6d25600"
+  },
+  "verification": {
+    "offline_payload": "Full JSON object matches the original builder; all four decoded images match published Git blobs.",
+    "exported_payload_bytes": 454066,
+    "exported_payload_sha256": "a08c08dad8f55e66a1b7e587da8a6b1c2bd8195ac789835ba64bc1634083db1f",
+    "renderer": "Help and published-output protection passed from outside the checkout. The AST of all render statements from the archive load onward is identical.",
+    "scope": "The renderer includes a 20,000-step plug-flow call; rendering and numerical replay were deferred. No report was sent to the platform."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

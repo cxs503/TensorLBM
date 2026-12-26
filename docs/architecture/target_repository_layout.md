@@ -27,6 +27,12 @@ and [CT pore-scale simulation](../../development/verification/ct_pore_scale_inta
 are preserved under development. Invoke these paths from the repository root
 with `PYTHONPATH=src`; the CT runner accepts an explicit `--output-dir`.
 
+The [P219-N03 report-tool ledger](migrations/p219-n03-report-tools-2026-12-27.json)
+places the historical renderer and publisher under development. The report and
+four published images retain their paths and bytes. The archived payload can
+be reproduced offline, and the existing benchmark is discoverable with the
+original case, result and gate files. Scientific replay remains open.
+
 The [P219-N10 figure migration ledger](migrations/p219-n10-rarefied-audit-figures-2026-12-26.json)
 places the rarefied-flow figure generator with the audit inputs. Both generated
 PNG files match the original entry point byte for byte. The ledger links the
