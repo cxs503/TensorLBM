@@ -41,7 +41,15 @@ def test_planar_lift_round_trip_and_conserved_moments() -> None:
     d3_momentum = torch.einsum("qa,qzyx->azyx", c3, d3)
     torch.testing.assert_close(d3.sum(dim=0), d2.sum(dim=0))
     torch.testing.assert_close(d3_momentum[:2], d2_momentum)
-    assert torch.count_nonzero(d3_momentum[2]) == 0
+    # Reflected directions must cancel pointwise. Pair them before any
+    # reduction so exact zero does not depend on the einsum reduction order.
+    up = c3[:, 2] == 1
+    reflected = c3[up].clone()
+    reflected[:, 2] = -1
+    matches = (reflected[:, None, :] == c3[None, :, :]).all(dim=-1)
+    assert torch.all(matches.sum(dim=1) == 1)
+    _, down = matches.nonzero(as_tuple=True)
+    assert torch.count_nonzero(d3[up] - d3[down]) == 0
 
 
 @pytest.mark.parametrize("tau", (0.53, 0.68, 1.1))

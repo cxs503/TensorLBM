@@ -1,0 +1,29 @@
+{
+  "scope": "D2Q9 BGK body-force Poiseuille flow in a 10 × 10 channel with Guo forcing and halfway bounce-back. The published verdict only gates the centreline velocity.",
+  "criteria": {
+    "centreline": "The runner requires relative centreline velocity error below 0.03 against u_max = G_x * H^2 / (8 * nu).",
+    "profile_diagnostic": "The independent audit records the original abscissa mismatch. Profile L2 and maximum-point errors in the original verdict are not acceptance criteria.",
+    "configuration": "The runner uses tau=1.1 and nu=0.2; the historical case specification lists tau=0.9."
+  },
+  "source": [
+    "benchmarks/LBM-BLACK-FORCE-POISEUILLE/run.py",
+    "src/tensorlbm/brinkman_channel.py"
+  ],
+  "config": [
+    "benchmarks/LBM-BLACK-FORCE-POISEUILLE/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-BLACK-FORCE-POISEUILLE/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/LBM-BLACK-FORCE-POISEUILLE/verdict.json"
+  ],
+  "evidence": [
+    "benchmarks/LBM-BLACK-FORCE-POISEUILLE/audit.json",
+    "development/audit/m35444/verify_poiseuille.py",
+    "development/audit/m35444/make_figure.py",
+    "development/audit/m35444/make_report.py",
+    "docs/m35444/poiseuille_review.png"
+  ]
+}

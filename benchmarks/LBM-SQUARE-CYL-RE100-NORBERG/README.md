@@ -66,3 +66,13 @@ PYTHONPATH=src python3 benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/run.py \
 - **仓根索引登记**：`benchmark_case.json`（tools/benchmark_registry.py 可查
   `--case campaign:LBM-SQUARE-CYL-RE100-NORBERG`）+ 根 README 定量验证表新增行。
 - **回归**：tests/test_square_cyl_norberg.py 5 passed。
+
+## m35449 独立复跑
+
+`LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/` 的规格和运行脚本与本案例逐字节一致。
+该交付的[历史判定](../LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/verdict.json)
+沿用 R1 的 Cd = 1.5093、St = 0.1492。本目录中的 [R1 汇总](results.json)
+可查，判定所引用运行目录中的原始 `results.json`、`series.npz` 和
+`field.npz` 尚未找到。此后，[独立审计](../LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/audit.json)
+和[报告](../../docs/m35449/report.md)记录了集群暂存权限失败，以及 CPU 复跑未到达采样窗口。
+本次独立复跑尚无 Cd 或 St，当前科学验收状态为 `not_evaluated`。

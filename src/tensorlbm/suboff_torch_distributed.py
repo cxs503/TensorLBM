@@ -121,29 +121,47 @@ _ALLOWED_COMPILE_MODES = tuple(m for m in ALLOWED_COMPILE_MODES if m is not None
 # Environment mapping for scheduler-direct launch (no torchrun)
 # ---------------------------------------------------------------------------
 
-# Ordered fallback lists: first match wins.
+# Ordered fallback lists: first match wins.  Only generic / industry-standard
+# names are built in (torchrun and common MPI/PMIx/Slurm conventions).  A
+# scheduler that exports different variable names can map them via the
+# ``TENSORLBM_*_ENVS`` override lists (comma-separated names, probed in order
+# before the built-in fallbacks) — site-specific names live only in the site's
+# job script, never in this repository.
 _RANK_ENVS = [
     "RANK",
     "OMPI_COMM_WORLD_RANK",
     "PMIX_RANK",
-    "CCS_TASK_INDEX",
-    "PET_NODE_RANK",
-    "CCS_NODE_RANK",
+    "PMI_RANK",
+    "SLURM_PROCID",
 ]
 _SIZE_ENVS = [
     "WORLD_SIZE",
     "OMPI_COMM_WORLD_SIZE",
     "PMIX_SIZE",
-    "REPLICA",
-    "PET_NNODES",
+    "SLURM_NTASKS",
 ]
 _MASTER_ENVS = [
     "MASTER_ADDR",
-    "PET_MASTER_ADDR",
-    "CCS_PRIMARY_NODE_IP",
-    "CCS_PRIMARY_NODE",
 ]
 _DEFAULT_PORT = 29500
+
+# Optional override lists (comma-separated env-var names).  When set, the
+# named variables are probed in order before the built-in fallbacks.
+_RANK_ENVS_OVERRIDE = "TENSORLBM_RANK_ENVS"
+_SIZE_ENVS_OVERRIDE = "TENSORLBM_WORLD_ENVS"
+_MASTER_ENVS_OVERRIDE = "TENSORLBM_MASTER_ENVS"
+
+
+def _parse_env_name_list(value: str | None) -> list[str]:
+    """Split a comma-separated env-var name list, dropping blanks."""
+    if not value:
+        return []
+    return [name.strip() for name in value.split(",") if name.strip()]
+
+
+def _effective_envs(override_var: str, builtin: list[str]) -> list[str]:
+    """Return the effective probe list: override names first, then builtin."""
+    return _parse_env_name_list(os.environ.get(override_var)) + builtin
 
 
 def _resolve_env(envs: list[str], default: str) -> str:
@@ -162,8 +180,11 @@ def _fallback_init_distributed(
 
     Supports both ``torchrun`` env vars (``RANK``, ``WORLD_SIZE``,
     ``MASTER_ADDR``, ``MASTER_PORT``) and scheduler-direct launch env vars
-    (OpenMPI ``OMPI_COMM_WORLD_RANK``, Slurm ``PMIX_RANK``, CCS
-    ``CCS_TASK_INDEX``, PETSc ``PET_NODE_RANK``, etc.).
+    (OpenMPI ``OMPI_COMM_WORLD_RANK``, PMIx ``PMIX_RANK``/``PMI_RANK``,
+    Slurm ``SLURM_PROCID``, etc.).  A scheduler that exports different
+    variable names can map them via ``TENSORLBM_RANK_ENVS`` /
+    ``TENSORLBM_WORLD_ENVS`` / ``TENSORLBM_MASTER_ENVS`` (comma-separated
+    names, probed in order before the built-in fallbacks).
 
     Args:
         backend: ``"nccl"``, ``"gloo"``, or ``None`` (auto-detect).
@@ -175,10 +196,12 @@ def _fallback_init_distributed(
         return dist.get_rank(), dist.get_world_size()
     if backend is None:
         backend = "nccl" if torch.cuda.is_available() else "gloo"
-    rank = int(_resolve_env(_RANK_ENVS, "0"))
-    world = int(_resolve_env(_SIZE_ENVS, "1"))
+    rank = int(_resolve_env(_effective_envs(_RANK_ENVS_OVERRIDE, _RANK_ENVS), "0"))
+    world = int(_resolve_env(_effective_envs(_SIZE_ENVS_OVERRIDE, _SIZE_ENVS), "1"))
     if world > 1:
-        master_addr = _resolve_env(_MASTER_ENVS, "localhost")
+        master_addr = _resolve_env(
+            _effective_envs(_MASTER_ENVS_OVERRIDE, _MASTER_ENVS), "localhost"
+        )
         master_port = int(os.environ.get("MASTER_PORT", str(_DEFAULT_PORT)))
         dist.init_process_group(
             backend=backend,

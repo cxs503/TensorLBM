@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "base_main": "e406ffdc2858807ccc24f4cda2ed537d86483cb1",
-  "base_main_tree": "b78d3001c43b7785ea48eb764fba4358b97a7f31",
+  "base_main": "9613ac9cab2dd63385f45247e285c34f2aa363d7",
+  "base_main_tree": "668b0a946f7f02c67821e62476cde259aaa4cc4a",
   "top_level_directories_before": [
     ".github",
     "app",
@@ -29,8 +29,8 @@
     "tools"
   ],
   "retired_top_level_directories": [],
-  "scripts_tracked_files_before": 207,
-  "scripts_tracked_files_after": 205,
+  "scripts_tracked_files_before": 205,
+  "scripts_tracked_files_after": 203,
   "entries": [
     {
       "old_path": "scripts/_make_figures_p219.py",

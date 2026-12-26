@@ -4,29 +4,38 @@ Benchmark: LBM-BLACK-FORCE-POISEUILLE
 D2Q9 BGK Poiseuille flow with Guo force scheme.
 """
 
+import argparse
 import json
-import math
-import os
+import shlex
 import sys
+from pathlib import Path
+
 import numpy as np
 
-# Add src to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
+CASE = Path(__file__).resolve().parent
+ROOT = CASE.parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 
-from tensorlbm.brinkman_channel import (
+from tensorlbm.brinkman_channel import (  # noqa: E402
     BrinkmanChannelConfig,
-    run_brinkman_channel,
     exact_brinkman_profile,
-    exact_centreline_velocity,
+    run_brinkman_channel,
 )
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=ROOT / "outputs" / "black_force_poiseuille")
+    out = parser.parse_args().out
+    verdict_path = out / "verdict.json"
+    profile_path = out / "profile.png"
+    if any(path.resolve().parent == CASE for path in (verdict_path, profile_path)):
+        parser.error("--out would write into the archived benchmark case")
+
     # Parameters
     nx = 10
     ny = 10  # H = ny - 2 = 8
     G_x = 0.001
-    nu_target = 0.2
     # nu = 1/3 * (tau - 0.5) => tau = 3*nu + 0.5 = 1.1
     tau = 1.1
     steps = 100000
@@ -41,7 +50,7 @@ def main():
         permeability=1e10,  # Large K for pure Poiseuille
     )
     
-    print(f"Running Poiseuille flow benchmark...")
+    print("Running Poiseuille flow benchmark...")
     print(f"  nx={nx}, ny={ny}, H={cfg.height}")
     print(f"  tau={tau}, nu={cfg.nu}")
     print(f"  G_x={G_x}")
@@ -62,7 +71,7 @@ def main():
     u_bar_analytic = G_x * h**2 / (3.0 * cfg.nu)
     
     # Analytical profile
-    y_analytic, u_analytic = exact_brinkman_profile(G_x, cfg.nu, 1e10, h, n=len(y))
+    _, u_analytic = exact_brinkman_profile(G_x, cfg.nu, 1e10, h, n=len(y))
     
     # Errors
     u_max_err = abs(u_centre_num - u_max_analytic) / abs(u_max_analytic)
@@ -74,7 +83,7 @@ def main():
     # Max error
     u_max_profile_err = np.max(np.abs(u_num - u_analytic)) / np.max(np.abs(u_analytic))
     
-    print(f"\nResults:")
+    print("\nResults:")
     print(f"  u_max_analytic = {u_max_analytic}")
     print(f"  u_max_simulated = {u_centre_num}")
     print(f"  u_max_rel_error = {u_max_err}")
@@ -113,16 +122,21 @@ def main():
             "rel_tol": tol,
             "quantity": "u_max"
         },
-        "repro_cmd": "PYTHONPATH=src python benchmarks/LBM-BLACK-FORCE-POISEUILLE/run.py",
-        "artifacts": [
-            "benchmarks/LBM-BLACK-FORCE-POISEUILLE/verdict.json",
-            "benchmarks/LBM-BLACK-FORCE-POISEUILLE/profile.png"
-        ],
-        "notes": f"Design value u_max=0.0005 was incorrect. Corrected to u_max=0.04 based on analytic derivation: u_max = G_x*H^2/(8*nu) = 0.001*64/(8*0.2) = 0.04. Note: prompt specified tau=1.1 (nu=0.3) but also nu=0.2. Used tau=1.1 (nu=0.2) as primary physical parameter. u_max error 1.375% < 3% tolerance. Profile L2 error is high due to wall discretization error dominating the norm."
+        "repro_cmd": (
+            "python benchmarks/LBM-BLACK-FORCE-POISEUILLE/run.py --out " + shlex.quote(str(out))
+        ),
+        "artifacts": [str(verdict_path), str(profile_path)],
+        "notes": (
+            "The executed tau is 1.1 with nu=0.2. The historical case spec lists tau=0.9. "
+            "Only the centreline velocity is gated. Profile diagnostics still use the "
+            "original sampling convention, which does not align with the fluid-node coordinates. "
+            "See audit.json for the independent review of this difference."
+        ),
     }
     
     # Save verdict
-    with open('benchmarks/LBM-BLACK-FORCE-POISEUILLE/verdict.json', 'w') as f:
+    out.mkdir(parents=True, exist_ok=True)
+    with verdict_path.open("w", encoding="utf-8") as f:
         json.dump(verdict, f, indent=2)
     
     # Plot profile
@@ -139,14 +153,14 @@ def main():
     ax.legend()
     ax.grid(True)
     plt.tight_layout()
-    plt.savefig('benchmarks/LBM-BLACK-FORCE-POISEUILLE/profile.png')
+    plt.savefig(profile_path)
     plt.close()
     
     print(f"\nVerdict: {verdict['verdict']}")
-    print(f"Profile plot saved to benchmarks/LBM-BLACK-FORCE-POISEUILLE/profile.png")
+    print(f"Profile plot saved to {profile_path}")
     
     return verdict['verdict']
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(0 if main() == "PASS" else 1)

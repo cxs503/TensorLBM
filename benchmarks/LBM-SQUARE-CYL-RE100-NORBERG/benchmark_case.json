@@ -13,7 +13,8 @@
       "st_rel_error": 0.015,
       "source": "R1 cluster run cj7482 (n315, 32 threads, 4781.3 s, finite=true)"
     },
-    "current_scientific_acceptance": "see verdict.json (m31934 registration round)"
+    "current_scientific_acceptance": "not_evaluated",
+    "m35449_independent_replay": "The cluster staging directory denied access and the CPU run did not reach the scoring window. No new Cd or St was measured."
   },
   "source": [
     "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/run.py",
@@ -53,6 +54,11 @@
   "evidence": [
     "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/audit.json",
     "docs/m31822/verdict.json",
-    "docs/m31822/verification.md"
+    "docs/m31822/verification.md",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/audit.json",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/verdict.json",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/case.json",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/run.py",
+    "docs/m35449/report.md"
   ]
 }

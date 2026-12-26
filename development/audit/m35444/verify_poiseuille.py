@@ -9,9 +9,14 @@ Does NOT trust the prior verdict (m35440). Recomputes:
      SIMULATION node abscissae (run.py evaluates it at linspace(-h,h,n),
      which mismatches the node positions -> inflates the reported L2)
 """
-import sys, math
+import math
+import sys
+from pathlib import Path
+
 import numpy as np
-sys.path.insert(0, '/root/tp-agent/work/m35444/src')
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "src"))
 
 G = 0.001
 NU = 0.2

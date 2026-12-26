@@ -1,11 +1,22 @@
 #!/usr/bin/env python3
-"""Assemble the m35444 review report (all numbers injected from artifacts)."""
-import base64, json, os
+"""Assemble the m35444 review report from the tracked audit and figure."""
+import argparse
+import base64
+import json
+from pathlib import Path
 
-W = '/root/tp-agent/work/m35444'
-audit = json.load(open(f'{W}/benchmarks/LBM-BLACK-FORCE-POISEUILLE/audit.json'))
-prior = json.load(open(f'{W}/benchmarks/LBM-BLACK-FORCE-POISEUILLE/verdict.json'))
-png = open(f'{W}/docs/m35444/poiseuille_review.png', 'rb').read()
+ROOT = Path(__file__).resolve().parents[3]
+CASE = ROOT / "benchmarks/LBM-BLACK-FORCE-POISEUILLE"
+FIGURE = ROOT / "docs/m35444/poiseuille_review.png"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--out", type=Path, default=ROOT / "outputs/m35444/report.json")
+out = parser.parse_args().out
+if out.resolve().parent in {CASE.resolve(), FIGURE.parent.resolve()}:
+    parser.error("--out would write into the archived audit inputs")
+
+audit = json.loads((CASE / "audit.json").read_text(encoding="utf-8"))
+prior = json.loads((CASE / "verdict.json").read_text(encoding="utf-8"))
+png = FIGURE.read_bytes()
 b64 = base64.b64encode(png).decode()
 
 g = audit['rerun_got']; e = audit['rel_error']
@@ -134,7 +145,7 @@ report = {
         "png_base64": b64,
     }],
 }
-out = '/tmp/report_m35444.json'
-json.dump(report, open(out, 'w'), ensure_ascii=False)
-print('report bytes:', os.path.getsize(out))
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(json.dumps(report, ensure_ascii=False), encoding="utf-8")
+print('report bytes:', out.stat().st_size)
 print('headline ok:', md.startswith('PASS'))

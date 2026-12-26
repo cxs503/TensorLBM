@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "base_main": "d79afcb46bf8c85b82fafad1c0797e5df0ae5fd1",
+  "base_main_tree": "b427a420c93fa5f0a39fa569b6691eb67952b884",
+  "parent_candidate": "2c2cabb530525bcd99b7ff9d07dd45f77b4aeb66",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "docs_m35444_tracked_paths_before": 4,
+  "docs_m35444_tracked_paths_after": 1,
+  "entries": [
+    {
+      "old_path": "docs/m35444/make_figure.py",
+      "new_path": "development/audit/m35444/make_figure.py",
+      "git_mode": "100644",
+      "original_git_blob": "c3a4991d2d5ea171a05201bc2e66cbf7fd44a439",
+      "original_sha256": "81b1c5e147ca93beaceae90ff5a5c05fc4f4b68a309c30a272aee67bf5d99da0",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/d79afcb46bf8c85b82fafad1c0797e5df0ae5fd1/docs/m35444/make_figure.py",
+      "candidate_git_blob": "36ab0c90a98ef275498a6f1194fdd515c0bae79a",
+      "candidate_sha256": "26588b3ea1f4d271cef42a0d2c6eca8c72dfa79069073a10f1d6595c97730e08"
+    },
+    {
+      "old_path": "docs/m35444/make_report.py",
+      "new_path": "development/audit/m35444/make_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "77944a5ae01a85d5ee16fd786a39fbb710860489",
+      "original_sha256": "935df4f1413a19807d9b2902564afd3f84bb245bf82e5a0768b9535a18b14467",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/d79afcb46bf8c85b82fafad1c0797e5df0ae5fd1/docs/m35444/make_report.py",
+      "candidate_git_blob": "5bc78434d7593d0058b48176832fcc2f2f78c4d7",
+      "candidate_sha256": "6aeb256728539aaa44c79f9dc893203ed1a687947af49f8ce19c4f70f11abc23"
+    },
+    {
+      "old_path": "docs/m35444/verify_poiseuille.py",
+      "new_path": "development/audit/m35444/verify_poiseuille.py",
+      "git_mode": "100644",
+      "original_git_blob": "fff2efee913626beb0399a6a9dba77604eb15620",
+      "original_sha256": "697d914bc3fab79b3a058800034f9edc88987e12bf658305190513b2ba8bd90b",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/d79afcb46bf8c85b82fafad1c0797e5df0ae5fd1/docs/m35444/verify_poiseuille.py",
+      "candidate_git_blob": "e93e6d3b5ed699440b03e9eecc10bfff84c4a461",
+      "candidate_sha256": "54c5a45cddbaebe58d4d0c096277056e8477234237ac6acbdce1517ea39a030a"
+    }
+  ],
+  "published_figure": {
+    "path": "docs/m35444/poiseuille_review.png",
+    "sha256": "3d4f4561a5006ecef2009b836f3d501a6065e281d6f63d2082deffcff02e7760",
+    "git_blob": "10d62ca5b5ded111faa61a864f994eb4a071b76c"
+  },
+  "compatibility": {
+    "original_commands": "The original files are readable at the pinned URLs. They contained hard-coded private checkout paths.",
+    "inspection": "The immutable audit JSON and report text retain their original path strings. The current registry resolves the new tool paths and the original figure.",
+    "active_commands": [
+      "python development/audit/m35444/make_report.py --out outputs/m35444/report.json",
+      "python development/audit/m35444/make_figure.py --out outputs/m35444/poiseuille_review.png",
+      "python development/audit/m35444/verify_poiseuille.py"
+    ],
+    "runtime_dependencies": {
+      "make_report.py": [
+        "Python standard library",
+        "tracked audit JSON",
+        "tracked original verdict JSON",
+        "published audit PNG"
+      ],
+      "make_figure.py": [
+        "NumPy",
+        "Matplotlib",
+        "src/tensorlbm/brinkman_channel.py"
+      ],
+      "verify_poiseuille.py": [
+        "NumPy",
+        "src/tensorlbm/brinkman_channel.py"
+      ]
+    }
+  },
+  "verification": {
+    "comparison": "Reassembled the historical report using original tracked inputs and a disposable output. The baseline adapted only the two hard-coded filesystem paths. The relocated report matches that output byte for byte.",
+    "report_sha256": "5dc680fb70f1f1f6737d7afcc67580c74e0359ad8bdd55fe42b331d880c39faf",
+    "numerical_code_comparison": "The verification and figure calculation blocks match the original source text byte for byte.",
+    "figure_cli": "Help and overwrite refusal checked. Original tracked figure hash retained.",
+    "scientific_replay": "not_run"
+  }
+}
