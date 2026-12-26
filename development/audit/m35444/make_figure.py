@@ -1,8 +1,18 @@
 #!/usr/bin/env python3
 """Confirm the L2 abscissa-mismatch diagnosis + generate report figure."""
+import argparse
 import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--out", type=Path, default=ROOT / "outputs/m35444/poiseuille_review.png")
+out = parser.parse_args().out
+if out.resolve() == (ROOT / "docs/m35444/poiseuille_review.png").resolve():
+    parser.error("--out would overwrite the published audit figure")
+
 import numpy as np
-sys.path.insert(0, '/root/tp-agent/work/m35444/src')
+sys.path.insert(0, str(ROOT / "src"))
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -66,6 +76,6 @@ ax.set_xlabel('channel height H (fluid rows)'); ax.set_ylabel('relative error %'
 ax.set_title('Convergence to analytic Poiseuille (order = 2.00)')
 ax.legend(fontsize=8); ax.grid(True, which='both')
 plt.tight_layout()
-out = '/root/tp-agent/work/m35444/docs/m35444/poiseuille_review.png'
+out.parent.mkdir(parents=True, exist_ok=True)
 plt.savefig(out, dpi=130)
 print("figure saved:", out)

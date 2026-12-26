@@ -7,15 +7,21 @@ form and the solver drift apart.
 
 from __future__ import annotations
 
+import json
 import math
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
 
 import numpy as np
 import pytest
 
 from tensorlbm.brinkman_channel import (
-    BrinkmanChannelConfig,
     CX,
     CY,
+    BrinkmanChannelConfig,
     _stream,
     exact_brinkman_profile,
     exact_centreline_velocity,
@@ -36,6 +42,40 @@ def test_reference_residuals_are_small():
     assert chk["mean_closed_vs_quad_rel"] < 1e-6
     assert chk["stokes_limit_rel"] < 1e-5
     assert chk["darcy_limit_rel"] < 1e-3
+
+
+def test_black_force_runner_preserves_archived_verdict(tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    case = Path("benchmarks/LBM-BLACK-FORCE-POISEUILLE")
+    copied_case = tmp_path / case
+    shutil.copytree(root / case, copied_case)
+    archived_verdict = copied_case / "verdict.json"
+    original = archived_verdict.read_bytes()
+    archived_profile = copied_case / "profile.png"
+    original_profile = archived_profile.read_bytes() if archived_profile.exists() else None
+    out = tmp_path / "result"
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.pathsep.join(filter(None, (str(root / "src"), env.get("PYTHONPATH"))))
+
+    run = subprocess.run(
+        [sys.executable, str(copied_case / "run.py"), "--out", str(out)],
+        cwd=tmp_path,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=120,
+    )
+
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert archived_verdict.read_bytes() == original
+    assert (archived_profile.read_bytes() if archived_profile.exists() else None) == original_profile
+    profile = out / "profile.png"
+    assert profile.is_file()
+    verdict = out / "verdict.json"
+    result = json.loads(verdict.read_text(encoding="utf-8"))
+    assert result["artifacts"] == [str(verdict), str(profile)]
+    assert result["rel_error"]["u_max"] < result["tolerance"]["rel_tol"] == 0.03
 
 
 def test_shape_function_limits():
@@ -91,7 +131,9 @@ def test_guo_source_is_zero_sum():
     S = guo_source_2d(rho, ux, uy, ax, ay, 0.8)
     assert np.abs(S.sum(axis=0)).max() < 1e-18
     # the truncation that drops the 9 (c.u)(c.a) partner must NOT be zero-sum
-    from tensorlbm.brinkman_channel import CX as CXa, CY as CYa, W as Wa
+    from tensorlbm.brinkman_channel import CX as CXa
+    from tensorlbm.brinkman_channel import CY as CYa
+    from tensorlbm.brinkman_channel import W as Wa
 
     a_dot_c = CXa[:, None, None] * ax[None] + CYa[:, None, None] * ay[None]
     u_dot_a = ux * ax + uy * ay
