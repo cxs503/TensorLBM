@@ -7,7 +7,7 @@
    "index_rows": 0,
    "machine": "unknown",
    "machine_key": null,
-   "machine_source": null,
+   "machine_source": "benchmarks/pending/acoustic_pulse_2d/result.json",
    "readme": true,
    "result_json": true,
    "validation_status_json": false
@@ -55,7 +55,7 @@
    "index_rows": 1,
    "machine": "unknown",
    "machine_key": null,
-   "machine_source": null,
+   "machine_source": "benchmarks/pending/blasius_flat_plate/result.json",
    "readme": true,
    "result_json": true,
    "validation_status_json": false
@@ -79,7 +79,7 @@
    "index_rows": 1,
    "machine": "unknown",
    "machine_key": null,
-   "machine_source": null,
+   "machine_source": "benchmarks/pending/capillary_invasion_washburn/result.json",
    "readme": true,
    "result_json": true,
    "validation_status_json": false
@@ -139,7 +139,7 @@
    "index_rows": 1,
    "machine": "unknown",
    "machine_key": null,
-   "machine_source": null,
+   "machine_source": "benchmarks/pending/collision_kernels_3d_tg/result.json",
    "readme": true,
    "result_json": true,
    "validation_status_json": false
@@ -307,7 +307,7 @@
    "index_rows": 1,
    "machine": "unknown",
    "machine_key": null,
-   "machine_source": null,
+   "machine_source": "benchmarks/pending/forchheimer/result.json",
    "readme": true,
    "result_json": true,
    "validation_status_json": false
@@ -403,7 +403,7 @@
    "index_rows": 1,
    "machine": "unknown",
    "machine_key": null,
-   "machine_source": null,
+   "machine_source": "benchmarks/pending/permeability3d/result.json",
    "readme": true,
    "result_json": true,
    "validation_status_json": false
@@ -499,7 +499,7 @@
    "index_rows": 0,
    "machine": "unknown",
    "machine_key": null,
-   "machine_source": null,
+   "machine_source": "benchmarks/pending/pseudopotential_edm_upgrade/result_isotropy.json",
    "readme": false,
    "result_json": false,
    "validation_status_json": false
@@ -689,9 +689,9 @@
    "dir": "benchmarks/pending/staircase_wall_offset",
    "index_class": null,
    "index_rows": 0,
-   "machine": "unknown",
-   "machine_key": null,
-   "machine_source": null,
+   "machine": "fail",
+   "machine_key": "acceptance",
+   "machine_source": "benchmarks/pending/staircase_wall_offset/artifacts/result.json",
    "readme": false,
    "result_json": false,
    "validation_status_json": false
@@ -751,7 +751,7 @@
    "index_rows": 1,
    "machine": "unknown",
    "machine_key": null,
-   "machine_source": null,
+   "machine_source": "benchmarks/pending/taylor_aris_dispersion/result.json",
    "readme": true,
    "result_json": true,
    "validation_status_json": false
@@ -775,7 +775,7 @@
    "index_rows": 0,
    "machine": "unknown",
    "machine_key": null,
-   "machine_source": null,
+   "machine_source": "benchmarks/pending/trt_wall_accuracy/result.json",
    "readme": false,
    "result_json": true,
    "validation_status_json": false
@@ -787,7 +787,7 @@
    "index_rows": 1,
    "machine": "unknown",
    "machine_key": null,
-   "machine_source": null,
+   "machine_source": "benchmarks/pending/two_phase_poiseuille/result.json",
    "readme": true,
    "result_json": true,
    "validation_status_json": false
@@ -810,9 +810,9 @@
   "advertised_verified": 94,
   "pending_dirs": 67,
   "pending_index_rows": 34,
-  "pending_machine_fail": 22,
+  "pending_machine_fail": 23,
   "pending_machine_pass": 1,
-  "pending_machine_unknown": 44,
+  "pending_machine_unknown": 43,
   "pending_with_readme": 54,
   "pending_with_result_json": 32,
   "status_md_verified_rows": 39,
@@ -1179,7 +1179,7 @@
    },
    {
     "case": "pseudopotential_edm_upgrade",
-    "detail": "no README and no machine verdict on disk",
+    "detail": "no README and no recognized pass/fail verdict in benchmarks/pending/pseudopotential_edm_upgrade/result_isotropy.json",
     "id": "missing_machine_verdict",
     "severity": "soft"
    },
@@ -1196,14 +1196,8 @@
     "severity": "soft"
    },
    {
-    "case": "staircase_wall_offset",
-    "detail": "no README and no machine verdict on disk",
-    "id": "missing_machine_verdict",
-    "severity": "soft"
-   },
-   {
     "case": "trt_wall_accuracy",
-    "detail": "no README and no machine verdict on disk",
+    "detail": "no README and no recognized pass/fail verdict in benchmarks/pending/trt_wall_accuracy/result.json",
     "id": "missing_machine_verdict",
     "severity": "soft"
    }

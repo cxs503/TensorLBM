@@ -128,6 +128,31 @@ def test_legacy_campaign_verdicts_keep_original_evidence_scope():
     assert Path(michell["source"]) == pending / "ship_wave_michell" / "validation_status.json"
 
 
+def test_wall_offset_failure_uses_the_pending_artifact():
+    pending = ROOT / "benchmarks" / "pending" / "staircase_wall_offset"
+    source = pending / "artifacts" / "result.json"
+    acceptance = json.loads(source.read_text(encoding="utf-8"))["acceptance"]
+    assert acceptance["theta_le_3pct_interp"] is False
+    assert acceptance["delta_eff_le_0p05_interp"] is False
+
+    verdict = L.machine_verdict(pending)
+    assert verdict["state"] == "fail"
+    assert verdict["key"] == "acceptance"
+    assert Path(verdict["source"]) == source
+
+
+@pytest.mark.parametrize(
+    ("case", "filename"),
+    [("trt_wall_accuracy", "result.json"), ("pseudopotential_edm_upgrade", "result_isotropy.json")],
+)
+def test_metrics_without_a_verdict_remain_unknown_and_discoverable(case, filename):
+    directory = ROOT / "benchmarks" / "pending" / case
+    verdict = L.machine_verdict(directory)
+    assert verdict["state"] == "unknown"
+    assert verdict["key"] is None
+    assert Path(verdict["source"]) == directory / filename
+
+
 def test_write_is_idempotent_and_registration_converges(fixture: Path):
     L.write_artifacts(L.build_ledger(fixture), fixture)
     first = (fixture / "benchmarks" / "STATUS.md").read_text(encoding="utf-8")
