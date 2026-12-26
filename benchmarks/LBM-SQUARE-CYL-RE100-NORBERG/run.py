@@ -61,7 +61,14 @@ def square_mask(
 
 
 def strouhal_from_lift(lift: np.ndarray, dt: float, diameter: float, u_inf: float):
-    """Spectral Strouhal number (Hann window + parabolic peak) and zero-crossing check."""
+    """Spectral Strouhal number (Hann window + parabolic peak) and zero-crossing check.
+
+    ``dt`` is the sampling interval of ``lift`` expressed in the *same* time
+    units as ``diameter / u_inf`` (lattice units -> ``dt = 1``).  The shedding
+    frequency in cycles per unit time is ``f = (k + delta) / (N * dt)`` and
+    ``St = f * D / U``; the crossing cross-check uses the period
+    ``median(diff(cross)) * dt``.  (Regression: ``tests/test_square_cyl_norberg_strouhal_dt.py``.)
+    """
     signal = lift - lift.mean()
     if signal.size < 256:
         return float("nan"), float("nan")
@@ -73,7 +80,8 @@ def strouhal_from_lift(lift: np.ndarray, dt: float, diameter: float, u_inf: floa
         den = a - 2.0 * b + c
         if abs(den) > 1e-30:
             delta = float(0.5 * (a - c) / den)
-    st = float((k + delta) / signal.size * dt * diameter / u_inf)
+    f_peak = (k + delta) / (signal.size * dt)  # cycles per unit time
+    st = float(f_peak * diameter / u_inf)
     # hysteretic crossings for an independent period estimate
     thr = 0.25 * float(np.abs(signal).max())
     sig = np.where(signal >= thr, 1, np.where(signal <= -thr, -1, 0))
@@ -83,7 +91,8 @@ def strouhal_from_lift(lift: np.ndarray, dt: float, diameter: float, u_inf: floa
     cross = np.where((state[:-1] < 0) & (state[1:] > 0))[0] + 1
     st_cross = float("nan")
     if len(cross) >= 3:
-        st_cross = float(diameter / (u_inf * float(np.median(np.diff(cross)))))
+        period = float(np.median(np.diff(cross))) * dt  # samples -> time units
+        st_cross = float(diameter / (u_inf * period))
     return st, st_cross
 
 
@@ -93,6 +102,7 @@ def run(
     snapshot: bool = True,
     checkpoint_every: int = 2000,
     resume: bool = False,
+    device_name: str = "cpu",
 ):
     p = case["params"]
     D = int(p["D"])
@@ -111,7 +121,7 @@ def run(
     nthreads = int(p.get("threads", 8))
 
     torch.set_num_threads(nthreads)
-    device = torch.device("cpu")
+    device = torch.device(device_name)
     nx, ny = int(ld * D), int(hd * D)
     nu = u_in * D / re
     tau = 0.5 + 3.0 * nu
@@ -138,7 +148,7 @@ def run(
     ckpt_path = out_dir / CKPT_NAME
     if resume and ckpt_path.exists():
         ck = np.load(ckpt_path)
-        f = torch.from_numpy(ck["f"].astype(np.float32))
+        f = torch.from_numpy(ck["f"].astype(np.float32)).to(device)
         start_step = int(ck["step"])
         fx_hist = [float(v) for v in ck["fx"]]
         fy_hist = [float(v) for v in ck["fy"]]
@@ -165,8 +175,8 @@ def run(
                 torch.full((ny, 1), u_in, device=device, dtype=f.dtype),
                 uy_col,
             )[:, :, 0]
-        fx_hist.append(fx.item())
-        fy_hist.append(fy.item())
+        fx_hist.append(float(fx))
+        fy_hist.append(float(fy))
         if 0 < checkpoint_every and step % checkpoint_every == 0 and step <= steps:
             np.savez_compressed(
                 ckpt_path,
@@ -311,6 +321,11 @@ def main(argv=None):
     ap.add_argument("--threads", type=int, default=None)
     ap.add_argument("--checkpoint-every", type=int, default=2000)
     ap.add_argument("--no-snapshot", action="store_true")
+    ap.add_argument(
+        "--device",
+        default="cpu",
+        help="torch device for the LBM kernel (cpu | cuda); results are float32 either way",
+    )
     ap.add_argument("--resume", action="store_true")
     args = ap.parse_args(argv)
 
@@ -327,6 +342,7 @@ def main(argv=None):
         snapshot=not args.no_snapshot,
         checkpoint_every=args.checkpoint_every,
         resume=args.resume,
+        device_name=args.device,
     )
 
 

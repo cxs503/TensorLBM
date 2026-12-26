@@ -1,0 +1,29 @@
+{
+  "what": "thread-count determinism control on a reduced case (not the scored case)",
+  "case_params": {
+    "D": 20,
+    "Re": 100,
+    "domain": "16x16",
+    "steps": 1000,
+    "sponge_D": 4.0,
+    "cyl_x_D": 4.0
+  },
+  "threads_compared": [
+    1,
+    4
+  ],
+  "reference_threads": 1,
+  "comparisons": [
+    {
+      "threads": 4,
+      "vs_threads": 1,
+      "cd_max_abs_diff": 0.00095367431640625,
+      "cd_max_rel_diff": 5.960464477539064e-07,
+      "cl_max_abs_diff": 0.0005197525024414062,
+      "cl_max_rel_diff": 0.0067392110795103264,
+      "cd_window_mean_t": 1.7051,
+      "cd_window_mean_ref": 1.7051,
+      "bitwise_identical": false
+    }
+  ]
+}

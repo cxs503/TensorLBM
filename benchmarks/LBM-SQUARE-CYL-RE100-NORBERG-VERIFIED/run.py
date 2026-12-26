@@ -32,9 +32,13 @@ Usage::
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
+import os
+import socket
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -51,6 +55,14 @@ from tensorlbm.solver import collide_mrt, stream
 CKPT_NAME = "checkpoint.npz"
 
 
+def _sha256(path: Path) -> str | None:
+    """Digest of an artifact file (tamper-evidence for the verdict chain)."""
+    try:
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    except OSError:
+        return None
+
+
 def square_mask(
     nx: int, ny: int, x0: int, y0: int, side: int, device: torch.device
 ) -> torch.Tensor:
@@ -61,7 +73,14 @@ def square_mask(
 
 
 def strouhal_from_lift(lift: np.ndarray, dt: float, diameter: float, u_inf: float):
-    """Spectral Strouhal number (Hann window + parabolic peak) and zero-crossing check."""
+    """Spectral Strouhal number (Hann window + parabolic peak) and zero-crossing check.
+
+    ``dt`` is the sampling interval of ``lift`` expressed in the *same* time
+    units as ``diameter / u_inf`` (lattice units -> ``dt = 1``).  The shedding
+    frequency in cycles per unit time is ``f = (k + delta) / (N * dt)`` and
+    ``St = f * D / U``; the crossing cross-check uses the period
+    ``median(diff(cross)) * dt``.  (Regression: ``tests/test_square_cyl_norberg_strouhal_dt.py``.)
+    """
     signal = lift - lift.mean()
     if signal.size < 256:
         return float("nan"), float("nan")
@@ -73,7 +92,8 @@ def strouhal_from_lift(lift: np.ndarray, dt: float, diameter: float, u_inf: floa
         den = a - 2.0 * b + c
         if abs(den) > 1e-30:
             delta = float(0.5 * (a - c) / den)
-    st = float((k + delta) / signal.size * dt * diameter / u_inf)
+    f_peak = (k + delta) / (signal.size * dt)  # cycles per unit time
+    st = float(f_peak * diameter / u_inf)
     # hysteretic crossings for an independent period estimate
     thr = 0.25 * float(np.abs(signal).max())
     sig = np.where(signal >= thr, 1, np.where(signal <= -thr, -1, 0))
@@ -83,7 +103,8 @@ def strouhal_from_lift(lift: np.ndarray, dt: float, diameter: float, u_inf: floa
     cross = np.where((state[:-1] < 0) & (state[1:] > 0))[0] + 1
     st_cross = float("nan")
     if len(cross) >= 3:
-        st_cross = float(diameter / (u_inf * float(np.median(np.diff(cross)))))
+        period = float(np.median(np.diff(cross))) * dt  # samples -> time units
+        st_cross = float(diameter / (u_inf * period))
     return st, st_cross
 
 
@@ -93,6 +114,7 @@ def run(
     snapshot: bool = True,
     checkpoint_every: int = 2000,
     resume: bool = False,
+    device_name: str = "cpu",
 ):
     p = case["params"]
     D = int(p["D"])
@@ -111,7 +133,7 @@ def run(
     nthreads = int(p.get("threads", 8))
 
     torch.set_num_threads(nthreads)
-    device = torch.device("cpu")
+    device = torch.device(device_name)
     nx, ny = int(ld * D), int(hd * D)
     nu = u_in * D / re
     tau = 0.5 + 3.0 * nu
@@ -138,7 +160,7 @@ def run(
     ckpt_path = out_dir / CKPT_NAME
     if resume and ckpt_path.exists():
         ck = np.load(ckpt_path)
-        f = torch.from_numpy(ck["f"].astype(np.float32))
+        f = torch.from_numpy(ck["f"].astype(np.float32)).to(device)
         start_step = int(ck["step"])
         fx_hist = [float(v) for v in ck["fx"]]
         fy_hist = [float(v) for v in ck["fy"]]
@@ -152,6 +174,7 @@ def run(
     uy_amp = seed_ampl * u_in
 
     t0 = time.time()
+    started_utc = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for step in range(start_step + 1, steps + 1):
         f = collide_mrt(f, tau, tau_field=tau_field)
         f = stream(f)
@@ -165,8 +188,8 @@ def run(
                 torch.full((ny, 1), u_in, device=device, dtype=f.dtype),
                 uy_col,
             )[:, :, 0]
-        fx_hist.append(fx.item())
-        fy_hist.append(fy.item())
+        fx_hist.append(float(fx))
+        fy_hist.append(float(fy))
         if 0 < checkpoint_every and step % checkpoint_every == 0 and step <= steps:
             np.savez_compressed(
                 ckpt_path,
@@ -189,8 +212,11 @@ def run(
     w0 = int(warmup_frac * steps)
     cd_series, cl_series = fx_np / q_dyn, fy_np / q_dyn
     cd_mean = float(cd_series[w0:].mean())
+    cd_std = float(cd_series[w0:].std())
     cl_amp = float(np.abs(cl_series[w0:] - cl_series[w0:].mean()).max())
     st, st_cross = strouhal_from_lift(cl_series[w0:], 1.0, D, u_in)
+    # shedding periods contained in the analysis window (dt = 1 lattice step)
+    n_periods = float((steps - w0) * st * u_in / D) if math.isfinite(st) else float("nan")
 
     # reference comparison (scored refs only)
     refs = {r["quantity"]: r for r in case["ref"] if r.get("scored", True)}
@@ -239,7 +265,7 @@ def run(
 
     res = {
         "case": case["code"],
-        "anchor": "BENCH-LBM-SQUARE-CYL-RE100-NORBERG",
+        "anchor": case.get("anchor", "BENCH-LBM-SQUARE-CYL-RE100-NORBERG"),
         "D": D,
         "nx": nx,
         "ny": ny,
@@ -269,7 +295,9 @@ def run(
         "warmup_frac": warmup_frac,
         "analyze_from": w0,
         "cd": round(cd_mean, 4),
+        "cd_std": round(cd_std, 4),
         "cl_amp": round(cl_amp, 4),
+        "n_shedding_periods_in_window": round(n_periods, 2) if math.isfinite(n_periods) else None,
         "st": round(st, 4) if math.isfinite(st) else None,
         "st_crossing": round(st_cross, 4) if math.isfinite(st_cross) else None,
         "benchmark": {
@@ -292,6 +320,20 @@ def run(
         "finite": True,
         "elapsed_s": round(elapsed, 1),
         "resumed_from": start_step,
+        "provenance": {
+            "started_utc": started_utc,
+            "finished_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "host": socket.gethostname(),
+            "cwd": str(Path.cwd()),
+            "device": device_name,
+            "threads": nthreads,
+            "torch": torch.__version__,
+            "numpy": np.__version__,
+            "python": os.sys.version.split()[0],
+            "run_py_sha256": _sha256(Path(__file__).resolve()),
+            "series_sha256": _sha256(out_dir / "series.npz"),
+            "field_sha256": _sha256(out_dir / "field.npz") if snapshot else None,
+        },
     }
     (out_dir / "results.json").write_text(json.dumps(res, indent=2))
     if ckpt_path.exists():
@@ -311,6 +353,11 @@ def main(argv=None):
     ap.add_argument("--threads", type=int, default=None)
     ap.add_argument("--checkpoint-every", type=int, default=2000)
     ap.add_argument("--no-snapshot", action="store_true")
+    ap.add_argument(
+        "--device",
+        default="cpu",
+        help="torch device for the LBM kernel (cpu | cuda); results are float32 either way",
+    )
     ap.add_argument("--resume", action="store_true")
     args = ap.parse_args(argv)
 
@@ -327,6 +374,7 @@ def main(argv=None):
         snapshot=not args.no_snapshot,
         checkpoint_every=args.checkpoint_every,
         resume=args.resume,
+        device_name=args.device,
     )
 
 
