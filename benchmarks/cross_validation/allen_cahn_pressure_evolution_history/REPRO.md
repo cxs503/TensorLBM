@@ -4,7 +4,7 @@
 
 ```bash
 cd <TensorLBM 工作树>
-PYTHONPATH=src python3 benchmarks/cross_validation/allen_cahn_pressure_evolution_history/run.py
+PYTHONPATH=src python3 scripts/xval_m18194_pf_pressure_evolution.py
 ```
 
 - 资源：12 workers 并行，wall ≈ 360 s（12 核）；单核 ≈ 30 min。
@@ -30,8 +30,3 @@ PYTHONPATH=src python3 -m pytest tests/test_phasefield_pf_pressure_evolution_wal
 
 `tensor_benchmark_cases` id=195-198（anchor_slug=XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD，
 status=passed，tolerance 0.15/0.15/1e-10/0.15）。
-
-## 历史路径
-
-已发布报告中的命令对应[迁移前的固定 Git 版本](https://github.com/cxs503/TensorLBM/blob/e406ffdc2858807ccc24f4cda2ed537d86483cb1/scripts/xval_m18194_pf_pressure_evolution.py)。
-当前工作树请从仓库根目录使用上面的案例入口。

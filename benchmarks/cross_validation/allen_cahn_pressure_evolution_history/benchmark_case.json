@@ -13,7 +13,8 @@
   ],
   "documentation": [
     "docs/m29176/REPORT.md",
-    "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/REPRO.md"
+    "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/REPRO.md",
+    "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/REPRO_CURRENT.md"
   ],
   "reference_files": [
     "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/oss_extract_m18194.json"

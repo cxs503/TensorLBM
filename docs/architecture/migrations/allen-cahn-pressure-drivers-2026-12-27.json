@@ -68,24 +68,14 @@
     }
   ],
   "updated_consumers": {
-    "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/REPRO.md": {
-      "original": {
-        "sha256": "dd90dcf6230e58b8a6869956a7ffed41cd68887eac2a5064fa5796e45e92e64d",
-        "size_bytes": 1714
-      },
-      "candidate": {
-        "sha256": "2a16304c486e0506899317d14a99415cb9046dd384d44eec21dda8ddbe721e16",
-        "size_bytes": 2023
-      }
-    },
     "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/benchmark_case.json": {
       "original": {
         "sha256": "bf8a69c0d11c81dc847719aad838f4d90631e3a9f4a46ffce6bb367983d865e6",
         "size_bytes": 1128
       },
       "candidate": {
-        "sha256": "0b87c6b818f8b7a7a438d84c36c0cf8de557412aa446b0fc781e89147ef0e066",
-        "size_bytes": 1156
+        "sha256": "fa4a804434b489558ce6720bdd7ada0facdff2d1a6ae61a8b7ad5f6390e878dd",
+        "size_bytes": 1246
       }
     },
     "benchmarks/cross_validation/allen_cahn_pressure_walls_round2/benchmark_case.json": {
@@ -139,6 +129,10 @@
     "docs/m29176/REPORT.md": {
       "sha256": "8700f649e2bb11b9381c30d61ea9ff33af57f9c712fab7db331539957ec634ae",
       "size_bytes": 8623
+    },
+    "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/REPRO.md": {
+      "sha256": "dd90dcf6230e58b8a6869956a7ffed41cd68887eac2a5064fa5796e45e92e64d",
+      "size_bytes": 1714
     }
   },
   "compatibility": {
@@ -158,7 +152,7 @@
       "artifacts/xval_m18194 relative to the checkout",
       "outputs/xval_pf_walls_r2 relative to the invocation directory"
     ],
-    "historical_references": "Published reports, frozen checkouts, predeclared inputs and the canonical source docstring retain their old commands and original bytes. Each case reproduction guide links the pinned former script.",
+    "historical_references": "Published reports, the original periodic reproduction note, frozen checkouts, predeclared inputs and the canonical source docstring retain their old commands and original bytes. The registered current reproduction guides link the pinned former scripts.",
     "retained_roots": {
       "app": "Published product and deployment compatibility.",
       "models": "SUBOFF checkpoint still needs original-data inference and consumer compatibility.",
@@ -176,6 +170,10 @@
     "benchmarks/cross_validation/allen_cahn_pressure_walls_round2/REPRO.md": {
       "sha256": "52307ec475c210effafc1d99169f076e77cbd91e78315ee46c41ee27dd2e1d17",
       "size_bytes": 706
+    },
+    "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/REPRO_CURRENT.md": {
+      "sha256": "82d936b9a09a9d17039f065770c93b6c7fe0aa6486c01ef41d0867697a2add0c",
+      "size_bytes": 2092
     }
   }
 }
