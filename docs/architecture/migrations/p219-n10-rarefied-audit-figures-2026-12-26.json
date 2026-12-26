@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "base_main": "ed45e78a3b1376480ed46f7191f2998481976c4f",
+  "base_main_tree": "7a5497c55222d4980c32b32a7925c29b59bcac8b",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 208,
+  "scripts_tracked_files_after": 207,
+  "entries": [
+    {
+      "old_path": "scripts/generate_figures.py",
+      "new_path": "development/verification/p219_n10_rarefied_audit/generate_figures.py",
+      "git_mode": "100644",
+      "original_git_blob": "9ff41972f7b79f1200951ecdeaef14c653d0c801",
+      "original_sha256": "48b7cbfab2806cad8ec80ea3af4a0e7ccc7f6f19a9bb0d469d7765c91ad16242",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ed45e78a3b1376480ed46f7191f2998481976c4f/scripts/generate_figures.py",
+      "candidate_git_blob": "2174231a36060ea40a6bbfa516434525aa21f080",
+      "candidate_sha256": "0c8411e5fc3edeb82520cd7263086d00650043cfee160f8b9d2eb0d85d19f010",
+      "change": "Resolve the canonical source and output directory from the relocated script. All three function ASTs match the original."
+    }
+  ],
+  "compatibility": {
+    "former_command": "python scripts/generate_figures.py",
+    "former_command_availability": "Run from the pinned base revision.",
+    "active_command": "python development/verification/p219_n10_rarefied_audit/generate_figures.py",
+    "tracked_old_path_callers": [],
+    "tracked_old_path_scan": "git grep -n -F scripts/generate_figures.py ed45e78a3b1376480ed46f7191f2998481976c4f",
+    "output_directory": "artifacts/P219-N10/figures",
+    "dependencies": [
+      "Python",
+      "NumPy",
+      "Matplotlib",
+      "canonical tensorlbm.rarefied.bgk_slab and knudsen"
+    ],
+    "retained_root": "scripts/ retains published maintenance and campaign commands pending compatibility review."
+  },
+  "verification": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8",
+    "original_command_exit_code": 0,
+    "relocated_command_exit_code": 0,
+    "relocated_invocation": "Absolute script path from outside checkout with PYTHONPATH unset.",
+    "before_after_png_sha256": {
+      "c1_slip_length.png": "a347bf58e68c436e7e8ee1207f892d800643b3778a7af21f1840f00867a117c9",
+      "c1_velocity_profile.png": "2b498b5a1b4a1cf484b570af0f9e543fcdbb4f7a80f623bc2ff7436a87b61a31"
+    },
+    "scope": "End-to-end figure generation and byte comparison for path compatibility. No new scientific acceptance."
+  }
+}

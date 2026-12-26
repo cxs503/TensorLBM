@@ -27,6 +27,11 @@ and [CT pore-scale simulation](../../development/verification/ct_pore_scale_inta
 are preserved under development. Invoke these paths from the repository root
 with `PYTHONPATH=src`; the CT runner accepts an explicit `--output-dir`.
 
+The [P219-N10 figure migration ledger](migrations/p219-n10-rarefied-audit-figures-2026-12-26.json)
+places the rarefied-flow figure generator with the audit inputs. Both generated
+PNG files match the original entry point byte for byte. The ledger links the
+former command at its original revision and records the current command.
+
 The [concurrent m34555 axisymmetric-status recovery ledger](migrations/concurrent-m34555-axisym-status-recovery-2026-12-23.json)
 records that PR #3719 entered `main` with exact-head repository-governance and
 numerical-integrity checks failed while full CI was incomplete; the intervening
