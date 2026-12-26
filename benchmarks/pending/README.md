@@ -39,12 +39,8 @@ README 记录：物理问题、计算结果现状、不达标清单、根因/诊
 | [taylor_aris_dispersion](taylor_aris_dispersion/) | ❌ | 容差 6/6 全过（0.05–0.26%）但单调 0/3（err=负 O(1/H²)+正地板 H≈50 变号） | 判据口径重锁或更大 H 阶梯（决策项） | 已判死 |
 | [collision_kernels_3d_tg](collision_kernels_3d_tg/) | ⏸️ | 终裁 TERMINAL：KBC 修复核四门全过 PASS（-0.67→-0.36→-0.16% 单调）；五核 D3Q27 单调性门结构性失败（bgk27 对照同败）；案例整体要求所有核通过，五核未过导致 TERMINAL | 终裁完成，无后续动作 | 0 |
 | [hadamard_rybczynski_droplet](hadamard_rybczynski_droplet/) | ❌ | λ=ρ 锁死致 λ 阶梯不可运行；E1–E6 动态排除+15 案包络 0 存活 | 相面重建（M1，已落库）后重开 | 已判死 |
-| [cavity_3d_full](cavity_3d_full/) | 🟡 | 无——达标数据在 verified/cavity_3d_full（1.338→0.259% 单调）；本目录为 superseded 诊断稿 | 归档 PR 清理（删除或标记 superseded） | 0 |
-| [cavity_3d_full](cavity_3d_full/) | ⏸️ superseded | 已归档至 verified/cavity_3d_full（1.338→0.259% 单调收敛）；本目录为 superseded 诊断稿 | 归档完成（标记 superseded） | 0 |
-| [cavity_natural_convection](cavity_natural_convection/) | ❌ | 修复前旧档（库 thermal 壁 BC 双缺陷；库已修复且 2D 六案已 verified） | 按新库重跑预注册（对齐 thermal_cavity） | 小 |
-| [channel_turb](channel_turb/) | ⏸️ | 3D 槽道转捩成功，单调收敛（20.43→11.67→5.33%），但最佳 5.33% > 3%（域尺寸不足 Lx/h=8.26 vs DNS 12.6 + 统计不充分 1.45 涡旋数） | 终裁完成；晋级需 L4 400×64×132 匹配 DNS 域 + 3-5 涡旋数 | 0（已终裁） |
-| [dit_turbulence](dit_turbulence/) | ❌ | 固定 C_s 跨网格不收敛（N256 +17.05%，C_s 微调不敏感） | dynamic Smagorinsky / 系综 / 更长运行 | 中 |
-| [channel_turb](channel_turb/) | ❌ | 2D 槽道无转捩路径（Re_max 4200 < 5772）；RMS 4.59/5.61% 且细化更差 | 3D 槽道（新案例） | 高 |
+| [cavity_3d_full](cavity_3d_full/) | ⏸️ superseded | 已归档至 [verified/cavity_3d_full](../verified/cavity_3d_full/)（1.338→0.259% 单调收敛）；本目录为 superseded 诊断稿 | 归档完成（标记 superseded） | 0 |
+| [channel_turb_3d](channel_turb_3d/) | ⏸️ | 3D 槽道转捩成功，单调收敛（20.43→11.67→5.33%），但最佳 5.33% > 3%（域尺寸不足 Lx/h=8.26 vs DNS 12.6 + 统计不充分 1.45 涡旋数） | 终裁完成；晋级需 L4 400×64×132 匹配 DNS 域 + 3-5 涡旋数 | 0（已终裁） |
 | [dit_turbulence](dit_turbulence/) | ⏸️ | 固定 C_s 跨网格不收敛（N256 +17.05%，C_s 微调不敏感）；m167 终裁：DSMag 库实现缺陷（全局平均+稳定性问题），系综/更长运行不适用 | 终裁完成，无后续动作 | 0 |
 | [rayleigh_benard](rayleigh_benard/) | ❌ | E=1.224→1.006→3.101% 非单调 + ny256 近临界臂拟合质量（二次延长散布 3.10/3.98% 仍超）；根因=格子算子 Ra_c 上移 | γ_ref 重锁格子算子特征值（新 prereg） | ~8 GPU·h/轮 |
 | [rayleigh_taylor](rayleigh_taylor/) | ⛔ | SCMP 无生长窗口：λ=280 档扫到 vapor-spinodal 重力天花板 91%（g=6.5e-6）σ_sim 仍负；10/10 案例无增长 | 高密度比伪势引擎（或晋级引擎重设计后重开） | 高 |
@@ -62,6 +58,12 @@ README 记录：物理问题、计算结果现状、不达标清单、根因/诊
 | [droplet_impact_3d_pool](droplet_impact_3d_pool/) | ❌ | 单滴实验 18 点，已计算增长、峰值与回缩误差 | 补足网格、边界与气穴增长/回缩精度 | 待定 |
 | [phasefield_water_entry](phasefield_water_entry/) | ❌ | 4° 楔体第 141 步出现非有限力，未达到测窗 | 修复稳定性，对齐半楔压力口径并完成两档网格 | 待定 |
 | [rti3d_yin2026](rti3d_yin2026/) | ❌ | SC 起动门失败；CAC/HCH 对照 CPU 初测通过，非论文复现 | CUDA 预检、原模型参数锁、外部对比与网格收敛 | 待 GPU 测速 |
+
+**历史条目**
+
+- 自然对流方腔的旧记录指出热边界条件仍有两项缺陷，建议修复后按预注册重跑。仓库现存 [自然对流方腔归档](../verified/cavity_natural_convection/)，其判决见归档说明。
+- 旧二维槽道条目标记为未达标，记录 Re_max 4200 < 5772、RMS 4.59% / 5.61%，并提出转向三维槽道。旧 `pending/channel_turb/` 路径缺失。三维结果见 [槽道报告](../../docs/reports/report_channel_turb.md) 和上表三维案例。
+- 各向同性湍流旧条目曾提出动态 Smagorinsky、系综或延长运行。[m167 终裁记录](dit_turbulence/README.md) 给出了后续诊断。
 
 **历史人工表统计（当前以机器台账为准）**：🟡 4 · 🔵 1 · ⚠️ 3 · ⛔ 1 · ❌ 21（共 30）
 
@@ -404,15 +406,13 @@ forchheimer/fibrous 的参考类裁决。
 <!-- STATUS_LEDGER:BEGIN -->
 ### 机器台账（自动生成，勿手改；`python benchmarks/status_ledger.py --write`）
 
-pending 目录 **67** · 已登记行 **38** · 带 result.json **32** · 机器判决 pass/fail/unknown = **1/21/45**
+pending 目录 **67** · 已登记行 **34** · 带 result.json **32** · 机器判决 pass/fail/unknown = **1/21/45**
 
-违规：hard **0** · soft **14**（hard 阻断 CI，soft 为已披露存量债，逐条列在下表/JSON）
+违规：hard **0** · soft **9**（hard 阻断 CI，soft 为已披露存量债，逐条列在下表/JSON）
 
 <details><summary>soft 存量债（逐条）</summary>
 
-- `duplicate_index_row` `cavity_3d_full` — 2 index rows (lines [42, 43])
 - `missing_machine_verdict` `cavity_3d_re100` — no README and no machine verdict on disk
-- `duplicate_index_row` `dit_turbulence` — 2 index rows (lines [46, 48])
 - `missing_machine_verdict` `kcs_resistance` — no README and no machine verdict on disk
 - `missing_machine_verdict` `nwt_stokes2_2d` — no README and no machine verdict on disk
 - `missing_machine_verdict` `porous_ladder` — no README and no machine verdict on disk
@@ -421,9 +421,6 @@ pending 目录 **67** · 已登记行 **38** · 带 result.json **32** · 机器
 - `missing_machine_verdict` `ship_wave_michell` — no README and no machine verdict on disk
 - `missing_machine_verdict` `staircase_wall_offset` — no README and no machine verdict on disk
 - `missing_machine_verdict` `trt_wall_accuracy` — no README and no machine verdict on disk
-- `stale_index_row` `cavity_natural_convection` — index row at line 44 points to a non-pending case (moved to verified/)
-- `stale_index_row` `channel_turb` — index row at line 45 points to a non-pending case (no such directory)
-- `stale_index_row` `channel_turb` — index row at line 47 points to a non-pending case (no such directory)
 
 </details>
 
@@ -436,9 +433,9 @@ pending 目录 **67** · 已登记行 **38** · 带 result.json **32** · 机器
 | `blasius_flat_plate` | yes | yes | unknown | 1 | closed |
 | `bstep_3d` | yes | yes | fail (`verified`) | 1 | unverified |
 | `capillary_invasion_washburn` | yes | yes | unknown | 1 | fail |
-| `cavity_3d_full` | yes | **no** | unknown | 2 | pass_candidate |
+| `cavity_3d_full` | yes | **no** | unknown | 1 | closed |
 | `cavity_3d_re100` | **no** | **no** | unknown | 0 | **unregistered** |
-| `channel_turb_3d` | yes | yes | fail (`status`) | 0 | **unregistered** |
+| `channel_turb_3d` | yes | yes | fail (`status`) | 1 | closed |
 | `channel_turb_re180` | **no** | **no** | fail (`status`) | 0 | **unregistered** |
 | `collision_kernels_3d_tg` | yes | yes | unknown | 1 | closed |
 | `couette_3d` | yes | **no** | unknown | 1 | pass_candidate |
@@ -450,7 +447,7 @@ pending 目录 **67** · 已登记行 **38** · 带 result.json **32** · 机器
 | `dam_break_ritter_ci` | **no** | **no** | fail (`status`) | 0 | **unregistered** |
 | `dam_break_sc` | yes | yes | fail (`verified`) | 1 | closed |
 | `difflbm_solid_limit` | yes | **no** | unknown | 0 | **unregistered** |
-| `dit_turbulence` | yes | yes | fail (`verified`) | 2 | fail |
+| `dit_turbulence` | yes | yes | fail (`verified`) | 1 | closed |
 | `droplet_impact_2d_pool` | yes | yes | unknown | 1 | unverified |
 | `droplet_impact_3d_pool` | yes | yes | fail (`passed_3pct_and_converged`) | 1 | fail |
 | `dtmb5415_resistance` | yes | **no** | unknown | 0 | **unregistered** |

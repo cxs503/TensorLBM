@@ -87,8 +87,8 @@
   {
    "case": "cavity_3d_full",
    "dir": "benchmarks/pending/cavity_3d_full",
-   "index_class": "pass_candidate",
-   "index_rows": 2,
+   "index_class": "closed",
+   "index_rows": 1,
    "machine": "unknown",
    "machine_key": null,
    "machine_source": null,
@@ -111,8 +111,8 @@
   {
    "case": "channel_turb_3d",
    "dir": "benchmarks/pending/channel_turb_3d",
-   "index_class": null,
-   "index_rows": 0,
+   "index_class": "closed",
+   "index_rows": 1,
    "machine": "fail",
    "machine_key": "status",
    "machine_source": "benchmarks/pending/channel_turb_3d/result.json",
@@ -255,8 +255,8 @@
   {
    "case": "dit_turbulence",
    "dir": "benchmarks/pending/dit_turbulence",
-   "index_class": "fail",
-   "index_rows": 2,
+   "index_class": "closed",
+   "index_rows": 1,
    "machine": "fail",
    "machine_key": "verified",
    "machine_source": "benchmarks/pending/dit_turbulence/result.json",
@@ -809,7 +809,7 @@
   "advertised_pending": 67,
   "advertised_verified": 94,
   "pending_dirs": 67,
-  "pending_index_rows": 38,
+  "pending_index_rows": 34,
   "pending_machine_fail": 21,
   "pending_machine_pass": 1,
   "pending_machine_unknown": 45,
@@ -926,162 +926,134 @@
   },
   {
    "case": "cavity_3d_full",
-   "class": "pass_candidate",
-   "lineno": 42,
-   "status_raw": "🟡",
-   "target": "cavity_3d_full/"
-  },
-  {
-   "case": "cavity_3d_full",
    "class": "closed",
-   "lineno": 43,
+   "lineno": 42,
    "status_raw": "⏸️ superseded",
    "target": "cavity_3d_full/"
   },
   {
-   "case": "cavity_natural_convection",
-   "class": "fail",
-   "lineno": 44,
-   "status_raw": "❌",
-   "target": "cavity_natural_convection/"
-  },
-  {
-   "case": "channel_turb",
+   "case": "channel_turb_3d",
    "class": "closed",
-   "lineno": 45,
+   "lineno": 43,
    "status_raw": "⏸️",
-   "target": "channel_turb/"
-  },
-  {
-   "case": "dit_turbulence",
-   "class": "fail",
-   "lineno": 46,
-   "status_raw": "❌",
-   "target": "dit_turbulence/"
-  },
-  {
-   "case": "channel_turb",
-   "class": "fail",
-   "lineno": 47,
-   "status_raw": "❌",
-   "target": "channel_turb/"
+   "target": "channel_turb_3d/"
   },
   {
    "case": "dit_turbulence",
    "class": "closed",
-   "lineno": 48,
+   "lineno": 44,
    "status_raw": "⏸️",
    "target": "dit_turbulence/"
   },
   {
    "case": "rayleigh_benard",
    "class": "fail",
-   "lineno": 49,
+   "lineno": 45,
    "status_raw": "❌",
    "target": "rayleigh_benard/"
   },
   {
    "case": "rayleigh_taylor",
    "class": "fail",
-   "lineno": 50,
+   "lineno": 46,
    "status_raw": "⛔",
    "target": "rayleigh_taylor/"
   },
   {
    "case": "dam_break_3d_mm",
    "class": "fail",
-   "lineno": 51,
+   "lineno": 47,
    "status_raw": "❌",
    "target": "dam_break_3d_mm/"
   },
   {
    "case": "dam_break_mm_channel",
    "class": "fail",
-   "lineno": 52,
+   "lineno": 48,
    "status_raw": "❌",
    "target": "dam_break_mm_channel/"
   },
   {
    "case": "dam_break_sc",
    "class": "closed",
-   "lineno": 53,
+   "lineno": 49,
    "status_raw": "⏸️ TERMINAL",
    "target": "dam_break_sc/"
   },
   {
    "case": "capillary_invasion_washburn",
    "class": "fail",
-   "lineno": 54,
+   "lineno": 50,
    "status_raw": "❌",
    "target": "capillary_invasion_washburn/"
   },
   {
    "case": "forchheimer",
    "class": "fail",
-   "lineno": 55,
+   "lineno": 51,
    "status_raw": "❌",
    "target": "forchheimer/"
   },
   {
    "case": "permeability3d",
    "class": "closed",
-   "lineno": 56,
+   "lineno": 52,
    "status_raw": "⏸️ superseded",
    "target": "permeability3d/"
   },
   {
    "case": "permeability_fibrous",
    "class": "closed",
-   "lineno": 57,
+   "lineno": 53,
    "status_raw": "⏸️",
    "target": "permeability_fibrous/"
   },
   {
    "case": "poiseuille_3d_annulus",
    "class": "closed",
-   "lineno": 58,
+   "lineno": 54,
    "status_raw": "⏸️",
    "target": "poiseuille_3d_annulus/"
   },
   {
    "case": "poiseuille_3d_ellipse",
    "class": "fail",
-   "lineno": 59,
+   "lineno": 55,
    "status_raw": "❌",
    "target": "poiseuille_3d_ellipse/"
   },
   {
    "case": "two_phase_poiseuille",
    "class": "closed",
-   "lineno": 60,
+   "lineno": 56,
    "status_raw": "⏸️ 终裁",
    "target": "two_phase_poiseuille/"
   },
   {
    "case": "droplet_impact_2d_pool",
    "class": "unverified",
-   "lineno": 61,
+   "lineno": 57,
    "status_raw": "⚠️",
    "target": "droplet_impact_2d_pool/"
   },
   {
    "case": "droplet_impact_3d_pool",
    "class": "fail",
-   "lineno": 62,
+   "lineno": 58,
    "status_raw": "❌",
    "target": "droplet_impact_3d_pool/"
   },
   {
    "case": "phasefield_water_entry",
    "class": "fail",
-   "lineno": 63,
+   "lineno": 59,
    "status_raw": "❌",
    "target": "phasefield_water_entry/"
   },
   {
    "case": "rti3d_yin2026",
    "class": "fail",
-   "lineno": 64,
+   "lineno": 60,
    "status_raw": "❌",
    "target": "rti3d_yin2026/"
   }
@@ -1188,21 +1160,9 @@
   "hard": [],
   "soft": [
    {
-    "case": "cavity_3d_full",
-    "detail": "2 index rows (lines [42, 43])",
-    "id": "duplicate_index_row",
-    "severity": "soft"
-   },
-   {
     "case": "cavity_3d_re100",
     "detail": "no README and no machine verdict on disk",
     "id": "missing_machine_verdict",
-    "severity": "soft"
-   },
-   {
-    "case": "dit_turbulence",
-    "detail": "2 index rows (lines [46, 48])",
-    "id": "duplicate_index_row",
     "severity": "soft"
    },
    {
@@ -1251,24 +1211,6 @@
     "case": "trt_wall_accuracy",
     "detail": "no README and no machine verdict on disk",
     "id": "missing_machine_verdict",
-    "severity": "soft"
-   },
-   {
-    "case": "cavity_natural_convection",
-    "detail": "index row at line 44 points to a non-pending case (moved to verified/)",
-    "id": "stale_index_row",
-    "severity": "soft"
-   },
-   {
-    "case": "channel_turb",
-    "detail": "index row at line 45 points to a non-pending case (no such directory)",
-    "id": "stale_index_row",
-    "severity": "soft"
-   },
-   {
-    "case": "channel_turb",
-    "detail": "index row at line 47 points to a non-pending case (no such directory)",
-    "id": "stale_index_row",
     "severity": "soft"
    }
   ]
