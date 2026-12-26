@@ -17,8 +17,14 @@ class SectionLinks:
     rear: Tensor
     q: Tensor
 
-    def bounce(self, post: Tensor):
+    def bounce(self, post: Tensor) -> tuple[Tensor, Tensor, Tensor, Tensor]:
         """Incoming indices, reflected populations, and force on the body."""
+        if (
+            post.shape != (9, *self.solid.shape)
+            or post.dtype != self.q.dtype
+            or post.device != self.q.device
+        ):
+            raise ValueError("post-collision field must match the D2Q9 link grid")
         flat = post.flatten(1)
         j = OPPOSITE[self.i]
         outgoing = flat[self.i, self.p]
@@ -62,7 +68,7 @@ def section_links(x: Tensor, height: Tensor, chord: int, shift: float = 0.37) ->
     nx, ny = 7 * chord + 1, 4 * chord + 1
     root = x.sqrt()
 
-    def lookup(position):
+    def lookup(position: Tensor) -> tuple[Tensor, Tensor]:
         u = position.clamp(0, 1).sqrt()
         k = torch.searchsorted(root, u).clamp(1, len(root) - 1)
         slope = (height[k] - height[k - 1]) / (root[k] - root[k - 1])

@@ -20,7 +20,7 @@ def controls():
     ):
         yield f"{t:.2f}_{z:.3f}", t, z
     for key, d in (("p", EPS), ("m", -EPS)):
-        yield "dt" + key, 0.12 + d, 0.0
+        yield "dt" + key, round(0.12 + d, 5), 0.0
         yield "dz" + key, 0.12, d
 
 

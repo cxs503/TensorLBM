@@ -1,0 +1,71 @@
+name: NGO airfoil CPU
+on:
+  pull_request:
+    paths:
+      - 'src/tensorlbm/section_links.py'
+      - 'src/tensorlbm/_boundary_primitives.py'
+      - 'src/tensorlbm/gemm_collision.py'
+      - 'src/tensorlbm/d2q9.py'
+      - 'benchmarks/ngo_airfoil/**'
+      - 'tests/test_section_links.py'
+      - '.github/workflows/ngo-airfoil.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'benchmarks/ngo_airfoil/**'
+      - 'src/tensorlbm/section_links.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  coupled:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      B: benchmarks/ngo_airfoil
+      OUT: outputs/ngo
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: cxs503/TensorCAD
+          ref: c5d43a971cd8bae0828ccd63d55acb69f62314e1
+          path: cad
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: cxs503/TensorFEM
+          ref: 32727acf858ee68ad5d6c3f7fdebc98b1219dd08
+          path: fem
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'numpy>=2' scipy safetensors pytest pytest-timeout matplotlib einops tqdm
+      - name: Section link contracts
+        run: PYTHONPATH=src python -m pytest -q tests/test_section_links.py
+      - name: Retrain and export common profiles
+        run: |
+          PYTHONPATH=cad python cad/benchmarks/neural_airfoil/run.py --output "$OUT/model"
+          PYTHONPATH=cad:cad/benchmarks/neural_airfoil python "$B/cases.py" --weights "$OUT/model/weights.safetensors" --out "$OUT/input"
+      - name: Verify derivatives and optimize
+        run: |
+          mode=()
+          if [ "$GITHUB_EVENT_NAME" != pull_request ]; then mode+=(--full); fi
+          PYTHONPATH=src python "$B/optimize.py" --inputs "$OUT/input" --out "$OUT/lbm" "${mode[@]}"
+      - name: Independent body-fitted FEM check
+        run: PYTHONPATH=fem/src python "$B/compare_fem.py" --fem fem --inputs "$OUT/input" --result "$OUT/lbm/result.json" --out "$OUT/fem.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ngo-airfoil-cpu
+          path: outputs/ngo/
+          if-no-files-found: warn

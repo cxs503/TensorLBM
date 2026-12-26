@@ -67,3 +67,14 @@ def test_reject_invalid(bad):
         h[1:-1] = 0.125
     with pytest.raises(ValueError):
         section_links(x, h, 16, 0 if bad == "shift" else 0.37)
+
+
+def test_half_link_and_bad_population_shape():
+    x, h = ellipse()
+    links = section_links(x, h, 20, shift=0.5)
+    y = (links.p // links.solid.shape[1]) - 40
+    axial = (y == 0) & (C[links.i, 1] == 0)
+    assert int(axial.sum()) == 2
+    torch.testing.assert_close(links.q[axial], torch.full_like(links.q[axial], 0.5))
+    with pytest.raises(ValueError, match="post-collision"):
+        links.bounce(h)
