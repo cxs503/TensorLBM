@@ -1,0 +1,41 @@
+{
+  "scope": "Exploratory CPU campaign for equal-area symmetric sections at Re=40, zero incidence and finite domain. D2Q9 BFL drag derivatives and bounded profile optimization with independent body-fitted Q2/Q1 FEM comparisons. Scientific acceptance remains open.",
+  "criteria": {
+    "geometry": "Preserve unit chord and common trapezoid area to 1e-12 with positive interior and full thickness in [0.10, 0.16].",
+    "derivatives": "Compare fixed-cut-link derivatives with regenerated CAD central differences, and compare the C++ forward tangent against the Torch trajectory and reverse AD.",
+    "optimization": "Require fresh primal solves with Armijo decrease and compare the selected profile with the independent bounded search and fitted FEM cases.",
+    "limits": "The published thresholds apply to the finite-domain prototype. Grid independence, experimental validation and improvement over analytic controls remain open.",
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/ngo_airfoil/advance.cpp",
+    "benchmarks/ngo_airfoil/analytic.py",
+    "benchmarks/ngo_airfoil/cases.py",
+    "benchmarks/ngo_airfoil/compare_fem.py",
+    "benchmarks/ngo_airfoil/optimize.py",
+    "benchmarks/ngo_airfoil/reference.py",
+    "benchmarks/ngo_airfoil/study.py",
+    "src/tensorlbm/section_links.py",
+    "tests/test_section_links.py"
+  ],
+  "config": [
+    ".github/workflows/ngo-airfoil.yml"
+  ],
+  "documentation": [
+    "benchmarks/ngo_airfoil/README.md"
+  ],
+  "reference_files": [],
+  "references": [
+    {
+      "title": "TensorCAD section v1 profile generator",
+      "source": "https://github.com/cxs503/TensorCAD/blob/c5d43a971cd8bae0828ccd63d55acb69f62314e1/benchmarks/neural_airfoil/SECTION.md"
+    },
+    {
+      "title": "Independent TensorFEM body-fitted comparison",
+      "source": "https://github.com/cxs503/TensorFEM/tree/32727acf858ee68ad5d6c3f7fdebc98b1219dd08/benchmarks/ngo05"
+    }
+  ],
+  "results": [
+    "benchmarks/ngo_airfoil/cpu.json"
+  ]
+}
