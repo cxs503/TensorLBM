@@ -171,7 +171,7 @@
   {
    "case": "cylinder_re40_st",
    "dir": "benchmarks/pending/cylinder_re40_st",
-   "index_class": "pass_candidate",
+   "index_class": "unverified",
    "index_rows": 1,
    "machine": "fail",
    "machine_key": "verified",
@@ -849,9 +849,9 @@
   },
   {
    "case": "cylinder_re40_st",
-   "class": "pass_candidate",
+   "class": "unverified",
    "lineno": 31,
-   "status_raw": "✅→📦",
+   "status_raw": "⚠️",
    "target": "cylinder_re40_st/"
   },
   {
@@ -1197,12 +1197,6 @@
     "case": "cavity_3d_re100",
     "detail": "no README and no machine verdict on disk",
     "id": "missing_machine_verdict",
-    "severity": "soft"
-   },
-   {
-    "case": "cylinder_re40_st",
-    "detail": "index class pass_candidate implies pass, machine verdict fail (verified=False in benchmarks/pending/cylinder_re40_st/result.json)",
-    "id": "status_claim_conflict",
     "severity": "soft"
    },
    {

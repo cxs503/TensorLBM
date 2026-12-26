@@ -28,7 +28,7 @@ README 记录：物理问题、计算结果现状、不达标清单、根因/诊
 | [backward_step](backward_step/) | ❌ | τ 阶梯最好 -4.33% > 3%（BB 滑移伪差已定源；参考簇散布 ~6% 受限） | 参考裁决 + L4 细档（外推 -1.1%）或改判 Re=150/200 点 | CPU 日内 |
 | [blasius_flat_plate](blasius_flat_plate/) | ⏸️ | 终裁 TERMINAL：延长板长后误差反收敛（plate400 +27.38% → plate800 +27.74% → plate1600 +36.84%），累积位移效应（边缘加速）主导，非参数调优可解 | 终裁完成，无后续动作 | 0 |
 | [bstep_3d](bstep_3d/) | ⚠️ | 唯一完整档 Re=100 +13.18%；re200/re400 两档记录损坏；无预注册阶梯 | 按冻结协议重制或新工况预注册 | ~10–20× 存量 |
-| [cylinder_re40_st](cylinder_re40_st/) | ✅→📦 | W11-A2 晋级：上游域扩至 40D，四档全过 ≤3% 门（Re=20: 2.149→1.997%；Re=40: 2.236→1.956% 均严格单调） | 归档完成 → verified/cylinder_re40_st | 0 |
+| [cylinder_re40_st](cylinder_re40_st/) | ⚠️ | W11-A2 报告保留四档历史误差，仓库缺对应的原始结果和时间序列。现有 `result.json` 为 `verified: false` | 补齐 W11-A2 原始证据并按冻结口径复跑，再评审晋级 | 待核实 |
 | [naca_0012](naca_0012/) | ❌ | Cl 对锁定参考 0.132 全档 +85~99% 且不单调；参考图文自不一致（0.132 vs 0.26，预注册已判受限） | 参考重锁二选一或另寻 OA 一手源 | 秒级/档 |
 | [ship_resistance_closure](ship_resistance_closure/) | ⛔ | 模型尺度 C_T 闭合：几何门/分解恒等式/波阻 GCI 全过，实验对比不过——KCS 水线面系数 0.791 vs 0.667 使 thin-ship 出 20x 诊断值；5415 Fn=0.28 +26.5%；S60 Cb=0.6 −13.4%；LBM 腿在可达网格只交付分辨率 Re 摩擦 | 需首手型值 + Rankine/ITTC-1978 波阻 + 壁链交付模型 Re 摩擦 | CPU 分钟级/次 |
 | [sphere_re100](sphere_re100/) | ⏸️ | 同问题已由 sphere_re100_mem BFL 路线闭环（阶梯几何偏差根因已定源） | 归档完成 → verified/sphere_re100_mem | 0 |
@@ -406,13 +406,12 @@ forchheimer/fibrous 的参考类裁决。
 
 pending 目录 **67** · 已登记行 **38** · 带 result.json **32** · 机器判决 pass/fail/unknown = **1/21/45**
 
-违规：hard **0** · soft **15**（hard 阻断 CI，soft 为已披露存量债，逐条列在下表/JSON）
+违规：hard **0** · soft **14**（hard 阻断 CI，soft 为已披露存量债，逐条列在下表/JSON）
 
 <details><summary>soft 存量债（逐条）</summary>
 
 - `duplicate_index_row` `cavity_3d_full` — 2 index rows (lines [42, 43])
 - `missing_machine_verdict` `cavity_3d_re100` — no README and no machine verdict on disk
-- `status_claim_conflict` `cylinder_re40_st` — index class pass_candidate implies pass, machine verdict fail (verified=False in benchmarks/pending/cylinder_re40_st/result.json)
 - `duplicate_index_row` `dit_turbulence` — 2 index rows (lines [46, 48])
 - `missing_machine_verdict` `kcs_resistance` — no README and no machine verdict on disk
 - `missing_machine_verdict` `nwt_stokes2_2d` — no README and no machine verdict on disk
@@ -444,7 +443,7 @@ pending 目录 **67** · 已登记行 **38** · 带 result.json **32** · 机器
 | `collision_kernels_3d_tg` | yes | yes | unknown | 1 | closed |
 | `couette_3d` | yes | **no** | unknown | 1 | pass_candidate |
 | `cylinder_re100_dfg` | yes | **no** | fail (`status`) | 0 | **unregistered** |
-| `cylinder_re40_st` | yes | yes | fail (`verified`) | 1 | pass_candidate |
+| `cylinder_re40_st` | yes | yes | fail (`verified`) | 1 | unverified |
 | `dam_break_2d_multimodel` | yes | **no** | unknown | 0 | **unregistered** |
 | `dam_break_3d_mm` | yes | yes | fail (`verified`) | 1 | fail |
 | `dam_break_mm_channel` | yes | yes | fail (`status`) | 1 | fail |

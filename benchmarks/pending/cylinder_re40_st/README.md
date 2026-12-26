@@ -1,8 +1,8 @@
-# 圆柱定常绕流 Re=20/40（cylinder_re40_st）（verified）
+# 圆柱定常绕流 Re=20/40（cylinder_re40_st）
 
-**状态：✅ 已晋级——W11-A2 上游域扩展至 40D 后，四档网格（Re={20,40} × D={40,80}）全部通过 ≤3% 门限，且严格单调收敛**
+**当前状态：待验证。** [旧通道域结果](result.json) 的机器记录为 `verified: false`，[W11-A 正式判决](w11/formal/verdict.json) 为 FAIL。[W11-A2 门禁摘要](gates.json) 保留了当时报告的四档结果与晋级提议。它引用的 `formal_w11a2/re*_D*.json` 和 `formal_w11a2/trace_re*_D*.npz` 未随仓库入库。需要找回原始结果和时间序列，按 [W11-A2 预注册](w11/prereg/prereg_w11a2.md) 在当前提交复跑后再评审。
 
-目录内含三代档案：2026-08-19 旧档（通道域、无效参考）、2026-10-07/08 W11-A 复活档（formal 阶梯 FAIL）、2026-10-21 W11-A2 晋级档（上游域扩至 40D，全部通过）。
+以下记录涵盖 2026-08-19 的旧通道域、2026-10-07/08 的 W11-A 正式阶梯，以及 2026-10-21 的 W11-A2 扩域报告。保留历史实测值、原判据和来源。
 
 ## 物理问题
 
@@ -37,7 +37,7 @@ cd benchmarks/pending/cylinder_re40_st/w11/src
 
 全部四档 stop_reason=plateau（60 t_c 下限、末 20 t_c 均值估计器）。
 
-## 晋级判决
+## W11-A2 历史报告的晋级判决
 
 （战役严格标准：共性模块入口 + 直接观测量对参考 ≤3% + ≥2 档网格单调收敛；修正/还原变换不算直接模拟）
 
@@ -45,7 +45,7 @@ cd benchmarks/pending/cylinder_re40_st/w11/src
 2. **G2 单调收敛 ✓**：Re=20（2.149%→1.997% 严格降）；Re=40（2.236%→1.956% 严格降）。
 3. **G3 重锁链 ✓**：两 Re 档 g3_relock_chain_ok=true。
 4. **G4 参考先锁 ✓**：prereg 冻结日期 2026-10-21，早于运行开始时间 2026-10-20T23:50:57+08:00。
-5. **判决**：re20/re40 verdict 均 **PASS**，晋级至 verified/cylinder_re40_st。
+5. **历史报告判决**：re20/re40 verdict 均 **PASS**，提出晋级至 `verified/cylinder_re40_st`；当前 Git 树仍在 `pending/`。
 
 ## 根因诊断与晋级路径
 
