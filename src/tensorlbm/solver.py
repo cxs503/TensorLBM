@@ -425,16 +425,17 @@ def stream(f: torch.Tensor) -> torch.Tensor:
         raise ValueError("D2Q9 populations must have shape (..., 9, ny, nx)")
     ny, nx = f.shape[-2:]
     device = f.device
-    c = C.to(device)
-
     cache_key = (ny, nx, device.type, device.index)
     if cache_key not in _stream2d_cache:
-        y_src = (torch.arange(ny, device=device).unsqueeze(0) - c[:, 1].unsqueeze(1)) % ny
-        x_src = (torch.arange(nx, device=device).unsqueeze(0) - c[:, 0].unsqueeze(1)) % nx
-        q_idx = torch.arange(9, device=device).view(9, 1, 1).expand(9, ny, nx)
-        y_idx = y_src.unsqueeze(2).expand(9, ny, nx)
-        x_idx = x_src.unsqueeze(1).expand(9, ny, nx)
-        _stream2d_cache[cache_key] = (q_idx, y_idx, x_idx)
+        # Cached indices may also be saved for a later gradient-tracked gather.
+        with torch.inference_mode(False):
+            c = C.to(device)
+            y_src = (torch.arange(ny, device=device).unsqueeze(0) - c[:, 1].unsqueeze(1)) % ny
+            x_src = (torch.arange(nx, device=device).unsqueeze(0) - c[:, 0].unsqueeze(1)) % nx
+            q_idx = torch.arange(9, device=device).view(9, 1, 1).expand(9, ny, nx)
+            y_idx = y_src.unsqueeze(2).expand(9, ny, nx)
+            x_idx = x_src.unsqueeze(1).expand(9, ny, nx)
+            _stream2d_cache[cache_key] = (q_idx, y_idx, x_idx)
 
     q_idx, y_idx, x_idx = _stream2d_cache[cache_key]
     return f[..., q_idx, y_idx, x_idx]

@@ -1,3 +1,7 @@
+import subprocess
+import sys
+from textwrap import dedent
+
 import pytest
 import torch
 
@@ -20,3 +24,24 @@ def test_periodic_stream_equivalence(shape, dtype):
     a = torch.autograd.grad((actual * weights).sum(), f)[0]
     b = torch.autograd.grad((expected * weights).sum(), f)[0]
     torch.testing.assert_close(a, b, rtol=0, atol=0)
+
+
+def test_periodic_stream_backward_after_inference_cache_warmup():
+    script = dedent(
+        """
+        import torch
+        from tensorlbm.solver import stream
+
+        populations = torch.arange(9 * 12 * 20, dtype=torch.float64).reshape(9, 12, 20)
+        with torch.inference_mode():
+            warm = stream(populations)
+            assert torch.is_inference(warm)
+
+        incoming = populations.clone().requires_grad_()
+        actual = stream(incoming)
+        torch.testing.assert_close(actual, warm, rtol=0, atol=0)
+        actual.square().sum().backward()
+        torch.testing.assert_close(incoming.grad, 2 * populations, rtol=0, atol=0)
+        """
+    )
+    subprocess.run([sys.executable, "-c", script], check=True)
