@@ -1,0 +1,31 @@
+{
+  "scope": "P219-N03 non-Newtonian channel verification ladder. The recorded result and gate verdict are archived evidence. This registration does not evaluate current scientific acceptance.",
+  "criteria": {
+    "definition": "benchmarks/p219_n03_nonnewtonian_verification_ladder/case.json",
+    "historical_evaluation": "benchmarks/p219_n03_nonnewtonian_verification_ladder/gates.json",
+    "replay_output": "The original runner writes its result and gate files in the case directory. Use a disposable checkout to preserve archived outputs."
+  },
+  "source": [
+    "benchmarks/p219_n03_nonnewtonian_verification_ladder/run.py"
+  ],
+  "config": [
+    "benchmarks/p219_n03_nonnewtonian_verification_ladder/case.json"
+  ],
+  "documentation": [
+    "docs/m34561/report.md"
+  ],
+  "results": [
+    "benchmarks/p219_n03_nonnewtonian_verification_ladder/result.json",
+    "benchmarks/p219_n03_nonnewtonian_verification_ladder/gates.json"
+  ],
+  "evidence": [
+    "docs/m34561/figures/fig1_powerlaw_profiles.png",
+    "docs/m34561/figures/fig2_stress_consistency.png",
+    "docs/m34561/figures/fig3_hb_plug.png",
+    "docs/m34561/figures/fig4_convergence.png",
+    "docs/m34561/figures/manifest.json",
+    "development/audit/m34561/make_figures.py",
+    "development/audit/m34561/publish_report.py"
+  ],
+  "reference_files": []
+}

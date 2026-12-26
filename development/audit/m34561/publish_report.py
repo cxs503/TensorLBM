@@ -10,6 +10,7 @@ copying.
 
 from __future__ import annotations
 
+import argparse
 import base64
 import json
 import os
@@ -18,7 +19,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 DOC = ROOT / "docs" / "m34561" / "report.md"
 FIGDIR = ROOT / "docs" / "m34561" / "figures"
 MISSION_ID = 34561
@@ -89,7 +90,7 @@ def _post(payload: dict) -> dict:
         raise SystemExit(f"report POST failed: {exc.code} {exc.read()[:400]!r}")
 
 
-def main() -> int:
+def build_payload() -> dict:
     markdown = DOC.read_text()
     figures = []
     for name, caption in FIGURE_CAPTIONS:
@@ -101,7 +102,7 @@ def main() -> int:
                 "png_base64": base64.b64encode(png).decode(),
             }
         )
-    payload = {
+    return {
         "title": f"{NODE} · TensorLBM non-Newtonian power-law verification ladder: "
         "Poiseuille full-field anchor + Herschel-Bulkley plug + "
         "apparent-viscosity self-consistency",
@@ -123,6 +124,23 @@ def main() -> int:
         "markdown": markdown,
         "figures": figures,
     }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--payload-out",
+        type=Path,
+        help="write the historical payload locally without contacting the report API",
+    )
+    args = parser.parse_args()
+    payload = build_payload()
+    if args.payload_out is not None:
+        args.payload_out.parent.mkdir(parents=True, exist_ok=True)
+        with args.payload_out.open("x", encoding="utf-8") as dest:
+            json.dump(payload, dest, indent=2, ensure_ascii=False)
+            dest.write("\n")
+        return 0
     resp = _post(payload)
     print(f"report posted: {resp}")
     return 0

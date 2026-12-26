@@ -1,17 +1,31 @@
 #!/usr/bin/env python3
 """Generate the P219-N03 report figures from the benchmark result.json."""
 
+import argparse
 import json
 import sys
 from pathlib import Path
 
-import matplotlib
-import numpy as np
+REPO = Path(__file__).resolve().parents[3]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument(
+    "--out",
+    type=Path,
+    default=REPO / "outputs" / "m34561" / "figures",
+    help="destination for regenerated figures",
+)
+FIGDIR = parser.parse_args().out.resolve()
+PUBLISHED = (REPO / "docs" / "m34561" / "figures").resolve()
+if FIGDIR.is_relative_to(PUBLISHED):
+    parser.error("the published figure directory is read-only")
+FIGDIR.mkdir(parents=True, exist_ok=True)
+
+import matplotlib  # noqa: E402
+import numpy as np  # noqa: E402
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt  # noqa: E402
 
-REPO = Path("/root/tp-agent/work/m34561")
 sys.path.insert(0, str(REPO / "src"))
 
 import torch  # noqa: E402
@@ -23,8 +37,6 @@ from tensorlbm.nonnewtonian_verification_ladder import (  # noqa: E402
 )
 
 RES = REPO / "benchmarks" / "p219_n03_nonnewtonian_verification_ladder" / "result.json"
-FIGDIR = REPO / "docs" / "m34561" / "figures"
-FIGDIR.mkdir(parents=True, exist_ok=True)
 
 data = json.loads(RES.read_text())
 rungs = data["rungs"]
