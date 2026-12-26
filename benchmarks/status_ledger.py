@@ -190,6 +190,7 @@ def machine_verdict(case_dir: Path) -> Dict[str, Any]:
     source recorded, so the ledger can distinguish "no machine verdict on
     disk" from "machine says fail".
     """
+    unknown = {"state": "unknown", "source": None, "key": None, "value": None}
     for fname in ("result.json", "validation_status.json"):
         path = case_dir / fname
         if not path.is_file():
@@ -200,12 +201,19 @@ def machine_verdict(case_dir: Path) -> Dict[str, Any]:
             return {"state": "unreadable", "source": str(path), "key": None, "error": str(exc)[:200]}
         if not isinstance(payload, dict):
             continue
-        for key in VERDICT_KEYS:
-            if key in payload:
-                state = _normalise_verdict(payload[key])
-                if state != "unknown":
-                    return {"state": state, "source": str(path), "key": key, "value": repr(payload[key])}
-    return {"state": "unknown", "source": None, "key": None, "value": None}
+        for key in (*VERDICT_KEYS, "all_pass"):
+            if key not in payload:
+                continue
+            value = payload[key]
+            if key == "all_pass" and not isinstance(value, bool):
+                continue
+            state = _normalise_verdict(value)
+            verdict = {"state": state, "source": str(path), "key": key, "value": repr(value)}
+            if state != "unknown":
+                return verdict
+            if unknown["source"] is None:
+                unknown = verdict
+    return unknown
 
 
 # --------------------------------------------------------------------------- #
@@ -289,7 +297,11 @@ def build_ledger(root: Path = REPO_ROOT) -> Dict[str, Any]:
                     "id": "missing_machine_verdict",
                     "severity": SOFT,
                     "case": case,
-                    "detail": "no README and no machine verdict on disk",
+                    "detail": (
+                        f"no README and no recognized pass/fail verdict in {verdict['source']}"
+                        if verdict["source"] is not None
+                        else "no README and no machine verdict on disk"
+                    ),
                 }
             )
 
@@ -385,7 +397,7 @@ def _pending_table(ledger: Dict[str, Any]) -> str:
                 readme="yes" if c["readme"] else "**no**",
                 result="yes" if c["result_json"] else "**no**",
                 machine=c["machine"],
-                src="" if c["machine"] == "unknown" else f" (`{c['machine_key']}`)",
+                src=f" (`{c['machine_key']}`)" if c["machine_key"] else "",
                 rows=c["index_rows"],
                 cls=c["index_class"] or "**unregistered**",
             )

@@ -406,19 +406,18 @@ forchheimer/fibrous 的参考类裁决。
 <!-- STATUS_LEDGER:BEGIN -->
 ### 机器台账（自动生成，勿手改；`python benchmarks/status_ledger.py --write`）
 
-pending 目录 **67** · 已登记行 **34** · 带 result.json **32** · 机器判决 pass/fail/unknown = **1/21/45**
+pending 目录 **67** · 已登记行 **34** · 带 result.json **32** · 机器判决 pass/fail/unknown = **1/22/44**
 
-违规：hard **0** · soft **9**（hard 阻断 CI，soft 为已披露存量债，逐条列在下表/JSON）
+违规：hard **0** · soft **8**（hard 阻断 CI，soft 为已披露存量债，逐条列在下表/JSON）
 
 <details><summary>soft 存量债（逐条）</summary>
 
 - `missing_machine_verdict` `cavity_3d_re100` — no README and no machine verdict on disk
 - `missing_machine_verdict` `kcs_resistance` — no README and no machine verdict on disk
 - `missing_machine_verdict` `nwt_stokes2_2d` — no README and no machine verdict on disk
-- `missing_machine_verdict` `porous_ladder` — no README and no machine verdict on disk
 - `missing_machine_verdict` `pseudopotential_edm_upgrade` — no README and no machine verdict on disk
 - `missing_machine_verdict` `series60_resistance` — no README and no machine verdict on disk
-- `missing_machine_verdict` `ship_wave_michell` — no README and no machine verdict on disk
+- `missing_machine_verdict` `ship_wave_michell` — no README and no recognized pass/fail verdict in benchmarks/pending/ship_wave_michell/validation_status.json
 - `missing_machine_verdict` `staircase_wall_offset` — no README and no machine verdict on disk
 - `missing_machine_verdict` `trt_wall_accuracy` — no README and no machine verdict on disk
 
@@ -427,9 +426,9 @@ pending 目录 **67** · 已登记行 **34** · 带 result.json **32** · 机器
 | case | README | result.json | machine verdict | index rows | index class |
 |---|---|---|---|---|---|
 | `acoustic_pulse_2d` | yes | yes | unknown | 0 | **unregistered** |
-| `aircraft_icing_rg15_ipw2` | yes | yes | unknown | 0 | **unregistered** |
+| `aircraft_icing_rg15_ipw2` | yes | yes | unknown (`status`) | 0 | **unregistered** |
 | `axisym_scalar_verification` | yes | **no** | unknown | 0 | **unregistered** |
-| `backward_step` | yes | yes | unknown | 1 | fail |
+| `backward_step` | yes | yes | unknown (`verdict`) | 1 | fail |
 | `blasius_flat_plate` | yes | yes | unknown | 1 | closed |
 | `bstep_3d` | yes | yes | fail (`verified`) | 1 | unverified |
 | `capillary_invasion_washburn` | yes | yes | unknown | 1 | fail |
@@ -448,24 +447,24 @@ pending 目录 **67** · 已登记行 **34** · 带 result.json **32** · 机器
 | `dam_break_sc` | yes | yes | fail (`verified`) | 1 | closed |
 | `difflbm_solid_limit` | yes | **no** | unknown | 0 | **unregistered** |
 | `dit_turbulence` | yes | yes | fail (`verified`) | 1 | closed |
-| `droplet_impact_2d_pool` | yes | yes | unknown | 1 | unverified |
+| `droplet_impact_2d_pool` | yes | yes | unknown (`status`) | 1 | unverified |
 | `droplet_impact_3d_pool` | yes | yes | fail (`passed_3pct_and_converged`) | 1 | fail |
 | `dtmb5415_resistance` | yes | **no** | unknown | 0 | **unregistered** |
 | `forchheimer` | yes | yes | unknown | 1 | fail |
 | `free_energy_selection` | yes | **no** | unknown | 0 | **unregistered** |
-| `hadamard_rybczynski_droplet` | yes | yes | unknown | 1 | fail |
+| `hadamard_rybczynski_droplet` | yes | yes | unknown (`verdict`) | 1 | fail |
 | `kcs_resistance` | **no** | **no** | unknown | 0 | **unregistered** |
 | `naca0012_aero_polar` | yes | **no** | unknown | 0 | **unregistered** |
 | `naca_0012` | yes | yes | fail (`verified`) | 1 | fail |
 | `nwt_stokes2_2d` | **no** | **no** | unknown | 0 | **unregistered** |
 | `passive_scalar_verification` | yes | **no** | unknown | 0 | **unregistered** |
 | `permeability3d` | yes | yes | unknown | 1 | closed |
-| `permeability_fibrous` | yes | yes | unknown | 1 | closed |
+| `permeability_fibrous` | yes | yes | unknown (`verdict`) | 1 | closed |
 | `phasefield_water_entry` | yes | yes | fail (`status`) | 1 | fail |
 | `poiseuille_3d_annulus` | yes | yes | fail (`verdict`) | 1 | closed |
 | `poiseuille_3d_ellipse` | yes | yes | fail (`verdict`) | 1 | fail |
 | `poiseuille_3d_ellipse_bodyforce` | yes | **no** | unknown | 0 | **unregistered** |
-| `porous_ladder` | **no** | yes | unknown | 0 | **unregistered** |
+| `porous_ladder` | **no** | yes | fail (`all_pass`) | 0 | **unregistered** |
 | `propeller_openwater` | yes | yes | fail (`verified`) | 0 | **unregistered** |
 | `pseudopotential_edm_upgrade` | **no** | **no** | unknown | 0 | **unregistered** |
 | `rayleigh_benard` | yes | yes | fail (`verified`) | 1 | fail |
@@ -475,13 +474,13 @@ pending 目录 **67** · 已登记行 **34** · 带 result.json **32** · 机器
 | `scalar_dispersion_mach` | yes | **no** | unknown | 0 | **unregistered** |
 | `series60_resistance` | **no** | **no** | unknown | 0 | **unregistered** |
 | `ship_resistance_closure` | yes | **no** | unknown | 1 | fail |
-| `ship_wave_michell` | **no** | **no** | unknown | 0 | **unregistered** |
+| `ship_wave_michell` | **no** | **no** | unknown (`status`) | 0 | **unregistered** |
 | `sphere_drag_closure` | yes | **no** | unknown | 0 | **unregistered** |
 | `sphere_drag_re_sweep` | yes | **no** | fail (`status`) | 1 | fail |
 | `sphere_re100` | yes | **no** | unknown | 1 | closed |
 | `sphere_re100_mem` | yes | **no** | unknown | 1 | closed |
 | `sphere_re200` | yes | **no** | unknown | 1 | unverified |
-| `sphere_settling_gcs` | yes | yes | unknown | 0 | **unregistered** |
+| `sphere_settling_gcs` | yes | yes | unknown (`verdict`) | 0 | **unregistered** |
 | `square_cylinder_norberg` | yes | **no** | unknown | 0 | **unregistered** |
 | `staircase_wall_offset` | **no** | **no** | unknown | 0 | **unregistered** |
 | `static_droplet_laplace_ci` | **no** | **no** | fail (`status`) | 0 | **unregistered** |
