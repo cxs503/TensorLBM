@@ -1,0 +1,42 @@
+{
+  "code": "LBM-BLACK-FORCE-POISEUILLE",
+  "title": "体积力驱动 Poiseuille 流——Guo 力 scheme 校验",
+  "physics": "D2Q9 BGK 封闭通道 Poiseuille 流，均匀体积力 G_x 驱动，half-way bounce-back 壁面。对标闭式解析解 u_x(y) = G_x/(2*nu) * y*(H-y)，验证速度剖面精度和最大速度误差。",
+  "params": {
+   "H": 8,
+   "nu": 0.2,
+   "nx": 10,
+   "ny": 10,
+   "G_x": 0.001,
+   "tau": 0.9,
+   "steps": 100000,
+   "walls": "half-way bounce-back on rows 0 and ny-1 (no-slip planes, H = ny-2 = 8)",
+   "lattice": "D2Q9",
+   "collision": "BGK",
+   "force_scheme": "guo",
+   "u_max_analytic": 0.04
+  },
+  "ref": [
+   {
+    "unit": "LBM_units",
+    "value": 0.04,
+    "source": "Closed-form steady plane Poiseuille: u_x(y) = G_x/(2*nu) * y*(H-y), max at y=H/2 => u_max = G_x*H^2/(8*nu)",
+    "locator": "Analytic derivation: u_max = 0.001*64/(8*0.2) = 0.04",
+    "quantity": "u_max"
+   },
+   {
+    "unit": "relative L2 norm",
+    "value": 0.0,
+    "source": "Closed-form analytic solution for plane Poiseuille flow",
+    "locator": "u_x(y) = G_x/(2*nu) * y*(H-y); L2 error = ||u_sim - u_analytic||_2 / ||u_analytic||_2",
+    "quantity": "u_profile_L2_error"
+   }
+  ],
+  "tolerance": {
+   "note": "3% tolerance for u_max; half-way bounce-back introduces O(delta_x^2) wall discretization error",
+   "rel_tol": 0.03,
+   "quantity": "u_max"
+  },
+  "suggested_command": "PYTHONPATH=src python benchmarks/LBM-BLACK-FORCE-POISEUILLE/run.py",
+  "compute_estimate": "~5 min CPU (10x10 grid x 100000 steps)"
+}
