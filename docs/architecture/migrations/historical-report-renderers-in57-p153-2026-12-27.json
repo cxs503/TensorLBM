@@ -78,12 +78,8 @@
       "compatibility_command": "python development/verification/p153w1_n05_compressible_aero/render_report.py --results artifacts/compressible_aero/p153w1_n05/results.json --naca artifacts/compressible_aero/p153w1_n05/naca0012_2d.json --out outputs/p153w1_n05/report.md"
     }
   ],
-  "preserved_input_sha256": {
-    "docs/IN57_N02_BUBBLE_DR.md": "f34b7bd4c620fc63ba71712299c89e6912997a398cd260302c54b90f03525faa",
-    "docs/P153W1_N05_COMPRESSIBLE_AERO.md": "34bc71d77d51d7b8cbf9a7917dbc822960c142e6ccf8c2ea305d0061e25a3d3e"
-  },
   "compatibility": {
-    "old_path_scan": "At base_main each old renderer path appears only in the old renderer and its published report. Published documents retain their original bytes. Use compatibility_command for the current checkout or original_url for the historical command.",
+    "old_path_scan": "At base_main each old renderer path appears only in the old renderer and its published report. The reproduction sections point to the relocated renderers at the stable report URLs. The complete original report and historical renderer command are linked at immutable revisions.",
     "retained_roots": {
       "app": "Published product and deployment compatibility.",
       "models": "Published SUBOFF checkpoint until original-data inference and retrieval compatibility are verified.",
@@ -91,14 +87,30 @@
     }
   },
   "verification": {
-    "static": "Rendering statements match the originals by Python AST after normalizing the report command and redundant f-string prefixes. Published reports match by SHA-256.",
+    "static": "Rendering statements match the originals by Python AST after normalizing the report command and redundant f-string prefixes. Each published report matches its original bytes after reversing the renderer command change.",
     "command_line": "Both renderers pass --help and reject missing input or a published output target, including a symlink to the published report, when invoked from outside the checkout.",
     "missing_original_inputs": [
       "artifacts/bubble_dr_in57_n02/campaign.json",
       "artifacts/compressible_aero/p153w1_n05/results.json",
       "artifacts/compressible_aero/p153w1_n05/naca0012_2d.json"
     ],
-    "scope": "The original inputs are absent from the base tree. Historical reports were preserved without regenerating them. Solver and science replay were deferred for this migration."
+    "scope": "The original inputs are absent from the base tree. Only the published reproduction commands were updated. Report regeneration and science replay were deferred for this migration."
   },
-  "scientific_acceptance": "not_evaluated"
+  "scientific_acceptance": "not_evaluated",
+  "published_reports": {
+    "docs/IN57_N02_BUBBLE_DR.md": {
+      "original_sha256": "f34b7bd4c620fc63ba71712299c89e6912997a398cd260302c54b90f03525faa",
+      "current_sha256": "24f8a77045e4a37dc712380bfaf942fd4fbbbebb3e95fed7402c7e99e67ec32d",
+      "original_git_blob": "f7e9fc86234f6e37c815e7e6a76560c5bbc7b30f",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/d2ba1f4f6fa5a9adc81b67643218d880ac832a43/docs/IN57_N02_BUBBLE_DR.md",
+      "change": "Update the renderer command in the reproduction section. The report URL, results, thresholds and conclusions are preserved."
+    },
+    "docs/P153W1_N05_COMPRESSIBLE_AERO.md": {
+      "original_sha256": "34bc71d77d51d7b8cbf9a7917dbc822960c142e6ccf8c2ea305d0061e25a3d3e",
+      "current_sha256": "bce0c5d23aed36db598ed65909b84109b0eede6c825ae225515c2b1d6589a25f",
+      "original_git_blob": "d8dad69bc072e842f4b245037968b4bc4a9c0147",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/d2ba1f4f6fa5a9adc81b67643218d880ac832a43/docs/P153W1_N05_COMPRESSIBLE_AERO.md",
+      "change": "Update the renderer command in the reproduction section. The report URL, results, thresholds and conclusions are preserved."
+    }
+  }
 }

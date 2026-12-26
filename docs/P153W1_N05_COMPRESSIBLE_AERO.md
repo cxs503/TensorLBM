@@ -229,6 +229,6 @@ AGARD 实验对标、声爆 N 波三项**未达标**，根因是壁面 ghost-cel
 PYTHONPATH=src python scripts/run_compressible_aero_verification.py          # V1/V2/V5/V7
 PYTHONPATH=src python scripts/run_naca0012_kinetic_flux.py --n-iter 3200 \
         --points 160 --nj 64                                                # NACA 亚/跨声速
-PYTHONPATH=src python scripts/render_n05_report.py                          # 生成本报告表格
+PYTHONPATH=src python development/verification/p153w1_n05_compressible_aero/render_report.py                          # 生成本报告表格
 PYTHONPATH=src python -m pytest tests/test_compressible_kinetic_flux.py -q   # 24 项单测
 ```
