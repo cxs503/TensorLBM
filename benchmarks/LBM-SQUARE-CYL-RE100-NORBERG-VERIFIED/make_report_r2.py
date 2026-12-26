@@ -42,7 +42,9 @@ CAPTIONS = {
 
 def quantise_png(path: Path, colors: int = 96) -> bytes:
     img = Image.open(path).convert("RGB")
-    q = img.quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG)
+    q = img.quantize(
+        colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG
+    )
     buf = io.BytesIO()
     q.save(buf, format="PNG", optimize=True)
     return buf.getvalue()
@@ -56,7 +58,9 @@ def pct(x) -> str:
     return "n/a" if x is None else f"{x * 100:.2f}%"
 
 
-def build_markdown(v: dict, res: dict, det: dict | None, smoke: dict | None, mission_id: int) -> str:
+def build_markdown(
+    v: dict, res: dict, det: dict | None, smoke: dict | None, mission_id: int
+) -> str:
     got, ref, err, tol = v["got"], v["ref"], v["rel_error"], v["tolerance"]
     run, prov = v["run"], v["run"].get("provenance", {})
     p = res.get("obstacle", {})
@@ -300,7 +304,13 @@ def main(argv=None):
         p = Path(args.figures_dir) / name
         if not p.exists():
             continue
-        figs.append({"name": name, "caption": caption, "png_base64": base64.b64encode(quantise_png(p)).decode()})
+        figs.append(
+            {
+                "name": name,
+                "caption": caption,
+                "png_base64": base64.b64encode(quantise_png(p)).decode(),
+            }
+        )
 
     headline = md.splitlines()[0].lstrip("# ").strip()
     payload = {
@@ -313,12 +323,30 @@ def main(argv=None):
         ),
         "scenario_key": "benchmark_verification",
         "mission_id": args.mission_id,
-        "tags": ["benchmark", "LBM", "D2Q9", "MRT", "square_cylinder", "Re100", "Norberg", "verification", "R2"],
+        "tags": [
+            "benchmark",
+            "LBM",
+            "D2Q9",
+            "MRT",
+            "square_cylinder",
+            "Re100",
+            "Norberg",
+            "verification",
+            "R2",
+        ],
         "markdown": md,
         "figures": figs,
     }
     Path(args.out_json).write_text(json.dumps(payload, ensure_ascii=False))
-    print(json.dumps({"markdown_chars": len(md), "figures": len(figs), "payload_bytes": Path(args.out_json).stat().st_size}))
+    print(
+        json.dumps(
+            {
+                "markdown_chars": len(md),
+                "figures": len(figs),
+                "payload_bytes": Path(args.out_json).stat().st_size,
+            }
+        )
+    )
 
     if args.post:
         base = os.environ["TENSOR_API_BASE"]
@@ -327,7 +355,10 @@ def main(argv=None):
                 urllib.request.Request(
                     base + "/auth/login",
                     data=json.dumps(
-                        {"username": os.environ["TENSOR_AGENT_USER"], "password": os.environ["TENSOR_AGENT_PASS"]}
+                        {
+                            "username": os.environ["TENSOR_AGENT_USER"],
+                            "password": os.environ["TENSOR_AGENT_PASS"],
+                        }
                     ).encode(),
                     headers={"Content-Type": "application/json"},
                 ),
@@ -341,7 +372,15 @@ def main(argv=None):
         )
         try:
             out = json.load(urllib.request.urlopen(req, timeout=60))
-            print(json.dumps({"posted": True, "id": out.get("id") or out.get("report_id"), "keys": list(out)[:8]}))
+            print(
+                json.dumps(
+                    {
+                        "posted": True,
+                        "id": out.get("id") or out.get("report_id"),
+                        "keys": list(out)[:8],
+                    }
+                )
+            )
         except Exception as exc:  # noqa: BLE001
             print(json.dumps({"posted": False, "error": str(exc)}))
             raise

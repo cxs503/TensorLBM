@@ -67,12 +67,16 @@ PYTHONPATH=src python3 benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/run.py \
   `--case campaign:LBM-SQUARE-CYL-RE100-NORBERG`）+ 根 README 定量验证表新增行。
 - **回归**：tests/test_square_cyl_norberg.py 5 passed。
 
-## m35449 独立复跑
+## 独立复跑与归档
 
-`LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/` 的规格和运行脚本与本案例逐字节一致。
-该交付的[历史判定](../LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/verdict.json)
-沿用 R1 的 Cd = 1.5093、St = 0.1492。本目录中的 [R1 汇总](results.json)
-可查，判定所引用运行目录中的原始 `results.json`、`series.npz` 和
-`field.npz` 尚未找到。此后，[独立审计](../LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/audit.json)
-和[报告](../../docs/m35449/report.md)记录了集群暂存权限失败，以及 CPU 复跑未到达采样窗口。
-本次独立复跑尚无 Cd 或 St，当前科学验收状态为 `not_evaluated`。
+早期 [m35449 报告](../../docs/m35449/report.md)和[原审计记录](../../development/evidence/m35483/audit_m35449_original.json)
+记录了集群暂存权限失败及 CPU 复跑未到采样窗口。当轮未测得新的 Cd 或 St。
+[原 m35439 判定](../../development/evidence/m35483/verdict_m35439_original.json)沿用旧运行的数据。
+
+随后交付的 [独立复跑归档](../LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/README.md)
+包含 R1 和 R2 各自的结果与原始力时程。R2 作业 cj16030 的归档记录给出 Cd = 1.5093、
+St = 0.1492。[R2 汇总](../LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/results_r2.json)与
+[R2 时程](../LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/series_r2.npz)可核对。
+[m35483 审计](../LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/audit.json)另述 cj16047，
+本仓可核对的 R2 时程对应 cj16030。最终场和 m35475 图件均未交付到当前 Git 树。
+本轮仅复算已归档力时程，当前科学验收状态为 `not_evaluated`。

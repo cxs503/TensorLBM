@@ -1,7 +1,10 @@
 {
   "scope": "Square cylinder Re=100 free-stream vortex street, Norberg (1993) experimental benchmark. D2Q9 MRT, 40D x 40D domain (blockage 2.5%), 10D downstream viscous sponge, Ladd MEM forces, FFT Strouhal. Scored quantities: Cd (benchmark rel_tol 8% per spec; mission m31934 acceptance 5%) and St (8% per anchor convention, scored against the 2D numerical cluster reference 0.147, not the 3D wind-tunnel value 0.125; documented in case.json ref_correction).",
   "criteria": {
-    "scored_quantities": ["Cd", "St"],
+    "scored_quantities": [
+      "Cd",
+      "St"
+    ],
     "benchmark_relative_tolerance": 0.08,
     "mission_m31934_acceptance_tolerance": 0.05,
     "reference_cd": 1.48,
@@ -14,7 +17,8 @@
       "source": "R1 cluster run cj7482 (n315, 32 threads, 4781.3 s, finite=true)"
     },
     "current_scientific_acceptance": "not_evaluated",
-    "m35449_independent_replay": "The cluster staging directory denied access and the CPU run did not reach the scoring window. No new Cd or St was measured."
+    "m35449_independent_replay": "The cluster staging directory denied access and the CPU run did not reach the scoring window. No new Cd or St was measured.",
+    "m35483_archive_reconciliation": "The committed R2 force series belongs to cj16030. The audit also reports cj16047; no separate trace for that job was delivered. Final fields and the published figure bundle are absent."
   },
   "source": [
     "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/run.py",
@@ -28,7 +32,8 @@
   "documentation": [
     "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/README.md",
     "docs/m31822/verification.md",
-    "docs/m31934/report.md"
+    "docs/m31934/report.md",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/README.md"
   ],
   "reference_files": [
     "benchmarks/verified/square_cylinder_re200/reference.json"
@@ -49,7 +54,10 @@
   ],
   "results": [
     "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/results.json",
-    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/verdict.json"
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/verdict.json",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/results.json",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/results_r2.json",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/results_sensitivity_D10.json"
   ],
   "evidence": [
     "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/audit.json",
@@ -59,6 +67,16 @@
     "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/verdict.json",
     "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/case.json",
     "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/run.py",
-    "docs/m35449/report.md"
+    "docs/m35449/report.md",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/series.npz",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/series_r2.npz",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/series_sensitivity_D10.npz",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/verdict_r1_m35460.json",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/control_smoke_8x8.json",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/control_determinism.json",
+    "development/evidence/m35483/audit_m35449_original.json",
+    "development/evidence/m35483/verdict_m35439_original.json",
+    "development/evidence/m35483/verdict_m35475_as_delivered.json",
+    "development/evidence/m35483/evidence_reconciliation.json"
   ]
 }
