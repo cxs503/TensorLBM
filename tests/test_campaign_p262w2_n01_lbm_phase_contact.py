@@ -443,15 +443,15 @@ def test_three_phase_mass_conservation_short_run():
 # ---------------------------------------------------------------------------
 
 
-def test_pytest_count_ge_22():
+def test_pytest_count_ge_22(request: pytest.FixtureRequest):
     """Criterion (i): This file has ≥22 tests (meta-test)."""
-    # Count tests in this file by inspecting the module
     import inspect
 
-    import tests.test_campaign_p262w2_n01_lbm_phase_contact as mod
-
+    # Use the module already loaded by pytest regardless of its import name.
     test_count = sum(
-        1 for name, obj in inspect.getmembers(mod, inspect.isfunction) if name.startswith("test_")
+        1
+        for name, obj in inspect.getmembers(request.module, inspect.isfunction)
+        if name.startswith("test_")
     )
     assert test_count >= 22, f"Criterion (i) FAIL: only {test_count} tests < 22"
 
