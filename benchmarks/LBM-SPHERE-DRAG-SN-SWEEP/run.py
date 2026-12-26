@@ -160,7 +160,7 @@ def run_case(
     cd_pf_win = _window_mean(cd_pf, n_win)
     cd_wet_prev = _window_mean(cd_wet, n_win) if n >= 2 * n_win else None
     if n >= 2 * n_win:
-        cd_wet_prev = _window_mean(cd_wet[: -n_win], n_win)
+        cd_wet_prev = _window_mean(cd_wet[:-n_win], n_win)
 
     ref = cd_ref(re)
     err_wet = (cd_wet_win - ref) / ref * 100.0 if cd_wet_win is not None else None
@@ -189,12 +189,8 @@ def run_case(
         "cd_pressure_friction_window": cd_pf_win,
         "err_wet_node_pct": err_wet,
         "err_pressure_friction_pct": err_pf,
-        "within_tol_wet_node": (
-            abs(err_wet) <= 8.0 if err_wet is not None else False
-        ),
-        "within_tol_pressure_friction": (
-            abs(err_pf) <= 8.0 if err_pf is not None else False
-        ),
+        "within_tol_wet_node": (abs(err_wet) <= 8.0 if err_wet is not None else False),
+        "within_tol_pressure_friction": (abs(err_pf) <= 8.0 if err_pf is not None else False),
         "n_samples": n,
         "n_window": n_win,
         "setup_s": round(t_setup, 2),
@@ -224,7 +220,12 @@ def main() -> None:
     ap.add_argument("--re", type=int, required=True, choices=RE_ARMS)
     ap.add_argument("--D", type=int, default=20)
     ap.add_argument("--steps", type=int, default=16000)
-    ap.add_argument("--pad", type=float, default=3.0, help="domain padding in D units (3.0 -> 140^3 for D=20, 1.6% blockage, 3D margin)")
+    ap.add_argument(
+        "--pad",
+        type=float,
+        default=3.0,
+        help="domain padding in D units (3.0 -> 140^3 for D=20, 1.6% blockage, 3D margin)",
+    )
     ap.add_argument("--ulb", type=float, default=0.05)
     ap.add_argument("--collision", default="bgk", choices=["bgk", "mrt"])
     ap.add_argument("--sample", type=int, default=10)

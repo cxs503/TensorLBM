@@ -66,8 +66,7 @@ class Block:
 
 
 class Hierarchy:
-    def __init__(self, blocks: List[Block], dx0: float,
-                 domain: Tuple[float, float, float, float]):
+    def __init__(self, blocks: List[Block], dx0: float, domain: Tuple[float, float, float, float]):
         self.blocks = list(blocks)
         self.dx0 = float(dx0)
         self.domain = tuple(domain)
@@ -80,7 +79,7 @@ class Hierarchy:
 
     # ------------------------------------------------------------------ basics
     def dx(self, l: int) -> float:
-        return self.dx0 / 2.0 ** l
+        return self.dx0 / 2.0**l
 
     def block(self, l: int) -> Block:
         return self.blocks[l]
@@ -110,8 +109,9 @@ class Hierarchy:
         for l in range(1, self.nlevels):
             b = self.blocks[l]
             if b.i0 % 2 or b.j0 % 2:
-                raise ValueError(f"block {l} origin {(b.i0, b.j0)} is odd; it must "
-                                 "coincide with parent nodes")
+                raise ValueError(
+                    f"block {l} origin {(b.i0, b.j0)} is odd; it must coincide with parent nodes"
+                )
 
     def _check_nesting(self) -> None:
         for l in range(1, self.nlevels):
@@ -123,12 +123,12 @@ class Hierarchy:
             py0 = (b.j0 - 1) / 2.0 - a.j0
             py1 = (b.j0 + b.ny) / 2.0 - a.j0
             buf = 1.0
-            if (px0 < buf or py0 < buf or px1 > a.nx - 1 - buf
-                    or py1 > a.ny - 1 - buf):
+            if px0 < buf or py0 < buf or px1 > a.nx - 1 - buf or py1 > a.ny - 1 - buf:
                 raise ValueError(
-                    f"block {l} halo leaves block {l-1}: child needs parent "
+                    f"block {l} halo leaves block {l - 1}: child needs parent "
                     f"indices x[{px0:.2f},{px1:.2f}] y[{py0:.2f},{py1:.2f}] "
-                    f"parent {a.nx}x{a.ny}")
+                    f"parent {a.nx}x{a.ny}"
+                )
 
     # ------------------------------------------------------------ interpolation
     def prolong(self, l: int, coarse_field: np.ndarray, pad: int = 1) -> np.ndarray:
@@ -149,11 +149,11 @@ class Hierarchy:
         v11 = f[np.ix_(iy + 1, ix + 1)]
         wx = tx[None, :]
         wy = ty[:, None]
-        return ((1 - wx) * (1 - wy) * v00 + wx * (1 - wy) * v01
-                + (1 - wx) * wy * v10 + wx * wy * v11)
+        return (1 - wx) * (1 - wy) * v00 + wx * (1 - wy) * v01 + (1 - wx) * wy * v10 + wx * wy * v11
 
-    def restrict(self, l: int, fine_halo: np.ndarray,
-                 coarse: np.ndarray) -> Tuple[np.ndarray, Tuple[slice, slice]]:
+    def restrict(
+        self, l: int, fine_halo: np.ndarray, coarse: np.ndarray
+    ) -> Tuple[np.ndarray, Tuple[slice, slice]]:
         """Full-weighting restriction of the fine block onto its parent.
 
         ``fine_halo`` is halo-extended ``(ny+2, nx+2)``; the weights are
@@ -174,8 +174,9 @@ class Hierarchy:
         ncy, ncx = (bf.ny + 1) // 2, (bf.nx + 1) // 2
         avg = fxy[1::2, 1::2]
         if avg.shape[0] < ncy or avg.shape[1] < ncx:
-            avg = np.pad(avg, ((0, max(0, ncy - avg.shape[0])),
-                               (0, max(0, ncx - avg.shape[1]))), mode="edge")
+            avg = np.pad(
+                avg, ((0, max(0, ncy - avg.shape[0])), (0, max(0, ncx - avg.shape[1]))), mode="edge"
+            )
         avg = avg[:ncy, :ncx]
         ny_c, nx_c = avg.shape
         ys = slice(oy, oy + ny_c)
@@ -198,14 +199,13 @@ class Hierarchy:
         out = np.zeros(b0.shape, dtype=int)
         for l in range(1, self.nlevels):
             b = self.blocks[l]
-            ys = slice(b.j0 // 2 ** l - b0.j0, (b.j0 + b.ny - 1) // 2 ** l + 1 - b0.j0)
-            xs = slice(b.i0 // 2 ** l - b0.i0, (b.i0 + b.nx - 1) // 2 ** l + 1 - b0.i0)
+            ys = slice(b.j0 // 2**l - b0.j0, (b.j0 + b.ny - 1) // 2**l + 1 - b0.j0)
+            xs = slice(b.i0 // 2**l - b0.i0, (b.i0 + b.nx - 1) // 2**l + 1 - b0.i0)
             out[ys, xs] = l
         return out
 
 
-def make_block(level: int, xc: float, yc: float, width: float, height: float,
-               dx: float) -> Block:
+def make_block(level: int, xc: float, yc: float, width: float, height: float, dx: float) -> Block:
     """Block covering ``width x height`` around ``(xc, yc)``, snapped to nodes."""
     nx = max(4, int(round(width / dx)) | 1)
     ny = max(4, int(round(height / dx)) | 1)

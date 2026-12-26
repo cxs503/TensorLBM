@@ -1,12 +1,8 @@
 """Tests for compressible shock wave verification suite."""
 
-import math
-import os
 import sys
-import tempfile
 from pathlib import Path
 
-import numpy as np
 import pytest
 import torch
 
@@ -15,14 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from tensorlbm.compressible_shock import (
     GAMMA,
-    CS2,
-    DoubleMachReflectionResult,
-    ForwardFacingStepResult,
-    NormalShockResult,
     apply_bounce_back,
-    apply_inlet,
-    apply_outlet,
-    bgk_collision,
     mach2_from_mach1,
     macroscopic,
     p_ratio,

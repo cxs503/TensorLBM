@@ -265,9 +265,12 @@ def run_case(
             forcing=FORCING,
             scheme=FORCE_SCHEME,
         )
+
     def _step(f):
         return advance_populations(
-            f, collision=collision, streaming=stream,
+            f,
+            collision=collision,
+            streaming=stream,
             boundary=lambda streamed, post: bounce_back_cells(streamed, wall),
         )
 

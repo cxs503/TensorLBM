@@ -7,15 +7,17 @@ and produces:
   fig2_v_centreline.png    - v centre-line vs Ghia 1982 (scored metric)
   fig3_u_centreline.png    - u centre-line vs Ghia 1982 (diagnostic)
 """
+
 from __future__ import annotations
 
 import json
 import sys
 from pathlib import Path
 
+import matplotlib
 import numpy as np
 import torch
-import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
@@ -64,21 +66,22 @@ def main():
     rho, ux, uy = macroscopic(f)
     ux_np = ux.detach().cpu().numpy()
     uy_np = uy.detach().cpu().numpy()
-    speed = np.sqrt(ux_np ** 2 + uy_np ** 2)
+    speed = np.sqrt(ux_np**2 + uy_np**2)
 
     planes = cavity_wall_planes(nx, ny)
     x_pos = np.asarray(centreline_coordinates_between(nx, planes["x_lower"], planes["x_upper"]))
     y_pos = np.asarray(centreline_coordinates_between(ny, planes["y_lower"], planes["y_upper"]))
-    v_cl = (uy_np[ny // 2, :] / u_lid)
-    u_cl = (ux_np[:, nx // 2] / u_lid)
+    v_cl = uy_np[ny // 2, :] / u_lid
+    u_cl = ux_np[:, nx // 2] / u_lid
 
     # ---- fig 1: velocity field ----
     fig, ax = plt.subplots(figsize=(6, 6))
     X, Y = np.meshgrid(np.arange(nx), np.arange(ny))
     cs = ax.contourf(X, Y, speed, levels=30, cmap="viridis")
     fig.colorbar(cs, ax=ax, label="|u| (lattice units)")
-    ax.set_title(f"Lid-driven cavity Re=100, 65x65, {steps} steps\n"
-                 f"(D2Q9 BGK, tau={tau:.3f}, u_lid={u_lid})")
+    ax.set_title(
+        f"Lid-driven cavity Re=100, 65x65, {steps} steps\n(D2Q9 BGK, tau={tau:.3f}, u_lid={u_lid})"
+    )
     ax.set_xlabel("x (nodes)")
     ax.set_ylabel("y (nodes)")
     ax.set_aspect("equal")
@@ -97,8 +100,9 @@ def main():
     ax.axhline(0, color="k", lw=0.5)
     ax.set_xlabel("x / L")
     ax.set_ylabel("v / u_lid")
-    ax.set_title(f"Horizontal centre-line v (y=0.5), Re=100\n"
-                 f"RMSE = {rmse_v:.5f}  (ledger ref 0.012494)")
+    ax.set_title(
+        f"Horizontal centre-line v (y=0.5), Re=100\nRMSE = {rmse_v:.5f}  (ledger ref 0.012494)"
+    )
     ax.legend()
     ax.grid(alpha=0.3)
     fig.tight_layout()
@@ -116,8 +120,9 @@ def main():
     ax.axvline(0, color="k", lw=0.5)
     ax.set_xlabel("u / u_lid")
     ax.set_ylabel("y / L")
-    ax.set_title(f"Vertical centre-line u (x=0.5), Re=100\n"
-                 f"RMSE = {rmse_u:.5f}  (diagnostic, no scored ref)")
+    ax.set_title(
+        f"Vertical centre-line u (x=0.5), Re=100\nRMSE = {rmse_u:.5f}  (diagnostic, no scored ref)"
+    )
     ax.legend()
     ax.grid(alpha=0.3)
     fig.tight_layout()
@@ -126,8 +131,12 @@ def main():
 
     # save field + centre-lines for the report
     out = {
-        "steps": steps, "tau": tau, "u_lid": u_lid, "nx": nx,
-        "rmse_v_3000": rmse_v, "rmse_u_3000": rmse_u,
+        "steps": steps,
+        "tau": tau,
+        "u_lid": u_lid,
+        "nx": nx,
+        "rmse_v_3000": rmse_v,
+        "rmse_u_3000": rmse_u,
         "v_cl": [round(float(x), 8) for x in v_cl],
         "v_x": [round(float(x), 8) for x in x_pos],
         "u_cl": [round(float(x), 8) for x in u_cl],

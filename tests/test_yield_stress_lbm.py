@@ -20,50 +20,40 @@ import numpy as np
 import pytest
 import torch
 
-from tensorlbm.d2q9 import equilibrium, macroscopic
-from tensorlbm.solver import stream
+from tensorlbm.d2q9 import macroscopic
 from tensorlbm.powerlaw import strain_rate_shear_rate_2d
-from tensorlbm.yield_stress_rheology import (
-    papanastasiou_viscosity,
-    herschel_bulkley_viscosity,
-    bingham_viscosity,
-    bi_viscosity_model,
-    effective_relaxation_time,
-    shear_rate_from_stress,
-    YieldStressRheologyError,
-    BinghamParams,
-    HerschelBulkleyParams,
-)
-from tensorlbm.yield_stress_lbm import (
-    collide_bingham_bgk,
-    collide_bingham_bgk_forced,
-    collide_hb_bgk,
-    collide_hb_bgk_forced,
-    compute_tau_field_bingham,
-    compute_tau_field_hb,
-    neq_stress_2d,
-)
 from tensorlbm.yield_stress_analytical import (
-    bingham_couette_profile,
-    bingham_poiseuille_profile,
-    bingham_poiseuille_plug_half_width,
     bingham_poiseuille_max_velocity,
+    bingham_poiseuille_plug_half_width,
     newtonian_poiseuille_profile,
-    newtonian_couette_profile,
     squeeze_film_lubrication_bounds,
 )
 from tensorlbm.yield_stress_channel import (
+    compute_lubrication_force,
+    compute_yield_surface_topology,
     run_bingham_couette,
     run_bingham_poiseuille,
     run_hb_poiseuille,
-    compute_lubrication_force,
-    compute_yield_surface_topology,
 )
-
+from tensorlbm.yield_stress_lbm import (
+    collide_bingham_bgk,
+    collide_hb_bgk,
+    neq_stress_2d,
+)
+from tensorlbm.yield_stress_rheology import (
+    BinghamParams,
+    HerschelBulkleyParams,
+    YieldStressRheologyError,
+    bi_viscosity_model,
+    effective_relaxation_time,
+    herschel_bulkley_viscosity,
+    papanastasiou_viscosity,
+)
 
 # ---------------------------------------------------------------------------
 # (a) Bingham Couette: velocity profile validation
 # ---------------------------------------------------------------------------
+
 
 class TestBinghamCouette:
     """Bingham Couette flow validation."""
@@ -77,8 +67,13 @@ class TestBinghamCouette:
         m = 100.0
 
         result = run_bingham_couette(
-            H, u_wall, tau_y, mu_0, m,
-            max_iter=5000, tol=1e-4,
+            H,
+            u_wall,
+            tau_y,
+            mu_0,
+            m,
+            max_iter=5000,
+            tol=1e-4,
             dtype=torch.float64,
         )
         assert result["l2_error"] < 0.15, (
@@ -89,8 +84,14 @@ class TestBinghamCouette:
         """Couette profile is linear (R² > 0.999)."""
         H = 8
         result = run_bingham_couette(
-            H, u_wall=0.05, tau_y=0.001, mu_0=0.02, m=100.0,
-            max_iter=5000, tol=1e-4, dtype=torch.float64,
+            H,
+            u_wall=0.05,
+            tau_y=0.001,
+            mu_0=0.02,
+            m=100.0,
+            max_iter=5000,
+            tol=1e-4,
+            dtype=torch.float64,
         )
         u_sim = result["u_sim"].numpy()
         y = np.arange(1, H + 1, dtype=np.float64)
@@ -106,6 +107,7 @@ class TestBinghamCouette:
 # (b) Bingham Poiseuille: full-field validation
 # ---------------------------------------------------------------------------
 
+
 class TestBinghamPoiseuille:
     """Bingham Poiseuille flow validation."""
 
@@ -118,8 +120,13 @@ class TestBinghamPoiseuille:
         m = 100.0
 
         result = run_bingham_poiseuille(
-            H, ax, tau_y, mu_0, m,
-            max_iter=5000, tol=1e-4,
+            H,
+            ax,
+            tau_y,
+            mu_0,
+            m,
+            max_iter=5000,
+            tol=1e-4,
             dtype=torch.float64,
         )
         assert result["converged"], "Simulation did not converge"
@@ -130,6 +137,7 @@ class TestBinghamPoiseuille:
 # ---------------------------------------------------------------------------
 # (c) Newtonian limit: tau_y -> 0 vs Poiseuille
 # ---------------------------------------------------------------------------
+
 
 class TestNewtonianLimit:
     """Newtonian limit validation."""
@@ -142,14 +150,22 @@ class TestNewtonianLimit:
         m = 100.0
 
         result = run_bingham_poiseuille(
-            H, ax, tau_y=0.0, mu_0=mu_0, m=m,
-            max_iter=5000, tol=1e-4,
+            H,
+            ax,
+            tau_y=0.0,
+            mu_0=mu_0,
+            m=m,
+            max_iter=5000,
+            tol=1e-4,
             dtype=torch.float64,
         )
 
         analytic_u, _ = newtonian_poiseuille_profile(H, ax, mu_0)
         u_sim = result["u_sim"]
-        l2 = float(torch.sqrt(((u_sim - analytic_u) ** 2).sum()) / (torch.sqrt((analytic_u ** 2).sum()) + 1e-30))
+        l2 = float(
+            torch.sqrt(((u_sim - analytic_u) ** 2).sum())
+            / (torch.sqrt((analytic_u**2).sum()) + 1e-30)
+        )
         assert l2 < 0.05, f"Newtonian limit L2 error {l2:.6f} >= 5%"
 
     def test_hb_n1_vs_bingham(self):
@@ -161,12 +177,25 @@ class TestNewtonianLimit:
         m = 100.0
 
         result_bingham = run_bingham_poiseuille(
-            H, ax, tau_y, mu_0, m,
-            max_iter=5000, tol=1e-4, dtype=torch.float64,
+            H,
+            ax,
+            tau_y,
+            mu_0,
+            m,
+            max_iter=5000,
+            tol=1e-4,
+            dtype=torch.float64,
         )
         result_hb = run_hb_poiseuille(
-            H, ax, tau_y, mu_0, n=1.0, m=m,
-            max_iter=5000, tol=1e-4, dtype=torch.float64,
+            H,
+            ax,
+            tau_y,
+            mu_0,
+            n=1.0,
+            m=m,
+            max_iter=5000,
+            tol=1e-4,
+            dtype=torch.float64,
         )
 
         diff = float((result_bingham["u_sim"] - result_hb["u_sim"]).abs().max())
@@ -176,6 +205,7 @@ class TestNewtonianLimit:
 # ---------------------------------------------------------------------------
 # (d) Regularisation independence: m scan
 # ---------------------------------------------------------------------------
+
 
 class TestRegularisationIndependence:
     """Papanastasiou regularisation parameter independence."""
@@ -191,21 +221,28 @@ class TestRegularisationIndependence:
         m_values = [10.0, 50.0, 100.0, 500.0, 1000.0]
         for m in m_values:
             result = run_bingham_poiseuille(
-                H, ax, tau_y, mu_0, m,
-                max_iter=5000, tol=1e-4, dtype=torch.float64,
+                H,
+                ax,
+                tau_y,
+                mu_0,
+                m,
+                max_iter=5000,
+                tol=1e-4,
+                dtype=torch.float64,
             )
             errors.append(result["l2_error"])
 
         for i in range(1, len(errors)):
             assert errors[i] <= errors[i - 1] * 1.1, (
-                f"Error not monotonic: m={m_values[i-1]}→{m_values[i]}, "
-                f"error {errors[i-1]:.6f}→{errors[i]:.6f}"
+                f"Error not monotonic: m={m_values[i - 1]}→{m_values[i]}, "
+                f"error {errors[i - 1]:.6f}→{errors[i]:.6f}"
             )
 
 
 # ---------------------------------------------------------------------------
 # (e) Yield surface topology: Bn scan
 # ---------------------------------------------------------------------------
+
 
 class TestYieldSurfaceTopology:
     """Yield surface topology analysis."""
@@ -222,8 +259,14 @@ class TestYieldSurfaceTopology:
         for bn in bn_values:
             tau_y = bn * mu_0 * 0.01 / H
             result = run_bingham_poiseuille(
-                H, ax, tau_y, mu_0, m,
-                max_iter=5000, tol=1e-4, dtype=torch.float64,
+                H,
+                ax,
+                tau_y,
+                mu_0,
+                m,
+                max_iter=5000,
+                tol=1e-4,
+                dtype=torch.float64,
             )
             _, ux, uy = macroscopic(result["f"])
             topo = compute_yield_surface_topology(ux, uy, tau_y, mu_0)
@@ -231,8 +274,8 @@ class TestYieldSurfaceTopology:
 
         for i in range(1, len(fractions)):
             assert fractions[i] >= fractions[i - 1] - 0.05, (
-                f"Plug fraction not monotonic: Bn={bn_values[i-1]}→{bn_values[i]}, "
-                f"f={fractions[i-1]:.4f}→{fractions[i]:.4f}"
+                f"Plug fraction not monotonic: Bn={bn_values[i - 1]}→{bn_values[i]}, "
+                f"f={fractions[i - 1]:.4f}→{fractions[i]:.4f}"
             )
 
     def test_critical_bn_exists(self):
@@ -247,22 +290,27 @@ class TestYieldSurfaceTopology:
         for bn in bn_values:
             tau_y = bn * mu_0 * 0.01 / H
             result = run_bingham_poiseuille(
-                H, ax, tau_y, mu_0, m,
-                max_iter=5000, tol=1e-4, dtype=torch.float64,
+                H,
+                ax,
+                tau_y,
+                mu_0,
+                m,
+                max_iter=5000,
+                tol=1e-4,
+                dtype=torch.float64,
             )
             _, ux, uy = macroscopic(result["f"])
             topo = compute_yield_surface_topology(ux, uy, tau_y, mu_0)
             has_plug.append(topo["n_components"] > 0)
 
         transitions = sum(1 for i in range(1, len(has_plug)) if has_plug[i] != has_plug[i - 1])
-        assert transitions >= 1, (
-            f"No critical Bn* found in scan: has_plug={has_plug}"
-        )
+        assert transitions >= 1, f"No critical Bn* found in scan: has_plug={has_plug}"
 
 
 # ---------------------------------------------------------------------------
 # (f) Energy budget
 # ---------------------------------------------------------------------------
+
 
 class TestEnergyBudget:
     """Energy conservation check."""
@@ -276,8 +324,14 @@ class TestEnergyBudget:
         m = 100.0
 
         result = run_bingham_poiseuille(
-            H, ax, tau_y, mu_0, m,
-            max_iter=5000, tol=1e-4, dtype=torch.float64,
+            H,
+            ax,
+            tau_y,
+            mu_0,
+            m,
+            max_iter=5000,
+            tol=1e-4,
+            dtype=torch.float64,
         )
         _, ux, uy = macroscopic(result["f"])
 
@@ -303,6 +357,7 @@ class TestEnergyBudget:
 # (g) Negative control
 # ---------------------------------------------------------------------------
 
+
 class TestNegativeControl:
     """Negative control: yield solution must differ from Newtonian at high Bn."""
 
@@ -314,23 +369,33 @@ class TestNegativeControl:
         m = 100.0
 
         result_newton = run_bingham_poiseuille(
-            H, ax, tau_y=0.0, mu_0=mu_0, m=m,
-            max_iter=5000, tol=1e-4, dtype=torch.float64,
+            H,
+            ax,
+            tau_y=0.0,
+            mu_0=mu_0,
+            m=m,
+            max_iter=5000,
+            tol=1e-4,
+            dtype=torch.float64,
         )
 
         tau_y = 10.0 * mu_0 * 0.01 / H
         result_yield = run_bingham_poiseuille(
-            H, ax, tau_y, mu_0, m,
-            max_iter=5000, tol=1e-4, dtype=torch.float64,
+            H,
+            ax,
+            tau_y,
+            mu_0,
+            m,
+            max_iter=5000,
+            tol=1e-4,
+            dtype=torch.float64,
         )
 
         u_newton = result_newton["u_sim"]
         u_yield = result_yield["u_sim"]
 
         diff = float(((u_newton - u_yield).abs() / (u_newton.abs() + 1e-30)).mean())
-        assert diff > 0.50, (
-            f"Newtonian vs yield difference {diff:.4f} <= 50% at Bn>=10"
-        )
+        assert diff > 0.50, f"Newtonian vs yield difference {diff:.4f} <= 50% at Bn>=10"
 
     @pytest.mark.parametrize("bn_target", [10, 20, 50, 100, 200, 500])
     def test_newtonian_vs_yield_multiple_bn(self, bn_target):
@@ -341,27 +406,38 @@ class TestNegativeControl:
         m = 100.0
 
         result_newton = run_bingham_poiseuille(
-            H, ax, tau_y=0.0, mu_0=mu_0, m=m,
-            max_iter=5000, tol=1e-4, dtype=torch.float64,
+            H,
+            ax,
+            tau_y=0.0,
+            mu_0=mu_0,
+            m=m,
+            max_iter=5000,
+            tol=1e-4,
+            dtype=torch.float64,
         )
 
         tau_y = bn_target * mu_0 * 0.01 / H
         result_yield = run_bingham_poiseuille(
-            H, ax, tau_y, mu_0, m,
-            max_iter=5000, tol=1e-4, dtype=torch.float64,
+            H,
+            ax,
+            tau_y,
+            mu_0,
+            m,
+            max_iter=5000,
+            tol=1e-4,
+            dtype=torch.float64,
         )
 
         u_newton = result_newton["u_sim"]
         u_yield = result_yield["u_sim"]
         diff = float(((u_newton - u_yield).abs() / (u_newton.abs() + 1e-30)).mean())
-        assert diff > 0.50, (
-            f"Bn={bn_target}: Newtonian vs yield diff {diff:.4f} <= 50%"
-        )
+        assert diff > 0.50, f"Bn={bn_target}: Newtonian vs yield diff {diff:.4f} <= 50%"
 
 
 # ---------------------------------------------------------------------------
 # (h) Cross-validation
 # ---------------------------------------------------------------------------
+
 
 class TestCrossValidation:
     """LBM vs platform algebraic branch cross-validation."""
@@ -377,8 +453,14 @@ class TestCrossValidation:
             tau_y = bn * mu_0 * 0.01 / H
 
             result = run_bingham_poiseuille(
-                H, ax, tau_y, mu_0, m,
-                max_iter=5000, tol=1e-4, dtype=torch.float64,
+                H,
+                ax,
+                tau_y,
+                mu_0,
+                m,
+                max_iter=5000,
+                tol=1e-4,
+                dtype=torch.float64,
             )
             _, ux, uy = macroscopic(result["f"])
             gamma = strain_rate_shear_rate_2d(ux, uy)
@@ -407,6 +489,7 @@ class TestCrossValidation:
 # ---------------------------------------------------------------------------
 # Rheology unit tests
 # ---------------------------------------------------------------------------
+
 
 class TestRheologyUnit:
     """Unit tests for rheology functions."""
@@ -516,6 +599,7 @@ class TestRheologyUnit:
 # (f) Wall bounce-back order: NoDynamics(pre-collision) -> reflect -> stream
 # ---------------------------------------------------------------------------
 
+
 class TestBounceBackOrder:
     """壁面处理顺序的回归闸门（2026-11-09 修复）。
 
@@ -532,9 +616,15 @@ class TestBounceBackOrder:
 
     def _run(self, scheme, **kw):
         return run_bingham_poiseuille(
-            self.H, self.AX, 0.0, self.MU, self.M,
-            max_iter=kw.get("max_iter", 8000), tol=kw.get("tol", 1e-8),
-            dtype=torch.float64, bounce_scheme=scheme,
+            self.H,
+            self.AX,
+            0.0,
+            self.MU,
+            self.M,
+            max_iter=kw.get("max_iter", 8000),
+            tol=kw.get("tol", 1e-8),
+            dtype=torch.float64,
+            bounce_scheme=scheme,
         )
 
     def test_halfway_scheme_satisfies_newtonian_limit(self):
@@ -545,8 +635,7 @@ class TestBounceBackOrder:
         """负控：旧顺序必须**失败** 5% 判据，否则本闸门没有鉴别力。"""
         r = self._run("post_stream")
         assert r["l2_error"] > 0.10, (
-            f"post_stream L2 {r['l2_error']:.4f} 未超 10%——负控失效，"
-            "说明扫描参数已不能暴露该缺陷"
+            f"post_stream L2 {r['l2_error']:.4f} 未超 10%——负控失效，说明扫描参数已不能暴露该缺陷"
         )
 
     def test_wall_row_velocity_is_no_slip(self):
@@ -562,13 +651,20 @@ class TestBounceBackOrder:
     def test_couette_moving_wall_still_no_slip(self):
         """Couette 走同一修复路径：线性剖面 L2 误差 < 5%。"""
         r = run_bingham_couette(
-            self.H, 0.01, 0.0, self.MU, self.M,
-            max_iter=8000, tol=1e-8, dtype=torch.float64,
+            self.H,
+            0.01,
+            0.0,
+            self.MU,
+            self.M,
+            max_iter=8000,
+            tol=1e-8,
+            dtype=torch.float64,
             bounce_scheme="halfway",
         )
         assert r["l2_error"] < 0.05, f"Couette L2 {r['l2_error']:.4f} >= 5%"
 
     def test_unknown_bounce_scheme_raises(self):
         import pytest as _pytest
+
         with _pytest.raises(ValueError):
             self._run("nope", max_iter=200, tol=1e-3)

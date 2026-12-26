@@ -59,24 +59,28 @@ def arakawa_jacobian(psi: np.ndarray, om: np.ndarray, h: float) -> np.ndarray:
     w = om
     c = (slice(1, -1), slice(1, -1))
     # J1
-    j1 = ((p[1:-1, 2:] - p[1:-1, :-2]) * (w[2:, 1:-1] - w[:-2, 1:-1])
-          - (p[2:, 1:-1] - p[:-2, 1:-1]) * (w[1:-1, 2:] - w[1:-1, :-2]))
+    j1 = (p[1:-1, 2:] - p[1:-1, :-2]) * (w[2:, 1:-1] - w[:-2, 1:-1]) - (
+        p[2:, 1:-1] - p[:-2, 1:-1]
+    ) * (w[1:-1, 2:] - w[1:-1, :-2])
     # J2
-    j2 = ((p[1:-1, 2:]) * (w[2:, 2:] - w[:-2, 2:])
-          - (p[1:-1, :-2]) * (w[2:, :-2] - w[:-2, :-2])
-          - (p[2:, 1:-1]) * (w[2:, 2:] - w[2:, :-2])
-          + (p[:-2, 1:-1]) * (w[:-2, 2:] - w[:-2, :-2]))
+    j2 = (
+        (p[1:-1, 2:]) * (w[2:, 2:] - w[:-2, 2:])
+        - (p[1:-1, :-2]) * (w[2:, :-2] - w[:-2, :-2])
+        - (p[2:, 1:-1]) * (w[2:, 2:] - w[2:, :-2])
+        + (p[:-2, 1:-1]) * (w[:-2, 2:] - w[:-2, :-2])
+    )
     # J3
-    j3 = ((w[2:, 1:-1]) * (p[2:, 2:] - p[2:, :-2])
-          - (w[:-2, 1:-1]) * (p[:-2, 2:] - p[:-2, :-2])
-          - (w[1:-1, 2:]) * (p[2:, 2:] - p[:-2, 2:])
-          + (w[1:-1, :-2]) * (p[2:, :-2] - p[:-2, :-2]))
-    return (j1 + j2 + j3) / (3.0 * 4.0 * h ** 2)
+    j3 = (
+        (w[2:, 1:-1]) * (p[2:, 2:] - p[2:, :-2])
+        - (w[:-2, 1:-1]) * (p[:-2, 2:] - p[:-2, :-2])
+        - (w[1:-1, 2:]) * (p[2:, 2:] - p[:-2, 2:])
+        + (w[1:-1, :-2]) * (p[2:, :-2] - p[:-2, :-2])
+    )
+    return (j1 + j2 + j3) / (3.0 * 4.0 * h**2)
 
 
 def laplacian(f: np.ndarray, h: float) -> np.ndarray:
-    return ((f[1:-1, 2:] + f[1:-1, :-2] + f[2:, 1:-1] + f[:-2, 1:-1]
-             - 4.0 * f[1:-1, 1:-1]) / h ** 2)
+    return (f[1:-1, 2:] + f[1:-1, :-2] + f[2:, 1:-1] + f[:-2, 1:-1] - 4.0 * f[1:-1, 1:-1]) / h**2
 
 
 # ----------------------------------------------------------------------- state
@@ -94,10 +98,15 @@ class LevelState:
 
 
 class AMRFlow:
-    def __init__(self, hier: Hierarchy, nu: float, flux: float = 0.0,
-                 inside: Optional[Callable] = None,
-                 tau_scale: float = 0.05,
-                 mode: str = "channel"):
+    def __init__(
+        self,
+        hier: Hierarchy,
+        nu: float,
+        flux: float = 0.0,
+        inside: Optional[Callable] = None,
+        tau_scale: float = 0.05,
+        mode: str = "channel",
+    ):
         self.hier = hier
         self.nu = float(nu)
         self.flux = float(flux)
@@ -107,11 +116,16 @@ class AMRFlow:
         self.inside = inside
         for l in range(hier.nlevels):
             ny, nx = hier.shape(l)
-            chi = np.zeros((ny, nx)) if inside is None else \
-                hier.mask(l, inside).astype(float)
-            self.levels.append(LevelState(np.zeros((ny, nx)), np.zeros((ny, nx)),
-                                          np.zeros((ny, nx)), np.zeros((ny, nx)),
-                                          chi))
+            chi = np.zeros((ny, nx)) if inside is None else hier.mask(l, inside).astype(float)
+            self.levels.append(
+                LevelState(
+                    np.zeros((ny, nx)),
+                    np.zeros((ny, nx)),
+                    np.zeros((ny, nx)),
+                    np.zeros((ny, nx)),
+                    chi,
+                )
+            )
         self.t = 0.0
         self.nstep = 0
         for l in range(hier.nlevels):
@@ -127,11 +141,9 @@ class AMRFlow:
                 return psi_periodic(om, h)
             return psi_channel(om, h, 0.0, self.flux)
         par = self.levels[l - 1]
-        ps_h = self.hier.prolong(l, (1 - frac) * par.psi_old + frac * par.psi,
-                                 pad=PAD)
+        ps_h = self.hier.prolong(l, (1 - frac) * par.psi_old + frac * par.psi, pad=PAD)
         ny, nx = om.shape
-        return psi_rect(om, h, ps_h[0, 1:-1], ps_h[-1, 1:-1],
-                        ps_h[1:-1, 0], ps_h[1:-1, -1])
+        return psi_rect(om, h, ps_h[0, 1:-1], ps_h[-1, 1:-1], ps_h[1:-1, 0], ps_h[1:-1, -1])
 
     def _extended(self, l: int, frac: float) -> Tuple[np.ndarray, np.ndarray]:
         """Halo-extended ``psi`` and ``omega`` consistent with the parent."""
@@ -146,9 +158,10 @@ class AMRFlow:
             om = np.pad(st.omega, PAD, mode="wrap")
             # one-sided second-order vorticity on a wall that carries a node:
             # omega_w = -(8 psi_1 - psi_2 - 7 psi_w) / (2 h^2)
-            om[:PAD, 1:-1] = -(8.0 * st.psi[0, :] - st.psi[1, :]) / (2.0 * h ** 2)
-            om[-PAD:, 1:-1] = -(8.0 * st.psi[-1, :] - st.psi[-2, :]
-                                - 7.0 * self.flux) / (2.0 * h ** 2)
+            om[:PAD, 1:-1] = -(8.0 * st.psi[0, :] - st.psi[1, :]) / (2.0 * h**2)
+            om[-PAD:, 1:-1] = -(8.0 * st.psi[-1, :] - st.psi[-2, :] - 7.0 * self.flux) / (
+                2.0 * h**2
+            )
             om[:PAD, 0] = om[:PAD, 1]
             om[:PAD, -1] = om[:PAD, -2]
             om[-PAD:, 0] = om[-PAD:, 1]
@@ -156,8 +169,7 @@ class AMRFlow:
             return ps, om
         par = self.levels[l - 1]
         ps = self.hier.prolong(l, (1 - frac) * par.psi_old + frac * par.psi, pad=PAD)
-        om = self.hier.prolong(l, (1 - frac) * par.omega_old + frac * par.omega,
-                               pad=PAD)
+        om = self.hier.prolong(l, (1 - frac) * par.omega_old + frac * par.omega, pad=PAD)
         return ps, om
 
     def _rhs(self, l: int, om: np.ndarray, psi: np.ndarray, frac: float) -> np.ndarray:
@@ -172,7 +184,7 @@ class AMRFlow:
         """Two-stage Runge-Kutta (Heun) on one block."""
         st = self.levels[l]
         h = self.hier.dx(l)
-        tau = self.tau_scale * h ** 2 / max(self.nu, 1e-12)
+        tau = self.tau_scale * h**2 / max(self.nu, 1e-12)
         damp = 1.0 / (1.0 + dt * st.chi / tau)
         om0 = st.omega.copy()
         st.psi_old = st.psi.copy()
@@ -195,7 +207,7 @@ class AMRFlow:
         for l in range(1, self.hier.nlevels):
             hl = self.hier.dx(l)
             # explicit diffusion sets the step on refined levels: h^2/(4 nu)
-            sub = max(2 ** l, int(np.ceil(dt0 * self.nu / (0.2 * hl * hl))), 1)
+            sub = max(2**l, int(np.ceil(dt0 * self.nu / (0.2 * hl * hl))), 1)
             dtl = dt0 / sub
             for s in range(sub):
                 self.step_level(l, dtl, s / sub, (s + 1) / sub)

@@ -81,5 +81,18 @@ def compute_q_suboff_27(
         Fractional distance q for each (direction, fluid node) pair.
         Non-boundary entries are 0.5.
     """
-    return _compute_q_suboff_lattice(nx, ny, nz, cx, cy, cz, hull_length,
-        hull_type, config, device, n_bisect, solid_mask, velocities=C27)
+    return _compute_q_suboff_lattice(
+        nx,
+        ny,
+        nz,
+        cx,
+        cy,
+        cz,
+        hull_length,
+        hull_type,
+        config,
+        device,
+        n_bisect,
+        solid_mask,
+        velocities=C27,
+    )

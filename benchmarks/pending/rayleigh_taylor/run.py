@@ -53,7 +53,6 @@ from tensorlbm import (  # noqa: E402
     mixing_layer_thickness_3d,
 )
 from tensorlbm.d3q19 import equilibrium3d, macroscopic3d  # noqa: E402
-
 from tensorlbm.interface_crossing import interface_crossings
 
 CS2 = 1.0 / 3.0
@@ -211,16 +210,18 @@ def run_rt(device, grid, steps, sample=50):
                 first_step_ms = (time.time() - t_step) * 1e3
         if step % sample == 0:
             a = mode_amplitude(phi, wavelength)
-            h, counts = interface_crossings(phi, solid=solid, direction='falling')
+            h, counts = interface_crossings(phi, solid=solid, direction="falling")
             interior = ~solid.all(dim=1)
             valid = interior & (counts == 1) & torch.isfinite(h)
-            crossing_history.append({
-                'step': step,
-                'interior_columns': int(interior.sum()),
-                'single_falling_columns': int(valid.sum()),
-                'multiple_crossing_columns': int((interior & (counts > 1)).sum()),
-                'missing_falling_columns': int((interior & ~torch.isfinite(h)).sum()),
-            })
+            crossing_history.append(
+                {
+                    "step": step,
+                    "interior_columns": int(interior.sum()),
+                    "single_falling_columns": int(valid.sum()),
+                    "multiple_crossing_columns": int((interior & (counts > 1)).sum()),
+                    "missing_falling_columns": int((interior & ~torch.isfinite(h)).sum()),
+                }
+            )
             times.append(step)
             amps.append(a)
             _, ux_, uy_, uz_ = macroscopic3d(f)

@@ -29,15 +29,14 @@ import torch
 REPO = Path(__file__).resolve().parents[2]  # repo root (benchmarks/<case>/ -> 2 up)
 sys.path.insert(0, str(REPO / "src"))
 
+from tensorlbm.boundary.boundaries import bounce_back_cells  # noqa: E402
+from tensorlbm.boussinesq import apply_guo_forcing  # noqa: E402
+from tensorlbm.d2q9 import equilibrium, macroscopic  # noqa: E402
 from tensorlbm.oscillatory_cylinder_inertia import (  # noqa: E402
     ArmCase,
     circle_mask,
     geometry_readout,
-    run_arm,
 )
-from tensorlbm.boundary.boundaries import bounce_back_cells  # noqa: E402
-from tensorlbm.boussinesq import apply_guo_forcing  # noqa: E402
-from tensorlbm.d2q9 import C, equilibrium, macroscopic  # noqa: E402
 from tensorlbm.solver import stream  # noqa: E402
 
 REF = 1.0
@@ -80,12 +79,19 @@ def fig_resolution_ladder(rows: list[dict], out: Path) -> None:
     plt.close(fig)
 
 
-def fig_field_snapshot(out: Path, D: int = 16, box: float = 16.0, kc: float = 0.5,
-                       u0: float = 0.02, n_periods: float = 1.5) -> None:
+def fig_field_snapshot(
+    out: Path,
+    D: int = 16,
+    box: float = 16.0,
+    kc: float = 0.5,
+    u0: float = 0.02,
+    n_periods: float = 1.5,
+) -> None:
     """Velocity-magnitude + pressure field around the fixed cylinder (D=16)."""
     torch.set_num_threads(8)
-    case = ArmCase(name="snap", D=D, kc=kc, beta=100.0, u0=u0, box=box,
-                   transient=0.0, measure=n_periods)
+    case = ArmCase(
+        name="snap", D=D, kc=kc, beta=100.0, u0=u0, box=box, transient=0.0, measure=n_periods
+    )
     nx = ny = int(round(case.box * D))
     T = case.kc * D / case.u0
     omega = 2.0 * math.pi / T
@@ -96,6 +102,7 @@ def fig_field_snapshot(out: Path, D: int = 16, box: float = 16.0, kc: float = 0.
     fluid = ~mask
     geo = geometry_readout(mask)
     from tensorlbm.oscillatory_cylinder_inertia import _interior_nodes
+
     interior = _interior_nodes(mask)
     rho0 = torch.ones((ny, nx), dtype=torch.float64)
     zero = torch.zeros_like(rho0)
@@ -105,7 +112,7 @@ def fig_field_snapshot(out: Path, D: int = 16, box: float = 16.0, kc: float = 0.
     Fy = torch.zeros_like(Fx)
     n_steps = int(round(n_periods * T))
     for step in range(1, n_steps + 1):
-        t = float( step)
+        t = float(step)
         a_t = a0 * math.cos(omega * t)
         Fx[fluid] = a_t
         old_solid = f[:, mask].clone()
@@ -123,11 +130,13 @@ def fig_field_snapshot(out: Path, D: int = 16, box: float = 16.0, kc: float = 0.
     fig, axes = plt.subplots(1, 2, figsize=(9, 4))
     im0 = axes[0].imshow(umag_m.T, origin="lower", cmap="viridis", aspect="equal")
     axes[0].set_title(f"|u| (D={D}, box={box:.0f}D, KC={kc})")
-    axes[0].set_xlabel("x [cells]"); axes[0].set_ylabel("y [cells]")
+    axes[0].set_xlabel("x [cells]")
+    axes[0].set_ylabel("y [cells]")
     fig.colorbar(im0, ax=axes[0], fraction=0.046)
     im1 = axes[1].imshow(press_m.T, origin="lower", cmap="RdBu_r", aspect="equal")
     axes[1].set_title("p = rho/3 (lattice)")
-    axes[1].set_xlabel("x [cells]"); axes[1].set_ylabel("y [cells]")
+    axes[1].set_xlabel("x [cells]")
+    axes[1].set_ylabel("y [cells]")
     fig.colorbar(im1, ax=axes[1], fraction=0.046)
     fig.tight_layout()
     fig.savefig(out, dpi=150)

@@ -140,7 +140,10 @@ def run_ladder(args) -> dict:
             "C_a_unbounded": REF_CA,
             "source": "Lamb, Hydrodynamics 6th ed. art. 92 (doublet, circular cylinder)",
         },
-        "tolerance": {"rel_tol": REL_TOL, "quantity": "C_a (10000-step run, Ladd momentum exchange)"},
+        "tolerance": {
+            "rel_tol": REL_TOL,
+            "quantity": "C_a (10000-step run, Ladd momentum exchange)",
+        },
         "ladder": {},
     }
 

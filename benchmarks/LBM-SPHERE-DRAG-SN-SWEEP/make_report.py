@@ -3,6 +3,7 @@
 
 Reads verdict.json + figures; zero hand-copy of numbers.
 """
+
 import base64
 import json
 import os
@@ -36,7 +37,7 @@ def main():
             e_str = "n/a (diverged/lost)"
         else:
             mark = "✓" if e <= 0.08 else "✗"
-            e_str = f"{e*100:+.2f}%"
+            e_str = f"{e * 100:+.2f}%"
         r_str = f"{r:.6f}" if r is not None else "n/a"
         rows.append(
             f"| {re} | {r_str} | {cd_wet if cd_wet is not None else 'n/a'} | "
@@ -46,8 +47,14 @@ def main():
 
     figures = []
     for name, cap in [
-        ("fig1_cd_vs_re.png", "Cd vs Re: LBM (wet-node MEM primary, red; pressure+friction cross, blue) against the Schiller-Naumann (1933) correlation (black)."),
-        ("fig2_force_histories.png", "Force-history convergence per Re arm; gray band = last-20% scoring window; dashed line = S-N reference."),
+        (
+            "fig1_cd_vs_re.png",
+            "Cd vs Re: LBM (wet-node MEM primary, red; pressure+friction cross, blue) against the Schiller-Naumann (1933) correlation (black).",
+        ),
+        (
+            "fig2_force_histories.png",
+            "Force-history convergence per Re arm; gray band = last-20% scoring window; dashed line = S-N reference.",
+        ),
     ]:
         p = os.path.join(FIGDIR, name)
         if os.path.exists(p):
@@ -55,7 +62,7 @@ def main():
 
     md = f"""# LBM-SPHERE-DRAG-SN-SWEEP — 球绕流阻力系数 Schiller-Naumann 对标（Re 10-400 扫描）
 
-**判定：{v['verdict']}** — {v['headline']}
+**判定：{v["verdict"]}** — {v["headline"]}
 
 ## ① 案例介绍
 
@@ -125,7 +132,7 @@ def main():
             rows3.append(f"| {re} | n/a（发散/丢失） | 不适用 |")
         else:
             ans = "是" if e < 0.03 else "否"
-            rows3.append(f"| {re} | {e*100:+.2f}% | {ans} |")
+            rows3.append(f"| {re} | {e * 100:+.2f}% | {ans} |")
     md += "\n| Re | rel_error (主测) | 是否<3% |\n|---|---|---|\n" + "\n".join(rows3) + "\n"
 
     md += f"""
@@ -143,7 +150,7 @@ def main():
 
     report = {
         "title": "LBM-SPHERE-DRAG-SN-SWEEP：球绕流 Cd 对标 Schiller-Naumann（Re 10-400）— "
-                + ("PASS" if v["verdict"] == "PASS" else "FAIL"),
+        + ("PASS" if v["verdict"] == "PASS" else "FAIL"),
         "summary": v["headline"],
         "scenario_key": "benchmark-verification",
         "mission_id": 35084,

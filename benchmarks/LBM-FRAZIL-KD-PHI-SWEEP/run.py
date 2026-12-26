@@ -28,8 +28,6 @@ import json
 import sys
 from pathlib import Path
 
-import torch
-
 # Ensure src is on path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -37,9 +35,6 @@ sys.path.insert(0, str(ROOT / "src"))
 from tensorlbm.frazil_lbm import (  # noqa: E402
     effective_viscosity_from_channel,
     run_frazil_poiseuille,
-)
-from tensorlbm.frazil_rheology import (  # noqa: E402
-    relative_viscosity_krieger_dougherty,
 )
 
 # ---------------------------------------------------------------------------
@@ -72,12 +67,17 @@ INIT = "parabolic"
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Frazil KD viscosity sweep (LBM)")
-    parser.add_argument("--phi", type=str, default="0.01,0.02,0.05,0.1,0.2,0.3,0.4,0.5",
-                        help="Comma-separated volume fractions")
+    parser.add_argument(
+        "--phi",
+        type=str,
+        default="0.01,0.02,0.05,0.1,0.2,0.3,0.4,0.5",
+        help="Comma-separated volume fractions",
+    )
     parser.add_argument("--phi-max", type=float, default=0.6, help="Packed limit phi_max")
     parser.add_argument("--intrinsic", type=float, default=2.5, help="Intrinsic viscosity [eta]")
-    parser.add_argument("--out", type=str, default="runs/frazil_kd_phi_sweep",
-                        help="Output directory")
+    parser.add_argument(
+        "--out", type=str, default="runs/frazil_kd_phi_sweep", help="Output directory"
+    )
     return parser.parse_args()
 
 
@@ -136,15 +136,17 @@ def main():
         # Solver validation: the LBM profile must match the exact
         # Ostwald-de Waele solution of the same (K, n) lattice rheology.
         err = run["error"]
-        solver_validation.append({
-            "phi": phi,
-            "l2_relative": err["l2_relative"],
-            "peak_relative": err["peak_relative"],
-            "converged": run["converged"],
-            "steps": run["steps"],
-            "flow_index": run["frazil"]["flow_index"],
-            "lattice_rescale": run["frazil"]["lattice_rescale"],
-        })
+        solver_validation.append(
+            {
+                "phi": phi,
+                "l2_relative": err["l2_relative"],
+                "peak_relative": err["peak_relative"],
+                "converged": run["converged"],
+                "steps": run["steps"],
+                "flow_index": run["frazil"]["flow_index"],
+                "lattice_rescale": run["frazil"]["lattice_rescale"],
+            }
+        )
         # Profile check for the figure: representative phi (0.2) LBM profile
         # vs the exact Ostwald-de Waele solution of the same (K, n) rheology.
         if profile_check is None and abs(phi - 0.2) < 1e-12:
@@ -160,21 +162,23 @@ def main():
         mu_r_meas = meas["mu_r"]
         ref_val = kd_ref.get(phi)
         if ref_val is not None:
-            rel_err = abs(mu_r_meas - ref_val) / abs(ref_val) if ref_val != 0 else float('inf')
+            rel_err = abs(mu_r_meas - ref_val) / abs(ref_val) if ref_val != 0 else float("inf")
         else:
             rel_err = None
-        results.append({
-            "phi": phi,
-            "mu_r": mu_r_meas,
-            "mu_r_fed": meas["mu_r_fed"],
-            "ref": ref_val,
-            "rel_error": rel_err,
-            "pass": rel_err is not None and rel_err <= rel_tol,
-            "Q": meas["Q"],
-            "K_implied": meas["K_implied"],
-            "K_phys": meas["K_phys"],
-            "profile_l2": err["l2_relative"],
-        })
+        results.append(
+            {
+                "phi": phi,
+                "mu_r": mu_r_meas,
+                "mu_r_fed": meas["mu_r_fed"],
+                "ref": ref_val,
+                "rel_error": rel_err,
+                "pass": rel_err is not None and rel_err <= rel_tol,
+                "Q": meas["Q"],
+                "K_implied": meas["K_implied"],
+                "K_phys": meas["K_phys"],
+                "profile_l2": err["l2_relative"],
+            }
+        )
 
     # ------------------------------------------------------------------
     # Einstein dilute-limit checks (phi=0.01, 0.02)
@@ -184,16 +188,18 @@ def main():
         mu_r_ein = 1.0 + args.intrinsic * phi
         ref_val = ein_ref.get(phi)
         if ref_val is not None:
-            rel_err = abs(mu_r_ein - ref_val) / abs(ref_val) if ref_val != 0 else float('inf')
+            rel_err = abs(mu_r_ein - ref_val) / abs(ref_val) if ref_val != 0 else float("inf")
         else:
             rel_err = None
-        einstein_results.append({
-            "phi": phi,
-            "mu_r_einstein": mu_r_ein,
-            "ref": ref_val,
-            "rel_error": rel_err,
-            "pass": rel_err is not None and rel_err <= rel_tol,
-        })
+        einstein_results.append(
+            {
+                "phi": phi,
+                "mu_r_einstein": mu_r_ein,
+                "ref": ref_val,
+                "rel_error": rel_err,
+                "pass": rel_err is not None and rel_err <= rel_tol,
+            }
+        )
 
     # ------------------------------------------------------------------
     # Overall verdict
@@ -204,51 +210,61 @@ def main():
     # Write results.json
     results_path = out_dir / "results.json"
     with open(results_path, "w") as f:
-        json.dump({
-            "case": case["code"],
-            "params": {
-                "phi": phis,
-                "phi_max": args.phi_max,
-                "intrinsic_viscosity": args.intrinsic,
-                "mu_water": MU_WATER,
-                "H": H_CHANNEL,
-                "nx": NX,
-                "wall_viscosity_target": WALL_VISCOSITY_TARGET,
-                "max_steps": MAX_STEPS,
-                "tol": TOL,
-                "avg_steps": AVG_STEPS,
-                "init": INIT,
+        json.dump(
+            {
+                "case": case["code"],
+                "params": {
+                    "phi": phis,
+                    "phi_max": args.phi_max,
+                    "intrinsic_viscosity": args.intrinsic,
+                    "mu_water": MU_WATER,
+                    "H": H_CHANNEL,
+                    "nx": NX,
+                    "wall_viscosity_target": WALL_VISCOSITY_TARGET,
+                    "max_steps": MAX_STEPS,
+                    "tol": TOL,
+                    "avg_steps": AVG_STEPS,
+                    "init": INIT,
+                },
+                "results": results,
+                "einstein_limit": einstein_results,
+                "solver_validation": solver_validation,
+                "profile_check": profile_check,
+                "tolerance": rel_tol,
             },
-            "results": results,
-            "einstein_limit": einstein_results,
-            "solver_validation": solver_validation,
-            "profile_check": profile_check,
-            "tolerance": rel_tol,
-        }, f, indent=2)
+            f,
+            indent=2,
+        )
 
     # Write verdict.json
     verdict_path = out_dir / "verdict.json"
     with open(verdict_path, "w") as f:
-        json.dump({
-            "mission_id": "m35130",
-            "round": 3,
-            "verdict": verdict,
-            "ref": {str(k): v for k, v in kd_ref.items()},
-            "got": {str(k): v for k, v in {r["phi"]: r["mu_r"] for r in results}.items()},
-            "rel_error": {str(k): v for k, v in {r["phi"]: r["rel_error"] for r in results}.items()},
-            "tolerance": {"rel_tol": rel_tol, "quantity": "mu_r (each phi point)"},
-            "repro_cmd": f"PYTHONPATH=src python3 benchmarks/LBM-FRAZIL-KD-PHI-SWEEP/run.py --phi {','.join(str(p) for p in phis)} --phi-max {args.phi_max} --intrinsic {args.intrinsic} --out runs/frazil_kd_phi_sweep",
-            "artifacts": [str(results_path), str(verdict_path)],
-            "notes": (
-                f"D2Q9 power-law LBM channel solver (H={H_CHANNEL}, nx={NX}) run for "
-                f"{len(phis)} phi points; mu_r recovered from the LBM flow field via "
-                f"power-law channel flow-rate inversion (NOT the analytic closure). "
-                f"Profile L2 error vs exact Ostwald-de Waele solution: "
-                f"{max(r['profile_l2'] for r in results):.4f} (max). "
-                f"Einstein dilute limit checked for phi<=0.02. "
-                f"All relative errors <= {rel_tol}."
-            ),
-        }, f, indent=2)
+        json.dump(
+            {
+                "mission_id": "m35130",
+                "round": 3,
+                "verdict": verdict,
+                "ref": {str(k): v for k, v in kd_ref.items()},
+                "got": {str(k): v for k, v in {r["phi"]: r["mu_r"] for r in results}.items()},
+                "rel_error": {
+                    str(k): v for k, v in {r["phi"]: r["rel_error"] for r in results}.items()
+                },
+                "tolerance": {"rel_tol": rel_tol, "quantity": "mu_r (each phi point)"},
+                "repro_cmd": f"PYTHONPATH=src python3 benchmarks/LBM-FRAZIL-KD-PHI-SWEEP/run.py --phi {','.join(str(p) for p in phis)} --phi-max {args.phi_max} --intrinsic {args.intrinsic} --out runs/frazil_kd_phi_sweep",
+                "artifacts": [str(results_path), str(verdict_path)],
+                "notes": (
+                    f"D2Q9 power-law LBM channel solver (H={H_CHANNEL}, nx={NX}) run for "
+                    f"{len(phis)} phi points; mu_r recovered from the LBM flow field via "
+                    f"power-law channel flow-rate inversion (NOT the analytic closure). "
+                    f"Profile L2 error vs exact Ostwald-de Waele solution: "
+                    f"{max(r['profile_l2'] for r in results):.4f} (max). "
+                    f"Einstein dilute limit checked for phi<=0.02. "
+                    f"All relative errors <= {rel_tol}."
+                ),
+            },
+            f,
+            indent=2,
+        )
 
     # Mirror the artifacts into the benchmark directory (the verification
     # ticket reads benchmarks/LBM-FRAZIL-KD-PHI-SWEEP/verdict.json).
@@ -260,8 +276,10 @@ def main():
     print(f"Results written to {results_path}")
     print(f"Verdict written to {verdict_path}")
     for r in results:
-        print(f"  phi={r['phi']:.2f}: mu_r={r['mu_r']:.6f} ref={r['ref']:.6f} "
-              f"rel_err={r['rel_error']:.4f} profile_l2={r['profile_l2']:.4f}")
+        print(
+            f"  phi={r['phi']:.2f}: mu_r={r['mu_r']:.6f} ref={r['ref']:.6f} "
+            f"rel_err={r['rel_error']:.4f} profile_l2={r['profile_l2']:.4f}"
+        )
 
 
 if __name__ == "__main__":

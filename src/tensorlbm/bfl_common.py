@@ -61,7 +61,6 @@ from typing import Literal
 import torch
 
 from ._boundary_primitives import bfl_interpolate
-
 from .d3q19 import OPPOSITE as _OPP19
 from .d3q19 import C as _C19
 from .d3q19 import W as _W19
@@ -177,7 +176,9 @@ def bfl_bounce_back_common(
     mask_lin = (q < 0.5) & mask  # linear regime
     mask_quad = (~mask_lin) & mask  # quadratic regime
 
-    f_bc = bfl_interpolate(q, fp_d_all, fp_d_upstream_all, fp_opp_all, mask_lin, mask_quad, reciprocal=True)
+    f_bc = bfl_interpolate(
+        q, fp_d_all, fp_d_upstream_all, fp_opp_all, mask_lin, mask_quad, reciprocal=True
+    )
 
     # Moving-wall momentum correction (already opp-indexed by caller)
     if wall_correction is not None:

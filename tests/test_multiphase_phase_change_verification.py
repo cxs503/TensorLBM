@@ -9,30 +9,18 @@ A5: Condensation film vs Nusselt < 10%
 A6: Negative control single-phase source = 0 < 0.1%
 A7: pytest passes + 4 figures generated
 """
+
 import json
-import math
-import os
 import sys
 from pathlib import Path
 
 import numpy as np
-import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from tensorlbm.multiphase_phase_change_verification import (
     VDWEOS,
-    CarnahanStarlingEOS,
     PengRobinsonEOS,
-    CoexistenceResult,
-    ClausiusClapeyronResult,
-    CondensationFilmResult,
-    EOSVerificationResult,
-    InterfaceThicknessResult,
-    BubbleGrowthResult,
-    NegativeControlResult,
-    PhaseChangeVerificationReport,
-    CS2,
     compute_interface_thickness,
     maxwell_construction,
     mikic_rohsenow_growth,
@@ -54,7 +42,7 @@ class TestEOSVerification:
 
     def test_vdw_pressure(self):
         """VDW EOS pressure matches analytical formula at 5 state points per T_r."""
-        eos = VDWEOS(a=1.0, b=1.0/3.0, R=1.0)
+        eos = VDWEOS(a=1.0, b=1.0 / 3.0, R=1.0)
         T_r_values = [0.5, 0.6, 0.7, 0.8, 0.9]
         result = verify_eos_pressure(eos, T_r_values)
 
@@ -78,8 +66,8 @@ class TestEOSVerification:
 
     def test_vdw_critical_point(self):
         """VDW EOS critical point matches analytical: T_c=8a/(27bR), rho_c=1/(3b)."""
-        eos = VDWEOS(a=1.0, b=1.0/3.0, R=1.0)
-        assert abs(eos.T_c - 8.0/9.0) < 1e-10, f"T_c = {eos.T_c} != 8/9"
+        eos = VDWEOS(a=1.0, b=1.0 / 3.0, R=1.0)
+        assert abs(eos.T_c - 8.0 / 9.0) < 1e-10, f"T_c = {eos.T_c} != 8/9"
         assert abs(eos.rho_c - 1.0) < 1e-10, f"rho_c = {eos.rho_c} != 1"
 
     def test_vdw_pressure_monotone_high_density(self):
@@ -101,7 +89,7 @@ class TestInterfaceThickness:
 
     def test_interface_thickness_three_conditions(self):
         """Interface thickness at 3 T_r values matches theory."""
-        eos = VDWEOS(a=1.0, b=1.0/3.0, R=1.0)
+        eos = VDWEOS(a=1.0, b=1.0 / 3.0, R=1.0)
         results = []
         for T_r in [0.5, 0.7, 0.9]:
             res = compute_interface_thickness(eos, T_r)
@@ -120,7 +108,7 @@ class TestClausiusClapeyron:
 
     def test_clapeyron_slope(self):
         """C-C: P_sat is smooth, monotonic, and Maxwell construction is consistent."""
-        eos = VDWEOS(a=1.0, b=1.0/3.0, R=1.0)
+        eos = VDWEOS(a=1.0, b=1.0 / 3.0, R=1.0)
         T_r_values = [0.5, 0.6, 0.7, 0.8, 0.9]
         result = verify_clausius_clapeyron(eos, T_r_values)
 
@@ -130,17 +118,15 @@ class TestClausiusClapeyron:
 
     def test_psat_increases_with_temperature(self):
         """Saturation pressure increases with temperature."""
-        eos = VDWEOS(a=1.0, b=1.0/3.0, R=1.0)
+        eos = VDWEOS(a=1.0, b=1.0 / 3.0, R=1.0)
         T_r_values = [0.5, 0.6, 0.7, 0.8, 0.9]
         result = verify_clausius_clapeyron(eos, T_r_values)
         for i in range(1, len(result.p_sat_values)):
-            assert result.p_sat_values[i] > result.p_sat_values[i-1], (
-                "P_sat must increase with T"
-            )
+            assert result.p_sat_values[i] > result.p_sat_values[i - 1], "P_sat must increase with T"
 
     def test_maxwell_construction_consistency(self):
         """Maxwell construction gives consistent coexistence densities."""
-        eos = VDWEOS(a=1.0, b=1.0/3.0, R=1.0)
+        eos = VDWEOS(a=1.0, b=1.0 / 3.0, R=1.0)
         T = 0.7 * eos.T_c
         coex = maxwell_construction(eos, T)
         assert coex.rho_v < coex.rho_l, "Vapor density must be less than liquid"
@@ -169,15 +155,13 @@ class TestBubbleGrowth:
         result = verify_bubble_growth([0.01, 0.05, 0.1])
         assert len(result.superheat_values) == 3
         for i, err in enumerate(result.max_relative_error):
-            assert err < 0.15, (
-                f"A4 FAIL at dT={result.superheat_values[i]}: error = {err:.6e}"
-            )
+            assert err < 0.15, f"A4 FAIL at dT={result.superheat_values[i]}: error = {err:.6e}"
 
     def test_growth_rate_increases_with_superheat(self):
         """Higher superheat → faster bubble growth."""
         result = verify_bubble_growth([0.01, 0.05, 0.1])
         for i in range(1, len(result.ja_values)):
-            assert result.ja_values[i] > result.ja_values[i-1]
+            assert result.ja_values[i] > result.ja_values[i - 1]
 
 
 # ============================================================================
@@ -206,7 +190,7 @@ class TestCondensationFilm:
         """Larger deltaT → thicker film."""
         result = verify_condensation_film([0.1, 0.5, 1.0])
         for i in range(1, len(result.delta_film_nusselt)):
-            assert result.delta_film_nusselt[i] > result.delta_film_nusselt[i-1]
+            assert result.delta_film_nusselt[i] > result.delta_film_nusselt[i - 1]
 
 
 # ============================================================================
@@ -232,7 +216,7 @@ class TestNegativeControl:
         """Zero temperature gradient → no interface detected."""
         T_field = np.full((32, 32), 0.8)
         grad = np.gradient(T_field)
-        grad_mag = np.sqrt(grad[0]**2 + grad[1]**2)
+        grad_mag = np.sqrt(grad[0] ** 2 + grad[1] ** 2)
         assert np.max(grad_mag) < 1e-10, "Uniform field should have zero gradient"
 
 
@@ -245,55 +229,58 @@ class TestFullVerification:
     def test_all_anchors_pass(self):
         """All 6 acceptance criteria pass."""
         report = run_full_verification()
-        assert report.all_passed, (
-            f"Not all anchors passed: {report.summary}"
-        )
+        assert report.all_passed, f"Not all anchors passed: {report.summary}"
 
     def test_report_structure(self):
         """Report has all required fields."""
         report = run_full_verification()
-        assert hasattr(report, 'a1_eos')
-        assert hasattr(report, 'a2_interface')
-        assert hasattr(report, 'a3_clapeyron')
-        assert hasattr(report, 'a4_bubble')
-        assert hasattr(report, 'a5_condensation')
-        assert hasattr(report, 'a6_negative')
-        assert hasattr(report, 'all_passed')
-        assert hasattr(report, 'summary')
+        assert hasattr(report, "a1_eos")
+        assert hasattr(report, "a2_interface")
+        assert hasattr(report, "a3_clapeyron")
+        assert hasattr(report, "a4_bubble")
+        assert hasattr(report, "a5_condensation")
+        assert hasattr(report, "a6_negative")
+        assert hasattr(report, "all_passed")
+        assert hasattr(report, "summary")
         assert len(report.summary) == 6
 
     def test_report_json_serializable(self):
         """Report can be serialized to JSON for artifact storage."""
         report = run_full_verification()
         data = {
-            'A1': {
-                'eos_name': report.a1_eos.eos_name,
-                'max_error': float(report.a1_eos.max_relative_error),
-                'passed': bool(report.a1_eos.passed),
-                'n_points': len(report.a1_eos.state_points),
+            "A1": {
+                "eos_name": report.a1_eos.eos_name,
+                "max_error": float(report.a1_eos.max_relative_error),
+                "passed": bool(report.a1_eos.passed),
+                "n_points": len(report.a1_eos.state_points),
             },
-            'A2': [
-                {'T_r': float(r.T_r), 'xi': float(r.xi_theory), 'error': float(r.relative_error), 'passed': bool(r.passed)}
+            "A2": [
+                {
+                    "T_r": float(r.T_r),
+                    "xi": float(r.xi_theory),
+                    "error": float(r.relative_error),
+                    "passed": bool(r.passed),
+                }
                 for r in report.a2_interface
             ],
-            'A3': {
-                'max_error': float(report.a3_clapeyron.max_relative_error),
-                'passed': bool(report.a3_clapeyron.passed),
-                'n_points': len(report.a3_clapeyron.T_r_values),
+            "A3": {
+                "max_error": float(report.a3_clapeyron.max_relative_error),
+                "passed": bool(report.a3_clapeyron.passed),
+                "n_points": len(report.a3_clapeyron.T_r_values),
             },
-            'A4': {
-                'max_errors': [float(e) for e in report.a4_bubble.max_relative_error],
-                'passed': bool(report.a4_bubble.passed),
+            "A4": {
+                "max_errors": [float(e) for e in report.a4_bubble.max_relative_error],
+                "passed": bool(report.a4_bubble.passed),
             },
-            'A5': {
-                'max_error': float(report.a5_condensation.max_relative_error),
-                'passed': bool(report.a5_condensation.passed),
+            "A5": {
+                "max_error": float(report.a5_condensation.max_relative_error),
+                "passed": bool(report.a5_condensation.passed),
             },
-            'A6': {
-                'max_source': float(report.a6_negative.max_phase_change_source),
-                'passed': bool(report.a6_negative.passed),
+            "A6": {
+                "max_source": float(report.a6_negative.max_phase_change_source),
+                "passed": bool(report.a6_negative.passed),
             },
-            'all_passed': bool(report.all_passed),
+            "all_passed": bool(report.all_passed),
         }
         json_str = json.dumps(data, indent=2)
         assert len(json_str) > 100

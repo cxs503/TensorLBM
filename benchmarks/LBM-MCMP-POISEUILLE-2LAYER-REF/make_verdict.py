@@ -93,9 +93,10 @@ def main() -> None:
         )
         if c["f"] == 0.5 and c["M"] in SPEC_REFS_F05:
             spec = SPEC_REFS_F05[c["M"]]
-            if abs(c["ref_at_h_design"]["Q_total"] - spec["Q_total"]) > 1e-6 or abs(
-                c["ref_at_h_design"]["u_max"] - spec["u_max"]
-            ) > 1e-6:
+            if (
+                abs(c["ref_at_h_design"]["Q_total"] - spec["Q_total"]) > 1e-6
+                or abs(c["ref_at_h_design"]["u_max"] - spec["u_max"]) > 1e-6
+            ):
                 notes.append(f"{key}: design ref mismatch vs task spec (checked in step 0)")
 
     # interface position check (secondary): h_meas/H vs f
@@ -108,7 +109,7 @@ def main() -> None:
             rel = dev / c["f"]
             notes.append(
                 f"{key}: interface drifted to f_meas={c['f_meas']:.3f} from design f={c['f']} "
-                f"(abs {dev*100:.1f} fraction-points, rel {rel:.0%}); the two-layer analytic "
+                f"(abs {dev * 100:.1f} fraction-points, rel {rel:.0%}); the two-layer analytic "
                 f"premise (interface fixed at initial position) is NOT satisfied for f=0.25"
             )
 
@@ -134,8 +135,11 @@ def main() -> None:
         ref=ref_block,
         got=got_block,
         rel_error=err_block,
-        tolerance=dict(rel_tol=REL_TOL, quantity="Q_total (flow rate)",
-                       rule="all 6 cells |err Q_total| <= rel_tol AND finite/steady/stratified gates"),
+        tolerance=dict(
+            rel_tol=REL_TOL,
+            quantity="Q_total (flow rate)",
+            rule="all 6 cells |err Q_total| <= rel_tol AND finite/steady/stratified gates",
+        ),
         repro_cmd="PYTHONPATH=src python3 benchmarks/LBM-MCMP-POISEUILLE-2LAYER-REF/run.py --M 1,3,5 --H 32 --f 0.5,0.25 --steps 30000 --out runs/mcmp_poiseuille_sweep.json && python3 benchmarks/LBM-MCMP-POISEUILLE-2LAYER-REF/make_verdict.py  (cluster nodes: python3 only; >10min -> cluster queue, no node pinning)",
         artifacts=[
             "benchmarks/LBM-MCMP-POISEUILLE-2LAYER-REF/case.json",
@@ -150,9 +154,11 @@ def main() -> None:
         json.dump(out, fh, indent=1)
     print(f"verdict: {verdict}")
     for k in sorted(err_block):
-        print(f"  {k}: errQ(hmeas)={err_block[k]['Q_total_vs_hmeas']:+.2%} "
-              f"errU(hmeas)={err_block[k]['u_max_vs_hmeas']:+.2%} "
-              f"errQ(hdesign)={err_block[k]['Q_total_vs_hdesign']:+.2%}")
+        print(
+            f"  {k}: errQ(hmeas)={err_block[k]['Q_total_vs_hmeas']:+.2%} "
+            f"errU(hmeas)={err_block[k]['u_max_vs_hmeas']:+.2%} "
+            f"errQ(hdesign)={err_block[k]['Q_total_vs_hdesign']:+.2%}"
+        )
     print("notes:", out["notes"])
 
 

@@ -22,8 +22,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def load():
     repo = os.path.abspath(os.path.join(HERE, "..", ".."))
-    cands = [os.path.join(repo, "runs", "mcmp_poiseuille_sweep.json"),
-             os.path.join(HERE, "runs", "mcmp_poiseuille_sweep.json")]
+    cands = [
+        os.path.join(repo, "runs", "mcmp_poiseuille_sweep.json"),
+        os.path.join(HERE, "runs", "mcmp_poiseuille_sweep.json"),
+    ]
     path = next((c for c in cands if os.path.exists(c)), cands[0])
     with open(path) as fh:
         return json.load(fh)
@@ -46,7 +48,10 @@ def fig1_profiles(sweep):
         ax.grid(alpha=0.3)
     axes[0].set_ylabel("u_x (lattice units)")
     axes[1].legend(fontsize=8)
-    fig.suptitle("Two-layer stratified Poiseuille: velocity profile vs Huang-Krafcyk-Luo 2011 analytic", fontsize=11)
+    fig.suptitle(
+        "Two-layer stratified Poiseuille: velocity profile vs Huang-Krafcyk-Luo 2011 analytic",
+        fontsize=11,
+    )
     fig.tight_layout()
     fig.savefig(os.path.join(HERE, "fig1_profiles.png"), dpi=90)
     plt.close(fig)
@@ -65,8 +70,14 @@ def fig2_qtotal(sweep):
     for i, c in enumerate(cells):
         e = c["rel_error_Q_vs_hmeas"]
         ok = abs(e) <= 0.10
-        ax.text(i, max(sim[i], ref[i]) * 1.02, f"{e:+.1%}\n{'PASS' if ok else 'FAIL'}",
-                ha="center", fontsize=8, color="green" if ok else "red")
+        ax.text(
+            i,
+            max(sim[i], ref[i]) * 1.02,
+            f"{e:+.1%}\n{'PASS' if ok else 'FAIL'}",
+            ha="center",
+            fontsize=8,
+            color="green" if ok else "red",
+        )
     ax.axhline(0, color="k", lw=0.5)
     ax.set_xticks(x, labels)
     ax.set_ylabel("Q_total (lattice units)")
@@ -88,15 +99,18 @@ def fig3_field(sweep):
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.6))
     im0 = axes[0].pcolormesh(X, Y, U, shading="nearest", cmap="viridis")
     axes[0].set_title("u_x field (M=3, f=0.5)\nx-periodic, uniform in x")
-    axes[0].set_xlabel("x"); axes[0].set_ylabel("y")
+    axes[0].set_xlabel("x")
+    axes[0].set_ylabel("y")
     fig.colorbar(im0, ax=axes[0], label="u_x")
     ref = np.array(c["ref_profile_at_hmeas"])
     axes[1].plot(prof, Y, "o-", ms=3, lw=1.2, label="sim u(y)")
     axes[1].plot(ref, Y, "k--", lw=1.5, label="analytic")
     axes[1].invert_xaxis()
-    axes[1].set_xlabel("u_x"); axes[1].set_ylabel("y")
+    axes[1].set_xlabel("u_x")
+    axes[1].set_ylabel("y")
     axes[1].set_title(f"profile overlay (Q err {c['rel_error_Q_vs_hmeas']:+.1%})")
-    axes[1].legend(fontsize=8); axes[1].grid(alpha=0.3)
+    axes[1].legend(fontsize=8)
+    axes[1].grid(alpha=0.3)
     fig.tight_layout()
     fig.savefig(os.path.join(HERE, "fig3_field.png"), dpi=90)
     plt.close(fig)

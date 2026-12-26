@@ -1,4 +1,5 @@
 """Consume external geometry without a mandatory TensorCAD dependency."""
+
 from __future__ import annotations
 
 import torch
@@ -35,7 +36,7 @@ def apply_external_bfl(
         y, x = torch.where(mask[d])
         dx, dy = C[d].tolist()
         linear = q[d][mask[d]] < 0.5
-        unsafe = ((x-dx < 0) | (x-dx >= nx) | (y-dy < 0) | (y-dy >= ny))
+        unsafe = (x - dx < 0) | (x - dx >= nx) | (y - dy < 0) | (y - dy >= ny)
         if bool((linear & unsafe).any()):
             raise ValueError("linear BFL upstream node outside nonperiodic domain")
         out = bouzidi_bounce_back(out, f_prev, mask[d], q[d], d)

@@ -95,7 +95,7 @@ DEFAULT_DIAMETERS: Tuple[int, ...] = (12, 16, 24)
 
 def schiller_naumann_cd(re: float) -> float:
     """Schiller–Naumann (1933) correlation, ``Re <~ 3e5``."""
-    return 24.0 / re * (1.0 + 0.15 * re ** 0.687) + 0.42 / (1.0 + 42500.0 / re ** 1.16)
+    return 24.0 / re * (1.0 + 0.15 * re**0.687) + 0.42 / (1.0 + 42500.0 / re**1.16)
 
 
 def reference_cd(re: float) -> float:
@@ -135,17 +135,45 @@ def reference_source(re: float) -> str:
 
 _D3Q19_DIRS: Tuple[Tuple[int, int, int], ...] = (
     (0, 0, 0),
-    (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1),
-    (1, 1, 0), (-1, -1, 0), (1, -1, 0), (-1, 1, 0),
-    (1, 0, 1), (-1, 0, -1), (1, 0, -1), (-1, 0, 1),
-    (0, 1, 1), (0, -1, -1), (0, 1, -1), (0, -1, 1),
+    (1, 0, 0),
+    (-1, 0, 0),
+    (0, 1, 0),
+    (0, -1, 0),
+    (0, 0, 1),
+    (0, 0, -1),
+    (1, 1, 0),
+    (-1, -1, 0),
+    (1, -1, 0),
+    (-1, 1, 0),
+    (1, 0, 1),
+    (-1, 0, -1),
+    (1, 0, -1),
+    (-1, 0, 1),
+    (0, 1, 1),
+    (0, -1, -1),
+    (0, 1, -1),
+    (0, -1, 1),
 )
 _D3Q19_W: Tuple[float, ...] = (
     1.0 / 3.0,
-    1.0 / 18.0, 1.0 / 18.0, 1.0 / 18.0, 1.0 / 18.0, 1.0 / 18.0, 1.0 / 18.0,
-    1.0 / 36.0, 1.0 / 36.0, 1.0 / 36.0, 1.0 / 36.0,
-    1.0 / 36.0, 1.0 / 36.0, 1.0 / 36.0, 1.0 / 36.0,
-    1.0 / 36.0, 1.0 / 36.0, 1.0 / 36.0, 1.0 / 36.0,
+    1.0 / 18.0,
+    1.0 / 18.0,
+    1.0 / 18.0,
+    1.0 / 18.0,
+    1.0 / 18.0,
+    1.0 / 18.0,
+    1.0 / 36.0,
+    1.0 / 36.0,
+    1.0 / 36.0,
+    1.0 / 36.0,
+    1.0 / 36.0,
+    1.0 / 36.0,
+    1.0 / 36.0,
+    1.0 / 36.0,
+    1.0 / 36.0,
+    1.0 / 36.0,
+    1.0 / 36.0,
+    1.0 / 36.0,
 )
 
 
@@ -161,18 +189,19 @@ _OPP: Tuple[int, ...] = _opposite_table()
 # Configuration
 # --------------------------------------------------------------------------- #
 
+
 @dataclass
 class SphereBFLConfig:
     """Configuration of a single sphere-drag LBM case (lattice units)."""
 
     re: float = 100.0
-    diameter: int = 16                 # lattice diameters D
+    diameter: int = 16  # lattice diameters D
     #: free-stream lattice velocity (Mach number ~ 0.05 with c_s^2 = 1/3)
     u_lb: float = 0.05
     #: extents of the box in sphere diameters
-    upstream: float = 2.5              # inlet -> sphere centre, in diameters
-    downstream: float = 7.0            # sphere centre -> outlet, in diameters
-    lateral: float = 3.0               # half-width of the box, in diameters
+    upstream: float = 2.5  # inlet -> sphere centre, in diameters
+    downstream: float = 7.0  # sphere centre -> outlet, in diameters
+    lateral: float = 3.0  # half-width of the box, in diameters
     max_steps: int = 40000
     #: convergence window / tolerance of the drag plateau
     window: int = 500
@@ -227,16 +256,17 @@ class SphereBFLConfig:
 # Geometry: sphere on a uniform lattice, cut-link fractional distances
 # --------------------------------------------------------------------------- #
 
+
 @dataclass
 class SphereLinks:
     """Cut links of a sphere immersed in the D3Q19 lattice."""
 
-    bx: torch.Tensor        # fluid node index (x)
+    bx: torch.Tensor  # fluid node index (x)
     by: torch.Tensor
     bz: torch.Tensor
-    dirs: torch.Tensor      # direction index pointing from fluid node into solid
-    q: torch.Tensor         # fractional distance from fluid node to the wall (0, 1]
-    solid: torch.Tensor     # (nx, ny, nz) bool mask of solid nodes
+    dirs: torch.Tensor  # direction index pointing from fluid node into solid
+    q: torch.Tensor  # fractional distance from fluid node to the wall (0, 1]
+    solid: torch.Tensor  # (nx, ny, nz) bool mask of solid nodes
     center: Tuple[float, float, float]
     radius: float
 
@@ -264,7 +294,7 @@ def sphere_links(
     xs = torch.arange(nx, dtype=torch.float64) - cx
     ys = torch.arange(ny, dtype=torch.float64) - cy
     zs = torch.arange(nz, dtype=torch.float64) - cz
-    r2 = (xs[:, None, None] ** 2 + ys[None, :, None] ** 2 + zs[None, None, :] ** 2)
+    r2 = xs[:, None, None] ** 2 + ys[None, :, None] ** 2 + zs[None, None, :] ** 2
     solid = r2 < radius * radius
 
     bx: List[torch.Tensor] = []
@@ -284,9 +314,12 @@ def sphere_links(
         ny_i = idx[:, 1] + dy
         nz_i = idx[:, 2] + dz
         ok = (
-            (nx_i >= 1) & (nx_i <= nx - 2)
-            & (ny_i >= 1) & (ny_i <= ny - 2)
-            & (nz_i >= 1) & (nz_i <= nz - 2)
+            (nx_i >= 1)
+            & (nx_i <= nx - 2)
+            & (ny_i >= 1)
+            & (ny_i <= ny - 2)
+            & (nz_i >= 1)
+            & (nz_i <= nz - 2)
         )
         if not bool(ok.any()):
             continue
@@ -301,7 +334,7 @@ def sphere_links(
         byy = cand[:, 1].to(torch.float64) - cy
         bzz = cand[:, 2].to(torch.float64) - cz
         b = bxx * er[0] + byy * er[1] + bzz * er[2]
-        c0 = bxx ** 2 + byy ** 2 + bzz ** 2 - radius * radius
+        c0 = bxx**2 + byy**2 + bzz**2 - radius * radius
         # |x + t e - c|^2 = R^2 with |e|^2 = 1 (face) or 2 (edge) link length:
         #   |e|^2 t^2 + 2 (p.e) t + (|p|^2 - R^2) = 0
         ee = float(er[0] ** 2 + er[1] ** 2 + er[2] ** 2)
@@ -333,14 +366,21 @@ def sphere_links(
 
     # (node, direction) pairs are unique by construction
     return SphereLinks(
-        bx=bx_t, by=by_t, bz=bz_t, dirs=dirs_t, q=q_t,
-        solid=solid, center=(cx, cy, cz), radius=radius,
+        bx=bx_t,
+        by=by_t,
+        bz=bz_t,
+        dirs=dirs_t,
+        q=q_t,
+        solid=solid,
+        center=(cx, cy, cz),
+        radius=radius,
     )
 
 
 # --------------------------------------------------------------------------- #
 # Solver
 # --------------------------------------------------------------------------- #
+
 
 class SphereBFLSolver:
     """D3Q19 TRT-LBM with BFL interpolated bounce-back around a sphere.
@@ -359,9 +399,7 @@ class SphereBFLSolver:
             raise ValueError("u_lb must be in (0, 0.15) for weakly compressible LBM")
         tau = cfg.tau
         if tau - 0.5 < 1e-4:
-            raise ValueError(
-                f"tau-0.5={tau - 0.5:.3e} too small: increase diameter or u_lb"
-            )
+            raise ValueError(f"tau-0.5={tau - 0.5:.3e} too small: increase diameter or u_lb")
         self.cfg = cfg
         if cfg.threads > 0:
             torch.set_num_threads(cfg.threads)
@@ -418,7 +456,7 @@ class SphereBFLSolver:
         w_sp = torch.zeros(self.nx, dtype=self.dtype, device=self.device)
         if n_sp > 0:
             ramp = torch.linspace(0.0, 1.0, n_sp, dtype=self.dtype, device=self.device)
-            w_sp[self.nx - n_sp:] = cfg.sponge_strength * ramp ** 2
+            w_sp[self.nx - n_sp :] = cfg.sponge_strength * ramp**2
         self.sponge_weight = w_sp.view(self.nx, 1, 1, 1)
         self._sponge_active = bool(float(w_sp.abs().sum()) > 0)
 
@@ -547,12 +585,10 @@ class SphereBFLSolver:
         bx2 = self.bx - self.bcx.to(torch.long)
         by2 = self.by - self.bcy.to(torch.long)
         bz2 = self.bz - self.bcz.to(torch.long)
-        fp_up = fp[bx2, by2, bz2, self.bdir]                    # f_i^* at x - e_i
-        fp_opp = fp[self.bx, self.by, self.bz, self.bdir_opp]   # f_opp^* at x
+        fp_up = fp[bx2, by2, bz2, self.bdir]  # f_i^* at x - e_i
+        fp_opp = fp[self.bx, self.by, self.bz, self.bdir_opp]  # f_opp^* at x
 
-        val = bfl_stationary_links(
-            self.bq, f_post_b, fp_up, fp_opp, self.solid[bx2, by2, bz2]
-        )
+        val = bfl_stationary_links(self.bq, f_post_b, fp_up, fp_opp, self.solid[bx2, by2, bz2])
 
         self.f_new[self.bx, self.by, self.bz, self.bdir_opp] = val
 
@@ -571,8 +607,8 @@ class SphereBFLSolver:
 
     @property
     def drag_coefficient(self) -> float:
-        area = math.pi * (self.cfg.diameter ** 2) / 4.0
-        return self.drag_force / (0.5 * self.cfg.u_lb ** 2 * area)
+        area = math.pi * (self.cfg.diameter**2) / 4.0
+        return self.drag_force / (0.5 * self.cfg.u_lb**2 * area)
 
     def mass(self) -> float:
         return float(self.f.sum())
@@ -593,7 +629,7 @@ class SphereBFLSolver:
         tol = float(tol if tol is not None else cfg.tol)
         sample_interval = int(sample_interval or cfg.sample_interval)
 
-        hist: List[Tuple[int, float, float]] = []   # (step, cd, wall_s)
+        hist: List[Tuple[int, float, float]] = []  # (step, cd, wall_s)
         t0 = time.time()
         converged = False
         cd = float("nan")
@@ -617,8 +653,9 @@ class SphereBFLSolver:
                         converged = True
                         break
             if progress and self.step_count % (20 * sample_interval) == 0:
-                print(f"  step {self.step_count}: Cd={cd:.5f} "
-                      f"({time.time() - t0:.0f}s)", flush=True)
+                print(
+                    f"  step {self.step_count}: Cd={cd:.5f} ({time.time() - t0:.0f}s)", flush=True
+                )
 
         self.wall_time += time.time() - t0
         rho, ux, uy, uz = self.macroscopic()
@@ -649,8 +686,7 @@ class SphereBFLSolver:
             "mass_drift_ppm": mass_drift,
             "n_cut_links": self.links.n_links,
             "domain": [self.nx, self.ny, self.nz],
-            "blockage_pct": (math.pi * cfg.diameter ** 2 / 4.0)
-                             / (self.ny * self.nz) * 100.0,
+            "blockage_pct": (math.pi * cfg.diameter**2 / 4.0) / (self.ny * self.nz) * 100.0,
             "cd_history": hist[:: max(1, len(hist) // 200)],
             "finite": bool(math.isfinite(cd_tail) and math.isfinite(mass_drift)),
             "fields": {},
@@ -660,6 +696,7 @@ class SphereBFLSolver:
 # --------------------------------------------------------------------------- #
 # Convenience one-shot driver
 # --------------------------------------------------------------------------- #
+
 
 def run_sphere_case(
     cfg: Optional[SphereBFLConfig] = None,
@@ -706,11 +743,11 @@ def run_sphere_case(
 # CLI entry point
 # --------------------------------------------------------------------------- #
 
+
 def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="python -m tensorlbm.sphere_drag_bfl",
-        description="Sphere drag coefficient with BFL interpolated bounce-back "
-                    "(D3Q19 TRT-LBM).",
+        description="Sphere drag coefficient with BFL interpolated bounce-back (D3Q19 TRT-LBM).",
     )
     p.add_argument("--re", type=float, default=100.0, help="Reynolds number")
     p.add_argument("--diameter", type=int, default=16, help="sphere diameter in lattice cells")

@@ -4,10 +4,12 @@ Preserves the preregistered operation order and in-place mutation semantics.
 Not an automatic differentiation backend; GPU memory and numerical evidence
 must be rechecked after migration.
 """
+
 from __future__ import annotations
 
 import torch
-from .d3q27 import C, W, OPPOSITE, equilibrium27, macroscopic27
+
+from .d3q27 import OPPOSITE, C, W, equilibrium27, macroscopic27
 
 
 def feq27_perq_into(feq: torch.Tensor, rho, ux, uy, uz) -> None:
@@ -99,5 +101,3 @@ def correct_mass27_inplace(f: torch.Tensor, target_mass: float) -> torch.Tensor:
         return f
     f.mul_(target_mass / current)
     return f
-
-

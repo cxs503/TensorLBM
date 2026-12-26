@@ -28,15 +28,19 @@ from typing import Callable
 
 import torch
 
+from ..d2q9 import OPPOSITE as _OPPOSITE
+from ..d2q9 import W_EXACT, macroscopic
+from ..d2q9 import C as _C
+from ..d2q9 import equilibrium as shared_equilibrium
+from ..solver import advance_populations
+from ..solver import collide_bgk as shared_bgk
+from ..solver import stream as stream_periodic
 from .gradient import gradient_9point_mls
-from ..d2q9 import C as _C, OPPOSITE as _OPPOSITE, W_EXACT
-from ..solver import advance_populations, collide_bgk as shared_bgk, stream as stream_periodic
-from ..d2q9 import equilibrium as shared_equilibrium, macroscopic
-
 
 # ---------------------------------------------------------------------------
 # Pseudopotential functions
 # ---------------------------------------------------------------------------
+
 
 def psi_exp(rho: torch.Tensor, rho0: float = 1.0) -> torch.Tensor:
     """Shan-Chen exponential pseudopotential ψ(ρ) = ρ₀(1 - exp(-ρ/ρ₀))."""
@@ -63,9 +67,11 @@ _CS2 = 1.0 / 3.0
 # Configuration and state
 # ---------------------------------------------------------------------------
 
+
 @dataclass
 class SCConfig:
     """Configuration for SC/D2Q9 simulation."""
+
     nx: int = 100
     ny: int = 100
     tau: float = 1.0  # Relaxation time (ν = cs²(τ - 0.5))
@@ -84,6 +90,7 @@ class SCConfig:
 @dataclass
 class SCState:
     """State of SC/D2Q9 simulation."""
+
     f: torch.Tensor  # Populations (9, ny, nx)
     rho: torch.Tensor  # Density (ny, nx)
     ux: torch.Tensor  # x-velocity (ny, nx)
@@ -99,6 +106,7 @@ class SCState:
 # Equilibrium distribution
 # ---------------------------------------------------------------------------
 
+
 def equilibrium(rho: torch.Tensor, ux: torch.Tensor, uy: torch.Tensor) -> torch.Tensor:
     """Compute D2Q9 equilibrium distribution f_eq.
 
@@ -110,6 +118,7 @@ def equilibrium(rho: torch.Tensor, ux: torch.Tensor, uy: torch.Tensor) -> torch.
 # ---------------------------------------------------------------------------
 # Collision
 # ---------------------------------------------------------------------------
+
 
 def collide_bgk(f: torch.Tensor, tau: float) -> torch.Tensor:
     """BGK collision: f_out = f - (f - f_eq) / τ."""
@@ -145,6 +154,7 @@ def collide_sc(
 # Streaming
 # ---------------------------------------------------------------------------
 
+
 def stream(f: torch.Tensor, solid_mask: torch.Tensor | None = None) -> torch.Tensor:
     """Standard LBM streaming with optional bounce-back (vectorized)."""
     f_new = stream_periodic(f)
@@ -161,6 +171,7 @@ def stream(f: torch.Tensor, solid_mask: torch.Tensor | None = None) -> torch.Ten
 # ---------------------------------------------------------------------------
 # SC force with Mei-Luo-Shyy gradient
 # ---------------------------------------------------------------------------
+
 
 def compute_sc_force_mls(
     rho: torch.Tensor,
@@ -206,6 +217,7 @@ def compute_sc_force_mls(
         grad_psi_x, grad_psi_y = gradient_9point_mls(psi, periodic=True)
     elif gradient_scheme == "mls13":
         from .gradient import gradient_13point_mls
+
         grad_psi_x, grad_psi_y = gradient_13point_mls(psi, periodic=True)
     else:
         raise ValueError(f"Unknown gradient scheme: {gradient_scheme}")
@@ -230,6 +242,7 @@ def compute_sc_force_mls(
 # ---------------------------------------------------------------------------
 # Initialization
 # ---------------------------------------------------------------------------
+
 
 def init_droplet(
     config: SCConfig,
@@ -266,7 +279,7 @@ def init_droplet(
     # Create coordinate grid
     y = torch.arange(ny, device=device, dtype=dtype)
     x = torch.arange(nx, device=device, dtype=dtype)
-    Y, X = torch.meshgrid(y, x, indexing='ij')
+    Y, X = torch.meshgrid(y, x, indexing="ij")
 
     # Distance from center (periodic)
     dx = X - center[0]
@@ -298,6 +311,7 @@ def init_droplet(
 # ---------------------------------------------------------------------------
 # Simulation loop
 # ---------------------------------------------------------------------------
+
 
 def run_simulation(
     state: SCState,
@@ -349,7 +363,9 @@ def run_simulation(
 
         # 2. Compute SC force
         Fx, Fy = compute_sc_force_mls(
-            rho, config.G, config.psi_fn,
+            rho,
+            config.G,
+            config.psi_fn,
             gradient_scheme=config.gradient_scheme,
             solid_mask=solid_mask,
             wall_psi=config.wall_psi,
@@ -372,7 +388,7 @@ def run_simulation(
             state.max_velocity_history.append(max_u)
             state.mass_history.append(mass)
             if verbose and (step + 1) % (10 * sample_interval) == 0:
-                print(f"  Step {step+1}/{n_steps}: max_u={max_u:.2e}, mass={mass:.1f}")
+                print(f"  Step {step + 1}/{n_steps}: max_u={max_u:.2e}, mass={mass:.1f}")
 
     # Update state
     state.f = f

@@ -113,9 +113,7 @@ def test_morison_ls_deflated_by_mask_diameter():
 
     ca_mask, _ = morison_ls(F, U, dU, D_halfway)
     expected = (D_phys / D_halfway) ** 2  # 0.867
-    assert abs(ca_mask - expected) < 0.01, (
-        f"C_a(mask D) = {ca_mask:.4f}, expected ~{expected:.4f}"
-    )
+    assert abs(ca_mask - expected) < 0.01, f"C_a(mask D) = {ca_mask:.4f}, expected ~{expected:.4f}"
     # The deflated coefficient is significantly below 1.0 (the R1 bug)
     assert ca_mask < 0.90, f"C_a(mask D) = {ca_mask:.4f} should be < 0.90"
 

@@ -1,15 +1,22 @@
 import importlib.util
 from pathlib import Path
+
 import pytest
 
-spec = importlib.util.spec_from_file_location("delta", Path(__file__).resolve().parents[1] / "tools/check_kernel_inventory_delta.py")
+spec = importlib.util.spec_from_file_location(
+    "delta", Path(__file__).resolve().parents[1] / "tools/check_kernel_inventory_delta.py"
+)
 delta = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(delta)
 
 
 def report(*names):
-    return {"schema_version": 1, "files_scanned": 3, "parse_errors": [],
-            "exact_body_groups": [[{"path": name + ".py", "symbol": "collide"} for name in names]]}
+    return {
+        "schema_version": 1,
+        "files_scanned": 3,
+        "parse_errors": [],
+        "exact_body_groups": [[{"path": name + ".py", "symbol": "collide"} for name in names]],
+    }
 
 
 def test_existing_and_new_pairs():

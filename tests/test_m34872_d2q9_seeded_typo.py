@@ -72,10 +72,7 @@ _REF_CS2 = Fraction(1, 3)
 
 # Fixed deterministic macroscopic states (rho, ux, uy): 3 x 3 x 3 = 27.
 _STATES = [
-    (rho, ux, uy)
-    for rho in (0.5, 1.0, 2.0)
-    for ux in (-0.1, 0.0, 0.1)
-    for uy in (-0.1, 0.0, 0.1)
+    (rho, ux, uy) for rho in (0.5, 1.0, 2.0) for ux in (-0.1, 0.0, 0.1) for uy in (-0.1, 0.0, 0.1)
 ]
 
 TOL_MOMENT = 1e-12

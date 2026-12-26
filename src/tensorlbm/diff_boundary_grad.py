@@ -91,8 +91,9 @@ from dataclasses import dataclass
 
 import torch
 
-from .d2q9 import C, OPPOSITE, W_EXACT, equilibrium, macroscopic
-from .solver import collide_bgk_with_moments, stream as stream_periodic, stream_with_boundary
+from .d2q9 import OPPOSITE, W_EXACT, C, equilibrium, macroscopic
+from .solver import collide_bgk_with_moments, stream_with_boundary
+from .solver import stream as stream_periodic
 
 CX: tuple[int, ...] = tuple(C[:, 0].tolist())
 CY: tuple[int, ...] = tuple(C[:, 1].tolist())
@@ -124,14 +125,14 @@ class Geometry:
     Python loop dominates the runtime on small grids).
     """
 
-    fluid: torch.Tensor          # (ny, nx) float, 1 on fluid cells
-    links9: torch.Tensor         # (9, ny, nx) bool, bounce-back link in direction i
-    body9: torch.Tensor          # (9, ny, nx) float, link touches the obstacle (BB probe)
-    move9: torch.Tensor          # (9, ny, nx) float, link touches the moving bottom wall
-    bot9: torch.Tensor           # (9, ny, nx) bool, link touches the bottom wall
-    top9: torch.Tensor           # (9, ny, nx) bool, link touches the top wall
-    body: torch.Tensor | None    # (ny, nx) bool obstacle cells (BB closures)
-    eta: torch.Tensor | None     # (ny, nx) penalisation indicator (penalisation)
+    fluid: torch.Tensor  # (ny, nx) float, 1 on fluid cells
+    links9: torch.Tensor  # (9, ny, nx) bool, bounce-back link in direction i
+    body9: torch.Tensor  # (9, ny, nx) float, link touches the obstacle (BB probe)
+    move9: torch.Tensor  # (9, ny, nx) float, link touches the moving bottom wall
+    bot9: torch.Tensor  # (9, ny, nx) bool, link touches the bottom wall
+    top9: torch.Tensor  # (9, ny, nx) bool, link touches the top wall
+    body: torch.Tensor | None  # (ny, nx) bool obstacle cells (BB closures)
+    eta: torch.Tensor | None  # (ny, nx) penalisation indicator (penalisation)
 
 
 class DiffChannel2D:
@@ -199,7 +200,7 @@ class DiffChannel2D:
         xcf = float(xc) if not torch.is_tensor(xc) else float(xc.detach())
         ycf = float(yc) if not torch.is_tensor(yc) else float(yc.detach())
         if closure == "penalization":
-            eta = self.eta_field(xc, yc)      # stays in the graph
+            eta = self.eta_field(xc, yc)  # stays in the graph
             body = None
             solid = self._wall
         else:
@@ -217,7 +218,9 @@ class DiffChannel2D:
                 top_m.append(torch.zeros_like(fluid))
                 continue
             links.append(_shift(solid, i) & fluid)
-            body_m.append((_shift(body, i) & fluid) if body is not None else torch.zeros_like(fluid))
+            body_m.append(
+                (_shift(body, i) & fluid) if body is not None else torch.zeros_like(fluid)
+            )
             move_m.append(_shift(self._wall_bottom, i) & fluid & ~body_m[i])
             bot_m.append(_shift(self._wall_bottom, i) & fluid)
             top_m.append(_shift(self._wall_top, i) & fluid)
@@ -235,8 +238,16 @@ class DiffChannel2D:
     # -- initial condition ------------------------------------------------
     def initial(self, ux0, uy0, rho0: float = 1.0) -> torch.Tensor:
         rho = torch.full((self.ny, self.nx), float(rho0), dtype=self.dtype, device=self.device)
-        ux = ux0.expand(self.ny, self.nx) if torch.is_tensor(ux0) else torch.full_like(rho, float(ux0))
-        uy = uy0.expand(self.ny, self.nx) if torch.is_tensor(uy0) else torch.full_like(rho, float(uy0))
+        ux = (
+            ux0.expand(self.ny, self.nx)
+            if torch.is_tensor(ux0)
+            else torch.full_like(rho, float(ux0))
+        )
+        uy = (
+            uy0.expand(self.ny, self.nx)
+            if torch.is_tensor(uy0)
+            else torch.full_like(rho, float(uy0))
+        )
         return equilibrium(rho, ux, uy)
 
     # -- planes in x ------------------------------------------------------
@@ -272,6 +283,7 @@ class DiffChannel2D:
             femit = fpost
         if body_force:
             femit = femit + 3.0 * self._w9 * rho.unsqueeze(0) * (self._cx9 * body_force)
+
         def apply_boundary(fs, post):
             vals = post[self._opp] + self.wall_kick(rho, uw) * geom.move9
             fnew = torch.where(geom.links9, vals, fs) * geom.fluid
@@ -302,17 +314,32 @@ class DiffChannel2D:
         return (geom.eta * rho * ux).sum(), (geom.eta * rho * uy).sum()
 
     # -- rollout ----------------------------------------------------------
-    def rollout(self, *, xc, yc, u0, alpha, closure, uw=(0.0, 0.0), steps: int,
-                body_force: float = 0.0, checkpoint_segment: int = 0):
+    def rollout(
+        self,
+        *,
+        xc,
+        yc,
+        u0,
+        alpha,
+        closure,
+        uw=(0.0, 0.0),
+        steps: int,
+        body_force: float = 0.0,
+        checkpoint_segment: int = 0,
+    ):
         """Roll ``steps`` steps; returns the final ``f``."""
         geom = self.geometry(xc, yc, closure)
-        f = self.initial(u0 * math.cos(float(alpha)) if not torch.is_tensor(alpha) else u0 * torch.cos(alpha),
-                         u0 * math.sin(float(alpha)) if not torch.is_tensor(alpha) else u0 * torch.sin(alpha))
+        f = self.initial(
+            u0 * math.cos(float(alpha)) if not torch.is_tensor(alpha) else u0 * torch.cos(alpha),
+            u0 * math.sin(float(alpha)) if not torch.is_tensor(alpha) else u0 * torch.sin(alpha),
+        )
         if checkpoint_segment:
 
             def seg(f_, n):
                 for _ in range(n):
-                    f_, _, _ = self.step(f_, geom, u0=u0, alpha=alpha, closure=closure, uw=uw, body_force=body_force)
+                    f_, _, _ = self.step(
+                        f_, geom, u0=u0, alpha=alpha, closure=closure, uw=uw, body_force=body_force
+                    )
                 return f_
 
             k = int(checkpoint_segment)
@@ -323,16 +350,37 @@ class DiffChannel2D:
                 done += n
         else:
             for _ in range(steps):
-                f, _, _ = self.step(f, geom, u0=u0, alpha=alpha, closure=closure, uw=uw, body_force=body_force)
+                f, _, _ = self.step(
+                    f, geom, u0=u0, alpha=alpha, closure=closure, uw=uw, body_force=body_force
+                )
         return f
 
-    def probe(self, *, xc, yc, u0, alpha, closure, uw=(0.0, 0.0), steps: int,
-              body_force: float = 0.0, checkpoint_segment: int = 0):
+    def probe(
+        self,
+        *,
+        xc,
+        yc,
+        u0,
+        alpha,
+        closure,
+        uw=(0.0, 0.0),
+        steps: int,
+        body_force: float = 0.0,
+        checkpoint_segment: int = 0,
+    ):
         """Return ``(drag, lift)`` on the body after ``steps`` lattice steps."""
         geom = self.geometry(xc, yc, closure)
-        f = self.rollout(xc=xc, yc=yc, u0=u0, alpha=alpha, closure=closure, uw=uw,
-                         steps=steps, body_force=body_force,
-                         checkpoint_segment=checkpoint_segment)
+        f = self.rollout(
+            xc=xc,
+            yc=yc,
+            u0=u0,
+            alpha=alpha,
+            closure=closure,
+            uw=uw,
+            steps=steps,
+            body_force=body_force,
+            checkpoint_segment=checkpoint_segment,
+        )
         fpost, rho, ux, uy = collide(f, self.tau)
         if closure == "penalization":
             return self.penalization_force(rho, ux, uy, geom)

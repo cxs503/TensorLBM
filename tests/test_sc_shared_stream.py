@@ -8,8 +8,7 @@ from tensorlbm.sc_d2q9_interface.sc_core import stream
 @pytest.mark.parametrize("walls", [False, True])
 def test_sc_shared_stream(dtype, walls):
     f = torch.arange(9 * 5 * 7, dtype=dtype).reshape(9, 5, 7)
-    shifts = [(0, 0), (0, 1), (1, 0), (0, -1), (-1, 0),
-              (1, 1), (1, -1), (-1, -1), (-1, 1)]
+    shifts = [(0, 0), (0, 1), (1, 0), (0, -1), (-1, 0), (1, 1), (1, -1), (-1, -1), (-1, 1)]
     expected = torch.stack([torch.roll(f[i], shift, (0, 1)) for i, shift in enumerate(shifts)])
     mask = None
     if walls:

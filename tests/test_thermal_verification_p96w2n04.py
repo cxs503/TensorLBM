@@ -18,7 +18,6 @@ from __future__ import annotations
 
 import math
 
-import numpy as np
 import pytest
 import torch
 
@@ -26,11 +25,9 @@ from tensorlbm.d2q9 import equilibrium, macroscopic
 from tensorlbm.rb_continuum_stability import (
     critical_at,
     critical_rayleigh_continuous,
-    full_spectrum,
     growth,
 )
 from tensorlbm.thermal import (
-    buoyancy_force,
     cavity_wall_mask,
     collide_bgk_force,
     collide_thermal_bgk,
@@ -47,8 +44,6 @@ from tensorlbm.thermal_verification import (
     DE_VAHL_DAVIS,
     RA_CRIT_CHANDRASEKHAR,
     RB_NU_REFERENCE,
-    nusselt_dhc,
-    nusselt_rb,
     simulate_dhc_2d,
     simulate_rayleigh_benard_2d,
 )
@@ -465,9 +460,7 @@ class TestRegression:
     def test_thermal_imports(self):
         """All thermal modules import cleanly."""
         from tensorlbm import (
-            heat_convection_benchmarks,
             thermal,
-            thermal_common,
             thermal_verification,
         )
         assert hasattr(thermal, "simulate_natural_convection")

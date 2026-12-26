@@ -98,6 +98,7 @@
     "scope": "Incorporate the mainline parser fix and surface parse failures in both audit logs while preserving the existing exit-code gates. The source tree and all 72 archived object identities match the first migration candidate.",
     "remaining_gate": "Repository-wide Ruff debt and the complete CI result are still outstanding. Local inventory checks are static."
   },
+  "lint_followup_ledger": "docs/architecture/migrations/concurrent-lint-recovery-2026-12-26.json",
   "scientific_replay_performed": false,
   "scientific_acceptance": "not_evaluated",
   "entries": [

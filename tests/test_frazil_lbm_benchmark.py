@@ -31,7 +31,7 @@ INTRINSIC = 2.5
 MU_WATER = 1.0
 REL_TOL = 0.10  # benchmark tolerance (case.json)
 PROFILE_TOL = 0.05  # solver profile L2 criterion (looser than the 2% unit test,
-                     # since the benchmark uses a small H=16 channel)
+# since the benchmark uses a small H=16 channel)
 
 
 def _run_phi(phi: float, H: int = 16, max_steps: int = 10_000) -> dict:
@@ -92,6 +92,7 @@ def test_einstein_dilute_limit_from_lbm_flow():
 def test_extraction_rejects_nonpositive_flow_rate():
     """NEGATIVE: the flow-rate inversion must refuse a zero/negative Q."""
     import pytest
+
     from tensorlbm.frazil_rheology import FrazilRheologyError
 
     # A run dict with a zero profile (no flow) must raise.

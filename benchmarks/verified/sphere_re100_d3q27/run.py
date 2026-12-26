@@ -43,11 +43,6 @@ from tensorlbm.bfl_common import (
 )
 from tensorlbm.boundaries3d import sphere_mask  # noqa: F401  (probe import sanity)
 from tensorlbm.d3q27 import (
-    OPPOSITE,
-    C,
-    W,
-    equilibrium27,
-    macroscopic27,
     stream27_roll,
 )
 from tensorlbm.general_sim import (
@@ -70,14 +65,17 @@ PROGRESS = {"step": 0, "phase": "init"}
 
 
 # P1-P5 reusable low-memory backend; original arithmetic retained.
-from tensorlbm.d3q27_low_memory import (
-    feq27_perq_into, collide27_inplace, bb27_solid_scatter,
-    far_field27_inplace, correct_mass27_inplace,
-)
+from functools import partial
 
 # Control-volume force remains case-local pending separate migration.
 from tensorlbm.control_volume_momentum import cv_box_force_exact
-from functools import partial
+from tensorlbm.d3q27_low_memory import (
+    bb27_solid_scatter,
+    collide27_inplace,
+    correct_mass27_inplace,
+    far_field27_inplace,
+    feq27_perq_into,
+)
 
 cv_box_force_exact_27 = partial(cv_box_force_exact, lattice="D3Q27")
 

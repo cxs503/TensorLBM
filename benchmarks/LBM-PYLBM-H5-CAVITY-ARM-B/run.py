@@ -234,8 +234,14 @@ def main():
     args = ap.parse_args()
 
     result = run_case(
-        args.N, args.N, args.Re, args.u_lid, args.steps,
-        args.device, args.h5, args.out,
+        args.N,
+        args.N,
+        args.Re,
+        args.u_lid,
+        args.steps,
+        args.device,
+        args.h5,
+        args.out,
     )
     # Also write a verdict.json in the benchmark dir.
     bdir = Path(__file__).resolve().parent

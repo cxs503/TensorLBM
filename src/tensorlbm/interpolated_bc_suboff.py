@@ -209,8 +209,21 @@ def compute_q_suboff(
         Fractional distance q for each (direction, fluid node) pair.
         Non-boundary entries are 0.5.
     """
-    return _compute_q_suboff_lattice(nx, ny, nz, cx, cy, cz, hull_length,
-        hull_type, config, device, n_bisect, solid_mask, velocities=C3D)
+    return _compute_q_suboff_lattice(
+        nx,
+        ny,
+        nz,
+        cx,
+        cy,
+        cz,
+        hull_length,
+        hull_type,
+        config,
+        device,
+        n_bisect,
+        solid_mask,
+        velocities=C3D,
+    )
 
 
 def _compute_q_suboff_lattice(
@@ -226,7 +239,8 @@ def _compute_q_suboff_lattice(
     device: torch.device | str = "cpu",
     n_bisect: int = 10,
     solid_mask: torch.Tensor | None = None,
-    *, velocities: torch.Tensor,
+    *,
+    velocities: torch.Tensor,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """Compute the BFL fractional-distance field *q* for a SUBOFF hull (D3Q19).
 

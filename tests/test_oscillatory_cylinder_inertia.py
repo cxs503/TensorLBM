@@ -282,8 +282,14 @@ def test_benchmark_ca1_r2_reference_semantics_and_tolerance():
     from tensorlbm.oscillatory_cylinder_inertia import ArmCase, run_arm
 
     case = ArmCase(
-        name="reg", D=12, kc=0.5, beta=100.0, u0=0.02,
-        box=16.0, transient=2.0, measure=4.0,
+        name="reg",
+        D=12,
+        kc=0.5,
+        beta=100.0,
+        u0=0.02,
+        box=16.0,
+        transient=2.0,
+        measure=4.0,
     )
     result, trace = run_arm(case, threads=8)
     assert result["stability_ok"]
