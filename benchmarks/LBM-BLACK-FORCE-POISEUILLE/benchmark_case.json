@@ -21,8 +21,9 @@
   ],
   "evidence": [
     "benchmarks/LBM-BLACK-FORCE-POISEUILLE/audit.json",
-    "docs/m35444/verify_poiseuille.py",
-    "docs/m35444/make_figure.py",
+    "development/audit/m35444/verify_poiseuille.py",
+    "development/audit/m35444/make_figure.py",
+    "development/audit/m35444/make_report.py",
     "docs/m35444/poiseuille_review.png"
   ]
 }

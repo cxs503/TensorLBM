@@ -16,6 +16,10 @@ historical records. The historical command's original `profile.png` is absent
 from the main Git tree. The [independent audit figure](../../docs/m35444/poiseuille_review.png)
 belongs to a separate run.
 
+The independent audit tools live under [`development/audit/m35444`](../../development/audit/m35444).
+The [migration ledger](../../docs/architecture/migrations/m35444-poiseuille-audit-tools-2026-12-27.json)
+records the original paths, checksums and replay commands.
+
 The runner uses `tau=1.1` and `nu=0.2`. The original case specification lists
 `tau=0.9`. The independent audit also records that the original profile
 diagnostics compare values at different wall-normal coordinates. The error
