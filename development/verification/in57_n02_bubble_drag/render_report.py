@@ -2,8 +2,8 @@
 
 Usage::
 
-    PYTHONPATH=src python3 scripts/render_bubble_dr_doc.py \
-        --json artifacts/bubble_dr_in57_n02/campaign.json --out docs/IN57_N02_BUBBLE_DR.md
+    PYTHONPATH=src python3 development/verification/in57_n02_bubble_drag/render_report.py \
+        --json artifacts/bubble_dr_in57_n02/campaign.json --out outputs/in57_n02/report.md
 """
 
 from __future__ import annotations
@@ -102,14 +102,14 @@ def render(p: dict) -> str:
         e = b["extrapolation"]
         L += [
             "",
-            f"三格外推到无界域：$U_\\infty={_f(e['u_unbounded'],5)}$（拟合残差 "
-            f"{_pct(e['fit_residual_relative'],2)}），$U_{{HR}}={_f(e['u_hr'],5)}$，"
+            f"三格外推到无界域：$U_\\infty={_f(e['u_unbounded'], 5)}$（拟合残差 "
+            f"{_pct(e['fit_residual_relative'], 2)}），$U_{{HR}}={_f(e['u_hr'], 5)}$，"
             f"误差 {_pct(e['error_unbounded'])}；经 $(1+Re/8)$ 有限 Re 回退后 "
             f"{_pct(e['error_unbounded_corrected'])}。",
             "",
-            f"相共存密度：$\\rho_l$、$\\rho_g$ 由径带统计给出，黏度比 "
-            f"$\\lambda=\\mu_g/\\mu_l=\\rho_g/\\rho_l$（单一松弛时间），HR 解析律在**实测 λ** 处取值——"
-            f"这正是 m155 终裁 G2（黏度比被密度比绑架）要求的处理方式。",
+            "相共存密度：$\\rho_l$、$\\rho_g$ 由径带统计给出，黏度比 "
+            "$\\lambda=\\mu_g/\\mu_l=\\rho_g/\\rho_l$（单一松弛时间），HR 解析律在**实测 λ** 处取值——"
+            "这正是 m155 终裁 G2（黏度比被密度比绑架）要求的处理方式。",
             "",
         ]
     else:
@@ -125,9 +125,9 @@ def render(p: dict) -> str:
         c = r["config"]
         fr = c["Fr"] if c["Fr"] is not None else float("nan")
         L.append(
-            f"| {r['job']} | {_f(c['U_target'],3)} | {_f(c['C_q'],4)} | {_f(c['wall_psi_ratio'],2)} | "
-            f"{_f(fr,3)} | {_f(r['coverage'],3)} | {_f(r['layer_thickness'],3)} | "
-            f"{_f(r['tau_w'],5)} | {_f(r['tau_w_1ph'],5)} | {_f(r['DR'],4)} |"
+            f"| {r['job']} | {_f(c['U_target'], 3)} | {_f(c['C_q'], 4)} | {_f(c['wall_psi_ratio'], 2)} | "
+            f"{_f(fr, 3)} | {_f(r['coverage'], 3)} | {_f(r['layer_thickness'], 3)} | "
+            f"{_f(r['tau_w'], 5)} | {_f(r['tau_w_1ph'], 5)} | {_f(r['DR'], 4)} |"
         )
     L += [
         "",
@@ -143,24 +143,29 @@ def render(p: dict) -> str:
     L += [
         "| 量 | 值 | 相对等温闭式解 |",
         "|---|---|---|",
-        f"| 等温压缩功（闭式） | {_f(cc['isothermal_closed_form'],1)} J/m³ | — |",
-        f"| 等温压缩功（数值 ∫V dp） | {_f(cc['isothermal_closed_form'] * (1 + cc['quadrature_rel_error']),1)} J/m³ | {_pct(cc['quadrature_rel_error'],4)} |",
-        f"| 3 级压缩（级间完全冷却） | {_f(cc['multistage3'],1)} J/m³ | {_pct(cc['multistage_rel_error'],2)} |",
-        f"| 1 级压缩（绝热） | {_f(cc['multistage1'],1)} J/m³ | {_pct(cc['multistage1_rel_error'],1)} |",
+        f"| 等温压缩功（闭式） | {_f(cc['isothermal_closed_form'], 1)} J/m³ | — |",
+        f"| 等温压缩功（数值 ∫V dp） | {_f(cc['isothermal_closed_form'] * (1 + cc['quadrature_rel_error']), 1)} J/m³ | {_pct(cc['quadrature_rel_error'], 4)} |",
+        f"| 3 级压缩（级间完全冷却） | {_f(cc['multistage3'], 1)} J/m³ | {_pct(cc['multistage_rel_error'], 2)} |",
+        f"| 1 级压缩（绝热） | {_f(cc['multistage1'], 1)} J/m³ | {_pct(cc['multistage1_rel_error'], 1)} |",
         "",
-        f"工况：吃水 {_f(p['power']['operating_point']['draft'],1)} m、船长 "
-        f"{_f(p['power']['operating_point']['plate_length'],0)} m、"
-        f"$\\eta_c={_f(p['power']['operating_point']['eta_c'],2)}$、"
-        f"压比 {_f(p['power']['operating_point']['pressure_ratio'],2)}。",
+        f"工况：吃水 {_f(p['power']['operating_point']['draft'], 1)} m、船长 "
+        f"{_f(p['power']['operating_point']['plate_length'], 0)} m、"
+        f"$\\eta_c={_f(p['power']['operating_point']['eta_c'], 2)}$、"
+        f"压比 {_f(p['power']['operating_point']['pressure_ratio'], 2)}。",
         "",
-        f"$(U,C_q)$ 网格上净功率为正的比例：{_f(p['power']['domain']['positive_fraction'],3)}；"
-        f"$\\eta_{{net}}>0$ 的比例：{_f(p['power']['domain']['eta_net_positive_fraction'],3)}。",
+        f"$(U,C_q)$ 网格上净功率为正的比例：{_f(p['power']['domain']['positive_fraction'], 3)}；"
+        f"$\\eta_{{net}}>0$ 的比例：{_f(p['power']['domain']['eta_net_positive_fraction'], 3)}。",
         "",
     ]
     if p["power"]["domain"]["positive_cells"]:
-        L += ["净功率为正的工况点（ΔP_saved > P_comp）：", "", "| U (m/s) | $C_q$ | $dP_{net}$ (W/m²) |", "|---|---|---|"]
+        L += [
+            "净功率为正的工况点（ΔP_saved > P_comp）：",
+            "",
+            "| U (m/s) | $C_q$ | $dP_{net}$ (W/m²) |",
+            "|---|---|---|",
+        ]
         for c in p["power"]["domain"]["positive_cells"][:20]:
-            L.append(f"| {_f(c['U'],1)} | {_f(c['C_q'],4)} | {_f(c['net_power_density'],1)} |")
+            L.append(f"| {_f(c['U'], 1)} | {_f(c['C_q'], 4)} | {_f(c['net_power_density'], 1)} |")
         L += [""]
     else:
         L += ["**网格内无净功率为正的工况点**（压缩机功耗始终大于减阻省功），见第 5 节局限。", ""]
@@ -169,10 +174,18 @@ def render(p: dict) -> str:
     for f in p.get("figures", []):
         L.append(f"* `artifacts/bubble_dr_in57_n02/figures/{f['name']}` — {f['caption']}")
 
-    L += ["", "## 4. 判据判定（机器可算）", "", "| 判据 | 数值 | 阈值 | 判定 |", "|---|---|---|---|"]
+    L += [
+        "",
+        "## 4. 判据判定（机器可算）",
+        "",
+        "| 判据 | 数值 | 阈值 | 判定 |",
+        "|---|---|---|---|",
+    ]
     for k, v in p["gates"].items():
-        L.append(f"| {k} | `{json.dumps(v['value'], ensure_ascii=False)}` | {v['threshold']} | "
-                 f"{'PASS' if v['pass'] else 'FAIL'} |")
+        L.append(
+            f"| {k} | `{json.dumps(v['value'], ensure_ascii=False)}` | {v['threshold']} | "
+            f"{'PASS' if v['pass'] else 'FAIL'} |"
+        )
     npass = sum(1 for v in p["gates"].values() if v["pass"])
     L += ["", f"**{npass} / {len(p['gates'])} 通过。**", ""]
 
@@ -210,23 +223,30 @@ def render(p: dict) -> str:
         "```bash",
         "PYTHONPATH=src python3 scripts/run_bubble3d_sweep.py --steps 1000   # 3D 单气泡（约 15 min）",
         "PYTHONPATH=src python3 -m tensorlbm.bubble_dr.campaign --out artifacts/bubble_dr_in57_n02",
-        "PYTHONPATH=src python3 scripts/render_bubble_dr_doc.py",
+        "PYTHONPATH=src python3 development/verification/in57_n02_bubble_drag/render_report.py",
         "PYTHONPATH=src pytest tests/test_bubble_dr.py -q",
         "```",
         "",
-        f"运行总墙钟：{_f(p.get('wall_seconds'),1)} s（本次 campaign 进程）。",
+        f"运行总墙钟：{_f(p.get('wall_seconds'), 1)} s（本次 campaign 进程）。",
     ]
     return "\n".join(L) + "\n"
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--json", default="artifacts/bubble_dr_in57_n02/campaign.json")
-    ap.add_argument("--out", default="docs/IN57_N02_BUBBLE_DR.md")
+    repo = Path(__file__).resolve().parents[3]
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument(
+        "--json", type=Path, default=repo / "artifacts/bubble_dr_in57_n02/campaign.json"
+    )
+    ap.add_argument("--out", type=Path, default=repo / "outputs/in57_n02/report.md")
     args = ap.parse_args()
-    p = json.loads(Path(args.json).read_text())
-    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.out).write_text(render(p))
+    if args.out.resolve() == (repo / "docs/IN57_N02_BUBBLE_DR.md").resolve():
+        ap.error("the published report is read-only")
+    if not args.json.is_file():
+        ap.error(f"original input unavailable: {args.json}")
+    report = render(json.loads(args.json.read_text()))
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(report)
     print(f"wrote {args.out}")
 
 

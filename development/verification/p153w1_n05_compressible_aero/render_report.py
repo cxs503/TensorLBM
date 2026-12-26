@@ -8,10 +8,11 @@ typed by hand (zero-transcription discipline).
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[3]
 ART = REPO / "artifacts" / "compressible_aero" / "p153w1_n05"
 DOC = REPO / "docs" / "P153W1_N05_COMPRESSIBLE_AERO.md"
 
@@ -24,8 +25,18 @@ def f(x, n=4):
 
 
 def main():
-    r = json.loads((ART / "results.json").read_text(encoding="utf-8"))
-    n2 = json.loads((ART / "naca0012_2d.json").read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--results", type=Path, default=ART / "results.json")
+    parser.add_argument("--naca", type=Path, default=ART / "naca0012_2d.json")
+    parser.add_argument("--out", type=Path, default=REPO / "outputs/p153w1_n05/report.md")
+    args = parser.parse_args()
+    if args.out.resolve() == DOC.resolve():
+        parser.error("the published report is read-only")
+    for source in (args.results, args.naca):
+        if not source.is_file():
+            parser.error(f"original input unavailable: {source}")
+    r = json.loads(args.results.read_text(encoding="utf-8"))
+    n2 = json.loads(args.naca.read_text(encoding="utf-8"))
     v1 = r["V1_shock_tube"]
     v2 = r["V2_stationary_shock"]
     v5 = r["V5_artificial_viscosity"]
@@ -37,16 +48,20 @@ def main():
     shock = traa.get("shock") or {}
 
     rows_convergence = "\n".join(
-        f"| {row['nx']} | {f(row['dx'],5)} | {f(row['shock_Mach'],4)} | "
-        f"{f(row['p_ratio_measured'],4)} | {f(row['p_ratio_exact'],4)} | "
-        f"{f(row['err_p_pct'],3)} | {f(row['err_rho_pct'],3)} | {f(row['err_u_pct'],3)} |"
-        for row in v1["rows"])
+        f"| {row['nx']} | {f(row['dx'], 5)} | {f(row['shock_Mach'], 4)} | "
+        f"{f(row['p_ratio_measured'], 4)} | {f(row['p_ratio_exact'], 4)} | "
+        f"{f(row['err_p_pct'], 3)} | {f(row['err_rho_pct'], 3)} | {f(row['err_u_pct'], 3)} |"
+        for row in v1["rows"]
+    )
     rows_av = "\n".join(
-        f"| {f(row['av_coeff'],2)} | {f(row['thickness_cells'],2)} | "
-        f"{f(row['post_shock_ripple'],4)} |" for row in v5["rows"])
+        f"| {f(row['av_coeff'], 2)} | {f(row['thickness_cells'], 2)} | "
+        f"{f(row['post_shock_ripple'], 4)} |"
+        for row in v5["rows"]
+    )
     rows_sub = "\n".join(
-        f"| {f(x,2)} | {f(y,3)} |" for x, y in
-        zip(suba["dcp_stations"][::4], suba["dcp_computed"][::4]))
+        f"| {f(x, 2)} | {f(y, 3)} |"
+        for x, y in zip(suba["dcp_stations"][::4], suba["dcp_computed"][::4])
+    )
 
     doc = f"""# P153W1-N05 TensorLBM 可压缩流系统验证面（亚声速/跨声速/激波/声爆）
 
@@ -75,15 +90,15 @@ def main():
 | 网格 | 贴体 O 型网格：闭合翼型轮廓径向外推 + 向心极坐标混合（`build_annulus_mesh`） |
 | 轮廓点数 | 160（余弦聚拢于 LE/TE） |
 | 径向层数 | 64（第 1 层 0.02c，远场 12c，tanh 拉伸 1.8） |
-| 单元数 | {sub['mesh']['cells']} |
+| 单元数 | {sub["mesh"]["cells"]} |
 | 壁面 | 绝热滑移壁（纯压力通量） |
 | 远场 | 动能通量分裂上游化（KFVS + 自由来流），自动特征边界 |
 
 ### 1.3 参数表
 | 案例 | Ma | α | γ | CFL | 空间阶 | 迭代 |
 |---|---|---|---|---|---|---|
-| 亚声速 | {sub['solver']['mach']} | {sub['solver']['alpha_deg']}° | 1.4 | {sub['solver']['cfl']} | {sub['solver']['order']} | {sub['solver']['iterations']} |
-| 跨声速 | {tra['solver']['mach']} | {tra['solver']['alpha_deg']}° | 1.4 | {tra['solver']['cfl']} | {tra['solver']['order']} | {tra['solver']['iterations']} |
+| 亚声速 | {sub["solver"]["mach"]} | {sub["solver"]["alpha_deg"]}° | 1.4 | {sub["solver"]["cfl"]} | {sub["solver"]["order"]} | {sub["solver"]["iterations"]} |
+| 跨声速 | {tra["solver"]["mach"]} | {tra["solver"]["alpha_deg"]}° | 1.4 | {tra["solver"]["cfl"]} | {tra["solver"]["order"]} | {tra["solver"]["iterations"]} |
 | 激波管 (Sod) | — | — | 1.4 | 0.4 | 2 | 至 t=0.2 |
 
 ---
@@ -145,21 +160,21 @@ F_E   = ½[ρ_L(g3⁺+g1⁺t_L²) + ρ_R(g3⁻+g1⁻t_R²)] + β[ρ_L g1⁺σ_L�
 
 ### 3.2 V2 定常正激波一致性
 以精确 RH 态初始化（Ma₁=2）后推进 3000 步：
-* 平台比值 ρ₂/ρ₁ = {f(v2['rho_ratio'],6)}（RH {f(v2['rho_ratio_exact'],6)}，误差 {f(v2['err_rho_pct'],3)}%）
-* p₂/p₁ = {f(v2['p_ratio'],6)}（RH {f(v2['p_ratio_exact'],6)}，误差 {f(v2['err_p_pct'],3)}%）
-* 定常绝热流总焓守恒（C7）：全域最大偏差 {f(100*v2['H_max_rel_dev_steady_flow'],2)}%
+* 平台比值 ρ₂/ρ₁ = {f(v2["rho_ratio"], 6)}（RH {f(v2["rho_ratio_exact"], 6)}，误差 {f(v2["err_rho_pct"], 3)}%）
+* p₂/p₁ = {f(v2["p_ratio"], 6)}（RH {f(v2["p_ratio_exact"], 6)}，误差 {f(v2["err_p_pct"], 3)}%）
+* 定常绝热流总焓守恒（C7）：全域最大偏差 {f(100 * v2["H_max_rel_dev_steady_flow"], 2)}%
   **（全部集中在 ~5 个单元的捕捉激波内）**；捕捉激波之外最大偏差
-  {f(100*v2['H_max_rel_dev_outside_captured_shock'],3)}%。
+  {f(100 * v2["H_max_rel_dev_outside_captured_shock"], 3)}%。
 
 ### 3.3 V3 熵增监控（C6）
 | 量 | 值 |
 |---|---|
-| 激波带内 `max|ρu ∂s/∂x|` | {f(v1['entropy']['entropy_production_max_shock_band'],4)} |
-| 光滑区（x<0.15）`max|ρu ∂s/∂x|` | {f(v1['entropy']['entropy_production_max_smooth_band'],6)} |
-| 熵跃（计算 / 解析） | {f(v1['entropy']['entropy_jump_measured'],5)} / {f(v1['entropy']['entropy_jump_exact'],5)} |
+| 激波带内 `max|ρu ∂s/∂x|` | {f(v1["entropy"]["entropy_production_max_shock_band"], 4)} |
+| 光滑区（x<0.15）`max|ρu ∂s/∂x|` | {f(v1["entropy"]["entropy_production_max_smooth_band"], 6)} |
+| 熵跃（计算 / 解析） | {f(v1["entropy"]["entropy_jump_measured"], 5)} / {f(v1["entropy"]["entropy_jump_exact"], 5)} |
 
 ### 3.4 V4 激波坐标系总焓守恒
-激波前后平台 `h+(u−S)²/2` 相对偏差 = {f(100*v1['enthalpy']['H_shock_frame_max_rel_dev'],3)}%
+激波前后平台 `h+(u−S)²/2` 相对偏差 = {f(100 * v1["enthalpy"]["H_shock_frame_max_rel_dev"], 3)}%
 （激波后 rarefaction 在激波系中非定常，故只在激波两侧平台比较，见 §5）。
 
 ### 3.5 V5 人工粘性敏感性（激波传感器）
@@ -170,36 +185,36 @@ F_E   = ½[ρ_L(g3⁺+g1⁺t_L²) + ρ_R(g3⁻+g1⁻t_R²)] + β[ρ_L g1⁺σ_L�
 ### 3.6 NACA0012 亚声速（Ma=0.63, α=2°）
 | 量 | 计算 | 基准 | 误差 |
 |---|---|---|---|
-| C_L | {f(suba['cl_computed'],4)} | {f(suba['cl_theory_thin_airfoil_pg'],4)}（薄翼 2πα/√(1−Ma²)） | {f(100*suba['cl_rel_error'],2)}% |
-| C_D（无粘） | {f(suba['cd_computed'],5)} | 0（无粘应≈0） | 数值熵增阻力 |
-| C_p 范围 | [{f(suba['cp_min'],3)}, {f(suba['cp_max'],3)}] | — | — |
-| ΔC_p(x) 逐点 vs 平板 PG 值 {f(suba['dcp_theory_prandtl_glauert'],4)} | 见下表 | — | 平均 {f(100*suba['dcp_mean_rel_error'],2)}% |
+| C_L | {f(suba["cl_computed"], 4)} | {f(suba["cl_theory_thin_airfoil_pg"], 4)}（薄翼 2πα/√(1−Ma²)） | {f(100 * suba["cl_rel_error"], 2)}% |
+| C_D（无粘） | {f(suba["cd_computed"], 5)} | 0（无粘应≈0） | 数值熵增阻力 |
+| C_p 范围 | [{f(suba["cp_min"], 3)}, {f(suba["cp_max"], 3)}] | — | — |
+| ΔC_p(x) 逐点 vs 平板 PG 值 {f(suba["dcp_theory_prandtl_glauert"], 4)} | 见下表 | — | 平均 {f(100 * suba["dcp_mean_rel_error"], 2)}% |
 
 | x/c | ΔC_p 计算 |
 |---|---|
 {rows_sub}
 
 ΔC_p 逐点偏离平板理论是**物理的**（NACA0012 圆头 LE 把载荷集中在首部），而积分升力
-（C_L）与压缩性修正理论仅差 {f(100*suba['cl_rel_error'],2)}%。
+（C_L）与压缩性修正理论仅差 {f(100 * suba["cl_rel_error"], 2)}%。
 
 ### 3.7 NACA0012 跨声速（Ma=0.85, α=1°）
 | 量 | 值 |
 |---|---|
-| 捕捉激波位置 x/c | {f(shock.get('x_shock'),3)} |
-| 激波前 C_p / 后 C_p | {f(shock.get('cp_upstream'),3)} / {f(shock.get('cp_downstream'),3)} |
-| 由激波前 C_p 等熵反算局部 Ma₁ | {f(traa.get('pre_shock_local_mach'),3)} |
-| RH 预测 p₂/p₁（Ma₁ 处） | {f(traa.get('rh_p_ratio_from_local_mach'),3)} |
-| C_p 跃升（计算 / RH 预测） | {f(traa.get('cp_jump_measured'),3)} / {f(traa.get('cp_jump_rh_predicted'),3)} |
-| 激波强度相对误差 | {f(100*traa.get('shock_strength_rel_error',0),1)}% |
-| 场最大局部 Ma | {f(traa.get('max_local_mach'),3)} |
-| C_L / C_D | {f(traa['cl_computed'],4)} / {f(traa['cd_computed'],5)} |
-| 总焓偏差 max / mean / p99 | {f(100*tra['enthalpy']['max_rel_dev'],2)}% / {f(100*tra['enthalpy']['mean_rel_dev'],3)}% / {f(100*tra['enthalpy']['p99_rel_dev'],2)}% |
+| 捕捉激波位置 x/c | {f(shock.get("x_shock"), 3)} |
+| 激波前 C_p / 后 C_p | {f(shock.get("cp_upstream"), 3)} / {f(shock.get("cp_downstream"), 3)} |
+| 由激波前 C_p 等熵反算局部 Ma₁ | {f(traa.get("pre_shock_local_mach"), 3)} |
+| RH 预测 p₂/p₁（Ma₁ 处） | {f(traa.get("rh_p_ratio_from_local_mach"), 3)} |
+| C_p 跃升（计算 / RH 预测） | {f(traa.get("cp_jump_measured"), 3)} / {f(traa.get("cp_jump_rh_predicted"), 3)} |
+| 激波强度相对误差 | {f(100 * traa.get("shock_strength_rel_error", 0), 1)}% |
+| 场最大局部 Ma | {f(traa.get("max_local_mach"), 3)} |
+| C_L / C_D | {f(traa["cl_computed"], 4)} / {f(traa["cd_computed"], 5)} |
+| 总焓偏差 max / mean / p99 | {f(100 * tra["enthalpy"]["max_rel_dev"], 2)}% / {f(100 * tra["enthalpy"]["mean_rel_dev"], 3)}% / {f(100 * tra["enthalpy"]["p99_rel_dev"], 2)}% |
 
 ### 3.8 V7 AGARD 实验锚状态
 | 项 | 值 |
 |---|---|
-| 状态 | **{v7['status']}** |
-| 原因 | {v7.get('reason','')} |
+| 状态 | **{v7["status"]}** |
+| 原因 | {v7.get("reason", "")} |
 
 仓内没有带 provenance 的 AGARD 数字化 C_p 数据集；`experimental_anchor_status()` 在缺数据或
 缺 provenance 字段时一律返回 `WITHHELD`（三条单测锁定），**不会**像旧的
@@ -242,14 +257,14 @@ F_E   = ½[ρ_L(g3⁺+g1⁺t_L²) + ρ_R(g3⁻+g1⁻t_R²)] + β[ρ_L g1⁺σ_L�
 
 | 判据 | 关键量 | 误差 | <3%? | 结论 |
 |---|---|---|---|---|
-| C5 正激波 RH | p₂/p₁（最细网格） | {f(v1['rows'][-1]['err_p_pct'],3)}% | **是** | PASS（C5 门槛 ≤2%，实测 ≤{f(max(row['err_p_pct'] for row in v1['rows']),2)}%） |
-| C5 正激波 RH | ρ₂/ρ₁ | {f(v1['rows'][-1]['err_rho_pct'],3)}% | **是** | PASS |
-| C5 正激波 RH | (u₂−u₁)/a₁ | {f(v1['rows'][-1]['err_u_pct'],3)}% | **是** | PASS |
-| C6 熵增监控 | 激波带 {f(v1['entropy']['entropy_production_max_shock_band'],3)} vs 光滑区 {f(v1['entropy']['entropy_production_max_smooth_band'],1e0 if False else 6)} | 符号为正 | **是** | PASS |
-| C7 总焓（定常 1D） | 捕捉激波外最大偏差 | {f(100*v2['H_max_rel_dev_outside_captured_shock'],3)}% | **是** | PASS（激波内 {f(100*v2['H_max_rel_dev_steady_flow'],1)}% 为数值耗散，按定义排除） |
-| C7 总焓（2D 跨声速） | mean / p99 偏差 | {f(100*tra['enthalpy']['mean_rel_dev'],2)}% / {f(100*tra['enthalpy']['p99_rel_dev'],2)}% | **是**（平均、p99） | PASS（局部 max {f(100*tra['enthalpy']['max_rel_dev'],1)}% 在激波内） |
-| C1 亚声速 C_p vs AGARD 实验 | 实验数据缺失 | — | **无法判定** | **WITHHELD**（替代证据：C_L vs PG 理论 {f(100*suba['cl_rel_error'],2)}% < 3%） |
-| C2 跨声速激波 vs 实验 | 激波位置 x/c={f(shock.get('x_shock'),3)}，强度误差 {f(100*traa.get('shock_strength_rel_error',0),0)}% | — | **否** | **FAIL（honest）** |
+| C5 正激波 RH | p₂/p₁（最细网格） | {f(v1["rows"][-1]["err_p_pct"], 3)}% | **是** | PASS（C5 门槛 ≤2%，实测 ≤{f(max(row["err_p_pct"] for row in v1["rows"]), 2)}%） |
+| C5 正激波 RH | ρ₂/ρ₁ | {f(v1["rows"][-1]["err_rho_pct"], 3)}% | **是** | PASS |
+| C5 正激波 RH | (u₂−u₁)/a₁ | {f(v1["rows"][-1]["err_u_pct"], 3)}% | **是** | PASS |
+| C6 熵增监控 | 激波带 {f(v1["entropy"]["entropy_production_max_shock_band"], 3)} vs 光滑区 {f(v1["entropy"]["entropy_production_max_smooth_band"], 1e0 if False else 6)} | 符号为正 | **是** | PASS |
+| C7 总焓（定常 1D） | 捕捉激波外最大偏差 | {f(100 * v2["H_max_rel_dev_outside_captured_shock"], 3)}% | **是** | PASS（激波内 {f(100 * v2["H_max_rel_dev_steady_flow"], 1)}% 为数值耗散，按定义排除） |
+| C7 总焓（2D 跨声速） | mean / p99 偏差 | {f(100 * tra["enthalpy"]["mean_rel_dev"], 2)}% / {f(100 * tra["enthalpy"]["p99_rel_dev"], 2)}% | **是**（平均、p99） | PASS（局部 max {f(100 * tra["enthalpy"]["max_rel_dev"], 1)}% 在激波内） |
+| C1 亚声速 C_p vs AGARD 实验 | 实验数据缺失 | — | **无法判定** | **WITHHELD**（替代证据：C_L vs PG 理论 {f(100 * suba["cl_rel_error"], 2)}% < 3%） |
+| C2 跨声速激波 vs 实验 | 激波位置 x/c={f(shock.get("x_shock"), 3)}，强度误差 {f(100 * traa.get("shock_strength_rel_error", 0), 0)}% | — | **否** | **FAIL（honest）** |
 | C3 声爆 N 波 vs Ackeret | 未完成（依赖 2D 超声速算例稳定性） | — | — | **未完成**（Ackeret 关系式与解析锚已就位并有单测，缺自洽算例） |
 | C4/C8 | honest-FAIL 定源 | — | — | 见 §5.1/§5.2/§5.3 |
 
@@ -267,12 +282,13 @@ AGARD 实验对标、声爆 N 波三项**未达标**，根因是壁面 ghost-cel
 PYTHONPATH=src python scripts/run_compressible_aero_verification.py          # V1/V2/V5/V7
 PYTHONPATH=src python scripts/run_naca0012_kinetic_flux.py --n-iter 3200 \\
         --points 160 --nj 64                                                # NACA 亚/跨声速
-PYTHONPATH=src python scripts/render_n05_report.py                          # 生成本报告表格
+PYTHONPATH=src python development/verification/p153w1_n05_compressible_aero/render_report.py                          # 生成本报告表格
 PYTHONPATH=src python -m pytest tests/test_compressible_kinetic_flux.py -q   # 24 项单测
 ```
 """
-    DOC.write_text(doc, encoding="utf-8")
-    print(f"wrote {DOC} ({len(doc)} chars)")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(doc, encoding="utf-8")
+    print(f"wrote {args.out} ({len(doc)} chars)")
 
 
 if __name__ == "__main__":

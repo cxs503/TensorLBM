@@ -1008,6 +1008,11 @@ The [incomplete XVAL archive discovery ledger](migrations/xval-incomplete-archiv
 
 The [P67-N02 H-theorem driver ledger](migrations/p67-n02-h-theorem-driver-2026-12-15.json) places the historical campaign driver alongside its report builder and preserves the published report path.
 
+The [IN57-N02 and P153W1-N05 renderer ledger](migrations/historical-report-renderers-in57-p153-2026-12-27.json)
+places the historical renderers under development and keeps the published
+reports at their stable paths. It records the current commands and the
+three missing original JSON inputs.
+
 The [IN62-N04 renderer ledger](migrations/in62-n04-report-renderer-2026-12-15.json)
 archives the microbubble campaign renderer, preserves the published report and
 records the absent original JSON inputs.
