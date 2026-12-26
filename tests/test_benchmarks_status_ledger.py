@@ -114,6 +114,20 @@ def test_verdict_extraction_never_guesses(fixture: Path):
     assert L.machine_verdict(bad)["state"] == "unknown"
 
 
+def test_legacy_campaign_verdicts_keep_original_evidence_scope():
+    pending = ROOT / "benchmarks" / "pending"
+    porous = L.machine_verdict(pending / "porous_ladder")
+    assert porous["state"] == "fail"
+    assert porous["key"] == "all_pass"
+    assert Path(porous["source"]) == pending / "porous_ladder" / "result.json"
+
+    michell = L.machine_verdict(pending / "ship_wave_michell")
+    assert michell["state"] == "unknown"
+    assert michell["key"] == "status"
+    assert michell["value"] == repr("pending")
+    assert Path(michell["source"]) == pending / "ship_wave_michell" / "validation_status.json"
+
+
 def test_write_is_idempotent_and_registration_converges(fixture: Path):
     L.write_artifacts(L.build_ledger(fixture), fixture)
     first = (fixture / "benchmarks" / "STATUS.md").read_text(encoding="utf-8")
