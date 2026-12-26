@@ -6,6 +6,14 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [post-merge CI recovery ledger](migrations/concurrent-core-typing-2026-12-26.json)
+verifies the four retired roots and all 72 original assets on GitHub main.
+It records the exact-head check results for PRs #3844, #3845, and #3847.
+The follow-up restores the existing core type check and limits no-grad mode
+to the forward Poiseuille test runner. Solver arithmetic and test thresholds
+are unchanged. The original 1000:1 tagged water-entry command still fails at
+step 2, and full CI and scientific acceptance remain outstanding.
+
 The [concurrent root recovery ledger](migrations/concurrent-root-recovery-2026-12-26.json)
 maps the reintroduced `contracts/`, `cyl_amr/`, `papers/`, and `tmp/` trees.
 The [cylinder AMR ladder](../../development/verification/cylinder_amr_ladder/README.md)

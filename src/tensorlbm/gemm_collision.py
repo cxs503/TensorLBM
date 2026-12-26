@@ -9,7 +9,7 @@ import torch
 
 
 @lru_cache(maxsize=64)
-def _matrices(lattice: str, device: str, dtype: torch.dtype):
+def _matrices(lattice: str, device: str, dtype: torch.dtype) -> tuple[torch.Tensor, torch.Tensor]:
     if lattice == "D2Q9":
         from .d2q9 import C
 

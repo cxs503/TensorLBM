@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "baseline_main": "d7ac7ff54582ebb315eb66a3d9549d10f6784b2e",
+  "baseline_main_tree": "ee4846e91df70504a41fc82a76f9df36c98874f8",
+  "migration_pr": 3845,
+  "staged_followup": "bbf0b2a2ffbfac2a5f6ab06f9a53f86094a7629d",
+  "top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_roots_verified_on_main": [
+    "contracts",
+    "cyl_amr",
+    "papers",
+    "tmp"
+  ],
+  "original_move_ledger": "concurrent-root-recovery-2026-12-26.json",
+  "archived_objects_verified_on_main": 72,
+  "observed_on_cst": "2026-12-26",
+  "exact_head_ci_observed_after_merge": {
+    "3844": {
+      "head": "05c1bddf0e8f2bc70e00379a30eb6ce8f48fb3b8",
+      "main_merge": "f4467fc0bd4be3c2403ebad5c754e92ec5282d15",
+      "full_ci_run": 51862163145,
+      "full_ci": "failed",
+      "shared_regression_run": 51862163061,
+      "shared_regression": "143 tests passed; tagged water-entry probe failed"
+    },
+    "3845": {
+      "head": "316e8b5b55148b64ca3b621a3725d7760925e4d0",
+      "main_merge": "1a1cc67a16f590184f4992360fc7aa1a88205082",
+      "full_ci_run": 51874068843,
+      "core_mypy": "failed",
+      "coverage": "in_progress",
+      "shared_regression_run": 51874068892,
+      "shared_regression": "failed",
+      "vjp_baseline_run": 51874068828,
+      "vjp_baseline": "failed"
+    },
+    "3847": {
+      "head": "7a4aa5e5902726055ce4c1060d3e659e00ce6383",
+      "main_merge": "d7ac7ff54582ebb315eb66a3d9549d10f6784b2e",
+      "full_ci_run": 51863373730,
+      "full_ci": "failed",
+      "shared_regression_run": 51863373725,
+      "shared_regression": "failed; tagged water-entry failed post-collision"
+    }
+  },
+  "touched_existing_paths": [
+    {
+      "path": "src/tensorlbm/_collision_primitives.py",
+      "git_mode": "100644",
+      "original_git_blob": "05f9a8c0ae6718b2e1b6f26be2424122228b55f9",
+      "original_sha256": "131bb8850b35bc689abe89b74e1b28bcec8f3c7032475501a8934ae87d3cdb5b",
+      "candidate_sha256": "defea1dda88935137406274cc63e298096a4201ccef4af22c04b5a6f44bb57a4"
+    },
+    {
+      "path": "src/tensorlbm/_lattice3d_primitives.py",
+      "git_mode": "100644",
+      "original_git_blob": "b3a5c4909c3bc14ebb030aa549e06531f6d31f3d",
+      "original_sha256": "7f87ab1e49145bc2ae65f646a2da59e0db44384bc751d139604e6e08b54560d3",
+      "candidate_sha256": "f89c465178fc5860afbfc03b3d9f9bed8cf929a9930f12da25f7f89736bb42ac"
+    },
+    {
+      "path": "src/tensorlbm/gemm_collision.py",
+      "git_mode": "100644",
+      "original_git_blob": "fca100688475fe93d7d170cc8036e54bbc636de5",
+      "original_sha256": "54f5fee48cfbfff78b83a09aa69f14eccb5a707c5d45045a00727ec9ba574e4c",
+      "candidate_sha256": "ce02e99bd0e1da5ddf53498f717099591f6a407b9b923b21ee753f8226679595"
+    },
+    {
+      "path": "src/tensorlbm/solver.py",
+      "git_mode": "100644",
+      "original_git_blob": "6747add6233d2e721bbefc4f4176c981bb1e6095",
+      "original_sha256": "1aaa3973666f2ba4e76ed60d8fb3f7f47ff72d9f48f55b861d37226f5069b1b3",
+      "candidate_sha256": "d4005d4622408345964eba386007e03c46f6c20f809d1ae94bc773a1b3bb2ae3"
+    },
+    {
+      "path": "tests/test_mcmp_stratified_poiseuille.py",
+      "git_mode": "100644",
+      "original_git_blob": "a5915f870723d9989454ce145f41402718a33453",
+      "original_sha256": "fe491540312bf5da3a2c1a9c9a1b31273eda624285d0d9689fa5667428326915",
+      "candidate_sha256": "cdbe80a8eb87da927e61ee49905223449f7c2ba91e5d595f2a904fe5e06f5d2c"
+    }
+  ],
+  "verification": {
+    "source_ast": "All four source ASTs match the current main after stripping function parameter and return annotations. The MCMP test AST is unchanged except for moving the process-wide gradient switch to a no-grad decorator on its case runner.",
+    "main_compatibility": "The installable tensorlbm package and the five legacy lbm shims keep their existing paths, numerical function bodies and public import entries.",
+    "ruff": "2989 findings / 3008 ceiling; 2180 unformatted files / 2184 ceiling; 0 syntax findings.",
+    "mypy_core": "0 errors in all four files with the existing strict core command.",
+    "shared_kernel_cpu": "All 151 tests in the workflow pytest step passed locally across 36 modules. The tagged water-entry command is a separate failing step.",
+    "tagged_water_entry_cpu": {
+      "command": "PYTHONPATH=src python benchmarks/water_entry/single_drop/colorg_water_entry.py --tagged-probe --n-cells 40 --rho-a0 1000 --rho-b0 1 --steps 500 --out <scratch>/tagged.json",
+      "stable": false,
+      "physical_validation": false,
+      "pdf_failure": {
+        "step": 2,
+        "stage": "post_collision",
+        "populations": {
+          "b": {
+            "minimum": -0.005047295025006126,
+            "qyx": [
+              7,
+              42,
+              98
+            ]
+          }
+        },
+        "pre_collision_u_max": 0.15610911779694586
+      }
+    },
+    "grad_mode_cpu": "17 selected autograd and model-zoo tests passed with the stratified Poiseuille module collected (55 deselected)."
+  },
+  "retained_roots": {
+    "scripts": "208 tracked entries; published audit, benchmark and workflow callers still require compatibility review.",
+    "models": "Published SUBOFF checkpoint path retained pending original inference fields and consumer compatibility.",
+    "app": "Product ownership and deployment contract still apply."
+  },
+  "scientific_acceptance": "outstanding",
+  "merge_gate": "The follow-up requires completed applicable exact-head checks. Prior merge events and historical benchmark records do not satisfy acceptance."
+}

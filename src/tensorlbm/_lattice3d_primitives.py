@@ -1,16 +1,27 @@
 """Shared vectorized 3D lattice primitives; direction ordering is caller-owned."""
+
 from collections.abc import Sequence
 
 import torch
 
 
-def equilibrium_3d(rho, ux, uy, uz, c, w, out=None):
+def equilibrium_3d(
+    rho: torch.Tensor,
+    ux: torch.Tensor,
+    uy: torch.Tensor,
+    uz: torch.Tensor,
+    c: torch.Tensor,
+    w: torch.Tensor,
+    out: torch.Tensor | None = None,
+) -> torch.Tensor:
     q = c.shape[0]
-    cx, cy, cz = (c[:, axis].view(q,1,1,1) for axis in range(3))
+    cx, cy, cz = (c[:, axis].view(q, 1, 1, 1) for axis in range(3))
     # Keep the directional term ahead of the speed term in the AD graph.
     cu = cx * ux + cy * uy + cz * uz
-    result = w.view(q, 1, 1, 1) * rho.unsqueeze(0) * (
-        1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * (ux * ux + uy * uy + uz * uz).unsqueeze(0)
+    result = (
+        w.view(q, 1, 1, 1)
+        * rho.unsqueeze(0)
+        * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * (ux * ux + uy * uy + uz * uz).unsqueeze(0))
     )
     if out is not None:
         out.copy_(result)
@@ -18,7 +29,9 @@ def equilibrium_3d(rho, ux, uy, uz, c, w, out=None):
     return result
 
 
-def moments_3d(f, c):
+def moments_3d(
+    f: torch.Tensor, c: torch.Tensor
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     q = c.shape[0]
     rho = f.sum(dim=0)
     # A shared clamp combines the three density adjoints before adding
