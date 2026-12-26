@@ -1,6 +1,6 @@
 {
-  "code": "LBM-SQUARE-CYL-RE100-NORBERG",
-  "title": "方柱 Re=100 自由流涡街——Norberg 实验",
+  "code": "LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED",
+  "title": "方柱 Re=100 自由流涡街——Norberg 实验校验（已验证归档）",
   "physics": "D2Q9 MRT 方柱 Re=100 自由流，40Dx40D 域，下游 10D sponge，Ladd MEM 测 Cd/Cl，FFT 测 St。",
   "params": {
     "D": 20,
@@ -58,5 +58,6 @@
     "note": "spec 只给 Cd 容差 8%；St 按 feature_ledger 锚点惯例同取 8%（Re=200 同族锚点 CASE-LBM-SQUARE-CYL-NORBERG 的 St 容差即 8%，且 VERIFIED_TABLE Re=100 St 容差亦为 8%）。"
   },
   "suggested_command": "PYTHONPATH=src python3 benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/run.py --case benchmarks/LBM-SQUARE-CYL-RE100-NORBERG/case.json --out runs/LBM-SQUARE-CYL-RE100-NORBERG",
-  "compute_estimate": "~20-60 min CPU (8 threads), 800x800 格点 x 60000 步"
+  "compute_estimate": "~20-60 min CPU (8 threads), 800x800 格点 x 60000 步",
+  "anchor": "BENCH-LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED"
 }

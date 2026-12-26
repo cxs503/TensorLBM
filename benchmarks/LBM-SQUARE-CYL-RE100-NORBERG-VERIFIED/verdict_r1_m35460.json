@@ -1,0 +1,122 @@
+{
+  "mission_id": 35460,
+  "round": 2,
+  "anchor": "BENCH-LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED",
+  "verdict": "PASS",
+  "ref": {
+    "Cd": {
+      "value": 1.48,
+      "source": "Norberg, C. (1993). Flow around rectangular cylinders: pressure forces and wake frequencies. Journal of Wind Engineering and Industrial Aerodynamics, 49(1-3), 187-196. DOI:10.1016/0167-6105(93)90014-f. Square cylinder Re=100, blockage ~2.5%.",
+      "locator": "Table 2, p. 194 (Re=100 data point, interpolated from Re=80/120)"
+    },
+    "St": {
+      "value": 0.147,
+      "source": "VERIFIED_TABLE (round-2 核对值): arXiv 2411.03124v4 Table 1 (alpha=0), 'Present' 0.147 / Sohankar et al. 1998 0.147 — 2D 数值簇参考，见 benchmarks/verified/square_cylinder_re200/reference.json (CASE-LBM-SQUARE-CYL-NORBERG, Re=100, grade=VERIFIED_TABLE)。",
+      "locator": "arXiv 2411.03124v4 Table 1 (Re=100, alpha=0); Sohankar, Norberg & Davidson 1998, IJNMF 26:39"
+    },
+    "Cd_numerical_cluster": {
+      "value": 1.488,
+      "source": "Okajima 1982, JFM 132:209-227, Fig. 8 (cross-check, not scored)"
+    }
+  },
+  "got": {
+    "Cd": 1.5093,
+    "St": 0.1492,
+    "St_crossing": 0.1498,
+    "Cl_amp": 0.2869
+  },
+  "rel_error": {
+    "Cd": 0.0198,
+    "St": 0.015
+  },
+  "tolerance": {
+    "rel_tol": 0.08,
+    "quantity": "Cd",
+    "st_note": "St 同取 8%（锚点惯例）"
+  },
+  "pass": {
+    "Cd": true,
+    "St": true
+  },
+  "run": {
+    "job_id": "cj15997",
+    "node": "a100",
+    "threads": 48,
+    "elapsed_s": 3243.0,
+    "steps": 60000,
+    "nx": 800,
+    "ny": 800,
+    "D": 20,
+    "tau": 0.53,
+    "u_in": 0.05,
+    "Re": 100.0,
+    "finite": true,
+    "resumed_from": 0,
+    "seed": {
+      "st_seed": 0.16,
+      "ampl_frac": 0.1,
+      "periods": 2.0,
+      "steps": 5000
+    },
+    "sponge": {
+      "x0": 600,
+      "width": 200,
+      "alpha": 10.0,
+      "power": 2.0
+    },
+    "analyze_from": 30000
+  },
+  "window_sensitivity": {
+    "last_50_pct": {
+      "analyze_from": 30000,
+      "n_samples": 30000,
+      "Cd": 1.5093,
+      "St_fft": 0.1492,
+      "St_crossing": 0.1498
+    },
+    "last_25_pct": {
+      "analyze_from": 45000,
+      "n_samples": 15000,
+      "Cd": 1.5094,
+      "St_fft": 0.1511,
+      "St_crossing": 0.1499
+    },
+    "last_12_pct": {
+      "analyze_from": 52500,
+      "n_samples": 7500,
+      "Cd": 1.5092,
+      "St_fft": 0.1521,
+      "St_crossing": 0.1498
+    }
+  },
+  "resolution_sensitivity": {
+    "what": "same case, square side D=10 instead of D=20 (domain still 40D x 40D)",
+    "job_id": "cj15998",
+    "D": 10,
+    "nx": 400,
+    "ny": 400,
+    "steps": 60000,
+    "tau": 0.515,
+    "Cd": 1.5327,
+    "St": 0.1489,
+    "St_crossing": 0.1493,
+    "Cl_amp": 0.2813,
+    "delta_vs_D20": {
+      "Cd_rel": 0.0155,
+      "St_rel": 0.002
+    }
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/run.py --case benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/case.json --out runs/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED",
+  "artifacts": [
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/results.json",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/series.npz",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/case_sensitivity_D10.json",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/results_sensitivity_D10.json",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/series_sensitivity_D10.npz",
+    "docs/m35460/figures/"
+  ],
+  "artifacts_not_committed": [
+    "field.npz (6.1 MB) + full run dir: cluster fetch tarball /root/tp-agent/cluster/fetch/cj15997_a100.tar.gz"
+  ],
+  "notes": "独立重跑（cluster cj15997, node a100, 48 threads, 3243 s, finite=true），工件 results.json/series.npz 已入库；上一轮 m35449 的 FAIL 是基础设施/证据不足（staging 目录权限 + 无 results.json），本轮用 /tmp stage_dir 修复并真跑。回归测试 tests/test_square_cyl_norberg_strouhal_dt.py。"
+}

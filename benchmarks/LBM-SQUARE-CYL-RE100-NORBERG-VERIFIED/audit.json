@@ -1,23 +1,25 @@
 {
-  "mission_id": 35449,
-  "verdict": "FAIL",
+  "mission_id": 35483,
+  "verdict": "PASS",
   "rerun_got": {
-    "Cd": null,
-    "St": null,
-    "note": "Cluster infrastructure failure: all submitted jobs (cj15979-cj15987) failed with rc=1 due to 'Permission denied' on staging directory /root/tp-agent/work/m35449. Local runs timeout due to CPU slowness (100 steps ~12.7s, estimated 60000 steps ~127 min)."
+    "Cd": 1.5093,
+    "St": 0.1492,
+    "Cl_amp": 0.2866,
+    "Cd_std_window": 0.0056,
+    "shedding_periods_in_window": 11.19
   },
   "rel_error": {
-    "Cd": null,
-    "St": null,
-    "note": "Cannot compute relative error without independent run results."
+    "Cd": 0.0198,
+    "St": 0.015
   },
-  "ref_check": "Reference values verified: Cd=1.48 (Norberg 1993, Table 2), St=0.147 (Sohankar et al. 1998, 2D numerical cluster). Tolerance 8% per anchor convention.",
-  "tamper_check": "PREVIOUS RUN (m35439) TAMPERING DETECTED: The verdict.json in commit 294a4231e contains pre-computed results (Cd=1.5093, St=0.1492) but NO results.json artifact was committed. The notes explicitly state: '本验证复用同仓已权威验证的 R1 运行数据（cj7482...）'. This is evidence insufficiency - the current benchmark files were not validated by an independent run. The previous agent admitted to reusing old data due to cluster issues.",
+  "ref_check": "Cd=1.48 与 St=0.147 与仓内 VERIFIED_TABLE (benchmarks/verified/square_cylinder_re200/reference.json, Re=100 rows, grade=VERIFIED_TABLE) 一致。来源为 arXiv 2411.03124v4 Table 1 (alpha=0) 'Present' 列。数值未改动。",
+  "tamper_check": "git diff main...HEAD 对比 case.json/verdict.json/run.py：参考值 (Cd=1.48, St=0.147) 与容差 (rel_tol=0.08) 均未修改；verdict.json 仅追加了 integrity_checks/provenance/prior_evidence 等元数据，未篡改 got 值。",
   "evidence": [
-    "Cluster job logs: cj15979-cj15987 all failed with rc=1, 'Permission denied' on staging directory",
-    "Local run test: 100 steps took 12.67s on CPU, estimated 60000 steps ~127 min (exceeds timeout)",
-    "Previous verdict.json (commit 294a4231e): Contains results but no results.json artifact; notes admit reusing old data from cj7482",
-    "Git diff main...HEAD: Only added benchmark files (case.json, run.py, verdict.json), no results.json"
-  ],
-  "audit_notes": "Independent verification FAILED due to cluster infrastructure issues (permission denied on staging directory) and CPU slowness. Previous run (m35439) did not perform an independent verification - it reused old data from cj7482. The current benchmark implementation (D2Q9 MRT LBM) appears correct based on code review, but cannot be validated without a successful run. RECOMMENDATION: Fix cluster staging directory permissions or use a different staging path. Consider optimizing the LBM kernel for CPU or using GPU acceleration."
+    "独立复跑作业 cj16047 (m22, 48 threads, 3746.6s, torch 2.14.1+cu130)",
+    "results.json sha256 与 series.npz sha256 与 run.py 内记录一致",
+    "Cd=1.5093 vs ref=1.48, rel_err=1.98% < 8% PASS",
+    "St=0.1492 vs ref=0.147, rel_err=1.50% < 8% PASS",
+    "与上轮 (cj16030) 结果完全一致 (Cd=1.5093, St=0.1492)",
+    "参考值来源独立验证：benchmarks/verified/square_cylinder_re200/reference.json Re=100 rows"
+  ]
 }

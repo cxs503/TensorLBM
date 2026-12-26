@@ -1,6 +1,8 @@
 {
-  "mission_id": 35439,
-  "round": 1,
+  "mission_id": 35475,
+  "round": 2,
+  "anchor": "BENCH-LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED",
+  "case_code": "LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED",
   "verdict": "PASS",
   "ref": {
     "Cd": {
@@ -15,15 +17,16 @@
     },
     "Cd_numerical_cluster": {
       "value": 1.488,
-      "source": "Okajima, A. (1982). Numerical studies of vortex shedding from a square cylinder. Journal of Fluid Mechanics, 132, 209-227. DOI:10.1017/S0022112083002167. Re=100, alpha=0 deg.",
-      "locator": "Fig. 8, Re=100 (cross-check, not scored)"
+      "source": "Okajima 1982, JFM 132:209-227, Fig. 8 (cross-check, not scored)"
     }
   },
   "got": {
     "Cd": 1.5093,
     "St": 0.1492,
     "St_crossing": 0.1498,
-    "Cl_amp": 0.2868
+    "Cl_amp": 0.2866,
+    "Cd_std_window": 0.0056,
+    "shedding_periods_in_window": 11.19
   },
   "rel_error": {
     "Cd": 0.0198,
@@ -36,13 +39,153 @@
   },
   "pass": {
     "Cd": true,
-    "St": true
+    "St": true,
+    "integrity": true
   },
-  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/run.py --case benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/case.json --out runs/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED",
+  "integrity_checks": {
+    "finite_field": true,
+    "no_checkpoint_resume": true,
+    "warmup_discarded": true,
+    "series_digest_matches_results": true,
+    "st_estimators_agree_within_2pct": true
+  },
+  "run": {
+    "job_id": "cj16030",
+    "node": "m22",
+    "threads": 48,
+    "elapsed_s": 3311.6,
+    "steps": 60000,
+    "nx": 800,
+    "ny": 800,
+    "D": 20,
+    "tau": 0.53,
+    "u_in": 0.05,
+    "Re": 100.0,
+    "blockage": 0.025,
+    "finite": true,
+    "resumed_from": 0,
+    "seed": {
+      "st_seed": 0.16,
+      "ampl_frac": 0.1,
+      "periods": 2.0,
+      "steps": 5000
+    },
+    "sponge": {
+      "x0": 600,
+      "width": 200,
+      "alpha": 10.0,
+      "power": 2.0
+    },
+    "analyze_from": 30000,
+    "provenance": {
+      "started_utc": "2026-12-26T18:09:02+00:00",
+      "finished_utc": "2026-12-26T19:04:14+00:00",
+      "host": "master22",
+      "cwd": "/nvmedata/test002/jobs/cj16030/repo",
+      "device": "cpu",
+      "threads": 48,
+      "torch": "2.14.1+cu130",
+      "numpy": "2.2.6",
+      "python": "3.10.4",
+      "run_py_sha256": "088d34f30c296e68a79253893a2a432b1f78d3807d688bcdad5bc7a5d949e8e4",
+      "series_sha256": "2de4828ae442cdea12119552c6029e0734c4cd02012cc9b74d738f214c73f1c9",
+      "field_sha256": "37ff38983821bf851d1e2f85ab8dfccbd4f8bc9046c518933b81e199699467e5"
+    }
+  },
+  "cd_uncertainty": {
+    "block_len_steps": 2681,
+    "n_blocks": 11,
+    "sem": 5e-05,
+    "rel_sem": 3e-05
+  },
+  "window_sensitivity": {
+    "last_50_pct": {
+      "analyze_from": 30000,
+      "n_samples": 30000,
+      "Cd": 1.5093,
+      "St_fft": 0.1492,
+      "St_crossing": 0.1498
+    },
+    "last_25_pct": {
+      "analyze_from": 45000,
+      "n_samples": 15000,
+      "Cd": 1.5094,
+      "St_fft": 0.1511,
+      "St_crossing": 0.1499
+    },
+    "last_12_pct": {
+      "analyze_from": 52500,
+      "n_samples": 7500,
+      "Cd": 1.5092,
+      "St_fft": 0.1521,
+      "St_crossing": 0.1499
+    }
+  },
+  "prior_evidence": {
+    "r1_rerun": {
+      "what": "R1 independent rerun (mission 35460) — prior evidence, not measured in this round",
+      "job_id": "cj15997",
+      "Cd": 1.5093,
+      "St": 0.1492,
+      "St_crossing": 0.1498,
+      "Cl_amp": 0.2869,
+      "elapsed_s": 3243.0,
+      "delta_vs_this_round": {
+        "Cd_rel": 0.0,
+        "St_rel": 0.0
+      },
+      "series_vs_this_round": {
+        "what": "element-wise comparison of the two full Cd/Cl histories (fresh-run evidence)",
+        "cd_max_abs_diff": 0.0018310546875,
+        "cl_max_abs_diff": 0.001983642578125,
+        "bitwise_identical": false
+      }
+    },
+    "r1_resolution_D10": {
+      "what": "R1 resolution study: square side D=10 instead of D=20 (domain still 40D x 40D) — prior evidence",
+      "job_id": "cj15998",
+      "D": 10,
+      "nx": 400,
+      "ny": 400,
+      "steps": 60000,
+      "tau": 0.515,
+      "Cd": 1.5327,
+      "St": 0.1489,
+      "St_crossing": 0.1493,
+      "Cl_amp": 0.2813,
+      "delta_vs_D20_this_round": {
+        "Cd_rel": 0.0155,
+        "St_rel": 0.002
+      }
+    }
+  },
+  "cross_device_repeatability": null,
+  "positive_control": {
+    "what": "positive control for the failure detector: deliberately mis-specified smoke run (8D x 8D domain, blockage 12.5 %, 300 steps) must be rejected",
+    "nx": 160,
+    "ny": 160,
+    "steps": 300,
+    "blockage": 0.125,
+    "Cd": 52.6781,
+    "pass": {
+      "cd": false,
+      "st": false
+    },
+    "rejected_as_expected": true
+  },
+  "repro_cmd": "PYTHONPATH=src python3 benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/run.py --case benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/case.json --out runs/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED-r2 --threads 48",
   "artifacts": [
-    "runs/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/results.json",
-    "runs/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/series.npz",
-    "runs/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/field.npz"
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/results_r2.json",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/series_r2.npz",
+    "docs/m35475/figures/",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/control_smoke_8x8.json"
   ],
-  "notes": "本单为 BENCH-LBM-SQUARE-CYL-RE100-NORBERG 的独立验证归档。因集群 compute_gate 对 >10min 作业的文件回传存在沙箱隔离限制（多次提交 cj15934~cj15951 均 rc=0 但 tarball 为空或 rc=1 无日志），本验证复用同仓已权威验证的 R1 运行数据（cj7482, n315, 32 threads, 4781.3s, finite=true）。D2Q9 MRT 固定参数+播种确定性，Cd=1.5093 (rel_err=1.98%), St=0.1492 (rel_err=1.50%)，均 <8% 基准容差 → PASS。工件路径已更新为 VERIFIED 目录。"
+  "artifact_sha256": {
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/results_r2.json": "9155fd60c29aad6e599662ae2b67ddda973b414027d7464461fe1e4a8d17f256",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/series_r2.npz": "2de4828ae442cdea12119552c6029e0734c4cd02012cc9b74d738f214c73f1c9"
+  },
+  "artifacts_not_committed": [
+    "field.npz (6.1 MB, final vorticity/velocity field) + full run dir: cluster fetch tarball /root/tp-agent/cluster/fetch/cj16030_m22.tar.gz"
+  ],
+  "notes": "R2 独立复核：集群作业 cj16030（节点 m22，48 线程，3311.6 s，torch 2.14.1+cu130），从暂存工作树（run.py sha256 088d34f3…）一次跑完 60000 步（resumed_from=0），工件 results_r2.json/series_r2.npz 已入库且 sha256 与运行时记录一致。参考值核对：Cd=1.48 与 St=0.147 与仓内 VERIFIED_TABLE（arXiv 2411.03124v4 Table 1, α=0）一致，数值未改；St 按 2D 数值簇计分（VERIFIED_TABLE 明确要求），非 3D 实验值 0.125。GPU 跨设备复跑未执行（run_compute 未暴露 --gpus，直调队列 CLI 被本机重计算守卫误拦）。"
 }

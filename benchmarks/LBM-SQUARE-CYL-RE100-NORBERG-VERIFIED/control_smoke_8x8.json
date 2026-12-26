@@ -1,0 +1,87 @@
+{
+  "case": "LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED",
+  "anchor": "BENCH-LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED",
+  "D": 20,
+  "nx": 160,
+  "ny": 160,
+  "steps": 300,
+  "domain_D": [
+    8.0,
+    8.0
+  ],
+  "blockage": 0.125,
+  "Re": 100.0,
+  "u_in": 0.05,
+  "nu_lb": 0.01,
+  "tau": 0.53,
+  "ma": 0.08660254037844388,
+  "collision": "MRT",
+  "lattice": "D2Q9",
+  "obstacle": {
+    "type": "square",
+    "x0": 150,
+    "y0": 70,
+    "side": 20
+  },
+  "sponge": {
+    "x0": -40,
+    "width": 200,
+    "alpha": 10.0,
+    "power": 2.0
+  },
+  "seed": {
+    "st_seed": 0.16,
+    "ampl_frac": 0.1,
+    "periods": 2.0,
+    "steps": 5000
+  },
+  "warmup_frac": 0.5,
+  "analyze_from": 150,
+  "cd": 52.6781,
+  "cd_std": 11.2128,
+  "cl_amp": 0.1851,
+  "n_shedding_periods_in_window": null,
+  "st": null,
+  "st_crossing": null,
+  "benchmark": {
+    "ref": {
+      "cd": 1.48,
+      "st": 0.147,
+      "source": "Norberg, C. (1993). Flow around rectangular cylinders: pressure forces and wake frequencies. Journal of Wind Engineering and Industrial Aerodynamics, 49(1-3), 187-196. DOI:10.1016/0167-6105(93)90014-f. Square cylinder Re=100, blockage ~2.5%."
+    },
+    "got": {
+      "cd": 52.6781,
+      "st": null
+    },
+    "err": {
+      "cd": 34.5933,
+      "st": null
+    },
+    "tol": {
+      "cd": 0.08,
+      "st": 0.08
+    },
+    "pass": {
+      "cd": false,
+      "st": false
+    }
+  },
+  "finite": true,
+  "elapsed_s": 2.7,
+  "resumed_from": 0,
+  "provenance": {
+    "started_utc": "2026-12-26T18:08:05+00:00",
+    "finished_utc": "2026-12-26T18:08:08+00:00",
+    "host": "ec6ae0b42a0c",
+    "cwd": "/root/tp-agent/work/m35475",
+    "device": "cpu",
+    "threads": 4,
+    "torch": "2.7.1",
+    "numpy": "2.4.6",
+    "python": "3.11.6",
+    "run_py_sha256": "088d34f30c296e68a79253893a2a432b1f78d3807d688bcdad5bc7a5d949e8e4",
+    "series_sha256": "4125cfdaa9ccaaac5ac32e8fcb029210e3354cf8392f4e3c234820cdded114a6",
+    "field_sha256": "c651d3ed1a1c978bbdd487bfb0c48cbe5e89300e1e44c1389b9e8e3b04d43025"
+  },
+  "note": "Positive control for the failure detector: deliberately mis-specified smoke run (8D x 8D domain => blockage 12.5 %, sponge covers the whole domain, 300 steps). It must be rejected; it is NOT the scored case."
+}
