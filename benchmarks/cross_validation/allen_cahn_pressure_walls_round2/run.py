@@ -26,14 +26,13 @@ Two references are used for the layered case:
   interpolation (``rho`` linear in phi, ``omega = 1/(3 nu)`` linear in phi).
   This isolates solver/boundary error from the finite interface width ``W``.
 
-Run: python scripts/xval_pf_pressure_walls_r2.py [--quick]
+Run: python benchmarks/cross_validation/allen_cahn_pressure_walls_round2/run.py [--quick]
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import math
 import pathlib
 import sys
 import time
@@ -41,7 +40,7 @@ import time
 import numpy as np
 import torch
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3] / "src"))
 
 from tensorlbm.phasefield import pf_pressure_evolution as M  # noqa: E402
 

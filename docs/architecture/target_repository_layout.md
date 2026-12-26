@@ -650,6 +650,11 @@ The [historical import restoration ledger](migrations/restore-historical-import-
 
 The [concurrent XVAL evidence ledger](migrations/concurrent-xval-evidence-2026-12-02.json) archives the exact earlier NEBB and wetting evidence, registers the later evidence at its existing paths, and records the fresh CPU cavity baseline failure.
 
+The [Allen–Cahn pressure-driver ledger](migrations/allen-cahn-pressure-drivers-2026-12-27.json)
+places the periodic and wall-boundary replay commands with their formal cases,
+retains the published report URLs, and reproduces all 14 structural checks
+from the archived extraction. Scientific acceptance remains unevaluated.
+
 The [Allen–Cahn pressure-evolution placement ledger](migrations/allen-cahn-pressure-evolution-placement-2026-12-02.json) moves all three root XVAL files beside their case and retains the runnable command and report URL.
 
 The [m31561 papers and IBB evidence ledger](migrations/m31561-papers-and-ibb-evidence-2026-12-12.json) relocates the three creeping-sphere tools by case and restores the original IBB V5 receipts at their stable paths. The original creeping-sphere three-grid output is absent.

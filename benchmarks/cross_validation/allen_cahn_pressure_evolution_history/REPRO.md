@@ -4,7 +4,7 @@
 
 ```bash
 cd <TensorLBM 工作树>
-PYTHONPATH=src python3 scripts/xval_m18194_pf_pressure_evolution.py
+PYTHONPATH=src python3 benchmarks/cross_validation/allen_cahn_pressure_evolution_history/run.py
 ```
 
 - 资源：12 workers 并行，wall ≈ 360 s（12 核）；单核 ≈ 30 min。

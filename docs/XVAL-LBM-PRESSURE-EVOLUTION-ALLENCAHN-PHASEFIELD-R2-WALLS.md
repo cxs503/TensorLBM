@@ -4,7 +4,7 @@
 **上游第 1 轮** m18194（周期核 + 结构核验 P1–P14，见 `docs/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD.md`）；
 该报告 ⑥-4 明确留白：**`Solid/Wall/EVelocity/WPressure` 节点类型未移植 ⇒ 无壁面算例**。本轮把这个欠账补上。
 **判据** <15%（owner 精度标准），目标 <3%｜**代码** `src/tensorlbm/phasefield/pf_pressure_evolution.py`（增量 ~150 行）
-**驱动** `scripts/xval_pf_pressure_walls_r2.py`（`--local` 走本机 <10 min 预算，`--subset`/全量走集群）
+**驱动** `benchmarks/cross_validation/allen_cahn_pressure_walls_round2/run.py`（`--local` 走本机 <10 min 预算，`--subset`/全量走集群）
 **工件** `outputs/xval_pf_walls_r2/{summary.json, fig1_layered_profiles.png, fig2_wall_bc_validations.png, fig3_error_summary.png}`
 **测试** `tests/test_phasefield_pf_pressure_evolution_walls.py`（9 passed，分两批运行：7 + 2）
 
@@ -119,13 +119,13 @@ diffuse-FD 重合，与 sharp-kin 明显分离（20.5%）。
 | 相质量守恒（含壁面） | 0 | 2.5e-13 | **是** |
 | **未跑（not_run，不作通过宣称）** | — | 密度比/黏性比矩阵其余两格（uniform、density_only）、网格扫描 ny=24/32/48、界面宽度扫描 W=2/3 | — |
 
-矩阵与扫描已写进 `scripts/xval_pf_pressure_walls_r2.py`（全量模式），本机 load15 ≈ 100 触发重计算门禁，
+矩阵与扫描已写进 `benchmarks/cross_validation/allen_cahn_pressure_walls_round2/run.py`（全量模式），本机 load15 ≈ 100 触发重计算门禁，
 已递交集群作业 **cj4706**（仍在排队，递交时位次 128），**未取回**，故本节按 not_run 记账。
 
 ## ⑦ 复现
 
 ```bash
-OMP_NUM_THREADS=6 python scripts/xval_pf_pressure_walls_r2.py --local     # 本机 <2 min，产出 summary.json + 3 图
+OMP_NUM_THREADS=6 python benchmarks/cross_validation/allen_cahn_pressure_walls_round2/run.py --local     # 本机 <2 min，产出 summary.json + 3 图
 python -m pytest tests/test_phasefield_pf_pressure_evolution_walls.py -q   # 9 passed（约 2 min）
-python scripts/xval_pf_pressure_walls_r2.py                                 # 全量：4 格矩阵 + 网格/宽度扫描 + C5
+python benchmarks/cross_validation/allen_cahn_pressure_walls_round2/run.py                                 # 全量：4 格矩阵 + 网格/宽度扫描 + C5
 ```

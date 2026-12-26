@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "base_main": "e406ffdc2858807ccc24f4cda2ed537d86483cb1",
+  "base_main_tree": "b78d3001c43b7785ea48eb764fba4358b97a7f31",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 207,
+  "scripts_tracked_files_after": 205,
+  "entries": [
+    {
+      "old_path": "scripts/xval_m18194_pf_pressure_evolution.py",
+      "new_path": "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/run.py",
+      "original_git_blob": "29a02dd01b370265581d82e1cf57cde1d3f4b722",
+      "original": {
+        "sha256": "2df1c30d5ce1ad38d24ea820763797aa77e617360d4d6ab7159f67b03aa0b7ae",
+        "size_bytes": 33408
+      },
+      "candidate_git_blob": "3876c0e79444b64c3a924456bb4b5edab4598dd9",
+      "candidate": {
+        "sha256": "dd4a13e50c5ac89e7f51c7ad3f8639cf35ce19f6da80ed1065fc9e71117cd2d7",
+        "size_bytes": 33436
+      },
+      "git_mode": "100644",
+      "old_url": "https://github.com/cxs503/TensorLBM/blob/e406ffdc2858807ccc24f4cda2ed537d86483cb1/scripts/xval_m18194_pf_pressure_evolution.py",
+      "unchanged_callable_asts": 13
+    },
+    {
+      "old_path": "scripts/xval_pf_pressure_walls_r2.py",
+      "new_path": "benchmarks/cross_validation/allen_cahn_pressure_walls_round2/run.py",
+      "original_git_blob": "d08100ab3c9a360f55b446c229c1bd856f81bffe",
+      "original": {
+        "sha256": "6153458fa5180ab4f7497af751fc6d089c5f5358a2ff2805652b9b804bf304c2",
+        "size_bytes": 20860
+      },
+      "candidate_git_blob": "4a5b0531157ccac7d1fda6b020108ecf2448932f",
+      "candidate": {
+        "sha256": "7b053adeec6e7b78a56a1e3c0d929f9c45ef405cea8ee8512a184b79f4893f04",
+        "size_bytes": 20879
+      },
+      "git_mode": "100644",
+      "old_url": "https://github.com/cxs503/TensorLBM/blob/e406ffdc2858807ccc24f4cda2ed537d86483cb1/scripts/xval_pf_pressure_walls_r2.py",
+      "unchanged_callable_asts": 14
+    }
+  ],
+  "updated_consumers": {
+    "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/REPRO.md": {
+      "original": {
+        "sha256": "dd90dcf6230e58b8a6869956a7ffed41cd68887eac2a5064fa5796e45e92e64d",
+        "size_bytes": 1714
+      },
+      "candidate": {
+        "sha256": "657e24d3832b8f0dc525a5b7a864baecd57a0d6708e5b64508df82b2b34fd700",
+        "size_bytes": 1742
+      }
+    },
+    "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/benchmark_case.json": {
+      "original": {
+        "sha256": "bf8a69c0d11c81dc847719aad838f4d90631e3a9f4a46ffce6bb367983d865e6",
+        "size_bytes": 1128
+      },
+      "candidate": {
+        "sha256": "0b87c6b818f8b7a7a438d84c36c0cf8de557412aa446b0fc781e89147ef0e066",
+        "size_bytes": 1156
+      }
+    },
+    "benchmarks/cross_validation/allen_cahn_pressure_walls_round2/benchmark_case.json": {
+      "original": {
+        "sha256": "7f9ed01c1e64e11f6f28357e4099dd2c5dcc7b621baacd462235851af2dc6925",
+        "size_bytes": 1255
+      },
+      "candidate": {
+        "sha256": "f5550cd939a75418ace6e80b087c89c1b254235089d107d6f2aec59a07d47c2a",
+        "size_bytes": 1317
+      }
+    },
+    "docs/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD.md": {
+      "original": {
+        "sha256": "35b0b2be45e81e453aef07364c1d05cf445019836396b84b182c80ab9c9fef70",
+        "size_bytes": 11749
+      },
+      "candidate": {
+        "sha256": "efc7abb07981d4a7018b0bdde864f449fd9655f801c72ae99254c4e4a9251cbd",
+        "size_bytes": 11777
+      }
+    },
+    "docs/XVAL-LBM-PRESSURE-EVOLUTION-ALLENCAHN-PHASEFIELD-R2-WALLS.md": {
+      "original": {
+        "sha256": "1866d021b8d0d88b8c270375941d56b78f173b85d566960148b1f9ff0940e0fc",
+        "size_bytes": 10625
+      },
+      "candidate": {
+        "sha256": "3f9bbfda0a1f2fdbca1e6af011c29eedf003b9974443cd58b68f1cda27a4991e",
+        "size_bytes": 10749
+      }
+    },
+    "docs/m29176/REPORT.md": {
+      "original": {
+        "sha256": "8700f649e2bb11b9381c30d61ea9ff33af57f9c712fab7db331539957ec634ae",
+        "size_bytes": 8623
+      },
+      "candidate": {
+        "sha256": "679fee596e387590dc648cc19c21d534e2fa028c57de6be90111404ff1953bfe",
+        "size_bytes": 8651
+      }
+    }
+  },
+  "unchanged_inputs_and_evidence": {
+    "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/oss_extract_m18194.json": {
+      "sha256": "9932dbbb6131edca4eb4c7dfbeb48a4f25ed5f59d108ed93d79573039b3dfe6a",
+      "size_bytes": 5628
+    },
+    "benchmarks/cross_validation/allen_cahn_pressure_evolution_history/predeclared_m29176.json": {
+      "sha256": "1a2e905efc91a3ba530d6cf73b20f912969c91323258e5656f21bd7c08bfc3fd",
+      "size_bytes": 1885
+    },
+    "benchmarks/cross_validation/allen_cahn_pressure_walls_round2/evidence/summary.json": {
+      "sha256": "e9fa87006b890c6a7dae7153b649bf78506838cf6de566f32614eba9aac1c29e",
+      "size_bytes": 8174
+    },
+    "src/tensorlbm/phasefield/pf_pressure_evolution.py": {
+      "sha256": "08952fb5ccbbac4489c6a21f505f82be9c666a80e9223121b3020a62fca1c45f",
+      "size_bytes": 32170
+    },
+    "docs/assets/allen-cahn-pressure-walls-round2/fig1_layered_profiles.png": {
+      "sha256": "f411501ad9461229f65bdb205d61d4d2653366292d2328b6364ede8776c7db68",
+      "size_bytes": 61589
+    },
+    "docs/assets/allen-cahn-pressure-walls-round2/fig2_wall_bc_validations.png": {
+      "sha256": "a13b942e76c1586589d52e9ed1dc5e6926fec65ef0951fe97c07435788401c30",
+      "size_bytes": 57904
+    },
+    "docs/assets/allen-cahn-pressure-walls-round2/fig3_error_summary.png": {
+      "sha256": "f7531422b08bd5fb95c4b159db27dd2de8eaec4e0bea443d82974f89077aaeb7",
+      "size_bytes": 38674
+    }
+  },
+  "compatibility": {
+    "active_commands": [
+      "python benchmarks/cross_validation/allen_cahn_pressure_evolution_history/run.py --quick",
+      "python benchmarks/cross_validation/allen_cahn_pressure_walls_round2/run.py --local"
+    ],
+    "dependencies": [
+      "Python",
+      "PyTorch",
+      "NumPy",
+      "Matplotlib for figure output",
+      "src/tensorlbm/phasefield/pf_pressure_evolution.py"
+    ],
+    "external_source": "Round 1 accepts the original optional TCLB_ROOT checkout or uses the tracked m18194 extraction.",
+    "output_locations": [
+      "artifacts/xval_m18194 relative to the checkout",
+      "outputs/xval_pf_walls_r2 relative to the invocation directory"
+    ],
+    "historical_references": "Frozen checkout, predeclared inputs, historical reports and source docstring preserve old commands as provenance. The exact former scripts are linked above.",
+    "retained_roots": {
+      "app": "Published product and deployment compatibility.",
+      "models": "SUBOFF checkpoint still needs original-data inference and consumer compatibility.",
+      "scripts": "Remaining shared and case-specific commands need compatibility review."
+    }
+  },
+  "verification": {
+    "cli": "Both original and relocated help outputs match from outside the checkout with a normalized program name.",
+    "structural_replay": "Round 1 returned 14 identical checks against the tracked m18194 extraction on CPU. All 14 passed.",
+    "structural_checks_sha256": "d023380f2f903e5fba236924b2a20286645312c758d20ac24504f9bf90c5391d",
+    "scope": "No live TCLB extraction or numerical campaign replay was performed."
+  },
+  "scientific_acceptance": "not_evaluated"
+}
