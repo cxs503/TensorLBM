@@ -1,0 +1,52 @@
+g1-nl16: NL=16 shape=[112, 32, 32] cells=114688 dtype=fp64 coll=trt dsm=True At=0.5 Re=5000.0 seed=20261220 steps=1200 wall=69.4s mlups=1.9840 ms/step=57.81
+   mem: estimate=0.1152 GiB peak_alloc=0.0828 GiB peak_reserved=0.1055 GiB  gpu=NVIDIA GeForce RTX 3090 cuda=13.0 torch=2.11.0+cu130
+   gates: health=True failures=[] max_ma=2.0360e-02 mass_rel_err=1.02e-13 phi=[-4.48e-08,1.000107] rho_min=0.333333
+   final t*=1.5: spike_z/w=1.57812 bubble_z/w=1.89062 width/w=0.25536 amp=2.93812 KE=1.0130e-06 c_dsm=2.2092e-02 nu_t_max=4.393e-05
+   c_dsm range [0.000e+00, 2.209e-02]  KE max 1.0130e-06 at t*=1.5
+   mode growth rate per t*: 1.3823 (t* 0.5-1.0), 1.5386 (t* 1.0-1.5); amp(0.5)=0.6820
+   t*=0.50 spike=1.7344 bubble=1.7656 width=0.1351 amp=0.6820 KE=2.510e-08 c_dsm=3.887e-03
+   t*=1.00 spike=1.6719 bubble=1.8281 width=0.1615 amp=1.3613 KE=1.861e-07 c_dsm=8.662e-03
+   t*=1.50 spike=1.5781 bubble=1.8906 width=0.2554 amp=2.9381 KE=1.013e-06 c_dsm=2.209e-02
+g1-nl25: NL=25 shape=[175, 50, 50] cells=437500 dtype=fp64 coll=trt dsm=True At=0.5 Re=5000.0 seed=20261220 steps=1875 wall=166.9s mlups=4.9138 ms/step=89.04
+   mem: estimate=0.4128 GiB peak_alloc=0.2771 GiB peak_reserved=0.3105 GiB  gpu=NVIDIA GeForce RTX 3090 cuda=13.0 torch=2.11.0+cu130
+   gates: health=True failures=[] max_ma=2.4879e-02 mass_rel_err=1.58e-13 phi=[-1.98e-07,1.000142] rho_min=0.333333
+   final t*=1.5: spike_z/w=1.55000 bubble_z/w=1.93000 width/w=0.25657 amp=5.14761 KE=1.3259e-06 c_dsm=3.2299e-02 nu_t_max=6.423e-05
+   c_dsm range [0.000e+00, 3.230e-02]  KE max 1.3259e-06 at t*=1.5
+   mode growth rate per t*: 1.4780 (t* 0.5-1.0), 1.6081 (t* 1.0-1.5); amp(0.5)=1.1002
+   t*=0.50 spike=1.7100 bubble=1.7900 width=0.0951 amp=1.1002 KE=2.927e-08 c_dsm=6.108e-03
+   t*=1.00 spike=1.6700 bubble=1.8300 width=0.1344 amp=2.3036 KE=2.295e-07 c_dsm=1.663e-02
+   t*=1.50 spike=1.5500 bubble=1.9300 width=0.2566 amp=5.1476 KE=1.326e-06 c_dsm=3.230e-02
+g1-nl50: NL=50 shape=[350, 100, 100] cells=3500000 dtype=fp64 coll=trt dsm=True At=0.5 Re=5000.0 seed=20261220 steps=3750 wall=983.6s mlups=13.3440 ms/step=262.29
+   mem: estimate=3.1114 GiB peak_alloc=2.0387 GiB peak_reserved=2.2148 GiB  gpu=NVIDIA GeForce RTX 3090 cuda=13.0 torch=2.11.0+cu130
+   gates: health=True failures=[] max_ma=2.9425e-02 mass_rel_err=3.17e-13 phi=[-5.76e-07,1.000169] rho_min=0.333333
+   final t*=1.5: spike_z/w=1.51500 bubble_z/w=1.93500 width/w=0.26426 amp=11.18043 KE=1.6264e-06 c_dsm=3.3641e-02 nu_t_max=7.225e-05
+   c_dsm range [0.000e+00, 3.542e-02]  KE max 1.6264e-06 at t*=1.5
+   mode growth rate per t*: 1.5513 (t* 0.5-1.0), 1.6507 (t* 1.0-1.5); amp(0.5)=2.2550
+   t*=0.50 spike=1.7150 bubble=1.7950 width=0.0656 amp=2.2550 KE=3.336e-08 c_dsm=9.256e-03
+   t*=1.00 spike=1.6550 bubble=1.8350 width=0.1199 amp=4.8979 KE=2.725e-07 c_dsm=2.883e-02
+   t*=1.50 spike=1.5150 bubble=1.9350 width=0.2643 amp=11.1804 KE=1.626e-06 c_dsm=3.364e-02
+g1-nl50-fp32: NL=50 shape=[350, 100, 100] cells=3500000 dtype=fp32 coll=trt dsm=True At=0.5 Re=5000.0 seed=20261220 steps=3750 wall=655.6s mlups=20.0206 ms/step=174.82
+   mem: estimate=1.5557 GiB peak_alloc=1.0278 GiB peak_reserved=1.1289 GiB  gpu=NVIDIA GeForce RTX 3090 cuda=13.0 torch=2.11.0+cu130
+   gates: health=True failures=[] max_ma=2.9420e-02 mass_rel_err=8.40e-05 phi=[-5.75e-07,1.000264] rho_min=0.333333
+   final t*=1.5: spike_z/w=1.51500 bubble_z/w=1.93500 width/w=0.26380 amp=11.17982 KE=1.6263e-06 c_dsm=3.3648e-02 nu_t_max=7.225e-05
+   c_dsm range [0.000e+00, 3.543e-02]  KE max 1.6263e-06 at t*=1.5
+   mode growth rate per t*: 1.5512 (t* 0.5-1.0), 1.6507 (t* 1.0-1.5); amp(0.5)=2.2550
+   t*=0.50 spike=1.7150 bubble=1.7950 width=0.0654 amp=2.2550 KE=3.336e-08 c_dsm=9.257e-03
+   t*=1.00 spike=1.6550 bubble=1.8350 width=0.1196 amp=4.8977 KE=2.725e-07 c_dsm=2.883e-02
+   t*=1.50 spike=1.5150 bubble=1.9350 width=0.2638 amp=11.1798 KE=1.626e-06 c_dsm=3.365e-02
+g2-nl100-fp32: NL=100 shape=[700, 200, 200] cells=28000000 dtype=fp32 coll=trt dsm=True At=0.5 Re=5000.0 seed=20261220 steps=4600 wall=4655.2s mlups=27.6681 ms/step=1011.99
+   mem: estimate=12.0640 GiB peak_alloc=7.9289 GiB peak_reserved=8.7031 GiB  gpu=NVIDIA GeForce RTX 3090 cuda=13.0 torch=2.11.0+cu130
+   gates: health=False failures=['mass@4600'] max_ma=9.9458e-03 mass_rel_err=1.01e-04 phi=[-1.57e-09,1.000167] rho_min=0.333333
+   final t*=0.92: spike_z/w=1.66250 bubble_z/w=1.83250 width/w=0.10185 amp=8.75411 KE=2.1469e-07 c_dsm=3.3415e-02 nu_t_max=2.144e-05
+   c_dsm range [0.000e+00, 3.342e-02]  KE max 2.1469e-07 at t*=0.92
+   t*=0.50 spike=1.7075 bubble=1.7925 width=0.0556 amp=4.5547 KE=3.530e-08 c_dsm=1.267e-02
+== FP check g1-nl50-fp32 (fp32) vs g1-nl50 (fp64), common samples=76, tol=1%
+   final steps 3750 vs 3750
+   spike_z_over_w       max_hist_rel=0.000e+00 @step 3750  final_rel=0.000e+00 (final 1.515000e+00 vs 1.515000e+00)  init_absdiff=0.00e+00  PASS
+   bubble_z_over_w      max_hist_rel=0.000e+00 @step 3750  final_rel=0.000e+00 (final 1.935000e+00 vs 1.935000e+00)  init_absdiff=0.00e+00  PASS
+   mixing_width_over_w  max_hist_rel=2.856e-03 @step 1900  final_rel=1.756e-03 (final 2.638007e-01 vs 2.642638e-01)  init_absdiff=4.50e-09  PASS
+   mode_amplitude       max_hist_rel=5.468e-05 @step 3750  final_rel=5.468e-05 (final 1.117982e+01 vs 1.118043e+01)  init_absdiff=3.22e-06  PASS
+   kinetic              max_hist_rel=1.087e-04 @step 3750  final_rel=1.087e-04 (final 1.626272e-06 vs 1.626449e-06)  init_absdiff=2.99e-20  PASS
+   overall: PASS
+   gates: g1-nl50-fp32 health=True mass=8.40e-05 ma=2.942e-02 | g1-nl50 health=True mass=3.17e-13 ma=2.942e-02
+   cost: g1-nl50-fp32 wall=655.6s peak=1.028 GiB | g1-nl50 wall=983.6s peak=2.039 GiB

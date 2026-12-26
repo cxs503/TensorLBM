@@ -1,0 +1,38 @@
+{
+  "repo": "cxs503/TensorLBM",
+  "commit": "7b3d8631c5f1814f288dcb0e7987308c9ab0836a",
+  "source_tarball_sha256": "a537724afbb52cad28b81d15b53b7c4b53940d8c98ad1f36047c622f73523247",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu130",
+  "cuda_runtime": "13.0",
+  "cudnn": 91900,
+  "triton": "3.6.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "os": "",
+  "kernel": "6.8.0-147-generic",
+  "cpu": {
+    "rc": 0,
+    "out": "CPU(s):                                  24\nModel name:                              Intel(R) Xeon(R) Silver 4214R CPU @ 2.40GHz\nThread(s) per core:                      2\nSocket(s):                               1\nCPU(s) scaling MHz:                      56%",
+    "err": ""
+  },
+  "ram": "MemTotal:       32473468 kB",
+  "data_volume": "/dev/sdb         15T  755G   13T   6% /data",
+  "gpu": {
+    "visible_devices": 1,
+    "name": "NVIDIA GeForce RTX 3090",
+    "capability": [
+      8,
+      6
+    ],
+    "total_memory_gib": 23.561,
+    "cudnn_available": true,
+    "matmul_tf32_allowed": false
+  },
+  "nvidia_smi": {
+    "rc": 18,
+    "out": "Failed to initialize NVML: Driver/library version mismatch\nNVML library version: 595.112",
+    "err": ""
+  }
+}

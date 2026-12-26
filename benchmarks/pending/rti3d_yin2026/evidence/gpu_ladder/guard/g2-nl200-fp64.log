@@ -1,0 +1,5 @@
+$ python benchmarks/pending/rti3d_yin2026/run_cac.py ... --nl 200-fp64 (see scripts/g2.sh or scripts/post_gpu.sh); exit code recorded in logs/rti_g2.log
+memory planning estimate=189.97 GiB, device free=23.29 GiB
+Traceback (most recent call last):
+RuntimeError: planning estimate exceeds 80% of currently free GPU RAM; reduce grid/tile or use larger GPU
+wall: bash_time_s=2.047

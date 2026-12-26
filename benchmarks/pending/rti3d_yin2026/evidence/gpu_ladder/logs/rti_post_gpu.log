@@ -1,0 +1,12 @@
+=== g0-fp32 preflight start 2026-12-26T03:26:40Z
+=== g0-fp32 preflight rc=2 end 2026-12-26T03:27:54Z
+mrt5000_b.05 ['runner failed or health gate', 'exit 2']
+=== g2-nl200-fp32 start 2026-12-26T03:27:54Z
+=== g2-nl200-fp32 rc=1 end 2026-12-26T03:27:56Z bash_time_s=2.038
+    raise RuntimeError(
+RuntimeError: planning estimate exceeds 80% of currently free GPU RAM; reduce grid/tile or use larger GPU
+=== g2-nl200-fp64 start 2026-12-26T03:27:56Z
+=== g2-nl200-fp64 rc=1 end 2026-12-26T03:27:58Z bash_time_s=2.047
+    raise RuntimeError(
+RuntimeError: planning estimate exceeds 80% of currently free GPU RAM; reduce grid/tile or use larger GPU
+POST_GPU_DONE

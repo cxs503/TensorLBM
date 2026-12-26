@@ -1,0 +1,41 @@
+== G0 start 2026-12-25T23:27:45Z
+== commit
+7b3d8631c5f1814f288dcb0e7987308c9ab0836a
+(status end)
+== env
+/data/adnum_cuda/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+python 3.12.3
+torch 2.11.0+cu130 cuda 13.0 cudnn 91900
+device NVIDIA GeForce RTX 3090 (8, 6)
+mem free/total GiB 23.29 23.56
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+nvidia-smi rc=18
+== pytest
+............                                                             [100%]
+=============================== warnings summary ===============================
+../../venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1636
+  /data/adnum_cuda/venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: timeout_func_only
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+(fastapi absent): 6 files: test_apps_api.py, test_data_catalog_api.py, test_demo_mount.py, test_drag_echo_api.py, test_drag_surrogate_api.py, test_general_sim_d3q27.py
+12 passed, 1 warning in 4.07s
+pytest rc=0
+== preflight fp64
+preflight rc=0
+preflight_pass True scientific_verified False
+flat issues= [] steps= 300 max_ma= 8.874879874386521e-07 health= True
+stable issues= [] steps= 300 max_ma= 2.6867192307054553e-06 health= True
+linear100 issues= [] steps= 600 max_ma= 0.006880541359721169 health= True
+linear500g0 issues= [] steps= 600 max_ma= 0.0003006055590530735 health= True
+linear5000dsm issues= [] steps= 600 max_ma= 0.011613923607262005 health= True
+mrt5000_b.05 issues= [] steps= 600 max_ma= 0.011607773586336398 health= True
+drop6 issues= [] steps= 300 max_ma= 7.14602361113846e-05 health= True
+drop8 issues= [] steps= 300 max_ma= 7.536505798165212e-05 health= True
+drop10 issues= [] steps= 300 max_ma= 7.964248755481833e-05 health= True
+== G0 end 2026-12-25T23:29:24Z
+G0_DONE

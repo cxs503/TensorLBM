@@ -1,0 +1,39 @@
+{
+  "model": "CAC/HCH comparison (NOT Shan-Chen)",
+  "config": {
+    "nl": 100,
+    "atwood": 0.5,
+    "re": 5000.0,
+    "u_star": 0.04,
+    "weber": 1000.0,
+    "mobility": 0.05,
+    "width": 4.0,
+    "amplitude_fraction": 0.015625,
+    "seed": 20261220,
+    "perturbation": "mode",
+    "noise": 0.01,
+    "gravity_factor": 1.0,
+    "stable_layers": false,
+    "horizontal_walls": false,
+    "collision": "trt",
+    "mrt_blend": 0.05,
+    "dsm": true,
+    "eta": 0.5,
+    "odd_rate": 1.0,
+    "tile_z": 8,
+    "viscosity_ratio": 1.0,
+    "p0": 0.01
+  },
+  "shape": [
+    700,
+    200,
+    200
+  ],
+  "dtype": "fp32",
+  "case": "linear",
+  "droplet_radius": null,
+  "sigma_target": 0.00032,
+  "sigma_model": 0.00034635933048741415,
+  "torch": "2.11.0+cu130",
+  "memory_estimate_bytes": 12953600000
+}

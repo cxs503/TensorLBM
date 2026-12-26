@@ -1,0 +1,156 @@
+/data/adnum_cuda/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+memory planning estimate=0.41 GiB, device free=23.29 GiB
+0 Ma 3.7775e-18 Mass 0 amp 0.7812500043971162 sigma err None
+25 Ma 0.000101207 Mass 1.11e-15 amp 0.7809526872228687 sigma err None
+50 Ma 0.000213152 Mass 2.66e-15 amp 0.7826015545580102 sigma err None
+75 Ma 0.000320569 Mass 4.55e-15 amp 0.7851005305908061 sigma err None
+100 Ma 0.000422929 Mass 6.66e-15 amp 0.7884251004605803 sigma err None
+125 Ma 0.000532046 Mass 8.77e-15 amp 0.7928918840479954 sigma err None
+150 Ma 0.000638263 Mass 1.09e-14 amp 0.7981961860232277 sigma err None
+175 Ma 0.000744796 Mass 1.3e-14 amp 0.8044539065415576 sigma err None
+200 Ma 0.00085439 Mass 1.52e-14 amp 0.811825837378054 sigma err None
+225 Ma 0.000962461 Mass 1.74e-14 amp 0.820052629582554 sigma err None
+250 Ma 0.00107836 Mass 1.94e-14 amp 0.8293378963046657 sigma err None
+275 Ma 0.00120578 Mass 2.15e-14 amp 0.8396931045358981 sigma err None
+300 Ma 0.00129806 Mass 2.36e-14 amp 0.8509889274586091 sigma err None
+325 Ma 0.00141402 Mass 2.58e-14 amp 0.8633609167000247 sigma err None
+350 Ma 0.00154548 Mass 2.81e-14 amp 0.8768673391347906 sigma err None
+375 Ma 0.00165424 Mass 3.02e-14 amp 0.8912933940487152 sigma err None
+400 Ma 0.0017834 Mass 3.23e-14 amp 0.9069848562446805 sigma err None
+425 Ma 0.00190789 Mass 3.44e-14 amp 0.9236564900787515 sigma err None
+450 Ma 0.00203251 Mass 3.66e-14 amp 0.941544660143419 sigma err None
+475 Ma 0.00216944 Mass 3.87e-14 amp 0.9605283644143779 sigma err None
+500 Ma 0.00229062 Mass 4.1e-14 amp 0.9807376891431474 sigma err None
+525 Ma 0.00243134 Mass 4.31e-14 amp 1.002115201614347 sigma err None
+550 Ma 0.00257803 Mass 4.51e-14 amp 1.0247095190638749 sigma err None
+575 Ma 0.00272508 Mass 4.74e-14 amp 1.0486380913566973 sigma err None
+600 Ma 0.00285802 Mass 4.95e-14 amp 1.073725164522912 sigma err None
+625 Ma 0.00301218 Mass 5.16e-14 amp 1.1002006433279894 sigma err None
+650 Ma 0.00317427 Mass 5.37e-14 amp 1.1280445023504284 sigma err None
+675 Ma 0.00332562 Mass 5.58e-14 amp 1.1570972368040462 sigma err None
+700 Ma 0.00350695 Mass 5.8e-14 amp 1.1877972986989545 sigma err None
+725 Ma 0.0036798 Mass 6.02e-14 amp 1.2197341101123826 sigma err None
+750 Ma 0.00386993 Mass 6.23e-14 amp 1.2532243210345242 sigma err None
+775 Ma 0.00405549 Mass 6.44e-14 amp 1.2882765071360858 sigma err None
+800 Ma 0.0042382 Mass 6.65e-14 amp 1.324780300956336 sigma err None
+825 Ma 0.00444767 Mass 6.86e-14 amp 1.3629180610804523 sigma err None
+850 Ma 0.00466102 Mass 7.08e-14 amp 1.4027946423287387 sigma err None
+875 Ma 0.00487394 Mass 7.29e-14 amp 1.4441451203693887 sigma err None
+900 Ma 0.00507304 Mass 7.51e-14 amp 1.4874441277848252 sigma err None
+925 Ma 0.00531544 Mass 7.72e-14 amp 1.5324177259848275 sigma err None
+950 Ma 0.00553575 Mass 7.93e-14 amp 1.5791483578316736 sigma err None
+975 Ma 0.00576553 Mass 8.14e-14 amp 1.6279562204010485 sigma err None
+1000 Ma 0.00600763 Mass 8.36e-14 amp 1.6784998598458238 sigma err None
+1025 Ma 0.00627732 Mass 8.58e-14 amp 1.7310934405166074 sigma err None
+1050 Ma 0.00657487 Mass 8.78e-14 amp 1.7858548974497235 sigma err None
+1075 Ma 0.00685838 Mass 9e-14 amp 1.8424717241425796 sigma err None
+1100 Ma 0.00716111 Mass 9.21e-14 amp 1.9014733828687946 sigma err None
+1125 Ma 0.00746597 Mass 9.44e-14 amp 1.962569864993608 sigma err None
+1150 Ma 0.00777806 Mass 9.65e-14 amp 2.025943754135311 sigma err None
+1175 Ma 0.00809682 Mass 9.86e-14 amp 2.091704648533259 sigma err None
+1200 Ma 0.00841143 Mass 1.01e-13 amp 2.1598505597110953 sigma err None
+1225 Ma 0.00876818 Mass 1.03e-13 amp 2.230406403549821 sigma err None
+1250 Ma 0.00916002 Mass 1.05e-13 amp 2.3035988147562985 sigma err None
+1275 Ma 0.0095672 Mass 1.07e-13 amp 2.3792730594234093 sigma err None
+1300 Ma 0.00997201 Mass 1.09e-13 amp 2.4576756927385897 sigma err None
+1325 Ma 0.010382 Mass 1.11e-13 amp 2.5388080564277358 sigma err None
+1350 Ma 0.0107966 Mass 1.14e-13 amp 2.6227304562697817 sigma err None
+1375 Ma 0.0111837 Mass 1.16e-13 amp 2.7095217544745864 sigma err None
+1400 Ma 0.0116976 Mass 1.18e-13 amp 2.799271880809391 sigma err None
+1425 Ma 0.0122094 Mass 1.2e-13 amp 2.892024857524141 sigma err None
+1450 Ma 0.0127303 Mass 1.22e-13 amp 2.987834397093065 sigma err None
+1475 Ma 0.0132267 Mass 1.24e-13 amp 3.086826850856663 sigma err None
+1500 Ma 0.0137104 Mass 1.26e-13 amp 3.189057187375863 sigma err None
+1525 Ma 0.0143109 Mass 1.29e-13 amp 3.294458690645335 sigma err None
+1550 Ma 0.0149395 Mass 1.31e-13 amp 3.4034177721116103 sigma err None
+1575 Ma 0.0155553 Mass 1.33e-13 amp 3.5155503076613277 sigma err None
+1600 Ma 0.0161182 Mass 1.35e-13 amp 3.631297613253529 sigma err None
+1625 Ma 0.0167699 Mass 1.37e-13 amp 3.75058576564859 sigma err None
+1650 Ma 0.0175351 Mass 1.39e-13 amp 3.8733216854324244 sigma err None
+1675 Ma 0.0182297 Mass 1.41e-13 amp 3.9998522410209247 sigma err None
+1700 Ma 0.0188647 Mass 1.43e-13 amp 4.130017354244478 sigma err None
+1725 Ma 0.0196907 Mass 1.46e-13 amp 4.263825227496849 sigma err None
+1750 Ma 0.0205525 Mass 1.48e-13 amp 4.401565710928355 sigma err None
+1775 Ma 0.0212852 Mass 1.5e-13 amp 4.54297221701718 sigma err None
+1800 Ma 0.0221042 Mass 1.52e-13 amp 4.688275076917466 sigma err None
+1825 Ma 0.0231309 Mass 1.54e-13 amp 4.837541244374277 sigma err None
+1850 Ma 0.0239524 Mass 1.56e-13 amp 4.990575118486698 sigma err None
+1875 Ma 0.0248788 Mass 1.58e-13 amp 5.147607306576981 sigma err None
+{
+  "meta": {
+    "model": "CAC/HCH comparison (NOT Shan-Chen)",
+    "config": {
+      "nl": 25,
+      "atwood": 0.5,
+      "re": 5000.0,
+      "u_star": 0.04,
+      "weber": 1000.0,
+      "mobility": 0.05,
+      "width": 4.0,
+      "amplitude_fraction": 0.015625,
+      "seed": 20261220,
+      "perturbation": "mode",
+      "noise": 0.01,
+      "gravity_factor": 1.0,
+      "stable_layers": false,
+      "horizontal_walls": false,
+      "collision": "trt",
+      "mrt_blend": 0.05,
+      "dsm": true,
+      "eta": 0.5,
+      "odd_rate": 1.0,
+      "tile_z": 8,
+      "viscosity_ratio": 1.0,
+      "p0": 0.01
+    },
+    "shape": [
+      175,
+      50,
+      50
+    ],
+    "dtype": "fp64",
+    "case": "linear",
+    "droplet_radius": null,
+    "sigma_target": 8e-05,
+    "sigma_model": 8.658983262185354e-05,
+    "torch": "2.11.0+cu130",
+    "memory_estimate_bytes": 443200000
+  },
+  "requested_steps": 1875,
+  "actual_steps": 1875,
+  "samples": 76,
+  "failures": [],
+  "health_pass": true,
+  "scientific_verified": false,
+  "wall_seconds": 166.9408151609823,
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "cuda_version": "13.0",
+  "mlups_including_diagnostics_io": 4.91379234735955,
+  "gpu_peak_reserved": 333447168,
+  "gpu_peak_allocated": 297534464,
+  "max_ma": 0.02487883072584495,
+  "max_mass_error": 1.5842882561400984e-13,
+  "final": {
+    "step": 1875,
+    "t_star": 1.5,
+    "phase_mass": 218749.99999996534,
+    "phi_min": -1.982233419110111e-07,
+    "phi_max": 1.0001420630441893,
+    "rho_min": 0.3333332011844387,
+    "rho_max": 1.0000947086961263,
+    "ma_max": 0.02487883072584495,
+    "p_min": 0.007289325000380782,
+    "p_max": 0.010933353396833396,
+    "p_span": 0.0036440283964526135,
+    "c_dsm": 0.032299080740899266,
+    "nu_t_max": 6.423211089859928e-05,
+    "kinetic": 1.3258634884733523e-06,
+    "mode_amplitude": 5.147607306576981,
+    "spike_z_over_w": 1.5499999523162842,
+    "bubble_z_over_w": 1.9299999475479126,
+    "mixing_width_over_w": 0.2565680368183617,
+    "phase_mass_relative_error": 1.5842882561400984e-13
+  }
+}

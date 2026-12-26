@@ -1,0 +1,4 @@
+=== fp32 droplet receipts start 2026-12-26T03:39:39Z
+drop6 ['runner failed or health gate', 'exit 1']
+=== rc=2 end 2026-12-26T03:39:41Z
+DROP_DONE

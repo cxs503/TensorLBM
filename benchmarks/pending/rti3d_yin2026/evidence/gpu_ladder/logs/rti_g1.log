@@ -1,0 +1,18 @@
+=== G1 NL=16 fp64 start 2026-12-25T23:29:56Z free=
+=== G1 NL=16 fp64 rc=0 end 2026-12-25T23:31:07Z bash_time_s=71.767
+    "phase_mass_relative_error": 1.0202949596305189e-13
+  }
+}
+=== G1 NL=25 fp64 start 2026-12-25T23:31:07Z free=
+=== G1 NL=25 fp64 rc=0 end 2026-12-25T23:33:57Z bash_time_s=169.434
+    "phase_mass_relative_error": 1.5842882561400984e-13
+  }
+}
+=== G1 NL=50 fp64 start 2026-12-25T23:33:57Z free=
+=== G1 NL=50 fp64 rc=0 end 2026-12-25T23:50:23Z bash_time_s=986.009
+    "phase_mass_relative_error": 3.169686735304822e-13
+  }
+}
+=== G1 NL=50 fp32 comparison start 2026-12-25T23:50:23Z
+=== G1 NL=50 fp32 rc=0 end 2026-12-26T00:01:21Z bash_time_s=658.113
+G1_DONE

@@ -1,0 +1,90 @@
+/data/adnum_cuda/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+memory planning estimate=0.05 GiB, device free=23.29 GiB
+0 Ma 3.3904e-18 Mass 0 amp None sigma err -0.038751691193566806
+30 Ma 2.49861e-05 Mass 2.55e-15 amp None sigma err -0.02959859330714265
+60 Ma 1.59745e-05 Mass 5.11e-15 amp None sigma err -0.029773599899259873
+90 Ma 2.77622e-05 Mass 7.55e-15 amp None sigma err -0.008159526397024663
+120 Ma 3.8108e-05 Mass 1.03e-14 amp None sigma err 0.0049907967872324654
+150 Ma 4.36658e-05 Mass 1.29e-14 amp None sigma err 0.004591139332575933
+180 Ma 5.08787e-05 Mass 1.54e-14 amp None sigma err -0.017878701045884404
+210 Ma 5.8163e-05 Mass 1.82e-14 amp None sigma err -0.01400697049733135
+240 Ma 6.70453e-05 Mass 2.05e-14 amp None sigma err -0.0020953162760467547
+270 Ma 7.51671e-05 Mass 2.31e-14 amp None sigma err 0.0008392458752366494
+300 Ma 7.96425e-05 Mass 2.56e-14 amp None sigma err -0.003836827095358486
+{
+  "meta": {
+    "model": "CAC/HCH comparison (NOT Shan-Chen)",
+    "config": {
+      "nl": 8,
+      "atwood": 0.5,
+      "re": 12.8,
+      "u_star": 0.04,
+      "weber": 25.6,
+      "mobility": 0.05,
+      "width": 4.0,
+      "amplitude_fraction": 0.015625,
+      "seed": 20261220,
+      "perturbation": "flat",
+      "noise": 0.01,
+      "gravity_factor": 0,
+      "stable_layers": false,
+      "horizontal_walls": false,
+      "collision": "trt",
+      "mrt_blend": 0.05,
+      "dsm": false,
+      "eta": 0.5,
+      "odd_rate": 1.0,
+      "tile_z": 8,
+      "viscosity_ratio": 1.0,
+      "p0": 0.01
+    },
+    "shape": [
+      32,
+      32,
+      32
+    ],
+    "dtype": "fp64",
+    "case": "droplet",
+    "droplet_radius": 10.0,
+    "sigma_target": 0.001,
+    "sigma_model": 0.0010823729077731692,
+    "torch": "2.11.0+cu130",
+    "memory_estimate_bytes": 50331648
+  },
+  "requested_steps": 300,
+  "actual_steps": 300,
+  "samples": 11,
+  "failures": [],
+  "health_pass": true,
+  "scientific_verified": false,
+  "wall_seconds": 2.586939756758511,
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "cuda_version": "13.0",
+  "mlups_including_diagnostics_io": 3.8000111809011337,
+  "gpu_peak_reserved": 50331648,
+  "gpu_peak_allocated": 43066368,
+  "max_ma": 7.964248755481833e-05,
+  "max_mass_error": 2.5646151868841116e-14,
+  "final": {
+    "step": 300,
+    "t_star": 0.375,
+    "phase_mass": 4600.405828234789,
+    "phi_min": -1.1649209347061717e-09,
+    "phi_max": 0.999945375223708,
+    "rho_min": 0.3333333325567194,
+    "rho_max": 0.999963583482472,
+    "ma_max": 7.964248755481833e-05,
+    "p_min": 0.009999791871134565,
+    "p_max": 0.010204158481726453,
+    "p_span": 0.00020436661059188878,
+    "c_dsm": 0.0,
+    "nu_t_max": 0.0,
+    "kinetic": 4.817364768755814e-12,
+    "dp": 0.0001992326345809283,
+    "sigma_recovered": 0.0009961631729046416,
+    "sigma_relative_error": -0.003836827095358486,
+    "phase_mass_relative_error": 2.5646151868841116e-14
+  }
+}
