@@ -1,0 +1,33 @@
+{
+  "scope": "Float64 verification of the Krieger–Dougherty relative-viscosity closure at four frazil concentrations. This is a closure-only case with no LBM time integration, rheology coupling, or experimental validation.",
+  "criteria": {
+    "G1": "Relative error at all four concentrations is at most 0.1 against the independently evaluated closed form.",
+    "G2": "Relative error of the dilute Einstein slope is at most 0.001.",
+    "G3": "The zero-concentration relative viscosity is exactly one.",
+    "G4": "The negative and packed-limit concentrations raise FrazilRheologyError."
+  },
+  "source": [
+    "benchmarks/LBM-FRAZIL-KD-VERIFIED/run.py",
+    "src/tensorlbm/frazil_rheology.py"
+  ],
+  "config": [
+    "benchmarks/LBM-FRAZIL-KD-VERIFIED/case.json"
+  ],
+  "documentation": [
+    "benchmarks/LBM-FRAZIL-KD-VERIFIED/README.md"
+  ],
+  "reference_files": [],
+  "references": [
+    {
+      "title": "Krieger and Dougherty (1959), Transactions of the Society of Rheology 3(1), 137–152",
+      "source": "benchmarks/LBM-FRAZIL-KD-VERIFIED/case.json"
+    }
+  ],
+  "results": [
+    "benchmarks/LBM-FRAZIL-KD-VERIFIED/verdict.json"
+  ],
+  "evidence": [
+    "benchmarks/LBM-FRAZIL-KD-VERIFIED/audit.json",
+    "docs/report_35442.json"
+  ]
+}
