@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "base_main": "d2ba1f4f6fa5a9adc81b67643218d880ac832a43",
+  "base_main_tree": "2c3ac9de9ba989780371f29668565f3ff191da8e",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 203,
+  "scripts_tracked_files_after": 201,
+  "entries": [
+    {
+      "old_path": "scripts/render_bubble_dr_doc.py",
+      "new_path": "development/verification/in57_n02_bubble_drag/render_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "ba29a56d2f9dc77171b6dff8b7c8b769c1a3438d",
+      "original_sha256": "c44752c571b455c523dd54411b28ca9d32860b176adfe006a94e683091906bf1",
+      "original_size_bytes": 13368,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/d2ba1f4f6fa5a9adc81b67643218d880ac832a43/scripts/render_bubble_dr_doc.py",
+      "candidate_git_blob": "d352ff62b40b4f3d70fca2789cbf8676a55c1aa1",
+      "candidate_sha256": "be47c6b87647a877515784e0f238291f9adc01822baf0bea130dbd4da02ab387",
+      "published_report": "docs/IN57_N02_BUBBLE_DR.md",
+      "renderer_dependencies": [
+        "Python standard library",
+        "artifacts/bubble_dr_in57_n02/campaign.json"
+      ],
+      "upstream_reproduction_paths": [
+        "scripts/run_bubble3d_sweep.py",
+        "src/tensorlbm/bubble_dr/campaign.py",
+        "tests/test_bubble_dr.py"
+      ],
+      "compatibility_command": "python development/verification/in57_n02_bubble_drag/render_report.py --json artifacts/bubble_dr_in57_n02/campaign.json --out outputs/in57_n02/report.md"
+    },
+    {
+      "old_path": "scripts/render_n05_report.py",
+      "new_path": "development/verification/p153w1_n05_compressible_aero/render_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "58ecfce8ba32e0841cb5661aa89680b008143b0b",
+      "original_sha256": "05bf90be6847a763d625f84529c2723a06fe3512b531397e62b443d76a7ddc05",
+      "original_size_bytes": 15375,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/d2ba1f4f6fa5a9adc81b67643218d880ac832a43/scripts/render_n05_report.py",
+      "candidate_git_blob": "2def25dca971c5a208ca1195770c3acf368ce377",
+      "candidate_sha256": "5a14a7354178f024eeff47a432cf1aa1d3aec496d6a618b4d1dd848b6d656cca",
+      "published_report": "docs/P153W1_N05_COMPRESSIBLE_AERO.md",
+      "renderer_dependencies": [
+        "Python standard library",
+        "artifacts/compressible_aero/p153w1_n05/results.json",
+        "artifacts/compressible_aero/p153w1_n05/naca0012_2d.json"
+      ],
+      "upstream_reproduction_paths": [
+        "scripts/run_compressible_aero_verification.py",
+        "scripts/run_naca0012_kinetic_flux.py",
+        "tests/test_compressible_kinetic_flux.py"
+      ],
+      "compatibility_command": "python development/verification/p153w1_n05_compressible_aero/render_report.py --results artifacts/compressible_aero/p153w1_n05/results.json --naca artifacts/compressible_aero/p153w1_n05/naca0012_2d.json --out outputs/p153w1_n05/report.md"
+    }
+  ],
+  "preserved_input_sha256": {
+    "docs/IN57_N02_BUBBLE_DR.md": "f34b7bd4c620fc63ba71712299c89e6912997a398cd260302c54b90f03525faa",
+    "docs/P153W1_N05_COMPRESSIBLE_AERO.md": "34bc71d77d51d7b8cbf9a7917dbc822960c142e6ccf8c2ea305d0061e25a3d3e"
+  },
+  "compatibility": {
+    "old_path_scan": "At base_main each old renderer path appears only in the old renderer and its published report. Published documents retain their original bytes. Use compatibility_command for the current checkout or original_url for the historical command.",
+    "retained_roots": {
+      "app": "Published product and deployment compatibility.",
+      "models": "Published SUBOFF checkpoint until original-data inference and retrieval compatibility are verified.",
+      "scripts": "Active numerical runners, shared maintenance and published compatibility commands."
+    }
+  },
+  "verification": {
+    "static": "Rendering statements match the originals by Python AST after normalizing the report command and redundant f-string prefixes. Published reports match by SHA-256.",
+    "command_line": "Both renderers pass --help and reject missing input or a published output target, including a symlink to the published report, when invoked from outside the checkout.",
+    "missing_original_inputs": [
+      "artifacts/bubble_dr_in57_n02/campaign.json",
+      "artifacts/compressible_aero/p153w1_n05/results.json",
+      "artifacts/compressible_aero/p153w1_n05/naca0012_2d.json"
+    ],
+    "scope": "The original inputs are absent from the base tree. Historical reports were preserved without regenerating them. Solver and science replay were deferred for this migration."
+  },
+  "scientific_acceptance": "not_evaluated"
+}
