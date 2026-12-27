@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "base_main": "4bc8b6f45d1bcaee51359d8129e82956624f7570",
+  "base_main_tree": "2158602b23514104e7ecb2503de63b5f714e63ca",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 200,
+  "scripts_tracked_files_after": 199,
+  "entries": [
+    {
+      "old_path": "scripts/make_report.py",
+      "new_path": "development/verification/p16_n7_lng_wind_load/render_report.py",
+      "git_mode": "100644",
+      "original_git_blob": "454348a7848e5298f6a02bf0109fcffa551f1fc8",
+      "original_sha256": "9911a9bfbfe4c532df0069be0f826577c364aa6010f62262c5feae1dae40687c",
+      "original_size_bytes": 18401,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/4bc8b6f45d1bcaee51359d8129e82956624f7570/scripts/make_report.py",
+      "candidate_git_blob": "cec21c9e5f6dcc3b92dd78b95181b79b64590ce5",
+      "candidate_sha256": "4378995c962d2db318741e31f30a4ee2fef6c2b2573c67af0b2e03116938475d",
+      "upstream_runner": "scripts/build_wind_campaign.py",
+      "renderer_dependencies": {
+        "runtime": "Python standard library",
+        "required": [
+          "artifacts/p16n7/wind_load_table.json",
+          "artifacts/p16n7/campaign_summary.json"
+        ],
+        "optional": [
+          "artifacts/p16n7/platform_integration.json"
+        ]
+      },
+      "compatibility_command": "python development/verification/p16_n7_lng_wind_load/render_report.py --artifacts artifacts/p16n7 --out outputs/p16n7/report.md"
+    }
+  ],
+  "published_report": {
+    "path": "docs/P16_N7_LNG_WIND_LOAD.md",
+    "sha256": "4baea92fd9bc0ac70e518668b47e5005c572e11fee0ef5cc5bac0f6a688bc195",
+    "original_url": "https://github.com/cxs503/TensorLBM/blob/4bc8b6f45d1bcaee51359d8129e82956624f7570/docs/P16_N7_LNG_WIND_LOAD.md"
+  },
+  "verification": {
+    "references": "The former renderer path has no tracked textual references. The public report, campaign runner and the historical publisher remain in their established locations.",
+    "static": "All formatting helpers and the main report calculations and template match the original Python AST after excluding input/output code.",
+    "command_line": "Help, missing original inputs, direct and symlinked published output protection, and campaign-input overwrite protection passed from outside the checkout.",
+    "missing_original_inputs": [
+      "artifacts/p16n7/wind_load_table.json",
+      "artifacts/p16n7/campaign_summary.json",
+      "artifacts/p16n7/platform_integration.json"
+    ],
+    "scope": "The base tree lacks the original inputs. Campaign execution, historical report regeneration and any external publication were deferred."
+  },
+  "retained_roots": {
+    "app": "Released application and deployment paths.",
+    "models": "Original-input inference and public checkpoint compatibility.",
+    "scripts": "Active launchers, shared tools and published compatibility commands."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

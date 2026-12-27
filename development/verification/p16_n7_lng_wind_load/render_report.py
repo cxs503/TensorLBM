@@ -8,20 +8,21 @@ from ``figures/p16n7/`` and attached separately when the report is posted.
 
 from __future__ import annotations
 
+import argparse
 import json
-import os
+from pathlib import Path
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ART = os.path.join(HERE, "artifacts", "p16n7")
-DOC = os.path.join(HERE, "docs", "P16_N7_LNG_WIND_LOAD.md")
+ROOT = Path(__file__).resolve().parents[3]
+ARTIFACTS = ROOT / "artifacts" / "p16n7"
+PUBLISHED_REPORT = ROOT / "docs" / "P16_N7_LNG_WIND_LOAD.md"
 
 
-def load(name):
-    p = os.path.join(ART, name)
-    if not os.path.exists(p):
+def load(directory: Path, name: str):
+    path = directory / name
+    if not path.exists():
         return None
-    with open(p) as fh:
-        return json.load(fh)
+    with path.open(encoding="utf-8") as stream:
+        return json.load(stream)
 
 
 def fmt(v, nd=3):
@@ -83,11 +84,20 @@ def _ratio(plat, table, angle, axis):
 
 
 def main() -> int:
-    table = load("wind_load_table.json")
-    summary = load("campaign_summary.json")
-    integ = load("platform_integration.json")
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--artifacts", type=Path, default=ARTIFACTS)
+    parser.add_argument("--out", type=Path, default=ROOT / "outputs" / "p16n7" / "report.md")
+    args = parser.parse_args()
+    if args.out.resolve() == PUBLISHED_REPORT.resolve():
+        parser.error("the published report is read-only")
+    input_names = ("wind_load_table.json", "campaign_summary.json", "platform_integration.json")
+    if args.out.resolve() in {(args.artifacts / name).resolve() for name in input_names}:
+        parser.error("a campaign input cannot be used as the report output")
+    table = load(args.artifacts, input_names[0])
+    summary = load(args.artifacts, input_names[1])
+    integ = load(args.artifacts, input_names[2])
     if table is None or summary is None:
-        raise SystemExit("run scripts/build_wind_campaign.py first")
+        parser.error(f"original campaign inputs unavailable: {args.artifacts}; see scripts/build_wind_campaign.py")
 
     crit = table["validation"]["criteria"]
     _blk = table["validation"].get("blockage_correction") or {}
@@ -354,9 +364,9 @@ LBM 侧同样受近场阻塞与粗网格影响（见 ⑤），因此这组差异
 * 判据数字：全部由 `scripts/build_wind_campaign.py` 程序化写入
   `artifacts/p16n7/campaign_summary.json` 与系数表 `validation.criteria`。
 """
-    with open(DOC, "w") as fh:
-        fh.write(md)
-    print(f"wrote {DOC} ({len(md)} chars)")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(md, encoding="utf-8")
+    print(f"wrote {args.out} ({len(md)} chars)")
     return 0
 
 

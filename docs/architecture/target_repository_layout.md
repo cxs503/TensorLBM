@@ -1221,6 +1221,10 @@ The [m30182 wall-shear ledger](migrations/m30182-wall-shear-intake-2026-12-10.js
 places the private publisher with the historical audit and registers both
 preserved summaries. The raw cluster result and two plots remain unavailable.
 
+The [P16-N7 LNG wind-load renderer ledger](migrations/p16-n7-lng-wind-load-renderer-2026-12-27.json)
+records the relocated offline renderer and preserves the published report bytes.
+The original campaign inputs required for regeneration are absent from the base tree.
+
 The [historical campaign publishers ledger](migrations/historical-platform-publication-2026-12-11.json)
 places four mission-specific publication helpers under development and keeps
 the four published report URLs. The ledger records the original runtime dependencies.
