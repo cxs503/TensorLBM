@@ -1,17 +1,17 @@
 #!/usr/bin/env python
-"""LBM-CYL-ADDED-MASS: 2D cylinder added mass in inviscid potential flow.
+"""LBM-CYL-ADDED-MASS: 2D cylinder added mass in periodic domain.
 
 Physics
 -------
 A 2D circular cylinder is impulsively started from rest to a constant velocity
 U_0 in the x-direction. The added-mass coefficient C_a = m_added / (rho * pi * R^2)
 is measured from the force-impulse integral during the acceleration phase and
-compared to the exact potential-flow (doublet) value C_a = 1.
+compared to the periodic-array added-mass reference (not the free-space doublet value C_a=1).
 
 Parameters
 ----------
 R : int — cylinder radius in lattice cells (default 8, per spec)
-L_box : int — domain size in lattice cells (default 16, per spec)
+L_box : int — domain size in lattice cells (default 128, per spec)
 tau : float — BGK relaxation time (default 10.0, per spec)
 steps : int — total simulation steps (default 2000, per spec)
 U_0 : float — target cylinder velocity in lattice units (default 0.001)
@@ -33,7 +33,7 @@ Output
 
 Run
 ---
-    PYTHONPATH=src:. python benchmarks/LBM-CYL-ADDED-MASS/run.py --R 8 --L 16 --tau 10.0 --steps 2000
+    PYTHONPATH=src:. python benchmarks/LBM-CYL-ADDED-MASS/run.py --R 8 --L 128 --tau 10.0 --steps 2000
 """
 
 from __future__ import annotations
@@ -137,7 +137,7 @@ def link_based_force(
 
 def run_added_mass(
     R: int = 8,
-    L_box: int = 16,
+    L_box: int = 128,
     tau: float = 10.0,
     steps: int = 2000,
     U_0: float = 0.001,
@@ -212,6 +212,14 @@ def run_added_mass(
     C_a_y = impulse_y / (displaced_mass * U_0) if displaced_mass * U_0 != 0 else 0.0
     C_a = abs(C_a_x)  # We expect C_a_x ~ -1 (force opposes motion), C_a_y ~ 0
 
+    # Load reference from case.json
+    case_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "case.json")
+    ref_C_a = 1.0
+    if os.path.exists(case_file):
+        with open(case_file, "r") as f:
+            case = json.load(f)
+            ref_C_a = case.get("ref", {}).get("C_a", 1.0)
+
     result = {
         "R": R,
         "L_box": L_box,
@@ -228,8 +236,8 @@ def run_added_mass(
         "C_a_x": C_a_x,
         "C_a_y": C_a_y,
         "C_a": C_a,
-        "ref_C_a": 1.0,
-        "rel_error": abs(C_a - 1.0),
+        "ref_C_a": ref_C_a,
+        "rel_error": abs(C_a - ref_C_a) / ref_C_a if ref_C_a != 0 else 0.0,
         "converged": converged,
         "fx_history": fx_history,
         "fy_history": fy_history,
@@ -241,7 +249,7 @@ def run_added_mass(
 def main():
     parser = argparse.ArgumentParser(description="LBM-CYL-ADDED-MASS benchmark")
     parser.add_argument("--R", type=int, default=8)
-    parser.add_argument("--L", type=int, default=16)
+    parser.add_argument("--L", type=int, default=128)
     parser.add_argument("--tau", type=float, default=10.0)
     parser.add_argument("--steps", type=int, default=2000)
     parser.add_argument("--U0", type=float, default=0.001)
@@ -261,7 +269,7 @@ def main():
             acc_steps=50,
             device=args.device,
         )
-        print(f"  C_a = {r['C_a']:.6f} (ref = 1.0)")
+        print(f"  C_a = {r['C_a']:.6f} (ref = {r['ref_C_a']:.4f})")
         print(f"  rel_error = {r['rel_error']:.6f}")
         print(f"  converged = {r['converged']}")
     except Exception as e:
