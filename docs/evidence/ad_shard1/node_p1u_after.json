@@ -1,0 +1,7 @@
+{
+ "phase": "after",
+ "load1": 26.75,
+ "busy": 1,
+ "affinity": 592,
+ "populated_domains": 16
+}
