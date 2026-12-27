@@ -34,8 +34,8 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
 from tensorlbm.oscillatory_cylinder_inertia import (
-    harmonic_decompose,  # noqa: E402
     ArmCase,
+    harmonic_decompose,  # noqa: E402
     run_arm,
     stokes_cylinder_coefficients,
 )
@@ -242,17 +242,23 @@ def main() -> int:
     # Print summary
     print("\n=== C_M extraction summary ===")
     print(f"Design reference: C_M = {REF_CM} (inviscid potential-flow, Lamb art.92)")
-    print(f"Verified reference: C_M = {refv['C_a_combined']:.4f} "
-          f"(unbounded Stokes {refv['C_I_unbounded_stokes']:.4f} x confinement "
-          f"{refv['confinement_factor']:.5f})")
-    print(f"Tolerance: {REL_TOL*100:.0f}%")
-    print(f"\nE1 (Ladd momentum exchange):")
-    print(f"  C_M (D_input) = {ca['CA_E1_input']:.6f}  err={ca['err_pct_E1_input']:.2f}%  {'PASS' if ca['pass_E1_input'] else 'FAIL'}")
+    print(
+        f"Verified reference: C_M = {refv['C_a_combined']:.4f} "
+        f"(unbounded Stokes {refv['C_I_unbounded_stokes']:.4f} x confinement "
+        f"{refv['confinement_factor']:.5f})"
+    )
+    print(f"Tolerance: {REL_TOL * 100:.0f}%")
+    print("\nE1 (Ladd momentum exchange):")
+    print(
+        f"  C_M (D_input) = {ca['CA_E1_input']:.6f}  err={ca['err_pct_E1_input']:.2f}%  {'PASS' if ca['pass_E1_input'] else 'FAIL'}"
+    )
     print(f"  C_M (D_halfway) = {ca['CA_E1_halfway']:.6f}")
     print(f"  C_M (D_area) = {ca['CA_E1_area']:.6f}")
     print(f"  Force amp = {ca['dec_mem_amp']:.6f}, resid_rel = {ca['dec_mem_resid_rel']:.4f}")
-    print(f"\nE2 (traction force):")
-    print(f"  C_M (D_input) = {ca['CA_E2_input']:.6f}  err={ca['err_pct_E2_input']:.2f}%  {'PASS' if ca['pass_E2_input'] else 'FAIL'}")
+    print("\nE2 (traction force):")
+    print(
+        f"  C_M (D_input) = {ca['CA_E2_input']:.6f}  err={ca['err_pct_E2_input']:.2f}%  {'PASS' if ca['pass_E2_input'] else 'FAIL'}"
+    )
     print(f"  C_M (D_halfway) = {ca['CA_E2_halfway']:.6f}")
     print(f"  C_M (D_area) = {ca['CA_E2_area']:.6f}")
     print(f"  Force amp = {ca['dec_trac_amp']:.6f}, resid_rel = {ca['dec_trac_resid_rel']:.4f}")

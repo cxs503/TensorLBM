@@ -1,0 +1,26 @@
+{
+  "scope": "Historical suspension audit m35587. The original positive verdict and independent negative audit are retained separately.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/LBM-SUSP-VISC-KD/analyze_audit.py",
+    "benchmarks/LBM-SUSP-VISC-KD/audit_driver.py",
+    "benchmarks/LBM-SUSP-VISC-KD/make_figures.py",
+    "benchmarks/LBM-SUSP-VISC-KD/post_report.py",
+    "benchmarks/LBM-SUSP-VISC-KD/run.py"
+  ],
+  "config": [
+    "benchmarks/LBM-SUSP-VISC-KD/case.json"
+  ],
+  "documentation": [],
+  "reference_files": [],
+  "results": [
+    "benchmarks/LBM-SUSP-VISC-KD/results.json",
+    "benchmarks/LBM-SUSP-VISC-KD/verdict.json",
+    "benchmarks/LBM-SUSP-VISC-KD/audit.json"
+  ],
+  "evidence": [
+    "docs/architecture/migrations/m35532-m35587-m35594-m35603-intake-2026-12-27.json"
+  ]
+}

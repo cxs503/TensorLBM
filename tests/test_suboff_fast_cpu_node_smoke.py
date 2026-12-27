@@ -98,8 +98,12 @@ def test_repeats_carry_sres_fields_and_finite(bench_record):
         assert rep["cpu_user_s"] > 0.0
         assert rep["cpu_total_s"] >= rep["cpu_user_s"]
         n_allowed = rep["node_snapshot"]["n_cpus_allowed"]
-        assert rep["cpu_util"] == pytest.approx(rep["cpu_total_s"] / (rep["wall_external_s"] * n_allowed), abs=1e-3)
-        assert rep["mean_cores"] == pytest.approx(rep["cpu_total_s"] / rep["wall_external_s"], abs=0.05)
+        assert rep["cpu_util"] == pytest.approx(
+            rep["cpu_total_s"] / (rep["wall_external_s"] * n_allowed), abs=1e-3
+        )
+        assert rep["mean_cores"] == pytest.approx(
+            rep["cpu_total_s"] / rep["wall_external_s"], abs=0.05
+        )
         assert rep["fx_file_rows"] >= 1
 
 

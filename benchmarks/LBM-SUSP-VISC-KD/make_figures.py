@@ -7,13 +7,14 @@ Fig 2: velocity profile u_x(z) — pure vs suspension (reconstructed from the
        measured shear rates; R^2>0.99 confirms linearity).
 Fig 3: dilute-region zoom with the Einstein slope 2.5 reference band.
 """
-import json
+
 import glob
-import math
+import json
 from pathlib import Path
 
-import numpy as np
 import matplotlib
+import numpy as np
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
@@ -32,8 +33,12 @@ def einstein(phi, eta=2.5):
 
 def load_points():
     pts = []
-    for pat in ["/tmp/m35587/out_A*.json", "/tmp/m35587/out_B*.json",
-                str(HERE / "out_A*.json"), str(HERE / "out_B*.json")]:
+    for pat in [
+        "/tmp/m35587/out_A*.json",
+        "/tmp/m35587/out_B*.json",
+        str(HERE / "out_A*.json"),
+        str(HERE / "out_B*.json"),
+    ]:
         for p in sorted(glob.glob(pat)):
             d = json.load(open(p))
             for pt in d.get("points", []):
@@ -84,10 +89,20 @@ def main():
     ps = max(pts, key=lambda p: p["phi_achieved"])
     gdot_susp = ps["gdot_susp"]
     fig, ax = plt.subplots(figsize=(7, 5), dpi=95)
-    ax.plot(gdot_pure * (z - z_mid), z, "b-", lw=2,
-            label=f"pure  $\\dot\\gamma$={gdot_pure:.5f}  (R$^2$={pure['profile_r2']:.4f})")
-    ax.plot(gdot_susp * (z - z_mid), z, "r-", lw=2,
-            label=f"susp $\\phi$={ps['phi_achieved']:.3f}  $\\dot\\gamma$={gdot_susp:.5f}  (R$^2$={ps['r2_susp']:.4f})")
+    ax.plot(
+        gdot_pure * (z - z_mid),
+        z,
+        "b-",
+        lw=2,
+        label=f"pure  $\\dot\\gamma$={gdot_pure:.5f}  (R$^2$={pure['profile_r2']:.4f})",
+    )
+    ax.plot(
+        gdot_susp * (z - z_mid),
+        z,
+        "r-",
+        lw=2,
+        label=f"susp $\\phi$={ps['phi_achieved']:.3f}  $\\dot\\gamma$={gdot_susp:.5f}  (R$^2$={ps['r2_susp']:.4f})",
+    )
     ax.set_ylabel("wall-normal coordinate $z$ (lattice)")
     ax.set_xlabel("$u_x(z)$ (lattice units/step)")
     ax.set_title("Couette velocity profile: pure vs suspension")
@@ -116,8 +131,7 @@ def main():
         if sxx > 0:
             sl = sxy / sxx
             ic = ym - sl * xm
-            ax.plot(phig, sl * phig + ic, "m-", lw=1.5,
-                    label=f"OLS fit  slope={sl:.3f} (ref 2.5)")
+            ax.plot(phig, sl * phig + ic, "m-", lw=1.5, label=f"OLS fit  slope={sl:.3f} (ref 2.5)")
     ax.set_xlabel("volume fraction $\\phi$ (achieved)")
     ax.set_ylabel("$\\eta_r$")
     ax.set_title("Dilute limit: LBM slope vs Einstein $[\\eta]=2.5$")

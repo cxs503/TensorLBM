@@ -222,7 +222,6 @@ def _rusage_cpu() -> tuple[float, float]:
     return float(ru.ru_utime), float(ru.ru_stime)
 
 
-
 def _write_json(result: dict, path: Path) -> None:
     """Atomic write so a killed run never leaves a half-written record."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -236,7 +235,8 @@ def run_repeat(args, repeat_idx: int, work_dir: Path, repo_root: Path) -> dict:
     cmd = solver_command(args, fx_file)
     env = dict(os.environ)
     env["PYTHONPATH"] = os.pathsep.join(
-        [str(repo_root / "src"), str(repo_root)] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else [])
+        [str(repo_root / "src"), str(repo_root)]
+        + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else [])
     )
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     env["PYTHONUNBUFFERED"] = "1"
@@ -278,18 +278,14 @@ def run_repeat(args, repeat_idx: int, work_dir: Path, repo_root: Path) -> dict:
         sres = parse_sres(proc.stdout)
     except ValueError as exc:
         rec["error"] = str(exc)
-        rec["stdout_tail"] = _sanitize(
-            "\n".join(proc.stdout.splitlines()[-12:]), [str(repo_root)]
-        )
+        rec["stdout_tail"] = _sanitize("\n".join(proc.stdout.splitlines()[-12:]), [str(repo_root)])
         rec["stderr_tail"] = _sanitize("\n".join(proc.stderr.splitlines()[-12:]), [str(repo_root)])
         return rec
     rec["sres"] = sres
     rec["sres_fields_present"] = all(k in sres for k in SRES_FIELDS)
     if proc.returncode != 0 or "error" in sres:
         rec["error"] = "solver rc=%d" % proc.returncode
-        rec["stderr_tail"] = _sanitize(
-            "\n".join(proc.stderr.splitlines()[-12:]), [str(repo_root)]
-        )
+        rec["stderr_tail"] = _sanitize("\n".join(proc.stderr.splitlines()[-12:]), [str(repo_root)])
     return rec
 
 
@@ -337,8 +333,12 @@ def summarize(repeats: list[dict]) -> dict:
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--L", type=float, default=240.0)
-    ap.add_argument("--P", type=int, default=0, help="rank count; 0 = NUMA domains with allowed cpus")
-    ap.add_argument("--threads", type=int, default=None, help="torch threads per rank; omit = solver default")
+    ap.add_argument(
+        "--P", type=int, default=0, help="rank count; 0 = NUMA domains with allowed cpus"
+    )
+    ap.add_argument(
+        "--threads", type=int, default=None, help="torch threads per rank; omit = solver default"
+    )
     ap.add_argument("--steps", type=int, default=2000)
     ap.add_argument("--warm", type=int, default=20)
     ap.add_argument("--init", default="rest", choices=["rest", "uniform"])
@@ -352,7 +352,9 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--tag", default="")
     ap.add_argument("--node-label", dest="node_label", default="node-X")
     ap.add_argument("--out", default="", help="write the result JSON here")
-    ap.add_argument("--work-dir", default="", help="keep per-repeat fx files here (default: temp dir)")
+    ap.add_argument(
+        "--work-dir", default="", help="keep per-repeat fx files here (default: temp dir)"
+    )
     return ap
 
 
@@ -409,7 +411,9 @@ def main(argv: list[str] | None = None) -> int:
         try:
             result["repeats"].append(run_repeat(args, i, work_dir, repo_root))
         except Exception as exc:  # noqa: BLE001 - recorded verbatim, the loop continues
-            result["repeats"].append({"repeat": i + 1, "error": "%s: %s" % (type(exc).__name__, exc)})
+            result["repeats"].append(
+                {"repeat": i + 1, "error": "%s: %s" % (type(exc).__name__, exc)}
+            )
         # Incremental flush after every repeat: a wall-clock kill keeps the completed repeats.
         result["summary"] = summarize(result["repeats"])
         result["complete"] = False

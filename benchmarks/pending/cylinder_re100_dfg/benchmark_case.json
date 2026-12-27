@@ -170,6 +170,8 @@
     "docs/m35570/series/series_seed_D20_a020.npz",
     "docs/m35570/series/series_tau_D40_u006.npz",
     "docs/m35570/test_dfg_isolation.py",
-    "docs/architecture/migrations/m35570-dfg-evidence-intake-2026-12-27.json"
+    "docs/architecture/migrations/m35570-dfg-evidence-intake-2026-12-27.json",
+    "development/audit/m35603/update_verdict.sql",
+    "docs/architecture/migrations/m35532-m35587-m35594-m35603-intake-2026-12-27.json"
   ]
 }

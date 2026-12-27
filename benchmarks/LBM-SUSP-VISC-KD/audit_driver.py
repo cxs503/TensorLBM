@@ -11,6 +11,7 @@ Usage:
     python audit_driver.py --phi 0.10,0.20,0.005,0.01,0.02,0.05 \
         --seed 1 --r 5.0 --steps 1400 --grid 48,48,57 --output out.json
 """
+
 import argparse
 import json
 import sys
@@ -23,8 +24,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent / "src"))
 
 from tensorlbm.ice_suspension_rheology.couette import ShearCell, ShearCellConfig
 from tensorlbm.ice_suspension_rheology.shapes import (
-    place_particles,
     measure_effective_fraction,
+    place_particles,
 )
 
 
@@ -54,17 +55,31 @@ def main():
     phi_list = [float(x) for x in args.phi.split(",") if x.strip()]
 
     cfg = ShearCellConfig(
-        nx=nx, ny=ny, nz=nz,
-        nu=args.nu, u_wall=args.u_wall,
-        dtype="float32", device="cpu", force_variant="mem_sum",
+        nx=nx,
+        ny=ny,
+        nz=nz,
+        nu=args.nu,
+        u_wall=args.u_wall,
+        dtype="float32",
+        device="cpu",
+        force_variant="mem_sum",
     )
 
     out = {
         "config": {
-            "grid": [nx, ny, nz], "nu": args.nu, "u_wall": args.u_wall,
-            "steps": args.steps, "seed": args.seed, "radius": args.r,
-            "lattice": "D3Q19", "force_variant": "mem_sum", "wall_band": 4,
-            "n_warmup": 100, "sample_every": 25, "wall_margin": 7, "min_gap": 1.0,
+            "grid": [nx, ny, nz],
+            "nu": args.nu,
+            "u_wall": args.u_wall,
+            "steps": args.steps,
+            "seed": args.seed,
+            "radius": args.r,
+            "lattice": "D3Q19",
+            "force_variant": "mem_sum",
+            "wall_band": 4,
+            "n_warmup": 100,
+            "sample_every": 25,
+            "wall_margin": 7,
+            "min_gap": 1.0,
         },
         "pure": None,
         "points": [],
@@ -86,17 +101,27 @@ def main():
         "eta_eff_over_nu": pr["eta_eff"] / args.nu,
         "wall_time_s": round(time.time() - t0, 1),
     }
-    print(f"[pure] tau={tau_pure:.6e} gdot={gdot_pure:.6e} R2={r2_pure:.6f} "
-          f"eta_eff/nu={pr['eta_eff']/args.nu:.5f} ({out['pure']['wall_time_s']}s)", flush=True)
+    print(
+        f"[pure] tau={tau_pure:.6e} gdot={gdot_pure:.6e} R2={r2_pure:.6f} "
+        f"eta_eff/nu={pr['eta_eff'] / args.nu:.5f} ({out['pure']['wall_time_s']}s)",
+        flush=True,
+    )
 
     # ---- suspension points ---------------------------------------------
     for phi in phi_list:
         t0 = time.time()
         print(f"\n[susp] phi_target={phi} seed={args.seed} r={args.r} ...", flush=True)
         particles = place_particles(
-            nx=nx, ny=ny, nz=nz, phi_target=phi, radius=args.r,
-            shape="sphere", seed=args.seed, wall_margin=7,
-            min_gap=1.0, max_attempts=200000,
+            nx=nx,
+            ny=ny,
+            nz=nz,
+            phi_target=phi,
+            radius=args.r,
+            shape="sphere",
+            seed=args.seed,
+            wall_margin=7,
+            min_gap=1.0,
+            max_attempts=200000,
         )
         achieved_phi = measure_effective_fraction(particles)
         cell = ShearCell(cfg, particles=particles, wall_band=4)
@@ -124,10 +149,16 @@ def main():
             "wall_time_s": round(time.time() - t0, 1),
         }
         out["points"].append(pt)
-        print(f"  phi_ach={achieved_phi:.6f} n={len(particles)} "
-              f"tau_s={tau_susp:.6e} gdot_s={gdot_susp:.6e} R2={r2_susp:.6f}", flush=True)
-        print(f"  eta_r={eta_r:.5f}  einstein={pt['eta_r_einstein']:.5f} "
-              f"kd={pt['eta_r_kd']:.5f} ({pt['wall_time_s']}s)", flush=True)
+        print(
+            f"  phi_ach={achieved_phi:.6f} n={len(particles)} "
+            f"tau_s={tau_susp:.6e} gdot_s={gdot_susp:.6e} R2={r2_susp:.6f}",
+            flush=True,
+        )
+        print(
+            f"  eta_r={eta_r:.5f}  einstein={pt['eta_r_einstein']:.5f} "
+            f"kd={pt['eta_r_kd']:.5f} ({pt['wall_time_s']}s)",
+            flush=True,
+        )
 
     with open(args.output, "w") as f:
         json.dump(out, f, indent=2)
