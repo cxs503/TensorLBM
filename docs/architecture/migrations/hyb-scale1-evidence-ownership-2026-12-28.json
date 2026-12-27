@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "source_pr": 3914,
+  "source_pr_head": "78ad2ab4dca0ac8d0ce7910a9b9adc530eb59c75",
+  "observed_main": "ca1a7b28a8f17a7ea782b1f51fd301453102afd6",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "files_relocated": [],
+  "case_id": "campaign:hyb_scale1",
+  "current_scientific_acceptance": "not_evaluated",
+  "source_governance_failure": "Repository governance job 161215446377 found unowned docs/evidence/hyb_scale1 assets.",
+  "entries": [
+    {
+      "path": "docs/evidence/hyb_scale1/container_smoke_metrics.json",
+      "registry_role": "evidence",
+      "git_blob": "dbccad9645926dcf51dd817ee3118ae330b865fd",
+      "sha256": "2c3a448a74218047b4f58b3ae007ea9e42d144ae83be3e10951e06e4ab305ddf"
+    },
+    {
+      "path": "docs/evidence/hyb_scale1/design1_small_metrics.json",
+      "registry_role": "results",
+      "git_blob": "731ca4533fd74a5c56eef8a572ccde135b2b52ee",
+      "sha256": "fd6ac885f0842d779002387902587966ee522505fc02b366f9675787c429e4de"
+    },
+    {
+      "path": "docs/evidence/hyb_scale1/full_analyze.log",
+      "registry_role": "evidence",
+      "git_blob": "23cafc46268871cb6824fbd3d8d82e0c577928f0",
+      "sha256": "7bfb442dd69740a62739ee8edf0064d69d8feeeec62ceebd310e66fa4f273203"
+    },
+    {
+      "path": "docs/evidence/hyb_scale1/full_health.json",
+      "registry_role": "evidence",
+      "git_blob": "7164aa39b99f1df455d80672000df75941e20eef",
+      "sha256": "2a020ca7d084023fb2702a9c226e193a661f1ca767810b7792b9990a60e1e539"
+    },
+    {
+      "path": "docs/evidence/hyb_scale1/full_metrics.json",
+      "registry_role": "results",
+      "git_blob": "1b5ae9b4373ebdfe0c3f6bd2d0759a2cc4b5458c",
+      "sha256": "a358bd898cfd91319f367f03018b6cc72b77af60e8add50d2d2aba86935f7466"
+    },
+    {
+      "path": "docs/evidence/hyb_scale1/full_numactl.txt",
+      "registry_role": "evidence",
+      "git_blob": "1ad4865aeb3ec5f461c16f261551f1c97815b659",
+      "sha256": "e94fb55178ed6566b5f4bb39801165820ec7b5452c31f872b9cfa1ef67ae5f26"
+    },
+    {
+      "path": "docs/evidence/hyb_scale1/full_plan.json",
+      "registry_role": "config",
+      "git_blob": "6a06a10df1f79d5f9e0d9621c729b151d403a3ba",
+      "sha256": "9f1ba872b30dca44d0dc5c080219af357ca1caa6b7143306a9c18eb273ba2bb4"
+    },
+    {
+      "path": "docs/evidence/hyb_scale1/full_probe.json",
+      "registry_role": "evidence",
+      "git_blob": "16b451302b2314f3038c8195ec03d7dfcc56dc6e",
+      "sha256": "d1f61111a9284bd2eb9686d2fc4421db499fa3c1a64ee35e4c5c51dd1d1aedbd"
+    },
+    {
+      "path": "docs/evidence/hyb_scale1/job_ledger.json",
+      "registry_role": "evidence",
+      "git_blob": "3186998f5c060f65cfb925ee89e118c40cf54304",
+      "sha256": "464d4965b506371a5c2df87081b4f1d6547deeda6aac24eac8a859f5dfed3fec"
+    },
+    {
+      "path": "docs/evidence/hyb_scale1/medium_metrics.json",
+      "registry_role": "results",
+      "git_blob": "4be710ca7bcd3e1ddbdf928a54394b7b228daa35",
+      "sha256": "a8b731c1a91077b70db117af9d0d37f3fa9ba5237dde0755565122fa270e6699"
+    },
+    {
+      "path": "docs/evidence/hyb_scale1/small_metrics.json",
+      "registry_role": "results",
+      "git_blob": "96e1c3f458168e440554ec8143acd147041f8bc8",
+      "sha256": "449603c6414323870eb929c41ec1bd9daec68ceafcef6a8272174f02be43fb43"
+    }
+  ],
+  "verification_scope": "Registry ownership, original bytes and classification of historical results and diagnostic files. Independent node-scale execution remains outstanding."
+}
