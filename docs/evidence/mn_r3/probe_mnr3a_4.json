@@ -1,0 +1,77 @@
+{
+ "job_id": "mnr3a_4",
+ "records": [
+  {
+   "rank": 0,
+   "world": 2,
+   "host_id": "2489d454",
+   "env_rank": null,
+   "env_local_rank": null,
+   "env_world": null,
+   "ifname_env": "",
+   "affinity": 592,
+   "torch": "2.9.1+cpu",
+   "n_ifaces": 0,
+   "latency_us": 439.16,
+   "gloo_1msg_gbps": {
+    "1.0": 0.2581,
+    "4.0": 0.2879,
+    "19.3": 0.3209
+   },
+   "gloo_5msg_gbps": {
+    "1.0": 0.2487,
+    "4.0": 0.275,
+    "19.3": 0.2894
+   },
+   "gloo_5grp_gbps": {
+    "1.0": 0.3992,
+    "4.0": 0.5809,
+    "19.3": 0.6995
+   },
+   "tcp_gbps": {
+    "1": 0.2858,
+    "5": 0.734
+   },
+   "tcp_loopback_gbps": {
+    "1": 1.48,
+    "5": 1.652
+   }
+  },
+  {
+   "rank": 1,
+   "world": 2,
+   "host_id": "4e07e09c",
+   "env_rank": null,
+   "env_local_rank": null,
+   "env_world": null,
+   "ifname_env": "",
+   "affinity": 592,
+   "torch": "2.9.1+cpu",
+   "n_ifaces": 0,
+   "latency_us": 439.3,
+   "gloo_1msg_gbps": {
+    "1.0": 0.2583,
+    "4.0": 0.2877,
+    "19.3": 0.3209
+   },
+   "gloo_5msg_gbps": {
+    "1.0": 0.2499,
+    "4.0": 0.2742,
+    "19.3": 0.2894
+   },
+   "gloo_5grp_gbps": {
+    "1.0": 0.3949,
+    "4.0": 0.5813,
+    "19.3": 0.6995
+   },
+   "tcp_gbps": {
+    "1": 0.2682,
+    "5": 0.6205
+   },
+   "tcp_loopback_gbps": {
+    "1": 0.9341,
+    "5": 1.4252
+   }
+  }
+ ]
+}
