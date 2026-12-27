@@ -1,0 +1,19 @@
+{
+ "gates": {
+  "fx": "PASS",
+  "ad_grad": "PASS",
+  "weights": "PASS",
+  "eval": "PASS"
+ },
+ "quantities": {
+  "fx_rel_diff_max": 0.0,
+  "fx_n_items": 41,
+  "ad_grad_rel_diff_max": 0.0,
+  "ad_n_items": 8,
+  "weight_max_delta": 0.0,
+  "weight_n_items": 1,
+  "eval_rel_diff_max": 0.0,
+  "eval_n_items": 6
+ },
+ "all_pass": true
+}

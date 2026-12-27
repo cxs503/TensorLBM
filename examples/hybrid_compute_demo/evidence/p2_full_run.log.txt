@@ -1,0 +1,29 @@
+=== P0 node health 05:55:41 scale=full alloc=8,4,2,2 W=37 rounds=1 ===
+affinity=592 load=68.76 101.69 110.15
+MemTotal:       525337144 kB
+MemAvailable:   492707080 kB
+=== [0/4] plan 05:55:41 ===
+plan full: 57 items {"ad": 8, "blind": 2, "fd": 4, "fwd": 41, "nn": 2} refill_batches=0
+=== [1/4] solo baseline (groups one after another) 05:55:42 ===
+solo rc=0
+DONE eval fd_00 rc=0 wall=35.1s cpu=167.3s
+DONE eval fd_01 rc=0 wall=63.0s cpu=325.5s
+DONE eval fd_02 rc=0 wall=35.8s cpu=172.8s
+DONE eval fd_03 rc=0 wall=62.0s cpu=311.0s
+SERIAL_NEXT <end>
+ORCH_SUMMARY {"mode": "serial", "wall_s": 1551.45, "n_done": 57, "n_ok": 57}
+=== [2/4] concurrent round 1 06:21:33 load=11.68 31.03 57.22 ===
+conc_r1 rc=0
+DONE fwd fwd_x19_e7_u8 rc=0 wall=23.1s cpu=1724.9s
+DONE fwd fwd_x20_e3_u8 rc=0 wall=21.6s cpu=1620.8s
+DONE fwd fwd_x21_e5_u10 rc=0 wall=23.5s cpu=1641.7s
+DONE fwd fwd_x22_e7_u10 rc=0 wall=23.7s cpu=1688.5s
+DONE fwd fwd_x23_e3_u10 rc=0 wall=23.1s cpu=1622.0s
+ORCH_SUMMARY {"mode": "concurrent", "wall_s": 993.97, "n_done": 57, "n_ok": 57}
+=== [3/4] correctness gates round 1 ===
+verify_r1 rc=0
+VERIFY {"fx": "PASS", "ad_grad": "PASS", "weights": "PASS", "eval": "PASS"}
+=== [4/4] analysis 06:38:16 ===
+analyze rc=0
+wrote p2_full/p2_metrics.json (phases: ['solo', 'conc_r1'])
+END rc=0

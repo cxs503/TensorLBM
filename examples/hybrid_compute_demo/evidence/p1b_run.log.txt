@@ -1,0 +1,20 @@
+=== P1b solo engine calibration 05:53:35 fwd_domains=8 ad_domains=4 W=37 ===
+affinity=592 load=52.23 117.31 115.58
+fwd_bind=0,1,2,3,4,5,6,7 ad_bind=8,9,10,11
+--- forward L=40 P=8 05:53:35
+rc=0
+SRES {"tag": "p1b_L40", "L": 40.0, "grid": [84, 84, 240], "n_cells": 1693440, "P": 8, "pin": "numa", "stream": "slice", "init": "rest", "threads": [37], "cpus": [37], "nzl": [10, 11], "tau": 0.5072, "u_in": 0.06, "re": 1000.0, "eps": 0.5, "warm": 20, "steps": 300, "ms_per_step": 16.42, "ms_min": 14.
+--- forward L=120 P=8 05:53:56
+rc=0
+SRES {"tag": "p1b_L120", "L": 120.0, "grid": [252, 252, 720], "n_cells": 45722880, "P": 8, "pin": "numa", "stream": "slice", "init": "rest", "threads": [37], "cpus": [37], "nzl": [31, 32], "tau": 0.5216, "u_in": 0.06, "re": 1000.0, "eps": 0.5, "warm": 20, "steps": 300, "ms_per_step": 60.497, "ms_min
+--- adcheck L=40 threads=148 05:54:31
+rc=0
+  base = {name: float(getattr(geom.params, name)) for name in PARAMS}
+L=40 window 4 solver gemm packed ckpt=True: Cd 1.403862e+01  fwd 9.0 s  bwd 3.8 s  peak 8.00 GB
+  d(Cd)/d(l_over_d_mult)  AD -9.137806e+00  FD -9.137809e+00  ratio 1.00000
+--- adcheck L=60 threads=148 05:55:00
+rc=0
+  base = {name: float(getattr(geom.params, name)) for name in PARAMS}
+L=60 window 4 solver gemm packed ckpt=True: Cd 1.272633e+01  fwd 10.6 s  bwd 5.8 s  peak 13.68 GB
+  d(Cd)/d(l_over_d_mult)  AD -9.065497e+00  FD -9.065491e+00  ratio 1.00000
+END rc=0

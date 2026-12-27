@@ -1,0 +1,20 @@
+{
+  "_source": "CITED values: same-code measurements on an A100 node with 40 GB, recorded on 2026-12-26 by the full-compute demo round. The receipt behind this file is not part of this repository, so these numbers were not re-verified in this work.",
+  "_caliber": "forward MLUPS = production forward step (eager) and a fused GEMM variant that counts the collision only; AD = GEMM solver, segment 8, 64 steps at L=64; stream activity = profiler read-out of the two GPU streams.",
+  "a100": {
+    "fwd_eager_L120_mlups": 101,
+    "fwd_gemm_fused_L120_mlups_collision_only": 1601,
+    "ad_gemm_segment8_L64_n32_ms_per_64steps": 483,
+    "mem_cap": {
+      "fwd_max_L": "120-150",
+      "ad_max_L": "60-90",
+      "L240": "not runnable (40 GB)"
+    },
+    "dual_stream_concurrent_gain": 1.144,
+    "nsys_stream_activity": {
+      "fem_stream": 0.72,
+      "train_stream": 0.025,
+      "_note": "profiler evidence that the training stream was almost idle"
+    }
+  }
+}
