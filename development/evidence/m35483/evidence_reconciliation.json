@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "base_main": "d2ba1f4f6fa5a9adc81b67643218d880ac832a43",
+  "base_main_tree": "2c3ac9de9ba989780371f29668565f3ff191da8e",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "scripts_tracked_files_before": 203,
+  "scripts_tracked_files_after": 203,
+  "original_records": {
+    "development/evidence/m35483/audit_m35449_original.json": {
+      "source_revision": "5e4cc87c0a2ea37d6c2894d70cc1549dd1e109b9",
+      "source_path": "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/audit.json",
+      "sha256": "06e44a2ea5d08b99ea1e1fa975fe160cb060ec2555338c66706dd0c6c978d2d2",
+      "size_bytes": 2160
+    },
+    "development/evidence/m35483/verdict_m35439_original.json": {
+      "source_revision": "5e4cc87c0a2ea37d6c2894d70cc1549dd1e109b9",
+      "source_path": "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/verdict.json",
+      "sha256": "d59b67054e8230cffeeb2efd9d4f063e1b70c79a6fa3a20b29d732845d228777",
+      "size_bytes": 2474
+    },
+    "development/evidence/m35483/verdict_m35475_as_delivered.json": {
+      "source_revision": "d2ba1f4f6fa5a9adc81b67643218d880ac832a43",
+      "source_path": "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/verdict.json",
+      "sha256": "9b357676e4f59d7ff054fe4766253dd3b073ffc47d2b54b28efe4d450123ac2f",
+      "size_bytes": 6610
+    }
+  },
+  "preserved_delivery_sha256": {
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/results.json": "4417c377045b9970d7ea1f7545479becb0754e74eaaaa64219aabb61f97a6089",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/series.npz": "b37fb5a03b292794cdd945b57d4c4f220b1d54f2556b7967e06e8bb04bc4bc64",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/results_r2.json": "9155fd60c29aad6e599662ae2b67ddda973b414027d7464461fe1e4a8d17f256",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/series_r2.npz": "2de4828ae442cdea12119552c6029e0734c4cd02012cc9b74d738f214c73f1c9",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/results_sensitivity_D10.json": "84b0d9700edd42d257a3acef0455e7b06aa954bfbe30c01c752fd354dbcca38d",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/series_sensitivity_D10.npz": "a316240f3025f7a03bc0e22de7a273a890e05b1b83f0edde92b1ac96a90b27f6",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/run.py": "088d34f30c296e68a79253893a2a432b1f78d3807d688bcdad5bc7a5d949e8e4",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/control_smoke_8x8.json": "3a1396259a036493cb52710e890a651d846a65a7a04e26c3140187059b57f3eb",
+    "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/audit.json": "9afa07bee369bfb0fd2e41bf4be852594cbc1679f0d5e3442f9215b80a9fe20c"
+  },
+  "verified_replay": {
+    "run_id": "cj16030",
+    "total_samples": 60000,
+    "analyze_from": 30000,
+    "cd_mean": 1.5092523752848306,
+    "st_fft": 0.1492,
+    "st_crossing": 0.1498,
+    "scope": "CPU reanalysis of committed lift/drag history, not a physical replay",
+    "recomputed_fields": [
+      "verdict",
+      "got",
+      "rel_error",
+      "pass",
+      "integrity_checks",
+      "window_sensitivity"
+    ],
+    "unavailable": [
+      "docs/m35475/figures/",
+      "field.npz",
+      "separate cj16047 trace"
+    ]
+  },
+  "changes": {
+    "verdict": "Correct the required artifact list. Preserve the original verdict and retain the missing figures as a known gap.",
+    "generator": "Include figure files only when present and the control result only when supplied.",
+    "format_only_ast_verified": [
+      "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/control_determinism.py",
+      "benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/make_report_r2.py",
+      "tests/test_benchmark_verdict_provenance.py"
+    ]
+  },
+  "scientific_acceptance": "not_evaluated"
+}

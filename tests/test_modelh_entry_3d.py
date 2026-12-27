@@ -238,7 +238,8 @@ def test_surface_energy_equals_sigma():
         # the continuum integral is cal * sigma <= sigma (never exceeds it by much)
         fine = np.arange(-n, n + 1, 0.001)
         phif = np.tanh(fine / eta)
-        cont = np.trapz(
+        trapezoid = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+        cont = trapezoid(
             f.beta * (phif**2 - 1.0) ** 2 + 0.5 * f.kappa * ((1.0 - phif**2) / eta) ** 2, fine
         )
         assert 1.0 <= cont / sigma < 1.06, (eta, cont / sigma)

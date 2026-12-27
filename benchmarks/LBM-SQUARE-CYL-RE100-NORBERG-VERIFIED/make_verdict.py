@@ -113,17 +113,29 @@ def main(argv=None):
     ap.add_argument("--node", default="")
     ap.add_argument("--threads", type=int, default=None)
     ap.add_argument("--notes", default="")
-    ap.add_argument("--series", default=None, help="series.npz (defaults to <results dir>/series.npz)")
-    ap.add_argument("--artifact-prefix", default="benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/")
+    ap.add_argument(
+        "--series", default=None, help="series.npz (defaults to <results dir>/series.npz)"
+    )
+    ap.add_argument(
+        "--artifact-prefix", default="benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/"
+    )
     ap.add_argument("--docs-dir", default="docs/m35475/figures/")
-    ap.add_argument("--prev-results", default=None, help="R1 results.json (prior evidence, not this round)")
+    ap.add_argument(
+        "--prev-results", default=None, help="R1 results.json (prior evidence, not this round)"
+    )
     ap.add_argument("--prev-job-id", default="")
     ap.add_argument("--prev-series", default=None, help="R1 series.npz (freshness evidence)")
-    ap.add_argument("--sens-results", default=None, help="R1 D=10 sensitivity results.json (prior evidence)")
+    ap.add_argument(
+        "--sens-results", default=None, help="R1 D=10 sensitivity results.json (prior evidence)"
+    )
     ap.add_argument("--sens-job-id", default="")
     ap.add_argument("--gpu-results", default=None, help="cross-device (cuda) rerun results.json")
     ap.add_argument("--gpu-job-id", default="")
-    ap.add_argument("--control-results", default=None, help="deliberately mis-specified smoke run (positive control)")
+    ap.add_argument(
+        "--control-results",
+        default=None,
+        help="deliberately mis-specified smoke run (positive control)",
+    )
     args = ap.parse_args(argv)
 
     res_path = Path(args.results)
@@ -148,7 +160,8 @@ def main(argv=None):
     integrity = {
         "finite_field": bool(res.get("finite")),
         "no_checkpoint_resume": int(res.get("resumed_from", 0)) == 0,
-        "warmup_discarded": int(res.get("analyze_from", 0)) == int(res["steps"] * res.get("warmup_frac", 0.5)),
+        "warmup_discarded": int(res.get("analyze_from", 0))
+        == int(res["steps"] * res.get("warmup_frac", 0.5)),
         "series_digest_matches_results": (
             prov.get("series_sha256") == _sha256(series_path) if series_path.exists() else False
         ),
@@ -175,7 +188,9 @@ def main(argv=None):
             "elapsed_s": pres.get("elapsed_s"),
             "delta_vs_this_round": {
                 "Cd_rel": round(abs(pres["cd"] - got_cd) / got_cd, 5),
-                "St_rel": round(abs(pres["st"] - got_st) / got_st, 5) if pres.get("st") and got_st else None,
+                "St_rel": round(abs(pres["st"] - got_st) / got_st, 5)
+                if pres.get("st") and got_st
+                else None,
             },
         }
         if args.prev_series and Path(args.prev_series).exists() and series_path.exists():
@@ -256,7 +271,11 @@ def main(argv=None):
         (f"{pre}results_r2.json", res_path),
         (f"{pre}series_r2.npz", series_path),
     ]
-    artifacts = [name for name, _ in artifact_files]
+    if args.control_results:
+        control_path = Path(args.control_results)
+        artifact_files.append((f"{pre}{control_path.name}", control_path))
+    artifact_docs = sorted(str(path) for path in Path(args.docs_dir).glob("*.png"))
+    artifacts = [name for name, _ in artifact_files] + artifact_docs
     digests = {name: _sha256(p) for name, p in artifact_files if p.exists()}
 
     out = {
@@ -326,17 +345,24 @@ def main(argv=None):
             "--case benchmarks/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED/case.json "
             "--out runs/LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED-r2 --threads 48"
         ),
-        "artifacts": artifacts + [args.docs_dir, f"{pre}control_smoke_8x8.json"],
+        "artifacts": artifacts,
         "artifact_sha256": digests,
         "artifacts_not_committed": [
             "field.npz (6.1 MB, final vorticity/velocity field) + full run dir: cluster fetch tarball "
-            "/root/tp-agent/cluster/fetch/%s_%s.tar.gz" % (args.job_id or "cjNNNNN", args.node or "node"),
+            "/root/tp-agent/cluster/fetch/%s_%s.tar.gz"
+            % (args.job_id or "cjNNNNN", args.node or "node"),
+            *([] if artifact_docs else [args.docs_dir]),
         ],
         "notes": args.notes,
     }
     Path(args.out).write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
-    print(json.dumps({k: out[k] for k in ("verdict", "got", "rel_error", "pass", "integrity_checks")},
-                     indent=2, ensure_ascii=False))
+    print(
+        json.dumps(
+            {k: out[k] for k in ("verdict", "got", "rel_error", "pass", "integrity_checks")},
+            indent=2,
+            ensure_ascii=False,
+        )
+    )
 
 
 if __name__ == "__main__":

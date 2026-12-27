@@ -85,14 +85,27 @@ def test_got_and_errors_are_recomputable_from_results() -> None:
 def test_results_carry_provenance_and_matching_digest() -> None:
     res = _load(RESULTS)
     prov = res["provenance"]
-    for key in ("started_utc", "finished_utc", "host", "device", "threads", "torch", "run_py_sha256", "series_sha256"):
+    for key in (
+        "started_utc",
+        "finished_utc",
+        "host",
+        "device",
+        "threads",
+        "torch",
+        "run_py_sha256",
+        "series_sha256",
+    ):
         assert prov.get(key), f"provenance.{key} missing"
     assert res["resumed_from"] == 0, "a resumed run cannot be an independent verification"
-    assert res["analyze_from"] == int(res["steps"] * res["warmup_frac"]), "warm-up must be discarded"
+    assert res["analyze_from"] == int(res["steps"] * res["warmup_frac"]), (
+        "warm-up must be discarded"
+    )
     assert res["finite"] is True
     if SERIES.exists():
         digest = hashlib.sha256(SERIES.read_bytes()).hexdigest()
-        assert prov["series_sha256"] == digest, "committed series does not match the digest recorded at run time"
+        assert prov["series_sha256"] == digest, (
+            "committed series does not match the digest recorded at run time"
+        )
 
 
 def test_series_artifact_matches_results_shape() -> None:
