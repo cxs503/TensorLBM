@@ -1,0 +1,454 @@
+#!/usr/bin/env python3
+"""Single-node, full-core benchmark harness for :mod:`tensorlbm.suboff_fast_cpu`.
+
+Runs the CLI ``python -m tensorlbm.suboff_fast_cpu`` one or more times back to back on the node
+it is launched on, parses the ``SRES {...}`` summary line of every run, samples the node state
+(cores allowed by the affinity mask, NUMA domains, load average, per-domain free memory) at the
+start of each repeat, and accounts the CPU time (user + sys) of the child process tree so that a
+CPU-time utilisation can be reported next to the wall-clock throughput.
+
+What is measured (all from the solver's own ``SRES`` record, nothing typed by hand):
+
+* ``ms_per_step`` (mean step time over ``--steps``), ``ms_min`` (fastest single step),
+  ``mlups`` (lattice site updates per second), ``setup_s`` (import + geometry + allocation),
+  ``wall_s`` (whole solver process), ``finite`` (state stayed finite);
+* external wall clock of the solver subprocess, and CPU time of the child process tree
+  (``resource.getrusage(RUSAGE_CHILDREN)`` deltas, so spawned workers are included);
+* ``cpu_util`` = CPU seconds / (external wall seconds x allowed cores) and ``mean_cores`` =
+  CPU seconds / external wall seconds.
+
+Usage (generic; P and the thread count come from arguments or from the NUMA layout of the node)::
+
+    python benchmarks/suboff_fast_cpu_node.py --L 240 --steps 2000 --warm 20 --init rest \
+        --repeats 2 --node-label node-A --out bench_node-a.json
+
+``--P`` defaults to the number of NUMA domains that hold at least one core of the current
+affinity mask, and ``--threads`` defaults to *unset* (the solver then picks its own default, one
+NUMA domain's cores minus two); pass ``--threads N`` to pin it explicitly.
+Node identity is deliberately not recorded: the JSON carries only an operator-supplied label and
+numeric node signatures (core count, domain count, load, free memory).
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+SCHEMA = "tensorlbm-suboff-fast-cpu-node-bench/1"
+SRES_FIELDS = ("mlups", "ms_per_step", "ms_min", "setup_s_max", "wall_s", "finite")
+
+
+# --------------------------------------------------------------------------- #
+# node layout / state (generic: sysfs NUMA nodes, /proc/meminfo, loadavg)
+# --------------------------------------------------------------------------- #
+def _parse_cpulist(text: str) -> list[int]:
+    cpus: list[int] = []
+    for part in text.strip().split(","):
+        if not part:
+            continue
+        if "-" in part:
+            a, b = part.split("-", 1)
+            cpus.extend(range(int(a), int(b) + 1))
+        else:
+            cpus.append(int(part))
+    return cpus
+
+
+def numa_layout() -> dict:
+    """NUMA domains of this node and how many of their cores the affinity mask allows.
+
+    Returns ``{"domains": [{"node": k, "cpus_total": n, "cpus_allowed": m}, ...],
+    "cpus_allowed_total": m_total, "cpus_total": n_total, "source": ...}``.  Falls back to a
+    single domain covering the affinity mask when sysfs NUMA information is unavailable."""
+    allowed = sorted(os.sched_getaffinity(0))
+    allowed_set = set(allowed)
+    domains: list[dict] = []
+    root = Path("/sys/devices/system/node")
+    if root.is_dir():
+        for p in sorted(root.glob("node[0-9]*/cpulist"), key=lambda q: int(q.parent.name[4:])):
+            try:
+                cpus = _parse_cpulist(p.read_text())
+            except OSError:
+                continue
+            if not cpus:
+                continue
+            n_allowed = sum(1 for c in cpus if c in allowed_set)
+            domains.append(
+                {
+                    "node": int(p.parent.name[4:]),
+                    "cpus_total": len(cpus),
+                    "cpus_allowed": n_allowed,
+                }
+            )
+    source = "sysfs"
+    if not domains:
+        domains = [{"node": 0, "cpus_total": len(allowed), "cpus_allowed": len(allowed)}]
+        source = "affinity-only"
+    active = [d for d in domains if d["cpus_allowed"] > 0]
+    return {
+        "domains": domains,
+        "domains_with_allowed_cpus": len(active),
+        "cpus_allowed_total": len(allowed),
+        "cpus_total": sum(d["cpus_total"] for d in domains),
+        "source": source,
+    }
+
+
+def _meminfo_kb() -> dict:
+    out: dict = {}
+    try:
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            key, _, rest = line.partition(":")
+            if key in ("MemTotal", "MemAvailable", "MemFree"):
+                out[key + "_kb"] = int(rest.split()[0])
+    except OSError:
+        pass
+    return out
+
+
+def node_snapshot() -> dict:
+    """Numeric node state at one instant (no host name, no paths)."""
+    layout = numa_layout()
+    free_kb: dict[str, int] = {}
+    for d in layout["domains"]:
+        p = Path("/sys/devices/system/node/node%d/meminfo" % d["node"])
+        try:
+            for line in p.read_text().splitlines():
+                if "MemFree" in line:
+                    free_kb["node%d_free_kb" % d["node"]] = int(line.split()[-2])
+                    break
+        except OSError:
+            pass
+    try:
+        load1, load5, load15 = os.getloadavg()
+    except OSError:
+        load1 = load5 = load15 = float("nan")
+    snap = {
+        "utc": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "n_cpus_allowed": layout["cpus_allowed_total"],
+        "n_cpus_node": layout["cpus_total"],
+        "n_numa_domains": layout["domains_with_allowed_cpus"],
+        "n_numa_domains_node": len(layout["domains"]),
+        "numa_source": layout["source"],
+        "cpus_allowed_per_domain": [d["cpus_allowed"] for d in layout["domains"]],
+        "cpus_total_per_domain": [d["cpus_total"] for d in layout["domains"]],
+        "load1": round(load1, 3),
+        "load5": round(load5, 3),
+        "load15": round(load15, 3),
+        "mem": _meminfo_kb(),
+        "domain_free_kb": free_kb,
+    }
+    return snap
+
+
+# --------------------------------------------------------------------------- #
+# solver invocation
+# --------------------------------------------------------------------------- #
+def solver_command(args, fx_file: str) -> list[str]:
+    cmd = [
+        sys.executable,
+        "-u",
+        "-m",
+        "tensorlbm.suboff_fast_cpu",
+        "--L",
+        str(args.L),
+        "--P",
+        str(args.P),
+        "--steps",
+        str(args.steps),
+        "--warm",
+        str(args.warm),
+        "--init",
+        args.init,
+        "--re",
+        str(args.re),
+        "--u-in",
+        str(args.u_in),
+        "--eps",
+        str(args.eps),
+        "--log-every",
+        str(args.log_every),
+        "--pin",
+        args.pin,
+        "--stream",
+        args.stream,
+        "--tag",
+        "%s_r" % args.tag if args.tag else "",
+    ]
+    if args.threads is not None and args.threads > 0:
+        cmd += ["--threads", str(args.threads)]
+    if fx_file:
+        cmd += ["--fx-file", fx_file]
+    return cmd
+
+
+def parse_sres(stdout: str) -> dict:
+    """The last ``SRES {...}`` JSON record printed by the solver (raises ValueError if absent)."""
+    rec = None
+    for line in stdout.splitlines():
+        if line.startswith("SRES "):
+            rec = json.loads(line[5:])
+    if rec is None:
+        raise ValueError("no SRES line in solver output")
+    return rec
+
+
+def _sanitize(text: str, needles: list[str]) -> str:
+    for n in needles:
+        if n:
+            text = text.replace(n, "<path>")
+    return text
+
+
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    h.update(path.read_bytes())
+    return h.hexdigest()
+
+
+def _rusage_cpu() -> tuple[float, float]:
+    import resource
+
+    ru = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return float(ru.ru_utime), float(ru.ru_stime)
+
+
+
+def _write_json(result: dict, path: Path) -> None:
+    """Atomic write so a killed run never leaves a half-written record."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(result, indent=2, sort_keys=False) + "\n")
+    os.replace(tmp, path)
+
+
+def run_repeat(args, repeat_idx: int, work_dir: Path, repo_root: Path) -> dict:
+    fx_file = str(work_dir / ("fx_r%d.txt" % (repeat_idx + 1)))
+    cmd = solver_command(args, fx_file)
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.pathsep.join(
+        [str(repo_root / "src"), str(repo_root)] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else [])
+    )
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    env["PYTHONUNBUFFERED"] = "1"
+    if args.threads is not None and args.threads > 0:
+        t = str(args.threads)
+        env["OMP_NUM_THREADS"] = t
+        env["MKL_NUM_THREADS"] = t
+        env["OPENBLAS_NUM_THREADS"] = t
+    snap = node_snapshot()
+    u0, s0 = _rusage_cpu()
+    t0 = time.perf_counter()
+    proc = subprocess.run(
+        cmd,
+        cwd=str(repo_root),
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    wall_ext = time.perf_counter() - t0
+    u1, s1 = _rusage_cpu()
+    rec: dict = {
+        "repeat": repeat_idx + 1,
+        "node_snapshot": snap,
+        "returncode": proc.returncode,
+        "wall_external_s": round(wall_ext, 3),
+        "cpu_user_s": round(u1 - u0, 3),
+        "cpu_sys_s": round(s1 - s0, 3),
+        "cpu_total_s": round((u1 - u0) + (s1 - s0), 3),
+    }
+    n_allowed = max(1, int(snap["n_cpus_allowed"]))
+    rec["cpu_util"] = round(rec["cpu_total_s"] / (wall_ext * n_allowed), 4)
+    rec["mean_cores"] = round(rec["cpu_total_s"] / wall_ext, 2)
+    rec["fx_file_rows"] = 0
+    if os.path.exists(fx_file):
+        with open(fx_file) as fh:
+            rec["fx_file_rows"] = sum(1 for _ in fh)
+    try:
+        sres = parse_sres(proc.stdout)
+    except ValueError as exc:
+        rec["error"] = str(exc)
+        rec["stdout_tail"] = _sanitize(
+            "\n".join(proc.stdout.splitlines()[-12:]), [str(repo_root)]
+        )
+        rec["stderr_tail"] = _sanitize("\n".join(proc.stderr.splitlines()[-12:]), [str(repo_root)])
+        return rec
+    rec["sres"] = sres
+    rec["sres_fields_present"] = all(k in sres for k in SRES_FIELDS)
+    if proc.returncode != 0 or "error" in sres:
+        rec["error"] = "solver rc=%d" % proc.returncode
+        rec["stderr_tail"] = _sanitize(
+            "\n".join(proc.stderr.splitlines()[-12:]), [str(repo_root)]
+        )
+    return rec
+
+
+def summarize(repeats: list[dict]) -> dict:
+    """Mean / min / max / range of the headline quantities over the successful repeats."""
+    ok = [r for r in repeats if "sres" in r and "error" not in r]
+    out: dict = {"n_repeats": len(repeats), "n_ok": len(ok)}
+    if not ok:
+        out["error"] = "no successful repeat"
+        return out
+
+    def stat(key, fn):
+        vals = [float(fn(r)) for r in ok]
+        mean = sum(vals) / len(vals)
+        out[key] = {
+            "mean": round(mean, 4),
+            "min": round(min(vals), 4),
+            "max": round(max(vals), 4),
+            "range": round(max(vals) - min(vals), 4),
+            "range_pct": round(100.0 * (max(vals) - min(vals)) / mean, 3) if mean else None,
+            "values": [round(v, 4) for v in vals],
+        }
+
+    stat("ms_per_step", lambda r: r["sres"]["ms_per_step"])
+    stat("ms_min", lambda r: r["sres"]["ms_min"])
+    stat("mlups", lambda r: r["sres"]["mlups"])
+    stat("setup_s", lambda r: r["sres"]["setup_s_max"])
+    stat("wall_s", lambda r: r["sres"]["wall_s"])
+    stat("wall_external_s", lambda r: r["wall_external_s"])
+    stat("cpu_total_s", lambda r: r["cpu_total_s"])
+    stat("cpu_util", lambda r: r["cpu_util"])
+    stat("mean_cores", lambda r: r["mean_cores"])
+    out["all_finite"] = all(bool(r["sres"].get("finite")) for r in ok)
+    out["threads"] = sorted({int(r["sres"].get("threads", [0])[0]) for r in ok})
+    out["n_cells"] = ok[0]["sres"].get("n_cells")
+    out["grid"] = ok[0]["sres"].get("grid")
+    out["fx_last"] = [r["sres"].get("fx_last") for r in ok]
+    out["fx_mean_tail"] = [r["sres"].get("fx_mean_tail") for r in ok]
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# driver
+# --------------------------------------------------------------------------- #
+def build_parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--L", type=float, default=240.0)
+    ap.add_argument("--P", type=int, default=0, help="rank count; 0 = NUMA domains with allowed cpus")
+    ap.add_argument("--threads", type=int, default=None, help="torch threads per rank; omit = solver default")
+    ap.add_argument("--steps", type=int, default=2000)
+    ap.add_argument("--warm", type=int, default=20)
+    ap.add_argument("--init", default="rest", choices=["rest", "uniform"])
+    ap.add_argument("--re", type=float, default=1000.0)
+    ap.add_argument("--u-in", dest="u_in", type=float, default=0.06)
+    ap.add_argument("--eps", type=float, default=0.5)
+    ap.add_argument("--log-every", dest="log_every", type=int, default=100)
+    ap.add_argument("--pin", default="numa")
+    ap.add_argument("--stream", default="slice")
+    ap.add_argument("--repeats", type=int, default=1, help="back-to-back repeats in this process")
+    ap.add_argument("--tag", default="")
+    ap.add_argument("--node-label", dest="node_label", default="node-X")
+    ap.add_argument("--out", default="", help="write the result JSON here")
+    ap.add_argument("--work-dir", default="", help="keep per-repeat fx files here (default: temp dir)")
+    return ap
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = build_parser()
+    args = ap.parse_args(argv)
+    repo_root = Path(__file__).resolve().parents[1]
+    layout = numa_layout()
+    if not args.P:
+        args.P = max(1, int(layout["domains_with_allowed_cpus"]))
+    if not args.tag:
+        args.tag = "bench"
+    tmp_env = None
+    if args.work_dir:
+        work_dir = Path(args.work_dir)
+        work_dir.mkdir(parents=True, exist_ok=True)
+    else:
+        tmp_env = tempfile.TemporaryDirectory(prefix="suboff_fast_node_")
+        work_dir = Path(tmp_env.name)
+    src = repo_root / "src" / "tensorlbm" / "suboff_fast_cpu.py"
+    result: dict = {
+        "schema": SCHEMA,
+        "started_utc": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "node_label": args.node_label,
+        "config": {
+            "L": args.L,
+            "P": args.P,
+            "threads_arg": args.threads,
+            "steps": args.steps,
+            "warm": args.warm,
+            "init": args.init,
+            "re": args.re,
+            "u_in": args.u_in,
+            "eps": args.eps,
+            "log_every": args.log_every,
+            "pin": args.pin,
+            "stream": args.stream,
+            "repeats": args.repeats,
+            "tag": args.tag,
+        },
+        "solver": {
+            "module": "tensorlbm.suboff_fast_cpu",
+            "source_sha256": _sha256(src) if src.exists() else "",
+        },
+        "node_start": node_snapshot(),
+        "command_template": [
+            "<python>" if tok.endswith("python") or tok.endswith("python3") else tok
+            for tok in solver_command(args, "<fx-file>")
+        ],
+        "repeats": [],
+    }
+    result["command_template"][0] = "python"
+    for i in range(args.repeats):
+        try:
+            result["repeats"].append(run_repeat(args, i, work_dir, repo_root))
+        except Exception as exc:  # noqa: BLE001 - recorded verbatim, the loop continues
+            result["repeats"].append({"repeat": i + 1, "error": "%s: %s" % (type(exc).__name__, exc)})
+        # Incremental flush after every repeat: a wall-clock kill keeps the completed repeats.
+        result["summary"] = summarize(result["repeats"])
+        result["complete"] = False
+        if args.out:
+            _write_json(result, Path(args.out))
+    result["summary"] = summarize(result["repeats"])
+    result["complete"] = True
+    result["finished_utc"] = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    text = json.dumps(result, indent=2, sort_keys=False)
+    if args.out:
+        _write_json(result, Path(args.out))
+    s = result["summary"]
+    if "ms_per_step" in s:
+        print(
+            "BENCH node=%s L=%g P=%d steps=%d reps=%d/%d ms_per_step=%.3f (%.3f..%.3f) "
+            "mlups=%.1f cpu_util=%.3f mean_cores=%.1f all_finite=%s"
+            % (
+                args.node_label,
+                args.L,
+                args.P,
+                args.steps,
+                s["n_ok"],
+                s["n_repeats"],
+                s["ms_per_step"]["mean"],
+                s["ms_per_step"]["min"],
+                s["ms_per_step"]["max"],
+                s["mlups"]["mean"],
+                s["cpu_util"]["mean"],
+                s["mean_cores"]["mean"],
+                s["all_finite"],
+            ),
+            flush=True,
+        )
+    else:
+        print("BENCH node=%s FAILED %s" % (args.node_label, s.get("error", "unknown")), flush=True)
+    if tmp_env is not None:
+        shutil.rmtree(tmp_env.name, ignore_errors=True)
+    return 0 if "ms_per_step" in s else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,501 @@
+{
+  "schema": "tensorlbm-suboff-fast-cpu-node-bench/1",
+  "started_utc": "2026-12-27T11:15:11Z",
+  "node_label": "node-A",
+  "config": {
+    "L": 240.0,
+    "P": 16,
+    "threads_arg": null,
+    "steps": 2000,
+    "warm": 20,
+    "init": "rest",
+    "re": 1000.0,
+    "u_in": 0.06,
+    "eps": 0.5,
+    "log_every": 100,
+    "pin": "numa",
+    "stream": "slice",
+    "repeats": 2,
+    "tag": "bl240_p2a"
+  },
+  "solver": {
+    "module": "tensorlbm.suboff_fast_cpu",
+    "source_sha256": "ce56c58e1ca183988265a0a3e5cf8954379122d67b8411b1d81b244a6269f30b"
+  },
+  "node_start": {
+    "utc": "2026-12-27T11:15:11Z",
+    "n_cpus_allowed": 592,
+    "n_cpus_node": 608,
+    "n_numa_domains": 16,
+    "n_numa_domains_node": 16,
+    "numa_source": "sysfs",
+    "cpus_allowed_per_domain": [
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37,
+      37
+    ],
+    "cpus_total_per_domain": [
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38,
+      38
+    ],
+    "load1": 108.61,
+    "load5": 215.53,
+    "load15": 227.75,
+    "mem": {
+      "MemTotal_kb": 592446008,
+      "MemFree_kb": 440801864,
+      "MemAvailable_kb": 450385128
+    },
+    "domain_free_kb": {
+      "node0_free_kb": 23168444,
+      "node1_free_kb": 23915576,
+      "node2_free_kb": 28727220,
+      "node3_free_kb": 29366000,
+      "node4_free_kb": 27892100,
+      "node5_free_kb": 27796092,
+      "node6_free_kb": 28645512,
+      "node7_free_kb": 29147204,
+      "node8_free_kb": 24780612,
+      "node9_free_kb": 28072184,
+      "node10_free_kb": 28169652,
+      "node11_free_kb": 29355052,
+      "node12_free_kb": 28006648,
+      "node13_free_kb": 27914568,
+      "node14_free_kb": 29045924,
+      "node15_free_kb": 26738648
+    }
+  },
+  "command_template": [
+    "python",
+    "-u",
+    "-m",
+    "tensorlbm.suboff_fast_cpu",
+    "--L",
+    "240.0",
+    "--P",
+    "16",
+    "--steps",
+    "2000",
+    "--warm",
+    "20",
+    "--init",
+    "rest",
+    "--re",
+    "1000.0",
+    "--u-in",
+    "0.06",
+    "--eps",
+    "0.5",
+    "--log-every",
+    "100",
+    "--pin",
+    "numa",
+    "--stream",
+    "slice",
+    "--tag",
+    "bl240_p2a_r",
+    "--fx-file",
+    "<fx-file>"
+  ],
+  "repeats": [
+    {
+      "repeat": 1,
+      "node_snapshot": {
+        "utc": "2026-12-27T11:15:11Z",
+        "n_cpus_allowed": 592,
+        "n_cpus_node": 608,
+        "n_numa_domains": 16,
+        "n_numa_domains_node": 16,
+        "numa_source": "sysfs",
+        "cpus_allowed_per_domain": [
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37
+        ],
+        "cpus_total_per_domain": [
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38
+        ],
+        "load1": 108.61,
+        "load5": 215.53,
+        "load15": 227.75,
+        "mem": {
+          "MemTotal_kb": 592446008,
+          "MemFree_kb": 440801360,
+          "MemAvailable_kb": 450384624
+        },
+        "domain_free_kb": {
+          "node0_free_kb": 23168444,
+          "node1_free_kb": 23915576,
+          "node2_free_kb": 28727220,
+          "node3_free_kb": 29366000,
+          "node4_free_kb": 27892100,
+          "node5_free_kb": 27796092,
+          "node6_free_kb": 28645512,
+          "node7_free_kb": 29147204,
+          "node8_free_kb": 24780612,
+          "node9_free_kb": 28072184,
+          "node10_free_kb": 28169652,
+          "node11_free_kb": 29355052,
+          "node12_free_kb": 28006648,
+          "node13_free_kb": 27914568,
+          "node14_free_kb": 29045924,
+          "node15_free_kb": 26738144
+        }
+      },
+      "returncode": 0,
+      "wall_external_s": 1329.96,
+      "cpu_user_s": 548418.859,
+      "cpu_sys_s": 5797.948,
+      "cpu_total_s": 554216.806,
+      "cpu_util": 0.7039,
+      "mean_cores": 416.72,
+      "fx_file_rows": 22,
+      "sres": {
+        "tag": "bl240_p2a_r",
+        "L": 240.0,
+        "grid": [
+          504,
+          504,
+          1440
+        ],
+        "n_cells": 365783040,
+        "P": 16,
+        "pin": "numa",
+        "stream": "slice",
+        "init": "rest",
+        "threads": [
+          35
+        ],
+        "cpus": [
+          37
+        ],
+        "nzl": [
+          31,
+          32
+        ],
+        "tau": 0.5432,
+        "u_in": 0.06,
+        "re": 1000.0,
+        "eps": 0.5,
+        "warm": 20,
+        "steps": 2000,
+        "ms_per_step": 637.534,
+        "ms_min": 578.193,
+        "mlups": 573.747,
+        "setup_s_max": 37.8,
+        "bbox_cells": 300690,
+        "finite": true,
+        "torch": "2.9.1+cpu",
+        "r_over_l": 0.058343056589365005,
+        "fx_last": 2.83154296875,
+        "fx_mean_tail": 2.99365234375,
+        "fx_min_tail": 2.83154296875,
+        "fx_max_tail": 3.15576171875,
+        "wall_s": 1329.2
+      },
+      "sres_fields_present": true
+    },
+    {
+      "repeat": 2,
+      "node_snapshot": {
+        "utc": "2026-12-27T11:37:22Z",
+        "n_cpus_allowed": 592,
+        "n_cpus_node": 608,
+        "n_numa_domains": 16,
+        "n_numa_domains_node": 16,
+        "numa_source": "sysfs",
+        "cpus_allowed_per_domain": [
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37
+        ],
+        "cpus_total_per_domain": [
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38,
+          38
+        ],
+        "load1": 349.69,
+        "load5": 397.64,
+        "load15": 362.3,
+        "mem": {
+          "MemTotal_kb": 592446008,
+          "MemFree_kb": 440878540,
+          "MemAvailable_kb": 450492852
+        },
+        "domain_free_kb": {
+          "node0_free_kb": 23214028,
+          "node1_free_kb": 23982640,
+          "node2_free_kb": 28719864,
+          "node3_free_kb": 29303208,
+          "node4_free_kb": 27896132,
+          "node5_free_kb": 27786696,
+          "node6_free_kb": 28652624,
+          "node7_free_kb": 29149724,
+          "node8_free_kb": 24784380,
+          "node9_free_kb": 28076748,
+          "node10_free_kb": 28172188,
+          "node11_free_kb": 29358096,
+          "node12_free_kb": 28004572,
+          "node13_free_kb": 27919108,
+          "node14_free_kb": 29049804,
+          "node15_free_kb": 26748236
+        }
+      },
+      "returncode": 0,
+      "wall_external_s": 1338.053,
+      "cpu_user_s": 548767.876,
+      "cpu_sys_s": 5795.737,
+      "cpu_total_s": 554563.613,
+      "cpu_util": 0.7001,
+      "mean_cores": 414.46,
+      "fx_file_rows": 22,
+      "sres": {
+        "tag": "bl240_p2a_r",
+        "L": 240.0,
+        "grid": [
+          504,
+          504,
+          1440
+        ],
+        "n_cells": 365783040,
+        "P": 16,
+        "pin": "numa",
+        "stream": "slice",
+        "init": "rest",
+        "threads": [
+          35
+        ],
+        "cpus": [
+          37
+        ],
+        "nzl": [
+          31,
+          32
+        ],
+        "tau": 0.5432,
+        "u_in": 0.06,
+        "re": 1000.0,
+        "eps": 0.5,
+        "warm": 20,
+        "steps": 2000,
+        "ms_per_step": 639.413,
+        "ms_min": 581.038,
+        "mlups": 572.061,
+        "setup_s_max": 42.5,
+        "bbox_cells": 300690,
+        "finite": true,
+        "torch": "2.9.1+cpu",
+        "r_over_l": 0.058343056589365005,
+        "fx_last": 2.83154296875,
+        "fx_mean_tail": 2.99365234375,
+        "fx_min_tail": 2.83154296875,
+        "fx_max_tail": 3.15576171875,
+        "wall_s": 1336.8
+      },
+      "sres_fields_present": true
+    }
+  ],
+  "summary": {
+    "n_repeats": 2,
+    "n_ok": 2,
+    "ms_per_step": {
+      "mean": 638.4735,
+      "min": 637.534,
+      "max": 639.413,
+      "range": 1.879,
+      "range_pct": 0.294,
+      "values": [
+        637.534,
+        639.413
+      ]
+    },
+    "ms_min": {
+      "mean": 579.6155,
+      "min": 578.193,
+      "max": 581.038,
+      "range": 2.845,
+      "range_pct": 0.491,
+      "values": [
+        578.193,
+        581.038
+      ]
+    },
+    "mlups": {
+      "mean": 572.904,
+      "min": 572.061,
+      "max": 573.747,
+      "range": 1.686,
+      "range_pct": 0.294,
+      "values": [
+        573.747,
+        572.061
+      ]
+    },
+    "setup_s": {
+      "mean": 40.15,
+      "min": 37.8,
+      "max": 42.5,
+      "range": 4.7,
+      "range_pct": 11.706,
+      "values": [
+        37.8,
+        42.5
+      ]
+    },
+    "wall_s": {
+      "mean": 1333.0,
+      "min": 1329.2,
+      "max": 1336.8,
+      "range": 7.6,
+      "range_pct": 0.57,
+      "values": [
+        1329.2,
+        1336.8
+      ]
+    },
+    "wall_external_s": {
+      "mean": 1334.0065,
+      "min": 1329.96,
+      "max": 1338.053,
+      "range": 8.093,
+      "range_pct": 0.607,
+      "values": [
+        1329.96,
+        1338.053
+      ]
+    },
+    "cpu_total_s": {
+      "mean": 554390.2095,
+      "min": 554216.806,
+      "max": 554563.613,
+      "range": 346.807,
+      "range_pct": 0.063,
+      "values": [
+        554216.806,
+        554563.613
+      ]
+    },
+    "cpu_util": {
+      "mean": 0.702,
+      "min": 0.7001,
+      "max": 0.7039,
+      "range": 0.0038,
+      "range_pct": 0.541,
+      "values": [
+        0.7039,
+        0.7001
+      ]
+    },
+    "mean_cores": {
+      "mean": 415.59,
+      "min": 414.46,
+      "max": 416.72,
+      "range": 2.26,
+      "range_pct": 0.544,
+      "values": [
+        416.72,
+        414.46
+      ]
+    },
+    "all_finite": true,
+    "threads": [
+      35
+    ],
+    "n_cells": 365783040,
+    "grid": [
+      504,
+      504,
+      1440
+    ],
+    "fx_last": [
+      2.83154296875,
+      2.83154296875
+    ],
+    "fx_mean_tail": [
+      2.99365234375,
+      2.99365234375
+    ]
+  },
+  "finished_utc": "2026-12-27T11:59:40Z"
+}
