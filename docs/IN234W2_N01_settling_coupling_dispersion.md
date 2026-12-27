@@ -345,7 +345,7 @@ Kynch 1.84%）；**弥散律（AC3）不满足 3% 也
 * 生成器：`benchmarks/settling_dispersion_bench.py`（全部数字；用例缓存 `artifacts/settling_dispersion/cases/`）
 * 工件：`artifacts/settling_dispersion/summary.json`；图：`figures/settling_dispersion/*.png`
 * 测试：`tests/test_settling_coupling.py`（13 项）、`tests/test_settling_dispersion.py`（12 项）
-* 本文件由 `scripts/make_settling_dispersion_doc.py` 从 summary.json 渲染（零手抄）
+* 本文件由 `development/verification/in234w2_n01_settling_dispersion/render_report.py` 从 summary.json 渲染（零手抄）
 * 复用（未重复验证）：`tensorlbm.frazil_suspension`（m7094 认证闭式）、
   `tensorlbm.frazil_settling_lbm.run_settling_column`（仅作跨实现对照）、`tensorlbm.d2q9`、`tensorlbm.passive_scalar`
 * 已知仓内既有失败（与本节点无关，已用父提交 `b32f478e` 的 `__init__.py` 复现同一组 4 项失败）：

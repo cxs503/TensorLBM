@@ -3,17 +3,18 @@
 Every number in the markdown is injected from the artifact (nothing hand-copied);
 run after ``benchmarks/settling_dispersion_bench.py``:
 
-    python scripts/make_settling_dispersion_doc.py
+    python development/verification/in234w2_n01_settling_dispersion/render_report.py
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 SUMMARY = ROOT / "artifacts" / "settling_dispersion" / "summary.json"
-OUT = ROOT / "docs" / "IN234W2_N01_settling_coupling_dispersion.md"
+PUBLISHED_REPORT = ROOT / "docs" / "IN234W2_N01_settling_coupling_dispersion.md"
 
 
 def pct(x: float, digits: int = 2) -> str:
@@ -25,7 +26,18 @@ def sci(x: float) -> str:
 
 
 def main() -> int:
-    s = json.loads(SUMMARY.read_text())
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--summary", type=Path, default=SUMMARY, help="Original campaign summary JSON")
+    parser.add_argument(
+        "--out", type=Path, default=ROOT / "outputs" / "in234w2_n01" / "report.md",
+        help="Rendered scratch report path",
+    )
+    args = parser.parse_args()
+    if args.out.resolve() == PUBLISHED_REPORT.resolve():
+        parser.error("the published report is read-only")
+    if not args.summary.is_file():
+        parser.error(f"original input unavailable: {args.summary}")
+    s = json.loads(args.summary.read_text(encoding="utf-8"))
     acc = s["acceptance"]
     par = s["parameters"]
     disp = s["dispersion"]["cases"]
@@ -441,7 +453,7 @@ Kynch {pct(s['column']['worst_relative_error'])}）；**弥散律（AC3）不满
 * 生成器：`benchmarks/settling_dispersion_bench.py`（全部数字；用例缓存 `artifacts/settling_dispersion/cases/`）
 * 工件：`artifacts/settling_dispersion/summary.json`；图：`figures/settling_dispersion/*.png`
 * 测试：`tests/test_settling_coupling.py`（13 项）、`tests/test_settling_dispersion.py`（12 项）
-* 本文件由 `scripts/make_settling_dispersion_doc.py` 从 summary.json 渲染（零手抄）
+* 本文件由 `development/verification/in234w2_n01_settling_dispersion/render_report.py` 从 summary.json 渲染（零手抄）
 * 复用（未重复验证）：`tensorlbm.frazil_suspension`（m7094 认证闭式）、
   `tensorlbm.frazil_settling_lbm.run_settling_column`（仅作跨实现对照）、`tensorlbm.d2q9`、`tensorlbm.passive_scalar`
 * 已知仓内既有失败（与本节点无关，已用父提交 `b32f478e` 的 `__init__.py` 复现同一组 4 项失败）：
@@ -450,9 +462,9 @@ Kynch {pct(s['column']['worst_relative_error'])}）；**弥散律（AC3）不满
   `test_every_export_imports_cleanly`（`finite_wing_induced_drag` 的三个导出未登记进 `_LAZY_ATTRS`）。
   本节点新增的 11 个导出全部可解析（`hasattr` 检查通过）。
 """
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(doc)
-    print("wrote", OUT, len(doc), "bytes")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(doc, encoding="utf-8")
+    print(f"wrote {args.out}")
     return 0
 
 
