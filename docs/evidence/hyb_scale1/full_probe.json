@@ -1,0 +1,107 @@
+{
+ "domain": 0,
+ "cores": 37,
+ "results": [
+  {
+   "K": 1,
+   "threads": 37,
+   "cores": 37,
+   "domain": 0,
+   "wall_s": 29.25,
+   "cpu_s": 563.61,
+   "busy_fraction": 0.5208,
+   "mlups_item": 133.136,
+   "mlups_domain": 133.1,
+   "cells": 19289340,
+   "steps": 60,
+   "n_ok": 1
+  },
+  {
+   "K": 2,
+   "threads": 18,
+   "cores": 37,
+   "domain": 0,
+   "wall_s": 39.32,
+   "cpu_s": 856.16,
+   "busy_fraction": 0.5885,
+   "mlups_item": 77.071,
+   "mlups_domain": 153.7,
+   "cells": 19289340,
+   "steps": 60,
+   "n_ok": 2
+  },
+  {
+   "K": 3,
+   "threads": 12,
+   "cores": 37,
+   "domain": 0,
+   "wall_s": 56.7,
+   "cpu_s": 1275.01,
+   "busy_fraction": 0.6078,
+   "mlups_item": 55.783,
+   "mlups_domain": 166.1,
+   "cells": 19289340,
+   "steps": 60,
+   "n_ok": 3
+  }
+ ],
+ "node_wide": [
+  {
+   "K": 1,
+   "threads": 37,
+   "cores": 37,
+   "n_domains": 16,
+   "wall_s": 56.25,
+   "cpu_s": 13704.36,
+   "n_items": 16,
+   "n_ok": 16,
+   "busy_fraction": 0.4115,
+   "mlups_node": 786.8,
+   "mlups_per_domain": 49.18,
+   "cells": 19289340,
+   "steps": 30
+  },
+  {
+   "K": 2,
+   "threads": 18,
+   "cores": 37,
+   "n_domains": 16,
+   "wall_s": 89.57,
+   "cpu_s": 22683.03,
+   "n_items": 32,
+   "n_ok": 32,
+   "busy_fraction": 0.4278,
+   "mlups_node": 897.4,
+   "mlups_per_domain": 56.09,
+   "cells": 19289340,
+   "steps": 30
+  },
+  {
+   "K": 3,
+   "threads": 12,
+   "cores": 37,
+   "n_domains": 16,
+   "wall_s": 152.34,
+   "cpu_s": 34279.75,
+   "n_items": 48,
+   "n_ok": 48,
+   "busy_fraction": 0.3801,
+   "mlups_node": 1063.0,
+   "mlups_per_domain": 66.44,
+   "cells": 19289340,
+   "steps": 30
+  }
+ ],
+ "node": {
+  "affinity": 592,
+  "loadavg": [
+   "153.68",
+   "202.32",
+   "220.86"
+  ],
+  "meminfo_kb": {
+   "MemTotal": 592446016,
+   "MemAvailable": 454765832
+  }
+ }
+}
