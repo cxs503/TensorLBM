@@ -1,10 +1,10 @@
 {
   "kind": "tensorlbm.validation_matrix.benchmark_table/v1",
-  "generated_utc": "2026-11-13T01:15:37Z",
-  "matrix_version": "1.1",
+  "generated_utc": "2026-12-27T09:51:54Z",
+  "matrix_version": "1.2",
   "gate": "|err| <= tol at every gated level AND the level series converges (span <= declared max_span_pct; monotone where required)",
   "counts": {
-    "passed": 7,
+    "passed": 8,
     "failed": 3,
     "pending": 1
   },
@@ -27,7 +27,7 @@
           "formula": null,
           "origin": "Ghia, Ghia & Shin 1982, JCP 48:387, Table I (Re=100)",
           "source": "benchmarks/verified/cavity/re100/README.md",
-          "source_sha256": "8753e67dc4638457148ab275764ca67573c0aadfd133ee1dabbc41af349c8314",
+          "source_sha256": "2ad0c9bf09e357431b4fbe5a03dd9b9c41c77da258ed898021bfdf45fcf0fe5c",
           "token": "-0.20581"
         }
       ],
@@ -80,7 +80,7 @@
       "reason": "all metric and convergence criteria passed",
       "repro_cmd": "python benchmarks/verified/cylinder/re100/run.py",
       "artifact": "benchmarks/verified/cylinder/re100/result.json",
-      "artifact_sha256": "b9a27d4b25dbe5dc115e9b5b212b36f4f9e1f8b10cac534fc11b16b525732b6d",
+      "artifact_sha256": "12e4923b74eb55072219e782be54753038e82794b303b7389d80fef81f280b7b",
       "references": [
         {
           "id": "cylinder_cd_re100",
@@ -89,7 +89,7 @@
           "formula": null,
           "origin": "Braza, Chassaing & Ha Minh 1986, JFM 165 (experiment Cd=1.35+-0.05)",
           "source": "benchmarks/verified/cylinder/re100/README.md",
-          "source_sha256": "150a774768337487130c86770d88da7c3aac318185771e466afa2ffced472247",
+          "source_sha256": "36294b605e4268ec71dfb4fb047a507b1e36eff9fe80d81daf1c7b5df83c8a0e",
           "token": "Cd=1.35±0.05"
         },
         {
@@ -99,7 +99,7 @@
           "formula": null,
           "origin": "Braza et al. 1986 (St=0.164-0.165 band; 2-D literature 0.164-0.168)",
           "source": "benchmarks/verified/cylinder/re100/README.md",
-          "source_sha256": "150a774768337487130c86770d88da7c3aac318185771e466afa2ffced472247",
+          "source_sha256": "36294b605e4268ec71dfb4fb047a507b1e36eff9fe80d81daf1c7b5df83c8a0e",
           "token": "St≈0.164-0.165"
         }
       ],
@@ -257,7 +257,7 @@
           "formula": "DNS profile (tabular, not tabulated in-repo)",
           "origin": "Moser, Kim & Mansour 1999, Phys. Fluids 11:943 (Re_tau=178.12)",
           "source": "benchmarks/pending/channel_turb_3d/README.md",
-          "source_sha256": "b54b9ca16252f066301984c2b9e7c5765945ac8b36de72760b5b38c6546f6dfa",
+          "source_sha256": "ecf0878d16da7dc5905952109bc4cb1986c413faa3ec9bce4d06a90827a3a816",
           "token": "Moser, Kim & Mansour 1999"
         }
       ],
@@ -266,8 +266,8 @@
           "metric": "uplus_rms_err_pct",
           "level": "coarse",
           "reference": null,
-          "got": NaN,
-          "err_pct": NaN,
+          "got": null,
+          "err_pct": null,
           "tol_pct": 3.0,
           "gated": true,
           "pass": false
@@ -276,8 +276,8 @@
           "metric": "uplus_rms_err_pct",
           "level": "fine",
           "reference": null,
-          "got": NaN,
-          "err_pct": NaN,
+          "got": null,
+          "err_pct": null,
           "tol_pct": 3.0,
           "gated": true,
           "pass": false
@@ -287,11 +287,11 @@
         {
           "metric": "uplus_rms_err_pct",
           "errors_abs_pct": [
-            NaN,
-            NaN
+            null,
+            null
           ],
           "max_span_pct": 3.0,
-          "span_pct": NaN,
+          "span_pct": null,
           "monotone": false,
           "require_monotone": false,
           "span_ok": false,
@@ -321,7 +321,7 @@
           "formula": null,
           "origin": "analytic Taylor-Green solution (energy decays twice as fast as velocity)",
           "source": "benchmarks/verified/taylor_green_2d/README.md",
-          "source_sha256": "4bc2cdd7501418eea6bf14a3e7c4cdb9d3d75b41c83ef826e8b8c22dbec4cb61",
+          "source_sha256": "8580391ae90be059ea8153d85083bcb9c545067ce77eb2eb7a846158e1e1f54f",
           "token": "γ_E_theory = 4νk²"
         }
       ],
@@ -383,7 +383,7 @@
           "formula": "Delta p = sigma / R (2-D circular droplet)",
           "origin": "Young-Laplace law",
           "source": "benchmarks/verified/laplace_droplet/README.md",
-          "source_sha256": "813960b42c2bb31d8228fb2e44a3a1e9c03dc6c1b972294ee5819083ae0e5e3d",
+          "source_sha256": "4c3a5ef156b43da4d77ba8547abc652d90db244586f156f880be8e1599d64e47",
           "token": "Δp = p_in − p_out = σ / R"
         }
       ],
@@ -479,7 +479,7 @@
           "formula": "viscous RT dispersion relation (Chandrasekhar 5x5 determinant)",
           "origin": "Chandrasekhar 1961, Hydrodynamic and Hydromagnetic Stability, ch. X",
           "source": "benchmarks/pending/rayleigh_taylor/README.md",
-          "source_sha256": "32e4691f3e65d0581cd7cf0cd3e10b899541c7961bb6f6ee7985de6ac9299b16",
+          "source_sha256": "7dd5223a5c99d02221a91daa9d7ab0011679e255366f2fe0c55f4f39dbfe1a33",
           "token": "Chandrasekhar 5×5"
         }
       ],
@@ -496,7 +496,7 @@
       "reason": "all metric and convergence criteria passed",
       "repro_cmd": "python benchmarks/validation_matrix/cases/dam_break_ritter_ci/run.py",
       "artifact": "benchmarks/validation_matrix/cases/dam_break_ritter_ci/result.json",
-      "artifact_sha256": "ab5233c24fae791cdb06633c4184b0dd146d3beca3409c2ee7b67417538f6a60",
+      "artifact_sha256": "90246308b58eea2485bde9b5928b4b503187bf12bb53a2f52f34da1851a25d6e",
       "references": [
         {
           "id": "ritter_front_law",
@@ -621,7 +621,7 @@
           "formula": null,
           "origin": "Blasius Cf = 1.328/sqrt(Re); frozen in the verified artifact as reference.Cf_ref",
           "source": "benchmarks/verified/suboff_re1000/README.md",
-          "source_sha256": "946fa051545632771394ea48fc37a22fc1be0aff53d1e3e3215dab5fd5fe09b7",
+          "source_sha256": "fce0b266a692b66b9c21ffd3dda14ed4b694a6b659df2a6d0262922bc43db98e",
           "token": "0.041995"
         }
       ],
@@ -839,6 +839,108 @@
           "span_ok": false,
           "trend_ok": true,
           "pass": false
+        }
+      ],
+      "unresolved_metrics": []
+    },
+    {
+      "case": "channel_core_path_ci",
+      "slot": "channel",
+      "title": "Body-force driven laminar channel (Poiseuille) through the T2 GPU core path — analytic profile + resolution convergence (CI tier)",
+      "status": "passed",
+      "machine_pass": true,
+      "reason": "all metric and convergence criteria passed",
+      "repro_cmd": "python benchmarks/validation_matrix/cases/channel_core_path/run.py",
+      "artifact": "benchmarks/validation_matrix/cases/channel_core_path/result.json",
+      "artifact_sha256": "af667124d4517899c84f3141593502c8a6c44aa1527f73608800bc84d18f145e",
+      "references": [
+        {
+          "id": "poiseuille_channel_analytic",
+          "quantity": "body-force driven laminar channel centre-line velocity u_max = a/(2 nu) * (H/2)^2 (Poiseuille parabola)",
+          "value": null,
+          "formula": "u(y) = a / (2 nu) * s * (H - s),  s = y - 0.5,  H = ny - 2",
+          "origin": "Batchelor 1967 §4.2 (laminar plane Poiseuille flow, lattice units); analytic anchor implemented in the T2 GPU core-path channel runner",
+          "source": "src/tensorlbm/gpu_core_path.py",
+          "source_sha256": "45f386ec1f42438ddd4d9d0516288d784e008e9981609ac581b8f37152441de0",
+          "token": "u(y) = a / (2 nu) * s * (H - s)"
+        }
+      ],
+      "rows": [
+        {
+          "metric": "u_max_err_pct",
+          "level": "ny=18 (H=16)",
+          "reference": null,
+          "got": 0.3619805975097306,
+          "err_pct": 0.3619805975097306,
+          "tol_pct": 3.0,
+          "gated": true,
+          "pass": true
+        },
+        {
+          "metric": "u_max_err_pct",
+          "level": "ny=34 (H=32)",
+          "reference": null,
+          "got": 0.09902680829032995,
+          "err_pct": 0.09902680829032995,
+          "tol_pct": 3.0,
+          "gated": true,
+          "pass": true
+        },
+        {
+          "metric": "profile_l2_pct",
+          "level": "ny=18 (H=16)",
+          "reference": null,
+          "got": 0.4931380067265416,
+          "err_pct": 0.4931380067265416,
+          "tol_pct": 3.0,
+          "gated": true,
+          "pass": true
+        },
+        {
+          "metric": "profile_l2_pct",
+          "level": "ny=34 (H=32)",
+          "reference": null,
+          "got": 0.13101766802022097,
+          "err_pct": 0.13101766802022097,
+          "tol_pct": 3.0,
+          "gated": true,
+          "pass": true
+        },
+        {
+          "metric": "mass_drift_pct",
+          "level": "ny=18 (H=16)",
+          "reference": null,
+          "got": 4.852096202601075e-06,
+          "err_pct": 4.852096202601075e-06,
+          "tol_pct": 0.001,
+          "gated": true,
+          "pass": true
+        },
+        {
+          "metric": "mass_drift_pct",
+          "level": "ny=34 (H=32)",
+          "reference": null,
+          "got": 1.5349976911771535e-05,
+          "err_pct": 1.5349976911771535e-05,
+          "tol_pct": 0.001,
+          "gated": true,
+          "pass": true
+        }
+      ],
+      "convergence": [
+        {
+          "metric": "u_max_err_pct",
+          "errors_abs_pct": [
+            0.3619805975097306,
+            0.09902680829032995
+          ],
+          "max_span_pct": 3.0,
+          "span_pct": 0.26295378921940066,
+          "monotone": true,
+          "require_monotone": true,
+          "span_ok": true,
+          "trend_ok": true,
+          "pass": true
         }
       ],
       "unresolved_metrics": []

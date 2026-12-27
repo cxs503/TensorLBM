@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import datetime as _dt
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -48,10 +49,19 @@ def _fmt(value) -> str:
     if value is None:
         return "—"
     if isinstance(value, float):
-        if value != value:  # NaN
-            return "nan"
         return f"{value:.6g}"
     return str(value)
+
+
+def _json_safe(value):
+    """Represent unresolved measurements as null in the public table."""
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    if isinstance(value, dict):
+        return {key: _json_safe(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_json_safe(item) for item in value]
+    return value
 
 
 def build() -> dict:
@@ -97,7 +107,7 @@ def build() -> dict:
         )
     counts = {s: sum(1 for c in cases if c["status"] == s)
               for s in ("passed", "failed", "pending")}
-    return {
+    return _json_safe({
         "kind": "tensorlbm.validation_matrix.benchmark_table/v1",
         "generated_utc": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "matrix_version": matrix["version"],
@@ -105,7 +115,7 @@ def build() -> dict:
                  "(span <= declared max_span_pct; monotone where required)"),
         "counts": counts,
         "cases": cases,
-    }
+    })
 
 
 def render_md(table: dict) -> str:
@@ -121,6 +131,7 @@ def render_md(table: dict) -> str:
         "Every number below is read from the case artifact and judged by "
         "`criteria.py`; the reference column carries its in-repo anchor and the "
         "sha256 of the file the anchor was read from.",
+        "Unavailable values appear as — (null in JSON).",
         "",
         "## Per-level comparison",
         "",
@@ -214,7 +225,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     table = build()
-    JSON_OUT.write_text(json.dumps(table, indent=2, ensure_ascii=False) + "\n",
+    JSON_OUT.write_text(json.dumps(table, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
                         encoding="utf-8")
     MD_OUT.write_text(render_md(table), encoding="utf-8")
     c = table["counts"]

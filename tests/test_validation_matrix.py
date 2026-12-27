@@ -284,6 +284,10 @@ def test_benchmark_table_is_consistent_with_the_verdicts():
     assert len(table["cases"]) == len(matrix["cases"])
     assert sum(table["counts"].values()) == len(matrix["cases"])
     assert not mbt.check_consistency(table), mbt.check_consistency(table)
+    assert json.loads(json.dumps(table, allow_nan=False)) == table
+    channel = next(case for case in table["cases"] if case["case"] == "channel_turb_re180")
+    assert channel["status"] == "failed"
+    assert any(row["err_pct"] is None and not row["pass"] for row in channel["rows"])
     for case in table["cases"]:
         assert case["repro_cmd"], case["case"]
         assert case["status"] in criteria.STATUSES
