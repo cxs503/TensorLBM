@@ -1,0 +1,171 @@
+{
+ "case": "2D-2",
+ "re": 100.0,
+ "D_cells": 20,
+ "nx": 440,
+ "ny": 82,
+ "dx": 0.005,
+ "cells": 36080,
+ "u_mean_lb": 0.0833,
+ "u_max_lb": 0.12496857345104218,
+ "nu_lb": 0.016659999999999998,
+ "tau": 0.54998,
+ "n_steps": 6000,
+ "seed_steps": 1500,
+ "seed_ampl_frac": 0.05,
+ "avg_window": 6000,
+ "avg_window_start_step": 1,
+ "period_steps_analytic": 800.3201280512205,
+ "period_steps_acf": 791.8391728633987,
+ "period_steps_fft": 814.1157675873849,
+ "n_solid_cells": 317,
+ "n_surface_cells": 56,
+ "probes": {
+  "row": 40,
+  "cols": {
+   "up_near": 29,
+   "up_far": 27,
+   "dn_near": 51,
+   "dn_far": 53
+  },
+  "x_m": {
+   "x_up_near": 0.145,
+   "x_up_far": 0.135,
+   "x_dn_near": 0.255,
+   "x_dn_far": 0.265
+  },
+  "p_up_near": 0.34834198156992596,
+  "p_up_far": 0.34724676609039307,
+  "p_dn_near": 0.3299613396326701,
+  "p_dn_far": 0.32991790771484375,
+  "p_up_probe": 0.34888958930969244,
+  "p_dn_probe": 0.3299830555915833
+ },
+ "cd": 3.532855140280268,
+ "cd_std": 2.022059989601547,
+ "cd_stderr": 0.02610468221586378,
+ "cd_first_half": 3.6558318209258704,
+ "cd_second_half": 3.4098784596346636,
+ "cl_mean": -0.02987452941850023,
+ "cl_amp": 0.766573472369098,
+ "cl_amp_peakpick_legacy": 1.2281397173100674,
+ "cl_amp_stats": {
+  "amp": 0.766573472369098,
+  "amp_fundamental": 0.766573472369098,
+  "n_samples": 6000,
+  "period_steps": 791.8391728633987,
+  "n_periods": 7,
+  "per_period": [
+   0.931665,
+   0.830077,
+   0.893776,
+   1.061057,
+   1.078615,
+   1.072344,
+   1.170317
+  ],
+  "iqr": 0.1627587362454499,
+  "stderr": 0.07709928113173388,
+  "st_fit": 0.297148872789664,
+  "estimator_disagreement_pct": NaN,
+  "status": "ok",
+  "amp_peakpick_median": 1.0610568055581702,
+  "peakpick_excess_pct": 38.41553925404833,
+  "amplitude_convention": "fundamental (least-squares fit at the shedding frequency)",
+  "fundamental_tolerance_pct": 10.0,
+  "method": "median of per-period half peak-to-peak + fundamental cross-check",
+  "period_acf": 791.8391728633987,
+  "warning": "peak-pick exceeds the fundamental by 38.4% (>10.0%): noisy or non-sinusoidal record"
+ },
+ "transient_steps": 0,
+ "transient_periods": 0.0,
+ "st": 0.2949163349665684,
+ "st_acf": 0.30321313549965717,
+ "st_fft": 0.2949163349665684,
+ "st_acf_vs_fft_pct": 2.813272630025499,
+ "st_ambiguous": false,
+ "dp": 5.449440391217942,
+ "dp_over_rho_u2": 2.724720195608971,
+ "dp_nearest_fluid_columns": 5.297862320127819,
+ "dp_stderr": 0.025363908417366025,
+ "wall_s": 56.1,
+ "reference_source": "Sch\u00e4fer & Turek 1996, NNFM 48, pp. 547-566, Table 3 (2D-2)",
+ "st_extraction": {
+  "n_samples": 6000,
+  "period_acf": 791.8391728633987,
+  "period_fft": 814.1157675873849,
+  "st_acf": 0.30321313549965717,
+  "st_fft": 0.2949163349665684,
+  "acf_peak_lag": 792,
+  "fft_peak_hz": 0.0012283265351357574
+ },
+ "log": [
+  {
+   "step": 5000,
+   "cd_recent": 3.4025,
+   "cl_recent": -0.4844,
+   "dp_recent": 5.27,
+   "wall_s": 46.1
+  }
+ ],
+ "bench": {
+  "cd": {
+   "value": 3.532855140280268,
+   "band": [
+    3.22,
+    3.24
+   ],
+   "band_mid": 3.2300000000000004,
+   "err_pct_vs_mid": 9.376320132516021,
+   "inside_band": false,
+   "err_pct_vs_nearest_bound": 9.038738897539126
+  },
+  "cl_amp": {
+   "value": 0.766573472369098,
+   "band": [
+    0.99,
+    1.01
+   ],
+   "band_mid": 1.0,
+   "err_pct_vs_mid": -23.3426527630902,
+   "inside_band": false,
+   "err_pct_vs_nearest_bound": -22.568336124333534
+  },
+  "st": {
+   "value": 0.2949163349665684,
+   "band": [
+    0.295,
+    0.305
+   ],
+   "band_mid": 0.3,
+   "err_pct_vs_mid": -1.6945550111438688,
+   "inside_band": false,
+   "err_pct_vs_nearest_bound": -0.028361028281898768
+  },
+  "dp": {
+   "value": 5.449440391217942,
+   "band": [
+    4.92,
+    5.0
+   ],
+   "band_mid": 4.96,
+   "err_pct_vs_mid": 9.867749822942374,
+   "inside_band": false,
+   "err_pct_vs_nearest_bound": 8.988807824358833
+  }
+ },
+ "err_pct": {
+  "cd": 9.376320132516021,
+  "cl_amp": -23.3426527630902,
+  "st": -1.6945550111438688,
+  "dp": 9.867749822942374
+ },
+ "drift_pct": {
+  "cd": -6.7276990118466955
+ },
+ "series_file": "artifacts/m35570/runs/series_local_field_D20.npz",
+ "field_file": "artifacts/m35570/runs/field_local_field_D20.npz",
+ "series_window_start_step": 1,
+ "tag": "local_field_D20",
+ "seed_ampl": 0.05
+}

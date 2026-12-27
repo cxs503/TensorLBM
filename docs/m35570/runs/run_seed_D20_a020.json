@@ -1,0 +1,187 @@
+{
+ "case": "2D-2",
+ "re": 100.0,
+ "D_cells": 20,
+ "nx": 440,
+ "ny": 82,
+ "dx": 0.005,
+ "cells": 36080,
+ "u_mean_lb": 0.0833,
+ "u_max_lb": 0.12496857345104218,
+ "nu_lb": 0.016659999999999998,
+ "tau": 0.54998,
+ "n_steps": 14000,
+ "seed_steps": 1601,
+ "seed_ampl_frac": 0.2,
+ "avg_window": 14000,
+ "avg_window_start_step": 1,
+ "period_steps_analytic": 800.3201280512205,
+ "period_steps_acf": 792.1181361262643,
+ "period_steps_fft": 785.7341049818388,
+ "n_solid_cells": 317,
+ "n_surface_cells": 56,
+ "probes": {
+  "row": 40,
+  "cols": {
+   "up_near": 29,
+   "up_far": 27,
+   "dn_near": 51,
+   "dn_far": 53
+  },
+  "x_m": {
+   "x_up_near": 0.145,
+   "x_up_far": 0.135,
+   "x_dn_near": 0.255,
+   "x_dn_far": 0.265
+  },
+  "p_up_near": 0.34830037752787274,
+  "p_up_far": 0.34722499052683514,
+  "p_dn_near": 0.3298095067342122,
+  "p_dn_far": 0.3298252622286479,
+  "p_up_probe": 0.34883807102839154,
+  "p_dn_probe": 0.3298016289869944
+ },
+ "cd": 3.4913877954480568,
+ "cd_std": 1.3308006279938922,
+ "cd_stderr": 0.011247318129444198,
+ "cd_first_half": 3.523735799166404,
+ "cd_second_half": 3.459039791729711,
+ "cl_mean": -0.0350615498599856,
+ "cl_amp": 1.0105861335595827,
+ "cl_amp_peakpick_legacy": 1.2523513205728252,
+ "cl_amp_stats": {
+  "amp": 1.0105861335595827,
+  "amp_fundamental": 1.0105861335595827,
+  "n_samples": 14000,
+  "period_steps": 792.1181361262643,
+  "n_periods": 17,
+  "per_period": [
+   0.952666,
+   0.864079,
+   0.940169,
+   1.079518,
+   1.129079,
+   1.112136,
+   1.15343,
+   1.252351,
+   1.225815,
+   1.188525,
+   1.183178,
+   1.213941,
+   1.21605,
+   1.186429,
+   1.186903,
+   1.210566,
+   1.209518
+  ],
+  "iqr": 0.09843039788096464,
+  "stderr": 0.029919878088433074,
+  "st_fit": 0.3028032454223691,
+  "estimator_disagreement_pct": NaN,
+  "status": "ok",
+  "amp_peakpick_median": 1.1864286894510956,
+  "peakpick_excess_pct": 17.400056269537707,
+  "amplitude_convention": "fundamental (least-squares fit at the shedding frequency)",
+  "fundamental_tolerance_pct": 10.0,
+  "method": "median of per-period half peak-to-peak + fundamental cross-check",
+  "period_acf": 792.1181361262643,
+  "warning": "peak-pick exceeds the fundamental by 17.4% (>10.0%): noisy or non-sinusoidal record"
+ },
+ "transient_steps": 0,
+ "transient_periods": 0.0,
+ "st": 0.30556906833122083,
+ "st_acf": 0.30310635177414325,
+ "st_fft": 0.30556906833122083,
+ "st_acf_vs_fft_pct": 0.8059443223514126,
+ "st_ambiguous": false,
+ "dp": 5.486883937170687,
+ "dp_over_rho_u2": 2.7434419685853433,
+ "dp_nearest_fluid_columns": 5.329633642747044,
+ "dp_stderr": 0.010964610366590646,
+ "wall_s": 62.3,
+ "reference_source": "Sch\u00e4fer & Turek 1996, NNFM 48, pp. 547-566, Table 3 (2D-2)",
+ "st_extraction": {
+  "n_samples": 14000,
+  "period_acf": 792.1181361262643,
+  "period_fft": 785.7341049818388,
+  "st_acf": 0.30310635177414325,
+  "st_fft": 0.30556906833122083,
+  "acf_peak_lag": 792,
+  "fft_peak_hz": 0.0012726951695995348
+ },
+ "log": [
+  {
+   "step": 5000,
+   "cd_recent": 3.4087,
+   "cl_recent": -0.4871,
+   "dp_recent": 5.2821,
+   "wall_s": 23.6
+  },
+  {
+   "step": 10000,
+   "cd_recent": 3.4902,
+   "cl_recent": 0.2251,
+   "dp_recent": 5.4017,
+   "wall_s": 47.5
+  }
+ ],
+ "bench": {
+  "cd": {
+   "value": 3.4913877954480568,
+   "band": [
+    3.22,
+    3.24
+   ],
+   "band_mid": 3.2300000000000004,
+   "err_pct_vs_mid": 8.092501407060567,
+   "inside_band": false,
+   "err_pct_vs_nearest_bound": 7.7588825755573
+  },
+  "cl_amp": {
+   "value": 1.0105861335595827,
+   "band": [
+    0.99,
+    1.01
+   ],
+   "band_mid": 1.0,
+   "err_pct_vs_mid": 1.058613355958271,
+   "inside_band": false,
+   "err_pct_vs_nearest_bound": 0.058033025701257644
+  },
+  "st": {
+   "value": 0.30556906833122083,
+   "band": [
+    0.295,
+    0.305
+   ],
+   "band_mid": 0.3,
+   "err_pct_vs_mid": 1.8563561104069464,
+   "inside_band": false,
+   "err_pct_vs_nearest_bound": 0.18657978072814244
+  },
+  "dp": {
+   "value": 5.486883937170687,
+   "band": [
+    4.92,
+    5.0
+   ],
+   "band_mid": 4.96,
+   "err_pct_vs_mid": 10.622660023602553,
+   "inside_band": false,
+   "err_pct_vs_nearest_bound": 9.737678743413731
+  }
+ },
+ "err_pct": {
+  "cd": 8.092501407060567,
+  "cl_amp": 1.058613355958271,
+  "st": 1.8563561104069464,
+  "dp": 10.622660023602553
+ },
+ "drift_pct": {
+  "cd": -1.8360061912700152
+ },
+ "series_file": "artifacts/m35570/runs/series_seed_D20_a020.npz",
+ "series_window_start_step": 1,
+ "tag": "seed_D20_a020",
+ "seed_ampl": 0.2
+}

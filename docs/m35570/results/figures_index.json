@@ -1,0 +1,8 @@
+{
+ "fig1_rootcause": "Fig.1 C_L record of the frozen D28/D40 runs: the legacy metric takes its maximum from the start-up period and its minimum from a later period; the settled per-period median is far below.",
+ "fig2_envelope": "Fig.2 Per-period amplitude envelope of every frozen record; the legacy whole-record metric (dashed) lies above every single period.",
+ "fig3_grid": "Fig.3 Grid dependence: the legacy error is grid-independent (a post-processing signature), the corrected error converges.",
+ "fig4_window": "Fig.4 Sensitivity of the corrected amplitude to the discarded transient length (0/3/5/7/9 periods).",
+ "fig5_seed": "Fig.5 Inlet-seed sweep at D=20: the start-up overshoot follows the seed amplitude, the settled amplitude does not.",
+ "fig6_field": "Fig.6 Vorticity field and centreline velocity of the D=20 run at 7.5 shedding periods (local short run, 6000 steps) - the Karman street the lift signal is integrated from."
+}
