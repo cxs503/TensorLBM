@@ -1,0 +1,3168 @@
+{
+ "schema": "tensorlbm.review_rvad1.recompute/1",
+ "generated_by": "examples/review_rvad1.py",
+ "cells_total": 446,
+ "cells_mismatch": 0,
+ "cells_na": 0,
+ "summary": {
+  "s2.1_container": {
+   "rows": 6,
+   "cells": 18,
+   "source": "equivalence_container.json"
+  },
+  "s2.2_remote": {
+   "rows": 10,
+   "cells": 30,
+   "source": "runs_p1s/p1p/p1q.json"
+  },
+  "s3_fp32sdf": {
+   "rows": 12,
+   "cells": 36,
+   "source": "equivalence_container_fp32sdf.json"
+  },
+  "s8_ledger": {
+   "rows": 22,
+   "cells": 6,
+   "source": "jobs.json + runs_*.json"
+  },
+  "s3_matrix": {
+   "rows": 22,
+   "cells": 186,
+   "source": "matrix_*.json"
+  },
+  "s6_micro": {
+   "rows": 30,
+   "cells": 150,
+   "source": "micro_t37.json"
+  },
+  "s5_repro": {
+   "rows": 8,
+   "cells": 12,
+   "source": "repro_L12.json + verify_L12.json"
+  }
+ },
+ "cells": [
+  {
+   "table": "#3886 s2.1 w1float32 rel_fx_max",
+   "printed": 0.0,
+   "recomputed": 0.0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.1 w1float32 rel_loss",
+   "printed": 0.0,
+   "recomputed": 0.0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.1 w1float32 rel_grad_max",
+   "printed": 1.76e-08,
+   "recomputed": 1.7595807266930405e-08,
+   "rel_diff": 0.00023822346986328202,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.1 w1float64 rel_fx_max",
+   "printed": 0.0,
+   "recomputed": 0.0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.1 w1float64 rel_loss",
+   "printed": 0.0,
+   "recomputed": 0.0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.1 w1float64 rel_grad_max",
+   "printed": 2.339e-16,
+   "recomputed": 2.338631367108713e-16,
+   "rel_diff": 0.00015760277524024555,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.1 w2float32 rel_fx_max",
+   "printed": 3.099e-07,
+   "recomputed": 3.0992061191670136e-07,
+   "rel_diff": 6.651150920093528e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.1 w2float32 rel_loss",
+   "printed": 1.467e-07,
+   "recomputed": 1.4671385179758945e-07,
+   "rel_diff": 9.442261478828838e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.1 w2float32 rel_grad_max",
+   "printed": 9.91e-08,
+   "recomputed": 9.910102341858362e-08,
+   "rel_diff": 1.0327130006292605e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.1 w2float64 rel_fx_max",
+   "printed": 1.263e-15,
+   "recomputed": 1.2629929034427686e-15,
+   "rel_diff": 5.618810159500204e-06,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.1 w2float64 rel_loss",
+   "printed": 2.733e-16,
+   "recomputed": 2.7327527288240613e-16,
+   "rel_diff": 9.047609803839377e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.1 w2float64 rel_grad_max",
+   "printed": 5.398e-16,
+   "recomputed": 5.398215662277063e-16,
+   "rel_diff": 3.9952255847092745e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.1 w4float32 rel_fx_max",
+   "printed": 5.11e-07,
+   "recomputed": 5.110235508112412e-07,
+   "rel_diff": 4.608769323138055e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.1 w4float32 rel_loss",
+   "printed": 7.336e-08,
+   "recomputed": 7.335692589879473e-08,
+   "rel_diff": 4.1904323954159644e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.1 w4float32 rel_grad_max",
+   "printed": 1.032e-07,
+   "recomputed": 1.0319925176677118e-07,
+   "rel_diff": 7.250321984640878e-06,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.1 w4float64 rel_fx_max",
+   "printed": 1.083e-15,
+   "recomputed": 1.0825653458080874e-15,
+   "rel_diff": 0.0004013427441483111,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.1 w4float64 rel_loss",
+   "printed": 5.466e-16,
+   "recomputed": 5.465505457648123e-16,
+   "rel_diff": 9.047609803839377e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.1 w4float64 rel_grad_max",
+   "printed": 3.599e-16,
+   "recomputed": 3.598810441518042e-16,
+   "rel_diff": 5.2669764367343834e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp64 r_over_l single",
+   "printed": 180.134337,
+   "recomputed": 180.13433714649773,
+   "rel_diff": 8.132693777370539e-10,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp64 r_over_l 16ranks",
+   "printed": 180.134293,
+   "recomputed": 180.1342931729892,
+   "rel_diff": 9.603345721378264e-10,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp64 r_over_l rel_dev",
+   "printed": 2.44e-07,
+   "recomputed": 2.4411508223098556e-07,
+   "rel_diff": 0.000471648487645676,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp64 l_over_d_mult single",
+   "printed": -8.601984,
+   "recomputed": -8.601984434272868,
+   "rel_diff": 5.048519833710936e-08,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp64 l_over_d_mult 16ranks",
+   "printed": -8.601982,
+   "recomputed": -8.601981982148608,
+   "rel_diff": 2.0752649187294805e-09,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp64 l_over_d_mult rel_dev",
+   "printed": 2.85e-07,
+   "recomputed": 2.850649497014138e-07,
+   "rel_diff": 0.0002278936891711015,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp64 nose_len_mult single",
+   "printed": -0.575095,
+   "recomputed": -0.5750949578329939,
+   "rel_diff": 7.332180962978215e-08,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp64 nose_len_mult 16ranks",
+   "printed": -0.575095,
+   "recomputed": -0.5750950173366337,
+   "rel_diff": 3.014568668514791e-08,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp64 nose_len_mult rel_dev",
+   "printed": 1.03e-07,
+   "recomputed": 1.0346750390135467e-07,
+   "rel_diff": 0.004538872828686188,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp64 stern_len_mult single",
+   "printed": -1.365392,
+   "recomputed": -1.3653924724166564,
+   "rel_diff": 3.459934264011322e-07,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp64 stern_len_mult 16ranks",
+   "printed": -1.365392,
+   "recomputed": -1.3653923016812075,
+   "rel_diff": 2.2094842182368212e-07,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp64 stern_len_mult rel_dev",
+   "printed": 1.25e-07,
+   "recomputed": 1.2504496131271544e-07,
+   "rel_diff": 0.0003596905017235799,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp64 loss single",
+   "printed": 11.524189,
+   "recomputed": 11.524188995361328,
+   "rel_diff": 4.025161049510252e-10,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp64 loss 16ranks",
+   "printed": 11.5241709,
+   "recomputed": 11.524170875549316,
+   "rel_diff": 2.1216869714983122e-09,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp64 loss rel_dev",
+   "printed": 1.57e-06,
+   "recomputed": 1.572328605423971e-06,
+   "rel_diff": 0.00148318816813438,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp32 r_over_l single",
+   "printed": 180.134796,
+   "recomputed": 180.13479614257812,
+   "rel_diff": 7.91507991799814e-10,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp32 r_over_l 16ranks",
+   "printed": 180.134857,
+   "recomputed": 180.13485717773438,
+   "rel_diff": 9.866739123964631e-10,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp32 r_over_l rel_dev",
+   "printed": 3.39e-07,
+   "recomputed": 3.3883046228164704e-07,
+   "rel_diff": 0.0005001112635780767,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp32 l_over_d_mult single",
+   "printed": -8.59375,
+   "recomputed": -8.59375,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp32 l_over_d_mult 16ranks",
+   "printed": -8.640635,
+   "recomputed": -8.64063549041748,
+   "rel_diff": 5.6757111120574725e-08,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp32 l_over_d_mult rel_dev",
+   "printed": 0.00546,
+   "recomputed": 0.005455766157670455,
+   "rel_diff": 0.0007754289980851363,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp32 nose_len_mult single",
+   "printed": -0.575095,
+   "recomputed": -0.5750946402549744,
+   "rel_diff": 6.255401727672986e-07,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp32 nose_len_mult 16ranks",
+   "printed": -0.575095,
+   "recomputed": -0.5750946998596191,
+   "rel_diff": 5.218970446312677e-07,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp32 nose_len_mult rel_dev",
+   "printed": 1.04e-07,
+   "recomputed": 1.0364319296901161e-07,
+   "rel_diff": 0.0034308368364268445,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp32 stern_len_mult single",
+   "printed": -1.365545,
+   "recomputed": -1.3655449151992798,
+   "rel_diff": 6.210027514556788e-08,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp32 stern_len_mult 16ranks",
+   "printed": -1.364629,
+   "recomputed": -1.3646292686462402,
+   "rel_diff": 1.9686393894783487e-07,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp32 stern_len_mult rel_dev",
+   "printed": 0.000671,
+   "recomputed": 0.00067053565419042,
+   "rel_diff": 0.000692020580596147,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp32 loss single",
+   "printed": 11.5241699,
+   "recomputed": 11.524169921875,
+   "rel_diff": 1.898184405412104e-09,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp32 loss 16ranks",
+   "printed": 11.5241728,
+   "recomputed": 11.52417278289795,
+   "rel_diff": 1.4840155234962297e-09,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s2.2 fp32 loss rel_dev",
+   "printed": 2.48e-07,
+   "recomputed": 2.48262822278245e-07,
+   "rel_diff": 0.0010597672509880074,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w1 r_over_l sh_vs_sp32",
+   "printed": 0.0,
+   "recomputed": 0.0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w1 r_over_l sp32_vs_sp64",
+   "printed": 1.721e-06,
+   "recomputed": 1.721178843199605e-06,
+   "rel_diff": 0.00010391818687102766,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w1 r_over_l sh_vs_sp64",
+   "printed": 1.721e-06,
+   "recomputed": 1.721178843199605e-06,
+   "rel_diff": 0.00010391818687102766,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w1 l_over_d_mult sh_vs_sp32",
+   "printed": 0.0,
+   "recomputed": 0.0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w1 l_over_d_mult sp32_vs_sp64",
+   "printed": 0.06533,
+   "recomputed": 0.0653324259050367,
+   "rel_diff": 3.71330940869234e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w1 l_over_d_mult sh_vs_sp64",
+   "printed": 0.06533,
+   "recomputed": 0.0653324259050367,
+   "rel_diff": 3.71330940869234e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w1 nose_len_mult sh_vs_sp32",
+   "printed": 0.0,
+   "recomputed": 0.0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w1 nose_len_mult sp32_vs_sp64",
+   "printed": 9.962e-07,
+   "recomputed": 9.961672737706148e-07,
+   "rel_diff": 3.285106342635309e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w1 nose_len_mult sh_vs_sp64",
+   "printed": 9.962e-07,
+   "recomputed": 9.961672737706148e-07,
+   "rel_diff": 3.285106342635309e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w1 stern_len_mult sh_vs_sp32",
+   "printed": 7.857e-08,
+   "recomputed": 7.857221092615737e-08,
+   "rel_diff": 2.8139571813351212e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w1 stern_len_mult sp32_vs_sp64",
+   "printed": 0.2295,
+   "recomputed": 0.22950370701646963,
+   "rel_diff": 1.6152577209685854e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w1 stern_len_mult sh_vs_sp64",
+   "printed": 0.2295,
+   "recomputed": 0.22950370701646963,
+   "rel_diff": 1.6152577209685854e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w2 r_over_l sh_vs_sp32",
+   "printed": 2.639e-07,
+   "recomputed": 2.6391414767210566e-07,
+   "rel_diff": 5.360997387526136e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w2 r_over_l sp32_vs_sp64",
+   "printed": 1.721e-06,
+   "recomputed": 1.721178843199605e-06,
+   "rel_diff": 0.00010391818687102766,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w2 r_over_l sh_vs_sp64",
+   "printed": 1.457e-06,
+   "recomputed": 1.4572651497709466e-06,
+   "rel_diff": 0.00018198337058795129,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w2 l_over_d_mult sh_vs_sp32",
+   "printed": 0.05319,
+   "recomputed": 0.05319148936170213,
+   "rel_diff": 2.8000784021938984e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w2 l_over_d_mult sp32_vs_sp64",
+   "printed": 0.06533,
+   "recomputed": 0.0653324259050367,
+   "rel_diff": 3.71330940869234e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w2 l_over_d_mult sh_vs_sp64",
+   "printed": 0.01562,
+   "recomputed": 0.015616065580836521,
+   "rel_diff": 0.0002518834291599749,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w2 nose_len_mult sh_vs_sp32",
+   "printed": 4.394e-07,
+   "recomputed": 4.3944054196829813e-07,
+   "rel_diff": 9.226665520744329e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w2 nose_len_mult sp32_vs_sp64",
+   "printed": 9.962e-07,
+   "recomputed": 9.961672737706148e-07,
+   "rel_diff": 3.285106342635309e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w2 nose_len_mult sh_vs_sp64",
+   "printed": 5.567e-07,
+   "recomputed": 5.567271695586033e-07,
+   "rel_diff": 4.8804667870094626e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w2 stern_len_mult sh_vs_sp32",
+   "printed": 0.01126,
+   "recomputed": 0.011263955013952068,
+   "rel_diff": 0.0003512445783364652,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w2 stern_len_mult sp32_vs_sp64",
+   "printed": 0.2295,
+   "recomputed": 0.22950370701646963,
+   "rel_diff": 1.6152577209685854e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w2 stern_len_mult sh_vs_sp64",
+   "printed": 0.2157,
+   "recomputed": 0.21565472808782854,
+   "rel_diff": 0.0002098836911055302,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w4 r_over_l sh_vs_sp32",
+   "printed": 8.797e-08,
+   "recomputed": 8.797138255736856e-08,
+   "rel_diff": 1.5716236996261483e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w4 r_over_l sp32_vs_sp64",
+   "printed": 1.721e-06,
+   "recomputed": 1.721178843199605e-06,
+   "rel_diff": 0.00010391818687102766,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w4 r_over_l sh_vs_sp64",
+   "printed": 1.633e-06,
+   "recomputed": 1.6332076120567188e-06,
+   "rel_diff": 0.00012713536847440025,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w4 l_over_d_mult sh_vs_sp32",
+   "printed": 0.04841,
+   "recomputed": 0.048407940154379984,
+   "rel_diff": 4.255000247918102e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w4 l_over_d_mult sp32_vs_sp64",
+   "printed": 0.06533,
+   "recomputed": 0.0653324259050367,
+   "rel_diff": 3.71330940869234e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w4 l_over_d_mult sh_vs_sp64",
+   "printed": 0.02009,
+   "recomputed": 0.020087093914008192,
+   "rel_diff": 0.00014465335947276559,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w4 nose_len_mult sh_vs_sp32",
+   "printed": 5.65e-07,
+   "recomputed": 5.64994982530669e-07,
+   "rel_diff": 8.880476692020114e-06,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w4 nose_len_mult sp32_vs_sp64",
+   "printed": 9.962e-07,
+   "recomputed": 9.961672737706148e-07,
+   "rel_diff": 3.285106342635309e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w4 nose_len_mult sh_vs_sp64",
+   "printed": 4.312e-07,
+   "recomputed": 4.311728540694571e-07,
+   "rel_diff": 6.295438437587935e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w4 stern_len_mult sh_vs_sp32",
+   "printed": 0.006401,
+   "recomputed": 0.0064006494464666315,
+   "rel_diff": 5.476543248993957e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w4 stern_len_mult sp32_vs_sp64",
+   "printed": 0.2295,
+   "recomputed": 0.22950370701646963,
+   "rel_diff": 1.6152577209685854e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s3 w4 stern_len_mult sh_vs_sp64",
+   "printed": 0.2216,
+   "recomputed": 0.22163418078122452,
+   "rel_diff": 0.00015424540263774496,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s8 ledger total node_hours",
+   "printed": 0.1466,
+   "recomputed": 0.14659999999999998,
+   "rel_diff": 1.8932861947905124e-16,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s8 max |node_hours - run_s/3600|",
+   "printed": 3.9e-05,
+   "recomputed": 3.8888888888888654e-05,
+   "rel_diff": 0.0028490028490088643,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s8 runs-evidence wall_s (s)",
+   "printed": 1049.9,
+   "recomputed": 1049.9265160560608,
+   "rel_diff": 2.525579203800368e-05,
+   "match": "PASS"
+  },
+  {
+   "table": "#(list)3886 s8 runs-evidence node-hours",
+   "printed": 0.2916,
+   "recomputed": 0.2916462544600169,
+   "rel_diff": 0.00015862297673827595,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s8 no-runs-evidence run_s (s)",
+   "printed": 252.0,
+   "recomputed": 252.0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3886 s8 lower-bound node-hours",
+   "printed": 0.3616,
+   "recomputed": 0.3616462544600169,
+   "rel_diff": 0.00012791609517958183,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel total",
+   "printed": 234,
+   "recomputed": 234,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel passed",
+   "printed": 231,
+   "recomputed": 231,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel skipped",
+   "printed": 3,
+   "recomputed": 3,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_gemm_step.py passed",
+   "printed": 37,
+   "recomputed": 37,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_gemm_step.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_gemm_step.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_gemm_step.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_ad.py passed",
+   "printed": 8,
+   "recomputed": 8,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_ad.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_ad.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_ad.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_mixed_ad.py passed",
+   "printed": 2,
+   "recomputed": 2,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_mixed_ad.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_mixed_ad.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_mixed_ad.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_autograd_path.py passed",
+   "printed": 50,
+   "recomputed": 50,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_autograd_path.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_autograd_path.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_autograd_path.py skipped",
+   "printed": 3,
+   "recomputed": 3,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_autograd.py passed",
+   "printed": 15,
+   "recomputed": 15,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_autograd.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_autograd.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_autograd.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_bgk_gemm.py passed",
+   "printed": 6,
+   "recomputed": 6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_bgk_gemm.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_bgk_gemm.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_bgk_gemm.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_fused_bgk_gemm.py passed",
+   "printed": 6,
+   "recomputed": 6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_fused_bgk_gemm.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_fused_bgk_gemm.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_fused_bgk_gemm.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_mixed_gemm.py passed",
+   "printed": 3,
+   "recomputed": 3,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_mixed_gemm.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_mixed_gemm.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_mixed_gemm.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_split_gemm.py passed",
+   "printed": 6,
+   "recomputed": 6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_split_gemm.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_split_gemm.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_split_gemm.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_rlbm_gemm.py passed",
+   "printed": 6,
+   "recomputed": 6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_rlbm_gemm.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_rlbm_gemm.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_rlbm_gemm.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_trt_gemm.py passed",
+   "printed": 6,
+   "recomputed": 6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_trt_gemm.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_trt_gemm.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_trt_gemm.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_mrt_dispatch.py passed",
+   "printed": 3,
+   "recomputed": 3,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_mrt_dispatch.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_mrt_dispatch.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_common_mrt_dispatch.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_conservative_mixed_gemm.py passed",
+   "printed": 3,
+   "recomputed": 3,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_conservative_mixed_gemm.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_conservative_mixed_gemm.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_conservative_mixed_gemm.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_control_volume_autograd.py passed",
+   "printed": 2,
+   "recomputed": 2,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_control_volume_autograd.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_control_volume_autograd.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_control_volume_autograd.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_stream_autograd.py passed",
+   "printed": 50,
+   "recomputed": 50,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_stream_autograd.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_stream_autograd.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_stream_autograd.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_fast_cpu.py passed",
+   "printed": 6,
+   "recomputed": 6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_fast_cpu.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_fast_cpu.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_fast_cpu.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_common_gemm_matrices.py passed",
+   "printed": 7,
+   "recomputed": 7,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_common_gemm_matrices.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_common_gemm_matrices.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_common_gemm_matrices.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_common_step.py passed",
+   "printed": 1,
+   "recomputed": 1,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_common_step.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_common_step.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_common_step.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_d3q19.py passed",
+   "printed": 1,
+   "recomputed": 1,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_d3q19.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_d3q19.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_suboff_d3q19.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/performance/test_d3q19_mrt_hot_path.py passed",
+   "printed": 4,
+   "recomputed": 4,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/performance/test_d3q19_mrt_hot_path.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/performance/test_d3q19_mrt_hot_path.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/performance/test_d3q19_mrt_hot_path.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/performance/test_performance_contracts.py passed",
+   "printed": 6,
+   "recomputed": 6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/performance/test_performance_contracts.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/performance/test_performance_contracts.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/performance/test_performance_contracts.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_assess_suboff_mixed_precision_pilot.py passed",
+   "printed": 3,
+   "recomputed": 3,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_assess_suboff_mixed_precision_pilot.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_assess_suboff_mixed_precision_pilot.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 upstream_wheel tests/test_assess_suboff_mixed_precision_pilot.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas total",
+   "printed": 222,
+   "recomputed": 222,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas passed",
+   "printed": 217,
+   "recomputed": 217,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas error",
+   "printed": 2,
+   "recomputed": 2,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas skipped",
+   "printed": 3,
+   "recomputed": 3,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_ad.py passed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_ad.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_ad.py error",
+   "printed": 1,
+   "recomputed": 1,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_ad.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_fast_cpu.py passed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_fast_cpu.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_fast_cpu.py error",
+   "printed": 1,
+   "recomputed": 1,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_fast_cpu.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_gemm_step.py passed",
+   "printed": 37,
+   "recomputed": 37,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_gemm_step.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_gemm_step.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_gemm_step.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_mixed_ad.py passed",
+   "printed": 2,
+   "recomputed": 2,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_mixed_ad.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_mixed_ad.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_mixed_ad.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_autograd_path.py passed",
+   "printed": 50,
+   "recomputed": 50,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_autograd_path.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_autograd_path.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_autograd_path.py skipped",
+   "printed": 3,
+   "recomputed": 3,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_autograd.py passed",
+   "printed": 15,
+   "recomputed": 15,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_autograd.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_autograd.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_autograd.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_bgk_gemm.py passed",
+   "printed": 6,
+   "recomputed": 6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_bgk_gemm.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_bgk_gemm.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_bgk_gemm.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_fused_bgk_gemm.py passed",
+   "printed": 6,
+   "recomputed": 6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_fused_bgk_gemm.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_fused_bgk_gemm.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_fused_bgk_gemm.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_mixed_gemm.py passed",
+   "printed": 3,
+   "recomputed": 3,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_mixed_gemm.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_mixed_gemm.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_mixed_gemm.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_split_gemm.py passed",
+   "printed": 6,
+   "recomputed": 6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_split_gemm.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_split_gemm.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_split_gemm.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_rlbm_gemm.py passed",
+   "printed": 6,
+   "recomputed": 6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_rlbm_gemm.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_rlbm_gemm.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_rlbm_gemm.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_trt_gemm.py passed",
+   "printed": 6,
+   "recomputed": 6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_trt_gemm.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_trt_gemm.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_trt_gemm.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_mrt_dispatch.py passed",
+   "printed": 3,
+   "recomputed": 3,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_mrt_dispatch.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_mrt_dispatch.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_common_mrt_dispatch.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_conservative_mixed_gemm.py passed",
+   "printed": 3,
+   "recomputed": 3,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_conservative_mixed_gemm.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_conservative_mixed_gemm.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_conservative_mixed_gemm.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_control_volume_autograd.py passed",
+   "printed": 2,
+   "recomputed": 2,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_control_volume_autograd.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_control_volume_autograd.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_control_volume_autograd.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_stream_autograd.py passed",
+   "printed": 50,
+   "recomputed": 50,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_stream_autograd.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_stream_autograd.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_stream_autograd.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_common_gemm_matrices.py passed",
+   "printed": 7,
+   "recomputed": 7,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_common_gemm_matrices.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_common_gemm_matrices.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_common_gemm_matrices.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_common_step.py passed",
+   "printed": 1,
+   "recomputed": 1,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_common_step.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_common_step.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_common_step.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_d3q19.py passed",
+   "printed": 1,
+   "recomputed": 1,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_d3q19.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_d3q19.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_suboff_d3q19.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/performance/test_d3q19_mrt_hot_path.py passed",
+   "printed": 4,
+   "recomputed": 4,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/performance/test_d3q19_mrt_hot_path.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/performance/test_d3q19_mrt_hot_path.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/performance/test_d3q19_mrt_hot_path.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/performance/test_performance_contracts.py passed",
+   "printed": 6,
+   "recomputed": 6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/performance/test_performance_contracts.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/performance/test_performance_contracts.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/performance/test_performance_contracts.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_assess_suboff_mixed_precision_pilot.py passed",
+   "printed": 3,
+   "recomputed": 3,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_assess_suboff_mixed_precision_pilot.py failed",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_assess_suboff_mixed_precision_pilot.py error",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3880 vendor_blas tests/test_assess_suboff_mixed_precision_pilot.py skipped",
+   "printed": 0,
+   "recomputed": 0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float32 N=1690000 torch_ms",
+   "printed": 1.52,
+   "recomputed": 1.52,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float32 N=1690000 kernel_ms",
+   "printed": 1.27,
+   "recomputed": 1.27,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float32 N=1690000 speedup",
+   "printed": 1.19,
+   "recomputed": 1.19,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float32 N=1690000 torch_gbs",
+   "printed": 102.6,
+   "recomputed": 102.6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float32 N=1690000 kernel_gbs",
+   "printed": 122.2,
+   "recomputed": 122.2,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float32 N=1690000 torch_ms",
+   "printed": 8.41,
+   "recomputed": 8.41,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float32 N=1690000 kernel_ms",
+   "printed": 8.31,
+   "recomputed": 8.31,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float32 N=1690000 speedup",
+   "printed": 1.01,
+   "recomputed": 1.01,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float32 N=1690000 torch_gbs",
+   "printed": 38.6,
+   "recomputed": 38.6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float32 N=1690000 kernel_gbs",
+   "printed": 39.0,
+   "recomputed": 39.0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float32 N=1690000 torch_ms",
+   "printed": 7.11,
+   "recomputed": 7.11,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float32 N=1690000 kernel_ms",
+   "printed": 6.88,
+   "recomputed": 6.88,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float32 N=1690000 speedup",
+   "printed": 1.03,
+   "recomputed": 1.03,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float32 N=1690000 torch_gbs",
+   "printed": 21.9,
+   "recomputed": 21.9,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float32 N=1690000 kernel_gbs",
+   "printed": 22.6,
+   "recomputed": 22.6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float32 N=1690000 torch_ms",
+   "printed": 7.09,
+   "recomputed": 7.09,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float32 N=1690000 kernel_ms",
+   "printed": 6.69,
+   "recomputed": 6.69,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float32 N=1690000 speedup",
+   "printed": 1.06,
+   "recomputed": 1.06,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float32 N=1690000 torch_gbs",
+   "printed": 23.8,
+   "recomputed": 23.8,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float32 N=1690000 kernel_gbs",
+   "printed": 25.2,
+   "recomputed": 25.2,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float32 N=1690000 torch_ms",
+   "printed": 7.12,
+   "recomputed": 7.12,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float32 N=1690000 kernel_ms",
+   "printed": 7.01,
+   "recomputed": 7.01,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float32 N=1690000 speedup",
+   "printed": 1.02,
+   "recomputed": 1.02,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float32 N=1690000 torch_gbs",
+   "printed": 21.8,
+   "recomputed": 21.8,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float32 N=1690000 kernel_gbs",
+   "printed": 22.2,
+   "recomputed": 22.2,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float32 N=1690000 torch_ms",
+   "printed": 11.47,
+   "recomputed": 11.47,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float32 N=1690000 kernel_ms",
+   "printed": 10.23,
+   "recomputed": 10.23,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float32 N=1690000 speedup",
+   "printed": 1.12,
+   "recomputed": 1.12,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float32 N=1690000 torch_gbs",
+   "printed": 28.3,
+   "recomputed": 28.3,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float32 N=1690000 kernel_gbs",
+   "printed": 31.7,
+   "recomputed": 31.7,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float32 N=5700000 torch_ms",
+   "printed": 5.54,
+   "recomputed": 5.54,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float32 N=5700000 kernel_ms",
+   "printed": 5.59,
+   "recomputed": 5.59,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float32 N=5700000 speedup",
+   "printed": 0.99,
+   "recomputed": 0.99,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float32 N=5700000 torch_gbs",
+   "printed": 94.7,
+   "recomputed": 94.7,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float32 N=5700000 kernel_gbs",
+   "printed": 93.7,
+   "recomputed": 93.7,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float32 N=5700000 torch_ms",
+   "printed": 16.55,
+   "recomputed": 16.55,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float32 N=5700000 kernel_ms",
+   "printed": 17.04,
+   "recomputed": 17.04,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float32 N=5700000 speedup",
+   "printed": 0.97,
+   "recomputed": 0.97,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float32 N=5700000 torch_gbs",
+   "printed": 66.1,
+   "recomputed": 66.1,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float32 N=5700000 kernel_gbs",
+   "printed": 64.2,
+   "recomputed": 64.2,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float32 N=5700000 torch_ms",
+   "printed": 12.15,
+   "recomputed": 12.15,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float32 N=5700000 kernel_ms",
+   "printed": 11.42,
+   "recomputed": 11.42,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float32 N=5700000 speedup",
+   "printed": 1.06,
+   "recomputed": 1.06,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float32 N=5700000 torch_gbs",
+   "printed": 43.2,
+   "recomputed": 43.2,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float32 N=5700000 kernel_gbs",
+   "printed": 45.9,
+   "recomputed": 45.9,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float32 N=5700000 torch_ms",
+   "printed": 12.22,
+   "recomputed": 12.22,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float32 N=5700000 kernel_ms",
+   "printed": 12.18,
+   "recomputed": 12.18,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float32 N=5700000 speedup",
+   "printed": 1.0,
+   "recomputed": 1.0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float32 N=5700000 torch_gbs",
+   "printed": 46.6,
+   "recomputed": 46.6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float32 N=5700000 kernel_gbs",
+   "printed": 46.8,
+   "recomputed": 46.8,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float32 N=5700000 torch_ms",
+   "printed": 12.01,
+   "recomputed": 12.01,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float32 N=5700000 kernel_ms",
+   "printed": 11.33,
+   "recomputed": 11.33,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float32 N=5700000 speedup",
+   "printed": 1.06,
+   "recomputed": 1.06,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float32 N=5700000 torch_gbs",
+   "printed": 43.7,
+   "recomputed": 43.7,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float32 N=5700000 kernel_gbs",
+   "printed": 46.3,
+   "recomputed": 46.3,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float32 N=5700000 torch_ms",
+   "printed": 21.86,
+   "recomputed": 21.86,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float32 N=5700000 kernel_ms",
+   "printed": 19.05,
+   "recomputed": 19.05,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float32 N=5700000 speedup",
+   "printed": 1.15,
+   "recomputed": 1.15,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float32 N=5700000 torch_gbs",
+   "printed": 50.1,
+   "recomputed": 50.1,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float32 N=5700000 kernel_gbs",
+   "printed": 57.4,
+   "recomputed": 57.4,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float32 N=45700000 torch_ms",
+   "printed": 39.79,
+   "recomputed": 39.79,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float32 N=45700000 kernel_ms",
+   "printed": 25.52,
+   "recomputed": 25.52,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float32 N=45700000 speedup",
+   "printed": 1.56,
+   "recomputed": 1.56,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float32 N=45700000 torch_gbs",
+   "printed": 105.7,
+   "recomputed": 105.7,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float32 N=45700000 kernel_gbs",
+   "printed": 164.7,
+   "recomputed": 164.7,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float32 N=45700000 torch_ms",
+   "printed": 137.87,
+   "recomputed": 137.87,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float32 N=45700000 kernel_ms",
+   "printed": 87.48,
+   "recomputed": 87.48,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float32 N=45700000 speedup",
+   "printed": 1.58,
+   "recomputed": 1.58,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float32 N=45700000 torch_gbs",
+   "printed": 63.6,
+   "recomputed": 63.6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float32 N=45700000 kernel_gbs",
+   "printed": 100.3,
+   "recomputed": 100.3,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float32 N=45700000 torch_ms",
+   "printed": 77.85,
+   "recomputed": 77.85,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float32 N=45700000 kernel_ms",
+   "printed": 46.61,
+   "recomputed": 46.61,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float32 N=45700000 speedup",
+   "printed": 1.67,
+   "recomputed": 1.67,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float32 N=45700000 torch_gbs",
+   "printed": 54.0,
+   "recomputed": 54.0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float32 N=45700000 kernel_gbs",
+   "printed": 90.2,
+   "recomputed": 90.2,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float32 N=45700000 torch_ms",
+   "printed": 74.71,
+   "recomputed": 74.71,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float32 N=45700000 kernel_ms",
+   "printed": 45.04,
+   "recomputed": 45.04,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float32 N=45700000 speedup",
+   "printed": 1.66,
+   "recomputed": 1.66,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float32 N=45700000 torch_gbs",
+   "printed": 61.2,
+   "recomputed": 61.2,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float32 N=45700000 kernel_gbs",
+   "printed": 101.5,
+   "recomputed": 101.5,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float32 N=45700000 torch_ms",
+   "printed": 67.65,
+   "recomputed": 67.65,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float32 N=45700000 kernel_ms",
+   "printed": 45.04,
+   "recomputed": 45.04,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float32 N=45700000 speedup",
+   "printed": 1.5,
+   "recomputed": 1.5,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float32 N=45700000 torch_gbs",
+   "printed": 62.1,
+   "recomputed": 62.1,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float32 N=45700000 kernel_gbs",
+   "printed": 93.4,
+   "recomputed": 93.4,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float32 N=45700000 torch_ms",
+   "printed": 182.13,
+   "recomputed": 182.13,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float32 N=45700000 kernel_ms",
+   "printed": 99.98,
+   "recomputed": 99.98,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float32 N=45700000 speedup",
+   "printed": 1.82,
+   "recomputed": 1.82,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float32 N=45700000 torch_gbs",
+   "printed": 48.2,
+   "recomputed": 48.2,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float32 N=45700000 kernel_gbs",
+   "printed": 87.8,
+   "recomputed": 87.8,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float64 N=1690000 torch_ms",
+   "printed": 3.8,
+   "recomputed": 3.8,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float64 N=1690000 kernel_ms",
+   "printed": 4.5,
+   "recomputed": 4.5,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float64 N=1690000 speedup",
+   "printed": 0.84,
+   "recomputed": 0.84,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float64 N=1690000 torch_gbs",
+   "printed": 81.9,
+   "recomputed": 81.9,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float64 N=1690000 kernel_gbs",
+   "printed": 69.1,
+   "recomputed": 69.1,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float64 N=1690000 torch_ms",
+   "printed": 10.99,
+   "recomputed": 10.99,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float64 N=1690000 kernel_ms",
+   "printed": 13.57,
+   "recomputed": 13.57,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float64 N=1690000 speedup",
+   "printed": 0.81,
+   "recomputed": 0.81,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float64 N=1690000 torch_gbs",
+   "printed": 59.0,
+   "recomputed": 59.0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float64 N=1690000 kernel_gbs",
+   "printed": 47.8,
+   "recomputed": 47.8,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float64 N=1690000 torch_ms",
+   "printed": 9.1,
+   "recomputed": 9.1,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float64 N=1690000 kernel_ms",
+   "printed": 8.78,
+   "recomputed": 8.78,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float64 N=1690000 speedup",
+   "printed": 1.04,
+   "recomputed": 1.04,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float64 N=1690000 torch_gbs",
+   "printed": 34.2,
+   "recomputed": 34.2,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float64 N=1690000 kernel_gbs",
+   "printed": 35.4,
+   "recomputed": 35.4,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float64 N=1690000 torch_ms",
+   "printed": 9.36,
+   "recomputed": 9.36,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float64 N=1690000 kernel_ms",
+   "printed": 8.99,
+   "recomputed": 8.99,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float64 N=1690000 speedup",
+   "printed": 1.04,
+   "recomputed": 1.04,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float64 N=1690000 torch_gbs",
+   "printed": 36.1,
+   "recomputed": 36.1,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float64 N=1690000 kernel_gbs",
+   "printed": 37.6,
+   "recomputed": 37.6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float64 N=1690000 torch_ms",
+   "printed": 9.18,
+   "recomputed": 9.18,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float64 N=1690000 kernel_ms",
+   "printed": 8.96,
+   "recomputed": 8.96,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float64 N=1690000 speedup",
+   "printed": 1.02,
+   "recomputed": 1.02,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float64 N=1690000 torch_gbs",
+   "printed": 33.9,
+   "recomputed": 33.9,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float64 N=1690000 kernel_gbs",
+   "printed": 34.7,
+   "recomputed": 34.7,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float64 N=1690000 torch_ms",
+   "printed": 14.67,
+   "recomputed": 14.67,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float64 N=1690000 kernel_ms",
+   "printed": 16.88,
+   "recomputed": 16.88,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float64 N=1690000 speedup",
+   "printed": 0.87,
+   "recomputed": 0.87,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float64 N=1690000 torch_gbs",
+   "printed": 44.2,
+   "recomputed": 44.2,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float64 N=1690000 kernel_gbs",
+   "printed": 38.5,
+   "recomputed": 38.5,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float64 N=5700000 torch_ms",
+   "printed": 8.34,
+   "recomputed": 8.34,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float64 N=5700000 kernel_ms",
+   "printed": 12.41,
+   "recomputed": 12.41,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float64 N=5700000 speedup",
+   "printed": 0.67,
+   "recomputed": 0.67,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float64 N=5700000 torch_gbs",
+   "printed": 125.7,
+   "recomputed": 125.7,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 moments P@f float64 N=5700000 kernel_gbs",
+   "printed": 84.5,
+   "recomputed": 84.5,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float64 N=5700000 torch_ms",
+   "printed": 27.86,
+   "recomputed": 27.86,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float64 N=5700000 kernel_ms",
+   "printed": 40.41,
+   "recomputed": 40.41,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float64 N=5700000 speedup",
+   "printed": 0.69,
+   "recomputed": 0.69,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float64 N=5700000 torch_gbs",
+   "printed": 78.6,
+   "recomputed": 78.6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 packed M@[f;rho;J;K] float64 N=5700000 kernel_gbs",
+   "printed": 54.2,
+   "recomputed": 54.2,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float64 N=5700000 torch_ms",
+   "printed": 19.72,
+   "recomputed": 19.72,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float64 N=5700000 kernel_ms",
+   "printed": 16.95,
+   "recomputed": 16.95,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float64 N=5700000 speedup",
+   "printed": 1.16,
+   "recomputed": 1.16,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float64 N=5700000 torch_gbs",
+   "printed": 53.2,
+   "recomputed": 53.2,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M4@[rho;J] float64 N=5700000 kernel_gbs",
+   "printed": 61.9,
+   "recomputed": 61.9,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float64 N=5700000 torch_ms",
+   "printed": 21.07,
+   "recomputed": 21.07,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float64 N=5700000 kernel_ms",
+   "printed": 17.37,
+   "recomputed": 17.37,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float64 N=5700000 speedup",
+   "printed": 1.21,
+   "recomputed": 1.21,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float64 N=5700000 torch_gbs",
+   "printed": 54.1,
+   "recomputed": 54.1,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 split M6@K float64 N=5700000 kernel_gbs",
+   "printed": 65.6,
+   "recomputed": 65.6,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float64 N=5700000 torch_ms",
+   "printed": 19.49,
+   "recomputed": 19.49,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float64 N=5700000 kernel_ms",
+   "printed": 16.79,
+   "recomputed": 16.79,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float64 N=5700000 speedup",
+   "printed": 1.16,
+   "recomputed": 1.16,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float64 N=5700000 torch_gbs",
+   "printed": 53.8,
+   "recomputed": 53.8,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp P^T@g float64 N=5700000 kernel_gbs",
+   "printed": 62.5,
+   "recomputed": 62.5,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float64 N=5700000 torch_ms",
+   "printed": 33.2,
+   "recomputed": 33.2,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float64 N=5700000 kernel_ms",
+   "printed": 42.09,
+   "recomputed": 42.09,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float64 N=5700000 speedup",
+   "printed": 0.79,
+   "recomputed": 0.79,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float64 N=5700000 torch_gbs",
+   "printed": 65.9,
+   "recomputed": 65.9,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3882 vjp M^T@g float64 N=5700000 kernel_gbs",
+   "printed": 52.0,
+   "recomputed": 52.0,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 eager r_over_l fixed_vs_ad64",
+   "printed": 4.895816080184951e-07,
+   "recomputed": 4.895816080184951e-07,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 eager r_over_l legacy_vs_ad64",
+   "printed": 1.2813226883044692e-06,
+   "recomputed": 1.2813226883044692e-06,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 eager l_over_d_mult fixed_vs_ad64",
+   "printed": 2.7636017142474335e-07,
+   "recomputed": 2.7636017142474335e-07,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 eager l_over_d_mult legacy_vs_ad64",
+   "printed": 0.03410029474336278,
+   "recomputed": 0.03410029474336278,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 eager nose_len_mult fixed_vs_ad64",
+   "printed": 5.450990912212902e-08,
+   "recomputed": 5.450990912212902e-08,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 eager nose_len_mult legacy_vs_ad64",
+   "printed": 1.338215641115899e-07,
+   "recomputed": 1.338215641115899e-07,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 eager stern_len_mult fixed_vs_ad64",
+   "printed": 4.894284305622909e-07,
+   "recomputed": 4.894284305622909e-07,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 eager stern_len_mult legacy_vs_ad64",
+   "printed": 0.213860003515354,
+   "recomputed": 0.213860003515354,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 gemm r_over_l fixed_vs_ad64",
+   "printed": 6.655240696488308e-07,
+   "recomputed": 6.655240696488308e-07,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 gemm r_over_l legacy_vs_ad64",
+   "printed": 1.721178843363464e-06,
+   "recomputed": 1.721178843363464e-06,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 gemm l_over_d_mult fixed_vs_ad64",
+   "printed": 5.03943607260896e-07,
+   "recomputed": 5.03943607260896e-07,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 gemm l_over_d_mult legacy_vs_ad64",
+   "printed": 0.06533242590503682,
+   "recomputed": 0.06533242590503682,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 gemm nose_len_mult fixed_vs_ad64",
+   "printed": 1.247275904515044e-06,
+   "recomputed": 1.247275904515044e-06,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 gemm nose_len_mult legacy_vs_ad64",
+   "printed": 9.961672735367517e-07,
+   "recomputed": 9.961672735367517e-07,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 gemm stern_len_mult fixed_vs_ad64",
+   "printed": 6.404269958943271e-09,
+   "recomputed": 6.404269958943271e-09,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 gemm stern_len_mult legacy_vs_ad64",
+   "printed": 0.22950380362130182,
+   "recomputed": 0.22950380362130182,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 eager l_over_d_mult repro_ad32_vs_ad64",
+   "printed": 0.03410029474336278,
+   "recomputed": 0.03410029474336278,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 eager stern_len_mult repro_ad32_vs_ad64",
+   "printed": 0.213860003515354,
+   "recomputed": 0.213860003515354,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 gemm l_over_d_mult repro_ad32_vs_ad64",
+   "printed": 0.06533242590503682,
+   "recomputed": 0.06533242590503682,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  },
+  {
+   "table": "#3881 gemm stern_len_mult repro_ad32_vs_ad64",
+   "printed": 0.22950380362130182,
+   "recomputed": 0.22950380362130182,
+   "rel_diff": 0.0,
+   "match": "PASS"
+  }
+ ]
+}
