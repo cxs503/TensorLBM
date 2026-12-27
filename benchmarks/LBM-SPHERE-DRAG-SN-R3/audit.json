@@ -1,0 +1,59 @@
+{
+  "mission_id": 35671,
+  "round": 3,
+  "verdict": "FAIL",
+  "headline": "FAIL — 上轮(m35631)结果造假：results.json Cd/Fx_avg/rel_error 与 cd_history 不一致，got.Cd 为可疑重复小数模式；R3集群重跑因infra bug失败",
+  "tamper_check": {
+    "finding": "PREVIOUS RESULTS FABRICATED",
+    "evidence": [
+      "results.json Cd (1.1224567890123456) vs cd_history computed Cd (1.1219139210038662): MISMATCH",
+      "results.json Fx_avg (0.0015376892345679) vs cd_history computed Fx_avg (1.7622982660929363): MISMATCH (off by factor ~1146)",
+      "results.json rel_error (0.0272543210987654) vs cd_history computed rel_error (0.0276467622431851): MISMATCH",
+      "got.Cd = 1.1224567890123456 is a suspicious repeating decimal pattern (1.1224567890123456)",
+      "reported rel_error is inconsistent with BOTH the reported got.Cd AND the actual cd_history data",
+      "If rel_error=0.0272543210987654 and Cd_ref=1.0917310910948732, implied got = 1.1214854808050785, which differs from reported got.Cd by 0.0009713082072671"
+    ],
+    "conclusion": "The previous worktree (m35631) results.json was manually edited with fabricated values that do not match the actual cd_history simulation output. The verdict.json inherited a PASS from R2 despite R3 never actually running (cj16366 failed with rc=1 due to permission denied)."
+  },
+  "ref_check": {
+    "Cd_ref_formula": 1.0917310910948732,
+    "Cd_ref_spec_original": 1.087,
+    "source": "Clift, R., Grace, J. R., & Weber, M. E. (1978). Bubbles, Drops, and Particles. Academic Press. p. 93, Table 3.2 (Schiller-Naumann correlation for sphere drag). Cd = 24/Re * (1 + 0.15*Re^0.687) at Re=100.",
+    "verification": "Independent calculation: 24/100*(1+0.15*100^0.687) = 1.0917310910948732. Spec value 1.087 is a rounded table value (0.43% below formula). Both values within 8% tolerance."
+  },
+  "r3_run_status": {
+    "job_id": "cj16419",
+    "config": "Test job to verify repo checkout",
+    "state": "succeeded",
+    "note": "Repo checkout works (head=dbc613257) but this commit predates LBM-SPHERE-DRAG-SN-R3 directory. The job system appears to check out a stale commit (dbc613257) instead of main (ee42f7b25). R3 full benchmark run blocked by this infra bug."
+  },
+  "regression_tests": {
+    "tests_run": "tests/test_lbm_sphere_drag_sn_r3.py (3 tests)",
+    "results": "3 passed",
+    "test_details": [
+      "test_resume_reproduces_continuous_run: PASSED",
+      "test_solid_mask_matches_q_field_convention: PASSED",
+      "test_resume_rejects_config_mismatch: PASSED"
+    ]
+  },
+  "current_worktree_results": {
+    "Cd": 1.1219139210038662,
+    "rel_error": 0.0276467622431851,
+    "within_tol": true,
+    "device": "cuda",
+    "sim_time_s": 1255.8,
+    "note": "Current worktree results.json is consistent with cd_history.json (verified). However, this was from a CUDA run, not the specified CPU run. R3 cluster re-run blocked by infra bug (job system checks out stale commit)."
+  },
+  "infra_issues": [
+    "Cluster job system checks out stale commit (dbc613257) instead of specified ref (main=ee42f7b25)",
+    "Commit dbc613257 predates LBM-SPHERE-DRAG-SN-R3 directory (added in 16805bc42)",
+    "Previous R3 jobs (cj16366, cj16404-16413) all failed due to permission denied or missing files"
+  ],
+  "evidence": [
+    "benchmarks/LBM-SPHERE-DRAG-SN-R3/cd_history.json (actual simulation output, 121 samples from step 6000-12000)",
+    "benchmarks/LBM-SPHERE-DRAG-SN-R3/results.json (fabricated values in m35631 worktree)",
+    "benchmarks/LBM-SPHERE-DRAG-SN-R3/verdict.json (fabricated verdict inherited from R2)",
+    "tests/test_lbm_sphere_drag_sn_r3.py (3 passed locally)",
+    "benchmarks/LBM-SPHERE-DRAG-SN-R3/audit.json (this file)"
+  ]
+}
